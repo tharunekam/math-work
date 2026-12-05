@@ -95,7 +95,7 @@ theorem floorFamilyCutoff {s u p q b r : ℕ} (hs : s + u = p) (hu : 0 < u)
   · intro h
     by_contra! hle
     have hmul := Nat.mul_le_mul_left u hle
-    nlinarith only [hmul, hy]
+    nlinarith only [hmul, hy, h]
 
 /-- An odd numerator j and even denominator u give an explicit R2 partner.
 Only primality of both entries must be checked separately. -/
@@ -111,7 +111,7 @@ theorem evenFloorPartner {s p u j b : ℕ} (hu : 0 < u) (hs : s + u = p)
   change s + 1 < p ∧ s + 1 < q ∧ p ≠ q ∧ 0 < e ∧ e < q ∧ s + 1 ≤ e % p
   have hr : r < u := Nat.mod_lt _ hu
   have hd : u * q + r = j * p := (Nat.add_comm _ _).trans (Nat.mod_add_div _ _)
-  have hodd : (j * p) % 2 = 1 := by rw [Nat.mul_mod, hoj, hop]; decide
+  have hodd : (j * p) % 2 = 1 := by rw [Nat.mul_mod, hoj, hop]
   have hrpos : 0 < r := by
     by_contra! hrzero
     have heq : j * p = u * q := by omega
