@@ -58,13 +58,13 @@ private theorem touching_relabel {α β : Type*} [DecidableEq α] [DecidableEq �
 
 /-- degreeCount tests membership of each dictionary index. Repeated indices in
 this append are therefore counted just once. -/
-def starUnion (rows : List (List Nat)) (i j : Nat) : List Nat := star rows i ++ star rows j
+def starUnion (rows : List (List Nat)) (i j : Nat) : List Nat := IncidenceDegree.star rows i ++ IncidenceDegree.star rows j
 
 private theorem active (n : Nat) (dict : List (List Nat)) (u : Fin n) (i : Nat) :
-    u ∈ ((dict.map (asEdge n))[i]?.getD ∅) ↔ i ∈ star dict u.val := by
+    u ∈ ((dict.map (asEdge n))[i]?.getD ∅) ↔ i ∈ IncidenceDegree.star dict u.val := by
   by_cases hi : i < dict.length
-  · simp [hi,asEdge,star]
-  · simp [hi,star]
+  · simp [hi,asEdge,IncidenceDegree.star]
+  · simp [hi,IncidenceDegree.star]
 
 theorem touching_decoded (n : Nat) (dict : List (List Nat))
     (hn : (dict.map (asEdge n)).Nodup) (mask : Nat) (u w : Fin n) :
