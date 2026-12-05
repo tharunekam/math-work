@@ -77,6 +77,19 @@ jobs:
           lean -o OMAReductions/R_Green14_W_3_17_R1_H1_R1.olean OMAReductions/R_Green14_W_3_17_R1_H1_R1.lean
           /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -o H4Density.olean H4Density.lean 2>&1 | tee "$basedir/results/bridge.log"
           sha256sum Dyadic.lean Dyadic.olean H4Density.lean H4Density.olean | tee "$basedir/results/hashes.txt"
+      - name: Verify the 73-cell local red-count certificate
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          basedir="$PWD"
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          cp "$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/FourBlocks.lean" .
+          cp "$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/Local73.lean" .
+          python3 -I "$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/check_rows.py" | tee "$basedir/results/cover-enumeration.txt"
+          /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -o FourBlocks.olean FourBlocks.lean 2>&1 | tee "$basedir/results/four-blocks.log"
+          /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -o Local73.olean Local73.lean 2>&1 | tee "$basedir/results/local-73.log"
+          sha256sum FourBlocks.lean FourBlocks.olean Local73.lean Local73.olean | tee -a "$basedir/results/hashes.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
