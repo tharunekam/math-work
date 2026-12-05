@@ -20,8 +20,8 @@ Left to Solve received 108 checked files in these submissions with zero intake r
 | 17 | Eligible archive and fleet proofs | [Live receipt](https://lefttosolve.com/api/submissions/8d42ea1d95742e0194133d5a) |
 | 8 | Eligible archive and fleet proofs | [Live receipt](https://lefttosolve.com/api/submissions/5d8552b46dfc9f5a11686e8b) |
 | 1 | A187142 H1 worker handoff, checked and submitted by the scheduled publisher | [Live receipt](https://lefttosolve.com/api/submissions/c11f2080eb2749b07f8990b2) |
-| 1 | MathOverflow 364725 reduction R1 | [Live receipt](https://lefttosolve.com/r/12098) |
-| 1 | MathOverflow 364725 reduction R2 | [Live receipt](https://lefttosolve.com/r/12304) |
+| 1 | MathOverflow 364725 reduction R1 | [Receipt 12098](https://lefttosolve.com/r/12098) · [Landed on main](https://github.com/lefttosolve2/open-math-agents/commit/d09741af73a9e0eaafc1bd2f969c7a76f46cda83) |
+| 1 | MathOverflow 364725 reduction R2 | [Receipt 12304](https://lefttosolve.com/r/12304) · [Landed on main](https://github.com/lefttosolve2/open-math-agents/commit/4edb82ec75e3d637469ca64c429a4b270689dce3) |
 | 1 | A113917 H1 worker handoff | [Live receipt](https://lefttosolve.com/r/13613) |
 | 2 | MathOverflow 485909 statement and proof | [Paired live receipt](https://lefttosolve.com/api/submissions/894855b6e2254353064293dc) |
 | 1 | Nikoghosyan longest-cycle reduction step from w07 | [Live receipt](https://lefttosolve.com/r/14559) |
@@ -40,6 +40,10 @@ Historical documentation digests can be verified against the [recorded repositor
 
 ## Confirmed upstream landing
 
+
+### MO364725 reductions landed
+
+Both signed reduction files match the original W01 checker artifacts and their canonical landing commits. The parent problem and the four child obligations were open at readback. [Verified receipts and source hashes](../../cleanup/mo364725-reduction-landings/receipts.json)
 
 ### MO485909 statement and proof landed
 
