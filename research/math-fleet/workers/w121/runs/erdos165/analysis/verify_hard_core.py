@@ -88,6 +88,35 @@ def verify_graph(adj, rows, l):
         if all(not (adj[u] & adj[v]) for u, v in combinations(range(n), 2)
                if adj[u] >> v & 1):
             assert bar == Q(d*(d-1), n-1-d)
+    def normalized_w(k, r, e, w):
+        slots = comb(k+r, 2)-e
+        return Q(w, slots) if slots else Q(0)
+
+    normalized = E(normalized_w)
+    assert noise >= (l/(1+l))**2 * normalized
+    codeg = max(((adj[u] & adj[v]).bit_count() for u, v in combinations(range(n), 2)
+                if not adj[u] >> v & 1), default=0)
+    degree = max(N.bit_count() for N in adj)
+    assert W <= codeg*max(0, degree-1)*ee
+    # The degree sum on each edge in a triangle-free graph is at most n.
+    if all(not (adj[u] & adj[v]) for u, v in combinations(range(n), 2)
+           if adj[u] >> v & 1):
+        for k, r, e, w, _ in rows.values():
+            assert (degree+1)*(k+r) >= n
+            assert (k+r-2)*normalized_w(k, r, e, w) <= 4*codeg*e
+        assert (Q(n, degree+1)-2)*normalized <= 4*codeg*ee
+    flow = Q(0)
+    for I, (k, r, e, _, R) in rows.items():
+        square_degrees = sum((adj[u] & R).bit_count()**2 for u in bits(R))
+        triangles3 = sum((adj[u] & adj[v] & R).bit_count()
+                         for u, v in combinations(bits(R), 2) if adj[u] >> v & 1)
+        deltas = sum(e-rows[I | (1 << u)][2] for u in bits(R))
+        assert deltas == square_degrees-triangles3
+        flow += probabilities[I]*deltas
+    q = E(lambda k, r, e, w: (k-mu)*(e-ee))
+    s = E(lambda k, r, e, w: (e-ee)**2) - q*q/var
+    assert E(lambda k, r, e, w: (k-l*r)*(e-ee)) == -l*flow
+    assert noise*s >= (flow+mu*q/(l*var))**2
     return int(noise == 0)
 
 
@@ -137,6 +166,7 @@ if __name__ == "__main__":
     print(f"{all_graphs} labeled graphs ({triangle_free} triangle-free), 3 exact activities each.")
     print(f"Zero-regression-error classification matched all cases: {equality} total, "
           f"{triangle_free_equality} triangle-free.")
-    print("Regular low-level bound and all-level weighted square inequality passed.")
+    print("Regular low-level, global and adaptive square bounds, and sparse-codegree cap passed.")
+    print("Residual-edge flow and covariance-projection bound passed.")
     print("Two blow-up formulas checked at four sizes and three activities; "
           "t=1,2 also matched direct independent-set enumeration.")
