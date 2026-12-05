@@ -1,0 +1,11 @@
+# Root and independent review: finite shifted square concavity
+
+2026-12-04. Source SQUARE_SHIFTED_CONCAVITY_VARIANCE_TUBE.md, Git blob 4d5dda35c467bcd3b65d9b764030f81102c20bad. Both root and the independent saturated-negative proof agent reviewed the full manuscript. PASS as ordinary mathematics.
+
+For every finite rank k>=2, log S_k(q/(1+q/k)) is concave for all positive real q. For 0<epsilon<1, 1<=r<=(1-epsilon)k, the actual finite square profile is nonzero for |Im t|<=sqrt(epsilon) r^(3/4)/32 when Re t=r. The limiting profile is nonzero for |Im t|<=r^(3/4)/16, r>=1. These bounds do not prove the full physical disk.
+
+The change of reciprocal variable leaves the nonnegative residual hazard r_i=(i-1)/(k-i), including a zero rate in the first interval. Root independently derived the concavity of stopped accumulated hazard as a fractional allocation with decreasing ratios d_i/r_i. The manuscript proves it more directly by telescoping the capped cumulative hazards. Its coefficients w_i-w_(i+1) are nonnegative, as are the successive inverse-d_i differences in the second summation by parts. The perspective q(1-exp(-A/q)) is jointly concave and increases in A. Conditional expectation of each separate integral preserves this concavity. The proof never substitutes the expectation of a product with a shared stopping threshold for the product of conditional expectations.
+
+Composing with log(1+I/k), adding the independent exponential log density and integrating the holding lengths invokes Prékopa on the correct positive measure. Compact localization in q supplies integrability. The limiting logarithm inherits concavity because the finite arguments tend to q and the profile convergence is locally uniform.
+
+Root checked the derivative chain rule: for a=1/k+1/q, the second q-derivative is q^(-4)g''+2q^(-3)g'. Thus the tilted reciprocal-Laplace variance is bounded by 2M/(a-1/k). At t=r+ih in the stated finite tube, 1/(ka)<=(1-epsilon)(1+epsilon/1024)<=1-epsilon/2. The resulting centered cosine lower bound is strictly positive. In the limit, concavity and f(0)=0 give f'(x)<=f(x)/x, improving the variance estimate to 128a^(-5/2). The limiting phase bound and its 1/16 constant follow directly. No unverified finite-to-limit error is used for the finite theorem.
