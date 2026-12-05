@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Independent exact integer replay; no floating point, no primality oracle."""
+from itertools import product
+from math import prod
+from fractions import Fraction
+import json
+
+CASES = [
+    ("37-present", 22, 4428567, [11,13,31,37],
+     [43,47,61,71,73],
+     [0,43,103,571,61,4091,2417,26597,73,1627,3847,21163,2293,454211,178931,1968251],
+     1055),
+    ("43-present", 23, 8889777, [13,19,31,43],
+     [47,61,71,103,113,127],
+     [0,103,113,1481,61,2417,3533,15313,257,1117,9803,84967,10663,207947,1823543,40168621],
+     1059),
+]
+
+def factor(n):
+    out = {}
+    d = 2
+    while d*d <= n:
+        while n % d == 0:
+            out[d] = out.get(d,0)+1
+            n //= d
+        d += 1
+    if n > 1: out[n] = out.get(n,0)+1
+    return out
+
+def ranks(floor, req, count):
+    # Inductive necessary condition: every prime factor of r+1 outside
+    # {2} U coeff primes must be a smaller residual support prime.
+    seen = set()
+    rejected = []
+    for r in range(floor, 10000):
+        if factor(r) != {r: 1}: continue
+        ff = factor(r+1)
+        invalid = [p for p in ff if p not in {2,3,*req} and p not in seen]
+        if invalid or ff.get(3,0)>2 or any(ff.get(p,0)>1 for p in req):
+            rejected.append((r,invalid,ff))
+            continue
+        seen.add(r)
+        if len(seen) == count: return sorted(seen),rejected
+    raise AssertionError("insufficient ranks")
+
+def replay():
+    rows=[]
+    for name,shift,K,req,rank,mins,C in CASES:
+        floor=38 if shift==22 else 44
+        rr,rejected=ranks(floor,req,len(rank))
+        assert rr==rank
+        assert factor(K)=={3:3,**{p:1 for p in req}}
+        assert C*(1<<shift)*257 <= 1000*K*256
+        target=Fraction(K*(1<<256),(1<<shift)*((1<<256)+1))
+        for n in range(1,len(rank)+1):
+            survives=[]; relaxed_survives=0; best=Fraction(0)
+            for assignment in product(range(n),repeat=4):
+                masks=[0]*n
+                for j,i in enumerate(assignment): masks[i] |= 1<<j
+                lower=[max(rank[i],mins[masks[i]]) for i in range(n)]
+                raw=Fraction(prod(r+1 for r in lower),prod(lower))
+                if raw>=Fraction(C,1000): relaxed_survives+=1
+                for i in range(1,n): lower[i]=max(lower[i],lower[i-1]+1)
+                ratio=Fraction(prod(r+1 for r in lower),prod(lower))
+                best=max(best,ratio)
+                if ratio>=target:
+                    survives.append({"assignment":assignment,"lower":lower,
+                                     "ratio":str(ratio)})
+            rows.append({"case":name,"n":n,"assignments":n**4,
+                         "relaxed_survivors":relaxed_survives,
+                         "ordered_survivors":len(survives),
+                         "ordered_max_ratio":str(best),
+                         "rank_exclusions":rejected,
+                         "survivors":survives})
+    assert all(r["relaxed_survivors"]==0 for r in rows
+               if r["n"] <= (3 if r["case"]=="37-present" else 4))
+    assert next(r for r in rows if r["case"]=="37-present" and r["n"]==4)["ordered_survivors"]==19
+    assert next(r for r in rows if r["case"]=="43-present" and r["n"]==5)["ordered_survivors"]==12
+    return rows
+
+if __name__ == "__main__":
+    print(json.dumps(replay(),indent=2))
