@@ -1,0 +1,86 @@
+name: W40 combine the balanced seed and prefix-coded row proof
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-combined-certificate.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/assemble.py
+permissions:
+  contents: read
+jobs:
+  assemble:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      INPUT: evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board
+      PROBLEM: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/retimed-global/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/peer-prefix-global/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/disjoint-seed/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/assemble.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 08673a086d873c7356819d670227d6bc3c7516d8
+          persist-credentials: false
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/lint.py
+            /data/catalog.json
+            /data/extra.json
+            /reductions/Erdos107.erdos_107*
+      - name: Combine the actual seeds and verify every transition binding
+        run: |
+          set -euo pipefail
+          python3 "$INPUT/combined-certificate/assemble.py" \
+            "$INPUT/retimed-global/$PROBLEM.lean.xz" \
+            "$INPUT/peer-prefix-global/$PROBLEM.lean.xz" \
+            "$INPUT/disjoint-seed/$PROBLEM.lean.xz" \
+            "upstream/proofs/$PROBLEM.lean" \
+            --balanced-sha256 8219ff1b8cc395a31a0320630d7b86fe27d429e4008fa87e5e0256d0d612e3b1
+      - name: Lint against the unchanged upstream prerequisite and record its exact digest
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          test "$(git hash-object "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean")" = bbf68921225f11cb14b6ef57171b2ef4841fdd2f
+          python3 -I tools/lint.py "proofs/$PROBLEM.lean" data/catalog.json | tee proofs/lint.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path("proofs/lint.json").read_bytes())
+          assert data["ok"] and data["errors"] == [] and data["theorem"] == "OMA.solution"
+          assert data["target"] == "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1.H1"
+          PY
+      - name: Export the exact compressed mathematical source and receipts
+        working-directory: upstream/proofs
+        run: |
+          python3 - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          name = os.environ["PROBLEM"]
+          raw = Path(name + ".lean.xz").read_bytes()
+          encoded = base64.b64encode(raw).decode()
+          for chunk, start in enumerate(range(0, len(encoded), 4096)):
+              print(f"W40_COMBINED_DATA_{chunk:03}={encoded[start:start+4096]}")
+          manifest = json.loads(Path(name + ".json").read_bytes())
+          manifest["lint"] = json.loads(Path("lint.json").read_bytes())
+          manifest["head"] = os.environ["GITHUB_SHA"]
+          manifest["run"] = os.environ["GITHUB_RUN_ID"]
+          print("W40_COMBINED_SOURCE=" + json.dumps(manifest,separators=(",",":")))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: combined-geometric-certificate
+          path: upstream/proofs/
+          if-no-files-found: error
+          retention-days: 30
