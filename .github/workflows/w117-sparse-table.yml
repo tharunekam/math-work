@@ -1,0 +1,77 @@
+name: Kernel-check sparse original Green17 cases
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/sparse/plan.json', '.github/workflows/w117-sparse-table.yml']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        cases: ["8 166 468","164 165 382 419","75 125 126","228 288 289 381","337 417 467"]
+    env:
+      MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      CASES: ${{ matrix.cases }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Check the common geometric-clause projection
+        run: |
+          set -euo pipefail
+          cp "evidence/$MATH_DIR/"{KernelBridge,ResidualCases}.lean formal/
+          cp "evidence/$MATH_DIR/sparse/SparseCore.lean" formal/
+          cd formal
+          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o KernelBridge.olean KernelBridge.lean; lean -o ResidualCases.olean ResidualCases.lean; lean -o SparseCore.olean SparseCore.lean'
+      - name: Compile each excluded original cube and publish its source and checker receipt
+        run: |
+          set -euo pipefail
+          evidence="$PWD/evidence"
+          math="$evidence/$MATH_DIR"
+          mkdir -p "$RUNNER_TEMP/green-accepted"
+          cd formal
+          for k in $CASES; do
+            module="SparseCase$k"
+            python3 "$math/sparse/emit_sparse_case.py" "$math/inputs" "$math/sparse/CaseHeader.txt" "$module.lean" "$k" "$math/certificates/batch-001.json" "$math/certificates/batch-002.json"
+            report="$RUNNER_TEMP/case-$k.working"
+            echo "source=$GITHUB_SHA formal=9097e2f90e66d2f6244209cb1c07f7120d17ec53 run=$GITHUB_RUN_ID" > "$report"
+            lean --version >> "$report"
+            echo "lake env bash -c 'export LEAN_PATH=\$PWD:\$LEAN_PATH; lean -DwarningAsError=true -o $module.olean $module.lean'" >> "$report"
+            lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -DwarningAsError=true -o "$1.olean" "$1.lean"' _ "$module" 2>&1 | tee -a "$report"
+            grep -F "excludes$k' depends on axioms: [propext, Classical.choice, Quot.sound]" "$report"
+            sha256sum "$module.lean" "$module.olean" >> "$report"
+            echo 'exit_status=0' >> "$report"
+            cp "$module.lean" "$RUNNER_TEMP/green-accepted/"
+            mv "$report" "$RUNNER_TEMP/green-accepted/case-$k.receipt"
+            (cd "$evidence" && bash "$MATH_DIR/sparse/save.sh" "$RUNNER_TEMP/green-accepted" "$MATH_DIR/sparse/verified")
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-sparse-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/green-accepted/
