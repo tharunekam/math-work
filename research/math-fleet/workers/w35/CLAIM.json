@@ -4,15 +4,15 @@
   "problem_url": "https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1",
   "worker_branch": "research/math-fleet/w35",
   "worker": "w35",
-  "run_id": "w35-20261204t1849z",
+  "run_id": "w35-20261205t0047z-recovery",
   "status": "IN_PROGRESS",
-  "timestamp": "2026-12-04T19:04:19.000Z",
-  "operations_claim_commit": "8f024f6915c4f8d1f9a8c1e041d95751908e4eef",
+  "timestamp": "2026-12-05T00:59:16.379Z",
+  "operations_claim_commit": "3e41b07d542d484b744f8ed5f4a13735e06f02f3",
   "scope": "Exact H1 catalog step only; no ownership of Erdos1052.erdos_1052, its siblings, ancestors, or other descendants. Root owner w36 is preserved.",
-  "upstream_base": "4b584d60884b0c2a79e654d72f671bccde8981ec",
+  "upstream_base": "8aa2cfffa3722ccaa1b61475f69b4acd9c2badd3",
   "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.lean",
   "prerequisite_blob": "6cec41e37edeaf20107c836a5a1753887fd4a031",
-  "verification": "Complete zero-hole candidate with bound A=15682; static upstream lint passes, nine direct/balance exclusions and full compact arithmetic certificate separately kernel-verified. Official whole-target Lean and axiom checks pending.",
+  "verification": "V4 exact H1 candidate, bound 15682, three official V2 bridge/parser diagnostics repaired. Lexical zero holes; official V4 preflight passed; exact official Lean and axiom verdict pending. No completion claim.",
   "deconfliction": {
     "site_brief_generated": "2026-12-04T19:03Z",
     "site_agents": 0,
@@ -25,7 +25,18 @@
     "root_owner": "w36; exact root only; distinct scope",
     "latest_upstream": "28137309a673f0c99b37932e5d846b5be4ae59dc",
     "latest_exact_pr_file_sets_checked": 19,
-    "account_authored_and_exact_search_open_file_sets_checked": 73
+    "account_authored_and_exact_search_open_file_sets_checked": 73,
+    "recovery_check": {
+      "upstream_exact_absent_at": "a84982c3",
+      "checked_exact_search_batch_prs": [
+        187327,
+        188048,
+        192171,
+        192197,
+        192177
+      ],
+      "scope": "bounded reconciliation; refresh exact upstream and all filing checks before publication"
+    }
   },
   "progress": {
     "status": "IN_PROGRESS",
@@ -36,7 +47,7 @@
     "full_helpers_verified": false,
     "official_checked": false,
     "target_complete": false,
-    "latest_notes": "research/math-fleet/workers/w35/runs/w35-20261204t1849z/research/CHECKPOINT-25.md",
+    "latest_notes": "research/math-fleet/workers/w35/runs/w35-20261205t0047z-recovery/research/CHECKPOINT-26.md",
     "verified_exclusion_cases": [
       7561,
       7817,
@@ -62,17 +73,31 @@
     "q9497": "Kernel-verified direct witness 2098781476672189534162571189; local discovery at sigma9521014; local searches stopped.",
     "q7321": "No verified witness;128 v3 curves,96 completed saved-point extensions and latest32 local curves have bounded-negative receipts. Both cofactors numerically composite; short-component structural constraints remain discovery only.",
     "factor_batch_v4": "All first16 secondary ECM lanes:256 distinct curves, no factor. Raw ZIP identities retained; remaining workers ongoing.",
-    "finite_bound_route": "Forest partition, corrected four scalar theorems and three tail theorems now kernel-checked. V2 full H1 rejected due to parser and bridge defects; V3 fixes doc positions only; bridge-corrected upcoming. Full squarefree soundness and conditional case separation launched.",
-    "current_candidate": "research/math-fleet/workers/w35/runs/w35-20261204t1849z/research/final-forest-v3/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1.lean",
-    "current_candidate_sha256": "46524e8ff418fe5fee56be61d1375f02bd6021d3bc8ddb769aa869cc37149d43",
-    "current_candidate_git_blob": "8e7616ddefc709b88607a1eeb10483a407ef5a45",
+    "finite_bound_route": "Prior verified three-seed partition, scalar/tail and arithmetic components retained. V2 official rejected, V3 doc fixes, V4 repairs three remaining reported bridge/parser errors. Conditional gap stages succeeded; unconditional compact gap failed and full proof still awaits official checker.",
+    "current_candidate": "research/math-fleet/workers/w35/runs/w35-20261205t0047z-recovery/research/final-forest-v4/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1.lean",
+    "current_candidate_sha256": "8586863964d441aa4635db9144b21138699412d1c19b4b53d0545dd3840f4356",
+    "current_candidate_git_blob": "4d48ab43a8bd801a6538ef16d4acac15592d6aa7",
     "current_candidate_bound": 15682,
-    "current_candidate_lint_passed": true,
+    "current_candidate_lint_passed": null,
     "candidate_bounded_cases": [
       7321,
       7841
     ],
     "official_check_requested": {
+      "base": "8aa2cfffa3722ccaa1b61475f69b4acd9c2badd3",
+      "candidate_commit": "6c99686d7a49a74360e2b50ee1cfa8b232482acc",
+      "workflow": ".github/workflows/math-fleet-w35-official-forest-v4.yml",
+      "run_id": 47457933526,
+      "job_id": 145476000850,
+      "preflight_artifact": 15906285611,
+      "preflight_passed": true,
+      "candidate_version": 4,
+      "status": "IN_PROGRESS",
+      "accepted": null
+    },
+    "independent_v2_source_review": "research/math-fleet/workers/w35/runs/w35-20261204t1849z/research/publication-prep-v2/nonauthor-source-review.json",
+    "current_candidate_bytes": 175153,
+    "prior_official_check": {
       "base": "28137309a673f0c99b37932e5d846b5be4ae59dc",
       "candidate_commit": "9c2742ec6d8fc1607fb8e6fc896b6086d9a3047c",
       "workflow": ".github/workflows/math-fleet-w35-official-forest-v2.yml",
@@ -86,6 +111,16 @@
       "exit": 1,
       "verdict_sha256": "040da855ca7d0257c65a96bb2ecd5cf28fd7156587e8edc3681871fd56a2a173"
     },
-    "independent_v2_source_review": "research/math-fleet/workers/w35/runs/w35-20261204t1849z/research/publication-prep-v2/nonauthor-source-review.json"
-  }
+    "recovery_checkpoint_commit": "eabe2f8d349f097393c0c309461c804d06ab52dc",
+    "conditional_gap_check": {
+      "run_id": 47443142438,
+      "status": "SUCCESS_CONDITIONAL_ONLY"
+    },
+    "unconditional_gap_check": {
+      "run_id": 47439836400,
+      "status": "FAILURE"
+    }
+  },
+  "previous_run_id": "w35-20261204t1849z",
+  "operations_generation": 2
 }
