@@ -74,14 +74,60 @@ static void finish(const vector<int> &points, const vector<int> &minimum, const 
     }
 }
 
+// The new points are fixed. Every other removal must preserve each earlier
+// floor individually. The set after all individually possible removals gives
+// a lower bound on each row of every completion in this branch.
+struct RemovalStats {
+    long long triples = 0, root_impossible = 0;
+    size_t max_removable = 0;
+};
+
+static void check_unlimited(const vector<int> &donor, const vector<int> &min_count,
+                            const vector<int> &max_count, const vector<bool> &present,
+                            const vector<int> &counts, const vector<int> &added, RemovalStats &stats) {
+    ++stats.triples;
+    const int H = static_cast<int>(counts.size()) - 1;
+    vector<int> active = added;
+    for (int p : donor) if (present[p]) active.push_back(p);
+    vector<int> variables;
+    for (int p : donor) if (present[p]) {
+        bool allowed = true;
+        for (int y : active) {
+            int n = p + y;
+            if (n < 64 || n >= H) continue;
+            if (counts[n] - (p == y ? 1 : 2) < min_count[n]) { allowed = false; break; }
+        }
+        if (allowed) variables.push_back(p);
+    }
+    stats.max_removable = std::max(stats.max_removable,variables.size());
+    auto least_set = present;
+    auto least_rows = counts;
+    for (int p : variables) {
+        for (int q : active) {
+            if (least_set[q] && p + q <= H) least_rows[p+q] -= (p == q ? 1 : 2);
+        }
+        least_set[p] = false;
+    }
+    // Every possible completion contains this least set. Adding H itself
+    // can only increase counts. One excess row is enough to rule out all of them.
+    for (int n = 64; n <= H; ++n) {
+        if (least_rows[n] > max_count[n]) {
+            ++stats.root_impossible;
+            break;
+        }
+    }
+}
+
 int main(int argc, char **argv) {
     // This enumerator permits at most three additions. At radius eight,
     // a fourth addition is handled by the four-deletion verifier.
     int remaining_edit_budget = 3;
+    RemovalStats removal_stats;
+    bool allow_all_removals = argc == 2 && std::string_view(argv[1]) == "--three-addition-envelope";
     if (argc == 2 && std::string_view(argv[1]) == "--radius-eight") {
         remaining_edit_budget = 4;
-    } else if (argc != 1) {
-        std::cerr << "usage: seam_distance [--radius-eight]\n";
+    } else if (argc != 1 && !allow_all_removals) {
+        std::cerr << "usage: seam_distance [--radius-eight|--three-addition-envelope]\n";
         return 1;
     }
     int horizon, size;
@@ -203,6 +249,10 @@ int main(int argc, char **argv) {
                                 if (std::any_of(deficits.begin(), deficits.end(),
                                     [&](int n) {return counts[n] < min_count[n];})) continue;
                                 ++stats.lower_subsets;
+                                if (allow_all_removals) {
+                                    check_unlimited(points,min_count,max_count,current,counts,kept,removal_stats);
+                                    continue;
+                                }
                                 vector<int> removed(deleted.begin(), deleted.end());
                                 finish(points,min_count,max_count,current,counts,remaining_edit_budget-static_cast<int>(kept.size()),
                                        0,removed,kept,stats);
@@ -212,6 +262,13 @@ int main(int argc, char **argv) {
                 }
             }
         }
+    }
+    if (allow_all_removals) {
+        std::cout << "forced seam deletion choices " << stats.deletion_sets
+                  << ", earlier-floor survivors " << removal_stats.triples
+                  << ", maximum individually removable " << removal_stats.max_removable
+                  << ", excluded by a ceiling at the least set " << removal_stats.root_impossible << '\n';
+        return removal_stats.root_impossible == removal_stats.triples ? 0 : 3;
     }
     std::cout << "deletion_sets " << stats.deletion_sets << " max_deficits " << stats.max_rows
               << " rejected_at_first_bound " << stats.rejected_at_first_bound << " pairs_tested " << stats.tested_pairs

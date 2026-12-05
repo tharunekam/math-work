@@ -6,9 +6,9 @@ from math import isqrt
 from pathlib import Path
 
 
-def check_case(donor, H, low, high, item):
+def check_case(donor, H, low, high, item, expected_deletions=4):
     removed = set(item["deleted"])
-    assert len(removed) == 4 and removed <= donor
+    assert len(removed) == expected_deletions and removed <= donor
     base = donor - removed
     rows = Counter(x + y for x in base for y in base if x + y <= H)
     assert all(rows[n] <= high[n] for n in high)
@@ -19,6 +19,11 @@ def check_case(donor, H, low, high, item):
         if all(rows[x+y] + 2 <= high[x+y] for y in base if 64 <= x+y <= H):
             free.append(x)
     assert free and 2 * min(free) > H
+    if "eligible" in item:
+        assert len(free) == item["eligible"]
+        for n in high:
+            if rows[n] < low[n]:
+                assert rows[n] + 2 * sum(n-x in base for x in free) >= low[n]
     # All new coordinates are above H/2, so every row is now linear.
     coefficients = dict.fromkeys(free, 0)
     rhs = 0
@@ -41,6 +46,8 @@ def check_case(donor, H, low, high, item):
                 if index - x in base:
                     coefficients[x] += sign * weight
     assert all(value == 0 for value in coefficients.values()) and rhs < 0
+    if "rhs" in item:
+        assert rhs == item["rhs"]
     print(f"deleted {sorted(removed)}, {len(free)} variables, contradiction 0 <= {rhs}")
     return tuple(sorted(removed))
 

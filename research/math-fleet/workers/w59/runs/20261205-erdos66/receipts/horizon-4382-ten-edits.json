@@ -1,0 +1,45 @@
+{
+  "problem": "Erdos66.erdos_66",
+  "horizon": 4382,
+  "band": "e66-log2-v1",
+  "donor": "search/intermediate/horizon-4382.json",
+  "indices": "[0,4382)",
+  "minimum_deletions_lower_bound": 6,
+  "minimum_insertions_lower_bound": 4,
+  "minimum_symmetric_difference_lower_bound": 10,
+  "exact_minimum": null,
+  "checksums": {
+    "search/seam_distance.cc": "95a8fb35b30ff522bc8867fe216da33bc50aae998d43e0a453e3314746286d69",
+    "search/verify_five_unlimited.cc": "7f2a9e347bfaecb0a1fbec4ea7a47ffd1edc410532c39d0c570c2ff0b74c8d36",
+    "search/verify_five_duals.py": "a24d07cb657f58ca1e578ed1ccb0f7fda66ec1bf94d4fcf637c61e22c70ebf24",
+    "search/verify_three_duals.py": "8dd49c932970f6b6d5b7744d77ea6f73fca883d6ce88faa554b0b2e9e64892f5",
+    "search/five-survivor-duals.json": "605e35c9f6b83269dfd880522ac583d828bbeed1f53a2d162888b629f7c0c2af",
+    "search/intermediate/horizon-4382.json": "db3db915742f778658770dbd13527932908fa90de2734c62a1fb78c179a7f447",
+    "receipts/five-maximal-survivors.tsv": "c04fa97cb4115596cf4e3a095ba0138d80d3818d2e474a4a0d7ffaaf95c45775",
+    "receipts/five-survivor-duals.log": "b0055527db7820a219d4830525bc29045716a0f60a7b54b0ebff4ecf2fa1dc99"
+  },
+  "input_command": "python3 -c 'import json; w=json.load(open(\"search/intermediate/horizon-4382.json\")); print(w[\"horizon\"],len(w[\"elements\"]),*w[\"elements\"])' > 4382.in",
+  "input_sha256": "c64c92c57678757e6ebcf25df0c8b3405fc3f3682572528ef6a1e9fed1352bb0",
+  "compiler_version": "c++ (Debian 14.2.0-19) 14.2.0",
+  "runs": [
+    {
+      "build": "c++ -std=c++20 -O3 -mpopcnt -Wall -Wextra -Werror search/verify_five_unlimited.cc -o ./w59-five-unlimited",
+      "command": "./w59-five-unlimited 0 77520 receipts/five-maximal-survivors.tsv < 4382.in",
+      "stdout": "core range [0,77520), presentations 26511840, distinct five-deletion sets 24372288, maximum singleton candidates 158, excluded by maximal superset 24372204, maximum-row tests 24482010, Boolean search states 12473, feasible 0\n",
+      "exit": 0
+    },
+    {
+      "build": "c++ -std=c++20 -O3 -mpopcnt -Wall -Wextra -Werror search/seam_distance.cc -o ./w59-seam-distance",
+      "command": "./w59-seam-distance --three-addition-envelope < 4382.in",
+      "stdout": "forced seam deletion choices 77520, earlier-floor survivors 4126, maximum individually removable 2, excluded by a ceiling at the least set 4126\n",
+      "exit": 0
+    },
+    {
+      "command": "python3 search/verify_five_duals.py 4382.in receipts/five-maximal-survivors.tsv search/five-survivor-duals.json",
+      "stdout_file": "receipts/five-survivor-duals.log",
+      "exit": 0
+    }
+  ],
+  "prior_four_deletions": "receipts/horizon-4382-radius-eight.json",
+  "scope": "Finite donor-specific obstruction. The original infinite existence question remains open."
+}
