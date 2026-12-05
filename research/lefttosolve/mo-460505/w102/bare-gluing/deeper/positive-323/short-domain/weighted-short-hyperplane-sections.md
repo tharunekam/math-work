@@ -1,23 +1,15 @@
-# A hyperplane divisibility condition for the 112 short directions
+# Codimension-two sections of the weighted short cap
 
-Assume a completion of the translation construction on the seven-dimensional vector space over `F3`. Let `C` be its 112 short projective directions and let `m(p)` be the number of compulsory vector host planes through `p`. The argument uses three established properties of this construction. A vector host has 13 projective directions, of which four are short. Every nonshort direction belongs to exactly one vector host. There are 1,093 directions in the ambient space.
+The original W102 construction notes prove the hyperplane section formula and the pointwise divisibility used below. For a short direction `s`, let `d(s)` count vector planes through it. Translation on the pencil of 91 geometric planes through the affine line of direction `s` shows `d(s) ≡ 1 mod 3`. In particular every short direction lies on a vector plane. The weight `w(s) = (d(s) − 1) / 3` is a nonnegative integer. Its sum over all 112 short directions is 108. If `D` is a projective hyperplane and `h(D)` is the number of the 109 vector hosts contained in it, the existing formula is `w(D) = 24 + 3h(D)`. Here `w(X)` means the sum of the weights of short directions in `X`. [Original W102 proof](https://github.com/tharunekam/math-work/blob/b64214ec2bc8459016e98b38bdd3a4be5cb333ce/research/lefttosolve/mo-460505/w102/constructions/CAP-SECTIONS.md)
 
-There are 981 nonshort directions. Counting their incidences with the hosts gives 981 / 9 = 109 vector hosts and therefore 436 incidences between a short direction and a vector host.
-
-For each projective hyperplane `H` of `PG(6,3)`, let `h(H)` count the vector hosts contained in `H`. Then
+Let `W` be a projective flat of codimension two in `PG(6,3)`. It has 121 points. Let `a(W)` count vector hosts whose intersection with the underlying vector space of `W` has vector dimension at least two. Let `b(W)` count hosts contained in `W`. Then
 
 ```text
-sum over p in C ∩ H of (m(p) − 1) = 72 + 9 h(H).
+w(W) = a(W) + 3 b(W) − 4.
 ```
 
-The hyperplane has 364 points. A three-dimensional vector host meets the six-dimensional vector hyperplane in dimension two or three. These alternatives contribute four and thirteen projective points, respectively. Counting incidences by host gives `4 · 109 + 9 h(H)`. Counting them by point gives one for each nonshort point of the hyperplane and `m(p)` for every short point. Subtracting 364 yields the displayed identity.
+Every vector host meets `W` in vector dimension one, two, or three. Summing the projective intersection sizes over all hosts gives `109 + 3a(W) + 9b(W)`. Counting by points gives `121 + 3w(W)`, since every nonshort point has multiplicity one. Equating the two expressions proves the formula.
 
-The full signed weight is `436 − 112 = 324`. In particular, the hyperplane sums are congruent to zero modulo nine and are at least 72. If a short direction belongs to no vector host, its weight is −1. The divisibility assertion concerns an integer-valued point function and requires no extra assumption that each weight is nonnegative. In any proposed completed selection of 109 vector hosts and 112 short directions the quotient `(sum − 72) / 9` must recover the actual number of chosen hosts contained in each hyperplane.
+There is a second check from the known hyperplane formula. Exactly four hyperplanes contain `W`. A point outside `W` lies in exactly one of them. Their section weights therefore sum to `108 + 3w(W)`. The sum of their four host counts is `a(W) + 3b(W)`, since a host meeting `W` in vector dimension two belongs to exactly one such hyperplane and a contained host belongs to all four. The sum of the four hyperplane formulas gives the same codimension-two identity.
 
-There is a related check for any codimension-two projective flat `W`, which has 121 points. A host meets `W` in vector dimension one, two or three. Write `a(W)` for the number of hosts whose intersection has dimension at least two and `b(W)` for the number of contained hosts. The same double count gives
-
-```text
-sum over p in C ∩ W of (m(p) − 1) = −12 + 3 a(W) + 9 b(W).
-```
-
-For a partial choice of hosts, the omitted vector hosts must enter these equations as variables. Applying the completed identity to the already selected hosts alone would exclude valid partial configurations. These are necessary constraints on the specimen-323 search and on other specimens with the same vector-host parameters.
+Consequently every completed host family satisfies `a(W) + 3b(W) ≥ 4`. If `W` contains no short directions, it cannot contain any host, since each host has four short directions. Exactly four hosts then meet `W` in projective lines. A search using a partial host selection must account for its unassigned hosts in applying these constraints.
