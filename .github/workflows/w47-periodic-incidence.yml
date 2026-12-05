@@ -9,6 +9,11 @@ on:
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/AdditiveIncidence.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/PeriodicShiftGrid.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/PeriodicHeavy.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/IncidenceBudgets.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/PrefixDensityBudget.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/PrefixDensityCore.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/EveryLargePrefix.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/ExactPrefixDensity.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/ExactPeriodicHeavy.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/OccupancyWeights.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/SeedWindow.lean
@@ -40,7 +45,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
-          lake exe cache get Mathlib.Analysis.Asymptotics.AsymptoticEquivalent Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.GroupTheory.Perm.Finite
+          lake exe cache get Mathlib.Analysis.Asymptotics.AsymptoticEquivalent Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.GroupTheory.Perm.Finite Mathlib.Data.Nat.Choose.Factorization Mathlib.Data.Nat.Choose.Sum
       - name: Check new and independent proof groups, print every axiom report and exit status
         working-directory: formal
         run: |
