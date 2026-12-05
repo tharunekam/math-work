@@ -107,11 +107,10 @@ private theorem registered_family_of_bits (H : Finset (Finset (Fin 6))) (hu : H.
     have il := List.mem_range.mp hi
     have hi20 : i < 20 := il.trans_le registry.1.le
     let j : Fin 20 := ⟨i,hi20⟩
-    have hlookup := registry.2.2 j
-    have he : l[i] = triple j := by
-      simpa [l, j, List.getElem?_eq_getElem il] using hlookup
-    rw [encode_at _ _ _ il, he]
-    exact bits j
+    have hlookup : l[i]? = some (triple j) := registry.2.2 j
+    have hval := (List.getElem?_eq_getElem il).symm.trans hlookup
+    rw [encode_at _ _ _ il]
+    exact (bits j).trans (congrArg (fun e : Finset (Fin 6) => decide (e ∈ H)) (Option.some.inj hval).symm)
   change selected ∅ l m = H
   calc
     selected ∅ l m = selected ∅ l (encode l (fun e => decide (e ∈ H))) := by
