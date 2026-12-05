@@ -12,7 +12,7 @@ For each nonnegative integer `K` and every integer `J≥4`,
 Σ_(v=J)^(2J) 1/(B_v(K)+1) ≤ C d(K+1)
 ```
 
-with an absolute constant `C`. In particular the number of blocks in this range with at most `p` exceptional gaps is at most `C d(K+1)(p+1)`. For any fixed positive proportion `η`, at least a proportion `1−η` of these exponents have `B_v(K)+1 ≥ η(J+1)/(C d(K+1))`. This is a count of separate large gaps. Positive logarithmically averaged mass in the large gaps alone permits that mass to concentrate in a bounded number of gaps per block.
+with an absolute constant `C`. The calculation below permits `C=333320`. In particular the number of blocks in this range with at most `p` exceptional gaps is at most `C d(K+1)(p+1)`. For any fixed positive proportion `η`, at least a proportion `1−η` of these exponents have `B_v(K)+1 ≥ η(J+1)/(C d(K+1))`. This is a count of separate large gaps. Positive logarithmically averaged mass in the large gaps alone permits that mass to concentrate in a bounded number of gaps per block.
 
 ## Signed tickets from all smooth stretches
 
@@ -40,7 +40,9 @@ At one scale the unused stretches contribute at most `(32r+256d+32)/m` to the su
 
 Here `2u−3s≤−J/2+2`, so these errors total `O(d+1)` uniformly. Partition the exponents from `J` to `2J` into at most five intervals of width at most `⌈J/4⌉` and sum. The result is `Σ_v Σ_stretches(ℓ/m)² ≪ d(K+1)`.
 
-There are at most `B+1` smooth stretches when `B=B_v(K)`. For `B≤m/2`, Cauchy–Schwarz gives `Σ(ℓ/m)² ≥ (1−B/m)²/(B+1) ≥ 1/[4(B+1)]`. For `B>m/2`, use `1/(B+1)≤2/m`. These inequalities prove the stated bound.
+An explicit bound uses just two pieces, `J≤v≤⌊3J/2⌋` and `⌊3J/2⌋<v≤2J`. Both have `2u≤3s`, hence `r_s≤2^s`. Within each piece `Σ r/m≤2` and `Σ 1/m≤2`. The contribution of short stretches is at most `512d+128`. The contribution of long stretches is at most `8192d(4K+1)`.
+
+There are at most `B+1` smooth stretches when `B=B_v(K)`. For `B≤m/2`, Cauchy–Schwarz gives `Σ(ℓ/m)² ≥ (1−B/m)²/(B+1) ≥ 1/[4(B+1)]`. For `B>m/2`, use `1/(B+1)≤2/m`. These inequalities prove the stated bound, with each piece contributing at most `32768d(4K+1)+2048d+516`. Twice this number is at most `333320d(K+1)` for all `d≥1` and `K≥0`.
 
 Choosing `p` fixed also gives `O_(d,K,p)(log(2+V))` exceptional exponents through `V` by dividing the exponent interval into dyadic pieces. Thus `B_v(K)→∞` in density for each fixed `K`. An ordinary-integer sequence need not converge outside a single fixed exceptional set by this calculation alone, although a density-one subsequence follows by a diagonal selection.
 
