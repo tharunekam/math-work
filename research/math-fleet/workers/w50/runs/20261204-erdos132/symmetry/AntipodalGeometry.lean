@@ -67,7 +67,7 @@ theorem spectrum_descends (A : Finset Plane) (symm : ClosedUnderNeg A) (all : Al
 radius there is no possible shorter positive radius; at the larger one the
 two candidate squared distances would have the wrong sum. -/
 private theorem same_or_opposite {A : Finset Plane} (symm : ClosedUnderNeg A)
-    (all : AllAntipodal A) {a : ℝ} (pa : 0 < a)
+    (all : AllAntipodal A) {a : ℝ} (_pa : 0 < a)
     (levels : ∀ r ∈ radii A, r = a ∨ r = 3*a)
     {x y : Plane} (hx : x ∈ A) (hy : y ∈ A) (posx : 0 < radiusSq x)
     (same : radiusSq x = radiusSq y) : x = y ∨ x = -y := by
@@ -79,7 +79,7 @@ private theorem same_or_opposite {A : Finset Plane} (symm : ClosedUnderNeg A)
   have vs : v < radiusSq x := by linarith only [same,eq,pu]
   rcases levels _ (radius_mem hx posx) with h|h <;>
     rcases levels u hu with i|i <;> rcases levels v hv with j|j <;>
-    linarith only [eq,same,us,vs,h,i,j,pa]
+    linarith only [eq,same,us,vs,h,i,j,_pa]
 
 /-- A nontrivial set with only antipodal lengths cannot contain its center. -/
 private theorem center_absent {A : Finset Plane} (all : AllAntipodal A)

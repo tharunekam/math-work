@@ -16,11 +16,23 @@ theorem two_rare (A : Finset Plane) (symm : ClosedUnderNeg A) (m : ℕ)
     2 ≤ (rareDistances A).card := by
   classical
   by_contra! few
-  have total := Erdos132.FrequencyBudget.distinct_lt_rare_add_half A (by omega)
-  have spectrum : (A.offDiag.image (fun p => dist p.1 p.2)).card = m := by omega
+  let D := A.offDiag.image (fun p => dist p.1 p.2)
+  have manyD : m ≤ D.card := by
+    refine many.trans (Finset.card_le_card ?_)
+    intro t ht
+    simpa only [D,mem_image,mem_offDiag] using ht
+  have total : D.card < (rareDistances A).card + A.card/2 := by
+    refine lt_of_le_of_lt (Finset.card_le_card ?_)
+      (Erdos132.FrequencyBudget.distinct_lt_rare_add_half A (by omega))
+    intro t ht
+    simpa only [D,mem_image,mem_offDiag] using ht
+  have spectrum : D.card = m := by omega
   obtain ⟨d,hd⟩ := card_pos.mp (show 0 < (rareDistances A).card by omega)
   obtain ⟨one,rest⟩ := Erdos132.FrequencyBudget.even_saturated_counts A m
-    (by omega) num spectrum d hd (by omega)
+    (by omega) num (by
+      refine Eq.trans (congrArg Finset.card ?_) spectrum
+      ext t
+      simp only [D,mem_image,mem_offDiag]) d hd (by omega)
   have all : AllAntipodal A := by
     intro x hx y hy diff
     have realized : dist x y ∈ A.offDiag.image (fun p => dist p.1 p.2) :=
