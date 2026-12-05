@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {inflateSync} from 'node:zlib';
+import {deflateSync, inflateSync} from 'node:zlib';
 
 const here=dirname(fileURLToPath(import.meta.url));
 const [groupsArg,outputArg,dataArg,geomArg,maskArg,cosetArg,physicalArg,conditionalGroupDir]=process.argv.splice(2);
@@ -77,6 +77,7 @@ assert.equal(spaces.length,121);assert.equal(seen.size,2187);
 const compatibleTemplates=templateBank.balanced.map((T,k)=>({T,k})).filter(({T})=>T[0]===3);
 for(const {T}of compatibleTemplates)for(const d of [1,4,5])assert.equal(T[localDirs.indexOf(d)],3);
 const result={specimen:323,condition:[1297,1834],forced_line:{axes:dirsS,sum:850},stage45_mask_pin:'53d51052e89490aabb2918258417a54f1c5aa195',absolute_sha256:digest(commonNeg),common_delta_sha256:deltas.map(digest),canonical_label_sha256:digest(groupBytes),source_fragment_sha256:digest(src),dimension_three_hosts:spaces.length,all_balanced_templates:templateBank.balanced.length,templates_matching_forced_line:compatibleTemplates.length,physical_rows:physicalArg?'included':'not supplied',conditional_groups:conditionalGroupDir?'included':'not supplied',models:[]};
+const projectedModels=[];
 for(const prior of signedSamples){
   const m=prior.template,fullMeta=read('signed1834-'+m+'-full-45-mask.json',maskDir);
   const full=decode(fullMeta);
@@ -196,7 +197,48 @@ for(const prior of signedSamples){
     }
   }
   const forcedCells=allPhysical.length?[...allPhysical[0]].filter(([d,t])=>allPhysical.every(table=>table.get(d)===t)).sort((x,y)=>x[0]-y[0]):[];
+  projectedModels.push({model:m,full,fixed,possible:new Set(allPhysical.flatMap(M=>[...M].filter(([,t])=>t>0).map(([d,t])=>n*d+t))),holeProjection});
   result.models.push({template:m,conditional_groups_sha256:conditionGroupsDigest,forced_cells:forcedCells,hole_850_options:[...holeProjection].sort((x,y)=>x[0]-y[0]),existing_basis:prior.basis,mask_sha256:digest(full),conditional_flags_sha256:flags?digest(flags):null,checkpoints,survivors,remaining_spaces:survivors.length,remaining_tables:survivors.reduce((s,o)=>s+o.templates.length,0)});
 }
+// A long orbit whose 2-space meets U has a known nonshort axis (possibly its hole)
+// in common with U. Its unique vector plane must then be the compulsory host.
+const uDirs=[271,850,1121,1308];
+const closureLines=new Map();
+for(const q of uDirs)for(let a=1;a<n;a++)if(a===rep[a] && a!==q){
+  const L=[q,a,rep[add(q,a)],rep[sub(q,a)]].sort((x,y)=>x-y);
+  closureLines.set(L.join('.'),L);
+}
+assert.equal(closureLines.size,1453);
+const sharedDelta=Buffer.alloc(commonNeg.length),individual=projectedModels.map(()=>Buffer.alloc(commonNeg.length));
+const counts=projectedModels.map(()=>({eligible:0,represented:0,removed:0}));
+const byLineRole={hole_in_U:0,arm_in_U:0,span_U:0};
+let previouslyEligible=0, commonRemoved=0;
+const set=(mask,d,s)=>{const i=d*n+s;mask[i>>3]|=1<<(i%8);};
+for(const L of closureLines.values())for(const hole of L)for(const t of [hole,neg[hole]]){
+  const arms=L.filter(d=>d!==hole);assert.equal(arms.length,3);
+  let eligible=false,possible=false;
+  for(const [j,M] of projectedModels.entries()){
+    const can=M.possible.has(n*arms[0]+t);
+    assert(arms.every(a=>M.possible.has(n*a+t)===can));
+    const passes=M.fixed.get(hole)!==0&&arms.every(a=>(!M.fixed.has(a)||M.fixed.get(a)===t)&&!has(M.full,a,t));
+    if(can)assert(passes,'a represented long orbit cannot fail the earlier constraints');
+    if(!passes)continue;
+    eligible=true;counts[j].eligible++;
+    if(can){counts[j].represented++;possible=true;}
+    else{counts[j].removed++;for(const a of arms)set(individual[j],a,t);}
+  }
+  if(eligible)previouslyEligible++;
+  if(eligible&&!possible){
+    commonRemoved++;for(const a of arms)set(sharedDelta,a,t);
+    byLineRole[L.every(a=>uDirs.includes(a))?'span_U':uDirs.includes(hole)?'hole_in_U':'arm_in_U']++;
+  }
+}
+function packed(raw){
+  let bits=0;for(let b of raw)while(b){bits++;b&=b-1;}
+  return {cells:bits,bitmask_sha256:digest(raw),bitmask_zlib_base64:deflateSync(raw,{level:9}).toString('base64')};
+}
+const shared=packed(sharedDelta);assert.equal(shared.cells,3*commonRemoved);
+const holes=new Set(projectedModels.flatMap(m=>[...m.holeProjection.keys()]));
+result.nonnative_and_native_projection={basis_point_directions:uDirs,projective_lines_examined:closureLines.size,long_signed_orbits_examined:8*closureLines.size,previously_eligible_in_either_model:previouslyEligible,common_new_long_orbits:commonRemoved,role_counts:byLineRole,common_delta:shared,model_deltas:counts.map((count,j)=>({model:projectedModels[j].model,...count,delta:packed(individual[j])})),distinct_surviving_totals_D850:holes.size,totals_D850_selecting_sole_prior_template:projectedModels.map(M=>({model:M.model,totals:[...M.holeProjection.keys()].filter(t=>projectedModels.every(O=>O===M||!O.holeProjection.has(t))).sort((a,b)=>a-b)}))};
 writeFileSync(outputArg,JSON.stringify(result)+'\n');
 for(const o of result.models)console.log(JSON.stringify({model:o.template,checkpoints:o.checkpoints,remaining_spaces:o.remaining_spaces,remaining_tables:o.remaining_tables}));
