@@ -8,7 +8,9 @@ The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has o
 \[
 4N(d-n/2)^2 \le nN+E_0 .
 \]
-Thus an unconditional proof would follow from exhibiting, in each sufficiently large dimension, an extremal graph with \(E_0=o(n^2 2^n)\). It would also follow from another bound forcing \(d/n\le 1/2+o(1)\). The square-count estimate uses the existing R2 reduction of @sanchan. A second canonical bridge proves the one-half bound for graphs invariant under enough coordinate exchanges. The zero-exit full command logs, pins, source hashes and Lean axiom readback are in `receipts/47468534026.json`. The upstream main commit `d7c105dc7228f6f856b40d08f846b2e3b92690e4` still pins formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and its R2 blob is unchanged from the verified base.
+Thus an unconditional proof would follow from exhibiting, in each sufficiently large dimension, an extremal graph with \(E_0=o(n^2 2^n)\). It would also follow from another bound forcing \(d/n\le 1/2+o(1)\). The square-count estimate uses the existing R2 reduction of @sanchan. The verified `reduce_to_many_empty_faces` has the exact target `type_of% @Erdos86.erdos_86`. It suffices to rule out a graph at density at least one half plus ε for which the rooted empty-square count is at least \(2\varepsilon^2 n^2 2^n\). This obligation is now the sole placeholder in the draft. See `receipts/47470208509.json` for the command and its zero exit status.
+
+A second canonical bridge proves the one-half bound for graphs invariant under enough coordinate exchanges. The zero-exit full command logs, pins, source hashes and Lean axiom readback are in `receipts/47468534026.json`. The upstream main commit `d7c105dc7228f6f856b40d08f846b2e3b92690e4` still pins formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and its R2 blob is unchanged from the verified base.
 
 ## Finite evidence on the remaining structural question
 
