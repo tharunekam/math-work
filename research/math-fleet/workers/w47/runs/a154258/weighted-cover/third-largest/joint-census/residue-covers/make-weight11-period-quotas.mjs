@@ -104,26 +104,31 @@ function trial(d,H,small){
  return out;
 }
 
-const directory=path.dirname(fileURLToPath(import.meta.url));
-const read=name=>JSON.parse(fs.readFileSync(path.join(directory,name),"utf8"));
-const hints=read("trial-hints.json"),previous=read("weight10-period-quotas.json");
-const old=allParts(directCases(10,hints).cases),base=directCases(11,hints).cases,derived=allParts(base);
-const known=new Map(previous.groups.map(r=>[r.period,r]));
-const primes=smallPrimes(1000000),periods=Object.keys(derived.pieces).map(Number).sort((a,b)=>a-b);
-let tried=previous.tested_candidate_primes;
-const groups=periods.map(d=>{
-  if(known.has(d)) {
-    if(old.pieces[d]!==derived.pieces[d])throw Error("inherited group mismatch");
-    return known.get(d);
+
+export {smallPrimes, maximalConductors, directCases, allParts, trial};
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const directory=path.dirname(fileURLToPath(import.meta.url));
+  const read=name=>JSON.parse(fs.readFileSync(path.join(directory,name),"utf8"));
+  const hints=read("trial-hints.json"),previous=read("weight10-period-quotas.json");
+  const old=allParts(directCases(10,hints).cases),base=directCases(11,hints).cases,derived=allParts(base);
+  const known=new Map(previous.groups.map(r=>[r.period,r]));
+  const primes=smallPrimes(1000000),periods=Object.keys(derived.pieces).map(Number).sort((a,b)=>a-b);
+  let tried=previous.tested_candidate_primes;
+  const groups=periods.map(d=>{
+    if(known.has(d)) {
+      if(old.pieces[d]!==derived.pieces[d])throw Error("inherited group mismatch");
+      return known.get(d);
+    }
+    const row=trial(d,BigInt(derived.pieces[d]),primes);
+    tried+=row.checked;delete row.checked;return row;
+  });
+  const index=new Map(periods.map((d,i)=>[d,i])),cases={};
+  for(const [m,ds] of Object.entries(derived.members)){
+    const ids=ds.map(d=>index.get(d)),q=ids.reduce((s,i)=>s+groups[i].quota,0);
+    if(q>base[m].quota)throw Error("quota increased");
+    cases[m]={quota:q,original_quota:base[m].quota,groups:ids};
   }
-  const row=trial(d,BigInt(derived.pieces[d]),primes);
-  tried+=row.checked;delete row.checked;return row;
-});
-const index=new Map(periods.map((d,i)=>[d,i])),cases={};
-for(const [m,ds] of Object.entries(derived.members)){
-  const ids=ds.map(d=>index.get(d)),q=ids.reduce((s,i)=>s+groups[i].quota,0);
-  if(q>base[m].quota)throw Error("quota increased");
-  cases[m]={quota:q,original_quota:base[m].quota,groups:ids};
+  const result={weight:11,distinct_groups:groups.length,trial_limit:1000000,candidate_period_multiple:500000,tested_candidate_primes:tried,groups,cases};
+  process.stdout.write(JSON.stringify(result)+"\n");
 }
-const result={weight:11,distinct_groups:groups.length,trial_limit:1000000,candidate_period_multiple:500000,tested_candidate_primes:tried,groups,cases};
-process.stdout.write(JSON.stringify(result)+"\n");
