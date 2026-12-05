@@ -24,10 +24,15 @@ function auditModel(V,c,opt={}){
  if(index===1&&B.ratio>1.13)break;}
  if(d>=primes.length||nodes>2000)throw Error("open "+[c.M,c.p,JSON.stringify(fixed),B.ratio]);const p=primes[d];
  for(let a=0;a<p;a++)go({...fixed,[p]:a},d+1);}
- go({},0);return{p:c.p,M:c.M,samples:V.length,nodes,leaves,min};}
+ if (opt.firstResidue === undefined) go({},0);
+ else {
+   if (primes[0]!==3 || ![0,1,2].includes(opt.firstResidue)) throw Error("invalid initial residue");
+   go({3:opt.firstResidue},1);
+ }
+ return{p:c.p,M:c.M,samples:V.length,nodes,leaves,min};}
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const read = name => JSON.parse(fs.readFileSync(path.join(directory, name), "utf8"));
-const [domain,M,p] = process.argv.slice(2);
+const [domain,M,p,initial] = process.argv.slice(2);
 if (!["compact","extended"].includes(domain)) throw Error("specify compact or extended, conductor, parity");
 const model = read(domain === "compact" ? "weight11-compact-audit-models.json" : "weight11-hard-sector-input.json")[p+"-"+M];
 if (!model) throw Error("unknown conductor and parity");
@@ -40,4 +45,5 @@ else {
     grid = g.V.slice(0,g.old+w.prefix).filter((_,i)=>!excluded.has(i));
     if (grid.length!==w.samples) throw Error("certified sample mismatch");
 }
-console.log(JSON.stringify(auditModel(grid,model)));
+const first = initial===undefined ? undefined : Number(initial);
+console.log(JSON.stringify({first_residue:first??null,...auditModel(grid,model,{firstResidue:first})}));
