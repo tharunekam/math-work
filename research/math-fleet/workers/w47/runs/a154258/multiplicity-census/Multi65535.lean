@@ -1,6 +1,8 @@
 module
 prelude
+import all Init.Data.Array.Basic
 public import MultiplicityLayers
+public import AscendingShifts
 public import CorePrefix
 public import BitData65535
 
@@ -17,7 +19,8 @@ set_option maxHeartbeats 0
 set_option exponentiation.threshold 1200000
 
 theorem checked_rows : rows.all Core.rowTest = true := by decide +kernel
-theorem checked_distinct : (rows.map Prod.fst).Nodup := by decide +kernel
+theorem checked_distinct : (rows.map Prod.fst).Nodup :=
+  nodup_of_ascending _ (by decide +kernel)
 theorem checked_masks : ∀ i : Fin 6,
     ((cover[i.val+1] ||| (2^(lower i)-1)) &&& cap) = cap := by decide +kernel
 end A154258.Bits.Multiplicity.Bound65535
