@@ -62,6 +62,34 @@ def verify_hinge_identities(width):
             assert actual == max(k - t, 0)
 
 
+def classify_interval_steps():
+    counts = {"equal": 0, "already": 0, "eventual": 0, "impossible": 0}
+    exceptional = {}
+    for n in range(1, 61):
+        for p in (3, 5, 7, 11, 13, 17, 19, 23):
+            if n % p == 0:
+                continue
+            old = direct_histogram(n, range(p - 1), p)
+            new = direct_histogram(n * p, range(p), p)
+            scaled = [b - p * a for a, b in zip(old, new)]
+            moments = binomial_totals(scaled)
+            assert moments[:2] == [0, 0]
+            if not any(moments):
+                status = "equal"
+            elif all(sum((k - t) * scaled[k] for k in range(t + 1, p + 1)) >= 0
+                     for t in range(1, p)):
+                status = "already"
+            else:
+                end = max(j for j, d in enumerate(moments) if d)
+                status = ("eventual" if all(d > 0 for d in moments[2:end + 1])
+                          else "impossible")
+                exceptional[n, p] = status
+            counts[status] += 1
+    assert counts == {"equal": 105, "already": 316, "eventual": 1, "impossible": 1}
+    assert exceptional == {(21, 11): "eventual", (42, 23): "impossible"}
+    return counts
+
+
 def verify_obstruction():
     old = direct_histogram(42, range(22), 23)
     new = direct_histogram(966, range(23), 23)
@@ -108,6 +136,7 @@ def verify_sparse_step():
 
 
 if __name__ == "__main__":
+    print("Interval prime insertions:", classify_interval_steps())
     verify_obstruction()
     verify_hinge_identities(32)
     print(f"{verify_shapes()} shape/modulus/prime-set histograms verified by gcd")
