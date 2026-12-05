@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.Hom.Defs
+import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 import Mathlib.Tactic.Ring
 
 namespace Erdos132.FieldTrilateration
@@ -45,7 +47,7 @@ theorem independent {g : Form K} {a b c : K × K}
   intro vanishes
   rcases mul_eq_zero.mp vanishes with bad|bad <;> simp [bad] at nonzero
 
-private def rhs (g : Form K) (a b : K × K) (r s : K) := norm g b-norm g a+r-s
+def rhs (g : Form K) (a b : K × K) (r s : K) := norm g b-norm g a+r-s
 
 /-- Cramer's rule in the Gram coordinates used by the exact orbit enumerator. -/
 def reconstruct (g : Form K) (a b c : K × K) (r s t : K) : K × K :=
