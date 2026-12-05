@@ -6,7 +6,7 @@ There is an absolute constant \(c_*>0\) with the following property. If \(m=k+g\
 \]
 Either dimension may be used as \(m\). In particular this is a dimension-independent disk when the smaller surplus is bounded, including gap one and an arbitrary other dimension. Combined with the earlier inverse-log disk this improves coverage at the two ends of the surplus range. It does not supply one constant when both surpluses tend to infinity and are sublinear.
 
-We use the established marked prefix estimate, exactly as at the start of `FINITE_HORIZON_INVERSE_LOG_DISK.md`: with \(J=\lfloor m/48\rfloor\), at sufficiently small absolute \(|u|\) the genuine degree-\(\le J\) incoming polynomial \(E_J(y)\) has all roots outside \(|y|\le1/3\). All prices up to this time are the matching prices. In the argument below take \(k\) larger than an absolute constant and \(g\le\delta k\) for a sufficiently small absolute \(\delta\). The complementary cases are handled at the end. We have \(k/50\le J\le k/24\), \(b=k-J\), \(B=b-1\), \(B/n\le49/50\), and \(k/B\le2\). Write \(a=mu/k\), \(\alpha=1-a\), \(\lambda=1/\alpha\), and \(x=g\lambda\). Subsequent absolute smallness requirements on \(|a|\) are simultaneous and dimension-independent.
+We use the established `UNIFORM_MARKED_PREFIX_CLUSTER.md` estimate: with \(J=\lfloor m/48\rfloor\), at \(|u|\le1/512\) the genuine degree-\(\le J\) incoming polynomial \(E_J(y)\) has all roots outside \(|y|\le1/3\). All prices up to this time are the matching prices. In the argument below take \(k\) larger than an absolute constant and \(g\le\delta k\) for a sufficiently small absolute \(\delta\). The complementary cases are handled at the end. We have \(k/50\le J\le k/24\), \(b=k-J\), \(B=b-1\), \(B/n\le49/50\), and \(k/B\le2\). Write \(a=mu/k\), \(\alpha=1-a\), \(\lambda=1/\alpha\), and \(x=g\lambda\). Subsequent absolute smallness requirements on \(|a|\) are simultaneous and dimension-independent.
 
 ## The exact cutoff decomposition
 
@@ -18,7 +18,7 @@ The actual conditional interaction in rescaled time is
 \[
        \exp\!\left\{a\lambda\int_0^L A(v)\frac{R(v)}{n-R(v)}\,dv\right\}.
 \]
-Let \(Z(q)\) be its expectation under the independent complex site measures just described, each divided by its total mass. Let \(Z(0)\) use an infinite cutoff and baseline birth density \(\lambda e^{-\lambda S}\), with full exponential lifetimes. Apart from explicit nonzero scalar factors, the physical answer is precisely
+Let \(Z(q)\) be its expectation under the independent complex site measures just described, each divided by its total mass. Let \(Z(0)\) use an infinite cutoff and baseline birth density \(\lambda e^{-\lambda S}\), with full exponential lifetimes. The physical answer is the following integral multiplied by the explicit nonzero scalar \(B(g,b)^{-1}\lambda^{b+1}\):
 \[
  \int_0^1 q^{x-1}(1-q)^{b-1}(1-aq)
      E_J\!\left((a/\alpha)(1-q)\right) Z(q)\,dq. \tag{1}
