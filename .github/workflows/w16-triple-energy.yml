@@ -1,11 +1,11 @@
-name: W16 punctured sign-table energy and exterior triples
+name: W16 finite graph neighborhoods and sign-table discrepancy
 on:
   push:
     branches: [research/math-fleet/w16]
     paths:
       - '.github/workflows/w16-triple-energy.yml'
-      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/Ramsey*Energy.lean'
-      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyExteriorTriple.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_family.py'
 permissions:
   contents: read
 jobs:
@@ -24,8 +24,8 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/Ramsey*Energy.lean
-            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyExteriorTriple.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/*.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_family.py
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -51,38 +51,18 @@ jobs:
           "$HOME/.elan/bin/elan" run "$LEAN_TOOLCHAIN" lean --version | tee result/lean-version.txt
           grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' result/lean-version.txt
           printf '%s\n' "$GITHUB_SHA" > result/source-commit.txt
-      - name: Compile and audit all nine theorems
+      - name: Compile the 27 modules and audit every declared result
         run: |
-          python3 - <<'PY'
-          import hashlib,json,os,pathlib,re,subprocess
-          root=pathlib.Path.cwd(); packet=root/'evidence'/os.environ['PACKET']; out=root/'result'; build=root/'build'
-          lean=subprocess.check_output([str(pathlib.Path.home()/'.elan/bin/elan'),'which','lean'],cwd=root/'formal',text=True).strip()
-          records={}
-          for module in ['RamseyTripleEnergy','RamseyPuncturedEnergy','RamseyExteriorTriple']:
-              src=packet/(module+'.lean');result=build/(module+'.olean');data=src.read_bytes()
-              cmd=[lean,'-j1','-DwarningAsError=true','--json','--root='+str(packet),'-o',str(result),str(src)]
-              p=subprocess.run(cmd,env=dict(os.environ,LEAN_PATH=str(build)),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=240)
-              log=out/(module+'.log');log.write_bytes(p.stdout)
-              rows=[json.loads(x) for x in p.stdout.splitlines() if x.startswith(b'{')]
-              errors=[x['data'] for x in rows if x.get('severity') in ('error','warning')]
-              names=re.findall(r'^#print axioms (.+)$',data.decode(),re.M)
-              audits={}
-              for x in rows:
-                  d=x.get('data','')
-                  for t in names:
-                      if d.startswith("'"+t+"' depends on axioms:"):
-                          m=re.search(r'\[([^\]]*)\]',d)
-                          if m: audits[t]=[k.strip() for k in m[1].split(',') if k.strip()]
-                      elif d=="'"+t+"' does not depend on any axioms": audits[t]=[]
-              ok=(p.returncode==0 and not errors and result.exists() and len(names)==3 and set(audits)==set(names) and all(set(v)<={'propext','Classical.choice','Quot.sound'} for v in audits.values()))
-              records[module]=dict(accepted=ok,exit_code=p.returncode,command=cmd,source_sha256=hashlib.sha256(data).hexdigest(),diagnostics=errors,axioms=audits,log_sha256=hashlib.sha256(p.stdout).hexdigest())
-              (out/'receipt.json').write_text(json.dumps(dict(commit=os.environ['GITHUB_SHA'],lean=(out/'lean-version.txt').read_text().strip(),modules=records),indent=2)+'\n')
-              print(module,ok,errors,flush=True)
-              if not ok: raise SystemExit(1)
-          PY
+          set -euo pipefail
+          lean=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          python3 "evidence/$PACKET/check_family.py" --lean "$lean" --commit "$GITHUB_SHA" --source "evidence/$PACKET" --output result
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: w16-exterior-triple-${{ github.sha }}
-          path: result/
+          path: |
+            result/receipt.json
+            result/logs/
+            result/lean-version.txt
+            result/source-commit.txt
           retention-days: 30
