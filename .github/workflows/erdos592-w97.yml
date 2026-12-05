@@ -1,4 +1,4 @@
-name: Erdős 592 subdivision verification
+name: Erdős 592 ordinal verification
 
 on:
   push:
@@ -13,6 +13,8 @@ on:
       - research/lefttosolve/Erdos592.erdos_592/w97/W97ProfileDiscrepancies.lean
       - research/lefttosolve/Erdos592.erdos_592/w97/W19CubicCofinalSlices.lean
       - research/lefttosolve/Erdos592.erdos_592/w97/W19CubicSubsequence.lean
+      - research/lefttosolve/Erdos592.erdos_592/w97/W19RankSparsify.lean
+      - research/lefttosolve/Erdos592.erdos_592/w97/W19CubicRowRankGap.lean
 
 permissions:
   contents: read
@@ -94,6 +96,18 @@ jobs:
           stage_source W19CubicFiniteDegrees W19CubicFiniteDegrees
           stage_source W19CubicLocalProfiles W19CubicLocalProfiles
           stage_source W19CubicCofinalSlices W19CubicCofinalSlices
+          stage_source W19RankSparsify W19RankSparsify
+          cat > "$packet/drafts/W19RankSparsifyAudit.lean" <<'LEAN'
+          import W19RankSparsify
+          #print axioms W97RankSparsify.sparsify
+          LEAN
+          git -C evidence add --sparse -- "$RUN_DIR/drafts/W19RankSparsifyAudit.lean"
+          stage_source W19CubicRowRankGap W19CubicRowRankGap
+          cat > "$packet/drafts/W19CubicRowRankGapAudit.lean" <<'LEAN'
+          import W19CubicRowRankGap
+          #print axioms W97CubicRowRankGap.independent_of_row_rank_gap
+          LEAN
+          git -C evidence add --sparse -- "$RUN_DIR/drafts/W19CubicRowRankGapAudit.lean"
           cat > "$packet/drafts/W19CubicCofinalSlicesAudit.lean" <<'LEAN'
           import W19CubicCofinalSlices
           #print axioms W97CubicCofinalSlices.late_slice
@@ -134,7 +148,7 @@ jobs:
           git -C evidence add --sparse -- "$RUN_DIR/drafts/W19ProfileDiscrepanciesAudit.lean"
           git -C evidence -c user.name="Lean verification" -c user.email="ci@localhost" commit -m "Bind the exact candidates and audits to pinned W19 inputs"
           cat > request.json <<'JSON'
-          {"roots": ["W19CofinalSparseRows", "W19CubicFiniteDegrees", "W19CubicLocalProfiles", "W19ProfileDiscrepancies", "W19CubicCofinalSlices", "W19CubicSubsequence"], "draft_modules": ["W19CofinalSparseRows", "W19CubicFiniteDegrees", "W19CubicLocalProfiles", "W19ProfileDiscrepancies", "W19CubicForwardProfiles", "W19ForwardProfiles", "W19CubicCofinalSlices", "W19CubicSubsequence"]}
+          {"roots": ["W19RankSparsify", "W19CubicRowRankGap"], "draft_modules": ["W19CofinalSparseRows", "W19CubicFiniteDegrees", "W19CubicLocalProfiles", "W19ProfileDiscrepancies", "W19CubicForwardProfiles", "W19ForwardProfiles", "W19CubicCofinalSlices", "W19CubicSubsequence", "W19RankSparsify", "W19CubicRowRankGap"]}
           JSON
           python3 -I "$packet/remote-check/check.py" \
             --run-dir "$packet" --formal "$GITHUB_WORKSPACE/formal" \
