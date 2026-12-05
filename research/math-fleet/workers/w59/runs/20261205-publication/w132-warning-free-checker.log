@@ -1,0 +1,36 @@
+2026-12-05T10:39:54.4511525Z ##[group]Run set -euo pipefail
+2026-12-05T10:39:54.4512008Z set -euo pipefail
+2026-12-05T10:39:54.4512446Z lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+2026-12-05T10:39:54.4512919Z toolchain=$(dirname "$(dirname "$lean_bin")")
+2026-12-05T10:39:54.4513352Z base="$RUNNER_TEMP/w132-rootfs"
+2026-12-05T10:39:54.4513714Z out="$RUNNER_TEMP/w132-out"
+2026-12-05T10:39:54.4514114Z mkdir -p "$base"/{usr,etc,tmp,repo,out} "$out"
+2026-12-05T10:39:54.4514682Z for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+2026-12-05T10:39:54.4515230Z tar -C "$base" -cf - . | docker import - w132-lts-rootfs:local >/dev/null
+2026-12-05T10:39:54.4515913Z printf '%s\n' "bash /repo/tools/check.sh proofs/$TARGET.lean /out/verdict.json" >result/command.txt
+2026-12-05T10:39:54.4516436Z rc=0
+2026-12-05T10:39:54.4516967Z timeout -k 20 6800 docker run --rm --network none --read-only --cap-drop ALL \
+2026-12-05T10:39:54.4517631Z   --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+2026-12-05T10:39:54.4518199Z   --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+2026-12-05T10:39:54.4518675Z   -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+2026-12-05T10:39:54.4519187Z   -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+2026-12-05T10:39:54.4519695Z   -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+2026-12-05T10:39:54.4520453Z   -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+2026-12-05T10:39:54.4521133Z   -w /repo w132-lts-rootfs:local bash /repo/tools/check.sh "proofs/$TARGET.lean" /out/verdict.json \
+2026-12-05T10:39:54.4521711Z   >result/checker.log 2>&1 || rc=$?
+2026-12-05T10:39:54.4522083Z cat result/checker.log
+2026-12-05T10:39:54.4522544Z printf '%s\n' "$rc" > result/checker.exit
+2026-12-05T10:39:54.4522926Z cp -a "$out/." result/
+2026-12-05T10:39:54.4523256Z test "$rc" = 0
+2026-12-05T10:39:54.4523781Z jq -e --arg file "proofs/$TARGET.lean" '.file == $file and .verdict == "accepted"' result/verdict.json
+2026-12-05T10:39:54.4524399Z jq -e '(.log | contains("warning:") | not)' result/verdict.json
+2026-12-05T10:39:54.4524923Z cmp "canonical/proofs/$TARGET.lean" result/submission.lean
+2026-12-05T10:39:54.4552753Z shell: /usr/bin/bash -e {0}
+2026-12-05T10:39:54.4553130Z env:
+2026-12-05T10:39:54.4553529Z   TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H4
+2026-12-05T10:39:54.4554082Z   CANONICAL: 0e084ba59e0618ebbf4f271dc080d1a8fd7a082b
+2026-12-05T10:39:54.4554548Z   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T10:39:54.4554974Z   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-05T10:39:54.4555368Z ##[endgroup]
+2026-12-05T11:04:59.7680468Z true
+2026-12-05T11:04:59.7697102Z true
