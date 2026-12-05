@@ -1,0 +1,62 @@
+name: W113 search for remaining regional certificates
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - .github/workflows/w113-vega13-search.yml
+      - research/math-fleet/workers/w113/search/solver.tar.xz.b64
+permissions:
+  contents: write
+concurrency:
+  group: w113-affine-partition
+  cancel-in-progress: false
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        cell: [0, 4, 8, 9, 12]
+        parity: [0, 1]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      H1_PARITY: ${{ matrix.parity }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/search/solver.tar.xz.b64
+            /research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/search-checkpoints/vega13-pareto-20261204T102409Z.tar.gz
+      - name: Verify search code and prior case partition
+        run: |
+          set -euo pipefail
+          mkdir -p solver corpus results
+          base64 -d research/math-fleet/workers/w113/search/solver.tar.xz.b64 > solver.tar.xz
+          echo 'e18c6f9d5b822a2680ac03148a2899545a1ee2d07f5a8813782641a3144dd156  solver.tar.xz' | sha256sum -c -
+          tar -xJf solver.tar.xz -C solver
+          packet=research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/search-checkpoints/vega13-pareto-20261204T102409Z.tar.gz
+          echo "4f9cdbb09c675df19368be999adef73d2e037d366e01706062cca109d9a9cc6d  $packet" | sha256sum -c -
+          tar -xzf "$packet" -C corpus
+          python3 -m venv "$RUNNER_TEMP/region-env"
+          "$RUNNER_TEMP/region-env/bin/pip" install numpy scipy sympy
+      - name: Search assigned regions and commit each new exact certificate
+        timeout-minutes: 100
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export H1_RESULTS="$GITHUB_WORKSPACE/results" H1_CORPUS="$GITHUB_WORKSPACE/corpus"
+          "$RUNNER_TEMP/region-env/bin/python" solver/policy/host_search.py ${{ matrix.cell }}
+      - name: Retain replayable results and remaining search state
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-cell${{ matrix.cell }}-part${{ matrix.parity }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
