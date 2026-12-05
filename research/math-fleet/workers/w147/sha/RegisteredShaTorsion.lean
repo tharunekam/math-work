@@ -36,7 +36,8 @@ def scaleRepresentative (n : ℕ) (c : locallyTrivialCocycles E) : locallyTrivia
   · have lc : IsLocallyConstant c.val := IsLocallyConstant.iff_isOpen_fiber.mpr c.property.1
     exact IsLocallyConstant.iff_isOpen_fiber.mp (lc.comp (fun P => n • P))
   · intro σ τ
-    rw [c.property.2.1, nsmul_add, map_nsmul]
+    simpa only [nsmul_add, map_nsmul] using
+      congrArg (fun P => n • P) (c.property.2.1 σ τ)
   · exact fun v => locallyTrivial_nsmul E c.val _ n (c.property.2.2.1 v)
   · exact fun v => locallyTrivial_nsmul E c.val _ n (c.property.2.2.2 v)
 
