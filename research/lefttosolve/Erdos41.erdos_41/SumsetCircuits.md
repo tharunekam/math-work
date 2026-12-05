@@ -21,3 +21,15 @@ For nonterminal \(X\) and positions \(0\le i<j\le d\), compute the set of contri
 Consequently an infinite \(B_3\) set whose usual base-\(b\) representations form a context-free language obeys \(A(N)=O_{A,b}((1+\log N)^3)\). Prefixing an arbitrary string of zeros preserves context-freeness, so one fixed grammar recognizes the padded representatives of every element up to the current height. In particular the Erdős 41 conclusion holds with an ordinary limit of zero throughout this class. In the opposite direction, a finite cubic-critical prefix of size at least \(cN^{1/3}\) requires \(R+T\gg_{b,c} N^{1/3}/(1+\log N)^3\) productions even when the grammar depends on the height and is only exact on that digit length.
 
 The finite lower bound applies to every B₃ prefix without a regularity hypothesis. The root remains open because its hypotheses supply no small union–sumset circuit or context-free grammar for the membership relation. A short unrestricted program that enumerates a row need not furnish a small circuit in this model. The chart construction is the usual binary context-free parsing recurrence. No claim of historical priority is made.
+
+### A linear bound for automata and a quadratic context-free example
+
+For a finite automaton with E transitions, the length-d layered graph computes each accepted contribution set by shifting an earlier state set by one weighted digit and taking unions. Empty entry states can be dropped. Allowing a final union over accepting states gives at most Ed plus the number of final states binary unions. A fixed automaton for the padded representations of a Sidon set therefore gives O(log N) elements below N. The powers of four reach this order for a B₃ set, since three copies of any digit position never carry in base four.
+
+The context-free class already contains a B₃ set with Θ((log N)²) elements. For i,j ≥ 0 take the base-four string
+
+    1 0^(4i) 1 0^(8j) 1 0^(4j) 1 0^(4i).
+
+A grammar is S → 1T, T → 0000T0000 | 1U1, U → 00000000U0000 | 1. The occupied positions, from right to left, are 4i, 4(i+j)+1, 4(i+3j)+2 and 4(2i+3j)+3. In a sum of three such numbers each digit is at most three. Sorting occupied positions by their residues modulo four thus gives the multisets of each of the four integer projections of the three input pairs, including multiplicities.
+
+The four linear forms have pairwise independent coefficient vectors. Take any one input pair on the left of a triple-sum equality. Its projection agrees with that of some input on the right in each of four directions. Two of the directions must pick the same one of the three right inputs. Equality in these independent directions recovers that very pair. Remove one occurrence on both sides and repeat, proving uniqueness of every unordered triple. Different pairs encode different numbers by the same decoding. The largest occupied position is 8i+12j+3, so triangular lattice-point counting gives the claimed quadratic logarithmic order. This separates automatic and context-free descriptions among B₃ sets without deciding the cubic versus quadratic logarithmic gap.
