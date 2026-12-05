@@ -1,0 +1,58 @@
+name: Stage the checked A323748 proof
+on:
+  workflow_call:
+permissions:
+  contents: write
+concurrency:
+  group: w162-stage-clean-a323748
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.repository == 'tharunekam/open-math-agents' && github.ref == 'refs/heads/ci/w162-stage-clean-a323748'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify and fast-forward the dedicated proof branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE_URL: https://raw.githubusercontent.com/tharunekam/math-work/18eca57b29688c88820cefabfbc881b28d02f458/research/math-fleet/workers/w162/publisher/clean-submission-bundle.json
+          TARGET_REF: refs/heads/batch/w162-a323748-r1-h2
+          BASE: 68abba4927296d3420959e39c4adab04c134eecb
+          HEAD_TO_STAGE: db89d91efa7ea92cddcf4603add8d60704ccdd84
+          TREE: 3ba908eefa7087e5c4fdcc299cb9d9b1812428c6
+          BLOB: dd6a494237771d755bcb16ff41ae6e4260fb5184
+          PROOF: proofs/oeis-a323748.R1.H2.lean
+          FILE_SHA256: 4c501e4a5b956618f20bd7cb327f73998a18a47435270143726cb81524de4a58
+          BUNDLE_SHA256: 963d5be53ad010bcf9c7acf9e50192fb7d76b01e37e7bc17e4a22913dd6d2909
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output bundle.json "$BUNDLE_URL"
+          jq -er .data bundle.json | base64 --decode > proof.bundle
+          printf '%s  %s\n' "$BUNDLE_SHA256" proof.bundle | sha256sum --check --status
+          gh auth setup-git --hostname github.com
+          git init --bare --quiet staging.git
+          cd staging.git
+          git remote add origin https://github.com/tharunekam/open-math-agents.git
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$TARGET_REF:refs/heads/observed-target"
+          observed=$(git rev-parse refs/heads/observed-target)
+          if [[ "$observed" == "$HEAD_TO_STAGE" ]]; then
+            echo "Verified commit already staged: $HEAD_TO_STAGE"
+            exit 0
+          fi
+          test "$observed" = "$BASE"
+          git bundle verify ../proof.bundle
+          git bundle unbundle ../proof.bundle
+          test "$(git show -s --format=%P "$HEAD_TO_STAGE")" = "$BASE"
+          test "$(git rev-parse "$HEAD_TO_STAGE^{tree}")" = "$TREE"
+          test "$(git rev-parse "$HEAD_TO_STAGE:$PROOF")" = "$BLOB"
+          git show "$HEAD_TO_STAGE:$PROOF" > ../proof.lean
+          printf '%s  %s\n' "$FILE_SHA256" ../proof.lean | sha256sum --check --status
+          diff=$(git diff --no-renames --name-status "$BASE" "$HEAD_TO_STAGE")
+          test "$diff" = "$(printf 'A\t%s' "$PROOF")"
+          git merge-base --is-ancestor "$BASE" "$HEAD_TO_STAGE"
+          # A verified direct parent and this lease admit just the intended fast-forward.
+          git push --atomic --force-with-lease="$TARGET_REF:$BASE" origin "$HEAD_TO_STAGE:$TARGET_REF"
+          test "$(git ls-remote --exit-code origin "$TARGET_REF" | cut -f1)" = "$HEAD_TO_STAGE"
+          printf 'Staged %s on %s\n%s\n' "$HEAD_TO_STAGE" "$TARGET_REF" "$diff"
