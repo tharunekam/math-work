@@ -7,6 +7,8 @@ function direct(P,D,left,right){
  for(let i=1;i<pre.length-1;i++)for(let t=0;t<P;t++){let bit=(x,t)=>Number((x>>BigInt(t))&1n);if(bit(pre[i],(t+1)%P)!==(bit(pre[i-1],t)^(bit(pre[i],t)|bit(pre[i+1],t))))throw Error('bad cell');checks++;}
  let firstNon21=rows.findIndex(w=>w!==((w>>21n)|((w&((1n<<21n)-1n))<<(Q-21n))));return {P,D,updatedWidth:rows.length-1,cellChecks:checks,leftPair:rows.slice(0,4).map(String),right:[left,right],firstNon21};
 }
-const data=direct(42,239,'1675039015935','2409122518016');
-if(data.cellChecks!==10164 || data.firstNon21!==202)throw Error('unexpected receipt');
-console.log(JSON.stringify(data));
+for(const [depth,a,b,cells,breakAt] of [[239,'1675039015935','2409122518016',10164,202],[386,'2027228359934','2356251067137',16338,167]]){
+  const data=direct(42,depth,a,b);
+  if(data.cellChecks!==cells || data.firstNon21!==breakAt)throw Error('unexpected validation');
+  console.log(JSON.stringify(data));
+}
