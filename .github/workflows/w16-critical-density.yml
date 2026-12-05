@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w16-critical-density.yml'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCritical*.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCubeFamily.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyNativeThreshold.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCycleGap.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCubeWalk.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_critical_density.py'
@@ -70,9 +71,10 @@ jobs:
           for mod in BinaryFibers RamseyTripleEnergy BinaryGraphCaps BinaryBent BinaryTripleException; do
             cp "prerequisite/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
-          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyCriticalNative; do
+          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyCriticalNative RamseySpliceTools RamseyPivotSplice RamseyNativeThreshold; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
+          cp "evidence/$RESEARCH/checkpoints/binary_local/pivot-drafts/RamseyPivotThreshold.lean" stage/
           sha256sum stage/*.lean > results/source.sha256
           cp formal/lake-manifest.json results/
       - name: Compile and audit the frozen Ramsey and switching modules

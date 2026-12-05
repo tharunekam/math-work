@@ -22,7 +22,11 @@ MODULES = {
     "RamseyCubeFamily": 1,
     "RamseyCriticalDensity": 4,
     "Support": 4,
-    "RamseyCriticalNative": 3
+    "RamseyCriticalNative": 3,
+    "RamseySpliceTools": 3,
+    "RamseyPivotSplice": 3,
+    "RamseyPivotThreshold": 3,
+    "RamseyNativeThreshold": 3
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
