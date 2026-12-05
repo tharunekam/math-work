@@ -67,16 +67,30 @@ jobs:
           export LEAN_PATH="$out:$(cd formal && lake env printenv LEAN_PATH)"
           sha256sum "$src"/OMAStatements/*.lean "$src"/*.lean | tee "$logs/sources.sha256"
           lean -R "$src" -o "$out/OMAStatements/S_mo_515077.olean" "$src/OMAStatements/S_mo_515077.lean" 2>&1 | tee "$logs/statement.log"
-          for source in "$src"/DistanceCertificate.lean "$src"/ModTwo.lean "$src"/RegisteredDistance.lean "$src"/RegisteredModTwo.lean; do
-            if test -f "$source"; then
-              name=$(basename "$source" .lean)
-              lean -R "$src" -o "$out/$name.olean" "$source" 2>&1 | tee "$logs/$name.log"
-              grep -E 'depends on axioms|does not depend on any axioms' "$logs/$name.log"
-              if grep -F 'sorryAx' "$logs/$name.log"; then exit 1; fi
-              if grep -E 'sorryAx|(^|[[:space:]])(sorry|admit|axiom)([[:space:]]|$)' "$source"; then exit 1; fi
+          compile_module() {
+            local name="$1" source="$src/$1.lean"
+            lean -R "$src" -o "$out/$name.olean" "$source" 2>&1 | tee "$logs/$name.log" || return 1
+            grep -E 'depends on axioms|does not depend on any axioms' "$logs/$name.log" || return 1
+            if grep -F 'sorryAx' "$logs/$name.log"; then return 1; fi
+            if grep -E 'sorryAx|(^|[[:space:]])(sorry|admit|axiom)([[:space:]]|$)' "$source"; then return 1; fi
+          }
+          result=0
+          compile_module DistanceCertificate || result=1
+          if test -f "$out/DistanceCertificate.olean"; then
+            compile_module ModTwo || result=1
+            compile_module RegisteredDistance || result=1
+          fi
+          if test -f "$out/RegisteredDistance.olean"; then
+            if test -f "$out/ModTwo.olean"; then
+              compile_module RegisteredModTwo || result=1
             fi
-          done
+            compile_module MatrixCoordinates || result=1
+            if test -f "$out/MatrixCoordinates.olean"; then
+              compile_module SmallLevels || result=1
+            fi
+          fi
           sha256sum "$out"/OMAStatements/*.olean "$out"/*.olean | tee "$logs/objects.sha256"
+          exit "$result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
