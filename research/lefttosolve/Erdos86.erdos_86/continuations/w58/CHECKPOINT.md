@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## Lean source for the finite augmentation theorem
+
+`research/math-fleet/workers/w58/augmentation/FreeEdgeAugmentation.lean` constructs a coloring of candidate edges and proves that an entire class can be added while keeping all forbidden faces incomplete. Its weighted theorem gives the 1/n guarantee when each edge belongs to fewer than n faces. Four declarations request axiom reports. Pinned compilation is pending. The unrestricted root remains open.
+
 ## Two finite configurations forced by a hypothetical counterexample
 
 A super-half limiting maximum forces every maximizing sequence to have positive combined frequency of a marked negative six-rim and a twelve-cycle obtained by detouring the four sides of an empty square on four separate axes. If few of the latter occur, low-detour vacancies have positive density. Thinning the local direction graphs at even and odd vertices then forces rooted conflict cliques of every fixed size, including the negative six-rim. This proves equivalence to the existence of a maximizing sequence avoiding both patterns asymptotically. The proof is mathematical and its finite components have replay logs. See `fixed_negative_cycle_obstruction.md`, `.js`, and `.json`.
