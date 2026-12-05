@@ -12,7 +12,7 @@
   "submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "updated_at": "2026-12-05T04:57:26Z",
+  "updated_at": "2026-12-05T05:01:52Z",
   "active_directions": [
     "dimension-six support-sensitive odd extraction and general bounded-row relations",
     "complete eight-odd Lean proof and positive-real bridge",
@@ -36,7 +36,7 @@
       "solver_timeout_seconds": 300
     }
   ],
-  "next_action": "PR207 merged. Generation 18 is replaying six remaining even-K (K,1,1,2,0) mixed families at candidate commit ef48076cfaed965050481c5be3b3566a773efb5c. Inspect hosted run 47481427509 before repeating work; if passed, reconcile the exact receipt and integrate a clean PR. Other three- and four-coordinate patterns, zero-pair rank three and ranks four and five remain open.",
+  "next_action": "PR207 and PR209 merged; three-coordinate (K,1,1,1,0) odd-K and (K,1,1,2,0) even-K are computationally excluded at arbitrary heights. (K,2,2,2,0) reduces by division by two to the three-unit class (parity forces K even then K/2 odd). Next classify remaining primitive three-coordinate patterns starting (K,1,1,3,0) with odd K, then larger support, zero-pair rank three and ranks four/five. Do not rerun completed families. Full Lean certification and universal theorem remain open.",
   "checked_supporting_work": [
     "integer and real finite-witness Lean checker",
     "attributed Arevalo 24-point Lean regression",
@@ -238,6 +238,15 @@
       "scope": "all-height rank-three short-pair three complementary unit coefficients; 12507 new exclusion instances, possibly overlapping",
       "whole_problem_solved": false,
       "catalog_acceptance": false
+    },
+    {
+      "pr": 209,
+      "url": "https://github.com/tharunekam/math-work/pull/209",
+      "merged_at": "2026-12-05T05:01:52Z",
+      "merge_commit": "1527a6a5d2902eb03bbe275d10505167624cf794",
+      "scope": "all-height rank-three short-pair mixed (K,1,1,2,0) three-coordinate family; 21415 additional exclusion instances, possibly overlapping",
+      "whole_problem_solved": false,
+      "catalog_acceptance": false
     }
   ],
   "fixed_result_27_positive": {
@@ -383,10 +392,25 @@
     "scope": "(K,1,1,2,0) for even K=2,4,6,8,10,12",
     "source_commit": "ef48076cfaed965050481c5be3b3566a773efb5c",
     "hosted_replay": "https://github.com/tharunekam/math-work/actions/runs/47481427509",
-    "state": "candidate_replay_started",
+    "state": "merged",
+    "patterns": 27489,
+    "degenerate": 618,
+    "previously_covered": 5456,
+    "graph_exclusions": 21362,
+    "hypergraph_exclusions": 53,
+    "survivors": 0,
+    "newly_excluded": 21415,
+    "arbitrary_height": true,
+    "receipt": "theorem128-rank3-pair-mixed-three-112/RECEIPT.json",
+    "independent_implementation_agreement": true,
+    "independent_mathematical_reviewer": false,
     "complete_lean_proof": false,
     "whole_problem_solved": false,
-    "external_acceptance": false
+    "external_acceptance": false,
+    "pr": 209,
+    "merge_commit": "1527a6a5d2902eb03bbe275d10505167624cf794",
+    "superseded_unmerged_pr": 208,
+    "earlier_PR164_sources_unchanged": true
   },
   "dimension6_rank3_pair_mixed_312": {
     "scope": "Dimension-six positive odd sets with rank-three short-row space, a ratio-three basis pair and mixed collapsed (3,1,2,0,0) relation up to signs and complementary permutations have size at most 37.",
