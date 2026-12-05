@@ -10,7 +10,11 @@ function kernel(n){return factor(n).reduce((v,[p,e])=>e%2?p*v:v,1)}
 function divs(n,sq=false){return factor(n).reduce((v,[p,e])=>{let a=[];for(let i=0;i<=(sq?1:e);i++)for(let h of v)a.push(h*p**i);return a},[1])}
 function support(abc, extraModuli=[]){let dom=abc.map((a,i)=>divs(abc.reduce((v,b,j)=>i===j?v:v*Math.abs(a-b),1),true).filter(d=>gcd(Z(a),Z(d))===1n));let s=dom[0].flatMap(u=>dom[1].map(v=>[u,v,Number(Z(u)*Z(v)/gcd(Z(u),Z(v))**2n)]).filter(a=>dom[2].includes(a[2])));for(let m of [64,81,25,49,11,13,17,19,23,29,31,37,41,43,47,53,59,61,125,169,289,529,2809,...extraModuli]){const r=Array.from({length:m},(_,i)=>i);let cs=new Map;for(let [i,a]of abc.entries())for(let d of new Set(s.map(x=>x[i]))){let g=new Set(r.map(x=>d*(x*x%m)%m));cs.set(i+','+d,r.filter(t=>g.has((1+a*t)%m)))}s=s.filter(w=>{const [u,v,h]=w.map((d,i)=>cs.get(i+','+d));const V=new Set(v),H=new Set(h);return u.some(t=>V.has(t)&&H.has(t))})}return s.sort((x,y)=>x[0]-y[0]||x[1]-y[1])}
 function unit(d){let s=root(d),p=0n,q=1n,t=s,A=1n,B=0n,C=0n,H=1n;for(;;){[A,B]=[A*t+B,A];[C,H]=[C*t+H,C];p=t*q-p;q=(d-p*p)/q;if(q===1n&&A*A-d*C*C===1n)return [A,C];t=(s+p)/q}}
-function modroots(d,p,e){let a=[0n],m=1n;for(let j=0;j<e;j++){let M=m*p,b=[];for(let x of a)for(let l=0n;l<p;l++){let z=x+l*m;if(mod(z*z-d,M)===0n)b.push(z)}a=b;m=M}return a}
+function powmod(a,b,p){let v=1n;for(;b;b>>=1n,a=a*a%p)if(b&1n)v=v*a%p;return v}
+function modroots(d,p,e){if(p===2n){let a=[0n],m=1n;for(let i=0;i<e;i++){let n=2n*m;a=a.flatMap(v=>[v,v+m]).filter(v=>mod(v*v-d,n)===0n);m=n}return a}
+let x=mod(d,p);if(!x){if(d%(p*p)===0n)throw Error('squarefree radicand');return e===1?[0n]:[]}
+if(powmod(x,(p-1n)/2n,p)!==1n)return[];let q=p-1n,s=0;while(!(q&1n)){s++;q>>=1n}let y;if(s===1)y=powmod(x,(p+1n)/4n,p);else{let n=2n;while(powmod(n,(p-1n)/2n,p)===1n)n++;let c=powmod(n,q,p),t=powmod(x,q,p),m=s;y=powmod(x,(q+1n)/2n,p);while(t!==1n){let j=1,z=t*t%p;while(z!==1n){z=z*z%p;j++}let b=powmod(c,1n<<Z(m-j-1),p);y=y*b%p;t=t*b%p*b%p;c=b*b%p;m=j}}
+let M=p;for(let j=1;j<e;j++){let z=mod(-(y*y-d)/M*inv(mod(2n*y,p),p),p);y+=z*M;M*=p}if(mod(y*y-d,M))throw Error('modular root');return [y,M-y]}
 const storeOrbits=new Map;
 function orbit(d,k){const key=d+','+k;if(storeOrbits.has(key))return storeOrbits.get(key);let [P,Q]=unit(d),s=root(d),rep=new Map([[String(k),[k,0n]]]),str=[[1n,0n]];for(let [p,e]of factor(Number(k))){let pp=Z(p),local=[[1n,[0n]]];for(let j=1;j<=e;j++){let m=pp**Z(2*j),rr=modroots(d,pp,2*j);if(rr.length)local.push([m,rr])}let ny=[];for(let [n,z] of str)for(let [m,rs] of local)for(let r of rs){let t=m===1n?0n:mod((r-z)*inv(n,m),m);ny.push([n*m,z+n*t])}str=ny}for(let [m,z]of str){let g=k/root(m),limit=k*P,p=-z,q=m,A=1n,B=0n,C=0n,H=1n,sg=1n;let Vmax=root((limit*limit-k*k)/d)/g;for(;;){let vv=p+s+(q<0n?1n:0n);let a=vv/q;if(vv%q!==0n&&(vv<0n)!==(q<0n))a--;[A,B]=[A*a+B,A];[C,H]=[C*a+H,C];if(C>Vmax)break;p=a*q-p;q=(d-p*p)/q;sg=-sg;if(q!==sg||C===0n)continue;let u=(m*A+z*C)*g,v=C*g;if(u>0n&&u<limit&&u*u-d*v*v===k*k)rep.set(String(u),[u,v])}}
 let v={P,Q,rs:[...rep.values()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)};storeOrbits.set(key,v);return v}
@@ -25,7 +29,7 @@ function intervalDiv(a,b){return [min(...a.flatMap(x=>b.map(y=>floor(x*S,y)))),m
 function red(t,m,M,P,D){let a=t[0]+t[1],b=2n*S,pa=0n,pb=1n,qa=1n,qb=0n;for(;b;){let w=a/b;[a,b]=[b,a%b];let p=w*pb+pa,q=w*qb+qa;[pa,pb]=[pb,p];[qa,qb]=[qb,q];if(q<=6n*M)continue;let lo=q*m[0],hi=q*m[1],r=floor(lo+hi+S,2n*S);lo-=r*S;hi-=r*S;if(lo*hi<=0n||2n*max(abs(lo),abs(hi))>=S)continue;let slack=min(abs(lo),abs(hi))-M*max(abs(q*t[0]-p*S),abs(q*t[1]-p*S));if(slack*1000n<=S)continue;let K=1,pow=P;while(pow<=1000n*D*q){pow*=P;K++}return [p,q,r,K]}throw Error('inconclusive precision')}
 function mergeSF(x,y){let a=Z(x),b=Z(y);return Number(a*b/gcd(a,b)**2n)}
 function squarefreeProduct(a,b){a=Z(a);b=Z(b);return a*b/gcd(a,b)**2n}
-function classField(abc,ds,i,j){return squarefreeProduct(squarefreeProduct(kernel(abc[i]),kernel(abc[j])),ds[3-i-j])}
+function classField(abc,ds,i,j){return squarefreeProduct(squarefreeProduct(kernel(abc[i]),kernel(abc[j])),squarefreeProduct(ds[i],ds[j]))}
 function divisorsOfSquare(n){
   return factor(Number(abs(n))).reduce((prior,[p,e])=>{
     const result=[];
@@ -56,11 +60,11 @@ let dsq=(i,j)=>classField(abc,ds,i,j),d=dsq(0,1),e=dsq(0,2),F=orbit(d,abs(b-a)),
 if(String(row.orbits)!==String([F.rs.length,G.rs.length]))throw Error('orbits');let found=[];
 for(let [i,[u,v]]of F.rs.entries()){let K=0;for(let [j,[x,y]]of G.rs.entries()){let L=alternateLog(c*u,d,c*v),R=alternateLog(b*x,e,b*y),mu=vd([L[0]-R[1],L[1]-R[0]],l2);
 let [p,q,r,k]=row.witnesses[i][j].map(Z),lo=q*mu[0]-r*V,hi=q*mu[1]-r*V,dz=max(abs(q*tau[0]-p*V),abs(q*tau[1]-p*V));if(lo*hi<=0n||2n*max(abs(lo),abs(hi))>=V||1000n*(min(abs(lo),abs(hi))-M*dz)<=V||F.P**k<=4000n*N*q)throw Error('gap');K=Math.max(K,Number(k));cnt++}
-for(let n=0;n<=K;n++){let z=u-a-b,den=2n*a*b;if(z>0n&&z%den===0n){let x=z/den,prod=(1n+a*x)*(1n+b*x)*(1n+c*x);if(root(prod)**2n===prod&&exact(abc,ds,x))found.push(String(x))}[u,v]=[F.P*u+d*F.Q*v,F.Q*u+F.P*v]}}
+for(let n=0;n<=K;n++){let z=u-a-b,den=2n*a*b;if(z>0n&&z%den===0n){let x=z/den;if(abc.every((t,i)=>{let n=(1n+Z(t)*x)*Z(ds[i]);return root(n)**2n===n}))found.push(String(x))}[u,v]=[F.P*u+d*F.Q*v,F.Q*u+F.P*v]}}
 if(String(found.sort())!==String([...row.sol].sort()))throw Error('witness');hits.push(...found)}
 return {abc,classes:rows.length,pairs:cnt,marks:hits.map(Number).sort((x,y)=>x-y),max_index:Math.max(...rows.map(r=>r.K||0))}}
 
-export { support, solve, checkAll };
+export { support, solve, checkAll, orbit, powmod, exact, root, mod, inv, factor, modroots };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const args=process.argv.slice(2);
