@@ -40,7 +40,7 @@ theorem hcBackDir_after_right {s : Finset Cell} {active : Set Cell} {p a : Cell}
       change t z - ((a.1-1 : ℕ) : ℤ) ≤ t (hcRight a) - (a.1 : ℤ) at hu
       have ht : t z < t (hcRight a) := by omega
       simp [hcBackDir, hcol, hrow, hleft, he, hcRead, ha, hz, hleftval,
-        hcSlideEdge, za, zb, hcBackwardChoice, ht, hcut]
+        hcSlideEdge, za, zb, hcBackwardChoice, ht]
     · simp [hcBackDir, hcol, hrow, hleft, he, hcRead, ha, hz, hcBackwardChoice]
   · have hrow : ¬ 0 < (hcRight a).1 := row
     simp [hcBackDir, hcol, hrow, hleft, hcRead, ha, hcBackwardChoice]
@@ -78,7 +78,7 @@ theorem hcBackDir_after_down {s : Finset Cell} {active : Set Cell} {p a : Cell}
       have ht : t z ≤ t (hcDown a) := by omega
       have hcut : ¬ t z - 1 > t (hcDown a) + (-1) := by omega
       simp [hcBackDir, col, hrow, hup, zleft, hcRead, ha, hz,
-        hcSlideEdge, za, zb, hcBackwardChoice, ht]
+        hcSlideEdge, za, zb, hcBackwardChoice, ht, hcut]
     · simp [hcBackDir, col, hrow, hup, zleft, hcRead, ha, hz, hcBackwardChoice]
   · simp [hcBackDir, col, hrow, hup, hcRead, ha, hcBackwardChoice]
 
