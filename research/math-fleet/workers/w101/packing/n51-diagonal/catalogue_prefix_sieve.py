@@ -1,5 +1,7 @@
+"""Return the side tuples still geometrically open under complete catalogue bounds."""
+from math import isqrt
 from functools import lru_cache
-def limits(n,lo,bound):
+def limits(n,small,lo,bound):
  full=(1<<n)-1;t=n*(n+1)*(n+2)//3
  def tuples(val,g,low=16):
   if g==0:
