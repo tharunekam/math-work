@@ -15,7 +15,7 @@ Then c is a direction coboundary: there is h:W -> F2, h(0)=0, with c(u,v)=h(u)+h
 c(u,v+e)=c(u,v)+c(u+v,e)+c(v,e)
 c(u+e,v+e)=c(u,v)+c(u,e)+c(v,e).
 ```
-For the second identity, use the cocycle on u+e,e,v+e and then on v,e,e, with symmetry and c(e,e)=0. Substituting h proves all four cases (the other mixed case follows by symmetry). This proves existence without any division or cohomology citation. Any two normalized choices h differ by a linear functional because their difference has zero coboundary.
+For the second identity, use the cocycle on u+e,e,v: line invariance gives c(u+e,e)=c(u,e), and symmetry gives c(e,v)=c(v,e). Substituting h proves all four cases (the other mixed case follows by symmetry). This proves existence without any division or cohomology citation. Any two normalized choices h differ by a linear functional because their difference has zero coboundary.
 
 ## 2. Dense compatible sets are direction-constant feasible
 
