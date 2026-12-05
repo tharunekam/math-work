@@ -7,6 +7,7 @@
 #include <iostream>
 #include <set>
 #include <stdexcept>
+#include <string_view>
 #include <vector>
 
 using Mask = unsigned __int128;
@@ -73,7 +74,16 @@ static void finish(const vector<int> &points, const vector<int> &minimum, const 
     }
 }
 
-int main() {
+int main(int argc, char **argv) {
+    // This enumerator permits at most three additions. At radius eight,
+    // a fourth addition is handled by the four-deletion verifier.
+    int remaining_edit_budget = 3;
+    if (argc == 2 && std::string_view(argv[1]) == "--radius-eight") {
+        remaining_edit_budget = 4;
+    } else if (argc != 1) {
+        std::cerr << "usage: seam_distance [--radius-eight]\n";
+        return 1;
+    }
     int horizon, size;
     if (!(std::cin >> horizon >> size) || horizon < 64 || size < 1) return 1;
     vector<int> points(size), rows(horizon + 1), min_count(horizon + 1), max_count(horizon + 1);
@@ -194,7 +204,7 @@ int main() {
                                     [&](int n) {return counts[n] < min_count[n];})) continue;
                                 ++stats.lower_subsets;
                                 vector<int> removed(deleted.begin(), deleted.end());
-                                finish(points,min_count,max_count,current,counts,3-static_cast<int>(kept.size()),
+                                finish(points,min_count,max_count,current,counts,remaining_edit_budget-static_cast<int>(kept.size()),
                                        0,removed,kept,stats);
                             }
                         }

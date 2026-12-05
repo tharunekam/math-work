@@ -90,11 +90,11 @@ def build(source, directory):
     return binary
 
 
-def optimized_count(binary, fixture):
+def optimized_count(binary, fixture, *args):
     data = [HORIZON, len(fixture.points), *fixture.points]
     for lower, upper in zip(fixture.lower, fixture.upper, strict=True):
         data.extend((lower, upper))
-    output = subprocess.run([str(binary)], input=" ".join(map(str, data)), text=True,
+    output = subprocess.run([str(binary), *args], input=" ".join(map(str, data)), text=True,
                             stdout=subprocess.PIPE, check=True).stdout
     summary = output.splitlines()[-1]
     match = re.fullmatch(r"deletion_sets 16 .* feasible ([0-9]+)", summary)
