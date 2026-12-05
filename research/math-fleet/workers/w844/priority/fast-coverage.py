@@ -89,6 +89,111 @@ def check_group(batch):
         second=check_group(batch[midpoint:])
         return tuple(left+right for left,right in zip(first,second))
 
+def refresh_rows(rows, cutoff):
+    updated=set()
+    pages=0
+    for attempt in range(3):
+        page_number=1
+        while True:
+            recent=api("/repos/lefttosolve2/open-math-agents/pulls",
+                       {"state":"all","per_page":100,"sort":"updated","direction":"desc","page":page_number})
+            pages+=1
+            older=False
+            for item in recent:
+                changed_at=datetime.datetime.fromisoformat(item["updated_at"].replace("Z","+00:00"))
+                if changed_at<cutoff:
+                    older=True
+                    break
+                number=item["number"]
+                if item["state"]=="open":
+                    title=item["title"] or ""
+                    text=title+" "+(item["body"] or "")
+                    rows[number]=(number,item["node_id"],item["head"]["sha"],item["base"]["sha"],
+                                  [key for key,pattern in pats.items() if pattern.search(text)],title)
+                else:
+                    rows.pop(number,None)
+                updated.add(number)
+            if older or len(recent)<100:
+                break
+            page_number+=1
+        current=count()
+        if current==len(rows):
+            return current,pages,len(updated)
+    return current,pages,len(updated)
+
+def final_context():
+    observed=now()
+    w404="Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3"
+    all_ids=ids+[w404]
+    exact_paths=sorted({"proofs/"+target+".lean" for target in all_ids} |
+                       {"reductions/"+base+".R1.lean","reductions/"+finite+".R1.lean"})
+    parents={
+        base:"reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean",
+        finite:"reductions/"+finite.rsplit(".H",1)[0]+".lean",
+        ids[3]:"reductions/"+ids[3].rsplit(".H",1)[0]+".lean",
+        w404:"reductions/"+w404.rsplit(".H",1)[0]+".lean",
+    }
+    helpers["IDS"]=all_ids
+    helpers["names"]={value.lower():value for value in all_ids}
+    helpers["pattern"]=re.compile(r"(?<![A-Za-z0-9_])(?:"+
+        "|".join(map(re.escape,sorted(all_ids,key=len,reverse=True)))+
+        r")(?![A-Za-z0-9_]|\.(?:R\d|H\d|variants\b))",re.I)
+    data=helpers["result"]
+    result={"observed":observed,"exact_paths":exact_paths,"errors":{}}
+    def live():
+        asks={
+            "signed_all":("/api/queue",{"view":"earliest","paths":",".join(exact_paths)}),
+            "signed_other":("/api/queue",{"view":"earliest","paths":",".join(exact_paths),"by":"tharunekam"}),
+            "pending_all":("/api/pending",{"view":"earliest","paths":",".join(exact_paths)}),
+            "pending_other":("/api/pending",{"view":"earliest","paths":",".join(exact_paths),"by":"tharunekam"}),
+            "w404_batch":("/api/submissions/719d13cd1d0c0900c95e3528",{}),
+        }
+        values={}
+        def read(item):
+            endpoint,params=item
+            for attempt in range(3):
+                try:
+                    return helpers["site"](endpoint,**params)
+                except Exception:
+                    if attempt==2:
+                        raise
+                    time.sleep(1+attempt)
+        with concurrent.futures.ThreadPoolExecutor(5) as pool:
+            futures={pool.submit(read,item):key for key,item in asks.items()}
+            for future in concurrent.futures.as_completed(futures):
+                key=futures[future]
+                try:
+                    values[key]=future.result()
+                except Exception as error:
+                    result["errors"][key]=str(error)[:500]
+        return values
+    def main():
+        refs=helpers["capture"]("final-canonical","lefttosolve2/open-math-agents",
+                                ["+refs/heads/main:refs/heads/primary"])
+        head=refs[0][1]
+        entries={path:helpers["git"]("final-canonical","ls-tree","-r",head,"--",path)
+                 for path in sorted(set(exact_paths)|set(parents.values()))}
+        return {"head":head,"entries":entries,"parent_paths":parents}
+    def fork():
+        helpers["scan_fork"]("tharunekam")
+        return data["fork_tharunekam"]
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        futures={pool.submit(action):key for key,action in
+                 (("live",live),("canonical",main),("fork",fork))}
+        for future in concurrent.futures.as_completed(futures):
+            key=futures[future]
+            try:
+                result[key]=future.result()
+            except Exception as error:
+                result["errors"][key]=str(error)[:500]
+    supersession=os.environ.get("W844_SUPERSESSION")
+    if supersession and pathlib.Path(supersession).exists():
+        result["supersession"]=json.loads(pathlib.Path(supersession).read_text())
+    result["finished"]=now()
+    post("final-live",result)
+    return result
+
+
 def work():
     # This source completed every membership page. Its file inventory was partial.
     roster_archive=15954588831
@@ -142,35 +247,7 @@ def work():
 
     # Include every update from before the first original membership request.
     cutoff=datetime.datetime.fromisoformat("2026-12-05T19:00:00+00:00")
-    updated=set()
-    refresh_pages=0
-    for refresh in range(3):
-        page_number=1
-        while True:
-            recent=api("/repos/lefttosolve2/open-math-agents/pulls",
-                       {"state":"all","per_page":100,"sort":"updated","direction":"desc","page":page_number})
-            refresh_pages+=1
-            older=False
-            for item in recent:
-                changed_at=datetime.datetime.fromisoformat(item["updated_at"].replace("Z","+00:00"))
-                if changed_at<cutoff:
-                    older=True
-                    break
-                number=item["number"]
-                if item["state"]=="open":
-                    title=item["title"] or ""
-                    text=title+" "+(item["body"] or "")
-                    rows[number]=(number,item["node_id"],item["head"]["sha"],item["base"]["sha"],
-                                  [key for key,pattern in pats.items() if pattern.search(text)],title)
-                else:
-                    rows.pop(number,None)
-                updated.add(number)
-            if older or len(recent)<100:
-                break
-            page_number+=1
-        current_count=count()
-        if current_count==len(rows):
-            break
+    current_count,refresh_pages,updated_count=refresh_rows(rows,cutoff)
     batches={number:row for number,row in rows.items() if re.search(r"\[batch\]",row[5],re.I)}
     record={
         "scope":"All current open [batch] PR changed paths, with a complete refreshed all-author title roster",
@@ -180,7 +257,7 @@ def work():
         "refresh_from":cutoff.isoformat(),"count_start":before,"count_after_refresh":current_count,
         "listed":len(rows),"batch_listed":len(batches),"refresh_pages":refresh_pages,
         "membership_matches_count":current_count==len(rows),
-        "updated_since_source":len(updated),"title_and_recent_body_matches":[[n,v[4]] for n,v in rows.items() if v[4]],
+        "updated_since_source":updated_count,"title_and_recent_body_matches":[[n,v[4]] for n,v in rows.items() if v[4]],
         "ordinary_pr_target_index":"The official /api/pending earliest-path index determines ordinary-PR targets.",
         "seed_versions":len(seed),
     }
@@ -209,6 +286,8 @@ def work():
                 good,unknown,found,zero=future.result()
                 checked+=len(good)
                 fresh_paths.extend(good)
+                for number,head,names in good:
+                    seed[number,head]=relevant(names)
                 gaps.extend(unknown)
                 hits.extend(found)
                 empty.extend(zero)
@@ -222,11 +301,46 @@ def work():
                     "new_immutable_file_maps_since_previous_checkpoint":fresh_paths,
                 })
                 fresh_paths=[]
+
+    context=final_context()
+    refreshed_count,delta_pages,delta_updates=refresh_rows(
+        rows,datetime.datetime.fromisoformat(start))
+    final_batches={number:row for number,row in rows.items()
+                   if re.search(r"\[batch\]",row[5],re.I)}
+    delta=[row for row in final_batches.values() if (row[0],row[2]) not in seed]
+    delta_groups=[delta[index:index+65] for index in range(0,len(delta),65)]
+    delta_errors=[]
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        futures={pool.submit(check_group,group):group for group in delta_groups}
+        for future in concurrent.futures.as_completed(futures):
+            group=futures[future]
+            try:
+                good,unknown,found,zero=future.result()
+                fresh_paths.extend(good)
+                empty.extend(zero)
+                delta_errors.extend(unknown)
+                for number,head,names in good:
+                    seed[number,head]=relevant(names)
+            except Exception as error:
+                delta_errors.extend([row[0],str(error)[:200]] for row in group)
+    unresolved=[[number,row[2]] for number,row in final_batches.items()
+                if (number,row[2]) not in seed]
+    final_hits=[[number,row[2],path] for number,row in final_batches.items()
+                for path in seed.get((number,row[2]),[])]
     record.update({
-        "fresh_checked":checked,"unresolved":gaps,"empty_file_connections":empty,
-        "hits":hits,"finished":now(),
+        "initial_fresh_checked":checked,"initial_unresolved":gaps,
+        "empty_file_connections":empty,"finished":now(),
+        "initial_listed":record["listed"],"initial_batch_listed":record["batch_listed"],
+        "listed":len(rows),"batch_listed":len(final_batches),
+        "count_after_refresh":refreshed_count,
+        "membership_matches_count":refreshed_count==len(rows),
+        "final_delta_pages":delta_pages,"final_delta_updated":delta_updates,
+        "final_delta_needed_files":len(delta),"final_delta_errors":delta_errors,
+        "unresolved":unresolved,"hits":final_hits,
         "new_immutable_file_maps_since_previous_checkpoint":fresh_paths,
-        "complete_batch_paths":not gaps and checked+record["cached_matches"]==len(batches),
+        "title_and_recent_body_matches":[[n,v[4]] for n,v in rows.items() if v[4]],
+        "complete_batch_paths":not unresolved,
+        "final_context":context,
     })
     post("final",record)
 
