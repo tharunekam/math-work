@@ -35,10 +35,12 @@ theorem ZeroRank.escape_in_every_interval {α : Type u} [Zero α] {r : Nat} {f :
     (rank : ZeroRank r f) (w : ∃ j, f j ≠ 0) (start : Nat) :
     ∃ i < r, f (start+i) ≠ 0 := by
   classical
-  by_contra missing
+  apply Classical.byContradiction
+  intro missing
   have all : ∀ i < r, f (start+i) = 0 := by
     intro i hi
-    by_contra h
+    apply Classical.byContradiction
+    intro h
     exact missing ⟨i,hi,h⟩
   obtain ⟨j,hj⟩ := w
   exact hj (rank.identically_zero start all j)
