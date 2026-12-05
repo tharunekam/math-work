@@ -39,13 +39,12 @@ theorem obstruction_window {k : ℕ} (large : 1026≤k) :
   have step:=doubled_width b
   exact ⟨b,before,by omega⟩
 
-/-- Every native k-critical graph at every k≥1026 has least modular
-arity exponent strictly greater than floor((k−2)/80). Thus no
-bounded-depth or arbitrary-depth substitution with all quotients of
-arity at most 2^floor((k−2)/80) can present it. -/
-theorem every_critical_exponential_arity {k n : ℕ} (large : 1026≤k)
+/-- Every (k,k)-avoider already reaching the classical first-moment
+exponential scale has an exponentially large minimum modular arity.
+The graph need not be a maximum-order Ramsey avoider. -/
+theorem every_large_avoider_exponential_arity {k n : ℕ} (large : 1026≤k)
     (H : SimpleGraph (Fin n)) (red : H.CliqueFree k) (blue : Hᶜ.CliqueFree k)
-    (critical : SimpleGraph.diagonalRamsey k≤n+1) : (k-2)/80<widthExponent H := by
+    (size : 2^((k-2)/2)≤n) : (k-2)/80<widthExponent H := by
   obtain ⟨b,lo,hi⟩:=obstruction_window large
   let a:=b+3
   let s:=2^a
@@ -67,9 +66,22 @@ theorem every_critical_exponential_arity {k n : ℕ} (large : 1026≤k)
     nlinarith [gain,Nat.zero_le (b*s)]
   by_contra! small
   have room : widthExponent H+1≤a*(2*s+1) := by omega
-  apply no_critical_quantile_presentation red blue (d:=widthExponent H) (a:=a) (m:=m) (t:=16*D)
-    (by simpa only [Fintype.card_fin] using critical) (by omega) (by omega) ceiling room separate
+  have level : 16*D≤(k-2)/2 := by omega
+  have threshold : 2^(16*D)≤n := (Nat.pow_le_pow_right (by decide) level).trans size
+  apply no_quantile_presentation_of_order red blue (d:=widthExponent H) (a:=a) (m:=m) (t:=16*D)
+    (by simpa only [Fintype.card_fin] using threshold) ceiling room separate
   exact widthExponent_attained H
+
+/-- Every native k-critical graph at every k≥1026 has least modular
+arity exponent strictly greater than floor((k−2)/80). Thus no
+bounded-depth or arbitrary-depth substitution with all quotients of
+arity at most 2^floor((k−2)/80) can present it. -/
+theorem every_critical_exponential_arity {k n : ℕ} (large : 1026≤k)
+    (H : SimpleGraph (Fin n)) (red : H.CliqueFree k) (blue : Hᶜ.CliqueFree k)
+    (critical : SimpleGraph.diagonalRamsey k≤n+1) : (k-2)/80<widthExponent H := by
+  apply every_large_avoider_exponential_arity large H red blue
+  have lower:=Erdos77FirstMoment.two_pow_lt_diagonalRamsey ((k-2)/2) k (by omega) (by omega)
+  omega
 
 /-- The exclusion is nonvacuous at each level: there is an actual
 native complement pair at the critical order. -/
@@ -83,5 +95,6 @@ theorem exists_every_level_exponential_arity {k : ℕ} (large : 1026≤k) :
 end Erdos77Modular
 
 #print axioms Erdos77Modular.obstruction_window
+#print axioms Erdos77Modular.every_large_avoider_exponential_arity
 #print axioms Erdos77Modular.every_critical_exponential_arity
 #print axioms Erdos77Modular.exists_every_level_exponential_arity

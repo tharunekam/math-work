@@ -27,7 +27,8 @@ MODULES = {
     "RamseyWidthDyadic": 2,
     "ErdosFirstMomentNativeWidth": 3,
     "ErdosFirstMomentWidthMinimum": 4,
-    "ErdosFirstMomentExponentialWidth": 2
+    "ErdosFirstMomentExponentialWidth": 3,
+    "ErdosFirstMomentAllWidths": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

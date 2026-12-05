@@ -10,16 +10,14 @@ private theorem max_le_cap {G : Block} {c : Bool} {v : ℕ} (cap : Cap G c v) :
   have h:=cap S mono
   rwa [size] at h
 
-/-- Numeric obstruction applicable to any actual native graph whose
-order is at least one less than the exact diagonal Ramsey threshold. -/
-theorem no_critical_quantile_presentation {V : Type} [Fintype V] {H : SimpleGraph V}
+/-- A certificate on order and the two clique caps applies directly to
+any native graph, without requiring maximality at a Ramsey threshold. -/
+theorem no_quantile_presentation_of_order {V : Type} [Fintype V] {H : SimpleGraph V}
     {k d a m t : ℕ} (red : H.CliqueFree k) (blue : Hᶜ.CliqueFree k)
-    (critical : SimpleGraph.diagonalRamsey k≤Fintype.card V+1)
-    (positive : 0<t) (scale : 2*t+2≤k) (ceiling : k-1≤2^m)
+    (size : 2^t≤Fintype.card V) (ceiling : k-1≤2^m)
     (arity : d+1≤a*(2*2^a+1)) (separation : (m+m)*(2*2^a+2)<t) :
     ¬Nonempty (GraphPresentation H d) := by
   rintro ⟨P⟩
-  have lower:=Erdos77FirstMoment.two_pow_lt_diagonalRamsey t k positive scale
   have card:=P.order_eq_card
   have threshold : 2^t≤order P.block := by omega
   have r:=max_le_cap (P.cap_of_cliqueFree true red)
@@ -31,6 +29,18 @@ theorem no_critical_quantile_presentation {V : Type} [Fintype V] {H : SimpleGrap
     _ ≤ ((2^m)*(2^m))^(2*2^a+2) := Nat.pow_le_pow_left weights _
     _ = 2^((m+m)*(2*2^a+2)) := by rw [Nat.pow_mul,Nat.pow_add]
   exact (Nat.not_lt_of_ge (threshold.trans upper)) (Nat.pow_lt_pow_right (by decide) separation)
+
+/-- Numeric obstruction applicable to any actual native graph whose
+order is at least one less than the exact diagonal Ramsey threshold. -/
+theorem no_critical_quantile_presentation {V : Type} [Fintype V] {H : SimpleGraph V}
+    {k d a m t : ℕ} (red : H.CliqueFree k) (blue : Hᶜ.CliqueFree k)
+    (critical : SimpleGraph.diagonalRamsey k≤Fintype.card V+1)
+    (positive : 0<t) (scale : 2*t+2≤k) (ceiling : k-1≤2^m)
+    (arity : d+1≤a*(2*2^a+1)) (separation : (m+m)*(2*2^a+2)<t) :
+    ¬Nonempty (GraphPresentation H d) := by
+  apply no_quantile_presentation_of_order red blue (t:=t) _ ceiling arity separation
+  have lower:=Erdos77FirstMoment.two_pow_lt_diagonalRamsey t k positive scale
+  omega
 
 def obstructionWidth (b : ℕ) := (b+4)*2^(b+3)
 def obstructionLevel (b : ℕ) := 32*obstructionWidth b+2
@@ -83,5 +93,6 @@ theorem exists_exponential_modular_arity (b : ℕ) :
 
 end Erdos77Modular
 
+#print axioms Erdos77Modular.no_quantile_presentation_of_order
 #print axioms Erdos77Modular.no_critical_quantile_presentation
 #print axioms Erdos77Modular.exists_exponential_modular_arity
