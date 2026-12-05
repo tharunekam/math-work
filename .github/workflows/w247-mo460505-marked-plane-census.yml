@@ -1,0 +1,31 @@
+name: W247 cyclic marked-plane census
+on:
+  push:
+    branches: ['research/math-fleet/w247']
+    paths:
+      - 'research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/cyclic-plane-structure/marked-plane-search/verify.cjs'
+      - '.github/workflows/w247-mo460505-marked-plane-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enumerate the 200 normalized row pairs
+        run: |
+          set -euo pipefail
+          node 'research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/cyclic-plane-structure/marked-plane-search/verify.cjs' > marked-plane-census.json
+          node - <<'JS'
+          const r=require('./marked-plane-census.json').rows;
+          if(r.length!==200)throw Error('incomplete census');
+          for(const k of ['reps','baselive','G','SS','tests','vis','closed','shortok','bareFull']) console.log(k,r.reduce((a,b)=>a+b[k],0));
+          console.log('cutoffs',r.reduce((a,b)=>a+b.cuts.length,0));
+          console.log('surviving witnesses',r.reduce((a,b)=>a+b.witnesses.length,0));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marked-plane-census
+          path: marked-plane-census.json
