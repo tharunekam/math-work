@@ -190,9 +190,14 @@ theorem face_budget (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
     w i = w j → (edgeAt H w i ↔ edgeAt H w j)
   · have hle := local_pairing H hfree hij v h
     omega
-  · push_neg at h
+  · push Not at h
     obtain ⟨w, hw, heq, hdiff⟩ := h
-    have hone : bad H i j w = 1 := by simp [bad, bit, heq, hdiff]
+    have hne : ¬ (edgeAt H w i ↔ edgeAt H w j) := by
+      intro he
+      rcases hdiff with ⟨hi, hj⟩ | ⟨hi, hj⟩
+      · exact hj (he.mp hi)
+      · exact hi (he.mpr hj)
+    have hone : bad H i j w = 1 := by simp [bad, bit, heq, hne]
     have hle := face_le_three _ _ _ _ (hfree v i j hij)
     simp only [Finset.mem_insert, Finset.mem_singleton] at hw
     rcases hw with rfl | rfl | rfl | rfl <;> omega
