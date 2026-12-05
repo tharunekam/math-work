@@ -79,4 +79,36 @@ For $0<\beta<1/2$ the fixed per-index condition gives a particularly simple sepa
 
 This generic constant strictly exceeds $b_\beta/2$ for every $0<\beta<1/2$. Indeed the squared Hilbert–Schmidt norm of $T_\beta$ is $1/(1+\beta)$, while strict convexity gives $2^\beta<1+\beta$. Thus both the exponent of the normalized subcritical frequency and the failure of the joint-window coefficient have witnesses among single perfect rulers.
 
+## One ruler and all exponents
+
+For every fixed Sidon set $A$, the set of exponents $\beta\in(0,1)$ satisfying
+$$
+ \limsup_{N\to\infty} F_\beta(N)/N^{(1+\beta)/2}>0
+$$
+has Hausdorff dimension zero. In contrast, for a residual family of perfect rulers this dimension-zero set is comeager in $(0,1/2)$. In fact the lower coefficient $2^{-1-\beta/2}$ above holds for a comeager set of those exponents on each such ruler.
+
+To see the dimension bound put $s_j=A(2^j)/2^{j/2}$. The square-window estimate gives
+$$
+ \sup_{K\ge1}\sum_{K\le j\le2K}s_j^2<\infty.
+$$
+Indeed $s_j^2\le2\int_{2^j}^{2^{j+1}}A(t)^2/t^2\,dt$ by monotonicity. Apply the [finite mean-square inequality (2)](CONTINUOUS-WINDOW-MOMENT.md) with empty distinguished set, step one, $X_0=2^K$, $Y_0=2X_0^2$ and $h=X_0$. Its right side is bounded since $A(Y_0)\le1+\sqrt{2Y_0}$. If zero is a mark, first remove it and use $(z+1)^2\le2z^2+2$ in the integral. This argument needs only a constant bound on exact quadratic windows.
+
+Fix $0<\beta_0<1$ and restrict to $\beta\in[\beta_0,1)$. For $2^k\le u=\log_2 N<2^{k+1}$, take $m=\lceil\beta u\rceil$, $n=\lceil u\rceil+1$. Then $|\beta-m/n|\le2/n$. Each counted pair has smaller endpoint at most $N^\beta$ and larger endpoint at most $2N$. It follows that
+$$
+ F_\beta(N)\le A(2^m)A(2^n)\le 2^{3/2} s_m s_n N^{(1+\beta)/2}.
+$$
+The ranges of $m$ and $n$ lie in a bounded number, depending on $\beta_0$, of integer intervals $[K,2K]$. Thus the sum of $s_m^2s_n^2$ over all pairs of indices in these ranges is $O_{\beta_0}(1)$. For a normalized count at least $\epsilon$, there are at most $O_{\beta_0}(\epsilon^{-2})$ possible pairs. All relevant exponents in this octave are covered by as many intervals of length $O(2^{-k})$ around their ratios $m/n$.
+
+For fixed $\epsilon>0$ the sum of these covering costs over all $k$ is finite in every positive Hausdorff dimension. Taking a countable union over positive rational $\epsilon$ and $\beta_0\downarrow0$ proves the claim. More generally, for $r\ge0$ the set where $F_\beta(N)\ge N^{(1+\beta)/2}(\log N)^{-r}$ infinitely often has dimension at most $\min(1,2r)$. The same cover has summable ordinary lengths when its threshold is $2^{-k/2}k^{1/2+\delta}$ for any $\delta>0$. Hence, for each fixed $A$ and Lebesgue-almost every $\beta\in(0,1)$, simultaneously for every $\delta>0$,
+$$
+ F_\beta(N)=o\!\left(\frac{N^{(1+\beta)/2}(\log\log N)^{1/2+\delta}}{\sqrt{\log N}}\right).
+$$
+Use the summable lengths at a smaller positive rational exponent in the logarithmic factor to obtain the displayed little-oh.
+
+For the category assertion, the prescribed-prefix construction keeps strict margins in $x<d^\beta$. Intersect its residual conclusions over all rational exponents in $(0,1/2)$ and fix a perfect ruler in that intersection. Write $F_\beta^<(N)$ for the count with the strict inequality $a_d-d<d^\beta$. For any integers $K,l\ge1$ the exponents permitting some $N\ge K$ such that
+$$
+ F_\beta^<(N)/N^{(1+\beta)/2}>2^{-1-\beta/2}-1/l
+$$
+form an open set: the finitely many strict witness inequalities and the strict continuous numerical comparison persist on a neighborhood. This open set contains every rational in $(0,1/2)$ by construction. Intersecting the open dense sets over $K,l$ proves the stated comeager lower bound. The dimension conclusion holds for every fixed ruler independently of any category assumption.
+
 The companion executable checks integer CRT labels, uniqueness after deletion, and the exact fast-pair comparison. Its smallest case also checks every positive integer difference of both complete constructions. The moving-cutoff upper bounds and the lower constructions received an independent mathematical read. The published Erdős discussion, Ruzsa construction, Volterra norm, and earlier fixed-slope note address ingredients or related quantifiers. This is a research proof. The search did not establish priority or an exact registered Erdős 1194 target. [Finite replay](check_near_minimal.py) · [Erdős 1194](https://www.erdosproblems.com/1194).
