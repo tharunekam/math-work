@@ -1,0 +1,33 @@
+name: Rebind all 53 original artifacts and retain six new Green17 proof tapes
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['research/math-fleet/audits/20261205-w117-frontier6/kernel-receipts/complete-native-1780/archive.py']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  read-only-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/kernel-receipts/complete-native-1780/archive.py
+            research/math-fleet/audits/20261205-w117-frontier6/kernel-receipts/complete-native-1780/authenticated-25-jobs.json
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/check.cjs
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf
+      - name: Check every archive digest and independently replay all 53 original signed witnesses
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 evidence/research/math-fleet/audits/20261205-w117-frontier6/kernel-receipts/complete-native-1780/archive.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-complete-native-153-originals-archive
+          path: verified
+          if-no-files-found: error
