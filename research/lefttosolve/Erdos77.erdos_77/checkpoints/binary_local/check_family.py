@@ -18,6 +18,9 @@ MODULES = {
     "RamseyDistinctEnergy": 3, "RamseyExteriorPatterns": 4, "RamseySharpExterior": 2,
     "RamseyFlatRows": 2, "RamseyDeletedVertex": 3, "RamseyCubeEnum": 4,
     "RamseySwitchedMatrix": 5,
+    "RamseyInducedBias": 4, "BinaryInducedBias": 3,
+    "BinaryAntipodal": 7, "BinaryAntipodalCaps": 5, "BinaryAntipodalCliques": 6,
+    "BinaryTriangleSwitch": 2,
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

@@ -1,4 +1,4 @@
-name: W16 finite graph neighborhoods and sign-table discrepancy
+name: W16 finite graph neighborhoods, discrepancy, and clique tests
 on:
   push:
     branches: [research/math-fleet/w16]
@@ -51,7 +51,7 @@ jobs:
           "$HOME/.elan/bin/elan" run "$LEAN_TOOLCHAIN" lean --version | tee result/lean-version.txt
           grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' result/lean-version.txt
           printf '%s\n' "$GITHUB_SHA" > result/source-commit.txt
-      - name: Compile the 27 modules and audit every declared result
+      - name: Compile the finite graph modules and audit every declared result
         run: |
           set -euo pipefail
           lean=$(cd formal && "$HOME/.elan/bin/elan" which lean)
