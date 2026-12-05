@@ -1,0 +1,19 @@
+# Pointwise rough residuals and explicit tail lifting
+
+Source base 86c6571b47a02ac83a589103576f23633ec9b775; worker w47, same W09 continuation. Computed 2026-12-05 UTC. The adaptive bitset search independently replays the previous 97/10 result and strengthens it to **50 distinct residuals free of all prime factors <=97**, for every even n >=867809064548559230 and every odd n >=912170351456154965. This is a pointwise assertion, not a progression cover. The 107/10 attempts were interrupted and prove nothing.
+
+Generate distinct shifts F_s+F_t^2 <=10^18 with s,t>=2, one odd term, opposite parity to n. Initial sizes 1610/1624. For any remaining prime p, the maximum cardinality m_p of its residue fibers in current survivor set A bounds deletions. If |A|-sum m_p >=K, every completion succeeds; otherwise branch on every nonempty fiber of the prime maximizing m_p. Empty fiber choices are dominated by any nonempty choice. All branches must succeed. An interrupted traversal is not a certificate. Fibonacci values are generated independently as 1,2,... (the positive values from index 2). The height guards avoid overflow; every recorded run has 1610 or 1624 shifts. Source SHA-256 in local run: a1b15f5ed9396a96ccb4d2720041c9db08b46ea4afc15d45c6b8928441f1514c.
+
+Replay: g++ -O3 -march=native -std=c++17 bitset.cpp -o bitset; for e in 0 1; do ./bitset 97 "$e" 50 8000000; done. See results.jsonl for all successful and interrupted runs.
+
+## Explicit all-tail multiplicity
+
+For P = all primes <=97, the common Fibonacci state period is L=10491029508960. The individual periods are in periods.json. Modulo each p, adding L to either index preserves each Fibonacci value. For each n of either parity satisfying its finite floor, choose one representative index pair for each of its 50 surviving distinct shifts. All chosen pairs satisfy 2<=s<=87, 2<=t<=44. This follows by the exact Fibonacci recurrence at height 10^18.
+
+For each representative (s,t), each k=1,...,m, and each i=0,...,2k-1, lift to (s+iL,t+kL). The oddness condition and residual coprimality with every p<=97 persist. All lifted pairs are distinct: reduce indices mod L to recover the representative, then recover i,k. Write t'=t+kL and s'=s+iL. Because L>87 and t>=2, s'<=2t'-2. The Fibonacci addition identity yields F_t'^2=F_(2t'-2)+F_(t'-2)^2, so F_s'<=F_t'^2. Every lifted shift lies in [F_t'^2,2F_t'^2]. These bands are disjoint at distinct t'>=2: F_(t'+1)>=3F_t'/2 and F_t'>0 (the recurrence and F_(t'-1)>=F_t'/2), hence F_(t'+1)^2>2F_t'^2. Within each band the linear Fibonacci values strictly increase for indices >=2. Thus all lifts give distinct shifts, not merely distinct index pairs.
+
+If n>=2F_(44+mL)^2+3, every lifted residual is positive and at least 3. The inequality also implies both finite floors for m>=1. Consequently at least 50*m*(m+1) distinct admissible residuals have least prime factor >=101, simultaneously for every such n. This exact lower bound grows quadratically in log n, but the constant is tiny and none of the residuals are forced to be prime. No root proof/disproof or official submission.
+
+The same argument for a general finite prime set with common state period D and a nonempty admissible seed in each residue class gives a growing-modulus route: use seed indices in [2,D+1], then at least m(m+1) rough shifts once n>=2F_((m+1)D+1)^2+3. It is conditional on a seed for every class. It does not overcome the need to sieve to sqrt(n). The two existing subunit logarithmic first-moment classes likewise do not imply any counterexample: a first moment of size c log n with c<1 still grows unboundedly. No prime-existence claim is promoted.
+
+RoughLift.lean is an auxiliary source-matched candidate for the band separation and period lifting steps. Its pinned checker is separate from the 115-module checker; no kernel result is claimed before it returns.

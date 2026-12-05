@@ -1,0 +1,46 @@
+name: W47 rough residual lift lemmas
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-rough-lift97.yml
+      - research/math-fleet/workers/w47/runs/a154258/rough-lift97/RoughLift.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned toolchain
+        working-directory: formal
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic
+      - name: Compile exact sources and inspect axioms
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          build="$(mktemp -d)"
+          cp "$packet/sparse-count/ExactGap.lean" "$build/"
+          cp "$packet/rough-lift97/RoughLift.lean" "$build/"
+          export LEAN_PATH="$build"
+          sha256sum "$build/"*.lean
+          for name in ExactGap RoughLift; do
+            lake env lean --root="$build" -o "$build/$name.olean" -DautoImplicit=false "$build/$name.lean" 2>&1 | tee "$build/$name.log"
+            if grep -wq sorryAx "$build/$name.log"; then exit 1; fi
+          done
