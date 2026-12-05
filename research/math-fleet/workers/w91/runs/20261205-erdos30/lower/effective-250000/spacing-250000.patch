@@ -1,0 +1,107 @@
+--- a/FiniteSidonSpacing.lean
++++ b/FiniteSidonSpacing.lean
+@@ -30,16 +30,16 @@
+   exact (not_lt_of_ge (actual_upperScore_nonneg hp hk hS hsize hn hg)) hneg
+ 
+ /-- Every sufficiently dense cyclic Sidon finset with mean lattice spacing
+-at least ten million has a gap strictly larger than 1.5001 times its mean. -/
++at least 250,000 has a gap strictly larger than 1.5001 times its mean. -/
+ theorem finite_sidon_gap (S : Finset (ZMod M)) (hcard : S.card=k)
+     (hS : IsSidon (S : Set (ZMod M))) (hk : 9 < k) (hsize : M ≤ k^2)
+-    (hmean : 10000000*k ≤ M) :
++    (hmean : 250000*k ≤ M) :
+     ∃ p : ZMod k → ZMod M, ordered p ∧ Set.range p=(S : Set (ZMod M)) ∧
+       ∃ i : ZMod k, 15001*M < 10000*k*distance p i 1 := by
+   obtain ⟨p,hp,he⟩ := exists_ordered_labels S hcard
+   have hsidon : IsSidon (Set.range p) := he.symm ▸ hS
+   have hM : (0:ℝ)<M := by exact_mod_cast (NeZero.pos M)
+-  have hm : (10000000:ℝ)*(k:ℝ) ≤ (M:ℝ) := by exact_mod_cast hmean
++  have hm : (250000:ℝ)*(k:ℝ) ≤ (M:ℝ) := by exact_mod_cast hmean
+   have hn : ((k:ℝ)/M)/2 ≤ noise := by
+     unfold noise
+     apply (div_le_iff₀ (show (0:ℝ)<2 by norm_num)).mpr
+--- a/SingerCumulativeLags.lean
++++ b/SingerCumulativeLags.lean
+@@ -23,7 +23,7 @@
+ 
+ /-- One support statement works simultaneously for the actual lag densities. -/
+ theorem lag_support {p : ZMod k → ZMod M} (hp : ordered p) (hk : 9 < k)
+-    (hn : ((k:ℝ)/M)/2 ≤ 1/20000000) (hg : ∀ i, rawGap p i ≤ 3/2+1/10000)
++    (hn : ((k:ℝ)/M)/2 ≤ 1/500000) (hg : ∀ i, rawGap p i ≤ 3/2+1/10000)
+     {j : ℕ} (hj : 1 ≤ j) (hj' : j ≤ 9) (x : ℝ) (hx : x ∉ Ioc 0 16) :
+     lagDensity p j x=0 := by
+   apply lagDensity_zero_outside hp (by omega) (3/2+1/10000) hg j (by omega) x
+@@ -85,7 +85,7 @@
+ 
+ /-- Both the signed mass and its first moment vanish on the same closed span. -/
+ theorem signed_moments {p : ZMod k → ZMod M} (hp : ordered p) (hk : 9 < k)
+-    (hn : ((k:ℝ)/M)/2 ≤ 1/20000000) (hg : ∀ i, rawGap p i ≤ 3/2+1/10000)
++    (hn : ((k:ℝ)/M)/2 ≤ 1/500000) (hg : ∀ i, rawGap p i ≤ 3/2+1/10000)
+     (j : ℕ) (hj : j ≤ 9) :
+     (∫ x in 0..16, signed p j x)=0 ∧ (∫ x in 0..16, x*signed p j x)=0 := by
+   have hl (h : Fin j) : ∀ x, x ∉ Ioc 0 16 → lagDensity p (h.val+1) x=0 :=
+@@ -148,7 +148,7 @@
+ 
+ /-- The paired Fourier integral is bounded directly by the L¹ norm of the cumulative difference. -/
+ theorem paired_actual {p : ZMod k → ZMod M} (hp : ordered p) (hk : 9 < k)
+-    (hn : ((k:ℝ)/M)/2 ≤ 1/20000000) (hg : ∀ i, rawGap p i ≤ 3/2+1/10000)
++    (hn : ((k:ℝ)/M)/2 ≤ 1/500000) (hg : ∀ i, rawGap p i ≤ 3/2+1/10000)
+     (j : ℕ) (hj : j ≤ 9) (A B t θ : ℝ) :
+     |∫ x in 0..16, (A*Real.cos (t*x+θ)-B*Real.cos (t*x+θ-t))*signed p j x| ≤
+     (|t| * Real.sqrt (A^2-2*A*B*Real.cos t+B^2))*(∫ x in 0..16, |D p j x|) := by
+@@ -163,7 +163,7 @@
+   exact paired_cosine_error (D p j) (D_continuous p j) (by norm_num) (D_ac p j)
+     (D_left_zero p j) (signed_moments hp hk hn hg j hj).1 A B t θ
+ 
+-noncomputable def noise : ℝ := 1/20000000
++noncomputable def noise : ℝ := 1/500000
+ noncomputable def excess : ℝ := 1/10000+noise
+ noncomputable def cut : ℝ := 7/12
+ 
+--- a/SingerOneGap.lean
++++ b/SingerOneGap.lean
+@@ -201,15 +201,15 @@
+ /-- Concrete parameters of the ten-lag spacing test, applied to the actual one-gap density. -/
+ theorem actual_one_gap {k M : ℕ} [NeZero k] [NeZero M] {p : ZMod k → ZMod M}
+     (hp : ordered p) (hk : 1 < k) (hS : IsSidon (Set.range p)) (hsize : M ≤ k^2)
+-    (hnoise : ((k:ℝ)/M)/2 ≤ 1/20000000)
++    (hnoise : ((k:ℝ)/M)/2 ≤ 1/500000)
+     (hgap : ∀ i, rawGap p i ≤ 3/2+1/10000) :
+-    Comparison (lagDensity p 1) (1/10000+1/20000000) (7/12) (oneGapDeficit p) := by
++    Comparison (lagDensity p 1) (1/10000+1/500000) (7/12) (oneGapDeficit p) := by
+   have hcap (x : ℝ) : lagDensity p 1 x ≤ 1 := by
+     simpa using sum_lagDensity_le_one hp hS 1 hk hsize x
+   have hpos (x : ℝ) : 0 ≤ lagDensity p 1 x :=
+     density_nonneg (fun i => distance p i 1) ((k:ℝ)/M) (by positivity) x
+   refine compare_one_gap (lagDensity p 1) (density_integrable _ _ _)
+-    (e := 1/10000+1/20000000) (c := 7/12) (by norm_num) (by norm_num) (by norm_num)
++    (e := 1/10000+1/500000) (c := 7/12) (by norm_num) (by norm_num) (by norm_num)
+     (lag_mass p 1) ?_ hpos hcap ?_
+   · simpa using lag_first_moment hp 1 hk
+   · intro x hx
+--- a/SingerTerminalBound.lean
++++ b/SingerTerminalBound.lean
+@@ -36,12 +36,12 @@
+ 
+ set_option maxRecDepth 4096 in
+ set_option maxHeartbeats 3200000 in
+-/-- Both ends of the common deficit interval give weighted transport below 15. -/
++/-- Both ends of the common deficit interval give weighted transport at most 760697/50000. -/
+ theorem weighted_budget_le (W : ℕ → ℝ) (α : ℝ)
+     (hα₀ : 0 ≤ α) (hα₁ : α ≤ excess) (hfirst : W 1 ≤ 2*excess)
+     (hlater : ∀ n : ℕ, n+2 ≤ 9 → W (n+2) ≤
+       2*(leftBudget α (n+1)+(((n+2:ℕ):ℝ)+1/2-cut)*heightBudget α (n+1))) :
+-    (∑ h : Fin 9, magnitude (h.val+1)*W (h.val+1)) ≤ 15 := by
++    (∑ h : Fin 9, magnitude (h.val+1)*W (h.val+1)) ≤ 760697/50000 := by
+   have h2 := hlater 0 (by decide)
+   have h3 := hlater 1 (by decide)
+   have h4 := hlater 2 (by decide)
+@@ -85,7 +85,7 @@
+       _ = _ := mul_assoc _ _ _
+   have hscore := hw.trans ((mul_le_mul_of_nonneg_left
+     (weighted_budget_le W α hα₀ hα₁ hfirst hlater) ht.le).trans
+-      (mul_le_mul_of_nonneg_right ht' (show (0:ℝ) ≤ 15 by norm_num)))
++      (mul_le_mul_of_nonneg_right ht' (show (0:ℝ) ≤ 760697/50000 by norm_num)))
+   change 446-2*(Real.sqrt 3/t)*(427+378+312+238+165+102+53+20+4)+
+     2*(∑ h : Fin 9, (|t| * z h)*W (h.val+1)) < 0
+   linarith only [ratio,hscore]
