@@ -1,0 +1,666 @@
+{
+  "run_id": 47540428758,
+  "job_id": 145737240128,
+  "verified_at": "2026-12-05T17:58:00Z",
+  "conclusion": "failure",
+  "artifact_id": 15945777105,
+  "artifact_SHA256": "b48a3847a114d7d1b037e7d0a8b16e4eec837936245834b92754a25a15099f98",
+  "archive_file": "47540428758.zip",
+  "worker_source": "b7880c98206f2ce54fe4b641151b6a026a98eb40",
+  "upstream_base": "93387769d75516e9580b80fb4d895740c9f750b6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "summary": {
+    "passed": 18,
+    "failed": 7,
+    "direct_failing": [
+      "UniformDirections",
+      "RowReplacement",
+      "SquarePrices"
+    ],
+    "import_failures": [
+      "RowReplacementEdges",
+      "ReplacementEdgePolynomial",
+      "ReplacementVacancies",
+      "ReplacementBound"
+    ]
+  },
+  "repair": {
+    "worker_commit": "c8aed9c953c95fef3af7848481fdeda84e5dcbd8",
+    "verifier": "e0d46ac7a65ee7824a891e077c6d13d698b11945",
+    "earlier_square_price_fix": "b29c564b8ce9bab5e6298bb877312ac3f70c9e9a",
+    "new_verdict": "pending"
+  },
+  "modules": [
+    {
+      "name": "AlternatingLayers",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AlternatingLayers.olean AlternatingLayers.lean",
+      "source_sha256": "57f5992a7da42989f34e8bfa7ddae457575f001a718df94384db5d3c4b3875e1",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.AlternatingLayers.exists_half_meeting_every_square",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "CanonicalTransposition",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true CanonicalTransposition.lean",
+      "source_sha256": "9cecc8d5dcd65cc19e35820d69f4cdf3102b162c03c3220fca93b3198b72b5a0",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.Transposition.canonical_exchange_half",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "CofinalBalance",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalBalance.olean CofinalBalance.lean",
+      "source_sha256": "4aff30001a4e6f3b35e8f4d0fbcc6a09097ef271d9c6ee1003e7fc0d306fdf43",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.EmptySquare.imbalance_degree_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.dense_forces_imbalance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.root_iff_cofinal_balanced_witnesses",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.signed_degree_moment",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.regular_square_imbalance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "CofinalDimensions",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalDimensions.olean CofinalDimensions.lean",
+      "source_sha256": "483ddc5c6709d4320fd5abf5fc4f899bc4eee547653e28e161ca7b0928f86a34",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.CofinalDimensions.root_of_one_dimension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.CofinalDimensions.root_of_cofinal_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "CofinalSparse",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalSparse.olean CofinalSparse.lean",
+      "source_sha256": "2a11b91ed651e90fe818f34b4c8a1e413f8876b61bd6977e3c3de68161e33bcb",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.EmptySquare.root_of_cofinal_sparse_witnesses",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "EmptySquare",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/EmptySquare.olean EmptySquare.lean",
+      "source_sha256": "ed7ddbc9e620de0e4ccf318fc695bd2529de7ad2b761a2fec7082ed9fb4cddcc",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.EmptySquare.empty_square_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.no_empty_square_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.root_without_empty_faces",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.reduce_to_many_empty_faces",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.dense_forces_many_empty",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.root_of_sparse_near_maximizers",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "MultilinearRounding",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/MultilinearRounding.olean MultilinearRounding.lean",
+      "source_sha256": "849fef1a327202deaea17762e594b0cb7b3ab60cb53c366d6719064f1ea99b93",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.MultilinearRounding.exists_binary_ge",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.MultilinearRounding.exists_subset_ge_constant",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.MultilinearRounding.monomial_interpolates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.MultilinearRounding.weighted_sum_interpolates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "OfficialStatement",
+      "exit": 0,
+      "command": "lake build FormalConjectures.ErdosProblems.«86»",
+      "source_sha256": null,
+      "stderr_empty": true,
+      "axiom_reports": [],
+      "diagnostics": []
+    },
+    {
+      "name": "ParityVacancy",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ParityVacancy.olean ParityVacancy.lean",
+      "source_sha256": "3475121b90d8b2b89b5b1ccfb25c69a6d881c0c510dd1ce5a78d21a142894775",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.EmptySquare.signed_degree_residual",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.parity_vacancy_tangent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "PartialCoverage",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true PartialCoverage.lean",
+      "source_sha256": "25dc564360c6ac23fdc6efa9e994b46e615e4640ec005bedbef68e30fbb56538",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.PartialCoverage.empty_count_le",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.PartialCoverage.degree_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "PreviousCubeFaces",
+      "exit": 0,
+      "command": "lake env lean -o .lake/build/lib/lean/CubeFaceBridge.olean CubeFaceBridge.lean",
+      "source_sha256": "fb799648df6516c1671fdff398073781db79fd7d2cfcfdc43b1ecc6b022ae891",
+      "stderr_empty": true,
+      "axiom_reports": [],
+      "diagnostics": [
+        "CubeFaceBridge.lean:63:41: warning: try 'simp' instead of 'simpa'"
+      ]
+    },
+    {
+      "name": "R1Reduction",
+      "exit": 0,
+      "command": "lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R1.olean OMAReductions/R_Erdos86_erdos_86_R1.lean",
+      "source_sha256": "085e9e512ee42488b7fabe866b2307c126edeebad637e973837d25372765cb16",
+      "stderr_empty": true,
+      "axiom_reports": [],
+      "diagnostics": [
+        "OMAReductions/R_Erdos86_erdos_86_R1.lean:106:6: warning: Try `simp at hk` instead of `simpa using hk`",
+        "OMAReductions/R_Erdos86_erdos_86_R1.lean:233:4: warning: Try `simp at this` instead of `simpa using this`"
+      ]
+    },
+    {
+      "name": "RegularPairs",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RegularPairs.olean RegularPairs.lean",
+      "source_sha256": "eaf2206c1ea0ebe203ab0947b60a23119939f85c6647e687e722da0cd3e04a3e",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.RegularPairs.exists_regular",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ReplacementBound",
+      "exit": 1,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementBound.olean ReplacementBound.lean",
+      "source_sha256": "f76bff8660c5596f31509b7e9da4b246bc05669be783f84680c91c17b0ceb9c5",
+      "stderr_empty": true,
+      "axiom_reports": [],
+      "diagnostics": [
+        "ReplacementBound.lean:1:0: error: unknown module prefix 'ReplacementEdgePolynomial'"
+      ]
+    },
+    {
+      "name": "ReplacementEdgePolynomial",
+      "exit": 1,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementEdgePolynomial.olean ReplacementEdgePolynomial.lean",
+      "source_sha256": "ee6c09c1e933869c57eb1b90888afc841dc3a24cf638283f093a69d5567ae8ae",
+      "stderr_empty": true,
+      "axiom_reports": [],
+      "diagnostics": [
+        "ReplacementEdgePolynomial.lean:1:0: error: unknown module prefix 'RowReplacementEdges'"
+      ]
+    },
+    {
+      "name": "ReplacementVacancies",
+      "exit": 1,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementVacancies.olean ReplacementVacancies.lean",
+      "source_sha256": "754fd99751ac230a06bedd5002d30b190bba94906b35888dc1399fe55f0ba412",
+      "stderr_empty": true,
+      "axiom_reports": [],
+      "diagnostics": [
+        "ReplacementVacancies.lean:1:0: error: unknown module prefix 'RowReplacement'"
+      ]
+    },
+    {
+      "name": "RowContraction",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowContraction.olean RowContraction.lean",
+      "source_sha256": "b583165980b76d89ee9aea7ca39be3e6f1eae5735ea3f8a0ca187862b3b09d34",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.RowContraction.excess_sq_of_price",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.RowContraction.fixed_price_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "RowReplacement",
+      "exit": 1,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowReplacement.olean RowReplacement.lean",
+      "source_sha256": "297b083acee1a87f93bdf18feaf02646fa5785df72fc90457e4c08fc92e09312",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.RowReplacement.graph_free",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.RowReplacement.emptyCount_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.RowReplacement.oppositeCount_graph",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": [
+        "RowReplacement.lean:65:10: error: Ambiguous term",
+        "RowReplacement.lean:69:28: error: Ambiguous term"
+      ]
+    },
+    {
+      "name": "RowReplacementEdges",
+      "exit": 1,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowReplacementEdges.olean RowReplacementEdges.lean",
+      "source_sha256": "7a2b1d7e89212c68b1dba2f550b06759d4c6777f3b34b57145a4e455cebad9bd",
+      "stderr_empty": true,
+      "axiom_reports": [],
+      "diagnostics": [
+        "RowReplacementEdges.lean:1:0: error: unknown module prefix 'RowReplacement'"
+      ]
+    },
+    {
+      "name": "SparseEquivalence",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/SparseEquivalence.olean SparseEquivalence.lean",
+      "source_sha256": "e951bb88511258c2aa52c5d584c604b44dfb918cab50ea6fb06b0428bdf99f14",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.EmptySquare.root_iff_sparse_near_maximizers",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.EmptySquare.root_iff_cofinal_sparse_witnesses",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "SquarePrices",
+      "exit": 1,
+      "command": "lake env lean -DwarningAsError=true SquarePrices.lean",
+      "source_sha256": "6b4ec1ef67a5337f0185493c1e76c17292507097b6c279bbf8cbd289c8728336",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.SquarePrices.sum_vertexCost",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.SquarePrices.fixed_edge_slack",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.SquarePrices.secant_equality_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.SquarePrices.exact_minimum",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": [
+        "SquarePrices.lean:96:2: error: Type mismatch"
+      ]
+    },
+    {
+      "name": "Transposition",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Transposition.olean Transposition.lean",
+      "source_sha256": "524e5dc0151dbe0648e4abedae337263ccf60d49df7e88b88cf71ade2d25d15c",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.Transposition.exchange_invariant_half",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.Transposition.surplus_forces_mismatch",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.Transposition.total_budget",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "UniformDirections",
+      "exit": 1,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/UniformDirections.olean UniformDirections.lean",
+      "source_sha256": "61a1a128ee66b080aec25f10a8334591e30e05b1ab5673aadab18fc47e70fc62",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.UniformDirections.averaged_budget",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.UniformDirections.weighted_incidence",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.UniformDirections.vertex_incidence",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.UniformDirections.pair_incidence",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": [
+        "UniformDirections.lean:29:52: error: unsolved goals",
+        "UniformDirections.lean:83:14: error: `simp` made no progress",
+        "UniformDirections.lean:88:4: error: Type mismatch: After simplification, term",
+        "UniformDirections.lean:119:15: error: unsolved goals"
+      ]
+    },
+    {
+      "name": "UpstreamReduction",
+      "exit": 0,
+      "command": "lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R2.olean OMAReductions/R_Erdos86_erdos_86_R2.lean",
+      "source_sha256": "486b289d974eada907a50bd7fd31a62cff4810325d5ed1be039a86cff4e3b9be",
+      "stderr_empty": true,
+      "axiom_reports": [],
+      "diagnostics": []
+    },
+    {
+      "name": "VacancyPrice",
+      "exit": 0,
+      "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/VacancyPrice.olean VacancyPrice.lean",
+      "source_sha256": "df5fc8464a06e44600295d653ce5794a17e8bee4e1a901501cf9dbab916f7da1",
+      "stderr_empty": true,
+      "axiom_reports": [
+        {
+          "theorem": "MathFleet.W58.VacancyPrice.vacancy_le_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "MathFleet.W58.VacancyPrice.root_iff_cap_of_replacement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostics": []
+    }
+  ]
+}
