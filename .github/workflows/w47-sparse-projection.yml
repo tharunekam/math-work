@@ -1,0 +1,39 @@
+name: Check W47 sparse orbit and prime projection
+on:
+  push:
+    branches: [verification/w47-w116-readonly-20261205]
+    paths: ['.github/workflows/w47-sparse-projection.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8640b250b82ddd7ce1ab33615bac99afdc607cb0
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/oeis-a271648/checker
+      - name: Bind candidate sources and obtain pinned Lean
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for pair in "SparseOrbit:341068e47adbd99dd7c234afe0f891a8e452dbe9" "DyadicProjection:74cd275bf7ff22914a2c414c3965cd18ddf3f76e" "SparsePairExclusion:82458751c33651e0c357e13e31cccab0c9dab45c"; do
+            name=${pair%%:*}; oid=${pair#*:}
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/git/blobs/$oid" > "$name.lean"
+            test "$(git hash-object "$name.lean")" = "$oid"
+          done
+          bash research/lefttosolve/oeis-a271648/checker/elan-init.sh -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Check both independent starting modules and the two-class corollary
+        run: |
+          set -uo pipefail
+          export LEAN_PATH="$PWD"
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean --version
+          failed=0
+          for name in DyadicProjection SparseOrbit SparsePairExclusion; do
+            "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$name.olean" "$name.lean" || failed=1
+          done
+          exit "$failed"
