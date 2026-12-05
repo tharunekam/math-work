@@ -1,5 +1,5 @@
-// Reproduce exactly one registered secondary in a fresh or interrupted output directory.
-import {readFileSync,writeFileSync,renameSync,mkdirSync,existsSync} from 'node:fs';
+// Reconstruct and hash-check the reserved root inputs for any listed native ancestor.
+import {readFileSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -11,11 +11,9 @@ import {propagateKnownExteriors} from '../verify-and-project.mjs';
 import {restrictToChosenNativeHosts,surveyMarkedPeriodConsequences} from '../secondary-four/marked-pair-domains.mjs';
 import {saturateNonvectorFragments,physicallySupportedOrbits} from '../secondary-four/saturate-nonvector-fragments.mjs';
 import {projectCompleteNativeAncestor} from './project-complete-native-ancestor.mjs';
-import {screenMarkedSecondary} from './marked-ancestor.mjs';
 if(typeof Uint8Array.fromBase64!=='function')Object.defineProperty(Uint8Array,'fromBase64',{value:s=>new Uint8Array(Buffer.from(s,'base64'))});
 const here=dirname(fileURLToPath(import.meta.url)),parent=resolve(here,'..'),cap=resolve(here,'../..');
 const read=p=>JSON.parse(readFileSync(p,'utf8')),inflate=s=>new Uint8Array(inflateSync(Buffer.from(s,'base64'))),sha=b=>createHash('sha256').update(b).digest('hex');
-const rosterPin='cc43099a02809cfbcfa97ad3284e7c36ad92b00c',sourcePin='0f956ac2eb09b6a771f8f177506904f059480d6c';
 function assert(b,msg){if(!b)throw Error(msg);}
 export function loadAncestorInputs(id){
  const roster=read(join(here,'roster.json'));
