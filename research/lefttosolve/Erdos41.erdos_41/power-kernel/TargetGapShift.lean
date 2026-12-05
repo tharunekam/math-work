@@ -40,7 +40,10 @@ theorem raw_move (F d : Nat) (bias : Bool) (us : List Step)
   | false =>
     simp at left right
     simp only [raw,left,right,Int.natCast_mul,←Int.mul_sub,Int.natAbs_mul,Int.natAbs_natCast]
-    rw [Int.natAbs_sub_comm]
+    have swap (a b : Int) : (a-b).natAbs=(b-a).natAbs := by
+      have eq : a-b= -(b-a) := by omega
+      rw [eq,Int.natAbs_neg]
+    exact congrArg (fun n : Nat=>2^d*n) (swap _ _)
 
 /-- After removing a vanishing prefix, separation at the new leading
 exponent lifts back at exactly the original denominator. -/
