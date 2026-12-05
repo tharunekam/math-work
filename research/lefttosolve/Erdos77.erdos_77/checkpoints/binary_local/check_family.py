@@ -24,6 +24,7 @@ MODULES = {
     "BinaryBalancedHalf": 3, "BinaryAntipodalFour": 5,
     "RamseyWelch": 3, "RamseyWelchFour": 2, "RamseyWelchCells": 2, "RamseyWelchExterior": 3, "RamseyWelchCentered": 1,
     "BinaryArbitraryClique": 3, "BinaryLabelledClique": 3,
+    "RamseyOneSidedEnergy": 3, "RamseyOneSidedBound": 2, "RamseyPositiveFour": 1, "RamseyPositiveScale": 2, "RamseyMonochromeFour": 2,
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
