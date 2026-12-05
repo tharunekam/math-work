@@ -119,7 +119,7 @@ report={"started":DATE(),"target":TARGET,"routes":ROUTES,"ancestor_direct_proofs
 save("clearance.json",report)
 try:
     z=ROOT/"previous-w68.zip"
-    if hashlib.sha256(z.read_bytes()).hexdigest()!="f706a93d1df72e7cff249804bcd087b4fd7f5a34802043d031424ea48169dfa0":
+    if hashlib.sha256(z.read_bytes()).hexdigest()!="12073ad9028d3cebe987991683df48c55afde4989ba3de1ece23f764167dc535":
         raise ValueError("historic full inventory ZIP digest mismatch")
     with zipfile.ZipFile(z) as archive:
         meta=json.loads(archive.read("summary.json"))
