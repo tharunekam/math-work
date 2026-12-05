@@ -1555,6 +1555,8 @@ private theorem toLinearMap_map_id_eq_lTensor {R S A B D : Type*} [CommRing R] [
 
 
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem perfectBase_fg_assemble
     (Ls : Type uLs) [Field Ls] (Ebar : Type uEbar) [Field Ebar] [Algebra Ls Ebar] [IsAlgClosed Ebar]
     (L : Type uL) [Field L] [Algebra Ls L]
