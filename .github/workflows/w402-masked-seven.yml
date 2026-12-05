@@ -11,9 +11,15 @@ permissions:
   contents: read
 jobs:
   kernel:
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 100
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
     steps:
+      - name: Install portable command-line dependencies
+        run: |
+          brew install coreutils zstd
+          printf '%s\n' "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -50,7 +56,13 @@ jobs:
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
           bash "$installer" -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
-          elan toolchain install leanprover/lean4:v4.33.1
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | sha256sum -c | tee replay/receipts/toolchain-archive.log
+          mkdir -p "$RUNNER_TEMP/pinned-lean"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP/pinned-lean"
+          elan toolchain link leanprover/lean4:v4.33.1 "$RUNNER_TEMP/pinned-lean/lean-4.33.1-darwin_aarch64"
+          rm "$archive"
           printf '%s\n' leanprover/lean4:v4.33.1 > replay/lean-toolchain
       - name: Compile the adjacency lemmas and all 1425 distance-seven certificate rows
         run: |
@@ -58,7 +70,8 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           cd replay
           git -C ../mathlib rev-parse HEAD > receipts/mathlib-commit
-          mapfile -t imports < mathlib-imports.txt
+          imports=()
+          while IFS= read -r module; do imports+=("$module"); done < mathlib-imports.txt
           test "${#imports[@]}" -gt 0
           (cd ../mathlib && lake exe cache get "${imports[@]}") > receipts/cache.log 2>&1 || { tail -c 5000 receipts/cache.log; exit 1; }
           mathlib_path=$(cd ../mathlib && lake env printenv LEAN_PATH)
