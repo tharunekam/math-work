@@ -1,0 +1,38 @@
+{
+  "scope": "Exact combined statements for rows 0 through 7 and 28 following a one-line replacement of ProofSort's Std import with Init. All other Lean declarations are unchanged.",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_base": "529b1226143edebb9519ae4192e35a5803e28f88",
+  "w114_source": "65636a5254d440b7e5af90fe02a3531c0cb5b653",
+  "module_sha256": {
+    "ProofSort": "12579e06d13c34e0f3ddc92204cb0a7fba2706a3758c335490ea5f28c4466a1c",
+    "PositiveNat": "061cefd6c148285409f4d8c49ff52e58fd47891c51a2f8343be012ef45c521ae",
+    "CatalogueCore": "e0946aa6982bdef8d2bbcdcf5ead65b0432829f073c938cd28d1d0d80d21efa2",
+    "CatalogueCore_without_assembly_helpers": "87d7ed38b40dc39f0e5ad98839e64763604585d89c6f0761f5bf37b5125645a8"
+  },
+  "staging": "The checked rows below used CatalogueCore extended with the source-preserving SplitRowBridge.lean.inc. The build of the original core without the extra assembly helpers also exited 0 in the same compact environment.",
+  "checks": [
+    {
+      "command": "LEAN_PATH=$PWD lean -j1 -M 780 -DwarningAsError=true rows_00000_00007.lean",
+      "exit_status": 0,
+      "stdout": [
+        "'W406Inventory.row_00000' does not depend on any axioms",
+        "'W406Inventory.row_00001' does not depend on any axioms",
+        "'W406Inventory.row_00002' does not depend on any axioms",
+        "'W406Inventory.row_00003' does not depend on any axioms",
+        "'W406Inventory.row_00004' does not depend on any axioms",
+        "'W406Inventory.row_00005' does not depend on any axioms",
+        "'W406Inventory.row_00006' does not depend on any axioms",
+        "'W406Inventory.row_00007' does not depend on any axioms"
+      ]
+    },
+    {
+      "command": "LEAN_PATH=$PWD lean -j1 -M 780 -DwarningAsError=true rows_00028_00028.lean",
+      "exit_status": 0,
+      "stdout": [
+        "'W406Inventory.row_00028' does not depend on any axioms"
+      ]
+    }
+  ],
+  "reproduction": "Use kernel_inventory.source_for and proposition on the pinned W114 inputs to render these two exact generated files. For the regular complete inventory use compact_stage.py ORIGINAL COMPACT, then kernel_inventory.py EVIDENCE COMPACT OUT --compact-sort. The regular runner uses the original CatalogueCore without the additional split assembly declarations.",
+  "complete_catalogue": "All 3,973 rows already passed the separate compiled Lean evaluator. A full direct combined kernel pass was still in progress when the attached sandbox went offline."
+}
