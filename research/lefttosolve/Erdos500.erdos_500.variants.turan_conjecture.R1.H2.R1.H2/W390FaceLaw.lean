@@ -13,7 +13,7 @@ def bit (G : Finset (Finset V)) (a b c : V) : Fin 2 :=
 
 omit [Fintype V] in
 theorem bit_swap (G : Finset (Finset V)) (a b c : V) : bit G a b c = bit G a c b := by
-  have eq : ({a,b,c} : Finset V) = {a,c,b} := by ext x; simp [or_comm, or_left_comm]
+  have eq : ({a,b,c} : Finset V) = {a,c,b} := by ext x; simp [or_comm]
   simp only [bit, eq]
 
 private theorem count_list {α : Type*} [DecidableEq α] (A : Finset α)
@@ -50,7 +50,8 @@ theorem pull_four_count (G : Finset (Finset V)) (f : Fin 4 → V) :
       simp only [A, W390Clone.mem_pull, hs, true_and, Finset.image_insert, Finset.image_singleton]
     by_cases h : ({f i,f j,f k} : Finset V) ∈ G
     · simp [bit, h, eq.mpr h]
-    · simp [bit, h, fun hm => h (eq.mp hm)]
+    · have hA : ({i,j,k} : Finset (Fin 4)) ∉ A := fun hm => h (eq.mp hm)
+      simp [bit, h, hA]
   change (A.hypergraphInduce Finset.univ).card = _
   rw [hset, count_list A faces (by decide)]
   simp only [faces, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]

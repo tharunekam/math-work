@@ -9,6 +9,7 @@ def CleanOn {U : Type*} [DecidableEq U] (G : Finset (Finset U)) (C : Finset U) :
   ∀ S : Finset U, S ⊆ C → S.card = 4 →
     (G.hypergraphInduce S).card ≠ 1 ∧ (G.hypergraphInduce S).card ≠ 4
 
+omit [Fintype V] in
 private theorem image_erase_subset {f : V → W} {S : Finset V} {a b : V}
     (ha : a ∈ S) (hab : a ≠ b) (same : f a = f b) :
     (S.erase a).image f ⊆ (S.erase b).image f := by
@@ -19,6 +20,7 @@ private theorem image_erase_subset {f : V → W} {S : Finset V} {a b : V}
     exact Finset.mem_image.mpr ⟨a, Finset.mem_erase.mpr ⟨hab, ha⟩, same⟩
   · exact Finset.mem_image.mpr ⟨x, Finset.mem_erase.mpr ⟨hxb, (Finset.mem_erase.mp hx).2⟩, rfl⟩
 
+omit [Fintype V] in
 private theorem eq_erase_of_missed {S e : Finset V} {v : V}
     (hv : v ∈ S) (hne : v ∉ e) (sub : e ⊆ S) (hS : S.card = 4) (he : e.card = 3) :
     e = S.erase v := by

@@ -19,6 +19,7 @@ private theorem count_if (s : Finset V) (P : V → Prop) [DecidablePred P] :
   rw [← Finset.sum_filter]
   simp
 
+omit [DecidableEq V] in
 /-- In a complete bipartite graph, if every edge is charged to at least one
 endpoint and no vertex receives more than r charges, the smaller side has at
 most 2r vertices. -/

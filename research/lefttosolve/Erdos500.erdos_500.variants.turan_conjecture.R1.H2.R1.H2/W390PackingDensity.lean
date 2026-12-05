@@ -53,7 +53,8 @@ theorem row_count_succ {N n d t L : ℕ} (rows : Fin N → Finset (Fin n))
       simpa only [C, Finset.card_univ, Fintype.card_fin] using
         (Finset.card_image_le (s := (Finset.univ : Finset (Fin t))) (f := f))
     apply (hun C hC).trans
-    apply Finset.card_le_card_of_injOn (fun a => Fin.cons a f)
+    apply Finset.card_le_card_of_injOn (s := uncovered rows d C) (t := fiber f)
+      (fun a : Fin N => (Fin.cons a f : Fin (t + 1) → Fin N))
     · intro a ha
       have hfar := (Finset.mem_filter.mp ha).2
       have hsep := separated_cons rows f a (Finset.mem_filter.mp hf).2
@@ -92,7 +93,7 @@ theorem row_sample_density {N n : ℕ} (rows : Fin N → Finset (Fin n)) (d m L 
 /-- Ordered row/column witnesses. The second component separates the rows chosen
 by the first component. -/
 noncomputable def witnessPairs {N n : ℕ} (rows : Fin N → Finset (Fin n)) (d m q : ℕ) :
-    Finset ((f : Fin m → Fin N) × (Fin q → Fin n)) :=
+    Finset ((_f : Fin m → Fin N) × (Fin q → Fin n)) :=
   (rowSamples rows d m).sigma (fun f => separatingSamples (fun i => rows (f i)) q)
 
 theorem joint_sample_density {N n : ℕ} (rows : Fin N → Finset (Fin n)) (d m q L K : ℕ)

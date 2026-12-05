@@ -69,6 +69,7 @@ theorem card_containing (c : V → I) (S : Finset V) :
     _ = Fintype.card ((i : I) → ↥(allowed c S i)) := Fintype.card_congr equiv
     _ = _ := by simp only [Fintype.card_pi, Fintype.card_coe]
 
+omit [Fintype I] in
 private theorem allowed_one (c : V → I) (S : Finset V) (hc : Set.InjOn c (↑S : Set V))
     {i : I} (hi : i ∈ S.image c) : (allowed c S i).card = 1 := by
   classical
@@ -84,6 +85,7 @@ private theorem allowed_one (c : V → I) (S : Finset V) (hc : Set.InjOn c (↑S
       exact hc hv hw (hvi.trans hwi.symm)
   rw [eq, Finset.card_singleton]
 
+omit [Fintype I] in
 private theorem allowed_all (c : V → I) (S : Finset V) {i : I} (hi : i ∉ S.image c) :
     allowed c S i = Finset.univ := by
   classical

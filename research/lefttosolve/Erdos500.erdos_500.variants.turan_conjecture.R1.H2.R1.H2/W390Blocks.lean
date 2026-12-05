@@ -32,6 +32,7 @@ theorem exists_maximal (c : V → I) (s : ℕ) :
   have hbound := Finset.le_sup (f := Finset.card) hQmem
   omega
 
+omit [Fintype I] in
 /-- In a maximum family, fewer than s unassigned vertices have any one old color. -/
 theorem remainder_color_lt (c : V → I) {s : ℕ} (hs : 0 < s) (P : Finset (Finset V))
     (hv : Valid c s P) (hm : ∀ Q, Valid c s Q → Q.card ≤ P.card) (i : I) :
@@ -94,6 +95,7 @@ private theorem label_of_mem {c : V → I} {s : ℕ} {P : Finset (Finset V)}
   exact Finset.disjoint_left.mp (hv.2 _ (Classical.choose h).property b.val b.property ne)
     (Classical.choose_spec h) hx
 
+omit [Fintype I] [DecidableEq I] in
 theorem fiber_bounds {c : V → I} {s : ℕ} {P : Finset (Finset V)} (hv : Valid c s P)
     (fallback b : ↥P) :
     s ≤ Fintype.card (W390Representatives.Fiber (label P fallback) b) ∧
@@ -121,6 +123,7 @@ theorem fiber_bounds {c : V → I} {s : ℕ} {P : Finset (Finset V)} (hv : Valid
   rw [count, ← card]
   exact ⟨Finset.card_le_card lower, (Finset.card_le_card upper).trans (Finset.card_union_le _ _)⟩
 
+omit [Fintype I] [DecidableEq I] in
 /-- Every vertex outside the bounded remainder still has its original color. -/
 theorem original_color {c : V → I} {s : ℕ} {P : Finset (Finset V)} (hv : Valid c s P)
     (fallback : ↥P) :

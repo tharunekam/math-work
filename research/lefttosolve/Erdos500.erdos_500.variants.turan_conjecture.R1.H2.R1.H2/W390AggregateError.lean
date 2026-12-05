@@ -71,6 +71,7 @@ theorem orderedError_bound (c : V → I) (M : ℕ) (hmax : ∀ i, Fintype.card (
   rw [← split]
   exact add_le_add hA hB
 
+omit [Fintype I] [DecidableEq V] in
 /-- Summing any raw array by its occupied label cells loses no terms. -/
 theorem sum_over_labelCells (c : V → I) (D : Finset (LabelTriple I)) (f : LabelTriple V → ℝ) :
     (∑ t ∈ (Finset.univ : Finset (LabelTriple V)).filter (fun t => labels c t ∈ D), f t) =
@@ -112,7 +113,8 @@ theorem originalTableError_eq (c : V → I) (hpos : ∀ i, 0 < Fintype.card (Fib
     _ = ∑ t : ↥(labelCell c p), w (labelCellEquiv c p t) := by
       change (∑ t ∈ labelCell c p, |atTriple signal t - atTriple table p|) =
         ∑ t : ↥(labelCell c p), |atTriple signal t.val - atTriple table p|
-      rw [Finset.sum_coe_sort]
+      exact (Finset.sum_coe_sort (labelCell c p)
+        (fun t : LabelTriple V => |atTriple signal t - atTriple table p|)).symm
     _ = ∑ t : Cell c p.1 p.2.1 p.2.2, w t := Equiv.sum_comp (labelCellEquiv c p) w
     _ = _ := by
       change _ = (cellPopulation c p.1 p.2.1 p.2.2 : ℝ) *

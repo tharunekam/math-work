@@ -48,6 +48,14 @@ theorem wrong_firstForce {w : V → ℕ} (xs : List V) (edge bit : Bool)
       by_contra! hc
       exact hne (force_correct (hw y List.mem_cons_self) edge hc.1 hc.2 hy)
 
+private theorem indicator_card {α : Type*} [Fintype α] [DecidableEq α] (T : Finset α) :
+    (∑ x : α, if x ∈ T then 1 else 0) = T.card := by
+  rw [← Finset.sum_filter]
+  simp
+
+private theorem opposite_of_different (u v : Bool) (different : u ≠ v) : v = !u := by
+  cases u <;> cases v <;> simp_all
+
 section Fallback
 
 variable [DecidableEq V] [Fintype V]
@@ -60,7 +68,7 @@ def firstColor (zero one : Finset V) (dflt : Bool) :
   | l+1, s => if s 0 ∈ zero then false else
       if s 0 ∈ one then true else firstColor zero one dflt l (Fin.tail s)
 
-def loss (zero one : ℕ) (bit : Bool) : ℕ := if bit then zero else one
+def loss (zeros ones : ℕ) (bit : Bool) : ℕ := if bit then zeros else ones
 
 /-- Number of mismatched pairs (unresolved query, auxiliary sample). -/
 def errorSum (zero one : Finset V) (dflt : Bool) (l : ℕ) : ℕ :=
@@ -163,7 +171,14 @@ theorem fallback_count_uniform (A B : Finset V) (hd : Disjoint A B) (dflt : Bool
   rw [hn, pow_succ (Fintype.card V)] at hb
   change (l + 1) * errorSum A B dflt l ≤
     (l + 1) * (2 * min A.card B.card * (Fintype.card V)^l + (A.card + B.card) * u^l) at hc
-  nlinarith only [hc, hb]
+  have miss : (l+1) * (A.card + B.card) * u^l ≤ (Fintype.card V)^l * Fintype.card V := by
+    omega
+  calc
+    _ ≤ _ := hc
+    _ = (l+1)*2*min A.card B.card*(Fintype.card V)^l + (l+1)*(A.card+B.card)*u^l := by ring
+    _ ≤ (l+1)*2*min A.card B.card*(Fintype.card V)^l + (Fintype.card V)^l*Fintype.card V :=
+      Nat.add_le_add_left miss _
+    _ = _ := by ring
 
 end Fallback
 
@@ -234,18 +249,27 @@ theorem sum_missedHigh_le (w : V → V → ℕ) (r k : ℕ) :
     (∑ s : Fin k → V, (missedHigh w r s).card) ≤
       Fintype.card V * (Fintype.card V - r)^k := by
   classical
-  have indicator {α : Type*} [Fintype α] [DecidableEq α] (T : Finset α) :
-      (∑ x : α, if x ∈ T then 1 else 0) = T.card := by
-    rw [← Finset.sum_filter]
-    simp
   have oneQuery (c : V) :
       (∑ s : Fin k → V, if c ∈ missedHigh w r s then 1 else 0) ≤ (Fintype.card V-r)^k := by
     by_cases large : r < (forceSet w c).card
     · let samples := Fintype.piFinset (fun _ : Fin k => Finset.univ \ forceSet w c)
       have mem (s : Fin k → V) : c ∈ missedHigh w r s ↔ s ∈ samples := by
-        simp [missedHigh, large, samples, Fintype.mem_piFinset, forceSet]
+        constructor
+        · intro h
+          apply Fintype.mem_piFinset.mpr
+          intro i
+          refine Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, ?_⟩
+          intro hforce
+          exact (Finset.mem_filter.mp hforce).2 ((Finset.mem_filter.mp h).2.2 i)
+        · intro h
+          refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, large, ?_⟩
+          intro i
+          have absent : s i ∉ forceSet w c :=
+            (Finset.mem_sdiff.mp ((Fintype.mem_piFinset.mp h) i)).2
+          by_contra neq
+          exact absent (Finset.mem_filter.mpr ⟨Finset.mem_univ _, neq⟩)
       simp_rw [mem]
-      rw [indicator, show samples.card = (Finset.univ \ forceSet w c).card^k by
+      rw [indicator_card samples, show samples.card = (Finset.univ \ forceSet w c).card^k by
         simp [samples, Fintype.card_piFinset_const]]
       rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ]
       exact Nat.pow_le_pow_left (by omega) k
@@ -253,7 +277,7 @@ theorem sum_missedHigh_le (w : V → V → ℕ) (r k : ℕ) :
   calc
     (∑ s : Fin k → V, (missedHigh w r s).card) =
         ∑ s : Fin k → V, ∑ c : V, if c ∈ missedHigh w r s then 1 else 0 :=
-      Finset.sum_congr rfl (fun s _ => (indicator (missedHigh w r s)).symm)
+      Finset.sum_congr rfl (fun s _ => (indicator_card (missedHigh w r s)).symm)
     _ = ∑ c : V, ∑ s : Fin k → V, if c ∈ missedHigh w r s then 1 else 0 := Finset.sum_comm
     _ ≤ ∑ _c : V, (Fintype.card V-r)^k := Finset.sum_le_sum (fun c _ => oneQuery c)
     _ = _ := by simp
@@ -336,11 +360,9 @@ private theorem hits_card_le (B : Finset V) (k : ℕ) :
 private theorem sum_fiber_card {I : Type*} [Fintype I] [DecidableEq I] (F : I → Finset V) :
     (∑ i : I, (F i).card) = ∑ v : V, (Finset.univ.filter (fun i : I => v ∈ F i)).card := by
   classical
-  have cnt {α : Type*} [Fintype α] [DecidableEq α] (X : Finset α) :
-      (∑ x : α, if x ∈ X then 1 else 0) = X.card := by rw [← Finset.sum_filter]; simp
   calc
     _ = ∑ i : I, ∑ v : V, if v ∈ F i then 1 else 0 :=
-      Finset.sum_congr rfl (fun i _ => (cnt (F i)).symm)
+      Finset.sum_congr rfl (fun i _ => (indicator_card (F i)).symm)
     _ = ∑ v : V, ∑ i : I, if v ∈ F i then 1 else 0 := Finset.sum_comm
     _ = _ := by
       apply Finset.sum_congr rfl
@@ -391,7 +413,7 @@ private theorem mistakes_le (color : V → Bool) (w : V → V → ℕ) (dflt : B
     cases hf : firstForce (w c) (List.ofFn s) with
     | none =>
       have hneq : b ≠ color c := by simpa only [predict, hf, Option.getD, b] using hwrong
-      have hcolor : color c = !b := by cases b <;> cases color c <;> simp_all
+      have hcolor : color c = !b := opposite_of_different b (color c) hneq
       refine Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hcolor, ?_⟩)
       intro i
       exact (firstForce_none_iff (w c) (List.ofFn s)).mp hf (s i) (List.mem_ofFn.mpr ⟨i, rfl⟩)
@@ -430,7 +452,7 @@ theorem landmark_error_count (color : V → Bool) (shared : V → V → ℕ)
     have summ : (∑ t : Fin l → V, (mistakes color w dflt s t).card) ≤
         n^l * F s + errorSum A B dflt l := by
       simpa only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
-        Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul, F, A, B, fallback, errorSum, n] using point
+        Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul, Nat.cast_id, F, A, B, fallback, errorSum, n] using point
     have hf := fallback_count_uniform A B hd dflt l
     have hm := unresolved_minority color shared hsymm w hdecomp r s
     change min A.card B.card ≤ 2*r + E s at hm

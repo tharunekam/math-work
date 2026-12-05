@@ -29,6 +29,7 @@ def labelCellEquiv (c : V → I) (p : LabelTriple I) :
     left_inv := fun x => by apply Subtype.ext; rfl
     right_inv := fun x => by rfl }
 
+omit [Fintype I] [DecidableEq V] in
 theorem labelCell_card (c : V → I) (p : LabelTriple I) :
     (labelCell c p).card = cellPopulation c p.1 p.2.1 p.2.2 := by
   classical
@@ -62,12 +63,14 @@ private noncomputable def pairCover (c : V → I) (order : V → V → V → Lab
   exact (Finset.univ : Finset (V × V)).biUnion fun xz =>
     (Finset.univ : Finset (Fiber c (c xz.1))).image fun y => order xz.1 y.1 xz.2
 
+omit [Fintype I] in
 private theorem mem_pairCover (c : V → I) (order : V → V → V → LabelTriple V)
     (x y z : V) (same : c y = c x) : order x y z ∈ pairCover c order := by
   classical
   exact Finset.mem_biUnion.mpr ⟨(x,z), Finset.mem_univ _,
     Finset.mem_image.mpr ⟨⟨y,same⟩, Finset.mem_univ _, rfl⟩⟩
 
+omit [Fintype I] in
 private theorem pairCover_bound (c : V → I) (order : V → V → V → LabelTriple V)
     (M : ℕ) (hmax : ∀ i, Fintype.card (Fiber c i) ≤ M) :
     (pairCover c order).card ≤ (Fintype.card V)^2 * M := by

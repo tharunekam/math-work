@@ -32,7 +32,7 @@ theorem normalize_pivot_count {p b L n m q : ℕ} (hn : 0 < n) (hs : 4 ≤ m + q
       _ ≤ 2 * ((b : ℝ) * C ^ 4 * N ^ (m + q + 1 - 4)) := hreal
       _ ≤ 2 * ((δ * N ^ 4) * C ^ 4 * N ^ (m + q + 1 - 4)) := by gcongr
       _ = (2 * δ * C ^ 4) * (N ^ 4 * N ^ (m + q + 1 - 4)) := by ring
-      _ = _ := by rw [he, pow_succ]; ring
+      _ = _ := by rw [he, pow_succ N (m + q)]; ring
   by_contra! hlt
   exact (not_lt_of_ge hscaled) (mul_lt_mul_of_pos_right hlt (pow_pos hN _))
 
