@@ -7,4 +7,12 @@ The canonical step is `Erdos64.erdos_64.R4.H1.R1.H1.R1.H1`. Upstream commit `91f
 3. Enumerate extensions of each template maintaining degree at most four. A candidate edge may be skipped permanently if an existing simple path of length three or seven already connects its endpoints. A vertex with fewer than four possible neighbors rules out the extension. Branch on the choices needed to saturate a vertex. Each pruning test must be justified for every extension and the completeness proof must include the template relabeling. Record counts separately at every order and template.
 4. Build the bridge to the exact Lean statement and verify the complete file in the pinned checker. The author's prior count of 16,061 graphs is a comparison and does not certify our exhaustive search.
 
-The initial Lean file joins the two ranges. No part has been claimed kernel-checked. The only computational assumptions permitted in a final submission are Lean's standard kernel-checked finite evaluation and the upstream axiom whitelist.
+## Complete finite certificates
+
+The final search starts with one vertex and handles all orders simultaneously. At a named vertex, partition its four neighbors into known names and new vertices. Consecutive fresh names record the new vertices. The cardinality bound leaves at most twenty names. A name is ineligible if the vertex already has four other neighbors or a certified path of three or seven edges would close a forbidden cycle. The Lean coverage lemma shows that the actual neighborhood always occurs among the choices that survive these tests.
+
+The complete tree in `cert/cover.json` contains 1,875 partial graphs and 6,521 prospective neighborhoods. Of these, 4,647 close forbidden cycles and 1,874 grow into child graphs. Every terminal graph has an empty choice set. An independent Python replay verifies all 16,881 submitted paths and every edge of the full tree. The standalone Lean source encodes those witnesses and asks the kernel to evaluate the closed root calculation.
+
+The alternative in `quotient/proofs/` identifies isomorphic states by explicit vertex injections. It covers the same theorem in 57 rows. Each of its 364 successor embeddings goes to an earlier checked row, and 370 choices close forbidden cycles. Independent decoding starts from the final Lean numerals and checks the 425 exclusions, all successor choices and each relabeling. This file checks one row at a time.
+
+Both sources match the exact upstream target under the pinned catalogue linter. The isolated Lean checker must return acceptance before either can be submitted. Immutable source digests and the separate checker runs are recorded in `STATE.json`.
