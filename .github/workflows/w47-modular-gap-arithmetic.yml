@@ -6,6 +6,8 @@ on:
       - .github/workflows/w47-modular-gap-arithmetic.yml
       - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/ModularGapArithmetic.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/ModularGapFibers.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/ModularGapFactorBudget.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/ModularGapPrimeClasses.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/modular-even-gap.mjs
 permissions:
   contents: read
@@ -41,7 +43,7 @@ jobs:
           sudo apt-get install -y elan
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           elan toolchain install "$(cat lean-toolchain)"
-          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.Prime.Basic Mathlib.Data.ZMod.Basic Mathlib.Tactic.Ring Mathlib.Algebra.Field.ZMod Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.Prime.Basic Mathlib.Data.ZMod.Basic Mathlib.Tactic.Ring Mathlib.Algebra.Field.ZMod Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Card Mathlib.Data.Nat.Factorization.Basic Mathlib.NumberTheory.LSeries.PrimesInAP
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           d="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps"
           lake env lean --version
@@ -54,12 +56,18 @@ jobs:
           echo 'lean -j1 -DautoImplicit=false --root="$d" -o "$RUNNER_TEMP/ModularGapFibers.olean" "$d/ModularGapFibers.lean"'
           lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"; lean -j1 -DautoImplicit=false --root="$2" -o "$1/ModularGapFibers.olean" "$2/ModularGapFibers.lean"' bash "$RUNNER_TEMP" "$d" 2>&1 | tee -a "$RUNNER_TEMP/modular-gap-arithmetic.log"
           test -s "$RUNNER_TEMP/ModularGapFibers.olean"
+          for unit in ModularGapFactorBudget ModularGapPrimeClasses; do
+            git hash-object "$d/$unit.lean"
+            echo "lean -j1 -DautoImplicit=false --root=$d -o $RUNNER_TEMP/$unit.olean $d/$unit.lean"
+            lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"; lean -j1 -DautoImplicit=false --root="$2" -o "$1/$3.olean" "$2/$3.lean"' bash "$RUNNER_TEMP" "$d" "$unit" 2>&1 | tee -a "$RUNNER_TEMP/modular-gap-arithmetic.log"
+            test -s "$RUNNER_TEMP/$unit.olean"
+          done
           python - "$RUNNER_TEMP/modular-gap-arithmetic.log" <<'PY'
           import re,sys
           from pathlib import Path
           log=Path(sys.argv[1]).read_text()
           assert not re.search(r"\b(?:error|warning)(?:\([^)]*\))?:|sorryAx",log),log
-          for name in ("common_lower","exact_width","positive_width","prime_index_dvd_of_common_zero","double_prime_index_dvd_of_common_zero","cassini_along_six","three_next","distinct_six_states","fiber_card_le_two","avoid_finite_two_point_fibers","simultaneous_avoidance"):
+          for name in ("common_lower","exact_width","positive_width","prime_index_dvd_of_common_zero","double_prime_index_dvd_of_common_zero","cassini_along_six","three_next","distinct_six_states","fiber_card_le_two","avoid_finite_two_point_fibers","simultaneous_avoidance","fib_square_lt_three_pow","prime_block_long_enough","double_prime_block_long_enough","actual_primes_of_avoidance","every_prime_index_class","every_double_prime_index_class"):
               assert "A154258.ModularGap.Arithmetic."+name in log,name
           for axioms in re.findall(r"depends on axioms: \[([^\]]*)\]",log):
               assert set(axioms.split(", ")) <= {"propext","Classical.choice","Quot.sound"}
