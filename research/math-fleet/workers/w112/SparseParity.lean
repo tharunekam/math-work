@@ -119,4 +119,29 @@ theorem sparseParityUnitMinor {R C : Type*} [DecidableEq C]
       exact (hd i).mul ih
   exact prodUnit Finset.univ
 
+/-- A binary column dependence is witnessed by a nonempty set of columns
+whose intersections with every row support have even cardinality. -/
+theorem degreeTwoUnitMinor {R C : Type*} [DecidableEq C]
+    (M : R → C → ℤ) (S : Finset C)
+    (hunit : ∀ r c, M r c ≠ 0 → IsUnit (M r c))
+    (hdegree : ∀ r, (S.filter (fun c => M r c ≠ 0)).card ≤ 2)
+    (hind : ∀ T ⊆ S, (∀ r, (T.filter (fun c => M r c ≠ 0)).card % 2 = 0) → T = ∅) :
+    ∃ (r : Fin S.card → R) (c : Fin S.card → C),
+      Function.Injective r ∧ Function.Injective c ∧
+      (∀ x, x ∈ S ↔ ∃ i, c i = x) ∧
+      IsUnit (Matrix.of (fun i j => M (r i) (c j))).det := by
+  apply sparseParityUnitMinor M S hunit
+  intro T hTS hn
+  have hex : ∃ r, (T.filter (fun c => M r c ≠ 0)).card % 2 = 1 := by
+    by_contra h
+    have zero (r : R) : (T.filter (fun c => M r c ≠ 0)).card % 2 = 0 := by
+      have hne : (T.filter (fun c => M r c ≠ 0)).card % 2 ≠ 1 := fun h1 => h ⟨r, h1⟩
+      omega
+    exact hn.ne_empty (hind T hTS zero)
+  obtain ⟨r, hr⟩ := hex
+  refine ⟨r, hr, le_trans (Finset.card_le_card ?_) (hdegree r)⟩
+  intro x hx
+  obtain ⟨hxT, hnz⟩ := Finset.mem_filter.mp hx
+  exact Finset.mem_filter.mpr ⟨hTS hxT, hnz⟩
+
 end W112
