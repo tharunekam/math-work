@@ -58,17 +58,28 @@ def main():
         comments=optional(UPSTREAM,f"issues/{n}/comments?per_page=100",errors) or []
         checks=optional(UPSTREAM,f"commits/{head}/check-runs?per_page=100",errors) or {"check_runs":[]}
         status=optional(UPSTREAM,f"commits/{head}/status",errors) or {"statuses":[]}
-        source=api(FORK,f"contents/{fn}?ref={head}")
-        if source["encoding"]!="base64":
-            raise ValueError("No exact proposed proof")
-        proof=base64.b64decode(source["content"])
-        canonical=api(UPSTREAM,f"contents/{fn}?ref={base}",True)
+        endpoint=f"contents/{fn}?ref={head}"
+        source=optional(FORK,endpoint,errors)
+        if source is None:
+            tip_blob=next((f.get("sha") for f in changed if f.get("filename")==fn),None)
+            if tip_blob:
+                source=optional(FORK,f"git/blobs/{tip_blob}",errors)
+        proof=base64.b64decode(source["content"]) if source and source.get("encoding")=="base64" else None
+        canonical_known=True
+        try:
+            canonical=api(UPSTREAM,f"contents/{fn}?ref={base}",True)
+        except OSError as err:
+            errors["canonical:"+fn]=str(err)
+            canonical_known=False
+            canonical=None
         changed=[{"filename":f["filename"],"status":f["status"],"sha":f["sha"]} for f in changed]
-        clean_addition=(pr["changed_files"]==1 and len(changed)==1 and changed[0]=={"filename":fn,"status":"added","sha":source["sha"]} and canonical is None)
+        clean_addition=(pr["changed_files"]==1 and len(changed)==1 and source is not None
+                        and changed[0]=={"filename":fn,"status":"added","sha":source["sha"]}
+                        and canonical_known and canonical is None)
         prj.append({"pr":n,"problem":problem,"head":head,"head_branch":pr["head"]["ref"],"state":pr["state"],
                     "merged":pr["merged"],"gitHub_mergeable":pr["mergeable"],"gitHub_mergeable_state":pr["mergeable_state"],
-                    "base":base,"files":changed,"files_provenance":changed_provenance,"pr_file_count":pr["changed_files"],"read_errors":errors,"proof_sha256":sha256(proof).hexdigest(),
-                    "canonical_target_git_blob":None if canonical is None else canonical["sha"],
+                    "base":base,"files":changed,"files_provenance":changed_provenance,"pr_file_count":pr["changed_files"],"read_errors":errors,"proof_sha256":sha256(proof).hexdigest() if proof is not None else None,
+                    "canonical_file_query_succeeded":canonical_known,"canonical_target_git_blob":None if canonical is None else canonical["sha"],
                     "isolated_addition_to_absent_path":clean_addition,
                     "check_runs":[{"name":c["name"],"conclusion":c["conclusion"],"status":c["status"],"url":c["html_url"]} for c in checks["check_runs"]],
                     "commit_statuses":[{"context":s["context"],"state":s["state"]} for s in status["statuses"]],
