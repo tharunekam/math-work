@@ -48,8 +48,8 @@ theorem integer_open_cover_weight_le {ι : Type} [Fintype ι]
         simpa only [map_intCast] using hz
       rw [hy] at hmem
       apply (v m).2
-      rw [hnk, Int.cast_mul]
-      exact m₀.asIdeal.mul_mem_right (k : A) hmem
+      have hval : (n : A) = (z i : A) * (k : A) := by rw [hnk, Int.cast_mul]
+      exact (congrArg (fun b : A => b ∈ m₀.asIdeal) hval).mpr (m₀.asIdeal.mul_mem_right (k : A) hmem)
     let x := (u i).symm ⟨y, hyz⟩
     have hx : ((u i) x).1 = y := congrArg Subtype.val ((u i).apply_symm_apply ⟨y, hyz⟩)
     exact ⟨⟨i, x⟩, (congrArg (fun r => (q i r).1) hx).trans hy⟩

@@ -24,7 +24,7 @@ theorem canonical_int_finiteType (A : Type) [CommRing A] (u : Algebra ℤ A)
 integer algebra structure, including localized models with multiple instances. -/
 theorem quotient_int_finiteType (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (I : Ideal A) (u : Algebra ℤ (A ⧸ I)) : @Algebra.FiniteType ℤ (A ⧸ I) _ _ u := by
-  let v : Algebra ℤ (A ⧸ I) := inferInstance
+  let v : Algebra ℤ (A ⧸ I) := Ring.toIntAlgebra (A ⧸ I)
   have h : @Algebra.FiniteType ℤ (A ⧸ I) _ _ v :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mk I).toIntAlgHom Ideal.Quotient.mk_surjective
   exact (Subsingleton.elim v u) ▸ h

@@ -78,7 +78,7 @@ theorem exists_negligible_integer_open_of_dimension_gap (A : Type) [CommRing A]
       (dimension_principal_open_le B (z : B)).trans (ringKrullDim_quotient_le P.1)
     have hdimle : ((k + 1 : ℕ) : WithBot ℕ∞) + 1 ≤ (D : WithBot ℕ∞) := by
       rw [← hdim]
-      exact (add_le_add_right hbound 1).trans gap
+      exact (add_le_add hbound le_rfl).trans gap
     have hk : k + 2 ≤ D := by exact_mod_cast hdimle
     have hw (t : ℝ) : ArithmeticGlobalMass.pointWeight T k (1 + t) = pointWeight T (k + 2) t := by
       funext m
@@ -99,8 +99,18 @@ theorem exists_negligible_integer_open_of_dimension_gap (A : Type) [CommRing A]
     let T := Localization.Away ((p : ℤ) : B)
     let u := closedPointsLocalizedEquiv B ((p : ℤ) : B)
     have hpB : ((p : ℤ) : B) = 0 := by simpa only [Int.cast_natCast] using CharP.cast_eq_zero B p
-    letI : IsEmpty (MaximalSpectrum T) := ⟨fun r => (u r).2 (hpB ▸ (u r).1.asIdeal.zero_mem)⟩
-    refine ⟨(p : ℤ), hp0, Filter.Eventually.of_forall (fun _ => Summable.of_finite), ?_⟩
-    simpa [normalizedMass] using (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝[>] 0) (𝓝 0))
+    letI : IsEmpty (MaximalSpectrum T) := ⟨fun r => (u r).2
+      ((congrArg (fun b : B => b ∈ (u r).1.asIdeal) hpB).mpr (u r).1.asIdeal.zero_mem)⟩
+    letI : Fintype (MaximalSpectrum T) := Fintype.ofIsEmpty _
+    refine ⟨(p : ℤ), hp0, ?_, ?_⟩
+    · change ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight T D t)
+      exact Filter.Eventually.of_forall (fun _ => Summable.of_finite)
+    · have hmass : normalizedMass T D = fun _ => (0 : ℝ) := by
+        funext t
+        unfold normalizedMass
+        rw [tsum_empty, zero_div]
+      change Tendsto (normalizedMass T D) (𝓝[>] (0 : ℝ)) (𝓝 0)
+      rw [hmass]
+      exact tendsto_const_nhds
 
 end ProfiniteDomain.TwoComponentMass

@@ -5828,7 +5828,7 @@ theorem canonical_int_finiteType (A : Type) [CommRing A] (u : Algebra ℤ A)
 integer algebra structure, including localized models with multiple instances. -/
 theorem quotient_int_finiteType (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (I : Ideal A) (u : Algebra ℤ (A ⧸ I)) : @Algebra.FiniteType ℤ (A ⧸ I) _ _ u := by
-  let v : Algebra ℤ (A ⧸ I) := inferInstance
+  let v : Algebra ℤ (A ⧸ I) := Ring.toIntAlgebra (A ⧸ I)
   have h : @Algebra.FiniteType ℤ (A ⧸ I) _ _ v :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mk I).toIntAlgHom Ideal.Quotient.mk_surjective
   exact (Subsingleton.elim v u) ▸ h
@@ -6361,8 +6361,8 @@ theorem integer_open_cover_weight_le {ι : Type} [Fintype ι]
         simpa only [map_intCast] using hz
       rw [hy] at hmem
       apply (v m).2
-      rw [hnk, Int.cast_mul]
-      exact m₀.asIdeal.mul_mem_right (k : A) hmem
+      have hval : (n : A) = (z i : A) * (k : A) := by rw [hnk, Int.cast_mul]
+      exact (congrArg (fun b : A => b ∈ m₀.asIdeal) hval).mpr (m₀.asIdeal.mul_mem_right (k : A) hmem)
     let x := (u i).symm ⟨y, hyz⟩
     have hx : ((u i) x).1 = y := congrArg Subtype.val ((u i).apply_symm_apply ⟨y, hyz⟩)
     exact ⟨⟨i, x⟩, (congrArg (fun r => (q i r).1) hx).trans hy⟩
@@ -6512,7 +6512,7 @@ theorem exists_negligible_integer_open_of_dimension_gap (A : Type) [CommRing A]
       (dimension_principal_open_le B (z : B)).trans (ringKrullDim_quotient_le P.1)
     have hdimle : ((k + 1 : ℕ) : WithBot ℕ∞) + 1 ≤ (D : WithBot ℕ∞) := by
       rw [← hdim]
-      exact (add_le_add_right hbound 1).trans gap
+      exact (add_le_add hbound le_rfl).trans gap
     have hk : k + 2 ≤ D := by exact_mod_cast hdimle
     have hw (t : ℝ) : ArithmeticGlobalMass.pointWeight T k (1 + t) = pointWeight T (k + 2) t := by
       funext m
@@ -6533,11 +6533,620 @@ theorem exists_negligible_integer_open_of_dimension_gap (A : Type) [CommRing A]
     let T := Localization.Away ((p : ℤ) : B)
     let u := closedPointsLocalizedEquiv B ((p : ℤ) : B)
     have hpB : ((p : ℤ) : B) = 0 := by simpa only [Int.cast_natCast] using CharP.cast_eq_zero B p
-    letI : IsEmpty (MaximalSpectrum T) := ⟨fun r => (u r).2 (hpB ▸ (u r).1.asIdeal.zero_mem)⟩
-    refine ⟨(p : ℤ), hp0, Filter.Eventually.of_forall (fun _ => Summable.of_finite), ?_⟩
-    simpa [normalizedMass] using (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝[>] 0) (𝓝 0))
+    letI : IsEmpty (MaximalSpectrum T) := ⟨fun r => (u r).2
+      ((congrArg (fun b : B => b ∈ (u r).1.asIdeal) hpB).mpr (u r).1.asIdeal.zero_mem)⟩
+    letI : Fintype (MaximalSpectrum T) := Fintype.ofIsEmpty _
+    refine ⟨(p : ℤ), hp0, ?_, ?_⟩
+    · change ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight T D t)
+      exact Filter.Eventually.of_forall (fun _ => Summable.of_finite)
+    · have hmass : normalizedMass T D = fun _ => (0 : ℝ) := by
+        funext t
+        unfold normalizedMass
+        rw [tsum_empty, zero_div]
+      change Tendsto (normalizedMass T D) (𝓝[>] (0 : ℝ)) (𝓝 0)
+      rw [hmass]
+      exact tendsto_const_nhds
 
 end ProfiniteDomain.TwoComponentMass
 #print axioms ProfiniteDomain.TwoComponentMass.negligible_of_larger_exponent
 #print axioms ProfiniteDomain.TwoComponentMass.dimension_principal_open_le
 #print axioms ProfiniteDomain.TwoComponentMass.exists_negligible_integer_open_of_dimension_gap
+
+
+namespace ProfiniteDomain.Spreading
+
+variable (A Q : Type*) [CommRing A] [CommRing Q] [Algebra A Q]
+variable [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) Q]
+
+/-- Nonzero integer scalars become units in the generic localization. -/
+theorem integer_generic_image_isUnit (z : ℤ) (hz : z ≠ 0) :
+    IsUnit (algebraMap A Q (z : A)) :=
+  IsLocalization.map_units Q
+    (⟨(z : A), ⟨z, mem_nonZeroDivisors_of_ne_zero hz, rfl⟩⟩ :
+      Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ))
+
+/-- The canonical map from one integer open to the generic localization,
+viewed as an integer-algebra map. -/
+noncomputable def integerOpenToGeneric (z : ℤ) (hz : z ≠ 0) :
+    Localization.Away (z : A) →ₐ[ℤ] Q := by
+  let L := Localization.Away (z : A)
+  let f : L →+* Q := IsLocalization.Away.lift (S := L)
+    (g := algebraMap A Q) (z : A) (integer_generic_image_isUnit A Q z hz)
+  exact { f with
+    commutes' := fun n => DFunLike.congr_fun
+      (Subsingleton.elim (f.comp (algebraMap ℤ L)) (algebraMap ℤ Q)) n }
+
+@[simp]
+theorem integerOpenToGeneric_algebraMap (z : ℤ) (hz : z ≠ 0) (a : A) :
+    integerOpenToGeneric A Q z hz (algebraMap A (Localization.Away (z : A)) a) =
+      algebraMap A Q a :=
+  IsLocalization.Away.lift_eq (S := Localization.Away (z : A))
+    (g := algebraMap A Q) (z : A) (integer_generic_image_isUnit A Q z hz) a
+
+/-- In a characteristic-zero domain the canonical integer-open map is injective. -/
+theorem integerOpenToGeneric_injective [IsDomain A] [CharZero A]
+    (z : ℤ) (hz : z ≠ 0) : Function.Injective (integerOpenToGeneric A Q z hz) := by
+  let M := Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)
+  have hM : M ≤ nonZeroDivisors A := by
+    rintro r ⟨n, hn, rfl⟩
+    exact mem_nonZeroDivisors_of_ne_zero
+      (Int.cast_ne_zero.mpr (mem_nonZeroDivisors_iff_ne_zero.mp hn))
+  have hA : Function.Injective (algebraMap A Q) := IsLocalization.injective Q hM
+  let L := Localization.Away (z : A)
+  have hzA : (z : A) ≠ 0 := Int.cast_ne_zero.mpr hz
+  have hL : Function.Injective (algebraMap A L) :=
+    IsLocalization.injective L (powers_le_nonZeroDivisors_of_noZeroDivisors hzA)
+  apply (IsLocalization.injective_iff_map_algebraMap_eq
+    (Submonoid.powers (z : A)) (integerOpenToGeneric A Q z hz).toRingHom).mpr
+  intro x y
+  change algebraMap A L x = algebraMap A L y ↔
+    integerOpenToGeneric A Q z hz (algebraMap A L x) =
+      integerOpenToGeneric A Q z hz (algebraMap A L y)
+  rw [integerOpenToGeneric_algebraMap, integerOpenToGeneric_algebraMap]
+  exact hL.eq_iff.trans hA.eq_iff.symm
+
+/-- Every finitely generated integer subalgebra of the generic localization
+is contained in the image of one principal integer open. One common integer
+clears all generators, and the algebraic range then contains their whole algebra. -/
+theorem exists_integer_open_contains_fg_subalgebra (B : Subalgebra ℤ Q) (hB : B.FG) :
+    ∃ (z : ℤ) (hz : z ≠ 0), B ≤ (integerOpenToGeneric A Q z hz).range := by
+  classical
+  obtain ⟨s, hs⟩ := hB
+  let M := Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)
+  obtain ⟨c, hc⟩ := IsLocalization.exist_integer_multiples_of_finset
+    (R := A) (S := Q) M s
+  obtain ⟨z, hz, hzc⟩ := c.property
+  have hz0 : z ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp hz
+  have hcZ : (c : A) = (z : A) := hzc.symm
+  let L := Localization.Away (z : A)
+  let f := integerOpenToGeneric A Q z hz0
+  have hfmap (a : A) : f (algebraMap A L a) = algebraMap A Q a :=
+    integerOpenToGeneric_algebraMap A Q z hz0 a
+  refine ⟨z, hz0, ?_⟩
+  rw [← hs]
+  apply Algebra.adjoin_le
+  intro x hx
+  obtain ⟨a, ha⟩ := hc x hx
+  have hnum : algebraMap A Q a = algebraMap A Q (z : A) * x := by
+    simpa only [Algebra.smul_def, hcZ] using ha
+  let d : Submonoid.powers (z : A) := ⟨(z : A), Submonoid.mem_powers _⟩
+  refine ⟨IsLocalization.mk' L a d, ?_⟩
+  apply (integer_generic_image_isUnit A Q z hz0).mul_left_injective
+  change f (IsLocalization.mk' L a d) * algebraMap A Q (z : A) =
+    x * algebraMap A Q (z : A)
+  calc
+    f (IsLocalization.mk' L a d) * algebraMap A Q (z : A) =
+        f (IsLocalization.mk' L a d * algebraMap A L (z : A)) := by
+      rw [map_mul, hfmap]
+    _ = f (algebraMap A L a) := congrArg f (IsLocalization.mk'_spec L a d)
+    _ = algebraMap A Q a := hfmap a
+    _ = x * algebraMap A Q (z : A) := hnum.trans (mul_comm _ _)
+
+/-- A finitely generated integer subalgebra of the generic localization
+actually embeds into one integer open, with the inclusion into the generic
+ring recovered by composing with the canonical localization map. -/
+theorem exists_integer_open_lift_fg_subalgebra [IsDomain A] [CharZero A]
+    (B : Subalgebra ℤ Q) (hB : B.FG) :
+    ∃ (z : ℤ) (hz : z ≠ 0),
+      ∃ g : B →ₐ[ℤ] Localization.Away (z : A),
+        Function.Injective g ∧ (integerOpenToGeneric A Q z hz).comp g = B.val := by
+  obtain ⟨z, hz, hBimage⟩ := exists_integer_open_contains_fg_subalgebra A Q B hB
+  let f := integerOpenToGeneric A Q z hz
+  have hfi : Function.Injective f := integerOpenToGeneric_injective A Q z hz
+  let e := AlgEquiv.ofInjective f hfi
+  let g : B →ₐ[ℤ] Localization.Away (z : A) :=
+    e.symm.toAlgHom.comp (Subalgebra.inclusion hBimage)
+  refine ⟨z, hz, g, e.symm.injective.comp (Subalgebra.inclusion_injective hBimage), ?_⟩
+  apply AlgHom.ext
+  intro b
+  change f (e.symm (Subalgebra.inclusion hBimage b)) = (b : Q)
+  exact congrArg (fun v : f.range => (v : Q)) (e.apply_symm_apply _)
+
+end ProfiniteDomain.Spreading
+
+namespace ProfiniteDomain.Spreading
+
+variable (A T : Type*) [CommRing A] [CommRing T] [Algebra A T]
+  [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) T]
+
+/-- A principal integer open embeds in the common generic algebra whenever the
+original model does. This allows products of fields in the generic algebra. -/
+theorem integerOpen_injective_of_model_injective (hA : Function.Injective (algebraMap A T))
+    (z : ℤ) (hz : z ≠ 0) : Function.Injective (integerOpenToGeneric A T z hz) := by
+  let L := Localization.Away (z : A)
+  let f := integerOpenToGeneric A T z hz
+  apply (IsLocalization.injective_iff_map_algebraMap_eq (Submonoid.powers (z : A)) f.toRingHom).mpr
+  intro x y
+  change algebraMap A L x = algebraMap A L y ↔ f (algebraMap A L x) = f (algebraMap A L y)
+  constructor
+  · exact congrArg f
+  · intro h
+    apply congrArg (algebraMap A L)
+    apply hA
+    simpa only [f, L, integerOpenToGeneric_algebraMap] using h
+
+/-- A subalgebra containing a model and the inverse of z contains its full integer open. -/
+theorem integerOpen_range_le (z : ℤ) (hz : z ≠ 0) (U : Subalgebra ℤ T)
+    (hm : ∀ x : A, algebraMap A T x ∈ U) (hu : IsUnit (z : U)) :
+    (integerOpenToGeneric A T z hz).range ≤ U := by
+  let L := Localization.Away (z : A)
+  let f : A →+* U := (algebraMap A T).codRestrict U.toSubring hm
+  have hunit : IsUnit (f (z : A)) := by simpa only [map_intCast] using hu
+  let g : L →+* U := IsLocalization.Away.lift (z : A) hunit
+  have hg (x : A) : g (algebraMap A L x) = f x := IsLocalization.Away.lift_eq _ _ x
+  have he : U.val.toRingHom.comp g = (integerOpenToGeneric A T z hz).toRingHom := by
+    apply IsLocalization.ringHom_ext (Submonoid.powers (z : A))
+    apply RingHom.ext
+    intro x
+    change U.val (g (algebraMap A L x)) = integerOpenToGeneric A T z hz (algebraMap A L x)
+    rw [hg, integerOpenToGeneric_algebraMap]
+    rfl
+  rintro _ ⟨x, rfl⟩
+  exact (RingHom.congr_fun he x) ▸ (g x).property
+
+/-- Divisors of a principal integer open's denominator are units in its image. -/
+theorem integerOpen_range_unit_of_dvd {z w : ℤ} (hw : w ≠ 0) (hd : z ∣ w) :
+    IsUnit (z : (integerOpenToGeneric A T w hw).range) := by
+  let L := Localization.Away (w : A)
+  have h : IsUnit (algebraMap A L (z : A)) :=
+    IsLocalization.Away.isUnit_of_dvd (w : A) (map_dvd (Int.castRingHom A) hd)
+  have hh := h.map (integerOpenToGeneric A T w hw).rangeRestrict
+  simpa only [map_intCast] using hh
+
+theorem integerOpen_range_mono {z w : ℤ} (hz : z ≠ 0) (hw : w ≠ 0) (hd : z ∣ w) :
+    (integerOpenToGeneric A T z hz).range ≤ (integerOpenToGeneric A T w hw).range :=
+  integerOpen_range_le A T z hz _
+    (fun x => ⟨algebraMap A _ x, integerOpenToGeneric_algebraMap A T w hw x⟩)
+    (integerOpen_range_unit_of_dvd A T hw hd)
+
+/-- Two finite-type integer models of the same generic algebra, both embedded in it,
+agree after inverting one nonzero integer. The conclusion identifies the entire models
+on the open, including all generic components at once. -/
+theorem exists_common_integer_open (B : Type*) [CommRing B] [Algebra B T]
+    [IsLocalization (Algebra.algebraMapSubmonoid B (nonZeroDivisors ℤ)) T]
+    [Algebra.FiniteType ℤ A] [Algebra.FiniteType ℤ B]
+    (hA : Function.Injective (algebraMap A T)) (hB : Function.Injective (algebraMap B T)) :
+    ∃ z : ℤ, z ≠ 0 ∧ Nonempty (Localization.Away (z : A) ≃+* Localization.Away (z : B)) := by
+  let f := (algebraMap A T).toIntAlgHom
+  let g := (algebraMap B T).toIntAlgHom
+  have fgA : f.range.FG := by
+    simpa using (Subalgebra.FG.map f (Algebra.FiniteType.out : (⊤ : Subalgebra ℤ A).FG))
+  have fgB : g.range.FG := by
+    simpa using (Subalgebra.FG.map g (Algebra.FiniteType.out : (⊤ : Subalgebra ℤ B).FG))
+  obtain ⟨u, hu, hBu⟩ := exists_integer_open_contains_fg_subalgebra A T g.range fgB
+  obtain ⟨v, hv, hAv⟩ := exists_integer_open_contains_fg_subalgebra B T f.range fgA
+  let z := u * v
+  have hz : z ≠ 0 := mul_ne_zero hu hv
+  have huz : u ∣ z := dvd_mul_right _ _
+  have hvz : v ∣ z := dvd_mul_left _ _
+  let F := integerOpenToGeneric A T z hz
+  let G := integerOpenToGeneric B T z hz
+  have he : F.range = G.range := le_antisymm
+    (integerOpen_range_le A T z hz G.range (fun a =>
+      integerOpen_range_mono B T hv hz hvz (hAv ⟨a, rfl⟩))
+      (integerOpen_range_unit_of_dvd B T hz dvd_rfl))
+    (integerOpen_range_le B T z hz F.range (fun b =>
+      integerOpen_range_mono A T hu hz huz (hBu ⟨b, rfl⟩))
+      (integerOpen_range_unit_of_dvd A T hz dvd_rfl))
+  let eA := AlgEquiv.ofInjective F (integerOpen_injective_of_model_injective A T hA z hz)
+  let eB := AlgEquiv.ofInjective G (integerOpen_injective_of_model_injective B T hB z hz)
+  exact ⟨z, hz, ⟨(eA.trans ((Subalgebra.equivOfEq _ _ he).trans eB.symm)).toRingEquiv⟩⟩
+
+end ProfiniteDomain.Spreading
+
+namespace ProfiniteDomain.Spreading
+
+/-- In a subring whose fraction field is a number field, inverting the nonzero
+integers already gives the entire fraction field. -/
+theorem numberField_fraction_isIntegerGeneric (A K : Type*) [CommRing A] [IsDomain A]
+    [Field K] [NumberField K] [Algebra A K] [IsFractionRing A K] :
+    IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) K := by
+  letI : Algebra.IsAlgebraic ℤ ℚ := IsLocalization.isAlgebraic ℚ (nonZeroDivisors ℤ)
+  letI : Algebra.IsAlgebraic ℤ K := ⟨fun x =>
+    (Algebra.IsAlgebraic.isAlgebraic (R := ℚ) x).restrictScalars ℤ⟩
+  letI : Algebra.IsAlgebraic ℤ A := Algebra.IsAlgebraic.of_injective
+    (algebraMap A K).toIntAlgHom (IsFractionRing.injective A K)
+  apply (isLocalization_iff _ _).mpr
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨_, n, hn, rfl⟩
+    change IsUnit (algebraMap A K (n : A))
+    rw [map_intCast, isUnit_iff_ne_zero]
+    exact Int.cast_ne_zero.mpr (mem_nonZeroDivisors_iff_ne_zero.mp hn)
+  · intro x
+    obtain ⟨⟨a, b⟩, hb⟩ := IsLocalization.surj (nonZeroDivisors A) x
+    obtain ⟨n, hn, c, hc⟩ := (Algebra.IsAlgebraic.isAlgebraic (R := ℤ) (b : A)).exists_nonzero_dvd b.property
+    let d : Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ) :=
+      ⟨algebraMap ℤ A n, ⟨n, mem_nonZeroDivisors_of_ne_zero hn, rfl⟩⟩
+    refine ⟨⟨a * c, d⟩, ?_⟩
+    change x * algebraMap A K (algebraMap ℤ A n) = algebraMap A K (a * c)
+    rw [hc, map_mul, ← mul_assoc, hb, map_mul]
+  · intro a b h
+    obtain rfl := (IsFractionRing.injective A K) h
+    exact ⟨1, rfl⟩
+
+/-- A finite-type subring of a number field with that fraction field agrees with its
+ring of integers after a single nonzero rational integer is inverted. -/
+theorem exists_numberRing_integer_open (A K : Type*) [CommRing A] [IsDomain A]
+    [Algebra.FiniteType ℤ A] [Field K] [NumberField K] [Algebra A K] [IsFractionRing A K] :
+    ∃ n : ℤ, n ≠ 0 ∧ Nonempty (Localization.Away (n : A) ≃+*
+      Localization.Away (n : NumberField.RingOfIntegers K)) := by
+  letI := numberField_fraction_isIntegerGeneric A K
+  exact exists_common_integer_open A K (NumberField.RingOfIntegers K)
+    (IsFractionRing.injective A K) (IsFractionRing.injective (NumberField.RingOfIntegers K) K)
+
+end ProfiniteDomain.Spreading
+
+namespace ProfiniteDomain.Spreading
+
+/-- Every nonzero prime of a one-dimensional affine characteristic-zero integer
+domain is maximal with finite residue. Thus the rational generic fiber is a field. -/
+theorem isField_integer_generic_of_dimension_one (A B : Type) [CommRing A] [IsDomain A]
+    [CharZero A] [Algebra.FiniteType ℤ A] [Ring.KrullDimLE 1 A]
+    [CommRing B] [Nontrivial B] [Algebra A B] [Algebra ℚ B]
+    [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) B] : IsField B := by
+  classical
+  obtain ⟨M, hM⟩ := Ideal.exists_maximal (α := B)
+  letI : M.IsMaximal := hM
+  let P := M.under A
+  have hP : P.IsPrime := Ideal.comap_isPrime (algebraMap A B) M
+  have hz : P = ⊥ := by
+    by_contra hne
+    letI : P.IsMaximal := hP.isMaximal_of_ne_bot hne
+    letI : Finite (A ⧸ P) := ProfiniteDomain.Arithmetic.finite_closed_residue A ⟨P, inferInstance⟩
+    letI := Ideal.Quotient.field M
+    letI : CharZero (B ⧸ M) := charZero_of_injective_ringHom (algebraMap ℚ (B ⧸ M)).injective
+    let f : A →+* B ⧸ M := (Ideal.Quotient.mk M).comp (algebraMap A B)
+    let g : A ⧸ P →+* B ⧸ M := Ideal.Quotient.lift P f (fun a ha =>
+      Ideal.Quotient.eq_zero_iff_mem.mpr ha)
+    have hinj : Function.Injective (fun n : ℕ => (n : A ⧸ P)) := by
+      intro m n h
+      exact Nat.cast_injective (R := B ⧸ M) (by simpa only [map_natCast] using congrArg g h)
+    letI : Finite ℕ := Finite.of_injective _ hinj
+    exact not_finite ℕ
+  have ht : M = ⊥ := by
+    rw [← IsLocalization.map_under (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) B M]
+    change Ideal.map _ P = ⊥
+    rw [hz, Ideal.map_bot]
+  exact Ring.isField_iff_maximal_bot.mpr (ht ▸ hM)
+
+private theorem finite_rat_module_of_finite (E : Type*) [AddCommGroup E]
+    {m n : Module ℚ E} (h : @Module.Finite ℚ E _ _ m) : @Module.Finite ℚ E _ _ n :=
+  (Subsingleton.elim m n) ▸ h
+
+open scoped TensorProduct
+attribute [local instance] Algebra.TensorProduct.rightAlgebra in
+/-- Each characteristic-zero, dimension-at-most-one affine integer domain has a number
+field as fraction field. This applies separately to the horizontal components. -/
+theorem fraction_numberField_of_dimension_one (A : Type) [CommRing A] [IsDomain A]
+    [CharZero A] [Algebra.FiniteType ℤ A] [Ring.KrullDimLE 1 A] : NumberField (FractionRing A) := by
+  classical
+  let B := ℚ ⊗[ℤ] A
+  let M := Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)
+  have hm : M ≤ nonZeroDivisors A := by
+    rintro r ⟨z, hz, rfl⟩
+    exact mem_nonZeroDivisors_of_ne_zero (Int.cast_ne_zero.mpr (mem_nonZeroDivisors_iff_ne_zero.mp hz))
+  letI : IsDomain B := IsLocalization.isDomain_of_le_nonZeroDivisors B hm
+  have hb := isField_integer_generic_of_dimension_one A B
+  letI := hb.toField
+  letI : IsFractionRing A B := IsLocalization.of_le M (nonZeroDivisors A) hm fun a ha =>
+    isUnit_iff_ne_zero.mpr (fun h => (mem_nonZeroDivisors_iff_ne_zero.mp ha)
+      ((IsLocalization.injective B hm) (h.trans (map_zero _).symm)))
+  have hf := finite_of_finite_type_of_isJacobsonRing ℚ B
+  letI : CharZero B := charZero_of_injective_ringHom (algebraMap ℚ B).injective
+  letI : NumberField B := {
+    to_charZero := inferInstance
+    to_finiteDimensional := finite_rat_module_of_finite B hf }
+  exact NumberField.of_ringEquiv B (FractionRing A) (FractionRing.algEquiv A B).symm.toRingEquiv
+
+end ProfiniteDomain.Spreading
+
+
+
+namespace ProfiniteDomain.TwoComponentMass
+
+open NumberField ProfiniteDomain.RealPointMass ProfiniteDomain.Spreading
+open OMA.S_mo_361229 Filter Topology
+
+/-- The relative-dimension-zero arithmetic leading coefficient follows
+unconditionally from the Dedekind zeta pole of the fraction number field. -/
+theorem mass_one_integer_open_of_dimension_one (A : Type) [CommRing A] [IsDomain A]
+    [CharZero A] [Algebra.FiniteType ℤ A] (hd : ringKrullDim A = (1 : WithBot ℕ∞)) :
+    ∃ z : ℤ, z ≠ 0 ∧ Tendsto (normalizedMass (Localization.Away (z : A)) 1)
+      (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+  letI : Ring.KrullDimLE 1 A := Ring.krullDimLE_iff.mpr hd.le
+  let K := FractionRing A
+  letI : NumberField K := fraction_numberField_of_dimension_one A
+  obtain ⟨z, hz, ⟨e⟩⟩ := exists_numberRing_integer_open A K
+  refine ⟨z, hz, ?_⟩
+  rw [normalizedMass_congr e 1]
+  have h := NumberFieldClosedPointMass.principal_open_mass_order_one K (z : RingOfIntegers K)
+    (Int.cast_ne_zero.mpr hz)
+  simpa only [normalizedMass, Nat.cast_one, add_comm (1 : ℝ)] using h
+
+/-- Only the positive-relative-dimensional arithmetic domain estimate remains
+in the characteristic-zero case of the registered problem. -/
+theorem charZero_domain_transfer_of_positive_relative_mass
+    (massOpen : ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
+      (k : ℕ), ringKrullDim A = ((k + 1) + 1 : ℕ) → ∃ w : ℤ, w ≠ 0 ∧
+        Tendsto (normalizedMass (Localization.Away (w : A)) ((k + 1) + 1)) (𝓝[>] (0 : ℝ)) (𝓝 1))
+    {R S : Type} [CommRing R] [CommRing S] [IsDomain R] [CharZero R]
+    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] (e : profCompl R ≃+* profCompl S) :
+    IsDomain S := by
+  apply charZero_domain_transfer_of_domain_integer_open_mass _ e
+  intro A _ _ _ _ d hd
+  cases d with
+  | zero =>
+    exact mass_one_integer_open_of_dimension_one A (by simpa using hd)
+  | succ k =>
+    exact massOpen A k hd
+
+end ProfiniteDomain.TwoComponentMass
+#print axioms ProfiniteDomain.TwoComponentMass.mass_one_integer_open_of_dimension_one
+#print axioms ProfiniteDomain.TwoComponentMass.charZero_domain_transfer_of_positive_relative_mass
+
+
+
+
+namespace ProfiniteDomain.TwoComponentMass
+
+open ProfiniteDomain.RealPointMass Filter Topology
+
+/-- Removing a negligible principal boundary from an order-one ring
+retains order one. Positive ambient mass supplies convergence of both
+restricted positive sums. -/
+theorem mass_one_on_open_of_negligible_boundary (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
+    (a : A) (d : ℕ)
+    (hz : Tendsto (normalizedMass (A ⧸ Ideal.span {a}) d) (𝓝[>] (0 : ℝ)) (𝓝 0))
+    (ha : Tendsto (normalizedMass A d) (𝓝[>] (0 : ℝ)) (𝓝 1)) :
+    Tendsto (normalizedMass (Localization.Away a) d) (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+  have h := ha.sub hz
+  rw [sub_zero] at h
+  apply h.congr'
+  filter_upwards [eventually_summable_of_positive_mass A d zero_lt_one ha] with t ht
+  let I : Ideal A := Ideal.span {a}
+  let j := fun m : MaximalSpectrum (A ⧸ I) => (ArithmeticCoefficientFibers.quotientClosedPointsEquiv A I m).1
+  have hj : Function.Injective j := Subtype.val_injective.comp
+    (ArithmeticCoefficientFibers.quotientClosedPointsEquiv A I).injective
+  have hclosed : Summable (pointWeight (A ⧸ I) d t) := (ht.comp_injective hj).congr <| by
+    intro m
+    change (Nat.card (A ⧸ (j m).asIdeal) : ℝ) ^ _ = _
+    rw [Nat.card_congr (quotientPointResidue A I m).toEquiv]
+    rfl
+  have hpartition := (principal_boundary_partition A a d t hclosed (open_weight_le A a d t ht).1).2
+  change normalizedMass A d t - normalizedMass (A ⧸ I) d t = normalizedMass (Localization.Away a) d t
+  linarith
+
+/-- An isomorphism of principal opens transports order one between two
+models whenever the complementary boundary masses are negligible. Only
+the receiving ring needs an explicit boundary summability hypothesis. -/
+theorem mass_one_of_equiv_principal_opens {A B : Type} [CommRing A] [CommRing B]
+    [Algebra.FiniteType ℤ A] [Algebra.FiniteType ℤ B] (a : A) (b : B)
+    (e : Localization.Away a ≃+* Localization.Away b) (d : ℕ)
+    (hA : Tendsto (normalizedMass A d) (𝓝[>] (0 : ℝ)) (𝓝 1))
+    (hzA : Tendsto (normalizedMass (A ⧸ Ideal.span {a}) d) (𝓝[>] (0 : ℝ)) (𝓝 0))
+    (hsB : ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight (B ⧸ Ideal.span {b}) d t))
+    (hzB : Tendsto (normalizedMass (B ⧸ Ideal.span {b}) d) (𝓝[>] (0 : ℝ)) (𝓝 0)) :
+    Tendsto (normalizedMass B d) (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+  have ho := mass_one_on_open_of_negligible_boundary A a d hzA hA
+  rw [normalizedMass_congr e d] at ho
+  exact mass_one_of_negligible_boundary B b d hsB hzB ho
+
+end ProfiniteDomain.TwoComponentMass
+#print axioms ProfiniteDomain.TwoComponentMass.mass_one_on_open_of_negligible_boundary
+#print axioms ProfiniteDomain.TwoComponentMass.mass_one_of_equiv_principal_opens
+
+
+
+
+namespace ProfiniteDomain.TwoComponentMass
+
+open OMA.S_mo_361229 ProfiniteDomain.Decomposition ProfiniteDomain.Components
+open ProfiniteDomain.RealPointMass ProfiniteDomain.ArithmeticCoefficientFibers Filter Topology
+
+/-- A single function separates one minimal component from all the others. -/
+theorem exists_private_function (A : Type) [CommRing A] [IsNoetherianRing A]
+    (Q : minimalPrimes A) :
+    ∃ x : A, x ∉ Q.1 ∧ ∀ P : minimalPrimes A, P ≠ Q → x ∈ P.1 := by
+  classical
+  letI := (minimalPrimes.finite_of_isNoetherianRing A).fintype
+  letI : Q.1.IsPrime := Q.property.1.1
+  have choose_factor (P : minimalPrimes A) : ∃ x : A, x ∉ Q.1 ∧ (P ≠ Q → x ∈ P.1) := by
+    by_cases heq : P = Q
+    · exact ⟨1, fun h => Q.property.1.1.ne_top ((Ideal.eq_top_iff_one _).mpr h), fun h => (h heq).elim⟩
+    · have hn : ¬ P.1 ≤ Q.1 := fun hle => heq (Subtype.ext
+        (le_antisymm hle (Q.property.2 ⟨P.property.1.1, bot_le⟩ hle)))
+      obtain ⟨x, hxP, hxQ⟩ : ∃ x : A, x ∈ P.1 ∧ x ∉ Q.1 := by
+        by_contra! h
+        exact hn fun a ha => h a ha
+      exact ⟨x, hxQ, fun _ => hxP⟩
+  choose f hQ hP using choose_factor
+  refine ⟨∏ P, f P, fun h => ?_, fun P hne => ?_⟩
+  · obtain ⟨i, _, hmem⟩ := Ideal.IsPrime.prod_mem_iff.mp h
+    exact hQ i hmem
+  · exact P.1.mem_of_dvd (Finset.dvd_prod_of_mem f (Finset.mem_univ P)) (hP P hne)
+
+/-- At every closed point of the private open the local prime interval in
+the minimal quotient agrees with the ambient interval. -/
+theorem private_open_uniform_dimension (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
+    (D : WithBot ℕ∞) (hD : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = D)
+    (Q : minimalPrimes A) (f : A) (hpriv : ∀ P : minimalPrimes A, P ≠ Q → f ∈ P.1)
+    (r : MaximalSpectrum (Localization.Away (Ideal.Quotient.mk Q.1 f))) :
+    ringKrullDim (Stalk r) = D := by
+  let B := A ⧸ Q.1
+  let b := Ideal.Quotient.mk Q.1 f
+  letI : Algebra.FiniteType ℤ B := quotient_int_finiteType A Q.1 _
+  let u := closedPointsLocalizedEquiv B b
+  let q := quotientClosedPointsEquiv A Q.1
+  let t := (u r).1
+  let s := (q t).1
+  have hs : Q.1 ≤ s.asIdeal := (q t).2
+  have hfs : f ∉ s.asIdeal := (u r).2
+  have only (P : minimalPrimes A) (hP : P.1 ≤ s.asIdeal) : P = Q := by
+    by_contra hn
+    exact hfs (hP (hpriv P hn))
+  have he := localDimension_eq_quotient Q.1 s.toPrimeSpectrum (fun J hJ =>
+    le_every_prime_below_private_closedPoint Q s only J.asIdeal J.isPrime hJ)
+  let t' := q.symm ⟨s, hs⟩
+  have ht : t' = t := q.symm_apply_apply t
+  calc
+    _ = ringKrullDim (Stalk t) := localizedClosedDimension B b r
+    _ = ringKrullDim (Stalk t') := congrArg (fun m : MaximalSpectrum B => ringKrullDim (Stalk m)) ht.symm
+    _ = ringKrullDim (Stalk s) := he.symm
+    _ = D := hD s
+
+theorem dimension_of_uniform_stalks (A : Type) [CommRing A] [Nontrivial A]
+    (D : WithBot ℕ∞) (h : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = D) :
+    ringKrullDim A = D := by
+  apply le_antisymm
+  · apply (ringKrullDim_le_iff_isMaximal_height_le _).mpr
+    intro I hI
+    letI : I.IsPrime := hI.isPrime
+    let m : MaximalSpectrum A := ⟨I,hI⟩
+    exact ((IsLocalization.AtPrime.ringKrullDim_eq_height I (Stalk m)).symm.trans (h m)).le
+  · obtain ⟨I, hI, _⟩ := Ideal.exists_le_maximal (⊥ : Ideal A) bot_ne_top
+    let m : MaximalSpectrum A := ⟨I,hI⟩
+    exact (h m).symm.le.trans ((IsLocalization.AtPrime.ringKrullDim_eq_height m.asIdeal (Stalk m)).le.trans
+      (Ideal.height_le_ringKrullDim_of_ne_top m.isMaximal.ne_top))
+
+/-- Combining a principal open with another principal open of the base ring
+amounts to inverting the product. -/
+noncomputable def twoPrincipalOpenEquiv (A : Type) [CommRing A] (x y : A) :
+    Localization.Away (x * y) ≃+* Localization.Away (algebraMap A (Localization.Away x) y) := by
+  let B := Localization.Away x
+  let C := Localization.Away (algebraMap A B y)
+  letI : IsLocalization.Away (x * y) C := IsLocalization.Away.mul' B C x y
+  exact (IsLocalization.algEquiv (Submonoid.powers (x*y)) _ C).toRingEquiv
+
+noncomputable def principalIntegerOpenEquiv (A : Type) [CommRing A] (x : A) (w : ℤ) :
+    Localization.Away (x * (w : A)) ≃+* Localization.Away (w : Localization.Away x) := by
+  simpa only [map_intCast] using twoPrincipalOpenEquiv A x (w : A)
+
+/-- It suffices to have one order-one integer open for domains with uniform
+closed stalk dimension. A private open of each selected component has this
+property, simultaneously with any additional disjointness condition. -/
+theorem charZero_domain_transfer_of_uniform_domain_integer_open_mass
+    (massOpen : ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
+      (d : ℕ), ringKrullDim A = (d + 1 : ℕ) →
+        (∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = (d + 1 : ℕ)) →
+        ∃ w : ℤ, w ≠ 0 ∧ Tendsto (normalizedMass (Localization.Away (w : A)) (d + 1)) (𝓝[>] (0 : ℝ)) (𝓝 1))
+    {R S : Type} [CommRing R] [CommRing S] [IsDomain R] [CharZero R]
+    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] (e : profCompl R ≃+* profCompl S) :
+    IsDomain S := by
+  obtain ⟨z, hz, d, _, hdim, hlocal, _, _⟩ := exists_arithmetic_open_data e
+  let T := Localization.Away (z : R)
+  have hzR : (z : R) ≠ 0 := Int.cast_ne_zero.mpr hz
+  have hpow := powers_le_nonZeroDivisors_of_noZeroDivisors hzR
+  letI : IsDomain T := IsLocalization.isDomain_of_le_nonZeroDivisors T hpow
+  letI : CharZero T := (RingHom.charZero_iff (ϕ := algebraMap R T) (IsLocalization.injective T hpow)).mp inferInstance
+  letI ftT : Algebra.FiniteType ℤ T := Algebra.FiniteType.trans (S := R) inferInstance inferInstance
+  letI : @Algebra.FiniteType ℤ T _ _ (Ring.toIntAlgebra T) := canonical_int_finiteType T _ ftT
+  obtain ⟨w, hw, hmass⟩ := massOpen T d hdim (fun m => (hlocal m).trans hdim)
+  let n := z * w
+  let V := Localization.Away (n : R)
+  let A := Localization.Away (n : S)
+  have hnR : (n : R) ≠ 0 := Int.cast_ne_zero.mpr (mul_ne_zero hz hw)
+  letI : IsDomain V := IsLocalization.isDomain_of_le_nonZeroDivisors V
+    (powers_le_nonZeroDivisors_of_noZeroDivisors hnR)
+  letI ftA : Algebra.FiniteType ℤ A := Algebra.FiniteType.trans (S := S) inferInstance inferInstance
+  letI : @Algebra.FiniteType ℤ A _ _ (Ring.toIntAlgebra A) := canonical_int_finiteType A _ ftA
+  letI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℤ A
+  letI : IsReduced S := Reducedness.reduced_of_exact_completion_equiv e
+  have hmassV : Tendsto (normalizedMass V (d + 1)) (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+    rw [normalizedMass_congr (Spreading.iteratedIntegerOpenEquiv R z w) (d + 1)]
+    exact hmass
+  rw [normalizedMass_integer_open_eq e n (d + 1)] at hmassV
+  obtain ⟨σ, hσ⟩ := exists_localized_matching_dimensions e n
+  obtain ⟨M, hM, _⟩ := Ideal.exists_le_maximal (⊥ : Ideal V) bot_ne_top
+  letI : Nontrivial A := (σ ⟨M, hM⟩).toPrimeSpectrum.nontrivial
+  have uniform (s : MaximalSpectrum A) : ringKrullDim (Stalk s) = (d + 1 : ℕ) := by
+    obtain ⟨r, rfl⟩ := σ.surjective s
+    exact (hσ r).symm.trans (uniform_stalk_on_smaller_open R z w _ (fun m => (hlocal m).trans hdim) r)
+  have privateMass (Q : minimalPrimes A) (f : A) (hf : f ∉ Q.1)
+      (hpriv : ∀ P : minimalPrimes A, P ≠ Q → f ∈ P.1) :
+      ∃ w : ℤ, Tendsto (normalizedMass
+        (Localization.Away (w : Localization.Away (Ideal.Quotient.mk Q.1 f))) (d+1)) (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+    let B := A ⧸ Q.1
+    let b := Ideal.Quotient.mk Q.1 f
+    let C := Localization.Away b
+    letI : Q.1.IsPrime := Q.property.1.1
+    letI : CharZero B := target_integer_open_component_charZero e n Q
+    letI ftB : Algebra.FiniteType ℤ B := quotient_int_finiteType A Q.1 _
+    letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) := canonical_int_finiteType B _ ftB
+    have hb : b ≠ 0 := fun h => hf (Ideal.Quotient.eq_zero_iff_mem.mp h)
+    have hbp := powers_le_nonZeroDivisors_of_noZeroDivisors hb
+    letI : IsDomain C := IsLocalization.isDomain_of_le_nonZeroDivisors C hbp
+    letI : CharZero C := (RingHom.charZero_iff (ϕ := algebraMap B C) (IsLocalization.injective C hbp)).mp inferInstance
+    letI ftC : Algebra.FiniteType ℤ C := Algebra.FiniteType.trans (S := B) inferInstance inferInstance
+    letI : @Algebra.FiniteType ℤ C _ _ (Ring.toIntAlgebra C) := canonical_int_finiteType C _ ftC
+    have hu := private_open_uniform_dimension A _ uniform Q f hpriv
+    obtain ⟨k, _, hk⟩ := massOpen C d (dimension_of_uniform_stalks C _ hu) hu
+    exact ⟨k, hk⟩
+  apply domain_of_target_integer_open e n hnR
+  apply domain_of_component_subopen_masses A (d + 1) hmassV
+  · intro Q
+    obtain ⟨x, hx, hp⟩ := exists_private_function A Q
+    obtain ⟨k, hk⟩ := privateMass Q x hx hp
+    let x' := Ideal.Quotient.mk Q.1 x
+    refine ⟨x' * (k : A ⧸ Q.1), ?_⟩
+    rw [normalizedMass_congr (principalIntegerOpenEquiv (A ⧸ Q.1) x' k) _]
+    exact hk
+  · intro Q a ha
+    obtain ⟨x, hx, hp⟩ := exists_private_function A Q
+    have hax : a * x ∉ Q.1 := fun hm => (Q.property.1.1.mem_or_mem hm).elim ha hx
+    obtain ⟨k, hk⟩ := privateMass Q (a*x) hax (fun P hP => P.1.mul_mem_left a (hp P hP))
+    let B := A ⧸ Q.1
+    let a' := Ideal.Quotient.mk Q.1 a
+    let x' := Ideal.Quotient.mk Q.1 x
+    let C := Localization.Away a'
+    have e₁ := twoPrincipalOpenEquiv B a' (x' * (k : B))
+    rw [← mul_assoc] at e₁
+    let e₂ := principalIntegerOpenEquiv B (a' * x') k
+    refine ⟨algebraMap B C (x' * (k : B)), ?_⟩
+    rw [normalizedMass_congr (e₁.symm.trans e₂) _]
+    simpa only [map_mul] using hk
+
+/-- Relative dimension zero uses the Dedekind pole. Only domains of
+positive relative dimension with uniform closed stalks need analytic input. -/
+theorem charZero_domain_transfer_of_positive_uniform_mass
+    (massOpen : ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
+      (k : ℕ), ringKrullDim A = ((k + 1) + 1 : ℕ) →
+        (∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = ((k + 1) + 1 : ℕ)) →
+        ∃ w : ℤ, w ≠ 0 ∧ Tendsto (normalizedMass (Localization.Away (w : A)) ((k+1)+1))
+          (𝓝[>] (0 : ℝ)) (𝓝 1))
+    {R S : Type} [CommRing R] [CommRing S] [IsDomain R] [CharZero R]
+    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] (e : profCompl R ≃+* profCompl S) :
+    IsDomain S := by
+  apply charZero_domain_transfer_of_uniform_domain_integer_open_mass _ e
+  intro A _ _ _ _ d hd hu
+  cases d with
+  | zero => exact mass_one_integer_open_of_dimension_one A (by simpa using hd)
+  | succ k => exact massOpen A k hd hu
+
+end ProfiniteDomain.TwoComponentMass
+#print axioms ProfiniteDomain.TwoComponentMass.exists_private_function
+#print axioms ProfiniteDomain.TwoComponentMass.private_open_uniform_dimension
+#print axioms ProfiniteDomain.TwoComponentMass.dimension_of_uniform_stalks
+#print axioms ProfiniteDomain.TwoComponentMass.twoPrincipalOpenEquiv
+#print axioms ProfiniteDomain.TwoComponentMass.principalIntegerOpenEquiv
+#print axioms ProfiniteDomain.TwoComponentMass.charZero_domain_transfer_of_uniform_domain_integer_open_mass
+#print axioms ProfiniteDomain.TwoComponentMass.charZero_domain_transfer_of_positive_uniform_mass
