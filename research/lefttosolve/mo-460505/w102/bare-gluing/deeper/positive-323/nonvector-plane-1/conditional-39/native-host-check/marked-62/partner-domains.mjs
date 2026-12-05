@@ -87,7 +87,7 @@ export function engine(root, physical, implications, model, mask, {periods: useP
     }
     return viable;
   }
-  function check(optional, allowed, append = [], assumptions = [], nativeScreen = null) {
+  function check(optional, allowed, append = [], assumptions = [], nativeScreen = null, exposeFrame = false) {
     if(exterior)allowed=allowed.slice();
     const state = signed.slice();
     const inside = new Uint8Array(n), points = [];
@@ -332,7 +332,7 @@ export function engine(root, physical, implications, model, mask, {periods: useP
       }
       if (oldCount !== points.length) changed = true;
     }
-    return {...(nativeResult?{native:nativeResult}:{}),terminal: terminal || null, points, passes, partner_deletions:partnerDeletions,...(partition?{best}:{})};
+    return {...(exposeFrame?{frame:{points,inside,allowed,state,axis,plus,minus,legal,implications,cascade}}:{}),...(nativeResult?{native:nativeResult}:{}),terminal: terminal || null, points, passes, partner_deletions:partnerDeletions,...(partition?{best}:{})};
   }
   return {original, base, check};
 }
