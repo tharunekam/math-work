@@ -1,4 +1,5 @@
 import HCPathReciprocity
+import HCBackReads
 
 namespace TableauFleet
 
@@ -23,7 +24,7 @@ theorem hcForward_after_undo_right {s : Finset Cell} {active : Set Cell}
   change t b - (b.1 : ℤ) ≤ t a - (b.1 : ℤ) at hrow
   have noStop : ¬ t a ≤ t b - 1 := by omega
   have ub : hcUndoEdge a b t b = t a := by simp [hcUndoEdge]
-  have ua : hcUndoEdge a b t a = t b - 1 := by simp [hcUndoEdge, a, hcRight]
+  have ua : hcUndoEdge a b t a = t b - 1 := hcUndoRight_value b t
   have ud : hcUndoEdge a b t d = t d := by simp [hcUndoEdge,hdb,hda]
   change hcForwardChoice (hcUndoEdge a b t b) (hcRead s (hcUndoEdge a b t) a)
     (hcRead s (hcUndoEdge a b t) d) = .right
@@ -55,7 +56,7 @@ theorem hcForward_after_undo_down {s : Finset Cell} {active : Set Cell}
   change t b - (b.1 : ℤ) ≤ t a - ((b.1+1 : ℕ) : ℤ) at hcol
   have noStop : ¬ t a < t b + 1 := by omega
   have ub : hcUndoEdge a b t b = t a := by simp [hcUndoEdge]
-  have ua : hcUndoEdge a b t a = t b + 1 := by simp [hcUndoEdge, a, hcDown]
+  have ua : hcUndoEdge a b t a = t b + 1 := hcUndoDown_value b t
   have ur : hcUndoEdge a b t r = t r := by simp [hcUndoEdge,hrb,hra]
   change hcForwardChoice (hcUndoEdge a b t b) (hcRead s (hcUndoEdge a b t) r)
     (hcRead s (hcUndoEdge a b t) a) = .down

@@ -14,7 +14,10 @@ theorem hcUndoPath_forward_replay {shape : YoungDiagram} {A : Set Cell} {p a : C
     ∀ n, hcForwardWalk shape.cells (xs.length+n) (hcUndoPath xs t) p =
       hcForwardWalk shape.cells (n+1) t a := by
   induction path generalizing t with
-  | done => exact ⟨ord,fun n => by simp [Nat.add_comm]⟩
+  | done =>
+    refine ⟨ord, fun n => ?_⟩
+    change hcForwardWalk shape.cells (1+n) t p = hcForwardWalk shape.cells (n+1) t p
+    rw [Nat.add_comm 1 n]
   | @west b ys staticDir tail ih =>
     have edge : hcEdge b (hcRight b) := Or.inl rfl
     have rk := hcEdge_rank edge

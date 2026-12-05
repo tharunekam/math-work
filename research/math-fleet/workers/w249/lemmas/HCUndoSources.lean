@@ -56,9 +56,9 @@ theorem hcUndoPath_sources {p a : Cell} {xs : List Cell} (tr : HCBackTrace p a x
           refine ⟨b,List.mem_cons_of_mem _ bmem,rfl,?_,?_⟩
           · obtain ⟨rest,rfl⟩ := tail.head
             exact ⟨b.1,b.2,rfl,HCWestIn.here rest⟩
-          · simpa [next,hcUndoEdge,hcRight] using h
+          · simpa only [next,hcUndoRight_value] using h
         · right; right; right
-          exact ⟨b,List.mem_cons_of_mem _ bmem,(by simp),rfl,by simpa [next,hcUndoEdge,hcDown] using h⟩
+          exact ⟨b,List.mem_cons_of_mem _ bmem,(by simp),rfl,by simpa only [next,hcUndoDown_value] using h⟩
       · have zb : z ≠ b := fun he => free (he.symm ▸ bmem)
         exact Or.inr (Or.inl ⟨by simp [za,free],by simpa [next,hcUndoEdge,za,zb] using h⟩)
     · have zh : z ∈ ys := by

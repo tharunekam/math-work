@@ -54,11 +54,12 @@ theorem hcUndoRight_normal (t : HCGrid) (b : Cell) :
   funext z
   by_cases za : z = hcRight b
   · subst z
-    simp [hcNormal,hcUndoEdge,hcReplacePair,hcRight]
-    <;> omega
+    simp only [hcNormal, hcUndoRight_value, hcReplacePair, if_pos rfl]
+    change t b - 1 - (b.1 : ℤ) = t b - (b.1 : ℤ) - 1
+    omega
   by_cases zb : z = b
   · subst z
-    simp [hcNormal,hcUndoEdge,hcReplacePair,hcRight]
+    simp only [hcNormal, hcUndoEdge, hcReplacePair, if_pos rfl, if_neg (hc_ne_right b)]
   · simp [hcNormal,hcUndoEdge,hcReplacePair,za,zb]
 
 theorem hcUndoDown_normal (t : HCGrid) (b : Cell) :
@@ -67,12 +68,14 @@ theorem hcUndoDown_normal (t : HCGrid) (b : Cell) :
   funext z
   by_cases za : z = hcDown b
   · subst z
-    simp [hcNormal,hcUndoEdge,hcReplacePair,hcDown]
-    <;> omega
+    simp only [hcNormal, hcUndoDown_value, hcReplacePair, if_pos rfl]
+    change t b + 1 - ((b.1+1 : ℕ) : ℤ) = t b - (b.1 : ℤ)
+    omega
   by_cases zb : z = b
   · subst z
-    simp [hcNormal,hcUndoEdge,hcReplacePair,hcDown]
-    <;> omega
+    simp only [hcNormal, hcUndoEdge, hcReplacePair, if_pos rfl, if_neg (hc_ne_down b)]
+    change t (hcDown b) - (b.1 : ℤ) = t (hcDown b) - ((b.1+1 : ℕ) : ℤ) + 1
+    omega
   · simp [hcNormal,hcUndoEdge,hcReplacePair,za,zb]
 
 end TableauFleet

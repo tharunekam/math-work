@@ -89,4 +89,13 @@ theorem hcUndoEdge_lower {a b : Cell} (e : a = hcRight b ∨ a = hcDown b) (t : 
   have za : z ≠ a := fun h => by subst z; omega
   simp [hcUndoEdge,zb,za]
 
+theorem hcUndoRight_value (b : Cell) (t : HCGrid) :
+    hcUndoEdge (hcRight b) b t (hcRight b) = t b - 1 := by
+  simp only [hcUndoEdge, if_neg (hc_ne_right b).symm, if_pos rfl]
+
+theorem hcUndoDown_value (b : Cell) (t : HCGrid) :
+    hcUndoEdge (hcDown b) b t (hcDown b) = t b + 1 := by
+  have row : b.1 ≠ (hcDown b).1 := Nat.ne_of_lt (Nat.lt_succ_self _)
+  simp only [hcUndoEdge, if_neg (hc_ne_down b).symm, if_pos rfl, if_neg row, sub_neg_eq_add]
+
 end TableauFleet

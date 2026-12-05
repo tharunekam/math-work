@@ -68,8 +68,6 @@ theorem hcInsert_gridPad (s : Finset Cell) (outside : HCGrid) (st : HCGrid × HC
   unfold gridPadState hcInsert
   dsimp only
   rw [hcForwardWalk_gridPad s outside (hcFuel s) st.1 pivot hp]
-  cases hcForwardWalk s (hcFuel s) st.1 pivot
-  rfl
 
 theorem hcInsert_fold_gridPad (s : Finset Cell) (outside : HCGrid)
     (pivots : List Cell) (hp : ∀ c ∈ pivots, c ∈ s) (st : HCGrid × HCGrid) :

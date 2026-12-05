@@ -41,12 +41,12 @@ theorem hcBackDown_opposite {s : Finset Cell} {t : HCGrid} {p b x : Cell}
   omega
 
 theorem hcRight_injective : Function.Injective hcRight := by
-  intro a b h
-  exact Prod.ext (congrArg Prod.fst h) (Nat.succ.inj (congrArg Prod.snd h))
+  rintro ⟨i,j⟩ ⟨k,l⟩ h
+  simpa [hcRight] using h
 
 theorem hcDown_injective : Function.Injective hcDown := by
-  intro a b h
-  exact Prod.ext (Nat.succ.inj (congrArg Prod.fst h)) (congrArg Prod.snd h)
+  rintro ⟨i,j⟩ ⟨k,l⟩ h
+  simpa [hcDown] using h
 
 theorem hcReverseAdvance_right {shape : YoungDiagram} {A : Set Cell} {p b : Cell}
     (R : HCActiveRegion shape.cells A) (covered : HCSuffixCovered shape.cells A p)
