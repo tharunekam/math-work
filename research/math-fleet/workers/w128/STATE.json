@@ -1,0 +1,36 @@
+{
+  "worker": "w128",
+  "branch": "research/math-fleet/w128",
+  "run_id": "w128-erdos142-interval90-20261205",
+  "problem_id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1",
+  "scope": "∀ T : Finset ℕ, T ⊆ Icc 1 90 → (T : Set ℕ).IsAPOfLengthFree 4 → T.card ≤ 40",
+  "status": "IN_PROGRESS",
+  "opened_at": "2026-12-05T08:10:47.612898+00:00",
+  "prerequisite_git_blob": "ffe387a2847c98ca4565cea7325f28a89b393824",
+  "canonical_pin": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+  "prerequisite": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
+  "site": "https://www.lefttosolve.com/p/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1",
+  "upstream_points": 5,
+  "reference_value": {
+    "url": "https://oeis.org/A003003/b003003.txt",
+    "n": 90,
+    "r4": 40,
+    "attribution": "Fausto Cariboni; numerical cross-check only"
+  },
+  "deconfliction": {
+    "worker_branches": 131,
+    "state_claim_blobs": 281,
+    "fork_branches": 166,
+    "ops": "59b9622b3cf88cb774d18b22d694f2e53c0d0c82",
+    "legacy": "f4af36ccaef6591f85b09bc5400576ae4b0895b4",
+    "prior_exact_signed": false,
+    "prior_exact_pr": false,
+    "active_on_exact_step": 0,
+    "details": "Exact and ancestor lookups clear. PR 107615 added the prerequisite; PRs 92947, 141938 and 107946 concern other paths. W23 handled a distinct R3 branch of the variant."
+  },
+  "progress": {
+    "encoding": "cardbound.py deterministically emits clauses for every nontrivial four-term AP and an exact cardinality threshold.",
+    "certificate": "No upper-bound certificate for 90 yet.",
+    "next": "Prove smaller exact interval constraints in Lean and use them to prune the certified 90-point search."
+  }
+}
