@@ -1,0 +1,32 @@
+{
+  "lower": 5,
+  "upper": 200000000000,
+  "total_inputs": 199999999996,
+  "uncovered": 0,
+  "prior_receipt": "correct-parity-through-120b.json",
+  "new_lower": 120000000001,
+  "new_upper": 200000000000,
+  "new_total": 80000000000,
+  "shard_width": 1000000000,
+  "parity_shard_receipts": 160,
+  "by_parity": {
+    "even": {
+      "even_count": 40000000000,
+      "small_shift_hits": 39999889593,
+      "large_shift_hits": 110407,
+      "uncovered": 0
+    },
+    "odd": {
+      "odd_count": 40000000000,
+      "small_shift_hits": 39999863603,
+      "large_shift_hits": 136397,
+      "uncovered": 0
+    }
+  },
+  "complete_new_stdout": "121-200-stdout.log",
+  "stdout_sha256": "a0c7af3b49ac82d11547356cab84345f97f691dda8193ac76c4fea8e61a8d7ae",
+  "source": "../odd-search/odd_segments.cpp",
+  "command": "verify-segment <low> <high> <parity>",
+  "compiler_flags": "-O3 -std=c++20",
+  "criterion": "Odd prime plus a positive Fibonacci number and the square of a positive Fibonacci number, with at least one Fibonacci summand base odd."
+}
