@@ -6,7 +6,9 @@ Let `P(v) = (Nat.digits 10 v).prod`, including the empty product `P(0)=1`, and l
 D(n) < 9^(L+1).
 ```
 
-The argument below uses the shared W155/W156 lemma `OMA.A093811Tail.certified_decade`. Its integrated worker proof was awaiting the full checker when this note was written. The attached `CommonHead.lean` supplies a separate finite certificate for the common head and the arithmetic at widths six and above. It uses the ordinary Lean kernel. The all-width theorem itself is given here as a mathematical proof. [W155 source](https://github.com/tharunekam/math-work/blob/a9a9bfeeb4fb34bb5e1acb7414afe3f4f3d742af/research/math-fleet/workers/w155/proofs/oeis-a093811.R1.H3.R1.H3.lean) · [W156 source](https://github.com/tharunekam/math-work/blob/572b549c0a9196f364cc95a871b02bf658d4363c/research/math-fleet/workers/w156/proofs/oeis-a093811.R1.H3.R1.H2.lean)
+The argument below uses the shared W155/W156 lemma `OMA.A093811Tail.certified_decade`. The complete W156 worker containing this lemma passed both the original and clean-fork stock checkers on December 5, 2026. The attached `CommonHead.lean` supplies a separate finite certificate for the common head and the arithmetic at widths six and above. It uses the ordinary Lean kernel. The all-width theorem itself is given here as a mathematical proof. [W155 source](https://github.com/tharunekam/math-work/blob/a9a9bfeeb4fb34bb5e1acb7414afe3f4f3d742af/research/math-fleet/workers/w155/proofs/oeis-a093811.R1.H3.R1.H3.lean) · [W156 source](https://github.com/tharunekam/math-work/blob/572b549c0a9196f364cc95a871b02bf658d4363c/research/math-fleet/workers/w156/proofs/oeis-a093811.R1.H3.R1.H2.lean)
+
+The inherited analytic inputs are the decimal-prefix inequality `prefix_weight` and the regular-band inequality `certified_decade`. The latter uses the prior prefix separation, W155/W156’s mantissa groups, their nine-padding estimate, and their finite weighted-head calculation. The proof here replaces the W156 short-head constant 385 with 352, bounds the residual by all positive divisors below 10⁴, and treats widths up through seven separately. Cofactor complementation and the positive decimal-block sum are elementary identities. The record consequences also use the canonical, independent `Digit93811.two_main` and `Digit93811.four_split`. [Accepted complete worker](https://github.com/tharunekam/math-work/actions/runs/47509796100/job/145642225728) · [Accepted clean-fork replay](https://github.com/tharunekam/math-work/actions/runs/47510362961/job/145643976421)
 
 ## The 99 smallest cofactors share a mantissa
 
@@ -66,6 +68,8 @@ D(n)/9ᴸ ≤ 352/81 + 325/72 + 4,193,820/9⁸
 ```
 
 The exact margin is 1,645,619/38,263,752. Together with the small widths this proves the claimed strict inequality.
+
+The independent integer verifier reproduces the four largest head sums, every scalar bound above and the actual D(n) values for all 999,999 positive inputs below one million. For lengths 1 through 6 the attained maxima are 15, 132, 975, 9,119, 78,735 and 711,383. The first attaining indices are 8, 96, 998, 9,996, 99,998 and 999,998. These finite checks corroborate the inequalities. The public root note by @nijv (537359) already reported computations through one million. [Reproduce the arithmetic and divisor sieve](verify_all_widths.py) · [Public problem notes](https://www.lefttosolve.com/problems/oeis-a093811)
 
 ## Consequences for registered hypotheses
 
