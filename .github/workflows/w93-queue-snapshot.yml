@@ -19,6 +19,7 @@ jobs:
           paths = [
               ("problem", "/api/problems/" + problem),
               ("earliest", "/api/pending?" + urllib.parse.urlencode(dict(view="earliest", paths=path, by="tharunekam"))),
+              ("all_earliest", "/api/pending?" + urllib.parse.urlencode(dict(view="earliest", paths=path))),
               ("queue", "/api/pending?" + urllib.parse.urlencode(dict(handle="tharunekam"))),
               ("target", "/p/" + problem),
           ]
