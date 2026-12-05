@@ -307,3 +307,7 @@ The preceding checker accepted all three order-four modules with empty compiler 
 ## Finite classification and interval estimates, 2026-12-05T00:54:33Z
 
 The new request checks 709 declarations in 127 modules, including the complete candidate theorem that every finite abelian B3 signed sumset with at least four labels has a hole, explicit small examples and further finite interval algebra. It repairs four direct errors from the 110-module run and cleans the HallReduction warnings. A worker-only driver now overlaps the preceding module’s axiom audit with the next sequential compile. Its synthetic scheduling test and exact reproduction command are archived under `checker/tests`. The original development result covers 499 declarations. The current new candidates and driver await hosted Lean execution.
+
+## Interval counts and transport estimates, 2026-12-05T00:58:24Z
+
+The reviewed manuscripts `RESEARCH_SPATIAL_TRANSPORT_STABILITY.md`, `RESEARCH_GROWING_MODULUS_CONDITIONAL_TRANSPORT.md` and `RESEARCH_INTERVAL_COUNT_STABILITY.md` give quantitative bounds for the limiting spatial law, mass-weighted conditional transport across growing moduli, and the unweighted count of labels on an arbitrary integer subinterval. The variational minimizer satisfies `γ(J)^3 ≤ |J|`, sharpened to `γ(J)^3 ≤ |J|/3` for intervals on one side of the midpoint. The attached upstream audit checked the exact proof path and the changed files in all eleven open textual matches. The canonical root file still returned 404. These records accompany the existing 127-module request.
