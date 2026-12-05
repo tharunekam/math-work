@@ -1,0 +1,33 @@
+name: Package the repaired finite H1 Lean source for its unchanged official checker
+on:
+  push:
+    branches: [research/math-fleet/w40-continuation-3a5d]
+    paths: ['.github/workflows/w40-prepare-checked-binder-repair.yml', 'research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape-repair/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape-repair/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          import base64,hashlib,lzma,pathlib
+          p=pathlib.Path("research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape-repair/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean")
+          raw=p.read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=="74d1313d481b0c5e1a70bf662aad0fb30461cd8cac28795826cf847c83e32e86" and len(raw)==362703
+          out=lzma.compress(raw,preset=9)
+          assert lzma.decompress(out)==raw
+          pathlib.Path(p.name+".xz").write_bytes(out)
+          for i in range(0,len(out),7500):
+              print("W40_FIXED_XZ_%03d=" % (i//7500)+base64.b64encode(out[i:i+7500]).decode())
+          print("W40_FIXED_XZ_SHA256="+hashlib.sha256(out).hexdigest())
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-repaired-source-xz
+          path: '*.lean.xz'
