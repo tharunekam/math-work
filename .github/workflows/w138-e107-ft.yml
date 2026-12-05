@@ -1,0 +1,97 @@
+name: W138 selected FT reduction and conditional leaf interfaces
+on:
+  push:
+    branches: [verification/w138-e107-bridge-20261205]
+    paths:
+      - research/math-fleet/workers/w138/refinements/**
+      - .github/workflows/w138-e107-ft.yml
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CANONICAL: 10f4dc99410f69749c44cd8df1e0dfe4e1c004a5
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      W40: 973beb1bbe3bea985b817f141a6f89fbaed40049
+      BASE: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/semantic-checked/W40SemanticBase.lean
+      BRIDGE: research/math-fleet/workers/w138/bridge
+      FALLBACK: research/math-fleet/workers/w138/refinements
+    steps:
+      - name: Check out bridge and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w138/bridge
+            research/math-fleet/workers/w138/fallback
+            research/math-fleet/workers/w138/refinements
+      - name: Check out immutable W40 coloring semantics
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.W40 }}
+          path: w40
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.BASE }}
+      - name: Check out the registered reduction ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          persist-credentials: false
+          path: canonical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.lean
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the pins and install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.lean)" = 3462c696acc98632d11eea31cf014a0d1b1068fb
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C w40 rev-parse HEAD)" = "$W40"
+          cp "w40/$BASE" "evidence/$BRIDGE/W40SemanticBase.lean"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json" | sha256sum --check
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          printf '%s\n' "$GITHUB_SHA" "$CANONICAL" "$FORMAL" "$W40" > results/pins.txt
+      - name: Verify the four-way and FT reductions and both nested leaf interfaces
+        run: python3 -I "evidence/$FALLBACK/check.py"
+      - name: Retain sources, diagnostics and axiom report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w138-e107-ft-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
