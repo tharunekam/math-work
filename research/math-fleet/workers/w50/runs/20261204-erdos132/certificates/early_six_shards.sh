@@ -1,9 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# The working directory lives outside the Lean checkout.
-export ELAN_TOOLCHAIN
-ELAN_TOOLCHAIN=$(tr -d '[:space:]' < "$GITHUB_WORKSPACE/formal/lean-toolchain")
 mode=$1
+# The parents job intentionally checks only Lean-core imports, without a
+# formal-conjectures checkout. The other two jobs must validate their checkout.
+pinned_toolchain=leanprover/lean4:v4.33.1
+project_toolchain="$GITHUB_WORKSPACE/formal/lean-toolchain"
+case "$mode" in foundation|parents|assemble) ;; *) exit 2 ;; esac
+if [[ -f "$project_toolchain" ]]; then
+  actual_toolchain=$(tr -d '[:space:]' < "$project_toolchain")
+  if [[ "$actual_toolchain" != "$pinned_toolchain" ]]; then
+    echo "Wrong Lean toolchain: $actual_toolchain" >&2
+    exit 1
+  fi
+elif [[ "$mode" != parents ]]; then
+  echo "Missing formal checkout toolchain: $project_toolchain" >&2
+  exit 1
+fi
+export ELAN_TOOLCHAIN="$pinned_toolchain"
 packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
 export packet
 work="$RUNNER_TEMP/early-six-work"

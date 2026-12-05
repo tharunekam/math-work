@@ -1,0 +1,46 @@
+{
+  "scope": "Toolchain bootstrap regression repair; no new Lean theorem or publication",
+  "base": "aa6dbd796b67639b7cf7c146ac9f48d2b1aaf840",
+  "registry_head": "419065dc1accbf5785851ede46cdfeb1a4cc0143",
+  "root_run_id": "w50-erdos132-20261204",
+  "generation": 1,
+  "remaining_root_obligations": 2,
+  "diagnosis": [
+    "Current early-six script unconditionally reads formal/lean-toolchain before reading mode. Parent jobs have no formal checkout by design; their dependencies import Init and the workflow installs the pinned core compiler explicitly. All eight queued parent jobs would fail on that missing file if the workspace matches its workflow.",
+    "Final assembly invokes lean in a temporary cwd outside the formal checkout after installing elan with default-toolchain none. The final workflow now exports the validated exact toolchain before launching Python."
+  ],
+  "local_test": {
+    "cases": 9,
+    "passed": 9,
+    "selector_sha256": "3fc6c88a58eae0580f2c285eba17b52cf218ed604d1cbc2f2dfd98090b9af7bf",
+    "method": "bash -euc from external temporary cwd with inherited incorrect toolchain, verify child shell sees the exact pin; test missing and incorrect toolchain and invalid mode",
+    "limits": "Shell regression only; no local lean or gh installed, no new kernel verification."
+  },
+  "artifacts": {
+    "required": 13,
+    "available": 2,
+    "missing": 11,
+    "successful": [
+      {
+        "name": "w50-realized-six-geometry",
+        "id": 15942204233,
+        "run": 47535095833,
+        "source": "9a45df90509f30f0c48910ed4435dc08bbe0da73",
+        "job": 145720642811,
+        "digest": "72d2ea8c91c6f79ab6b4d4fa8e33aa19f3d3889b16bf76377946b8c8122cbd87"
+      },
+      {
+        "name": "six-index-deps",
+        "id": 15942669615,
+        "run": 47535095837,
+        "source": "9a45df90509f30f0c48910ed4435dc08bbe0da73",
+        "job": 145720643610,
+        "digest": "0bbe7dee92159aff907b370ece65aa5b25c0899668732add681b6a62e4aff46f"
+      }
+    ],
+    "early_replacement": 47542858728,
+    "retained_binder": 47545487036,
+    "release": "NOT_CREATED"
+  },
+  "handoff": "Integrate only these script/workflow/test changes from evidence after checking current head. Avoid interrupting active indexed and other jobs. The repaired early-six workflow needs a fresh source run; old queued runs cannot change their pinned source. Do not issue a release manifest until all thirteen artifacts have passed producer and ZIP validation."
+}
