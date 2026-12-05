@@ -5419,7 +5419,11 @@ noncomputable def normZeroResidues (R : Type*) [CommRing R] [Fintype R] :
 lemma natCast_mem_normZeroResidues_iff (m : ℕ) [NeZero m] (x y : ℕ) :
     ((x : ZMod m), (y : ZMod m)) ∈ normZeroResidues (ZMod m) ↔ m ∣ x ^ 2 + y ^ 2 := by
   rw [mem_normZeroResidues]
-  simpa only [Nat.cast_add, Nat.cast_pow] using (ZMod.natCast_eq_zero_iff (x ^ 2 + y ^ 2) m)
+  change ((x : ZMod m)^2 + (y : ZMod m)^2 = 0) ↔ m ∣ x^2 + y^2
+  calc
+    _ ↔ (Nat.castRingHom (ZMod m) (x^2 + y^2) = 0) := by
+      simp only [map_add, map_pow] <;> rfl
+    _ ↔ _ := CharP.cast_eq_zero_iff (ZMod m) m (x^2 + y^2)
 
 /-- At a split prime the two isotropic lines meet only at the origin. -/
 theorem split_prime_normZeroResidues_card {p : ℕ} [Fact p.Prime] (hp4 : p % 4 = 1) :
@@ -5440,11 +5444,15 @@ theorem split_prime_normZeroResidues_card {p : ℕ} [Fact p.Prime] (hp4 : p % 4 
   have hVH : Disjoint V H := by
     apply Finset.disjoint_left.mpr
     rintro ⟨x, y⟩ hx hy
-    have hx0 : x = 0 := by simpa [V] using hx
-    simpa [H, hx0] using hy
+    have hx0 : x = 0 := Finset.mem_singleton.mp (Finset.mem_product.mp hx).1
+    have hxne : x ≠ 0 := (Finset.mem_erase.mp (Finset.mem_product.mp hy).1).1
+    exact hxne hx0
   have haxes (w : ZMod p × ZMod p) : w ∈ V ∪ H ↔ w.1 * w.2 = 0 := by
     rcases w with ⟨x, y⟩
-    by_cases hx : x = 0 <;> simp [V, H, hx, mul_eq_zero]
+    change (x, y) ∈ V ∪ H ↔ x * y = 0
+    simp only [V, H, Finset.mem_union, Finset.mem_product, Finset.mem_erase,
+      Finset.mem_univ, Finset.mem_singleton, and_true, mul_eq_zero]
+    tauto
   have hprod (a : ZMod p × ZMod p) :
       (splitCoordinates r a).1 * (splitCoordinates r a).2 = a.1 ^ 2 + a.2 ^ 2 := by
     simpa [splitCoordinates] using (splitCoordinates_cross_product r hr2 a (0, 0))
@@ -5548,8 +5556,9 @@ theorem splitPrimeProduct_normZeroResidues_card (P : Finset ℕ) (M : ℕ) [NeZe
     | empty =>
       intro m _ hm _
       have hm1 : m = 1 := by simpa only [Finset.prod_empty] using hm
-      subst m
-      simpa only [Finset.prod_empty] using normZeroResidues_zmod_one_card
+      rw [Finset.prod_empty]
+      exact (normZeroResidues_card_ringEquiv (ZMod.ringEquivCongr hm1)).trans
+        normZeroResidues_zmod_one_card
     | @insert p S hps ih =>
       intro m _ hm hall
       let d : ℕ := ∏ q ∈ S, q
@@ -5596,7 +5605,7 @@ theorem exists_prime_one_mod_four_split_product_gt (C : ℝ) :
   obtain ⟨S, hS, hcard⟩ := exists_prime_one_mod_four_finset_card k
   refine ⟨S, hS, hk.trans_le ?_⟩
   calc
-    (3 / 2 : ℝ) ^ k = ∏ _p ∈ S, (3 / 2 : ℝ) := by simp [hcard]
+    (3 / 2 : ℝ) ^ k = ∏ _p ∈ S, (3 / 2 : ℝ) := by rw [Finset.prod_const, hcard]
     _ ≤ ∏ p ∈ S, (2 - 1 / (p : ℝ)) := by
       apply Finset.prod_le_prod (fun _ _ => by norm_num)
       intro p hp
@@ -5962,7 +5971,10 @@ theorem sqrt_log_le_two_mul_sqrt_log_of_le_sq (n X : ℕ) (hn : 2 ≤ n) (hnX : 
   rw [Real.log_pow] at hlog
   have hnon : 0 ≤ Real.log (X : ℝ) := Real.log_nonneg hXreal
   apply (Real.sqrt_le_left (by positivity)).mpr
-  nlinarith [Real.sq_sqrt hnon]
+  calc
+    Real.log (n : ℝ) ≤ 2 * Real.log (X : ℝ) := by simpa only [Nat.cast_ofNat] using hlog
+    _ ≤ 4 * Real.log (X : ℝ) := by linarith only [hnon]
+    _ = (2 * Real.sqrt (Real.log (X : ℝ)))^2 := by norm_num [mul_pow, Real.sq_sqrt hnon]
 
 end Fleet661
 
@@ -6706,5 +6718,72 @@ theorem unequal_planar_masks_any_divergent_imbalance (h : ℕ → ℕ)
           ε*((n:ℝ)/(Real.log (n:ℝ)).sqrt) :=
   exists_plane_colors_variable_imbalance (fun n : ℕ => (n:ℝ)/(Real.log (n:ℝ)).sqrt)
     h hh unequal_planar_masks_fixed_imbalance
+
+end Fleet661
+
+
+namespace Fleet661
+
+open Filter Asymptotics
+
+/-- Independent color sizes in the same Euclidean minimum as Erdős 661. -/
+noncomputable def unequalCrossMinimum (n m : ℕ) : ℕ :=
+  sInf {k : ℕ | ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)),
+    A.card = n ∧ B.card = m ∧ Disjoint A B ∧ (Erdos661.crossDistanceSet A B).card = k}
+
+theorem unequalCrossMinimum_diagonal (n : ℕ) : unequalCrossMinimum n n =
+    Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n := rfl
+
+theorem unequalCrossMinimum_attained (n m : ℕ) :
+    ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)), A.card = n ∧ B.card = m ∧
+      Disjoint A B ∧ (Erdos661.crossDistanceSet A B).card = unequalCrossMinimum n m := by
+  classical
+  obtain ⟨P,hP⟩ := Infinite.exists_subset_card_eq (EuclideanSpace ℝ (Fin 2)) (n+m)
+  obtain ⟨A,hAP,ha⟩ := Finset.exists_subset_card_eq (show n ≤ P.card by omega)
+  have hb : (P \ A).card = m := by rw [Finset.card_sdiff_of_subset hAP]; omega
+  exact Nat.sInf_mem (s := {k : ℕ | ∃ U V : Finset (EuclideanSpace ℝ (Fin 2)),
+    U.card = n ∧ V.card = m ∧ Disjoint U V ∧ (Erdos661.crossDistanceSet U V).card = k})
+    ⟨_, A, P \ A, ha, hb, Finset.disjoint_sdiff, rfl⟩
+
+theorem unequalCrossMinimum_le_of_large_masks {n m : ℕ}
+    {A B : Finset (EuclideanSpace ℝ (Fin 2))} (ha : n ≤ A.card) (hb : m ≤ B.card)
+    (hd : Disjoint A B) :
+    unequalCrossMinimum n m ≤ (Erdos661.crossDistanceSet A B).card := by
+  classical
+  obtain ⟨U,hUA,hu⟩ := Finset.exists_subset_card_eq ha
+  obtain ⟨V,hVB,hv⟩ := Finset.exists_subset_card_eq hb
+  have huv : Disjoint U V := Finset.disjoint_left.mpr fun _ hx hy =>
+    Finset.disjoint_left.mp hd (hUA hx) (hVB hy)
+  exact (Nat.sInf_le (s := {k : ℕ | ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)),
+    A.card = n ∧ B.card = m ∧ Disjoint A B ∧ (Erdos661.crossDistanceSet A B).card = k})
+    ⟨U,V,hu,hv,huv,rfl⟩).trans (Finset.card_le_card (crossDistanceSet_mono hUA hVB))
+
+/-- For every prescribed smaller color of size m(n)=o(n), the exact two-color
+minimum is little-o of the classical scale measured at the larger color. -/
+theorem unequalCrossMinimum_isLittleO_of_small_side (m : ℕ → ℕ)
+    (hm : (fun n : ℕ => (m n : ℝ)) =o[atTop] (fun n : ℕ => (n : ℝ))) :
+    (fun n : ℕ => (unequalCrossMinimum n (m n) : ℝ))
+        =o[atTop] (fun n : ℕ => (n:ℝ)/(Real.log (n:ℝ)).sqrt) := by
+  apply Asymptotics.isLittleO_iff.mpr
+  intro ε hε
+  obtain ⟨H,hH,hw⟩ := unequal_planar_masks_fixed_imbalance ε hε
+  have hHR : (0:ℝ) < H := by exact_mod_cast hH
+  have hmH := hm.def (show 0 < (1:ℝ)/(H:ℝ) by positivity)
+  filter_upwards [hw,hmH] with n hcfg hsmall
+  obtain ⟨A,B,ha,hb,hd,hk⟩ := hcfg
+  have hmr : (m n : ℝ) ≤ (n:ℝ)/(H:ℝ) := by
+    calc
+      (m n : ℝ) ≤ (1/(H:ℝ))*(n:ℝ) := by
+        simpa only [Real.norm_of_nonneg (Nat.cast_nonneg _)] using hsmall
+      _ = _ := by ring
+  have hmul : m n * H ≤ n := by exact_mod_cast (le_div_iff₀ hHR).mp hmr
+  have hsub : m n ≤ n/H := (Nat.le_div_iff_mul_le hH).mpr hmul
+  have hcard := unequalCrossMinimum_le_of_large_masks (n := n) (m := m n)
+    ha.ge (hsub.trans hb.ge) hd
+  change ‖(unequalCrossMinimum n (m n):ℝ)‖ ≤ ε*‖(n:ℝ)/(Real.log (n:ℝ)).sqrt‖
+  rw [Real.norm_of_nonneg (Nat.cast_nonneg _),
+    Real.norm_of_nonneg (div_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _))]
+  exact (show (unequalCrossMinimum n (m n):ℝ) ≤ ((Erdos661.crossDistanceSet A B).card:ℝ)
+    by exact_mod_cast hcard).trans hk
 
 end Fleet661
