@@ -65,8 +65,8 @@ theorem fixed_lattice_approx (n : ℕ) (hn : 0 < n) (r : ℝ)
   obtain ⟨c, _, hc⟩ := Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to
     (s := S) (t := (Finset.univ : Finset (ZMod k × ZMod k))) (f := color) (n := n - 1)
     (fun _ _ => Finset.mem_univ _) (by rwa [hcols])
-  have hchoose : n ≤ (S.filter (fun z => color z = c)).card := by omega
-  obtain ⟨T, hT, hTcard⟩ := Finset.exists_subset_card_eq hchoose
+  have hstep : n ≤ (n - 1) + 1 := by omega
+  obtain ⟨T, hT, hTcard⟩ := Finset.exists_subset_card_eq (hstep.trans (Nat.succ_le_of_lt hc))
   have hsqrt : Real.sqrt (2 * Real.sqrt 3 / Real.pi * ((k ^ 2 * (n - 1) : ℕ) : ℝ)) =
       (k : ℝ) * t := by
     dsimp only [t]
