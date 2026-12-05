@@ -1,0 +1,56 @@
+name: Verify all 52 disjoint cuts of the prime-43 zero certificate
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-split-certificate.yml]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6629220ef849fa11b8b16dbefb6b620e3b87ebde
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+            research/math-fleet/workers/w406/positive
+            research/math-fleet/workers/w406/zero
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Assemble 13 importable Lean modules and their shared definitions
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 research/math-fleet/workers/w406/zero/extract_split.py . project
+          git rev-parse HEAD > results/source-commit
+          sha256sum project/*.lean | tee results/sources.sha256
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+      - name: Kernel check the cut proofs and read the axiom report
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          toolchain=leanprover/lean4:v4.33.1
+          lean +"$toolchain" --version | tee results/lean-version
+          cd project
+          export LEAN_PATH="$PWD"
+          for file in Shared.lean Group*.lean; do
+            mod=${file%.lean}
+            code=0
+            echo "lean +$toolchain -j1 -M 5000 -DwarningAsError=true -o $mod.olean $file" | tee "../results/$mod.command"
+            lean +"$toolchain" -j1 -M 5000 -DwarningAsError=true -o "$mod.olean" "$file" > "../results/$mod.stdout" 2> "../results/$mod.stderr" || code=$?
+            echo "$code" > "../results/$mod.exit"
+            cat "../results/$mod.stdout" "../results/$mod.stderr"
+            test "$code" = 0
+          done
+          grep -F 'firstCut_valid' ../results/Group12.stdout
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prime43-split-first-cut
+          path: |
+            results/
+            project/*.lean
