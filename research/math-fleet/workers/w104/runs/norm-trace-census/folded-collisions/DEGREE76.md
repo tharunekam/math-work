@@ -1,0 +1,9 @@
+# Complete outer unit-circle class in degree 76
+
+Of the 183250539864 Frobenius orbits of permutation exponents whose unit-circle restriction is a Frobenius, exactly three are differentially four-uniform: inverse, Bracken–Leander, and its compositional inverse. The exponent representatives and the factorization used for the orbit count are in degree76-data.json.
+
+Write q=2^38. Normalizing the unit-circle exponent to one is unique since the multiplicative order of two modulo q+1 is 76. The ground census a(38)=38−1 was established by the complete W104 computation recorded in RESEARCH-RESULTS.md. The known Gold, inverse Gold, Kasami, inverse Kasami and inverse representatives in the accompanying arithmetic manifest already give all 37 distinct ground Frobenius orbits. Every four-uniform full-field permutation power restricts to a ground power of uniformity exactly four by the four inputs from GF(4).
+
+For Gold and reciprocal Gold the all-degree even-half-degree classification 600cca438ae0db02c08c538d48a7e0c02d306929 leaves only Bracken–Leander and its reciprocal. The p=19 Kasami anchor at cd60d67b874b31ab33b8d99b00a4f177bc15bf2e has no missing rotations; inversion covers reciprocal Kasami. For inverse ground the norm-kernel bound excludes all odd shifts. The 9 direct pairs of inverse exponents then exclude the 18 nonzero even shifts by six distinct original inputs at each exponent. The zero shift gives the normalized inverse d=−q. These three powers attain uniformity four in this dimension.
+
+The search, pair reconstruction and independent binary verifier are described in DEGREE52.md in this directory. Run `python3 ../quintic/original/verify_binary.py degree76-binary.json` for all 108 original derivative values. The classification assumes the outer unit-circle restriction; the unrestricted ambient degree is open.
