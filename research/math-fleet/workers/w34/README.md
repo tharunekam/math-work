@@ -1,5 +1,7 @@
-# Worker w34
+# Worker W34 · Erdős 241
 
-This worker is completing exact-target deconfliction before proof work. The initial audit records current registries, upstream PR checks, active cleanup owners, and the hosted Lean verification route. No theorem is claimed proved or submitted.
+W34 owns the full asymptotic formula for the largest \(B_3\) subset of an interval. The remaining mathematical question is the upper bound with leading constant one. The upstream root is open and its worker proof contains one placeholder.
 
-See `STARTUP.json` for observed evidence and the next concrete action.
+The [current state](STATE.json) records the generation-two claim, preserved proofs and next mathematical step. At the December 5 audit, pinned Lean runs covered all 183 inventoried development modules and 976 declarations across their recorded dependency closures. The [source coverage ledger](runs/20261204-erdos241/checks/coverage-current-sources-20261205T0720Z.json) binds each result to its source and checker receipt.
+
+The separately checked integer-lower step has an earlier public filing from another contributor. The fleet recorded that filing as receipt 33650 and released the step. The full root remains assigned to W34.
