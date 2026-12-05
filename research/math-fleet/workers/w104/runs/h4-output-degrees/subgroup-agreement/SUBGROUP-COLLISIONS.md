@@ -15,15 +15,28 @@ The exact count in the direction $a=1$ on this subgroup with zero adjoined is re
 
 ## A second obstruction from two multiplicative subgroups
 
-Suppose $2^m-1=hr$, and a positive exponent satisfies $d\equiv 2^j\bmod h$ and $d\equiv-2^j\bmod r$ for the same $j$. The two moduli are coprime since any common divisor is odd and divides $2^{j+1}$. Write $\mu_s$ for the subgroup of $s$th roots of unity. For $x\notin\{0,1\}$ put $t=x/(x+1)$. This bijects those inputs with the nonidentity elements of the multiplicative group, and the derivative in direction one is
-$$D(x)=\frac{1+t^d}{(1+t)^d}.$$
-For $t\in\mu_h$, this equals $(1+t)^{2^j-d}\in\mu_r$. For $t\in\mu_r$, it equals $t^{-2^j}(1+t)^{2^j-d}\in\mu_r$. The inputs 0 and 1 also map into $\mu_r$. Thus $h+r$ distinct inputs map into $r$ outputs. Every derivative fibre in nonzero direction has even size, so $h>3r$ forces differential uniformity at least six. This argument transfers to every extension of the degree-$m$ field.
+Set $N=2^m-1$. For each $j$, take $h=\gcd(d-2^j,N)$, $g=\gcd(d+2^j,N)$ and $r=N/h$. Then
+$$h(h+g)\le \Delta(n,d)\,(2^m-1)\qquad(m\mid n).$$
+This holds for every positive exponent. A four-fibre bound therefore requires $h(h+g)\le4N$ in every subfield. It strengthens the single-group restriction $h(h+1)\le4N$ whenever $g>1$.
 
-For $m=11,h=89,r=23,d=217,j=7$ it sends 112 inputs into 23 outputs. In the degree-22 superfield $d=217$ is a unit exponent, its four points over output one exhaust that fibre, and each single-subgroup W23 agreement bound passes on every subfield. The verifier checks the last statements via integer gcds and binary polynomial division.
+The groups of orders $h,g$ have trivial intersection: a common divisor divides the odd integer $N$ and $2^{j+1}$. Hence $g\mid r$. For $x\notin\{0,1\}$ put $t=x/(x+1)$. This bijects those inputs with the nonidentity elements of the multiplicative group, and the normalized derivative is
+$$D(x)=\frac{1+t^d}{(1+t)^d}.$$
+For $t\in\mu_h$ this equals $(1+t)^{2^j-d}\in\mu_r$. For $t\in\mu_g$ it equals $t^{-2^j}(1+t)^{2^j-d}\in\mu_r$. The inputs 0 and 1 also have output in $\mu_r$. Thus $h+g$ distinct inputs map into $r$ outputs. This proves the inequality and transfers the witnesses to all extension fields. In the signed CRT case $g=r$, the condition $h>3r$ forces at least six preimages since derivative fibres have even size.
+
+For $m=11,h=89,r=g=23,d=217,j=7$, 112 inputs occupy 23 outputs. In degree 22 the exponent is a unit and its full output-one fibre has size four. The signed CRT condition covers 682 unit Frobenius orbits in degree 22. Exactly 680 pass the original single-group agreement bound in every subfield. The supplied counter checks these counts from ordinary integer gcds.
 
 ## Coverage among eligible exponents
 
 Restriction from units modulo $2^n-1$ to units modulo $h$ is surjective whenever $m\mid n$. The fraction satisfying the row's congruence is $\operatorname{ord}_h(2)/\varphi(h)$, respectively $1/8,1/6,1/20,1/60$. The fractions also hold for Frobenius orbits because each eligible unit has orbit length $n$. In degree 22 this gives 15,004 of the 120,032 unit Frobenius orbits for the first row alone.
+
+The direct comparison with the single-subgroup agreement bound at all divisors of each displayed ambient degree is:
+
+| $h$ | $n$ | Certified orbits | Covered by the original agreement bound | Additional over that bound |
+|---:|---:|---:|---:|---:|
+| 89 | 22 | 15,004 | 744 | 14,260 |
+| 117 | 12 | 24 | 18 | 6 |
+| 451 | 20 | 1,200 | 825 | 375 |
+| 2169 | 24 | 4,608 | 3,948 | 660 |
 
 When $1320\mid n$, all four hold and their union covers $3673/11520$ of the eligible exponent orbits. The pair $117,2169$ has gcd 9. All six units modulo 9 are powers of 2; conditionally on each unit modulo 9 the two favourable fractions remain $1/6$ and $1/60$. The other prime factors are disjoint, so the Chinese remainder theorem gives the union by subtracting $(7/8)(5/6)(19/20)(59/60)$ from one. These counts concern the displayed congruences. Other exclusions may cover some of the same orbits.
 
