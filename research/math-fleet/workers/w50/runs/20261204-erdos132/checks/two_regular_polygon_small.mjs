@@ -82,18 +82,18 @@ function checkTwoPolygons() {
       return (value+p)%p;
     };
     if (residue(modulus)!==0) throw Error("cyclotomic reduction failed");
-    return {scalar,add,sub,equal,mul,cosine,residue,p};
+    return {scalar,add,sub,equal,mul,cosine,residue,p,z};
   }
 
   const checks=[];
   for (let n=3;n<=25;n++) {
-    const {scalar,add,sub,equal,mul,cosine,residue,p}=arithmetic(2*n);
+    const {scalar,add,sub,equal,mul,cosine,residue,p,z}=arithmetic(2*n);
     const zero=scalar(0), one=scalar(1), two=scalar(2);
     for (let m=1;m<=n;m++) {
       if (n%m!==0 || n+m<5 || (m!==n && n>9)) continue;
       for (const phase of [0,1]) {
-        const record={n,m,phase,monic_quadratics:0,linear_comparisons:0,exact_specializations:0,
-          generic_minimum:Infinity,special_minimum:null,failed:[],uniform_witnesses:0,requires_branch:0,largest_witness_incidence:0,branches:[]};
+        const record={n,m,phase,prime:p,primitive_root:z,monic_quadratics:0,linear_comparisons:0,exact_specializations:0,
+          witnesses:[],generic_minimum:Infinity,special_minimum:null,failed:[],uniform_witnesses:0,requires_branch:0,largest_witness_incidence:0,branches:[]};
         const orientations=m===n?[[n,m]]:[[n,m],[m,n]];
         for (const [fixed,variable] of orientations) {
           // Degree at most two in the radius of the variable polygon.
@@ -124,11 +124,11 @@ function checkTwoPolygons() {
             record.monic_quadratics++;
             const constant=sub(one,chord);
             const groups=new Map();
-            for (const [quadratic,linear,term,count] of labels) {
+            for (const [id,[quadratic,linear,term,count]] of labels.entries()) {
               const a=add(mul(quadratic,c),linear), b=sub(term,mul(quadratic,constant));
               const key=a.join(",")+";"+b.join(",");
               if (groups.has(key)) groups.get(key).count+=count;
-              else groups.set(key,{a,b,ma:residue(a),mb:residue(b),count});
+              else groups.set(key,{a,b,ma:residue(a),mb:residue(b),count,id});
             }
             const forms=[...groups.values()], mc=residue(c), mh=residue(constant);
             const generic=forms.filter(f=>f.count<=n+m).length;
@@ -161,11 +161,27 @@ function checkTwoPolygons() {
               record.special_minimum=Math.min(record.special_minimum??Infinity,rare);
               if (rare<2) record.failed.push({kind:"special",fixed,variable,num:num.map(String),den:den.map(String),rare});
             }
-            const eligible=neighbors.map((ns,i)=>[i,[...ns].reduce((sum,j)=>sum+forms[j].count,0)]).filter(x=>x[1]<=n+m);
+            const conservative=forms.map((_,i)=>new Set([i]));
+            const mode=(f,g)=>{
+              const d=g.mb-f.mb, v=f.ma-g.ma;
+              if ((d*d-mc*d*v+mh*v*v)%p!==0) return 1;
+              if (v%p!==0) {
+                const den=sub(f.a,g.a),num=sub(g.b,f.b);
+                if (equal(num,zero)) return 2;
+                if (equal(num,den)) return 3;
+                if (equal(num,sub(zero,den))) return 4;
+              }
+              return 0;
+            };
+            for(let i=1;i<forms.length;i++) for(let j=0;j<i;j++)
+              if(!mode(forms[i],forms[j])){conservative[i].add(j);conservative[j].add(i);}
+            const eligible=conservative.map((ns,i)=>[i,[...ns].reduce((sum,j)=>sum+forms[j].count,0)]).filter(x=>x[1]<=n+m);
             let witness=null;
             for (const [i,a] of eligible) for(const [j,b] of eligible)
-              if (i<j&&!neighbors[i].has(j)&&(!witness||a+b<witness[2])) witness=[i,j,a+b];
+              if (i<j&&!conservative[i].has(j)&&(!witness||a+b<witness[2])) witness=[i,j,a+b];
             if(witness) {
+              const [i,j]=witness;
+              record.witnesses.push([fixed,inner.indexOf(chord),cross.indexOf(c),forms[i].id,forms[j].id]);
               record.uniform_witnesses++;
               record.largest_witness_incidence=Math.max(record.largest_witness_incidence,witness[2]);
             } else {record.requires_branch++;record.branches.push([fixed,variable,inner.indexOf(chord),cross.indexOf(c)]);}
