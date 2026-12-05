@@ -1,0 +1,32 @@
+module
+prelude
+public import ExactLayerBudgets
+
+#print axioms FibonacciCover.ExactLayerBudgets.q7Exponent1Even
+#print axioms FibonacciCover.ExactLayerBudgets.q7Exponent1Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q7Exponent2Even
+#print axioms FibonacciCover.ExactLayerBudgets.q7Exponent2Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q7Exponent3Even
+#print axioms FibonacciCover.ExactLayerBudgets.q7Exponent3Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q11Exponent1Even
+#print axioms FibonacciCover.ExactLayerBudgets.q11Exponent1Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q11Exponent2Even
+#print axioms FibonacciCover.ExactLayerBudgets.q11Exponent2Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q11Exponent3Even
+#print axioms FibonacciCover.ExactLayerBudgets.q11Exponent3Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q11Exponent4Even
+#print axioms FibonacciCover.ExactLayerBudgets.q11Exponent4Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q13Exponent1Even
+#print axioms FibonacciCover.ExactLayerBudgets.q13Exponent1Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q13Exponent2Even
+#print axioms FibonacciCover.ExactLayerBudgets.q13Exponent2Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q13Exponent3Even
+#print axioms FibonacciCover.ExactLayerBudgets.q13Exponent3Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q17Exponent1Even
+#print axioms FibonacciCover.ExactLayerBudgets.q17Exponent1Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q17Exponent2Even
+#print axioms FibonacciCover.ExactLayerBudgets.q17Exponent2Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q17Exponent3Even
+#print axioms FibonacciCover.ExactLayerBudgets.q17Exponent3Odd
+#print axioms FibonacciCover.ExactLayerBudgets.q17Exponent4Even
+#print axioms FibonacciCover.ExactLayerBudgets.q17Exponent4Odd
