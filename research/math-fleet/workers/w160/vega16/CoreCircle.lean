@@ -1,0 +1,173 @@
+import Vega16Band
+
+/-! A quantitative sparse-half estimate for the eight cyclic core coordinates.
+All finite arithmetic below uses the literal Vega16 adjacency table. -/
+
+namespace W160CoreCircle
+
+open W160VegaRounding
+
+abbrev C := Fin 8
+
+def total (a : C → ℝ) : ℝ :=
+  a 0 + a 1 + a 2 + a 3 + a 4 + a 5 + a 6 + a 7
+
+/-- Capacity in tenths, from the eight pentagon barycentric coordinates. -/
+def cap (a : C → ℝ) (i : C) : ℝ :=
+  2 * (a (i+1) + a (i+2) + a (i+4) + a (i+5) + a (i+7))
+
+def block (a : C → ℝ) (i : C) : ℝ :=
+  cap a i + cap a (i+1) + cap a (i+2) + cap a (i+3)
+
+def embed (f : C → ℝ) : V → ℝ
+  | .inl p => f p
+  | .inr _ => 0
+
+def capacity (a : C → ℝ) : V → ℝ := embed (fun p => cap a p / 10)
+
+def endpoint (i : C) (rev : Bool) : C := if rev then i else i+3
+
+def selected (a : C → ℝ) (i : C) (rev : Bool) (p : C) : ℝ :=
+  if p = endpoint i rev then (total a + 2*a (if rev then i+1 else i)) / 10
+  else if p = i ∨ p = i+1 ∨ p = i+2 ∨ p = i+3 then cap a p / 10 else 0
+
+def cost (a : C → ℝ) (i : C) (rev : Bool) : ℝ :=
+  2 * cap a (if rev then i+3 else i) * (total a + 2*a (if rev then i+1 else i))
+
+theorem cap_nonneg {a : C → ℝ} (ha : ∀ i, 0 ≤ a i) (i : C) : 0 ≤ cap a i := by
+  unfold cap
+  linarith only [ha (i+1), ha (i+2), ha (i+4), ha (i+5), ha (i+7)]
+
+theorem total_floor (a : C → ℝ) (u : ℝ) (hu : ∀ i, u ≤ a i) : 8*u ≤ total a := by
+  unfold total
+  linarith only [hu 0, hu 1, hu 2, hu 3, hu 4, hu 5, hu 6, hu 7]
+
+theorem complementary (a : C → ℝ) (i : C) : block a i + block a (i+4) = 10*total a := by
+  fin_cases i <;> norm_num [block, cap, total] <;> ring
+
+theorem triple (a : C → ℝ) (i : C) :
+    cap a i + cap a (i+1) + cap a (i+2) + (total a + 2*a i) = 5*total a := by
+  fin_cases i <;> norm_num [cap, total] <;> ring
+
+theorem selected_le {a : C → ℝ} (ha : ∀ i, 0 ≤ a i) (i : C) (r : Bool)
+    (h : 5*total a ≤ block a i) (p : C) :
+    0 ≤ selected a i r p ∧ selected a i r p ≤ cap a p/10 := by
+  have ht : 0 ≤ total a := by have := total_floor a 0 ha; linarith
+  have hc := cap_nonneg ha p
+  unfold selected
+  split
+  next he =>
+    subst p
+    cases r with
+    | false =>
+      change 0 ≤ (total a + 2*a i)/10 ∧ (total a + 2*a i)/10 ≤ cap a (i+3)/10
+      unfold block at h
+      constructor
+      · have := ha i; positivity
+      · linarith only [triple a i, h]
+    | true =>
+      change 0 ≤ (total a + 2*a (i+1))/10 ∧ (total a + 2*a (i+1))/10 ≤ cap a i/10
+      have ht' : cap a (i+1) + cap a (i+2) + cap a (i+3) +
+          (total a + 2*a (i+1)) = 5*total a := by
+        have h2 : i+1+1 = i+2 := by ring
+        have h3 : i+1+2 = i+3 := by ring
+        simpa only [h2, h3] using triple a (i+1)
+      unfold block at h
+      constructor
+      · have := ha (i+1); positivity
+      · linarith only [ht', h]
+  next =>
+    split
+    · exact ⟨by positivity, le_rfl⟩
+    · exact ⟨le_refl _, by positivity⟩
+
+theorem selected_mass (a : C → ℝ) (i : C) (r : Bool) :
+    (∑ z, embed (selected a i r) z) = total a/2 := by
+  rw [sum_V]
+  cases r <;> fin_cases i <;> norm_num [embed, selected, endpoint, cap, total] <;> ring
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem embed_energy (f : C → ℝ) : energy (embed f) = 2*(
+    f 0*f 3 + f 0*f 4 + f 0*f 5 + f 1*f 4 + f 1*f 5 + f 1*f 6 +
+    f 2*f 5 + f 2*f 6 + f 2*f 7 + f 3*f 6 + f 3*f 7 + f 4*f 7) := by
+  simp only [energy, sum_V]
+  norm_num [embed, adj, Fin.ext_iff] <;> ring
+
+set_option maxHeartbeats 2000000 in
+theorem selected_energy (a : C → ℝ) (i : C) (r : Bool) :
+    100 * energy (embed (selected a i r)) = cost a i r := by
+  rw [embed_energy]
+  cases r <;> fin_cases i <;> norm_num [selected, endpoint, cost] <;> ring
+
+theorem margin_identity (a : C → ℝ) (i : C) :
+    8*(total a)^2 - cost a i false - cost a (i+2) true =
+      8*(a i + a (i+3))^2 + 4*(a (i+5) + a (i+6))*total a +
+      8*a i*a (i+6) + 8*a (i+3)*a (i+5) := by
+  fin_cases i <;> norm_num [cost, cap, total] <;> ring
+
+theorem adjacent_heavy (a : C → ℝ) :
+    ∃ i : C, 5*total a ≤ block a i ∧ 5*total a ≤ block a (i+2) := by
+  have h04 := complementary a 0
+  have h26 := complementary a 2
+  change block a 0 + block a 4 = 10*total a at h04
+  change block a 2 + block a 6 = 10*total a at h26
+  by_cases h0 : 5*total a ≤ block a 0
+  · by_cases h2 : 5*total a ≤ block a 2
+    · exact ⟨0, h0, h2⟩
+    · exact ⟨6, by linarith, h0⟩
+  · by_cases h2 : 5*total a ≤ block a 2
+    · exact ⟨2, h2, by change 5*total a ≤ block a 4; linarith⟩
+    · exact ⟨4, by linarith, by change 5*total a ≤ block a 6; linarith⟩
+
+theorem core_half (a : C → ℝ) (u : ℝ) (hu : 0 ≤ u) (hlow : ∀ k, u ≤ a k)
+    (hnorm : total a = 1) :
+    ∃ t : V → ℝ, (∀ z, 0 ≤ t z ∧ t z ≤ capacity a z) ∧
+      (∑ z, t z) = 1/2 ∧ energy t ≤ 1/25 - (14/25)*u^2 := by
+  obtain ⟨i, hi, hj⟩ := adjacent_heavy a
+  have ha (j : C) : 0 ≤ a j := hu.trans (hlow j)
+  have h1 : 2*u ≤ a i + a (i+3) := by linarith only [hlow i, hlow (i+3)]
+  have h2 : 2*u ≤ a (i+5) + a (i+6) := by linarith only [hlow (i+5), hlow (i+6)]
+  have hq := mul_le_mul h1 h1 (by linarith : 0 ≤ 2*u) (add_nonneg (ha i) (ha (i+3)))
+  have hp := mul_le_mul h2 (total_floor a u hlow) (by linarith : 0 ≤ 8*u)
+    (add_nonneg (ha (i+5)) (ha (i+6)))
+  have hxy := mul_le_mul (hlow i) (hlow (i+6)) hu (ha i)
+  have hxy' := mul_le_mul (hlow (i+3)) (hlow (i+5)) hu (ha (i+3))
+  have hm := margin_identity a i
+  rw [hnorm] at hm hp
+  obtain ⟨j,r,hblock,hcost⟩ : ∃ (j : C) (r : Bool),
+      5*total a ≤ block a j ∧ cost a j r ≤ 4-56*u^2 := by
+    by_cases h : cost a i false ≤ 4-56*u^2
+    · exact ⟨i,false,hi,h⟩
+    · exact ⟨i+2,true,hj,by nlinarith only [hm,hq,hp,hxy,hxy',h]⟩
+  refine ⟨embed (selected a j r), ?_, by rw [selected_mass, hnorm], ?_⟩
+  · rintro (p|p)
+    · exact selected_le ha j r hblock p
+    · exact ⟨le_refl _, le_refl _⟩
+  · nlinarith only [selected_energy a j r, hcost]
+
+/-- A complete 16-vertex region. Positive crown mass and unequal core masses
+are allowed. The lost capacities can be restored from any of the 16 vertices. -/
+theorem core_neighborhood_mask (w : V → ℝ) (hw : ∀ z, 0 ≤ w z)
+    (hwtotal : (∑ z, w z) = 1) (a : C → ℝ) (u : ℝ)
+    (hu : 0 ≤ u) (hlow : ∀ k, u ≤ a k) (hnorm : total a = 1)
+    (hdef : (∑ z, max (capacity a z - w z) 0) ≤ (14/25)*u^2) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      (∑ z ∈ I, w z) ≤ 1/2 ∧ 1/2 - (∑ z ∈ I, w z) ≤ w j ∧
+      25 * energy (choose w I j) ≤ 1 := by
+  obtain ⟨t, ht, hm, he⟩ := core_half a u hu hlow hnorm
+  have hpoint (z : V) : t z - min (t z) (w z) ≤ max (capacity a z - w z) 0 := by
+    by_cases h : t z ≤ w z
+    · rw [min_eq_left h, sub_self]
+      exact le_max_right _ _
+    · rw [min_eq_right (le_of_not_ge h)]
+      exact (sub_le_sub_right (ht z).2 _).trans (le_max_left _ _)
+  have hkeep := (Finset.sum_le_sum (fun z _ => hpoint z)).trans hdef
+  rw [Finset.sum_sub_distrib, hm] at hkeep
+  obtain ⟨s, hs, hsm, hE⟩ := W160RobustHalf.of_deficit adj w t hw (fun z => (ht z).1)
+    hwtotal hm (1/25 - (14/25)*u^2) ((14/25)*u^2) he hkeep
+  apply mask_of_half w s hs hsm
+  change energy s ≤ (1/25 - (14/25)*u^2) + (14/25)*u^2 at hE
+  linarith
+
+end W160CoreCircle

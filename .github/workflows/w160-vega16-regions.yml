@@ -65,8 +65,8 @@ jobs:
           set -euo pipefail
           {
             printf 'import Mathlib\n'
-            awk '$1 != "import"' "evidence/$PROOFS/W160Mask.lean" "evidence/$PROOFS/ComplementaryCuts.lean" "evidence/$PROOFS/RobustHalf.lean" "evidence/$PROOFS/Vega16Band.lean"
-            printf '\n#print axioms W160VegaRounding.band_sparse_mask\n#print axioms W160VegaRounding.sparseHalfOfMaximum\n'
+            awk '$1 != "import"' "evidence/$PROOFS/W160Mask.lean" "evidence/$PROOFS/ComplementaryCuts.lean" "evidence/$PROOFS/RobustHalf.lean" "evidence/$PROOFS/Vega16Band.lean" "evidence/$PROOFS/CoreCircle.lean"
+            printf '\n#print axioms W160VegaRounding.band_sparse_mask\n#print axioms W160VegaRounding.sparseHalfOfMaximum\n#print axioms W160CoreCircle.core_neighborhood_mask\n'
           } > formal/W160Regions.lean
           sha256sum formal/W160Regions.lean >>result/source.sha256
           printf '%s\n' 'lake env lean W160Regions.lean' >result/command.txt
