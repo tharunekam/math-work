@@ -68,9 +68,9 @@ private def lowModuli : Finset ℕ :=
    99, 105, 111, 115, 117, 123, 129, 135, 141, 147, 153, 165, 171, 189, 207, 225,
    297, 405}
 
-/-- Finite census for the strictly larger-than-1/96 weights of mixed odd moduli. -/
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 16384 in
+/-- Finite census for the strictly larger-than-1/96 weights of mixed odd moduli. -/
 private theorem low_census :
     (Finset.range 1100).filter (fun n =>
       n % 2 = 1 ∧ mixedModulus n = true ∧ adjustedDenominator n < 96) = lowModuli := by

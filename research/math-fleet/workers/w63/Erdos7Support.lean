@@ -206,3 +206,128 @@ theorem not_all_prime_power_moduli (C : StrictCoveringSystem ℤ) :
 #print axioms not_all_prime_power_moduli
 
 end Erdos7Research
+
+namespace Erdos7Research
+
+/-- A nonzero proper ideal of the integers has a natural generator greater than one. -/
+theorem positive_modulus (I : Ideal ℤ) (hzero : I ≠ ⊥) (hunit : I ≠ ⊤) :
+    ∃ n : ℕ, 2 ≤ n ∧ I = Ideal.span {(n : ℤ)} := by
+  classical
+  let g := Submodule.IsPrincipal.generator I
+  have hgen : Ideal.span {((g.natAbs : ℕ) : ℤ)} = I := by
+    rw [← Ideal.span_singleton_eq_span_singleton.mpr (Int.associated_natAbs g)]
+    exact Submodule.IsPrincipal.span_singleton_generator I
+  refine ⟨g.natAbs, ?_, hgen.symm⟩
+  have h0 : g.natAbs ≠ 0 := by
+    intro hz
+    apply hzero
+    simpa [hz] using hgen.symm
+  have h1 : g.natAbs ≠ 1 := by
+    intro hz
+    apply hunit
+    simpa [hz] using hgen.symm
+  omega
+
+/-- A strict integer cover has a modulus divisible by two distinct primes. -/
+theorem exists_mixed_modulus (C : StrictCoveringSystem ℤ) :
+    ∃ i, ∃ n : ℕ, C.moduli i = Ideal.span {(n : ℤ)} ∧ 2 ≤ n.primeFactors.card := by
+  classical
+  by_contra hnone
+  apply not_all_prime_power_moduli C
+  intro i
+  obtain ⟨n, hn, hgen⟩ := positive_modulus (C.moduli i) (C.ne_bot i) (C.ne_top i)
+  have hpower : IsPrimePow n := by
+    by_contra hnot
+    have hnt := (Nat.not_isPrimePow_iff_nontrivial_of_two_le hn).mp hnot
+    exact hnone ⟨i, n, hgen, Finset.one_lt_card_iff_nontrivial.mpr hnt⟩
+  obtain ⟨p, k, hp, hk, heq⟩ := isPrimePow_nat_iff.mp hpower
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
+  exact ⟨p, hp, j, by simpa only [heq] using hgen⟩
+
+#print axioms Erdos7Research.positive_modulus
+#print axioms Erdos7Research.exists_mixed_modulus
+
+end Erdos7Research
+
+namespace Erdos7Research
+
+/-- Restricting to a fibre of a prime shrinks a modulus by that prime
+exactly when the prime divides the modulus. -/
+theorem prime_reduced_modulus {p : ℕ} (hp : p.Prime) (m : ℕ) :
+    m / p.gcd m = if p ∣ m then m / p else m := by
+  by_cases hm : p ∣ m
+  · rw [if_pos hm, Nat.gcd_eq_left_iff_dvd.mpr hm]
+  · rw [if_neg hm, (hp.coprime_iff_not_dvd.mpr hm).gcd_eq_one, Nat.div_one]
+
+/-- Two different moduli collide on reducing by a prime exactly when they are
+the prime-free modulus d and its once-divisible multiple d*p. -/
+theorem prime_reduced_moduli_collide {p m n : ℕ} (hp : p.Prime) (hne : m ≠ n) :
+    m / p.gcd m = n / p.gcd n ↔
+      (¬ p ∣ m) ∧ n = m * p ∨ (¬ p ∣ n) ∧ m = n * p := by
+  rw [prime_reduced_modulus hp m, prime_reduced_modulus hp n]
+  constructor
+  · intro h
+    by_cases hm : p ∣ m
+    · by_cases hn : p ∣ n
+      · rw [if_pos hm, if_pos hn] at h
+        exact (hne ((Nat.div_mul_cancel hm).symm.trans
+          ((congrArg (fun x => x * p) h).trans (Nat.div_mul_cancel hn)))).elim
+      · rw [if_pos hm, if_neg hn] at h
+        exact Or.inr ⟨hn, (Nat.div_mul_cancel hm).symm.trans
+          (congrArg (fun x => x * p) h)⟩
+    · by_cases hn : p ∣ n
+      · rw [if_neg hm, if_pos hn] at h
+        exact Or.inl ⟨hm, (Nat.div_mul_cancel hn).symm.trans
+          (congrArg (fun x => x * p) h.symm)⟩
+      · rw [if_neg hm, if_neg hn] at h
+        exact (hne h).elim
+  · rintro (⟨hm, rfl⟩ | ⟨hn, rfl⟩)
+    · have hd : p ∣ m * p := ⟨m, Nat.mul_comm m p⟩
+      rw [if_neg hm, if_pos hd, Nat.mul_div_cancel m hp.pos]
+    · have hd : p ∣ n * p := ⟨n, Nat.mul_comm n p⟩
+      rw [if_pos hd, if_neg hn, Nat.mul_div_cancel n hp.pos]
+
+/-- On an active fibre, the progression of modulus p*d becomes a single
+progression of modulus d. -/
+theorem fibre_active_projection {p d r a : ℤ} (hp : p ≠ 0) (ha : Int.ModEq p r a) :
+    ∃ b : ℤ, ∀ y : ℤ, Int.ModEq (p * d) (r + p * y) a ↔ Int.ModEq d y b := by
+  obtain ⟨b, hb⟩ := ha.dvd
+  have ha' : a = r + p * b := by linarith
+  refine ⟨b, fun y => ?_⟩
+  rw [Int.modEq_iff_dvd, Int.modEq_iff_dvd, ha',
+    show r + p * b - (r + p * y) = p * (b - y) by ring]
+  exact mul_dvd_mul_iff_left hp
+
+/-- An inactive fibre misses the progression of modulus p*d. -/
+theorem fibre_inactive_projection {p d r a y : ℤ} (ha : ¬ Int.ModEq p r a) :
+    ¬ Int.ModEq (p * d) (r + p * y) a := by
+  intro h
+  obtain ⟨k, hk⟩ := h.dvd
+  apply ha
+  apply Int.modEq_iff_dvd.mpr
+  refine ⟨d * k + y, ?_⟩
+  linear_combination hk
+
+/-- A progression coprime to the slope pulls back to one progression
+of the same modulus in every fibre. -/
+theorem fibre_coprime_projection {p d : ℕ} (hc : p.Coprime d) (r a : ℤ) :
+    ∃ b : ℤ, ∀ y : ℤ, Int.ModEq (d : ℤ) (r + (p : ℤ) * y) a ↔
+      Int.ModEq (d : ℤ) y b := by
+  obtain ⟨u, v, huv⟩ := Nat.isCoprime_iff_coprime.mpr hc
+  refine ⟨u * (a - r), fun y => ?_⟩
+  rw [Int.modEq_iff_dvd, Int.modEq_iff_dvd]
+  constructor
+  · rintro ⟨k, hk⟩
+    refine ⟨u * k - v * y, ?_⟩
+    linear_combination u * hk + y * huv
+  · rintro ⟨k, hk⟩
+    refine ⟨(p : ℤ) * k + v * (a - r), ?_⟩
+    linear_combination (p : ℤ) * hk - (a - r) * huv
+
+#print axioms prime_reduced_modulus
+#print axioms prime_reduced_moduli_collide
+#print axioms fibre_active_projection
+#print axioms fibre_inactive_projection
+#print axioms fibre_coprime_projection
+
+end Erdos7Research

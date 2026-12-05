@@ -1,0 +1,9 @@
+# Prime fibres in a hypothetical cover of least period
+
+Assume at least one finite odd distinct covering system with moduli greater than one exists. Choose one whose least common multiple $L$ is minimal among all such systems. For every prime divisor $p$ of $L$, it contains at least $p-1$ different pairs $(d,pd)$ with $d>1$ and $p\nmid d$. If the pure modulus $p$ is absent, there are at least $p$ pairs.
+
+For each $0\le r<p$, restrict the cover to $x=r+py$. When $p\nmid m$, the inverse of $p$ modulo $m$ makes the preimage of $a\bmod m$ a single class of modulus $m$. When $m=pd$, the preimage is empty unless $a\equiv r\bmod p$. In the active case write $a=r+pb$, and the preimage is the class $y\equiv b\bmod d$. Every surviving modulus is consequently $m/\gcd(m,p)$ and divides $L/p$.
+
+The only original modulus that can yield modulus one is $p$, and it does so in just one residue fibre. In each of the other fibres the pulled-back classes cover all integers and have moduli greater than one. If their moduli were distinct, they would be an odd distinct cover with period at most $L/p<L$. Thus two distinct original moduli collide on reduction. If both were divisible by $p$, equality after division by $p$ would imply equality before division. If neither were divisible by $p$, reduction would leave them distinct. Therefore the colliding pair is exactly $d,pd$ with $p\nmid d$. It has $d>1$ since the original moduli exceed one. Every such pair can supply a collision in only one fibre, because $pd$ is active only when $r$ is the residue of that class modulo $p$. Counting the required fibres proves the bounds.
+
+The arithmetic supporting these steps is stated in the worker’s **Erdos7Support.lean**. The global minimization and counting argument above is a mathematical proof about a least-period hypothetical cover. In particular, the pair conclusion is not asserted for every cover regardless of minimality.
