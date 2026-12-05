@@ -18,18 +18,17 @@ abbrev ModelEstimate : Prop := ∀ (k K : Type) [Field k] [PerfectField k] [Fiel
 end ProfiniteDomain.Registration
 
 section
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
+section
 section PortModule0
 section
 universe u
 section
 open AlgebraicGeometry CategoryTheory CommRingCat TensorProduct
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 abbrev Algebra.IsGeometricallyIrreducible (k S : Type u) [Field k] [CommRing S]
     [Algebra k S] : Prop :=
   GeometricallyIrreducible (Spec.map (ofHom (algebraMap k S)))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem Algebra.isGeometricallyIrreducible_iff_irreducibleSpace_primeSpectrum_tensorProduct
     (k S : Type u) [Field k] [CommRing S] [Algebra k S] :
     Algebra.IsGeometricallyIrreducible k S ↔
@@ -48,8 +47,6 @@ end PortModule0
 section PortModule1
 section
 open scoped TensorProduct
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_separableClosure_kernel_aux_domain
     (k : Type*) [Field k] (ι : Type*) (k' : Type*) [Field k'] [Algebra k k'] :
     IsDomain (TensorProduct k k' (FractionRing (MvPolynomial ι k))) := by
@@ -80,8 +77,6 @@ theorem finite_separableClosure_kernel_aux_domain
   have d2 : IsDomain (TensorProduct k B k') := ec.symm.toMulEquiv.isDomain (TensorProduct P B S)
   have e2 : TensorProduct k B k' ≃ₐ[k] TensorProduct k k' B := Algebra.TensorProduct.comm k _ _
   exact e2.symm.toMulEquiv.isDomain (TensorProduct k B k')
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_separableClosure_kernel (k K : Type*) [Field k] [Field K] [Algebra k K]
     (s : Finset K) (htb : IsTranscendenceBasis k (fun x : (s : Set K) => (x : K)))
     (hfin : Module.Finite ↥(IntermediateField.adjoin k (s : Set K))
@@ -127,8 +122,6 @@ theorem finite_separableClosure_kernel (k K : Type*) [Field k] [Field K] [Algebr
     rw [← hrank]
     exact hle_rank.trans_lt hE_fin
   exact Module.rank_lt_aleph0_iff.mp hkk'_fin
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem essFiniteType_separableClosure (k K : Type*) [Field k] [Field K] [Algebra k K]
     [Algebra.EssFiniteType k K] :
     Algebra.EssFiniteType k (separableClosure k K) := by
@@ -153,8 +146,6 @@ theorem essFiniteType_separableClosure (k K : Type*) [Field k] [Field K] [Algebr
   have hkfin : Module.Finite k ↥(separableClosure k K) :=
     finite_separableClosure_kernel k K s htb hMfin
   infer_instance
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem part2 (k K : Type*) [Field k] [Field K] [Algebra k K]
     (hfg : (⊤ : IntermediateField k K).FG) :
     Module.Finite k (separableClosure k K) := by
@@ -162,8 +153,6 @@ theorem part2 (k K : Type*) [Field k] [Field K] [Algebra k K]
   have hef : Algebra.EssFiniteType k (separableClosure k K) :=
     essFiniteType_separableClosure k K
   exact Algebra.finite_of_essFiniteType_of_isAlgebraic
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem directedUnion_subdomain_isDomain
     (R : Type*) [CommRing R] [Nontrivial R]
     (S : Set (Subalgebra ℕ R))
@@ -191,8 +180,6 @@ theorem directedUnion_subdomain_isDomain
   · right
     have : (b' : R) = 0 := by rw [h]; rfl
     simpa [hb'] using this
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem coeff_isSeparable_of_factor
     (F K : Type*) [Field F] [Field K] [Algebra F K]
     {E : Type*} [Field E] [Algebra F E] (α : E)
@@ -244,8 +231,6 @@ private theorem coeff_isSeparable_of_factor
     minpoly.algebraMap_eq (FaithfulSMul.algebraMap_injective K Ω) (f.coeff n)
   unfold IsSeparable at hcsep ⊢
   rwa [hmap2] at hcsep
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorSep_minpoly_irreducible (F K : Type*) [Field F] [Field K] [Algebra F K]
     (hsc : separableClosure F K = ⊥)
     {E : Type*} [Field E] [Algebra F E] (α : E)
@@ -295,8 +280,6 @@ theorem tensorSep_minpoly_irreducible (F K : Type*) [Field F] [Field K] [Algebra
         rw [← hgh]; exact hgm.natDegree_mul hhm
       omega
 open Polynomial in
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorSep_finite_isField (F K : Type*) [Field F] [Field K] [Algebra F K]
     (hsc : separableClosure F K = ⊥)
     (L : IntermediateField F (SeparableClosure F)) [FiniteDimensional F L] :
@@ -336,16 +319,12 @@ theorem tensorSep_finite_isField (F K : Type*) [Field F] [Field K] [Algebra F K]
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdimeq).mpr hsurj
   let e : (K ⊗[F] L) ≃ₐ[K] AdjoinRoot pK := AlgEquiv.ofBijective φ ⟨hinj, hsurj⟩
   exact MulEquiv.isField (Field.toIsField (AdjoinRoot pK)) e.toMulEquiv
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem map_id_injective_of_injective (F K : Type*) [Field F] [Field K] [Algebra F K]
     {A B : Type*} [Field A] [Field B] [Algebra F A] [Algebra F B] (ι : A →ₐ[F] B)
     (hι : Function.Injective ι) :
     Function.Injective (Algebra.TensorProduct.map (AlgHom.id K K) ι) :=
   Module.Flat.lTensor_preserves_injective_linearMap (R := F) (M := K) ι.toLinearMap hι
 set_option synthInstance.maxHeartbeats 40000 in
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem geomIrred_tensor_sep_isDomain (F K : Type*) [Field F] [Field K] [Algebra F K]
     (hsc : separableClosure F K = ⊥) :
     IsDomain (K ⊗[F] (SeparableClosure F)) := by
@@ -411,8 +390,6 @@ end PortModule1
 section PortModule2
 section
 open scoped TensorProduct
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem flat_algebraMap_mem_nonZeroDivisors
     (B : Type*) [CommRing B] [IsDomain B] (R : Type*) [CommRing R] [Algebra B R]
     [Module.Flat B R] (p : B) (hp : p ∈ nonZeroDivisors B) :
@@ -445,14 +422,10 @@ private theorem flat_algebraMap_mem_nonZeroDivisors
   · apply hRinj
     simp only [LinearMap.lsmul_apply, map_zero]
     rw [Algebra.smul_def, mul_comm]; exact hy
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem comap_nilradical_of_injective {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (hf : Function.Injective f) : (nilradical S).comap f = nilradical R := by
   rw [nilradical, Ideal.comap_radical, Ideal.zero_eq_bot, Ideal.comap_bot_of_injective f hf]
   rfl
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensor_irreducible_of_fractionRing
     (Ls : Type*) [Field Ls] (B : Type*) [CommRing B] [IsDomain B] [Algebra Ls B]
     (L : Type*) [Field L] [Algebra Ls L]
@@ -476,8 +449,6 @@ theorem tensor_irreducible_of_fractionRing
     exact hE.comap (eRE : TensorProduct B R E →+* E ⊗[Ls] L)
   rw [← comap_nilradical_of_injective _ hlocinj]
   exact hET.comap (algebraMap R (TensorProduct B R E))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorField_irreducible_descent_of_algClosure
     (Ls : Type*) [Field Ls] (E : Type*) [Field E] [Algebra Ls E]
     (Ebar : Type*) [Field Ebar] [Algebra Ls Ebar] [Algebra E Ebar]
@@ -502,8 +473,6 @@ theorem tensorField_irreducible_descent_of_algClosure
       (A := R0) (B := TensorProduct E R0 Ebar)
   exact Function.Surjective.irreducibleSpace
       (PrimeSpectrum.continuous_comap _) hsurj
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem irreducibleSpace_baseChange_purelyInseparable
     (Ls' : Type*) [Field Ls'] (B' : Type*) [CommRing B'] [IsDomain B'] [Algebra Ls' B']
     (L : Type*) [Field L] [Algebra Ls' L] [IsPurelyInseparable Ls' L] :
@@ -582,8 +551,6 @@ theorem irreducibleSpace_baseChange_purelyInseparable
       rw [mem_nilradical]
       exact ⟨q ^ N, by rw [← hb, h0, map_zero]⟩
 set_option synthInstance.maxHeartbeats 40000 in
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem perfectBase_algClosure_tensor_isField
     (P : Type*) [Field P] [PerfectField P]
     (Ω : Type*) [Field Ω] [Algebra P Ω] [IsAlgClosed Ω]
@@ -664,8 +631,6 @@ theorem perfectBase_algClosure_tensor_isField
   have : ((a' * c : (φ L).range) : R) = ((1 : (φ L).range) : R) := by rw [hc]
   rw [Subalgebra.coe_mul, Subalgebra.coe_one] at this
   simpa [ha'] using this
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosure_tensor_fg
     (P : Type*) [Field P]
     (Ω : Type*) [Field Ω] [Algebra P Ω]
@@ -717,8 +682,6 @@ theorem algClosure_tensor_fg
     exact hsub2 hx
   exact hxsub
 open Polynomial in
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorSep_finite_isField'
     (K₀ : Type*) [Field K₀] (M : Type*) [Field M] [Algebra K₀ M]
     (hsc : separableClosure K₀ M = ⊥)
@@ -762,8 +725,6 @@ end PortModule2
 section PortModule3
 section
 open scoped TensorProduct
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_omega_alg_closed_in_Ebar
     (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
     (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
@@ -772,8 +733,6 @@ theorem algClosedBase_omega_alg_closed_in_Ebar
   have hirr : Irreducible (minpoly Ω β) := minpoly.irreducible hβ
   have hdeg : (minpoly Ω β).degree = 1 := IsAlgClosed.degree_eq_one_of_irreducible Ω hirr
   exact minpoly.mem_range_of_degree_eq_one Ω β hdeg
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_mvpoly_eq_zero_of_vanish
     (Ω : Type*) [Field Ω] [Infinite Ω] (ι : Type*) (a g : MvPolynomial ι Ω)
     (ha : a ≠ 0)
@@ -790,16 +749,12 @@ theorem algClosedBase_mvpoly_eq_zero_of_vanish
   · exact absurd h ha
   · exact h
 open MvPolynomial in
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def algClosedBase_myPhi (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar]
     [Algebra Ω Ebar] (ι : Type*) (lam : ι → Ω) :
     (Ebar ⊗[Ω] MvPolynomial ι Ω) →ₐ[Ω] Ebar :=
   (Algebra.TensorProduct.rid Ω Ω Ebar).toAlgHom.comp
     (Algebra.TensorProduct.map (AlgHom.id Ω Ebar) (MvPolynomial.aeval lam))
 open MvPolynomial in
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_myPhi_tmul (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar]
     [Algebra Ω Ebar] (ι : Type*) (lam : ι → Ω) (a : Ebar) (h : MvPolynomial ι Ω) :
     algClosedBase_myPhi Ω Ebar ι lam (a ⊗ₜ[Ω] h)
@@ -808,21 +763,15 @@ theorem algClosedBase_myPhi_tmul (Ω : Type*) [Field Ω] (Ebar : Type*) [Field E
     (Algebra.TensorProduct.map (AlgHom.id Ω Ebar) (MvPolynomial.aeval lam) (a ⊗ₜ[Ω] h)) = _
   rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Algebra.TensorProduct.rid_tmul,
     Algebra.smul_def, mul_comm]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def algClosedBase_jK (Ω : Type*) [Field Ω] (K₀ : Type*) [Field K₀] [Algebra Ω K₀]
     (ι : Type*) (e : FractionRing (MvPolynomial ι Ω) ≃ₐ[Ω] K₀) :
     MvPolynomial ι Ω →ₐ[Ω] K₀ :=
   e.toAlgHom.comp
     (IsScalarTower.toAlgHom Ω (MvPolynomial ι Ω) (FractionRing (MvPolynomial ι Ω)))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_jK_apply (Ω : Type*) [Field Ω] (K₀ : Type*) [Field K₀] [Algebra Ω K₀]
     (ι : Type*) (e : FractionRing (MvPolynomial ι Ω) ≃ₐ[Ω] K₀) (c : MvPolynomial ι Ω) :
     algClosedBase_jK Ω K₀ ι e c
       = e (algebraMap (MvPolynomial ι Ω) (FractionRing (MvPolynomial ι Ω)) c) := rfl
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_clear_one (Ω : Type*) [Field Ω] (K₀ : Type*) [Field K₀] [Algebra Ω K₀]
     (ι : Type*) (e : FractionRing (MvPolynomial ι Ω) ≃ₐ[Ω] K₀) (k : K₀) :
     ∃ (a : MvPolynomial ι Ω) (c : MvPolynomial ι Ω), c ≠ 0 ∧
@@ -839,22 +788,16 @@ theorem algClosedBase_clear_one (Ω : Type*) [Field Ω] (K₀ : Type*) [Field K�
     linear_combination hac
   rw [algClosedBase_jK_apply, algClosedBase_jK_apply, h1, map_mul, AlgEquiv.apply_symm_apply,
     mul_comm]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def algClosedBase_incl (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar]
     [Algebra Ω Ebar] (K₀ : Type*) [Field K₀] [Algebra Ω K₀] (ι : Type*)
     (e : FractionRing (MvPolynomial ι Ω) ≃ₐ[Ω] K₀) :
     (Ebar ⊗[Ω] MvPolynomial ι Ω) →ₐ[Ω] (Ebar ⊗[Ω] K₀) :=
   Algebra.TensorProduct.map (AlgHom.id Ω Ebar) (algClosedBase_jK Ω K₀ ι e)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_incl_tmul (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
     (K₀ : Type*) [Field K₀] [Algebra Ω K₀] (ι : Type*)
     (e : FractionRing (MvPolynomial ι Ω) ≃ₐ[Ω] K₀) (x : Ebar) (a : MvPolynomial ι Ω) :
     algClosedBase_incl Ω Ebar K₀ ι e (x ⊗ₜ[Ω] a) = x ⊗ₜ[Ω] algClosedBase_jK Ω K₀ ι e a := by
   rw [algClosedBase_incl, Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_clear_gen (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
     (K₀ : Type*) [Field K₀] [Algebra Ω K₀] (ι : Type*)
     (e : FractionRing (MvPolynomial ι Ω) ≃ₐ[Ω] K₀) (b : Ebar ⊗[Ω] K₀) :
@@ -878,8 +821,6 @@ theorem algClosedBase_clear_gen (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Eb
       rw [map_add, map_mul, map_mul, algClosedBase_incl_tmul, algClosedBase_incl_tmul, hbx, hby,
         key]
       ring
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_jK_injective (Ω : Type*) [Field Ω] (K₀ : Type*) [Field K₀] [Algebra Ω K₀]
     (ι : Type*) (e : FractionRing (MvPolynomial ι Ω) ≃ₐ[Ω] K₀) :
     Function.Injective (algClosedBase_jK Ω K₀ ι e) := by
@@ -887,8 +828,6 @@ theorem algClosedBase_jK_injective (Ω : Type*) [Field Ω] (K₀ : Type*) [Field
   rw [algClosedBase_jK_apply, algClosedBase_jK_apply] at hab
   exact IsFractionRing.injective (MvPolynomial ι Ω) (FractionRing (MvPolynomial ι Ω))
     (e.injective hab)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_incl_injective (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar]
     [Algebra Ω Ebar] (K₀ : Type*) [Field K₀] [Algebra Ω K₀] (ι : Type*)
     (e : FractionRing (MvPolynomial ι Ω) ≃ₐ[Ω] K₀) :
@@ -896,8 +835,6 @@ theorem algClosedBase_incl_injective (Ω : Type*) [Field Ω] (Ebar : Type*) [Fie
   exact TensorProduct.map_injective_of_flat_flat (AlgHom.id Ω Ebar).toLinearMap
     (algClosedBase_jK Ω K₀ ι e).toLinearMap Function.injective_id
     (algClosedBase_jK_injective Ω K₀ ι e)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_myPhi_repr (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
     (ι : Type*) (b : Module.Basis (Module.Free.ChooseBasisIndex Ω Ebar) Ω Ebar) (lam : ι → Ω)
     (w : Ebar ⊗[Ω] MvPolynomial ι Ω) (i : Module.Free.ChooseBasisIndex Ω Ebar) :
@@ -915,8 +852,6 @@ theorem algClosedBase_myPhi_repr (Ω : Type*) [Field Ω] (Ebar : Type*) [Field E
         MvPolynomial.algebraMap_eq, MvPolynomial.eval_mul, MvPolynomial.eval_C]
   | add x y hx hy =>
       simp only [map_add, Finsupp.add_apply, hx, hy]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_incl_repr (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
     (K₀ : Type*) [Field K₀] [Algebra Ω K₀] (ι : Type*)
     (e : FractionRing (MvPolynomial ι Ω) ≃ₐ[Ω] K₀)
@@ -941,8 +876,6 @@ theorem algClosedBase_incl_repr (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Eb
         AlgHom.commutes]
   | add x y hx hy =>
       simp only [map_add, Finsupp.add_apply, hx, hy]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_isIntegral_of_relation (Ω : Type*) [Field Ω] (Ebar : Type*) [Field Ebar]
     [Algebra Ω Ebar] (d : ℕ) (c : ℕ → Ω) (hcd : c d ≠ 0) (β : Ebar)
     (hroot : ∑ j ∈ Finset.range (d + 1), algebraMap Ω Ebar (c j) * β ^ j = 0) :
@@ -958,8 +891,6 @@ theorem algClosedBase_isIntegral_of_relation (Ω : Type*) [Field Ω] (Ebar : Typ
     apply Finset.sum_congr rfl
     intro j hj
     rw [map_mul, map_pow, Polynomial.aeval_C, Polynomial.aeval_X]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_specialization_slice
     (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
     (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
@@ -1078,8 +1009,6 @@ theorem algClosedBase_specialization_slice
   rw [map_smul, Finsupp.smul_apply, smul_eq_mul,
     algClosedBase_incl_repr Ω Ebar K₀ ι e b v i, ← hcop v i]
   exact hjK i
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_clear_to_relation
     (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
     (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
@@ -1212,8 +1141,6 @@ theorem algClosedBase_clear_to_relation
   rw [Finset.sum_congr rfl key]
   rw [← Finset.sum_mul, ← Finset.mul_sum]
   rw [haeval, mul_zero, zero_mul]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_alg_closed_in_fracTensor
     (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
     (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
@@ -1242,8 +1169,6 @@ theorem algClosedBase_alg_closed_in_fracTensor
   rw [← hquot] at hImg
   rw [hKr]
   exact mul_right_cancel₀ hvM hImg.symm
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_minpoly_natDegree_eq_one
     (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
     (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
@@ -1259,8 +1184,6 @@ theorem algClosedBase_minpoly_natDegree_eq_one
   have hαr : α = algebraMap K₀ (FractionRing (Ebar ⊗[Ω] K₀)) r := hr.symm
   rw [hαr, minpoly.eq_X_sub_C (FractionRing (Ebar ⊗[Ω] K₀)) r]
   simp
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sepClosed_K0_in_M
     (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
     (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
@@ -1281,8 +1204,6 @@ theorem sepClosed_K0_in_M
     rw [Polynomial.degree_eq_natDegree (minpoly.ne_zero hint), hdeg]; rfl
   obtain ⟨y, hy⟩ := minpoly.mem_range_of_degree_eq_one K₀ x hdeg1
   exact ⟨y, hy⟩
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_core
     (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
     (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
@@ -1320,8 +1241,6 @@ theorem algClosedBase_core
     have e3 := Algebra.TensorProduct.comm Ω F' Ebar
     exact (((e0.trans e1).trans e2).toRingEquiv).trans e3.toRingEquiv
   exact eglue.symm.toMulEquiv.isDomain (B ⊗[Kt] F')
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algClosedBase_tensor_isDomain
     (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
     (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
@@ -1377,8 +1296,6 @@ theorem algClosedBase_tensor_isDomain
   have hBdom : IsDomain (Ebar ⊗[Ω] Kt) :=
     finite_separableClosure_kernel_aux_domain Ω (↑s:Set F') Ebar
   exact algClosedBase_core Ω Ebar Kt (↑s : Set F') (AlgEquiv.refl) F'
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorAlgClosed_algClosedBase_isDomain
     (P : Type*) [Field P]
     (Ω : Type*) [Field Ω] [Algebra P Ω] [IsAlgClosed Ω]
@@ -1395,8 +1312,6 @@ theorem tensorAlgClosed_algClosedBase_isDomain
     exact e.symm.toMulEquiv.isDomain (Ebar ⊗[Ω] (Ω ⊗[P] L'))
   have hfgF : (⊤ : IntermediateField Ω (Ω ⊗[P] L')).FG := algClosure_tensor_fg P Ω L' hfg hF
   exact algClosedBase_tensor_isDomain Ω Ebar (Ω ⊗[P] L') hfgF
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorAlgClosed_perfectBase_isDomain
     (P : Type*) [Field P] [PerfectField P]
     (Ebar : Type*) [Field Ebar] [Algebra P Ebar] [IsAlgClosed Ebar]
@@ -1417,8 +1332,6 @@ section PortModule4
 section
 open scoped TensorProduct
 universe uLs uEbar uL
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem irreducibleSpace_of_surjective_nilKer {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) (hsurj : Function.Surjective f) (hker : RingHom.ker f ≤ nilradical A)
     (hB : IrreducibleSpace (PrimeSpectrum B)) : IrreducibleSpace (PrimeSpectrum A) := by
@@ -1437,16 +1350,12 @@ theorem irreducibleSpace_of_surjective_nilKer {A B : Type*} [CommRing A] [CommRi
       = PrimeSpectrum.comap f := by rw [← PrimeSpectrum.comap_comp]; congr 1
   rw [heq] at hcomp
   exact Function.Surjective.irreducibleSpace (PrimeSpectrum.continuous_comap _) hcomp
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem toLinearMap_map_id_eq_lTensor {R S A B D : Type*} [CommRing R] [CommRing S]
     [CommRing A] [CommRing B] [CommRing D] [Algebra R S] [Algebra R A] [Algebra S A]
     [IsScalarTower R S A] [Algebra R B] [Algebra R D] (g : B →ₐ[R] D) :
     (Algebra.TensorProduct.map (AlgHom.id S A) g).toLinearMap = LinearMap.lTensor A g.toLinearMap :=
   rfl
 set_option maxHeartbeats 1500000 in
-set_option synthInstance.maxHeartbeats 200000 in
-set_option maxHeartbeats 2000000 in
 set_option synthInstance.maxHeartbeats 200000 in
 theorem perfectBase_fg_assemble
     (Ls : Type uLs) [Field Ls] (Ebar : Type uEbar) [Field Ebar] [Algebra Ls Ebar] [IsAlgClosed Ebar]
@@ -1514,8 +1423,6 @@ theorem perfectBase_fg_assemble
     rw [hue, ← hv]
     exact hgen v
   exact irreducibleSpace_of_surjective_nilKer g2.toRingHom hg2surj hker2 hBirr
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem reducedQuotient_isField_of_qpow
     (L : Type*) [Field L] (T : Type*) [CommRing T] [Algebra L T]
     (q : ℕ) (hq : 1 ≤ q)
@@ -1542,8 +1449,6 @@ theorem reducedQuotient_isField_of_qpow
         rw [ha]
       rw [this]; ring
   exact (Algebra.IsIntegral.isField_iff_isField hinj).mp (Field.toIsField L)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensor_qpow_mem_rightRange
     (Ls : Type*) [Field Ls] (P : Type*) [Field P] [Algebra Ls P] [IsPurelyInseparable Ls P]
     (L : Type*) [Field L] [Algebra Ls L]
@@ -1580,8 +1485,6 @@ theorem tensor_qpow_mem_rightRange
       refine Subring.add_mem _ ?_ ?_
       · exact hmono z nz _ hnz (le_max_left _ _)
       · exact hmono w nw _ hnw (le_max_right _ _)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem nilradicalIsPrime_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B)
     (hB : (nilradical B).IsPrime) : (nilradical A).IsPrime := by
   have h1 : nilradical A = Ideal.comap (e : A →+* B) (nilradical B) := by
@@ -1591,8 +1494,6 @@ theorem nilradicalIsPrime_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (
     exact (Ideal.comap_bot_of_injective (e : A →+* B) e.injective).symm
   rw [h1]
   exact Ideal.IsPrime.comap _
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem fg_top_of_span_adjoin
     (Ls : Type*) [Field Ls] (P : Type*) [Field P] [Algebra Ls P]
     (L : Type*) [Field L] [Algebra Ls L]
@@ -1636,8 +1537,6 @@ theorem fg_top_of_span_adjoin
   · exact zero_mem _
   · intro a b _ _ ha hb; exact add_mem ha hb
   · intro p a _ ha; exact Submodule.smul_mem K.toSubmodule p ha
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem span_range_includeRight_map_eq_top
     (Ls : Type*) [Field Ls] (P : Type*) [Field P] [Algebra Ls P]
     (L : Type*) [Field L] [Algebra Ls L]
@@ -1657,8 +1556,6 @@ theorem span_range_includeRight_map_eq_top
   | add a b ha hb =>
       rw [map_add]
       exact Submodule.add_mem _ ha hb
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem separableClosure_eq_bot_of_le
     (Ls : Type*) [Field Ls] (L : Type*) [Field L] [Algebra Ls L]
     (hsc : separableClosure Ls L = ⊥) (M : IntermediateField Ls L) :
@@ -1676,8 +1573,6 @@ theorem separableClosure_eq_bot_of_le
     rw [M.val.commutes y]; exact hy
   exact this
 open IntermediateField in
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem qpow_mem_of_integral_sepBot
     (Ls : Type*) [Field Ls] (L : Type*) [Field L] [Algebra Ls L]
     (hsc : separableClosure Ls L = ⊥) (q : ℕ) [ExpChar Ls q]
@@ -1693,8 +1588,6 @@ theorem qpow_mem_of_integral_sepBot
         = l ^ (q ^ b) := by
     rw [map_pow, IntermediateField.AdjoinSimple.algebraMap_gen]
   rw [← hmap, ← hc, ← IsScalarTower.algebraMap_apply Ls (↥Ls⟮l⟯) L c]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem qpow_mem_imp_mem_of_perfect
     (P : Type*) [Field P] [PerfectField P] (E : Type*) [Field E] [Algebra P E]
     (q : ℕ) [ExpChar P q] (x : E)
@@ -1712,8 +1605,6 @@ theorem qpow_mem_imp_mem_of_perfect
     (iterateFrobenius E q M).injective
   apply hinj
   rw [iterateFrobenius_def, iterateFrobenius_def, ← h2]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem perfectBase_reducedQuotient_sepClosed
     (Ls : Type*) [Field Ls] (P : Type*) [Field P] [Algebra Ls P]
     [IsPurelyInseparable Ls P] [PerfectField P]
@@ -1771,8 +1662,6 @@ theorem perfectBase_reducedQuotient_sepClosed
     rw [AlgHom.commutes, ← IsScalarTower.algebraMap_apply Ls P L' c]
   rw [IntermediateField.mem_bot]
   exact qpow_mem_imp_mem_of_perfect P L' q x (a + b) hxP
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem perfectBase_reducedQuotient_field_abstract
     (Ls : Type uLs) [Field Ls] (P : Type uEbar) [Field P] [Algebra Ls P]
     [IsPurelyInseparable Ls P] [PerfectField P]
@@ -1829,8 +1718,6 @@ theorem perfectBase_reducedQuotient_field_abstract
       rw [h1, AlgHom.commutes]
     · exact span_range_includeRight_map_eq_top Ls P L _ g hsurj
   · exact perfectBase_reducedQuotient_sepClosed Ls P L hsc _ g hsurj
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem perfectBase_reducedQuotient_field
     (Ls : Type uLs) [Field Ls] (Ebar : Type uEbar) [Field Ebar] [Algebra Ls Ebar] [IsAlgClosed Ebar]
     (L : Type uL) [Field L] [Algebra Ls L]
@@ -1846,8 +1733,6 @@ theorem perfectBase_reducedQuotient_field
   have hirrLP : IrreducibleSpace (PrimeSpectrum (L ⊗[Ls] (↥(perfectClosure Ls Ebar)))) :=
     irreducibleSpace_baseChange_purelyInseparable Ls L (↥(perfectClosure Ls Ebar))
   exact perfectBase_reducedQuotient_field_abstract Ls (↥(perfectClosure Ls Ebar)) L hfgL hsc hirrLP
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorAlgClosed_perfectBase_irreducible_fg
     (Ls : Type uLs) [Field Ls] (Ebar : Type uEbar) [Field Ebar] [Algebra Ls Ebar] [IsAlgClosed Ebar]
     (L : Type uL) [Field L] [Algebra Ls L]
@@ -1862,8 +1747,6 @@ theorem tensorAlgClosed_perfectBase_irreducible_fg
     perfectBase_reducedQuotient_field Ls Ebar L hfgL hsc
   have hdom : IsDomain (Ebar ⊗[↥(perfectClosure Ls Ebar)] L') := hA2 L' hfg' hsc'
   exact perfectBase_fg_assemble Ls Ebar L L' g hsurj hker hdom
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorAlgClosed_perfectBase_irreducible_colimit
     (Ls : Type*) [Field Ls] (Ebar : Type*) [Field Ebar] [Algebra Ls Ebar] [IsAlgClosed Ebar]
     (L : Type*) [Field L] [Algebra Ls L]
@@ -1943,8 +1826,6 @@ theorem tensorAlgClosed_perfectBase_irreducible_colimit
     rcases hMprime.mem_or_mem hmem with h | h
     · exact Or.inl (ha'' ▸ hpush _ h)
     · exact Or.inr (hb'' ▸ hpush _ h)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorAlgClosed_irreducible_of_perfectBase_domain
     (Ls : Type uLs) [Field Ls] (Ebar : Type uEbar) [Field Ebar] [Algebra Ls Ebar] [IsAlgClosed Ebar]
     (L : Type uL) [Field L] [Algebra Ls L]
@@ -1960,8 +1841,6 @@ theorem tensorAlgClosed_irreducible_of_perfectBase_domain
   have hfgTop : (⊤ : IntermediateField Ls ↥M).FG := IntermediateField.fg_top Ls ↥M
   have hscM : separableClosure Ls ↥M = ⊥ := separableClosure_eq_bot_of_le Ls L hsc M
   exact tensorAlgClosed_perfectBase_irreducible_fg Ls Ebar ↥M hfgTop hscM hA2
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorAlgClosed_irreducible_of_sepClosed
     (Ls : Type*) [Field Ls] (Ebar : Type*) [Field Ebar] [Algebra Ls Ebar] [IsAlgClosed Ebar]
     (L : Type*) [Field L] [Algebra Ls L]
@@ -1971,8 +1850,6 @@ theorem tensorAlgClosed_irreducible_of_sepClosed
   refine tensorAlgClosed_irreducible_of_perfectBase_domain Ls Ebar L hsc ?_
   intro L' _ _ hfg hsc'
   exact tensorAlgClosed_perfectBase_isDomain (↥(perfectClosure Ls Ebar)) Ebar L' hfg hsc'
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem tensorField_irreducible_of_sepClosed
     (Ls : Type*) [Field Ls] (E : Type*) [Field E] [Algebra Ls E]
     (L : Type*) [Field L] [Algebra Ls L]
@@ -1981,8 +1858,6 @@ theorem tensorField_irreducible_of_sepClosed
   have hEbar : IrreducibleSpace (PrimeSpectrum ((AlgebraicClosure E) ⊗[Ls] L)) :=
     tensorAlgClosed_irreducible_of_sepClosed Ls (AlgebraicClosure E) L hsc
   exact tensorField_irreducible_descent_of_algClosure Ls E (AlgebraicClosure E) L hEbar
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem geomPure_baseChange_irreducible
     (Ls : Type*) [Field Ls] (B : Type*) [CommRing B] [IsDomain B] [Algebra Ls B]
     (L : Type*) [Field L] [Algebra Ls L]
@@ -1999,41 +1874,29 @@ namespace Stacks.Irreducibility.SeparableCriteria
 open AlgebraicGeometry CommRingCat TensorProduct
 section Nilradical
 variable {A B F : Type*} [CommRing A] [CommRing B] [FunLike F A B] [RingHomClass F A B]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem nilradical_eq_comap (φ : F) (hφ : RingHom.ker φ ≤ nilradical A) :
     nilradical A = (nilradical B).comap φ := by
   rw [nilradical, nilradical, Ideal.comap_radical, Ideal.zero_eq_bot, Ideal.zero_eq_bot,
     ← RingHom.ker_eq_comap_bot]
   exact le_antisymm (Ideal.radical_mono bot_le)
     (Ideal.radical_idem (⊥ : Ideal A) ▸ Ideal.radical_mono hφ)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem nilradical_eq_comap_of_injective (φ : F) (hφ : Function.Injective φ) :
     nilradical A = (nilradical B).comap φ :=
   nilradical_eq_comap φ (by
     rw [RingHom.ker_eq_comap_bot, Ideal.comap_bot_of_injective φ hφ]; exact bot_le)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem isPrime_nilradical_of_ker_le_nilradical (φ : F)
     (hφ : RingHom.ker φ ≤ nilradical A) (h : (nilradical B).IsPrime) :
     (nilradical A).IsPrime := by
   rw [nilradical_eq_comap φ hφ]; exact h.comap _
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem isPrime_nilradical_of_injective (φ : F) (hφ : Function.Injective φ)
     (h : (nilradical B).IsPrime) : (nilradical A).IsPrime := by
   rw [nilradical_eq_comap_of_injective φ hφ]; exact h.comap _
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem map_nilradical_le (φ : F) : (nilradical A).map φ ≤ nilradical B := by
   rw [nilradical, nilradical]
   exact le_trans (Ideal.map_radical_le (f := φ)) (Ideal.radical_mono (by simp))
 end Nilradical
 section TensorMap
 variable {k R : Type*} [Field k] [CommRing R] [Algebra k R]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem injective_tensorProduct_map_id {E L : Type*} [CommRing E] [Algebra k E]
     [CommRing L] [Algebra k L] (f : E →ₐ[k] L) (hf : Function.Injective f) :
     Function.Injective (Algebra.TensorProduct.map (AlgHom.id k R) f) := by
@@ -2044,8 +1907,6 @@ theorem injective_tensorProduct_map_id {E L : Type*} [CommRing E] [Algebra k E]
   simpa [← AlgHom.toLinearMap_apply, Algebra.TensorProduct.toLinearMap_map,
     TensorProduct.AlgebraTensorModule.map_eq] using hxy
 variable {K : Type*} [Field K] [Algebra k K]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem range_tensorProduct_map_val_mono {E₁ E₂ : IntermediateField k K} (h : E₁ ≤ E₂) :
     (Algebra.TensorProduct.map (AlgHom.id k R) E₁.val).range ≤
       (Algebra.TensorProduct.map (AlgHom.id k R) E₂.val).range := by
@@ -2055,8 +1916,6 @@ private theorem range_tensorProduct_map_val_mono {E₁ E₂ : IntermediateField 
     rw [← Algebra.TensorProduct.map_comp]; rfl
   rw [← hcomp]
   exact AlgHom.range_comp_le_range _ _
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem exists_finiteDimensional_mem_range [Algebra.IsAlgebraic k K] (x : R ⊗[k] K) :
     ∃ E : IntermediateField k K, FiniteDimensional k E ∧
       x ∈ (Algebra.TensorProduct.map (AlgHom.id k R) E.val).range := by
@@ -2072,8 +1931,6 @@ private theorem exists_finiteDimensional_mem_range [Algebra.IsAlgebraic k K] (x 
       exact ⟨E₁ ⊔ E₂, IntermediateField.finiteDimensional_sup E₁ E₂,
         add_mem (range_tensorProduct_map_val_mono le_sup_left hx)
           (range_tensorProduct_map_val_mono le_sup_right hy)⟩
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem isPrime_nilradical_tensorProduct_of_forall_finiteDimensional
     [Algebra.IsAlgebraic k K]
     (h : ∀ E : IntermediateField k K, FiniteDimensional k E → (nilradical (R ⊗[k] E)).IsPrime) :
@@ -2100,8 +1957,6 @@ private theorem isPrime_nilradical_tensorProduct_of_forall_finiteDimensional
     · exact Or.inl (by rw [← ha]; exact Ideal.mem_comap.1 hm)
     · exact Or.inr (by rw [← hb]; exact Ideal.mem_comap.1 hm)
 end TensorMap
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem isPrime_nilradical_tensorProduct_of_isSepClosed (K : Type*) [Field K]
     [IsSepClosed K] (A B : Type*) [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
     (hA : (nilradical A).IsPrime) (hB : (nilradical B).IsPrime) :
@@ -2126,8 +1981,6 @@ private theorem isPrime_nilradical_tensorProduct_of_isSepClosed (K : Type*) [Fie
       (injective_tensorProduct_map_id (R := A ⧸ nilradical A)
         (IsScalarTower.toAlgHom K (B ⧸ nilradical B) (FractionRing (B ⧸ nilradical B)))
         (IsFractionRing.injective _ _)) hF
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem isPrime_nilradical_tensorProduct_of_isSepClosed_extension {k R : Type*} [Field k]
     [CommRing R] [Algebra k R] (ksep : Type*) [Field ksep] [Algebra k ksep] [IsSepClosed ksep]
     (k' : Type*) [Field k'] [Algebra k k'] (h : (nilradical (R ⊗[k] ksep)).IsPrime) :
@@ -2148,8 +2001,6 @@ private theorem isPrime_nilradical_tensorProduct_of_isSepClosed_extension {k R :
     (injective_tensorProduct_map_id (R := R)
       ((Ideal.Quotient.mkₐ k m).comp Algebra.TensorProduct.includeRight)
       (RingHom.injective _)) hRF
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem solution (k R : Type u) [Field k]
     [CommRing R] [Algebra k R] (ksep kbar : Type u) [Field ksep] [Algebra k ksep]
     [IsSepClosure k ksep] [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar] :
@@ -2185,8 +2036,6 @@ theorem solution (k R : Type u) [Field k]
   tfae_finish
 end Stacks.Irreducibility.SeparableCriteria
 open AlgebraicGeometry CommRingCat TensorProduct
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem AlgebraicGeometry.geometricallyIrreducible_tfae (k R : Type u) [Field k]
     [CommRing R] [Algebra k R] (ksep kbar : Type u) [Field ksep] [Algebra k ksep]
     [IsSepClosure k ksep] [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar] :
@@ -2202,35 +2051,27 @@ end
 end PortModule6
 open scoped TensorProduct
 end
+end
 
+section
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 section
 namespace ProfiniteDomain.Decomposition
 open OMA.S_mo_361229
 variable {R : Type} [CommRing R]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 abbrev Stalk (m : MaximalSpectrum R) := Localization.AtPrime m.1
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 abbrev maximal (m : MaximalSpectrum R) := IsLocalRing.maximalIdeal (Stalk m)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 abbrev Completed (m : MaximalSpectrum R) := AdicCompletion (maximal m) (Stalk m)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def stageEquiv (m : MaximalSpectrum R) (n : ℕ) :
     (R ⧸ m.1 ^ n) ≃+* (Stalk m ⧸ maximal m ^ n) :=
   (IsLocalization.AtPrime.equivQuotMaximalIdealPow m.1 (Stalk m) n).toRingEquiv
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem stageEquiv_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b)
     (z : R ⧸ m.1 ^ b) :
     Ideal.Quotient.factorPow (maximal m) h (stageEquiv m b z) =
       stageEquiv m a (Ideal.Quotient.factorPow m.1 h z) := by
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z
   rfl
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eval_natural {A : Type*} [CommRing A] (I : Ideal A) {a b : ℕ} (h : a ≤ b)
     (x : AdicCompletion I A) :
     Ideal.Quotient.factorPow I h (AdicCompletion.evalₐ I b x) =
@@ -2246,34 +2087,22 @@ theorem eval_natural {A : Type*} [CommRing A] (I : Ideal A) {a b : ℕ} (h : a �
   obtain ⟨r, hr⟩ := Submodule.Quotient.mk_surjective _ (x.val b)
   rw [← hr]
   rfl
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def stageValue (m : MaximalSpectrum R) (n : ℕ) (x : Completed m) : R ⧸ m.1 ^ n :=
   (stageEquiv m n).symm (AdicCompletion.evalₐ (maximal m) n x)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem stageValue_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b) (x : Completed m) :
     Ideal.Quotient.factorPow m.1 h (stageValue m b x) = stageValue m a x := by
   apply (stageEquiv m a).injective
   rw [← stageEquiv_natural m h]
   simpa [stageValue] using eval_natural (maximal m) h x
 variable [IsNoetherianRing R] (hres : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def powerIdeal (m : MaximalSpectrum R) (n : ℕ) : FinIdeal R :=
   letI := hres m
   ⟨m.1 ^ n, Ideal.finite_quotient_pow (IsNoetherian.noetherian _) n⟩
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def readFinite (I : FinIdeal R) : profCompl R →+* R ⧸ I.1 :=
   (Pi.evalRingHom (fun J : FinIdeal R => R ⧸ J.1) I).comp (profCompl R).subtype
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def localStage (m : MaximalSpectrum R) (n : ℕ) :
     profCompl R →+* (Stalk m ⧸ maximal m ^ n) :=
   (stageEquiv m n).toRingHom.comp (readFinite (powerIdeal hres m n))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem localStage_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b) :
     (Ideal.Quotient.factorPow (maximal m) h).comp (localStage hres m b) = localStage hres m a := by
   apply RingHom.ext
@@ -2283,13 +2112,9 @@ theorem localStage_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b) :
   exact (stageEquiv_natural m h (x.val (powerIdeal hres m b))).trans
     (congrArg (stageEquiv m a) (x.property (powerIdeal hres m b) (powerIdeal hres m a)
       (Ideal.pow_le_pow_right h)))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def toProduct : profCompl R →+* ∀ m : MaximalSpectrum R, Completed m :=
   RingHom.pi fun m => AdicCompletion.liftRingHom (maximal m)
     (localStage hres m) (fun h => localStage_natural hres m h)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem stageValue_toProduct (m : MaximalSpectrum R) (n : ℕ) (x : profCompl R) :
     stageValue m n (toProduct hres x m) = x.val (powerIdeal hres m n) := by
   change (stageEquiv m n).symm (AdicCompletion.evalₐ _ _ (AdicCompletion.liftRingHom (maximal m)
@@ -2299,8 +2124,6 @@ theorem stageValue_toProduct (m : MaximalSpectrum R) (n : ℕ) (x : profCompl R)
 end ProfiniteDomain.Decomposition
 namespace ProfiniteDomain.Decomposition
 open OMA.S_mo_361229
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_quotient_power_cover {R : Type} [CommRing R] (I : FinIdeal R) :
     ∃ (n : ℕ) (m : MaximalSpectrum (R ⧸ I.1) → MaximalSpectrum R),
       (⨅ j, (m j).1 ^ n) ≤ I.1 := by
@@ -2325,8 +2148,6 @@ theorem finite_quotient_power_cover {R : Type} [CommRing R] (I : FinIdeal R) :
 end ProfiniteDomain.Decomposition
 namespace ProfiniteDomain.Decomposition
 open OMA.S_mo_361229
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem lift_of_finite_approximation {R T : Type} [CommRing R]
     (J : T → FinIdeal R) (v : (i : T) → R ⧸ (J i).1)
     (approx : ∀ s : Finset T, ∃ r : R, ∀ i ∈ s, Ideal.Quotient.mk (J i).1 r = v i) :
@@ -2356,8 +2177,6 @@ theorem lift_of_finite_approximation {R T : Type} [CommRing R]
   exact ha _ i (Finset.mem_toRight.mpr (hst (by simp)))
 end ProfiniteDomain.Decomposition
 namespace ProfiniteDomain.Decomposition
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_power_approximation {R : Type} [CommRing R]
     (v : (m : MaximalSpectrum R) → (n : ℕ) → R ⧸ m.1 ^ n)
     (hv : ∀ (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b),
@@ -2383,8 +2202,6 @@ namespace ProfiniteDomain.Decomposition
 open OMA.S_mo_361229
 variable {R : Type} [CommRing R] [IsNoetherianRing R]
 variable (hres : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem toProduct_injective : Function.Injective (toProduct hres) := by
   classical
   intro x y h
@@ -2415,8 +2232,6 @@ theorem toProduct_injective : Function.Injective (toProduct hres) := by
     exact hs (m j) n
   exact (x.property U I hbelow).symm.trans ((congrArg (Ideal.Quotient.factor hbelow) hU).trans
     (y.property U I hbelow))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem toProduct_surjective : Function.Surjective (toProduct hres) := by
   intro y
   let J (p : MaximalSpectrum R × ℕ) := powerIdeal hres p.1 p.2
@@ -2434,16 +2249,12 @@ theorem toProduct_surjective : Function.Surjective (toProduct hres) := by
   change stageValue m n (toProduct hres x m) = stageValue m n (y m)
   rw [stageValue_toProduct]
   exact hx (m, n)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def profiniteEquivCompletedStalks :
     profCompl R ≃+* ∀ m : MaximalSpectrum R, Completed m :=
   RingEquiv.ofBijective (toProduct hres) ⟨toProduct_injective hres, toProduct_surjective hres⟩
 end ProfiniteDomain.Decomposition
 namespace ProfiniteDomain.Decomposition
 variable {R : Type} [CommRing R] [IsNoetherianRing R]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def closedResidueEquiv (m : MaximalSpectrum R) :
     (R ⧸ m.1) ≃+* IsLocalRing.ResidueField (Completed m) :=
   (IsLocalization.AtPrime.equivQuotMaximalIdeal m.1 (Stalk m)).trans
@@ -2451,8 +2262,6 @@ noncomputable def closedResidueEquiv (m : MaximalSpectrum R) :
       (AdicCompletion.residueField_map_bijective (Stalk m)))
 end ProfiniteDomain.Decomposition
 namespace ProfiniteDomain.Arithmetic
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem int_jacobson_bot : Ideal.jacobson (⊥ : Ideal ℤ) = ⊥ := by
   apply le_antisymm ?_ bot_le
   intro x hx
@@ -2461,8 +2270,6 @@ theorem int_jacobson_bot : Ideal.jacobson (⊥ : Ideal ℤ) = ⊥ := by
   rcases Int.isUnit_iff.mp hu with h | h
   · nlinarith [sq_nonneg x]
   · nlinarith [sq_nonneg x]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem int_isJacobsonRing : IsJacobsonRing ℤ := by
   apply isJacobsonRing_iff_prime_eq.mpr
   intro P hP
@@ -2471,8 +2278,6 @@ theorem int_isJacobsonRing : IsJacobsonRing ℤ := by
     exact int_jacobson_bot
   · let : P.IsMaximal := hP.isMaximal_of_ne_bot h
     exact Ideal.jacobson_eq_self_of_isMaximal
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_field_of_finite_int_module (K : Type*) [Field K] [Module.Finite ℤ K] :
     Finite K := by
   have hchar : ringChar K ≠ 0 := by
@@ -2487,15 +2292,11 @@ theorem finite_field_of_finite_int_module (K : Type*) [Field K] [Module.Finite �
   let : Module.Finite (ZMod (ringChar K)) K :=
     Module.Finite.of_restrictScalars_finite ℤ (ZMod (ringChar K)) K
   exact Module.finite_of_finite (ZMod (ringChar K))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_field_of_finiteType_int (K : Type*) [Field K] [Algebra.FiniteType ℤ K] :
     Finite K := by
   let : IsJacobsonRing ℤ := int_isJacobsonRing
   let : Module.Finite ℤ K := finite_of_finite_type_of_isJacobsonRing ℤ K
   exact finite_field_of_finite_int_module K
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_closed_residue (R : Type*) [CommRing R] [Algebra.FiniteType ℤ R]
     (m : MaximalSpectrum R) : Finite (R ⧸ m.1) := by
   let := Ideal.Quotient.field m.1
@@ -2504,13 +2305,9 @@ theorem finite_closed_residue (R : Type*) [CommRing R] [Algebra.FiniteType ℤ R
     Ideal.Quotient.mk_surjective
 end ProfiniteDomain.Arithmetic
 namespace ProfiniteDomain.LocalFactors
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def Primitive {A : Type*} [CommRing A] (e : A) : Prop :=
   e ≠ 0 ∧ IsIdempotentElem e ∧
     ∀ f : A, IsIdempotentElem f → e * f = f → f = 0 ∨ f = e
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem local_idempotent_zero_or_one {A : Type*} [CommRing A] [IsLocalRing A]
     {e : A} (he : IsIdempotentElem e) : e = 0 ∨ e = 1 := by
   rcases IsLocalRing.isUnit_or_isUnit_one_sub_self e with h | h
@@ -2521,30 +2318,20 @@ theorem local_idempotent_zero_or_one {A : Type*} [CommRing A] [IsLocalRing A]
 variable {ι κ : Type*}
 variable (R : ι → Type*) (S : κ → Type*)
 variable [∀ i, CommRing (R i)] [∀ j, CommRing (S j)]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coordinate (i : ι) : ∀ k, R k := by
   classical exact Pi.single i 1
 @[simp] theorem coordinate_same (i : ι) : coordinate R i i = 1 := by
   classical simp [coordinate]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem coordinate_other {i k : ι} (h : k ≠ i) : coordinate R i k = 0 := by
   classical simp [coordinate, h]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem coordinate_idempotent (i : ι) : IsIdempotentElem (coordinate R i) := by
   classical
   change Pi.single i (1 : R i) * Pi.single i 1 = Pi.single i 1
   rw [← Pi.single_mul, one_mul]
 variable [∀ i, IsLocalRing (R i)] [∀ j, IsLocalRing (S j)]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem coordinate_nonzero (i : ι) : coordinate R i ≠ 0 := by
   intro h
   simpa using congrFun h i
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem coordinate_primitive (i : ι) : Primitive (coordinate R i) := by
   classical
   refine ⟨coordinate_nonzero R i, coordinate_idempotent R i, ?_⟩
@@ -2555,8 +2342,6 @@ theorem coordinate_primitive (i : ι) : Primitive (coordinate R i) := by
   rcases local_idempotent_zero_or_one hi with hz | ho
   · exact Or.inl (by simpa [hz] using hsingle.symm)
   · exact Or.inr (by simpa [ho, coordinate] using hsingle.symm)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem primitive_iff_coordinate (e : ∀ i, R i) :
     Primitive e ↔ ∃ i, e = coordinate R i := by
   classical
@@ -2572,16 +2357,12 @@ theorem primitive_iff_coordinate (e : ∀ i, R i) :
     exact ⟨i, ((hmin _ (coordinate_idempotent R i) hfix).resolve_left (coordinate_nonzero R i)).symm⟩
   · rintro ⟨i, rfl⟩
     exact coordinate_primitive R i
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem coordinate_injective : Function.Injective (coordinate R) := by
   intro i j h
   by_contra hne
   have h' := congrFun h i
   rw [coordinate_same, coordinate_other R hne] at h'
   exact one_ne_zero h'
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coordinateEquiv : ι ≃ {e : ∀ i, R i // Primitive e} :=
   Equiv.ofBijective (fun i => ⟨coordinate R i, coordinate_primitive R i⟩)
     ⟨fun _ _ h => coordinate_injective R (congrArg Subtype.val h), by
@@ -2590,8 +2371,6 @@ noncomputable def coordinateEquiv : ι ≃ {e : ∀ i, R i // Primitive e} :=
       exact ⟨i, Subtype.ext hi.symm⟩⟩
 section Transport
 variable {A B : Type*} [CommRing A] [CommRing B]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem Primitive.map (f : A ≃+* B) {e : A} (h : Primitive e) : Primitive (f e) := by
   refine ⟨fun hz => h.1 (f.injective (by simpa using hz)), ?_, ?_⟩
   · change f e * f e = f e
@@ -2606,8 +2385,6 @@ theorem Primitive.map (f : A ≃+* B) {e : A} (h : Primitive e) : Primitive (f e
     rcases h.2.2 _ hpre hfix with hz | he
     · exact Or.inl (by simpa using congrArg f hz)
     · exact Or.inr (by simpa using congrArg f he)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def primitiveEquiv (f : A ≃+* B) : {e : A // Primitive e} ≃ {e : B // Primitive e} where
   toFun e := ⟨f e.val, e.property.map f⟩
   invFun e := ⟨f.symm e.val, e.property.map f.symm⟩
@@ -2615,12 +2392,8 @@ def primitiveEquiv (f : A ≃+* B) : {e : A // Primitive e} ≃ {e : B // Primit
   right_inv _ := Subtype.ext (f.apply_symm_apply _)
 end Transport
 variable (φ : (∀ i, R i) ≃+* (∀ j, S j))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def indexEquiv : ι ≃ κ :=
   (coordinateEquiv R).trans ((primitiveEquiv φ).trans (coordinateEquiv S).symm)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_coordinate (i : ι) :
     φ (coordinate R i) = coordinate S (indexEquiv R S φ i) :=
   congrArg Subtype.val ((coordinateEquiv S).apply_symm_apply
@@ -2628,16 +2401,12 @@ theorem map_coordinate (i : ι) :
 section Factor
 omit [∀ i, IsLocalRing (R i)] [∀ j, IsLocalRing (S j)] in
 open Classical in
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eval_single {i : ι} {j : κ}
     (h : φ (coordinate R i) = coordinate S j) (x : ∀ i, R i) :
     φ (Pi.single i (x i)) j = φ x j := by
   have heq : Pi.single i (x i) = coordinate R i * x := by
     simpa [coordinate] using (Pi.single_mul_left (f := x) (i := i) (1 : R i))
   simp [heq, map_mul, h]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def factorEquivOfCoordinate {i : ι} {j : κ}
     (h : φ (coordinate R i) = coordinate S j) : R i ≃+* S j := by
   classical
@@ -2657,8 +2426,6 @@ noncomputable def factorEquivOfCoordinate {i : ι} {j : κ}
     simp [Pi.single_mul, map_mul]
   · intro a b
     simp [Pi.single_add, map_add]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def factorEquiv (i : ι) : R i ≃+* S (indexEquiv R S φ i) :=
   factorEquivOfCoordinate R S φ (map_coordinate R S φ i)
 end Factor
@@ -2669,8 +2436,6 @@ variable {R S : Type} [CommRing R] [CommRing S] [hNR : IsNoetherianRing R] [hNS 
 variable (hR : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1))
 variable (hS : ∀ m : MaximalSpectrum S, Finite (S ⧸ m.1))
 include hR hS hNR hNS
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_closedPointMatching_of_finiteResidues (e : profCompl R ≃+* profCompl S) :
     ∃ σ : MaximalSpectrum R ≃ MaximalSpectrum S, ∀ m,
       Nonempty (Completed m ≃+* Completed (σ m)) ∧
@@ -2685,8 +2450,6 @@ theorem exists_closedPointMatching_of_finiteResidues (e : profCompl R ≃+* prof
 end ProfiniteDomain.Decomposition
 namespace ProfiniteDomain.Decomposition
 open OMA.S_mo_361229
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def finiteTypeProfiniteEquiv (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] :
     profCompl R ≃+* ∀ m : MaximalSpectrum R, Completed m := by
   let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
@@ -2695,8 +2458,6 @@ end ProfiniteDomain.Decomposition
 namespace ProfiniteDomain.Decomposition
 open OMA.S_mo_361229
 variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_closedPointMatching (e : profCompl R ≃+* profCompl S) :
     ∃ σ : MaximalSpectrum R ≃ MaximalSpectrum S, ∀ m,
       Nonempty (Completed m ≃+* Completed (σ m)) ∧
@@ -2708,8 +2469,6 @@ theorem exists_closedPointMatching (e : profCompl R ≃+* profCompl S) :
 end ProfiniteDomain.Decomposition
 namespace ProfiniteDomain.PointBounds
 open Module
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem independent_restrictions {B A K : Type*} [CommRing B] [CommRing A] [Field K]
     [Algebra B A] [Algebra B K] {m : ℕ} (t : Fin m → A)
     (ht : Submodule.span B (Set.range t) = ⊤) :
@@ -2731,8 +2490,6 @@ theorem independent_restrictions {B A K : Type*} [CommRing B] [CommRing A] [Fiel
   funext a
   have ha : L a = 0 := hspan (by rw [ht]; trivial : a ∈ Submodule.span B (Set.range t))
   simpa [L, LinearMap.sum_apply, Finset.sum_apply] using ha
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem pointFiber_card_le {B A K : Type*} [CommRing B] [CommRing A] [Field K]
     [Algebra B A] [Algebra B K] {m : ℕ} (t : Fin m → A)
     (ht : Submodule.span B (Set.range t) = ⊤) : Nat.card (A →ₐ[B] K) ≤ m := by
@@ -2743,8 +2500,6 @@ theorem pointFiber_card_le {B A K : Type*} [CommRing B] [CommRing A] [Field K]
   simpa [Nat.card_eq_fintype_card] using h.fintype_card_le_finrank
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PointBounds
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_polynomial_map_bound {k A : Type*} [Field k] [CommRing A] [Algebra k A]
     (d : ℕ) (g : MvPolynomial (Fin d) k →ₐ[k] A) (hg : g.Finite) :
     ∃ m : ℕ, ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
@@ -2781,8 +2536,6 @@ theorem finite_polynomial_map_bound {k A : Type*} [Field k] [CommRing A] [Algebr
     _ = ∑ v : Fin d → K, Nat.card (fiber v) := Nat.card_sigma
     _ ≤ ∑ _v : Fin d → K, m := Finset.sum_le_sum fun v _ => (hfiber v).2
     _ = m * Nat.card K ^ d := by simp [Nat.card_eq_fintype_card, Nat.mul_comm]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_type_point_bound (k A : Type*) [Field k] [CommRing A] [Nontrivial A]
     [Algebra k A] [Algebra.FiniteType k A] :
     ∃ (d m : ℕ) (g : MvPolynomial (Fin d) k →ₐ[k] A), Function.Injective g ∧ g.Finite ∧
@@ -2793,8 +2546,6 @@ theorem finite_type_point_bound (k A : Type*) [Field k] [CommRing A] [Nontrivial
   exact ⟨d, m, g, hg, hfinite, hm⟩
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PointBounds
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem ringKrullDim_eq_of_injective_integral (B A : Type*) [CommRing B] [CommRing A]
     [Algebra B A] [Algebra.IsIntegral B A] (inj : Function.Injective (algebraMap B A)) :
     ringKrullDim A = ringKrullDim B := by
@@ -2826,8 +2577,6 @@ theorem ringKrullDim_eq_of_injective_integral (B A : Type*) [CommRing B] [CommRi
   exact Order.coheight_le_krullDim a
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PointBounds
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem intrinsic_point_bound (k A : Type*) [Field k] [CommRing A] [Nontrivial A]
     [Algebra k A] [Algebra.FiniteType k A] :
     ∃ d m : ℕ, ringKrullDim A = d ∧ ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
@@ -2843,8 +2592,6 @@ theorem intrinsic_point_bound (k A : Type*) [Field k] [CommRing A] [Nontrivial A
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PointBounds
 variable {k A K : Type*} [CommRing k] [CommRing A] [Field K] [Algebra k A] [Algebra k K]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_algHom_points [Algebra.FiniteType k A] [Finite K] : Finite (A →ₐ[k] K) := by
   classical
   obtain ⟨s, hs⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra k A).FG)
@@ -2854,8 +2601,6 @@ theorem finite_algHom_points [Algebra.FiniteType k A] [Finite K] : Finite (A →
   apply AlgHom.ext_of_adjoin_eq_top hs
   intro x hx
   exact congrFun h ⟨x, hx⟩
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def principalClosedPoints (a : A) :
     ((A ⧸ Ideal.span {a}) →ₐ[k] K) ≃ {f : A →ₐ[k] K // f a = 0} := by
   let I := Ideal.span ({a} : Set A)
@@ -2874,8 +2619,6 @@ noncomputable def principalClosedPoints (a : A) :
       invFun := fun f => Ideal.Quotient.liftₐ I f.1 (kill f.1 f.2)
       left_inv := fun f => Ideal.Quotient.algHom_ext k (Ideal.Quotient.liftₐ_comp _ _ _)
       right_inv := fun f => Subtype.ext (Ideal.Quotient.liftₐ_comp _ _ _) }
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def principalOpenPoints (a : A) :
     (Localization.Away a →ₐ[k] K) ≃ {f : A →ₐ[k] K // f a ≠ 0} := by
   let L := Localization.Away a
@@ -2893,15 +2636,11 @@ noncomputable def principalOpenPoints (a : A) :
       invFun := extend
       left_inv := fun f => IsLocalization.algHom_ext (Submonoid.powers a) (hr (restrict f))
       right_inv := fun f => Subtype.ext (hr f) }
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def principalPointPartition (a : A) :
     (((A ⧸ Ideal.span {a}) →ₐ[k] K) ⊕ (Localization.Away a →ₐ[k] K)) ≃ (A →ₐ[k] K) := by
   classical
   exact (Equiv.sumCongr (principalClosedPoints a) (principalOpenPoints a)).trans
     (Equiv.sumCompl (fun f : A →ₐ[k] K => f a = 0))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem point_count_open_add_closed (a : A) [Algebra.FiniteType k A] [Finite K] :
     Nat.card (A →ₐ[k] K) =
       Nat.card ((A ⧸ Ideal.span {a}) →ₐ[k] K) + Nat.card (Localization.Away a →ₐ[k] K) := by
@@ -2914,8 +2653,6 @@ theorem point_count_open_add_closed (a : A) [Algebra.FiniteType k A] [Finite K] 
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PointBounds
 open scoped nonZeroDivisors
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem principalBoundary_bound (k A : Type*) [Field k] [CommRing A] [Algebra k A]
     [Algebra.FiniteType k A] (a : A) (ha : a ∈ A⁰) (d : ℕ)
     (hd : ringKrullDim A = (d : WithBot ℕ∞) + 1) :
@@ -2941,8 +2678,6 @@ theorem principalBoundary_bound (k A : Type*) [Field k] [CommRing A] [Algebra k 
     intro K _ _ _
     exact (bound K).trans (Nat.mul_le_mul_left C
       (Nat.pow_le_pow_right Nat.card_pos (Nat.succ_le_succ_iff.mp hnat)))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private def pointsCongr {k A B K : Type*} [CommRing k] [CommRing A] [CommRing B] [CommRing K]
     [Algebra k A] [Algebra k B] [Algebra k K] (e : A ≃ₐ[k] B) :
     (A →ₐ[k] K) ≃ (B →ₐ[k] K) where
@@ -2950,8 +2685,6 @@ private def pointsCongr {k A B K : Type*} [CommRing k] [CommRing A] [CommRing B]
   invFun f := f.comp e.toAlgHom
   left_inv f := AlgHom.ext fun x => by simp
   right_inv f := AlgHom.ext fun x => by simp
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem common_principal_open_point_bound (k A B : Type*) [Field k] [CommRing A] [CommRing B]
     [Algebra k A] [Algebra k B] [Algebra.FiniteType k A] [Algebra.FiniteType k B]
     (a : A) (b : B) (ha : a ∈ A⁰) (hb : b ∈ B⁰) (d : ℕ)
@@ -2974,8 +2707,6 @@ theorem common_principal_open_point_bound (k A B : Type*) [Field k] [CommRing A]
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PointBounds
 open scoped nonZeroDivisors
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_away_isLocalization_of_fraction_embedding
     (R T K : Type*) [CommRing R] [IsDomain R] [CommRing T] [Field K]
     [Algebra R T] [Algebra R K] [Algebra T K] [IsScalarTower R T K]
@@ -3052,8 +2783,6 @@ theorem exists_away_isLocalization_of_fraction_embedding
       _ = algebraMap R U a := (IsScalarTower.algebraMap_apply R T U a).symm
   · intro a b hab
     exact ⟨0, by simpa using hRU hab⟩
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_away_equiv_of_fraction_embedding
     (R T K : Type*) [CommRing R] [IsDomain R] [CommRing T] [Field K]
     [Algebra R T] [Algebra R K] [Algebra T K] [IsScalarTower R T K]
@@ -3070,8 +2799,6 @@ section
 universe u
 open Polynomial
 namespace Field
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_hypersurface_localization_embedding {k K : Type u} [Field k] [Field K]
     [Algebra k K] {n : ℕ} {t : Fin (n + 1) → K} (ht : AlgebraicIndependent k t) {y : K}
     {P : Polynomial (MvPolynomial (Fin (n + 1)) k)} (hP : P.Monic)
@@ -3193,8 +2920,6 @@ theorem exists_hypersurface_localization_embedding {k K : Type u} [Field k] [Fie
   intro b
   exact congrArg (fun z : ι.range => (z : K))
     ((AlgEquiv.ofInjective ι hι).apply_symm_apply (Subalgebra.inclusion hB b))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_common_principal_open_of_hypersurface_model {k K : Type u}
     [Field k] [Field K] [Algebra k K] {n : ℕ} {t : Fin (n + 1) → K}
     (ht : AlgebraicIndependent k t) {y : K}
@@ -3254,8 +2979,6 @@ end Field
 end
 end PortModule13
 namespace ProfiniteDomain.Components
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem height_under_integral_goingDown {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     [Algebra.IsIntegral A B] [Algebra.HasGoingDown A B] (P : Ideal B) [P.IsPrime] :
     P.height = (P.under A).height := by
@@ -3271,15 +2994,11 @@ theorem height_under_integral_goingDown {A B : Type*} [CommRing A] [CommRing B] 
   let a : PrimeSpectrum B := ⟨P, inferInstance⟩
   exact a.height_eq_orderHeight.trans ((Order.height_eq_of_strictMono f hf hlift a).trans
     (f a).height_eq_orderHeight.symm)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem maxHeight_of_equiv {A B : Type*} [CommRing A] [CommRing B]
     (e : A ≃+* B) (n : ℕ) (h : ∀ P : Ideal B, P.IsMaximal → P.height = n)
     (P : Ideal A) (hP : P.IsMaximal) : P.height = n := by
   let : P.IsMaximal := hP
   exact (e.height_map P).symm.trans (h _ (Ideal.map_isMaximal_of_equiv e))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem maxHeight_polynomial {A : Type*} [CommRing A] [IsNoetherianRing A] [IsJacobsonRing A]
     (n : ℕ) (h : ∀ P : Ideal A, P.IsMaximal → P.height = n)
     (P : Ideal (Polynomial A)) (hP : P.IsMaximal) : P.height = n+1 := by
@@ -3287,8 +3006,6 @@ private theorem maxHeight_polynomial {A : Type*} [CommRing A] [IsNoetherianRing 
   let p := P.under A
   have hp : p.IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing P
   rw [Polynomial.height_eq_height_add_one p P, h p hp]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem height_maximal_mvPolynomial (K : Type*) [Field K] (n : ℕ)
     (P : Ideal (MvPolynomial (Fin n) K)) (hP : P.IsMaximal) : P.height = n := by
   induction n with
@@ -3300,8 +3017,6 @@ theorem height_maximal_mvPolynomial (K : Type*) [Field K] (n : ℕ)
     apply maxHeight_of_equiv (MvPolynomial.finSuccEquiv K n).toRingEquiv (n+1) _ P hP
     intro J hJ
     exact_mod_cast maxHeight_polynomial n ih J hJ
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_uniform_maxHeight_of_finiteType_field (K A : Type*) [Field K] [CommRing A]
     [Algebra K A] [Algebra.FiniteType K A] [IsDomain A] :
     ∃ n : ℕ, ∀ P : Ideal A, P.IsMaximal → P.height = n := by
@@ -3314,8 +3029,6 @@ theorem exists_uniform_maxHeight_of_finiteType_field (K A : Type*) [Field K] [Co
   let : P.IsMaximal := hP
   exact (height_under_integral_goingDown (A := C) P).trans
     (height_maximal_mvPolynomial K n (P.under C) (Ideal.IsMaximal.under C P))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem localDimension_eq_global_of_finiteType_field (K A : Type*) [Field K] [CommRing A]
     [Algebra K A] [Algebra.FiniteType K A] [IsDomain A]
     (m : Ideal A) [m.IsMaximal] : ringKrullDim (Localization.AtPrime m) = ringKrullDim A := by
@@ -3327,8 +3040,6 @@ theorem localDimension_eq_global_of_finiteType_field (K A : Type*) [Field K] [Co
   rw [hn P hP, hn m inferInstance]
 end ProfiniteDomain.Components
 namespace ProfiniteDomain.PointBounds
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem ringKrullDim_away_eq_of_affine_domain
     (k A : Type*) [Field k] [CommRing A] [IsDomain A] [Algebra k A]
     [Algebra.FiniteType k A] (a : A) (ha : a ≠ 0) :
@@ -3351,8 +3062,6 @@ theorem ringKrullDim_away_eq_of_affine_domain
     _ = ringKrullDim (Localization.AtPrime (m.under A)) :=
       (IsLocalization.AtPrime.ringKrullDim_eq_height _ _).symm
     _ = ringKrullDim A := Components.localDimension_eq_global_of_finiteType_field k A (m.under A)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem ringKrullDim_eq_of_common_principal_open
     (k A B : Type*) [Field k] [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
     [Algebra k A] [Algebra k B] [Algebra.FiniteType k A] [Algebra.FiniteType k B]
@@ -3362,8 +3071,6 @@ theorem ringKrullDim_eq_of_common_principal_open
   (ringKrullDim_away_eq_of_affine_domain k A a ha).symm.trans
     ((ringKrullDim_eq_of_ringEquiv e.toRingEquiv).trans
       (ringKrullDim_away_eq_of_affine_domain k B b hb))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem ringKrullDim_monic_model (k : Type*) [Field k] (n : ℕ)
     (P : Polynomial (MvPolynomial (Fin (n + 1)) k)) (hP : P.Monic)
     [Nontrivial (AdjoinRoot P)] :
@@ -3380,8 +3087,6 @@ theorem ringKrullDim_monic_model (k : Type*) [Field k] (n : ℕ)
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PointBounds
 open scoped nonZeroDivisors
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem normalized_count_difference_le {x y q C d : ℕ} (hq : 0 < q)
     (hxy : x ≤ y + C * q ^ d) (hyx : y ≤ x + C * q ^ d) :
     |(x : ℝ) / (q : ℝ) ^ (d + 1) - (y : ℝ) / (q : ℝ) ^ (d + 1)| ≤
@@ -3392,8 +3097,6 @@ theorem normalized_count_difference_le {x y q C d : ℕ} (hq : 0 < q)
   rw [← sub_div, abs_div, abs_of_pos (pow_pos hq' _), div_le_div_iff₀ (pow_pos hq' _) hq']
   have hdiff : |(x : ℝ) - y| ≤ C * (q : ℝ) ^ d := abs_le.mpr ⟨by linarith, by linarith⟩
   simpa only [pow_succ, mul_assoc] using mul_le_mul_of_nonneg_right hdiff hq'.le
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem point_threshold_of_common_principal_open
     {k A B : Type} [Field k] [CommRing A] [CommRing B]
     [Algebra k A] [Algebra k B] [Algebra.FiniteType k A] [Algebra.FiniteType k B]
@@ -3426,8 +3129,6 @@ end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PointBounds
 open Polynomial
 open scoped nonZeroDivisors
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem affine_point_threshold_of_monic_model
     (k K : Type) [Field k] [Field K] [Algebra k K]
     (A : Subalgebra k K) [Algebra.FiniteType k A] [IsFractionRing A K]
@@ -3461,13 +3162,15 @@ theorem affine_point_threshold_of_monic_model
   exact hM F hF
 end ProfiniteDomain.PointBounds
 end
+end
 
+section
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 section
 namespace ProfiniteDomain.PointBounds
 open Polynomial
 open scoped nonZeroDivisors
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_affine_point_threshold_of_transcendental
     (modelEstimate : ProfiniteDomain.Registration.ModelEstimate)
     (k K : Type) [Field k] [PerfectField k] [Field K] [Algebra k K]
@@ -3484,13 +3187,15 @@ theorem exists_affine_point_threshold_of_transcendental
   exact ⟨d, affine_point_threshold_of_monic_model k K A t ht y P hP hker hgen hpoints⟩
 end ProfiniteDomain.PointBounds
 end
+end
 
+section
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 section
 open scoped TensorProduct
 namespace ProfiniteDomain.FiniteConstants
 open scoped nonZeroDivisors
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem algebraicClosure_eq_separableClosure
     (k K : Type*) [Field k] [PerfectField k] [Field K] [Algebra k K] :
     algebraicClosure k K = separableClosure k K := by
@@ -3498,15 +3203,11 @@ theorem algebraicClosure_eq_separableClosure
   simp only [mem_algebraicClosure_iff', mem_separableClosure_iff]
   exact ⟨fun hx => PerfectField.separable_of_irreducible (minpoly.irreducible hx),
     IsSeparable.isIntegral⟩
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem moduleFinite_algebraicClosure
     (k K : Type*) [Field k] [PerfectField k] [Field K] [Algebra k K]
     [Algebra.EssFiniteType k K] : Module.Finite k (algebraicClosure k K) := by
   rw [algebraicClosure_eq_separableClosure]
   exact part2 k K (IntermediateField.fg_top k K)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_algebraicClosure
     (k K : Type*) [Field k] [Finite k] [Field K] [Algebra k K]
     [Algebra.EssFiniteType k K] : Finite (algebraicClosure k K) := by
@@ -3514,8 +3215,6 @@ theorem finite_algebraicClosure
   letI := moduleFinite_algebraicClosure k K
   let b := Module.finBasis k (algebraicClosure k K)
   exact Finite.of_injective b.equivFun b.equivFun.injective
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem separableClosure_over_constants_eq_bot
     (k K : Type*) [Field k] [Field K] [Algebra k K] :
     separableClosure (algebraicClosure k K) K = ⊥ := by
@@ -3523,8 +3222,6 @@ theorem separableClosure_over_constants_eq_bot
   intro x hx
   rw [← algebraicClosure.algebraicClosure_eq_bot k K]
   exact (mem_separableClosure_iff.mp hx).isIntegral
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem fractionRing_constants_finite
     (k A K : Type*) [Field k] [Finite k] [CommRing A] [IsDomain A] [Field K]
     [Algebra k A] [Algebra A K] [Algebra k K] [IsScalarTower k A K]
@@ -3537,8 +3234,6 @@ theorem fractionRing_constants_finite
 end ProfiniteDomain.FiniteConstants
 namespace ProfiniteDomain.FiniteConstants
 open scoped nonZeroDivisors TensorProduct
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem isDomain_tensor_algebraicClosure_over_constants
     (k K : Type*) [Field k] [PerfectField k] [Field K] [Algebra k K] :
     IsDomain (K ⊗[algebraicClosure k K]
@@ -3555,8 +3250,6 @@ theorem isDomain_tensor_algebraicClosure_over_constants
   let t : (K ⊗[E] AlgebraicClosure E) ≃ₐ[E] (K ⊗[E] SeparableClosure E) :=
     Algebra.TensorProduct.congr (AlgEquiv.refl) e
   exact t.toMulEquiv.isDomain (K ⊗[E] SeparableClosure E)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem isDomain_tensor_algebraicClosure_of_injective_constants
     (k K : Type*) [Field k] [PerfectField k] [Field K] [Algebra k K]
     (A : Type*) [CommRing A] [Algebra (algebraicClosure k K) A]
@@ -3582,21 +3275,15 @@ open scoped nonZeroDivisors
 section CanonicalMap
 variable (A K : Type*) [CommRing A] [IsDomain A] [Field K]
 variable [Algebra A K] [IsFractionRing A K]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def awayToFraction (f : A) (hf : f ≠ 0) :
     Localization.Away f →ₐ[A] K :=
   Localization.mapToFractionRing K (Submonoid.powers f) (Localization.Away f)
     (powers_le_nonZeroDivisors_of_noZeroDivisors hf)
 @[simp]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem awayToFraction_algebraMap (f : A) (hf : f ≠ 0) (a : A) :
     awayToFraction A K f hf (algebraMap A (Localization.Away f) a) =
       algebraMap A K a :=
   (awayToFraction A K f hf).commutes a
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem awayToFraction_injective (f : A) (hf : f ≠ 0) :
     Function.Injective (awayToFraction A K f hf) := by
   let L := Localization.Away f
@@ -3616,8 +3303,6 @@ variable (k A C K : Type*) [CommRing k] [CommRing A] [IsDomain A]
 variable [CommRing C] [Field K] [Algebra k A] [Algebra k C] [Algebra k K]
 variable [Algebra A K] [IsScalarTower k A K] [IsFractionRing A K]
 variable [Algebra.FiniteType k C]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_away_lift_of_finiteType (φ : C →ₐ[k] K) :
     ∃ (f : A) (hf : f ≠ 0), ∃ g : C →ₐ[k] Localization.Away f,
       ((awayToFraction A K f hf).restrictScalars k).comp g = φ := by
@@ -3663,8 +3348,6 @@ theorem exists_away_lift_of_finiteType (φ : C →ₐ[k] K) :
   change uK (e (e.symm (algebraMap T U (i c)))) = φ c
   rw [e.apply_symm_apply]
   exact huK (i c)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_away_lift_of_finiteType_injective (φ : C →ₐ[k] K)
     (hφ : Function.Injective φ) :
     ∃ (f : A) (hf : f ≠ 0), ∃ g : C →ₐ[k] Localization.Away f,
@@ -3679,8 +3362,6 @@ end FiniteTypeLift
 end ProfiniteDomain.Spreading
 namespace ProfiniteDomain.FiniteConstants
 open scoped nonZeroDivisors TensorProduct
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_away_over_constants
     (k A K : Type*) [Field k] [PerfectField k] [CommRing A] [IsDomain A] [Field K]
     [Algebra k A] [Algebra A K] [Algebra k K] [IsScalarTower k A K]
@@ -3721,8 +3402,6 @@ theorem exists_away_over_constants
     isDomain_tensor_algebraicClosure_of_injective_constants k K L ι hι⟩
 end ProfiniteDomain.FiniteConstants
 namespace ProfiniteDomain.ClosedPointDegree
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_algHom (k A K : Type*) [CommRing k] [CommRing A] [CommRing K]
     [Algebra k A] [Algebra k K] [Algebra.FiniteType k A] [Finite K] :
     Finite (A →ₐ[k] K) := by
@@ -3744,25 +3423,17 @@ namespace ProfiniteDomain.ConstantFieldPoints
 section Restriction
 variable {k E A F : Type*} [CommRing k] [CommRing E] [CommRing A] [CommRing F]
     [Algebra k E] [Algebra k A] [Algebra k F]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 abbrev constantPointFiber (ι : E →ₐ[k] A) (η : E →ₐ[k] F) :=
   {f : A →ₐ[k] F // f.comp ι = η}
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def pointRestrictionEquiv (ι : E →ₐ[k] A) :
     (A →ₐ[k] F) ≃ Σ η : E →ₐ[k] F, constantPointFiber ι η :=
   (Equiv.sigmaFiberEquiv fun f : A →ₐ[k] F => f.comp ι).symm
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natCard_points_eq_sum_fibers (ι : E →ₐ[k] A)
     [Fintype (E →ₐ[k] F)] [Finite (A →ₐ[k] F)] :
     Nat.card (A →ₐ[k] F) =
       ∑ η : E →ₐ[k] F, Nat.card (constantPointFiber ι η) := by
   classical
   rw [Nat.card_congr (pointRestrictionEquiv ι), Nat.card_sigma]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def constantPointFiberEquiv
     [Algebra E A] [Algebra E F] [IsScalarTower k E A] [IsScalarTower k E F] :
     constantPointFiber (IsScalarTower.toAlgHom k E A) (IsScalarTower.toAlgHom k E F) ≃
@@ -3778,8 +3449,6 @@ def constantPointFiberEquiv
   right_inv g := by
     ext x
     rfl
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem relative_error_le_embedding_count
     (ι : E →ₐ[k] A) [Fintype (E →ₐ[k] F)] [Finite (A →ₐ[k] F)]
     (Q ε : ℝ)
@@ -3802,8 +3471,6 @@ theorem relative_error_le_embedding_count
     _ = _ := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
       Fintype.card_eq_nat_card]
 end Restriction
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natCard_constantEmbeddings
     (k E F : Type*) [Field k] [Field E] [Field F]
     [Algebra k E] [Algebra k F] [Finite F] :
@@ -3815,8 +3482,6 @@ theorem natCard_constantEmbeddings
   · let : IsEmpty (E →ₐ[k] F) :=
       ⟨fun f => h (FiniteField.nonempty_algHom_iff_finrank_dvd.mp ⟨f⟩)⟩
     exact Nat.card_of_isEmpty
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem relative_error_periodic_of_fiber_bounds
     {k E A F : Type*} [Field k] [Field E] [CommRing A] [Field F]
     [Algebra k E] [Algebra k A] [Algebra k F]
@@ -3836,8 +3501,6 @@ theorem relative_error_periodic_of_fiber_bounds
   split_ifs at h ⊢ <;> simpa using h
 end ProfiniteDomain.ConstantFieldPoints
 namespace ProfiniteDomain.ConstantFieldPoints
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem periodic_threshold_of_constant_field
     (k E A : Type) [Field k] [Field E] [CommRing A] [Finite k] [Finite E]
     [Algebra k E] [Algebra k A] [Algebra E A] [IsScalarTower k E A]
@@ -3875,8 +3538,6 @@ theorem periodic_threshold_of_constant_field
 end ProfiniteDomain.ConstantFieldPoints
 open scoped TensorProduct
 namespace ProfiniteDomain.PointBounds
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natCard_points_of_domain_dim_zero
     (k A F : Type*) [Field k] [CommRing A] [IsDomain A] [Algebra k A]
     [Algebra.FiniteType k A] (hdim : Ring.KrullDimLE 0 A) [Field F] [Finite F]
@@ -3895,8 +3556,6 @@ theorem natCard_points_of_domain_dim_zero
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PointBounds
 open scoped TensorProduct nonZeroDivisors
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem integral_periodic_threshold_of_geometric
     (k A : Type) [Field k] [Finite k] [CommRing A] [IsDomain A] [Algebra k A]
     [Algebra.FiniteType k A] (d : ℕ) (hd : ringKrullDim A = d)
@@ -3946,8 +3605,6 @@ theorem integral_periodic_threshold_of_geometric
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PointBounds
 open scoped TensorProduct nonZeroDivisors
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem fraction_tensor_domain (k B Ω : Type) [Field k] [CommRing B] [IsDomain B]
     [Algebra k B] [Field Ω] [Algebra k Ω] [IsDomain (B ⊗[k] Ω)] :
     IsDomain ((FractionRing B) ⊗[k] Ω) := by
@@ -3964,8 +3621,6 @@ theorem fraction_tensor_domain (k B Ω : Type) [Field k] [CommRing B] [IsDomain 
   let e : T ⊗[B] K ≃ₐ[B] K ⊗[k] Ω := (Algebra.TensorProduct.comm B T K).trans
     ((Algebra.TensorProduct.cancelBaseChange k B K K Ω).restrictScalars B)
   exact e.toMulEquiv.isDomain_iff.mp inferInstance
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_transcendental_fraction_of_positive_dim
     (k B : Type) [Field k] [CommRing B] [IsDomain B] [Algebra k B] [Algebra.FiniteType k B]
     (d : ℕ) (hd : ringKrullDim B = (d : WithBot ℕ∞) + 1) :
@@ -3984,8 +3639,6 @@ theorem exists_transcendental_fraction_of_positive_dim
   rw [hd] at hle
   have impossible : d+1 ≤ 0 := by exact_mod_cast hle
   omega
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem geometric_point_threshold_of_generic_models
     (k B : Type) [Field k] [CommRing B] [Algebra k B] [Algebra.FiniteType k B]
     [IsDomain (B ⊗[k] AlgebraicClosure k)] (n : ℕ) (hd : ringKrullDim B = (n : WithBot ℕ∞)+1)
@@ -4023,12 +3676,14 @@ theorem geometric_point_threshold_of_generic_models
   exact hM F hF
 end ProfiniteDomain.PointBounds
 end
+end
 
+section
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 section
 namespace ProfiniteDomain.Components
 variable {A : Type*} [CommRing A]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem exists_separator (P : Ideal A) (hp : P.IsPrime)
     (T : Finset (Ideal A)) (hT : ∀ Q ∈ T, ¬ Q ≤ P) :
     ∃ a : A, a ∉ P ∧ ∀ Q ∈ T, a ∈ Q := by
@@ -4048,8 +3703,6 @@ private theorem exists_separator (P : Ideal A) (hp : P.IsPrime)
     rcases Finset.mem_insert.mp hJ with rfl | hJ
     · exact J.mul_mem_right y hxQ
     · exact J.mul_mem_left x (hy J hJ)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_closedPoint_on_only_component [IsNoetherianRing A] [IsJacobsonRing A]
     (P : minimalPrimes A) (f : A) (hf : f ∉ P.1) :
     ∃ m : MaximalSpectrum A, P.1 ≤ m.1 ∧ f ∉ m.1 ∧
@@ -4077,8 +3730,6 @@ theorem exists_closedPoint_on_only_component [IsNoetherianRing A] [IsJacobsonRin
     apply Finset.mem_erase.mpr
     exact ⟨hne, by simp⟩
   exact hafM (M.mul_mem_right f (hQM (ha Q.1 hmem)))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem le_every_prime_below_private_closedPoint
     (P : minimalPrimes A) (m : MaximalSpectrum A)
     (hprivate : ∀ Q : minimalPrimes A, Q.1 ≤ m.1 → Q = P)
@@ -4090,14 +3741,10 @@ theorem le_every_prime_below_private_closedPoint
 end ProfiniteDomain.Components
 namespace ProfiniteDomain.Components
 variable {A : Type*} [CommRing A]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def quotientPoint (I : Ideal A) (q : PrimeSpectrum A) (hIq : I ≤ q.asIdeal) :
     PrimeSpectrum (A ⧸ I) :=
   ⟨q.asIdeal.map (Ideal.Quotient.mk I), Ideal.isPrime_map_quotientMk_of_isPrime hIq⟩
 set_option maxHeartbeats 1200000 in
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def quotientPrimeInterval (I : Ideal A) (m : PrimeSpectrum A)
     (h : ∀ q : PrimeSpectrum A, q ≤ m → I ≤ q.asIdeal) :
     Set.Iic m ≃o Set.Iic (quotientPoint I m (h m le_rfl)) where
@@ -4123,8 +3770,6 @@ def quotientPrimeInterval (I : Ideal A) (m : PrimeSpectrum A)
     change q.1.asIdeal.map (Ideal.Quotient.mk I) ≤ r.1.asIdeal.map (Ideal.Quotient.mk I) ↔
       q.1.asIdeal ≤ r.1.asIdeal
     rw [Ideal.map_le_iff_le_comap, Ideal.comap_map_mk (h r.1 r.2)]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem localDimension_eq_quotient (I : Ideal A) (m : PrimeSpectrum A)
     (h : ∀ q : PrimeSpectrum A, q ≤ m → I ≤ q.asIdeal) :
     ringKrullDim (Localization.AtPrime m.asIdeal) =
@@ -4135,8 +3780,6 @@ theorem localDimension_eq_quotient (I : Ideal A) (m : PrimeSpectrum A)
   let component := IsLocalization.AtPrime.primeSpectrumOrderIso
     (Localization.AtPrime q.asIdeal) q.asIdeal
   exact Order.krullDim_eq_of_orderIso ((ambient.trans (quotientPrimeInterval I m h)).trans component.symm)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_closedPoint_with_component_dimension [IsNoetherianRing A] [IsJacobsonRing A]
     (P : minimalPrimes A) (f : A) (hf : f ∉ P.1) :
     ∃ (m : MaximalSpectrum A) (hPm : P.1 ≤ m.asIdeal), f ∉ m.asIdeal ∧
@@ -4149,13 +3792,9 @@ theorem exists_closedPoint_with_component_dimension [IsNoetherianRing A] [IsJaco
 end ProfiniteDomain.Components
 namespace ProfiniteDomain.Components
 open IsLocalRing
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def ParameterCover (A : Type*) [CommRing A] [IsLocalRing A] (n : ℕ) : Prop :=
   ∃ s : Finset A, s.card ≤ n ∧ Ideal.span (s : Set A) ≤ maximalIdeal A ∧
     ∃ k : ℕ, maximalIdeal A ^ k ≤ Ideal.span (s : Set A)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem parameterCover_iff_height_le (A : Type*) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] (n : ℕ) : ParameterCover A n ↔ (maximalIdeal A).height ≤ n := by
   constructor
@@ -4177,8 +3816,6 @@ theorem parameterCover_iff_height_le (A : Type*) [CommRing A] [IsLocalRing A]
       (IsNoetherian.noetherian (maximalIdeal A))
     refine ⟨s, ?_, hmin.le, k, hk⟩
     exact_mod_cast hcard.trans_le h
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem ParameterCover.map {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
     (f : A →+* B) (hm : (maximalIdeal A).map f = maximalIdeal B) {n : ℕ}
     (h : ParameterCover A n) : ParameterCover B n := by
@@ -4188,8 +3825,6 @@ theorem ParameterCover.map {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing 
   · simpa only [← hm, Finset.coe_image, ← Ideal.map_span] using Ideal.map_mono (f := f) hsm
   · simpa only [← hm, Finset.coe_image, ← Ideal.map_span, ← Ideal.map_pow] using
       Ideal.map_mono (f := f) hk
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem ParameterCover.descend {A B : Type*} [CommRing A] [CommRing B]
     [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A]
     (f : A →+* B) (hm : (maximalIdeal A).map f = maximalIdeal B)
@@ -4227,8 +3862,6 @@ theorem ParameterCover.descend {A B : Type*} [CommRing A] [CommRing B]
 end ProfiniteDomain.Components
 namespace ProfiniteDomain.Components
 open IsLocalRing
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem parameterCover_adicCompletion_iff (A : Type*) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] (n : ℕ) :
     ParameterCover (AdicCompletion (maximalIdeal A) A) n ↔ ParameterCover A n := by
@@ -4242,8 +3875,6 @@ theorem parameterCover_adicCompletion_iff (A : Type*) [CommRing A] [IsLocalRing 
     ext x
     exact (AdicCompletion.evalₐ (maximalIdeal A) k).commutes x
   · exact ParameterCover.map f hm
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem height_le_of_completionEquiv (C D : Type*) [CommRing C] [CommRing D] [IsLocalRing C] [IsLocalRing D]
     [IsNoetherianRing C] [IsNoetherianRing D]
     (g : AdicCompletion (maximalIdeal C) C ≃+* AdicCompletion (maximalIdeal D) D) :
@@ -4257,8 +3888,6 @@ private theorem height_le_of_completionEquiv (C D : Type*) [CommRing C] [CommRin
   · exact eq_maximalIdeal (Ideal.map_isMaximal_of_equiv g)
   · apply (parameterCover_adicCompletion_iff C n).mpr
     exact (parameterCover_iff_height_le C n).mpr hn.ge
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem localDimension_eq_of_completionEquiv (A B : Type*) [CommRing A] [CommRing B]
     [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A] [IsNoetherianRing B]
     (e : AdicCompletion (maximalIdeal A) A ≃+* AdicCompletion (maximalIdeal B) B) :
@@ -4270,8 +3899,6 @@ end ProfiniteDomain.Components
 namespace ProfiniteDomain.Decomposition
 open OMA.S_mo_361229
 variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_matching_localDimensions (e : profCompl R ≃+* profCompl S) :
     ∃ σ : MaximalSpectrum R ≃ MaximalSpectrum S,
       ∀ r : MaximalSpectrum R, ringKrullDim (Stalk r) = ringKrullDim (Stalk (σ r)) := by
@@ -4281,8 +3908,6 @@ theorem exists_matching_localDimensions (e : profCompl R ≃+* profCompl S) :
   refine ⟨σ, fun r => ?_⟩
   obtain ⟨g⟩ := (hσ r).1
   exact Components.localDimension_eq_of_completionEquiv (Stalk r) (Stalk (σ r)) g
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem globalDimension_le_of_matching {A B : Type} [CommRing A] [CommRing B]
     (σ : MaximalSpectrum A → MaximalSpectrum B)
     (h : ∀ r, ringKrullDim (Stalk r) = ringKrullDim (Stalk (σ r))) :
@@ -4297,8 +3922,6 @@ private theorem globalDimension_le_of_matching {A B : Type} [CommRing A] [CommRi
     _ = ringKrullDim (Stalk (σ r)) := h r
     _ = (σ r).asIdeal.height := IsLocalization.AtPrime.ringKrullDim_eq_height _ _
     _ ≤ ringKrullDim B := Ideal.height_le_ringKrullDim_of_ne_top (σ r).isMaximal.ne_top
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem globalDimension_eq_of_profiniteEquiv (e : profCompl R ≃+* profCompl S) :
     ringKrullDim R = ringKrullDim S := by
   obtain ⟨σ, h⟩ := exists_matching_localDimensions e
@@ -4307,8 +3930,6 @@ theorem globalDimension_eq_of_profiniteEquiv (e : profCompl R ≃+* profCompl S)
   obtain ⟨r, rfl⟩ := σ.surjective s
   rw [Equiv.symm_apply_apply]
   exact (h r).symm
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem componentDimension_eq_of_sourceClosedDimensions (e : profCompl R ≃+* profCompl S)
     (hd : ∀ r : MaximalSpectrum R, ringKrullDim (Stalk r) = ringKrullDim R)
     (P : minimalPrimes S) : ringKrullDim (S ⧸ P.1) = ringKrullDim R := by
@@ -4331,12 +3952,8 @@ end ProfiniteDomain.Decomposition
 namespace ProfiniteDomain.Reducedness
 open OMA.S_mo_361229 ProfiniteDomain.Decomposition
 variable (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def stalkMap : R →+* ∀ m : MaximalSpectrum R, Completed m :=
   RingHom.pi fun m ↦ (algebraMap (Stalk m) (Completed m)).comp (algebraMap R (Stalk m))
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem stalkMap_injective : Function.Injective (stalkMap R) := by
   letI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
   intro x y h
@@ -4344,17 +3961,11 @@ theorem stalkMap_injective : Function.Injective (stalkMap R) := by
   funext m
   apply AdicCompletion.of_injective (maximal m) (Stalk m)
   exact congrFun h m
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def faithfulCompletionMap : R →+* profCompl R :=
   (finiteTypeProfiniteEquiv R).symm.toRingHom.comp (stalkMap R)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem faithfulCompletionMap_injective : Function.Injective (faithfulCompletionMap R) :=
   (finiteTypeProfiniteEquiv R).symm.injective.comp (stalkMap_injective R)
 variable {R} {S : Type} [CommRing S] [Algebra.FiniteType ℤ S]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem intCast_eq_iff (e : profCompl R ≃+* profCompl S) (i j : ℤ) :
     (i : R) = j ↔ (i : S) = j := by
   constructor
@@ -4367,8 +3978,6 @@ theorem intCast_eq_iff (e : profCompl R ≃+* profCompl S) (i j : ℤ) :
 end ProfiniteDomain.Reducedness
 namespace ProfiniteDomain.Reducedness
 open OMA.S_mo_361229 ProfiniteDomain.Decomposition
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_injection_contracts_power {A B : Type*} [CommRing A] [CommRing B]
     [IsNoetherianRing A] (f : A →+* B) (hfin : f.Finite) (hinj : Function.Injective f)
     (I : Ideal A) : ∃ n : ℕ, ((I ^ n).map f).comap f ≤ I := by
@@ -4391,8 +4000,6 @@ theorem finite_injection_contracts_power {A B : Type*} [CommRing A] [CommRing B]
   rw [← hm, Ideal.smul_eq_mul, Ideal.mul_top] at hmem
   obtain ⟨a, ha, heq⟩ := hmem
   exact hinj heq ▸ ha
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_frobenius (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
     (p : ℕ) [Fact p.Prime] [CharP R p] : (frobenius R p).Finite := by
   let f := frobenius R p
@@ -4406,8 +4013,6 @@ theorem finite_frobenius (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
     rw [show (frobenius R p).comp (algebraMap ℤ R) = algebraMap ℤ R by
       exact Subsingleton.elim _ _]
     exact RingHom.finiteType_algebraMap.mpr inferInstance
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_completion_of_power_detection (R : Type) [CommRing R] (p : ℕ) (hp : 1 < p)
     (detect : ∀ I : FinIdeal R, ∃ J : FinIdeal R, J.1 ≤ I.1 ∧
       ∀ x : R, x ^ p ∈ J.1 → x ∈ I.1) : IsReduced (profCompl R) := by
@@ -4427,8 +4032,6 @@ theorem reduced_completion_of_power_detection (R : Type) [CommRing R] (p : ℕ) 
   change x.val I = 0
   rw [← x.property J I hJI, ← ha]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (hj a hav)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_ideal_frobenius_detection (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
     [IsReduced R] (p : ℕ) [Fact p.Prime] [CharP R p] (I : FinIdeal R) :
     ∃ J : FinIdeal R, J.1 ≤ I.1 ∧ ∀ x : R, x ^ p ∈ J.1 → x ∈ I.1 := by
@@ -4454,14 +4057,10 @@ theorem finite_ideal_frobenius_detection (R : Type) [CommRing R] [Algebra.Finite
   intro x hx
   apply hk
   exact hu ((Ideal.pow_le_pow_right (Nat.le_succ u) : I.1 ^ (u + 1) ≤ I.1 ^ u) hx)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_completion_of_charP (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
     [IsReduced R] (p : ℕ) [Fact p.Prime] [CharP R p] : IsReduced (profCompl R) :=
   reduced_completion_of_power_detection R p (Fact.out : p.Prime).one_lt
     (finite_ideal_frobenius_detection R p)
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_of_completion_equiv_charP {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsReduced R]
     (p : ℕ) [Fact p.Prime] [CharP R p] (e : profCompl R ≃+* profCompl S) :
@@ -4474,8 +4073,6 @@ namespace ProfiniteDomain.RealPointMass
 open OMA.S_mo_361229 ProfiniteDomain.Decomposition Filter Topology
 variable {R S : Type} [CommRing R] [CommRing S]
   [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem isDomain_iff_reduced_one_component (A : Type) [CommRing A] :
     IsDomain A ↔ IsReduced A ∧ Nat.card (minimalPrimes A) = 1 := by
   classical
@@ -4500,8 +4097,6 @@ end ProfiniteDomain.RealPointMass
 namespace ProfiniteDomain.PrimeEndgame
 open OMA.S_mo_361229 ProfiniteDomain.Decomposition ProfiniteDomain.RealPointMass Filter Topology
 variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem components_same_dimension [IsDomain R] (p : ℕ) [Fact p.Prime] [CharP R p]
     (e : profCompl R ≃+* profCompl S) (P : minimalPrimes S) :
     ringKrullDim (S ⧸ P.1) = ringKrullDim R := by
@@ -4518,8 +4113,6 @@ theorem components_same_dimension [IsDomain R] (p : ℕ) [Fact p.Prime] [CharP R
 end ProfiniteDomain.PrimeEndgame
 namespace ProfiniteDomain.ArithmeticInvariants
 open OMA.S_mo_361229 ProfiniteDomain.Decomposition
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def finiteFieldPointsFromResidues (A K : Type*) [CommRing A] [Field K] [Finite K] :
     ((m : MaximalSpectrum A) × ((A ⧸ m.1) →+* K)) ≃ (A →+* K) := by
   classical
@@ -4549,16 +4142,12 @@ noncomputable def finiteFieldPointsFromResidues (A K : Type*) [CommRing A] [Fiel
       ⟨(RingHom.ker f), Ideal.Quotient.maximal_of_isField (RingHom.ker f) (Finite.isField_of_domain _)⟩
     refine ⟨⟨m, f.kerLift⟩, ?_⟩
     exact RingHom.ext fun x => f.kerLift_mk x
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private def precomposeFieldPoint {A B K : Type*} [CommRing A] [CommRing B] [CommRing K]
     (g : A ≃+* B) : (A →+* K) ≃ (B →+* K) where
   toFun f := f.comp g.symm.toRingHom
   invFun f := f.comp g.toRingHom
   left_inv f := RingHom.ext fun x => by simp
   right_inv f := RingHom.ext fun x => by simp
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finiteFieldPoints_equiv {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
     (e : profCompl R ≃+* profCompl S) (K : Type*) [Field K] [Finite K] :
@@ -4570,8 +4159,6 @@ theorem finiteFieldPoints_equiv {R S : Type} [CommRing R] [CommRing S]
     precomposeFieldPoint (Classical.choice (hσ m).2)
   exact ⟨((finiteFieldPointsFromResidues R K).symm.trans (σ.sigmaCongr h)).trans
     (finiteFieldPointsFromResidues S K)⟩
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finiteFieldPoints_card_eq {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
     (e : profCompl R ≃+* profCompl S) (K : Type*) [Field K] [Finite K] :
@@ -4580,11 +4167,7 @@ theorem finiteFieldPoints_card_eq {R S : Type} [CommRing R] [CommRing S]
   exact Nat.card_congr g
 end ProfiniteDomain.ArithmeticInvariants
 namespace ProfiniteDomain.FrobeniusCounts
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def orbitContribution (r n : ℕ) : ℕ := if r ∣ n then r else 0
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem two_orbits_exceed_one (r s t N : ℕ) (hr : 0 < r) (hs : 0 < s) (ht : 0 < t) :
     ∃ n : ℕ, N ≤ n ∧ orbitContribution r n < orbitContribution s n + orbitContribution t n := by
   by_cases h : r ∣ s
@@ -4611,8 +4194,6 @@ theorem two_orbits_exceed_one (r s t N : ℕ) (hr : 0 < r) (hs : 0 < s) (ht : 0 
     omega
 end ProfiniteDomain.FrobeniusCounts
 namespace ProfiniteDomain.PointBounds
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem two_component_open_point_count_le
     {k A F : Type*} [CommRing k] [CommRing A] [Field F] [Algebra k A] [Algebra k F]
     [Algebra.FiniteType k A] [Finite F] (P Q : Ideal A) (b : A) (hb : b ∈ P) :
@@ -4649,8 +4230,6 @@ theorem two_component_open_point_count_le
   simpa only [Nat.card_sum] using Nat.card_le_card_of_injective (Sum.elim i j) hinj
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.FiniteExtensions
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_extension (k : Type) [Field k] [Finite k] (n : ℕ) (hn : 0 < n) :
     ∃ (K : Type) (_field : Field K) (_algebra : Algebra k K),
       Finite K ∧ Module.finrank k K = n ∧ Nat.card K = Nat.card k ^ n := by
@@ -4679,8 +4258,6 @@ theorem exists_extension (k : Type) [Field k] [Finite k] (n : ℕ) (hn : 0 < n) 
 end ProfiniteDomain.FiniteExtensions
 namespace ProfiniteDomain.PrimeEndgame
 open FrobeniusCounts
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem domain_of_equal_periodic_points
     (k R S : Type) [Field k] [Finite k] [CommRing R] [CommRing S]
     [Algebra k R] [Algebra k S] [Algebra.FiniteType k R] [Algebra.FiniteType k S]
@@ -4746,8 +4323,6 @@ theorem domain_of_equal_periodic_points
 end ProfiniteDomain.PrimeEndgame
 namespace ProfiniteDomain.PrimeEndgame
 open OMA.S_mo_361229
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def primeFieldPointsEquiv (p : ℕ) (A F : Type*) [CommRing A] [CommRing F]
     [Algebra (ZMod p) A] [Algebra (ZMod p) F] :
     (A →+* F) ≃ (A →ₐ[ZMod p] F) where
@@ -4757,8 +4332,6 @@ def primeFieldPointsEquiv (p : ℕ) (A F : Type*) [CommRing A] [CommRing F]
   invFun g := g.toRingHom
   left_inv _ := rfl
   right_inv _ := rfl
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem finiteType_prime_subfield (p : ℕ) (A : Type*) [CommRing A]
     [Algebra.FiniteType ℤ A] [Algebra (ZMod p) A] : Algebra.FiniteType (ZMod p) A := by
   apply RingHom.finiteType_algebraMap.mp
@@ -4766,8 +4339,6 @@ private theorem finiteType_prime_subfield (p : ℕ) (A : Type*) [CommRing A]
   rw [show (algebraMap (ZMod p) A).comp (algebraMap ℤ (ZMod p)) = algebraMap ℤ A from
     Subsingleton.elim _ _]
   exact RingHom.finiteType_algebraMap.mpr inferInstance
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem domain_of_prime_periodic_estimate
     (p : ℕ) [Fact p.Prime] (R S : Type) [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsDomain R] [CharP R p]
@@ -4805,12 +4376,14 @@ theorem domain_of_prime_periodic_estimate
     exact period A d hA
 end ProfiniteDomain.PrimeEndgame
 end
+end
 
+section
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 section
 namespace ProfiniteDomain.PointBounds
 open scoped TensorProduct
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem geometric_affine_point_threshold
     (modelEstimate : ProfiniteDomain.Registration.ModelEstimate)
     (k B : Type) [Field k] [Finite k] [CommRing B] [Algebra k B] [Algebra.FiniteType k B]
@@ -4828,8 +4401,6 @@ theorem geometric_affine_point_threshold
 end ProfiniteDomain.PointBounds
 namespace ProfiniteDomain.PrimeEndgame
 open OMA.S_mo_361229
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem prime_characteristic_domain_transfer
     (modelEstimate : ProfiniteDomain.Registration.ModelEstimate)
     (p : ℕ) [Fact p.Prime] (R S : Type) [CommRing R] [CommRing S]
@@ -4845,6 +4416,7 @@ theorem prime_characteristic_domain_transfer
   have h := hM F hF
   split_ifs at h <;> simpa [FrobeniusCounts.orbitContribution, *] using h
 end ProfiniteDomain.PrimeEndgame
+end
 end
 
 theorem OMA.solution : OMA.R_mo_361229_R1_H2_R1.H3 := by
