@@ -31,7 +31,7 @@ theorem free {q m r k : ℕ} (cutoff : q*(r-1) < k) :
     have one (a : Fin q) : (S.filter fun x => x.1 = a).card ≤ r-1 := by
       have ha := small a
       omega
-    have h : (∑ a : Fin q, (S.filter fun x => x.1 = a).card) ≤ ∑ _a : Fin q, r-1 :=
+    have h : (∑ a : Fin q, (S.filter fun x => x.1 = a).card) ≤ ∑ _a : Fin q, (r-1) :=
       Finset.sum_le_sum (fun a _ => one a)
     rw [sum_class_sizes,size] at h
     exact (not_lt_of_ge (by simpa using h : k ≤ q*(r-1))) cutoff
@@ -90,7 +90,7 @@ theorem finite_density {q m r k : ℕ} (hq : 0 < q) (hr : 2 ≤ r) (hm : r ≤ q
   apply (not_lt_of_ge ?_) lt
   calc
     (q : ℝ)^r * ((1 - (q : ℝ)/(q : ℝ)^r)*((q*m).choose r : ℝ)) =
-      (q : ℝ)^r*((q*m).choose r : ℝ) - (q : ℝ)*((q*m).choose r : ℝ) := by field_simp; ring
+      (q : ℝ)^r*((q*m).choose r : ℝ) - (q : ℝ)*((q*m).choose r : ℝ) := by field_simp
     _ ≤ (q : ℝ)^r*(Hypergraph.cliqueExtremalNumber (q*m) r k : ℝ) := by
       nlinarith [mul_le_mul_of_nonneg_left hcr qp.le]
 
