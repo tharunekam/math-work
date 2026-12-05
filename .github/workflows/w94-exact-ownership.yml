@@ -1,0 +1,71 @@
+name: W94 exact H1 ownership
+on:
+  push:
+    branches: [research/math-fleet/w94]
+    paths:
+      - .github/workflows/w94-exact-ownership.yml
+      - research/math-fleet/workers/w94/claim-request.json
+permissions:
+  contents: write
+jobs:
+  coordinate:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w94/
+      - name: Apply the official planner to this exact task
+        shell: bash
+        run: |
+          set -euo pipefail
+          state=research/agent-operations/CONTROL.json
+          legacy=research/math-fleet/CONTROL.json
+          input=$RUNNER_TEMP/action.json
+          result=$RUNNER_TEMP/proposal.json
+          cp research/math-fleet/workers/w94/claim-request.json "$input"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --no-tags --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            base=$(git rev-parse origin/agent-operations)
+            old=$(git rev-parse origin/math-fleet-control)
+            git show "$base:$state" > "$RUNNER_TEMP/ops.json"
+            git show "$old:$legacy" > "$RUNNER_TEMP/legacy.json"
+            git show "$base:tools/agent_claims.py" > "$RUNNER_TEMP/planner.py"
+            export W94_STATE="$RUNNER_TEMP/ops.json"
+            python3 - "$input" <<'PY'
+          import datetime, json, os, sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); a=json.loads(p.read_text())
+          assert a["track"]=="lefttosolve" and a["task"]=="Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1" and a["run_id"]=="w94-erdos1052-20261205-v4"
+          assert a["op"] in {"claim","ready","submit","release","heartbeat","complete"}
+          if a["op"] in {"ready","complete"}:
+              assert a["proof_sha256"]=="8586863964d441aa4635db9144b21138699412d1c19b4b53d0545dd3840f4356"
+          a["now"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          p.write_text(json.dumps(a))
+          PY
+            python3 -I "$RUNNER_TEMP/planner.py" --state "$RUNNER_TEMP/ops.json" --action "$input" --head "$base" --blob "$(git rev-parse "$base:$state")" --legacy-state "$RUNNER_TEMP/legacy.json" --legacy-head "$old" --legacy-blob "$(git rev-parse "$old:$legacy")" > "$result"
+            jq 'del(.content,.earlier_tasks)' "$result"
+            if ! jq -e .changed "$result" >/dev/null; then
+              test "$(jq -r .status "$result")" = owned && exit 0
+              exit 1
+            fi
+            jq -j .content "$result" > "$RUNNER_TEMP/new.json"
+            newblob=$(git hash-object -w "$RUNNER_TEMP/new.json")
+            test "$newblob" = "$(jq -r .new_blob "$result")"
+            export GIT_INDEX_FILE="$RUNNER_TEMP/guarded-state-index"
+            git read-tree "$base"
+            git update-index --cacheinfo "100644,$newblob,$state"
+            tree=$(git write-tree)
+            commit=$(git commit-tree "$tree" -p "$base" -m "Erdős 1052 H1: $(jq -r .op "$input") the verified W35 result on W94 (0 proof sorry)")
+            if test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" != "$old"; then continue; fi
+            if git push --quiet origin "$commit:refs/heads/agent-operations"; then
+              git fetch --quiet --no-tags origin refs/heads/agent-operations
+              git show "FETCH_HEAD:$state" | jq --arg target "lefttosolve:Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1" '.tasks[$target]'
+              echo "registry_commit=$commit"
+              exit 0
+            fi
+          done
+          exit 1
