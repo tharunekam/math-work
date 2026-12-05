@@ -1,0 +1,36 @@
+name: Refresh all scoped prize and finite proof filings plus the full worker registry
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['.github/workflows/w840-final-live-clearance.yml', 'research/math-fleet/workers/w840/priority/all-current-paths-delta.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  update:
+    runs-on: windows-2025
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w840/priority/
+      - name: Restore the complete original all-author roster
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/tharunekam/math-work/actions/artifacts/15953295293/zip > roster.zip
+      - name: Validate native Git objects for every fork head and new or modified pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I -u research/math-fleet/workers/w840/priority/all-current-paths-delta.py research/math-fleet/workers/w840/priority/erdos601-upstream.py
+      - name: Recheck all current worker claims and both live ordinal ownership registries
+        run: python -I -u research/math-fleet/workers/w840/priority/ordinal-worker-delta.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: live-ordinal-and-finite-filings-${{ github.run_id }}
+          path: prize-601-evidence/
+          retention-days: 30
