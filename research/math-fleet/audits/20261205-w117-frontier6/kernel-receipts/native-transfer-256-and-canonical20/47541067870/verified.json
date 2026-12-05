@@ -1,0 +1,116 @@
+{
+  "checkout": "db5a0127116fd0de02b9d49354019119fe0938b6",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prior_artifact": 15941145946,
+  "prior_run": 47528811717,
+  "prior_archive_sha256": "6d074087fc68d4d4fbdcdde031db75dc043a22843d4da55ec7c0fb1c2d4eecd8",
+  "prior_root_object_sha256": "39a3b85a205c3b66c844cd28154f978f875be8aee78e4be63749ee86f9a6eb3e",
+  "window": 256,
+  "rows": 48,
+  "rows_sha256": "e02032e23676b7fac8d773c0de45eb1345c327e23552ab7d78525b860ff62ba1",
+  "source_objects": {
+    "KernelBridge.lean": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a",
+    "KernelBridge.olean": "1818330f7b47f09acad552fdeab9356fe8306fb8b86b42e1fae7add6e8f5555a",
+    "PureCut.lean": "34bb8e47d97a0e0e73f2e085721b21a449beea0d61a0602d97e89489b6627c9c",
+    "PureCut.olean": "d97b12e32ef29dda4b7d7710139cefb83e500cd0fa860ea63c8bbab6bf02124e",
+    "OriginalBridge.lean": "82203c707a9c459725d9fb4df6b84946c2a8f926572312237677840ed2c88776",
+    "OriginalBridge.olean": "af612603f4c2669cd0d867b6cb03b1dd1f90bbe8eec3399d0ff87cea3b2a3ab2",
+    "NegativeClause.lean": "ece4f5261e6fde744f724c40c496a7675715ce5da0bd782e7c8b6249be96ebe5",
+    "NegativeClause.olean": "b7827365524fba71f85d1a31cc96949496028767a37a56a9ee18d7d6a8bbd8e0",
+    "APAppend.lean": "32ff4a8e2b803fe95b1c93b681fe00b99015f947f59f6425045035e828026f4a",
+    "APAppend.olean": "de0976117799436008a180b9afe17e983e41afe103bd94ab537caf215e93ffb3",
+    "SignedWindow256.lean": "7d192c62f514134ee2703f7a73e6032cc233b931b94df2374910b82350ec3169",
+    "SignedWindow256.olean": "365cefb1ce2173e6077d6429d0cfdb8d22ad0b86b456a0b37eecdd63d5f97f51"
+  },
+  "steps": [
+    {
+      "module": "KernelBridge",
+      "command": [
+        "lean",
+        "-Dexponentiation.threshold=512",
+        "-j1",
+        "-o",
+        "KernelBridge.olean",
+        "KernelBridge.lean"
+      ],
+      "exit": 0,
+      "time": "6.48 3511368 0",
+      "stdout": ""
+    },
+    {
+      "module": "PureCut",
+      "command": [
+        "lean",
+        "-Dexponentiation.threshold=512",
+        "-j1",
+        "-o",
+        "PureCut.olean",
+        "PureCut.lean"
+      ],
+      "exit": 0,
+      "time": "1.73 1629192 0",
+      "stdout": ""
+    },
+    {
+      "module": "OriginalBridge",
+      "command": [
+        "lean",
+        "-Dexponentiation.threshold=512",
+        "-j1",
+        "-o",
+        "OriginalBridge.olean",
+        "OriginalBridge.lean"
+      ],
+      "exit": 0,
+      "time": "2.87 3913016 0",
+      "stdout": "'GreenHitting.noTriple_of_cnf' depends on axioms: [propext, Quot.sound]\n'GreenHitting.edges_of_cnf' depends on axioms: [propext, Quot.sound]\n'GreenHitting.initial_of_cnf' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "NegativeClause",
+      "command": [
+        "lean",
+        "-Dexponentiation.threshold=512",
+        "-j1",
+        "-o",
+        "NegativeClause.olean",
+        "NegativeClause.lean"
+      ],
+      "exit": 0,
+      "time": "0.28 496800 0",
+      "stdout": "'W117Learned.negativeClause' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "APAppend",
+      "command": [
+        "lean",
+        "-Dexponentiation.threshold=512",
+        "-j1",
+        "-o",
+        "APAppend.olean",
+        "APAppend.lean"
+      ],
+      "exit": 0,
+      "time": "2.04 3483812 0",
+      "stdout": "'W117ClauseAppend.eval_of_sound' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "SignedWindow256",
+      "command": [
+        "lean",
+        "-Dexponentiation.threshold=512",
+        "-j1",
+        "-o",
+        "SignedWindow256.olean",
+        "SignedWindow256.lean"
+      ],
+      "exit": 0,
+      "time": "3.22 3925832 0",
+      "stdout": "'W117Centered256.signed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W117Centered256.append_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W117Centered256.row_count' does not depend on any axioms\n"
+    }
+  ],
+  "first_new_source_7_dimacs": null,
+  "bundle_sha256": "f9b6f5b62fc7aa84738159315dfa164c33e8d2000b5b5e18fbd934f2718a01ae",
+  "whole_H4_proved": false
+}
