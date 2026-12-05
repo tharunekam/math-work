@@ -44,6 +44,22 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/UniquePlanarDistances.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/HorizontalPerturbation.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/HorizontalPerturbationBounds.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CriticalRankArithmetic.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CapCubeArithmetic.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/GramSpecialization.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/GramOddResidues.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PrimitiveGramGaps.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FiveGramSpecialization.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ScarceColourCover.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RareGraphTuran.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PaletteGraph.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SingleDistanceCodegrees.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/IndependentPaletteDeficit.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IndependentDistanceRank.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SingleDistanceCube.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CriticalCoordinateRank.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PopularSpecialization.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrequentDistanceWitness.lean
 permissions:
   contents: read
 concurrency:
@@ -111,7 +127,7 @@ jobs:
           if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Unexpected Lean version" }
           python "$packet/checks/check_windows_geometry.py" cache $packet ../results/pure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Grade nine independent arithmetic and geometry modules
+      - name: Grade the independent arithmetic and Gram modules
         id: pure
         continue-on-error: true
         shell: pwsh
