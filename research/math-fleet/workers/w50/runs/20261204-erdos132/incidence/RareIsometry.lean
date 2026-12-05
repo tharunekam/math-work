@@ -1,10 +1,12 @@
-import ParallelRows
+import OMAStatements.S_erdos_132
 
 namespace Erdos132.RareIsometry
 
-open Erdos132.CollinearRare Finset
+open Finset
 open OMA.S_erdos_132 (pairMultiplicity rareDistances)
 open scoped Classical
+
+private abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
 private def pairs (f : Plane ≃ᵢ Plane) : (Plane × Plane) ↪ (Plane × Plane) where
   toFun p := (f p.1, f p.2)

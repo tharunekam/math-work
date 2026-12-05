@@ -1,4 +1,5 @@
 import ParallelRows
+import Mathlib.Tactic.LinearCombination
 
 namespace Erdos132.TwoRowPins
 
@@ -40,18 +41,16 @@ private theorem vertical_product (A : Finset Plane) (a b : ℝ)
     (rows : ∀ x ∈ A, x 1 = a ∨ x 1 = b)
     (p x w : Plane) (hp : p ∈ bases A w) (hx : x ∈ bases A w) :
     w 1 * (x 1 - p 1) = 0 := by
-  by_cases zero : w 1 = 0
-  · rw [zero, zero_mul]
-  · obtain ⟨pa, pw⟩ := mem_filter.mp hp
-    obtain ⟨xa, xw⟩ := mem_filter.mp hx
-    have P := rows _ pw
-    have X := rows _ xw
-    change p 1 + w 1 = a ∨ p 1 + w 1 = b at P
-    change x 1 + w 1 = a ∨ x 1 + w 1 = b at X
-    have same : x 1 = p 1 := by
-      rcases rows p pa with h|h <;> rcases rows x xa with k|k <;>
-        rcases P with r|r <;> rcases X with s|s <;> first | linarith | exfalso; apply zero; linarith
-    rw [same, sub_self, mul_zero]
+  have root (t : ℝ) (onrow : t = a ∨ t = b) : (t-a)*(t-b)=0 := by
+    rcases onrow with rfl|rfl <;> simp
+  have equation (y : Plane) (hy : y ∈ bases A w) :
+      w 1 * (2*y 1+w 1-a-b) = 0 := by
+    obtain ⟨first,last⟩ := mem_filter.mp hy
+    have before := root (y 1) (rows y first)
+    have after := root ((y+w) 1) (rows (y+w) last)
+    change (y 1+w 1-a)*(y 1+w 1-b)=0 at after
+    linear_combination after - before
+  linear_combination (1/2 : ℝ) * equation x hx - (1/2 : ℝ) * equation p hp
 
 private theorem longer (p x w : Plane) (ne : x ≠ p)
     (horiz : 0 ≤ w 0 * (x 0 - p 0)) (vert : w 1 * (x 1 - p 1) = 0) :
