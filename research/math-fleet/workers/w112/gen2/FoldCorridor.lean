@@ -37,7 +37,7 @@ theorem endpoint_transfer (F : Face m) (v : ℕ → Fin m) (c : ℕ → ℤ) (N 
       endpoint F (v (i+1)) (v (i+2)) (c (i+1)) = 0) :
     ridgeSign F (v 0) * endpoint F (v 0) (v 1) (c 0) +
       ridgeSign F (v (N+1)) * endpoint F (v (N+1)) (v N) (c N) = 0 := by
-  have prefix : ∀ i ≤ N, ridgeSign F (v 0) * endpoint F (v 0) (v 1) (c 0) +
+  have initialSegments : ∀ i ≤ N, ridgeSign F (v 0) * endpoint F (v 0) (v 1) (c 0) +
       ridgeSign F (v (i+1)) * endpoint F (v (i+1)) (v i) (c i) = 0 := by
     intro i
     induction i with
@@ -52,7 +52,7 @@ theorem endpoint_transfer (F : Face m) (v : ℕ → Fin m) (c : ℕ → ℤ) (N 
       have step := chamber_balance F (v (i+1)) (v (i+2)) (c (i+1)) hx hy neq
       have glue := agree i (by omega)
       linear_combination prev + step - ridgeSign F (v (i+1)) * glue
-  exact prefix N (by omega)
+  exact initialSegments N (by omega)
 
 /-- A fold returns to the same physical ridge. Its actual two endpoint
 coefficients then have opposite values. -/
