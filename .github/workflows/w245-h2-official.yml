@@ -1,0 +1,218 @@
+name: Verify the W245 Erdős 107 H2 proof
+
+on:
+  push:
+    branches: [research/math-fleet/w245]
+    paths:
+      - research/math-fleet/workers/w245/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.lean
+      - research/math-fleet/workers/w245/verification/h2-clean-fork.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w245-h2-official-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2
+  EXPECTED: OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H4_R1.H2
+  CANONICAL: 6c26315ddd4f7e13e9a937d7b649095133583290
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  PARENT_BLOB: fed3527ea7c3182327813dc1d80cbc78b6fcfbeb
+  WORKER: research/math-fleet/workers/w245
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    steps:
+      - name: Read worker source and optional clean-fork binding
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w245/proofs
+            research/math-fleet/workers/w245/verification
+            research/lefttosolve/oeis-a271648/checker
+
+      - name: Identify the immutable source
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          marker = pathlib.Path("evidence", os.environ["WORKER"], "verification/h2-clean-fork.json")
+          head = ""
+          base = os.environ["CANONICAL"]
+          if marker.exists():
+              record = json.loads(marker.read_text())
+              head = record["head"]
+              base = record["base"]
+              if set(record) != {"head", "base"} or not all(re.fullmatch("[0-9a-f]{40}", sha) for sha in (head, base)):
+                  raise ValueError("Clean fork binding requires full Git commit hashes for head and base")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("fork_head=" + head, file=out)
+              print("canonical=" + base, file=out)
+          PY
+
+      - name: Read clean submission fork
+        if: steps.source.outputs.fork_head != ''
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.source.outputs.fork_head }}
+          fetch-depth: 2
+          path: fork
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.lean
+
+      - name: Read trusted checker, catalogue and reduction ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.source.outputs.canonical }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107*.lean
+
+      - name: Bind candidate and run upstream syntax checks
+        env:
+          FORK_HEAD: ${{ steps.source.outputs.fork_head }}
+          CANONICAL: ${{ steps.source.outputs.canonical }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="proofs/$TARGET.lean"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test -z "$(git -C canonical ls-tree "$CANONICAL" -- "$file")"
+          test "$(git -C canonical rev-parse "HEAD:reductions/${TARGET%.*}.lean")" = "$PARENT_BLOB"
+          worker_blob=$(git -C evidence rev-parse "HEAD:$WORKER/$file")
+          mkdir -p canonical/proofs
+          if [[ -n "$FORK_HEAD" ]]; then
+            test "$(git -C fork rev-parse HEAD)" = "$FORK_HEAD"
+            test "$(git -C fork show -s --format=%P HEAD)" = "$CANONICAL"
+            test "$(git -C fork diff --no-renames --name-status HEAD^ HEAD)" = "$(printf 'A\t%s' "$file")"
+            cmp "evidence/$WORKER/$file" "fork/$file"
+            cp "fork/$file" "canonical/$file"
+          else
+            cp "evidence/$WORKER/$file" "canonical/$file"
+          fi
+          test "$(git -C canonical hash-object "$file")" = "$worker_blob"
+          sha256sum "canonical/$file" > result/proof.sha256
+          printf 'canonical=%s\nformal=%s\nmathlib=%s\nworker_commit=%s\nclean_fork=%s\nproof_blob=%s\n' \
+            "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" "$FORK_HEAD" "$worker_blob" > result/revisions.txt
+          jq -e --arg target "$FORMAL" '.meta.upstreamCommit == $target' canonical/data/catalog.json >/dev/null
+          code=0
+          (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) >result/lint.json 2>result/lint.stderr || code=$?
+          printf '%s\n' "$code" > result/lint.exit
+          cat result/lint.json
+          test "$code" = 0
+          jq -e --arg file "$file" --arg target "$EXPECTED" \
+            '.ok and .errors == [] and .type == "step" and .polarity == "proof" and .file == $file and .theorem == "OMA.solution" and .target == $target' \
+            result/lint.json >/dev/null
+
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install pinned Lean and restore upstream Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F "$LEAN_COMMIT" result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Run unmodified official kernel checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$bin")")
+          rootfs="$RUNNER_TEMP/w245-rootfs"
+          out="$RUNNER_TEMP/w245-out"
+          mkdir -p "$rootfs"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w245-h2-official:local >/dev/null
+          cmd=(bash /repo/tools/check.sh "proofs/$TARGET.lean" /out/verdict.json)
+          printf '%s ' "${cmd[@]}" >result/command.txt
+          printf '\n' >>result/command.txt
+          rc=0
+          timeout -k 20 6800 docker run --rm --network none --read-only --memory=6g --memory-swap=6g --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w245-h2-official:local "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+          printf '%s\n' "$rc" >result/checker.exit
+          if [[ -f "$out/verdict.json" ]]; then cp "$out/verdict.json" result/verdict.json; fi
+          cat result/checker.stdout
+          cat result/checker.stderr >&2
+          test "$rc" = 0
+          jq -e --arg file "proofs/$TARGET.lean" --arg target "$EXPECTED" \
+            '.verdict == "accepted" and .ok and .errors == [] and .file == $file and .type == "step" and .theorem == "OMA.solution" and .target == $target' \
+            result/verdict.json >/dev/null
+          cat result/verdict.json
+
+      - name: Require a complete warning-free Lean diagnostic log
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import json, pathlib, re
+          verdict = json.loads(pathlib.Path("result/verdict.json").read_bytes())
+          log = verdict["log"]
+          # tools/check.sh retains at most the final 6000 characters of the
+          # compile diagnostics. A full log at the cap cannot certify cleanliness.
+          if len(log) >= 6000:
+              raise SystemExit("The official Lean diagnostic log reached its truncation limit")
+          if re.search(r"(?m)^.*:\d+:\d+: (?:warning|error):", log):
+              raise SystemExit("The accepted proof has compiler warnings or errors; see verdict.json")
+          print("Complete Lean diagnostic log has zero warnings and zero errors")
+          PYTHON
+
+      - name: Hash receipt files
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          (cd result && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum) > result/SHA256SUMS
+
+      - name: Archive original checker outputs
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w245-h2-official-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
