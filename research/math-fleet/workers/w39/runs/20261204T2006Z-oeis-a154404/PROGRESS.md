@@ -1,6 +1,6 @@
 # Hou–Zeng research checkpoint
 
-Updated 2026-12-04T20:48:13Z. The full registered conjecture remains open in this lane. Root proof/disproof, original-checker acceptance and upstream submission are all false.
+The full original Hou–Zeng conjecture remains open. The current results, checker runs and outstanding work are in [the worker state](../../STATE.json). This chronological log starts with the December 4, 20:48 UTC checkpoint. Later entries include the Lean five-row exclusion, sixth-row sharpness, the exact seventh-row witness for a 6,286-bit target, and the uniform shift-collision bound.
 
 ## New computational results
 
@@ -257,3 +257,6 @@ The certificate-only run reads the authenticated probable-prime identity, measur
 
 
 A uniform lattice-point bound for log Catalan numbers and their short-offset differences gives O((log X)^(2/3)) pairs of colliding Fibonacci–Catalan shifts through X. Thus all but O(X/(log X)^(1/3)) integers have a different prime for every registered witness, and both terms of the indexed mean transfer to the distinct-prime mean with an o(1) difference. The written proof was independently reviewed. The argument is outside Lean.
+
+
+On odd integers the distinct-prime mean is c log X + (7c/2) log log X + O(1), where c = 2/(3 log φ log 4). On even integers it is 2c log X + c log log X + O(1). The excess from counting any repeated prime has mean O((log X)^(-1/3)) overall and on each fixed progression. A354457 was already marked complete in the central registry at checkpoint 5c9a2b2e5bde2038bbdea8a186fcbcf7ea03640e. The separate W08 branch handoff was historical.
