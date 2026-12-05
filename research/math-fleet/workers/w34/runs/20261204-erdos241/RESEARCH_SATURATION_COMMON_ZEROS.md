@@ -1,0 +1,51 @@
+# Common zeros forced by scalar saturation
+
+Worker w34 / Erdős 241, 2026-12-05 UTC. Written conditional interval analysis; see RESEARCH_STATIONARY_CORE_PROJECTION.md and RESEARCH_CORE_SIDEBANDS_AND_DEPENDENCE.md for the stationary limit at White's scalar threshold. Every such limiting field has infinitely many common zeros with its reflected conjugate, almost surely. This forces submicroscopically close reflected root pairs for a positive proportion of the degrees of actual masks along a convergent threshold subsequence. It does not prove the threshold impossible or prove the coefficient-one asymptotic.
+
+## Pathwise spectral inputs
+
+Write e(z)=exp(2πiz), I=[−1/2,1/2], and W for the centered limiting field. For each entire f let f*(z)=conjugate(f(conjugate z)). With A(t)=|W(t)|²−2 on the real axis, there are tempered entire paths L,H of frequency supports in [−3/2,−1/2] and [1/2,3/2] respectively. They satisfy AW=L+H and W*H=W L*. These signs follow by conjugating the lower-sideband relation. Also W is a tempered entire path with frequency support in I.
+
+Almost surely the convex hull of the pathwise support of W in frequency is all I. Indeed the spatial minimizing law has both endpoints in its support. Choose a countable sequence of smooth endpoint-localized filters with positive covariance mass approaching each endpoint. The time averages of the squared filtered fields converge in L² to these positive masses by the exact fourth kernel and the nonatomic spectrum. Along one deterministic sequence of averaging times the convergence holds almost surely simultaneously for the countably many filters and the unfiltered field. Thus none of the selected filters vanishes identically, and the same unfiltered squared time averages tend to one.
+
+All functions with compact distributional frequency support have the Paley–Wiener–Schwartz entire bounds: for a function supported in I the bound is C(1+|z|)^K exp(π|Im z|). In particular these sample paths have polynomial growth on the real axis. The almost sure pathwise hypotheses just listed are sufficient for the argument below, apart from the separate stationary occurrence conclusion.
+
+## Division and removal of the bandwidth
+
+Suppose the common zero set of W and W* is finite on one of these paths. The quotient H/W can only have poles at common roots, with pole order at α at most min(ord_α W,ord_α W*), by W*H=W L*. There is a real monic polynomial D cancelling all these poles: take the product over the conjugation-stable finite common zero set, using the indicated minimum at each point. Put
+
+    Q(z)=e(−z)D(z)H(z)/W(z).
+
+This is entire. If H is identically zero then W*H=W L* forces L identically zero, giving |W(t)|²=2 off the isolated real zeros of W and contradicting its unfiltered time-average subsequence. Hence assume Q nonzero.
+
+First Q is of finite exponential type. Center disks at a fixed real t₀ with W(t₀)≠0 (equivalently translate the path; the constant carrier rotation is harmless). Jensen's formula gives a uniform lower bound on the circular means of log|W|. Its positive logarithm has means O(R+1) on radius-R circles by the exponential type bound. Thus its negative logarithm has means O(R+1) as well. The numerator e(−z)DH is tempered with spectrum in I. The means of log⁺|Q| are consequently O(R+1), and the Poisson upper bound for the subharmonic function log⁺|Q| on the half-radius disk gives log⁺M(R/2,Q)=O(R+1).
+
+In fact Q has zero exponential type. We give the disk-average details since a ratio of two polynomially bounded paths need not itself be polynomially bounded before this step. The entire finite-type function W has infinitely many complex zeros: with finitely many, Hadamard factorization gives W(z)=exp(az+b)P(z), and its polynomial real-axis bound forces Re a=0, giving point frequency support. Divide W by a polynomial B formed from sufficiently many of its actual zeros, so that F=W/B is entire and square-integrable on the real axis. F still has type at most π, and its L² Paley–Wiener spectrum lies in I. Since multiplying by B differentiates its Fourier distribution and cannot enlarge support, F has both spectral endpoints of I.
+
+Use the regular growth theorem for L² Paley–Wiener functions in one complex variable (every compact frequency hull is an interval). In the disk-mean formulation, for each fixed z₀≠0 and ε>0 one can choose arbitrarily small fixed δ>0 so that for all sufficiently large r the mean of r⁻¹ log|F| on the disk centered at rz₀ of radius rδ is at least π|Im z₀|−ε. Here the indicator equals the support function of the exact frequency hull with our factor 2π. Wiegerinck, “Growth properties of Paley-Wiener functions on Cⁿ,” §§1–3, Theorems 3 and 6, gives the support function and this regular-growth definition: https://ir.cwi.nl/pub/31571/31571D.pdf (paper A). For δ<|z₀|/2 the polynomial B changes that scaled disk mean by o(1). On the same disk r⁻¹ log|e(−z)DH(z)| is bounded above by π|Im z₀|+πδ+o(1) by its spectrum. The subharmonic mean inequality for log|Q| therefore gives
+
+    limsup_(r→∞) r⁻¹ log|Q(rz₀)| ≤ ε+πδ.
+
+Apply this on the four cardinal rays, letting ε and δ decrease to zero. Since Q was already of finite exponential type, the quadrant Phragmén–Lindelöf principle extends these ray bounds to global zero exponential type. For instance in the first quadrant multiply by exp(−η(1−i)z); its modulus damps growth by exp(−η(Re z+Im z)) on the two rays. Finite exponential growth has order less than the quadrant critical order two. Then let η decrease to zero; use the corresponding rotations in the other quadrants.
+
+## Two interlaced sampling sets
+
+On the real axis the sideband identity gives L/W=conjugate(H/W) off the zeros of W. Thus, everywhere by continuity,
+
+    2 Re(e(t)Q(t)) = D(t)(|W(t)|²−2).
+
+The right side is polynomially bounded. The real entire part (Q+Q*)/2 therefore has polynomially bounded samples on ℤ, while the imaginary real-entire part (Q−Q*)/(2i) has polynomially bounded samples on ℤ+1/4. Each inherits zero exponential type. A zero-type entire function with polynomially bounded samples on either full lattice is a polynomial. To see this, when the growth exponent on that lattice is at most K∈ℕ subtract its degree-K Taylor polynomial at i, and divide by (z−i)^(K+1). The result is entire, of zero type, and bounded on the lattice. Apply the integer Pólya-sequence theorem (and translate for the shifted lattice). Mitkovski and Poltoratski, “Pólya sequences, Toeplitz kernels and gap theorems,” Theorem A and the immediate corollary for ℤ: https://arxiv.org/abs/0903.4499 . This proves Q is a polynomial.
+
+For all sufficiently large real t, with rational function R=Q/D,
+
+    |W(t)|² = 2+2 Re(e(t)R(t)).
+
+R cannot grow like a positive power of t, since along a fixed fractional part making its leading oscillatory coefficient strictly negative the right side would become negative. It therefore tends to a constant at infinity. The normalized time average on [0,T] of the displayed right side tends to two: the constant-frequency carrier has vanishing average and the residual of R around its limit tends to zero. The same holds for symmetric averages if those are used; the rational function has the same limit at both real infinities. This contradicts the established subsequence limit one. Thus W and W* have infinitely many common zeros.
+
+## Stationary occurrence and transfer to actual masks
+
+On a stationary path, the common zeros form a translation-covariant locally finite set, since W is not identically zero. For every positive integer K, apply the discrete-shift Birkhoff theorem to the bounded indicator of a common zero in the box [0,1]×[−K,K] (real and imaginary coordinates). Its sample mean over positive integer shifts equals a conditional expectation. On the invariant event where this limit is zero, the indicator and every integer translate of it vanish almost surely. If all these limits over K were zero on a path, there would be no common zero anywhere, outside a null event. Consequently almost every path has positive limiting box-occupation frequency for at least one finite K, allowed to depend on the path. No finite intensity or ergodicity assumption on the full stationary process is needed.
+
+For the finite root consequence choose a fixed R with probability p>0 that the nonzero limit path has a common zero in |z|<R. Finite microscopic fields converge in law on entire compact sets along the chosen subsequence; carrier or scalar phases without zeros do not change the following argument. For each ε>0 the event that two zeros z,z′ (possibly equal) in |z|,|z′|<R+1 satisfy |z′−conjugate z|<ε is open on nonzero entire functions at every path with a common zero in the smaller disk: take sufficiently small root disks with zero-free boundaries and use Rouché. Thus the liminf probability of such approximate pairs in the finite fields is at least p. The corresponding mask roots α=e(Θ+z/d), β=e(Θ+z′/d), for a uniform circle turn Θ and scale d, satisfy |log|α||,|log|β||≤2π(R+1)/d and |β−1/conjugate α|≤C_R ε/d for ε≤1. Each possible α accounts for at most 2(R+1)/d of the Θ-measure, by its argument. Hence at least c_R p d DISTINCT roots α have such a partner for all large indices, with an absolute numerical loss allowed in c_R. A diagonal sequence ε→0 gives distance o(1/d). This counts approximate reflections; α may equal β near the unit circle.
+
+At scalar saturation the spatial law has full interval hull, so normalization by diameter d or ambient N gives d/N→1 after translating endpoints. The conclusion also applies to the one-deleted masks from RESEARCH_ONE_DELETION_RECIPROCAL_ROOTS.md. Their microscopic fields have the same limit since one normalized monomial is o(1). Discard the o(1) measure of angles lying within (R+1)/d of the arguments of roots of their reciprocal factor of degree o(d). Both near-reflected roots then belong to the single nonreciprocal irreducible factor. Its exact coprimality with its reciprocal permits these asymptotically close partners; ruling them out requires further control.

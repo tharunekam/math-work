@@ -367,3 +367,7 @@ The request covers 789 declarations in 142 modules. It includes the interval arc
 ## Finite-group signed-hole estimates at 2026-12-05T01:55:17Z
 
 `RESEARCH_GALOIS_WEIGHTED_HOLES.md` and `RESEARCH_ROTATED_GALOIS_GAP.md` give independently reviewed written proofs of a square-root-order lower bound for the number of missing signed triples in finite abelian groups. Their structural companion `RESEARCH_GALOIS_HOLE_SPECTRUM.md` and the separate integer-interval study `RESEARCH_MINOR_ARC_SIGNED_WINDOWS.md` are already in this packet. These manuscripts extend the finite-group and interval research while the coefficient-one bound remains open.
+
+## New interval candidates at 2026-12-05T02:09:52Z
+
+The worker branch now contains 6 additional candidate source modules (`W34DigitBoxes`, `W34FourierPeak`, `W34FourierPeakInverse`, `W34ResidueCompression`, `W34SpreadReduction`, `W34SpreadPeak`). They cover digit boxes, Fourier peaks, residue-class compression and the proposed sharp reduction for spread sets. Their contents are outside the active 789-declaration request, which remains tied to `37f8f3c960fcef11912f393e52668925695cafce`. The digit-box note, exact finite replay and conditional common-zero manuscript are preserved alongside them. The upper bound in the excluded skeleton remains unproved.
