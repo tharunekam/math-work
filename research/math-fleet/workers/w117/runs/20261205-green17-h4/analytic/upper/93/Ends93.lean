@@ -54,11 +54,13 @@ theorem forced_complete (f : Nat → Bool) (free : NoAP f 93) (left right : Nat)
   have redL : left-1≤tally f 1 45 := by
     change left≤(if f 0 then 1 else 0)+tally f 1 45 at lcap
     rw [first] at lcap
+    change left≤1+tally f 1 45 at lcap
     omega
   have endjoin := join_tally f 47 45 1
   have rightLast : tally f (47+45) 1=1 := by simp [tally,last]
   rw [rightLast] at endjoin
-  have midjoin := join_tally f 46 1 45
+  change tally f 47 46=tally f 47 45+1 at endjoin
+  have midjoin : tally f 46 46=tally f 46 1+tally f 47 45 := join_tally f 46 1 45
   have redR : right-1≤tally f 46 46 := by omega
   have prev : Behind f 1 2 := by
     intro j h
