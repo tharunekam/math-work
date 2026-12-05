@@ -45,7 +45,7 @@ theorem header_exec (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeO
     refine ⟨20,t,?_,rfl,?_⟩
     · exact follow_sound true w o limit pcs _ (by decide) (by
         simp (disch := omega) [pcs,aligned,advance,initialRegisters,Function.update])
-    · constructor <;> simp (disch := omega) [t,pcs,follow,advance,initialRegisters,Function.update]
+    · constructor <;> simp (disch := omega) [t,pcs,follow,advance,initialRegisters,Function.update] <;> omega
 
 #print axioms header_exec
 end OMA.TspRecovery

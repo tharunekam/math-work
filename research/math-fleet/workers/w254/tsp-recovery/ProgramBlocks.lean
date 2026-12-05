@@ -9,11 +9,14 @@ def nextPC (p : Nat) : Instruction → List Nat
   | .branchN _ _ yes no | .branchR _ _ yes no => [yes,no]
   | _ => [p+1]
 
+private theorem jump_legal (p : Prop) [Decidable p] (yes no : Nat) :
+    (if p then yes else no) ∈ [yes,no] := by
+  by_cases h : p <;> simp [h]
+
 theorem advance_pc_legal (c : Instruction) (s : Registers)
     (w : Nat → Nat → ℝ) (oracle : EdgeOracle) (limit : Nat) :
     (advance c s w oracle limit).pc ∈ nextPC s.pc c := by
-  cases c <;> simp [nextPC,advance]
-  all_goals split <;> simp_all
+  cases c <;> first | exact List.Mem.head _ | apply jump_legal
 
 abbrev Interval := Nat × Nat × List Nat
 
