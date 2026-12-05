@@ -31,93 +31,91 @@ noncomputable section
 open Set Filter Metric
 open scoped ContDiff InnerProductSpace Topology Polynomial
 open OMA.S_arxiv_2609_07551
-namespace MidpointCatalogJets
-
-/-- Symmetrized spatial derivative at a list of directions. -/
-def symmetricJet {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] (F : E → V) (p : E) (dirs : List E) : V :=
-  (Fintype.card (Equiv.Perm (Fin dirs.length)) : ℝ)⁻¹ •
-    ∑ π : Equiv.Perm (Fin dirs.length), iteratedFDeriv ℝ dirs.length F p (dirs.get ∘ π)
-
-/-- Sixth-order vector for the four operation arities in the midpoint expansion. -/
-def sixthValue {E : Type*} [AddCommGroup E] [Module ℝ E]
-    (node : List E → E → E → E) (h : E) : E :=
-  let opK := node []
-  let opJ := fun p ↦ node [p]
-  let opH := fun p q ↦ node [p,q]
-  let opT := fun p q r ↦ node [p,q,r]
-  let affineRows : List (ℚ × E) :=
-    let k := opK h h
-    let l := opK h k
-    let m := opK h l
-    let n := opK k k
-    let L := opK h
-    let U := opJ h k h
-    let V := opJ k h h
-    let T := opJ h h h
-    [
-      (-12,L (L (L T))), (16,L (L U)), (-26,L (L V)),
-      (2,L (opK k T)), (4,L (opJ h l h)), (12,L (opJ h k k)),
-      (-18,L (opJ k k h)), (-6,L (opJ l h h)),
-      (12,opK k (L T)), (-16,opK k U), (26,opK k V), (-12,opK l T),
-      (24,opJ h m h), (-8,opJ h n h), (-4,opJ h l k),
-      (-32,opJ k l h), (9,opJ k k k), (12,opJ l k h),
-      (-22,opJ m h h), (14,opJ n h h)]
-  let higherRows : List (ℚ × E) :=
-    let k := opK h h
-    let U := opJ h h h
-    let V := opH h h h h
-    let W := opT h h h h h
-    [
-      (1/90,opK h W), (-1/45,opJ h h V), (7/180,opJ V h h),
-      (-1/180,opH h h h U), (1/60,opH h U h h),
-      (-1/45,opT h h h h k), (1/40,opT h h k h h)]
-
-  ((1 / 180 : ℚ) : ℝ) • (affineRows.map (fun q ↦ (q.1 : ℝ) • q.2)).sum +
-    (higherRows.map (fun q ↦ (q.1 : ℝ) • q.2)).sum
-
-def sixthTensor {d : ℕ}
-    (B : OMA.S_arxiv_2609_07551.Space d → OMA.S_arxiv_2609_07551.ConnectionTensor d)
-    (p h : OMA.S_arxiv_2609_07551.Space d) : OMA.S_arxiv_2609_07551.Space d :=
-  sixthValue (fun dirs u v ↦ symmetricJet B p dirs u v) h
-
-def quarticTensor {d : ℕ} (B : Space d → ConnectionTensor d) (p h : Space d) : Space d :=
-  2 • B p h ((fderiv ℝ B p h) h h) + 5 • (fderiv ℝ B p (B p h h)) h h -
-    4 • (fderiv ℝ B p h) h (B p h h)
-
-end MidpointCatalogJets
-
 namespace OMA.R_arxiv_2609_07551_R1_H2_R1_H2_R1_H1_R1_H2_R1
-open MidpointCatalogJets
 
-/-- Each point of a polynomial tensor path has a neighborhood on which the path
-is the restriction of a smooth symmetric field satisfying the two midpoint jet identities. -/
-def HasJetNeighborhoods {d : ℕ} (p w : Space d) (P : ℝ → ConnectionTensor d) : Prop :=
-  ∀ t : ℝ, ∃ (U : Set (Space d)) (G : Space d → ConnectionTensor d),
-    IsOpen U ∧ IsPreconnected U ∧ ContDiffOn ℝ ∞ G U ∧
-    (∀ y ∈ U, CubicSymmetric (G y)) ∧
-    (∀ y ∈ U, ∀ h : Space d, quarticTensor G y h = 0) ∧
-    (∀ y ∈ U, ∀ h : Space d, sixthTensor G y h = 0) ∧
-    ∀ᶠ s in 𝓝 t, p+s • w ∈ U ∧ G (p+s • w) = P s
-
-/-- Vanishing of the fourth derivative constructs a global polynomial extension of
-the line germ. The translated tensors satisfy the jet equations at every real parameter. -/
+/-- A fourth-order flat line germ extends to a polynomial path with local jet neighborhoods. -/
 def H1 : Prop :=
-  ∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),
-    IsOpen Ω → ContDiffOn ℝ ∞ B Ω → (∀ q ∈ Ω, CubicSymmetric (B q)) →
-    MidpointInvariant Ω B → ∀ (p : Space d) (s : ℝ), 0 < s → ball p s ⊆ Ω →
-    ∀ w : Space d, (∀ q ∈ ball p s,
-      let D := fun (F : Space d → ConnectionTensor d) (x : Space d) ↦ fderiv ℝ F x w
-      D (D (D (D B))) q = 0) → ∀ q ∈ ball p s, ∃ P : ℝ → ConnectionTensor d,
-      (∀ᶠ t in 𝓝 (0:ℝ), P t = B (q+t • w)) ∧
-      (∀ z : Space d, ∃ f : ℝ[X], ∀ t, f.eval t = inner ℝ (P t z z) z) ∧
-      HasJetNeighborhoods q w P
+  ∀ d : ℕ,
+    let E := Space d
+    let T := ConnectionTensor d
+    let sixth (G : E → T) (p h : E) :=
+      let X (s : List E) := (Fintype.card (Equiv.Perm (Fin s.length)) : ℝ)⁻¹ •
+        ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length G p (s.get ∘ π)
+      let K := X []
+      let J a := X [a]
+      let H a b := X [a,b]
+      let T a b c := X [a,b,c]
+      let k := K h h
+      let l := K h k
+      let m := K h l
+      let n := K k k
+      let L := K h
+      let U := J h k h
+      let V := J k h h
+      let t := J h h h
+      let v := H h h h h
+      let w := T h h h h h
+      let sum (r : List (ℚ × E)) := (r.map fun i ↦ (i.1 : ℝ) • i.2).sum
+      ((1/180 : ℚ) : ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),
+        (2,L (K k t)),(4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),
+        (12,K k (L t)),(-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),
+        (-4,J h l k),(-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +
+      sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),(1/60,H h t h h),
+        (-1/45,T h h h h k),(1/40,T h h k h h)] = 0
+    let germ (q w : E) (P : ℝ → T) := ∀ t : ℝ, ∃ (U : Set E) (G : E → T),
+      IsOpen U ∧ IsPreconnected U ∧ ContDiffOn ℝ ∞ G U ∧ (∀ y ∈ U, CubicSymmetric (G y)) ∧
+      (∀ y ∈ U, ∀ h : E,
+        let C := G y
+        let J := fderiv ℝ G y
+        2 • C h (J h h h) + 5 • J (C h h) h h - 4 • J h h (C h h) = 0) ∧
+      (∀ y ∈ U, ∀ h : E, sixth G y h) ∧ ∀ᶠ s in 𝓝 t, q+s • w ∈ U ∧ G (q+s • w) = P s
+    ∀ (Ω : Set E) (B : E → T), IsOpen Ω → ContDiffOn ℝ ∞ B Ω →
+      (∀ x ∈ Ω, CubicSymmetric (B x)) → MidpointInvariant Ω B →
+      ∀ (p : E) (s : ℝ), 0 < s → ball p s ⊆ Ω → ∀ w : E,
+      (let D (F : E → T) (q : E) := fderiv ℝ F q w
+       ∀ q ∈ ball p s, D (D (D (D B))) q = 0) → ∀ q ∈ ball p s, ∃ P : ℝ → T,
+        (∀ᶠ t in 𝓝 (0:ℝ), P t = B (q+t • w)) ∧
+        (∀ z : E, ∃ f : ℝ[X], ∀ t, f.eval t = inner ℝ (P t z z) z) ∧ germ q w P
 
-/-- A polynomial tensor path with local jet neighborhoods has constant value on the real line. -/
+/-- A polynomial tensor path with local midpoint jet neighborhoods is constant. -/
 def H2 : Prop :=
-  ∀ (d : ℕ) (p w : Space d) (P : ℝ → ConnectionTensor d),
-    (∀ z : Space d, ∃ f : ℝ[X], ∀ t, f.eval t = inner ℝ (P t z z) z) →
-    HasJetNeighborhoods p w P → ∀ t, P t = P 0
+  ∀ d : ℕ,
+    let E := Space d
+    let T := ConnectionTensor d
+    let sixth (G : E → T) (p h : E) :=
+      let X (s : List E) := (Fintype.card (Equiv.Perm (Fin s.length)) : ℝ)⁻¹ •
+        ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length G p (s.get ∘ π)
+      let K := X []
+      let J a := X [a]
+      let H a b := X [a,b]
+      let T a b c := X [a,b,c]
+      let k := K h h
+      let l := K h k
+      let m := K h l
+      let n := K k k
+      let L := K h
+      let U := J h k h
+      let V := J k h h
+      let t := J h h h
+      let v := H h h h h
+      let w := T h h h h h
+      let sum (r : List (ℚ × E)) := (r.map fun i ↦ (i.1 : ℝ) • i.2).sum
+      ((1/180 : ℚ) : ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),
+        (2,L (K k t)),(4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),
+        (12,K k (L t)),(-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),
+        (-4,J h l k),(-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +
+      sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),(1/60,H h t h h),
+        (-1/45,T h h h h k),(1/40,T h h k h h)] = 0
+    let germ (q w : E) (P : ℝ → T) := ∀ t : ℝ, ∃ (U : Set E) (G : E → T),
+      IsOpen U ∧ IsPreconnected U ∧ ContDiffOn ℝ ∞ G U ∧ (∀ y ∈ U, CubicSymmetric (G y)) ∧
+      (∀ y ∈ U, ∀ h : E,
+        let C := G y
+        let J := fderiv ℝ G y
+        2 • C h (J h h h) + 5 • J (C h h) h h - 4 • J h h (C h h) = 0) ∧
+      (∀ y ∈ U, ∀ h : E, sixth G y h) ∧ ∀ᶠ s in 𝓝 t, q+s • w ∈ U ∧ G (q+s • w) = P s
+    ∀ (p w : E) (P : ℝ → T),
+      (∀ z : E, ∃ f : ℝ[X], ∀ t, f.eval t = inner ℝ (P t z z) z) →
+      germ p w P → ∀ t, P t = P 0
 
 theorem main : H1 → H2 → OMA.R_arxiv_2609_07551_R1_H2_R1_H2_R1_H1_R1.H2 := by
   intro extend rigid d Ω B hΩ smooth symmetric midpoint p s hs sub w fourth q hq
