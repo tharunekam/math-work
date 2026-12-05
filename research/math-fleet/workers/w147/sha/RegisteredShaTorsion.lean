@@ -1,6 +1,7 @@
 import OMAStatements.S_wp_birch_and_swinnerton_dyer_conjecture
 import BSDResearch.FiniteCocycleOrbit
 
+open scoped Classical
 open WeierstrassCurve NumberField IsDedekindDomain
 open OMA.S_wp_birch_and_swinnerton_dyer_conjecture
 
@@ -18,6 +19,8 @@ theorem representative_annihilator (c : locallyTrivialCocycles E) :
   exact finiteRange_annihilator (fun σ => Affine.Point.map (W' := E) σ.toAlgHom)
     c.val c.property.2.1 hloc.range_finite
 
+/-- The pointwise scaling and completion witnesses follow the construction in
+@carterleffen's BSD/ShaTorsion library, used upstream in #142982 by @tugayabdulla. -/
 theorem locallyTrivial_nsmul
     (c : Field.absoluteGaloisGroup K → Affine.Point (E⁄(AlgebraicClosure K)))
     (V : Type*) [Field V] [Algebra K V] (n : ℕ) (h : locallyTrivial E c V) :
