@@ -1,6 +1,7 @@
 """Compute the least decimal difference for a triangular input in the complement of the archive."""
 import json
 import math
+import argparse
 from heapq import heappop, heappush
 from pathlib import Path
 
@@ -79,9 +80,16 @@ def minimum_outside(gaps):
 
 
 if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--prefix", type=Path, help="Merge a separately archived input-prefix census")
+    args = cli.parse_args()
     previous = json.loads((HERE.parent / "repdigit-neighborhoods" / "coverage.json").read_bytes())
     current = json.loads((HERE / "coverage.json").read_bytes())
     windows = previous["inclusive_disjoint_windows"] + current["inclusive_disjoint_windows"]
+    if args.prefix is not None:
+        prefix = json.loads(args.prefix.read_bytes())
+        windows.extend({"interval": row["inclusive_indices"], "hits": row["hits"]}
+                       for row in prefix["new_intervals"])
     gaps = remaining([tuple(map(int, row["interval"])) for row in windows])
     (value, n), prefixes, direct = minimum_outside(gaps)
     exact_hits = [list(map(int, hit)) for row in windows for hit in row["hits"]
