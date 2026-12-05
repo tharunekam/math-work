@@ -16,6 +16,8 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/CentralAbout.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/TwoOutside.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/CentralTwoOutside.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/OutlierRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/EvenNonAntipodal.lean
 permissions:
   contents: read
 concurrency:
@@ -105,7 +107,7 @@ jobs:
           done
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/PlanarGram lines/CollinearRare finite/FrequencyBudget finite/SaturatedEven symmetry/AntipodalRadii symmetry/AntipodalGeometry incidence/CentralAntipodalParity symmetry/CentralSaturation incidence/RareIsometry symmetry/CentralAbout symmetry/TwoOutside symmetry/CentralTwoOutside; do
+          for module in finite/PlanarGram lines/CollinearRare finite/FrequencyBudget finite/SaturatedEven symmetry/AntipodalRadii symmetry/AntipodalGeometry incidence/CentralAntipodalParity symmetry/CentralSaturation incidence/RareIsometry symmetry/CentralAbout symmetry/TwoOutside symmetry/CentralTwoOutside symmetry/OutlierRare symmetry/EvenNonAntipodal; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
