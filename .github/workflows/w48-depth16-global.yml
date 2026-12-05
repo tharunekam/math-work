@@ -20,6 +20,7 @@ env:
   GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
 jobs:
   exhaust:
+    if: ${{ !contains(github.event.head_commit.message, '[w48-idle-coordinator]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 85
     strategy:
@@ -33,7 +34,7 @@ jobs:
         run: python research/lefttosolve/Erdos41.erdos_41/depth16_global_optimize.py --shard ${{ matrix.shard }} --minutes 75
   tally:
     needs: exhaust
-    if: always()
+    if: ${{ always() && !contains(github.event.head_commit.message, '[w48-idle-coordinator]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:

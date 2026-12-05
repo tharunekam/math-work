@@ -63,16 +63,23 @@
     "depth15_seed.cpp": "af881e973f7508e87dde799ad98c527cab49e39d9dbe65b6fac47e9d2e4ee53f",
     "depth16_global_optimize.py": "dc33bbc16c0698720c11216d2c487716bb76ca513af90ff9cf52ecd7b63c4dec"
   },
-  "trigger": 3,
+  "trigger": 4,
   "resume_from": {
     "previous_run": "https://github.com/tharunekam/math-work/actions/runs/47528899753",
-    "reason": "The completed second shard checkpoint stopped at seed 16056/19438 after its bounded allocation. Continue every outstanding shard after its predecessor fully exits.",
     "checkpoint_positions_observed": [
-      5948,
+      7920,
       16056,
-      26209,
-      35078
+      27326,
+      36730
     ],
-    "pool_sha256": "b410bf9e36c0f86c6d774f7ff7ac45bccde9968ca71eb7f871e2a81cca0e7ae3"
+    "native_nodes_per_shard": [
+      8813417030,
+      7079069543,
+      8902765949,
+      8536680308
+    ],
+    "total_native_nodes": 33331932830,
+    "pool_sha256": "b410bf9e36c0f86c6d774f7ff7ac45bccde9968ca71eb7f871e2a81cca0e7ae3",
+    "reason": "All four predecessor search processes have exited. The old coordination group still holds an idle tally, and shard 3 was recovered from its uploaded Git commit. Retire the unstarted matrix before migrating concurrency to individual disjoint shards."
   }
 }
