@@ -13,7 +13,7 @@
     "other_workers_when_taken": 0,
     "online": true
   },
-  "checked_at": "2026-12-05T06:28:18Z",
+  "checked_at": "2026-12-05T06:50:34Z",
   "lean_research_receipt": {
     "run_id": 47488764893,
     "conclusion": "success",
@@ -72,12 +72,111 @@
       "source": "961dcf5f54b2f7f9bb8228395dea466b59cb255f",
       "path": "research/lefttosolve/mo-364725/nine-vertex-cyclic/PROOF.md"
     },
-    "additional_work": "See subsequent worker commits for other symmetries and asymmetric obstructions. These are finite computational certificates."
+    "additional_work": "See subsequent worker commits for other symmetries and asymmetric obstructions. These are finite computational certificates.",
+    "asymmetric_exchange": {
+      "commit": "3d45f3d3203bfc119ea25e7d372185db24f4b015",
+      "cases": 5275620,
+      "extendible": 132277,
+      "homology_exclusions": 5143343,
+      "method": "Independent raw signed-incidence replay of all seed-neighborhood cases."
+    },
+    "coprime_torsion_join": {
+      "commit": "1ae24ba5d7e44d7321531941111f1ee511274d20",
+      "file": "research/lefttosolve/mo-364725/acyclic-join/PROOF.md",
+      "vertices": 18,
+      "dimension": 7,
+      "forced_top_faces": 1225,
+      "extra_top_faces": 18223,
+      "actual_unit_minor": 1,
+      "method": "Multiple independent integer-determinant evaluations, including exact Bareiss on a 108×108 block after 1,117 singleton blocks. This is an explicit finite computational completion."
+    }
   },
   "inherited_credit": "The Lean proofs reuse W01's verified simplicial gluing lemma and canonical R1 and R2. Preserve W01's existing submission rights and credits.",
-  "remaining": "Prove or refute the unrestricted registered statement for an arbitrary integral-acyclic finite simplicial complex. In particular, the local criterion does not settle cofaces with three or more missing ridges. The signed simplicial matrix obstruction remains open.",
+  "remaining": "Prove or disprove the registered unrestricted statement. The 18-vertex torsion join has an actual integral completion. Priority now is the geometric realization criterion in canonical chains, exact formal coverage of the stronger paper theorem, and testing genuinely new candidate obstructions. Preserve the W01 contribution and avoid resubmitting old or narrower work.",
   "upstream": {
     "root_pr": null,
     "root_receipt": null
+  },
+  "subsequent_lean_receipt": {
+    "archive_commit": "71407041a19c2f90f302cdaba426f2f620775319",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47490466261",
+    "source_commit": "2f0ff7204451cd52d05be34283c4f361be20cb4f",
+    "sha256": "732884e9c40761693cb33ccc4ff29d7499c9ea3b6db933ef821686130117fa55",
+    "scope": "Complete registered conclusion in the special case where fewer than m−n candidate top faces have three or more missing ridges, for n≥2. Kernel-verified integral projection, sparse pivots, cone and basis-splitting lemmas also cover parts of the broader argument.",
+    "exports": [
+      "W112.Quantitative.extend_of_few_bad_cofaces",
+      "W112.Quantitative.lower_complete_of_few_bad",
+      "W112.oddCofaceCount",
+      "W112.oddCofaceCountAvoidingRidge",
+      "W112.RelativeChains.cycle_lift_iff",
+      "W112.RelativeChains.projected_boundary_lift",
+      "W112.RelativeChains.all_projected_coefficients",
+      "W112.splitIntegralBasisCoefficients",
+      "W112.CoverChains.unused_coordinate_unique",
+      "W112.CoverChains.fill_avoiding_ridges",
+      "W112.CoverChains.apex_unit_section"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sources": [
+      {
+        "file": "research/math-fleet/workers/w112/VertexExtension.lean",
+        "git_blob": "36f853259257b5ae9669c23c1c93504e2a4ddfd7",
+        "sha256": "13f39555c849b040ee395e8610c318f24dde9484c14666b6748bb6495ffd77e3"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/VertexLink.lean",
+        "git_blob": "3b63b8d2c75c18f94b8a30db54f700ab4a00eb1e",
+        "sha256": "beb0da7078589f0cb4ea43a00f8c1e805484813e99c2d7770de4cc18e0044b8b"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/SparseParity.lean",
+        "git_blob": "f9430814915bcf3dbd0356d166e62a874c98b688",
+        "sha256": "e7843f72a17ad842d8b66d223efd4b7d8287db0323a513cca6feb6d6e225706c"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/TwoMissingRidges.lean",
+        "git_blob": "fb6122d96032ad04097bd65b159b350dc05417bd",
+        "sha256": "1fa8cf372e5ecdf19a16445a7b35a38371bb15079b4bcffe0f17e827bce3699a"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/QuantitativeLower.lean",
+        "git_blob": "53df39b1d79ed84b795c4e7d61308f9ddc379eab",
+        "sha256": "141e1fcc5970f9e4da7857f3974e80e5fe7a4b29c5f1b4ff3ab5455dea747c3f"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/OddCofaceCount.lean",
+        "git_blob": "e760e23f135bb5871af7798a537c4163945d765e",
+        "sha256": "653e6ca38cb376245d5a7c80542a21857b6a212677c3449df97e732ff1438318"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/QuantitativeExtension.lean",
+        "git_blob": "fcf55291c563d2d035b4d79c64cafc073e63e558",
+        "sha256": "9e63be9c5ec5e2713cd85079923a56a55a2a9880ccf731ad4dfe6d58d94e4289"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/RelativeChains.lean",
+        "git_blob": "ea005e07b3a1f83d346f3dbffaaaabfe40e4a856",
+        "sha256": "dd7ce21347c897f61e782335379223c224c63718d04daeed4df8f91cfe3485b1"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/IntegralBasisLifting.lean",
+        "git_blob": "5711ecdaf96b68012fa8fda0ac3f78f31ce04e94",
+        "sha256": "eac2d8c7f7961b7fd5dc6f2c619c6c4cab677ed05661311d8819bfe3de64f120"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/CoverChains.lean",
+        "git_blob": "e2614a7dabe61fee8520e35c5971f54c898bd6d5",
+        "sha256": "05f42e01a5731efd25babe53c627c93430cc60a6a062fccca5f43c651a3b14bf"
+      }
+    ]
+  },
+  "mathematical_note": {
+    "commit": "db04117c23252267dd110ed1d346e765f839a9ae",
+    "file": "research/math-fleet/workers/w112/OddCofaceGap.md",
+    "scope": "Ordinary mathematical proof for a covering by unused ridges with a common outside vertex, and for at most 2(m−n−1) exceptional cofaces when m−n≥3. The full covering and second-support threshold have further Lean obligations."
   }
 }
