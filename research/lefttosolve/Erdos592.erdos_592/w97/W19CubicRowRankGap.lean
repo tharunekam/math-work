@@ -34,8 +34,8 @@ private theorem thin_row (G : SimpleGraph Host) (A : ℕ → Set Host) (j b k : 
     ∃ f : Row k → Host, StrictMono f ∧ range f ⊆ A j ∧
       ∀ i, i ≠ j → ∀ x ∈ A i, (range f ∩ neighborSection G (A j) x).Finite := by
   classical
-  letI : Countable (Row k) := tupleCountable Alphabet k
-  letI : Nonempty (Row b) := tupleNonempty Alphabet b
+  let : Countable (Row k) := tupleCountable Alphabet k
+  let : Nonempty (Row b) := tupleNonempty Alphabet b
   obtain ⟨d,hd⟩ := Erdos591Proof.fit (X := Row k ×ₗ Row b) (Y := A j)
     ((row_product k b).le.trans room)
   let e (z : Row k ×ₗ Row b) : Host := (d z).val
