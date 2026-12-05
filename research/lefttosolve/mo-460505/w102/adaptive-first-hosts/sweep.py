@@ -19,7 +19,7 @@ WORKFLOW='.github/workflows/w102-adaptive-first.yml'
 REF='refs/heads/research/math-fleet/w102'
 ORIGINAL='b64214ec2bc8459016e98b38bdd3a4be5cb333ce'
 DETECTOR='d394752bf23d0011f60b5ca5abad085be80d044b'
-GUARDS=[SCOPE+'/'+name for name in ('sweep.py','discover.mjs','replay.py')]+[WORKFLOW]
+GUARDS=[SCOPE+'/'+name for name in ('sweep.py','discover.mjs','replay.py','dynamic-frontier.json')]+[WORKFLOW]
 CASE_COUNT=4212
 STRIDE=8
 LANES=4
@@ -73,7 +73,10 @@ def run(lane):
          'excluded_one_based':[1,2,1405,1406,2809,2810]}
     with tempfile.TemporaryDirectory(prefix='w102-missing-line-') as td:
         tmp=Path(td)
-        for commit in (ORIGINAL,DETECTOR,cfg['fixed_commit']):
+        frontier=json.loads((HERE/'dynamic-frontier.json').read_bytes())
+        dynamic_commit='80543e5ea3bc4212ae1300648a6e770fd5a0ccea'
+        dynamic_file=PARENT+'/constructions/sample-227-fixed-seeds-independent-receipt.json'
+        for commit in (ORIGINAL,DETECTOR,cfg['fixed_commit'],dynamic_commit):
             git('fetch','--quiet','--depth=1','--no-tags','origin',commit)
             demand(rev('FETCH_HEAD')==commit,'Failed immutable checkout')
         src=tmp/'source';src.mkdir()
@@ -93,6 +96,19 @@ def run(lane):
                and fixed_result['signed_placements']==CASE_COUNT
                and fixed_result['unclassified_by_fixed_template']==4206
                and skip=={x['case_id'] for x in fixed_result['excluded']}, 'Wrong fixed-template manifest')
+        dynamic=json.loads(git('show',dynamic_commit+':'+dynamic_file).stdout)
+        eligible=frontier['eligible_one_based']
+        demand(frontier['source_commit']==dynamic_commit and dynamic['placements']==CASE_COUNT
+               and dynamic['order_sha256']==fixed_result['ordered_placements_sha256']
+               and eligible==sorted(set(eligible)) and len(eligible)==dynamic['unclassified']==1145
+               and set(eligible)<=set(range(1,CASE_COUNT+1)), 'Invalid dynamic frontier')
+        old_skip=skip
+        skip=set(range(1,CASE_COUNT+1))-set(eligible)
+        excluded_digest=sha256(json.dumps(sorted(skip),separators=(',',':')).encode()).hexdigest()
+        demand(old_skip<=skip and len(skip)==dynamic['excluded']==3067
+               and excluded_digest==dynamic['excluded_ids_sha256']==frontier['excluded_ids_sha256']
+               and dynamic['counts']=={'forced-nonnative-line-with-native-hole':3013,'first-seed-oversized':54},
+               'Invalid exclusion provenance or IDs')
         driver=runpy.run_path(str(src/'screen-one-bose-orbit.py'))
         base=tmp/'bare.json';base.write_bytes(binary(driver['make_base'](227)))
         tools,options=driver['options_after'](base,[])
@@ -115,6 +131,22 @@ def run(lane):
         key=sha256(binary(rules)).hexdigest()[:16]
         tip=fresh()
         completed={x.decode() for x in git('ls-tree','-r','--name-only','-z',tip,'--',SCOPE+'/results/'+key).stdout.split(b'\0') if x}
+        # Reuse any surviving-domain work finished by the six-exclusion pilot.
+        prior_root=SCOPE+'/results/1f4e0ccd581b3be8/'
+        prior={}
+        for entry in git('ls-tree','-r','--name-only','-z',tip,'--',prior_root).stdout.split(b'\0'):
+            if not entry:continue
+            name=entry.decode()
+            old=json.loads(git('show',tip+':'+name).stdout)
+            demand(old['original_commit']==ORIGINAL and old['detector_commit']==DETECTOR
+                   and old['source_blobs'][SCOPE+'/replay.py']==rules[SCOPE+'/replay.py']
+                   and old['source_blobs'][SCOPE+'/discover.mjs']==rules[SCOPE+'/discover.mjs'],
+                   'Different pilot algorithm')
+            for row in old['rows']:
+                i=row['case_one_based']
+                if i not in skip:
+                    demand(i not in prior,'Duplicated pilot case')
+                    prior[i]=(name,rev(tip+':'+name),row)
         deadline=time.monotonic()+39*60
         bounds=[(i,i+3) for i in range(1,17,4)]
         bounds.extend((i,min(CASE_COUNT,i+STRIDE-1)) for i in range(17,CASE_COUNT+1,STRIDE))
@@ -143,6 +175,16 @@ def run(lane):
                 data.write_bytes(binary({'placement':i,'defects':pairs}))
                 row={'case_one_based':i,'host':host,'projective_indices':[v,a],
                      'assigned_directed_differences':len(D),'table_sha256':sha256(binary(pairs)).hexdigest()}
+                if i in prior:
+                    name,blob,old_row=prior[i]
+                    demand(all(old_row.get(k)==v for k,v in row.items()),'Different pilot case identity')
+                    if old_row['status']=='EXCLUDED':
+                        demand(replay(D,old_row['certificate'])==old_row['obstruction'],'Pilot certificate failure')
+                    else:
+                        demand(old_row['status']=='UNRESOLVED' and 'reason' in old_row,'Unexpected pilot outcome')
+                    results.append({**old_row,'reused_receipt':name,'reused_receipt_blob':blob})
+                    print('case',i,'reused',blob,flush=True)
+                    continue
                 try:
                     proc=subprocess.run(['node','--max-old-space-size=2304',str(HERE/'discover.mjs'),str(detector),str(data)],
                                         timeout=75,capture_output=True,check=True)
@@ -162,7 +204,8 @@ def run(lane):
             receipt={'first_case':start,'last_case':end,'original_commit':ORIGINAL,'detector_commit':DETECTOR,
                      'fixed_commit':cfg['fixed_commit'],'fixed_sha256':cfg['fixed_sha256'],'source_blobs':rules,
                      'trigger_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],
-                     'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'fixed_excluded_in_interval':sorted(skip.intersection(range(start,end+1))),
+                     'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'dynamic_reference':dynamic_commit,'dynamic_excluded_ids_sha256':excluded_digest,
+                     'previously_excluded_in_interval':sorted(skip.intersection(range(start,end+1))),
                      'rows':results,'ambient_completion_proved':False}
             commit=append_receipt(path,binary(receipt),tmp)
             print('PUBLISHED',commit,path,flush=True)
