@@ -1,5 +1,5 @@
 {
-  "observed_at": "2026-12-05 09:40:15 UTC",
+  "observed_at": "2026-12-05 09:46:47 UTC",
   "status": "READY_FOR_PUBLISH",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2",
   "author_worker": "w22",
@@ -118,9 +118,53 @@
     "ready_manifest": "verification/oma-publication/ready.json",
     "ready_manifest_blob": "f1095687635aeaf673bb78903257816ead67ffd0",
     "exact_manifest_entries": 5,
-    "observed_signed_receipt": null,
+    "observed_signed_receipt": {
+      "url": "https://lefttosolve.com/api/submissions/ee0d993dcf6b58b090e22c1d",
+      "submission": "ee0d993dcf6b58b090e22c1d",
+      "authenticated_handle": "tharunekam",
+      "successful_signature_command": "ssh-keygen -Y check-novalidate -n lefttosolve-submit -s SIGNATURE < MANIFEST",
+      "public_key_fingerprint": "SHA256:BPZ5tShDqMW9LvLWz0IW851Kb0ov3jOdU8JFh5Et+Mc",
+      "sha256_and_git_blob_match": true,
+      "entries": [
+        {
+          "path": "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H1.lean",
+          "seq": 36119,
+          "receivedAt": "2026-12-05T08:21:45.735Z",
+          "submission": "ee0d993dcf6b58b090e22c1d",
+          "state": "queued",
+          "gitBlob": "85e49e568e54eb193d49ffe2cb77d900190603ea",
+          "sha256": "58ce6ecef7165f13ff9256c2386515f92ae303b93fb816e1b68cfde7db74c247",
+          "entryHash": "731e7f58e049b0cf89ce386fa2abd74e82708c500ec5fb51a9c23d1df4f4f2f8"
+        },
+        {
+          "path": "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H2.lean",
+          "seq": 36120,
+          "receivedAt": "2026-12-05T08:21:45.735Z",
+          "submission": "ee0d993dcf6b58b090e22c1d",
+          "state": "queued",
+          "gitBlob": "ccfb7238f765cc6f367d0f1c2a57a55a45750d8f",
+          "sha256": "1568425b3909ac1f143e5f0b77762cd8d76b9b23f95299629bfabf58bc8991bd",
+          "entryHash": "78f3a1eb93e060ecaf8e2c433a0266d1a4f128a08a5db0eaf7a283bb8c5265f3"
+        },
+        {
+          "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+          "seq": 36123,
+          "receivedAt": "2026-12-05T08:21:45.735Z",
+          "submission": "ee0d993dcf6b58b090e22c1d",
+          "state": "queued",
+          "gitBlob": "8b27b5f96aae0c683950b138ec82bb9fb7c55cd7",
+          "sha256": "97c0641b4641363f839e3c34c8413d240203676da76c5b5e5c9c231cbf052695",
+          "entryHash": "4697c3295bf1a6049b159884e8d4f5c8a953591bc9055d4095e15c946c6b3b07"
+        }
+      ]
+    },
     "observed_upstream_pr": null,
-    "priority_checks": "The live pending and signed earliest indexes return empty maps for all five actual paths. GitHub's all-state exact head and per-path searches return zero matching PRs.",
-    "delivery": "GitHub rejected PR creation with HTTP 403 Resource not accessible by integration. A subsequent head search found zero PRs. The authenticated local Brave comparison returned HTTP 500 before the PR form. The existing merged publisher intake contains every exact source and receipt with W22 attribution."
+    "priority_checks": "Individual and grouped GET /api/queue?view=earliest&paths=... without account filters return the reduction, H1 and H2. The H3 and H4 queries return empty earliest maps. The earlier account-filtered request omitted the submitter's own entries.",
+    "delivery": "The reduction and proofs H1 and H2 are signed and queued under the original W22 hashes. The verified H3 and H4 inputs are registered in the merged intake and await signed receipts. The connector returned HTTP 403 and the authenticated Brave comparison returned HTTP 500 before showing a pull request form. Recheck the unfiltered per-path signed and pull-request indexes before filing only outstanding paths.",
+    "prior_signed_reconciliation": "https://github.com/tharunekam/math-work/blob/238d5e5ff00602226ff86ad9e831b13dfe705840/verification/oma-publication/reconciliation/2026-12-05/w22-w50-signed-delivery.json",
+    "outstanding_signed_paths": [
+      "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean",
+      "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean"
+    ]
   }
 }
