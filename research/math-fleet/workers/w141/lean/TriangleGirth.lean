@@ -45,7 +45,17 @@ theorem no_three_triangles_at (noFour : ¬ cycleGraph 4 ⊑ G)
     (va : v ∈ a.val) (vb : v ∈ b.val) (vc : v ∈ c.val) : False := by
   classical
   have many : (trianglesAt ({a, b, c} : Finset (TriangleNode G)) v).card = 3 := by
-    simp [trianglesAt, va, vb, vc, ab, ac, bc]
+    have same : trianglesAt ({a, b, c} : Finset (TriangleNode G)) v = {a, b, c} := by
+      ext t
+      rw [mem_trianglesAt]
+      constructor
+      · exact And.left
+      · intro ht
+        refine ⟨ht, ?_⟩
+        simp only [Finset.mem_insert, Finset.mem_singleton] at ht
+        rcases ht with rfl | rfl | rfl <;> assumption
+    rw [same]
+    simp [ab, ac, bc]
   have bound := triangle_pair_capacity G noFour ({a, b, c} : Finset (TriangleNode G)) v
   rw [many] at bound
   omega

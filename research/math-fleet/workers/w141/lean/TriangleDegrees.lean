@@ -74,7 +74,13 @@ theorem selected_triangle_incidences {V : Type*} {G : SimpleGraph V}
       ext v
       simp [and_comm]
     _ = ∑ v ∈ U, ∑ t ∈ nodes, if v ∈ t.val then 1 else 0 := Finset.sum_comm
-    _ = _ := by simp only [trianglesAt, Finset.card_filter]
+    _ = _ := by
+      simp only [trianglesAt, Finset.card_filter]
+      apply Finset.sum_congr rfl
+      intro v _
+      apply Finset.sum_congr rfl
+      intro t _
+      by_cases member : v ∈ t.val <;> simp [member]
 
 /-- The sum of intersection degrees plus the global count of private vertices is
 three times the number of triangles. Together with the vertex incidence count
