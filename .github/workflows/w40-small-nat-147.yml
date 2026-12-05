@@ -1,0 +1,124 @@
+name: W40 bounded small natural rank tape verification
+on:
+  push:
+    branches: [research/w40-peer-small-nat-147-20261205]
+    paths: [.github/workflows/w40-small-nat-147.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+      WORLD: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board
+      EXPERIMENT: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/peer-small-nat-147
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/row-cache/hosted.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/peer-small-nat-147/
+      - name: Install pinned compiler and validate the original input bytes
+        run: |
+          set -euo pipefail
+          script="$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum --check
+          sh "$script" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          mkdir -p results
+          node "$EXPERIMENT/generate.js" "$WORLD/minimal147/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean" results
+          python3 "$EXPERIMENT/repair_witness.py" "$WORLD/witness-tape/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean" results/repaired-witness.lean | tee results/repaired-witness.sha256
+      - name: Kernel-check all 147 stage equalities and compare three exact physical transitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import sys, os, time, json, subprocess, re, hashlib
+          from pathlib import Path
+          world=Path(os.environ["WORLD"]).resolve()
+          sys.path.insert(0,str(world/"row-cache"))
+          import hosted
+          stage=Path("results").resolve()
+          lean=subprocess.check_output(["elan","which","lean"],text=True).strip()
+          assert subprocess.check_output([lean,"--version"],text=True).strip()==hosted.VERSION
+          opts=hosted.OPTIONS
+          env=dict(os.environ,LEAN_PATH=str(stage))
+          receipts=[]
+          def build(name,source=None):
+              path=stage/(name+".lean")
+              if source is not None: path.write_text(source)
+              cmd=[lean,"-j1","-DElab.async=false","-s","131072","-o",name+".olean",path.name]
+              before=time.monotonic()
+              run=subprocess.run(cmd,cwd=stage,env=env,capture_output=True,text=True)
+              result=dict(module=name,seconds=round(time.monotonic()-before,3),exit_code=run.returncode,command=cmd,
+                  source_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),stdout=run.stdout,stderr=run.stderr)
+              if not run.returncode:
+                  result["olean_sha256"]=hashlib.sha256((stage/(name+".olean")).read_bytes()).hexdigest()
+              receipts.append(result)
+              hosted.dump(stage/"kernel-checks.json",receipts)
+              print(name,result["seconds"],run.returncode,flush=True)
+              if run.returncode or run.stderr or "warning:" in run.stdout or "sorryAx" in run.stdout:
+                  raise ValueError(name+": "+run.stdout[-2000:]+run.stderr[-2000:])
+              return result
+          for mode in ["Original","SmallNat"]: build("Tape"+mode)
+          for start in range(0,147,7):
+              name="RankEq"+str(start)
+              src="import TapeOriginal\nimport TapeSmallNat\nnamespace "+name+"\n"
+              for j in range(start,min(start+7,147)):
+                  src+=opts+f"theorem at{j} : W40TapeSmallNat.piece {j} = W40TapeOriginal.piece {j} := by decide +kernel\n"
+              src+="end "+name+"\n#print axioms "+name+".at"+str(start)+"\n"
+              build(name,src)
+          hosted.restore(stage)
+          original=(world/"minimal147"/"Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean").read_text()
+          start=original.index("private def rank0 : Array Nat")
+          end=original.index("def read (j : Nat)",start)
+          mapping=original[start:end]
+          build("RankPin","import Common\nnamespace RankPin\n"+mapping+"\nend RankPin\n")
+          # Compare all 8779 rank-to-geometric-record indices with the restored seed's common module.
+          for base in range(0,8779,512):
+              count=min(512,8779-base)
+              name=f"MapEq{base}"
+              src="import RankPin\n"+opts+f"theorem {name}.same : (List.range {count}).all (fun i => RankPin.original ({base}+i) == W40Joint.original ({base}+i)) = true := by decide +kernel\n#print axioms {name}.same\n"
+              build(name,src)
+          times=[]
+          for i in range(3):
+              row={"stage":i}
+              order=["Original","SmallNat"] if i%2==0 else ["SmallNat","Original"]
+              for mode in order:
+                  name=f"{mode}Board{i}"
+                  old="W40DisjointInitial.normalized" if i==0 else f"{mode}Board{i-1}.board.val"
+                  src=f"import Tape{mode}\nimport DisjointInitial\n"
+                  if i: src+=f"import {mode}Board{i-1}\n"
+                  src+=f"namespace {name}\nopen W40PackedBoard\n"+opts
+                  src+=f"def board : {{b : Board // sweep ((W40Tape{mode}.span {i} 1).map W40Joint.read) ((1 <<< 17329)-1) {old} = b}} := by\n  refine ⟨?v,?same⟩\n  case same => conv => lhs; reduce\nend {name}\n#print axioms {name}.board\n"
+                  row[mode]=build(name,src)["seconds"]
+              name=f"BoardEq{i}"
+              build(name,f"import OriginalBoard{i}\nimport SmallNatBoard{i}\n"+opts+f"theorem {name}.same : OriginalBoard{i}.board.val = SmallNatBoard{i}.board.val := by rfl\n#print axioms {name}.same\n")
+              times.append(row)
+          hosted.dump(stage/"comparison.json",dict(lean=hosted.VERSION,stages=147,rank_checks=35161,geometric_mapping_checks=8779,physical_stages=times,official_single_file_verdict=False))
+          PY
+      - name: Retain exact inputs and kernel receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-small-nat-147-${{ github.sha }}
+          path: |
+            results/*.json
+            results/*.lean
+            results/*.sha256
+            results/RankEq*.olean
+            results/MapEq*.olean
+            results/Tape*.olean
+            results/BoardEq*.olean
+          if-no-files-found: warn
+          retention-days: 30
