@@ -49,6 +49,10 @@ dest=formal/(imports.replace('.','/')+'.lean')
 shutil.copyfile(canonical/target,dest)
 run(['lake','build',imports],formal,'build-measured-reduction')
 base=(bridge/'W40SemanticBase.lean').read_text()
+# Keep the imported W40 bytes intact and add the audit module's documentation after all imports.
+head, separator, body = base.partition('\n\nnamespace W40Coloring\n')
+assert separator and all(line.startswith('import ') for line in head.splitlines() if line.strip())
+base = head + '\n\n/-! Kernel audit of the exact W138 conditional leaf interface. -/' + separator + body
 rows=[]
 for case in manifest['leaves']:
     leaf=case['hypothesis']
