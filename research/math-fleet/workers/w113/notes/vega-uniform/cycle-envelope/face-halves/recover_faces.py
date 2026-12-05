@@ -123,7 +123,35 @@ def main():
         imports = re.findall(r'^import\s+(\S+)\s*$',text,re.M)
         decls = re.findall(r'^#print axioms ([\w.]+)\s*$',text,re.M)
         pending[name] = (source,imports,decls)
-    supplements = rt.complete_mathlib(env,{imp for _,imports,_ in pending.values() for imp in imports})
+    inherited = {imp for name in recovered for imp in re.findall(
+        r'^import\s+(\S+)\s*
+    for name,(source,imports,decls) in pending.items():
+        assert all(imp in accepted or imp not in ORDER for imp in imports), name
+        shutil.copyfile(source, FORMAL / source.name)
+        entry = native.compile_module(env,name,decls)
+        shutil.copyfile(FORMAL / (name + '.olean'),OUT / (name + '.olean'))
+        accepted[name] = entry
+        original.write_json(OUT / 'modules.json',{'accepted':accepted,'errors':{}})
+        print(name,'ACCEPTED',entry['olean_sha256'],flush=True)
+
+    final = accepted['FaceHalfComplete']
+    assert original.TARGET in final['axioms'] and len(accepted) == 118
+    original.write_json(OUT / 'accepted-every-original-two-pentagon-face.json',{
+        'native_exit':0,'theorem':original.TARGET,'workflow_commit':os.environ['GITHUB_SHA'],
+        'original_run':47552568543,'original_head':ORIGINAL,'original_zip_sha256':DIGEST,
+        'original_bridge_object':native.BRIDGE,'formal':it.FORMAL_REV,'mathlib':rt.MATHLIB,
+        'source_registry_sha256':REGISTRY,'modules':len(accepted),'recovered':len(recovered),
+        'rechecked':list(pending),'corrections':repairs,'supplements':supplements,
+        'unordered_faces':2145,'typed_diagonals':66,'subtriangles_on_distinct_faces':2147,
+        'independent_exact_computation':read(OUT / 'original-integer-check.json'),'native_root':final})
+    print(original.TARGET,final['axioms'][original.TARGET],flush=True)
+
+
+if __name__ == '__main__':
+    main()
+,(FORMAL / (name + '.lean')).read_text(),re.M)}
+    needed = {imp for _,imports,_ in pending.values() for imp in imports}
+    supplements = rt.complete_mathlib(env,needed | inherited)
     for name,(source,imports,decls) in pending.items():
         assert all(imp in accepted or imp not in ORDER for imp in imports), name
         shutil.copyfile(source, FORMAL / source.name)
