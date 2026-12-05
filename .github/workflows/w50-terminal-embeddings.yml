@@ -58,5 +58,5 @@ jobs:
           export -f check_one
           xargs -P 2 -n 1 bash -ec 'check_one "$1"' _ < "$RUNNER_TEMP/terminal/terminal-modules.txt"
           check_one AllTerminalRows
-          rg "Erdos132.Coverage.Terminal.All.count" AllTerminalRows.log
-          rg "Erdos132.Coverage.Terminal.All.all_witnesses" AllTerminalRows.log
+          grep -F "Erdos132.Coverage.Terminal.All.count" AllTerminalRows.log
+          grep -F "Erdos132.Coverage.Terminal.All.all_witnesses" AllTerminalRows.log
