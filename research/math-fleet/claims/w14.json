@@ -1,35 +1,62 @@
 {
   "worker": "w14",
   "branch": "research/math-fleet/w14",
-  "run_id": "w14-cross-leaf-20261205t0545z",
+  "run_id": "w14-axis-20261205t0710z",
   "status": "IN_PROGRESS",
   "problem_id": "MagicSquares.exists_semi_magic_square_cubes",
   "problem_url": "https://lefttosolve.com/p/MagicSquares.exists_semi_magic_square_cubes",
   "timestamp": "2026-12-04T06:02:00Z",
-  "expires_at": "2026-12-05T07:15:42.000Z",
+  "expires_at": "2026-12-05T07:40:00Z",
   "claim_issue": "https://github.com/tharunekam/math-work/issues/57",
   "prior_claim": "research/math-fleet/cube-square-20261204",
   "same_problem_migration": true,
-  "heartbeat_at": "2026-12-05T05:45:42Z",
-  "checkpoint": 32,
+  "heartbeat_at": "2026-12-05T07:10:00Z",
+  "checkpoint": 34,
   "execution_status": "IN_PROGRESS",
-  "foreground_active": true,
-  "run_path": "research/math-fleet/workers/w14/runs/w14-cross-leaf-20261205t0545z",
-  "previous_run": "w14-leaf-20261205t0448z",
-  "resumed_from": "55aba194f7ac76b82c5f94f397f2889a60e001cd",
+  "foreground_active": false,
+  "run_path": "research/math-fleet/workers/w14/runs/w14-axis-20261205t0710z",
+  "previous_run": "w14-cross-leaf-20261205t0545z",
+  "resumed_from": "56d2d6a3282c14fd92d9d980f9a962a5e0762ccd",
   "next_action": "Join leaf-centered graph to checkpoint31 and archived edges; seek third independent directions on the 56 new twist cube classes or target cross-leaf intersections. No triangle in current finite search.",
   "active_subtasks": [
-    "Merge the checkpoint 30–32 ratio graphs and test cross-family cube constraints exactly."
+    "Construct and test new integer equal-gap rectangle families using modular axis restrictions."
   ],
   "current_checkpoint": {
-    "number": 32,
-    "parent_commit": "764a8a6d6274572d240acc98a2b29a2a4ce6a39a",
-    "manifest_path": "research/magic-cubes/20261204/root/leaf32/CHECKPOINT32.json",
-    "manifest_sha256": "61eee5a1780887ec8a8151a8d2837902910780f5a5e6d6a94eeb072b92b561e1",
-    "prior_full_checkpoint": {
-      "number": 15,
-      "commit": "97b3be5b9378905a3242d1e0d27cbf0cafdb7050",
-      "manifest_sha256": "5e82d175a1c21a7f3017438392bf1fa0219e7126d33a154044a58f12d8545d80"
+    "number": 34,
+    "previous_checkpoint": 33,
+    "manifest_path": "research/magic-cubes/20261204/root/fullwedges34/CHECKPOINT34.json",
+    "manifest_sha256": "ef1649db77d327a0d317583aecc7e2c5396b68cf65ea0247c80795791cc3429e",
+    "exact_arithmetic": {
+      "coefficient_bound": 3,
+      "graph_vertices": 622020,
+      "graph_edges": 536612,
+      "scope": "All two-edge and simple three-edge paths in the checkpoint 34 rational graph.",
+      "two_edge": {
+        "count": 38591538,
+        "nonpositive": 11371565,
+        "positive_noncubes": 27219973,
+        "positive_cube_closures": 0,
+        "source": "research/magic-cubes/20261204/root/fullwedges34/exact-3.json"
+      },
+      "three_edge": {
+        "count": 1890127,
+        "nonpositive": 98638,
+        "positive_noncubes": 1791489,
+        "positive_cube_closures": 0,
+        "source": "research/magic-cubes/20261204/root/fullwedges34/path-exact-3.json"
+      }
+    },
+    "auxiliary_lean": {
+      "source": "research/magic-cubes/20261204/root/crossleaf33/lean/CubeGridResidueCollision.lean",
+      "source_commit": "bb526cd0e8726da7dd49669fc8f8fe30f072d9fe",
+      "receipt": "research/magic-cubes/20261204/root/crossleaf33/lean/receipt.json",
+      "receipt_commit": "b9d9d4f89ef1dcc649223f57f82812f0ff38eac1",
+      "hosted_job": "https://github.com/tharunekam/math-work/actions/runs/47487787897/job/145573345983",
+      "theorems": [
+        "CubeGridResearch.ResidueCollision.local_bounds",
+        "CubeGridResearch.ResidueCollision.axes"
+      ],
+      "result": "For moduli 4, 7, 9, and 13, three distinct cubic residues along one axis of an additive cube grid force the other axis to be constant modulo the same modulus."
     }
   },
   "root_solved": false,
