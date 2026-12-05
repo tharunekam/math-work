@@ -49,7 +49,7 @@ private theorem quarter_order : L =Θ[atTop] F (1 / 4) := by
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg lhs, abs_of_nonneg rhs]
     calc
       L n = (c * (L n * d)) / (c * d) := by
-        field_simp [hc.ne', d_pos.ne'] <;> ring
+        field_simp [hc.ne', d_pos.ne']
       _ ≤ F (1 / 4) n / (c * d) := div_le_div_of_nonneg_right low hcd.le
       _ = _ := by ring
   · apply isBigO_iff.mpr
@@ -117,22 +117,24 @@ private theorem endpoint_bigO_iff :
     have hl : 0 ≤ L n := Real.sqrt_nonneg _
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hl,
       abs_of_nonneg (by linarith : 0 ≤ F 0 n)]
-    exact H.trans (by nlinarith [mul_nonneg (Nat.cast_nonneg D : 0 ≤ (D : ℝ))
-      (sub_nonneg.mpr hf)])
+    have hprod : 0 ≤ (D : ℝ) * (F 0 n - 1) :=
+      mul_nonneg (Nat.cast_nonneg D) (sub_nonneg.mpr hf)
+    nlinarith only [H, hprod]
 
 /-- The mixed zero/positive comparison for triples holds if and only if the
 diagonal two-colour triple Ramsey number admits a quadratic exponent bound. -/
 theorem mixed_pair_iff_quadratic_ramsey :
     (F 0 =Θ[atTop] F (1 / 4)) ↔
       ∃ C K : ℕ, ∀ k ≥ K, Combinatorics.hypergraphRamsey 3 k ≤ 2 ^ (C * (k + 1)) ^ 2 := by
-  rw [triples_ramsey_envelope_iff_real_endpoint, ← endpoint_bigO_iff]
-  constructor
-  · intro h
-    exact quarter_order.1.trans h.2
-  · intro h
-    refine ⟨isBigO_iff.mpr ⟨1, Filter.Eventually.of_forall (fun n => ?_)⟩,
-      quarter_order.2.trans h⟩
-    simpa only [F, Real.norm_natCast, one_mul] using zero_le_quarter n
+  have orders : (F 0 =Θ[atTop] F (1 / 4)) ↔ L =O[atTop] F 0 := by
+    constructor
+    · intro h
+      exact quarter_order.1.trans h.2
+    · intro h
+      refine ⟨isBigO_iff.mpr ⟨1, Filter.Eventually.of_forall (fun n => ?_)⟩,
+        quarter_order.2.trans h⟩
+      simpa only [F, Real.norm_natCast, one_mul] using zero_le_quarter n
+  exact orders.trans (endpoint_bigO_iff.trans triples_ramsey_envelope_iff_real_endpoint.symm)
 
 end Erdos161TripleCriterion
 
