@@ -40,3 +40,28 @@ gives \(n<9^{10\cdot25^k}\), hence the selected \(m\) satisfies
 \(T(m)\) for a selected target, obtaining a suitable alternative exponent,
 or using the pure-power terms in the exact normal form remains necessary
 for an unconditional conclusion about an arbitrary \(n\) in these classes.
+
+## Paper corollary for odd and even valuations
+
+Let \(T_e(m)\) assert \(m=5^e v^2+x^2+y^2\), where \(v=2^c5^d\) and
+\(e\in\{0,1\}\). Write \(P(m)\) for the same condition with \(e=d=0\).
+The checked binary-norm cancellation gives
+\[
+T_1(5m)\iff T_0(m),\qquad T_0(5m)\iff P(5m)\lor T_1(m).
+\]
+For the first identity, cancel 5 from the total and its offset. For the
+second, split at \(d=0\). Every positive \(d\) writes \(v=5w\) with
+\(w=2^c5^{d-1}\). Cancelling 5 from the total and \(25w^2\) leaves offset
+\(5w^2\), and both steps reverse.
+
+For every \(r\ge0\), this gives
+\[
+T_0(5^r m)\iff T_{r\bmod2}(m)\ \lor\
+  \exists j\in\{1,\ldots,r\},\quad j\equiv r\pmod2,\quad P(5^j m).
+\]
+When \(r=0\) the second alternative is empty. For \(r=1\) the alternatives
+are \(T_1(m)\) and \(P(5m)\). Increasing \(r\) by two preserves the core
+and adds precisely the outer branch \(P(5^{r+2}m)\) by the two identities.
+Choosing \(5\nmid m\) yields the formula at the full 5-adic valuation of
+the positive ternary target. This odd-valuation formulation is a paper
+deduction from the kernel-checked cancellation.
