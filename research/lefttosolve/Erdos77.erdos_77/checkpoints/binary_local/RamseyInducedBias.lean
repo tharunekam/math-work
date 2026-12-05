@@ -112,7 +112,58 @@ theorem induced_sum_lower {n : Nat} (hn : 0<n) (a : Nat → Nat → Int) (g : In
   rw [totaly,totaly2] at bound
   exact energy_to_bias (by omega) root bound
 
+/-- Restricted signed row sum with the row's own column excluded. -/
+def offdiag (n : Nat) (a : Nat → Nat → Int) (v : Nat → Int) (i : Nat) : Int :=
+  total n (fun j => if i=j then 0 else a i j*v j)
+
+theorem row_split {n : Nat} (a : Nat → Nat → Int) (v : Nat → Int) {i : Nat} (hi : i<n) :
+    correlation n a v i=offdiag n a v i+a i i*v i := by
+  have pt (j : Nat) (_ : j<n) : a i j*v j =
+      (if i=j then 0 else a i j*v j)+(if i=j then a i i*v i else 0) := by
+    by_cases h : i=j
+    · subst j; simp
+    · simp [h]
+  have h:=total_congr pt
+  rw [total_add,total_single,if_pos hi] at h
+  exact h
+
+/-- If every selected row has off-diagonal sum at most B, a nonempty subset
+has cardinality 2s ≤ n+g(B+1). The unit allowance comes from the diagonal. -/
+theorem order_under_offdiag_cap {n : Nat} (hn : 0<n) (a : Nat → Nat → Int) (g B : Int)
+    (gp : 0≤g) (root : g*g=(n:Int)) (col : ∀ j, j<n → total n (fun i => a i j)=g)
+    (gram : ∀ i, i<n → ∀ j, j<n →
+      total n (fun x => a x i*a x j)=if i=j then (n:Int) else 0)
+    (diag : ∀i, i<n → a i i≤1) (v : Nat → Int) (mask : ∀i, i<n → v i=0 ∨ v i=1)
+    (nonempty : 0<total n v) (cap : ∀i, i<n → v i=1 → offdiag n a v i≤B) :
+    2*total n v ≤ (n:Int)+g*(B+1) := by
+  let s:=total n v
+  let e:=inducedSum n a v
+  have low : s*(2*s-(n:Int))≤g*e := induced_sum_lower hn a g root col gram v mask
+  have up : e≤(B+1)*s := by
+    calc
+      _ ≤ total n (fun i => (B+1)*v i) := by
+        apply sum_mono
+        intro i hi
+        rcases mask i hi with h|h
+        · rw [h,Int.zero_mul,Int.mul_zero]
+          exact Int.le_refl _
+        · have split:=row_split a v hi
+          have bound:=cap i hi h
+          have diagonal:=diag i hi
+          rw [h,Int.mul_one] at split
+          rw [h,Int.one_mul,Int.mul_one]
+          omega
+      _ = _ := total_scale n _ v
+  have scaled:=Int.mul_le_mul_of_nonneg_left up gp
+  have eq : g*((B+1)*s)=s*(g*(B+1)) := by rw [←Int.mul_assoc,Int.mul_comm _ s]
+  rw [eq] at scaled
+  have left:=cancel_pos (Int.le_trans low scaled) nonempty
+  omega
+
 end Erdos77InducedBias
 
 #print axioms Erdos77InducedBias.sum_square_bound
 #print axioms Erdos77InducedBias.induced_sum_lower
+
+#print axioms Erdos77InducedBias.row_split
+#print axioms Erdos77InducedBias.order_under_offdiag_cap
