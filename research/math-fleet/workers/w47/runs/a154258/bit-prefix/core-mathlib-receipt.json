@@ -1,0 +1,16 @@
+Pinned Mathlib-to-core equivalence for the registered A154258 representation
+Source Git blob: 7904e74f1e3b90966f1de2cc464b26ce1f995c16
+Source SHA256: 262e418111fbcd4d40b6e2cf65111a57315a24ab56c8c6bab683a737f2b321b8
+CorePrefix.lean Git blob: c76e0f6e2a08ae534fd21958a787f4cc39756ff8
+formal-conjectures: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+project=/workspace/scratch/09373218be96/lean-audit/fc
+export LEAN_PATH="research/bit-prefix:research/prime-mask:$project/.lake/build/lib/lean"
+for dep in "$project"/.lake/packages/*/.lake/build/lib/lean; do LEAN_PATH="$LEAN_PATH:$dep"; done
+/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean -j1 -DautoImplicit=false --root=research/bit-prefix -o research/bit-prefix/CoreMathlib.olean research/bit-prefix/CoreMathlib.lean
+Exit status: 0
+Complete stdout/stderr:
+'A154258.Bits.Core.fibPair_eq' depends on axioms: [propext, Quot.sound]
+'A154258.Bits.Core.prime_iff_unit_factors' depends on axioms: [propext]
+'A154258.Bits.Core.represents_iff_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
