@@ -1,0 +1,108 @@
+{
+  "kind": "isolated_kernel_profile",
+  "profile": "lower-endpoint",
+  "target": "oeis-a214294",
+  "profile_passed": false,
+  "full_root_accepted": false,
+  "official_tools_check_sh_run": false,
+  "evidence_commit": "0c54ddb55d16345dfa2eeea86463c25b3126f2ab",
+  "checker_sha256": "82d567ba686255adb11407c9a980a1b7123a40790f7c14871b0e3bf5cd52464b",
+  "modules": [
+    {
+      "module": "Compact33",
+      "source_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580",
+      "olean_sha256": "8161a5b9560c64d58fc6c17c24461ccccced6c45f69a02afd92340bcd291467f"
+    },
+    {
+      "module": "GeometryTransfer",
+      "source_sha256": "e507e1bf3567daa84e3ed90cd1db368b1e9b937f841df9caf81e600c7a17b498",
+      "olean_sha256": "457d133ff2a54fd424b7b6c81bce769571fe577f6c4d76c887238fae82d8276b"
+    },
+    {
+      "module": "BitTransfer",
+      "source_sha256": "854f61cb767b10c446058d2b63791abbe750cb71e76466c93b55a2dad3387047",
+      "olean_sha256": "8b65248b36605a51a694622b4266af95f0bbc7776a9e90c3228d1ddf43d081ad"
+    },
+    {
+      "module": "LowerTransfer",
+      "source_sha256": "9052f048be60f31a5b830a17e224c030cd2c094884ee20334bb00b0ef02d5186",
+      "olean_sha256": "2a7128dada19ddfeb2c30586511cfcd26bae63007eb27b720689d8c167f1cdb5"
+    },
+    {
+      "module": "LowerBand",
+      "source_sha256": "be83fa1086cebd248752aeef574f6b95a2e87b1c00962c1a7153f7ce5b4dda0e",
+      "olean_sha256": "125929f9957d496e71c1540398b09fead4f5abbc6ac545ce097b404e18995eed"
+    }
+  ],
+  "profile_manifest_sha256": "cb6e96cbf8cc730609aef5cbb7e2f39623aababb30335f29240ad4d0d57db0e5",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "canonical_target": "∀ n : ℕ, 17 ≤ n → a n = (n ^ 2 - 12) / 5",
+  "canonical_commit": "d61454e96eda304c0866bf78fa53f2c8ba011321",
+  "canonical_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "error": "CalledProcessError(1, ['/usr/bin/time', '-v', '-o', '/out/LowerEndpoint.time.txt', 'lean', '-j1', '--json', '-DautoImplicit=false', '-DwarningAsError=true', '-DmaxHeartbeats=50000000', '-DmaxRecDepth=65536', '-o', 'LowerEndpoint.olean', 'LowerEndpoint.lean'], None, None)",
+  "run": 47453486696,
+  "job": 145460951376,
+  "artifact": 15904006356,
+  "artifact_zip_sha256": "6341a26da81de89af61e7e7c255bed333e59537c834b439f766bafdf3b1aea79",
+  "source_sha256": "9cc077f24b2e4d5c33033a2d53c2ca77f6dcd8f7be694a190e2c5f1a5d275cbf",
+  "module_exits": [
+    {
+      "module": "OMAStatements/S_oeis_a214294",
+      "exit_code": 0,
+      "elapsed_seconds": 3.677898011000025
+    },
+    {
+      "module": "Compact33",
+      "exit_code": 0,
+      "elapsed_seconds": 16.650740116999998
+    },
+    {
+      "module": "GeometryTransfer",
+      "exit_code": 0,
+      "elapsed_seconds": 4.474378874999957
+    },
+    {
+      "module": "BitTransfer",
+      "exit_code": 0,
+      "elapsed_seconds": 4.92556646700001
+    },
+    {
+      "module": "LowerTransfer",
+      "exit_code": 0,
+      "elapsed_seconds": 4.223549839999976
+    },
+    {
+      "module": "LowerBand",
+      "exit_code": 0,
+      "elapsed_seconds": 4.073514832000001
+    },
+    {
+      "module": "LowerEndpoint",
+      "exit_code": 1,
+      "elapsed_seconds": 4.473819972000001
+    }
+  ],
+  "diagnostics": [
+    {
+      "caption": "",
+      "data": "unsolved goals\ncase pos\ns : Seam\nr : ℕ\na : r ∈ s.first\nb : r ∈ s.second\n⊢ 3.testBit 1 = true\n\ncase neg\ns : Seam\nr : ℕ\na : r ∈ s.first\nb : r ∉ s.second\n⊢ Nat.testBit 1 1 = false\n\ncase pos\ns : Seam\nr : ℕ\na : r ∉ s.first\nb : r ∈ s.second\n⊢ Nat.testBit 2 1 = true",
+      "endPos": {
+        "column": 78,
+        "line": 121
+      },
+      "fileName": "LowerEndpoint.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 82,
+        "line": 120
+      },
+      "severity": "error"
+    }
+  ],
+  "axioms": null
+}
