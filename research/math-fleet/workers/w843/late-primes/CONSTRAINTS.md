@@ -1,0 +1,11 @@
+# Constraints identified by the exact finite computations
+
+The 83-cutoff certificate gives a strict dual-weight obstruction for every integral assignment of one residue to each prime through 83 on the interval from 1 through 216. It has 1,589 leaves and minimum integer margin 1. The certificate and the explicit length-215 witness were independently replayed in integer arithmetic at worker commit bcd3cde53c9d80db930fd714f22591007ec369e3. Its canonical Lean check is pending.
+
+The same interval has a fractional covering with denominator 120. Each prime has total assigned mass at most 120, and every site receives mass at least 120. There are 78 nonzero residue weights, including the three fixed rows at primes 2, 3 and 5. The complete table and pure kernel-checkable assertions are in Fractional83.lean. This supplies a concrete obstruction to proving the sharp 83-cutoff bound by the unbranched fractional relaxation. The independent strict integer certificate supplies the other half of the integrality-gap statement in FractionalGap83.lean.
+
+The 79-cutoff maximizing witness leaves exactly one old survivor after the primes through 73. That survivor is at position 98 in the interval from 1 through 199. Prime 79 removes it through residue 19. This establishes a one-survivor maximizing extension alongside the two-survivor examples at cutoffs 73 and 83. The data are in finite-next/witness79.json and finite-next/verified79-bigint.json.
+
+The row-period argument requires a forbidden run of row indices between its two proposed endpoints. Returning after a full period to a known old survivor supplies another survivor. Periodicity by itself therefore leaves the forbidden-run premise unproved. The formal transfer lemmas retain an explicit packet or bounded-walk hypothesis and check the old-gap threshold separately.
+
+The arbitrary-width constructions preserve that premise constructively. UniversalPacket.lean covers rows with odd prime factors of 3, 5, ..., 2k+1. CenteredPacket.lean centers the odd progression and reserves two Bertrand primes for its exceptional values. PowerPacket.lean centers an ordinary progression and reserves primes for its positive and negative powers of two. Their independent finite replays are complete, and their canonical Lean checks remain pending.
