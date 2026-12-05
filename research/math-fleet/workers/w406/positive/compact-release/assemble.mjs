@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {repairBranch61Tables} from '../repair_branch61_tables.mjs';
 function simplifyCutSources(source){
  let s=source;const before=s.indexOf("namespace MathFleet.W406.SplitFirstCut"),begin=s.indexOf("private def state0",before),end=s.indexOf("theorem firstCut_valid",begin);let original=s.slice(begin,end),rows=original.split(/(?=^private def state\d+ :)/m).filter(t=>t.trim());if(rows.length!==52)throw Error("expected 52 cuts");
  const cuts=["/-- Check a decoded zero subtree against its original packet and cursor. -/",
@@ -66,6 +67,6 @@ const original = fs.readFileSync(process.argv[2], "utf8");
 const before = "  · intro j U hu\n    dsimp only\n    intro hj hlo hhi hmod";
 const after = "  · intro j U hu hj hlo hhi hmod";
 if (original.split(before).length !== 2) throw Error("unexpected reflection residue lemma");
-const {source} = formatCompactCuts(original.replace(before, after), 4);
+const {source} = formatCompactCuts(repairBranch61Tables(original).replace(before, after), 4);
 const credit = "-- Credit: @tharunekam integrated and checked the finite certificate.\n-- TheBarLab supplied the registered reduction, Julian Ibarz the zero-three\n-- checker, and the W43, W36 and W114 contributors the numerical certificate.\n";
 process.stdout.write(source.split("\n").map(x => x.trimEnd()).join("\n").replace("import Mathlib\n","import Mathlib\n\n"+credit));
