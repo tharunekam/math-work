@@ -1,0 +1,47 @@
+name: W116 exact site, historical paths and current fork
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-w116-fork-and-site.yml
+      - research/math-fleet/workers/w47/publication/w116_fork_site.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/publication
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: release
+          ref: 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w116/delivery
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: baseline
+          ref: d7fc305214294dcc706c32194bee64f827ff0ea6
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w245/publication
+      - name: Read the immutable complete W245 batch census
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/tharunekam/math-work/actions/artifacts/15947588488/zip > w245.zip
+      - name: Read the signed feeds, 6464 archived versions and every current fork tree
+        run: python -I -u evidence/research/math-fleet/workers/w47/publication/w116_fork_site.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w116-fork-site-${{ github.run_id }}
+          if-no-files-found: warn
+          path: result/*.json
