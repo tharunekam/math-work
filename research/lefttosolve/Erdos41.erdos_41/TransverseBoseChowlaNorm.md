@@ -36,11 +36,25 @@ The B3 property follows from the usual Bose–Chowla polynomial argument. Equali
 
 ## A restriction on ordinary representatives
 
-Any three distinct ordinary representatives u<v<w of a B_h set in a cyclic group satisfy w−u>h if w−u is at most the available order of uniqueness. Precisely, if s=w−u≤h and r=v−u, then the nontrivial relation
+Let u<v<w be ordinary representatives of three distinct points of a B_h set. Their span is at least h+1. Precisely, if s=w−u≤h and r=v−u, then the nontrivial relation
 
     r w + (s−r) u = s v
 
 equates two s-term sums. Pad both sides with h−s copies of u to contradict B_h. Consequently any three distinguished lift representatives span at least 3p+1. This survives translations and multiplication by units. A normalized cubic row containing three such initial points therefore needs D≥(3p+1)/27 at its third index. In particular, increasing the characteristic cannot by itself stabilize these first three ordinary coordinates with a fixed cubic bound.
+
+## A fixed-characteristic obstruction under repeated lifting
+
+Suppose the initial θ lies on one nontrivial cubic Frobenius eigenline, with eigenvalue λ in F_p and λ³=1. Every Artin–Schreier lifting step preserves that eigenvalue. In the notation above, a lies on the same eigenline. Let τ be q^p-power Frobenius, the relative cubic automorphism of K′ over F′. Its restriction to K is σ because p≡1 modulo 3. Thus τθ′ and λθ′ both solve X^p−cX=λθ, giving τθ′=λθ′+ja for some j in F_p. Since τa=λa, iteration gives τ³θ′=λ³θ′+3λ²ja. The automorphism τ has order three and p≠3, forcing j=0. This argument can be repeated at every level.
+
+Write Q for the base field size at any one level and ℓ(t) for the discrete logarithm of θ+t in its multiplicative group of order M=Q³−1. From θ^Q=λθ, for all s,t in the base field,
+
+    ℓ(λ⁻¹t) − ℓ(λ⁻¹s) ≡ Q (ℓ(t) − ℓ(s)) modulo M.
+
+Indeed ((θ+t)/(θ+s))^Q=(θ+λ⁻¹t)/(θ+λ⁻¹s). The relation survives a common affine relabeling of the logs by a unit and a translation. Suppose s≠t, and choose any ordinary representatives of the four parameters s,t,λ⁻¹s,λ⁻¹t, allowing coincidences between parameters. If all representatives had diameter at most Q−1, write r and e for the two differences on the right and left. Then r≠0 and |Qr−e|≤(Q+1)(Q−1)<M. The congruence gives e=Qr, contradicting |e|≤Q−1. Their diameter is at least Q. Choosing s=0 leaves only three distinct parameters.
+
+Each norm permutation L is linear over F_p. Its inverse therefore commutes with multiplication by λ. Consequently the four addressed points at any ancestral stage lift to precisely such a quadruple at every later stage. Their least possible ordinary diameter diverges along the tower, even when the characteristic stays fixed and the affine normalization changes arbitrarily at every stage.
+
+If S is a fixed set of ancestral parameters whose distinguished lifts can remain in intervals of uniformly bounded lengths, then |S∩λS|≤1. Otherwise two elements of the intersection and their λ⁻¹-images give a forbidden quadruple. On the q−1 nonzero parameters, multiplication by λ partitions the set into (q−1)/3 three-cycles. A cycle containing two elements of S contributes one element to S∩λS, and a full cycle contributes three. The fixed point zero contributes one if occupied. Thus |S|≤(q+2)/3. This fraction applies to retaining specified points of a single ancestral template. A family that discards points between stages can avoid this particular obstruction.
 
 ## Exact example for p=q=7
 
