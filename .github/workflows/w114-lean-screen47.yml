@@ -1,0 +1,71 @@
+name: W114 compare the compact 47 prices with Lean's candidate screen
+on:
+  push:
+    branches: [research/math-fleet/w114]
+    paths:
+      - .github/workflows/w114-lean-screen47.yml
+permissions:
+  contents: write
+jobs:
+  screen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 61ab4b750e681e4a7c5c8a85578a90dc6dd7aed0
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+      - name: Check the retained primes, prices, budgets and excluded residues
+        working-directory: worker/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+        run: |
+          set -euo pipefail
+          mkdir -p numerical/hosted-evidence "$GITHUB_WORKSPACE/results"
+          out="$GITHUB_WORKSPACE/results"
+          file=numerical/hosted-evidence/47-lean-screen.json
+          rc=0
+          node --max-old-space-size=8192 numerical/47-lean-screen.cjs numerical/47-policy.json "$file" > "$out/summary.json" 2> "$out/stderr.txt" || rc=$?
+          test "$rc" -eq 0 || test "$rc" -eq 2
+          test -s "$file"
+          cp "$file" "$out/"
+          printf '%d\n' "$rc" > "$out/exit-code.txt"
+          sha256sum numerical/47-lean-screen.cjs numerical/47-policy.json "$file" > "$out/sha256.txt"
+          python3 - "$out" "$rc" <<'PY'
+          import json,os,pathlib,sys
+          out=pathlib.Path(sys.argv[1]); report=json.loads((out/"47-lean-screen.json").read_bytes())
+          summary=json.loads((out/"summary.json").read_bytes())
+          assert report["counts"]==summary["counts"] and len(report["distinct_differences"])==summary["distinct_differences"]
+          c=report["counts"]
+          passed=c["nodes"]==369516 and all(c[k]==0 for k in ("fanout_mismatches","shape_mismatches","budget_failures","price_failures","residue_failures"))
+          assert (sys.argv[2]=="0")==passed
+          receipt=dict(source="61ab4b750e681e4a7c5c8a85578a90dc6dd7aed0",run=os.environ["GITHUB_RUN_ID"],exit_code=int(sys.argv[2]),predicate_screen_passed=passed,official_lean_verdict=False,
+                       command=["node","--max-old-space-size=8192","numerical/47-lean-screen.cjs","numerical/47-policy.json","numerical/hosted-evidence/47-lean-screen.json"],counts=c)
+          (out/"screen-receipt.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
+          print(json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w114-lean-screen47-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
+      - name: Record all numerical differences before returning the screen result
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          dest="research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical/verification/$GITHUB_RUN_ID"
+          git config user.name 'math-fleet numerical witness'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w114
+            git checkout --quiet --detach FETCH_HEAD
+            if git ls-files --error-unmatch "$dest/screen-receipt.json" >/dev/null 2>&1; then cmp "$dest/screen-receipt.json" "$out/screen-receipt.json"; break; fi
+            mkdir -p "$dest"
+            cp "$out/"* "$dest/"
+            git add -- "$dest/"
+            git commit -m 'W114: record every policy discrepancy against the Lean-style prime and residue tests; 1 target work item'
+            if git push origin HEAD:refs/heads/research/math-fleet/w114; then break; fi
+            test "$attempt" -lt 4
+          done
+          exit "$(cat "$out/exit-code.txt")"
