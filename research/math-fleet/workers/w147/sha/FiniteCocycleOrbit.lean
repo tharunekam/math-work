@@ -1,8 +1,14 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.SetTheory.Cardinal.Finite
 
 namespace BSDResearch
 
-/-- A cocycle with finite image is annihilated, modulo coboundaries, by the
+/-- The finite-orbit argument is described in @carterleffen's BSD/ShaTorsion notes,
+included in the accepted number-field weakBSD source credited to @tugayabdulla.
+Here the statement applies to any additive coefficient group and uses the
+number of distinct cocycle values as an explicit multiplier.
+A cocycle with finite image is annihilated, modulo coboundaries, by the
 cardinality of that image. Translation by a group element permutes its values. -/
 theorem finiteRange_annihilator
     {G A : Type*} [Group G] [AddCommGroup A]
@@ -33,7 +39,11 @@ theorem finiteRange_annihilator
     exact perm.sum_comp (fun x : S => x.val)
   have h : Fintype.card S • c g + action g Q = Q := by
     simpa [Finset.sum_add_distrib, Q, map_sum] using hsum
-  rw [Nat.card_eq_fintype_card, map_neg, sub_neg_eq_add, add_comm]
-  exact eq_sub_of_add_eq h
+  rw [Nat.card_eq_fintype_card]
+  calc
+    Fintype.card S • c g = Q - action g Q := eq_sub_of_add_eq h
+    _ = action g (-Q) - (-Q) := by rw [map_neg, sub_neg_eq_add, add_comm, sub_eq_add_neg]
 
 end BSDResearch
+
+#print axioms BSDResearch.finiteRange_annihilator
