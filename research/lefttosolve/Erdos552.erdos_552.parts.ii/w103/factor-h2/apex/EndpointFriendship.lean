@@ -1,6 +1,6 @@
 import Archive.Wiedijk100Theorems.FriendshipGraphs
 import EndpointLeave
-import SimpleEdgeCount
+import GraphOrderConstruction
 import InfinityOrders
 import ApexExtremal
 
@@ -13,7 +13,7 @@ open EdgePentagons RegularOrders
 theorem exclude {p n : Nat} (large : 2≤p) (size : n=p*p+p+1)
     (G : Graph (Fin n)) (reg : Degree G (p+1)) : False := by
   classical
-  let S := SimpleFour.asSimple G
+  let S := GraphOrderConstruction.toSimple G
   letI : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
   have friends : Theorems100.Friendship S := by
     intro v w distinct
@@ -27,10 +27,8 @@ theorem exclude {p n : Nat} (large : 2≤p) (size : n=p*p+p+1)
     intro b
     apply Subtype.ext
     exact G.unique distinct b.property.1 b.property.2 va wa
-  have same : Degree (SimpleFour.ofSimple S (LiteralFour.no_four G)) (p+1) := by
-    simpa only [S,SimpleFour.ofSimple_asSimple] using reg
   have regular : S.IsRegularOfDegree (p+1) :=
-    (SimpleEdgeCount.degree_iff S (LiteralFour.no_four G)).mp same
+    fun v => GraphOrderConstruction.degree G reg v
   exact friends.false_of_three_le_degree regular (by omega)
 
 /-- The largest even regular degree remains p−1 at the final odd order. -/

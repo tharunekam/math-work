@@ -43,7 +43,9 @@ theorem realize {k n : Nat} (existsAt : RegularOrders.ExistsAt k n) :
     ∃ G : SimpleGraph (Fin n), ¬ (cycleGraph 4).IsContained G ∧
       ∀ [DecidableRel G.Adj] (v : Fin n), G.degree v=k := by
   obtain ⟨g,hg⟩ := existsAt
-  exact ⟨toSimple g,no_four g,fun _ v => degree g hg v⟩
+  refine ⟨toSimple g,no_four g,?_⟩
+  intro inst v
+  exact degree g hg v
 
 #print axioms no_four
 #print axioms degree

@@ -51,6 +51,7 @@ targets = {
     "EndpointUpperMathlib": ["exclude"],
     "EndpointFriendship": ["exclude", "maximum_degree", "exact_directed"],
     "MatchingOdd": ["excluded_mod_six"],
+    "ProjectiveRegularGraphs": ["consecutive_orders", "obstruction_location"],
     "Graph59": ["impossible"],
 }
 for target in targets:
