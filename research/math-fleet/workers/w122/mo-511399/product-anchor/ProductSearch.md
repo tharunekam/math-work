@@ -1,0 +1,7 @@
+# A prescribed product square at input one
+
+Choose integers `u<v<w` and use the coefficients `uv−1`, `uw−1`, `vw−1`. Input 1 always gives the square `(uvw)²`. For another positive input `x` let `k` be the squarefree kernel of `1+(uv−1)x` and let `h=1−x`. The other two factors must have product `kY²`. Setting `U=2uvxw+(u+v)h` gives the exact norm equation `U²−4uvkY²=(v−u)²h²`. The two identities in `ProductAnchor.lean` were kernel-checked on the pinned Lean version.
+
+The census covers every `8 ≤ u ≤ 32`, `1 ≤ v−u ≤ 8`, `v < w ≤ 10¹⁸`, and `2 ≤ x ≤ 96`. The generalized Pell iterator in W10's `pell_fibers.py` enumerates all norm solutions up to the upper limit on `U`, including square discriminants. The search recovers `w` by exact division, enforces the bounds and directly squares the integer ordinate. It found 1,130 parameter triples with one extra input. None had two additional inputs through 96. The compressed JSONL ledger lists each of the 1,130 triples and both ordinates. A small independent five-dimensional check compared each Pell result against direct multiplication for `4 ≤ u ≤ 8`, `1 ≤ v−u ≤ 2`, `w ≤ 500`, and all `x ≤ 32`.
+
+To reproduce, set `PYTHONPATH=../square-anchor-projection` and install SymPy. Run `python product_anchor.py 4 8 2 32 500 product-control.jsonl` and `python product_anchor.py 8 32 8 96 1000000000000000000 product-seeds.jsonl`. `project_product.py` accepts these seeds for wider input projections.
