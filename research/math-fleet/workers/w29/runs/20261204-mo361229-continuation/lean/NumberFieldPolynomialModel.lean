@@ -42,10 +42,13 @@ theorem exists_monic_model_over_integer_open (K : Type*) [Field K] [NumberField 
   have hc (q : MvPolynomial ι K) (hq : q ∈ P.coeffs) :
       q ∈ Set.range (MvPolynomial.map ρ.toRingHom) :=
     MvPolynomial.mem_range_map_iff_coeffs_subset.mpr fun c hc => hS c (Finset.mem_biUnion.mpr ⟨q,hq,hc⟩)
-  obtain ⟨Q,hQ⟩ := (Polynomial.mem_lifts _).mp ((Polynomial.lifts_iff_coeff_lifts P).mpr fun n => by
+  let f : MvPolynomial ι (Localization.Away (z : RingOfIntegers K)) →+* MvPolynomial ι K := MvPolynomial.map ρ.toRingHom
+  have hcoeff (n : ℕ) : P.coeff n ∈ Set.range f := by
     by_cases hn : P.coeff n = 0
-    · exact ⟨0, (map_zero _).trans hn.symm⟩
-    · exact hc _ (Polynomial.coeff_mem_coeffs hn))
+    · exact ⟨0, (map_zero f).trans hn.symm⟩
+    · exact hc _ (Polynomial.coeff_mem_coeffs hn)
+  have hp : P ∈ Polynomial.lifts f := (Polynomial.lifts_iff_coeff_lifts P).mpr hcoeff
+  obtain ⟨Q,hQ⟩ := (Polynomial.mem_lifts P).mp hp
   refine ⟨z,hz,Q,?_,hQ⟩
   apply Polynomial.monic_of_injective (MvPolynomial.map_injective _
     (Spreading.awayToFraction_injective (RingOfIntegers K) K (z : RingOfIntegers K) hz))
