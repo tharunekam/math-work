@@ -72,9 +72,10 @@ private theorem count_row (d k b q : Nat) (hd : 2 ≤ d) (hq : q < 2*d) (hk : q 
     _ = sumN (fun p => if p < q+1-d then 2 * occ k b q else 0) q := by
       apply sum_congr
       intro p hp
-      rw [occ_before k b p (by omega), edge_in_prefix d p q hd hp hq]
-      have he : p + d ≤ q ↔ p < q+1-d := by omega
-      simp only [he]
+      have he : coreEdge d p q ↔ p < q+1-d := (edge_in_prefix d p q hd hp hq).trans (by omega)
+      by_cases hit : p < q+1-d
+      · simp only [if_pos hit, if_pos (he.mpr hit), occ_before k b p (by omega)]
+      · simp only [if_neg hit, if_neg (fun h => hit (he.mp h))]
     _ = _ := by rw [sum_prefix, Nat.min_eq_left (by omega : q+1-d ≤ q)]
 
 private theorem inactive_row (d k b q : Nat) (h : k < q) : coreRow d k b q = 0 := by
