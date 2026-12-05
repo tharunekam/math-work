@@ -23,18 +23,19 @@ theorem positive_of_witness {n p s t : ℕ} (hw : WitnessAt n (p,s,t)) : 0 < a n
     have heq : z = (p,s,t) := Finset.mem_singleton.mp hz
     rw [heq]
     exact hw)
-  simpa only [Finset.card_singleton] using card
+  have one : 1 ≤ a n := by simpa only [Finset.card_singleton] using card
+  omega
 
 theorem fixed_witness {p : ℕ} (hp : p.Prime) (h2 : 2 < p) :
     WitnessAt (p+196550) (p,27,6) := by
-  refine ⟨hp, hp.odd_of_ne_two (by omega), by decide, ?_, by decide, ?_, ?_⟩
+  refine ⟨hp, hp.odd_of_ne_two (by omega), (show 2 ≤ (27 : ℕ) by decide), ?_,
+    (show 1 ≤ (6 : ℕ) by decide), ?_, ?_⟩
   · change 27 ≤ p+196550+1
     omega
   · change 6 ≤ p+196550
     omega
   · change p + Nat.fib 27 + catalan 6 = p+196550
     rw [fib27, catalan6]
-    omega
 
 theorem arbitrarily_large (N : ℕ) :
     ∃ n > N, n % M = R ∧ (∃ p : ℕ, WitnessAt n (p,27,6)) ∧ 0 < a n := by

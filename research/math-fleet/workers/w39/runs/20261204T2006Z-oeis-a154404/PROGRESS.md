@@ -223,3 +223,7 @@ All four kernel-accepted exact multiplicities now carry their actual receipt and
 
 ## Sharpness of the fifth-row obstruction in the registered problem
 The new Lean packet applies Mathlib's Dirichlet theorem to the residue for F₂₇+C₆=196550. The Bézout certificate uses the exact same M,R literals as the archived 16094-bit progression. The checker compiles the byte-identical upstream module and audits every new theorem, including arbitrarily large n in that progression with a(n)>0 and t=6. The result is pending a clean kernel compilation.
+
+
+## Repaired sixth-row witness proof
+The pinned numeric modulus, Bézout identity, coprimality, registered inputs and residue equation passed. The initial theorem file reported four concrete elaboration errors. The fix explicitly converts the lower bound to positivity, types both closed index comparisons, and removes a tactic after a solved goal. The original compiler output is preserved. The retrigger checks the full new theorem.
