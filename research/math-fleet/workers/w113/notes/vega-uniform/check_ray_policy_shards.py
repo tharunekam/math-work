@@ -15,15 +15,16 @@ from build_ray_policy_shards import emit
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
-def verify(lean,out,imports,pivots,jobs,depth,chunk):
+def verify(lean,out,imports,pivots,jobs,depth,chunk,
+           expected_guard='8e4130e37fed59dfbff6c930ab4e19094160760cfda8183fa8d8f4d5cf8e5102', env_base=None):
     version=subprocess.check_output([lean,'--version'],text=True).strip()
     assert '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
     guard=imports/'C00PrimitiveGuard.olean';kernel=imports/'RayPolicyKernel.olean'
-    assert digest(guard)=='8e4130e37fed59dfbff6c930ab4e19094160760cfda8183fa8d8f4d5cf8e5102'
+    assert digest(guard)==expected_guard
     sources=Path(__file__).resolve().parent
     kernel_src=digest(sources/'RayPolicyKernel.lean')
     bind={'compiler':version,'kernel_source':kernel_src,'kernel_object':digest(kernel),'primitive_guard_object':digest(guard)}
-    env={**os.environ,'LEAN_PATH':os.pathsep.join([str(out),str(imports)])}
+    env={**(os.environ if env_base is None else env_base),'LEAN_PATH':os.pathsep.join([str(out),str(imports)])}
     out.mkdir(parents=True,exist_ok=True)
     def one(name):
         source=out/(name+'.lean'); obj=out/(name+'.olean'); log=out/(name+'.log')

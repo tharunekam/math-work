@@ -50,7 +50,11 @@ TARGETS = {
                     '66 closed L1 neighborhoods on the registered graph indexed by all induced five-cycles'),
     'cycle-tubes': ('cycle-tube-request.json', 'cycle-tube-verdict', 'cycle-tube-source-bindings.json',
                     'accepted-cycle-tubes.json', 'VegaCycleTubes.every_induced_pentagon_tube',
-                    'closed L1 neighborhoods along 66 complete paths on the original weighted graph')
+                    'closed L1 neighborhoods along 66 complete paths on the original weighted graph'),
+    'original-minimum': ('original-minimum-request.json', 'original-minimum-verdict',
+                         'original-minimum-source-bindings.json', 'accepted-original-minimum.json',
+                         'VegaRayPolicies.ExactPath.original_exact_minimum',
+                         'least unordered energy of every physical half at every point of the original mask-481 ray')
 }
 
 def main(target='sharp-ray'):
@@ -89,6 +93,14 @@ def main(target='sharp-ray'):
     assert native.sha(provenance) == request['source_registry_sha256']
     for entry in request.get('data', []):
         assert native.sha(SOURCE / entry['source']) == entry['sha256'], entry['source']
+    if target == 'original-minimum':
+        from verify_minimum_source_registry import audit
+        bound = json.loads(provenance.read_bytes())
+        assert bound['modules'] == entries and bound['result'] == theorem
+        checked = audit(bound, lambda path: (SOURCE / path).read_bytes(),
+                        (SOURCE / bound['registered_bridge']['encoded']['source']).read_bytes(),
+                        lambda path: (ROOT / 'original' / path).read_bytes(), ROOT)
+        native.record('physical-graph-inputs.json', checked)
     if target in ('cycle-balls', 'cycle-tubes'):
         family = HERE / 'cycle-envelope'
         replay = {}
@@ -104,18 +116,37 @@ def main(target='sharp-ray'):
         native.record('original-arithmetic-replay.json', replay)
     extra = complete_mathlib(env, root_imports)
     passed, errors = {}, {}
+    policy_basis = None
+    if target == 'original-minimum':
+        program = HERE / 'cycle-envelope/original-ray/verify_insert_transitions.mjs'
+        observed = subprocess.check_output(['node', str(program)])
+        assert observed == program.with_name('insert-transitions.json').read_bytes()
+        (out / 'insert-transitions.json').write_bytes(observed)
     for e in entries:
         name = e['module']
         source = SOURCE / e['source']
         imports = re.findall(r'^import\s+(\S+)\s*$', source.read_text(), re.M)
         missing = [s for s in imports if s in errors]
+        if target == 'original-minimum':
+            shutil.copyfile(source, out / source.name)
+        if target == 'original-minimum' and name == 'RayAllOriginalPolicies':
+            policy_inputs = bound['dynamic_pivots']['foundation']
+            missing.extend(n for n in policy_inputs if n not in passed and n not in missing)
+            if not missing:
+                from restore_ray_policies import complete as complete_policy_basis
+                try:
+                    policy_basis = complete_policy_basis(HERE, FORMAL, out, env, request['pivot_indices'],
+                                                         passed['C00PrimitiveGuard']['olean_sha256'])
+                except (AssertionError, OSError, KeyError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+                    errors['generated_policy_modules'] = {'diagnostic': repr(exc)}
+                    missing.append('generated_policy_modules')
         if missing:
             errors[name] = {'failed_prerequisites': missing}
         else:
             try:
                 shutil.copyfile(source, FORMAL / (name + '.lean'))
                 passed[name] = native.compile_module(env, name, e['theorems'])
-                if e['theorems'] or target == 'cycle-tubes':
+                if e['theorems'] or target in ('cycle-tubes', 'original-minimum'):
                     shutil.copyfile(FORMAL / (name + '.olean'), out / (name + '.olean'))
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 errors[name] = {'diagnostic': str(exc)}
@@ -128,7 +159,8 @@ def main(target='sharp-ray'):
         'registered_object_sha256': native.BRIDGE, 'runtime_artifact': native.COMMON,
         'formal': it.FORMAL_REV, 'mathlib': MATHLIB, 'supplemented': extra,
         'theorem_scope': scope,
-        'modules': passed})
+        'modules': passed,
+        **({'finite_policy_inputs': policy_basis} if target == 'original-minimum' else {})})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
