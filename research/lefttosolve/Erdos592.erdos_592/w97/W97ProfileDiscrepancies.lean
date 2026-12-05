@@ -1,5 +1,5 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
-import W97ForwardProfiles
+import W19ForwardProfiles
 
 namespace W97ProfileDiscrepancies
 
@@ -183,10 +183,5 @@ theorem locally_finite_selection
   obtain ⟨S, h⟩ := forward_finite_selection X M T G tri avoid m c same forward
   exact ⟨S, h, backward_finite_of_red S G reverseExtra⟩
 
-#print axioms locally_finite_selection
-#print axioms homogeneous_quotient
-#print axioms quotient_triangle_free
-#print axioms forward_finite_selection
-#print axioms backward_finite_of_red
 
 end W97ProfileDiscrepancies
