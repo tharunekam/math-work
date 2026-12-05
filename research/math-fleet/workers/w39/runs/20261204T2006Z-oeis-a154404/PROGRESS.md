@@ -290,3 +290,6 @@ The 6,286-bit root generator produced all 197 scalar segments and 9,403 inverse 
 
 
 For each m≥1 a written sieve argument constructs infinitely many represented integers with least Catalan index exactly m. It preserves the designated prime translate n=p+F_a+C_m while suppressing every earlier Catalan row. The proof combines simultaneous quadratic character-sum bounds, square-mean control of the prime-pair weights and a uniform two-linear-form sieve on a chosen arithmetic progression. Independent review checked the CRT recurrence, tail bounds, and the sieve constant. No finite Catalan prefix can represent all represented integers. The conjecture for every n>4 remains open.
+
+
+For a uniquely represented shift F_a+C_m, infinitely many n attain both coordinate minima at (a,m). For each fixed m this holds for all but O_m(A^(2/3)) of a≤A. The early Fibonacci rows have zero relative density in the chosen prime translates by Kummer's criterion and the uniform prime-pair sieve. The 17,933-bit ECPP retry stopped after 1,080.181 seconds without a completed curve. It used about 3.4 GiB peak RSS and recorded no OOM; that candidate stays probable only.
