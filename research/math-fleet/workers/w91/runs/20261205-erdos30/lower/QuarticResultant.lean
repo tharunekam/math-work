@@ -30,7 +30,7 @@ theorem traceFactor_eq_zero_of_common_root (t n : R)
   ring
 
 /-- The trace eliminant as a polynomial over the ambient commutative ring. -/
-def eliminant (R : Type*) [CommRing R] : R[X] :=
+noncomputable def eliminant (R : Type*) [CommRing R] : R[X] :=
   X^7 - C 4 * X^6 - X^5 - C 2 * X^4 + C 26 * X^3 - C 4 * X^2
 
 theorem eliminant_eval (t : R) : (eliminant R).eval t = traceFactor t := by
