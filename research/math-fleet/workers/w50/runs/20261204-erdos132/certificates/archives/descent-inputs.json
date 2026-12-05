@@ -1,0 +1,44 @@
+{
+  "problem": "erdos-132",
+  "scope": "Exact source inputs of the restricted six-to-nine classification",
+  "lean": "4.33.1 @ 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "files": {
+    "root-projected-sets.tsv.xz": {
+      "bytes": 5325772,
+      "sha256": "8689f2d6affbdd88cbf4e9aadf7ec742c9fa7cc0bcac57e45272d971a7675052",
+      "git_blob": "834b43e1c801ede461e82ee40077dd5750c65202",
+      "origin": {
+        "run": 47514128308,
+        "job": 145655744544,
+        "artifact": 15931642837,
+        "digest": "f3335205fc646f15ad4e25035d095e2bdd0b9eb2d8f5b9c33dbae96ddd4ee11e"
+      },
+      "generator": "python replay_projected_cover.py build/cover"
+    },
+    "rerooted.tsv.xz": {
+      "bytes": 1733052,
+      "sha256": "7fadd4f231ea6d59f72d72ba0c3bc7c318b8c6aa873baf796ddbabea2f3448dc",
+      "git_blob": "ffee0b79b74103fb0b61b00a3fdc2ca27ba67990",
+      "uncompressed_sha256": "72f5670d669144aea9b28e793aa0cbe6b62be7747771fc41650964eaac6255b7",
+      "generator": "python run_six_reroots.py build/reroot",
+      "role": "145929 strict root reductions and 24935 retained profiles"
+    },
+    "reduced-ranges.json": {
+      "sha256": "e90f406b68162acf7a9339aba2d6efa92a675cb8553003b8102007c3efe0b653",
+      "roots": 4925,
+      "ranges": 64
+    }
+  },
+  "from_clean_checkout": [
+    "python run_numeric_projection.py prepare build/support",
+    "python run_reduced_projection.py prepare build/support --support build/support",
+    "python run_reduced_projection.py check build/range-0 --support build/support --range-index 0"
+  ],
+  "source_closure": {
+    "global_files": 545,
+    "smoke_target": "DescentComplete5375",
+    "transitive_source_modules": 62,
+    "plan_only": true
+  },
+  "global_Lean_status": "All 64 numerical ranges, geometric bindings and final index must pass before claiming the unrestricted theorem."
+}
