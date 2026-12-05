@@ -5894,6 +5894,9 @@ end ProfiniteDomain.Spreading
 
 namespace ProfiniteDomain.Spreading
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 open OMA.S_mo_361229
 open ProfiniteDomain.Decomposition
 
@@ -5904,8 +5907,6 @@ noncomputable def iteratedIntegerOpenEquiv (A : Type) [CommRing A] (z w : ℤ) :
       Localization.Away (w : Localization.Away (z : A)) := by
   let B := Localization.Away (z : A)
   let C := Localization.Away (w : B)
-  letI : Algebra A C := ((algebraMap B C).comp (algebraMap A B)).toAlgebra
-  letI : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq' rfl
   letI : IsLocalization.Away (algebraMap A B (w : A)) C := by
     rw [map_intCast]
     infer_instance
@@ -5917,9 +5918,9 @@ noncomputable def iteratedIntegerOpenEquiv (A : Type) [CommRing A] (z w : ℤ) :
 /-- An isomorphism induces an isomorphism on matching principal integer opens. -/
 noncomputable def integerOpenCongr {A B : Type} [CommRing A] [CommRing B]
     (e : A ≃+* B) (w : ℤ) : Localization.Away (w : A) ≃+* Localization.Away (w : B) :=
-  IsLocalization.ringEquivOfRingEquiv _ _ e (by
-    rw [Submonoid.map_powers]
-    exact congrArg Submonoid.powers (map_intCast e w))
+  IsLocalization.ringEquivOfRingEquiv (M := Submonoid.powers (w : A))
+    (T := Submonoid.powers (w : B)) _ _ e (by
+      simpa only [Submonoid.map_powers] using congrArg Submonoid.powers (map_intCast e w))
 
 theorem localized_target_dimension_le_one {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
@@ -5955,10 +5956,14 @@ theorem regular_integers_on_target_open {R S : Type} [CommRing R] [CommRing S]
     intro x hx
     exact Reducedness.charZero_int_mul_injective e w (mem_nonZeroDivisors_iff_ne_zero.mp hw)
       (hx.trans (mul_zero _).symm)
-  have h := IsLocalization.nonZeroDivisors_le_comap (Submonoid.powers (z : S))
+  change (w : Localization.Away (z : S)) ∈ nonZeroDivisors _
+  rw [← map_intCast (algebraMap S (Localization.Away (z : S))) w]
+  exact IsLocalization.nonZeroDivisors_le_comap (Submonoid.powers (z : S))
     (Localization.Away (z : S)) hs
-  change algebraMap S _ (w : S) ∈ _ at h
-  simpa only [map_intCast] using h
+
+private theorem finite_rational_quotient_module (E : Type*) [AddCommGroup E]
+    {m n : Module ℚ E} (h : @Module.Finite ℚ E _ _ m) : @Module.Finite ℚ E _ _ n :=
+  (Subsingleton.elim m n) ▸ h
 
 open scoped TensorProduct
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
@@ -5982,10 +5987,13 @@ theorem exists_numberRing_models_of_dimension_one (A : Type) [CommRing A]
   let I := MaximalSpectrum T
   let F := fun i : I => T ⧸ i.asIdeal
   letI : Fintype I := Fintype.ofFinite I
+  letI : Module.Finite ℚ T := integer_generic_module_finite A T
+  have hfd (i : I) : Module.Finite ℚ (T ⧸ i.asIdeal) := inferInstance
   letI (i : I) : Field (F i) := Ideal.Quotient.field i.asIdeal
   letI (i : I) : CharZero (F i) := charZero_of_injective_ringHom (algebraMap ℚ (F i)).injective
-  letI (i : I) : Module.Finite ℚ (F i) := finite_of_finite_type_of_isJacobsonRing ℚ (F i)
-  letI (i : I) : NumberField (F i) := NumberField.of_module_finite ℚ (F i)
+  letI (i : I) : NumberField (F i) := {
+    to_charZero := inferInstance
+    to_finiteDimensional := finite_rational_quotient_module (F i) (hfd i) }
   exact ⟨I, inferInstance, F, inferInstance, inferInstance,
     exists_numberRing_product_integer_open A T (IsLocalization.injective T hr)
       F (IsArtinianRing.equivPi T).toRingEquiv⟩
@@ -5996,6 +6004,15 @@ end ProfiniteDomain.Spreading
 namespace ProfiniteDomain.FiniteProductMass
 
 open OMA.S_mo_361229 NumberField ProfiniteDomain.Spreading
+
+private theorem finiteType_change_int_algebra (A : Type) [CommRing A] {a b : Algebra ℤ A}
+    (h : @Algebra.FiniteType ℤ A _ _ a) : @Algebra.FiniteType ℤ A _ _ b :=
+  (Subsingleton.elim a b) ▸ h
+
+private theorem regular_change_int_algebra (A : Type) [CommRing A] {a b : Algebra ℤ A}
+    (h : @Algebra.algebraMapSubmonoid ℤ _ A _ a (nonZeroDivisors ℤ) ≤ nonZeroDivisors A) :
+    @Algebra.algebraMapSubmonoid ℤ _ A _ b (nonZeroDivisors ℤ) ≤ nonZeroDivisors A :=
+  (Subsingleton.elim a b) ▸ h
 
 /-- Two finite-type integer algebras have matching domainhood when the first is
 an integral domain with number-field fraction field and their profinite rings
@@ -6022,9 +6039,10 @@ theorem domain_of_number_field_fraction {R S : Type} [CommRing R] [CommRing S]
     exact Ring.krullDimLE_iff.mp (inferInstance : Ring.KrullDimLE 1 OZ)
   let : Ring.KrullDimLE 1 SZ := localized_target_dimension_le_one e z
   let : IsReduced S := Reducedness.reduced_of_exact_completion_equiv e
-  let : Algebra.FiniteType ℤ SZ := Algebra.FiniteType.trans (S := S) inferInstance inferInstance
+  have hft : Algebra.FiniteType ℤ SZ := Algebra.FiniteType.trans (S := S) inferInstance inferInstance
   obtain ⟨ι, fint, F, fields, nums, w, hw, ⟨eB⟩⟩ :=
-    exists_numberRing_models_of_dimension_one SZ (regular_integers_on_target_open e z)
+    @exists_numberRing_models_of_dimension_one SZ _ (finiteType_change_int_algebra SZ hft) _ _
+      (regular_change_int_algebra SZ (regular_integers_on_target_open e z))
   letI : Fintype ι := fint
   letI : ∀ i, Field (F i) := fields
   letI : ∀ i, NumberField (F i) := nums
@@ -6036,6 +6054,19 @@ theorem domain_of_number_field_fraction {R S : Type} [CommRing R] [CommRing S]
     K ((z * w : ℤ) : O) (Int.cast_ne_zero.mpr hzw)
     F (fun i => (w : RingOfIntegers (F i))) (fun _ => Int.cast_ne_zero.mpr hw) src tgt
 
+/-- An arbitrary affine subring of any number field satisfies profinite domain
+transfer. The ambient number field need not be generated by the source ring. -/
+theorem domain_of_number_field_embedding {R S : Type} [CommRing R] [CommRing S]
+    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
+    (K : Type) [Field K] [NumberField K] (ι : R →+* K) (hι : Function.Injective ι)
+    (e : profCompl R ≃+* profCompl S) : IsDomain S := by
+  letI : IsDomain R := hι.isDomain ι
+  let f : FractionRing R →+* K := IsFractionRing.lift hι
+  letI : NumberField (FractionRing R) := NumberField.of_ringEquiv _ _
+    f.rangeRestrictFieldEquiv.symm
+  exact domain_of_number_field_fraction (FractionRing R) e
+
 end ProfiniteDomain.FiniteProductMass
 
 #print axioms ProfiniteDomain.FiniteProductMass.domain_of_number_field_fraction
+#print axioms ProfiniteDomain.FiniteProductMass.domain_of_number_field_embedding
