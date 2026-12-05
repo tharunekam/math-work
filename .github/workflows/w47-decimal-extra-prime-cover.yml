@@ -7,6 +7,8 @@ on:
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/decimal_extra_prime_cover.py
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/decimal-extra-prime-expected.txt
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/decimal_extended_prime_cover.py
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/decimal_shift_witness.py
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/decimal-constructive-example.json
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/decimal-extended-prime-expected.txt
 permissions:
   contents: read
@@ -29,3 +31,4 @@ jobs:
           diff -u decimal-extra-prime-expected.txt "$RUNNER_TEMP/w47-extra-prime-table.txt"
           python3 decimal_extended_prime_cover.py | tee "$RUNNER_TEMP/w47-extended-prime-table.txt"
           diff -u decimal-extended-prime-expected.txt "$RUNNER_TEMP/w47-extended-prime-table.txt"
+          python3 decimal_shift_witness.py --self-test
