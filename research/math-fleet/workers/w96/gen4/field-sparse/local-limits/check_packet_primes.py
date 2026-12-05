@@ -120,6 +120,34 @@ def remove_prime_support(n,factors):
     return n
 
 
+
+def field_controls(xs,groups,case):
+    """Check the prime-subfield descent conditions on the original integer marks."""
+    p,score,*_=CASES[case]
+    rotation=CASES[case][4]
+    support=set()
+    group_gcds=[]
+    residue_counts={}
+    for group in groups:
+        values=[xs[i] for row in group for i in row]
+        group_gcds.append(gcd(*(x-values[0] for x in values[1:])))
+        for row in group:
+            terms=[xs[i] for i in row]
+            a,b=relation(terms)
+            assert a%p!=0 and (a*rotation+b)%p==0
+            dg=gcd(*(x-terms[0] for x in terms[1:]))
+            assert dg>0
+            for q in range(2,dg+1):
+                if dg%q==0 and all(q%k for k in range(2,isqrt(q)+1)):
+                    support.add(q)
+    assert set(group_gcds)=={1} and support=={2,3}
+    for q in sorted(support):
+        residue_counts[q]=max(sum(x%q==a for x in xs) for a in range(q))
+    cap={"H10":924,"H15":32043}[case]
+    assert max(residue_counts.values())<=cap and 2*(cap+1)>p-1 and score>cap
+    return {"row_difference_prime_factors":sorted(support),
+            "largest_single_residue_classes":residue_counts,"all_group_differences_coprime":True}
+
 def robust_bound(xs,groups,case):
     """Upper bound on the score of any graph over a different prime, using the same rows."""
     p,score,*_=CASES[case]
@@ -175,6 +203,7 @@ if __name__=="__main__":
     groups=json.loads(path.read_text())
     for name,xs in packets.items():
         receipt=verify(xs,groups[name],name)
+        receipt.update(field_controls(xs,groups[name],name))
         if ns.robust:
             receipt.update(robust_bound(xs,groups[name],name))
         print(name,json.dumps(receipt,sort_keys=True))
