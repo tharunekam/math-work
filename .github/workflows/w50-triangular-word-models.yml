@@ -1,0 +1,68 @@
+name: Kernel-check 322 triangular models in original thirteen-site word order
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-triangular-word-models.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TriangularModels.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TriangularWordModels.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TriangularWordCatalogue.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-triangular-word-models
+  cancel-in-progress: true
+jobs:
+  lean:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Preserve source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - name: Verify and install the pinned native Lean release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check all original word labels and axial distances
+        shell: pwsh
+        run: |
+          $packet = "$env:GITHUB_WORKSPACE/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          New-Item -ItemType Directory -Force results | Out-Null
+          $env:LEAN_PATH = (Resolve-Path .).Path
+          git rev-parse HEAD | Tee-Object -FilePath results/source.txt
+          lean.exe --version | Tee-Object -FilePath results/version.txt
+          foreach ($module in @("TriangularModels","TriangularWordModels","TriangularWordCatalogue")) {
+            Copy-Item "$packet/finite/$module.lean" "$module.lean"
+            Get-FileHash -Algorithm SHA256 "$module.lean" | Format-List
+            Write-Host "lean.exe -j1 -o $module.olean $module.lean"
+            lean.exe -j1 -o "$module.olean" "$module.lean" 2>&1 | Tee-Object -FilePath "results/$module.log"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python "$packet/checks/audit_lean_log.py" "$module.lean" "results/$module.log"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            Copy-Item "$module.olean" results
+          }
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: triangular-322-kernel
+          path: results/
