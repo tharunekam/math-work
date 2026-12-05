@@ -24,6 +24,7 @@ function classOf(q){
  }
  qCache.set(q,ca);return ca;
 }
+const corpusPath=process.env.W114_HINT_CORPUS,keys=new Map();
 const a={};function add(k,n=1){a[k]=(a[k]||0)+n;}
 function aligned(bound,v){
  if(v>=bound)return v;
@@ -38,7 +39,14 @@ function stageLoop(name,lo,v){
 function model(st,w,native,tag,mode){
  const z=BigInt(w.z),H=BigInt(w.H),b=BigInt(st.b),cap=2n*BigInt(w.scale),lo=ceil(cap,H-1n);
  const prices=new Map(st.X.map((v,i)=>[String(v),BigInt(w.costs[i])])),xs=native.map(BigInt),n=xs.length;
- const good=(q,k)=>{add(k+".classifier");add(k+"."+classOf(q));return lib.possiblyPrime(q);};
+ const good=(q,k)=>{
+   add(k+".classifier");const cl=classOf(q);add(k+"."+cl);const probable=lib.possiblyPrime(q);
+   if(corpusPath&&cl!=="wheel"){
+     const v=keys.get(q)||{q:q.toString(),prime:probable,checked:0,suggest:0};
+     v[k==="seek"||k==="recover"?"suggest":"checked"]++;keys.set(q,v);
+   }
+   return probable;
+ };
  function ch(i,p,s){
    add("charge.tree");
    if(i===n){
@@ -129,4 +137,5 @@ while(stack.length&&visited<(Number(limit)||Infinity)){
    stack.push([ch,w.z,nx]);
  }
 }
+if(corpusPath)fs.writeFileSync(corpusPath,Array.from(keys.values(),v=>JSON.stringify(v)).join("\n")+"\n");
 console.log(JSON.stringify({visited,complete:!stack.length,counts:a}));
