@@ -15,7 +15,7 @@ for pos in range(0,len(lines),a.chunk):
     data='\n'.join(['import '+last,'','namespace '+space,'set_option maxHeartbeats 0','set_option maxRecDepth 100000','']+lines[pos:pos+a.chunk]+['','end '+space,''])
     Path(m+'.lean').write_text(data);mods.append(m);last=m
 label=root['root']
-raw='\n'.join(['import '+last,'','namespace Green17Upper.Quota92','',f'theorem {label} : triple {a.q[0]} {a.q[1]} {a.q[2]}=false := Q{slug}.node{len(lines)-1}',f'#print axioms {label}','end Green17Upper.Quota92',''])
+raw='\n'.join(['import '+last,'import LiteralTriple','','namespace Green17Upper.Quota92','',f'theorem {label} : triple {a.q[0]} {a.q[1]} {a.q[2]}=false := triple_of_walk {a.q[0]} {a.q[1]} {a.q[2]} Q{slug}.node{len(lines)-1}',f'#print axioms {label}','end Green17Upper.Quota92',''])
 source.write_text(raw);mods.append(main)
 Path('module-order.txt').write_text('\n'.join(mods)+'\n')
 root['physical_modules']=[{'name':m,'source_sha256':hashlib.sha256(Path(m+'.lean').read_bytes()).hexdigest()} for m in mods]

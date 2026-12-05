@@ -76,6 +76,7 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/92
             research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/pair/ordinary-upper96-local.tar.xz
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower102/canonical-21-archive
       - name: Install the pinned Lean toolchain
         shell: bash
         run: |
@@ -102,6 +103,57 @@ jobs:
           /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o Final84.olean Final84.lean 2>&1 | tee "$result/Final84.log"
           sha256sum Final84.lean Final84.olean | tee "$result/hashes.txt"
           cp Final84.{lean,olean} "$result/"
+      - name: Check out the canonical Green17 source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 'a0e9cfa2c4dd57f5466684a3145ab09b3adf90cb'
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            data/catalog.json
+            reductions/Green14.W_3_17.R1.lean
+            reductions/Green14.W_3_17.R1.H1.R1.lean
+      - name: Link all seven inequalities and the earlier 21-red packet to the exact original H4
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/$CODE"
+          result="$root/receipts"
+          work="$RUNNER_TEMP/proof"
+          fc="$RUNNER_TEMP/formal"
+          pin=$(python3 -I -c 'import json; print(json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])')
+          test "$pin" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git -C checker ls-tree HEAD -- reductions/Green14.W_3_17.R1.lean reductions/Green14.W_3_17.R1.H1.R1.lean | tee "$result/canonical-reductions.txt"
+          test "$(git -C checker rev-parse 'HEAD:reductions/Green14.W_3_17.R1.H1.R1.lean')" = dd49c05b3afc32e386c348a6f35401b48b15ed43
+          mkdir -p "$fc"
+          git -C "$fc" init -q
+          git -C "$fc" fetch -q --depth=1 https://github.com/google-deepmind/formal-conjectures.git "$pin"
+          git -C "$fc" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$fc" rev-parse HEAD)" = "$pin"
+          cd "$fc"
+          lake exe cache get > "$result/mathlib-cache.log" 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build 'FormalConjectures.GreensOpenProblems.«14»'
+          original=.lake/build/lib/lean/FormalConjectures/GreensOpenProblems
+          mkdir -p "$result/formal-conjectures-14"
+          for file in "$original"/14.olean* "$original"/14.ir; do
+            if [[ -f "$file" ]]; then cp "$file" "$result/formal-conjectures-14/"; fi
+          done
+          sha256sum "$result/formal-conjectures-14/"* > "$result/formal-conjectures-14-sha256.txt"
+          export LEAN_PATH="$work:$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
+          cd "$work"
+          cat "$code/lower102/canonical-21-archive/part-"* > "$RUNNER_TEMP/lower21.zip"
+          printf '%s  %s\n' d0bba838bbfebb57ee30861072e7d08b6e210633b769e3fff8394e4fb705e7b6 "$RUNNER_TEMP/lower21.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/lower21.zip" canonical-objects.tar.xz LowerTwentyOne.olean H4TwentyOne.olean
+          printf '%s  %s\n' 7a3acf2d4bb5905906058dc3b290cdf4e01d7dcca50bdc22a0eadaeade5dac18 canonical-objects.tar.xz 78a49f45e6017495f4a4e2682bc2c985ad6199859bb07348c44d45d707038385 LowerTwentyOne.olean 8fe862141069b5fc2b0fe4eb9c71b4a21f7a35a1f190e074ebffe426939c157c H4TwentyOne.olean | sha256sum -c -
+          tar -xJf canonical-objects.tar.xz
+          cp "$code/upper/92/H4Range84.lean" .
+          /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o H4Range84.olean H4Range84.lean 2>&1 | tee "$result/H4Range84.log"
+          sha256sum H4Range84.lean H4Range84.olean >> "$result/hashes.txt"
+          cp H4Range84.{lean,olean} "$result/"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
