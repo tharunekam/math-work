@@ -19,7 +19,8 @@ private theorem exterior (N : ℕ) (w : ℕ → Bool) (t i : ℕ) (hi : N+t < i)
     cases i with
     | zero => omega
     | succ j =>
-      rw [east_succ, ih j (by omega), ih (j+1) (by omega), ih (j+2) (by omega)] <;> rfl
+      rw [east_succ, ih j (by omega), ih (j+1) (by omega), ih (j+2) (by omega)]
+      rfl
 
 /-- The right-moving frame on the driven half. At elapsed time t only
 the prefix through N+t represents physical sites of the half-line. -/
@@ -33,7 +34,8 @@ theorem frame_tick (N : ℕ) (w : ℕ → Bool) (t d : ℕ) (hd : d ≤ N+t) :
   cases d with
   | zero =>
     simp only [Nat.sub_zero, W51.Rewind.step, frame]
-    rw [exterior N w t (N+t+1) (by omega), exterior N w t (N+t+2) (by omega)] <;> cases east w (initial N) t (N+t) <;> rfl
+    rw [exterior N w t (N+t+1) (by omega), exterior N w t (N+t+2) (by omega)]
+    cases east w (initial N) t (N+t) <;> rfl
   | succ d =>
     cases d with
     | zero =>

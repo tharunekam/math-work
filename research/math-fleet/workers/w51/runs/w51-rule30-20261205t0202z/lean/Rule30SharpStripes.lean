@@ -15,7 +15,8 @@ theorem cut_sharp (b : ℕ) : Sharp (cut (7*b)) (7*b) := by
     simpa only [cut, if_pos (And.intro lo hi), line, Nat.cast_zero, eqzero] using seed
   have h7 : (7 : ZMod 7) = 0 := by decide
   have pos : ((((7*b : ℕ) : ℤ) : ZMod 7)) = 0 := by
-    simp only [Int.cast_natCast, Nat.cast_mul, Nat.cast_ofNat, h7, zero_mul]
+    push_cast
+    rw [h7, zero_mul]
   constructor
   · apply edge _ (by omega) (by omega)
     simp only [Int.cast_neg, pos, neg_zero]

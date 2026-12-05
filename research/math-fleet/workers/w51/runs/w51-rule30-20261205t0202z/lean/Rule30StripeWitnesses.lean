@@ -49,6 +49,7 @@ theorem stationary_iff (w : ℕ → Bool) : Admissible w stationary ↔
       cases w t <;> rfl
     · intro t hw
       rw [h t hw]
+      change true ≠ false
       decide
 
 private theorem falls {w : ℕ → Bool} (h : ∀ t, w t = true → evenBit t = true)

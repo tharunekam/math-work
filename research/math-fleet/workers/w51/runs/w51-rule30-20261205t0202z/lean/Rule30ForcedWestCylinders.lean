@@ -115,8 +115,11 @@ theorem survivorEquiv_apply (w : ℕ → Bool) (m : ℕ) (x : {s : Word m // sur
 theorem cylinder_count (w : ℕ → Bool) (m : ℕ) :
     Nat.card {x : Word m // survives w x} = 2 ^ (m - Nat.card {i : Fin m // w i.val = true}) := by
   classical
-  rw [Nat.card_congr (survivorEquiv w m), Nat.card_fun]
-  simp [White, Nat.card_eq_fintype_card, Fintype.card_subtype_compl]
+  have whites : Nat.card (White w m) = m - Nat.card {i : Fin m // w i.val = true} := by
+    simpa only [Nat.card_eq_fintype_card, Fintype.card_fin] using
+      (Fintype.card_subtype_compl (fun i : Fin m => w i.val = true))
+  rw [Nat.card_congr (survivorEquiv w m), Nat.card_fun, whites]
+  simp [Nat.card_eq_fintype_card]
 
 theorem finite_survivor (w : ℕ → Bool) (m : ℕ) :
     ∃ x : Word m, (∀ j, m ≤ j → extend x j = false) ∧ survives w x := by
