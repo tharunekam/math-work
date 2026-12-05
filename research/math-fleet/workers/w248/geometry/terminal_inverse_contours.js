@@ -69,7 +69,7 @@ function boundaryTable(k) {
 
 
 // Reconstruct the finite connected negative contours from either central reflection type.
-function negativeContours(maxF){
+function negativeContours(maxF, exteriorLimit=maxF-1){
  const D=boundaryTable(Math.ceil(maxF/2)+1),canon=m=>m.find(x=>x!==0)<0?m.map(x=>-x):m;
  const I=[1,0,0,1],S=[0,1,-1,0],T=e=>[1,e,0,1];
  const mul=(a,b)=>canon([a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]]);
@@ -93,13 +93,13 @@ function negativeContours(maxF){
  if(!ok(a,b,flag(f,e),flag(f,e))||!ok(b,a,flag(c,d),flag(c,d)))continue;if(a===0&&b===0)continue;
  const h=(a===2)+(b===2),lo=(a===1)+(b===1),i=enc(c,d,flag(b,a),flag(e,f)),j=enc(e,f,flag(d,c),flag(a,b));const [C,E]=roots(1);
  for(let g=0;2*g+h<=maxF;g++){const h2=(maxF-h)/2-g;if(!Number.isInteger(h2))continue;
- for(let p1=D[i][g];2*(p1+D[j][h2])+lo<maxF;p1++)for(let p2=D[j][h2];2*(p1+p2)+lo<maxF;p2++){
+ for(let p1=D[i][g];2*(p1+D[j][h2])+lo<=exteriorLimit;p1++)for(let p2=D[j][h2];2*(p1+p2)+lo<=exteriorLimit;p2++){
  for(const x of rec(i,g,p1,-1))for(const y of rec(j,h2,p2,-1)){const v=[...x.map(m=>mul(C,m)),...y.map(m=>mul(E,m))],F=[...(a===2?[I]:[]),...(b===2?[S]:[]),...v,...v.map(m=>canon([m[0],-m[1],-m[2],m[3]]))];add(F);}
  }}}
  for(let a=0;a<3;a++)for(let c=0;c<3;c++)for(let d=0;d<3;d++)for(let e=0;e<3;e++)for(let f=0;f<3;f++){
  if(!ok(a,a,flag(c,d),flag(e,f)))continue;const h=2*(a===2),lo=2*(a===1),i=enc(c,d,flag(a,a),flag(d,c)),j=enc(e,f,flag(a,a),flag(f,e));
  for(let g=0;2*g+h<=maxF;g++){let h2=(maxF-h)/2-g;if(!Number.isInteger(h2)||h2<0)continue;
- for(let p1=D[i][g];2*(p1+D[j][h2])+lo<maxF;p1++)for(let p2=D[j][h2];2*(p1+p2)+lo<maxF;p2++){
+ for(let p1=D[i][g];2*(p1+D[j][h2])+lo<=exteriorLimit;p1++)for(let p2=D[j][h2];2*(p1+p2)+lo<=exteriorLimit;p2++){
  const [C]=roots(1),[E]=roots(-1);for(const x of rec(i,g,p1,-1))for(const y of rec(j,h2,p2,1)){
  const small=[...x.map(m=>mul(C,m)),...y.map(m=>mul(E,m))],F=[...(a===2?[I,S]:[]),...small,...small.map(rho)];add(F);}
  }}}
@@ -124,6 +124,8 @@ function inverseCandidates(raw){
  }}return {count,out};
 }
 
+module.exports={negativeContours,inverseCandidates,boundaryTable};
+if(require.main===module){
 const expected=[8,4,20,8,98];
 for(let n=16;n<=20;n++){
   const candidates=negativeContours(n);
@@ -136,4 +138,6 @@ for(let n=16;n<=20;n++){
   }
   if(survivors!==0||failed!==0) throw Error('inverse translate requires examination');
   console.log(JSON.stringify({high:n,negative_reflected_contours:candidates.length,projective_conjugacy_survivors:survivors}));
+}
+
 }
