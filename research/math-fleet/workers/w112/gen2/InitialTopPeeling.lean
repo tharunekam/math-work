@@ -88,7 +88,7 @@ private theorem pivots_of_peeling (F A : Family m) (peel : Peelable F A) :
       rw [zero T (Finset.mem_insert_self _ _)] at value
       have empty : d H=0 := (mul_eq_zero.mp value.symm).resolve_left (sign_ne_zero _ _)
       have tail : Supported R d := fun t nt =>
-        Finset.mem_erase.mpr ⟨fun th => nt (th ▸ empty),hd t nt⟩
+        Finset.mem_erase.mpr ⟨fun th => nt (by rw [th]; exact empty),hd t nt⟩
       exact inj d tail (fun t wt => zero t (Finset.mem_insert_of_mem wt))
   · have empty : F=∅ := Finset.not_nonempty_iff_eq_empty.mp filled
     refine ⟨∅,Finset.empty_subset _,?_,?_⟩
@@ -145,5 +145,87 @@ theorem registered_of_private_top_ridges {X : Family m} (v : Fin m) (hX : IsComp
   omega
 
 #print axioms W112.InitialTopPeeling.registered_of_private_top_ridges
+
+private theorem sign_values (s : Face m) (j : Fin m) : sgn s j=1 ∨ sgn s j= -1 := by
+  have sq := sgn_square s j
+  have prod : (sgn s j-1)*(sgn s j+1)=0 := by nlinarith
+  rcases mul_eq_zero.mp prod with h | h
+  · exact Or.inl (by omega)
+  · exact Or.inr (by omega)
+
+private theorem extensions_mono {F G : Family m} (sub : G⊆F) (T : Face m) :
+    extensions G T⊆extensions F T := by
+  intro j h
+  obtain ⟨old,hit⟩ := Finset.mem_filter.mp h
+  exact Finset.mem_filter.mpr ⟨old,sub hit⟩
+
+/-- Every original cyclic obstruction to peeling has an old retained ridge
+meeting at least three of its top facets. -/
+theorem peelable_of_top_degree_two {X : Family m} (v : Fin m) (hX : IsComplex X)
+    (dimX : HasDim X (p+1)) (ac : Acyclic X)
+    (two : ∀ T∈available X v p,(extensions (oldTops X v p) T).card≤2) :
+    Peelable (oldTops X v p) (available X v p) := by
+  classical
+  intro G sub nonempty
+  by_contra none
+  let d : Face m → ℤ := fun s => if s∈G then 1 else 0
+  have inG (t : Face m) (ne : d t≠0) : t∈G := by
+    by_contra out
+    exact ne (by simp [d,out])
+  have hd : IsChain X (p+1) d := by
+    intro t ne
+    obtain ⟨old,_,size⟩ := Finset.mem_filter.mp (sub (inG t ne))
+    exact ⟨old,size⟩
+  have off (H : Face m) (hit : v∈H) : d H=0 := by
+    by_contra ne
+    exact (Finset.mem_filter.mp (sub (inG H ne))).2.1 hit
+  have even (T : Face m) (ta : T∈available X v p) : (2:ℤ)∣bd d T := by
+    have cap := (Finset.card_le_card (extensions_mono sub T)).trans (two T ta)
+    have noOne : (extensions G T).card≠1 := fun h => none ⟨T,ta,Finset.card_eq_one.mp h⟩
+    have sum : bd d T=∑ j∈extensions G T,sgn (insert j T) j := by
+      unfold bd extensions
+      rw [Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro j _
+      by_cases hit : insert j T∈G <;> simp [d,hit]
+    rw [sum]
+    by_cases zero : extensions G T=∅
+    · simp [zero]
+    · have pos := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr zero)
+      obtain ⟨a,b,ne,pair⟩ := Finset.card_eq_two.mp (show (extensions G T).card=2 by omega)
+      rw [pair,Finset.sum_pair ne]
+      rcases sign_values (insert a T) a with ha | ha <;>
+        rcases sign_values (insert b T) b with hb | hb <;> rw [ha,hb] <;> norm_num
+  obtain ⟨H,hH⟩ := nonempty
+  have contradiction := (top_coordinate_divisibility v hX dimX ac hd off 2 (by decide)).1 even H
+  norm_num [d,hH] at contradiction
+
+/-- The full registered conclusion for an arbitrary initial acyclic complex
+where at most two original top facets occupy each actual ridge of the
+marked deletion. -/
+theorem registered_of_top_degree_two {X : Family m} (v : Fin m) (hX : IsComplex X)
+    (dimX : HasDim X (p+1)) (ac : Acyclic X)
+    (two : ∀ T∈available X v p,(extensions (oldTops X v p) T).card≤2) :
+    ∃ Y : Family m,X⊆Y ∧ IsComplex Y ∧ HasDim Y (p+1) ∧ Acyclic Y ∧
+      ∀ s : Face m,s.card=p+1 → s∈Y :=
+  registered_of_private_top_ridges v hX dimX ac (peelable_of_top_degree_two v hX dimX ac two)
+
+/-- Every acyclic complex with at most two old top facets at each ridge admits
+the registered extension on the identical ground set, in any dimension. -/
+theorem registered_if_ridges_have_degree_two {X : Family m} (hX : IsComplex X)
+    (dimX : HasDim X (p+1)) (ac : Acyclic X)
+    (two : ∀ T : Face m,T.card=p+1 → (extensions X T).card≤2) :
+    ∃ Y : Family m,X⊆Y ∧ IsComplex Y ∧ HasDim Y (p+1) ∧ Acyclic Y ∧
+      ∀ s : Face m,s.card=p+1 → s∈Y := by
+  obtain ⟨H,_,size⟩ := dimX.1
+  obtain ⟨v,_⟩ := Finset.card_pos.mp (show 0<H.card by omega)
+  apply registered_of_top_degree_two v hX dimX ac
+  intro T hit
+  have deg := (Finset.mem_filter.mp hit).2.2.1
+  exact (Finset.card_le_card (extensions_mono (Finset.filter_subset _ _ : oldTops X v p⊆X) T)).trans (two T deg)
+
+#print axioms W112.InitialTopPeeling.peelable_of_top_degree_two
+#print axioms W112.InitialTopPeeling.registered_of_top_degree_two
+#print axioms W112.InitialTopPeeling.registered_if_ridges_have_degree_two
 
 end W112.InitialTopPeeling
