@@ -63,8 +63,8 @@ for label,pin,verdict,prefix,key in specs:
         if label=="chart" and m["rows"]!=237597: raise ValueError("slot chart size")
         if label.startswith("physical-"):
             n=int(label.split("-")[1])
-            if m["shard"]!=n or m["number"]!=4946+(n<5) or m["model"]!=pins["model"]:
-                raise ValueError("different physical shard, model or row count")
+            if m["shard"]!=n or m["number"]!=4946+(n<5) or m["word_source"]!="27350023b74dcc7ad5176f51ac50f2639e4bef86":
+                raise ValueError("different physical shard, word source, or row count")
         for name,report in m[key].items():
             if report["accepted"] is not True: raise ValueError("unaccepted object "+name)
             add(z,prefix,name,report)

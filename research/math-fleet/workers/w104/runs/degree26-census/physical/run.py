@@ -41,21 +41,14 @@ with zipfile.ZipFile(original) as z:
     reported={r["module"]:r for r in manifest["records"] if r["status"]=="accepted" and r["exit_code"]==0}
     for name in ["OMAStatements.S_oeis_a401119","Degree22Foundation"]:
         export(z,"degree22-complete/",name,reported)
-model=acquire("model",pins["model"])
-with zipfile.ZipFile(model) as z:
-    manifest=json.loads(z.read("results/degree26-model-verdict.json"))
-    if not manifest["accepted"] or manifest["source_commit"]!=pins["model"]["commit"] or manifest["lean"]!=version:
-        raise ValueError("checked 26-bit model differs")
-    for name in ["Degree26Foundation","Degree26Window"]:
-        if not manifest["reports"][name]["accepted"]: raise ValueError(name)
-        export(z,"degree26-model/",name,manifest["reports"])
-raw=acquire("words",pins["physical"][str(shard)])
+words=root/"exact-words"/f"witnesses-{shard}.csv"
+if digest(words.read_bytes())!=pins["words"][str(shard)]["sha256"]:
+    raise ValueError("explicit six-input source SHA-256 differs")
+(workspace/"raw.csv").write_bytes(words.read_bytes())
 subprocess.run([sys.executable,"-I",str(root/"candidates.py"),str(data)],check=True)
-# Check all immutable field-generator/file metadata independently of the incoming words.
-with zipfile.ZipFile(raw) as z:
-    if json.loads(z.read("coverage.json"))!=json.loads((data/"coverage.json").read_bytes()):
-        raise ValueError("candidate sieve or ordering changed")
-    (workspace/"raw.csv").write_bytes(z.read(f"witnesses-{shard}.csv"))
+subprocess.run(["cc","-std=c11","-O2","-Wall","-Wextra","-Werror",str(root/"exact-words/verify.c"),"-o",str(workspace/"verify-all")],check=True)
+subprocess.run([str(workspace/"verify-all"),str(data/"negative-keys.txt"),str(words.parent)],check=True)
+subprocess.run([sys.executable,"-I",str(root/"field/model.py"),str(original),str(src)],check=True)
 subprocess.run(["c++","-std=c++17","-O3","-Wall","-Wextra","-Werror",str(packet/"logs.cpp"),"-o",str(workspace/"logs")],check=True)
 subprocess.run([str(workspace/"logs"),str(workspace/"raw.csv"),str(workspace/"logged.csv")],check=True)
 # The chart's common module is identical across this stage and the full arithmetic graph.
@@ -79,12 +72,12 @@ def check(name):
     print(name,r,flush=True)
     if not good: print(log,flush=True)
     return good
-good=check("Degree26ChartData") and check("Degree26WitnessGlue")
+good=check("Degree26Foundation") and check("Degree26Window") and check("Degree26ChartData") and check("Degree26WitnessGlue")
 if good:
     with ThreadPoolExecutor(max_workers=2) as pool:
         good=all(list(pool.map(check,sorted(p.stem for p in src.glob(f"Physical26S{shard}P*.lean")))))
 good=good and check(f"Physical26Shard{shard}")
 (out/"physical26-verdict.json").write_text(json.dumps(dict(accepted=good,shard=shard,source_commit=os.environ["GITHUB_SHA"],
-    raw= pins["physical"][str(shard)],model=pins["model"],lean=version,number=len((workspace/"raw.csv").read_text().splitlines())-1,
+    raw=pins["words"][str(shard)],word_source=pins["source_commit"],lean=version,number=len((workspace/"raw.csv").read_text().splitlines())-1,
     reports=reports),indent=2)+"\n")
 sys.exit(0 if good else 1)
