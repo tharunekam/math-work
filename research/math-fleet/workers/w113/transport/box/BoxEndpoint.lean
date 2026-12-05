@@ -7,7 +7,7 @@ namespace VegaBox
 
 variable {V : Type} [Fintype V] [DecidableEq V]
 
-def orderedEnergy (G : SimpleGraph V) [DecidableRel G.Adj] (x : V → ℝ) : ℝ :=
+noncomputable def orderedEnergy (G : SimpleGraph V) [DecidableRel G.Adj] (x : V → ℝ) : ℝ :=
   ∑ i : V, ∑ j : V, if G.Adj i j then x i * x j else 0
 
 noncomputable def fractional (w x : V → ℝ) : Finset V :=

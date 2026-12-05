@@ -9,6 +9,7 @@ import json
 def verify():
     totals = Counter()
     relation = Counter()
+    representation = Counter()
     for n in range(5):
         pairs = list(combinations(range(n), 2))
         for bits in range(1 << len(pairs)):
@@ -54,10 +55,25 @@ def verify():
                         totals["transfers"] += 1
                         interior = nxt
                     assert energy(g) <= initial and sum(g) == mass
+                    if n:
+                        p = interior[0] if interior else 0
+                        full = {i for i in range(n) if i != p and g[i] > 0}
+                        residue = mass - sum(w[i] for i in full)
+                        model = [residue if i == p else w[i] if i in full else 0 for i in range(n)]
+                        assert p not in full and all(w[i] > 0 for i in full)
+                        assert 0 <= residue <= w[p] and model == g
+                        representation["realizations"] += 1
+                        representation["with_zero_capacity"] += 0 in w
+                        representation["integral_endpoints"] += not interior
+                        representation["strictly_fractional_pivots"] += bool(interior)
+                        representation["zero_mass"] += mass == 0
+                        representation["full_mass"] += mass == sum(w)
                 assert minimum == endpoint_minimum
                 totals["fixed_mass_minima"] += len(minimum)
     print(json.dumps({
         "box_endpoint_source_sha256": sha256(Path(__file__).with_name("BoxEndpoint.lean").read_bytes()).hexdigest(),
+        "box_policy_source_sha256": sha256(Path(__file__).with_name("BoxPolicy.lean").read_bytes()).hexdigest(),
+        "policy_counts": dict(representation),
         "canonical_shift": "OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1.quad_shift_le",
         "canonical_source_sha256": "42bb19617e0b30b6ae2ff801969fccc22b39ec055e804e52c8983607510eedbb",
         "vertices": list(range(5)),
