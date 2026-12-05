@@ -1,0 +1,226 @@
+name: W108 serial kernel normalization research check
+on:
+  push:
+    branches: [research/math-fleet/w108]
+    paths:
+      - .github/workflows/w108-variant-serial.yml
+      - research/math-fleet/workers/w108/verification/variants/serial-rup.lean
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w108-research-serial-six-gib-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROBLEM: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1
+  CHECKER_REF: 7426aa3819b95b23ad41b2f08ecc3f65b01fc9a8
+  FC_REF: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB_REF: 0df444a360eaa60ab8c11dca51a86af692955474
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the research variant from this worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w108/verification/variants/serial-rup.lean
+      - name: Check out the official checker and reduction ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CHECKER_REF }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.lean
+      - name: Check out the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC_REF }}
+          path: formal
+          persist-credentials: false
+      - name: Verify pins and static gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results checker/proofs
+          proof="proofs/$PROBLEM.lean"
+          variant=worker/research/math-fleet/workers/w108/verification/variants/serial-rup.lean
+          cp "$variant" "checker/$proof"
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_REF"
+          test "$(git -C formal rev-parse HEAD)" = "$FC_REF"
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(sha256sum "$variant" | cut -b1-64)" = "39529efa31a2cf5a35442b0f466e950494dbf69361199c962060f5802401934c"
+          blob=$(git -C checker hash-object -w "$GITHUB_WORKSPACE/$variant")
+          index="$RUNNER_TEMP/w108-serial-index"
+          GIT_INDEX_FILE="$index" git -c core.sparseCheckout=false -C checker read-tree "$CHECKER_REF"
+          GIT_INDEX_FILE="$index" git -c core.sparseCheckout=false -C checker update-index --add --cacheinfo "100644,$blob,$proof"
+          tree=$(GIT_INDEX_FILE="$index" git -c core.sparseCheckout=false -C checker write-tree)
+          export GIT_AUTHOR_DATE=2026-12-05T00:00:00Z GIT_COMMITTER_DATE=2026-12-05T00:00:00Z
+          head=$(git -C checker -c user.name='W108 research replay' -c user.email='research@users.noreply.github.com' commit-tree "$tree" -p "$CHECKER_REF" -m 'W108: test serial RUP kernel normalization')
+          test "$(git -C checker show -s --format=%P "$head")" = "$CHECKER_REF"
+          test "$(git -C checker diff --name-only "$CHECKER_REF" "$head")" = "$proof"
+          test "$(git -C checker diff --diff-filter=A --name-only "$CHECKER_REF" "$head")" = "$proof"
+          test "$(git -C checker rev-parse "$head:$proof")" = "$blob"
+          echo "SUBMISSION_REF=$head" >> "$GITHUB_ENV"
+          printf '%s\n' "$head" > results/synthetic-commit.txt
+          git -C checker diff --name-status "$CHECKER_REF" "$head" > results/synthetic-diff.txt
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          catalog = json.loads(Path("checker/data/catalog.json").read_text())
+          assert catalog["meta"]["upstreamCommit"] == os.environ["FC_REF"]
+          deps = json.loads(Path("formal/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in deps if p["name"] == "mathlib") == os.environ["MATHLIB_REF"]
+          PY
+          (cd checker && python3 -I tools/lint.py "$proof" data/catalog.json) | tee results/lint.json
+      - name: Install Lean and retrieve the pinned Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          lake build FormalConjecturesUtil FormalConjecturesForMathlib
+          test -d .lake/build
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REF"
+      - name: Run the official kernel and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          export WS="$GITHUB_WORKSPACE/checker"
+          export BC="$GITHUB_WORKSPACE/batch-work"
+          export ELAN_HOME="$HOME/.elan"
+          export CHECK_MEM=6G
+          command -v bwrap >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap; }
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          mkdir -p "$WS/statements" "$BC"
+          proof="proofs/$PROBLEM.lean"
+          test "$(git -C "$WS" rev-parse HEAD)" = "$CHECKER_REF"
+          test "$(git -C "$WS" show -s --format=%P "$SUBMISSION_REF")" = "$CHECKER_REF"
+          test "$(git -C "$WS" rev-parse "$SUBMISSION_REF:$proof")" = "$(git -C "$WS" hash-object "$GITHUB_WORKSPACE/checker/$proof")"
+          cat > "$RUNNER_TEMP/w108-cgroups.py" <<'PYMON'
+          import json, time
+          from pathlib import Path
+          start = time.monotonic()
+          root = Path('/sys/fs/cgroup')
+          while True:
+              for scope in root.glob('system.slice/run-*.scope'):
+                  try:
+                      if (scope/'memory.max').read_text().strip() != '6442450944':
+                          continue
+                      pids = (scope/'cgroup.procs').read_text().split()
+                      names = set()
+                      lean_procs = []
+                      for pid in pids:
+                          try:
+                              proc = Path('/proc', pid)
+                              name = (proc/'comm').read_text().strip()
+                              names.add(name)
+                              if name in ('lean','lake'):
+                                  cmd = (proc/'cmdline').read_bytes().replace(b'\0',b' ').decode(errors='replace')[:550]
+                                  rss = next((line for line in (proc/'status').read_text().splitlines() if line.startswith('VmRSS:')), '')
+                                  lean_procs.append(dict(pid=pid, cmd=cmd, rss=rss))
+                          except OSError:
+                              pass
+                      event = dict(elapsed=round(time.monotonic()-start,1), scope=scope.name, processes=sorted(names), lean=lean_procs)
+                      for field in ('memory.current','memory.peak','memory.events','memory.swap.current','memory.swap.max','memory.max'):
+                          if (scope/field).exists():
+                              event[field]=(scope/field).read_text().strip()
+                      print(json.dumps(event), flush=True)
+                  except OSError:
+                      pass
+              time.sleep(1)
+          PYMON
+          python3 "$RUNNER_TEMP/w108-cgroups.py" > results/cgroup.jsonl &
+          monitor_pid=$!
+          trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
+          set +e
+          BASH_XTRACEFD=3 bash -x "$WS/tools/batch_check.sh" commit "$BC/check" 0 "$SUBMISSION_REF" 3>"$BC/trace" | tee results/batch.log
+          echo "${PIPESTATUS[0]}" > results/wrapper-exit.txt
+          set -e
+          kill "$monitor_pid" 2>/dev/null || true
+          wait "$monitor_pid" 2>/dev/null || true
+          trap - EXIT
+          sudo journalctl -k --since "20 minutes ago" --no-pager | grep -Ei "oom|killed process|out of memory" > results/kernel-oom.txt || true
+          df -h > results/disk.txt
+          for f in verdict.json diff.txt lint.json lint.log; do
+            if test -f "$BC/check/$f"; then cp "$BC/check/$f" "results/batch-$f"; fi
+          done
+          if test -f "$BC/check/verdict.json"; then cp "$BC/check/verdict.json" results/verdict.json; fi
+          if test -f "$BC/check/sandbox.log"; then cp "$BC/check/sandbox.log" results/check.log; fi
+          if test -f "$BC/cap.ok" && ! test -f "$BC/cap.no"; then echo enabled; else echo unavailable; fi > results/memory-cap.txt
+          sed -nE 's/^\++ RC=([0-9]+)$/\1/p' "$BC/trace" | tail -1 > results/exit-code.txt
+          if ! test -s results/exit-code.txt; then echo null > results/exit-code.txt; fi
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          out = Path("results")
+          proof = f'proofs/{os.environ["PROBLEM"]}.lean'
+          candidate = (Path("checker") / proof).read_bytes()
+          verdict_file = out / "verdict.json"
+          verdict = json.loads(verdict_file.read_text()) if verdict_file.exists() else {}
+          receipt = {
+              "command": ["bash", "tools/check.sh", proof, "/work/out/verdict.json"] + (["--batch-lint-result"] if Path("batch-work/check/lint.json").exists() else []),
+              "working_directory": "/work/root",
+              "outer_command": ["bash", "tools/batch_check.sh", "commit", "$BC/check", "0", os.environ["SUBMISSION_REF"]],
+              "sandbox": {"driver": "canonical bubblewrap", "MemoryMax": "6G", "MemorySwapMax": 0, "cap_enforced": (out / "memory-cap.txt").read_text().strip() == "enabled"},
+              "wrapper_exit_code": int((out / "wrapper-exit.txt").read_text()),
+              "verdict_destination": "/work/out/verdict.json",
+              "lean": (out / "lean-version.txt").read_text().strip(),
+              "worker_commit": os.environ["GITHUB_SHA"],
+              "checker_commit": os.environ["CHECKER_REF"],
+              "synthetic_single_file_commit": os.environ["SUBMISSION_REF"],
+              "formal_conjectures_commit": os.environ["FC_REF"],
+              "mathlib_commit": os.environ["MATHLIB_REF"],
+              "proof_sha256": hashlib.sha256(candidate).hexdigest(),
+              "proof_bytes": len(candidate),
+              "job_url": f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}',
+              "exit_code": json.loads((out / "exit-code.txt").read_text()),
+              "verdict": verdict,
+          }
+          print(json.dumps(receipt, indent=2))
+          (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          assert receipt["wrapper_exit_code"] == 0 and receipt["exit_code"] == 0 and receipt["sandbox"]["cap_enforced"]
+          assert verdict.get("ok") is True and verdict.get("verdict") == "accepted" and verdict.get("theorem") == "OMA.solution" and verdict.get("file") == proof
+          assert verdict.get('target') == 'OMA.R_' + os.environ['PROBLEM'].rsplit('.',1)[0].replace('.','_') + '.H1'
+          assert "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]" in verdict.get('log', '')
+          PY
+      - name: Archive the exact proof and checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos107-w108-serial-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: |
+            results/
+            checker/proofs/*.lean
+          if-no-files-found: warn
