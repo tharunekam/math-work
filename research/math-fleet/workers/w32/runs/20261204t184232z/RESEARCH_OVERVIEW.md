@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-05T00:07:52Z.
+Updated: 2026-12-05T00:13:02Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -11,9 +11,9 @@ Construct, for every sufficiently large n, two disjoint n-point subsets of the r
 
 ## Kernel-verified work
 
-The authoritative clean receipt covers 289 declarations at source commit `926437960740735c00be091cce3230a4a4cc1fe7`, source SHA256 `0dab8ed85b3c4364e5756c3899fc412fcef71de24569dd9b56400269806ca093`. This includes the half-integral-center disk palette theorem, F(100)≤41 and F(64)≤28.
+The authoritative clean receipt covers 313 declarations at source commit `96b82a3958961de2df9b64117d0f4dba1ff3bb76`, source SHA256 `d75941697bd0134ccf0bfbd180f8ce25ec3725d9ff44c43c6d6f7847a8635ed7`. It proves F(n)=o(n) by the periodic sieve, alongside the half-integral-center disk bound and the explicit F(64) and F(100) examples.
 
-- Receipt and complete logs: [run 47448823981](checks/run-47448823981/README.md). Earlier 280-declaration [run 47447663792](checks/run-47447663792/README.md). Earlier 273-declaration [run 47444678048](checks/run-47444678048/README.md). Earlier 259-declaration [run 47438727944](checks/run-47438727944/README.md). Previous clean [243-declaration run](checks/run-47437038845/README.md) and [238-declaration run](checks/run-47429591052/README.md) remain archived.
+- Receipt and complete logs: [run 47452036837](checks/run-47452036837/README.md). Earlier 289-declaration [run 47448823981](checks/run-47448823981/README.md). Earlier 280-declaration [run 47447663792](checks/run-47447663792/README.md). Earlier 273-declaration [run 47444678048](checks/run-47444678048/README.md). Earlier 259-declaration [run 47438727944](checks/run-47438727944/README.md). Previous clean [243-declaration run](checks/run-47437038845/README.md) and [238-declaration run](checks/run-47429591052/README.md) remain archived.
 - Lean4.33.1, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
 - Zero errors, zero warnings, empty stderr. Only propext,Classical.choice,Quot.sound.
 - Prime-field product-palette inequalities and split-coordinate squared-norm transfer.
@@ -223,13 +223,17 @@ The complete direct sublinear sieve candidate now includes the prime-square divi
 
 The `research/unequal-modules` directory now contains complete candidate Lean sections for the norm-zero residue count over split primes and their products, growth of the population ratio, and actual disjoint planar tilings with H·T² versus T² points. Their distance count is bounded by the represented numbers up to 2MT². Here H+1 is the number of norm-zero residue pairs modulo M. The analytic counting code is adapted from the credited upstream grid result, with its Apache license and notice. These sections await a combined compiler receipt.
 
-The integrated positive candidate is `research/unequal-candidate/Erdos661Helpers.lean`. Its final theorem supplies exact n versus floor(n/h(n)) masks for arbitrary h tending to infinity and every eventual positive accuracy at the larger-side classical scale. Its dependencies include the finite tile construction, the attributed analytic count, and cardinality trimming. The candidate has no proof placeholders and awaits kernel verification. [Independent review](audit/unequal-construction-independent-review.md) checked the interpolation constants, positivity, norm count and both cardinalities and matched the retained 523 nonblank analytic lines against the original upstream blob. Run 27 on the separate sieve exposed two elaboration errors. Both have been addressed and its strict checker is running again.
+The integrated positive candidate is `research/unequal-candidate/Erdos661Helpers.lean`. Its final theorem supplies exact n versus floor(n/h(n)) masks for arbitrary h tending to infinity and every eventual positive accuracy at the larger-side classical scale. Its dependencies include the finite tile construction, the attributed analytic count, and cardinality trimming. The candidate has no proof placeholders and awaits kernel verification. [Independent review](audit/unequal-construction-independent-review.md) checked the interpolation constants, positivity, norm count and both cardinalities and matched the retained 523 nonblank analytic lines against the original upstream blob. Run 27 on the separate sieve exposed two elaboration errors. The corrected run 47452036837 passed without warnings.
+
+## Direct sublinearity and second-norm restrictions
+
+[Run 47452036837](checks/run-47452036837/README.md) verifies the unconditional canonical F(n)=o(n) theorem, finite prime-square masks, the divergent reciprocal sum over primes 3 modulo 4, and the arbitrarily small covering fractions. No positive-root or near-balanced claim is made from this receipt. The distinct 355-declaration unequal construction is in run 47452104549. The [second-norm argument](audit/second-quadratic-norm-local-capacity.md) gives a density obstruction for masks whose every cross squared norm is also x²+2y².
 
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. The complete positive-modulus product-palette theorem is kernel-verified. Its local algebra gap is closed; applying it to a new construction still requires a valid global actual-distance argument.
-3. The authoritative verified count is 289 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
+3. The authoritative verified count is 313 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
