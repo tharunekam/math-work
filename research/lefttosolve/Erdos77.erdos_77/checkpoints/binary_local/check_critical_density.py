@@ -27,7 +27,18 @@ MODULES = {
     "RamseyPivotSplice": 3,
     "RamseyPivotThreshold": 3,
     "RamseyNativeThreshold": 3,
-    "RamseyNativeFolkman": 2
+    "RamseyNativeFolkman": 2,
+    "RamseyHarris": 1,
+    "RamseyTwoClosures": 1,
+    "RamseyAnchorCylinder": 4,
+    "RamseySlicedDensity": 3,
+    "RamseyPropertyBCensus": 3,
+    "RamseyOppositeClique": 2,
+    "RamseyPairCylinder": 1,
+    "RamseyCliqueIndependence": 1,
+    "RamseyCliqueFamily": 3,
+    "RamseyMatchingCensus": 3,
+    "RamseyNativeMatching": 3
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

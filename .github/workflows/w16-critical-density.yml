@@ -8,6 +8,7 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCubeFamily.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyNativeThreshold.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyNativeFolkman.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyNativeMatching.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCycleGap.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCubeWalk.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_critical_density.py'
@@ -72,7 +73,7 @@ jobs:
           for mod in BinaryFibers RamseyTripleEnergy BinaryGraphCaps BinaryBent BinaryTripleException; do
             cp "prerequisite/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
-          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyCriticalNative RamseySpliceTools RamseyPivotSplice RamseyNativeThreshold RamseyNativeFolkman; do
+          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyCriticalNative RamseySpliceTools RamseyPivotSplice RamseyNativeThreshold RamseyNativeFolkman RamseyHarris RamseyTwoClosures RamseyAnchorCylinder RamseySlicedDensity RamseyPropertyBCensus RamseyOppositeClique RamseyPairCylinder RamseyCliqueIndependence RamseyCliqueFamily RamseyMatchingCensus RamseyNativeMatching; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
           cp "evidence/$RESEARCH/checkpoints/binary_local/pivot-drafts/RamseyPivotThreshold.lean" stage/
