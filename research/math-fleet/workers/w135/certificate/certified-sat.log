@@ -1,0 +1,143 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.2
+c clang++-Clang 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)
+c Jan  1 1980 00:00:00
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting time limit to 30 seconds real time (due to '-t 30')
+c setting conflict limit to 42000 conflicts (due to '42000')
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write 'raw.lrat'
+c writing non-binary proof trace to 'raw.lrat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'target.cnf'
+c opening file to read 'target.cnf'
+c found 'p cnf 1040 35751' header
+c parsed 35751 clauses in 0.03 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c   --chrono=0                     (different from default '1')
+c   --compact=false                (different from default 'true')
+c   --decompose=false              (different from default 'true')
+c   --deduplicate=false            (different from default 'true')
+c   --elim=false                   (different from default 'true')
+c   --lrat=true                    (different from default 'false')
+c   --probe=false                  (different from default 'true')
+c   --stabilizeonly=true           (different from default 'false')
+c   --subsume=false                (different from default 'true')
+c   --ternary=false                (different from default 'true')
+c   --transred=false               (different from default 'true')
+c   --vivify=false                 (different from default 'true')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant  irredundant
+c         MB    restarts       trail     variables
+c          level   conflicts       glue       remaining
+c 
+c *  0.03  7  0 0   0    0    0  0% 0 35744 1024 98%
+c [  0.04  7  0 0   0    0    0  0% 0 35744 1024 98%
+c -  0.07  7 44 1   0  300  289 48% 8 33674 1024 98%
+c -  0.12  9 34 2   0  900  762 47% 8 33674 1024 98%
+c I  0.12  9 34 2   0 1002  860 47% 8 33674 1024 98%
+c -  0.20  9 23 3   1 1800 1226 46% 8 33674 1024 98%
+c -  0.28  8 17 4   2 3002 1770 45% 7 33674 1024 98%
+c B  0.28  8 17 4   2 3003 1771 45% 7 33674 1024 98%
+c -  0.39  8 14 5   3 4502 2365 45% 7 33674 1024 98%
+c W  0.53  8 13 5   4 6006 3676 45% 7 33674 1024 98%
+c -  0.56  8 13 6   5 6302 2878 45% 7 33674 1024 98%
+c -  0.73  8 12 7   6 8402 3436 45% 7 33674 1024 98%
+c F  0.84  8 12 7   6 10007 4839 45% 7 33674 1024 98%
+c -  0.92  8 12 8   6 10803 3902 45% 7 33674 1024 98%
+c -  1.12  8 11 9   8 13504 4565 45% 7 33674 1024 98%
+c B  1.22  8 11 9   9 15008 5726 45% 7 33674 1024 98%
+c -  1.34  8 11 10  10 16507 5172 45% 7 33674 1024 98%
+c i  1.39  8 10 10  10 16949 5506 45% 6 33674 950 91%
+c i  1.42  8 10 10  10 17348 5767 45% 6 33674 907 87%
+c i  1.43  8 10 10  11 17472 5859 45% 6 33674 863 83%
+c 
+c  seconds  reductions    redundant  irredundant
+c         MB     restarts        trail     variables
+c          level     conflicts       glue      remaining
+c 
+c i  1.43  8 10 10  11 17482 5864 45% 6 33674 854 82%
+c i  1.43  8 10 10  11 17497 5871 45% 6 33674 852 82%
+c i  1.43  8 10 10  11 17507 5876 45% 6 33674 841 81%
+c i  1.43  8 10 10  11 17511 5879 45% 6 33674 811 78%
+c i  1.43  8 10 10  11 17513 5880 45% 6 33674 760 73%
+c ]  1.43  8 10 10  11 17515 5880 45% 6 33674 583 56%
+c 0  1.43  8 10 10  11 17515 5880 45% 6 33674 583 56%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c LRAT proof file 'raw.lrat' closed
+c LRAT 19493 added clauses 56.14%
+c LRAT 15232 deleted clauses 43.86%
+c LRAT 4599377 bytes (4.39 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         1.40   99.99% search
+c         1.38   98.98% stable
+c         0.03    2.38% parse
+c         0.01    0.64% walk
+c         0.01    0.38% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         1.40   97.65% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c conflicts:                 17515     12553.22    per second
+c decisions:                 21338     15293.21    per second
+c fixed:                       457        43.94 %  of all variables
+c learned:                   17500        99.91 %  per conflict
+c learned_lits:             295628       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  57121        19.32 %  learned literals
+c minishrunken:              26882         9.09 %  learned literals
+c otfs:                         27         0.15 %  of conflict
+c propagations:            3150902         2.26 M  per second
+c reduced:                    9090        51.90 %  per conflict
+c rephased:                      5      3503.00    interval
+c restarts:                     11      1592.27    interval
+c subsumed:                   2521         4.74 %  of all clauses
+c strengthened:                 27         0.05 %  of all clauses
+c walked:                        1     17515.00    interval
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         1.43    seconds
+c total real time since initialization:            9.74    seconds
+c maximum resident set size of process:           10.39    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20
