@@ -236,3 +236,6 @@ The repaired pinned Lean run accepted all seven modules and reported only the st
 
 
 The new Lean entrypoint combines the already compiled five-row exclusion and the sixth-row Dirichlet witnesses. Its statement asserts that the least admissible Catalan index is exactly six for arbitrarily large integers. The checker compiles the authenticated sources together and audits the resulting theorem. Normalize all 208 affine checkpoints for a separate formal primality effort.
+
+
+Exhausted all 9,054 eligible Fibonacci indices for C₆ = 132. Exactly 6,036 residuals are even or at most two, 2,725 have a proper small factor and 293 odd residuals fail the base-two Fermat condition. Together with the earlier five excluded rows and the certified C₇ witness, the minimum Catalan index at this integer is seven.

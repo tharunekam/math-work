@@ -1,0 +1,7 @@
+# Least Catalan index of the 6,286-bit representative
+
+The least positive representative of the compressed positive five-shift progression has least registered Catalan index **7**. The witness is the ECPP-certified odd prime at Fibonacci index 8519, plus the Catalan value 429. The integer and its prime summand are given in [the certificate receipt](../certified/receipt.json). The five earlier Catalan values 1, 2, 5, 14 and 42 have a proper divisor for every positive odd residual, as recorded and rechecked by the certificate workflow.
+
+The sixth value is 132. Every relevant Fibonacci value occurs among indices 2 through 9055 inclusive (the repeated value 1 occurs at index 2). At index 9056 the Fibonacci value plus 132 reaches or exceeds the target and all later values are at least as large. Of the 9,054 residuals, 6,036 are even or at most two and 2,725 have a proper common factor with the product of primes through 3,000. The remaining 293 fail the base-two Fermat condition or have a proper common factor with two. Every residual in the last class is odd, so each fails the Fermat condition. These are deterministic compositeness witnesses. The receipt contains one classification character per index in order.
+
+Run `node verify.mjs` from any directory with the project checked out. To replay the prime witness separately, see [the independent curve checker](../certified/verify-ecpp.mjs). This least-index result concerns a single specified integer and uses arithmetic certificates outside the Lean kernel.
