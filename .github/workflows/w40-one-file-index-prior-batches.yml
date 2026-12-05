@@ -1,0 +1,125 @@
+name: Verify named and opaque batch heads before the finite H1 filing
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/w40-one-file-index-prior-batches.yml]
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEST: proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: dc94e8757f759b6f1ffa1c3b05d6feef0b78d8d8
+          path: src
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/batch_lib.sh
+            /tools/gh_get.sh
+          persist-credentials: false
+      - name: Reconcile PR 183529 against both immutable Git commits
+        run: |
+          set -euo pipefail
+          mkdir out
+          git init -q old
+          head=$(git ls-remote https://github.com/lefttosolve2/open-math-agents.git refs/pull/183529/head | awk 'NR==1{print $1}')
+          git -C old fetch -q --no-tags --depth=2 --filter=blob:none https://github.com/lefttosolve2/open-math-agents.git "$head"
+          git -C old rev-parse FETCH_HEAD FETCH_HEAD^1 > out/183529-commits.txt
+          git -C old diff --name-status FETCH_HEAD^1 FETCH_HEAD > out/183529-paths.tsv
+          git -C old ls-tree FETCH_HEAD -- "$DEST" > out/183529-exact-path.txt
+      - name: List all open earlier batch submissions with the upstream rotation code
+        env:
+          REPO: lefttosolve2/open-math-agents
+          ROOT: ${{ github.workspace }}/src
+          BATCH_LIST_SECONDS: 670
+          BATCH_LIST_GAP: 1
+          BATCH_LIST_RETRY_SLEEP: 3
+        run: |
+          source src/tools/batch_lib.sh
+          list_open_batches out/batches.tsv
+      - name: Read exact path from immutable submission heads
+        if: ${{ always() }}
+        run: |
+          python3 - <<'PY'
+          import base64, concurrent.futures as cf, datetime as dt, gzip, hashlib, json, os, pathlib, re, subprocess, time
+          dest=os.environ['DEST']
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          def call(args,timeout=100):
+              return subprocess.run(args,capture_output=True,timeout=timeout)
+          def graphql(q):
+              cp=call(['gh','api','graphql','-f','query='+q])
+              if cp.returncode:raise RuntimeError('GraphQL: '+cp.stderr.decode(errors='replace')[:160])
+              o=json.loads(cp.stdout)
+              if o.get('errors'):raise RuntimeError('GraphQL: '+str(o['errors'])[:160])
+              return o['data']['repository']
+          root=pathlib.Path('out');queue=root/'batches.tsv'
+          raw=queue.read_bytes() if queue.exists() else b''
+          l=[a.split() for a in raw.decode().splitlines() if a and a[0].isdigit()]
+          pat=(root/'batches.tsv.paths').read_bytes() if (root/'batches.tsv.paths').exists() else b''
+          declared=[l for l in pat.decode().splitlines() if l.split() and l.split()[-1]==dest]
+          report={'snapshot':dt.datetime.now(dt.timezone.utc).isoformat(),'run':os.environ['GITHUB_RUN_ID'],'total_listed':len(l),'queue_sha256':sha(raw),'listed_paths_sha256':sha(pat),'listed_exact':declared,'generic_gaps':[]}
+          for fn in ['183529-commits.txt','183529-paths.tsv','183529-exact-path.txt']:
+              p=root/fn
+              if p.exists():report[fn]=p.read_text()
+          # The same GitHub repository holds open PR heads, including fork heads as refs/pull/N/head.
+          # Verify a positive and a negative control first. Null is usable only if the ref resolves.
+          def objs(expr):
+              return ' '.join(key+':object(expression:'+json.dumps(v)+'){oid}' for key,v in expr.items())
+          def query(repo,expr):
+              owner,name=repo.split('/')
+              return graphql('{repository(owner:'+json.dumps(owner)+', name:'+json.dumps(name)+'){'+objs(expr)+'}}')
+          up='lefttosolve2/open-math-agents'
+          fork='tharunekam/open-math-agents'
+          def compare_batch(inp):
+              repo,items=inp
+              ex={}
+              for i,(key,ref) in enumerate(items):ex['c'+str(i)]=ref;ex['p'+str(i)]=ref+':'+dest
+              try:
+                  ret=query(repo,ex);res=[]
+                  for i,(key,ref) in enumerate(items):
+                      c=ret['c'+str(i)];p=ret['p'+str(i)]
+                      res.append([key,c['oid'] if c else None,p['oid'] if p else None])
+                  return res
+              except Exception as ex:return {'reason':str(ex)[:210],'keys':[k for k,_ in items]}
+          def repo_heads(repo):
+              cp=call(['git','ls-remote','--heads','https://github.com/'+repo+'.git'],90)
+              if cp.returncode:raise RuntimeError('fork refs unavailable')
+              return {r.split()[1][11:]:r.split()[0] for r in cp.stdout.decode().splitlines()}
+          try:
+              ct=query(up,{'base':'dc94e8757f759b6f1ffa1c3b05d6feef0b78d8d8','positive':'dc94e8757f759b6f1ffa1c3b05d6feef0b78d8d8:reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean','negative':'dc94e8757f759b6f1ffa1c3b05d6feef0b78d8d8:'+dest})
+              assert ct['base']['oid']=='dc94e8757f759b6f1ffa1c3b05d6feef0b78d8d8' and ct['positive']['oid']=='bbf68921225f11cb14b6ef57171b2ef4841fdd2f' and ct['negative'] is None
+              report['positive_negative_controls']=ct
+              forks=repo_heads(fork)
+              branches=sorted(forks.items())
+              batches=[(int(n),'refs/pull/'+n+'/head') for n,*_ in l]
+              for tag,repo,items in [('fork',fork,branches),('upstream_batch',up,batches)]:
+                  parts=[(repo,items[i:i+35]) for i in range(0,len(items),35)]
+                  found=[];bad=[]
+                  with cf.ThreadPoolExecutor(max_workers=3) as pool:
+                      for group in pool.map(compare_batch,parts):
+                          if isinstance(group,dict):bad.append(group)
+                          else:found.extend(group)
+                  report[tag+'_resolved_heads']=sum(bool(v[1]) for v in found)
+                  report[tag+'_unknown_heads']=[v[0] for v in found if not v[1]]
+                  report[tag+'_head_inventory_sha256']=sha(json.dumps(found,sort_keys=True,separators=(',',':')).encode())
+                  report[tag+'_exact_paths']=[v for v in found if v[2]]
+                  report[tag+'_group_errors']=bad
+          except Exception as ex:report['generic_gaps'].append(str(ex))
+          out=(json.dumps(report,ensure_ascii=True,indent=2)+'\n').encode();(root/'exact-batch-path-evidence.json').write_bytes(out)
+          print('W40_OPAQUE_SHA',sha(out))
+          payload=base64.b64encode(gzip.compress(out,mtime=0)).decode()
+          for i in range(0,len(payload),6000):print('W40_OPAQUE_CHUNK',i//6000,payload[i:i+6000])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: finite-h1-open-batch-index
+          path: out
