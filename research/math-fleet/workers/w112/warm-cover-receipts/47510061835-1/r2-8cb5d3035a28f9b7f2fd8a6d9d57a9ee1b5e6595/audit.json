@@ -1,0 +1,29 @@
+{
+  "source_commit": "8cb5d3035a28f9b7f2fd8a6d9d57a9ee1b5e6595",
+  "accepted": false,
+  "commands": 6,
+  "sources": 6,
+  "declared": 4,
+  "audited": 1,
+  "checked": {
+    "OddCofaceCount": "passed",
+    "SecondWeightInterface": "passed",
+    "BinarySecondWeight": "passed",
+    "StoppingFamilies": "compile-failed"
+  },
+  "failed_commands": [
+    {
+      "command": "StoppingFamilies",
+      "exit_code": 1,
+      "stdout": "StoppingFamilies.lean:225:6: error: Expected type must not contain free variables\n  \u2205.card \u2264 1\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "W112.BinarySecondWeight.classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
