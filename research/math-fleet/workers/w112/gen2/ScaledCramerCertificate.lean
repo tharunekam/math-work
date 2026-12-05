@@ -1,4 +1,4 @@
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib
 
 /-! Certify physical replacement indices from a scaled left inverse and a
 single integrally invertible neighboring square. -/
