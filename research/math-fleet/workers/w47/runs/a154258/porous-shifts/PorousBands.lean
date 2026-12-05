@@ -2,9 +2,11 @@ module
 
 prelude
 public import Init.Data.List.Nat.Range
+public import Init.Data.List.Range
 public import Init.Data.List.Perm
 public import Init.Data.Nat.Lemmas
 public import Init.Omega
+import Init.ByCases
 import Init.RCases
 
 @[expose] public section

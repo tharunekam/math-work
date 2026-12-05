@@ -1,0 +1,9 @@
+# Large prime summands in every long window
+
+Whenever 4096 ≤ H ≤ Y, a closed interval of length floor(H/4096) inside [Y,Y+H] has the following property. Every representation n = p + F_i + F_j² on that interval satisfies p > floor(H/4096). The first summand may be any natural number, so the bound applies in particular to each odd prime in an admissible Sun representation. In the dyadic window [X,2X], every such first summand also satisfies 8192p > n. For an arbitrary window [Y,Y+H] with H ≥ 8192, applying the local result to its upper half gives a subinterval of length floor(H/8192) with the same absolute lower bound on p.
+
+Both the Fibonacci and squared Fibonacci sequences are nondecreasing and at least double every two indices. Put W=floor(H/4096). For a shift in the window, one of its two summands is at least ceil(Y/2); each sequence contributes at most six such macroscopic centers because both summands are at most 2Y. For a fixed center C, all companion values at most W fit in the band [C,C+W]. Every remaining relevant value lies between T=max(W,Y−C) and 2¹⁴T, a range with at most thirty indices. The entire shift set in the window therefore fits into at most 12·31=372 bands.
+
+Consider the K+1 disjoint blocks [Y+4Wj,Y+4Wj+2W], for j=0,…,K. A band [b,b+W] which intersects a block must have its unique index equal to floor((b+W−Y)/(4W)). One block is empty of all shifts by the pigeonhole principle. For every n in its upper half, a complement p≤W would force n−p to lie inside that same empty block.
+
+The Lean development uses natural-number arithmetic, finite lists and the pinned stock kernel. The only Mathlib specialization substitutes Nat.fib and its ordinary recurrence. These results constrain all witnesses wherever they exist. Existence of a witness for every n>300 remains open.

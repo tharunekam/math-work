@@ -28,7 +28,7 @@ if [[ $mode == parity ]]; then
   check_file "$root/odd-index-gaps/OddIndexGaps.lean" OddIndexGaps ef88d20c90c105b69bfd3ea761c4dae7dd56819c || code=1
   exit "$code"
 fi
-for name in PorousBands LacunaryBands SumBands CoreFibonacciPorosity; do
+for name in PorousBands LacunaryBands SumBands CoreFibonacciPorosity WindowCorollaries; do
   check_file "$packet/$name.lean" "$name"
 done
 if [[ $mode == exact ]]; then check_file "$packet/NatFibPorosity.lean" NatFibPorosity; fi

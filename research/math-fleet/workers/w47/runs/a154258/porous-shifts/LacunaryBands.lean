@@ -2,9 +2,13 @@ module
 
 prelude
 public import Init.Data.List.Nat.Range
+public import Init.Data.List.Range
+public import Init.Data.List.Lemmas
+public import Init.Data.Nat.MinMax
 public import Init.Data.Nat.Lemmas
 public import Init.Data.Int.Pow
 public import Init.Omega
+import Init.ByCases
 import Init.RCases
 
 @[expose] public section
@@ -17,7 +21,7 @@ structure Doubles (f : Nat → Nat) : Prop where
 theorem grow_iter {f : Nat → Nat} (h : Doubles f) (i k : Nat) :
     2^k*f i ≤ f (i+2*k) := by
   induction k with
-  | zero => simpa using Nat.le_refl (f i)
+  | zero => simp
   | succ k ih =>
     rw [Nat.pow_succ,Nat.mul_comm (2^k) 2,Nat.mul_assoc]
     exact Nat.le_trans (Nat.mul_le_mul_left 2 ih)
