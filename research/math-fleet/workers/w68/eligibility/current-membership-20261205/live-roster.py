@@ -64,3 +64,10 @@ for group, table in [('open',open_prs),('merged',merged_prs)]:
                 stream.write(f'{number}\t{sha}\n'.encode())
 info = {'start_utc':'2026-12-05T02:38:48Z','overlap_sweeps':spans,'baseline_open_distinct_numbers':len(old_open),'baseline_merged_distinct_numbers':len(old_merge),'current_open':len(open_prs),'recent_merged':len(merged_prs),'current_open_identical_to_original_number_version':len(set(open_prs.items())&old_open),'current_open_additional_number_version':len(set(open_prs.items())-old_open),'recent_merged_additional_number_version':len(set(merged_prs.items())-old_merge),'unresolved_open_metadata':0,'hashes':{g:hashlib.sha256((base/(name+'-'+g+'.tsv.gz')).read_bytes()).hexdigest() for g in ('open','merged')}}
 (base/(name+'-summary.json')).write_text(json.dumps(info,indent=2)+'\n');print(info)
+
+# Include exact material updates separately so native inspection excludes stable heads.
+for lane, table, original in [('open', open_prs, old_open), ('merged', merged_prs, old_merge)]:
+    delta = sorted(set(table.items()) - original)
+    prefix = 'exact-'+sys.argv[-1].rsplit('-',1)[-1]+'-'+lane
+    (base/(prefix+'-deltas.tsv')).write_text(''.join(f'{n}\t{sha}\n' for n,sha in delta))
+    (base/(prefix+'-delta-shas.txt')).write_text(''.join(sha+'\n' for sha in dict.fromkeys(sha for n,sha in delta)))
