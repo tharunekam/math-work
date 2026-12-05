@@ -21,5 +21,5 @@ Their products satisfy $AB(\alpha)=\alpha$ and $BA(\alpha)=2+\alpha$. Hence the 
 
 Huang, Tait and Won ask in Question 3.7 whether all maximum 2-caps are affinely equivalent in each even dimension. The dimension-six pair disproves that assertion. The two functions already appear as distinct CCZ classes in the classification literature. The argument above gives a direct inequivalence witness. The question of which further maximum Sidon sets have an additive subgroup as their set of missing differences is separate.
 
-* Y. Huang, M. Tait and R. Won, *Sidon sets and 2-caps in $\mathbb F_3^n$*, Involve 12 (2019), 993–1003, Question 3.7. https://msp.org/involve/2019/12-6/p06.xhtml
+* Y. Huang, M. Tait and R. Won, *Sidon sets and 2-caps in $\mathbb F_3^n$*, Involve 12 (2019), 995–1003, Question 3.7. https://doi.org/10.2140/involve.2019.12.995
 * S. Andreoli et al., *On a classification of planar functions in characteristic three*, Cryptography and Communications 17 (2025), 823–853. https://doi.org/10.1007/s12095-025-00781-y
