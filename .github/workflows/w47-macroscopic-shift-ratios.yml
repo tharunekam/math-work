@@ -1,0 +1,78 @@
+name: W47 exact adjacent shift ratio classification
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-macroscopic-shift-ratios.yml
+permissions:
+  contents: read
+jobs:
+  mathlib:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/index-obstructions
+            research/math-fleet/workers/w47/runs/a154258/odd-index-gaps
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Obtain the official Lean and Mathlib revisions
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile seven exact source blobs and capture their kernel dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          w="$RUNNER_TEMP/w47-gap-classification"
+          mkdir -p "$w"
+          echo "source_commit=$(git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD)"
+          echo "formal_conjectures=$(git rev-parse HEAD)"
+          echo "mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)"
+          lake env lean --version
+          while read -r sha f; do
+            test "$(git hash-object "$src/$f")" = "$sha"
+            cp "$src/$f" "$w/$(basename "$f")"
+          done <<'SOURCES'
+          0ba0aebb2395c47d07b170e9d49c39ce591a20fe odd-index-gaps/RatioChain.lean
+          77ad98b9068f2ce9382b42936ac83a91859067b1 index-obstructions/EvenShiftGap.lean
+          ef88d20c90c105b69bfd3ea761c4dae7dd56819c odd-index-gaps/OddIndexGaps.lean
+          0c981c72595c47f6a9636a634f4fe5da667eb253 odd-index-gaps/ShellMembers.lean
+          29428188a529125f69715a3da08b38fd9e11ddae odd-index-gaps/ShellRatios.lean
+          de7415ba297df149cfabdcb0f7784324cca64664 odd-index-gaps/RatioClassification.lean
+          c78c9424129b2fd1e15f4918f38584df69fda2ff odd-index-gaps/SmallShiftRatios.lean
+          SOURCES
+          lake env bash -c '
+            set -uo pipefail
+            cd "$1"
+            export LEAN_PATH="$PWD:$LEAN_PATH"
+            result=0
+            for m in RatioChain EvenShiftGap OddIndexGaps ShellMembers ShellRatios RatioClassification SmallShiftRatios; do
+              echo "command: lean -j1 -DautoImplicit=false -o $m.olean $m.lean"
+              lean -j1 -DautoImplicit=false -o "$m.olean" "$m.lean" > "$m.log" 2>&1
+              exitcode=$?
+              cat "$m.log"
+              echo "$m checker_exit=$exitcode"
+              if [[ $exitcode != 0 ]] || grep -Eq "(warning:|sorryAx|Lean.ofReduceBool)" "$m.log"; then result=1; fi
+            done
+            exit "$result"
+          ' check "$w"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seven-exact-Fibonacci-gap-checks
+          path: ${{ runner.temp }}/w47-gap-classification/*.log
