@@ -30,12 +30,12 @@ theorem separated {h M : Nat} (hp : 0<h) (mp : 0<M) : upper h M<lower h (M*ratio
 
 theorem measure_append (xs ys : List Nat) (w : Nat → Nat) :
     measure (xs++ys) w=measure xs w+measure ys w := by
-  simp only [measure,List.map_append,List.sum_append_nat]
+  simp only [WideDyadicHarmonic.measure,List.map_append,List.sum_append_nat]
 
 theorem measure_scale (xs : List Nat) (P c : Nat) :
     c*measure xs (fun k => P/k)≤measure xs (fun k => (c*P)/k) := by
   induction xs with
-  | nil => simp [measure]
+  | nil => simp [WideDyadicHarmonic.measure]
   | cons k xs ih =>
     change c*(P/k+measure xs (fun k => P/k))≤(c*P)/k+measure xs (fun k => (c*P)/k)
     rw [Nat.mul_add]
@@ -53,7 +53,7 @@ theorem moving_blocks (A : Nat → Prop) (valid : ListTripleBridge.Unique A) {h 
   induction n with
   | zero =>
     refine ⟨[],List.nodup_nil,by simp,?_⟩
-    simp [measure]
+    simp [WideDyadicHarmonic.measure]
   | succ n ih =>
     let B := scale h M n
     let Q := ratio h
