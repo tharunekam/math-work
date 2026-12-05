@@ -14,4 +14,14 @@ def original (t : Nat) (blueEnds : Bool) : Std.Sat.CNF Nat :=
 def centralCase (t : Nat) (blueEnds : Bool) (i : Fin 9) : Std.Sat.CNF Nat :=
   (original t blueEnds).add [(130+i.val,true)]
 
+
+open Std.Tactic.BVDecide.LRAT
+
+def action10 (line : Nat × Nat) : IntAction :=
+  let hints := (digits 20 line.2).toArray
+  if line.1=1 then .addEmpty 0 hints else .addRup 0 ((digits 10 line.1).map literal).toArray hints
+
+def expand10 (blocks : Array (Array (Nat × Nat))) : Array IntAction :=
+  blocks.foldl (fun s block => s ++ block.map action10) #[]
+
 end Green17Mirror280.Central

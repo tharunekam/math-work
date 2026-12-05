@@ -23,6 +23,35 @@ private theorem good279 (f : Nat → Bool) (red : NoAP 279 2 f true) (blue : NoA
   · exact block 2 false red l
   · exact block 16 true blue r
 
+
+private def middleRow : List (Nat × Bool) := (List.range 17).map (fun j => (130+j,true))
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+private theorem middlePresent : all279.clauses[19451]?=some middleRow := by decide +kernel
+
+theorem nine_exhaust {t : Nat} (ht : t≤130) (ends : Bool)
+    (nine : ∀ i : Fin 9, (centralCase t ends i).Unsat) : (original t ends).Unsat := by
+  intro f
+  apply Bool.eq_false_iff.mpr
+  intro model
+  have physical : all279.eval (f ∘ label t)=true := by
+    cases ends <;> simp [original,Std.Sat.CNF.eval_add,Std.Sat.CNF.eval_relabel,
+      Bool.and_eq_true] at model <;> tauto
+  have hrow := (Array.all_eq_true_iff_forall_mem.mp physical) middleRow (Array.mem_of_getElem? middlePresent)
+  obtain ⟨l,mem,hit⟩ := List.any_eq_true.mp hrow
+  obtain ⟨j,jr,rfl⟩ := List.mem_map.mp (show l∈(List.range 17).map (fun i=>(130+i,true)) from mem)
+  have jl := List.mem_range.mp jr
+  let n := label t (130+j)
+  have low : 130≤n := by dsimp [n,label];split <;> omega
+  have high : n≤138 := by dsimp [n,label];split <;> omega
+  let i : Fin 9 := ⟨n-130,by omega⟩
+  have ni : 130+i.val=n := by dsimp [i];omega
+  have hit' : f n=true := by simpa [n,Function.comp_apply] using hit
+  have holds : (centralCase t ends i).eval f=true := by
+    simp [centralCase,Std.Sat.CNF.eval_add,model,Std.Sat.CNF.Clause.eval,ni,hit']
+  exact Bool.noConfusion ((nine i f).symm.trans holds)
+
 theorem localize {t : Nat} {ends : Bool} (check : (original t ends).Unsat)
     (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree r)
     (last : ends=true → bit r 276=false ∧ bit r 277=false) (bad : ¬Conclusion r) :
@@ -61,5 +90,6 @@ theorem localize {t : Nat} {ends : Bool} (check : (original t ends).Unsat)
       simp [Std.Sat.CNF.eval_relabel,Std.Sat.CNF.Clause.eval,same,g,f,extend,p,q]
   exact Bool.noConfusion ((check _).symm.trans ok)
 
+#print axioms nine_exhaust
 #print axioms localize
 end Green17Mirror280.Central
