@@ -1,5 +1,5 @@
 // Necessary compatibility of a marked nonvector plane with all required native vector supports.
-export function nativeSupportScreen(supports,{withIds=false}={}) {
+export function nativeSupportScreen(supports,{withIds=false,propagateSigned=false}={}) {
   const banks=supports.map(rows=>rows.map(row=>{
     const cells=row.cells.map(([d,t])=>[d,t]);
     if(cells.length!==13 || new Set(cells.map(([d])=>d)).size!==13)
@@ -15,9 +15,9 @@ export function nativeSupportScreen(supports,{withIds=false}={}) {
       groups.get(d).push([i,j,plus(a,b)]);
     }
     const mandatory=new Set();
-    const counts=[],survivorIds=[];
+    const counts=[],survivorIds=[],restrictions=[];
     for(let support=0;support<banks.length;support++){
-      let tally=0,common;
+      let tally=0,common,shared;
       const ids=[];
       const failures={};
       for(const {id,cells,table} of banks[support]){
@@ -54,15 +54,23 @@ export function nativeSupportScreen(supports,{withIds=false}={}) {
           }
         }
         if(reason){failures[reason]=(failures[reason]||0)+1;continue;}
+        if(propagateSigned){
+          if(!shared)shared=new Map(cells.map(([d,t])=>[d,new Set([t])]));
+          else for(const [d,values] of shared){
+            if(table.has(d))values.add(table.get(d));
+            else shared.delete(d);
+          }
+        }
         tally++;
         if(withIds)ids.push(id);
         common=common===undefined?extra:common.filter(x=>extra.includes(x));
       }
       counts.push(tally);
       if(withIds)survivorIds.push(ids);
+      if(shared)for(const [d,values] of shared)restrictions.push([d,[...values].sort((a,b)=>a-b)]);
       if(!tally)return {terminal:['empty-native-support',support,failures],mandatory:[],counts,survivorIds};
       for(const x of common||[])mandatory.add(x);
     }
-    return {terminal:null,mandatory:[...mandatory],counts,survivorIds};
+    return {terminal:null,mandatory:[...mandatory],counts,survivorIds,...(propagateSigned?{restrictions}:{})};
   };
 }
