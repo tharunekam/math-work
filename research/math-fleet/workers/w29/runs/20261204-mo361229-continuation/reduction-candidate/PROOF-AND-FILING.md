@@ -33,4 +33,25 @@ The research modules and canonical candidates serve different build layouts. The
 | 4 | `proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H1.lean` | Construct that integral chart and its absolutely irreducible generic plane section. |
 | 4 | `proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H2.lean` | Specialize the generic section and obtain a uniform square-root error away from finitely many primes. |
 
-The adjacent filing-layout.json records the byte size, SHA-256, and exact research source for each file. It describes the candidate bytes at this commit. The completed compiler receipts, accepted upstream files and final merge records are recorded separately when observed.
+The adjacent filing-layout.json records the byte size, SHA-256, and exact research source for each file. The upstream merge commits are tracked against these exact bytes.
+
+## Verified theorem and checker evidence
+
+The Lean kernel accepted the unrestricted implication for every pair of commutative rings of finite type over the integers. The input is an abstract ring isomorphism of the profinite completions. The proof imposes no continuity hypothesis. The registered statement and the proof agree definitionally. In the final build Lean checked both the following declarations.
+
+```lean
+example :
+    (type_of% @_root_.ProfiniteDomain.profinite_completion_domain_transfer) =
+      (type_of% @_root_.OMA.S_mo_361229.main) := rfl
+
+example : type_of% @_root_.OMA.S_mo_361229.main :=
+  @_root_.ProfiniteDomain.profinite_completion_domain_transfer
+```
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Complete theorem with both exact-type checks | All eight modules and the final source compiled in Lean 4.33.1. The axiom reports for the arithmetic mass theorem and the final theorem contain `propext`, `Classical.choice`, and `Quot.sound`. | [Complete proof source](https://github.com/tharunekam/math-work/blob/21f1ac78c89928c128c721899559c900f859e7f4/research/math-fleet/workers/w29/verification-zero-dimension/probe.lean) · [Verified compiler receipt](https://github.com/tharunekam/math-work/blob/3a2a68099953b6c79b8802eac17a74365c9caa9b/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/full-domain/47511436407-verified.json) |
+| Independent full argument using the same eight modules | The concrete-interface proof compiled and yielded the same axiom reports. Its theorem signature matches the original 210 bytes. | [Independent build](https://github.com/tharunekam/math-work/actions/runs/47506827502) · [Verification](https://github.com/tharunekam/math-work/blob/60d6cb865f8f2a50ccb6f429c3a2da408ac44b6e/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/full-domain/47506827502-verified.json) |
+| Original upstream checker on the registered submissions | All five reductions and nine terminal proofs passed with their exact registered ancestors. Every hypothesis has a corresponding child and every final axiom report uses the same three standard axioms. | [All fourteen receipts](https://github.com/tharunekam/math-work/blob/61ec80871818b1a7c4881cc6485f5bacdb552ec9/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/all-fourteen-current-verified.json) · [Source checksums](https://github.com/tharunekam/math-work/blob/0ba55d4eb004dbaa7e7f9fa793b9e81df2222ae4/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/clean-submission/registered-family.SHA256SUMS) |
+
+The phased upstream publication starts with the root reduction and its reducedness proof. Both passed again in the clean two-file Git tree. The pair entered the signed publisher’s input on December 5 through math-work [PR 296](https://github.com/tharunekam/math-work/pull/296). The other twelve exact files have checked publication packets for the three successive parent reductions. [First clean check](https://github.com/tharunekam/math-work/actions/runs/47503398091) · [Follow-up packets](https://github.com/tharunekam/math-work/tree/e746ce0213d9f3493a80f541c73ee2316fa5e608/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/clean-submission)
