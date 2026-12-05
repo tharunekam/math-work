@@ -1,0 +1,9 @@
+# Direct polynomial certificate for all real five-cycle half endpoints
+
+In the light chamber set $d_i=1/2-a_i-a_{i+2}$. These five variables are strictly positive, and $a_i=d_{i+1}+d_{i+2}$, with the subscripts cyclic. Their sum is the half mass. Each prescribed box endpoint has a pivot $p$, a subset $F$ of the other four full coordinates, and residual $r=\sum_i d_i-\sum_{j\in F}a_j$ at $p$. The two feasibility requirements are $r\ge 0$ and $a_p-r\ge0$.
+
+There are exactly 80 policies. For 30 of them, one feasibility requirement is a linear combination of the $d_i$ with every coefficient nonpositive and at least one strictly negative. Every one of the other 50 policies has a fixed candidate $d_i a_j$ with $j=i$ or $j=i+2$ whose difference from the policy's unordered energy is a sum of nonnegative monomials. Ten have zero difference, ten use two degree-two monomials, and thirty use four. All 140 monomial coefficients are one. The selected candidate depends only on the full set and pivot. These identities prove the lower bound for all positive real deficits directly by the box endpoint theorem, independently of descent through supports.
+
+The certificate stores every selected pair, monomial, or impossible linear row. The verifier reconstructs every residual and cost from the original five-cycle, then tests the homogeneous polynomial identities on five unit vectors and their ten distinct pair sums. These exact values determine all fifteen coefficients (diagonals from singletons, off-diagonals by subtraction). One deliberately changed coefficient failed the independent verifier. The light chamber and the separate zero-energy independent-pair argument together cover the whole closed capacity simplex.
+
+Run `node verify_weighted_five_polynomials.mjs weighted-five-polynomials.json`.
