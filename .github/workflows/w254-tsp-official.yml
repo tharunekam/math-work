@@ -1,0 +1,107 @@
+name: Verify the complete W254 endpoint-oracle register machine
+on:
+  push:
+    branches: [research/math-fleet/w254]
+    paths:
+      - .github/workflows/w254-tsp-official.yml
+      - research/math-fleet/workers/w254/proofs/mo-515627.R1.H3.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w254
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out the official checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cb25c278f8ceed14e7db07860111e339a0204381
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-515627.lean
+            /reductions/mo-515627.R1.lean
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the original statement and registered parent reduction
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          paths=(statements/mo-515627.lean reductions/mo-515627.R1.lean)
+          for path in "${paths[@]}"; do
+            test "$(git -C canonical hash-object "$path")" = "$(git -C canonical rev-parse "HEAD:$path")"
+            (cd canonical && sha256sum "$path") >> results/ancestors.sha256
+          done
+          test "$(git -C canonical hash-object reductions/mo-515627.R1.lean)" = 7b037fb0c473030dc17f435cf52d1664f7fc0a1f
+      - name: Install and verify the pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          for repo in evidence canonical formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$(git -C formal rev-parse HEAD)"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+          test "$mathlib" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the official proof checker when the certificate is present
+        if: ${{ !cancelled() && hashFiles('results/setup.exit') != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/check.exit"' EXIT
+          worker=research/math-fleet/workers/w254
+          proof=proofs/mo-515627.R1.H3.lean
+          if [[ ! -e "evidence/$worker/$proof" ]]; then
+            echo 'Environment preflight only. No proof submitted to checker.' | tee results/preflight.txt
+            exit 0
+          fi
+          mkdir -p canonical/proofs
+          cp "evidence/$worker/$proof" "canonical/$proof"
+          test "$(git -C evidence rev-parse "HEAD:$worker/$proof")" = "$(git -C canonical hash-object "$proof")"
+          (cd canonical && sha256sum "$proof") | tee results/proof.sha256
+          cd canonical
+          status=0
+          BASH_XTRACEFD=3 OMA_FC="$GITHUB_WORKSPACE/formal" bash -x tools/check.sh "$proof" "$GITHUB_WORKSPACE/results/verdict.json" 3> "$GITHUB_WORKSPACE/results/check.trace" > "$GITHUB_WORKSPACE/results/check.log" 2>&1 || status=$?
+          cat "$GITHUB_WORKSPACE/results/check.log"
+          cat "$GITHUB_WORKSPACE/results/verdict.json"
+          test "$status" = 0
+          jq -e '.verdict == "accepted"' "$GITHUB_WORKSPACE/results/verdict.json"
+      - name: Preserve source hashes, diagnostics and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w254-tsp-official-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
