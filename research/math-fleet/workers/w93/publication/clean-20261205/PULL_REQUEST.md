@@ -1,3 +1,5 @@
+The signed publisher filed this H3 theorem under @tharunekam. The following text was prepared before the filing for the independently verified warning-free variant. The filing is being tracked at https://www.lefttosolve.com/r/36281.
+
 # [batch] Prove the mixed-orientation H3 case of the finite Erdős 107 reduction
 
 This proves `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3`, the false/true orientation case for two triples in Paulo Geyer's 16-point reduction (#168678).
