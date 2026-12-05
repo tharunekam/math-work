@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/w40-balanced-seed.yml
       - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/disjoint-seed/hosted.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/disjoint-seed/hosted_exact.py
 permissions:
   contents: read
   actions: read
@@ -27,6 +28,9 @@ jobs:
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/reflection/rotated-pairs.txt
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/retimed-global/*.lean
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/retimed-global/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/retimed-global/seed-replay.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/retimed-global/GlobalInitial.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/trie/global-seed-checkpoints.zip
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/trie/SeedChunks.lean
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/disjoint-seed/
       - name: Install and verify the pinned Lean compiler
@@ -45,6 +49,10 @@ jobs:
           set -euo pipefail
           mkdir -p stage
           python3 "$PACKET/resume-g2/world-board/disjoint-seed/hosted.py" stage "$(elan which lean)" | tee stage/hosted.log
+      - name: Prove exact equality with the original sequential 119-cutpoint board
+        run: |
+          set -euo pipefail
+          python3 "$PACKET/resume-g2/world-board/disjoint-seed/hosted_exact.py" stage "$(elan which lean)" | tee stage/exact-hosted.log
       - name: Archive the complete kernel proof, regenerated source, and per-module receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
