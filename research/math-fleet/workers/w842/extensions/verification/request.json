@@ -1,0 +1,238 @@
+{
+  "canonical": "8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2",
+  "tools_tree": "ef608cd11eed195056e0f417c4a5b84f58598d6d",
+  "catalog": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+  "ancestors": {
+    "statements/opg-exact-colorings-of-graphs.lean": "9eaebb11215b51e094fb28ad5d06538766b06780",
+    "reductions/opg-exact-colorings-of-graphs.R2.lean": "1bf66b78285f78b885bfdd463d060cb6af5470ea",
+    "reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean": "32cb1c706f3a56bff32507b37aed4762defc0199"
+  },
+  "theorem": "EricksonFamily.avoid_extension_targets",
+  "scope": "21 additional fixed target values at every strictly greater finite total",
+  "audit_sha256": "6425a581f363bfd3560e855b354503a18de17c65eee322c2d2ea535c011dc216",
+  "modules": [
+    {
+      "name": "XorArithmetic",
+      "dependencies": [],
+      "origin": "palettes432",
+      "bytes": 2762,
+      "sha256": "23d7121c0dd356b248e84f26d3cd91cad989f653496516e273e5bc479ab099da",
+      "blob": "c81c79fd9ba776f47f65f7d1cf85a8652ce467c7"
+    },
+    {
+      "name": "SevenFiniteCore",
+      "dependencies": [
+        "XorArithmetic"
+      ],
+      "origin": "palettes432",
+      "bytes": 2356,
+      "sha256": "f30974cc9463bc52fe7bc260edd9ceb2002a8755c3ae335bc10ceeb238105e91",
+      "blob": "77fc7e692beb7f5537826a628b80368e61748351"
+    },
+    {
+      "name": "CertificatePieces",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "origin": "extensions",
+      "bytes": 623,
+      "sha256": "b4801edbc98d028a452e49e33cc3bd19fd387cdf718e6f7d6d060b10c39bc297",
+      "blob": "40c90248c789b0df3f9ac98ad5b4f148e30960a9"
+    },
+    {
+      "name": "ThreeStandalone",
+      "dependencies": [],
+      "origin": "palettes432",
+      "bytes": 23044,
+      "sha256": "6e20a9c1df2a7f3e4d26a6787fdd4d46a83355f151e727128e9f74c2bbf08100",
+      "blob": "b842aa7640f84d368527b92920d3128fcb11c489"
+    },
+    {
+      "name": "HomogeneousAvoid",
+      "dependencies": [
+        "ThreeStandalone",
+        "SevenFiniteCore"
+      ],
+      "origin": "extensions",
+      "bytes": 1513,
+      "sha256": "84190e9b08797317f433b61284a4cc72badeda0af4399357651e22f4cb439758",
+      "blob": "e0afa05692afb4627ca6220441ec4dcdc2132c19"
+    },
+    {
+      "name": "FamilySpec",
+      "dependencies": [],
+      "origin": "palettes432",
+      "bytes": 1377,
+      "sha256": "05b14ffd368a468f3ad9def2019629c7f579b3f4124c5afc427279b84cf58249",
+      "blob": "e1833efdfca07fddc24eb4794729b5fe668c73cb"
+    },
+    {
+      "name": "Pattern",
+      "dependencies": [
+        "FamilySpec"
+      ],
+      "origin": "palettes432",
+      "bytes": 559,
+      "sha256": "1822bbc43466e1e60af5b392ef94b8f15bc759d0b3b4126f7cbe0552f27a143f",
+      "blob": "58fa03cf6ac2bf6acfb1da47a34d0a2aa29b6f4b"
+    },
+    {
+      "name": "IndexedModel",
+      "dependencies": [
+        "Pattern"
+      ],
+      "origin": "palettes432",
+      "bytes": 909,
+      "sha256": "148e8c54c3eb0e5a0f5830707066f92eed9c6114a1c72d924274aca1920e937d",
+      "blob": "1e9f9d96433a4115ed166d2c66b8778557dc1d27"
+    },
+    {
+      "name": "IndexedJoin",
+      "dependencies": [
+        "IndexedModel"
+      ],
+      "origin": "palettes432",
+      "bytes": 4763,
+      "sha256": "420db9bc0180e7adbc6c5cb8b4d294b8d671398d56bdf1df5da3021a9aa25beb",
+      "blob": "f4308acf6372e29f1ea68b93cb0dd6fc5de76f60"
+    },
+    {
+      "name": "AnchorStock",
+      "dependencies": [],
+      "origin": "palettes432",
+      "bytes": 5647,
+      "sha256": "fc6b2544315b9960065d0d8cb940a460c04a7de5a908ab3e91511414e2e954c6",
+      "blob": "d6ab1b45e61cff69417380342a511ace2b7e847b"
+    },
+    {
+      "name": "IndexedTransport",
+      "dependencies": [
+        "IndexedModel",
+        "AnchorStock"
+      ],
+      "origin": "palettes432",
+      "bytes": 2247,
+      "sha256": "94b8a914a9a092f94a088549e34d93792ecd650e7d9e5c1a749effbec2abc6cf",
+      "blob": "de7adf0af60c58f077e14f0919029921c18e45ab"
+    },
+    {
+      "name": "IndexedRealized",
+      "dependencies": [
+        "IndexedJoin",
+        "IndexedTransport"
+      ],
+      "origin": "palettes432",
+      "bytes": 1948,
+      "sha256": "f7727efc98ae6bc2c2f4c1eaa9c19b118c3d245f54d5cf6e7b218bc9808387f2",
+      "blob": "83dba84c89b8823e02023a8f03f1d62b84c1fdef"
+    },
+    {
+      "name": "Compose",
+      "dependencies": [
+        "FamilySpec"
+      ],
+      "origin": "palettes432",
+      "bytes": 2338,
+      "sha256": "12ad5a1de89bba67e8afb953ba407181cf7bbdbbb0e52dbcde4b7f0911ce07ae",
+      "blob": "91b4d1e5ee6fcc3e61d73395603ad9a4e720c7b5"
+    },
+    {
+      "name": "LayoutCompose",
+      "dependencies": [
+        "Compose"
+      ],
+      "origin": "palettes432",
+      "bytes": 1437,
+      "sha256": "8bc6ba36a3c4f0dfa9ef155f58906e2bd3b6fa5940d5a856d073f2bbf1eeb216",
+      "blob": "bc59b05ec63ae8374c651608bd1269437bd789ef"
+    },
+    {
+      "name": "MonoThreeFour",
+      "dependencies": [
+        "FamilySpec"
+      ],
+      "origin": "extensions",
+      "bytes": 7708,
+      "sha256": "74dbdcf83d29ae0b2a15440c2ca1c08194b5dd2c22cc3462ddef7ecb32f01fa8",
+      "blob": "b0e5706b7eb84164db55b139eaca1200edc77d46"
+    },
+    {
+      "name": "AffineThreeFiveSix",
+      "dependencies": [
+        "FamilySpec"
+      ],
+      "origin": "extensions",
+      "bytes": 7689,
+      "sha256": "b39fca4bebd82348c00792c617efe339ed8490857fae837dee6aa9e10610776a",
+      "blob": "bb9506364e85610a341f2c50bf226915668270ae"
+    },
+    {
+      "name": "SmallBlocks",
+      "dependencies": [
+        "IndexedRealized",
+        "LayoutCompose",
+        "MonoThreeFour",
+        "AffineThreeFiveSix"
+      ],
+      "origin": "extensions",
+      "bytes": 1471,
+      "sha256": "567acf9005c7d33d430aa1b0ee8240da5c4b64a13264246cd323feb55ebef670",
+      "blob": "56ddec1633c2a7dc614f467947d5bfe5212f1743"
+    },
+    {
+      "name": "MonoThreeFourGraph",
+      "dependencies": [
+        "SmallBlocks"
+      ],
+      "origin": "extensions",
+      "bytes": 2966,
+      "sha256": "af6dcf389764d025472f9e61f3345f5cc701e3f55faa3b41a6776978ce2c965f",
+      "blob": "b631e51826e68b17d41813cf30dd1fbaec05ce35"
+    },
+    {
+      "name": "MonoThreeFourFinite",
+      "dependencies": [
+        "CertificatePieces",
+        "HomogeneousAvoid",
+        "MonoThreeFourGraph"
+      ],
+      "origin": "extensions",
+      "bytes": 29626,
+      "sha256": "217f978e4ddfb5460f272df74f5be355fa7574dbd4f4011dadb26918b28683b5",
+      "blob": "f60f16233c86fa85482433c099594f38db0ca9fe"
+    },
+    {
+      "name": "AffineThreeFiveSixGraph",
+      "dependencies": [
+        "SmallBlocks"
+      ],
+      "origin": "extensions",
+      "bytes": 3331,
+      "sha256": "93384d54bce4e92a23c3c5787f84543d91ed848c2e684c69635ca4629ca437a0",
+      "blob": "9c1588af239f6db17ee721ccee8a29cfde732a40"
+    },
+    {
+      "name": "AffineThreeFiveSixFinite",
+      "dependencies": [
+        "CertificatePieces",
+        "HomogeneousAvoid",
+        "AffineThreeFiveSixGraph"
+      ],
+      "origin": "extensions",
+      "bytes": 27148,
+      "sha256": "deda0bddcca743cbb6d085af162d9a47fbfb9b19b85479276b650ffffd573d87",
+      "blob": "a0e3601a052aad1840a25bc8d651d0fc412fb1b1"
+    },
+    {
+      "name": "ExtensionTargets",
+      "dependencies": [
+        "MonoThreeFourFinite",
+        "AffineThreeFiveSixFinite"
+      ],
+      "origin": "extensions",
+      "bytes": 907,
+      "sha256": "85c4d97652aaca29e3f2e6ae1768d5136f980257c33cd1b4d3282969aeaa24b1",
+      "blob": "7e633042c69d288045ede84f77aab652d84aeb58"
+    }
+  ]
+}
