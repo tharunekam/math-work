@@ -238,3 +238,6 @@ The new exact [run 47476213625](https://github.com/tharunekam/math-work/actions/
 
 
 The signed-shell finite lemma passed all four checks in [run 47476213625](https://github.com/tharunekam/math-work/actions/runs/47476213625). The [checker receipt](runs/20261205T0350Z-signed-shell/checked-47476213625.json) records the three standard axioms and one redundant tactic warning. The [independent paper review](runs/20261205T0350Z-signed-shell/independent-review-signed-shell.md) checked the incidence estimates and found a missing domain specification. The revised theorem states κ,γ≥0. With negative κ the proof gives max(κ,0)+11γ/9<1/3. The equality endpoint and the registered derivative theorem remain open.
+
+
+The unrestricted small negative-defect classification at attained rational centres is in `runs/20261205T0532Z-neutral-cofactor`. It separates every sufficiently close neutral multiple as d times its single largest prime and excludes it from strict crossings. The new Lean request checks the exact arithmetic input. Verify its kernel receipt before updating its status.
