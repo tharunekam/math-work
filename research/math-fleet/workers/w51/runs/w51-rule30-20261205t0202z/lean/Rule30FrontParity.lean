@@ -54,14 +54,14 @@ theorem paired_endpoint_iff (T U k : ℕ)
       eone T k ≠ eone U k := by
     constructor
     · intro h
-      simpa only [value] using h.2
+      simpa only [value, Nat.cast_one] using h.2
     · intro diff
       constructor
       · intro j hj
         have hz : j = 0 := by omega
         subst j
         simpa only [east_zero] using hshort k (Nat.le_refl _)
-      · simpa only [value] using diff
+      · simpa only [value, Nat.cast_one] using diff
   constructor
   · intro west
     obtain ⟨black, eastdiff⟩ := hmask.mp west

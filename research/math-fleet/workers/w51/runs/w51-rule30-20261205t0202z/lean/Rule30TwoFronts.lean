@@ -24,7 +24,7 @@ theorem eastern_window (T U d : ℕ)
     | succ j => exact hi (j+1) (by omega) (by omega)
   have h := shrinking_cone (clock T) (clock U) (initial T) (initial U) 0 k 1
     (fun j _ hj => hc j (by omega)) rows 1 (by omega)
-  simpa only [Nat.zero_add, clock, initial, canonical_restart] using h
+  simpa only [Nat.zero_add, clock, initial, canonical_restart, Nat.cast_one] using h
 
 /-- An observed western discrepancy at initial depth d forces an
 initial eastern discrepancy no farther than d whenever the two center

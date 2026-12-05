@@ -106,7 +106,7 @@ def probe (N p d : ℕ) : Bool :=
   east (guess N p) (fun j => Rule30.state N ((j+1 : ℕ) : ℤ))
     (2^d - N) (2^d - d)
 
-private theorem le_pow (d : ℕ) : d ≤ 2^d := by
+theorem le_pow (d : ℕ) : d ≤ 2^d := by
   induction d with
   | zero => decide
   | succ d ih =>
