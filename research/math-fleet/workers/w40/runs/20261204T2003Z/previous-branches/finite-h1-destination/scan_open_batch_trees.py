@@ -12,17 +12,11 @@ def gh(repo,path):
         if p.returncode==0:return p.stdout
     raise RuntimeError("GitHub metadata unavailable")
 def iso():return dt.datetime.now(dt.timezone.utc).isoformat()
-cp=gh(WORK,"actions/artifacts/15915173602/zip")
-assert h(cp)=="70d258e1442ca9692f3a5a4347b92d01764117067e12544885dee91cc7f08b70"
-with zipfile.ZipFile(io.BytesIO(cp)) as z:
-    records=[r.split() for r in z.read("batches.tsv").decode().splitlines() if r and r[0].isdigit()]
-    declared=z.read("batches.tsv.paths").decode().splitlines()
-assert len(records)==5907
-q=[(int(r[0]),r[1]) for r in records if int(r[0])%M==shard]
-out={"shard":shard,"modulus":M,"start":iso(),"scope_ids":[n for n,_ in q],"queue_artifact":15915173602,"confirmed":{},"unknown":{},"matching":{},"declared_matching":[],"fetch_diagnostics":[]}
-for line in declared:
-    v=line.split("\t")
-    if len(v)==2 and int(v[0])%M==shard and v[1].split("/")[-1].startswith((TARGET+".","Erdos1191.erdos_1191.parts.i.")):out["declared_matching"].append(line)
+manifest=json.loads(pathlib.Path(__file__).with_name("verified-batch-roster.json").read_text())
+assert manifest["origin_archive_sha256"]=="70d258e1442ca9692f3a5a4347b92d01764117067e12544885dee91cc7f08b70"
+assert len(manifest["ids"])==len(set(manifest["ids"]))==5907
+q=[(n,None) for n in manifest["ids"] if n%M==shard]
+out={"shard":shard,"modulus":M,"start":iso(),"scope_ids":[n for n,_ in q],"queue_artifact":15915173602,"confirmed":{},"unknown":{},"matching":{},"fetch_diagnostics":[]}
 repo=pathlib.Path("objects");repo.mkdir();run(["git","-C",str(repo),"init","--bare","-q"]); run(["git","-C",str(repo),"config","gc.auto","0"])
 def cmd(args,timeout=65):
     env=dict(os.environ,GIT_NO_LAZY_FETCH="1",GIT_TERMINAL_PROMPT="0")
@@ -31,7 +25,7 @@ def cached(oid):
     return cmd(["cat-file","-e",oid+"^{commit}"]).returncode==0
 def url(repo):return "https://github.com/"+repo+".git"
 # Require a positive Git tree lookup on an exact reported commit, then search every descendant name.
-pattern=re.compile(b"(?:100644|100755|120000) ("+b"(?:"+re.escape(TARGET.encode())+b"|"+re.escape(b"Erdos1191.erdos_1191.parts.i")+b")"+rb"(?:\.R[0-9]+|\.H[0-9]+)*\.lean)\x00(.{20})",re.S)
+pattern=re.compile(b"(?:100644|100755|120000) ("+b"(?:"+re.escape(TARGET.encode())+b"|"+re.escape(b"Erdos1191.erdos_1191.parts.i")+b"|"+re.escape(b"Erdos592.erdos_592")+b")"+rb"(?:\.R[0-9]+|\.H[0-9]+)*\.lean)\x00(.{20})",re.S)
 tree_cache={}
 def family(oid):
     root=cmd(["rev-parse","--verify",oid+"^{commit}"])
@@ -84,6 +78,8 @@ inspect([(n,heads[n],"upstream pull ref") for n,_ in q if n in heads],UP)
 # Missing upstream synthetic refs are never treated as proof of absence. Verify the actual fork/commit.
 missing=[n for n,_ in q if str(n) not in out["confirmed"]]
 def fallback(n):
+    if str(n) in manifest["source_heads"]:
+        r,h=manifest["source_heads"][str(n)];return n,r,h
     try:
         v=json.loads(gh(UP,"pulls/"+str(n)))
         return n,v["head"]["repo"]["full_name"],v["head"]["sha"]
@@ -91,7 +87,8 @@ def fallback(n):
 groups={}
 with cf.ThreadPoolExecutor(max_workers=3) as pool:
     for n,project,oid in pool.map(fallback,missing):
-        if not project or not oid:out["unknown"][str(n)]="upstream ref and REST fork identity unavailable";continue
+        if not project or not oid:
+            out["unknown"][str(n)]=("known upstream head "+heads[n]+" but Git fetch and fallback identity unavailable") if n in heads else "upstream ref and REST fork identity unavailable";continue
         groups.setdefault(project,[]).append((n,oid,"PR API immutable fork head"))
 for project,items in groups.items():inspect(items,project)
 # Fork's all branch heads share one remote. Split deterministically across the same bounded jobs.
