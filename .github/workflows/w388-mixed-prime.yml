@@ -1,0 +1,63 @@
+name: W388 simultaneous residue cover and certificate bounds
+on:
+  push:
+    branches: [verification/w388-wheel-residue-gaps-20261205]
+    paths:
+      - '.github/workflows/w388-mixed-prime.yml'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/method/*.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/method/verify_matching_gap.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      METHOD: research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/method
+      INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+            /research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/method/
+      - name: Check the integer verifier and the pinned Lean proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD | tee results/commit.txt
+          sha256sum "$METHOD"/*.lean "$METHOD/verify_matching_gap.py" | tee results/source.sha256
+          python3 "$METHOD/verify_matching_gap.py" | tee results/integer-replay.json
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$INSTALLER" | sha256sum --check
+          bash "$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$TOOLCHAIN"
+          lean "+$TOOLCHAIN" --version | tee results/version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/version.txt
+          build="$RUNNER_TEMP/w388-method"
+          mkdir "$build"
+          cp "$METHOD"/*.lean "$build"
+          export LEAN_PATH="$build"
+          status=0
+          for name in CertificateBarrier DecisionLeafCount PairClass MatchingGap; do
+            printf 'lean +%s -j1 -DElab.async=false -DwarningAsError=true --json -o %s.olean %s.lean\n' "$TOOLCHAIN" "$name" "$name" >> results/commands.txt
+            set +e
+            (cd "$build" && lean "+$TOOLCHAIN" -j1 -DElab.async=false -DwarningAsError=true --json -o "$name.olean" "$name.lean") > "results/$name.jsonl" 2>&1
+            code=$?
+            set -e
+            cat "results/$name.jsonl"
+            echo "$code" > "results/$name.exit"
+            if [[ "$code" != 0 ]]; then status=1; else sha256sum "$build/$name.olean" >> results/olean.sha256; fi
+          done
+          exit "$status"
+      - name: Preserve module outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w388-mixed-prime-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
