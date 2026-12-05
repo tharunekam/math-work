@@ -38,6 +38,8 @@ def routes():
     return {
         "direct": (WORKER + "/direct", ["proofs/" + ID + ".lean"]),
         "exact": (WORKER + "/direct/exact", ["proofs/" + ID + ".lean"]),
+        "split-first": (WORKER, ["reductions/" + ID + ".R1.lean"] +
+                        [f"proofs/{ID}.R1.H{n}.lean" for n in (1, 2)]),
         "split": (WORKER, ["reductions/" + ID + ".R1.lean"] +
                   [f"proofs/{ID}.R1.H{n}.lean" for n in range(1, 5)]),
     }
@@ -135,10 +137,17 @@ def main():
     if len(paths) > 1:
         registry.setdefault("submission_groups", []).append(paths)
     registry_path.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n")
-    print("[batch] Prove five absolute prime-count bounds for OEIS A247824")
-    print("\nThis checks the five prime-count bounds in the registered endpoint lemma.")
-    print("The counts at 28006150079, 204778727327, 555157672301, 11092009835083 and 30110134441897")
-    print("are 1217243858, 8190661670, 21351698638, 382482495196 and 1003670521508, respectively.")
+    short = args.representation == "split-first"
+    print("[batch] Certify three absolute prime counts for OEIS A247824" if short else
+          "[batch] Prove five absolute prime-count bounds for OEIS A247824")
+    if short:
+        print("\nThe reduction separates the registered endpoint bounds into four parts. Its first two")
+        print("parts establish π(28006150079)=1217243858, π(204778727327)=8190661670 and")
+        print("π(555157672301)=21351698638. The two larger bounds remain open in this batch.")
+    else:
+        print("\nThis checks the five prime-count bounds in the registered endpoint lemma.")
+        print("The counts at 28006150079, 204778727327, 555157672301, 11092009835083 and 30110134441897")
+        print("are 1217243858, 8190661670, 21351698638, 382482495196 and 1003670521508, respectively.")
     print("The proof computes absolute quotient states and Category I sums, and checks the special-leaf terms.")
     print("\nKhai-Hoan Nguyen-Dang gave the counterexample to Zhi-Wei Sun's conjecture. @VestigeClub")
     print("formalized the endpoint reduction (#19510, #25375). This work adapts @tushargupta-hy's")
