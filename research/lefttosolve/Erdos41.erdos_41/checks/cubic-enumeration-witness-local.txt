@@ -1,0 +1,18 @@
+Problem Erdos41.erdos_41, mathematical research only.
+Pinned Lean 4.33.1, revision 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, x86_64-unknown-linux-gnu.
+Working directory /workspace/scratch/2f9ad24c3535/verify-w48.
+Both checks use the precompiled, pinned local CubicPolynomialCollision module, source f5b120c04860eb729b1b0bd98ed6b7f0a3998713. CubicEnumerationObstruction also uses the pinned local ListTripleBridge and CubicPolynomialWitness.
+
+Source CubicPolynomialWitness.lean, commit fd0d3a654265c8e578f7694e8a693cce3c04801d, blob 89d37140db7b5a5ea37e5bbb21cd17b130c5c2e8, SHA-256 6ceeeba13063080657ca03ab45bcc7bda12ee38373305fd973fc46dafde448ae.
+Command: LEAN_PATH=. /workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean -j1 -o CubicPolynomialWitness.olean CubicPolynomialWitness.lean
+Exit status: 0.
+Complete compiler output:
+'Erdos41.CubicPolynomialCollision.late_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Source CubicEnumerationObstruction.lean, commit 03e0be08ab15f690997f2b6de49a8ba1205e1e90, blob 155af7ff49bb758fec1d3da2d2ea6b2654b5d8b0, SHA-256 4c84f302a521adeb9d4eb9a8cd8c80f530d1c55d3def237f902372cb9307cc69.
+Command: LEAN_PATH=. /workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean -j1 -o CubicEnumerationObstruction.olean CubicEnumerationObstruction.lean
+Exit status: 0.
+Complete compiler output:
+'Erdos41.CubicPolynomialCollision.no_eventual_rational_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The first result constructs two triples of arbitrarily late nonnegative indices with equal cubic sums and with one right index strictly greater than every left index. The second transfers this witness through an arbitrary nonzero constant denominator and eventual strict increase into a failure of the canonical list B3 condition. The regular infinite H1 alternative already has an accepted upstream proof. These files give a direct finite-witness route for polynomial enumerations.
