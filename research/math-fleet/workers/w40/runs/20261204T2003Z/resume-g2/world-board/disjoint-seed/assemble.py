@@ -12,7 +12,7 @@ def digest(data):
 def main():
     candidate, modules, dest = map(Path, sys.argv[1:4])
     original = candidate.read_text()
-    if len(original.encode()) != 402827:
+    if len(original.encode()) != 402827 or digest(original.encode()) != '6db3ea72e7c23ba2cc27c8c5fb75df26300a54f15cb49826a419147b9a11f4da':
         raise ValueError('Expected the original retimed W40 source')
     manifest = json.loads((modules / 'progress.json').read_text())
     parts = []
@@ -20,8 +20,14 @@ def main():
         path = modules / (row['module'] + '.lean')
         if digest(path.read_bytes()) != row['source_sha256']:
             raise ValueError('Source hash mismatch for ' + path.name)
-        parts.append('\n'.join(line for line in path.read_text().splitlines()
-                               if not line.startswith(('import ', '#print axioms '))).strip())
+        lines = []
+        for line in path.read_text().splitlines():
+            if line.startswith(('import ', '#print axioms ')):
+                continue
+            if line.startswith('set_option ') and not line.endswith(' in'):
+                line += ' in'
+            lines.append(line)
+        parts.append('\n'.join(lines).strip())
     first = original.index('namespace W40TrieSeed\n')
     last = original.index('end W40TrieGlobalInitial\n', first) + len('end W40TrieGlobalInitial\n')
     combined = original[:first] + '\n\n'.join(parts) + '\n' + original[last:]
