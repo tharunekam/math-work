@@ -38,8 +38,11 @@ private theorem split_results {H : Type u} (hosts : List H) (meets : H → Bool)
   induction hosts with
   | nil => rfl
   | cons a xs ih =>
-    cases hh : meets a <;> simp only [total, hh, mark, Bool.not_true,
-      Bool.not_false, if_true, if_false, List.length_cons] <;> omega
+    have hm : mark (meets a) + mark (!(meets a)) = 1 := by
+      cases meets a <;> rfl
+    change (mark (meets a) + total xs (fun h => mark (meets h))) +
+      (mark (!(meets a)) + total xs (fun h => mark (!(meets h)))) = xs.length + 1
+    omega
 
 /-- In a four-dimensional vector section the inclusive row flags correspond
     to projective intersection sizes 0, 1, 4, and 13. -/
