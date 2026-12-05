@@ -21,7 +21,7 @@ def H4WithDensity : Prop :=
 theorem h4_iff_density : OMA.R_Green14_W_3_17_R1_H1_R1.H4 ↔ H4WithDensity := by
   constructor
   · intro h r hr hb lo hi _ a b tail
-    exact h r hr hb (by omega) hi a b tail
+    exact h r hr hb (Nat.le_trans (by decide : 16 ≤ 17) lo) hi a b tail
   · intro h r hr hb _ hi a b tail
     exact h r hr hb (at_least_seventeen r hr hb) hi (eighteen_of_late_red r hr hb) a b tail
 

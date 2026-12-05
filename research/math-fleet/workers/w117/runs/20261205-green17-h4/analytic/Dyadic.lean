@@ -33,8 +33,10 @@ private theorem red_unequal {r : Fin 278 → Bool} (hr : RedFree r)
   intro t
   fin_cases t
   · simpa using hx
-  · convert hy using 2 <;> dsimp <;> omega
-  · convert hzz using 2 <;> dsimp <;> omega
+  · change r (Fin.ofNat 278 (x + 1 * (y - x))) = true
+    rwa [show x + 1 * (y - x) = y by omega]
+  · change r (Fin.ofNat 278 (x + 2 * (y - x))) = true
+    rwa [bounds]
 
 /-- Two equal successive spans would put three red points in arithmetic progression. -/
 theorem double_span {p : ℕ → ℕ} {m h b : ℕ}
@@ -87,7 +89,9 @@ private theorem sequence (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree 
       (limit : p m < 278) (j : ℕ) :
       ∀ i, i + 2^j ≤ m → p (i + 2^j) ≤ p i + (16 * 2^j + 1) := by
     induction j with
-    | zero => intro i hi; simpa using span1 i
+    | zero =>
+      intro i _
+      first | exact span1 i | (rw [pow_zero, Nat.mul_one]; exact span1 i) | (have hs := span1 i; change p (i+1) ≤ p i + 17; omega)
     | succ j ih =>
       have pos : 0 < 2^j := by positivity
       have h := double_span (neq m red limit (2^j) pos) ih
