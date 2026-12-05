@@ -17,6 +17,36 @@ $$
 $$
 The first bound uses κs₀=π/4. The second uses $(s-s_0)(s+s_0)=(1/2-a)(1/2+a)$ and $s+s_0\le2$. If $a=p/q$ in lowest terms then $q\ge D^2/(16\sqrt3(D+1))$. In the two-different-maximizing-products case, $q\le 16D^2/3$: taking perpendicular projections onto either generating direction's normal gives $|i|,|j|\le D/s\le2D/\sqrt3$ for any diameter difference.
 
-These are necessary conditions for the proposed examples. A rational shear in the shrinking range may have two diameter chords with opposite products. An irrational shear can have an axial diameter and a plateau. Neither case gives a globally optimal example, and the resulting arithmetic restrictions alone exclude neither as a class. The arguments also depend on a single rhombic lattice and do not imply the unrestricted Erdős statement.
+The affine tests permit opposite maximizing slopes at a rational shear and an axial plateau at an irrational shear. The following nonaffine motion removes the plateaus and, for large diameter, all cases with only two contact directions.
 
 [Lean-checked rhombic contact classification](lean/W57Rhombic.lean) [Lean-checked cardinality–diameter bound](lean/W57LatticeMean.lean)
+
+## Bending the generating chains
+
+For a finite set with coordinates p(i,j), replace the embedding by $p'(i,j)=U_i+V_j$. Choose the consecutive steps of each chain to have length exactly 1. This preserves **all** the original unit contacts whenever their only directions are the two coordinate axes. A sufficiently small deformation preserves the strict inequalities for all original noncontacts and all original nondiameter pairs. In particular, for an axial-only diameter of integer length k≥2, alternating the two small angles +ε and −ε along each chain shortens every such chord strictly: the chord is now the sum of k unit vectors that do not all point in the same direction. This excludes every irrational shear with D>1 from being optimal.
+
+Here is the bound that removes the rational-shear case as well for large D. Let E denote all diameter endpoints in the lattice set, and h=|E|. Mark their integer coordinate levels on both chains. Fix λ<1 close to 1. On each gap of k≥2 unit steps between consecutive marked levels bend two of the steps by opposite angles, leaving the other k−2 steps straight. Choosing $\cos\alpha=1-k(1-\lambda)/2$ makes the net vector exactly λk times that axis's generating vector. Leave each one-step gap straight. Complete the chains outside the range of their marked levels by straight unit steps. If an axis has just one marked level, its contribution to a diameter difference is zero, and that whole chain may stay straight.
+
+For each old diameter vector w, the new displacement is
+$$
+ w'=\lambda w+(1-\lambda)e,\qquad \|e\|\le 2(h-1).
+$$
+The two coefficients of e count signed one-step gaps between the endpoint coordinates. There are at most h−1 such gaps per axis, and both generating vectors have length one. Thus if 2(h−1)<D **all** diameter chords shorten strictly. At λ→1 each p' converges to p, allowing the finitely many strict inequalities to be maintained.
+
+### A uniform count of extreme endpoints
+
+Suppose the two unit basis directions make an acute or right angle in [60°,90°]. The full generated lattice is 1-separated. For z=iu+jv this follows since the squared length is at least $i^2+j^2-|ij|$, an integer ≥1 whenever (i,j)≠(0,0). Every diameter endpoint is exposed in the convex hull, as in the unit-path argument. When h≥3, the oriented edges of the strictly convex polygon with vertices E are distinct lattice vectors: their directions are distinct as one goes round the polygon. There are at most 441 lattice vectors of length ≤10, since their disjoint open half-unit disks fit in the disk of radius 10.5. Longer edges each consume more than 10 units of perimeter. A convex planar body of diameter D has perimeter at most πD by the projection formula. Consequently
+$$
+ h\le 441+\pi D/10 .
+$$
+For D≥2400 this gives $2(h-1)<D$, using π<22/7. The case h=2 satisfies the same last inequality directly. This proof is uniform in the generators; a covolume deficit depending on the shear is unnecessary.
+
+## Consequence for unrestricted global minimizers
+
+**For D≥2400, the diameter-spanning contact component of every planar global minimizer uses at least three distinct unoriented unit-edge directions.** Other sites of the minimizer can have arbitrary coordinates and arbitrary unit-contact directions. For example the theorem applies for all n≥8,000,000, by the canonical inequality πn≤4(D+1)².
+
+First apply the component translations from the [diameter path argument](DIAMETER-PATH.md). For a sufficiently small positive displacement the entire unit graph remains the same and all diameter pairs are internal to its unique diameter-spanning component B. In particular every distance from B to the other components is strictly between 1 and D. If B uses two directions in the angular range [60°,90°], choose any of its sites as origin. Since B is connected its sites have integer coordinates in the corresponding unit basis. The construction just given deforms B, preserves all its unit contacts, and strictly reduces every diameter chord in B. Take the deformation small enough to leave all other sites fixed and all the required strict inequalities intact. This gives a globally smaller diameter at the same cardinality.
+
+For two directions with smaller acute angle, orient the two unit generators u and v toward their common bisector. No vertex of B can have two incoming neighbors or two outgoing neighbors: such neighbors in distinct directions would lie at distance $2\sin(\theta/2)<1$. The strictly increasing projection along every oriented edge prevents cycles. Hence the finite connected component is one monotone chain whose forward steps are u or v. Its only diameter chord joins its ends, since adjoining a forward step strictly increases the norm of any nonempty partial sum of forward steps. A small rotation of the suffix about any interior vertex can strictly reduce the end-to-end length: the prefix and suffix sum vectors are both nonzero, make an angle less than π, and their mutual angle can be increased. The one-direction case is the same straight-chain argument. D>1 ensures an interior vertex. Again, finite slack preserves all other constraints.
+
+Three directions alone do not force an equilateral triangle: a connected ring of unit edges can have many directions with no three mutually unit-distant sites. What is still required in the general problem is a mechanism forcing three edges among the same three sites.
