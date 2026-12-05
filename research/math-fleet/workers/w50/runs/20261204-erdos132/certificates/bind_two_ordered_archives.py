@@ -7,29 +7,61 @@ from check_compiled_sources import compile_files
 def sha(path):
     with path.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
 
-def stage(spec,work,required):
-    objects=work/'imports';objects.mkdir(parents=True,exist_ok=True);inventory={}
+def stage(spec, work, required):
+    objects = work / 'imports'
+    objects.mkdir(parents=True, exist_ok=True)
+    inventory = {}
+    def install(parts, raw):
+        if not parts:
+            return
+        name = parts[-1]
+        if re.fullmatch(r'[A-Z][A-Za-z0-9]*\.olean(?:\.(?:server|private))?', name):
+            target = name
+        elif len(parts) >= 2 and parts[-2] == 'OMAStatements' and re.fullmatch(r'S_erdos_132\.olean(?:\.(?:server|private))?', name):
+            target = 'OMAStatements/' + name
+        else:
+            return
+        digest = hashlib.sha256(raw).hexdigest()
+        if target in inventory and inventory[target] != digest:
+            raise ValueError('conflicting ordinary module ' + target)
+        if target not in inventory:
+            out = objects / target
+            out.parent.mkdir(exist_ok=True, parents=True)
+            out.write_bytes(raw)
+        inventory[target] = digest
     for role in ['numeric','geometry']:
         if role not in spec:
             continue
-        item=spec[role];destination=work/(role+'.zip')
+        item = spec[role]
+        destination = work / (role + '.zip')
         with destination.open('wb') as target:
             subprocess.run(['gh','api','repos/tharunekam/math-work/actions/artifacts/'+str(int(item['artifact_id']))+'/zip'],check=True,stdout=target)
-        if sha(destination)!=item['archive_sha256']:raise ValueError('wrong '+role+' archive')
+        if sha(destination) != item['archive_sha256']:
+            raise ValueError('wrong ' + role + ' archive')
         with ZipFile(destination) as z:
-            found=0
-            for member in z.namelist():
-                parts=Path(member).parts;name=parts[-1] if parts else ''
-                if not re.fullmatch(r'[A-Z][A-Za-z0-9]*\.olean(?:\.(?:server|private))?',name):continue
-                if role=='numeric' and (len(parts)<2 or parts[-2]!='export'):continue
-                raw=z.read(member);h=hashlib.sha256(raw).hexdigest()
-                if name in inventory and inventory[name]!=h:raise ValueError('conflicting ordinary module '+name)
-                if name not in inventory:(objects/name).write_bytes(raw)
-                inventory[name]=h;found+=1
-            if not found:raise ValueError('empty '+role+' import closure')
-    for n in required:
-        if n not in inventory:raise ValueError('missing '+n)
-    return objects,inventory
+            if 'realized-geometry.tar.zst' in z.namelist():
+                packed = work / 'realized-geometry.tar.zst'
+                packed.write_bytes(z.read('realized-geometry.tar.zst'))
+                expected = z.read('realized-geometry.tar.zst.sha256').decode().split()[0]
+                if sha(packed) != expected:
+                    raise ValueError('wrong nested geometry archive')
+                tree = work / 'realized-geometry'
+                tree.mkdir(exist_ok=True)
+                subprocess.run(['tar','--zstd','-xf',str(packed),'-C',str(tree)],check=True)
+                subprocess.run(['sha256sum','--quiet','-c','SHA256SUMS'],cwd=tree,check=True)
+                for f in sorted(tree.rglob('*.olean*')):
+                    install(f.relative_to(tree).parts, f.read_bytes())
+            else:
+                for name in z.namelist():
+                    parts = Path(name).parts
+                    if role == 'numeric' and (len(parts) < 2 or parts[-2] != 'export'):
+                        continue
+                    if parts and '.olean' in parts[-1]:
+                        install(parts, z.read(name))
+    for name in required + ['OMAStatements/S_erdos_132.olean']:
+        if name not in inventory:
+            raise ValueError('missing ' + name)
+    return objects, inventory
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('spec',type=Path);p.add_argument('work',type=Path);a=p.parse_args()
