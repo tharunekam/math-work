@@ -82,3 +82,28 @@ For an exact finite check of the transfer formula, the cubic power test gives th
       = Σ_(U<f(n)≤V) [n³−(n−1)³]/f(n) + C(U)³/U−C(V)³/V.
 
 It follows by telescoping C(X)³/X on each constant-count stretch and including each jump explicitly.
+
+## Detecting cubic mass by two fixed integer dilations
+
+Let q,r>1 have irrational log ratio (in particular q=2,r=3). For every m>0 there is c(m,q,r)>0 with the following uniform statement. Along any growing logarithmic bands of any positive integer B₃ sets whose mean of u(x)³ has lower limit at least m,
+
+    liminf  (1/log(V/U))∫_U^V [|u(qx)−u(x)|³+|u(rx)−u(x)|³] dx/x ≥ c(m,q,r).
+
+The sets may vary with the bands. Under positive lower cubic density this gives a fixed positive fraction of cutoffs on every long band where at least one of the two normalized counting changes exceeds a fixed positive amount. Integer factors q,r allow the same assertion with natural cutoffs and 1/n weights: for x∈[n,n+1) at most q or r new integers enter C(qx),C(rx), and the difference of the normalized quotients tends uniformly to zero as n→∞. Thus this strengthens the earlier exclusion of simultaneous eventual asymptotic identities at two factors in [Multiscale.md](Multiscale.md).
+
+A short proof uses the common compact space from [HarmonicSignedMoment.md](HarmonicSignedMoment.md). A limiting stationary law with both defects zero would give v_μ(qx)=v_μ(rx)=v_μ(x) at all x>0, by invariance and continuity. The group q^a r^b is dense in the positive half-line. Nonzero homogeneous power-law tangents violate the signed capacity, while zero tangents alone would give cubic moment zero. This also proves a uniform positive lower bound by compactness as soon as m is fixed.
+
+One can bound the constant in terms of a finite approximation by powers of q,r. For a stationary law put d(h)=||Z−Z_(exp h)||₃ as in HarmonicSignedMoment.md. Since 0≤Z≤18^(1/3), stationarity and Z_(exp h)≥e^(−h/3)Z for h≥0 give
+
+    E|Z−Z_(exp h)| = 2E[(Z−Z_(exp h))_+] ≤ (2/3)18^(1/3)h,
+    d(h)³ ≤ 12|h|.
+
+Take κ=(m/2)^(1/3), 0<m≤18, K=ceil(40000/min(1,κ³)) and W=2^(K+2). With third moment at least m, Pr(Z≥κ)≥m/36. On this event it is impossible that |Z_j−Z|≤κ/(12W) for all integers 1≤j≤W: the unit-interval mass argument in HarmonicSignedMoment.md then gives at least κ³/3456 signed triple mass in (−2,3) on each of K disjoint shells, exceeding the common bound 10. Consequently, for at least one integer j≤W,
+
+    d(log j) ≥ d_* = [κ/(12W)] [m/(36W)]^(1/3).
+
+For every integer 1≤j≤W choose integers p_j,s_j approximating log j by p_j log q+s_j log r to within d_*³/96; density gives this finite set of choices. Write B=max(1,max_j(|p_j|+|s_j|)). Subadditivity and the universal continuity estimate give
+
+    max(d(log q),d(log r)) ≥ d_*/(2B).
+
+Thus one may take c(m,q,r)=(d_*/(2B))³ in the displayed limiting assertion. If m>18 there are no such bands. The Markov converse used for a positive fraction of deviating cutoffs follows from the uniform upper bound on both individual changes and the positive lower mean.
