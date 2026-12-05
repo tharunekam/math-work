@@ -1,0 +1,166 @@
+{
+  "problem": "mo-314229",
+  "source": "https://www.squaring.net/sq/sr/spsr/spsr_aspect/fib_2_1.txt",
+  "credit": "Perfect 2:1 squared rectangles catalogued by Squaring.net, including work of Duijvestijn, Federico, and later enumerators. Each numerical row is reconstructed and geometrically checked independently.",
+  "scope": "These are actual squares of distinct oblongs and complete geometric multiplier families. The original theorem asks for a complete prefix across multiple squares; no prefix witness is obtained in the recorded combined family.",
+  "construction": "For a 2:1 rectangle of width W tiled with distinct integer squares of sides k, multiply horizontal coordinates by g and vertical coordinates by 2g. Each resulting gk by 2gk domino splits into oblongs labelled gk-1 and gk. Every g>=2 gives positive distinct labels. At g=1, require all k>=2 and no consecutive k. The board side is gW.",
+  "command": "node squared_domino_aspect_two.mjs",
+  "positiveVerification": {
+    "rows": 185,
+    "oblongs": 9396,
+    "coveredArea": 359186544,
+    "minimumSide": 440,
+    "maximumSide": 2368
+  },
+  "uniqueGeometricMultiplierTemplates": 1262,
+  "combinedCatalogueSquares": 661666,
+  "largestPrimitivePrime": 479,
+  "oddMultipliersExceptionalMax": [
+    490,
+    441
+  ],
+  "finiteBound": 1921,
+  "highNecessaryPrefixes": [
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142,
+    144,
+    202,
+    204,
+    206,
+    208,
+    210
+  ],
+  "completeHighDisjointCovers": [
+    [
+      128,
+      [
+        "c000003003000000ccc003003fc0ffcf",
+        "c0003000c30cc0c0f000c3cc000cc000",
+        "c0c0c00000c0c000c000c003f00c33c0",
+        "c000f0c0030c00c0f0c0c3cf0c3c0f0f",
+        "c00000c000c000c0c000c003f0ccf3c0"
+      ]
+    ]
+  ],
+  "highSearchNodes": 53,
+  "scopedCover": {
+    "baseCount": 661564,
+    "rawCount": 661625,
+    "combined": 661666,
+    "novelAnchorCount": 11,
+    "traces": [
+      {
+        "first": "c06030180c36c36",
+        "eligibleAfterAnchor": 62,
+        "tries": 50,
+        "solved": 0
+      },
+      {
+        "first": "c00180030006000c0318c0318",
+        "eligibleAfterAnchor": 674,
+        "tries": 20,
+        "solved": 0
+      },
+      {
+        "first": "61b0db61b6",
+        "eligibleAfterAnchor": 22,
+        "tries": 66,
+        "solved": 0
+      },
+      {
+        "first": "1806300c631806318",
+        "eligibleAfterAnchor": 146,
+        "tries": 46,
+        "solved": 0
+      },
+      {
+        "first": "600183000c1830600183060",
+        "eligibleAfterAnchor": 443,
+        "tries": 27,
+        "solved": 0
+      },
+      {
+        "first": "180006030000c06030180006030180",
+        "eligibleAfterAnchor": 1719,
+        "tries": 7,
+        "solved": 0
+      },
+      {
+        "first": "c00c00000c00c00006c30d80c36c36",
+        "eligibleAfterAnchor": 8,
+        "tries": 5,
+        "solved": 0
+      },
+      {
+        "first": "30006c06c30d801b0",
+        "eligibleAfterAnchor": 209,
+        "tries": 46,
+        "solved": 0
+      },
+      {
+        "first": "30000018c0018c0300c600006300",
+        "eligibleAfterAnchor": 2351,
+        "tries": 13,
+        "solved": 0
+      },
+      {
+        "first": "c00000006c00006db0c30db0c00",
+        "eligibleAfterAnchor": 229,
+        "tries": 14,
+        "solved": 0
+      },
+      {
+        "first": "30ccc0030000c00f0c0c3c3ff0c3",
+        "eligibleAfterAnchor": 0,
+        "tries": 13,
+        "solved": 0
+      },
+      {
+        "high": 128,
+        "used": "c000003003000000ccc003003fc0ffcf",
+        "eligibleAfterAnchor": 0,
+        "tries": 1,
+        "solved": 0
+      },
+      {
+        "high": 128,
+        "used": "c0003000c30cc0c0f000c3cc000cc000",
+        "eligibleAfterAnchor": 1093,
+        "tries": 1,
+        "solved": 0
+      },
+      {
+        "high": 128,
+        "used": "c0c0c00000c0c000c000c003f00c33c0",
+        "eligibleAfterAnchor": 82,
+        "tries": 1,
+        "solved": 0
+      },
+      {
+        "high": 128,
+        "used": "c000f0c0030c00c0f0c0c3cf0c3c0f0f",
+        "eligibleAfterAnchor": 1,
+        "tries": 1,
+        "solved": 0
+      },
+      {
+        "high": 128,
+        "used": "c00000c000c000c0c000c003f0ccf3c0",
+        "eligibleAfterAnchor": 5,
+        "tries": 1,
+        "solved": 0
+      }
+    ],
+    "visits": 799,
+    "checks": 61550,
+    "lookups": 312,
+    "winners": []
+  },
+  "proofOfBound": "Above126 the raw catalogue supplies no labels. Disjoint adjacent pairs must be grouped from the largest label downward, fixing the parity of every pair center. Odd multipliers are bounded by126 divided by every primitive scale of the wrong parity. For even multipliers use a prime p between floor(N/4) and N/2 for sufficiently large evenN. Once p exceeds the largest prime479 in the primitive lists, a primitive scale divisible byp must be1 orp; the latter is absent, and scale1 with multiplierp forces another scale at least2 beyondN/2. The calculation uses cutoff1921. OddN is excluded above the recorded wrong-parity bound. This argument describes only the explicit archived families."
+}
