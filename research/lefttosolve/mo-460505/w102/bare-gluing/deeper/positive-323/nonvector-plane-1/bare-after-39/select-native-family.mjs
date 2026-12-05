@@ -32,6 +32,7 @@ export function nativeFamilySearch(input, prior=null) {
     return geom.get(key);
   }
   function compatible(st,row){
+    if(st.short.length+row.short.filter(d=>st.signed[d]!==0).length>112)return false;
     let intersect=0n;
     for(const [d,t] of row.cells){
       if(st.signed[d]>=0&&st.signed[d]!==t)return false;
