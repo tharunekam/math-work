@@ -42,6 +42,8 @@ The number of hubs is o(N). For each hub, avoiding its neighbors in any one copy
 
 Total order is still asymptotic to k²/(2log k) and α=O_H(k^(3/2)), hence α/n→0. This yields the unrestricted infimum of α/μ_λ among triangle-free graphs even after requiring maximality, vertex connectivity tending to infinity, and independence density tending to zero. A disconnected base has ratio equal to a μ_λ-weighted average of its nonempty components' ratios, so connected bases suffice. This last assertion prescribes no lower bound on n log(α)/α².
 
+For any fixed H, the same construction with N=floor(Ck), C a positive fixed constant, has a strictly positive limiting lower Ramsey coefficient, at least 1/[2(1+Cα(H))²]. At activity one its limiting upper maximum-to-mean ratio is at most [1+Cα(H)]/[1/2+Cμ(H)]. At any fixed activity one may instead omit the nonnegative contribution from B′ to bound the ratio by [1+Cα(H)]/[Cμ_λ(H)]. Given H and any tolerance, choosing C sufficiently large and then keeping it fixed approximates the base ratio from above with a positive lower coefficient. This coefficient can depend on the tolerance. Taking C to infinity within a single family gives no uniform positive coefficient.
+
 ## Sources and scope
 
 - Hefty, Horn, King and Pfender, Improving R(3,k) in just two bites, arXiv:2510.19718. https://arxiv.org/abs/2510.19718
