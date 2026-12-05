@@ -80,7 +80,11 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     groups={p.split('/candidate/',1)[1].split('/',1)[0] for p in changed if '/candidate/' in p and p.endswith('.lean')}
     targets=[]
     if 'seven-history' in groups:
-        targets.append('W51SevenCatalogue')
+        seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
+        if any(n.startswith('W51Coverage') for n in seven):
+            targets.extend(['W51CoveragePhysical','W51CoverageTrial'])
+        if any(not n.startswith('W51Coverage') for n in seven):
+            targets.append('W51SevenCatalogue')
     if 'dense-periods' in groups:
         targets.extend(['W51DenseResetPhysical','W51DensePeriods','W51DenseOnline','W51DenseSharp'])
     if 'gate-language' in groups:
