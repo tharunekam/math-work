@@ -16,10 +16,10 @@ theorem exists_residue_ideal (R : Type*) [CommRing R] [Algebra.IsIntegral ℤ R]
     [FaithfulSMul ℤ R] (p : ℕ) [Fact p.Prime] :
     ∃ Q : Ideal R, Q.IsMaximal ∧ CharP (R ⧸ Q) p := by
   let P : Ideal ℤ := Ideal.span {(p : ℤ)}
-  letI : P.IsMaximal := Int.ideal_span_isMaximal_of_prime p
+  let _ : P.IsMaximal := Int.ideal_span_isMaximal_of_prime p
   obtain ⟨Q, hQ, hQP⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := R) P
-  letI : Q.IsMaximal := hQ
-  letI : Q.LiesOver P := hQP
+  let _ : Q.IsMaximal := hQ
+  let _ : Q.LiesOver P := hQP
   refine ⟨Q, hQ, (CharP.charP_iff_prime_eq_zero (R := R ⧸ Q) Fact.out).mpr ?_⟩
   have hpP : (p : ℤ) ∈ P := Ideal.subset_span (Set.mem_singleton _)
   have hpQ := (Ideal.mem_of_liesOver Q P (p : ℤ)).mp hpP

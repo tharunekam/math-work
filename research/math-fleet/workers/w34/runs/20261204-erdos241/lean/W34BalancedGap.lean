@@ -71,13 +71,17 @@ theorem maximizing_subset_bound {A B : Finset ℕ} {t : ℤ}
     hcn.trans (by
       rw [pow_succ,pow_two]
       exact Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.sub_le _ _)) (Nat.sub_le _ _))
-  have hcap : 18*F≤k^3 := by exact_mod_cast hnat
+  have hcap : 18*F≤k^3 := by
+    dsimp only [F,k]
+    exact_mod_cast hnat
   have hR' : 0<R := hR
   have hrange : meanLabel B-R < meanLabel B+R := by linarith
   have hker := full_debit hB3 t (meanLabel B-R) (meanLabel B+R) hrange hpos
   have he : 3*(meanLabel B+R-(meanLabel B-R))=6*R := by ring
   rw [he] at hker
-  have hk' : (2:ℝ)<k := by exact_mod_cast (show 2<B.card by omega)
+  have hk' : (2:ℝ)<k := by
+    dsimp only [k]
+    exact_mod_cast (show 2<B.card by omega)
   exact scalar_assembly hk' hθ hR' (abs_nonneg (t:ℝ)) hf hcap
     (densest_degree t hBA hmax hv hk)
     (endpoint_degree_bound hB3 (fun _ h => h) hk hv)

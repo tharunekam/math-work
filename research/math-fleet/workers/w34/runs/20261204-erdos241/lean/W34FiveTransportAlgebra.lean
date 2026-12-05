@@ -97,8 +97,9 @@ theorem signed_eq_fiber (A : Finset G) (x : G) :
     intro b _
     apply Finset.sum_congr rfl
     intro c _
-    dsimp only [spike,signedValue]
-    have heq : x + -a + -b + c = 0 ↔ a+b-c=x := by
+    dsimp only [spike]
+    have heq : x + -a + -b + c = 0 ↔ signedValue ((a,b),c)=x := by
+      change x + -a + -b + c = 0 ↔ a+b-c=x
       constructor
       · intro hx
         calc
@@ -107,9 +108,7 @@ theorem signed_eq_fiber (A : Finset G) (x : G) :
       · intro hx
         rw [← hx]
         abel
-    by_cases hs : a+b-c=x
-    · rw [if_pos (heq.mpr hs),if_pos hs]
-    · rw [if_neg (fun h' => hs (heq.mp h')),if_neg hs]
+    split <;> split <;> first | rfl | tauto
   rw [h, ← Finset.sum_filter]
   simp [T,tripleFiber]
 

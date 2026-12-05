@@ -55,6 +55,7 @@ theorem perfect_test {A : Finset G} (hB3 : IsB3 A)
         (2*(A.card:ℤ)-2) • (indicator A x • w x) := by
     rw [signed_fiber_indicator_identity hB3]
     simp only [add_zsmul, sub_zsmul, mul_zsmul]
+    abel
   have hs : (∑ x : G, ((tripleFiber A x).card:ℤ) • w x) =
       ∑ x : G, ((2:ℤ) • (indicator (signedSupport A) x • w x) -
         indicator (doubledImage A) x • w x +

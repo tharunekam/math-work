@@ -99,9 +99,9 @@ theorem amplitude_vanish_of_prime_twist_or_principal [DecidableEq G] {A : Finset
     amplitude A (α+β) = 0 := by
   classical
   obtain ⟨Q,hQ,hpQ⟩ := exists_residue_ideal OInt p
-  letI : Q.IsMaximal := hQ
-  letI : CharP (OInt ⧸ Q) p := hpQ
-  let φ := Ideal.Quotient.mk Q
+  let _ : Q.IsMaximal := hQ
+  let _ : CharP (OInt ⧸ Q) p := hpQ
+  let φ : OInt →+* (OInt ⧸ Q) := Ideal.Quotient.mk Q
   have hz (χ : AddChar G ℂ) (h : amplitude A χ = 0) : amp A χ = 0 := by
     apply emb_injective
     rw [emb_amp, h, map_zero]
@@ -111,11 +111,18 @@ theorem amplitude_vanish_of_prime_twist_or_principal [DecidableEq G] {A : Finset
       exact (CharP.cast_eq_zero_iff _ p _).mpr hm
     · rw [hz _ hz',map_zero]
   have hβQ := And.intro (hr β hb) (hr (β+β) hb2)
-  have hx : φ (amp A (α+β)) = 0 := by
-    simpa only [one_smul] using (residue_twist φ A β hα 1).trans (by simpa only [one_smul] using hβQ.1)
-  have hy : φ (amp A ((α+β)+(α+β))) = 0 := by
-    simpa only [two_nsmul] using (residue_twist φ A β hα 2).trans (by simpa only [two_nsmul] using hβQ.2)
-  have he := vanish_of_reduced_recurrence φ hp hm hx hy (amp_recurrence hB3 hS hχ)
+  have hx : φ (amp A (α+β)) = 0 := calc
+    _ = φ (amp A β) := by
+      simpa only [one_smul] using residue_twist (K := OInt ⧸ Q) φ A β hα 1
+    _ = 0 := hβQ.1
+  have hy : φ (amp A ((α+β)+(α+β))) = 0 := calc
+    _ = φ (amp A (β+β)) := by
+      simpa only [two_nsmul] using residue_twist (K := OInt ⧸ Q) φ A β hα 2
+    _ = 0 := hβQ.2
+  have he : amp A (α+β)=0 := vanish_of_reduced_recurrence (R := OInt) (K := OInt ⧸ Q)
+    (p := p) (m := A.card) φ hp hm (x := amp A (α+β)) (y := amp A ((α+β)+(α+β)))
+    (x' := ampStar A (α+β)) (y' := ampStar A ((α+β)+(α+β))) hx hy
+    (amp_recurrence hB3 hS hχ)
   rw [← emb_amp, he, map_zero]
 
 theorem amplitude_vanish_of_prime_twist [DecidableEq G] {A : Finset G}
