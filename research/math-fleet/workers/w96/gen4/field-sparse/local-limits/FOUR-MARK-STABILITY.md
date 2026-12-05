@@ -40,3 +40,5 @@ The rows were obtained by taking regular pairs and looking up the potential lift
 The narrower original 32-row blocks admit an additional independent check. Direct inspection of 30,440 three-row subsets and 92 surviving four-row candidates in H10 capped five blocks at three and two blocks at two. In H15 the same calculation examined 1,157,704 three-row subsets and 77 four-row candidates. It capped 16 blocks at three and 218 blocks at two.
 
 A second reader also checked the reported wider blocks by direct subset enumeration. H10 required 1,499,784 tests on three-row subsets, 37,113 on surviving four-row candidates and 713 on surviving five-row candidates. H15 required 19,827,528 three-row tests and 9,844 on surviving four-row candidates. The two block caps were reproduced independently.
+
+The same 85 and 3,530 replacement guarantees hold when all integer lifts count. A separate check treats small characteristics and differences that vanish in the field. [All-lifts theorem and replay](RAW-FOUR-MARK-STABILITY.md)
