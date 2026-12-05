@@ -1,0 +1,51 @@
+name: W113 verify the 66 original Vega13 cycle balls and the universal coefficient table
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/cycle-ball-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-original-cycle-balls
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: control
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/notes/vega-uniform/
+          /research/math-fleet/workers/w113/transport/Transport.lean
+          /research/math-fleet/workers/w113/transport/anchors/AnchorRadius.lean
+          /research/math-fleet/workers/w113/uniform/cycle-balls/
+          /research/math-fleet/workers/w113/uniform/cycle-family/crosscheck.json
+          /research/math-fleet/workers/w113/notes/c00-sharpness/orbit-bernstein.json
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+          /research/math-fleet/workers/w113/release/final/integrated.py
+    - uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Check source-bound modules and all 66 sparse-half neighborhoods on the registered graph
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/check_registered_ray.py cycle-balls
+    - if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-original-cycle-balls-${{ github.sha }}
+        path: cycle-ball-verdict/
+        if-no-files-found: warn
+        retention-days: 30

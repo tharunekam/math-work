@@ -1,4 +1,5 @@
-"""Compile the strict-cell sharpness theorem from source on the registered upstream graph."""
+"""Compile source-bound cycle-ray theorems on the registered upstream graph."""
+import argparse
 import importlib.util
 import json
 import os
@@ -11,7 +12,6 @@ ROOT = Path(os.environ['GITHUB_WORKSPACE'])
 WORKER = Path('research/math-fleet/workers/w113')
 SOURCE = ROOT / 'control' / WORKER
 HERE = SOURCE / 'notes/vega-uniform'
-OUT = ROOT / 'ray-verdict'
 FORMAL = ROOT / 'formal'
 MATHLIB = '0df444a360eaa60ab8c11dca51a86af692955474'
 
@@ -41,15 +41,26 @@ def complete_mathlib(env, imports):
     env['LEAN_PATH'] += ':' + ':'.join(str((target / s).resolve()) for s in paths.strip().split(':') if s)
     return missing
 
-def main():
-    OUT.mkdir()
-    request = json.loads((HERE / 'registered-ray-request.json').read_bytes())
+TARGETS = {
+    'sharp-ray': ('registered-ray-request.json', 'ray-verdict', 'registered-ray-source-bindings.json',
+                  'accepted-sharp-ray.json', 'VegaC00Sharp.sharp_under_strict_guards',
+                  'sharp value 1/50 approached within the strictly admissible all-low cell'),
+    'cycle-balls': ('cycle-ball-request.json', 'cycle-ball-verdict', 'cycle-ball-source-bindings.json',
+                    'accepted-cycle-balls.json', 'VegaCycleBalls.all_original_balls',
+                    '66 closed L1 neighborhoods on the registered graph indexed by all induced five-cycles')
+}
+
+def main(target='sharp-ray'):
+    request_name, folder, registry_name, result_name, theorem, scope = TARGETS[target]
+    out = ROOT / folder
+    out.mkdir()
+    request = json.loads((HERE / request_name).read_bytes())
     it = module('regional_runtime', ROOT / 'evidence' / WORKER / 'release/final/integrated.py')
     native = module('source_checker', ROOT / 'evidence' / WORKER / 'notes/vega-deletions/frontier/check_frontier.py')
-    native.OUT = OUT
+    native.OUT = out
     assert native.sha(Path(it.__file__)) == '125a4ff753a89f49087c1fa50262edbce35f639986269f57b659abc3b5f904fc'
     assert request['formal'] == it.FORMAL_REV and request['mathlib'] == MATHLIB == it.MATHLIB
-    assert request['result'] == 'VegaC00Sharp.sharp_under_strict_guards'
+    assert request['result'] == theorem
     entries = request['modules']
     names = {e['module'] for e in entries}
     root_imports = set()
@@ -67,12 +78,25 @@ def main():
     assert native.sha(FORMAL/'H1Bridge.lean') == request['registered_source_sha256']
     assert native.sha(FORMAL/'H1Bridge.olean') == request['registered_object_sha256']
     runtime_claim = request['original_runtime']
-    original = json.loads((OUT / 'runtime.json').read_bytes())
+    original = json.loads((out / 'runtime.json').read_bytes())
     assert original['zip'] == runtime_claim['artifact_id']
     assert original['sha256'] == runtime_claim['zip_sha256']
     assert original['runtime']['lean'].find(runtime_claim['lean_revision']) >= 0
-    provenance = SOURCE / 'notes/vega-uniform/registered-ray-source-bindings.json'
+    provenance = HERE / registry_name
     assert native.sha(provenance) == request['source_registry_sha256']
+    for entry in request.get('data', []):
+        assert native.sha(SOURCE / entry['source']) == entry['sha256'], entry['source']
+    if target == 'cycle-balls':
+        family = HERE / 'cycle-envelope'
+        replay = {}
+        for program, expected in [('orbit_envelopes.mjs', 'all-cycles.json'),
+                                  ('verify_control_table.mjs', 'all-controls.txt')]:
+            dest = out / (expected + '.replayed')
+            with dest.open('wb') as stream:
+                subprocess.run(['node', str(family / program)], stdout=stream, check=True)
+            assert native.sha(dest) == native.sha(family / expected), expected
+            replay[program] = native.sha(dest)
+        native.record('original-arithmetic-replay.json', replay)
     extra = complete_mathlib(env, root_imports)
     passed, errors = {}, {}
     for e in entries:
@@ -87,19 +111,21 @@ def main():
                 shutil.copyfile(source, FORMAL / (name + '.lean'))
                 passed[name] = native.compile_module(env, name, e['theorems'])
                 if e['theorems']:
-                    shutil.copyfile(FORMAL / (name + '.olean'), OUT / (name + '.olean'))
+                    shutil.copyfile(FORMAL / (name + '.olean'), out / (name + '.olean'))
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 errors[name] = {'diagnostic': str(exc)}
         native.record('modules.json', {'accepted': passed, 'errors': errors})
     if errors:
         raise RuntimeError('native diagnostics for ' + ', '.join(errors))
-    native.record('accepted-sharp-ray.json', {
+    native.record(result_name, {
         'native_exit': 0, 'workflow_commit': os.environ['GITHUB_SHA'], 'theorem': request['result'],
         'registered_source_sha256': request['registered_source_sha256'],
         'registered_object_sha256': native.BRIDGE, 'runtime_artifact': native.COMMON,
         'formal': it.FORMAL_REV, 'mathlib': MATHLIB, 'supplemented': extra,
-        'theorem_scope': 'sharp value 1/50 approached within the strictly admissible all-low cell',
+        'theorem_scope': scope,
         'modules': passed})
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('target', nargs='?', choices=TARGETS, default='sharp-ray')
+    main(parser.parse_args().target)
