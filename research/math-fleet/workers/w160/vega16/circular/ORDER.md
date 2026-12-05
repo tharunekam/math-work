@@ -1,0 +1,9 @@
+# Bounding the Andrásfai orders needed on Vega16
+
+In the circular ordering, two colors of the graph of order (d) are adjacent exactly when their absolute difference lies between (d) and (2d-1), inclusive. Its period is (3d-1). A missing color can be rotated to the final position. Write (d=t+2). The remaining positions are mapped to the graph of order (d-1) by keeping positions up to (t), subtracting one from positions (t+1) through (2t+2), and subtracting two after that. For an adjacent pair in any two of these three intervals, the new difference is between (d-1) and (2d-3). The piecewise inequalities are stated explicitly in [AndrasfaiOrder.lean](AndrasfaiOrder.lean).
+
+An image of at most sixteen vertices omits a color whenever the order is at least six. Repetition therefore reduces every higher-order coloring to order five. A support of at most thirteen vertices omits a color in order five as well, so one more reduction gives order four.
+
+There are 137 subsets of sizes fourteen through sixteen, including all subsets excluded by the heavy-case premises. Exactly thirteen admit an order-four coloring. None of the other 124 admits an order-five coloring. The search fixes one image color by rotation, removes colors unsupported by a neighboring domain, and explores every remaining color choice at its selected vertex. Each positive answer also has an independently checkable explicit assignment. The order-five impossibility searches use no surjectivity pruning. The resulting classification applies to all induced subgraphs on these sixteen vertices.
+
+The finite audit is reproduced with `python3 compare_orders.py`. The checked arithmetic range in the independent numerical replay was orders two through seventy-two. The graph-coloring classification identifies the limits of the circle-fold method. The weighted energy estimate on the remaining supports still requires a different argument.

@@ -1,0 +1,85 @@
+name: Check the circle-order bound and exact Vega support classification
+on:
+  push:
+    branches: [research/math-fleet/w160]
+    paths:
+      - .github/workflows/w160-circle-order.yml
+      - research/math-fleet/workers/w160/vega16/circular/AndrasfaiOrder.lean
+      - research/math-fleet/workers/w160/vega16/circular/compare_orders.py
+      - research/math-fleet/workers/w160/vega16/circular/order-classification.json
+permissions:
+  contents: read
+jobs:
+  circle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w160/vega16
+            research/lefttosolve/oeis-a271648/checker
+      - name: Reproduce the 137 finite graph cases and the ten-class rational certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result
+          worker="evidence/research/math-fleet/workers/w160/vega16"
+          python3 "$worker/circular/compare_orders.py" > result/finite-search.json
+          python3 - "$worker/circular/order-classification.json" <<'PY'
+          import json,sys
+          a=json.load(open(sys.argv[1])); b=json.load(open("result/finite-search.json"))
+          assert sorted(a["supports"],key=lambda r:r["mask"]) == sorted(b["supports"],key=lambda r:r["mask"])
+          assert a["all_high_supports"]==137 and a["admits_F4"]==13 and a["no_F5"]==124
+          assert b["nodes"]==a["search_nodes"] and len(b["supports"])==137
+          print(b["by_size_four_or_impossible"], b["nodes"])
+          PY
+          python3 "$worker/ten/verify_symmetry_cover.py" | tee result/symmetry.json
+          python3 "$worker/ten/compact.py" "$worker/ten/facet-mixtures.json" | tee result/facet.txt
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check the general fold with the source project's pinned Lean kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
+          lake exe cache get > ../result/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          file=../evidence/research/math-fleet/workers/w160/vega16/circular/AndrasfaiOrder.lean
+          sha256sum "$file" > ../result/source.sha256
+          cp "$file" W160AndrasfaiOrder.lean
+          echo '#print axioms W160CircleOrder.reduce_to_five' >> W160AndrasfaiOrder.lean
+          echo 'lake env lean -DwarningAsError=true W160AndrasfaiOrder.lean' > ../result/command.txt
+          lake env lean -DwarningAsError=true W160AndrasfaiOrder.lean | tee ../result/kernel.log
+          python3 - <<'PY'
+          import pathlib,re
+          text=pathlib.Path("../result/kernel.log").read_text()
+          q=re.search(r"'W160CircleOrder\.reduce_to_five' depends on axioms: \[([^\]]*)\]",text,re.S)
+          if q:
+              assert {a.strip() for a in q.group(1).split(",")} <= {"propext","Classical.choice","Quot.sound"}
+          else:
+              assert "'W160CircleOrder.reduce_to_five' does not depend on any axioms" in text
+          PY
+          echo 0 > ../result/kernel.exit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w160-circle-order-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
