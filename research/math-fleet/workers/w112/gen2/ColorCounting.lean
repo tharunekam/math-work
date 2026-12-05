@@ -6,7 +6,7 @@ namespace W112.ColorCounting
 open W112.SecondWeight OMA.S_mo_364725 OMA.R_mo_364725_R2
 
 private noncomputable def code {α β : Type*} (R : Finset β) (inc : α → β → Prop)
-    (D : Finset α) : Finset β := by
+    [DecidableRel inc] (D : Finset α) : Finset β := by
   classical
   exact R.filter (fun y => (D.filter (fun x => inc x y)).card%2=1)
 
@@ -61,16 +61,17 @@ private theorem binary_card_le {α β : Type*} (E : Finset α) (R : Finset β) (
   have strict := Nat.pow_lt_pow_right (by decide : 1<2) (show R.card<E.card by omega)
   omega
 
+private theorem count_indicator {γ : Type*} (S : Finset γ) (p : γ → Prop) [DecidablePred p] :
+    (S.filter p).card=∑ x∈S,if p x then 1 else 0 := by rw [←Finset.sum_filter]; simp
+
 private theorem double_count {α β : Type*} (E : Finset α) (R : Finset β) (inc : α → β → Prop)
     [DecidableRel inc] :
     (∑ y∈R,(E.filter (fun x => inc x y)).card) = ∑ x∈E,(R.filter (inc x)).card := by
   classical
-  have count {γ : Type*} (S : Finset γ) (p : γ → Prop) [DecidablePred p] :
-      (S.filter p).card=∑ x∈S,if p x then 1 else 0 := by rw [←Finset.sum_filter]; simp
   calc
-    _ = ∑ y∈R,∑ x∈E,if inc x y then 1 else 0 := Finset.sum_congr rfl (fun y _ => count _ _)
+    _ = ∑ y∈R,∑ x∈E,if inc x y then 1 else 0 := Finset.sum_congr rfl (fun y _ => count_indicator E (fun x => inc x y))
     _ = ∑ x∈E,∑ y∈R,if inc x y then 1 else 0 := Finset.sum_comm
-    _ = _ := Finset.sum_congr rfl (fun x _ => (count _ _).symm)
+    _ = _ := Finset.sum_congr rfl (fun x _ => (count_indicator R (inc x)).symm)
 
 /-- Finite incidence proof for a board with at most p+2 vertices.
 Independent columns would be too numerous for their coface parity vectors. -/
@@ -129,7 +130,7 @@ theorem impossible_two_exteriors {k p : ℕ} (B : Face k) (C : Family k)
     exact Finset.mem_filter.mpr ⟨Finset.mem_powersetCard.mpr ⟨tb,dt⟩,⟨s,Finset.mem_filter.mpr ⟨sub sd,st⟩⟩⟩
   have witness (D : Family k) (sub : D⊆C) (ne : D.Nonempty) :
       ∃ T∈R,Odd ((D.filter (· ⊆ T)).card) := by
-    obtain ⟨T,dt,tb,odd⟩ := independent _ sub ne
+    obtain ⟨T,dt,tb,odd⟩ := independent D sub ne
     exact ⟨T,old _ sub dt tb odd,odd⟩
   have cpos := Finset.card_pos.mpr occupied
   by_cases exactTwo : B.card=p+2
@@ -137,14 +138,14 @@ theorem impossible_two_exteriors {k p : ℕ} (B : Face k) (C : Family k)
     have sharper : C.card≤(R.erase r).card := by
       apply binary_card_le C (R.erase r) (fun s T => s⊆T)
       intro D sub ne
-      obtain ⟨T,dt,tb,odd⟩ := independent _ sub ne
+      obtain ⟨T,dt,tb,odd⟩ := independent D sub ne
       by_cases eq : T=r
       · have outside : ¬B⊆T := by intro h; have := Finset.card_le_card h; omega
         obtain ⟨w,wb,wt⟩ := Finset.not_subset.mp outside
         have seed : T∈W112.oddCofaces p D := by
           obtain ⟨j,h⟩ := odd
-          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,dt,by omega⟩
-        obtain ⟨Q,qodd,wq,qt⟩ := W112.oddNeighbor D (fun s sd => degree s (sub sd)) seed wt
+          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,dt,by rw [h]; omega⟩
+        obtain ⟨Q,qodd,wq,qt⟩ := W112.oddNeighbor D (fun s sd => degree s (sub sd)) seed w wt
         obtain ⟨dq,hq⟩ := (Finset.mem_filter.mp qodd).2
         have pick : Odd ((D.filter (· ⊆ Q)).card) := ⟨(D.filter (· ⊆ Q)).card/2,by omega⟩
         have qb := qt.trans (Finset.insert_subset wb tb)
