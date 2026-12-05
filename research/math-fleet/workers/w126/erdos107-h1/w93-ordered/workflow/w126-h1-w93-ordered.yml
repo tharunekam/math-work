@@ -67,7 +67,7 @@ jobs:
           check_sha=$(sha256sum "$PWD/canonical/tools/check.sh" | cut -d" " -f1)
           test "$check_sha" = "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf"
           worker_blob=$(git -C evidence rev-parse "HEAD:$WORKER/erdos107-h1/w93-ordered/$file")
-          test "$worker_blob" = "b610ac6101f59466b7f75311877a8a881465d5f8"
+          test "$worker_blob" = "3cb0499d26671f434619b7d4fb72907022031d3f"
           cp "evidence/$WORKER/erdos107-h1/w93-ordered/$file" "canonical/$file"
           test "$(git -C canonical hash-object "$file")" = "$worker_blob"
           sha256sum "canonical/$file" > result/proof.sha256
