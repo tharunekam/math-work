@@ -1,0 +1,40 @@
+name: W102 marked native ancestor continuation
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-27-10-P1-aperiodic/residual-68/requests/launch-58.json'
+permissions:
+  contents: write
+jobs:
+  marked-ancestors:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, '[w102-marked58] ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lane: [0, 1, 2, 3]
+    concurrency:
+      group: w102-residual-marked-native-58-${{ matrix.lane }}
+      cancel-in-progress: false
+    env:
+      MALLOC_ARENA_MAX: '1'
+      UV_THREADPOOL_SIZE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-27-10-P1-aperiodic/residual-68/
+      - name: Check the fixed scientific input and commit new single-ancestor results
+        env:
+          LANE: ${{ matrix.lane }}
+          DIRECTORY: 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-27-10-P1-aperiodic/residual-68'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile "$DIRECTORY/hosted-run.py"
+          python3 "$DIRECTORY/hosted-run.py" "$LANE" "$RUNNER_TEMP/w102-marked-$LANE"
