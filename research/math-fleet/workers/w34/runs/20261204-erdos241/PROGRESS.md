@@ -363,3 +363,7 @@ The excluded `ProofSkeleton.lean` now derives the exact upstream `type_of% @Erdo
 ## Interval geometry, residue codes and finite classification at 2026-12-05T01:54:28Z
 
 The request covers 789 declarations in 142 modules. It includes the interval arc and cyclic code results, the proposed equivalence with the limsup of the true upstream maximum, and repairs to the last two direct errors in the finite-group classification chain. `RESEARCH_GALOIS_HOLE_SPECTRUM.md` is a written finite-group result. The excluded proof skeleton retains its one open density-limit assertion.
+
+## Finite-group signed-hole estimates at 2026-12-05T01:55:17Z
+
+`RESEARCH_GALOIS_WEIGHTED_HOLES.md` and `RESEARCH_ROTATED_GALOIS_GAP.md` give independently reviewed written proofs of a square-root-order lower bound for the number of missing signed triples in finite abelian groups. Their structural companion `RESEARCH_GALOIS_HOLE_SPECTRUM.md` and the separate integer-interval study `RESEARCH_MINOR_ARC_SIGNED_WINDOWS.md` are already in this packet. These manuscripts extend the finite-group and interval research while the coefficient-one bound remains open.
