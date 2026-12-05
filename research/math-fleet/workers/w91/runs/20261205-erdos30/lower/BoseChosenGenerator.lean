@@ -28,7 +28,7 @@ theorem exists_phase_equiv {E : Type*} [Field E] [Fintype E] (M : ℕ) [NeZero M
       apply hp.pow_inj i.isLt j.isLt
       have he' := congrArg (fun z : Additive Eˣ => ((Additive.toMul z : Eˣ) : E)) he
       change ((u^(i:ℕ) : Eˣ) : E)=((u^(j:ℕ) : Eˣ) : E) at he'
-      simp only [Units.val_pow] at he'
+      simp only [Units.val_pow_eq_pow_val] at he'
       exact he'
     · rw [Fintype.card_fin,hu]
   have hgen (z : Additive Eˣ) : z ∈ AddSubgroup.zmultiples (Additive.ofMul u) := by

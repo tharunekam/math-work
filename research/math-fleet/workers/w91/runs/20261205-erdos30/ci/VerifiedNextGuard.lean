@@ -1,3 +1,6 @@
+import CertifiedExactRulers
+import BosePrimitiveCycle
+import BoseQuarticConstruction
 import BoseQuarticCriterion
 import BoseOmittedCycle
 import BoseOmittedSite
@@ -286,3 +289,11 @@ import CyclicBoundary
 #print axioms W91.BoseQuarticCriterion.interval_of_critical_coefficient
 #print axioms W91.SmallQuarticRulers.seven_le_h_twenty_six
 #print axioms W91.SmallQuarticRulers.h_five_eq_three
+#print axioms W91.BosePrimitiveCycle.primitive_cycle_binomial
+#print axioms W91.BosePrimitiveCycle.primitive_phase
+#print axioms W91.BosePrimitiveCycle.primitive_direction
+#print axioms W91.BoseQuarticConstruction.interval_of_nonexceptional_quartic
+#print axioms W91.CertifiedExactRulers.rulerEleven_spec
+#print axioms W91.CertifiedExactRulers.rulerThirteen_spec
+#print axioms W91.CertifiedExactRulers.eleven_le_h_ninety_three
+#print axioms W91.CertifiedExactRulers.thirteen_le_h_one_hundred_eighteen
