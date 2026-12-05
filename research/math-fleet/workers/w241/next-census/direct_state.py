@@ -29,11 +29,14 @@ def updated(s,o,k,cut):
     q='query($owner:String!,$cursor:String){repository(owner:$owner,name:"open-math-agents"){pullRequests(first:100,after:$cursor,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{'+FIELDS+'}pageInfo{hasNextPage endCursor}}}}'
     r=gql(q,owner=o,cursor=w["cursor"])["pullRequests"]
     dates=[x["updatedAt"] for x in r["nodes"]]
-    if dates!=sorted(dates,reverse=True):raise ValueError("unordered direct API page")
+    if dates!=sorted(dates,reverse=True):
+        samples=w.setdefault("concurrent_timestamp_samples",[])
+        if len(samples)<8:samples.append({"page":w["pages"]+1,"newest":max(dates),"oldest":min(dates)})
+    w["entire_pages_before_cutoff"]=w.get("entire_pages_before_cutoff",0)+1 if dates and max(dates)<cut else 0
     for row in r["nodes"]:
         if row["updatedAt"]>=cut:record(s,o,row);w["count"]+=1
     w["pages"]+=1
-    if not r["pageInfo"]["hasNextPage"] or (dates and dates[-1]<cut):
+    if not r["pageInfo"]["hasNextPage"] or w["entire_pages_before_cutoff"]>=3:
         w["finished"]=fmt(now());return True
     nxt=r["pageInfo"]["endCursor"]
     if not nxt or nxt==w["cursor"]:raise ValueError("cursor did not advance")
