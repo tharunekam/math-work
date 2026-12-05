@@ -64,7 +64,7 @@ const arithmetic = original => {
     if(!charges(0,1n,0n))return "charge";
     return "";
   }
-  return {price, successor, metrics, parseList};
+  return {price, successor, metrics, parseList, comp};
 };
 const verify = (original, certificate) => {
   const {price, successor, metrics, parseList} = arithmetic(original);
