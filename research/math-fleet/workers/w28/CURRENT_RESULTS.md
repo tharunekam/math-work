@@ -17,3 +17,5 @@ For the full root the problem is pointwise: singularity almost everywhere does n
 
 
 New paper estimate, 2026-12-05: [thin third-exponent boxes](runs/20261205T0055Z-quotient-incidence/thin-third-exponent-box.md), summable below exponent 1/4; independent review pending. The separately guarded quotient-order helper is submitted, not yet checked.
+
+The sharper [shortest-relation refinement](runs/20261205T0055Z-quotient-incidence/shortest-relation-refinement.md) improves the restricted summable range to below 3/11. Paper result only; independent review pending.

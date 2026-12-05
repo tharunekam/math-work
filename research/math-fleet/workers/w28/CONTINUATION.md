@@ -199,3 +199,8 @@ The repaired full packet at source commit 794e978a9e75e1f0e0aed7ef79fe51ee455286
 ## Thin third-exponent improvement by quotient-order incidence
 
 Read `runs/20261205T0055Z-quotient-incidence/thin-third-exponent-box.md`. The new paper bound is O(J^(5/3) C^(4/3) log²(2J)) for 1≤c≤C≤J^(2/5), at fixed distinct odd prime bases. This extends weight summability to c≤max(T,b)^(1/4−ε), from 1/5−ε. The thin-box packing, quotient order t=H/H2 and separate small/large K shells are essential; no unrestricted three-free-coordinate conclusion. The finite modular and totient checks are documented and reproducible. Independent paper review pending. The new Lean request independently states the quotient-order divisibility and count only; inspect actual run before crediting it. Full derivative remains open.
+
+
+## Shortest-relation refinement of the same thin-box count
+
+See `runs/20261205T0055Z-quotient-incidence/shortest-relation-refinement.md`. Averaging inverse shortest two-base modular relation lengths over the candidate primes gives a W^(2/3) bound, improves the count to O(J^(5/3) C^(11/9) log²(2J)) for C≤J^(6/13), and proves restricted summability below exponent 3/11. The singleton and low-rank terms are explicit. The finite check is archived; paper review remains pending. The exact helper run is [47458009445](https://github.com/tharunekam/math-work/actions/runs/47458009445); no verdict yet. MO259626 and MO474969 public reconciliation: PR193436 and proposal189032 both remain open, the pinned canonical root read returned 404, no duplicate filing or exact merge is claimed. See the publication observation in the same run folder.
