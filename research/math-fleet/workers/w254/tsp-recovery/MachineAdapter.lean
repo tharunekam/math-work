@@ -43,12 +43,21 @@ def relocate (base : Nat) : Instruction → Instruction
 
 def shiftPC (base : Nat) (s : Registers) : Registers := {s with pc := base+s.pc}
 
+private theorem offset_ite (p : Prop) [Decidable p] (base yes no : Nat) :
+    (if p then base+yes else base+no)=base+(if p then yes else no) := by
+  by_cases h : p <;> simp [h]
+
 theorem advance_relocated (base : Nat) (c : Instruction) (s : Registers)
     (w : Nat → Nat → ℝ) (oracle : EdgeOracle) (limit : Nat) :
     advance (relocate base c) (shiftPC base s) w oracle limit =
       shiftPC base (advance c s w oracle limit) := by
-  cases c <;> simp only [advance,relocate,shiftPC,Nat.add_assoc]
-  all_goals split <;> simp_all
+  cases s with
+  | mk p nr rr table =>
+    cases c <;> try rfl
+    case branchN a b yes no =>
+      exact congrArg (fun addr => Registers.mk addr nr rr table) (offset_ite (nr a≤nr b) base yes no)
+    case branchR a b yes no =>
+      exact congrArg (fun addr => Registers.mk addr nr rr table) (offset_ite (rr a≤rr b) base yes no)
 
 theorem exec_relocate {block : List Instruction} {base ticks : Nat} {s t : Registers}
     (fits : FitsAt prog base (block.map (relocate base))) (trace : Exec block w oracle limit ticks s t) :
