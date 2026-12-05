@@ -9,6 +9,16 @@ on:
       - '**/OrbitHulls.lean'
       - '**/Order21.lean'
       - '**/NettoCertificate.lean'
+      - '**/Morphism.lean'
+      - '**/SimpleSteiner.lean'
+      - '**/TranslationPlane27.lean'
+      - '**/NettoJoins.lean'
+      - '**/NettoDivisibility.lean'
+      - '**/Order57Internal.lean'
+      - '**/Order57Witnesses.lean'
+      - '**/Order57Table.lean'
+      - '**/PencilCapacity.lean'
+      - '**/LobachevskyBound.lean'
       - '.github/workflows/*460505*.yml'
   workflow_dispatch:
 permissions:
@@ -30,6 +40,27 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           path: research
+      - name: Fetch the immutable patch base
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 29e027a4ba1f4e5eb9076308ed24ce4fb85db841
+          path: sourcebase
+          persist-credentials: false
+      - name: Apply the pinned research source patch to the disposable checker index
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C sourcebase rev-parse HEAD)" = "29e027a4ba1f4e5eb9076308ed24ce4fb85db841"
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import base64, gzip, hashlib
+          doc = Path('research/research/lefttosolve/mo-460505/w102/PLAN.md').read_text()
+          encoded = doc.split('<summary>Compressed Git patch</summary>')[1].split('```text\n')[1].split('\n```')[0]
+          patch = gzip.decompress(base64.b64decode(encoded))
+          assert hashlib.sha256(patch).hexdigest() == '5e0d257251cd8dc5ba7c8106d5128af77f9bc5f1c287f6ec38d2ee45f318834c'
+          Path('worker.patch').write_bytes(patch)
+          PYTHON
+          git -C sourcebase apply --cached --include='research/lefttosolve/mo-460505/w102/*' ../worker.patch
       - name: Fetch the registered statement
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -63,21 +94,23 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import hashlib, json, os, subprocess
-          files = subprocess.check_output(['git','-C','research','ls-files','-z']).decode().split('\0')
+          files = subprocess.check_output(['git','-C','sourcebase','ls-files','-z']).decode().split('\0')
           inputs = {}
-          for name in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate']:
+          for name in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate','Morphism','SimpleSteiner','TranslationPlane27','NettoJoins','NettoDivisibility','Order57Internal','Order57Witnesses','Order57Table','PencilCapacity','LobachevskyBound','GlobalMorphism','LocalPappus']:
               paths = [p for p in files if Path(p).name == name + '.lean']
               own = [p for p in paths if '/w102/' in '/' + p]
               selected = own or paths
               if len(selected) != 1:
                   raise SystemExit(f'{name}: expected one worker source, found {selected}')
               path, = selected
-              data = subprocess.check_output(['git','-C','research','show','HEAD:' + path])
+              data = subprocess.check_output(['git','-C','sourcebase','show',':' + path])
               Path(f'stage/{name}.lean').write_bytes(data)
               inputs[path] = hashlib.sha256(data).hexdigest()
           inputs['canonical/statements/mo-460505.lean'] = hashlib.sha256(
               Path('stage/OMAStatements/S_mo_460505.lean').read_bytes()).hexdigest()
           receipt = {key:os.environ[key] for key in ['GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','UPSTREAM','FORMAL','MATHLIB','LEAN_COMMIT']}
+          receipt['source_patch_sha256'] = '5e0d257251cd8dc5ba7c8106d5128af77f9bc5f1c287f6ec38d2ee45f318834c'
+          receipt['source_patch_base'] = '29e027a4ba1f4e5eb9076308ed24ce4fb85db841'
           receipt['source_sha256'] = inputs
           Path('outputs/inputs.json').write_text(json.dumps(receipt,indent=2)+'\n')
           print(json.dumps(receipt,indent=2))
@@ -105,7 +138,7 @@ jobs:
           out="$GITHUB_WORKSPACE/outputs"
           export LEAN_PATH="$stage${LEAN_PATH:+:$LEAN_PATH}"
           any_failed=0
-          for mod in OMAStatements/S_mo_460505 HullPlane ExternalPlane Complement OrbitHulls Order21 NettoCertificate; do
+          for mod in OMAStatements/S_mo_460505 HullPlane ExternalPlane Complement OrbitHulls Order21 NettoCertificate Morphism SimpleSteiner TranslationPlane27 NettoJoins NettoDivisibility Order57Internal Order57Witnesses Order57Table PencilCapacity LobachevskyBound GlobalMorphism LocalPappus; do
             log="$out/${mod##*/}.log"
             printf '%q ' lake env lean -j2 -R "$stage" -o "$stage/$mod.olean" "$stage/$mod.lean" >> "$out/commands.txt"
             printf '\n' >> "$out/commands.txt"
@@ -126,9 +159,20 @@ jobs:
               'MO460505.Projection':'complementary_triples',
               'MO460505.PrimeOrbit':'seven eleven nineteen_single nineteen_pairs',
               'MO460505.Order21':'orderThreeMultipliers cycles capBound differentIntersections sharedTriangle',
-              'NettoCertificate':'symbolic_joins endpoint_norms'}
-          declarations=[f'{ns}.{n}' for ns,names in groups.items() for n in names.split()]
-          audit=''.join(f'import {m}\n' for m in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate'])
+              'NettoCertificate':'symbolic_joins endpoint_norms',
+              'OMA.S_mo_460505.Morphism':'singleton_isClosed inter_isClosed proper_closed_collinear proper_closed_ncard_le fibre_ncard_le plane_ncard_le_image_bound plane_to_line_bound line_isClosed injective_or_constant_on_large_plane',
+              'SimpleSteiner':'line_closed injective_or_constant',
+              'TranslationPlane27':'offset_identities all_hulls_1 all_hulls_2 all_hulls_3 all_hulls_4 all_hulls_5 all_hulls_6 all_hulls_7 all_hulls_8 all_hulls_9 all_hulls_10 all_hulls_11 all_hulls_12 all_hulls_13 all_hulls_14 all_hulls_15 all_hulls_16 all_hulls_17 all_hulls_18 all_hulls_19 all_hulls_20 all_hulls_21 all_hulls_22 all_hulls_23 all_hulls_24 all_hulls_25 all_hulls_26',
+              'NettoJoins':'first_pair second_pair third_pair square_case character_transfer nonsquare_case square_endpoints nonsquare_endpoints',
+              'NettoObstruction':'cubic_partition_forces_seven',
+              'MO460505.Order57Internal':'all_normalized_triples',
+              'MO460505.Order57':'seven_set_count six_witnesses',
+              'MO460505.Order57Table':'block00 block01 block02 block03 block04 block05 block06 block07 block08 block09 block10 block11 block12 block13 block14 block15 block16 block17 block18 block19 block20 block21 block22 block23 block24 block25 block26 block27 block28 block29 block30 block31 block32 block33 block34 block35 block36 block37 block38 block39 block40 block41 block42 block43 block44 block45 block46 block47 block48 block49 block50 block51 block52 block53 block54 block55 block56 block57 block58 block59',
+              'LobachevskyCapacity':'pencil_bound unital_parameters_impossible hering_parameters_impossible',
+              'OMA.S_mo_460505.LobachevskyBound':'plane_pencil_lower_bound plane_larger_than_square plane_morphism_dichotomy plane_endomorphism_dichotomy',
+              'OMA.S_mo_460505.GlobalMorphism':'injective_or_constant constant_to_smaller_space faithful_product_has_injective_coordinate'}
+          declarations=[f'{ns}.{n}' for ns,names in groups.items() for n in names.split()] + ['TranslationPlane27.pappus_join_values']
+          audit=''.join(f'import {m}\n' for m in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate','Morphism','SimpleSteiner','TranslationPlane27','NettoJoins','NettoDivisibility','Order57Internal','Order57Witnesses','Order57Table','PencilCapacity','LobachevskyBound','GlobalMorphism','LocalPappus'])
           audit+='\n'+''.join(f'#print axioms _root_.{d}\n' for d in declarations)
           (root/'stage/Audit.lean').write_text(audit)
           (root/'outputs/declarations.txt').write_text('\n'.join(declarations)+'\n')
