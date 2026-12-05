@@ -1,0 +1,46 @@
+name: W51 explicit Rule 30 registry transaction
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths: [research/math-fleet/workers/w51/host-apply/request.json]
+permissions: {}
+jobs:
+  apply:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51' && github.run_attempt == '1' && !github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w51/host-apply
+            research/math-fleet/workers/w51/future-host
+      - name: Validate the two reviewed programs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w51
+          sha256sum -c <<'PINS'
+          1c3c1caa03ce3de7b08c2f5f3e37478d05f738b907c6b4ff6c75e9c49f3a89f4  host-apply/apply.py
+          f68275a3e5af2ed8b97900c8fe6a40101fc3ecd9c495e052df011d558c0af33d  future-host/driver.py
+          PINS
+      - name: Evaluate and apply the exact request
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w51
+          python3 -I host-apply/apply.py future-host/driver.py | tee "$RUNNER_TEMP/w51-transaction.jsonl"
+      - name: Preserve transaction receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-rule30-transaction-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w51-transaction.jsonl
+          if-no-files-found: warn
+          retention-days: 2
