@@ -1,54 +1,33 @@
-import FleetHelpers.SixAlcovedData
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+import FleetHelpers.SixAlcovedPart00
+import FleetHelpers.SixAlcovedPart01
+import FleetHelpers.SixAlcovedPart02
+import FleetHelpers.SixAlcovedPart03
+import FleetHelpers.SixAlcovedPart04
+import FleetHelpers.SixAlcovedPart05
+import FleetHelpers.SixAlcovedPart06
+import FleetHelpers.SixAlcovedPart07
+import FleetHelpers.SixAlcovedPart08
+import FleetHelpers.SixAlcovedPart09
+import FleetHelpers.SixAlcovedPart10
+import FleetHelpers.SixAlcovedPart11
+import FleetHelpers.SixAlcovedPart12
+import FleetHelpers.SixAlcovedPart13
+import FleetHelpers.SixAlcovedPart14
+import FleetHelpers.SixAlcovedPart15
+import FleetHelpers.SixAlcovedPart16
+import FleetHelpers.SixAlcovedPart17
+import FleetHelpers.SixAlcovedPart18
+import FleetHelpers.SixAlcovedPart19
+import FleetHelpers.SixAlcovedPart20
+import FleetHelpers.SixAlcovedPart21
+import FleetHelpers.SixAlcovedPart22
+import FleetHelpers.SixAlcovedPart23
+import FleetHelpers.SixAlcovedPart24
+import FleetHelpers.SixAlcovedPart25
 
-/-! Exact closed cover of Δ(3,6) by its 66 alcoved simplices. Each branch
-splits at an affine prefix-sum wall; no general-position assumption is made. -/
 namespace FleetHelpers.SixAlcoved
 noncomputable section
 
-structure Six where
-  v0 : ℝ
-  v1 : ℝ
-  v2 : ℝ
-  v3 : ℝ
-  v4 : ℝ
-  v5 : ℝ
-
-def nonnegative (w : Six) : Prop :=
-  0 ≤ w.v0 ∧ 0 ≤ w.v1 ∧ 0 ≤ w.v2 ∧ 0 ≤ w.v3 ∧ 0 ≤ w.v4 ∧ 0 ≤ w.v5
-def atMostOne (w : Six) : Prop :=
-  w.v0 ≤ 1 ∧ w.v1 ≤ 1 ∧ w.v2 ≤ 1 ∧ w.v3 ≤ 1 ∧ w.v4 ≤ 1 ∧ w.v5 ≤ 1
-def total (w : Six) : ℝ := w.v0+w.v1+w.v2+w.v3+w.v4+w.v5
-def prefixVec (a b c d e : ℝ) : Six := ⟨a,b-a,c-b,d-c,e-d,3-e⟩
-
-def arcMass (l r : Nat) (w : Six) : ℝ :=
-  (if inside l r 0 then w.v0 else 0) + (if inside l r 1 then w.v1 else 0) +
-  (if inside l r 2 then w.v2 else 0) + (if inside l r 3 then w.v3 else 0) +
-  (if inside l r 4 then w.v4 else 0) + (if inside l r 5 then w.v5 else 0)
-def realizes (p : RankWord) (w x : Six) : Prop :=
-  arcMass 0 p.r1 w = x.v0 ∧ arcMass p.r1 p.r2 w = x.v1 ∧
-  arcMass p.r2 p.r3 w = x.v2 ∧ arcMass p.r3 p.r4 w = x.v3 ∧
-  arcMass p.r4 p.r5 w = x.v4 ∧ arcMass p.r5 0 w = x.v5
-
-def Covered (x : Six) : Prop :=
-  ∃ p ∈ catalog, admissible p = true ∧
-    ∃ w : Six, nonnegative w ∧ total w = 1 ∧ realizes p w x
-
-private theorem witness {p : RankWord} {w x : Six} (hp : p ∈ catalog ∧ admissible p = true)
-    (hn : nonnegative w) (ht : total w = 1) (hr : realizes p w x) : Covered x :=
-  ⟨p,hp.1,hp.2,w,hn,ht,hr⟩
-
-macro "place_alcove " p:term " weights " w:term " using " hs:term : tactic =>
-  `(tactic| (
-    refine witness (p := $p) (w := $w) (by decide) $hs ?_ ?_
-    · dsimp only [total]
-      ring
-    · refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> norm_num [arcMass,inside,prefixVec] <;> ring))
-
-set_option maxHeartbeats 12000000 in
 private theorem prefix_coverage (a b c d e : ℝ)
     (h0 : a - 0 ≤ 1)
     (h1 : 0 - a ≤ 0)
@@ -67,199 +46,53 @@ private theorem prefix_coverage (a b c d e : ℝ)
   · rcases le_total (d-b) (1 : ℝ) with s1 | s1
     · rcases le_total (e-c) (1 : ℝ) with s2 | s2
       · rcases le_total (d-a) (1 : ℝ) with s3 | s3
-        · rcases le_total (b-0) (1 : ℝ) with s4 | s4
-          · place_alcove ⟨4,5,2,3,1⟩ weights ⟨-2+e,1+c-e,d-c,1+a-d,b-a,1-b⟩ using
-              ⟨by linarith only [h11], by linarith only [s2], by linarith only [h7], by linarith only [s3], by linarith only [h3], by linarith only [s4]⟩
-          · rcases le_total (e-b) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨5,2,3,4,1⟩ weights ⟨-2+e,1+b-e,c-b,d-c,1+a-d,1-a⟩ using
-                ⟨by linarith only [h11], by linarith only [s5], by linarith only [h5], by linarith only [h7], by linarith only [s3], by linarith only [h0]⟩
-            · place_alcove ⟨5,1,3,4,2⟩ weights ⟨-1+b,-1+e-b,1+c-e,d-c,1+a-d,1-a⟩ using
-                ⟨by linarith only [s4], by linarith only [s5], by linarith only [s2], by linarith only [h7], by linarith only [s3], by linarith only [h0]⟩
+        · exact region00 a b c d e h0 h3 h5 h7 h11 s2 s3
         · rcases le_total (d-0) (2 : ℝ) with s4 | s4
-          · rcases le_total (b-0) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨3,5,2,4,1⟩ weights ⟨-2+e,1+c-e,1+a-c,-1+d-a,1+b-d,1-b⟩ using
-                ⟨by linarith only [h11], by linarith only [s2], by linarith only [s0], by linarith only [s3], by linarith only [s1], by linarith only [s5]⟩
-            · rcases le_total (e-b) (1 : ℝ) with s6 | s6
-              · place_alcove ⟨4,2,3,5,1⟩ weights ⟨-2+e,1+b-e,c-b,1+a-c,-1+d-a,2-d⟩ using
-                  ⟨by linarith only [h11], by linarith only [s6], by linarith only [h5], by linarith only [s0], by linarith only [s3], by linarith only [s4]⟩
-              · place_alcove ⟨4,1,3,5,2⟩ weights ⟨-1+b,-1+e-b,1+c-e,1+a-c,-1+d-a,2-d⟩ using
-                  ⟨by linarith only [s5], by linarith only [s6], by linarith only [s2], by linarith only [s0], by linarith only [s3], by linarith only [s4]⟩
-          · rcases le_total (e-b) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨5,3,4,1,2⟩ weights ⟨-2+d,e-d,1+b-e,c-b,1+a-c,1-a⟩ using
-                ⟨by linarith only [s4], by linarith only [h9], by linarith only [s5], by linarith only [h5], by linarith only [s0], by linarith only [h0]⟩
-            · place_alcove ⟨5,2,4,1,3⟩ weights ⟨-2+d,1+b-d,-1+e-b,1+c-e,1+a-c,1-a⟩ using
-                ⟨by linarith only [s4], by linarith only [s1], by linarith only [s5], by linarith only [s2], by linarith only [s0], by linarith only [h0]⟩
+          · exact region01 a b c d e h5 h11 s0 s1 s2 s3 s4
+          · exact region02 a b c d e h0 h5 h9 s0 s1 s2 s4
       · rcases le_total (b-0) (1 : ℝ) with s3 | s3
         · rcases le_total (c-0) (1 : ℝ) with s4 | s4
-          · rcases le_total (e-a) (2 : ℝ) with s5 | s5
-            · rcases le_total (d-a) (1 : ℝ) with s6 | s6
-              · place_alcove ⟨3,4,5,2,1⟩ weights ⟨-2+e,1+d-e,1+a-d,b-a,c-b,1-c⟩ using
-                  ⟨by linarith only [h11], by linarith only [h8], by linarith only [s6], by linarith only [h3], by linarith only [h5], by linarith only [s4]⟩
-              · place_alcove ⟨2,4,5,3,1⟩ weights ⟨-2+e,2+a-e,-1+d-a,1+b-d,c-b,1-c⟩ using
-                  ⟨by linarith only [h11], by linarith only [s5], by linarith only [s6], by linarith only [s1], by linarith only [h5], by linarith only [s4]⟩
-            · place_alcove ⟨1,4,5,3,2⟩ weights ⟨a,-2+e-a,1+d-e,1+b-d,c-b,1-c⟩ using
-                ⟨by linarith only [h1], by linarith only [s5], by linarith only [h8], by linarith only [s1], by linarith only [h5], by linarith only [s4]⟩
-          · rcases le_total (e-a) (2 : ℝ) with s5 | s5
-            · rcases le_total (d-a) (1 : ℝ) with s6 | s6
-              · place_alcove ⟨4,5,1,3,2⟩ weights ⟨-1+c,-1+e-c,1+d-e,1+a-d,b-a,1-b⟩ using
-                  ⟨by linarith only [s4], by linarith only [s2], by linarith only [h8], by linarith only [s6], by linarith only [h3], by linarith only [s3]⟩
-              · place_alcove ⟨3,5,1,4,2⟩ weights ⟨-1+c,-1+e-c,2+a-e,-1+d-a,1+b-d,1-b⟩ using
-                  ⟨by linarith only [s4], by linarith only [s2], by linarith only [s5], by linarith only [s6], by linarith only [s1], by linarith only [s3]⟩
-            · place_alcove ⟨2,5,1,4,3⟩ weights ⟨-1+c,1+a-c,-2+e-a,1+d-e,1+b-d,1-b⟩ using
-                ⟨by linarith only [s4], by linarith only [s0], by linarith only [s5], by linarith only [h8], by linarith only [s1], by linarith only [s3]⟩
+          · exact region03 a b c d e h1 h3 h5 h8 h11 s1 s4
+          · exact region04 a b c d e h3 h8 s0 s1 s2 s3 s4
         · rcases le_total (d-0) (2 : ℝ) with s4 | s4
-          · rcases le_total (e-a) (2 : ℝ) with s5 | s5
-            · rcases le_total (d-a) (1 : ℝ) with s6 | s6
-              · place_alcove ⟨5,1,2,4,3⟩ weights ⟨-1+b,c-b,-1+e-c,1+d-e,1+a-d,1-a⟩ using
-                  ⟨by linarith only [s3], by linarith only [h5], by linarith only [s2], by linarith only [h8], by linarith only [s6], by linarith only [h0]⟩
-              · place_alcove ⟨4,1,2,5,3⟩ weights ⟨-1+b,c-b,-1+e-c,2+a-e,-1+d-a,2-d⟩ using
-                  ⟨by linarith only [s3], by linarith only [h5], by linarith only [s2], by linarith only [s5], by linarith only [s6], by linarith only [s4]⟩
-            · place_alcove ⟨3,1,2,5,4⟩ weights ⟨-1+b,c-b,1+a-c,-2+e-a,1+d-e,2-d⟩ using
-                ⟨by linarith only [s3], by linarith only [h5], by linarith only [s0], by linarith only [s5], by linarith only [h8], by linarith only [s4]⟩
-          · rcases le_total (e-a) (2 : ℝ) with s5 | s5
-            · place_alcove ⟨5,2,3,1,4⟩ weights ⟨-2+d,1+b-d,c-b,-1+e-c,2+a-e,1-a⟩ using
-                ⟨by linarith only [s4], by linarith only [s1], by linarith only [h5], by linarith only [s2], by linarith only [s5], by linarith only [h0]⟩
-            · place_alcove ⟨4,2,3,1,5⟩ weights ⟨-2+d,1+b-d,c-b,1+a-c,-2+e-a,3-e⟩ using
-                ⟨by linarith only [s4], by linarith only [s1], by linarith only [h5], by linarith only [s0], by linarith only [s5], by linarith only [h10]⟩
+          · exact region05 a b c d e h0 h5 h8 s0 s2 s3 s4
+          · exact region06 a b c d e h0 h5 h10 s0 s1 s2 s4
     · rcases le_total (d-0) (2 : ℝ) with s2 | s2
       · rcases le_total (c-0) (1 : ℝ) with s3 | s3
-        · rcases le_total (e-b) (2 : ℝ) with s4 | s4
-          · rcases le_total (e-a) (2 : ℝ) with s5 | s5
-            · place_alcove ⟨2,3,5,4,1⟩ weights ⟨-2+e,2+a-e,b-a,-1+d-b,1+c-d,1-c⟩ using
-                ⟨by linarith only [h11], by linarith only [s5], by linarith only [h3], by linarith only [s1], by linarith only [h6], by linarith only [s3]⟩
-            · place_alcove ⟨1,3,5,4,2⟩ weights ⟨a,-2+e-a,2+b-e,-1+d-b,1+c-d,1-c⟩ using
-                ⟨by linarith only [h1], by linarith only [s5], by linarith only [s4], by linarith only [s1], by linarith only [h6], by linarith only [s3]⟩
-          · place_alcove ⟨1,2,5,4,3⟩ weights ⟨a,b-a,-2+e-b,1+d-e,1+c-d,1-c⟩ using
-              ⟨by linarith only [h1], by linarith only [h3], by linarith only [s4], by linarith only [h8], by linarith only [h6], by linarith only [s3]⟩
+        · exact region07 a b c d e h1 h3 h6 h8 h11 s1 s3
         · rcases le_total (e-a) (2 : ℝ) with s4 | s4
-          · rcases le_total (e-c) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨3,4,2,5,1⟩ weights ⟨-2+e,1+c-e,1+a-c,b-a,-1+d-b,2-d⟩ using
-                ⟨by linarith only [h11], by linarith only [s5], by linarith only [s0], by linarith only [h3], by linarith only [s1], by linarith only [s2]⟩
-            · place_alcove ⟨3,4,1,5,2⟩ weights ⟨-1+c,-1+e-c,2+a-e,b-a,-1+d-b,2-d⟩ using
-                ⟨by linarith only [s3], by linarith only [s5], by linarith only [s4], by linarith only [h3], by linarith only [s1], by linarith only [s2]⟩
-          · rcases le_total (e-b) (2 : ℝ) with s5 | s5
-            · place_alcove ⟨2,4,1,5,3⟩ weights ⟨-1+c,1+a-c,-2+e-a,2+b-e,-1+d-b,2-d⟩ using
-                ⟨by linarith only [s3], by linarith only [s0], by linarith only [s4], by linarith only [s5], by linarith only [s1], by linarith only [s2]⟩
-            · place_alcove ⟨2,3,1,5,4⟩ weights ⟨-1+c,1+a-c,b-a,-2+e-b,1+d-e,2-d⟩ using
-                ⟨by linarith only [s3], by linarith only [s0], by linarith only [h3], by linarith only [s5], by linarith only [h8], by linarith only [s2]⟩
+          · exact region08 a b c d e h3 h11 s0 s1 s2 s3 s4
+          · exact region09 a b c d e h3 h8 s0 s1 s2 s3 s4
       · rcases le_total (e-a) (2 : ℝ) with s3 | s3
         · rcases le_total (e-c) (1 : ℝ) with s4 | s4
-          · rcases le_total (b-0) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨4,5,3,1,2⟩ weights ⟨-2+d,e-d,1+c-e,1+a-c,b-a,1-b⟩ using
-                ⟨by linarith only [s2], by linarith only [h9], by linarith only [s4], by linarith only [s0], by linarith only [h3], by linarith only [s5]⟩
-            · place_alcove ⟨5,1,4,2,3⟩ weights ⟨-1+b,-1+d-b,e-d,1+c-e,1+a-c,1-a⟩ using
-                ⟨by linarith only [s5], by linarith only [s1], by linarith only [h9], by linarith only [s4], by linarith only [s0], by linarith only [h0]⟩
-          · rcases le_total (b-0) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨4,5,2,1,3⟩ weights ⟨-2+d,1+c-d,-1+e-c,2+a-e,b-a,1-b⟩ using
-                ⟨by linarith only [s2], by linarith only [h6], by linarith only [s4], by linarith only [s3], by linarith only [h3], by linarith only [s5]⟩
-            · place_alcove ⟨5,1,3,2,4⟩ weights ⟨-1+b,-1+d-b,1+c-d,-1+e-c,2+a-e,1-a⟩ using
-                ⟨by linarith only [s5], by linarith only [s1], by linarith only [h6], by linarith only [s4], by linarith only [s3], by linarith only [h0]⟩
-        · rcases le_total (e-b) (2 : ℝ) with s4 | s4
-          · rcases le_total (b-0) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨3,5,2,1,4⟩ weights ⟨-2+d,1+c-d,1+a-c,-2+e-a,2+b-e,1-b⟩ using
-                ⟨by linarith only [s2], by linarith only [h6], by linarith only [s0], by linarith only [s3], by linarith only [s4], by linarith only [s5]⟩
-            · place_alcove ⟨4,1,3,2,5⟩ weights ⟨-1+b,-1+d-b,1+c-d,1+a-c,-2+e-a,3-e⟩ using
-                ⟨by linarith only [s5], by linarith only [s1], by linarith only [h6], by linarith only [s0], by linarith only [s3], by linarith only [h10]⟩
-          · place_alcove ⟨3,4,2,1,5⟩ weights ⟨-2+d,1+c-d,1+a-c,b-a,-2+e-b,3-e⟩ using
-              ⟨by linarith only [s2], by linarith only [h6], by linarith only [s0], by linarith only [h3], by linarith only [s4], by linarith only [h10]⟩
+          · exact region10 a b c d e h0 h3 h9 s0 s1 s2 s4
+          · exact region11 a b c d e h0 h3 h6 s1 s2 s3 s4
+        · exact region12 a b c d e h3 h6 h10 s0 s1 s2 s3
   · rcases le_total (d-b) (1 : ℝ) with s1 | s1
     · rcases le_total (d-0) (2 : ℝ) with s2 | s2
       · rcases le_total (e-a) (2 : ℝ) with s3 | s3
-        · rcases le_total (b-0) (1 : ℝ) with s4 | s4
-          · place_alcove ⟨2,5,3,4,1⟩ weights ⟨-2+e,2+a-e,-1+c-a,d-c,1+b-d,1-b⟩ using
-              ⟨by linarith only [h11], by linarith only [s3], by linarith only [s0], by linarith only [h7], by linarith only [s1], by linarith only [s4]⟩
-          · rcases le_total (e-b) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨3,2,4,5,1⟩ weights ⟨-2+e,1+b-e,1+a-b,-1+c-a,d-c,2-d⟩ using
-                ⟨by linarith only [h11], by linarith only [s5], by linarith only [h2], by linarith only [s0], by linarith only [h7], by linarith only [s2]⟩
-            · place_alcove ⟨3,1,4,5,2⟩ weights ⟨-1+b,-1+e-b,2+a-e,-1+c-a,d-c,2-d⟩ using
-                ⟨by linarith only [s4], by linarith only [s5], by linarith only [s3], by linarith only [s0], by linarith only [h7], by linarith only [s2]⟩
+        · exact region13 a b c d e h2 h7 h11 s0 s1 s2 s3
         · rcases le_total (e-c) (1 : ℝ) with s4 | s4
-          · rcases le_total (b-0) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨1,5,3,4,2⟩ weights ⟨a,-2+e-a,1+c-e,d-c,1+b-d,1-b⟩ using
-                ⟨by linarith only [h1], by linarith only [s3], by linarith only [s4], by linarith only [h7], by linarith only [s1], by linarith only [s5]⟩
-            · place_alcove ⟨2,1,4,5,3⟩ weights ⟨-1+b,1+a-b,-2+e-a,1+c-e,d-c,2-d⟩ using
-                ⟨by linarith only [s5], by linarith only [h2], by linarith only [s3], by linarith only [s4], by linarith only [h7], by linarith only [s2]⟩
-          · rcases le_total (b-0) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨1,5,2,4,3⟩ weights ⟨a,-1+c-a,-1+e-c,1+d-e,1+b-d,1-b⟩ using
-                ⟨by linarith only [h1], by linarith only [s0], by linarith only [s4], by linarith only [h8], by linarith only [s1], by linarith only [s5]⟩
-            · place_alcove ⟨2,1,3,5,4⟩ weights ⟨-1+b,1+a-b,-1+c-a,-1+e-c,1+d-e,2-d⟩ using
-                ⟨by linarith only [s5], by linarith only [h2], by linarith only [s0], by linarith only [s4], by linarith only [h8], by linarith only [s2]⟩
+          · exact region14 a b c d e h1 h2 h7 s1 s2 s3 s4
+          · exact region15 a b c d e h1 h2 h8 s0 s1 s2 s4
       · rcases le_total (e-a) (2 : ℝ) with s3 | s3
         · rcases le_total (c-0) (2 : ℝ) with s4 | s4
-          · rcases le_total (e-b) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨4,3,5,1,2⟩ weights ⟨-2+d,e-d,1+b-e,1+a-b,-1+c-a,2-c⟩ using
-                ⟨by linarith only [s2], by linarith only [h9], by linarith only [s5], by linarith only [h2], by linarith only [s0], by linarith only [s4]⟩
-            · place_alcove ⟨4,2,5,1,3⟩ weights ⟨-2+d,1+b-d,-1+e-b,2+a-e,-1+c-a,2-c⟩ using
-                ⟨by linarith only [s2], by linarith only [s1], by linarith only [s5], by linarith only [s3], by linarith only [s0], by linarith only [s4]⟩
-          · rcases le_total (e-b) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨5,4,1,2,3⟩ weights ⟨-2+c,d-c,e-d,1+b-e,1+a-b,1-a⟩ using
-                ⟨by linarith only [s4], by linarith only [h7], by linarith only [h9], by linarith only [s5], by linarith only [h2], by linarith only [h0]⟩
-            · place_alcove ⟨5,3,1,2,4⟩ weights ⟨-2+c,d-c,1+b-d,-1+e-b,2+a-e,1-a⟩ using
-                ⟨by linarith only [s4], by linarith only [h7], by linarith only [s1], by linarith only [s5], by linarith only [s3], by linarith only [h0]⟩
-        · rcases le_total (e-c) (1 : ℝ) with s4 | s4
-          · rcases le_total (c-0) (2 : ℝ) with s5 | s5
-            · place_alcove ⟨3,2,5,1,4⟩ weights ⟨-2+d,1+b-d,1+a-b,-2+e-a,1+c-e,2-c⟩ using
-                ⟨by linarith only [s2], by linarith only [s1], by linarith only [h2], by linarith only [s3], by linarith only [s4], by linarith only [s5]⟩
-            · place_alcove ⟨4,3,1,2,5⟩ weights ⟨-2+c,d-c,1+b-d,1+a-b,-2+e-a,3-e⟩ using
-                ⟨by linarith only [s5], by linarith only [h7], by linarith only [s1], by linarith only [h2], by linarith only [s3], by linarith only [h10]⟩
-          · place_alcove ⟨3,2,4,1,5⟩ weights ⟨-2+d,1+b-d,1+a-b,-1+c-a,-1+e-c,3-e⟩ using
-              ⟨by linarith only [s2], by linarith only [s1], by linarith only [h2], by linarith only [s0], by linarith only [s4], by linarith only [h10]⟩
+          · exact region16 a b c d e h2 h9 s0 s1 s2 s3 s4
+          · exact region17 a b c d e h0 h2 h7 h9 s1 s3 s4
+        · exact region18 a b c d e h2 h7 h10 s0 s1 s2 s3
     · rcases le_total (e-c) (1 : ℝ) with s2 | s2
       · rcases le_total (b-0) (1 : ℝ) with s3 | s3
         · rcases le_total (d-0) (2 : ℝ) with s4 | s4
-          · rcases le_total (e-a) (2 : ℝ) with s5 | s5
-            · place_alcove ⟨2,4,3,5,1⟩ weights ⟨-2+e,2+a-e,-1+c-a,1+b-c,-1+d-b,2-d⟩ using
-                ⟨by linarith only [h11], by linarith only [s5], by linarith only [s0], by linarith only [h4], by linarith only [s1], by linarith only [s4]⟩
-            · place_alcove ⟨1,4,3,5,2⟩ weights ⟨a,-2+e-a,1+c-e,1+b-c,-1+d-b,2-d⟩ using
-                ⟨by linarith only [h1], by linarith only [s5], by linarith only [s2], by linarith only [h4], by linarith only [s1], by linarith only [s4]⟩
-          · rcases le_total (e-a) (2 : ℝ) with s5 | s5
-            · place_alcove ⟨3,5,4,1,2⟩ weights ⟨-2+d,e-d,2+a-e,-1+c-a,1+b-c,1-b⟩ using
-                ⟨by linarith only [s4], by linarith only [h9], by linarith only [s5], by linarith only [s0], by linarith only [h4], by linarith only [s3]⟩
-            · rcases le_total (d-a) (2 : ℝ) with s6 | s6
-              · place_alcove ⟨2,5,4,1,3⟩ weights ⟨-2+d,2+a-d,-2+e-a,1+c-e,1+b-c,1-b⟩ using
-                  ⟨by linarith only [s4], by linarith only [s6], by linarith only [s5], by linarith only [s2], by linarith only [h4], by linarith only [s3]⟩
-              · place_alcove ⟨1,5,4,2,3⟩ weights ⟨a,-2+d-a,e-d,1+c-e,1+b-c,1-b⟩ using
-                  ⟨by linarith only [h1], by linarith only [s6], by linarith only [h9], by linarith only [s2], by linarith only [h4], by linarith only [s3]⟩
+          · exact region19 a b c d e h1 h4 h11 s0 s1 s2 s4
+          · exact region20 a b c d e h1 h4 h9 s0 s2 s3 s4
         · rcases le_total (c-0) (2 : ℝ) with s4 | s4
-          · rcases le_total (e-a) (2 : ℝ) with s5 | s5
-            · place_alcove ⟨4,1,5,2,3⟩ weights ⟨-1+b,-1+d-b,e-d,2+a-e,-1+c-a,2-c⟩ using
-                ⟨by linarith only [s3], by linarith only [s1], by linarith only [h9], by linarith only [s5], by linarith only [s0], by linarith only [s4]⟩
-            · rcases le_total (d-a) (2 : ℝ) with s6 | s6
-              · place_alcove ⟨3,1,5,2,4⟩ weights ⟨-1+b,-1+d-b,2+a-d,-2+e-a,1+c-e,2-c⟩ using
-                  ⟨by linarith only [s3], by linarith only [s1], by linarith only [s6], by linarith only [s5], by linarith only [s2], by linarith only [s4]⟩
-              · place_alcove ⟨2,1,5,3,4⟩ weights ⟨-1+b,1+a-b,-2+d-a,e-d,1+c-e,2-c⟩ using
-                  ⟨by linarith only [s3], by linarith only [h2], by linarith only [s6], by linarith only [h9], by linarith only [s2], by linarith only [s4]⟩
-          · rcases le_total (e-a) (2 : ℝ) with s5 | s5
-            · place_alcove ⟨5,2,1,3,4⟩ weights ⟨-2+c,1+b-c,-1+d-b,e-d,2+a-e,1-a⟩ using
-                ⟨by linarith only [s4], by linarith only [h4], by linarith only [s1], by linarith only [h9], by linarith only [s5], by linarith only [h0]⟩
-            · rcases le_total (d-a) (2 : ℝ) with s6 | s6
-              · place_alcove ⟨4,2,1,3,5⟩ weights ⟨-2+c,1+b-c,-1+d-b,2+a-d,-2+e-a,3-e⟩ using
-                  ⟨by linarith only [s4], by linarith only [h4], by linarith only [s1], by linarith only [s6], by linarith only [s5], by linarith only [h10]⟩
-              · place_alcove ⟨3,2,1,4,5⟩ weights ⟨-2+c,1+b-c,1+a-b,-2+d-a,e-d,3-e⟩ using
-                  ⟨by linarith only [s4], by linarith only [h4], by linarith only [h2], by linarith only [s6], by linarith only [h9], by linarith only [h10]⟩
+          · exact region21 a b c d e h2 h9 s0 s1 s2 s3 s4
+          · exact region22 a b c d e h0 h2 h4 h9 h10 s1 s4
       · rcases le_total (e-b) (2 : ℝ) with s3 | s3
         · rcases le_total (d-a) (2 : ℝ) with s4 | s4
-          · rcases le_total (d-0) (2 : ℝ) with s5 | s5
-            · place_alcove ⟨1,4,2,5,3⟩ weights ⟨a,-1+c-a,-1+e-c,2+b-e,-1+d-b,2-d⟩ using
-                ⟨by linarith only [h1], by linarith only [s0], by linarith only [s2], by linarith only [s3], by linarith only [s1], by linarith only [s5]⟩
-            · rcases le_total (b-0) (1 : ℝ) with s6 | s6
-              · place_alcove ⟨2,5,3,1,4⟩ weights ⟨-2+d,2+a-d,-1+c-a,-1+e-c,2+b-e,1-b⟩ using
-                  ⟨by linarith only [s5], by linarith only [s4], by linarith only [s0], by linarith only [s2], by linarith only [s3], by linarith only [s6]⟩
-              · place_alcove ⟨3,1,4,2,5⟩ weights ⟨-1+b,-1+d-b,2+a-d,-1+c-a,-1+e-c,3-e⟩ using
-                  ⟨by linarith only [s6], by linarith only [s1], by linarith only [s4], by linarith only [s0], by linarith only [s2], by linarith only [h10]⟩
-          · rcases le_total (b-0) (1 : ℝ) with s5 | s5
-            · place_alcove ⟨1,5,3,2,4⟩ weights ⟨a,-2+d-a,1+c-d,-1+e-c,2+b-e,1-b⟩ using
-                ⟨by linarith only [h1], by linarith only [s4], by linarith only [h6], by linarith only [s2], by linarith only [s3], by linarith only [s5]⟩
-            · place_alcove ⟨2,1,4,3,5⟩ weights ⟨-1+b,1+a-b,-2+d-a,1+c-d,-1+e-c,3-e⟩ using
-                ⟨by linarith only [s5], by linarith only [h2], by linarith only [s4], by linarith only [h6], by linarith only [s2], by linarith only [h10]⟩
-        · rcases le_total (d-0) (2 : ℝ) with s4 | s4
-          · place_alcove ⟨1,3,2,5,4⟩ weights ⟨a,-1+c-a,1+b-c,-2+e-b,1+d-e,2-d⟩ using
-              ⟨by linarith only [h1], by linarith only [s0], by linarith only [h4], by linarith only [s3], by linarith only [h8], by linarith only [s4]⟩
-          · rcases le_total (d-a) (2 : ℝ) with s5 | s5
-            · place_alcove ⟨2,4,3,1,5⟩ weights ⟨-2+d,2+a-d,-1+c-a,1+b-c,-2+e-b,3-e⟩ using
-                ⟨by linarith only [s4], by linarith only [s5], by linarith only [s0], by linarith only [h4], by linarith only [s3], by linarith only [h10]⟩
-            · place_alcove ⟨1,4,3,2,5⟩ weights ⟨a,-2+d-a,1+c-d,1+b-c,-2+e-b,3-e⟩ using
-                ⟨by linarith only [h1], by linarith only [s5], by linarith only [h6], by linarith only [h4], by linarith only [s3], by linarith only [h10]⟩
+          · exact region23 a b c d e h1 h10 s0 s1 s2 s3 s4
+          · exact region24 a b c d e h1 h2 h6 h10 s2 s3 s4
+        · exact region25 a b c d e h1 h4 h6 h8 h10 s0 s3
 
 /-- Every point of the closed hypersimplex is a convex combination of the
 six rays of one admissible word in the producer's rank convention. -/

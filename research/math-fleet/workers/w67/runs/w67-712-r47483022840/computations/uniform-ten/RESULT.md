@@ -1,0 +1,9 @@
+# Ten equally weighted colours
+
+The exact maximum tetrahedron-free template density for ten equally weighted colours is **549/1000**. The balanced cyclic partition with part sizes (4,3,3) attains it. The same upper bound holds for nonnegative weights with denominator ten by replacing each colour by the corresponding number of clones.
+
+Let E be the number of accepted ordinary triples and A the number of repeated-colour arrows. We maximize the ordered numerator 3(A+2E). If i has outdegree dᵢ, each pair of its outgoing neighbours forbids that ordinary triple. Two different centres cannot forbid the same triple in this way, since their common pair would need both orientations. Therefore E + Σ choose(dᵢ,2) ≤ 120. For fixed A, with A=10q+r and 0≤r<10, the sum of binomial coefficients is at least 10 choose(q,2)+rq. Moving one unit from a larger degree to one at least two smaller strictly decreases the convex sum.
+
+A finite check of these two inequalities gives E≥74 for a score A+2E≥183, and E≥75 for one above 183. Each E-edge family has a nine-vertex deletion with at least ceil(7E/10) ordinary edges. The first calculation extends the 1,365 nine-parent classes with ≥52 edges, obtains 1,174 ten-vertex ordinary classes with ≥74 edges, and independently optimizes their compatible outgoing arcs. The second calculation needs only the 28 independently verified nine-parent classes with ≥53 edges. It enumerates legal links by choosing successive vertex neighbourhoods and checks every unquotiented extension via a maximum clique on 90 directed pairs.
+
+The second algorithm produced 207 parent/link pairs, all at E=75 with maximum A=33. Its 27,717,259 neighbourhood calls and 640,227 clique calls completed with exit zero. Run `./uniform10 < ../uniform-nine/extended.tsv` and `./verify10 < ../uniform-nine/rows.tsv` after compiling the respective C++20 source. The receipts preserve source hashes, exact build flags, input and output SHA-256, wall times and stderr.

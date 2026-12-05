@@ -1,5 +1,5 @@
 import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Sigma
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.Card
 
@@ -29,7 +29,7 @@ theorem unique (r : V → V → Bool)
     by_contra ne
     have js : j ∈ insert i s := eqv.symm ▸ mem_insert_self j t
     have it : i ∈ insert j t := eqv ▸ mem_insert_self i s
-    have hij := (mem_filter.mp (hs ((mem_insert.mp js).resolve_left ne.symm))).2
+    have hij := (mem_filter.mp (hs ((mem_insert.mp js).resolve_left (Ne.symm ne)))).2
     have hji := (mem_filter.mp (ht ((mem_insert.mp it).resolve_left ne))).2
     exact asymm i j hij hji
   subst j

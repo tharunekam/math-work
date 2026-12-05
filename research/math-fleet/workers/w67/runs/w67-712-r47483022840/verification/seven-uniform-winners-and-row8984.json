@@ -1,0 +1,35 @@
+{
+  "commit": "a3d8b14ab08bfd813575fc58400c842859ed5ed3",
+  "utc": "2026-12-05T18:29:56.242252+00:00",
+  "node": "v24.22.3",
+  "files": {
+    "seven-uniform-winners/verify.mjs": "5db7499e33660f085608353e52ef093805eec5a50035c2133f36efd28a57e587",
+    "seven-uniform-winners/certificates.json": "dd409d4ab0e2cdc0dd194f17034339869fc5fb1de48b5fc1c0c45b5793f3dd22",
+    "uniform-seven/rows.tsv": "c2d10761e32902fdf56756967d89a28598ed33f49969e120e197195af951ed40",
+    "six-color-templates/row-8984/verify.mjs": "ea3b752517a96744a86f1a6dd5e81828ca019098256d4ae19700c7d9718f8402",
+    "six-color-templates/row-8984/cells.json": "b2104b05bbf4d9563e875619f7de45eae6d58583fb5c0a337813d17a4ee6b2d9"
+  },
+  "checks": [
+    {
+      "command": [
+        "node",
+        "verify.mjs",
+        "rows.tsv",
+        "certificates.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"uniform_representative_assignments\":173,\"routes\":{\"T\":57,\"R\":88,\"H\":28},\"seven_colour_cone_representatives\":7,\"alcoves\":2114,\"nodes\":{\"C\":204,\"M\":2134,\"L\":15,\"S\":239},\"lower_value\":\"5/9\",\"upper_value\":\"5/9\",\"rows_sha256\":\"c2d10761e32902fdf56756967d89a28598ed33f49969e120e197195af951ed40\",\"certificate_sha256\":\"dd409d4ab0e2cdc0dd194f17034339869fc5fb1de48b5fc1c0c45b5793f3dd22\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "row8984.mjs",
+        "row8984.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"row\":8984,\"mask\":\"9600918057186\",\"cell_count\":66,\"primary_leaves\":127,\"signed_leaves\":8,\"bisections\":69,\"cubic_ordered_contractions\":27432,\"signed_ordered_contractions\":288,\"min_cubic\":0,\"min_stationary\":0}\n",
+      "stderr": ""
+    }
+  ]
+}
