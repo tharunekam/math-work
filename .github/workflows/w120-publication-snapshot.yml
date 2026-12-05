@@ -19,7 +19,9 @@ jobs:
           ref: ${{ github.sha }}
           path: evidence
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w120/verification
+          sparse-checkout: |
+            research/math-fleet/workers/w120/verification
+            research/math-fleet/workers/w120/windowed/proofs
       - name: Check the actual publication branch
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -46,6 +48,29 @@ jobs:
             git ls-remote https://github.com/lefttosolve2/open-math-agents.git refs/heads/main
             if test -f "fork/$proof"; then sha256sum "fork/$proof"; fi
           ) | tee results/git.txt
+          base=b6c1874b09b881bc78745b6397c049105671f470
+          worker_proof="evidence/research/math-fleet/workers/w120/windowed/$proof"
+          test "$(sha256sum "$worker_proof" | cut -d' ' -f1)" = 3d621705880e9e4266320a77043d21f6905931d66ae7ee11d16cc12996a2deec
+          blob=$(git -C fork hash-object -w --stdin < "$worker_proof")
+          test "$blob" = 2bc5d426328eb838e8068d09893a3f0c0c53d0b7
+          export GIT_INDEX_FILE="$RUNNER_TEMP/w120-hypothetical.index"
+          git -C fork -c core.sparseCheckout=false -c index.sparse=false read-tree "$base"
+          test "$(git -C fork write-tree)" = "$(git -C fork rev-parse "$base^{tree}")"
+          git -C fork update-index --add --cacheinfo "100644,$blob,$proof"
+          candidate_tree=$(git -C fork write-tree)
+          proofs_tree=$(git -C fork rev-parse "$candidate_tree:proofs")
+          test "$(git -C fork diff --name-status "$base^{tree}" "$candidate_tree")" = "$(printf 'A\t%s' "$proof")"
+          {
+            echo "base=$base"
+            echo "base_tree=$(git -C fork rev-parse "$base^{tree}")"
+            echo "base_proofs_tree=$(git -C fork rev-parse "$base:proofs")"
+            echo "proof_blob=$blob"
+            echo "proofs_tree=$proofs_tree"
+            echo "candidate_tree=$candidate_tree"
+            git -C fork diff-tree --no-commit-id -r --raw "$base^{tree}" "$candidate_tree"
+          } | tee results/candidate-tree.txt
+          printf '%s\n' "$blob" "$proofs_tree" "$candidate_tree" | git -C fork pack-objects --stdout > results/candidate-objects.pack
+          sha256sum results/candidate-objects.pack | tee results/pack.sha256
           python3 -I evidence/research/math-fleet/workers/w120/verification/site_status.py results/site.json
       - name: Preserve the publication snapshot
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
