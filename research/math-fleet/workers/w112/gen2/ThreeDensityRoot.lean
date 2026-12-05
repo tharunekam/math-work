@@ -4,7 +4,7 @@ import StoppingShadows
 /-! The original registered extension at the inclusive three-density boundary,
 without any complete lower-layer hypothesis on the initial complex. -/
 namespace W112.ThreeDensityRoot
-open OMA.S_mo_364725 OMA.R_mo_364725_R2 W112.SecondWeight
+open OMA.S_mo_364725 OMA.R_mo_364725_R2 W112.StoppingFamilies
 
 /-- Every registered input with at most 3(m−n) missing n-faces admits an
 integral-acyclic extension in the same dimension on its original m vertices. -/
