@@ -1,4 +1,4 @@
-name: W383 diagonal period clocks and five-site spacing
+name: W383 diagonal clocks, five-site spacing and phase separation
 on:
   push:
     branches: [research/math-fleet/w383]
@@ -6,6 +6,9 @@ on:
       - '.github/workflows/w383-left-clocks.yml'
       - 'research/math-fleet/workers/w383/left-edge/*.lean'
   workflow_dispatch:
+concurrency:
+  group: w383-diagonal-clocks
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -23,7 +26,8 @@ jobs:
           rootdir="$PWD"
           mkdir -p receipt
           worker=research/math-fleet/workers/w383
-          cp "$worker/left-edge/"{LeftClocks,LeftSpacing}.lean "$rootdir/receipt/"
+          cp "$worker/left-edge/"{LeftClocks,LeftSpacing,PairSeparation,SeedPairSeparation}.lean "$rootdir/receipt/"
+          cp "$worker/white-run/PackedOrbit.lean" "$rootdir/receipt/"
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
           curl -fLsS --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
           echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
@@ -36,7 +40,7 @@ jobs:
           git -C "$rootdir" rev-parse HEAD > work-commit.txt
           sha256sum *.lean > source.sha256
           rc=0
-          for name in LeftClocks LeftSpacing; do
+          for name in LeftClocks LeftSpacing PackedOrbit PairSeparation SeedPairSeparation; do
             git hash-object "$name.lean" > "$name.blob"
             echo "lean -j1 -M2200 -DwarningAsError=true -o $name.olean $name.lean" > "$name.command"
             set +e
