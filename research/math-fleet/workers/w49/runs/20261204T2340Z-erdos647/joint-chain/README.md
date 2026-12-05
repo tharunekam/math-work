@@ -28,3 +28,5 @@ python3 replay.py --start-index 636871023 --count 536870912 --output-dir results
 ```
 
 The only code needed for these commands is `search.py`, `replay.py`, and `certificates.py`. On the development host the default shard took 44.23 seconds and 28672 KiB peak resident memory to search, followed by 44.95 seconds and 73012 KiB to replay. The combined observation was 6.02 million indices per second. `evidence.json.gz` preserves all exact arithmetic and primality certificates. `result.json` and `replay.json` are concise machine-readable receipts, while machine-dependent timings are stored in separate performance files.
+
+For a production artifact, run audit_shard.py with its API digest, source commit, exact joint-chain directory from that revision, shard number and output receipt. The collector checks the four input hashes, all three output hashes, artifact digest, covered interval and matching summaries. It compares every reported failure against the hardened shape checks. Full arithmetic can be independently rerun with replay.py using the artifact’s start index and count.
