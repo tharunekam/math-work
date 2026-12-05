@@ -1,5 +1,6 @@
 import FleetHelpers.Codegree
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Analysis.SpecificLimits.Basic
 
 namespace FleetHelpers.Codegree
 
@@ -188,5 +189,70 @@ theorem nine_mul_card_le {n : ℕ} (H : Finset (Finset (Fin n)))
   simpa [pairs, Finset.card_powersetCard] using bound
 
 end FinsetIncidence
+
+
+/-- The finite codegree estimate applies to the precise supremum in the registered problem. -/
+theorem nine_mul_extremal_le (n : ℕ) :
+    9 * Hypergraph.cliqueExtremalNumber n 3 4 ≤ n.choose 2 * (2 * n - 3) := by
+  classical
+  have hq : Hypergraph.cliqueExtremalNumber n 3 4 ≤ (n.choose 2 * (2*n-3)) / 9 := by
+    unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
+    apply Finset.sup_le
+    intro H hH
+    obtain ⟨hpow, hfree⟩ := Finset.mem_filter.mp hH
+    have hu : H.IsUniform 3 := by
+      intro e he
+      exact (Finset.mem_powersetCard.mp ((Finset.mem_powerset.mp hpow) he)).2
+    exact (Nat.le_div_iff_mul_le (by decide : 0 < 9)).2
+      (by simpa only [Nat.mul_comm H.card 9] using nine_mul_card_le H hu hfree)
+  simpa only [Nat.mul_comm (Hypergraph.cliqueExtremalNumber n 3 4) 9] using
+    (Nat.le_div_iff_mul_le (by decide : 0 < 9)).1 hq
+
+theorem scaled_extremal_le (n : ℕ) :
+    3 * Hypergraph.cliqueExtremalNumber n 3 4 * (n-2) ≤ n.choose 3 * (2*n-3) := by
+  have choose : n.choose 3 * 3 = n.choose 2 * (n-2) := Nat.choose_succ_right_eq n 2
+  refine Nat.le_of_mul_le_mul_right (c := 3) ?_ (by decide)
+  calc
+    (3 * Hypergraph.cliqueExtremalNumber n 3 4 * (n-2)) * 3 =
+        (9 * Hypergraph.cliqueExtremalNumber n 3 4) * (n-2) := by ring
+    _ ≤ (n.choose 2 * (2*n-3)) * (n-2) := Nat.mul_le_mul_right _ (nine_mul_extremal_le n)
+    _ = (n.choose 2 * (n-2)) * (2*n-3) := by ring
+    _ = (n.choose 3 * (2*n-3)) * 3 := by rw [← choose]; ring
+
+/-- For n≥3 this error term tends to zero. -/
+theorem normalized_extremal_le (n : ℕ) (hn : 3 ≤ n) :
+    (Hypergraph.cliqueExtremalNumber n 3 4 : ℝ) / n.choose 3 ≤
+      2 / 3 + 1 / (n : ℝ) := by
+  have n3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
+  have cn : (0 : ℝ) < n.choose 3 := by exact_mod_cast Nat.choose_pos hn
+  have n0 : (0 : ℝ) < n := by linarith
+  have n2 : (0 : ℝ) < (n : ℝ) - 2 := by linarith
+  have d0 : (0 : ℝ) < 3 * ((n : ℝ) - 2) := by linarith
+  have scaled : (3 : ℝ) * (Hypergraph.cliqueExtremalNumber n 3 4 : ℝ) * ((n-2 : ℕ) : ℝ) ≤
+      (n.choose 3 : ℝ) * ((2*n-3 : ℕ) : ℝ) := by exact_mod_cast scaled_extremal_le n
+  rw [Nat.cast_sub (by omega : 2 ≤ n), Nat.cast_sub (by omega : 3 ≤ 2*n)] at scaled
+  push_cast at scaled
+  calc
+    _ ≤ (2*(n : ℝ) - 3) / (3*((n : ℝ)-2)) := by
+      apply (div_le_div_iff₀ cn d0).2
+      nlinarith [scaled]
+    _ = 2 / 3 + 1 / (3*((n : ℝ)-2)) := by
+      field_simp [ne_of_gt n2] <;> ring
+    _ ≤ 2 / 3 + 1 / (n : ℝ) := by
+      apply add_le_add_left
+      exact (div_le_div_iff₀ d0 n0).2 (by linarith)
+
+open Filter
+open scoped Topology
+
+/-- Every limit of the registered K₄³ extremal density is at most two thirds. -/
+theorem limiting_density_le_two_thirds {L : ℝ}
+    (h : Tendsto (fun n : ℕ => (Hypergraph.cliqueExtremalNumber n 3 4 : ℝ) / n.choose 3)
+      atTop (𝓝 L)) : L ≤ 2 / 3 := by
+  have upper : Tendsto (fun n : ℕ => (2/3 : ℝ) + 1/(n : ℝ)) atTop (𝓝 (2/3)) := by
+    have constant : Tendsto (fun _ : ℕ => (2/3 : ℝ)) atTop (𝓝 (2/3 : ℝ)) := tendsto_const_nhds
+    simpa using constant.add (tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ))
+  exact le_of_tendsto_of_tendsto h upper
+    ((eventually_ge_atTop (3 : ℕ)).mono fun n hn => normalized_extremal_le n hn)
 
 end FleetHelpers.Codegree
