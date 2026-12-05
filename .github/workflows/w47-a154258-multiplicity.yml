@@ -31,7 +31,7 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lake env lean --version
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
-          lake exe cache get Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Fib.Basic Mathlib.Combinatorics.Pigeonhole Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Data.Finset.Prod
+          lake exe cache get Mathlib.NumberTheory.Chebyshev Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity Mathlib.Tactic.Linarith Mathlib.Data.Finset.Prod
       - name: Check each lemma file and its axiom report
         working-directory: formal
         run: |
@@ -49,3 +49,66 @@ jobs:
             exit "$code"
           } | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+  cyclic_window:
+    if: contains(github.event.head_commit.message, 'cyclic covering')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ffbc332be556a06c24f5544b95aa5489b54e9ffa
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and fetch the roots of unity cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get Mathlib.RingTheory.RootsOfUnity.Complex Mathlib.Algebra.Ring.GrindInstances
+      - name: Check five sources against their prescribed Git blobs
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest"
+          out=$(mktemp -d)
+          export packet out
+          echo '#### Pinned cyclic covering checker' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~text' >> "$GITHUB_STEP_SUMMARY"
+          cat > "$out/verify.sh" <<'CHECK'
+          set -euo pipefail
+          export LEAN_PATH="$out:${LEAN_PATH:-}"
+          echo "source=$GITHUB_SHA"
+          echo "input_source=$(git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD)"
+          echo 'command=lake env bash "$out/verify.sh"'
+          lean --version
+          while read -r name expected; do
+            path="$packet/$name.lean"
+            blob=$(git hash-object "$path")
+            [[ $blob == "$expected" ]]
+            printf 'module=%s git_blob=%s\n' "$name" "$blob"
+            if grep -Ew 'sorry|admit|axiom|native_decide' "$path"; then exit 1; fi
+            cp "$path" "$out/$name.lean"
+            lean --root="$out" -j1 -DautoImplicit=false -o "$out/$name.olean" "$out/$name.lean" 2>&1 | tee "$out/$name.log"
+            test -s "$out/$name.olean"
+            if grep -E 'sorryAx|error:|warning:' "$out/$name.log"; then exit 1; fi
+          done <<'SOURCES'
+          SparseOrbit b67c3f5026df6d1f8bd97f746956ff3633d27a44
+          SparsePairExclusion 82458751c33651e0c357e13e31cccab0c9dab45c
+          CyclicGap e765a92045f13f54da4f28ecbfa95a6cf57e6d18
+          CoverPeriodicity c2bbbfe71d2816349e4471d72c1fe5bd86eba770
+          CyclicGapComplex 40df39ae08c0fd82d93ef9fe1154924b29dc2565
+          SOURCES
+          CHECK
+          code=0
+          lake env bash "$out/verify.sh" > "$out/checker.log" 2>&1 || code=$?
+          cat "$out/checker.log" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "checker_exit=$code" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

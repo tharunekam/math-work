@@ -5,7 +5,7 @@ public import FiberBudget
 public import SunGrid
 public import SeparatedShifts
 public import Mathlib.Data.Finset.Prod
-public import Mathlib.Combinatorics.Pigeonhole
+public import FiniteFibers
 public import Mathlib.Data.Nat.Prime.Basic
 
 public section
@@ -28,7 +28,6 @@ theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
   let X := 2^m
   let P := (Nat.primesLE X).erase 2
   let S := P ×ˢ (linearIndices N ×ˢ squareIndices N)
-  let T := Finset.range (3*X+1)
   have hN : 200*(K+1) < N ∧ B < N := by dsimp [N]; omega
   have hm : 1 ≤ m := by dsimp [m]; omega
   have hX : 3 ≤ X := by
@@ -69,11 +68,15 @@ theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
     simp only [S,Finset.card_product,linear_card,square_card]
   have hscale : (3*X+1)*K < P.card*(N*N) :=
     fiber_box_dominates primeBound hP hN.1 (by dsimp [m]; omega)
-  have maps : ∀ w ∈ S, total w ∈ T := by
-    intro w hw
-    exact Finset.mem_range.mpr (by have h := (point hw).2.2.2.2; omega)
-  obtain ⟨n,_,h⟩ := Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to maps
-    (show T.card*K < S.card by simpa only [T,Finset.card_range,cardS] using hscale)
+  have maps (w : Triple) (hw : w ∈ S.toList) : total w < 3*X+1 := by
+    have hx := (point (Finset.mem_toList.mp hw)).2.2.2.2
+    omega
+  obtain ⟨n,_,hL⟩ := Core.exists_large_fiber total S.toList (3*X+1) K maps
+    (by simpa only [Finset.length_toList,cardS] using hscale)
+  have hcard : (S.filter (fun w => total w = n)).card = (Core.fiber total S.toList n).length := by
+    simpa only [Finset.toList_toFinset,List.countP_eq_length_filter,Core.fiber] using
+      (S.nodup_toList.card_eq_countP (P := fun w => total w = n))
+  have h : K < (S.filter (fun w => total w = n)).card := hL.trans_le hcard.symm.le
   obtain ⟨v,hv⟩ := Finset.card_pos.mp (Nat.zero_lt_of_lt h)
   obtain ⟨hvs,hvn⟩ := Finset.mem_filter.mp hv
   have hn := (point hvs).2.2.2.1
