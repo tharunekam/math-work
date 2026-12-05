@@ -12,9 +12,12 @@ MODULES = {
     "ErdosSpencerExactCount": 4,
     "ErdosSpencerExactGap": 8,
     "ErdosSpencerMethodCeiling": 2,
+    "ErdosSpencerArithmetic": 4,
+    "ErdosSpencerCutoff": 4,
     "LocalLemmaLib.Coin": 0,
     "LocalLemmaLib.LocalLemma": 0,
     "ErdosSpencerExactGraph": 4,
+    "ErdosSpencerCutoffGraph": 1,
     "ErdosSpencerExactSamples": 10
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
