@@ -1,0 +1,151 @@
+name: W112 pinned Lean research
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths:
+      - .github/workflows/w112-pinned-research.yml
+      - research/math-fleet/workers/w112/VertexExtension.lean
+      - research/math-fleet/workers/w112/VertexLink.lean
+      - research/math-fleet/workers/w112/SparseParity.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w112/*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: cd97f75976c0a8368f0ecf97e35b75cd25c3a37f
+          path: gluing
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/gluing/Gluing.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c64b6e141e4e73bdbc760ae10020d764f2b39ed6
+          path: installer
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w35/hosted/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/mo-364725.lean
+            /reductions/mo-364725.R1.lean
+            /reductions/mo-364725.R2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Pin and stage source and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,shutil,subprocess
+          captures=[]
+          def git(repo,*args):
+              return subprocess.check_output(["git","-C",repo,*args],text=True).strip()
+          def stage(repo,path,module,sha=None):
+              data=Path(repo,path).read_bytes()
+              digest=hashlib.sha256(data).hexdigest()
+              blob=git(repo,"rev-parse","HEAD:"+path)
+              assert git(repo,"hash-object",path)==blob and (sha is None or sha==digest)
+              out=Path("formal",module.replace(".","/")+".lean")
+              out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(data)
+              captures.append(dict(repository=repo,path=path,commit=git(repo,"rev-parse","HEAD"),git_blob=blob,sha256=digest,module=module))
+          stage("canonical","statements/mo-364725.lean","OMAStatements.S_mo_364725","ee1683863e1a50d8a1f70997d2345c129b2f994c19f32f8b0bdcd6c3dc82fd8c")
+          stage("canonical","reductions/mo-364725.R1.lean","OMAReductions.R_mo_364725_R1","b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8")
+          stage("canonical","reductions/mo-364725.R2.lean","OMAReductions.R_mo_364725_R2","f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258")
+          stage("gluing","research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/gluing/Gluing.lean","Gluing","f100d646632a7f265e223a82df7bcb8645966262f749f1e864894513689f167a")
+          for m in ("VertexExtension","VertexLink","SparseParity"):
+              stage("worker",f"research/math-fleet/workers/w112/{m}.lean",m)
+          assert git("formal","rev-parse","HEAD")=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          assert hashlib.sha256(Path("formal/lake-manifest.json").read_bytes()).hexdigest()=="c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+          with Path("formal/lakefile.toml").open("a") as f:
+              for lib in ("OMAStatements","OMAReductions"):
+                  f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
+          Path("results/sources.json").write_text(json.dumps(captures,indent=2)+"\n")
+          PY
+      - name: Install pinned Lean and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="installer/research/math-fleet/workers/w35/hosted/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$p" | sha256sum --check
+          sh "$p" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get >../results/cache.log 2>&1
+      - name: Compile exact modules and audit exported declarations
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import concurrent.futures,hashlib,json,re,subprocess,sys
+          R=Path("../results")
+          def run(label,argv):
+              p=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              (R/(label+".log")).write_bytes(p.stdout)
+              rec=dict(argv=argv,exit_code=p.returncode,stdout_sha256=hashlib.sha256(p.stdout).hexdigest())
+              (R/(label+".json")).write_text(json.dumps(rec,indent=2)+"\n")
+              print(label,p.returncode,p.stdout.decode(errors="replace")[-6500:],flush=True)
+              return p.returncode==0
+          def compile_module(m,strict=True):
+              opts=["-DwarningAsError=true"] if strict else []
+              return run(m,["lake","env","lean",*opts,"-o",f".lake/build/lib/lean/{m}.olean",m+".lean"])
+          def audit(m,theorems):
+              a=Path("Audit"+m+".lean");a.write_text("import "+m+"\n"+"".join("#print axioms _root_."+d+"\n" for d in theorems))
+              if not run(m+"-axioms",["lake","env","lean","-DwarningAsError=true",a.name]):return False
+              output=(R/(m+"-axioms.log")).read_text()
+              for d in theorems:
+                  expr=r"'"+re.escape(d)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])"
+                  matches=list(re.finditer(expr,output))
+                  if len(matches)!=1:return False
+                  if matches[0][1] and not {v.strip() for v in matches[0][1].split(",")} <= {"propext","Classical.choice","Quot.sound"}:return False
+              return True
+          def vertex():
+              if not run("canonical",["lake","build","OMAReductions.R_mo_364725_R1","OMAReductions.R_mo_364725_R2"]):return False
+              if not compile_module("Gluing",False) or not compile_module("VertexExtension"):return False
+              e=audit("VertexExtension",["W112.Vertex."+n for n in ("cone_complex","cone_acyclic","deletion_inter_cone","extend_from_deletion_and_link")])
+              l=compile_module("VertexLink") and audit("VertexLink",["W112.Vertex."+n for n in ("deletion_complex","link_complex","deletion_union_cone_link","link_acyclic_of_deletion")])
+              return e and l
+          def parity():
+              return compile_module("SparseParity") and audit("SparseParity",["W112.sparseParityUnitMinor"])
+          Path(".lake/build/lib/lean").mkdir(exist_ok=True,parents=True)
+          with concurrent.futures.ThreadPoolExecutor() as pool:
+              futures={k:pool.submit(f) for k,f in (("vertex",vertex),("parity",parity))}
+              result={k:f.result() for k,f in futures.items()}
+          (R/"results.json").write_text(json.dumps(result,indent=2)+"\n")
+          sys.exit(0 if all(result.values()) else 1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w112-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
