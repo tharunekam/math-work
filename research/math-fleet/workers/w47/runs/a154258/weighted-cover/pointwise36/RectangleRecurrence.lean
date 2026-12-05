@@ -67,3 +67,8 @@ theorem five_arms {A : Type*} [CommRing A] (u v : ℕ → A) (L M c : A)
   exact h00
 
 end FibonacciCover.RectangleTransfer
+
+#print axioms FibonacciCover.RectangleTransfer.coordinate_recurrence
+#print axioms FibonacciCover.RectangleTransfer.constant_coordinates
+#print axioms FibonacciCover.RectangleTransfer.constant_squared_coordinates
+#print axioms FibonacciCover.RectangleTransfer.five_arms
