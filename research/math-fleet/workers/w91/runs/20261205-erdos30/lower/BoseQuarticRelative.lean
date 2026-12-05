@@ -36,11 +36,13 @@ theorem difference_iff_not_fixed (e : ZMod M ≃+ Additive Eˣ) (σ : E ≃+* E)
     have hz : z+σ z=1 := by
       rw [hzσ]
       dsimp only [z]
-      field_simp [hns,hsn] <;> ring
+      field_simp [hns,hsn]
+      ring
     have hzs : z*s+σ (z*s)=1 := by
       rw [map_mul,hzσ]
       dsimp only [z]
-      field_simp [hns,hsn] <;> ring
+      field_simp [hns,hsn]
+      ring
     have hn : z≠0 := by
       intro h
       rw [h,map_zero,add_zero] at hz

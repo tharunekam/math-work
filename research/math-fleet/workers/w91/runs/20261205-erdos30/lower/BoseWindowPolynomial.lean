@@ -26,7 +26,8 @@ theorem windowPoly_degree (x y : E) (q L : ℕ) (hq : 0 < q) :
   | zero => simp [windowPoly]
   | succ L ih =>
     have hfactor : (1-C (x^L)*X-C (y^L)*X^q).natDegree≤q := by
-      compute_degree <;> omega
+      compute_degree
+      omega
     have he : windowPoly x y q (L+1) =
         windowPoly x y q L*(1-C (x^L)*X-C (y^L)*X^q) := by
       simp only [windowPoly,Finset.prod_range_succ]
@@ -49,14 +50,15 @@ private theorem two_multiples (M i : ℕ) (hM : 0 < M) (hi : i < 2*M) :
 
 /-- Below twice the order of the unit group, the constant and middle
 coefficient alone give the unit-group evaluation sum. -/
-theorem unit_moment [Fintype E] (P : Polynomial E) (M : ℕ) (hM : 0 < M)
+theorem unit_moment [Fintype E] [DecidableEq E] (P : Polynomial E) (M : ℕ) (hM : 0 < M)
     (hcard : Fintype.card E-1=M) (hdeg : P.natDegree < 2*M) :
     ∑ z : Eˣ, P.eval (z:E) = -P.coeff 0-P.coeff M := by
   classical
   have hcoeff (i : ℕ) (hi : i∈Finset.range (2*M)) :
       P.coeff i * (∑ z : Eˣ, (z:E)^i) =
       (if i=0 then -P.coeff 0 else 0) + (if i=M then -P.coeff M else 0) := by
-    rw [FiniteField.sum_pow_units,hcard,two_multiples M i hM (Finset.mem_range.mp hi)]
+    rw [FiniteField.sum_pow_units,hcard]
+    simp only [two_multiples M i hM (Finset.mem_range.mp hi)]
     by_cases h0 : i=0
     · subst i
       simp [Nat.ne_of_gt hM,Ne.symm (Nat.ne_of_gt hM)]
