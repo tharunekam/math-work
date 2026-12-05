@@ -1,0 +1,19 @@
+import W34SignedPairCounts
+
+/-! Standard-axiom audit of the requested development declarations. -/
+
+#print axioms W34SignedPairCounts.bothPairs_eq_singleton_of_lt
+#print axioms W34SignedPairCounts.card_bothPairs
+#print axioms W34SignedPairCounts.card_pair_contains
+#print axioms W34SignedPairCounts.card_singleton_double_filter
+#print axioms W34SignedPairCounts.card_sigma_pair_singleton
+#print axioms W34SignedPairCounts.card_blockDomain_both
+#print axioms W34SignedPairCounts.positive_pair_tag_split
+#print axioms W34SignedPairCounts.negative_pair_tag_split
+#print axioms W34SignedPairCounts.card_block_positive_pair
+#print axioms W34SignedPairCounts.card_block_negative_pair
+#print axioms W34SignedPairCounts.card_block_opposite_pair
+#print axioms W34SignedPairCounts.card_properDomain_both
+#print axioms W34SignedPairCounts.card_universe_positive_pair
+#print axioms W34SignedPairCounts.card_universe_negative_pair
+#print axioms W34SignedPairCounts.card_universe_opposite_pair

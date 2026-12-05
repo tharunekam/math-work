@@ -25,7 +25,7 @@ theorem card_sq_mul_abs_shift_le (A : Finset ℕ) (t : ℤ) :
     (A.card:ℝ)^2*|(t:ℝ)| ≤ total A t := by
   rw [total_eq]
   calc
-    _ = |(A.card:ℝ)^2*(t:ℝ)| := by rw [abs_mul,abs_of_nonneg (sq_nonneg _)]
+    _ = |(A.card:ℝ)^2*(t:ℝ)| := by rw [abs_mul,abs_of_nonneg (sq_nonneg (A.card:ℝ))]
     _ = |∑ i ∈ A, ∑ j ∈ A, ((j:ℝ)-(i:ℝ)+(t:ℝ))| := by rw [sum_shift]
     _ ≤ ∑ i ∈ A, |∑ j ∈ A, ((j:ℝ)-(i:ℝ)+(t:ℝ))| := Finset.abs_sum_le_sum_abs _ _
     _ ≤ _ := Finset.sum_le_sum (fun _ _ => Finset.abs_sum_le_sum_abs _ _)
@@ -36,7 +36,7 @@ theorem abs_pair_triangle (x y t : ℝ) :
   calc
     _ = |2*(x-y)| := by norm_num [abs_mul]
     _ = |(x-y+t)-(y-x+t)| := by rw [he]
-    _ ≤ |x-y+t|+|y-x+t| := by simpa using abs_sub_le (x-y+t) 0 (y-x+t)
+    _ ≤ |x-y+t|+|y-x+t| := by simpa only [sub_zero, zero_sub, abs_neg] using abs_sub_le (x-y+t) 0 (y-x+t)
     _ = _ := add_comm _ _
 
 theorem sum_abs_pairs_le_total (A : Finset ℕ) (t : ℤ) :
@@ -59,7 +59,7 @@ theorem card_mul_sum_abs_centered_le {A : Finset ℕ} (hk : 0 < A.card) (t : ℤ
       simp only [centeredLabel,meanLabel,Finset.sum_sub_distrib,Finset.sum_const,nsmul_eq_mul]
       field_simp [hk'] <;> ring
     calc
-      _ = |(A.card:ℝ)*centeredLabel A i| := by rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg _)]
+      _ = |(A.card:ℝ)*centeredLabel A i| := by rw [abs_mul,abs_of_nonneg (show 0 ≤ (A.card:ℝ) by positivity)]
       _ = |∑ j ∈ A, ((i:ℝ)-(j:ℝ))| := by rw [he]
       _ ≤ _ := Finset.abs_sum_le_sum_abs _ _
   calc

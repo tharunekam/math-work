@@ -1,0 +1,24 @@
+/home/runner/work/_temp/w34-lean-7zisyjkv/W34FourTwoComplement.lean:20:4: error: mod_cast has type
+  Int.subNatNat (B.1.sum id) (B.2.sum id) = t
+but is expected to have type
+  ∑ i ∈ B.1, ↑i - ∑ i ∈ B.2, ↑i = ↑t
+/home/runner/work/_temp/w34-lean-7zisyjkv/W34FourTwoComplement.lean:47:13: error: unsolved goals
+A : Finset ℕ
+hB3 : IsB3 A
+t : ℤ
+i j : ℕ
+hij : i ≠ j
+x : ℕ → ℝ
+hx : ∀ B ∈ blocks A t, ∑ u ∈ B.1, x u = ∑ u ∈ B.2, x u
+hc : {i, j}.card + ∅.card = 2
+hterm : ∀ B ∈ pp A t i j, ∑ u ∈ remaining false {i, j} ∅ B, x u = ∑ u ∈ remaining true {i, j} ∅ B, x u + (x i + x j)
+⊢ ∑ x_1 ∈ pp A t i j, ∑ u ∈ remaining true {i, j} ∅ x_1, x u + (↑(pp A t i j).card * x i + ↑(pp A t i j).card * x j) =
+    ∑ x_1 ∈ through A t {i, j} ∅, ∑ u ∈ remaining true {i, j} ∅ x_1, x u + ↑(pp A t i j).card * (x i + x j)
+/home/runner/work/_temp/w34-lean-7zisyjkv/W34FourTwoComplement.lean:84:38: error: mod_cast has type
+  U.card = 2 * (pp A t i j).card
+but is expected to have type
+  ↑U.card = 2 * n
+/home/runner/work/_temp/w34-lean-7zisyjkv/W34FourTwoComplement.lean:85:38: error: mod_cast has type
+  V.card = 2 * (pp A t i j).card
+but is expected to have type
+  ↑V.card = 2 * n

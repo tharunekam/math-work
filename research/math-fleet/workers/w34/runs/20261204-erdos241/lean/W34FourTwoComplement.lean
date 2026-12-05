@@ -17,7 +17,9 @@ theorem centered_sum {A : Finset ℕ} {t : ℤ} {B : Block} (hB : B ∈ blocks A
     (∑ i ∈ B.1, centered t i) = ∑ i ∈ B.2, centered t i := by
   obtain ⟨_, _, hp, hq, _, hs⟩ := mem_blocks.mp hB
   have hsR : (∑ i ∈ B.1, (i : ℝ)) - (∑ i ∈ B.2, (i : ℝ)) = (t : ℝ) := by
-    exact_mod_cast hs
+    have hcast : ((B.1.sum id : ℕ) : ℝ) - ((B.2.sum id : ℕ) : ℝ) = (t : ℝ) := by
+      exact_mod_cast hs
+    simpa only [Nat.cast_sum, id_eq] using hcast
   simp only [centered, Finset.sum_sub_distrib, Finset.sum_const, hp, hq, nsmul_eq_mul]
   push_cast
   linarith
@@ -44,7 +46,7 @@ theorem used_moment {A : Finset ℕ} (hB3 : IsB3 A) (t : ℤ)
   calc
     _ = ∑ B ∈ pp A t i j, ((∑ u ∈ remaining true {i,j} ∅ B, x u) + (x i + x j)) :=
       Finset.sum_congr rfl hterm
-    _ = _ := by simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul]
+    _ = _ := by simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, pp, mul_add]
 
 theorem abs_sum_bound {A S : Finset ℕ} (hS : S ⊆ A) {R : ℝ} (x : ℕ → ℝ)
     (hr : ∀ i ∈ A, |x i| ≤ R) : |∑ u ∈ S, x u| ≤ (S.card : ℝ) * R := by
@@ -81,8 +83,12 @@ theorem pair_deficit_bound {A : Finset ℕ} (hB3 : IsB3 A) (t : ℤ)
     simpa [Finset.card_pair hij] using card_used hB3 t hc true
   have hvcN : V.card = 2 * (pp A t i j).card := by
     simpa using card_used hB3 t hc false
-  have huc : (U.card : ℝ) = 2*n := by exact_mod_cast hucN
-  have hvc : (V.card : ℝ) = 2*n := by exact_mod_cast hvcN
+  have huc : (U.card : ℝ) = 2*n := by
+    change (U.card : ℝ) = 2*((pp A t i j).card : ℝ)
+    exact_mod_cast hucN
+  have hvc : (V.card : ℝ) = 2*n := by
+    change (V.card : ℝ) = 2*((pp A t i j).card : ℝ)
+    exact_mod_cast hvcN
   have hmc (S : Finset ℕ) (hs : S ⊆ T) (hsc : (S.card : ℝ) = 2*n) :
       ((T \ S).card : ℝ) = (A.card : ℝ) - 2 - 2*n := by
     rw [Finset.card_sdiff_of_subset hs, Nat.cast_sub (Finset.card_le_card hs), htc, hsc]
