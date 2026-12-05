@@ -1,0 +1,87 @@
+import StoppingFamilies
+
+/-! Tightness in the physical exterior-cohort tally: removing a redundant
+face keeps all tallies, contradicting the exact upper budget. -/
+namespace W112.TraceSaturation
+open OMA.R_mo_364725_R2 W112.SecondWeight W112.StoppingFamilies
+
+def traces {m : ℕ} (M : Family m) (p : ℕ) (T : Face m) (w : Fin m) : Family m :=
+  (T.powersetCard (p-1)).filter (fun r => insert w r∈M)
+
+def pairs {m : ℕ} (M : Family m) (T : Face m) : Family m :=
+  (M.filter (fun s => (s \ T).card=2)).image (fun s => s \ T)
+
+/-- In an equality case no ridge may have more than two exterior vertices,
+and the exterior pair uniquely identifies every ridge having two. -/
+theorem saturated {m p : ℕ} {M : Family m} {T : Face m} (hp : 2≤p) (dt : T.card=p+1)
+    (degrees : ∀ s∈M,s.card=p)
+    (tight : M.card ≤ (M.filter (· ⊆ T)).card+
+      (∑w∈Tᶜ,(traces M p T w).card)+(pairs M T).card) :
+    (∀ s∈M,(s \ T).card≤2) ∧ Set.InjOn (fun s : Face m => s \ T)
+      (↑(M.filter (fun s => (s \ T).card=2)) : Set (Face m)) := by
+  classical
+  have remove (s : Face m) (hs : s∈M) (large : 2≤(s \ T).card)
+      (redundant : (s \ T).card=2 → ∃ t∈M,t≠s ∧ t \ T=s \ T) : False := by
+    have inside : (M.erase s).filter (· ⊆ T)=M.filter (· ⊆ T) := by
+      ext t
+      simp only [Finset.mem_filter,Finset.mem_erase]
+      constructor
+      · rintro ⟨⟨_,hm⟩,sub⟩
+        exact ⟨hm,sub⟩
+      · rintro ⟨hm,sub⟩
+        refine ⟨⟨?_,hm⟩,sub⟩
+        intro eq
+        have z := Finset.sdiff_eq_empty_iff_subset.mpr (eq ▸ sub)
+        rw [z,Finset.card_empty] at large
+        omega
+    have single (w : Fin m) (hw : w∈Tᶜ) : traces (M.erase s) p T w=traces M p T w := by
+      ext r
+      simp only [traces,Finset.mem_filter,Finset.mem_erase]
+      constructor
+      · rintro ⟨pow,_,hm⟩
+        exact ⟨pow,hm⟩
+      · rintro ⟨pow,hm⟩
+        refine ⟨pow,?_,hm⟩
+        intro eq
+        have outside := Finset.mem_compl.mp hw
+        have small := (Finset.mem_powersetCard.mp pow).1
+        have one : (insert w r \ T).card=1 := by
+          rw [Finset.insert_sdiff_of_notMem _ outside,Finset.sdiff_eq_empty_iff_subset.mpr small]
+          rfl
+        rw [eq] at one
+        omega
+    have pairEq : pairs (M.erase s) T=pairs M T := by
+      ext e
+      constructor
+      · intro h
+        obtain ⟨t,h,c⟩ := Finset.mem_image.mp h
+        obtain ⟨memb,sz⟩ := Finset.mem_filter.mp h
+        exact Finset.mem_image.mpr ⟨t,Finset.mem_filter.mpr ⟨Finset.mem_of_mem_erase memb,sz⟩,c⟩
+      · intro h
+        obtain ⟨t,h,eq⟩ := Finset.mem_image.mp h
+        obtain ⟨hm,sz⟩ := Finset.mem_filter.mp h
+        by_cases same : t=s
+        · subst t
+          obtain ⟨u,um,ne,foot⟩ := redundant sz
+          exact Finset.mem_image.mpr ⟨u,Finset.mem_filter.mpr
+            ⟨Finset.mem_erase.mpr ⟨ne,um⟩,foot ▸ sz⟩,foot.trans eq⟩
+        · exact Finset.mem_image.mpr ⟨t,Finset.mem_filter.mpr
+            ⟨Finset.mem_erase.mpr ⟨same,hm⟩,sz⟩,eq⟩
+    have bound := layer_tally (M:=M.erase s) hp dt (fun t ht => degrees t (Finset.mem_of_mem_erase ht))
+    change ((M.erase s).filter (· ⊆ T)).card+(∑ w∈Tᶜ,(traces (M.erase s) p T w).card)+
+      (pairs (M.erase s) T).card ≤ (M.erase s).card at bound
+    rw [inside,pairEq,Finset.sum_congr rfl (fun w hw => congrArg Finset.card (single w hw)),
+      Finset.card_erase_of_mem hs] at bound
+    have pos := Finset.card_pos.mpr (show M.Nonempty from ⟨s,hs⟩)
+    omega
+  constructor
+  · intro s hs
+    by_contra! over
+    exact remove s hs (by omega) (fun eq => by omega)
+  · intro s hs t ht eq
+    obtain ⟨sm,sz⟩ := Finset.mem_filter.mp hs
+    obtain ⟨tm,_⟩ := Finset.mem_filter.mp ht
+    by_contra distinct
+    exact remove s sm (by omega) (fun _ => ⟨t,tm,distinct.symm,eq.symm⟩)
+
+end W112.TraceSaturation
