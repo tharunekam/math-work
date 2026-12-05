@@ -120,8 +120,8 @@ theorem finite_boundary {g p N c m : Nat} (least : LeastMissing g p)
     (cases : (p=3 ∧ N=2) ∨ (p=5 ∧ N=6) ∨ (p=7 ∧ N=12) ∨
       (p=11 ∧ N=18) ∨ (p=13 ∧ N=24) ∨ (p=17 ∧ N=30) ∨
       (p=19 ∧ N=150) ∨ (p=23 ∧ N=1050))
-    (small : g < 4*p^2*(N+1)) (hc : 10<c) (hm : 3≤m) (cg : c=m+g)
-    (lower : c≤2*m) (upper : 2*m≤c+2) (parent : ParentConstraint c m) :
+    (small : g < 4*p^2*(N+1)) (hc : 10 < c) (hm : 3 ≤ m) (cg : c=m+g)
+    (lower : c ≤ 2*m) (upper : 2*m ≤ c+2) (parent : ParentConstraint c m) :
     TriangleGoal c m ∨ ¬ OMA.S_opg_exact_colorings_of_graphs.P c m := by
   have hp : p < 29 ∧ 4*p^2*(N+1) = smallCut p := by
     rcases cases with h|h|h|h|h|h|h|h <;> obtain ⟨rfl,rfl⟩ := h <;> decide

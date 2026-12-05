@@ -54,7 +54,7 @@ private def checkBlock (f : Nat → Bool) (lo : Nat) : Nat → Bool
   | n+1 => checkBlock f lo n && f (lo+n)
 
 private theorem blockSound {f : Nat → Bool} {lo len : Nat}
-    (ok : checkBlock f lo len = true) {i : Nat} (low : lo ≤ i) (high : i<lo+len) :
+    (ok : checkBlock f lo len = true) {i : Nat} (low : lo ≤ i) (high : i < lo+len) :
     f i=true := by
   induction len with
   | zero => omega

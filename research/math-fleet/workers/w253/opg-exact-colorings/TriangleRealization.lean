@@ -7,8 +7,8 @@ namespace OMA.EricksonBoundary
 
 /-- Exactly the arithmetic input of the finite-to-infinite triangle transfer. -/
 def TriangleGoal (c m : Nat) : Prop :=
-  ∃ p L e d : Nat, 0<p ∧ L%2=1 ∧ d≤L ∧ c=p*(3*L+e)+d+1 ∧
-    3*L+e+d+1 < m ∧ p*(L+e)+d+1 < m ∧ ∀ i, 2≤i → i≤p → ¬i ∣ m-1-d
+  ∃ p L e d : Nat, 0 < p ∧ L%2=1 ∧ d ≤ L ∧ c=p*(3*L+e)+d+1 ∧
+    3*L+e+d+1 < m ∧ p*(L+e)+d+1 < m ∧ ∀ i, 2 ≤ i → i ≤ p → ¬i ∣ m-1-d
 
 private theorem factorial_eq (n : Nat) : factorial n=n.factorial := by
   induction n with
@@ -32,15 +32,15 @@ theorem finite_gives_triangle {c m p d : Nat} (valid : triangleParams c m p d) :
       exact Nat.dvd_factorial (by omega) top
     have both := Nat.dvd_gcd hit fi
     rw [co] at both
-    have := Nat.le_of_dvd (by decide : 0<1) both
+    have := Nat.le_of_dvd (by decide : 0 < 1) both
     omega
 
 theorem triangle_of_sieve {p N m c g : Nat} (least : LeastMissing g p)
-    (cfg : SieveParameters p N) (big : 4*p^2*(N+1)≤g)
-    (cg : c=m+g) (twice : 2*g≤c) (near : c≤2*m) (gm : g≤m) :
+    (cfg : SieveParameters p N) (big : 4*p^2*(N+1) ≤ g)
+    (cg : c=m+g) (twice : 2*g ≤ c) (near : c ≤ 2*m) (gm : g ≤ m) :
     TriangleGoal c m := by
   obtain ⟨prime,odd,missing,_⟩ := least
-  have p3 : 3≤p := by have := prime.two_le; omega
+  have p3 : 3 ≤ p := by have := prime.two_le; omega
   let r := (c-1)%p
   obtain ⟨h,hN,sifted⟩ := sifted_markers cfg r m
   let d := r+p*h

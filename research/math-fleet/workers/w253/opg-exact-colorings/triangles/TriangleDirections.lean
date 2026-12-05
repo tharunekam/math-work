@@ -9,7 +9,7 @@ private theorem fin_ext {L : Nat} {x y : Fin L} (hv : x.val=y.val) : x=y := by
 
 /-- Subtract one residue using its representative between zero and L−1. -/
 def back {L : Nat} (x h : Fin L) : Fin L :=
-  ⟨if h.val≤x.val then x.val-h.val else L+x.val-h.val, by
+  ⟨if h.val ≤ x.val then x.val-h.val else L+x.val-h.val, by
     have := x.isLt
     have := h.isLt
     split <;> omega⟩
@@ -33,7 +33,7 @@ theorem back_right {L : Nat} (x h g : Fin L) (e : back x h=back x g) : h=g := by
   split at he <;> split at he <;> omega
 
 def twice {L : Nat} (h : Fin L) : Fin L :=
-  ⟨if 2*h.val<L then 2*h.val else 2*h.val-L, by
+  ⟨if 2*h.val < L then 2*h.val else 2*h.val-L, by
     have := h.isLt
     split <;> omega⟩
 
@@ -51,7 +51,7 @@ theorem back_twice {L : Nat} (x h : Fin L) : back (back x h) h=back x (twice h) 
   have hx := x.isLt
   have hh := h.isLt
   simp only [back,twice]
-  by_cases a : h.val≤x.val <;> by_cases b : 2*h.val<L <;>
+  by_cases a : h.val ≤ x.val <;> by_cases b : 2*h.val < L <;>
     simp only [a,b,↓reduceIte] <;> (first | rfl | (split <;> split <;> omega))
 
 /-- Three cyclic layers and e isolated vertices. -/

@@ -54,7 +54,7 @@ private def checkBlock (f : Nat → Bool) (lo : Nat) : Nat → Bool
   | n+1 => checkBlock f lo n && f (lo+n)
 
 private theorem blockSound {f : Nat → Bool} {lo len : Nat}
-    (ok : checkBlock f lo len = true) {i : Nat} (low : lo ≤ i) (high : i<lo+len) :
+    (ok : checkBlock f lo len = true) {i : Nat} (low : lo ≤ i) (high : i < lo+len) :
     f i=true := by
   induction len with
   | zero => omega
@@ -73,7 +73,7 @@ private theorem joinRanges {f : Nat → Bool} {lo mid hi : Nat}
   · exact left i low below
   · exact right i (by omega) high
 
-private abbrev VerifiedRange (f : Nat → Bool) (l h : Nat) := ∀ i, l≤i → i<h → f i=true
+private abbrev VerifiedRange (f : Nat → Bool) (l h : Nat) := ∀ i, l ≤ i → i < h → f i=true
 
 private theorem verifyBlock (f : Nat → Bool) (lo len : Nat)
     (checked : checkBlock f lo len = true) : VerifiedRange f lo (lo+len) :=

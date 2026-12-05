@@ -201,8 +201,8 @@ theorem avoid_candidates (k : Nat) (bad : Fin k → Fin (k+1) → Prop)
   omega
 
 /-- Invert an affine map on the finite residue set, using the surjectivity of a coprime multiplier. -/
-theorem initial_residue {p M : Nat} (pos : 0<M) (cop : p.Coprime M) (r m : Nat) :
-    ∃ h<M, Nat.ModEq M (r+p*h+2) m := by
+theorem initial_residue {p M : Nat} (pos : 0 < M) (cop : p.Coprime M) (r m : Nat) :
+    ∃ h < M, Nat.ModEq M (r+p*h+2) m := by
   change ∃ h, h < M ∧ (r+p*h+2)%M = m%M
   have onto (t : Nat) : ∃ h, h < M ∧ (p*h)%M=t%M :=
     Nat.exists_mul_mod_eq_of_coprime t cop pos.ne'
@@ -217,7 +217,7 @@ theorem initial_residue {p M : Nat} (pos : 0<M) (cop : p.Coprime M) (r m : Nat) 
   rw [hm, Nat.add_mod_mod, finish, Nat.add_mod_right]
 
 /-- Distinct indices below q give distinct residues modulo the auxiliary prime. -/
-theorem bad_unique {q p M r m h n : Nat} (prime : q.Prime) (size : n≤q)
+theorem bad_unique {q p M r m h n : Nat} (prime : q.Prime) (size : n ≤ q)
     (qp : ¬q∣p) (qM : ¬q∣M) (i j : Fin n)
     (hi : Nat.ModEq q (r+p*(h+M*i.val)+1) m)
     (hj : Nat.ModEq q (r+p*(h+M*j.val)+1) m) : i=j := by
@@ -267,8 +267,8 @@ theorem common_safe {q M d m : Nat} (prime : q.Prime) (div : q ∣ M)
   by_cases h2 : q=2
   · subst q
     norm_num [Nat.ModEq] at eq12
-  · have qlarge : 2<q := by have := prime.two_le; omega
-    have one : 1<q := by omega
+  · have qlarge : 2 < q := by have := prime.two_le; omega
+    have one : 1 < q := by omega
     change 1%q=2%q at eq12
     rw [Nat.mod_eq_of_lt one,Nat.mod_eq_of_lt qlarge] at eq12
     omega
@@ -283,8 +283,8 @@ theorem forbidden_difference {q d m : Nat} (hlt : d < m) (dvd : q ∣ m-1-d) :
 have been excluded, a count of i selected small-side vertices cannot work. -/
 theorem no_divisor {g p c d m : Nat} (missing : ¬p ∣ g)
     (cg : c=m+g) (dm : d < m) (colors : p ∣ c-1-d)
-    (below : ∀ q<p, q.Prime → ¬Nat.ModEq q (d+1) m) :
-    ∀ i, 2≤i → i≤p → ¬i ∣ m-1-d := by
+    (below : ∀ q < p, q.Prime → ¬Nat.ModEq q (d+1) m) :
+    ∀ i, 2 ≤ i → i ≤ p → ¬i ∣ m-1-d := by
   intro i il iu hit
   let q := i.minFac
   have hq : q.Prime := Nat.minFac_prime (by omega : i≠1)
@@ -448,7 +448,7 @@ theorem large_configuration {g p : Nat} (positive : 0 < g)
     apply prime.coprime_iff_not_dvd.mpr
     intro bad
     rcases prime.dvd_mul.mp bad with two | hz
-    · have := Nat.le_of_dvd (by decide : 0<2) two
+    · have := Nat.le_of_dvd (by decide : 0 < 2) two
       omega
     · exact miss (hz.trans zG)
   let Q : Fin 4 → Nat := ![a,b,c,d]
@@ -546,17 +546,17 @@ theorem realize_sieved_marker {c m g p N h : Nat} (hp : 3 ≤ p)
     (large : 4*p^2*(N+1) ≤ g) (g_to_c : 2*g ≤ c)
     (c_to_m : c ≤ 2*m) (g_to_m : g ≤ m) (hN : h < N) :
     let d := (c-1)%p + p*h
-    ∃ b L e : Nat, 0<L ∧ L%2=1 ∧ e≤5 ∧ d≤L ∧ d < m ∧ p∣c-1-d ∧
+    ∃ b L e : Nat, 0 < L ∧ L%2=1 ∧ e ≤ 5 ∧ d ≤ L ∧ d < m ∧ p∣c-1-d ∧
       b=3*L+e ∧ c=p*b+d+1 ∧ b+d+1 < m ∧ p*(L+e)+d+1 < m := by
   let r := (c-1)%p
   let d := r+p*h
-  change ∃ b L e : Nat, 0<L ∧ L%2=1 ∧ e≤5 ∧ d≤L ∧ d < m ∧ p∣c-1-d ∧
+  change ∃ b L e : Nat, 0 < L ∧ L%2=1 ∧ e ≤ 5 ∧ d ≤ L ∧ d < m ∧ p∣c-1-d ∧
     b=3*L+e ∧ c=p*b+d+1 ∧ b+d+1 < m ∧ p*(L+e)+d+1 < m
-  have pos : 0<p := by omega
-  have rlt : r<p := Nat.mod_lt _ pos
+  have pos : 0 < p := by omega
+  have rlt : r < p := Nat.mod_lt _ pos
   have step := Nat.mul_le_mul_left p (show h+1 ≤ N by omega)
   rw [Nat.mul_add, Nat.mul_one] at step
-  have dN : d<p*N := by dsimp [d]; omega
+  have dN : d < p*N := by dsimp [d]; omega
   have pN := Nat.mul_le_mul_right (p*N) hp
   have pp := Nat.mul_le_mul_right p hp
   have room : 4*(p*(p*N))+4*(p*p) ≤ g := by
@@ -569,27 +569,27 @@ theorem realize_sieved_marker {c m g p N h : Nat} (hp : 3 ≤ p)
   have dm : d < m := by omega
   let a := (c-1)/p
   have base : r+p*a=c-1 := Nat.mod_add_div _ _
-  have le : h≤a := by
+  have le : h ≤ a := by
     apply Nat.le_of_not_lt
     intro bad
     have lt := Nat.mul_lt_mul_of_pos_left bad pos
-    have dc : r+p*h<c := by dsimp [d] at dN; omega
+    have dc : r+p*h < c := by dsimp [d] at dN; omega
     omega
   let b := a-h
   have decomp : a=h+b := by dsimp [b]; omega
   rw [decomp,Nat.mul_add] at base
   have palette : c=p*b+d+1 := by dsimp [d]; omega
-  have b3 : 3≤b := by
+  have b3 : 3 ≤ b := by
     apply Nat.le_of_not_lt
     intro bad
-    have sm := Nat.mul_le_mul_left p (show b≤2 by omega)
+    have sm := Nat.mul_le_mul_left p (show b ≤ 2 by omega)
     rw [Nat.mul_comm p 2] at sm
     omega
   let L := 2*((b/3-1)/2)+1
   let e := b-3*L
   have odd : L%2=1 := by dsimp [L]; omega
   have divn : b=3*L+e := by dsimp [e,L]; omega
-  have extra : e≤5 := by dsimp [e,L]; omega
+  have extra : e ≤ 5 := by dsimp [e,L]; omega
   obtain ⟨markers,fewL,fewR⟩ := triangle_sizes hp large dN g_to_c c_to_m g_to_m palette divn extra
   exact ⟨b,L,e,by dsimp [L]; omega,odd,extra,markers,dm,⟨b,by omega⟩,divn,palette,fewL,fewR⟩
 
@@ -921,8 +921,8 @@ namespace OMA.EricksonBoundary
 
 /-- Exactly the arithmetic input of the finite-to-infinite triangle transfer. -/
 def TriangleGoal (c m : Nat) : Prop :=
-  ∃ p L e d : Nat, 0<p ∧ L%2=1 ∧ d≤L ∧ c=p*(3*L+e)+d+1 ∧
-    3*L+e+d+1 < m ∧ p*(L+e)+d+1 < m ∧ ∀ i, 2≤i → i≤p → ¬i ∣ m-1-d
+  ∃ p L e d : Nat, 0 < p ∧ L%2=1 ∧ d ≤ L ∧ c=p*(3*L+e)+d+1 ∧
+    3*L+e+d+1 < m ∧ p*(L+e)+d+1 < m ∧ ∀ i, 2 ≤ i → i ≤ p → ¬i ∣ m-1-d
 
 private theorem factorial_eq (n : Nat) : factorial n=n.factorial := by
   induction n with
@@ -946,15 +946,15 @@ theorem finite_gives_triangle {c m p d : Nat} (valid : triangleParams c m p d) :
       exact Nat.dvd_factorial (by omega) top
     have both := Nat.dvd_gcd hit fi
     rw [co] at both
-    have := Nat.le_of_dvd (by decide : 0<1) both
+    have := Nat.le_of_dvd (by decide : 0 < 1) both
     omega
 
 theorem triangle_of_sieve {p N m c g : Nat} (least : LeastMissing g p)
-    (cfg : SieveParameters p N) (big : 4*p^2*(N+1)≤g)
-    (cg : c=m+g) (twice : 2*g≤c) (near : c≤2*m) (gm : g≤m) :
+    (cfg : SieveParameters p N) (big : 4*p^2*(N+1) ≤ g)
+    (cg : c=m+g) (twice : 2*g ≤ c) (near : c ≤ 2*m) (gm : g ≤ m) :
     TriangleGoal c m := by
   obtain ⟨prime,odd,missing,_⟩ := least
-  have p3 : 3≤p := by have := prime.two_le; omega
+  have p3 : 3 ≤ p := by have := prime.two_le; omega
   let r := (c-1)%p
   obtain ⟨h,hN,sifted⟩ := sifted_markers cfg r m
   let d := r+p*h
@@ -974,7 +974,7 @@ private theorem fin_ext {L : Nat} {x y : Fin L} (hv : x.val=y.val) : x=y := by
 
 /-- Subtract one residue using its representative between zero and L−1. -/
 def back {L : Nat} (x h : Fin L) : Fin L :=
-  ⟨if h.val≤x.val then x.val-h.val else L+x.val-h.val, by
+  ⟨if h.val ≤ x.val then x.val-h.val else L+x.val-h.val, by
     have := x.isLt
     have := h.isLt
     split <;> omega⟩
@@ -998,7 +998,7 @@ theorem back_right {L : Nat} (x h g : Fin L) (e : back x h=back x g) : h=g := by
   split at he <;> split at he <;> omega
 
 def twice {L : Nat} (h : Fin L) : Fin L :=
-  ⟨if 2*h.val<L then 2*h.val else 2*h.val-L, by
+  ⟨if 2*h.val < L then 2*h.val else 2*h.val-L, by
     have := h.isLt
     split <;> omega⟩
 
@@ -1016,7 +1016,7 @@ theorem back_twice {L : Nat} (x h : Fin L) : back (back x h) h=back x (twice h) 
   have hx := x.isLt
   have hh := h.isLt
   simp only [back,twice]
-  by_cases a : h.val≤x.val <;> by_cases b : 2*h.val<L <;>
+  by_cases a : h.val ≤ x.val <;> by_cases b : 2*h.val < L <;>
     simp only [a,b,↓reduceIte] <;> (first | rfl | (split <;> split <;> omega))
 
 /-- Three cyclic layers and e isolated vertices. -/
@@ -1064,12 +1064,12 @@ namespace Erickson.TriangleDirections
 open Finset
 
 /-- A nonbackground edge in the cyclic layers has its unique direction as its color. -/
-noncomputable def marker {L e d : ℕ} (hd : d≤L) (x y : Side L e) : Option (Fin d) :=
+noncomputable def marker {L e d : ℕ} (hd : d ≤ L) (x y : Side L e) : Option (Fin d) :=
   open Classical in
   if a : ∃ h : Fin d, label (Fin.castLE hd h) x=label (Fin.castLE hd h) y
   then some a.choose else none
 
-theorem marker_hit {L e d : ℕ} (odd : L%2=1) (hd : d≤L) {x y : Side L e}
+theorem marker_hit {L e d : ℕ} (odd : L%2=1) (hd : d ≤ L) {x y : Side L e}
     (xy : x≠y) (h : Fin d) (same : label (Fin.castLE hd h) x=label (Fin.castLE hd h) y) :
     marker hd x y=some h := by
   classical
@@ -1078,7 +1078,7 @@ theorem marker_hit {L e d : ℕ} (odd : L%2=1) (hd : d≤L) {x y : Side L e}
   have direction := unique_direction odd x y xy _ _ ex.choose_spec same
   exact Fin.ext (congrArg (fun t : Fin L => t.val) direction)
 
-theorem marker_symmetric {L e d : ℕ} (odd : L%2=1) (hd : d≤L) (x y : Side L e) :
+theorem marker_symmetric {L e d : ℕ} (odd : L%2=1) (hd : d ≤ L) (x y : Side L e) :
     marker hd x y=marker hd y x := by
   classical
   by_cases xy : x=y
@@ -1091,11 +1091,11 @@ theorem marker_symmetric {L e d : ℕ} (odd : L%2=1) (hd : d≤L) (x y : Side L 
       exact ex ⟨g,gg.symm⟩
     simp [marker,ex,ey]
 
-noncomputable def markersSeen {L e d : ℕ} (hd : d≤L) (T : Finset (Side L e)) : Finset (Fin d) :=
+noncomputable def markersSeen {L e d : ℕ} (hd : d ≤ L) (T : Finset (Side L e)) : Finset (Fin d) :=
   open Classical in
   (((T ×ˢ T).filter fun xy => xy.1≠xy.2).image fun xy => marker hd xy.1 xy.2).eraseNone
 
-theorem mem_markersSeen {L e d : ℕ} (hd : d≤L) (T : Finset (Side L e)) (h : Fin d) :
+theorem mem_markersSeen {L e d : ℕ} (hd : d ≤ L) (T : Finset (Side L e)) (h : Fin d) :
     h∈markersSeen hd T ↔ ∃ x∈T, ∃ y∈T, x≠y ∧ marker hd x y=some h := by
   classical
   simp only [markersSeen,mem_eraseNone,mem_image,mem_filter,mem_product,Prod.exists]
@@ -1106,13 +1106,13 @@ theorem mem_markersSeen {L e d : ℕ} (hd : d≤L) (T : Finset (Side L e)) (h : 
     exact ⟨x,y,⟨⟨hx,hy⟩,ne⟩,eq⟩
 
 /-- The L+e labels force two selected vertices to reveal each marker. -/
-theorem all_markers_seen {L e d : ℕ} (odd : L%2=1) (hd : d≤L) (T : Finset (Side L e))
-    (large : L+e<T.card) : markersSeen hd T=univ := by
+theorem all_markers_seen {L e d : ℕ} (odd : L%2=1) (hd : d ≤ L) (T : Finset (Side L e))
+    (large : L+e < T.card) : markersSeen hd T=univ := by
   classical
   apply eq_univ_of_forall
   intro h
   let f := label (e:=e) (Fin.castLE hd h)
-  have size : (univ : Finset (Fin L ⊕ Fin e)).card<T.card := by simpa using large
+  have size : (univ : Finset (Fin L ⊕ Fin e)).card < T.card := by simpa using large
   obtain ⟨x,hx,y,hy,xy,same⟩ := exists_ne_map_eq_of_card_lt_of_maps_to size
     (fun x (_ : x∈T) => mem_univ (f x))
   exact (mem_markersSeen hd T h).mpr ⟨x,hx,y,hy,xy,marker_hit odd hd xy h same⟩
@@ -1125,18 +1125,18 @@ open Finset
 abbrev Vertex (p L e : ℕ) := Option (Fin p ⊕ Side L e)
 abbrev Shade (p L e d : ℕ) := Option ((Fin p × Side L e) ⊕ Fin d)
 
-noncomputable def edge {p L e d : ℕ} (hd : d≤L) : Vertex p L e → Vertex p L e → Shade p L e d
+noncomputable def edge {p L e d : ℕ} (hd : d ≤ L) : Vertex p L e → Vertex p L e → Shade p L e d
   | some (.inl i),some (.inr j) => some (.inl (i,j))
   | some (.inr j),some (.inl i) => some (.inl (i,j))
   | some (.inr x),some (.inr y) => (marker hd x y).map Sum.inr
   | _,_ => none
 
-theorem edge_sym {p L e d : ℕ} (odd : L%2=1) (hd : d≤L) (x y : Vertex p L e) :
+theorem edge_sym {p L e d : ℕ} (odd : L%2=1) (hd : d ≤ L) (x y : Vertex p L e) :
     edge hd x y=edge hd y x := by
   rcases x with _|(i|x) <;> rcases y with _|(j|y) <;>
     first | rfl | exact congrArg (Option.map Sum.inr) (marker_symmetric odd hd _ _)
 
-noncomputable def pal {p L e d : ℕ} (hd : d≤L) (U : Finset (Vertex p L e)) :
+noncomputable def pal {p L e d : ℕ} (hd : d ≤ L) (U : Finset (Vertex p L e)) :
     Finset (Shade p L e d) :=
   open Classical in
   insert (edge hd none none) (((U ×ˢ U).filter fun xy => xy.1≠xy.2).image fun xy => edge hd xy.1 xy.2)
@@ -1149,7 +1149,7 @@ noncomputable def rightPart {p L e : ℕ} (U : Finset (Vertex p L e)) : Finset (
 
 /-- The palette consists of the background, every selected cross edge, and exactly the
 marker colors on the selected right-hand vertices. -/
-theorem pal_eq {p L e d : ℕ} (hd : d≤L) (U : Finset (Vertex p L e)) :
+theorem pal_eq {p L e d : ℕ} (hd : d ≤ L) (U : Finset (Vertex p L e)) :
     pal hd U=(((leftPart U ×ˢ rightPart U).disjSum (markersSeen hd (rightPart U))).insertNone) := by
   classical
   let S := leftPart U
@@ -1195,10 +1195,10 @@ theorem side_card (L e : ℕ) : Fintype.card (Side L e)=3*L+e := by
   omega
 
 /-- This finite exact coloring avoids m under an entirely arithmetic exclusion test. -/
-theorem triangle_pattern {p L e d m : ℕ} (odd : L%2=1) (hd : d≤L)
+theorem triangle_pattern {p L e d m : ℕ} (odd : L%2=1) (hd : d ≤ L)
     (few_left : 3*L+e+d+1 < m)
     (few_right : p*(L+e)+d+1 < m)
-    (reject : ∀ i : ℕ, 2≤i → i≤p → ¬ i ∣ m-1-d) :
+    (reject : ∀ i : ℕ, 2 ≤ i → i ≤ p → ¬ i ∣ m-1-d) :
     (pal (p:=p) (e:=e) hd univ=univ) ∧
       ∀ U : Finset (Vertex p L e), (pal hd U).card≠m := by
   classical
@@ -1216,17 +1216,17 @@ theorem triangle_pattern {p L e d m : ℕ} (odd : L%2=1) (hd : d≤L)
     let j := (rightPart U).card
     let k := (markersSeen hd (rightPart U)).card
     change i*j+k+1=m at hm
-    have ip : i≤p := by simpa [i] using (leftPart U).card_le_univ
-    have jb : j≤3*L+e := by simpa [j,side_card] using (rightPart U).card_le_univ
-    have kd : k≤d := by simpa [k] using (markersSeen hd (rightPart U)).card_le_univ
-    have two : 2≤i := by
+    have ip : i ≤ p := by simpa [i] using (leftPart U).card_le_univ
+    have jb : j ≤ 3*L+e := by simpa [j,side_card] using (rightPart U).card_le_univ
+    have kd : k ≤ d := by simpa [k] using (markersSeen hd (rightPart U)).card_le_univ
+    have two : 2 ≤ i := by
       by_contra hi
-      have h := Nat.mul_le_mul (show i≤1 by omega) jb
+      have h := Nat.mul_le_mul (show i ≤ 1 by omega) jb
       simp only [Nat.one_mul] at h
       omega
-    have many : L+e<j := by
+    have many : L+e < j := by
       by_contra h
-      have h' := Nat.mul_le_mul ip (show j≤L+e by omega)
+      have h' := Nat.mul_le_mul ip (show j ≤ L+e by omega)
       omega
     have full : k=d := by
       simp [k,all_markers_seen odd hd (rightPart U) many]
@@ -1240,16 +1240,16 @@ open OMA.R_opg_exact_colorings_of_graphs_R2
 open OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1
 
 /-- Transfer the finite triangle construction to an exact coloring of the countable complete graph. -/
-theorem avoid_by_triangles {p L e d c m : ℕ} (hp : 0<p) (odd : L%2=1) (hd : d≤L)
+theorem avoid_by_triangles {p L e d c m : ℕ} (hp : 0 < p) (odd : L%2=1) (hd : d ≤ L)
     (hc : c=p*(3*L+e)+d+1) (few_left : 3*L+e+d+1 < m)
     (few_right : p*(L+e)+d+1 < m)
-    (reject : ∀ i : ℕ, 2≤i → i≤p → ¬i ∣ m-1-d) :
+    (reject : ∀ i : ℕ, 2 ≤ i → i ≤ p → ¬i ∣ m-1-d) :
     ¬ OMA.S_opg_exact_colorings_of_graphs.P c m := by
   classical
   apply avoid_iff_finite.mpr
   refine transfer (V:=Fin p ⊕ Side L e) (C:=Shade p L e d) ?_ ?_ (edge hd) (edge_sym odd hd) ?_
   · simp only [Fintype.card_sum,Fintype.card_fin,side_card]
-    have ha := Nat.le_mul_of_pos_right p (show 0<3*L+e by omega)
+    have ha := Nat.le_mul_of_pos_right p (show 0 < 3*L+e by omega)
     have hb := Nat.le_mul_of_pos_left (3*L+e) hp
     omega
   · simp only [Shade,Fintype.card_option,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin,side_card]
@@ -1728,7 +1728,8 @@ theorem edge_symm {A B : Type*} [DecidableEq A] [DecidableEq B]
   by_cases h : u=v
   · subst v
     rfl
-  · simp only [edge,if_neg h,if_neg (fun e => h e.symm)]
+  · have hvu : v ≠ u := Ne.symm h
+    simp only [edge,if_neg h,if_neg hvu]
     rw [pattern_symm u v]
 
 def realized {V C : Type*} [DecidableEq V] [DecidableEq C]
@@ -1792,12 +1793,17 @@ theorem homogeneous {a b c m : Nat} (g : Modes) (hn : a+b ≤ 2*c)
       simp [edge,eq]
     · exact Or.inr ⟨u,mem_univ _,v,mem_univ _,eq,rfl⟩
   let e (u v : W) : ↥K := ⟨edge g u v,belongs u v⟩
-  have e_val (u v : W) : (e u v).val = edge g u v := rfl
   have e_base : (e none none).val = none := by simp [e,edge]
-  have base_zero : edge g (none : W) none = none := by simp [edge]
   have lift_mem (U : Finset W) (q : ↥K) :
       q ∈ realized e (e none none) U ↔ q.val ∈ realized (edge g) none U := by
-    simp only [mem_realized,Subtype.ext_iff,e_base,e_val,base_zero]
+    rw [mem_realized,mem_realized]
+    constructor
+    · rintro (hq | ⟨u,hu,v,hv,ne,col⟩)
+      · exact Or.inl ((congrArg (fun z : ↥K => z.val) hq).trans e_base)
+      · exact Or.inr ⟨u,hu,v,hv,ne,congrArg (fun z : ↥K => z.val) col⟩
+    · rintro (hq | ⟨u,hu,v,hv,ne,col⟩)
+      · exact Or.inl (Subtype.ext (hq.trans e_base.symm))
+      · exact Or.inr ⟨u,hu,v,hv,ne,Subtype.ext col⟩
   have incl (U : Finset W) : realized (edge g) none U ⊆ K := by
     intro q h
     rw [mem_realized] at h
@@ -2144,8 +2150,8 @@ theorem finite_boundary {g p N c m : Nat} (least : LeastMissing g p)
     (cases : (p=3 ∧ N=4) ∨ (p=5 ∧ N=12) ∨ (p=7 ∧ N=32) ∨
       (p=11 ∧ N=80) ∨ (p=13 ∧ N=192) ∨ (p=17 ∧ N=448) ∨
       (p=19 ∧ N=1024) ∨ (p=23 ∧ N=2304))
-    (small : g < 4*p^2*(N+1)) (hc : 10<c) (hm : 3≤m) (cg : c=m+g)
-    (lower : c≤2*m) (upper : 2*m≤c+2) (parent : ParentConstraint c m) :
+    (small : g < 4*p^2*(N+1)) (hc : 10 < c) (hm : 3 ≤ m) (cg : c=m+g)
+    (lower : c ≤ 2*m) (upper : 2*m ≤ c+2) (parent : ParentConstraint c m) :
     TriangleGoal c m ∨ ¬ OMA.S_opg_exact_colorings_of_graphs.P c m := by
   have hp : p < 29 ∧ 4*p^2*(N+1) = smallCut p := by
     rcases cases with h|h|h|h|h|h|h|h <;> obtain ⟨rfl,rfl⟩ := h <;> decide
@@ -2174,7 +2180,7 @@ private theorem triangle_refutes {c m : Nat} (goal : TriangleGoal c m) :
   exact Erickson.TriangleDirections.avoid_by_triangles hp odd hd hc left right reject
 
 private theorem small_configuration {g p : Nat} (least : LeastMissing g p)
-    (small : p<29) : ∃ (N : Nat) (_ : SieveParameters p N),
+    (small : p < 29) : ∃ (N : Nat) (_ : SieveParameters p N),
       (p=3 ∧ N=4) ∨ (p=5 ∧ N=12) ∨ (p=7 ∧ N=32) ∨ (p=11 ∧ N=80) ∨ (p=13 ∧ N=192) ∨ (p=17 ∧ N=448) ∨ (p=19 ∧ N=1024) ∨ (p=23 ∧ N=2304) := by
   rcases small_missing least small with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
   · exact ⟨4,configuration3,by decide⟩
@@ -2191,16 +2197,16 @@ witnesses eliminate every pair on the three boundary lines. -/
 theorem boundary_lines : OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1.H1 := by
   intro c m hc hm below near upper parent
   let g := c-m
-  have hg : 0<g := by dsimp [g]; omega
+  have hg : 0 < g := by dsimp [g]; omega
   have cg : c=m+g := by dsimp [g]; omega
-  have twice : 2*g≤c := by dsimp [g]; omega
-  have gm : g≤m := by dsimp [g]; omega
+  have twice : 2*g ≤ c := by dsimp [g]; omega
+  have gm : g ≤ m := by dsimp [g]; omega
   obtain ⟨p,least⟩ := exists_least_missing g hg
-  by_cases large_prime : 29≤p
+  by_cases large_prime : 29 ≤ p
   · obtain ⟨N,cfg,threshold⟩ := large_configuration hg least large_prime
     exact triangle_refutes (triangle_of_sieve least cfg threshold cg twice near gm)
   obtain ⟨N,cfg,cases⟩ := small_configuration least (by omega)
-  by_cases threshold : 4*p^2*(N+1)≤g
+  by_cases threshold : 4*p^2*(N+1) ≤ g
   · exact triangle_refutes (triangle_of_sieve least cfg threshold cg twice near gm)
   exact (finite_boundary least cases (by omega) hc hm cg near upper parent).elim
     triangle_refutes id

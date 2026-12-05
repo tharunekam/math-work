@@ -49,17 +49,17 @@ theorem realize_sieved_marker {c m g p N h : Nat} (hp : 3 ≤ p)
     (large : 4*p^2*(N+1) ≤ g) (g_to_c : 2*g ≤ c)
     (c_to_m : c ≤ 2*m) (g_to_m : g ≤ m) (hN : h < N) :
     let d := (c-1)%p + p*h
-    ∃ b L e : Nat, 0<L ∧ L%2=1 ∧ e≤5 ∧ d≤L ∧ d < m ∧ p∣c-1-d ∧
+    ∃ b L e : Nat, 0 < L ∧ L%2=1 ∧ e ≤ 5 ∧ d ≤ L ∧ d < m ∧ p∣c-1-d ∧
       b=3*L+e ∧ c=p*b+d+1 ∧ b+d+1 < m ∧ p*(L+e)+d+1 < m := by
   let r := (c-1)%p
   let d := r+p*h
-  change ∃ b L e : Nat, 0<L ∧ L%2=1 ∧ e≤5 ∧ d≤L ∧ d < m ∧ p∣c-1-d ∧
+  change ∃ b L e : Nat, 0 < L ∧ L%2=1 ∧ e ≤ 5 ∧ d ≤ L ∧ d < m ∧ p∣c-1-d ∧
     b=3*L+e ∧ c=p*b+d+1 ∧ b+d+1 < m ∧ p*(L+e)+d+1 < m
-  have pos : 0<p := by omega
-  have rlt : r<p := Nat.mod_lt _ pos
+  have pos : 0 < p := by omega
+  have rlt : r < p := Nat.mod_lt _ pos
   have step := Nat.mul_le_mul_left p (show h+1 ≤ N by omega)
   rw [Nat.mul_add, Nat.mul_one] at step
-  have dN : d<p*N := by dsimp [d]; omega
+  have dN : d < p*N := by dsimp [d]; omega
   have pN := Nat.mul_le_mul_right (p*N) hp
   have pp := Nat.mul_le_mul_right p hp
   have room : 4*(p*(p*N))+4*(p*p) ≤ g := by
@@ -72,27 +72,27 @@ theorem realize_sieved_marker {c m g p N h : Nat} (hp : 3 ≤ p)
   have dm : d < m := by omega
   let a := (c-1)/p
   have base : r+p*a=c-1 := Nat.mod_add_div _ _
-  have le : h≤a := by
+  have le : h ≤ a := by
     apply Nat.le_of_not_lt
     intro bad
     have lt := Nat.mul_lt_mul_of_pos_left bad pos
-    have dc : r+p*h<c := by dsimp [d] at dN; omega
+    have dc : r+p*h < c := by dsimp [d] at dN; omega
     omega
   let b := a-h
   have decomp : a=h+b := by dsimp [b]; omega
   rw [decomp,Nat.mul_add] at base
   have palette : c=p*b+d+1 := by dsimp [d]; omega
-  have b3 : 3≤b := by
+  have b3 : 3 ≤ b := by
     apply Nat.le_of_not_lt
     intro bad
-    have sm := Nat.mul_le_mul_left p (show b≤2 by omega)
+    have sm := Nat.mul_le_mul_left p (show b ≤ 2 by omega)
     rw [Nat.mul_comm p 2] at sm
     omega
   let L := 2*((b/3-1)/2)+1
   let e := b-3*L
   have odd : L%2=1 := by dsimp [L]; omega
   have divn : b=3*L+e := by dsimp [e,L]; omega
-  have extra : e≤5 := by dsimp [e,L]; omega
+  have extra : e ≤ 5 := by dsimp [e,L]; omega
   obtain ⟨markers,fewL,fewR⟩ := triangle_sizes hp large dN g_to_c c_to_m g_to_m palette divn extra
   exact ⟨b,L,e,by dsimp [L]; omega,odd,extra,markers,dm,⟨b,by omega⟩,divn,palette,fewL,fewR⟩
 

@@ -27,7 +27,7 @@ theorem large_configuration {g p : Nat} (positive : 0 < g)
     apply prime.coprime_iff_not_dvd.mpr
     intro bad
     rcases prime.dvd_mul.mp bad with two | hz
-    · have := Nat.le_of_dvd (by decide : 0<2) two
+    · have := Nat.le_of_dvd (by decide : 0 < 2) two
       omega
     · exact miss (hz.trans zG)
   let Q : Fin 4 → Nat := ![a,b,c,d]

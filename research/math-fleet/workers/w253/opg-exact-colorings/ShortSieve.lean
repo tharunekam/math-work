@@ -25,8 +25,8 @@ theorem avoid_candidates (k : Nat) (bad : Fin k → Fin (k+1) → Prop)
   omega
 
 /-- Invert an affine map on the finite residue set, using the surjectivity of a coprime multiplier. -/
-theorem initial_residue {p M : Nat} (pos : 0<M) (cop : p.Coprime M) (r m : Nat) :
-    ∃ h<M, Nat.ModEq M (r+p*h+2) m := by
+theorem initial_residue {p M : Nat} (pos : 0 < M) (cop : p.Coprime M) (r m : Nat) :
+    ∃ h < M, Nat.ModEq M (r+p*h+2) m := by
   change ∃ h, h < M ∧ (r+p*h+2)%M = m%M
   have onto (t : Nat) : ∃ h, h < M ∧ (p*h)%M=t%M :=
     Nat.exists_mul_mod_eq_of_coprime t cop pos.ne'
@@ -41,7 +41,7 @@ theorem initial_residue {p M : Nat} (pos : 0<M) (cop : p.Coprime M) (r m : Nat) 
   rw [hm, Nat.add_mod_mod, finish, Nat.add_mod_right]
 
 /-- Distinct indices below q give distinct residues modulo the auxiliary prime. -/
-theorem bad_unique {q p M r m h n : Nat} (prime : q.Prime) (size : n≤q)
+theorem bad_unique {q p M r m h n : Nat} (prime : q.Prime) (size : n ≤ q)
     (qp : ¬q∣p) (qM : ¬q∣M) (i j : Fin n)
     (hi : Nat.ModEq q (r+p*(h+M*i.val)+1) m)
     (hj : Nat.ModEq q (r+p*(h+M*j.val)+1) m) : i=j := by
