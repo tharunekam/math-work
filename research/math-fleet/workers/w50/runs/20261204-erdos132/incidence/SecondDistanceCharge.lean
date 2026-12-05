@@ -1,3 +1,4 @@
+import MiddleDegreeArithmetic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
@@ -11,7 +12,7 @@ theorem at_vertex {outer inner sent received : ℕ}
     (middle : outer ≤ sent + 2) (path_degree : sent + received ≤ 2)
     (receives : 0 < received → inner = 0) :
     2 * outer + inner + received ≤ 6 + sent := by
-  omega
+  exact MiddleDegreeArithmetic.at_vertex outer_four inner_two three four middle path_degree receives
 
 theorem outer_count {α : Type*} (S : Finset α) (outer inner sent received : α → ℕ)
     (bounds : ∀ v ∈ S, outer v ≤ 4 ∧ inner v ≤ 2 ∧ (outer v = 3 → inner v ≤ 1)
@@ -40,8 +41,8 @@ theorem total_count {α : Type*} (S : Finset α) (outer inner sent received : α
     (inner_degree : (∑ v ∈ S, inner v) = 2 * innerCount)
     (all_edges : directedEdges = (∑ v ∈ S, outer v) + 2 * (∑ v ∈ S, inner v)) :
     directedEdges ≤ 3 * (S.card + innerCount) := by
-  have h := outer_count S outer inner sent received bounds balance
-  omega
+  exact MiddleDegreeArithmetic.sum_bound (outer_count S outer inner sent received bounds balance)
+    inner_degree all_edges
 
 #print axioms Erdos132.SecondDistanceCharge.total_count
 end Erdos132.SecondDistanceCharge
