@@ -31,13 +31,25 @@ theorem conference_of_saturated_edges (B : ℕ) (hB : 0 < B)
   have hreg' := hreg.compl
   rw [hdeg] at hreg'
   have hi : ((Gᶜ).neighborFinset v ∩ (Gᶜ).neighborFinset w).card = B - 1 := by
-    simpa only [← Set.toFinset_card, commonNeighbors, Set.toFinset_inter, ← neighborFinset_def]
-      using hblue v w hedge
+    let vertices := Gᶜ.neighborFinset v ∩ Gᶜ.neighborFinset w
+    let e : ↥vertices ≃ Gᶜ.commonNeighbors v w :=
+      { toFun := fun x => ⟨x.1, by
+          have hx := x.2
+          change x.1 ∈ Gᶜ.neighborFinset v ∩ Gᶜ.neighborFinset w at hx
+          simpa only [Finset.mem_inter, mem_neighborFinset] using hx⟩
+        invFun := fun x => ⟨x.1, by
+          change x.1 ∈ Gᶜ.neighborFinset v ∩ Gᶜ.neighborFinset w
+          simpa only [Finset.mem_inter, mem_neighborFinset] using
+            (show Gᶜ.Adj v x.1 ∧ Gᶜ.Adj w x.1 from x.2)⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl }
+    exact (Fintype.card_coe vertices).symm.trans ((Fintype.card_congr e).trans (hblue v w hedge))
   have hu := Finset.card_union_add_card_inter ((Gᶜ).neighborFinset v) ((Gᶜ).neighborFinset w)
   rw [hi, card_neighborFinset_eq_degree, card_neighborFinset_eq_degree,
     hreg'.degree_eq v, hreg'.degree_eq w] at hu
   have hcount := opposite_common_count hedge
-  rw [compl_compl] at hcount
+  have hsame : Gᶜᶜ.commonNeighbors v w = G.commonNeighbors v w := by rw [compl_compl]
+  have hc := Fintype.card_congr (Equiv.setCongr hsame)
   omega
 
 #print axioms opposite_common_count

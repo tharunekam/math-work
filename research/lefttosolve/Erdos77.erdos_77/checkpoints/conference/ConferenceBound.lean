@@ -23,6 +23,7 @@ def triples (f : V → V → V → ℤ) : ℤ := ∑ i, ∑ j, ∑ k, f i j k
 
 private def delta (i j : V) : ℤ := if i = j then 1 else 0
 
+omit [Fintype V] in
 private theorem sign_symm (G : SimpleGraph V) [DecidableRel G.Adj] (i j : V) :
     edgeSign G j i = edgeSign G i j := by
   simp [edgeSign, eq_comm, SimpleGraph.adj_comm]
@@ -35,12 +36,16 @@ private theorem triangle_cell (G : SimpleGraph V) [DecidableRel G.Adj] (i j k : 
   rw [sign_symm G i j, sign_symm G i k, sign_symm G j k]
   by_cases e : i = j <;> by_cases f : i = k <;> by_cases g : j = k <;>
     by_cases a : G.Adj i j <;> by_cases b : G.Adj i k <;> by_cases c : G.Adj j k <;>
-    norm_num [triangle, completions, edgeSign, delta, SimpleGraph.compl_adj, *] at *
+    subst_vars <;> first
+    | (solve | simp_all [triangle, completions, edgeSign, delta, SimpleGraph.compl_adj, SimpleGraph.adj_comm, eq_comm])
+    | (simp_all [triangle, completions, edgeSign, delta, SimpleGraph.compl_adj, SimpleGraph.adj_comm, eq_comm] <;> norm_num)
 
+omit [DecidableEq V] in
 private theorem triples_add (f g : V → V → V → ℤ) :
     triples (fun i j k => f i j k + g i j k) = triples f + triples g := by
   simp [triples, Finset.sum_add_distrib]
 
+omit [DecidableEq V] in
 private theorem triples_mul (c : ℤ) (f : V → V → V → ℤ) :
     triples (fun i j k => c * f i j k) = c * triples f := by
   simp [triples, Finset.mul_sum]
@@ -48,15 +53,22 @@ private theorem triples_mul (c : ℤ) (f : V → V → V → ℤ) :
 private theorem sum_delta (i : V) : ∑ j : V, delta i j = 1 := by
   simp [delta]
 
+omit [DecidableEq V] in
 private theorem centered (s : V → V → ℤ) :
     triples (fun i j k => s i j * s i k) = ∑ i, (∑ j, s i j) ^ 2 := by
-  simp [triples, pow_two, Finset.sum_mul, Finset.mul_sum]
+  unfold triples
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [pow_two, Finset.sum_mul]
+  exact Finset.sum_congr rfl (fun j _ => (Finset.mul_sum ..).symm)
 
+omit [DecidableEq V] in
 private theorem centered_second (s : V → V → ℤ) :
     triples (fun i j k => s j i * s j k) = ∑ i, (∑ j, s i j) ^ 2 := by
   rw [← centered]
   exact Finset.sum_comm
 
+omit [DecidableEq V] in
 private theorem centered_third (s : V → V → ℤ) :
     triples (fun i j k => s k i * s k j) = ∑ i, (∑ j, s i j) ^ 2 := by
   rw [← centered_second]
@@ -73,15 +85,15 @@ theorem triangle_identity (G : SimpleGraph V) [DecidableRel G.Adj] :
     funext (fun k => triangle_cell G i j k))))
   simp only [triples_add, triples_mul, centered, centered_second, centered_third] at eqn
   have da : triples (fun i j (_ : V) => delta i j) = (Fintype.card V : ℤ) ^ 2 := by
-    simp [triples, nsmul_eq_mul, ← Finset.mul_sum, sum_delta, pow_two]
+    simp [triples, ← Finset.mul_sum, sum_delta, pow_two]
   have db : triples (fun i (_ : V) k => delta i k) = (Fintype.card V : ℤ) ^ 2 := by
-    simp [triples, nsmul_eq_mul, sum_delta, pow_two]
+    simp [triples, sum_delta, pow_two]
   have dc : triples (fun (_ : V) j k => delta j k) = (Fintype.card V : ℤ) ^ 2 := by
-    simp [triples, nsmul_eq_mul, sum_delta, pow_two]
+    simp [triples, sum_delta, pow_two]
   have de : triples (fun i j k : V => delta i j * delta j k) = (Fintype.card V : ℤ) := by
     simp [triples, ← Finset.mul_sum, sum_delta]
   have ones : triples (fun _ _ _ : V => (1 : ℤ)) = (Fintype.card V : ℤ) ^ 3 := by
-    simp [triples, nsmul_eq_mul, pow_succ, mul_assoc]
+    simp [triples, pow_succ, mul_assoc]
   rw [da, db, dc, de, ones] at eqn
   linarith only [eqn]
 
@@ -111,15 +123,17 @@ theorem triangle_upper (G : SimpleGraph V) [DecidableRel G.Adj] {k : ℕ} (hk : 
     · simp only [delta, if_neg e, sub_zero, mul_one]
       by_cases h : G.Adj i j
       · rw [completions, if_pos h]
+        dsimp only [b]
         exact_mod_cast pair_cap G hk hG hC h
       · have hc : Gᶜ.Adj i j := ⟨e, h⟩
         rw [completions, if_neg h, if_pos hc]
+        dsimp only [b]
         exact_mod_cast pair_cap Gᶜ hk hC (by simpa using hG) hc
   calc
     _ ≤ ∑ i : V, ∑ j : V, b * (1 - delta i j) :=
       Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => cap i j))
     _ = _ := by
-      simp [← Finset.mul_sum, Finset.sum_sub_distrib, sum_delta, nsmul_eq_mul, b]
+      simp [← Finset.mul_sum, Finset.sum_sub_distrib, sum_delta, b]
       <;> ring
 
 /-- A two-edge scale bound for an actual Ramsey avoider of order at least two. -/
@@ -144,13 +158,16 @@ theorem avoider_order_le (G : SimpleGraph V) [DecidableRel G.Adj] {k : ℕ} (hk 
     N ^ 3 + 5 * N + 3 * ∑ i : V, (∑ j : V, edgeSign G i j) ^ 2 at he
   have hs : 0 ≤ ∑ i : V, (∑ j : V, edgeSign G i j) ^ 2 :=
     Finset.sum_nonneg (fun i _ => sq_nonneg _)
-  have hN' : 2 ≤ N := by exact_mod_cast hN
+  have hN' : 2 ≤ N := by
+    dsimp only [N]
+    exact_mod_cast hN
   have p : 0 < N * (N - 1) := mul_pos (by omega) (by omega)
   have hfinal : N ≤ 4 * (R : ℤ) + 1 := by
     apply le_of_not_gt
     intro hn
     have hp := mul_pos p (sub_pos.mpr hn)
     nlinarith only [hu, he, hs, hp]
+  dsimp only [N, R] at hfinal
   exact_mod_cast hfinal
 
 /-- Consequence at the exact critical order. -/
