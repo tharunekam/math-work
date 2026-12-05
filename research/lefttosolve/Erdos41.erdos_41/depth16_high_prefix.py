@@ -14,6 +14,7 @@ def main():
     parser.add_argument('stage', type=Path)
     parser.add_argument('--start', type=int, default=0)
     parser.add_argument('--count', type=int, default=96)
+    parser.add_argument('--incumbent-file',type=Path,help='verified upper-witness receipt containing a row')
     args=parser.parse_args()
     args.stage.mkdir(parents=True,exist_ok=True)
     threshold=Fraction(7,10)
@@ -34,6 +35,12 @@ def main():
     total=0
     records=[]
     witness=None
+    if args.incumbent_file is not None:
+        witness=json.loads(args.incumbent_file.read_text())['row']
+        assert len(witness)==16 and witness==sorted(set(witness)) and witness[0]==0 and b3(witness)
+        best=cost(witness)
+        assert best<threshold
+    initial_witness=witness
     started=time.monotonic()
     for i in range(args.start,min(args.start+args.count,len(pool))):
         root=pool[i]
@@ -49,7 +56,8 @@ def main():
             print('WITNESS',i,best,s,flush=True)
         records.append({'index':i,'seed':root,'visited':n})
         receipt={'scope':'selected five-prefix subtrees outside the strict 13/20 pool',
-                 'strict_initial_bound':str(threshold),'pool_size':len(pool),
+                 'seed_pool_strict_bound':str(threshold),'initial_witness':initial_witness,
+                 'strict_initial_bound':str(cost(initial_witness) if initial_witness else threshold),'pool_size':len(pool),
                  'pool_sha256':sha256(b''.join(map(bytes,pool))).hexdigest(),
                  'search_source_sha256':sha256(source.encode()).hexdigest(),
                  'range':[args.start,i+1],'nodes':total,'bound':str(best),'row':witness,
