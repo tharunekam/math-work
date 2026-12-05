@@ -1,0 +1,53 @@
+name: W102 checkpoint continuation
+run-name: ${{ github.event.head_commit.message }}
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/continuation-control/requests/**/*.json'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  admit:
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, '[w102-checkpoint] ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      kind: ${{ steps.request.outputs.kind }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - id: request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/lefttosolve/mo-460505/w102/bare-gluing/continuation-control/resume.py validate
+  wave_1:
+    needs: [admit]
+    if: needs.admit.result == 'success'
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: ${{ needs.admit.outputs.kind }}
+  wave_2:
+    needs: [admit, wave_1]
+    if: needs.wave_1.outputs.more == 'true'
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: ${{ needs.admit.outputs.kind }}
+  wave_3:
+    needs: [admit, wave_2]
+    if: needs.wave_2.outputs.more == 'true'
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: ${{ needs.admit.outputs.kind }}
+  wave_4:
+    needs: [admit, wave_3]
+    if: needs.wave_3.outputs.more == 'true'
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: ${{ needs.admit.outputs.kind }}
