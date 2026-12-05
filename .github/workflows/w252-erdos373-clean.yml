@@ -26,12 +26,12 @@ jobs:
         run: |
           set -euo pipefail
           manifest=evidence/research/math-fleet/workers/w252/verification/clean-source.json
-          jq -e '(.base|test("^[0-9a-f]{40}$")) and (.commit|test("^[0-9a-f]{40}$")) and (.sha256|test("^[0-9a-f]{64}$"))' "$manifest"
-          jq -r '"base=" + .base,"commit=" + .commit,"sha256=" + .sha256' "$manifest" >> "$GITHUB_OUTPUT"
-      - name: Check out the clean fork commit
+          jq -e '(.base|test("^[0-9a-f]{40}$")) and ((.commit // .base)|test("^[0-9a-f]{40}$")) and (.tree|test("^[0-9a-f]{40}$")) and (.sha256|test("^[0-9a-f]{64}$"))' "$manifest"
+          jq -r '"base=" + .base,"commit=" + (.commit // .base),"sha256=" + .sha256,"tree=" + .tree,"rebuild=" + ((.commit == null)|tostring),"repo=" + (if .commit then "tharunekam/open-math-agents" else "lefttosolve2/open-math-agents" end)' "$manifest" >> "$GITHUB_OUTPUT"
+      - name: Check out the fork commit or its exact upstream parent
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: tharunekam/open-math-agents
+          repository: ${{ steps.source.outputs.repo }}
           ref: ${{ steps.source.outputs.commit }}
           fetch-depth: 2
           path: canonical
@@ -47,6 +47,8 @@ jobs:
         id: formal
         env:
           BASE: ${{ steps.source.outputs.base }}
+          REBUILD: ${{ steps.source.outputs.rebuild }}
+          EXPECTED_TREE: ${{ steps.source.outputs.tree }}
           SUBMISSION: ${{ steps.source.outputs.commit }}
           PROOF_SHA256: ${{ steps.source.outputs.sha256 }}
         run: |
@@ -54,8 +56,19 @@ jobs:
           mkdir -p results
           proof=proofs/Erdos373.erdos_373.variants.maximal_solution.R1.H2.R2.H1.lean
           test "$(git -C canonical rev-parse HEAD)" = "$SUBMISSION"
-          test "$(git -C canonical rev-parse HEAD^)" = "$BASE"
-          git -C canonical diff --name-status HEAD^ HEAD | tee results/diff.tsv
+          if [[ "$REBUILD" == true ]]; then
+            test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+            mkdir -p canonical/proofs
+            cp "evidence/research/math-fleet/workers/w252/$proof" "canonical/$proof"
+            git -C canonical add --sparse -- "$proof"
+            test "$(git -C canonical write-tree)" = "$EXPECTED_TREE"
+            git -C canonical diff --cached --name-status | tee results/diff.tsv
+          else
+            test "$(git -C canonical rev-parse HEAD^)" = "$BASE"
+            test "$(git -C canonical rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+            git -C canonical diff --name-status HEAD^ HEAD | tee results/diff.tsv
+          fi
+          printf '%s\n' "$EXPECTED_TREE" > results/source-tree.txt
           test "$(cat results/diff.tsv)" = "$(printf 'A\t%s' "$proof")"
           (cd canonical && echo "$PROOF_SHA256  $proof" | sha256sum -c)
           pin=$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)
