@@ -8,7 +8,7 @@ The integer ρ+1 is prime to M, since ρ has odd order on K. For x∈K let u,v b
 
     xλ=(z+λ)^(ρ+1)/V,      xλ+1=(z+λ+1)^(ρ+1)/V.
 
-All four xλ are distinct. Their common D-power derivative is (z^(ρ³)+z+1)/V^D by (ρ+1)D=ρ³+1. Thus every actual output of F(x)=x^D+(x+1)^D on K has at least four ground inputs. The g=4 differential spectrum of the Kasami function is also a special case of Hertel, “On the differential uniformity of power functions” (2005), Theorem 1, https://eprint.iacr.org/2005/436.
+All four xλ are distinct. Their common D-power derivative is (z^(ρ³)+z+1)/V^D by (ρ+1)D=ρ³+1. Thus every actual output of F(x)=x^D+(x+1)^D on K has at least four ground inputs. The g=4 differential spectrum of the Kasami function is also a special case of Doreen Hertel, “A Note on the Kasami Power Function” (2005), Theorem 1, https://eprint.iacr.org/2005/436.
 
 If g=gcd(b−1,M)>1, the radial norm theorem in runs/norm-trace-census/THEOREM.md gives Δ≥g²+1. In particular every even a is excluded because b≡1 mod 3. Otherwise, for a ground parameter x and y=F(x)^(2^a), set s=F(x)^(2^a/(b−1)) using the inverse modulo M at nonzero F(x). If Tr_K(s)=1 then n=s² has trace one and n^h=y. Each root ξ of ξ²+ξ=n belongs to L outside K, with ξ^(2^m)=ξ+1 and N(ξ)=N(ξ+1)=n, giving the same output y. The four original ground inputs and these two nonground inputs yield Δ≥6. All computations in the accompanying certificates use the raw Kasami derivative on the actual ground inputs.
 
