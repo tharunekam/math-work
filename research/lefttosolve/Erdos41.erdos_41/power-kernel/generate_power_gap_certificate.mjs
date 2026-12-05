@@ -1,2 +1,90 @@
-function make(maxLeaf){const T=22,cache=new Map();function grow(k,d,s){const key=k+'/'+d+'/'+s;if(cache.has(key))return cache.get(key);const kids=[];const uniq=new Set();if(k){for(let e=d;e<T;e++){if(2n*BigInt(k)*2n**BigInt(e)<=(s<0n?-s:s)*3n**BigInt(e-d))break;for(const sg of [-1n,1n]){const v=s*3n**BigInt(e-d)+sg*2n**BigInt(e);const ck=e+'/'+v;if(v&& !uniq.has(ck)){kids.push(grow(k-1,e,v));uniq.add(ck)}}}}const a={k,d,s,kids,n:1+kids.reduce((t,v)=>t+v.n,0)};cache.set(key,a);return a}const root=grow(5,0,1n);let out='module\nprelude\npublic import PowerGapDefs\n\n@[expose] public section\nnamespace Erdos41.PowerGapCertificate\nopen PowerGapTable\n\n',used=0;const seen=new Map();const signed=x=>x<0n?'('+x+')':String(x);function emit(a){if(seen.has(a))return seen.get(a);const keys=a.n>maxLeaf?a.kids.map(emit):[];const name='node'+used++;seen.set(a,name);out+=`private theorem ${name} : table ${a.k} ${a.d} ${signed(a.s)}=true := by\n`;if(!keys.length){out+='  decide +kernel\n\n';return name}const list=a.kids.map(z=>`(${z.d},${signed(z.s)})`).join(',');out+=`  apply combine ${a.k-1} ${a.d} ${signed(a.s)} [${list}] (by decide +kernel)\n  intro v hv\n  simp only [List.mem_cons,List.not_mem_nil,or_false] at hv\n  rcases hv with ${keys.map(()=> 'rfl').join('|')}\n`;for(const v of keys)out+=`  · exact ${v}\n`;out+='\n';return name}const final=emit(root);out+=`theorem root : table 5 0 1=true := ${final}\n\nend Erdos41.PowerGapCertificate\n#print axioms Erdos41.PowerGapCertificate.root\n`;return {out,used,n:root.n,states:cache.size}}
-process.stdout.write(make(35).out);
+// Regenerate PowerGapCertificate.lean without trusting the generation script.
+// The pinned kernel separately checks the local child list, all arithmetic
+// comparisons, and the assembled result at every generated declaration.
+
+function buildTree() {
+  const horizon = 22;
+  const cache = new Map();
+
+  function visit(remaining, gap, numerator) {
+    const key = [remaining, gap, numerator].join('/');
+    if (cache.has(key)) return cache.get(key);
+
+    const children = [];
+    const distinct = new Set();
+    const absolute = numerator < 0n ? -numerator : numerator;
+
+    if (remaining > 0) {
+      for (let nextGap = gap; nextGap < horizon; ++nextGap) {
+        const powerOfTwo = 2n ** BigInt(nextGap);
+        const lift = 3n ** BigInt(nextGap - gap);
+        if (2n * BigInt(remaining) * powerOfTwo <= absolute * lift) break;
+
+        for (const sign of [-1n, 1n]) {
+          const childNumerator = numerator * lift + sign * powerOfTwo;
+          const childKey = [nextGap, childNumerator].join('/');
+          if (childNumerator === 0n || distinct.has(childKey)) continue;
+          distinct.add(childKey);
+          children.push(visit(remaining - 1, nextGap, childNumerator));
+        }
+      }
+    }
+
+    const count = 1 + children.reduce((total, child) => total + child.count, 0);
+    const node = {remaining, gap, numerator, children, count};
+    cache.set(key, node);
+    return node;
+  }
+
+  const root = visit(5, 0, 1n);
+  if (root.count !== 3779 || cache.size !== 2251) {
+    throw Error('unexpected gap search tree');
+  }
+  return root;
+}
+
+function render(root) {
+  let output = 'module\nprelude\npublic import PowerGapDefs\n\n' +
+    '@[expose] public section\nnamespace Erdos41.PowerGapCertificate\n' +
+    'open PowerGapTable\n\n';
+  let nextId = 0;
+  const names = new Map();
+  const literal = value => value < 0n ? '(' + value + ')' : String(value);
+
+  function emit(node) {
+    if (names.has(node)) return names.get(node);
+
+    // Small subtrees reduce directly. Larger ones reuse the preceding local theorems and check
+    // their complete list of child labels at this node.
+    const reuse = node.count > 35 ? node.children.map(emit) : [];
+    const name = 'node' + nextId++;
+    names.set(node, name);
+    const args = node.remaining + ' ' + node.gap + ' ' + literal(node.numerator);
+    output += 'private theorem ' + name + ' : table ' + args + '=true := by\n';
+
+    if (reuse.length === 0) {
+      output += '  decide +kernel\n\n';
+      return name;
+    }
+
+    const labels = node.children.map(child =>
+      '(' + child.gap + ',' + literal(child.numerator) + ')'
+    ).join(',');
+    output += '  apply combine ' + (node.remaining-1) + ' ' + node.gap +
+      ' ' + literal(node.numerator) + ' [' + labels + '] (by decide +kernel)\n';
+    output += '  intro v hv\n';
+    output += '  simp only [List.mem_cons,List.not_mem_nil,or_false] at hv\n';
+    output += '  rcases hv with ' + reuse.map(() => 'rfl').join('|') + '\n';
+    for (const childName of reuse) output += '  · exact ' + childName + '\n';
+    output += '\n';
+    return name;
+  }
+
+  const rootName = emit(root);
+  output += 'theorem root : table 5 0 1=true := ' + rootName + '\n\n';
+  output += 'end Erdos41.PowerGapCertificate\n';
+  output += '#print axioms Erdos41.PowerGapCertificate.root\n';
+  return output;
+}
+
+process.stdout.write(render(buildTree()));
