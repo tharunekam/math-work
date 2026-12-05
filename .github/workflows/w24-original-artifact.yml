@@ -1,0 +1,41 @@
+name: Preserve the original W24 full-kernel artifact
+'on':
+  push:
+    branches: [repair/w24-physical-mean-20261205]
+    paths: ['.github/workflows/w24-original-artifact.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/lefttosolve/arxiv-2602.07563/lean/QueuePhysicalExactMean.lean
+            research/math-fleet/workers/w119/w24-moments/check_archive.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify and preserve the original bytes of job 145669771470
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/w24"
+          cp research/lefttosolve/arxiv-2602.07563/lean/QueuePhysicalExactMean.lean "$RUNNER_TEMP/w24/"
+          cp research/math-fleet/workers/w119/w24-moments/check_archive.py "$RUNNER_TEMP/w24/"
+          cd "$RUNNER_TEMP/w24"
+          gh api repos/tharunekam/math-work/actions/artifacts/15933899591/zip > original.zip
+          python3 check_archive.py original.zip a6555cb20903ece93898fc266f01c41839b315fdb8008c06f1aec106d3a00ed1
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          original = Path("original.zip").read_bytes()
+          assert len(original) == 271940
+          for i in range(0, len(original), 6000):
+              print(f"W24_ARCHIVE_{i//6000:03d}=" + base64.b64encode(original[i:i+6000]).decode())
+          PY
