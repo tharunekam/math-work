@@ -1,0 +1,50 @@
+namespace W40BoundPairs
+open W40PackedBoard W40SharedWorlds W40Joint W40Coloring W40Reflection W40PairData W40FullPairs
+def Passed := ∀ (i : Nat), i < 1899 → ∀ {h : Coloring}, Holds h (cube (left (record i))) →
+  Holds (mirror h) (cube (right (record i))) → Target h
+
+theorem pair_target {i : Nat} (lower : i<1899) (passed : Passed) {h : Coloring}
+    (a : Holds h (cube (left (record i)))) (b : Holds (mirror h) (cube (right (record i)))) : Target h :=
+  passed i lower a b
+
+theorem solved : Passed := by
+  intro i lo h a b pk c1 c2 c3 c4
+  apply Classical.byContradiction
+  intro no
+  let v := fun n => W40Rules.atomValue h (W40GuardedRows.decode n)
+  have rules : ∀ j, modelsClause v (read j) := tableModels audited pk no (W40Rules.fixedUnits_hold c1 c2 c3 c4)
+  have mem : regionAt i ∈ members := List.mem_map.mpr ⟨i,List.mem_range.mpr lo,rfl⟩
+  have assignment : holds v (regionAt i) := W40SharedGeometry.compatible _ a b
+  obtain ⟨world,_,inside,fit⟩ := select_world members mem assignment 0
+  have initial := W40BoundarySource.good v world fit
+  have next0 := WaveTransfer0.transfer rules initial
+  have next1 := WaveTransfer1.transfer rules next0
+  have next2 := WaveTransfer2.transfer rules next1
+  have next3 := WaveTransfer3.transfer rules next2
+  have next4 := WaveTransfer4.transfer rules next3
+  have next5 := WaveTransfer5.transfer rules next4
+  have next6 := WaveTransfer6.transfer rules next5
+  have next7 := WaveTransfer7.transfer rules next6
+  have next8 := WaveTransfer8.transfer rules next7
+  have next9 := WaveTransfer9.transfer rules next8
+  have next10 := WaveTransfer10.transfer rules next9
+  have next11 := WaveTransfer11.transfer rules next10
+  have next12 := WaveTransfer12.transfer rules next11
+  have next13 := WaveTransfer13.transfer rules next12
+  have next14 := WaveTransfer14.transfer rules next13
+  have next15 := WaveTransfer15.transfer rules next14
+  have next16 := WaveTransfer16.transfer rules next15
+  have next17 := WaveTransfer17.transfer rules next16
+  have next18 := WaveTransfer18.transfer rules next17
+  have next19 := WaveTransfer19.transfer rules next18
+  have next20 := WaveTransfer20.transfer rules next19
+  have next21 := WaveTransfer21.transfer rules next20
+  have clear := conflicts_clear next21 1040
+  rw [W40BoundarySink.conflicts.down] at clear
+  have bound : world < 17329 := by simpa only [Nat.zero_add,W40TrieGlobalInitial.width] using inside
+  have bit : ((1 <<< 17329)-1 : Nat).testBit world = true := by
+    change ((2^17329-1 : Nat)).testBit world = true
+    simpa only [Nat.testBit_two_pow_sub_one,decide_eq_true_eq] using bound
+  simp only [bit] at clear
+end W40BoundPairs
+#print axioms W40BoundPairs.solved
