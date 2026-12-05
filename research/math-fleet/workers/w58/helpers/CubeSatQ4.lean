@@ -30,17 +30,17 @@ def prefixCount (missing : Nat → Bool) : Nat → Nat
 
 inductive Slot where
   | edge (i : Nat)
-  | prefix (length threshold : Nat)
+  | atLeast (length threshold : Nat)
   deriving DecidableEq, Inhabited
 
 def Slot.value (missing : Nat → Bool) : Slot → Bool
   | .edge i => missing i
-  | .prefix n t => decide (t ≤ prefixCount missing n)
+  | .atLeast n t => decide (t ≤ prefixCount missing n)
 
 inductive Rule where
   | square (i j x : Nat)
   | emptyEdge (e : Nat)
-  | first (i : Nat)
+  | newMissing (i : Nat)
   | carry (i t : Nat)
   | increment (i t : Nat)
   | limit
@@ -49,10 +49,10 @@ inductive Rule where
 def Rule.clause (n target : Nat) : Rule → List (Slot × Bool)
   | .square i j x => (face n i j x).map fun e => (.edge e, true)
   | .emptyEdge e => [(.edge e, true)]
-  | .first i => [(.edge i, false), (.prefix (i+1) 1, true)]
-  | .carry i t => [(.prefix i t, false), (.prefix (i+1) t, true)]
-  | .increment i t => [(.edge i, false), (.prefix i t, false), (.prefix (i+1) (t+1), true)]
-  | .limit => [(.prefix (edges n) (edges n - target + 1), false)]
+  | .newMissing i => [(.edge i, false), (.atLeast (i+1) 1, true)]
+  | .carry i t => [(.atLeast i t, false), (.atLeast (i+1) t, true)]
+  | .increment i t => [(.edge i, false), (.atLeast i t, false), (.atLeast (i+1) (t+1), true)]
+  | .limit => [(.atLeast (edges n) (edges n - target + 1), false)]
 
 def Rule.legalAt (n : Nat) : Rule → Bool
   | .square i j x => legal n i j x
@@ -70,7 +70,7 @@ theorem rule_holds (n target : Nat) (missing : Nat → Bool)
   | emptyEdge e =>
       have hm : e ∈ face n 0 1 0 := by simpa [Rule.legalAt] using hr
       simp [Rule.clause, Slot.value, he e hm]
-  | first i =>
+  | newMissing i =>
       cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h] <;> omega
   | carry i t =>
       cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h] <;> omega
@@ -85,12 +85,12 @@ def offset (k : Nat) : Nat → Nat
 
 def number (n target : Nat) : Slot → Nat
   | .edge e => e
-  | .prefix i t => edges n + offset (edges n - target + 1) (i-1) + (t-1)
+  | .atLeast i t => edges n + offset (edges n - target + 1) (i-1) + (t-1)
 
 def slots (n target : Nat) : Array Slot :=
   let E := edges n
   ((List.range E).map Slot.edge ++ (List.range E).flatMap fun i =>
-    (List.range (min (i+1) (E-target+1))).map fun t => Slot.prefix (i+1) (t+1)).toArray
+    (List.range (min (i+1) (E-target+1))).map fun t => Slot.atLeast (i+1) (t+1)).toArray
 
 def rules (n target : Nat) : List Rule :=
   let E := edges n
@@ -102,7 +102,7 @@ def rules (n target : Nat) : List Rule :=
   let counter := (List.range E).flatMap fun i =>
     (List.range (min (i+1) (E-target+1))).flatMap fun t =>
       (if t+1 ≤ i then [Rule.carry i (t+1)] else []) ++
-      [if t=0 then Rule.first i else Rule.increment i t]
+      [if t=0 then Rule.newMissing i else Rule.increment i t]
   faces ++ counter ++ [Rule.limit]
 
 def literal (n target : Nat) (l : Slot × Bool) : Nat × Bool := (number n target l.1, l.2)
