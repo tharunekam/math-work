@@ -114,18 +114,19 @@ theorem choose_avoiding_columns {X R : Family m} {n : ℕ} (hn : 0<n)
     have val := basis.2.2 d rel t ht
     simp [d] at val
   · intro f hf
+    have hfS : Supported S f := hf
     obtain ⟨w,⟨support,rep⟩,unique⟩ := basis.unique_coordinates f
     refine ⟨w,⟨support,?_⟩,?_⟩
     · intro s hs
       have eq := rep s
       change eval (projected X) J w s = eval (projected X) S f s at eq
-      simpa only [eval_projected,if_neg hs,mask_eq support,mask_eq hf] using eq
+      simpa only [eval_projected,if_neg hs,mask_eq support,mask_eq hfS] using eq
     · rintro u ⟨hu,same⟩
       apply unique u
       refine ⟨hu,?_⟩
       intro s
       change eval (projected X) J u s = eval (projected X) S f s
-      rw [eval_projected,eval_projected,mask_eq hu,mask_eq hf]
+      rw [eval_projected,eval_projected,mask_eq hu,mask_eq hfS]
       by_cases hs : s ∈ X
       · simp [hs]
       · simpa [hs] using same s hs
