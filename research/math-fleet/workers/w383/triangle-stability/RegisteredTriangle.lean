@@ -1,5 +1,5 @@
 import FormalConjectures.Other.Rule30
-import BandCounting
+import UniformTriangle
 
 namespace Rule30
 
@@ -17,6 +17,15 @@ theorem triangle_white_excess (K : Nat) :
   change decide (j=0)=false
   simp [ne_of_lt hj]
 
+theorem triangle_white_excess_at_explicit_threshold (K N : Nat)
+    (large : Rule30TriangleUniform.threshold K≤N) :
+    2*N^2+K*N≤5*Rule30TriangleSum.mass state N := by
+  apply Rule30TriangleUniform.triangle_uniform K N large state (fun _ _=>rfl)
+  intro j hj
+  change decide (j=0)=false
+  simp [ne_of_lt hj]
+
 end Rule30
 #print axioms Rule30.triangle_defects_diverge
 #print axioms Rule30.triangle_white_excess
+#print axioms Rule30.triangle_white_excess_at_explicit_threshold

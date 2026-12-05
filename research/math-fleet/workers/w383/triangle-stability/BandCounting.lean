@@ -39,7 +39,7 @@ private theorem win_total (f : Nat → Nat) (n : Nat) : win f 0 n=totalN f n := 
 
 def slab (D : Nat → Nat → Nat) (R H : Nat) := totalN (fun t=>win (D t) R H)
 
-private theorem one_band (f : Nat → Nat) (A p : Nat)
+theorem one_band (f : Nat → Nat) (A p : Nat)
     (hit : ∀t, A≤t → 1≤f t+f (t+p)) (N : Nat) :
     N≤2*totalN f N+A+p := by
   have aux (n : Nat) : n≤win f A n+win f (A+p) n := by
@@ -123,7 +123,7 @@ private theorem clipped_le (x : Nat → Int → Bool) (t H : Nat) :
   change spanN f (a+1) n≤spanN f a (2*t+1)
   omega
 
-private theorem slab_in_cone (x : Nat → Int → Bool) (H N : Nat) :
+theorem slab_in_cone (x : Nat → Int → Bool) (H N : Nat) :
     slab (clipped x) 0 H N≤defects x N := by
   induction N with
   | zero => rfl

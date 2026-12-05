@@ -39,10 +39,10 @@ private theorem clock_power (v : Nat → Nat → Bool) (n : Nat) :
     · exact ⟨e,(clock_keep keep).trans eq⟩
     · exact ⟨e+1,by rw [clock_jump keep,eq,Nat.pow_succ,Nat.mul_comm]⟩
 
-theorem eventual_band (x : Nat → Int → Bool)
+theorem bounded_band (x : Nat → Int → Bool)
     (law : ∀ t z, x (t+1) z=FourStrip.rule (x t (z-1)) (x t z) (x t (z+1)))
     (left : ∀z : Int, z<0 → x 0 z=false) (R : Nat) :
-    ∃ h A : Nat, ∀ t, A≤t → ∃ i, i≤2*h ∧
+    ∃ h : Nat, h≤2^(R+8) ∧ ∀ t, (R+8)*h≤t → ∃ i, i≤2*h ∧
       (defect (moving x t) (R+i)≠0 ∨ defect (moving x (t+h)) (R+i)≠0) := by
   let v:=padded x
   let n:=R+8
@@ -52,7 +52,7 @@ theorem eventual_band (x : Nat → Int → Bool)
   have p:=prefix_bound v base (padded_chain x law) n
   obtain ⟨e,dyad⟩:=clock_power v n
   have nonfive : h%5≠0 := by dsimp [h]; rw [dyad]; exact dyadic_nonfive e
-  refine ⟨h,n*h,?_⟩
+  refine ⟨h,clock_le_pow v n,?_⟩
   intro t age
   apply defect_band (moving x) (moving_rule x law) t R h nonfive
   intro i
@@ -62,6 +62,15 @@ theorem eventual_band (x : Nat → Int → Bool)
   unfold moving
   rwa [show ((R+i.val+2:Nat):Int)-2=((R+i.val:Nat):Int) by omega] at each
 
+theorem eventual_band (x : Nat → Int → Bool)
+    (law : ∀ t z, x (t+1) z=FourStrip.rule (x t (z-1)) (x t z) (x t (z+1)))
+    (left : ∀z : Int, z<0 → x 0 z=false) (R : Nat) :
+    ∃ h A : Nat, ∀ t, A≤t → ∃ i, i≤2*h ∧
+      (defect (moving x t) (R+i)≠0 ∨ defect (moving x (t+h)) (R+i)≠0) := by
+  obtain ⟨p,_,hp⟩:=bounded_band x law left R
+  exact ⟨p,(R+8)*p,hp⟩
+
 end Rule30TriangleBand
 #print axioms Rule30TriangleBand.moving_rule
+#print axioms Rule30TriangleBand.bounded_band
 #print axioms Rule30TriangleBand.eventual_band
