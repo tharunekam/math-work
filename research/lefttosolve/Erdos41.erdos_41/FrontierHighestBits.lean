@@ -27,7 +27,7 @@ theorem at_bit (p : Nat → Bool) (fuel m i : Nat) (hit : m.testBit i=true)
     by_cases eq : m.log2=i
     · exact eq ▸ both.1
     · apply ih _ _ both.2
-      simp [Nat.testBit_xor,Nat.testBit_two_pow,eq,Ne.symm eq,hit]
+      simp [Nat.testBit_xor,eq,hit]
 
 private theorem mask_bound (block : List Nat → Nat) (cap : Nat) (r : List Nat) :
     FrontierSearch.available block cap r<2^(2^(cap.log2+1)) := by
@@ -70,7 +70,7 @@ theorem certifies (ceiling : Nat) (d : Nat → Nat) (k depth : Nat) (r : List Na
       | false =>
         simp only [flag,Bool.false_or,small,↓reduceIte] at one ⊢
         exact ih _ _ _ one
-      | true => simp [flag]
+      | true => simp
     · simpa [small] using one
 
 /-- Drop-in soundness wrapper for the original root API. -/

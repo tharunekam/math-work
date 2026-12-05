@@ -49,7 +49,7 @@ private theorem separated {a b base x y : Nat} (ab : a<b) (digit : x<base) :
 theorem score_lt (d : Nat → Nat) (depth : Nat) (r : List Nat) (h n : Nat) :
     score d depth r h n<capacity d depth n := by
   induction n with
-  | zero => decide
+  | zero => exact (by decide : 0<1)
   | succ n ih =>
     simpa only [score,capacity,Nat.add_zero] using
       (separated (y:=0) ih (digit_lt d depth r h n))
@@ -96,7 +96,7 @@ theorem observed_lt {α : Type} [DecidableEq α] (d : Nat → Nat) (depth : Nat)
       · have ne : score d depth r h n≠score d depth r (h+1) n := fun e => eq (congrArg observe (m.2 e))
         have lt := Nat.lt_of_le_of_ne m.1 ne
         simp only [changes,eq,↓reduceIte]
-        omega
+        exact Nat.le_trans (Nat.succ_le_succ ih) lt
   exact Nat.lt_of_le_of_lt (counted H) (score_lt d depth r H n)
 
 private theorem mem_rows (d : Nat → Nat) (h n x : Nat) :
