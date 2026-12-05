@@ -1,0 +1,33 @@
+name: Audit recent cash-prize PR files
+on:
+  push:
+    branches: [research/math-fleet/audit-687-bsd-20261205T0812Z]
+    paths:
+      - .github/workflows/audit-687-bsd-tail.yml
+      - research/math-fleet/audits/20261205T0812Z-687-bsd/tail.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  paths:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/audits/20261205T0812Z-687-bsd
+      - name: Read recent upstream open and merged file paths
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/audits/20261205T0812Z-687-bsd/tail.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: recent-pr-path-audit
+          path: tail-evidence/
+          if-no-files-found: warn
+          retention-days: 30
