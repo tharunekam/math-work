@@ -40,6 +40,35 @@ def check (d c : Nat) : Bool :=
 end MathFleet.W104.Degree22Chart
 '''
 (out/'Degree22ChartData.lean').write_text(common)
+block_count=65
+proofs='''import Degree22ChartData
+namespace MathFleet.W104.Degree22Chart
+set_option maxRecDepth 100000
+set_option maxHeartbeats 100000000
+
+def blockLen (i : Nat) : Nat := if i<64 then 32 else 1
+
+def chartBlock (s word i : Nat) : Bool :=
+  (List.range (blockLen i)).all (fun k =>
+    check (s+2047*(32*i+k)) (tag word (32*i+k)))
+
+theorem from_blocks (s word t : Nat) (ht : t<2049)
+    (h : ∀ i, i<65 → chartBlock s word i=true) :
+    check (s+2047*t) (tag word t)=true := by
+  have hi : t/32<65 := by omega
+  have hk : t%32<blockLen (t/32) := by
+    unfold blockLen
+    split <;> omega
+  have hgood := List.all_eq_true.mp (h (t/32) hi) (t%32) (List.mem_range.mpr hk)
+  have hv : 32*(t/32)+t%32=t := by omega
+  simpa only [hv] using hgood
+
+theorem cases65 {P : Nat → Prop}
+'''
+proofs+=''.join(f'    (h{i} : P {i})\n' for i in range(block_count))
+proofs+='    : ∀ i, i<65 → P i\n'+''.join(f'  | {i}, _ => h{i}\n' for i in range(block_count))
+proofs+='  | k+65, h => by omega\n\nend MathFleet.W104.Degree22Chart\n'
+(out/'Degree22ChartProof.lean').write_text(proofs)
 total=direct=inv=pos=0
 for seed in seeds:
     codes=[]
@@ -71,22 +100,30 @@ for seed in seeds:
         assert r in posset or r==k or r*k%N==1
         codes.append(code)
     word=sum(c<<(24*t) for t,c in enumerate(codes))
-    (out/f'Chart{seed}.lean').write_text(f"""import Degree22ChartData
-namespace MathFleet.W104.Degree22Chart
-set_option maxHeartbeats 100000000
-set_option maxRecDepth 100000
-def word{seed} : Nat := {hex(word)}
-theorem covers_{seed} : (List.range 2049).all (fun t => check ({seed}+2047*t) (tag word{seed} t))=true := by decide +kernel
-#print axioms covers_{seed}
-end MathFleet.W104.Degree22Chart
-""")
+    stem=f'block_{seed}_'
+    scope='namespace MathFleet.W104.Degree22Chart\nset_option maxHeartbeats 100000000\nset_option maxRecDepth 100000\n'
+    end='end MathFleet.W104.Degree22Chart\n'
+    (out/f'ChartWord{seed}.lean').write_text('import Degree22ChartProof\n'+scope+f'def word{seed} : Nat := {hex(word)}\n'+end)
+    sections=[]
+    for k in range(0,block_count,4):
+        module=f'Chart{seed}Part{k//4:02d}';sections.append(module)
+        partial=f'import ChartWord{seed}\n'+scope
+        for i in range(k,min(k+4,block_count)):
+            partial+=f'theorem {stem}{i} : chartBlock {seed} word{seed} {i}=true := by decide +kernel\n'
+        (out/(module+'.lean')).write_text(partial+end)
+    body=''.join('import '+module+'\n' for module in sections)+scope
+    body+=f'theorem covers_{seed} (t : Nat) (ht : t<2049) : check ({seed}+2047*t) (tag word{seed} t)=true := by\n'
+    body+=f'  apply from_blocks _ _ _ ht\n  exact cases65 (P := fun i => chartBlock {seed} word{seed} i=true)\n'
+    body+=''.join('    '+' '.join(stem+str(j) for j in range(k,min(k+8,block_count)))+'\n' for k in range(0,block_count,8))
+    body+=f'#print axioms covers_{seed}\n'+end
+    (out/f'Chart{seed}.lean').write_text(body)
 gather='\n'.join(f'import Chart{x}' for x in seeds)+'\nnamespace MathFleet.W104.Degree22Chart\n'
 gather+='def seeds : List Nat := '+seq(seeds)+'\n'
 gather+='def word : Nat → Nat\n'+''.join(f'  | {s} => word{s}\n' for s in seeds)+'  | _ => 0\n'
 gather+='theorem all_seeds (s t : Nat) (hs : s ∈ seeds) (ht : t<2049) : check (s+2047*t) (tag (word s) t) = true := by\n'
 gather+='  simp only [seeds,List.mem_cons,List.not_mem_nil,or_false] at hs\n'
 gather+='  rcases hs with '+'|'.join('rfl' for _ in seeds)+'\n'
-gather+=''.join(f'  · exact List.all_eq_true.mp covers_{s} t (List.mem_range.mpr ht)\n' for s in seeds)
+gather+=''.join(f'  · exact covers_{s} t ht\n' for s in seeds)
 gather+='#print axioms all_seeds\nend MathFleet.W104.Degree22Chart\n'
 (out/'Degree22Chart.lean').write_text(gather)
 assert total==2*21142 and pos==2*21
