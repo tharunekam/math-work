@@ -1,0 +1,63 @@
+module
+prelude
+public import DepthFifteen
+public import FrontierSearch
+public import FrontierInsertionIff
+
+@[expose] public section
+namespace Erdos41.Optimal15FirstExtension
+
+abbrev row := DepthFifteen.row
+private def reversed := row.reverse
+
+private theorem max_old (a : Nat) (h : a ∈ row) : a ≤ 2074 := by
+  have checked : row.all (fun n => decide (n ≤ 2074)) = true := by decide
+  exact of_decide_eq_true (List.all_eq_true.mp checked a h)
+
+private theorem empty_before :
+    FrontierSearch.available FrontierBitset.blocked 3817 reversed = 0 := by decide +kernel
+
+/-- Every candidate before 3818 collides with an old triple using just one new summand. -/
+theorem least_new {P : Nat → Prop} (hP : PrefixTransplant.B3 P)
+    (old : PrefixTransplant.Supported P row) (x : Nat) (hx : P x) (above : 2074 < x) :
+    3818 ≤ x := by
+  by_cases bound : x ≤ 3817
+  · have all_lt (a : Nat) (ha : a ∈ reversed) : a < x := by
+      have hr : a ∈ row := List.mem_reverse.mp ha
+      have := max_old a hr
+      omega
+    have old_rev : PrefixTransplant.Supported P reversed :=
+      fun a ha => old a (List.mem_reverse.mp ha)
+    have fresh : x ∉ reversed := fun hm => Nat.lt_irrefl x (all_lt x hm)
+    have flag : (FrontierBitset.blocked reversed).testBit x = false := by
+      cases hh : (FrontierBitset.blocked reversed).testBit x with
+      | false => rfl
+      | true => exact False.elim (FrontierBitset.blocked_excludes hP reversed old_rev x fresh hh hx)
+    have hit := FrontierSearch.available_hit FrontierBitset.blocked 3817 reversed x bound all_lt flag
+    simp [empty_before] at hit
+  · omega
+
+/-- The first admissible choice is attained by the unrestricted three-sum predicate. -/
+theorem attainable : PrefixTransplant.B3 (fun a => a ∈ 3818 :: row) := by
+  apply (FrontierInsertionIff.insert_iff row 3818 0 (by decide) DepthFifteen.row_b3 ?_).mpr
+  · decide +kernel
+  · intro a ha
+    have := max_old a ha
+    omega
+
+theorem attaining_cost :
+    (row ++ [3818]).zipIdx.all (fun z =>
+      decide (2048*z.1 ≤ 1909*(z.2+1)^3)) = true ∧ 2048*3818 = 1909*(16:Nat)^3 := by decide
+
+/-- Every extension of this row exceeds the certified unrestricted depth-sixteen upper bound. -/
+theorem exceeds_global_upper {P : Nat → Prop} (hP : PrefixTransplant.B3 P)
+    (old : PrefixTransplant.Supported P row) (x : Nat) (hx : P x) (above : 2074 < x) :
+    2482*(16:Nat)^3 < 3375*x := by
+  have := least_new hP old x hx above
+  omega
+
+end Erdos41.Optimal15FirstExtension
+#print axioms Erdos41.Optimal15FirstExtension.least_new
+#print axioms Erdos41.Optimal15FirstExtension.attainable
+#print axioms Erdos41.Optimal15FirstExtension.attaining_cost
+#print axioms Erdos41.Optimal15FirstExtension.exceeds_global_upper
