@@ -140,9 +140,9 @@ theorem finalized {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w r x : Nat)
     x∈rowCells h rev j w r ↔ LowerPhysical.world 16 rev (r,j+x)∈covered F := by
   have bound : LowerPhysical.width rev≤16 := by cases rev <;> decide
   rw [row_cells h rev j w r x (by omega) (by omega),LowerPhysical.physical_column h rev r (j+x) (by omega)]
-  have prefix := (upper_ages (rotatedValid h rev) (j+w) r (j+x)).trans
+  have prefixCoverage := (upper_ages (rotatedValid h rev) (j+w) r (j+x)).trans
     (core_ages (rotatedValid h rev) (j+w) r (j+x) (by omega)).symm
-  rw [prefix,rotated_covered]
+  rw [prefixCoverage,rotated_covered]
   simp only [LowerPhysical.pre,Finset.mem_filter,Finset.mem_range,row,true_and]
   exact or_comm
 
