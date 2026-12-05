@@ -4,7 +4,7 @@
 
 Let A be an infinite set of distinct nonnegative integers. Suppose that for growing finite prefixes of A there are finite fields F_q, cubic extensions K, primitive elements g of K, and degree-three parameters θ such that an affine unit map on the cyclic exponent group sends the prefix injectively into log_g(θ+F_q) modulo q³−1. The field, characteristic, generator, parameter, unit multiplier and translation may change at every prefix.
 
-Then |A∩[0,N]|=O_A(log(N+2)). In particular an increasing integer sequence a_n≤D n³ cannot have this property. No norm compatibility between templates is assumed. More generally the same conclusion holds for the union of any fixed number of such templates per prefix, even if assignments to templates initially vary.
+Then |A∩[0,N]|=O_A(log(N+2)). In particular an increasing integer sequence a_n≤D n³ cannot have this property. No norm compatibility between templates is assumed. The same conclusion holds if each prefix lies in the union of a fixed number of output clouds uB+v, where B is a cubic logarithmic template and u may be any integer. Assignments to clouds may vary. Each infinite stabilized cloud must have growing moduli; injectivity on each finite-prefix assignment is a sufficient condition.
 
 The mechanism uses only the affine-line condition and the fact that the multiplicative orders of the normalized generators dominate q−1. It applies equally to fixed extension degrees at least two. The result is a restriction on models for constructing integer sequences, not a theorem about arbitrary B3 sets.
 
@@ -51,8 +51,24 @@ The characteristic-zero recurrence theorem used here is stated in H. Derksen, �
 
 A sequence of characteristics either has a constant subsequence or an unbounded subsequence. The latter has just been excluded. The fixed-characteristic result therefore proves the theorem.
 
+## Arbitrary integer multipliers on output clouds
+
+Suppose a fixed prefix is covered by the cyclic image uB+v, with u allowed to be a nonunit and M=q³−1. Every covered integer is congruent to v modulo δ=gcd(u,M), so δ divides every difference in that prefix. For a fixed infinite set A, the gcd of its prefix differences eventually stabilizes at its positive final value d. Hence δ divides d at all sufficiently late stages. Pass to a subsequence on which δ is constant.
+
+Fix a₀ in A, and choose one source logarithm ℓ_a for each covered integer at each stage. The congruence
+
+    (a−a₀)/δ ≡ (u/δ)(ℓ_a−ℓ_a₀) modulo M/δ
+
+can be inverted because u/δ is coprime to M/δ. Its inverse can be lifted to an integer η coprime to M: on primes dividing M but not M/δ, separately impose η≡1. At the original modulus M we obtain
+
+    ℓ_a ≡ ℓ_a₀ + η (a−a₀)/δ + j_a M/δ modulo M,  0≤j_a<δ.
+
+Pass to a diagonal subsequence for which each fixed integer's phase j_a stabilizes. On each of the at most δ phase classes the normalized integers (a−a₀)/δ therefore lie in an ordinary unit-affine template. Apply the preceding theorem separately to each infinite phase class and reassemble the finite union. This reduction concerns output clouds uB+v. Arbitrarily collapsing the input exponents by a nonunit before testing their membership is a different condition.
+
 ## Bounded covers and the cubic conjecture
 
-If prefixes can be covered by at most L templates with L fixed, choose a label for each covered exponent and pass to a diagonal subsequence where the label of each fixed exponent stabilizes. Each infinite color class now has arbitrarily long injectively realized prefixes in individual templates. The preceding theorem applies to each such class after its own gcd normalization. A finite union of logarithmically bounded classes still has logarithmic counting growth.
+If prefixes can be covered by at most L templates with L fixed, choose a label for each covered exponent and pass to a diagonal subsequence where the label of each fixed exponent stabilizes. Each infinite color class now has arbitrarily long injectively realized prefixes in individual templates. The preceding theorem, including the finite phase reduction for a nonunit output multiplier, applies to each such class after its own gcd normalization. A finite union of logarithmically bounded classes still has logarithmic counting growth.
 
 For a_n≤D n³, the counting function through N is at least floor((N/D)^(1/3)) for large N. This contradicts the model bound. The argument does not assume, or establish, that arbitrary integer B3 rows can be covered by finitely many affine finite-field logarithmic templates.
+
+There is also an unconditional finite consequence for injective covers. The greedy increasing integer B3 sequence has polynomial growth. At stage k, a forbidden larger term x must satisfy an equality between two triple sums with distinct numbers of x, so there are at most a constant times k⁵ possible x. The next term is at most the previous term plus O(k⁵), giving the sufficient estimate a_k=O(k⁶). Its counting function grows faster than logarithmically. Therefore, for each fixed L, some finite initial segment of this genuine B3 sequence admits no cover by L clouds that is injective on every assigned subset. FourPointCloudObstruction.md gives a separate explicit example with four points and L=1.
