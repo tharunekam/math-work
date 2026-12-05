@@ -1,0 +1,1211 @@
+import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R1
+import Mathlib
+
+/- The 16-point predicate follows the Erdős–Szekeres finite reduction of Paulo Geyer.
+The semantic rules and RUP verifier are reused from the independent W40/W93 cases.
+This certificate checks the seven signs of the H1 case against those rules in the Lean kernel. -/
+
+namespace W93Sem
+def clauseEval {α : Type} (v : α → Bool) (c : List (α × Bool)) := c.any fun l => v l.1 == l.2
+end W93Sem
+
+namespace W40Coloring
+
+abbrev Point := Fin 16
+abbrev Coloring := Point → Point → Point → Bool
+
+def Packet (h : Coloring) : Prop :=
+  ∀ a b c d, a < b → b < c → c < d →
+    (h a b c = h a b d ∧ h a b d = h a c d) ∨
+    (h a b c = h a b d ∧ h a c d = h b c d) ∨
+    (h a b d = h a c d ∧ h a c d = h b c d)
+
+def Outcome (h : Coloring) : Prop :=
+  (∃ a b c d e, a < b ∧ b < c ∧ c < d ∧ d < e ∧
+    h a b c = true ∧ h b c d = true ∧ h c d e = true) ∨
+  (∃ a b c d e f, a < b ∧ b < c ∧ c < d ∧ d < e ∧ e < f ∧
+    h a b c = false ∧ h b c d = false ∧ h c d e = false ∧ h d e f = false) ∨
+  (∃ a b x y u v, a < x ∧ x < y ∧ y < b ∧ a < u ∧ u < v ∧ v < b ∧
+    h a x y = true ∧ h x y b = true ∧ h a u v = false ∧ h u v b = false) ∨
+  (∃ a b x u v w, a < x ∧ x < b ∧ a < u ∧ u < v ∧ v < w ∧ w < b ∧
+    h a x b = true ∧ h a u v = false ∧ h u v w = false ∧ h v w b = false)
+
+def End3 (h : Coloring) (a b : Point) (s : Bool) : Prop :=
+  ∃ x, a < x ∧ x < b ∧ h a x b = s
+
+def End4 (h : Coloring) (a b : Point) (s : Bool) : Prop :=
+  ∃ x y, a < x ∧ x < y ∧ y < b ∧ h a x y = s ∧ h x y b = s
+
+def End5 (h : Coloring) (a b : Point) (s : Bool) : Prop :=
+  ∃ x y z, a < x ∧ x < y ∧ y < z ∧ z < b ∧
+    h a x y = s ∧ h x y z = s ∧ h y z b = s
+
+def Prefix3 (h : Coloring) (b c : Point) (s : Bool) : Prop :=
+  ∃ a, a < b ∧ b < c ∧ h a b c = s
+
+def Prefix4 (h : Coloring) (b c : Point) (s : Bool) : Prop :=
+  ∃ x a, x < a ∧ a < b ∧ b < c ∧ h x a b = s ∧ h a b c = s
+
+def Prefix5 (h : Coloring) (b c : Point) (s : Bool) : Prop :=
+  ∃ x y a, x < y ∧ y < a ∧ a < b ∧ b < c ∧
+    h x y a = s ∧ h y a b = s ∧ h a b c = s
+
+theorem end3_intro {h : Coloring} {a b x : Point} {s : Bool}
+    (ha : a < x) (hb : x < b) (hc : h a x b = s) : End3 h a b s :=
+  ⟨x, ha, hb, hc⟩
+
+theorem end4_intro {h : Coloring} {a b x y : Point} {s : Bool}
+    (ha : a < x) (hx : x < y) (hb : y < b)
+    (hc : h a x y = s) (hd : h x y b = s) : End4 h a b s :=
+  ⟨x, y, ha, hx, hb, hc, hd⟩
+
+theorem end5_intro {h : Coloring} {a b x y z : Point} {s : Bool}
+    (ha : a < x) (hx : x < y) (hy : y < z) (hb : z < b)
+    (hc : h a x y = s) (hd : h x y z = s) (he : h y z b = s) : End5 h a b s :=
+  ⟨x, y, z, ha, hx, hy, hb, hc, hd, he⟩
+
+theorem joined44_forbidden {h : Coloring} (hn : ¬ Outcome h) {a b : Point}
+    (hp : End4 h a b true) (hq : End4 h a b false) : False := by
+  rcases hp with ⟨x, y, hax, hxy, hyb, haxy, hxyb⟩
+  rcases hq with ⟨u, v, hau, huv, hvb, hauv, huvb⟩
+  exact hn (Or.inr (Or.inr (Or.inl
+    ⟨a, b, x, y, u, v, hax, hxy, hyb, hau, huv, hvb, haxy, hxyb, hauv, huvb⟩)))
+
+theorem joined35_forbidden {h : Coloring} (hn : ¬ Outcome h) {a b : Point}
+    (hp : End3 h a b true) (hq : End5 h a b false) : False := by
+  rcases hp with ⟨x, hax, hxb, haxb⟩
+  rcases hq with ⟨u, v, w, hau, huv, hvw, hwb, hauv, huvw, hvwb⟩
+  exact hn (Or.inr (Or.inr (Or.inr
+    ⟨a, b, x, u, v, w, hax, hxb, hau, huv, hvw, hwb, haxb, hauv, huvw, hvwb⟩)))
+
+theorem prefix3_intro {h : Coloring} {a b c : Point} {s : Bool}
+    (hab : a < b) (hbc : b < c) (hc : h a b c = s) : Prefix3 h b c s :=
+  ⟨a, hab, hbc, hc⟩
+
+theorem prefix4_extend {h : Coloring} {a b c : Point} {s : Bool}
+    (hab : a < b) (hbc : b < c) (hp : Prefix3 h a b s)
+    (hc : h a b c = s) : Prefix4 h b c s := by
+  rcases hp with ⟨x, hxa, _, hxab⟩
+  exact ⟨x, a, hxa, hab, hbc, hxab, hc⟩
+
+theorem prefix5_extend {h : Coloring} {a b c : Point} {s : Bool}
+    (hab : a < b) (hbc : b < c) (hp : Prefix4 h a b s)
+    (hc : h a b c = s) : Prefix5 h b c s := by
+  rcases hp with ⟨x, y, hxy, hya, _, hxya, hyab⟩
+  exact ⟨x, y, a, hxy, hya, hab, hbc, hxya, hyab, hc⟩
+
+theorem true5_forbidden {h : Coloring} (hn : ¬ Outcome h) {a b c : Point}
+    (hab : a < b) (hbc : b < c) (hp : Prefix4 h a b true)
+    (hc : h a b c = true) : False := by
+  rcases hp with ⟨x, y, hxy, hya, _, hxya, hyab⟩
+  exact hn (Or.inl ⟨x, y, a, b, c, hxy, hya, hab, hbc, hxya, hyab, hc⟩)
+
+theorem false6_forbidden {h : Coloring} (hn : ¬ Outcome h) {a b c : Point}
+    (hab : a < b) (hbc : b < c) (hp : Prefix5 h a b false)
+    (hc : h a b c = false) : False := by
+  rcases hp with ⟨x, y, z, hxy, hyz, hza, _, hxyz, hyza, hzab⟩
+  exact hn (Or.inr (Or.inl
+    ⟨x, y, z, a, b, c, hxy, hyz, hza, hab, hbc, hxyz, hyza, hzab, hc⟩))
+
+theorem packet_no_alternation (x y z w : Bool)
+    (hp : (x = y ∧ y = z) ∨ (x = y ∧ z = w) ∨ (y = z ∧ z = w)) :
+    (x = z → x = y) ∧ (x = w → x = y) ∧
+    (x = w → x = z) ∧ (y = w → y = z) := by
+  cases x <;> cases y <;> cases z <;> cases w <;> simp_all
+
+end W40Coloring
+
+
+
+namespace W40Atoms
+
+abbrev Point := Fin 16
+abbrev Atom := (Point × Point × Point) ⊕ (Fin 12 × Point × Point)
+
+end W40Atoms
+
+/- Combine this source with ColoringSemantics.lean and AtomEncoding.lean.
+The standalone smoke artifact contains one Mathlib import and all three bodies. -/
+
+namespace W40Rules
+
+open W40Coloring W40Atoms
+
+abbrev Unit := (W40Coloring.Point × W40Coloring.Point × W40Coloring.Point) × Bool
+abbrev AtomClause := List (Atom × Bool)
+
+def color (a b c : W40Coloring.Point) : Atom := .inl (a, b, c)
+def auxiliary (tag : Fin 12) (a b : W40Coloring.Point) : Atom := .inr (tag, a, b)
+
+def auxiliaryMeaning (h : Coloring) (tag : Fin 12) (a b : W40Coloring.Point) : Prop :=
+  match tag.val with
+  | 0 => End3 h a b false
+  | 1 => End3 h a b true
+  | 2 => End4 h a b false
+  | 3 => End4 h a b true
+  | 4 => End5 h a b false
+  | 5 => End5 h a b true
+  | 6 => Prefix3 h a b false
+  | 7 => Prefix3 h a b true
+  | 8 => Prefix4 h a b false
+  | 9 => Prefix4 h a b true
+  | 10 => Prefix5 h a b false
+  | _ => Prefix5 h a b true
+
+noncomputable def atomValue (h : Coloring) : Atom → Bool
+  | .inl (a, b, c) => h a b c
+  | .inr (tag, a, b) => by
+      classical
+      exact decide (auxiliaryMeaning h tag a b)
+
+def UnitHolds (h : Coloring) (u : Unit) : Prop :=
+  h u.1.1 u.1.2.1 u.1.2.2 = u.2
+
+def UnitsHold (h : Coloring) (units : List Unit) : Prop :=
+  ∀ u ∈ units, UnitHolds h u
+
+def fixedUnits : List Unit :=
+  [((6, 7, 8), false), ((7, 8, 9), false),
+   ((5, 6, 7), true), ((8, 9, 10), true)]
+
+theorem fixedUnits_hold {h : Coloring}
+    (h67 : h 6 7 8 = false) (h78 : h 7 8 9 = false)
+    (hl : h 5 6 7 = true) (hr : h 8 9 10 = true) :
+    UnitsHold h fixedUnits := by
+  intro u hu
+  simp only [fixedUnits, List.mem_cons, List.not_mem_nil, or_false] at hu
+  rcases hu with rfl | rfl | rfl | rfl
+  · exact h67
+  · exact h78
+  · exact hl
+  · exact hr
+
+theorem unitsHold_append {h : Coloring} {first second : List Unit}
+    (hf : UnitsHold h first) (hs : UnitsHold h second) :
+    UnitsHold h (first ++ second) := by
+  intro u hu
+  rcases List.mem_append.mp hu with hu | hu
+  · exact hf u hu
+  · exact hs u hu
+
+inductive Rule where
+  | packet (a b c d : W40Coloring.Point) (slot : Fin 4) (bit : Bool)
+  | noTrue5 (a b c d e : W40Coloring.Point)
+  | noFalse6 (a b c d e f : W40Coloring.Point)
+  | end3True (a x b : W40Coloring.Point)
+  | end4True (a x y b : W40Coloring.Point)
+  | end4False (a x y b : W40Coloring.Point)
+  | end5False (a u v w b : W40Coloring.Point)
+  | joined44 (a b : W40Coloring.Point)
+  | joined35 (a b : W40Coloring.Point)
+  | unit (a b c : W40Coloring.Point) (bit : Bool)
+  deriving DecidableEq
+
+/- Slots enumerate the increasing triples 012, 013, 023, 123 of a packet. -/
+def packetTriple (a b c d : W40Coloring.Point) (slot : Fin 4) : Atom × Atom × Atom :=
+  match slot.val with
+  | 0 => (color a b c, color a b d, color a c d)
+  | 1 => (color a b c, color a b d, color b c d)
+  | 2 => (color a b c, color a c d, color b c d)
+  | _ => (color a b d, color a c d, color b c d)
+
+def Rule.clause : Rule → AtomClause
+  | .packet a b c d slot bit =>
+      let t := packetTriple a b c d slot
+      [(t.1, !bit), (t.2.1, bit), (t.2.2, !bit)]
+  | .noTrue5 a b c d e =>
+      [(color a b c, false), (color b c d, false), (color c d e, false)]
+  | .noFalse6 a b c d e f =>
+      [(color a b c, true), (color b c d, true),
+       (color c d e, true), (color d e f, true)]
+  | .end3True a x b =>
+      [(color a x b, false), (auxiliary 1 a b, true)]
+  | .end4True a x y b =>
+      [(color a x y, false), (color x y b, false), (auxiliary 3 a b, true)]
+  | .end4False a x y b =>
+      [(color a x y, true), (color x y b, true), (auxiliary 2 a b, true)]
+  | .end5False a u v w b =>
+      [(color a u v, true), (color u v w, true),
+       (color v w b, true), (auxiliary 4 a b, true)]
+  | .joined44 a b => [(auxiliary 3 a b, false), (auxiliary 2 a b, false)]
+  | .joined35 a b => [(auxiliary 1 a b, false), (auxiliary 4 a b, false)]
+  | .unit a b c bit => [(color a b c, bit)]
+
+def Rule.Valid (units : List Unit) : Rule → Prop
+  | .packet a b c d _ _ => a < b ∧ b < c ∧ c < d
+  | .noTrue5 a b c d e => a < b ∧ b < c ∧ c < d ∧ d < e
+  | .noFalse6 a b c d e f => a < b ∧ b < c ∧ c < d ∧ d < e ∧ e < f
+  | .end3True a x b => a < x ∧ x < b
+  | .end4True a x y b => a < x ∧ x < y ∧ y < b
+  | .end4False a x y b => a < x ∧ x < y ∧ y < b
+  | .end5False a u v w b => a < u ∧ u < v ∧ v < w ∧ w < b
+  | .joined44 a b => a < b
+  | .joined35 a b => a < b
+  | .unit a b c bit => ((a, b, c), bit) ∈ units
+
+instance instDecidableValid (units : List Unit) (r : Rule) : Decidable (Rule.Valid units r) := by
+  cases r <;> dsimp [Rule.Valid] <;> infer_instance
+
+theorem clause_of_literal {values : Atom → Bool} {clause : AtomClause}
+    {a : Atom} {bit : Bool} (hm : (a, bit) ∈ clause) (hv : values a = bit) :
+    W93Sem.clauseEval values clause = true := by
+  apply List.any_eq_true.mpr
+  exact ⟨(a, bit), hm, by simpa using hv⟩
+
+theorem forced_literal {values : Atom → Bool} {clause : AtomClause}
+    {a : Atom} {bit : Bool} (hn : W93Sem.clauseEval values clause ≠ true)
+    (hm : (a, bit) ∈ clause) : values a = !bit := by
+  have hne : values a ≠ bit := fun he => hn (clause_of_literal hm he)
+  cases bit <;> cases he : values a <;> simp_all
+
+theorem orientation_forced {h : Coloring} {clause : AtomClause}
+    {a b c : W40Coloring.Point} {bit : Bool}
+    (hn : W93Sem.clauseEval (atomValue h) clause ≠ true)
+    (hm : (color a b c, bit) ∈ clause) : h a b c = !bit := by
+  simpa [atomValue, color] using forced_literal hn hm
+
+theorem noABA_clause_sound (values : Atom → Bool) (x y z : Atom) (bit : Bool)
+    (hp : values x = values z → values x = values y) :
+    W93Sem.clauseEval values [(x, !bit), (y, bit), (z, !bit)] = true := by
+  cases hx : values x <;> cases hy : values y <;> cases hz : values z <;>
+    cases bit <;> simp_all [W93Sem.clauseEval]
+
+theorem packet_selected_noABA {h : Coloring} (hp : Packet h)
+    {a b c d : W40Coloring.Point} (hab : a < b) (hbc : b < c) (hcd : c < d)
+    (slot : Fin 4) :
+    let t := packetTriple a b c d slot
+    atomValue h t.1 = atomValue h t.2.2 → atomValue h t.1 = atomValue h t.2.1 := by
+  have hn := packet_no_alternation (h a b c) (h a b d) (h a c d) (h b c d)
+    (hp a b c d hab hbc hcd)
+  have allSlots : ∀ i : Fin 4, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by decide
+  have hs := allSlots slot
+  rcases hs with rfl | rfl | rfl | rfl
+  · simpa [packetTriple, atomValue, color] using hn.1
+  · simpa [packetTriple, atomValue, color] using hn.2.1
+  · simpa [packetTriple, atomValue, color] using hn.2.2.1
+  · simpa [packetTriple, atomValue, color] using hn.2.2.2
+
+theorem clause_sound {h : Coloring} {units : List Unit} {r : Rule}
+    (hp : Packet h) (hn : ¬ Outcome h) (hu : UnitsHold h units)
+    (hv : Rule.Valid units r) :
+    W93Sem.clauseEval (atomValue h) r.clause = true := by
+  classical
+  cases r with
+  | packet a b c d slot bit =>
+      rcases hv with ⟨hab, hbc, hcd⟩
+      exact noABA_clause_sound (atomValue h) _ _ _ bit
+        (packet_selected_noABA hp hab hbc hcd slot)
+  | noTrue5 a b c d e =>
+      rcases hv with ⟨hab, hbc, hcd, hde⟩
+      apply Classical.byContradiction
+      intro hbad
+      have habc : h a b c = true := orientation_forced (bit := false) hbad
+        (by simp [Rule.clause])
+      have hbcd : h b c d = true := orientation_forced (bit := false) hbad
+        (by simp [Rule.clause])
+      have hcde : h c d e = true := orientation_forced (bit := false) hbad
+        (by simp [Rule.clause])
+      exact hn (Or.inl ⟨a, b, c, d, e, hab, hbc, hcd, hde, habc, hbcd, hcde⟩)
+  | noFalse6 a b c d e f =>
+      rcases hv with ⟨hab, hbc, hcd, hde, hef⟩
+      apply Classical.byContradiction
+      intro hbad
+      have habc : h a b c = false := orientation_forced (bit := true) hbad
+        (by simp [Rule.clause])
+      have hbcd : h b c d = false := orientation_forced (bit := true) hbad
+        (by simp [Rule.clause])
+      have hcde : h c d e = false := orientation_forced (bit := true) hbad
+        (by simp [Rule.clause])
+      have hdef : h d e f = false := orientation_forced (bit := true) hbad
+        (by simp [Rule.clause])
+      exact hn (Or.inr (Or.inl
+        ⟨a, b, c, d, e, f, hab, hbc, hcd, hde, hef, habc, hbcd, hcde, hdef⟩))
+  | end3True a x b =>
+      rcases hv with ⟨hax, hxb⟩
+      apply Classical.byContradiction
+      intro hbad
+      have haxb : h a x b = true := orientation_forced (bit := false) hbad
+        (by simp [Rule.clause])
+      have hend : End3 h a b true := end3_intro hax hxb haxb
+      apply hbad
+      apply clause_of_literal (a := auxiliary 1 a b) (bit := true)
+      · simp [Rule.clause]
+      · exact decide_eq_true hend
+  | end4True a x y b =>
+      rcases hv with ⟨hax, hxy, hyb⟩
+      apply Classical.byContradiction
+      intro hbad
+      have haxy : h a x y = true := orientation_forced (bit := false) hbad
+        (by simp [Rule.clause])
+      have hxyb : h x y b = true := orientation_forced (bit := false) hbad
+        (by simp [Rule.clause])
+      have hend : End4 h a b true := end4_intro hax hxy hyb haxy hxyb
+      apply hbad
+      apply clause_of_literal (a := auxiliary 3 a b) (bit := true)
+      · simp [Rule.clause]
+      · exact decide_eq_true hend
+  | end4False a x y b =>
+      rcases hv with ⟨hax, hxy, hyb⟩
+      apply Classical.byContradiction
+      intro hbad
+      have haxy : h a x y = false := orientation_forced (bit := true) hbad
+        (by simp [Rule.clause])
+      have hxyb : h x y b = false := orientation_forced (bit := true) hbad
+        (by simp [Rule.clause])
+      have hend : End4 h a b false := end4_intro hax hxy hyb haxy hxyb
+      apply hbad
+      apply clause_of_literal (a := auxiliary 2 a b) (bit := true)
+      · simp [Rule.clause]
+      · exact decide_eq_true hend
+  | end5False a u v w b =>
+      rcases hv with ⟨hau, huv, hvw, hwb⟩
+      apply Classical.byContradiction
+      intro hbad
+      have hauv : h a u v = false := orientation_forced (bit := true) hbad
+        (by simp [Rule.clause])
+      have huvw : h u v w = false := orientation_forced (bit := true) hbad
+        (by simp [Rule.clause])
+      have hvwb : h v w b = false := orientation_forced (bit := true) hbad
+        (by simp [Rule.clause])
+      have hend : End5 h a b false := end5_intro hau huv hvw hwb hauv huvw hvwb
+      apply hbad
+      apply clause_of_literal (a := auxiliary 4 a b) (bit := true)
+      · simp [Rule.clause]
+      · exact decide_eq_true hend
+  | joined44 a b =>
+      apply Classical.byContradiction
+      intro hbad
+      have hleft : atomValue h (auxiliary 3 a b) = true :=
+        forced_literal (bit := false) hbad (by simp [Rule.clause])
+      have hright : atomValue h (auxiliary 2 a b) = true :=
+        forced_literal (bit := false) hbad (by simp [Rule.clause])
+      have hl : End4 h a b true := by
+        exact of_decide_eq_true hleft
+      have hr : End4 h a b false := by
+        exact of_decide_eq_true hright
+      exact joined44_forbidden hn hl hr
+  | joined35 a b =>
+      apply Classical.byContradiction
+      intro hbad
+      have hleft : atomValue h (auxiliary 1 a b) = true :=
+        forced_literal (bit := false) hbad (by simp [Rule.clause])
+      have hright : atomValue h (auxiliary 4 a b) = true :=
+        forced_literal (bit := false) hbad (by simp [Rule.clause])
+      have hl : End3 h a b true := by
+        exact of_decide_eq_true hleft
+      have hr : End5 h a b false := by
+        exact of_decide_eq_true hright
+      exact joined35_forbidden hn hl hr
+  | unit a b c bit =>
+      apply clause_of_literal (a := color a b c) (bit := bit)
+      · simp [Rule.clause]
+      · simpa [atomValue, color, UnitHolds] using hu ((a, b, c), bit) hv
+
+end W40Rules
+
+
+namespace W93Rup
+
+abbrev Clause := List Nat
+
+def Satisfied (p : Nat → Prop) (clause : Clause) : Prop :=
+  ∃ l ∈ clause, p l
+
+def Compatible (p : Nat → Prop) (mask : Nat) : Prop :=
+  ∀ l, mask.testBit l = true → ¬ p l
+
+def mark (mask l : Nat) : Nat := mask ||| 2 ^ l
+
+theorem compatible_mark {p : Nat → Prop} {mask l : Nat}
+    (hm : Compatible p mask) (hl : ¬ p l) : Compatible p (mark mask l) := by
+  intro j hj
+  by_cases h : l = j
+  · subst j
+    exact hl
+  · apply hm j
+    simpa [mark, Nat.testBit_two_pow, h] using hj
+
+theorem compatible_seed {p : Nat → Prop} (xs : Clause) (mask : Nat)
+    (hm : Compatible p mask) (hn : ∀ l ∈ xs, ¬ p l) :
+    Compatible p (xs.foldl mark mask) := by
+  induction xs generalizing mask with
+  | nil => exact hm
+  | cons x xs ih =>
+    exact ih (mark mask x) (compatible_mark hm (hn x (by simp)))
+      (fun l hl => hn l (by simp [hl]))
+
+def run (db : Nat → Clause) (opp : Nat → Nat) (bound : Nat) (mask : Nat) :
+    List Nat → Bool
+  | [] => false
+  | j :: js =>
+    if j < bound then
+      match (db j).filter (fun l => !(mask.testBit l)) with
+      | [] => true
+      | [v] => run db opp bound (mark mask (opp v)) js
+      | _ => false
+    else false
+
+theorem run_conflict {p : Nat → Prop} {db : Nat → Clause} {opp : Nat → Nat}
+    (hop : ∀ l, p l → ¬ p (opp l)) {bound : Nat}
+    (earlier : ∀ j, j < bound → Satisfied p (db j)) (hints : List Nat) (mask : Nat)
+    (hm : Compatible p mask) (ok : run db opp bound mask hints = true) : False := by
+  induction hints generalizing mask with
+  | nil => simp [run] at ok
+  | cons j js ih =>
+    by_cases hj : j < bound
+    · obtain ⟨l, hl, hp⟩ := earlier j hj
+      have hfree : l ∈ (db j).filter (fun t => !(mask.testBit t)) := by
+        apply List.mem_filter.mpr
+        refine ⟨hl, ?_⟩
+        cases hb : mask.testBit l with
+        | false => rfl
+        | true => exact False.elim (hm l hb hp)
+      cases hs : (db j).filter (fun t => !(mask.testBit t)) with
+      | nil => simp [hs] at hfree
+      | cons x xs =>
+        cases xs with
+        | nil =>
+          have he : l = x := by simpa [hs] using hfree
+          subst l
+          apply ih (mark mask (opp x)) (compatible_mark hm (hop x hp))
+          simpa only [run, if_pos hj, hs] using ok
+        | cons y ys => simp [run, hj, hs] at ok
+    · simp [run, hj] at ok
+
+theorem consequence {p : Nat → Prop} {db : Nat → Clause} {opp : Nat → Nat}
+    (hop : ∀ l, p l → ¬ p (opp l)) {bound : Nat}
+    (earlier : ∀ j, j < bound → Satisfied p (db j)) (claim hints : Clause)
+    (ok : run db opp bound (claim.foldl mark 0) hints = true) : Satisfied p claim := by
+  apply Classical.byContradiction
+  intro hn
+  have none : ∀ l ∈ claim, ¬ p l := fun l hl hp => hn ⟨l, hl, hp⟩
+  have zero : Compatible p 0 := by intro l h; simp at h
+  exact run_conflict hop earlier hints _ (compatible_seed claim 0 zero none) ok
+
+/-- An increasing row number makes an externally supplied proof trace acyclic. -/
+theorem replay {p : Nat → Prop} {db hints : Nat → Clause} {opp : Nat → Nat}
+    (hop : ∀ l, p l → ¬ p (opp l)) {base last : Nat}
+    (inputs : ∀ i, i < base → Satisfied p (db i))
+    (checks : ∀ i, base ≤ i → i ≤ last →
+      run db opp i ((db i).foldl mark 0) (hints i) = true) :
+    ∀ i, i ≤ last → Satisfied p (db i) := by
+  intro i
+  induction i using Nat.strongRecOn with
+  | ind i ih =>
+    intro hi
+    by_cases hb : i < base
+    · exact inputs i hb
+    · exact consequence hop (fun j hj => ih j hj (Nat.le_trans (Nat.le_of_lt hj) hi))
+        (db i) (hints i) (checks i (Nat.le_of_not_lt hb) hi)
+
+end W93Rup
+
+
+
+namespace W135Proof
+
+@@LITERAL_DATABASE@@
+def db (i : Nat) : List Nat := (litTokens 18 (litRead i)).foldr (litExpand 6) []
+def opp (l : Nat) : Nat := if l % 2 = 0 then l + 1 else l - 1
+/-- Broad occurrence lists for reconstructing unit propagation from the preceding clauses. -/
+def occurrenceIndex : Array (List Nat) × List Nat :=
+  (List.range 22557).foldl (fun state j =>
+    let c := db j
+    let occ := c.foldl (fun (a : Array (List Nat)) l =>
+      a.setIfInBounds l (j :: a.getD l [])) state.1
+    let units := if c.length ≤ 1 then j :: state.2 else state.2
+    (occ, units)) (Array.replicate 1258 [], [])
+
+inductive Probe where
+  | many
+  | noneFree
+  | oneFree (l : Nat)
+
+def inspectClause (mask : Nat) (seen : Option Nat) : List Nat → Probe
+  | [] => match seen with
+    | none => .noneFree
+    | some l => .oneFree l
+  | l :: rest =>
+    if mask.testBit l then inspectClause mask seen rest else
+      match seen with
+      | none => inspectClause mask (some l) rest
+      | some _ => .many
+
+def priorCandidates (w : Array (List Nat)) (bound l : Nat) : List Nat :=
+  (w.getD l []).dropWhile (fun j => decide (bound ≤ j))
+
+def occurrenceReasons (w : Array (List Nat)) (bound : Nat) :
+    Nat → Nat → List Nat → List Nat → List Nat
+  | 0, _, used, _ => used.reverse
+  | _ + 1, _, used, [] => used.reverse
+  | fuel + 1, mask, used, j :: todo =>
+    match inspectClause mask none (db j) with
+    | .noneFree => (j :: used).reverse
+    | .many => occurrenceReasons w bound fuel mask used todo
+    | .oneFree l =>
+      if mask.testBit (opp l) then occurrenceReasons w bound fuel mask used todo else
+        occurrenceReasons w bound fuel (W93Rup.mark mask (opp l)) (j :: used)
+          (priorCandidates w bound (opp l) ++ todo)
+
+def hints (i : Nat) : List Nat :=
+  let (w, unitRows) := occurrenceIndex
+  let c := db i
+  let todo := (unitRows.dropWhile (fun j => decide (i ≤ j))) ++ c.flatMap (priorCandidates w i)
+  occurrenceReasons w i 209302 (c.foldl W93Rup.mark 0) [] todo
+def rowOK (i : Nat) : Bool := W93Rup.run db opp i ((db i).foldl W93Rup.mark 0) (hints i)
+def rangeOK (start len : Nat) := (List.range len).all fun t => rowOK (start + t)
+def Slice (start stop : Nat) := ∀ i, start ≤ i → i < stop → rowOK i = true
+theorem sliceOfCheck {start n : Nat} (h : rangeOK start n = true) : Slice start (start+n) := by
+  intro i hlo hhi
+  have hx : i - start ∈ List.range n := List.mem_range.mpr (by omega)
+  have hy := List.all_eq_true.mp h (i-start) hx
+  have he : start + (i - start) = i := by omega
+  simpa only [he] using hy
+theorem joinSlices {a b c : Nat} (p : Slice a b) (q : Slice b c) : Slice a c := by
+  intro i ha hc; by_cases hb : i < b
+  · exact p i ha hb
+  · exact q i (Nat.le_of_not_lt hb) hc
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice7673 : PLift (Slice 7673 7865) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice7865 : PLift (Slice 7865 8057) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice8057 : PLift (Slice 8057 8249) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice8249 : PLift (Slice 8249 8441) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice8441 : PLift (Slice 8441 8633) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice8633 : PLift (Slice 8633 8825) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice8825 : PLift (Slice 8825 9017) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice9017 : PLift (Slice 9017 9209) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice9209 : PLift (Slice 9209 9401) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice9401 : PLift (Slice 9401 9593) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice9593 : PLift (Slice 9593 9785) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice9785 : PLift (Slice 9785 9977) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice9977 : PLift (Slice 9977 10169) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice10169 : PLift (Slice 10169 10361) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice10361 : PLift (Slice 10361 10553) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice10553 : PLift (Slice 10553 10745) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice10745 : PLift (Slice 10745 10937) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice10937 : PLift (Slice 10937 11129) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice11129 : PLift (Slice 11129 11321) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice11321 : PLift (Slice 11321 11513) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice11513 : PLift (Slice 11513 11705) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice11705 : PLift (Slice 11705 11897) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice11897 : PLift (Slice 11897 12089) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice12089 : PLift (Slice 12089 12281) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice12281 : PLift (Slice 12281 12473) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice12473 : PLift (Slice 12473 12665) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice12665 : PLift (Slice 12665 12857) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice12857 : PLift (Slice 12857 13049) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice13049 : PLift (Slice 13049 13241) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice13241 : PLift (Slice 13241 13433) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice13433 : PLift (Slice 13433 13625) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice13625 : PLift (Slice 13625 13817) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice13817 : PLift (Slice 13817 14009) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice14009 : PLift (Slice 14009 14201) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice14201 : PLift (Slice 14201 14393) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice14393 : PLift (Slice 14393 14585) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice14585 : PLift (Slice 14585 14777) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice14777 : PLift (Slice 14777 14969) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice14969 : PLift (Slice 14969 15161) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice15161 : PLift (Slice 15161 15353) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice15353 : PLift (Slice 15353 15545) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice15545 : PLift (Slice 15545 15737) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice15737 : PLift (Slice 15737 15929) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice15929 : PLift (Slice 15929 16121) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice16121 : PLift (Slice 16121 16313) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice16313 : PLift (Slice 16313 16505) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice16505 : PLift (Slice 16505 16697) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice16697 : PLift (Slice 16697 16889) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice16889 : PLift (Slice 16889 17081) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice17081 : PLift (Slice 17081 17273) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice17273 : PLift (Slice 17273 17465) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice17465 : PLift (Slice 17465 17657) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice17657 : PLift (Slice 17657 17849) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice17849 : PLift (Slice 17849 18041) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice18041 : PLift (Slice 18041 18233) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice18233 : PLift (Slice 18233 18425) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice18425 : PLift (Slice 18425 18617) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice18617 : PLift (Slice 18617 18809) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice18809 : PLift (Slice 18809 19001) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice19001 : PLift (Slice 19001 19193) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice19193 : PLift (Slice 19193 19385) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice19385 : PLift (Slice 19385 19577) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice19577 : PLift (Slice 19577 19769) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice19769 : PLift (Slice 19769 19961) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice19961 : PLift (Slice 19961 20153) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice20153 : PLift (Slice 20153 20345) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice20345 : PLift (Slice 20345 20537) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice20537 : PLift (Slice 20537 20729) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice20729 : PLift (Slice 20729 20921) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice20921 : PLift (Slice 20921 21113) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice21113 : PLift (Slice 21113 21305) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice21305 : PLift (Slice 21305 21497) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice21497 : PLift (Slice 21497 21689) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice21689 : PLift (Slice 21689 21881) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice21881 : PLift (Slice 21881 22073) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice22073 : PLift (Slice 22073 22265) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice22265 : PLift (Slice 22265 22457) := ⟨sliceOfCheck (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def slice22457 : PLift (Slice 22457 22557) := ⟨sliceOfCheck (n := 100) (by decide +kernel)⟩
+theorem unsat (p : Nat → Prop) (hop : ∀ l, p l → ¬ p (opp l)) (inputs : ∀ j, j < 7673 → W93Rup.Satisfied p (db j)) : False := by
+  have hx := W93Rup.replay (last := 22556) hop inputs (fun i lo hi => (joinSlices (joinSlices (joinSlices (joinSlices (joinSlices (joinSlices (joinSlices slice7673.down slice7865.down) (joinSlices slice8057.down slice8249.down)) (joinSlices (joinSlices slice8441.down slice8633.down) (joinSlices slice8825.down slice9017.down))) (joinSlices (joinSlices (joinSlices slice9209.down slice9401.down) (joinSlices slice9593.down slice9785.down)) (joinSlices (joinSlices slice9977.down slice10169.down) (joinSlices slice10361.down slice10553.down)))) (joinSlices (joinSlices (joinSlices (joinSlices slice10745.down slice10937.down) (joinSlices slice11129.down slice11321.down)) (joinSlices (joinSlices slice11513.down slice11705.down) (joinSlices slice11897.down slice12089.down))) (joinSlices (joinSlices (joinSlices slice12281.down slice12473.down) (joinSlices slice12665.down slice12857.down)) (joinSlices (joinSlices slice13049.down slice13241.down) (joinSlices slice13433.down slice13625.down))))) (joinSlices (joinSlices (joinSlices (joinSlices (joinSlices slice13817.down slice14009.down) (joinSlices slice14201.down slice14393.down)) (joinSlices (joinSlices slice14585.down slice14777.down) (joinSlices slice14969.down slice15161.down))) (joinSlices (joinSlices (joinSlices slice15353.down slice15545.down) (joinSlices slice15737.down slice15929.down)) (joinSlices (joinSlices slice16121.down slice16313.down) (joinSlices slice16505.down slice16697.down)))) (joinSlices (joinSlices (joinSlices (joinSlices slice16889.down slice17081.down) (joinSlices slice17273.down slice17465.down)) (joinSlices (joinSlices slice17657.down slice17849.down) (joinSlices slice18041.down slice18233.down))) (joinSlices (joinSlices (joinSlices slice18425.down slice18617.down) (joinSlices slice18809.down slice19001.down)) (joinSlices (joinSlices slice19193.down slice19385.down) (joinSlices slice19577.down slice19769.down)))))) (joinSlices (joinSlices (joinSlices (joinSlices slice19961.down slice20153.down) (joinSlices slice20345.down slice20537.down)) (joinSlices (joinSlices slice20729.down slice20921.down) (joinSlices slice21113.down slice21305.down))) (joinSlices (joinSlices (joinSlices slice21497.down slice21689.down) (joinSlices slice21881.down slice22073.down)) (joinSlices slice22265.down slice22457.down)))) i lo (by omega)) 22556 (by decide)
+  have he : db 22556 = [] := by decide +kernel
+  rw [he] at hx
+  obtain ⟨i,hi,_⟩ := hx
+  simp at hi
+end W135Proof
+
+namespace W135Geom
+open W40Coloring W40Rules W40Atoms
+
+def physical : Array Nat := #[@@PHYSICAL_CODES@@]
+
+def point16 (n : Nat) : Fin 16 := ⟨n % 16, Nat.mod_lt _ (by decide)⟩
+def tag12 (n : Nat) : Fin 12 := ⟨n % 12, Nat.mod_lt _ (by decide)⟩
+
+def atom (i : Nat) : Atom :=
+  let n := physical.getD i 0
+  if n < 4096 then .inl (point16 (n / 256), point16 (n / 16), point16 n)
+  else .inr (tag12 ((n - 4096) / 256), point16 (n / 16), point16 n)
+
+def asLit (v : Nat) : Atom × Bool := (atom (v / 2), decide (v % 2 = 1))
+def model (h : Coloring) (v : Nat) : Prop := atomValue h (atom (v / 2)) = decide (v % 2 = 1)
+
+theorem opposite (h : Coloring) (v : Nat) : model h v → ¬ model h (W135Proof.opp v) := by
+  intro hp hn
+  have d : (W135Proof.opp v) / 2 = v / 2 := by unfold W135Proof.opp; split <;> omega
+  have e : (W135Proof.opp v) % 2 ≠ v % 2 := by unfold W135Proof.opp; split <;> omega
+  unfold model at hp hn
+  rw [d] at hn
+  have eq := hp.symm.trans hn
+  by_cases a : v % 2 = 1 <;> by_cases b : (W135Proof.opp v) % 2 = 1 <;> simp_all <;> omega
+
+def units : List W40Rules.Unit := [((6,7,8),true),((7,8,9),false),((6,7,9),false),((6,8,9),false),((4,5,6),false),((3,4,5),true),((7,9,10),true)]
+
+/-- Recover a geometric rule from a numeric clause. Every proposed rule is tested below. -/
+def guess : AtomClause → Rule
+  | [(.inl (a,b,c), s)] => .unit a b c s
+  | [(.inr (k,a,b), _), (.inr _, _)] =>
+      if k.val = 3 then .joined44 a b else .joined35 a b
+  | [(.inl (a,x,b), _), (.inr _, _)] => .end3True a x b
+  | [(.inl (a,x,y), s), (.inl (_,_,b), _), (.inr _, _)] =>
+      if s then .end4False a x y b else .end4True a x y b
+  | [(.inl (a,x,y), _), (.inl (_,_,z), _), (.inl (_,_,b), _), (.inr _, _)] =>
+      .end5False a x y z b
+  | [(.inl (a,b,c), _), (.inl (_,_,d), _), (.inl (_,_,e), _), (.inl (_,_,f), _)] =>
+      .noFalse6 a b c d e f
+  | [(.inl (a,b,c), f), (.inl (_,y,d), m), (.inl (z,_,e), _)] =>
+      if f = m then .noTrue5 a b c d e
+      else if b = y then .packet a b c d (if z = a then 0 else 1) (!f)
+      else .packet a b y d (if c = y then 2 else 3) (!f)
+  | _ => .unit 0 0 0 false
+
+def translated (i : Nat) := (W135Proof.db i).map asLit
+
+def sourceOK (i : Nat) : Bool :=
+  let c := translated i
+  let r := guess c
+  decide (r.Valid units) && decide (r.clause = c)
+
+theorem sourceSound {h : Coloring} (hp : Packet h) (hn : ¬ Outcome h) (hu : UnitsHold h units)
+    {i : Nat} (ok : sourceOK i = true) : W93Rup.Satisfied (model h) (W135Proof.db i) := by
+  have hpair := Bool.and_eq_true_iff.mp ok
+  let r := guess (translated i)
+  have valid : r.Valid units := of_decide_eq_true hpair.1
+  have shape : r.clause = translated i := of_decide_eq_true hpair.2
+  have raw := clause_sound hp hn hu valid
+  obtain ⟨entry, hentry, hv⟩ := List.any_eq_true.mp raw
+  rw [shape] at hentry
+  obtain ⟨v, hm, rfl⟩ := List.mem_map.mp hentry
+  refine ⟨v, hm, ?_⟩
+  simpa [asLit, model] using hv
+
+def SourceSlice (a b : Nat) := ∀ i, a ≤ i → i < b → sourceOK i = true
+theorem sourceChecked {start n : Nat}
+    (h : ((List.range n).all fun k => sourceOK (start+k)) = true) : SourceSlice start (start+n) := by
+  intro i hlo hhi
+  have hmem : i-start ∈ List.range n := List.mem_range.mpr (by omega)
+  have hy := List.all_eq_true.mp h (i-start) hmem
+  have he : start + (i-start) = i := by omega
+  simpa only [he] using hy
+theorem sourceJoin {a b c : Nat} (l : SourceSlice a b) (r : SourceSlice b c) : SourceSlice a c := by
+  intro i ha hc
+  by_cases hb : i < b
+  · exact l i ha hb
+  · exact r i (Nat.le_of_not_lt hb) hc
+
+end W135Geom
+
+namespace W135Geom
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source0 : PLift (SourceSlice 0 192) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source192 : PLift (SourceSlice 192 384) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source384 : PLift (SourceSlice 384 576) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source576 : PLift (SourceSlice 576 768) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source768 : PLift (SourceSlice 768 960) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source960 : PLift (SourceSlice 960 1152) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source1152 : PLift (SourceSlice 1152 1344) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source1344 : PLift (SourceSlice 1344 1536) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source1536 : PLift (SourceSlice 1536 1728) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source1728 : PLift (SourceSlice 1728 1920) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source1920 : PLift (SourceSlice 1920 2112) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source2112 : PLift (SourceSlice 2112 2304) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source2304 : PLift (SourceSlice 2304 2496) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source2496 : PLift (SourceSlice 2496 2688) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source2688 : PLift (SourceSlice 2688 2880) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source2880 : PLift (SourceSlice 2880 3072) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source3072 : PLift (SourceSlice 3072 3264) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source3264 : PLift (SourceSlice 3264 3456) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source3456 : PLift (SourceSlice 3456 3648) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source3648 : PLift (SourceSlice 3648 3840) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source3840 : PLift (SourceSlice 3840 4032) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source4032 : PLift (SourceSlice 4032 4224) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source4224 : PLift (SourceSlice 4224 4416) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source4416 : PLift (SourceSlice 4416 4608) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source4608 : PLift (SourceSlice 4608 4800) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source4800 : PLift (SourceSlice 4800 4992) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source4992 : PLift (SourceSlice 4992 5184) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source5184 : PLift (SourceSlice 5184 5376) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source5376 : PLift (SourceSlice 5376 5568) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source5568 : PLift (SourceSlice 5568 5760) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source5760 : PLift (SourceSlice 5760 5952) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source5952 : PLift (SourceSlice 5952 6144) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source6144 : PLift (SourceSlice 6144 6336) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source6336 : PLift (SourceSlice 6336 6528) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source6528 : PLift (SourceSlice 6528 6720) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source6720 : PLift (SourceSlice 6720 6912) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source6912 : PLift (SourceSlice 6912 7104) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source7104 : PLift (SourceSlice 7104 7296) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source7296 : PLift (SourceSlice 7296 7488) := ⟨sourceChecked (n := 192) (by decide +kernel)⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+def source7488 : PLift (SourceSlice 7488 7673) := ⟨sourceChecked (n := 185) (by decide +kernel)⟩
+theorem finiteOutcome (h : W40Coloring.Coloring) (hp : W40Coloring.Packet h)
+    (hu : W40Rules.UnitsHold h units) : W40Coloring.Outcome h := by
+  apply Classical.byContradiction
+  intro hn
+  apply W135Proof.unsat (model h) (opposite h)
+  exact fun i hi => sourceSound hp hn hu ((sourceJoin (sourceJoin (sourceJoin (sourceJoin (sourceJoin (sourceJoin source0.down source192.down) (sourceJoin source384.down source576.down)) (sourceJoin (sourceJoin source768.down source960.down) (sourceJoin source1152.down source1344.down))) (sourceJoin (sourceJoin (sourceJoin source1536.down source1728.down) (sourceJoin source1920.down source2112.down)) (sourceJoin (sourceJoin source2304.down source2496.down) (sourceJoin source2688.down source2880.down)))) (sourceJoin (sourceJoin (sourceJoin (sourceJoin source3072.down source3264.down) (sourceJoin source3456.down source3648.down)) (sourceJoin (sourceJoin source3840.down source4032.down) (sourceJoin source4224.down source4416.down))) (sourceJoin (sourceJoin (sourceJoin source4608.down source4800.down) (sourceJoin source4992.down source5184.down)) (sourceJoin (sourceJoin source5376.down source5568.down) (sourceJoin source5760.down source5952.down))))) (sourceJoin (sourceJoin (sourceJoin source6144.down source6336.down) (sourceJoin source6528.down source6720.down)) (sourceJoin (sourceJoin source6912.down source7104.down) (sourceJoin source7296.down source7488.down)))) i (Nat.zero_le i) hi)
+end W135Geom
+-- Append after the W40Coloring definitions and the canonical H1 reduction import.
+namespace W135Bridge
+open W40Coloring
+
+private abbrev On (g : Coloring) (t : Bool) (s : Finset Point) : Prop :=
+  ∀ x ∈ s, ∀ y ∈ s, ∀ z ∈ s, x < y → y < z → g x y z = t
+
+private theorem spread {g : Coloring} (hp : Packet g) {t : Bool} {a b c d : Point}
+    (ab : a < b) (bc : b < c) (cd : c < d)
+    (left : g a b c = t) (right : g b c d = t) :
+    g a b d = t ∧ g a c d = t := by
+  rcases hp a b c d ab bc cd with ⟨h, k⟩ | ⟨h, k⟩ | ⟨h, k⟩
+  · exact ⟨h.symm.trans left, k.symm.trans (h.symm.trans left)⟩
+  · exact ⟨h.symm.trans left, k.trans right⟩
+  · exact ⟨h.trans (k.trans right), k.trans right⟩
+
+private theorem card3 {a b c : Point} (ab : a < b) (bc : b < c) :
+    ({a, b, c} : Finset Point).card = 3 := by
+  simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne]
+
+set_option maxHeartbeats 1200000 in
+private theorem on3 {g : Coloring} {t : Bool} {a b c : Point}
+    (ab : a < b) (bc : b < c)
+    (sabc : g a b c = t) : On g t ({a, b, c} : Finset Point) := by
+  have naa : ¬ a < a := lt_irrefl _
+  have nba : ¬ b < a := not_lt_of_ge ab.le
+  have nca : ¬ c < a := not_lt_of_ge (ab.trans bc).le
+  have nbb : ¬ b < b := lt_irrefl _
+  have ncb : ¬ c < b := not_lt_of_ge bc.le
+  have ncc : ¬ c < c := lt_irrefl _
+  intro x hx y hy z hz hxy hyz
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy hz
+  rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
+    rcases hz with rfl | rfl | rfl <;> first | assumption | contradiction
+
+private theorem card4 {a b c d : Point} (ab : a < b) (bc : b < c) (cd : c < d) :
+    ({a, b, c, d} : Finset Point).card = 4 := by
+  simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne, ((ab.trans bc).trans cd).ne, (bc.trans cd).ne, cd.ne]
+
+set_option maxHeartbeats 1200000 in
+private theorem on4 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d : Point}
+    (ab : a < b) (bc : b < c) (cd : c < d)
+    (sabc : g a b c = t)
+    (sbcd : g b c d = t) : On g t ({a, b, c, d} : Finset Point) := by
+  obtain ⟨sabd, sacd⟩ := spread hp ab bc cd sabc sbcd
+  have naa : ¬ a < a := lt_irrefl _
+  have nba : ¬ b < a := not_lt_of_ge ab.le
+  have nca : ¬ c < a := not_lt_of_ge (ab.trans bc).le
+  have nda : ¬ d < a := not_lt_of_ge ((ab.trans bc).trans cd).le
+  have nbb : ¬ b < b := lt_irrefl _
+  have ncb : ¬ c < b := not_lt_of_ge bc.le
+  have ndb : ¬ d < b := not_lt_of_ge (bc.trans cd).le
+  have ncc : ¬ c < c := lt_irrefl _
+  have ndc : ¬ d < c := not_lt_of_ge cd.le
+  have ndd : ¬ d < d := lt_irrefl _
+  intro x hx y hy z hz hxy hyz
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy hz
+  rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;>
+    rcases hz with rfl | rfl | rfl | rfl <;> first | assumption | contradiction
+
+private theorem card5 {a b c d e : Point} (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) :
+    ({a, b, c, d, e} : Finset Point).card = 5 := by
+  simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne, ((ab.trans bc).trans cd).ne, (bc.trans cd).ne, cd.ne, (((ab.trans bc).trans cd).trans de).ne, ((bc.trans cd).trans de).ne, (cd.trans de).ne, de.ne]
+
+set_option maxHeartbeats 1200000 in
+private theorem on5 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d e : Point}
+    (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e)
+    (sabc : g a b c = t)
+    (sbcd : g b c d = t)
+    (scde : g c d e = t) : On g t ({a, b, c, d, e} : Finset Point) := by
+  obtain ⟨sabd, sacd⟩ := spread hp ab bc cd sabc sbcd
+  obtain ⟨sbce, sbde⟩ := spread hp bc cd de sbcd scde
+  obtain ⟨sabe, sace⟩ := spread hp ab bc (cd.trans de) sabc sbce
+  have sade := (spread hp (ab.trans bc) cd de sacd scde).2
+  have naa : ¬ a < a := lt_irrefl _
+  have nba : ¬ b < a := not_lt_of_ge ab.le
+  have nca : ¬ c < a := not_lt_of_ge (ab.trans bc).le
+  have nda : ¬ d < a := not_lt_of_ge ((ab.trans bc).trans cd).le
+  have nea : ¬ e < a := not_lt_of_ge (((ab.trans bc).trans cd).trans de).le
+  have nbb : ¬ b < b := lt_irrefl _
+  have ncb : ¬ c < b := not_lt_of_ge bc.le
+  have ndb : ¬ d < b := not_lt_of_ge (bc.trans cd).le
+  have neb : ¬ e < b := not_lt_of_ge ((bc.trans cd).trans de).le
+  have ncc : ¬ c < c := lt_irrefl _
+  have ndc : ¬ d < c := not_lt_of_ge cd.le
+  have nec : ¬ e < c := not_lt_of_ge (cd.trans de).le
+  have ndd : ¬ d < d := lt_irrefl _
+  have ned : ¬ e < d := not_lt_of_ge de.le
+  have nee : ¬ e < e := lt_irrefl _
+  intro x hx y hy z hz hxy hyz
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy hz
+  rcases hx with rfl | rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl | rfl <;>
+    rcases hz with rfl | rfl | rfl | rfl | rfl <;> first | assumption | contradiction
+
+private theorem card6 {a b c d e f : Point} (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) (ef : e < f) :
+    ({a, b, c, d, e, f} : Finset Point).card = 6 := by
+  simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne, ((ab.trans bc).trans cd).ne, (bc.trans cd).ne, cd.ne, (((ab.trans bc).trans cd).trans de).ne, ((bc.trans cd).trans de).ne, (cd.trans de).ne, de.ne, ((((ab.trans bc).trans cd).trans de).trans ef).ne, (((bc.trans cd).trans de).trans ef).ne, ((cd.trans de).trans ef).ne, (de.trans ef).ne, ef.ne]
+
+set_option maxHeartbeats 1200000 in
+private theorem on6 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d e f : Point}
+    (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) (ef : e < f)
+    (sabc : g a b c = t)
+    (sbcd : g b c d = t)
+    (scde : g c d e = t)
+    (sdef : g d e f = t) : On g t ({a, b, c, d, e, f} : Finset Point) := by
+  obtain ⟨sabd, sacd⟩ := spread hp ab bc cd sabc sbcd
+  obtain ⟨sbce, sbde⟩ := spread hp bc cd de sbcd scde
+  obtain ⟨scdf, scef⟩ := spread hp cd de ef scde sdef
+  obtain ⟨sabe, sace⟩ := spread hp ab bc (cd.trans de) sabc sbce
+  have sade := (spread hp (ab.trans bc) cd de sacd scde).2
+  obtain ⟨sbcf, sbdf⟩ := spread hp bc cd (de.trans ef) sbcd scdf
+  have sbef := (spread hp (bc.trans cd) de ef sbde sdef).2
+  obtain ⟨sabf, sacf⟩ := spread hp ab bc ((cd.trans de).trans ef) sabc sbcf
+  have sadf := (spread hp (ab.trans bc) cd (de.trans ef) sacd scdf).2
+  have saef := (spread hp ((ab.trans bc).trans cd) de ef sade sdef).2
+  have naa : ¬ a < a := lt_irrefl _
+  have nba : ¬ b < a := not_lt_of_ge ab.le
+  have nca : ¬ c < a := not_lt_of_ge (ab.trans bc).le
+  have nda : ¬ d < a := not_lt_of_ge ((ab.trans bc).trans cd).le
+  have nea : ¬ e < a := not_lt_of_ge (((ab.trans bc).trans cd).trans de).le
+  have nfa : ¬ f < a := not_lt_of_ge ((((ab.trans bc).trans cd).trans de).trans ef).le
+  have nbb : ¬ b < b := lt_irrefl _
+  have ncb : ¬ c < b := not_lt_of_ge bc.le
+  have ndb : ¬ d < b := not_lt_of_ge (bc.trans cd).le
+  have neb : ¬ e < b := not_lt_of_ge ((bc.trans cd).trans de).le
+  have nfb : ¬ f < b := not_lt_of_ge (((bc.trans cd).trans de).trans ef).le
+  have ncc : ¬ c < c := lt_irrefl _
+  have ndc : ¬ d < c := not_lt_of_ge cd.le
+  have nec : ¬ e < c := not_lt_of_ge (cd.trans de).le
+  have nfc : ¬ f < c := not_lt_of_ge ((cd.trans de).trans ef).le
+  have ndd : ¬ d < d := lt_irrefl _
+  have ned : ¬ e < d := not_lt_of_ge de.le
+  have nfd : ¬ f < d := not_lt_of_ge (de.trans ef).le
+  have nee : ¬ e < e := lt_irrefl _
+  have nfe : ¬ f < e := not_lt_of_ge ef.le
+  have nff : ¬ f < f := lt_irrefl _
+  intro x hx y hy z hz hxy hyz
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy hz
+  rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl | rfl | rfl <;>
+    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl <;> first | assumption | contradiction
+
+theorem semanticToH1
+    (solve : ∀ g : Coloring, Packet g →
+      g 6 7 8 = true → g 7 8 9 = false → g 6 7 9 = false → g 6 8 9 = false →
+      g 4 5 6 = false → g 3 4 5 = true → g 7 9 10 = true → Outcome g) :
+    OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R1.H1 := by
+  intro g
+  dsimp only
+  intro hp no5 _ no6 hbase hbranch
+  obtain ⟨h678, h789, h679, h689, h456⟩ := hbase
+  obtain ⟨h345, h7910⟩ := hbranch
+  rcases solve g hp h678 h789 h679 h689 h456 h345 h7910 with h | h | h | h
+  · obtain ⟨a,b,c,d,e,ab,bc,cd,de,s1,s2,s3⟩ := h
+    exact False.elim (no5 ⟨{a,b,c,d,e}, card5 ab bc cd de,
+      on5 hp ab bc cd de s1 s2 s3⟩)
+  · obtain ⟨a,b,c,d,e,f,ab,bc,cd,de,ef,s1,s2,s3,s4⟩ := h
+    exact False.elim (no6 ⟨{a,b,c,d,e,f}, card6 ab bc cd de ef,
+      on6 hp ab bc cd de ef s1 s2 s3 s4⟩)
+  · obtain ⟨a,b,x,y,u,v,ax,xy,yb,au,uv,vb,haxy,hxyb,hauv,huvb⟩ := h
+    apply Or.inl
+    refine ⟨a,b,{a,u,v,b},{a,x,y,b},ax.trans (xy.trans yb),
+      by simp, by simp, by simp, by simp, ?_, ?_, ?_, card4 au uv vb, card4 ax xy yb⟩
+    · intro q hq
+      simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at hq
+      rcases hq with (rfl | rfl | rfl | rfl) | (rfl | rfl | rfl | rfl) <;> constructor <;>
+        first | exact le_rfl | exact (ax.trans (xy.trans yb)).le | exact au.le | exact (uv.trans vb).le | exact (au.trans uv).le | exact vb.le | exact ax.le | exact (xy.trans yb).le | exact (ax.trans xy).le | exact yb.le
+    · intro i hi j hj k hk ij jk _
+      exact on4 hp au uv vb hauv huvb i hi j hj k hk ij jk
+    · intro i hi j hj k hk ij jk _
+      exact on4 hp ax xy yb haxy hxyb i hi j hj k hk ij jk
+  · obtain ⟨a,b,x,u,v,w,ax,xb,au,uv,vw,wb,haxb,hauv,huvw,hvwb⟩ := h
+    apply Or.inr
+    refine ⟨a,b,{a,u,v,w,b},{a,x,b},ax.trans xb,
+      by simp, by simp, by simp, by simp, ?_, ?_, ?_, card5 au uv vw wb, card3 ax xb⟩
+    · intro q hq
+      simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at hq
+      rcases hq with (rfl | rfl | rfl | rfl | rfl) | (rfl | rfl | rfl) <;> constructor <;>
+        first | exact le_rfl | exact (ax.trans xb).le | exact au.le | exact (uv.trans (vw.trans wb)).le | exact (au.trans uv).le | exact (vw.trans wb).le | exact (au.trans (uv.trans vw)).le | exact wb.le | exact ax.le | exact xb.le
+    · intro i hi j hj k hk ij jk _
+      exact on5 hp au uv vw wb hauv huvw hvwb i hi j hj k hk ij jk
+    · intro i hi j hj k hk ij jk _
+      exact on3 ax xb haxb i hi j hj k hk ij jk
+
+end W135Bridge
+
+theorem OMA.solution : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R1.H1 := by
+  apply W135Bridge.semanticToH1
+  intro h hp h0 h1 h2 h3 h4 h5 h6
+  apply W135Geom.finiteOutcome h hp
+  intro u hu
+  simp only [W135Geom.units, List.mem_cons, List.not_mem_nil, or_false] at hu
+  rcases hu with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    first | exact h0 | exact h1 | exact h2 | exact h3 | exact h4 | exact h5 | exact h6
