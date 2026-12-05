@@ -130,6 +130,7 @@ struct Search {
     }
 };
 
+#ifndef FOUR_TERM_SEARCH_LIBRARY
 int main(int argc,char** argv) {
     if (argc<2) {std::cerr<<"upper targets.tsv [through<=90] [right anchors=4]\n"; return 2;}
     const int end=argc>2?std::stoi(argv[2]):MAX, anchors=argc>3?std::stoi(argv[3]):4;
@@ -164,3 +165,4 @@ int main(int argc,char** argv) {
         prior[n]=target;
     }
 }
+#endif
