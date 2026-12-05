@@ -1,0 +1,99 @@
+name: W67 claimed Lean target
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/hosted-check/request.json]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w67'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      WORKER_ROOT: worker/research/math-fleet/workers/w67
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67
+      - id: request
+        name: Read the immutable verification request
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          base=$(jq -er '.upstream | select(test("^[0-9a-f]{40}$"))' "$WORKER_ROOT/hosted-check/request.json")
+          printf 'upstream=%s\n' "$base" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$GITHUB_SHA" > results/worker-commit.txt
+          cp "$WORKER_ROOT/hosted-check/request.json" results/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.request.outputs.upstream }}
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+      - id: catalog
+        name: Read the catalog's Formal Conjectures revision
+        run: |
+          set -euo pipefail
+          git -C upstream rev-parse HEAD > results/upstream-commit.txt
+          test "$(cat results/upstream-commit.txt)" = "$(jq -r .upstream results/request.json)"
+          formal=$(jq -er '.meta.upstreamCommit | select(test("^[0-9a-f]{40}$"))' upstream/data/catalog.json)
+          printf 'formal=%s\n' "$formal" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.catalog.outputs.formal }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the catalog's pinned compiler and Mathlib
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          cd formal
+          git rev-parse HEAD > "$out/formal-commit.txt"
+          test "$(cat "$out/formal-commit.txt")" = "$(jq -r .meta.upstreamCommit ../upstream/data/catalog.json)"
+          cp lean-toolchain lake-manifest.json "$out/"
+          elan_installer="$RUNNER_TEMP/w67-elan"
+          mkdir -p "$elan_installer"
+          curl --fail --show-error --silent --location --retry 3 --max-time 180 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            -o "$elan_installer/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$elan_installer/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$elan_installer/elan.tar.gz" -C "$elan_installer"
+          export ELAN_HOME="$RUNNER_TEMP/w67-elan-home"
+          "$elan_installer/elan-init" -y --no-modify-path --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install "$(cat lean-toolchain)"
+          compiler_bin=$(dirname "$("$ELAN_HOME/bin/elan" which lean)")
+          printf 'COMPILER_BIN=%s\n' "$compiler_bin" >> "$GITHUB_ENV"
+          export PATH="$compiler_bin:$PATH"
+          lean --version | tee "$out/lean-version.txt"
+          lake --version > "$out/lake-version.txt"
+          lake exe cache get > "$out/cache.log" 2>&1
+          git -C .lake/packages/mathlib rev-parse HEAD > "$out/mathlib-commit.txt"
+          test "$(cat "$out/mathlib-commit.txt")" = "$(jq -er '.packages[] | select(.name=="mathlib") | .rev' lake-manifest.json)"
+      - name: Check the requested source offline
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/w67-offline-home"
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups \
+            env -i HOME="$RUNNER_TEMP/w67-offline-home" LANG=C.UTF-8 PATH="$COMPILER_BIN:/usr/bin:/bin" \
+            python3 -I "$WORKER_ROOT/hosted-check/check.py" "$WORKER_ROOT" upstream formal results
+      - name: Archive the commands, actual exits and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-claimed-lean-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
