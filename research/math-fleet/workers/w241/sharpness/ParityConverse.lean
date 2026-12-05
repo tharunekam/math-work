@@ -75,7 +75,7 @@ private theorem all_four_interior_colors (b c d e : Bool) : Exhaustive b c d e :
   all_goals
     dsimp [Exhaustive, IndexRun, side]
     repeat' apply And.intro
-    all_goals first | decide +kernel | simp [Fin.forall_fin_succ, interiorColor]
+    all_goals decide +kernel
 
 private theorem interior_color_agrees (col : Fin 6 → Bool) (i : Fin 6) (lo : 0 < i) (hi : i < 5) :
     interiorColor (col 1) (col 2) (col 3) (col 4) i = col i := by
@@ -140,10 +140,14 @@ theorem bounded_even_iff_joined {h : Coloring} (packet : Packet h)
     have combine {n m : Nat} (ln : neg.length = n) (lp : pos.length = m) : Joined h n m bound := by
       refine ⟨f 0,f 5,neg.map f,pos.map f,by simpa using ln,by simpa using lp,?_,?_,?_,?_,wid,
         map_run f mid neg nr,map_run f mid pos pr⟩
-      · rw [List.head?_map, show neg.head? = some 0 from nh] <;> rfl
-      · rw [List.head?_map, show pos.head? = some 0 from ph] <;> rfl
-      · rw [List.getLast?_map, show neg.getLast? = some 5 from nt] <;> rfl
-      · rw [List.getLast?_map, show pos.getLast? = some 5 from pt] <;> rfl
+      · rw [List.head?_map, show neg.head? = some 0 from nh]
+        rfl
+      · rw [List.head?_map, show pos.head? = some 0 from ph]
+        rfl
+      · rw [List.getLast?_map, show neg.getLast? = some 5 from nt]
+        rfl
+      · rw [List.getLast?_map, show pos.getLast? = some 5 from pt]
+        rfl
     rcases sizes with long | six | ⟨n,p⟩ | ⟨n,p⟩
     · exact False.elim (noFive ((pos.take 5).map f) (by simpa using long) (map_run f mid _ shortRun))
     · exact False.elim (noSix (neg.map f) (by simpa using six) (map_run f mid _ nr))

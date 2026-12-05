@@ -121,6 +121,11 @@ def main():
         "source_preparation": "Explicit UTF-8 and LF preserve the original certificate bytes on Windows.",
     }
     try:
+        review = subprocess.check_output(["node", str(WORKER / "sharpness/review/optimal-witnesses.mjs")])
+        if review != (WORKER / "sharpness/review/optimal-witnesses.json").read_bytes():
+            raise ValueError("independent sharp witness replay differs")
+        runtime["independent_witness_replay_sha256"] = sha256(review).hexdigest()
+        print("Sharp witness replay matched", runtime["independent_witness_replay_sha256"], flush=True)
         runtime["original_conclusion"] = original_conclusion()
         lean, asset = restore_native()
         runtime["official_lean_asset"] = asset

@@ -67,7 +67,7 @@ def main():
               else (ROOT/(name+".lean")).read_bytes())
         if re.search(rb"\b(sorry|admit|axiom|native_decide|sorryAx)\b",data):raise ValueError("unexpected proof escape: "+name)
         (BRIDGE/(name+".lean")).write_bytes(data)
-        cmd=[lean,"-o",name+".olean",name+".lean"]
+        cmd=[lean,"-DwarningAsError=true","-o",name+".olean",name+".lean"]
         start=time.monotonic()
         proc=subprocess.run(cmd,cwd=BRIDGE,env=env,text=True,encoding="utf-8",capture_output=True)
         row={"source":sha(data),"command":cmd,"seconds":round(time.monotonic()-start,3),"exit":proc.returncode,

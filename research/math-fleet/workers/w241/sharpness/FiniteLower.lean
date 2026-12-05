@@ -57,11 +57,7 @@ theorem list_of_even_set_card {bits bound count : Nat} (positive : 0 < count)
   have image : xs.toFinset = s.image Fin.val := by
     ext n
     simpa only [List.mem_toFinset, Finset.mem_image] using lookup n
-  have nodup : xs.Nodup := List.Nodup.sublist sub (by
-    first
-    | exact List.nodup_range
-    | exact List.nodup_range 16
-    | exact List.Pairwise.imp (fun h => Nat.ne_of_lt h) List.pairwise_lt_range)
+  have nodup : xs.Nodup := List.Nodup.sublist sub List.nodup_range
   have size : xs.length = count := by
     rw [← List.toFinset_card_of_nodup nodup, image,
       Finset.card_image_of_injective s (fun _ _ eq => Fin.ext eq), card]
@@ -71,7 +67,7 @@ theorem list_of_even_set_card {bits bound count : Nat} (positive : 0 < count)
     obtain ⟨sq, n⟩ := choices_sound selected
     obtain ⟨a,b,c,d,rfl⟩ := List.length_eq_four.mp n
     have increasing : [a,b,c,d].Pairwise (· < ·) :=
-      List.Pairwise.sublist (sq.trans sub) (by first | exact List.pairwise_lt_range | exact List.pairwise_lt_range 16)
+      List.Pairwise.sublist (sq.trans sub) List.pairwise_lt_range
     have four : a < b ∧ b < c ∧ c < d := by
       simp at increasing
       omega
