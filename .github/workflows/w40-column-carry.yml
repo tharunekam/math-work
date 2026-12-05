@@ -1,0 +1,44 @@
+name: W40 signed-column delta carry
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-column-carry.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/column-carry/ColumnCarry.lean
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/column-carry/verify_columns.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - name: Install exact Lean
+        run: |
+          set -euo pipefail
+          installer=research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Verify column-log invariant and initial physical transitions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/column-carry/verify_columns.py "$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w40-column-carry-${{ github.run_id }}
+          path: |
+            stage/ColumnCarry.*
+            stage/Delta*
+            stage/Eq*
+            stage/Stats*
+            stage/Full*
+            stage/checks.json
+            stage/verified.json
