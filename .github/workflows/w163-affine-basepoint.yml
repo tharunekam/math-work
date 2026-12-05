@@ -1,0 +1,55 @@
+name: W163 direction-affine basepoint research
+on:
+  push:
+    branches: [research/math-fleet/w163-support-affine-basepoint]
+    paths:
+      - '.github/workflows/w163-affine-basepoint.yml'
+      - 'research/math-fleet/workers/w163/affine/basepoint-linear/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w163/affine/basepoint-linear
+            research/lefttosolve/mo-455291/solution/checker
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact research helper and rank audit
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          src=research/math-fleet/workers/w163/affine/basepoint-linear
+          git rev-parse HEAD > results/research-commit.txt
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
+          sha256sum "$src/AffineBasepoint.lean" "$src/affine_audit.js" > results/sources.sha256
+          rc=0
+          elan run leanprover/lean4:v4.33.1 lean -j1 "$src/AffineBasepoint.lean" > results/lean.stdout 2> results/lean.stderr || rc=$?
+          echo "$rc" > results/lean.exit
+          cat results/lean.stdout results/lean.stderr
+          audit_rc=0
+          node "$src/affine_audit.js" > results/audit.stdout 2> results/audit.stderr || audit_rc=$?
+          echo "$audit_rc" > results/audit.exit
+          cat results/audit.stdout results/audit.stderr
+          test "$rc" = 0
+          test "$audit_rc" = 0
+          test "$(grep -c 'does not depend on any axioms' results/lean.stdout)" = 5
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w163-affine-basepoint-research
+          path: results/
+          if-no-files-found: warn
