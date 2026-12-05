@@ -5,7 +5,7 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-05T03:05:06Z",
+  "timestamp": "2026-12-05T03:11:23Z",
   "status": "IN_PROGRESS",
   "operations_claim_commit": "6dda3ce7e6874ae9ed4e3c6285eef3eafaeacd85",
   "generation": 1,
@@ -361,7 +361,7 @@
     "official_checked": false
   },
   "pending_development_check": {
-    "status": "requested_unverified",
+    "status": "development_failed",
     "requested_at": "2026-12-05T02:58:49Z",
     "scope": "complete transitive source closure for six named finite/reduction targets",
     "requested_endpoints": [
@@ -398,7 +398,11 @@
     "request_path": "research/math-fleet/workers/w34/checker/core-request.json",
     "declaration_count": 335,
     "previous_run_id": 47469710883,
-    "previous_source_commit": "75fb3bf97c2f93279ed9d850c7b129740a3b4e20"
+    "previous_source_commit": "75fb3bf97c2f93279ed9d850c7b129740a3b4e20",
+    "source_commit": "1d47a4876e723bb3b21192efedeafc9496dcc4b8",
+    "run_id": 47470641200,
+    "receipt_sha256": "128f9b695d0b2505fade5ac1c3d57d956a8aac3469570171888333349e474103",
+    "passed_declarations": 324
   },
   "cumulative_source_catalog": {
     "path": "research/math-fleet/workers/w34/checker/development-catalog.json",
@@ -619,45 +623,53 @@
     ]
   },
   "latest_core_development_check": {
-    "run_id": 47469710883,
-    "job_id": 145515060827,
-    "source_commit": "75fb3bf97c2f93279ed9d850c7b129740a3b4e20",
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47469710883",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47469710883/artifact/development-receipt.json",
-    "receipt_sha256": "3e71903a59d175426690326a14e030e4971f047a9f8c4030edbe0119a8573263",
-    "receipt_git_blob": "9a4035335f68cdcce48bcbea0af9f49f1398a201",
-    "artifact_id": 15911491059,
-    "artifact_zip_sha256": "307a158f8c5c82c39870c14ac6fa34e85c9248cbbe1abaff60fe24c00460fffb",
+    "run_id": 47470641200,
+    "job_id": 145518133691,
+    "source_commit": "1d47a4876e723bb3b21192efedeafc9496dcc4b8",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47470641200",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47470641200/artifact/development-receipt.json",
+    "receipt_sha256": "128f9b695d0b2505fade5ac1c3d57d956a8aac3469570171888333349e474103",
+    "receipt_git_blob": "0a7952338205a05893125cf6fd5d347a557f216f",
+    "artifact_id": 15911853688,
+    "artifact_zip_sha256": "dc376fe9806899f727c7dbf048edb35155dba0d30d62fc3bbf485f16529b9def",
     "status": "development_failed",
     "requested_modules": 70,
     "requested_declarations": 335,
-    "passing_modules": 57,
-    "passed_declarations": 290,
+    "passing_modules": 65,
+    "passed_declarations": 324,
     "standard_axioms_only": true,
     "official_checked": false,
     "directly_failed_modules": [
-      "W34FourPerfectGap",
-      "W34LatticeStrip",
-      "W34RootLimsup",
-      "W34FourierPeak",
-      "W34ResidueCompression"
+      "W34ArcInverse"
     ],
     "failed_modules": [
-      "W34FourPerfectGap",
-      "W34PerfectClassification",
-      "W34LatticeStrip",
-      "W34StripCollinearity",
-      "W34RootLimsup",
       "W34ArcInverse",
       "W34B3ArcInverse",
-      "W34FourierPeak",
       "W34FourierPeakInverse",
-      "W34ResidueCompression",
-      "W34SpreadReduction",
       "W34SpreadPeak",
       "W34SeparatedRoot"
     ],
-    "compile_warnings": [],
+    "compile_warnings": [
+      {
+        "module": "W34PerfectClassification",
+        "headers": [
+          "W34PerfectClassification.lean:33:2: warning: Try this: ",
+          "W34PerfectClassification.lean:34:2: warning: Try this: "
+        ]
+      },
+      {
+        "module": "W34LatticeStrip",
+        "headers": [
+          "W34LatticeStrip.lean:57:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+        ]
+      },
+      {
+        "module": "W34SpreadReduction",
+        "headers": [
+          "W34SpreadReduction.lean:29:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead."
+        ]
+      }
+    ],
     "accepted_module_names": [
       "W34Signed",
       "W34Affine",
@@ -696,6 +708,7 @@
       "W34GraphCosets",
       "W34TwoLabelConstraint",
       "W34OddTargetGap",
+      "W34FourPerfectGap",
       "W34TwoLabelQuotient",
       "W34PrimeQuotient",
       "W34QuotientCentroid",
@@ -710,17 +723,24 @@
       "W34PairQuotientOrder",
       "W34TwoSignSector",
       "W34PairPerfectGap",
+      "W34PerfectClassification",
       "W34IntervalRoot",
       "W34DensityLimit",
       "W34VerifiedLowerBridge",
       "W34ExtremalRestriction",
       "W34OccupiedArc",
+      "W34LatticeStrip",
+      "W34StripCollinearity",
+      "W34RootLimsup",
+      "W34FourierPeak",
+      "W34ResidueCompression",
+      "W34SpreadReduction",
       "W34FiniteRecords"
     ],
     "canonical_lower": {
       "requested": true,
       "status": "built",
-      "reference_git_blob": "55981249ec4ff71e2197855e1d1d2a74cd47c245",
+      "reference_git_blob": "cb8ec9107acfe60e5abfd61eead06b9978b80977",
       "source": {
         "commit": "376d9f4680c31697433c5452c268a9c3feadc85c",
         "path": "proofs/Erdos241.erdos_241.variants.lower_bound.lean",
@@ -742,15 +762,15 @@
         ]
       },
       "error": null,
-      "compile_seconds": 17.887,
-      "audit_seconds": 2.87,
+      "compile_seconds": 28.383,
+      "audit_seconds": 4.425,
       "standard_axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "olean_sha256": "2d6d843779d4ae69eafeea65fd617b9b114e58dcde777cf2bbab0a50401725eb",
-      "compiler_log_bytes": 841
+      "olean_sha256": "6363eb9c2b956db4088afe56d86fa2b3449718155b80b3c40a6cbf5262e2d7c9",
+      "compiler_log_bytes": 575
     }
   },
   "latest_white_development_check": {
@@ -786,5 +806,16 @@
       "W34Maximum",
       "W34UpstreamBridge"
     ]
+  },
+  "verified_finite_group_classification": {
+    "run_id": 47470641200,
+    "source_commit": "1d47a4876e723bb3b21192efedeafc9496dcc4b8",
+    "receipt_sha256": "128f9b695d0b2505fade5ac1c3d57d956a8aac3469570171888333349e474103",
+    "accepted_declarations": [
+      "W34PerfectClassification.exists_signed_hole",
+      "W34PerfectClassification.signedSupport_ne_univ",
+      "W34PerfectClassification.signedSupport_ne_univ_of_twice_odd"
+    ],
+    "scope": "A finite B3 subset A of a finite additive abelian group G with at least four elements omits at least one point of G from A+A−A."
   }
 }

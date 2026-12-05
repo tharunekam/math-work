@@ -437,3 +437,11 @@ Run 47470966670 on 244740687b86b1867516d658754b46fe6b282584 compiled and audited
 ## 2026-12-05T03:05:06Z algebra verification request
 
 This distinct digit and residue request selects the complete transitive source closure of ResidueUnionCodes, ExplicitResidueCodes, DigitBoxes and SignedResidueWindow. The preceding floating-point/research material is outside the proof request. Its four finite interval endpoints had no receipt from the cancelled historical job. The request contains 12 modules and 91 named audits. SHA256 6a007f421b3a8a928339b2f17b1059a510585243c906370884a1d5860124a464. The preceding run 47470966670 was already terminal before this request. The root remains IN_PROGRESS with its one open cubic-density inequality. The same checkpoint saves experiments/factor_white_certificate.py as research material.
+
+## 2026-12-05T03:11:23Z core development result
+
+Run 47470641200 on 1d47a4876e723bb3b21192efedeafc9496dcc4b8 compiled and audited 65 of 70 modules (324 of 335 requested names). Accepted declarations use the standard allowed axioms. Arithmetic or analytic conclusions remain scoped to their accepted statements. The development job recorded 1 direct failures in W34ArcInverse. The other failed modules, if present, are identified individually in the original receipt. 3 accepted modules had nonempty compiler output. The unmodified artifact members, including actual compile and audit invocations, are under checks/run-47470641200/artifact, with provenance beside them. The complete original interval theorem remains IN_PROGRESS with one explicit cubic-density gap.
+
+The complete finite abelian group signed-support classification is verified in this receipt. For every B3 subset A with at least four elements there exists a group element outside A+A−A. This finite result does not supply the coefficient-one upper bound in the original interval problem.
+
+Additional accepted statements: W34VerifiedLowerBridge.root_iff_density_limits, W34RootLimsup.root_iff_upperLimit_one, W34SpreadReduction.root_iff_spreadUpper, W34FourierPeak.captured_arc, W34FiniteRecords.root_iff_recordUpper.
