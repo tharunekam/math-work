@@ -1,0 +1,90 @@
+name: W147 arithmetic of the conductor-32 congruent-number curve
+on:
+  push:
+    branches: [research/math-fleet/w147]
+    paths:
+      - '.github/workflows/w147-cm32-rational-points.yml'
+      - 'research/math-fleet/workers/w147/cm32-rational/*'
+permissions:
+  contents: read
+concurrency:
+  group: w147-cm32-rational-points
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w147/cm32-rational
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Verify Fermat descent and compute the registered rational invariants
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p kernel/BSDResearch kernel/OMAStatements results
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/lefttosolve2/open-math-agents/0fc25ebec133404b0ba28ea80a6abadb7f1953ee/statements/wp-birch-and-swinnerton-dyer-conjecture.lean -o kernel/OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean
+          test "$(git hash-object kernel/OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean)" = d777574fd753d6e66a17c66e6fd16fdb36b5276b
+          upstream=https://raw.githubusercontent.com/veljjanoski/formal-conjectures-proofs/11f00a9b53956ee79ae72574ff8348b1bdeb5ac2
+          curl -fsSL --retry 3 "$upstream/FcProofs/CongruentNumberOne.lean" -o results/Fermat-original.lean
+          curl -fsSL --retry 3 "$upstream/LICENSE" -o results/Fermat-LICENSE
+          python3 worker/research/math-fleet/workers/w147/cm32-rational/stage_fermat.py results/Fermat-original.lean results/Fermat-LICENSE formal/FormalConjectures/Wikipedia/CongruentNumber.lean kernel/BSDResearch/FermatOne.lean
+          cp worker/research/math-fleet/workers/w147/cm32-rational/RationalPoints.lean kernel/BSDResearch/
+          cp kernel/BSDResearch/*.lean results/
+          git -C worker rev-parse HEAD > results/worker-commit
+          git -C formal rev-parse HEAD > results/formal-commit
+          sha256sum kernel/BSDResearch/*.lean > results/source-sha256
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env printenv LEAN_PATH > ../results/lake-path
+          export LEAN_PATH="$(realpath ../kernel):$(python3 -c 'import os;print(":".join(os.path.abspath(p) for p in open("../results/lake-path").read().strip().split(":")))')"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          cd ../kernel
+          lean -j2 -o OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.olean OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean 2>&1 | tee ../results/registry.log
+          for name in FermatOne RationalPoints; do
+            set +e
+            lean -j2 -o "BSDResearch/$name.olean" "BSDResearch/$name.lean" > "../results/$name.log" 2>&1
+            code=$?
+            set -e
+            echo "$code" > "../results/$name.exit"
+            cat "../results/$name.log"
+            test "$code" -eq 0
+          done
+          python3 - <<'PY'
+          import json, pathlib, re
+          expected = {
+              'FermatOne': ['CongruentNumberOneProof.not_congruentNumber_one'],
+              'RationalPoints': ['BSDResearch.CM32.' + n for n in ['affine_coordinates','rational_point_card','rational_torsion_card','rational_rank_zero','registered_regulator_rank_zero']],
+          }
+          results = pathlib.Path('../results')
+          axioms = {}
+          for module, names in expected.items():
+              lines = (results / (module + '.log')).read_text()
+              for name in names:
+                  full = name
+                  match = re.search("'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", lines, re.S)
+                  assert match, (full, lines[-5000:])
+                  used = [axiom.strip() for axiom in match[1].split(',') if axiom.strip()]
+                  assert set(used) <= {'propext', 'Classical.choice', 'Quot.sound'}, (full, used)
+                  axioms[full] = used
+          (results / 'axioms.json').write_text(json.dumps(axioms,indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w147-cm32-rational-points-${{ github.run_id }}
+          path: results/
