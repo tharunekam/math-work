@@ -41,4 +41,39 @@ theorem coefficients_of_shared_gap {K : Type*} [Field K]
   · exact congrArg Prod.snd ep
   · exact congrArg Prod.snd eq
 
+/-- The integer marks on one affine graph restricted to the selected columns. -/
+def ruler {K : Type*} [Field K] (columns : Finset K) (place : K × K → ℕ)
+    (line : K × K) : Finset ℕ :=
+  columns.image (fun x => place (x,line.1*x+line.2))
+
+def positiveGaps (B : Finset ℕ) : Set ℕ :=
+  {d | ∃ l ∈ B, ∃ h ∈ B, l < h ∧ h - l = d}
+
+/-- If the labelled grid lies in a Sidon set, every line has one distinct
+mark per column and different lines consume disjoint sets of positive gaps. -/
+theorem grid_packing {K : Type*} [Field K] (columns : Finset K)
+    (place : K × K → ℕ) (hinj : Function.Injective place)
+    (A : Finset ℕ) (hA : IsSidon (A : Set ℕ))
+    (hgrid : ∀ x ∈ columns, ∀ y, place (x,y) ∈ A) :
+    (∀ line, (ruler columns place line).card = columns.card) ∧
+      ∀ i j : K × K, i ≠ j →
+        Disjoint (positiveGaps (ruler columns place i)) (positiveGaps (ruler columns place j)) := by
+  classical
+  constructor
+  · intro line
+    unfold ruler
+    apply Finset.card_image_of_injective
+    intro x y h
+    exact congrArg Prod.fst (hinj h)
+  · intro i j hij
+    apply Set.disjoint_left.mpr
+    rintro d ⟨l,hl,h,hh,hlt,hg⟩ ⟨l',hl',h',hh',hlt',hg'⟩
+    obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hl
+    obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hh
+    obtain ⟨u,hu,rfl⟩ := Finset.mem_image.mp hl'
+    obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp hh'
+    obtain ⟨h1,h2⟩ := coefficients_of_shared_gap A hA place hinj
+      (hgrid x hx _) (hgrid y hy _) (hgrid u hu _) (hgrid v hv _) hlt hlt' (hg.trans hg'.symm)
+    exact hij (Prod.ext h1 h2)
+
 end W96AffinePacking

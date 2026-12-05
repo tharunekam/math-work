@@ -35,3 +35,19 @@ Different vertices may have different list lengths `L_b`. The same proof retains
 An order which meets all the quotas exists by Markov’s inequality and a union bound. Alternatively minimize the conditional expectation of the same weighted loss when fixing each successive vertex. Once a prefix of the order has been fixed, an unordered vertex with `k` earlier neighbors and `r` still-unordered neighbors has retention probability `min(r+1,max(0,L_b−k))/(r+1)`. All these quantities are finite rational numbers.
 
 For the rank cutoff `C_k = D₀(k+1)4^k`, assign each candidate residue a deadline and only put lifts with `2t+1` at or below that deadline in its list. In a quota for `C_k`, count the residues whose deadlines are at most `C_k`; then subtract the already present marks at or below `C_k` from the required `2^k+1`. This gives an explicit sufficient test on a single set of lists for hitting all specified cutoffs. The bound gives no fixed positive integer `D₀` for which the test succeeds at every horizon.
+
+## Extending an original prefix without moving its marks
+
+Let an arbitrary finite Sidon set `F ⊂ [0,S]` have `m ≥ 1` marks. Choose an integer window `[U,U+W−1]` of length `W`, with `U > max(2S,S+W)`. The sums in `F+F`, `F+T`, and `T+T` then lie in pairwise disjoint intervals for every `T` in this window. The mixed sums are distinct as soon as `Δ⁺T` and `Δ⁺F` are disjoint. Consequently the same bounded-lists proof works for the direct union `F ∪ T` whenever `M > 2S` and all new lifts are chosen in that window. It preserves every individual old mark and rank cap.
+
+There is also an unconditional estimate requiring no relation between a modular period and the span of the prefix. Choose any ordinary Sidon set `B` of `q` points in this window and join two points when their positive difference occurs in `F`. The graph has at most `binom(m,2)` edges because each difference has at most one representation in `B`. Take a random vertex ordering and retain the vertices with no earlier neighbor. They form an independent set, and Cauchy–Schwarz bounds its expected size below by
+
+    sum over b of 1/(d_b+1) ≥ q²/(q+2E) ≥ q²/(q+m(m−1)).
+
+Thus some compatible extension has at least the ceiling of the displayed lower bound. Unlike deleting one vertex for every conflict, this remains positive when `m²` exceeds `q`.
+
+For an explicit uniform bound, choose the largest power of two `q ≤ sqrt(W)` when `W ≥ 4`. There is a cyclic Sidon set of cardinality `q` modulo `q²−1`: take the discrete logarithms of `θ+t` over `t ∈ 𝔽_q`, for a primitive `θ ∈ 𝔽_(q²)`. Equality of two products gives equality of both coefficients in the basis `1,θ` after cancelling `θ²`, and hence equality of the two unordered pairs. Choose the standard representatives and translate them into the window. Since `sqrt(W)/2 < q ≤ sqrt(W)`, the fixed-prefix extension bound is at least
+
+    min(sqrt(W)/4, W/(8m²)).
+
+Indeed, for positive `a,b`, `a²/(a+b) ≥ min(a/2, a²/(2b))`, and we may take `a=q, b=m²`. At width of order `m² log m`, this ensures order `log m` compatible new marks uniformly in the old prefix. It does not guarantee the order `m` new marks needed to sustain a fixed critical coefficient. This calculation strengthens the elementary single-block deletion estimate in W69's LOCALIZED-BLOCKS.md in the intermediate-width regime. No priority in the mathematical literature is claimed.
