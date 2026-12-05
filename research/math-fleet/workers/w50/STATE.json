@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T15:46:28Z",
+  "updated_at": "2026-12-05T15:52:05Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -677,7 +677,15 @@
     "job": 145686756741,
     "scope": "For the verified ramified odd-prime rational Gram models, three points at equal pinned distance force a deeper chord of opposite valuation parity. Under a shared parity hypothesis every distance is rare and n−1≤2R.",
     "modules": 9,
-    "geometry_style_warnings": 2
+    "geometry_style_warnings": 2,
+    "signed_walk": {
+      "source": "41f59aabc283a7beba0a164e927e540b684d1d60",
+      "run": 47532414149,
+      "job": 145715574253,
+      "verification": "KERNEL_VERIFIED",
+      "modules": 19,
+      "receipt": "incidence/hosted-triangle-free-and-signed-walk-components.json"
+    }
   },
   "short_frequent": {
     "source": "26efaef21210546202288ebb283c83eb6325ba01",
@@ -690,9 +698,9 @@
     "run": 47530596880,
     "status": "RECHECKING",
     "result": "Even centrally symmetric configurations with n ≥ 6 and at least n/2 distinct lengths have at least two rare distances. Any centrally symmetric configuration with only antipodal lengths has at most four sites.",
-    "convex_polygon_run": 47530596882,
+    "convex_polygon_run": 47537826243,
     "two_outside_prior_run": 47531100149,
-    "two_outside_run": 47531912677,
+    "two_outside_run": 47537826231,
     "first_run_result": "AntipodalRadii, AntipodalGeometry and both antipodal parity endpoints passed. The saturated conclusion encountered a decidability-instance mismatch in two uses of omega.",
     "repair_source": "3cc11350c008bc263d41588d5fd9cbdc6eac8de3",
     "parity": {
@@ -700,7 +708,8 @@
       "job": 145706388642,
       "receipt": "checks/central-antipodal-parity-exact-kernel.json"
     },
-    "exact_repair_run": 47537860517
+    "exact_repair_run": 47537860517,
+    "repair_run": 47537826196
   },
   "obtuse_rays": {
     "status": "CHECKING",
@@ -725,12 +734,27 @@
       "tsv_sha256": "19f642e70f63ad7ffc45b99d6783862058dd7faa937809d373daeb01d260d5fb",
       "profile_sha256": "7326f06387c1716974df8a6602f3bafcd49083a45f5937621ad8f4de82066869",
       "local_test": "Pure Lean 4.33.1 kernel accepted the exact 12-site five-colour base-eight representative on X86, no axioms. The count generator independently reproduced all 1111 edge traces and the earlier profile data byte-for-byte.",
-      "scope": "All input word frequencies and a transport into geometric rare distances under an edge-count encoding. Geometric completeness remains external."
+      "scope": "All input word frequencies and a transport into geometric rare distances under an edge-count encoding. Geometric completeness remains external.",
+      "run": 47538255477
     }
   },
   "even_deletion_transfer": {
     "status": "AWAITING_KERNEL",
     "file": "finite/EvenDeletionTransfer.lean",
-    "statement": "For 2m points, m≥3, at least m lengths and at most one rare length, deletion of a diameter endpoint leaves exactly m−1 lengths capped at 2m+1, with an unbalanced distance row."
+    "statement": "For 2m points, m≥3, at least m lengths and at most one rare length, deletion of a diameter endpoint leaves exactly m−1 lengths capped at 2m+1, with an unbalanced distance row.",
+    "run": 47537481321
+  },
+  "three_obtuse_rays": {
+    "source": "bd09cec1189b1e380e92b25d1cfd0dc94646d1d3",
+    "run": 47537384644,
+    "status": "CHECKING",
+    "scope": "Every realized length is rare on three pairwise nonacute rays, with n−1≤2R.",
+    "replay": "incidence/three-obtuse-rays-replay.json",
+    "configurations": 196557
+  },
+  "odd_rare_mass": {
+    "status": "AWAITING_KERNEL",
+    "file": "finite/OddRareMass.lean",
+    "scope": "If n=2m+1, D≥m+1 and R≤2, then D=m+1, R=2 and the two rare colours together use at most m+2 unordered pairs. For n=13 this leaves only 46 sorted multiplicity vectors at D=7."
   }
 }
