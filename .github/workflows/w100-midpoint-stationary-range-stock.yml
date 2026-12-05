@@ -60,7 +60,7 @@ jobs:
           cd canonical
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
           echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  reductions/$PROBLEM.R1.lean" | sha256sum -c -
-          echo "199179c71bc5c68be571d529956e8b4e108149d8a924afd691dd27d525be75eb  reductions/$PROBLEM.R1.H2.R1.lean" | sha256sum -c -
+          echo "52505c3af4f7a47434199e574aa813e869327b0fd3f1674bffcb60948b8cdd7e  reductions/$PROBLEM.R1.H2.R1.lean" | sha256sum -c -
           echo "bf3a6900c0a55daf6b08c23d5bbf9e16b38f8d59a657cd9e5da4512c39e73d17  reductions/arxiv-2609.07551.R1.H2.R1.H2.R1.lean" | sha256sum -c -
           echo "32d786447b49f4769e9c4b7e0654393cdda169c81ed38b1462bfbc71b7a73d4f  proofs/arxiv-2609.07551.R1.H2.R1.H2.R1.H2.lean" | sha256sum -c -
           test -z "$(git diff --name-only -- tools)"
@@ -86,8 +86,8 @@ jobs:
           set -euo pipefail
           export OMA_FC="$PWD/formal"
           cd canonical
-          for rel in "reductions/$PROBLEM.R1.H2.R1.H2.R1.lean" "proofs/$PROBLEM.R1.H2.R1.H2.R1.H2.lean"; do
-            kind="${rel%%/*}"
+          for rel in "reductions/$PROBLEM.R1.H2.R1.lean" "reductions/$PROBLEM.R1.H2.R1.H2.R1.lean" "proofs/$PROBLEM.R1.H2.R1.H2.R1.H2.lean"; do
+            kind="${rel##*/}"
             set +e
             /usr/bin/time -v -o "../results/$kind-resources.txt" bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
             rc=$?

@@ -16,7 +16,7 @@ P = "EuclideanMidpointRigidity."
 gradient = P + "LiftedSection.gradient_zero"
 amplitude = P + "MidpointJetEquations.amplitude_constant"
 mono = P + "MidpointJetEquations.mono"
-extra = [mono, P+"amplitude_eq_of_unit_max", P+"LiftedSection.Maximizes", P+"LiftedSection.a"]
+extra = [mono, P+"K_neg_coeff", P+"K_sub_coeff", P+"amplitude_eq_of_unit_max", P+"LiftedSection.Maximizes", P+"LiftedSection.a"]
 law = """class ScalarJetAmplitude : Prop where
   constant : ∀ (n : ℕ) (U : Set (Space n)) (G : Space n → Cubic n),
     IsOpen U → IsPreconnected U → ContDiffOn ℝ ∞ G U → MidpointJetEquations U G →
@@ -69,7 +69,8 @@ theorem local_fixed_ideal_from_jets [ScalarJetAmplitude] {d : ℕ}
   have hD : D ≠ ⊥ := by
     intro zero
     have hbot : w ∈ (⊥ : Submodule ℝ (Space d)) := zero ▸ (show w ∈ D from hw)
-    exact nonzero (Submodule.mem_bot.mp hbot)
+    change w = 0 at hbot
+    exact nonzero hbot
   have inΩ : ball p s ⊆ Ω := sub.trans (inside.trans inter_subset_left)
   refine ⟨p, (inside hp).1, (inside hp).2, s, hs, inΩ, D, hD, ?_⟩
   intro y hy z hz
@@ -147,7 +148,8 @@ def generate(title, roots, imported_axis=False):
         assert out.count(old)==1
         out=out.replace(old,new).replace(":= H.fixed_stationary_axis hne",":= axis")
     assert out.count("class ScalarJetAmplitude") == 1
-    out=out.replace("FiniteDimensional.complete (𝕜 := ℝ)", "FiniteDimensional.complete ℝ")
+    out=out.replace("FiniteDimensional.complete (𝕜 := ℝ)", "FiniteDimensional.complete ℝ (Cubic d)")
+    out=out.replace("theorem amplitude_constant (hconn : IsPreconnected S.domain)", "theorem amplitude_constant [ScalarJetAmplitude] (hconn : IsPreconnected S.domain)")
     if title=="LocalFixedIdeal":
         out+=native_local
     out+="\n"+"\n".join("#print axioms "+P+n for n in roots)+"\n"
@@ -160,4 +162,5 @@ for title,roots,imported_axis in [
         ("NonzeroFixedFromStationaryAxis",["HorizontalPatch.nonzero_fixed_directions"],True),
         ("PatchStationaryAxis",["HorizontalPatch.fixed_stationary_axis"],False),
         ("LocalFixedIdeal",["exists_horizontal_patch","HorizontalPatch.nonzero_fixed_directions","fixed_product"],False)]:
-    generate(title,roots,imported_axis)
+    if len(sys.argv) == 1 or title in sys.argv[1:]:
+        generate(title,roots,imported_axis)

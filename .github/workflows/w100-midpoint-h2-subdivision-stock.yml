@@ -1,9 +1,6 @@
 name: W100 check the split of fixed-ideal existence into one vector and product closure
 on:
-  push:
-    branches: [research/math-fleet/w100]
-    paths:
-      - '.github/workflows/w100-midpoint-h2-subdivision-stock.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -56,7 +53,7 @@ jobs:
           cd canonical
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
           echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  reductions/$PROBLEM.R1.lean" | sha256sum -c -
-          echo "199179c71bc5c68be571d529956e8b4e108149d8a924afd691dd27d525be75eb  reductions/$PROBLEM.R1.H2.R1.lean" | sha256sum -c -
+          echo "52505c3af4f7a47434199e574aa813e869327b0fd3f1674bffcb60948b8cdd7e  reductions/$PROBLEM.R1.H2.R1.lean" | sha256sum -c -
           test -z "$(git diff --name-only -- tools)"
           python3 -I tools/lint.py "reductions/$PROBLEM.R1.H2.R1.lean" data/catalog.json > ../results/lint.json
       - name: Install the catalog Lean and Mathlib

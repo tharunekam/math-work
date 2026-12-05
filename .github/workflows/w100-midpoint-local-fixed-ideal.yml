@@ -68,12 +68,12 @@ jobs:
                   "modules":[dict(module=m, start=b, end=e) for m,b,e in source["modules"]]}
           pathlib.Path("extraction/abstract-trajectory-graph/source-locations.json").write_text(json.dumps(data))
           PY
-          python3 extraction/compact-f7/idle_directions_from_amplitude.py | tee results/extracted.jsonl
+          python3 extraction/compact-f7/idle_directions_from_amplitude.py LocalFixedIdeal | tee results/extracted.jsonl
           cp extraction/compact-f7/LocalFixedIdeal.lean formal/
           cp "canonical/statements/$PROBLEM.lean" formal/OMAStatements/S_arxiv_2609_07551.lean
           cd formal
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  OMAStatements/S_arxiv_2609_07551.lean" | sha256sum -c -
-          echo "00abc670470c80a74b3d5a35dc46af899f98ca14e302c666369c80f9f97a2030  LocalFixedIdeal.lean" | sha256sum -c -
+          echo "9f9d33ddeb5d2c16254ed3df88520754f2137e5525eda996d492946afe9eca1b  LocalFixedIdeal.lean" | sha256sum -c -
           sha256sum LocalFixedIdeal.lean > ../results/source.sha256
       - name: Install the catalog Lean and Mathlib
         run: |

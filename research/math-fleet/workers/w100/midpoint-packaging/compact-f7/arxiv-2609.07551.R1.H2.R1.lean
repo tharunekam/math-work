@@ -58,7 +58,8 @@ theorem main : H1 → H2 → OMA.R_arxiv_2609_07551_R1.H2 := by
     intro h
     have mem : w ∈ D := fixedW
     rw [h] at mem
-    exact nonzero (Submodule.mem_bot.mp mem)
+    change w = 0 at mem
+    exact nonzero mem
   refine ⟨p, hp, near, s, hs, sub, D, hD, ?_⟩
   intro y hy z hz
   have allFixed : fixed z := hz
