@@ -35,7 +35,8 @@ theorem hcOC_initial {shape : YoungDiagram} {k : ℕ} (T : HCTableau shape k) :
     change (i : ℤ) - 0 ≤ T.entry i j
     omega
   · rintro ⟨i,j⟩ hi _
-    simpa only [Nat.cast_zero, sub_zero] using hcTableau_rowLower T i j hi
+    change 1 + (i : ℤ) - 0 ≤ T.entry i j
+    simpa only [sub_zero] using hcTableau_rowLower T i j hi
 
 theorem hcOC_next_column {s : Finset Cell} {k j j' : ℕ} {marked : Set Cell} {t : HCGrid}
     (h : HCOCBounds s k j marked t) (hinc : j < j') :

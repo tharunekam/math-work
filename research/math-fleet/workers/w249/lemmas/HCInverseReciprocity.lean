@@ -36,7 +36,9 @@ theorem hcUndoPath_forward_replay {shape : YoungDiagram} {A : Set Cell} {p a : C
     refine ⟨finalOrd,fun n => ?_⟩
     have len : (hcRight b :: ys).length + n = ys.length+(n+1) := by simp only [List.length_cons]; omega
     rw [len,replay (n+1)]
-    simpa only [hcForwardWalk,next,undo]
+    have choose : hcForwardChoice (u b) (hcRead shape.cells u (hcRight b))
+        (hcRead shape.cells u (hcDown b)) = .right := next
+    rw [hcForwardWalk, choose, undo]
   | @north b ys staticDir tail ih =>
     have edge : hcEdge b (hcDown b) := Or.inr rfl
     have rk := hcEdge_rank edge
@@ -55,7 +57,9 @@ theorem hcUndoPath_forward_replay {shape : YoungDiagram} {A : Set Cell} {p a : C
     refine ⟨finalOrd,fun n => ?_⟩
     have len : (hcDown b :: ys).length + n = ys.length+(n+1) := by simp only [List.length_cons]; omega
     rw [len,replay (n+1)]
-    simpa only [hcForwardWalk,next,undo]
+    have choose : hcForwardChoice (u b) (hcRead shape.cells u (hcRight b))
+        (hcRead shape.cells u (hcDown b)) = .down := next
+    rw [hcForwardWalk, choose, undo]
 
 theorem hcForwardChoice_of_ordered {s : Finset Cell} {A : Set Cell} (R : HCActiveRegion s A)
     (t : HCGrid) (a : Cell) (ha : a ∈ A) (ord : HCOrdered A (hcNormal t)) :

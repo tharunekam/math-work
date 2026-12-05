@@ -88,7 +88,9 @@ theorem hcReverseAdvance_right {shape : YoungDiagram} {A : Set Cell} {p b : Cell
       have diff : x.1 ≠ b.1 := by omega
       simp only [if_neg diff, sub_zero]
       let z := hcRight x
-      have square : hcDown z = a := by rw [vert]; rfl
+      have square : hcDown z = a := calc
+        hcDown z = hcRight (hcDown x) := rfl
+        _ = a := congrArg hcRight vert.symm
       have hr : z.1 ≤ a.1 := by change x.1 ≤ b.1; omega
       have cz := congrArg Prod.snd square
       have hz : z ∈ shape.cells := shape.up_left_mem hr (le_of_eq cz) (R.subset a ha)
@@ -124,7 +126,10 @@ theorem hcReverseAdvance_down {shape : YoungDiagram} {A : Set Cell} {p b : Cell}
   dsimp only
   rw [hcUndoDown_normal]
   constructor
-  · apply hcReverse_order_move edge hb ord _ _ (by omega) incoming
+  · have marker : hcNormal t b ≤ hcNormal t (hcDown b) + 1 := by
+      change hcNormal t b ≤ hcNormal t a + 1
+      omega
+    apply hcReverse_order_move edge hb ord _ _ marker incoming
     intro q hq aq
     simpa [a,hcDown] using bridge b hb edge q hq aq
   · apply hcReverse_bridge_move edge hb ord
