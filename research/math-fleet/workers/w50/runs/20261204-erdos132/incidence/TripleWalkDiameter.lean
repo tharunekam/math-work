@@ -16,7 +16,9 @@ theorem walk3_bound {κ : Type*} (A : Finset Plane) (color : Plane → κ)
     pairMultiplicity A D ≤ A.card := by
   classical
   apply Nat.div_le_of_le_mul
-  apply Erdos132.TriangleFreeDiameter.core_bound A (fun x y => dist x y=D)
+  refine (card_le_card ?_).trans (Erdos132.TriangleFreeDiameter.core_bound A (fun x y => dist x y=D) ?_ ?_)
+  · intro e he
+    simpa only [mem_filter,mem_offDiag] using he
   · intro x y h
     exact (dist_comm y x).trans h
   intro x hx
