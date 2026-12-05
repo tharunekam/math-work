@@ -1,0 +1,284 @@
+name: Recheck Goto’s Erdős 1052 bound on the fresh submission tree
+
+on:
+  push:
+    branches: [research/math-fleet/w126]
+    paths:
+      - .github/workflows/w126-goto-current.yml
+      - research/math-fleet/workers/w126/publication/erdos1052-r48-h1/current-base.patch
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w126-goto-current-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TARGET: Erdos1052.erdos_1052.R48.H1
+  EXPECTED: OMA.R_Erdos1052_erdos_1052_R48.H1
+  CANONICAL: 244570095f441e16a1d987ffc4a902b486feb10c
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  WORKER: research/math-fleet/workers/w126
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - name: Read the one-file patch and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w126/publication/erdos1052-r48-h1
+            research/lefttosolve/oeis-a271648/checker
+
+      - name: Read trusted checker, catalogue and reduction ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R48.lean
+
+      - name: Rebuild the exact one-file submission tree and bind its prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="proofs/$TARGET.lean"
+          patch="$PWD/evidence/$WORKER/publication/erdos1052-r48-h1/current-base.patch"
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test -z "$(git -C canonical ls-tree "$CANONICAL" -- "$file")"
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos1052.erdos_1052.R48.lean)" = 16f6fbb6a83797e9600f36e24f0177cc35be3698
+          printf '%s  %s\n' 82430c2e9026ae142d5f08410789492c759dcb33a694dfe428141d81942e8fa6 "$patch" | sha256sum --check
+          git -C canonical apply --cached --whitespace=nowarn "$patch"
+          test "$(git -C canonical diff --cached --no-renames --name-status)" = "$(printf 'A\t%s' "$file")"
+          test "$(git -C canonical write-tree --missing-ok)" = 7be4bc6a52a0e0b3989b9f5897df9633870c1e2e
+          mkdir -p canonical/proofs result
+          git -C canonical show ":$file" > "canonical/$file"
+          worker_blob=$(git -C canonical rev-parse ":$file")
+          test "$worker_blob" = 3e7d9d16a4894bb29a222dc2aa096e8e1793705e
+          printf '%s  %s\n' 55c985659ec3d0fb73e092aaff4514bc722bfcfbc6416e583cf2bde70ee1dce1 "canonical/$file" > result/proof.sha256
+          sha256sum --check result/proof.sha256
+          printf 'canonical=%s\nformal=%s\nmathlib=%s\nworker_commit=%s\nclean_fork=\nproof_blob=%s\ncandidate_tree=%s\nprevious_verified_fork=%s\n' \
+            "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" "$worker_blob" 7be4bc6a52a0e0b3989b9f5897df9633870c1e2e 4e0e8fbd942b9d36f72a7a2c37398562b7b97ea4 > result/revisions.txt
+          jq -e --arg target "$FORMAL" '.meta.upstreamCommit == $target' canonical/data/catalog.json >/dev/null
+          code=0
+          (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) >result/lint.json 2>result/lint.stderr || code=$?
+          printf '%s\n' "$code" > result/lint.exit
+          cat result/lint.json
+          test "$code" = 0
+          jq -e --arg file "$file" --arg target "$EXPECTED" \
+            '.ok and .errors == [] and .type == "step" and .polarity == "proof" and .file == $file and .theorem == "OMA.solution" and .target == $target' \
+            result/lint.json >/dev/null
+
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install pinned Lean and restore upstream Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F "$LEAN_COMMIT" result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Run unmodified official kernel checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$bin")")
+          rootfs="$RUNNER_TEMP/w126-rootfs"
+          out="$RUNNER_TEMP/w126-out"
+          mkdir -p "$rootfs"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w126-goto-current:local >/dev/null
+          cmd=(bash /repo/tools/check.sh "proofs/$TARGET.lean" /out/verdict.json)
+          printf '%s ' "${cmd[@]}" >result/command.txt
+          printf '\n' >>result/command.txt
+          rc=0
+          timeout -k 20 6800 docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w126-goto-current:local "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+          printf '%s\n' "$rc" >result/checker.exit
+          if [[ -f "$out/verdict.json" ]]; then cp "$out/verdict.json" result/verdict.json; fi
+          cat result/checker.stdout
+          cat result/checker.stderr >&2
+          test "$rc" = 0
+          jq -e --arg file "proofs/$TARGET.lean" --arg target "$EXPECTED" \
+            '.verdict == "accepted" and .ok and .errors == [] and .file == $file and .type == "step" and .theorem == "OMA.solution" and .target == $target' \
+            result/verdict.json >/dev/null
+          cat result/verdict.json
+
+      - name: Require a complete warning-free Lean diagnostic log
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import json, pathlib, re
+          verdict = json.loads(pathlib.Path("result/verdict.json").read_bytes())
+          log = verdict["log"]
+          # tools/check.sh retains at most the final 6000 characters of the
+          # compile diagnostics. A full log at the cap cannot certify cleanliness.
+          if len(log) >= 6000:
+              raise SystemExit("The official Lean diagnostic log reached its truncation limit")
+          if re.search(r"(?m)^.*:\d+:\d+: (?:warning|error):", log):
+              raise SystemExit("The accepted proof has compiler warnings or errors; see verdict.json")
+          print("Complete Lean diagnostic log has zero warnings and zero errors")
+          PYTHON
+
+      - name: Hash receipt files
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          (cd result && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum) > result/SHA256SUMS
+
+      - name: Archive original checker outputs
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w126-goto-current-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+
+  retain-receipt:
+    needs: verify
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w126'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Retrieve and authenticate the successful run's exact ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.verify.outputs.artifact_id }}
+          ARCHIVE_SHA256: ${{ needs.verify.outputs.artifact_digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ && "$ARCHIVE_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          curl --fail --silent --show-error --location --retry 3 --max-time 120 \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" -o original.zip
+          printf '%s  original.zip\n' "$ARCHIVE_SHA256" | sha256sum --check
+          mkdir original
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile("original.zip") as archive:
+              names = archive.namelist()
+              if len(names) != len(set(names)) or any(Path(n).name != n or n in {".", ".."} for n in names):
+                  raise ValueError("Unexpected paths in the checker artifact")
+              for name in names:
+                  Path("original", name).write_bytes(archive.read(name))
+          PY
+
+      - name: Validate the receipt before committing it
+        env:
+          ARTIFACT_ID: ${{ needs.verify.outputs.artifact_id }}
+          ARCHIVE_SHA256: ${{ needs.verify.outputs.artifact_digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd original && sha256sum --check --strict SHA256SUMS)
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          root = pathlib.Path("original")
+          required = {"SHA256SUMS", "cache.log", "checker.exit", "checker.stderr", "checker.stdout",
+                      "command.txt", "lean-version.txt", "lint.exit", "lint.json", "lint.stderr",
+                      "proof.sha256", "revisions.txt", "verdict.json"}
+          if {p.name for p in root.iterdir()} != required or any(
+              not p.is_file() or p.is_symlink() for p in root.iterdir()
+          ):
+              raise ValueError("Unexpected original artifact contents")
+          source = os.environ["GITHUB_SHA"]
+          file = "proofs/" + os.environ["TARGET"] + ".lean"
+          verdict = json.loads((root / "verdict.json").read_bytes())
+          if (root / "checker.exit").read_bytes() != b"0\n" or verdict.get("verdict") != "accepted" or verdict.get("file") != file or verdict.get("target") != os.environ["EXPECTED"]:
+              raise ValueError("Receipt does not accept the requested theorem")
+          revisions = dict(line.split("=", 1) for line in (root / "revisions.txt").read_text().splitlines())
+          if revisions["worker_commit"] != source or revisions["canonical"] != os.environ["CANONICAL"]:
+              raise ValueError("Receipt revision differs from the workflow inputs")
+          digest = os.environ["ARCHIVE_SHA256"]
+          if not re.fullmatch(r"[a-f0-9]{64}", digest):
+              raise ValueError("Missing Actions artifact digest")
+          run = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          provenance = {"run": run, "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                        "artifact_id": int(os.environ["ARTIFACT_ID"]), "artifact_sha256": digest,
+                        "verified_worker_commit": source, "canonical": revisions["canonical"],
+                        "clean_fork": revisions["clean_fork"] or None}
+          pathlib.Path("artifact.json").write_text(json.dumps(provenance, indent=2) + "\n")
+          PY
+
+      - name: Check out the W126 lane only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w126
+          path: lane
+          sparse-checkout: research/math-fleet/workers/w126/verification
+
+      - name: Append the original receipt to the public worker branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w126
+          destination="$WORKER/verification/goto-current-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git -C lane config user.name 'github-actions[bot]'
+          git -C lane config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git -C lane fetch --no-tags --depth=1 origin "refs/heads/$branch"
+            git -C lane reset --hard FETCH_HEAD
+            if [[ -d "lane/$destination" ]]; then
+              diff -qr original "lane/$destination/checker"
+              cmp artifact.json "lane/$destination/artifact.json"
+              cmp original.zip "lane/$destination/original.zip"
+              exit 0
+            fi
+            mkdir -p "lane/$destination/checker"
+            cp -a original/. "lane/$destination/checker/"
+            cp artifact.json original.zip "lane/$destination/"
+            git -C lane add -- "$destination"
+            git -C lane commit -m "Erdos1052 R48.H1: archive accepted current-base checker run $GITHUB_RUN_ID (0 sorry)"
+            if git -C lane push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+          done
+          echo 'W126 changed during every attempt to append the receipt' >&2
+          exit 1
