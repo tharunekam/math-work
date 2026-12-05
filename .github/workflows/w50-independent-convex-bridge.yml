@@ -1,0 +1,111 @@
+name: Independently check exact central geometry and the two-outside bridge
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-independent-convex-bridge.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-independent-convex-bridge
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5d4df03d9179ca1f1523b000f28e157a05809595
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c65b9385b8be7e1ca05afadda6b70613c6066057
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R1.lean
+            /reductions/erdos-132.R1.H1.R1.lean
+            /proofs/erdos-132.R1.H1.R1.H1.lean
+            /proofs/erdos-132.R1.H1.R1.H3.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Compile the exact central geometry then the convex bridge
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir -p OMAStatements OMAReductions
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          failed=0
+          check_module() {
+            local name="$1"
+            echo "::group::$name"
+            sha256sum "$name.lean"
+            echo "+ lean -o $name.olean $name.lean"
+            set +e
+            lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
+            local status=("${PIPESTATUS[@]}")
+            set -e
+            echo "Lean exit ${status[0]}"
+            if (( status[0] != 0 || status[1] != 0 )); then failed=1; fi
+            python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
+            echo "::endgroup::"
+          }
+          for module in finite/PlanarGram lines/CollinearRare finite/FrequencyBudget finite/SaturatedEven symmetry/AntipodalRadii symmetry/AntipodalGeometry incidence/CentralAntipodalParity symmetry/CentralSaturation incidence/RareIsometry symmetry/CentralAbout symmetry/EvenNonAntipodal; do
+            name="${module##*/}"
+            cp "$packet/$module.lean" "$name.lean"
+            check_module "$name"
+          done
+          cp ../upstream/reductions/erdos-132.R1.lean OMAReductions/R_erdos_132_R1.lean
+          cp ../upstream/reductions/erdos-132.R1.H1.R1.lean OMAReductions/R_erdos_132_R1_H1_R1.lean
+          lean -o OMAReductions/R_erdos_132_R1.olean OMAReductions/R_erdos_132_R1.lean
+          lean -o OMAReductions/R_erdos_132_R1_H1_R1.olean OMAReductions/R_erdos_132_R1_H1_R1.lean
+          cp "$packet/symmetry/TwoOutside.lean" TwoOutside.lean
+          check_module TwoOutside
+          python - "$packet" <<'PY'
+          from pathlib import Path
+          import sys
+          base = Path(sys.argv[1]) / "symmetry"
+          p = " (altman : OMA.R_erdos_132_R1_H1_R1.H1) (rigidity : OMA.R_erdos_132_R1_H1_R1.H3)"
+          for name, terms in [("CentralTwoOutside", ["two_outside_convex", "near_convex_even"]), ("OutlierRare", ["two_rare_of_outlier_edge", "near_convex_without_center"])]:
+              code = (base / (name+".lean")).read_text().replace("import CanonicalAltman\n", "").replace("import CanonicalRigidity\n", "")
+              code = code.replace("OMA.canonicalAltman OMA.canonicalRigidity", "altman rigidity").replace("import CentralTwoOutside\n", "import CentralTwoOutsideConditional\n").replace("exact near_convex_even A", "exact near_convex_even altman rigidity A")
+              for term in terms:
+                  assert code.count("theorem "+term+" ") == 1
+                  code = code.replace("theorem "+term+" ", "theorem "+term+p+" ")
+              Path(name+"Conditional.lean").write_text(code)
+          PY
+          check_module CentralTwoOutsideConditional
+          check_module OutlierRareConditional
+          exit "$failed"
