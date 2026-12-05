@@ -453,6 +453,7 @@ def seq (p q : Routine Γ σ) : Routine Γ σ where
     (fun l => (left p q).stmt Sum.inl (some (.inr q.entry)) (p.code l))
     (fun l => (right p q).stmt Sum.inr none (q.code l))
 
+omit [DecidableEq K] in
 theorem left_boundary (p q : Routine Γ σ) (l : Option p.Label) (s : Store Γ σ) :
     (left p q).cfg Sum.inl (some (.inr q.entry)) q.initial (fun _ => [])
       (p.boundary l s) =
@@ -473,6 +474,7 @@ theorem left_boundary (p q : Routine Γ σ) (l : Option p.Label) (s : Store Γ �
         | inl w => exact False.elim (hj (.inr w) rfl)
         | inr w => rfl
 
+omit [DecidableEq K] in
 theorem right_boundary (p q : Routine Γ σ) (l : Option q.Label) (s : Store Γ σ) :
     (right p q).cfg Sum.inr none p.initial (fun _ => []) (q.boundary l s) =
     (seq p q).boundary (l.map Sum.inr) s := by
@@ -549,8 +551,14 @@ theorem executes (o : Op K A σ) (s : Store (fun _ : K => A) σ) :
         cases j with
         | inl j =>
             by_cases h : j = k
-            · subst j; simp [stmt, TM2.stepAux, Routine.boundary, Op.apply, routine]
+            · subst j
+              simp [stmt, TM2.stepAux, Routine.boundary, Op.apply, routine]
+              exact Function.update_self
+                (β := fun z : K ⊕ Empty => List (Sum.elim (fun _ : K => A) (fun _ : Empty => A) z)) _ _ _
             · simp [stmt, TM2.stepAux, Routine.boundary, Op.apply, routine, h]
+              have hj : (Sum.inl j : K ⊕ Empty) ≠ Sum.inl k := fun he => h (Sum.inl.inj he)
+              exact Function.update_of_ne
+                (β := fun z : K ⊕ Empty => List (Sum.elim (fun _ : K => A) (fun _ : Empty => A) z)) hj _ _
         | inr j => exact j.elim
   | pop k f =>
       apply cfg_ext
@@ -560,8 +568,14 @@ theorem executes (o : Op K A σ) (s : Store (fun _ : K => A) σ) :
         cases j with
         | inl j =>
             by_cases h : j = k
-            · subst j; simp [stmt, TM2.stepAux, Routine.boundary, Op.apply, routine]
+            · subst j
+              simp [stmt, TM2.stepAux, Routine.boundary, Op.apply, routine]
+              exact Function.update_self
+                (β := fun z : K ⊕ Empty => List (Sum.elim (fun _ : K => A) (fun _ : Empty => A) z)) _ _ _
             · simp [stmt, TM2.stepAux, Routine.boundary, Op.apply, routine, h]
+              have hj : (Sum.inl j : K ⊕ Empty) ≠ Sum.inl k := fun he => h (Sum.inl.inj he)
+              exact Function.update_of_ne
+                (β := fun z : K ⊕ Empty => List (Sum.elim (fun _ : K => A) (fun _ : Empty => A) z)) hj _ _
         | inr j => exact j.elim
   | peek k f => rfl
   | load f => rfl
@@ -599,6 +613,7 @@ def loop (b : σ → Bool) (p : Routine Γ σ) : Routine Γ σ where
     | none => .branch (fun v => b v.1) (.goto (fun _ => some p.entry)) .halt
     | some l => (identity (Sum.elim Γ p.Δ)).stmt some (some none) (p.code l)
 
+omit [DecidableEq K] in
 theorem loop_boundary (b : σ → Bool) (p : Routine Γ σ)
     (l : Option p.Label) (s : Store Γ σ) :
     (identity (Sum.elim Γ p.Δ)).cfg some (some none) () (fun _ => [])
@@ -642,7 +657,8 @@ theorem loop_true (b : σ → Bool) (p : Routine Γ σ) {s u t : Store Γ σ} {m
     simp [loop, Routine.boundary, TM2.step, TM2.stepAux, h]
   have hh := hstart.trans ((loop_body b p hp).trans (Runs.of_iterate hq))
   unfold Routine.Executes
-  convert hh.iterate using 1 <;> simp only [loop, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+  convert hh.iterate using 1
+  simp only [loop, Nat.add_assoc, Nat.add_comm]
 
 def branch (b : σ → Bool) (p q : Routine Γ σ) : Routine Γ σ where
   W := p.W ⊕ q.W
@@ -657,6 +673,7 @@ def branch (b : σ → Bool) (p q : Routine Γ σ) : Routine Γ σ where
     | some (.inl l) => (left p q).stmt (some ∘ Sum.inl) none (p.code l)
     | some (.inr l) => (right p q).stmt (some ∘ Sum.inr) none (q.code l)
 
+omit [DecidableEq K] in
 theorem branch_left_boundary (b : σ → Bool) (p q : Routine Γ σ)
     (l : Option p.Label) (s : Store Γ σ) :
     (left p q).cfg (some ∘ Sum.inl) none q.initial (fun _ => []) (p.boundary l s) =
@@ -677,6 +694,7 @@ theorem branch_left_boundary (b : σ → Bool) (p q : Routine Γ σ)
           | inl w => exact False.elim (hj (.inr w) rfl)
           | inr w => rfl
 
+omit [DecidableEq K] in
 theorem branch_right_boundary (b : σ → Bool) (p q : Routine Γ σ)
     (l : Option q.Label) (s : Store Γ σ) :
     (right p q).cfg (some ∘ Sum.inr) none p.initial (fun _ => []) (q.boundary l s) =
@@ -769,7 +787,7 @@ theorem update_src (base : ∀ j, List (Δ j)) (src dst : J) (hne : src ≠ dst)
   by_cases hs : j = src
   · subst j; simp [data, hne]
   · by_cases hd : j = dst
-    · subst j; simp [data, hne, Ne.symm hne]
+    · subst j; simp [data, Ne.symm hne]
     · simp [data, hs, hd]
 
 theorem update_dst (base : ∀ j, List (Δ j)) (src dst : J)
@@ -836,7 +854,11 @@ open Turing Lax218471.Subroutine RoutineComposition
 variable {K A σ : Type} [DecidableEq K] [Fintype A] [Inhabited A]
 
 inductive Phase | inputReverse | inputRestore | outputReverse | outputRestore
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Phase where
+  elems := {.inputReverse, .inputRestore, .outputReverse, .outputRestore}
+  complete ph := by cases ph <;> decide
 
 abbrev Work (m : TM2ComputableAux A A) := Unit ⊕ m.tm.K
 abbrev Alphabet (m : TM2ComputableAux A A) : K ⊕ Work m → Type :=
@@ -919,12 +941,17 @@ theorem entry_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => 
   · rfl
   · rfl
   · funext j
+    change base m s j =
+      Transfer.data (base m s) (.inl port) (.inr (.inl ())) (s.stk port) [] j
+    unfold Transfer.data
+    simp only [Function.update]
+    unfold base
     cases j with
-    | inl k =>
-        by_cases h : k = port
-        · subst k; simp [Routine.boundary, inputCfg, Transfer.cfg, Transfer.data, base, routine]
-        · simp [Routine.boundary, inputCfg, Transfer.cfg, Transfer.data, base, routine, h]
-    | inr w => cases w <;> simp [Routine.boundary, inputCfg, Transfer.cfg, Transfer.data, base, routine]
+    | inl k => by_cases h : k = port <;> simp_all
+    | inr w =>
+      cases w with
+      | inl u => cases u; simp
+      | inr k => simp
 
 theorem input_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (xs : List A) :
@@ -934,18 +961,17 @@ theorem input_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =
   · rfl
   · rfl
   · funext j
+    change Transfer.data (base m s) (.inl port) (.inr (.inl ())) [] xs j =
+      Transfer.data (base m (clear port s)) (.inr (.inl ())) (.inr (.inr m.tm.k₀)) xs [] j
+    unfold Transfer.data clear
+    simp only [Function.update]
+    unfold base
     cases j with
-    | inl k =>
-        by_cases h : k = port
-        · subst k; simp [inputCfg, loadCfg, Transfer.cfg, Transfer.data, base, clear]
-        · simp [inputCfg, loadCfg, Transfer.cfg, Transfer.data, base, clear, h]
+    | inl k => by_cases h : k = port <;> simp_all
     | inr w =>
-        cases w with
-        | inl u => cases u; simp [inputCfg, loadCfg, Transfer.cfg, Transfer.data, base]
-        | inr k =>
-            by_cases h : k = m.tm.k₀
-            · subst k; simp [inputCfg, loadCfg, Transfer.cfg, Transfer.data, base]
-            · simp [inputCfg, loadCfg, Transfer.cfg, Transfer.data, base, h]
+      cases w with
+      | inl u => cases u; simp
+      | inr k => by_cases h : k = m.tm.k₀ <;> simp_all
 
 theorem output_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (xs : List A) :
@@ -955,18 +981,17 @@ theorem output_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K 
   · rfl
   · rfl
   · funext j
+    change Transfer.data (base m (clear port s)) (.inr (.inr m.tm.k₁)) (.inr (.inl ())) [] xs j =
+      Transfer.data (base m (clear port s)) (.inr (.inl ())) (.inl port) xs [] j
+    unfold Transfer.data clear
+    simp only [Function.update]
+    unfold base
     cases j with
-    | inl k =>
-        by_cases h : k = port
-        · subst k; simp [unloadCfg, outputCfg, Transfer.cfg, Transfer.data, base, clear]
-        · simp [unloadCfg, outputCfg, Transfer.cfg, Transfer.data, base, clear, h]
+    | inl k => by_cases h : k = port <;> simp_all
     | inr w =>
-        cases w with
-        | inl u => cases u; simp [unloadCfg, outputCfg, Transfer.cfg, Transfer.data, base]
-        | inr k =>
-            by_cases h : k = m.tm.k₁
-            · subst k; simp [unloadCfg, outputCfg, Transfer.cfg, Transfer.data, base]
-            · simp [unloadCfg, outputCfg, Transfer.cfg, Transfer.data, base, h]
+      cases w with
+      | inl u => cases u; simp
+      | inr k => by_cases h : k = m.tm.k₁ <;> simp_all
 
 theorem return_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (ys : List A) :
@@ -976,17 +1001,21 @@ theorem return_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =>
   · rfl
   · rfl
   · funext j
+    change Transfer.data (base m (clear port s)) (.inr (.inl ())) (.inl port) [] ys j =
+      base m ⟨s.state, Function.update s.stk port ys⟩ j
+    unfold Transfer.data clear
+    simp only [Function.update]
+    unfold base
     cases j with
-    | inl k =>
-        by_cases h : k = port
-        · subst k; simp [outputCfg, Transfer.cfg, Transfer.data, base, clear, Routine.boundary, routine]
-        · simp [outputCfg, Transfer.cfg, Transfer.data, base, clear, Routine.boundary, routine, h]
-    | inr w => cases w <;> simp [outputCfg, Transfer.cfg, Transfer.data, base, Routine.boundary, routine]
+    | inl k => by_cases h : k = port <;> simp_all
+    | inr w =>
+      cases w with
+      | inl u => cases u; simp
+      | inr k => simp
 
 end Lax218471Proofs.Call
 
 end
-
 -- Original module Lax218471Proofs.CallSimulation
 section
 
@@ -1006,6 +1035,7 @@ def combined (m : TM2ComputableAux A A) (s : Store (fun _ : K => A) σ)
     | .inr (.inl _) => []
     | .inr (.inr k) => c.stk k
 
+omit [DecidableEq K] [Fintype A] [Inhabited A] in
 theorem embedding_cfg (m : TM2ComputableAux A A) (s : Store (fun _ : K => A) σ)
     (c : m.tm.Cfg) :
     (embedding m).cfg Sum.inr (some (.inl .outputReverse)) (s.state, none) (base m s) c =
@@ -1034,14 +1064,24 @@ theorem load_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A
   · rfl
   · funext j
     cases j with
-    | inl k => simp [loadCfg, Transfer.cfg, Transfer.data, base, combined]
+    | inl k =>
+        simp [loadCfg, Transfer.cfg, Transfer.data, combined]
+        rw [Function.update_of_ne (show (.inl k : K ⊕ Work m) ≠ (.inr (.inr m.tm.k₀) : K ⊕ Work m) by simp),
+          Function.update_of_ne (show (.inl k : K ⊕ Work m) ≠ (.inr (.inl ()) : K ⊕ Work m) by simp)]
     | inr w =>
         cases w with
-        | inl u => cases u; simp [loadCfg, Transfer.cfg, Transfer.data, base, combined]
+        | inl u =>
+            cases u
+            simp [loadCfg, Transfer.cfg, Transfer.data, combined]
+            rw [Function.update_of_ne (show (.inr (.inl ()) : K ⊕ Work m) ≠ (.inr (.inr m.tm.k₀) : K ⊕ Work m) by simp), Function.update_self]
         | inr k =>
             by_cases h : k = m.tm.k₀
-            · subst k; simp [loadCfg, Transfer.cfg, Transfer.data, base, combined, initList]
-            · simp [loadCfg, Transfer.cfg, Transfer.data, base, combined, initList, h]
+            · subst k
+              simp [loadCfg, Transfer.cfg, Transfer.data, combined, initList]
+              rw [Function.update_self]
+            · simp [loadCfg, Transfer.cfg, Transfer.data, combined, initList, h]
+              rw [Function.update_of_ne (show (.inr (.inr k) : K ⊕ Work m) ≠ (.inr (.inr m.tm.k₀) : K ⊕ Work m) by simpa using h),
+                Function.update_of_ne (show (.inr (.inr k) : K ⊕ Work m) ≠ (.inr (.inl ()) : K ⊕ Work m) by simp)]
 
 theorem unload_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (ys : List (m.tm.Γ m.tm.k₁)) :
@@ -1052,14 +1092,24 @@ theorem unload_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =>
   · rfl
   · funext j
     cases j with
-    | inl k => simp [unloadCfg, Transfer.cfg, Transfer.data, base, combined]
+    | inl k =>
+        simp [unloadCfg, Transfer.cfg, Transfer.data, combined]
+        rw [Function.update_of_ne (show (.inl k : K ⊕ Work m) ≠ (.inr (.inl ()) : K ⊕ Work m) by simp),
+          Function.update_of_ne (show (.inl k : K ⊕ Work m) ≠ (.inr (.inr m.tm.k₁) : K ⊕ Work m) by simp)]
     | inr w =>
         cases w with
-        | inl u => cases u; simp [unloadCfg, Transfer.cfg, Transfer.data, base, combined]
+        | inl u =>
+            cases u
+            simp [unloadCfg, Transfer.cfg, Transfer.data, combined]
+            rw [Function.update_self]
         | inr k =>
             by_cases h : k = m.tm.k₁
-            · subst k; simp [unloadCfg, Transfer.cfg, Transfer.data, base, combined, haltList]
-            · simp [unloadCfg, Transfer.cfg, Transfer.data, base, combined, haltList, h]
+            · subst k
+              simp [unloadCfg, Transfer.cfg, Transfer.data, combined, haltList]
+              rw [Function.update_of_ne (show (.inr (.inr m.tm.k₁) : K ⊕ Work m) ≠ (.inr (.inl ()) : K ⊕ Work m) by simp), Function.update_self]
+            · simp [unloadCfg, Transfer.cfg, Transfer.data, combined, haltList, h]
+              rw [Function.update_of_ne (show (.inr (.inr k) : K ⊕ Work m) ≠ (.inr (.inl ()) : K ⊕ Work m) by simp),
+                Function.update_of_ne (show (.inr (.inr k) : K ⊕ Work m) ≠ (.inr (.inr m.tm.k₁) : K ⊕ Work m) by simpa using h)]
 
 theorem callee_runs (m : TM2ComputableAux A A) (port : K)
     (s : Store (fun _ : K => A) σ) (xs : List (m.tm.Γ m.tm.k₀))
@@ -1110,7 +1160,7 @@ theorem executes (m : TM2ComputableAux A A) (port : K)
     (unloadCfg m port s (some (.inl .outputRestore)) []
       (((ys.map m.outputAlphabet.symm).map (id ∘ m.outputAlphabet)).reverse ++ ([] : List A)))
     ((ys.map m.outputAlphabet.symm).length + 1) at h₄
-  simp only [Function.id_comp, List.map_map, Equiv.apply_symm_apply, Function.comp_def,
+  simp only [List.map_map, Equiv.apply_symm_apply, Function.comp_def,
     List.map_id_fun, List.append_nil, List.length_map, output_join] at h₄
   have h₅ := Transfer.runs (Δ := Alphabet (K := K) m) (register m) (.inr (.inl ())) (.inl port) (by simp)
     id id (.inl .outputRestore) none (code m port) rfl
@@ -1248,7 +1298,9 @@ theorem init_eq (r : Routine (fun _ : K => A) σ) (input output : K) (initial : 
     cases j with
     | inl k =>
         by_cases h : k = input
-        · subst k; simp [initList, machine, Routine.boundary, ioStore]
+        · subst k
+          simp [initList, machine, Routine.boundary, ioStore]
+          rfl
         · simp [initList, machine, Routine.boundary, ioStore, h]
     | inr w => simp [initList, machine, Routine.boundary]
 
@@ -1262,7 +1314,9 @@ theorem halt_eq (r : Routine (fun _ : K => A) σ) (input output : K) (initial : 
     cases j with
     | inl k =>
         by_cases h : k = output
-        · subst k; simp [haltList, machine, Routine.boundary, ioStore]
+        · subst k
+          simp [haltList, machine, Routine.boundary, ioStore]
+          rfl
         · simp [haltList, machine, Routine.boundary, ioStore, h]
     | inr w => simp [haltList, machine, Routine.boundary]
 
@@ -1340,8 +1394,14 @@ theorem polytime {K A σ I : Type} [DecidableEq K] [Fintype A] [Inhabited A]
   intro a
   change TM2OutputsInTime (RoutineMachine.machine r input output initial)
     ((ea a).map id) (some ((eb (f a)).map id)) ((steps * overhead.comp size).eval (ea a).length)
-  rw [List.map_id, List.map_id]
-  exact Classical.choice (hout a)
+  have transport (u v : List A) (hu : u = ea a) (hv : v = eb (f a)) :
+      TM2OutputsInTime (RoutineMachine.machine r input output initial)
+        u (some v) ((steps * overhead.comp size).eval (ea a).length) := by
+    subst u
+    subst v
+    exact Classical.choice (hout a)
+  exact transport ((ea a).map (id : A → A)) ((eb (f a)).map (id : A → A))
+    (List.map_id _) (List.map_id _)
 
 end Lax218471Proofs.Substitution
 
@@ -1379,7 +1439,7 @@ noncomputable def machinePushBudget (tm : FinTM2) (k : tm.K) : ℕ := by
 theorem pushBudget_le_machinePushBudget (tm : FinTM2) (k : tm.K)
     (l : tm.Λ) :
     pushBudget tm k (tm.m l) ≤ machinePushBudget tm k := by
-  letI := tm.ΛFin
+  let _ := tm.ΛFin
   exact Finset.le_sup (f := fun l => pushBudget tm k (tm.m l))
     (Finset.mem_univ l)
 
@@ -1389,7 +1449,7 @@ theorem stepAux_stack_length_le (tm : FinTM2)
     (S : ∀ k, List (tm.Γ k)) (target : tm.K) :
     ((TM2.stepAux q s S).stk target).length ≤
       (S target).length + pushBudget tm target q := by
-  letI : DecidableEq tm.K := tm.kDecidableEq
+  let _ : DecidableEq tm.K := tm.kDecidableEq
   induction q generalizing s S with
   | push k f q ih =>
       specialize ih s (Function.update S k (f s :: S k))
