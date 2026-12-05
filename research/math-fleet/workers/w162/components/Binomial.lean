@@ -15,6 +15,8 @@ private def coordSum : GaussianInt →+ ℤ where
   map_zero' := rfl
   map_add' a b := by change (a.re + b.re) + (a.im + b.im) = _; ring
 
+private lemma coordSum_apply (z : GaussianInt) : coordSum z = z.re + z.im := rfl
+
 private def direction (s : ℤ) : GaussianInt := ⟨s, 1⟩
 
 private lemma coordSum_smul (c : ℤ) (z : GaussianInt) :
@@ -90,12 +92,15 @@ private lemma bin_expand (p : ℕ) (s b : ℤ) :
   ring
 
 private lemma bin_zero (p : ℕ) (s b : ℤ) : binTerm p s b 0 = 1 := by
-  simp [binTerm, coordSum]
+  simp [binTerm, coordSum_apply]
 private lemma bin_one (p : ℕ) (s b : ℤ) : binTerm p s b 1 = p * b * (s + 1) := by
-  simp [binTerm, coordSum, direction]
+  simp [binTerm, coordSum_apply, direction]
 private lemma bin_two_minus (p : ℕ) (b : ℤ) :
     binTerm p (-1) b 2 = -(2 * (p.choose 2 : ℤ) * b ^ 2) := by
-  norm_num [binTerm, coordSum, direction, pow_two, Zsqrtd.re_mul, Zsqrtd.im_mul] <;> ring
+  have hv : coordSum (direction (-1) ^ 2) = -2 := by
+    norm_num [coordSum_apply, direction, pow_two, Zsqrtd.re_mul, Zsqrtd.im_mul]
+  rw [binTerm, hv]
+  ring
 
 private lemma plus_obstruction (p : ℕ) (hp : Odd p) (b : ℤ) (hb : Even b)
     (hp3 : 3 ≤ p) (h : (∑ j ∈ Finset.range (p+1), binTerm p 1 b j) = 1) : b = 0 := by
@@ -108,8 +113,7 @@ private lemma plus_obstruction (p : ℕ) (hp : Odd p) (b : ℤ) (hb : Even b)
       (show (2 : ℤ) ∣ 2 ^ ((2+j)/2) by simpa using pow_dvd_pow (2 : ℤ) hle).trans hdir
     obtain ⟨q, hq⟩ := ht
     refine ⟨(p.choose (2+j) : ℤ) * v * b^j * q, ?_⟩
-    simp only [binTerm, hq, pow_add, pow_two]
-    rw [hv]
+    rw [binTerm, hq, pow_add b 2 j, hv]
     ring
   have hdvd : 4*b ∣ (∑ j ∈ Finset.range (p-1), binTerm p 1 b (2+j)) :=
     Finset.dvd_sum (fun j _ => dterm j)
@@ -171,14 +175,16 @@ theorem binomial_rigidity (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (a b : ℤ) (
   have hp3 : 3 ≤ p := by have := hp.two_le; omega
   change coordSum ((⟨a,b⟩ : GaussianInt)^p) = 1 at hF
   by_cases h4 : p % 4 = 1
-  · rw [if_pos h4] at hd
+  · simp [h4] at hd
     have hroot : (⟨a,b⟩ : GaussianInt) = (b:GaussianInt) * direction (-1) + 1 := by
-      ext <;> simp [direction, Zsqrtd.re_mul, Zsqrtd.im_mul] <;> linarith
+      ext <;> simp [direction]
+      linarith
     rw [hroot, bin_expand] at hF
     exact minus_obstruction p b hb hp3 hF
-  · rw [if_neg h4] at hd
+  · simp [h4] at hd
     have hroot : (⟨a,b⟩ : GaussianInt) = (b:GaussianInt) * direction 1 + 1 := by
-      ext <;> simp [direction, Zsqrtd.re_mul, Zsqrtd.im_mul] <;> linarith
+      ext <;> simp [direction]
+      linarith
     rw [hroot, bin_expand] at hF
     exact plus_obstruction p (hp.odd_of_ne_two hp2) b hb hp3 hF
 
