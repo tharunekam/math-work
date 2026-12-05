@@ -23,7 +23,6 @@ theorem rational_coordinates (A : Finset Plane) (coord : Plane → ℚ × ℚ)
     push_cast
     have nz : (q.den : ℝ)≠0 := Nat.cast_ne_zero.mpr q.den_ne_zero
     field_simp [nz]
-    <;> ring
   let val (q : ℚ) : ℤ := if h : q ∈ Q then (lift q h).choose else 0
   have spec (q : ℚ) (hq : q ∈ Q) : (val q : ℝ)=(T : ℝ)*(q : ℝ) := by
     simpa only [val,dif_pos hq] using (lift q hq).choose_spec
