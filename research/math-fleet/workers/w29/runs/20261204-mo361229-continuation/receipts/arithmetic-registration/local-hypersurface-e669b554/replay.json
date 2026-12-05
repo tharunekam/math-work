@@ -1,0 +1,38 @@
+{
+  "status": "terminated_before_Lean_diagnostics",
+  "target": "mo-361229.R1.H3.R1.H1.R1.H2",
+  "source_commit": "258ccbc34ff913e00354dbaaa6ed37d8c3ee3ad0",
+  "source_sha256": "e669b554e8a9ecfe98dcd6693670c395b50c733dbda47c63395a4bd9285d1492",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "release_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "release_asset": 523687465,
+  "release_bytes": 570405234,
+  "release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "installed_components": [
+    "bin/lean",
+    "lib/lean/*.so*",
+    "lib/lean/*.olean",
+    "lib/lean/*.olean.private",
+    "lib/lean/*.olean.server",
+    "lib/lean/*.ir",
+    "lib/lean/*.ir.sig"
+  ],
+  "fixture_sha256": "0312c649b5a9b7c5f641cf2a49e350c4aac67931901ed958cb0d8704bc57fae4",
+  "compiler_argv": [
+    "lean",
+    "-j1",
+    "--json",
+    "-o",
+    "HypersurfaceProbe.olean",
+    "HypersurfaceProbe.lean"
+  ],
+  "process_returncode": -9,
+  "signal": 9,
+  "combined_compiler_output": "",
+  "combined_compiler_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "produced_olean": false,
+  "fixture": "import Mathlib.RingTheory.AdjoinRoot\nimport Mathlib.Algebra.MvPolynomial.Eval\n\nset_option maxHeartbeats 2000000\nset_option synthInstance.maxHeartbeats 200000\nnamespace ProfiniteDomain.PointBounds\nopen Polynomial\nvariable {k F : Type*} [CommRing k] [CommRing F] [Algebra k F] {ι : Type*}\ntheorem hypersurface_hom_relation (P : Polynomial (MvPolynomial ι k))\n    (φ : AdjoinRoot P →ₐ[k] F) :\n    Polynomial.eval₂\n      (MvPolynomial.eval₂Hom (algebraMap k F)\n        (fun i => φ (AdjoinRoot.of P (MvPolynomial.X i))))\n      (φ (AdjoinRoot.root P)) P = 0 := by\n  have hcoeff :\n      (MvPolynomial.aeval (fun i => φ (AdjoinRoot.of P (MvPolynomial.X i))) :\n        MvPolynomial ι k →ₐ[k] F) =\n      φ.comp (AdjoinRoot.ofAlgHom k P) := by\n    apply MvPolynomial.algHom_ext\n    intro i\n    simp\n  change Polynomial.eval₂\n    (MvPolynomial.aeval (fun i => φ (AdjoinRoot.of P (MvPolynomial.X i)))).toRingHom\n    (φ (AdjoinRoot.root P)) P = 0\n  rw [hcoeff]\n  change Polynomial.eval₂ (φ.toRingHom.comp (AdjoinRoot.of P))\n    (φ (AdjoinRoot.root P)) P = 0\n  exact (Polynomial.hom_eval₂ P (AdjoinRoot.of P) φ.toRingHom\n    (AdjoinRoot.root P)).symm.trans (by rw [AdjoinRoot.eval₂_root, map_zero])\n\n/-- Actual algebra maps from the hypersurface quotient correspond bijectively\nto its full coordinate/root zero set. No field-size or smoothness assumption is needed. -/\nnoncomputable def hypersurface_hom_equiv_zeroSet\n    (P : Polynomial (MvPolynomial ι k)) :\n    (AdjoinRoot P →ₐ[k] F) ≃\n      {xy : (ι → F) × F //\n        Polynomial.eval₂ (MvPolynomial.eval₂Hom (algebraMap k F) xy.1) xy.2 P = 0} where\n  toFun φ := ⟨((fun i => φ (AdjoinRoot.of P (MvPolynomial.X i))),\n    φ (AdjoinRoot.root P)), hypersurface_hom_relation P φ⟩\n  invFun xy := AdjoinRoot.liftAlgHom P (MvPolynomial.aeval xy.1.1) xy.1.2 xy.2\n  left_inv φ := by\n    apply AdjoinRoot.algHom_ext'\n    · apply MvPolynomial.algHom_ext\n      intro i\n      change Polynomial.eval₂\n        (MvPolynomial.aeval (fun j => φ (AdjoinRoot.of P (MvPolynomial.X j)))).toRingHom\n        (φ (AdjoinRoot.root P)) (C (MvPolynomial.X i)) =\n          φ (AdjoinRoot.of P (MvPolynomial.X i))\n      simp\n    · change Polynomial.eval₂\n        (MvPolynomial.aeval (fun j => φ (AdjoinRoot.of P (MvPolynomial.X j)))).toRingHom\n        (φ (AdjoinRoot.root P)) X = φ (AdjoinRoot.root P)\n      rw [Polynomial.eval₂_X]\n  right_inv xy := by\n    apply Subtype.ext\n    apply Prod.ext\n    · funext i\n      change Polynomial.eval₂ (MvPolynomial.aeval xy.1.1).toRingHom\n        xy.1.2 (C (MvPolynomial.X i)) = xy.1.1 i\n      simp\n    · change Polynomial.eval₂ (MvPolynomial.aeval xy.1.1).toRingHom xy.1.2 X = xy.1.2\n      rw [Polynomial.eval₂_X]\n\n\n#print axioms hypersurface_hom_relation\n#print axioms hypersurface_hom_equiv_zeroSet\nend ProfiniteDomain.PointBounds\n",
+  "reference_harness": "from pathlib import Path\nimport os,subprocess,hashlib,json\nfrom datetime import datetime,timezone\nroot=Path('/workspace/scratch/bb9ff2bb74fd')\nwork=root/'kernel/arithmetic-candidate'\nsource=(work/'proofs/mo-361229.R1.H3.R1.H1.R1.H2.lean').read_bytes()\nsha=lambda b:hashlib.sha256(b).hexdigest()\nassert sha(source)=='e669b554e8a9ecfe98dcd6693670c395b50c733dbda47c63395a4bd9285d1492'\ns=source.decode()\na=s.index('theorem hypersurface_hom_relation ')\nb=s.index('/-- The coordinate count',a)\nout=Path('/tmp/w29-analytic-bootstrap/check')\nout.mkdir(exist_ok=True)\nfixture=out/'HypersurfaceProbe.lean'\nfixture.write_text('import Mathlib.RingTheory.AdjoinRoot\\nimport Mathlib.Algebra.MvPolynomial.Eval\\n\\nset_option maxHeartbeats 2000000\\nset_option synthInstance.maxHeartbeats 200000\\nnamespace ProfiniteDomain.PointBounds\\nopen Polynomial\\nvariable {k F : Type*} [CommRing k] [CommRing F] [Algebra k F] {ι : Type*}\\n'+s[a:b]+'\\n#print axioms hypersurface_hom_relation\\n#print axioms hypersurface_hom_equiv_zeroSet\\nend ProfiniteDomain.PointBounds\\n')\ncore=out.parent/'core'\ndeps=sorted((root/'kernel/fc/.lake/packages').glob('*/.lake/build/lib/lean'))\nenv=dict(os.environ,LEAN_SYSROOT=str(core),LEAN_PATH=':'.join(map(str,deps)),LD_LIBRARY_PATH=str(core/'lib/lean')+':'+str(core/'lib'))\nwith (out/'lean-output.log').open('w') as log:\n r=subprocess.run([str(core/'bin/lean'),'-j1','--json','-o','HypersurfaceProbe.olean','HypersurfaceProbe.lean'],env=env,cwd=out,stdout=log,stderr=subprocess.STDOUT)\nlog=(out/'lean-output.log').read_text()\nprint('exit',r.returncode,log[:1300],flush=True)\nif r.returncode==0:\n rows=[json.loads(x) for x in log.splitlines() if x.startswith('{')]\n reports=[x['data'] for x in rows if x.get('severity')=='information' and 'depends on axioms' in x['data']]\n assert len(reports)==2 and all(set(z.split('[')[1].split(']')[0].split(', '))<={'propext','Classical.choice','Quot.sound'} for z in reports)\n d={'source_sha256':sha(source),'isolated_module_source_sha256':sha(fixture.read_bytes()),'lean_release_sha256':'890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235','lean_version':subprocess.check_output([str(core/'bin/lean'),'--version'],text=True).strip(),'olean_sha256':sha((out/'HypersurfaceProbe.olean').read_bytes()),'axiom_reports':reports,'errors':sum(x['severity']=='error' for x in rows),'duration_recorded_utc':datetime.now(timezone.utc).isoformat()}\n (work/'hypersurface-verified.json').write_text(json.dumps(d,indent=2)+'\\n')\n print(json.dumps(d))\nraise SystemExit(r.returncode)\n"
+}
