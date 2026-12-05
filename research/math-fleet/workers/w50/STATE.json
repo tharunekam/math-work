@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T12:06:00Z",
+  "updated_at": "2026-12-05T12:38:41Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -548,7 +548,9 @@
     "run": 47513653913,
     "job": 145654313897,
     "first_official_result": "rejected: four unspaced inequalities before sqDist picked up the Mathlib spanning-subgraph notation",
-    "latest_check": "Source token repair and fresh lint passed. Official check reruns on this commit."
+    "latest_check": "Source token repair and fresh lint passed. Official check reruns on this commit.",
+    "latest_gate": 47517367504,
+    "packed_sha256": "14945d55ac2c54d05f54623ee9ccc8371b2c0becb176ff0a5c251b39ada76fe2"
   },
   "unequal_rings": {
     "scope": "11 distinct pairs of regular ring orders, arbitrary radii and phases, optional centre, all subset sizes 8–21 through each pair’s capacity",
@@ -597,7 +599,7 @@
   },
   "vesztergombi": {
     "target": "erdos-132.R2.H1.R1.H1",
-    "status": "Canonical child is open. Current sources are conditional or awaiting the checker.",
+    "status": "Complete 18-module source candidate exists for the exact canonical child. Full official checker is pending. No proof claim or submission until accepted.",
     "deconfliction": [
       "receipts/second-distance-fleet-claims.json",
       "receipts/second-distance-fork-trees.json"
@@ -618,9 +620,24 @@
       ]
     },
     "remaining": [
-      "Inner points of blue degree at least three",
-      "Middle edges, their degrees, and geometric charging hypotheses"
-    ]
+      "Read first canonical checker diagnostics, repair sources, regenerate, rerun until accepted. Verify deconfliction on filing."
+    ],
+    "candidate": {
+      "source": "e0bf0827d3e15ca7a24179f010395e00e4b750ad",
+      "file": "canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",
+      "target": "OMA.R_erdos_132_R2_H1_R1.H1",
+      "official_run": 47520526468,
+      "job": 145675651557,
+      "inner_geometry_run": 47518526487,
+      "finite_charge_run": 47519160212,
+      "oriented_chord_run": 47520388225,
+      "angular_and_degree_run": 47520143933
+    },
+    "first_verified_geometry": {
+      "run": 47515702801,
+      "job": 145660648138,
+      "receipt": "receipts/rank-one-inner-baseline.txt"
+    }
   },
   "golden_residues": {
     "job": 145650805327,
@@ -633,8 +650,9 @@
     "head": "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8",
     "status": "READY_FOR_PUBLISH",
     "five_file_checker": "passed",
-    "current_all_author_preflight": 47516423646,
-    "reason": "Current main contains all seven prerequisite blobs and none of the thirteen covered paths. Live batch priority is under verification."
+    "current_all_author_preflight": 47520692866,
+    "reason": "Current main contains all seven prerequisite blobs and none of the thirteen covered paths. Live batch priority is under verification.",
+    "inspected_missing_ref": "Upstream PR 160638 (ccafcd15072057af64966fb0e37c56b8d041819f) changes only proofs/oeis-a285901.lean."
   },
   "conjugate_plane": {
     "status": "VERIFIED_RESEARCH_THEOREM",
