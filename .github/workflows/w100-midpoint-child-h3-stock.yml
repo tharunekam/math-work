@@ -9,7 +9,7 @@ permissions:
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 85
     env:
       PROBLEM: arxiv-2609.07551
@@ -22,13 +22,12 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H3.lean
-            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.*.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 02554452c026a5260138a37543de67b8a1b8b1ab
+          ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -46,6 +45,32 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - name: Verify the complete registered manifest and repaired orthogonal-factor source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib
+          source = pathlib.Path("work") / os.environ["PACK"]
+          data = (source / "registered-proof-tree.json").read_bytes()
+          assert hashlib.sha256(data).hexdigest() == "bfe938157b71aa8af34d4b0ac67ea18bd5ac32c52247150d1bb357e9951ee265"
+          manifest = json.loads(data)
+          assert len(manifest["files"]) == 22
+          assert {p.name for p in source.glob("arxiv-2609.07551.*.lean")} == {
+              pathlib.Path(entry["path"]).name for entry in manifest["files"]}
+          for entry in manifest["files"]:
+              raw = (source / pathlib.Path(entry["path"]).name).read_bytes()
+              assert len(raw) == entry["utf8_bytes"] <= manifest["byte_limit"], entry["path"]
+              assert hashlib.sha256(raw).hexdigest() == entry["sha256"], entry["path"]
+              header = b"blob " + str(len(raw)).encode() + b"\0"
+              assert hashlib.sha1(header + raw).hexdigest() == entry["git_blob"], entry["path"]
+          target = next(e for e in manifest["files"] if e["path"] == "proofs/arxiv-2609.07551.R1.H3.lean")
+          assert target["sha256"] == "dc1ae2dbffda2f07ed37867f0f989c4bd6b9ae17c31f247138000fa3101d153e"
+          results = pathlib.Path("results")
+          results.mkdir(exist_ok=True)
+          (results / "registered-proof-tree.json").write_bytes(data)
+          print(json.dumps({"verified_files": 22, "target": target}), flush=True)
+          PY
       - name: Stage the registered root, accepted prerequisite and exact child proof
         run: |
           set -euo pipefail
@@ -54,36 +79,56 @@ jobs:
           cp "work/$PACK/$PROBLEM.R1.lean" "canonical/reductions/$PROBLEM.R1.lean"
           cp "work/$PACK/$PROBLEM.R1.H3.lean" "canonical/proofs/$PROBLEM.R1.H3.lean"
           cd canonical
-          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
-          echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  reductions/$PROBLEM.R1.lean" | sha256sum -c -
-          echo "4ef34874eb3e0fc44f3590d5d9a431a080b2157182460a805f48c9d97f1e9b7c  proofs/$PROBLEM.R1.H3.lean" | sha256sum -c -
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | shasum -a 256 -c -
+          echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  reductions/$PROBLEM.R1.lean" | shasum -a 256 -c -
+          echo "dc1ae2dbffda2f07ed37867f0f989c4bd6b9ae17c31f247138000fa3101d153e  proofs/$PROBLEM.R1.H3.lean" | shasum -a 256 -c -
           test -z "$(git diff --name-only -- tools)"
           python3 -I tools/lint.py "proofs/$PROBLEM.R1.H3.lean" data/catalog.json > ../results/lint.json
-      - name: Install the catalog Lean and Mathlib
+      - name: Restore the pinned arm64 compiler and Mathlib
+        shell: bash
         run: |
           set -euo pipefail
-          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
-          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
-          bash "$installer" -y --no-modify-path --default-toolchain none
-          export PATH="$HOME/.elan/bin:$PATH"
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          cd formal
-          elan toolchain install "$(cat lean-toolchain)"
-          lean --version | tee ../results/lean-version.txt
-          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
-          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
-          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
-          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(uname -m)" = arm64
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
+          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
+          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$tarball"
+          if ! command -v timeout >/dev/null && ! command -v gtimeout >/dev/null; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install coreutils
+          fi
+          gnu_path="$(brew --prefix coreutils)/libexec/gnubin"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$gnu_path:$PATH"
+          command -v timeout
+          printf '%s\n' "$gnu_path" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1 || (cd formal && lake exe cache get) >> results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
       - name: Run the ordinary canonical child checker
         run: |
           set -euo pipefail
           export OMA_FC="$PWD/formal"
           cd canonical
           set +e
-          /usr/bin/time -v -o ../results/resources.txt bash tools/check.sh "proofs/$PROBLEM.R1.H3.lean" ../results/verdict.json > ../results/check.log 2>&1
+          bash tools/check.sh "proofs/$PROBLEM.R1.H3.lean" ../results/verdict.json > ../results/check.log 2>&1
           rc=$?
           set -e
-          cat ../results/verdict.json
+          printf '%s\n' "$rc" > ../results/check.exit
+          if test -f ../results/verdict.json; then
+            cat ../results/verdict.json
+          fi
+          if test "$rc" -ne 0; then
+            sed -n '1,180p' ../results/check.log
+            tail -120 ../results/check.log
+          fi
           test "$rc" -eq 0
           python3 -I - <<'PY'
           import json, pathlib

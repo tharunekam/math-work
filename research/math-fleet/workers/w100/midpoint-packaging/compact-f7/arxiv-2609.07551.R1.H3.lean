@@ -69,8 +69,16 @@ theorem projection_zero_of_orthogonal {x : (Space d)} (hx : x ∈ Vᗮ) : projec
   rw [V.orthogonalProjectionOnto_apply_of_mem_orthogonal hx,map_zero]
 
 
+private def normedContinuousLinearMap
+    {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
+    [NormedSpace ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ E]
+    (L : E →ₗ[ℝ] F) : E →L[ℝ] F :=
+  ⟨L, L.continuous_of_finiteDimensional⟩
+
 private def restrictBilinear (c : ConnectionTensor d) : ConnectionTensor (Module.finrank ℝ V) :=
-  LinearMap.toContinuousLinearMap
+  normedContinuousLinearMap
+    (E := Space (Module.finrank ℝ V))
+    (F := Space (Module.finrank ℝ V) →L[ℝ] Space (Module.finrank ℝ V))
     { toFun := fun a ↦ (projection V).comp ((c (inclusion V a)).comp (inclusion V))
       map_add' := by intro a b; ext v : 1; simp only [map_add, add_apply, ContinuousLinearMap.comp_apply]
       map_smul' := by intro a b; ext v : 1; simp only [map_smul, smul_apply, ContinuousLinearMap.comp_apply, RingHom.id_apply] }
@@ -82,7 +90,8 @@ private def restriction : ConnectionTensor d →L[ℝ] ConnectionTensor (Module.
         map_add (projection V) (a (inclusion V x) (inclusion V y)) (b (inclusion V x) (inclusion V y))
       map_smul' := fun r a ↦ ContinuousLinearMap.ext fun x ↦ ContinuousLinearMap.ext fun y ↦
         map_smul (projection V) r (a (inclusion V x) (inclusion V y)) }
-  exact L.toContinuousLinearMap
+  exact normedContinuousLinearMap
+    (E := ConnectionTensor d) (F := ConnectionTensor (Module.finrank ℝ V)) L
 
 private theorem restriction_product (c : ConnectionTensor d) (a b : Space (Module.finrank ℝ V)) :
     (restriction V c) a b = projection V (c (inclusion V a) (inclusion V b)) := rfl
@@ -94,8 +103,8 @@ private theorem cyclic {c : ConnectionTensor d} (sym : CubicSymmetric c) (u v w 
     ⟪c u v,w⟫_ℝ = ⟪c w u,v⟫_ℝ := (sym u v w).2.trans (sym u w v).1
 
 private def entry (u v w : Space d) : ConnectionTensor d →L[ℝ] ℝ :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun c ↦ ⟪c u v, w⟫_ℝ
+  normedContinuousLinearMap (E := ConnectionTensor d) (F := ℝ)
+    { toFun := fun (c : ConnectionTensor d) ↦ ⟪c u v, w⟫_ℝ
       map_add' := by intro c b; simp
       map_smul' := by intro r c; simp [real_inner_smul_left] }
 
@@ -105,7 +114,8 @@ private theorem derivative_symmetric {Ω : Set (Space d)} {B : Space d → Conne
   have hd := ((smooth.contDiffAt near).differentiableAt (by simp)).hasFDerivAt
   have comparison (L R : ConnectionTensor d →L[ℝ] ℝ)
       (eq : ∀ x ∈ Ω, L (B x) = R (B x)) : L (fderiv ℝ B p v) = R (fderiv ℝ B p v) := by
-    have germ : R ∘ B =ᶠ[𝓝 p] L ∘ B := near.mono fun x hx ↦ (eq x hx).symm
+    have germ : R ∘ B =ᶠ[𝓝 p] L ∘ B :=
+      (show ∀ᶠ x in 𝓝 p, x ∈ Ω from near).mono fun x hx ↦ (eq x hx).symm
     have dl := (L.hasFDerivAt.comp p hd).congr_of_eventuallyEq germ
     exact DFunLike.congr_fun (dl.unique (R.hasFDerivAt.comp p hd)) v
   intro u w z
