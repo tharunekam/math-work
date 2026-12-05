@@ -23,7 +23,7 @@ jobs:
             live=$(gh api "repos/$repo/actions/runs/$id/jobs" --jq '[.jobs[]|select(.name=="check" and (.status=="queued" or .status=="in_progress" or .status=="waiting"))]|length')
             if test "$live" -eq 0; then printf 'Preserved completed check %s\n' "$id"; continue; fi
             gh api -X POST "repos/$repo/actions/runs/$id/cancel" >/dev/null
-            printf 'Cancelled %s on %s because the stale classifier has the Bool.or_eq_true.mp diagnostic archived in 47494011324; corrected complete closure remains in 47496350541.\n' "$id" "$sha"
+            printf 'Cancelled %s on %s because the fourth module still uses Bool.or_eq_true.mp; the same first three hashes passed in 47495061370 and the identical PositiveFast blob ff614ba survives in corrected run 47496310363.\n' "$id" "$sha"
           done <<'RUNS'
-          47496129246 9763aabfdc65548e5071b791c8b1e906ecca5173
+          47495999208 4547e4cfbfa713fde429729368d58328ca0e8f12
           RUNS
