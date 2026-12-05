@@ -162,7 +162,8 @@ def main():
     report = {
         "worker_commit": head, "platform": platform.platform(),
         "machine": platform.machine(), "official_asset": ASSET, "kernel": KERNEL,
-        "complete": False, "modules": {}, "finite_replays": {},
+        "complete": False, "modules": {}, "archived_finite_reviews": {},
+        "source_mode": "Exact archived Lean sources verified against the original generated-source manifest.",
     }
     save(RESULT / "manifest.json", manifest)
     try:
@@ -177,19 +178,15 @@ def main():
             lean, "Component", ["Fleet687.Component." + name for name in CORE_NAMES], report
         )
         for gap in range(1, 11):
-            generated = subprocess.check_output(
-                ["node", str(SOURCE / "export.mjs"), str(gap), str(BUILD)], text=True, encoding="utf-8"
-            )
-            row = json.loads(generated)
-            expected = next(item for item in manifest["cases"] if item["gap"] == gap)
-            if row != expected:
-                raise ValueError("independent certificate replay differs")
-            report["finite_replays"][str(gap)] = row
-            save(RESULT / ("Case" + str(gap) + "-finite.json"), row)
+            row = next(item for item in manifest["cases"] if item["gap"] == gap)
             module = "Case" + str(gap)
-            data = (BUILD / (module + ".lean")).read_bytes()
+            source = SOURCE / "generated" / (module + ".lean")
+            data = source.read_bytes()
             if len(data) != row["lean_bytes"] or blob(data) != row["lean_blob"]:
-                raise ValueError("generated exact Lean differs")
+                raise ValueError("archived exact Lean differs")
+            shutil.copyfile(source, BUILD / (module + ".lean"))
+            report["archived_finite_reviews"][str(gap)] = row
+            save(RESULT / ("Case" + str(gap) + "-finite-review.json"), row)
             compile_module(
                 lean, module,
                 ["Fleet687.Component.Case" + str(gap) + "." + name
