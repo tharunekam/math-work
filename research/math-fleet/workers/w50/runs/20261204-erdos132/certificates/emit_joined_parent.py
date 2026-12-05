@@ -50,6 +50,13 @@ def main():
                 if t in words:
                     raise ValueError('duplicate triangle')
                 words[t] = word
+    folder = Path(__file__).resolve().parent
+    encoded = (folder / 'models.tsv').read_text().splitlines()[args.root].split()
+    lines = render_parent(args.root, encoded, singles, adjacent, words, args.profile)
+    args.output.write_text('\n'.join(lines) + '\n')
+
+
+def render_parent(root_id, encoded, singles, adjacent, words, profile=None):
     for row in adjacent.values():
         row.sort()
     triangles = [
@@ -59,14 +66,12 @@ def main():
     ]
     if len(triangles) != len(words) or set(triangles) != set(words):
         raise ValueError('triangle witness list differs from the join')
-    folder = Path(__file__).resolve().parent
-    encoded = (folder / 'models.tsv').read_text().splitlines()[args.root].split()
-    if (int(encoded[0]), int(encoded[2])) != (args.root, 6):
+    if (int(encoded[0]), int(encoded[2])) != (root_id, 6):
         raise ValueError('invalid parent')
     code = sum(int(c) << (2 * i) for i, c in enumerate(encoded[3]))
-    namespace = f'Erdos132.Coverage.JoinReplay.R{args.root}'
-    if args.profile is not None:
-        namespace += f'X{args.profile}'
+    namespace = f'Erdos132.Coverage.JoinReplay.R{root_id}'
+    if profile is not None:
+        namespace += f'X{profile}'
     output = [
         'module', 'public import TriangleOutcomes', 'public import ReducedExcluded',
         'public section', f'namespace {namespace}',
@@ -75,7 +80,7 @@ def main():
         'open Erdos132.Coverage.TriangleOutcomes',
         'set_option maxRecDepth 16384', 'set_option maxHeartbeats 0',
         f'abbrev Parent := {code}',
-        f'theorem parent_code : codes ({args.root} : Id) = Parent := by decide',
+        f'theorem parent_code : codes ({root_id} : Id) = Parent := by decide',
         '@[expose] def profiles : List Profile := [' + ', '.join(map(str, singles)) + ']',
         '@[expose] def adjacency (p : Profile) : List Edge := match p.val with',
     ]
@@ -101,7 +106,7 @@ def main():
     for i in reversed(range(len(triangles))):
         proof = f'Bool.and_eq_true_iff.mpr ⟨word{i}, {proof}⟩'
     output.extend([f'  exact {proof}', f'end {namespace}', f'#print axioms {namespace}.checked'])
-    args.output.write_text('\n'.join(output) + '\n')
+    return output
 
 
 if __name__ == '__main__':
