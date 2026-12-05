@@ -181,4 +181,69 @@ theorem mixed_four_sum_marked_injective {A P Q : Set ℕ}
 #print axioms four_sum_cancel_common
 #print axioms mixed_four_sum_marked_injective
 
+
+/-- A five-term certificate for an element in a larger B₃ set forces that
+element into the subset supplying the five summands. -/
+theorem five_term_certificate_forces_membership {G : Type*} [AddCommMonoid G]
+    {A S : Set G} (hA : NtupleCondition A 3) (hS : S ⊆ A)
+    {x a b c d e : G} (hx : x ∈ A)
+    (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S) (hd : d ∈ S) (he : e ∈ S)
+    (hs : x + d + e = a + b + c) : x ∈ S := by
+  let I : Multiset G := x ::ₘ d ::ₘ e ::ₘ 0
+  let J : Multiset G := a ::ₘ b ::ₘ c ::ₘ 0
+  have hIJ : I = J := by
+    apply hA I J
+    · simpa [I] using And.intro hx (And.intro (hS hd) (hS he))
+    · simpa [J] using And.intro (hS ha) (And.intro (hS hb) (hS hc))
+    · simp [I]
+    · simp [J]
+    · simpa [I, J, add_assoc] using hs
+  have hm : x ∈ J := hIJ ▸ (by simp [I] : x ∈ I)
+  simp only [J, Multiset.mem_cons, Multiset.notMem_zero, or_false] at hm
+  rcases hm with h | h | h
+  · exact h.symm ▸ ha
+  · exact h.symm ▸ hb
+  · exact h.symm ▸ hc
+
+/-- A two-sum difference cover outside an exceptional set, together with
+an escape from that exception by translating each external point, excludes
+every B₃ extension outside the designated ambient model. This abstracts
+the combinatorial implication in BoseSaturation.md from its character-sum
+hypothesis; it applies to arbitrary abelian groups. -/
+theorem difference_cover_no_external {G : Type*} [AddCommGroup G]
+    {A S B E : Set G} (hA : NtupleCondition A 3) (hSA : S ⊆ A)
+    (hSB : S ⊆ B)
+    (hCover : ∀ z ∉ E, ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, ∃ d ∈ S,
+      z = a + b - c - d)
+    (hEscape : ∀ x ∉ B, ∃ t ∈ S, x - t ∉ E) : A ⊆ B := by
+  classical
+  intro x hx
+  by_contra hxb
+  obtain ⟨t, ht, hE⟩ := hEscape x hxb
+  obtain ⟨a, ha, b, hb, c, hc, d, hd, hEq⟩ := hCover (x - t) hE
+  have hs : x + c + d = t + a + b := by
+    calc
+      x + c + d = (x - t) + t + c + d := by abel
+      _ = t + a + b := by rw [hEq]; abel
+  exact hxb (hSB (five_term_certificate_forces_membership hA hSA hx ht ha hb hc hd hs))
+
+/-- A modular five-term certificate of an external integer must have a
+nonzero carry in any genuine integer B₃ extension. -/
+theorem exact_lift_requires_nonzero_carry {A S : Set ℕ}
+    (hA : NtupleCondition A 3) (hS : S ⊆ A)
+    {x a b c d e : ℕ} (hx : x ∈ A) (hxS : x ∉ S)
+    (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S) (hd : d ∈ S) (he : e ∈ S)
+    {M k : ℤ}
+    (hcert : (a : ℤ) + b + c = (x : ℤ) + d + e + k * M) :
+    k ≠ 0 := by
+  intro hk
+  have hs : x + d + e = a + b + c := by
+    simp [hk] at hcert
+    omega
+  exact hxS (five_term_certificate_forces_membership hA hS hx ha hb hc hd he hs)
+
+#print axioms five_term_certificate_forces_membership
+#print axioms difference_cover_no_external
+#print axioms exact_lift_requires_nonzero_carry
+
 end Erdos41
