@@ -1,0 +1,441 @@
+{
+  "commit": "a5d7152b263a7a866ec37168d757150414979057",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47508116130",
+  "artifact_id": 15930420634,
+  "requested_modules": [
+    "W69GrammarCount.lean",
+    "W69SuffixNumber.lean",
+    "W69LinearUnits.lean"
+  ],
+  "scope": "Each listed module and its listed dependencies passed compilation and axiom audit at the recorded source revision.",
+  "files": {
+    "W69Words.lean": {
+      "sha256": "9358ddc19a3652bc9bf0203ba17793dbd015aeea3e81f48c7eefcef6d1a08c11",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69Words.olean",
+          "W69Words.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69WordsAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Grammar.word_length' depends on axioms: [propext, Quot.sound]\n'W69Grammar.word_value' depends on axioms: [propext]\n'W69Grammar.word_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69Grammar.lean": {
+      "sha256": "af4cab3d6162a3fb8b0473331777b128a8e4f75418d227d12876fa934103ae6f",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69Grammar.olean",
+          "W69Grammar.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69GrammarAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Grammar.mem_language_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W69Grammar.language_is_context_free' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69GrammarCount.lean": {
+      "sha256": "3d60f257277cdab5a13d55b32eab9d9092bc37b448cf147c5e2fab765d267067",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69GrammarCount.olean",
+          "W69GrammarCount.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69GrammarCountAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Grammar.word_injective' depends on axioms: [propext, Quot.sound]\n'W69Grammar.cubic_lower_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69CNFDefs.lean": {
+      "sha256": "c33f3a8e666058dcc0862b11d3dbe0b0c9986a623de5c267a46c86882fc79edf",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69CNFDefs.olean",
+          "W69CNFDefs.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69CNFDefsAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69CNF.value_join' depends on axioms: [propext]\n'W69CNF.positive_length' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69Rectangle.lean": {
+      "sha256": "eb7f343643f3f911853326bab3ba8d9c3577fed721f62dbdd9d4aa53cf6a58dd",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69Rectangle.olean",
+          "W69Rectangle.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69RectangleAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Rectangle.unique_translation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W69Rectangle.minkowski_factor_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W69Rectangle.weighted_factor_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69Circuit.lean": {
+      "sha256": "c81298011d07b752aef77724958cbfe17545a72bf3a44af739ee0cf9347cd4a1",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69Circuit.olean",
+          "W69Circuit.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69CircuitAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Circuit.ncard_le_wires' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69ParseCircuit.lean": {
+      "sha256": "76813c8d864c38082f4b06b5e88a4dd8d38fc192c8160f993f028aee66b01a8d",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69ParseCircuit.olean",
+          "W69ParseCircuit.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69ParseCircuitAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69ParseCircuit.untrimmed' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69CNF.lean": {
+      "sha256": "3392a094e86185432dc8e3679eb1395d37712ca91627063a099e4e96b0b5bb1a",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69CNF.olean",
+          "W69CNF.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69CNFAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69CNF.cardinal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69Suffix.lean": {
+      "sha256": "7ce2a59ec9edf963d3f1d4329c5db5921c84a9eddd617d4f4a26fd732af91529",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69Suffix.olean",
+          "W69Suffix.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69SuffixAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Suffix.linear_completion' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69ShortGaps.lean": {
+      "sha256": "28150078814019f32146e8cd3a1477f653a654de385b2d5217ca709f643d974e",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69ShortGaps.olean",
+          "W69ShortGaps.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69ShortGapsAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69ShortGaps.card_le_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69SuffixNumber.lean": {
+      "sha256": "73f61393fff4c0ac3573772f6fc34ab8f1a7aac23ffaebb84b9be61fd28e3e57",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69SuffixNumber.olean",
+          "W69SuffixNumber.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69SuffixNumberAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69SuffixNumber.short_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W69SuffixNumber.gap_count_from_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69Linear.lean": {
+      "sha256": "cf0cb050f36dd8ecb67519447ff48ead98d7ba8ed51b002b7f8f859dc6103fa0",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69Linear.olean",
+          "W69Linear.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69LinearAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Linear.cardinal_bound_of_proper' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W69LinearUnits.lean": {
+      "sha256": "5df64251b4226449e40c78ef003733e6aab5bdc69345a347c592b37eed9b9b05",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W69Objects/W69LinearUnits.olean",
+          "W69LinearUnits.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W69Audits/W69LinearUnitsAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Linear.cardinal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    }
+  },
+  "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47508116130/artifacts/15930420634",
+  "aggregate_passed": false
+}
