@@ -1,9 +1,7 @@
 """Replay the Dec 3 signed 76-file packet against its original fork and canonical main."""
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
 from urllib.request import Request, urlopen
 import hashlib
 import json
@@ -33,9 +31,9 @@ def git_blob(data):
     prefix = f"blob {len(data)}\0".encode()
     return hashlib.sha1(prefix + data).hexdigest()
 
-def bind(item):
-    url = f"https://raw.githubusercontent.com/{OWNER_REPO}/{SOURCE}/" + quote(item["path"])
-    data = fetch(url)
+def bind(item, source_repo, source_tree):
+    assert source_tree[item["path"]] == item["gitBlob"]
+    data = subprocess.check_output(["git", "-C", str(source_repo), "cat-file", "blob", item["gitBlob"]])
     blob = git_blob(data)
     sha = hashlib.sha256(data).hexdigest()
     assert (blob, sha) == (item["gitBlob"], item["sha256"]), item["path"]
@@ -49,8 +47,19 @@ def main(retries_file, out):
     out.mkdir(parents=True, exist_ok=True)
     receipt = json.loads(fetch("https://lefttosolve.com/api/submissions/" + SID))
     assert receipt["id"] == SID and receipt["handle"] == "tharunekam"
-    with ThreadPoolExecutor(4) as pool:
-        sources = list(pool.map(bind, receipt["receipts"]))
+    source_repo = out / "source.git"
+    if not source_repo.exists():
+        git("init", "--bare", source_repo)
+        git("-C", source_repo, "remote", "add", "origin", "https://github.com/" + OWNER_REPO + ".git")
+    git("-C", source_repo, "fetch", "--quiet", "--depth=1", "--filter=blob:none",
+        "--no-tags", "origin", SOURCE)
+    expected = {r["path"]: r["gitBlob"] for r in receipt["receipts"]}
+    listing = git("-C", source_repo, "ls-tree", SOURCE, "--", *sorted(expected))
+    source_tree = {l.split("\t")[1]: l.split()[2] for l in listing.splitlines()}
+    assert source_tree == expected
+    git("-C", source_repo, "fetch", "--quiet", "--depth=1", "--no-tags", "origin",
+        *sorted(set(expected.values())))
+    sources = [bind(item, source_repo, source_tree) for item in receipt["receipts"]]
     assert len(sources) == len({r["path"] for r in sources}) == 76
     source_file = out / "original-source.json"
     source_file.write_text(json.dumps({"head": SOURCE, "rows": sources}, indent=2) + "\n")
@@ -64,8 +73,9 @@ def main(retries_file, out):
         assert (row["sha256"], row["git_blob"]) == (verified[row["path"]]["sha256"], verified[row["path"]]["blob"])
     paths = {r["path"] for r in sources} | {r["prerequisite"]["path"] for r in retry["files"]}
     mirror = out / "canonical.git"
-    git("init", "--bare", mirror)
-    git("-C", mirror, "remote", "add", "origin", "https://github.com/" + CANONICAL_REPO + ".git")
+    if not mirror.exists():
+        git("init", "--bare", mirror)
+        git("-C", mirror, "remote", "add", "origin", "https://github.com/" + CANONICAL_REPO + ".git")
     git("-C", mirror, "fetch", "--quiet", "--depth=1", "--filter=blob:none", "--no-tags", "origin", "refs/heads/main")
     head = git("-C", mirror, "rev-parse", "FETCH_HEAD")
     tree = git("-C", mirror, "ls-tree", head, "--", *sorted(paths))
