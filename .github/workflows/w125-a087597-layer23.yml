@@ -3,7 +3,6 @@ on:
   push:
     branches: [research/math-fleet/w125]
     paths:
-      - .github/workflows/w125-a087597-layer23.yml
       - research/math-fleet/workers/w125/census/scan_layer23.py
       - research/math-fleet/workers/w125/census/summarize_layer23.py
   workflow_dispatch:
@@ -89,7 +88,11 @@ jobs:
       - name: Retrieve and authenticate Sean A. Irvine's published table
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --location --max-time 30 --retry 2 https://media.githubusercontent.com/media/oeis/oeisdata/main/files/A087/b087599.txt -o b087599.txt
+          git init -q
+          git config remote.origin.url https://github.com/oeis/oeisdata.git
+          git config lfs.url https://oeis.org/lfs/
+          printf '%s\n' 'version https://git-lfs.github.com/spec/v1' 'oid sha256:ec09e09967fd62942936b03bb7e3b11bed418c2c00deb5b6168d9c8b359e5ee1' 'size 460' > table.pointer
+          git lfs smudge b087599.txt < table.pointer > b087599.txt
           echo 'ec09e09967fd62942936b03bb7e3b11bed418c2c00deb5b6168d9c8b359e5ee1  b087599.txt' | sha256sum --check
           test "$(wc -c < b087599.txt)" -eq 460
           cat b087599.txt
