@@ -156,7 +156,7 @@ theorem OMA.solution : OMA.R_Erdos470_erdos_470_parts_ii_R2.H1 := by
 -- Exact R2.H1 proof above: @ivillar, upstream ab2cc0806bb982e6b8a0704a38fea3a2556dd2dc.
 -- The following arithmetic is the W92 source verified by run 47487592101.
 
-/-! Exact floor partners for the second primitive-weird-number criterion. -/
+/- Exact floor partners for the second primitive-weird-number criterion. -/
 
 namespace W92.R2Arithmetic
 
@@ -336,7 +336,7 @@ end W92.FloorPrime
 
 
 
-/-!
+/-
 A dyadic prime divisor gives a constructive witness of pseudoperfection.
 The number-theoretic fact is classical (Guy, Unsolved Problems in Number Theory,
 1994, p. 47). The multiple-closure argument also appears in the Lean source
