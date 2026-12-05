@@ -58,14 +58,14 @@ theorem lobachevsky_of_large_planes (hL : IsLinearSpace L) {k : ℕ} (hk2 : 2 �
     have hxy : x ≠ y := fun e => avoid none (e ▸ hxb)
     obtain ⟨a, ⟨ha, hxa, hya⟩, _⟩ := hL.2 x y hxy
     have haP := plane_isClosed hP a ha x hx.1 y hyP hxy hxa hya
-    refine ⟨a, ha, hxa, ?_, fun he => avoid none (he ▸ hya)⟩
+    refine ⟨a, ha, hxa, ?_, fun he => avoid none (show y ∈ b from he ▸ hya)⟩
     intro t hta
     refine ⟨haP hta, ?_⟩
     intro htd
     let d : D := ⟨t, htd⟩
     have he : a = sec d := (hL.2 x t (hxt d)).unique
       ⟨ha, hxa, hta⟩ (hs d)
-    exact avoid (some d) (he ▸ hya)
+    exact avoid (some d) (show y ∈ sec d from he ▸ hya)
   obtain ⟨d, hd, _⟩ := hL.1 D hD
   let p : D := ⟨d, hd⟩
   obtain ⟨a, ha, hxa, haa, _⟩ := another (sec p) (hs p).1 (hs p).2.1
