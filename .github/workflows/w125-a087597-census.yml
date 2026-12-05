@@ -1,0 +1,45 @@
+name: A087597 independent index census
+on:
+  push:
+    branches: [research/math-fleet/w125]
+    paths:
+      - .github/workflows/w125-a087597-census.yml
+      - research/math-fleet/workers/w125/census/scan.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {lo: 44000000001, hi: 50000000000}
+          - {lo: 50000000001, hi: 75000000000}
+          - {lo: 75000000001, hi: 100000000000}
+          - {lo: 100000000001, hi: 125000000000}
+          - {lo: 125000000001, hi: 150000000000}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: research/math-fleet/workers/w125/census
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6409cbd5198da6b55915efc5a964dddcf1741651
+          path: prior
+          sparse-checkout: research/math-fleet/workers/w109/runs/a087597
+      - name: Compare both searches and verify every witness
+        env:
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+        run: python3 research/math-fleet/workers/w125/census/scan.py "$LO" "$HI" receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: census-${{ matrix.lo }}-${{ matrix.hi }}
+          path: receipt.json
+          if-no-files-found: error
