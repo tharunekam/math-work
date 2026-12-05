@@ -42,7 +42,12 @@ export function direct(sources, parse, options={}) {
  let lastNs='';for(const d of all.values()){if(!retained.has(d.key))continue;const ctx=d.ctx.split('\n').filter(l=>l.startsWith('open ')).map(l=>l.split(/\s+/).filter(n=>!/^H[12]|^W844/.test(n)||names.has(n)).join(' ')).filter(l=>l!=='open').join('\n');const sig=d.ns+'|'+ctx;if(sig!==last){if(last)parts.push('end '+lastNs+'\nend\n');parts.push('section\n'+(ctx?ctx+'\n':'')+'namespace '+d.ns+'\n');last=sig;lastNs=d.ns;}parts.push(convert(d)+'\n');names.add(d.ns);}
  if(last)parts.push('end '+lastNs+'\nend\n');
  const imports=sources[2].split('\n').filter(l=>l.startsWith('import ')).join('\n').replace('R2_H4_R1_H1_R1_H4_R1','R2_H4_R1_H1_R1');
- const hdr=`/-!
+ const hdr=`-- Credit: @tharunekam constructed the five absolute prime-count certificates.
+-- Prior Lean work: @tushargupta-hy developed the segmented sieve and the
+-- modular certificates in #167887, #168753 and #188865. @VestigeClub
+-- formalized the reduction to the endpoint bounds in #19510 and #25375.
+
+/-!
 Five absolute prime-count bounds at the indices of Khai-Hoan Nguyen-Dang's
 counterexample. The segmented sieve and special-leaf identities adapt
 @tushargupta-hy's kernel certificates in upstream PRs #167887, #168753

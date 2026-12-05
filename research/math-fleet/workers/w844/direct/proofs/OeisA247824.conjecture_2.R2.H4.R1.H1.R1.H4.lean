@@ -6,6 +6,11 @@ import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Tactic
 
+-- Credit: @tharunekam constructed the five absolute prime-count certificates.
+-- Prior Lean work: @tushargupta-hy developed the segmented sieve and the
+-- modular certificates in #167887, #168753 and #188865. @VestigeClub
+-- formalized the reduction to the endpoint bounds in #19510 and #25375.
+
 /-!
 Five absolute prime-count bounds at the indices of Khai-Hoan Nguyen-Dang's
 counterexample. The segmented sieve and special-leaf identities adapt
