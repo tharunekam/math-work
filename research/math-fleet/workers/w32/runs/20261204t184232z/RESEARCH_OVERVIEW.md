@@ -253,3 +253,5 @@ Remove the lone linter warning and check the fixed-proportion characterization T
 ## The exact unequal-size theorem passed Lean
 
 [Run 47453690823](checks/run-47453690823/README.md) verified all 360 statements, including the exact attained two-color minimum and its little-o bound for every prescribed m(n)=o(n). There were zero errors, one tactic-style warning, and only the three permitted axioms. The [upstream refresh](audit/upstream-root-and-fleet-pr-refresh-34253ebb.json) found the exact root absent from main and open PRs at the checked snapshot. Upstream's catalog blob a9ce8999fa8f93813d0477e74a15f82f63133996 still pins Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53. The [cubic chord proof](audit/elliptic-cubic-cross-chords.md) excludes real elliptic curve torsion and finite progressions on any smooth plane cubic. The unrestricted balanced question remains open.
+
+Check explicit split-prime supplies and the accuracy-dependent root criterion The new aggregate contains 369 audited declaration names and awaits its pinned result.
