@@ -269,3 +269,6 @@ For every shift there are at most two registered decompositions. The file covers
 
 
 Lean 4.33.1 accepted the actual 70-bit prime at row 208 using the recursive 45-bit Lucas terminal and verified affine scalar theorem. The 12 audited declarations use only standard axioms. A bounded prefix benchmark now measures real 6,286-bit field operations. Independently, direct enumeration of the original progression gives exactly 52,536 of 604,800 Fibonacci index classes with a unit zero-shift residual.
+
+
+Reserve the complete interval 50,000,000,000,001 through 50,004,294,967,296 inclusive for W39. The intended numerical test covers every integer in it. The earlier targeted progressions sampled sparse subsets. Also archive the accepted 70-bit terminal elliptic-row proof, all 12 axiom reports and the unmodified Actions log.
