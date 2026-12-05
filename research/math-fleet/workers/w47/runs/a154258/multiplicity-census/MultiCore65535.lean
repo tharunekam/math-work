@@ -5,6 +5,7 @@ public import MultiplicityPrime
 import Init.Omega
 
 @[expose] public section
+set_option exponentiation.threshold 1200000
 namespace A154258.Bits.Multiplicity.Bound65535
 
 theorem at_least (i : Fin 6) (n : Nat) (lo : lower i ≤ n) (hi : n ≤ 65535) :

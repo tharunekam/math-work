@@ -4,6 +4,7 @@ public import MultiCore1000000
 public import CoreMathlib
 
 @[expose] public section
+set_option exponentiation.threshold 1200000
 namespace A154258.Bits.Multiplicity
 
 def ActualWitness (p n : Nat) := p.Prime ∧ Odd p ∧ ∃ s t : Nat, 1<s ∧ 1<t ∧

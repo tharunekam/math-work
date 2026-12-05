@@ -6,7 +6,7 @@ $$
 (n-p)^q\le n,\qquad n=p+F_s+F_t^2,\qquad s,t>L/(202q).
 $$
 
-In every representation above, both indices exceed one and $F_s$ is odd. For fixed $\varepsilon>0$, taking $q\ge1/\varepsilon$ gives at least a constant times $\log X$ different prime summands within $n^\varepsilon$ of each selected $n$. The constant can depend on $\varepsilon$. The counting lower bound concerns selected inputs in a prefix. The registered conjecture quantifies over every individual input above 300.
+In every representation above, both indices exceed one and $F_s$ is odd. For fixed $\varepsilon>0$, taking $q\ge1/\varepsilon$ gives at least a constant times $\log X$ different prime summands within $n^\varepsilon$ of each selected $n$. The constant can depend on $\varepsilon$. The counting lower bound concerns selected inputs in a prefix. Sun's conjecture quantifies over every individual integer n ≥ 5.
 
 ## Counting the witnesses
 

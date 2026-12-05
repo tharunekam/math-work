@@ -6,6 +6,7 @@ public import TrialMillion
 import Init.Omega
 
 @[expose] public section
+set_option exponentiation.threshold 1200000
 namespace A154258.Bits.Multiplicity.Bound1000000
 
 theorem at_least (i : Fin 6) (n : Nat) (lo : lower i ≤ n) (hi : n ≤ 1000000) :
