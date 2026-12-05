@@ -51,7 +51,8 @@ theorem transition (d t : Nat) :
     second (d+1) t = first d t := by
   have e := finite_transition ⟨slot d,slot_lt d⟩ ⟨t%7,Nat.mod_lt _ (by decide)⟩
   have h : (t+1)%7 = (t%7+1)%7 := by omega
-  simpa only [first,second,h] using e
+  have hs : slot (d+1) = step (slot d) := rfl
+  simpa only [first,second,hs,h] using e
 
 theorem black_within (d t : Nat) : ∃ k : Fin 7, first (d+k.val) t = true := by
   obtain ⟨k,h⟩ := finite_black ⟨slot d,slot_lt d⟩ ⟨t%7,Nat.mod_lt _ (by decide)⟩
