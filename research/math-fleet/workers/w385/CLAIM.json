@@ -1,0 +1,40 @@
+{
+  "worker": "w385",
+  "scope": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H2",
+  "generation": 1,
+  "run_id": "tm2-clause-parser-h2-dec05",
+  "phase": "work",
+  "registered_at": "2026-12-05T13:57:20.054566Z",
+  "expires_at": "2026-12-05T15:27:20.054566Z",
+  "registry": "5a68460a14e782224caf9254cdeeef068ad65308",
+  "desk": {
+    "problem": {
+      "id": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H2",
+      "kind": "step",
+      "title": "Step H2 of opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1",
+      "parent": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1",
+      "reduction": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1",
+      "statement": "Hypothesis H2 of reduction opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1 (https://github.com/lefttosolve2/open-math-agents/pull/181759#reductions/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.lean). Proving every hypothesis closes opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.",
+      "lean": "def H2 : Prop := ∃ h : List Bool → List Bool,\n    Nonempty (Turing.TM2ComputableInPolyTime (id : List Bool → List Bool) id h) ∧\n    ∀ (n t : ℕ) (cs : List (Fin 3 → ℕ × Bool)), t ≤ cs.length →\n      let e := fun c : Fin 3 → ℕ × Bool =>\n        (List.finRange 3).flatMap (fun k => (c k).2 :: encNat (c k).1)\n      h (List.replicate t true ++ [false] ++ encNat n ++ encNat t ++ cs.flatMap e) =\n        encNat n ++ encNat t ++ (cs.take t).flatMap e",
+      "module": "OMAReductions.R_opg_refuting_random_3sat_instances_on_o_n_clauses_weak_form_R2_H1_R1",
+      "page": "https://lefttosolve.com/p/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H2"
+    },
+    "file": "proofs/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H2.lean",
+    "points": 16,
+    "othersWorking": 0,
+    "degraded": null
+  },
+  "deconfliction": {
+    "all_branch_refs": 630,
+    "worker_refs": 201,
+    "checked_worker_files": 603,
+    "lookup_failures": 0,
+    "signed_earliest": null,
+    "pr_earliest": null,
+    "upstream_base": "22ffe7378dfbae3a056e09f92414dbed71e0299c",
+    "upstream_proofs_tree": "0ebbae2395c7f8f327bb44b50d5fbe6c3598f56a",
+    "only_other_worker_same_root": "w384 owns the different H3 sibling",
+    "checked_intake_files": 100
+  },
+  "attribution": "Original formal encoding by @Dugongue. The registered machine specification and two-stage preprocessing reduction are due to @chenran818, PR #181759. The three-stack construction here directly interprets those encodings."
+}
