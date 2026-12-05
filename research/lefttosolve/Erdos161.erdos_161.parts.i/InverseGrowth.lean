@@ -66,7 +66,7 @@ theorem eventual_envelope_iff_sqrt_log {F R : ℕ → ℕ}
     have hC : C ≤ D := le_max_left _ _
     intro k
     by_cases hk : K ≤ k
-    · exact (h k hk).trans (by gcongr <;> norm_num)
+    · exact (h k hk).trans (by gcongr; norm_num)
     · have hsmall : R k ≤ R K := ramsey_monotone cross (by omega)
       have hRK : R K ≤ D := (Nat.le_succ _).trans (le_max_right _ _)
       have hprod : D ≤ D * (k + 1) := by
@@ -81,7 +81,8 @@ theorem eventual_envelope_iff_sqrt_log {F R : ℕ → ℕ}
         _ ≤ 2 ^ (R K) := Nat.le_of_lt Nat.lt_two_pow_self
         _ ≤ 2 ^ (D * (k + 1)) ^ 2 := by
           have hexp := hRK.trans (hprod.trans hsquare)
-          gcongr <;> norm_num
+          gcongr
+          norm_num
   · rintro ⟨D, h⟩
     exact ⟨D, 0, fun k _ => (quadratic_envelope_iff_sqrt_log cross D).mpr h k⟩
 

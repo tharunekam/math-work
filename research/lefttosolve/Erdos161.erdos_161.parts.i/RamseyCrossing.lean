@@ -56,7 +56,7 @@ theorem zero_threshold_crossing (n t k : ℕ) :
 quadratic exponent upper bound for the diagonal two-colour Ramsey number. -/
 theorem triples_ramsey_envelope_iff_endpoint_lower :
     (∃ C K : ℕ, ∀ k ≥ K, Combinatorics.hypergraphRamsey 3 k ≤ 2 ^ (C * (k + 1)) ^ 2) ↔
-      ∃ D : ℕ, ∀ n, 0 < n →
+      ∃ D : ℕ, ∀ n : ℕ, 0 < n →
         Nat.sqrt (Nat.log 2 n) < D * (Hypergraph.balancedColoringThreshold n 3 0 + 1) :=
   Erdos161InverseGrowth.eventual_envelope_iff_sqrt_log
     (fun n k => zero_threshold_crossing n 3 k)
@@ -79,7 +79,7 @@ theorem sqrt_natLog_lt_iff_real {n B : ℕ} (hn : 0 < n) :
 
 theorem triples_ramsey_envelope_iff_real_endpoint :
     (∃ C K : ℕ, ∀ k ≥ K, Combinatorics.hypergraphRamsey 3 k ≤ 2 ^ (C * (k + 1)) ^ 2) ↔
-      ∃ D : ℕ, ∀ n, 0 < n →
+      ∃ D : ℕ, ∀ n : ℕ, 0 < n →
         Real.sqrt (Real.logb 2 n) < ((D * (Hypergraph.balancedColoringThreshold n 3 0 + 1) : ℕ) : ℝ) := by
   rw [triples_ramsey_envelope_iff_endpoint_lower]
   constructor
