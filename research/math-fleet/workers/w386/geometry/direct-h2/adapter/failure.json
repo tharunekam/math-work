@@ -1,0 +1,49 @@
+{
+  "official_run": 47532457746,
+  "original_zip_sha256": "b88f7733d0566822dc628075113b361dccf2f28d320b59561761dc4b3e6161c6",
+  "old_adapter_sha256": "8586ea5c3c57646ca93ff5eb339827c33e1835286ef6076cda77081c60fcccab",
+  "canonical_import": {
+    "command": [
+      "lake",
+      "build",
+      "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1"
+    ],
+    "exit": 0,
+    "seconds": 207.595,
+    "log_sha256": "e188c62f00ed14af5e1ed0743069b38dc4d00f8e81dcaa83f7694c597dc3c7f7"
+  },
+  "finite_rules": {
+    "command": [
+      "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+      "-j1",
+      "-M",
+      "4300",
+      "-DmaxRecDepth=100000",
+      "-DmaxHeartbeats=0",
+      "-o",
+      "/home/runner/work/math-work/math-work/result/objects/FiniteRules.olean",
+      "FiniteRules.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.517,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "canonical_adapter": {
+    "command": [
+      "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+      "-j1",
+      "-M",
+      "4300",
+      "-DmaxRecDepth=100000",
+      "-DmaxHeartbeats=0",
+      "-o",
+      "/home/runner/work/math-work/math-work/result/objects/CanonicalAdapter.olean",
+      "CanonicalAdapter.lean"
+    ],
+    "exit": -6,
+    "seconds": 23.764,
+    "log_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+  },
+  "kernel_error": "libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)",
+  "repair": "Replace the cubic product of finite-set membership case splits with structural insertion lemmas; use the relevant Finset/Card and Order/Fin imports. Research-only until the pinned native canonical adapter succeeds."
+}
