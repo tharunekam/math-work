@@ -5,13 +5,13 @@
   "run_id": "w246-erdos107-h4-h3-h2",
   "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2",
   "problem_url": "https://www.lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2",
-  "status": "IN_PROGRESS",
+  "status": "READY_FOR_PUBLISH",
   "claimed_at": "2026-12-05T11:57:12Z",
   "exact_target": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.lean",
   "canonical_reduction": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.lean",
   "canonical_reduction_blob": "cd54fd00d3bd3436a560df5b6d2f69d7e9cbec06",
   "reduction_authorship": "Paulo Geyer, lefttosolve2/open-math-agents PR #168663",
-  "verification_status": "Complete no-placeholder direct proof and complete two-case alternative are in the official checker queue. Their source-derived refutations independently passed lrat-check and the files passed upstream lint.",
+  "verification_status": "The official checker accepted the reduction and both proofs under Lean 4.33.1. Every compiler log was warning-free and every axiom report was limited to propext, Classical.choice and Quot.sound.",
   "signed_orientation_units": [
     [
       6,
@@ -72,13 +72,15 @@
     "closed_or_open_exact_fork_pr": []
   },
   "statement": "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 6 7 9 = true ∧ g 6 8 9 = false ∧ g 7 8 9 = false) →\n  (g 4 5 6 = true ∧ g 9 10 11 = false) →\n  (g 11 12 13 = true ∧ g 2 3 4 = false) →\n  joined 4 4 ∨ joined 5 3",
-  "next_step": "Authenticate hosted checker receipts and publish one complete eligible proof against the current canonical prerequisite. Capture the new three-family kernel receipt separately.",
+  "next_step": "Track signed priority, the exact clean bundle and upstream landing for the three files in publisher intake #325.",
   "canonical_base": "f97ead2fcafe1e6643ad7760676cbe567e7fb1a4",
   "formal_work": {
     "single_file": {
       "bytes": 479905,
       "sha256": "792b9969bc47cd6239df010edfa37acfb95f5ef1e5e1511b99cbcf8b3dad3240",
-      "run": 47518274818
+      "run": 47518274818,
+      "status": "REJECTED",
+      "original_artifact": 15934483369
     },
     "geometric_split": {
       "cut": [
@@ -87,12 +89,18 @@
         10
       ],
       "worker_commit": "47e13e813ea757ffc1652128c93e27157bb00552",
-      "run": 47518172137
+      "run": 47518172137,
+      "status": "ACCEPTED",
+      "jobs": [
+        145668302251,
+        145668302367,
+        145668302362
+      ]
     },
     "fast_direct": {
       "bytes": 518670,
       "sha256": "a03b746772c0edf22866a40d433bb268233308ffe53bca48025db1c5067e35a7",
-      "hashed_reconstruction": 47519348031
+      "hashed_reconstruction": 47523450464
     },
     "sharpness": {
       "witnesses": 3,
@@ -131,7 +139,20 @@
         9
       ],
       "exact_numerical_verification": true,
-      "lean_status": "hosted proof scheduled"
+      "lean_status": "ACCEPTED",
+      "run": 47520574168,
+      "receipt": "375131760044e88ede8c12b9936fa8428fa55b5d"
     }
-  }
+  },
+  "publisher_intake": {
+    "url": "https://github.com/tharunekam/math-work/pull/325",
+    "merge": "e48713fb4e2eb0e16b27089b11fdd744f943a4a1",
+    "ready_packet": {
+      "commit": "9d77178080350a0fdc5e0ff61b4808342f5fcc51",
+      "path": "research/math-fleet/workers/w246/delivery/eight-sign-split-ready.json"
+    },
+    "registry": "c4b92162b743406456b077bda28566c071a498e2",
+    "release": "The complete signed-publisher input is on math-work:main. Canonical upstream landing is still pending."
+  },
+  "updated_at": "2026-12-05T13:36:35Z"
 }
