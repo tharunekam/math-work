@@ -1,0 +1,79 @@
+name: Verify original frontier 6 quantitative projection and 32-way case cover
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: [.github/workflows/w117-aux-f6-projection-kernel.yml, 'research/math-fleet/audits/20261205-w117-frontier6/Frontier6Projection.lean']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 790fe5b5b06dd87539fe97ab83aef00668909695
+          path: support
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/audits/20261205-w117-sparse-cases
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Validate original DIMACS guard provenance and all RUP projections
+        env:
+          F6_AUDIT: evidence/research/math-fleet/audits/20261205-w117-frontier6
+          W117_RESIDUAL: evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+        run: |
+          mkdir -p receipts
+          set -euo pipefail
+          python3 "$F6_AUDIT/verify_projections.py" | tee receipts/original-leaves.txt
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Prove the effective eight-red guard and exhaustive checked 32-leaf projection
+        run: |
+          set -euo pipefail
+          cp evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/{KernelBridge,ResidualCases}.lean formal/
+          cp support/research/math-fleet/audits/20261205-w117-sparse-cases/SparseCore.lean formal/
+          cp evidence/research/math-fleet/audits/20261205-w117-frontier6/Frontier6Projection.lean formal/
+          cd formal
+          test "$(git hash-object SparseCore.lean)" = "94666ac0de86f0ab4f2d7792bf06d1576c9db661"
+          git -C ../evidence rev-parse HEAD > ../receipts/source-commit.txt
+          git rev-parse HEAD > ../receipts/formal-base.txt
+          git -C .lake/packages/mathlib rev-parse HEAD > ../receipts/mathlib-base.txt
+          cp ../lean-version.txt ../receipts/
+          sha256sum {KernelBridge,ResidualCases,SparseCore,Frontier6Projection}.lean > ../receipts/sources.sha256
+          for m in KernelBridge ResidualCases SparseCore Frontier6Projection; do
+            echo "lake env lean -j1 -o $m.olean $m.lean" | tee -a ../receipts/commands.txt
+            /usr/bin/time -f 'seconds=%e max_rss_kb=%M exit=%x' -o "../receipts/$m.time" lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; exec lean -j1 -o "$1.olean" "$1.lean"' bash "$m" 2>&1 | tee "../receipts/$m.log"
+          done
+          grep -F 'Green17Bridge.FrontierSix.frontier6_refined_cover' ../receipts/Frontier6Projection.log
+          if grep -E 'sorryAx|declaration uses .sorry.|warning:|error:' ../receipts/*.log; then exit 1; fi
+          sha256sum {KernelBridge,ResidualCases,SparseCore,Frontier6Projection}.olean > ../receipts/oleans.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-frontier6-original-kernel
+          path: receipts
