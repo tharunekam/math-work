@@ -1,0 +1,43 @@
+name: W58 facet stability replay
+on:
+  push:
+    branches: [research/math-fleet/w58]
+    paths:
+      - .github/workflows/w58-facet-stability.yml
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/cofinal_facet_replay.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/cofinal_facet_replay.json
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos86.erdos_86/continuations/w58
+      - name: Exact replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git rev-parse HEAD | tee results/worker-commit.txt
+          node --version | tee results/node-version.txt
+          cd research/lefttosolve/Erdos86.erdos_86/continuations/w58/
+          sha256sum cofinal_facet_replay.js cofinal_facet_replay.json | tee "$GITHUB_WORKSPACE/results/source-sha256.txt"
+          printf '%s\n' 'node cofinal_facet_replay.js' > "$GITHUB_WORKSPACE/results/command.txt"
+          rc=0
+          node cofinal_facet_replay.js > "$GITHUB_WORKSPACE/results/replay.json" 2> "$GITHUB_WORKSPACE/results/stderr.log" || rc=$?
+          printf '%s\n' "$rc" > "$GITHUB_WORKSPACE/results/exit-status.txt"
+          cat "$GITHUB_WORKSPACE/results/replay.json"
+          test "$rc" = 0
+          diff -u cofinal_facet_replay.json "$GITHUB_WORKSPACE/results/replay.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w58-facet-stability-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30

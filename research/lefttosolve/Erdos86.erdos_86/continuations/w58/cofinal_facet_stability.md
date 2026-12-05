@@ -54,3 +54,7 @@ This controls the *choice of matching certificate* in the residual-network appro
 ## Formalization scope
 
 CofinalGap.lean states and attempts the elementary analytic gap theorem for any convergent real sequence, with a strictly positive natural step. The graph counting and Hall/minimax consequences above are written mathematics; they are not yet bound to the official graph predicate in Lean. Check the branch-triggered pinned Lean receipt before treating even the analytic lemma as certified. The original root remains open.
+
+## Finite replay of the graph identities
+
+Run `node cofinal_facet_replay.js`. The integer checker audits all 2,902 labeled square-free Q3 graphs, all eight labeled Q4 maxima (constructed by enumerating maximum Q3 facets and six crossings), and three Q5 witnesses at 55,56,55 edges from the existing catalog. It independently counts every coordinate-conditioned facet, the parent/child directional identity, and extracts the actual double-horizontal site graph. It compares every matching number with explicit independent-set enumeration, removes matching edges internal to the missing-crossing cover, and checks both local and aggregated matching-deficit bounds. The zero-deficit checks include deleting one arbitrary direction in Q4 maximizers (every such Q3 facet has nine edges). Local replay succeeded; the expected exact JSON is committed and the pinned branch-triggered action is requested. Finite tests do not establish the asymptotic graph theorem, which is the written argument above.
