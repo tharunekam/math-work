@@ -189,9 +189,97 @@ function inspectOrder(n, order) {
   return {mask: mask.toString(16), rows, degrees: Array.from(degrees), emptyTrap};
 }
 
+function localComparisons(n) {
+  const c = cube(n), pairs = [];
+  for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) pairs.push([j, i]);
+  const total = 4 ** pairs.length;
+  let acyclic = 0, maximum = 0, minimum = Infinity;
+  for (let labels = 0; labels < total; labels++) {
+    const out = c.sides[1].map(() => []), degree = new Uint8Array(c.shore);
+    const wins = c.sides[1].map(() => new Uint32Array(n));
+    let code = labels;
+    for (const [i, j] of pairs) {
+      const a = (code & 2) ? j : i, highBit = code & 1;
+      code >>= 2;
+      for (let v = 0; v < c.shore; v++) {
+        const x = c.sides[1][v], w = c.index[x ^ bit(i) ^ bit(j)];
+        if ((x >> a & 1) !== highBit) continue;
+        out[w].push(v); degree[v]++;
+        wins[v][i] |= bit(j); wins[v][j] |= bit(i);
+      }
+    }
+    const queue = [];
+    for (let v = 0; v < c.shore; v++) if (degree[v] === 0) queue.push(v);
+    for (let k = 0; k < queue.length; k++)
+      for (const w of out[queue[k]]) if (--degree[w] === 0) queue.push(w);
+    if (queue.length !== c.shore) continue;
+    acyclic++;
+    let sum = 0;
+    for (let v = 0; v < c.shore; v++) {
+      let best = 0;
+      for (let axes = 1; axes < bit(n); axes++) {
+        let clique = true;
+        for (let m = axes; m; m &= m - 1) {
+          const i = least(m);
+          if ((axes ^ bit(i)) & ~wins[v][i]) { clique = false; break; }
+        }
+        if (clique) best = Math.max(best, c.pop[axes]);
+      }
+      sum += best;
+    }
+    if (sum !== (n + 1) * c.size / 4) throw Error("local comparison cap");
+    minimum = Math.min(minimum, sum);
+    maximum = Math.max(maximum, sum);
+  }
+  return {n, labelings: total, acyclic, minimum, maximum};
+}
+
+// Check the fourfold multiplicity of every transverse comparison failure.
+function fourShoreOrders() {
+  const c = cube(4), vertices = c.sides[1].slice(), rank = new Uint8Array(c.size);
+  let orders = 0, clean = 0, smallestPositive = Infinity;
+  function visit(depth) {
+    if (depth < vertices.length) {
+      for (let j = depth; j < vertices.length; j++) {
+        [vertices[j], vertices[depth]] = [vertices[depth], vertices[j]];
+        visit(depth + 1);
+        [vertices[j], vertices[depth]] = [vertices[depth], vertices[j]];
+      }
+      return;
+    }
+    orders++;
+    vertices.forEach((v, i) => { rank[v] = i; });
+    let defects = 0, contextDependent = false;
+    for (let i = 0; i < 4; i++) for (let j = 0; j < i; j++) {
+      const A = bit(i) | bit(j), B = 15 ^ A, prediction = new Map();
+      let count = 0;
+      const errors = [0, 0, 0, 0];
+      for (const v of vertices) {
+        const sign = rank[v] > rank[v ^ A];
+        if (sign !== (rank[v ^ B] > rank[v ^ A ^ B])) count++;
+        for (let label = 0; label < 4; label++) {
+          const axis = label & 2 ? j : i;
+          if (sign !== ((v >> axis & 1) === (label & 1))) errors[label]++;
+        }
+        const key = v & A;
+        if (prediction.has(key) && prediction.get(key) !== sign) contextDependent = true;
+        prediction.set(key, sign);
+      }
+      if (count % 4) throw Error("transverse flip multiplicity");
+      if (2 * Math.min(...errors) !== count) throw Error("two-context repair cost");
+      defects += count;
+    }
+    if (contextDependent !== (defects > 0)) throw Error("parity-slice criterion");
+    if (!defects) clean++;
+    else smallestPositive = Math.min(smallestPositive, defects);
+  }
+  visit(0);
+  return {orders, clean, smallestPositive};
+}
+
 const WITNESSES = [["balanced",4,[5,4,6,0,7,15,2,3,11,10,14,12,13,8,9,1]],["uncompletable",4,[0,4,15,2,11,10,13,3,8,14,9,7,1,12,5,6]],["odd",4,[15,13,12,9,11,8,10,5,7,4,3,2,6,14,0,1]],["cross",5,[30,28,29,26,24,25,22,20,18,16,17,21,23,14,12,10,8,9,13,6,7,15,31,27,19,11,5,4,3,2,1,0]]];
 
-const answer = {maxima: [], witnesses: []};
+const answer = {maxima: [], witnesses: [], twoBitOrders: [3, 4].map(localComparisons), transverseQ4: fourShoreOrders()};
 for (let n = 3; n <= 5; n++) {
   const c = cube(n), prefix = safePrefixTables(c), tails = [];
   for (let k = Math.floor((n + 1) / 2) + 1; k <= n; k++)
