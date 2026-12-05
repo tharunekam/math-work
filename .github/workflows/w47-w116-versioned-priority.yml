@@ -1,0 +1,58 @@
+name: W116 exact priority from verified immutable PR inventories
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-w116-versioned-priority.yml
+      - research/math-fleet/workers/w47/publication/w116_versioned_priority.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  priority:
+    runs-on: macos-15
+    timeout-minutes: 110
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w47/publication
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+          path: release
+          sparse-checkout: research/math-fleet/workers/w116/delivery
+          persist-credentials: false
+      - name: Read the active signed and individual PR indexes
+        run: python3 -I -u research/math-fleet/workers/w47/publication/w116_versioned_priority.py --site-only
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w116-live-priority-${{ github.run_id }}
+          path: w116-result/initial-site.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+          path: w68
+          sparse-checkout: |
+            tools
+            research/math-fleet/workers/w68/open-batch-index
+          persist-credentials: false
+      - name: Recover the exact prior all-author source
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15947588488/zip > w245.zip
+          echo 'f229e9a8520717d269584b34d2543485a1736782751efa521d591bece0dc2a28  w245.zip' | shasum -a 256 -c -
+      - name: Verify fresh membership and every changed revision
+        run: python3 -I -u research/math-fleet/workers/w47/publication/w116_versioned_priority.py
+      - name: Archive observed versions, changed paths and terminal site results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w116-versioned-priority-${{ github.run_id }}
+          path: |
+            w116-result/terminal.json
+            w116-result/current-paths.jsonl.gz
+            w116-result/cache.sqlite
+          if-no-files-found: warn
