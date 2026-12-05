@@ -1,4 +1,4 @@
-import Std
+import Init
 
 /-! Sharp finite certificate for the length-39 window at the primorial 210. -/
 namespace Fleet687.PooledOffsets
@@ -43,7 +43,11 @@ theorem reduce_centre (c : Int) (sites : List Nat) :
     survivors c sites = survivors (c % 210) sites := by
   have pointwise (t : Nat) :
       Int.gcd (c + (t : Int)) 210 = Int.gcd (c % 210 + (t : Int)) 210 := by
-    have eqn : c + (t : Int) = (c % 210 + (t : Int)) + 210 * (c / 210) := by omega
+    have eqn : c + (t : Int) = (c % 210 + (t : Int)) + 210 * (c / 210) := by
+      calc
+        c + (t : Int) = (c % 210 + 210 * (c / 210)) + (t : Int) :=
+          congrArg (fun z : Int => z + (t : Int)) (Int.emod_add_mul_ediv c 210).symm
+        _ = _ := Int.add_right_comm ..
     rw [eqn, Int.gcd_add_mul_left_left]
   simp only [survivors, pointwise]
 
@@ -52,14 +56,23 @@ for every integer centre divisible by 2 and coprime to 3, 5 and 7. -/
 theorem two_survivors (c : Int) (h2 : 2 ∣ c) (h3 : ¬ 3 ∣ c)
     (h5 : ¬ 5 ∣ c) (h7 : ¬ 7 ∣ c) : 2 ≤ survivors c pooled := by
   let n := (c % 210).toNat
-  have hr : (n : Int) = c % 210 := by
-    dsimp [n]
-    omega
-  have hn : n ∈ List.range 210 := List.mem_range.mpr (by omega)
+  have hn0 : 0 ≤ c % 210 := Int.emod_nonneg _ (by decide)
+  have hr : (n : Int) = c % 210 := Int.toNat_of_nonneg hn0
+  have hn : n ∈ List.range 210 :=
+    List.mem_range.mpr ((Int.toNat_lt hn0).mpr (Int.emod_lt_of_pos _ (by decide)))
   have hc := List.all_eq_true.mp period_certificate n hn
   have good : (n : Int) % 2 = 0 ∧ (n : Int) % 3 ≠ 0 ∧
-      (n : Int) % 5 ≠ 0 ∧ (n : Int) % 7 ≠ 0 := by omega
-  simpa only [testResidue, good, if_true, decide_eq_true_eq, hr, ← reduce_centre c] using hc
+      (n : Int) % 5 ≠ 0 ∧ (n : Int) % 7 ≠ 0 := by
+    rw [hr, Int.emod_emod_of_dvd c (show (2 : Int) ∣ 210 by decide),
+      Int.emod_emod_of_dvd c (show (3 : Int) ∣ 210 by decide),
+      Int.emod_emod_of_dvd c (show (5 : Int) ∣ 210 by decide),
+      Int.emod_emod_of_dvd c (show (7 : Int) ∣ 210 by decide)]
+    exact ⟨Int.dvd_iff_emod_eq_zero.mp h2, fun e => h3 (Int.dvd_of_emod_eq_zero e),
+      fun e => h5 (Int.dvd_of_emod_eq_zero e), fun e => h7 (Int.dvd_of_emod_eq_zero e)⟩
+  have hcount : 2 ≤ survivors (n : Int) pooled := by
+    simpa only [testResidue, good, if_true, decide_eq_true_eq] using hc
+  rw [reduce_centre c, ← hr]
+  exact hcount
 
 /-- The sharp minimum is attained at this compatible centre. -/
 theorem minimum_attained : (2 : Int) ∣ 122 ∧ ¬ (3 : Int) ∣ 122 ∧
