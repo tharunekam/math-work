@@ -1,0 +1,17 @@
+{
+  "scope": "All eight arithmetic states of the normalized three-slot target 4 (2/3)^14 are certified with coverage of subsequent natural gaps. This is the small signed-gap subcertificate.",
+  "generator_sha256": "c2498a7dcd40d0c82673590782ca118a2cb5af321762b018f9bb9c0bfd2c525a",
+  "dependency": "TargetGapCertificate at 7cff09d139231f9c51f8b7830af3fd7192830a11",
+  "commands": [
+    "python generate_target_gap.py . small",
+    "lean -j1 -DElab.async=false -o TargetGapThreePart000.olean TargetGapThreePart000.lean",
+    "lean -j1 -DElab.async=false -o TargetGapThree.olean TargetGapThree.lean"
+  ],
+  "lean": "4.33.1 @ 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "source_hashes_and_stdout": "6e84a59a46faf5e09c557f8e7099c3072d33aca87f345a17eb0c2b6f201c22f9  TargetGapThreePart000.lean\nc2371ac3628368ca8bbd62f28ab8bbe8c9a7028069f9eff766d07012cfc76cfd  TargetGapThree.lean\n'Erdos41.TargetGapThree.root' depends on axioms: [propext]\n"
+}
