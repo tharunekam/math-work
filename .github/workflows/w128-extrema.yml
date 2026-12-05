@@ -12,6 +12,7 @@ on:
       - "research/math-fleet/workers/w128/verification/neighbors/hosted_replay.py"
       - "research/math-fleet/workers/w128/verification/neighbors/neighbors-source.tar.gz.b64"
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: w128-extremal-classification
@@ -21,7 +22,11 @@ jobs:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    outputs:
+      artifact_attempt: ${{ steps.source_attempt.outputs.attempt }}
     steps:
+      - id: source_attempt
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -59,3 +64,10 @@ jobs:
             ${{ runner.temp }}/prerequisites/*.olean
             research/math-fleet/workers/w128/extrema/*.olean
             research/math-fleet/workers/w128/extrema/check*/*.olean
+
+  continue47:
+    needs: verify
+    uses: ./.github/workflows/w128-neighbors47.yml
+    with:
+      seed_run: ${{ format('{0}', github.run_id) }}
+      seed_attempt: ${{ needs.verify.outputs.artifact_attempt }}
