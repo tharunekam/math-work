@@ -16,7 +16,7 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", default=os.environ.get("LEAN", "lean"))
-    parser.add_argument("--normalization", action="store_true", help="Also check the full-gadget restoration cases and cut normalization")
+    parser.add_argument("--normalization", action="store_true", help="Check the full normalized cut criterion, factor projection and exceptional component bounds")
     options = parser.parse_args()
     lean = Path(shutil.which(options.lean) or options.lean).resolve(strict=True)
     base = Path(__file__).resolve().parent
@@ -26,7 +26,7 @@ def main():
         env = dict(os.environ, LEAN_PATH=str(build))
         modules = ["RestoreComponent", "FiniteRestore", "CloudContraction", "CoreParity"]
         if options.normalization:
-            modules.extend(["RestoreCases", "NormalizeCuts", "AnchorRecode", "StepDeficiency", "TerminalPairs"])
+            modules = json.loads((base / "factor-modules.json").read_text())["order"]
         for name in modules:
             source = base / f"{name}.lean"
             cmd = [str(lean), "-j1", "-o", str(build / f"{name}.olean"), source.name]

@@ -55,8 +55,7 @@ theorem count_neighbors [Fintype V] [DecidableRel G.Adj] (xs : Enumeration V) (v
 def portFibre (v : V) : {p : Port G // p.val.1=v} ≃ G.neighborSet v where
   toFun p := ⟨p.val.val.2,by
     change G.Adj v p.val.val.2
-    rw [← p.property]
-    exact p.val.property⟩
+    exact Eq.mp (congrArg (fun w => G.Adj w p.val.val.2) p.property) p.val.property⟩
   invFun x := ⟨⟨⟨v,x.val⟩,x.property⟩,rfl⟩
   left_inv p := by
     apply Subtype.ext
