@@ -1,0 +1,88 @@
+name: Claim exact MO364725 codimension-one support
+on:
+  push:
+    branches: [research/mo364725-codim-one-20261205t0732z]
+    paths: [.github/workflows/mo364725-codim-one-claim.yml]
+permissions:
+  contents: write
+jobs:
+  claim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b8bbaee67657e52882d442429637feff1ae94fb6
+      - name: Run unchanged official planner on fresh snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/claim-receipt
+          git config user.name 'math-work coordinated support'
+          git config user.email 'tharunekam@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin refs/heads/agent-operations refs/heads/math-fleet-control
+            # FETCH_HEAD has both named remote refs; use explicit refs to avoid ambiguity
+            git fetch --no-tags origin refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            H=$(git rev-parse refs/remotes/origin/agent-operations)
+            L=$(git rev-parse refs/remotes/origin/math-fleet-control)
+            P=research/agent-operations/CONTROL.json
+            Q=research/math-fleet/CONTROL.json
+            git show "$H:$P" >/tmp/ops.json
+            git show "$L:$Q" >/tmp/legacy.json
+            python3 - <<'PY'
+          import json, datetime
+          s=json.load(open('/tmp/ops.json'))
+          now=datetime.datetime.now(datetime.UTC)
+          p=s['tasks']['lefttosolve:mo-364725']
+          k='cleanup:support-9967765e2b1e0b0a730e8437794f6c643f41a75d5a975081cf33088f2ca7399e'
+          t=s['tasks'][k]
+          assert p['expires_at'] and datetime.datetime.fromisoformat(p['expires_at'])>now, 'parent no longer live; do not claim stale support'
+          assert t['support']['scope']=='codim-one-tree-lean' and t['support']['parent']=='lefttosolve:mo-364725'
+          assert t['phase']=='work' and (not t['expires_at'] or datetime.datetime.fromisoformat(t['expires_at'])<=now), 'support not available'
+          json.dump(dict(op='claim',track='cleanup',task='support-9967765e2b1e0b0a730e8437794f6c643f41a75d5a975081cf33088f2ca7399e',run_id='mo364725-codim-one-20261205t0732z',now=now.isoformat()),open('/tmp/action.json','w'))
+          PY
+            python3 tools/agent_claims.py --state /tmp/ops.json --action /tmp/action.json --head "$H" --blob "$(git rev-parse "$H:$P")" --legacy-state /tmp/legacy.json --legacy-head "$L" --legacy-blob "$(git rev-parse "$L:$Q")" >/tmp/plan.json
+            python3 - <<'PY'
+          import json
+          p=json.load(open('/tmp/plan.json'))
+          assert p['changed'] and p['task']=='cleanup:support-9967765e2b1e0b0a730e8437794f6c643f41a75d5a975081cf33088f2ca7399e' and p['run_id']=='mo364725-codim-one-20261205t0732z', {k:v for k,v in p.items() if k!='content'}
+          open('/tmp/new-control.json','w').write(p['content'])
+          print({k:v for k,v in p.items() if k!='content'})
+          PY
+            if [ "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" != "$L" ]; then continue; fi
+            B=$(git hash-object -w /tmp/new-control.json)
+            export GIT_INDEX_FILE=/tmp/claim-index
+            rm -f "$GIT_INDEX_FILE"
+            git read-tree "$H"
+            git update-index --add --cacheinfo "100644,$B,$P"
+            T=$(git write-tree)
+            C=$(printf '%s\n' 'MO364725: claim codim-one-tree-lean support' | git commit-tree "$T" -p "$H")
+            unset GIT_INDEX_FILE
+            if git push origin "$C:refs/heads/agent-operations"; then
+              git fetch --no-tags origin refs/heads/agent-operations
+              R=$(git rev-parse FETCH_HEAD)
+              git show "$R:$P" >/tmp/readback.json
+              python3 - "$R" "$C" <<'PY'
+          import sys,json
+          p=json.load(open('/tmp/plan.json'))
+          a=json.load(open('/tmp/readback.json'))['tasks']['cleanup:support-9967765e2b1e0b0a730e8437794f6c643f41a75d5a975081cf33088f2ca7399e']
+          assert a['run_id']=='mo364725-codim-one-20261205t0732z' and a['generation']==p['generation']
+          out=dict(remote_head=sys.argv[1],claim_commit=sys.argv[2],assignment=a,plan={k:v for k,v in p.items() if k!='content'})
+          print(json.dumps(out,indent=2))
+          json.dump(out,open('/tmp/claim-receipt/claim.json','w'),indent=2)
+          PY
+              exit 0
+            fi
+            # Reconcile uncertain writes before retrying
+            git fetch --no-tags origin refs/heads/agent-operations
+            if git merge-base --is-ancestor "$C" FETCH_HEAD; then
+              echo 'Claim commit present; inspect authoritative state before further work'; exit 1
+            fi
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: codim-one-claim-receipt
+          path: /tmp/claim-receipt/
