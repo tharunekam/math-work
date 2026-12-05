@@ -71,11 +71,12 @@ def bounds(x):
         k*=2
     cutoff=isqrt(7*v)+1
     return cutoff,h
-def run(R):
+def run(R,first=None):
     assert_chart(chart)
     captured={tuple(r['word']):r for r in map(json.loads,(root/'pell-group-specializations.jsonl').read_text().splitlines())}
     seen=0;specialized=0;maxdeg=0;found=[];trivial=0;maxB=0
     for i,j,k in product(range(-R,R+1),repeat=3):
+        if first is not None and i!=first:continue
         if sum(map(abs,(i,j,k)))>R or next((a for a in (i,j,k) if a),1)<0:continue
         for t in range(4):
             word=i,j,k,t;x=coordinate(word);r=captured[word];seen+=1
@@ -96,6 +97,7 @@ def run(R):
                     val=num//den;found.append((word,t0,val))
     assert not found
     result=dict(radius=R,signed_orbits=seen,known_or_identity=trivial,independent_finite_specializations=specialized,largest_abscissa_degree=maxdeg,largest_denominator_cutoff=maxB,new_positive_inputs=found)
-    (root/f'group-independent-radius-{R}.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
+    label=f'group-independent-radius-{R}' if first is None else f'group-independent-radius-{R}-part-{first}'
+    (root/f'{label}.json').write_text(json.dumps(result,separators=(',',':'))+'\n')
     print(result,flush=True)
-if __name__=='__main__':run(int(sys.argv[1]) if len(sys.argv)>1 else 5)
+if __name__=='__main__':run(int(sys.argv[1]) if len(sys.argv)>1 else 5,int(sys.argv[2]) if len(sys.argv)>2 else None)

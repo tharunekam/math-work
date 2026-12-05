@@ -54,12 +54,7 @@ def specialize(q,u,v):
     if not d:return None
     return n//d if n%d==0 else None
 
-def classify(p):
-    if p is None:return dict(method='identity')
-    x,y=p;assert equal(y*y,rhs(x))
-    known=marks_x+[v[0] for v in torsion[1:]]
-    for i,m in enumerate(known):
-        if equal(x,m):return dict(method='known',mark=i)
+def integral_tail(x):
     n,d=x.n,x.d
     h=div_order(d);mod=G**h
     if h:
@@ -69,12 +64,24 @@ def classify(p):
     else:part=Q([])
     scale=int(part.denom())*32**h
     rest=scale*(x-Rat(part.numer(),int(part.denom())*g0**h))
-    assert rest.d%g0 and rest.n*rest.d.derivative()!=rest.n.derivative()*rest.d
+    assert rest.d%g0
+    if rest.n*rest.d.derivative()==rest.n.derivative()*rest.d:return None
     c,inv,_=Q(rest.d).xgcd(G);assert c==1
     end=(Q(rest.n)*inv)%G;floor,integral=floor_in_field(end)
     neighbors=[floor,floor+1] if not integral else [floor-1,floor,floor+1]
     guards=[rest.d]+[rest.n-z*rest.d for z in neighbors]
     cutoff=max(sign_at_endpoint(a)[1] for a in guards)
+    return h,integral,cutoff
+
+def classify(p):
+    if p is None:return dict(method='identity')
+    x,y=p;assert equal(y*y,rhs(x))
+    known=marks_x+[v[0] for v in torsion[1:]]
+    for i,m in enumerate(known):
+        if equal(x,m):return dict(method='known',mark=i)
+    n,d=x.n,x.d
+    tail=integral_tail(x);assert tail is not None
+    h,integral,cutoff=tail
     pts=[q for q in params(cutoff.bit_length()) if q[1]<=cutoff]
     valid=[]
     for u,v,_,t,s in pts:
