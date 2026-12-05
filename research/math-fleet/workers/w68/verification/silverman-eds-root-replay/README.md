@@ -1,0 +1,7 @@
+# Silverman elliptic divisibility sequence replay
+
+This archive assembles the already filed proof of Silverman's primitive-prime-divisor theorem for elliptic divisibility sequences. The problem site credits steveDOTdigital and ovolee37 for formalizing the root through the registered reduction. The replay uses the accepted reduction by steveDOTdigital (#8524), the first child proof by ovolee37 (#23244), and the second child proof filed by tharunekam (#177120). The second child's source retains credits to yus100 and KevinBigham. DataCraftsmanAU also filed a standalone root as upstream PR #183073.
+
+The original target is `EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors`. Run 47506261970 checked `OMA.solution` on Lean 4.33.1 against upstream commit `49f25f6f75cad09a25a42d5019e4ed39090d726c`. The verdict accepts the exact registered type and lists `propext`, `Classical.choice` and `Quot.sound` as its axioms. The official checker returned zero and its standard streams are empty. The verdict retains 14 compiler advisories from the assembled source.
+
+The original input hashes, source credits, build commands and complete checker outputs are in `provenance.json` and `results/`. All fourteen result files match workflow artifact 15928454622, whose archive SHA-256 is `5e317302e4c18f4f4b014a7aaf63a0f5b394977f8572088769a8cef9e771d0b5`. This records a reproducible assembly and checker receipt for an existing formalization.

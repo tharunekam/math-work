@@ -1,11 +1,13 @@
-name: W106 finite tail counting
+name: W106 finite counts and prime lifts
 on:
   push:
-    branches: [main, verification/w106-finite-tail]
+    branches: [main, verification/w106-finite-tail, verification/w106-crt-window-lifts]
     paths:
       - '.github/workflows/w106-finite-tail.yml'
       - 'research/math-fleet/workers/w106/erdos687/amplification/TailArithmetic.lean'
       - 'research/math-fleet/workers/w106/erdos687/amplification/TailCounting.lean'
+      - 'research/math-fleet/workers/w106/erdos687/frequencies/occupancy/LatePrime*.lean'
+      - 'research/math-fleet/workers/w106/erdos687/frequencies/occupancy/check_window_lifts.py'
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -17,20 +19,23 @@ jobs:
     env:
       FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      OCCUPANCY: research/math-fleet/workers/w106/erdos687/frequencies/occupancy
       SOURCES: research/math-fleet/workers/w106/erdos687/amplification
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w106/erdos687/amplification
+          sparse-checkout: |
+            research/math-fleet/workers/w106/erdos687/amplification
+            research/math-fleet/workers/w106/erdos687/frequencies/occupancy
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: ${{ env.FC }}
           path: formal
           persist-credentials: false
-      - name: Restore the pinned Lean compiler and three Mathlib imports
+      - name: Restore the pinned Lean compiler and Mathlib imports
         run: |
           set -euo pipefail
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
@@ -46,7 +51,7 @@ jobs:
           export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
           cd formal
           lean --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
-          lake exe cache get Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Fintype.BigOperators
+          lake exe cache get Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Fintype.BigOperators Mathlib.Data.ZMod.Basic Mathlib.Data.Nat.Prime.Basic Mathlib.Algebra.BigOperators.Group.Finset.Basic
           while IFS=$'\t' read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json)
       - name: Kernel-check both modules, import them together, and verify axioms
         run: |
@@ -84,3 +89,40 @@ jobs:
               if extra:
                   sys.exit(f'{theorem} uses additional axioms: {extra}')
           PY
+
+      - name: Check every small window shape against direct gcd counts
+        run: python3 -I "evidence/$OCCUPANCY/check_window_lifts.py"
+      - name: Kernel-check the integer sieve and its threshold recurrence
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          export src="$PWD/evidence/$OCCUPANCY"
+          export objects="$RUNNER_TEMP/w106-prime-lifts"
+          mkdir -p "$objects"
+          cd formal
+          lake env bash -euo pipefail -c '
+            export LEAN_PATH="$objects:${LEAN_PATH:-}"
+            for mod in LatePrime LatePrimeCRT LatePrimeWindow; do
+              sha256sum "$src/$mod.lean"
+              lean --root="$src" -o "$objects/$mod.olean" "$src/$mod.lean" | tee "$objects/$mod.log"
+            done
+          '
+          python3 - "$objects" <<'PYTHON'
+          from pathlib import Path
+          import re
+          import sys
+          expected = {
+              'LatePrime': {'lifted_eq', 'lift_total', 'lift_preserves_comparison'},
+              'LatePrimeCRT': {'sum_single_deletion', 'sum_over_coprime_lifts', 'prime_window_lift'},
+              'LatePrimeWindow': {'prime_window_threshold'},
+          }
+          for module, names in expected.items():
+              log = (Path(sys.argv[1]) / f'{module}.log').read_text()
+              reports = dict(re.findall(r"'Fleet687\.LatePrime\.(\w+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", log))
+              if set(reports) != names:
+                  sys.exit(f'Missing theorem or unexpected diagnostic in {module}: {log}')
+              for name, line in reports.items():
+                  extra = {a.strip() for a in line.split(',') if a.strip()} - {'propext', 'Classical.choice', 'Quot.sound'}
+                  if extra:
+                      sys.exit(f'{name} uses extra axioms: {extra}')
+          PYTHON

@@ -1,0 +1,60 @@
+namespace OMA.A093811Tail
+open Finset
+
+/-- Change from the selected cofactors to the divisors carrying the digit weight. -/
+theorem cofactor_pullback (n cutoff : ℕ) (w : ℕ → ℕ) :
+    (∑ q ∈ n.divisors.filter (fun q => cutoff ≤ q), w (n/q)) =
+      ∑ v ∈ n.divisors.filter (fun v => cutoff ≤ n/v), w v := by
+  simp only [sum_filter]
+  let f := fun q v : ℕ => if cutoff ≤ q then w v else 0
+  exact (Nat.sum_divisorsAntidiagonal (n:=n) f).symm.trans
+    (Nat.sum_divisorsAntidiagonal' (n:=n) f)
+
+theorem cofactor_group_split {l m u : ℕ} (hlm : l ≤ m) (hmu : m ≤ u) (n d : ℕ) :
+    (∑ v ∈ cofactorGroup n d l u, weight v) =
+      (∑ v ∈ cofactorGroup n d l m, weight v) +
+      ∑ v ∈ cofactorGroup n d m u, weight v := by
+  have p := Nat.mul_le_mul_right (10^(d-1)) hlm
+  have q := Nat.mul_le_mul_right (10^(d-1)) hmu
+  simp only [cofactorGroup, sum_filter, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro v _
+  split_ifs <;> omega
+
+theorem three_groups (n d a b : ℕ) (h1 : 10 ≤ a) (h2 : a ≤ b) (h3 : b ≤ 100) :
+    (∑ v ∈ cofactorGroup n d 10 100, weight v) =
+      (∑ v ∈ cofactorGroup n d 10 a, weight v) +
+      (∑ v ∈ cofactorGroup n d a b, weight v) +
+      ∑ v ∈ cofactorGroup n d b 100, weight v := by
+  rw [cofactor_group_split (h1.trans h2) h3 n d, cofactor_group_split h1 h2 n d]
+
+/-- Sum over divisors selected by a lower threshold on their complementary divisor. -/
+def decadeTail (n d : ℕ) : ℕ :=
+  ∑ v ∈ n.divisors.filter (fun v => 10^d ≤ n/v), weight v
+
+theorem decadeTail_step (n d : ℕ) (hd : 1 ≤ d) :
+    decadeTail n d = (∑ v ∈ cofactorGroup n d 10 100, weight v) + decadeTail n (d+1) := by
+  have lo : 10*10^(d-1) = (10:ℕ)^d := by
+    rw [← Nat.pow_succ']; congr 1; omega
+  have hi : 100*10^(d-1) = (10:ℕ)^(d+1) := by
+    rw [show (100:ℕ)=10*10 by decide, Nat.mul_assoc, lo, ← Nat.pow_succ']
+  have hpow : (10:ℕ)^d ≤ 10^(d+1) :=
+    Nat.pow_le_pow_right (by decide) (by omega)
+  simp only [decadeTail, cofactorGroup, lo, hi, sum_filter, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro v _
+  split_ifs <;> omega
+
+/-- A finite cover of successive cofactor decades and the remaining tail. -/
+theorem decadeTail_range (n start count : ℕ) (hstart : 1 ≤ start) :
+    decadeTail n start =
+      (∑ j ∈ range count, ∑ v ∈ cofactorGroup n (start+j) 10 100, weight v) +
+        decadeTail n (start+count) := by
+  induction count with
+  | zero => simp
+  | succ k ih =>
+    rw [sum_range_succ, Nat.add_succ, Nat.add_assoc,
+      ← decadeTail_step n (start+k) (by omega)]
+    exact ih
+
+end OMA.A093811Tail

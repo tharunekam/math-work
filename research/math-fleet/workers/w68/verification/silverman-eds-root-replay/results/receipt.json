@@ -1,0 +1,74 @@
+{
+  "accepted": true,
+  "worker_commit": "05d8c8e7b88381d46fc1557babccc880ec13ac57",
+  "upstream_commit": "49f25f6f75cad09a25a42d5019e4ed39090d726c",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "workflow": "47506261970",
+  "attempt": "1",
+  "source_git_blob_and_sha256": {
+    "R1": [
+      "4d1d77cd80dc89691f30a2f48121ee4504febd3d",
+      "6903dd823cf01ef25b44b0f4de3843e27cf54a1eaed24ea9cda49eb391214dac"
+    ],
+    "H1": [
+      "f754e9beb8dd8e3670a770ebd0619b5e5deb21bf",
+      "695adf2c16e349012f637b44418dcab64e4df992dc9f9535d0dc623bd63c52de"
+    ],
+    "H2": [
+      "18a2657f4feb6189e96a4ea56ee82006ca936492",
+      "29591210e4af434aa04a0679da4b3a382ca9fce0dcdba74bd7ef352a33669831"
+    ],
+    "Formal": [
+      "45cb0a6ca70585307ea50ec381af861fa661fc5e",
+      "80b668192dd3f11c8ff5a119a4c405119acc20a4ba21d97f1b2cb2cedf83fdec"
+    ],
+    "Replay": [
+      "1563a278aaea2d73f90c8abbfdee0ffb5f92979a",
+      "7a3bab0a3962cbb103c14978290a73837808f079c112097e3c0051c780c806d7"
+    ]
+  },
+  "commands": [
+    {
+      "label": "version",
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "version.stdout",
+      "stderr": "version.stderr"
+    },
+    {
+      "label": "lint",
+      "cwd": "/home/runner/work/math-work/math-work/official",
+      "argv": [
+        "python3",
+        "-I",
+        "tools/lint.py",
+        "proofs/EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.lean",
+        "data/catalog.json"
+      ],
+      "exit": 0,
+      "stdout": "lint.stdout",
+      "stderr": "lint.stderr"
+    },
+    {
+      "label": "official-check",
+      "cwd": "/home/runner/work/math-work/math-work/official",
+      "argv": [
+        "bash",
+        "tools/check.sh",
+        "proofs/EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.lean",
+        "/home/runner/work/math-work/math-work/results/root-verdict.json"
+      ],
+      "exit": 0,
+      "stdout": "official-check.stdout",
+      "stderr": "official-check.stderr"
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verdict_sha256": "3b54b6fa6af56ecc4991dce01e7107bae2446588f7f85fa412da6f5149e7e632"
+}
