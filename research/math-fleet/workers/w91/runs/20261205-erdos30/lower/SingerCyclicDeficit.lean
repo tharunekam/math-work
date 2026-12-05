@@ -1,0 +1,133 @@
+import SingerUniformFourier
+
+/-! Support and expected shortfall of the ordered cyclic gap laws. -/
+
+open MeasureTheory Set
+open scoped BigOperators
+
+namespace W91.SingerCyclicDeficit
+
+open W91.SingerCyclicLags W91.SingerSmoothedLags W91.SingerUniformFourier
+
+variable {k M : ℕ} [NeZero k] [NeZero M]
+
+noncomputable def rawGap (p : ZMod k → ZMod M) (i : ZMod k) : ℝ :=
+  ((k:ℝ)/M)*(distance p i 1:ℝ)
+
+noncomputable def gapCost (p : ZMod k → ZMod M) (i : ZMod k) : ℝ :=
+  max (1/2-rawGap p i) 0
+
+noncomputable def totalCost (p : ZMod k → ZMod M) (i : ZMod k) (j : ℕ) : ℝ :=
+  ∑ h ∈ Finset.range j, gapCost p (i+(h:ZMod k))
+
+/-- This one parameter is shared by every lag in the transport bound. -/
+noncomputable def oneGapDeficit (p : ZMod k → ZMod M) : ℝ :=
+  ∫ x, max (1/2-x) 0*lagDensity p 1 x
+
+private theorem scaled_sum {p : ZMod k → ZMod M} (hp : ordered p)
+    (i : ZMod k) (j : ℕ) (hj : j < k) :
+    ((k:ℝ)/M)*(distance p i j:ℝ)=∑ h ∈ Finset.range j, rawGap p (i+(h:ZMod k)) := by
+  simp only [distance_eq_sum_gaps hp i j hj,Nat.cast_sum,Finset.mul_sum,rawGap]
+
+/-- Both endpoint conventions are retained, including for adjacent cells. -/
+theorem lag_cell_bounds {p : ZMod k → ZMod M} (hp : ordered p) (hk : 1 < k)
+    (G : ℝ) (hG : ∀ i, rawGap p i ≤ G) (i : ZMod k) (j : ℕ) (hj : j < k)
+    {x : ℝ} (hx : x ∈ cell ((k:ℝ)/M) (distance p i j)) :
+    x ∈ Ioc ((j:ℝ)*((k:ℝ)/M)-((k:ℝ)/M)/2) ((j:ℝ)*G+((k:ℝ)/M)/2) := by
+  let s : ℝ := (k:ℝ)/M
+  have hs : 0 ≤ s := by dsimp [s]; positivity
+  have hmin (u : ZMod k) : s ≤ rawGap p u := by
+    have hn : 1 ≤ distance p u 1 := (distance_bounds hp u (by decide) hk).1
+    have hr : (1:ℝ) ≤ (distance p u 1:ℝ) := by exact_mod_cast hn
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left hr hs
+  have h₁ := Finset.sum_le_sum (s := Finset.range j) (fun h _ => hmin (i+(h:ZMod k)))
+  have h₂ := Finset.sum_le_sum (s := Finset.range j) (fun h _ => hG (i+(h:ZMod k)))
+  simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at h₁ h₂
+  rw [← scaled_sum hp i j hj] at h₁ h₂
+  change s*((distance p i j:ℝ)-1/2)<x ∧ x≤s*((distance p i j:ℝ)+1/2) at hx
+  change (j:ℝ)*s-s/2<x ∧ x≤(j:ℝ)*G+s/2
+  change (j:ℝ)*s≤s*(distance p i j:ℝ) at h₁
+  change s*(distance p i j:ℝ)≤(j:ℝ)*G at h₂
+  constructor
+  · linarith [hx.1]
+  · linarith [hx.2]
+
+/-- The entire density vanishes off the same interval as its constituent cells. -/
+theorem lagDensity_zero_outside {p : ZMod k → ZMod M} (hp : ordered p) (hk : 1 < k)
+    (G : ℝ) (hG : ∀ i, rawGap p i ≤ G) (j : ℕ) (hj : j < k) (x : ℝ)
+    (hx : x ∉ Ioc ((j:ℝ)*((k:ℝ)/M)-((k:ℝ)/M)/2) ((j:ℝ)*G+((k:ℝ)/M)/2)) :
+    lagDensity p j x=0 := by
+  change (∑ i : ZMod k, box ((k:ℝ)/M) ((M:ℝ)/(k:ℝ)^2) (distance p i j) x)=0
+  exact Finset.sum_eq_zero (fun i _ =>
+    Set.indicator_of_notMem (fun h => hx (lag_cell_bounds hp hk G hG i j hj h)) _)
+
+/-- Pointwise budget on each actual cell. Smoothing uses a single additive
+noise displacement, so the loss H occurs just once. -/
+theorem cell_lower_with_cost {p : ZMod k → ZMod M} (hp : ordered p) (i : ZMod k)
+    (j : ℕ) (hj : j < k) {H x : ℝ} (hH : ((k:ℝ)/M)/2 ≤ H)
+    (hx : x ∈ cell ((k:ℝ)/M) (distance p i j)) :
+    (j:ℝ)/2-H ≤ x+totalCost p i j := by
+  have hpoint (u : ZMod k) : (1/2:ℝ) ≤ rawGap p u+gapCost p u := by
+    unfold gapCost
+    linarith [le_max_left (1/2-rawGap p u) 0]
+  have hsum := Finset.sum_le_sum (s := Finset.range j) (fun h _ => hpoint (i+(h:ZMod k)))
+  simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Finset.sum_add_distrib] at hsum
+  rw [← scaled_sum hp i j hj] at hsum
+  have hleft : ((k:ℝ)/M)*((distance p i j:ℝ)-1/2)<x := hx.1
+  unfold totalCost
+  linarith
+
+private theorem centered_hinge (s a c : ℝ) (hs : 0 ≤ s) :
+    s*max (c-a) 0 ≤ ∫ u in -(s/2)..s/2, max (c-(a+u)) 0 := by
+  have hab : -(s/2) ≤ s/2 := by linarith
+  have hraw : (∫ u in -(s/2)..s/2, (c-a)-u)=s*(c-a) := by
+    rw [intervalIntegral.integral_sub intervalIntegrable_const (continuous_id.intervalIntegrable _ _),
+      intervalIntegral.integral_const, smul_eq_mul, integral_id]
+    ring
+  by_cases h : 0 ≤ c-a
+  · rw [max_eq_left h,← hraw]
+    have h₁ : Continuous (fun u : ℝ => (c-a)-u) := continuous_const.sub continuous_id
+    have h₂ : Continuous (fun u : ℝ => max (c-(a+u)) 0) := by fun_prop
+    apply intervalIntegral.integral_mono_on hab (h₁.intervalIntegrable _ _) (h₂.intervalIntegrable _ _)
+    intro u _
+    linarith [le_max_left (c-(a+u)) 0]
+  · rw [max_eq_right (le_of_lt (lt_of_not_ge h)),mul_zero]
+    exact intervalIntegral.integral_nonneg hab (fun u _ => le_max_right _ _)
+
+/-- A raw gap has no greater expected shortfall than the smoothed one-gap law. -/
+theorem raw_cost_le_deficit (p : ZMod k → ZMod M) :
+    (1/(k:ℝ))*(∑ i : ZMod k, gapCost p i) ≤ oneGapDeficit p := by
+  let s : ℝ := (k:ℝ)/M
+  let w : ℝ := (M:ℝ)/(k:ℝ)^2
+  have hs : 0 ≤ s := by dsimp [s]; positivity
+  have hw : 0 ≤ w := by dsimp [w]; positivity
+  have hk : (k:ℝ)≠0 := by exact_mod_cast (NeZero.ne k)
+  have hM : (M:ℝ)≠0 := by exact_mod_cast (NeZero.ne M)
+  have hnorm : w*s=1/(k:ℝ) := by dsimp [s,w]; field [hk,hM]
+  have hc : Continuous (fun x : ℝ => max (1/2-x) 0) := by fun_prop
+  have hI (i : ZMod k) : IntegrableOn (fun x : ℝ => max (1/2-x) 0)
+      (cell s (distance p i 1)) := hc.continuousOn.integrableOn_Icc.mono_set Ioc_subset_Icc_self
+  change _ ≤ ∫ x, max (1/2-x) 0*density (fun i => distance p i 1) s w x
+  rw [density_test (fun i => distance p i 1) (fun x : ℝ => max (1/2-x) 0) s w hs hI]
+  calc
+    _ = w*∑ i : ZMod k, s*gapCost p i := by rw [← Finset.mul_sum,← mul_assoc,hnorm]
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (Finset.sum_le_sum (fun i _ => centered_hinge s (rawGap p i) (1/2) hs)) hw
+
+/-- Stationarity converts the total cost along j consecutive gaps to j times
+the same one-gap expectation. -/
+theorem mean_total_cost_le (p : ZMod k → ZMod M) (j : ℕ) :
+    (1/(k:ℝ))*(∑ i : ZMod k, totalCost p i j) ≤ (j:ℝ)*oneGapDeficit p := by
+  have hrot (h : ℕ) : (∑ i : ZMod k, gapCost p (i+(h:ZMod k)))=∑ i : ZMod k, gapCost p i :=
+    (Equiv.addRight (h:ZMod k)).sum_comp (gapCost p)
+  have hsum : (∑ i : ZMod k, totalCost p i j)=(j:ℝ)*∑ i : ZMod k, gapCost p i := by
+    unfold totalCost
+    rw [Finset.sum_comm]
+    simp_rw [hrot]
+    simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+  rw [hsum]
+  calc
+    _ = (j:ℝ)*((1/(k:ℝ))*(∑ i : ZMod k, gapCost p i)) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (raw_cost_le_deficit p) (by positivity)
+
+end W91.SingerCyclicDeficit

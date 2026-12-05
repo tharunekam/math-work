@@ -10,10 +10,15 @@ on:
       - 'research/math-fleet/workers/w91/runs/20261205-erdos30/ci/*.lean'
       - 'research/math-fleet/workers/w91/runs/20261205-erdos30/ci/check_research.py'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      dyadic:
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
-  group: w91-sidon-research-kernel
+  group: w91-sidon-research-kernel${{ inputs.dyadic && '-dyadic' || '' }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -48,9 +53,13 @@ jobs:
         run: lake build FormalConjecturesForMathlib.Combinatorics.Basic
       - name: Check exact sources and axiom closure
         shell: bash
+        env:
+          DYADIC_ONLY: ${{ inputs.dyadic }}
         run: |
           set -euo pipefail
-          python3 evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/ci/check_research.py --fc "$GITHUB_WORKSPACE/formal" --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --results "$GITHUB_WORKSPACE/results"
+          extra=()
+          if [[ "$DYADIC_ONLY" == true ]]; then extra+=(--dyadic); fi
+          python3 evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/ci/check_research.py --fc "$GITHUB_WORKSPACE/formal" --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --results "$GITHUB_WORKSPACE/results" "${extra[@]}"
       - name: Preserve standalone research receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -7,7 +7,7 @@ namespace W91.ExactDoublingObstruction
 
 noncomputable abbrev squareSize (n : ℕ) : ℕ := Finset.maxSidonSubsetCard (Finset.Icc 1 (n^2))
 
-private theorem iterate_doubling {m d : ℕ}
+theorem iterate_doubling {m d : ℕ}
     (h : ∀ j < d, 2 * squareSize (2^j*m) ≤ squareSize (2*(2^j*m))) :
     ∀ j ≤ d, 2^j * squareSize m ≤ squareSize (2^j*m) := by
   intro j

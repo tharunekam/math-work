@@ -34,3 +34,9 @@ At upstream `455b56f21711eeb835325d60b25fba996e14656b`, the 30 Erdős 30 reducti
 
 
 Merged [math-work #263](https://github.com/tharunekam/math-work/pull/263) records two prior signed full-statement credits. The complete 100-ID account inventory also matched every published profile proof to its exact canonical blob. Check [math-work #271](https://github.com/tharunekam/math-work/pull/271) for the separate historical credit archive.
+
+## Dyadic counting and direct checks
+
+For every dyadic Y≥2 and every positive L, each initial m∈[Y,2Y) with h(m²)≥m+L forces a distinct drop of magnitude at least L in [Y,4Y²). In particular all primes in (Y,2Y] count toward distinct strict failures. See `lower/doubling/dyadic-counts.md` for the ordinary proof and finite replay, separate from the pending Lean guard. The known two-mark ruler table yields 4,095 distinct two-mark failures in [4,096,67,108,864). The dedicated guard covers the exact negation, the 464-prime example and the explicit drop at two. It compiles its 15 exact source modules from scratch using the same pinned checker as the full aggregate.
+
+The repaired finite-family [kernel run 47506692489](https://github.com/tharunekam/math-work/actions/runs/47506692489) uses the exact source at `40701f19565bdf5738458004bedec2bb77b870e9`, with 25 independent blocks of eight crops or fewer and 253 named checks. The 39 source rulers were already compiled. The [31-credit archival PR #271](https://github.com/tharunekam/math-work/pull/271) merged at `49f9f05061d159a7733eeceb2f09bdb366439570`. All 38 issued certificates out of 100 historical proof IDs have now been reconciled.

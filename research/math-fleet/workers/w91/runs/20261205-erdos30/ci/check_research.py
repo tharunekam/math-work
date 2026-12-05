@@ -15,6 +15,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--fc', required=True, type=Path)
 parser.add_argument('--lean', required=True, type=Path)
 parser.add_argument('--results', required=True, type=Path)
+parser.add_argument('--dyadic', action='store_true', help='Check only the dyadic results and their source dependencies')
 args = parser.parse_args()
 root = Path(__file__).resolve().parent.parent
 fc, lean, results = args.fc.resolve(), args.lean.resolve(), args.results.resolve()
@@ -33,7 +34,7 @@ actual_mathlib = subprocess.check_output(
     ['git', '-C', str(fc / '.lake/packages/mathlib'), 'rev-parse', 'HEAD'], text=True).strip()
 if actual_mathlib != mathlib_pin:
     raise SystemExit('Mathlib pin mismatch')
-source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean', 'lower/EmptyArcLift.lean', 'lower/GridPuncture.lean', 'lower/BoseEmptyWindow.lean', 'lower/PrimePowerEmptyArc.lean', 'lower/GridSharpness.lean', 'lower/EmptyArcExtension.lean', 'lower/QuarticResultant.lean', 'lower/TwoSiteLoci.lean', 'lower/BoseMomentArithmetic.lean', 'lower/PhaseCount.lean', 'lower/FiniteRingCertificate.lean', 'lower/BinaryRingCertificate.lean', 'lower/QuadraticRingCertificate.lean', 'lower/CertifiedBoseLine.lean', 'lower/CertifiedTraceNorm.lean', 'lower/BoseQuarticBridge.lean', 'lower/BoseQuarticInterval.lean', 'lower/BosePhaseWindow.lean', 'lower/SmallQuarticRulers.lean', 'lower/BoseQuarticField.lean', 'lower/BoseQuarticRelative.lean', 'lower/OneOmissionScalar.lean', 'lower/HermiteNodes.lean', 'lower/HermitePolynomial.lean', 'lower/HermiteTail.lean', 'lower/BoseThreeWeights.lean', 'lower/BoseWindowPolynomial.lean', 'lower/BoseCriticalMoment.lean', 'lower/BoseOneOmission.lean', 'lower/BoseOmittedSite.lean', 'lower/BoseOmittedCycle.lean', 'lower/BosePrimitiveCycle.lean', 'lower/BoseQuarticCriterion.lean', 'lower/BoseQuarticConstruction.lean', 'lower/BoseChosenGenerator.lean', 'lower/CertifiedExactRulers.lean', 'lower/CertifiedQuarticInterval.lean', 'lower/CertifiedQuarticExamples.lean', 'lower/FiveMarkSharpness.lean', 'lower/BoundaryWeilSieve.lean', 'lower/FiniteSieveMoment.lean', 'lower/PrimitivePointSieve.lean', 'lower/SquarefreeDivisorSieve.lean', 'lower/CyclicCoverSieve.lean', 'lower/PrimitiveExceptionalTraces.lean', 'lower/PrimorialSieveGrowth.lean', 'lower/PrimeSieveProfile.lean', 'upper/EisensteinCarryGap.lean', 'upper/EisensteinCyclicGap.lean', 'upper/EisensteinInertPrime.lean', 'upper/EisensteinGapConstruction.lean', 'upper/EisensteinUnboundedDefect.lean', 'lower/SingerLagGram.lean', 'lower/SingerWeightedGram.lean', 'lower/SingerLagExact.lean', 'lower/CertifiedPhaseWindow.lean', 'lower/CertifiedPhaseExamples.lean', 'lower/SingerCDFTransport.lean', 'lower/SingerSignedDensity.lean', 'lower/SingerLagDeficit.lean', 'lower/UniformSpacingBridge.lean', 'lower/CyclicSpacingDefect.lean', 'lower/SingerCyclicLags.lean', 'lower/SingerSmoothedLags.lean', 'lower/SingerFourierPair.lean', 'lower/SingerUniformFourier.lean', 'lower/CanonicalLindstrom.lean', 'lower/ExactDoublingObstruction.lean']
+source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean', 'lower/EmptyArcLift.lean', 'lower/GridPuncture.lean', 'lower/BoseEmptyWindow.lean', 'lower/PrimePowerEmptyArc.lean', 'lower/GridSharpness.lean', 'lower/EmptyArcExtension.lean', 'lower/QuarticResultant.lean', 'lower/TwoSiteLoci.lean', 'lower/BoseMomentArithmetic.lean', 'lower/PhaseCount.lean', 'lower/FiniteRingCertificate.lean', 'lower/BinaryRingCertificate.lean', 'lower/QuadraticRingCertificate.lean', 'lower/CertifiedBoseLine.lean', 'lower/CertifiedTraceNorm.lean', 'lower/BoseQuarticBridge.lean', 'lower/BoseQuarticInterval.lean', 'lower/BosePhaseWindow.lean', 'lower/SmallQuarticRulers.lean', 'lower/BoseQuarticField.lean', 'lower/BoseQuarticRelative.lean', 'lower/OneOmissionScalar.lean', 'lower/HermiteNodes.lean', 'lower/HermitePolynomial.lean', 'lower/HermiteTail.lean', 'lower/BoseThreeWeights.lean', 'lower/BoseWindowPolynomial.lean', 'lower/BoseCriticalMoment.lean', 'lower/BoseOneOmission.lean', 'lower/BoseOmittedSite.lean', 'lower/BoseOmittedCycle.lean', 'lower/BosePrimitiveCycle.lean', 'lower/BoseQuarticCriterion.lean', 'lower/BoseQuarticConstruction.lean', 'lower/BoseChosenGenerator.lean', 'lower/CertifiedExactRulers.lean', 'lower/CertifiedQuarticInterval.lean', 'lower/CertifiedQuarticExamples.lean', 'lower/FiveMarkSharpness.lean', 'lower/BoundaryWeilSieve.lean', 'lower/FiniteSieveMoment.lean', 'lower/PrimitivePointSieve.lean', 'lower/SquarefreeDivisorSieve.lean', 'lower/CyclicCoverSieve.lean', 'lower/PrimitiveExceptionalTraces.lean', 'lower/PrimorialSieveGrowth.lean', 'lower/PrimeSieveProfile.lean', 'upper/EisensteinCarryGap.lean', 'upper/EisensteinCyclicGap.lean', 'upper/EisensteinInertPrime.lean', 'upper/EisensteinGapConstruction.lean', 'upper/EisensteinUnboundedDefect.lean', 'lower/SingerLagGram.lean', 'lower/SingerWeightedGram.lean', 'lower/SingerLagExact.lean', 'lower/CertifiedPhaseWindow.lean', 'lower/CertifiedPhaseExamples.lean', 'lower/SingerCDFTransport.lean', 'lower/SingerSignedDensity.lean', 'lower/SingerLagDeficit.lean', 'lower/UniformSpacingBridge.lean', 'lower/CyclicSpacingDefect.lean', 'lower/SingerCyclicLags.lean', 'lower/SingerSmoothedLags.lean', 'lower/SingerFourierPair.lean', 'lower/SingerUniformFourier.lean', 'lower/CanonicalLindstrom.lean', 'lower/ExactDoublingObstruction.lean', 'lower/SmallDyadicDrop.lean', 'lower/DyadicDropCount.lean', 'lower/SingerStationaryLags.lean', 'lower/SingerCyclicDeficit.lean']
 source_text = '\n'.join((root / path).read_text() for path in source_paths)
 if re.search(r'\b(?:sorry|admit|axiom|unsafe|partial|native_decide|sorryAx)\b', source_text):
     raise SystemExit('Forbidden source token')
@@ -43,6 +44,7 @@ env['LEAN_PATH'] = ':'.join([str(out), str(fc / '.lake/build/lib/lean')] + [str(
 env['LEAN_NUM_THREADS'] = '1'
 receipt = {
     'scope': 'Finite Sidon constructions, cyclic interval and character bounds, and polynomial moment identities. Each declaration in ResearchGuard is audited on a successful run. The asymptotic Erdős 30 theorem remains open.',
+    'audited_guard': 'VerifiedDyadicGuard' if args.dyadic else 'ResearchGuard',
     'official_oma_verdict': None,
     'full_target_proved': False,
     'formal_conjectures_pin': actual_pin,
@@ -187,8 +189,28 @@ modules = [
     (root / 'lower/SingerUniformFourier.lean', root / 'lower', 'SingerUniformFourier'),
     (root / 'lower/CanonicalLindstrom.lean', root / 'lower', 'CanonicalLindstrom'),
     (root / 'lower/ExactDoublingObstruction.lean', root / 'lower', 'ExactDoublingObstruction'),
+    (root / 'lower/SmallDyadicDrop.lean', root / 'lower', 'SmallDyadicDrop'),
+    (root / 'lower/DyadicDropCount.lean', root / 'lower', 'DyadicDropCount'),
+    (root / 'lower/SingerStationaryLags.lean', root / 'lower', 'SingerStationaryLags'),
+    (root / 'lower/SingerCyclicDeficit.lean', root / 'lower', 'SingerCyclicDeficit'),
     (root / 'ci/ResearchGuard.lean', root / 'ci', 'ResearchGuard'),
 ]
+
+guard_name = receipt['audited_guard']
+if args.dyadic:
+    by_name = {name: (source, package_root, name) for source, package_root, name in modules}
+    guard_file = root / 'ci' / (guard_name + '.lean')
+    def imports(source):
+        return set(re.findall(r'^import (\w+)$', source.read_text(), re.M))
+    required = set()
+    pending = imports(guard_file)
+    while pending:
+        name = pending.pop()
+        if name not in required:
+            required.add(name)
+            pending.update((imports(by_name[name][0]) & by_name.keys()) - required)
+    modules = [row for row in modules if row[2] in required]
+    modules.append((guard_file, root / 'ci', guard_name))
 
 ok = True
 save()

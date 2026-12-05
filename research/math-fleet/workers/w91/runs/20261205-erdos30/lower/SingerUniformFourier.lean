@@ -1,5 +1,6 @@
 import SingerSmoothedLags
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+import Mathlib.Tactic.Field
 
 /-! Uniform smoothing of cyclic lag laws against real tests and Fourier projections. -/
 
@@ -53,7 +54,7 @@ private theorem centered_cosine (s t A : ℝ) (hs : 0 < s) :
     rw [intervalIntegral.integral_comp_mul_add Real.cos ht A, integral_cos, smul_eq_mul,
       show t*(s/2)+A=A+t*s/2 by ring,
       show t* -(s/2)+A=A-t*s/2 by ring, Real.sin_add, Real.sin_sub, Real.sinc_of_ne_zero hB]
-    field_simp [ht,hs.ne',hB] <;> ring
+    field [ht,hs.ne',hB]
 
 private theorem shifted_cosine (s t θ : ℝ) (hs : 0 < s) (n : ℕ) :
     (∫ u in -(s/2)..s/2, Real.cos (t*(s*(n:ℝ)+u)+θ)) =
@@ -87,7 +88,7 @@ theorem lag_cosine {k M : ℕ} [NeZero k] [NeZero M] (p : ZMod k → ZMod M)
     exact hcont.continuousOn.integrableOn_Icc.mono_set Ioc_subset_Icc_self
   have hnorm : w*s=1/(k:ℝ) := by
     dsimp [w,s]
-    field_simp [hk.ne',hM.ne'] <;> ring
+    field [hk.ne',hM.ne']
   change (∫ x, Real.cos (t*x+θ)*density (fun i => distance p i j) s w x) =
     (Real.sinc (t*s/2)/(k:ℝ))*∑ i : ZMod k, Real.cos (t*s*(distance p i j:ℝ)+θ)
   rw [density_test (fun i => distance p i j) (fun x => Real.cos (t*x+θ)) s w hs.le hI]
@@ -101,8 +102,7 @@ theorem sinc_damping {B : ℝ} (hB : 0 ≤ B) (hπ : B ≤ Real.pi) :
     Real.sinc B ∈ Icc (0:ℝ) 1 := by
   refine ⟨?_,Real.sinc_le_one B⟩
   rcases hB.eq_or_lt with he | hp
-  · rw [← he, Real.sinc_zero]
-    norm_num
+  · simpa only [← he, Real.sinc_zero] using (zero_le_one : (0:ℝ) ≤ 1)
   · rw [Real.sinc_of_ne_zero hp.ne']
     exact div_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi hp.le hπ) hp.le
 

@@ -13,6 +13,10 @@ import SingerFourierPair
 import SingerUniformFourier
 import CanonicalLindstrom
 import ExactDoublingObstruction
+import SmallDyadicDrop
+import DyadicDropCount
+import SingerStationaryLags
+import SingerCyclicDeficit
 import EisensteinGapConstruction
 import EisensteinUnboundedDefect
 import SingerLagGram
@@ -433,3 +437,19 @@ import CyclicBoundary
 #print axioms W91.ExactDoublingObstruction.arbitrarily_late_strict_doubling_drop
 #print axioms W91.ExactDoublingObstruction.not_eventual_exact_doubling
 #print axioms W91.ExactDoublingObstruction.drop_on_first_block
+#print axioms W91.CanonicalLindstrom.sum_ge_tri
+#print axioms W91.ExactDoublingObstruction.iterate_doubling
+#print axioms W91.SmallDyadicDrop.h_sixteen_eq_five
+#print axioms W91.SmallDyadicDrop.drop_at_two
+#print axioms W91.DyadicDropCount.shell_witness
+#print axioms W91.DyadicDropCount.starts_le_drops
+#print axioms W91.DyadicDropCount.prime_count_le_drops
+#print axioms W91.DyadicDropCount.at_least_464_strict_drops
+#print axioms W91.SingerStationaryLags.distance_add
+#print axioms W91.SingerStationaryLags.raw_tenScore_nonneg
+#print axioms W91.SingerStationaryLags.smoothed_tenScore_nonneg
+#print axioms W91.SingerCyclicDeficit.lag_cell_bounds
+#print axioms W91.SingerCyclicDeficit.lagDensity_zero_outside
+#print axioms W91.SingerCyclicDeficit.cell_lower_with_cost
+#print axioms W91.SingerCyclicDeficit.raw_cost_le_deficit
+#print axioms W91.SingerCyclicDeficit.mean_total_cost_le

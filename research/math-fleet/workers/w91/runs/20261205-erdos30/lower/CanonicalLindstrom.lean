@@ -10,7 +10,7 @@ namespace W91.CanonicalLindstrom
 
 open Finset
 
-private lemma sum_ge_tri (D : Finset ℕ) (hD : ∀ x ∈ D, 1 ≤ x) :
+theorem sum_ge_tri (D : Finset ℕ) (hD : ∀ x ∈ D, 1 ≤ x) :
     D.card * (D.card + 1) ≤ 2 * ∑ x ∈ D, x := by
   induction hn : D.card generalizing D with
   | zero => simp

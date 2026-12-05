@@ -1,0 +1,19 @@
+name: w91 exact dyadic obstruction
+on:
+  push:
+    branches:
+      - research/math-fleet/w91
+    paths:
+      - .github/workflows/w91-dyadic.yml
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CanonicalLindstrom.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/ExactDoublingObstruction.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SmallDyadicDrop.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/DyadicDropCount.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/ci/VerifiedDyadicGuard.lean'
+permissions:
+  contents: read
+jobs:
+  dyadic:
+    uses: ./.github/workflows/w91-sidon-research.yml
+    with:
+      dyadic: true
