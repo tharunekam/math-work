@@ -26,7 +26,15 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Compile the perimeter and separation lemmas and audit their axioms
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 8f03ed0835ec97c5d0f3198201a4495c42368cdf
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/wp-shephard-s-problem-a-k-a-durer-s-conjecture.lean
+      - name: Check the unfolding lemmas against the registered definitions
         run: |
           set -euo pipefail
           top="$PWD"
@@ -45,20 +53,33 @@ jobs:
           export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
           cd formal
           lean --version | tee ../results/lean-version.txt
-          lake exe cache get Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality Mathlib.Tactic.FieldSimp Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           export LEAN_PATH="$top/mods:$(lake env printenv LEAN_PATH)"
           cd "$top/mods"
-          cp "$src/RayPerimeter.lean" "$src/PlanarSectors.lean" .
-          sha256sum RayPerimeter.lean PlanarSectors.lean > "$top/results/source.sha256"
+          mkdir -p OMAStatements
+          statement=statements/wp-shephard-s-problem-a-k-a-durer-s-conjecture.lean
+          target=OMAStatements/S_wp_shephard_s_problem_a_k_a_durer_s_conjecture
+          test "$(git -C "$top/upstream" rev-parse HEAD)" = 8f03ed0835ec97c5d0f3198201a4495c42368cdf
+          test "$(git -C "$top/upstream" hash-object "$statement")" = 8edaf4016c795810db86d3e7e95c05d2fcb63150
+          cp "$top/upstream/$statement" "$target.lean"
+          cp "$src"/*.lean .
+          sha256sum "$target.lean" *.lean > "$top/results/source.sha256"
+          lean -j1 -o "$target.olean" "$target.lean" > "$top/results/canonical-import.log" 2>&1
           : > "$top/results/command.txt"
-          for module in RayPerimeter PlanarSectors; do
+          status=0
+          for module in RayPerimeter PlanarSectors FacetClassification FacetPlacement; do
             echo "lean -j1 -o $module.olean $module.lean" | tee -a "$top/results/command.txt"
-            lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee -a "$top/results/stdout"
+            lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee -a "$top/results/stdout" || status=1
           done
+          test "$status" -eq 0
           cat > Audit.lean <<'LEAN'
           import RayPerimeter
           import PlanarSectors
+          import FacetPlacement
+          import FacetClassification
+          #print axioms DurerFleet.exists_facet_placement
+          #print axioms DurerFleet.exposed_eq_hull_vertices
           #print axioms DurerFleet.three_ray_perimeter
           #print axioms DurerFleet.openCone_disjoint_of_angle_sum
           LEAN
