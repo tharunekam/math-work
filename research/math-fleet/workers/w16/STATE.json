@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-05T10:35:00Z",
+  "updated_at": "2026-12-05T14:36:54Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -1362,5 +1362,106 @@
     "archive": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/hosted-47523061765.zip",
     "archive_sha256": "3e51670b436a238f011dccfc36083c769ff29d7f653823e33d6109b2844afd1c",
     "archive_git_blob": "f1fe39e7fd1c71b7eaa9f4af331aad5789c650eb"
+  },
+  "two_vertex_extensions": {
+    "checked": "2026-12-05T14:36:54Z",
+    "scope": "At a Ramsey threshold on n+2 vertices, any two admissible one-vertex extensions of a common n-vertex coloring have common red and blue clique witnesses of orders r and b. The Hamming distance between their two Boolean rows is at most n-r-b. The independent cube-family size bound is (2m)|F| ≤ (m+1-t)2^m for the checked antipodal separation hypotheses.",
+    "verification_commits": [
+      "38e0f3c190b2baef284abb2729bb39ff9872255b",
+      "af98e4cac50039066181c556655ba86ce6b83d22",
+      "5568ab660e76cea87ff3e5a6efffd69722952f08",
+      "f162cda958d12e130e70c84775062662d9162e1b",
+      "77668d0d00e677bec4dde0d378ccc439d656fe9b",
+      "68ca1c04933c0f4c43eabce642aef5a7a4b66218"
+    ],
+    "modules": [
+      {
+        "module": "RamseyCubeFamily",
+        "source": "15a8dac35e53da9bff79278120782938b84b1dc04585bb1eed0003d1ae2c7bd2",
+        "axiom_audits": [
+          "Erdos77CubeWalk.family_bound"
+        ],
+        "imports": {
+          "RamseyCubeWalk": {
+            "source_sha256": "fd24ff08b3402233bf51946bdaa9ff7599fe0e524af72145d23214800a28784d",
+            "olean_sha256": "d326935a3ba2950023a836ba43552a4163621b4dfe666ada3c5d0cf15fea2514"
+          },
+          "RamseyCycleGap": {
+            "source_sha256": "58f84b57e67c6cd664609d0bb86d9e4437af7b01f802268a3f6a27746fb69c91",
+            "olean_sha256": "3803bae1b160aea5d37c0fc2d9945aafa471838d9497d277394d4a6117738193"
+          },
+          "RamseySwitchKernel": {
+            "source_sha256": "52a897c7755a0864da0946042704bbae0dcf54480445953bbb16fc4505299653",
+            "olean_sha256": "fdc31661a75a02be5a92b32d5b4b6c5315cd6c11731687fcd4b71657b62a2a6c"
+          }
+        }
+      },
+      {
+        "module": "RamseyCubeWalk",
+        "source": "fd24ff08b3402233bf51946bdaa9ff7599fe0e524af72145d23214800a28784d",
+        "axiom_audits": [
+          "Erdos77CubeWalk.walk_antipode",
+          "Erdos77CubeWalk.walk_distance"
+        ],
+        "imports": {
+          "BinaryFibers": {
+            "source_sha256": "5d1962e716271904617f1398f799f7f89e53ba537c04bfe36a82c7c9dd1f6e51",
+            "olean_sha256": "144560fe49536b8f5210111a4a9c871d33a99de378630b706643fbdfd996f151"
+          }
+        }
+      },
+      {
+        "module": "RamseyCycleGap",
+        "source": "58f84b57e67c6cd664609d0bb86d9e4437af7b01f802268a3f6a27746fb69c91",
+        "axiom_audits": [
+          "Erdos77CycleGap.cycle_occupancy"
+        ],
+        "imports": {
+          "RamseyTripleEnergy": {
+            "source_sha256": "84dda571eac6e8f4acf62ecfdb32f4783a70f4b3ea27e7d355fad6f08de375dd",
+            "olean_sha256": "0e1f026b52953a61159473071b2c4ca8675df42188f49d27de90ed473f6ae43f"
+          }
+        }
+      },
+      {
+        "module": "RamseySwitchOddDegree",
+        "source": "77058dc55cf2ec71dfd263a5adbdb62920bdce56a1c3ba49fbaa3344e8b2fc0e",
+        "axiom_audits": [
+          "Erdos77HadamardSwitch.opposite_parity",
+          "Erdos77HadamardSwitch.odd_equal_degrees"
+        ],
+        "imports": {
+          "RamseyCoherenceConference": {
+            "source_sha256": "6a7417ead7f2849591ea4e21f3441e3ae3d23308c1cd75f56eebae20ae4bbfd9",
+            "olean_sha256": "e67b9551e7ff82823f5966ee7310027ebdcb3cfad677361e1ff44c77fa54b749"
+          }
+        }
+      },
+      {
+        "module": "RamseySwitchParity",
+        "source": "441055fef97d081ef1cda1ca5ea5d71075ca7f2698f8979176ac4371f25c7b1c",
+        "axiom_audits": [
+          "Erdos77HadamardSwitch.degree_change_parity",
+          "Erdos77HadamardSwitch.even_two_degree_window"
+        ],
+        "imports": {
+          "RamseySwitchOddDegree": {
+            "source_sha256": "1afff8fe671b3365b7b8f903c2dcd18cbebe2e67bcaec6c50a847600aabf0301",
+            "olean_sha256": "5c4b1a603759db68a0be292ef27f7cc74605d788630f891b337c3906fa7475f0"
+          }
+        }
+      },
+      {
+        "module": "RamseyCriticalRows",
+        "source": "8b925dfc5df45db8b9a9ed10ef607b4c7dd37138c9ddb17d87b8328e8d25367e",
+        "axiom_audits": [
+          "Erdos77ExtensionRows.joined_witness",
+          "Erdos77ExtensionRows.critical_pair",
+          "Erdos77ExtensionRows.critical_distance"
+        ],
+        "imports": {}
+      }
+    ],
+    "remaining": "The extremal Ramsey difference and strict growth witnesses required by Erdős 77 remain open."
   }
 }
