@@ -7,9 +7,6 @@ name: W51 Rule 30 singleton ancestry
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/**
 permissions:
   contents: read
-concurrency:
-  group: w51-rule30-ancestry
-  cancel-in-progress: false
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
@@ -126,11 +123,12 @@ jobs:
               run = subprocess.run(command, capture_output=True)
               (out / (name + '.stdout')).write_bytes(run.stdout)
               (out / (name + '.stderr')).write_bytes(run.stderr)
-              errors, reports = [], {}
+              errors, warnings, reports = [], [], {}
               for line in run.stdout.splitlines():
                   try: msg = json.loads(line)
                   except ValueError: continue
                   if msg.get('severity') == 'error': errors.append(msg.get('data'))
+                  if msg.get('severity') == 'warning': warnings.append(msg.get('data'))
                   pos = msg.get('pos',{}); idx = pos.get('line',0) - first_line
                   if not (0 <= idx < len(declarations) and pos.get('column') == 0 and msg.get('severity') == 'information'): continue
                   decl = declarations[idx]; message = msg.get('data','').strip()
@@ -141,7 +139,7 @@ jobs:
                   reports[decl] = ax
               passed = run.returncode == 0 and not errors and set(reports) == set(declarations) and all(set(ax) <= allowed for ax in reports.values())
               receipt['files'][name] = {'source_sha256':hashlib.sha256(source).hexdigest(), 'argv':command,
-                                        'exit':run.returncode,'axioms':reports,'errors':errors,'passed':passed}
+                                        'exit':run.returncode,'axioms':reports,'errors':errors,'warnings':warnings,'passed':passed}
               print(name, 'exit', run.returncode, 'passed', passed, flush=True)
               if not passed: print(run.stdout.decode(errors='replace'), run.stderr.decode(errors='replace'), flush=True)
           receipt['passed'] = all(d['passed'] for d in receipt['files'].values())
