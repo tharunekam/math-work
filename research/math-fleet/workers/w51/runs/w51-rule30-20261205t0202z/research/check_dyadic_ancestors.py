@@ -57,6 +57,11 @@ def main():
         power = 2**k
         first, second = bit(rows[7], power-7), bit(rows[15], power-15)
         assert (first, second) == ((0, 1) if even else (1, 0))
+    equal = {
+        residue for residue in range(12)
+        if bit(rows[7], 36 + residue - 7) == bit(rows[15], 36 + residue - 15)
+    }
+    assert equal == {2, 6, 11}
     print("All fifteen inverse profiles agree with Rule 30 on their full infinite rows.")
     for s in (7, 15):
         print(f"F^(-{s})(1) prefix {rows[s][0]!r}, cycle {rows[s][1]!r}")
