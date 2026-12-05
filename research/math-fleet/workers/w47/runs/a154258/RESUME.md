@@ -2,6 +2,14 @@
 
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
+## December 5 at 12:49 UTC
+
+Pinned Lean verified the original representation on 33 consecutive 40-digit inputs ending at 2156300264836468365913416771195225883200, and proved that shifts 2 through 64 fail on every input in this block. The finite proof and all 349 primality certificates are archived at `85996ad9f89a6103013a4a71f07f2a7a79ea4662`.
+
+The two explicit 259-prime progressions have independently verified mean coefficients at most 0.444997401 and 0.487392668 respectively. The complete derivation and reproducer are in [LOW-MEANS.md](local-moment/multi-period/LOW-MEANS.md). The prime-cover compactness formalization and the period-cutoff work continue. The distinct joint-period capacity enumeration and generic Lean bound are at `3015ed01995c67d4dc704ec25d37a0cb74168874`.
+
+Three owner-released submissions received official signed receipts [38540](https://www.lefttosolve.com/r/38540), [38541](https://www.lefttosolve.com/r/38541), [38542](https://www.lefttosolve.com/r/38542), for W126, W136 and W162. The byte/signature audit is [archived here](publication/w126-w136-w162-signed.json). W29 and W129 await canonical parents after signed receipts 38151, 38155 and 38153. W116 is under the active W69 lease. The Sun parent remains open.
+
 ## December 5 at 11:59 UTC
 
 The hosted pinned Lean build verified all 115 modules at commit `63840edd77df9b7daa8539a5cb4cc81fcd536de5`, including `exact_million`, with 115 zero exit codes. The original one-million-input statement generated no warnings and uses only the three standard axioms. One older 65,535-input wrapper produced an exponentiation-threshold warning. The corrected logarithmic and dyadic estimates both passed. [115-module source and axiom audit](verification/hosted-115-source-audit.json) · [Hosted run](https://github.com/tharunekam/math-work/actions/runs/47513726422)
