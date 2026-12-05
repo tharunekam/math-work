@@ -14,7 +14,7 @@ def upper {m : ℕ} (S : Family m) (p : ℕ) : Family m :=
   Finset.univ.filter (fun t : Face m => t.card=p ∧ ∃ e∈S, e⊆t)
 
 theorem upper_bound {m d i : ℕ} (S : Family m) (degrees : (S : Set (Face m)).Sized d)
-    (many : 2*(m-d)≤S.card) (room : m-d+2≤ m) (positive : 1≤i) (stage : i≤ m-d) :
+    (many : 2*(m-d) ≤ S.card) (room : m-d+2 ≤ m) (positive : 1 ≤ i) (stage : i ≤ m-d) :
     (m-d+1).choose (i+1)+(m-d).choose (i+1) ≤ (upper S (d+i)).card := by
   classical
   have complement : (Sᶜˢ : Set (Face m)).Sized (m-d) := by simpa using degrees.compls
@@ -62,8 +62,10 @@ theorem maximal_lower_counts {m n : ℕ} {Y : Family m} (hn : 3≤n) (hY : IsCom
   rw [shift] at many
   let S := missing Y (n-1)
   have deg : (S : Set (Face m)).Sized (n-1) := fun _ h => (Finset.mem_filter.mp h).2.1
-  have layer1 := upper_bound (i:=1) S deg many (by omega) (by omega) (by omega)
-  have layer2 := upper_bound (i:=2) S deg many (by omega) (by omega) (by omega)
+  have room : m-(n-1)+2 ≤ m := by omega
+  have enough : 2 ≤ m-(n-1) := by omega
+  have layer1 := W112.StoppingShadows.upper_bound (d:=n-1) (i:=1) S deg many room (by decide) (by omega)
+  have layer2 := W112.StoppingShadows.upper_bound (d:=n-1) (i:=2) S deg many room (by decide) enough
   have sub1 : upper S (n-1+1) ⊆ missing Y n := by
     intro t ht
     obtain ⟨dt,e,he,sub⟩ := (Finset.mem_filter.mp ht).2
