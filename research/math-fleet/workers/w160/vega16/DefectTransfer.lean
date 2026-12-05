@@ -99,11 +99,11 @@ def coreRel (i j : C) : Prop := adj (Sum.inl i) (Sum.inl j)
 instance : DecidableRel coreRel := fun i j => inferInstanceAs (Decidable (adj (Sum.inl i) (Sum.inl j)))
 
 theorem core_sum (f : C → ℝ) : (∑ i, f i) = total f := by
-  norm_num [Fin.sum_univ_succ, total] <;> ring
+  norm_num [Fin.sum_univ_succ, total] <;> ring <;> rfl
 
 theorem core_energy (f : C → ℝ) :
     W160RobustHalf.energy coreRel f = energy (embed f) := by
-  simp [W160RobustHalf.energy, energy, Fintype.sum_sum_type, coreRel, embed]
+  simp [W160RobustHalf.energy, energy, Fintype.sum_sum_type, coreRel, embed] <;> rfl
 
 theorem projected_sparse_mask (φ : V → C) (w : V → ℝ) (hw : ∀ z, 0 ≤ w z)
     (htotal : (∑ z, w z) = 1) (u : ℝ) (hu : 0 ≤ u)
