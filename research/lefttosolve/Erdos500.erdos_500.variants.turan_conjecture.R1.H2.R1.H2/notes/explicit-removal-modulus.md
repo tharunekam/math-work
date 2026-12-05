@@ -154,7 +154,7 @@ The finite certificate checks the following inequalities for every clean labeled
 | $4d+a$ | $A$ |
 | $4d+2a+b$ | $2A+B$ |
 
-The verifier enumerates all 173 clean graphs on the five heavy labels. It builds each light vertex's neighborhood on heavy pairs, then assigns the heavy neighbors of the six light pairs. Only the four inner faces remain. It discards a partial choice only when its nonnegative costs and the unavoidable $c\ge C$ already reach the inequality being checked. For the first inequality 100539 four-row choices survive the initial bound. The five integer tests and their counts are recorded in `verification/all_scale_distance.json`.
+The verifier enumerates all 173 clean graphs on the five heavy labels. It builds each light vertex's neighborhood on heavy pairs, then assigns the heavy neighbors of the six light pairs. Only the four inner faces remain. It discards a partial choice only when its nonnegative costs and the unavoidable $c\ge C$ already reach the inequality being checked. For the first inequality 100539 four-row choices survive the initial bound. The five integer tests and their counts are recorded in `verification/all_scale_distance.json`. An independent Boolean search starts with the witness, selects an illegal quartet, and branches on its first additional changed face. Disjoint candidate face sets give additive lower bounds. The five searches visit 268, 134, 100, 4757 and 128 nodes. Its verifier also matches brute force on all 1024 five-vertex graphs with two weight systems.
 
 For $x\ge2$, the last two inequalities show that every term in
 
