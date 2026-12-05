@@ -173,7 +173,10 @@ def final_context():
         head=refs[0][1]
         entries={path:helpers["git"]("final-canonical","ls-tree","-r",head,"--",path)
                  for path in sorted(set(exact_paths)|set(parents.values()))}
-        return {"head":head,"entries":entries,"parent_paths":parents}
+        catalog=json.loads(helpers["git"]("final-canonical","show",head+":data/catalog.json"))
+        catalog_blob=helpers["git"]("final-canonical","rev-parse",head+":data/catalog.json")
+        return {"head":head,"entries":entries,"parent_paths":parents,
+                "catalog_meta":catalog.get("meta"),"catalog_blob":catalog_blob}
     def fork():
         helpers["scan_fork"]("tharunekam")
         return data["fork_tharunekam"]
@@ -252,7 +255,7 @@ def work():
     record={
         "scope":"All current open [batch] PR changed paths, with a complete refreshed all-author title roster",
         "runner":{"image":os.environ.get("ImageOS"),"architecture":os.environ.get("RUNNER_ARCH"),
-                  "selected_label":"ubuntu-26.04"},
+                  "selected_label":"windows-2025"},
         "target_ids":ids,"snapshot_start":start,
         "roster_source":{"run":47545327565,"artifact":roster_archive,"sha256":roster_digest,
                          "membership_started_before":"2026-12-05T19:17:16+00:00"},

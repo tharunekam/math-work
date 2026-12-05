@@ -9,7 +9,10 @@ permissions:
   actions: write
 jobs:
   census:
-    runs-on: ubuntu-26.04
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 15
     steps:
       - name: Retire only superseded checks with exact heads
@@ -17,11 +20,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 - <<'PY'
+          python - <<'PY'
           import datetime, json, os, pathlib, subprocess
           records = []
           proceed = True
           tasks = [
+              ("47581035021", "2a3dea712c327f90f2d53c2dc6ef2c4d588be2d4", ["queued"], True),
               ("47580617883", "95f83b4fad3bd06814ead55ef4e3ee036460cafc", ["queued"], True),
               ("47579228517", "32ce29d81e48e406bf0808195a8aa5c2d18491b6", ["queued"], True),
               ("47574393438", "58c79406b2b1b2ca392551e3d756133fb441d642", ["queued"], False),
@@ -65,4 +69,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           W844_SUPERSESSION: ${{ runner.temp }}/w844-census-supersession.json
-        run: python3 -u research/math-fleet/workers/w844/priority/fast-coverage.py
+        run: python -u research/math-fleet/workers/w844/priority/fast-coverage.py
