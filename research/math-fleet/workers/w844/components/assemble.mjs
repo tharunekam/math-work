@@ -3,6 +3,14 @@ import fs from 'node:fs';
 import {decls} from '../direct/assemble.mjs';
 
 function splitLarge(source, parse, n) {
+  const sortStart = source.indexOf('section\nopen H2TargetOrd\nnoncomputable def incFrom');
+  if (sortStart < 0) throw Error('Missing the original prime-list ordering proofs');
+  const sortEnd = source.indexOf('\nend\n', sortStart) + '\nend\n'.length;
+  const ordering = source.slice(sortStart, sortEnd)
+    .replace('open H2TargetOrd\n', 'open H2TargetOrd\nnamespace W844Order\n')
+    .replace(/\nend\n$/, '\nend W844Order\nend\n');
+  const following = source.slice(sortEnd).replaceAll('section\n', 'section\nopen W844Order\n');
+  source = source.slice(0, sortStart) + ordering + following;
   const defs=parse(source), dict=new Map(defs.map(d=>[d.key,d])), by=new Map;
   for(const d of defs){if(!by.has(d.name))by.set(d.name,[]);by.get(d.name).push(d);}
   function slice(roots) {
