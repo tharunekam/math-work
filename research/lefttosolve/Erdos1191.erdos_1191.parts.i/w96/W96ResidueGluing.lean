@@ -28,16 +28,18 @@ theorem sidon_union_residue {F T : Set ℕ} {S R M : ℕ}
   have eqRes := congrArg (fun n : ℕ => n % M) he
   change (a + c) % M = (b + d) % M at eqRes
   rw [reduce a c ha hc, reduce b d hb hd] at eqRes
-  rcases ha with ha | ha <;> rcases hb with hb | hb <;>
-    rcases hc with hc | hc <;> rcases hd with hd | hd
-  all_goals
-    first
-    | exact hF a ha b hb c hc d hd he
-    | exact hT a ha b hb c hc d hd he
-    | first | obtain ⟨ar, asmall⟩ := old a ha | have ar := residue a ha
-      first | obtain ⟨br, bsmall⟩ := old b hb | have br := residue b hb
-      first | obtain ⟨cr, csmall⟩ := old c hc | have cr := residue c hc
-      first | obtain ⟨dr, dsmall⟩ := old d hd | have dr := residue d hd
-      omega
+  have classify (x : ℕ) (hx : x ∈ F ∪ T) :
+      (x ∈ F ∧ x % M = x ∧ x ≤ S) ∨ (x ∈ T ∧ x % M = R) := by
+    rcases hx with h | h
+    · exact Or.inl ⟨h, old x h⟩
+    · exact Or.inr ⟨h, residue x h⟩
+  rcases classify a ha with ⟨haF, ar, asmall⟩ | ⟨haT, ar⟩ <;>
+    rcases classify b hb with ⟨hbF, br, bsmall⟩ | ⟨hbT, br⟩ <;>
+    rcases classify c hc with ⟨hcF, cr, csmall⟩ | ⟨hcT, cr⟩ <;>
+    rcases classify d hd with ⟨hdF, dr, dsmall⟩ | ⟨hdT, dr⟩
+  all_goals first
+    | exact hF a haF b hbF c hcF d hdF he
+    | exact hT a haT b hbT c hcT d hdT he
+    | omega
 
 end W96ResidueGluing
