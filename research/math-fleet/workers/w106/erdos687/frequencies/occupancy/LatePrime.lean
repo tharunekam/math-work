@@ -52,7 +52,7 @@ theorem lift_total (q t : Nat) (bins : Histogram) (ht : t < q)
     have hk := bounded (k, n) (List.mem_cons_self ..)
     have rest := ih (fun z hz => bounded z (List.mem_cons_of_mem _ hz))
     simp only [total, lifted_eq q k t hk ht, rest, Nat.mul_add]
-    ac_rfl
+    simp only [Nat.mul_left_comm, Nat.add_assoc, Nat.add_left_comm]
 
 /-- The factor scale converts the old counts to the same denominator. -/
 theorem lift_preserves_comparison (q t scale : Nat) (old next : Histogram)
