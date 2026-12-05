@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: research/math-fleet/w249
+          ref: 3216916d715bea27302bc70af3cc99abbd9d6d03
           path: work
           sparse-checkout: research/math-fleet/workers/w249
           persist-credentials: false
@@ -119,6 +119,7 @@ jobs:
           v=json.loads(Path("../results/verdict.json").read_bytes())
           assert v["ok"] and v["verdict"] == "accepted",v
           assert v["target"] == "type_of% @OMA.S_mo_270482.main",v
+          assert "warning:" not in v.get("log", ""), v
           PY
       - name: Preserve complete one-file Lean diagnostics for a rejected candidate
         if: failure() && hashFiles('results/verdict.json') != ''
