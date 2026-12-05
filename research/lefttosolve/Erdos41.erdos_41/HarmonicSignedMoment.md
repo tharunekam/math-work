@@ -132,3 +132,32 @@ The nonnegative defect admits the exact identity
     3[M−E(ZZ_t²)] = E[(Z−Z_t)²(Z+2Z_t)] ≥ E|Z−Z_t|³.
 
 If there were no strict universal gap, a sequence of sets and bands approaching the angular coefficient would yield M=3/(1+J/2)>0. Its integral defect must vanish. Hence for almost every μ, r^(−1/3)μ([0,r]) equals μ([0,1]) for Lebesgue-almost every r∈[1/2,2/3]. The equality extends to every r in this interval by continuity. Invariance under each positive rational dilation, followed by continuity once again, implies that v_μ(x)=x^(−1/3)μ([0,x]) satisfies v_μ(xr)=v_μ(x) for all x>0 and all r∈[1/2,2/3]. Ratios of two such r contain an open neighborhood of 1; products of that neighborhood cover the positive half-line. Thus v_μ is constant. The corresponding tangent has cumulative mass Zx^(1/3) and, for Z>0, the absolutely continuous density Z/(3x^(2/3)). Stationary singularity forces Z=0 almost surely, contradicting M>0. This proves the strict gap. In particular any possible positive-liminf profile must have actual dilation variation at a positive set of these ratios.
+
+## An explicit modulus for the strict stability gap
+
+The gap above can also be made effective on the stationary ensembles using only signed capacity. Write W=2^40003 and
+
+    δ₀=1/[17·48³ W⁴ (1+8log W)³].
+
+Then every such cubic moment satisfies M≤max(2,(6−δ₀)/(2+J)). This exceeds the strength of the strictness argument only in providing a fully specified constant; the loss is extremely small. In particular any sequence of growing bands, even for varying B₃ sets, satisfies the same limiting upper bound by compactness.
+
+For h∈ℝ define d(h)=||Z−Z_(exp h)||_(L³(Π)). Dilation invariance makes d even and subadditive. With I=[log(3/2),log 2] put E=∫_I d(h)³dh. The stability inequality and its cubic defect yield
+
+    (2+J)M+E ≤ 6,
+
+since after s=e^h the coefficient of d(h)³ is at least s^(4/3)/(s−1)³≥1. For |v|≤|I|/2 average d(v)³≤4[d(h)³+d(h−v)³] over h∈I∩(I+v), of length ≥|I|/2>1/8. It follows that d(v)≤4 E^(1/3). Splitting a general h into at most 1+8|h| such increments gives
+
+    d(h) ≤ 4(1+8|h|) E^(1/3).
+
+The elementary triple count gives 0≤Z³≤18. If M≥2, the event Z≥1 therefore has probability at least 1/17. Every tangent on this event must have |Z_r−Z|>1/(12W) for at least one integer 1≤r≤W. To see this, suppose all the reverse bounds hold. For each 1≤j<W the interval [j,j+1) has μ-mass at least
+
+    (j+1)^(1/3)−j^(1/3) − 2(j+1)^(1/3)/(12W)
+       ≥ 1/[6(j+1)^(2/3)].
+
+Here the tangents are atomless. For each R=2^k, 0≤k<40000, and integers R≤i,j<2R, take the three unit intervals starting at i,j,i+j. All the resulting signed triples x+y−z lie in (−2,3). Their product boxes are disjoint for different i,j or k, and on one shell their total product mass is at least R²/[6³(4R)²]=1/3456. Summing gives more than 10, contradicting the signed upper bound 2|(−2,3)|=10. Thus the claimed finite variation witness exists.
+
+The union bound over r and Markov's inequality now give
+
+    1/17 ≤ W (12W)³ [4(1+8log W)]³ E.
+
+This is E≥δ₀, as claimed. In particular J<1 (use 1−3t^(2/3)+2t≤2−3·2^(−2/3)<1/5 for 1/2≤t≤2/3 and ∫_(3/2)^2 s/(s−1)³ ds=5/2), so the bound strictly improves on 6/(2+J) in both cases.
