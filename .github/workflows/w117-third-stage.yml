@@ -1,0 +1,77 @@
+name: Recheck four harder Green17 cases and finish two interrupted cases
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-third-stage.yml']
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [199, 200, 320, 455, 448, 280]
+    env:
+      MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - name: Install the solver distributed with Lean 4.33.1
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version
+          cadical="$(dirname "$("$HOME/.elan/bin/elan" which lean)")/cadical"
+          "$cadical" --version
+          echo "CADICAL=$cadical" >> "$GITHUB_ENV"
+      - name: Check the source and replay the original formula
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$MATH_DIR"
+          src="$RUNNER_TEMP/third-stage"
+          out="$RUNNER_TEMP/proofs"
+          mkdir -p "$src" "$out"
+          base64 -d motifs/third-stage-source.tgz.b64 > "$src/source.tar.gz"
+          echo "4d2dd0c471b3674b23e8ce14f06979af7a64f71e9bc5e5e2f2a7ab98a591d622  $src/source.tar.gz" | sha256sum -c -
+          tar -xzf "$src/source.tar.gz" -C "$src"
+          export PYTHONPATH="$PWD:$PWD/motifs:$src"
+          python3 "$src/motif_catalogue.py" . "$out/motif-images.json"
+          echo "2a81dcd2c0423692952282f25694c2886665e40701fb7d5f9f52087bf6c03ea9  $out/motif-images.json" | sha256sum -c -
+          file="case-$(printf '%03d' "$CASE").json.gz"
+          if [[ -f "certificates/solver/$file" ]]; then
+            cp "certificates/solver/$file" "$out/$file"
+          else
+            python3 -u "$src/solve_stream.py" --root . --facts consequences --scratch "$RUNNER_TEMP/traces" --out "$out" --index "$CASE" --solver "$CADICAL"
+          fi
+          if [[ -f "$out/$file" ]]; then
+            python3 "$src/independent_rup_stream.py" . "$out/$file" | tee "$out/shard-$CASE.json"
+            case "$CASE" in
+              199) digest=e66d896aaf2ddc3e50b78a6fe29a23d33e016450d30d71e27b5ac71deee09018 ;;
+              200) digest=df388eef802ae004490881ab93fc2824337700329b55231f3748171b66c1c169 ;;
+              320) digest=c111d524660a41f91252d87a3ac022c5d6a46d691c3ab0e2304cbea2fcbd7cf8 ;;
+              455) digest=4b197a0e30be11ab891c9540ab559e0e35c6404c662e499e027ac2ee5d5932be ;;
+              *) digest="" ;;
+            esac
+            if [[ -n "$digest" && ! -f "certificates/solver/$file" ]]; then
+              gzip -dc "$out/$file" | sha256sum | cut -d' ' -f1 | grep -Fx "$digest"
+            fi
+          else
+            case "$CASE" in 199|200|320|455) exit 1 ;; esac
+            cp "$out/coverage-$(printf '%03d' "$CASE").json" "$out/shard-$CASE.json"
+          fi
+          cd "$GITHUB_WORKSPACE"
+          bash "$MATH_DIR/save_shard.sh" "$out" "$MATH_DIR/certificates"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-original-formula-case-${{ matrix.case }}
+          path: ${{ runner.temp }}/proofs/
+          retention-days: 30
