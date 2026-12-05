@@ -54,11 +54,12 @@ private theorem even_budget_arithmetic (m f r d : ℕ) (partition : f+r=d)
     have total : (2*(u+1))*(2*(u+1)-1) = 2*(2*(u+1)+1)*u+2 := by rw [factor]; ring
     change 2*(2*(u+1)+1)*f + 2*r ≤ (2*(u+1))*(2*(u+1)-1) at room
     rw [total] at room
-    have partial := Nat.mul_le_mul_left (2*(2*(u+1)+1)) first
+    have firstCost := Nat.mul_le_mul_left (2*(2*(u+1)+1)) first
     have one : r ≤ 1 := by omega
     have further : u+1 ≤ f := by omega
-    have excess := Nat.mul_le_mul_left (2*(2*(u+1)+1)) further
-    rw [Nat.mul_add, Nat.mul_one] at excess
+    have excess : 2*(2*(u+1)+1)*u + 2*(2*(u+1)+1) ≤ 2*(2*(u+1)+1)*f := calc
+      _ = 2*(2*(u+1)+1)*(u+1) := (Nat.mul_succ _ _).symm
+      _ ≤ _ := Nat.mul_le_mul_left _ further
     omega
 
 /-- For 2m sites, as soon as the spectrum has more than m lengths, the

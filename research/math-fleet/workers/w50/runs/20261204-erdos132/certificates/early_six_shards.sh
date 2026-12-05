@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# The working directory lives outside the Lean checkout.
+export ELAN_TOOLCHAIN
+ELAN_TOOLCHAIN=$(tr -d '[:space:]' < "$GITHUB_WORKSPACE/formal/lean-toolchain")
 mode=$1
 packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
 export packet
