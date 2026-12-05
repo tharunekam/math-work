@@ -48,7 +48,7 @@ theorem ordered_lower_of_certificate {n : ℕ} (hn : 6 ≤ n) (H : Finset (Finse
       0 ≤ symmetrize (fun u => (sampleScore (hostEdge H) u : ℝ)) s) :
     4 / 9 ≤ orderedEdgeProbability H + (1239 / 4) / (n : ℝ) := by
   have hn0 : 0 < n := by omega
-  letI : Nonempty (Fin n) := ⟨⟨0, hn0⟩⟩
+  let _ : Nonempty (Fin n) := ⟨⟨0, hn0⟩⟩
   let e := hostEdge H
   let d := rootedEdgeMean (fun a b c => (e a b c : ℝ))
   have hs := with_replacement_lower hn hn0 (fun u => (sampleScore e u : ℝ))

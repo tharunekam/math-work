@@ -11,7 +11,7 @@ theorem orderList_get (σ : Equiv.Perm (Fin 6)) (i : ℕ) (hi : i < 6) :
     (orderList σ)[i]! = (σ ⟨i,hi⟩).val := by
   have h : i < (orderList σ).length := by simpa [orderList] using hi
   rw [getElem!_pos (orderList σ) i h]
-  simp [orderList]
+  exact List.getElem_ofFn (f := fun j : Fin 6 => (σ j).val) h
 
 theorem orderList_injective : Function.Injective orderList := by
   intro σ τ h
