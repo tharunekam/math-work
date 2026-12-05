@@ -124,6 +124,7 @@ for(const [id,b]of receipt.extra_fragments){const v=original[id][1];assert(v.som
 const raw=one.partitions.find(x=>x.direction===41).surviving,exclude=new Set(two.certificates.filter(x=>x.d===41&&x.end).map(x=>x.t));const opts=raw.filter(t=>!exclude.has(t));assert.equal(opts.length,receipt.input_domain);
 const full=scanConditionalPencil(spec,ext,history,F,two.certificates,mask,opts);
 assert.deepEqual(full.filter(r=>!r.end).map(x=>x.t),receipt.remaining);
-assert.deepEqual(full.filter(r=>r.end).map(reducePencilProof).map(({t,end,ops,implied_orbits})=>({t,end,ops,implied_orbits})),receipt.proofs);
+const compact=full.filter(r=>r.end).map(reducePencilProof).map(({t,end,ops,implied_orbits})=>implied_orbits===undefined?{t,end,ops}:{t,end,ops,implied_orbits});
+assert.deepEqual(compact,receipt.proofs);
 const independent=replayPencilProofs(spec.catalogue,ext,history,F,two.certificates,mask,receipt.proofs);assert.deepEqual(independent,receipt.independent_replay);
 console.log(JSON.stringify({remaining:receipt.remaining.length,...independent}));
