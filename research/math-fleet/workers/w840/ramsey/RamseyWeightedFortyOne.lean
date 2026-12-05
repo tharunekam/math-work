@@ -1,28 +1,10 @@
 import RamseyWeightedOrder
 import RamseyGridBinomial
-import Mathlib.Data.Nat.Choose.Sum
+import RamseyWeightedArithmetic
 
 namespace Erdos77WeightedCells
 
 open Finset Erdos77Rules Erdos77CellRules
-
-theorem choose_forty_three (l : ℕ) : (43*l).choose (2*l) ≤ 3258^l := by
-  let n := 43*l
-  have term : (2:ℕ)^(2*l)*41^(n-2*l)*(n.choose (2*l)) ≤
-      ∑ i ∈ range (n+1), (2:ℕ)^i * 41^(n-i) * n.choose i :=
-    single_le_sum (fun _ _ => Nat.zero_le _) (mem_range.mpr (by dsimp [n]; omega))
-  rw [← add_pow] at term
-  have cut : n-2*l = 41*l := by dsimp [n]; omega
-  have weight : (2:ℕ)^(2*l)*41^(41*l) = (4*41^41)^l := by
-    rw [pow_mul, pow_mul, mul_pow, show (2:ℕ)^2=4 by decide]
-  rw [cut, weight] at term
-  have lhs : ((4:ℕ)*41^41)^l * (43*l).choose (2*l) ≤ (43^43)^l := by
-    simpa only [n, show (2:ℕ)+41=43 by decide, pow_mul] using term
-  have base : (43:ℕ)^43 ≤ (4*41^41)*3258 := by decide
-  have h := lhs.trans (Nat.pow_le_pow_left base l)
-  rw [mul_pow] at h
-  by_contra! bad
-  exact (Nat.not_lt_of_ge h) (Nat.mul_lt_mul_of_pos_left bad (Nat.pow_pos (by decide)))
 
 theorem rectangular_forty_one {k l : ℕ} (kp : 0<k) (lp : 0<l) (room : k≤41*l) :
     SimpleGraph.classicalRamsey (2*l) k ≤ 3258^l := by
@@ -71,7 +53,6 @@ theorem doubling_of_one_heavy_label {Label : Type*} [DecidableEq Label]
 
 end Erdos77WeightedCells
 
-#print axioms Erdos77WeightedCells.choose_forty_three
 #print axioms Erdos77WeightedCells.rectangular_forty_one
 #print axioms Erdos77WeightedCells.doubling_of_one_heavy_label
 #print axioms Erdos77WeightedCells.doubled_clique_in_label

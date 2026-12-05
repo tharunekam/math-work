@@ -34,6 +34,8 @@ def main():
     spec.loader.exec_module(native)
     meta = json.loads(subprocess.check_output(["gh", "api", "repos/tharunekam/math-work/actions/runs/47567904337/artifacts?per_page=100"]))
     archives = {row["name"]: row for row in meta["artifacts"]}
+    replacement = json.loads(subprocess.check_output(["gh", "api", "repos/tharunekam/math-work/actions/runs/47577315017/artifacts?per_page=20"]))
+    tail = {row["name"]:row for row in replacement["artifacts"]}
     pinned = artifact(15953295293, "3250c8535f3c53dae9807b2633709a63c574a487a2ee3ce75705cd634cb4adf0", "roster.zip")
     with ZipFile(pinned) as z:
         raw = gzip.decompress(z.read("roster.jsonl.gz"))
@@ -42,8 +44,14 @@ def main():
     assert len(rows) == 51754
     roots, commits = {}, {}
     for i in range(GROUPS):
-        data = archives["prize-601-exact-root-"+str(i)]
-        assert data["workflow_run"]["id"] == 47567904337 and not data["expired"]
+        if i == 7:
+            data = tail["prize-601-final-exact-root-7"]
+            run_id = 47577315017
+            assert data["workflow_run"]["head_sha"] == "5066b0b06e2f340e8391c85ec8c64ca6e8443c96"
+        else:
+            data = archives["prize-601-exact-root-"+str(i)]
+            run_id = 47567904337
+        assert data["workflow_run"]["id"] == run_id and not data["expired"]
         filename = artifact(data["id"], data["digest"].removeprefix("sha256:"), "shard-"+str(i)+".zip")
         with ZipFile(filename) as z:
             report = json.loads(z.read("result.json"))

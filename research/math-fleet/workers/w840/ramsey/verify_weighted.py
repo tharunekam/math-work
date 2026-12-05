@@ -16,7 +16,7 @@ FOLDER = BASE + "checkpoints/binary_local/"
 W840 = "research/math-fleet/workers/w840/ramsey/"
 OLDER = {"BinaryFibers", "RamseyTripleEnergy", "BinaryGraphCaps", "BinaryBent", "BinaryTripleException"}
 EXTERNAL = {"Mathlib", "Std", "Lean", "Init", "Batteries", "Aesop"}
-LOCAL = ["RamseyWeightedIncidence", "RamseyWeightedGrid", "RamseyWeightedOrder",
+LOCAL = ["RamseyWeightedArithmetic", "RamseyWeightedIncidence", "RamseyWeightedGrid", "RamseyWeightedOrder",
          "RamseyWeightedFortyOne", "RamseyWeightedExponent", "RamseyWeightedNoise", "RamseyWeightedDefects"]
 
 def git(checkout, *args):

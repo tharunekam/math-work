@@ -80,8 +80,31 @@ theorem exponentially_many_used_labels {Label : Type*} [DecidableEq Label] {N k 
   by_contra! bad
   exact (not_lt_of_ge (Nat.mul_le_mul_right (N*N) bad)) smaller
 
+theorem heavy_atom_forces_local_rule_from_26 {Label : Type*} [DecidableEq Label] {N k : ℕ}
+    (big : 2^26 ≤ k) (size : 2^((k-6)/2) ≤ N)
+    (G H : SimpleGraph (Fin N)) (gr : G.CliqueFree k) (gb : Gᶜ.CliqueFree k)
+    (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
+    (lab : Fin N × Fin N → Label) (a : Label) (table : Bool → Bool → Bool)
+    (K : Color (Fin N × Fin N))
+    (agree : ∀ x y, lab x = a → lab y = a → x ≠ y →
+      K x y = gridRule (colorOf G) (colorOf H) table x y)
+    (dense : N*N ≤ 2^(k/191) * ∑ w : Fin N, (univ.filter (fun v : Fin N => lab (v,w)=a)).card) :
+    ∃ c, ∃ e : Fin (2*k) ↪ Fin N × Fin N, mono K c e ∧ (∀ z, lab (e z) = a) := by
+  let q : ℕ := 2^(k/191)
+  let l := (k+40)/41
+  have huge : 67108864 ≤ k := big
+  let f : Label → Label → Bool → Bool → Bool := fun _ _ => table
+  obtain ⟨c,e,hit,inside⟩ := doubled_clique_in_label N k q l (by omega) (Nat.pow_pos (by decide))
+    (by dsimp [l]; omega) ((weighted_exponential_certificate_26 big (le_refl q)).trans size)
+    G H gr gb hr hb lab f a dense
+  refine ⟨c,e,?_,inside⟩
+  intro i j ne
+  rw [agree _ _ (inside i) (inside j) (fun eq => ne (e.injective eq))]
+  exact hit i j ne
+
 end Erdos77WeightedCells
 
 #print axioms Erdos77WeightedCells.heavy_atom_forces_local_rule
+#print axioms Erdos77WeightedCells.heavy_atom_forces_local_rule_from_26
 #print axioms Erdos77WeightedCells.local_rule_requires_sparse_atom
 #print axioms Erdos77WeightedCells.exponentially_many_used_labels
