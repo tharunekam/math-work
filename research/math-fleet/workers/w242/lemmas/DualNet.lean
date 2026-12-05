@@ -33,7 +33,7 @@ theorem side_agrees_on_hinge (b : AffineBasis (Fin 4) ℝ E3) (f : Fin 4 → E3 
   let t := (Finset.univ.erase i) ∩ (Finset.univ.erase (3 : Fin 4))
   have hface : tetraFacet b i ∩ tetraFacet b 3 = vertexHull b t := inter_vertexHull b _ _
   rw [hface]
-  apply Set.EqOn.mono _ (convexHull_subset_affineSpan _)
+  apply Set.EqOn.mono (convexHull_subset_affineSpan _)
   apply AffineMap.eqOn_affineSpan
   rintro x ⟨k, hk, rfl⟩
   have h : k ≠ i ∧ k ≠ 3 := by simpa [t] using hk
