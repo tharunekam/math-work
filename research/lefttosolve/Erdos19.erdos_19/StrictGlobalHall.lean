@@ -7,13 +7,13 @@ open Finset
 
 namespace W64.PairPalette
 
-private theorem strict_star_pair_union {n d : ℕ} (H : Finset (Finset (Fin n)))
+private theorem strict_star_pair_union {n d k : ℕ} (H : Finset (Finset (Fin n)))
     (c : Finset (Fin n) → Fin n)
     (linear : ∀ A ∈ H, ∀ B ∈ H, A ≠ B → (A ∩ B).card ≤ 1)
     (inj : Set.InjOn c (H : Set (Finset (Fin n)))) {u v w : Fin n} (vw : v ≠ w)
-    (heavy : (H.filter fun A => u ∈ A).Nonempty)
+    (small : k ≤ d) (room : k + 2 ≤ n)
     (budget : 2 * (H.filter fun A => u ∈ A).card + d + 1 ≤ n) :
-    d < (pairList H c u v ∪ pairList H c u w).card := by
+    k < (pairList H c u v ∪ pairList H c u w).card := by
   classical
   have lists : pairList H c u v ∪ pairList H c u w =
       univ \ (heavyColors H c u ∪ (heavyColors H c v ∩ heavyColors H c w)) := by
@@ -25,17 +25,14 @@ private theorem strict_star_pair_union {n d : ℕ} (H : Finset (Finset (Fin n)))
   have union := card_union_le (heavyColors H c u) (heavyColors H c v ∩ heavyColors H c w)
   have total := card_sdiff_add_card_eq_card
     (subset_univ (heavyColors H c u ∪ (heavyColors H c v ∩ heavyColors H c w)))
-  have pos := card_pos.mpr heavy
   simp only [card_univ, Fintype.card_fin] at total
   rw [lists]
   omega
 
-/-- A nonempty subfamily with four unused places has strict Hall slack.
-The heavy-incidence condition is needed at star centers. -/
-theorem strict_pair_lists_hall {n : ℕ} (P H : Finset (Finset (Fin n))) (hn : 8 ≤ n)
+/-- A nonempty subfamily with four unused places has strict Hall slack. -/
+theorem strict_pair_lists_hall_unconditional {n : ℕ} (P H : Finset (Finset (Fin n))) (hn : 8 ≤ n)
     (pair : ∀ e ∈ P, e.card = 2) (large : ∀ A ∈ H, 3 ≤ A.card)
     (linear : ∀ e ∈ P ∪ H, ∀ f ∈ P ∪ H, e ≠ f → (e ∩ f).card ≤ 1)
-    (covered : ∀ e ∈ P, ∀ u ∈ e, ∃ A ∈ H, u ∈ A)
     (c : Finset (Fin n) → Fin n) (inj : Set.InjOn c (H : Set (Finset (Fin n))))
     (F : Finset (Finset (Fin n))) (sub : F ⊆ P) (nonempty : F.Nonempty) (room : F.card + 4 ≤ n) :
     F.card < (F.biUnion (supportList H c)).card := by
@@ -92,10 +89,8 @@ theorem strict_pair_lists_hall {n : ℕ} (P H : Finset (Finset (Fin n))) (hn : 8
       obtain ⟨y,_,fy⟩ := pair_with_endpoint (pair f (sub hf)) (star f hf)
       have xy : x ≠ y := fun eqn =>
         ne (ex.trans ((congrArg (fun z : Fin n => ({u,z} : Finset (Fin n))) eqn).trans fy.symm))
-      obtain ⟨A,AH,au⟩ := covered a (sub ha) u (star a ha)
-      have pos : (H.filter (fun D => u ∈ D)).Nonempty := ⟨A, mem_filter.mpr ⟨AH,au⟩⟩
-      have bound := strict_star_pair_union H c linH inj xy pos (inc u)
       have atU : F ⊆ P.filter (fun e => u ∈ e) := fun e he => mem_filter.mpr ⟨sub he,star e he⟩
+      have bound := strict_star_pair_union H c linH inj xy (card_le_card atU) (by omega) (inc u)
       have lists : pairList H c u x ∪ pairList H c u y ⊆ U := by
         intro k hk
         rcases mem_union.mp hk with h | h
@@ -103,7 +98,7 @@ theorem strict_pair_lists_hall {n : ℕ} (P H : Finset (Finset (Fin n))) (hn : 8
           rwa [ex,supportList_pair]
         · apply included f hf
           rwa [fy,supportList_pair]
-      exact lt_of_le_of_lt (card_le_card atU) (lt_of_lt_of_le bound (card_le_card lists))
+      exact lt_of_lt_of_le bound (card_le_card lists)
     · have budget (z) (hz : z ∈ a) : 2 * (heavyColors H c z).card + 1 + 1 ≤ n := by
         have degree : 0 < (P.filter (fun e => z ∈ e)).card := card_pos.mpr ⟨a,mem_filter.mpr ⟨sub ha,hz⟩⟩
         have colors : (heavyColors H c z).card ≤ (H.filter (fun A => z ∈ A)).card := card_image_le
@@ -125,5 +120,15 @@ theorem strict_pair_lists_hall {n : ℕ} (P H : Finset (Finset (Fin n))) (hn : 8
     have count := card_le_card allColors
     simp only [card_univ,Fintype.card_fin] at count
     omega
+
+/-- The strict bound for a pair family whose endpoints lie on heavy supports. -/
+theorem strict_pair_lists_hall {n : ℕ} (P H : Finset (Finset (Fin n))) (hn : 8 ≤ n)
+    (pair : ∀ e ∈ P, e.card = 2) (large : ∀ A ∈ H, 3 ≤ A.card)
+    (linear : ∀ e ∈ P ∪ H, ∀ f ∈ P ∪ H, e ≠ f → (e ∩ f).card ≤ 1)
+    (_covered : ∀ e ∈ P, ∀ u ∈ e, ∃ A ∈ H, u ∈ A)
+    (c : Finset (Fin n) → Fin n) (inj : Set.InjOn c (H : Set (Finset (Fin n))))
+    (F : Finset (Finset (Fin n))) (sub : F ⊆ P) (nonempty : F.Nonempty) (room : F.card + 4 ≤ n) :
+    F.card < (F.biUnion (supportList H c)).card :=
+  strict_pair_lists_hall_unconditional P H hn pair large linear c inj F sub nonempty room
 
 end W64.PairPalette
