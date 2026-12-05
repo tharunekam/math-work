@@ -38,3 +38,30 @@ On the next rank-three input, both programs actually find an independent family 
 `7, 11, 19, 22, 28, 49, 56, 42, 76, 73, 37, 100, 98, 194, 193, 162, 161`.
 
 Bit i is vertex i, numbered 0 through 7. The seventeen triangles use 24 edges. Exactly 21 of those edges have degree two, and the remaining three have degree three. For a direct arithmetic check retain the seventeen rows indexed by used edges avoiding vertex 0, in increasing lexicographic order, and use the displayed order of increasingly oriented triangle columns. Exact rational Gaussian elimination returns determinant +1. Hence this is a positive instance of the *abstract* independence and stopping test while having an actual signed unit minor. The separate column checker found a witness after 490,128 nodes. Both returned exit status zero.
+
+## Four-density with additive allowance four
+
+The [uniform reduction](TwinStopping.md) proves that |M|≤4k+4 requires testing only k≤13. The second implementation of column elimination uses sparse vertex masks and a symmetric difference of ordered lists of physical ridges; it accommodates the full 56-vertex upper allowance. Its source at `db520b1e6be5e23785adf1f82adc055daa8fd3db` has SHA-256 `7c10b648892f35b98262c625b60aeaf9ecd8b3a2a65aa4126f28153cc166c75e`. The independently implemented row checker is still `85750967f276311d1705497f5e1ae9fe1dc32e15`, with SHA-256 `4d9f361ef36bad2c4fdbc3909a68943ec6150e50e3063922a4e9160cd7f910e1`. Both were compiled with g++ 14.2.0 and `-std=c++20 -O3`. Each command used the displayed k and limit, followed by the node ceiling 100000000. All twenty-two commands returned `excluded` with process exit status zero. The unpruned row checker also completed its earlier independent k=6, limit=24 run in 111,535,616 nodes.
+
+| k | Limit | Sparse column nodes | Row nodes |
+|---|---:|---:|---:|
+| 3 | 16 | 1,232,087 | 1,371,443 |
+| 4 | 20 | 4,420,399 | 5,054,913 |
+| 5 | 24 | 4,320,200 | 4,481,262 |
+| 6 | 28 | 3,908,182 | 3,539,600 |
+| 7 | 32 | 4,075,221 | 3,356,690 |
+| 8 | 36 | 3,962,524 | 3,074,526 |
+| 9 | 40 | 4,256,407 | 3,130,895 |
+| 10 | 44 | 4,596,853 | 3,234,784 |
+| 11 | 48 | 5,105,451 | 3,499,558 |
+| 12 | 52 | 5,702,398 | 3,789,651 |
+| 13 | 56 | 6,415,447 | 4,146,259 |
+
+Thus the registered signed acyclic extension exists whenever the original complex is missing **at most 4(m−n)+4 n-ridges**. For k≥4 the required H1 step applies because 4k+4<(k+1)²; the other registered parameters are covered canonically. The additive constant four is sharp for the abstract stopping-plus-binary-independence obstruction including rank three, by the 17-triangle positive control above. That example has a physical signed unit minor, so it supplies no obstruction to the registered original.
+
+This also sharpens the separate H1 bounds. For k=m−n≥9, n≥3, the (n−1)-layer of a maximal incomplete extension has at least 4r+5 members, r=k+1, by the stopping bound when its preceding layer is complete, or by the larger three-block one-step shadow at r+1 otherwise. The first 4r−2 colex r-sets give the four-block family in [FourDensity.md](FourDensity.md). The following seven r-sets contain all four top vertices and their other t=r−4 vertices form the first seven t-sets in colex. Since t≥6 these seven are t-subsets of a (t+1)-set, each omitting a different one of seven distinguished vertices. The additional i-th shadow has size binom(t+1,i+1)−binom(t−6,i+1), precisely the subfaces retaining all four top vertices. The one- and two-step physical shadow inclusions consequently give the registered H1 lower skeleton under either of the bounds below.
+
+* The number of missing n-ridges is less than **2k²+7k−40**.
+* The number of bad (n+1)-cofaces is less than **binom(k+3,4)−binom(k−1,4)+binom(k−2,3)−binom(k−9,3)**.
+
+For k=10 these thresholds are 230 and 645. The result remains a combination of the written combinatorial reduction and exhaustive finite checks with the verified original-chain implications. No Lean receipt for the complete 4k+4 theorem is claimed.
