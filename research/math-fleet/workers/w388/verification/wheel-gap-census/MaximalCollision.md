@@ -1,0 +1,7 @@
+# A multiple deletion attaining a maximal gap at 73#
+
+The 71# wheel has four reduced residues between x=7749922993964328243187816621 and x+190, at offsets 0,10,156,190. After adjoining 73 only offsets 0 and 190 remain. The old gaps 10,146,34 therefore merge into one 190-gap. The two internal old units are exactly 146=2·73 apart and both vanish in the new wheel.
+
+The congruence data come from Thomas R. Hagedorn's *Computation of Jacobsthal's function h(n) for n<50*, Table 3, column n=20. The five starred primes 53,59,61,67,71 can be assigned the classes 36,21,29,38,69, respectively, in the half-interval coordinates used there. These choices leave 5 and 78 uncovered by the primes smaller than 73, and both are congruent to 5 modulo 73. The completed classes and the resulting exact CRT translate are in maximal-collision.json. [Hagedorn, Tables 1 and 3](https://hagedorn.pages.tcnj.edu/files/2022/08/Jacobsthal.pdf)
+
+Run `python check-maximal-collision.py` to reconstruct the shift from all the classes and verify every integer in the window with exact gcd arithmetic. Hagedorn's Table 1 reports the global maximum G(73#)=190. Together these facts establish that a multiple deletion can attain an actual primorial maximum. The attribution for the global upper bound is external; the finite witness itself is directly reproducible. This example supplies no assertion about other maximizers or how frequently a multiple deletion attains a maximum at later primes.

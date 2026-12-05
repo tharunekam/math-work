@@ -8,8 +8,8 @@ on:
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*.lean'
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*.mjs'
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*census.json'
-      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/ordered-collision.json'
-      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/check-ordered-collision.py'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*collision.json'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/check-*collision.py'
 
 permissions:
   contents: read
@@ -43,6 +43,7 @@ jobs:
           node "$WHEEL/frequency-census.mjs" > results/frequency-census.json
           cmp "$WHEEL/frequency-census.json" results/frequency-census.json
           python3 "$WHEEL/check-ordered-collision.py" | tee results/ordered-witness.log
+          python3 "$WHEEL/check-maximal-collision.py" | tee results/maximal-witness.log
           node "$WHEEL/barrier-census.mjs" > results/barrier-census.json
           cmp "$WHEEL/barrier-census.json" results/barrier-census.json
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$INSTALLER" | sha256sum --check
