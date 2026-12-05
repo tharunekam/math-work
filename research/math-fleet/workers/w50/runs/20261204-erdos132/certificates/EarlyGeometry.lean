@@ -18,6 +18,12 @@ abbrev Ranges (n : Nat) :=
   ∀ id : Id, sites id = n → kept id = true →
     Batch.Range sites codes (eligible (n+1)) n (codes id) 0 (4^n)
 
+private theorem exclusion_at {m n c d : Nat} (size : m = n) (code : c = d)
+    (excluded : ¬ Realizable (packed m c)) : ¬ Realizable (packed n d) := by
+  subst n
+  subst d
+  exact excluded
+
 /-- Every realizable four-site colouring has a retained representative. -/
 theorem four (exclude : Exclusions) (d : Colouring 4 4) (hd : Realizable d) :
     HasRepresentative Keep d := by
@@ -25,7 +31,7 @@ theorem four (exclude : Exclusions) (d : Colouring 4 4) (hd : Realizable d) :
   intro j
   obtain ⟨size, code, bad | good⟩ := base_lookup j
   · left
-    simpa only [size, code] using exclude (baseId j) bad
+    exact exclusion_at size code (exclude (baseId j) bad)
   · exact Or.inr ⟨baseId j, size, code, good⟩
 
 /-- A candidate row witness embeds its sites into the actual next stage.
@@ -49,7 +55,8 @@ theorem next {n : Nat} (parentIsStrict : n ≠ 6) (exclude : Exclusions)
   rcases answer id ok small with marked | ⟨size, retained⟩
   · exact (exclude id marked (restrict_realization embed actual)).elim
   · refine ⟨codes id, ⟨id, size, rfl, retained⟩, ?_⟩
-    exact reindex_site_count size embed
+    simpa only [size] using
+      (show Nonempty (Embedding (packed (sites id) (codes id)) _) from ⟨embed⟩)
 
 theorem five (exclude : Exclusions) (first : Ranges 4)
     (d : Colouring 5 4) (realized : Realizable d) : HasRepresentative Keep d :=
