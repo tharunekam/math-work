@@ -1810,7 +1810,9 @@ theorem subsingleton_ringHom_to_reduced_of_unique_finite_points (A : Type) [Comm
   let eval : T →ₐ[ℤ] B := Algebra.TensorProduct.lift f.toIntAlgHom g.toIntAlgHom
     (fun a b => Commute.all _ _)
   have he := (nil.map eval).eq_zero
-  simpa [eval, d, Algebra.TensorProduct.lift_tmul, sub_eq_zero] using he
+  have eval_tmul (u v : A) : eval (u ⊗ₜ[ℤ] v) = f u * g v := rfl
+  change eval (x ⊗ₜ[ℤ] 1 - 1 ⊗ₜ[ℤ] x) = 0 at he
+  simpa only [map_sub, eval_tmul, map_one, mul_one, one_mul, sub_eq_zero] using he
 
 /-- If a characteristic-zero finite-type integer domain has at most one point in
 every finite field, its fraction field is the rational field. -/
@@ -1839,7 +1841,7 @@ theorem rational_source_embedding_transfer (R S : Type) [CommRing R] [CommRing S
   letI : CharZero S := ⟨fun m n h => by
     have hS : ((m : ℤ) : S) = ((n : ℤ) : S) := by simpa only [Int.cast_natCast] using h
     have hR := (intCast_eq_iff e (m : ℤ) (n : ℤ)).mpr hS
-    exact Nat.cast_injective (R := ℚ) (by simpa only [map_intCast, Int.cast_natCast] using congrArg ι hR)⟩
+    exact Nat.cast_injective (R := ℚ) (by simpa only [map_intCast, Int.cast_natCast, map_natCast] using congrArg ι hR)⟩
   have unique (K : Type) [Field K] [Finite K] : Subsingleton (S →+* K) := by
     obtain ⟨g⟩ := finiteFieldPoints_equiv e K
     exact ⟨fun f h => g.symm.injective ((subsingleton_ringHom_of_rat_embedding ι hi).elim _ _)⟩
