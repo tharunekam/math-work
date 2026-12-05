@@ -22,6 +22,15 @@ Let \(R_t,L_t\) be recomputed in the current graph at each step. The edge loss o
 \]
 The statement holds for every order and every choice among optimal covered replacements. In particular a fixed positive density excess, in large dimension, forces a macroscopic cumulative matching penalty for every such normalization. An order and choice with sublinear relative cost (\(B=o(n2^{n-1})\)) along a sequence of edge maximizers would suffice for the original threshold. The estimate alone gives no such order or cost bound.
 
+## Stopping early
+
+If only \(n-k\) distinct directions have been treated, every remaining empty square uses two of the \(k\) untreated directions. There are at most \(\binom{k}{2}2^{n-2}\) such geometric squares, hence at most \(k(k-1)2^n\) rooted, ordered empty-square incidences. Applying the finite empty-square bound before the remaining replacements gives
+\[
+ \rho(H) \le \frac12+\frac{\sqrt{n+k(k-1)}}{2n}
+              + \frac{\sum_{t=1}^{n-k}(\nu(R_t)-\nu(L_t))}{n2^{n-1}} .
+\]
+In particular a proof may leave \(o(n)\) directions untreated and still obtain the half limit if the accumulated matching penalty is \(o(n2^{n-1})\). The canonical facet-averaging theorem means that it suffices to establish this along an unbounded sequence of dimensions. For a prescribed finite precision, the displayed bound allows a larger explicit residual set. This estimate follows from the actual face incidences and does not assume independence between directions.
+
 ## Checks and limits of a greedy choice
 
 `sequential_coverage.py` exhausts all 2,902 square-free subgraphs of \(Q_3\) and all six direction orders. It compares the matching prediction in each step with explicit crossing-subset enumeration, checks persistence after every replacement, and checks the final density and total loss bounds. All 17,412 trajectories have zero matching penalty in this dimension. In \(Q_5\), the 55-edge witness `0xb6df79ef7a97e95cbff4` has \((\nu(L),\nu(R))=(4,5)\) in direction zero: covering its mixed faces leaves at most 54 edges. In direction one the pair is \((6,6)\) and the covered replacement reaches the unrestricted optimum of 56. Positive individual penalties are therefore possible even one edge from a global maximum.

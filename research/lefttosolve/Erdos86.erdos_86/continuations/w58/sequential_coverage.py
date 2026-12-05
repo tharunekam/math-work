@@ -92,6 +92,11 @@ def main():
                 processed.add(axis)
                 assert all((current & f) != f for _, _, f in faces)
                 assert all(current & f for i, j, f in faces if i in processed or j in processed)
+                k = n - len(processed)
+                empty = sum(not (current & face) for _, _, face in faces)
+                assert 8 * empty <= k * (k - 1) * (1 << n)
+                squared = (4 * current.bit_count() - n * (1 << n)) ** 2
+                assert squared <= (n + k * (k - 1)) * (1 << (2 * n))
             assert all(current & f for _, _, f in faces)
             assert graph.bit_count() - current.bit_count() <= cost
             # 4*(2*e/2^n - n/2)^2 <= n for every covered square-free graph.
