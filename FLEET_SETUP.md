@@ -51,7 +51,7 @@ The publisher checks upstream, live ownership, and filing order, and re-runs the
 
 In live mode the publisher uses a separate shallow Git checkout of the exact canonical commit. The signed queue can advance while the fork catches up on full history. If the shallow fetch times out, the publisher can verify the canonical tree from GitHub and reuse the last checkout when its trusted inputs and the applicable proof files match. The filing-order lookup includes signed receipts from other sessions using the same GitHub account.
 
-When an archived proof depends on an accompanying statement, the publisher checks the statement first and sends both together while the statement is absent from upstream main.
+The publisher checks prerequisites before spending a Lean run. A proof can travel with its checked prerequisite when both are in the same batch. Otherwise the publisher resumes the proof as soon as the prerequisite lands on upstream `main`.
 
 The [batch holds](verification/oma-publication/batch-holds.json) record exact targets found in earlier upstream batches during recovery. The publisher checks whether those PRs are still open before sending the affected files.
 

@@ -45,6 +45,11 @@ class StarterRetirementTests(TestCase):
         handoff = "proofs/oeis-a354457.lean"
         earlier = set(MANIFEST["retirement"]["conflicting_upstream_prs"])
         eligible_archive = {row["path"] for row in MANIFEST["files"]} - earlier
+        prerequisites = {}
+        for row in MANIFEST["files"]:
+            proof_receipt = json.loads((RECOVERY / row["rerun_receipt"]).read_text())
+            if parent := proof_receipt.get("prerequisite"):
+                prerequisites[parent] = "a" * 40
         args = SimpleNamespace(math_work=None, oma=None, dry_run=False, formal_conjectures=None, state_dir=None)
         for initial in [None, "ready", *sorted(publisher.RECHECK)]:
             with self.subTest(initial=initial), ExitStack() as stack:
@@ -57,7 +62,8 @@ class StarterRetirementTests(TestCase):
                 def patch(name, **kwargs):
                     return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
 
-                patch("fetch_context", return_value=("main", {"targets": {}}, {"head": "d" * 40, "files": {}}))
+                patch("fetch_context", return_value=("main", {"targets": {}},
+                                                     {"head": "d" * 40, "files": prerequisites}))
                 patch("sync_fork_main", return_value={})
                 patch("own_open_paths", return_value=set())
                 guard = patch("competing_batch_paths", return_value=earlier)
