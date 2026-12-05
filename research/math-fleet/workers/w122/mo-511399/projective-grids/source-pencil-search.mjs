@@ -33,4 +33,4 @@ for(const row of models.values()){
 if(pairs.size!==251||events!==849423021||models.size!==854||four!==114||five!==7)throw Error('Pencil replay mismatch');
 const expected=read('pencil-external-models.json');
 if(outside.length!==29||outside.some(r=>!expected.some(e=>String(e.abc)===String(r.abc)&&String(e.marks)===String(r.marks))))throw Error('Four-mark ledger changed');
-console.log(JSON.stringify({pairs:pairs.size,events,models:models.size,four,five,external:outside}));
+console.log(JSON.stringify({pairs:pairs.size,events,models:models.size,four,five,external:outside,...(process.argv.includes('--all')?{all_models:[...models.values()]}:{})}));

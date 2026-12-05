@@ -3,6 +3,8 @@ import { originalClasses,periodRanks } from '../projective-grids/original-class-
 import { balancedOrbits } from '../projective-grids/balanced-pell-orbits.mjs';
 import { firstSieve } from '../projective-grids/single-orbit-exponent-sieve.mjs';
 
+import {pathToFileURL} from 'node:url';
+
 const Z=BigInt;
 function modPrimeSquare(A,D,p){const P=Z(p),a=A.map(v=>v%p),ds=D.map(BigInt),d=ds.map(v=>Number(v%P)),sq=new Uint8Array(p);for(let j=0;j<p;j++)sq[j*j%p]=1;let invs=a.map(v=>v?Number(inv(Z(v),P)):0),di=d.map((v,i)=>v?Number(inv(Z(v),P)):Number(inv((ds[i]/P)%P,P)));let xlo=0,xhi=p-1;for(let i=0;i<3;i++)if(!d[i]){if(!a[i])return false;let x=(p-invs[i])%p;if((xlo!==0||xhi!==p-1)&&x!==xlo)return false;xlo=xhi=x}for(let x=xlo;x<=xhi;x++){let zeros=[],ok=true;for(let i=0;i<3;i++){let n=(1+a[i]*x)%p;if(!n)zeros.push(i);else if(!d[i]||!sq[n*di[i]%p]){ok=false;break}}if(!ok)continue;if(!zeros.length)return true;let forced=null,need=[];for(let i of zeros){let w=Number(((1n+Z(A[i])*Z(x))/P)%P);if(d[i]){let t=(p-w)*invs[i]%p;if(forced!==null&&t!==forced){ok=false;break}forced=t}else need.push([w,a[i],di[i]])}if(!ok)continue;if(!need.length)return true;for(let t=forced??0;t<=(forced??(p-1));t++)if(need.every(([w,a,b])=>sq[((w+a*t)%p)*b%p]))return true}return false}
 export function genericCover(abc) {
@@ -58,4 +60,6 @@ export function genericCover(abc) {
   return {method:'effective-pell-orbits',abc,classes,marks};
 }
 
-console.log(JSON.stringify(genericCover(process.argv.slice(2).map(Number))));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify(genericCover(process.argv.slice(2).map(Number))));
+}
