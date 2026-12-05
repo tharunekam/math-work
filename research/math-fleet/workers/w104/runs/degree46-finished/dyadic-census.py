@@ -60,11 +60,14 @@ def shard(idx,dest):
             assert verify(rec)==key
             done[key]=rec
     dest.mkdir(parents=True,exist_ok=True)
-    todo=dest/"inventory.tsv"
-    todo.write_text("".join(" ".join(map(str,requested[key]))+"\n" for key in sorted(targets-done.keys())))
-    if todo.stat().st_size:
-        with (dest/"stream.csv").open("w") as f:subprocess.run([sys.argv[4],str(todo)],stdout=f,check=True)
-        with (dest/"stream.csv").open() as f:
+    for budget,target in [(200000,1),(450000,19),(700000,37)]:
+        todo=dest/f"inventory-{budget}.tsv"
+        todo.write_text("".join(" ".join(map(str,requested[key]))+"\n" for key in sorted(targets-done.keys())))
+        if not todo.stat().st_size:break
+        stream=dest/f"stream-{budget}.csv"
+        with stream.open("w") as f:
+            subprocess.run([sys.argv[4],str(todo),str(budget),str(target)],stdout=f,check=True)
+        with stream.open() as f:
             for rec in csv.DictReader(f):
                 if rec["status"]!="6":continue
                 key=verify(rec)

@@ -34,7 +34,10 @@ V product(V x,V y){
 V power(V x,V e){V y=1;while(e){if(e&1)y=product(y,x);x=product(x,x);e>>=1;}return y;}
 V deriv(V x,V d){return power(x,d)^power(x^1,d);}
 int main(int argc,char**argv){
-    if(argc<2)return 2;
+    if(argc<2||argc>4)return 2;
+    const U traces=argc>=3?std::stoul(argv[2]):400000;
+    const U first_target=argc==4?std::stoul(argv[3]):1;
+    ensure(traces>0 && traces<q-2 && first_target>0 && first_target<q-3);
     std::vector<U> log(q,q),exp(mask);
     U x=1;
     for(U j=0;j<mask;++j){ensure(x && log[x]==q);exp[j]=x;log[x]=j;x=mul(x,2);}
@@ -50,9 +53,8 @@ int main(int argc,char**argv){
         const U i=(e-1)/h;
         bool done=false;
         V examined=0;
-        for(U target=1;target<=3&&!done;++target){
+        for(U target=first_target;target<first_target+3&&!done;++target){
             std::unordered_multimap<U,U> trace;
-            const U traces=200000;
             trace.reserve(traces);
             for(U b=2;b<traces+2;++b){
                 U denom=mul(b,pw(b^1,i));ensure(denom);
