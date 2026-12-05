@@ -126,9 +126,47 @@ def emit(cert):
     return '\n'.join(out)+'\n'
 
 
+def emit_compact(cert):
+    # The expanded emitter also checks the shape of every untrusted input field.
+    emit(cert)
+    n=cert['n']; pat=cert['pattern']; k=max(pat)+1
+    cols=dict(zip(itertools.combinations(range(n),2),pat))
+    def vec(items): return '!['+', '.join(map(str,items))+']'
+    def label(i,j): return 0 if i==j else cols[tuple(sorted((i,j)))]
+    table=vec(vec(label(i,j) for j in range(n)) for i in range(n))
+    name='P'+'_'.join(map(str,pat))
+    weights=[polynomial(t[3]) for t in cert['terms']]
+    needed=any('x ' in w for w in weights); terms='(terms x)' if needed else 'terms'
+    entries=[f'(({w}), ⟨{base}, {vec(r)}, {vec(c)}⟩)' for (base,r,c,_),w in zip(cert['terms'],weights)]
+    out=['import PatternSoundness','import Mathlib.Data.Fin.VecNotation','import Mathlib.Tactic.NormNum','',
+         '/-! Data from alonamit1729/planar-distance-sets, commit 2291ca086a40cbe91af37edcaaa608d5d0b4cab1. -/',
+         f'namespace Erdos132.CompactPattern.{name}',
+         'open Erdos132.PlanarGram Erdos132.MixedGram Erdos132.PatternSoundness','',
+         f'def colours : Fin {n} → Fin {n} → Fin {k} :=',f'  {table}','',
+         'noncomputable def terms'+(f' (x : Fin {k} → ℝ)' if needed else '')+f' : List (ℝ × MinorIndex (Fin {n})) :=',
+         '  ['+',\n   '.join(entries)+']','',
+         f'theorem impossible (p : Fin {n} → Plane) (hp : Function.Injective p)',
+         f'    (x : Fin {k} → ℝ) (hx : Function.Injective x)',
+         '    (edge : ∀ i j, i < j → sqDist (p i) (p j) = x (colours i j)) : False := by']
+    proof=f'(by norm_num : ({coef(cert["scale"])} : ℝ) ≠ 0)'
+    for i,(ids,e) in enumerate(cert['product']):
+        if len(ids)==1:
+            out.append(f'  have nz{i} := colour_ne_zero p hp colours x edge (by decide) {ids[0]}')
+        else:
+            a,b=ids
+            out.append(f'  have nz{i} : x {a} - x {b} ≠ 0 := sub_ne_zero.mpr (hx.ne (by decide : ({a} : Fin {k}) ≠ {b}))')
+        factor=f'nz{i}' if e==1 else f'(pow_ne_zero {e} nz{i})';proof=f'(mul_ne_zero {proof} {factor})'
+    out.extend([f'  apply excludes_pattern p colours x edge {terms} {proof}',
+                '  norm_num [terms, minorSum, tableMinor, det3, distanceTable, colours] <;> ring','',
+                f'end Erdos132.CompactPattern.{name}','',f'#print axioms Erdos132.CompactPattern.{name}.impossible'])
+    return '\n'.join(out)+'\n'
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--compact',action='store_true',help='use shared symbolic pattern soundness')
     parser.add_argument('source',type=Path)
     parser.add_argument('pattern',help='complete edge-colour sequence, comma-separated or single digits')
     args=parser.parse_args(); labels=args.pattern.split(',') if ',' in args.pattern else list(args.pattern)
-    print(emit(load_certificate(args.source,list(map(int,labels)))),end='')
+    render=emit_compact if args.compact else emit
+    print(render(load_certificate(args.source,list(map(int,labels)))),end='')

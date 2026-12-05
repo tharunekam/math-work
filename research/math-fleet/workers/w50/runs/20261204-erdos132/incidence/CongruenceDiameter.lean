@@ -1,10 +1,7 @@
-module
+import DiameterCount
+import CollinearRare
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-public import DiameterCount
-public import CollinearRare
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-
-public section
 namespace Erdos132.CongruenceDiameter
 
 open Finset Erdos132.DiameterArc

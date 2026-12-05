@@ -1,11 +1,8 @@
-module
+import CongruenceDiameter
+import PlanarGram
+import Mathlib.NumberTheory.LegendreSymbol.Basic
+import Mathlib.Tactic.LinearCombination
 
-public import CongruenceDiameter
-public import PlanarGram
-public import Mathlib.NumberTheory.LegendreSymbol.Basic
-public import Mathlib.Tactic.LinearCombination
-
-public section
 namespace Erdos132.ResidueFieldDiameters
 
 open Finset Erdos132.DiameterArc

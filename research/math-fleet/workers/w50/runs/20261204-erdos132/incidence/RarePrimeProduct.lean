@@ -1,12 +1,9 @@
-module
+import ResidueFieldDiameters
+import Mathlib.RingTheory.Coprime.Lemmas
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Data.Real.Archimedean
 
-public import ResidueFieldDiameters
-public import Mathlib.RingTheory.Coprime.Lemmas
-public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-public import Mathlib.Data.Real.Archimedean
-
-public section
 namespace Erdos132.RarePrimeProduct
 
 open Finset Erdos132.DiameterArc

@@ -1,10 +1,7 @@
-module
+import ResidueFieldDiameters
+import Mathlib.FieldTheory.Finite.Polynomial
+import Mathlib.Algebra.MvPolynomial.Degrees
 
-public import ResidueFieldDiameters
-public import Mathlib.FieldTheory.Finite.Polynomial
-public import Mathlib.Algebra.MvPolynomial.Degrees
-
-public section
 namespace Erdos132.PolynomialResidueCount
 
 open Finset Erdos132.DiameterArc

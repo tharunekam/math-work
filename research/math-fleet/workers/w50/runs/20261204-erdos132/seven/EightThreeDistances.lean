@@ -1,8 +1,6 @@
-module
-public import EightAnchors
-public import EightDiameterSplit
+import EightAnchors
+import EightDiameterSplit
 
-public section
 namespace Erdos132.DiameterSeparation
 open Erdos132.PlanarGram Erdos132.Seven Finset
 

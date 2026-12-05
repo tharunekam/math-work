@@ -1,8 +1,5 @@
-module
+import PolynomialResidueCount
 
-public import PolynomialResidueCount
-
-public section
 namespace Erdos132.PolynomialCoordinateBounds
 
 open Finset Erdos132.DiameterArc

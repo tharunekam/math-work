@@ -31,7 +31,7 @@ This yields two applications.
 
        R h log(2H²) ≥ 2 Σ_{N𝔭≤√(n−1), 𝔭 inert} log N𝔭 = (1+o_F(1))√n.
 
-   The asymptotic follows from the prime ideal theorem and the Chebotarev density theorem for the nontrivial quadratic extension F(i)/F, by partial summation. In particular log H=o(√n) suffices for every fixed real number field. The bound covers algebraic coordinates whose real geometry is not a discrete lattice. See [Milne, Class Field Theory, Theorem VIII.3.23](https://www.math.mcgill.ca/darmon/courses/18-19/cft/refs/milne.pdf).
+   The asymptotic follows from the prime ideal theorem and the Chebotarev density theorem for the nontrivial quadratic extension F(i)/F, by partial summation. In particular log H=o(√n) suffices for every fixed real number field. The bound covers algebraic coordinates whose real geometry is not a discrete lattice. See [Milne, Class Field Theory, Theorem V.3.23](https://www.math.mcgill.ca/darmon/courses/18-19/cft/refs/milne.pdf).
 
 2. Let the coordinates be integer polynomials of total degree ≤d≥1 in an arbitrary number of algebraically independent real parameters. This includes linear combinations of arbitrarily many independent real parameters. Consider a prime p≡3 modulo 4 with p²<n. Suppose that for each distinct pair of sites, at least one of the two coordinate-difference polynomials has some coefficient nonzero modulo p. For every evaluation of the parameters in F_p, the ring-homomorphism observation shows that the product of the R rare squared-length polynomials vanishes. Algebraic independence ensures each real squared length corresponds to a well-defined polynomial. Each squared-length polynomial is nonzero modulo p: if the polynomial identity f²+g²=0 held with at least one of f,g nonzero, then −1 would be a square in the rational function field F_p(T₁,…,T_m), which is impossible. For example, compare the leading coefficients in any monomial order if both f and g are nonzero. Their product is thus a nonzero polynomial of total degree at most 2dR. A nonzero polynomial of total degree less than p cannot vanish on every point of F_p^m, by induction on the number of variables. Consequently
 
@@ -48,3 +48,19 @@ For each rare square choose one representative displacement (f_i,g_i) and let c_
     R log H ≥ θ(X;4,3)−θ(2dR;4,3).
 
 The prime number theorem gives θ(Y;4,3)=Y/2+o(X) uniformly for 0≤Y≤X: split into Y bounded and unbounded, or take the supremum of the error on [0,X]. Rearranging proves the assertion. If 2dR≥X, the result follows immediately from dR≥X/2. Thus degree plus logarithmic coefficient height o(√n) suffices for divergence, even with an unbounded number of independent real parameters.
+
+# Counting evaluations where both displacement coordinates vanish
+
+The polynomial estimates can be improved by using both components of a representative rare displacement. For any family of homomorphisms to a fixed anisotropic F_q with q²<n, the parameter space is covered by the zero sets of the rare squared lengths. If the representative displacement for a rare length is (f_i,g_i), its zero set consists exactly of evaluations where **both** f_i and g_i vanish. This observation gives the following sharper bounds.
+
+* If for each rare label at least one of its two coordinate polynomials is nonzero modulo p, choose such a component, of degree ≤d. The product of the R chosen nonzero polynomials vanishes at every parameter evaluation; its degree is ≤dR. Therefore **p≤dR**. Consequently the content argument above needs only dR<p, and the improved uniform inequality is
+
+      R (2 log H + d) ≥ (1−o(1))√n.
+
+  Indeed if dR<X, all inert primes dR<p≤X divide the product of the common coefficient contents. Thus R log H≥θ(X;4,3)−θ(dR;4,3)=(X−dR)/2+o(X). The complementary case dR≥X is immediate.
+
+* Suppose the coordinate polynomials are affine linear in m≥2 parameters. At a fixed eligible p let B count the rare labels for which **no** representative pair has linearly independent slope vectors for its two coordinate polynomials over F_p. Assume every rare label has a representative with at least one nonzero affine coordinate polynomial modulo p. Each of the R−B labels with independent slopes has at most p^(m−2) zero evaluations because two independent affine equations cut an affine space of codimension two. A label in B has at most p^(m−1) by one nonzero affine equation. Covering all p^m evaluations forces
+
+      R + (p−1)B ≥ p².
+
+  In particular when every nonzero site displacement has two linearly independent coordinate slopes modulo eligible p=(1−o(1))√n, the count is R≥(1−o(1))n. A sufficient p-independent condition is that each nonzero displacement has a nonzero integral 2×2 slope minor, with all slope coefficients bounded in absolute value by H=o(n^(1/4)). Such a nonzero minor has magnitude ≤2H²<p for the chosen primes, so it stays nonzero upon reduction. The number of parameters may vary with n.
