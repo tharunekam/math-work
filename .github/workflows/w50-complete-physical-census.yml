@@ -131,7 +131,7 @@ jobs:
           expected={'realized_candidate','realized_set','realized_equality_pattern'}
           found=dict(re.findall(r"'Erdos132\.WordFrequency\.([^']+)' depends on axioms: \[([^\]]*)\]",out))
           assert expected==set(found),found
-          assert all({x.strip() for x in v.split(',')} <= {'propext','Classical.choice','Quot.sound'} for v in found.values()),found
+          assert all({x.strip() for x in v.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for v in found.values()),found
           PY
           echo 'lean -o PhysicalWordOrbits.olean PhysicalWordOrbits.lean'
           lean -o PhysicalWordOrbits.olean PhysicalWordOrbits.lean 2>&1 | tee ../results/PhysicalWordOrbits.log
@@ -140,8 +140,9 @@ jobs:
           from pathlib import Path
           logs=Path('../results/PhysicalWordOrbits.log').read_text()+Path('../results/ReindexedPattern.log').read_text()
           found=dict(re.findall(r"'Erdos132\.((?:WordFrequency|ReindexedPattern)\.[^']+)' depends on axioms: \[([^\]]*)\]",logs))
+          found.update(dict.fromkeys(re.findall(r"'Erdos132\.((?:WordFrequency|ReindexedPattern)\.[^']+)' does not depend on any axioms",logs),''))
           assert set(found)=={'WordFrequency.realized_orbit','ReindexedPattern.measure','ReindexedPattern.same_sites','ReindexedPattern.reindexed','ReindexedPattern.three_rare'},found
-          assert all({x.strip() for x in v.split(',')} <= {'propext','Classical.choice','Quot.sound'} for v in found.values()),found
+          assert all({x.strip() for x in v.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for v in found.values()),found
           PY
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
