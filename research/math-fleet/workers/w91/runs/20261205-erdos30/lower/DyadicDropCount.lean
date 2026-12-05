@@ -151,6 +151,7 @@ theorem prime_count_le_drops (a : ℕ) (ha : 1 ≤ a) :
   · intro q hq r hr he
     have hq' := (Finset.mem_Ioc.mp (Finset.mem_filter.mp hq).1).1
     have hr' := (Finset.mem_Ioc.mp (Finset.mem_filter.mp hr).1).1
+    change q - 1 = r - 1 at he
     omega
 
 end W91.DyadicDropCount
