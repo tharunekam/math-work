@@ -250,7 +250,8 @@ private theorem digit_mass_tens (q : ℕ) :
     rw [Nat.succ_mul, sum_range_add, ih, digit_mass_partial q 10 (by decide), sum_range_succ, Nat.mul_add]
     have digits : digitSum 10 = 45 := rfl
     rw [digits]
-    by_cases hq : q = 0 <;> simp [hq] <;> omega
+    by_cases hq : q = 0 <;> simp [hq]
+    omega
 
 private theorem digit_mass_step (n : ℕ) (hn : n ≠ 0) :
     (∑ v ∈ range n, weight v) =
@@ -270,8 +271,8 @@ private theorem digit_mass_step (n : ℕ) (hn : n ≠ 0) :
       rw [sum_range_add, digit_mass_tens, digit_mass_partial q r (by omega)]
       by_cases hq : q = 0
       · have hpos : 0 < r := by omega
-        simp [hq, hpos, Nat.add_comm, Nat.add_left_comm, Nat.add_assoc]
-      · simp [hq, Nat.add_comm, Nat.add_left_comm, Nat.add_assoc]
+        simp [hq, hpos, Nat.add_comm]
+      · simp [hq, Nat.add_comm, Nat.add_assoc]
 
 private theorem prefixMass_spec (k n : ℕ) (h : n < 10^k) :
     prefixMass k n = ∑ v ∈ range n, weight v := by
@@ -293,6 +294,7 @@ private theorem headRows_Icc (lo hi : ℕ) (bound : hi < 100000) :
     have end_limit : lo + (hi+1-lo) < 10^6 := by omega
     rw [headRows, prefixMass_spec _ _ end_limit, prefixMass_spec _ _ lo_limit,
       sum_range_add, ← Finset.Ico_succ_right_eq_Icc, sum_Ico_eq_sum_range, Nat.add_sub_cancel_left]
+    rfl
   · have len : hi+1-lo = 0 := by omega
     rw [len, headRows, Nat.add_zero, Nat.sub_self, Icc_eq_empty_of_lt (by omega), sum_empty]
 
