@@ -13,8 +13,12 @@ namespace TableauFleet
 abbrev HCGrid := Cell → ℤ
 
 def hcColumnOrder (s : Finset Cell) : List Cell :=
-  s.toList.mergeSort fun a b =>
-    decide (a.2 < b.2 ∨ (a.2 = b.2 ∧ a.1 ≤ b.1))
+  (List.range (s.sup Prod.snd + 1)).flatMap fun j =>
+    ((List.range (s.sup Prod.fst + 1)).filter fun i => decide ((i, j) ∈ s)).map fun i => (i, j)
+
+def hcRank (c : Cell) : ℕ := c.1 + c.2
+
+def hcFuel (s : Finset Cell) : ℕ := s.sup hcRank + 1
 
 def hcRead (s : Finset Cell) (t : HCGrid) (c : Cell) : Option ℤ :=
   if c ∈ s then some (t c) else none
@@ -35,7 +39,7 @@ theorem hc_ne_down (c : Cell) : c ≠ hcDown c := by
   omega
 
 /-- Forward modified jeu de taquin. The fuel need only exceed the longest
-southeast path. For the full scan we use the number of cells plus one. -/
+southeast path. The full scan uses the maximum coordinate sum plus one. -/
 def hcForwardWalk (s : Finset Cell) : ℕ → HCGrid → Cell → HCGrid × Cell
   | 0, t, c => (t, c)
   | fuel+1, t, c =>
@@ -48,7 +52,7 @@ def hcForwardWalk (s : Finset Cell) : ℕ → HCGrid → Cell → HCGrid × Cell
 
 def hcInsert (s : Finset Cell) (state : HCGrid × HCGrid) (pivot : Cell) :
     HCGrid × HCGrid :=
-  let (t, last) := hcForwardWalk s (s.card + 1) state.1 pivot
+  let (t, last) := hcForwardWalk s (hcFuel s) state.1 pivot
   (t, fun c => if c.2 = pivot.2 then
        hcRecord pivot.1 last.1 ((last.2 : ℤ) - pivot.2) (fun i => state.2 (i, pivot.2)) c.1
      else state.2 c)
@@ -90,7 +94,7 @@ def hcPickPath (s : Finset Cell) (t h : HCGrid) (pivot : Cell) : Option (List Ce
   let candidates := (hcColumnOrder s).filter fun c =>
     decide (c.2 = pivot.2 ∧ pivot.1 ≤ c.1 ∧ h c ≤ 0)
   let paths ← candidates.mapM fun c =>
-    hcBackPath s t pivot (s.card + 1) (c.1, pivot.2 + (-(h c)).toNat)
+    hcBackPath s t pivot (hcFuel s) (c.1, pivot.2 + (-(h c)).toNat)
   match paths with
   | [] => none
   | p :: ps => return ps.foldl hcEarlierPath p
