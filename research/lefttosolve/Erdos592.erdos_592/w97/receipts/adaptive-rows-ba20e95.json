@@ -1,0 +1,39 @@
+{
+  "source_commit": "ba20e9597b6ba5f40dd6826d968584d32b62ee2a",
+  "file": "W19AdaptiveRows.lean",
+  "sha256": "d472866ede3d174895100d05766c4bc1a929927ed92edbc3e2f24547318f24ea",
+  "version": {
+    "command": [
+      "lean",
+      "+leanprover/lean4:v4.33.1",
+      "--version"
+    ],
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "compile": {
+    "command": [
+      "lean",
+      "+leanprover/lean4:v4.33.1",
+      "-o",
+      "W19AdaptiveRows.olean",
+      "W19AdaptiveRows.lean"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "audit_source": "import W19AdaptiveRows\n#print axioms W97AdaptiveRows.independent_selection\n",
+  "audit": {
+    "command": [
+      "lean",
+      "+leanprover/lean4:v4.33.1",
+      "Audit.lean"
+    ],
+    "stdout": "'W97AdaptiveRows.independent_selection' depends on axioms: [propext, Classical.choice]\n",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "official_root_check": false
+}
