@@ -203,82 +203,57 @@ end OMA.S_mo_259626
 open scoped BigOperators
 namespace MathFleet.W28.PolynomialDistribution
 
-theorem rect_upper {ι : Type*} (s t : Finset ι) (c : ι → ℤ) (D : ℤ)
-    (hc : ∀ i j, |c i - c j| ≤ D) :
-    (t.card : ℤ) * (∑ i ∈ s, c i) - (s.card : ℤ) * (∑ j ∈ t, c j)
-      ≤ (s.card : ℤ) * (t.card : ℤ) * D := by
-  classical
-  calc
-    _ = ∑ i ∈ s, ∑ j ∈ t, (c i - c j) := by
-      simp [Finset.sum_sub_distrib, ← Finset.mul_sum]
-    _ ≤ ∑ _i ∈ s, ∑ _j ∈ t, D := by
-      refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
-      exact (abs_le.mp (hc i j)).2
-    _ = _ := by simp [mul_assoc]
+open OMA.S_mo_259626
 
-theorem discr_of_split {ι : Type*} (s t : Finset ι) (c : ι → ℤ)
+private theorem discr_of_split {ι : Type*} (s t : Finset ι) (c : ι → ℤ)
     (D : ℤ) (hD : 0 ≤ D) (hc : ∀ i j, |c i - c j| ≤ D) :
     |((s.card : ℤ) + t.card) * (∑ i ∈ s, c i) -
       (s.card : ℤ) * ((∑ i ∈ s, c i) + ∑ j ∈ t, c j)| ≤
       ((s.card : ℤ) + t.card) * (min s.card t.card : ℕ) * D := by
-  have hprod : |((s.card : ℤ) + t.card) * (∑ i ∈ s, c i) -
-      (s.card : ℤ) * ((∑ i ∈ s, c i) + ∑ j ∈ t, c j)| ≤
-      (s.card : ℤ) * t.card * D := by
-    rw [abs_le]
-    constructor
-    · nlinarith only [rect_upper t s c D hc]
-    · nlinarith only [rect_upper s t c D hc]
-  refine hprod.trans (mul_le_mul_of_nonneg_right ?_ hD)
-  rcases le_total s.card t.card with h | h
-  · rw [min_eq_left h]
-    nlinarith only [sq_nonneg (s.card : ℤ)]
-  · rw [min_eq_right h]
-    nlinarith only [sq_nonneg (t.card : ℤ)]
+  classical
+  have upper (a b : Finset ι) :
+      (b.card : ℤ) * (∑ i ∈ a, c i) - (a.card : ℤ) * (∑ j ∈ b, c j) ≤
+        (a.card : ℤ) * b.card * D := by
+    calc
+      _ = ∑ i ∈ a, ∑ j ∈ b, (c i - c j) := by
+        simp [Finset.sum_sub_distrib, ← Finset.mul_sum]
+      _ ≤ ∑ _i ∈ a, ∑ _j ∈ b, D :=
+        Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => (abs_le.mp (hc i j)).2
+      _ = _ := by simp [mul_assoc]
+  calc
+    _ ≤ (s.card : ℤ) * t.card * D := by
+      rw [abs_le]
+      constructor
+      · nlinarith only [upper t s]
+      · nlinarith only [upper s t]
+    _ ≤ _ := by
+      refine mul_le_mul_of_nonneg_right ?_ hD
+      rcases le_total s.card t.card with h | h
+      · rw [min_eq_left h]
+        nlinarith only [sq_nonneg (s.card : ℤ)]
+      · rw [min_eq_right h]
+        nlinarith only [sq_nonneg (t.card : ℤ)]
 
-theorem eval_emod_congr {k q : ℕ} (u v : Fin k → ℤ)
-    (hv : ∀ i, u i % (q : ℤ) = v i % (q : ℤ))
-    (P : MvPolynomial (Fin k) ℤ) :
-    MvPolynomial.eval u P % (q : ℤ) = MvPolynomial.eval v P % (q : ℤ) := by
-  let f : ℤ →+* ZMod q := Int.castRingHom (ZMod q)
-  have hmap : f ∘ u = f ∘ v := by
-    funext i
-    exact (ZMod.intCast_eq_intCast_iff' (u i) (v i) q).2 (hv i)
-  apply (ZMod.intCast_eq_intCast_iff' _ _ q).1
-  change f (MvPolynomial.eval u P) = f (MvPolynomial.eval v P)
-  rw [MvPolynomial.map_eval f u P, MvPolynomial.map_eval f v P, hmap]
-
-def residueVec {k : ℕ} (q : ℕ) (hq : 0 < q) (u : Fin k → ℤ) :
-    Fin k → Fin q := fun i =>
-  ⟨(u i % (q : ℤ)).toNat, by
-    have hp : (0 : ℤ) < q := by exact_mod_cast hq
-    have hn := Int.emod_nonneg (u i) (ne_of_gt hp)
-    have hl := Int.emod_lt_of_pos (u i) hp
-    omega⟩
-
-theorem residueVec_val {k : ℕ} (q : ℕ) (hq : 0 < q) (u : Fin k → ℤ) (i : Fin k) :
-    ((residueVec q hq u i : Fin q) : ℤ) = u i % (q : ℤ) := by
-  have hp : (0 : ℤ) < q := by exact_mod_cast hq
-  exact Int.toNat_of_nonneg (Int.emod_nonneg _ (ne_of_gt hp))
-
-theorem localBound_of_residue_discrepancy
-    (hdisc : ∀ (k R q : ℕ), 0 < k → 0 < q → ∀ a b : Fin k → Fin q,
-      |(((OMA.S_mo_259626.ball k R).filter (fun u => ∀ i, u i % (q : ℤ) = (a i : ℤ))).card : ℤ) -
-        (((OMA.S_mo_259626.ball k R).filter (fun u => ∀ i, u i % (q : ℤ) = (b i : ℤ))).card : ℤ)| ≤
-        (k : ℤ) * ((q : ℤ)-1) * (2*(R : ℤ)+1)^(k-1)) :
-    OMA.S_mo_259626.LocalBound := by
+theorem localBound : LocalBound := by
   classical
   intro k R q hk hq P S
-  let T := OMA.S_mo_259626.ball k R
+  have hqZ : (0 : ℤ) < q := by exact_mod_cast hq
+  let ρ (u : Fin k → ℤ) (i : Fin k) : Fin q :=
+    ⟨(u i % (q : ℤ)).toNat, by
+      have hn := Int.emod_nonneg (u i) hqZ.ne'
+      have hl := Int.emod_lt_of_pos (u i) hqZ
+      omega⟩
+  have residue (u : Fin k → ℤ) (i : Fin k) : (ρ u i : ℤ) = u i % (q : ℤ) :=
+    Int.toNat_of_nonneg (Int.emod_nonneg _ hqZ.ne')
+  let T := ball k R
   let good (u : Fin k → ℤ) := ∃ i ∈ S, MvPolynomial.eval u P % (q : ℤ) = i.val
   let G := Finset.univ.filter (fun v : Fin k → Fin q =>
     ∃ i ∈ S, MvPolynomial.eval (fun j => (v j : ℤ)) P % (q : ℤ) = i.val)
-  let ρ := @residueVec k q hq
   let c (v : Fin k → Fin q) : ℤ := (T.filter (fun u => ρ u = v)).card
   let D := (k : ℤ) * ((q : ℤ)-1) * (2*(R : ℤ)+1)^(k-1)
   have hD : 0 ≤ D := by
-    have hq' : (1 : ℤ) ≤ q := by exact_mod_cast (Nat.succ_le_of_lt hq)
-    exact mul_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr hq'))
-      (pow_nonneg (by positivity) _)
+    have h : 0 ≤ (q : ℤ) - 1 := by omega
+    exact mul_nonneg (mul_nonneg (by positivity) h) (by positivity)
   have hfiber (v : Fin k → Fin q) :
       T.filter (fun u => ρ u = v) = T.filter (fun u => ∀ i, u i % (q : ℤ) = (v i : ℤ)) := by
     ext u
@@ -287,32 +262,36 @@ theorem localBound_of_residue_discrepancy
     intro _
     constructor
     · rintro rfl
-      exact fun i => (residueVec_val q hq u i).symm
+      exact fun i => (residue u i).symm
     · intro hh
       funext i
       apply Fin.ext
-      exact_mod_cast ((residueVec_val q hq u i).trans (hh i))
+      exact_mod_cast (residue u i).trans (hh i)
   have hc (v w : Fin k → Fin q) : |c v - c w| ≤ D := by
     dsimp only [c]
     rw [hfiber, hfiber]
-    exact hdisc k R q hk hq v w
+    exact ball_residue_count_le k R q hk hq v w
   have hmem (u : Fin k → ℤ) : ρ u ∈ G ↔ good u := by
-    have hm : ∀ j, u j % (q : ℤ) = (ρ u j : ℤ) % (q : ℤ) := by
-      intro j
-      change u j % (q : ℤ) = (residueVec q hq u j : ℤ) % (q : ℤ)
-      rw [residueVec_val]
+    let f : ℤ →+* ZMod q := Int.castRingHom (ZMod q)
+    let v (j : Fin k) : ℤ := ρ u j
+    have hmap : f ∘ u = f ∘ v := by
+      funext j
+      apply (ZMod.intCast_eq_intCast_iff' (u j) (v j) q).2
+      change u j % (q : ℤ) = (ρ u j : ℤ) % (q : ℤ)
+      rw [residue]
       simp
-    have hp := eval_emod_congr u (fun j => (ρ u j : ℤ)) hm P
+    have heval : MvPolynomial.eval u P % (q : ℤ) = MvPolynomial.eval v P % (q : ℤ) := by
+      apply (ZMod.intCast_eq_intCast_iff' _ _ q).1
+      change f (MvPolynomial.eval u P) = f (MvPolynomial.eval v P)
+      rw [MvPolynomial.map_eval f u P, MvPolynomial.map_eval f v P, hmap]
     simp only [G, Finset.mem_filter, Finset.mem_univ, true_and, good]
-    rw [hp]
+    rw [heval]
   have hweight (V : Finset (Fin k → Fin q)) :
       ∑ v ∈ V, c v = ((T.filter (fun u => ρ u ∈ V)).card : ℤ) := by
     dsimp only [c]
     exact_mod_cast (Finset.sum_card_fiberwise_eq_card_filter T V ρ)
-  have hfilter : T.filter (fun u => ρ u ∈ G) = T.filter good := by
-    ext u
-    simp only [Finset.mem_filter, hmem]
-  have hgood : ∑ v ∈ G, c v = ((T.filter good).card : ℤ) := (hweight G).trans (by rw [hfilter])
+  have hgood : ∑ v ∈ G, c v = ((T.filter good).card : ℤ) := by
+    simpa only [hmem] using hweight G
   have hall : (∑ v ∈ G, c v) + ∑ v ∈ Gᶜ, c v = (T.card : ℤ) := by
     rw [Finset.sum_add_sum_compl G c, hweight Finset.univ]
     simp
@@ -332,80 +311,45 @@ Formalization of the Chinese remainder argument for value gaps posted by
 -/
 namespace MathFleet.W28.PolynomialGaps
 
-private theorem primesAbove (b : ℕ) :
-    ∃ P : ℕ → ℕ, StrictMono P ∧
-      ∀ i, b < P i ∧ (P i).Prime ∧ P i % 4 = 3 := by
-  classical
-  choose step hgt hprime hmod using fun t : ℕ =>
-    Nat.forall_exists_prime_gt_and_modEq t (q := 4) (a := 3) (by decide) (by decide)
-  let P : ℕ → ℕ := Nat.rec (step b) (fun _ prev => step prev)
-  have hmono : StrictMono P := strictMono_nat_of_lt_succ (fun i => hgt (P i))
-  refine ⟨P, hmono, fun i => ⟨?_, ?_⟩⟩
-  · exact lt_of_lt_of_le (show b < P 0 from hgt b) (hmono.monotone (Nat.zero_le i))
-  · cases i with
-    | zero => exact ⟨hprime b, hmod b⟩
-    | succ j => exact ⟨hprime (P j), hmod (P j)⟩
-
+/-- A prime congruent to three modulo four cannot occur exactly once in a sum of squares. -/
 private theorem excludeSum {n p : ℕ} (hp : p.Prime) (hmod : p % 4 = 3)
     (hr : Nat.ModEq (p ^ 2) n p) : ¬ ∃ x y : ℕ, n = x ^ 2 + y ^ 2 := by
-  let : Fact p.Prime := ⟨hp⟩
-  have hd : p ∣ n :=
-    (hr.dvd_iff (show p ∣ p ^ 2 by simp [pow_two])).mpr (dvd_refl p)
-  have hnd : ¬ p ^ 2 ∣ n := by
-    intro hh
-    have hsmall := Nat.le_of_dvd hp.pos ((hr.dvd_iff (dvd_refl (p ^ 2))).mp hh)
-    have hlarge : p < p ^ 2 := by
-      simpa [pow_two] using (Nat.mul_lt_mul_of_pos_left hp.one_lt hp.pos)
-    omega
-  have hn : n ≠ 0 := by
-    rintro rfl
-    exact hnd (dvd_zero _)
-  have hone : 1 ≤ padicValNat p n :=
-    (padicValNat_dvd_iff_le (p := p) (n := 1) hn).mp (by simpa using hd)
-  have htwo : ¬ 2 ≤ padicValNat p n := fun h =>
-    hnd ((padicValNat_dvd_iff_le (p := p) (n := 2) hn).mpr h)
+  letI : Fact p.Prime := ⟨hp⟩
+  have hd : p ∣ n := (hr.dvd_iff (by simp [pow_two])).2 (dvd_refl p)
+  have hsq : ¬ p ^ 2 ∣ n := by
+    rw [hr.dvd_iff (dvd_refl _), pow_two]
+    exact Nat.squarefree_iff_prime_squarefree.mp hp.squarefree p hp
+  have hn : n ≠ 0 := fun h => hsq (h ▸ dvd_zero _)
   intro hsum
   obtain ⟨k, hk⟩ := Nat.eq_sq_add_sq_iff.mp hsum p (hp.mem_primeFactors hd hn) hmod
-  omega
+  have hpos := one_le_padicValNat_of_dvd hn hd
+  exact hsq ((padicValNat_dvd_iff_le hn).2 (by omega))
 
 theorem valueGaps : OMA.S_mo_259626.ValueGaps := by
   classical
   intro L B
-  obtain ⟨P, hmono, hP⟩ := primesAbove (B + L)
-  let s : Fin L → ℕ := fun i => P i.val ^ 2
+  obtain ⟨P, hmono, hP⟩ := Filter.extraction_of_frequently_atTop <|
+    (Filter.eventually_gt_atTop (B + L)).and_frequently
+      (Nat.frequently_atTop_prime_and_modEq (q := 4) (a := 3) (by decide) (by decide))
   let a : Fin L → ℕ := fun i => P i.val - (B + i.val)
+  let s : Fin L → ℕ := fun i => P i.val ^ 2
   obtain ⟨k, hk⟩ := Nat.chineseRemainderOfFinset a s Finset.univ
-    (by
-      intro i _
-      exact pow_ne_zero _ (hP i.val).2.1.ne_zero)
-    (by
-      intro i _ j _ hij
-      exact Nat.coprime_pow_primes 2 2 (hP i.val).2.1 (hP j.val).2.1
-        (fun e => hij (Fin.ext (hmono.injective e))))
+    (fun i _ => pow_ne_zero _ (hP i.val).2.1.ne_zero)
+    (fun i _ j _ hij => Nat.coprime_pow_primes 2 2 (hP i.val).2.1 (hP j.val).2.1
+      (fun e => hij (Fin.ext (hmono.injective e))))
   refine ⟨B + k, by omega, ?_⟩
   intro i x y heq
-  have hle : B + i.val ≤ P i.val := by
-    have hb := (hP i.val).1
-    have hi := i.isLt
-    omega
-  have hr := Nat.ModEq.add_right (B + i.val) (hk i (Finset.mem_univ i))
-  change Nat.ModEq (P i.val ^ 2) (k + (B + i.val))
-    (P i.val - (B + i.val) + (B + i.val)) at hr
-  rw [Nat.sub_add_cancel hle] at hr
-  have hres : Nat.ModEq (P i.val ^ 2) (B + k + i.val) (P i.val) := by
-    rwa [show B + k + i.val = k + (B + i.val) by omega]
-  apply excludeSum (hP i.val).2.1 (hP i.val).2.2 hres
+  have hle := le_trans (Nat.add_le_add_left i.isLt.le B) (hP i.val).1.le
+  apply excludeSum (hP i.val).2.1 (hP i.val).2.2 (n := B + k + i.val)
+    (by simpa only [a, s, Nat.sub_add_cancel hle, Nat.add_assoc, Nat.add_left_comm] using
+          Nat.ModEq.add_right (B + i.val) (hk i (Finset.mem_univ i)))
   refine ⟨x.natAbs, y.natAbs, ?_⟩
-  have hcast : ((B + k + i.val : ℕ) : ℤ) =
-      (x.natAbs : ℤ) ^ 2 + (y.natAbs : ℤ) ^ 2 := by
-    simp only [Nat.cast_add, Int.natAbs_sq]
-    push_cast at heq
-    linarith
-  exact_mod_cast hcast
+  apply Int.ofNat_inj.mp
+  simp only [Nat.cast_add, Nat.cast_pow, Int.natAbs_sq]
+  push_cast at heq
+  linarith
 
 end MathFleet.W28.PolynomialGaps
 
-theorem OMA.solution : type_of% @OMA.S_mo_259626.main := by
-  exact ⟨MathFleet.W28.PolynomialDistribution.localBound_of_residue_discrepancy
-    OMA.S_mo_259626.ball_residue_count_le,
-    MathFleet.W28.PolynomialGaps.valueGaps⟩
+theorem OMA.solution : type_of% @OMA.S_mo_259626.main :=
+  ⟨MathFleet.W28.PolynomialDistribution.localBound, MathFleet.W28.PolynomialGaps.valueGaps⟩
