@@ -1,0 +1,34 @@
+name: w91 prime-field quartic certificates
+on:
+  push:
+    branches: [research/math-fleet/w91]
+    paths:
+      - .github/workflows/w91-prime-quartic.yml
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/quartic-residual-primes.txt
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/prime_quartic_witnesses.py
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/check_residual_prime_witnesses.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - name: Check out the exact witness sources and residual-prime index
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Construct witnesses and verify them by independent companion matrices
+        working-directory: research/math-fleet/workers/w91/runs/20261205-erdos30/lower
+        run: python3 check_residual_prime_witnesses.py quartic-residual-primes.txt "$RUNNER_TEMP/prime-witnesses" --shards 8 --shard ${{ matrix.shard }}
+      - name: Archive checked witnesses
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prime-quartic-${{ github.run_id }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/prime-witnesses/
+          if-no-files-found: error
