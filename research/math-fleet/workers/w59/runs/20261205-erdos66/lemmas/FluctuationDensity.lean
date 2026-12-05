@@ -25,9 +25,11 @@ private theorem row_totals (a : G → ℝ) :
         invFun := fun h => h - x
         left_inv := by
           intro h
+          change x + h - x = h
           rw [add_comm x h, add_sub_cancel_right]
         right_inv := by
           intro h
+          change x + (h - x) = h
           rw [add_comm x (h - x), sub_add_cancel] }
     exact (Equiv.sum_comp subShift a).trans (Equiv.sum_comp addShift a).symm
   calc
