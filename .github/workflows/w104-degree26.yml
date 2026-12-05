@@ -1,0 +1,29 @@
+name: W104 degree-26 inverse-base census
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree26.yml'
+      - 'research/math-fleet/workers/w104/runs/degree26/rebuild.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs
+      - run: python3 research/math-fleet/workers/w104/runs/degree26/rebuild.py "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: degree26-evidence
+          path: |
+            ${{ runner.temp }}/result/*.csv
+            ${{ runner.temp }}/result/*.tsv
+            ${{ runner.temp }}/result/*.json
+            ${{ runner.temp }}/result/*.log
