@@ -77,7 +77,7 @@ export function periodicSearch(ctx,model,budget,prior) {
   let bs,ass;
   if(!path.length){bs=banks;ass=[[period,0]];}
   else{const par=visit(path.slice(0,-1));if(par.terminal)throw Error('Invalid prior branch.');bs=par.rows;ass=[...par.ass,path.at(-1)];}
-  const out=E.check(null,allowed,[],ass,mk(bs,{withIds:true,propagateSigned:true}));
+  const out=E.check(null,allowed,[],ass,mk(bs,{withIds:true,propagateSigned:true}),true);
   const terminal=out.terminal||checkSubsystem(model.points,out.frame);
   let rows;
   if(!terminal){rows=bs.map((rr,i)=>{const ok=new Set(out.native.survivorIds[i]);return rr.filter(r=>ok.has(r.id));});}
