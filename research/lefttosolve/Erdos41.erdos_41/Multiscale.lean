@@ -184,7 +184,7 @@ theorem mixed_four_sum_marked_injective {A P Q : Set ℕ}
 
 /-- A five-term certificate for an element in a larger B₃ set forces that
 element into the subset supplying the five summands. -/
-theorem five_term_certificate_forces_membership {G : Type*} [AddCommMonoid G]
+theorem five_term_certificate_forces_membership {G : Type} [AddCommMonoid G]
     {A S : Set G} (hA : NtupleCondition A 3) (hS : S ⊆ A)
     {x a b c d e : G} (hx : x ∈ A)
     (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S) (hd : d ∈ S) (he : e ∈ S)
@@ -210,7 +210,7 @@ an escape from that exception by translating each external point, excludes
 every B₃ extension outside the designated ambient model. This abstracts
 the combinatorial implication in BoseSaturation.md from its character-sum
 hypothesis; it applies to arbitrary abelian groups. -/
-theorem difference_cover_no_external {G : Type*} [AddCommGroup G]
+theorem difference_cover_no_external {G : Type} [AddCommGroup G]
     {A S B E : Set G} (hA : NtupleCondition A 3) (hSA : S ⊆ A)
     (hSB : S ⊆ B)
     (hCover : ∀ z ∉ E, ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, ∃ d ∈ S,
