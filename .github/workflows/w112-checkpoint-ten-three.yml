@@ -1,0 +1,60 @@
+name: W112 checkpoint verified ten-point and signed results
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: [.github/workflows/w112-checkpoint-ten-three.yml]
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Refresh the existing generation-two lease through the registered planner
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmpdir="$(mktemp -d)"
+          export GIT_INDEX_FILE="$tmpdir/index"
+          git config user.name "math fleet"
+          git config user.email "math-fleet@users.noreply.github.com"
+          modern=research/agent-operations/CONTROL.json
+          legacy=research/math-fleet/CONTROL.json
+          checkpoint=1c8c8ac2f4646ec3b5ccfc8ce930433d9834ab4b
+          path=research/lefttosolve/mo-364725/checkpoints/w112-ten-three-duality-and-signed-gates.md
+          run=w112-mo364725-nonorientable-20261205t0706z
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            mh="$(git rev-parse origin/agent-operations)"
+            lh="$(git rev-parse origin/math-fleet-control)"
+            mb="$(git rev-parse "$mh:$modern")"
+            lb="$(git rev-parse "$lh:$legacy")"
+            git show "$mh:$modern" > "$tmpdir/modern"
+            git show "$lh:$legacy" > "$tmpdir/legacy"
+            git show "$mh:tools/agent_claims.py" > "$tmpdir/planner.py"
+            current="$(jq -r '.tasks["lefttosolve:mo-364725"].checkpoint.commit' "$tmpdir/modern")"
+            if [[ "$current" = "$checkpoint" ]]; then
+              jq -e --arg run "$run" '.tasks["lefttosolve:mo-364725"] | .run_id==$run and .phase=="work" and .generation==2' "$tmpdir/modern"; exit 0
+            fi
+            if [[ "$current" != "c59ecb9995e96801746de5e52cad4a174b31c496" ]]; then echo "Newer checkpoint already present: $current"; exit 1; fi
+            jq -nc --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg run "$run" --arg commit "$checkpoint" --arg path "$path" '{op:"heartbeat",track:"lefttosolve",task:"mo-364725",run_id:$run,generation:2,now:$now,checkpoint:{commit:$commit,path:$path}}' > "$tmpdir/action"
+            python3 "$tmpdir/planner.py" --state "$tmpdir/modern" --action "$tmpdir/action" --head "$mh" --blob "$mb" --legacy-state "$tmpdir/legacy" --legacy-head "$lh" --legacy-blob "$lb" > "$tmpdir/plan"
+            jq -e --arg head "$mh" --arg old "$mb" '.changed and .status=="heartbeat" and .expected_head==$head and .expected_blob==$old' "$tmpdir/plan"
+            jq -jr '.content' "$tmpdir/plan" > "$tmpdir/planned"
+            new="$(git hash-object -w "$tmpdir/planned")"
+            test "$new" = "$(jq -r .new_blob "$tmpdir/plan")"
+            git read-tree "$mh"
+            git update-index --cacheinfo "100644,$new,$modern"
+            next="$(git commit-tree "$(git write-tree)" -p "$mh" -m 'MO364725: checkpoint ten-point three-complexes and signed gates under generation two')"
+            refs="$(git ls-remote --heads origin agent-operations math-fleet-control)"
+            read -r cur_m _ <<< "$(awk '$2=="refs/heads/agent-operations"' <<< "$refs")"
+            read -r cur_l _ <<< "$(awk '$2=="refs/heads/math-fleet-control"' <<< "$refs")"
+            if [[ "$cur_m" != "$mh" || "$cur_l" != "$lh" ]]; then continue; fi
+            if git push origin "$next:refs/heads/agent-operations"; then
+              git fetch -q --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations
+              git show "origin/agent-operations:$modern" | jq -e --arg c "$checkpoint" --arg p "$path" --arg r "$run" '.revision as $rev | .tasks["lefttosolve:mo-364725"] | select(.generation==2 and .phase=="work" and .run_id==$r and .checkpoint=={commit:$c,path:$p}) | {revision:$rev,run_id,generation,expires_at,checkpoint}'
+              exit 0
+            fi
+          done
+          exit 1
