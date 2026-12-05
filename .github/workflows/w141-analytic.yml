@@ -12,6 +12,9 @@ on:
       - 'research/math-fleet/workers/w141/lean/LeafCounting.lean'
       - 'research/math-fleet/workers/w141/lean/LeafSparse.lean'
       - 'research/math-fleet/workers/w141/lean/ExteriorBalance.lean'
+      - 'research/math-fleet/workers/w141/lean/TriangleFreeCase.lean'
+      - 'research/math-fleet/workers/w141/lean/TriangleCount.lean'
+      - 'research/math-fleet/workers/w141/lean/TriangleIntersection.lean'
       - 'research/math-fleet/workers/w141/lean/TriangleForestSizes.lean'
 permissions:
   contents: read
@@ -68,7 +71,7 @@ jobs:
           mkdir -p .lake/build/lib/lean
           lake env lean -j1 -o .lake/build/lib/lean/W141CanonicalRing.olean W141CanonicalRing.lean
           rc=0
-          for module in TriangleDetour LeafPaths LeafCore TriangleForestSizes SecondLayer LeafCounting LeafSparse ExteriorBalance; do
+          for module in TriangleDetour LeafPaths LeafCore TriangleForestSizes SecondLayer LeafCounting LeafSparse ExteriorBalance TriangleFreeCase TriangleCount TriangleIntersection; do
             printf 'W141_ANALYTIC_MODULE %s\n' "$module"
             status=0
             lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean" || status=$?

@@ -44,7 +44,14 @@
       "source_bytes": 54589,
       "independent_replay": "subgraph/source-audit.json",
       "upstream_lint": "subgraph/lint.json",
-      "official_status": "awaiting pinned stock checker after row-evaluation and conditional repairs"
+      "official_status": "awaiting pinned stock checker after row-evaluation and conditional repairs",
+      "kernel_probes": {
+        "eight_isolated_successes": "checker/numeric-47513299867.json",
+        "repeat_and_combined": "checker/numeric-47515040909.json",
+        "combined_exit": 137,
+        "evaluation_revision": "ddf824c13713674aa25306ff29b6432bf402708e",
+        "separate_and_binary_run": 47516116513
+      }
     }
   },
   "verification": "The stock checker rejected the previous candidates. The new sources use bounded range scans for neighbor names and mask keys, apply the degree bound before the powerset image, and explicitly expose each action conditional. All three sources pass exact-target lint and the independent finite certificate checks. Acceptance awaits the stock Lean checker.",
@@ -71,5 +78,20 @@
       "receipt": "checker/quotient-47507185245.zip",
       "artifact_sha256": "6548a820894776a187559a36275aa7bd2ca8c9d7a1964860d091718f28ef5f54"
     }
+  },
+  "mathematical_proof": {
+    "scope": "All orders 13 through 20. The proof also gives the lower bound 21 when some vertex belongs to no triangle.",
+    "argument": "notes/bounded_eight_cycle.md",
+    "cases": [
+      "notes/triangle_free_root.md",
+      "notes/triangle_covered_bound.md",
+      "notes/all_edges_in_triangles.md"
+    ],
+    "alternate_counts": [
+      "notes/triangle_path_orders.md",
+      "notes/triangle_path_large_orders.md"
+    ],
+    "first_kernel_receipt": "checker/analytic-47515925741.json",
+    "formal_work": "The triangle-free root proof and triangle intersection argument are being checked as analytic modules. The official whole-theorem workflows use the independent finite graph certificate."
   }
 }

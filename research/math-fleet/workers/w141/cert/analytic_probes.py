@@ -9,6 +9,7 @@ IMPORTS = [
     'Mathlib.Combinatorics.SimpleGraph.CycleGraph',
     'Mathlib.Combinatorics.SimpleGraph.Finite',
     'Mathlib.Combinatorics.SimpleGraph.DegreeSum',
+    'Mathlib.Combinatorics.SimpleGraph.Triangle.Basic',
     'Mathlib.Data.Finset.Card',
     'Mathlib.Data.List.Chain',
     'Mathlib.Data.List.Nodup',
@@ -35,7 +36,10 @@ def render(canonical, helpers, project):
                ('SecondLayer','W141.LeafPaths','closed_ball_card'),
                ('LeafCounting','W141.LeafPaths','sparse_of_no_branching_core'),
                ('LeafSparse','W141.LeafPaths','secondLayer_incidence'),
-               ('ExteriorBalance','W141.LeafPaths','exterior_balance')]
+               ('ExteriorBalance','W141.LeafPaths','exterior_balance'),
+               ('TriangleFreeCase','W141.LeafPaths','triangle_free_vertex_forces_eight'),
+               ('TriangleCount','Erdos64C8','threeDvdEdgeCountOfUniqueCommonNeighbor'),
+               ('TriangleIntersection','Erdos64C8','uncovered_edge_unique')]
     names = {name for name, _, _ in modules}
     for name, namespace, thm in modules:
         path = helpers/(name + '.lean')

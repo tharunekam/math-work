@@ -5,7 +5,7 @@ namespace Erdos64C8
 open SimpleGraph
 
 /-- Two vertices determine the third vertex of a particular three-clique. -/
-private theorem thirdOfTriangle {V : Type*} [DecidableEq V] {G : SimpleGraph V}
+theorem thirdOfTriangle {V : Type*} [DecidableEq V] {G : SimpleGraph V}
     {s : Finset V} (hs : G.IsNClique 3 s) {a b : V} (ha : a ∈ s) (hb : b ∈ s)
     (hab : a ≠ b) :
     ∃ c, G.Adj a c ∧ G.Adj b c ∧ s = {a, b, c} := by
