@@ -1,0 +1,23 @@
+# Counting odd primes in an A154258 covering step
+
+For a fixed input parity, the finite sample consists of all distinct admissible shifts \(F_s+F_t^2\le 10^{15}\) of the opposite parity. The Fibonacci values start at 1 and 2, representing indices 2 and 3. At least one of the two values must be odd. A covering progression induces one forbidden residue for each odd prime dividing its step. Those residues must cover every sample point.
+
+The search assumes exactly 25 primes and uses the three independently established order statistics. At most 22 selected primes can be less than 157, at most 23 less than 503, and at most 24 less than 2309. The previous unrestricted count already excluded fewer than 25. These restrictions concern a progression of counterexamples, whereas the original conjecture asks for a representation of every integer at least 5.
+
+## Complete classification of residue classes
+
+Separate the sorted shifts into four consecutive buckets of sizes differing by at most one. If a prime residue class contains at least five shifts, the prime divides a difference of two shifts in the same bucket. Every such odd prime is therefore among the prime factors of the within-bucket differences. All other prime choices, and every class that hits at most four remaining points, can be replaced in a relaxation by a free slot capable of covering any four points. Free slots consume the total budget and do not consume the size quotas. This can only enlarge the set of covers.
+
+For even input the sample has 1,126 points and 331 primes possess a class of size at least five. The figures for odd input are 1,127 and 339. Deterministic Miller–Rabin and Pollard factorization discover the candidate primes. The separate certificate mode verifies each candidate by factoring its predecessor completely, proving the predecessor's prime factors recursively, and finding a Fermat witness whose order retains the full power of each prime factor. Thus the primality of every encountered factor has an independent Lucas certificate. See `catalogue-check.json` for the counts. No trial uses magnitudes beyond JavaScript's exact integer range for Fibonacci sums or differences. Modular products in the factorization use `BigInt`.
+
+## Counting possible hits
+
+At any node, an explicit prime has a maximum number of hits on the active set. Record its positive gain over a four-point free slot. The upper bound is four times the remaining number of slots plus the largest feasible sum of gains. The eligibility restrictions are nested upper quotas on primes below the three thresholds, together with the overall cardinality limit. These are the independent sets of a laminar matroid. The descending-weight greedy algorithm maximizes the gain. A total strictly below the remaining point count excludes the node.
+
+The implementation enumerates the next used class or skips the prime. Before descending it also bounds the remaining primes on the parent active set. It can discard a class whose current hit count plus that upper bound cannot reach the number of points. Every recursive call removes its chosen class and decrements both the total budget and the applicable quotas. When at most four times the remaining number of slots are uncovered the relaxation succeeds.
+
+The optional weighted cut uses positive integer weights on active points. If exactly \(j\) explicit primes remain, their upper contribution is the sum of the greedy maximum class weights of those \(j\) eligible primes. The free part is bounded by the sum of the largest \(4(k-j)\) active point weights, clipped at the number of available points. Taking the maximum over all feasible \(j\) yields an upper bound. A branch is excluded only when this bound falls strictly below the total active weight. Adaptively changing the weights selects further valid inequalities. The direct regression enumerates all odd primes up to the sample width and tries every relevant class in fixed order without capacity pruning; both solvers agree on 432 instances.
+
+## Replay
+
+Run `node validate.js`. To certify the catalogue run `node finite-cover.js certify 1000000000000000 P 25 4` for each input parity P. For the finite searches use `node finite-cover.js partition 1000000000000000 P 25 4 A B METHOD` with A taking the values −1 through 2 and B taking the values −1 through 4. Pass the negative value as ASCII `-1`. It means that the prime is skipped. The remaining values index the classes of 3 or 5 in descending size order. For identical sizes, ties retain first appearance on the sorted shift list. METHOD is `plain` or `weighted`. All 24 outcomes on a parity must be negative for the claimed count bound on that parity.
