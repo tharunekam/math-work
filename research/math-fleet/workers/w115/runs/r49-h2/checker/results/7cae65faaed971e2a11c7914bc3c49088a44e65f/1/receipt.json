@@ -1,0 +1,52 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "7cae65faaed971e2a11c7914bc3c49088a44e65f",
+  "source_commit": "12be58430772af4d6637599b53dd58b1b208e146",
+  "run_id": "47492733601",
+  "run_attempt": "1",
+  "upstream_sha": "7c6c8686d01a27dda1b6734c048d231cad5a6285",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "StructuralSmoke",
+      "path": "research/math-fleet/workers/w115/runs/r49-h2/model/StructuralSmoke.lean",
+      "sha256": "3d638205239ac63bc930708422eac5464c5abb3d14827627d146475512bc12e1",
+      "bytes": 89420
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "OMAReductions.R_Erdos1052_erdos_1052_R49_H2_R1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/W115CanonicalSmoke.olean",
+        "W115CanonicalSmoke.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/StructuralSmoke.olean",
+        "StructuralSmoke.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 0,
+  "compiler_log_sha256": "5c6a28eb6685b5abbc9beb65100fd26d2602c06c82899849fbd159c1244281d4"
+}
