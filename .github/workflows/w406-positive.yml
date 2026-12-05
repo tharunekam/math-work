@@ -17,18 +17,45 @@ on:
 permissions:
   contents: read
 jobs:
+  reconcile:
+    if: contains(github.event.head_commit.message, '[move-queue]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 8
+    permissions:
+      actions: write
+      contents: read
+    outputs:
+      modes: ${{ steps.move.outputs.modes }}
+      canonical: ${{ steps.move.outputs.canonical }}
+      forest: ${{ steps.move.outputs.forest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w406/positive
+      - name: Preserve live work and move only confirmed worker-owned queue entries
+        id: move
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w406/positive/reconcile_queue.py
   check:
+    needs: reconcile
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ${{ fromJSON(needs.reconcile.outputs.modes || (contains(github.event.head_commit.message, '[reflection]') && '["reflection"]' || '["onestep"]')) }}
     concurrency:
-      group: math-fleet-w406-positive-${{ contains(github.event.head_commit.message, '[reflection]') && 'reflection' || 'onestep' }}
+      group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "!contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 75
     env:
-      W406_REFLECTION: ${{ contains(github.event.head_commit.message, '[reflection]') }}
+      W406_REFLECTION: ${{ matrix.mode == 'reflection' }}
       FORMAL_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
       LEAN_ARCHIVE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
@@ -126,18 +153,22 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w406-positive-${{ github.sha }}-${{ github.run_attempt }}
+          name: w406-positive-${{ github.sha }}-${{ github.run_attempt }}-${{ matrix.mode }}
           path: results/
           if-no-files-found: error
           retention-days: 30
 
   archive:
-    needs: check
+    needs: [check, reconcile]
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ${{ fromJSON(needs.reconcile.outputs.modes || (contains(github.event.head_commit.message, '[reflection]') && '["reflection"]' || '["onestep"]')) }}
     if: always() && needs.check.outputs.artifact != '' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     permissions:
       actions: read
       contents: write
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -147,12 +178,17 @@ jobs:
       - name: Archive the immutable checker ZIP and its exact diagnostic reports
         env:
           GH_TOKEN: ${{ github.token }}
-          ARTIFACT: ${{ needs.check.outputs.artifact }}
-          DIGEST: ${{ needs.check.outputs.digest }}
+          MODE: ${{ matrix.mode }}
+          MIGRATED: ${{ contains(github.event.head_commit.message, '[move-queue]') }}
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/w406-verified"
           mkdir -p "$dir"
+          wanted="w406-positive-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT-$MODE"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" > "$dir/artifacts.json"
+          ARTIFACT=$(jq -er --arg n "$wanted" '.artifacts[] | select(.name==$n) | .id' "$dir/artifacts.json")
+          DIGEST=$(jq -er --arg n "$wanted" '.artifacts[] | select(.name==$n) | .digest' "$dir/artifacts.json")
+          rm "$dir/artifacts.json"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > "$dir/original.zip"
           printf '%s  %s\n' "${DIGEST#sha256:}" "$dir/original.zip" | sha256sum -c --strict
           python3 - "$dir" <<'PY'
@@ -175,6 +211,7 @@ jobs:
           test -f "$dir/development-receipt.json" || exit 0
           root=research/math-fleet/workers/w406/positive/receipts
           dest="$root/$GITHUB_RUN_ID"
+          if test "$MIGRATED" = true; then dest="$dest-$MODE"; fi
           if test "$GITHUB_RUN_ATTEMPT" != 1; then dest="$dest-attempt-$GITHUB_RUN_ATTEMPT"; fi
           git config user.name 'math-fleet Lean checker'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
@@ -272,11 +309,12 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
   forest:
-    if: contains(github.event.head_commit.message, '[forest]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    needs: reconcile
+    if: always() && !cancelled() && (contains(github.event.head_commit.message, '[forest]') || needs.reconcile.outputs.forest == 'true') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
       group: math-fleet-w406-forest-package
       cancel-in-progress: false
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
     permissions:
       contents: write
