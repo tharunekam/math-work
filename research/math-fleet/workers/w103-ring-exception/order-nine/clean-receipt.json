@@ -1,0 +1,148 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_manifest": {
+    "DenseTable": {
+      "sha256": "2a0a5ba0abf929fb012225111149d5d344c58608badace5b6bbc3062679cf2b2",
+      "theorems": [
+        "Ramsey552.DenseTable.lift",
+        "Ramsey552.DenseTable.witness"
+      ]
+    },
+    "TranslationBlocks": {
+      "sha256": "fe411c8561cdb0b264c813308ff72c101c86309eb8cf142ce78df4b7eed4e279",
+      "theorems": [
+        "Ramsey552.TranslationBlocks.index_distinct",
+        "Ramsey552.TranslationBlocks.degree",
+        "Ramsey552.TranslationBlocks.common_part",
+        "Ramsey552.TranslationBlocks.common_unique"
+      ]
+    },
+    "TranslationCycles": {
+      "sha256": "644dfa0baa5bb66dd2283425877ac21349efa2bbde49ab062ec0a5119cd5a197",
+      "theorems": [
+        "Ramsey552.TranslationCycles.period_three",
+        "Ramsey552.TranslationCycles.period_nine"
+      ]
+    },
+    "NineRingLaws": {
+      "sha256": "1e3ede22bf1b2431f46ec13b47cbe886d5d5f8f37e6536fc95cc6209ce8b63f3",
+      "theorems": [
+        "Ramsey552.NineRingLaws.nine_zero",
+        "Ramsey552.NineRingLaws.partition"
+      ]
+    },
+    "NineRegularLift": {
+      "sha256": "6cf0b4b560cbd819cbdead467e9de90a388209aeb7a85e9abb03f8346a32c977",
+      "theorems": [
+        "Ramsey552.NineRegularLift.attained"
+      ]
+    },
+    "NineExactLift": {
+      "sha256": "be08efa32e58e58fd67ac9109d2787cf01a8ae29fcdc10deed5f073d890bd20f",
+      "theorems": [
+        "Ramsey552.NineExactLift.obstruction",
+        "Ramsey552.NineExactLift.lower",
+        "Ramsey552.NineExactLift.maximum"
+      ]
+    }
+  },
+  "objects": {
+    "DenseTable": {
+      "size": 233464,
+      "sha256": "3ed5ace0a92b04d479183e70c5c9f54d82f8ae65a4384faae31bbb11c6a0efc9"
+    },
+    "TranslationBlocks": {
+      "size": 113960,
+      "sha256": "9d53704fd44a542840e48c5050ab489c4131ed601351d699a9673f1094924741"
+    },
+    "TranslationCycles": {
+      "size": 255248,
+      "sha256": "dc31914c2095c196f08fd0fb16713360e8a4a0cd336f5ec6c726eb5f3f7a21ca"
+    },
+    "NineRingLaws": {
+      "size": 426416,
+      "sha256": "3dada672e450d3cb597d9a248798e72b8e82e0bcce85d06262795db2c09fff57"
+    },
+    "NineRegularLift": {
+      "size": 289192,
+      "sha256": "a4a1ca346d0b5d6de6061e512f8c0f31e909b8eadaef8a299774d336b4eef9f8"
+    },
+    "NineExactLift": {
+      "size": 364576,
+      "sha256": "0c5c7c90cc9debf30a168778e4d6c22a315d4ed89c5bb8650b38c475709cc08e"
+    }
+  },
+  "source_logs": {
+    "DenseTable": "'Ramsey552.DenseTable.lift' does not depend on any axioms\n'Ramsey552.DenseTable.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "TranslationBlocks": "'Ramsey552.TranslationBlocks.index_distinct' depends on axioms: [propext, Quot.sound]\n'Ramsey552.TranslationBlocks.degree' depends on axioms: [propext, Quot.sound]\n'Ramsey552.TranslationBlocks.common_part' depends on axioms: [propext, Quot.sound]\n'Ramsey552.TranslationBlocks.common_unique' depends on axioms: [propext, Quot.sound]\n",
+    "TranslationCycles": "'Ramsey552.TranslationCycles.period_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.TranslationCycles.period_nine' depends on axioms: [propext, Quot.sound]\n",
+    "NineRingLaws": "'Ramsey552.NineRingLaws.nine_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.NineRingLaws.partition' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "NineRegularLift": "'Ramsey552.NineRegularLift.attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "NineExactLift": "'Ramsey552.NineExactLift.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.NineExactLift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.NineExactLift.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "fresh_log": "Ramsey552.DenseTable.lift.{u} {t : Nat} {R : Type u} (zero : R) (add sub : R \u2192 R \u2192 R) (left : \u2200 (x : R), add zero x = x)\n  (restore : \u2200 (x y : R), add (sub x y) y = x) (table : Fin t \u2192 Fin t \u2192 R) (E : Fin t \u2192 Fin t \u2192 Prop) {i j u v : Fin t}\n  (ij : i \u2260 j) (uv : u \u2260 v) (iu : E i u) (ju : E j u) (iv : E i v) (jv : E j v)\n  (eq : sub (table j u) (table i u) = sub (table j v) (table i v)) :\n  \u2203 x y z w,\n    x \u2260 y \u2227\n      z \u2260 w \u2227\n        Ramsey552.DenseTable.Adj add table E x z \u2227\n          Ramsey552.DenseTable.Adj add table E y z \u2227\n            Ramsey552.DenseTable.Adj add table E x w \u2227 Ramsey552.DenseTable.Adj add table E y w\n'Ramsey552.DenseTable.lift' does not depend on any axioms\nRamsey552.DenseTable.witness.{u} {t r s k : Nat} {R : Type u} (zero : R) (add sub : R \u2192 R \u2192 R)\n  (left : \u2200 (x : R), add zero x = x) (restore : \u2200 (x y : R), add (sub x y) y = x) (table : Fin t \u2192 Fin t \u2192 R)\n  (E : Fin t \u2192 Fin t \u2192 Prop) [DecidableRel E] (row : Fin t \u2192 Fin r) (col : Fin t \u2192 Fin s)\n  (rect :\n    \u2200 (i j u v : Fin t), row i = row j \u2192 col u = col v \u2192 sub (table j u) (table i u) = sub (table j v) (table i v))\n  (many : r < t) (dense : t + s < 2 * k)\n  (degree : \u2200 (i : Fin t), k \u2264 List.countP (fun j => decide (E i j)) (List.finRange t)) :\n  \u2203 x y z w,\n    x \u2260 y \u2227\n      z \u2260 w \u2227\n        Ramsey552.DenseTable.Adj add table E x z \u2227\n          Ramsey552.DenseTable.Adj add table E y z \u2227\n            Ramsey552.DenseTable.Adj add table E x w \u2227 Ramsey552.DenseTable.Adj add table E y w\n'Ramsey552.DenseTable.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.TranslationBlocks.index_distinct {i j : Fin 9}\n  (same : Ramsey552.TranslationBlocks.part i = Ramsey552.TranslationBlocks.part j)\n  (equal : Ramsey552.TranslationBlocks.digit i = Ramsey552.TranslationBlocks.digit j) : i = j\n'Ramsey552.TranslationBlocks.index_distinct' depends on axioms: [propext, Quot.sound]\nRamsey552.TranslationBlocks.degree (i : Fin 9) :\n  List.countP (fun j => decide (Ramsey552.TranslationBlocks.Edge i j)) (List.finRange 9) = 6\n'Ramsey552.TranslationBlocks.degree' depends on axioms: [propext, Quot.sound]\nRamsey552.TranslationBlocks.common_part {i j u v : Fin 9} (a : Ramsey552.TranslationBlocks.Edge i u)\n  (b : Ramsey552.TranslationBlocks.Edge j u) (c : Ramsey552.TranslationBlocks.Edge i v)\n  (d : Ramsey552.TranslationBlocks.Edge j v) :\n  Ramsey552.TranslationBlocks.part i = Ramsey552.TranslationBlocks.part j \u2228\n    Ramsey552.TranslationBlocks.part u = Ramsey552.TranslationBlocks.part v\n'Ramsey552.TranslationBlocks.common_part' depends on axioms: [propext, Quot.sound]\nRamsey552.TranslationBlocks.common_unique.{u} {R : Type u} (add : R \u2192 R \u2192 R) (table : Fin 9 \u2192 Fin 9 \u2192 R)\n  (left : \u2200 (x y z : R), add x z = add y z \u2192 x = y) (right : \u2200 (x y z : R), add x y = add x z \u2192 y = z)\n  (separate :\n    \u2200 (i j u v : Fin 9) (x y z w : R),\n      i \u2260 j \u2192\n        u \u2260 v \u2192\n          Ramsey552.TranslationBlocks.part i = Ramsey552.TranslationBlocks.part j \u2228\n              Ramsey552.TranslationBlocks.part u = Ramsey552.TranslationBlocks.part v \u2192\n            add x z = table i u \u2192 add y z = table j u \u2192 add x w = table i v \u2192 add y w = table j v \u2192 False)\n  {x y z w : Ramsey552.DenseTable.Vertex 9 R} (xy : x \u2260 y)\n  (xz : Ramsey552.DenseTable.Adj add table Ramsey552.TranslationBlocks.Edge x z)\n  (yz : Ramsey552.DenseTable.Adj add table Ramsey552.TranslationBlocks.Edge y z)\n  (xw : Ramsey552.DenseTable.Adj add table Ramsey552.TranslationBlocks.Edge x w)\n  (yw : Ramsey552.DenseTable.Adj add table Ramsey552.TranslationBlocks.Edge y w) : z = w\n'Ramsey552.TranslationBlocks.common_unique' depends on axioms: [propext, Quot.sound]\nRamsey552.TranslationCycles.period_three (f : Fin 9 \u2192 Fin 9) (period : \u2200 (x : Fin 9), f (f (f x)) = x)\n  (nofix : \u2200 (x : Fin 9), f x \u2260 x) :\n  \u2203 base,\n    \u2200 (i j : Fin 9),\n      Ramsey552.TranslationCycles.move f (Ramsey552.TranslationBlocks.digit i)\n            (base (Ramsey552.TranslationBlocks.part i)) =\n          Ramsey552.TranslationCycles.move f (Ramsey552.TranslationBlocks.digit j)\n            (base (Ramsey552.TranslationBlocks.part j)) \u2192\n        i = j\n'Ramsey552.TranslationCycles.period_three' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.TranslationCycles.period_nine.{u} {A : Type u} (f : A \u2192 A) (seq : Fin 9 \u2192 A)\n  (inj : \u2200 (i j : Fin 9), seq i = seq j \u2192 i = j) (next : \u2200 (i j : Fin 9), \u2191j = \u2191i + 1 \u2192 f (seq i) = seq j) :\n  \u2203 base,\n    \u2200 (i j : Fin 9),\n      Ramsey552.TranslationCycles.move f (Ramsey552.TranslationBlocks.digit i)\n            (base (Ramsey552.TranslationBlocks.part i)) =\n          Ramsey552.TranslationCycles.move f (Ramsey552.TranslationBlocks.digit j)\n            (base (Ramsey552.TranslationBlocks.part j)) \u2192\n        i = j\n'Ramsey552.TranslationCycles.period_nine' depends on axioms: [propext, Quot.sound]\nRamsey552.NineRingLaws.nine_zero.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R) :\n  9 = 0\n'Ramsey552.NineRingLaws.nine_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.NineRingLaws.partition.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R) :\n  \u2203 base,\n    \u2200 (i j : Fin 9),\n      base (Ramsey552.TranslationBlocks.part i) + Ramsey552.NineRingLaws.nval \u2191(Ramsey552.TranslationBlocks.digit i) =\n          base (Ramsey552.TranslationBlocks.part j) +\n            Ramsey552.NineRingLaws.nval \u2191(Ramsey552.TranslationBlocks.digit j) \u2192\n        i = j\n'Ramsey552.NineRingLaws.partition' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.NineRegularLift.attained.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R) :\n  \u2203 L,\n    (\u2200 (i j : Fin 9), L i = L j \u2192 i = j) \u2227\n      (\u2200 (x : R), \u2203 i, L i = x) \u2227\n        (\u2200 (x y : Ramsey552.DenseTable.Vertex 9 R),\n            Ramsey552.NineRegularLift.Adj L x y \u2192 Ramsey552.NineRegularLift.Adj L y x) \u2227\n          (\u2200 (x : Ramsey552.DenseTable.Vertex 9 R), \u00acRamsey552.NineRegularLift.Adj L x x) \u2227\n            (\u2200 (x y z w : Ramsey552.DenseTable.Vertex 9 R),\n                x \u2260 y \u2192\n                  Ramsey552.NineRegularLift.Adj L x z \u2192\n                    Ramsey552.NineRegularLift.Adj L y z \u2192\n                      Ramsey552.NineRegularLift.Adj L x w \u2192 Ramsey552.NineRegularLift.Adj L y w \u2192 z = w) \u2227\n              \u2200 (x : Ramsey552.DenseTable.Vertex 9 R),\n                \u2203 f,\n                  (\u2200 (a b : Fin 6), f a = f b \u2192 a = b) \u2227\n                    \u2200 (y : Ramsey552.DenseTable.Vertex 9 R), Ramsey552.NineRegularLift.Adj L x y \u2194 \u2203 a, f a = y\n'Ramsey552.NineRegularLift.attained' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.NineExactLift.obstruction.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R)\n  (nf : Ramsey552.NineExactLift.Nonfield R) {k : Nat} (large : 6 < k) (L : Fin 9 \u2192 R) (E : Fin 9 \u2192 Fin 9 \u2192 Prop)\n  [DecidableRel E] (degree : \u2200 (i : Fin 9), k \u2264 List.countP (fun j => decide (E i j)) (List.finRange 9)) :\n  \u2203 x y z w,\n    x \u2260 y \u2227\n      z \u2260 w \u2227\n        Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E x z \u2227\n          Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E y z \u2227\n            Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E x w \u2227\n              Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E y w\n'Ramsey552.NineExactLift.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.NineExactLift.lower.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R) :\n  Ramsey552.NineExactLift.Feasible R 6\n'Ramsey552.NineExactLift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.NineExactLift.maximum.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R)\n  (nf : Ramsey552.NineExactLift.Nonfield R) :\n  Ramsey552.NineExactLift.Feasible R 6 \u2227 \u2200 (k : Nat), Ramsey552.NineExactLift.Feasible R k \u2192 k \u2264 6\n'Ramsey552.NineExactLift.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "declarations": {
+    "Ramsey552.DenseTable.lift": [],
+    "Ramsey552.DenseTable.witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.TranslationBlocks.index_distinct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.TranslationBlocks.degree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.TranslationBlocks.common_part": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.TranslationBlocks.common_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.TranslationCycles.period_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.TranslationCycles.period_nine": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.NineRingLaws.nine_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.NineRingLaws.partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.NineRegularLift.attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.NineExactLift.obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.NineExactLift.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.NineExactLift.maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "verdict": "accepted"
+}

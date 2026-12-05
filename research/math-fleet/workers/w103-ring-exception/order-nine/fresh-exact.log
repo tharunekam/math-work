@@ -1,0 +1,16 @@
+Ramsey552.NineExactLift.obstruction.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R)
+  (nf : Ramsey552.NineExactLift.Nonfield R) {k : Nat} (large : 6 < k) (L : Fin 9 → R) (E : Fin 9 → Fin 9 → Prop)
+  [DecidableRel E] (degree : ∀ (i : Fin 9), k ≤ List.countP (fun j => decide (E i j)) (List.finRange 9)) :
+  ∃ x y z w,
+    x ≠ y ∧
+      z ≠ w ∧
+        Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E x z ∧
+          Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E y z ∧
+            Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E x w ∧
+              Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E y w
+Ramsey552.NineExactLift.maximum.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R)
+  (nf : Ramsey552.NineExactLift.Nonfield R) :
+  Ramsey552.NineExactLift.Feasible R 6 ∧ ∀ (k : Nat), Ramsey552.NineExactLift.Feasible R k → k ≤ 6
+'Ramsey552.NineExactLift.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey552.NineExactLift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramsey552.NineExactLift.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,64 @@
+theorem Ramsey552.NineRegularLift.attained.{u} : ∀ {R : Type u} [inst : Lean.Grind.CommRing R]
+  (N : Ramsey552.NineRingLaws.Numbering R),
+  ∃ L,
+    (∀ (i j : Fin 9), L i = L j → i = j) ∧
+      (∀ (x : R), ∃ i, L i = x) ∧
+        (∀ (x y : Ramsey552.DenseTable.Vertex 9 R),
+            Ramsey552.NineRegularLift.Adj L x y → Ramsey552.NineRegularLift.Adj L y x) ∧
+          (∀ (x : Ramsey552.DenseTable.Vertex 9 R), ¬Ramsey552.NineRegularLift.Adj L x x) ∧
+            (∀ (x y z w : Ramsey552.DenseTable.Vertex 9 R),
+                x ≠ y →
+                  Ramsey552.NineRegularLift.Adj L x z →
+                    Ramsey552.NineRegularLift.Adj L y z →
+                      Ramsey552.NineRegularLift.Adj L x w → Ramsey552.NineRegularLift.Adj L y w → z = w) ∧
+              ∀ (x : Ramsey552.DenseTable.Vertex 9 R),
+                ∃ f,
+                  (∀ (a b : Fin 6), f a = f b → a = b) ∧
+                    ∀ (y : Ramsey552.DenseTable.Vertex 9 R), Ramsey552.NineRegularLift.Adj L x y ↔ ∃ a, f a = y :=
+fun {R} [Lean.Grind.CommRing R] N =>
+  Exists.casesOn (Ramsey552.NineRingLaws.partition N) fun base inj =>
+    let L := Ramsey552.NineRegularLift.label✝ base;
+    Exists.intro L
+      ⟨inj,
+        ⟨Ramsey552.NineRegularLift.onto N L inj,
+          ⟨fun x y h =>
+            ⟨Ne.symm h.left,
+              have e := h.right;
+              id (fun e => id (Ramsey552.NineRegularLift.attained._proof_1_1 base x y e)) e⟩,
+            ⟨fun x h => h.left rfl,
+              ⟨fun x y z w xy a b c d =>
+                Ramsey552.TranslationBlocks.common_unique (fun x1 x2 => x1 + x2) (fun i j => L i * L j)
+                  (fun x x_1 x_2 h => Ramsey552.NineRegularLift.attained._proof_1_2 x x_1 x_2 h)
+                  (fun x x_1 x_2 h => Ramsey552.NineRegularLift.attained._proof_1_3 x x_1 x_2 h)
+                  (fun i j u v s t y z ij uv colors e1 e2 e3 e4 =>
+                    have zero := Ramsey552.NineRegularLift.attained._proof_1_4 base i j u v s t y z e1 e2 e3 e4;
+                    Or.casesOn colors
+                      (fun row =>
+                        have e := Ramsey552.NineRegularLift.cancel_same✝ N base ij row (L u - L v) zero;
+                        uv (inj u v (Ramsey552.NineRegularLift.equal_of_difference✝ e)))
+                      fun column =>
+                      have reverse := Ramsey552.NineRegularLift.attained._proof_1_5 base i j u v s t y z e1 e2 e3 e4;
+                      have e := Ramsey552.NineRegularLift.cancel_same✝ N base uv column (L i - L j) reverse;
+                      ij (inj i j (Ramsey552.NineRegularLift.equal_of_difference✝ e)))
+                  xy a b c d,
+                fun x =>
+                let f := fun a =>
+                  (Ramsey552.NineRegularLift.slot✝ x.fst a,
+                    L x.fst * L (Ramsey552.NineRegularLift.slot✝ x.fst a) - x.snd);
+                Exists.intro f
+                  ⟨fun a b e => Ramsey552.NineRegularLift.slot_inj✝ x.fst a b (congrArg Prod.fst e), fun y =>
+                    {
+                      mp := fun h =>
+                        Exists.casesOn ((Ramsey552.NineRegularLift.slot_image✝ x.fst y.fst).mp h.left) fun a ha =>
+                          Exists.intro a
+                            (Prod.ext ha
+                              (id
+                                (Eq.mpr (id (congrArg (fun _a => L x.fst * L _a - x.snd = y.snd) ha))
+                                  (have e := h.right;
+                                  id (fun e => Ramsey552.NineRegularLift.attained._proof_1_6 base x y e) e)))),
+                      mpr := fun a =>
+                        Exists.casesOn a fun a h =>
+                          h ▸
+                            ⟨(Ramsey552.NineRegularLift.slot_image✝ x.fst (f a).fst).mpr (Exists.intro a rfl),
+                              id (Ramsey552.NineRegularLift.attained._proof_1_7 base x a)⟩ }⟩⟩⟩⟩⟩⟩
+'Ramsey552.NineRegularLift.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
