@@ -9,7 +9,7 @@ theorem three_product (u v M B : ℝ) (hu : u ≠ 0)
     u * (-(B*v)/u^2) * (B*(v+M*u+B)/u^2) = -(B^2) := by
   have hv : v*(v+M*u+B) = u^3 := by nlinarith only [hcurve]
   calc
-    _ = -(B^2) * (v*(v+M*u+B)/u^3) := by field_simp [hu] <;> ring
+    _ = -(B^2) * (v*(v+M*u+B)/u^3) := by field_simp [hu]
     _ = _ := by rw [hv, div_self (pow_ne_zero 3 hu), mul_one]
 
 /-- The real abscissae of a point and both of its translates along an order-three
