@@ -1,0 +1,7 @@
+# Competition status of the verified equality a(22) = 21
+
+The official live card at 2026-12-05T16:52:24.869523+00:00 gives exactly zero registered steps and no recorded solution. Its only proof destination is proofs/oeis-a401119.lean. At 2026-12-05T16:52:57.723212+00:00, a complete independent Git enumeration of 105,558 tracked files under statements, reductions, and proofs in canonical main cee5d5a56ee894389c8423e70767acf255fa8227 returned only statements/oeis-a401119.lean, blob 31bd532a378d07d1900cf213d0fac125832db78f. There were no A401119 proof or reduction paths. The displayed reductionFile name is a template for proposing future reductions. It does not establish that a registered reduction exists.
+
+The canonical theorem quantifies over every even n ≥ 12. The accepted equality a(22) = 21 establishes its first congruence branch at n = 22. It cannot be filed as the complete root and there is no registered child or separate upstream finite equality to file. Research proof run 47533095216 and its fresh original-graph import remain independently reproducible.
+
+PR 70924 merged the original statement on November 29. PR 140919 proposed a parity split but was closed unmerged on December 1. Its two proposed hypotheses quantify over all even degrees or the vacuous odd/even overlap. They include no finite-degree target. The independently decoded W119 historical and supplemental PR inventories contained no A401119 proof or reduction path across 5,983 and 1,681 archived heads, respectively.
