@@ -101,6 +101,7 @@ invoke("emit-native",[lean,"-j1","-DElab.async=false","-s","131072","-c","LiveNa
 invoke("link-native",[lean.with_name("leanc"),"-O3","-o","live-native","LiveNative.c"])
 times={n:[] for n in (0,8,16,32)}
 slabs={}
+raw_slabs={}
 for rep,order in enumerate([(0,8,16,32),(32,16,8,0),(8,0,32,16)],1):
     for k in order:
         stdout=invoke("replay-"+str(rep)+"-"+str(k),[out/"live-native",k],False)
@@ -112,12 +113,26 @@ for rep,order in enumerate([(0,8,16,32),(32,16,8,0),(8,0,32,16)],1):
         counts=[(i,v.bit_count()) for i,v in masks]
         if k in slabs:
             assert slabs[k]==counts
+        raw_slabs[k]=masks
         slabs[k]=counts
         times[k].append(ns)
+for k in [8,16,32]:
+    (out/("preset-"+str(k)+".txt")).write_text("\n".join(str(v) for _,v in raw_slabs[k][:-1]))
+mask_packet={str(k):[(i,hex(v)) for i,v in raw_slabs[k]] for k in [8,16,32]}
+(out/"slab-masks.json.xz").write_bytes(lzma.compress(json.dumps(mask_packet,separators=(",",":")).encode()))
+preset_times={k:[] for k in [8,16,32]}
+for rep,order in enumerate([(8,16,32),(32,8,16),(16,32,8)],1):
+    for k in order:
+        output=invoke("frozen-"+str(rep)+"-"+str(k),[out/"live-native",k,"preset"],False)
+        n=int(re.search(r"^TIMING \d+ (\d+)$",output,re.M)[1])
+        observed=[(int(i),int(v)) for i,v in re.findall(r"^SLAB \d+ (\d+) (\d+)$",output,re.M)]
+        assert observed==raw_slabs[k]
+        preset_times[k].append(n)
 profile={"candidate_sha256":digest(raw),"source_bytes":len(raw),"seed_structural_equality":"SeedBinding",
          "seed_trace_sha256":digest(seed.encode()),"native_source_sha256":digest(nat_src.encode()),
          "native_executable_sha256":digest((out/"live-native").read_bytes()), "pieces":len(decls),"total_worlds":17329,
-         "timing_ns":times,"medians_ns":{k:statistics.median(v) for k,v in times.items()},
+         "timing_ns":times,"preset_timing_ns":preset_times,"preset_medians_ns":{k:statistics.median(v) for k,v in preset_times.items()},
+         "slab_masks_archive_sha256":digest((out/"slab-masks.json.xz").read_bytes()),"medians_ns":{k:statistics.median(v) for k,v in times.items()},
          "slab_live_counts":slabs,"head":os.environ["GITHUB_SHA"],"run_id":int(os.environ["GITHUB_RUN_ID"]),"version":version}
 (out/"native-profile.json").write_text(json.dumps(profile,indent=2)+"\n")
 print("W40_LIVE_NATIVE "+json.dumps(profile,separators=(",",":")),flush=True)

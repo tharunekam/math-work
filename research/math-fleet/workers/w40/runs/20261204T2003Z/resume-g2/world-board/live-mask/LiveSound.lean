@@ -22,7 +22,10 @@ private theorem push_extends (s : Board) (l : Lit) (n : Nat) : Extends s (put s 
   · split
     · exact h
     · simp only [col, W40MaskTrie.get_add]
-      by_cases e : key q = key l <;> simp [e, Nat.testBit_or, h]
+      by_cases e : key q = key l
+      · rw [e] at h
+        simp [e, Nat.testBit_or, h]
+      · simp [e, h]
 private theorem visit_extends (snapshot : Board) (m : Nat) (seen xs : List Lit) (b : Board) :
     Extends b (visit snapshot m seen xs b) := by
   induction xs generalizing seen b with

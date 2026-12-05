@@ -5,14 +5,14 @@ def live (b : Board) := mask ^^^ (conflicts b 1040 &&& mask)
 def dump : W40MaskTrie.Trie → List String → List String
   | .empty, out => "-" :: out
   | .node n l r, out => toString n :: dump l (dump r out)
-def run (period : Nat) (capture : Bool) : IO Unit := do
+def run (period : Nat) (capture : Bool) (preset : Array Nat) : IO Unit := do
   let mut b := LiveSeed.board
   let mut u := mask
   let mut logs : Array (Nat × Nat) := #[]
   let start ← IO.monoNanosNow
   for i in [:220] do
     if period != 0 && i % period == 0 then
-      u := live b
+      u := if preset.isEmpty then live b else preset[i/period]!
       logs := logs.push (i,u)
     if capture && i == 192 then
       IO.FS.writeFile "masked-start.trace" (String.intercalate "\n" (dump b.bits []))
@@ -31,4 +31,8 @@ def run (period : Nat) (capture : Bool) : IO Unit := do
 end LiveNative
 def main (args : List String) : IO Unit := do
   let k := ((args.head?).getD "0").toNat!
-  LiveNative.run k (args.contains "capture")
+  let mut preset : Array Nat := #[]
+  if args.contains "preset" then
+    let text ← IO.FS.readFile ("preset-" ++ toString k ++ ".txt")
+    preset := ((text.splitOn "\n").filterMap String.toNat?).toArray
+  LiveNative.run k (args.contains "capture") preset
