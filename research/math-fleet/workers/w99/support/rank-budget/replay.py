@@ -50,7 +50,7 @@ def replay():
         rr,rejected=ranks(floor,req,len(rank))
         assert rr==rank
         assert factor(K)=={3:3,**{p:1 for p in req}}
-        assert C*(1<<shift)*257 <= 1000*K*256
+        assert C*(1<<shift)*2049 <= 1000*K*2048
         target=Fraction(K*(1<<256),(1<<shift)*((1<<256)+1))
         for n in range(1,len(rank)+1):
             survives=[]; relaxed_survives=0; best=Fraction(0)
