@@ -24,10 +24,10 @@
     "distinct_from": "W140 owns sibling H1 with the final orientation true. W245 claims H2 with the final orientation false. W116 and W138 have different orientation hypotheses."
   },
   "checkpoint_utc": "2026-12-05T13:17:52.714Z",
-  "phase": "OFFICIAL_CHECKS_REQUESTED",
+  "phase": "OFFICIAL_CHECKED_AWAITING_PUBLICATION_CLEARANCE",
   "exact_parent_check": "Fixed signed variables in lexicographic, one-based order\n[441, -477, -442, -449, 341, 511, -551]",
   "registered_checker": "Lean 4.33.1",
-  "mathematical_status": "One exact proof remains open. No kernel verdict yet.",
+  "mathematical_status": "Exact five-file reduction and all four leaves accepted by stock checker at the pinned source; no canonical landing or signed submission yet.",
   "cnf": {
     "orientation_variables": 560,
     "endpoint_variables": 480,
@@ -130,7 +130,7 @@
     "source_antecedents_verified": 236486,
     "published_at": null,
     "official_checker": "five exact entries in .github/workflows/w245-four-cases.yml, read-only network-isolated kernel with 6 GiB limit",
-    "lean_status": "requested, awaiting independent compiler verdicts",
+    "lean_status": "accepted: original stock run 47516610277; all five archives independently checked; raw verdicts bound by Git blob and SHA256",
     "stock_lint": {
       "canonical": "6c26315ddd4f7e13e9a937d7b649095133583290",
       "receipt": "partition/receipts/stock-lint.json",
@@ -147,7 +147,15 @@
         "H3": 145663450456,
         "H4": 145663450577
       },
-      "status_at_checkpoint": "queued"
+      "status_at_checkpoint": "completed success",
+      "verified_receipt": "research/math-fleet/workers/w245/verification/run-47516610277/independent-archive-audit.json",
+      "raw_verdicts": [
+        "research/math-fleet/workers/w245/verification/run-47516610277/reduction.verdict.json",
+        "research/math-fleet/workers/w245/verification/run-47516610277/H1.verdict.json",
+        "research/math-fleet/workers/w245/verification/run-47516610277/H2.verdict.json",
+        "research/math-fleet/workers/w245/verification/run-47516610277/H3.verdict.json",
+        "research/math-fleet/workers/w245/verification/run-47516610277/H4.verdict.json"
+      ]
     }
   },
   "claim_authority": {
@@ -166,7 +174,7 @@
     "derived_hints": 300929,
     "propagation_checks": 5142783,
     "stock_lint": "pass",
-    "stock_kernel": "awaiting original checker with resource observations",
+    "stock_kernel": "rejected: memory limit confirmed at 6 GiB, run 47523693890; excluded from publication",
     "numeric_source": "alternatives/direct-560/numeric.json",
     "standalone_c_checker_exit": 0,
     "full_geometric_universe": 146335,
@@ -271,5 +279,7 @@
       "id": 47522132545,
       "disposition": "cancelled while queued after instrumented direct-560 successor confirmed"
     }
-  }
+  },
+  "publication_packet": "research/math-fleet/workers/w245/publication/accepted-five-file-packet.json",
+  "publication_status": "BLOCKED_PENDING_FRESH_CLEARANCE"
 }
