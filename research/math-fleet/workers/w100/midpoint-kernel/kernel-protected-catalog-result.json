@@ -1,0 +1,79 @@
+{
+  "status": {
+    "checker": "independent rooted kernel audit, separate from site intake",
+    "bytes": 1305504,
+    "sha256": "9ee34099ebb106cd0a57dacb98c20aa7f541d0b861a6e510205d587da4aa385e",
+    "guard": "example : type_of% @_root_.OMA.S_arxiv_2609_07551.main := _root_.OMA.solution",
+    "audit_line": 25895,
+    "diagnostic_limit": 1000,
+    "elapsed_seconds": 1398.17,
+    "returncode": 1,
+    "compiler_errors": 6,
+    "report": "'OMA.solution' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n EuclideanMidpointRigidity.sixth_obstruction_of_short_complementary_pairs,\n Quot.sound]",
+    "axioms": [
+      "Classical.choice",
+      "EuclideanMidpointRigidity.sixth_obstruction_of_short_complementary_pairs",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "passed": false
+  },
+  "artifact": 15940290079,
+  "workflow_run": 47526988006,
+  "zip_sha256": "dbfe9b856e664b7b0f2454e65d079602e8b23db4aad909920fe12f1a9b97658e",
+  "compiler_jsonl_bytes": 144395,
+  "compiler_jsonl_sha256": "39e01290a09fae45feb1348fd5cc306a2ff8d76820aefc70e08a8d51ae0554b7",
+  "gzip_bytes": 9756,
+  "gzip_sha256": "d8fda4411f8c6074ceb4264518c5442970b271f4c6666c9f8dbb7293489a0344",
+  "diagnostics": {
+    "ForceRemainder": [
+      {
+        "line": 5897,
+        "declaration": "EuclideanMidpointRigidity.Jet.model_residual",
+        "source": "  exact residual_of_force_sum (σ : ℝ) hfull hlow (hb ε t hε ht)",
+        "diagnostic": "maximum recursion depth has been reached"
+      },
+      {
+        "line": 5917,
+        "declaration": "EuclideanMidpointRigidity.Jet.actual_residual",
+        "source": "theorem actual_residual {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω)",
+        "diagnostic": "(deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached"
+      }
+    ],
+    "SixthComparison": [
+      {
+        "line": 5982,
+        "declaration": "EuclideanMidpointRigidity.Jet.sixth_geodesic_comparison",
+        "source": "theorem sixth_geodesic_comparison {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} (hΩ : IsOpen Ω)",
+        "diagnostic": "(deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached"
+      }
+    ],
+    "GeometricSixth": [
+      {
+        "line": 6078,
+        "declaration": "EuclideanMidpointRigidity.sixth_obstruction_of_short_complementary_pairs",
+        "source": "theorem sixth_obstruction_of_short_complementary_pairs {Ω : Set (Space d)} {C : (Space d) → (Cubic d)}",
+        "diagnostic": "(kernel) unknown constant 'EuclideanMidpointRigidity.Jet.sixth_geodesic_comparison'"
+      }
+    ],
+    "DifferenceLimit": [
+      {
+        "line": 17707,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.differential_equation_of_difference",
+        "source": "  rw [iteratedDeriv_sub hA hKB,iteratedDeriv_mul (hK.contDiffAt.of_le (by rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top)) hB,dA] at h0",
+        "diagnostic": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      }
+    ],
+    "ContinuedRulings": [
+      {
+        "line": 18128,
+        "declaration": "EuclideanMidpointRigidity.LiftedSection.cubicCompleteSpace",
+        "source": "  exact FiniteDimensional.complete (𝕜 := ℝ) ((Space d) := Cubic d)",
+        "diagnostic": "unexpected token ':='; expected ')', ',' or ':'"
+      }
+    ]
+  },
+  "raw_jsonl": "kernel-protected-catalog-messages.jsonl.gz",
+  "source_credit": "JD Jones, EuclideanMidpointRigidity, 4929a3c843e8b8c2905581575d9d5644694e0c79 (MIT), with the W100 proof bridge and catalog compatibility repairs."
+}

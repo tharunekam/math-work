@@ -1,0 +1,357 @@
+{
+  "status": {
+    "checker": "independent rooted kernel audit, separate from site intake",
+    "bytes": 1301397,
+    "sha256": "54f985d1ac7fa66d94deb5f6c29a568cca684ea47b7757af7a8aac2b630249c2",
+    "guard": "example : type_of% @_root_.OMA.S_arxiv_2609_07551.main := _root_.OMA.solution",
+    "audit_line": 25799,
+    "diagnostic_limit": 1000,
+    "elapsed_seconds": 1529.977,
+    "returncode": 1,
+    "compiler_errors": 48,
+    "report": "'OMA.solution' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n EuclideanMidpointRigidity.sixth_obstruction_of_short_complementary_pairs,\n Quot.sound]",
+    "axioms": [
+      "Classical.choice",
+      "EuclideanMidpointRigidity.sixth_obstruction_of_short_complementary_pairs",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "passed": false
+  },
+  "artifact": 15939508122,
+  "workflow_run": 47524047636,
+  "zip_sha256": "314899f03639d5897bbd11894b2b1ada7eb180532a7e48e03a62e3e81792919f",
+  "compiler_jsonl_bytes": 216917,
+  "compiler_jsonl_sha256": "bcd0d2ebb256f1b8ab31876950eadeddddcdd39895a8e40ffcdddf6cb11de97b",
+  "gzip_bytes": 15590,
+  "gzip_sha256": "9f512693edbc89e31ed9c7559cccba3fdc6ca14d6b78e89bfdd009fb6514bb9d",
+  "diagnostics": {
+    "SpatialTaylor": [
+      {
+        "line": 1816,
+        "declaration": "EuclideanMidpointRigidity.second_order_line_remainder",
+        "source": "    · rfl",
+        "diagnostic": "Tactic `rfl` failed: The left-hand side"
+      },
+      {
+        "line": 1817,
+        "declaration": "EuclideanMidpointRigidity.second_order_line_remainder",
+        "source": "    · simp",
+        "diagnostic": "No goals to be solved"
+      },
+      {
+        "line": 1832,
+        "declaration": "EuclideanMidpointRigidity.second_order_line_remainder",
+        "source": "    · rfl",
+        "diagnostic": "Tactic `rfl` failed: The left-hand side"
+      },
+      {
+        "line": 1833,
+        "declaration": "EuclideanMidpointRigidity.second_order_line_remainder",
+        "source": "    · dsimp [vErr]",
+        "diagnostic": "No goals to be solved"
+      },
+      {
+        "line": 1853,
+        "declaration": "EuclideanMidpointRigidity.second_order_spatial_remainder",
+        "source": "    · rfl",
+        "diagnostic": "Tactic `rfl` failed: The left-hand side"
+      },
+      {
+        "line": 1854,
+        "declaration": "EuclideanMidpointRigidity.second_order_spatial_remainder",
+        "source": "    · simp",
+        "diagnostic": "No goals to be solved"
+      },
+      {
+        "line": 1862,
+        "declaration": "EuclideanMidpointRigidity.second_order_spatial_remainder",
+        "source": "    · rfl",
+        "diagnostic": "Tactic `rfl` failed: The left-hand side"
+      },
+      {
+        "line": 1863,
+        "declaration": "EuclideanMidpointRigidity.second_order_spatial_remainder",
+        "source": "    · change (H (p + t • d) d) d = (H (p + t • d) d) d + J (p + t • d) 0",
+        "diagnostic": "No goals to be solved"
+      }
+    ],
+    "ForceRemainder": [
+      {
+        "line": 5883,
+        "declaration": "EuclideanMidpointRigidity.Jet.model_residual",
+        "source": "  rw [← hfull,hlow,norm_sub_rev,neg_smul,sub_neg_eq_add] at h",
+        "diagnostic": "maximum recursion depth has been reached"
+      },
+      {
+        "line": 5906,
+        "declaration": "EuclideanMidpointRigidity.Jet.actual_residual",
+        "source": "theorem actual_residual {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω)",
+        "diagnostic": "(deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached"
+      }
+    ],
+    "SixthComparison": [
+      {
+        "line": 5959,
+        "declaration": "EuclideanMidpointRigidity.Jet.sixth_geodesic_comparison",
+        "source": "theorem sixth_geodesic_comparison {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} (hΩ : IsOpen Ω)",
+        "diagnostic": "(deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached"
+      }
+    ],
+    "GeometricSixth": [
+      {
+        "line": 6055,
+        "declaration": "EuclideanMidpointRigidity.sixth_obstruction_of_short_complementary_pairs",
+        "source": "theorem sixth_obstruction_of_short_complementary_pairs {Ω : Set (Space d)} {C : (Space d) → (Cubic d)}",
+        "diagnostic": "(kernel) unknown constant 'EuclideanMidpointRigidity.Jet.sixth_geodesic_comparison'"
+      }
+    ],
+    "PrimitiveFlow": [
+      {
+        "line": 15179,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.ratePrimitive_solution",
+        "source": "    dsimp only [rateVelocity]",
+        "diagnostic": "`dsimp` made no progress"
+      },
+      {
+        "line": 15202,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.VanishingResponse.universal_boundary",
+        "source": "    ring",
+        "diagnostic": "`ring_nf` made no progress on the goal"
+      },
+      {
+        "line": 15211,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.VanishingResponse.universal_boundary",
+        "source": "    rw [hv s hs]; ring",
+        "diagnostic": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      }
+    ],
+    "LineOperators": [
+      {
+        "line": 16409,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.LineSpace.pow_derivative_apply",
+        "source": "    rw [pow_succ',mul_apply_eq_comp,derivative_apply hW _ hx,iteratedDeriv_succ]",
+        "diagnostic": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 16408,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.LineSpace.pow_derivative_apply",
+        "source": "  | succ n ih =>",
+        "diagnostic": "unsolved goals"
+      },
+      {
+        "line": 16430,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.of_dvd",
+        "source": "  rw [mul_comm,map_mul,mul_apply_eq_comp,H.equation,map_zero]",
+        "diagnostic": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 16427,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.of_dvd",
+        "source": "    (H : SolvesOn hW A f) (h : A ∣ B) : SolvesOn hW B f := by",
+        "diagnostic": "unsolved goals"
+      }
+    ],
+    "LineOperatorCalculus": [
+      {
+        "line": 16449,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.LineSpace.operator_monomial",
+        "source": "  rw [map_mul,mul_apply_eq_comp]",
+        "diagnostic": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 16448,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.LineSpace.operator_monomial",
+        "source": "    ((operator hW (C r*X^n)) F).val x=r • iteratedDeriv n F.val x := by",
+        "diagnostic": "unsolved goals"
+      },
+      {
+        "line": 16492,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.congr",
+        "source": "  have eq : restrict g (H.smooth.congr he.symm)=restrict f H.smooth := ext_on (fun x hx ↦ by simp only [restrict_apply _ hx,he hx])",
+        "diagnostic": "Ambiguous term"
+      },
+      {
+        "line": 16492,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.congr",
+        "source": "  have eq : restrict g (H.smooth.congr he.symm)=restrict f H.smooth := ext_on (fun x hx ↦ by simp only [restrict_apply _ hx,he hx])",
+        "diagnostic": "`simp` made no progress"
+      },
+      {
+        "line": 16501,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.add",
+        "source": "    simp only [Submodule.coe_add,Pi.add_apply,restrict_apply _ hx]",
+        "diagnostic": "Ambiguous term"
+      },
+      {
+        "line": 16498,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.add",
+        "source": "  have e : restrict (fun x ↦ f x+g x) (H.smooth.add J.smooth)=restrict f H.smooth+restrict g J.smooth := by",
+        "diagnostic": "unsolved goals"
+      },
+      {
+        "line": 16510,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.smul",
+        "source": "    simp only [Submodule.coe_smul_of_tower,Pi.smul_apply,restrict_apply _ hx]",
+        "diagnostic": "Ambiguous term"
+      },
+      {
+        "line": 16507,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.smul",
+        "source": "  have e : restrict (fun x ↦ c • f x) (contDiffOn_const.smul H.smooth)=c • restrict f H.smooth := by",
+        "diagnostic": "unsolved goals"
+      },
+      {
+        "line": 16524,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.integrate",
+        "source": "    rw [derivative_apply hW _ hx,restrict_apply _ hx]",
+        "diagnostic": "Ambiguous term"
+      },
+      {
+        "line": 16527,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.integrate",
+        "source": "  rw [map_mul,mul_apply_eq_comp]",
+        "diagnostic": "failed to synthesize instance of type class"
+      },
+      {
+        "line": 16520,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.integrate",
+        "source": "    (H : SolvesOn hW A (deriv f)) : SolvesOn hW (A*X) f := by",
+        "diagnostic": "unsolved goals"
+      }
+    ],
+    "RulingAnnihilator": [
+      {
+        "line": 17889,
+        "declaration": "EuclideanMidpointRigidity.LiftedSection.rulingPolynomial_degree",
+        "source": "  have ht : (X^2-1 : ℝ[X]).natDegree=2 := by simpa using natDegree_X_pow_sub_C (R := ℝ) (n := 2) (1:ℝ)",
+        "diagnostic": "Function expected at"
+      }
+    ],
+    "RulingTensorODE": [
+      {
+        "line": 17973,
+        "declaration": "EuclideanMidpointRigidity.solvesOn_of_separating",
+        "source": "    rw [iteratedDeriv_eq_iteratedFDeriv,(L i).iteratedFDeriv_comp_left (hf.contDiffAt (hW.mem_nhds ht)) (by simp)]",
+        "diagnostic": "`simp` made no progress"
+      }
+    ],
+    "ContinuedRulings": [
+      {
+        "line": 18082,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.analytic_companion",
+        "source": "  exact ContDiff.sum fun i _ ↦ (contDiff_apply ℝ (fun _ : Fin (n+1) ↦ ℝ) i).smul (contDiff_const (c := L i))",
+        "diagnostic": "Application type mismatch: The argument"
+      },
+      {
+        "line": 18105,
+        "declaration": "EuclideanMidpointRigidity.LiftedSection.cubicCompleteSpace",
+        "source": "  exact FiniteDimensional.completeSpace ℝ (Cubic d)",
+        "diagnostic": "Unknown constant `FiniteDimensional.completeSpace`"
+      }
+    ],
+    "RadialPolynomial": [
+      {
+        "line": 19130,
+        "declaration": "EuclideanMidpointRigidity.hasDerivAt_evenPenalty",
+        "source": "  · simp [coordinateStep_zero,mul_ite,show 2*b+2-1=2*b+1 by omega]",
+        "diagnostic": "`simp` made no progress"
+      },
+      {
+        "line": 19125,
+        "declaration": "EuclideanMidpointRigidity.hasDerivAt_evenPenalty",
+        "source": "    HasDerivAt (fun s ↦ evenPenalty b (coordinateStep z i s)) (z i^(2*b+1)) 0 := by",
+        "diagnostic": "unsolved goals"
+      }
+    ],
+    "SphericalCriticalValues": [
+      {
+        "line": 20207,
+        "declaration": "EuclideanMidpointRigidity.multiplier_line_stationary",
+        "source": "  simp only [K,inner_add_left]",
+        "diagnostic": "`simp` made no progress"
+      },
+      {
+        "line": 20234,
+        "declaration": "EuclideanMidpointRigidity.spherical_critical_specialization",
+        "source": "    funext t",
+        "diagnostic": "Tactic `apply` failed: could not unify the conclusion of `@funext`"
+      }
+    ],
+    "BoundedSplitEquation": [
+      {
+        "line": 20704,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.bounded_root_product",
+        "source": "      simpa only [Multiset.map_cons,Multiset.prod_cons,map_mul,mul_apply_eq_comp,A,G] using ha",
+        "diagnostic": "Type mismatch: After simplification, term"
+      }
+    ],
+    "ContinuedEquation": [
+      {
+        "line": 20764,
+        "declaration": "EuclideanMidpointRigidity.Endpoint.SolvesOn.apply_linear",
+        "source": "    rw [iteratedDeriv_eq_iteratedFDeriv,L.iteratedFDeriv_comp_left (H.smooth.contDiffAt (hW.mem_nhds hx)) (by simp)]",
+        "diagnostic": "`simp` made no progress"
+      }
+    ],
+    "RegularLineBounds": [
+      {
+        "line": 20825,
+        "declaration": "EuclideanMidpointRigidity.bounded_of_locally_constant_off_roots",
+        "source": "  obtain ⟨a,ha⟩ := eventually_atBot.mp (eventually_atBot_not_isRoot hP)",
+        "diagnostic": "Application type mismatch: The argument"
+      },
+      {
+        "line": 20826,
+        "declaration": "EuclideanMidpointRigidity.bounded_of_locally_constant_off_roots",
+        "source": "  obtain ⟨b,hb⟩ := eventually_atTop.mp (eventually_atTop_not_isRoot hP)",
+        "diagnostic": "Application type mismatch: The argument"
+      }
+    ],
+    "SpatialSlices": [
+      {
+        "line": 21851,
+        "declaration": "EuclideanMidpointRigidity.Jet.smooth_family_spatial_jets",
+        "source": "    M.continuous.comp_continuousOn (ContinuousOn.continuousOn_iteratedFDeriv hF hU (by simp))",
+        "diagnostic": "`simp` made no progress"
+      },
+      {
+        "line": 21863,
+        "declaration": "EuclideanMidpointRigidity.Jet.smooth_family_spatial_jets",
+        "source": "  rw [heq,L.iteratedFDeriv_comp_right hshift _ (i := n) (by simp),iteratedFDeriv_comp_add_left,hb]",
+        "diagnostic": "`simp` made no progress"
+      }
+    ],
+    "FixedAxisKilling": [
+      {
+        "line": 22263,
+        "declaration": "EuclideanMidpointRigidity.FixedAxis.entryForm",
+        "source": "  map_add' x y := by ext v w; simp only [LinearMap.mk₂_apply,entry,map_add,K_add_coeff,inner_add_left,LinearMap.add_apply]",
+        "diagnostic": "unsolved goals"
+      },
+      {
+        "line": 22264,
+        "declaration": "EuclideanMidpointRigidity.FixedAxis.entryForm",
+        "source": "  map_smul' r x := by ext v w; simp only [LinearMap.mk₂_apply,entry,map_smul,K_smul_coeff,real_inner_smul_left,LinearMap.smul_apply,smul_eq_mul,RingHom.id_apply]",
+        "diagnostic": "unsolved goals"
+      }
+    ],
+    "TiltElimination": [
+      {
+        "line": 23967,
+        "declaration": "EuclideanMidpointRigidity.ThirdTiltLaws.constant_translation",
+        "source": "  obtain ⟨hzero,hp⟩ := H.singles.1.kill E.eta_ne hW hc h₀ D.smoothP hq E.eta_ne E.rate₁ E.single₁",
+        "diagnostic": "Invalid field `kill`: The environment does not contain `Function.kill`, so it is not possible to project the field `kill` from an expression"
+      },
+      {
+        "line": 23967,
+        "declaration": "EuclideanMidpointRigidity.ThirdTiltLaws.constant_translation",
+        "source": "  obtain ⟨hzero,hp⟩ := H.singles.1.kill E.eta_ne hW hc h₀ D.smoothP hq E.eta_ne E.rate₁ E.single₁",
+        "diagnostic": "Tactic `rcases` failed: `x✝ : ?m.25` is not an inductive datatype"
+      }
+    ]
+  },
+  "raw_jsonl": "jet-derivatives-catalog-messages.jsonl.gz",
+  "source_credit": "JD Jones, EuclideanMidpointRigidity, 4929a3c843e8b8c2905581575d9d5644694e0c79 (MIT), with the W100 proof bridge and catalog compatibility repairs."
+}
