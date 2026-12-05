@@ -48,29 +48,34 @@ def fast_T(p,q):
     out=set()
     S=p*q*(q-p)
     tested=0
-    inv=pow(q,-1,p)
-    for raw in divisors(S):
-        d=int(raw)
-        # m=t*d with d=gcd(alpha,m). The primitive square gap is
-        # 2H*m/gcd(alpha,2m), which is at least H*t.
-        for t in range(1,min(hmax,p*jmax//d)+1):
-            m=t*d
-            H=(-m*inv)%p or p
-            hi=hmax//t
-            while H<=hi:
+    ds=[int(d) for d in divisors(S) if d<=p*jmax]
+    by_modulus={}
+    # Only O(hmax log hmax) pairs t,H satisfy t*H <= hmax.
+    # Index divisors by the required residue instead of scanning all of them.
+    for t in range(1,hmax+1):
+        s=gcd(p,t);M=p//s
+        if s>hmax//t:continue
+        if M not in by_modulus:
+            table={}
+            for d in ds:table.setdefault(d%M,[]).append(d)
+            by_modulus[M]=table
+        residues=by_modulus[M]
+        multiplier=(-q*pow(t//s,-1,M))%M
+        for H in range(s,hmax//t+1,s):
+            for d in residues.get((H//s*multiplier)%M,()):
+                m=t*d
                 J=(m+q*H)//p
-                if J<=jmax and gcd(H,J)==1 and m*m<A*H*H:
-                    alpha=p*J*J-q*H*H
-                    if gcd(alpha,m)==d:
-                        g=gcd(alpha,2*m)
-                        tested+=1
-                        K=4*H*J*(J-H)*m
-                        assert K%(g*g)==0 and alpha%g==0
-                        N=(alpha//g)**2;D=K//(g*g)
-                        if N>q*D and A*D*D<p*N:
-                            assert gcd(N,D)==1
-                            out.add(F(N,D))
-                H+=p
+                if J>jmax or gcd(H,J)!=1 or m*m>=A*H*H:continue
+                alpha=p*J*J-q*H*H
+                if gcd(alpha,m)!=d:continue
+                g=gcd(alpha,2*m)
+                tested+=1
+                K=4*H*J*(J-H)*m
+                assert K%(g*g)==0 and alpha%g==0
+                N=(alpha//g)**2;D=K//(g*g)
+                if N>q*D and A*D*D<p*N:
+                    assert gcd(N,D)==1
+                    out.add(F(N,D))
     return tested,out,hmax,jmax
 
 if __name__=='__main__':
