@@ -9,7 +9,7 @@ import json,random
 
 ROOT=Path(__file__).parent
 rng=random.Random(460505)
-fragment=json.loads((ROOT/'bose-fragment.json').read_text())
+fragment=json.loads(Path(globals().get('fragment_file',ROOT/'bose-fragment.json')).read_text())
 zero=(0,)*7
 s=(0,)*6+(1,)
 

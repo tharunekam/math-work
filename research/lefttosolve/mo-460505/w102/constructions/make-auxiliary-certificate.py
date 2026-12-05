@@ -32,26 +32,31 @@ s+='''  | _ => 0
 
 def join (a b : Nat) := add (neg (add a b)) (defect (add a (neg b)))
 def bit (a : Nat) : Nat := 1 <<< a
-def extend (seen : Nat) (p : Nat × Nat) : Nat :=
-  if (seen &&& bit p.1) != 0 && (seen &&& bit p.2) != 0 then
-    seen ||| bit (join p.1 p.2)
-  else 0
-def run (seen : Nat) (pairs : List (Nat × Nat)) : Nat := pairs.foldl extend seen
+def valid (seen : Nat) (p : Nat × Nat × Nat) : Bool :=
+  (seen &&& bit p.1) != 0 && (seen &&& bit p.2.1) != 0 && join p.1 p.2.1 == p.2.2
+def outputs (ps : List (Nat × Nat × Nat)) : Nat :=
+  ps.foldl (fun bits p => bits ||| bit p.2.2) 0
 
 '''
 for tag,n in [('whole',2187),('small',9)]:
- row=h[str(n)]; points=row['seed'];steps=row['program']; mask=sum(1<<i for i in points)
+ row=h[str(n)];points=row['seed'];steps=row['program'];mask=sum(1<<i for i in points)
  s+='def '+tag+'Seed : Nat := '+' ||| '.join('bit '+str(x)for x in points)+'\n'
  s+='theorem '+tag+'_noncollinear : join '+str(points[0])+' '+str(points[1])+' ≠ '+str(points[2])+' := by decide\n'
- masks=[mask];groups=[]
- for start in range(0,len(steps),40):
-  chunk=steps[start:start+40];a=len(groups)
-  name=tag+'Chunk'+str(a)
-  s+='def '+name+' : List (Nat × Nat) := ['+', '.join('('+str(x)+','+str(y)+')'for x,y,z in chunk)+']\n'
-  for x,y,z in chunk:mask|=1<<z
-  groups.append(name);masks.append(mask)
- for j,name in enumerate(groups):
-  s+='theorem '+tag+'_block_'+str(j)+' : run '+(tag+'Seed'if j==0 else str(masks[j]))+' '+name+' = '+str(masks[j+1])+' := rfl\n'
+ depths={x:0 for x in points};waves={}
+ for x,y,z in steps:
+  d=1+max(depths[x],depths[y]);depths[z]=d;waves.setdefault(d,[]).append((x,y,z))
+ j=0
+ for d in sorted(waves):
+  for start in range(0,len(waves[d]),24):
+   chunk=waves[d][start:start+24];name=tag+'Chunk'+str(j)
+   s+='def '+name+' : List (Nat × Nat × Nat) := ['+', '.join('('+str(x)+','+str(y)+','+str(z)+')'for x,y,z in chunk)+']\n'
+   before=mask
+   for x,y,z in chunk:
+    assert before&(1<<x) and before&(1<<y)
+    mask|=1<<z
+   prev=tag+'Seed' if j==0 else str(before)
+   s+='theorem '+tag+'_block_'+str(j)+' : ('+name+'.all (valid '+prev+'), '+prev+' ||| outputs '+name+') = (true, '+str(mask)+') := rfl\n'
+   j+=1
  if tag=='whole':s+='theorem full_mask : '+str(mask)+' = (1 <<< 2187) - 1 := rfl\n'
  else:
   U=sorted(points+[z for x,y,z in steps]);s+='def smallPlane : List Nat := '+str(U)+'\n'
