@@ -1,0 +1,83 @@
+name: W113 archive the five accepted original-checker results
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [.github/workflows/w113-archive-five-official.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify original archives and preserve them on the worker branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlparse
+          import base64, hashlib, io, json, os, subprocess, time, zipfile
+          repo = 'tharunekam/math-work'
+          branch = 'research/math-fleet/w113'
+          run = 47495300516
+          head = 'fa2470480cf505e98a512c7e609716efcbf2fabf'
+          base = '25c248ed94754e6a5aefc04211cdee17c6ff7b8c'
+          formal = '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          expected = {"reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.lean":"cf381178b133020fdce0be5f525184378f48ab8f4d56b0824d93d2d967b299ab","reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.H4.R1.lean":"efd701214695db2866079d9c46be2e6b2fe761cde44980ae01b18732826f94cb","proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.H4.R1.H1.lean":"d504c3d530748ac8f23538e65fa09d56cddd4c7b95691ea61a57d97f12529ecb","proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.H4.R1.H2.lean":"958047370535fa6098487f334a3edb76b82d5edd6e4df2ff3d52fc2993fa521b","proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H1.R1.H4.R1.H3.lean":"51552309aa6e21cab478ce9e11afa3fb95ec8984a284f248b39bcf057e670bc5"}
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/'+repo+path]))
+          def git_digest(raw):
+              return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+          run_meta = api('/actions/runs/'+str(run))
+          assert run_meta['head_sha']==head and run_meta['status']=='completed' and run_meta['conclusion']=='success'
+          arts = api('/actions/runs/'+str(run)+'/artifacts')['artifacts']
+          assert len(arts)==5
+          rows=[]
+          for a in sorted(arts,key=lambda a:a['name']):
+              assert a['name'].startswith('w113-light-strata-') and a['name'].endswith(head) and not a['expired']
+              out = subprocess.check_output(['gh','api','repos/'+repo+'/actions/artifacts/'+str(a['id'])+'/zip'])
+              assert len(out)==a['size_in_bytes'] and 'sha256:'+hashlib.sha256(out).hexdigest()==a['digest']
+              with zipfile.ZipFile(io.BytesIO(out)) as z:
+                  assert z.testzip() is None
+                  def read(k):
+                      return z.read(k).decode().strip()
+                  target=read('target.txt')
+                  lint=json.loads(read('lint.json'));verdict=json.loads(read('verdict.json'))
+                  assert target in expected and read('exit-code.txt')=='0' and lint['ok'] and verdict['verdict']=='accepted'
+                  assert verdict['file']==lint['file']==target and json.loads(read('manifest.json'))==expected
+                  versions=read('versions.txt')
+                  assert base in versions and formal in versions and '4.33.1' in versions and expected[target] in versions
+                  rows.append(dict(source=target,source_sha256=expected[target],artifact=a['id'],artifact_name=a['name'],
+                                  artifact_sha256=a['digest'],command=read('command.txt'),versions=versions,
+                                  exit=0,verdict=verdict['verdict'],reason=verdict['reason'],stdout=read('check.stdout'),
+                                  stderr=read('check.stderr'),raw_zip_base64=base64.b64encode(out).decode()))
+          assert {r['source'] for r in rows}==set(expected)
+          buf=(json.dumps(dict(run=run,source_commit=head,upstream=base,formal_conjectures=formal,
+                              mathlib='0df444a360eaa60ab8c11dca51a86af692955474',accepted=5,files=rows),indent=2)+'\n').encode()
+          path='/contents/research/math-fleet/workers/w113/checks/'+str(run)+'-official.json'
+          dest=Path('receipt.json');dest.write_bytes(buf)
+          post=dict(message='Erdos128 H1: retain original checker receipts and all five raw accepted ZIPs, zero sorry',
+                    branch=branch,content=base64.b64encode(buf).decode())
+          for delay in (0,2,5,12):
+              if delay:time.sleep(delay)
+              proc=subprocess.run(['gh','api','--method','PUT','repos/'+repo+path,'--input','-'],input=json.dumps(post).encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+              if proc.returncode==0:
+                  response=json.loads(proc.stdout);assert response['content']['sha']==git_digest(buf)
+                  print('Five original accepted receipts stored at '+response['commit']['sha']);break
+              other=subprocess.run(['gh','api','repos/'+repo+path+'?ref=research%2Fmath-fleet%2Fw113'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+              if other.returncode==0:
+                  assert json.loads(other.stdout)['sha']==git_digest(buf);print('Exact receipt already present');break
+          else:raise RuntimeError('receipt has been built, repository write did not complete')
+          PY
+      - name: Retain verified receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-five-original-receipts
+          path: receipt.json
+          if-no-files-found: warn
