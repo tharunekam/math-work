@@ -37,9 +37,19 @@ function marginal(base,added,geometry,closures){
 
 const inputs = process.argv.slice(2).map(file => fs.readFileSync(file, "utf8"));
 const expected = ["0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729", "771168008527c12893c7b71b8481bfe7f1e48400afadda3b99dbb5d2a2377d4e", "2a220f2daa7125988a3b8f01cd4d84a5c8a318207519ec1ac22e2b8573a5ea9e"];
-if (inputs.length !== 3 || inputs.some((s,i) => sha(s) !== expected[i])) throw Error("Expected the original CNF, effective44.cnf, and derived5275.cnf");
+if (inputs.length !== 3 && inputs.length !== 4) throw Error("Expected the original CNF, effective44.cnf, derived5275.cnf, and optionally motif-images.json");
+if (inputs.slice(0,3).some((s,i) => sha(s) !== expected[i])) throw Error("Incorrect source files");
 const parse = text => text.trim().split("\n").slice(1).map(row => row.trim().split(/\s+/).map(Number).slice(0,-1));
-const [original, geometry, transported] = inputs.map(parse);
+const [original, geometry, affine] = inputs.slice(0,3).map(parse);
+let transported = affine;
+if (inputs.length === 4) {
+  if (sha(inputs[3]) !== "2a81dcd2c0423692952282f25694c2886665e40701fb7d5f9f52087bf6c03ea9") throw Error("Incorrect motif catalogue");
+  const earlier = JSON.parse(inputs[3]).map(record => record.clause);
+  const oldEight = [-166,-170,-191,-204,-205,-230,-249,-262];
+  const unique = new Map([...affine, ...earlier, oldEight].map(row => [[...row].sort((a,b)=>a-b).join(","),row]));
+  transported = [...unique.values()];
+  if (earlier.length !== 1760 || transported.length !== 7036) throw Error("Unexpected catalogue overlap");
+}
 const includes = (a,b) => a.every(literal => b.includes(literal));
 let identical=0, forward=0, reverse=0;
 for (const row of geometry) for (const other of transported) {
