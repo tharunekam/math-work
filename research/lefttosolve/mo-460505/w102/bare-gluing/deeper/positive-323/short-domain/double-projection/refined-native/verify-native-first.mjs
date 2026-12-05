@@ -5,7 +5,8 @@ import {createHash} from 'node:crypto';
 import {inflateSync} from 'node:zlib';
 import {allTemplateTables} from '../../../nonvector-plane-1/native-pair-census/pencil-41/verify-through-vector-spaces.mjs';
 import {geometry, selectedAxes, project} from './two-native-waves.mjs';
-import {verifyAdditionalNativeHosts} from './verify-row.mjs';
+import {verifyAdditionalNativeHosts,verifyTwoHostPencil} from './verify-row.mjs';
+import {verifyPhysicalStatusPath} from './verify-physical-status-path.mjs';
 const [data,geometryPath,classPath,flagPath,recordPath]=process.argv.slice(2);
 if(!recordPath)throw Error('Usage: node verify-native-first.mjs SHORT_DOMAIN GEOMETRY45 PRIMARY_FIXED_CLASSES PRIMARY_FIXED_FLAGS RECORD');
 const home=dirname(fileURLToPath(import.meta.url)),json=path=>JSON.parse(readFileSync(path)),sha=b=>createHash('sha256').update(b).digest('hex');
@@ -25,10 +26,19 @@ const g=geometry(raw),hosts=[first,second],focus=selectedAxes(g,hosts);
 if(JSON.stringify(focus)!==JSON.stringify(cert.focus))throw Error('pencil subset');
 let state={K:new Uint32Array(classes.buffer,classes.byteOffset,g.N*g.F),flags};
 const extra=[[1322,0],[271,850],[1121,850],[1308,850]];
-if(cert.wave_hashes.length!==2||cert.extra.length)throw Error('unapproved antecedents');
+const failure=cert.direct_contradiction;
+if(cert.extra.length||cert.wave_hashes.length!==(failure?failure.wave-1:2)||failure&&![1,2].includes(failure.wave))throw Error('unapproved antecedents');
 for(const digest of cert.wave_hashes){
  state=project(g,{...state,hosts,extra,only:new Set(focus)});
  if(state.failure||sha(state.flags)!==digest)throw Error('failed to reproduce actual conditional ledger');
+}
+if(failure){
+ if(sha(new Uint8Array(state.K.buffer))!==failure.prior_classes_sha256||sha(state.flags)!==failure.prior_flags_sha256)throw Error('wrong physical antecedents');
+ let proof;
+ if(failure.kind==='status')proof=verifyPhysicalStatusPath(g,{K:state.K,flags:state.flags,first,second,extra,proof:failure.proof});
+ else if(failure.kind==='capacity')proof={off_line_joins:verifyTwoHostPencil({...g,native:g.D,flags:state.flags,primary:first,secondary:second,additionalHosts:[],extra,witness:failure.proof})};
+ else throw Error('unrecognized direct contradiction');
+ console.log(JSON.stringify({primary:k,native_index:cert.native_index,remaining:0,...proof}));process.exit(0);
 }
 const physical=state.flags;state=null;
 const mask=json(join(data,'signed1834-'+k+'-full-45-mask.json')),horn=json(join(data,'signed1834-saturated-affine-horn.json')).models.find(r=>r.template===k).mask;
