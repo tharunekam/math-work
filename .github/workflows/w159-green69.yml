@@ -1,0 +1,104 @@
+name: Green 69 step R5.H1
+on:
+  push:
+    branches: [research/math-fleet/w159]
+    paths:
+      - research/math-fleet/workers/w159/lemmas/**
+      - research/math-fleet/workers/w159/proofs/**
+      - .github/workflows/w159-green69.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PACKET: research/math-fleet/workers/w159
+      UPSTREAM_BASE: afca2931cc3318b338d22628b34657912da3fb03
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w159
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: afca2931cc3318b338d22628b34657912da3fb03
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Green69.green_69.R5.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Prepare the pinned compiler and libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C checker rev-parse HEAD)" = "$UPSTREAM_BASE"
+          test "$(git -C checker hash-object reductions/Green69.green_69.R5.lean)" = ce1d814d115ce8a26b75ef843cfd77d5441bc089
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          mkdir -p OMAReductions
+          cp ../checker/reductions/Green69.green_69.R5.lean OMAReductions/R_Green69_green_69_R5.lean
+          printf '\n[[lean_lib]]\nname = "OMAReductions"\n' >> lakefile.toml
+          lake build OMAReductions.R_Green69_green_69_R5
+      - name: Compile independent helper files
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          pids=()
+          for src in "../evidence/$PACKET"/lemmas/*.lean; do
+            name="$(basename "$src" .lean)"
+            (set -o pipefail; lake env lean "$src" 2>&1 | tee "../results/$name.log") &
+            pids+=("$!")
+          done
+          rc=0
+          for pid in "${pids[@]}"; do wait "$pid" || rc=1; done
+          exit "$rc"
+      - name: Run the official statement and axiom checker
+        if: hashFiles('evidence/research/math-fleet/workers/w159/proofs/Green69.green_69.R5.H1.lean') != ''
+        shell: bash
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          mkdir -p proofs
+          file=proofs/Green69.green_69.R5.H1.lean
+          cp "../evidence/$PACKET/$file" "$file"
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          {
+            printf 'Evidence %s\nUpstream %s\n' "$GITHUB_SHA" "$UPSTREAM_BASE"
+            sha256sum "$file"
+            cat ../results/lean-version.txt
+            echo 'bash tools/check.sh proofs/Green69.green_69.R5.H1.lean ../results/verdict.json'
+          } > ../results/receipt.txt
+          set +e
+          bash tools/check.sh "$file" ../results/verdict.json 2>&1 | tee ../results/check.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf 'Exit status %s\n' "$rc" | tee -a ../results/receipt.txt
+          cat ../results/verdict.json
+          exit "$rc"
+      - name: Preserve compilation and checker logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: green69-w159-${{ github.sha }}
+          path: results/
+          retention-days: 15
