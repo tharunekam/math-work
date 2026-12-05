@@ -10,13 +10,13 @@
   "root_pr": null,
   "publication_ready": false,
   "current_run_path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z",
-  "as_of": "2026-12-05 08:44:11 UTC",
+  "as_of": "2026-12-05 09:30:03 UTC",
   "ownership": {
     "registry": "agent-operations",
     "generation": 5,
     "initial_claim": "63f448948cb88020777d17fcd0c90b124f24dc6d",
-    "latest_renewal": "c22407d6cc803c9a2011fa724dee79aadad9b82d",
-    "expires_at": "2026-12-05T10:11:10Z",
+    "latest_renewal": "b58ac029b144fcbc1276bd0740bf71db3dcb4a59",
+    "expires_at": "2026-12-05T10:34:54Z",
     "public_desk_others": 0
   },
   "toolchain": {
@@ -55,24 +55,25 @@
     "root_proved": false
   },
   "latest_compilation": {
-    "run": 47497411935,
-    "source_commit": "a942d262229e396fe0cb32fb7bb9b618e8b8d656",
-    "artifact": 15924545543,
-    "digest": "sha256:3c3e4e9268bf0daf5ba630870b2ccf4996344e56028b1cc08bbd249f705928df",
-    "verified_modules": 54,
-    "declarations": 178,
+    "run": 47500274967,
+    "source_commit": "3c2963f0dd5e8b6fb32b009998ada0534970659b",
+    "artifact": 15925457787,
+    "digest": "sha256:e3ae185b1ab01b2d3a7dc3f82a2bff5a35a67c4cc90655e8b144593bba441b9d",
+    "verified_modules": 56,
+    "declarations": 195,
     "errors": [
-      "Rule30EvenClockLucas",
       "Rule30CommonHorizon"
     ],
-    "warnings": {},
+    "warnings": {
+      "Rule30CommonHorizon": 2
+    },
     "passed": false,
     "root_proved": false,
-    "independently_matched_source_blobs": 56,
-    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47497411935/receipt.json",
-    "compiler_streams": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47497411935/compiler-streams.json",
-    "job": 145603523363,
-    "scope": "Generation 5 common-horizon build. The dyadic positive-depth return is kernel-checked. The Lucas syntax and depth-normalization diagnostics are corrected in 0af7621c984159b78ce621e51169a628d3acc93f; the dependent module awaits recheck."
+    "independently_matched_source_blobs": 57,
+    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47500274967/receipt.json",
+    "compiler_streams": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47500274967/compiler-streams.json",
+    "job": 145612510706,
+    "scope": "56 complete modules and all eight same-order west-edge exports. The isolated growth induction and two module comments in CommonHorizon were subsequently corrected in 6c2dcaf9eec7fbb728f9010fe6804fb076cc093a."
   },
   "open_obligation": "Given every onset N and period p>0, prove the existence of a nonzero reconstructed initial bit at some positive depth d≥N. Tested finite windows and a reduction to that condition do not discharge the universal goal.",
   "original_lane": "research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z",
@@ -100,7 +101,14 @@
     "Do not resubmit or recheck already-certified clock languages as a solution to the full problem. Freshly inspect main, both registries and pending PRs before a new claim or filing."
   ],
   "handoff": "All integrated research modules verified. The live operations registry determines ownership. The next researcher must claim a fresh generation after release.",
-  "pending_verification": {
+  "superseded_runs": {
+    "cancelled": [
+      47498429802,
+      47498508195
+    ],
+    "reason": "Their shared Lucas dependency failed in 47497411935 and the corrected source is under verification."
+  },
+  "latest_candidate": {
     "source_commit": "3c2963f0dd5e8b6fb32b009998ada0534970659b",
     "run": 47500274967,
     "prerequisite_source": "0af7621c984159b78ce621e51169a628d3acc93f",
@@ -108,11 +116,10 @@
     "kernel_verified": false,
     "scope": "Exact east-gap first-change law and same-order dyadic center-lag reduction"
   },
-  "superseded_runs": {
-    "cancelled": [
-      47498429802,
-      47498508195
-    ],
-    "reason": "Their shared Lucas dependency failed in 47497411935 and the corrected source is under verification."
+  "pending_verification": {
+    "source_commit": "6c2dcaf9eec7fbb728f9010fe6804fb076cc093a",
+    "run": 47504509154,
+    "kernel_verified": false,
+    "scope": "Complete W51 stack, fixed anchors and the finite frozen correction table; growth induction and both docstring warnings repaired."
   }
 }
