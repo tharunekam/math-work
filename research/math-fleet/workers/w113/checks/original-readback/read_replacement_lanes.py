@@ -3,6 +3,7 @@
 import base64
 import io
 import json
+import os
 import subprocess
 import tarfile
 import zipfile
@@ -32,7 +33,26 @@ TOOLS = {
 HASH = lambda b: sha256(b).hexdigest()
 
 
-def source_inputs(region, repo):
+def registered_payload(region, repo):
+    mirror = os.environ.get("W113_REGISTERED_C00_SOURCES") if region == 0 else None
+    if mirror:
+        root = Path(mirror)
+        manifest_bytes = (root / "manifest.json").read_bytes()
+        header = ("blob " + str(len(manifest_bytes))).encode() + bytes([0])
+        from hashlib import sha1
+        assert sha1(header + manifest_bytes).hexdigest() == "809dbc36b71cb0d5c79cbced47b8e37a9ffd522f"
+        manifest = json.loads(manifest_bytes)
+        assert manifest["region"] == 0 and manifest["sha256"] == PIN[0]
+        raw = (root / "sources.tar.xz").read_bytes()
+        assert HASH(raw) == PIN[0]
+        offset = 0
+        for k, part in enumerate(manifest["parts"]):
+            assert part["path"] == f"sources-{k:02}.xz.b64" and part["bytes"] > 0
+            end = offset + part["bytes"]
+            assert end <= len(raw) and HASH(raw[offset:end]) == part["sha256"]
+            offset = end
+        assert offset == len(raw)
+        return manifest, raw
     revision = C00_PACKAGE if region == 0 else HEAD
     directory = SOURCE + f"C{region:02d}"
     packed = subprocess.check_output(
@@ -55,8 +75,13 @@ def source_inputs(region, repo):
         chunks.append(b)
     raw = b"".join(chunks)
     assert HASH(raw) == PIN[region]
+    return m, raw
+
+
+def source_inputs(region, repo):
+    m, raw = registered_payload(region, repo)
     sources = {}
-    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:xz") as t:
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r|xz") as t:
         for f in t:
             assert f.isfile() and f.name not in sources and 0 < f.size <= 524288
             b = t.extractfile(f).read()
