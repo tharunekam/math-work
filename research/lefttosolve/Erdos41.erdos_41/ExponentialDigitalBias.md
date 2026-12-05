@@ -1,5 +1,7 @@
 # Exponential bounds for digital bias in finite integer B₃ sets
 
+The base unweighted dissociated bound and base-b word-frequency corollary were already proved in DissociatedSpectrum.md and DigitFrequencyCorollary.md. This note records their entropy formulation with weights, prescribed position phases, and counting on arbitrary position subsets. B3TangentFourierRestriction.md treats the different case of arbitrary separated real frequencies.
+
 Fix an integer M≥2 and a finite integer B₃ set A contained in [0,M). For every integer m≥2, write e_m(t)=exp(2πit/m). A frequency family Λ⊂ℤ/m is dissociated if the only relation ∑_{j∈Λ} ε_j j=0 modulo m with all ε_j∈{−1,0,1} is the identically zero relation. Frequencies and phases in the following bounds may depend on A, m, and M.
 
 ## Weighted entropy and the large spectrum
