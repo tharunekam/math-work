@@ -26,6 +26,7 @@
     "propagation.py": "702c9afc28c2bc211c1c07662cb94dd869f0039f259e48d07672aee2c169c893"
   },
   "reproduction_from_worker_directory": [
+    "base64 --decode cert/H4.lrat.gz.b64 > cert/H4.lrat.gz",
     "python3 lean/assemble.py \"$h3_reference\" cert/H4.lrat.gz /tmp/w129-expanded.lean",
     "python3 lean/compact.py /tmp/w129-expanded.lean cert/H4.lrat.gz /tmp/w129-single.lean",
     "cmp /tmp/w129-single.lean proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.lean"
@@ -47,5 +48,6 @@
       "algorithm": "Highest-index unit and conflict. Earlier rows only. The Python bitplanes reconstruct unit propagations from decoded clauses independently of the LRAT hints."
     }
   ],
-  "lean_kernel_status": "No Lean verdict is asserted by this receipt."
+  "lean_kernel_status": "No Lean verdict is asserted by this receipt.",
+  "certificate_archive_commit": "53a0eceaa863e0d8f6c1c1e114d4b4ba3d36ae40"
 }
