@@ -10,3 +10,5 @@ This reduction targets the pentagon-light case of the weighted 13-vertex Vega gr
 The prerequisite is `reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean`, Git blob `053241fe29e533a5514c7462bfdb8b9093c7a82e`. The clean branch adds this single file to upstream commit `e49b333098e13e030562f10232bcdb2367e9a9f8`.
 
 [Original upstream checker receipt](https://github.com/tharunekam/math-work/actions/runs/47495300516) · [Clean-fork checker for commit 6ebe2779](https://github.com/tharunekam/math-work/actions/runs/47511778527)
+
+The clean-fork checker accepted the reduction with exit code `0`. The original GitHub Actions artifact is `15930836751`, SHA-256 `aed7657a144d5ea0f517a2db0e901f6a9201c06bd6e1a855f4b73b75c4468532`.
