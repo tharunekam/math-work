@@ -59,10 +59,18 @@ def run(a):
    groups=iter(table_groups(a.table));current=next(groups,None);fullcols=columns(range(4096));full=(1<<4096)-1;counts=Counter()
    output=open_binary(a.compact,'wb') if a.compact else None
    with open_binary(a.words,'rb') as data:
-    for root in all_roots[:a.limit or None]:
+    last = a.start + a.limit if a.limit else len(all_roots)
+    for index,root in enumerate(all_roots[:last]):
       if current and current[0]==root:
           _,single,pairs=current;current=next(groups,None)
       else:single=[];pairs=[]
+      if index<a.start:
+          for stage in (1,2):
+              raw=data.read(24)
+              if len(raw)!=24:raise ValueError('truncated skip header')
+              r,t,num=struct.unpack('<QQQ',raw)
+              if (r,t)!=(root,stage) or len(data.read(8*num))!=8*num:raise ValueError('invalid skipped group')
+          continue
       rowno={v:i for i,v in enumerate(single)};domain=(1<<len(single))-1;smallcols=columns(single)
       accepted=[[0]*len(single) for _ in range(4)]
       for x,y,c in pairs:accepted[c][rowno[x]]|=1<<rowno[y]
@@ -106,11 +114,11 @@ def run(a):
             output.write(struct.pack('<'+'Q'*len(required),*required))
       counts['roots']+=1
       if counts['roots']%250==0:print('checked',counts['roots'],'roots',flush=True)
-    if data.read(1):raise ValueError('unexpected extra root')
+    if last>=len(all_roots) and data.read(1):raise ValueError('unexpected extra root')
    if output:output.close()
    print(dict(counts),flush=True)
    print('input sha256',hashlib.sha256(a.words.read_bytes()).hexdigest(),flush=True)
    if a.report:a.report.write_text(json.dumps(dict(counts),indent=2)+'\n')
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('table',type=Path);p.add_argument('words',type=Path);p.add_argument('--compact',type=Path);p.add_argument('--limit',type=int,default=0);p.add_argument('--report',type=Path);run(p.parse_args())
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('table',type=Path);p.add_argument('words',type=Path);p.add_argument('--compact',type=Path);p.add_argument('--start',type=int,default=0);p.add_argument('--limit',type=int,default=0);p.add_argument('--report',type=Path);run(p.parse_args())

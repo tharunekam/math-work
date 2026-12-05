@@ -40,7 +40,7 @@ jobs:
           cd research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
           export LEAN_PATH="$PWD"
           failed=0
-          for module in CoverageCore CoverageRows CoverageCatalogue TriangleJoin TriangleZip ProfileMask ProfileGraph ProfileRules ReducedExcluded TriangleOutcomes ProfileExamples; do
+          for module in CoverageCore CoverageRows CoverageCatalogue TriangleJoin TriangleZip ProfileMask ProfileGraph ProfileRules ReducedExcluded TriangleOutcomes ProfileExamples ProfileTables Joined5359; do
             sha256sum "$module.lean"
             echo "+ lean -j1 -o $module.olean $module.lean"
             if lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"; then

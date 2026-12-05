@@ -93,7 +93,7 @@ def main():
     output.extend([
         '@[expose] def listed : List Triple := [' + ', '.join(f't{i}' for i in range(len(triangles))) + ']',
         '@[expose] def words : List Nat := [' + ', '.join(str(words[t]) for t in triangles) + ']',
-        'theorem full_join : triangles profiles adjacency = listed := by decide',
+        'theorem full_join : triangles profiles adjacency = listed := by rfl',
         'theorem checked : verifyList (check Parent excluded) (triangles profiles adjacency) words = true := by',
         '  rw [full_join]',
     ])
