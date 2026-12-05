@@ -3,6 +3,7 @@ module
 prelude
 public import NearPrimeDensity
 import Init.RCases
+import Init.Data.Int.Pow
 
 @[expose] public section
 namespace A154258.Multiplicity.Core
@@ -60,7 +61,7 @@ theorem every_prefix_near_primes (f : Nat → Nat) (hf : FibonacciLaws f) (P : N
   have rearrange : 100*q*(pp.length*(6000*q))=(600000*q*q)*pp.length := by
     calc
       _ = (100*6000)*(q*q*pp.length) := by simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
-      _ = _ := by simp only [Nat.mul_assoc]
+      _ = _ := by simp only [Nat.mul_assoc]; rw [← Nat.mul_assoc 100 6000]
   rw [rearrange] at step
   have mass := Nat.mul_pos (Nat.mul_pos hq hq) (Nat.zero_lt_of_lt hdeg)
   have widen : 1000000*q*q*pp.length=1000000*(q*q*pp.length) := by simp only [Nat.mul_assoc]
@@ -75,7 +76,7 @@ theorem every_prefix_near_primes (f : Nat → Nat) (hf : FibonacciLaws f) (P : N
     have bigger {u : Nat} (hu : N<u) : L<101*q*u := by
       have h := Nat.mul_lt_mul_of_pos_left hu (Nat.mul_pos (by decide : 0<100) hq)
       have pos := Nat.mul_pos hq (Nat.zero_lt_of_lt hu)
-      rw [Nat.mul_assoc] at h ⊢
+      simp only [Nat.mul_assoc] at h up ⊢
       omega
     refine ⟨(props p hpr).1,Nat.le_trans hpow ?_,s,t,bigger hs,bigger ht,hsi,hti,odd,he⟩
     have hpos := Nat.two_pow_pos m
