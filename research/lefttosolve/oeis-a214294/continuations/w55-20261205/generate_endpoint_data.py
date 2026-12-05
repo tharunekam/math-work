@@ -86,7 +86,7 @@ def access (n d : Nat) : Nat :=
     32*(b+v/16)+v%16
 
 def fixedDigit (p i : Nat) : D :=
-  ⟨(p >>> i)%2+2*((p >>> (i+2))%2), by omega⟩
+  ⟨((p%4) >>> i)%2+2*((p/4) >>> i)%2, by omega⟩
 
 def base (p : Nat) : List D :=
   (List.range 17).map (fixedDigit (p%16))
