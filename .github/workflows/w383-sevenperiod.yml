@@ -1,0 +1,57 @@
+name: W383 period-seven finite obstruction
+on:
+  push:
+    branches: [research/math-fleet/w383]
+    paths:
+      - .github/workflows/w383-sevenperiod.yml
+      - research/math-fleet/workers/w383/four-column/seven/**
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w383/four-column/seven
+      - name: Install exact Lean release
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check generator output and retain exact axiom audits
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          cd receipts
+          python3 ../research/math-fleet/workers/w383/four-column/seven/generate.py
+          sha256sum SevenRight.lean | tee sha256.txt
+          lean --version | tee version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 version.txt
+          printf '%s\n' 'lean -j1 -DwarningAsError=true SevenRight.lean' "$GITHUB_SHA" > command.txt
+          set +e
+          lean -j1 -DwarningAsError=true SevenRight.lean >kernel.log 2>&1
+          result=$?
+          set -e
+          echo "$result" > exit.txt
+          cat kernel.log
+          test "$result" = 0
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' kernel.log)" -eq 4
+          python3 - <<'PY'
+          import re
+          for text in open("kernel.log"):
+              parts = re.search(r"depends on axioms: \[(.*?)\]", text)
+              if parts:
+                  assert set(parts[1].split(", ")) <= {"propext","Quot.sound","Classical.choice"}
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w383-period-seven-proof
+          path: receipts/
+          retention-days: 20
