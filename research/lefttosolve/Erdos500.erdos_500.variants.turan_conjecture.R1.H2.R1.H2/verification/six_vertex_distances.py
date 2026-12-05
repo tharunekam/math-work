@@ -1,4 +1,44 @@
-"""Independent six-vertex graph census and exact Hamming distance to cleanliness."""
+"""Independent six-vertex census and exact Hamming distance to cleanliness.
+
+A clean 3-graph has neither one nor four edges on any four vertices. Replace
+each vertex i by a nonempty class of size s_i and include every crossing
+triple above a base edge. Four distinct labels reproduce the base pattern.
+Four vertices with three distinct labels span zero or two edges, and those
+with at most two labels span zero. Thus blowing up preserves tetrahedron-
+freeness of a host and cleanliness of a repair.
+
+The optimal blowup edit count equals the minimum weighted edit count on the
+base, with triple ijk weighted by s_i*s_j*s_k. Blowing up a minimum-weight
+clean repair attains that cost. Conversely, take any clean repair of the
+blowup and choose one vertex uniformly and independently from each class.
+Its restriction is clean. The expected weighted edit count on this random
+transversal equals the number of edited crossing triples, since each triple
+above ijk is selected with probability 1/(s_i*s_j*s_k).
+
+For the 12-edge witness below, six classes of size m give m**4 single-edge
+four-sets and optimal edit count 2*m**3. Dividing by choose(6*m,4) and
+choose(6*m,3) gives respective limits 1/54 and 1/18. More generally give
+labels 0,2,3,5 size q and labels 1,4 size M >= q. Each clean transversal
+must edit an inner triple to repair 0235. It must also edit an outer triple:
+for every inner flip, its listed obstruction contains only that inner triple
+of 0235. Their combined minimum weight is q**3 + q**2*M, attained by the
+two listed deletions. The count of single-edge four-sets is exactly q**4.
+For growing common multiples of fixed class sizes, followed by q/M tending
+to zero, the forbidden fraction divided by the squared edit fraction tends
+to 8/3, since before the second limit it equals
+(2/3)*(4*q + 2*M)**2/(q + M)**2.
+
+In particular any removal modulus delta(eta), for all sufficiently large
+orders with both densities normalized by binomial coefficients, satisfies
+limsup_{eta -> 0+} delta(eta)/eta**2 <= 8/3. For fixed small eta, choose a
+rational r=q/M whose limiting edit fraction E(r)=6*r**2*(1+r)/(2+4*r)**3
+exceeds eta. Scaling both classes by arbitrary common multiples exceeds any
+required N(eta). If delta(eta) exceeded B(r)=24*r**4/(2+4*r)**4, large
+multiples would violate the claimed modulus. Thus delta(eta) <= B(r).
+Near zero E is continuous and strictly increasing. Let r approach the
+threshold E(r)=eta from above, then use the preceding limit as eta tends
+to zero.
+"""
 import hashlib
 import itertools
 import json
@@ -63,11 +103,24 @@ def main():
     assert obstructions(witness) == {'0235': 1}
     assert all(obstructions(witness ^ edge_bit(e)) == expected
                for e, expected in toggles.items())
+    inner = set('0235')
+    assert all(set(q) & inner == set(e) for e, blocks in toggles.items() for q in blocks)
     repaired = witness ^ edge_bit('234') ^ edge_bit('235')
     assert not obstructions(repaired)
-    direct_distance = min((witness ^ graph).bit_count() for graph in range(total)
-                          if not ones[graph] and not tetra[graph])
+    clean_diffs = [witness ^ graph for graph in range(total)
+                   if not ones[graph] and not tetra[graph]]
+    direct_distance = min(diff.bit_count() for diff in clean_diffs)
     assert direct_distance == dist[witness] == 2
+    heavy = {1, 4}
+    weight_groups = [sum(index[t] for t in triples if len(heavy.intersection(t)) == j)
+                     for j in range(3)]
+    weighted_checks = []
+    for q, big in [(1, 1), (1, 3), (2, 5), (3, 8), (7, 1000)]:
+        weights = [q**3, q**2 * big, q * big**2]
+        optimum = min(sum((diff & mask).bit_count() * w
+                          for mask, w in zip(weight_groups, weights)) for diff in clean_diffs)
+        assert optimum == q**3 + q**2 * big
+        weighted_checks.append([q, big, optimum])
     # Independently certify the computed distance function: each positive
     # vertex has a neighbor of distance one less, and it is 1-Lipschitz.
     for g in range(total):
@@ -81,7 +134,8 @@ def main():
             'worst_optimal_edits_at_most_b_single_four_sets':frontier,
             'one_bad_four_set_witness':{'edges':named_edges,'unique_bad_quartet':'0235',
                 'single_edit_obstructions':toggles,'optimal_deletions':['234','235'],
-                'minimum_edits_by_direct_comparison':direct_distance},
+                'minimum_edits_by_direct_comparison':direct_distance,
+                'weighted_minimum_edits_q_M_edits':weighted_checks},
             'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     dest=Path(__file__).with_suffix('.json');raw=(json.dumps(report,sort_keys=True,indent=2)+'\n').encode();dest.write_bytes(raw)
     print('graphs',total,'tetra-free',report['tetrahedron_free_count'],'clean',all_hist[0],

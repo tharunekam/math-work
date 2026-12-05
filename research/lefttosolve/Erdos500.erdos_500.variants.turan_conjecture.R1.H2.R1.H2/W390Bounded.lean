@@ -22,7 +22,7 @@ theorem choose_good_samples {n k l : ℕ} (hn : 0 < n) (B : Finset (Fin n))
     rw [show G = Finset.univ \ B from rfl, Finset.card_sdiff_of_subset (Finset.subset_univ _)]
     simp
   have hc : X.card = (n-B.card)^(k+l) := by
-    simp only [X, S, T, Finset.card_product, Fintype.card_piFinset_const, hg, Fintype.card_fin, pow_add]
+    simp only [X, S, T, Finset.card_product, Fintype.card_piFinset_const, hg, pow_add]
   have mass : n^(k+l) ≤ 2*X.card := by
     rw [hc]
     exact W390Landmark.half_avoids n B.card (k+l) (by simpa using Finset.card_le_univ B) hrare
