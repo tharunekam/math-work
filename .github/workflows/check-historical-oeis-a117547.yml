@@ -59,6 +59,11 @@ jobs:
           echo "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d  $FILE" | sha256sum -c
           test "$(python3 -Ic 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')" = "$(git -C ../formal rev-parse HEAD)"
           sha256sum "$FILE" statements/oeis-a117547.lean data/catalog.json tools/check.sh tools/lint.py tools/proof_checkout.py tools/oma_stage.lean tools/oma_audit.lean .github/workflows/check-proof.yml > ../results/input-sha256.txt
+          git add --sparse --force -- "$FILE"
+          git -c user.name=Verifier -c user.email=verifier@localhost commit -q -m 'Stage the original single-file submission on its exact canonical base'
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          test "$(git diff --name-status HEAD^1 HEAD)" = "$(printf 'A\t%s' "$FILE")"
+          git rev-parse HEAD > ../results/check-tree-commit.txt
           python3 -I tools/proof_checkout.py "$FILE"
           python3 -I tools/lint.py "$FILE" data/catalog.json > ../results/lint.json
           cat ../results/lint.json
