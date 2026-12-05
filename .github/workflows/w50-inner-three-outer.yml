@@ -1,0 +1,86 @@
+name: W50 short-flank and two-circle kernel check
+on:
+  push:
+    branches: [evidence/erdos-132-w50-inner-three-outer]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/vesztergombi
+            research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 6ffa16ccc18ff4a1c5a7936487edf812ad147c00
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+            reductions
+            tools
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the same pinned Lean and Mathlib as W50's official check
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - name: Verify exact sources and print axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          s=upstream/statements/erdos-132.lean
+          p=upstream/reductions/erdos-132.R2.lean
+          c=evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/RankOneInner.lean
+          dir="$(dirname "$c")"
+          a="$dir/InnerArcAlgebra.lean"
+          f="$dir/InnerThreeOuter.lean"
+          test "$(git hash-object "$s")" = dbd51d6176978b2a6a89be618e5deb0843295f57
+          test "$(git hash-object "$p")" = 9a984fca90f74b4d3a5c99afeb3551e62b563722
+          sha256sum "$s" "$p" "$c" "$a" "$f" | tee results/source-hashes.txt
+          git -C evidence rev-parse HEAD | tee results/worker.txt
+          git -C upstream rev-parse HEAD | tee results/upstream.txt
+          cp "$a" formal/InnerArcAlgebra.lean
+          { echo "import InnerArcAlgebra"; cat "$s"; echo; tail -n +2 "$p"; echo; cat "$c"; echo; cat "$f"; } > formal/RankOneInner.lean
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          echo "lake env lean RankOneInner.lean" | tee ../results/command.txt
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean -o InnerArcAlgebra.olean InnerArcAlgebra.lean | tee ../results/algebra.log
+          lean RankOneInner.lean 2>&1 | tee ../results/kernel.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('../results/kernel.log').read_text()
+          reports=re.findall(r"'(Erdos132\.InnerThreeOuter\.[^']+)' depends on axioms: \[([^\]]*)\]",s)
+          assert len(reports)==3,reports
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for name, ax in reports:
+              assert set(x.strip() for x in ax.split(',') if x.strip()) <= allowed,(name,ax)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rank-one-inner-kernel
+          path: results/
