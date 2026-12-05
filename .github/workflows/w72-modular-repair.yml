@@ -6,6 +6,7 @@ on:
       - 'research/math-fleet/workers/w72/reductions/*.lean'
       - 'research/math-fleet/workers/w72/proofs/*.lean'
       - 'research/math-fleet/workers/w72/fork-replay.json'
+      - 'research/math-fleet/workers/w72/clean-replay.json'
       - '.github/workflows/w72-modular-repair.yml'
 permissions:
   contents: read
@@ -34,6 +35,9 @@ jobs:
           if test -f "work/$LANE/fork-replay.json"; then
             echo "source=$(jq -er .sha "work/$LANE/fork-replay.json")" >> "$GITHUB_OUTPUT"
             echo "base=$(jq -er .base "work/$LANE/fork-replay.json")" >> "$GITHUB_OUTPUT"
+          elif test -f "work/$LANE/clean-replay.json"; then
+            echo 'source=' >> "$GITHUB_OUTPUT"
+            echo "base=$(jq -er .base "work/$LANE/clean-replay.json")" >> "$GITHUB_OUTPUT"
           else
             echo 'source=' >> "$GITHUB_OUTPUT"
             echo 'base=3bf18c2d22a8ab118badefe93d435c9c5a10e749' >> "$GITHUB_OUTPUT"
@@ -98,6 +102,19 @@ jobs:
             (cd upstream; sha256sum "$f") >> results/source.sha256
             (cd upstream; python3 -I tools/lint.py "$f" data/catalog.json) | tee "results/$(dirname "$f").lint.json"
           done
+          if test -f "work/$LANE/clean-replay.json" && test -z "$SUBMISSION"; then
+            cd upstream
+            test -z "$(git ls-tree HEAD -- "$RED" "$PROOF")"
+            git switch -c w72-clean-sidon-repair
+            git add --sparse -- "$RED" "$PROOF"
+            diff <(printf '%s\n' "$PROOF" "$RED" | sort) <(git diff --cached --name-only | sort)
+            git -c user.name='Math fleet verifier' -c user.email='math-fleet-verifier@users.noreply.github.com' commit -m 'Erdős 30: repair ordinary Sidon sets at cyclic projection'
+            test "$(git rev-parse HEAD^)" = "$BASE"
+            test -z "$(git status --porcelain)"
+            git rev-parse HEAD > ../results/clean-head.txt
+            git diff-tree --no-commit-id --name-status -r HEAD > ../results/clean-diff.txt
+            git format-patch --stdout -1 > ../results/submission.patch
+          fi
       - name: Install and authenticate pinned Lean, Mathlib and FormalConjectures
         run: |
           set -euo pipefail
