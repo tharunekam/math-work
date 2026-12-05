@@ -1,0 +1,25 @@
+{
+  "purpose": "certificate of helper theorem and finite census",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_command": "lean AnchorIdentity.lean",
+  "lean_exit": 0,
+  "lean_stdout": "'W122.square_anchor_partner' depends on axioms: [propext, Quot.sound]\n",
+  "lean_stderr": "",
+  "build_command": "g++ -O3 -std=c++17 -Wall -Wextra -Werror anchor_square.cpp -o anchor_square",
+  "runs": [
+    "./anchor_square 2 24 128 > small.txt",
+    "./anchor_square 8 768 32768 > anchor-768.txt"
+  ],
+  "audit_command": "python Audit.py small.txt anchor-768.txt",
+  "audit_exit": 0,
+  "audit_stdout": "small.txt OK {1: 1743, 2: 27, 3: 1} additional marks 29\nanchor-768.txt OK {1: 73160670, 2: 1870} additional marks 1870\n",
+  "sha256": {
+    "AnchorIdentity.lean": "1424b28c97df2bd2cca0800b0db8b977d4a15490a3dddd7cd00e245f29f20e9c",
+    "anchor_square.cpp": "7787767f4f1ffe96a948006359c9e07b804be0d3f6c741ed736568ce15db10ff",
+    "small.txt": "70e9d3b57e27430a1a67a9ebca903e624f260d27b07532857634cb94330c1538",
+    "anchor-768.txt": "12e1f2520e005290cd1933b2616ad13c9f4b99bd4e693d1eaaf05c23a72bcb37",
+    "Audit.py": "b6eb3262adc3c073f4bf583ae6ca8eb67bfa03acfc4cde356a50c42ade7d6bbf"
+  },
+  "root_theorem_verified": false
+}
