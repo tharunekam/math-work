@@ -53,6 +53,9 @@ jobs:
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
           git -C ../evidence rev-parse HEAD
           lean --version
+          # The Python assembler changes cwd to RUNNER_TEMP before invoking lean.
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+          test "$ELAN_TOOLCHAIN" = leanprover/lean4:v4.33.1
           export LEAN_PATH="$(lake env printenv LEAN_PATH)"
           python "$packet/certificates/assemble_nine_ten.py" "$packet/certificates/nine-ten-checked-release.json" "$RUNNER_TEMP/nine-ten" "$packet" | tee "$GITHUB_WORKSPACE/assembly.log"
           mkdir "$GITHUB_WORKSPACE/verified"

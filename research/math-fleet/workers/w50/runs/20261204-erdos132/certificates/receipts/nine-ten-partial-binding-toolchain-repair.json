@@ -1,0 +1,49 @@
+{
+  "status": "PARTIAL_BINDING_NOT_RELEASE",
+  "root_obligations_remaining": 2,
+  "base": "a7c2be0f956b9ec485de556d10e31decdeef34cb",
+  "artifacts": [
+    {
+      "name": "w50-realized-six-geometry",
+      "id": 15942204233,
+      "digest": "sha256:72d2ea8c91c6f79ab6b4d4fa8e33aa19f3d3889b16bf76377946b8c8122cbd87",
+      "run": 47535095833,
+      "source": "9a45df90509f30f0c48910ed4435dc08bbe0da73",
+      "job": 145720642811,
+      "size_in_bytes": 22593528
+    }
+  ],
+  "missing": [
+    "w50-early-six-objects",
+    "six-index-deps",
+    "six-index-shard-0",
+    "six-index-shard-1",
+    "six-index-shard-2",
+    "six-index-shard-3",
+    "six-index-shard-4",
+    "six-index-shard-5",
+    "six-index-shard-6",
+    "six-index-shard-7",
+    "six-index-final",
+    "w50-kept-six-classification"
+  ],
+  "observations": {
+    "early_failed": {
+      "run": 47535818628,
+      "job": 145722846960,
+      "error": "no default toolchain configured",
+      "source": "f4e33711d0f66794b3bfc93e3cfecf915481dd84"
+    },
+    "older_early_run": 47510299961,
+    "repaired_early_run": 47542858728,
+    "indexed_run": 47535095837,
+    "geometry_job": "success",
+    "binder_exact_name_search_count": 0
+  },
+  "repairs": {
+    "early": "Existing fix exports ELAN_TOOLCHAIN from formal/lean-toolchain, but parent-only jobs never check out formal/. Use exact pinned compiler, and require matching checked-out toolchain in foundation/assemble.",
+    "final": "Export pinned ELAN_TOOLCHAIN before Python assembly changes cwd to RUNNER_TEMP; prevents the same no-default-toolchain failure."
+  },
+  "shell_test": "3 positive tests (parents without formal, foundation and assemble with formal) plus rejection of incorrect checked-out toolchain passed. Full Lean verification still required.",
+  "note": "Only the artifact metadata and successful producing job were independently inspected; downloaded ZIP bytes must still be checked by assemble_nine_ten.py. Do not rename this partial receipt as the release manifest."
+}

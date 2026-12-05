@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # The working directory lives outside the Lean checkout.
-export ELAN_TOOLCHAIN
-ELAN_TOOLCHAIN=$(tr -d '[:space:]' < "$GITHUB_WORKSPACE/formal/lean-toolchain")
 mode=$1
+export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+# The eight parent jobs install Lean core only; they do not check out formal/.
+if [[ "$mode" != parents ]]; then
+  test "$(tr -d '[:space:]' < "$GITHUB_WORKSPACE/formal/lean-toolchain")" = "$ELAN_TOOLCHAIN"
+fi
 packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
 export packet
 work="$RUNNER_TEMP/early-six-work"
