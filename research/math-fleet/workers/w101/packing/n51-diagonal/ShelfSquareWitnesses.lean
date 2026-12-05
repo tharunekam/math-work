@@ -4,7 +4,7 @@ W101Shelf.TwoSquareShelf before this file. -/
 namespace W101ShelfWitnesses
 open OMA.S_mo_314229 OblongCertificate W101Shelf
 
-private theorem packRows (A : Finset ℕ) (n half : ℕ) (row : ℕ → Entry 0)
+private def packRows (A : Finset ℕ) (n half : ℕ) (row : ℕ → Entry 0)
     (subset : A ⊆ Finset.range (n+1)) (single : ∀ k : Fin (n+1), (row k).group = 0)
     (hb : Bounds n A (fun _ => half) row) (hs : Separated n A row)
     (ha : (∑ k ∈ A, k * (k+1)) = (2*(half+1))*(2*(half+1))) :
@@ -35,7 +35,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 52 52 := by
+def packing : Packing labels 52 52 := by
   apply packRows labels 30 25 row
   · decide
   · decide
@@ -64,7 +64,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 52 52 := by
+def packing : Packing labels 52 52 := by
   apply packRows labels 29 25 row
   · decide
   · decide
@@ -94,7 +94,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 62 62 := by
+def packing : Packing labels 62 62 := by
   apply packRows labels 36 30 row
   · decide
   · decide
@@ -126,7 +126,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 62 62 := by
+def packing : Packing labels 62 62 := by
   apply packRows labels 35 30 row
   · decide
   · decide
@@ -156,7 +156,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 62 62 := by
+def packing : Packing labels 62 62 := by
   apply packRows labels 36 30 row
   · decide
   · decide
@@ -187,7 +187,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 62 62 := by
+def packing : Packing labels 62 62 := by
   apply packRows labels 32 30 row
   · decide
   · decide
@@ -217,7 +217,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 62 62 := by
+def packing : Packing labels 62 62 := by
   apply packRows labels 36 30 row
   · decide
   · decide
@@ -247,7 +247,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 66 66 := by
+def packing : Packing labels 66 66 := by
   apply packRows labels 38 32 row
   · decide
   · decide
@@ -277,7 +277,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 66 66 := by
+def packing : Packing labels 66 66 := by
   apply packRows labels 36 32 row
   · decide
   · decide
@@ -309,7 +309,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 66 66 := by
+def packing : Packing labels 66 66 := by
   apply packRows labels 36 32 row
   · decide
   · decide
@@ -340,7 +340,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 68 68 := by
+def packing : Packing labels 68 68 := by
   apply packRows labels 38 33 row
   · decide
   · decide
@@ -369,7 +369,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 68 68 := by
+def packing : Packing labels 68 68 := by
   apply packRows labels 37 33 row
   · decide
   · decide
@@ -399,7 +399,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 68 68 := by
+def packing : Packing labels 68 68 := by
   apply packRows labels 40 33 row
   · decide
   · decide
@@ -430,7 +430,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 68 68 := by
+def packing : Packing labels 68 68 := by
   apply packRows labels 38 33 row
   · decide
   · decide
@@ -471,7 +471,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 86 86 := by
+def packing : Packing labels 86 86 := by
   apply packRows labels 43 42 row
   · decide
   · decide
@@ -517,7 +517,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 88 88 := by
+def packing : Packing labels 88 88 := by
   apply packRows labels 44 43 row
   · decide
   · decide
@@ -563,7 +563,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 88 88 := by
+def packing : Packing labels 88 88 := by
   apply packRows labels 44 43 row
   · decide
   · decide
@@ -611,7 +611,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 190 190 := by
+def packing : Packing labels 190 190 := by
   apply packRows labels 95 94 row
   · decide
   · decide
@@ -662,7 +662,7 @@ private def row : ℕ → Entry 0
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem packing : Packing labels 204 204 := by
+def packing : Packing labels 204 204 := by
   apply packRows labels 102 101 row
   · decide
   · decide
