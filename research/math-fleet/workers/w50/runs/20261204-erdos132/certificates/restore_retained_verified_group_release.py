@@ -66,6 +66,7 @@ def restore(root,out,stage):
                 for member,h in record['archived_files'].items():
                     if member.startswith('imports/'):
                         install(member.removeprefix('imports/'),z.extractfile(member).read(),h)
+        if stage=='intervals':return live
         record=json.loads((receipts/'retained-111-classifier.json').read_bytes())
         f=load_packet(archives,'retained-111-classifier-kernel.tar.xz',record['archive_sha256'],temp)
         with tarfile.open(f,'r:xz') as z:
@@ -75,7 +76,7 @@ def restore(root,out,stage):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('output',type=Path)
-    ap.add_argument('--stage',choices=['base','complete'],default='complete');ap.add_argument('--compile-test',action='store_true')
+    ap.add_argument('--stage',choices=['base','intervals','complete'],default='complete');ap.add_argument('--compile-test',action='store_true')
     ap.add_argument('--compiler',default=shutil.which('lean') or 'lean');args=ap.parse_args()
     root=Path(__file__).resolve().parent;out=args.output.resolve()
     checked=restore(root,out,args.stage)
