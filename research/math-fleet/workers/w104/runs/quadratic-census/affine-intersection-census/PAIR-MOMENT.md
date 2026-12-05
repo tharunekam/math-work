@@ -1,0 +1,17 @@
+# Exact second moment and pair intersection for Frobenius norm powers
+
+Ordinary proof; not a new classification of cubic norm powers. Let Q=2^m, K=GF(Q), L=GF(Q^2), s=2^j, 0<=j<m, t=2^(m-j), E=GF(q0), q0=2^g, g=gcd(j,m), ell=m/g. Put d=1+s(Q+1), D(x)=x^d+(x+1)^d, and N(y)=#{x:D(x)=y}. No unit assumption is necessary.
+
+The exact moment sum_y N(y)^2 is 4Q^2 for odd m; 4Q^2-2q0 Q for even m and odd ell; 4Q^2-q0(q0+1)Q for even ell. In odd half-degree, differential uniformity at most four therefore forces every multiplicity to be zero or four.
+
+Choose z of relative trace one and n0=N_L/K(z) of absolute trace one. In the previous affine census coordinates, R(a)=a^t(a+1), c_a=a^2 n0+a+1, M_a(u)=u^2+au+(a+1)u^t, k_a=|ker M_a| and A_a=c_a+im M_a. The multiplicity is the sum of k_a over a with R(a)=r and v in A_a. The kernel incidence lemma gives sum_a k_a=3Q-q0, since each u outside E gives a unique a satisfying a(u+u^t)=u^2+u^t and the two universal roots are 0,1.
+
+Under the absolute trace pairing, the adjoint is M_a^*(lambda)=sqrt(lambda)+a lambda+((a+1)lambda)^s. For a!=b of equal R, put delta=a+b. Raising the trace equality to s gives (a+1)^s=b delta^(s-1). Subtracting the two adjoint equations for a common annihilator lambda gives e=delta lambda in E. Substitution yields sqrt(e/delta)+e=0, using ((a+1)/delta)^s=b/delta. A nonzero solution is precisely e=1/delta, possible iff delta is in E, and lambda=delta^(-2) then satisfies both equations.
+
+Hence A_a intersect A_b has cardinality Q/(k_a k_b) if delta is outside E. If delta is in E, the only shared nonzero normal is delta^(-2); the constants disagree on it exactly when Tr(delta^(-2)(c_a+c_b))=1+Tr(delta^(-1)) is one. The intersection size is zero then, and 2Q/(k_a k_b) otherwise. This gives an exact pair-intersection formula and a six-input obstruction whenever delta is outside E and either kernel has size at least four.
+
+To count pairs, let h=gcd(s+1,Q-1). For nonzero trace, set x=a+1,y=b+1,w=x/y. Equality implies (w^(s+1)+1)y=w^s+1. Each w with w^(s+1)!=1 gives one ordered distinct pair outside {0,1}; conversely each pair gives such a w. Adding the zero trace pair {0,1}, the unordered count is P=(Q+1-h)/2. Here h=1 if ell odd, q0+1 if ell even: w^s=w^(-1) implies w fixed by sigma^2, and the even case is the norm-one subgroup of GF(q0^2). For delta in E*, the equality reduces to a^s+a=delta+1. The image of a->a^s+a is the relative trace-zero subspace by telescoping and dimension. Thus P_E=q0/2 if ell odd (only delta=1), q0(q0-1)/2 if ell even. Each admissible delta has q0 ordered solutions. The agreeing-constant count S is P_E if ell and m are odd, zero otherwise by the absolute trace calculation.
+
+Expanding the square gives the within-class term Q sum_a k_a=Q(3Q-q0), and cross term 2Q(P-P_E)+4QS. Thus the moment is Q(4Q+1-h-q0-2P_E+4S), proving all three formulas. For odd m, sum N^2=4 sum N and N is even, so N<=4 forces N in {0,4}. A multiplicity of two alone certifies that some other output has at least six preimages.
+
+Independent full-extension replay verified all 54 moments for 2<=m<=10 and 9,169 actual image intersections, using direct field differential outputs grouped by input trace rather than the adjoint formula. The local replay is preserved separately. This is not a proof of H4 and the moment itself is not Lean-certified. Earlier all-index classification is credited to the existing W104/W23 work.
