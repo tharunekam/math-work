@@ -1,0 +1,72 @@
+name: Kernel-check three large adaptive prime-43 boundary trees with the original reflected checker
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-adaptive-reflected.yml]
+permissions:
+  contents: read
+jobs:
+  reflect:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d0ddc808f01a9917e7cbef4cd73676e31359eea2
+          path: work
+          sparse-checkout: |
+            research/math-fleet/workers/w406/zero
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Generate 1064 states at three outstanding boundary roots
+        run: |
+          set -euo pipefail
+          mkdir results
+          git -C work rev-parse HEAD > results/source-commit
+          src=work/research/math-fleet/workers/w406/zero/frontier
+          original=work/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ZeroThree.lean
+          python3 "$src/reflection/make_checker.py" "$original" native/MathFleet/W114/ZeroThree.lean
+          node "$src/render_reflected.cjs" work native 3107,1167,4492 64 > results/trees.json
+          jq -e 'length == 3 and (map(.nodes)|add) == 1064 and (map(.modules)|add) == 22' results/trees.json
+          find native -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > results/files.sha256
+      - name: Check the complete reflected proofs in pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          top="$GITHUB_WORKSPACE"
+          native="$top/native"
+          export LEAN_PATH="$native:$(lake env printenv LEAN_PATH)"
+          exec > >(tee "$top/results/lean.log") 2>&1
+          compile() {
+            local source="$1"
+            echo "lean -j1 -M 5200 -DwarningAsError=true --root=$native -o ${source%.lean}.olean $source"
+            lean -j1 -M 5200 -DwarningAsError=true --root="$native" -o "${source%.lean}.olean" "$source"
+          }
+          compile "$native/MathFleet/W114/ZeroThree.lean"
+          dir="$native/MathFleet/W406/Certified"
+          for id in 3107 1167 4492; do
+            for module in "$dir/Boundary${id}Chunk"*.lean; do compile "$module"; done
+            compile "$dir/Boundary${id}.lean"
+          done
+          tar -C "$native" -czf "$top/results/verified-modules.tar.gz" MathFleet
+          echo 0 > "$top/results/exit"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reflected-1064-states
+          path: results/
