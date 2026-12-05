@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-05T07:17:35.686Z",
+  "timestamp": "2026-12-05T20:30:25Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -206,7 +206,8 @@
     "checkpoint": {
       "commit": "73070c56981e33d5a943e80bd3c749b520e21912",
       "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/multichoice-lookahead.json"
-    }
+    },
+    "status_note": "Generation 3 expired; generation 4 original-planner claim is queued in workflow 47565797718; not asserted acquired."
   },
   "current_scope": "Finish the concrete 2,191-terminal historical partition, reuse the 488 frozen cases inside that partition, and close the exact canonical H4 target.",
   "subtasks": {
@@ -233,7 +234,7 @@
       },
       "prior_numeric_20": {
         "run": 47531122885,
-        "status": "verification not yet accepted"
+        "status": "ordinary Lean accepted; source receipts preserved"
       },
       "twolevel_numeric": {
         "source": "146ab113012e13a18363ccea998f21848d2e4f65",
@@ -244,11 +245,27 @@
         "derived_RUP_clauses": 605,
         "steps_in_compact_slices": 311,
         "hints_in_compact_slices": 10566,
-        "kernel_verdict": null,
-        "global_distinct_count": null
+        "kernel_verdict": "ordinary Lean prove job success; all seven source and receipt hashes checked; ownership job failed separately",
+        "global_distinct_count": null,
+        "kernel_receipt_audit": {
+          "commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
+          "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/twolevel-source-receipt-audit.json"
+        }
       }
     },
-    "status_note": "Historical 938 is a pinned lower bound, not current exact total. New numerical exclusions need union reconciliation and ordinary Lean acceptance."
+    "status_note": "938 remains a pinned numerical lower bound; 529 distinct leaves are now reconciled from seven accepted component modules, with explicit composition verification pending. No root proof or global updated exact count.",
+    "composition_v2": {
+      "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
+      "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
+      "audit": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/accepted-union-v2.json",
+      "source_bound_distinct": 529,
+      "remaining_within_this_composition": 1662,
+      "maximal_closed_prefixes": 444,
+      "nontrivial_closed_prefixes": 34,
+      "kernel_run": 47565797718,
+      "kernel_verdict": null,
+      "scope": "Seven accepted component groups; not entire global inventory."
+    }
   },
   "last_verified_canonical_reduction": {
     "theorem": "Green17Dyadic.h4_iff_twenty",
