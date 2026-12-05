@@ -57,7 +57,11 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
     RESULT.mkdir(exist_ok=True)
+    family = os.environ.get("W843_CHECK_FAMILY", "recurrences")
+    if family not in {"recurrences", "finite"}:
+        raise ValueError("unknown canonical proof family")
     runtime = {
+        "family": family,
         "source_commit": os.environ["GITHUB_SHA"], "formal_commit": FORMAL_COMMIT,
         "mathlib_commit": MATHLIB_COMMIT, "kernel": KERNEL,
         "platform": sys.platform, "complete": False,
@@ -102,22 +106,28 @@ def main():
         if not canonical_object.is_file():
             raise ValueError("canonical imported object is missing")
         runtime["canonical_olean_sha256"] = sha256(canonical_object.read_bytes()).hexdigest()
-        for script, reference in [
-            ("universal-packets/replay.mjs", "universal-packets/odd-packet.json"),
-            ("universal-packets/centered.mjs", "universal-packets/centered.json"),
-            ("power-packets/replay.mjs", "power-packets/replay.json"),
-        ]:
-            replay = subprocess.check_output(["node", str(LATE / script)])
-            if replay != (LATE / reference).read_bytes():
-                raise ValueError("independent integer replay differs for " + script)
-            print("Integer replay matched", script, sha256(replay).hexdigest(), flush=True)
+        if family == "recurrences":
+            for script, reference in [
+                ("universal-packets/replay.mjs", "universal-packets/odd-packet.json"),
+                ("universal-packets/centered.mjs", "universal-packets/centered.json"),
+                ("power-packets/replay.mjs", "power-packets/replay.json"),
+            ]:
+                replay = subprocess.check_output(["node", str(LATE / script)])
+                if replay != (LATE / reference).read_bytes():
+                    raise ValueError("independent integer replay differs for " + script)
+                print("Integer replay matched", script, sha256(replay).hexdigest(), flush=True)
+            driver = LATE / "review/windows/proofs.py"
+            sources = LATE
+        else:
+            sources = WORKER / "finite-next"
+            driver = sources / "review/windows/finite.py"
         checked_command([
             lake, "env", sys.executable, "-X", "utf8", "-I",
-            LATE / "review/windows/proofs.py", LATE, RESULT / "proofs",
-        ], env, "canonical-recurrences")
+            driver, sources, RESULT / "proofs",
+        ], env, "canonical-" + family)
         summary = json.loads((RESULT / "proofs/complete.json").read_bytes())
         if summary["complete"] is not True or summary["exit"] != 0:
-            raise ValueError("incomplete canonical recurrence proof check")
+            raise ValueError("incomplete canonical proof family check")
         runtime["complete"] = True
         runtime["exit"] = 0
     except Exception as error:

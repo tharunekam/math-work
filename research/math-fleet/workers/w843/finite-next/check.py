@@ -19,7 +19,7 @@ def main():
     env = dict(os.environ)
     env["LEAN_PATH"] = str(objects) + os.pathsep + env.get("LEAN_PATH", "")
     receipts = []
-    modules = (generated / "modules.txt").read_text().splitlines()
+    modules = (generated / "modules.txt").read_text(encoding="utf-8").splitlines()
     exact = modules[-1]
     cutoff = exact.removeprefix("Exact")
     expected = {
@@ -29,7 +29,7 @@ def main():
         "Cases" + cutoff: ["no_cover_from_primes"],
         exact: ["cover_lower", "not_cover_upper", "cover_iff", "exact_on_interval"],
     }
-    audit = json.loads(Path(sys.argv[4]).read_text()) if len(sys.argv) == 5 else None
+    audit = json.loads(Path(sys.argv[4]).read_text(encoding="utf-8")) if len(sys.argv) == 5 else None
     if audit is not None:
         assert set(audit) <= set(modules)
     for module in modules:
@@ -39,15 +39,15 @@ def main():
         if re.search(rb"\b(sorry|admit|axiom|sorryAx|native_decide)\b", blob):
             raise ValueError("invalid source: " + module)
         obj = objects / (module + ".olean")
-        command = ["lean", "-j1", "--root=" + str(generated), "-o", str(obj), str(source)]
+        command = ["lean", "-j1", "-DwarningAsError=true", "--root=" + str(generated), "-o", str(obj), str(source)]
         r = subprocess.run(command, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         log = r.stdout.decode()
-        (results / (module + ".log")).write_text(log)
+        (results / (module + ".log")).write_text(log, encoding="utf-8", newline="\n")
         print(module, r.returncode, log, flush=True)
         record = {"module": module, "command": command, "source_sha256": sha256(blob).hexdigest(),
                   "exit": r.returncode, "axioms": {}}
         receipts.append(record)
-        (results / "commands.json").write_text(json.dumps(receipts, indent=2) + "\n")
+        (results / "commands.json").write_text(json.dumps(receipts, indent=2) + "\n", encoding="utf-8", newline="\n")
         if r.returncode or "sorryAx" in log or "uses 'sorry'" in log:
             raise SystemExit(r.returncode or 1)
         if audit is not None and "warning:" in log:
@@ -64,9 +64,9 @@ def main():
                 raise ValueError(str(axioms))
             record["axioms"][fullname] = sorted(axioms)
         record["olean_sha256"] = sha256(obj.read_bytes()).hexdigest()
-    (results / "commands.json").write_text(json.dumps(receipts, indent=2) + "\n")
+    (results / "commands.json").write_text(json.dumps(receipts, indent=2) + "\n", encoding="utf-8", newline="\n")
     (results / "success.json").write_text(json.dumps({"modules": len(modules), "exit": 0,
-            "theorems": sum(len(q["axioms"]) for q in receipts)}, indent=2) + "\n")
+            "theorems": sum(len(q["axioms"]) for q in receipts)}, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
