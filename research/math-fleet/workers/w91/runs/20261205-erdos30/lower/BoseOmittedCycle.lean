@@ -41,7 +41,7 @@ theorem omitted_times_four (w : E) (r i : ℕ) (hr : 2≤r) (hw : w^(r+2)=1)
       plusDen [w^(r-1),w^r,w^(r+1),w^i] = _
   have hden : plusDen [w^(r-1),w^r,w^(r+1),w^i]=f (r-1)*f r*f (r+1)*f i := by
     simp [plusDen,f]
-    <;> ring
+    ring
   rw [hden,← hd,hlong,← he]
   ring
 

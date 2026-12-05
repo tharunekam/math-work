@@ -24,33 +24,41 @@ private theorem directions_degree (w : E) (n : ℕ) :
     have h : (1+C (w^n)*X).natDegree≤1 := by compute_degree
     exact Polynomial.natDegree_mul_le.trans (Nat.add_le_add ih h)
 
-set_option maxHeartbeats 800000 in
-/-- The cyclic shift of directions is scaling the indeterminate by w.
-Primitivity forces every nonconstant coefficient below n to vanish. -/
-theorem primitive_cycle_binomial (w : E) (n : ℕ) (hn : 0 < n) (hw : IsPrimitiveRoot w n) :
-    ∃ c : E, (∏ j ∈ Finset.range n, (1+C (w^j)*X : Polynomial E)) = 1-C c*X^n := by
+private theorem directions_comp (w : E) (n : ℕ) (hpow : w^n=1) :
+    (directions w n).comp (C w*X)=directions w n := by
   let f (j : ℕ) : Polynomial E := 1+C (w^j)*X
   have hshift : (∏ j ∈ Finset.range n, f (j+1))=∏ j ∈ Finset.range n, f j := by
     have he : f n=f 0 := by
       change 1+C (w^n)*X=1+C (w^0)*X
-      rw [hw.pow_eq_one,pow_zero]
+      rw [hpow,pow_zero]
     cases n with
     | zero => rfl
     | succ k =>
       rw [Finset.prod_range_succ (fun j => f (j+1)) k,Finset.prod_range_succ' f k,he]
-  have hinv : (directions w n).comp (C w*X)=directions w n := by
-    change (∏ j ∈ Finset.range n, f j).comp (C w*X)=∏ j ∈ Finset.range n, f j
-    rw [prod_comp,← hshift]
-    apply Finset.prod_congr rfl
-    intro j _
-    simp [f,pow_succ,mul_assoc]
-  have hc0 : (directions w n).coeff 0=1 := by
-    rw [coeff_zero_eq_eval_zero]
-    simp [directions,eval_prod]
+  change (∏ j ∈ Finset.range n, f j).comp (C w*X)=∏ j ∈ Finset.range n, f j
+  rw [prod_comp,← hshift]
+  apply Finset.prod_congr rfl
+  intro j _
+  simp [f,pow_succ,mul_assoc]
+
+private theorem middle_coeff_eq_zero (P : Polynomial E) (w : E) (n i : ℕ)
+    (hw : IsPrimitiveRoot w n) (hinv : P.comp (C w*X)=P)
+    (hi : 0 < i) (hin : i < n) : P.coeff i=0 := by
+  have hpow : w^i≠1 := by
+    intro h
+    exact (Nat.not_le_of_gt hin) (Nat.le_of_dvd hi (hw.dvd_of_pow_eq_one i h))
+  have h := congrArg (fun Q : Polynomial E => Q.coeff i) hinv
+  change (P.comp (C w*X)).coeff i=P.coeff i at h
+  rw [comp_C_mul_X_coeff] at h
+  apply (mul_eq_zero.mp (show P.coeff i*(w^i-1)=0 by linear_combination h)).resolve_right
+  exact sub_ne_zero.mpr hpow
+
+private theorem binomial_of_comp_invariant (P : Polynomial E) (w : E) (n : ℕ) (hn : 0 < n)
+    (hw : IsPrimitiveRoot w n) (hinv : P.comp (C w*X)=P)
+    (hdeg : P.natDegree≤n) (hc0 : P.coeff 0=1) :
+    P=1-C (-(P.coeff n))*X^n := by
   have h1 (k : ℕ) (hk : 0 < k) : (1 : Polynomial E).coeff k=0 :=
     coeff_eq_zero_of_natDegree_lt (by simpa using hk)
-  refine ⟨-(directions w n).coeff n,?_⟩
-  change directions w n=_
   ext i
   by_cases h0 : i=0
   · subst i
@@ -58,19 +66,21 @@ theorem primitive_cycle_binomial (w : E) (n : ℕ) (hn : 0 < n) (hw : IsPrimitiv
   by_cases he : i=n
   · subst i
     simp [h1 n hn]
-  have hc : (directions w n).coeff i=0 := by
+  have hc : P.coeff i=0 := by
     by_cases hi : n < i
-    · exact coeff_eq_zero_of_natDegree_lt ((directions_degree w n).trans_lt hi)
-    have hpow : w^i≠1 := by
-      intro h
-      have hh := Nat.le_of_dvd (Nat.pos_of_ne_zero h0) (hw.dvd_of_pow_eq_one i h)
-      omega
-    have hp := congrArg (fun P : Polynomial E => P.coeff i) hinv
-    change ((directions w n).comp (C w*X)).coeff i=(directions w n).coeff i at hp
-    rw [comp_C_mul_X_coeff] at hp
-    exact (mul_eq_zero.mp (show (directions w n).coeff i*(w^i-1)=0 by linear_combination hp)).resolve_right
-      (sub_ne_zero.mpr hpow)
+    · exact coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt hi)
+    · exact middle_coeff_eq_zero P w n i hw hinv (by omega) (by omega)
   simp [hc,he,h1 i (Nat.pos_of_ne_zero h0)]
+
+/-- The cyclic shift of directions is scaling the indeterminate by w.
+Primitivity forces every nonconstant coefficient below n to vanish. -/
+theorem primitive_cycle_binomial (w : E) (n : ℕ) (hn : 0 < n) (hw : IsPrimitiveRoot w n) :
+    ∃ c : E, (∏ j ∈ Finset.range n, (1+C (w^j)*X : Polynomial E)) = 1-C c*X^n := by
+  refine ⟨-(directions w n).coeff n,?_⟩
+  apply binomial_of_comp_invariant (directions w n) w n hn hw (directions_comp w n hw.pow_eq_one)
+    (directions_degree w n)
+  rw [coeff_zero_eq_eval_zero]
+  simp [directions,eval_prod]
 
 /-- A generator of the unit group, expressed as cyclic phase 1, is an
 actual primitive root of its prescribed group order. -/
