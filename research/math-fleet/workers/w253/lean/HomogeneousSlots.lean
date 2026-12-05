@@ -2,7 +2,7 @@ import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Finset.Option
 import Mathlib.Data.Finset.Sum
-import Mathlib.Tactic
+import Aesop
 
 namespace Erickson.Homogeneous
 
@@ -71,7 +71,12 @@ theorem pair_tokens {A : Type*} [DecidableEq A] {S w : Finset A} :
     obtain ⟨i,j,hij,rfl⟩ := Finset.card_eq_two.mp hc
     exact ⟨i,hs (by simp),j,hs (by simp),hij,rfl⟩
   · rintro ⟨i,hi,j,hj,hij,rfl⟩
-    exact ⟨by simpa using (show i ∈ S ∧ j ∈ S from ⟨hi,hj⟩), Finset.card_pair hij⟩
+    refine ⟨?_, Finset.card_pair hij⟩
+    intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl
+    · exact hi
+    · exact hj
 
 structure Modes where
   leftEdges : Mode
