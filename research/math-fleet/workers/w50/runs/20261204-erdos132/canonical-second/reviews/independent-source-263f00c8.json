@@ -1,0 +1,75 @@
+{
+  "schema": "w50.independent_source_review.v1",
+  "reviewed_at_utc": "2026-12-05T13:14:00Z",
+  "reviewer": "Independent W50 nine-site combinatorial coverage agent (/root/fleet_audit). I did not author the second-distance geometry or its submission.",
+  "assessment": "SOURCE_REVIEW_PASSED_KERNEL_VERDICT_PENDING",
+  "candidate": {
+    "repository": "tharunekam/math-work",
+    "commit": "8fa3e63f98ed7995e7c934904498bb5b8eba3677",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",
+    "blob": "e2524f150f68efa758b990b0f758f40a1cbaa09c",
+    "sha256": "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777",
+    "utf8_bytes": 75644,
+    "lines": 1685
+  },
+  "canonical": {
+    "repository": "lefttosolve2/open-math-agents",
+    "main_at_review": "537ea1a3e423375a3ed295f35fcbedb8759e3049",
+    "prerequisite": "reductions/erdos-132.R2.H1.R1.lean",
+    "prerequisite_blob": "6d05d2f8214b9a5a92fbc45b6ed63fda78a77f0d",
+    "prerequisite_sha256": "1922f40110ba8a48674dfeeb78c38243242756bc2a26a1e1186694d9bd85e110",
+    "generated_import": "OMAReductions.R_erdos_132_R2_H1_R1",
+    "submission": "proofs/erdos-132.R2.H1.R1.H1.lean",
+    "entrypoint": "theorem OMA.solution : OMA.R_erdos_132_R2_H1_R1.H1 :=",
+    "signature": "def H1 : Prop := ∀ (S : Finset (EuclideanSpace ℝ (Fin 2))) (d : ℝ), 0 < d →\n    ((S.offDiag.image (fun p => dist p.1 p.2)).filter (fun r => d < r)).card ≤ 1 →\n    2 * pairMultiplicity S d ≤ 3 * S.card",
+    "meaning": "Every finite S in the Euclidean plane and every positive d with at most one greater realized distance satisfy 2·pairMultiplicity(S,d) ≤ 3·|S|. The statement includes absent d, diameter d, and true second distance d. There is no cardinality cutoff or convex-position assumption."
+  },
+  "mechanism": [
+    {
+      "lines": "30–99, 155–183",
+      "finding": "Strong induction removes a vertex of degree at most one, or adjacent degree-two vertices with the shared edge accounted for. Upper-distance rank is monotone under restriction. Rank zero uses the existing upstream off-diagonal rank estimate, and maximum degree at most three is bounded by summing the fibres."
+    },
+    {
+      "lines": "273–296, 380–515, 707–741, 899–931, 990–1053",
+      "finding": "An inner site belongs to the convex hull of the other sites. A strictly farther witness excludes any edge longer than d at that site when at most one greater distance is realized. For three d-neighbors, signed normalized coordinates, the two-red cap and the equilateral case establish the local leaf or contradiction. In the minimum-degree-two core the result bounds every inner site's d-degree by two."
+    },
+    {
+      "lines": "1065–1153, 1191–1245, 1287–1300, 1376–1414, 1431–1607",
+      "finding": "Convex separation orders the equal-length rays at an extreme vertex. The unique larger distance D, the two-circle lens argument and the oriented chord inequalities force a degree-one middle neighbor in a five-ray fan, and two distinct degree-two middle neighbors in a four-ray fan."
+    },
+    {
+      "lines": "198–260, 1620–1685",
+      "finding": "Each degree-four vertex supplies at least two incidences with degree-two vertices. Each degree-two vertex supplies at most two, hence |degree 4| ≤ |degree 2|. The ordered distance-arc count is at most 3|S|. The proof converts the ordered count to the upstream unordered-pair multiplicity through natural division by two. Both geometric premises supplied at the last line are proved earlier in the same file."
+    }
+  ],
+  "safety": {
+    "declaration_counts": {
+      "theorem": 73,
+      "lemma": 1,
+      "structure": 1,
+      "def": 12,
+      "abbrev": 3
+    },
+    "imports": 18,
+    "dependency_summary": "One canonical OMAReductions prerequisite plus 17 Mathlib imports. The only OMA-qualified declaration introduced is OMA.solution.",
+    "lexical_scan": "UTF-8 file reviewed after removing strings and nested comments. Zero sorry, admit, sorryAx, axiom, constant, unsafe, opaque, native_decide, ofReduceBool, ofReduceNat, implemented_by, extern, run_tac, custom elab/macro/syntax/initialization, section trust options, or bidirectional control marks. This lexical audit is separate from the kernel's transitive axiom audit.",
+    "additional_assumptions": "No extra assumption appears in the submitted signature. Minimum degree, extremality, uniqueness of a greater distance and fan hypotheses are introduced or discharged within the proof. No theorem asserting the target is imported as a black box."
+  },
+  "attribution": {
+    "mathematical_result": "Katalin Vesztergombi, On large distances in planar sets, Discrete Mathematics 67(2) (1987), 191–198, doi:10.1016/0012-365X(87)90027-6.",
+    "source": "https://doi.org/10.1016/0012-365X(87)90027-6",
+    "canonical_reduction": "The prerequisite explicitly credits @sanchan for the parent localization argument and K. Vesztergombi (1987) for the rank-one bound. This candidate also uses existing OMAReductions.R_erdos_132_R2 helper results.",
+    "submission_credit": "The final theorem's doc comment identifies Vesztergombi (1987). W50 supplies the Lean formalization. The reviewer claims no authorship of that geometry."
+  },
+  "kernel": {
+    "status": "PENDING_FOR_THIS_EXACT_DIGEST",
+    "workflow_run": 47523415371,
+    "job_ids": [
+      145684524433,
+      145684524772
+    ],
+    "previous_run": 47522009313,
+    "previous_verdict": "A different source revision 3a88e88218af7f12eca27c7a0ff41b62b04b0bc7 was rejected. Its lint target/prerequisite matched the canonical definition. The current diff revises the rank-zero cardinal inclusion, removes the unused failing auxiliary declaration, and corrects the five-neighbor endpoint proof. The earlier verdict is not evidence of acceptance or rejection of the reviewed digest."
+  },
+  "concerns": "No statement weakening, circular target invocation, unproved geometric premise, or source-level integrity issue identified. The raw official accepted verdict and the transitive axiom list on this exact digest remain to be observed."
+}
