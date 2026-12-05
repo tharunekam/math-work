@@ -1,0 +1,11 @@
+# The exceptional class order nine
+
+For a full multiplication-table matching lift on a finite commutative nonfield R with q elements, the universal upper bound is ⌊q/2⌋ + 1 whenever q ≠ 9. Write q = rs using the order of a nonzero proper ideal and its quotient, with 2 ≤ s ≤ r. The two-row count applies immediately when s = 2. For q < 18 one has s ≤ 4. If s = 3, removing q = 9 leaves q ≥ 12, where three rows force a repeated column color. If s = 4, necessarily r = 4 and q = 16. The first degree exceeding the bound is then k = 10, and 3k > 16 + 3 · 4. The separate full-table theorem covers q ≥ 18.
+
+At q = 9 the square-root estimate bounds the degree by six, and this value occurs. In R = F₃ × F₃ use each ring element as a class and color (a,b) by a+b. Put in all class edges of different colors. The resulting class graph is K₃,₃,₃. Its six available classes each give one neighboring vertex in the affine fiber. If two rows differ in only one coordinate, their colors differ and their common classes share the remaining color. Within that diagonal the distinct classes differ in both coordinates, so one coordinate forbids a vanishing rectangle. If the two rows differ in both coordinates, every distinct pair of columns differs in at least one of those coordinates.
+
+The explicit vertex index is 27a+9b+3x+y for class (a,b) and fiber value (x,y). The graph contains 243 edges on 81 vertices. Independent enumeration found 1,215 unordered two-edge paths and every endpoint pair occurs at most once. The complete edge list is in `edges-81.csv`. Run `python3 -I check_81.py` to recreate it.
+
+The generic q≠9 theorem and the explicit 81-vertex graph were freshly reimported on Lean 4.33.1. The native Mathlib adapter additionally states the maximum in the same full-ring predicate as the larger examples.
+
+The complete pure closure was rebuilt from twelve SHA-256-bound source modules and freshly imported in a separate Lean process. Run `LEAN=/absolute/path/to/lean python3 reproduce.py` from the full repository checkout to reproduce the 38 declaration checks. The `NineRingNative.lean` adapter still awaits a hosted Mathlib result. The universal order-nine construction is proved in `order-nine/ORDER-NINE.md`.
