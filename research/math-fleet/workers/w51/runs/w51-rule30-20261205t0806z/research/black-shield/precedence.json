@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-05T21:56:43Z",
+  "repository": "WolframInstitute/Rule30PrizeKit",
+  "commit": "b388c9f17e1091323cd7f8d31d58ca67730a2c6e",
+  "exact_prior_sources": [
+    {
+      "commit": "b388c9f17e1091323cd7f8d31d58ca67730a2c6e",
+      "path": "lean/Ruliology/CellularAutomata/Rule30PulseRelay.lean",
+      "sha": "f579da07d1457043a516674a70857d42273bb8b7"
+    },
+    {
+      "commit": "b388c9f17e1091323cd7f8d31d58ca67730a2c6e",
+      "path": "lean/Ruliology/CellularAutomata/Rule30SparseWhitePeriods.lean",
+      "sha": "51a2cdb58f3af4e3e864a81e803c7e029f9c76c9"
+    }
+  ],
+  "attribution": "Renaud Bosdure for the earlier two-step moving wall, rectangular agreement, four-tick horizon, and nine-tick two-site shield. Andy Norris and Jesse are credited in the sponsor's SparseWhitePeriods module for the iterated seven-tick cascade. The sponsor's Rule30PulseRelay explicitly proves the complete 7j+2-to-4j family.",
+  "scope": {
+    "fully_covered": "W51BlackWave.shift/cascade and W51WaveHorizon.agreement/physical, and W51WavePeriod.excludes/excludes_rounded implement published mathematics. They serve as local core-Lean prerequisites and carry no novelty claim.",
+    "generic_covered": "Rule30PulseRelay.Builds, relay, relay_agreement, black_period and repeat_block already convert a supplied general full-black shield into pulse period exclusions.",
+    "finite_new_check": "The independent 18-bit rank and 44-tick ten-site sharp witness remain computational contributions pending the exact kernel check. No corresponding 44-tick/ten-site constant was located in the searched sponsor code.",
+    "causal_extension": "The direct first-light-ray theorem converts a simultaneous black-driver bound L(i)≤r+2i−2 into a staggered horizon even when r<L(j). For j=5 the certificate would give r=36 and a 20-tick horizon. The published 7j+2 family gives r=37. This precise sharper instance remains conditional on full Lean verification.",
+    "root_proved": false
+  },
+  "mapping": [
+    {
+      "local": "W51BlackWave.shift",
+      "prior": "Rule30PulseRelay.relay with k=1 and nineBuilds"
+    },
+    {
+      "local": "W51BlackWave.cascade",
+      "prior": "Rule30PulseRelay.seven and relay_agreement"
+    },
+    {
+      "local": "W51WaveHorizon.agreement",
+      "prior": "Rule30SparseWhitePeriods.stair/determined and Rule30PulseRelay.EchoGeometry"
+    },
+    {
+      "local": "W51WavePeriod.excludes",
+      "prior": "Rule30PulseRelay.black_period with seven and nineBuilds"
+    },
+    {
+      "local": "W51WavePeriod.excludes_rounded",
+      "prior": "same specialization with ceil((P-r)/4)"
+    }
+  ]
+}
