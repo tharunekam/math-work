@@ -1,0 +1,33 @@
+name: W67 exhaust the fourteen-vertex 220-edge ordinary census
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: ['research/math-fleet/workers/w67/ordinary220/request.json']
+permissions:
+  contents: read
+jobs:
+  recompute:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/ordinary220-generation/final
+          persist-credentials: false
+      - name: Authenticate the complete search tree and repeat every parent
+        env:
+          SOURCE: research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/ordinary220-generation/final
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "HEAD:$SOURCE")" = cd2e3863dbaaadd968f67032225cb932be7b015f
+          mkdir receipts
+          output="$PWD/receipts"
+          git rev-parse HEAD > "$output/commit.txt"
+          node --version > "$output/node.txt"
+          cd "$SOURCE"
+          node check.cjs verify --rerun | tee "$output/replay.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-ordinary220
+          path: receipts/
+          if-no-files-found: error
