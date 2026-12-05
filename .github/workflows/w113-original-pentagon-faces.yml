@@ -1,0 +1,48 @@
+name: W113 check the greatest independent mass on all 2145 original pentagon-pair faces
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/face-independence-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-original-pentagon-faces
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: control
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/notes/vega-uniform/
+          /research/math-fleet/workers/w113/notes/c00-sharpness/C00PrimitiveGuard.lean
+          /research/math-fleet/workers/w113/uniform/cycle-family/CycleFamily.lean
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+          /research/math-fleet/workers/w113/release/final/integrated.py
+    - uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Replay every original face and verify the physical graph theorem
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/check_pentagon_faces.py
+    - if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-original-pentagon-faces-${{ github.sha }}
+        path: face-independence-verdict/
+        if-no-files-found: warn
+        retention-days: 30
