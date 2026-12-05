@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w402-graph-helpers.yml'
       - 'research/math-fleet/workers/w402/lean/DegreeGrowth.lean'
+      - 'research/math-fleet/workers/w402/lean/RootAndDefects.lean'
 permissions:
   contents: read
 jobs:
@@ -36,6 +37,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           cp evidence/research/math-fleet/workers/w402/lean/DegreeGrowth.lean mathlib
+          cp evidence/research/math-fleet/workers/w402/lean/RootAndDefects.lean mathlib
           cd mathlib
           lean --version
           sha256sum DegreeGrowth.lean
@@ -43,10 +45,13 @@ jobs:
           lake exe cache get "${modules[@]}" > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
           mkdir -p .lake/build/lib/lean
           lake env lean -j1 -o .lake/build/lib/lean/DegreeGrowth.olean DegreeGrowth.lean
+          lake env lean -j1 -o .lake/build/lib/lean/RootAndDefects.olean RootAndDefects.lean
           cat > AuditW402.lean <<'LEAN'
-          import DegreeGrowth
+          import RootAndDefects
           #print axioms W402.mark_two
           #print axioms W402.missing_neighbor
           #print axioms W402.grow_one
+          #print axioms W402.root_star
+          #print axioms W402.classify_vertex
           LEAN
           lake env lean -j1 AuditW402.lean
