@@ -1,0 +1,61 @@
+name: W102 native-qualified continuation at signed sum 140
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/native-host-check/requests/refined-140-v1.json']
+permissions:
+  contents: write
+jobs:
+  native:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    concurrency:
+      group: w102-marked-plane39-signed140-native
+      cancel-in-progress: false
+    env:
+      PIN: c658cb942302386b76451182e4cca6a480cd995e
+      STUDY: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/native-host-check
+      WORKER: research/math-fleet/w102
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c658cb942302386b76451182e4cca6a480cd995e
+          fetch-depth: 1
+      - name: Rebuild and validate the signed domain after the previous node limit
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          python "$STUDY/refine-140.py" "$RUNNER_TEMP/geometric"
+          git config user.name math-fleet-w102
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Search and checkpoint each exact underlying native table
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/writer"
+          git fetch --no-tags --depth=1 origin "refs/heads/$WORKER"
+          git worktree add --detach "$stage" FETCH_HEAD
+          for id in 1449 1450 2817; do
+            path="$STUDY/conditional-140/table-$id.json"
+            git fetch --no-tags --depth=1 origin "refs/heads/$WORKER"
+            if git cat-file -e "FETCH_HEAD:$path" 2>/dev/null; then
+              git show "FETCH_HEAD:$path" > "$RUNNER_TEMP/prior.json"
+              python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["native_id"]==int(sys.argv[2]) and d["base"]==sys.argv[3] and d["physical_sha256"] and d["status"] in {"EXCLUDED","NODE_LIMIT","CANDIDATE"}' "$RUNNER_TEMP/prior.json" "$id" "$PIN"
+              continue
+            fi
+            out="$RUNNER_TEMP/native-$id.json"
+            python "$STUDY/refine-140.py" "$RUNNER_TEMP/geometric" "$id" "$out"
+            published=no
+            for attempt in $(seq 1 24); do
+              git -C "$stage" fetch --no-tags --depth=1 origin "refs/heads/$WORKER"
+              git -C "$stage" reset --hard FETCH_HEAD >/dev/null
+              if test -e "$stage/$path"; then cmp "$stage/$path" "$out"; published=yes; break; fi
+              mkdir -p "$(dirname "$stage/$path")"
+              cp "$out" "$stage/$path"
+              git -C "$stage" add -- "$path"
+              git -C "$stage" commit -m "mo-460505 W102: record signed-140 native model $id"
+              if git -C "$stage" push origin "HEAD:refs/heads/$WORKER"; then published=yes; break; fi
+              sleep "$attempt"
+            done
+            test "$published" = yes
+          done
