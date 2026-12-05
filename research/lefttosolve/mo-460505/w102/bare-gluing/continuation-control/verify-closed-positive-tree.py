@@ -7,6 +7,7 @@ import importlib.util
 import itertools
 import json
 import sys
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -27,7 +28,9 @@ def main():
     parser.add_argument('--root', default='3faa163bb92e58c7d12bde071a6a0d5ebf00ac8941bb76550707fe795fe0a9e7')
     parser.add_argument('--overlay', type=Path, action='append', default=[])
     parser.add_argument('--checker', type=Path, help='Recompute every signed canonical result with this pinned checker.')
+    parser.add_argument('--compile-from-pinned-source', action='store_true', help='Rebuild the audited checker from pinned source in this environment')
     args = parser.parse_args()
+    require(not (args.checker and args.compile_from_pinned_source), 'Select one checker input')
     require(not sys.flags.optimize, 'Run the verifier with normal Python assertion semantics')
     sys.path[:0] = [str(args.geometry.resolve()), str(args.scope.resolve())]
     import extend as engine
@@ -57,7 +60,20 @@ def main():
         return table
 
     lib = None
-    if args.checker:
+    build = None
+    if args.compile_from_pinned_source:
+        source_hashes = {'check-partial-hulls.cpp':'bf54ea39377ebf30be80e0000cea3f6fc944c22a6f588a3b4d084cac99ceee56',
+                         'check-plane-classes.cpp':'6aaca81ddd6be01c65102c2003f15a245cf32cbe6768ee42b81ca2875fd4f6bb',
+                         'vector-host-availability.hpp':'de7916a759a604eb4aea811691c819db50768d0c51120e90ecb8eadfa7b79234'}
+        require(all(sha((args.canonical / f).read_bytes()) == h for f,h in source_hashes.items()), 'Global checker sources differ')
+        build_dir = tempfile.TemporaryDirectory()
+        binary = Path(build_dir.name) / 'checks.so'
+        subprocess.run(['g++','-O1','-std=c++17','-shared','-fPIC',str(args.canonical / 'check-plane-classes.cpp'),'-o',str(binary)],check=True)
+        build = {'source_sha256':source_hashes,'binary_sha256':sha(binary.read_bytes()),
+                 'compiler':subprocess.check_output(['g++','--version'],text=True).splitlines()[0],
+                 'command':'g++ -O1 -std=c++17 -shared -fPIC check-plane-classes.cpp -o checks.so'}
+        lib = ctypes.CDLL(str(binary))
+    elif args.checker:
         require(sha(args.checker.read_bytes()) == '9fbfb6803f5eccec9aedb331b36b5b53115e0ca432a5ed960a492ec2bf4a3862', 'Checker mismatch')
         lib = ctypes.CDLL(str(args.checker.resolve()))
     processed = set()
@@ -132,6 +148,8 @@ def main():
               'canonical_rows_recomputed_with_cpp': lib is not None, 'physically_replayed_noncanonical_exclusions': dict(certified),
               'expanded_nodes': node_rows, 'total_signed_placements': sum(x['signed_cases'] for x in node_rows),
               'evidence_sha256': evidence, 'ambient_completion_proved': False}
+    if build is not None:
+        result['checker_build'] = build
     args.output.write_bytes(engine.canonical(result) + b'\n')
     print('Closed', args.root, 'at', len(node_rows), 'nodes with', sum(certified.values()), 'direct proofs', flush=True)
 
