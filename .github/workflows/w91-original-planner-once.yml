@@ -1,0 +1,62 @@
+name: W91 one-shot original operations planner
+on:
+  push:
+    branches:
+      - research/math-fleet/w91-registry-planner
+    paths:
+      - 'research/agent-operations/w91-planner-request.json'
+      - '.github/workflows/w91-original-planner-once.yml'
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Execute unchanged pinned planner on both exact snapshots
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, datetime, hashlib, json, os, pathlib, re, subprocess, urllib.request
+          base = 'https://api.github.com/repos/tharunekam/math-work/'
+          token = os.environ['GH_READ_TOKEN']
+          def read(endpoint):
+              req = urllib.request.Request(base + endpoint, headers={'Authorization': 'Bearer '+token, 'Accept': 'application/vnd.github+json'})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return json.load(resp)
+          def blob(path, ref):
+              item=read('contents/'+path+'?ref='+ref)
+              raw=base64.b64decode(item['content'])
+              sha=hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()
+              assert sha==item['sha']
+              return raw, sha
+          event=os.environ['GITHUB_SHA']
+          action_raw, request_blob=blob('research/agent-operations/w91-planner-request.json',event)
+          action=json.loads(action_raw)
+          assert action['track']=='lefttosolve' and action['task']=='Erdos30.erdos_30'
+          assert action['op'] in ['claim','heartbeat','release']
+          assert re.fullmatch(r'w91-erdos30-20261205t0526z', action['run_id'])
+          assert 'now' not in action
+          modern=read('git/ref/heads/agent-operations')['object']['sha']
+          legacy=read('git/ref/heads/math-fleet-control')['object']['sha']
+          state,state_blob=blob('research/agent-operations/CONTROL.json',modern)
+          old,old_blob=blob('research/math-fleet/CONTROL.json',legacy)
+          source,source_blob=blob('tools/agent_claims.py','508ec6a61bd3214273b69aa4d5d28b4eb053d0d5')
+          assert source_blob=='64238cfd456f6017c3e78dbf0747b44ac0cb435d'
+          action['now']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          for name,raw in [('planner.py',source),('modern.json',state),('legacy.json',old),('action.json',json.dumps(action).encode())]:
+              pathlib.Path(name).write_bytes(raw)
+          args=['python3','-I','planner.py','--state','modern.json','--action','action.json','--head',modern,'--blob',state_blob,'--legacy-state','legacy.json','--legacy-head',legacy,'--legacy-blob',old_blob]
+          result=subprocess.check_output(args,env={'PATH':os.environ['PATH']})
+          assert result==subprocess.check_output(args,env={'PATH':os.environ['PATH']})
+          plan=json.loads(result)
+          packet={'event':event,'request_blob':request_blob,'source_blob':source_blob,'action':action,'modern':modern,'legacy':legacy,'legacy_blob':old_blob,'proposal':plan}
+          raw=json.dumps(packet,ensure_ascii=False,separators=(',',':')).encode()
+          print('W91PLAN_SHA256 '+hashlib.sha256(raw).hexdigest())
+          encoded=base64.b64encode(raw).decode()
+          for i in range(0,len(encoded),3000):
+              print('W91PLAN_PART %04d %s'%(i//3000,encoded[i:i+3000]))
+          print('W91PLAN_COUNT '+str((len(encoded)+2999)//3000))
+          PY
