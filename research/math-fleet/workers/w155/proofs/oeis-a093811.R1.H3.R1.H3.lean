@@ -304,6 +304,35 @@ theorem gap_scale {K d c t y u n : Nat} (hK : 2 ≤ K) (hd : 1 ≤ d)
 end OMA.A093811Tail
 
 namespace OMA.A093811Tail
+
+theorem padded_interval {t e v low high place out : Nat}
+    (split : t = 0 ∨ e = 0) (room : 10^e ≤ place)
+    (size : out+1 = (v/10^t+1)*10^e)
+    (start : low*place*10^t ≤ v*10^e) (stop : v*10^e < high*place*10^t) :
+    low*place ≤ out ∧ out < (high+1)*place := by
+  rcases split with rfl | rfl
+  · simp only [Nat.pow_zero, Nat.div_one, Nat.mul_one] at size start stop
+    rw [Nat.add_mul, Nat.one_mul] at size ⊢
+    have pos : 0 < 10^e := Nat.pow_pos (by decide : 0<10)
+    omega
+  · simp only [Nat.pow_zero, Nat.mul_one] at size start stop
+    have pos : 0 < 10^t := Nat.pow_pos (by decide : 0<10)
+    have bottom := (Nat.le_div_iff_mul_le pos).mpr start
+    have top := (Nat.div_lt_iff_lt_mul pos).mpr stop
+    rw [Nat.add_mul, Nat.one_mul]
+    omega
+
+theorem padded_strict {e a b x y : Nat} (h : a < b)
+    (left : x+1 = (a+1)*10^e) (right : y+1 = (b+1)*10^e) :
+    x < y := by
+  have lt : (a+1)*10^e < (b+1)*10^e :=
+    Nat.mul_lt_mul_of_pos_right (by omega) (Nat.pow_pos (by decide : 0<10))
+  rw [← left, ← right] at lt
+  omega
+
+end OMA.A093811Tail
+
+namespace OMA.A093811Tail
 open Finset
 
 def shifted (t e v : ℕ) : ℕ := appendNines e (v/10^t)
@@ -318,19 +347,7 @@ theorem shifted_mem {t e v L U P : ℕ} (hsplit : t=0 ∨ e=0) (hpad : 10^e ≤ 
     (hlo : L*P*10^t ≤ v*10^e) (hhi : v*10^e < U*P*10^t) :
     shifted t e v ∈ Ico (L*P) ((U+1)*P) := by
   rw [mem_Ico]
-  rcases hsplit with rfl | rfl
-  · simp only [shifted, pow_zero, Nat.div_one, Nat.mul_one] at *
-    have size := appendNines_size e v
-    rw [Nat.add_mul, Nat.one_mul] at size
-    rw [Nat.add_mul, Nat.one_mul]
-    have pos : 0 < 10^e := by positivity
-    omega
-  · simp only [shifted, appendNines, pow_zero, Nat.mul_one] at *
-    have pos : 0 < 10^t := by positivity
-    have low := (Nat.le_div_iff_mul_le pos).mpr hlo
-    have high := (Nat.div_lt_iff_lt_mul pos).mpr hhi
-    rw [Nat.add_mul, Nat.one_mul]
-    omega
+  exact padded_interval hsplit hpad (appendNines_size e (v/10^t)) hlo hhi
 
 /-- Prefix separation proved by @ordinarybob for the decimal cofactor bands. -/
 theorem separated {n a b qa qb ceiling step : ℕ}
@@ -372,11 +389,7 @@ theorem shifted_injective {n t e ceiling : ℕ} {s : Finset ℕ}
         have div := Nat.div_le_div_right (c:=10^t) sep
         rw [Nat.add_div_right _ (by positivity)] at div
         omega
-    have left := appendNines_size e (a/10^t)
-    have right := appendNines_size e (b/10^t)
-    have lt := Nat.mul_lt_mul_of_pos_right (Nat.succ_lt_succ orderedHeads) (by positivity : 0 < 10^e)
-    unfold shifted
-    omega
+    exact padded_strict orderedHeads (appendNines_size e (a/10^t)) (appendNines_size e (b/10^t))
   intro a ha b hb eq
   rcases lt_trichotomy a b with h | h | h
   · exact ((inc ha hb h).ne eq).elim
