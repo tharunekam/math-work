@@ -1,0 +1,71 @@
+name: Verify the original 228 and 230 cell parity exclusions
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths:
+      - 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/width231/long-selection.json'
+permissions:
+  contents: read
+jobs:
+  long:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {width: 228, shift: 15}
+          - {width: 230, shift: 16}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/width231
+      - name: Install pinned Lean and check the geometric model
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p kernel/input kernel/result
+          code="$PWD/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/width231"
+          cd kernel
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo 'leanprover/lean4:v4.33.1' > lean-toolchain
+          lean --version | tee result/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          printf '%s  %s\n' 17208f16d03124ce428759061aa642f72593abf6cddc63a65fa60044e7cf8827 "$code/long69-inputs.tar.xz" | sha256sum -c -
+          tar -xJf "$code/long69-inputs.tar.xz" -C input
+          cp "$code/Long69Rules.lean" .
+          LEAN_PATH=. lean -j1 -DElab.async=false -o Long69Rules.olean Long69Rules.lean | tee result/rules.log
+          sha256sum Long69Rules.lean Long69Rules.olean >> result/module-sha256.txt
+      - name: Compile every actual inference in dependency order and its original-AP endpoint
+        shell: bash
+        env:
+          WIDTH: ${{ matrix.width }}
+          SHIFT: ${{ matrix.shift }}
+        run: |
+          set -euo pipefail
+          code="$PWD/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/width231"
+          cd kernel
+          export LEAN_PATH="$PWD"
+          python3 -I "$code/translate.py" "$WIDTH" "$SHIFT" 42 input .
+          cmp "long69-$SHIFT-sources.json" "input/long69-$SHIFT-sources.json"
+          for f in L69T"${SHIFT}"P*.lean Long69Close"${SHIFT}".lean; do
+            m=${f%.lean}
+            /usr/bin/time -f 'seconds=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$f" 2>&1 | tee "result/$m.log"
+            if grep -E '(^|[[:space:]])(error:|warning:)|sorryAx|Lean.ofReduceBool' "result/$m.log"; then exit 1; fi
+            sha256sum "$f" "$m.olean" >> result/module-sha256.txt
+          done
+          grep -F "Green17Long69.T$SHIFT.no_model" "result/Long69Close$SHIFT.log"
+          cp "long69-$SHIFT-sources.json" result/
+          tar -cJf "result/long69-proof-$SHIFT.tar.xz" Long69Rules.{lean,olean} L69T"${SHIFT}"P*.lean L69T"${SHIFT}"P*.olean Long69Close"${SHIFT}".{lean,olean}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-parity-exclusion-${{ matrix.shift }}
+          path: kernel/result
