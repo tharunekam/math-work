@@ -22,4 +22,6 @@ The native evidence can be reproduced from this directory.
 c++ -std=c++17 -Wall -Wextra -Werror -O3 check_differences.cpp -o check-differences
 python -B replay_published_rulers.py ./check-differences > published-rulers-replay.json
 python -B generate_published_lean.py
+python -B verify_surplus_shells.py | cmp - stronger-shell-counts.json
+for size in 606 1312 2046; do cmp "RokickiDogon${size}.lean" "../RokickiDogon${size}.lean"; done
 ```

@@ -46,3 +46,17 @@ The dyadic source now includes the single-ruler multiplicity theorem. The direct
 ## Published coordinate replay
 
 The 3,995 integer ruler lengths from 5 through 3,999 were compared against the published Rokicki–Dogon coordinate files. The hardened native checker inspected 10,658,667,990 positive differences. Independent pair-sum checks reproduced the 606-, 1,312- and 2,046-mark inputs. In the dyadic shell Y=2048, monotonicity of h across the recorded widths forces 1,660 distinct drops of magnitude at least 12, 256 of at least 14, 60 of at least 15, and nine of at least 16, all below 16,777,216. For Y=1024, all 1,024 starting indices yield distinct drops of magnitude at least seven. The actual Lean source isolates three concrete orbits with deficits 12, 14 and 16 in a separate witness checker. See `lower/published-ruler` and the unresolved comparison with the larger reported example. The latest analytic files build the actual one-gap comparison and common signed CDF.
+
+## Complete spectral proof source and active verification
+
+For every actual k-element Sidon finset in Z/M with 9 < k and 10⁷ k ≤ M ≤ k², some consecutive cyclic gap d satisfies 15001 M < 10000 k d. The formal chain ends at `W91.FiniteSidonSpacing.finite_sidon_gap`. Its finite Gram score is nonnegative, while the transport inequalities under a small-gap assumption give an upper bound of −739049/154000. The common deficit parameter gives endpoint budgets 14.91771878 and 14.92304029, each below 15. The separate replay checked 540 signed cumulative laws and 60 Fourier scores. The files have complete proof bodies; check actual kernel outcomes before treating these discoveries as formally verified.
+
+All five native x86 runs install the same Lean executable and test commit `0a1f7799be0e1db7e69886a4f466f282ed5c95fe`.
+
+- [w91 Sidon research kernel 47508974811](https://github.com/tharunekam/math-work/actions/runs/47508974811)
+- [w91 exact dyadic obstruction 47508974830](https://github.com/tharunekam/math-work/actions/runs/47508974830)
+- [w91 published ruler drop certificates 47508974881](https://github.com/tharunekam/math-work/actions/runs/47508974881)
+- [w91 verified prime-row stress check 47508974889](https://github.com/tharunekam/math-work/actions/runs/47508974889)
+- [w91 cyclic Sidon spacing 47508974992](https://github.com/tharunekam/math-work/actions/runs/47508974992)
+
+The public account reached 101 kernel-checked proofs. The new A164735 step has 100% share under certificate 11F2-D794-5EFC-EB05. The shorter accepted A060035 R1.H1 proof landed in [upstream 88547f5d](https://github.com/lefttosolve2/open-math-agents/commit/88547f5d88152f9dc20687aed1e3ab4b2f9a7799) with signed receipt 20763. Existing owners handle both archival updates. [Math-work #276](https://github.com/tharunekam/math-work/pull/276) retired W99’s prior-covered intake. The independently tracked W132/W106 signed receipts 36939–36941 remain queued in batch 532e02d6bdc2c56310c48f1f.
