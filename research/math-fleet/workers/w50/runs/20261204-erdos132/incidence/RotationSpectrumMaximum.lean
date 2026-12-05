@@ -51,8 +51,8 @@ theorem cardinal_drop_iff (A B : Finset ℂ) {u : ℂ} (unit : ‖u‖=1) :
   · intro less inj
     exact (Nat.ne_of_lt less) (eq.mpr inj)
   · intro neg
-    apply Nat.lt_of_le_of_ne le
-    exact fun e => neg (eq.mp e)
+    have ne : (cross A B u).card ≠ (signatures A B).card := fun equal => neg (eq.mp equal)
+    omega
 
 theorem maximum_at_rational_phase (A B : Finset ℂ) :
     ∃ k : ℕ, k≤(signatures A B).offDiag.card*2 ∧

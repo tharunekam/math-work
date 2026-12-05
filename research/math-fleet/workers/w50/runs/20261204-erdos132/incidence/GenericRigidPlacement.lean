@@ -1,5 +1,5 @@
 import DistinctDisplacements
-import GenericTranslation
+import TranslationParameterBudget
 import TemplatePlacement
 
 namespace Erdos132.GenericRigidPlacement
@@ -70,9 +70,23 @@ theorem bounded_placement (A B : Finset ℂ) :
   exact ⟨k,limit.trans (DistinctDisplacements.exceptional_card A B),t,size,
     all_pairs A B (rationalPhase_unit k) out good⟩
 
+/-- An input-size bound for both searches, uniform over all coordinates of
+A and B. The explicit polynomial is the translation budget of the placed pair. -/
+theorem bounded_by_sizes (A B : Finset ℂ) :
+    ∃ k : ℕ, k≤(A ×ˢ B).offDiag.card ∧ ∃ t : ℕ,
+      t≤(A.card*B.card)*(2*(A.card*B.card-1)+4*(1+A.card*A.card+B.card*B.card)) ∧
+      A.card*B.card ≤ (rareDistances
+        (place 0 1 A ∪ translated (t:ℝ) (place 0 (rationalPhase k) B))).card := by
+  obtain ⟨k,small,t,size,rare⟩ := bounded_placement A B
+  have estimate := TranslationParameterBudget.bad_card_by_size
+    (place 0 1 A) (place 0 (rationalPhase k) B)
+  rw [card_place 0 (by simp : ‖(1:ℂ)‖=1) A,card_place 0 (rationalPhase_unit k) B] at estimate
+  exact ⟨k,small,t,size.trans estimate,rare⟩
+
 end Erdos132.GenericRigidPlacement
 
 #print axioms Erdos132.GenericRigidPlacement.placed_displacements
 #print axioms Erdos132.GenericRigidPlacement.all_pairs
 #print axioms Erdos132.GenericRigidPlacement.small_integer_outside
 #print axioms Erdos132.GenericRigidPlacement.bounded_placement
+#print axioms Erdos132.GenericRigidPlacement.bounded_by_sizes

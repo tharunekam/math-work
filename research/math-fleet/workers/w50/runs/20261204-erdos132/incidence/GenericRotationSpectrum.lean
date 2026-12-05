@@ -94,6 +94,16 @@ theorem edges_iff {A B : Finset ℂ} {u : ℂ} (unit : ‖u‖=1)
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
     rw [value_signature u unit e,value_signature u unit f,eq]
 
+/-- Every individual multiplicity in the cross-edge multiset is determined by
+its signature, before taking the cardinality of the distance spectrum. -/
+theorem fiber_eq {A B : Finset ℂ} {u : ℂ} (unit : ‖u‖=1)
+    (outside : u∉exceptional (signatures A B)) {e : ℂ × ℂ} (he : e∈A ×ˢ B) :
+    (A ×ˢ B).filter (fun f => ‖f.1-u*f.2‖=‖e.1-u*e.2‖) =
+      (A ×ˢ B).filter (fun f => signature f=signature e) := by
+  apply filter_congr
+  intro f hf
+  exact edges_iff unit outside hf he
+
 /-- Squaring all realized lengths identifies their finite set with the image
 of all distinct signatures at every unit phase, including exceptional phases. -/
 theorem card_value_image (A B : Finset ℂ) {u : ℂ} (unit : ‖u‖=1) :
@@ -127,5 +137,6 @@ end Erdos132.GenericRotationSpectrum
 #print axioms Erdos132.GenericRotationSpectrum.mem_phases
 #print axioms Erdos132.GenericRotationSpectrum.exceptional_card
 #print axioms Erdos132.GenericRotationSpectrum.edges_iff
+#print axioms Erdos132.GenericRotationSpectrum.fiber_eq
 #print axioms Erdos132.GenericRotationSpectrum.card_value_image
 #print axioms Erdos132.GenericRotationSpectrum.exact_card
