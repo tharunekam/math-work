@@ -1,0 +1,9 @@
+# Folds from Vega16 to Vega13
+
+The 13-vertex target is the literal graph in `OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H1_R1.H2`, canonical reduction blob `053241fe29e533a5514c7462bfdb8b9093c7a82e`. The positive-weight support can be folded independently of the actual positive capacities.
+
+Of the 655 supports left by the four earlier graph tables, 539 map to Vega13. In 427 cases every original core vertex can remain inside the pentagon. In 367 cases the crown can remain fixed and each of the three core groups stays in its corresponding group. These counts are nested. The 116 remaining supports admit no such homomorphism even when all thirteen colors are available at every vertex. This includes the full graph. Both classifications are exact, with explicit positive maps and exhaustive negative searches. Run `python thirteen/verify_folds.py` from the Vega16 directory.
+
+Deleting any one of core indices 1, 4, 6, or 7 suffices for the fixed-crown map on the entire other fifteen vertices. Across all 64 group-preserving maps on the *full* graph exactly three miss a single unordered edge. Those edges are (1,6), (1,4) and (4,7). These maps permit lifting a particular target half exactly whenever its capacity in either exceptional endpoint's fiber can be supplied by the other vertices of that fiber.
+
+W22 proved the sorted, pentagon-heavy 13-vertex case. W110 compiled that theorem as `W110Vega13.pentagonHeavy` in run 47512451845. W113 owns the complementary case. General 13-vertex graph maps alone do not establish a sparse half until the conditions on the folded weights are proved. Some of the eight target symmetries exchange core and crown vertices, making it necessary to check the pentagon inequality after choosing any symmetry. The 2024 LAWCG abstract by Bispo, Mendonça, Mota and Parente concerns a related deletion result. The finite computations here use the exact adjacency definitions of the registered Lean graphs.
