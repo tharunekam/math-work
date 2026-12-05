@@ -1,5 +1,7 @@
 import FormalConjectures.ErdosProblems.«41»
 
+/-! Exact endpoint and residual triple identities for integer B₃ sequences. -/
+
 namespace Erdos41.ColoredCollision
 
 /-- A first vertex from a three-sum belongs to its equal representation. -/
