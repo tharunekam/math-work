@@ -1,0 +1,129 @@
+name: W101 complete the N38 residual two-board checks
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-n38-residual-complements.yml']
+permissions:
+  contents: read
+jobs:
+  complements:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0706495b3226f549c443cbd5976ce9699dbfcf21
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-diagonal/
+      - name: Verify each complement of a certified smallest board
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          mkdir "$out"
+          cd research/math-fleet/workers/w101/packing/n51-diagonal
+          test "$(git rev-parse HEAD)" = 0706495b3226f549c443cbd5976ce9699dbfcf21
+          sha256sum axis_sweep.cpp boundary_line_filter.cpp partition_two_by_scans.cpp N38-standalone-side-anchor-checkpoint.json N38-fixed-cardinality-subfrontier.json classify_fixed_side_inventory_size.cpp > "$out/SHA256SUMS"
+          sed -i -e 's/legacy_stream?23:16/23/g' -e 's/legacy_stream?512:65536/512/g' axis_sweep.cpp
+          g++ -std=c++20 -O3 classify_fixed_side_inventory_size.cpp -o "$RUNNER_TEMP/single"
+          g++ -std=c++20 -O3 partition_two_by_scans.cpp -o "$RUNNER_TEMP/partition"
+          python3 - <<'PY'
+          import base64, gzip, json, os, subprocess, time
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from pathlib import Path
+          
+          out = Path(os.environ["GITHUB_WORKSPACE"]) / "results"
+          tmp = Path(os.environ["RUNNER_TEMP"])
+          whole = (1 << 38) - 1
+          prior = json.loads(Path("N38-standalone-side-anchor-checkpoint.json").read_text())
+          contents = {row[1]: gzip.decompress(base64.b64decode(row[4])).decode() for row in prior["rows"]}
+          p = subprocess.run([tmp / "single"], input="38 84 7 12 3000000\n", text=True, capture_output=True, check=True)
+          contents[84] = p.stdout
+          (out / "side84.txt").write_text(p.stdout)
+          assert p.stdout.splitlines()[-1].startswith("summary 38 84 7 12 ")
+          print(p.stdout.splitlines()[-1], flush=True)
+          
+          front = json.loads(Path("N38-fixed-cardinality-subfrontier.json").read_text())
+          cases = {}
+          def add(mask, sides, predecessor):
+              key = (mask, *sorted(sides))
+              cases.setdefault(key, []).append(predecessor)
+          for mask, sides, original, removed in front["residual_pair_cases"]:
+              add(int(mask,16), sides, [original, removed])
+          for shape in [(52,60,116), (52,84,100)]:
+              for side in shape:
+                  for line in contents[side].splitlines():
+                      words = line.split()
+                      if words[0] == "partial":
+                          print("PENDING SINGLE", words, flush=True)
+                      if words[0] != "witness":
+                          continue
+                      assert int(words[1]) == side
+                      mask = int(words[2],16)
+                      remaining = list(shape)
+                      remaining.remove(side)
+                      add(whole ^ mask, remaining, [shape, [[side, hex(mask)]]])
+          jobs = sorted(cases, key=lambda t: t[0].bit_count())
+          print("residual pair jobs", len(jobs), flush=True)
+          with (out / "manifest.json").open("w") as fp:
+              json.dump([[hex(k[0]), *k[1:], cases[k]] for k in jobs], fp)
+          def check(key):
+              mask, a, b = key
+              t = time.monotonic()
+              try:
+                  p = subprocess.run([tmp / "partition"], input=f"{mask:x} {a} {b} 3000000\n", text=True, capture_output=True, check=True, timeout=900)
+                  return [hex(mask),a,b,round(time.monotonic()-t,3),p.stdout,p.stderr]
+              except subprocess.TimeoutExpired as error:
+                  partial = error.stdout or b""
+                  if isinstance(partial,bytes):
+                      partial = partial.decode(errors="replace")
+                  return [hex(mask),a,b,round(time.monotonic()-t,3),partial,"WALL_TIMEOUT"]
+          with (out / "results.jsonl").open("w") as stream, ThreadPoolExecutor(max_workers=3) as pool:
+              for future in as_completed([pool.submit(check,k) for k in jobs]):
+                  data = future.result()
+                  stream.write(json.dumps(data)+"\n")
+                  stream.flush()
+                  print(*data[:4],data[4].splitlines()[-1:] or ["WALL_TIMEOUT"],flush=True)
+                  if "FULL " in data[4]:
+                      print(data[4], flush=True)
+          assert len((out/"results.jsonl").read_text().splitlines()) == len(cases)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-n38-complements
+          path: results/
+          retention-days: 30
+  archive:
+    needs: complements
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w101
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-diagonal-results/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w101-n38-complements
+          path: ${{ runner.temp }}/n38-records
+      - name: Preserve full geometrical checker outputs
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          target="research/math-fleet/workers/w101/packing/n51-diagonal-results/$GITHUB_RUN_ID"
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin refs/heads/research/math-fleet/w101
+            git switch --detach FETCH_HEAD
+            mkdir -p "$target"
+            cp "$RUNNER_TEMP/n38-records/"* "$target/"
+            git add --sparse -- "$target"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'mo-314229.R1.H2 archive exact N38 side-84 and complementary pair outcomes'
+            if git push origin HEAD:refs/heads/research/math-fleet/w101; then exit 0; fi
+          done
+          exit 1
