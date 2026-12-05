@@ -6,10 +6,10 @@ There are at least
     3^(floor(h/2)+floor((l−2)/2))
 
 distinct triangular inputs of length 2k+1 whose adjacent-difference number begins with
-h twos and ends with l ones. Thus as k grows one can make a fixed triangular target
-and exponentially many genuine triangular inputs agree on almost half the output's
-digits, with the agreement split between both ends. This statement counts partial
-digit agreements, not terms of A087597.
+h twos and ends with l ones. For each k, all these inputs share the same triangular comparison target T(j).
+Choosing h+l=k−2 yields agreement at almost half its positions. Both the target
+and the size of the constructed family vary with k. Membership in A087597
+requires equality at every position.
 
 For the high input prefix start at 5 and allow every walk of h steps of size two on
 the five odd digits 1,3,5,7,9. These walks start at the center of a five-vertex path.
