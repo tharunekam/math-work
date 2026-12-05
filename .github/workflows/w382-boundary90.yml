@@ -13,7 +13,7 @@ permissions:
   actions: read
 concurrency:
   group: w382-boundary90-kernel
-  cancel-in-progress: false
+  cancel-in-progress: true
 env:
   SOURCE: current/research/math-fleet/workers/w382/boundary90/check_regions.py
 jobs:
@@ -46,9 +46,7 @@ jobs:
           printf '%s  %s\n' b528043a918fabe178ecba93f395b82407e0d922fc5eeaf8587e8dd6f7f2b1a5 adjacent-base.tar.gz | sha256sum -c -
           mkdir build
           tar -xzf adjacent-base.tar.gz -C build
-          python3 -m venv deps
-          deps/bin/python -m pip install '--only-binary=:all:' numpy==2.2.6 scipy==1.15.3
-          deps/bin/python "$SOURCE" prepare build --prior prior/research/math-fleet/workers/w128
+          python3 "$SOURCE" prepare build --prior prior/research/math-fleet/workers/w128
           tar --exclude='AdjacentPackedGroup*.lean' -czf regions-base.tar.gz -C build .
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

@@ -45,26 +45,34 @@ def enumerate_region(depth,code):
     visit(depth,code,max(0,21-code.bit_count()))
     return sorted(hits),nodes
 
-def generate_cases(label,folder):
+def restore_cases(label,folder):
     sys.path.insert(0,str(WORK/"affine"))
-    from parity_duals import solve
     from suffix_anchors import footprint,valid
     folder.mkdir(parents=True,exist_ok=True)
     depth,prefix,expected,visits=SEEDS[label]
     words,nodes=enumerate_region(depth,prefix)
     assert (len(words),nodes)==(expected,visits)
+    proof=read(HERE/"rational-receipt.json")[label]
+    parts=[]
+    for item in proof["chunks"]:
+        data=(HERE/item["path"]).read_bytes()
+        assert len(data)==item["bytes"] and hashlib.sha256(data).hexdigest()==item["sha256"]
+        parts.append(data)
+    data=b"".join(parts)
+    assert len(data)==proof["gzip_bytes"] and hashlib.sha256(data).hexdigest()==proof["gzip_sha256"]
+    unpacked=gzip.decompress(data)
+    assert hashlib.sha256(unpacked).hexdigest()==proof["raw_sha256"]
     leaves=0;counts=Counter()
-    p=folder/"physical45.jsonl.gz"
-    with p.open("wb") as f,gzip.GzipFile(filename="",fileobj=f,mode="wb",mtime=0) as g:
-        for mask in words:
-            t,_=solve(mask,False,40,1000000)
-            tests=footprint(t,40-mask.bit_count())
-            assert valid(mask,tests)
-            leaves+=len(tests);counts[mask.bit_count()]+=1
-            g.write((json.dumps([mask,t],separators=(",",":"))+"\n").encode())
+    for expected_mask,line in zip(words,unpacked.splitlines(),strict=True):
+        mask,tree=json.loads(line)
+        assert mask==expected_mask
+        tests=footprint(tree,40-mask.bit_count())
+        assert valid(mask,tests)
+        leaves+=len(tests);counts[mask.bit_count()]+=1
+    assert leaves==proof["leaves"] and {str(k):v for k,v in counts.items()}==proof["populations"]
+    (folder/"physical45.jsonl.gz").write_bytes(data)
     write(folder/"width-90.json",dict(upper=40,width=90,depth=depth,prefix=prefix,populations=counts,
-           search_nodes=nodes,physical_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),
-           verified=dict(profiles=len(words),leaves=leaves)))
+          search_nodes=nodes,physical_sha256=proof["gzip_sha256"],verified=dict(profiles=len(words),leaves=leaves)))
 
 class Region(Domain):
     def __init__(self,label,folder):
@@ -129,7 +137,7 @@ def compile_base(build,prior):
     plans={}
     for label in SEEDS:
         folder=build/("cases"+label)
-        generate_cases(label,folder)
+        restore_cases(label,folder)
         domain=Region(label,folder)
         plans[label]=domain.plan(LANES)
         assert plans[label]["profiles"]==len(domain.words)
