@@ -80,14 +80,41 @@ def Exception (a b : ℕ) : Prop :=
 private def FiniteEven (a b : ℕ) : Prop :=
   (a=7 ∧ b=9) ∨ (a=17 ∧ b=22) ∨ (a=46 ∧ b=56) ∨ (a=119 ∧ b=145)
 
+private instance (a b : ℕ) : Decidable (Exception a b) := by
+  unfold Exception
+  infer_instance
+
+private instance (a b : ℕ) : Decidable (FiniteEven a b) := by
+  unfold FiniteEven
+  infer_instance
+
+private def checkPair (a b : ℕ) : Bool :=
+  if a < b ∧ 7*a < 6*b ∧
+      values.all (fun z => decide (z ≤ a ∨ b ≤ z)) = true then
+    decide (Exception a b ∨ FiniteEven a b)
+  else true
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
+private theorem allPairs :
+    values.all (fun a => values.all (fun b => checkPair a b)) = true := by decide
+
+private theorem allSmall : values.all (fun z => decide (z < 146)) = true := by decide
+
 private theorem table : ∀ (a b : Fin 146),
     a.val ∈ values → b.val ∈ values → a.val < b.val → 7*a.val < 6*b.val →
     (∀ z : Fin 146, z.val ∈ values → z.val ≤ a.val ∨ b.val ≤ z.val) →
     Exception a.val b.val ∨ FiniteEven a.val b.val := by
-  unfold Exception FiniteEven
-  decide
+  intro a b ha hb lt ratio adjacent
+  have row := List.all_eq_true.mp allPairs a.val ha
+  have pair := List.all_eq_true.mp row b.val hb
+  have middle : values.all (fun z => decide (z ≤ a.val ∨ b.val ≤ z)) = true := by
+    apply List.all_eq_true.mpr
+    intro z hz
+    have small : z < 146 := of_decide_eq_true (List.all_eq_true.mp allSmall z hz)
+    exact decide_eq_true (adjacent ⟨z,small⟩ hz)
+  apply of_decide_eq_true
+  simpa only [checkPair,if_pos ⟨lt,ratio,middle⟩] using pair
 
 private theorem true_even {a b : ℕ} (h : FiniteEven a b) : EvenGap a b := by
   rcases h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
