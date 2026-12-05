@@ -17,7 +17,7 @@ private def table : List (ℕ × ℕ × ℕ) := [
     (991,16,3), (14,5,4), (30,5,5), (3,3,2), (46,8,5), (1177,8,9),
     (174,5,7), (65,2,6), (27,3,5), (386,14,4), (169,12,5), (258,11,7),
     (22,7,4), (25,8,3), (818,14,8), (1159,4,9), (2753,17,9), (402,13,7),
-    (7923,3,11)]
+    (7923,3,11), (28,4,5)]
 
 private def admissible (row : ℕ × ℕ × ℕ) : Bool :=
   let s := row.2.1
@@ -105,6 +105,24 @@ theorem finite_prefix (n : ℕ) (hlo : 5 ≤ n) (hhi : n ≤ 3012) :
   exact hit_of_sweep (5 + 32 * i.val) n 32 (checked_blocks i)
     (by dsimp [i]; omega) (by dsimp [i]; omega)
 
+
+private theorem checked_tail (g : Fin 7) (i : Fin 32) :
+    sweep (3013 + 1024 * g.val + 32 * i.val) 32 = true := by
+  fin_cases g <;> fin_cases i <;> decide +kernel
+
+/-- Every input from 5 through 10180 satisfies the strengthened parity condition. -/
+theorem finite_prefix_10180 (n : ℕ) (hlo : 5 ≤ n) (hhi : n ≤ 10180) :
+    ∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1 < s ∧ 1 < t ∧
+      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p + Nat.fib s + Nat.fib t^2 = n := by
+  by_cases h : n ≤ 3012
+  · exact finite_prefix n hlo h
+  let g : Fin 7 := ⟨(n-3013)/1024, by omega⟩
+  let i : Fin 32 := ⟨((n-3013)%1024)/32, by omega⟩
+  apply witness_of_hit n
+  exact hit_of_sweep (3013 + 1024*g.val + 32*i.val) n 32 (checked_tail g i)
+    (by dsimp [g,i]; omega) (by dsimp [g,i]; omega)
+
 end A154258.Prefix
 
 #print axioms A154258.Prefix.finite_prefix
+#print axioms A154258.Prefix.finite_prefix_10180
