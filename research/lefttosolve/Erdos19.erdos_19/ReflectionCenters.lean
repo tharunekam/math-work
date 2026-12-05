@@ -36,7 +36,7 @@ theorem reflection_centers_chromaticNumber {V G : Type*} [AddCommGroup G] {n : �
     C.graph.chromaticNumber = n := by
   classical
   apply configuration_of_support_family C
-  intro _ linear
+  intro _ _ linear
   refine ⟨fun A => label.symm (tag A.val), ?_⟩
   intro A B ne meet same
   have eqTag : tag A.val = tag B.val := label.symm.injective same
