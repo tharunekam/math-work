@@ -37,6 +37,9 @@ jobs:
           conf=".github/workflows/w112-archive-research.yml"
           event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
           changed={p for c in event.get("commits",[]) for which in ("added","modified") for p in c.get(which,[])}
+          if not changed:
+              commit=json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/commits/{event['after']}"]))
+              changed={f["filename"] for f in commit["files"]}
           src="c098190851a6bfa960a05f973383def0dc96b3b0" if changed=={conf} else event["after"]
           assert re.fullmatch("[a-f0-9]{40}",src)
           def api(path):
