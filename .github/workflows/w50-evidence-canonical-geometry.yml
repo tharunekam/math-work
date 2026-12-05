@@ -1,0 +1,79 @@
+name: Check the realized six-to-nine induction from ordered restrictions
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/canonical-geometry/CanonicalGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/canonical-geometry/CanonicalInduction.lean
+      - .github/workflows/w50-evidence-canonical-geometry.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-canonical-geometric-induction
+  cancel-in-progress: true
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean and Mathlib imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Tactic.Ring Mathlib.Algebra.BigOperators.Group.Finset.Basic
+      - name: Compile the exact geometric statement and the two induction modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          pin="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates"
+          finite="$(dirname "$pin")/finite"
+          python "$pin/emit_canonical_masks.py" "$pin/models.tsv" "$pin/six-signature-certificate.json" generated
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          git -C ../evidence rev-parse HEAD
+          lean --version
+          mkdir -p ../geometry
+          for source in "$finite/PlanarGram.lean" "$finite/MixedGram.lean" "$finite/PatternSoundness.lean" "$finite/PatternRestriction.lean" "$pin/CoverageCore.lean" "$pin/CoverageRows.lean" "$pin/CoverageCatalogue.lean" "$pin/CoverageRooted.lean" "$pin/CoverageExtension.lean" "$pin/RootedEmbedding.lean" "$pin/CanonicalRestriction.lean" "$pin/CanonicalMasks.lean" "$pin/CanonicalOrderPlacement.lean" ../generated/CanonicalTable.lean "$pin/CanonicalScope.lean" "$pin/CanonicalInterval.lean" "$pin/canonical-geometry/CanonicalGeometry.lean" "$pin/canonical-geometry/CanonicalInduction.lean"; do
+            file="$(basename "$source")"
+            name="${file%.lean}"
+            cp "$source" "$file"
+            sha256sum "$file"
+            echo "+ lean -j1 -o $name.olean $file"
+            lean -j1 -o "$name.olean" "$file" 2>&1 | tee "$name.log"
+            python "$(dirname "$pin")/checks/audit_lean_log.py" "$file" "$name.log"
+            cp "$file" "$name.log" "$name".olean* ../geometry/
+          done
+          grep -F 'Erdos132.Coverage.CanonicalInduction.nine_known' CanonicalInduction.log
+          cd ../geometry
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../geometry-SHA256SUMS
+          cp ../geometry-SHA256SUMS SHA256SUMS
+          echo '18 actual geometry and finite-soundness modules passed; exit status 0'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-canonical-geometric-induction
+          path: geometry
+          if-no-files-found: error
+          retention-days: 21

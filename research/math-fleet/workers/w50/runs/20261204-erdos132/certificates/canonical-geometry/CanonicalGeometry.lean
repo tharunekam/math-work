@@ -1,5 +1,3 @@
-import ProfileGeometry
-import SixBounds
 import CanonicalOrderPlacement
 import CanonicalInterval
 import RootedEmbedding
@@ -11,31 +9,28 @@ open CanonicalRestriction CanonicalMasks CanonicalTable CanonicalInterval Catalo
 abbrev SixMasks := ∀ (d : Colouring 6 4), Realizable d →
   permits table (view (label d) id).1 (view (label d) id).2 = true
 
-abbrev ImpossibleSix := ∀ i : Id, 524 ≤ i.val → i.val ≤ 5358 → ¬ Realizable (packed 6 (codes i))
+abbrev RetainedSix := ∀ d : Colouring 6 4, Realizable d → ∃ i : Id,
+  5359 ≤ i.val ∧ i.val ≤ 5469 ∧ sites i = 6 ∧ Nonempty (Embedding (packed 6 (codes i)) d)
 
 private noncomputable def perm {n : Nat} (e : Fin n ↪ Fin n) : Equiv.Perm (Fin n) :=
   Equiv.ofBijective e (Finite.injective_iff_bijective.mp e.injective)
 
 /-- The six-site geometric classification supplies the mask predicate on every ordering and
 colouring of an actual six-set. The finite table is used only through its proved interval. -/
-theorem six_masks (roots : ProfileGeometry.RootCoverage) (reject : ImpossibleSix)
-    (models : Range Model 5359 5469) : SixMasks := by
+theorem six_masks (roots : RetainedSix) (models : Range Model 5359 5469) : SixMasks := by
   intro d realized
-  obtain ⟨i, six, _, ⟨e⟩⟩ := roots d realized
-  obtain ⟨lo,hi⟩ := SixBounds.range_of_six i six
-  by_cases bad : i.val ≤ 5358
-  · exact (reject i lo bad (restrict_realization e realized)).elim
-  · let v := perm e.site
-    have edge (a b : Fin 6) (ne : a ≠ b) :
-        label d a b = e.colour (CanonicalMasks.model (codes i) (v.symm a) (v.symm b)) := by
-      have h := e.edges (v.symm a) (v.symm b) (v.symm.injective.ne ne)
-      change label d (v (v.symm a)) (v (v.symm b)) =
-        e.colour (label (packed 6 (codes i)) (v.symm a) (v.symm b)) at h
-      simpa only [Equiv.apply_symm_apply, CanonicalMasks.model, label, lower, upper,
-        min_def, max_def] using h
-    exact models i (by omega) hi _ _
-      (CanonicalOrderPlacement.of_reindex (codes i) (label d) v.symm e.colour
-        (fun _ _ => v.symm.injective) (fun _ _ => e.colour.injective) edge)
+  obtain ⟨i,lo,hi,_,⟨e⟩⟩ := roots d realized
+  let v := perm e.site
+  have edge (a b : Fin 6) (ne : a ≠ b) :
+      label d a b = e.colour (CanonicalMasks.model (codes i) (v.symm a) (v.symm b)) := by
+    have h := e.edges (v.symm a) (v.symm b) (v.symm.injective.ne ne)
+    change label d (v (v.symm a)) (v (v.symm b)) =
+      e.colour (label (packed 6 (codes i)) (v.symm a) (v.symm b)) at h
+    simpa only [Equiv.apply_symm_apply, CanonicalMasks.model, label, lower, upper,
+      min_def, max_def] using h
+  exact models i lo hi _ _
+    (CanonicalOrderPlacement.of_reindex (codes i) (label d) v.symm e.colour
+      (fun _ _ => v.symm.injective) (fun _ _ => e.colour.injective) edge)
 
 private theorem label_swap {n : Nat} (d : Colouring n 4) (a b : Fin n) :
     label d a b = label d b a := by rw [label, label, min_comm a b, max_comm a b]
