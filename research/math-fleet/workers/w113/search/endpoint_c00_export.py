@@ -314,12 +314,14 @@ def selftest():
     leaves,branches=original_c00.topology()
     ep.require(set(leaves)==set(SLOTS) and len(branches)==6,"incorrect five-cone source skeleton")
     ep.require(all((HERE/p).is_file() for p in TOOLS),"incomplete compiler checkout")
+    ep.require(git("hash-object",str(HERE/"audit_hosted_arity.py")).stdout.decode().strip()=="6a1ef52f317e51dc5242bf013c6931f53b34270a",
+               "missing corrected mass-root arity audit")
     with tempfile.TemporaryDirectory() as tmp:
         t=Path(tmp);f=t/"data";f.write_bytes(b"abcdefgh")
         ps=registered_parts(Path("example"),f,t,3)
         ep.require(b"".join(p.read_bytes() for _,p in ps[:-1])==f.read_bytes() and
                    json.loads(ps[-1][1].read_bytes())["sha256"]==digest(f),"invalid multipart registry")
-    ep.require(json.loads((HERE/REQUEST).read_bytes())=={"schema":1,"cell":0,"source_runs":list(SOURCE_RUNS)},
+    ep.require(json.loads((HERE/REQUEST).read_bytes())=={"schema":1,"cell":0,"source_runs":list(SOURCE_RUNS),"revision":2},
                "incorrect one-time export request")
 
 

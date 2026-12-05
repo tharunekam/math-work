@@ -1,4 +1,4 @@
-name: W113 register a complete C00 certificate
+name: W113 close C00 and verify and deliver the complete H1 theorem
 on:
   push:
     branches: [research/math-fleet/w113]
@@ -9,7 +9,7 @@ permissions:
   actions: read
 concurrency:
   group: w113-c00-single-canonical-export
-  cancel-in-progress: false
+  cancel-in-progress: true
 env:
   EXPORTER: research/math-fleet/workers/w113/search/endpoint_c00_export.py
 jobs:
@@ -113,7 +113,9 @@ jobs:
           if-no-files-found: warn
   register:
     needs: [first, second, third]
-    if: always() && (needs.first.outputs.outcome == 'ready' || needs.second.outputs.outcome == 'ready' || needs.third.outputs.outcome == 'ready')
+    outputs:
+      proof_commit: ${{ steps.location.outputs.commit }}
+    if: always() && (needs.first.outputs.outcome == 'ready' || needs.second.outputs.outcome == 'ready' || needs.third.outputs.outcome == 'ready' || needs.first.outputs.outcome == 'registered' || needs.second.outputs.outcome == 'registered' || needs.third.outputs.outcome == 'registered')
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     permissions:
@@ -133,10 +135,27 @@ jobs:
             /research/math-fleet/workers/w113/bridge/H1Bridge.lean.xz.b64
             /research/math-fleet/workers/w113/bridge/verify_emitted.py
       - name: Replay the canonical certificate and commit its complete delivery
+        if: env.ROUTE != 'registered'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python3 -S "$EXPORTER" build --head "$SOURCE_HEAD" --route "$ROUTE" --out export
+      - name: Resolve and validate the immutable proof registration
+        id: location
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          path=research/math-fleet/workers/w113/search/endpoint-c00-export/whole-cell-export.json
+          if test -f export/artifact/registered-commit.json; then
+            commit=$(jq -er .commit export/artifact/registered-commit.json)
+          else
+            commit=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=research%2Fmath-fleet%2Fw113&path=$path&per_page=1" --jq '.[0].sha')
+          fi
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --quiet --depth=1 --filter=blob:none origin "$commit"
+          git show "$commit:$path" | jq -e '.cell == 0 and .whole_cell == true and .open_leaves == 0 and (.source_packet_sha256 | length == 64) and (.delivery | length >= 4)'
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -146,3 +165,22 @@ jobs:
             export/*-receipt.json
             export/literal-replay.json
           if-no-files-found: warn
+  kernel:
+    needs: register
+    uses: ./.github/workflows/w113-whole-c00-kernel.yml
+    with:
+      proof_commit: ${{ needs.register.outputs.proof_commit }}
+    permissions:
+      contents: read
+      actions: read
+  release:
+    needs: [register, kernel]
+    uses: ./.github/workflows/w113-final-h1-release.yml
+    with:
+      proof_commit: ${{ needs.register.outputs.proof_commit }}
+      verdict_artifact: ${{ needs.kernel.outputs.verdict_artifact }}
+    secrets:
+      publisher_token: ${{ secrets.W113_PUBLISH_TOKEN }}
+    permissions:
+      contents: write
+      actions: read

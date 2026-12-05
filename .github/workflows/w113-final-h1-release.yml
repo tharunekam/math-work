@@ -1,0 +1,281 @@
+name: W113 verify and submit the complete pentagon-light Vega13 H1 theorem
+'on':
+  workflow_call:
+    inputs:
+      proof_commit:
+        required: true
+        type: string
+      verdict_artifact:
+        required: true
+        type: string
+    secrets:
+      publisher_token:
+        required: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integrated:
+    name: Compile the fully instantiated pentagon-light H1 theorem
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+    - name: Check out evidence
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /research/math-fleet/workers/w113/release/final/
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/bridge/*.lean.xz.b64
+          /research/math-fleet/workers/w113/release/physical/tools/assembly/
+    - name: Check out checker
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: checker
+        persist-credentials: false
+        repository: lefttosolve2/open-math-agents
+        ref: cf897bde0934deb069a1b2205766a03c07f71a5c
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /reductions/Erdos128.erdos_128.R2.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+    - name: Install pinned Lean
+      uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Check out formal
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: formal
+        persist-credentials: false
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    - name: Restore pinned Mathlib objects
+      run: |-
+        set -euo pipefail
+        command -v strace || { sudo apt-get update -qq && sudo apt-get install -y strace; }
+        lake exe cache get
+        test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      working-directory: formal
+    - name: Authenticate and join all native regional proofs
+      run: |-
+        test "$C00_ARTIFACT" = "w113-kernel-verdict-$PROOF_COMMIT"
+        python3 -S evidence/research/math-fleet/workers/w113/release/final/integrated.py "$PROOF_COMMIT"
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PROOF_COMMIT: ${{ inputs.proof_commit }}
+        C00_ARTIFACT: ${{ inputs.verdict_artifact }}
+    - name: Retain w113-h1-integrated-${{ github.sha }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-h1-integrated-${{ github.sha }}
+        path: integrated/
+        if-no-files-found: warn
+        compression-level: 0
+        retention-days: 30
+        overwrite: true
+      if: always()
+  prepare:
+    name: Restore and authenticate the entire upstream source tree
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+    - name: Check out evidence
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /research/math-fleet/workers/w113/release/final/
+          /research/math-fleet/workers/w113/release/physical/
+          /research/math-fleet/workers/w113/release/*.json
+          /research/math-fleet/workers/w113/release/reproduce-C00.py
+          /research/math-fleet/workers/w113/bridge/H1Bridge.lean.xz.b64
+          /research/math-fleet/workers/w113/search/*.py
+    - name: Check out certificate
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: certificate
+        persist-credentials: false
+        ref: ${{ inputs.proof_commit }}
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /research/math-fleet/workers/w113/search/endpoint-c00-export/whole-cell-export.json
+          /research/math-fleet/workers/w113/bridge/H1C00-*-modules.tar.xz*
+          /research/math-fleet/workers/w113/checks/C00-*-lowering.json*
+    - name: Check out checker
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: checker
+        persist-credentials: false
+        repository: lefttosolve2/open-math-agents
+        ref: main
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /reductions/Erdos128.erdos_128.R2.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+          /tools/
+          /data/
+    - name: Generate C00 submissions and verify compatible original verdicts
+      run: python3 -S evidence/research/math-fleet/workers/w113/release/final/official.py prepare
+      id: prepare
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Retain w113-h1-proposal-${{ github.sha }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-h1-proposal-${{ github.sha }}
+        path: |-
+          proposal/sources.tar.xz
+          proposal/manifest.json
+          proposal/C00/manifest.json
+          proposal/C00/generation-receipt.json
+          proposal/C00/physical-audit.json
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: 30
+        overwrite: true
+    - name: Retain w113-h1-original-zips-${{ github.sha }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-h1-original-zips-${{ github.sha }}
+        path: proposal/original-receipts/
+        if-no-files-found: warn
+        compression-level: 0
+        retention-days: 30
+        overwrite: true
+      if: always()
+    outputs:
+      upstream: ${{ steps.prepare.outputs.upstream }}
+      matrix: ${{ steps.prepare.outputs.matrix }}
+  official:
+    name: Original checker lane ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+    - name: Check out evidence
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /research/math-fleet/workers/w113/release/final/
+          /.github/actions/w113-modular-lean/
+    - name: Check out checker
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: checker
+        persist-credentials: false
+        repository: lefttosolve2/open-math-agents
+        ref: ${{ needs.prepare.outputs.upstream }}
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /reductions/Erdos128.erdos_128.R2.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+          /tools/
+          /data/
+    - name: Install pinned Lean
+      uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Check out formal
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: formal
+        persist-credentials: false
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    - name: Restore pinned Mathlib objects
+      run: |-
+        set -euo pipefail
+        command -v strace || { sudo apt-get update -qq && sudo apt-get install -y strace; }
+        lake exe cache get
+        test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      working-directory: formal
+    - name: Restore w113-h1-proposal-${{ github.sha }}
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: w113-h1-proposal-${{ github.sha }}
+        path: proposal
+    - name: Run the unchanged upstream checker on every assigned source
+      run: python3 -S evidence/research/math-fleet/workers/w113/release/final/official.py check --part "$PART"
+      env:
+        PART: ${{ matrix.part }}
+    - name: Retain w113-h1-final-official-${{ matrix.part }}-${{ github.sha }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-h1-final-official-${{ matrix.part }}-${{ github.sha }}
+        path: results/lane${{ matrix.part }}/
+        if-no-files-found: warn
+        compression-level: 0
+        retention-days: 30
+        overwrite: true
+      if: always()
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+  deliver:
+    name: Register all verified sources and submit the complete proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+    - name: Check out evidence
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        persist-credentials: true
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /research/math-fleet/workers/w113/release/final/
+          /research/math-fleet/workers/w113/search/*.py
+    - name: Restore w113-h1-proposal-${{ github.sha }}
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: w113-h1-proposal-${{ github.sha }}
+        path: proposal
+    - name: Restore w113-h1-original-zips-${{ github.sha }}
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: w113-h1-original-zips-${{ github.sha }}
+        path: proposal/original-receipts
+    - name: Restore w113-h1-integrated-${{ github.sha }}
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: w113-h1-integrated-${{ github.sha }}
+        path: integrated
+    - name: Check every authentic receipt and file the hash-bound submission
+      run: |-
+        set -euo pipefail
+        git -C evidence config user.name "github-actions[bot]"
+        git -C evidence config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        python3 -S evidence/research/math-fleet/workers/w113/release/final/deliver.py
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PROOF_COMMIT: ${{ inputs.proof_commit }}
+        W113_PUBLISH_TOKEN: ${{ secrets.publisher_token }}
+    - name: Retain w113-h1-verified-delivery-${{ github.sha }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-h1-verified-delivery-${{ github.sha }}
+        path: delivery/
+        if-no-files-found: warn
+        compression-level: 0
+        retention-days: 30
+        overwrite: true
+      if: always()
+    needs:
+    - integrated
+    - prepare
+    - official
+    permissions:
+      contents: write
+      actions: read
