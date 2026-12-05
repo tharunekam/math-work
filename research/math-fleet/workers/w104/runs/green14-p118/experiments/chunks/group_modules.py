@@ -24,9 +24,29 @@ def check(input_file, build, lean, memory):
     pins = next(l for l in lines if l.startswith('def pins :'))
     base = name+'Pins'
     done = []
+    def sha(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def persist(path, value):
+        temporary = path.with_suffix(path.suffix + '.tmp')
+        temporary.write_text(json.dumps(value, indent=2) + '\n')
+        temporary.replace(path)
+
     def verify(module, imports, declarations):
         text='\n'.join([*('import '+m for m in imports),namespace,*options,*declarations,finish])+'\n'
-        (build/(module+'.lean')).write_text(text)
+        source = build / (module + '.lean')
+        output_file = build / (module + '.olean')
+        certificate = build / (module + '.bound.json')
+        source_hash = hashlib.sha256(text.encode()).hexdigest()
+        dependencies = {name:sha(build / (name + '.olean')) for name in imports}
+        if certificate.exists() and output_file.exists() and source.exists():
+            previous = json.loads(certificate.read_text())
+            if (previous['version'] == version and previous['source_sha256'] == source_hash
+                    and sha(source) == source_hash and previous['imports'] == dependencies
+                    and previous['olean_sha256'] == sha(output_file) and previous['exit'] == 0):
+                done.append(previous)
+                return
+        source.write_text(text)
         command=[lean,'-M',str(memory),'-j1','-o',module+'.olean',module+'.lean']
         start=time.monotonic()
         with (build/(module+'.log')).open('w') as log:
@@ -35,8 +55,12 @@ def check(input_file, build, lean, memory):
         output=(build/(module+'.log')).read_text()
         row={'module':module,'source_sha256':hashlib.sha256(text.encode()).hexdigest(),
              'exit':result.returncode,'wall_seconds':round(time.monotonic()-start,3),'output':output}
+        if result.returncode or 'sorryAx' in output:
+            persist(build / (module + '.failure.json'), row)
+            raise RuntimeError(json.dumps(row))
+        row.update({'version':version, 'imports':dependencies, 'olean_sha256':sha(output_file)})
+        persist(certificate, row)
         done.append(row)
-        if result.returncode or 'sorryAx' in output: raise RuntimeError(json.dumps(row))
     verify(base,['SplitPins'],[pins])
     joins=[]
     imports=[]
