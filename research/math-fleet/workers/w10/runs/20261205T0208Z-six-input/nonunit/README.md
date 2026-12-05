@@ -1,0 +1,5 @@
+# Nonunit first slopes
+
+For each first slope a from 2 through 33, enumerate every second slope a<b≤1024, third slope b<c≤10^11, and mark 1≤x≤32768. Each retained model has at least three distinct marks in that finite input interval. The two-factor squareclass sieve extends the sibling unit-slope proof by taking A=ax+1 and D=bx+1. The distinguished coefficient is a+b+abx. All returned marks are checked by integer square root; each a also gets an independent direct small-box enumeration. The bounds concern the defined search, not all positive triples.
+
+The program projects each retained model through 10^100 using the sibling generalized Pell solver. Every completed projection must reproduce its entire finite list. The summaries retain budget skips explicitly and report exact square roots for any model with five or more marks. Captured source and dependency versions tie each independent job to its triggering commit. Evidence is kept per first slope so that completed work can be recovered even if a later slope fails.

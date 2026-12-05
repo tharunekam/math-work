@@ -36,21 +36,22 @@ static std::vector<unsigned short> squareparts(int top) {
 }
 
 int main(int argc, char **argv) {
-    if (argc != 5) throw std::runtime_error("B X C small-mark-threshold");
+    if (argc != 5 && argc != 6) throw std::runtime_error("B X C small-mark-threshold [first-slope]");
+    int a = argc == 6 ? std::stoi(argv[5]) : 1;
     int B = std::stoi(argv[1]), X = std::stoi(argv[2]), threshold = std::stoi(argv[4]);
     U C = std::stoull(argv[3]);
-    if (B < 2 || B > 4096 || X < 1 || X > 16384 || C <= U(B) || C > 1000000000ULL || threshold < 2)
+    if (a < 1 || a >= B || B > 4096 || X < 1 || X > 32768 || C <= U(B) || C > 100000000000ULL || threshold < 2)
         throw std::runtime_error("outside supported range");
     auto q = squareparts(B * X + 1);
     std::vector<std::vector<int>> unity(X + 1);
     for (int x = 1; x <= X; ++x)
         for (int r = 0; r < x; ++r)
             if ((U(r) * r) % x == U(1 % x)) unity[x].push_back(r);
-    for (int b = 2; b <= B; ++b) {
-        std::vector<std::pair<unsigned,int>> hits;
+    for (int b = a + 1; b <= B; ++b) {
+        std::vector<std::pair<U,int>> hits;
         U regular_hits = 0;
         for (int x = 1; x <= X; ++x) {
-            U A = x + 1, D = U(b) * x + 1;
+            U A = U(a) * x + 1, D = U(b) * x + 1;
             U i = A / (U(q[A]) * q[A]), j = D / (U(q[D]) * q[D]);
             U g = std::gcd(i,j), k = (i/g)*(j/g), v = U(q[A])*q[D]*g;
             U last = isqrt((C*x+1)/k), first = isqrt((U(b)*x+1)/k)+1;
@@ -60,8 +61,8 @@ int main(int argc, char **argv) {
                 U start = first + (residue + x - (first % x)) % x;
                 for (U z = start; z <= last; z += x) {
                     U c = (k*z*z-1)/x;
-                    if (c == U(b+1)+U(b)*x) ++regular_hits;
-                    else hits.emplace_back(static_cast<unsigned>(c), x);
+                    if (c == U(a+b)+U(a)*b*x) ++regular_hits;
+                    else hits.emplace_back(c, x);
                 }
             }
         }
@@ -70,11 +71,12 @@ int main(int argc, char **argv) {
         for (std::size_t i=0; i<hits.size();) {
             auto c=hits[i].first; std::size_t end=i+1;
             while (end<hits.size() && hits[end].first==c) ++end;
-            bool regular = c>U(b+1) && (c-b-1)%b==0 && (c-b-1)/b<=U(X);
+            U step = U(a)*b;
+            bool regular = c>U(a+b) && (c-a-b)%step==0 && (c-a-b)/step<=U(X);
             if (int(end-i)+int(regular)>=threshold) {
                 std::vector<int> marks;
                 for (auto jj=i; jj<end; ++jj) marks.push_back(hits[jj].second);
-                if (regular) marks.push_back((c-b-1)/b);
+                if (regular) marks.push_back(static_cast<int>((c-a-b)/step));
                 std::sort(marks.begin(),marks.end());
                 std::cout<<"M "<<b<<" "<<c;
                 for (int x: marks) std::cout<<" "<<x;

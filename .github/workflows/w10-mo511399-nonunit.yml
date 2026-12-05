@@ -1,0 +1,61 @@
+name: W10 MO511399 nonunit coefficient census
+
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/nonunit/launch-2-33.json
+      - .github/workflows/w10-mo511399-nonunit.yml
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 165
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {first: 2, last: 9}
+          - {first: 10, last: 17}
+          - {first: 18, last: 25}
+          - {first: 26, last: 33}
+    env:
+      PACKET: research/math-fleet/workers/w10/runs/20261205T0208Z-six-input
+      FIRST: ${{ matrix.first }}
+      LAST: ${{ matrix.last }}
+    steps:
+      - name: Check out the immutable research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/nonunit
+            research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/unit-slope
+            research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/signature/prerequisites
+      - name: Bind the source and tools
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p output
+          echo "$GITHUB_SHA" > output/source.txt
+          python3 -m pip install --disable-pip-version-check sympy==1.14.0 mpmath==1.3.0
+          python3 -m pip freeze > output/packages.txt
+          c++ --version > output/compiler.txt
+          c++ -O3 -std=c++17 -Wall -Wextra -o census "$PACKET/unit-slope/census.cpp"
+      - name: Search, validate every retained mark and project surviving curves
+        run: |
+          set -euo pipefail
+          python3 "$PACKET/nonunit/shard.py" "$FIRST" "$LAST" 1024 32768 100000000000 ./census output --workers 2
+      - name: Save per-slope complete and partial computational receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mo511399-nonunit-${{ matrix.first }}-${{ matrix.last }}-${{ github.sha }}
+          path: output/
+          retention-days: 21
+          if-no-files-found: error
