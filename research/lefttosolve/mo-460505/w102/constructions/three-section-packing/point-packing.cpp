@@ -1,0 +1,13 @@
+#include <bits/stdc++.h>
+using namespace std;using U=uint64_t;
+int add(int a,int b){int c=0,t=1;for(int i=0;i<4;i++,t*=3,a/=3,b/=3)c+=(a+b)%3*t;return c;}int norm(int a){return min(a,add(a,a));}
+vector<int>P;int idx[81];vector<U>LR,LE;
+U bit(int a){return 1ULL<<idx[a];}int pc(U a){return __builtin_popcountll(a);}int lb(U a){return __builtin_ctzll(a);} U line(int a,int b){return bit(a)|bit(b)|bit(norm(add(a,b)))|bit(norm(add(a,add(b,b))));}
+long long calls=0;
+bool pack(vector<U> const& fs,U avail,int k){++calls;if(k==0)return true;if(pc(avail)<2*k||(int)fs.size()<k)return false;int cnt[40]={};U cover=0;for(U f:fs){cover|=f;for(U x=f;x;x&=x-1)cnt[lb(x)]++;}if(pc(cover)<2*k)return false;int p=-1;for(U x=cover;x;x&=x-1){int i=lb(x);if(p<0||cnt[i]<cnt[p])p=i;}U pivot=1ULL<<p;vector<U>next;for(U f:fs)if(f&pivot){next.clear();for(U g:fs)if(!(f&g))next.push_back(g);if(pack(next,avail&~f,k-1))return true;}if(pc(cover)>2*k){next.clear();for(U f:fs)if(!(f&pivot))next.push_back(f);if(pack(next,avail&~pivot,k))return true;}return false;}
+vector<U>caps;void grow(U s,U cand){caps.push_back(s);while(cand){int i=lb(cand);U t=1ULL<<i;cand^=t;U forb=0;for(U x=s;x;x&=x-1)forb|=line(P[i],P[lb(x)]);grow(s|t,cand&~forb);}}
+int main(){for(int a=1;a<81;a++)if(norm(a)==a){idx[a]=P.size();P.push_back(a);}set<U> ls;for(int a:P)for(int b:P)if(a<b)ls.insert(line(a,b));for(U l:ls){if(l<1ULL<<13)LR.push_back(l);else LE.push_back(l);}assert(P.size()==40&&LR.size()==13&&LE.size()==117);U all=(1ULL<<40)-1,rm=(1ULL<<13)-1;
+for(int n=3;n<=4;n++){U base=bit(1)|bit(3)|bit(9)|(n==4?bit(13):0);caps={base};U s=base|bit(27),cand=all&~rm&~s;for(U x=s;x;x&=x-1)for(U y=x&(x-1);y;y&=y-1)cand&=~line(P[lb(x)],P[lb(y)]);grow(s,cand);cerr<<"caps n="<<n<<" "<<caps.size()<<endl;
+for(int b=3;b<=4;b++){int patterns=0;map<vector<int>,int> summary;for(int mask=0;mask<1<<13;mask++)if(__builtin_popcount((unsigned)mask)==b){U used=0;bool ok=true;for(int j=0;j<13;j++)if(mask>>j&1){U f=LR[j]&~base;if(used&f)ok=false;used|=f;}if(!ok)continue;patterns++;vector<int>maxb(11,-1);for(U cap:caps){int t=pc(cap);if(maxb[t]==15)continue;U avail=all&~cap&~used;vector<U>fs;for(U l:LE){U f=l&~cap;if(!(f&used))fs.push_back(f);}sort(fs.begin(),fs.end());fs.erase(unique(fs.begin(),fs.end()),fs.end());for(int target=15;target>=14;target--){if(maxb[t]>=target)break;if(pack(fs,avail,target-b)){maxb[t]=target;break;}}}summary[maxb]++;cerr<<"n="<<n<<" b="<<b<<" pattern="<<mask<<" calls="<<calls<<" ";for(int t=n;t<=10;t++)cerr<<maxb[t]<<",";cerr<<endl;}
+cout<<"n="<<n<<" b="<<b<<" patterns="<<patterns<<endl;for(auto [v,count]:summary){cout<<count<<":";for(int i=n;i<=10;i++)cout<<" "<<v[i];cout<<endl;}cout.flush();}
+}}
