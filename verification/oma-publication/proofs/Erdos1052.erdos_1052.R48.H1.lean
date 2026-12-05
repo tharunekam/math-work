@@ -508,7 +508,8 @@ theorem prod_denomAt (s : Finset ℕ) (g : ℕ → ℕ) :
       simp [denomAt, i.isLt]
     _ = ∏ y ∈ s, g y := by
       conv_rhs => rw [← s.map_orderEmbOfFin_univ (h := rfl)]
-      rw [Finset.prod_map] <;> rfl
+      rw [Finset.prod_map]
+      rfl
 
 end Goto
 
