@@ -1,0 +1,31 @@
+2026-12-05T07:48:05.2027486Z ##[group]Run set -euo pipefail
+2026-12-05T07:48:05.2028055Z set -euo pipefail
+2026-12-05T07:48:05.2029103Z echo 'a44bd4152a00e5b09a5b60d7a56377d0b0bb6b40357b71c5000848f171f96609  verified/cut006-objects.tar.xz' | sha256sum -c
+2026-12-05T07:48:05.2030191Z mkdir -p build
+2026-12-05T07:48:05.2030686Z tar -xJf verified/cut006-objects.tar.xz -C build
+2026-12-05T07:48:05.2031284Z cp Cut006Clause.lean build/
+2026-12-05T07:48:05.2031885Z cd build
+2026-12-05T07:48:05.2032743Z echo '21b63440cf9b1d972d508e76f942250bb846b9e89a8c1ae9ee9697c5d478b0bc  GreenChunk006.olean' | sha256sum -c
+2026-12-05T07:48:05.2033722Z export LEAN_PATH="$PWD"
+2026-12-05T07:48:05.2034109Z "$LEAN_EXE" --version | tee lean-version.txt
+2026-12-05T07:48:05.2034487Z date -u --iso-8601=seconds | tee started.txt
+2026-12-05T07:48:05.2035337Z { time "$LEAN_EXE" -Dexponentiation.threshold=1024 -j 1 -M 2400 -s 32768 -o Cut006Clause.olean Cut006Clause.lean; } 2>&1 | tee kernel.log
+2026-12-05T07:48:05.2036761Z grep -F "'GreenHitting.cut6_signedClause' depends on axioms: [propext, Quot.sound]" kernel.log
+2026-12-05T07:48:05.2037732Z if grep -E 'warning:|error:|sorryAx|Lean.ofReduceBool' kernel.log; then exit 1; fi
+2026-12-05T07:48:05.2038273Z sha256sum Cut006Clause.{lean,olean} | tee digests.txt
+2026-12-05T07:48:05.2090168Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T07:48:05.2090528Z env:
+2026-12-05T07:48:05.2090864Z   LEAN_EXE: /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean
+2026-12-05T07:48:05.2091271Z ##[endgroup]
+2026-12-05T07:48:05.2567065Z verified/cut006-objects.tar.xz: OK
+2026-12-05T07:48:05.3283356Z GreenChunk006.olean: OK
+2026-12-05T07:48:05.3626246Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T07:48:05.3676502Z 2026-12-05T07:48:05+00:00
+2026-12-05T07:48:06.1869899Z 'GreenHitting.cut6_signedClause' depends on axioms: [propext, Quot.sound]
+2026-12-05T07:48:06.2806242Z 
+2026-12-05T07:48:06.2816659Z real	0m0.912s
+2026-12-05T07:48:06.2822425Z user	0m0.553s
+2026-12-05T07:48:06.2823027Z sys	0m0.360s
+2026-12-05T07:48:06.2842945Z 'GreenHitting.cut6_signedClause' depends on axioms: [propext, Quot.sound]
+2026-12-05T07:48:06.2874250Z ff2eb6a8e67bb64b15f3d8e8fa0c8afe3d9aa80a54db90c62ecf742b28e40619  Cut006Clause.lean
+2026-12-05T07:48:06.2877941Z 6dc009f0d5c00b32c3586e2e6e7c4f8bef04f8705d1fbc819bbb54cbc0c4c870  Cut006Clause.olean
