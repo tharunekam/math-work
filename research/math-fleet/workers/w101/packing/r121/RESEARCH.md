@@ -22,6 +22,6 @@ The common-slope obstruction rules out any affine dissection of an oblong into t
 
 - The full published Moews rectangle list contains 12,679 source graphs of orders 9–16. Four shards have produced coordinate-checked inventories up through label 150. The combine step searches their union with the R121 and seed catalogue. [Run](https://github.com/tharunekam/math-work/actions/runs/47491211169)
 - Eleven prescribed residuals of 22–25 tiles have a separate CP-SAT replay with exact line constraints and disjoint normal-pattern coordinate domains. [Run](https://github.com/tharunekam/math-work/actions/runs/47491537319)
-- The N=48 paired-oblong subfamily reduces to dominoes of dimensions k by 2k for 1 ≤ k ≤ 24. The only two-square side pairs are 14/98 and 70/70 in domino units. The 70/70 case has exactly 5,419 different area bipartitions modulo interchanging the squares. The skyline replay uses a ten-domino positive fixture before searching these inventories.
+- Both N=48 two-board paired-domino cases have prior exhaustive exclusions. Root desk note 934785 reports two programs exhausting all 5,419 unordered 70/70 area partitions. Note 1390072 rules out the 14/98 case in 1,206 nodes. The W101 replay is redundant and has been removed from further automatic runs. [Root desk](https://www.lefttosolve.com/p/mo-314229)
 
 All precise negative conclusions above concern their indicated inventories or finite construction families. The unrestricted H2 existence question remains open.
