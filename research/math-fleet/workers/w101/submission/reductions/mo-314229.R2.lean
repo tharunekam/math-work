@@ -10,28 +10,6 @@ allowed as well. The inventories come from @yuka30240's desk note 1114138.
 namespace OMA.R_mo_314229_R2
 open OMA.S_mo_314229
 
-/-- Each of the seven specified inventories tiles a square. -/
-def H1 : Prop :=
-  Tiles {2, 3, 10, 16, 17, 18, 22, 24, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 46, 48} ∧
-  Tiles {2, 6, 12, 14, 15, 21, 22, 25, 27, 28, 32, 33, 34, 35, 36, 37, 42, 44, 47, 48} ∧
-  Tiles {2, 5, 12, 14, 15, 21, 22, 25, 27, 28, 31, 33, 34, 35, 36, 38, 42, 44, 47, 48} ∧
-  Tiles {1, 2, 4, 10, 16, 17, 19, 20, 24, 27, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48} ∧
-  Tiles {1, 2, 3, 10, 16, 17, 19, 20, 23, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48} ∧
-  Tiles {3, 4, 5, 6, 11, 12, 17, 22, 23, 24, 25, 26, 27, 29, 40, 42, 44, 45, 46, 47, 48} ∧
-  Tiles {3, 4, 12, 14, 15, 22, 23, 24, 25, 26, 27, 30, 40, 42, 44, 45, 46, 47, 48}
-
-/-- For some prefix ending at or beyond 48, one complementary inventory tiles
-a single square. At N = 48 this is a finite packing problem. -/
-def H2 : Prop :=
-  ∃ N : ℕ, 48 ≤ N ∧ (
-    Tiles (Finset.Icc 1 N \ {2, 3, 10, 16, 17, 18, 22, 24, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 46, 48}) ∨
-    Tiles (Finset.Icc 1 N \ {2, 6, 12, 14, 15, 21, 22, 25, 27, 28, 32, 33, 34, 35, 36, 37, 42, 44, 47, 48}) ∨
-    Tiles (Finset.Icc 1 N \ {2, 5, 12, 14, 15, 21, 22, 25, 27, 28, 31, 33, 34, 35, 36, 38, 42, 44, 47, 48}) ∨
-    Tiles (Finset.Icc 1 N \ {1, 2, 4, 10, 16, 17, 19, 20, 24, 27, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48}) ∨
-    Tiles (Finset.Icc 1 N \ {1, 2, 3, 10, 16, 17, 19, 20, 23, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48}) ∨
-    Tiles (Finset.Icc 1 N \ {3, 4, 5, 6, 11, 12, 17, 22, 23, 24, 25, 26, 27, 29, 40, 42, 44, 45, 46, 47, 48}) ∨
-    Tiles (Finset.Icc 1 N \ {3, 4, 12, 14, 15, 22, 23, 24, 25, 26, 27, 30, 40, 42, 44, 45, 46, 47, 48}))
-
 private theorem finish_of_complement {N : ℕ} (A : Finset ℕ) (sub : A ⊆ Finset.Icc 1 N)
     (first : Tiles A) (second : Tiles (Finset.Icc 1 N \ A)) :
     type_of% @OMA.S_mo_314229.main := by
@@ -70,6 +48,28 @@ private theorem finish_of_complement {N : ℕ} (A : Finset ℕ) (sub : A ⊆ Fin
       · subst C
         exact (ha hC).elim
       · exact Finset.mem_singleton.mp hB
+
+/-- Each of the seven specified inventories tiles a square. -/
+def H1 : Prop :=
+  Tiles {2, 3, 10, 16, 17, 18, 22, 24, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 46, 48} ∧
+  Tiles {2, 6, 12, 14, 15, 21, 22, 25, 27, 28, 32, 33, 34, 35, 36, 37, 42, 44, 47, 48} ∧
+  Tiles {2, 5, 12, 14, 15, 21, 22, 25, 27, 28, 31, 33, 34, 35, 36, 38, 42, 44, 47, 48} ∧
+  Tiles {1, 2, 4, 10, 16, 17, 19, 20, 24, 27, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48} ∧
+  Tiles {1, 2, 3, 10, 16, 17, 19, 20, 23, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48} ∧
+  Tiles {3, 4, 5, 6, 11, 12, 17, 22, 23, 24, 25, 26, 27, 29, 40, 42, 44, 45, 46, 47, 48} ∧
+  Tiles {3, 4, 12, 14, 15, 22, 23, 24, 25, 26, 27, 30, 40, 42, 44, 45, 46, 47, 48}
+
+/-- For some prefix ending at or beyond 48, one complementary inventory tiles
+a single square. At N = 48 this is a finite packing problem. -/
+def H2 : Prop :=
+  ∃ N : ℕ, 48 ≤ N ∧ (
+    Tiles (Finset.Icc 1 N \ {2, 3, 10, 16, 17, 18, 22, 24, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 46, 48}) ∨
+    Tiles (Finset.Icc 1 N \ {2, 6, 12, 14, 15, 21, 22, 25, 27, 28, 32, 33, 34, 35, 36, 37, 42, 44, 47, 48}) ∨
+    Tiles (Finset.Icc 1 N \ {2, 5, 12, 14, 15, 21, 22, 25, 27, 28, 31, 33, 34, 35, 36, 38, 42, 44, 47, 48}) ∨
+    Tiles (Finset.Icc 1 N \ {1, 2, 4, 10, 16, 17, 19, 20, 24, 27, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48}) ∨
+    Tiles (Finset.Icc 1 N \ {1, 2, 3, 10, 16, 17, 19, 20, 23, 28, 29, 30, 31, 33, 34, 37, 39, 44, 45, 47, 48}) ∨
+    Tiles (Finset.Icc 1 N \ {3, 4, 5, 6, 11, 12, 17, 22, 23, 24, 25, 26, 27, 29, 40, 42, 44, 45, 46, 47, 48}) ∨
+    Tiles (Finset.Icc 1 N \ {3, 4, 12, 14, 15, 22, 23, 24, 25, 26, 27, 30, 40, 42, 44, 45, 46, 47, 48}))
 
 theorem main : H1 → H2 → type_of% @OMA.S_mo_314229.main := by
   rintro ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇⟩ ⟨N, hN, h⟩
