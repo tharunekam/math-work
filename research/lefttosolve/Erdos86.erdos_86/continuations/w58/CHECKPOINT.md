@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## Single-witness exchanges and extremal entropy, December 5, 20:59 UTC
+
+A repeated vacancy release at one retained edge must form a star at one endpoint. Every pair in the star forces a negative six-cycle in a three-face. Uniform global maximizers satisfy log₂(number of maximizers) ≥ 2 E(single-witness vacancies)/(n−1). The exchange characterization and the conditional maximum laws have independent finite replays. See `single_witness_exchanges.md`, `.js`, and `.json`. The open obligation remains `CofinalSparseWitnesses`.
+
 ## December 5, 20:45 UTC — handoff to the scheduled recovery worker
 
 The exact root still has one open obligation. The antipodal-geodesic bound, signed double-cover theorem, rooted price criterion and saturated six-axis characterization are committed and replayed. The live generation-six registry lease runs through 22:10:34 UTC. Five pinned Lean jobs remain queued. The next worker can acquire the explicit handoff and follow the signed-cycle dichotomy or repair a genuine Lean diagnostic. [Evidence, job IDs and exact next work](receipts/20261205T2045Z-live-handoff.json)
