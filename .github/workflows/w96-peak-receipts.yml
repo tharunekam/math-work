@@ -21,10 +21,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for run in 47515684648 47516402969 47517567686; do
+          for run in 47515684648 47512666755 47516402969 47517567686; do
             metadata="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100")"
             while IFS=$'\t' read -r artifact digest; do
               if [ -z "$artifact" ]; then continue; fi
+              case "$run" in
+                47515684648) test "$artifact" = 15932582787; test "$digest" = sha256:2382799bebe4ec642a56bdcc58a7093b193eeb499722d42b87e4d36e7a54d092 ;;
+                47512666755) test "$artifact" = 15932627108; test "$digest" = sha256:4b53c92ef36fdcf8e8d60c906f0d19b6000fd8cdfb69fea2b41256e1479d6ffc ;;
+              esac
               file="$RUNNER_TEMP/$artifact.zip"
               gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$file"
               test "${digest%%:*}" = sha256
@@ -41,14 +45,17 @@ jobs:
                   leaf = PurePosixPath(name).name
                   if leaf == "helper-receipt.json":
                       receipt = json.loads(archive.read(name))
-                      relevant = {module: {key: row.get(key) for key in ("sha256", "passed", "compile", "audit")}
-                                  for module, row in receipt.get("files", {}).items()}
-                      print("BEGIN W96 LEAN RECEIPT")
-                      print(json.dumps({"run": run, "artifact": artifact, "commit": receipt["commit"],
-                                        "files": relevant}, ensure_ascii=False))
-                      print("END W96 LEAN RECEIPT")
+                      print("BEGIN LEAN RECEIPT", run, artifact, receipt["commit"])
+                      for module, row in receipt["files"].items():
+                          print("MODULE", module, "sha256", row["sha256"], "passed", row["passed"])
+                          for key in ("compile", "audit"):
+                              if key in row:
+                                  part = row[key]
+                                  print(key.upper(), "exit", part["exit"])
+                                  print(part["output"].rstrip() or "(no output)")
+                      print("END LEAN RECEIPT", run, artifact)
                   elif leaf in {"official-reduction.json", "official-proof.json"}:
                       print(leaf, archive.read(name).decode())
           PY
-            done < <(jq -r '.artifacts[] | select((.name | startswith("w96-peak-budget-")) and (.expired == false)) | [.id, .digest] | @tsv' <<< "$metadata")
+            done < <(jq -r '.artifacts[] | select((.expired == false) and ((.name | startswith("w96-peak-budget-")) or (.id == 15932627108))) | [.id, .digest] | @tsv' <<< "$metadata")
           done
