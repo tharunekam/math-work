@@ -19,6 +19,8 @@ theorem gap_of_empty {p : ZMod k → ZMod M} (hp : ordered p) (hk : 1 < k)
   obtain ⟨i,_,hmin⟩ := Finset.exists_min_image Finset.univ b Finset.univ_nonempty
   refine ⟨i,?_⟩
   have hg := (distance_bounds hp i (j := 1) (by decide) hk).1
+  have hgap : distance p i 1 = (p (i+1)-p i).val := by
+    simp only [distance,Nat.cast_one]
   by_cases hL : 0 < L
   · have hne : t ≠ p i := by
       intro he
@@ -27,12 +29,15 @@ theorem gap_of_empty {p : ZMod k → ZMod M} (hp : ordered p) (hk : 1 < k)
     have hbefore : b i < distance p i 1 := by
       by_contra! h
       have hdiff : t-p (i+1)=(t-p i)-(p (i+1)-p i) := by abel
-      have hback : b (i+1)=b i-distance p i 1 := by
-        change (t-p (i+1)).val=(t-p i).val-(p (i+1)-p i).val
-        rw [hdiff,ZMod.val_sub h]
+      have hraw : (p (i+1)-p i).val ≤ (t-p i).val := by
+        simpa only [hgap,b] using h
+      have hback : b (i+1)=b i-distance p i 1 := calc
+        _ = ((t-p i)-(p (i+1)-p i)).val := congrArg ZMod.val hdiff
+        _ = _ := by rw [hgap,ZMod.val_sub hraw]
       have hm := hmin (i+1) (Finset.mem_univ _)
       omega
-    have hgcast : (distance p i 1 : ZMod M)=p (i+1)-p i := ZMod.natCast_zmod_val _
+    have hgcast : (distance p i 1 : ZMod M)=p (i+1)-p i := by
+      rw [hgap,ZMod.natCast_zmod_val]
     have hbcast : ((b i : ℕ) : ZMod M)=t-p i := ZMod.natCast_zmod_val _
     have hit : t+((distance p i 1-b i : ℕ) : ZMod M)=p (i+1) := by
       rw [Nat.cast_sub hbefore.le,hgcast,hbcast]
@@ -67,7 +72,7 @@ theorem quadratic_gap {F E : Type*} [Field F] [Field E] [Algebra F E]
     ∃ S : Finset (ZMod M), IsSidon (S : Set (ZMod M)) ∧ S.card=q ∧
       ∃ p : ZMod q → ZMod M, ordered p ∧ Set.range p=(S : Set (ZMod M)) ∧
         ∃ i, 2*(q-1)<distance p i 1 := by
-  letI : NeZero (Fintype.card F) := ⟨by omega⟩
+  let : NeZero (Fintype.card F) := ⟨by omega⟩
   obtain ⟨S,hS,hc,t,ht⟩ := W38.BoseEmptyWindow.quadratic_empty_arc hsize hq hM e θ hθ
   obtain ⟨p,hp,hr⟩ := exists_ordered_labels S hc
   exact ⟨S,hS,hc,p,hp,hr,gap_of_empty hp (by omega) t (fun u hu => by rw [hr]; exact ht u hu)⟩

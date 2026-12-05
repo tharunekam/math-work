@@ -1,0 +1,94 @@
+{
+  "clean": [
+    "SpatialGramIdentity",
+    "SingerBoundary",
+    "CyclicBoundary",
+    "BoseChowlaField",
+    "CyclicWindowLower",
+    "PrimePowerIntervals",
+    "BoseRelativeDifference",
+    "WindowOscillation",
+    "BoseFourierRuler",
+    "WindowApplication",
+    "EmptyArcLift",
+    "GridPuncture",
+    "BoseEmptyWindow",
+    "PrimePowerEmptyArc",
+    "SingerLagGram",
+    "SingerWeightedGram",
+    "SingerCDFTransport",
+    "UniformSpacingBridge",
+    "SingerCyclicLags",
+    "SingerFourierPair",
+    "CanonicalLindstrom",
+    "CyclicGapCropCore",
+    "BoseShortCoverage"
+  ],
+  "failed": [
+    "SingerSignedDensity",
+    "SingerSmoothedLags",
+    "SingerUniformFourier",
+    "SingerStationaryLags",
+    "SingerCyclicDeficit",
+    "SingerOneGap",
+    "SingerCumulativeLags",
+    "SingerScoreEnvelope",
+    "SingerTerminalBound",
+    "FiniteSidonSpacing",
+    "SingerShortGapPairs",
+    "CyclicGapInterval",
+    "UpstreamSinger707",
+    "Singer707Ruler",
+    "Singer707Interval",
+    "SingerElementaryInterval",
+    "SingerGapProfile",
+    "SingerTriangularBlocks",
+    "SingerFiniteMargin",
+    "SingerAllOrders",
+    "BoseFiniteMargin",
+    "BoseAllOrders",
+    "EmptyArcSpacing",
+    "BoseCoveredSpacing"
+  ],
+  "causes": [
+    [
+      "SingerSignedDensity",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerSignedDensity.lean:24:31: error(lean.invalidField): Invalid field `continuous_primitive`: The environment does not contain `And.continuous_primitive`, so it is not possible to project the field `continuous_primitive` from an expression\n  hf\nof type\n  AEStronglyMeasurable f volume ∧ HasFiniteIntegral f volume\n"
+    ],
+    [
+      "SingerSmoothedLags",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerSmoothedLags.lean:103:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ∫ (a : ℝ), ∑ i, (cell s (f i)).indicator (fun x => ?m.48 i) a\nin the target expression\n  ∫ (x : ℝ), ∑ i, box s w (f i) x = ↑(Fintype.card I) * (s * w)\n\nI : Type u_1\ninst✝ : Fintype I\nf : I → ℕ\ns w : ℝ\nhs : 0 ≤ s\n⊢ ∫ (x : ℝ), ∑ i, box s w (f i) x = ↑(Fintype.card I) * (s * w)\n/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerSmoothedLags.lean:129:25: warning: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerSmoothedLags.lean:129:25: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/"
+    ],
+    [
+      "SingerShortGapPairs",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerShortGapPairs.lean:19:47: error: Type mismatch\n  ZMod.natCast_zmod_val ?m.22\nhas type\n  ↑(ZMod.val ?m.22) = ?m.22\nbut is expected to have type\n  ↑(distance p i 1) = p (i + 1) - p i\n"
+    ],
+    [
+      "UpstreamSinger707",
+      "libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n"
+    ],
+    [
+      "SingerTriangularBlocks",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerTriangularBlocks.lean:34:40: error: unsolved goals\nf : ℕ → ℕ\nt u : ℕ\nhc : ∀ h ≤ tri t + u, 2 * h ≤ f h * (f h + 1)\nbound : ∀ j < u, t + 1 ≤ f (tri t + 1 + j)\n⊢ u * (t + 1) = ↑u * (t + 1)\n/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerTriangularBlocks.lean:39:2: error: Type mismatch\n  Nat.add_le_add_left hs ?m.273\nhas type\n  ?m.273 + u * (t + 1) ≤ ?m.273 + ∑ j ∈ Finset.range u, f (tri t + 1 + j)\nbut is expected to have type\n  ∑ x ∈ Finset.range (tri t), f x + ∑ x ∈ Finset.range 1, f (tri t + x) + u * (t + 1) ≤\n    ∑ h ∈ Finset.range (tri t + 1 + u), f h\n"
+    ],
+    [
+      "EmptyArcSpacing",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/EmptyArcSpacing.lean:31:8: error: 'change' tactic failed, pattern\n  (t - p (i + 1)).val = (t - p i).val - (p (i + 1) - p i).val\nis not definitionally equal to target\n  b (i + 1) = b i - distance p i 1\n/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/EmptyArcSpacing.lean:35:59: error: Type mismatch\n  ZMod.natCast_zmod_val ?m.263\nhas type\n  ↑(ZMod.val ?m.263) = ?m.263\nbut is expected to have type\n  ↑(distance p i 1) = p (i + 1) - p i\n/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/EmptyArcSpacing.lean:70:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\n"
+    ]
+  ],
+  "commit": "a916e2e66c4b6ded0c3a424e21e7007d06bc56d5",
+  "job": 145670559926,
+  "artifact": 15934750827,
+  "artifact_sha256": "e0c373661cfa9687e185174ccc511cb16dee2b10399996f371609c462941a76e",
+  "verified_log_hashes": 47,
+  "original_707_lake_build": "success",
+  "formal_memory_diagnostic": {
+    "host_MiB": 15987,
+    "original_MiB": 6144,
+    "new_budget_design_MiB": 12288
+  },
+  "mathlib": {
+    "primitive_module": "e01402b504d1b8f96ed88bdd18266da7def493aa",
+    "integral_finite_sum_module": "5aab70490dd61ebcfaf9c50ef26dcb612c25091b"
+  }
+}

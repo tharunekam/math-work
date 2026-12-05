@@ -100,7 +100,9 @@ private theorem box_moment (s w : ℝ) (hs : 0 ≤ s) (n : ℕ) :
 theorem mass {I : Type*} [Fintype I] (f : I → ℕ) (s w : ℝ) (hs : 0 ≤ s) :
     (∫ x, density f s w x)=(Fintype.card I:ℝ)*(s*w) := by
   unfold density
-  rw [integral_finsetSum Finset.univ (fun i _ => integrable_cell s (f i) _ continuous_const)]
+  have hbox (i : I) : Integrable (box s w (f i)) :=
+    integrable_cell s (f i) (fun _ => w) continuous_const
+  rw [integral_finsetSum Finset.univ (f := fun i => box s w (f i)) (fun i _ => hbox i)]
   simp only [box_mass s w hs, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
 theorem first_moment {I : Type*} [Fintype I] (f : I → ℕ) (s w : ℝ) (hs : 0 ≤ s) :
@@ -126,7 +128,7 @@ theorem lag_mass (p : ZMod k → ZMod M) (j : ℕ) : (∫ x, lagDensity p j x)=1
   have hM : (M:ℝ)≠0 := by exact_mod_cast (NeZero.ne M)
   unfold lagDensity
   rw [mass (fun i => distance p i j) ((k:ℝ)/M) ((M:ℝ)/(k:ℝ)^2) (by positivity), ZMod.card]
-  field_simp [hk,hM] <;> ring
+  field_simp [hk,hM]
 
 theorem lag_first_moment {p : ZMod k → ZMod M} (hp : ordered p) (j : ℕ) (hj : j < k) :
     (∫ x, x*lagDensity p j x)=(j:ℝ) := by
@@ -136,7 +138,7 @@ theorem lag_first_moment {p : ZMod k → ZMod M} (hp : ordered p) (j : ℕ) (hj 
     exact_mod_cast sum_distance hp j hj
   unfold lagDensity
   rw [first_moment (fun i => distance p i j) ((k:ℝ)/M) ((M:ℝ)/(k:ℝ)^2) (by positivity), hsum]
-  field_simp [hk,hM] <;> ring
+  field_simp [hk,hM]
 
 /-- The combined density of any initial block of positive lags has the
 same height bound as a single smoothing cell. -/

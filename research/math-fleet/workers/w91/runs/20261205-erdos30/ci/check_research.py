@@ -59,11 +59,12 @@ def host_memory_mib():
     return min(limits)
 
 available_memory = host_memory_mib()
-lindstrom_memory = min(12288, max(256, available_memory - max(1024, available_memory // 6)))
+large_module_memory = min(12288, max(256, available_memory - max(1024, available_memory // 6)))
 
 receipt = {
     'host_or_cgroup_limit_MiB': available_memory,
-    'lindstrom_limit_MiB': lindstrom_memory,
+    'lindstrom_limit_MiB': large_module_memory,
+    'singer_707_limit_MiB': large_module_memory,
     'scope': 'Finite Sidon constructions, cyclic interval and character bounds, and polynomial moment identities. Each declaration in ResearchGuard is audited on a successful run. The asymptotic Erdős 30 theorem remains open.',
     'audited_guard': args.guard,
     'official_oma_verdict': None,
@@ -88,7 +89,7 @@ def save():
 def compile_source(source, package_root, module):
     dest = out.joinpath(*module.split('.')).with_suffix('.olean')
     dest.parent.mkdir(parents=True, exist_ok=True)
-    memory_mib = lindstrom_memory if 'Lindstrom' in module else 6144
+    memory_mib = large_module_memory if 'Lindstrom' in module or module == 'UpstreamSinger707' else 6144
     command = [str(lean), '-j1', '-M' + str(memory_mib), '--root=' + str(package_root),
                '-o', str(dest), str(source)]
     started = time.monotonic()

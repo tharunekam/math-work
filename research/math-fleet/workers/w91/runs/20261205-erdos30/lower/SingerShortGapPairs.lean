@@ -16,7 +16,8 @@ def shortIndices (p : ZMod k → ZMod M) (H : ℕ) : Finset (ZMod k) :=
 
 omit [NeZero k] in
 private theorem gap_cast (p : ZMod k → ZMod M) (i : ZMod k) :
-    (distance p i 1 : ZMod M) = p (i+1)-p i := ZMod.natCast_zmod_val _
+    (distance p i 1 : ZMod M) = p (i+1)-p i := by
+  simp only [distance,Nat.cast_one,ZMod.natCast_zmod_val]
 
 /-- The first and last constituent gaps both fit inside their directed arc. -/
 theorem end_gaps_le {p : ZMod k → ZMod M} (hp : ordered p) {i b : ZMod k}

@@ -1,5 +1,6 @@
 import SingerOneGap
 import SingerFourierPair
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-! Compactly supported signed cumulative densities for the nine cyclic lags. -/
 

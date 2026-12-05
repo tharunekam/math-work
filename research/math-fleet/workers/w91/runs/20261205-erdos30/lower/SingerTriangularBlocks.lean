@@ -32,10 +32,10 @@ private theorem extension (f : ℕ → ℕ) (t u : ℕ)
     omega
   have hs : u*(t+1) ≤ ∑ j ∈ Finset.range u, f (tri t+1+j) := calc
     _ = ∑ _j ∈ Finset.range u, (t+1) := by
-      simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul]
+      simp [nsmul_eq_mul]
     _ ≤ _ := Finset.sum_le_sum fun j hj => bound j (Finset.mem_range.mp hj)
   unfold mass
-  rw [show tri t+u+1=(tri t+1)+u by omega,Finset.sum_range_add]
+  rw [show tri t+u+1=(tri t+1)+u by omega,Finset.sum_range_add f (tri t+1) u]
   exact Nat.add_le_add_left hs _
 
 private theorem complete_blocks (f : ℕ → ℕ) (t : ℕ)

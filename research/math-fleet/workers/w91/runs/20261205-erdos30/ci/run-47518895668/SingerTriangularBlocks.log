@@ -1,0 +1,13 @@
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerTriangularBlocks.lean:34:40: error: unsolved goals
+f : ℕ → ℕ
+t u : ℕ
+hc : ∀ h ≤ tri t + u, 2 * h ≤ f h * (f h + 1)
+bound : ∀ j < u, t + 1 ≤ f (tri t + 1 + j)
+⊢ u * (t + 1) = ↑u * (t + 1)
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerTriangularBlocks.lean:39:2: error: Type mismatch
+  Nat.add_le_add_left hs ?m.273
+has type
+  ?m.273 + u * (t + 1) ≤ ?m.273 + ∑ j ∈ Finset.range u, f (tri t + 1 + j)
+but is expected to have type
+  ∑ x ∈ Finset.range (tri t), f x + ∑ x ∈ Finset.range 1, f (tri t + x) + u * (t + 1) ≤
+    ∑ h ∈ Finset.range (tri t + 1 + u), f h

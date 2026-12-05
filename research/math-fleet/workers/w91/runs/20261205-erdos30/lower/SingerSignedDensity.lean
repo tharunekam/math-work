@@ -1,4 +1,5 @@
 import SingerCDFTransport
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-! Apply the CDF estimates to an ordinary compact interval of signed densities. -/
 
@@ -21,7 +22,7 @@ theorem fourier_error_of_density (f : ℝ → ℝ) (hf : Integrable f)
     |∫ x in l..r, Real.cos (t*x+θ) * f x| ≤ |t| * (2*(A+(b-c)*H)) := by
   let D := cumulative f l
   have hI (a b' : ℝ) : IntervalIntegrable f volume a b' := hf.intervalIntegrable
-  have hD : Continuous D := hf.continuous_primitive l
+  have hD : Continuous D := intervalIntegral.continuous_primitive hI l
   have hAC : AbsolutelyContinuousOnInterval D l r :=
     (hI l r).absolutelyContinuousOnInterval_intervalIntegral (c := l) (by simp)
   have hDl : D l=0 := by simp [D, cumulative]
