@@ -1,0 +1,109 @@
+name: W117 bounded kernel processes for the AP-only witness
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-ap-bounded.yml']
+permissions:
+  actions: read
+  contents: read
+env:
+  PACKET: research/math-fleet/workers/w117/ap-only-eight
+  OLD_RUN: '47504384299'
+  BASIS: '15927009370'
+  BASIS_SHA: c5e33f01b1cd73d0cffdc85c0c986e0a657c9104c6d3ddd09234e102801b4c32
+jobs:
+  cuts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w117/ap-only-eight
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - name: Preserve completed old objects or bound kernel memory by resetting between exact groups of cuts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$BASIS/zip" > basis.zip
+          echo "$BASIS_SHA  basis.zip" | sha256sum -c -
+          unzip -q basis.zip -d build
+          json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$OLD_RUN/artifacts?per_page=100" --jq ".artifacts[] | select(.name==\"ap-only-cuts-$SHARD\") | [.id,.digest] | @tsv")"
+          if [[ -n "$json" ]]; then
+            read -r id hash <<< "$json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > old.zip
+            echo "${hash#sha256:}  old.zip" | sha256sum -c -
+            unzip -q old.zip -d checked
+          else
+            cp "$PACKET/split_numeric.py" build/
+            (cd build && python3 split_numeric.py one "$SHARD")
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w117-bounded-cuts-${{ matrix.shard }}
+          path: checked/
+  join:
+    needs: cuts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w117/ap-only-eight
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - name: Reconcile all 1463 actual cut proofs and compile the unchanged original join source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$BASIS/zip" > basis.zip
+          echo "$BASIS_SHA  basis.zip" | sha256sum -c -
+          unzip -q basis.zip -d build
+          cp basis.zip "$PACKET/split_numeric.py" build/
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > artifacts.json
+          python3 - <<'PY'
+          import hashlib,io,json,os,pathlib,subprocess,zipfile
+          p=pathlib.Path("build"); artifacts=json.loads(pathlib.Path("artifacts.json").read_text())["artifacts"]
+          for i in range(16):
+              a,=[t for t in artifacts if t["name"]==f"w117-bounded-cuts-{i:02}"]
+              raw=subprocess.check_output(["gh","api","repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/artifacts/"+str(a["id"])+"/zip"])
+              assert "sha256:"+hashlib.sha256(raw).hexdigest()==a["digest"]
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  for name in z.namelist():
+                      assert pathlib.Path(name).name==name and name.startswith(f"APShard{i:02}")
+                      (p/name).write_bytes(z.read(name))
+          PY
+          (cd build && python3 split_numeric.py join)
+          mkdir verified
+          cp build/{APCore,APStates,APJoined}.{lean,olean,json,log} verified/
+          cp build/APShard* verified/
+          cp build/{basis.zip,verified-modules.json,partition.json} verified/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w117-checked-ap256-bounded-template
+          path: verified/
