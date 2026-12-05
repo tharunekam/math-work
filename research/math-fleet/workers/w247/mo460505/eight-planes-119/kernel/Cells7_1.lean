@@ -1,0 +1,14 @@
+prelude
+import Masks7
+set_option Elab.async false
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+noncomputable section
+namespace MO460505.Ambient.G7
+def r58 : List (List Nat) := unpack 36 0x39648239617f395d72395c7a395a6f39595e39546e395383394f52394e79394a6939487739466a394281393e7838656e38607d385c70385b6638586f38576d38516c384f68384b7838495a383f80383d5f38396237666e37656f376280375f7d375b70375a7837586d37575c
+theorem ok58 : Good r58 m58 m59 36 := by
+  constructor <;> decide +kernel
+def r59 : List (List Nat) := unpack 36 0x3c4f713c4d5d3c436a3c41633c3d663b666a3b63813b60723b5f733b5d7b3b5b743b56703b55833b51543b50713b4f5c3b4c6b3b4a793b486c3b44693b407a3a67703a627f3a5e723a5d683a5a713a596f3a536e3a4f583a4d7a3a4b5c3a41823a3f613a3b64396870396771
+theorem ok59 : Good r59 m59 m60 36 := by
+  constructor <;> decide +kernel
+end MO460505.Ambient.G7

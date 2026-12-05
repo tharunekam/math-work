@@ -1,0 +1,14 @@
+prelude
+import Masks8
+set_option Elab.async false
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+noncomputable section
+namespace MO460505.Ambient.G8
+def r64 : List (List Nat) := unpack 36 0x4b66804b65834b606a4b5f814b5b794b55824b52694b51564b4f624a637e4a5f684a5d804a5a774a57764a54824a535e4a51704a50814a4f7f4a4b5949647e496383495f62495e80495d8149597749538249507f494f5448677e48617c485d66485c80485b68485875485673
+theorem ok64 : Good r64 m64 m65 36 := by
+  constructor <;> decide +kernel
+def r65 : List (List Nat) := unpack 36 0x5053804f80824f7c7e4f72744f667d4f60734f5e814e67824e616a4e5d7c4e5b7a4e586c4e57624e55744e546b4e53694e51664d68824d67834d626a4d616b4d576c4d54694d53584d51644c65804c5f6a4c5c794c59784c56824c55604c53724c52814c51694c4f644c4d5b
+theorem ok65 : Good r65 m65 m66 36 := by
+  constructor <;> decide +kernel
+end MO460505.Ambient.G8
