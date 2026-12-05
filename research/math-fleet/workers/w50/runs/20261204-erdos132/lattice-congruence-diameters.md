@@ -20,3 +20,31 @@ Let a fixed rank-two Euclidean lattice have squared norm on integer coordinates 
 * If the span has dimension one, rescale lengths so that the squared norm is a positive definite primitive integral form Q(x,y)=ax²+bxy+cy². Write Δ=b²−4ac<0. At any odd prime p coprime to 2aΔ where Δ is a quadratic nonresidue, Q(x,y)=0 modulo p forces x=y=0 modulo p, by completing the square. Thus the preceding proof applies to every such prime, with D measured in the rescaled norm. For each **fixed** form Q these primes occupy half the reduced residue classes for the corresponding nontrivial quadratic Dirichlet character, up to finitely many exceptions. The prime number theorem in these progressions gives the same (1/2+o_Q(1))√n lower bound for R log D. Uniformity in a varying discriminant is not asserted.
 
 No intrinsic height bound on an unrestricted set follows here. A sufficiently large rare squared length can be divisible by arbitrarily many inert primes.
+
+# Residue fields and polynomial coordinates
+
+The geometric part in fact holds for every planar configuration A, with its real coordinate ring T generated over the integers by its Cartesian coordinates. For every unital ring homomorphism ρ:T→F_q such that −1 is not a square in F_q and q²<n, at least one rare squared length s has ρ(s)=0. Reduce the n labelled sites in F_q², take a largest original squared distance among colliding pairs, and repeat the bucket-diameter proof. Thus the product of all the rare squared lengths belongs to the kernel of every such ρ. The real order is used only to choose the maximal original distance; the homomorphism need not preserve order.
+
+This yields two applications.
+
+1. Fix a number field F with a real embedding, of degree h. Suppose the point coordinates lie in its ring of integers, in that embedding, and H≥2 bounds the absolute values of **every conjugate of every coordinate difference**. For any odd prime ideal 𝔭 inert in F(i)/F and away from its ramified primes, −1 is a nonsquare modulo 𝔭. If N𝔭≤√(n−1), the same bucket witness gives 𝔭²|(s) for some rare squared length s; both coordinate differences of the witness lie in 𝔭. Distinct prime ideals contribute multiplicatively to the norm of the product of rare squared lengths. Since each |N_F/ℚ(s)|≤(2H²)^h, this gives
+
+       R h log(2H²) ≥ 2 Σ_{N𝔭≤√(n−1), 𝔭 inert} log N𝔭 = (1+o_F(1))√n.
+
+   The asymptotic follows from the prime ideal theorem and the Chebotarev density theorem for the nontrivial quadratic extension F(i)/F, by partial summation. In particular log H=o(√n) suffices for every fixed real number field. The bound covers algebraic coordinates whose real geometry is not a discrete lattice. See [Milne, Class Field Theory, Theorem VIII.3.23](https://www.math.mcgill.ca/darmon/courses/18-19/cft/refs/milne.pdf).
+
+2. Let the coordinates be integer polynomials of total degree ≤d≥1 in an arbitrary number of algebraically independent real parameters. This includes linear combinations of arbitrarily many independent real parameters. Consider a prime p≡3 modulo 4 with p²<n. Suppose that for each distinct pair of sites, at least one of the two coordinate-difference polynomials has some coefficient nonzero modulo p. For every evaluation of the parameters in F_p, the ring-homomorphism observation shows that the product of the R rare squared-length polynomials vanishes. Algebraic independence ensures each real squared length corresponds to a well-defined polynomial. Each squared-length polynomial is nonzero modulo p: if the polynomial identity f²+g²=0 held with at least one of f,g nonzero, then −1 would be a square in the rational function field F_p(T₁,…,T_m), which is impossible. For example, compare the leading coefficients in any monomial order if both f and g are nonzero. Their product is thus a nonzero polynomial of total degree at most 2dR. A nonzero polynomial of total degree less than p cannot vanish on every point of F_p^m, by induction on the number of variables. Consequently
+
+       R ≥ p/(2d).
+
+   For example, suppose all coordinate-difference polynomial coefficients have absolute value at most H_n, with H_n=o(√n). By the prime number theorem in the progression 3 modulo 4 one may choose p=(1−o(1))√n and H_n<p<√n. This gives R≥(1−o(1))√n/(2d), uniformly in the number of parameters, without any bound on their real values. A bounded common coefficient alphabet and bounded polynomial degree therefore force at least order √n rare lengths even when the parameter count grows. The degree and coefficient conditions concern a chosen presentation, not an assertion about arbitrary real configurations.
+
+The polynomial-coordinate bound has a height-sensitive strengthening. Suppose d≥0 bounds the total degree of each coordinate polynomial and H≥1 bounds the absolute value of every coefficient of every coordinate-difference polynomial. Put X=√(n−1). Uniformly in d,H and in the number of parameters,
+
+    R (d + log H) ≥ (1/2−o(1))√n.
+
+For each rare square choose one representative displacement (f_i,g_i) and let c_i be the positive greatest common divisor of all coefficients of these two polynomials. The displacement is nonzero, so 1≤c_i≤H. For every p≡3 modulo 4 with 2dR<p≤X the rare-square product vanishes on all of F_p^m and has degree strictly less than p. It must therefore vanish as a polynomial modulo p. At least one factor f_i²+g_i² then vanishes identically, and the nonresidue argument forces every coefficient of both f_i and g_i to vanish modulo p. Hence p divides c_i. Multiplying the distinct primes yields, whenever 2dR<X,
+
+    R log H ≥ θ(X;4,3)−θ(2dR;4,3).
+
+The prime number theorem gives θ(Y;4,3)=Y/2+o(X) uniformly for 0≤Y≤X: split into Y bounded and unbounded, or take the supremum of the error on [0,X]. Rearranging proves the assertion. If 2dR≥X, the result follows immediately from dR≥X/2. Thus degree plus logarithmic coefficient height o(√n) suffices for divergence, even with an unbounded number of independent real parameters.

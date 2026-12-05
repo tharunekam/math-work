@@ -24,8 +24,9 @@ theorem exists_injective_projection (A : Finset Plane) :
     exact hk (mem_image.mpr ⟨(p,q),mem_product.mpr ⟨hp,hq⟩,hdiv.symm⟩)
   ext i
   fin_cases i
-  · rw [eqy] at he
-    linarith
+  · change p 0=q 0
+    rw [eqy] at he
+    exact add_right_cancel he
   · exact eqy
 
 /-- List an arbitrary finite set in strictly increasing projected order. -/
@@ -66,7 +67,10 @@ theorem eight_diameter_split (A : Finset Plane) (hcard : A.card=8) (D : ℝ)
   let lo := f ∘ left
   let hi := f ∘ right
   have fi : Function.Injective f := fun _ _ h => mono.injective (congrArg (projection k) h)
-  have li : Function.Injective lo := fi.comp (fun i j h => Fin.ext (congrArg Fin.val h))
+  have left_inj : Function.Injective left := by
+    intro i j h
+    exact Fin.ext (congrArg (fun z : Fin 8 => z.val) h)
+  have li : Function.Injective lo := fi.comp left_inj
   have ri : Function.Injective hi := by
     intro i j h
     have h' := congrArg Fin.val (fi h)
@@ -88,7 +92,7 @@ theorem eight_diameter_split (A : Finset Plane) (hcard : A.card=8) (D : ℝ)
   have disj (i j : Fin 4) : lo i≠hi j := fun h => (ne_of_lt (sep i j)) (congrArg _ h)
   by_cases good : ∀ i j : Fin 4, i≠j → sqDist (lo i) (lo j)<D
   · exact ⟨lo,hi,li,ri,fun i => mem _,fun i => mem _,disj,cover,good⟩
-  · push_neg at good
+  · push Not at good
     obtain ⟨i,j,ne,lb⟩ := good
     have eq : sqDist (lo i) (lo j)=D := le_antisymm (bound _ (mem _) _ (mem _)) lb
     refine ⟨hi,lo,ri,li,fun i => mem _,fun i => mem _,fun i j => (disj j i).symm,
