@@ -80,4 +80,17 @@ Apply the same one- and two-form sieve bounds to $E_n^2$. Since $B=m^{o(1)}$,
 \]
 There are at most $2H/M$ candidate inputs. Removing those with $\nu_n<c(M/\varphi(M))m/B^2$, for sufficiently small fixed $c$, leaves at least half the lower bound for $\sum\nu_n$. Cauchy–Schwarz on the remaining set, using $\nu_n\le E_n$, gives the asserted $\gg H/(M\log(2B))$ inputs.
 
+## Consequence for almost all polynomial-sized moduli
+
+Apply the same argument on the common good-modulus set of [the progression proof](GROWING-MODULUS-MATCHING.md). In $Q<q\le2Q$, $Q\le X^\rho$, put $Y=\log m$, $K=\lceil(\log\log Y)^2\rceil$ and $B'=6\cdot3^K$. Before imposing large prime factors, select exactly one locally admissible pair per $B'\times B'$ box for the at most $K$ small odd prime divisors. The previously established large-prime loss is $o(m^2/(B')^2)$ even counting **all** pairs, so removing spoiled pairs retains a constant fraction of the selected pairs, with maximum degree $O(m/B')$. The prime supply for all translated intervals and reduced classes holds simultaneously off the same minorant exceptional set.
+
+One additional exceptional set of $o(Q)$ moduli suffices for $M/\varphi(M)\le(B')^{1/4}$. Indeed its average is bounded by
+$4\prod_p(1+1/(p(p-1)))$ using the positive divisor expansion and
+$\lfloor 2Q/d\rfloor\le2Q/d$. Markov now applies as $B'\to\infty$. For all the remaining moduli, every supported residue and compatible parity has
+\[
+ \gg {H\over q(1+K)}\quad\text{inputs with}\quad
+ \gg {M\over\varphi(M)}\,{m\over (B')^2}
+\]
+matched prime witnesses throughout the permitted range of $H$, with the same exceptional set for every $H$ and residue. In particular the denominator in the relative input proportion grows only like $(\log\log\log m)^2$. For fixed $\epsilon>0$ the previous constant-order conclusion on at least $(1-\epsilon)Q$ moduli continues to hold.
+
 The persistence of the first moment after retaining one pair per box uses the published Alweiss–Luo prime minorant. The divisor and matching estimates above are elementary apart from the standard one- and two-linear-form upper-bound sieves. This is a mathematical consequence of those results and the translated rectangle lemma; the seven-module Lean decimal verifier concerns a separate residue theorem.
