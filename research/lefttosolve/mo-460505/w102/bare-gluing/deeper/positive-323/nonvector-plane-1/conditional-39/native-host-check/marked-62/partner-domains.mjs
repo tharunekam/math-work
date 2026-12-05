@@ -1,5 +1,5 @@
 // Necessary constraints on a 27-point marked plane given the complete signed mask.
-export function engine(root, physical, implications, model, mask, {periods: usePeriods = false, partition = false} = {}) {
+export function engine(root, physical, implications, model, mask, {periods: usePeriods = false, partition = false, exactTail = false, exterior = false} = {}) {
   const n = 2187;
   const add = new Int16Array(n * n), neg = new Int16Array(n), rep = new Int16Array(n);
   for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
@@ -32,7 +32,52 @@ export function engine(root, physical, implications, model, mask, {periods: useP
   const live = physical.records.filter(r => r.terminal === null);
   const cascade = new Map(live.map(r => [r.point, [...new Set([...r.points, ...(implications[r.point] || [])])]]));
   const original = [...new Set([...base, ...live.map(r => r.point)])].sort((a,b) => a-b);
+  function completePointSet(points, inside, state, legal, allowed, domains) {
+    const missing=27-points.length;
+    if(missing<0 || missing>1) throw Error('Exact tail expects 26 or 27 points.');
+    const proposed=missing===0?[null]:original.filter(x=>!inside[x]&&allowed[x]);
+    const forcing=[];
+    for(const options of domains.values()) {
+      const extras=[...options.values()];
+      if(!extras.some(xs=>!xs.length))forcing.push(new Set(extras.filter(xs=>xs.length===1).map(xs=>xs[0])));
+    }
+    const viable=[];
+    for(const last of proposed) {
+      if(last!==null && forcing.some(xs=>!xs.has(last)))continue;
+      // Mutating a scratch membership bit here never extends the search assumptions.
+      if(last!==null)inside[last]=1;
+      const target=last===null?points:[...points,last], groups=new Map();
+      let possible=true;
+      for(let i=1;i<27&&possible;i++)for(let j=0;j<i;j++){
+        const a=target[i],b=target[j],d=axis(a,b),p=plus(a,b);
+        if(state[d]>=0&&!inside[minus(state[d],p)]){possible=false;break;}
+        if(!groups.has(d))groups.set(d,[]);
+        groups.get(d).push(p);
+      }
+      const magnitude=d=>groups.get(d)?.length||0;
+      if(possible)for(const [d,ps] of groups){
+        if(ps.length>3 && ps.length!==27){possible=false;break;}
+        if(state[d]>0 && (magnitude(rep[plus(d,state[d])])!==ps.length ||
+            magnitude(rep[minus(d,state[d])])!==ps.length)){possible=false;break;}
+      }
+      if(possible)for(const [d,ps] of groups){
+        if(state[d]>=0)continue;
+        let supported=false;
+        for(const z of target) {
+          const t=plus(z,ps[0]);
+          if(!legal(d,t) || (t && (magnitude(rep[plus(d,t)])!==ps.length ||
+               magnitude(rep[minus(d,t)])!==ps.length)))continue;
+          if(ps.every(p=>inside[minus(t,p)])){supported=true;break;}
+        }
+        if(!supported){possible=false;break;}
+      }
+      if(last!==null)inside[last]=0;
+      if(possible)viable.push(last);
+    }
+    return viable;
+  }
   function check(optional, allowed, append = [], assumptions = []) {
+    if(exterior)allowed=allowed.slice();
     const state = signed.slice();
     const inside = new Uint8Array(n), points = [];
     let terminal;
@@ -60,6 +105,53 @@ export function engine(root, physical, implications, model, mask, {periods: useP
     for(const [d,t] of assumptions) if(!terminal) enforce(d,t);
     let changed = true, passes = 0, partnerDeletions = 0, best = null;
     const periods=new Set();
+    function propagateExterior(){
+      const long=new Uint8Array(nonshort);
+      for(let d=1;d<n;d++)if(state[d]>0){long[d]=1;long[rep[state[d]]]=1;}
+      const multiplicity=new Map();
+      const forbid=x=>{
+        if(!allowed[x])return false;
+        if(inside[x]){terminal=['mandatory-exterior',x];return false;}
+        allowed[x]=0;
+        return true;
+      };
+      for(let i=1;i<points.length&&!terminal;i++)for(let j=0;j<i&&!terminal;j++){
+        const a=points[i],b=points[j],d=axis(a,b),c=neg[plus(a,b)];
+        multiplicity.set(d,(multiplicity.get(d)||0)+1);
+        if(long[d])forbid(c);
+        else if(inside[c] && state[d]<0) {if(enforce(d,0))changed=true;}
+      }
+      if(terminal)return;
+      let again=true;
+      while(again&&!terminal){
+        again=false;
+        for(const [d,count] of multiplicity) {
+          if(count<3)continue;
+          let possible=!long[d]&&legal(d,0)&&(!periods.size||periods.has(d));
+          if(possible){
+            const ext=new Set(points);
+            for(const x of points){ext.add(plus(x,d));ext.add(minus(x,d));}
+            possible=ext.size<=27 && [...ext].every(x=>allowed[x]);
+          }
+          if(!possible)for(const y of points)
+            for(const z of [plus(y,d),minus(y,d)])
+              if(!inside[z] && forbid(z))again=true;
+        }
+        for(const x of original){
+          if(!allowed[x])continue;
+          const dependencies=cascade.get(x);
+          let impossible=(dependencies&&dependencies.some(y=>!allowed[y]))||
+            (implications[x]||[]).some(y=>!allowed[y]);
+          if(!impossible)for(const a of points) {
+            if(x===a)continue;
+            const d=axis(x,a),t=state[d];
+            if(t>=0&&!allowed[minus(t,plus(x,a))]){impossible=true;break}
+          }
+          if(impossible && forbid(x))again=true;
+          if(terminal)break;
+        }
+      }
+    }
     while (changed && !terminal) {
       passes++; changed = false;
       const oldCount = points.length;
@@ -73,6 +165,8 @@ export function engine(root, physical, implications, model, mask, {periods: useP
         }
       }
       if (terminal) break;
+      if(exterior)propagateExterior();
+      if(terminal)break;
       const groups = new Map();
       for (let i = 1; i < points.length; i++) for (let j = 0; j < i; j++) {
         const a=points[i], b=points[j], d=axis(a,b);
@@ -175,6 +269,11 @@ export function engine(root, physical, implications, model, mask, {periods: useP
         }
         for (const x of intersection || []) point(x);
         if (terminal) break;
+      }
+      if (exactTail && !terminal && !changed && oldCount===points.length && points.length>=26){
+        const lasts=completePointSet(points,inside,state,legal,allowed,domains);
+        if(!lasts.length){terminal=['exact-tail',points.length];break;}
+        if(points.length===26 && lasts.length===1)point(lasts[0]);
       }
       if (oldCount !== points.length) changed = true;
     }
