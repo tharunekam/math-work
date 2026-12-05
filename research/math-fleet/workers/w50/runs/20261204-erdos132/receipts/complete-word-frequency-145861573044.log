@@ -1,0 +1,1661 @@
+﻿2026-12-05T23:03:50.0303626Z Current runner version: '2.338.2'
+2026-12-05T23:03:50.0323588Z ##[group]Runner Image Provisioner
+2026-12-05T23:03:50.0324244Z Hosted Compute Agent
+2026-12-05T23:03:50.0324654Z Version: 20261111.635
+2026-12-05T23:03:50.0325126Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T23:03:50.0325648Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T23:03:50.0326142Z Worker ID: {71b146da-79bd-40d6-8aa8-d8e2d1ca2cdd}
+2026-12-05T23:03:50.0326663Z Region: westus3
+2026-12-05T23:03:50.0327045Z Cloud: Azure
+2026-12-05T23:03:50.0327455Z ##[endgroup]
+2026-12-05T23:03:50.0328387Z ##[group]Operating System
+2026-12-05T23:03:50.0328869Z Microsoft Windows Server 2022
+2026-12-05T23:03:50.0329318Z 10.0.20348
+2026-12-05T23:03:50.0329714Z Datacenter
+2026-12-05T23:03:50.0330091Z ##[endgroup]
+2026-12-05T23:03:50.0330483Z ##[group]Runner Image
+2026-12-05T23:03:50.0330897Z Image: windows-2022
+2026-12-05T23:03:50.0331321Z Version: 20261129.381.1
+2026-12-05T23:03:50.0332743Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-05T23:03:50.0333886Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-05T23:03:50.0334607Z ##[endgroup]
+2026-12-05T23:03:50.0335433Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T23:03:50.0336841Z Contents: read
+2026-12-05T23:03:50.0337286Z Metadata: read
+2026-12-05T23:03:50.0337707Z ##[endgroup]
+2026-12-05T23:03:50.0339324Z Secret source: Actions
+2026-12-05T23:03:50.0339952Z Cache mode: write
+2026-12-05T23:03:50.0340458Z Prepare workflow directory
+2026-12-05T23:03:50.0665498Z Prepare all required actions
+2026-12-05T23:03:50.0741881Z Getting action download info
+2026-12-05T23:03:50.4134740Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T23:03:50.5121663Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T23:03:50.8083046Z Complete job name: exact
+2026-12-05T23:03:50.9590232Z ##[group]Run git config --global core.autocrlf false
+2026-12-05T23:03:50.9591046Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-05T23:03:50.9591603Z [36;1mgit config --global core.longpaths true[0m
+2026-12-05T23:03:50.9718418Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-05T23:03:50.9719197Z env:
+2026-12-05T23:03:50.9719520Z   PYTHONUTF8: 1
+2026-12-05T23:03:50.9719860Z ##[endgroup]
+2026-12-05T23:03:51.7988504Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T23:03:51.7989670Z with:
+2026-12-05T23:03:51.7990273Z   path: evidence
+2026-12-05T23:03:51.7990952Z   persist-credentials: false
+2026-12-05T23:03:51.7991759Z   sparse-checkout-cone-mode: false
+2026-12-05T23:03:51.7993272Z   sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-full-word-census.py
+2026-12-05T23:03:51.7994885Z   repository: tharunekam/math-work
+2026-12-05T23:03:51.8001645Z   token: ***
+2026-12-05T23:03:51.8002261Z   ssh-strict: true
+2026-12-05T23:03:51.8002886Z   ssh-user: git
+2026-12-05T23:03:51.8003492Z   clean: true
+2026-12-05T23:03:51.8004089Z   fetch-depth: 1
+2026-12-05T23:03:51.8004703Z   fetch-tags: false
+2026-12-05T23:03:51.8005341Z   show-progress: true
+2026-12-05T23:03:51.8005993Z   lfs: false
+2026-12-05T23:03:51.8006597Z   submodules: false
+2026-12-05T23:03:51.8007249Z   set-safe-directory: true
+2026-12-05T23:03:51.8008019Z   allow-unsafe-pr-checkout: false
+2026-12-05T23:03:51.8008807Z env:
+2026-12-05T23:03:51.8009389Z   PYTHONUTF8: 1
+2026-12-05T23:03:51.8009998Z ##[endgroup]
+2026-12-05T23:03:51.9100282Z Syncing repository: tharunekam/math-work
+2026-12-05T23:03:51.9102359Z ##[group]Getting Git version info
+2026-12-05T23:03:51.9103345Z Working directory is 'D:\a\math-work\math-work\evidence'
+2026-12-05T23:03:51.9670269Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T23:03:51.9895077Z git version 2.56.1.windows.1
+2026-12-05T23:03:51.9924453Z ##[endgroup]
+2026-12-05T23:03:51.9934465Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\b53f14ef-e9f2-46d0-bab0-1d427477c28d\.gitconfig'
+2026-12-05T23:03:51.9952490Z Temporarily overriding HOME='D:\a\_temp\b53f14ef-e9f2-46d0-bab0-1d427477c28d' before making global git config changes
+2026-12-05T23:03:51.9954469Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T23:03:51.9960789Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-05T23:03:52.0187701Z ##[group]Initializing the repository
+2026-12-05T23:03:52.0194875Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\evidence
+2026-12-05T23:03:52.0900043Z Initialized empty Git repository in D:/a/math-work/math-work/evidence/.git/
+2026-12-05T23:03:52.0929836Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-05T23:03:52.1541182Z ##[endgroup]
+2026-12-05T23:03:52.1542374Z ##[group]Disabling automatic garbage collection
+2026-12-05T23:03:52.1547661Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-05T23:03:52.1775139Z ##[endgroup]
+2026-12-05T23:03:52.1776218Z ##[group]Setting up auth
+2026-12-05T23:03:52.1784484Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:03:52.2012896Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T23:03:53.6288734Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:03:53.6518054Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T23:03:54.0827332Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:03:54.1059836Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T23:03:54.4882539Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-05T23:03:54.5124327Z ##[endgroup]
+2026-12-05T23:03:54.5124963Z ##[group]Fetching the repository
+2026-12-05T23:03:54.5134753Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +a49b9cb9cf9651938d8537c40da8cf2160a5e53d:refs/remotes/origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-05T23:03:55.7685975Z From https://github.com/tharunekam/math-work
+2026-12-05T23:03:55.7686957Z  * [new ref]         a49b9cb9cf9651938d8537c40da8cf2160a5e53d -> origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-05T23:03:55.7708068Z ##[endgroup]
+2026-12-05T23:03:55.7708384Z ##[group]Determining the checkout info
+2026-12-05T23:03:55.7710002Z ##[endgroup]
+2026-12-05T23:03:55.7710449Z ##[group]Setting up sparse checkout
+2026-12-05T23:03:55.7717548Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-05T23:03:55.7964054Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-05T23:03:56.2747129Z .git/info/sparse-checkout
+2026-12-05T23:03:56.2774527Z ##[endgroup]
+2026-12-05T23:03:56.2774851Z ##[group]Checking out the ref
+2026-12-05T23:03:56.2782268Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B evidence/erdos-132-w50-extreme-layer-count refs/remotes/origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-05T23:03:56.7615436Z Switched to a new branch 'evidence/erdos-132-w50-extreme-layer-count'
+2026-12-05T23:03:56.7673884Z branch 'evidence/erdos-132-w50-extreme-layer-count' set up to track 'origin/evidence/erdos-132-w50-extreme-layer-count'.
+2026-12-05T23:03:56.7700056Z ##[endgroup]
+2026-12-05T23:03:56.8096462Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-05T23:03:56.8308328Z a49b9cb9cf9651938d8537c40da8cf2160a5e53d
+2026-12-05T23:03:56.8333329Z ##[group]Removing auth
+2026-12-05T23:03:56.8340049Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:03:56.8563934Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T23:03:57.2353125Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:03:57.2561556Z http.https://github.com/.extraheader
+2026-12-05T23:03:57.2590588Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T23:03:57.2827866Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T23:03:57.6596021Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:03:57.6883543Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T23:03:58.0674544Z ##[endgroup]
+2026-12-05T23:03:58.0939145Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T23:03:58.0939471Z with:
+2026-12-05T23:03:58.0939653Z   ref: b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-05T23:03:58.0939902Z   path: fleet
+2026-12-05T23:03:58.0940059Z   persist-credentials: false
+2026-12-05T23:03:58.0940765Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/thirteen-ten-core-words
+
+2026-12-05T23:03:58.0941486Z   repository: tharunekam/math-work
+2026-12-05T23:03:58.0943711Z   token: ***
+2026-12-05T23:03:58.0943871Z   ssh-strict: true
+2026-12-05T23:03:58.0944024Z   ssh-user: git
+2026-12-05T23:03:58.0944165Z   clean: true
+2026-12-05T23:03:58.0944324Z   sparse-checkout-cone-mode: true
+2026-12-05T23:03:58.0944520Z   fetch-depth: 1
+2026-12-05T23:03:58.0944667Z   fetch-tags: false
+2026-12-05T23:03:58.0944847Z   show-progress: true
+2026-12-05T23:03:58.0945012Z   lfs: false
+2026-12-05T23:03:58.0945147Z   submodules: false
+2026-12-05T23:03:58.0945299Z   set-safe-directory: true
+2026-12-05T23:03:58.0945488Z   allow-unsafe-pr-checkout: false
+2026-12-05T23:03:58.0945665Z env:
+2026-12-05T23:03:58.0945799Z   PYTHONUTF8: 1
+2026-12-05T23:03:58.0945946Z ##[endgroup]
+2026-12-05T23:03:58.1764225Z Syncing repository: tharunekam/math-work
+2026-12-05T23:03:58.1769244Z ##[group]Getting Git version info
+2026-12-05T23:03:58.1769607Z Working directory is 'D:\a\math-work\math-work\fleet'
+2026-12-05T23:03:58.2239223Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T23:03:58.2459059Z git version 2.56.1.windows.1
+2026-12-05T23:03:58.2487074Z ##[endgroup]
+2026-12-05T23:03:58.2496029Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\057ae845-0b07-445f-bcaa-7af16bc7f628\.gitconfig'
+2026-12-05T23:03:58.2512322Z Temporarily overriding HOME='D:\a\_temp\057ae845-0b07-445f-bcaa-7af16bc7f628' before making global git config changes
+2026-12-05T23:03:58.2512879Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T23:03:58.2520180Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\fleet
+2026-12-05T23:03:58.2750410Z ##[group]Initializing the repository
+2026-12-05T23:03:58.2757617Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\fleet
+2026-12-05T23:03:58.3015373Z Initialized empty Git repository in D:/a/math-work/math-work/fleet/.git/
+2026-12-05T23:03:58.3043200Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-05T23:03:58.3277614Z ##[endgroup]
+2026-12-05T23:03:58.3278066Z ##[group]Disabling automatic garbage collection
+2026-12-05T23:03:58.3284951Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-05T23:03:58.3507603Z ##[endgroup]
+2026-12-05T23:03:58.3508033Z ##[group]Setting up auth
+2026-12-05T23:03:58.3518346Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:03:58.3764947Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T23:03:58.7737882Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:03:58.7984461Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T23:03:59.2110358Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:03:59.2367670Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T23:03:59.6171354Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-05T23:03:59.6406329Z ##[endgroup]
+2026-12-05T23:03:59.6406647Z ##[group]Fetching the repository
+2026-12-05T23:03:59.6415534Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-05T23:04:00.2040585Z From https://github.com/tharunekam/math-work
+2026-12-05T23:04:00.2041245Z  * branch            b66cc279849f9b44be4df6cabb5a93cee97e99e9 -> FETCH_HEAD
+2026-12-05T23:04:00.2062464Z ##[endgroup]
+2026-12-05T23:04:00.2062826Z ##[group]Determining the checkout info
+2026-12-05T23:04:00.2064707Z ##[endgroup]
+2026-12-05T23:04:00.2065014Z ##[group]Setting up sparse checkout
+2026-12-05T23:04:00.2074451Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/checks research/math-fleet/workers/w50/runs/20261204-erdos132/finite research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/thirteen-ten-core-words
+2026-12-05T23:04:00.2419029Z ##[endgroup]
+2026-12-05T23:04:00.2419344Z ##[group]Checking out the ref
+2026-12-05T23:04:00.2427088Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-05T23:04:01.2768820Z Note: switching to 'b66cc279849f9b44be4df6cabb5a93cee97e99e9'.
+2026-12-05T23:04:01.2769144Z 
+2026-12-05T23:04:01.2769347Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T23:04:01.2769864Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T23:04:01.2770360Z state without impacting any branches by switching back to a branch.
+2026-12-05T23:04:01.2770647Z 
+2026-12-05T23:04:01.2770875Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T23:04:01.2771329Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T23:04:01.2771609Z 
+2026-12-05T23:04:01.2771711Z   git switch -c <new-branch-name>
+2026-12-05T23:04:01.2772081Z 
+2026-12-05T23:04:01.2772152Z Or undo this operation with:
+2026-12-05T23:04:01.2772276Z 
+2026-12-05T23:04:01.2772333Z   git switch -
+2026-12-05T23:04:01.2772423Z 
+2026-12-05T23:04:01.2772586Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T23:04:01.2772810Z 
+2026-12-05T23:04:01.2773596Z HEAD is now at b66cc27 Erdős 132: turn the nonzero incidence count into the positivity required by Lean (0 sorry)
+2026-12-05T23:04:01.2808826Z ##[endgroup]
+2026-12-05T23:04:01.3058361Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-05T23:04:01.3266106Z b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-05T23:04:01.3293021Z ##[group]Removing auth
+2026-12-05T23:04:01.3299105Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:04:01.3524666Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T23:04:01.7293467Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:04:01.7499150Z http.https://github.com/.extraheader
+2026-12-05T23:04:01.7524815Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T23:04:01.7754835Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T23:04:02.1361309Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:04:02.1588147Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T23:04:02.5255379Z ##[endgroup]
+2026-12-05T23:04:02.5450577Z ##[group]Run $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+2026-12-05T23:04:02.5451097Z [36;1m$archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"[0m
+2026-12-05T23:04:02.5451742Z [36;1mcurl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive[0m
+2026-12-05T23:04:02.5452345Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-05T23:04:02.5452673Z [36;1m$actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()[0m
+2026-12-05T23:04:02.5453199Z [36;1mif ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }[0m
+2026-12-05T23:04:02.5453687Z [36;1mWrite-Host "Verified release SHA256 $actual"[0m
+2026-12-05T23:04:02.5453981Z [36;1m7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6[0m
+2026-12-05T23:04:02.5454341Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-05T23:04:02.5454642Z [36;1m$native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"[0m
+2026-12-05T23:04:02.5454984Z [36;1m$native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-05T23:04:02.5455270Z [36;1m& "$native\lean.exe" --version[0m
+2026-12-05T23:04:02.5455503Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-05T23:04:02.5483904Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-05T23:04:02.5484169Z env:
+2026-12-05T23:04:02.5484309Z   PYTHONUTF8: 1
+2026-12-05T23:04:02.5484454Z ##[endgroup]
+2026-12-05T23:04:09.3329545Z Verified release SHA256 c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
+2026-12-05T23:04:33.1900413Z Everything is Ok
+2026-12-05T23:04:33.1901408Z 
+2026-12-05T23:04:33.1902468Z Folders: 624
+2026-12-05T23:04:33.1903324Z Files: 17502
+2026-12-05T23:04:33.1904701Z Size:       3214049530
+2026-12-05T23:04:33.1905016Z Compressed: 842456015
+2026-12-05T23:04:33.2584692Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T23:04:33.2903639Z ##[group]Run python evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-full-word-census.py
+2026-12-05T23:04:33.2904447Z [36;1mpython evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-full-word-census.py[0m
+2026-12-05T23:04:33.2904917Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-05T23:04:33.2936436Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-05T23:04:33.2936703Z env:
+2026-12-05T23:04:33.2936849Z   PYTHONUTF8: 1
+2026-12-05T23:04:33.2937009Z ##[endgroup]
+2026-12-05T23:04:34.8509430Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T23:04:34.8758394Z b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-05T23:04:35.7206657Z + lean -j1 -o ExtensionCensusCore.olean ExtensionCensusCore.lean
+2026-12-05T23:04:35.7254164Z fd01c37e42a7f532cab200508bc583e4cc5d0aa5329048f7ccd58b49fc34f948  ExtensionCensusCore.lean
+2026-12-05T23:04:35.7514555Z Axiom audit passed for ExtensionCensusCore.lean
+2026-12-05T23:04:41.7536454Z + lean -j1 -o ChunkFrequency.olean ChunkFrequency.lean
+2026-12-05T23:04:41.7537281Z c30a2e9b9cd038f02f7d964ab825456522f1cd7db5f9ef10418e7c2e3c7eb7c6  ChunkFrequency.lean
+2026-12-05T23:04:41.7537988Z 'Erdos132.ChunkFrequency.lookup_correct' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:41.7538619Z 'Erdos132.ChunkFrequency.fast_correct' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:41.7539220Z 'Erdos132.ChunkFrequency.fast_rare_eq' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:41.7539793Z 'Erdos132.ChunkFrequency.three_sound' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:41.7842875Z Axiom audit passed for ChunkFrequency.lean
+2026-12-05T23:04:43.3424583Z + lean -j1 -o WordFrequency003.olean WordFrequency003.lean
+2026-12-05T23:04:43.3475095Z + lean -j1 -o WordFrequency001.olean WordFrequency001.lean
+2026-12-05T23:04:43.3476723Z feffa11bb8c8299677e54ec81c9546040372f6541869d8d9944fe32f476f0c17  WordFrequency003.lean
+2026-12-05T23:04:43.3477662Z 'Erdos132.WordFrequency.WordFrequency003.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:43.3479852Z ffbe5b3ffb3eda5fada9a0ee650831843e7fdd50d746abf725a9bf50422a557d  WordFrequency001.lean
+2026-12-05T23:04:43.3486399Z 'Erdos132.WordFrequency.WordFrequency001.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:43.3488684Z + lean -j1 -o WordFrequency002.olean WordFrequency002.lean
+2026-12-05T23:04:43.3490481Z 9c495f52d1f08b86e648d140af2fa5e97e9e7daa523a98befebdc261680323f2  WordFrequency002.lean
+2026-12-05T23:04:43.3491866Z 'Erdos132.WordFrequency.WordFrequency002.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:43.3724696Z + lean -j1 -o WordFrequency000.olean WordFrequency000.lean
+2026-12-05T23:04:43.3725453Z 6a8daef15cb21dadabdb64b7dbfd3fd71519086757e6171f1276555878dd8f45  WordFrequency000.lean
+2026-12-05T23:04:43.3726300Z 'Erdos132.WordFrequency.WordFrequency000.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:43.3890514Z Axiom audit passed for WordFrequency003.lean
+2026-12-05T23:04:43.3893437Z Axiom audit passed for WordFrequency001.lean
+2026-12-05T23:04:43.3896099Z Axiom audit passed for WordFrequency002.lean
+2026-12-05T23:04:43.4083556Z Axiom audit passed for WordFrequency000.lean
+2026-12-05T23:04:44.8708729Z + lean -j1 -o WordFrequency005.olean WordFrequency005.lean
+2026-12-05T23:04:44.8721446Z 8a91b4af8f78082e0fe761b08aa5c7ff7cf1598a0caf174d693d1c0396b365f1  WordFrequency005.lean
+2026-12-05T23:04:44.8722500Z 'Erdos132.WordFrequency.WordFrequency005.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:44.8743709Z + lean -j1 -o WordFrequency004.olean WordFrequency004.lean
+2026-12-05T23:04:44.8744395Z + lean -j1 -o WordFrequency007.olean WordFrequency007.lean
+2026-12-05T23:04:44.8756538Z ec0f0226d8824cc6c5ccae8aae22763e3ab4e3b7206b5546b224f30860707f45  WordFrequency004.lean
+2026-12-05T23:04:44.8760070Z 'Erdos132.WordFrequency.WordFrequency004.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:44.8769372Z 591b09e261f55af4d35d02a61ab5ff732b7b4c4aacfc7cada6686cbd584af342  WordFrequency007.lean
+2026-12-05T23:04:44.8770290Z 'Erdos132.WordFrequency.WordFrequency007.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:44.9012806Z + lean -j1 -o WordFrequency006.olean WordFrequency006.lean
+2026-12-05T23:04:44.9026514Z 3e215a8670ae94856021cf3b58a6c1c74731146f89c5800265d98ad4cf4bf96f  WordFrequency006.lean
+2026-12-05T23:04:44.9101457Z 'Erdos132.WordFrequency.WordFrequency006.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:44.9104839Z Axiom audit passed for WordFrequency005.lean
+2026-12-05T23:04:44.9107313Z Axiom audit passed for WordFrequency007.lean
+2026-12-05T23:04:44.9130573Z Axiom audit passed for WordFrequency004.lean
+2026-12-05T23:04:44.9353241Z Axiom audit passed for WordFrequency006.lean
+2026-12-05T23:04:46.4283280Z + lean -j1 -o WordFrequency010.olean WordFrequency010.lean
+2026-12-05T23:04:46.4297202Z 4b858740e483b898b6b0a9383c127339be117976598e0786e5874278ca140511  WordFrequency010.lean
+2026-12-05T23:04:46.4298060Z 'Erdos132.WordFrequency.WordFrequency010.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:46.4298871Z + lean -j1 -o WordFrequency009.olean WordFrequency009.lean
+2026-12-05T23:04:46.4306539Z 28332fe6a7e46df69be95f16fd197e10812b8b3664d7538f6ddc06d82d5b4034  WordFrequency009.lean
+2026-12-05T23:04:46.4317841Z 'Erdos132.WordFrequency.WordFrequency009.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:46.4433151Z + lean -j1 -o WordFrequency008.olean WordFrequency008.lean
+2026-12-05T23:04:46.4433916Z 47da2acc781f2077290b72c731f6d8f602c018743eecc3cacaf3b0fa1aed22e5  WordFrequency008.lean
+2026-12-05T23:04:46.4434839Z 'Erdos132.WordFrequency.WordFrequency008.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:46.4707109Z Axiom audit passed for WordFrequency010.lean
+2026-12-05T23:04:46.4709607Z Axiom audit passed for WordFrequency009.lean
+2026-12-05T23:04:46.4840282Z Axiom audit passed for WordFrequency008.lean
+2026-12-05T23:04:46.4971554Z + lean -j1 -o WordFrequency011.olean WordFrequency011.lean
+2026-12-05T23:04:46.4983088Z 9d75af17b3c2b563f42a23ee5f6bfbcda7ed148738299a00f0ae740f27efa6a9  WordFrequency011.lean
+2026-12-05T23:04:46.5013459Z 'Erdos132.WordFrequency.WordFrequency011.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:46.5324891Z Axiom audit passed for WordFrequency011.lean
+2026-12-05T23:04:47.9892976Z + lean -j1 -o WordFrequency012.olean WordFrequency012.lean
+2026-12-05T23:04:47.9893855Z + lean -j1 -o WordFrequency013.olean WordFrequency013.lean
+2026-12-05T23:04:47.9894601Z + lean -j1 -o WordFrequency014.olean WordFrequency014.lean
+2026-12-05T23:04:47.9895219Z 2b7d4f49eb3d4dbc1b3038e35d84589e02d8e05d2761290a43e69212db93fada  WordFrequency013.lean
+2026-12-05T23:04:47.9896752Z 'Erdos132.WordFrequency.WordFrequency013.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:47.9902145Z f097df8d31abde72ab475233a51f17ab64a1a2eaaf532280220cba14b5d5de32  WordFrequency012.lean
+2026-12-05T23:04:47.9908027Z c2b0a1117e36a057a351135f0c5e58cdda05293000bb84294a1cf98f29b35f0d  WordFrequency014.lean
+2026-12-05T23:04:47.9908851Z 'Erdos132.WordFrequency.WordFrequency014.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:47.9909665Z 'Erdos132.WordFrequency.WordFrequency012.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:48.0341463Z Axiom audit passed for WordFrequency013.lean
+2026-12-05T23:04:48.0345093Z Axiom audit passed for WordFrequency014.lean
+2026-12-05T23:04:48.0345577Z Axiom audit passed for WordFrequency012.lean
+2026-12-05T23:04:48.0655497Z + lean -j1 -o WordFrequency015.olean WordFrequency015.lean
+2026-12-05T23:04:48.0670295Z 74a366295b7110b9fa96a6241e8272a568074fd395820fc7617166c68f857322  WordFrequency015.lean
+2026-12-05T23:04:48.0955707Z 'Erdos132.WordFrequency.WordFrequency015.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:48.1046548Z Axiom audit passed for WordFrequency015.lean
+2026-12-05T23:04:49.5458401Z + lean -j1 -o WordFrequency018.olean WordFrequency018.lean
+2026-12-05T23:04:49.5459562Z + lean -j1 -o WordFrequency016.olean WordFrequency016.lean
+2026-12-05T23:04:49.5460848Z + lean -j1 -o WordFrequency017.olean WordFrequency017.lean
+2026-12-05T23:04:49.5461896Z 62dcba87b0aa2ee18c9b7a1f9bba5727e20aecfba97160f9a1e5cbf5d9ebb914  WordFrequency016.lean
+2026-12-05T23:04:49.5462703Z f4710caf1850de27e7d458aa1a4463485a1f61aa36e40cc551ddec648616c912  WordFrequency018.lean
+2026-12-05T23:04:49.5463952Z 'Erdos132.WordFrequency.WordFrequency018.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:49.5490491Z 'Erdos132.WordFrequency.WordFrequency016.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:49.5500915Z 116463b0e3856492bd62d4845288eecae947f1edc845c0ee4ffbaa96e4c6883f  WordFrequency017.lean
+2026-12-05T23:04:49.5502005Z 'Erdos132.WordFrequency.WordFrequency017.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:49.5887360Z Axiom audit passed for WordFrequency018.lean
+2026-12-05T23:04:49.5887936Z Axiom audit passed for WordFrequency016.lean
+2026-12-05T23:04:49.5889677Z Axiom audit passed for WordFrequency017.lean
+2026-12-05T23:04:49.6049031Z + lean -j1 -o WordFrequency019.olean WordFrequency019.lean
+2026-12-05T23:04:49.6057583Z d15d6f50a0d32508ca1c33e96b32a4cf7d3cf5741fb619dfd06f2e55a0f197a5  WordFrequency019.lean
+2026-12-05T23:04:49.6059172Z 'Erdos132.WordFrequency.WordFrequency019.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:49.6454171Z Axiom audit passed for WordFrequency019.lean
+2026-12-05T23:04:51.0770312Z + lean -j1 -o WordFrequency020.olean WordFrequency020.lean
+2026-12-05T23:04:51.0784174Z 7b3c6d167df1580f166ccb47e5034598d3c904b1fa9434071ac8afd0a31872ba  WordFrequency020.lean
+2026-12-05T23:04:51.0785137Z 'Erdos132.WordFrequency.WordFrequency020.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:51.0787252Z + lean -j1 -o WordFrequency021.olean WordFrequency021.lean
+2026-12-05T23:04:51.0788253Z 8d115d48b1c36ce996a99023bbb2dfdf0fdeb95235e02077b844c7ec65bc0dbd  WordFrequency021.lean
+2026-12-05T23:04:51.0796668Z 'Erdos132.WordFrequency.WordFrequency021.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:51.0806071Z + lean -j1 -o WordFrequency022.olean WordFrequency022.lean
+2026-12-05T23:04:51.0808539Z ae63a6d6f2d4e40ae1f5fd6d2e71bc5e50a267666a33a383cba21cce4d4f91f0  WordFrequency022.lean
+2026-12-05T23:04:51.0817436Z 'Erdos132.WordFrequency.WordFrequency022.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:51.1086128Z + lean -j1 -o WordFrequency023.olean WordFrequency023.lean
+2026-12-05T23:04:51.1099107Z 59c5ef00bc4fede906d75bf09cc20ef7f70e74c31bb7b10cafd42de35a098f74  WordFrequency023.lean
+2026-12-05T23:04:51.1101591Z 'Erdos132.WordFrequency.WordFrequency023.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:51.1159829Z Axiom audit passed for WordFrequency020.lean
+2026-12-05T23:04:51.1163080Z Axiom audit passed for WordFrequency021.lean
+2026-12-05T23:04:51.1189418Z Axiom audit passed for WordFrequency022.lean
+2026-12-05T23:04:51.1441758Z Axiom audit passed for WordFrequency023.lean
+2026-12-05T23:04:52.5967073Z + lean -j1 -o WordFrequency025.olean WordFrequency025.lean
+2026-12-05T23:04:52.5979879Z 62f889781373e71e9be844fa649d6da0def754cf52b2ca21f14492d7063f4356  WordFrequency025.lean
+2026-12-05T23:04:52.6004083Z 'Erdos132.WordFrequency.WordFrequency025.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:52.6015309Z + lean -j1 -o WordFrequency024.olean WordFrequency024.lean
+2026-12-05T23:04:52.6016560Z db2af6937b22e067109dad0b796b43247118dbd005af7ed5aa89ed4889ac37f1  WordFrequency024.lean
+2026-12-05T23:04:52.6018681Z 'Erdos132.WordFrequency.WordFrequency024.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:52.6048277Z + lean -j1 -o WordFrequency027.olean WordFrequency027.lean
+2026-12-05T23:04:52.6058771Z 8b212be295bd7f58a0248588a5ed4b2a729e45dee1ee31ce00aac48307e3c1fa  WordFrequency027.lean
+2026-12-05T23:04:52.6269821Z 'Erdos132.WordFrequency.WordFrequency027.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:52.6271060Z + lean -j1 -o WordFrequency026.olean WordFrequency026.lean
+2026-12-05T23:04:52.6271752Z 1ce87be3c47d2f7243af66c55bcec47a208e933872b0db01ab4fa7632f522c5f  WordFrequency026.lean
+2026-12-05T23:04:52.6273059Z 'Erdos132.WordFrequency.WordFrequency026.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:52.6368669Z Axiom audit passed for WordFrequency025.lean
+2026-12-05T23:04:52.6371624Z Axiom audit passed for WordFrequency024.lean
+2026-12-05T23:04:52.6397947Z Axiom audit passed for WordFrequency027.lean
+2026-12-05T23:04:52.6650777Z Axiom audit passed for WordFrequency026.lean
+2026-12-05T23:04:54.1101404Z + lean -j1 -o WordFrequency031.olean WordFrequency031.lean
+2026-12-05T23:04:54.1111394Z fec0c1bd1e73367f67f2ef814d7a8e3323c731c12d4f270e982c125bdc1a153c  WordFrequency031.lean
+2026-12-05T23:04:54.1155313Z 'Erdos132.WordFrequency.WordFrequency031.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:54.1173686Z + lean -j1 -o WordFrequency029.olean WordFrequency029.lean
+2026-12-05T23:04:54.1185882Z b76f89672364772792d1c77dc01ee026eab214c66f133d9cfafde9d9ebd5113d  WordFrequency029.lean
+2026-12-05T23:04:54.1188068Z 'Erdos132.WordFrequency.WordFrequency029.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:54.1206981Z + lean -j1 -o WordFrequency030.olean WordFrequency030.lean
+2026-12-05T23:04:54.1216499Z df344bdbb892fe55e86eac9fd57b1d672ee37b04a60a5183501c0ca2fb66d98d  WordFrequency030.lean
+2026-12-05T23:04:54.1227719Z 'Erdos132.WordFrequency.WordFrequency030.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:54.1495037Z Axiom audit passed for WordFrequency031.lean
+2026-12-05T23:04:54.1523095Z Axiom audit passed for WordFrequency029.lean
+2026-12-05T23:04:54.1603860Z Axiom audit passed for WordFrequency030.lean
+2026-12-05T23:04:54.1605311Z + lean -j1 -o WordFrequency028.olean WordFrequency028.lean
+2026-12-05T23:04:54.1624227Z 8045df420e86c3e8fe6da7c58e33a1b45c972165aa7bdd9fdfdec441fe32c2ad  WordFrequency028.lean
+2026-12-05T23:04:54.1628082Z 'Erdos132.WordFrequency.WordFrequency028.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:54.1993433Z Axiom audit passed for WordFrequency028.lean
+2026-12-05T23:04:55.6403263Z + lean -j1 -o WordFrequency032.olean WordFrequency032.lean
+2026-12-05T23:04:55.6416317Z 6faa81f3ec52a1ed8c331e99b2455880eb7e0d673f7befc7d6a03a4acd7b2a9a  WordFrequency032.lean
+2026-12-05T23:04:55.6419279Z 'Erdos132.WordFrequency.WordFrequency032.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:55.6471210Z + lean -j1 -o WordFrequency033.olean WordFrequency033.lean
+2026-12-05T23:04:55.6479557Z 2a3c55a279f5f3fc45345bfef9a6c150da7b2588aae4772fb60d782a66e5dce9  WordFrequency033.lean
+2026-12-05T23:04:55.6485017Z 'Erdos132.WordFrequency.WordFrequency033.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:55.6495246Z + lean -j1 -o WordFrequency035.olean WordFrequency035.lean
+2026-12-05T23:04:55.6514547Z 11319a8a87e40d3a0b5fd416a9b5930ac83f847d244d358af3faf45732adda3a  WordFrequency035.lean
+2026-12-05T23:04:55.6516972Z 'Erdos132.WordFrequency.WordFrequency035.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:55.6702245Z + lean -j1 -o WordFrequency034.olean WordFrequency034.lean
+2026-12-05T23:04:55.6715306Z 538a54e945d522c1976d047de9433e821a39346caa2e599b438207a6323c0741  WordFrequency034.lean
+2026-12-05T23:04:55.6799454Z 'Erdos132.WordFrequency.WordFrequency034.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:55.6801561Z Axiom audit passed for WordFrequency032.lean
+2026-12-05T23:04:55.6805418Z Axiom audit passed for WordFrequency033.lean
+2026-12-05T23:04:55.6854887Z Axiom audit passed for WordFrequency035.lean
+2026-12-05T23:04:55.7062084Z Axiom audit passed for WordFrequency034.lean
+2026-12-05T23:04:57.1806183Z + lean -j1 -o WordFrequency036.olean WordFrequency036.lean
+2026-12-05T23:04:57.1808225Z + lean -j1 -o WordFrequency039.olean WordFrequency039.lean
+2026-12-05T23:04:57.1809230Z + lean -j1 -o WordFrequency037.olean WordFrequency037.lean
+2026-12-05T23:04:57.1809871Z d56b65b7be8ec11a6e2a9e8d1b86d1988d65d3e745c82b8257689ba3f7bbd8b4  WordFrequency036.lean
+2026-12-05T23:04:57.1810872Z 'Erdos132.WordFrequency.WordFrequency036.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:57.1811745Z 4ab7f2f401943769cf52f19ef59cd10a37bdcfc347547ec213f233ce6e718bfa  WordFrequency039.lean
+2026-12-05T23:04:57.1816364Z 'Erdos132.WordFrequency.WordFrequency039.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:57.1818396Z a379ee19b2f17331074ad7b8d2ea7a8131211751935cb2ef6dcb732cfacbed2d  WordFrequency037.lean
+2026-12-05T23:04:57.1819222Z 'Erdos132.WordFrequency.WordFrequency037.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:57.1971318Z + lean -j1 -o WordFrequency038.olean WordFrequency038.lean
+2026-12-05T23:04:57.1972147Z 72e0d020dcac55c18d137dc2763f0930b86995f999dec005c01018917da4ba64  WordFrequency038.lean
+2026-12-05T23:04:57.1979192Z 'Erdos132.WordFrequency.WordFrequency038.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:57.2241298Z Axiom audit passed for WordFrequency037.lean
+2026-12-05T23:04:57.2242068Z Axiom audit passed for WordFrequency036.lean
+2026-12-05T23:04:57.2243152Z Axiom audit passed for WordFrequency039.lean
+2026-12-05T23:04:57.2358507Z Axiom audit passed for WordFrequency038.lean
+2026-12-05T23:04:58.7802374Z + lean -j1 -o WordFrequency043.olean WordFrequency043.lean
+2026-12-05T23:04:58.7815074Z d9860d511d06562cdb7c6d5b10ca377a7e3aebac3830a1097fa7aaae51242bc1  WordFrequency043.lean
+2026-12-05T23:04:58.7816111Z 'Erdos132.WordFrequency.WordFrequency043.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:58.7861306Z + lean -j1 -o WordFrequency040.olean WordFrequency040.lean
+2026-12-05T23:04:58.7871152Z 1e549eb0d4c0b1ac5aea9564096babb357775b3a057b4b94760b6ce3538b54d7  WordFrequency040.lean
+2026-12-05T23:04:58.7881851Z 'Erdos132.WordFrequency.WordFrequency040.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:58.7882882Z + lean -j1 -o WordFrequency042.olean WordFrequency042.lean
+2026-12-05T23:04:58.7887210Z 7cbd7a3e5b50fcdfda327409c9d7a205ed3d2d2966aa7a14a4b6f18f7aee4208  WordFrequency042.lean
+2026-12-05T23:04:58.7892573Z 'Erdos132.WordFrequency.WordFrequency042.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:58.8037943Z + lean -j1 -o WordFrequency041.olean WordFrequency041.lean
+2026-12-05T23:04:58.8044440Z a458137e2abb249fc555878a4423767164d18286c5e3e200b222891141602b22  WordFrequency041.lean
+2026-12-05T23:04:58.8046662Z 'Erdos132.WordFrequency.WordFrequency041.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:04:58.8168294Z Axiom audit passed for WordFrequency043.lean
+2026-12-05T23:04:58.8277945Z Axiom audit passed for WordFrequency042.lean
+2026-12-05T23:04:58.8300340Z Axiom audit passed for WordFrequency040.lean
+2026-12-05T23:04:58.8434237Z Axiom audit passed for WordFrequency041.lean
+2026-12-05T23:05:00.2891879Z + lean -j1 -o WordFrequency047.olean WordFrequency047.lean
+2026-12-05T23:05:00.2905515Z d8bb77d31d5a97aab2db81337208f449950212ab82dcf879af58233c429e88fa  WordFrequency047.lean
+2026-12-05T23:05:00.2907218Z 'Erdos132.WordFrequency.WordFrequency047.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:00.3164133Z + lean -j1 -o WordFrequency044.olean WordFrequency044.lean
+2026-12-05T23:05:00.3177249Z 555e20a0e9f0798b4a5b79d4c1f226da7d417f8222585dc97b793adfa37b0416  WordFrequency044.lean
+2026-12-05T23:05:00.3270342Z 'Erdos132.WordFrequency.WordFrequency044.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:00.3277062Z Axiom audit passed for WordFrequency047.lean
+2026-12-05T23:05:00.3279998Z + lean -j1 -o WordFrequency046.olean WordFrequency046.lean
+2026-12-05T23:05:00.3285729Z 973541934a39c4c9e5b411aae9d0d33eb644f210e4c7c81c705caefec2a593b6  WordFrequency046.lean
+2026-12-05T23:05:00.3288881Z 'Erdos132.WordFrequency.WordFrequency046.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:00.3557706Z Axiom audit passed for WordFrequency044.lean
+2026-12-05T23:05:00.3661261Z Axiom audit passed for WordFrequency046.lean
+2026-12-05T23:05:00.4220063Z + lean -j1 -o WordFrequency045.olean WordFrequency045.lean
+2026-12-05T23:05:00.4220891Z 6f06c30e1f27ef13c84a72c15d2693fb4cea55b0b772cc552895617943e0e97d  WordFrequency045.lean
+2026-12-05T23:05:00.4234541Z 'Erdos132.WordFrequency.WordFrequency045.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:00.4689734Z Axiom audit passed for WordFrequency045.lean
+2026-12-05T23:05:01.8022417Z + lean -j1 -o WordFrequency049.olean WordFrequency049.lean
+2026-12-05T23:05:01.8023084Z + lean -j1 -o WordFrequency048.olean WordFrequency048.lean
+2026-12-05T23:05:01.8025141Z 5b06db03855fa65973b29c253798d7ce89a281352ce60fb727a8bea56b124640  WordFrequency049.lean
+2026-12-05T23:05:01.8025979Z dd95468a27eab4a4c553781fbf7577eafa474454e781570e86b5a65045509d48  WordFrequency048.lean
+2026-12-05T23:05:01.8026921Z 'Erdos132.WordFrequency.WordFrequency048.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:01.8027675Z 'Erdos132.WordFrequency.WordFrequency049.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:01.8033761Z + lean -j1 -o WordFrequency050.olean WordFrequency050.lean
+2026-12-05T23:05:01.8036794Z 6a4bf856fa0bfa51f1af70a0dd73de528bf0bf062037531becc2751a73e12afa  WordFrequency050.lean
+2026-12-05T23:05:01.8038936Z 'Erdos132.WordFrequency.WordFrequency050.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:01.8685377Z Axiom audit passed for WordFrequency048.lean
+2026-12-05T23:05:01.8686434Z Axiom audit passed for WordFrequency049.lean
+2026-12-05T23:05:01.8689428Z Axiom audit passed for WordFrequency050.lean
+2026-12-05T23:05:02.0108475Z + lean -j1 -o WordFrequency051.olean WordFrequency051.lean
+2026-12-05T23:05:02.0120600Z e2b071f569a263affde977990b0ad8c95d4fb5e4fe36adebccad9bd4c9914ec9  WordFrequency051.lean
+2026-12-05T23:05:02.0126960Z 'Erdos132.WordFrequency.WordFrequency051.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:02.0500742Z Axiom audit passed for WordFrequency051.lean
+2026-12-05T23:05:03.3502966Z + lean -j1 -o WordFrequency052.olean WordFrequency052.lean
+2026-12-05T23:05:03.3512429Z 260c7b6e315803ac13d4c8ae230b787d38a6c7422dd3e763edd67d4cd265dd21  WordFrequency052.lean
+2026-12-05T23:05:03.3518945Z 'Erdos132.WordFrequency.WordFrequency052.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:03.3528208Z + lean -j1 -o WordFrequency054.olean WordFrequency054.lean
+2026-12-05T23:05:03.3541818Z 8363d143f55ab79bc3276c06deac17688f55c42274b125d279b6b4191430eac3  WordFrequency054.lean
+2026-12-05T23:05:03.3707427Z 'Erdos132.WordFrequency.WordFrequency054.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:03.3735502Z + lean -j1 -o WordFrequency053.olean WordFrequency053.lean
+2026-12-05T23:05:03.3741827Z db505a7674889a6b6dc22eaa6cd44d26562e42b0894f66af5ffde3bf67a02080  WordFrequency053.lean
+2026-12-05T23:05:03.3751837Z 'Erdos132.WordFrequency.WordFrequency053.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:03.3897588Z Axiom audit passed for WordFrequency052.lean
+2026-12-05T23:05:03.3900008Z Axiom audit passed for WordFrequency054.lean
+2026-12-05T23:05:03.4085079Z Axiom audit passed for WordFrequency053.lean
+2026-12-05T23:05:03.5482994Z + lean -j1 -o WordFrequency055.olean WordFrequency055.lean
+2026-12-05T23:05:03.5492228Z 51ebf17680ffcacc13ab56bb0a038ebf1dfbff89434df9a1427e882052ecb3e4  WordFrequency055.lean
+2026-12-05T23:05:03.5494910Z 'Erdos132.WordFrequency.WordFrequency055.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:03.5878088Z Axiom audit passed for WordFrequency055.lean
+2026-12-05T23:05:04.9112764Z + lean -j1 -o WordFrequency056.olean WordFrequency056.lean
+2026-12-05T23:05:04.9123418Z 07484e3b91e562a80241a58f272cb199e6701c27f27f510106245cf513c2df09  WordFrequency056.lean
+2026-12-05T23:05:04.9127043Z 'Erdos132.WordFrequency.WordFrequency056.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:04.9135554Z + lean -j1 -o WordFrequency058.olean WordFrequency058.lean
+2026-12-05T23:05:04.9136194Z 8f68418965463cc7daeb272c5f47493fc4690d1f8c0b9d01124860918095e774  WordFrequency058.lean
+2026-12-05T23:05:04.9137048Z 'Erdos132.WordFrequency.WordFrequency058.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:04.9241051Z + lean -j1 -o WordFrequency057.olean WordFrequency057.lean
+2026-12-05T23:05:04.9241803Z 7ade38eb27b9e8a725b9168a7faecc303b6b16975c9b564f9e59f390b44975c7  WordFrequency057.lean
+2026-12-05T23:05:04.9242624Z 'Erdos132.WordFrequency.WordFrequency057.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:04.9582426Z Axiom audit passed for WordFrequency056.lean
+2026-12-05T23:05:04.9584063Z Axiom audit passed for WordFrequency058.lean
+2026-12-05T23:05:04.9596441Z Axiom audit passed for WordFrequency057.lean
+2026-12-05T23:05:05.1020744Z + lean -j1 -o WordFrequency059.olean WordFrequency059.lean
+2026-12-05T23:05:05.1021604Z 9fca4844bc06801db3a39ab3ebfccc53a20c280557f5154fc1736921f0da1ff7  WordFrequency059.lean
+2026-12-05T23:05:05.1022481Z 'Erdos132.WordFrequency.WordFrequency059.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:05.1395972Z Axiom audit passed for WordFrequency059.lean
+2026-12-05T23:05:06.4261284Z + lean -j1 -o WordFrequency062.olean WordFrequency062.lean
+2026-12-05T23:05:06.4275734Z 33d3c43df177d5db89821f3bbfdbee2f149331e2d8773a925486eb780e33cb02  WordFrequency062.lean
+2026-12-05T23:05:06.4278332Z 'Erdos132.WordFrequency.WordFrequency062.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:06.4334710Z + lean -j1 -o WordFrequency061.olean WordFrequency061.lean
+2026-12-05T23:05:06.4346446Z e07d647e152d8577168ad50116c801b0850a8fc85ecd58558bf49578654b8c30  WordFrequency061.lean
+2026-12-05T23:05:06.4348711Z 'Erdos132.WordFrequency.WordFrequency061.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:06.4500950Z + lean -j1 -o WordFrequency060.olean WordFrequency060.lean
+2026-12-05T23:05:06.4513749Z 7681cd97cf14ca10e0d7f72447f2228a31250931854605f293159eeb9bee4703  WordFrequency060.lean
+2026-12-05T23:05:06.4522769Z 'Erdos132.WordFrequency.WordFrequency060.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:06.4653450Z Axiom audit passed for WordFrequency062.lean
+2026-12-05T23:05:06.4694310Z Axiom audit passed for WordFrequency061.lean
+2026-12-05T23:05:06.4859036Z Axiom audit passed for WordFrequency060.lean
+2026-12-05T23:05:06.6170348Z + lean -j1 -o WordFrequency063.olean WordFrequency063.lean
+2026-12-05T23:05:06.6173147Z 93ed3e8299598b5160ae798104e0ce0e82911ca38e095b3773df35e3169f1adc  WordFrequency063.lean
+2026-12-05T23:05:06.6175579Z 'Erdos132.WordFrequency.WordFrequency063.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:06.6548642Z Axiom audit passed for WordFrequency063.lean
+2026-12-05T23:05:07.9259267Z + lean -j1 -o WordFrequency066.olean WordFrequency066.lean
+2026-12-05T23:05:07.9271991Z 943fcf2a85cae86c368bf50b9002534ee862a81a74c63559befd9debe066c07e  WordFrequency066.lean
+2026-12-05T23:05:07.9273022Z 'Erdos132.WordFrequency.WordFrequency066.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:07.9319991Z + lean -j1 -o WordFrequency065.olean WordFrequency065.lean
+2026-12-05T23:05:07.9329920Z + lean -j1 -o WordFrequency064.olean WordFrequency064.lean
+2026-12-05T23:05:07.9333374Z 2aeee2891fab3f87474ebb0ec17efb99087738687666377b30a2bc71421637be  WordFrequency065.lean
+2026-12-05T23:05:07.9341114Z 'Erdos132.WordFrequency.WordFrequency065.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:07.9343600Z 8bcaf2702f9ac7d789139a0ee45dce64919861ce04a8e499e5e2164f8773668e  WordFrequency064.lean
+2026-12-05T23:05:07.9366482Z 'Erdos132.WordFrequency.WordFrequency064.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:07.9662781Z Axiom audit passed for WordFrequency066.lean
+2026-12-05T23:05:07.9688451Z Axiom audit passed for WordFrequency065.lean
+2026-12-05T23:05:07.9723987Z Axiom audit passed for WordFrequency064.lean
+2026-12-05T23:05:08.1181400Z + lean -j1 -o WordFrequency067.olean WordFrequency067.lean
+2026-12-05T23:05:08.1182247Z afc78fe658b13f7778d8f6a59f2f42fe516887715f7c5af4e9df32d90ce0174a  WordFrequency067.lean
+2026-12-05T23:05:08.1183318Z 'Erdos132.WordFrequency.WordFrequency067.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:08.1550139Z Axiom audit passed for WordFrequency067.lean
+2026-12-05T23:05:09.4190820Z + lean -j1 -o WordFrequency068.olean WordFrequency068.lean
+2026-12-05T23:05:09.4197579Z + lean -j1 -o WordFrequency070.olean WordFrequency070.lean
+2026-12-05T23:05:09.4199383Z 54d55f4cd4218ed16caa626720135d8ebe746849bab8951b67a30300cc0b18be  WordFrequency068.lean
+2026-12-05T23:05:09.4200472Z 'Erdos132.WordFrequency.WordFrequency068.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:09.4204036Z c503e0e329496f1e8585cdac10955d83b30d6f7d954de78817c07ddc538063a3  WordFrequency070.lean
+2026-12-05T23:05:09.4206740Z 'Erdos132.WordFrequency.WordFrequency070.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:09.4245405Z + lean -j1 -o WordFrequency069.olean WordFrequency069.lean
+2026-12-05T23:05:09.4250092Z 5be2e9b2bdb14d2257edae2b344592f81c2500a1cc6e06980346a6a9d007d053  WordFrequency069.lean
+2026-12-05T23:05:09.4254608Z 'Erdos132.WordFrequency.WordFrequency069.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:09.4620918Z Axiom audit passed for WordFrequency070.lean
+2026-12-05T23:05:09.4621450Z Axiom audit passed for WordFrequency068.lean
+2026-12-05T23:05:09.4623831Z Axiom audit passed for WordFrequency069.lean
+2026-12-05T23:05:09.6691475Z + lean -j1 -o WordFrequency071.olean WordFrequency071.lean
+2026-12-05T23:05:09.6692524Z be8c7191135d0793d2b577d818a7c696d3ce656d527704ce8d55f122f539a11a  WordFrequency071.lean
+2026-12-05T23:05:09.6706641Z 'Erdos132.WordFrequency.WordFrequency071.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:09.7066448Z Axiom audit passed for WordFrequency071.lean
+2026-12-05T23:05:10.9359299Z + lean -j1 -o WordFrequency072.olean WordFrequency072.lean
+2026-12-05T23:05:10.9365096Z + lean -j1 -o WordFrequency073.olean WordFrequency073.lean
+2026-12-05T23:05:10.9366522Z 644abb9bd1bbac4a26f435ee3170a2ade679fbc7c2866e4dd4ed386bfd769f35  WordFrequency072.lean
+2026-12-05T23:05:10.9369016Z 'Erdos132.WordFrequency.WordFrequency072.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:10.9372866Z 951b5888d2e1b1f73aa9f6f23e45e4c4d853f6a9b523e3196f765e6b183660cf  WordFrequency073.lean
+2026-12-05T23:05:10.9375815Z 'Erdos132.WordFrequency.WordFrequency073.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:10.9549307Z + lean -j1 -o WordFrequency074.olean WordFrequency074.lean
+2026-12-05T23:05:10.9550037Z a091e14d4915b58e47804e55d990e5543af060af6952030e102afd0bffea28fd  WordFrequency074.lean
+2026-12-05T23:05:10.9553669Z 'Erdos132.WordFrequency.WordFrequency074.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:10.9806184Z Axiom audit passed for WordFrequency072.lean
+2026-12-05T23:05:10.9810686Z Axiom audit passed for WordFrequency073.lean
+2026-12-05T23:05:10.9952613Z Axiom audit passed for WordFrequency074.lean
+2026-12-05T23:05:11.1792816Z + lean -j1 -o WordFrequency075.olean WordFrequency075.lean
+2026-12-05T23:05:11.1794290Z 81ca2defad8c3f73bdf3d8967b5e3ba06fe90c1c173cb94d4ef37843d2344c61  WordFrequency075.lean
+2026-12-05T23:05:11.1795160Z 'Erdos132.WordFrequency.WordFrequency075.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:11.2168113Z Axiom audit passed for WordFrequency075.lean
+2026-12-05T23:05:12.4412948Z + lean -j1 -o WordFrequency077.olean WordFrequency077.lean
+2026-12-05T23:05:12.4428264Z 97ec74e04776fc51d5f2f62aaed0229646922177fbcb5f312e8e60f0baec6264  WordFrequency077.lean
+2026-12-05T23:05:12.4429291Z 'Erdos132.WordFrequency.WordFrequency077.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:12.4573420Z + lean -j1 -o WordFrequency078.olean WordFrequency078.lean
+2026-12-05T23:05:12.4583801Z + lean -j1 -o WordFrequency076.olean WordFrequency076.lean
+2026-12-05T23:05:12.4584631Z fec3a61253c8745195fd232890fee2eadb15002fedfa1fa2f873b220485301bf  WordFrequency078.lean
+2026-12-05T23:05:12.4596456Z 'Erdos132.WordFrequency.WordFrequency078.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:12.4597722Z 17d9eb9e8eb2442b701d5ab53293c9320c25410bed18716618dfc7bafd796342  WordFrequency076.lean
+2026-12-05T23:05:12.4598746Z 'Erdos132.WordFrequency.WordFrequency076.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:12.4777628Z Axiom audit passed for WordFrequency077.lean
+2026-12-05T23:05:12.4968657Z Axiom audit passed for WordFrequency076.lean
+2026-12-05T23:05:12.4979841Z Axiom audit passed for WordFrequency078.lean
+2026-12-05T23:05:12.7002121Z + lean -j1 -o WordFrequency079.olean WordFrequency079.lean
+2026-12-05T23:05:12.7002950Z 73394b87e36c8142cc85d4ed14343fb33b2d3aa42b17db9efa9b95d3d71590b9  WordFrequency079.lean
+2026-12-05T23:05:12.7008972Z 'Erdos132.WordFrequency.WordFrequency079.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:12.7383862Z Axiom audit passed for WordFrequency079.lean
+2026-12-05T23:05:13.9134985Z + lean -j1 -o WordFrequency081.olean WordFrequency081.lean
+2026-12-05T23:05:13.9148933Z 4889f2daad3f34a6f22c1a8d15edfffe50d43c739ecef428bdd2fd1084fa25b1  WordFrequency081.lean
+2026-12-05T23:05:13.9150035Z 'Erdos132.WordFrequency.WordFrequency081.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:13.9254349Z + lean -j1 -o WordFrequency080.olean WordFrequency080.lean
+2026-12-05T23:05:13.9264331Z + lean -j1 -o WordFrequency082.olean WordFrequency082.lean
+2026-12-05T23:05:13.9267666Z df62fdc79361b3c89fe0b3fe136054b093317879d867778f66856d0bc7845aae  WordFrequency080.lean
+2026-12-05T23:05:13.9283972Z 'Erdos132.WordFrequency.WordFrequency080.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:13.9286305Z 32e5a18b24295db3306fa540f58a621c842d56d561a8ee069222051e3d1e77de  WordFrequency082.lean
+2026-12-05T23:05:13.9287517Z 'Erdos132.WordFrequency.WordFrequency082.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:13.9510358Z Axiom audit passed for WordFrequency081.lean
+2026-12-05T23:05:13.9710264Z Axiom audit passed for WordFrequency080.lean
+2026-12-05T23:05:13.9712513Z Axiom audit passed for WordFrequency082.lean
+2026-12-05T23:05:14.2255265Z + lean -j1 -o WordFrequency083.olean WordFrequency083.lean
+2026-12-05T23:05:14.2256010Z 848abeb5bbc97b4319cbbd5fc521b76568afa07d87c74d33229d4044cfa188b2  WordFrequency083.lean
+2026-12-05T23:05:14.2257121Z 'Erdos132.WordFrequency.WordFrequency083.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:14.2642036Z Axiom audit passed for WordFrequency083.lean
+2026-12-05T23:05:15.3975157Z + lean -j1 -o WordFrequency085.olean WordFrequency085.lean
+2026-12-05T23:05:15.3976577Z + lean -j1 -o WordFrequency086.olean WordFrequency086.lean
+2026-12-05T23:05:15.3977595Z + lean -j1 -o WordFrequency084.olean WordFrequency084.lean
+2026-12-05T23:05:15.3978253Z 04b39046bfb4a47363b6f144b7cdc42e6dc3f326d937d421e78041ff563adf70  WordFrequency085.lean
+2026-12-05T23:05:15.3979849Z 'Erdos132.WordFrequency.WordFrequency085.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:15.3980695Z 3051baac4c0db9590b7e9516ba01584a1fc24d4ff10a3e607f588f69c8e10036  WordFrequency084.lean
+2026-12-05T23:05:15.3986536Z 'Erdos132.WordFrequency.WordFrequency084.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:15.3987620Z 91247631df2b03d3d34da67c97338547ff0e50a0f753dd0b908b512c099ba6d8  WordFrequency086.lean
+2026-12-05T23:05:15.3990584Z 'Erdos132.WordFrequency.WordFrequency086.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:15.4411873Z Axiom audit passed for WordFrequency085.lean
+2026-12-05T23:05:15.4414470Z Axiom audit passed for WordFrequency084.lean
+2026-12-05T23:05:15.4423355Z Axiom audit passed for WordFrequency086.lean
+2026-12-05T23:05:15.7291091Z + lean -j1 -o WordFrequency087.olean WordFrequency087.lean
+2026-12-05T23:05:15.7298137Z e1e59e2f77d6bb18cfeace178cea001ca6b330df3c18d787ad16cfa45264b254  WordFrequency087.lean
+2026-12-05T23:05:15.7299718Z 'Erdos132.WordFrequency.WordFrequency087.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:15.7678951Z Axiom audit passed for WordFrequency087.lean
+2026-12-05T23:05:16.8822879Z + lean -j1 -o WordFrequency090.olean WordFrequency090.lean
+2026-12-05T23:05:16.8834226Z 800a8b832d9437c241deec6615cab4b6fabaf589825b46d7ee114e9afee2e76a  WordFrequency090.lean
+2026-12-05T23:05:16.8835379Z 'Erdos132.WordFrequency.WordFrequency090.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:16.8838320Z + lean -j1 -o WordFrequency088.olean WordFrequency088.lean
+2026-12-05T23:05:16.8841802Z 7a60be4fd3e744defcfd63436218baa4cf1ecbe2dd03d13dbda53622122122a5  WordFrequency088.lean
+2026-12-05T23:05:16.8848473Z 'Erdos132.WordFrequency.WordFrequency088.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:16.9190897Z + lean -j1 -o WordFrequency089.olean WordFrequency089.lean
+2026-12-05T23:05:16.9203685Z 85e46613a445adc128d345ae412710aafee797207c1cd3d14cd7249e75b15b84  WordFrequency089.lean
+2026-12-05T23:05:16.9204764Z 'Erdos132.WordFrequency.WordFrequency089.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:16.9223893Z Axiom audit passed for WordFrequency090.lean
+2026-12-05T23:05:16.9236554Z Axiom audit passed for WordFrequency088.lean
+2026-12-05T23:05:16.9558002Z Axiom audit passed for WordFrequency089.lean
+2026-12-05T23:05:17.2434938Z + lean -j1 -o WordFrequency091.olean WordFrequency091.lean
+2026-12-05T23:05:17.2438249Z e97d3d9f7d55074e23d9439b37541b1abcf4238c3f93ef98f48fa2228c7fefc1  WordFrequency091.lean
+2026-12-05T23:05:17.2439329Z 'Erdos132.WordFrequency.WordFrequency091.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:17.2818881Z Axiom audit passed for WordFrequency091.lean
+2026-12-05T23:05:18.4044472Z + lean -j1 -o WordFrequency092.olean WordFrequency092.lean
+2026-12-05T23:05:18.4057722Z 36b8a65f751cab8ae88f92b8e5ac58d3b0dd54fb4e8caf54e2f85917cddedbd6  WordFrequency092.lean
+2026-12-05T23:05:18.4073235Z 'Erdos132.WordFrequency.WordFrequency092.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:18.4089363Z + lean -j1 -o WordFrequency094.olean WordFrequency094.lean
+2026-12-05T23:05:18.4090566Z 8b1742452a785e7d0d6e5b0b611de38d99f51145c1210b5342462ded87126cea  WordFrequency094.lean
+2026-12-05T23:05:18.4096183Z 'Erdos132.WordFrequency.WordFrequency094.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:18.4109728Z + lean -j1 -o WordFrequency093.olean WordFrequency093.lean
+2026-12-05T23:05:18.4205167Z b0541733e2d6db59a34072ff1ddf974b8db43a7128ce059623b1859b8d7ca4b6  WordFrequency093.lean
+2026-12-05T23:05:18.4434792Z 'Erdos132.WordFrequency.WordFrequency093.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:18.4450513Z Axiom audit passed for WordFrequency092.lean
+2026-12-05T23:05:18.4452592Z Axiom audit passed for WordFrequency094.lean
+2026-12-05T23:05:18.4468757Z Axiom audit passed for WordFrequency093.lean
+2026-12-05T23:05:18.7334853Z + lean -j1 -o WordFrequency095.olean WordFrequency095.lean
+2026-12-05T23:05:18.7340463Z 6f389aa08da4d361791daa565190cf7f82f2c164e483e4ce0009431664dc124d  WordFrequency095.lean
+2026-12-05T23:05:18.7354103Z 'Erdos132.WordFrequency.WordFrequency095.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:18.7708742Z Axiom audit passed for WordFrequency095.lean
+2026-12-05T23:05:19.8809714Z + lean -j1 -o WordFrequency098.olean WordFrequency098.lean
+2026-12-05T23:05:19.8818414Z + lean -j1 -o WordFrequency097.olean WordFrequency097.lean
+2026-12-05T23:05:19.8841026Z 54d01e425796281a0caabe04fe50c8ebe39ca077c60b6ecb9f5ec1e4a20b474c  WordFrequency098.lean
+2026-12-05T23:05:19.8841961Z 'Erdos132.WordFrequency.WordFrequency098.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:19.8845536Z cc41e136e9b01f17457ec8a764d1303d2e77967a0f71a1e4a6128ba647ea462e  WordFrequency097.lean
+2026-12-05T23:05:19.8850282Z 'Erdos132.WordFrequency.WordFrequency097.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:19.9006441Z + lean -j1 -o WordFrequency096.olean WordFrequency096.lean
+2026-12-05T23:05:19.9011842Z 0fa71dc1407b0a9358734f2d1d20c577f16258d8efc2c75935eb07dafae50267  WordFrequency096.lean
+2026-12-05T23:05:19.9012745Z 'Erdos132.WordFrequency.WordFrequency096.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:19.9252162Z Axiom audit passed for WordFrequency098.lean
+2026-12-05T23:05:19.9254673Z Axiom audit passed for WordFrequency097.lean
+2026-12-05T23:05:19.9387409Z Axiom audit passed for WordFrequency096.lean
+2026-12-05T23:05:20.2386398Z + lean -j1 -o WordFrequency099.olean WordFrequency099.lean
+2026-12-05T23:05:20.2397582Z 8626b57967fb00961910a43f652d8504d5af5b228e4fff12a70da8e7463bab2d  WordFrequency099.lean
+2026-12-05T23:05:20.2398555Z 'Erdos132.WordFrequency.WordFrequency099.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:20.2756927Z Axiom audit passed for WordFrequency099.lean
+2026-12-05T23:05:21.3731583Z + lean -j1 -o WordFrequency100.olean WordFrequency100.lean
+2026-12-05T23:05:21.3739743Z 51fef7ee993cf999e1f78d6d96bf04bcf982088963d2eb817de488c270931abe  WordFrequency100.lean
+2026-12-05T23:05:21.3743621Z 'Erdos132.WordFrequency.WordFrequency100.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:21.3753227Z + lean -j1 -o WordFrequency101.olean WordFrequency101.lean
+2026-12-05T23:05:21.3753985Z 62d434a006e34d290faa24b77ff271e5e1c9396ca483d05e9a760af5a5577956  WordFrequency101.lean
+2026-12-05T23:05:21.3755093Z 'Erdos132.WordFrequency.WordFrequency101.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:21.3957300Z + lean -j1 -o WordFrequency102.olean WordFrequency102.lean
+2026-12-05T23:05:21.3962196Z 806ebe5498d5483ac4d603efbd6b622a490952dcb4476dac78c462cc05d4f613  WordFrequency102.lean
+2026-12-05T23:05:21.3967993Z 'Erdos132.WordFrequency.WordFrequency102.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:21.4149343Z Axiom audit passed for WordFrequency101.lean
+2026-12-05T23:05:21.4152743Z Axiom audit passed for WordFrequency100.lean
+2026-12-05T23:05:21.4311421Z Axiom audit passed for WordFrequency102.lean
+2026-12-05T23:05:21.7509754Z + lean -j1 -o WordFrequency103.olean WordFrequency103.lean
+2026-12-05T23:05:21.7513163Z a394fbc9228b85f5c7e39cd2e10a2e60c8b1551387fac60ad94001724bd79878  WordFrequency103.lean
+2026-12-05T23:05:21.7514385Z 'Erdos132.WordFrequency.WordFrequency103.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:21.7882003Z Axiom audit passed for WordFrequency103.lean
+2026-12-05T23:05:22.8729815Z + lean -j1 -o WordFrequency106.olean WordFrequency106.lean
+2026-12-05T23:05:22.8730808Z + lean -j1 -o WordFrequency105.olean WordFrequency105.lean
+2026-12-05T23:05:22.8732130Z + lean -j1 -o WordFrequency104.olean WordFrequency104.lean
+2026-12-05T23:05:22.8733010Z d6c27f20c1261230a2b2c391a3a22a44d04f193d6e6fbf06e889f02d812a7684  WordFrequency106.lean
+2026-12-05T23:05:22.8733819Z 'Erdos132.WordFrequency.WordFrequency106.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:22.8735571Z acfb54d260c752320fa646a7ce03b58a223e3c83b4b661ba97352d6bb72ec7bc  WordFrequency104.lean
+2026-12-05T23:05:22.8742785Z 'Erdos132.WordFrequency.WordFrequency104.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:22.8743644Z 25e1366b93f628ec427d7749347f3ac0413ced7ada351a1809d1f49d3b0044d1  WordFrequency105.lean
+2026-12-05T23:05:22.8744440Z 'Erdos132.WordFrequency.WordFrequency105.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:22.9188874Z Axiom audit passed for WordFrequency105.lean
+2026-12-05T23:05:22.9194912Z Axiom audit passed for WordFrequency104.lean
+2026-12-05T23:05:22.9200092Z Axiom audit passed for WordFrequency106.lean
+2026-12-05T23:05:23.2923611Z + lean -j1 -o WordFrequency107.olean WordFrequency107.lean
+2026-12-05T23:05:23.2936848Z ceee554720cbcc93d051b250f1345009f9454094366225241e18274d292cb1cc  WordFrequency107.lean
+2026-12-05T23:05:23.2939491Z 'Erdos132.WordFrequency.WordFrequency107.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:23.3263542Z Axiom audit passed for WordFrequency107.lean
+2026-12-05T23:05:24.3770734Z + lean -j1 -o WordFrequency109.olean WordFrequency109.lean
+2026-12-05T23:05:24.3783377Z 3c544cd5ca4cdd59bb3f40496b55066b4b250e75d4fec50dbbdfca611f35ac60  WordFrequency109.lean
+2026-12-05T23:05:24.3784382Z 'Erdos132.WordFrequency.WordFrequency109.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:24.3893380Z + lean -j1 -o WordFrequency108.olean WordFrequency108.lean
+2026-12-05T23:05:24.3907555Z dcbb2fb76de2bd65e9e6d4ed7f6c901a8dbf665218f33a5e25bcdfb7eefc1457  WordFrequency108.lean
+2026-12-05T23:05:24.3911648Z 'Erdos132.WordFrequency.WordFrequency108.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:24.4046457Z + lean -j1 -o WordFrequency110.olean WordFrequency110.lean
+2026-12-05T23:05:24.4060007Z 3a4ded4e2715a16a3cf8be4091bccd12454380ccb8048171c97b19b83504030b  WordFrequency110.lean
+2026-12-05T23:05:24.4158237Z 'Erdos132.WordFrequency.WordFrequency110.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:24.4172658Z Axiom audit passed for WordFrequency109.lean
+2026-12-05T23:05:24.4303409Z Axiom audit passed for WordFrequency108.lean
+2026-12-05T23:05:24.4400948Z Axiom audit passed for WordFrequency110.lean
+2026-12-05T23:05:24.8489292Z + lean -j1 -o WordFrequency111.olean WordFrequency111.lean
+2026-12-05T23:05:24.8502214Z b0f15233fa5429d34c320740666dfe5230cae645441a4dea3990aab3cdca5c65  WordFrequency111.lean
+2026-12-05T23:05:24.8503175Z 'Erdos132.WordFrequency.WordFrequency111.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:24.8849113Z Axiom audit passed for WordFrequency111.lean
+2026-12-05T23:05:25.9014150Z + lean -j1 -o WordFrequency113.olean WordFrequency113.lean
+2026-12-05T23:05:25.9015343Z b958e0fe090e68a0151f79e4cd5c999ff9d46d8a9808990c9da3f0b81834460e  WordFrequency113.lean
+2026-12-05T23:05:25.9026456Z 'Erdos132.WordFrequency.WordFrequency113.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:25.9029259Z + lean -j1 -o WordFrequency114.olean WordFrequency114.lean
+2026-12-05T23:05:25.9039035Z 555da4f5e0bbc583ee7649c755a7e7e52d61367585bceaab95b9671df4cb4861  WordFrequency114.lean
+2026-12-05T23:05:25.9040246Z 'Erdos132.WordFrequency.WordFrequency114.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:25.9083965Z + lean -j1 -o WordFrequency112.olean WordFrequency112.lean
+2026-12-05T23:05:25.9096245Z 1397d6cdda16f4d3e8da9c53371dd49fe18599cf73f1c86093375ff7f299e85c  WordFrequency112.lean
+2026-12-05T23:05:25.9097251Z 'Erdos132.WordFrequency.WordFrequency112.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:25.9432977Z Axiom audit passed for WordFrequency114.lean
+2026-12-05T23:05:25.9433502Z Axiom audit passed for WordFrequency113.lean
+2026-12-05T23:05:25.9434187Z Axiom audit passed for WordFrequency112.lean
+2026-12-05T23:05:26.3971320Z + lean -j1 -o WordFrequency115.olean WordFrequency115.lean
+2026-12-05T23:05:26.3985065Z 84c5ad3af4b077b2cde52ca5984724f7aaef2212de395edd24168a5925da3ed4  WordFrequency115.lean
+2026-12-05T23:05:26.3987370Z 'Erdos132.WordFrequency.WordFrequency115.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:26.4347379Z Axiom audit passed for WordFrequency115.lean
+2026-12-05T23:05:27.3876467Z + lean -j1 -o WordFrequency116.olean WordFrequency116.lean
+2026-12-05T23:05:27.3877112Z + lean -j1 -o WordFrequency118.olean WordFrequency118.lean
+2026-12-05T23:05:27.3878408Z c4e176a33a2b167a5b978d39312b16caf03998c8e47d5185596fd8a43be0c965  WordFrequency116.lean
+2026-12-05T23:05:27.3879239Z 'Erdos132.WordFrequency.WordFrequency116.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:27.3890775Z 25b5ad23098b215cdf0cd5db31f6b4f299dfd2b1513aa05e3d22d934485136e3  WordFrequency118.lean
+2026-12-05T23:05:27.3894386Z 'Erdos132.WordFrequency.WordFrequency118.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:27.3902754Z + lean -j1 -o WordFrequency117.olean WordFrequency117.lean
+2026-12-05T23:05:27.3904162Z 03ad0b77d5cdba4a79241d87737b9a580a5fd668bdd5f9460e8357cb68bec2a7  WordFrequency117.lean
+2026-12-05T23:05:27.3904991Z 'Erdos132.WordFrequency.WordFrequency117.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:27.4386914Z Axiom audit passed for WordFrequency118.lean
+2026-12-05T23:05:27.4391234Z Axiom audit passed for WordFrequency116.lean
+2026-12-05T23:05:27.4392711Z Axiom audit passed for WordFrequency117.lean
+2026-12-05T23:05:27.9706190Z + lean -j1 -o WordFrequency119.olean WordFrequency119.lean
+2026-12-05T23:05:27.9719575Z 64f5b39185c591fe89573d30e2c1a3939fe7ca3c8bede397a158fa4b00b42478  WordFrequency119.lean
+2026-12-05T23:05:27.9720615Z 'Erdos132.WordFrequency.WordFrequency119.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:28.0205897Z Axiom audit passed for WordFrequency119.lean
+2026-12-05T23:05:28.8906726Z + lean -j1 -o WordFrequency120.olean WordFrequency120.lean
+2026-12-05T23:05:28.8919736Z e569c6d1f3d4af985593d5fd44f2c9a0054401a2517b28a2dc9b1b59fab545b4  WordFrequency120.lean
+2026-12-05T23:05:28.8921228Z 'Erdos132.WordFrequency.WordFrequency120.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:28.9163086Z + lean -j1 -o WordFrequency121.olean WordFrequency121.lean
+2026-12-05T23:05:28.9175902Z 91ced5446deeffdae6c27633b641f1cdbefd58c9d60f7a8280a0d01efdd14511  WordFrequency121.lean
+2026-12-05T23:05:28.9260388Z 'Erdos132.WordFrequency.WordFrequency121.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:28.9272559Z + lean -j1 -o WordFrequency122.olean WordFrequency122.lean
+2026-12-05T23:05:28.9273773Z d92b492e83d51534238716de8d155446da883d0245155e2cc5754e5baf2b1684  WordFrequency122.lean
+2026-12-05T23:05:28.9276221Z 'Erdos132.WordFrequency.WordFrequency122.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:28.9303348Z Axiom audit passed for WordFrequency120.lean
+2026-12-05T23:05:28.9515395Z Axiom audit passed for WordFrequency121.lean
+2026-12-05T23:05:28.9664167Z Axiom audit passed for WordFrequency122.lean
+2026-12-05T23:05:29.5666347Z + lean -j1 -o WordFrequency123.olean WordFrequency123.lean
+2026-12-05T23:05:29.5678056Z 0e591c5f1aa8c16b05e10060d8b8152a0ac2178c57795d7ae0981fd8c44dec66  WordFrequency123.lean
+2026-12-05T23:05:29.5691054Z 'Erdos132.WordFrequency.WordFrequency123.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:29.6089320Z Axiom audit passed for WordFrequency123.lean
+2026-12-05T23:05:30.3956392Z + lean -j1 -o WordFrequency125.olean WordFrequency125.lean
+2026-12-05T23:05:30.3968729Z 364b207fdf94c35896ec75ff1b47d62ededab570460263eb9d35fad86e7faef5  WordFrequency125.lean
+2026-12-05T23:05:30.3969709Z 'Erdos132.WordFrequency.WordFrequency125.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:30.4123035Z + lean -j1 -o WordFrequency124.olean WordFrequency124.lean
+2026-12-05T23:05:30.4123615Z + lean -j1 -o WordFrequency126.olean WordFrequency126.lean
+2026-12-05T23:05:30.4125606Z 3db57613d4a325ac832937bc7e564585d622b87edbd9855b5a596fa9260fae65  WordFrequency124.lean
+2026-12-05T23:05:30.4126487Z ac48b37011905688232cd46f4aa40233f2edddf94f6df3c0a87b61f66294bd36  WordFrequency126.lean
+2026-12-05T23:05:30.4127370Z 'Erdos132.WordFrequency.WordFrequency124.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:30.4135915Z 'Erdos132.WordFrequency.WordFrequency126.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:30.4343393Z Axiom audit passed for WordFrequency125.lean
+2026-12-05T23:05:30.4514052Z Axiom audit passed for WordFrequency126.lean
+2026-12-05T23:05:30.4515433Z Axiom audit passed for WordFrequency124.lean
+2026-12-05T23:05:31.1667054Z + lean -j1 -o WordFrequency127.olean WordFrequency127.lean
+2026-12-05T23:05:31.1682079Z 22f14db039d3792f3e18f8dd66707c5ab8c13cd263d880f33b7978a54f9c5238  WordFrequency127.lean
+2026-12-05T23:05:31.1683123Z 'Erdos132.WordFrequency.WordFrequency127.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:31.2086963Z Axiom audit passed for WordFrequency127.lean
+2026-12-05T23:05:31.8879390Z + lean -j1 -o WordFrequency128.olean WordFrequency128.lean
+2026-12-05T23:05:31.8880833Z + lean -j1 -o WordFrequency129.olean WordFrequency129.lean
+2026-12-05T23:05:31.8881591Z 3bca4b25163873ef43775555be57cbf95eb1efea3c9183ff22c2675ba5d2af97  WordFrequency129.lean
+2026-12-05T23:05:31.8888231Z 'Erdos132.WordFrequency.WordFrequency129.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:31.8889748Z ffb8c089e0bc1cc2c0e25e18a9ec9a6b2511b58884909c345f268376625691fe  WordFrequency128.lean
+2026-12-05T23:05:31.8893644Z 'Erdos132.WordFrequency.WordFrequency128.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:31.8932231Z + lean -j1 -o WordFrequency130.olean WordFrequency130.lean
+2026-12-05T23:05:31.8936682Z c29f71873f450d7fefd79b4871580060d468dad6e632afa7dd382500eb30fc1d  WordFrequency130.lean
+2026-12-05T23:05:31.8940601Z 'Erdos132.WordFrequency.WordFrequency130.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:31.9289733Z Axiom audit passed for WordFrequency128.lean
+2026-12-05T23:05:31.9324973Z Axiom audit passed for WordFrequency130.lean
+2026-12-05T23:05:31.9329189Z Axiom audit passed for WordFrequency129.lean
+2026-12-05T23:05:32.7683216Z + lean -j1 -o WordFrequency131.olean WordFrequency131.lean
+2026-12-05T23:05:32.7703663Z 79a38ae391d005a9392c566426eed61314132f3dbe496dc5521fd5979fadd56e  WordFrequency131.lean
+2026-12-05T23:05:32.8101437Z 'Erdos132.WordFrequency.WordFrequency131.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:32.8106600Z Axiom audit passed for WordFrequency131.lean
+2026-12-05T23:05:33.3839151Z + lean -j1 -o WordFrequency133.olean WordFrequency133.lean
+2026-12-05T23:05:33.3839846Z + lean -j1 -o WordFrequency132.olean WordFrequency132.lean
+2026-12-05T23:05:33.3840287Z + lean -j1 -o WordFrequency134.olean WordFrequency134.lean
+2026-12-05T23:05:33.3841853Z d96dfa8cc3f8d4754dfbd00c0bd979ad95c01900b03abf67c1da336feeb5fb91  WordFrequency133.lean
+2026-12-05T23:05:33.3843027Z 'Erdos132.WordFrequency.WordFrequency133.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:33.3844123Z 8419c9f5101d595184f6dd8611fc8625ea749b1e64438339cb4ef78b53a81e03  WordFrequency132.lean
+2026-12-05T23:05:33.3848920Z 'Erdos132.WordFrequency.WordFrequency132.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:33.3850589Z 16098adc8c97e275d0501e2098b6af38f5f4ded52ec0a6c78c491601e6dbca3d  WordFrequency134.lean
+2026-12-05T23:05:33.3851459Z 'Erdos132.WordFrequency.WordFrequency134.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:33.4248449Z Axiom audit passed for WordFrequency134.lean
+2026-12-05T23:05:33.4258344Z Axiom audit passed for WordFrequency133.lean
+2026-12-05T23:05:33.4262351Z Axiom audit passed for WordFrequency132.lean
+2026-12-05T23:05:34.3524521Z + lean -j1 -o WordFrequency135.olean WordFrequency135.lean
+2026-12-05T23:05:34.3538507Z f3fa044a7494376935f6e186f79823a56cf9c6ca1b24cce391b1ff1e3ed17e92  WordFrequency135.lean
+2026-12-05T23:05:34.3945559Z 'Erdos132.WordFrequency.WordFrequency135.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:34.3959518Z Axiom audit passed for WordFrequency135.lean
+2026-12-05T23:05:34.8809997Z + lean -j1 -o WordFrequency137.olean WordFrequency137.lean
+2026-12-05T23:05:34.8818921Z a6210f23e672a2096529c2fd029cb8c1b7193d7a1f1ce6e133bf5c87d41203dd  WordFrequency137.lean
+2026-12-05T23:05:34.8824455Z 'Erdos132.WordFrequency.WordFrequency137.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:34.8826703Z + lean -j1 -o WordFrequency138.olean WordFrequency138.lean
+2026-12-05T23:05:34.8827617Z 7af1604c058bfac82cf6c35aff9058b169579dc0392a030faea8795407952a7a  WordFrequency138.lean
+2026-12-05T23:05:34.8835104Z 'Erdos132.WordFrequency.WordFrequency138.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:34.8907317Z + lean -j1 -o WordFrequency136.olean WordFrequency136.lean
+2026-12-05T23:05:34.8918861Z 667d2bf029cb658603bb49fc87060fd97045fdc4a96febdd75385cc5aa4a5021  WordFrequency136.lean
+2026-12-05T23:05:34.9007706Z 'Erdos132.WordFrequency.WordFrequency136.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:34.9202822Z Axiom audit passed for WordFrequency137.lean
+2026-12-05T23:05:34.9216340Z Axiom audit passed for WordFrequency138.lean
+2026-12-05T23:05:34.9290372Z Axiom audit passed for WordFrequency136.lean
+2026-12-05T23:05:35.8879933Z + lean -j1 -o WordFrequency139.olean WordFrequency139.lean
+2026-12-05T23:05:35.8900176Z e8856b52deb87b6a37d7814029300d5f76e167af70f378dc1efb11c05d42c978  WordFrequency139.lean
+2026-12-05T23:05:35.9311219Z 'Erdos132.WordFrequency.WordFrequency139.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:35.9313952Z Axiom audit passed for WordFrequency139.lean
+2026-12-05T23:05:36.3759567Z + lean -j1 -o WordFrequency140.olean WordFrequency140.lean
+2026-12-05T23:05:36.3760355Z + lean -j1 -o WordFrequency142.olean WordFrequency142.lean
+2026-12-05T23:05:36.3761025Z + lean -j1 -o WordFrequency141.olean WordFrequency141.lean
+2026-12-05T23:05:36.3761716Z e484a57f7092b79a2272b019026675909342775483c351083e88f59af60f02b8  WordFrequency141.lean
+2026-12-05T23:05:36.3770981Z 'Erdos132.WordFrequency.WordFrequency141.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:36.3777458Z a53357b217a9825d1183e0aba5a9d5041bf2c3f8c97214a5391b8fdd059fce4b  WordFrequency140.lean
+2026-12-05T23:05:36.3778430Z 'Erdos132.WordFrequency.WordFrequency140.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:36.3779142Z 1cdd856843efbb07bcd2b021c2c24b54b1d279f9096a7949b3d4f3c6bfc61744  WordFrequency142.lean
+2026-12-05T23:05:36.3779828Z 'Erdos132.WordFrequency.WordFrequency142.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:36.4181800Z Axiom audit passed for WordFrequency140.lean
+2026-12-05T23:05:36.4196797Z Axiom audit passed for WordFrequency142.lean
+2026-12-05T23:05:36.4200145Z Axiom audit passed for WordFrequency141.lean
+2026-12-05T23:05:37.4095943Z + lean -j1 -o WordFrequency143.olean WordFrequency143.lean
+2026-12-05T23:05:37.4110821Z ea71fc15b3c40dd1fd1a39fe18fbe68abe1f174e41d15befcdbe2301ac77ee54  WordFrequency143.lean
+2026-12-05T23:05:37.4111935Z 'Erdos132.WordFrequency.WordFrequency143.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:37.4512344Z Axiom audit passed for WordFrequency143.lean
+2026-12-05T23:05:37.8730607Z + lean -j1 -o WordFrequency146.olean WordFrequency146.lean
+2026-12-05T23:05:37.8731834Z + lean -j1 -o WordFrequency145.olean WordFrequency145.lean
+2026-12-05T23:05:37.8738375Z eb979549dc79e4e5ba8622637f8b890016ef17ecfab2b8249a074cc3cc6417d3  WordFrequency146.lean
+2026-12-05T23:05:37.8740502Z 'Erdos132.WordFrequency.WordFrequency146.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:37.8741471Z f1adef50423ec47a78b610c7b859de151e67e28b68cfb16d090ff3f000ab9583  WordFrequency145.lean
+2026-12-05T23:05:37.8745268Z 'Erdos132.WordFrequency.WordFrequency145.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:37.8893275Z + lean -j1 -o WordFrequency144.olean WordFrequency144.lean
+2026-12-05T23:05:37.8905234Z e5b0adddadeac2d93df522949662efeb56ed963d2ed7deb2075be707b4046012  WordFrequency144.lean
+2026-12-05T23:05:37.8906318Z 'Erdos132.WordFrequency.WordFrequency144.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:37.9123455Z Axiom audit passed for WordFrequency145.lean
+2026-12-05T23:05:37.9147122Z Axiom audit passed for WordFrequency146.lean
+2026-12-05T23:05:37.9244669Z Axiom audit passed for WordFrequency144.lean
+2026-12-05T23:05:38.9385087Z + lean -j1 -o WordFrequency147.olean WordFrequency147.lean
+2026-12-05T23:05:38.9399819Z 647a5462cc539549aa08784b56b68894f8fded1ba96441b032d035588e7dbf5d  WordFrequency147.lean
+2026-12-05T23:05:38.9400934Z 'Erdos132.WordFrequency.WordFrequency147.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:38.9780730Z Axiom audit passed for WordFrequency147.lean
+2026-12-05T23:05:39.3536605Z + lean -j1 -o WordFrequency148.olean WordFrequency148.lean
+2026-12-05T23:05:39.3537953Z + lean -j1 -o WordFrequency149.olean WordFrequency149.lean
+2026-12-05T23:05:39.3540458Z 98bebdd5bd5c61c9984beade1cc98c17298e83a48091957617479ad25c547c55  WordFrequency148.lean
+2026-12-05T23:05:39.3543549Z 'Erdos132.WordFrequency.WordFrequency148.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:39.3547047Z 5db5aa13f7bc5a7fcf86c04966f542bb4af77fa7ebf4d064b376d49a6ad49c8d  WordFrequency149.lean
+2026-12-05T23:05:39.3556413Z 'Erdos132.WordFrequency.WordFrequency149.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:39.3916889Z Axiom audit passed for WordFrequency148.lean
+2026-12-05T23:05:39.3953582Z Axiom audit passed for WordFrequency149.lean
+2026-12-05T23:05:39.3954255Z + lean -j1 -o WordFrequency150.olean WordFrequency150.lean
+2026-12-05T23:05:39.3955212Z 8cadd3c99c7074500ba9f707f162e0554402ac606a60ef93f777ad385fd4d203  WordFrequency150.lean
+2026-12-05T23:05:39.3957317Z 'Erdos132.WordFrequency.WordFrequency150.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:39.4339251Z Axiom audit passed for WordFrequency150.lean
+2026-12-05T23:05:40.5129169Z + lean -j1 -o WordFrequency151.olean WordFrequency151.lean
+2026-12-05T23:05:40.5147465Z 7185f2c2cd33f7866da601914402af257c8d787c484fb99516aa970b7ecb980a  WordFrequency151.lean
+2026-12-05T23:05:40.5148525Z 'Erdos132.WordFrequency.WordFrequency151.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:40.5507507Z Axiom audit passed for WordFrequency151.lean
+2026-12-05T23:05:40.8602408Z + lean -j1 -o WordFrequency154.olean WordFrequency154.lean
+2026-12-05T23:05:40.8603392Z d9672553c4fa10c278d060780373dff59eb6ad8743155429f93d576851043cfe  WordFrequency154.lean
+2026-12-05T23:05:40.8617048Z 'Erdos132.WordFrequency.WordFrequency154.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:40.8640298Z + lean -j1 -o WordFrequency152.olean WordFrequency152.lean
+2026-12-05T23:05:40.8651052Z 3ae572ceabdf50821f9c8220626c8e22202af67a3d273fb913b7f5660d1cbb92  WordFrequency152.lean
+2026-12-05T23:05:40.8652631Z 'Erdos132.WordFrequency.WordFrequency152.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:40.8803413Z + lean -j1 -o WordFrequency153.olean WordFrequency153.lean
+2026-12-05T23:05:40.8811967Z 75200a64452a7976fe690d65725a594d43d8815e575b3ac232ed31d0db1fcc67  WordFrequency153.lean
+2026-12-05T23:05:40.8824492Z 'Erdos132.WordFrequency.WordFrequency153.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:40.8989022Z Axiom audit passed for WordFrequency154.lean
+2026-12-05T23:05:40.9002078Z Axiom audit passed for WordFrequency152.lean
+2026-12-05T23:05:40.9159251Z Axiom audit passed for WordFrequency153.lean
+2026-12-05T23:05:42.0427511Z + lean -j1 -o WordFrequency155.olean WordFrequency155.lean
+2026-12-05T23:05:42.0440694Z 08356c7634897c0430d4d0c87cfe75488e8ee23df8a37bcf53a1b161fdab26b1  WordFrequency155.lean
+2026-12-05T23:05:42.0800208Z 'Erdos132.WordFrequency.WordFrequency155.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:42.0825118Z Axiom audit passed for WordFrequency155.lean
+2026-12-05T23:05:42.3552167Z + lean -j1 -o WordFrequency156.olean WordFrequency156.lean
+2026-12-05T23:05:42.3566547Z d837e6056f30ee4d10dd242dce43da0d12cbdc5d3edfda31c6db8e92598a5d0b  WordFrequency156.lean
+2026-12-05T23:05:42.3569074Z 'Erdos132.WordFrequency.WordFrequency156.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:42.3570676Z + lean -j1 -o WordFrequency158.olean WordFrequency158.lean
+2026-12-05T23:05:42.3574186Z 3dd1ca05f955dbfb4fcbf54493eacf8fef95e43aa7b99bd1447823a4b9c5d72e  WordFrequency158.lean
+2026-12-05T23:05:42.3730173Z 'Erdos132.WordFrequency.WordFrequency158.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:42.3938801Z Axiom audit passed for WordFrequency158.lean
+2026-12-05T23:05:42.3949604Z Axiom audit passed for WordFrequency156.lean
+2026-12-05T23:05:42.4047304Z + lean -j1 -o WordFrequency157.olean WordFrequency157.lean
+2026-12-05T23:05:42.4059033Z 77682350de048eabdf99adf46cf1feb1de4d276e80335f4e7db1978e31c82b02  WordFrequency157.lean
+2026-12-05T23:05:42.4065183Z 'Erdos132.WordFrequency.WordFrequency157.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:42.4430934Z Axiom audit passed for WordFrequency157.lean
+2026-12-05T23:05:43.5588788Z + lean -j1 -o WordFrequency159.olean WordFrequency159.lean
+2026-12-05T23:05:43.5614958Z 639de1145c3c35e0bb65eceb156ed728746054114ca2b65ff07be4f8fa7040a8  WordFrequency159.lean
+2026-12-05T23:05:43.5987324Z 'Erdos132.WordFrequency.WordFrequency159.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:43.6001298Z Axiom audit passed for WordFrequency159.lean
+2026-12-05T23:05:43.8211479Z + lean -j1 -o WordFrequency161.olean WordFrequency161.lean
+2026-12-05T23:05:43.8212576Z 4ed6da2dbbf8442454ee27bc7a6ca1a46e7baed647cb53684e5ec2c4d3dac054  WordFrequency161.lean
+2026-12-05T23:05:43.8224086Z 'Erdos132.WordFrequency.WordFrequency161.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:43.8236522Z + lean -j1 -o WordFrequency160.olean WordFrequency160.lean
+2026-12-05T23:05:43.8237252Z f9e1d4279b7de6990339a2558bf68748b9bc23cfab501eb3a3ba8cf1be4d4ebf  WordFrequency160.lean
+2026-12-05T23:05:43.8238214Z 'Erdos132.WordFrequency.WordFrequency160.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:43.8661309Z Axiom audit passed for WordFrequency160.lean
+2026-12-05T23:05:43.8669296Z Axiom audit passed for WordFrequency161.lean
+2026-12-05T23:05:43.9079744Z + lean -j1 -o WordFrequency162.olean WordFrequency162.lean
+2026-12-05T23:05:43.9094400Z 24c59671430656f42aaf87386cb8b099371d30eae0fd08c23f24992c674e97c4  WordFrequency162.lean
+2026-12-05T23:05:43.9223605Z 'Erdos132.WordFrequency.WordFrequency162.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:43.9448324Z Axiom audit passed for WordFrequency162.lean
+2026-12-05T23:05:45.0861567Z + lean -j1 -o WordFrequency163.olean WordFrequency163.lean
+2026-12-05T23:05:45.0881466Z 195d554cfa569f705224b6f43c45fc1f163664bf432cc10c5add34eaf5da5f6a  WordFrequency163.lean
+2026-12-05T23:05:45.0882658Z 'Erdos132.WordFrequency.WordFrequency163.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:45.1259001Z Axiom audit passed for WordFrequency163.lean
+2026-12-05T23:05:45.3068425Z + lean -j1 -o WordFrequency164.olean WordFrequency164.lean
+2026-12-05T23:05:45.3073864Z da49ebe510ed191a759516dacde8ebe199774c8d2c4bcc39a6502dc45633dc4f  WordFrequency164.lean
+2026-12-05T23:05:45.3080356Z 'Erdos132.WordFrequency.WordFrequency164.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:45.3083878Z + lean -j1 -o WordFrequency165.olean WordFrequency165.lean
+2026-12-05T23:05:45.3093791Z ba62ad3f90e8c5e59ab95bc7a4d8cc7cd624e7088181fe3a3ee6c49ed12f38eb  WordFrequency165.lean
+2026-12-05T23:05:45.3094719Z 'Erdos132.WordFrequency.WordFrequency165.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:45.3448431Z Axiom audit passed for WordFrequency164.lean
+2026-12-05T23:05:45.3451143Z Axiom audit passed for WordFrequency165.lean
+2026-12-05T23:05:45.4610649Z + lean -j1 -o WordFrequency166.olean WordFrequency166.lean
+2026-12-05T23:05:45.4611418Z a365d2225cf131c30252de0bd9c6960b6cd2d93a1ee6718b163fd99d15fea0aa  WordFrequency166.lean
+2026-12-05T23:05:45.4621339Z 'Erdos132.WordFrequency.WordFrequency166.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:45.4979602Z Axiom audit passed for WordFrequency166.lean
+2026-12-05T23:05:46.5898479Z + lean -j1 -o WordFrequency167.olean WordFrequency167.lean
+2026-12-05T23:05:46.5913111Z 35d6c4650e2a6f36a4452d655073e7b5c01ebe462a72241d8ea7f799c250ea3f  WordFrequency167.lean
+2026-12-05T23:05:46.5916074Z 'Erdos132.WordFrequency.WordFrequency167.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:46.6287356Z Axiom audit passed for WordFrequency167.lean
+2026-12-05T23:05:46.8192826Z + lean -j1 -o WordFrequency168.olean WordFrequency168.lean
+2026-12-05T23:05:46.8206113Z 1ed1518b27b92f445b5ceb717ad9bca5c227dd3dd2f7e8ebfe4261d9777372f4  WordFrequency168.lean
+2026-12-05T23:05:46.8338776Z 'Erdos132.WordFrequency.WordFrequency168.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:46.8352062Z + lean -j1 -o WordFrequency169.olean WordFrequency169.lean
+2026-12-05T23:05:46.8508237Z 150a2f9c9382dbc9aaf9dc26faa392687cd1079b9635e04f2291291de1c06db6  WordFrequency169.lean
+2026-12-05T23:05:46.8509227Z 'Erdos132.WordFrequency.WordFrequency169.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:46.8581167Z Axiom audit passed for WordFrequency168.lean
+2026-12-05T23:05:46.8731873Z Axiom audit passed for WordFrequency169.lean
+2026-12-05T23:05:46.9722864Z + lean -j1 -o WordFrequency170.olean WordFrequency170.lean
+2026-12-05T23:05:46.9723583Z fdd25affe21f7b9384112e1299a93e2ec718ccd97251216f0462424b9f831cef  WordFrequency170.lean
+2026-12-05T23:05:46.9724419Z 'Erdos132.WordFrequency.WordFrequency170.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:47.0094664Z Axiom audit passed for WordFrequency170.lean
+2026-12-05T23:05:48.1260906Z + lean -j1 -o WordFrequency171.olean WordFrequency171.lean
+2026-12-05T23:05:48.1267388Z 6d2a4e4c95dd417ddfe76d86f2d147d48b48ac67abb889eecc2c8e8bd35a1431  WordFrequency171.lean
+2026-12-05T23:05:48.1283192Z 'Erdos132.WordFrequency.WordFrequency171.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:48.1658084Z Axiom audit passed for WordFrequency171.lean
+2026-12-05T23:05:48.2917597Z + lean -j1 -o WordFrequency173.olean WordFrequency173.lean
+2026-12-05T23:05:48.2920635Z 64c802cfddf6c9175d386ed65a8823404dad1e4ac7e35d215c24b3fbe05e8a54  WordFrequency173.lean
+2026-12-05T23:05:48.2929962Z 'Erdos132.WordFrequency.WordFrequency173.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:48.2937932Z + lean -j1 -o WordFrequency172.olean WordFrequency172.lean
+2026-12-05T23:05:48.2943785Z dae1c69f83b3d708eb6b0c4de97289b44a9c573866d052d59fc9e4eca377b4ef  WordFrequency172.lean
+2026-12-05T23:05:48.2946158Z 'Erdos132.WordFrequency.WordFrequency172.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:48.3334768Z Axiom audit passed for WordFrequency172.lean
+2026-12-05T23:05:48.3337689Z Axiom audit passed for WordFrequency173.lean
+2026-12-05T23:05:48.5227165Z + lean -j1 -o WordFrequency174.olean WordFrequency174.lean
+2026-12-05T23:05:48.5233500Z 58c75900a4f22aa5b176a88766be0654187b018b7216cbd3d1678fc868637abf  WordFrequency174.lean
+2026-12-05T23:05:48.5234887Z 'Erdos132.WordFrequency.WordFrequency174.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:48.5575464Z Axiom audit passed for WordFrequency174.lean
+2026-12-05T23:05:49.6464156Z + lean -j1 -o WordFrequency175.olean WordFrequency175.lean
+2026-12-05T23:05:49.6477600Z a0e5515ff8238de9f3b926828cde53af9dec02f52cf6b581097e00ac360b77ce  WordFrequency175.lean
+2026-12-05T23:05:49.6479838Z 'Erdos132.WordFrequency.WordFrequency175.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:49.6854173Z Axiom audit passed for WordFrequency175.lean
+2026-12-05T23:05:49.7671177Z + lean -j1 -o WordFrequency176.olean WordFrequency176.lean
+2026-12-05T23:05:49.7687379Z c8f150a8bdc03f618b3451775ecd58e0c980f5f85bcdabc3f9a26f3beb0192c8  WordFrequency176.lean
+2026-12-05T23:05:49.7737822Z 'Erdos132.WordFrequency.WordFrequency176.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:49.7807247Z + lean -j1 -o WordFrequency177.olean WordFrequency177.lean
+2026-12-05T23:05:49.7861717Z ae803df779ef79a56a036c543947bd78a4f4f73aa11b6039a26738284036e834  WordFrequency177.lean
+2026-12-05T23:05:49.8166366Z 'Erdos132.WordFrequency.WordFrequency177.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:49.8170847Z Axiom audit passed for WordFrequency176.lean
+2026-12-05T23:05:49.8207717Z Axiom audit passed for WordFrequency177.lean
+2026-12-05T23:05:50.0450532Z + lean -j1 -o WordFrequency178.olean WordFrequency178.lean
+2026-12-05T23:05:50.0451551Z 0e040b2092a097e580cf551805b2514c2d79fb1575ac74e1c5693c42df75b6e5  WordFrequency178.lean
+2026-12-05T23:05:50.0471432Z 'Erdos132.WordFrequency.WordFrequency178.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:50.0832974Z Axiom audit passed for WordFrequency178.lean
+2026-12-05T23:05:51.1532009Z + lean -j1 -o WordFrequency179.olean WordFrequency179.lean
+2026-12-05T23:05:51.1553145Z e83cd023270d517d9fa07bbfb04f880e3042a5589c5d9d7de0d72c6cef82bae4  WordFrequency179.lean
+2026-12-05T23:05:51.1555855Z 'Erdos132.WordFrequency.WordFrequency179.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:51.1932891Z Axiom audit passed for WordFrequency179.lean
+2026-12-05T23:05:51.2750582Z + lean -j1 -o WordFrequency181.olean WordFrequency181.lean
+2026-12-05T23:05:51.2766354Z 1e88f264d7e44d445c319f27ae9f1ed25270a11d230bae69d53a583aa6b437f8  WordFrequency181.lean
+2026-12-05T23:05:51.2768914Z 'Erdos132.WordFrequency.WordFrequency181.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:51.2791620Z + lean -j1 -o WordFrequency180.olean WordFrequency180.lean
+2026-12-05T23:05:51.2806087Z cfcf717794433ce0633e12b46aeace5925815a5eef7d077648dc00892296c99c  WordFrequency180.lean
+2026-12-05T23:05:51.3147493Z 'Erdos132.WordFrequency.WordFrequency180.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:51.3150313Z Axiom audit passed for WordFrequency181.lean
+2026-12-05T23:05:51.3152770Z Axiom audit passed for WordFrequency180.lean
+2026-12-05T23:05:51.5587892Z + lean -j1 -o WordFrequency182.olean WordFrequency182.lean
+2026-12-05T23:05:51.5595147Z 7731f6f4df8a45fa4c98b1d276111eb90502497da2fbd7a267baea11b97f4ea9  WordFrequency182.lean
+2026-12-05T23:05:51.5604260Z 'Erdos132.WordFrequency.WordFrequency182.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:51.5969757Z Axiom audit passed for WordFrequency182.lean
+2026-12-05T23:05:52.6869450Z + lean -j1 -o WordFrequency183.olean WordFrequency183.lean
+2026-12-05T23:05:52.6883710Z 28f061364f866cec1e1a9a3d7c55d38a8a7a14501602ead1c385fd4fd074fb3b  WordFrequency183.lean
+2026-12-05T23:05:52.6884762Z 'Erdos132.WordFrequency.WordFrequency183.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:52.7255687Z Axiom audit passed for WordFrequency183.lean
+2026-12-05T23:05:52.8007433Z + lean -j1 -o WordFrequency184.olean WordFrequency184.lean
+2026-12-05T23:05:52.8008297Z + lean -j1 -o WordFrequency185.olean WordFrequency185.lean
+2026-12-05T23:05:52.8014756Z 520c34993724f50792ef7f7d8c447ae73c818e2d4f9f1e29829ab188ef62eea1  WordFrequency185.lean
+2026-12-05T23:05:52.8016655Z 'Erdos132.WordFrequency.WordFrequency185.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:52.8020443Z ffe0cc5ce22931b21fea6d7c0f3d8873466f13abac886caf0315363007837096  WordFrequency184.lean
+2026-12-05T23:05:52.8023393Z 'Erdos132.WordFrequency.WordFrequency184.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:52.8439430Z Axiom audit passed for WordFrequency184.lean
+2026-12-05T23:05:52.8441553Z Axiom audit passed for WordFrequency185.lean
+2026-12-05T23:05:53.0743016Z + lean -j1 -o WordFrequency186.olean WordFrequency186.lean
+2026-12-05T23:05:53.0755284Z 4033371d056d411b0033ae715e711d795fab75c14b700d2ccfad0024d114cbf0  WordFrequency186.lean
+2026-12-05T23:05:53.0758393Z 'Erdos132.WordFrequency.WordFrequency186.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:53.1155509Z Axiom audit passed for WordFrequency186.lean
+2026-12-05T23:05:54.1889968Z + lean -j1 -o WordFrequency187.olean WordFrequency187.lean
+2026-12-05T23:05:54.1906340Z 916913ae3da67fd46572695be01e13dc88c3f3400fccab1a6e35e65032d25140  WordFrequency187.lean
+2026-12-05T23:05:54.1907416Z 'Erdos132.WordFrequency.WordFrequency187.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:54.2273631Z Axiom audit passed for WordFrequency187.lean
+2026-12-05T23:05:54.2754142Z + lean -j1 -o WordFrequency189.olean WordFrequency189.lean
+2026-12-05T23:05:54.2771280Z 126b25db0938c2eb36a18d56a90b04af1e11d06c344a2a899ff0d674a7d4df00  WordFrequency189.lean
+2026-12-05T23:05:54.2774331Z 'Erdos132.WordFrequency.WordFrequency189.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:54.2779487Z + lean -j1 -o WordFrequency188.olean WordFrequency188.lean
+2026-12-05T23:05:54.2799122Z 76921c750afc6a862dd5cb21a19ed38105118efc97d7310f7f847f7c4d63b493  WordFrequency188.lean
+2026-12-05T23:05:54.2907079Z 'Erdos132.WordFrequency.WordFrequency188.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:54.3152058Z Axiom audit passed for WordFrequency189.lean
+2026-12-05T23:05:54.3165487Z Axiom audit passed for WordFrequency188.lean
+2026-12-05T23:05:54.5971200Z + lean -j1 -o WordFrequency190.olean WordFrequency190.lean
+2026-12-05T23:05:54.5976677Z ab530c869fa730b7bcc1cd890d4e4a0244a293eec40fb844ba26e1c7d896d630  WordFrequency190.lean
+2026-12-05T23:05:54.5980565Z 'Erdos132.WordFrequency.WordFrequency190.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:54.6384871Z Axiom audit passed for WordFrequency190.lean
+2026-12-05T23:05:55.6964848Z + lean -j1 -o WordFrequency191.olean WordFrequency191.lean
+2026-12-05T23:05:55.6983558Z db246818a8750b9bb05cb04dbc179f193225769b9d32946f0ff39b1b638b9273  WordFrequency191.lean
+2026-12-05T23:05:55.7159950Z 'Erdos132.WordFrequency.WordFrequency191.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:55.7351279Z Axiom audit passed for WordFrequency191.lean
+2026-12-05T23:05:55.7782503Z + lean -j1 -o WordFrequency192.olean WordFrequency192.lean
+2026-12-05T23:05:55.7795021Z e4dc7c3d6adacaa81826233374bfb7a81aaed3e42b214050f8d5de44ecfc0333  WordFrequency192.lean
+2026-12-05T23:05:55.7837650Z 'Erdos132.WordFrequency.WordFrequency192.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:55.7851413Z + lean -j1 -o WordFrequency193.olean WordFrequency193.lean
+2026-12-05T23:05:55.8105171Z 2a8e58d40c8f6ac4e6914ab6af84596ccc8e201da26896797cad06cbf7e1d1e8  WordFrequency193.lean
+2026-12-05T23:05:55.8108130Z 'Erdos132.WordFrequency.WordFrequency193.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:55.8274347Z Axiom audit passed for WordFrequency192.lean
+2026-12-05T23:05:55.8303734Z Axiom audit passed for WordFrequency193.lean
+2026-12-05T23:05:56.0928777Z + lean -j1 -o WordFrequency194.olean WordFrequency194.lean
+2026-12-05T23:05:56.0935166Z e609fd09d8b7da673340f9567475a40ba46792c9a3af4f6705a850dc067c889b  WordFrequency194.lean
+2026-12-05T23:05:56.0936134Z 'Erdos132.WordFrequency.WordFrequency194.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:56.1322325Z Axiom audit passed for WordFrequency194.lean
+2026-12-05T23:05:57.2240376Z + lean -j1 -o WordFrequency195.olean WordFrequency195.lean
+2026-12-05T23:05:57.2254255Z 9f1d773263de7929b9b091e19cd6ecdbf71dea00b5ef821a7843165c82324a20  WordFrequency195.lean
+2026-12-05T23:05:57.2255281Z 'Erdos132.WordFrequency.WordFrequency195.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:57.2293207Z + lean -j1 -o WordFrequency197.olean WordFrequency197.lean
+2026-12-05T23:05:57.2305258Z 0614a62cf69eb9c1d2e28c6dfe18538c8084412cc8c5113660f4e30b063631f3  WordFrequency197.lean
+2026-12-05T23:05:57.2314209Z 'Erdos132.WordFrequency.WordFrequency197.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:57.2610873Z Axiom audit passed for WordFrequency195.lean
+2026-12-05T23:05:57.2623270Z + lean -j1 -o WordFrequency196.olean WordFrequency196.lean
+2026-12-05T23:05:57.2624510Z fc5c78ba0dc82e70622f093db1c6cc094b945049b003f48dccc1b3c1203125aa  WordFrequency196.lean
+2026-12-05T23:05:57.2627105Z 'Erdos132.WordFrequency.WordFrequency196.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:57.2636593Z Axiom audit passed for WordFrequency197.lean
+2026-12-05T23:05:57.2997482Z Axiom audit passed for WordFrequency196.lean
+2026-12-05T23:05:57.6183657Z + lean -j1 -o WordFrequency198.olean WordFrequency198.lean
+2026-12-05T23:05:57.6187374Z 7cf2ccab29adf016728072ec9978a26d496f3d56cba584449120d6a9f7615ec7  WordFrequency198.lean
+2026-12-05T23:05:57.6190377Z 'Erdos132.WordFrequency.WordFrequency198.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:57.6559386Z Axiom audit passed for WordFrequency198.lean
+2026-12-05T23:05:58.7226695Z + lean -j1 -o WordFrequency200.olean WordFrequency200.lean
+2026-12-05T23:05:58.7228706Z + lean -j1 -o WordFrequency201.olean WordFrequency201.lean
+2026-12-05T23:05:58.7229674Z + lean -j1 -o WordFrequency199.olean WordFrequency199.lean
+2026-12-05T23:05:58.7230576Z c807df610f3f560890c3aef0c65379dbdfd9042f374e6c3dee37afb853ba2246  WordFrequency200.lean
+2026-12-05T23:05:58.7231564Z 'Erdos132.WordFrequency.WordFrequency200.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:58.7232425Z eef13d6cda67a959e3a24eabacc6753836f6f00b95965ac80c44843ca28b72d7  WordFrequency201.lean
+2026-12-05T23:05:58.7233253Z 'Erdos132.WordFrequency.WordFrequency201.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:58.7237927Z 973b2e88b736fe51b6071245c49b2b1123cc89fafb46998878dfdf50a6d313ab  WordFrequency199.lean
+2026-12-05T23:05:58.7239150Z 'Erdos132.WordFrequency.WordFrequency199.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:58.7632985Z Axiom audit passed for WordFrequency200.lean
+2026-12-05T23:05:58.7645501Z Axiom audit passed for WordFrequency199.lean
+2026-12-05T23:05:58.7658209Z Axiom audit passed for WordFrequency201.lean
+2026-12-05T23:05:59.1271872Z + lean -j1 -o WordFrequency202.olean WordFrequency202.lean
+2026-12-05T23:05:59.1272665Z 93ce56f011edb9f2fa2c2e8e30453853fe77c8fc9153073dbd4d1c07be3dd8b7  WordFrequency202.lean
+2026-12-05T23:05:59.1276480Z 'Erdos132.WordFrequency.WordFrequency202.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:05:59.1670321Z Axiom audit passed for WordFrequency202.lean
+2026-12-05T23:06:00.2111751Z + lean -j1 -o WordFrequency205.olean WordFrequency205.lean
+2026-12-05T23:06:00.2124905Z b0bad472c2739e52b81ad5aa03e68b837035094420c8e94577d7f0e2111ee332  WordFrequency205.lean
+2026-12-05T23:06:00.2270394Z 'Erdos132.WordFrequency.WordFrequency205.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:00.2283300Z + lean -j1 -o WordFrequency203.olean WordFrequency203.lean
+2026-12-05T23:06:00.2284594Z 33b9dedcef5ccb2812afa597ee363b7fd7e25024955a4bda2f67e3837ab79ac6  WordFrequency203.lean
+2026-12-05T23:06:00.2286958Z 'Erdos132.WordFrequency.WordFrequency203.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:00.2333984Z + lean -j1 -o WordFrequency204.olean WordFrequency204.lean
+2026-12-05T23:06:00.2347801Z 319b81d667cd589a02f186f293fcc2bc77e6614e22f63fb8297d290706a79f10  WordFrequency204.lean
+2026-12-05T23:06:00.2392663Z 'Erdos132.WordFrequency.WordFrequency204.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:00.2500917Z Axiom audit passed for WordFrequency205.lean
+2026-12-05T23:06:00.2661002Z Axiom audit passed for WordFrequency203.lean
+2026-12-05T23:06:00.2676336Z Axiom audit passed for WordFrequency204.lean
+2026-12-05T23:06:00.6485126Z + lean -j1 -o WordFrequency206.olean WordFrequency206.lean
+2026-12-05T23:06:00.6498479Z f02586dd2d5ebc29cd6a000e34aa5e86a9864d63439c1687c3c0abe88751f2f4  WordFrequency206.lean
+2026-12-05T23:06:00.6500968Z 'Erdos132.WordFrequency.WordFrequency206.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:00.6845971Z Axiom audit passed for WordFrequency206.lean
+2026-12-05T23:06:01.6906821Z + lean -j1 -o WordFrequency209.olean WordFrequency209.lean
+2026-12-05T23:06:01.6919462Z 54bbded2dc5571b1d117de429f80cd33646059cc335631f6c330e6c722a2ba74  WordFrequency209.lean
+2026-12-05T23:06:01.6923720Z 'Erdos132.WordFrequency.WordFrequency209.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:01.6935326Z + lean -j1 -o WordFrequency207.olean WordFrequency207.lean
+2026-12-05T23:06:01.6955669Z 66afbd3b888d0a1912a9bcda753e283337d520b21768a8240bdc4867caf6f01d  WordFrequency207.lean
+2026-12-05T23:06:01.6956619Z 'Erdos132.WordFrequency.WordFrequency207.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:01.6958704Z + lean -j1 -o WordFrequency208.olean WordFrequency208.lean
+2026-12-05T23:06:01.6959723Z 6c429c63ca16a0eaf63b39181de4c7fd23804e0d42304728daf93c54ce2bf218  WordFrequency208.lean
+2026-12-05T23:06:01.6968699Z 'Erdos132.WordFrequency.WordFrequency208.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:01.7309537Z Axiom audit passed for WordFrequency209.lean
+2026-12-05T23:06:01.7323454Z Axiom audit passed for WordFrequency207.lean
+2026-12-05T23:06:01.7336511Z Axiom audit passed for WordFrequency208.lean
+2026-12-05T23:06:02.1664665Z + lean -j1 -o WordFrequency210.olean WordFrequency210.lean
+2026-12-05T23:06:02.1677932Z c5249aefa7f41328d0c96b14d2daf220c790aab68dbc87265222b45df4213976  WordFrequency210.lean
+2026-12-05T23:06:02.1678951Z 'Erdos132.WordFrequency.WordFrequency210.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:02.2036825Z Axiom audit passed for WordFrequency210.lean
+2026-12-05T23:06:03.1783646Z + lean -j1 -o WordFrequency211.olean WordFrequency211.lean
+2026-12-05T23:06:03.1796602Z 7bd939bd8b4405edd347b63de7aaf4652426f514313bac9fdd4610a7b9fd4928  WordFrequency211.lean
+2026-12-05T23:06:03.1797637Z 'Erdos132.WordFrequency.WordFrequency211.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:03.1825342Z + lean -j1 -o WordFrequency212.olean WordFrequency212.lean
+2026-12-05T23:06:03.1837530Z 249c069bc7231b2e763012a80a310750fec3116a4e0cb8e40e8d5b081240df16  WordFrequency212.lean
+2026-12-05T23:06:03.1840274Z 'Erdos132.WordFrequency.WordFrequency212.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:03.1924679Z + lean -j1 -o WordFrequency213.olean WordFrequency213.lean
+2026-12-05T23:06:03.1936967Z cd066906f9a061f10b29e73dd5ee3b11b2a83a2cf22eb880f2e99562fd0559e1  WordFrequency213.lean
+2026-12-05T23:06:03.2049783Z 'Erdos132.WordFrequency.WordFrequency213.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:03.2173862Z Axiom audit passed for WordFrequency211.lean
+2026-12-05T23:06:03.2178736Z Axiom audit passed for WordFrequency212.lean
+2026-12-05T23:06:03.2333012Z Axiom audit passed for WordFrequency213.lean
+2026-12-05T23:06:03.7066246Z + lean -j1 -o WordFrequency214.olean WordFrequency214.lean
+2026-12-05T23:06:03.7080947Z 108f432d6b5c104f997a737148e50ddfff28a36347541208916e24c3d5f9c25f  WordFrequency214.lean
+2026-12-05T23:06:03.7083730Z 'Erdos132.WordFrequency.WordFrequency214.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:03.7450169Z Axiom audit passed for WordFrequency214.lean
+2026-12-05T23:06:04.6630599Z + lean -j1 -o WordFrequency216.olean WordFrequency216.lean
+2026-12-05T23:06:04.6643883Z 7738e0d508e5f4c8077ffabc978ebdbc86e1413a76590e86c7626c698f894534  WordFrequency216.lean
+2026-12-05T23:06:04.6644944Z 'Erdos132.WordFrequency.WordFrequency216.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:04.6693320Z + lean -j1 -o WordFrequency215.olean WordFrequency215.lean
+2026-12-05T23:06:04.6705779Z 8379e5f4ba29ee4e5fae69e0c18cca4bda0808e920a89ce656848028cb0f0111  WordFrequency215.lean
+2026-12-05T23:06:04.6720712Z 'Erdos132.WordFrequency.WordFrequency215.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:04.6737698Z + lean -j1 -o WordFrequency217.olean WordFrequency217.lean
+2026-12-05T23:06:04.6740125Z 42a9c4a56628a8347663062589c4e58e3cf6b25d7f749c8356fdf611fb962e1c  WordFrequency217.lean
+2026-12-05T23:06:04.6910505Z 'Erdos132.WordFrequency.WordFrequency217.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:04.7026172Z Axiom audit passed for WordFrequency216.lean
+2026-12-05T23:06:04.7043894Z Axiom audit passed for WordFrequency215.lean
+2026-12-05T23:06:04.7089889Z Axiom audit passed for WordFrequency217.lean
+2026-12-05T23:06:05.2598895Z + lean -j1 -o WordFrequency218.olean WordFrequency218.lean
+2026-12-05T23:06:05.2616942Z c48b446e16ab10247ab8acb77714a2411a8802a08614fdee98f72477c9a90fe0  WordFrequency218.lean
+2026-12-05T23:06:05.2618101Z 'Erdos132.WordFrequency.WordFrequency218.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:05.2979165Z Axiom audit passed for WordFrequency218.lean
+2026-12-05T23:06:06.1721849Z + lean -j1 -o WordFrequency221.olean WordFrequency221.lean
+2026-12-05T23:06:06.1734315Z 2e3144181f471e48476090ba83c892e2c788878952929746b20964dc1bd864c0  WordFrequency221.lean
+2026-12-05T23:06:06.1735759Z 'Erdos132.WordFrequency.WordFrequency221.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:06.1756465Z + lean -j1 -o WordFrequency219.olean WordFrequency219.lean
+2026-12-05T23:06:06.1761471Z + lean -j1 -o WordFrequency220.olean WordFrequency220.lean
+2026-12-05T23:06:06.1771410Z c03baca036d57da07eb2d1e19c1efbafa2f1e8e333cf4987574b64439dd2454b  WordFrequency219.lean
+2026-12-05T23:06:06.1773263Z 'Erdos132.WordFrequency.WordFrequency219.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:06.1775001Z d558e8a310264d865861a946606d3f2aeaa31cc1284085361e15ca85cb19243f  WordFrequency220.lean
+2026-12-05T23:06:06.1931723Z 'Erdos132.WordFrequency.WordFrequency220.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:06.2127585Z Axiom audit passed for WordFrequency221.lean
+2026-12-05T23:06:06.2153977Z Axiom audit passed for WordFrequency219.lean
+2026-12-05T23:06:06.2155907Z Axiom audit passed for WordFrequency220.lean
+2026-12-05T23:06:06.8452361Z + lean -j1 -o WordFrequency222.olean WordFrequency222.lean
+2026-12-05T23:06:06.8469826Z d67a6f3b354a97a7abcc4caae757daff530507dde293806e2c0950a89cb8569e  WordFrequency222.lean
+2026-12-05T23:06:06.8470908Z 'Erdos132.WordFrequency.WordFrequency222.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:06.8871660Z Axiom audit passed for WordFrequency222.lean
+2026-12-05T23:06:07.6695652Z + lean -j1 -o WordFrequency223.olean WordFrequency223.lean
+2026-12-05T23:06:07.6710592Z edef8188e0276980b9d17c9d32ea78922c4ecdebecdd5baf40ff4c4f049a7fa3  WordFrequency223.lean
+2026-12-05T23:06:07.6711651Z 'Erdos132.WordFrequency.WordFrequency223.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:07.6731901Z + lean -j1 -o WordFrequency224.olean WordFrequency224.lean
+2026-12-05T23:06:07.6743732Z 798f2fda66317cd6aa8452022dc15732bac7c7063004ec5685b56a897eb92646  WordFrequency224.lean
+2026-12-05T23:06:07.6744839Z 'Erdos132.WordFrequency.WordFrequency224.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:07.6745638Z + lean -j1 -o WordFrequency225.olean WordFrequency225.lean
+2026-12-05T23:06:07.6746650Z 29eec855d791e6aadb0a606bbf46b749df9c3de0e4f086bcf28d3b93e81b213c  WordFrequency225.lean
+2026-12-05T23:06:07.6844431Z 'Erdos132.WordFrequency.WordFrequency225.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:07.7105205Z Axiom audit passed for WordFrequency223.lean
+2026-12-05T23:06:07.7119379Z Axiom audit passed for WordFrequency224.lean
+2026-12-05T23:06:07.7122464Z Axiom audit passed for WordFrequency225.lean
+2026-12-05T23:06:08.4631447Z + lean -j1 -o WordFrequency226.olean WordFrequency226.lean
+2026-12-05T23:06:08.4652612Z 2e5343d5c9098e529edfb53fb376751276ae9050c1f303c22c90c9e656968c1b  WordFrequency226.lean
+2026-12-05T23:06:08.4653642Z 'Erdos132.WordFrequency.WordFrequency226.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:08.5056913Z Axiom audit passed for WordFrequency226.lean
+2026-12-05T23:06:09.1545762Z + lean -j1 -o WordFrequency228.olean WordFrequency228.lean
+2026-12-05T23:06:09.1561255Z e3c53d4e225ad6f946460547f35486853eadb96657b9461d528b98378e62135c  WordFrequency228.lean
+2026-12-05T23:06:09.1587599Z 'Erdos132.WordFrequency.WordFrequency228.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:09.1599153Z + lean -j1 -o WordFrequency227.olean WordFrequency227.lean
+2026-12-05T23:06:09.1604504Z e8b4284e048896c52f163e0325a24bf2abbaf3d0cd8c787240f1ed2c541261e5  WordFrequency227.lean
+2026-12-05T23:06:09.1606944Z 'Erdos132.WordFrequency.WordFrequency227.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:09.1611747Z + lean -j1 -o WordFrequency229.olean WordFrequency229.lean
+2026-12-05T23:06:09.1615898Z 0cd45a14b40cdd5248d66d5fd33f10fed24fea0544cad85f739bd2b3303a9a8c  WordFrequency229.lean
+2026-12-05T23:06:09.1783697Z 'Erdos132.WordFrequency.WordFrequency229.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:09.1940870Z Axiom audit passed for WordFrequency228.lean
+2026-12-05T23:06:09.1943714Z Axiom audit passed for WordFrequency227.lean
+2026-12-05T23:06:09.1968796Z Axiom audit passed for WordFrequency229.lean
+2026-12-05T23:06:10.0678223Z + lean -j1 -o WordFrequency230.olean WordFrequency230.lean
+2026-12-05T23:06:10.0720355Z 4e64f6a20923921b5d734dbdcad60c59ad8092b9b515263b215838213bb30f1c  WordFrequency230.lean
+2026-12-05T23:06:10.1081329Z 'Erdos132.WordFrequency.WordFrequency230.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:10.1118294Z Axiom audit passed for WordFrequency230.lean
+2026-12-05T23:06:10.6563023Z + lean -j1 -o WordFrequency232.olean WordFrequency232.lean
+2026-12-05T23:06:10.6575419Z 6c749a206e70056848f5861f17d8d8072ef4904e463b2a62d82209bf9b85bc0c  WordFrequency232.lean
+2026-12-05T23:06:10.6582210Z 'Erdos132.WordFrequency.WordFrequency232.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:10.6586867Z + lean -j1 -o WordFrequency233.olean WordFrequency233.lean
+2026-12-05T23:06:10.6587889Z 8592a9d6a817d7d5c9f77fedb00bc2aacfab0fa47280cba18a5703f01761525a  WordFrequency233.lean
+2026-12-05T23:06:10.6590185Z 'Erdos132.WordFrequency.WordFrequency233.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:10.6643963Z + lean -j1 -o WordFrequency231.olean WordFrequency231.lean
+2026-12-05T23:06:10.6655394Z 7ef311cabf31244b2418ec3ea8993be22248248bd5500a7d607cdd1e16937f41  WordFrequency231.lean
+2026-12-05T23:06:10.6750554Z 'Erdos132.WordFrequency.WordFrequency231.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:10.6954989Z Axiom audit passed for WordFrequency232.lean
+2026-12-05T23:06:10.6967747Z Axiom audit passed for WordFrequency233.lean
+2026-12-05T23:06:10.6980030Z Axiom audit passed for WordFrequency231.lean
+2026-12-05T23:06:11.6330228Z + lean -j1 -o WordFrequency234.olean WordFrequency234.lean
+2026-12-05T23:06:11.6351985Z a43745a85df0ba6de8fdceb0bd37ea7c2eac5df7d71e3d0c406e9218860e565b  WordFrequency234.lean
+2026-12-05T23:06:11.6353071Z 'Erdos132.WordFrequency.WordFrequency234.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:11.6759965Z Axiom audit passed for WordFrequency234.lean
+2026-12-05T23:06:12.1213620Z + lean -j1 -o WordFrequency236.olean WordFrequency236.lean
+2026-12-05T23:06:12.1226296Z f8988e83f0050cb48cc35389a43cfc413f2169e142b62b30ab95e08b40da50f9  WordFrequency236.lean
+2026-12-05T23:06:12.1227306Z 'Erdos132.WordFrequency.WordFrequency236.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:12.1261692Z + lean -j1 -o WordFrequency237.olean WordFrequency237.lean
+2026-12-05T23:06:12.1277497Z 59f3086500099e302260b8c48f79262bd718ae615ee965ae5767cc4d3c61b35c  WordFrequency237.lean
+2026-12-05T23:06:12.1282191Z 'Erdos132.WordFrequency.WordFrequency237.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:12.1284460Z + lean -j1 -o WordFrequency235.olean WordFrequency235.lean
+2026-12-05T23:06:12.1289141Z 1902d5a5d672904f4bb9534afaadac70f43a098b282d47ce417bb116c188418e  WordFrequency235.lean
+2026-12-05T23:06:12.1294433Z 'Erdos132.WordFrequency.WordFrequency235.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:12.1580814Z Axiom audit passed for WordFrequency236.lean
+2026-12-05T23:06:12.1616604Z Axiom audit passed for WordFrequency237.lean
+2026-12-05T23:06:12.1629323Z Axiom audit passed for WordFrequency235.lean
+2026-12-05T23:06:13.1856491Z + lean -j1 -o WordFrequency238.olean WordFrequency238.lean
+2026-12-05T23:06:13.1875296Z 4196e12474559ff66f629ee083f1435dd68149318b24cdf80547b3fce86c9728  WordFrequency238.lean
+2026-12-05T23:06:13.2273753Z 'Erdos132.WordFrequency.WordFrequency238.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:13.2286569Z Axiom audit passed for WordFrequency238.lean
+2026-12-05T23:06:13.5897694Z + lean -j1 -o WordFrequency241.olean WordFrequency241.lean
+2026-12-05T23:06:13.5911668Z eda018fdb989785d816e25618d00947ade90e6db84851270e88b72355ab08769  WordFrequency241.lean
+2026-12-05T23:06:13.5914285Z 'Erdos132.WordFrequency.WordFrequency241.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:13.5973089Z + lean -j1 -o WordFrequency240.olean WordFrequency240.lean
+2026-12-05T23:06:13.5985017Z 14bab1814ee50363142a13320f7e7815e08f756464850430383170a0a10c9d7c  WordFrequency240.lean
+2026-12-05T23:06:13.5986687Z 'Erdos132.WordFrequency.WordFrequency240.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:13.6169058Z + lean -j1 -o WordFrequency239.olean WordFrequency239.lean
+2026-12-05T23:06:13.6181653Z 1983f454ba9105b7e5938fcc2e9d64dd5dd40465a1a979a33d62fba8f7cf52f3  WordFrequency239.lean
+2026-12-05T23:06:13.6271651Z 'Erdos132.WordFrequency.WordFrequency239.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:13.6274759Z Axiom audit passed for WordFrequency241.lean
+2026-12-05T23:06:13.6347208Z Axiom audit passed for WordFrequency240.lean
+2026-12-05T23:06:13.6513236Z Axiom audit passed for WordFrequency239.lean
+2026-12-05T23:06:14.7222221Z + lean -j1 -o WordFrequency242.olean WordFrequency242.lean
+2026-12-05T23:06:14.7235426Z bcce797302023bbe430d8d463f39eac5a52d9c11d293018a9e64b3e9573908fd  WordFrequency242.lean
+2026-12-05T23:06:14.7387880Z 'Erdos132.WordFrequency.WordFrequency242.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:14.7596298Z Axiom audit passed for WordFrequency242.lean
+2026-12-05T23:06:15.0849848Z + lean -j1 -o WordFrequency243.olean WordFrequency243.lean
+2026-12-05T23:06:15.0850854Z + lean -j1 -o WordFrequency244.olean WordFrequency244.lean
+2026-12-05T23:06:15.0852556Z 81eaf57e1ef50c254826b882fab26c0cabd1f5b8e549a93e838ca7ecba7f562e  WordFrequency244.lean
+2026-12-05T23:06:15.0853454Z 7ab2a9c9f4c8f1f5999cc813b1b3e2fdd4fe32e85ab8b2e39c618cfc77f0a849  WordFrequency243.lean
+2026-12-05T23:06:15.0859651Z 'Erdos132.WordFrequency.WordFrequency244.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:15.0861825Z 'Erdos132.WordFrequency.WordFrequency243.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:15.1057620Z + lean -j1 -o WordFrequency245.olean WordFrequency245.lean
+2026-12-05T23:06:15.1068050Z 7b55e2eefc8003b8f78889aa0fca809e37e0b36edcd2d098855d650e15cb3422  WordFrequency245.lean
+2026-12-05T23:06:15.1079267Z 'Erdos132.WordFrequency.WordFrequency245.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:15.1266847Z Axiom audit passed for WordFrequency243.lean
+2026-12-05T23:06:15.1271114Z Axiom audit passed for WordFrequency244.lean
+2026-12-05T23:06:15.1421061Z Axiom audit passed for WordFrequency245.lean
+2026-12-05T23:06:16.2188689Z + lean -j1 -o WordFrequency246.olean WordFrequency246.lean
+2026-12-05T23:06:16.2201173Z df9e0fc58ea49efe6b50c19bbb44683b42e113e36e0d070e3ebde038e28283d0  WordFrequency246.lean
+2026-12-05T23:06:16.2217367Z 'Erdos132.WordFrequency.WordFrequency246.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:16.2576304Z Axiom audit passed for WordFrequency246.lean
+2026-12-05T23:06:16.5638902Z + lean -j1 -o WordFrequency247.olean WordFrequency247.lean
+2026-12-05T23:06:16.5640047Z + lean -j1 -o WordFrequency249.olean WordFrequency249.lean
+2026-12-05T23:06:16.5645105Z 86a92a9d023f1b70c91748d323af00dc74dba010aa960bcb5ec59b8ecc6e9dfa  WordFrequency247.lean
+2026-12-05T23:06:16.5648821Z 'Erdos132.WordFrequency.WordFrequency247.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:16.5655037Z c2e2ac3661e91cfa08ce9210656c20363399e82ff7c803d6ade13bddb52c76b1  WordFrequency249.lean
+2026-12-05T23:06:16.5658931Z 'Erdos132.WordFrequency.WordFrequency249.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:16.5750634Z + lean -j1 -o WordFrequency248.olean WordFrequency248.lean
+2026-12-05T23:06:16.5756018Z 85bf7236ab3a4c7577ab634c576e1a90fc812ed89f45f0ba7f5a6db0841a9450  WordFrequency248.lean
+2026-12-05T23:06:16.5757164Z 'Erdos132.WordFrequency.WordFrequency248.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:16.6050433Z Axiom audit passed for WordFrequency249.lean
+2026-12-05T23:06:16.6053522Z Axiom audit passed for WordFrequency247.lean
+2026-12-05T23:06:16.6093033Z Axiom audit passed for WordFrequency248.lean
+2026-12-05T23:06:17.7510667Z + lean -j1 -o WordFrequency250.olean WordFrequency250.lean
+2026-12-05T23:06:17.7524165Z bcf93567f3e48cfd06d5dab936467b97cb739f9888bfcc6c72276894da2c01b1  WordFrequency250.lean
+2026-12-05T23:06:17.7525422Z 'Erdos132.WordFrequency.WordFrequency250.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:17.7885588Z Axiom audit passed for WordFrequency250.lean
+2026-12-05T23:06:18.0538329Z + lean -j1 -o WordFrequency251.olean WordFrequency251.lean
+2026-12-05T23:06:18.0545270Z b16b256da373cde3f9da995c8ea1fa0ec0a68ccb719cf94ec63acc6b37ff8651  WordFrequency251.lean
+2026-12-05T23:06:18.0552453Z 'Erdos132.WordFrequency.WordFrequency251.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:18.0554736Z + lean -j1 -o WordFrequency253.olean WordFrequency253.lean
+2026-12-05T23:06:18.0555497Z 636730b8ffd51114d718cb507d4adef132eddcac382dcb31ae7fe9cb7fce8d1a  WordFrequency253.lean
+2026-12-05T23:06:18.0564613Z 'Erdos132.WordFrequency.WordFrequency253.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:18.0846047Z + lean -j1 -o WordFrequency252.olean WordFrequency252.lean
+2026-12-05T23:06:18.0846926Z 19eb4925ef522a10785e98d7acdfd948647fd252a23da069dda9a46a5c8d69aa  WordFrequency252.lean
+2026-12-05T23:06:18.0847795Z 'Erdos132.WordFrequency.WordFrequency252.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:18.0932152Z Axiom audit passed for WordFrequency251.lean
+2026-12-05T23:06:18.0933302Z Axiom audit passed for WordFrequency253.lean
+2026-12-05T23:06:18.1325865Z Axiom audit passed for WordFrequency252.lean
+2026-12-05T23:06:19.2474721Z + lean -j1 -o WordFrequency254.olean WordFrequency254.lean
+2026-12-05T23:06:19.2492595Z 8302aeecb644ad048f18513eaab9676966c1eb20519d4c4706ad3e206deaa83f  WordFrequency254.lean
+2026-12-05T23:06:19.2493722Z 'Erdos132.WordFrequency.WordFrequency254.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:19.2854183Z Axiom audit passed for WordFrequency254.lean
+2026-12-05T23:06:19.5617944Z + lean -j1 -o WordFrequency257.olean WordFrequency257.lean
+2026-12-05T23:06:19.5632232Z d961bec9feaf0de123003a8f167ef6b6459c0eeb0cc648309c24a4f639d8e3bf  WordFrequency257.lean
+2026-12-05T23:06:19.5633166Z 'Erdos132.WordFrequency.WordFrequency257.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:19.5715540Z + lean -j1 -o WordFrequency256.olean WordFrequency256.lean
+2026-12-05T23:06:19.5727006Z 571d6888e6801cfcc6b93723cc366e019ade7356d267a6eeb470e5dc5163f1ec  WordFrequency256.lean
+2026-12-05T23:06:19.5878422Z 'Erdos132.WordFrequency.WordFrequency256.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:19.5891707Z + lean -j1 -o WordFrequency255.olean WordFrequency255.lean
+2026-12-05T23:06:19.5904483Z 94cf0a8f35aba9c0ed4b619061b4dedaea4f6d20aecc491754ffaf623c8e2bdd  WordFrequency255.lean
+2026-12-05T23:06:19.5907242Z 'Erdos132.WordFrequency.WordFrequency255.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:19.6009338Z Axiom audit passed for WordFrequency257.lean
+2026-12-05T23:06:19.6079878Z Axiom audit passed for WordFrequency256.lean
+2026-12-05T23:06:19.6274892Z Axiom audit passed for WordFrequency255.lean
+2026-12-05T23:06:20.7575104Z + lean -j1 -o WordFrequency258.olean WordFrequency258.lean
+2026-12-05T23:06:20.7593513Z 557849f4782154ad311190045219c85e7d344bc6c2143c70eab5f979e1400470  WordFrequency258.lean
+2026-12-05T23:06:20.7594705Z 'Erdos132.WordFrequency.WordFrequency258.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:20.7966177Z Axiom audit passed for WordFrequency258.lean
+2026-12-05T23:06:21.0565092Z + lean -j1 -o WordFrequency260.olean WordFrequency260.lean
+2026-12-05T23:06:21.0579071Z 0358524c660cc359fbee4809fd8326642565802da03c2ab447112cf289903715  WordFrequency260.lean
+2026-12-05T23:06:21.0580125Z 'Erdos132.WordFrequency.WordFrequency260.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:21.0602671Z + lean -j1 -o WordFrequency259.olean WordFrequency259.lean
+2026-12-05T23:06:21.0613975Z 778e90cda5a6ace9c538d393b5faf5b783bb2f8a36d9f75681bfb3b0c2492f2d  WordFrequency259.lean
+2026-12-05T23:06:21.0615519Z 'Erdos132.WordFrequency.WordFrequency259.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:21.0738937Z + lean -j1 -o WordFrequency261.olean WordFrequency261.lean
+2026-12-05T23:06:21.0751583Z 923a7ea77b61ca8397683717f64651d339fda7ab4e48fea57b41afcd0cb9e0db  WordFrequency261.lean
+2026-12-05T23:06:21.0776932Z 'Erdos132.WordFrequency.WordFrequency261.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:21.0974535Z Axiom audit passed for WordFrequency260.lean
+2026-12-05T23:06:21.0982365Z Axiom audit passed for WordFrequency259.lean
+2026-12-05T23:06:21.1120023Z Axiom audit passed for WordFrequency261.lean
+2026-12-05T23:06:22.2818991Z + lean -j1 -o WordFrequency262.olean WordFrequency262.lean
+2026-12-05T23:06:22.2845901Z d59a93c1c3728245523a5ae8422367aa4b04d6ace24bf8df4db9c52dde5e5b0a  WordFrequency262.lean
+2026-12-05T23:06:22.3224235Z 'Erdos132.WordFrequency.WordFrequency262.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:22.3251648Z Axiom audit passed for WordFrequency262.lean
+2026-12-05T23:06:22.5363069Z + lean -j1 -o WordFrequency264.olean WordFrequency264.lean
+2026-12-05T23:06:22.5369088Z 33fcb8128c1b1d795a0495f0bd1b9a7b598dccdf0697f96e61a9a48f65a44819  WordFrequency264.lean
+2026-12-05T23:06:22.5373156Z 'Erdos132.WordFrequency.WordFrequency264.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:22.5376958Z + lean -j1 -o WordFrequency265.olean WordFrequency265.lean
+2026-12-05T23:06:22.5377534Z 8422e157506c7b41979356e3eaa375e043f22ee1af213c7b0a93f8e253a41d01  WordFrequency265.lean
+2026-12-05T23:06:22.5378303Z 'Erdos132.WordFrequency.WordFrequency265.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:22.5593377Z + lean -j1 -o WordFrequency263.olean WordFrequency263.lean
+2026-12-05T23:06:22.5606243Z 253af64cbbfcb98bfe36e82d23f7cc4320aeed4abdc96d63846ff9589fd286b1  WordFrequency263.lean
+2026-12-05T23:06:22.5757117Z 'Erdos132.WordFrequency.WordFrequency263.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:22.5760673Z Axiom audit passed for WordFrequency265.lean
+2026-12-05T23:06:22.5763242Z Axiom audit passed for WordFrequency264.lean
+2026-12-05T23:06:22.5951892Z Axiom audit passed for WordFrequency263.lean
+2026-12-05T23:06:23.7613495Z + lean -j1 -o WordFrequency266.olean WordFrequency266.lean
+2026-12-05T23:06:23.7635544Z 60a8c3b230a928f8d1e96e68c7a820a1a26570157f943bc9a564e6552ecd96b4  WordFrequency266.lean
+2026-12-05T23:06:23.8016662Z 'Erdos132.WordFrequency.WordFrequency266.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:23.8031460Z Axiom audit passed for WordFrequency266.lean
+2026-12-05T23:06:24.0265671Z + lean -j1 -o WordFrequency268.olean WordFrequency268.lean
+2026-12-05T23:06:24.0266277Z + lean -j1 -o WordFrequency269.olean WordFrequency269.lean
+2026-12-05T23:06:24.0266924Z 30784ea3926dcad0817552b57389eee6d12ff2a0dad8ce7ecf84eef2136c0eb7  WordFrequency269.lean
+2026-12-05T23:06:24.0267898Z 'Erdos132.WordFrequency.WordFrequency269.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:24.0268766Z 42ba205a738ea977c49bfdb1f4f6c7ed248e0b495275f6e93513211f0e996efc  WordFrequency268.lean
+2026-12-05T23:06:24.0272720Z 'Erdos132.WordFrequency.WordFrequency268.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:24.0416319Z + lean -j1 -o WordFrequency267.olean WordFrequency267.lean
+2026-12-05T23:06:24.0428415Z d4097c80246d181f7c3e541909838492c15ec6e0add3dbd7a1eb633bfbba5250  WordFrequency267.lean
+2026-12-05T23:06:24.0454636Z 'Erdos132.WordFrequency.WordFrequency267.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:24.0678922Z Axiom audit passed for WordFrequency269.lean
+2026-12-05T23:06:24.0692303Z Axiom audit passed for WordFrequency268.lean
+2026-12-05T23:06:24.0796654Z Axiom audit passed for WordFrequency267.lean
+2026-12-05T23:06:25.2544141Z + lean -j1 -o WordFrequency270.olean WordFrequency270.lean
+2026-12-05T23:06:25.2565895Z a367c4e236ea398a1f0acc9f822cd70bfd3ea3eb2599289c60cb583085a194db  WordFrequency270.lean
+2026-12-05T23:06:25.2569421Z 'Erdos132.WordFrequency.WordFrequency270.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:25.2950997Z Axiom audit passed for WordFrequency270.lean
+2026-12-05T23:06:25.4877521Z + lean -j1 -o WordFrequency272.olean WordFrequency272.lean
+2026-12-05T23:06:25.4891233Z d48529d6af8c94db0f1cd6b1dd2643a853833649347353c428253c2583b6cb8c  WordFrequency272.lean
+2026-12-05T23:06:25.4892405Z 'Erdos132.WordFrequency.WordFrequency272.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:25.4949781Z + lean -j1 -o WordFrequency273.olean WordFrequency273.lean
+2026-12-05T23:06:25.4961452Z 8c5e25974a82ddd4f5a56ddf4b9b8a3c340e292a0a0075e3607fda2534bda78d  WordFrequency273.lean
+2026-12-05T23:06:25.4963679Z 'Erdos132.WordFrequency.WordFrequency273.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:25.5282253Z Axiom audit passed for WordFrequency272.lean
+2026-12-05T23:06:25.5287447Z + lean -j1 -o WordFrequency271.olean WordFrequency271.lean
+2026-12-05T23:06:25.5290279Z 0e1612aa8873d8cf2cca856d2e79ac1507d17496853fbfc3c1be2b04d8db75c2  WordFrequency271.lean
+2026-12-05T23:06:25.5298679Z 'Erdos132.WordFrequency.WordFrequency271.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:25.5299636Z Axiom audit passed for WordFrequency273.lean
+2026-12-05T23:06:25.5640190Z Axiom audit passed for WordFrequency271.lean
+2026-12-05T23:06:26.7519879Z + lean -j1 -o WordFrequency274.olean WordFrequency274.lean
+2026-12-05T23:06:26.7536857Z a196c7b85161333bc55f9bdffde4448d2d905f53a39f83c6e2de8365187e6611  WordFrequency274.lean
+2026-12-05T23:06:26.7926825Z 'Erdos132.WordFrequency.WordFrequency274.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:26.7941681Z Axiom audit passed for WordFrequency274.lean
+2026-12-05T23:06:26.9678233Z + lean -j1 -o WordFrequency275.olean WordFrequency275.lean
+2026-12-05T23:06:26.9679273Z + lean -j1 -o WordFrequency276.olean WordFrequency276.lean
+2026-12-05T23:06:26.9689585Z ba08d07d3608499743926e1eca1da1d629417b90937865dff1ba2b20e8a4b344  WordFrequency275.lean
+2026-12-05T23:06:26.9690761Z 'Erdos132.WordFrequency.WordFrequency275.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:26.9702208Z 3ff0a497964cf9c56119ee2a2b117f8c4826ebfe934e25b1028f775239266ee3  WordFrequency276.lean
+2026-12-05T23:06:26.9703276Z 'Erdos132.WordFrequency.WordFrequency276.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:27.0038748Z + lean -j1 -o WordFrequency277.olean WordFrequency277.lean
+2026-12-05T23:06:27.0052040Z f1521952f8e24cee60b690b7e501004ca4a35b97753204229f3310a9ebd07100  WordFrequency277.lean
+2026-12-05T23:06:27.0066779Z 'Erdos132.WordFrequency.WordFrequency277.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:27.0071879Z Axiom audit passed for WordFrequency275.lean
+2026-12-05T23:06:27.0074250Z Axiom audit passed for WordFrequency276.lean
+2026-12-05T23:06:27.0396388Z Axiom audit passed for WordFrequency277.lean
+2026-12-05T23:06:28.2483453Z + lean -j1 -o WordFrequency278.olean WordFrequency278.lean
+2026-12-05T23:06:28.2503596Z f516920cf5920d9ecaee7e97171d86b76eccbb05772aba30984581362a541442  WordFrequency278.lean
+2026-12-05T23:06:28.2506714Z 'Erdos132.WordFrequency.WordFrequency278.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:28.2885300Z Axiom audit passed for WordFrequency278.lean
+2026-12-05T23:06:28.4440611Z + lean -j1 -o WordFrequency281.olean WordFrequency281.lean
+2026-12-05T23:06:28.4454511Z fa076113a54c19415940ea3e44e46f83f9915efa91f8a69abc798ac624b7b320  WordFrequency281.lean
+2026-12-05T23:06:28.4488103Z 'Erdos132.WordFrequency.WordFrequency281.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:28.4499792Z + lean -j1 -o WordFrequency279.olean WordFrequency279.lean
+2026-12-05T23:06:28.4853714Z 9b34c27922b85fd77a90112541ae899f710403043659a6f8a5edd6e0ee4c6dc1  WordFrequency279.lean
+2026-12-05T23:06:28.4855111Z 'Erdos132.WordFrequency.WordFrequency279.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:28.4856255Z Axiom audit passed for WordFrequency281.lean
+2026-12-05T23:06:28.4860002Z Axiom audit passed for WordFrequency279.lean
+2026-12-05T23:06:28.4869357Z + lean -j1 -o WordFrequency280.olean WordFrequency280.lean
+2026-12-05T23:06:28.4871829Z 6a02c7e6a7d4aae7023c6c63b9fffcca4e97a1ce301a8b1dbc5938b2c2639c4c  WordFrequency280.lean
+2026-12-05T23:06:28.4873758Z 'Erdos132.WordFrequency.WordFrequency280.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:28.5257361Z Axiom audit passed for WordFrequency280.lean
+2026-12-05T23:06:29.7365168Z + lean -j1 -o WordFrequency282.olean WordFrequency282.lean
+2026-12-05T23:06:29.7388159Z c47f16403e8fcfe0fa24b3717cc591f0d24c697cec796c04774d1a4ce2c850ae  WordFrequency282.lean
+2026-12-05T23:06:29.7391395Z 'Erdos132.WordFrequency.WordFrequency282.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:29.7772080Z Axiom audit passed for WordFrequency282.lean
+2026-12-05T23:06:29.9392858Z + lean -j1 -o WordFrequency283.olean WordFrequency283.lean
+2026-12-05T23:06:29.9406648Z b198679f98f638184d58d90664725b5eed2a9d8ef3fae8ea9e25255a1df8a4a7  WordFrequency283.lean
+2026-12-05T23:06:29.9407864Z 'Erdos132.WordFrequency.WordFrequency283.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:29.9559244Z + lean -j1 -o WordFrequency284.olean WordFrequency284.lean
+2026-12-05T23:06:29.9570994Z f83c5b431b7651e92c20d30f97a12c7bfbad60ee5d14070fd38106656d9863dc  WordFrequency284.lean
+2026-12-05T23:06:29.9794210Z 'Erdos132.WordFrequency.WordFrequency284.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:29.9797830Z Axiom audit passed for WordFrequency283.lean
+2026-12-05T23:06:29.9940001Z Axiom audit passed for WordFrequency284.lean
+2026-12-05T23:06:29.9946647Z + lean -j1 -o WordFrequency285.olean WordFrequency285.lean
+2026-12-05T23:06:29.9953176Z 76a7c00e31983b43d810c14c25afb9eed8f70d9a4ffd03154fed3189d4cc5b0e  WordFrequency285.lean
+2026-12-05T23:06:29.9955395Z 'Erdos132.WordFrequency.WordFrequency285.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:30.0331935Z Axiom audit passed for WordFrequency285.lean
+2026-12-05T23:06:31.2199262Z + lean -j1 -o WordFrequency286.olean WordFrequency286.lean
+2026-12-05T23:06:31.2217752Z 182b50ca1d4b1a982bb18d0ade0035827f6167e0f0efdf9a16a0833c90ca1524  WordFrequency286.lean
+2026-12-05T23:06:31.2219577Z 'Erdos132.WordFrequency.WordFrequency286.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:31.2598433Z Axiom audit passed for WordFrequency286.lean
+2026-12-05T23:06:31.4352538Z + lean -j1 -o WordFrequency288.olean WordFrequency288.lean
+2026-12-05T23:06:31.4360198Z 123f83758b1c6b07bd925b3865be2fd5f2621d35eefc6ec64a214790caf15086  WordFrequency288.lean
+2026-12-05T23:06:31.4370023Z 'Erdos132.WordFrequency.WordFrequency288.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:31.4459815Z + lean -j1 -o WordFrequency287.olean WordFrequency287.lean
+2026-12-05T23:06:31.4472124Z b336c9ed16a7f66ff9369616fd5495453e3999b7232859f57f424d86688574a2  WordFrequency287.lean
+2026-12-05T23:06:31.4586109Z 'Erdos132.WordFrequency.WordFrequency287.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:31.4754117Z Axiom audit passed for WordFrequency288.lean
+2026-12-05T23:06:31.4854981Z Axiom audit passed for WordFrequency287.lean
+2026-12-05T23:06:31.5057031Z + lean -j1 -o WordFrequency289.olean WordFrequency289.lean
+2026-12-05T23:06:31.5064785Z 8b30df6c406b0431498602461f15af105493df9940c1ecdb4e11f022a3ef0af2  WordFrequency289.lean
+2026-12-05T23:06:31.5078497Z 'Erdos132.WordFrequency.WordFrequency289.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:31.5422276Z Axiom audit passed for WordFrequency289.lean
+2026-12-05T23:06:32.7009625Z + lean -j1 -o WordFrequency290.olean WordFrequency290.lean
+2026-12-05T23:06:32.7028669Z a66b0949c5c4510be8cdebab8eb826f62cf472802e86d9fccb9fab3280391d42  WordFrequency290.lean
+2026-12-05T23:06:32.7029738Z 'Erdos132.WordFrequency.WordFrequency290.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:32.7410184Z Axiom audit passed for WordFrequency290.lean
+2026-12-05T23:06:32.9214550Z + lean -j1 -o WordFrequency292.olean WordFrequency292.lean
+2026-12-05T23:06:32.9229541Z 12d38cc80e5a70887e44d7b1ffa0a0ae3a1b7bc22c24d381e56b2047677a3117  WordFrequency292.lean
+2026-12-05T23:06:32.9232698Z 'Erdos132.WordFrequency.WordFrequency292.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:32.9296753Z + lean -j1 -o WordFrequency291.olean WordFrequency291.lean
+2026-12-05T23:06:32.9307925Z 7f67faac6adcc895297f92cc68ccff71e0a2c6a68b48879897dd82863b0c461e  WordFrequency291.lean
+2026-12-05T23:06:32.9310081Z 'Erdos132.WordFrequency.WordFrequency291.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:32.9590541Z Axiom audit passed for WordFrequency292.lean
+2026-12-05T23:06:32.9691968Z Axiom audit passed for WordFrequency291.lean
+2026-12-05T23:06:32.9718206Z + lean -j1 -o WordFrequency293.olean WordFrequency293.lean
+2026-12-05T23:06:32.9729177Z 49c5ce92a9603042401be0b600f73d24aa5abe36d5baa42d376189239a0e177c  WordFrequency293.lean
+2026-12-05T23:06:32.9731166Z 'Erdos132.WordFrequency.WordFrequency293.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:33.0107159Z Axiom audit passed for WordFrequency293.lean
+2026-12-05T23:06:34.1805266Z + lean -j1 -o WordFrequency294.olean WordFrequency294.lean
+2026-12-05T23:06:34.1825464Z 3aa1ba66f4c09be3b47bb09bc286f42e101cda9a09f55b8ffb79493d58304d41  WordFrequency294.lean
+2026-12-05T23:06:34.1826535Z 'Erdos132.WordFrequency.WordFrequency294.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:34.2214167Z Axiom audit passed for WordFrequency294.lean
+2026-12-05T23:06:34.4011104Z + lean -j1 -o WordFrequency295.olean WordFrequency295.lean
+2026-12-05T23:06:34.4026402Z 4133409f30e6d45429e12a79a2fbeb0b56f23e87db0ff33b75a8561447d527e6  WordFrequency295.lean
+2026-12-05T23:06:34.4118849Z 'Erdos132.WordFrequency.WordFrequency295.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:34.4414673Z Axiom audit passed for WordFrequency295.lean
+2026-12-05T23:06:34.4417749Z + lean -j1 -o WordFrequency296.olean WordFrequency296.lean
+2026-12-05T23:06:34.4421076Z 8ebc07343e2a151e863fabdf111c3780a5864cd0cc983a4d4f06a680863c89b5  WordFrequency296.lean
+2026-12-05T23:06:34.4431881Z 'Erdos132.WordFrequency.WordFrequency296.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:34.4811804Z Axiom audit passed for WordFrequency296.lean
+2026-12-05T23:06:34.4959655Z + lean -j1 -o WordFrequency297.olean WordFrequency297.lean
+2026-12-05T23:06:34.4971364Z 79caa8fd98d03a1d787bbe152f8c46439e9e3efa19efde92378e58a07c568624  WordFrequency297.lean
+2026-12-05T23:06:34.4974015Z 'Erdos132.WordFrequency.WordFrequency297.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:34.5344280Z Axiom audit passed for WordFrequency297.lean
+2026-12-05T23:06:35.6477612Z + lean -j1 -o WordFrequency298.olean WordFrequency298.lean
+2026-12-05T23:06:35.6492827Z a1ce812c0864a8d166fa900ec9692fb6a3cb8204827574b8fbcfef6211f3e69a  WordFrequency298.lean
+2026-12-05T23:06:35.6495813Z 'Erdos132.WordFrequency.WordFrequency298.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:35.6874961Z Axiom audit passed for WordFrequency298.lean
+2026-12-05T23:06:35.8630877Z + lean -j1 -o WordFrequency299.olean WordFrequency299.lean
+2026-12-05T23:06:35.8644352Z 471b848e750efb6708056cf35a293e47a01b1ef25228d84f16502d91dfbef22e  WordFrequency299.lean
+2026-12-05T23:06:35.8657431Z 'Erdos132.WordFrequency.WordFrequency299.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:35.8966271Z + lean -j1 -o WordFrequency300.olean WordFrequency300.lean
+2026-12-05T23:06:35.8974872Z 4e61870fdaa7f71b102c281e9e787dec068be6dfc8b50ae47c488fd6465379b9  WordFrequency300.lean
+2026-12-05T23:06:35.8981963Z 'Erdos132.WordFrequency.WordFrequency300.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:35.9024627Z Axiom audit passed for WordFrequency299.lean
+2026-12-05T23:06:35.9392226Z Axiom audit passed for WordFrequency300.lean
+2026-12-05T23:06:36.0055884Z + lean -j1 -o WordFrequency301.olean WordFrequency301.lean
+2026-12-05T23:06:36.0056903Z e241b8836e1875d7ff44daef36da3d3219be8213eb9949c7377c9036f4bc3bd0  WordFrequency301.lean
+2026-12-05T23:06:36.0061163Z 'Erdos132.WordFrequency.WordFrequency301.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:36.0472610Z Axiom audit passed for WordFrequency301.lean
+2026-12-05T23:06:37.1486872Z + lean -j1 -o WordFrequency302.olean WordFrequency302.lean
+2026-12-05T23:06:37.1502498Z fdcefd3736081ceeefe7464785555f73f57c874bd5749a5ef410c19063cde522  WordFrequency302.lean
+2026-12-05T23:06:37.1503908Z 'Erdos132.WordFrequency.WordFrequency302.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:37.1879267Z Axiom audit passed for WordFrequency302.lean
+2026-12-05T23:06:37.3406364Z + lean -j1 -o WordFrequency303.olean WordFrequency303.lean
+2026-12-05T23:06:37.3422083Z 7eac05e23043803e68a6fcdce22afbac7977465c1d4a29746f6768dd4f9e0cf6  WordFrequency303.lean
+2026-12-05T23:06:37.3473426Z 'Erdos132.WordFrequency.WordFrequency303.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:37.3592966Z + lean -j1 -o WordFrequency304.olean WordFrequency304.lean
+2026-12-05T23:06:37.3605739Z e09574f19d5bbbdeb1215127e485c7c0f1130333a902ecd1dcffd2fe9dc6626f  WordFrequency304.lean
+2026-12-05T23:06:37.3812812Z 'Erdos132.WordFrequency.WordFrequency304.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:37.3814594Z Axiom audit passed for WordFrequency303.lean
+2026-12-05T23:06:37.3990066Z Axiom audit passed for WordFrequency304.lean
+2026-12-05T23:06:37.5338934Z + lean -j1 -o WordFrequency305.olean WordFrequency305.lean
+2026-12-05T23:06:37.5339716Z 4f55e771f8429a9f63ad4b145d0d0f6d72adec2a02bd490a932958d7aa0de60a  WordFrequency305.lean
+2026-12-05T23:06:37.5340584Z 'Erdos132.WordFrequency.WordFrequency305.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:37.5745807Z Axiom audit passed for WordFrequency305.lean
+2026-12-05T23:06:38.6448320Z + lean -j1 -o WordFrequency306.olean WordFrequency306.lean
+2026-12-05T23:06:38.6469136Z 101eb6de67d9fb9b7e52fabc0c189e5b80457d4609f0d7c46d2197ba3d644484  WordFrequency306.lean
+2026-12-05T23:06:38.6470418Z 'Erdos132.WordFrequency.WordFrequency306.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:38.6832575Z Axiom audit passed for WordFrequency306.lean
+2026-12-05T23:06:38.7931854Z + lean -j1 -o WordFrequency308.olean WordFrequency308.lean
+2026-12-05T23:06:38.7932761Z + lean -j1 -o WordFrequency307.olean WordFrequency307.lean
+2026-12-05T23:06:38.7933564Z 398d950fdb7b3539266d3f06923bfad1c9d48312c1164341c62e54915b00793d  WordFrequency308.lean
+2026-12-05T23:06:38.7939935Z 'Erdos132.WordFrequency.WordFrequency308.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:38.7942409Z 629bcff34dea4be5fd251d2b479217571181bf23303db45170bb0196d2e3109d  WordFrequency307.lean
+2026-12-05T23:06:38.7946124Z 'Erdos132.WordFrequency.WordFrequency307.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:38.8472480Z Axiom audit passed for WordFrequency307.lean
+2026-12-05T23:06:38.8472970Z Axiom audit passed for WordFrequency308.lean
+2026-12-05T23:06:39.0446932Z + lean -j1 -o WordFrequency309.olean WordFrequency309.lean
+2026-12-05T23:06:39.0455242Z 18225fb43308c8adc572d2a74aaa2c1d5bc345fdcb5b453fd2ec1ee470e95259  WordFrequency309.lean
+2026-12-05T23:06:39.0456683Z 'Erdos132.WordFrequency.WordFrequency309.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:39.0864889Z Axiom audit passed for WordFrequency309.lean
+2026-12-05T23:06:40.1549763Z + lean -j1 -o WordFrequency310.olean WordFrequency310.lean
+2026-12-05T23:06:40.1564015Z 7b921f2e1c806f41cb74f394eaa6a5b276aa6766450cf065d55d0f70002bc6de  WordFrequency310.lean
+2026-12-05T23:06:40.1576849Z 'Erdos132.WordFrequency.WordFrequency310.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:40.2048037Z Axiom audit passed for WordFrequency310.lean
+2026-12-05T23:06:40.2670063Z + lean -j1 -o WordFrequency311.olean WordFrequency311.lean
+2026-12-05T23:06:40.2684815Z b1d4b6517220dff9072627e20d698a11d15547468f98fa8f6ea9dbb930d92894  WordFrequency311.lean
+2026-12-05T23:06:40.2690544Z 'Erdos132.WordFrequency.WordFrequency311.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:40.2693434Z + lean -j1 -o WordFrequency312.olean WordFrequency312.lean
+2026-12-05T23:06:40.2700739Z 78ef84bcedb714d86dcbae595f12a10e4fb9aebdfb8e832954169588e7c39535  WordFrequency312.lean
+2026-12-05T23:06:40.2807771Z 'Erdos132.WordFrequency.WordFrequency312.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:40.3067398Z Axiom audit passed for WordFrequency311.lean
+2026-12-05T23:06:40.3076471Z Axiom audit passed for WordFrequency312.lean
+2026-12-05T23:06:40.5140076Z + lean -j1 -o WordFrequency313.olean WordFrequency313.lean
+2026-12-05T23:06:40.5141034Z 40f5991d9cbd6cf3c20cc61916967674aeb44a8570beb2e8e7f81c07a5fbd3fd  WordFrequency313.lean
+2026-12-05T23:06:40.5141953Z 'Erdos132.WordFrequency.WordFrequency313.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:40.5444666Z Axiom audit passed for WordFrequency313.lean
+2026-12-05T23:06:41.0531127Z + lean -j1 -o WordFrequency315.olean WordFrequency315.lean
+2026-12-05T23:06:41.0531964Z 2e5b8ced385f6eb20448c61997bc725aed19a626c7e44171ca818685b3452e54  WordFrequency315.lean
+2026-12-05T23:06:41.0532899Z 'Erdos132.WordFrequency.WordFrequency315.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:41.0796440Z Axiom audit passed for WordFrequency315.lean
+2026-12-05T23:06:41.2740289Z + lean -j1 -o WordFrequency314.olean WordFrequency314.lean
+2026-12-05T23:06:41.2741161Z 0f7b00a8e7f591c8c320af65929a92f388959357df0d3f52b758b9bc785466cb  WordFrequency314.lean
+2026-12-05T23:06:41.2742220Z 'Erdos132.WordFrequency.WordFrequency314.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:41.2991465Z Axiom audit passed for WordFrequency314.lean
+2026-12-05T23:06:42.1769541Z + lean -j1 -o WordFrequencyBand00.olean WordFrequencyBand00.lean
+2026-12-05T23:06:42.1770442Z + lean -j1 -o WordFrequencyBand03.olean WordFrequencyBand03.lean
+2026-12-05T23:06:42.1771007Z + lean -j1 -o WordFrequencyBand02.olean WordFrequencyBand02.lean
+2026-12-05T23:06:42.1772317Z 8afb1f3fb288e4e674551446b333539a5158af054a36f3d052b8a7e32e0dc571  WordFrequencyBand00.lean
+2026-12-05T23:06:42.1774071Z 'Erdos132.WordFrequency.WordFrequencyBand00.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:42.1780218Z f78b6f334682c01f473381bd6c66145279a2384ac32d283ce6b70766f438da74  WordFrequencyBand02.lean
+2026-12-05T23:06:42.1781186Z daf32cc4de170d81267ff1704c7bfd07c3d0818e4f384043a7b6dd36b52fb433  WordFrequencyBand03.lean
+2026-12-05T23:06:42.1782079Z 'Erdos132.WordFrequency.WordFrequencyBand03.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:42.1784603Z 'Erdos132.WordFrequency.WordFrequencyBand02.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:42.1927210Z + lean -j1 -o WordFrequencyBand01.olean WordFrequencyBand01.lean
+2026-12-05T23:06:42.1934135Z 25c61ad5ccfe8b45f5292c40791af19736004396c7d2c1556a68a1c3e5ecba12  WordFrequencyBand01.lean
+2026-12-05T23:06:42.1935060Z 'Erdos132.WordFrequency.WordFrequencyBand01.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:42.2248097Z Axiom audit passed for WordFrequencyBand00.lean
+2026-12-05T23:06:42.2248725Z Axiom audit passed for WordFrequencyBand02.lean
+2026-12-05T23:06:42.2250863Z Axiom audit passed for WordFrequencyBand03.lean
+2026-12-05T23:06:42.2280874Z Axiom audit passed for WordFrequencyBand01.lean
+2026-12-05T23:06:42.9778611Z + lean -j1 -o WordFrequencyBand06.olean WordFrequencyBand06.lean
+2026-12-05T23:06:42.9779392Z + lean -j1 -o WordFrequencyBand07.olean WordFrequencyBand07.lean
+2026-12-05T23:06:42.9779905Z + lean -j1 -o WordFrequencyBand05.olean WordFrequencyBand05.lean
+2026-12-05T23:06:42.9781319Z 0ee00b175de4f6c070e9e7fc33f59dda39cc9ed11820b2f8d75842cb920ca5df  WordFrequencyBand06.lean
+2026-12-05T23:06:42.9782218Z 'Erdos132.WordFrequency.WordFrequencyBand06.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:42.9783258Z dd92fb9bb7795dc54f0b2e38e186ae8934d9c6d694b844b6952947e7aecc0f38  WordFrequencyBand05.lean
+2026-12-05T23:06:42.9788709Z 'Erdos132.WordFrequency.WordFrequencyBand05.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:42.9791702Z 99fedf167874493c65b779abf7cd98096640836c61730354ab4a894e6b77af8f  WordFrequencyBand07.lean
+2026-12-05T23:06:42.9794310Z 'Erdos132.WordFrequency.WordFrequencyBand07.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:43.0046639Z + lean -j1 -o WordFrequencyBand04.olean WordFrequencyBand04.lean
+2026-12-05T23:06:43.0060036Z 741a67a0991c763156f9b5a897a8f5590a9694d82f50f13fdf03740c3dd9f25f  WordFrequencyBand04.lean
+2026-12-05T23:06:43.0073117Z 'Erdos132.WordFrequency.WordFrequencyBand04.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:43.0297811Z Axiom audit passed for WordFrequencyBand05.lean
+2026-12-05T23:06:43.0300643Z Axiom audit passed for WordFrequencyBand07.lean
+2026-12-05T23:06:43.0302980Z Axiom audit passed for WordFrequencyBand06.lean
+2026-12-05T23:06:43.0420689Z Axiom audit passed for WordFrequencyBand04.lean
+2026-12-05T23:06:43.8615310Z + lean -j1 -o WordFrequencyBand09.olean WordFrequencyBand09.lean
+2026-12-05T23:06:43.8616539Z + lean -j1 -o WordFrequencyBand11.olean WordFrequencyBand11.lean
+2026-12-05T23:06:43.8617488Z + lean -j1 -o WordFrequencyBand08.olean WordFrequencyBand08.lean
+2026-12-05T23:06:43.8618276Z 4a1d35528ca6e58a3a2109ffe7cb01e13939154102d87dd42ccb6de12cfc7082  WordFrequencyBand09.lean
+2026-12-05T23:06:43.8619984Z 'Erdos132.WordFrequency.WordFrequencyBand09.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:43.8626691Z 3f9cc15a5b257bf7e959a36e32029e1b1413963913d0973b4c95e213cb7f3b6e  WordFrequencyBand08.lean
+2026-12-05T23:06:43.8627754Z 'Erdos132.WordFrequency.WordFrequencyBand08.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:43.8629222Z bb6e0b83d87d48f088546c0587587fbba1dcf185256b7daf959ce8197bf0fd8d  WordFrequencyBand11.lean
+2026-12-05T23:06:43.8630010Z 'Erdos132.WordFrequency.WordFrequencyBand11.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:43.8747389Z + lean -j1 -o WordFrequencyBand10.olean WordFrequencyBand10.lean
+2026-12-05T23:06:43.8749389Z 91f30bd7a927635626bdfe324292556956dbf3a2d8a1d5cbfd3f9624413c216b  WordFrequencyBand10.lean
+2026-12-05T23:06:43.8757599Z 'Erdos132.WordFrequency.WordFrequencyBand10.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:43.9039931Z Axiom audit passed for WordFrequencyBand11.lean
+2026-12-05T23:06:43.9042653Z Axiom audit passed for WordFrequencyBand08.lean
+2026-12-05T23:06:43.9045239Z Axiom audit passed for WordFrequencyBand09.lean
+2026-12-05T23:06:43.9107375Z Axiom audit passed for WordFrequencyBand10.lean
+2026-12-05T23:06:44.7288744Z + lean -j1 -o WordFrequencyBand12.olean WordFrequencyBand12.lean
+2026-12-05T23:06:44.7289949Z + lean -j1 -o WordFrequencyBand15.olean WordFrequencyBand15.lean
+2026-12-05T23:06:44.7290519Z + lean -j1 -o WordFrequencyBand14.olean WordFrequencyBand14.lean
+2026-12-05T23:06:44.7291189Z d13d2701351534a41a96aba68a7b9b0d13503e76927d253f5a8e5a0836d86d52  WordFrequencyBand12.lean
+2026-12-05T23:06:44.7292846Z 'Erdos132.WordFrequency.WordFrequencyBand12.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:44.7293731Z 7804d429131adb58518f5d41c7e23f56c6e98c4568e8e99347932d15d84dc334  WordFrequencyBand15.lean
+2026-12-05T23:06:44.7299292Z 'Erdos132.WordFrequency.WordFrequencyBand15.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:44.7302389Z b0e1105de3012a00d56d4048f2421eaf59cee96c67e79cd34fce87b87ab694ec  WordFrequencyBand14.lean
+2026-12-05T23:06:44.7303308Z 'Erdos132.WordFrequency.WordFrequencyBand14.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:44.7449061Z + lean -j1 -o WordFrequencyBand13.olean WordFrequencyBand13.lean
+2026-12-05T23:06:44.7461006Z c2a389976ba0faa43b4de282088b440d07d9beeab205936a2ba288da5bb05e73  WordFrequencyBand13.lean
+2026-12-05T23:06:44.7487435Z 'Erdos132.WordFrequency.WordFrequencyBand13.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:44.7746505Z Axiom audit passed for WordFrequencyBand12.lean
+2026-12-05T23:06:44.7747301Z Axiom audit passed for WordFrequencyBand15.lean
+2026-12-05T23:06:44.7749151Z Axiom audit passed for WordFrequencyBand14.lean
+2026-12-05T23:06:44.7808253Z Axiom audit passed for WordFrequencyBand13.lean
+2026-12-05T23:06:45.5390835Z + lean -j1 -o WordFrequencyBand19.olean WordFrequencyBand19.lean
+2026-12-05T23:06:45.5403639Z 16a4d9965ab6ecf51290d77e61ad07d850e5fa36b15bcd34c3454bcfa239d65e  WordFrequencyBand19.lean
+2026-12-05T23:06:45.5404747Z 'Erdos132.WordFrequency.WordFrequencyBand19.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:45.5434656Z + lean -j1 -o WordFrequencyBand18.olean WordFrequencyBand18.lean
+2026-12-05T23:06:45.5442990Z dc2a20b6ef90288226126ce56739431cd3abe69341888d107cf5360e7ba77b78  WordFrequencyBand18.lean
+2026-12-05T23:06:45.5446805Z 'Erdos132.WordFrequency.WordFrequencyBand18.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:45.5449002Z + lean -j1 -o WordFrequencyBand16.olean WordFrequencyBand16.lean
+2026-12-05T23:06:45.5455439Z 834d6ce93f193b6628cfa3c2e490eb49092c0c9640706ef4c0d0bb7b47fdea0a  WordFrequencyBand16.lean
+2026-12-05T23:06:45.5614247Z 'Erdos132.WordFrequency.WordFrequencyBand16.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:45.5628130Z + lean -j1 -o WordFrequencyBand17.olean WordFrequencyBand17.lean
+2026-12-05T23:06:45.5768030Z c1127100c550181b092ab0f1f9a3f53ec0f1692aac896afbc3a9625460dafcc0  WordFrequencyBand17.lean
+2026-12-05T23:06:45.5770096Z 'Erdos132.WordFrequency.WordFrequencyBand17.valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:45.5773355Z Axiom audit passed for WordFrequencyBand19.lean
+2026-12-05T23:06:45.5775935Z Axiom audit passed for WordFrequencyBand18.lean
+2026-12-05T23:06:45.5789857Z Axiom audit passed for WordFrequencyBand16.lean
+2026-12-05T23:06:45.5919677Z Axiom audit passed for WordFrequencyBand17.lean
+2026-12-05T23:06:46.9076964Z + lean -j1 -o WordFrequencyCensus.olean WordFrequencyCensus.lean
+2026-12-05T23:06:46.9077603Z 3056b29e14f9160a1b5ea80979189c55dddfa200b4fcef6256626b00a1a9b6a5  WordFrequencyCensus.lean
+2026-12-05T23:06:46.9078129Z 'Erdos132.WordFrequency.count' does not depend on any axioms
+2026-12-05T23:06:46.9078502Z 'Erdos132.WordFrequency.verified' depends on axioms: [propext, Quot.sound]
+2026-12-05T23:06:46.9332129Z Axiom audit passed for WordFrequencyCensus.lean
+2026-12-05T23:06:47.0363335Z Verified 316 blocks, 20 bands and 10,099 words.
+2026-12-05T23:06:47.1282038Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T23:06:47.1282425Z with:
+2026-12-05T23:06:47.1282589Z   name: w50-word-frequency-census
+2026-12-05T23:06:47.1282787Z   path: stage/
+2026-12-05T23:06:47.1282941Z   if-no-files-found: error
+2026-12-05T23:06:47.1283113Z   compression-level: 6
+2026-12-05T23:06:47.1283269Z   overwrite: false
+2026-12-05T23:06:47.1283422Z   include-hidden-files: false
+2026-12-05T23:06:47.1283590Z env:
+2026-12-05T23:06:47.1283715Z   PYTHONUTF8: 1
+2026-12-05T23:06:47.1283858Z ##[endgroup]
+2026-12-05T23:06:47.2743224Z (node:5292) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T23:06:47.2743780Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T23:06:47.4404091Z With the provided path, there will be 1020 files uploaded
+2026-12-05T23:06:47.4409100Z Artifact name is valid!
+2026-12-05T23:06:47.4410665Z Root directory input is valid!
+2026-12-05T23:06:47.7937893Z Beginning upload of artifact content to blob storage
+2026-12-05T23:06:48.7662525Z (node:5292) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T23:06:49.9140020Z Uploaded bytes 8388608
+2026-12-05T23:06:50.9058170Z Uploaded bytes 16777216
+2026-12-05T23:06:51.2857046Z Uploaded bytes 23735535
+2026-12-05T23:06:51.3517480Z Finished uploading artifact content to blob storage!
+2026-12-05T23:06:51.3521022Z SHA256 digest of uploaded artifact zip is 24b652dff601fddf27cc9b33d93b4bcef866ab55e88fd6c2710921538690b16d
+2026-12-05T23:06:51.3522966Z Finalizing artifact upload
+2026-12-05T23:06:51.6890615Z Artifact w50-word-frequency-census.zip successfully finalized. Artifact ID 15958056537
+2026-12-05T23:06:51.6891695Z Artifact w50-word-frequency-census has been successfully uploaded! Final size is 23735535 bytes. Artifact ID is 15958056537
+2026-12-05T23:06:51.6901327Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47579848801/artifacts/15958056537
+2026-12-05T23:06:51.7205559Z Post job cleanup.
+2026-12-05T23:06:51.8831231Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T23:06:51.9111894Z git version 2.56.1.windows.1
+2026-12-05T23:06:51.9157655Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\9b1dbd3a-fa77-40f9-8ac6-9d77f57b1e16\.gitconfig'
+2026-12-05T23:06:51.9174880Z Temporarily overriding HOME='D:\a\_temp\9b1dbd3a-fa77-40f9-8ac6-9d77f57b1e16' before making global git config changes
+2026-12-05T23:06:51.9175943Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T23:06:51.9184657Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\fleet
+2026-12-05T23:06:51.9479460Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:06:51.9744114Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T23:06:52.3879056Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:06:52.4116035Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T23:06:52.7924529Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:06:52.8157346Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T23:06:53.2527070Z Post job cleanup.
+2026-12-05T23:06:53.3806708Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-05T23:06:53.4022334Z git version 2.56.1.windows.1
+2026-12-05T23:06:53.4064080Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\e6678d4f-e211-4a66-a9e4-ceb4806bca64\.gitconfig'
+2026-12-05T23:06:53.4079970Z Temporarily overriding HOME='D:\a\_temp\e6678d4f-e211-4a66-a9e4-ceb4806bca64' before making global git config changes
+2026-12-05T23:06:53.4080760Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T23:06:53.4089116Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-05T23:06:53.4331381Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:06:53.4564741Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-05T23:06:53.8405120Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:06:53.8633819Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-05T23:06:54.2479788Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:06:54.2714851Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-05T23:06:54.6720619Z Cleaning up orphan processes
+2026-12-05T23:06:54.6809792Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
