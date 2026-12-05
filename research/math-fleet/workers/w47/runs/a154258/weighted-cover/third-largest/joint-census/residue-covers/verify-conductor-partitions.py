@@ -49,11 +49,16 @@ def setup(receipt,quota_file,base,quota,window):
                     x//=p
             assert remaining.setdefault(i,x)==x
     groups={}
+    certificates=receipt.get("prime_certificates",{})
+    check_prime=load("basis_pocklington","check-pocklington.py").verifier(certificates)
     for r in receipt["groups"]:
         p,i=r["parity"],r["group"]
         assert p in (0,1) and (p,i) not in groups
         L=qr["groups"][i]["cutoff"]
-        free=int(r["free"])
+        block_product=prod(int(b["part"]) for b in r["blocks"])
+        assert remaining[i]%block_product==0
+        free=int(r.get("free", remaining[i]//block_product))
+        r={**r,"free":str(free)}
         assert free>=1 and r["wild"]==quota.product_bound(free,L+1)
         parts=[free]
         for block in r["blocks"]:
@@ -61,6 +66,8 @@ def setup(receipt,quota_file,base,quota,window):
             assert a>1 and h%a==0 and support_contains(h,a)
             if block["proof"]=="prime-by-lower-bound":
                 assert a<(L+1)**2 and block["copies"]==1
+            elif block["proof"]=="pocklington":
+                assert block["copies"]==1 and check_prime(a)
             else:
                 assert block["proof"]=="separated-distinct-residues"
                 assert block["copies"]==quota.product_bound(h,L+1)
