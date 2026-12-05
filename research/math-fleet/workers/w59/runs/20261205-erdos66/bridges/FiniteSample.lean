@@ -38,9 +38,10 @@ dyadic envelope on each of the 65 consecutive rows from 64 through 128. -/
 theorem valid (n : ℕ) (hlo : 64 ≤ n) (hhi : n ≤ 128) :
     dyadicRow n (sumRep (sample : Set ℕ) n) := by
   rw [rowCount_eq]
-  unfold dyadicRow
+  dsimp only [dyadicRow]
   by_cases hs : n < 127
-  · have hl : Nat.log 2 (n+1) = 6 := Nat.log_eq_of_pow_le_of_lt_pow (by omega) (by omega)
+  · have hl : Nat.log 2 (n+1) = 6 :=
+      Nat.log_eq_of_pow_le_of_lt_pow (by change 64 ≤ n+1; omega) (by change n+1 < 128; omega)
     have hr : Nat.sqrt (6-1) = 2 := by decide +kernel
     rw [hl, hr]
     let j : Fin 63 := ⟨n-64, by omega⟩
@@ -48,7 +49,8 @@ theorem valid (n : ℕ) (hlo : 64 ≤ n) (hhi : n ≤ 128) :
     have hc := checkedLo j
     rw [hj] at hc
     omega
-  · have hl : Nat.log 2 (n+1) = 7 := Nat.log_eq_of_pow_le_of_lt_pow (by omega) (by omega)
+  · have hl : Nat.log 2 (n+1) = 7 :=
+      Nat.log_eq_of_pow_le_of_lt_pow (by change 128 ≤ n+1; omega) (by change n+1 < 256; omega)
     have hr : Nat.sqrt (7-1) = 2 := by decide +kernel
     rw [hl, hr]
     let j : Fin 2 := ⟨n-127, by omega⟩
