@@ -11,11 +11,12 @@ open Set Metric EuclideanGeometry
 namespace W57.LatticeThreshold
 
 /-- The leading coefficient in the planar diameter packing estimate. -/
-abbrev κ : ℝ := Real.pi / (2 * Real.sqrt 3)
+noncomputable abbrev κ : ℝ := Real.pi / (2 * Real.sqrt 3)
 
 private theorem kappa_pos : 0 < κ := by unfold κ; positivity
 
-private theorem kappa_le : κ ≤ 0.907 := by
+/-- Rational upper estimate used for the finite cutoffs. -/
+theorem kappa_le : κ ≤ 0.907 := by
   have hs : (1.732 : ℝ) ≤ Real.sqrt 3 := by
     apply (sq_le_sq₀ (by norm_num) (Real.sqrt_nonneg _)).mp
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
@@ -35,8 +36,9 @@ theorem bound_from_completion {A B : Finset ℝ²} {m : ℕ}
   have hp : (B.card : ℝ) ≤ κ * (diam (B : Set ℝ²) + 2) ^ 2 :=
     E99.DensityBound.card_le_density_mul_sq B hsep
   have hsq : (diam (B : Set ℝ²) + 2) ^ 2 ≤ (diam (A : Set ℝ²) + 4) ^ 2 := by
-    apply (sq_le_sq₀ (by linarith only [@diam_nonneg _ _ (B : Set ℝ²)])
-      (by linarith only [@diam_nonneg _ _ (A : Set ℝ²)])).mpr
+    have hb : 0 ≤ diam (B : Set ℝ²) := diam_nonneg
+    have ha : 0 ≤ diam (A : Set ℝ²) := diam_nonneg
+    apply (sq_le_sq₀ (by linarith) (by linarith)).mpr
     linarith only [hdiam]
   have hmul := mul_le_mul_of_nonneg_left hsq kappa_pos.le
   linarith
@@ -76,7 +78,7 @@ theorem minimum_count {A : Finset ℝ²} (hA : Erdos99.HasMinDist1 A)
       _ ≤ κ * t := mul_le_mul_of_nonneg_left hsq kappa_pos.le
       _ = _ := by
         dsimp [κ, t]
-        field_simp [Real.pi_ne_zero, ne_of_gt (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 3))]
+        field_simp [Real.pi_ne_zero, ne_of_gt (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 3))] <;> ring
   rw [Nat.cast_sub hpos, Nat.cast_one] at hc
   linarith
 
@@ -111,7 +113,7 @@ theorem large_lattice_optimizer_has_triangle {A : Finset ℝ²}
   have hn' : (283 : ℝ) ≤ (A.card : ℝ) := by exact_mod_cast hn
   have hc : κ * D ^ 2 + 1 ≤ (A.card : ℝ) := minimum_count hA hmin
   have hb : 3 * (A.card : ℝ) ≤ 2 * κ * (D + 4) ^ 2 :=
-    lattice_sites_bound (Finset.Subset.refl A) f hX hfree
+    lattice_sites_bound (show A ⊆ A from fun _ h => h) f hX hfree
   by_cases hd : D ≤ 17.63
   · have hgap : 0 ≤ κ * ((17.63 - D) * (D + 25.63)) :=
       mul_nonneg kappa_pos.le (mul_nonneg (sub_nonneg.mpr hd) (by linarith))
@@ -120,6 +122,7 @@ theorem large_lattice_optimizer_has_triangle {A : Finset ℝ²}
       mul_nonneg kappa_pos.le (mul_nonneg (by linarith) (by linarith))
     nlinarith only [hc, hb, hgap, kappa_le]
 
+#print axioms kappa_le
 #print axioms bound_from_completion
 #print axioms lattice_sites_bound
 #print axioms minimum_count
