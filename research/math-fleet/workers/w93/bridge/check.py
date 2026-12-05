@@ -39,19 +39,41 @@ def command(args, log):
         annotate(log + ": " + msg[-3500:])
         raise SystemExit(completed.returncode)
 
+def source_dependencies(raw):
+    pattern = r"^[ \t]*(?:(?:public|private|meta)[ \t]+)*import[ \t]+(?:all[ \t]+)?([^\s]+)"
+    return re.findall(pattern, raw.decode(), re.M)
+
+
+def compile_formal(name):
+    normalized = name.replace("«", "").replace("»", "")
+    rel = Path(*normalized.split("."))
+    source = (formal / rel).with_suffix(".lean")
+    if not source.is_file():
+        if name.startswith("FormalConjectures."):
+            raise ValueError("missing pinned Formal Conjectures source: " + str(source))
+        return
+    obj = (formal / ".lake/build/lib/lean" / rel).with_suffix(".olean")
+    if obj.exists():
+        return
+    print("Compiling", source.relative_to(formal), flush=True)
+    for dep in source_dependencies(source.read_bytes()):
+        module(dep)
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    command(["lake", "env", "lean", "-o", str(obj), str(source)], "formal-" + normalized + ".log")
+
+
 def module(name):
     if name in done:
         return
     done.add(name)
     prefix = "OMAReductions.R_"
     if not name.startswith(prefix):
-        if name.startswith("FormalConjectures."):
-            command(["lake", "build", name.replace("«", "").replace("»", "")], "build-" + name + ".log")
+        compile_formal(name)
         return
     source = search[name[len(prefix):]]
     contents = source.read_bytes()
     inputs.append((hashlib.sha256(contents).hexdigest(), source.name))
-    for dep in re.findall(r"^import[ \t]+(\S+)", contents.decode(), re.M):
+    for dep in source_dependencies(contents):
         module(dep)
     rel = Path(*name.split("."))
     dest = (formal / rel).with_suffix(".lean")
