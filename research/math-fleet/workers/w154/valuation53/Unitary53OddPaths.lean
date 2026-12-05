@@ -10,11 +10,15 @@ variable {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (unique : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 53)
     {good : List ℕ} (ordinary : ∀ p ∈ good, p.Prime ∧ p ≠ 2 ∧ p ≠ 53)
 
+include unique ordinary
+
 private theorem simple_vertices :
     ∀ p ∈ good, p.Prime ∧ p ≠ 2 ∧ ¬ p^2 ∣ n := by
   intro p hp
   obtain ⟨prime, p2, p53⟩ := ordinary p hp
   exact ⟨prime, p2, fun square => p53 ((unique p).mp ⟨prime, p2, square⟩)⟩
+
+include h
 
 private theorem seed {m q : ℕ} (qm : q ∈ good) (root : q ∣ 53^m+1)
     (level : n.factorization 53 % (2*m) = m) : q ∣ n := by

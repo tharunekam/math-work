@@ -14,6 +14,8 @@ def follows (good : List ℕ) (p finish : ℕ) : List ℕ → Bool
 variable {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n) {good : List ℕ}
     (ordinary : ∀ p ∈ good, p.Prime ∧ p ≠ 2 ∧ ¬ p^2 ∣ n)
 
+include h ordinary
+
 private theorem simple {p : ℕ} (mem : p ∈ good) (pn : p ∣ n) : n.factorization p = 1 := by
   obtain ⟨prime, _, square⟩ := ordinary p mem
   have pos := (prime.dvd_iff_one_le_factorization h.2.ne').mp pn
@@ -29,7 +31,7 @@ private theorem follow {p finish : ℕ} (xs : List ℕ) (start : p ∈ good) (pn
     subst finish
     exact ⟨start, pn⟩
   | cons s xs ih =>
-    simp only [follows, Bool.and_eq_true, decide_eq_true_eq] at valid
+    simp only [follows, Bool.and_eq_true_iff, decide_eq_true_eq] at valid
     obtain ⟨⟨mem, step⟩, rest⟩ := valid
     have form := single_dvd h (mem_pf h.2.ne' (ordinary p start).1 pn)
     rw [simple h ordinary start pn, pow_one, Nat.add_comm 1] at form
@@ -37,10 +39,12 @@ private theorem follow {p finish : ℕ} (xs : List ℕ) (start : p ∈ good) (pn
     exact ih (p := s) mem (odd_dvd ((Nat.coprime_primes sp Nat.prime_two).mpr s2)
       (step.trans form)) rest
 
+omit h in
 private theorem forbidden {r : ℕ} (mem : r ∈ good) (d : r^2 ∣ 2*n) : False := by
   obtain ⟨rp, r2, square⟩ := ordinary r mem
   exact square (odd_dvd (((Nat.coprime_primes rp Nat.prime_two).mpr r2).pow_left 2) d)
 
+omit ordinary in
 /-- A prime factor of an odd-power divisor of the unitary sum divides the number. -/
 theorem seed {b m q : ℕ} (bp : b.Prime) (bn : b ∣ n) (qp : q.Prime) (q2 : q ≠ 2)
     (level : n.factorization b % (2*m) = m) (root : q ∣ b^m+1) : q ∣ n := by

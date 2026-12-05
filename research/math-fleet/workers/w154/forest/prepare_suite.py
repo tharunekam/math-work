@@ -27,10 +27,14 @@ for item in request["modules"]:
         raise ValueError(f"Invalid or duplicate module {source}")
     if hashlib.sha256(raw).hexdigest() != item["sha256"]:
         raise ValueError(f"Source changed: {source.name}")
-    if not item["theorems"] or any(not t.startswith(source.stem+".") for t in item["theorems"]):
-        # The 53-level bridge extends the abstract certificate's namespace.
-        if source.name != "Unitary53Levels.lean" or item["theorems"] != ["Repeated53Levels.unitary_twelve_levels"]:
-            raise ValueError(f"Invalid declarations for {source.name}")
+    names = item["theorems"]
+    bridges = {
+        "Unitary53Levels.lean": ["Repeated53Levels.unitary_twelve_levels"],
+        "Unitary53Seed23.lean": ["Unitary53Level23.seed_prime", "Unitary53Level23.seed_dvd_of_level"],
+    }
+    if not names or (any(not t.startswith(source.stem + ".") for t in names)
+                     and names != bridges.get(source.name)):
+        raise ValueError(f"Invalid declarations for {source.name}")
     decls[source.name] = item["theorems"]
     (output/source.name).write_bytes(raw)
     externals.update(re.findall(r"^import (OMAReductions\.R_[A-Za-z0-9_]+)$",raw.decode(),re.M))

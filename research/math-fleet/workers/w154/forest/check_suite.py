@@ -91,6 +91,11 @@ def main(staged, results):
         report["files"][name] = result
         save(receipt, report)
         print(f"{name}: compiler {compile['exit']}, clean audit {result['passed']}", flush=True)
+        if not result["passed"]:
+            for phase in ("compile", "audit"):
+                output = result.get(phase, {}).get("output", "").strip()
+                if output:
+                    print(f"{name} {phase}:\n{output}", flush=True)
     return all(row["passed"] for row in report["files"].values())
 
 
