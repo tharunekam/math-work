@@ -18,13 +18,17 @@ private theorem row_totals (a : G → ℝ) :
     let subShift : G ≃ G :=
       { toFun := fun n => n - x
         invFun := fun n => n + x
-        left_inv := by intro n; abel
-        right_inv := by intro n; abel }
+        left_inv := fun n => sub_add_cancel n x
+        right_inv := fun n => add_sub_cancel_right n x }
     let addShift : G ≃ G :=
       { toFun := fun h => x + h
         invFun := fun h => h - x
-        left_inv := by intro h; abel
-        right_inv := by intro h; abel }
+        left_inv := by
+          intro h
+          rw [add_comm x h, add_sub_cancel_right]
+        right_inv := by
+          intro h
+          rw [add_comm x (h - x), sub_add_cancel] }
     exact (Equiv.sum_comp subShift a).trans (Equiv.sum_comp addShift a).symm
   calc
     _ = ∑ x : G, a x * ∑ n : G, a (n - x) := by

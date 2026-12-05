@@ -28,8 +28,12 @@ private theorem gap_total (a : G → ℝ) :
     let e : G ≃ G :=
       { toFun := fun h => x+h
         invFun := fun h => h-x
-        left_inv := by intro h; abel
-        right_inv := by intro h; abel }
+        left_inv := by
+          intro h
+          rw [add_comm x h, add_sub_cancel_right]
+        right_inv := by
+          intro h
+          rw [add_comm x (h - x), sub_add_cancel] }
     exact Equiv.sum_comp e a
   calc
     _ = ∑ x : G, a x * ∑ h : G, a (x+h) := by
