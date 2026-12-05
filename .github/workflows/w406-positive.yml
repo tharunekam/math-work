@@ -101,8 +101,13 @@ jobs:
             formal/.lake/build/ir/OMAStatements
             formal/.lake/build/ir/FormalConjectures
       - name: Build the requested modules and audit their axioms
+        id: strict
         shell: bash
         run: python3 evidence/research/math-fleet/workers/w114/checker/run_development.py check "$GITHUB_WORKSPACE"
+      - name: Collect downstream diagnostics after a strict failure
+        if: failure() && steps.strict.outcome == 'failure' && env.W406_REFLECTION == 'true'
+        timeout-minutes: 10
+        run: python3 continuation/research/math-fleet/workers/w406/positive/diagnose.py "$GITHUB_WORKSPACE"
       - name: Retain successfully built canonical dependencies
         if: always() && steps.canonical-cache.outputs.cache-hit != 'true' && hashFiles('results/canonical-dependencies-ready.json') != ''
         uses: actions/cache/save@0400d5f644dc74513175e3cd8d07132dd4860809

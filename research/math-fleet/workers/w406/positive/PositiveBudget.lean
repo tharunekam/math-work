@@ -1,7 +1,7 @@
 import MathFleet.W406.PositiveNat
 import MathFleet.W114.PositiveCheck
 
-/- SPDX-License-Identifier: Apache-2.0
+/-! SPDX-License-Identifier: Apache-2.0
 The common-denominator calculation and the lookup-sum induction follow
 Julian Ibarz's Erdős 1052 proof (upstream PR 172928) as adapted by W114.
 TheBarLab supplied the registered target in PR 94062. This version includes
@@ -62,7 +62,8 @@ theorem of_cleared {t v m k w d a : ℕ}
           ((((v:ℚ)+8*(t:ℚ))*(m:ℚ) + (a:ℚ)*(t:ℚ)*(v:ℚ))*(2*(k:ℚ))*(w:ℚ) +
            (d:ℚ)*((t:ℚ)*(v:ℚ)*(m:ℚ))*(w:ℚ) + ((t:ℚ)*(v:ℚ)*(m:ℚ))*(2*(k:ℚ)))) /
           ((t:ℚ)*(v:ℚ)*(m:ℚ)*(2*(k:ℚ))*(w:ℚ)) := by
-    field_simp [ht'.ne', hv'.ne', hm'.ne', hk'.ne', hw'.ne'] <;> ring
+    field_simp [ht'.ne', hv'.ne', hm'.ne', hk'.ne', hw'.ne']
+    ring
   apply sub_pos.mp
   rw [hdiff]
   exact div_pos (sub_pos.mpr hq) hden
@@ -91,7 +92,8 @@ theorem canonical {xs : List ℕ} {c D : ℕ} {p : PositiveNat.Prices}
   have hvcast : ((3*((2:ℕ)^p.exponent-2):ℕ):ℚ) =
       3*((2:ℚ)^p.exponent-2) := by
     rw [Nat.cast_mul, Nat.cast_sub (by omega : 2 ≤ (2:ℕ)^p.exponent)]
-    push_cast <;> rfl
+    push_cast
+    rfl
   have hp : (∏ f ∈ xs.toFinset, f) = xs.prod := by simp [List.prod_toFinset _ hn]
   have hi := of_cleared (d := D) (a := c*p.rateNum+p.numerators.sum) ht hv hm hk (by decide : 0 < (2:ℕ)^100) (of_decide_eq_true h)
   rw [hvcast] at hi

@@ -1,4 +1,5 @@
-import MathFleet.W406.PositiveBudget
+import MathFleet.W406.PositiveNat
+import MathFleet.W114.PositiveCheck
 import MathFleet.W114.PositiveSelections
 import MathFleet.W114.PositiveArithmetic
 

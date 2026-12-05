@@ -1,4 +1,5 @@
 import MathFleet.W406.PositiveWeights
+import MathFleet.W406.PositiveBudget
 import MathFleet.W114.PositiveGenerated
 
 /-! Soundness of the natural-number checker for TheBarLab's registered
