@@ -1,6 +1,8 @@
 import Mathlib
 import FormalConjectures.ErdosProblems.«30»
 
+/-! A fourteen-mark Sidon witness obtained from independent Bose charts. -/
+
 namespace W65.IndependentRuler
 
 /-- The independent four-chart witness, shifted one unit into the upstream interval. -/
