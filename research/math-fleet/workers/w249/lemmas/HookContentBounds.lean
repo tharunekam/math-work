@@ -43,11 +43,11 @@ private theorem hcRight_bounds {s : Finset Cell} {k : ℕ} {t : HCGrid} {c : Cel
   have hx := hb (hcRight c) hr
   have floorRight : hcFloor (hcRight c) = hcFloor c - 1 := by
     simp [hcFloor, hcRight]
-    <;> omega
+    omega
   intro z hz
   by_cases he : z = c
   · subst z
-    simp only [hcSlideEdge, Equiv.coe_fn_mk, if_pos rfl]
+    simp only [hcSlideEdge, Equiv.coe_fn_mk]
     omega
   by_cases he' : z = hcRight c
   · subst z
@@ -63,11 +63,11 @@ private theorem hcDown_bounds {s : Finset Cell} {k : ℕ} {t : HCGrid} {c : Cell
   have hy := hb (hcDown c) hd
   have floorDown : hcFloor (hcDown c) = hcFloor c + 1 := by
     simp [hcFloor, hcDown]
-    <;> omega
+    omega
   intro z hz
   by_cases he : z = c
   · subst z
-    simp only [hcSlideEdge, Equiv.coe_fn_mk, if_pos rfl]
+    simp only [hcSlideEdge, Equiv.coe_fn_mk]
     omega
   by_cases he' : z = hcDown c
   · subst z
@@ -108,8 +108,8 @@ theorem hcColumnOrder_mem {s : Finset Cell} {c : Cell} :
     have atCell : (r,col) ∈ s := of_decide_eq_true (List.mem_filter.mp enrolled).2
     exact pair ▸ atCell
   · intro h
-    have hi : i ≤ s.sup Prod.fst := Finset.le_sup h
-    have hj : j ≤ s.sup Prod.snd := Finset.le_sup h
+    have hi : i ≤ s.sup Prod.fst := Finset.le_sup (f := Prod.fst) h
+    have hj : j ≤ s.sup Prod.snd := Finset.le_sup (f := Prod.snd) h
     apply List.mem_flatMap.mpr
     refine ⟨j, List.mem_range.mpr (by omega), ?_⟩
     apply List.mem_map.mpr
