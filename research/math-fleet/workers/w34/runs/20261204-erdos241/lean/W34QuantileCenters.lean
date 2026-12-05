@@ -59,7 +59,7 @@ theorem uniform_center_bound {Q : ℝ → ℝ} {H : ℝ}
   calc
     _ = (n:ℝ)*H+3*(1-t)^2/(4*(n:ℝ)) := by
       dsimp [d]
-      field_simp [ne_of_gt hn'] <;> ring
+      field_simp [ne_of_gt hn']
     _ ≤ _ := add_le_add le_rfl (div_le_div_of_nonneg_right
       (by linarith only [hs] : 3*(1-t)^2 ≤ 3) (by positivity))
 

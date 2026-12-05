@@ -417,3 +417,7 @@ The five directly failing sources from the archived focused run were corrected. 
 ## 2026-12-05T02:59:14Z algebra development result
 
 Run 47470408016 on 550a807be98a6b79201737b8b009bb9fe15c52d1 compiled and audited 3 of 3 modules (18 of 18 requested names). Accepted declarations use the standard allowed axioms. Arithmetic or analytic conclusions remain scoped to their accepted statements. The development job recorded 0 direct failures. The other failed modules, if present, are identified individually in the original receipt. 1 accepted modules had nonempty compiler output. The unmodified artifact members, including actual compile and audit invocations, are under checks/run-47470408016/artifact, with provenance beside them. The complete original interval theorem remains IN_PROGRESS with one explicit cubic-density gap.
+
+## 2026-12-05T03:02:03Z algebra verification request
+
+The previous independent algebra run passed all 18 declarations. This request audits the four-label cubic-pencil identities and recompiles the cleaned quantile estimates. The request contains 2 modules and 14 named audits. SHA256 c02c612bd829375d2b51700e502c25b690f3ed64fd266927dce005ee824c2c50. The preceding run 47470408016 was already terminal before this request. The root remains IN_PROGRESS with its one open cubic-density inequality. The same checkpoint saves RESEARCH_LOCAL_SIGNED_MARK_AVERAGING.md, RESEARCH_INTEGER_MARK_TRANSPORT_MODEL.md as research material.
