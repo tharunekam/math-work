@@ -1,0 +1,11 @@
+# Pair-sum crossings force large gaps
+
+For a strictly increasing B₃ sequence f, the signed value f(i)+f(j)−f(k), with i<j<k, determines the entire ordered triple. If all adjacent gaps obey f(n+1)−f(n)≤G(n+1)², summing gives a uniform cubic upper bound on f. Cubic growth from below follows by placing three distinct index intervals of length m inside the first 3m ranks. All m³ triple sums are different and belong to [0,3f(3m)]. In particular, some constant D satisfies 2f(3m)≤f(Dm) for all positive m.
+
+Fix a positive m and 1≤r≤m. Select m≤i<2m, 2m≤j<3m, and 0≤s<r. Let h(i,j) be the least k with f(k)≥f(i)+f(j). Positivity gives j<h(i,j), and the crossing horizon gives h(i,j)≤Dm. The first crossing overshoots by at most G((D+1)m)², using the gap just before h. The overshoot after s additional indices is bounded by (s+1)G((D+1)m)². Thus the m²r distinct ordered triples (i,j,h(i,j)+s) all give signed values inside [−H m²r,0], with H=G(D+1)². A single block is compatible with injectivity.
+
+Take L=2H+2 and m₀=16^L. For j=0,…,L−1 choose mⱼ=m₀4^j and rⱼ=16^(L−j). Every rⱼ≤mⱼ, and N=mⱼ²rⱼ=m₀²16^L is constant. The first-coordinate intervals [mⱼ,2mⱼ) are disjoint. Therefore all L N signed values are distinct inside the same [−H N,0] interval, contradicting even the available kernel packing bound 2H N+1. Consequently every infinite B₃ sequence has unbounded adjacent-gap ratio (f(n+1)−f(n))/(n+1)². The integer block argument uses no asymptotic regularity assumption. An eventual quadratic bound would become a global bound by enlarging G over finitely many early gaps.
+
+This addresses the quadratic-gap subclass of Erdős 41. A cubically bounded enumeration can contain isolated superquadratic jumps. The newer logarithmic-gap version requires the separate assumption of a cubic upper bound and a weighted choice of block sizes. The logarithmic version has not been formalized here. A related July 2026 derivation is discussed at https://www.erdosproblemaday.com/day/41-b3-density, inspired by Christian Táfula’s gap-counting method for zero-sum forms, https://arxiv.org/abs/2607.20753. The ordered-three-summand kernel capacity used above is the existing `CubicWindowPacking.shared_capacity`.
+
+Status at this checkpoint: handwritten integer argument and constants, kernel proof in progress. The original Erdős 41 theorem remains open on this branch.
