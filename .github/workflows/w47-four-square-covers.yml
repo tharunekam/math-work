@@ -1,0 +1,43 @@
+name: Independently enumerate all four-prime Fibonacci square obstructions
+on:
+  push:
+    branches: [verification/w47-fibonacci-rectangle-kernel]
+    paths: ['.github/workflows/w47-four-square-covers.yml']
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1b97e916815c442150db492ab73902ee005f2740
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/index-obstructions/prime-plus-square
+      - name: Check exact source and install integer factorization
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 1b97e916815c442150db492ab73902ee005f2740
+          python3 -m venv "$RUNNER_TEMP/math-check"
+          "$RUNNER_TEMP/math-check/bin/python" -m pip install --disable-pip-version-check sympy==1.14.0 mpmath==1.3.0
+      - name: Replay independent classifications
+        working-directory: research/math-fleet/workers/w47/runs/a154258/index-obstructions/prime-plus-square
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/arith-receipts"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/arith-receipts/commit"
+          sha256sum *.py *.mjs *.json > "$RUNNER_TEMP/arith-receipts/sha256"
+          node --version
+          python3 --version
+          node replay-all-four.mjs | tee "$RUNNER_TEMP/arith-receipts/node.log"
+          for script in check.py check_minimal_covers.py check_eight_squares.py checks_four_outside_three.py check_all_four.py; do
+            echo "$script"
+            "$RUNNER_TEMP/math-check/bin/python" "$script" | tee "$RUNNER_TEMP/arith-receipts/$script.log"
+          done
+      - name: Archive exact verification outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-all-four-square-covers
+          path: ${{ runner.temp }}/arith-receipts/
