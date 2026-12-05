@@ -18,7 +18,7 @@ private theorem total_append {α : Type} (xs ys : List α) (f : α → Int) :
   | nil => simp [total]
   | cons x xs ih => simp only [List.cons_append,total,ih]; omega
 
-private theorem total_map {α β : Type} (xs : List α) (f : α → β) (g : β → Int) :
+theorem total_map {α β : Type} (xs : List α) (f : α → β) (g : β → Int) :
     total g (xs.map f)=total (fun x => g (f x)) xs := by
   induction xs with
   | nil => rfl
