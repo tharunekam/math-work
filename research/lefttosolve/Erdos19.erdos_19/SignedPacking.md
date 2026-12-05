@@ -1,19 +1,20 @@
-# A signed incidence bound for the remaining packing cases
+# Uncovered lines in a signed packing
 
-Let $K$ be the collection of leaders. Suppose their real weights have total zero and sum to zero at each point, and that every leader has at least $r\ge2$ points. Let $U$ be disjoint from $K$ as a collection, with each member of $U$ meeting every leader. Any two distinct sets in their union meet in at most one point. Orient the weights so the smaller nonempty sign class is negative, and write $q$ for its size.
+Let $K$ be the leaders of a packing. Assume their real weights sum to zero, both globally and at each point. Let $U$ be a separate family of uncovered lines, each meeting every leader. Distinct members of $K\cup U$ meet in at most one point. Every leader has size at least $r\ge2$. Orient the weights so that the smaller sign class is negative, and write $q$ for its size.
 
-Choose a positive leader $A$. At every point of $A$, the column sum forces a negative leader there. Distinct points require distinct negative leaders. In particular $r\le |A|\le q$. There is a positive leader $B$ disjoint from $A$. To see this, sum the column balances over $A$ and subtract the total weight. The term from $A$ is strictly positive. If every positive leader met $A$, each other term would be nonnegative, a contradiction.
+**Then $|U|\le q(q-1)$.** Choose a positive leader $A$. Each of its points lies on a negative leader by the column balance, and different points require different negative leaders. In particular $|A|\le q$. There is a positive leader $B$ disjoint from $A$. To see this, sum the column balances over $A$ and subtract the total weight. The contribution of $A$ is positive. If every positive leader met $A$, every other contribution would be nonnegative, which contradicts the zero total.
 
-At least $r$ negative leaders meet each of $A$ and $B$, so at least (\max(0,2r-q)) meet both. These negative leaders and every member of $U$ each determine an ordered pair in $A\times B$. The points of the pair are distinct by disjointness. Two different sets cannot determine the same pair by linearity. This gives
+Write $a=|A|$ and $b=|B|$. At least $a$ negative leaders meet $A$, and at least $b$ meet $B$. If $t$ of them meet both, inclusion–exclusion gives $t+q\ge a+b$. These $t$ lines, together with $U$, inject into $A\times B$ by choosing a point on each transversal. Two different lines with the same ordered pair would meet twice. Thus $|U|+t\le ab$, and
 
-$$ |U|+\max(0,2r-q)\le q^2. $$
+$$|U|\le (a-1)(b-1)+q-1\le(q-1)^2+q-1=q(q-1).$$
 
-In the zero-mass branches H2 and H3 of the [high-rank reduction](https://github.com/lefttosolve2/open-math-agents/blob/93387769d75516e9580b80fb4d895740c9f750b6/reductions/Erdos19.erdos_19.R1.H2.R1.H1.R1.lean), the number $k$ of leaders satisfies $2q\le k$, the ambient order satisfies $n\ge2r^2-r$, and $n<|U|+k$. If $k\le2r+1$, then $q=r$ and $n<r^2+r+1$, an impossibility for $r\ge3$. Both branches therefore require $k\ge2r+2$. Larger values of $k$ and the other branches still need a coloring argument.
+## Consequence for the high-rank reduction
 
-## A sharp example for the incidence bound
+In the zero-mass branches H2 and H3 of the [registered reduction](https://github.com/lefttosolve2/open-math-agents/blob/93387769d75516e9580b80fb4d895740c9f750b6/reductions/Erdos19.erdos_19.R1.H2.R1.H1.R1.lean), the $k$ leaders satisfy $2q\le k$. The ambient order satisfies $n\ge2r^2-r$ and $n<|U|+k$. If $k\le2r+1$, the sign counts force $q=r$. This would give $n<r^2+r+1$, which is impossible for $r\ge3$. Both cases therefore require $k\ge2r+2$. The remaining larger packings and the other branches still require a coloring argument.
 
-On the affine plane over a field of prime-power order $q\ge3$, use the $q$ horizontal lines as positive leaders of weight 1 and the $q$ vertical lines as negative leaders of weight −1. For each nonzero finite slope $m$, add a new point $p_m$ and append it to all $q$ lines of slope $m$. These enlarged lines form $U$. Two with the same slope now meet at $p_m$; two with different slopes meet at one affine point. All meet every leader. The new points have zero incidence weight.
+## Equality in the incidence bound
 
-There are $q^2+q-1$ points, $2q$ leaders, and (q(q-1)) uncovered lines. Thus equality holds in the bound even with pairwise intersection in $U$ and with $|U|+k>n$. The uncovered lines have rank $q+1$. The order falls short of the high-rank cutoff by ((q-1)^2). Direct enumeration checked all intersections for prime orders 3, 5, 7, 11 and 13.
+Start with the affine plane over a field of prime-power order $q\ge3$. Give the $q$ horizontal lines weight $1$ and the $q$ vertical lines weight $-1$. For every nonzero finite slope $m$, add one new point $p_m$ to all $q$ lines of that slope. These enlarged lines form $U$. Two of the same slope meet at $p_m$. Two of different slopes meet at one affine point. Every member of $U$ meets every leader. The signed incidence at each new point is zero.
 
-The Lean files in this directory contain the formal counting arguments. The finite-field construction here is an ordinary mathematical argument.
+There are $q^2+q-1$ points, $2q$ leaders, and $q(q-1)$ uncovered lines. The bound is sharp even when the uncovered lines are pairwise intersecting and $|U|+k>n$. Their size is $q+1$. The order falls short of the high-rank cutoff by $(q-1)^2$. Direct enumeration confirmed all pair intersections for prime orders 3, 5, 7, 11 and 13. This finite-field construction is an ordinary proof.
+

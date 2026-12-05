@@ -5,10 +5,16 @@ open Finset
 
 namespace EFLTrades
 
-/-- If the negative side of a zero-mass trade has q leaders, the uncovered
-lines occupy at most q² transversal slots. At least 2r-q of those slots are
-already used by negative leaders, where r is the minimum rank.
-Negating all coefficients permits use of the smaller sign class. -/
+private theorem sharp_reserved_slots {u t a b q : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (aq : a ≤ q) (bq : b ≤ q) (slots : u + t ≤ a*b) (common : a + b ≤ t + q) :
+    u + q ≤ q*q := by
+  zify at *
+  nlinarith only [slots, common, mul_nonneg (sub_nonneg.mpr aq) (sub_nonneg.mpr hb),
+    mul_nonneg (sub_nonneg.mpr bq) (sub_nonneg.mpr (ha.trans aq))]
+
+/-- If the negative side of a zero-mass trade has q leaders, at most
+q(q-1) uncovered lines can meet all leaders. Negating the coefficients
+permits use of the smaller sign class. -/
 theorem uncovered_trade_bound {n r : ℕ} (K U : Finset (Finset (Fin n)))
     (w : Finset (Fin n) → ℝ) (hr : 2 ≤ r) (rank : ∀ A ∈ K, r ≤ A.card)
     (linear : ∀ A ∈ K ∪ U, ∀ B ∈ K ∪ U, A ≠ B → (A ∩ B).card ≤ 1)
@@ -17,7 +23,7 @@ theorem uncovered_trade_bound {n r : ℕ} (K U : Finset (Finset (Fin n)))
     (balance : ∀ x : Fin n, ∑ B ∈ K.filter (x ∈ ·), w B = 0)
     (positive : ∃ A ∈ K, 0 < w A) :
     let q := (K.filter fun B => w B < 0).card
-    U.card + (2 * r - q) ≤ q * q := by
+    U.card + q ≤ q * q := by
   classical
   let N := K.filter (fun D => w D < 0)
   let M (A : Finset (Fin n)) := K.filter fun D => w D < 0 ∧ (A ∩ D).Nonempty
@@ -33,13 +39,11 @@ theorem uncovered_trade_bound {n r : ℕ} (K U : Finset (Finset (Fin n)))
     obtain ⟨hD, hneg, _⟩ := mem_filter.mp hd
     exact mem_filter.mpr ⟨hD, hneg⟩
   let T := M A ∩ M B
-  have lower : 2 * r - N.card ≤ T.card := by
+  have overlap : A.card + B.card ≤ T.card + N.card := by
     have un : M A ∪ M B ⊆ N := union_subset (inside A) (inside B)
     have upper := card_le_card un
     have eqn := card_union_add_card_inter (M A) (M B)
-    have ra := rank A ha
-    have rb := rank B hb
-    change 2 * r - N.card ≤ (M A ∩ M B).card
+    change A.card + B.card ≤ (M A ∩ M B).card + N.card
     omega
   have Tin : T ⊆ K := fun _ h => (mem_filter.mp (mem_inter.mp h).1).1
   have UT : Disjoint U T := disjoint_left.mpr (fun D hu ht =>
@@ -60,8 +64,8 @@ theorem uncovered_trade_bound {n r : ℕ} (K U : Finset (Finset (Fin n)))
   have slots := Erdos19Packing.two_disjoint_transversals (U ∪ T) A B disj
     (fun C hc D hd => linear C (sub hc) D (sub hd)) hA hB
   rw [card_union_of_disjoint UT] at slots
-  exact (Nat.add_le_add_left lower U.card).trans (slots.trans
-    (Nat.mul_le_mul (incidentA.trans (card_le_card (inside A)))
-      (incidentB.trans (card_le_card (inside B)))))
+  exact sharp_reserved_slots (by have := rank A ha; omega) (by have := rank B hb; omega)
+    (incidentA.trans (card_le_card (inside A))) (incidentB.trans (card_le_card (inside B)))
+    slots overlap
 
 end EFLTrades
