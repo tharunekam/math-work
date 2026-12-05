@@ -1,0 +1,87 @@
+name: Apply a W69 checkpoint with the native operations planner
+on:
+  push:
+    branches: ['verification/w69-evidence-reader']
+    paths:
+      - '.github/workflows/w69-checkpoint.yml'
+      - 'verification/w69-evidence/checkpoint.json'
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/verification/w69-evidence/checkpoint.json'
+      - name: Prepare the scoped planner and guarded push
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -e '.task=="w69-context-free-sidon-bound-audit" and .track=="cleanup" and .run_id=="w69-context-free-dec05-0754z" and (.op=="heartbeat" or .op=="complete" or .op=="release" or .op=="claim")' verification/w69-evidence/checkpoint.json >/dev/null
+          git init --quiet registry
+          git -C registry remote add origin https://github.com/tharunekam/math-work.git
+          git -C registry sparse-checkout init --no-cone
+          git -C registry sparse-checkout set --no-cone /research/agent-operations/CONTROL.json
+          git -C registry config user.name 'github-actions[bot]'
+          git -C registry config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cat > plan.sh <<'SH'
+          set -euo pipefail
+          git -C registry fetch --quiet --depth=1 --filter=blob:none origin refs/heads/agent-operations
+          head=$(git -C registry rev-parse FETCH_HEAD)
+          control=research/agent-operations/CONTROL.json
+          git -C registry checkout --quiet --detach "$head"
+          blob=$(git -C registry rev-parse "$head:$control")
+          test "$(git -C registry rev-parse "$head:tools/agent_claims.py")" = 03eace2012e8420453fafd4702a0f93d5927b545
+          git -C registry show "$head:tools/agent_claims.py" > planner.py
+          jq --arg now "$(date -u +%FT%TZ)" '.now=$now' verification/w69-evidence/checkpoint.json > action.json
+          python3 planner.py --state "registry/$control" --action action.json --head "$head" --blob "$blob" > plan.json
+          jq -e --arg h "$head" --arg b "$blob" '.expected_head==$h and .expected_blob==$b and .changed==true and .task=="cleanup:w69-context-free-sidon-bound-audit"' plan.json >/dev/null
+          jq -jr .content plan.json > "registry/$control"
+          test "$(git -C registry hash-object "$control")" = "$(jq -r .new_blob plan.json)"
+          git -C registry add -- "$control"
+          test "$(git -C registry diff --cached --name-only)" = "$control"
+          git -C registry commit -q -m "$(jq -r .op action.json) W69 digit-language proof audit"
+          test "$(git -C registry rev-parse HEAD^)" = "$head"
+          SH
+          cat > commit.sh <<'SH'
+          set -euo pipefail
+          if git -C registry -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' push --quiet origin HEAD:refs/heads/agent-operations; then
+            sha=$(git -C registry rev-parse HEAD)
+            blob=$(jq -r .new_blob plan.json)
+            git -C registry fetch --quiet --no-tags --filter=blob:none origin refs/heads/agent-operations
+            git -C registry merge-base --is-ancestor "$sha" FETCH_HEAD
+            test "$(git -C registry rev-parse "$sha:research/agent-operations/CONTROL.json")" = "$blob"
+            echo "$sha" > delivered
+            jq -c --arg sha "$sha" '.task as $t | {sha:$sha,blob:.new_blob,entry:(.content|fromjson).tasks[$t]}' plan.json | sed 's/^/W69_APPLIED /'
+          fi
+          SH
+      - name: Plan against current registry (1)
+        shell: bash
+        run: if ! test -e delivered; then bash plan.sh; fi
+      - name: Fast-forward the exact proposal (1)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if ! test -e delivered; then bash commit.sh; fi
+      - name: Plan against current registry (2)
+        shell: bash
+        run: if ! test -e delivered; then bash plan.sh; fi
+      - name: Fast-forward the exact proposal (2)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if ! test -e delivered; then bash commit.sh; fi
+      - name: Plan against current registry (3)
+        shell: bash
+        run: if ! test -e delivered; then bash plan.sh; fi
+      - name: Fast-forward the exact proposal (3)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if ! test -e delivered; then bash commit.sh; fi
+      - name: Require a confirmed checkpoint
+        run: test -s delivered
