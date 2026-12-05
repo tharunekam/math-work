@@ -1,0 +1,46 @@
+{
+  "scope": "Abstract finite-image cocycle results used in W147 number-field BSD research.",
+  "result": "Lean accepted the generic finite-orbit annihilator, invariance and divisibility of the period, and the coprime-annihilator criterion.",
+  "root_proof": false,
+  "prior_source": "The orbit-sum argument is described in @carterleffen's ShaTorsion library in the accepted upstream two-descent source.",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "worker_commit": "d5a772b89467daa8cf5ba68da9a8dda3f3b7b5f5",
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47504491950",
+  "job": "https://github.com/tharunekam/math-work/actions/runs/47504491950/job/145625620844",
+  "exit_code": 0,
+  "commands": [
+    "lean -j1 -o BSDResearch/FiniteCocycleOrbit.olean BSDResearch/FiniteCocycleOrbit.lean",
+    "lean -j1 BSDResearch/OrbitPeriod.lean"
+  ],
+  "source_blobs": {
+    "FiniteCocycleOrbit": "5154a00368a12b291da293543c5dcdbbefd8d34e",
+    "OrbitPeriod": "3ae311af37110cfac2080969e82a453f68b0b8bc"
+  },
+  "axioms_checked": [
+    "BSDResearch.finiteRange_annihilator",
+    "BSDResearch.period_dvd_equivalent_image",
+    "BSDResearch.principal_of_coprime_annihilators"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "lint": "Four style warnings on two local instances and two unused group parameters. Kernel and declaration axiom checks passed.",
+  "archive": {
+    "source": "GitHub Actions archive",
+    "artifact_id": 15927771414,
+    "archive_sha256": "179256a4c528578b0f934ffc340a7fe107341c9efa307e36dc48ac3ebdcf55bd",
+    "archive_bytes": 1551,
+    "archive_base64": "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",
+    "contents": {
+      "orbit.log": "BSDResearch/FiniteCocycleOrbit.lean:22:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nBSDResearch/FiniteCocycleOrbit.lean:23:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\n'BSDResearch.finiteRange_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "period.log": "BSDResearch/OrbitPeriod.lean:23:0: warning: automatically included section variable(s) unused in theorem `BSDResearch.period_dvd_iff`:\n  [Group G]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Group G] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nBSDResearch/OrbitPeriod.lean:35:0: warning: automatically included section variable(s) unused in theorem `BSDResearch.period_eq_of_principal_difference`:\n  [Group G]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Group G] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n'BSDResearch.period_dvd_equivalent_image' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BSDResearch.principal_of_coprime_annihilators' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "source-sha256": "cde7d4904d248f0225eab5253c622159f276acdc4b09287d0065f6d721992cb4  formal/BSDResearch/FiniteCocycleOrbit.lean\n1c9ff88daf9b1a7902799bf9e6f921b712b79ea692f1db54125fca4f5e9fbe95  formal/BSDResearch/OrbitPeriod.lean\n",
+      "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "worker-commit": "d5a772b89467daa8cf5ba68da9a8dda3f3b7b5f5\n"
+    }
+  }
+}
