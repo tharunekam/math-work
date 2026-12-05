@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <map>
 #include <random>
 #include <vector>
 constexpr int p=1000000007;
@@ -60,8 +61,8 @@ int rank_top(std::vector<int> const &tops,int prime) {
     }return rank;
 }
 int main(){
-    std::array<std::array<std::array<int,3>,40>,9> counts{};int c,f;
-    while(std::cin>>c>>f){if(c<5||c>8||f<31||f>39)return 2;
+    std::map<int,std::array<std::array<int,3>,40>> counts;int c,f;
+    while(std::cin>>c>>f){if((c!=5&&c!=7&&c!=8&&c!=4311&&c!=432&&c!=6111&&c!=621&&c!=63)||f<31||f>39)return 2;
         std::vector<int> tops(f);for(int &t:tops)if(!(std::cin>>t))return 2;
         std::array<int,9> order{};std::array<int,9> off{};for(int a=0;a<9;++a){order[a]=a;for(int t:tops)if(!(t>>a&1))++off[a];}
         std::sort(order.begin(),order.end(),[&](int a,int b){return off[a]<off[b];});
@@ -71,6 +72,6 @@ int main(){
         if(proved){++counts[c][f][1];continue;}
         ++counts[c][f][2];std::cout<<c<<" "<<f;for(int t:tops)std::cout<<" "<<t;std::cout<<"\n";
     }
-    for(int a:{5,7,8})for(int i=31;i<=39;++i)if(counts[a][i][0]+counts[a][i][1]+counts[a][i][2])
+    for(int a:{5,7,8,4311,432,6111,621,63})for(int i=31;i<=39;++i)if(counts[a][i][0]+counts[a][i][1]+counts[a][i][2])
        std::cerr<<a<<" "<<i<<" "<<counts[a][i][0]<<" "<<counts[a][i][1]<<" "<<counts[a][i][2]<<"\n";
 }
