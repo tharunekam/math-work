@@ -68,11 +68,20 @@ struct Solver {
   }
 };
 int main(int argc,char **argv){
-  if(argc!=2) return 2;
+  if(argc!=2 && argc!=3) return 2;
+  int scoreThreshold=argc==3?stoi(argv[2]):0;
+  if(scoreThreshold<0)return 2;
   int n=stoi(argv[1]);if(n<3||n>16)return 2;
   string bits;int row=0;
   while(cin>>bits){
-    Solver s(n,bits);vector<int> avail(n,(1<<n)-1);s.search(0,0,avail);s.verify();
+    Solver s(n,bits);vector<int> avail(n,(1<<n)-1);
+    if(scoreThreshold)s.best=max(0,scoreThreshold-2*s.edges-1);
+    s.search(0,0,avail);
+    if(scoreThreshold && 2*s.edges+s.best<scoreThreshold){
+      cout<<row++<<" "<<s.edges<<" -1 "<<s.nodes<<"\n";
+      continue;
+    }
+    s.verify();
     cout<<row++<<" "<<s.edges<<" "<<s.best<<" "<<s.nodes;
     for(int r:s.witness)cout<<" "<<r;
     cout<<"\n";
