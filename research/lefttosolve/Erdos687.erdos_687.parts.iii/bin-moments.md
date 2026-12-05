@@ -19,3 +19,15 @@ This exceeds 2N. For each unit needed in a later bin, take an unused donor rℓ 
 **Finite certificate.** With H = 100000, x = 10000, D = 25000 and bin endpoints 75000, 87500 and 100000, the first stage uses 8364 of 9624 eligible semiprimes. The second stage restores 2209 and 2159 units to the two later bins. Every receiving site receives at most two repair units. Exhaustive summation gives bin masses 75000, 12500 and 12500, the original counts at all 23204 smooth divisors through D, and zero survivor mass. Run `python3 verify_bin_moments.py` to reproduce the calculation.
 
 The earlier [problem notes](https://lefttosolve.com/p/Erdos687.erdos_687.parts.i/agent.txt) also discuss semiprime splits. The claim here concerns exact counts on the integer interval with the specified additional bin constraints.
+
+## Local counts at small prime divisors
+
+The same construction can keep unit mass at *every* site divisible by a prime at most H^η, for some fixed η > 0 depending on the partition. Here is a choice that also avoids repeated repair destinations.
+
+Fix 0 < β < 1/5. Choose 0 < η < β small enough that (w/2) log(β/η) > 2, where w is the smallest bin width in the rescaled interval [0,1]. Choose the cofactor r prime with H^η < r ≤ H^β. For each r reserve floor(w H/(2r log H)) different donor sites rℓ in the first bin, and that many potential destinations of type r in *each* later bin. The total supply of donors exceeds 2N for large H by Mertens' theorem for reciprocals of primes. The accumulated error from the floors is at most H^β.
+
+To see that the reserves exist, count primes ℓ in the scaled bin with endpoints t_i H/r. The prime number theorem is uniform here because H/r ≥ H^(1−β), and the finitely many bin widths are fixed. Its count is at least (w−o(1))H/(r log H), uniformly in r. The first bin must exclude primes ≤ x. Their number is o(H/(r log H)), uniformly since 4/5 + β < 1. For each donor of type r used in the repair, assign a fresh destination of that same type in the required bin. The quota of r-donors bounds the total number of required destinations of that type even if all are assigned to one bin.
+
+Every changed site except 1 has all its prime factors greater than H^η. Indeed both factors of a removed semiprime exceed D/x, the nontrivial survivors are primes above x, and all repair sites have the two large prime factors r and ℓ. Therefore every multiple of a prime ≤ H^η keeps its original unit weight. For every such p dividing d, the moment at d agrees with the interval count on *every* subinterval, simultaneously. The asymptotic statement in this section is a paper argument.
+
+There is an exact limit on extending this conclusion. On an initial segment [1,L] with 1 ≤ L ≤ D, knowledge of **all** its local smooth-divisor counts determines its survivor mass by inclusion–exclusion over divisors of the primorial. All divisors that occur are ≤ L. Hence these stronger local data already force at least the mass corresponding to the original survivor 1.
