@@ -69,8 +69,8 @@ jobs:
           set -euo pipefail
           {
             printf 'import Mathlib\n'
-            awk '$1 != "import"' "evidence/$PROOFS/W160Mask.lean" "evidence/$PROOFS/ComplementaryCuts.lean" "evidence/$PROOFS/RobustHalf.lean" "evidence/$PROOFS/Vega16Band.lean" "evidence/$PROOFS/CoreCircle.lean" "evidence/$PROOFS/DefectTransfer.lean" "evidence/$PROOFS/CheapWing.lean" "evidence/$PROOFS/ExactChord.lean"
-            printf '\n#print axioms W160VegaRounding.band_sparse_mask\n#print axioms W160VegaRounding.sparseHalfOfMaximum\n#print axioms W160CoreCircle.heavy_core_small_crown\n#print axioms W160DefectTransfer.four_defect_sparse_mask\n#print axioms W160CheapWing.sparse_mask_of_cheap_wing\n#print axioms MathFleetFractionalRounding.nested_exact_half\n'
+            awk '$1 != "import"' "evidence/$PROOFS/W160Mask.lean" "evidence/$PROOFS/ComplementaryCuts.lean" "evidence/$PROOFS/RobustHalf.lean" "evidence/$PROOFS/Vega16Band.lean" "evidence/$PROOFS/CoreCircle.lean" "evidence/$PROOFS/DefectTransfer.lean" "evidence/$PROOFS/CheapWing.lean" "evidence/$PROOFS/PricedEndpoint.lean" "evidence/$PROOFS/ExactChord.lean"
+            printf '\n#print axioms W160VegaRounding.band_sparse_mask\n#print axioms W160VegaRounding.sparseHalfOfMaximum\n#print axioms W160CoreCircle.heavy_core_small_crown\n#print axioms W160DefectTransfer.four_defect_sparse_mask\n#print axioms W160CheapWing.sparse_mask_of_cheap_wing\n#print axioms W160CheapWing.escape_cell\n#print axioms MathFleetFractionalRounding.nested_exact_half\n'
           } > formal/W160Regions.lean
           sha256sum formal/W160Regions.lean >>result/source.sha256
           printf '%s\n' 'lake env lean W160Regions.lean' >result/command.txt
