@@ -26,14 +26,18 @@ def main():
             raise ValueError("Changed proof of geometric propagation equivalence")
         clean = "\n".join(x for x in path.read_text().splitlines() if not x.startswith(("import ","#print axioms ")))
         pieces.append(clean.strip()+"\n")
-    start = "namespace W40WaveTape\n"
+    start = "namespace W40WaveTape\nopen W40PackedBoard W40SharedWorlds W40SharedGeometry W40Joint\n"
     exp = "sweep ((W40RiceTape.span page length).map read) mask old.val"
     proof = "rw [← new.property]"
-    if any(text.count(k)!=1 for k in (start,exp,proof)):
-        raise ValueError("Unexpected propagation boundary")
-    text = text.replace(start,"\n".join(pieces)+"\n"+start)
-    text = text.replace(exp,"W40TrieFastSweep.sweepFast"+exp[len("sweep"):])
-    text = text.replace(proof,"rw [← new.property,W40TrieFastSweep.sweepFast_eq]")
+    if text.count(start)!=1:
+        raise ValueError(f"Expected one original guarded state section; found {text.count(start)}")
+    before, rest = text.split(start)
+    section, after = rest.split("end W40WaveTape\n",1)
+    if section.count(exp)!=1 or section.count(proof)!=1:
+        raise ValueError(f"Unexpected transition bindings: {section.count(exp)} expressions and {section.count(proof)} rewrites")
+    section = section.replace(exp,"W40TrieFastSweep.sweepFast"+exp[len("sweep"):])
+    section = section.replace(proof,"rw [← new.property,W40TrieFastSweep.sweepFast_eq]")
+    text = before+"\n".join(pieces)+"\n"+start+section+"end W40WaveTape\n"+after
     if text.count("theorem OMA.solution :")!=1 or text.count(" := advance ")!=220:
         raise ValueError("Changed target or transition sequence")
     raw = text.encode()
