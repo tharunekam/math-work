@@ -1,0 +1,149 @@
+PhysicalResidualSelection.lean:40:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (Available a Y p i) ?m.62 ?m.63
+in the target expression
+  (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) i =
+    (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) j
+
+case pos
+m : ℕ
+a : Fin m
+Y : Family m
+p : ℕ
+k : Missing a Y p ↪ OffApex a Y p
+i j : Ridge a p
+eq :
+  (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) i =
+    (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) j
+hi : Available a Y p i
+hj : Available a Y p j
+⊢ i = j
+PhysicalResidualSelection.lean:42:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (Available a Y p i) ?m.67 ?m.68
+in the target expression
+  (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) i =
+    (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) j
+
+case neg
+m : ℕ
+a : Fin m
+Y : Family m
+p : ℕ
+k : Missing a Y p ↪ OffApex a Y p
+i j : Ridge a p
+eq :
+  (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) i =
+    (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) j
+hi : Available a Y p i
+hj : ¬Available a Y p j
+⊢ i = j
+PhysicalResidualSelection.lean:44:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (Available a Y p i) ?m.72 ?m.73
+in the target expression
+  (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) i =
+    (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) j
+
+case pos
+m : ℕ
+a : Fin m
+Y : Family m
+p : ℕ
+k : Missing a Y p ↪ OffApex a Y p
+i j : Ridge a p
+eq :
+  (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) i =
+    (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) j
+hi : ¬Available a Y p i
+hj : Available a Y p j
+⊢ i = j
+PhysicalResidualSelection.lean:46:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (Available a Y p i) ?m.77 ?m.78
+in the target expression
+  (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) i =
+    (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) j
+
+case neg
+m : ℕ
+a : Fin m
+Y : Family m
+p : ℕ
+k : Missing a Y p ↪ OffApex a Y p
+i j : Ridge a p
+eq :
+  (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) i =
+    (fun r => if h : Available a Y p r then cone a Y p ⟨r, h⟩ else ↑(k ⟨r, h⟩)) j
+hi : ¬Available a Y p i
+hj : ¬Available a Y p j
+⊢ i = j
+PhysicalResidualSelection.lean:65:66: error: unsolved goals
+m n p : ℕ
+X : Family m
+dim : m = n + (p + 1) + 2
+hn : 0 < n
+a : Fin m
+cx : IsComplex X
+dx : HasDim X n
+vx : ∀ (v : Fin m), {v} ∈ X
+k : Missing a (fullDual X) p ↪ OffApex a (fullDual X) p
+unit : IsUnit ((residualMatrix a (fullDual X) p).submatrix id ⇑k).det
+j : Missing a (fullDual X) p
+⊢ { toFun := fun r => if h : Available a (fullDual X) p r then cone a (fullDual X) p ⟨r, h⟩ else ↑(k ⟨r, h⟩),
+        inj' := ⋯ }
+      ↑j =
+    ↑(k j)
+PhysicalResidualSelection.lean:63:10: error: declaration uses `sorry`
+PhysicalResidualSelection.lean:66:30: error: This simp argument is unused:
+  j.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [completeSelection]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PhysicalResidualSelection.lean:109:33: error: unsolved goals
+m n p : ℕ
+X : Family m
+dim : m = n + (p + 1) + 2
+a : Fin m
+cx : IsComplex X
+dx : HasDim X n
+vx : ∀ (v : Fin m), {v} ∈ X
+ax : Acyclic X
+f : Missing a (fullDual X) p → ℤ
+Y : Family m := fullDual X
+lift : Ridge a p → ℤ := fun r => if h : ¬Available a Y p r then f ⟨r, h⟩ else 0
+z : Chamber (fullDual X) p → ℤ
+hz : (matrix a (fullDual X) p).mulVec z = lift
+r : Missing a (fullDual X) p
+prescribed : (matrix a (fullDual X) p).mulVec z ↑r = lift ↑r
+⊢ Available a Y p ↑r → 0 = f r
+PhysicalResidualSelection.lean:113:6: error: Tactic `apply` failed: could not unify the conclusion of `restricted_sum fun t => a ∉ ↑t`
+  ∑ i, ?g ↑i = ∑ i, ?g i
+with the goal
+  ∑ t, matrix a Y p ↑r ↑t * z ↑t = ∑ t, matrix a Y p (↑r) t * z t
+
+Note: The full type of `restricted_sum fun t => a ∉ ↑t` is
+  ∀ (g : Chamber Y p → ℤ), (∀ (i : Chamber Y p), ¬a ∉ ↑i → g i = 0) → ∑ i, g ↑i = ∑ i, g i
+
+m n p : ℕ
+X : Family m
+dim : m = n + (p + 1) + 2
+a : Fin m
+cx : IsComplex X
+dx : HasDim X n
+vx : ∀ (v : Fin m), {v} ∈ X
+ax : Acyclic X
+f : Missing a (fullDual X) p → ℤ
+Y : Family m := fullDual X
+lift : Ridge a p → ℤ := fun r => if h : ¬Available a Y p r then f ⟨r, h⟩ else 0
+z : Chamber (fullDual X) p → ℤ
+hz : (matrix a (fullDual X) p).mulVec z = lift
+r : Missing a (fullDual X) p
+prescribed : (matrix a (fullDual X) p).mulVec z ↑r = lift ↑r
+val : lift ↑r = f r
+⊢ ∑ t, matrix a Y p ↑r ↑t * z ↑t = ∑ t, matrix a Y p (↑r) t * z t
+PhysicalResidualSelection.lean:109:47: error: This simp argument is unused:
+  r.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lift]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

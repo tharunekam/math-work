@@ -1,0 +1,35 @@
+OmittedChamberCriterion.lean:44:55: error: unsolved goals
+R : Type u_1
+C : Type u_2
+I : Type u_4
+inst✝¹ : Fintype R
+inst✝ : Fintype C
+A : Matrix I C ℤ
+k : R ↪ C
+x : R → ℤ
+v : C → ℤ := fun t => if h : t ∈ Set.range ⇑k then x (Classical.choose h) else 0
+on : ∀ (i : R), v (k i) = x i
+t : C
+absent : t ∉ Set.range ⇑k
+⊢ ∀ (x_1 : R) (h : k x_1 = t), x (Classical.choose ⋯) = 0
+OmittedChamberCriterion.lean:43:12: error: This simp argument is unused:
+  mem
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v, eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OmittedChamberCriterion.lean:43:16: error: This simp argument is unused:
+  eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v, mem]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OmittedChamberCriterion.lean:44:66: error: This simp argument is unused:
+  absent
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
