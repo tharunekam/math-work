@@ -21,7 +21,7 @@ theorem eval_scale (u : K × K) (xs : Terms K) (n : Nat) :
   induction xs with
   | nil => simp [scaleTerms,eval,evalTerms]
   | cons v vs ih =>
-    simp only [scaleTerms,List.map_cons,eval_cons,Prod.fst,Prod.snd,mul_pow] at *
+    simp only [scaleTerms,List.map_cons,eval_cons,mul_pow] at *
     rw [ih]
     ring
 

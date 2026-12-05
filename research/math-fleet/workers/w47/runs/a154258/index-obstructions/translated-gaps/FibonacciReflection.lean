@@ -49,7 +49,9 @@ theorem fibonacci_reflected_square {R : Type*} [CommRing R] (f : ℕ → R)
     intro i
     induction i with
     | zero => simp
-    | succ i ih => rw [pow_succ, mul_pow, ih]; simp
+    | succ i ih =>
+        rw [pow_succ (-1 : R) i, mul_pow, ih]
+        norm_num
   rw [(pair t ht).1, mul_pow, neg_sq, sign, one_mul]
 
 end A154258.Gaps

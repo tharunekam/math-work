@@ -60,15 +60,15 @@ theorem Layer.eval_safe (l : Layer) (n : Nat) : eval l.terms n ≠ 0 ↔ l.safe 
       rw [← pow_mul,← pow_mul,Nat.mul_comm 2 n]
     have factors : eval l.terms n = (l.root^n-l.root^a)*(l.root^n-l.root^b) := by
       simp [Layer.terms,h,eval,evalTerms,sq]
-      <;> ring
+      ring
     rw [factors]
-    simp [Layer.safe,h,mul_ne_zero_iff,sub_ne_zero,l.eq_iff]
+    simp [Layer.safe,h,sub_ne_zero,l.eq_iff]
 
 theorem product_safe (ls : List Layer) (n : Nat) :
     (ls.map (fun l => eval l.terms n)).prod ≠ 0 ↔ ∀ l ∈ ls, l.safe n := by
   induction ls with
   | nil => simp
-  | cons l ls ih => simp [mul_ne_zero_iff,Layer.eval_safe,ih]
+  | cons l ls _ => simp [Layer.eval_safe]
 
 /-- A nonempty complement of k pairs of residue classes contains a point
 among every 3^k consecutive natural numbers, regardless of the moduli. -/

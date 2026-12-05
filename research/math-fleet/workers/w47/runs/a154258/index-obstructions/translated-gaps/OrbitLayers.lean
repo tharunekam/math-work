@@ -50,12 +50,13 @@ theorem layer_of_two_states {α : Type*} (u : Nat → α) (P : α → Prop) {d :
     refine ⟨⟨d,hd,some (i,j)⟩,?_⟩
     intro n
     change (n%d ≠ i%d ∧ n%d ≠ j%d) ↔ ¬P (u n)
-    rw [← cycle n i,← cycle n j]
     constructor
     · intro free hn
-      exact (all n hn).elim free.1 free.2
+      exact (all n hn).elim (fun e => free.1 ((cycle n i).mp e))
+        (fun e => free.2 ((cycle n j).mp e))
     · intro free
-      exact ⟨fun e => free (e.symm ▸ hi),fun e => free (e.symm ▸ hj)⟩
+      exact ⟨fun e => free (((cycle n i).mpr e).symm ▸ hi),
+        fun e => free (((cycle n j).mpr e).symm ▸ hj)⟩
   · refine ⟨⟨d,hd,none⟩,?_⟩
     intro n
     exact ⟨fun _ hn => hit ⟨n,hn⟩,fun _ => True.intro⟩
