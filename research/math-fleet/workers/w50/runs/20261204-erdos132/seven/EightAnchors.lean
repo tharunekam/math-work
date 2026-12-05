@@ -1,5 +1,8 @@
 import RhombusGeometry
 import CenteredTriangleCode
+import AnchorRatios
+import ScaledSquare
+import ThreeReindex
 
 namespace Erdos132.Seven
 open Erdos132.PlanarGram
@@ -111,8 +114,110 @@ theorem centered_eight_impossible (o u v w : Plane) (p : Fin 4 → Plane)
   have hc := Fintype.card_le_of_injective idx ii
   norm_num at hc
 
+/-- Four anchors omitting the largest distance cannot coexist with four
+other points of the same three-distance spectrum. This is independent of
+multiplicity and is the local geometric part of the eight-site proof. -/
+theorem four_anchor_eight_impossible (q p : Fin 4 → Plane)
+    {a x y : ℝ} (ha : 0 < a) (hx : 1 < x) (hy : x < y)
+    (pi : Function.Injective p)
+    (anchor : ∀ i j, i ≠ j → sqDist (q i) (q j) = a ∨ sqDist (q i) (q j) = a*x)
+    (crossing : ∀ i j, sqDist (q j) (p i) = a ∨ sqDist (q j) (p i) = a*x ∨
+      sqDist (q j) (p i) = a*y)
+    (inside : ∀ i j, i ≠ j → sqDist (p i) (p j) = a ∨
+      sqDist (p i) (p j) = a*x ∨ sqDist (p i) (p j) = a*y) : False := by
+  classical
+  let e : Fin 3 → Fin 4 := fun i => ⟨i.val, by omega⟩
+  have ei : Function.Injective e := by
+    intro i j h
+    apply Fin.ext
+    exact congrArg Fin.val h
+  let P := p ∘ e
+  have Pi : Function.Injective P := pi.comp ei
+  let lab (i j : Fin 4) : Bool := decide (sqDist (q i) (q j) ≠ a)
+  have labels (i j : Fin 4) (ne : i ≠ j) :
+      sqDist (q i) (q j) = a * Erdos132.FiveColors.weight (lab i j) x := by
+    rcases anchor i j ne with h|h
+    · simp [lab,h,Erdos132.FiveColors.weight]
+    · have hn : sqDist (q i) (q j) ≠ a := by rw [h]; nlinarith
+      simp [lab,hn,Erdos132.FiveColors.weight,h]
+  rcases four_anchor_ratios q lab ha hx labels with h2|h3|hr|hg
+  · apply ratio_two_seven_impossible q P ha (h2 ▸ hy) Pi
+    · intro i j ne
+      simpa [h2,mul_comm] using anchor i j ne
+    · intro i j
+      simpa only [P,Function.comp_apply,sqDist,dist_comm (q j) (p (e i)),h2,mul_comm a 2]
+        using crossing (e i) j
+    · intro i j ne
+      change sqDist (p (e i)) (p (e j)) ≤ a*y
+      rcases inside (e i) (e j) (ei.ne ne) with h|h|h <;> nlinarith
+  · have hy3 : 3 < y := h3 ▸ hy
+    have a3 (i j : Fin 4) (ne : i ≠ j) :
+        sqDist (q i) (q j) = a ∨ sqDist (q i) (q j) = 3*a := by
+      simpa [h3,mul_comm] using anchor i j ne
+    obtain ⟨σ,_,h01,h02,h03,h23,pattern⟩ := reindex_ratio_three q ha a3
+    let Q := q ∘ σ
+    have codes (i j : Fin 4) : sqDist (Q j) (p i)/a=1 ∨
+        sqDist (Q j) (p i)/a=3 ∨ sqDist (Q j) (p i)/a=y := by
+      change sqDist (q (σ j)) (p i)/a=1 ∨ _ ∨ _
+      rcases crossing i (σ j) with h|h|h
+      · exact Or.inl (by rw [h,div_self ha.ne'])
+      · exact Or.inr (Or.inl (by rw [h,h3,mul_comm a 3,mul_div_cancel_right₀ _ ha.ne']))
+      · exact Or.inr (Or.inr (by rw [h,mul_comm a y,mul_div_cancel_right₀ _ ha.ne']))
+    rcases pattern with ⟨h12,h13⟩|⟨h12,h13⟩
+    · let N := normalizePlane a
+      have norm {u v : Plane} {t : ℝ} (h : sqDist u v = a*t) :
+          sqDist (N u) (N v) = t := by
+        change sqDist (normalizePlane a u) (normalizePlane a v)=t
+        rw [sqDist_normalize a ha.le,h,mul_comm a t,mul_div_cancel_right₀ _ ha.ne']
+      have unit {u v : Plane} (h : sqDist u v=a) : sqDist (N u) (N v)=1 :=
+        norm (by simpa using h)
+      apply unit_rhombus_eight_impossible (N (Q 0)) (N (Q 1)) (N (Q 2)) (N (Q 3))
+        (N ∘ p) ((normalizePlane_injective ha).comp pi) hy3
+        (unit h01) (unit h02) (unit h12) (unit h03) (unit h13)
+        (norm (by simpa only [mul_comm] using h23))
+      · intro i z hz
+        simp only [List.mem_cons,List.mem_singleton] at hz
+        obtain ⟨j,hj⟩ : ∃ j : Fin 4, N (Q j)=z := by
+          rcases hz with h|h|h|h
+          · exact ⟨0,h.symm⟩
+          · exact ⟨1,h.symm⟩
+          · exact ⟨2,h.symm⟩
+          · exact ⟨3,h.symm⟩
+        rw [← hj]
+        change sqDist (normalizePlane a (Q j)) (normalizePlane a (p i))=1 ∨ _ ∨ _
+        simp only [sqDist_normalize a ha.le]
+        exact codes i j
+      · intro i j ne
+        change sqDist (normalizePlane a (p i)) (normalizePlane a (p j)) ≤ y
+        rw [sqDist_normalize a ha.le]
+        apply (div_le_iff₀ ha).mpr
+        rcases inside i j ne with h|h|h <;> nlinarith
+    · apply centered_eight_impossible (Q 0) (Q 1) (Q 2) (Q 3) p pi ha hy3
+        h01 h02 h03 h12 h13 h23
+      intro i z hz
+      simp only [List.mem_cons,List.mem_singleton] at hz
+      rcases hz with h|h|h|h
+      · simpa only [h] using codes i 0
+      · simpa only [h] using codes i 1
+      · simpa only [h] using codes i 2
+      · simpa only [h] using codes i 3
+  · apply irrational_ratio_seven_impossible q P ha hx hy _ Pi anchor
+      (fun i j => crossing (e i) j) (fun i j ne => inside (e i) (e j) (ei.ne ne))
+    left
+    have h := Real.sq_sqrt (by norm_num : 0 ≤ (3:ℝ))
+    rw [hr]
+    nlinarith
+  · apply irrational_ratio_seven_impossible q P ha hx hy _ Pi anchor
+      (fun i j => crossing (e i) j) (fun i j ne => inside (e i) (e j) (ei.ne ne))
+    right
+    have h := Real.sq_sqrt (by norm_num : 0 ≤ (5:ℝ))
+    rw [hg]
+    nlinarith
+
 end Erdos132.Seven
 #print axioms Erdos132.Seven.rhombus_no_four_codes
 #print axioms Erdos132.Seven.unit_rhombus_eight_impossible
 #print axioms Erdos132.Seven.centered_anchor_unique
 #print axioms Erdos132.Seven.centered_eight_impossible
+
+#print axioms Erdos132.Seven.four_anchor_eight_impossible
