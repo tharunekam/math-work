@@ -82,6 +82,12 @@ def main():
                 lakefile.write_text(contents)
                 run(["lean","--run",str(upstream/"tools/oma_stage.lean"),str(upstream),imp,"--git"],f"stage-{idx}-{pos}")
             run(["lake","build",imp],f"build-{idx}-{pos}")
+            # A development cache is saved only after Lake validates the restored artifacts.
+            if imp.startswith(("OMAReductions.", "OMAStatements.")):
+                (results/"canonical-dependencies-ready.json").write_text(json.dumps({
+                    "upstream":base, "formal_conjectures":PIN, "module":imp,
+                    "lean":receipt["lean"], "mathlib_manifest_sha256":hashlib.sha256((formal/"lake-manifest.json").read_bytes()).hexdigest(),
+                }, indent=2, sort_keys=True)+"\n")
         modpath=Path(*name.split("."))
         fp=(formal/modpath).with_suffix(".lean")
         fp.parent.mkdir(parents=True,exist_ok=True)

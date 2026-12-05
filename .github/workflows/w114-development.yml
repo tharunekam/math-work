@@ -70,9 +70,33 @@ jobs:
           lean --version | tee "$GITHUB_WORKSPACE/results/lean-version.txt"
           grep -F "$LEAN_COMMIT" "$GITHUB_WORKSPACE/results/lean-version.txt"
           lake exe cache get 2>&1 | tee "$GITHUB_WORKSPACE/results/cache.log"
+      - name: Restore immutable canonical dependency objects
+        id: canonical-cache
+        uses: actions/cache/restore@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          key: w114-canonical-olean-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.FORMAL_COMMIT }}-${{ env.LEAN_COMMIT }}-${{ env.MANIFEST_SHA256 }}-${{ steps.request.outputs.revision }}
+          path: |
+            formal/.lake/build/lib/lean/OMAReductions
+            formal/.lake/build/lib/lean/OMAStatements
+            formal/.lake/build/lib/lean/FormalConjectures
+            formal/.lake/build/ir/OMAReductions
+            formal/.lake/build/ir/OMAStatements
+            formal/.lake/build/ir/FormalConjectures
       - name: Build the requested modules and audit their axioms
         shell: bash
         run: python3 evidence/research/math-fleet/workers/w114/checker/run_development.py check "$GITHUB_WORKSPACE"
+      - name: Retain successfully built canonical dependencies
+        if: always() && steps.canonical-cache.outputs.cache-hit != 'true' && hashFiles('results/canonical-dependencies-ready.json') != ''
+        uses: actions/cache/save@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          key: w114-canonical-olean-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.FORMAL_COMMIT }}-${{ env.LEAN_COMMIT }}-${{ env.MANIFEST_SHA256 }}-${{ steps.request.outputs.revision }}
+          path: |
+            formal/.lake/build/lib/lean/OMAReductions
+            formal/.lake/build/lib/lean/OMAStatements
+            formal/.lake/build/lib/lean/FormalConjectures
+            formal/.lake/build/ir/OMAReductions
+            formal/.lake/build/ir/OMAStatements
+            formal/.lake/build/ir/FormalConjectures
       - name: Preserve source, axiom reports and complete command outputs
         id: saved
         if: always()
