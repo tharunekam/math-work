@@ -1,0 +1,87 @@
+name: W100 audit the complete registered tree and existing public receipt
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths: ['.github/workflows/w100-registered-tree-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c68ce70803f903d978ffd42af56763fdce456a53
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
+      - name: Verify source bytes, registered imports and complete reduction arities
+        env:
+          FOLDER: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          f = Path(os.environ['FOLDER'])
+          m = json.loads((f/'registered-proof-tree.json').read_text())
+          nodes = {x['path']:x for x in m['files']}
+          assert len(nodes)==len(m['files'])==22
+          root = m['catalog']
+          for path,row in sorted(nodes.items()):
+              blob = (f/Path(path).name).read_bytes()
+              assert len(blob)==row['utf8_bytes'] and len(blob)<=m['byte_limit'], path
+              assert hashlib.sha256(blob).hexdigest()==row['sha256'], path
+              assert hashlib.sha1(b'blob '+str(len(blob)).encode()+b'\0'+blob).hexdigest()==row['git_blob'],path
+              parent=row['parent']
+              assert parent in nodes or parent==root, path
+              namespace='OMAStatements.S_' if parent.startswith('statements/') else 'OMAReductions.R_'
+              module=namespace+re.sub(r'[^a-zA-Z0-9_]','_',Path(parent).stem)
+              src=blob.decode()
+              assert re.search(r'(?m)^import\s+'+re.escape(module)+r'(?:\s|$)',src),path
+              chain={path}
+              while parent!=root:
+                  assert parent not in chain,parent
+                  chain.add(parent)
+                  parent=nodes[parent]['parent']
+              if path.startswith('reductions/'):
+                  declarations={int(x) for x in re.findall(r'(?m)^def H(\d+)\s*:\s*Prop\s*:=',src)}
+                  target=Path(path).stem+'.H'
+                  children={int(Path(c).stem[len(target):].split('.')[0]) for c,r in nodes.items() if r['parent']==path}
+                  assert declarations==children==set(range(1,len(children)+1)),(path,declarations,children)
+                  assert 2<=len(children)<=4
+              print('verified',row['sha256'],len(blob),path)
+          print('all_paths',len(nodes),'total_bytes',sum(x['utf8_bytes'] for x in nodes.values()))
+          PY
+      - name: Read existing signed receipt and all-author priority for these exact paths
+        env:
+          FOLDER: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
+        run: |
+          python3 - <<'PY'
+          import datetime, hashlib, json, os, urllib.error, urllib.parse, urllib.request
+          from pathlib import Path
+          base='https://www.lefttosolve.com'
+          m=json.loads((Path(os.environ['FOLDER'])/'registered-proof-tree.json').read_text())
+          paths=[r['path'] for r in m['files']]
+          endpoints=[('signed','/api/submissions/719d13cd1d0c0900c95e3528')]
+          for i in range(0,len(paths),8):
+              query=urllib.parse.urlencode({'view':'earliest','paths':','.join(paths[i:i+8])})
+              endpoints.append(('priority'+str(i),'/api/queue?'+query))
+          safe={'id','enabled','live','earliest','path','status','state','sha256','seq','sequence','handle','by','files','submittedAt','updatedAt','verdict','results','entries','pr','prNumber','createdAt','asOf','submissionId','submission','event','message','url','size','bytes','receipt','name'}
+          def minimal(x):
+              if isinstance(x,dict):
+                  return {k:minimal(v) for k,v in x.items() if k in safe or k in paths}
+              if isinstance(x,list):
+                  return [minimal(v) for v in x][:30]
+              return x
+          for kind,path in endpoints:
+              stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
+              try:
+                  request=urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})
+                  with urllib.request.urlopen(request,timeout=15) as response:
+                      raw=response.read(500001)
+                      if len(raw)>500000: raise ValueError('large response')
+                      record=json.loads(raw)
+                      print(json.dumps({'kind':kind,'time':stamp,'sha256':hashlib.sha256(raw).hexdigest(),'public':minimal(record)}))
+              except (OSError,ValueError) as error:
+                  print(json.dumps({'kind':kind,'time':stamp,'error':type(error).__name__}))
+          PY
