@@ -1,0 +1,21 @@
+# Restricting a translation-invariant template to binary affine space
+
+Let V be a finite-dimensional vector space over F₂. Three distinct vertices lie in a unique affine plane, and its four triples are translates of each other. Thus a translation-invariant triple template amounts to a sign s(L) on each two-dimensional direction L. The four-face parity of every affine plane is zero.
+
+Now fix a three-dimensional direction W. Its seven planes are the kernels of the seven nonzero linear functionals u on W. Define the linear functional
+S_W = ∑_{u≠0} s(ker u)u.
+For four affinely independent vertices spanning a translate of W, let v be their vector sum. This belongs to W and is independent of the choice of affine origin. The normals to the four face planes are precisely the four functionals u with u(v)=1. Indeed, one such normal takes one common value on its face and the opposite value at the remaining point. Its value on the vector sum is therefore one. The four normals are different, and exactly four of the eight functionals evaluate to one on nonzero v. The parity of the tetrahedron is consequently S_W(v).
+
+This gives a concrete target. Choose the line signs on F₂^m so that every k-set contains four affinely independent vertices with S_W(v)=1. An unbounded sequence of m/k² would separate the mixed triple endpoint. An all-zero syndrome on W makes every coset of W completely compatible. More generally, a candidate must avoid large vertex sets annihilated by all the relevant local syndromes. The 3-space identities are elementary incidence facts. The unrestricted construction remains open.
+
+The reference script checks the formula for each of the 128 signings of the seven directions in F₂³ and all 70 unordered quadruples, including the affine planes. Run python field_parity.py.
+
+## Exact rank on an affine subspace
+
+On a d-dimensional subspace with n=2^d points there are L=(n−1)(n−2)/6 direction planes. A line signing has zero tetrahedron parity throughout the subspace precisely when there is a function f on the nonzero vectors with s(span(a,b))=f(a)+f(b)+f(a+b) for all independent a,b. Hence the compatible signings form a subspace of dimension n−1−d, and the obstruction has rank L−(n−1−d).
+
+Here is an elementary proof. Extend f by f(0)=0. For the reverse direction, put c(a,b)=s(span(a,b)) on independent pairs and c=0 on dependent pairs. On the ordered vertices 0,a,a+b,a+b+c′, zero tetrahedron parity says that
+c(a,b)+c(a+b,c′)=c(b,c′)+c(a,b+c′).
+This identity persists when the four vertices repeat: zero faces on repeated vertices vanish and the two equal remaining faces cancel. The operation (a,e)+(b,h)=(a+b,e+h+c(a,b)) on W×F₂ is thus associative, commutative by symmetry, and every element is its own inverse. It defines a vector space over F₂. Lifting a basis of W gives a linear section of the projection onto W, of the form a↦(a,f(a)). Its additivity gives the asserted expression for c. Conversely, colour each edge {x,y} by f(x+y); its coboundary has the prescribed triple signing, and every tetrahedron has even parity.
+
+Two functions give the same line signing exactly when their difference extends to an additive map on W. The kernel therefore has dimension d. Uniform independent line signs make any given affine d-space compatible with probability exactly 2^(−L+n−1−d), which includes all affine planes with probability one. The rank program directly row-reduces both incidence matrices in dimensions one through six. A calculation of the expected number of compatible affine subspaces alone does not determine existence in a specific template.
