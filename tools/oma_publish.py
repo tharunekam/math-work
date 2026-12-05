@@ -1553,18 +1553,26 @@ def sync_fork_main(oma, canonical, dry_run):
     before = fork_main_tip(oma)
     if before == canonical:
         return {"status": "current", "head": canonical}
-    if not local_commit(oma, canonical):
-        return {"status": "waiting for full Git history", "head": before, "upstream": canonical}
-    if not before or run("git", "-C", str(oma), "merge-base", "--is-ancestor", before, canonical,
-                         required=False).returncode:
+    if not before:
+        return {"status": "manual reconciliation", "head": before, "upstream": canonical}
+    has_commit = local_commit(oma, canonical)
+    if has_commit and run("git", "-C", str(oma), "merge-base", "--is-ancestor", before, canonical,
+                          required=False).returncode:
         return {"status": "manual reconciliation", "head": before, "upstream": canonical}
     if dry_run:
-        return {"status": "fast-forward available", "head": before, "upstream": canonical}
+        status = "fast-forward available" if has_commit else "waiting for fast-forward verification"
+        return {"status": status, "head": before, "upstream": canonical}
     try:
-        run("git", "-C", str(oma), "push", "origin", f"{canonical}:refs/heads/main",
-            timeout=55, required=False)
-    except Unavailable:
-        pass  # Reconcile a timed-out push by reading the actual remote ref.
+        if has_commit:
+            run("git", "-C", str(oma), "push", "origin", f"{canonical}:refs/heads/main",
+                timeout=55, required=False)
+        else:
+            # The upstream commit is in GitHub's fork network. Ask GitHub to
+            # verify the fast-forward when the full checkout lacks the commit.
+            gh_json("--method", "PATCH", f"repos/{FORK}/git/refs/heads/main", "-f", f"sha={canonical}",
+                    "-F", "force=false")
+    except (Unavailable, ValueError):
+        pass  # Read the actual remote ref after an uncertain response.
     after = fork_main_tip(oma)
     return {"status": "current" if after == canonical else "retry", "head": after, "upstream": canonical}
 
