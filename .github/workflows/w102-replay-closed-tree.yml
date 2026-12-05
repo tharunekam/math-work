@@ -1,0 +1,81 @@
+name: W102 independent closed 1392 replay
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/case-1392/requests/independent-global-replay.json'
+permissions:
+  contents: write
+jobs:
+  recheck:
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, '[w102-closed-tree] ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    concurrency:
+      group: w102-genuine-323-1392-closed-tree-replay
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/lefttosolve/mo-460505/w102/bare-gluing
+      - name: Recompile the pinned checker and recheck all eight mandatory orbits
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -euo pipefail
+          W=research/lefttosolve/mo-460505/w102
+          D=$W/bare-gluing/deeper
+          C=$W/bare-gluing/continuation-control
+          M=$RUNNER_TEMP/rooted-closed-tree
+          mkdir -p "$M/canonical" "$M/data" "$M/geometry"
+          for commit in b64214ec2bc8459016e98b38bdd3a4be5cb333ce 6faf5f568256965e63e2f5c60396ce6e4bb0f8ab 43632892ae860022331c6357198d9d4972ce89c4 2a5e47fe529dace86ae5169d267bff52476a0880; do
+            git fetch --quiet --no-tags --depth=1 origin "$commit"
+            test "$(git rev-parse FETCH_HEAD)" = "$commit"
+          done
+          git archive "b64214ec2bc8459016e98b38bdd3a4be5cb333ce:$W/constructions" | tar -x -C "$M/canonical"
+          git archive "6faf5f568256965e63e2f5c60396ce6e4bb0f8ab:$D/positive-323" | tar -x -C "$M/data"
+          for name in advance.py verify_wide.py; do
+            git show "43632892ae860022331c6357198d9d4972ce89c4:$D/$name" > "$M/geometry/$name"
+          done
+          git show "2a5e47fe529dace86ae5169d267bff52476a0880:$C/verify-closed-positive-tree.py" > "$M/verify.py"
+          python3 "$M/verify.py" --canonical "$M/canonical" --geometry "$M/geometry" --scope "$M/data" --compile-from-pinned-source --output "$M/result.json"
+          python3 - "$M" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys
+          root=Path(sys.argv[1])
+          previous=json.loads((root/'data/case-1392/closed-subtree.json').read_bytes())
+          actual=json.loads((root/'result.json').read_bytes())
+          for field in ('root_prefix_sha256','root_fixed_hosts','physically_replayed_noncanonical_exclusions','expanded_nodes','total_signed_placements'):
+              if actual[field]!=previous[field]:raise ValueError('Mismatch in '+field)
+          for key,value in previous['evidence_sha256'].items():
+              if key.startswith('receipts/') and actual['evidence_sha256'][key]!=value:raise ValueError('Canonical signed census differs')
+          if actual['total_signed_placements']!=16056 or len(actual['expanded_nodes'])!=8 or sum(actual['physically_replayed_noncanonical_exclusions'].values())!=75 or not actual['canonical_rows_recomputed_with_cpp']:raise ValueError('Incomplete physical or canonical replay')
+          print('All 16,056 signed rows, 75 physical proofs and eight obligatory choices match')
+          print('Receipt SHA-256:',hashlib.sha256((root/'result.json').read_bytes()).hexdigest())
+          PY
+      - name: Preserve independent scientific receipt on the worker branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/w102-publish-closed-index"
+          branch=refs/heads/research/math-fleet/w102
+          path=research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/case-1392/independent-cpp-recheck.json
+          blob=$(git hash-object -w "$RUNNER_TEMP/rooted-closed-tree/result.json")
+          for attempt in $(seq 1 15); do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            tip=$(git rev-parse FETCH_HEAD)
+            if git cat-file -e "$tip:$path" 2>/dev/null; then
+              test "$(git rev-parse "$tip:$path")" = "$blob"
+              exit 0
+            fi
+            git read-tree "$tip"
+            git update-index --add --cacheinfo "100644,$blob,$path"
+            tree=$(git write-tree)
+            revision=$(git commit-tree "$tree" -p "$tip" -m 'mo-460505: independently recompile the checker and reproduce all 16,056 signed closed-tree cases')
+            if git push --porcelain origin "$revision:$branch"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
