@@ -1,0 +1,36 @@
+name: Retire the superseded queued signed-46 checker
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['.github/workflows/w117-retire-superseded-signed46.yml']
+permissions:
+  actions: write
+jobs:
+  retire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check both immutable heads before cancelling the older queued attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          base='https://api.github.com/repos/tharunekam/math-work/actions/runs/'
+          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
+          def get(n):
+              with urllib.request.urlopen(urllib.request.Request(base+str(n),headers=headers)) as response:
+                  return json.load(response)
+          old=get(47538694982)
+          current=get(47539643747)
+          assert old['id']==47538694982 and current['id']==47539643747
+          assert old['head_sha']=='3e24532430fff6693f3dae7ceaa331365622f501'
+          assert current['head_sha']=='c68e6454865b55ee495c627557c7bda7ed44746e'
+          assert all(v['head_branch']=='research/math-fleet/aux-w117-frontier6' and v['path']=='.github/workflows/w117-frontier6-46-signed.yml' and v['workflow_id']==442141259 and v['repository']['full_name']=='tharunekam/math-work' for v in (old,current))
+          if old['status']=='queued' and (current['status'] in ('queued','in_progress','waiting','requested') or current['conclusion']=='success'):
+              req=urllib.request.Request(base+str(old['id'])+'/cancel',headers=headers,method='POST',data=b'')
+              with urllib.request.urlopen(req) as response:
+                  print('Retirement requested for older queued head',old['head_sha'],response.status)
+          else:
+              print('Recorded current states',old['status'],old['conclusion'],current['status'],current['conclusion'])
+          PY
