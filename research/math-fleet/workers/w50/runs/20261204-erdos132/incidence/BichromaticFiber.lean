@@ -35,13 +35,13 @@ theorem middle_strict (a u b v c w p q : ℝ)
   have hs : 0 < s := div_pos (sub_pos.mpr bc) denom
   have ht : 0 < t := div_pos (sub_pos.mpr ab) denom
   have xb : s*a+t*c = b := by
-    dsimp [s,t]
-    field_simp [denom.ne']
-    ring
+    calc
+      _ = ((c*v-b*w)*a+(b*u-a*v)*c)/(c*u-a*w) := by dsimp [s,t]; ring
+      _ = b := (div_eq_iff denom.ne').mpr (by ring)
   have yb : s*u+t*w = v := by
-    dsimp [s,t]
-    field_simp [denom.ne']
-    ring
+    calc
+      _ = ((c*v-b*w)*u+(b*u-a*v)*w)/(c*u-a*w) := by dsimp [s,t]; ring
+      _ = v := (div_eq_iff denom.ne').mpr (by ring)
   have apart : a ≠ c ∨ u ≠ w := by
     by_contra! h
     exact (hab.trans hbc).ne (by rw [h.1,h.2])
@@ -64,8 +64,29 @@ theorem middle_strict (a u b v c w p q : ℝ)
   have h₃ := mul_pos (sub_pos.mpr hsum) other
   have bx := congrArg (fun z : ℝ => z*p) xb
   have by' := congrArg (fun z : ℝ => z*q) yb
-  dsimp at bx by'
   nlinarith only [h₁,h₂,h₃,bx,by']
+
+private theorem same_slope (a u b v r : ℝ) (hu : 0 < u) (hv : 0 < v) (hr : 0 < r)
+    (ra : a^2+u^2=r) (rb : b^2+v^2=r) (same : a/u=b/v) : a=b ∧ u=v := by
+  have cross := (div_eq_div_iff hu.ne' hv.ne').mp same
+  have square : (a*v)^2=(b*u)^2 := congrArg (fun z : ℝ => z^2) cross
+  have eq : r*v^2=r*u^2 := calc
+    r*v^2 = (a^2+u^2)*v^2 := by rw [ra]
+    _ = (a*v)^2+(u*v)^2 := by ring
+    _ = (b*u)^2+(u*v)^2 := by rw [square]
+    _ = (b^2+v^2)*u^2 := by ring
+    _ = r*u^2 := by rw [rb]
+  have uv := (sq_eq_sq₀ hu.le hv.le).mp (mul_left_cancel₀ hr.ne' eq).symm
+  rw [uv] at cross
+  exact ⟨mul_right_cancel₀ hv.ne' cross,uv⟩
+
+private theorem disk_support (a u p q r : ℝ) (circle : a^2+u^2=r)
+    (upper : (a-p)^2+(u-q)^2 ≤ r) : p^2+q^2 ≤ 2*(a*p+u*q) := by
+  nlinarith only [circle,upper]
+
+private theorem disk_boundary (a u p q r : ℝ) (circle : a^2+u^2=r)
+    (upper : (a-p)^2+(u-q)^2 = r) : p^2+q^2 = 2*(a*p+u*q) := by
+  nlinarith only [circle,upper]
 
 /-- For a red pin x, at most two blue sites can attain the cross diameter
 both at x and at some other red pin. -/
@@ -110,20 +131,9 @@ theorem shared_neighbors_le_two (R B : Finset Plane) (x : Plane) (D : ℝ) (pos 
   let slope (a : Plane) := U a / V a
   have inj : Set.InjOn slope (F : Set Plane) := by
     intro a ha b hb eq
-    have va := above a ha
-    have vb := above b hb
-    have hcross := (div_eq_div_iff va.ne' vb.ne').mp eq
-    have hsq := congrArg (fun z : ℝ => z^2) hcross
-    have h₁ := congrArg (fun z : ℝ => z*(V b)^2) (circle a ha)
-    have h₂ := congrArg (fun z : ℝ => z*(V a)^2) (circle b hb)
-    dsimp at hsq h₁ h₂
-    have rpos := mul_pos cpos (sq_pos_of_pos pos)
-    have eqV2 : (V b)^2 = (V a)^2 := by
-      apply mul_left_cancel₀ rpos.ne'
-      nlinarith only [hsq,h₁,h₂]
-    have eqV : V a = V b := by nlinarith only [eqV2,va,vb,sq_nonneg (V a-V b)]
-    rw [eqV] at hcross
-    have eqU := mul_right_cancel₀ vb.ne' hcross
+    obtain ⟨eqU,eqV⟩ := same_slope (U a) (V a) (U b) (V b) (C*D^2)
+      (above a ha) (above b hb) (mul_pos cpos (sq_pos_of_pos pos))
+      (circle a ha) (circle b hb) eq
     have eqd := chart a b
     have eq0 : C*(dist a b)^2=0 := by simpa [eqU,eqV] using eqd.symm
     have dsq := (mul_eq_zero.mp eq0).resolve_left cpos.ne'
@@ -145,14 +155,14 @@ theorem shared_neighbors_le_two (R B : Finset Plane) (x : Plane) (D : ℝ) (pos 
     have ub := upper s (mem_filter.mp hs).1 r hr
     have sd := sq_le_sq' (by linarith [(dist_nonneg : 0 ≤ dist s r)] : -D ≤ dist s r) ub
     have mult := mul_le_mul_of_nonneg_left sd cpos.le
-    nlinarith only [chart s r,circle s hs,mult]
+    exact disk_support _ _ _ _ _ (circle s hs) ((chart s r).trans_le mult)
   have strict := middle_strict (U a) (V a) (U b) (V b) (U c) (V c) (U r) (V r)
     (above a ha) (above b hb) (above c hc) ab bc'
     ((circle a ha).trans (circle b hb).symm) ((circle c hc).trans (circle b hb).symm)
     rpos (support a ha) (support c hc)
   have eqd := chart b r
   rw [br] at eqd
-  nlinarith only [strict,eqd,circle b hb]
+  exact (ne_of_lt strict) (disk_boundary _ _ _ _ _ (circle b hb) eqd)
 
 end Erdos132.BichromaticFiber
 

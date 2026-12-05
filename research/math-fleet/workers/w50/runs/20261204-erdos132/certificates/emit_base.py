@@ -23,7 +23,7 @@ for i,c in enumerate(codes[:-1]):body.append(f'  | {i} => {c}')
 body+= [f'  | _ => {codes[-1]}', '''
 @[expose] def selected (w : Nat) : Fin 22 := ⟨(w % 65536) % 22, Nat.mod_lt _ (by decide)⟩
 
-def Match (row : Nat) : Prop := ∃ i : Fin 22, ∃ w : Nat, Valid 4 4 (by decide) (model i) row w
+@[expose] def Match (row : Nat) : Prop := ∃ i : Fin 22, ∃ w : Nat, Valid 4 4 (by decide) (model i) row w
 
 @[expose] def run (start : Nat) : List Nat → Bool
   | [] => true
@@ -42,7 +42,7 @@ theorem sound (ws : List Nat) (start : Nat) (h : run start ws = true) :
       have t := ih (start+1) parts.2 j (Nat.lt_of_succ_lt_succ hi)
       simpa only [Nat.add_assoc, Nat.add_comm 1 j] using t
 
-def Range (start size : Nat) := ∀ i, i < size → Match (start+i)
+@[expose] def Range (start size : Nat) := ∀ i, i < size → Match (start+i)
 
 theorem join {a n m : Nat} (h₁ : Range a n) (h₂ : Range (a+n) m) : Range a (n+m) := by
   intro i hi

@@ -86,7 +86,12 @@ theorem card_le_of_missing_trits (A : Finset Plane) (site : Plane → Site) (squ
     let d := S.max' hs
     have hmem : d ∈ S := max'_mem S hs
     obtain ⟨hd,hdlabel⟩ := mem_filter.mp hmem
-    have pos := Erdos132.CollinearRare.realized_pos hd
+    have mult_pos := Erdos132.CollinearRare.realized_pos hd
+    have pos : 0 < d := by
+      obtain ⟨⟨x,y⟩, hxy, eq⟩ := mem_image.mp hd
+      change dist x y = d at eq
+      rw [← eq]
+      exact dist_pos.mpr (mem_offDiag.mp hxy).2.2
     have upper (x : Plane) (hx : x ∈ A) (y : Plane) (hy : y ∈ A)
         (same : group k x=group k y) (diff : bit k x≠bit k y) : dist x y ≤ d := by
       have ne : x ≠ y := fun eq => diff (congrArg (bit k) eq)
@@ -97,7 +102,7 @@ theorem card_le_of_missing_trits (A : Finset Plane) (site : Plane → Site) (squ
         (eq : dist x y=d) : group k x=group k y ∧ bit k x≠bit k y := by
       have ne : x≠y := dist_pos.mp (by rwa [eq])
       exact (block k kb x hx y hy ne).mp ((congrArg label eq).trans hdlabel)
-    exact mem_image.mpr ⟨d,mem_filter.mpr ⟨hd,pos,
+    exact mem_image.mpr ⟨d,mem_filter.mpr ⟨hd,mult_pos,
       DyadicRare.block_bound A (group k) (bit k) d pos upper internal⟩,hdlabel⟩
   have jbound := (card_le_card rare_image).trans card_image_le
   exact cube.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) jbound))

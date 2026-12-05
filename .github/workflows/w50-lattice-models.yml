@@ -4,6 +4,8 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-lattice-models.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/diagnostics/*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinTriangleFamily.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinTernary.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/GaussianDyadic.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IrrationalAspect.lean
@@ -82,7 +84,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in incidence/EisensteinTernary incidence/GaussianDyadic incidence/IrrationalAspect finite/PlanarGram incidence/BichromaticFiber incidence/BichromaticDiameter lines/CollinearRare incidence/DyadicRare incidence/GaussianLatticeRare incidence/RationalLatticeRare incidence/RationalRange incidence/AffineGramTransfer incidence/AffineLatticeRare incidence/AffineShapeRare incidence/EisensteinRare incidence/EisensteinRange incidence/QuadraticDyadic incidence/QuadraticLatticeRare; do
+          for module in incidence/EisensteinTernary incidence/EisensteinTriangleFamily incidence/GaussianDyadic incidence/IrrationalAspect finite/PlanarGram incidence/diagnostics/EisensteinConditional incidence/BichromaticFiber incidence/BichromaticDiameter lines/CollinearRare incidence/DyadicRare incidence/GaussianLatticeRare incidence/RationalLatticeRare incidence/RationalRange incidence/AffineGramTransfer incidence/diagnostics/AffineConditional incidence/AffineLatticeRare incidence/AffineShapeRare incidence/EisensteinRare incidence/EisensteinRange incidence/QuadraticDyadic incidence/QuadraticLatticeRare; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"

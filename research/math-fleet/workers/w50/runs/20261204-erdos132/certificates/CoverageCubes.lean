@@ -14,7 +14,7 @@ open Erdos132.Coverage
 
 abbrev Partial (n : Nat) := Fin n → Option (Fin 4)
 
-def Extends {n : Nat} (known : Partial n) (actual : Fin n → Fin 4) : Prop :=
+@[expose] def Extends {n : Nat} (known : Partial n) (actual : Fin n → Fin 4) : Prop :=
   ∀ i c, known i = some c → actual i = c
 
 @[expose] def assign {n : Nat} (known : Partial n) (i : Fin n) (c : Fin 4) : Partial n :=
@@ -45,7 +45,7 @@ theorem graph_agrees {n parent : Nat} {known : Partial n} {actual : Fin n → Fi
 instance (m n parent small word : Nat) (known : Partial n) :
     Decidable (PartialValid m n parent small word known) := by unfold PartialValid; infer_instance
 
-def FullValid (m n parent small word : Nat) (actual : Fin n → Fin 4) : Prop :=
+@[expose] def FullValid (m n parent small word : Nat) (actual : Fin n → Fin 4) : Prop :=
   let f : Fin m → Fin (n+1) := site (Nat.zero_lt_succ n) word
   (∀ i j, f i = f j → i = j) ∧ (∀ i j, colour word i = colour word j → i = j) ∧
   (∀ i j : Fin m, i ≠ j → graphWith n parent id actual (lower (f i) (f j)) (upper (f i) (f j)) =
@@ -71,7 +71,7 @@ inductive Tree (n : Nat) where
     (verify hk sites codes eligible parent a (assign known i 0) && verify hk sites codes eligible parent b (assign known i 1)) &&
     (verify hk sites codes eligible parent c (assign known i 2) && verify hk sites codes eligible parent d (assign known i 3))
 
-def Match {n k : Nat} (sites codes : Fin k → Nat) (eligible : Fin k → Bool) (parent : Nat)
+@[expose] def Match {n k : Nat} (sites codes : Fin k → Nat) (eligible : Fin k → Bool) (parent : Nat)
     (actual : Fin n → Fin 4) : Prop :=
   ∃ j : Fin k, eligible j = true ∧ ∃ w, FullValid (sites j) n parent (codes j) w actual
 

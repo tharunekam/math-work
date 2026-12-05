@@ -25,7 +25,7 @@ instance (m n parent row small word : Nat) : Decidable (RootValid m n parent row
   unfold RootValid
   infer_instance
 
-/-- Model indices are taken from a finite catalogue, and the selected model's
+/- Model indices are taken from a finite catalogue, and the selected model's
 site count and packed edge colours are read from the catalogue itself. -/
 namespace Batch
 
@@ -38,7 +38,7 @@ namespace Batch
   | w :: ws => (eligible (pick hk w) && decide (RootValid (sites (pick hk w)) n parent start (codes (pick hk w)) w)) &&
       run hk sites codes eligible n parent (start+1) ws
 
-def Match {k : Nat} (sites codes : Fin k → Nat) (eligible : Fin k → Bool) (n parent row : Nat) : Prop :=
+@[expose] def Match {k : Nat} (sites codes : Fin k → Nat) (eligible : Fin k → Bool) (n parent row : Nat) : Prop :=
   ∃ id : Fin k, eligible id = true ∧ ∃ word : Nat, RootValid (sites id) n parent row (codes id) word
 
 theorem sound {k : Nat} (hk : 0 < k) (sites codes : Fin k → Nat) (eligible : Fin k → Bool) (n parent : Nat)
@@ -57,7 +57,7 @@ theorem sound {k : Nat} (hk : 0 < k) (sites codes : Fin k → Nat) (eligible : F
       have t := ih (start+1) parts.2 j (Nat.lt_of_succ_lt_succ hi)
       simpa only [Nat.add_assoc, Nat.add_comm 1 j] using t
 
-def Range {k : Nat} (sites codes : Fin k → Nat) (eligible : Fin k → Bool) (n parent start size : Nat) :=
+@[expose] def Range {k : Nat} (sites codes : Fin k → Nat) (eligible : Fin k → Bool) (n parent start size : Nat) :=
   ∀ i, i < size → Match sites codes eligible n parent (start+i)
 
 theorem join {k : Nat} {sites codes : Fin k → Nat} {eligible : Fin k → Bool} {n parent a b c : Nat}

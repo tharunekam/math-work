@@ -26,12 +26,31 @@ def array(name,typ,values):
     return lines+[',\n'.join(groups)+']']
 
 def catalogue(models):
-    lines=['module','public import Init','public section','namespace Erdos132.Coverage.Catalogue',
+    lines=['module','public import Init','public section','set_option maxRecDepth 4096','namespace Erdos132.Coverage.Catalogue',
            f'abbrev Id := Fin {len(models)}']
     for name,typ,values,default in [('sites','Nat',[s for s,k,c in models],'0'),('codes','Nat',[c for s,k,c in models],'0'),('kept','Bool',['true' if k else 'false' for s,k,c in models],'false')]:
-        lines+=array(name+'Array',typ,values);lines += [f'@[expose] def {name} (id : Id) : {typ} := ({name}Array[id.val]?).getD {default}','']
+        pages=[]
+        for first in range(0,len(values),64):
+            page=f'{name}Page{first//64}';pages.append(page);lines+=array(page,typ,values[first:first+64])
+        lines+=array(name+'Array',f'(Array {typ})',pages)
+        lines += [f'@[expose] def {name} (id : Id) : {typ} :=', f'  ((({name}Array[id.val/64]?).getD #[])[id.val%64]?).getD {default}','']
+    nine=[i for i,(n,kept,_) in enumerate(models) if n==9 and kept]
+    if len(nine)!=4:raise ValueError('unexpected number of retained nine-site models')
+    identifiers=', '.join(map(str,nine))
+    triples=', '.join(f'(9, {models[i][2]}, true)' for i in nine)
     lines+=['@[expose] def eligible (n : Nat) (id : Id) : Bool := !(kept id) || (sites id == n)',
-            'end Erdos132.Coverage.Catalogue']
+            '',
+            'theorem eligible_iff (n : Nat) (id : Id) :',
+            '    eligible n id = true ↔ kept id = false ∨ sites id = n := by',
+            '  cases h : kept id <;> simp [eligible, h]',
+            '',
+            'theorem retained_nine_entries :',
+            f'    ([{identifiers}] : List Id).map (fun id => (sites id, codes id, kept id)) =',
+            f'      [{triples}] := by decide',
+            '',
+            'end Erdos132.Coverage.Catalogue','',
+            '#print axioms Erdos132.Coverage.Catalogue.eligible_iff',
+            '#print axioms Erdos132.Coverage.Catalogue.retained_nine_entries']
     return '\n'.join(lines)+'\n'
 
 def shard(models,n,parent,start,size,block):

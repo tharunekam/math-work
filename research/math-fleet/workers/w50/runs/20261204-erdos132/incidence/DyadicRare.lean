@@ -72,7 +72,12 @@ theorem card_le_two_pow_rare_of_bipartite_blocks {τ ι : Type*} (A : Finset Pla
     have hm := mem_filter.mp (max'_mem S hs)
     have hd : d ∈ D := hm.1
     have eq : label d=t := hm.2
-    have pos := Erdos132.CollinearRare.realized_pos hd
+    have realized := Erdos132.CollinearRare.realized_pos hd
+    have pos : 0 < d := by
+      obtain ⟨⟨x,y⟩,hp,heq⟩ := mem_image.mp hd
+      change dist x y=d at heq
+      rw [←heq]
+      exact dist_pos.mpr (mem_offDiag.mp hp).2.2
     have upper (x : Plane) (hx : x ∈ A) (y : Plane) (hy : y ∈ A)
         (grp : group t x=group t y) (diff : bit t x≠bit t y) : dist x y ≤ d := by
       have ne : x≠y := fun e => diff (congrArg (bit t) e)
@@ -83,7 +88,7 @@ theorem card_le_two_pow_rare_of_bipartite_blocks {τ ι : Type*} (A : Finset Pla
         (heq : dist x y=d) : group t x=group t y ∧ bit t x≠bit t y := by
       have ne : x≠y := dist_pos.mp (by rwa [heq])
       exact (model x hx y hy ne t).mp ((congrArg label heq).trans eq)
-    exact ⟨d,mem_filter.mpr ⟨hd,pos,block_bound A (group t) (bit t) d pos upper internal⟩,eq⟩
+    exact ⟨d,mem_filter.mpr ⟨hd,realized,block_bound A (group t) (bit t) d pos upper internal⟩,eq⟩
   have sub : J ⊆ (rareDistances A).image label := by
     intro t ht
     obtain ⟨d,hd,eq⟩ := lift t ht
