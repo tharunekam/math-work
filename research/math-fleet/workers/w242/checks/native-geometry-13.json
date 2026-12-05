@@ -1,0 +1,53 @@
+{
+  "scope": "Kernel replay of six research modules and their thirteen public lemmas using exposed public dependency artifacts",
+  "modules": {
+    "RayPerimeter": {
+      "git_blob": "5a9bf5928d3c853cb6ae7b9ec83c46104e1874bc",
+      "stdout_stderr": "",
+      "exit": 0
+    },
+    "PlanarSectors": {
+      "git_blob": "93255c0a79fccb977fe8f04b13dfccabf0326503",
+      "stdout_stderr": "",
+      "exit": 0
+    },
+    "RelativeInterior": {
+      "git_blob": "72fe0772c95db01075ac439db8c518c4a4d50f7b",
+      "stdout_stderr": "",
+      "exit": 0
+    },
+    "TriangleInterior": {
+      "git_blob": "00b5304c7eeb651a3e2789bfa866d9f6f73043c1",
+      "stdout_stderr": "",
+      "exit": 0
+    },
+    "FacetNonoverlap": {
+      "git_blob": "2c9cf9ccd4acea8214a482a3378871bf5aab3539",
+      "stdout_stderr": "",
+      "exit": 0
+    },
+    "Hinges": {
+      "git_blob": "ddb22bf9b14ed97ca3814b1b63fe11185099624b",
+      "stdout_stderr": "",
+      "exit": 0
+    }
+  },
+  "axioms_stdout": "'DurerFleet.three_ray_perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.det_right_mix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.det_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.openCone_disjoint_of_angle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.pos_on_intrinsicInterior' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.pos_in_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.facet_interior_mem_openCone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.hinged_facet_interiors_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.side_facet_interiors_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.agree_on_hinge_line' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.agree_on_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.dual_star_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DurerFleet.isTree_of_base_facet' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "replay": [
+    "python driver.py check RayPerimeter PlanarSectors RelativeInterior TriangleInterior FacetNonoverlap Hinges",
+    "python driver.py check GeometryAxioms"
+  ],
+  "command_shape": "taskset -c <cpu> <pinned-lean>/bin/lean -j1 --setup=<module-setup> -o <module.olean> <module.lean>",
+  "diagnostic_headers": "module, public imports, @[expose] public section; geometry theorem bodies unchanged",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "geometry_axioms_exit": 0,
+  "canonical_stock_checker": "pending for the complete theorem",
+  "upstream_filing_hold": "https://lefttosolve.com/r/37827",
+  "axiom_commands": "import RayPerimeter\nimport PlanarSectors\nimport RelativeInterior\nimport TriangleInterior\nimport FacetNonoverlap\nimport Hinges\n\n#print axioms DurerFleet.three_ray_perimeter\n#print axioms DurerFleet.det_right_mix\n#print axioms DurerFleet.det_self\n#print axioms DurerFleet.openCone_disjoint_of_angle_sum\n#print axioms DurerFleet.pos_on_intrinsicInterior\n#print axioms DurerFleet.pos_in_triangle\n#print axioms DurerFleet.facet_interior_mem_openCone\n#print axioms DurerFleet.hinged_facet_interiors_disjoint\n#print axioms DurerFleet.side_facet_interiors_disjoint\n#print axioms DurerFleet.agree_on_hinge_line\n#print axioms DurerFleet.agree_on_hinge\n#print axioms DurerFleet.dual_star_isTree\n#print axioms DurerFleet.isTree_of_base_facet\n"
+}
