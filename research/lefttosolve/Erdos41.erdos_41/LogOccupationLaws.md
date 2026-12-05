@@ -43,3 +43,7 @@ Use U=f(i), V=f(j), discarding or including rank i at a cost O(1) before normali
 for all smooth ψ compactly supported in (a,b), since Σ_(m≤n≤M)1/n=log(M/m)+O(1). Hence Λ restricted to (a,b) is absolutely continuous. A countable cover proves the rank conclusion. When both counting quotients are bounded away from zero, one can compare the full corresponding value and rank bands directly.
 
 Finally, if the uniform compact-null-set exclusion failed, there would be logarithmically growing bands with a fixed positive fraction in successively shrinking closed neighborhoods of E. Take a weak limit of their quotient laws. The closed-set inequality on every fixed neighborhood, then continuity from above, would give that limit positive mass on E, a contradiction. The result restricts the distribution of any positive-liminf example but permits absolutely continuous, nonconstant occupation laws.
+
+## Natural-number cutoffs in the upstream statement
+
+All value-law conclusions also hold for the exact natural-number sequence (A∩{1,…,n}).ncard/n^(1/3), sampled with weights 1/n. On [n,n+1) the numerator is C(n). The uniform cubic upper count gives sup u<∞, and hence |u(x)−u(n)|≤C/n on this interval. For every bounded Lipschitz test the difference between its log-integral on the interval and its value at n times 1/n is O(1/n²), including the replacement of log(1+1/n) by 1/n. Summing costs O(1) uniformly over bands, which disappears after logarithmic normalization. The possible element 0 of the original A⊂ℕ never enters C and may be removed, preserving B₃.
