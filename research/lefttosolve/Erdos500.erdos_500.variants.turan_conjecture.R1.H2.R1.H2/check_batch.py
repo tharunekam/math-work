@@ -4,9 +4,11 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 
 def command(argv):
@@ -82,8 +84,17 @@ def main():
     warm = command(["lake", "lean", warm_path.name])
     if warm["exit"]:
         raise RuntimeError(warm["output"])
-    env_cmd = ["lake", "env", "bash", "-c",
-               'export LEAN_PATH="$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}"; exec lean "$@"', "check"]
+    lean_environment = """
+import os
+import subprocess
+import sys
+
+objects = os.path.abspath("W390Objects")
+paths = [objects, os.environ.get("LEAN_PATH", "")]
+os.environ["LEAN_PATH"] = os.pathsep.join(path for path in paths if path)
+raise SystemExit(subprocess.call(["lean", *sys.argv[1:]]))
+"""
+    env_cmd = ["lake", "env", sys.executable, "-c", lean_environment]
     records = {}
     keys = {}
 
@@ -123,6 +134,7 @@ def main():
     cache_path.write_text(json.dumps(cache))
     report = {"commit": args.revision, "scope": "registered" if registered else "all",
               "lean": command(["lean", "--version"]),
+              "platform": {"system": platform.system(), "machine": platform.machine()},
               "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
               "files": {f: records[f] for f in manifest}, "passed": all(v["passed"] for v in records.values())}
     (args.result / "helper-receipt.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")

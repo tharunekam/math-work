@@ -1,0 +1,189 @@
+name: Verify W390 registered proof and research lemmas on native Windows
+
+'on':
+  push:
+    branches: ['research/math-fleet/w390']
+    paths:
+      - '.github/workflows/w390-windows.yml'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/check_batch.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/helpers.json'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/candidate-binding.json'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390*.lean'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w390-native-windows
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2022
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      HELPERS: 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2'
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Preserve source bytes and long paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the official native Lean release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Unexpected release hash" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item $archive
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore and authenticate the pinned Mathlib dependencies
+        shell: pwsh
+        working-directory: formal
+        run: |
+          if ((git -C ../evidence rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw "Wrong evidence revision" }
+          if ((git rev-parse HEAD).Trim() -ne $env:FORMAL) { throw "Wrong formal-conjectures revision" }
+          if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong Lean release" }
+          $manifestHash = (Get-FileHash -Algorithm SHA256 lake-manifest.json).Hash.ToLower()
+          if ($manifestHash -ne "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9") { throw "Wrong package manifest" }
+          New-Item -ItemType Directory -Force ../results | Out-Null
+          lean.exe --version | Tee-Object -FilePath ../results/lean-version.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Select-String -Path ../results/lean-version.txt -SimpleMatch "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" -Quiet)) { throw "Wrong Lean commit" }
+          python -c "import sys; assert sys.version_info >= (3, 10)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          lake.exe exe cache get *> ../results/cache.log
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content ../results/cache.log -Tail 160
+            exit $LASTEXITCODE
+          }
+          if ((git -C .lake/packages/mathlib rev-parse HEAD).Trim() -ne $env:MATHLIB) { throw "Wrong Mathlib revision" }
+          $manifest = Get-Content lake-manifest.json -Raw | ConvertFrom-Json
+          foreach ($package in $manifest.packages) {
+            $revision = (git -C ".lake/packages/$($package.name)" rev-parse HEAD).Trim()
+            if ($LASTEXITCODE -ne 0 -or $revision -ne $package.rev) { throw "Wrong dependency revision" }
+            "$($package.name)`t$revision" | Out-File -FilePath ../results/packages.tsv -Encoding utf8 -Append
+          }
+      - name: Check the module set bound to the registered H2 theorem
+        id: registered
+        continue-on-error: true
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          python -I "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/registered "$GITHUB_SHA" --registered-only
+          jq -e '.scope == "registered" and .passed == true' ../results/registered/helper-receipt.json
+      - name: Upload the registered proof diagnostics before research checks
+        if: always() && hashFiles('results/registered/helper-receipt.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-windows-registered-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/registered/helper-receipt.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Compile all research modules and inspect their axioms
+        id: original
+        continue-on-error: true
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          python -I "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/check "$GITHUB_SHA"
+          jq -e '.passed == true' ../results/check/helper-receipt.json
+      - name: Upload exact per-module receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-windows-modules-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/check/helper-receipt.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Recheck a changed proof revision on the pinned runner
+        id: repair1
+        if: steps.original.outcome == 'failure' && hashFiles('results/check/helper-receipt.json') != ''
+        working-directory: formal
+        env:
+          PREVIOUS_REVISION: ${{ github.sha }}
+        run: python -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-1
+      - name: Upload the revision-specific kernel report
+        if: steps.repair1.outputs.checked == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-windows-repair-${{ steps.repair1.outputs.revision }}-1-${{ github.run_attempt }}
+          path: |
+            results/repair-1/helper-receipt.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Recheck a changed proof revision on the pinned runner
+        id: repair2
+        if: steps.repair1.outputs.passed == 'false'
+        working-directory: formal
+        env:
+          PREVIOUS_REVISION: ${{ steps.repair1.outputs.revision }}
+        run: python -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-2
+      - name: Upload the revision-specific kernel report
+        if: steps.repair2.outputs.checked == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-windows-repair-${{ steps.repair2.outputs.revision }}-2-${{ github.run_attempt }}
+          path: |
+            results/repair-2/helper-receipt.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Recheck a changed proof revision on the pinned runner
+        id: repair3
+        if: steps.repair2.outputs.passed == 'false'
+        working-directory: formal
+        env:
+          PREVIOUS_REVISION: ${{ steps.repair2.outputs.revision }}
+        run: python -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-3
+      - name: Upload the revision-specific kernel report
+        if: steps.repair3.outputs.checked == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-windows-repair-${{ steps.repair3.outputs.revision }}-3-${{ github.run_attempt }}
+          path: |
+            results/repair-3/helper-receipt.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve the result for the triggering revision
+        if: always() && (steps.registered.outcome == 'failure' || steps.original.outcome == 'failure')
+        run: exit 1
