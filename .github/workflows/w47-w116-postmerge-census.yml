@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: c6b34b18681559e2f4a6d87cd5fcfaaa8c2a7262
+          ref: ff13a032dcb733c1e32bfcaff7712664f852e58c
           sparse-checkout: |
             /tools/oma_publish.py
             /verification/oma-publication/verified-fork.json
@@ -33,7 +33,7 @@ jobs:
           root = Path.cwd()
           release = json.loads((root / pub.VERIFIED_FORK).read_bytes())
           assert release["head"] == "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8"
-          assert pub.git_text(root, "hash-object", "tools/oma_publish.py") == "633e7521ecf0ee13716a34a1adc7514afb6b119a"
+          assert pub.git_text(root, "hash-object", "tools/oma_publish.py") == "630314bb912060b32137e9ca7c8e79c0978b2551"
           revision, path = pub.receipt_location(release["packet"])
           url = "https://github.com/" + pub.MATH_WORK + ".git"
           pub.git(root, "fetch", "--depth=1", "--filter=blob:none", url, revision, timeout=90)
@@ -48,10 +48,32 @@ jobs:
           pub.git(oma, "remote", "add", "origin", "https://github.com/" + pub.FORK + ".git")
           pub.git(oma, "remote", "add", "upstream", "https://github.com/" + pub.UPSTREAM + ".git")
           pub.git(oma, "config", "remote.upstream.promisor", "true")
-          pub.git(oma, "config", "remote.upstream.partialclonefilter", "blob:none")
-          pub.git(oma, "fetch", "--depth=1", "--filter=blob:none", "upstream", "refs/heads/main", timeout=120)
+          pub.git(oma, "config", "remote.upstream.partialclonefilter", "tree:0")
+          pub.git(oma, "fetch", "--no-tags", "--filter=tree:0", "upstream", "refs/heads/main", timeout=900)
+          assert pub.git_text(oma, "rev-parse", "--is-shallow-repository") == "false"
           canonical = pub.checkout_commit(oma, "FETCH_HEAD")
           report = {"source": release, "canonical_at_start": canonical, "utc": pub.timestamp()}
+          stock_run = pub.run
+          def trace_priority_fetch(*args, **options):
+              if len(args) < 5 or args[0] != "git" or args[3] != "fetch" or "--filter=tree:0" not in args:
+                  return stock_run(*args, **options)
+              result = stock_run(*args, **dict(options, required=False))
+              if result.returncode == 0:
+                  return result
+              refs = [ref for ref in args if isinstance(ref, str) and ":refs/verified-batches/" in ref]
+              failure = {"object_ref_count": len(refs), "exit": result.returncode,
+                         "stderr": result.stderr.decode("utf-8","replace")[-12000:]}
+              report.setdefault("git_fetch_failures", []).append(failure)
+              print("Public commit fetch:", json.dumps(failure), flush=True)
+              if "--refetch" not in args:
+                  retry = stock_run(*args[:4], "--refetch", *args[4:], **dict(options, required=False))
+                  if retry.returncode == 0:
+                      return retry
+                  failure["refetch_exit"] = retry.returncode
+                  failure["refetch_stderr"] = retry.stderr.decode("utf-8","replace")[-12000:]
+                  print("Fresh public commit graph:", json.dumps(failure), flush=True)
+              raise pub.Unavailable("public immutable revision fetch failed; see recorded Git stderr")
+          pub.run = trace_priority_fetch
           state = {}
           try:
               print("Reading immutable revisions of all open batches from", canonical, flush=True)
