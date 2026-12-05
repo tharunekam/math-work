@@ -13,6 +13,8 @@ on:
       - 'research/math-fleet/workers/w248/structure/translation-extrema/RegisteredFlats.lean'
       - 'research/math-fleet/workers/w248/central-sign/Parity.lean'
       - 'research/math-fleet/workers/w248/central-sign/CentralSign.lean'
+      - 'research/math-fleet/workers/w248/structure/odd-parity-cover/VerticalCost.lean'
+      - 'research/math-fleet/workers/w248/structure/odd-parity-cover/RegisteredVertical.lean'
       - '.github/workflows/w248-reachable-bridge.yml'
 permissions:
   contents: read
@@ -77,10 +79,11 @@ jobs:
           cp evidence/research/math-fleet/workers/w248/structure/translation-extrema/*.lean "$src/"
           cp evidence/research/math-fleet/workers/w248/structure/scalar-extrema/{ScalarWords,RegisteredCentral}.lean "$src/"
           cp evidence/research/math-fleet/workers/w248/central-sign/{CentralSign,Parity}.lean "$src/"
+          cp evidence/research/math-fleet/workers/w248/structure/odd-parity-cover/{VerticalCost,RegisteredVertical}.lean "$src/"
           export LEAN_PATH="$out:$(cd formal && lake env printenv LEAN_PATH)"
           sha256sum "$src"/OMAStatements/*.lean "$src"/*.lean | tee "$logs/sources.sha256"
           lean -R "$src" -o "$out/OMAStatements/S_mo_515077.olean" "$src/OMAStatements/S_mo_515077.lean" 2>&1 | tee "$logs/statement.log"
-          for source in "$src"/Reachable.lean "$src"/Cyclic.lean "$src"/RegisteredBridge.lean "$src"/RegisteredCensus.lean "$src"/ScalarWords.lean "$src"/RegisteredCentral.lean "$src"/RegisteredFlats.lean "$src"/CentralSign.lean "$src"/Parity.lean "$src"/RegisteredEven.lean; do
+          for source in "$src"/Reachable.lean "$src"/Cyclic.lean "$src"/RegisteredBridge.lean "$src"/RegisteredCensus.lean "$src"/ScalarWords.lean "$src"/RegisteredCentral.lean "$src"/RegisteredFlats.lean "$src"/CentralSign.lean "$src"/Parity.lean "$src"/RegisteredEven.lean "$src"/VerticalCost.lean "$src"/RegisteredVertical.lean; do
             if test -f "$source"; then
               name=$(basename "$source" .lean)
               lean -R "$src" -o "$out/$name.olean" "$source" 2>&1 | tee "$logs/$name.log"
