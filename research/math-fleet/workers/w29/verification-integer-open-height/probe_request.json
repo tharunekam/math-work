@@ -5,17 +5,18 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "mo-361229",
   "source_input": "probe.lean",
-  "source_sha256": "601bd035673515517bf8482f992a5c550c8a13ae91e6cb4a7349d80929a81ef2",
+  "source_sha256": "ca2eb852c36523df2c51f2aa832c55df203724e44a1a6da328183d8d72200670",
   "import_module": "OMAStatements.S_mo_361229",
-  "timeout_seconds": 900,
+  "timeout_seconds": 1800,
   "expected_prerequisite": {
     "path": "statements/mo-361229.lean",
     "git_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef"
   },
-  "purpose": "Prove that the generic fiber of a finite-type characteristic-zero domain of dimension at most one is a field, and that its fraction field is a number field.",
+  "purpose": "Use the actual full algebraic constant number field of an arbitrary positive-dimensional characteristic-zero fraction field to construct a primitive generic plane section.",
   "inspect_target_inventory": true,
   "requested_helper_axiom_reports": [
-    "ProfiniteDomain.Spreading.isField_integer_generic_of_dimension_one",
-    "ProfiniteDomain.Spreading.fraction_numberField_of_dimension_one"
+    "ProfiniteDomain.FiniteConstants.geometrically_integral_over_full_constants",
+    "ProfiniteDomain.FiniteConstants.arithmetic_constant_field_bertini_inputs",
+    "ProfiniteDomain.PointBounds.exists_arithmetic_primitive_model_with_generic_plane"
   ]
 }
