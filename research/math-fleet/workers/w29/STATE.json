@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-05T10:26:05Z",
+  "updated_at": "2026-12-05T10:52:54Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "1bc0eec4c0c6a6f6218e1c68bdb83f166a466446",
@@ -2331,11 +2331,11 @@
     "pending_integrations": {
       "characteristic_zero": "Number-field/dimension-one source case is verified. Remaining case has positive relative transcendence degree. Integral monic model, uniform closed-stalk dimension, closed boundaries on integer opens and transfer of arithmetic mass are under combined checking.",
       "unrestricted": {
-        "request_commit": "c407a9403282615cde437dc01232c092cecf1c46",
+        "request_commit": "21f1ac78c89928c128c721899559c900f859e7f4",
         "directory": "research/math-fleet/workers/w29/verification-zero-dimension",
         "target": "ProfiniteDomain.profinite_completion_domain_transfer",
         "standalone_upstream_submission": false,
-        "run": 47505884990,
+        "run": 47511436407,
         "offline_verifier_commit": "3cc9d31cbf2c1dccdb2fc50341406f77258639c1",
         "previous_complete_module_build": {
           "run": 47500485677,
@@ -2353,7 +2353,36 @@
           "final_command_exit": 1,
           "final_diagnostic": "At the default 200,000 heartbeats Lean timed out reducing the uniform arithmetic mass declaration. The root then referenced the missing theorem."
         },
-        "final_source_sha256": "4dd53150cb5ca27de403821395f99b073c1f074b123628d499e8fd4805252ad2"
+        "final_source_sha256": "75f3bab13ddd794ff578282bb5a3a72456a3f00a30a5f8f27f8068017e2e881c",
+        "previous_typeclass_diagnostic": {
+          "run": 47505884990,
+          "archive_commit": "4bec1339fc4e7d6f1cefb4c6c52f0b60eef59d32",
+          "compiled_modules": {
+            "W29MonicCount.lean": "82e90624f8280edfc3b92a22fa028f2a9b94205ba564eb64bcaba504b7e8dd25",
+            "W29Bertini.lean": "d96fc331f7e92bb4ffec63450f16c92bbc9d916520333e2c170c764734a79690",
+            "W29AffineChart.lean": "9db1ccd5ba40cc8b9c10f3d6f84e66d966ed63f56ff8c1d7b07360a69948a8a7",
+            "W29AffinePoints.lean": "e5817fe8988c4f8fc708c16c82594b35bfbfc123eb300cee6d290b9759cd063e",
+            "W29PeriodicPoints.lean": "db1c55ca1bd70cdaca24d71d2596cb530426f377b8b7b9ec536fdad28bf9fa12",
+            "W29PrimeComponents.lean": "f87ab6b942e2e47a0f12454735b8c96e5a5c8dac1ac06c40adf706ed6e5868b1",
+            "W29ArithmeticMass.lean": "97b9fbdfdf2298fd6084ac07f0eea126ac250c7bdc6da8cff2f137d4b5f7bcee",
+            "W29ArithmeticModels.lean": "71f99e351e166df1949d5b871d1b18c8f58fbc54b1d88b0d1cf79a560580132d"
+          },
+          "compiler_exit_code": 1,
+          "errors": [
+            {
+              "file": "/probe/probe.lean",
+              "position": {
+                "column": 66,
+                "line": 123
+              },
+              "error": "failed to synthesize\n  DistribMulAction B B\n(deterministic) timeout at `typeclass`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+            }
+          ],
+          "scope": "All eight supporting modules compiled. The final chart inversion timed out synthesizing the model's regular scalar action. The diagnostic axiom reports include error recovery and do not establish the endpoint."
+        },
+        "source_repair_commit": "798b6e5151e9d0434349772cae694dd91c583e5c",
+        "canonical_type_guard_generator": "89b9d5930916c7b8732bff1bb7f233279efb91be",
+        "repair": "Reverse the equivalence over abstract commutative rings, supply the monic model's standard self scalar action, and check elaborated equality plus assignment to the exact canonical target."
       },
       "concrete_interface_proof": {
         "run": 47506827502,
@@ -2456,7 +2485,7 @@
       "largest_file_bytes": 460724,
       "prepublication_local_ancestor_fixtures": true,
       "upstream_stock_checker_initial_matrix": 47495891691,
-      "unrestricted_research_compiler_run": 47505884990,
+      "unrestricted_research_compiler_run": 47511436407,
       "all_sources_compiled_together": false,
       "proof_specific_stock_verdicts": {
         "reductions/mo-361229.R1.lean": {
@@ -2645,7 +2674,8 @@
           "root": "10677eae4738e0e6fcd2366f2747d6f4ffde5ffb",
           "reducedness": "eee18e360297b473d52218566cd874c1c021dd0e"
         },
-        "cli_pair_intake_rehearsal": "aa537aa9ca1ff4e114d77ea0c5ba0dc171722bc1"
+        "cli_pair_intake_rehearsal": "aa537aa9ca1ff4e114d77ea0c5ba0dc171722bc1",
+        "recent_merge_tree_check": "ea80d4d31995e66de649f879c17df1b684845ad5"
       },
       "native_positive_family": {
         "run": 47498784269,
@@ -2655,11 +2685,11 @@
       },
       "full_source_census": {
         "run": 47496374624,
-        "reconciled_commit": "dfabd4b514273a9cca83dff4b67be61140b2856a",
-        "checked_distinct_root_trees_across_snapshots": 58176,
+        "reconciled_commit": "98fe4d62443bca49f18cf15eb1681a3b95a6e43b",
+        "checked_distinct_root_trees_across_snapshots": 58312,
         "matching_proof_or_reduction_paths": 0,
         "live_registry_observation": "0ad7ea4658e884d60fdf1898f24200cfe54dd405",
-        "census_cutoff": "2026-12-05T10:09:16Z",
+        "census_cutoff": "2026-12-05T10:21:15Z",
         "latest_canonical_compatible_head": "68abba4927296d3420959e39c4adab04c134eecb"
       },
       "positive_characteristic_branch": {
@@ -2681,12 +2711,12 @@
         "receipt_commit": "7091112e4ac2e8054d4ac4858f4f6917a172aa46",
         "geometry_olean_sha256": "c6e4a76396d26013ecedd3b743494b3f876ff68e707f6743951e732aab8ca3e9"
       },
-      "latest_monic_analytic_research": 47508874189,
+      "latest_monic_analytic_research": 47509848222,
       "second_batch_draft_commit": "13a15fbe888ad0c797862081591eb0fc1fae9133",
       "analytic_repair": {
         "source_sha256": "e669b554e8a9ecfe98dcd6693670c395b50c733dbda47c63395a4bd9285d1492",
         "previous_rejection": "ac29dee04f724a9787ae67b770d8855b4df5749c",
-        "native": 47508874189,
+        "native": 47509848222,
         "stock": 47508889893,
         "repair": "Copied both complete evaluation and inverse identities from the kernel-verified W29MonicCount module."
       },
@@ -2695,8 +2725,11 @@
         "run": 47501156762,
         "receipt_commit": "253568c44241b6bd2f59435cce6c46bd0621b996",
         "bytes_with_audit": 522746
-      }
+      },
+      "third_batch_draft_commit": "8880d31a69f4906826cf6c5925b775eb77fbdc5d",
+      "fourth_batch_draft_commit": "91dbbd2e581fcd72b9d63ab4ee6757d6d00c781a",
+      "landing_verifier_commit": "dd6c4101d8f5ff1dad6121de592ef053deccd01c"
     }
   },
-  "next_action": "Retrieve the two independent complete theorem runs. Both exact clean first-batch checks passed. Two registered arithmetic leaves await their verdicts, the monic analytic estimate and the specialization wrapper. Verify and submit the first batch after obtaining an unconditional kernel receipt, then follow upstream parent registration for the remaining batches."
+  "next_action": "Retrieve the independent concrete root at 47506827502 and the repaired direct root with exact canonical type guards at 47511436407. Collect the two remaining registered stock verdicts at 47506627499 and 47508889893. Both first-batch clean checks passed. File after the full proof is verified, then reconcile the exact upstream files and subsequent prerequisites."
 }
