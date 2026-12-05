@@ -6,6 +6,9 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CapCubeArithmetic.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SingleDistanceCube.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/IndependentPaletteCube.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SingleDistanceCodegrees.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/IndependentPaletteDeficit.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RareGraphTuran.lean
       - .github/workflows/w50-independent-palette-cube.yml
 permissions:
   actions: read
@@ -97,7 +100,7 @@ jobs:
           echo 'Every planar single-distance and omitted-palette multiplicity satisfies the cubic bound; exit status 0'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w50-diameter-supported-degrees
+          name: w50-independent-palette-cube
           path: checked/
           if-no-files-found: error
           retention-days: 21

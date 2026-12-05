@@ -25,12 +25,12 @@ theorem ordered_wedges (A : Finset Plane) (d : ℝ) :
     ext p
     constructor
     · intro h
-      have h' := mem_bipartiteAbove.mp h
+      have h' := mem_filter.mp h
       obtain ⟨left,right⟩ := h'.2
       exact mem_offDiag.mpr ⟨left,right,(mem_offDiag.mp h'.1).2.2⟩
     · intro h
       obtain ⟨left,right,distinct⟩ := mem_offDiag.mp h
-      exact mem_bipartiteAbove.mpr ⟨mem_offDiag.mpr ⟨contained x left,contained x right,distinct⟩,
+      exact mem_filter.mpr ⟨mem_offDiag.mpr ⟨contained x left,contained x right,distinct⟩,
         left,right⟩
   have below (p : Plane × Plane) (hp : p ∈ A.offDiag) :
       (A.bipartiteBelow R p).card ≤ 2 := by
@@ -40,7 +40,7 @@ theorem ordered_wedges (A : Finset Plane) (d : ℝ) :
       (congrArg (fun circle : Sphere Plane => circle.center) eq)
     apply (card_le_card (t := sitesOn A C ∩ sitesOn A D) ?_).trans (overlap_le_two A different)
     intro x hx
-    obtain ⟨inside, both⟩ := mem_bipartiteBelow.mp hx
+    obtain ⟨inside, both⟩ := mem_filter.mp hx
     have left : p.1 ∈ near x := both.1
     have right : p.2 ∈ near x := both.2
     exact mem_inter.mpr ⟨mem_filter.mpr ⟨inside, EuclideanGeometry.mem_sphere.mpr (mem_filter.mp left).2⟩,
