@@ -3,11 +3,11 @@ import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-function weightedLeaf(sites,free) {
+function weightedLeaf(sites,free,excluded) {
   const groups=free.map(p=>{
     const b=Array.from({length:p},()=>[]);
     for(let j=0;j<sites.length;j++) b[sites[j]%p].push(j);
-    return b.filter(row=>row.length);
+    return b.filter((row,r)=>row.length && !excluded.some(([q,s])=>p===q && r===s));
   });
   function cert(w) {
     let weight=w.reduce((a,b)=>a+b,0),cap=0;
@@ -72,10 +72,10 @@ function weightedLeaf(sites,free) {
   return null;
 }
 
-function profiles(primes, length, parities) {
+function profiles(primes, length, parities, excluded) {
   const all = Array.from({length}, (_, i) => i + 1);
   function branch(sites, free) {
-    const leaf = weightedLeaf(sites, free);
+    const leaf = weightedLeaf(sites, free, excluded);
     if (leaf) return leaf;
     if (free.length === 0) throw Error("encountered an actual cover");
     const [p, ...remaining] = free;
@@ -92,10 +92,13 @@ function profiles(primes, length, parities) {
 
 const out = process.argv[2] || dirname(fileURLToPath(import.meta.url));
 const old = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71];
-for (const [name, length, last, parities] of [
-  ['upper',190,73,[0]], ['one-survivor',189,191,[0,1]]
+for (const [name, length, last, parities, excluded] of [
+  ['upper',190,73,[0],[]], ['one-survivor',189,191,[0,1],[]],
+  ['shape',189,73,[0,1],[[73,10],[73,34]]]
 ]) {
   const primes = [...old, last];
-  const proof = {length, primes, profiles: profiles(primes, length, parities)};
+  const proof = {length, primes};
+  if (excluded.length) proof.excluded_residues = excluded;
+  proof.profiles = profiles(primes, length, parities, excluded);
   writeFileSync(join(out, name + '.json'), JSON.stringify(proof) + '\n');
 }

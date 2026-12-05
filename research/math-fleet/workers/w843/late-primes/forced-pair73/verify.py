@@ -11,12 +11,13 @@ FULL = OLD + (73,)
 RESULT = json.loads((ROOT / 'validation.json').read_text())
 
 
-def replay(name, length, primes, parities):
+def replay(name, length, primes, parities, excluded=()):
     source = (ROOT / (name + '.json')).read_bytes()
     data = json.loads(source)
     expected = RESULT['certificates'][name]
     assert len(source) == expected['bytes'] and sha256(source).hexdigest() == expected['digest']
     assert data['length'] == length and tuple(data['primes']) == primes
+    assert tuple(map(tuple, data.get('excluded_residues', []))) == excluded
     stats = {'leaves': 0, 'splits': 0, 'max_weight': 0, 'minimum_excess': None}
 
     def visit(node, fixed):
@@ -42,7 +43,7 @@ def replay(name, length, primes, parities):
             buckets = [0] * p
             for n, weight in pairs:
                 buckets[n % p] += weight
-            capacity += max(buckets)
+            capacity += max(mass for r, mass in enumerate(buckets) if (p, r) not in excluded)
         assert total > capacity
         stats['leaves'] += 1
         stats['max_weight'] = max(stats['max_weight'], max(w for _, w in pairs))
@@ -88,4 +89,5 @@ def verify_examples():
 if __name__ == '__main__':
     replay('upper', 190, FULL, [0])
     replay('one-survivor', 189, OLD + (191,), [0,1])
+    replay('shape', 189, FULL, [0,1], ((73,10), (73,34)))
     verify_examples()
