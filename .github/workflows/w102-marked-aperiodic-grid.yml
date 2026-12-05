@@ -1,0 +1,52 @@
+name: W102 marked aperiodic grid continuation
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/p1-grid-work/requests/*.json']
+permissions:
+  contents: write
+concurrency:
+  group: w102-r21-d1387-102-aperiodic-checkpoints
+  cancel-in-progress: false
+jobs:
+  extend:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Read the explicit checkpoint request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/mo-460505/w102/p1-grid-work/resume.py
+            /research/lefttosolve/mo-460505/w102/p1-grid-work/requests/*.json
+      - name: Fetch immutable science inputs without write credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d6fdadf8ed5e63af40f046b145c75fbccbfff285
+          path: frozen
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/aperiodic-signed-plane-refined-frontier.mjs
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/screen-bare-p1.mjs
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-generation.mjs
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-witness-cache.mjs
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/point-domain-21.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/hull-21-completed-grid-trials.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-frontier-bank-*.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/aperiodic-grid-21-single-points.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/signed-grid-21-102-refined-15.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/bare-physical-flags-*.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/native-host-check/marked-635162/bare-physical-class-4586-overlay.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts/absolute-signed-635426.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/nonvector-fragments.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/signed-input-39.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/absolute-signed-635483-native-rechecked.json
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/native-host-check/marked-635162/project-eight-bare-exteriors.mjs
+            /research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/native-host-check/marked-62/translated-fragment-screen.mjs
+      - name: Advance the reserved R21 frontier and preserve each successful wave
+        run: python3 control/research/lefttosolve/mo-460505/w102/p1-grid-work/resume.py
