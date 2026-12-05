@@ -35,7 +35,7 @@ theorem read_count (g : Nat → Bool) {i k : Nat} (hi : i≤139) (hk : k≤13) :
 def Free (g : Nat → Bool) (m : Nat) (color : Bool) : Prop :=
   ∀ a d : Nat, 0<d → a+m*d<139 → ¬∀ j : Fin (m+1), g (a+j.val*d)=color
 
-private theorem geometry_meets {g : Nat → Bool} {m : Nat} {pol : Bool}
+theorem geometry_meets {g : Nat → Bool} {m : Nat} {pol : Bool}
     (free : Free g m (!pol)) {c : Clause} (hc : c∈geometry m pol) : meets g c := by
   obtain ⟨q,_,row⟩ := List.mem_flatMap.mp hc
   obtain ⟨a,am,rfl⟩ := List.mem_map.mp row
@@ -74,7 +74,7 @@ private theorem transition_meets (g : Nat → Bool) {i k : Nat}
   · simpa [meets,pos,neg,a,b,z,x,Bool.or_assoc] using q.2.2.1
   · simpa [meets,pos,neg,a,b,z,x,Bool.or_assoc] using q.2.2.2
 
-private theorem all_transitions (g : Nat → Bool) {c : Clause} (member : c∈transitions) : meets g c := by
+theorem all_transitions (g : Nat → Bool) {c : Clause} (member : c∈transitions) : meets g c := by
   obtain ⟨i,im,cls⟩:=List.mem_flatMap.mp member
   obtain ⟨k,km,row⟩:=List.mem_flatMap.mp cls
   have il:=List.mem_range.mp im
