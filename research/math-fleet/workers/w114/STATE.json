@@ -4,7 +4,7 @@
   "claim_commit": "5f7af8894ae8f211559e67cee06619dbb6e95173",
   "current_packet": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate",
   "expires_at": "2026-12-05T09:02:13.051067Z",
-  "latest_milestone": "The canonical static gate accepted the complete 505115-byte numeric degree-v2 proof. The official verifier is compiling the isolated exact H2. Subsequent classifier repairs remain in development.",
+  "latest_milestone": "The corrected 505108-byte candidate passed the canonical static theorem and prerequisite checks. Official run 47497302960 checks the exact source against canonical bee32f8. A separate first-cut compile retains full Lean output. The preceding candidate failed kernel compilation.",
   "official_checked": false,
   "official_path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.lean",
   "operations_claim_commit": "7dd0c65c4fd8565c56bd481b6f6f4e47fff2e77b",
@@ -21,7 +21,7 @@
   "url": "https://www.lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2",
   "worker": "w114",
   "worker_branch": "research/math-fleet/w114",
-  "checkpoint_utc": "2026-12-05T07:53:42Z",
+  "checkpoint_utc": "2026-12-05T08:07:34Z",
   "checkpoints": {
     "original_w43_structure": {
       "states": 295966,
@@ -49,10 +49,9 @@
       "receipt_commit": "f95c6d3997891882261c107fc4dedccd2be89daf"
     },
     "current_lean_checks": {
-      "forest": 47493385924,
-      "compact_61": 47493387248,
-      "real_cuts": 47493778190,
-      "small_forest": 47494011324
+      "two_real_cuts": 47496350541,
+      "corrected_first_cut_monolith": 47497302928,
+      "aligned_zero_three": 47497053436
     },
     "prior_worker": "w43",
     "mathematical_credits": [
@@ -75,15 +74,15 @@
       "development_receipt": "e88bc40db519bfb95867cbf6c8201fa006f93afb"
     },
     "current_official": {
-      "source_commit": "f91213775d1ca17da47eb2ceea4a5f2bec77e7fd",
-      "worker_commit": "187a73a5a892c6cfbb9424f7bdd22bd281deeb15",
-      "proof_git_blob": "3cb9463313d2396bdfe1419552c310ed9de1a472",
-      "proof_sha256": "b76d79603991507ef75ef65ab04861964a1fc0474e9f21b6fe98db23d0c14be6",
-      "bytes": 505115,
-      "canonical_base": "9e426f39597da25558dc9ca140268492d06c8f43",
+      "source_commit": "49fb0135603007a916076238c7eb3f4807120d12",
+      "worker_commit": "643577cb48b9036502fe614cf9903e8a190cc4f0",
+      "proof_git_blob": "14f7ac69336e71c4dfaa148c95a81e1d05cfac49",
+      "proof_sha256": "cb2bd4bd2ef5be053decead69af5a67a73b875ba106e85d040e8c0d909cbcbb7",
+      "bytes": 505108,
+      "canonical_base": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
       "lint_ok": true,
       "lint_errors": [],
-      "official_run": 47495977532,
+      "official_run": 47497302960,
       "kernel_verdict": null
     },
     "official_source_history": {
@@ -96,6 +95,22 @@
         "commit": "c0b8a08f8b42fa10c25ec6913187a5ad6067c017",
         "bytes": 504996,
         "static_ok": true
+      },
+      "numeric_v2_first_kernel": {
+        "source_commit": "f91213775d1ca17da47eb2ceea4a5f2bec77e7fd",
+        "worker_commit": "187a73a5a892c6cfbb9424f7bdd22bd281deeb15",
+        "proof_git_blob": "3cb9463313d2396bdfe1419552c310ed9de1a472",
+        "proof_sha256": "b76d79603991507ef75ef65ab04861964a1fc0474e9f21b6fe98db23d0c14be6",
+        "bytes": 505115,
+        "canonical_base": "9e426f39597da25558dc9ca140268492d06c8f43",
+        "lint_ok": true,
+        "lint_errors": [],
+        "official_run": 47495977532,
+        "kernel_verdict": "rejected",
+        "reason": "does not compile",
+        "original_receipt": "49fb0135603007a916076238c7eb3f4807120d12",
+        "original_artifact": 15922409695,
+        "original_digest": "sha256:ece40d2fe061c0f07fc311044199732911b880cf52a60390830368b57fa02510"
       }
     },
     "desk_preflight": {
@@ -114,6 +129,7 @@
     "ancestor_parent_queue_earliest": {},
     "ancestor_parent_pending_earliest": {},
     "independent_parent_worker": "w99",
-    "parent_kernel_at_observation": "segmented parent run 47491817362 queued; no ancestor proof recorded"
+    "parent_kernel_at_observation": "W99's segmented ancestor recorded exit 143 before a verifier verdict at cd77b8ba935d7fd1017ecc59313afbf9f1a68be6. Its accepted six47after43 and leaf13 are distinct R1-path subproblems; W114's exact H2 is on R3.H4.",
+    "latest_crosscheck_commit": "ef43bf9da89ede91262280f2bc3928e788a608c5"
   }
 }
