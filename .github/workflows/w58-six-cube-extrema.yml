@@ -1,0 +1,83 @@
+name: W58 exact six-cube census
+on:
+  push:
+    branches: [research/math-fleet/w58]
+    paths:
+      - .github/workflows/w58-six-cube-extrema.yml
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/q5_dense_orbits.cpp
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/q5_unrestricted_exact.py
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/check_q5_dense_catalog.py
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/q5_dense_orbit_audit.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/q6_*
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/check_q6_orbit_catalog.py
+permissions:
+  contents: read
+jobs:
+  census:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos86.erdos_86/continuations/w58
+      - name: Generate and independently check both catalogues
+        shell: bash
+        working-directory: research/lefttosolve/Erdos86.erdos_86/continuations/w58
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/six-cube"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/commit.txt"
+          g++ --version > "$out/compiler.txt"
+          python3 --version > "$out/python.txt"
+          sha256sum q5_dense_orbits.cpp q5_unrestricted_exact.py check_q5_dense_catalog.py q6_dense_merge.cpp q6_extremal_orbits.cpp q6_geometry.hpp q6_span_witness.py q6_marked_count.py check_q6_orbit_catalog.py > "$out/source-sha256.txt"
+          run() {
+            local name="$1" rc=0
+            shift
+            printf '%q ' "$@" > "$out/$name.command"
+            printf '\n' >> "$out/$name.command"
+            "$@" > "$out/$name.stdout" 2> "$out/$name.stderr" || rc=$?
+            printf '%s\n' "$rc" > "$out/$name.exit"
+            if [ "$rc" -ne 0 ]; then cat "$out/$name.stderr" >&2; fi
+            return "$rc"
+          }
+          run cap python3 -B q5_unrestricted_exact.py
+          run build5 g++ -std=c++20 -O3 -Wall -Wextra -Werror q5_dense_orbits.cpp -o "$out/five"
+          run build6 g++ -std=c++17 -O3 -Wall -Wextra -Werror q6_dense_merge.cpp -o "$out/six"
+          run buildorbits g++ -std=c++20 -O3 -Wall -Wextra -Werror q6_extremal_orbits.cpp -o "$out/orbits"
+          run five "$out/five" 54
+          printf '%s  %s\n' 26345db97a70e4b7dc99ed26a8ee852a5c83e5b7ebc4643275dc8a075d06dbb3 "$out/five.stdout" | sha256sum --check
+          run check5 python3 -B check_q5_dense_catalog.py "$out/five.stdout"
+          diff -u q5_dense_orbit_audit.json "$out/check5.stdout"
+          run matching "$out/six" --self-test
+          diff -u q6_matching_selftest.txt "$out/matching.stdout"
+          run empty "$out/six" "$out/five.stdout"
+          diff -u q6_empty132.txt "$out/empty.stdout"
+          run upper "$out/six" "$out/five.stdout" --unrestricted-133
+          diff -u q6_upper133.txt "$out/upper.stdout"
+          run raw "$out/six" "$out/five.stdout" --enumerate-132
+          diff -u q6_132_raw.txt "$out/raw.stdout"
+          diff -u q6_132_raw.receipt "$out/raw.stderr"
+          run orbits "$out/orbits" "$out/raw.stdout"
+          diff -u q6_132_classes.txt "$out/orbits.stdout"
+          diff -u q6_132_classes.receipt "$out/orbits.stderr"
+          run check6 python3 -B check_q6_orbit_catalog.py "$out/raw.stdout" "$out/orbits.stdout"
+          diff -u q6_132_orbit_audit.json "$out/check6.stdout"
+          run marked python3 -B q6_marked_count.py "$out/five.stdout" "$out/raw.stdout"
+          diff -u q6_marked_count.txt "$out/marked.stdout"
+          run witness python3 -B q6_span_witness.py
+          diff -u q6_span_witness.txt "$out/witness.stdout"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w58-six-cube-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/six-cube/*.txt
+            ${{ runner.temp }}/six-cube/*.command
+            ${{ runner.temp }}/six-cube/*.stdout
+            ${{ runner.temp }}/six-cube/*.stderr
+            ${{ runner.temp }}/six-cube/*.exit
+          if-no-files-found: error
+          retention-days: 30
