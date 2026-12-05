@@ -114,4 +114,61 @@ theorem central_order (R : Family m) (Y : Face m) (ne : R.Nonempty)
       simpa only [Finset.insert_comm r Y P] using seenOrder
   exact build R Finset.Subset.rfl
 
+/-- In the minimal-cover presentation the central ridge is itself unused, and
+the original family still covers every bad top after adjoining it. -/
+theorem extend_of_central_presentation {X R : Family m} (hX : IsComplex X)
+    (hd : HasDim X (p+2)) (ac : Acyclic X) (ne : R.Nonempty)
+    (degree : ∀ r ∈ R, r.card=p+2) (budget : R.card=m-(p+2))
+    (unused : ∀ r ∈ R, ∀ v : Fin m, v ∉ r → insert v r ∉ X)
+    (cover : Covered X R (p+2)) (Y : Face m)
+    (x y : ↥R → Fin m) (injective : Function.Injective x)
+    (off : ∀ i, x i ∉ Y) (inside : ∀ i, y i ∈ Y)
+    (shape : ∀ i : ↥R, i.1=insert (x i) (Y.erase (y i)))
+    (variation : ∀ i, ∃ j, y j≠y i) :
+    ∃ Z : Family m, X ⊆ Z ∧ IsComplex Z ∧ HasDim Z (p+2) ∧ Acyclic Z ∧
+      ∀ s : Face m, s.card=p+2 → s ∈ Z := by
+  classical
+  obtain ⟨r,hr⟩ := ne
+  let i : ↥R := ⟨r,hr⟩
+  have sz : Y.card=p+2 := by
+    have xi : x i ∉ Y.erase (y i) := fun h => off i (Finset.mem_erase.mp h).2
+    have er := degree i.1 i.2
+    rw [shape i,Finset.card_insert_of_notMem xi,Finset.card_erase_of_mem (inside i)] at er
+    have pos := Finset.card_pos.mpr ⟨y i,inside i⟩
+    omega
+  let A : Face m := Finset.univ.image x
+  have sub : A ⊆ Finset.univ \ Y := by
+    rintro v hv
+    obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hv
+    exact Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,off j⟩
+  have ae : A=Finset.univ \ Y := Finset.eq_of_subset_of_card_le sub (by
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin,sz]
+    change m-(p+2) ≤ (Finset.univ.image x).card
+    rw [Finset.card_image_of_injective _ injective]
+    simpa using budget.ge)
+  have centralUnused (v : Fin m) (hv : v ∉ Y) : insert v Y ∉ X := by
+    have vm : v ∈ A := by rw [ae]; exact Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,hv⟩
+    obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp vm
+    have diff : y j ≠ x j := fun eq => off j (eq ▸ inside j)
+    have missing : y j ∉ j.1 := by
+      rw [shape j]
+      intro h
+      exact (Finset.mem_insert.mp h).elim diff (fun e => (Finset.mem_erase.mp e).1 rfl)
+    have eq : insert (y j) j.1 = insert (x j) Y := by
+      rw [shape j,Finset.insert_comm,Finset.insert_erase (inside j)]
+    rw [←eq]
+    exact unused j.1 j.2 (y j) missing
+  apply extend_of_pivot_order hX hd ac (x i) (central_order R Y ⟨r,hr⟩ x y injective off inside shape variation)
+  · intro s hs
+    rcases Finset.mem_insert.mp hs with rfl | hs
+    · exact sz
+    · exact degree s hs
+  · intro s hs
+    rcases Finset.mem_insert.mp hs with rfl | hs
+    · exact centralUnused
+    · exact unused s hs
+  · intro t ts bad
+    obtain ⟨s,hs,st⟩ := cover t ts bad
+    exact ⟨s,Finset.mem_insert_of_mem hs,st⟩
+
 end W112.CentralCover
