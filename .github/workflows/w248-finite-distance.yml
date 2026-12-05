@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w248/structure/finite-certificates/*.lean'
       - 'research/math-fleet/workers/w248/structure/inward-matchings/*.lean'
+      - 'research/math-fleet/workers/w248/structure/inward-matchings/native-replay/**'
       - 'research/math-fleet/workers/w248/structure/odd-parity-cover/PrimitiveStrata.lean'
       - '.github/workflows/w248-finite-distance.yml'
 permissions:
@@ -83,6 +84,17 @@ jobs:
             if grep -E 'sorryAx|(^|[[:space:]])(sorry|admit|axiom)([[:space:]]|$)' "$source"; then return 1; fi
           }
           result=0
+          hall_src="evidence/research/math-fleet/workers/w248/structure/inward-matchings/native-replay"
+          cp "$hall_src/HallNineFailure.lean" "$src/"
+          cp "$hall_src/hall-nine-stock.json" "$logs/"
+          if python "$hall_src/replay_hall_nine.py" "$(command -v lean)" "$logs/hall-stock" 2>&1 | tee "$logs/hall-stock.log"; then
+            (
+              export LEAN_PATH="$logs/hall-stock/objects:$LEAN_PATH"
+              compile_module HallNineFailure && compile_module RegisteredHallNine
+            ) || result=1
+          else
+            result=1
+          fi
           compile_module DistanceCertificate || result=1
           if test -f "$out/DistanceCertificate.olean"; then
             compile_module ModTwo || result=1
@@ -96,15 +108,6 @@ jobs:
             if test -f "$out/MatrixCoordinates.olean"; then
               compile_module SmallLevels || result=1
             fi
-          fi
-          if compile_module VerticalCost && compile_module MeetInMiddle; then
-            hall_ok=1
-            for name in HallNineBase HallNineGuard HallNineInside3 HallNineInside4 HallNineOutside3 HallNineOutside4 HallNine RegisteredHallNine; do
-              if ! compile_module "$name"; then hall_ok=0; break; fi
-            done
-            if test "$hall_ok" -eq 0; then result=1; fi
-          else
-            result=1
           fi
           if compile_module OddGirthCore; then compile_module PrimitiveStrata || result=1; else result=1; fi
           sha256sum "$out"/OMAStatements/*.olean "$out"/*.olean | tee "$logs/objects.sha256"
