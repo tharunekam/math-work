@@ -1,0 +1,94 @@
+--- WeightedCover.lean
++++ Restricted73Core.lean
+@@ -3,10 +3,18 @@
+ import Init.Data.Nat.Div.Lemmas
+ import Init.Omega
+ 
+-namespace Fleet687.Weighted
++/-! Weighted residue buckets with the two extremal residues removed at prime 73.
++This specializes the checked weighted-cover kernel to admissible assignments. -/
+ 
++namespace Fleet687.Restricted73
++
+ abbrev Profile := List (Nat × Nat)
+ 
++def Allowed (p r : Nat) : Prop := p ≠ 73 ∨ (r ≠ 10 ∧ r ≠ 34)
++instance (p r : Nat) : Decidable (Allowed p r) := inferInstanceAs (Decidable (p ≠ 73 ∨ (r ≠ 10 ∧ r ≠ 34)))
++
++def Admissible (a : Nat → Nat) : Prop := ∀ p : Nat, Allowed p (a p % p)
++
+ def Agrees (a : Nat → Nat) (F : Profile) : Prop :=
+   ∀ z ∈ F, a z.1 % z.1 = z.2
+ 
+@@ -22,12 +30,12 @@
+     ∃ p : Nat, p ∈ spec.primes ∧ m % p = a p % p
+ 
+ def BlockedFromPrimes (spec : Spec) (F : Profile) : Prop :=
+-  ∀ a : Nat → Nat, Agrees a F → ¬ CoversFromPrimes spec a
++  ∀ a : Nat → Nat, Agrees a F → Admissible a → ¬ CoversFromPrimes spec a
+ 
+ theorem blockedFromPrimes_of_all_residues {spec : Spec} (F : Profile) (p : Nat) (hp : 0 < p)
+     (children : ∀ r : Fin p, BlockedFromPrimes spec ((p, r.val) :: F)) : BlockedFromPrimes spec F := by
+-  intro a ha
+-  apply children ⟨a p % p, Nat.mod_lt _ hp⟩ a
++  intro a ha allowed
++  apply children ⟨a p % p, Nat.mod_lt _ hp⟩ a ?_ allowed
+   intro z hz
+   rcases List.mem_cons.mp hz with h | h
+   · subst z
+@@ -89,13 +97,13 @@
+     (∀ s ∈ samples, (1 ≤ s.1 ∧ s.1 ≤ spec.length) ∧
+         ∀ z ∈ F, s.1 % z.1 ≠ z.2) ∧
+     (∀ p ∈ spec.primes, (∃ z ∈ F, z.1 = p) ∨ (∃ c ∈ caps, c.1 = p)) ∧
+-    (∀ c ∈ caps, 0 < c.1 ∧ ∀ r ∈ List.range c.1, rowMass samples c.1 r ≤ c.2) ∧
++    (∀ c ∈ caps, 0 < c.1 ∧ ∀ r ∈ List.range c.1, Allowed c.1 r → rowMass samples c.1 r ≤ c.2) ∧
+     total caps Prod.snd < total samples Prod.snd)
+ 
+ theorem blockedFromPrimes_of_leaf {spec : Spec} (F samples caps : Profile) (ok : LeafOK spec F samples caps = true) :
+     BlockedFromPrimes spec F := by
+   obtain ⟨sites, partition, bounds, gap⟩ := of_decide_eq_true ok
+-  intro a agrees cover
++  intro a agrees allowed cover
+   let hit (s c : Nat × Nat) := if s.1 % c.1 = a c.1 % c.1 then s.2 else 0
+   have charged : total samples Prod.snd ≤ total samples (fun s => total caps (hit s)) := by
+     apply total_mono
+@@ -112,7 +120,7 @@
+     apply total_mono
+     intro c hc
+     obtain ⟨pos, rows⟩ := bounds c hc
+-    exact rows (a c.1 % c.1) (List.mem_range.mpr (Nat.mod_lt _ pos))
++    exact rows (a c.1 % c.1) (List.mem_range.mpr (Nat.mod_lt _ pos)) (allowed _)
+   rw [total_swap] at charged
+   exact (Nat.not_lt_of_ge (Nat.le_trans charged under)) gap
+ 
+@@ -184,7 +192,9 @@
+     (∀ s ∈ samples, (1 ≤ s.1 ∧ s.1 ≤ spec.length) ∧
+         ∀ z ∈ F, s.1 % z.1 ≠ z.2) ∧
+     (∀ p ∈ spec.primes, (∃ z ∈ F, z.1 = p) ∨ (∃ c ∈ caps, c.1 = p)) ∧
+-    (∀ c ∈ caps, 0 < c.1 ∧ (histogram spec.depth c.1 samples).bounded c.2 = true) ∧
++    (∀ c ∈ caps, 0 < c.1 ∧ (if c.1 = 73 then
++       ∀ r ∈ List.range c.1, Allowed c.1 r → (histogram spec.depth c.1 samples).get r ≤ c.2
++       else (histogram spec.depth c.1 samples).bounded c.2 = true)) ∧
+     total caps Prod.snd < total samples Prod.snd)
+ 
+ theorem leafOK_of_bucketOK {spec : Spec} (F samples caps : Profile) (h : BucketOK spec F samples caps = true) :
+@@ -194,9 +204,14 @@
+   refine ⟨sites, partition, ?_, gap⟩
+   intro c hc
+   obtain ⟨hp, hB⟩ := rows c hc
+-  exact ⟨hp, fun r _ => Nat.le_trans (rowMass_le_histogram _ _ _ _) (BucketTable.get_le_bound _ _ hB r)⟩
++  refine ⟨hp, fun r hr allowed => Nat.le_trans (rowMass_le_histogram _ _ _ _) ?_⟩
++  by_cases special : c.1 = 73
++  · rw [if_pos special] at hB
++    exact hB r hr allowed
++  · rw [if_neg special] at hB
++    exact BucketTable.get_le_bound _ _ hB r
+ 
+-end Fleet687.Weighted
+-#print axioms Fleet687.Weighted.leafOK_of_bucketOK
+-#print axioms Fleet687.Weighted.blockedFromPrimes_of_leaf
+-#print axioms Fleet687.Weighted.blockedFromPrimes_of_all_residues
++end Fleet687.Restricted73
++#print axioms Fleet687.Restricted73.leafOK_of_bucketOK
++#print axioms Fleet687.Restricted73.blockedFromPrimes_of_leaf
++#print axioms Fleet687.Restricted73.blockedFromPrimes_of_all_residues

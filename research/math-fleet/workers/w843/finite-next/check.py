@@ -10,7 +10,7 @@ import sys
 
 
 def main():
-    generated, objects, results = map(Path, sys.argv[1:])
+    generated, objects, results = map(Path, sys.argv[1:4])
     generated = generated.resolve()
     objects = objects.resolve()
     results = results.resolve()
@@ -29,6 +29,9 @@ def main():
         "Cases" + cutoff: ["no_cover_from_primes"],
         exact: ["cover_lower", "not_cover_upper", "cover_iff", "exact_on_interval"],
     }
+    audit = json.loads(Path(sys.argv[4]).read_text()) if len(sys.argv) == 5 else None
+    if audit is not None:
+        assert set(audit) <= set(modules)
     for module in modules:
         assert module.isidentifier()
         source = generated / (module + ".lean")
@@ -47,9 +50,11 @@ def main():
         (results / "commands.json").write_text(json.dumps(receipts, indent=2) + "\n")
         if r.returncode or "sorryAx" in log or "uses 'sorry'" in log:
             raise SystemExit(r.returncode or 1)
-        for name in expected.get(module, []):
+        if audit is not None and "warning:" in log:
+            raise ValueError("compiler warning: " + module)
+        for name in (audit if audit is not None else expected).get(module, []):
             namespace = "Weighted" if module == "WeightedCover" else exact
-            fullname = "Fleet687." + namespace + "." + name
+            fullname = name if audit is not None else "Fleet687." + namespace + "." + name
             regex = "'" + re.escape(fullname) + r"' (?:does not depend on any axioms|depends on axioms: \[([^]]*)\])"
             rows = re.findall(regex, log)
             if len(rows) != 1:

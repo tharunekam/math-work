@@ -34,7 +34,7 @@ def branch(fixed, p):
             f'  blockedFromPrimes_of_all_residues _ {p} (by decide)\n    {cases}')
 
 
-def leaf(fixed, sites):
+def leaf(fixed, sites, *, excluded=()):
     used = {p for p, _ in fixed}
     caps = []
     for n, w in sites:
@@ -45,7 +45,7 @@ def leaf(fixed, sites):
         masses = [0] * p
         for n, w in sites:
             masses[n % p] += w
-        caps.append((p, max(masses)))
+        caps.append((p, max(mass for residue, mass in enumerate(masses) if (p, residue) not in excluded)))
     assert sum(c for _, c in caps) < sum(w for _, w in sites)
     label = name(fixed)
     return (f'private def {label}_phase : Profile := {literal(reversed(fixed))}\n'
