@@ -193,6 +193,23 @@ jobs:
           done
           if (( ${#failures[@]} )); then
             printf 'Failed to compile or audit: %s\n' "${failures[@]}"
+            if [[ " ${failures[*]} " =~ (W57MeshFaces|W57Mesh|W57SectorThreshold) ]]; then
+              python3 - "$out" <<'PYTHON'
+          import sys
+          from pathlib import Path
+          out = Path(sys.argv[1])
+          names = ["W57MeshFaces", "W57Mesh", "W57SectorThreshold"]
+          source = {n: (out / f"{n}.lean").read_text().splitlines() for n in names}
+          imports = sorted({line for lines in source.values() for line in lines
+                            if line.startswith("import ") and line[7:].strip() not in names})
+          joined = list(imports)
+          for name in names:
+              print(f"{name}.lean line 1 corresponds to diagnostic line {len(joined) + 1}")
+              joined.extend("" if line.startswith("import ") else line for line in source[name])
+          Path("MeshDiagnostics.lean").write_text("\n".join(joined) + "\n")
+          PYTHON
+              lean --root=. MeshDiagnostics.lean > "$out/mesh-diagnostics.log" 2>&1 || true
+            fi
             exit 1
           fi
           python3 - <<'PY'
