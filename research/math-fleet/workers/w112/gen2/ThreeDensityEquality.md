@@ -34,4 +34,10 @@ Choose an inclusion-maximal dimension-n integral-acyclic extension Y. If Y is in
 
 The counting and original-chain arguments above have received an independent mathematical review. Formalization is in progress. The strict checker has not certified the complete equality classification or this unconditional boundary theorem. The remaining H2 cases have at least 3k+1 missing n-faces.
 
+## The registered parent at the same boundary
+
+For every positive dimension n, the original vertex, dimension, complex and integral acyclicity assumptions suffice for the registered conclusion whenever the number of initially missing n-ridges is at most 3k. No lower-layer condition is needed for this result. For n≥3 and k≥4, the already verified quadratic H1 bound applies because 3k < (k+1)². First take an acyclic extension with complete (n−1)-layer, then apply the H2 result above. Each enlargement can only decrease the missing n-ridge count. The existing canonical small-dimension and small-codimension theorems cover the remaining parameters.
+
+The complete [H2 equality source](ThreeDensityEquality.lean) and [registered root wrapper](ThreeDensityRoot.lean) are committed. Their kernel verification is pending. This boundary gives a sufficient condition on the input and leaves the unrestricted original problem open.
+
 [Canonical local-incidence extension](StoppingIncidence.lean) · [Graph-cut obstruction](GraphCore.lean) · [Three-density proofs](ThreeDensityAndGraphCores.md)
