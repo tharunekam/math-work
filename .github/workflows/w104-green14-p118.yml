@@ -57,7 +57,7 @@ jobs:
           cp "$stage/BitWindowSound.lean" "$stage/LaneGeometry.lean" "$stage/PropagationSound.lean" "$packet/upstream"
           cd "$GITHUB_WORKSPACE/formal"
           python3 "$packet/replay.py" --lean "$(elan which lean)" --packages "$PWD/.lake/packages" \
-              BitWindowSound LaneGeometry PropagationSound LaneIteration IterationGuards BranchCover PackedCover PinnedStart StagedSweep Residual1146
+              BitWindowSound LaneGeometry PropagationSound LaneIteration IterationGuards BranchCover PackedCover PinnedStart StagedSweep BoardCriterion ResData StripeCover Fast1146
       - name: Preserve kernel diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

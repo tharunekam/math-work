@@ -9,7 +9,7 @@ import subprocess
 import time
 
 MODULES = ["BitWindowSound", "LaneGeometry", "PropagationSound", "LaneIteration", "BranchCover",
-           "PackedCover", "PinnedStart", "StagedSweep", "BoardCriterion", "ConstructedPacking", "Residual1146"]
+           "PackedCover", "PinnedStart", "StagedSweep", "BoardCriterion", "ConstructedPacking", "ResData", "StripeCover", "Fast1146", "Residual1146"]
 IMPORTS = "prelude\nimport Init.Data.Nat.Bitwise.Lemmas\nimport Init.Data.Fin.Lemmas\nimport Init.Omega\nimport Init.RCases"
 
 def core_source(name, source):

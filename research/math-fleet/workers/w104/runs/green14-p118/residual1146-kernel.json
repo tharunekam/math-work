@@ -1,0 +1,39 @@
+{
+  "target": "Green14Packed.Sweep.Iteration.Residual1146.no_coloring_stripe",
+  "scope": "Complete W04 residual 1146 conditional on the 29 exact raw board-and-path pins. There are 924 original residuals. This receipt by itself closes one.",
+  "lean": "4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "command": "LEAN_PATH=<build> lean -M675 -j1 -o MODULE.olean MODULE.lean",
+  "raw_pins": 29,
+  "branch_leaves": 112,
+  "raw_red_and_blue_source": "ResData.lean",
+  "latent_red_3_ap_distances": 108,
+  "blue_15_ap_distances": 15,
+  "permitted_sweeps": 6,
+  "kernel_modules": {
+    "ResData": {
+      "source_sha256": "8298865535904797bc7421c3f19cead8345965e99019ec7367d95370b6b6c8a8",
+      "exit": 0,
+      "diagnostic": "",
+      "object_bytes": 515208
+    },
+    "StripeCover": {
+      "source_sha256": "551e0632269016c3ee3e933b70e0ea3b1c22dcf8f075c156d93a70c5c8d5df64",
+      "exit": 0,
+      "diagnostic": "'Green14Packed.Sweep.Iteration.fastCover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Green14Packed.Sweep.Iteration.pinWidth_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "object_bytes": 237760
+    },
+    "Fast1146": {
+      "source_sha256": "57c753a4c3f1f7edb3434ae025ddbe99811ca80f2d40f9e02d857d0216a1fb45",
+      "exit": 0,
+      "diagnostic": "'Green14Packed.Sweep.Iteration.Residual1146.no_coloring_stripe' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "object_bytes": 27608
+    },
+    "ConstructedPacking": {
+      "source_sha256": "a7b110980d8a8d32aaa4ea65c2d30ad018a85104a45a44925491ecce76def84e",
+      "exit": 0,
+      "diagnostic": "'Green14Packed.Sweep.Iteration.Shape.packed_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "object_bytes": 390016
+    }
+  },
+  "proof": "The proved fastCover_sound theorem selects a consistent packed lane for every coloring that agrees with the seed and all branch decisions. The kernel then evaluates the six-sweep killed predicate on all 112 lanes. killed_sound contradicts survival of that selected lane."
+}

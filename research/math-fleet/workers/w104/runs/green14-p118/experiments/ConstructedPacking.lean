@@ -8,15 +8,15 @@ def catWords (width low high : Nat) : Nat :=
 
 theorem catWords_low {i w : Nat} (h : i < w) (lo hi : Nat) :
     (catWords w lo hi).testBit i = lo.testBit i := by
-  simp [catWords, lowMask, Nat.testBit_or, Nat.testBit_and, Nat.testBit_shiftLeft,
-    Nat.shiftLeft_eq, Nat.testBit_two_pow_sub_one, h, Nat.not_le.mpr h]
+  rw [catWords, Nat.testBit_or, Nat.testBit_and, Nat.testBit_shiftLeft]
+  simp [lowMask, Nat.shiftLeft_eq, h, Nat.not_le.mpr h]
 
 theorem catWords_high (i w lo hi : Nat) :
     (catWords w lo hi).testBit (w+i) = hi.testBit i := by
   have le : w ≤ w+i := by omega
   have nl : ¬ w+i < w := by omega
-  simp [catWords, lowMask, Nat.testBit_or, Nat.testBit_and, Nat.testBit_shiftLeft,
-    Nat.shiftLeft_eq, Nat.testBit_two_pow_sub_one, le, nl]
+  rw [catWords, Nat.testBit_or, Nat.testBit_and, Nat.testBit_shiftLeft]
+  simp [lowMask, Nat.shiftLeft_eq, le, nl]
 
 inductive Shape where
   | leaf
@@ -32,7 +32,7 @@ def Shape.rank (c : Nat → Bool) : Shape → Nat
 
 theorem Shape.rank_lt (c : Nat → Bool) (tree : Shape) : tree.rank c < tree.width := by
   induction tree with
-  | leaf => decide
+  | leaf => exact Nat.zero_lt_succ 0
   | split p t f ht hf =>
     cases h : c p.val <;> simp [rank,width,h] <;> omega
 
@@ -82,7 +82,7 @@ theorem packRows_bit {w l : Nat} (hl : l < w) (n p : Nat) (h : p < n) (rows : Na
     cases p with
     | zero => simpa only [packRows, Nat.zero_mul,Nat.zero_add] using catWords_low hl (rows 0) _
     | succ p =>
-      have index : (p+1)*w+l = w+(p*w+l) := by simp [Nat.add_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+      have index : (p+1)*w+l = w+(p*w+l) := by rw [Nat.add_mul, Nat.one_mul]; omega
       rw [packRows,index,catWords_high]
       exact ih p (by omega) (fun i => rows (i+1))
 
