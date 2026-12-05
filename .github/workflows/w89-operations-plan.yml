@@ -42,7 +42,7 @@ jobs:
           read("research/agent-claims-host-w89/request.json",os.environ["REQUEST_COMMIT"],"request.json")
           request=json.loads(pathlib.Path("request.json").read_bytes())
           assert request["run_id"]==run and request["track"]=="lefttosolve" and request["task"]=="oeis-a214294"
-          assert request["op"] == "claim" and "generation" not in request
+          assert request["op"] == "release" and request["generation"] == 5
           if request["op"] in ("heartbeat", "release"):
               cp=request["checkpoint"]
               read(cp["path"],cp["commit"],"checkpoint.txt")
@@ -66,7 +66,7 @@ jobs:
               b=read(legacy_path,legacy,"legacy.json")
               before=json.loads((root/"ops.json").read_bytes())
               old=before["tasks"][key]
-              if old["generation"] != 4 or old["run_id"] != "w70-20261205t0234z" or old["expires_at"] is not None or old["checkpoint"]["commit"] != "dd97a5b1c78a849085eb9ab594623f820cdf5f25":
+              if old["generation"] != 5 or old["run_id"] != run:
                   print("Predecessor changed; no mutation"); break
               if request["op"]=="release" and old["generation"]==request["generation"] and old["run_id"]==run and old["expires_at"] is None and old["checkpoint"]==request["checkpoint"]:
                   print("Already released at exact requested checkpoint; no write")
