@@ -14,6 +14,7 @@ private theorem lower_span (f : Nat → Nat) (a n h : Nat)
     have prev := ih (fun j lt => steps j (by omega))
     have now := steps n (by omega)
     rw [Nat.succ_mul]
+    rw [Nat.add_assoc] at now
     omega
 
 def difference (f : Nat → Nat) (i : Nat) := f (i+1)-f i
