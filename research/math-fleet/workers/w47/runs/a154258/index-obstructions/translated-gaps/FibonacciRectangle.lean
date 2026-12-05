@@ -1,7 +1,7 @@
 module
 public import FibonacciLayers
 public import PhaseWindow
-public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 namespace A154258.Gaps
@@ -16,13 +16,13 @@ def Forbidden.avoids (c : Forbidden) (s t : Nat) : Prop :=
 
 theorem Forbidden.row (c : Forbidden) (r t : Nat) :
     ∃ l : Layer, ∀ i, l.safe i ↔ c.avoids (r+6*i) t := by
-  letI : Fact c.p.Prime := ⟨c.prime⟩
+  let : Fact c.p.Prime := ⟨c.prime⟩
   obtain ⟨l,hl⟩ := ordinary_phase_layer r ((c.residue : ZMod c.p)-(Nat.fib t : ZMod c.p)^2)
   exact ⟨l,fun i => by simpa only [Forbidden.avoids,eq_sub_iff_add_eq] using hl i⟩
 
 theorem Forbidden.column (c : Forbidden) (s r : Nat) :
     ∃ l : Layer, ∀ j, l.safe j ↔ c.avoids s (r+6*j) := by
-  letI : Fact c.p.Prime := ⟨c.prime⟩
+  let : Fact c.p.Prime := ⟨c.prime⟩
   obtain ⟨l,hl⟩ := square_phase_layer r ((c.residue : ZMod c.p)-(Nat.fib s : ZMod c.p))
   refine ⟨l,?_⟩
   intro j

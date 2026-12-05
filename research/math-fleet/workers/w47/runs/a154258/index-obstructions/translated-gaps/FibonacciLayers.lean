@@ -22,7 +22,8 @@ theorem liftedStep_injective : Function.Injective (liftedStep (K := K)) := by
   have inverse : Function.LeftInverse
       (fun w : K × K × K => (w.2.2-2*w.2.1+w.1,w.2.1-w.1,w.1)) liftedStep := by
     rintro ⟨x,y,z⟩
-    ext <;> simp [liftedStep] <;> ring
+    ext <;> simp [liftedStep]
+    all_goals ring
   exact inverse.injective
 
 def pairAt (K : Type*) [Field K] (n : Nat) : K × K := (Nat.fib n,Nat.fib (n+1))
