@@ -66,7 +66,7 @@ def construct(paths, threshold):
     dummy_count = max(0, n - len(colors) - threshold)
     paths += [[] for _ in range(isolate_count)]
     n += isolate_count
-    small = primes_to(n)
+    small = primes_to(max(3, n))
     scale = max(1000, 10*n)
     while True:
         initial = primes_to(3*scale)
@@ -110,7 +110,7 @@ def construct(paths, threshold):
             a = None
         elif p in assigned:
             a = assigned[p]
-        elif p <= n:
+        elif p <= max(3, n):
             a = 0
         else:
             taken = {v % p for v in points}
@@ -126,6 +126,7 @@ def verify(result):
     lo,hi = result["interval"]
     rows = result["rows"]
     assert [p for p,_ in rows] == primes_to(result["cutoff"])
+    assert dict(rows)[2] == dict(rows)[3] == 0
     live = bytearray([1]) * (hi-lo+1)
     for p,a in rows:
         if a is not None:
