@@ -1,4 +1,5 @@
 import StandardBackPaths
+import HookContentForwardOrder
 
 namespace TableauFleet
 
@@ -62,7 +63,14 @@ theorem npsInsert_fold_bands (s : Finset Cell) (pivots : List Cell)
       (D := D + (hcFuel s : ℤ)) hm (by positivity) inj hooks bands
 
 theorem hcColumnOrder_length (s : Finset Cell) : (hcColumnOrder s).length = s.card := by
-  simp [hcColumnOrder]
+  have nd : (hcColumnOrder s).Nodup := (hcColumnOrder_pairwise s).imp (by
+    intro a b h eq
+    subst b
+    exact (hcBefore_asymm h) h)
+  have elems : (hcColumnOrder s).toFinset = s := by
+    ext c
+    simpa only [List.mem_toFinset] using (hcColumnOrder_mem (s := s) (c := c))
+  rw [← List.toFinset_card_of_nodup nd, elems]
 
 /-- The whole bounded forward algorithm produces exactly the ordinary hook
 record and moves every entry by at most the number of cells times the walk fuel. -/
