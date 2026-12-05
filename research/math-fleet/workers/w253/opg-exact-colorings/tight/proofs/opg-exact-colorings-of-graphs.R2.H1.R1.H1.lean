@@ -2146,15 +2146,16 @@ private theorem finite_exception_outcome {c m : Nat}
   obtain ⟨j,hj,eq⟩ := List.mem_iff_getElem.mp hm
   have len : finiteExceptions.length = 70 := by decide
   have he : finiteExceptions[j]! = (c,m) := by
-    rw [getElem!_pos _ _ hj]
+    rw [getElem!_pos finiteExceptions j hj]
     exact eq
   rcases residual_coverage ⟨j,by omega⟩ with marked | other
   · obtain ⟨i,hi⟩ := marked
     have ident := hi.trans he
-    have hc := congrArg Prod.fst ident
-    have hcm := congrArg Prod.snd ident
-    exact Or.inr (Or.inl (hc ▸ hcm ▸
-      marked_parent_impossible _ (marked_cases_checked i)))
+    have hc : (markedCases[i.val]!).c = c := congrArg Prod.fst ident
+    have hcm : (markedCases[i.val]!).m = m := congrArg Prod.snd ident
+    apply Or.inr ∘ Or.inl
+    rw [← hc, ← hcm]
+    exact marked_parent_impossible _ (marked_cases_checked i)
   · obtain ⟨i,hi⟩ := other
     exact Or.inr (Or.inr ⟨i,hi.trans he⟩)
 
@@ -2262,9 +2263,11 @@ theorem finite_boundary {g p N c m : Nat} (least : LeastMissing g p)
   · exact Or.inl t
   · exact (impossible parent).elim
   · obtain ⟨i,h⟩ := exceptional
-    have h1 := congrArg Prod.fst h
-    have h2 := congrArg Prod.snd h
-    exact Or.inr (h1 ▸ h2 ▸ Erickson.Homogeneous.table_avoids i)
+    have h1 : (homogeneousCases[i.val]!).c = c := congrArg Prod.fst h
+    have h2 : (homogeneousCases[i.val]!).m = m := congrArg Prod.snd h
+    apply Or.inr
+    rw [← h1, ← h2]
+    exact Erickson.Homogeneous.table_avoids i
 
 end OMA.EricksonBoundary
 

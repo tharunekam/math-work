@@ -484,23 +484,30 @@ theorem triangle_sizes {c m g p N d b L e : Nat}
   have ppos : 0 < p := by omega
   have large' : 4*(p*(p*N))+4*(p*p) ≤ g := by
     calc
-      _ = 4*p^2*(N+1) := by ring
+      _ = 4*p^2*(N+1) := by
+        rw [Nat.mul_add, Nat.mul_one, Nat.pow_two]
+        congr 1
+        ac_rfl
       _ ≤ g := large
   have hN := Nat.mul_le_mul_right (p*N) hp
   have hp3 := Nat.mul_le_mul_right p hp
   have pd := Nat.mul_lt_mul_of_pos_left hd ppos
   have room : 2*d+2+10*p < m := by omega
   have bd : 3*d+3 ≤ b := by
-    by_contra! hb
+    apply Nat.le_of_not_lt
+    intro hb
     have hle := Nat.mul_le_mul_left p (show b ≤ 3*d+2 by omega)
-    have er : p*(3*d+2) = 3*(p*d)+2*p := by ring
+    have er : p*(3*d+2) = 3*(p*d)+2*p := by
+      rw [Nat.mul_add]
+      congr 1 <;> ac_rfl
     omega
   have b3 := Nat.mul_le_mul_right b hp
   have pe := Nat.mul_le_mul_left p extra
-  have per : p*5=5*p := by ring
+  have per : p*5=5*p := Nat.mul_comm _ _
   have total : 3*(p*(L+e)) = p*b+2*(p*e) := by
-    rw [division]
-    ring
+    rw [division,Nat.mul_add,Nat.mul_add,Nat.mul_add]
+    have re : 3*(p*L) = p*(3*L) := by ac_rfl
+    omega
   omega
 
 end OMA.EricksonBoundary
@@ -1987,15 +1994,16 @@ private theorem finite_exception_outcome {c m : Nat}
   obtain ⟨j,hj,eq⟩ := List.mem_iff_getElem.mp hm
   have len : finiteExceptions.length = 70 := by decide
   have he : finiteExceptions[j]! = (c,m) := by
-    rw [getElem!_pos _ _ hj]
+    rw [getElem!_pos finiteExceptions j hj]
     exact eq
   rcases residual_coverage ⟨j,by omega⟩ with marked | other
   · obtain ⟨i,hi⟩ := marked
     have ident := hi.trans he
-    have hc := congrArg Prod.fst ident
-    have hcm := congrArg Prod.snd ident
-    exact Or.inr (Or.inl (hc ▸ hcm ▸
-      marked_parent_impossible _ (marked_cases_checked i)))
+    have hc : (markedCases[i.val]!).c = c := congrArg Prod.fst ident
+    have hcm : (markedCases[i.val]!).m = m := congrArg Prod.snd ident
+    apply Or.inr ∘ Or.inl
+    rw [← hc, ← hcm]
+    exact marked_parent_impossible _ (marked_cases_checked i)
   · obtain ⟨i,hi⟩ := other
     exact Or.inr (Or.inr ⟨i,hi.trans he⟩)
 
@@ -2103,9 +2111,11 @@ theorem finite_boundary {g p N c m : Nat} (least : LeastMissing g p)
   · exact Or.inl t
   · exact (impossible parent).elim
   · obtain ⟨i,h⟩ := exceptional
-    have h1 := congrArg Prod.fst h
-    have h2 := congrArg Prod.snd h
-    exact Or.inr (h1 ▸ h2 ▸ Erickson.Homogeneous.table_avoids i)
+    have h1 : (homogeneousCases[i.val]!).c = c := congrArg Prod.fst h
+    have h2 : (homogeneousCases[i.val]!).m = m := congrArg Prod.snd h
+    apply Or.inr
+    rw [← h1, ← h2]
+    exact Erickson.Homogeneous.table_avoids i
 
 end OMA.EricksonBoundary
 
