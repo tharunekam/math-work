@@ -1,0 +1,143 @@
+name: Check the complete W93 geometric certificate
+on:
+  push:
+    branches: [research/math-fleet/w93]
+    paths:
+      - .github/workflows/w93-replay.yml
+      - research/math-fleet/workers/w93/Rup.lean
+      - research/math-fleet/workers/w93/geometric_cnf.py
+      - research/math-fleet/workers/w93/replay/**
+permissions:
+  contents: read
+concurrency:
+  group: w93-certificate-replay
+  cancel-in-progress: true
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w93
+            research/lefttosolve/oeis-a271648/checker
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          target_bin=$(dirname "$(elan which --toolchain leanprover/lean4:v4.33.1 lean)")
+          "$target_bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          echo "$target_bin" >> "$GITHUB_PATH"
+      - name: Check out the previously verified geometric rules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 973beb1bbe3bea985b817f141a6f89fbaed40049
+          path: previous
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/semantic-checked
+      - name: Generate, trim, and bind the proof trace
+        run: |
+          python3 evidence/research/math-fleet/workers/w93/replay/verify.py prepare evidence/research/math-fleet/workers/w93 work previous/research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/semantic-checked/W40SemanticBase.lean
+          cat work/manifest.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w93-base
+          path: work/
+          retention-days: 14
+  check:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w93
+            research/lefttosolve/oeis-a271648/checker
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          target_bin=$(dirname "$(elan which --toolchain leanprover/lean4:v4.33.1 lean)")
+          "$target_bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          echo "$target_bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: w93-base
+          path: work
+      - name: Check this shard in the Lean kernel
+        run: python3 evidence/research/math-fleet/workers/w93/replay/verify.py part work products ${{ matrix.shard }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w93-part-${{ matrix.shard }}
+          path: products/
+          retention-days: 14
+  combine:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w93
+            research/lefttosolve/oeis-a271648/checker
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          target_bin=$(dirname "$(elan which --toolchain leanprover/lean4:v4.33.1 lean)")
+          "$target_bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          echo "$target_bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: w93-base
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w93-part-*
+          path: products
+          merge-multiple: true
+      - name: Combine the source and refutation theorems and audit axioms
+        run: python3 evidence/research/math-fleet/workers/w93/replay/verify.py finish work products
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w93-combined-geometry
+          path: |
+            work/receipts/
+            work/manifest.json
+            work/W93Certified.lean
+          retention-days: 30
