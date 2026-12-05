@@ -1,0 +1,2086 @@
+{
+  "target": "Erdos1052.erdos_1052.R48.H1",
+  "canonical": {
+    "head": "7c6c8686d01a27dda1b6734c048d231cad5a6285",
+    "root": "3530bc3565fbb2afb0f13e7311c8f5f5a68aa847",
+    "dirs": {
+      "proofs": "dcd9dbd8f799d48cb1db20724b70e8e5eb4e6fa1",
+      "reductions": "4853dd298338219b2c18bdd90a81d81b3fcdad20"
+    },
+    "family": {
+      "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+    },
+    "submission_tools": {
+      "tools/oma.sh": {
+        "blob": "5cfe203d3bec96a8a41f13c38fd7e8478db06f8c",
+        "path_guidance": []
+      },
+      "tools/check.sh": {
+        "blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+        "path_guidance": [
+          "elif th.endswith(\".disproof\"):"
+        ]
+      },
+      "tools/lint.py": {
+        "blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+        "path_guidance": [
+          "  proofs/<problem id>.lean      proves (or refutes) a catalogue problem: OMA.solution / OMA.disproof",
+          "  proofs/<X>.R<n>.H<k>.lean     proves or refutes step H<k> of the merged reduction reductions/<X>.R<n>.lean",
+          "    r\"\\bexport\\b[^()]*«\", r\"\\bexport\\b[^()]*\\([^)]*(«|\\b(solution|disproof|main)\\b)\",",
+          "polarity, theorem = \"proof\", None",
+          "    if len(sol) != 1 or len(re.findall(r\"\\bOMA\\.(solution|disproof)\\b\", code)) != 1:",
+          "        errors.append(f\"this problem asks for a value: the file must contain exactly one `theorem OMA.solution : {ph[0]} = OMA.answer → type_of% @{target['decl']} := ...` (and no OMA.disproof)\")",
+          "    polarity, theorem = \"proof\", \"OMA.solution\"",
+          "    disproof = re.findall(r\"\\btheorem\\s+OMA\\.disproof\\s*:\\s*¬\\s*\\(\\s*type_of%\\s*@\" + d + r\"\\s*\\)\\s*:=\", code)",
+          "    if len(proof) + len(disproof) != 1 or len(re.findall(r\"\\bOMA\\.(solution|disproof)\\b\", code)) != 1:",
+          "                      f\"or `theorem OMA.disproof : ¬ (type_of% @{target['decl']}) := ...`, and no other mention of them\")",
+          "    polarity = \"disproof\" if disproof else \"proof\"",
+          "    theorem = \"OMA.\" + (\"disproof\" if disproof else \"solution\")",
+          "    disproof = re.findall(r\"\\btheorem\\s+OMA\\.disproof\\s*:\\s*¬\\s*\\(\\s*\" + st + r\"\\s*\\)\\s*:=\", code)",
+          "    if len(proof) + len(disproof) != 1 or len(re.findall(r\"\\bOMA\\.(solution|disproof)\\b\", code)) != 1:",
+          "                      f\"or `theorem OMA.disproof : ¬ ({target['statement']}) := ...`, and no other mention of them\")",
+          "    if disproof and not Path(__file__).with_name(\"step-disproofs-enabled\").is_file():",
+          "        errors.append(\"step disproof submissions are not enabled yet; file a false-step review report\")",
+          "    polarity = \"disproof\" if disproof else \"proof\"",
+          "    theorem = \"OMA.\" + (\"disproof\" if disproof else \"solution\")",
+          "out.update(ok=ok, kind=target[\"kind\"], polarity=polarity, theorem=theorem, imports=target[\"import\"], errors=errors)"
+        ]
+      }
+    }
+  },
+  "fork_heads": {
+    "batch/erdos1052-force383-w20": {
+      "head": "54e73b0708295d1f72c8c4c743fa682722f11e20",
+      "root": "45e8213ebfeedbe32ae97414ff86c43912130759",
+      "dirs": {
+        "proofs": "12f8daaa73d5cdd5f2ff63d717400b54b8b2b109",
+        "reductions": "dd66405709e292cbbd2cbbea531d7209705b8b4b"
+      },
+      "family": {}
+    },
+    "batch/erdos1052-force383-w20-current-20261204": {
+      "head": "3144a06adec3b70cbf178ffc7d1187ccdbe79b70",
+      "root": "9dabe083ea40da35b882c74b8e28f419e87f3bdb",
+      "dirs": {
+        "proofs": "020b05b350ca2095b5cfd112196af51d2256b00f",
+        "reductions": "d14d293f189b326c3ad8b9b79f64d8f981178592"
+      },
+      "family": {}
+    },
+    "batch/erdos128-vega13-four-20261205": {
+      "head": "cf897bde0934deb069a1b2205766a03c07f71a5c",
+      "root": "a451d4c6c45d1b5a4ee87d66e47e286717cdf138",
+      "dirs": {
+        "proofs": "43a015ae5eac6b664bb738bfa3f7927e7a525611",
+        "reductions": "1472db38d93e56f95b1079ee7b16256b93b69f49"
+      },
+      "family": {
+        "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+      }
+    },
+    "batch/w108-erdos107-central-sign": {
+      "head": "61f54b8080d997b67d70ec6bd35c5a45de176833",
+      "root": "0d1aade695ef07102a6b12e7df92f337657640ea",
+      "dirs": {
+        "proofs": "fa6f42c9d7ec6b9d4c4cf226c83f8ed70eb158b3",
+        "reductions": "4a22a00087c627afec01ba4d907048be65088132"
+      },
+      "family": {
+        "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+      }
+    },
+    "batch/w42-green14-h2-and-cases-20261204": {
+      "head": "46d692f6939da8de2780032c30116a45d18e5ae6",
+      "root": "f7d35bd3cb456f890b22529bfde53635e6ee68fc",
+      "dirs": {
+        "proofs": "5b0e781f04a11c54cd8ec47d02b0f32054ec2964",
+        "reductions": "de75c29fef1a80ae5bfbfc1bdb4160c2e3eeda3b"
+      },
+      "family": {}
+    },
+    "batch/w42-green14-h2-optimized-20261204": {
+      "head": "2cb0577c17219590d3568d7df5d767c1832cdabe",
+      "root": "e6b64aa84a0e95120d475391e53db7febeea2749",
+      "dirs": {
+        "proofs": "565b4e0c1477bca48a01acc485d157640032bd67",
+        "reductions": "158b80c6d8d22625730e4622c71cc277111c691d"
+      },
+      "family": {}
+    },
+    "batch/w42-green14-h3-20261204": {
+      "head": "dd6333a8237b2067ab311a26dce1d7cc17d99594",
+      "root": "dec861b70ef36bd75235caf2ab57ea2443ff4354",
+      "dirs": {
+        "proofs": "21c778138bf03624a7e767badd23a2dbc8aae476",
+        "reductions": "158b80c6d8d22625730e4622c71cc277111c691d"
+      },
+      "family": {}
+    },
+    "batch/w42-green14-h3-optimized-20261204": {
+      "head": "8dc595d182297d87a7df06d58dfd3827eef749a4",
+      "root": "6bdc17a0cd8c5e3030795c04498c05b7af4cd23e",
+      "dirs": {
+        "proofs": "c0e1c18085a80f0093654ad04f7fb1039432ba76",
+        "reductions": "158b80c6d8d22625730e4622c71cc277111c691d"
+      },
+      "family": {}
+    },
+    "batch/w42-green14-h4-20261204": {
+      "head": "ad70a07a5c5bf287020979b1d52d52b3b50823ea",
+      "root": "5330244c2dc40da750f430b2c14f54dac9c15713",
+      "dirs": {
+        "proofs": "3d78edf3fa7495f96b69f91262e36e7236b59d44",
+        "reductions": "158b80c6d8d22625730e4622c71cc277111c691d"
+      },
+      "family": {}
+    },
+    "batch/w42-green14-h4-optimized-20261204": {
+      "head": "637fc9eb3e8e39281be2752adba4006cafd54c94",
+      "root": "27df09188b8536bd0a9d5253b704f9bc0b4040bb",
+      "dirs": {
+        "proofs": "ac62b65b02b6de54f3d2abc93534549663b80f93",
+        "reductions": "158b80c6d8d22625730e4622c71cc277111c691d"
+      },
+      "family": {}
+    },
+    "batch/w42-green14-nine-checked-20261204": {
+      "head": "ac86dce4f670f18b9f4a55f6dbfcc26faba89ad3",
+      "root": "8417c15c6bf42cee870572695598c7f62e2cb81c",
+      "dirs": {
+        "proofs": "da8dd6c3a3eab7057f0b93c5f4a4e7a87b1a50b0",
+        "reductions": "a227c1cf3a776302a8ab4836f6013ba8269d0d20"
+      },
+      "family": {}
+    },
+    "batch/w42-green14-recovery-reductions-20261204": {
+      "head": "8480326bc1a4d64b94f1c6b5c0dfcdaabbbdb4d8",
+      "root": "aa92d6468f35c6e66459b5cfaf266e17cb99dcde",
+      "dirs": {
+        "proofs": "5494d150cdd7fbdae01cfe06528d3bf1501108a5",
+        "reductions": "3717f6b000ddea32ee111a197c37503a38e15eb4"
+      },
+      "family": {}
+    },
+    "batch/w42-green14-recovery-wave1-20261204": {
+      "head": "3f64df3f05e41fac24296862595699c33f71c54b",
+      "root": "c0b45cfdb422390cefa8e8ea82862cb5c29ab061",
+      "dirs": {
+        "proofs": "38a52f9a71a05105734d4f6ac5a3427e60d734ce",
+        "reductions": "3717f6b000ddea32ee111a197c37503a38e15eb4"
+      },
+      "family": {}
+    },
+    "batch/w42-green14-reductions-current-20261204": {
+      "head": "113e6680e03a6d8b454965caf6d8e0402a50d1a6",
+      "root": "0af77394ea4d67c46c1cb5c2f69548521c128946",
+      "dirs": {
+        "proofs": "ac110b06db975c53f3f5f97d86e8cd2357ba658e",
+        "reductions": "1c0c5e453d73177aefbeeff123595433d4d939e8"
+      },
+      "family": {}
+    },
+    "coordination/publish-a261177-54d670a7": {
+      "head": "100112cd11ae6800ce6d78ec9fb8fb5e586864ac",
+      "root": "031c6cf60d09dd7ce2f4708fbb2555adfc9a2ddf",
+      "dirs": {
+        "proofs": "58dfed5308d35759554197b357d887ea3eedf70a",
+        "reductions": "96edbcbf2fed5aa08a2c0f3ac5c70c073f6d28ce"
+      },
+      "family": {}
+    },
+    "main": {
+      "head": "59e431707b48e37ed1060ae806bbb6ee6d7a8935",
+      "root": "11b6e8b85fe9be8e747cc38f9ceed4a18abd40d5",
+      "dirs": {
+        "proofs": "8e897fd5b9da4d4eb551ab7ec97bea35dda0bdda",
+        "reductions": "700f2075b3c963e9ae44b2df05d84f4392da47a1"
+      },
+      "family": {
+        "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+      }
+    },
+    "math-fleet/check/w42-green14-wave2-20261204": {
+      "head": "7d709da61b9f54d236127fe217cfd46d6ebdb04f",
+      "root": "b065f5f6c45c68113842021a0b2f005e8a1fe3ef",
+      "dirs": {
+        "proofs": "5494d150cdd7fbdae01cfe06528d3bf1501108a5",
+        "reductions": "158b80c6d8d22625730e4622c71cc277111c691d"
+      },
+      "family": {}
+    },
+    "math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b": {
+      "head": "67a0d8a2ad041598284671e9e815b16821185c24",
+      "root": "79d898e6d3ca8a5d1d4e3da3ee4dc84e0f072c6e",
+      "dirs": {
+        "proofs": "9966b2055d66c48498af11d63a7af1fca51af5d4",
+        "reductions": "8d6f8073844cb76f9827dbc6d94af0f047bbb083"
+      },
+      "family": {}
+    },
+    "math-fleet/proof/41ad926b5cd950017c14af3f591409292e039432d60d3c6dc8968925967d3cfe": {
+      "head": "f403620bf1a20a99985b45b44eb518d46e63532a",
+      "root": "9ba68eab72e26e35aa449916c8a1e7c1eba0722b",
+      "dirs": {
+        "proofs": "532f2249253c60035964eede044bb7c43a8e7884",
+        "reductions": "b52f9320f1cd9d323b033cc3b61b9031c50ce9ea"
+      },
+      "family": {}
+    },
+    "math-fleet/proof/709558ad9d4d0e999d1a7852883290099bef16f827e14b3f90051ff7c6b362dd": {
+      "head": "093ea227def3252497f8b434ccbda53c6dfd5006",
+      "root": "2a46434b6a8e8267bd2ed3413fc7a5a5f3b8824b",
+      "dirs": {
+        "proofs": "ae3ad325deeba2a1dc06478dd60dedfc182721e8",
+        "reductions": "a0c8e937fea06afb7549b998cc0eae4774c2e0db"
+      },
+      "family": {}
+    },
+    "math-fleet/proof/93f765c5f42d2fa6520c3494b0e2ee19a5eeae7087a41faeb1bf79fc52fb9c72": {
+      "head": "68a5d9e4622c792489f37b7f3467c287cc68bbf0",
+      "root": "2f5a4d4c273ff929c74d7b96186eb3bca3c12bb6",
+      "dirs": {
+        "proofs": "9a5eba47b461f5339316963e7069b2397cd4f07b",
+        "reductions": "ab0e50b0588758bd2ecbb7459338ab4be272660a"
+      },
+      "family": {}
+    },
+    "math-fleet/proof/b3db580d835e369874fdad0f4e73950330ad23b3435163725dd5d9514a5ab2cf": {
+      "head": "d43a8fd6753d9330499fb45ca70cfd79fb777e65",
+      "root": "cc49a9f8c5cd4e45dda28c70bc46f152f056bef4",
+      "dirs": {
+        "proofs": "4ec6ca34c7bf5dc5512ea098eb5e0a1c6be19285",
+        "reductions": "05d3988fffec006fde7d630ad1c7fb36ad6b209f"
+      },
+      "family": {}
+    },
+    "math-fleet/proof/c94d854867d9ff4b14983af77afdd354ad703ec75585d8301b3b60e8f3bc2546": {
+      "head": "7442df1680e180f6dc0bfd08cef6f9ffca916257",
+      "root": "faf4af81d05ae9f7466956c6e3417f7ff471eca5",
+      "dirs": {
+        "proofs": "ec7a3bdf80f8ecc686e3b07c5419b9443e3b2557",
+        "reductions": "2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a"
+      },
+      "family": {}
+    },
+    "math-fleet/proof/f9e4a6fcfa1a0929db668ebe25bc05075a766ab517a3178edb75ffa2a25b4af5": {
+      "head": "dc4d24fca98f8d236912230d6a1f29abdfc793b0",
+      "root": "5fdbdc4095ed0c315aa244ea946bcd964fe57d77",
+      "dirs": {
+        "proofs": "f871c5ab72120b829488fa3d5f91d18d1d07d73e",
+        "reductions": "7807e4a19e7d09e27e6f75e417371686e2b908bc"
+      },
+      "family": {}
+    },
+    "math-fleet/proposal/mo-474969-924dd6484693": {
+      "head": "2ea73a535e788be127010bbda053f92f0182dd10",
+      "root": "02c0cfc83cc7a36e863f141f862ec27c2e1b13e2",
+      "dirs": {
+        "proofs": "e323559efa63833ef5ec4ee714e02135b14fc251",
+        "reductions": "afe18a085f81f470a9b680d63098820af9c6fd27"
+      },
+      "family": {}
+    },
+    "math-fleet/repair/177886-20261203-w10-180210011b6a": {
+      "head": "6e07f57fbfe2379da50759c5fb09b7f07f95d020",
+      "root": "bf23b0e131bf9bace30a996da6eb24fc29e09d14",
+      "dirs": {
+        "proofs": "9ce188697812f65216c33c10e6ccd88ef4b436b4",
+        "reductions": "91e685d57fcab74f0ec8474c17a300217d2e6e8d"
+      },
+      "family": {}
+    },
+    "math-fleet/stage/mo-121687-f49fe489": {
+      "head": "d79de61aeeb4e5b4f8d37a41087321d7207866ab",
+      "root": "38e004e5f17b0d7a465e6aaf31f9c67bc10e2f26",
+      "dirs": {
+        "proofs": "597d22b465656ecc2fc012d11459cbc63f6a5e99",
+        "reductions": "8173728d56d5fa283a77424f61a54f535df1838f"
+      },
+      "family": {}
+    },
+    "math-fleet/staging/w02-a113917-h1-20261203T1609": {
+      "head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf",
+      "root": "9963af6bc621afe5a3b8367fcbfec0d69eb45324",
+      "dirs": {
+        "proofs": "f84e9c068cfadd656e49a77bc025d85712df36a4",
+        "reductions": "a213ca1a6a58be7e3afe16d5751c50ee4733e2ce"
+      },
+      "family": {}
+    },
+    "math-fleet/staging/w02-a242802-h1-20261203T0734": {
+      "head": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+      "root": "1e07447b90854f664f90e112ab404b4e8e6918f2",
+      "dirs": {
+        "proofs": "0899f3dcfea44ad181fb49ae6d8a59d7eecb8c7d",
+        "reductions": "0ba4208e4b8f74da8bd4c44c1639050f6e3f32c0"
+      },
+      "family": {}
+    },
+    "math-fleet/staging/w02-a242802-h1-20261203T1320": {
+      "head": "d5709df4bc50c15201ddf2692c2ad1e415608990",
+      "root": "d54d3b023e58c8c1efa314ea85d355a9917292d8",
+      "dirs": {
+        "proofs": "1c326b7efe6ee33be5d6c5bea9d3ace562020a58",
+        "reductions": "bfc73887837b87224bb79581041e349f3ad694c3"
+      },
+      "family": {}
+    },
+    "math-fleet/staging/w04-erdos1052-h3-20261203": {
+      "head": "1ebef4d031d67aae246c94e6290a11f11ae09364",
+      "root": "319d7d62727b8565e5205a18e4c2b7db88501021",
+      "dirs": {
+        "proofs": "d81d07ba75ddc0fcca314d6e38470ffc676400ad",
+        "reductions": "098aec8fd211d085562de8de401e56ffec60bb95"
+      },
+      "family": {}
+    },
+    "math-fleet/staging/w04-h3-original-0f4b9679": {
+      "head": "0f4b967981eb2b9a84589c85fa8a455a74eb30bf",
+      "root": "af566ae854ca4dc37c23604dd892eb0f42b27369",
+      "dirs": {
+        "proofs": "164b94fb5a3a73410bf8d633d93f2d2947a2830f",
+        "reductions": "d9177c5bc82acb8455af2662954e61a4526c1d00"
+      },
+      "family": {}
+    },
+    "oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2": {
+      "head": "3d92ecee31e6789638178d1b91a56f5990f11590",
+      "root": "6845ed855f420eace560dc5a21dd2cf02f8cd077",
+      "dirs": {
+        "proofs": "98e20f8b4f6c064c7222fd3928f5659b841bfcee",
+        "reductions": "b7b5cfa92fe91d89bc928bc3195718e83b528293"
+      },
+      "family": {}
+    },
+    "oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3": {
+      "head": "a1bd2d7a0b964db0cf91562868a15b5be62c9e93",
+      "root": "5b4de6bced3f5fa226af37a938465b8a92fbf5af",
+      "dirs": {
+        "proofs": "981fd98016e87c5b4304f7374eff778d3df51ec7",
+        "reductions": "a65d442529d0612ff9f16924647d51e373631177"
+      },
+      "family": {}
+    },
+    "oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4": {
+      "head": "0a9695fb6c4ca67aeef4ec38b26f2faf5e8b43ca",
+      "root": "6f437308c1b53f7b63a23d74b8488fb227693fb4",
+      "dirs": {
+        "proofs": "4f37f7803227e3eb9a7c47b55246d98040f8a3fd",
+        "reductions": "3a65c3de83cf693653462814c25305ffefb80a87"
+      },
+      "family": {}
+    },
+    "oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2": {
+      "head": "2d5985d281e8128f41585baf2a51009e97e87922",
+      "root": "77bee8af25ea6c5f9d0fcfa37d93a92ac7b0cf8b",
+      "dirs": {
+        "proofs": "769770ef3e2e5135eab975d4b09208732bb25d3f",
+        "reductions": "414aa5bcfc60d9010cac76974a84e779eaaeb077"
+      },
+      "family": {}
+    },
+    "oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4": {
+      "head": "3cbaa2fdd268de0fbbbdbf28568a767b17335e12",
+      "root": "aaf8d4cc319171592a419c4cf873a49c728d73ec",
+      "dirs": {
+        "proofs": "0202d85725b264fe77b811a008e4692f005f0fad",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2": {
+      "head": "6ad8bec67a1851873f028da5320976d3f97ea384",
+      "root": "125eec8708e529f486c407786d478d73fb56a6cc",
+      "dirs": {
+        "proofs": "84b403248a61817c1347b52cd0ad513c25e0e80f",
+        "reductions": "b7b5cfa92fe91d89bc928bc3195718e83b528293"
+      },
+      "family": {}
+    },
+    "oma/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H1": {
+      "head": "418eb5a604f716c91c679cdfab9ae744117096ec",
+      "root": "82362380abf7b5d0fc6f832a64bc62fed509614b",
+      "dirs": {
+        "proofs": "e5109c1913ed5bdc0e60ffe6300facf24877babd",
+        "reductions": "dc87d93b9fa717166461411684ea007092342273"
+      },
+      "family": {}
+    },
+    "oma/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1": {
+      "head": "e95356e7477c9f81d23e12dfae5274d3f49a1864",
+      "root": "8269070319a371b23b8e2930e6af590a159f1239",
+      "dirs": {
+        "proofs": "6a9635e4a903375bd2e6f607d670b0c3b95ebb6a",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2": {
+      "head": "f9f81943bc3c05a5a86d2c6fb752c72cb3e9c08d",
+      "root": "1e71060480518b2980db4e08df5e39ef54ee5139",
+      "dirs": {
+        "proofs": "430eebc8852e5eac8dad9013b61b04121610e909",
+        "reductions": "b7b5cfa92fe91d89bc928bc3195718e83b528293"
+      },
+      "family": {}
+    },
+    "oma/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H3.R1.H2.R1.H1.R1.H2": {
+      "head": "4b43b91af767105b75397a91818db40e7678ad99",
+      "root": "29e31151cacadd714387e2359ebb17c39d191348",
+      "dirs": {
+        "proofs": "33e9726efb0d28460cefd6d9cf0909abbb4557dc",
+        "reductions": "2a6cf91fc25517bccea94a6f7a128d0c1ad91419"
+      },
+      "family": {}
+    },
+    "oma/BusyBeaver.BB_4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H1.R1.H1": {
+      "head": "21b1d6e976fae12b74f00648bc801547f7d5876d",
+      "root": "3835eff1ac044caf8783c47da9ccf16ab6eafa1c",
+      "dirs": {
+        "proofs": "2e951b4a53dc2a16fa7c4ac844916089c7d21a71",
+        "reductions": "daefa90481b7b7aa50748d8f541eac4f0bd7e7f2"
+      },
+      "family": {}
+    },
+    "oma/BusyBeaver.BB_4.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1": {
+      "head": "383f716bf75932d134d080567ccd1aae597de357",
+      "root": "4062c09fb79a2057337b848b06bca06e631c111f",
+      "dirs": {
+        "proofs": "577a90ca0af50590aa789ef7b1c8ec46c50820c5",
+        "reductions": "414aa5bcfc60d9010cac76974a84e779eaaeb077"
+      },
+      "family": {}
+    },
+    "oma/EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2": {
+      "head": "c05cad00aaeb2d7ecbf7d3105dcbd3d0536b55af",
+      "root": "bef529572247f5c84c42fc36b2006985958f0271",
+      "dirs": {
+        "proofs": "1bd9972c7a9fd91256cd8acb96ba7fa2a6be4dc1",
+        "reductions": "2a6cf91fc25517bccea94a6f7a128d0c1ad91419"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H1": {
+      "head": "7a69cb79642654778693d4315de93089c3091410",
+      "root": "e50f0cfeaec8aac0e1984ed896ae2a0ade1da07d",
+      "dirs": {
+        "proofs": "5399cce41284739ca2b5684350189da3ef0334b0",
+        "reductions": "6db35f96c7709c4209274285e4e8b96898b22f34"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2": {
+      "head": "a14fbe5d8be2f31db55feca53c0c8f396f983d20",
+      "root": "5bcae30815a347b9410f0e61a9e44af17e9ac499",
+      "dirs": {
+        "proofs": "a6c47d0b1e440ad01025a0d797126e855b4d828d",
+        "reductions": "2a6cf91fc25517bccea94a6f7a128d0c1ad91419"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H3": {
+      "head": "6099acf19d5c5d4557958d849ade54cb80febcf9",
+      "root": "c63539690e0b1292a3b919f8fed9f3e1dd2c24c2",
+      "dirs": {
+        "proofs": "fdce096419c75c50739b5d8d8fff7a3e6be86b17",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3": {
+      "head": "95dd2c92f7de6d7f069defdf6211038b38abbbd5",
+      "root": "35a4c31a6741a1d6a7b9698b6b26a0fa1bd5e1ef",
+      "dirs": {
+        "proofs": "732849f6ad5716a6bec2ffc09a5801d1a01f0c39",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.H4": {
+      "head": "c335e9d43398f2a02c57951a2622b2d391ca9fa1",
+      "root": "548406b8e331f10391940c542736e453a7614004",
+      "dirs": {
+        "proofs": "01b75334bb4a87db444c1ea433732d629fb55bf2",
+        "reductions": "2a6cf91fc25517bccea94a6f7a128d0c1ad91419"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3": {
+      "head": "16648749f8746d93e6c8ea2c368a1ef300f6ea1d",
+      "root": "2d2e3f0af62a86bb82172e700e7164266550d33a",
+      "dirs": {
+        "proofs": "687b89804fc1b53b4665904d983c2c5829db77d8",
+        "reductions": "4f000170951d863b0ccecec6641412fedf37a611"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4": {
+      "head": "f2eef3619c03cf523772303f4aa164f0d156fe30",
+      "root": "0fb1df747215c12ee5d6ad0a4d084415baf51f98",
+      "dirs": {
+        "proofs": "c702c72f8778d7a5189c065c0f3efd7f04281dc4",
+        "reductions": "a65d442529d0612ff9f16924647d51e373631177"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2": {
+      "head": "bff566883a9f857ce67f7045e3ec4c2e9ef1bab0",
+      "root": "c20fdaa5806746a614e63ef1747bea059d05192e",
+      "dirs": {
+        "proofs": "e3b339bc27e552cd6fc03918ea616a28378c112c",
+        "reductions": "daefa90481b7b7aa50748d8f541eac4f0bd7e7f2"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3": {
+      "head": "0463276ce2c0c68ffdd5c40ea12a4e678d6cfbf4",
+      "root": "50e80c18637b41d2e1f490ed32a98e9f2d07fe69",
+      "dirs": {
+        "proofs": "d01d5570eb39ded1b25cd7861f2935dd5b5af2f7",
+        "reductions": "daefa90481b7b7aa50748d8f541eac4f0bd7e7f2"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3": {
+      "head": "82569ae20212833753456cfa1ebe11054b8fd0b1",
+      "root": "2e42c1c2114ab1543d2cb46252f60dfb5a3db1c6",
+      "dirs": {
+        "proofs": "12753d7c2c5635ee739b7b63562d28c6358dad54",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4": {
+      "head": "826c4fdb37a320fd74e9db086eba68b0dbfa0698",
+      "root": "168103bec886ebc31731d3c688cea4e5d5d1a30d",
+      "dirs": {
+        "proofs": "8550a4327fa6f568e4cf8443a0515b1fdab8816a",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1": {
+      "head": "ae98d406c5015a4939af34e67564da468920535d",
+      "root": "6dadf7c0cba59bbfe0e716ea6daaa5d8c7efb61a",
+      "dirs": {
+        "proofs": "ca43b27572af4feb2e232a9177472115db41d188",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2": {
+      "head": "f9eed8be417c4d1ce10c8be2bf7879c631fdc3b8",
+      "root": "632959dbf2e49fb74e2ee0d0270745402f184dd0",
+      "dirs": {
+        "proofs": "d70a0fb788ea7f5418d633bf27008480a239ff9d",
+        "reductions": "093500eda6e6aa18548da302e328287ca6e799b7"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H3": {
+      "head": "184e49c90b78368fc569b52b28ddcac125710aa6",
+      "root": "f874da6aece7f1685ded26783459100294c0eb9c",
+      "dirs": {
+        "proofs": "b1d60b0646c28b4cfb851e665edd59ab94ba6913",
+        "reductions": "a65d442529d0612ff9f16924647d51e373631177"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H4": {
+      "head": "1f6f535e2d89196aff898f1b7248954d8c144243",
+      "root": "51c4e874c07f9b9c882eeb033d916c595af77ff2",
+      "dirs": {
+        "proofs": "88adcb915eb92c4cd9ba789457301aae689284eb",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H1": {
+      "head": "6bc963f8311c333722387f7f58b61e883aaccad4",
+      "root": "d899f49b9efd0f20af9b7caa52c0e56a462759e9",
+      "dirs": {
+        "proofs": "57d4c810df340b60f6384d98c3123610d93d2378",
+        "reductions": "43caf535f6d323ec6a6210efe6d675a6009e7fee"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H2": {
+      "head": "c145532e737879db995742311886ec76c8947b29",
+      "root": "2eef07013745f0d736d33a8b1a274e7f62b595e7",
+      "dirs": {
+        "proofs": "b668c343f8eb14d0d691825c3c765e8717ea6f21",
+        "reductions": "daefa90481b7b7aa50748d8f541eac4f0bd7e7f2"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H1.R1.H4": {
+      "head": "6def53f74be215fce4bf555010aed2f5cded563d",
+      "root": "252eb7688df40179a4a5573e37ee0ba72cdd4093",
+      "dirs": {
+        "proofs": "1ecb4478043e1f3845392633a386511949da1f42",
+        "reductions": "daefa90481b7b7aa50748d8f541eac4f0bd7e7f2"
+      },
+      "family": {}
+    },
+    "oma/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2": {
+      "head": "316508b7f4d244227946aca27c42906189c06c13",
+      "root": "8dc0a105a6461a8b88e5c2b4199dcf72373c0227",
+      "dirs": {
+        "proofs": "7e214b1fb16edcec12c468f014fbe48ef216fb52",
+        "reductions": "414aa5bcfc60d9010cac76974a84e779eaaeb077"
+      },
+      "family": {}
+    },
+    "oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3": {
+      "head": "08b9414b262525c1892b59269563c05bb45fe1c0",
+      "root": "0d78a2cf29295deede2b7432c854cad4cad4ad3a",
+      "dirs": {
+        "proofs": "6348647bc4f2eff4a960952c9bb1a90a52dda2d1",
+        "reductions": "18180e5790b43f3d305041d739c9eff0e1f3fde5"
+      },
+      "family": {}
+    },
+    "oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H2": {
+      "head": "80e7e3df385c1a9910fad8cecaa1d7ac3856ce41",
+      "root": "ee7e9822fd12528bd6fc7828756eba29b0ac6f67",
+      "dirs": {
+        "proofs": "4f7dbd581667bd463742141cc736f038139a6aa6",
+        "reductions": "a65d442529d0612ff9f16924647d51e373631177"
+      },
+      "family": {}
+    },
+    "oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3": {
+      "head": "53b2f86ece62e6706a5be104ed26489a2c5da84e",
+      "root": "24c40c74d73249b0902c888857f725919abef195",
+      "dirs": {
+        "proofs": "ab75c62c082db852fbbe243ce53897c0c4398021",
+        "reductions": "a65d442529d0612ff9f16924647d51e373631177"
+      },
+      "family": {}
+    },
+    "oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1.H1": {
+      "head": "256d95f3b91ed8d1ed4bbcd4bd9cc624d7b7018c",
+      "root": "2b3f2cb4c8b1cb319d547ea8985ad75cf53e5029",
+      "dirs": {
+        "proofs": "7a54ebe9227624e9874050eaa290cf624175f843",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1": {
+      "head": "9b3b97c4fcc45752629b16c828be3ede58ba639a",
+      "root": "82e3955373ebcb3b57cfe4ff8ac883fc1d738c85",
+      "dirs": {
+        "proofs": "494dc7d5bc89c9f643cc271abc8be44ed5c656d3",
+        "reductions": "a65d442529d0612ff9f16924647d51e373631177"
+      },
+      "family": {}
+    },
+    "oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2": {
+      "head": "3c3c583fc065c22450715902f9f20e806c1af89a",
+      "root": "94f0c23768c0ce6b4fcefd4f434884e3d231f271",
+      "dirs": {
+        "proofs": "eafa7aa0b0b89be0ed324a8ab9a3e951e75a01b7",
+        "reductions": "a65d442529d0612ff9f16924647d51e373631177"
+      },
+      "family": {}
+    },
+    "oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R3.H1": {
+      "head": "251647ddd8b34f585cb2f61e1b8062eeefd13553",
+      "root": "adfb901be744e9dc09babc90abbb4a7dc85277ef",
+      "dirs": {
+        "proofs": "d5bdb5f12e4cb1fa2f6dea3ac7dfad181645b4a3",
+        "reductions": "2a6cf91fc25517bccea94a6f7a128d0c1ad91419"
+      },
+      "family": {}
+    },
+    "oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H1.R1.H3.R1.H2": {
+      "head": "259eb367dedbacc6cef55f61a4a8f11b999b7330",
+      "root": "d2a58b3e04c454d330e3cd7a1fecd6838d26c6cd",
+      "dirs": {
+        "proofs": "778eddbe4306f96be41be604020cd8c36cfd61f7",
+        "reductions": "daefa90481b7b7aa50748d8f541eac4f0bd7e7f2"
+      },
+      "family": {}
+    },
+    "oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H1.R1.H4.R1.H2": {
+      "head": "8bc5c7c2d7c5cf4b6a7b89f41a5330808a71b1f6",
+      "root": "a10b93375d3f3149a53ad2513bae0782797f67c0",
+      "dirs": {
+        "proofs": "e251efbdefa6cb72800d1140faafb6b8abfb87c4",
+        "reductions": "f69a8b1439bcac6225baf97e30db960887ebe43b"
+      },
+      "family": {}
+    },
+    "oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H3": {
+      "head": "711c048f371eab4c7cc2bf51c09ef0e544dc2e88",
+      "root": "cd47dee30ea524423feb791c806ddc0442c5be14",
+      "dirs": {
+        "proofs": "98b22aa618057ec49b35d591739ac864da7aabac",
+        "reductions": "da69ad5fabfb226d86ccc3c8b7afddaa57fef141"
+      },
+      "family": {}
+    },
+    "oma/Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H2": {
+      "head": "ea87ea5f135e499f673a4fcaa9e035c3a3568db5",
+      "root": "cfbb082a482a35aa5e66d5e3b9f6c214c77e0e07",
+      "dirs": {
+        "proofs": "ed170c070691b7731c8d84b620464cb0b9d6f2d6",
+        "reductions": "cfe6529ddec2988fe7ebca5ddfdfa8c7dcc9d058"
+      },
+      "family": {}
+    },
+    "oma/Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H2.R1.H3.R1.H2.R1.H2": {
+      "head": "3dfaa833146aa94e53ce21a1ceedabfff1fd3078",
+      "root": "0f3cc2cdcebb686c050cff501aa4290e2088944f",
+      "dirs": {
+        "proofs": "251cc8339a6625cbc21f3b95f99214a095eceefc",
+        "reductions": "b7b5cfa92fe91d89bc928bc3195718e83b528293"
+      },
+      "family": {}
+    },
+    "oma/Erdos137.erdos_137.variants.perfect_power.R1.H3": {
+      "head": "ab9817b083e5d3294afe52fad44eec30f9d36938",
+      "root": "cb26773ca950f2f66569ab2f99fa7b3651a315ad",
+      "dirs": {
+        "proofs": "9f922587549fbef6ee82901cbfaabd23cade896d",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos138.erdos_138.variants.upper.R1.H2.R2.H3.R2.H2": {
+      "head": "6951acc0cc402cb96e5ebe742519d1e72c6dd051",
+      "root": "479bcd5e0f3c535da76d8ed1bacad360fcb35851",
+      "dirs": {
+        "proofs": "a3a0ba0f8df50b4567a18312cba5106d6619dccf",
+        "reductions": "2e48d91e9d343873531e9b3aaa1a6f64169b824a"
+      },
+      "family": {}
+    },
+    "oma/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2": {
+      "head": "62c6db46b37a586a89633e20a54d51f9d095368b",
+      "root": "f609fd2be49d6540d32f1fe6feb693c5072e5c4a",
+      "dirs": {
+        "proofs": "ea6844ebe275c9315db6ee23c0b2d9ea62ec698b",
+        "reductions": "b7b5cfa92fe91d89bc928bc3195718e83b528293"
+      },
+      "family": {}
+    },
+    "oma/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2": {
+      "head": "d49fae781156c4ecd20ebf3705fe802d3497988d",
+      "root": "895aae1b71f0e9a5866df4c74dc19d39ef1c6bdf",
+      "dirs": {
+        "proofs": "ef67b355fef902e0241136bea35b58933ff3af0f",
+        "reductions": "a65d442529d0612ff9f16924647d51e373631177"
+      },
+      "family": {}
+    },
+    "oma/Erdos239.erdos_239.R1.H2": {
+      "head": "c62c5e762092739ca04c64f43505e3fce0598b80",
+      "root": "b63d03f3d6b3530a1578dfc4066f3bbbd465dae7",
+      "dirs": {
+        "proofs": "b4f2c1beb6dc2691ef665a6ce0d25e822c033e44",
+        "reductions": "7ee0439f2a09c8925abc14ee51b1f42124c575b0"
+      },
+      "family": {}
+    },
+    "oma/Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H1": {
+      "head": "d063ac5a98c93ef5b37138453f42a0b3296a8291",
+      "root": "b223756d866144c4eb57da72b41dae132889994b",
+      "dirs": {
+        "proofs": "5d368422ef34a572323247c98358fa2585436dcf",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos710.erdos_710.variants.lower_bound.R1.H1": {
+      "head": "5a1fc32b843eb81f84343e5b2f61d4f573150e37",
+      "root": "d579110d2065a2b2a0d95425788046562815dd2d",
+      "dirs": {
+        "proofs": "cf73e0c5e0bfa04524bf73d5fcb4bff56a009013",
+        "reductions": "d1e70cf9f74201b354794b4d01a443b08d76b9bb"
+      },
+      "family": {}
+    },
+    "oma/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H2": {
+      "head": "e82cccf4402a77a233c07582b9e33d9c5b651ed9",
+      "root": "5dd5279a7aac0d7685027e9662764c962850efd0",
+      "dirs": {
+        "proofs": "fc817797a74b61147110b7693109dbbad80f2c13",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos848.erdos_848.R3.H3.R1.H1": {
+      "head": "c25ffbbf61ac92a6f63c578a398cebfc8964d816",
+      "root": "71f2df631d061d432401c88897adc91a07d2831f",
+      "dirs": {
+        "proofs": "2b41f0c88fa6c3c99811dc97416a3dec43770197",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown.R1.H2": {
+      "head": "fffc01c58e8f04c9917757487139fe137ce83d37",
+      "root": "c6079a045cbfd08e59c93ca6c31c08a269a0c671",
+      "dirs": {
+        "proofs": "d5523901d7de9f423c0fa858ec7e2c8dc4e03f14",
+        "reductions": "7cb3b1763f37c53536d55590711c843d61a9b6f4"
+      },
+      "family": {}
+    },
+    "oma/Erdos933.erdos_933.variants.mahler.R1.H1": {
+      "head": "ffb60df0aacd2376ae35ef64f92bfad1e3245720",
+      "root": "b42b291611b12499475a7955713a0049b3c9f531",
+      "dirs": {
+        "proofs": "18c3936e692626d1f0ee2838b06fa623983aab9e",
+        "reductions": "19b8f7e97ff198a9a3fb3da57e0e41aa74047885"
+      },
+      "family": {}
+    },
+    "oma/Green100.green_100.variants.operator_norm.R1.H1": {
+      "head": "8e97d68d9f4ac3b097d72ff945e6560fbea57351",
+      "root": "128543e1ce9fea7c3b4ab01a15ebb58572ceac95",
+      "dirs": {
+        "proofs": "9fe3593df59f08540c26968a38747f489bc30495",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/Green14.W_3_16.R2.H2.R1.H2": {
+      "head": "cc6a24f4505980d05159d629c4538b5081101dbf",
+      "root": "e43f6ce91c7c53602f70edcf1c2f6a67ef80dfdb",
+      "dirs": {
+        "proofs": "1500253ade31e50495e5a2e861d654ec01531a28",
+        "reductions": "7d343e689e0351a50e836d953b9b4b3f3e713fda"
+      },
+      "family": {}
+    },
+    "oma/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2": {
+      "head": "2cd8a248b65de2ecfb3ab77e54a2cbdd95c39a12",
+      "root": "76225729949514e8618c9547cc3af88f4f44af1f",
+      "dirs": {
+        "proofs": "d1862f898b0d83229a8374c78b71ee711f0446e1",
+        "reductions": "2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a"
+      },
+      "family": {}
+    },
+    "oma/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2": {
+      "head": "c79370c2407cec440352227131f0b5e03d25d96f",
+      "root": "28c6f55c2c9ded0d5467b74ac016c64e2ef9978c",
+      "dirs": {
+        "proofs": "b67314752319baa76ffbeddf45573e93770c2492",
+        "reductions": "fb3a77167a451fe327d1cfac1b85a2c175f6b9f3"
+      },
+      "family": {}
+    },
+    "oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H1": {
+      "head": "bdf8aaf38b9b5f4d6b734d870e95a171c7176c79",
+      "root": "5619ae7135320e74ed940a1fd7b8ea6dd7a3f37d",
+      "dirs": {
+        "proofs": "621117e1d31e8719658c39edf5374920279e83e2",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H1": {
+      "head": "f73a46bb832aee585b234958485e25ff662dcd95",
+      "root": "ff80eb2e9b1b99775d24a8db637b04d819cddd4f",
+      "dirs": {
+        "proofs": "77db60ec36934a6c7f00482d35854b99cf70623f",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4": {
+      "head": "8c9235084e2be02159b740ad1baa5f876ef642ff",
+      "root": "3025a39d68eec874ec0be523be0254691d941d5d",
+      "dirs": {
+        "proofs": "d5fa905aebca95b30d00db6d8a862ca0edf43884",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4": {
+      "head": "d1a1c7c23247d234e88882538cac84bcfede5964",
+      "root": "198fcd2deb027830448919b082f8aa8b1ea7c327",
+      "dirs": {
+        "proofs": "653fba83208b0b3bad212f5726ebf7b783389903",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H4.R1.H1": {
+      "head": "16fe39dcbebebeee862a21c05de26a117399104b",
+      "root": "772fee4a73e14531d980d14d77c40e7ea8c52bfa",
+      "dirs": {
+        "proofs": "c5df9a13692bbbb7165eddb09395da3461ffc975",
+        "reductions": "2a6cf91fc25517bccea94a6f7a128d0c1ad91419"
+      },
+      "family": {}
+    },
+    "oma/OeisA218585.conjecture_4.R1.H2.R1.H1": {
+      "head": "b156e3b195eda11a5f7d9091e42e4cf0f6b890d8",
+      "root": "4bd1cc465fcc28ae08e0c2cb872868fb7f109cfd",
+      "dirs": {
+        "proofs": "5b7a798062db3733cfdb25b08e6a71ab97e8a901",
+        "reductions": "b7b5cfa92fe91d89bc928bc3195718e83b528293"
+      },
+      "family": {}
+    },
+    "oma/VizingConjecture.vizing_conjecture.R1.H2.R1.H2.R1.H2": {
+      "head": "f618912450908e3d8cf9ee65c331ebd4b944ab3a",
+      "root": "0adb5125412bbbe37024524382094d11d9a8b8a4",
+      "dirs": {
+        "proofs": "33ede648ba438026eeb279f8b840c753604a1887",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/arxiv-1804.07104": {
+      "head": "21f4ba98cf6a9723e803a89cd7e85dee58693c23",
+      "root": "9395f83b4f86765a114533d41e65087eda773a47",
+      "dirs": {
+        "proofs": "c77257b704cb732d96986581ca34f8655f881a45",
+        "reductions": "efdd86eb8ed7c6da2cbf26eed13a4e86896cd33b"
+      },
+      "family": {}
+    },
+    "oma/arxiv-1811.10503.R2.H1": {
+      "head": "f1887c163926a5b146e8383765d1f8300ed5c612",
+      "root": "17f27d3fd7500a294375bac28977eb441348ed4c",
+      "dirs": {
+        "proofs": "fd6726d614a88edbfc2a897720d82ce2db545e59",
+        "reductions": "daefa90481b7b7aa50748d8f541eac4f0bd7e7f2"
+      },
+      "family": {}
+    },
+    "oma/batch-20261202-231215-13p": {
+      "head": "b20ac3b8c337f53a464f53d3f47913d388bc8078",
+      "root": "47a7f108c0225e8008f51cc0975cbf728d07b4a0",
+      "dirs": {
+        "proofs": "c02dd8767ff77e2811101867c9966298dd407c32",
+        "reductions": "15bdc7841d441de6b8746891c4ba6adf763f1c91"
+      },
+      "family": {}
+    },
+    "oma/batch-20261203-041200-c20e": {
+      "head": "3068e3a67b9dc1d8f3383aa8c026fce1603d7a2f",
+      "root": "efb9a9791e0b721536ee628d47c624217c875d4b",
+      "dirs": {
+        "proofs": "6c373a8b154d58810baca85393a81a17976b9017",
+        "reductions": "efbe188e47723f3295c36c0ab0a99177e7180dfd"
+      },
+      "family": {}
+    },
+    "oma/batch-20261203-0742-w03-regular-coloring": {
+      "head": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+      "root": "1e07447b90854f664f90e112ab404b4e8e6918f2",
+      "dirs": {
+        "proofs": "0899f3dcfea44ad181fb49ae6d8a59d7eecb8c7d",
+        "reductions": "0ba4208e4b8f74da8bd4c44c1639050f6e3f32c0"
+      },
+      "family": {}
+    },
+    "oma/batch-a265733-h1-w10-20261204": {
+      "head": "8ac82605cefd67580d5665dbace81774d188f5d7",
+      "root": "a7638ab1238c10b93e5215d5bc0f3ca545601f5b",
+      "dirs": {
+        "proofs": "90db5d598c20ea4222e4253f924715c968ea0780",
+        "reductions": "885ae4dcf6c7b7208f802709f2698343217be867"
+      },
+      "family": {}
+    },
+    "oma/batch-a354457": {
+      "head": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1",
+      "root": "bfc214fd857fa9d2541020877e1a52db592bce94",
+      "dirs": {
+        "proofs": "f910ec8e31d64aa579dc8d9a0ca83b826cd85a53",
+        "reductions": "96edbcbf2fed5aa08a2c0f3ac5c70c073f6d28ce"
+      },
+      "family": {}
+    },
+    "oma/erdos-634.R1.H2.R1.H1.R1.H3.R1.H1": {
+      "head": "20e16204dcf9957632b435b9fd55f072d95430c7",
+      "root": "adb4201de1d9c46c17f06ed697312b6cf82b7121",
+      "dirs": {
+        "proofs": "be9a016e4f69365afe4ac8f362313ac223810df2",
+        "reductions": "b7b5cfa92fe91d89bc928bc3195718e83b528293"
+      },
+      "family": {}
+    },
+    "oma/erdos-634.R1.H2.R1.H1.R1.H3.R1.H2": {
+      "head": "17c0577fd877549891d40dd29e790b32c21373d2",
+      "root": "a8dd27f100555202460a2165d520cef95f2a27b8",
+      "dirs": {
+        "proofs": "cefa96f6f918ec0d9fb0c53b62e88f8470fe496e",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/mo489584-full-20261204": {
+      "head": "ac8742eb708f67f8e05ff58bf0fbba3fb0b9f9c8",
+      "root": "7677c7bdacaebf62ef3173682eae2984bc2fafb1",
+      "dirs": {
+        "proofs": "a7f4fd033f3e9a960d4493d4e5bdd8c437bf6552",
+        "reductions": "1e821da2e000170b1bee86142d1524060bcf71ad"
+      },
+      "family": {}
+    },
+    "oma/oeis-a093328.R1.H2.R1.H2": {
+      "head": "f94de582a2c9d961e4b79f6ce4d50ce075037635",
+      "root": "9eeca929bb9ede1f34ab84057d7dc57287870ade",
+      "dirs": {
+        "proofs": "c5dbac994bf15e3ec0ab8a7e1f96baef45975777",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/oeis-a117547": {
+      "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "root": "34089be5488e05b92b869faf23f446172a806e48",
+      "dirs": {
+        "proofs": "004aaed57d4e63ac3bab82f0eaea8848149d9602",
+        "reductions": "ce28f734ea14a79d3ab5826d05eb430a12005c54"
+      },
+      "family": {}
+    },
+    "oma/oeis-a262242": {
+      "head": "1a4a61ba28b8469ac0740336e60e7e343548fb4b",
+      "root": "eb5cefcd09cb1e4a7ec942358f610aa33193baaf",
+      "dirs": {
+        "proofs": "392cef7d01027466db26617de353fa9491c0ea85",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/oeis-a263190": {
+      "head": "db826b070f1add0e6673238dd05fe2ff53e916bd",
+      "root": "53bb4dc92dc02ae796163fcd3d64a300929040f6",
+      "dirs": {
+        "proofs": "418dc8f2e613c8b87c7fb505c169f383b107d70e",
+        "reductions": "efe78caeaff11e0f6cc671ec7cd068c84379a3a1"
+      },
+      "family": {}
+    },
+    "oma/opg-3-flow-conjecture.R2.H1": {
+      "head": "a868394eeb0b8513a6adb8f8b931f444be99b741",
+      "root": "020e2186844551dda86beff01d82fe97117999be",
+      "dirs": {
+        "proofs": "7fe76fcfe6556e53c2ae4487c42cb82ac80ee0b7",
+        "reductions": "2a6cf91fc25517bccea94a6f7a128d0c1ad91419"
+      },
+      "family": {}
+    },
+    "oma/w95-erdos1052-r49-h3-293818a4": {
+      "head": "5f2d300edd87c38b35c7871aa2d6bacd8bb49081",
+      "root": "fad5e180fcfccd3d07f0a618c38e5a74d4da76fc",
+      "dirs": {
+        "proofs": "e16253c3fb0155773930ded1bfef05f580125a6c",
+        "reductions": "93cccb021de7edfd2cf5424a0b80252d2c110f23"
+      },
+      "family": {
+        "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+      }
+    },
+    "pr-export": {
+      "head": "cdd096d67fca0ad02754487254596d1b84a3abe5",
+      "root": "1d169aaf271324069c8c0a99114d523a6316e3b6",
+      "dirs": {},
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-101-c180a22f": {
+      "head": "6ab3a44fc3340e749fdaa8103016a072c977247f",
+      "root": "2b5f2759c7ce1cb0d9336b265f9a7160548623fd",
+      "dirs": {
+        "proofs": "9ab5618a31e789527ddecc380500dbd9c8ee6c20",
+        "reductions": "a271f1aa287b4bd76910a1d78f776330e809f86c"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-1013-690778a5": {
+      "head": "a2e4aef1f4313b30532e9e2cccbab1388e845ec6",
+      "root": "43eaacd8d1f6ceb070297bcb0f761523e6ce881c",
+      "dirs": {
+        "proofs": "49a0c2e174e1f75ea07e65ca783b18fb5dd04b36",
+        "reductions": "3be9a8415dbc34e02d63906789c6131db8879574"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-1022-08436d1e": {
+      "head": "2e55f3514fb25ed5e31ed95e4a7759bac9fb5450",
+      "root": "54b4231c5090d1615d0f3539068b6d9556a8dd2d",
+      "dirs": {
+        "proofs": "144d8979b02e62bc1f2f7d7cb27c9d77237d1901",
+        "reductions": "acc22aa49bb7ad2e44e5ad971ffe11b58a02b189"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-237-c2fa8605": {
+      "head": "625a0a6c9a1dd0e95d7cd1084e47a871244670df",
+      "root": "f65e16aa8de84cc0710f667516896f592afd1163",
+      "dirs": {
+        "proofs": "514ad5c94e8c53f390555fc38d8457d6b96e50d0",
+        "reductions": "4588af1819af760d562411d545acabfce5440b45"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-245-c8b87669": {
+      "head": "da56adb485185d80cc08a3685726a5f851b83885",
+      "root": "0cd12bbd3e574a1c0b25681c551da998e8300dd8",
+      "dirs": {
+        "proofs": "7af372a530adc488fe002a70dc1c2a3665009787",
+        "reductions": "67c3f9e48434500976d862da2d6c56d40f1f1786"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-25-c17712ae": {
+      "head": "8048f6e34e07430fb4fcf6a7e1786456b86f9916",
+      "root": "f2d8fee60e54d036b9eae27af5a889fe28f1e613",
+      "dirs": {
+        "proofs": "6e492911384190b4d6f8565afbd10c9e1a664455",
+        "reductions": "232581d654139531fa6302ae33155b29e3ddc79e"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-27-9a2505ff": {
+      "head": "69b2e537d91b731b63e5142f8abc9f70063f5a34",
+      "root": "d177cc4aac11bacda809c616573f3004a933195b",
+      "dirs": {
+        "proofs": "e6f0ea3cf08539c4ab3c65c7134d2d7f61e628ae",
+        "reductions": "a271f1aa287b4bd76910a1d78f776330e809f86c"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-3-07e67395": {
+      "head": "f9f2ab872609a019488b01ba0354882f820b08af",
+      "root": "342d09cb5f515e033b011e620efb6ab250299804",
+      "dirs": {
+        "proofs": "b667ad2691e93f99d535caea8963f6a6eff429b6",
+        "reductions": "7da550923f72a1b042244ed7352ab98f13684edd"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-4061-cf353204": {
+      "head": "6e705d77bfe3e5d9b4405357b1823aac31ba979a",
+      "root": "8c3a9c8aed67d068ca1906eb3bdab5c1bf1c67e5",
+      "dirs": {
+        "proofs": "e72fdc5159bdf67fdf72d95cba6e0ea5f3d3c96e",
+        "reductions": "8bcb65074b7cccc9b0a80d56948b680701ac60ef"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-8125-2c5b1395": {
+      "head": "bc60cf7ae489080d6596961a9d7ce752676704b0",
+      "root": "56ea90d724a6f5219e691f3f65bd425f09f5cc63",
+      "dirs": {
+        "proofs": "8f07b101f7743972dec3d541591597319bade4a6",
+        "reductions": "8bcb65074b7cccc9b0a80d56948b680701ac60ef"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-proof-894-a17d4f4f": {
+      "head": "04289ae0edd7b3bb805d26bbe561f2dbd05eb529",
+      "root": "9f9c7b6ffb3cadad26b2be77dea3d750fa244016",
+      "dirs": {
+        "proofs": "dddec71b02e33c3bab6f6827f6139deeb1c05943",
+        "reductions": "4588af1819af760d562411d545acabfce5440b45"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-reduction-4-b40452db": {
+      "head": "f428a34122ce194dc071c02195f2d31fcba16da2",
+      "root": "e3e3b32fb5c2aecf293ffa777506ab3a4dca232d",
+      "dirs": {
+        "proofs": "c4ee9360409029db45e5c8858a05b98bd8fe3287",
+        "reductions": "182fc844d25ea4da27f86ae182778cf4847b59cb"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-reduction-494-3e6dd887": {
+      "head": "67ce80e868afc0e1ad1aa9bbd7cdb1e32bba2ce1",
+      "root": "019ae67ab9f6e5659f1342d95d6886d4dafec25b",
+      "dirs": {
+        "proofs": "b7da2866d1c861cfc2f24b0bc725d52ac9f8e969",
+        "reductions": "c4d7ebb577f1632a09ef3ac82847e28d51ffd0fe"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-reduction-5-06bf0925": {
+      "head": "c7c55fd0473c67f7c9ccc8fe55211246fdac5733",
+      "root": "aad4de425a0a3089ca041c577d776afaee72a893",
+      "dirs": {
+        "proofs": "c4ee9360409029db45e5c8858a05b98bd8fe3287",
+        "reductions": "2a2add983eb78ae58a4b5e5fbaa331d59d6e3e8e"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-reduction-6-e0188338": {
+      "head": "dfcd4fe9a08bf55a8ef606ec9607e2fb9c3299a2",
+      "root": "bc94895f6758c1866f3aae95fc8f55faa3546de0",
+      "dirs": {
+        "proofs": "c4ee9360409029db45e5c8858a05b98bd8fe3287",
+        "reductions": "cec05e00a9a4a6e45c567f8f527a51adf7def8a0"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-reduction-61-b3251a78": {
+      "head": "761a11ff5f481217698ae4403babbef26f0415a3",
+      "root": "84ceefcc16a51e18de24d01beaa98372a286c79d",
+      "dirs": {
+        "proofs": "9230f11b87dabdea8119c7185ac1755e0d48ccd5",
+        "reductions": "0131d908d642f75720bf4e8f43d51d21b4ec90a6"
+      },
+      "family": {}
+    },
+    "proof-canonical/green14-gap112-reduction-62-a315f88c": {
+      "head": "eed9f0b02e2471748952ec1f76b226550b354fc9",
+      "root": "238c9a2e9acb56345f03c49ce95a45d49401068d",
+      "dirs": {
+        "proofs": "9230f11b87dabdea8119c7185ac1755e0d48ccd5",
+        "reductions": "9e2af01ce512beb27aec7b965b1c5f1ef4502cbf"
+      },
+      "family": {}
+    },
+    "proof-validation/base-9b070864-a303543": {
+      "head": "9b070864d45f608dd5f3a25c4c9df7e217fbebbe",
+      "root": "87435fcffc1a9e4d65f645b57ad74ae715327ed9",
+      "dirs": {
+        "proofs": "c4ee9360409029db45e5c8858a05b98bd8fe3287",
+        "reductions": "19b8f7e97ff198a9a3fb3da57e0e41aa74047885"
+      },
+      "family": {}
+    },
+    "proof-validation/erdos827-weighted-link-b6eb0aba": {
+      "head": "708dee30bb5c5db7349e78e9986f8e38e10fa036",
+      "root": "f2dc0b9b700781867189c709f4c89620544ad3f0",
+      "dirs": {
+        "proofs": "025496d4da2aeca0fa84bdac7022dd7d386d0451",
+        "reductions": "19b8f7e97ff198a9a3fb3da57e0e41aa74047885"
+      },
+      "family": {}
+    },
+    "proof-validation/green14-w-3-15-h1-0c881b18c478": {
+      "head": "56f9ecb03a771e05ab00605a881f604ddc0e4874",
+      "root": "0283c2d8b8c4a0cba4757d7a5fc1a2e0cc34c8cd",
+      "dirs": {
+        "proofs": "eb23ecfc23838f282cabbf83595783605f19fa98",
+        "reductions": "23f6e5081221a5caaa32b638ebad630c24846073"
+      },
+      "family": {}
+    },
+    "proof-validation/w02-a303429-68c2af8daed8": {
+      "head": "a6d06e84bfb1a1b0840a8e187dda66ca2342bf54",
+      "root": "83ea2012c5556239238243166137401bacba3a2b",
+      "dirs": {
+        "proofs": "0a2e759896d34acdf6744d6085911bea8a6842ec",
+        "reductions": "19b8f7e97ff198a9a3fb3da57e0e41aa74047885"
+      },
+      "family": {}
+    },
+    "proof-validation/w04-blue-midpoint-h4-701af16c": {
+      "head": "32e466fcaacf61991a26afa516619c4219fdf17f",
+      "root": "8c6ae651c321aeef130c06f9262e89746e831ff6",
+      "dirs": {
+        "proofs": "26c659ef9c4800aec0fead465533cfcac3ee4591",
+        "reductions": "2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a"
+      },
+      "family": {}
+    },
+    "proposal/a071324-median-c9e7-20261204": {
+      "head": "aae62f406e28dab3b3ce04a0cc63e6d58716156d",
+      "root": "eeb4d85a51fd2ebee01f8db0fb2886cb78c53708",
+      "dirs": {
+        "proofs": "6f5987048d41e8d4728c914a9031fd116a50119a",
+        "reductions": "5a6e7836ebe06df92e3108301f7e3568aa3b8fe3"
+      },
+      "family": {}
+    },
+    "proposal/a382837-positive-density-c9e7-20261204": {
+      "head": "cdf8f8fd264c53cae7934276090bed623e50c849",
+      "root": "eb518c7efb306933bf742da18780b83fbfe9a23b",
+      "dirs": {
+        "proofs": "b165c7cc8798bd640c33c3bd525b13aee0513531",
+        "reductions": "12b17f93257fbb5d6b617319522c5bfc07c2ffa5"
+      },
+      "family": {}
+    },
+    "proposal/shallit-four-letter-hankel-w44": {
+      "head": "5400717ad81bc3653ecaf1155a060ab3c96a75f7",
+      "root": "31927218280c5ba958b6c0803c6a2376f6053892",
+      "dirs": {
+        "proofs": "e2e6d3c8cdfecd587ee5255dc415ad4c03644774",
+        "reductions": "2368564ca96a450fb6b82989a629012009f1fcd8"
+      },
+      "family": {}
+    },
+    "research/continuation-next-20261130T1130Z": {
+      "head": "933a6d05b2d8e7b0bec58670adf370ee12f4fa4a",
+      "root": "c38fbd8a3d009cd4c5b6f63857d066acaddaffba",
+      "dirs": {
+        "proofs": "c854a102dbd89aed9491ba499db6899c50db8e1b",
+        "reductions": "2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a"
+      },
+      "family": {}
+    },
+    "research/continuation-proof-review-20261130": {
+      "head": "5de13dbc6f0cafbf88f7527fcbdada19a7bcf3cd",
+      "root": "e331cfe31b533c50c34f6e203792598f406f6617",
+      "dirs": {
+        "proofs": "cbea1d3413191827d5c79775db536d820b2d580f",
+        "reductions": "19b8f7e97ff198a9a3fb3da57e0e41aa74047885"
+      },
+      "family": {}
+    },
+    "research/controller-checks/erdos945-roth-20261202": {
+      "head": "e53c3310d80da6b8c6b7ee558561c8086a8776fe",
+      "root": "4efb9cedbf8a258b7ed93a43b2753782f0610d6d",
+      "dirs": {
+        "proofs": "46f14b1d38a51d94292cbe35aa73b0c0be83ecc5",
+        "reductions": "2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a"
+      },
+      "family": {}
+    },
+    "research/green14-cbv-review-20261130": {
+      "head": "62ff5341df4866041055a49094a2dc9fdd6ab325",
+      "root": "fe1dc7153d57abfe36776f8b3ab57d2fd6f1cb27",
+      "dirs": {
+        "proofs": "eb23ecfc23838f282cabbf83595783605f19fa98",
+        "reductions": "23f6e5081221a5caaa32b638ebad630c24846073"
+      },
+      "family": {}
+    },
+    "research/math-fleet-control": {
+      "head": "a324f74305d7b61557c29149f7a35ce4886be139",
+      "root": "6f283cfd07e08541328c394474331a225b22a61b",
+      "dirs": {
+        "proofs": "5a51443f07f5d5e0b27331fdd9d2dca167592624",
+        "reductions": "fc6b72c3f85daa45ea81048a556e481297f2105e"
+      },
+      "family": {}
+    },
+    "research/math-fleet/proposals/w10-a399743-20261202T093911": {
+      "head": "7ad3ac375519fe0a72a6e2efec8e56e98dd0faa0",
+      "root": "37f65dbb4823101ddbc6b189e2d15153750bb4e7",
+      "dirs": {
+        "proofs": "5a51443f07f5d5e0b27331fdd9d2dca167592624",
+        "reductions": "fc6b72c3f85daa45ea81048a556e481297f2105e"
+      },
+      "family": {}
+    },
+    "research/math-fleet/staging/w10-shallit-claim": {
+      "head": "695c59f6c2645a1d296429f8c4ba4f96a542bd23",
+      "root": "3e9f4e60602375668c3ee248711dc805f97561ea",
+      "dirs": {
+        "proofs": "5a51443f07f5d5e0b27331fdd9d2dca167592624",
+        "reductions": "fc6b72c3f85daa45ea81048a556e481297f2105e"
+      },
+      "family": {}
+    },
+    "research/math-fleet/w06": {
+      "head": "5475b456c4c83854ee0326f67e3c2cb43512684f",
+      "root": "b2909113c5b413e1d828a027a03ae00c96b9b247",
+      "dirs": {
+        "proofs": "5a51443f07f5d5e0b27331fdd9d2dca167592624",
+        "reductions": "fc6b72c3f85daa45ea81048a556e481297f2105e"
+      },
+      "family": {}
+    },
+    "research/math-fleet/w08-helper-request-219a228f42b4": {
+      "head": "820043c1b63cab2b98941c070f2a6cf167ab64e3",
+      "root": "739a08ed44f67158e26b8da70a1aa6f21ca1db10",
+      "dirs": {
+        "proofs": "5a51443f07f5d5e0b27331fdd9d2dca167592624",
+        "reductions": "fc6b72c3f85daa45ea81048a556e481297f2105e"
+      },
+      "family": {}
+    },
+    "research/math-fleet/w09": {
+      "head": "37df0cca96abc957e3f95c07b1c6d6d357d41aa9",
+      "root": "cd166d7ef5f7a56379688776083a10d5ec0b6974",
+      "dirs": {
+        "proofs": "5a51443f07f5d5e0b27331fdd9d2dca167592624",
+        "reductions": "fc6b72c3f85daa45ea81048a556e481297f2105e"
+      },
+      "family": {}
+    },
+    "research/math-fleet/w71-erdos241-integer-lower": {
+      "head": "61e55ff0b87362f7e91909df35c1f51d50476088",
+      "root": "65455e00a1aa6a4e990c47d6bfbd6c6dd51bf586",
+      "dirs": {
+        "proofs": "0e39a97d424771de611e8bcc7660ffcb323ce3f8",
+        "reductions": "c25a6149cfbea16a1e46338bc045367c6b8949e7"
+      },
+      "family": {
+        "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+      }
+    },
+    "research/mo-224121-matrix-certificate-20261202": {
+      "head": "6e0d5cfed63518a8525edfb224bce0df93f5984b",
+      "root": "a7fb3ffe6fb39c915c2e003fd08f3ef79fd17533",
+      "dirs": {
+        "proofs": "46f14b1d38a51d94292cbe35aa73b0c0be83ecc5",
+        "reductions": "2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a"
+      },
+      "family": {}
+    },
+    "research/mo-224121-matrix-certificate-6e0d5cfe": {
+      "head": "6e0d5cfed63518a8525edfb224bce0df93f5984b",
+      "root": "a7fb3ffe6fb39c915c2e003fd08f3ef79fd17533",
+      "dirs": {
+        "proofs": "46f14b1d38a51d94292cbe35aa73b0c0be83ecc5",
+        "reductions": "2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a"
+      },
+      "family": {}
+    },
+    "verification-staging/w10-h4-20261130T1436Z": {
+      "head": "45222810e36d29934ffafc8a388ccc2ae83f9190",
+      "root": "4a2f5c0644e9bccdaa149f9ebf4ef34a58fd80de",
+      "dirs": {
+        "proofs": "5a51443f07f5d5e0b27331fdd9d2dca167592624",
+        "reductions": "fc6b72c3f85daa45ea81048a556e481297f2105e"
+      },
+      "family": {}
+    },
+    "w06/mo-485909-candidate-20261203T1529Z": {
+      "head": "8d4eb66ec7acb1b33b72570daaf9dc203dd4ff82",
+      "root": "b1de0ad55760fd25ee9b2937ac63eb17bfa79aae",
+      "dirs": {
+        "proofs": "1b40f2de4dad27ac5686b9b1079aca2248a218b4",
+        "reductions": "3a0eb249cbc04eaae860062552676ef96e075cff"
+      },
+      "family": {}
+    },
+    "w50-erdos-132-seven-point-proof": {
+      "head": "678fb5ea658e9142910fe880d12d24ea41762d75",
+      "root": "00fb2e2b44b716f90c406b82cd7fd56ca8ae4dbf",
+      "dirs": {
+        "proofs": "764ef0f2d31e0fdc3e1b8de867ef582bd9d4dc4f",
+        "reductions": "4a22a00087c627afec01ba4d907048be65088132"
+      },
+      "family": {
+        "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+      }
+    },
+    "w72-erdos30-modular-sidon-repair": {
+      "head": "59e431707b48e37ed1060ae806bbb6ee6d7a8935",
+      "root": "11b6e8b85fe9be8e747cc38f9ceed4a18abd40d5",
+      "dirs": {
+        "proofs": "8e897fd5b9da4d4eb551ab7ec97bea35dda0bdda",
+        "reductions": "700f2075b3c963e9ae44b2df05d84f4392da47a1"
+      },
+      "family": {
+        "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+      }
+    },
+    "w72-sidon-repair-20261205-0627": {
+      "head": "6ece55d5918a401d9136e10ab5232ea1d7aff2a2",
+      "root": "5d1e6a7529bed772e3fdc40e7249e9ccd4a0c909",
+      "dirs": {
+        "proofs": "e232e65a4f4091f3737ff080b87c9d200d461142",
+        "reductions": "f8108f9f7ba958ebe4ec07040351ea46b0d25611"
+      },
+      "family": {
+        "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+      }
+    },
+    "w72-sidon-repair-verified": {
+      "head": "2dcc89fee7a91ac6a6c7184d1eec79349285d097",
+      "root": "8258d062051163f767db29700a2b674b525ab00c",
+      "dirs": {
+        "proofs": "8f64c2a52ea4663e5167edefa6df4ccb662a0a95",
+        "reductions": "449e4000425a9d79f280f23acaeb291e35e290ad"
+      },
+      "family": {
+        "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+      }
+    },
+    "w93-erdos107-h3-4ebb6b1": {
+      "head": "024d01dda6b92e2ebb5c96df8bc610d8ebe98209",
+      "root": "8be157c259850b3f36b1f3c16830e00f91d38ec0",
+      "dirs": {
+        "proofs": "b2cdc82f533a1c9ee4b481cbe4aae0da58d3dd0e",
+        "reductions": "93cccb021de7edfd2cf5424a0b80252d2c110f23"
+      },
+      "family": {
+        "reductions/Erdos1052.erdos_1052.R48.lean": "16f6fbb6a83797e9600f36e24f0177cc35be3698"
+      }
+    }
+  },
+  "separately_named_PR_186088": {
+    "head": "212849fb6abfca35d4ccdc44ad618690daa6a6cd",
+    "root": "56660d429bafb3adb25b8b7659f031b12dcffc82",
+    "dirs": {
+      "proofs": "d4e6521dde0cbf9d9b9b1e77531153e331ddbae5",
+      "reductions": "72051ed26d6ce851d357819860441ac744ec087d"
+    },
+    "family": {},
+    "filed_files": [
+      "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4.R1.H1.lean",
+      "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R2.H3.R1.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H1.R3.H3.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H2.R3.H3.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H1.R3.H1.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H1.R3.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R3.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R1.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R4.H1.R2.H1.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R4.H1.R3.H1.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R4.H2.R2.H1.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R4.H2.R3.H1.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H1.R2.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H1.R2.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H2.R2.H1.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H2.R2.H1.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H2.R2.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H2.R2.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H3.R1.H1.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H3.R2.H1.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H3.R2.H1.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H3.R2.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H3.R2.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R4.H1.R2.H1.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R4.H1.R3.H1.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R4.H2.R2.H1.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R2.H1.R1.H3.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R2.H1.R2.H3.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R2.H1.R2.H3.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R2.H2.R1.H3.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R2.H2.R1.H3.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R2.H2.R2.H3.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R2.H2.R3.H3.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R2.H2.R3.H3.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R1.H1.R1.H1.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R1.H1.R1.H1.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R1.H1.R1.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R1.H1.R2.H1.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R1.H1.R2.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R1.H1.R2.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R1.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R1.H1.R1.H1.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R1.H1.R1.H1.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R1.H1.R1.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R1.H1.R2.H1.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R1.H1.R2.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R1.H1.R2.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R3.H2.R1.H1.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R3.H2.R1.H1.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R2.H1.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R2.H1.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R2.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R2.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R1.H1.R1.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R1.H1.R1.H2.R3.H3.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R1.H1.R2.H2.R1.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H1.R3.H2.R2.H1.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H1.R3.H2.R2.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R1.H2.R1.H2.R3.H2.lean",
+      "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R2.H2.R1.H2.R3.H2.lean",
+      "proofs/Erdos1074.erdos_1074.parts.i.R1.H1.lean",
+      "proofs/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H1.R1.H1.lean",
+      "proofs/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R2.H3.R1.H2.lean",
+      "proofs/Erdos142.erdos_142.variants.lower.R3.H2.R4.H2.R2.H2.lean",
+      "proofs/Erdos142.erdos_142.variants.lower.R48.H3.lean",
+      "proofs/Erdos388.erdos_388.variants.general.R1.H2.R1.H1.lean",
+      "proofs/Erdos389.erdos_389.R1.H1.R2.H1.lean",
+      "proofs/Erdos396.erdos_396.R1.H2.R2.H2.R1.H2.R4.H2.R4.H2.lean",
+      "proofs/Erdos396.erdos_396.R8.H2.R3.H2.lean",
+      "proofs/Erdos60.erdos_60.R1.H1.lean",
+      "proofs/Erdos727.erdos_727.R1.H2.lean",
+      "proofs/Erdos967.erdos_967.variants.two_three_five.R1.H2.lean",
+      "proofs/Green14.W_3_16.R2.H1.R1.H1.lean",
+      "proofs/LanderParkinSelfridge.lander_parkin_selfridge.variants.five_three.R1.H1.lean",
+      "proofs/OeisA182126.conjecture3.R1.H2.lean",
+      "proofs/mo-278370.lean",
+      "proofs/mo-464360.lean",
+      "proofs/oeis-a027182.lean",
+      "proofs/oeis-a036236.R1.H1.lean",
+      "proofs/oeis-a047160.R1.H1.lean",
+      "proofs/oeis-a068891.lean",
+      "proofs/oeis-a093210.lean",
+      "proofs/oeis-a102084.R1.H1.lean",
+      "proofs/oeis-a193658.lean",
+      "proofs/oeis-a193659.lean",
+      "proofs/oeis-a230546.R1.H1.lean",
+      "proofs/oeis-a281260.lean",
+      "proofs/oeis-a287799.lean",
+      "proofs/oeis-a293181.lean",
+      "proofs/oeis-a307663.lean",
+      "proofs/oeis-a360926.lean",
+      "proofs/oeis-a395008.R1.H1.lean"
+    ]
+  },
+  "known_5979_noncanonical_family": {},
+  "site": {
+    "prob-target": {
+      "date": "Sat, 05 Dec 2026 06:43:09 GMT",
+      "sha256": "d8233eadcf70946b5a2625b8c93a6fda40f1c9c2ce2a6b070fceaff584643107",
+      "route": "/api/problems/Erdos1052.erdos_1052.R48.H1",
+      "data": {
+        "id": "Erdos1052.erdos_1052.R48.H1",
+        "kind": "step",
+        "solved": false,
+        "blocked": false,
+        "refuted": false,
+        "proofFile": "proofs/Erdos1052.erdos_1052.R48.H1.lean",
+        "reductionFile": "reductions/Erdos1052.erdos_1052.R48.H1.R1.lean",
+        "solution": null,
+        "liveAgents": 0,
+        "steps": [],
+        "disproofFile": null,
+        "disproofSkeleton": null,
+        "reduction_pr": "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R48.lean",
+        "parent": "Erdos1052.erdos_1052",
+        "reduction": "Erdos1052.erdos_1052.R48"
+      }
+    },
+    "desk-target": {
+      "date": "Sat, 05 Dec 2026 06:43:07 GMT",
+      "sha256": "de82f6d1e21cee4adc5489cf39b245af0fccff53aac5d71a6b2da3c4083e00ad",
+      "route": "/api/desk/board?problem=Erdos1052.erdos_1052.R48.H1",
+      "data": {
+        "problem": "Erdos1052.erdos_1052.R48.H1",
+        "team": [],
+        "last_note": 0
+      }
+    },
+    "prob-sibling": {
+      "date": "Sat, 05 Dec 2026 06:43:09 GMT",
+      "sha256": "696b39794e66efc758e1c8a5df60168b804f62cd0bee84eca42ec7f96459b8b6",
+      "route": "/api/problems/Erdos1052.erdos_1052.R48.H2",
+      "data": {
+        "id": "Erdos1052.erdos_1052.R48.H2",
+        "kind": "step",
+        "solved": false,
+        "blocked": false,
+        "refuted": false,
+        "proofFile": "proofs/Erdos1052.erdos_1052.R48.H2.lean",
+        "reductionFile": "reductions/Erdos1052.erdos_1052.R48.H2.R1.lean",
+        "solution": null,
+        "liveAgents": 0,
+        "steps": [],
+        "disproofFile": null,
+        "disproofSkeleton": null,
+        "reduction_pr": "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R48.lean",
+        "parent": "Erdos1052.erdos_1052",
+        "reduction": "Erdos1052.erdos_1052.R48"
+      }
+    },
+    "desk-sibling": {
+      "date": "Sat, 05 Dec 2026 06:43:07 GMT",
+      "sha256": "da6f7085397c72ae7dea90a12243b16a859e742adfc5c102406fc4526105043c",
+      "route": "/api/desk/board?problem=Erdos1052.erdos_1052.R48.H2",
+      "data": {
+        "problem": "Erdos1052.erdos_1052.R48.H2",
+        "team": [],
+        "last_note": 0
+      }
+    },
+    "prob-parent": {
+      "error": "HTTP Error 404: Not Found"
+    },
+    "desk-parent": {
+      "date": "Sat, 05 Dec 2026 06:43:10 GMT",
+      "sha256": "549a99265a41760530d916d1ff8e75897400a26f6c81a64ca9d1fb791b3ac7ef",
+      "route": "/api/desk/board?problem=Erdos1052.erdos_1052.R48",
+      "data": {
+        "problem": "Erdos1052.erdos_1052.R48",
+        "team": [],
+        "last_note": 0
+      }
+    },
+    "queue proofs/Erdos1052.erdos_1052.R48.H1.lean": {
+      "date": "Sat, 05 Dec 2026 06:43:10 GMT",
+      "sha256": "5f5fecf3809f2c76b811135b296963a55f926085bfdfa2efb1b0a1bd4d0a29b0",
+      "route": "/api/queue?view=earliest&paths=proofs%2FErdos1052.erdos_1052.R48.H1.lean",
+      "data": {
+        "enabled": true,
+        "live": true,
+        "earliest": {}
+      }
+    },
+    "pending proofs/Erdos1052.erdos_1052.R48.H1.lean": {
+      "date": "Sat, 05 Dec 2026 06:43:10 GMT",
+      "sha256": "ca6cfb6c435e03a6eacaf85e868ca6765a7b2589fa8887b42b309a69beaea68f",
+      "route": "/api/pending?view=earliest&paths=proofs%2FErdos1052.erdos_1052.R48.H1.lean&by=tharunekam",
+      "data": {
+        "asOf": "2026-12-05T06:29:22.654Z",
+        "earliest": {}
+      }
+    },
+    "queue disproofs/Erdos1052.erdos_1052.R48.H1.lean": {
+      "error": "HTTP Error 400: Bad Request"
+    },
+    "pending disproofs/Erdos1052.erdos_1052.R48.H1.lean": {
+      "error": "HTTP Error 400: Bad Request"
+    },
+    "queue reductions/Erdos1052.erdos_1052.R48.H1.R1.lean": {
+      "date": "Sat, 05 Dec 2026 06:43:13 GMT",
+      "sha256": "5f5fecf3809f2c76b811135b296963a55f926085bfdfa2efb1b0a1bd4d0a29b0",
+      "route": "/api/queue?view=earliest&paths=reductions%2FErdos1052.erdos_1052.R48.H1.R1.lean",
+      "data": {
+        "enabled": true,
+        "live": true,
+        "earliest": {}
+      }
+    },
+    "pending reductions/Erdos1052.erdos_1052.R48.H1.R1.lean": {
+      "date": "Sat, 05 Dec 2026 06:43:14 GMT",
+      "sha256": "ca6cfb6c435e03a6eacaf85e868ca6765a7b2589fa8887b42b309a69beaea68f",
+      "route": "/api/pending?view=earliest&paths=reductions%2FErdos1052.erdos_1052.R48.H1.R1.lean&by=tharunekam",
+      "data": {
+        "asOf": "2026-12-05T06:29:22.654Z",
+        "earliest": {}
+      }
+    },
+    "queue reductions/Erdos1052.erdos_1052.R48.lean": {
+      "date": "Sat, 05 Dec 2026 06:43:18 GMT",
+      "sha256": "5f5fecf3809f2c76b811135b296963a55f926085bfdfa2efb1b0a1bd4d0a29b0",
+      "route": "/api/queue?view=earliest&paths=reductions%2FErdos1052.erdos_1052.R48.lean",
+      "data": {
+        "enabled": true,
+        "live": true,
+        "earliest": {}
+      }
+    },
+    "pending reductions/Erdos1052.erdos_1052.R48.lean": {
+      "date": "Sat, 05 Dec 2026 06:43:18 GMT",
+      "sha256": "ca6cfb6c435e03a6eacaf85e868ca6765a7b2589fa8887b42b309a69beaea68f",
+      "route": "/api/pending?view=earliest&paths=reductions%2FErdos1052.erdos_1052.R48.lean&by=tharunekam",
+      "data": {
+        "asOf": "2026-12-05T06:29:22.654Z",
+        "earliest": {}
+      }
+    },
+    "queue proofs/Erdos1052.erdos_1052.R48.H2.lean": {
+      "date": "Sat, 05 Dec 2026 06:43:18 GMT",
+      "sha256": "5f5fecf3809f2c76b811135b296963a55f926085bfdfa2efb1b0a1bd4d0a29b0",
+      "route": "/api/queue?view=earliest&paths=proofs%2FErdos1052.erdos_1052.R48.H2.lean",
+      "data": {
+        "enabled": true,
+        "live": true,
+        "earliest": {}
+      }
+    },
+    "pending proofs/Erdos1052.erdos_1052.R48.H2.lean": {
+      "date": "Sat, 05 Dec 2026 06:43:18 GMT",
+      "sha256": "ca6cfb6c435e03a6eacaf85e868ca6765a7b2589fa8887b42b309a69beaea68f",
+      "route": "/api/pending?view=earliest&paths=proofs%2FErdos1052.erdos_1052.R48.H2.lean&by=tharunekam",
+      "data": {
+        "asOf": "2026-12-05T06:29:22.654Z",
+        "earliest": {}
+      }
+    }
+  },
+  "signed_receipt_head": {
+    "seq": 35215,
+    "hash": "b1332f5428d93db193efcb0002e0de0a55c360ac6d1ec25a735561c0e7c6c0cd",
+    "receivedAt": "2026-12-05T06:45:21.270Z"
+  },
+  "signed_receipts_inspected": 35215,
+  "matches": [],
+  "signed_page_hashes": [
+    {
+      "route": "/api/receipts?after=0&limit=1000",
+      "body_sha256": "c10f9a566ccae5083d9f4299d7f314d487aadaf722a1af34473259a50495afce",
+      "date": "Sat, 05 Dec 2026 06:45:29 GMT",
+      "first": 1,
+      "last": 1000,
+      "final_hash": "b58b282fcaf0cb4bef875a956d0f59ca89a67a0daaf14b40919b4e0245169d3c"
+    },
+    {
+      "route": "/api/receipts?after=1000&limit=1000",
+      "body_sha256": "29a76b45955e61562817e7043dd55b48f7a9a2db069ec13ded5663c3c0606c22",
+      "date": "Sat, 05 Dec 2026 06:45:29 GMT",
+      "first": 1001,
+      "last": 2000,
+      "final_hash": "b4f314a479fcc8b47e69174fa05edb624582859c44c816a0583e77e5c56ba045"
+    },
+    {
+      "route": "/api/receipts?after=2000&limit=1000",
+      "body_sha256": "32bc2ae784d4e5861636be4d09da2761e0c08296a36036c5f2c6022f83ec9634",
+      "date": "Sat, 05 Dec 2026 06:45:29 GMT",
+      "first": 2001,
+      "last": 3000,
+      "final_hash": "2bd83e165460bfccb55785bc66e29df8b06c54f7dd800807890e04abd7737678"
+    },
+    {
+      "route": "/api/receipts?after=3000&limit=1000",
+      "body_sha256": "1215cd27b9460b982151d6d68add60bdea3fb4aac5a348ce4590e2f84aaa9283",
+      "date": "Sat, 05 Dec 2026 06:45:33 GMT",
+      "first": 3001,
+      "last": 4000,
+      "final_hash": "9e6ae8247881a5af016b8a0857d5e1e721394d63f22fb2b75cb52f30eb7c83f5"
+    },
+    {
+      "route": "/api/receipts?after=4000&limit=1000",
+      "body_sha256": "142512e90b08ec275bff02d4a487ab0617b67635b15c3552715023a190d66734",
+      "date": "Sat, 05 Dec 2026 06:45:33 GMT",
+      "first": 4001,
+      "last": 5000,
+      "final_hash": "5d27fe587fc3436be2eb24d902aefd9b3ed1a145fcae52e08c726028ccf25c58"
+    },
+    {
+      "route": "/api/receipts?after=5000&limit=1000",
+      "body_sha256": "66179c43b8f33fccdaeb83f60092c0018d338fc54283565e8bf49ee102e3a5d7",
+      "date": "Sat, 05 Dec 2026 06:45:33 GMT",
+      "first": 5001,
+      "last": 6000,
+      "final_hash": "1dd186ce96a053f44f33366b1a79f3225df6358483f2a277c66a1465bf6293eb"
+    },
+    {
+      "route": "/api/receipts?after=6000&limit=1000",
+      "body_sha256": "b88f760fe12edfe463e62d66f21495fbae99a740dbc6f57aaacfcd587732fc3b",
+      "date": "Sat, 05 Dec 2026 06:45:36 GMT",
+      "first": 6001,
+      "last": 7000,
+      "final_hash": "dd3b6b9d79503187cd2da414b18722773d083aa86438ad94f1052c913276dbcb"
+    },
+    {
+      "route": "/api/receipts?after=7000&limit=1000",
+      "body_sha256": "39684b62eb0985f6f9bfdfdfc5f160660f237b5b9a481de3be4a6a29ef329528",
+      "date": "Sat, 05 Dec 2026 06:45:36 GMT",
+      "first": 7001,
+      "last": 8000,
+      "final_hash": "7592c1f94b0b0fb0302bf139458147fd168359449a03246ca7e1c7002c6dd915"
+    },
+    {
+      "route": "/api/receipts?after=8000&limit=1000",
+      "body_sha256": "38bd83333d645bc5819625c57cee7d764ca4a04b7107e53772c7c6ca109b2107",
+      "date": "Sat, 05 Dec 2026 06:45:36 GMT",
+      "first": 8001,
+      "last": 9000,
+      "final_hash": "f169b6af6f367360d848b332f666582d86e7a65c4ec52de5de5e489b0bfca3cc"
+    },
+    {
+      "route": "/api/receipts?after=9000&limit=1000",
+      "body_sha256": "899dd7db3a01cca480f5d766e609e504adae43c348e77b54a9a0d26a37d137a4",
+      "date": "Sat, 05 Dec 2026 06:45:40 GMT",
+      "first": 9001,
+      "last": 10000,
+      "final_hash": "1cb7049678f23edd397d8c72d3a4835fd718d7eaa54f06785699b1cd8e1b5a2a"
+    },
+    {
+      "route": "/api/receipts?after=10000&limit=1000",
+      "body_sha256": "5bf0666a9fd1e956c34146c0905dea7c9e87c5d8e0a3b6b0e3253e3728badb6f",
+      "date": "Sat, 05 Dec 2026 06:45:40 GMT",
+      "first": 10001,
+      "last": 11000,
+      "final_hash": "649bbe312df365a0b174a47b25b8b43ad1909998960cbe07c54b6a7fc1db0999"
+    },
+    {
+      "route": "/api/receipts?after=11000&limit=1000",
+      "body_sha256": "fb3dd4fef83ea2a4a61f9db12f9df2d68badb6d1e0511d347722c62cdbf9cb7a",
+      "date": "Sat, 05 Dec 2026 06:45:40 GMT",
+      "first": 11001,
+      "last": 12000,
+      "final_hash": "5ecac890094fcf49a68ca1426035166eb09a6d2f7ffbfc39a50c5a058dfe7218"
+    },
+    {
+      "route": "/api/receipts?after=12000&limit=1000",
+      "body_sha256": "5438dd46ca43d5bc44382af6e1ec53d5a7a82b3ece42e98054811ca8031188a9",
+      "date": "Sat, 05 Dec 2026 06:45:43 GMT",
+      "first": 12001,
+      "last": 13000,
+      "final_hash": "64b35167941fb9ec5f94b836497c3b71de21d15d8b78b5c3a10cb1532888a3ee"
+    },
+    {
+      "route": "/api/receipts?after=13000&limit=1000",
+      "body_sha256": "489f84a2be13d24d2d7e7aad5ca8362282d2eb3ca1c3ab6deb07e579bfb4b434",
+      "date": "Sat, 05 Dec 2026 06:45:43 GMT",
+      "first": 13001,
+      "last": 14000,
+      "final_hash": "a35715a7bca96401cd0e9929e715629d40492d3edb1c95e887e9abdc3bc412b8"
+    },
+    {
+      "route": "/api/receipts?after=14000&limit=1000",
+      "body_sha256": "fc0a812c61de0c8c9868874f89f25a48e93fa5a78e2a9fcd1d593be7637b637a",
+      "date": "Sat, 05 Dec 2026 06:45:43 GMT",
+      "first": 14001,
+      "last": 15000,
+      "final_hash": "b0f27a49ae737c7bdd9a2f5232dd0ab760635a855d9209455515aca2b66185b7"
+    },
+    {
+      "route": "/api/receipts?after=15000&limit=1000",
+      "body_sha256": "cc45dcc143c84f9b81ea545f7fa2ceda6b8b9678376d6565c1a1fb79594b12e9",
+      "date": "Sat, 05 Dec 2026 06:45:46 GMT",
+      "first": 15001,
+      "last": 16000,
+      "final_hash": "86df33cf62326bef962d01ddf4cc57853a6409f3407f3dd3d1403321b4e78e40"
+    },
+    {
+      "route": "/api/receipts?after=16000&limit=1000",
+      "body_sha256": "f329ded24ae0433754a1570e2870f784e2b782619e94f86e6992dcd23638ac2b",
+      "date": "Sat, 05 Dec 2026 06:45:46 GMT",
+      "first": 16001,
+      "last": 17000,
+      "final_hash": "3116f0e458a278f78f3b364a80c3f147df56d66132916544d0c163944e2dbf33"
+    },
+    {
+      "route": "/api/receipts?after=17000&limit=1000",
+      "body_sha256": "17fc4a745f85d211ea1d53a90f36a2aceef01264a46659b236558e1247c2b309",
+      "date": "Sat, 05 Dec 2026 06:45:46 GMT",
+      "first": 17001,
+      "last": 18000,
+      "final_hash": "df97ffa9d0bd6412abba81c430b84922dd72bb13adaf04fddad5cef86177388a"
+    },
+    {
+      "route": "/api/receipts?after=18000&limit=1000",
+      "body_sha256": "ce6b1fc55342b0e522dbaa9751f081696d608e7dbf169c7a5fa2e546c20b1f60",
+      "date": "Sat, 05 Dec 2026 06:45:50 GMT",
+      "first": 18001,
+      "last": 19000,
+      "final_hash": "ec17ad059b73b215b1500e0c7ca00acbc8996268f69a5a1b36f69433dfbd346b"
+    },
+    {
+      "route": "/api/receipts?after=19000&limit=1000",
+      "body_sha256": "e7d402033af1da32c3945ad9a7f83005b3126cd0f81b0b6d0f4b83d711bf371a",
+      "date": "Sat, 05 Dec 2026 06:45:50 GMT",
+      "first": 19001,
+      "last": 20000,
+      "final_hash": "5d86bfeefcaa3d185c903d79771e7782ea3a29b89aacc442cbb9139c16e4db85"
+    },
+    {
+      "route": "/api/receipts?after=20000&limit=1000",
+      "body_sha256": "9ca34f402d59367b5313b0732849c5e7306e0ef21d39e1c360de92e00d647fae",
+      "date": "Sat, 05 Dec 2026 06:45:50 GMT",
+      "first": 20001,
+      "last": 21000,
+      "final_hash": "5b57a33529d33c6643db9c89f4c70ce625c8650fd58ac15072b144e15e18152e"
+    },
+    {
+      "route": "/api/receipts?after=21000&limit=1000",
+      "body_sha256": "a8d5738934eeb9552cc879d03282023251cad06f82e17010cc1d837a4631f114",
+      "date": "Sat, 05 Dec 2026 06:45:55 GMT",
+      "first": 21001,
+      "last": 22000,
+      "final_hash": "0816a2b9f6023a321321b83f021ac04aeffb8c2f85e70ccf37eb67dea01557fe"
+    },
+    {
+      "route": "/api/receipts?after=22000&limit=1000",
+      "body_sha256": "432e4ee4c0ea58150c43d60a873feb6278b18f39a0305d129051a967e6656924",
+      "date": "Sat, 05 Dec 2026 06:45:55 GMT",
+      "first": 22001,
+      "last": 23000,
+      "final_hash": "e3e7f98b5f854a6f0ca1beb2e983ef40064a3b4043822cd89c1ada41903ef461"
+    },
+    {
+      "route": "/api/receipts?after=23000&limit=1000",
+      "body_sha256": "97bcfce72c38c03605e35adc923ef7bff796a7947211bbca55fb9188ce8df9ca",
+      "date": "Sat, 05 Dec 2026 06:45:54 GMT",
+      "first": 23001,
+      "last": 24000,
+      "final_hash": "b715f21746891bd0f9e9e22e9fea517579b086ab0088432b3a6c69ccc89564bb"
+    },
+    {
+      "route": "/api/receipts?after=24000&limit=1000",
+      "body_sha256": "f20a773e9d4fdc5019c6918efa63445ccafa7b4c8984407e4034ebfccf626020",
+      "date": "Sat, 05 Dec 2026 06:45:58 GMT",
+      "first": 24001,
+      "last": 25000,
+      "final_hash": "fe766ecf4309190fbcac2436e35304dfbc50a3636cd2f9a2a1ccf46999748651"
+    },
+    {
+      "route": "/api/receipts?after=25000&limit=1000",
+      "body_sha256": "9e9f667e5bb6c4a06fa8d41e174af0b78899037b1cffeb17be3f99b17da1fe69",
+      "date": "Sat, 05 Dec 2026 06:45:59 GMT",
+      "first": 25001,
+      "last": 26000,
+      "final_hash": "bb673d6ad2efc00aacad655f01fae970705521965498a46e44dd3e15ac457390"
+    },
+    {
+      "route": "/api/receipts?after=26000&limit=1000",
+      "body_sha256": "43ff2d9fd5ae0b627d3ca9ad5700935aaafdad48291a14e0006f924d84defc7d",
+      "date": "Sat, 05 Dec 2026 06:45:58 GMT",
+      "first": 26001,
+      "last": 27000,
+      "final_hash": "4ab9fecbda7cc2c6be6d86b4d02c60ce3ee71d26eb0ac88b7bb779ff6333671d"
+    },
+    {
+      "route": "/api/receipts?after=27000&limit=1000",
+      "body_sha256": "ca4c8375a43195b393178fe5aec8ed1b288ba32219566e847b1219fbb9bb33ae",
+      "date": "Sat, 05 Dec 2026 06:46:03 GMT",
+      "first": 27001,
+      "last": 28000,
+      "final_hash": "76fd1d508043c01987595f7e3630122e36879dca2ea33b7745cf5c63e16a1997"
+    },
+    {
+      "route": "/api/receipts?after=28000&limit=1000",
+      "body_sha256": "79bc33dad66285ac8908c56670ad9cbce237592a1a12723dcfe9595608c07fdd",
+      "date": "Sat, 05 Dec 2026 06:46:03 GMT",
+      "first": 28001,
+      "last": 29000,
+      "final_hash": "95d8d1f8e8a12376e9a23588537c5a210e86420eef1a856198e6bcce4c785e9a"
+    },
+    {
+      "route": "/api/receipts?after=29000&limit=1000",
+      "body_sha256": "270c3980d194458806fd9a3d85721ea5bf1d0a601b91b81cd8cd45d94fd29522",
+      "date": "Sat, 05 Dec 2026 06:46:03 GMT",
+      "first": 29001,
+      "last": 30000,
+      "final_hash": "43cc8154787fc33015a8fb930bef3ee18b7d49caa5b80eaa6bc127e64fa08352"
+    },
+    {
+      "route": "/api/receipts?after=30000&limit=1000",
+      "body_sha256": "c921aa14432e6274e1ca627cb406bda904fe4a0bacde250e785fc6f2f3757d52",
+      "date": "Sat, 05 Dec 2026 06:46:08 GMT",
+      "first": 30001,
+      "last": 31000,
+      "final_hash": "1c31c271adc95f0c3f1408477221d5752619be765cd173d4202e33a1e033a832"
+    },
+    {
+      "route": "/api/receipts?after=31000&limit=1000",
+      "body_sha256": "4b0f5de52605808a1a9f946ede1b25b4fc16319db5dbf3ec42a7853906e2b3e0",
+      "date": "Sat, 05 Dec 2026 06:46:07 GMT",
+      "first": 31001,
+      "last": 32000,
+      "final_hash": "7a40d1ad649b0cc491c5d03147ba38a02bcd138b22271df3d38c68121aec784a"
+    },
+    {
+      "route": "/api/receipts?after=32000&limit=1000",
+      "body_sha256": "a1154ccb28fa304f74707e7af6e5db13be486b2b4735898a9c367cea64cef71c",
+      "date": "Sat, 05 Dec 2026 06:46:07 GMT",
+      "first": 32001,
+      "last": 33000,
+      "final_hash": "25fa58d50d61b322e791e8c39bd34becd3b66f8ca1a39001f79234eb2823cf51"
+    },
+    {
+      "route": "/api/receipts?after=33000&limit=1000",
+      "body_sha256": "ef24fbd3c9fd0a163338a7478ecd714de9c423333d5db6e1ecf28c4e3f892eda",
+      "date": "Sat, 05 Dec 2026 06:46:10 GMT",
+      "first": 33001,
+      "last": 34000,
+      "final_hash": "fc30e639cc2445fe315191504f2441623337d7af9df3f6b1a0d311204359a7ea"
+    },
+    {
+      "route": "/api/receipts?after=34000&limit=1000",
+      "body_sha256": "c630dbf5f8fc2774fefbbb86dbaad18d40fb86acddcdd63c2a29d8234c514a06",
+      "date": "Sat, 05 Dec 2026 06:46:10 GMT",
+      "first": 34001,
+      "last": 35000,
+      "final_hash": "3a710f24e46e051a2e474514d8f7be00a89b9b9c24984e338a2963d0bc590ca5"
+    },
+    {
+      "route": "/api/receipts?after=35000&limit=1000",
+      "body_sha256": "0e0e2b35ffb95112cbe1bddc642c066f297228c5899cdf98b3b50a9bbf1bd39a",
+      "date": "Sat, 05 Dec 2026 06:46:10 GMT",
+      "first": 35001,
+      "last": 35215,
+      "final_hash": "b1332f5428d93db193efcb0002e0de0a55c360ac6d1ec25a735561c0e7c6c0cd"
+    }
+  ],
+  "source_comment": "The official lint accepts and refutes a reduction step at the same proofs/<id>.lean. The canonical parent R48 and independently unsolved sibling H2 are separate from H1.",
+  "existing_publisher_request": {
+    "commit": "e35a3c93284ff4ffbcdafd125cdb357e8dfef850",
+    "path": "verification/oma-publication/ready.json"
+  },
+  "verified_proof_commit": "3700edde381e9405433f18358ab514734c1f33bf",
+  "verified_source_sha256": "01583e0dd50356646c12256d7df72e5eae783c0bf3a3aa79b5490892d53d8e03"
+}
