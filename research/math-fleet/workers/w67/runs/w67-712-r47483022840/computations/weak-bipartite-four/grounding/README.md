@@ -1,0 +1,3 @@
+# Four-point sample certificate in Lean
+
+The compact integer replay checks 28,341 positive supports and 7,668 coverage nodes. Run `node compact-replay.cjs compact.json.gz` to check the input and `node materialize.cjs compact.json.gz out` to materialize 828 Lean modules (17,219,652 source bytes). The dependency index records the exact generated sources. The expected Git blob SHA of the final generated module is `9d62202ae1dfab290b8c17b03b6b9c3bd13d0a61`. Its exports are FleetHelpers.FourCoverGround.verified and FleetHelpers.FourCoverGround.upper. The eight-cone pilot is queued in pinned Lean run 47572423743. The full generated Lean corpus awaits kernel verification. The native matrix replay and the cut application are in the parent directory.
