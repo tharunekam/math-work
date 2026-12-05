@@ -1,0 +1,134 @@
+name: W28 native auxiliary Lean kernel checks
+on:
+  push:
+    branches: [research/math-fleet/w28]
+    paths:
+      - '.github/workflows/w28-erdos50-native-auxiliaries.yml'
+      - 'research/math-fleet/workers/w28/erdos50/verifier/native_auxiliary.py'
+      - 'research/math-fleet/workers/w28/erdos50/verifier/native-auxiliary-manifest.json'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 240
+    env:
+      VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+    steps:
+      - name: Check out the exact source, independent goals and verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w28/erdos50/verifier/
+            /research/math-fleet/workers/w28/erdos50/candidates/
+      - name: Read the public W28 status
+        continue-on-error: true
+        run: python3 -I evidence/research/math-fleet/workers/w28/erdos50/verifier/public_status.py
+      - name: Archive the public records
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-live-public-records
+          path: site-results/
+          if-no-files-found: warn
+      - name: Validate seven source and expected-goal identities
+        run: python3 -I "$VERIFIER/native_auxiliary.py" prepare
+      - name: Check out the pinned formal environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the native arm64 compiler and pinned Mathlib cache
+        id: restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p native-results/environment
+          test "$(uname -m)" = arm64
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/w28-lean-arm64.tar.zst"
+          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
+          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$tarball"
+          toolbin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          printf '%s\n' "$toolbin" >> "$GITHUB_PATH"
+          export PATH="$toolbin:$PATH"
+          (cd formal && lean --version) | tee native-results/environment/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 native-results/environment/lean-version.txt
+          (cd formal && lake exe cache get) > native-results/environment/cache.log 2>&1 || (cd formal && lake exe cache get) >> native-results/environment/cache.log 2>&1
+      - name: Compile each original source, independent goal and guarded axiom audit
+        id: batch
+        run: python3 -I "$VERIFIER/native_auxiliary.py" check
+      - name: Summarize all seven outcomes
+        if: always()
+        env:
+          W28_RESTORE_OUTCOME: ${{ steps.restore.outcome }}
+          W28_BATCH_OUTCOME: ${{ steps.batch.outcome }}
+        run: python3 -I "$VERIFIER/native_auxiliary.py" report
+      - name: Archive the batch result and toolchain logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-native-auxiliary-summary
+          path: |
+            native-results/summary.json
+            native-results/environment/
+          if-no-files-found: warn
+      - name: Archive ReviewedPacket receipt and Lean logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-native-ReviewedPacket
+          path: native-results/ReviewedPacket/
+          if-no-files-found: warn
+      - name: Archive FiveSupportActual receipt and Lean logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-native-FiveSupportActual
+          path: native-results/FiveSupportActual/
+          if-no-files-found: warn
+      - name: Archive RankCompanionLimitTilt receipt and Lean logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-native-RankCompanionLimitTilt
+          path: native-results/RankCompanionLimitTilt/
+          if-no-files-found: warn
+      - name: Archive SharpSixReal receipt and Lean logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-native-SharpSixReal
+          path: native-results/SharpSixReal/
+          if-no-files-found: warn
+      - name: Archive OrderedEuler receipt and Lean logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-native-OrderedEuler
+          path: native-results/OrderedEuler/
+          if-no-files-found: warn
+      - name: Archive SharpRationalRank receipt and Lean logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-native-SharpRationalRank
+          path: native-results/SharpRationalRank/
+          if-no-files-found: warn
+      - name: Archive SharpTotientRank receipt and Lean logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-native-SharpTotientRank
+          path: native-results/SharpTotientRank/
+          if-no-files-found: warn
