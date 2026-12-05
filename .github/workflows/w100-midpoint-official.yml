@@ -13,16 +13,16 @@ jobs:
     timeout-minutes: 85
     env:
       PROBLEM: arxiv-2609.07551
-      SOURCE: research/math-fleet/workers/w100/midpoint-kernel/candidate/kernel-protected/arxiv-2609.07551.lean
+      SOURCE: research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: dbda32fdea149de14295e0e7460dc37ae9b02b64
+          ref: efe3213b1b50f43839b43ab7dc9281e75f6dda82
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w100/midpoint-kernel/candidate/kernel-protected/arxiv-2609.07551.lean
+            /research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
             /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -64,9 +64,9 @@ jobs:
               measured[path] = {"git_blob": got, "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
           pathlib.Path("../results/upstream-inputs.json").write_text(json.dumps(measured, indent=2) + "\n")
           PY
-          echo "9ee34099ebb106cd0a57dacb98c20aa7f541d0b861a6e510205d587da4aa385e  proofs/$PROBLEM.lean" | sha256sum -c -
+          echo "d9e1a10605d4cb0739713ec60be6aec48caf1e33eadf636eadd1cc26ca6e99a8  proofs/$PROBLEM.lean" | sha256sum -c -
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
-          test "$(wc -c < "proofs/$PROBLEM.lean")" -eq 1305504
+          test "$(wc -c < "proofs/$PROBLEM.lean")" -eq 1308471
           set +e
           bash tools/check.sh "proofs/$PROBLEM.lean" ../results/ordinary.json
           rc=$?
@@ -99,7 +99,7 @@ jobs:
           set -euo pipefail
           export OMA_FC="$PWD/formal"
           cd canonical
-          printf '%s %s\n' "$PROBLEM" 1275 >> tools/large_proofs.txt
+          printf '%s %s\n' "$PROBLEM" 1278 >> tools/large_proofs.txt
           test "$(git diff --name-only)" = tools/large_proofs.txt
           git diff -- tools/large_proofs.txt > ../results/proposed-owner-allowance.patch
           python3 -I tools/lint.py "proofs/$PROBLEM.lean" data/catalog.json > ../results/proposed-lint.json
