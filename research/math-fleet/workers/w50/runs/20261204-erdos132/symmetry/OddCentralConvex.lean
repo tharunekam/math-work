@@ -28,8 +28,15 @@ theorem near_convex_odd_of_inputs (altman : H1) (rigidity : H3) (A C : Finset Pl
     have heq : o-z+o = o+o-z := by abel
     rw [heq]
     exact symm z hz
-  exact odd_of_convex_erase altman rigidity A o oa m (by omega) (by omega)
-    (Erdos132.AntipodalHull.erase_center_convex A C o reflection oa inside position (by omega) near)
+  have vertices := Erdos132.AntipodalHull.erase_center_convex A C o reflection oa inside position
+    (by omega) near
+  refine odd_of_convex_erase altman rigidity A o oa m (by omega) (by omega) ?_
+  intro v hv h
+  apply vertices v (Finset.mem_erase.mpr (Finset.mem_erase.mp hv))
+  refine convexHull_mono ?_ h
+  intro z hz
+  obtain ⟨zv,zo⟩ := Finset.mem_erase.mp hz
+  exact Finset.mem_erase.mpr ⟨zv,Finset.mem_erase.mpr (Finset.mem_erase.mp zo)⟩
 
 end Erdos132.CentralSaturation
 
