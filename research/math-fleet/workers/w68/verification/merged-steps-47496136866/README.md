@@ -1,0 +1,3 @@
+# Replay of two merged reduction steps
+
+The official checker accepted the exact files from [Lonely Runner PR 178105](https://github.com/lefttosolve2/open-math-agents/pull/178105) and [Erdős 1 PR 178562](https://github.com/lefttosolve2/open-math-agents/pull/178562). Both lint processes, both checker processes and both independent verdict audits exited zero. The preceding archive commit correctly contains the Erdős 1 file. Its commit message mistakenly called the second result A114786. [Raw commands and outputs](replay-receipt.json) · [Hosted checker](https://github.com/tharunekam/math-work/actions/runs/47496136866)
