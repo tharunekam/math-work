@@ -1,0 +1,11 @@
+# Even-degree descent and the missing-order criterion
+
+A finite simple j-regular graph contains a spanning k-regular subgraph for each even k≤j when j is even. This is the classical even-factor consequence of Petersen's theorem. The proof here uses the half-edge matching formulation already used for the spanning-factor work.
+
+Consider a partition into cut sides S,T and the remaining components. For each component C the number of edges from C to S has the same parity as its number of edges to T, since the sum of the original degrees in C and the number of internal half-edges are both even. A constant even prescribed degree contributes no further parity term. Each odd component therefore uses at least one edge to each side. With q odd components and e edges between S and T, one has both q+e≤j|S| and q+e≤j|T|. These bounds give q+e+k|T|≤k|S|+j|T|, precisely the normalized Tutte inequality. This proof covers zero desired degree, empty cuts, disconnected graphs and arbitrary finite enumerations.
+
+RegularDescent.lean proves this cut inequality for the actual half-edge gadget. In particular the component weights include the actual list of pending T half-edges. They come from the original endpoints and canonical quotient classes. The argument that an invariant collection of oriented half-edges has even size uses the reversal involution and has been kernel checked. The complete local receipt covers nine Lean modules and their axiom reports.
+
+For the missing-order question, consider an even k and an order N≥(k+c+1)² that admits no quadrilateral-free k-regular graph. Set j=2⌊(⌊√N⌋−c−1)/2⌋. Then j≥k, N lies between (j+c+1)² and (j+c+3)², and a quadrilateral-free j-regular graph on N would descend to the forbidden degree k. Thus the same excluded order gives a witness in its prescribed band. The exact arithmetic implication, including quantifiers, has passed Lean in MissingTail.lean.
+
+GraphEvenFactor.lean connects the checked cuts to Mathlib's Tutte theorem and the spanning subgraph. GraphOrderTail.lean instantiates the order equivalence with actual finite graphs. Their native Mathlib integration is scheduled with the other graph modules. Existence of a missing order for arbitrarily large degrees remains open.
