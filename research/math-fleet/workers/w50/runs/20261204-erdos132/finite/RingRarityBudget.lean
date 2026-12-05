@@ -1,4 +1,4 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Ring
 
@@ -16,7 +16,7 @@ theorem cross_capacity {X Y : Type*} [DecidableEq Y] (S : Finset X) (length : X 
   calc
     S.card = ∑ d ∈ S.image length, (S.filter (fun p => length p=d)).card :=
       card_eq_sum_card_image length S
-    _ ≤ ∑ _d ∈ S.image length, k := sum_le_sum bound
+    _ ≤ ∑ _d ∈ S.image length, k := Finset.sum_le_sum bound
     _ = _ := by simp [Nat.mul_comm]
 
 /-- Every cross length is either rare or is present between two inner sites. -/
@@ -58,8 +58,10 @@ theorem order_gaps {n m : ℕ} (larger : m<n) (positive : 0<m) (notDiv : ¬m ∣
     rw [←nb,Nat.mul_comm g 2] at product
     omega
   refine ⟨twice,?_⟩
-  rw [nb,Nat.mul_comm 3 g]
-  exact Nat.mul_le_mul_left g b3
+  calc
+    3*(n.gcd m) = g*3 := Nat.mul_comm 3 g
+    _ ≤ g*b := Nat.mul_le_mul_left g b3
+    _ = n := nb.symm
 
 theorem coverage_lower {n m C : ℕ} (larger : m<n) (positive : 0<m) (notDiv : ¬m ∣ n)
     (capacity : n*m ≤ 2*(n.gcd m)*C) : n ≤ C ∧ 3*m ≤ 2*C := by

@@ -7,7 +7,7 @@ namespace Erdos132.RingChordSpectrum
 open Finset
 open scoped Classical
 
-private noncomputable def rootFintype (m : ℕ) [NeZero m] : Fintype (rootsOfUnity m ℂ) :=
+@[instance_reducible] private noncomputable def rootFintype (m : ℕ) [NeZero m] : Fintype (rootsOfUnity m ℂ) :=
   Fintype.ofFinite _
 
 attribute [local instance] rootFintype
@@ -35,7 +35,7 @@ except possibly the single real phase -1. This gives the usual floor(m/2)
 bound on an arbitrary inversion-invariant observable. -/
 theorem twice_card {Y : Type*} [DecidableEq Y] {m : ℕ} [NeZero m] (f : ℂˣ → Y)
     (symmetry : ∀ p ∈ offsets m, f ((p : ℂˣ)⁻¹) = f (p : ℂˣ)) :
-    2 * ((offsets m).image (fun p => f (p : ℂˣ))).card ≤ m := by
+    2 * ((offsets m).image (fun p : rootsOfUnity m ℂ => f (p : ℂˣ))).card ≤ m := by
   classical
   let S := offsets m
   let val : rootsOfUnity m ℂ → Y := fun p => f (p : ℂˣ)
@@ -71,13 +71,16 @@ theorem twice_card {Y : Type*} [DecidableEq Y] {m : ℕ} [NeZero m] (f : ℂˣ �
       have count := Finset.card_le_card sub
       change 2 ≤ F.card + (if val p = exceptional then 1 else 0)
       simpa [he,different] using count
-  have total := Finset.sum_le_sum fiber
   have partition : S.card = ∑ d ∈ D, (S.filter (fun p => val p = d)).card :=
     Finset.card_eq_sum_card_image val S
   have extra : (∑ d ∈ D, (if d = exceptional then 1 else 0 : ℕ)) ≤ 1 := by
     by_cases h : exceptional ∈ D <;> simp [h]
   have mass : D.card*2 ≤ S.card + (∑ d ∈ D, (if d = exceptional then 1 else 0 : ℕ)) := by
-    simpa only [Finset.sum_const, nsmul_eq_mul, Finset.sum_add_distrib, ← partition] using total
+    calc
+      _ = ∑ _d ∈ D, (2 : ℕ) := by simp
+      _ ≤ ∑ d ∈ D, ((S.filter (fun p => val p=d)).card+(if d=exceptional then 1 else 0)) :=
+        Finset.sum_le_sum fiber
+      _ = _ := by rw [Finset.sum_add_distrib,← partition]
   have mcard : Fintype.card (rootsOfUnity m ℂ) = m := by
     simpa only [← Nat.card_eq_fintype_card] using Complex.card_rootsOfUnity m
   have ssize : S.card = m - 1 := by

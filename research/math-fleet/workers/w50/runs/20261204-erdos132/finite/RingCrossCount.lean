@@ -16,7 +16,7 @@ theorem unit_direction {n m : ℕ} [NeZero n] [NeZero m] {t : ℂ} (ht : ‖t‖
   have a := Complex.norm_eq_one_of_mem_rootsOfUnity p.1.property
   have b := Complex.norm_eq_one_of_mem_rootsOfUnity p.2.property
   have h : ‖direction t p‖=1 := by
-    simp [direction,angle,Units.val_div_eq_div_val,norm_div,norm_mul,ht,a,b]
+    simp [direction,angle,Units.val_div_eq_div_val,ht,a,b]
   have q := Complex.normSq_eq_norm_sq (direction t p)
   rw [h,Complex.normSq_apply] at q
   nlinarith only [q]
@@ -35,8 +35,8 @@ theorem one_direction {n m : ℕ} [NeZero n] [NeZero m] (S : Finset (Pair n m))
       simpa [angle] using congrArg (fun v : ℂˣ => v*(p.val.2 : ℂˣ)) q⟩
     have inj : Function.Injective put := by
       intro p q h
-      exact Subtype.ext (congrArg Subtype.val h)
-    letI : Finite F := by dsimp [F,Fiber]; infer_instance
+      exact Subtype.ext (congrArg (fun z : F => z.val) h)
+    let _ : Finite F := by dsimp [F,Fiber]; infer_instance
     have small := Nat.card_le_card_of_injective put inj
     have bound : Nat.card F ≤ n.gcd m := phase_bound (angle base)
     change D.card ≤ n.gcd m
