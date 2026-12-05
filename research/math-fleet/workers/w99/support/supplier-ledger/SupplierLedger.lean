@@ -19,7 +19,7 @@ def stripped : Finset ℕ := {5,7,11,13,19}
 theorem peel_five {a : ℕ} {P : Finset ℕ}
     (hsmall : stripped ⊆ P)
     (E : (2^a+1)*256*(∏ p ∈ P, (p + 1)) = 2^(a+1)*243*(∏ p ∈ P,p)) :
-    2^16*(2^a+1)*(∏ q ∈ P \ stripped,q+1) =
+    2^16*(2^a+1)*(∏ q ∈ P \ stripped, (q + 1)) =
       2^a*73359*(∏ q ∈ P \ stripped,q) := by
   let S := P \ stripped
   have hD1 : ∏ p ∈ stripped, (p+1) = 161280 := by
