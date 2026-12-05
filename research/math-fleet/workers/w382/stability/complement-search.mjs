@@ -57,7 +57,7 @@ function coverDecision(edges,limit,save=false,budget=2000000){
   }
   return {result,stats:{nodes,leaves,maxDepth,packed,empty}};
 }
-function enumerateOutside(edges,missingLimit,saveWords=true){
+function enumerateOutside(edges,missingLimit,saveWords=true,shardBits=0,part=0){
   const bits=Array.from({length:50},(_,i)=>1n<<BigInt(i)),all=(1n<<50n)-1n;
   const initial=edges.map(e=>({id:e.id,sites:e.sites,mask:e.sites.reduce((m,i)=>m|bits[i],0n)}));
   let nodes=0,leaves=0,solutions=0;const out=[];
@@ -87,7 +87,12 @@ function enumerateOutside(edges,missingLimit,saveWords=true){
     reduced.sort((a,b)=>a.sites.length-b.sites.length);
     walk(reduced,left,gone,keep|b);
   }
-  walk(initial,missingLimit,0n,0n);
+  if(!Number.isInteger(shardBits)||shardBits<0||shardBits>20||!Number.isInteger(part)||part<0||part>=2**shardBits)throw Error("invalid high-bit shard");
+  const shift=50-shardBits,keep=BigInt(part)<<BigInt(shift),assigned=((1n<<BigInt(shardBits))-1n)<<BigInt(shift),gone=assigned^keep;
+  let absent=0;for(const b of bits)if(gone&b)absent++;
+  const reduced=initial.filter(r=>!(r.mask&gone)).map(r=>({id:r.id,sites:r.sites.filter(i=>!(bits[i]&keep)),mask:r.mask&~keep}));
+  reduced.sort((a,b)=>a.sites.length-b.sites.length);
+  if(absent<=missingLimit)walk(reduced,missingLimit-absent,gone,keep);
   if(saveWords){out.sort((a,b)=>a-b);if(out.some((x,i)=>i&&x===out[i-1]))throw Error("duplicate mask");}
   return {nodes,leaves,solutions,out};
 }
@@ -147,15 +152,16 @@ function fastCompletion(word,g){
   const best=free.filter(i=>i<32?(bestLo&(1<<i)):(bestHi&(1<<(i-32)))).sort((a,b)=>a-b);
   return {largest,best,nodes,unforced:free.length};
 }
-const size=Number(process.argv[2]),output=process.argv[3];
-if(!Number.isInteger(size)||size<1||size>33||!output)throw Error("usage: node complement-search.mjs POPULATION OUTPUT.json");
+const size=Number(process.argv[2]),output=process.argv[3],shardBits=Number(process.argv[4]??0),part=Number(process.argv[5]??0);
+if(!Number.isInteger(size)||size<1||size>33||!output)throw Error("usage: node complement-search.mjs POPULATION OUTPUT.json [HIGH_BITS PART]");
 const physical=physicalGeometry(witness,external),shape=fastWitnessGeometry(physical);
 const edges=physical.all.filter(r=>!r.w.length).map(r=>({id:r.id,sites:r.o}));
 if(edges.length!==161||replayOutside(evidence.tree,edges,16)!==2941)throw Error("complement rank certificate");
-const classified=enumerateOutside(edges,50-size),hist={},attain=[];
+const classified=enumerateOutside(edges,50-size,true,shardBits,part),hist={},attain=[];
 let top=-1,steps=0;
 const hash=createHash("sha256");
 for(const m of classified.out){
+  if(Math.floor(m/2**(50-shardBits))!==part)throw Error("mask escaped its shard");
   hash.update(String(m)+"\n");
   const result=fastCompletion(m,shape);
   hist[result.largest]=(hist[result.largest]||0)+1;
@@ -170,5 +176,7 @@ for(const [m,spots] of attain){
 const result={outside:size,masks:classified.solutions,classification_nodes:classified.nodes,
   decimal_catalogue_sha256:hash.digest("hex"),maximum_inside_witness:top,maximum_total:size+top,
   extension_histogram:hist,extension_nodes:steps,attaining_extensions:attain};
+if(shardBits){result.shard_bits=shardBits;result.part=part;}
+if(!classified.solutions){result.maximum_inside_witness=null;result.maximum_total=null;}
 writeFileSync(output,JSON.stringify(result,null,2)+"\n");
 console.log(JSON.stringify({outside:size,masks:classified.solutions,maximum_total:size+top}));
