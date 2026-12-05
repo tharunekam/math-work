@@ -23,6 +23,7 @@ int last_bit(Bits b) { auto high=static_cast<std::uint64_t>(b>>64); return high 
 class Families {
     static constexpr int vertices = 8;
     const int facets, exposed_limit, exposed_floor, cell_vertices;
+    const bool rank_cut;
     std::vector<int> tops, triangles, active;
     std::array<std::vector<int>,70> cofaces{};
     std::array<Bits,70> boundary{};
@@ -46,6 +47,8 @@ class Families {
         ++visits;
         int left = facets - static_cast<int>(active.size());
         if (count_bits(once) > exposed_limit + cell_vertices*left) return;
+        // Every added simplex can promote at most cell_vertices singleton ridges to shared.
+        if (rank_cut && count_bits(shared) + cell_vertices*left < facets + 10) return;
         if (!left) {
             if (count_bits(once) >= exposed_floor && count_bits(once) <= exposed_limit && independent(once)) {
                 ++emitted;
@@ -105,7 +108,7 @@ class Families {
         }
     }
 public:
-    Families(int count, int limit, int floor, int k) : facets(count), exposed_limit(limit), exposed_floor(floor), cell_vertices(k) {
+    Families(int count, int limit, int floor, int k, bool filter_rank) : facets(count), exposed_limit(limit), exposed_floor(floor), cell_vertices(k), rank_cut(filter_rank) {
         for (int mask=0; mask<(1<<vertices); ++mask) {
             if (__builtin_popcount(static_cast<unsigned>(mask)) == cell_vertices) tops.push_back(mask);
             if (__builtin_popcount(static_cast<unsigned>(mask)) == cell_vertices-1) triangles.push_back(mask);
@@ -128,8 +131,12 @@ public:
 
 int main(int argc, char** argv) {
     int k = 4;
-    if (argc >= 2 && std::string_view(argv[1]) == "--five-vertex-cells") {
-        k = 5;
+    bool rank_cut = false;
+    while (argc >= 2 && std::string_view(argv[1]).substr(0, 2) == "--") {
+        std::string_view flag(argv[1]);
+        if (flag == "--five-vertex-cells") k = 5;
+        else if (flag == "--rank-cutoff") rank_cut = true;
+        else return 2;
         --argc;
         ++argv;
     }
@@ -138,5 +145,5 @@ int main(int argc, char** argv) {
     int upper = std::atoi(argv[argc == 2 ? 1 : 2]);
     int lower = argc == 4 ? std::atoi(argv[3]) : 0;
     if (count < 1 || count > 18 || lower < 0 || lower > upper || upper > k*count) return 2;
-    Families(count, upper, lower, k).run();
+    Families(count, upper, lower, k, rank_cut).run();
 }
