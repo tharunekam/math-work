@@ -35,16 +35,20 @@ jobs:
           event=os.environ['GITHUB_SHA']
           action_raw, request_blob=blob('research/agent-operations/w91-planner-request.json',event)
           action=json.loads(action_raw)
-          assert action['track']=='lefttosolve' and action['task']=='Erdos30.erdos_30'
-          assert action['op'] in ['claim','heartbeat','release']
-          assert re.fullmatch(r'w91-erdos30-20261205t0526z', action['run_id'])
+          assert action['track']=='lefttosolve'
+          rules={
+              'Erdos30.erdos_30': ('w91-erdos30-20261205t0526z', {'heartbeat','release'}, '508ec6a61bd3214273b69aa4d5d28b4eb053d0d5', '64238cfd456f6017c3e78dbf0747b44ac0cb435d'),
+              'Erdos1052.erdos_1052.R48.H1': ('w111-publish-goto-20261205t0650z', {'claim','submit','release'}, 'd3913b3b8d3c026ad39bb16233640a14a6f8433b', '03eace2012e8420453fafd4702a0f93d5927b545'),
+          }
+          owner, operations, planner_commit, planner_sha = rules[action['task']]
+          assert action['run_id']==owner and action['op'] in operations
           assert 'now' not in action
           modern=read('git/ref/heads/agent-operations')['object']['sha']
           legacy=read('git/ref/heads/math-fleet-control')['object']['sha']
           state,state_blob=blob('research/agent-operations/CONTROL.json',modern)
           old,old_blob=blob('research/math-fleet/CONTROL.json',legacy)
-          source,source_blob=blob('tools/agent_claims.py','508ec6a61bd3214273b69aa4d5d28b4eb053d0d5')
-          assert source_blob=='64238cfd456f6017c3e78dbf0747b44ac0cb435d'
+          source,source_blob=blob('tools/agent_claims.py',planner_commit)
+          assert source_blob==planner_sha
           action['now']=datetime.datetime.now(datetime.timezone.utc).isoformat()
           for name,raw in [('planner.py',source),('modern.json',state),('legacy.json',old),('action.json',json.dumps(action).encode())]:
               pathlib.Path(name).write_bytes(raw)
