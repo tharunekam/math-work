@@ -5065,7 +5065,7 @@ theorem prime_sq_dvd_of_dvd_sum_two_squares {t p : ℕ}
     p ^ 2 ∣ t := by
   rcases eq_or_ne t 0 with rfl | ht0
   · exact dvd_zero _
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have hmem : p ∈ t.primeFactors := Nat.mem_primeFactors.mpr ⟨hp, h, ht0⟩
   obtain ⟨k, hk⟩ := Nat.eq_sq_add_sq_iff.mp ht p hmem hmod
   have hpos : 1 ≤ padicValNat p t := one_le_padicValNat_of_dvd ht0 h
@@ -5198,7 +5198,7 @@ theorem squareSieveMask_card_le (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p)
         squareSieveMask_insert_card_le hpP hp hP
       _ ≤ (p ^ 2 - p + 1) * ∏ q ∈ P, (q ^ 2 - q + 1) :=
         Nat.mul_le_mul (squareResidueLocalMask_card_le hp) (ih hP)
-      _ = _ := (Finset.prod_insert hpP).symm
+      _ = _ := by rw [Finset.prod_insert hpP]
 
 end Fleet661
 
@@ -5286,9 +5286,11 @@ theorem not_summable_prime_three_mod_four_reciprocals :
     exact isUnit_one.neg
   obtain ⟨C, hC⟩ := LSeries_residueClass_lower_bound hunit
   have hlin : Tendsto (fun t : ℝ => t * C) (𝓝[>] 0) (𝓝 0) := by
-    simpa only [zero_mul] using
-      ((tendsto_id.mono_left nhdsWithin_le_nhds : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0)).mul
-        (tendsto_const_nhds (x := C)))
+    have hid : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) :=
+      tendsto_id.mono_left nhdsWithin_le_nhds
+    have hconst : Tendsto (fun _ : ℝ => C) (𝓝[>] 0) (𝓝 C) := tendsto_const_nhds
+    have hmul : Tendsto (fun t : ℝ => t*C) (𝓝[>] 0) (𝓝 ((0:ℝ)*C)) := hid.mul hconst
+    simpa only [zero_mul] using hmul
   have hfinal : Tendsto (fun t => (∑' n, F t n) + t*C) (𝓝[>] 0) (𝓝 0) := by
     simpa only [zero_add] using hlim.add hlin
   have hbad : (Nat.totient 4 : ℝ)⁻¹ ≤ 0 := by
@@ -5368,7 +5370,7 @@ theorem squareSieveMask_card_le_real_product (P : Finset ℕ) (hP : ∀ p ∈ P,
       have hne : (p:ℝ) ≠ 0 := by exact_mod_cast (hP p hp).ne_zero
       rw [Nat.cast_add,Nat.cast_sub hle,Nat.cast_pow,Nat.cast_one]
       field_simp
-      <;> ring
+      ring
     _ = _ := by simp only [Finset.prod_mul_distrib,squareSievePeriod,Nat.cast_prod,Nat.cast_pow]
 
 theorem exists_arbitrarily_sparse_sum_two_squares_cover {δ : ℝ} (hδ : 0 < δ) :

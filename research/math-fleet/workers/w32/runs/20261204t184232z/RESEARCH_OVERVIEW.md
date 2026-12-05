@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-05T00:05:23Z.
+Updated: 2026-12-05T00:07:19Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -223,7 +223,7 @@ The complete direct sublinear sieve candidate now includes the prime-square divi
 
 The `research/unequal-modules` directory now contains complete candidate Lean sections for the norm-zero residue count over split primes and their products, growth of the population ratio, and actual disjoint planar tilings with H·T² versus T² points. Their distance count is bounded by the represented numbers up to 2MT². Here H+1 is the number of norm-zero residue pairs modulo M. The analytic counting code is adapted from the credited upstream grid result, with its Apache license and notice. These sections await a combined compiler receipt.
 
-The integrated positive candidate is `research/unequal-candidate/Erdos661Helpers.lean`. Its final theorem supplies exact n versus floor(n/h(n)) masks for arbitrary h tending to infinity and every eventual positive accuracy at the larger-side classical scale. Its dependencies include the finite tile construction, the attributed analytic count, and cardinality trimming. The candidate has no proof placeholders and awaits kernel verification.
+The integrated positive candidate is `research/unequal-candidate/Erdos661Helpers.lean`. Its final theorem supplies exact n versus floor(n/h(n)) masks for arbitrary h tending to infinity and every eventual positive accuracy at the larger-side classical scale. Its dependencies include the finite tile construction, the attributed analytic count, and cardinality trimming. The candidate has no proof placeholders and awaits kernel verification. Independent review checked the interpolation constants, positivity, norm count and both cardinalities. Run 27 on the separate sieve exposed two elaboration errors. Both have been addressed and its strict checker is running again.
 
 ## Remaining research paths
 
