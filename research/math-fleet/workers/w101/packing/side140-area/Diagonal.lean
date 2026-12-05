@@ -64,7 +64,9 @@ private theorem total_mod (f : Nat → Int) (period : ∀ c, f (c+3) = f c)
         total f n c = total f (m+3) c := congrArg (fun k => total f k c) add
         _ = total f m c := total_cycle f period triple m c
         _ = total f (m%3) c := ih m sm
-        _ = total f (n%3) c := by have eq : m%3 = n%3 := by omega; rw [eq]
+        _ = total f (n%3) c := by
+          have eq : m%3 = n%3 := by omega
+          rw [eq]
 
 theorem rectangle_mod (t w h c : Nat) :
     rectangle t w h c = rectangle t (w%3) (h%3) c := by
@@ -84,14 +86,13 @@ theorem tile_score (t k w h c : Nat)
     rectangle t w h c = if k%3=1 then -weight t (c+2) else 0 := by
   rw [rectangle_mod]
   have triple := weight_triple t c
-  rcases shape with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+  rcases shape with ⟨hw,hh⟩ | ⟨hw,hh⟩ <;> rw [hw,hh] <;>
     rcases (show k%3=0 ∨ k%3=1 ∨ k%3=2 by omega) with h0|h1|h2
   all_goals first
     | have j : (k+1)%3=1 := by omega
       simp [rectangle, total, h0, j]
     | have j : (k+1)%3=2 := by omega
-      simp [rectangle, total, h1, j]
-      omega
+      simp [rectangle, total, h1, j] <;> omega
     | have j : (k+1)%3=0 := by omega
       simp [rectangle, total, h2, j]
 
@@ -128,7 +129,7 @@ theorem backwards_eq (f : Nat → Int) (period : ∀ c, f (c+3)=f c) (h c : Nat)
     | zero => simp [backwards,total]
     | succ h =>
       change f c + backwards f (h+1) (c+2) = total f ((h+1)+1) (c+2*(h+1))
-      rw [ih, total_snoc]
+      rw [ih, total_snoc f (h+1) (c+2*(h+1))]
       have a : c+2+2*((h+1)-1) = c+2*(h+1) := by omega
       have b : c+2*(h+1)+(h+1) = c+3*(h+1) := by omega
       rw [a,b,periodic_many f period]
