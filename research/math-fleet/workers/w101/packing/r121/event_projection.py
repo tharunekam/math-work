@@ -42,6 +42,11 @@ def events(side,labels,seconds,workers,geometric=True,hints=None):
     st=solver.solve(model);name=solver.status_name(st)
     if st not in (cp_model.FEASIBLE,cp_model.OPTIMAL):return name,None
     boxes=[(k,solver.value(x[i]),solver.value(y[i]),k+solver.value(rotations[i]),k+1-solver.value(rotations[i])) for i,k in enumerate(labels)]
+    # Project the candidate again outside CP-SAT. Projection feasibility
+    # alone permits intersecting tiles; only a geometry solution is a packing.
+    for u in range(side):
+        assert sum(h for _,x,y,w,h in boxes if x<=u<x+w)==side
+        assert sum(w for _,x,y,w,h in boxes if y<=u<y+h)==side
     if geometric:validate(side,boxes)
     return name,boxes
 
