@@ -1,19 +1,19 @@
 {
   "problem": "mo-460505",
-  "scope": "Lean arithmetic of affine lift descent and independent finite incidence checks; source-specific geometric argument is in AFFINE-LIFT-DESCENT.md",
-  "checked_at_utc": "2026-12-05 10:16:58 UTC",
+  "scope": "Arithmetic of affine-cover descent, including underlying-point refinements, and independent finite affine/projective incidence checks. Geometric incidence proofs are in AFFINE-LIFT-DESCENT.md.",
+  "checked_at_utc": "2026-12-05 10:22:59 UTC",
   "source_sha256": {
-    "AFFINE-LIFT-DESCENT.md": "8dd2c9ff0054bdc0aca60a19389881eac9161de89a6a9e44370e42eae77d03b1",
-    "AffineLiftArithmetic.lean": "ea5fa920f4673116918225f922a325da5f455bd2f88e7fd5bc093dc876d0dec7",
-    "check_affine_lift.py": "fdd11892609bbe34a446178673507da9605082da755472c681615a693dea3ff3"
+    "AFFINE-LIFT-DESCENT.md": "fde5b11f19c07ec6b98888d3e3837d29931c88713d0cc6703ff9707ab61b3724",
+    "check_affine_lift.py": "009e6fce8445ec53b0a0d257b81cd44c1cf40239d691825b173d14e9ae9f745a",
+    "AffineLiftArithmetic.lean": "0fa4759170ff511a60827dee1e0aa64b85a156a0cdb64f43797096a79580dcad"
   },
   "lean": {
     "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
     "command": "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean session/affine-cover/AffineLiftArithmetic.lean",
     "exit_status": 0,
-    "stdout": "'OMA.S_mo_460505.AffineLiftArithmetic.uniform_weight' depends on axioms: [propext]\n'OMA.S_mo_460505.AffineLiftArithmetic.branched_base_size' depends on axioms: [propext]\n'OMA.S_mo_460505.AffineLiftArithmetic.no_branched_quotient_133' depends on axioms: [propext]\n'OMA.S_mo_460505.AffineLiftArithmetic.no_branched_quotient_2187' depends on axioms: [propext]\n'OMA.S_mo_460505.AffineLiftArithmetic.no_affine_quotient_2187' depends on axioms: [propext, Quot.sound]\n'OMA.S_mo_460505.AffineLiftArithmetic.small_base' depends on axioms: [propext, Quot.sound]\n'OMA.S_mo_460505.AffineLiftArithmetic.strip_descent' depends on axioms: [propext, Quot.sound]\n'OMA.S_mo_460505.AffineLiftArithmetic.fibre_strip_residue' depends on axioms: [propext, Quot.sound]\n",
+    "stdout": "'OMA.S_mo_460505.AffineLiftArithmetic.no_bijective_plane_strips' depends on axioms: [propext, Quot.sound]\n'OMA.S_mo_460505.AffineLiftArithmetic.uniform_weight' depends on axioms: [propext]\n'OMA.S_mo_460505.AffineLiftArithmetic.branched_base_size' depends on axioms: [propext]\n'OMA.S_mo_460505.AffineLiftArithmetic.no_branched_quotient_133' depends on axioms: [propext]\n'OMA.S_mo_460505.AffineLiftArithmetic.no_branched_quotient_2187' depends on axioms: [propext]\n'OMA.S_mo_460505.AffineLiftArithmetic.no_affine_quotient_2187' depends on axioms: [propext, Quot.sound]\n'OMA.S_mo_460505.AffineLiftArithmetic.small_base' depends on axioms: [propext, Quot.sound]\n'OMA.S_mo_460505.AffineLiftArithmetic.strip_descent' depends on axioms: [propext, Quot.sound]\n'OMA.S_mo_460505.AffineLiftArithmetic.fibre_strip_residue' depends on axioms: [propext, Quot.sound]\n",
     "stderr": "",
-    "declarations_audited": 8,
+    "declarations_audited": 9,
     "axioms_observed": [
       "propext",
       "Quot.sound"
@@ -23,7 +23,7 @@
     "version": "Python 3.12.16",
     "command": "python3 session/affine-cover/check_affine_lift.py",
     "exit_status": 0,
-    "stdout": "{\n  \"AG(3,3) to AG(2,3)\": {\n    \"base\": 9,\n    \"constant_strip_sum_weightings\": 2,\n    \"degree\": 3,\n    \"pencil_bound\": 9,\n    \"source\": 27,\n    \"source_lines\": 117,\n    \"source_planes\": 39,\n    \"strip_size\": 9,\n    \"strips\": 12,\n    \"transverse_planes\": 27,\n    \"triangle_size\": 9,\n    \"weightings\": 512\n  },\n  \"AG(5,3) to AG(2,9)\": {\n    \"base\": 81,\n    \"base_lines\": 90,\n    \"degree\": 3,\n    \"pencil_bound\": 21,\n    \"source\": 243,\n    \"strip_size\": 27,\n    \"strips\": 90,\n    \"tangent_lines_per_image\": 54,\n    \"transverse_images\": 1080,\n    \"triangle_size\": 9\n  }\n}\n",
+    "stdout": "{\n  \"AG(3,3) to AG(2,3)\": {\n    \"base\": 9,\n    \"constant_strip_sum_weightings\": 2,\n    \"degree\": 3,\n    \"pencil_bound\": 9,\n    \"source\": 27,\n    \"source_lines\": 117,\n    \"source_planes\": 39,\n    \"strip_size\": 9,\n    \"strips\": 12,\n    \"transverse_planes\": 27,\n    \"triangle_size\": 9,\n    \"weightings\": 512\n  },\n  \"AG(5,3) to AG(2,9)\": {\n    \"base\": 81,\n    \"base_lines\": 90,\n    \"degree\": 3,\n    \"pencil_bound\": 21,\n    \"source\": 243,\n    \"strip_size\": 27,\n    \"strips\": 90,\n    \"tangent_lines_per_image\": 54,\n    \"transverse_images\": 1080,\n    \"triangle_size\": 9\n  },\n  \"PG(2,3) weights\": {\n    \"constant_strip_sum_weightings\": 2,\n    \"line_size\": 4,\n    \"lines\": 13,\n    \"points\": 13,\n    \"weightings\": 8192\n  }\n}\n",
     "stderr": ""
   }
 }
