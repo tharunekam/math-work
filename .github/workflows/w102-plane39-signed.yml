@@ -1,0 +1,77 @@
+name: W102 signed completions of the 17-point plane
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/hosted/remaining-ten-v1.json
+permissions:
+  contents: write
+jobs:
+  signed:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1]
+    concurrency:
+      group: w102-p1-point39-initial-signed-${{ matrix.lane }}
+      cancel-in-progress: false
+    env:
+      PIN: c2c21e19d5f90162fba6d2a66e7ef38e8cce254e
+      CASES: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39
+      WORKER: research/math-fleet/w102
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c2c21e19d5f90162fba6d2a66e7ef38e8cce254e
+          fetch-depth: 1
+      - name: Check the scientific source and allocate disjoint signed roots
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          python "$CASES/hosted-remaining.py" "$RUNNER_TEMP/study"
+          node --version
+          g++ --version | head -1
+          git config user.name "math-fleet-w102"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Screen, independently check and preserve each completed case
+        run: |
+          set -euo pipefail
+          if test "$LANE" = 0; then sums=(27 62 755 983 1528); else sums=(28 140 981 1233 1816); fi
+          stage="$RUNNER_TEMP/writer"
+          git fetch --no-tags --depth=1 origin "refs/heads/$WORKER"
+          git worktree add --detach "$stage" FETCH_HEAD
+          for sum in "${sums[@]}"; do
+            path="$CASES/hosted/first-pass/sum-$sum.json"
+            git fetch --no-tags --depth=1 origin "refs/heads/$WORKER"
+            if git cat-file -e "FETCH_HEAD:$path" 2>/dev/null; then
+              git show "FETCH_HEAD:$path" > "$RUNNER_TEMP/prior.json"
+              python -c 'import json,sys; x=json.load(open(sys.argv[1])); assert x["signed_sum"]==int(sys.argv[2]) and x["scientific_base"]==sys.argv[3] and x["physical_sha256"] and x["status"] in {"EXCLUDED","NODE_LIMIT","CANDIDATE"}' "$RUNNER_TEMP/prior.json" "$sum" "$PIN"
+              continue
+            fi
+            output="$RUNNER_TEMP/result-$sum.json"
+            python "$CASES/hosted-remaining.py" "$RUNNER_TEMP/study" --sum "$sum" --output "$output"
+            published=0
+            for attempt in $(seq 1 25); do
+              git -C "$stage" fetch --no-tags --depth=1 origin "refs/heads/$WORKER"
+              git -C "$stage" reset --hard FETCH_HEAD
+              if test -e "$stage/$path"; then
+                cmp "$stage/$path" "$output"
+                published=1
+                break
+              fi
+              mkdir -p "$(dirname "$stage/$path")"
+              cp "$output" "$stage/$path"
+              git -C "$stage" add -- "$path"
+              git -C "$stage" commit -m "mo-460505: certify P1 plus 39 at signed sum $sum"
+              if git -C "$stage" push origin "HEAD:refs/heads/$WORKER"; then
+                published=1
+                break
+              fi
+              sleep "$attempt"
+            done
+            test "$published" = 1
+          done
