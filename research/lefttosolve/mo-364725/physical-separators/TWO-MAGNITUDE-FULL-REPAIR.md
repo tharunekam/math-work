@@ -15,3 +15,13 @@ shows that its two coefficients form a signed difference after switching generat
 A tree on $S$ supplies $|S|-1$ distinct physical pair cofaces and identifies all these switched coordinates. Together with the singleton cofaces outside $S$ this gives $|C|-1$ coefficient vectors whose free quotient has rank one. The image of $z$ in that quotient is the sum of the signed charges on $S$, equal to $\pm1$. Appending $z$ yields a full integral coefficient basis. The $|C|-1$ original transfers of those actual cofaces consequently give an integral basis of $\mathbb Z^C/\mathbb Z z=\operatorname{im} B$.
 
 More generally, the same tree proof applies to *any* primitive one-relation configuration admitting a row and a subset of its incident chambers whose signed charges sum to $\pm1$. The two-magnitude hypothesis guarantees such a row by the integer balancing argument above. The theorem anticipates no unit coordinate minor when the image itself is nonprimitive. It concerns intrinsic physical column selection and uses additional full-ambient higher simplices as stated.
+
+## A partition test for arbitrary kernel rank
+
+Let the integral kernel of $B$ have rank $d$. At a single actual row $r$, choose $d$ pairwise disjoint nonempty sets $S_1,\ldots,S_d$ of incident chambers. Choose one tree of genuine pair cofaces on each $S_j$ and take the singleton cofaces of all chambers outside their union. Each tree relation has exactly its two designated endpoints within the entire union. Every other contributing chamber fails to contain $r$. Thus eliminating the outside singleton coordinates and taking the tree quotients gives a free coefficient quotient $\mathbb Z^d$. On the original kernel its coordinate map is
+
+$$
+z\longmapsto\left(\sum_{c\in S_j}[r:c]z_c\right)_{j=1}^d.
+$$
+
+If this map is an integral isomorphism, the $|C|-d$ chosen physical higher transfers form an intrinsic basis. Conversely the specific singleton-and-tree choices in this construction yield a basis only if this map is an isomorphism. Indeed their lift generates a direct summand of rank $|C|-d$ in the coefficient group, and it maps isomorphically onto the quotient by the actual kernel precisely when the kernel maps isomorphically onto the residual $\mathbb Z^d$. This gives a concrete determinant test on the signed group charges for any chosen lattice basis of kernel cycles.
