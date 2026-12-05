@@ -133,6 +133,8 @@ import PrimePowerRayDrops
 import BoseIntegerCoverage
 import PhasePrimeRange211To313
 import PhasePrimePowerRange211To313
+import WeightedDilation
+import PublishedWeightedDilation
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -639,3 +641,9 @@ import PhasePrimePowerRange211To313
 #print axioms W91.PhaseArchive.P289.interval
 #print axioms W91.PhaseArchive.fifth_prime_power_range_211_313
 #print axioms W91.PhaseArchive.fifth_prime_power_square_bands
+#print axioms W91.WeightedDilation.loss_of_horizon
+#print axioms W91.WeightedDilation.loss_from_surplus
+#print axioms W91.WeightedDilation.published_sixteen
+#print axioms W91.WeightedDilation.published_binary_eleven
+#print axioms W91.WeightedDilation.published_ternary_thirty_two
+#print axioms W91.WeightedDilation.published_three_comparisons

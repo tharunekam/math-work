@@ -1,5 +1,12 @@
 # Erdős 30 research handoff, 5 December 2026
 
+## Current verification and mathematical progress, 13:02 UTC
+
+Generation six was renewed through 14:13:04 UTC. The last accepted unconditional interval covers 20 through 39,595. The complete witness sources for all 58,368 additional lengths through 97,963 are at `d3c4aa46ced84cfbf439af2941f4b8559939e34a`. The dedicated crop and compressed phase checks use `e552536e6c737ee839031b753e60b01fd54fde63`. Their ordinary certificates passed independent replay. Read the exact checker archives before reporting either new result as kernel-verified.
+
+The dyadic run 47517560521 compiled the corrected Lindström source. Its first subsequent failure, at line 154 in DyadicDropCount, was addressed at `475f2630fc9ba86be16a79594e61f9116b29cd86`. The weighted dilation source generalizes the recurrence to every seed, every integer base and any positive seed surplus. For the published 2,046-mark Rokicki–Dogon ruler it yields a 16-mark loss in eleven binary comparisons, or a 32-mark loss in nine ternary comparisons. These new claims await their original Lean results. The complete Erdős 30 statement remains open.
+
+
 The active $1,000 target is `Erdos30.erdos_30`. Its two-sided subpower error estimate for h(N) at every integer N remains open. Use the guarded fleet planner and both current conflict checks before taking custody. Generation 5 was released at `0090982675b889488276a730082265ce41206e36`. The immediate continuation acquired generation 6, `w91-erdos30-kernel-resume-20261205t0931z`, at `0e7a0c12f7ce406769c93d75d1f4accfd05711dd`. A branch checkpoint does not transfer custody.
 
 ## Verified in Lean

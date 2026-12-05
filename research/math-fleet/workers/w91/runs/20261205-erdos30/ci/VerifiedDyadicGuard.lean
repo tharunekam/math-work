@@ -8,6 +8,7 @@ import LindstromProductEndpoint
 import ShortDyadicShell
 import ShortDyadicExamples
 import PrimePowerRayDrops
+import WeightedDilation
 
 #print axioms W91.CanonicalLindstrom.sum_ge_tri
 #print axioms W91.CanonicalLindstrom.upper
@@ -44,3 +45,5 @@ import PrimePowerRayDrops
 #print axioms W91.PrimePowerRayDrops.drop_from_surplus
 #print axioms W91.PrimePowerRayDrops.prime_power_ray_drop
 #print axioms W91.PrimePowerRayDrops.arbitrarily_late_on_one_ray
+#print axioms W91.WeightedDilation.loss_of_horizon
+#print axioms W91.WeightedDilation.loss_from_surplus
