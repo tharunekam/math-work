@@ -1,4 +1,4 @@
-name: Resume exact PR paths with retained Git headers and Merkle comparison
+name: Resume exact PR paths with Windows-native Git and Python
 'on':
   workflow_dispatch: {}
   push:
@@ -6,20 +6,39 @@ name: Resume exact PR paths with retained Git headers and Merkle comparison
     paths:
       - '.github/workflows/w251-native-paths.yml'
       - 'research/math-fleet/workers/w251/open-pr-inventory/native-seed.json'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/native_headers.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/check_native_headers.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/merkle_paths.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/check_merkle_paths.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/resume_paths.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/check_resume_paths.py'
 permissions:
   contents: read
   actions: read
 concurrency:
   group: w251-native-path-continuation
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04-arm
+    runs-on: windows-2022
     timeout-minutes: 175
+    defaults:
+      run:
+        shell: pwsh
     env:
       INVENTORY: research/math-fleet/workers/w251/open-pr-inventory
+      PYTHONUTF8: '1'
     steps:
+      - name: Preserve exact checkout bytes
+        run: |
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: lane
@@ -34,37 +53,60 @@ jobs:
           sparse-checkout: |
             tools
             research/math-fleet/workers/w68/open-batch-index
-      - name: Verify native headers, Merkle differences and continuation fixtures
+      - name: Verify native headers, Merkle differences and the real pinned cache loader
         run: |
-          set -euo pipefail
-          python3 -IB "lane/$INVENTORY/check.py"
-          python3 -IB "lane/$INVENTORY/check_native_headers.py" "lane/$INVENTORY/native_headers.py"
-          python3 -IB "lane/$INVENTORY/check_merkle_paths.py" "lane/$INVENTORY/merkle_paths.py"
-          python3 -IB "lane/$INVENTORY/check_resume_paths.py" "lane/$INVENTORY/resume_paths.py"
-      - name: Restore the hash-bound previous census
+          $ErrorActionPreference = 'Stop'
+          python -X utf8 -IB -c "import platform,sys; print(platform.platform()); print(sys.version); assert sys.version_info >= (3,11)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -X utf8 -IB "lane/$env:INVENTORY/check.py"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -X utf8 -IB "lane/$env:INVENTORY/check_native_headers.py" "lane/$env:INVENTORY/native_headers.py"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -X utf8 -IB "lane/$env:INVENTORY/check_merkle_paths.py" "lane/$env:INVENTORY/merkle_paths.py"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -X utf8 -IB "lane/$env:INVENTORY/check_resume_paths.py" "lane/$env:INVENTORY/resume_paths.py" auditor
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore the exact hash-bound previous census
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          seed="lane/$INVENTORY/native-seed.json"
-          id=$(jq -er '.artifact_id | numbers' "$seed")
-          digest=$(jq -er '.sha256 | select(test("^[a-f0-9]{64}$"))' "$seed")
-          gh api "repos/tharunekam/math-work/actions/artifacts/$id/zip" > previous.zip
-          echo "$digest  previous.zip" | sha256sum --check
-          python3 - "$seed" <<'PY'
-          import hashlib, json, pathlib, shutil, stat, sys, zipfile
-          seed = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          $ErrorActionPreference = 'Stop'
+          $restore = @'
+          import hashlib, json, pathlib, re, shutil, stat, subprocess, sys, zipfile
+          seed = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          artifact = seed["artifact_id"]
+          digest = seed["sha256"]
+          if type(artifact) is not int or artifact <= 0 or not re.fullmatch("[0-9a-f]{64}", digest):
+              raise ValueError("invalid frozen artifact identity")
+          route = f"repos/tharunekam/math-work/actions/artifacts/{artifact}"
+          metadata = json.loads(subprocess.run(["gh", "api", route], check=True,
+                                              capture_output=True, timeout=60).stdout)
+          if (metadata.get("id") != artifact or metadata.get("expired") is not False
+                  or metadata.get("digest") != "sha256:" + digest
+                  or metadata.get("workflow_run", {}).get("id") != seed["run_id"]
+                  or metadata.get("workflow_run", {}).get("head_sha") != seed["head"]):
+              raise ValueError("artifact metadata differs from the frozen source")
+          archive_path = pathlib.Path("previous.zip")
+          with archive_path.open("xb") as output:
+              subprocess.run(["gh", "api", route + "/zip"], stdout=output,
+                             stderr=subprocess.PIPE, check=True, timeout=300)
+          with archive_path.open("rb") as stream:
+              actual = hashlib.file_digest(stream, "sha256").hexdigest()
+          if actual != digest or archive_path.stat().st_size != metadata["size_in_bytes"]:
+              raise ValueError("source archive byte binding differs")
           required = {"cache.sqlite", "summary.json", "current-roster.jsonl.gz",
                       "current-paths.jsonl.gz", "unresolved.jsonl.gz"}
           optional = {"native-progress.json"}
           destination = pathlib.Path("prior")
           destination.mkdir()
           seen = set()
-          with zipfile.ZipFile("previous.zip") as archive:
+          with zipfile.ZipFile(archive_path) as archive:
               for member in archive.infolist():
                   name = member.filename
                   p = pathlib.PurePosixPath(name)
-                  if p.is_absolute() or ".." in p.parts or "\\" in name:
+                  if p.is_absolute() or ".." in p.parts or "\\" in name or any(":" in part for part in p.parts):
                       raise ValueError("invalid archive path")
                   if member.is_dir():
                       continue
@@ -79,25 +121,31 @@ jobs:
                       continue
                   target = destination / name
                   target.parent.mkdir(parents=True, exist_ok=True)
-                  with archive.open(member) as src, target.open("xb") as dst:
-                      shutil.copyfileobj(src, dst)
+                  with archive.open(member) as source, target.open("xb") as output:
+                      shutil.copyfileobj(source, output)
           if not required <= seen:
               raise ValueError("missing census members")
-          summary = json.loads((destination / "summary.json").read_text())
+          summary = json.loads((destination / "summary.json").read_text(encoding="utf-8"))
           if summary["run"] != str(seed["run_id"]) or summary["head"] != seed["head"]:
               raise ValueError("wrong source run or revision")
           for name in ("current-roster.jsonl.gz", "current-paths.jsonl.gz", "unresolved.jsonl.gz"):
-              if hashlib.sha256((destination / name).read_bytes()).hexdigest() != summary["sha256"][name]:
+              with (destination / name).open("rb") as stream:
+                  actual = hashlib.file_digest(stream, "sha256").hexdigest()
+              if actual != summary["sha256"][name]:
                   raise ValueError("source member digest mismatch")
-          print(json.dumps({"source_run": summary["run"], "listed": summary["listed"],
+          archive_path.unlink()
+          print(json.dumps({"source_artifact": artifact, "source_sha256": digest,
+                            "source_run": summary["run"], "listed": summary["listed"],
                             "verified": summary["verified"], "unresolved": summary["unresolved"]}))
-          PY
-          rm previous.zip
+          '@
+          $restore | python -X utf8 -IB - "lane/$env:INVENTORY/native-seed.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Retain complete immutable changed-path vectors
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 -IB "lane/$INVENTORY/resume_paths.py" auditor prior output --minutes 140
+          python -X utf8 -IB "lane/$env:INVENTORY/resume_paths.py" auditor prior output --minutes 140
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Save the census and the reusable Git objects
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && hashFiles('output/summary.json') != ''

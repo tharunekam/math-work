@@ -86,6 +86,53 @@ def _parse_tree(raw, hash_bytes, checkpoint):
     return entries
 
 
+def run_process(command, *, input=None, timeout=None, env=None):
+    """Capture byte output from a native command with bounded timeout cleanup.
+
+    Return CompletedProcess even for nonzero exits. On expiry, request
+    descendant termination and raise subprocess.TimeoutExpired. Timeout covers
+    startup and communication; teardown has its own bounded waits.
+    """
+    if timeout is not None and timeout <= 0:
+        raise subprocess.TimeoutExpired(command, timeout)
+    expires = None if timeout is None else time.monotonic() + timeout
+    p = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, env=env,
+                         start_new_session=(os.name == "posix"))
+    remaining = None if expires is None else max(0, expires - time.monotonic())
+    try:
+        stdout, stderr = p.communicate(input, timeout=remaining)
+    except subprocess.TimeoutExpired as exc:
+        if os.name == "posix":
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        else:
+            taskkill = Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32" / "taskkill.exe"
+            try:
+                subprocess.run([str(taskkill), "/PID", str(p.pid), "/T", "/F"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                               timeout=2, check=False)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        if p.poll() is None:
+            try:
+                p.kill()
+            except ProcessLookupError:
+                pass
+        try:
+            stdout, stderr = p.communicate(timeout=2)
+            exc.output, exc.stderr = stdout, stderr
+        except subprocess.TimeoutExpired:
+            try:
+                p.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                pass
+        raise
+    return subprocess.CompletedProcess(p.args, p.returncode, stdout, stderr)
+
+
 class _Objects:
     def __init__(self, repo, remote, batch_size, stats, cache_bytes, deadline,
                  read_timeout, fetch_timeout):
@@ -119,27 +166,15 @@ class _Objects:
 
     def run(self, args, stdin=None, timeout=None):
         self.checkpoint()
-        p = subprocess.Popen(self.git + args, stdin=subprocess.PIPE,
-                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                             env=self.env, start_new_session=(os.name == "posix"))
         limit = self.read_timeout if timeout is None else timeout
         remaining = limit if self.deadline is None else min(limit, max(0, self.deadline - time.monotonic()))
         try:
-            stdout, _ = p.communicate(stdin, timeout=remaining)
+            return run_process(self.git + args, input=stdin, timeout=remaining, env=self.env)
         except subprocess.TimeoutExpired as exc:
-            if os.name == "posix":
-                try:
-                    os.killpg(p.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-            else:
-                p.kill()
-            p.communicate()
             if self.deadline is not None and time.monotonic() >= self.deadline:
                 raise _DeadlineReached("deadline reached during native Git operation") from exc
             self.bump("operation_timeouts")
             raise _OperationTimeout("native Git operation exceeded " + str(limit) + " seconds") from exc
-        return subprocess.CompletedProcess(p.args, p.returncode, stdout, None)
 
     def oid(self, value):
         if not isinstance(value, str) or not re.fullmatch(

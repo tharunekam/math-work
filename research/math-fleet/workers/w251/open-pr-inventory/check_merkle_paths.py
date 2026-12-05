@@ -2,7 +2,7 @@
 
 Usage: python check_merkle_paths.py /path/to/merkle_paths.py
 All repositories and the file:// fetch server are temporary local fixtures.
-The only fetch-timeout fixture uses a sleeping local remote helper.
+The timeout fixtures inject a sleeping native Git alias into the requested operation.
 Successful JSON on stdout binds the checked source and native Git version.
 """
 
@@ -14,7 +14,7 @@ import importlib.util
 import json
 import os
 import random
-import shutil
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -106,6 +106,14 @@ def copy_objects(source, target, ids):
 def present(repo, oid):
     p = git(repo, "cat-file", "--batch-check", data=oid.encode() + b"\n", check=False)
     return p.returncode == 0 and p.stdout.startswith(oid.encode() + b" ") and b" missing" not in p.stdout
+
+
+def slow_git_args():
+    """Invoke a real native Git child tree without an executable fixture file."""
+    python = shlex.quote(Path(sys.executable).resolve().as_posix())
+    body = shlex.quote("import time; time.sleep(30)")
+    return ["-c", "alias.merkle-fixture-sleep=!" + python + " -c " + body,
+            "merkle-fixture-sleep"]
 
 
 class Fixture:
@@ -319,7 +327,7 @@ class MerkleFixtures(unittest.TestCase):
         view = fx.new_repo(self.parent, "view.git")
         copy_objects(fx.repo, headers, {fx.old, fx.new})
         alternate = view / "objects" / "info" / "alternates"
-        alternate.write_text(str((headers / "objects").resolve()) + "\n")
+        alternate.write_bytes(((headers / "objects").resolve().as_posix() + "\n").encode("utf-8"))
         before = sorted(str(p.relative_to(headers / "objects")) for p in (headers / "objects").rglob("*"))
         stats = {}
         result = MOD.compare_commit_pairs(view, fx.repo.resolve().as_uri(),
@@ -361,75 +369,65 @@ class MerkleFixtures(unittest.TestCase):
         self.assertIsNone(expired["expired"].paths)
         EVIDENCE["deadline_keeps_complete_records"] = True
 
-    @unittest.skipUnless(os.name == "posix", "process-group timeout fixture needs POSIX")
     def test_native_fetch_timeout(self):
         fx = self.fx
         target = fx.new_repo(self.parent, "slow.git")
-        helper_dir = self.parent / "helpers"
-        helper_dir.mkdir()
-        helper = helper_dir / "git-remote-merkle-slow"
-        helper.write_text("#!" + sys.executable + "\nimport time\ntime.sleep(30)\n")
-        helper.chmod(0o755)
+        original = MOD._Objects.run
+        slow = slow_git_args()
+
+        def stall_fetch(db, args, stdin=None, timeout=None):
+            return original(db, slow if args[0] == "fetch" else args, stdin, timeout)
+
         start = time.monotonic()
-        with patch.dict(os.environ, {"PATH": str(helper_dir) + os.pathsep + os.environ.get("PATH", "")}):
-            out = MOD.compare_tree_pairs(target, "merkle-slow::local", {
+        with patch.object(MOD._Objects, "run", stall_fetch):
+            out = MOD.compare_tree_pairs(target, "fixture://slow", {
                 "slow": (fx.old_tree, fx.new_tree)}, deadline=start + 0.5)
-        self.assertLess(time.monotonic() - start, 5)
+        self.assertLess(time.monotonic() - start, 10)
         self.assertIsNone(out["slow"].paths)
         self.assertIn("deadline", out["slow"].errors[0])
         EVIDENCE["native_fetch_timeout"] = True
 
-    @unittest.skipUnless(os.name == "posix", "process-group timeout fixture needs POSIX")
     def test_fetch_operation_timeout_preserves_independent_records(self):
         fx = self.fx
         target = fx.new_repo(self.parent, "fetch-timeout.git")
         copy_objects(fx.repo, target, fx.trees)
-        helper_dir = self.parent / "fetch-helper"
-        helper_dir.mkdir()
-        helper = helper_dir / "git-remote-merkle-slow"
-        helper.write_text("#!" + sys.executable + "\nimport time\ntime.sleep(30)\n")
-        helper.chmod(0o755)
+        original = MOD._Objects.run
+        slow = slow_git_args()
+
+        def stall_fetch(db, args, stdin=None, timeout=None):
+            return original(db, slow if args[0] == "fetch" else args, stdin, timeout)
+
         stats = {}
         start = time.monotonic()
-        with patch.dict(os.environ, {"PATH": str(helper_dir) + os.pathsep + os.environ.get("PATH", "")}):
-            out = MOD.compare_tree_pairs(target, "merkle-slow::local", {
+        with patch.object(MOD._Objects, "run", stall_fetch):
+            out = MOD.compare_tree_pairs(target, "fixture://slow", {
                 "good": (fx.old_tree, fx.new_tree), "hung": (fx.old_tree, "12" * 20)},
-                stats=stats, deadline=start + 10, fetch_timeout=0.25)
-        self.assertLess(time.monotonic() - start, 5)
+                stats=stats, deadline=start + 15, fetch_timeout=0.25)
+        self.assertLess(time.monotonic() - start, 10)
         self.assert_vector(out["good"])
         self.assertIsNone(out["hung"].paths)
         self.assertGreaterEqual(stats["fetch_timeouts"], 1)
         self.assertEqual(stats.get("deadline_reached", 0), 0)
         EVIDENCE["fetch_operation_timeout_isolated"] = True
 
-    @unittest.skipUnless(os.name == "posix", "process-group timeout fixture needs POSIX")
     def test_object_read_timeout_preserves_independent_records(self):
         fx = self.fx
-        real_git = shutil.which("git")
-        self.assertIsNotNone(real_git)
-        helper_dir = self.parent / "read-helper"
-        helper_dir.mkdir()
-        helper = helper_dir / "git"
-        helper.write_text(
-            "#!" + sys.executable + "\n"
-            "import os, subprocess, sys, time\n"
-            "real = " + repr(real_git) + "\n"
-            "args = sys.argv[1:]\n"
-            "if 'cat-file' in args and args[-1] == '--batch':\n"
-            "    data = sys.stdin.buffer.read()\n"
-            "    if data.strip() == " + repr(fx.old_tree.encode()) + ":\n"
-            "        time.sleep(30)\n"
-            "    raise SystemExit(subprocess.run([real, *args], input=data).returncode)\n"
-            "os.execv(real, [real, *args])\n")
-        helper.chmod(0o755)
+        original = MOD._Objects.run
+        slow = slow_git_args()
+
+        def stall_body(db, args, stdin=None, timeout=None):
+            if args == ["cat-file", "--batch"] and stdin == fx.old_tree.encode() + b"\n":
+                return original(db, slow, stdin, timeout)
+            return original(db, args, stdin, timeout)
+
         stats = {}
         start = time.monotonic()
-        with patch.dict(os.environ, {"PATH": str(helper_dir) + os.pathsep + os.environ.get("PATH", "")}):
+        with patch.object(MOD._Objects, "run", stall_body):
             out = MOD.compare_tree_pairs(fx.repo, None, {
                 "before": (fx.empty, fx.empty), "hung": (fx.old_tree, fx.new_tree),
                 "after": (fx.new_tree, fx.new_tree)},
-                stats=stats, deadline=start + 10, read_timeout=0.5)
-        self.assertLess(time.monotonic() - start, 5)
+                stats=stats, deadline=start + 15, read_timeout=0.5)
+        self.assertLess(time.monotonic() - start, 10)
         self.assert_vector(out["before"], ())
         self.assert_vector(out["after"], ())
         self.assertIsNone(out["hung"].paths)
@@ -437,6 +435,17 @@ class MerkleFixtures(unittest.TestCase):
         self.assertGreaterEqual(stats["operation_timeouts"], 1)
         self.assertEqual(stats.get("deadline_reached", 0), 0)
         EVIDENCE["object_read_operation_timeout_isolated"] = True
+
+    def test_public_process_runner_byte_result(self):
+        command = [sys.executable, "-c",
+                   "import sys; data = sys.stdin.buffer.read(); "
+                   "sys.stdout.buffer.write(data + bytes([0, 255])); "
+                   "sys.stderr.buffer.write(b'expected-error'); sys.exit(7)"]
+        completed = MOD.run_process(command, input=b"payload", timeout=10, env=ENV)
+        self.assertEqual(completed.returncode, 7)
+        self.assertEqual(completed.stdout, b"payload\0\xff")
+        self.assertEqual(completed.stderr, b"expected-error")
+        EVIDENCE["public_runner_byte_capture"] = True
 
     def test_seeded_native_tree_matrix(self):
         fx = self.fx

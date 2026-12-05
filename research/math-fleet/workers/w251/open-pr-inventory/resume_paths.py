@@ -1,18 +1,99 @@
 #!/usr/bin/env python3
 """Resume immutable PR path reconstruction with retained commit objects and Merkle trees."""
 import argparse
+import ast
+import hashlib
 from dataclasses import asdict
 import gzip
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import time
+from types import SimpleNamespace
 
 UPSTREAM = "https://github.com/lefttosolve2/open-math-agents.git"
+
+AUDITOR_REVISION = "2e2b268cd66510936e654b2d7e81a4f3a8140c61"
+AUDITOR_PATH = "research/math-fleet/workers/w68/open-batch-index/audit.py"
+AUDITOR_BLOB = "829158c3752505aff5120728dc1cf8564b4a4d7a"
+PUBLISHER_BLOB = "9af5ea5447c6e3c3bed880c7656fbfb2f06a9144"
+
+
+def load_census_cache(repository):
+    """Load four exact read-only definitions from the authenticated frozen audit."""
+    def git(*arguments):
+        return subprocess.run(
+            ["git", "-C", str(repository), *arguments], check=True,
+            capture_output=True, timeout=30).stdout
+
+    if git("rev-parse", "HEAD").decode("ascii").strip() != AUDITOR_REVISION:
+        raise ValueError("wrong frozen auditor checkout")
+
+    sources = {}
+    bindings = {}
+    for path, expected in ((AUDITOR_PATH, AUDITOR_BLOB),
+                           ("tools/oma_publish.py", PUBLISHER_BLOB)):
+        raw = (repository / path).read_bytes()
+        oid = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+        if oid != expected or raw != git("show", AUDITOR_REVISION + ":" + path):
+            raise ValueError("changed frozen auditor dependency: " + path)
+        sources[path] = raw.decode("utf-8")
+        bindings[path] = {"git_blob": oid, "sha256": hashlib.sha256(raw).hexdigest()}
+
+    publisher = ast.parse(sources["tools/oma_publish.py"], filename="tools/oma_publish.py")
+    assignments = [
+        node for node in publisher.body
+        if isinstance(node, ast.Assign) and len(node.targets) == 1
+        and isinstance(node.targets[0], ast.Name) and node.targets[0].id == "GIT_SHA"
+    ]
+    if len(assignments) != 1:
+        raise ValueError("missing or ambiguous pinned GIT_SHA declaration")
+    value = assignments[0].value
+    if (not isinstance(value, ast.Call) or not isinstance(value.func, ast.Attribute)
+            or not isinstance(value.func.value, ast.Name) or value.func.value.id != "re"
+            or value.func.attr != "compile" or len(value.args) != 1 or value.keywords):
+        raise ValueError("unsupported pinned GIT_SHA dependency")
+    pattern = ast.literal_eval(value.args[0])
+    if not isinstance(pattern, str):
+        raise ValueError("pinned GIT_SHA pattern is not a string")
+
+    text = sources[AUDITOR_PATH]
+    tree = ast.parse(text, filename=AUDITOR_PATH)
+    names = ("stamp", "packed", "version", "Cache")
+    definitions = []
+    definition_hashes = {}
+    for name in names:
+        nodes = [node for node in tree.body
+                 if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name == name]
+        if len(nodes) != 1 or nodes[0].decorator_list:
+            raise ValueError("missing or changed pinned cache definition: " + name)
+        original = ast.get_source_segment(text, nodes[0])
+        if original is None:
+            raise ValueError("unavailable pinned cache source: " + name)
+        definitions.append(original)
+        definition_hashes[name] = hashlib.sha256(original.encode("utf-8")).hexdigest()
+
+    namespace = {
+        "__name__": "verified_w68_audit",
+        "json": json, "sqlite3": sqlite3, "time": time,
+        "oma": SimpleNamespace(GIT_SHA=re.compile(pattern)),
+    }
+    # Only these unchanged definitions execute. The publishing module is never imported.
+    exec(compile("\n\n".join(definitions) + "\n", AUDITOR_PATH, "exec"), namespace)
+    result = SimpleNamespace(**{name: namespace[name] for name in names})
+    result.source_bindings = {
+        "revision": AUDITOR_REVISION, "files": bindings,
+        "definitions_sha256": definition_hashes,
+        "globals": ["__name__", "json", "sqlite3", "time", "oma.GIT_SHA"],
+        "git_sha_pattern": pattern,
+    }
+    return result
 
 
 def load(name):
@@ -29,7 +110,7 @@ def init_repo(path):
         subprocess.run(["git", "init", "-q", "--bare", str(path)], check=True)
 
 
-def fetch_headers(repo, wants, depth=None, timeout=180):
+def fetch_headers(repo, wants, process_runner, depth=None, timeout=180):
     if not wants:
         return
     command = ["git", "-C", str(repo), "-c", "protocol.version=2",
@@ -42,8 +123,9 @@ def fetch_headers(repo, wants, depth=None, timeout=180):
     if depth is not None:
         command.append("--depth=" + str(depth))
     command.extend(["--stdin", "source"])
-    subprocess.run(command, input=("\n".join(sorted(wants)) + "\n").encode("ascii"),
-                   capture_output=True, check=True, timeout=timeout)
+    result = process_runner(command, input=("\n".join(sorted(wants)) + "\n").encode("ascii"),
+                            timeout=timeout)
+    result.check_returncode()
 
 
 def authenticate_pair(h, headers, canonical, repo, base, head):
@@ -84,7 +166,7 @@ def main():
         raise ValueError("positive time budget and fresh output directory required")
     index, guard, headers_api, merkle = (load(n) for n in
         ("index", "verify_empty_paths", "native_headers", "merkle_paths"))
-    audit = guard.load_auditor(args.auditor)
+    audit = load_census_cache(args.auditor)
     source = json.loads((args.source / "summary.json").read_text())
     for name in guard.INPUTS:
         if guard.digest(args.source / name) != source["sha256"][name]:
@@ -100,6 +182,9 @@ def main():
     if len(rows) != source["listed"]:
         raise ValueError("source roster count differs")
     args.out.mkdir()
+    (args.out / "auditor-bindings.json").write_text(
+        json.dumps(audit.source_bindings, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8", newline="\n")
     shutil.copy2(args.source / "cache.sqlite", args.out / "cache.sqlite")
     cache = audit.Cache(args.out / "cache.sqlite")
     # Earlier empty GraphQL observations lack a native tree certificate. Keep only
@@ -134,13 +219,13 @@ def main():
         init_repo(path)
     alternate = view / "objects/info/alternates"
     alternate.parent.mkdir(parents=True, exist_ok=True)
-    alternate.write_text(str((header_repo / "objects").resolve()) + "\n")
+    alternate.write_bytes(((header_repo / "objects").resolve().as_posix() + "\n").encode("utf-8"))
     if (view / "shallow").exists():
         raise ValueError("native view must have no shallow boundary")
     deadline = time.monotonic() + args.minutes * 60
     receipt_path = args.out / "new-native-certificates.jsonl"
     readers = headers_api.GitHeaders(view)
-    certificates = receipt_path.open("w")
+    certificates = receipt_path.open("w", encoding="utf-8", newline="\n")
     def checkpoint():
         (args.out / "native-progress.json").write_text(json.dumps(progress, indent=2) + "\n")
         index.emit(args.out, cache.db, rows, source["cursor"], source["membership_scan_finished"],
@@ -167,7 +252,8 @@ def main():
                 readers.close()
                 # The absent parent is an exact immutable want, even if the retained
                 # header store previously marked a descendant as shallow.
-                fetch_headers(header_repo, {error.oid}, timeout=210)
+                fetch_headers(header_repo, {error.oid}, merkle.run_process,
+                              timeout=max(1, min(210, int(deadline - time.monotonic()))))
                 progress["header_fetches"] += 1
         progress["canonical_commits"] = len(canonical.reachable)
         print(json.dumps({"canonical": canonical.tip, "authenticated_commits": len(canonical.reachable)}),
@@ -205,7 +291,7 @@ def main():
                     break
                 readers.close()
                 try:
-                    fetch_headers(header_repo, missing, depth=1,
+                    fetch_headers(header_repo, missing, merkle.run_process, depth=1,
                                   timeout=max(1, min(120, int(deadline - time.monotonic()))))
                 except (OSError, subprocess.SubprocessError) as error:
                     print("bounded head fetch incomplete: " + type(error).__name__, flush=True)

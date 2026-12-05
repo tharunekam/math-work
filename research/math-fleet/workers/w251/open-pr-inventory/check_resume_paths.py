@@ -43,6 +43,7 @@ def import_controller(path):
 class NativePairTests(unittest.TestCase):
     controller = None
     controller_path = None
+    auditor_path = None
 
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix="w251-resume-native-")
@@ -98,6 +99,70 @@ class NativePairTests(unittest.TestCase):
         self.assertEqual(result["head_tree"], self.trees[head])
         self.assertEqual(result["ahead"], expected_ahead)
         return result
+
+
+    def test_real_frozen_cache_loader(self):
+        if self.auditor_path is None:
+            self.skipTest("pass the frozen auditor checkout as the second argument")
+        audit = self.controller.load_census_cache(self.auditor_path)
+        self.assertEqual(audit.source_bindings["revision"], self.controller.AUDITOR_REVISION)
+        self.assertEqual(audit.source_bindings["files"][self.controller.AUDITOR_PATH]["git_blob"],
+                         self.controller.AUDITOR_BLOB)
+        self.assertEqual(audit.source_bindings["files"]["tools/oma_publish.py"]["git_blob"],
+                         self.controller.PUBLISHER_BLOB)
+        expected_definitions = {
+            "stamp": "bb3ac414b82b7b8b23325855686e945fe632d8013c14f4932ef4f1ed83862768",
+            "packed": "ff2846627565df267ca9faea65186d86d600c76517f8b238755090f75dadf87a",
+            "version": "1510638268ddafc1c96234e3e11bc2c557ebf011814e0f2d28be468494a9ce86",
+            "Cache": "dedeef7eddc5169672b28a6c33d51874e931907b7e1066f2b3a5aadbf7e04065"
+        }
+        self.assertEqual(audit.source_bindings["definitions_sha256"], expected_definitions)
+        self.assertEqual(audit.source_bindings["globals"],
+                         ["__name__", "json", "sqlite3", "time", "oma.GIT_SHA"])
+        self.assertEqual(audit.Cache.__module__, "verified_w68_audit")
+        self.assertFalse(hasattr(audit, "oma"))
+        row = {"number": 7, "baseRefOid": "1" * 40, "headRefOid": "2" * 40,
+               "changedFiles": None}
+        self.assertEqual(audit.version(row), (7, "1" * 40, "2" * 40))
+        with self.assertRaises(ValueError):
+            audit.version(dict(row, headRefOid="not-an-object"))
+        cache = audit.Cache(self.repo / "fixture.sqlite")
+        self.addCleanup(cache.db.close)
+        paths = {"proofs/plain.lean", "proofs/raw-\udcff.lean"}
+        cache.put(row, paths, method="git-authenticated-merkle", merge_base="3" * 40)
+        cached = cache.get(row)
+        self.assertIsNone(cached[0])
+        self.assertEqual(cached[1], audit.packed(sorted(paths)))
+        self.assertIn("\\udcff", cached[1])
+        cache.put(row, paths, method="git-authenticated-merkle", merge_base="3" * 40)
+        self.assertEqual(cache.db.execute("SELECT COUNT(*) FROM files_v1").fetchone(), (1,))
+        self.assertEqual(cache.db.execute("SELECT method,merge_base,commits FROM receipts_v1").fetchone(),
+                         ("git-authenticated-merkle", "3" * 40, None))
+        with self.assertRaises(ValueError):
+            cache.put(row, {"proofs/different.lean"})
+        empty = dict(row, number=8, headRefOid="4" * 40)
+        cache.put(empty, set(), method="git-authenticated-merkle", merge_base="1" * 40)
+        self.assertEqual(cache.get(empty)[1], "[]")
+
+    def test_real_frozen_loader_rejects_modified_dependencies(self):
+        if self.auditor_path is None:
+            self.skipTest("pass the frozen auditor checkout as the second argument")
+        read_bytes = Path.read_bytes
+        for relative in (self.controller.AUDITOR_PATH, "tools/oma_publish.py"):
+            changed = (self.auditor_path / relative).resolve()
+            def changed_read(path):
+                raw = read_bytes(path)
+                return raw + b"\n" if path.resolve() == changed else raw
+            with mock.patch.object(Path, "read_bytes", new=changed_read):
+                with self.assertRaisesRegex(ValueError, "changed frozen auditor dependency"):
+                    self.controller.load_census_cache(self.auditor_path)
+            def missing_read(path):
+                if path.resolve() == changed:
+                    raise FileNotFoundError(str(path))
+                return read_bytes(path)
+            with mock.patch.object(Path, "read_bytes", new=missing_read):
+                with self.assertRaises(FileNotFoundError):
+                    self.controller.load_census_cache(self.auditor_path)
 
     def test_helper_load_uses_controller_directory(self):
         expected = self.controller_path.with_name("native_headers.py").resolve()
@@ -223,10 +288,12 @@ class NativePairTests(unittest.TestCase):
 
 
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: check_resume_paths.py /path/to/resume_paths.py")
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("usage: check_resume_paths.py /path/to/resume_paths.py [frozen-auditor]")
     path = Path(sys.argv[1]).resolve(strict=True)
     NativePairTests.controller_path = path
+    if len(sys.argv) == 3:
+        NativePairTests.auditor_path = Path(sys.argv[2]).resolve(strict=True)
     NativePairTests.controller = import_controller(path)
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(NativePairTests)
     result = unittest.TextTestRunner(verbosity=2).run(suite)

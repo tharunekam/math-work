@@ -91,12 +91,13 @@ class Native(unittest.TestCase):
         head = self.commit("head", p)
         base = self.commit("base", r)
         closure = h.build_base(base, self.h)
-        (self.repo / "shallow").write_text(head + "\n")
+        (self.repo / "shallow").write_bytes((head + "\n").encode("ascii"))
         self.assertEqual(self.git("rev-list", "--count", head), "1")
         self.assertEqual(h.certify(closure, head, self.h).merge_base, r)
         self.h.close()
         missing = self.repo / "objects" / p[:2] / p[2:]
         data = missing.read_bytes()
+        missing.chmod(0o600)
         missing.unlink()
         with h.GitHeaders(self.repo) as fresh:
             with self.assertRaises(h.MissingHeader) as err:
