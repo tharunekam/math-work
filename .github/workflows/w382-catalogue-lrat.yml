@@ -1,0 +1,60 @@
+name: Reproduce the complete LRAT certificate for the width-45 catalogue
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-catalogue-lrat.yml'
+      - 'research/math-fleet/workers/w382/search/catalogue_cnf.py'
+      - 'research/math-fleet/workers/w382/search/replay_catalogue_lrat.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: research/math-fleet/workers/w382/search
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w128/adaptive/beyond48/family23.zip
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: arminbiere/cadical
+          ref: 3ff42f04384489916f017acd6d5e7cbfa7257be7
+          path: cadical
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: drat-trim
+          persist-credentials: false
+      - name: Build the pinned solver and independent LRAT checker
+        run: |
+          (cd cadical && ./configure && make -j2)
+          make -C drat-trim lrat-check
+      - name: Reconstruct and replay all positive hints
+        run: |
+          set -euo pipefail
+          mkdir result
+          src=current/research/math-fleet/workers/w382/search
+          unzip -p prior/research/math-fleet/workers/w128/adaptive/beyond48/family23.zip size23-masks.txt > result/masks.txt
+          printf '%s  %s\n' a3d2aa5b061a11cec6bb7b6854ba8da18a2ab0216383eecd6b801386b9c4d818 result/masks.txt | sha256sum -c -
+          python3 "$src/catalogue_cnf.py" result/masks.txt result/catalogue.cnf
+          printf '%s  %s\n' c34b00639a2e90c6dffaf41cb919505e853220b15970b2b32ea17da98246d133 result/catalogue.cnf | sha256sum -c -
+          python3 "$src/replay_catalogue_lrat.py" result/catalogue.cnf cadical/build/cadical drat-trim/lrat-check --archive result/positive.lrat.gz > result/replay.json
+          cat result/replay.json
+          git -C current rev-parse HEAD > result/worker-commit.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: width45-positive-lrat-${{ github.sha }}
+          path: result/
+          retention-days: 90
