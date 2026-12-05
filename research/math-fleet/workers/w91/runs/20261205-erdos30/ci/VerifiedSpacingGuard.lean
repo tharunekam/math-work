@@ -11,6 +11,7 @@ import FiniteSidonSpacing
 import CyclicGapInterval
 import Singer707Interval
 import SingerElementaryInterval
+import SingerShortGapPairs
 
 #print axioms W91.SingerCyclicLags.exists_ordered_labels
 #print axioms W91.SingerCyclicLags.sum_distance
@@ -78,3 +79,8 @@ import SingerElementaryInterval
 #print axioms W91.SingerElementaryInterval.constant_cap
 #print axioms W91.SingerElementaryInterval.singer_gap
 #print axioms W91.SingerElementaryInterval.prime_power_interval
+#print axioms W91.SingerShortGapPairs.end_gaps_le
+#print axioms W91.SingerShortGapPairs.reversed_arcs
+#print axioms W91.SingerShortGapPairs.triangular
+#print axioms W91.SingerShortGapPairs.all_distances
+#print axioms W91.SingerShortGapPairs.complete_triangular

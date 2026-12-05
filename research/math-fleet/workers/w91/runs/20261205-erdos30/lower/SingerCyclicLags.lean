@@ -75,7 +75,7 @@ private theorem ordered_le {p : ZMod k → ZMod M} (hp : ordered p)
   · exact (hp he).le
 
 omit [NeZero M] in
-private theorem label_injective {p : ZMod k → ZMod M} (hp : ordered p) :
+theorem label_injective {p : ZMod k → ZMod M} (hp : ordered p) :
     Function.Injective p := by
   intro i h he
   apply ZMod.val_injective k

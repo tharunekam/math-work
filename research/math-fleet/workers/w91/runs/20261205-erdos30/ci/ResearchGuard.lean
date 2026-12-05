@@ -114,6 +114,7 @@ import ShortDyadicExamples
 import ShortPublishedDrops
 import SingerElementaryInterval
 import DyadicPrimeBlocks
+import SingerShortGapPairs
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -551,3 +552,8 @@ import DyadicPrimeBlocks
 #print axioms W91.SingerElementaryInterval.singer_gap
 #print axioms W91.SingerElementaryInterval.prime_power_interval
 #print axioms W91.DyadicPrimeBlocks.count_primes_4096_8192
+#print axioms W91.SingerShortGapPairs.end_gaps_le
+#print axioms W91.SingerShortGapPairs.reversed_arcs
+#print axioms W91.SingerShortGapPairs.triangular
+#print axioms W91.SingerShortGapPairs.all_distances
+#print axioms W91.SingerShortGapPairs.complete_triangular
