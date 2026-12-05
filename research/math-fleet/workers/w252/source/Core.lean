@@ -55,9 +55,12 @@ private theorem neighbour_bound {p a m : ℕ} (hp : p.Prime) (hp5 : p ≤ 5) (ha
   · simp [hk0]
   have hqm : q ∣ m := dvd_trans (dvd_pow_self _ hk0) hk
   have hne : q ≠ p := by
-    rintro rfl
-    have h := Nat.dvd_gcd hqm (dvd_pow_self q ha.ne')
-    exact hq.not_dvd_one (hg ▸ h)
+    intro eq
+    have hpow : q ∣ p^a := by rw [eq]; exact dvd_pow_self p ha.ne'
+    have h := Nat.dvd_gcd hqm hpow
+    change Nat.gcd m (p^a) = 1 at hg
+    rw [hg] at h
+    exact hq.not_dvd_one h
   obtain ⟨hsub,hbase,htwo⟩ := mod_facts (prime_le_five hp hp5) (prime_le_five hq (hs q hq hqm)) hne
   letI : Fact q.Prime := ⟨hq⟩
   have hsmall := (padicValNat_dvd_iff_le (p:=q) hdpos.ne').mp (dvd_trans hk hd)
@@ -70,7 +73,8 @@ private theorem neighbour_bound {p a m : ℕ} (hp : p.Prime) (hp5 : p ≤ 5) (ha
     rw [htwo rfl] at h
     omega
   · have he := padicValNat.pow_sub_pow (p:=q) (hq.odd_of_ne_two h2) (x:=p^4) (y:=1) hb hsub hbase hz.ne'
-    simpa only [one_pow] using hsmall.trans_eq he
+    simp only [one_pow] at he
+    exact hsmall.trans_eq he
 
 private theorem growth {a : ℕ} (ha : 16 ≤ a) : 1248*a+1 < 2^a := by
   induction a, ha using Nat.le_induction with
