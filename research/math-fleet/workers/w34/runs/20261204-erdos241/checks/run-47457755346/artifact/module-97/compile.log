@@ -1,0 +1,60 @@
+/home/runner/work/_temp/w34-lean-hzfkm04k/W34OddGraphArithmetic.lean:30:44: error: unexpected token '+'; expected term
+/home/runner/work/_temp/w34-lean-hzfkm04k/W34OddGraphArithmetic.lean:26:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Matroid ?m.120) 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  Matroid ?m.120
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/_temp/w34-lean-hzfkm04k/W34OddGraphArithmetic.lean:26:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Neg ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/_temp/w34-lean-hzfkm04k/W34OddGraphArithmetic.lean:21:57: error: unsolved goals
+m k s : ℕ
+hm : 5 ≤ m
+hodd : k % 2 = 1
+hsq : m = k ^ 2 + 2
+hprod : (m - k) * (m + k) = 2 ^ s
+hk : 2 ≤ k
+hmul : 2 * k ≤ k * k
+⊢ False
+/home/runner/work/_temp/w34-lean-hzfkm04k/W34OddGraphArithmetic.lean:48:15: error: unexpected token ':='; expected term
+/home/runner/work/_temp/w34-lean-hzfkm04k/W34OddGraphArithmetic.lean:48:12: error: Application type mismatch: The argument
+  k
+has type
+  ℕ
+but is expected to have type
+  Matroid ?m.232
+in the application
+  Matroid.IsMinor k
+/home/runner/work/_temp/w34-lean-hzfkm04k/W34OddGraphArithmetic.lean:36:65: error: unsolved goals
+case hk
+m t s : ℕ
+hm : 5 ≤ m
+z : ℤ
+ho : z % 2 = 1
+hsq : z ^ 2 = ↑m - 2
+ht : 2 * ↑t = ↑m ^ 2 - ↑m + 2
+hpow : t = 2 ^ s
+k : ℕ := z.natAbs
+hkc : ↑k = |z|
+hksq : ↑k ^ 2 = z ^ 2
+hkn : m = k ^ 2 + 2
+hkodd : k % 2 = 1
+⊢ sorry ≤m sorry
+
+m t s : ℕ
+hm : 5 ≤ m
+z : ℤ
+ho : z % 2 = 1
+hsq : z ^ 2 = ↑m - 2
+ht : 2 * ↑t = ↑m ^ 2 - ↑m + 2
+hpow : t = 2 ^ s
+k : ℕ := z.natAbs
+hkc : ↑k = |z|
+hksq : ↑k ^ 2 = z ^ 2
+hkn : m = k ^ 2 + 2
+hkodd : k % 2 = 1
+hk : sorry ≤m sorry
+⊢ False

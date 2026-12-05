@@ -35,15 +35,15 @@ def check_groups():
                     k2=tuple(2*j % 4 for j in k)
                     if not any(k2):
                         assert b==v==0 and a*(q-m+2)==-2*s
-                        if 4*h*h+2*h<m-2:
+                        if h*h+2*h<m-2:
                             assert s==0
                         counts['order_two_instances']+=1
                     else:
                         kap,z=amp(k2,A); assert z==0
                         assert a*(q-c+kap)==-2*s and b*(q-c-kap)==-2*v
                         # Equivalent to condition (5) once the radical is real.
-                        gap=c-8*h*h-2*h
-                        if 4*h*h+2*h<m-2 and gap>0 and gap*gap>m-2:
+                        gap=c-2*h*h-2*h
+                        if h*h+2*h<m-2 and gap>0 and gap*gap>m-2:
                             assert s==v==0
                         counts['order_four_instances']+=1
     return dict(counts)

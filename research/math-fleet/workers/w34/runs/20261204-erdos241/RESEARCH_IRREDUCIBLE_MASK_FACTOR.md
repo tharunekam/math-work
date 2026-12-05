@@ -1,0 +1,40 @@
+# The irreducible nonreciprocal factor of an integer B3 mask
+
+Worker w34, 2026-12-05 UTC. Written finite mathematics for Erdős 241. The root interval asymptotic remains open.
+
+Let A be an integer B3 set of m≥3 elements, translated to have endpoints 0,d. Write P(X)=Σ_{a∈A}X^a and H*(X)=X^{deg H}H(1/X) for a polynomial with nonzero constant coefficient. Then P has precisely one non-self-reciprocal irreducible factor F over Q, counted with multiplicity. It is monic, occurs to the first power, and has constant coefficient 1. For EVERY integer n≥1 the polynomial F(X^n) is irreducible over Q. Moreover deg F=d−deg gcd(P,P*). In particular the preceding phase-variation theorem in RESEARCH_RECIPROCAL_MASK_ROOTS.md gives liminf deg F/d≥σ/4 along any m→∞ sequence whose empirical distributions of a/d converge to a symmetric probability measure with variance σ²>0. The macroscopic result thus identifies one Galois orbit of that size.
+
+## Reconstructing a support from differences
+
+B3 implies B2, so each nonzero difference in D=A−A has a unique ordered representation p−q, p,q∈A. Consider two different nonzero differences p−q and s−t. Their difference belongs to D precisely when p=s or q=t. The converse follows by subtraction. In the forward direction write (p−q)−(s−t)=u−v. B3 identifies the multisets {p,t,v} and {q,s,u}. If p≠s and q≠t, the first p must match u since p≠q. Then t must match q or s, impossible because q≠t and s≠t.
+
+If an integer set B has B−B⊆D, choose b₀∈B. The vectors b−b₀ for b≠b₀ correspond to distinct edges (p,q) of a bipartite graph on two copies of A. The edges meet pairwise by the preceding criterion. Such a family is a star: if two edges share one endpoint and have different other endpoints, every other edge must meet their shared endpoint. The assertion for at most one edge follows directly. Thus B is contained in a translate of A or of −A, with the center b₀ itself included. In particular if |B|=m the inclusion is equality. This proof requires only the difference-set inclusion for B.
+
+There is a finite error bound as well. If |B|=n≥10 and at most K≤n²/100 unordered pairs from B have difference outside D, choose a pivot of bad degree at most 2K/n. Its k≥n−1−2K/n good neighbors again give distinct bipartite edges. At most K pairs of these edges are disjoint. If Δ denotes the maximum degree, each edge meets at most 2Δ−2 others. Comparing the total number of intersecting pairs with k(k−1)/2−K gives Δ≥(k+1)/2−K/k. Here k≥4n/5, so Δ−1≥n/4. Every edge outside a maximal star meets at most one of the Δ star edges, so (Δ−1)(k−Δ)≤K. The pivot and Δ neighbors lie in a translate of ±A, leaving at most 2K/n+K/(Δ−1)≤6K/n points outside. This statement places no separate Sidon condition on B.
+
+## Spectral factors and dilations
+
+Factor P into monic integral irreducibles. Each constant coefficient is ±1. Choose a product V of any multiset of factors, let U=P/V, and flip the chosen factors by forming Q=UV*. This integer polynomial has degree d, nonzero constant coefficient, Q(1)=P(1)=m and QQ*=PP*. If q_j are its coefficients then Σq_j²=m, by comparing the coefficient of X^d. Hence Σq_j(q_j−1)=0, and each summand is a nonnegative integer. All q_j belong to {0,1}. In particular both endpoint coefficients are one. The equality of autocorrelations identifies the difference sets of the two supports and Q has m terms. Reconstruction above and the endpoints force Q=P or Q=P*.
+
+For clarity the implications for multiplicities can be seen by grouping the nonsymmetric monic irreducibles into pairs {g,g^♯}, where g^♯ is the monic associate of g*. Each irreducible in such a pair has matching constant-sign conventions under flipping; the polynomial as a whole already has both endpoints one. If two distinct pairs contribute a factor, flipping factors to change the exponents in just one pair can give a new exponent vector different from both the original and its complete swap. More explicitly, the total multiplicity n_i of each pair is fixed, but all n_i+1 choices of the multiplicity assigned to g can be obtained independently by flipping individual copies. At most two monic output polynomials occur. Thus ∏_i(n_i+1)≤2, which allows at most one nonsymmetric factor counted with multiplicity. At least one is needed: otherwise P=P* up to sign, with the sign positive by P(1)>0. Then A=d−A, and any interior a produces 0+d=a+(d−a), contradicting B2 even if a=d/2. A self-reciprocal monic factor cannot have constant coefficient −1 because such a factor is the negative of its reciprocal and vanishes at 1. This also forces the unique remaining monic F to have constant coefficient 1.
+
+Write R=P/F, so R*=R. Distinct irreducibles F,F* are coprime and gcd(P,P*)=R after monic normalization. For n≥1, nA is still B3, and P(X^n) is its mask. Substitution into a Bézout identity over Q[X] shows F(X^n) and F*(X^n) are coprime. Therefore no irreducible factor of F(X^n) is self-reciprocal: such a factor would also divide the reciprocal of F(X^n), namely F*(X^n). Applying the preceding factor count to P(X^n) proves that F(X^n) is irreducible. Consequently it has degree n·deg F, and an n-th root of any root α of F generates an extension of degree n over Q(α). All irreducible factors of R(X^n) are self-reciprocal.
+
+The general spectral-factor criterion here is classical, commonly called the Ljunggren–Filaseta lemma. An explicit formulation and proof appear in Kashyap and Siegel, “Equalities among capacities of (d,k)-constrained systems,” Lemma 4, https://doi.org/10.1137/S0895480102413710 . Rosenblatt and Seymour's integral factorization treatment of homometric sets is https://doi.org/10.1137/0603035 . We make no literature priority claim for the specialization to B3 supports.
+
+## An annulus for every shared root
+
+Independently, even the B2 hypothesis forces 2/3<|α|<3/2 whenever P(α)=P*(α)=0. Only r=|α|>1 needs proof, by inversion. Any root of this monic polynomial with endpoint coefficients one and remaining coefficients zero or one has r<2: otherwise the leading term strictly dominates the sum of the smaller terms. Set L=A\{0} and T=(d−A)\{0}; they intersect only at d by uniqueness of 0+d. Evaluating at α and 1/α and isolating the leading or constant term gives Σ_{s∈L}r^{−s}≥1 and Σ_{s∈T}r^{−s}≥1. Therefore
+
+    2 ≤ Σ_{s=1}^{d−1}r^{−s} + 2r^{−d}
+      = 1/(r−1) + (r−2)r^{−d}/(r−1) < 1/(r−1).
+
+For d≥7 at least one of 1,2,3 is missing from L∪T. If 1 and 2 occurred on the same end then the gap one would repeat inside that end. If they occur on opposite ends, adding 3 on the end containing 1 repeats the other end's gap 2, while adding it on the end containing 2 repeats the other end's gap 1. The two endpoint neighborhoods up to distance three are disjoint here. Consequently the stronger necessary inequality 2<1/(r−1)−r^{−3} holds. This controls roots at a fixed radial distance from the circle; roots on microscopic scales approaching it are compatible. These exact factor and annulus restrictions do not provide a bound for the missing proportion of the signed interval core.
+
+There is a stronger phase-sensitive bound. Write α=r exp(iθ) and t=1/r<1. The two zero equations give 1≤Σ_{j∈L} t^j(−cos(jθ))₊ and the analogous expression for T, by taking real parts after isolating the constant power in each. Hence
+
+    2 ≤ Σ_{j≥1} t^j (−cos(jθ))₊ + t^d
+      ≤ [Σ_{j≥1}t^j − Σ_{j≥1}t^j cos(jθ)]/2 + t^d
+      ≤ t/(1−t²) + t^d = r/(r²−1) + r^(−d).
+
+The middle inequality uses (−x)₊≤(1−x)/2 for |x|≤1. The real part of the geometric series is (t cos θ−t²)/(1−2t cos θ+t²), increasing in cos θ, with minimum −t/(1+t). The right side above strictly decreases in r>1. At r=4/3 and d≥5 it is at most 12/7+(3/4)^5<2. Finally, for any sequence of increasing diameters the limsup of common-root moduli is at most (1+√17)/4, the positive solution of r/(r²−1)=2. Indeed if a subsequence stays above this solution by a fixed amount, its last term r^(−d) tends to zero and the inequality fails. Inverting yields the reciprocal lower limit as well.

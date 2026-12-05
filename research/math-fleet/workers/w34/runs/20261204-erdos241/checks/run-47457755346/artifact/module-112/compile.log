@@ -1,0 +1,14 @@
+/home/runner/work/_temp/w34-lean-hzfkm04k/W34QuotientCentroid.lean:35:4: error: Type mismatch: After simplification, term
+  triple_moment (⇑l ∘ u) r
+ has type
+  @Eq C (∑ i, ∑ j, ∑ k, if i + j - k = r then (⇑l ∘ u) i + (⇑l ∘ u) j - (⇑l ∘ u) k else 0)
+    (Fintype.card D • ∑ i, (⇑l ∘ u) i)
+but is expected to have type
+  @Eq C (∑ x, ∑ x_1, ∑ k, if x + x_1 - k = r then l (u x) + l (u x_1) - l (u k) else 0) (Fintype.card D • ∑ i, l (u i))
+/home/runner/work/_temp/w34-lean-hzfkm04k/W34QuotientCentroid.lean:38:4: error: Type mismatch: After simplification, term
+  doubled_moment (⇑l ∘ u) r
+ has type
+  @Eq C (∑ i, ∑ j, if i + i - j = r then (⇑l ∘ u) i + (⇑l ∘ u) i - (⇑l ∘ u) j else 0)
+    (2 • ∑ i, (⇑l ∘ u) i - ∑ i, (⇑l ∘ u) (i + i - r))
+but is expected to have type
+  @Eq C (∑ x, ∑ j, if x + x - j = r then l (u x) + l (u x) - l (u j) else 0) (2 • ∑ i, l (u i) - ∑ i, l (u (i + i - r)))
