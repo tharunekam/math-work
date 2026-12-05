@@ -20,3 +20,24 @@ An external worker can declare an active reservation under `reservations/<lane>/
 A connector-only coordinator may submit the compact seven-field manifest. Set `schema` to 1. Include `lane`, `predecessor_run_id`, `predecessor_attempt`, `last_published_scientific_commit`, `checkpoint_commit` and `next_unreserved_unit` as calculated from the actual fourth-wave checkpoint. For positive geometry this final object contains `sample`, `first_host_case`, `prefix_sha256`, `depth` and `operation` set to `conditional_geometry`. For an orbit interval it also includes `orbit`, `signed_start_inclusive`, `signed_end_exclusive` and `signed_orbit_size`, with `operation` set to `next_orbit_interval`. Census intervals use `sample`, `orbit`, `first_case`, `last_case`, `signed_orbit_size` and `operation` set to `first_host_interval`. The producer command supplies all variants. Use `requests/<lane>/<predecessor_run_id>-<predecessor_attempt>-<checkpoint_commit>.json` under the control directory and the subject `[w102-checkpoint] <lane> <predecessor_run_id>/<predecessor_attempt>`. The hosted admission job validates the same evidence for compact manifests and full manifests.
 
 Scientific search can run for another bounded four waves. A later request must name that newly completed scientific predecessor and its fresh receipt. The coordinator creates no periodic status commits.
+
+## Resume the constructive sample-323 prefix
+
+The focused branch fixes first host 3 and second host 1392. The complete third-orbit prefix through case 1177 is pinned at `b5d4bba6c0e30ff8d0e64307594ac2f4262e89a7`. Third-host case 1177 has an exhausted fourth orbit and is excluded. The full 1,964-candidate replay and both additional geometric certificates are available at `ef7dab170a476ed5ec02f0320cb946540b04cdc8`. Earlier third case 135 remains open following a resource-limited geometry check.
+
+The first resumed interval covers third cases 1178–1241. Case 1178 is its sole surviving candidate and reaches 972 independently reconstructed plane cosets. Its exact coordinates and all 64 outcomes are pinned at `5e36cf885c7d8d38dbf6079b5393b89c76adbc41`. Every later operation can start from these receipts.
+
+```sh
+w=research/lefttosolve/mo-460505/w102
+control="$w/bare-gluing/continuation-control"
+front="$w/bare-gluing/deeper/positive-323/case-1392"
+python3 "$control/focus-frontier.py" --checkpoint-directory "$front/third-slices" --reservation-directory "$control/reservations/positive"
+```
+
+The command identifies the next free inclusive range, any isolated deferred cases, checked third-host survivors and any currently reserved fourth-orbit range. Use the latest W102 head and reserve the exact emitted range before starting. A new worker can add a distinct signed range under `reservations/positive/<owner>.json` without disturbing an existing fourth-orbit worker. For the currently recorded 64-case receipt, the next new interval is 1242–1305. Substitute the actual new endpoints after later receipts.
+
+```sh
+python3 "$control/focus-slice.py" --canonical "$w/constructions" --geometry "$w/bare-gluing/deeper" --transcript "$front/third-orbit-through-1177.json" --first "$first" --last "$last" --output "$front/third-slices/$(printf 'cases-%05d-%05d.json' "$first" "$last")"
+```
+
+The focused solver verifies that its source inputs match the pinned hashes and compiles the canonical C++ checker. It refuses an interval overlapping earlier saved work. Run case 135 alone when specifically revisiting its deferred geometry. Commit a new case receipt to W102 and release its reservation with the result. A positive fourth-host candidate still requires continuation and full ambient-model verification.
