@@ -39,5 +39,8 @@ For fixed r the leading coefficient of the lower bound on m is
 t≤1328, and b≥672. The displayed sufficient condition covers m≤28678.
 Keeping t in both sides of the sharper inequality forces m≥29007:
 for this example the lower bound 1+t+⌈(2000−t)659/16⌉ is minimized at
-t=1328. This is a proof on paper; compilation of the density argument is
-tracked separately from the finite-palette coloring range.
+t=1328. `uniform_density_by_blocker_count`, `uniform_density_range`,
+`density_configuration_chromaticNumber`, and `rank_four_order_thousand`
+are kernel-checked. Their formal statements require only r≥2 plus the
+displayed strict density condition, with positive n for the parameterized
+test. [Checker receipt](receipts/47471134727/receipt.json)

@@ -42,4 +42,10 @@ For L=0 the bound is the elementary m′≥n+1. No maximum-rank hypothesis on an
 
 For a coloring theorem about a full family, it suffices that m be strictly below the resulting m′ lower bound at every possible minimum t of a minimal noncolorable subfamily. One may intersect the rank interval with t(t−1)<n−1: a noncolorable subfamily has at least n+1 lines and uses at most n(n−1) ordered point pairs. Testing only the original family's minimum t proves the deletion obstruction at that rank, not a hereditary coloring theorem.
 
-These are mathematical derivations. Verification of the capacity, counting, dichotomy, color-class charges and density implications as a complete Lean chain is tracked separately.
+The complete range H(t), the original graph conclusion for bounded ranks,
+and the example with mixed multiplicities five through eight are now
+kernel-checked in `MinimumRange.lean` and `NonuniformConfigurations.lean`.
+`MinimumMobileLines.lean` also proves a rank-weighted density obstruction.
+The last Cauchy–Schwarz argument converting the weighted count to a
+quadratic cardinality bound for arbitrary ranks is a mathematical derivation
+awaiting full Lean verification. [Checker receipt](receipts/47471134727/receipt.json)

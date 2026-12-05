@@ -5,8 +5,9 @@ Write m=|K|, d=⌊(n−1)/(r−1)⌋ and H=2(d+(r−1)²)+r². Suppose r≥3
 and n≥2r²−r. The following ordinary argument gives an n-coloring into
 matchings whenever m+H≤3n. The same argument works for every subfamily
 with these fixed ambient parameters. The Lean files in this packet verify
-individual steps. A kernel-checked theorem connecting every step to this
-complete range statement is still required.
+the whole range in `uniform_range` and transfer it to the registered graph in
+`uniform_configuration_chromaticNumber`. Both were kernel-checked in
+[run 47471134727](https://github.com/tharunekam/math-work/actions/runs/47471134727).
 
 **Deletion.** Choose an inclusion-minimal counterexample and remove a line x.
 Color the remainder using the n available colors. An unused color absorbs x.
