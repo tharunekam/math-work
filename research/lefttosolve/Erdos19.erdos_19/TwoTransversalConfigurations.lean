@@ -19,7 +19,7 @@ theorem color_two_transversals {n : ℕ} (P H : Finset (Finset (Fin n)))
       ∀ e ∈ P ∪ H, ∀ f ∈ P ∪ H, e ≠ f → (e ∩ f).Nonempty → d e ≠ d f := by
   apply color_two_transversal_of_crossing P H c pair large linear inj hB hC distinct hitB hitC
   intro T sub cross
-  have incl : T ∪ H ⊆ P ∪ H := union_subset_union_left _ sub
+  have incl : T ∪ H ⊆ P ∪ H := union_subset_union_left sub
   exact color_all_crossing_pairs T H c (fun e he => pair e (sub he)) large
     (fun e he f hf => linear e (incl he) f (incl hf)) hB hC cross
 
