@@ -1,4 +1,4 @@
-function triangleBoards(limit=12,maxv=9){
+function triangleBoards(limit=12,maxv=9,control8=false){
  const pop=n=>{let count=0;while(n){n&=n-1;count++}return count}
  function canonical(adj){
    const n=adj.length;
@@ -39,7 +39,7 @@ function triangleBoards(limit=12,maxv=9){
  }
  let graphs=new Set([canonical([6,5,3])]),out={};
  for(let m=3;m<=limit;m++){
-   if(m>=11){out[m]=Array.from(graphs).filter(k=>k.length>=7&&k.length<=m-3).map(k=>Array.from(k,c=>c.charCodeAt(0)))}
+   if(m>=11||(control8&&m===8)){out[m]=Array.from(graphs).filter(k=>m===8?k.length===6:(k.length>=7&&k.length<=m-3)).map(k=>Array.from(k,c=>c.charCodeAt(0)))}
    if(m===limit)break;
    let next=new Set();
    for(const key of graphs){
@@ -54,7 +54,7 @@ function triangleBoards(limit=12,maxv=9){
  return out
 }
 
-function edgePrimeScan(g,s) {
+function edgePrimeScan(g,s,oddControl=false) {
  const n=g.length;
  const pc=x=>{x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0F0F0F0F)*0x01010101)>>>24};
  const E=[], T=[], W=[], eid=Array.from({length:n},()=>Array(n).fill(-1)), by=Array.from({length:s},()=>Array(s).fill(-1)), ng=Array(s).fill(0);
@@ -69,7 +69,7 @@ function edgePrimeScan(g,s) {
  }
  const hist=Array(20).fill(0),bad=[],fullCount=T.length;
  let forestCount=0,completeNever=0;
- if(T.length<2)return {hist,bad,forestCount,completeNever};
+ if(T.length<(oddControl?1:2))return {hist,bad,forestCount,completeNever};
  const choose=Array.from({length:14},()=>Array(14).fill(0));for(let i=0;i<14;i++){choose[i][0]=choose[i][i]=1;for(let j=1;j<i;j++)choose[i][j]=choose[i-1][j-1]+choose[i-1][j]}
  function det(a){
    let prev=1,sign=1;
@@ -81,7 +81,7 @@ function edgePrimeScan(g,s) {
      }prev=v;
    }return sign*a.at(-1).at(-1);
  }
- for(let t=2;t<=Math.min(s-n,fullCount);t++){
+ for(let t=oddControl?1:2;t<=Math.min(s-n,fullCount);t++){
    const tp=[],ed=Array(s).fill(0),extra=Array(s).fill(0);
    function analyze(selected){
      completeNever++;
@@ -99,7 +99,7 @@ function edgePrimeScan(g,s) {
      const a=Array.from({length:t},()=>Array(t).fill(0));
      tp.forEach((u,j)=>{for(const [e,sign] of T[u].a)a[comp[e]][j]+=orient[e]*sign});
      let d=Math.abs(det(a));if(d>16)throw Error('bound');hist[d]++;
-     let p=d;if(p){while(p%2===0)p/=2;while(p%3===0)p/=3;}
+     let p=d;if(p){while(p%2===0)p/=2;if(!oddControl)while(p%3===0)p/=3;}
      if(p>1 && bad.length<32)bad.push({edges:E.slice(),triangles:[...tp.map(u=>T[u].v),...selected.map(u=>W[u].v)],det:d});
    }
    function matching(need) {
@@ -135,7 +135,7 @@ function edgePrimeScan(g,s) {
    }
    function distribute(start,left,hot,odd,high,max) {
      if(!left){
-       if((high<2 && max<3)|| t+pc(odd)/2>s-n)return;
+       if((oddControl?high===0:(high<2 && max<3))|| t+pc(odd)/2>s-n)return;
        const need=extra.map((d,i)=>2+d-ed[i]);
        if(need.some((d,i)=>d<0||d>pc(ng[i])))return;
        matching(need);return;
@@ -158,23 +158,65 @@ function edgePrimeScan(g,s) {
  }
  return {hist,bad,forestCount,completeNever}
 }
-function main() {
- const boards = triangleBoards();
- const result = {};
- for (const [n,v] of [[11,7],[11,8],[12,7],[12,8],[12,9]]) {
-   const hist = Array(17).fill(0), exceptions = [];
-   let graphs=0, covers=0;
-   for (const graph of boards[n]) {
-     if(graph.length!==v) continue;
-     graphs++;
-     const replay=edgePrimeScan(graph,n);
-     covers+=replay.completeNever;
-     replay.hist.slice(0,17).forEach((count,i)=>hist[i]+=count);
-     exceptions.push(...replay.bad);
-   }
-   result[n+"-"+v]={triangle_containing_boards:graphs,degree_covers:covers,
-     forest_determinants:hist,exceptional_count:exceptions.length,first_exception:exceptions[0]||null};
+
+function extensionAudit(record) {
+ const edges=record.edges, base=record.triangles;
+ const pop=x=>{let c=0;while(x){x&=x-1;c++}return c};
+ function incidence(e,t){return (e&t)===e?(pop(e&((e^t)-1))%2?-1:1):0;}
+ function det(m){
+  const a=m.map(row=>row.map(BigInt));let sign=1n,prev=1n;
+  for(let i=0;i<a.length-1;i++){
+   let j=i;while(j<a.length&&!a[j][i])j++;if(j===a.length)return 0;
+   if(i!==j){[a[i],a[j]]=[a[j],a[i]];sign=-sign;}
+   const p=a[i][i];for(let j=i+1;j<a.length;j++)for(let l=i+1;l<a.length;l++){
+    const z=p*a[j][l]-a[j][i]*a[i][l];if(z%prev)throw Error("nonexact division");
+    a[j][l]=z/prev;
+   }prev=p;
+  }
+  return Number(sign*a.at(-1).at(-1));
  }
- console.log(JSON.stringify(result));
+ const cols=new Set();
+ for(const a of edges)for(const b of edges){const x=a|b;if(pop(x)===3&&!base.includes(x))cols.add(x);}
+ const gcd=(a,b)=>b?gcd(b,a%b):a, cases=[];
+ for(const t of [...cols].sort((a,b)=>a-b)){
+  const ts=[...base,t],mat=edges.map(e=>ts.map(t=>incidence(e,t)));
+  const a=ts.map((_,j)=>Math.abs(det(mat.map(row=>row.filter((_,k)=>j!==k)))));
+  const divisor=a.reduce(gcd,0);const indices=a.map(z=>z/divisor);
+  cases.push({t,indices,zero:indices.includes(0),has_unit:indices.includes(1)});
+ }return cases;
 }
-if (require.main===module) main();
+function main() {
+  const boards=triangleBoards(12,9,true), cases={}, allExtensions=[];
+  let control;
+  for(const [s,v] of [[8,6],[11,7],[11,8],[12,7],[12,8],[12,9]]){
+    let graphs=0, covers=0;
+    const hist=Array(20).fill(0), exceptions=[];
+    for(const board of boards[s]){
+      if(board.length!==v)continue;
+      graphs++;
+      const r=edgePrimeScan(board,s,s===8);
+      covers+=r.completeNever;
+      r.hist.forEach((n,i)=>hist[i]+=n);
+      exceptions.push(...r.bad);
+    }
+    const highCount=hist.reduce((total,count,d)=>{
+      let p=d;
+      if(p){while(p%2===0)p/=2;if(s!==8)while(p%3===0)p/=3;}
+      return total+(p>1?count:0);
+    },0);
+    if(highCount!==exceptions.length) throw Error("exception list truncated");
+    if(s===8){control={boards:graphs,h:hist,raw:covers,ex:exceptions};continue;}
+    cases[s+"-"+v]={triangle_containing_boards:graphs,covers,
+      forest_determinants:hist.slice(0,17),exceptions};
+    for(const witness of exceptions) {
+      if(s!==12 || witness.det!==5) throw Error("unexpected smaller-order obstruction");
+      const lifts=extensionAudit(witness);
+      if(lifts.some(x=>!x.has_unit))throw Error("unit-free extension");
+      allExtensions.push(lifts);
+    }
+  }
+  if(control.ex.length || allExtensions.length!==4 ||
+     allExtensions.reduce((s,x)=>s+x.length,0)!==39)throw Error("incorrect coverage");
+  console.log(JSON.stringify({order_eight_odd_control:control,cases,extension_indices:allExtensions},null,2));
+}
+if(require.main===module)main();
