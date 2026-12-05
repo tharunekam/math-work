@@ -1,0 +1,81 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "FourteenCase128CoreShape": {
+      "source_blob": "f92e6f44bbc5ea1736ba2713a31fdc2bb1a3c4db",
+      "source_sha256": "1c25a4cd7fbe225c64d121254b00c461d31209b228aa459b1e566e72c0b77bc9",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/FourteenCase128CoreShape.olean",
+        "FleetHelpers/FourteenCase128CoreShape.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.FourteenCase128.actual_core_case' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":24},\"fileName\":\"FleetHelpers/FourteenCase128CoreShape.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":24},\"severity\":\"information\"}\n",
+      "wall_s": 1.459,
+      "user_cpu_s": 0.329669,
+      "system_cpu_s": 0.100057,
+      "peak_rss_kib": 774420,
+      "olean_sha256": "c2d3aa72c5c19931f9df73151ff4ac4453cc0f6088f58da3b325053f0a37ae39"
+    },
+    "FourteenCase135CoreShape": {
+      "source_blob": "0914a169044f51d04f53260915e7b7890874d9c9",
+      "source_sha256": "4b744a1fa26a76b27ad4e7d3d0c010943aeb8ead5c8103ffa97c53b9c749cf91",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/FourteenCase135CoreShape.olean",
+        "FleetHelpers/FourteenCase135CoreShape.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.FourteenCase135.actual_core_case' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":24},\"fileName\":\"FleetHelpers/FourteenCase135CoreShape.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":24},\"severity\":\"information\"}\n",
+      "wall_s": 0.971,
+      "user_cpu_s": 0.308023,
+      "system_cpu_s": 0.11008599999999999,
+      "peak_rss_kib": 775448,
+      "olean_sha256": "dc5a74b5c10e17e9bf8b808de63facdfa804be642418d292f7e66a793b93f51a"
+    },
+    "FourteenFirstSupplement": {
+      "source_blob": "04b924eebf8c7181df4570e314ad7a3e17d46fff",
+      "source_sha256": "651155d4ad8147ef0938be09bbbe3e9cfa30043c729fe8da8b6342bc993d12af",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/FourteenFirstSupplement.olean",
+        "FleetHelpers/FourteenFirstSupplement.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.FourteenFirstSupplement.refute' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":16},\"fileName\":\"FleetHelpers/FourteenFirstSupplement.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":16},\"severity\":\"information\"}\n",
+      "wall_s": 1.596,
+      "user_cpu_s": 0.355026,
+      "system_cpu_s": 0.101766,
+      "peak_rss_kib": 776492,
+      "olean_sha256": "6dd9919a6db918f057d9c874551267200ecb8c0e4de2f3f45780bde8547faeca"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-FourteenFirstSupplement.lean"
+    ],
+    "source": "import FleetHelpers.FourteenCase128CoreShape\nimport FleetHelpers.FourteenCase135CoreShape\nimport FleetHelpers.FourteenFirstSupplement\n#print axioms FleetHelpers.FourteenCase128.reject\n#print axioms FleetHelpers.FourteenCase128.classify\n#print axioms FleetHelpers.FourteenCase128.no_link\n#print axioms FleetHelpers.FourteenCase128.core_base_card\n#print axioms FleetHelpers.FourteenCase128.actual_core_case\n#print axioms FleetHelpers.FourteenCase135.reject\n#print axioms FleetHelpers.FourteenCase135.classify\n#print axioms FleetHelpers.FourteenCase135.no_link\n#print axioms FleetHelpers.FourteenCase135.core_base_card\n#print axioms FleetHelpers.FourteenCase135.actual_core_case\n#print axioms FleetHelpers.FourteenFirstSupplement.all_blocked\n#print axioms FleetHelpers.FourteenFirstSupplement.refute\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.FourteenCase128.reject' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.FourteenCase128.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.FourteenCase128.no_link' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.FourteenCase128.core_base_card' depends on axioms: [propext]\n'FleetHelpers.FourteenCase128.actual_core_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.FourteenCase135.reject' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.FourteenCase135.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.FourteenCase135.no_link' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.FourteenCase135.core_base_card' depends on axioms: [propext]\n'FleetHelpers.FourteenCase135.actual_core_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.FourteenFirstSupplement.all_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.FourteenFirstSupplement.refute' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}
