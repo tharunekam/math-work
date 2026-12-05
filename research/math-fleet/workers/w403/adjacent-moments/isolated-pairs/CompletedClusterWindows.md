@@ -1,0 +1,11 @@
+# Completing the forced prefix to the required ordinary cardinality
+
+For maximum exceptional exponent H=1,000,000, every odd exceptional size t from 5 through 31, and every finite odd ordinary support, the two moments differ whenever
+
+D=Σ_{i=2}^t(e_i−e₂) ≤ 130549−3(t−1)−bitlength((t+2)!).
+
+The exceptional exponents are distinct and increasing, with arbitrary first exponent and arbitrary adjacent or nonadjacent inner positions. The ordinary exponents and odd cardinality are unbounded. The formula gives 130524 for t=5, 130486 for t=11, 130414 for t=21 and 130336 for t=31.
+
+This sharpens the first ClusterWindows.md computation. The cardinality range through 501 is already excluded without an index bound by the preceding publication 7aa388f956d00691307184e92d56c2fed035b217. At a binary inverse gap let n be the number of forced ordinary exponents below K=e₂, E their sum, and m=max(503−n,0). The smallest total exponent sum of a completion of size at least 503 is at least E+mK+m(m−1)/2. The leading term also contributes a factor of at least 503!. Lean checked 2^3794≤503!<2^3795. Thus an exponent lower bound for the ordinary moment is E+mK+m(m−1)/2+3794. The function obtained by subtracting (t−1)K has slope m−(t−1) in a fixed gap. Its smallest value is reached at the first eligible K if this is nonnegative, and at the last K otherwise. CompletionSum.lean proves the general bound for arbitrary strictly increasing suffixes and checks the exact factorial binary floor. Its kernel receipts are in completion-sum.log.
+
+The large-R all-height bound is identical to ClusterWindows.md. R=3521 suffices for all fourteen cardinalities. The exact integer verifier cluster-completion.js computes every smaller R and every necessary gap; the limiting pair is R=1,K=3 for each cardinality. The compact JSON receipt retains all 49,294 cardinality-by-minimum rows, including the large-R cases. To inspect it, decompress cluster-completion-1000000.json.gz. Its uncompressed 1,007,238 bytes have SHA-256 dad75d543080016a84dff5eaa2ef399f1b5a962e0edfb9550bfecef71ced9ff1. The result derives from an upper bound on the exceptional value and a lower bound on the ordinary one, so it applies simultaneously to every offset pattern in its stated range.
