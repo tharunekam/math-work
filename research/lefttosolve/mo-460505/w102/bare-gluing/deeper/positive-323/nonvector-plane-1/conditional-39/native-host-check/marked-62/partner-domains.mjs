@@ -92,6 +92,7 @@ export function engine(root, physical, implications, model, mask, {periods: useP
     const state = signed.slice();
     const inside = new Uint8Array(n), points = [];
     let terminal, nativeResult;
+    const nativeDomains=new Map();
     function point(x) {
       if (inside[x] || terminal) return;
       if (!allowed[x]) { terminal = ['outside', x]; return; }
@@ -103,7 +104,7 @@ export function engine(root, physical, implications, model, mask, {periods: useP
     function legal(d, t) {
       if (t === d || t === neg[d] || (t && state[rep[t]] === 0) || (!t && nonshort[d])) return false;
       for (const a of [d, rep[plus(d, t)], rep[minus(d, t)]]) {
-        if ((state[a] >= 0 && state[a] !== t) || banned(a, t)) return false;
+        if ((state[a] >= 0 && state[a] !== t) || banned(a, t) || (nativeDomains.has(a) && !nativeDomains.get(a).has(t))) return false;
       }
       return true;
     }
@@ -319,6 +320,14 @@ export function engine(root, physical, implications, model, mask, {periods: useP
       if(nativeScreen && !terminal && !changed && oldCount===points.length){
         nativeResult=nativeScreen({points,inside,allowed,state,axis,plus,minus,legal,implications,cascade});
         if(nativeResult.terminal){terminal=nativeResult.terminal;break;}
+        for(const [d,values] of nativeResult.restrictions||[]){
+          const old=nativeDomains.get(d);
+          const next=new Set(old?values.filter(t=>old.has(t)):values);
+          if(!next.size){terminal=['native-domain',d];break;}
+          if(!old || next.size<old.size){nativeDomains.set(d,next);changed=true;}
+          if(next.size===1 && enforce(d,next.values().next().value))changed=true;
+          if(terminal)break;
+        }
         for(const x of nativeResult.mandatory)point(x);
       }
       if (oldCount !== points.length) changed = true;
