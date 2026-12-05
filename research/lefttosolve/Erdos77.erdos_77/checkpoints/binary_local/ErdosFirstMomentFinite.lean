@@ -29,7 +29,7 @@ theorem classical_first_moment (n k : ℕ) (hk : 2≤k)
   apply Nat.lt_of_not_ge
   intro large
   have card:SimpleGraph.classicalRamsey k k≤(Finset.univ : Finset (Fin n)).card:=by
-    simpa only [Finset.card_univ,Fintype.card_fin] using large
+    simpa only [Finset.card_univ,Fintype.card_fin,SimpleGraph.diagonalRamsey] using large
   rcases Erdos77Bounds.clique_or_compl_of_classicalRamsey_le_card G k k Finset.univ card with
     ⟨S,_,hit⟩|⟨S,_,hit⟩
   · apply avoid S hit.card_eq

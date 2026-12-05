@@ -73,8 +73,8 @@ def main(args):
             run([sys.executable,str(ev/BASE/"port_first_moment.py"),str(path),str(out/"external-lean4331-port.json")],root)
             data=path.read_bytes()
         elif name=="ErdosCellFirstMoment":
-            data=require_hash(blob(ev,BASE+"/ErdosFirstMomentFinite.lean"),"1654de6cde0533ba24cb55f621b517851b03fb5abe3306dcb2aec01036cf8fee")
-            data=require_hash(data.replace(b"import RamseyBounds\n",b"import Support\n"),"afb7b294cb2a7d40119b2c46b058c680f7caa22bf867b2a3046929d52b78df30")
+            data=require_hash(blob(ev,BASE+"/ErdosFirstMomentFinite.lean"),"3a7ee413fe8f37c76dccb3764710ee7681f5963c36ac146097c8cb1f3a3095d3")
+            data=require_hash(data.replace(b"import RamseyBounds\n",b"import Support\n"),"1a468874b8d969b0652d2655f6063040420ad1376b22f5a3cf223bb1a9306496")
         elif name=="ProbMethodCombinatorics.Ramsey":data=b"import ErdosFirstMomentExternal\n"
         elif name.startswith("ProbMethodCombinatorics."):data=blob(pub,name.replace(".","/")+".lean")
         else:data=blob(ev,BASE+"/"+name+".lean")

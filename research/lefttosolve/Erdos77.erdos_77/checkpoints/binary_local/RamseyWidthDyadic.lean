@@ -34,7 +34,7 @@ theorem graph_quantile_moment {D : ℕ} {G : Block} (built : WidthGraph D G) (j 
   induction built with
   | atom =>
     have unitBound:=modular_order (WidthGraph.atom : WidthGraph 1 singleton)
-    have one : 0<cliqueWeight singleton := by simpa [order,singleton,cliqueWeight] using unitBound
+    have one : 1≤cliqueWeight singleton := by simpa [order,singleton,cliqueWeight] using unitBound
     exact Nat.pow_pos one
   | form n B H width sym _ ih =>
     calc
