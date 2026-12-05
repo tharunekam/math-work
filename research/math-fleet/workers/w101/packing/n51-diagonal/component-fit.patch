@@ -1,0 +1,119 @@
+--- a/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
++++ b/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
+@@ -19,12 +19,97 @@
+ struct Placement { int board, k, x, y, width, height; };
+ struct Gap { int board = -1, x = 0, y = 0, width = 0; };
+ struct Move { int k, width, height, score; };
++// Necessary region geometry and area conditions for skyline states.
++// Each tile must fit entirely between consecutive full-height columns.
++struct RegionFit { int area, limit; };
++
++static std::vector<RegionFit> region_fits(const std::vector<Board>& boards) {
++  std::vector<RegionFit> regions;
++  for (const Board& board : boards) {
++    std::array<int,maxSide> starts{}, heights{};
++    int used = 0, area = 0, limit = 0;
++    for (int x = 0; x <= board.side; ++x) {
++      const int height = x < board.side ? board.side-board.height[x] : 0;
++      int start = x;
++      while (used && heights[used-1] > height) {
++        --used;
++        start = starts[used];
++        const int width = x-start, h = heights[used];
++        // The (k,k+1) box may be rotated. A square box loses one unit.
++        limit = std::max(limit, std::min(width,h) - (width == h));
++      }
++      if (height && (!used || heights[used-1] < height)) {
++        starts[used] = start;
++        heights[used++] = height;
++      }
++      area += height;
++      if (!height && area) {
++        regions.push_back({area,limit});
++        area=0;
++        limit=0;
++      }
++    }
++  }
++  return regions;
++}
++
++static bool fit_area_possible(const std::vector<Board>& boards, Mask left) {
++  const auto regions = region_fits(boards);
++  int largest_limit = 0;
++  for (const auto& r : regions) largest_limit = std::max(largest_limit,r.limit);
++  if (left && static_cast<int>(std::bit_width(left)) > largest_limit) return false;
++  for (std::size_t i=0; i<regions.size(); ++i) {
++    const auto r = regions[i];
++    int other = 0, required = 0, available = 0;
++    for (std::size_t j=0; j<regions.size(); ++j)
++      if (j != i) other=std::max(other,regions[j].limit);
++    const int cutoff=std::min(r.limit,other);
++    Mask possible = 0;
++    for (Mask bits=left; bits; bits&=bits-1) {
++      const int k=std::countr_zero(bits)+1, area=k*(k+1);
++      if (k>other) required+=area;
++      if (k<=cutoff) {
++        possible |= Mask{1}<<(k-1);
++        available += area;
++      }
++    }
++    if (r.area<required || r.area-required>available || (r.area&1)) return false;
++    // An optional subset sums to A exactly when its complement sums to total-A.
++    const int target=std::min(r.area-required,available-(r.area-required))/2;
++    if (!target) continue;
++    constexpr int words=(maxSide*maxSide/2)/64+1;
++    std::array<Mask,words> reachable;
++    const int last=target/64;
++    std::fill_n(reachable.begin(),last+1,Mask{0});
++    reachable[0]=1;
++    int filled=0;
++    const Mask bit=Mask{1}<<(target%64);
++    for (Mask bits=possible; bits && !(reachable[last]&bit); bits&=bits-1) {
++      const int k=std::countr_zero(bits)+1;
++      const int a=k*(k+1)/2;
++      if (a>target) continue;
++      const int shift=a/64, offset=a%64;
++      filled=std::min(filled+a,target);
++      for (int word=filled/64; word>=shift; --word) {
++        Mask shifted=reachable[word-shift]<<offset;
++        if (offset && word>shift) shifted |= reachable[word-shift-1]>>(64-offset);
++        reachable[word] |= shifted;
++      }
++    }
++    if (!(reachable[last]&bit)) return false;
++    // For exactly two regions the second exact subset is the first's complement.
++    if (regions.size()==2) break;
++  }
++  return true;
++}
++
+ struct Search {
+   std::vector<Board> boards;
+   std::vector<Placement> placed;
+   std::vector<int> path, restart, next;
+   std::uint64_t nodes = 0, budget;
+   int first;
++  std::uint64_t fitChecks=0, fitCuts=0;
+   bool found = false, stopped = false;
+ 
+   Search(std::vector<int> sides, std::uint64_t limit, int fixed)
+@@ -75,6 +160,10 @@
+     const auto sums=shortSums(left);
+     Gap gap;
+     if(!chooseGap(sums,gap) || gap.board<0) return;
++    if (boards.size() == 1 || placed.size() >= 7) {
++      ++fitChecks;
++      if (!fit_area_possible(boards,left)) { ++fitCuts; return; }
++    }
+     auto &b=boards[gap.board];
+     const bool empty=b.firstCorner==0;
+     std::vector<Move> moves;
+@@ -131,6 +220,7 @@
+   }
+   s.dfs(mask,!s.restart.empty());
+   std::cout<<"nodes="<<s.nodes<<"\nstatus="<<(s.found?"witness":s.stopped?"partial":"exhausted")<<"\n";
++  std::cout<<"fit_checks="<<s.fitChecks<<"\nfit_cuts="<<s.fitCuts<<"\n";
+   if(s.stopped) {
+     std::cout<<"resume=";
+     for(std::size_t j=0;j<s.next.size();++j) std::cout<<(j?",":"")<<s.next[j];
