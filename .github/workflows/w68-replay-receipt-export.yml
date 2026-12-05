@@ -1,0 +1,62 @@
+name: Export checked OEIS replay receipts
+on:
+  push:
+    branches: [research/w68-replay-export-47485443802]
+    paths: [.github/workflows/w68-replay-receipt-export.yml]
+permissions:
+  actions: read
+jobs:
+  read-receipts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Read the immutable replay archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          artifact=15918710663
+          path="repos/tharunekam/math-work/actions/artifacts/$artifact"
+          gh api "$path" > "$RUNNER_TEMP/replay-metadata.json"
+          jq -e '.id == 15918710663 and .workflow_run.id == 47485443802 and .expired == false and .digest == "sha256:cd08d7e69d65e57276797e1dd9772a99bf26f80d0b0281a2414dae140110ef3f"' "$RUNNER_TEMP/replay-metadata.json" > /dev/null
+          gh api "$path/zip" > "$RUNNER_TEMP/replay.zip"
+      - name: Verify the archive and export the exact checker output
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+          import zipfile
+
+          digest = "cd08d7e69d65e57276797e1dd9772a99bf26f80d0b0281a2414dae140110ef3f"
+          archive = Path(os.environ["RUNNER_TEMP"]) / "replay.zip"
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == digest
+          ids = ["oeis-a262242", "oeis-a263190"]
+          streams = [tool + "." + part for tool in ("lint", "check")
+                     for part in ("command", "cwd", "exit", "stdout", "stderr")]
+          proof_files = streams + ["proof.git-blob", "statement.git-blob", "sources.sha256", "verdict.json"]
+          allowed = {slug + "/" + name for slug in ids for name in proof_files}
+          allowed.update(("worker.commit", "upstream.commit", "formal.commit", "lean.version", "mathlib.commit"))
+
+          with zipfile.ZipFile(archive) as z:
+              entries = [entry for entry in z.infolist() if not entry.is_dir()]
+              names = [entry.filename for entry in entries]
+              assert len(names) == len(set(names)) and allowed <= set(names)
+              assert set(names) <= allowed | {"setup.log"}
+              assert len(entries) <= 64 and sum(e.file_size for e in entries) < 4000000
+              output = []
+              for entry in sorted(entries, key=lambda item: item.filename):
+                  raw = z.read(entry)
+                  row = dict(path=entry.filename, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+                  if entry.filename in allowed:
+                      assert not re.search(rb"(?:gh[pousr]_[A-Za-z0-9]{24,}|github_pat_[A-Za-z0-9_]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|Bearer [A-Za-z0-9._~-]{25,})", raw)
+                      row["b64"] = base64.b64encode(raw).decode("ascii")
+                  output.append("REPLAY_FILE " + json.dumps(row, sort_keys=True, separators=(",", ":")))
+              assert sum(len(line) + 1 for line in output) <= 100000
+              print("REPLAY_ARCHIVE", digest, archive.stat().st_size, len(entries))
+              for line in output:
+                  print(line)
+          PY
