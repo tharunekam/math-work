@@ -2,6 +2,12 @@
 
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
+## December 5 at 13:43 UTC
+
+For every fixed index threshold K, the [deep-index theorem](index-obstructions/ARBITRARY-DEEP-INDICES.md) gives positive lower density of represented integers for which every witness has both indices above K. On a positive fraction of an explicit type of supported subprogression, there are at least a constant times log n witnesses with pairwise distinct primes and indices. The [singular-series calculation](matching-density/DEPTH-MATCHING-SINGULAR-MEANS.md) supplies the second moment for both index coordinates. The statement uses published analytic inputs. The [native Lean receipt](compact-cover/native-nine-module-receipt.json) checks the finite-cover equivalence and the algebra underlying the index strips. Five additional Lean modules in commit 58ab0779 check arbitrarily isolated prime summands in every reduced class, including the exact shift converse.
+
+The [official signed envelope](https://www.lefttosolve.com/api/submissions/001e19a94d6d5fe7564e12e2) contains all four W140 files and the W161 and W153 files. [Independent verification](publication/third-intake-receipts.json) matched all six public source blobs, both digest formats, signature and receipt chain. W164's [publisher intake #323](https://github.com/tharunekam/math-work/pull/323) merged at 31c132d2. W116's exact fork and verified publisher release remain live after the upstream PR API returned an integration-permission error. The two earlier whole-solution upstream PRs continue in the maintainer's batch queue.
+
 ## December 5 at 13:13 UTC
 
 Both parities now exclude every full covering made from odd primes whose Fibonacci state periods are at most 384. The complete 343-prime universe reduces to an 83-prime core by 43 deletion layers, and independent gcd/fiber and branch checks certify the result. The exact indexed periodic obstructions in [INDEX-OBSTRUCTIONS.md](index-obstructions/INDEX-OBSTRUCTIONS.md) also produce locally supported progressions of each parity on which every representation requires both indices at least four.
