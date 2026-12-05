@@ -61,6 +61,9 @@ theorem core_bound {α : Type*} (A : Finset α) (Adj : α → α → Prop)
   omega
 
 
+private def isEdge {κ : Type*} (color : Plane → κ) (D : ℝ) (x y : Plane) : Prop :=
+  color x ≠ color y ∧ dist x y = D
+
 /-- The farthest pairs of different colors satisfy the canonical n-edge
 bound whenever the graph of the extremal color pairs is triangle-free.
 An arbitrary triangle-free graph containing those color pairs suffices. -/
@@ -72,10 +75,9 @@ theorem triangle_free_edges {κ : Type*} (A : Finset Plane) (color : Plane → �
     (fits : ∀ x ∈ A, ∀ y ∈ A, color x ≠ color y → dist x y = D → H (color x) (color y)) :
     (A.offDiag.filter (fun e => color e.1 ≠ color e.2 ∧ dist e.1 e.2 = D)).card ≤ 2*A.card := by
   classical
-  let Adj (x y : Plane) := color x ≠ color y ∧ dist x y = D
-  refine (card_le_card ?_).trans (core_bound A Adj ?_ ?_)
+  refine (card_le_card ?_).trans (core_bound A (isEdge color D) ?_ ?_)
   · intro e he
-    simpa only [mem_filter,mem_offDiag,Adj] using he
+    simpa only [mem_filter,mem_offDiag,isEdge] using he
   · intro x y h
     exact ⟨Ne.symm h.1,(dist_comm _ _).trans h.2⟩
   intro x hx
@@ -88,10 +90,11 @@ theorem triangle_free_edges {κ : Type*} (A : Finset Plane) (color : Plane → �
   apply le_trans _ (Erdos132.BichromaticFiber.shared_neighbors_le_two R B x D pos ub)
   apply card_le_card
   intro y hy
-  obtain ⟨hy,hxy,degree⟩ := mem_filter.mp hy
+  simp only [mem_filter] at hy
+  obtain ⟨hy,hxy,degree⟩ := hy
   have xy := fits _ hx _ hy hxy.1 hxy.2
-  obtain ⟨a,ha,b,hb,ab⟩ := one_lt_card.mp (show 1 < (A.filter (Adj y)).card by omega)
-  have other : ∃ z ∈ A.filter (Adj y), z ≠ x := by
+  obtain ⟨a,ha,b,hb,ab⟩ := one_lt_card.mp degree
+  have other : ∃ z ∈ A.filter (isEdge color D y), z ≠ x := by
     by_cases eq : a=x
     · exact ⟨b,hb,fun h => ab (eq.trans h.symm)⟩
     · exact ⟨a,ha,eq⟩
