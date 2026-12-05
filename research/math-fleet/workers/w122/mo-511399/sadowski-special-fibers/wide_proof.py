@@ -31,10 +31,13 @@ def proof(row):
     if row['uniform_bounds_passed'] and 'extra_attempts' not in row:
         m=verified_model(row,7);index_power=13
     else:
-        m=verified_model(row,7,10,150);index_power=14
-    p=index_power*r+3;h1,h2=p+102,p+2;s1=(r+1)*h1+12;s2=(r+1)*h2+12
+        try:
+            m=verified_model(row,7,10,150);index_power=14
+        except AssertionError:
+            m=verified_model(row,9,10,150,60);index_power=15
+    p=index_power*r+3;h1,h2=p+102,p+(3 if index_power==15 else 2);s1=(r+1)*h1+12;s2=(r+1)*h2+12
     ctx.prec=4*(s1+170);angles,period=angles_and_period(abc,m['points']);assert period*10**8>1
-    first=lattice(angles,s1,h1);second=lattice(angles,s2,h2);cuts=[2*(p+8+a['scaleDigits']-a['heightDigits']) for a in [first,second]];assert cuts[0]<4000
+    first=lattice(angles,s1,h1);second=lattice(angles,s2,h2);cuts=[2*(p+8+a['scaleDigits']-a['heightDigits']) for a in [first,second]];assert cuts[0]<(8000 if index_power==15 else 4000)
     bound=10**cuts[1];w10_follow.records=fast_project.fast_records;scan=w10_follow.search(abc,bound,10**8);assert scan['status']=='completed'
     w10_follow.records=pell_fibers.records;ind=w10_follow.search(abc,bound,10**8);assert ind['status']=='completed' and ind['marks']==scan['marks'];assert all(x>0 and y*y==prod(1+a*x for a in abc) for x,y in scan['marks'])
     k,words=lower_rank(abc,m['points'],m['delta_factors']);raw=json.dumps([first,second],separators=(',',':')).encode()
