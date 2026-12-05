@@ -3,10 +3,19 @@ on:
   push:
     branches: [research/math-fleet/w160]
     paths:
-      - 'research/math-fleet/workers/w160/vega16/uniform-interpolation/**'
+      - 'research/math-fleet/workers/w160/vega16/uniform-interpolation/*.lean'
+      - 'research/math-fleet/workers/w160/vega16/uniform-interpolation/*.cpp'
+      - 'research/math-fleet/workers/w160/vega16/uniform-interpolation/*.py'
+      - 'research/math-fleet/workers/w160/vega16/uniform-interpolation/*.mjs'
+      - 'research/math-fleet/workers/w160/vega16/uniform-interpolation/*.json'
       - 'research/math-fleet/workers/w160/vega16/capacity-polytope/SharpNeighborhood.lean'
-      - 'research/math-fleet/workers/w160/vega16/deletions/**'
+      - 'research/math-fleet/workers/w160/vega16/deletions/*.lean'
+      - 'research/math-fleet/workers/w160/vega16/deletions/*.py'
+      - 'research/math-fleet/workers/w160/vega16/deletions/*.json'
       - '.github/workflows/w160-uniform-interpolation.yml'
+concurrency:
+  group: w160-uniform-and-sharp-interpolation
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
