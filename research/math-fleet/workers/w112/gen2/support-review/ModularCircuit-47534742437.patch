@@ -1,0 +1,127 @@
+--- a/research/math-fleet/support/mo364725-modular-circuit/ModularCircuit.lean
++++ b/research/math-fleet/support/mo364725-modular-circuit/ModularCircuit.lean
+@@ -14,7 +14,7 @@
+     apply Submodule.eq_top_of_finrank_eq
+     rw [← A.rank_eq_finrank_span_row, h, Module.finrank_pi]
+   let b := Module.Basis.ofSpan (le_of_eq hs.symm)
+-  letI := b.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℚ (C → ℚ))
++  let := b.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℚ (C → ℚ))
+   have hc := Module.finrank_eq_card_basis b
+   rw [Module.finrank_pi] at hc
+   let e := Fintype.equivOfCardEq hc
+@@ -99,7 +99,13 @@
+   intro i h2 h3
+   have h₂ := (Finset.mem_filter.mp h2).2
+   have h₃ := (Finset.mem_filter.mp h3).2
+-  rcases ha i with h|h|h|h|h|h <;> rw [h] at h₂ h₃ <;> norm_num at h₂ h₃
++  rcases ha i with h | h | h | h | h | h
++  · exact h₂ (by rw [h]; decide)
++  · exact h₂ (by rw [h]; decide)
++  · exact h₃ (by rw [h]; decide)
++  · exact h₃ (by rw [h]; decide)
++  · exact h₂ (by rw [h]; decide)
++  · exact h₂ (by rw [h]; decide)
+ 
+ theorem no_small_disjoint_modular_circuit {R C : Type*}
+     [Fintype R] [Fintype C] [DecidableEq C]
+@@ -131,7 +137,7 @@
+   have hk : a ∈ LinearMap.ker A.mulVecLin := by
+     simpa only [LinearMap.mem_ker, Matrix.mulVecLin_apply] using hz
+   rw [Submodule.finrank_eq_zero.mp hdim] at hk
+-  exact hn (Submodule.mem_bot.mp hk)
++  exact hn hk
+ 
+ /-- Restrict a nonzero modular relation to its exact nonzero support. -/
+ theorem support_rank_loss {K R C : Type*} [Field K] [DecidableEq K]
+@@ -153,9 +159,10 @@
+   apply rank_loss_of_kernel (A.submatrix id (Subtype.val : s → C)) v hv
+   funext i
+   change (∑ j : s, A i j * a j) = 0
+-  rw [Finset.sum_coe_sort]
+   calc
+-    ∑ j ∈ s, A i j * a j = ∑ j : C, A i j * a j := by
++    (∑ j : s, A i j * a j) = ∑ j ∈ s, A i j * a j :=
++      Finset.sum_coe_sort (s := s) (f := fun j : C => A i j * a j)
++    _ = ∑ j : C, A i j * a j := by
+       apply Finset.sum_subset (Finset.subset_univ s)
+       intro j _ hj
+       have h0 : a j = 0 := by
+@@ -169,11 +176,10 @@
+     (p : ℕ) (A : Matrix R C ℤ) (a : C → ℤ) (h : A.mulVec a = 0) :
+     (A.map fun x => (x : ZMod p)).mulVec (fun j => (a j : ZMod p)) = 0 := by
+   funext i
+-  have hmap := Matrix.map_mulVec (Int.castRingHom (ZMod p)) A a i
+-  change ((A.mulVec a i : ℤ) : ZMod p) =
+-    (A.map fun x => (x : ZMod p)).mulVec (fun j => (a j : ZMod p)) i at hmap
+-  rw [h, Pi.zero_apply, Int.cast_zero] at hmap
+-  exact hmap.symm
++  have hsum : (∑ j, A i j * a j) = 0 := congrFun h i
++  have hmap := congrArg (Int.castRingHom (ZMod p)) hsum
++  change (∑ j, (Int.castRingHom (ZMod p)) (A i j) * (Int.castRingHom (ZMod p)) (a j)) = 0
++  simpa only [map_sum, map_mul, map_zero] using hmap
+ 
+ /-- Choose independent actual columns, not linear combinations of columns. -/
+ theorem independent_columns_of_le_rank {R C : Type*} [Fintype R] [Fintype C]
+@@ -186,7 +192,7 @@
+   have hs : Submodule.span ℚ (Set.range cols) = ⊤ :=
+     (Submodule.span_range_subtype_eq_top_iff S hm).2 rfl
+   let b := Module.Basis.ofSpan (le_of_eq hs.symm)
+-  letI := b.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℚ S)
++  let := b.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℚ S)
+   have hc := Module.finrank_eq_card_basis b
+   have hr : Module.finrank ℚ S = A.rank := A.rank_eq_finrank_span_cols.symm
+   have hc' := (Fintype.card_fin k).trans_le (hk.trans (hr.symm.trans hc).le)
+@@ -202,6 +208,7 @@
+         fun i : Fin k => A.col (f (e i)) := by
+       funext i
+       exact congrArg Subtype.val (hf (e i)).symm
++    change LinearIndependent ℚ (S.subtype ∘ fun i : Fin k => b (e i)) at h
+     rwa [heq] at h
+   let g : Fin k ↪ C := ⟨f ∘ e, fun i j hij => hi.injective (congrArg A.col hij)⟩
+   refine ⟨g, ?_⟩
+@@ -267,9 +274,9 @@
+   have hcases : t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 := by omega
+   rcases hcases with h|h|h|h
+   · exact h
+-  · exact (h2 (by rw [h]; norm_num)).elim
+-  · exact (h3 (by rw [h]; norm_num)).elim
+-  · exact (h2 (by rw [h]; norm_num)).elim
++  · exact (h2 (h ▸ dvd_refl 2)).elim
++  · exact (h3 (h ▸ dvd_refl 3)).elim
++  · exact (h2 ⟨2, by omega⟩).elim
+ 
+ /-- A genuine integral relation with coefficients of magnitudes two, three
+ or four cannot have both nonzero modular reductions on independent supports
+@@ -298,22 +305,28 @@
+     funext j
+     by_contra hne
+     have hm : j ∈ s := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne⟩
+-    simpa [he] using hm
++    simp [he] at hm
+   have ht : t ≠ ∅ := by
+     intro he
+     apply nonzero3
+     funext j
+     by_contra hne
+     have hm : j ∈ t := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne⟩
+-    simpa [he] using hm
++    simp [he] at hm
+   have hsproper : s ≠ Finset.univ := by
+     intro he
+     apply ht
+-    simpa [he] using hd
++    apply Finset.eq_empty_iff_forall_notMem.mpr
++    intro i hi
++    have hs' : i ∈ s := he ▸ Finset.mem_univ i
++    exact Finset.disjoint_left.mp hd hs' hi
+   have htproper : t ≠ Finset.univ := by
+     intro he
+     apply hs
+-    simpa [he] using hd
++    apply Finset.eq_empty_iff_forall_notMem.mpr
++    intro i hi
++    have ht' : i ∈ t := he ▸ Finset.mem_univ i
++    exact Finset.disjoint_left.mp hd hi ht'
+   exact no_small_disjoint_modular_circuit A s t hd small
+     (proper_independent s hsproper) (proper_independent t htproper)
+     (support_rank_loss (A.map fun x => (x : ZMod 2)) _ nonzero2 (reduce_relation 2 A a hrel))
