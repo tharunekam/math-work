@@ -1,0 +1,33 @@
+name: W116 recent batches and ordinary Erdős 107 change paths
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-w116-recent-named.yml
+      - research/math-fleet/workers/w47/publication/w116_recent_and_named.py
+permissions:
+  contents: read
+jobs:
+  names:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w47/publication
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+          path: release
+          sparse-checkout: research/math-fleet/workers/w116/delivery
+          persist-credentials: false
+      - name: Requery named individual PRs and fresh batch revisions
+        run: python -I -u research/math-fleet/workers/w47/publication/w116_recent_and_named.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w116-regular-and-recent-${{ github.run_id }}
+          path: w116-extra/receipt.json
