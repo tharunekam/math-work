@@ -38,8 +38,11 @@ function verify(k,small){
     loads[v]=plus(loads[v],x);loads[w]=plus(loads[w],y);
  });
  if(!loads.every(x=>eq(scale(x,n),[units*m,0n])))throw Error('incorrect common load at '+k);
+ const ev=new Map(E.map((w,i)=>[w,share[i]]));
+ for(const w of E) if(w.startsWith('00') && sign(minus(ev.get('1'+w.slice(1)),ev.get(w)))<0) throw Error('incoming share '+k+' '+w);
  return [k,V.length,E.length];
 }
+
 
 const fs=require('node:fs'),path=require('node:path');
 const small=JSON.parse(fs.readFileSync(path.join(__dirname,'small-allocations.json'),'utf8'));
