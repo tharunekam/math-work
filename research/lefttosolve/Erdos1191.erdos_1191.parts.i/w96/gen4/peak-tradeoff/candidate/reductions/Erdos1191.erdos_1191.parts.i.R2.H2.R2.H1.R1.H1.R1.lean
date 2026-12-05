@@ -6,7 +6,7 @@ import Mathlib
 
 /-! The finite first step changes the quantifiers. Its cutoff and horizon are
 specified in terms of the input d and starting exponent. The second step keeps
-the canonical irregular trigger in the strictly complementary range. The
+ACabrejas’ canonical irregular trigger in the strictly complementary range. The
 finite argument uses the earlier translated-window estimate from SidonDoubling
 and a discrete weighted Hardy inequality at quadrupling cutoffs. -/
 
@@ -37,7 +37,11 @@ private theorem restricted_inter (S : Finset ℕ) {k K : ℕ} (hk : k ≤ K) :
   have bound : (2:ℕ)^k ≤ 2^K := Nat.pow_le_pow_right (by decide) hk
   ext a
   simp only [Finset.mem_coe, Finset.mem_filter, mem_inter_iff, mem_Icc]
-  aesop
+  constructor
+  · rintro ⟨⟨ha,_⟩,hr⟩
+    exact ⟨ha,hr⟩
+  · rintro ⟨ha,lo,hi⟩
+    exact ⟨⟨ha,hi.trans bound⟩,lo,hi⟩
 
 theorem main : H1 → H2 → OMA.R_Erdos1191_erdos_1191_parts_i_R2_H2_R2_H1_R1.H1 := by
   intro explicit residual d hd

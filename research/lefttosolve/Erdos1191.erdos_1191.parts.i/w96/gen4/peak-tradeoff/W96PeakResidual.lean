@@ -39,7 +39,11 @@ private theorem restricted_inter (S : Finset ℕ) {k K : ℕ} (hk : k ≤ K) :
   have bound : (2:ℕ)^k ≤ 2^K := Nat.pow_le_pow_right (by decide) hk
   ext a
   simp only [Finset.mem_coe, Finset.mem_filter, mem_inter_iff, mem_Icc]
-  aesop
+  constructor
+  · rintro ⟨⟨ha,_⟩,hr⟩
+    exact ⟨ha,hr⟩
+  · rintro ⟨ha,lo,hi⟩
+    exact ⟨⟨ha,hi.trans bound⟩,lo,hi⟩
 
 /-- Discharging Residual suffices for the entire canonical registered child. -/
 theorem residual_suffices (res : Residual) :

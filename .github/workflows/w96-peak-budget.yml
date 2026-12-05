@@ -28,7 +28,7 @@ jobs:
           sparse-checkout: research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/peak-tradeoff
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 1e8b3137afc5f03cb88787a69cf60e0cee85ec95
+          ref: f4f1d96f7e047cafb12c82a0cd18f5a9df65852c
           path: audit-tools
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w154/forest
@@ -129,9 +129,47 @@ jobs:
           set -euo pipefail
           cp ../staged/helpers.json ../results/declarations.json
           audit="../audit-tools/research/math-fleet/workers/w154/forest/check_suite.py"
-          test "$(git -C ../audit-tools rev-parse HEAD:research/math-fleet/workers/w154/forest/check_suite.py)" = ce00aaa23f9a45a0490ead83a7f3091db0a6261d
+          test "$(git -C ../audit-tools rev-parse HEAD:research/math-fleet/workers/w154/forest/check_suite.py)" = 85c2b23b97a137bc1ac21e91139c858fc151d121
           timeout 30m /usr/bin/time -v -o ../results/check-resource.txt python3 "$audit" ../staged ../results
 
+      - name: Run the canonical checker with exact target guards on both candidates
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          proposed=Erdos1191.erdos_1191.parts.i.R2.H2.R2.H1.R1.H1.R1
+          reduction="reductions/$proposed.lean"
+          proof="proofs/$proposed.H1.lean"
+          results="$(realpath ../results)"
+          export OMA_FC="$(realpath ../formal)"
+          export OMA_CHECK_GIT_SOURCE=1
+          test "$(git rev-parse HEAD)" = "$(jq -r .canonical_base "$results/research-suite.json")"
+          git add --sparse -- "$reduction" "$proof"
+          git -c user.name='W96 research check' -c user.email='w96@example.invalid' commit -qm 'Local overlay for sequential checker simulation'
+          git diff-tree --no-commit-id --name-status -r HEAD > "$results/candidate-overlay-diff.txt"
+          test "$(wc -l < "$results/candidate-overlay-diff.txt")" -eq 2
+          git rev-parse HEAD > "$results/candidate-overlay-commit.txt"
+          result=0
+          bash tools/check.sh "$reduction" "$results/official-reduction.json" || result=1
+          bash tools/check.sh "$proof" "$results/official-proof.json" || result=1
+          test "$result" -eq 0
+          jq -e '.ok == true and .verdict == "accepted" and .type == "reduction"' "$results/official-reduction.json" > /dev/null
+          jq -e '.ok == true and .verdict == "accepted" and .type == "step"' "$results/official-proof.json" > /dev/null
+
+      - name: Print checked declaration diagnostics and canonical verdicts
+        if: always()
+        run: |
+          set -eu
+          for prepared in results/prepare.stderr results/prepare.stdout; do
+            if [ -f "$prepared" ]; then tail -n 50 "$prepared"; fi
+          done
+          for report in results/helper-receipt.json results/official-reduction.json results/official-proof.json; do
+            if [ -f "$report" ]; then
+              echo "BEGIN W96 RECEIPT $report"
+              jq . "$report"
+              echo "END W96 RECEIPT $report"
+            fi
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

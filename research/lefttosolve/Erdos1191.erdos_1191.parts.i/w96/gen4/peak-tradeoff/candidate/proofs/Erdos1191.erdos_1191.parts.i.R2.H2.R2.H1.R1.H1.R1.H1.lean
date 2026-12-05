@@ -5,7 +5,8 @@ import Mathlib
 -- Credit: @tharunekam
 
 /-! The finite Sidon pair and one-interval inequalities below are credited
-to the accepted reduction Erdos1191.erdos_1191.parts.i.R3.H2.R1, blob
+to connoranderson’s accepted reduction Erdos1191.erdos_1191.parts.i.R3.H2.R1,
+PR 18715, blob
 8431b34d761f2698549274618f24dfde595cad6c. Its original dyadic count credits
 Ronandt (PR 772). The checker permits only the target parent followed by
 Mathlib imports, so these three named canonical lemmas are reproduced under
