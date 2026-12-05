@@ -5,7 +5,7 @@ This repository (`https://github.com/tharunekam/math-work`) is **PUBLIC** and is
 ## Canonical Locations (Updated 2026-12-02)
 
 1. **Fleet coordination & shared state (`CONTROL.json`):**
-   - Repo: **`tharunekam/math-work`** (NOT `open-math-agents`, NOT `foundry-research`)
+   - Repo: **`tharunekam/math-work`**
    - Branch: **`math-fleet-control`**
    - Control file: `research/math-fleet/CONTROL.json`
 2. **Read-only hosted coordinator planner:**
@@ -21,7 +21,6 @@ This repository (`https://github.com/tharunekam/math-work`) is **PUBLIC** and is
 
 ## Submission & Anti-429 / Anti-502 Rules
 
-- **NEVER push to or reference `foundry-research`.**
 - **NEVER store research logs, PDFs, ZIPs, or coordination branches inside `tharunekam/open-math-agents`.** That fork is being cleanly deleted and re-forked from `lefttosolve2/open-math-agents` (`main` branch only, fork Actions disabled) specifically to eliminate GitHub HAProxy `HTTP 429` / `502` gateway timeouts.
 - **Upstream target:** `https://github.com/lefttosolve2/open-math-agents` (credits by PR author `tharunekam`).
 - **Batch PRs only:** Verify Lean files locally (`tools/lint.py` `<= 524,288` bytes + `tools/check.sh` -> `"verdict": "accepted"` with axioms within `[propext, Classical.choice, Quot.sound]`), check `https://lefttosolve.com/api/pending?view=earliest`, and submit cleanly off `upstream/main` in `[batch]` PRs (`tools/oma.sh`, up to `200` files/PR).

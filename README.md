@@ -1,7 +1,5 @@
-# Math Work
+# Math Fleet Coordination
 
-Public research archive and reproducible verification workspace.
+The [control record](research/math-fleet/CONTROL.json) tracks active work and research checkpoints.
 
-Use dedicated research branches for each project. Keep public notes focused on the result, verification, and upstream status. Follow the [fleet setup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md) for eligible Left to Solve submissions.
-
-The initial dual-project branch is `research/shallit-suranyi`. Read its `HANDOFF.md`, `MISSING_ARTIFACTS.md` and recovery index before execution.
+See the [Math Work README](https://github.com/tharunekam/math-work/blob/main/README.md) and the [contribution workflow](https://github.com/tharunekam/math-work/blob/main/ORCHESTRATION.md).

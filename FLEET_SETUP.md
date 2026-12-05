@@ -5,7 +5,7 @@
 
 ## Rules for All Agents & Sessions
 
-1. **Fleet coordination lives ONLY in `tharunekam/math-work` (PUBLIC, NOT in `open-math-agents` or `foundry-research`):**
+1. **Fleet coordination lives in `tharunekam/math-work`:**
    - `research/math-fleet-control` (`195` files, `CONTROL.json`, planner configs) has been migrated to branch **`math-fleet-control`** in public **`tharunekam/math-work`**.
    - Hosted read-only planner runs on branch **`research/math-fleet-coordinator-host`** in **`tharunekam/math-work`**, targeting `math-fleet-control`.
    - `tharunekam/math-work` is an isolated, non-fork repo (`~0.5s` API latency, immune to the `lefttosolve2/open-math-agents` fork-network HAProxy queue).
@@ -27,5 +27,4 @@
 4. **Upstream PR target & credit:**
    - Upstream repo: `https://github.com/lefttosolve2/open-math-agents`
    - Credit is recorded by PR author (`pr.user.login` = `tharunekam`).
-   - Do **not** push anything to `foundry-research`.
    - Submission fork status: cleanly deleting & re-forking `tharunekam/open-math-agents` (`main` branch only, Actions disabled) without adding another GitHub organization. Meanwhile, commit and push all new work/checkpoints/proof candidates to **`tharunekam/math-work`**.
