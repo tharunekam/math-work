@@ -1,0 +1,136 @@
+"""Find exact complete prefixes by re-solving several cut-line networks jointly."""
+import argparse
+import ctypes
+import json
+import re
+from math import ceil, floor, isqrt
+from itertools import permutations
+from urllib.request import urlopen
+from hashlib import sha256
+import numpy as np
+from scipy.linalg import qr
+
+def prepare(geometry):
+    xs=sorted({v for _,x,y,w,h in geometry for v in (x,x+w)})
+    ys=sorted({v for _,x,y,w,h in geometry for v in (y,y+h)})
+    nx,ny=len(xs)-2,len(ys)-2
+    m=len(geometry);d=nx+ny
+    # Width-height and width+height as linear forms on interior cuts and side.
+    diff=np.zeros((m,d+1));total=np.zeros((m,d+1));ribs=[]
+    def unit(i,length,offset):
+        out=np.zeros(d+1)
+        if i==length-1:out[-1]=1
+        elif i:out[offset+i-1]=1
+        return out
+    for i,(_,x,y,w,h) in enumerate(geometry):
+        l,r=xs.index(x),xs.index(x+w);b,t=ys.index(y),ys.index(y+h)
+        ribs.append((l,r,b,t))
+        W=unit(r,len(xs),0)-unit(l,len(xs),0)
+        H=unit(t,len(ys),nx)-unit(b,len(ys),nx)
+        diff[i]=W-H;total[i]=W+H
+    basis=qr(diff[:,:d].T,pivoting=True,mode='economic')[2][:d]
+    if np.linalg.matrix_rank(diff[basis,:d])!=d:return None
+    inv=np.linalg.inv(diff[basis,:d])
+    M=total[:,:d]@inv/2
+    slopes=total[:,-1]/2-M@diff[basis,-1]
+    slack=np.abs(M).sum(axis=1)
+    return (ribs,nx,ny,slopes,slack)
+
+def ranges(topology,side,n):
+    _,_,_,slopes,slack=topology
+    mid=side*slopes-.5
+    # Clamp the rounded bounds outward. They are screening constraints only:
+    # candidate placements pass integer verification independently.
+    lows=np.maximum(1,np.ceil(mid-slack-1e-6)).astype(int)
+    highs=np.minimum(n,np.floor(mid+slack+1e-6)).astype(int)
+    return list(zip(map(int,lows),map(int,highs)))
+
+def interval_match(bounds,n):
+    # Earliest-deadline matching of sorted interval domains to consecutive labels.
+    from heapq import heappush,heappop
+    seq=sorted(bounds);pos=0;active=[]
+    for k in range(1,n+1):
+        while pos<len(seq) and seq[pos][0]<=k:
+            heappush(active,seq[pos][1]);pos+=1
+        if not active or heappop(active)<k:return False
+    return pos==n
+
+def formulate(boards,n,ms):
+    expr=[f'(set-option :timeout {ms})','(set-logic QF_LIA)']
+    names=[];all_k=[];coords=[]
+    def integer(nm):
+        expr.append(f'(declare-const {nm} Int)');names.append(nm);return nm
+    for j,(topology,s) in enumerate(boards):
+        ribs,nx,ny,_,_=topology
+        X=['0',*(integer(f'x{j}_{q}') for q in range(nx)),str(s)]
+        Y=['0',*(integer(f'y{j}_{q}') for q in range(ny)),str(s)]
+        for axis in [X,Y]:
+            for l,r in zip(axis,axis[1:]):expr.append(f'(assert (< {l} {r}))')
+        coords.append((s,ribs,X,Y))
+        for i,((l,r,b,t),(lo,hi)) in enumerate(zip(ribs,ranges(topology,s,n))):
+            k=integer(f'k{j}_{i}');all_k.append(k)
+            w=f'(- {X[r]} {X[l]})';h=f'(- {Y[t]} {Y[b]})'
+            expr.append(f'(assert (and (<= {lo} {k}) (<= {k} {hi})))')
+            expr.append(f'(assert (= (+ {w} {h}) (+ (* 2 {k}) 1)))')
+            expr.append(f'(assert (or (= {w} {k}) (= {h} {k})))')
+    expr.append('(assert (distinct '+' '.join(all_k)+'))')
+    expr.append('(assert (= (+ '+' '.join(all_k)+f') {n*(n+1)//2}))')
+    return expr,names,coords
+
+def check_boards(boards,n,ms):
+    from balance import check_box
+    # Call libz3 in two phases to avoid querying a model after unknown/unsat.
+    lib=ctypes.CDLL('libz3.so.4')
+    lib.Z3_mk_config.restype=ctypes.c_void_p
+    lib.Z3_mk_context.argtypes=[ctypes.c_void_p];lib.Z3_mk_context.restype=ctypes.c_void_p
+    lib.Z3_del_config.argtypes=[ctypes.c_void_p];lib.Z3_del_context.argtypes=[ctypes.c_void_p]
+    lib.Z3_eval_smtlib2_string.argtypes=[ctypes.c_void_p,ctypes.c_char_p];lib.Z3_eval_smtlib2_string.restype=ctypes.c_char_p
+    cfg=lib.Z3_mk_config();ctx=lib.Z3_mk_context(cfg);lib.Z3_del_config(cfg)
+    expr,names,coords=formulate(boards,n,ms)
+    def evaluate(q):return lib.Z3_eval_smtlib2_string(ctx,q.encode()).decode().strip()
+    try:
+        status=evaluate('\n'.join(expr+['(check-sat)']))
+        if status!='sat':return status,None
+        values=dict((k,int(v)) for k,v in re.findall(r'\((\w+) (\d+)\)',evaluate('(get-value ('+' '.join(names)+'))')))
+    finally:lib.Z3_del_context(ctx)
+    def get(s):return int(s) if s.isdigit() else values[s]
+    out=[]
+    for j,(s,ribs,X,Y) in enumerate(coords):
+        g=[(values[f'k{j}_{i}'],get(X[l]),get(Y[b]),get(X[r])-get(X[l]),get(Y[t])-get(Y[b])) for i,(l,r,b,t) in enumerate(ribs)]
+        check_box(s,s,g);out.append((s,g))
+    assert sorted(p[0] for _,g in out for p in g)==list(range(1,n+1)) and len(out)>=2
+    return status,out
+
+def pair_sides(n):
+    area=n*(n+1)*(n+2)//3
+    for s in range(16,isqrt(area//2)+1,2):
+        t=isqrt(area-s*s)
+        if t*t+s*s==area and t%2==0:
+            yield from sorted({(s,t),(t,s)})
+
+if __name__=='__main__':
+    from collections import Counter
+    from pathlib import Path
+    from bouwkamp import CODES,DIGEST,decode
+    opts=argparse.ArgumentParser()
+    opts.add_argument('--milliseconds',type=int,default=5000)
+    args=opts.parse_args()
+    raw=urlopen(CODES).read();assert sha256(raw).hexdigest()==DIGEST
+    prefixes=json.loads(Path(__file__).with_name('prefix-dissection-data.json').read_text())['prefixes']
+    P=prepare(next(rec['tiles'] for rec in prefixes if rec['n']==34))
+    counts=Counter()
+    for line in raw.decode().splitlines():
+        order=int(line.split(',')[0].split()[1])
+        if order not in (14,16):continue
+        _,_,_,g=decode(line)
+        T=prepare(g)
+        if T is None:continue
+        n=34+order
+        for s,t in pair_sides(n):
+            counts['checked']+=1
+            if not interval_match(ranges(P,s,n)+ranges(T,t,n),n):continue
+            counts['matching']+=1
+            status,witness=check_boards([(P,s),(T,t)],n,args.milliseconds)
+            counts[status]+=1
+            if witness:print(json.dumps({'n':n,'squares':witness}),flush=True)
+    print(json.dumps(counts),flush=True)
