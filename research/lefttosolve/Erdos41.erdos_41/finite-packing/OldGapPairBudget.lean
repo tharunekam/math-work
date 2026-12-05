@@ -78,6 +78,28 @@ private theorem times_four {α : Type} (f : α → Int) (l : List α) :
   | nil => simp [total]
   | cons x xs ih => simp only [total,ih]; omega
 
+private theorem rows_in_orientations {P : Nat → Prop} (unique : ListTripleBridge.Unique P)
+    {x y : Nat} (hx : P x) (hy : P y) (different : x≠y)
+    (rows : List Quad) (sites : List Nat)
+    (valid : ∀r∈rows,P r.a ∧ P r.b ∧ P r.c ∧ P r.e)
+    (covered : ∀r∈rows,r.a∈sites ∧ r.b∈sites ∧ r.c∈sites ∧ r.e∈sites)
+    (fixed : ∀r∈rows,r.a+r.b+y=r.c+r.e+x) :
+    ∀r∈rows,r∈sites.flatMap (orientations x y) := by
+  intro r hr
+  obtain ⟨ha,hb,hc,he⟩ := valid r hr
+  obtain ⟨ma,mb,_,_⟩ := covered r hr
+  obtain ⟨z,left,right⟩ := PairRowCharges.old_gap_row unique hx hy ha hb hc he different (fixed r hr)
+  apply List.mem_flatMap.mpr
+  refine ⟨z,?_,?_⟩
+  · rcases left with ⟨_,h⟩|⟨_,h⟩
+    · exact h ▸ mb
+    · exact h ▸ ma
+  · cases r with
+    | mk a b c e =>
+      rcases left with ⟨h1,h2⟩|⟨h1,h2⟩ <;>
+        rcases right with ⟨h3,h4⟩|⟨h3,h4⟩ <;>
+        simp_all [orientations]
+
 /-- Sharp old-gap contribution for arbitrary pair coefficients. The two
 fixed gap endpoints have rank-dependent charges, as do the free sites. -/
 theorem old_gap_budget (P : Nat → Prop) (unique : ListTripleBridge.Unique P)
@@ -92,21 +114,7 @@ theorem old_gap_budget (P : Nat → Prop) (unique : ListTripleBridge.Unique P)
       (sites.length:Int)*(w x+w y) + 2*total w sites := by
   classical
   let table := sites.flatMap (orientations x y)
-  have includeRow : ∀r∈rows,r∈table := by
-    intro r hr
-    obtain ⟨ha,hb,hc,he⟩ := valid r hr
-    obtain ⟨ma,mb,_,_⟩ := covered r hr
-    obtain ⟨z,left,right⟩ := PairRowCharges.old_gap_row unique hx hy ha hb hc he different (fixed r hr)
-    apply List.mem_flatMap.mpr
-    refine ⟨z,?_,?_⟩
-    · rcases left with ⟨_,h⟩|⟨_,h⟩
-      · exact h ▸ mb
-      · exact h ▸ ma
-    · cases r with
-      | mk a b c e =>
-        rcases left with ⟨h1,h2⟩|⟨h1,h2⟩ <;>
-          rcases right with ⟨h3,h4⟩|⟨h3,h4⟩ <;>
-          simp_all [orientations]
+  have includeRow := rows_in_orientations unique hx hy different rows sites valid covered fixed
   have costPos (r : Quad) : 0≤cost w r := by
     exact Int.add_nonneg (Int.add_nonneg (Int.add_nonneg (pos _) (pos _)) (pos _)) (pos _)
   have charge := cover_total rows table nd includeRow (cost w) costPos
@@ -122,7 +130,56 @@ theorem old_gap_budget (P : Nat → Prop) (unique : ListTripleBridge.Unique P)
   rw [eq] at charge
   omega
 
+private def pairCost (v : Nat → Nat → Int) (r : Quad) : Int :=
+  v r.a r.b * v r.c r.e
+
+private theorem pair_orientation_total (sites : List Nat) (x y : Nat)
+    (v : Nat → Nat → Int) (symm : ∀ u z, v u z = v z u) :
+    total (pairCost v) (sites.flatMap (orientations x y)) =
+      4 * total (fun z => v x z * v y z) sites := by
+  induction sites with
+  | nil => simp [total]
+  | cons z zs ih =>
+    rw [List.flatMap_cons,total_append,ih]
+    simp only [orientations,pairCost,total]
+    rw [symm z x, symm z y]
+    omega
+
+private theorem twice_dot_le (sites : List Nat) (f g : Nat → Int) :
+    2 * total (fun z => f z * g z) sites ≤
+      total (fun z => (f z)^2) sites + total (fun z => (g z)^2) sites := by
+  induction sites with
+  | nil => simp [total]
+  | cons z zs ih =>
+    simp only [total]
+    have h := Int.sq_nonneg (f z - g z)
+    have e : (f z - g z)^2 = (f z)^2 + (g z)^2 - 2*(f z * g z) := by grind
+    omega
+
+/-- At a nonzero old difference all terms have a shared site. The full
+ordered contribution is at most four times the largest squared row norm.
+This bound pays the actual tapered coefficients at the two endpoints. -/
+theorem old_gap_row_norm {P : Nat → Prop} (unique : ListTripleBridge.Unique P)
+    {x y : Nat} (hx : P x) (hy : P y) (different : x≠y)
+    (rows : List Quad) (sites : List Nat) (nd : rows.Nodup)
+    (valid : ∀r∈rows,P r.a ∧ P r.b ∧ P r.c ∧ P r.e)
+    (covered : ∀r∈rows,r.a∈sites ∧ r.b∈sites ∧ r.c∈sites ∧ r.e∈sites)
+    (fixed : ∀r∈rows,r.a+r.b+y=r.c+r.e+x)
+    (v : Nat → Nat → Int) (pos : ∀ u z, 0≤v u z)
+    (symm : ∀ u z, v u z = v z u) (R : Int)
+    (nx : total (fun z => (v x z)^2) sites ≤ R)
+    (ny : total (fun z => (v y z)^2) sites ≤ R) :
+    total (fun r : Quad => v r.a r.b * v r.c r.e) rows ≤ 4*R := by
+  have included := rows_in_orientations unique hx hy different rows sites valid covered fixed
+  have mass := cover_total rows (sites.flatMap (orientations x y)) nd included
+    (pairCost v) (fun r => Int.mul_nonneg (pos r.a r.b) (pos r.c r.e))
+  rw [pair_orientation_total sites x y v symm] at mass
+  change total (pairCost v) rows ≤ 4*R
+  have dot := twice_dot_le sites (v x) (v y)
+  omega
+
 end Erdos41.OldGapPairBudget
 
 #print axioms Erdos41.OldGapPairBudget.cover_total
 #print axioms Erdos41.OldGapPairBudget.old_gap_budget
+#print axioms Erdos41.OldGapPairBudget.old_gap_row_norm
