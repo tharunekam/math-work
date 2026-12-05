@@ -1,4 +1,4 @@
-import BosePrimitiveCycle
+import BoseCriticalMoment
 
 namespace W91.BoseQuarticCriterion
 

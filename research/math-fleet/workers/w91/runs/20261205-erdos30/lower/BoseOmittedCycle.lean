@@ -1,4 +1,3 @@
-import BoseOmittedSite
 import HermitePolynomial
 
 namespace W91.BoseOmittedCycle

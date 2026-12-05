@@ -1,4 +1,7 @@
 import BoseQuarticCriterion
+import BosePrimitiveCycle
+import BoseOmittedCycle
+import BoseOmittedSite
 import BoseThreeWeights
 
 namespace W91.BoseQuarticConstruction

@@ -1,8 +1,11 @@
-import BoseOmittedCycle
+import BoseQuarticBridge
+import Mathlib.Algebra.Polynomial.Eval.Degree
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import Mathlib.Tactic
 
 namespace W91.BosePrimitiveCycle
 
-open Polynomial W91.BoseQuarticBridge W91.BoseOmittedCycle
+open Polynomial W91.BoseQuarticBridge
 
 noncomputable section
 
