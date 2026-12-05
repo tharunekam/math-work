@@ -1,0 +1,104 @@
+name: W102 native host arc consistency kernel
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/kernel-requests/native-host-arc-v1.json']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out sources at the exact proof commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b355d9d0496b13ceced9be8b35b913d4a29e2721
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap
+      - name: Identify the original Git blob
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p stage receipts
+          test "$(git rev-parse HEAD)" = b355d9d0496b13ceced9be8b35b913d4a29e2721
+          echo "source_commit=$(git rev-parse HEAD)" | tee receipts/source-identity.txt
+          echo "trigger=$GITHUB_SHA run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT" | tee -a receipts/source-identity.txt
+          while read -r module expected; do
+            p="research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/$module.lean"
+            actual=$(git rev-parse "HEAD:$p")
+            test "$actual" = "$expected"
+            git cat-file blob "$actual" > "stage/$module.lean"
+            cmp "$p" "stage/$module.lean"
+            echo "$module $actual" | tee -a receipts/source-identity.txt
+          done <<'BLOBS'
+          NativeHostArc ea159616511f66d102ccd4f6690b7719b6ee8613
+          BLOBS
+          sha256sum stage/*.lean | tee receipts/source-sha256.txt
+          python3 - <<'PY'
+          import pathlib, re
+          for path in pathlib.Path('stage').glob('*.lean'):
+              source = path.read_text(encoding='utf-8')
+              assert not re.search(r'\b(sorry|admit)\b|^\s*(?:private\s+)?axiom\s+', source, re.M), path
+          PY
+      - name: Install and identify the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y elan zstd
+          fi
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee receipts/toolchain.txt
+          elan run leanprover/lean4:v4.33.1 lean --githash | tee -a receipts/toolchain.txt
+          test "$(tail -n1 receipts/toolchain.txt)" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      - name: Compile the native geometry module and audit all four public theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd stage
+          export LEAN_PATH="$PWD"
+          record() {
+            local name="$1" rc
+            shift
+            printf '%q ' "$@" >> ../receipts/commands.txt
+            printf '\n' >> ../receipts/commands.txt
+            if "$@" > "../receipts/$name.log" 2>&1; then rc=0; else rc=$?; fi
+            cat "../receipts/$name.log"
+            printf '%s %d\n' "$name" "$rc" | tee -a ../receipts/exit-status.txt
+            return "$rc"
+          }
+          for module in NativeHostArc; do
+            record "$module" elan run leanprover/lean4:v4.33.1 lean -j2 -R "$PWD" -o "$module.olean" "$module.lean"
+          done
+          cat > Audit.lean <<'LEAN'
+          import NativeHostArc
+          #print axioms NativeHostArc.rounds_subset
+          #print axioms NativeHostArc.choice_survives
+          #print axioms NativeHostArc.group_exact
+          #print axioms NativeHostArc.empty_geometry_excludes_choice
+          LEAN
+          record audit elan run leanprover/lean4:v4.33.1 lean -j2 -R "$PWD" Audit.lean
+          python3 - <<'PY'
+          import json, pathlib, re
+          expected = set(re.findall(r'^#print axioms (\S+)$', pathlib.Path('Audit.lean').read_text(), re.M))
+          log = pathlib.Path('../receipts/audit.log').read_text()
+          matches = re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", log)
+          axioms = {name: sorted(filter(None, (item.strip() for item in values.split(',')))) for name, values in matches}
+          assert set(axioms) == expected and len(matches) == len(expected) == 4, (axioms, log)
+          assert all(set(values) <= {'propext', 'Classical.choice', 'Quot.sound'} for values in axioms.values()), axioms
+          pathlib.Path('../receipts/axioms.json').write_text(json.dumps(axioms, indent=2) + '\n')
+          print(json.dumps(axioms, sort_keys=True))
+          PY
+          sha256sum *.olean | tee ../receipts/olean-sha256.txt
+      - name: Preserve exact source and checker records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w102-native-host-arc-kernel
+          path: |
+            receipts/
+            stage/*.lean
+          retention-days: 90
