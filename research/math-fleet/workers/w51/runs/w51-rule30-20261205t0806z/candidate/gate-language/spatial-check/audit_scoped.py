@@ -5,6 +5,7 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 import tempfile
 import zipfile
 
@@ -114,6 +115,18 @@ with zipfile.ZipFile(args.archive) as z:
             fresh=json.loads(subprocess.check_output(['python',folder/script,*(['--verify-banks',folder] if script=='all_columns.py' else [] if script=='check_last_driver.py' else ['--verify',folder/argument if argument else folder])]))
             assert fresh==numerical
             independent[filename]=fresh
+    if 'short-memory.json' in z.namelist():
+        original=json.loads(z.read('short-memory.json'))
+        location='research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/short-memory/'
+        with tempfile.TemporaryDirectory() as temporary:
+            folder=Path(temporary)
+            for filename in ('audit.py','physical-points.json'):
+                raw=git('show',args.commit+':'+location+filename)
+                assert oid(raw)==git('rev-parse',args.commit+':'+location+filename).decode().strip()
+                (folder/filename).write_bytes(raw)
+            fresh=json.loads(subprocess.check_output([sys.executable,folder/'audit.py']))
+            assert fresh==original
+            independent['short-memory.json']=fresh
 record={'run':int(args.run),'job':int(args.job),'artifact':int(args.artifact),'digest':args.digest,'bytes':args.archive.stat().st_size,
         'source_commit':args.commit,'source_tree':git('rev-parse',args.commit+'^{tree}').decode().strip(),
         'version':r['lean'],'modules':results,'passed':r['passed'],'root_proved':False,'independent_numerical':independent}

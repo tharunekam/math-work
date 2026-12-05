@@ -72,6 +72,10 @@ def compile_module(name):
     receipt['files'][name] = {'source_sha256':sha256(source).hexdigest(), 'command':cmd, 'exit':check.returncode,
         'exports':names, 'axioms':reports, 'diagnostics':diagnostics, 'passed':passed,
         'olean_sha256':sha256(obj.read_bytes()).hexdigest() if obj.exists() else None}
+    interim = {**receipt, 'complete': False, 'passed': False}
+    interim_file = out / 'partial-receipt.tmp'
+    interim_file.write_text(json.dumps(interim, indent=2)+'\n')
+    interim_file.replace(out / 'partial-receipt.json')
     print(f"{name}: {len(reports)}/{len(names)} exports, exit {check.returncode}, passed {passed}", flush=True)
     if not passed:
         for diagnostic in diagnostics:
@@ -86,13 +90,15 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     targets=[]
     if 'seven-history' in groups:
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
+        if any(n.startswith('W51Memory') for n in seven):
+            targets.extend(['W51MemoryClock','W51MemoryPhysical'])
         if any(n.startswith('W51Coverage') for n in seven):
             targets.extend(['W51CoveragePhysical','W51CoverageTrial'])
         if any(n.startswith('W51Three') for n in seven):
             targets.append('W51ThreeResult' if (base.parent/'seven-history'/'W51ThreeResult.lean').is_file() else 'W51ThreeCalibration')
         elif seven & {'W51EasternSynchronization','W51NineWitness'}:
             targets.append('W51NineWitness')
-        elif any(not n.startswith('W51Coverage') for n in seven):
+        elif any(not n.startswith(('W51Coverage','W51Memory')) for n in seven):
             targets.append('W51SevenCatalogue')
     if 'dense-periods' in groups:
         dense={Path(p).stem for p in changed if '/candidate/dense-periods/' in p and p.endswith('.lean')}
@@ -160,4 +166,17 @@ if 'W51PhaseForkSchedule' in seen:
         print(replay.stderr.decode(),file=sys.stderr)
         raise SystemExit(replay.returncode)
     (out/'fork-schedule.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
+if 'W51MemoryForcing' in seen:
+    import tempfile
+    records = 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/short-memory/'
+    with tempfile.TemporaryDirectory() as temp:
+        temp = Path(temp)
+        for filename in ('audit.py','physical-points.json'):
+            (temp/filename).write_bytes(subprocess.check_output(['git','show','HEAD:'+records+filename]))
+        replay=subprocess.run([sys.executable,str(temp/'audit.py')],capture_output=True)
+        (out/'short-memory.stderr').write_bytes(replay.stderr)
+        if replay.returncode:
+            print(replay.stderr.decode(),file=sys.stderr)
+            raise SystemExit(replay.returncode)
+        (out/'short-memory.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
 raise SystemExit(0 if receipt['passed'] else 1)
