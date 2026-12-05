@@ -1,0 +1,236 @@
+{
+  "problem": "mo-314229.R1.H2",
+  "N": 39,
+  "sides": [
+    106,
+    72,
+    70
+  ],
+  "seed_masks": [
+    [
+      "508291515809",
+      "4382496792",
+      "140124383206"
+    ],
+    [
+      "447731797196",
+      "90195530006",
+      "45097763707"
+    ]
+  ],
+  "enumeration": "Enumerate every exact-area partition of the full prefix with at most four additional reassignment penalties relative to either seed. Placing a unique label on another board costs two; placing a duplicated label on a previously absent board costs one. Every original missing label is freely assigned to a board. See atlas_residual_near_cover.py.",
+  "solver": "Exact fixed-inventory skyline in atlas_residual_stripes.cpp; symmetric corner canonicalization; all tests used unrestricted individual original rectangles. Budget-limited square tests only remove an entire three-square candidate if some board has a separate, exhaustive result.",
+  "receipt": [
+    {
+      "ready": true,
+      "partitions": 2706,
+      "histo": {
+        "0": 2,
+        "1": 4,
+        "2": 51,
+        "3": 347,
+        "4": 2302
+      },
+      "seeds": [
+        1109,
+        1597
+      ]
+    },
+    {
+      "maxcost": 1,
+      "budget": 1500000,
+      "side": 72,
+      "tested": 1,
+      "changed": {
+        "EXHAUSTED": 1
+      },
+      "survivors": 5,
+      "nodes": 3177
+    },
+    {
+      "maxcost": 1,
+      "budget": 1500000,
+      "side": 70,
+      "tested": 5,
+      "changed": {
+        "EXHAUSTED": 5
+      },
+      "survivors": 0,
+      "nodes": 867802
+    },
+    {
+      "partitions": 2706,
+      "survivors": 2527,
+      "nodes": 867802,
+      "per_seed": [
+        {
+          "2": 22,
+          "3": 154,
+          "4": 881
+        },
+        {
+          "2": 26,
+          "3": 170,
+          "4": 1274
+        }
+      ],
+      "cache": {
+        "EXHAUSTED": 6
+      }
+    },
+    {
+      "maxcost": 2,
+      "budget": 400000,
+      "side": 72,
+      "tested": 11,
+      "changed": {
+        "EXHAUSTED": 11
+      },
+      "survivors": 37,
+      "nodes": 1076060
+    },
+    {
+      "maxcost": 2,
+      "budget": 400000,
+      "side": 70,
+      "tested": 37,
+      "changed": {
+        "EXHAUSTED": 36,
+        "UNKNOWN": 1
+      },
+      "survivors": 1,
+      "nodes": 2651890
+    },
+    {
+      "maxcost": 2,
+      "budget": 400000,
+      "side": 106,
+      "tested": 1,
+      "changed": {
+        "EXHAUSTED": 1
+      },
+      "survivors": 0,
+      "nodes": 2656597
+    },
+    {
+      "partitions": 2706,
+      "survivors": 2057,
+      "nodes": 2656597,
+      "per_seed": [
+        {
+          "3": 139,
+          "4": 780
+        },
+        {
+          "3": 135,
+          "4": 1003
+        }
+      ],
+      "cache": {
+        "EXHAUSTED": 54,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "maxcost": 3,
+      "budget": 220000,
+      "side": 72,
+      "tested": 73,
+      "changed": {
+        "EXHAUSTED": 69,
+        "UNKNOWN": 4
+      },
+      "survivors": 174,
+      "nodes": 5393510
+    },
+    {
+      "maxcost": 3,
+      "budget": 220000,
+      "side": 70,
+      "tested": 174,
+      "changed": {
+        "EXHAUSTED": 168,
+        "UNKNOWN": 6
+      },
+      "survivors": 6,
+      "nodes": 11058537
+    },
+    {
+      "maxcost": 3,
+      "budget": 220000,
+      "side": 106,
+      "tested": 6,
+      "changed": {
+        "EXHAUSTED": 6
+      },
+      "survivors": 0,
+      "nodes": 11114052
+    },
+    {
+      "partitions": 2706,
+      "survivors": 1274,
+      "nodes": 11114052,
+      "per_seed": [
+        {
+          "4": 558
+        },
+        {
+          "4": 716
+        }
+      ],
+      "cache": {
+        "EXHAUSTED": 297,
+        "UNKNOWN": 11
+      }
+    },
+    {
+      "maxcost": 4,
+      "budget": 130000,
+      "side": 72,
+      "tested": 442,
+      "changed": {
+        "EXHAUSTED": 421,
+        "UNKNOWN": 21
+      },
+      "survivors": 568,
+      "nodes": 20666482
+    },
+    {
+      "maxcost": 4,
+      "budget": 130000,
+      "side": 70,
+      "tested": 567,
+      "changed": {
+        "EXHAUSTED": 535,
+        "UNKNOWN": 32
+      },
+      "survivors": 32,
+      "nodes": 33241353
+    },
+    {
+      "maxcost": 4,
+      "budget": 130000,
+      "side": 106,
+      "tested": 32,
+      "changed": {
+        "EXHAUSTED": 32
+      },
+      "survivors": 0,
+      "nodes": 33553855
+    },
+    {
+      "partitions": 2706,
+      "survivors": 0,
+      "nodes": 33553855,
+      "per_seed": [
+        {},
+        {}
+      ],
+      "cache": {
+        "EXHAUSTED": 1285,
+        "UNKNOWN": 64
+      }
+    }
+  ],
+  "conclusion": "All 2706 radius-four area-exact partitions have at least one geometrically impossible square inventory. The wider geometric problem remains open."
+}
