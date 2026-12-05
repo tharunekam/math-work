@@ -14,7 +14,7 @@ variable {R C H : Type*}
 def PrescribesOmitted [Fintype H] (D : Matrix C H ℤ) (k : R ↪ C) : Prop :=
   ∀ f : C → ℤ, ∃ z, ∀ t : C, t ∉ Set.range k → D.mulVec z t=f t
 
-private theorem selected_sum [Fintype R] [Fintype C] (A : Matrix R C ℤ)
+theorem selected_sum {I : Type*} [Fintype R] [Fintype C] (A : Matrix I C ℤ)
     (k : R ↪ C) (v : C → ℤ) (zero : ∀ t, t∉Set.range k → v t=0) :
     (A.submatrix id k).mulVec (fun i => v (k i))=A.mulVec v := by
   classical
@@ -30,6 +30,21 @@ private theorem selected_sum [Fintype R] [Fintype C] (A : Matrix R C ℤ)
         exact out (Finset.mem_image.mpr ⟨i,Finset.mem_univ _,rfl⟩)
       rw [zero t missing,mul_zero])
 
+/-- Extend coefficients on an actual embedded column family by zero. -/
+theorem lift_selected {I : Type*} [Fintype R] [Fintype C] (A : Matrix I C ℤ)
+    (k : R ↪ C) (x : R → ℤ) :
+    ∃ v : C → ℤ, (∀ t,t∉Set.range k → v t=0) ∧
+      A.mulVec v=(A.submatrix id k).mulVec x := by
+  classical
+  let v (t : C) := if h : t∈Set.range k then x (Classical.choose h) else 0
+  have on (i : R) : v (k i)=x i := by
+    have mem : k i ∈ Set.range k := ⟨i,rfl⟩
+    have eq : Classical.choose mem=i := k.injective (Classical.choose_spec mem)
+    simp [v,mem,eq]
+  have off (t : C) (absent : t∉Set.range k) : v t=0 := by simp [v,absent]
+  refine ⟨v,off,?_⟩
+  rw [←selected_sum A k v off,show (fun i => v (k i))=x from funext on]
+
 theorem square_unit_iff_omitted [Fintype R] [Fintype C] [Fintype H] [DecidableEq R]
     (A : Matrix R C ℤ) (D : Matrix C H ℤ) (onto : Function.Surjective A.mulVec)
     (exactness : ∀ v : C → ℤ,A.mulVec v=0 ↔ ∃ z,D.mulVec z=v) (k : R ↪ C) :
@@ -39,15 +54,8 @@ theorem square_unit_iff_omitted [Fintype R] [Fintype C] [Fintype H] [DecidableEq
   constructor
   · intro selected f
     obtain ⟨x,hx⟩ := selected (A.mulVec f)
-    let v (t : C) := if h : t ∈ Set.range k then x (Classical.choose h) else 0
-    have on (i : R) : v (k i)=x i := by
-      have mem : k i ∈ Set.range k := ⟨i,rfl⟩
-      have eq : Classical.choose mem=i := k.injective (Classical.choose_spec mem)
-      simp [v,mem,eq]
-    have off (t : C) (absent : t∉Set.range k) : v t=0 := by simp [v,absent]
-    have value : A.mulVec v=A.mulVec f := by
-      rw [←selected_sum A k v off]
-      simpa only [on] using hx
+    obtain ⟨v,off,extend⟩ := lift_selected A k x
+    have value : A.mulVec v=A.mulVec f := extend.trans hx
     have kernel : A.mulVec (f-v)=0 := by rw [Matrix.mulVec_sub,value,sub_self]
     obtain ⟨z,hz⟩ := (exactness _).mp kernel
     refine ⟨z,fun t ht => ?_⟩
