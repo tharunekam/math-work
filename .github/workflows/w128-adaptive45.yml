@@ -1,0 +1,47 @@
+name: W128 adaptive proof for 45 and 90 positions
+on:
+  workflow_dispatch:
+  push:
+    branches: ["research/math-fleet/w128"]
+    paths:
+      - ".github/workflows/w128-adaptive45.yml"
+      - "research/math-fleet/workers/w128/adaptive/replay45/**"
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Install the pinned compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p results
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify the archived integer tree and kernel-check every Lean subtree
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u research/math-fleet/workers/w128/adaptive/replay45/run.py \
+            --build "$RUNNER_TEMP/adaptive45" --results "$GITHUB_WORKSPACE/results" --workers 3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w128-adaptive45-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results
+          retention-days: 14
+          if-no-files-found: error
