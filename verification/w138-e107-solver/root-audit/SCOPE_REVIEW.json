@@ -1,0 +1,45 @@
+{
+  "supplemental_scope_review": "Byte-level and structural verification; no integrated kernel verdict is asserted here",
+  "generator_sha256": "a96bf85c42621bbcb10d58655bf059f5d8589bb7495173a1fd08b72a40fcd16e",
+  "manifest_sha256": "444e010a8b1afd80f1574f89eaa7047d0b25c362c360c8e21754d642879f3d39",
+  "authenticated_inputs": 14,
+  "cases": {
+    "CaseFF": {
+      "original": "d17c1f701716ef85d2772e3716ecdb52a2a223b96cf6c216df97e7bb706db545",
+      "reversed": "d17c1f701716ef85d2772e3716ecdb52a2a223b96cf6c216df97e7bb706db545",
+      "scoped": "57cbe760e2cab626a2fa4b858b9eb400d56c64cf10c2eb13c77bd402e670e148",
+      "registered_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1.H1"
+    },
+    "CaseFTFalse": {
+      "original": "927e54da539281748e7f237c7b17c6c2600f9b752132c012f0f8e4dae6aaf508",
+      "reversed": "927e54da539281748e7f237c7b17c6c2600f9b752132c012f0f8e4dae6aaf508",
+      "scoped": "1e8b2b511023c3f00161f38d31279df0ce9d2f4b9c199b320f175dd7cffa6ec6",
+      "registered_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1_H2_R1.H1"
+    },
+    "CaseFTTrue": {
+      "original": "eef21b4dc17a242f98dc637596368eefe0a04b361600c5008247670b741bd231",
+      "reversed": "eef21b4dc17a242f98dc637596368eefe0a04b361600c5008247670b741bd231",
+      "scoped": "410dc9d4e3bed64c7f9b1aef3ba41968661935b6751fba52df348f0222af66b2",
+      "registered_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1_H2_R1.H2"
+    },
+    "CaseTF": {
+      "original": "365b9f20c7535abb7bdd598e9430cc06e4be235bb1a3b5f623a90b2de6e9cd62",
+      "reversed": "365b9f20c7535abb7bdd598e9430cc06e4be235bb1a3b5f623a90b2de6e9cd62",
+      "scoped": "8525fcec7270a390a3cf5e934487de8c6c7709aede4726f8ebcbb48bfcee5849",
+      "registered_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1.H3"
+    },
+    "CaseTT": {
+      "original": "3a42056aa5f7ca2e7bf167003c6045c2c9fc2a18522f6801159aba4c168724e9",
+      "reversed": "3a42056aa5f7ca2e7bf167003c6045c2c9fc2a18522f6801159aba4c168724e9",
+      "scoped": "f0afcb699b9a92e42779f6d5136b91aad8437912d596becf905fa2bf37b410c2",
+      "registered_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1.H4"
+    }
+  },
+  "complete": "a11dd2f42514bbae705592978202daa560ab457293e47bab2df3410b4036c27d",
+  "main": "import CaseFF\nimport CaseFTFalse\nimport CaseFTTrue\nimport CaseTF\nimport CaseTT\n\n/-! Complete finite seven-sign Erd\u0151s 107 case, with all subcases discharged. -/\n\ntheorem W138Complete.solution : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2.H1 :=\n  OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1.main W138CaseFF.closed\n    (OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1_H2_R1.main W138CaseFTFalse.closed W138CaseFTTrue.closed)\n    W138CaseTF.closed W138CaseTT.closed\n\nexample : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2.H1 := W138Complete.solution\n\n#print axioms W138Complete.solution\n",
+  "required_axioms_gate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
