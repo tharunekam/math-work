@@ -4,17 +4,111 @@ on:
     branches: [research/math-fleet/w100]
     paths:
       - '.github/workflows/w100-xyz-second-jet.yml'
-      - 'research/math-fleet/workers/w100/second-jet/**'
+      - 'research/math-fleet/workers/w100/second-jet/verify_xyz.py'
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w100/second-jet
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/second-jet/verify_xyz.py
+      - name: Retire exact queued duplicates with identical verifier inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, urllib.error, urllib.request
+          from datetime import datetime, timezone
+          
+          repository = "tharunekam/math-work"
+          branch = "research/math-fleet/w100"
+          workflow = ".github/workflows/w100-xyz-second-jet.yml"
+          source_path = "research/math-fleet/workers/w100/second-jet/verify_xyz.py"
+          source_blob = "048bb2c1d1dd1e036c8144bf22c7c446ab10a93c"
+          workflow_blob = "c195bade13ea5cc4225df374f88059ebee25dbbd"
+          specifications = [{"run_id":47584780718,"head_sha":"82d5e64ca23eb8ed7607641ee5f1f3a48eae8de3"},{"run_id":47584638448,"head_sha":"2505c6f4acc4ac04cc19e6c5b699384c1f9f2dfe"},{"run_id":47584284899,"head_sha":"86a2a18eed7bf783c9dcfe2099b0714e737ca934"},{"run_id":47581661550,"head_sha":"ebcc2513ed3eaff9d592e6e0142e599b8328137c"},{"run_id":47581387601,"head_sha":"6e0c6b0c277653f14e58152fbb6ddb5d0176df65"},{"run_id":47580834123,"head_sha":"0525de24dd380cb5865a2908dee1e2a8ec005271"}]
+          results = pathlib.Path("results")
+          results.mkdir(exist_ok=True)
+          report = {"observed_at": datetime.now(timezone.utc).isoformat(), "runs": []}
+          source = pathlib.Path(source_path).read_bytes()
+          report["current_source_sha256"] = hashlib.sha256(source).hexdigest()
+          current_blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+          assert os.environ["GITHUB_REPOSITORY"] == repository
+          assert os.environ["GITHUB_REF_NAME"] == branch
+          
+          class RejectRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, response, code, message, headers, url):
+                  raise RuntimeError("Unexpected redirect from the GitHub API")
+          
+          opener = urllib.request.build_opener(RejectRedirect())
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json"}
+          base = "https://api.github.com/repos/" + repository
+          
+          def read(path):
+              request = urllib.request.Request(base + path, headers=headers)
+              with opener.open(request, timeout=20) as response:
+                  return json.loads(response.read())
+          
+          def snapshot(specification):
+              run = read("/actions/runs/" + str(specification["run_id"]))
+              assert run["head_sha"] == specification["head_sha"]
+              assert run["head_branch"] == branch and run["path"] == workflow
+              return run
+          
+          if current_blob == source_blob:
+              for specification in specifications:
+                  record = dict(specification)
+                  try:
+                      run = snapshot(specification)
+                      record.update(status=run["status"], conclusion=run["conclusion"])
+                      if run["status"] == "queued":
+                          ref = "?ref=" + specification["head_sha"]
+                          old_source = read("/contents/" + source_path + ref)
+                          old_workflow = read("/contents/" + workflow + ref)
+                          record["same_source_closure"] = (
+                              old_source["sha"] == source_blob and old_workflow["sha"] == workflow_blob)
+                          if record["same_source_closure"]:
+                              run = snapshot(specification)
+                              record.update(status=run["status"], conclusion=run["conclusion"])
+                              if run["status"] == "queued":
+                                  request = urllib.request.Request(
+                                      base + "/actions/runs/" + str(specification["run_id"]) + "/cancel",
+                                      data=b"", headers=headers, method="POST")
+                                  try:
+                                      with opener.open(request, timeout=20) as response:
+                                          assert response.status == 202
+                                      record["cancel_requested"] = True
+                                  except urllib.error.HTTPError as error:
+                                      if error.code != 409:
+                                          raise
+                                      run = snapshot(specification)
+                                      assert run["status"] != "queued"
+                                      record.update(status=run["status"], conclusion=run["conclusion"])
+                  except Exception as error:
+                      record["error"] = type(error).__name__ + ": " + str(error)
+                  report["runs"].append(record)
+                  print(json.dumps(record), flush=True)
+          else:
+              report["reason"] = "The verifier source changed; historical cleanup does not apply."
+          (results / "xyz-retirement.json").write_text(json.dumps(report, indent=2) + "\n")
+          
+          PY
       - name: Check integer null vectors and the five prolonged minors
         run: python3 research/math-fleet/workers/w100/second-jet/verify_xyz.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: xyz-retirement-${{ github.run_id }}
+          path: results/
+          retention-days: 14
