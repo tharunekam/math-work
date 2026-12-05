@@ -1,6 +1,7 @@
 module
 prelude
 public import GlobalCubicCertificate
+public import GlobalRank9Tree
 
 @[expose] public section
 namespace Erdos41.GlobalRank9
@@ -15,7 +16,7 @@ theorem attained : GlobalCubicCertificate.Attains row 9 278 729 8 := by
     by decide,by decide,by decide⟩
 
 theorem refuted : FrontierCachedSearch.run 277 (fun i => (278*i^3-1)/729) 8 1 [0]=true := by
-  decide +kernel
+  exact GlobalRank9Certificate.part_0
 
 /-- Sharp global minimax at rank 9, including every unprescribed first entry. -/
 theorem sharp :
