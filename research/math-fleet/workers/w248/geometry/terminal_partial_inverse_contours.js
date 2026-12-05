@@ -50,6 +50,8 @@ function externalSize(A){
   return outside.size;
 }
 
+module.exports={inversePartial,traceEmbed};
+if(require.main===module){
 const expected=[8,4,20,8,98,40,338,114,1454,546],bad=new Map;
 for(let k=16;k<=25;k++){
   const shapes=negativeContours(k);
@@ -77,4 +79,6 @@ for(const [size,smallSize] of [[16,6],[17,6],[18,6],[19,6],[16,8],[17,8],[24,1]]
   }
   if(compatible)throw Error('minor can contain the missing inverses');
   console.log(JSON.stringify({major:size,minor:smallSize,candidates:major.length,overlapBound:upper,missedSubsets:partial,compatible}));
+}
+
 }
