@@ -37,11 +37,15 @@ def build(item):
     checks=make(shard,models,source_ranks(shard),{},j,min(j+50,2004))
     exceptions={r['index']:r for r in json.loads((root/'forty-one-exceptions.json').read_bytes())['models']}
     assert [i for i,r,p in checks]==list(range(8*j+shard,min(16032,8*(j+50)),8))
-    for idx,r,p in checks:
+    for record in checks:
+        idx,r,p = record
         abc=models[idx]['abc'];assert r['abc']==abc
         if not p or 'marks' not in p:
-            assert idx in exceptions and exceptions[idx]['abc']==abc,(idx,abc,r.get('lower'),r.get('upper'),p)
-            continue
+            if idx in exceptions:
+                assert exceptions[idx]['abc']==abc
+                continue
+            p = verified_norm_cover(idx, tuple(abc))
+            record[2] = p
         if p.get('method') == 'effective-pell-orbits':
             assert p == verified_norm_cover(idx, tuple(abc))
         else:
