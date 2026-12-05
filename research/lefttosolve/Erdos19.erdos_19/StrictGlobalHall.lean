@@ -106,7 +106,8 @@ theorem strict_pair_lists_hall_unconditional {n : ℕ} (P H : Finset (Finset (Fi
         omega
       have au : u ∈ a := star a ha
       have av : v ∈ a := by simp [sa]
-      have both := residual_list (heavyColors H c u) (heavyColors H c v) (budget u au) (budget v av)
+      have both := residual_list (dx := 1) (dy := 1) (heavyColors H c u) (heavyColors H c v)
+        (budget u au) (budget v av)
       change 1 + 1 + 2 ≤ 2 * (pairList H c u v).card at both
       have bigger := card_le_card (included a ha)
       rw [sa,supportList_pair] at bigger
