@@ -44,6 +44,6 @@ theorem table_of_explicit (Q : Nat → Nat → Prop)
   refine Fin.cases h180 ?_
   refine Fin.cases h181 ?_
   refine Fin.cases h420 ?_
-  exact Fin.elim0
+  exact fun j => j.elim0
 
 end Erickson.Homogeneous
