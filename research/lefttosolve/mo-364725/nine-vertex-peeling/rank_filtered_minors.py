@@ -34,20 +34,20 @@ def certify(matrix, available, number, counts):
     raise ArithmeticError(("no certified physical unit", available, matrix))
 
 
-def main(path, h):
+def main(path, h, cell_vertices=4):
     counts = Counter()
     with path.open() as source:
         for line in source:
             family = tuple(map(int, line.split()))
             assert len(family) == len(set(family)) == h
-            assert all(t.bit_count() == 4 and t < 256 for t in family)
+            assert all(t.bit_count() == cell_vertices and t < 256 for t in family)
             counts["isotypes"] += 1
             rows, matrix = boundary_matrix(family)
             shared = [i for i, vec in enumerate(matrix) if sum(map(abs, vec)) >= 2]
             if len(shared) <= h + 9:
                 continue
             singles = len(rows) - len(shared)
-            max_drop = min(2 * h - 20 - singles, len(shared) - (h + 10))
+            max_drop = min((cell_vertices - 2) * h - 20 - singles, len(shared) - (h + 10))
             assert max_drop >= 0
             counts["eligible_isotypes"] += 1
             for k in range(max_drop + 1):
@@ -58,4 +58,4 @@ def main(path, h):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), int(sys.argv[2]))
+    main(Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 4)
