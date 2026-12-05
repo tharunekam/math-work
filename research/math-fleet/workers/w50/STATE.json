@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T09:49:00Z",
+  "updated_at": "2026-12-05T10:11:00Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -32,7 +32,7 @@
   "next_research": [
     "Monitor signed receipt 36282 and upstream main for the verified seven-site child, and track independent review of false-step issue #196887.",
     "Check for canonical acceptance of the reduction in PR #125812, then deconflict its proposed finite child before publishing the 5–8 theorem against its exact signature.",
-    "Prove exhaustive nine- and ten-site geometric coverage. Check the intrinsic three-anchor, weighted quadratic-lattice, and two-field-plane extensions of the rational-plane theorem."
+    "Finish the six-site-to-nine-site coverage matrix and its geometric bridge. Integrate the ten-site deletion theorem. Extend the 2-adic theorem to residue alphabets with more than two elements."
   ],
   "continuation_schedule": "hourly",
   "latest_partial_check": {
@@ -93,7 +93,7 @@
   "nine_ten_site": {
     "target": "two rare distances at cardinalities nine and ten",
     "conditional_bridge": "finite/NineTenReduction.lean",
-    "classification": "The four-colour enumeration, and coverage of all geometric realizations by its list, still require kernel verification.",
+    "classification": "The four-site base, entire five-site extension table, all 4835 six-site obstructions, all 256 reduced geometric exclusions, 750 terminal embeddings, and ten-deletion arithmetic are verified. Realized six-to-nine coverage and full integration are ongoing.",
     "replay": "receipts/nine-ten-pattern-check.json",
     "example_certificate": "finite/FiveSiteCertificate.lean",
     "python_coverage": "The independent all-edge replay checked 3,295,488 explicit embeddings through ten sites. It is computational evidence until Lean verifies coverage and the obstruction catalogue.",
@@ -133,11 +133,28 @@
       "receipt": "receipts/joined5359-kernel.log"
     },
     "profile_reconstruction": "receipts/profile-reindex-kernel.json",
-    "ten_extension_budget": "All 880 candidate count vectors and all 1,048,576 direct edge assignments exclude ten-site extensions of the four nine-site models in independent enumeration. Kernel and geometric composition in progress."
+    "ten_extension_budget": "All 880 candidate count vectors and all 1,048,576 direct edge assignments exclude ten-site extensions of the four nine-site models in independent enumeration. Kernel and geometric composition in progress.",
+    "reduced_algebraic_catalogue": {
+      "status": "KERNEL_VERIFIED",
+      "count": 256,
+      "total_catalogue": 5525,
+      "receipt": "receipts/reduced-256.json"
+    },
+    "complete_five": {
+      "status": "KERNEL_VERIFIED",
+      "extensions": 5376,
+      "receipt": "receipts/full-five-site-coverage.json"
+    },
+    "ten_site_deletion": {
+      "status": "KERNEL_VERIFIED",
+      "histograms": 880,
+      "scope": "abstract ten-colour-extension deletion obstruction for every one of the four nine-site profiles",
+      "checkpoint": "224a63eeca354673bd80e4a9150c76d2d8d86aa2"
+    }
   },
-  "claim_expires_at": "2026-12-05T10:30:19Z",
-  "claim_checkpoint_commit": "c889ca4f09087967b8f90919047e76318456bd22",
-  "number_field_research": "dyadic-bichromatic-diameters.md gives the mathematical log2(n) bound for rational planar coordinates, up to similarity. Formal proof and unrestricted real-coordinate cases remain open.",
+  "claim_expires_at": "2026-12-05T11:38:06Z",
+  "claim_checkpoint_commit": "3058eb70132dd47a64bc06d62957cd9f180624bf",
+  "number_field_research": "KERNEL_VERIFIED: n ≤ 2^R for rational planar coordinates, rational functions in algebraically independent real parameters, and coordinates in any common field with embeddings into the reals and ℚ₂ (up to a nonzero scale).",
   "four_colour_kernel": {
     "status": "5070_KERNEL_VERIFIED",
     "source_commit": "0b2d8c6dcb92aab9053d932fb61f0fd1c58177f1",
@@ -229,5 +246,22 @@
     "replayed_exact_palette_cases": 6240,
     "additional_subset_instances": 118428596,
     "status": "EXACT_COMPUTATIONAL_EVIDENCE"
+  },
+  "coordinate_fields": {
+    "rational_function": {
+      "source": "893bc93a87c15848d9778df72f2447190196444e",
+      "receipt": "receipts/rational-function-plane.json"
+    },
+    "real_and_2_adic": {
+      "source": "647c23499016dc9da1e9231c34ff42300c035246",
+      "receipt": "receipts/real-and-2-adic-field.json",
+      "theorem": "Erdos132.PadicPlane.shared_field"
+    }
+  },
+  "intrinsic_rotation": {
+    "status": "KERNEL_VERIFIED",
+    "result": "For any finite real planar set, rotationField A = shapeField A or n ≤ (R−1)^2.",
+    "checkpoint": "c93e9f4fbbad4cc80fbe537f5c26d1ee3c42b02b",
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47502443395/job/145619255141"
   }
 }
