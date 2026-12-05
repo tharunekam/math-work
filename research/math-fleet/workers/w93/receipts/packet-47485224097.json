@@ -1,0 +1,23 @@
+{
+  "kind": "research_helper_kernel_check",
+  "workflow": "https://github.com/tharunekam/math-work/actions/runs/47485224097",
+  "job": "https://github.com/tharunekam/math-work/actions/runs/47485224097/job/145565201677",
+  "commit": "b217d5ad71d181368cb1adef74b9642dfec61b06",
+  "commands": [
+    "python3 counterexample.py --z3",
+    "python3 counterexample.py --omit-false-five --z3",
+    "lean +leanprover/lean4:v4.33.1 research/math-fleet/workers/w93/Packet.lean"
+  ],
+  "job_conclusion": "success",
+  "stdout": [
+    "2026-12-05T05:43:14.9883029Z variables=5293 clauses=79361 solver=unsat",
+    "2026-12-05T05:43:15.7416846Z variables=925 clauses=35680 solver=unsat",
+    "2026-12-05T05:43:23.9164003Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-05T05:43:23.9482367Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-05T05:43:23.9494617Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-05T05:43:24.4527164Z 'W93.fill_packet' does not depend on any axioms",
+    "2026-12-05T05:43:24.4531515Z 'W93.fixed_four_cup' depends on axioms: [propext]"
+  ],
+  "scope": "W93.fill_packet and W93.fixed_four_cup; the catalogued H3 still requires its certificate bridge.",
+  "official_checked": false
+}
