@@ -7,3 +7,5 @@ Suppose c>0 and choose an integer P with cP>1. Given L let B=108·4^L. At scale 
 For r≤i<2r and 2r≤j<3r, choose x in cell i, y in cell j and z in cell i+j. They satisfy x<y<z and −2H≤x+y−z≤2H. Each scale supplies r²(vh)³=v³64^L triples. Their ordered coordinates recover i and j, and i determines k. The B₃ property makes x+y−z injective on these triples. Indeed x+y−z=x'+y'−z' implies equality of the multisets {x,y,z'} and {x',y',z}. Since z is neither x nor y, we have z=z', and then x=x' and y=y' by their ordering. Consequently L v³64^L≤4H+1. Choosing L=4(108P)³+2 and v≥1 gives a contradiction. The elementary cube placement and cardinality identities are in CubicLimitCells.lean.
 
 The proof's convergent-count premise is stronger than the negation of the upstream conjecture. The finite signed-packing bound, in contrast, applies to arbitrary B₃ sets.
+
+The Lean statement `CubicLimitZero.tangent_zero` uses an arbitrary nontrivial filter refining atTop. It therefore also excludes a nonzero homogeneous limiting profile along an arbitrary subsequence across every fixed integer dilation, without assuming convergence of the full sequence.
