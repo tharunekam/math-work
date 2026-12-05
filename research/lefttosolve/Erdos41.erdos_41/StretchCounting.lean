@@ -27,7 +27,7 @@ private theorem mixed (x : Nat) (xs : List Nat) : 2*x*xs.sum≤xs.length*x^2+squ
   | cons y ys ih =>
     have pair := paired x y
     change 2*x*(y+ys.sum)≤(ys.length+1)*x^2+(y^2+squares ys)
-    rw [Nat.mul_add,Nat.succ_mul]
+    rw [Nat.mul_add (2*x) y ys.sum,Nat.succ_mul ys.length (x^2)]
     omega
 
 /-- Exact natural-number Cauchy–Schwarz for the lengths of the smooth
@@ -39,7 +39,7 @@ theorem cauchy (xs : List Nat) : xs.sum^2≤xs.length*squares xs := by
     have cross := mixed x xs
     change (x+xs.sum)^2≤(xs.length+1)*(x^2+squares xs)
     have eq : (x+xs.sum)^2=x^2+2*x*xs.sum+xs.sum^2 := by grind only
-    rw [eq,Nat.succ_mul,Nat.mul_add]
+    rw [eq,Nat.succ_mul xs.length (x^2+squares xs),Nat.mul_add xs.length (x^2) (squares xs)]
     omega
 
 /-- A partition of m gaps into b exceptional positions and at most b+1
