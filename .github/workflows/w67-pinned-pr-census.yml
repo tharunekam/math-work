@@ -1,8 +1,15 @@
-name: W67 pinned PR path shards
+name: W67 scoped PR path shards
 on:
   push:
     branches: [research/math-fleet/w67]
-    paths: [research/math-fleet/workers/w67/preflight/parallel/shard-request.json]
+    paths:
+      - research/math-fleet/workers/w67/preflight/parallel/shard-request.json
+      - research/math-fleet/workers/w67/preflight/parallel/cohort.json
+      - research/math-fleet/workers/w67/preflight/parallel/scope.py
+      - .github/workflows/w67-pinned-pr-census.yml
+      - research/math-fleet/workers/w67/preflight/parallel/restore_producer.py
+      - research/math-fleet/workers/w67/preflight/parallel/census.py
+      - research/math-fleet/workers/w67/preflight/parallel/tail_paths.py
 permissions:
   contents: read
   actions: read
@@ -14,37 +21,35 @@ jobs:
     timeout-minutes: 140
     outputs:
       heads_sha256: ${{ steps.source.outputs.heads_sha256 }}
+      sqlite_sha256: ${{ steps.source.outputs.sqlite_sha256 }}
+      scope_sha256: ${{ steps.source.outputs.scope_sha256 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           sparse-checkout: research/math-fleet/workers/w67/preflight/parallel
           persist-credentials: false
-      - name: Wait for the requested producer attempt
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          request=research/math-fleet/workers/w67/preflight/parallel/shard-request.json
-          run=$(jq -er '.run | tostring | select(test("^[1-9][0-9]*$"))' "$request")
-          attempt=$(jq -er '.attempt | tostring | select(test("^[1-9][0-9]*$"))' "$request")
-          route="repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/$attempt"
-          while true; do
-            status=$(gh api "$route" --jq '.status')
-            if test "$status" = completed; then break; fi
-            sleep 30
-          done
       - name: Resolve the requested producer attempt
         id: source
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           p=research/math-fleet/workers/w67/preflight/parallel
-          python3 -I "$p/restore_producer.py" --request "$p/shard-request.json" --out pinned-membership
+          scope_sha=$(sha256sum "$p/cohort.json" | cut -d' ' -f1)
+          python3 -I "$p/restore_producer.py" --request "$p/shard-request.json" --out pinned-membership --database producer-db --minutes 128 --initial-wait 0
+          python3 -I "$p/census.py" validate --request "$p/shard-request.json" --membership pinned-membership --scope "$p/cohort.json" --scope-sha256 "$scope_sha"
+          echo "scope_sha256=$scope_sha" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w67-pinned-membership-${{ github.run_id }}-${{ github.run_attempt }}
           path: pinned-membership/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Keep the verified producer SQLite for the tail job
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-producer-db-${{ github.run_id }}-${{ github.run_attempt }}
+          path: producer-db/census.sqlite
           if-no-files-found: error
           retention-days: 30
   shard:
@@ -62,15 +67,20 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: research/math-fleet/workers/w67/preflight
           persist-credentials: false
+      - name: Download pinned membership
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: w67-pinned-membership-${{ github.run_id }}-${{ github.run_attempt }}
+          path: pinned-membership
       - name: Verify the shared membership and inspect pinned shard
         env:
           SHARD: ${{ matrix.index }}
           MANIFEST_SHA256: ${{ needs.resolve.outputs.heads_sha256 }}
+          SCOPE_SHA256: ${{ needs.resolve.outputs.scope_sha256 }}
           GH_TOKEN: ${{ github.token }}
         run: |
           p=research/math-fleet/workers/w67/preflight/parallel
-          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" --name "w67-pinned-membership-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --dir pinned-membership
-          python3 -I "$p/census.py" worker --request "$p/shard-request.json" --membership pinned-membership --sha256 "$MANIFEST_SHA256" --index "$SHARD" --minutes 80 --out shards
+          python3 -I "$p/census.py" worker --scope "$p/cohort.json" --scope-sha256 "$SCOPE_SHA256" --request "$p/shard-request.json" --membership pinned-membership --sha256 "$MANIFEST_SHA256" --index "$SHARD" --minutes 80 --out shards
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -89,24 +99,25 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: research/math-fleet/workers/w67/preflight/parallel
           persist-credentials: false
-      - name: Download the same verified membership
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" --name "w67-pinned-membership-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --dir pinned-membership
+      - name: Download pinned membership
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: w67-pinned-membership-${{ github.run_id }}-${{ github.run_attempt }}
+          path: pinned-membership
       - name: Collect available shard receipts
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p receipts
-          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" --pattern "w67-pins-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-*" --dir receipts
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: w67-pins-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: receipts
+          merge-multiple: false
         continue-on-error: true
       - name: Verify the full pair union and record missing evidence
         env:
           MANIFEST_SHA256: ${{ needs.resolve.outputs.heads_sha256 }}
+          SCOPE_SHA256: ${{ needs.resolve.outputs.scope_sha256 }}
         run: |
           p=research/math-fleet/workers/w67/preflight/parallel
-          python3 -I "$p/census.py" aggregate --request "$p/shard-request.json" --membership pinned-membership --sha256 "$MANIFEST_SHA256" --receipts receipts --out census-result
+          python3 -I "$p/census.py" aggregate --scope "$p/cohort.json" --scope-sha256 "$SCOPE_SHA256" --request "$p/shard-request.json" --membership pinned-membership --sha256 "$MANIFEST_SHA256" --receipts receipts --out census-result
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -128,20 +139,33 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: research/math-fleet/workers/w67/preflight
           persist-credentials: false
-      - name: Download the successful aggregate from this run and attempt
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" --name "w67-pins-union-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --dir base-union
+      - name: Download the same-run parent aggregate
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: w67-pins-union-${{ github.run_id }}-${{ github.run_attempt }}
+          path: base-union
+      - name: Download the original producer membership
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: w67-pinned-membership-${{ github.run_id }}-${{ github.run_attempt }}
+          path: original-members
+      - name: Download the original producer SQLite
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: w67-producer-db-${{ github.run_id }}-${{ github.run_attempt }}
+          path: original-members
       - name: Verify the original census and check new immutable PR heads
         env:
           GH_TOKEN: ${{ github.token }}
           CUTOFF: ${{ steps.started.outputs.cutoff }}
+          EXPECTED_SQLITE: ${{ needs.resolve.outputs.sqlite_sha256 }}
           MANIFEST_SHA256: ${{ needs.resolve.outputs.heads_sha256 }}
+          SCOPE_SHA256: ${{ needs.resolve.outputs.scope_sha256 }}
         run: |
           p=research/math-fleet/workers/w67/preflight/parallel
-          python3 -I "$p/tail_paths.py" --request "$p/shard-request.json" --sha256 "$MANIFEST_SHA256" \
-            --restore --producer original-members --base-union base-union --tail tail --out combined --until "$CUTOFF"
+          printf '%s  original-members/census.sqlite\n' "$EXPECTED_SQLITE" | sha256sum --check --status
+          python3 -I "$p/tail_paths.py" --scope "$p/cohort.json" --scope-sha256 "$SCOPE_SHA256" --request "$p/shard-request.json" --sha256 "$MANIFEST_SHA256" \
+            --producer original-members --base-union base-union --tail tail --out combined --until "$CUTOFF"
       - name: Preserve the combined per-target findings, tree receipts, and membership windows
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -1,4 +1,4 @@
-"""Inspect six fixed Git paths across disjoint shards of a SHA256-pinned PR manifest."""
+"""Verify scoped proof, direct reduction, and statement filings across immutable PR heads."""
 import argparse
 from collections import Counter
 import hashlib
@@ -6,19 +6,18 @@ import importlib.util
 import json
 from pathlib import Path
 import re
-import sqlite3
 import sys
 import tempfile
 import time
 
 REPO = "lefttosolve2/open-math-agents"
-NAMES = sorted([
-    "Erdos32.erdos_32.lean", "Erdos78.erdos_78.lean", "Erdos89.erdos_89.lean",
-    "Erdos713.erdos_713.parts.i.lean", "Erdos713.erdos_713.parts.ii.lean", "Erdos1029.erdos_1029.lean",
-])
-PATHS = {"proofs/" + name for name in NAMES}
+_spec = importlib.util.spec_from_file_location("pinned_filing_scope",Path(__file__).resolve().with_name("scope.py"))
+_scope_module = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_scope_module)
+Cohort = _scope_module.Cohort
+DIRECTORIES = _scope_module.DIRECTORIES
 HELPER_SHA = "ae983842a436313f093c446bde3a84c04d45c4672ec040c2828d880be3e8e617"
-SCHEMA = "w67-six-path-census-pairs-v2"
+SCHEMA = "w67-dynamic-filing-census-v3"
 
 
 def canonical(value):
@@ -78,8 +77,8 @@ def pin_manifest(directory, request, expected_digest=None):
     return rows,checksum
 
 
-def header(checksum, shards, index, request):
-    return {"schema": SCHEMA, "repository": REPO, "paths": sorted(PATHS), "manifest_sha256": checksum,
+def header(checksum, shards, index, request, scope):
+    return {"schema": SCHEMA, "repository": REPO, "cohort":scope.describe(), "canonical_tree":scope.baseline, "manifest_sha256": checksum,
             "shards": shards, "shard": index, "producer":request}
 
 
@@ -89,12 +88,12 @@ def load_helper(path):
     spec = importlib.util.spec_from_file_location("w67_preflight_support", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    if mod.REPO != REPO or sorted(n.decode() for n in mod.NAMES) != NAMES:
+    if mod.REPO != REPO:
         raise ValueError("Preflight scope mismatch")
     return mod
 
 
-def scan_git(mod, work, shas):
+def scan_git(mod, work, shas, scope):
     class VerifiedReader(mod.Reader):
         def get(self, sha, kind):
             raw = super().get(sha, kind)
@@ -110,24 +109,35 @@ def scan_git(mod, work, shas):
     dirs = {}
     with VerifiedReader(work) as reader:
         for root in set(roots.values()):
-            mode, oid = mod.tree_entries(reader, root, {b"proofs"}).get(b"proofs", (None,None))
-            if mode not in (None, b"40000"):
-                raise ValueError("Unexpected proofs directory mode")
-            dirs[root] = oid
-    tree_oids = sorted(set(dirs.values()) - {None})
-    trees = {None: {}}
-    if tree_oids:
-        mod.fetch(work, tree_oids, "tree:0")
+            entries=mod.tree_entries(reader,root,{d.encode() for d in DIRECTORIES})
+            if any(mode!=b"40000" for mode,_ in entries.values()):
+                raise ValueError("Filing directory is not a Git tree")
+            dirs[root]={d:entries.get(d.encode(),(None,None))[1] for d in DIRECTORIES}
+    trees={(d,oid) for by_dir in dirs.values() for d,oid in by_dir.items() if oid}
+    hits={}
+    if trees:
+        oids=sorted({oid for _,oid in trees})
+        for i in range(0,len(oids),384):mod.fetch(work,oids[i:i+384],"tree:0")
         with VerifiedReader(work) as reader:
-            for oid in tree_oids:
-                matches = mod.tree_entries(reader, oid, mod.NAMES)
-                trees[oid] = {"proofs/"+n.decode(): {"mode": mode.decode(), "object": child}
-                              for n, (mode, child) in matches.items()}
-    return {sha: {"method": "git_tree", "root": root, "proofs": dirs[root], "hits": trees[dirs[root]]}
-            for sha, root in roots.items()}
+            for d,oid in sorted(trees):
+                hits[d,oid]=scope.matches(d,reader.get(oid,b"tree"))
+    return {sha:{"method":"git_tree","root":root,"directories":dirs[root],
+                 "hits":{p:v for d,oid in dirs[root].items() for p,v in hits.get((d,oid),{}).items()}}
+            for sha,root in roots.items()}
 
 
-def file_fallback(api, row):
+def prepare_scope(scope,helper):
+    if scope.baseline is not None:return
+    mod=load_helper(helper)
+    with tempfile.TemporaryDirectory() as directory:
+        mod.git(["init","--bare","-q"],cwd=directory)
+        mod.git(["remote","add","origin",mod.REMOTE],cwd=directory)
+        evidence=scan_git(mod,directory,[scope.canonical],scope)[scope.canonical]
+        validate({"number":1,"sha":scope.canonical,"base":None},evidence,scope)
+        scope.baseline=evidence
+
+
+def file_fallback(api, row, scope):
     n, head, base = row["number"], row["sha"], row["base"]
     if base is None:
         pr = api.api(f"repos/{REPO}/pulls/{n}")
@@ -142,22 +152,39 @@ def file_fallback(api, row):
                             (n, head, base)).fetchone()
     if not result:
         raise ValueError("Complete stable diff unavailable")
-    count, files, hits = result
-    return {"method": "complete_diff", "observed_base": base, "file_count": count,
-            "files": json.loads(files), "hits": json.loads(hits)}
+    count, raw_files, _ = result
+    files=json.loads(raw_files)
+    return {"method":"complete_diff","observed_base":base,"file_count":count,"files":files,
+            "hits":{p:v for p,v in files.items() if scope.target(p) and v["status"]!="removed"}}
 
 
-def inspect_batch(mod, api, work, rows):
+def inspect_batch(mod, api, work, rows, scope):
+    # If a selected proof, reduction or statement already exists on canonical main,
+    # universal head presence cannot identify authorship. Inspect each PR's version-bound
+    # complete diff in that cohort, including inherited files, deletions and rename sources.
+    if scope.baseline["hits"]:
+        for row in rows:
+            try:evidence=file_fallback(api,row,scope)
+            except Exception as exc:evidence={"method":"unresolved","reason":"Stable full PR diff unavailable: "+str(exc)[:1200]}
+            yield row,evidence
+        return
     by_sha = {}
     for row in rows:
         by_sha.setdefault(row["sha"], []).append(row)
-    def read(shas):
+    def read(shas, retry=True):
         try:
             api.timecheck()
-            evidence = scan_git(mod, work, shas)
+            evidence = scan_git(mod, work, shas, scope)
         except Exception as exc:
             msg = str(exc)
             refused = any(s in msg.lower() for s in ("not our ref", "unadvertised object", "not valid"))
+            transient=any(term in msg.lower() for term in ("timed out","timeout","connection reset","connection closed",
+                          "early eof","http 502","http 503","http 504","error: 502","error: 503","error: 504",
+                          "returned error: 502","returned error: 503","returned error: 504","temporary failure"))
+            if retry and transient and not refused and time.monotonic()+15<api.end:
+                time.sleep(1)
+                yield from read(shas,False)
+                return
             if refused and len(shas) > 1:
                 mid = len(shas)//2
                 yield from read(shas[:mid])
@@ -168,7 +195,7 @@ def inspect_batch(mod, api, work, rows):
                     result = {"method": "unresolved", "reason": "Git: "+msg[:1500]}
                     if refused:
                         try:
-                            result = file_fallback(api, row)
+                            result = file_fallback(api, row, scope)
                         except Exception as fallback_error:
                             result["reason"] += "; stable diff: "+str(fallback_error)[:1200]
                     yield row, result
@@ -179,33 +206,7 @@ def inspect_batch(mod, api, work, rows):
     yield from read(sorted(by_sha))
 
 
-def seed_rows(seed, checksum, manifest):
-    if file_digest(seed) != checksum:
-        raise ValueError("Seed receipt SHA256 mismatch")
-    db = sqlite3.connect(seed.resolve().as_uri()+"?mode=ro&immutable=1", uri=True)
-    try:
-        config = dict(db.execute("SELECT k,v FROM config"))
-        if config["repo"] != REPO or json.loads(config["names"]) != NAMES:
-            raise ValueError("Seed checks different repository or paths")
-        found = {}
-        sql = """SELECT h.number,h.sha,c.root,c.proofs,t.hits,r.sha256 FROM heads h
-                 JOIN checked c USING(sha) LEFT JOIN trees t ON t.oid=c.proofs
-                 JOIN row_hashes r ON r.number=h.number"""
-        for n, sha, root, tree, hits_json, signed_hash in db.execute(sql):
-            if (n,sha) not in manifest:
-                continue
-            if tree and hits_json is None:
-                raise ValueError("Missing seed tree")
-            hits = json.loads(hits_json or "{}")
-            if digest(canonical([n,sha,root,tree,NAMES,hits]).encode()) != signed_hash:
-                raise ValueError("Invalid seed row digest")
-            found[n,sha] = {"method": "git_tree", "root": root, "proofs": tree, "hits": hits}
-        return found
-    finally:
-        db.close()
-
-
-def validate(row, evidence):
+def validate(row, evidence, scope):
     if not isinstance(evidence, dict):
         raise ValueError("Invalid receipt evidence")
     method = evidence.get("method")
@@ -216,13 +217,16 @@ def validate(row, evidence):
     if not valid_oid(row["sha"]):
         raise ValueError("Coverage without a head pin")
     hits = evidence["hits"]
-    if not isinstance(hits, dict) or set(hits)-PATHS:
+    if not isinstance(hits, dict) or any(not scope.target(p) for p in hits):
         raise ValueError("Hits outside six target paths")
     if method == "git_tree":
-        if (not valid_oid(evidence["root"]) or
-                (evidence["proofs"] is not None and not valid_oid(evidence["proofs"])) or
-                (evidence["proofs"] is None and hits)):
-            raise ValueError("Invalid Git tree evidence")
+        if scope.baseline is not None and scope.baseline["hits"]:
+            raise ValueError("A canonical filing already exists; a pinned changed-file list is required")
+        dirs=evidence["directories"]
+        if (not valid_oid(evidence["root"]) or not isinstance(dirs,dict) or set(dirs)!=set(DIRECTORIES) or
+            any(oid is not None and not valid_oid(oid) for oid in dirs.values()) or
+            any(dirs[p.split("/",1)[0]] is None for p in hits)):
+            raise ValueError("Incomplete filing directories or invalid Git tree observation")
         for value in hits.values():
             if not isinstance(value,dict):
                 raise ValueError("Malformed Git entry")
@@ -241,39 +245,35 @@ def validate(row, evidence):
                 raise ValueError("Invalid complete-diff evidence")
             if v["status"] == "renamed" and not v.get("previous_filename"):
                 raise ValueError("Rename lacks prior path")
-        if hits != {p:v for p,v in files.items() if p in PATHS and v["status"]!="removed"}:
+        if hits != {p:v for p,v in files.items() if scope.target(p) and v["status"]!="removed"}:
             raise ValueError("Diff hits disagree with complete file list")
     else:
         raise ValueError("Unknown receipt method")
 
 
-def pack_record(checksum, pin, observation):
+def pack_record(checksum, pin, observation, scope):
     payload = {**pin, "evidence": observation}
-    return {**payload, "sha256": digest(canonical([checksum,payload]).encode())}
+    return {**payload, "sha256": digest(canonical([SCHEMA,scope.sha256,checksum,payload]).encode())}
 
 
 def worker(args, manifest):
     if not 0 <= args.index < args.shards:
         raise ValueError("Invalid shard index")
     rows = {pin:r for pin,r in sorted(manifest.items()) if pin[0]%args.shards==args.index}
-    if bool(args.seed) != bool(args.seed_sha256):
-        raise ValueError("The optional trusted seed requires its recorded SHA256")
-    seed = seed_rows(args.seed,args.seed_sha256,rows) if args.seed else {}
+    prepare_scope(args.scope,args.helper)
     args.out.mkdir(parents=True, exist_ok=True)
     dest = args.out / f"shard-{args.index}.jsonl"
     tally = Counter()
     with dest.open("x", buffering=1) as f:
-        print(canonical(header(args.sha256,args.shards,args.index,args.request_meta)),file=f)
+        print(canonical(header(args.sha256,args.shards,args.index,args.request_meta,args.scope)),file=f)
         def save(pin, evidence):
-            validate(pin,evidence)
+            validate(pin,evidence,args.scope)
             tally[evidence["method"]] += 1
-            print(canonical(pack_record(args.sha256,pin,evidence)),file=f)
+            print(canonical(pack_record(args.sha256,pin,evidence,args.scope)),file=f)
         remaining = []
         for pair,row in rows.items():
             if row["sha"] is None:
                 save(row,{"method":"unresolved","reason":"Missing authoritative head pin"})
-            elif pair in seed:
-                save(row,seed[pair])
             else:
                 remaining.append(row)
         if remaining:
@@ -290,7 +290,7 @@ def worker(args, manifest):
                         with tempfile.TemporaryDirectory(dir=tmp) as work:
                             mod.git(["init","--bare","-q"],cwd=work)
                             mod.git(["remote","add","origin",mod.REMOTE],cwd=work)
-                            for row,evidence in inspect_batch(mod,api,work,group):
+                            for row,evidence in inspect_batch(mod,api,work,group,args.scope):
                                 save(row,evidence)
                         print(f"Shard {args.index}, emitted {sum(tally.values())}/{len(rows)}",flush=True)
                 finally:
@@ -301,6 +301,7 @@ def worker(args, manifest):
 
 def aggregate(args, manifest):
     import gzip
+    prepare_scope(args.scope,args.helper)
     files = {}
     errors = []
     for path in sorted(args.receipts.rglob("shard-*.jsonl")):
@@ -318,7 +319,7 @@ def aggregate(args, manifest):
             continue
         try:
             with choices[0].open() as f:
-                if json.loads(next(f)) != header(args.sha256,args.shards,index,args.request_meta):
+                if json.loads(next(f)) != header(args.sha256,args.shards,index,args.request_meta,args.scope):
                     raise ValueError("Wrong shard header or manifest digest")
                 for line in f:
                     record = json.loads(line)
@@ -329,8 +330,8 @@ def aggregate(args, manifest):
                     if pair in rows:
                         raise ValueError(f"Duplicate PR/head {pair}")
                     pin, evidence = manifest[pair], record["evidence"]
-                    validate(pin,evidence)
-                    if record != pack_record(args.sha256,pin,evidence):
+                    validate(pin,evidence,args.scope)
+                    if record != pack_record(args.sha256,pin,evidence,args.scope):
                         raise ValueError(f"PR {number} disagrees with manifest or row hash")
                     if evidence["method"] == "git_tree":
                         old = immutable.setdefault(pin["sha"],evidence)
@@ -340,7 +341,7 @@ def aggregate(args, manifest):
         except (ValueError, KeyError, TypeError, StopIteration, OSError) as exc:
             errors.append(f"Shard {index}: {type(exc).__name__} {exc}")
     counts = Counter()
-    target_hits = {name:[] for name in sorted(PATHS)}
+    target_hits = {args.scope.key(t):[] for t in args.scope.targets}
     tree_gap = []
     unresolved = []
     args.out.mkdir(parents=True, exist_ok=True)
@@ -350,7 +351,7 @@ def aggregate(args, manifest):
             number,head = pair
             rec = rows.get(pair)
             if rec is None:
-                rec = pack_record(args.sha256,pin,{"method":"unresolved","reason":"Missing valid shard row"})
+                rec = pack_record(args.sha256,pin,{"method":"unresolved","reason":"Missing valid shard row"},args.scope)
             observation = rec["evidence"]
             method = observation["method"]
             counts[method] += 1
@@ -358,21 +359,33 @@ def aggregate(args, manifest):
                 unresolved.append({"number":number,"sha":head,"reason":observation["reason"]})
             if method != "git_tree":
                 tree_gap.append({"number":number,"sha":head})
-            for path in observation.get("hits",{}):
-                target_hits[path].append({"number":number,"sha":pin["sha"],"method":method})
+            point = {"number":number,"sha":pin["sha"],"method":method}
+            if method=="git_tree":
+                for path,value in observation["hits"].items():
+                    key=args.scope.key(args.scope.target(path))
+                    target_hits[key].append({**point,"path":path,"criterion":args.scope.criterion(path),**value})
+            elif method=="complete_diff":
+                for name,entry in observation["files"].items():
+                    for path in sorted(p for p in {name,entry.get("previous_filename")} if args.scope.target(p)):
+                        key=args.scope.key(args.scope.target(path))
+                        target_hits[key].append({**point,"path":name,"matched_path":path,
+                                                 "criterion":args.scope.criterion(path),**entry})
             print(canonical(rec),file=f)
-    report = {"schema":SCHEMA,"repository":REPO,"manifest_sha256":args.sha256,"shards":args.shards,
+    report = {"schema":SCHEMA,"repository":REPO,"cohort":args.scope.describe(),"canonical_tree":args.scope.baseline,"manifest_sha256":args.sha256,"shards":args.shards,
               "producer":args.request_meta,"manifest_pairs":len(manifest),"distinct_prs":len({p[0] for p in manifest}),"valid_receipt_rows":len(rows),"methods":dict(counts),
               "errors":errors,"unresolved":unresolved,"tree_unverified_pins":tree_gap,"matches":target_hits,
               "manifest_tree_coverage_complete":not errors and not tree_gap,
+              "full_tree_coverage_complete":not errors and not tree_gap,
+              "filing_coverage_complete":not errors and not unresolved,
               "manifest_tree_or_complete_diff_coverage_complete":not errors and not unresolved,
+              "no_candidate_path_observed_with_complete_pr_coverage":{
+                  name:not errors and not unresolved and not observations for name,observations in target_hits.items()},
               "union_sha256":file_digest(output),
-              "scope":"Only the supplied manifest and its immutable PR pins. Membership completeness and freshness require separate evidence. Complete-diff rows establish changed paths; they do not inspect inherited tree entries."}
+              "scope":"Only the supplied manifest and its immutable PR pins. Membership freshness, worker claims and unsubmitted team edits require separate evidence. Stable complete-diff rows cover every changed path and both rename names. An absent PR-path observation alone does not establish claim clearance."}
     (args.out/"summary.json").write_text(json.dumps(report,indent=1)+"\n")
     print(canonical({k:report[k] for k in ("manifest_pairs","distinct_prs","valid_receipt_rows","methods",
                                             "manifest_tree_coverage_complete","manifest_tree_or_complete_diff_coverage_complete")}))
-    # The optional stable-diff path preserves filing evidence while leaving exact tree gaps visible.
-    return 0 if report["manifest_tree_coverage_complete"] else 2
+    return 0 if report["manifest_tree_or_complete_diff_coverage_complete"] else 2
 
 
 def main():
@@ -388,13 +401,14 @@ def main():
     p.add_argument("--helper",type=Path,default=Path("research/math-fleet/workers/w67/preflight/pr_paths.py"))
     p.add_argument("--chunk",type=int,default=384)
     p.add_argument("--minutes",type=int,default=60)
-    p.add_argument("--seed",type=Path)
-    p.add_argument("--seed-sha256")
+    p.add_argument("--scope",type=Path,required=True)
+    p.add_argument("--scope-sha256",required=True)
     args = p.parse_args()
     if not 1<=args.shards<=64 or not 1<=args.chunk<=384 or not 1<=args.minutes<=300:
         p.error("shards must be 1..64, chunk 1..384 and minutes 1..300")
     if (args.mode=="worker" and args.index is None) or (args.mode=="aggregate" and args.receipts is None):
         p.error("worker requires --index and aggregate requires --receipts")
+    args.scope=Cohort(args.scope,args.scope_sha256)
     args.request_meta = source_request(args.request)
     manifest,args.sha256 = pin_manifest(args.membership,args.request_meta,args.sha256)
     if args.mode == "validate":
