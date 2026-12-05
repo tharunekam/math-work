@@ -5,11 +5,12 @@ on:
     paths:
       - .github/workflows/w50-two-field-planes.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TwoField*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IndependentFieldPins.lean
 permissions:
   contents: read
 concurrency:
   group: w50-two-field-planes
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   lean:
     if: github.repository == 'tharunekam/math-work'
@@ -65,7 +66,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/PlanarGram lines/CollinearRare incidence/SubfieldCuts incidence/TwoFieldLoci incidence/TwoFieldRadii incidence/TwoFieldBound; do
+          for module in finite/PlanarGram lines/CollinearRare incidence/SubfieldCuts incidence/TwoFieldLoci incidence/IndependentFieldPins incidence/TwoFieldRadii incidence/TwoFieldBound; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
