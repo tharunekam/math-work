@@ -1,0 +1,27 @@
+name: JSP801 g18 three-coordinate 112 mixed replay
+on: [push]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [2,4,6,8,10,12]
+    steps:
+      - env:
+          K: ${{ matrix.k }}
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801
+          cd /tmp/jsp801
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin agent-operations
+          git show FETCH_HEAD:research/agent-operations/CONTROL.json > /tmp/guard.json
+          python3 -c 'import json,datetime as d; r=json.load(open("/tmp/guard.json"))["tasks"]["justin-sun:jsp-000801"]; assert r["generation"]==18 and r["run_id"]=="jsp801-resume-20261205t0455z" and d.datetime.fromisoformat(r["expires_at"])>d.datetime.now(d.UTC),r'
+          git fetch --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-pair-mixed-112/
+          bash replay.sh "$K"
