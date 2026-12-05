@@ -13,9 +13,11 @@ private def rep (i : Nat) : Nat := if Nat.fib i%2=0 then 3 else 2
 private theorem representative (i : Nat) :
     2≤rep i ∧ rep i≤3 ∧ Nat.fib (rep i)%2=Nat.fib i%2 := by
   by_cases h : Nat.fib i%2=0
-  · simpa only [rep, if_pos h,h] using (show 2≤3 ∧ 3≤3 ∧ Nat.fib 3%2=0 by decide)
-  · have hp : Nat.fib i%2=1 := by omega
-    simpa only [rep,if_neg h,hp] using (show 2≤2 ∧ 2≤3 ∧ Nat.fib 2%2=1 by decide)
+  · have hi : rep i = 3 := if_pos h
+    rw [hi, h] <;> decide
+  · have hi : rep i = 2 := if_neg h
+    have hp : Nat.fib i%2=1 := by omega
+    rw [hi, hp] <;> decide
 
 private theorem switch_eligible {s t x y : Nat} (h : Eligible s t)
     (hx : 2≤x) (hy : 2≤y) (a : Nat.fib x%2=Nat.fib s%2)
