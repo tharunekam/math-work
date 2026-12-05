@@ -12,7 +12,7 @@ def original (pairs : Nat) (blueEnds : Bool) : Std.Sat.CNF Nat :=
   if blueEnds then (base.add [(276,false)]).add [(277,false)] else base
 
 def condition (base : Std.Sat.CNF Nat) (previous : List Nat) (red : Nat) : Std.Sat.CNF Nat :=
-  (previous.foldl (fun f n=>f.add [(n,false)]) base).add [(red,true)]
+  (previous.foldl (fun (f : Std.Sat.CNF Nat) n=>f.add [(n,false)]) base).add [(red,true)]
 
 def covering (base : Std.Sat.CNF Nat) (previous : List Nat) : List Nat → Prop
   | [] => True

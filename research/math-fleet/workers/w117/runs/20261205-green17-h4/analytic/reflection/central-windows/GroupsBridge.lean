@@ -46,6 +46,19 @@ theorem all_by_cover (base : Std.Sat.CNF Nat) (xs : List Nat)
   intro val
   exact choose_red val xs [] (by simp) (positive f val) cert
 
+
+theorem positive_by_row (pairs id : Nat) (row : List (Nat × Bool)) (xs : List Nat)
+    (present : all279.clauses[id]?=some row)
+    (project : row.all (fun l => decide (l.2=true ∧ label pairs l.1∈xs))=true)
+    (f : Nat → Bool) (ok : (original pairs false).eval f=true) : ∃i∈xs,f i=true := by
+  have holds : all279.eval (f ∘ label pairs)=true := by
+    simp [original,Std.Sat.CNF.eval_add,Std.Sat.CNF.eval_relabel,Bool.and_eq_true] at ok
+    tauto
+  have sat := (Array.all_eq_true_iff_forall_mem.mp holds) row (Array.mem_of_getElem? present)
+  obtain ⟨l,mem,value⟩ := List.any_eq_true.mp sat
+  have h : l.2=true ∧ label pairs l.1∈xs := of_decide_eq_true (List.all_eq_true.mp project l mem)
+  exact ⟨label pairs l.1,h.2,(beq_iff_eq.mp value).trans h.1⟩
+
 theorem group_mismatch {pairs : Nat} {ends : Bool} (check : (original pairs ends).Unsat)
     (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree r)
     (last : ends=true → bit r 276=false ∧ bit r 277=false) (bad : ¬Conclusion r) :

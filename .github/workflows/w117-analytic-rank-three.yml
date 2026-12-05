@@ -1,0 +1,71 @@
+name: Replay 72 original Green17 binary-character certificates
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/central-windows/rank-three-selection.json']
+permissions:
+  contents: read
+jobs:
+  source:
+    strategy:
+      fail-fast: false
+      matrix:
+        character: [1,2,3,4,5,6,7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 310
+    env:
+      CHARACTER: ${{ matrix.character }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/central-windows/
+          sparse-checkout-cone-mode: false
+      - name: Solve every actual first-red case and replay each learned row against the indexed physical progressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          code="$PWD/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/central-windows"
+          mkdir -p results cases
+          node --version > results/node-version.txt
+          python3 --version > results/python-version.txt
+          node "$code/build-character.cjs" 3 "$CHARACTER" cover > results/cover.json
+          python3 -I - "$code/rank-three-selection.json" results/cover.json "$CHARACTER" <<'PY' > results/cases.tsv
+          import json,pathlib,sys
+          conf,actual,g=sys.argv[1:]
+          plan=json.loads(pathlib.Path(conf).read_text())
+          cover=plan['groups'][int(g)-1]
+          assert cover['character']==int(g)
+          assert json.loads(pathlib.Path(actual).read_text())==cover['positive']
+          xs=cover['positive']['sites']
+          for i,x in enumerate(xs):
+              print(i,x,','.join(map(str,xs[:i])) or '-')
+          PY
+          errors=0
+          while read -r k red earlier; do
+            module="Rank3G${CHARACTER}C${k}"
+            if ! /usr/bin/time -f 'elapsed=%e peak_kib=%M' -o "results/$module.time" node --max-old-space-size=5100 "$code/build-character.cjs" 3 "$CHARACTER" "$k" "$PWD/cases" 300000 > "results/$module.generator.log" 2>&1; then
+              cat "results/$module.generator.log"
+              errors=$((errors+1))
+              continue
+            fi
+            python3 -I "$code/replay-physical-lrat.py" "cases/$module.lrat" --rank 3 --character "$CHARACTER" --chosen "$red" --earlier "$earlier" > "results/$module.checked.json"
+            python3 -I - "cases/$module.json" "results/$module.checked.json" <<'PY'
+          import json,pathlib,sys
+          a,b=(json.loads(pathlib.Path(s).read_text()) for s in sys.argv[1:])
+          for key in ('learned','hints','bytes','rawRows','sha256'):
+              assert a[key]==b[key],(key,a,b)
+          PY
+            sha256sum "cases/$module.lean" "cases/$module.lrat" "cases/$module.json" >> results/source-sha256.txt
+            cp "cases/$module.json" "results/$module.meta.json"
+            tar -C cases -cf - "$module.lean" "$module.lrat" "$module.json" | xz -1 -T2 > "results/$module.tar.xz"
+            rm "cases/$module.lean" "cases/$module.lrat" "cases/$module.json"
+          done < results/cases.tsv
+          test "$errors" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-rank3-character-${{ matrix.character }}
+          path: results

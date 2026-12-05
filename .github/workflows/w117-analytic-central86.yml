@@ -93,6 +93,7 @@ jobs:
           src,actual,i=sys.argv[1:]
           assert json.loads(pathlib.Path(src).read_text())["certificates"][int(i)]==json.loads(pathlib.Path(actual).read_text())
           PY
+            python3 -I "$central/replay-physical-lrat.py" "$m.lrat" --choose-range 96 138 --chosen "$((130+i))" > "$root/results/$m.independent.json"
             sha256sum "$m.lrat" >> "$root/results/checksum-lrat.txt"
             xz -c -T2 "$m.lrat" > "$root/results/$m.lrat.xz"
             check "$m"

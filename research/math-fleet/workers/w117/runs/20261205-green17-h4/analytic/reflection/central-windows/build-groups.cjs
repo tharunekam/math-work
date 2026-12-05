@@ -14,16 +14,17 @@ function groupLRAT(ps,ends,k,helpers,budget=240000){const {cl,raw,ids,units}=gro
  if(!steps.length||steps.at(-1).c.length)throw Error('not contradiction');return{steps,rawCount:raw.length,positiveHints:posHints,conflicts}
 }
 
-function run(start,end,k,ends,dir,budget=150000){
- const ps=Array.from({length:end-start+1},(_,i)=>start+i),base=groupFormula(ps,ends),cover=base.best.sites;
+function runChosen(prefixBase,ps,k,ends,dir,budget=150000){
+ const base=groupFormula(ps,ends),cover=base.best.sites;
  if(k<0||k>=cover.length)throw Error('case outside original 17-AP cover');
  const out=groupLRAT(ps,ends,k,helpers,budget),libs=out.steps.map((q,i)=>(out.rawCount+1+i)+' '+q.c.join(' ')+' 0 '+q.h.join(' ')+' 0').join('\n')+'\n';
  const meta={k,ends,learned:out.steps.length,hints:out.positiveHints,bytes:libs.length,conflicts:out.conflicts,rawRows:out.rawCount,sha256:crypto.createHash('sha256').update(libs).digest('hex')};
- if(dir){fs.mkdirSync(dir,{recursive:true});const prefix='Groups'+start+'To'+end+'C'+k;fs.writeFileSync(dir+'/'+prefix+'.lrat',libs);fs.writeFileSync(dir+'/'+prefix+'.json',JSON.stringify(meta,null,2)+'\n');
+ if(dir){fs.mkdirSync(dir,{recursive:true});const prefix=prefixBase+'C'+k;fs.writeFileSync(dir+'/'+prefix+'.lrat',libs);fs.writeFileSync(dir+'/'+prefix+'.json',JSON.stringify(meta,null,2)+'\n');
  const packed=out.steps.map(s=>'('+helpers.pack(s.c.map(x=>2*Math.abs(x)+(x<0?1:0)),10)+','+helpers.pack(s.h,20)+')'),defs=[],names=[];
  for(let i=0;i<packed.length;i+=80){names.push('p'+i);defs.push('private def p'+i+' : Array (Nat × Nat) := #[\n  '+packed.slice(i,i+80).join(',\n  ')+'\n]')}
  const mask=ps.reduce((m,i)=>m|1n<<BigInt(i),0n);
  const ns='Green17Mirror280.Groups.'+prefix,lean='import GroupsSource\nnamespace '+ns+'\nopen Std.Tactic.BVDecide.LRAT Green17Mirror280.Central\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'+defs.join('\n\n')+'\nprivate def steps : Array IntAction := expand10 #['+names.join(',')+']\ntheorem checked : (condition (original '+mask+' '+ends+') ['+cover.slice(0,k).join(',')+'] '+cover[k]+').Unsat := by\n  exact check_sound steps _ (by decide +kernel)\n#print axioms checked\nend '+ns+'\n';fs.writeFileSync(dir+'/'+prefix+'.lean',lean)}
  console.log(JSON.stringify(meta));return meta}
+function run(start,end,k,ends,dir,budget){return runChosen('Groups'+start+'To'+end,Array.from({length:end-start+1},(_,i)=>start+i),k,ends,dir,budget)}
 if(require.main===module)run(Number(process.argv[2]),Number(process.argv[3]),Number(process.argv[4]),process.argv[5]==='true',process.argv[6],Number(process.argv[7]||150000));
-module.exports={groupFormula,groupNarrow,groupLRAT,run};
+module.exports={groupFormula,groupNarrow,groupLRAT,runChosen,run};
