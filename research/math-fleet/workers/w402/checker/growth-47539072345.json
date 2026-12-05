@@ -1,0 +1,27 @@
+{
+  "worker_commit": "63e62d60b032eb0b294faedfd8fcd1093a01dccf",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "run_id": 47539072345,
+  "kind": "partial kernel verification",
+  "conclusion": "success",
+  "sources": {
+    "DegreeGrowth": "cc2c011ae24d1ff6f6ea1ceac6c086de4dcf6750a7e32a139fd28a48b2bdb6c2",
+    "RootAndDefects": "d982e453dc6389a62104c444d844034676217c76c80d84aaba8793bee8fdda71"
+  },
+  "commands": [
+    "lake env lean -j1 -o .lake/build/lib/lean/DegreeGrowth.olean DegreeGrowth.lean",
+    "lake env lean -j1 -o .lake/build/lib/lean/RootAndDefects.olean RootAndDefects.lean",
+    "lake env lean -j1 AuditW402.lean"
+  ],
+  "exit_code": 0,
+  "log_sha256": "0d0078ade23a671747b9314349ec7afaaabf3a96b521b59464d35747e5f76a65",
+  "observations": [
+    "2026-12-05T15:57:59.5797063Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-05T15:58:04.0387186Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-05T15:59:34.4989698Z 'W402.mark_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T15:59:34.4992678Z 'W402.missing_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T15:59:34.5066671Z 'W402.grow_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T15:59:34.5067287Z 'W402.root_star' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T15:59:34.5067835Z 'W402.classify_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
