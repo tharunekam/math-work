@@ -52,7 +52,7 @@ private theorem apart_trans {m p : ℕ} {C : Family m} (grade : ∀ s∈C,s.card
 
 /-- A finite stopped family admits a proper coloring whose actually used colors
 are a physical cooccurrence clique of the original vertices. -/
-theorem clique_palette {m p : ℕ} {C : Family m} (pos : 0<m)
+theorem clique_palette {m p : ℕ} {C : Family m} (pos : 0< m)
     (grade : ∀ s∈C,s.card=p) (stop : Stopping C) :
     ∃ color : Fin m → Fin m,(∀ s∈C,Set.InjOn color (↑s : Set (Fin m))) ∧
       ∀ a∈Finset.univ.image color,∀ b∈Finset.univ.image color,a≠b → Together C a b := by
@@ -85,7 +85,7 @@ theorem clique_palette {m p : ℕ} {C : Family m} (pos : 0<m)
     rw [fixed,fixed] at h
     exact ne h
 
-private theorem lower_of_components {m n : ℕ} {X Y : Family m} (hn : 2≤n) (large : n+2<m)
+private theorem lower_of_components {m n : ℕ} {X Y : Family m} (hn : 2≤n) (large : n+2< m)
     (hy : IsComplex Y) (grow : X⊆Y) (stop : Stopping (missing Y (n-1)))
     (bounded : ComponentBound X n) (q : Face m) (dq : q.card=n-1) : q∈Y := by
   classical
@@ -157,7 +157,7 @@ theorem registered_of_component_clique_bound {m n : ℕ} {X : Family m} (hn : 0<
   have prior : Stopping (missing Y (n-1)) := by
     have st := missing_stops (d:=n-2) hY dy ay (by omega) maximal
     rwa [show n-2+1=n-1 by omega] at st
-  have lower := lower_of_components (by omega : 2≤n) (by omega : n+2<m) hY grow prior bounded
+  have lower := lower_of_components (by omega : 2≤n) (by omega : n+2< m) hY grow prior bounded
   have top : Stopping (missing Y n) := by
     have st := missing_stops (d:=n-1) hY dy ay (by omega) maximal
     rwa [show n-1+1=n by omega] at st
@@ -175,7 +175,7 @@ theorem registered_of_component_clique_bound {m n : ℕ} {X : Family m} (hn : 0<
     have near := Finset.card_le_card (Finset.union_subset (Finset.subset_insert j s) ts)
     rw [Finset.card_insert_of_notMem js,grade s sc] at near
     exact ⟨t,Finset.mem_inter.mpr ⟨isolated.2 s (Finset.mem_inter.mp sc).1 t (monotone tm) near,tm⟩,jt,ts⟩
-  obtain ⟨color,proper,clique⟩ := clique_palette (by omega : 0<m) grade stop
+  obtain ⟨color,proper,clique⟩ := clique_palette (by omega : 0< m) grade stop
   let labels := Finset.univ.image color
   let colors := C.image (fun t => t.image color)
   have size : labels.card≤n+2 := by
