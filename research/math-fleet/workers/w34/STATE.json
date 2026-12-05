@@ -5,7 +5,7 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-05T01:25:26Z",
+  "timestamp": "2026-12-05T01:31:14Z",
   "status": "IN_PROGRESS",
   "operations_claim_commit": "f40a467177d8a00d4a1aeb154876e0f26f113960",
   "generation": 1,
@@ -280,10 +280,15 @@
       "W34HallPairGraph",
       "W34ParitySection",
       "W34SignRank",
-      "W34DensityLimit",
-      "W34VerifiedLowerBridge"
+      "W34DensityLimit"
     ],
-    "dependent_import_failures": 12
+    "dependent_import_failures": 12,
+    "blocked_prerequisite_modules": [
+      {
+        "module": "W34VerifiedLowerBridge",
+        "error": "canonical lower prerequisite failed: HTTP Error 429: Too Many Requests"
+      }
+    ]
   },
   "latest_partial_development_check": {
     "commit": "7acfe6f2dad51c043296759111c3d6d127fa6d33",
@@ -455,8 +460,7 @@
       "W34HallPairGraph",
       "W34ParitySection",
       "W34SignRank",
-      "W34DensityLimit",
-      "W34VerifiedLowerBridge"
+      "W34DensityLimit"
     ],
     "dependent_import_failures": 12,
     "canonical_lower_prerequisite": {
@@ -474,7 +478,13 @@
       "bridge_axioms": null,
       "error": "HTTP Error 429: Too Many Requests",
       "logs": []
-    }
+    },
+    "blocked_prerequisite_modules": [
+      {
+        "module": "W34VerifiedLowerBridge",
+        "error": "canonical lower prerequisite failed: HTTP Error 429: Too Many Requests"
+      }
+    ]
   },
   "preserved_earlier_clean_development_checks": [
     {
