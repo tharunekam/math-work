@@ -4,7 +4,7 @@ Let b≥2 be fixed and let A⊆ℕ have a context-free language of canonical bas
 
     |A∩[0,X]| = O_A((1+log X)²).
 
-The exponent two is optimal: the [explicit base-four grammar](DecomposableDigitCircuits.md) gives a B₃ set with (log₄ X)²/192+O(1+log X) elements. The sharpness holds in every fixed base b≥2 by using the same pattern first in base b²≥4 and expanding each base-b² digit to two base-b digits, trimming the single leading zero when needed. All arithmetic collisions below are equalities in the ordinary integers, with repeated summands permitted. The proof uses properties of a fixed grammar. The separate [finite chart bound](DecomposableDigitCircuits.md) is uniform in the grammar size.
+The earlier [sumset-circuit work](SumsetCircuits.md) obtained exponent three as an upper bound and constructed an example attaining exponent two. The five noncrossing cases below close that gap. The exponent two is optimal: the [explicit base-four grammar](DecomposableDigitCircuits.md) gives a B₃ set with (log₄ X)²/192+O(1+log X) elements. The sharpness holds in every fixed base b≥2 by using the same pattern first in base b²≥4 and expanding each base-b² digit to two base-b digits, trimming the single leading zero when needed. All arithmetic collisions below are equalities in the ordinary integers, with repeated summands permitted. The proof uses properties of a fixed grammar. The separate [finite chart bound](DecomposableDigitCircuits.md) is uniform in the grammar size.
 
 ## 1. An injective periodic description
 

@@ -6,7 +6,7 @@ Let F⊆E have characteristic p>0, let t∈E have infinite multiplicative order,
 
 Consequently |S∩[0,X]|=m log(X)/log(Q)+O(1) for an integer m≥1. All rays have the same center. If c is fixed, every n∈S with n>c generates an infinite ray lying entirely in S.
 
-The input is the [classification by recurrence zeros](BoseLineCompactness.md), which also gives the characteristic-zero and finite-cutoff statements. The common center follows from the field geometry.
+For cubic Bose clouds, [SingleFrobeniusOrbit.md](SingleFrobeniusOrbit.md) already proves the stronger single-prime-to-p orbit containment by a function-field descent. The argument below obtains a common center directly from semilinearity over any ambient field. Its input is the [classification by recurrence zeros](BoseLineCompactness.md), which also gives the characteristic-zero and finite-cutoff statements. The common center follows from the field geometry.
 
 For e≥0 write Lₑ for the affine F-span of {z^(pᵉ) : z∈L}. It is a line, and taking this operation for e followed by f gives L_(e+f). Indeed if L=A+B F then Lₑ=A^(pᵉ)+B^(pᵉ) F, as the images of the parameters 0 and 1 determine its span, even when F is imperfect.
 

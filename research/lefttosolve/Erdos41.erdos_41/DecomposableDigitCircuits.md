@@ -1,5 +1,7 @@
 # Decomposable circuits and context-free B₃ digit languages
 
+The binary union-gate theorem and length-cubic context-free chart obstruction were established in [SumsetCircuits.md](SumsetCircuits.md) and [SumsetCircuits.lean](SumsetCircuits.lean). [ApproximateDigitGrammars.md](ApproximateDigitGrammars.md) extends the circuit approach to outputs containing false positives. The wire-level statement below localizes the choices to singleton inputs of nonsingleton unions.
+
 Let S contain k≥2 length-L base-b words whose integer values form a Sidon set. A set circuit builds partial digit assignments using singleton leaves, unions of families on the same positions, and Cartesian products of families on disjoint positions. Its root describes S exactly. Gates may be shared, unions may overlap, and different products may use different partitions. **The circuit needs at least k wires from nonsingleton unions to singleton inputs.**
 
 Remove gates that never participate in an accepted derivation. For a gate g, collect all assignments outside its digit positions that occur as contexts of its uses in accepted derivations. Every assignment inside g can be substituted into every such context. Two different inside assignments and two different outside assignments produce four distinct accepted words whose opposite-corner integer sums agree. Thus a nonsingleton gate has exactly one outside context. In a useful Cartesian product at most one factor can be nonsingleton, by the same rectangle argument applied within the product.
@@ -14,9 +16,9 @@ For a grammar in Chomsky normal form, its interval chart over L free digit posit
 
 where P₂ and P₁ are the binary and terminal productions. Empty cells are deleted and the indicated edges are the union choices, so an ambiguous grammar has the same bound. For an infinite language in ordinary canonical notation add leading-zero padding by a fixed grammar so that the accepted words of a fixed length give all its members of that size or smaller exactly once. Thus every context-free Sidon set has O((1+log X)³) members up to X. For a B₃ language the exponent can be improved using the third summand; see the separate sharp bound.
 
-## A genuinely quadratic-logarithmic B₃ language
+## A four-marker variant of the earlier quadratic-logarithmic B₃ language
 
-In base four take the canonical words
+The earlier [four-marker construction](SumsetCircuits.md) used projected forms m, m+n, m+3n, 2m+3n. The following variant is the one used in our pinned checker sources. In base four take the canonical words
 
     1 0^(8m) 1 0^(4n) 1 0^(4n) 1 0^(4m),        m,n≥0.
 
