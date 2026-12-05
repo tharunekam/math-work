@@ -9,6 +9,8 @@ on:
       - "research/math-fleet/workers/w128/extrema/generate.py"
       - "research/math-fleet/workers/w128/extrema/prerequisites.py"
       - "research/math-fleet/workers/w128/extrema/replay.py"
+      - "research/math-fleet/workers/w128/verification/neighbors/hosted_replay.py"
+      - "research/math-fleet/workers/w128/verification/neighbors/neighbors-source.tar.gz.b64"
 permissions:
   contents: read
 concurrency:
@@ -40,6 +42,9 @@ jobs:
           export LEAN_PATH="$RUNNER_TEMP/prerequisites"
           python3 "$root/prerequisites.py" "$LEAN_PATH" --workers 2 --lean "$leanbin"
           python3 "$root/replay.py" --base --workers 2 --lean "$leanbin"
+          python3 "$root/../verification/neighbors/hosted_replay.py" \
+            --worker "$root/.." --prerequisites "$LEAN_PATH" --lean "$leanbin" \
+            --output "$RUNNER_TEMP/neighbor-replay"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -48,3 +53,9 @@ jobs:
             research/math-fleet/workers/w128/extrema/check*/receipt.json
             research/math-fleet/workers/w128/extrema/check*/*.log
             ${{ runner.temp }}/prerequisites/*.log
+            ${{ runner.temp }}/neighbor-replay/neighbor-verified.json
+            ${{ runner.temp }}/neighbor-replay/*.log
+            ${{ runner.temp }}/neighbor-replay/*.olean
+            ${{ runner.temp }}/prerequisites/*.olean
+            research/math-fleet/workers/w128/extrema/*.olean
+            research/math-fleet/workers/w128/extrema/check*/*.olean
