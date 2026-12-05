@@ -1,0 +1,80 @@
+name: W114 official 43-case certificate check
+on:
+  push:
+    branches: [research/math-fleet/w114]
+    paths:
+      - research/math-fleet/workers/w114/checker/official-request.json
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w114-official
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w114'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      FORMAL_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w114
+      - name: Verify request and exact proof bytes
+        id: request
+        run: python3 evidence/research/math-fleet/workers/w114/checker/run_official.py resolve "$GITHUB_WORKSPACE"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ steps.request.outputs.repository }}
+          ref: ${{ steps.request.outputs.revision }}
+          path: submission
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL_COMMIT }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean runtime and Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          test "$(git rev-parse HEAD)" = "$FORMAL_COMMIT"
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          printf '%s  %s\n' "$MANIFEST_SHA256" lake-manifest.json | sha256sum --strict --check
+          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$release" 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst'
+          printf '%s  %s\n' "$LEAN_ARCHIVE_SHA256" "$release" | sha256sum --strict --check
+          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
+          rm -- "$release"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee "$GITHUB_WORKSPACE/results/lean-version.txt"
+          grep -F "$LEAN_COMMIT" "$GITHUB_WORKSPACE/results/lean-version.txt"
+          lake exe cache get 2>&1 | tee "$GITHUB_WORKSPACE/results/cache.log"
+      - name: Run the canonical checker
+        shell: bash
+        run: python3 evidence/research/math-fleet/workers/w114/checker/run_official.py check "$GITHUB_WORKSPACE"
+      - name: Preserve complete checker output and exact verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w114-official-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
