@@ -8,7 +8,7 @@ with gzip.open(old,"rt") as f:
  for r in csv.DictReader(f,delimiter="\t"):
   n=r["number"];hh,bb=r["head_sha"],r["base_sha"];ht,bt=r["head_tree"],r["base_tree"];rows[n]=[hh,bb,ht,bt,"open",None,r["head_repository"]];existing[hh]=ht;existing[bb]=bt
 assert len(rows)==47244
-start=time.time();cut="2026-12-05T05:44:30Z";report={"run":os.environ["GITHUB_RUN_ID"],"start":iso(),"original_rows":len(rows),"original_sha":"9e81af984c50d89333a404a1a860fc403e521de8bd88a98b1ff031e3adf303f3","cutoff":cut,"pages":[],"rate_events":[],"read_gaps":[],"new_rows":0,"updated_rows":0,"changed_heads":[],"merge_shas":{}}
+start=time.time();cut="2026-12-05T04:40:00Z";report={"run":os.environ["GITHUB_RUN_ID"],"start":iso(),"original_rows":len(rows),"original_sha":"9e81af984c50d89333a404a1a860fc403e521de8bd88a98b1ff031e3adf303f3","cutoff":cut,"pages":[],"rate_events":[],"read_gaps":[],"new_rows":0,"updated_rows":0,"changed_heads":[],"merge_shas":{}}
 def read(url):
  attempts=0
  while True:
@@ -42,6 +42,7 @@ try:
   url=re.search(r'<([^>]+)>; rel="next"',headers["Link"])[1]
  report["delta_complete"]=True
 except Exception as e:report["read_gaps"].append(str(e)[:180])
+report["delta_pr_numbers"]=sorted(new,key=int)
 rows.update(new);WS=pathlib.Path("gitdb");WS.mkdir();env=dict(os.environ,GIT_NO_LAZY_FETCH="1",GIT_TERMINAL_PROMPT="0")
 def git(*args,timeout=160):
  r=subprocess.run(["git","-C",str(WS),*args],capture_output=True,timeout=timeout,env=env)
