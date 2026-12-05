@@ -51,14 +51,14 @@ theorem peel_five {a : ℕ} {P : Finset ℕ}
 /-- An odd prime absent from both the residual coefficient and support
 cannot occur in ANY residual successor. In particular, after 13 and 19
 supply 7 and 5, no remaining successor can contain 5 or 7. -/
-theorem forbid_successor {a l : ℕ} {S : Finset ℕ}
+theorem forbid_successor {a l K c : ℕ} {S : Finset ℕ}
     (hs : ∀ q ∈ S, q.Prime)
-    (E : 2^16*(2^a+1)*(∏ q ∈ S, (q + 1)) = 2^a*73359*(∏ q ∈ S,q))
-    (hl : l.Prime) (hl2 : l ≠ 2) (hlc : ¬ l ∣ 73359)
+    (E : 2^c*(2^a+1)*(∏ q ∈ S, (q + 1)) = 2^a*K*(∏ q ∈ S,q))
+    (hl : l.Prime) (hl2 : l ≠ 2) (hlc : ¬ l ∣ K)
     (hlS : l ∉ S) {r : ℕ} (hr : r ∈ S) : ¬ l ∣ r+1 := by
   intro hd
   have hsprod : r+1 ∣ ∏ q ∈ S, (q + 1) := Finset.dvd_prod_of_mem (fun q => q+1) hr
-  have hleft : l ∣ 2^16*(2^a+1)*(∏ q ∈ S, (q + 1)) :=
+  have hleft : l ∣ 2^c*(2^a+1)*(∏ q ∈ S, (q + 1)) :=
     dvd_mul_of_dvd_right (dvd_trans hd hsprod) _
   rw [E] at hleft
   rcases hl.dvd_mul.mp hleft with h | h
@@ -106,6 +106,65 @@ theorem min_supplier_11_19 {r : ℕ}
     fin_cases j <;> norm_num
   have bound := lower_from_multiplier hk he h5k hp cert
   omega
+
+
+/-- An absent odd prime not in the coefficient rules out every prime
+whose successor it divides. Iterate this implication along decreasing
+prime factors of successors; no unproved primality test is used. -/
+theorem propagate_absence {a c K l r : ℕ} {S : Finset ℕ}
+    (hs : ∀ q ∈ S, q.Prime)
+    (E : 2^c*(2^a+1)*(∏ q ∈ S, (q+1)) = 2^a*K*(∏ q ∈ S,q))
+    (hl : l.Prime) (hl2 : l ≠ 2) (hlK : ¬ l ∣ K)
+    (hlS : l ∉ S) (hd : l ∣ r+1) : r ∉ S := by
+  intro hr
+  exact forbid_successor hs E hl hl2 hlK hlS hr hd
+
+/-- General exact cancellation with a known prefix.  The two scalar
+equalities are checked independently of the unbounded exponent. -/
+theorem peel_prefix {a c c' K K' A B m : ℕ} {S D : Finset ℕ}
+    (hD : D ⊆ S)
+    (hA : (∏ q ∈ D, (q+1)) = A)
+    (hB : (∏ q ∈ D,q) = B)
+    (hleft : 2^c*A = m*2^c') (hright : K*B = m*K')
+    (hm : 0 < m)
+    (E : 2^c*(2^a+1)*(∏ q ∈ S, (q+1)) = 2^a*K*(∏ q ∈ S,q)) :
+    2^c'*(2^a+1)*(∏ q ∈ S \ D, (q+1)) =
+      2^a*K'*(∏ q ∈ S \ D,q) := by
+  have hu : (∏ q ∈ S, (q+1)) = A*(∏ q ∈ S \ D, (q+1)) := by
+    rw [← Finset.prod_sdiff (f := fun q : ℕ => q+1) hD, hA, Nat.mul_comm]
+  have hv : (∏ q ∈ S,q) = B*(∏ q ∈ S \ D,q) := by
+    rw [← Finset.prod_sdiff (f := fun q : ℕ => q) hD, hB, Nat.mul_comm]
+  rw [hu,hv] at E
+  apply Nat.eq_of_mul_eq_mul_left hm
+  calc
+    _ = (2^c*A)*(2^a+1)*(∏ q ∈ S \ D, (q+1)) := by rw [hleft]; ring
+    _ = 2^c*(2^a+1)*(A*(∏ q ∈ S \ D, (q+1))) := by ring
+    _ = 2^a*K*(B*(∏ q ∈ S \ D,q)) := E
+    _ = 2^a*(K*B)*(∏ q ∈ S \ D,q) := by ring
+    _ = _ := by rw [hright]; ring
+
+/-- The left state of the accepted HardPrefix helper. -/
+theorem peel_37 {a : ℕ} {S : Finset ℕ}
+    (h : ({31,37} : Finset ℕ) ⊆ S)
+    (E : 2^16*(2^a+1)*(∏ q ∈ S, (q+1)) = 2^a*73359*(∏ q ∈ S,q)) :
+    2^22*(2^a+1)*(∏ q ∈ S \ ({31,37} : Finset ℕ), (q+1)) =
+      2^a*4428567*(∏ q ∈ S \ ({31,37} : Finset ℕ),q) := by
+  exact peel_prefix (A := 1216) (B := 1147) (m := 19)
+    h (by decide +kernel) (by decide +kernel) (by norm_num) (by norm_num) (by decide) E
+
+/-- The right state of the accepted HardPrefix helper. -/
+theorem peel_43 {a : ℕ} {S : Finset ℕ}
+    (h : ({31,43} : Finset ℕ) ⊆ S)
+    (E : 2^16*(2^a+1)*(∏ q ∈ S, (q+1)) = 2^a*73359*(∏ q ∈ S,q)) :
+    2^23*(2^a+1)*(∏ q ∈ S \ ({31,43} : Finset ℕ), (q+1)) =
+      2^a*8889777*(∏ q ∈ S \ ({31,43} : Finset ℕ),q) := by
+  exact peel_prefix (A := 1408) (B := 1333) (m := 11)
+    h (by decide +kernel) (by decide +kernel) (by norm_num) (by norm_num) (by decide) E
+
+#print axioms propagate_absence
+#print axioms peel_prefix
+#print axioms peel_37
+#print axioms peel_43
 
 #print axioms peel_five
 #print axioms forbid_successor
