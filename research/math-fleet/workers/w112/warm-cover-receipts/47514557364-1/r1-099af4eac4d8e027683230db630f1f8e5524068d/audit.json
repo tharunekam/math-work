@@ -1,0 +1,23 @@
+{
+  "source_commit": "099af4eac4d8e027683230db630f1f8e5524068d",
+  "accepted": false,
+  "commands": 5,
+  "sources": 6,
+  "declared": 2,
+  "audited": 0,
+  "checked": {
+    "RelativeChains": "passed",
+    "CompletionBasis": "passed",
+    "SelectFacets": "passed",
+    "ComponentBasis": "compile-failed"
+  },
+  "failed_commands": [
+    {
+      "command": "ComponentBasis",
+      "exit_code": 1,
+      "stdout": "ComponentBasis.lean:111:6: error: Type mismatch: After simplification, term\n  congrFun eq t\n has type\n  @Eq \u2124 (alt t) (u t)\nbut is expected to have type\n  @Eq \u2124 (alt t) (if True then u t else 0)\nComponentBasis.lean:126:4: error: Type mismatch: After simplification, term\n  congrFun local_ t\n has type\n  @Eq \u2124 (if True then other t else 0) (v (col t) t)\nbut is expected to have type\n  @Eq \u2124 (other t) (v (col t) t)\nComponentBasis.lean:137:8: error: automatically included section variable(s) unused in theorem `_private.ComponentBasis.0.W112.ComponentBasis.physical_column`:\n  [DecidableEq \u03b9]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq \u03b9] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {}
+}
