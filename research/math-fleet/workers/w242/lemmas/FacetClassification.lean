@@ -19,7 +19,7 @@ theorem exposed_eq_hull_vertices {E : Type*} [NormedAddCommGroup E] [NormedSpace
     intro x hx
     exact ⟨extremePoints_convexHull_subset (hF.isExtreme.extremePoints_subset_extremePoints hx),
       extremePoints_subset hx⟩
-  apply Set.Subset.antisymm _ (convexHull_min inter_subset_right hconv)
+  refine Set.Subset.antisymm ?_ (convexHull_min inter_subset_right hconv)
   exact (closure_convexHull_extremePoints hcomp hconv).symm.subset.trans <|
     closure_minimal (convexHull_mono hext)
       ((S.finite_toSet.subset inter_subset_left).isClosed_convexHull ℝ)
@@ -131,7 +131,7 @@ theorem inter_vertexHull (b : AffineBasis ι ℝ E) (s t : Finset ι) :
     exact b.ind.range
   have hs : s.image b ⊆ S := Finset.image_subset_image (Finset.subset_univ s)
   have ht : t.image b ⊆ S := Finset.image_subset_image (Finset.subset_univ t)
-  simpa only [vertexHull, Finset.coe_inter, Finset.coe_image, Set.image_inter b.injective]
+  simpa only [vertexHull, Finset.coe_inter, Finset.coe_image, Set.image_inter b.ind.injective]
     using (hi.convexHull_inter hs ht).symm
 
 /-- Nonempty exposed faces of dimension k are spanned by exactly k+1 basis vertices. -/
