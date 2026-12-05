@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -61,14 +62,27 @@ def main():
     env=f.restore_runtime(it)
     assert f.sha(FORMAL/'H1Bridge.lean')=='779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3'
     extra=complete_cache(env)
-    results={}
+    results = {}
+    failures = {}
     for entry in req['modules']:
-        name=entry['module']
-        shutil.copyfile(SOURCE/entry['source'],FORMAL/(name+'.lean'))
-        results[name]=f.compile_module(env,name,entry['theorems'])
-        f.record('modules.json',results)
-        if name in ('FourBallSelectors','UniformBallWhole','UniformBallRegistered'):
-            shutil.copyfile(FORMAL/(name+'.olean'),OUT/(name+'.olean'))
+        name = entry['module']
+        source = SOURCE / entry['source']
+        imports = re.findall(r'^import\s+(\S+)\s*$', source.read_text(), re.M)
+        failed_imports = [dep for dep in imports if dep in failures]
+        if failed_imports:
+            failures[name] = {'failed_imports': failed_imports}
+        else:
+            shutil.copyfile(source, FORMAL / (name + '.lean'))
+            try:
+                results[name] = f.compile_module(env, name, entry['theorems'])
+                shutil.copyfile(FORMAL / (name + '.olean'), OUT / (name + '.olean'))
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+                failures[name] = {'error': str(error)}
+        f.record('modules.json', results)
+        if failures:
+            f.record('diagnostics.json', failures)
+    if failures:
+        raise RuntimeError('Native diagnostics for ' + ', '.join(failures))
     f.record('accepted-original.json',{'native_exit':0,'worker_commit':os.environ['GITHUB_SHA'],
              'formal':BASE,'mathlib':MATHLIB,'runtime_artifact':f.COMMON,'original_bridge':f.BRIDGE,
              'supplemental_mathlib_imports':extra,'source_bound':True,'radius':'2/25',
