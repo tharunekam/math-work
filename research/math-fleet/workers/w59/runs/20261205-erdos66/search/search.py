@@ -180,6 +180,77 @@ def extend(H, a, rng, until):
     return candidate
 
 
+def refit(H, a, rng, until):
+    """Re-fit a diversified prefix and suffix together, preserving an initial segment."""
+    import numpy as np
+    from scipy.fft import irfft, next_fast_len, rfft
+
+    N = 2*H
+    fft_length = next_fast_len(2*N)
+    freeze = int(rng.choice([0, 1, 2, 8, 16, 32]))
+    y = np.zeros(N, dtype=bool)
+    y[a] = True
+    high = np.arange(H, N)
+    y[H:] = rng.random(H) < np.sqrt(2*np.log(high+1)/(np.pi*np.log(2)*(high+1)))
+    # Ordered pair counts, initialized exactly and updated exactly on each flip.
+    vals = np.zeros(N, dtype=int)
+    members = np.flatnonzero(y)
+    for x in members:
+        vals[x + members[members < N-x]] += 1
+    lo = np.zeros(N, dtype=int)
+    hi = np.full(N, N+1, dtype=int)
+    lo[64:], hi[64:] = np.array([interval(n) for n in range(64,N)]).T
+    weights = np.ones(N)
+    last = np.full(N, -100)
+    best_loss = math.inf
+    idle = 0
+    step = 0
+
+    def energy(counts):
+        return np.maximum(lo-counts, 0)**2 + np.maximum(counts-hi, 0)**2
+
+    while time.monotonic() < until:
+        error = energy(vals)
+        bad = np.flatnonzero(error)
+        if not len(bad):
+            result = np.flatnonzero(y).tolist()
+            verify(certificate(N, result))
+            return result
+        loss = int(np.sum(error[bad]))
+        if loss < best_loss:
+            best_loss, idle = loss, 0
+        if idle > 130:
+            weights *= .99
+            weights[bad] += 2
+            idle = 0
+        idle += 1
+        step += 1
+        s = int(rng.choice(bad))
+        up = vals[s] < lo[s]
+        options = s-members[members <= s-freeze]
+        options = options[~y[options] if up else y[options]]
+        if up and s % 2 == 0 and s//2 >= freeze and not y[s//2]:
+            options = np.append(options,s//2)
+        if not len(options):
+            return None
+        move = 1 if up else -1
+        grad = (energy(vals+2*move)-error)*weights
+        costs = irfft(rfft(grad,fft_length)*rfft(y,fft_length).conj(),fft_length)[options]
+        # Off-diagonal pairs contribute twice; the diagonal contributes once.
+        diag = (energy(vals+1)-error)*weights if up else (energy(vals-1)-energy(vals-2))*weights
+        inside = 2*options < N
+        costs[inside] += diag[2*options[inside]]
+        costs += 4*(step-last[options] < 8) + rng.random(len(options))
+        selected = options[np.argmin(costs)]
+        vals[selected+members[members < N-selected]] += 2*move
+        if 2*selected < N:
+            vals[2*selected] += 1
+        y[selected] = up
+        last[selected] = step
+        members = np.flatnonzero(y)
+    return None
+
+
 def run(args):
     import numpy as np
     rng = np.random.default_rng(args.seed)
@@ -200,7 +271,12 @@ def run(args):
     while time.monotonic() < deadline and 2*H <= args.max_horizon:
         attempts += 1
         attempt_end = min(deadline,time.monotonic()+args.attempt_seconds)
-        y = extend(H, a, rng, attempt_end)
+        do_refit = failures > 0 and attempts % 3 != 1
+        if do_refit:
+            H, a = bestH, best
+            y = refit(H, a, rng, attempt_end)
+        else:
+            y = extend(H, a, rng, attempt_end)
         if y is not None:
             H, a = 2*H, y
             if H > bestH:
@@ -230,6 +306,7 @@ if __name__ == "__main__":
         H, a = read(args.verify)
         print(f"Verified every row 64..{H-1} with {len(a)} elements.")
     else:
-        if not args.resume or not args.output or args.seconds <= 0 or args.attempt_seconds <= 0:
+        if (not args.resume or not args.output or
+                not all(math.isfinite(t) and t > 0 for t in (args.seconds,args.attempt_seconds))):
             parser.error("search needs --resume, --output and positive time budgets")
         run(args)
