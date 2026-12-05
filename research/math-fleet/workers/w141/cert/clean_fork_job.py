@@ -52,7 +52,6 @@ def make(canonical, fork, digest):
           printf '%s  %s\\n' "$DIGEST" "candidate/$file" | sha256sum --check
           printf '%s\\n' "$FORK_HEAD" > result/fork-head.txt
           cp "candidate/$file" "canonical/$file"''')
-    source = replace_once(source, '          test "$rc" = 0\n', '          cat result/verdict.json\n          test "$rc" = 0\n')
     return replace_once(source, 'name: w141-official-', 'name: w141-clean-fork-')
 
 

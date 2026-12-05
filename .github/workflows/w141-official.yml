@@ -97,6 +97,7 @@ jobs:
           cat result/checker.log
           printf '%s\n' "$rc" > result/checker.exit
           cp -a "$out/." result/
+          if [ -f result/verdict.json ]; then cat result/verdict.json; fi
           test "$rc" = 0
           jq -e '.status == "accepted" or .verdict == "accepted"' result/verdict.json
       - name: Archive the exact checker outcome

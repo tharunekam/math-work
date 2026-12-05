@@ -60,7 +60,9 @@ def allowed (k : ℕ) (E : Edges) (i : ℕ) (blocks : Blockers) : Finset ℕ :=
 def oldChoices (k : ℕ) (E : Edges) (i : ℕ) (blocks : Blockers) : Finset (Finset ℕ) :=
   let K := neighbors k E i
   let extras := allowed k E i blocks \ K
-  ((extras.powerset.image (fun S => K ∪ S)).filter (fun B => B.card ≤ 4 ∧ k + (4-B.card) ≤ 20))
+  (extras.powerset.filter (fun S =>
+    let B := K ∪ S
+    B.card ≤ 4 ∧ k + (4 - B.card) ≤ 20)).image (fun S => K ∪ S)
 
 /-- Every realization contributes one of these concrete choices. Positive neighbors,
 full vertices, and certified paths suffice to make the finite set small. -/
@@ -102,6 +104,8 @@ theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W)
   change B.card + ys.length = 4 at hcard
   rw [List.length_append, h.length_eq] at hlen
   have capacity : B.card ≤ 4 ∧ k + (4 - B.card) ≤ 20 := by omega
-  exact mem_filter.mpr ⟨mem_image.mpr ⟨B \ K, mem_powerset.mpr hs, decomp⟩, capacity⟩
+  refine mem_image.mpr ⟨B \ K, mem_filter.mpr ⟨mem_powerset.mpr hs, ?_⟩, decomp⟩
+  change (K ∪ (B \ K)).card ≤ 4 ∧ k + (4 - (K ∪ (B \ K)).card) ≤ 20
+  simpa only [decomp] using capacity
 
 end W141

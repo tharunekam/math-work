@@ -26,35 +26,28 @@
   },
   "evidence": {
     "full_tree": {
-      "sha256": "1fb2d4c25816ba930b8c18f28120760ce2bbdff78ef043983c131126646c542e",
-      "source_bytes": 367492,
+      "sha256": "4244f9927028dee3a352b2d744fe89dcf1af9572cda5098e3983df8ce5517809",
+      "source_bytes": 368101,
       "independent_replay": "cert/full-source-audit.json",
       "upstream_lint": "cert/lint.json",
-      "official_status": "awaiting compiler after shared helper repair",
-      "source_commit": "5213b367e7e7f4b5be87cea084ed4a7bdaebe3f0",
-      "kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47507185208",
-      "kernel_job": "https://github.com/tharunekam/math-work/actions/runs/47507185208/job/145634030204"
+      "official_status": "awaiting pinned stock checker after row-evaluation and conditional repairs"
     },
     "quotient": {
-      "sha256": "0b1b361c55ca4bc4de44f09f3362ab6581a7a0dce03481b73adf43a67ae626eb",
-      "source_bytes": 69846,
+      "sha256": "1eaa98d002bcd194ed8c58bd509c00c48eac03a5d227c1ebe67f42b3a4b84fc4",
+      "source_bytes": 70546,
       "independent_replay": "quotient/source-audit.json",
       "upstream_lint": "quotient/lint.json",
-      "official_status": "awaiting compiler after shared helper repair",
-      "source_commit": "5213b367e7e7f4b5be87cea084ed4a7bdaebe3f0",
-      "kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47507185245",
-      "kernel_job": "https://github.com/tharunekam/math-work/actions/runs/47507185245/job/145634033154"
+      "official_status": "awaiting pinned stock checker after row-evaluation and conditional repairs"
     },
     "subgraph": {
-      "sha256": "ee24a8830d3ab97351819afb618252bac35c62053358ec1d004bd466cd69c45c",
-      "source_bytes": 53889,
+      "sha256": "b0751c9e1db712d6b8da72dbcfcae0e05b1f7d849722b76fe3428ae9fcb7e9f0",
+      "source_bytes": 54589,
       "independent_replay": "subgraph/source-audit.json",
       "upstream_lint": "subgraph/lint.json",
-      "official_status": "locally audited reserve candidate",
-      "source_commit": "5213b367e7e7f4b5be87cea084ed4a7bdaebe3f0"
+      "official_status": "awaiting pinned stock checker after row-evaluation and conditional repairs"
     }
   },
-  "verification": "The first complete-tree candidate failed Lean elaboration. The revised candidates repair the reported list, graph-symmetry and neighbor-count errors. Every revised source passes the stock linter and independent certificate replay. Kernel acceptance remains pending.",
+  "verification": "The stock checker rejected the previous candidates. The new sources use bounded range scans for neighbor names and mask keys, apply the degree bound before the powerset image, and explicitly expose each action conditional. All three sources pass exact-target lint and the independent finite certificate checks. Acceptance awaits the stock Lean checker.",
   "previous_official_run": {
     "run": "https://github.com/tharunekam/math-work/actions/runs/47502702988",
     "source_commit": "8212438d8992655fa33aebc19a656df450c4b6ee",
@@ -63,5 +56,20 @@
     "reason": "does not compile",
     "evidence": "checker/full-47502702988.zip"
   },
-  "helper_run": "https://github.com/tharunekam/math-work/actions/runs/47507185204"
+  "previous_repaired_runs": {
+    "full_tree": {
+      "workflow_run": 47507185208,
+      "source_commit": "5213b367e7e7f4b5be87cea084ed4a7bdaebe3f0",
+      "verdict": "rejected",
+      "receipt": "checker/full-47507185208.zip",
+      "artifact_sha256": "bae7472cfb3284ea525b2c5d15656c2f28f55d28f1ff2cb6dc6a1f678437ac0a"
+    },
+    "quotient": {
+      "workflow_run": 47507185245,
+      "source_commit": "5213b367e7e7f4b5be87cea084ed4a7bdaebe3f0",
+      "verdict": "rejected",
+      "receipt": "checker/quotient-47507185245.zip",
+      "artifact_sha256": "6548a820894776a187559a36275aa7bd2ca8c9d7a1964860d091718f28ef5f54"
+    }
+  }
 }

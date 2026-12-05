@@ -205,7 +205,7 @@ structure Realizes {W : Type*} (G : SimpleGraph W) (xs : List W) (fb : W)
 
 /-- Add the pivot's old neighbors in increasing order, then its freshly named neighbors. -/
 def growEdges (E : Edges) (i k : ℕ) (B : Finset ℕ) : Edges :=
-  E ++ (B.sort (· ≤ ·)).map (fun j => (i, j)) ++
+  E ++ ((List.range k).filter (fun j => decide (j ∈ B))).map (fun j => (i, j)) ++
     (List.range (4 - B.card)).map (fun j => (i, k + j))
 
 theorem named_append_old {W : Type*} {xs : List W} (ys : List W) (fb : W) {j : ℕ}
@@ -244,7 +244,7 @@ theorem realize_growth {W : Type*} [Fintype W] (G : SimpleGraph W) [DecidableRel
   · obtain ⟨first, second, hedge⟩ := state.edge e he
     exact ⟨by omega, by omega, by rwa [old e.1 first, old e.2 second]⟩
   · obtain ⟨j, hj, rfl⟩ := List.mem_map.mp he
-    have hjB : j ∈ B := (Finset.mem_sort (· ≤ ·)).mp hj
+    have hjB : j ∈ B := of_decide_eq_true (List.mem_filter.mp hj).2
     obtain ⟨jl, hadj⟩ := (oldNeighborIds_spec G xs fb (named xs fb i) j).mp hjB
     have jk : j < k := state.length_eq ▸ jl
     exact ⟨by change i < k + (4 - B.card); omega,
@@ -323,7 +323,9 @@ def allowed (k : ℕ) (E : Edges) (i : ℕ) (blocks : Blockers) : Finset ℕ :=
 def oldChoices (k : ℕ) (E : Edges) (i : ℕ) (blocks : Blockers) : Finset (Finset ℕ) :=
   let K := neighbors k E i
   let extras := allowed k E i blocks \ K
-  ((extras.powerset.image (fun S => K ∪ S)).filter (fun B => B.card ≤ 4 ∧ k + (4-B.card) ≤ 20))
+  (extras.powerset.filter (fun S =>
+    let B := K ∪ S
+    B.card ≤ 4 ∧ k + (4 - B.card) ≤ 20)).image (fun S => K ∪ S)
 
 /-- Every realization contributes one of these concrete choices. Positive neighbors,
 full vertices, and certified paths suffice to make the finite set small. -/
@@ -365,7 +367,9 @@ theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W)
   change B.card + ys.length = 4 at hcard
   rw [List.length_append, h.length_eq] at hlen
   have capacity : B.card ≤ 4 ∧ k + (4 - B.card) ≤ 20 := by omega
-  exact mem_filter.mpr ⟨mem_image.mpr ⟨B \ K, mem_powerset.mpr hs, decomp⟩, capacity⟩
+  refine mem_image.mpr ⟨B \ K, mem_filter.mpr ⟨mem_powerset.mpr hs, ?_⟩, decomp⟩
+  change (K ∪ (B \ K)).card ≤ 4 ∧ k + (4 - (K ∪ (B \ K)).card) ≤ 20
+  simpa only [decomp] using capacity
 
 end W141
 
@@ -394,7 +398,9 @@ def Advice.blocks (r : Advice) : Blockers := r.denials.map fun w => (lastId w, d
 def cycleWitness (k : ℕ) (E : Edges) (w : ℕ) : Bool :=
   witnessed k E (firstId w) (lastId w) (decodePath w) && linked E (firstId w) (lastId w)
 
-def stateKey (B : Finset ℕ) : ℕ := ∑ i ∈ B, 2 ^ i
+/-- All reachable names are below twenty. Enumerate them directly in the kernel. -/
+def stateKey (B : Finset ℕ) : ℕ :=
+  (List.range 20).foldl (fun acc i => if i ∈ B then acc + 2 ^ i else acc) 0
 
 end W141
 
@@ -522,11 +528,18 @@ theorem quotient_sound {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel
   obtain ⟨ys, grown, _⟩ := realize_growth G hd limit state hp
   change Realizes G (xs ++ ys) fb (r.order + (4 - B.card))
     (growEdges r.edges r.pivot r.order B) at grown
-  unfold actionOK at checked
-  split at checked
-  · simp only [cycleWitness, Bool.and_eq_true] at checked
+  let a : ℕ × ℕ :=
+    ((r.transitions.find? (fun t => t.1 == stateKey B)).map Prod.snd).getD (1, 0)
+  let k := r.order + (4 - B.card)
+  let edges := growEdges r.edges r.pivot r.order B
+  change (if a.1 % 2 = 1 then cycleWitness k edges (a.1 / 2)
+    else decide (a.1 / 2 < idx) && copyOK k edges (db (a.1 / 2)) a.2) = true at checked
+  by_cases odd : a.1 % 2 = 1
+  · rw [if_pos odd] at checked
+    simp only [cycleWitness, Bool.and_eq_true] at checked
     exact witnessed_sound grown h4 h8 checked.1 (linked_sound grown checked.2)
-  · obtain ⟨less, copy⟩ := Bool.and_eq_true.mp checked
+  · rw [if_neg odd] at checked
+    obtain ⟨less, copy⟩ := Bool.and_eq_true.mp checked
     have earlier := of_decide_eq_true less
     obtain ⟨zs, sub⟩ := copyOK_sound grown _ _ copy
     exact ih _ earlier (lt_trans earlier hi) zs sub

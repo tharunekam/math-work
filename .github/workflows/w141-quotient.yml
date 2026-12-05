@@ -97,6 +97,7 @@ jobs:
           cat result/checker.log
           printf '%s\n' "$rc" > result/checker.exit
           cp -a "$out/." result/
+          if [ -f result/verdict.json ]; then cat result/verdict.json; fi
           test ! -e result/verdict.json || cat result/verdict.json
           test "$rc" = 0
           jq -e '.status == "accepted" or .verdict == "accepted"' result/verdict.json
@@ -117,7 +118,7 @@ jobs:
             -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
             -v "$toolchain:$toolchain:ro" -v "$PWD/formal:$PWD/formal:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -w "$PWD/formal" \
-            w141-lts-rootfs:local timeout -k 10 600 lake env lean --json W141Diagnostic.lean \
+            w141-lts-rootfs:local timeout -k 10 600 lake env lean -j1 --json W141Diagnostic.lean \
             > result/lean-diagnostics.jsonl 2> result/lean-diagnostics.stderr || diag_rc=$?
           printf '%s\n' "$diag_rc" > result/lean-diagnostics.exit
       - name: Archive the exact checker outcome

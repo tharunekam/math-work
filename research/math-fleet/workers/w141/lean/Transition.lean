@@ -15,7 +15,7 @@ structure Realizes {W : Type*} (G : SimpleGraph W) (xs : List W) (fb : W)
 
 /-- Add the pivot's old neighbors in increasing order, then its freshly named neighbors. -/
 def growEdges (E : Edges) (i k : ℕ) (B : Finset ℕ) : Edges :=
-  E ++ (B.sort (· ≤ ·)).map (fun j => (i, j)) ++
+  E ++ ((List.range k).filter (fun j => decide (j ∈ B))).map (fun j => (i, j)) ++
     (List.range (4 - B.card)).map (fun j => (i, k + j))
 
 theorem named_append_old {W : Type*} {xs : List W} (ys : List W) (fb : W) {j : ℕ}
@@ -54,7 +54,7 @@ theorem realize_growth {W : Type*} [Fintype W] (G : SimpleGraph W) [DecidableRel
   · obtain ⟨first, second, hedge⟩ := state.edge e he
     exact ⟨by omega, by omega, by rwa [old e.1 first, old e.2 second]⟩
   · obtain ⟨j, hj, rfl⟩ := List.mem_map.mp he
-    have hjB : j ∈ B := (Finset.mem_sort (· ≤ ·)).mp hj
+    have hjB : j ∈ B := of_decide_eq_true (List.mem_filter.mp hj).2
     obtain ⟨jl, hadj⟩ := (oldNeighborIds_spec G xs fb (named xs fb i) j).mp hjB
     have jk : j < k := state.length_eq ▸ jl
     exact ⟨by change i < k + (4 - B.card); omega,

@@ -86,11 +86,18 @@ theorem quotient_sound {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel
   obtain ⟨ys, grown, _⟩ := realize_growth G hd limit state hp
   change Realizes G (xs ++ ys) fb (r.order + (4 - B.card))
     (growEdges r.edges r.pivot r.order B) at grown
-  unfold actionOK at checked
-  split at checked
-  · simp only [cycleWitness, Bool.and_eq_true] at checked
+  let a : ℕ × ℕ :=
+    ((r.transitions.find? (fun t => t.1 == stateKey B)).map Prod.snd).getD (1, 0)
+  let k := r.order + (4 - B.card)
+  let edges := growEdges r.edges r.pivot r.order B
+  change (if a.1 % 2 = 1 then cycleWitness k edges (a.1 / 2)
+    else decide (a.1 / 2 < idx) && copyOK k edges (db (a.1 / 2)) a.2) = true at checked
+  by_cases odd : a.1 % 2 = 1
+  · rw [if_pos odd] at checked
+    simp only [cycleWitness, Bool.and_eq_true] at checked
     exact witnessed_sound grown h4 h8 checked.1 (linked_sound grown checked.2)
-  · obtain ⟨less, copy⟩ := Bool.and_eq_true.mp checked
+  · rw [if_neg odd] at checked
+    obtain ⟨less, copy⟩ := Bool.and_eq_true.mp checked
     have earlier := of_decide_eq_true less
     obtain ⟨zs, sub⟩ := copyOK_sound grown _ _ copy
     exact ih _ earlier (lt_trans earlier hi) zs sub
