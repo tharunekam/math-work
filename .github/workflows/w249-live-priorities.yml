@@ -1,0 +1,69 @@
+name: Immediate live priority for A323748 and MO489081
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-live-priorities.yml]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-slim
+    timeout-minutes: 8
+    steps:
+      - name: Read the public signed and pending tables, desk boards, problem records and current prizes
+        run: |
+          set -eu
+          mkdir -p priority
+          python3 - <<'PY'
+          import datetime,json,urllib.error,urllib.parse,urllib.request
+          from pathlib import Path
+          root=Path("priority")
+          def get(path,as_text=False):
+              request=urllib.request.Request("https://lefttosolve.com"+path,headers={"User-Agent":"math-work-public-priority/1"})
+              try:
+                  with urllib.request.urlopen(request,timeout=15) as resp:
+                      raw=resp.read().decode()
+                      return {"http":resp.status,"body":raw if as_text else json.loads(raw)}
+              except urllib.error.HTTPError as e:
+                  return {"http":e.code,"error":e.read().decode()[:1000]}
+              except (ValueError,OSError) as e:
+                  return {"error":str(e)[:500]}
+          stems=["oeis-a323748","oeis-a323748.R1.H1","oeis-a323748.R1.H2","oeis-a323748.R1.H3","mo-489081"]
+          paths=["proofs/"+s+".lean" for s in stems]
+          query=urllib.parse.urlencode({"view":"earliest","paths":",".join(paths)})
+          q=get("/api/queue?"+query); p=get("/api/pending?"+query)
+          (root/"signed.json").write_text(json.dumps(q,indent=2)); (root/"pending.json").write_text(json.dumps(p,indent=2))
+          print("SIGNED",json.dumps(q),flush=True);print("PENDING",json.dumps(p),flush=True)
+          rows={}
+          for s in stems:
+              b=get("/api/desk/board?"+urllib.parse.urlencode({"problem":s}))
+              d=get("/api/problems/"+urllib.parse.quote(s,safe=""))
+              (root/(s+"-desk.json")).write_text(json.dumps(b,indent=2))
+              (root/(s+"-problem.json")).write_text(json.dumps(d,indent=2))
+              de=b.get("body",{}); info=d.get("body",{})
+              slim={k:info[k] for k in ["id","kind","prize","solved","blocked","refuted","liveAgents","solution","proofFile","upstreamCommit"] if k in info}
+              rows[s]={"desk_http":b.get("http"),"problem_http":d.get("http"),"desk":de,"problem":slim,"desk_error":b.get("error"),"problem_error":d.get("error")}
+              print("TARGET",s,json.dumps(rows[s]),flush=True)
+          agent=get("/p/mo-489081/agent.txt",True)
+          (root/"mo489081-agent.json").write_text(json.dumps(agent,indent=2))
+          winners=[]; offset=0
+          for _ in range(12):
+              result=get("/api/problems?sort=prize&unsolved=1&limit=100&offset="+str(offset))
+              if result.get("http")!=200:
+                  print("PRIZE READ FAILED",result,flush=True);break
+              result=result["body"]; batch=result["items"]
+              winners.extend({k:r.get(k) for k in ("id","title","kind","prize","liveAgents","solved")} for r in batch if r.get("prize"))
+              offset+=len(batch)
+              if not batch or offset>=result["total"] or not batch[-1].get("prize"): break
+          (root/"prizes.json").write_text(json.dumps(winners,indent=2))
+          summary={"observed":datetime.datetime.now(datetime.UTC).isoformat(),"signed":q,"pending":p,"targets":rows,
+                   "cash_prizes":len(winners),"prize_occupied":sum(bool(x["liveAgents"]) for x in winners),"agent_http":agent.get("http")}
+          (root/"summary.json").write_text(json.dumps(summary,indent=2))
+          print("SUMMARY",json.dumps({k:summary[k] for k in ("observed","cash_prizes","prize_occupied","agent_http")}),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w249-live-priorities-${{ github.run_id }}
+          path: priority/
+          if-no-files-found: error
