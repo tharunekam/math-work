@@ -26,11 +26,14 @@ def admissible(u,h,g,abc,ds,p):
         if v and (d%p==0 or pow(v*d%p,(p-1)//2,p)!=1):return False
     return True
 
-def initial(abc,ds,h,g,D,E,F,u,v):
+def initial(abc,ds,h,g,D,E,F,u,v,unit_provider=None):
     B=720720
     tabs=[]
     for p in primerange(2,661):
-        x=periodic(abc,ds,h,g,D,E,F,u,v,int(p))
+        if unit_provider is None:unit=(E,F)
+        elif (h*D*(abc[1]-abc[0]))%p==0:continue
+        else:unit=unit_provider(int(p))
+        x=periodic(abc,ds,h,g,D,*unit,u,v,int(p))
         if x and B%x[0]==0 and len(x[1])<x[0]:tabs.append((len(x[1])/x[0],int(p),x[0],set(x[1])))
     live=None;used=[]
     for _,p,period,rs in sorted(tabs):
@@ -39,13 +42,13 @@ def initial(abc,ds,h,g,D,E,F,u,v):
         live=nxt
         if not live:break
     return B,sorted(live),used
-def run(abc,ds,D,E,F,u,v,h,g,goal,filename):
+def run(abc,ds,D,E,F,u,v,h,g,goal,filename,unit_provider=None):
     maxp=170000;primes=set(map(int,primerange(3,maxp+1)))
-    B,C,used=initial(abc,ds,h,g,D,E,F,u,v);record=dict(initial=[B,C,used],steps=[])
+    B,C,used=initial(abc,ds,h,g,D,E,F,u,v,unit_provider);record=dict(initial=[B,C,used],steps=[])
     print('INITIAL',len(C),C[:15],flush=True)
     assert len(C)<=20000
     @lru_cache(maxsize=18000)
-    def norm_unit(p):return E%p,F%p
+    def norm_unit(p):return (E%p,F%p) if unit_provider is None else unit_provider(p)
     def trial(q):
         bound=B*q;allowed=[(z,j,z+B*j) for z in C for j in range(q)]
         if len(allowed)>180000:return None
@@ -55,6 +58,7 @@ def run(abc,ds,D,E,F,u,v,h,g,goal,filename):
             for sign in (-1,1):
                 p=k*q+sign
                 if p not in primes or h%p==0 or D%p==0:continue
+                if unit_provider is not None and (abc[1]-abc[0])%p==0:continue
                 # The finite-field norm-one group has order p-symbol(D,p).
                 # Verify the actual unit power as the certificate condition.
                 if pow(D%p,(p-1)//2,p)!=(1 if sign==1 else p-1):continue

@@ -16,10 +16,12 @@ def matrix_power(A,n,p):
         v=matrix_product(v,v,p)
         if bit=='1':v=matrix_product(v,A,p)
     return v
-def verify(cert,abc,ds,leg,seed,unit_modulus=None,period=None):
+def verify(cert,abc,ds,leg,seed,unit_modulus=None,period=None,unit_provider=None):
     D,E,F,a,b=leg;u,v=seed;h=2*a*b;g=a+b;k=b-a
     assert u*u-D*v*v==k*k
-    if unit_modulus is None:
+    if unit_provider is not None:
+        assert a>0 and b>a and u>0 and v>=0
+    elif unit_modulus is None:
         assert E*E-D*F*F==1 and u*u*2<=k*k*(E+1) and E>=3
     else:
         assert unit_modulus>1 and (E*E-D*F*F-1)%unit_modulus==0
@@ -31,7 +33,11 @@ def verify(cert,abc,ds,leg,seed,unit_modulus=None,period=None):
         while h%(p*q)==0:q*=p
         m=p*q
         if unit_modulus is not None:assert unit_modulus%m==0
-        T=(E%m,(D*F)%m,F%m,E%m)
+        if unit_provider is None:er,fr=E,F
+        else:
+            assert m==p
+            er,fr=unit_provider(p);assert (er*er-D*fr*fr)%p==1
+        T=(er%m,(D*fr)%m,fr%m,er%m)
         return q,m,T
     def possible(U,p,q):
         if (U-g)%q:return False
