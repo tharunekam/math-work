@@ -1,0 +1,67 @@
+name: Verify the third trillion and certify the largest least Fibonacci shift
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths: ['.github/workflows/w47-a154258-third-trillion.yml']
+permissions:
+  contents: read
+env:
+  PACKET: research/math-fleet/workers/w47/runs/a154258
+jobs:
+  crosscheck:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/odd-search
+            research/math-fleet/workers/w47/runs/a154258/interval/hosted-3t
+      - name: Compare both input parities and all four cutoffs with literal arithmetic
+        run: |
+          set -euo pipefail
+          old="$PACKET/odd-search/odd_segments.cpp"
+          new="$PACKET/interval/hosted-3t/both_segments.cpp"
+          test "$(git hash-object "$old")" = 78b835f03613ca7a70b107dc9fadfcc5a52f00ee
+          test "$(git hash-object "$new")" = 6cfce75513244ac09dd85479c9b391ed04cbe513
+          g++ -O3 -std=c++20 -Dmain=a154258_single_parity -c "$old" -o "$RUNNER_TEMP/prime-shifts.o"
+          g++ -O3 -std=c++20 "$new" "$RUNNER_TEMP/prime-shifts.o" -o "$RUNNER_TEMP/both"
+          g++ -O3 -std=c++20 "$old" -o "$RUNNER_TEMP/single"
+          python3 "$PACKET/interval/hosted-3t/check.py" boundary "$RUNNER_TEMP/both" "$RUNNER_TEMP/single"
+  interval:
+    name: Third trillion shard ${{ matrix.shard }}
+    needs: crosscheck
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/odd-search
+            research/math-fleet/workers/w47/runs/a154258/interval/hosted-3t
+      - name: Check 100 billion consecutive inputs and certify each block extremum
+        run: |
+          set -euo pipefail
+          old="$PACKET/odd-search/odd_segments.cpp"
+          new="$PACKET/interval/hosted-3t/both_segments.cpp"
+          test "$(git hash-object "$old")" = 78b835f03613ca7a70b107dc9fadfcc5a52f00ee
+          test "$(git hash-object "$new")" = 6cfce75513244ac09dd85479c9b391ed04cbe513
+          g++ -O3 -std=c++20 -Dmain=a154258_single_parity -c "$old" -o "$RUNNER_TEMP/prime-shifts.o"
+          g++ -O3 -std=c++20 "$new" "$RUNNER_TEMP/prime-shifts.o" -o "$RUNNER_TEMP/both"
+          mkdir -p receipts
+          git rev-parse HEAD > receipts/source-commit
+          g++ --version > receipts/compiler
+          sha256sum "$old" "$new" "$PACKET/interval/hosted-3t/check.py" > receipts/sources.sha256
+          python3 "$PACKET/interval/hosted-3t/check.py" shard "$RUNNER_TEMP/both" '${{ matrix.shard }}' receipts/rows.json | tee receipts/stdout
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: third-trillion-shard-${{ matrix.shard }}
+          path: receipts/
