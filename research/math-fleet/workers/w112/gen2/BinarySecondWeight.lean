@@ -402,4 +402,117 @@ private theorem common_omission {m n : ℕ} (hk : 3≤m-n) (W : Family m)
   rw [Finset.card_union_of_disjoint dis] at cap
   omega
 
+private theorem replace_apex {m n : ℕ} (W : Family m) (deg : ∀ s ∈ W, s.card=n)
+    (r : Face m) (hr : r.card=n) (v : Fin m) (hv : v ∈ r)
+    (omit : ∀ t ∈ W112.oddCofaces n W \ star n r, r \ t={v})
+    (i : Fin m) (hi : i ∈ marked (W112.oddCofaces n W) r) :
+    ∃ r' : Face m, r'.card=n ∧ (rᶜ \ marked (W112.oddCofaces n W) r).card+1 ≤
+      (marked (W112.oddCofaces n W) r').card := by
+  classical
+  let O := W112.oddCofaces n W
+  let B := rᶜ \ marked O r
+  let r' := insert i (r.erase v)
+  obtain ⟨hir',hio⟩ := Finset.mem_filter.mp hi
+  have hir := Finset.mem_compl.mp hir'
+  have iev : i ≠ v := fun eq => hir (eq.symm ▸ hv)
+  have hir' : i ∉ r.erase v := fun h => hir (Finset.mem_erase.mp h).2
+  have hc : r'.card=n := by
+    change (insert i (r.erase v)).card=n
+    have hp := Finset.card_pos.mpr ⟨v,hv⟩
+    rw [Finset.card_insert_of_notMem hir',Finset.card_erase_of_mem hv,hr];omega
+  have vB : v ∉ B := fun h => (Finset.mem_compl.mp (Finset.mem_sdiff.mp h).1) hv
+  have vnot : v ∉ r' := by simp [r',iev.symm]
+  have vmark : v ∈ marked O r' := Finset.mem_filter.mpr ⟨Finset.mem_compl.mpr vnot,by
+    change insert v (insert i (r.erase v)) ∈ O
+    rw [Finset.insert_comm,Finset.insert_erase hv];exact hio⟩
+  have sub : insert v B ⊆ marked O r' := by
+    intro j hj
+    rcases Finset.mem_insert.mp hj with rfl | hj
+    · exact vmark
+    obtain ⟨t,hto,ht⟩ := mixed_pair W deg hi hj
+    have jnt := Finset.mem_compl.mp (Finset.mem_sdiff.mp hj).1
+    have ji : j ≠ i := by intro eq;exact (Finset.mem_sdiff.mp hj).2 (eq.symm ▸ hi)
+    have jnr : j ∉ r' := by simp [r',ji,jnt]
+    have two : (t \ r).card=2 := by rw [ht];simp [ji.symm]
+    have hto' : t ∈ O \ star n r := Finset.mem_sdiff.mpr ⟨hto,by
+      intro h
+      obtain ⟨hc',sub'⟩ := (Finset.mem_filter.mp h).2
+      rw [Finset.card_sdiff_of_subset sub',hc',hr] at two;omega⟩
+    have rem := omit t hto'
+    have it : i ∈ t := (Finset.mem_sdiff.mp (show i ∈ t \ r by rw [ht];simp)).1
+    have jt : j ∈ t := (Finset.mem_sdiff.mp (show j ∈ t \ r by rw [ht];simp)).1
+    have incl : r.erase v ⊆ t := by
+      intro x hx
+      by_contra hn
+      obtain ⟨hne,hxr⟩ := Finset.mem_erase.mp hx
+      have hm := Finset.mem_sdiff.mpr ⟨hxr,hn⟩
+      rw [rem,Finset.mem_singleton] at hm
+      exact hne hm
+    have top := (Finset.mem_filter.mp hto).2.1
+    have e : insert j r'=t := Finset.eq_of_subset_of_card_le
+      (Finset.insert_subset jt (Finset.insert_subset it incl)) (by rw [Finset.card_insert_of_notMem jnr,hc,top])
+    exact Finset.mem_filter.mpr ⟨Finset.mem_compl.mpr jnr,by rw [e];exact hto⟩
+  refine ⟨r',hc,?_⟩
+  have le := Finset.card_le_card sub
+  rw [Finset.card_insert_of_notMem vB] at le
+  exact le
+
+/-- For any nonempty binary support through the second weight, one actual ridge
+has at least k−1 of its k cofaces present. -/
+theorem exists_near_star {m n : ℕ} (hk : 3≤m-n) (W : Family m)
+    (deg : ∀ s ∈ W, s.card=n) (hn : (W112.oddCofaces n W).Nonempty)
+    (small : (W112.oddCofaces n W).card≤2*(m-n)-2) :
+    ∃ r : Face m, r.card=n ∧ m-n-1 ≤ (W112.oddCofaces n W ∩ star n r).card := by
+  classical
+  let O := W112.oddCofaces n W
+  obtain ⟨r,hr,two⟩ := initial_pair hk W deg hn
+  let A := marked O r
+  let B := rᶜ \ A
+  change 2≤A.card at two
+  by_cases enough : m-n-1 ≤ A.card
+  · exact ⟨r,hr,by rw [star_occupied O r hr];exact enough⟩
+  have sub : A ⊆ rᶜ := Finset.filter_subset _ _
+  have split : B.card+A.card=m-n := by
+    change (rᶜ \ A).card+A.card=m-n
+    have b := Finset.card_le_card sub
+    rw [Finset.card_sdiff_of_subset sub,Finset.card_compl,Fintype.card_fin,hr]
+    rw [Finset.card_compl,Fintype.card_fin,hr] at b
+    omega
+  obtain ⟨le,eq⟩ := pair_count W deg r hr
+  change A.card*B.card ≤ (O \ star n r).card at le
+  have sum := Finset.card_sdiff_add_card_inter O (star n r)
+  rw [star_occupied O r hr] at sum
+  change (O \ star n r).card+A.card=O.card at sum
+  change O.card ≤ 2*(m-n)-2 at small
+  have bound : A.card*B.card+A.card≤2*(m-n)-2 := by omega
+  have bmin : 2≤B.card := by omega
+  have aeq : A.card=2 := by
+    by_contra na
+    have ap : 0 < A.card-2 := by omega
+    have bp : 0 < B.card-1 := by omega
+    have prod := Nat.mul_pos ap bp
+    have ma : A.card = (A.card-2)+2 := by omega
+    have mb : B.card = (B.card-1)+1 := by omega
+    have total : 2*(m-n)-2 = 2*A.card+2*B.card-2 := by omega
+    rw [total] at bound
+    have upper : A.card*B.card+A.card+2 ≤ 2*A.card+2*B.card := by omega
+    nlinarith [ma,mb,Nat.sub_add_cancel (by omega : 2≤A.card),
+      Nat.sub_add_cancel (by omega : 1≤B.card),
+      congrArg₂ (·*·) ma mb]
+  have eqnum : A.card*B.card=(O \ star n r).card := by rw [aeq] at le sum split ⊢;omega
+  have size : (O \ star n r).card=2*(m-n)-4 := by rw [←eqnum,aeq];omega
+  obtain ⟨v,hvr,common⟩ := common_omission hk W deg r hr size (eq eqnum)
+  obtain ⟨i,hi⟩ := Finset.card_pos.mp (show 0<A.card by omega)
+  obtain ⟨s,hs,many⟩ := replace_apex W deg r hr v hvr common i hi
+  change B.card+1 ≤ (marked O s).card at many
+  refine ⟨s,hs,?_⟩
+  rw [star_occupied O s hs]
+  omega
+
+/-- Classification of every odd coboundary at or below its second weight. -/
+theorem classification {m n : ℕ} (hk : 3 ≤ m-n) : W112.SecondWeight.Classification m n := by
+  intro W deg hn small
+  obtain ⟨r,hr,near⟩ := exists_near_star hk W deg hn small
+  exact shape_of_near_star hk W deg hn small r hr near
+
 end W112.BinarySecondWeight
