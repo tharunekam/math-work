@@ -1,9 +1,16 @@
-import WhiteGap
+prelude
 import EdgeMarkers
 
 /-! Finite black-center reconstruction, following Condrey's checkerboard fiber. -/
 namespace Rule30BlackGap
-open Rule30WhiteGap Rule30WhiteProfile
+
+private def rule (l c r : Bool) := xor l (c || r)
+def correct (x : Nat → Int → Bool) := ∀t i,
+  x (t+1) i=xor (x t (i-1)) (x t i || x t (i+1))
+def single (x : Nat → Int → Bool) := ∀i : Int, x 0 i=decide (i=0)
+
+private theorem invert (l c r : Bool) : xor (rule l c r) (c || r)=l := by
+  cases l <;> cases c <;> cases r <;> rfl
 
 theorem forced (x : Nat → Int → Bool) (u : correct x) (a n : Nat)
     (blacks : ∀k<n, x (a+k) 0=true) (m k : Nat) (hk : m+k<n) :
@@ -26,7 +33,7 @@ theorem forced (x : Nat → Int → Bool) (u : correct x) (a n : Nat)
         rw [cur.2 nz]
         simp [show (m-1)%2=0 by omega]
     have inv := invert (x (a+k) (-(m:Int)-1)) (x (a+k) (-(m:Int))) (x (a+k) (-(m:Int)+1))
-    have up := u (a+k) (-(m:Int))
+    have up : x (a+k+1) (-(m:Int)) = rule (x (a+k) (-(m:Int)-1)) (x (a+k) (-(m:Int))) (x (a+k) (-(m:Int)+1)) := u _ _
     rw [←up, show a+k+1=a+(k+1) by omega,later.1,
       show -(m:Int)+1=1-(m:Int) by omega,source] at inv
     have toggle : xor (decide (m%2=0)) true=decide ((m+1)%2=0) := by
