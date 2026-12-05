@@ -94,7 +94,8 @@ theorem violation (image : Nat → Nat)
     exact unique left right (fun x h => isSite x (i x h)) (fun x h => isSite x (j x h)) n m eq
   have forbidden := CubicGeometricCertificate.excludes H J top maxFourth K W T T G selection
     K_down G_up maximum fits
-    (level_admissible A B J maxOffset shift (fun d hd => (UnitGeometricScalar.safe_of_le d hd).1))
+    (fun j hj k hk u hs => level_admissible A B J maxOffset shift
+      (fun d hd => (UnitGeometricScalar.safe_of_le d hd).1) j k hj hk u hs)
     strict image (fun i hi j hj => inj i j (whole i hi).1 (whole i hi).2
       (whole j hj).1 (whole j hj).2) siteUnique
   apply Classical.byContradiction
