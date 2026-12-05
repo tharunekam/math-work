@@ -6,8 +6,57 @@
 import {readFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 import {edgeSystem} from "./signed_squared_square_lifts.mjs";
-export function fixedFrame(side,tiles,limit,joinedCrossings) {
- const {ids,bound,coord}=edgeSystem(side,tiles,joinedCrossings);
+function matchableInventories(rows, ids, variableCount, tileCount, targets) {
+  const abs = x => x < 0n ? -x : x;
+  function gcd(a,b) {
+    a=abs(a); b=abs(b);
+    while (b) [a,b]=[b,a%b];
+    return a;
+  }
+  const intervals=[];
+  for (let i=0; i<tileCount; ++i) {
+    const [l,r,b,t]=ids.slice(4*i,4*i+4);
+    const endpoints=[[r,1n],[l,-1n],[t,1n],[b,-1n]];
+    let denominator=1n;
+    for (const [j] of endpoints) {
+      const d=abs(rows[j][j]);
+      denominator=denominator/gcd(denominator,d)*d;
+    }
+    const coefficients=Array(tileCount+1).fill(0n);
+    for (const [j,sign] of endpoints) {
+      const scale=sign*(denominator/rows[j][j]);
+      for (let s=0; s<=tileCount; ++s)
+        coefficients[s]+=scale*rows[j][variableCount+s];
+    }
+    // For an oblong k, twice k is width + height - 1.
+    const centre=coefficients[tileCount]-denominator;
+    const radius=coefficients.slice(0,tileCount).reduce((a,x)=>a+abs(x),0n);
+    intervals.push([centre-radius,centre+radius,2n*denominator]);
+  }
+  return targets.filter(labels=>{
+    if (labels.length!==tileCount) return false;
+    const edges=intervals.map(([lo,hi,den])=>labels.flatMap((k,j)=>{
+      const point=BigInt(k)*den;
+      return lo<=point && point<=hi ? [j] : [];
+    }));
+    const assigned=Array(tileCount).fill(-1);
+    function augment(tile,visited) {
+      for (const label of edges[tile]) {
+        if (visited[label]) continue;
+        visited[label]=true;
+        if (assigned[label]<0 || augment(assigned[label],visited)) {
+          assigned[label]=tile;
+          return true;
+        }
+      }
+      return false;
+    }
+    return edges.every((_,tile)=>augment(tile,Array(tileCount).fill(false)));
+  });
+}
+export function fixedFrame(side,tiles,limit,joinedCrossings,options={}) {
+ const {sourceSide=side,targets=null}=options;
+ const {ids,bound,coord}=edgeSystem(sourceSide,tiles,joinedCrossings);
  const n=coord.length,T=tiles.length;
  function constraint(terms,sign,constant=0) {
    const row=Array(n+T+1).fill(0n);
@@ -38,6 +87,9 @@ export function fixedFrame(side,tiles,limit,joinedCrossings) {
    rank++;
  }
  if(rank!==n)return {status:"flexible",rank,variables:n};
+ const feasible=targets ? matchableInventories(rows,ids,n,T,targets) : null;
+ if (feasible && !feasible.length) return {status:"interval-incompatible",rank,variables:n};
+ const wanted=feasible ? new Set(feasible.map(labels=>labels.reduce((m,k)=>m|(1n<<BigInt(k-1)),0n).toString(16))) : null;
  const den=rows.map((r,i)=>i<n?Number(r[i]):0),rhs=rows.map(r=>r.slice(n).map(Number));
  if(den.some(x=>!Number.isSafeInteger(x))||rhs.some(r=>r.reduce((a,x)=>a+Math.abs(x),0)>=2**48))
    throw Error("Numeric precision bound exceeded");
@@ -71,7 +123,7 @@ export function fixedFrame(side,tiles,limit,joinedCrossings) {
      if(!boxes||area!==side*side)continue;
      geometries++;
      const id=mask.toString(16);
-     if(!witnesses.has(id))witnesses.set(id,{signs:[first,right],tiles:boxes});
+     if((!wanted||wanted.has(id))&&!witnesses.has(id))witnesses.set(id,{signs:[first,right],tiles:boxes});
    }
  });
  return {status:"rigid",rank,variables:n,signedMatches:matched,geometries,witnesses};
