@@ -311,3 +311,6 @@ An interval second-moment argument gives at least cX/loglog X prime-plus-Catalan
 
 
 Submitted the complete 6,286-bit certificate to the pinned ordinary Lean kernel. Eight disjoint shard assignments cover 206 middle elliptic implications; each row carries source, compiled and axiom-audit receipts, with bounded resumable jobs. The first and last elliptic rows are independently rechecked. The final job composes the numeral-indexed implications proving the exact subject prime and the exact registered target has positive count. Neither the conditional nor this concrete witness claims the unrestricted theorem.
+
+
+Archived original successful first-row job log, the 205 independently checked axiom reports, the timings and immutable source/commit references. Complete 208-row suite is running at 47458933249. The desk research note is prepared on this branch; the originating browser is unavailable, so the note has not been posted to Left to Solve.

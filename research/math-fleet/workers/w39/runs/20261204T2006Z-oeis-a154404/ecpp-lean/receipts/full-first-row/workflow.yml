@@ -1,0 +1,71 @@
+name: W39 full first ECPP row conditional proof
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-ecpp-full-head.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/full-head/**
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/ElementaryECPP.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/ComputedTrace.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/segment-benchmark/VerifiedSegment.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/segment-benchmark/head.json
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/full-head/
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore and record the pinned runtime
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          mkdir results
+          bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -
+          bash "$bootstrap" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.33.1"
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          { lake env lean --version; git rev-parse HEAD; git -C .lake/packages/mathlib rev-parse HEAD; } | tee ../results/toolchain.log
+      - name: Generate the complete authenticated head row
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          packet=evidence/research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean
+          cp "$packet/ElementaryECPP.lean" "$packet/ComputedTrace.lean" "$packet/segment-benchmark/VerifiedSegment.lean" "$packet/full-head/SegmentCore.lean" formal/
+          python3 "$packet/full-head/build.py" "$packet/segment-benchmark/head.json" results
+          cp results/Head*.lean formal/
+      - name: Check the concrete segments, then assemble the conditional root
+        timeout-minutes: 23
+        run: |
+          set -euo pipefail
+          cd formal
+          lake env python3 -u "../evidence/research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/full-head/check.py" ../results
+      - name: Preserve complete generated sources, manifest, individual logs, timing and axiom receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w39-full-ecpp-head-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
