@@ -1,0 +1,75 @@
+name: Verify the canonical interval bound on 110 positive anchor families
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-positive-gallery.yml'
+      - 'research/math-fleet/workers/w382/stability/gallery/**'
+permissions:
+  contents: read
+env:
+  FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  SOURCES: current/research/math-fleet/workers/w382/stability
+jobs:
+  original:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/stability
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - name: Verify all 5500 physical rows and render 22 independent groups
+        run: |
+          set -euo pipefail
+          mkdir evidence build
+          node "$SOURCES/gallery/audit.mjs" "$SOURCES/gallery/anchors.json" evidence/gallery.json
+          cmp evidence/gallery.json "$SOURCES/gallery/receipt.json"
+          python3 "$SOURCES/gallery/render.py" build
+      - name: Restore the immutable canonical progression predicate
+        run: |
+          set -euo pipefail
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          cd formal
+          lake exe cache get > ../evidence/mathlib-cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../evidence/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../evidence/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean 2>&1 | tee ../evidence/dependency.log
+      - name: Compile the one-based canonical upper bound for every listed family
+        run: |
+          set -euo pipefail
+          script="$PWD/$SOURCES/gallery/check.py"
+          project="$PWD/build"
+          cd formal
+          lake env python3 -I "$script" "$project" | tee ../evidence/gallery.stdout
+      - name: Archive the proof, its audits and the exact compilation commands
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: positive-families-${{ github.sha }}
+          path: |
+            evidence/*.log
+            evidence/*.stdout
+            evidence/packages.tsv
+            build/*.command
+            build/*.log
+            build/gallery-receipt.json
+            build/Positive*.lean
+            build/PositiveGallery.olean
+            build/AuditGallery.lean
+            evidence/gallery.json
+          retention-days: 30
