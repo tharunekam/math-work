@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   preflight:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:
       - name: Read signed and pending exact paths as every author
@@ -51,7 +51,7 @@ jobs:
           print('PUBLIC_PREFLIGHT '+json.dumps(result,sort_keys=True))
           pathlib.Path('public-ready.json').write_text(json.dumps(result,indent=2)+chr(10))
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: public-queue-and-pending
           path: public-ready.json
