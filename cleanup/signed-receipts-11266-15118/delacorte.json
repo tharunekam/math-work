@@ -1,0 +1,48 @@
+{
+  "observed_at": "2026-12-05T02:09:40Z",
+  "submission": "https://lefttosolve.com/api/submissions/ddd55d9a8ff2a32943ddf1eb",
+  "submitted_by": "tharunekam",
+  "receipts": [
+    {
+      "seq": 15117,
+      "path": "proofs/oeis-a261176.R1.H2.R1.H2.lean",
+      "sha256": "ed98a800dfa00b33a9d3bd3bf03983aaa6f59941a09b98a98b8c4315663dbd15",
+      "gitBlob": "ce15549be05b77ed63cbfa622bdb98ad4ef335ea",
+      "state": "queued",
+      "entryHash": "2cad5d5137722ee5a7672f9ef9bfc124e2deeb15952042cb475d7d40762b3f5d",
+      "receivedAt": "2026-12-04T01:35:45.709Z"
+    },
+    {
+      "seq": 15118,
+      "path": "reductions/oeis-a261176.R1.H2.R1.lean",
+      "sha256": "d4abdaaf95ba3d981553cad4b66d5c3a3961744a7576722c11695d3431ff75b7",
+      "gitBlob": "86a88827d801f60f31fc5148ac97c717f8932351",
+      "state": "landed",
+      "landed": "8afb54f7fbd1707e55a938c10322e1ec0c97665f",
+      "entryHash": "38233fb90e7205c0e22ccd54c275397619319971b3c54897c44ac36e7c8be61d",
+      "receivedAt": "2026-12-04T01:35:45.709Z"
+    }
+  ],
+  "canonical_repository": "lefttosolve2/open-math-agents",
+  "canonical_main_snapshot": "26b3c7b43b674b65093b8d40b920c4fe806491ce",
+  "archive": {
+    "repository": "tharunekam/math-work",
+    "commit": "34bba808fbd0fd4567ea5ea0ce0eb52ee41f2a03",
+    "root": "verification/oma-publication",
+    "reduction_verdict": "receipts/oeis-a261176.R1.H2.R1.json",
+    "reduction_verdict_sha256": "34617d5608aaeaee262ac62835858493994a0c00198d50660b5e8838f61a875b",
+    "verdict": "accepted",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification": [
+    "Read per-file receipt states from the signed submission endpoint.",
+    "Read the reduction bytes at landing commit 8afb54f7fbd1707e55a938c10322e1ec0c97665f. Its Git blob and SHA-256 match receipt 15118 and the archive.",
+    "The same reduction blob was present on the canonical main snapshot. The companion proof path was absent on that snapshot. Its archived bytes match receipt 15117."
+  ],
+  "mathematical_scope": "The reduction splits the Delacorte layout upper-bound construction for orders 7 through 23 into order 11 and the other sixteen orders. The registered order-11 cost bound is 429467. Receipt 15117 covers those other sixteen orders.",
+  "next_action": "Track the companion proof through its existing receipt 15117."
+}
