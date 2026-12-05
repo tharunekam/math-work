@@ -1,0 +1,63 @@
+name: Verify the 16-to-13 Vega support folds and source theorem
+on:
+  push:
+    branches: [research/math-fleet/w160]
+    paths:
+      - research/math-fleet/workers/w160/vega16/thirteen/**
+      - .github/workflows/w160-vega13-fold.yml
+concurrency:
+  group: w160-vega13-fold
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w160/vega16
+      - name: Independently verify the graph census
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python evidence/research/math-fleet/workers/w160/vega16/thirteen/verify_folds.py | tee result/census.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/actions/w113-modular-lean/
+      - uses: ./runtime/.github/actions/w113-modular-lean
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w113-kernel-shared
+          path: common
+          run-id: 47496871673
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w110-heavy-closed-and-parent-28ee4644e1d4cb0d46ddf2972f57176011acee46
+          path: donor
+          run-id: 47512451845
+          github-token: ${{ github.token }}
+      - name: Authenticate W110's heavy theorem and restore the original imports
+        run: |
+          set -euo pipefail
+          tar --zstd -xf common/kernel-shared.tar.zst
+          echo 'a3969801402035b9c056d531a0d45f6c35b1405412b99d2113836e18b2d0f65b  donor/heavy-objects.tar.zst' | sha256sum --check
+          tar --zstd -xf donor/heavy-objects.tar.zst
+          echo '4637b1444400d1785eb9e51e60cc95e8c0bf499bd04acc54dec61eaf5104fdd9  formal/W110Whole.olean' | sha256sum --check
+      - name: Check exact Lean sources and audit all theorem dependencies
+        run: python evidence/research/math-fleet/workers/w160/vega16/thirteen/kernel.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w160-vega13-graph-and-kernel
+          path: result
+          if-no-files-found: error
