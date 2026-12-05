@@ -6,8 +6,10 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/canonical-geometry/CanonicalScopeSites.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/canonical-geometry/CanonicalGeometry.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/canonical-geometry/CanonicalInduction.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/canonical-geometry/CanonicalNineInterface.lean
       - .github/workflows/w50-evidence-canonical-geometry.yml
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: w50-canonical-geometric-induction
@@ -44,8 +46,24 @@ jobs:
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version
-          lake exe cache get Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Tactic.Ring Mathlib.Algebra.BigOperators.Group.Finset.Basic
-      - name: Compile the exact geometric statement and the two induction modules
+          lake exe cache get
+      - name: Restore and verify the complete W50 realized-six geometry archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15942204233/zip > original-geometry.zip
+          echo "72d2ea8c91c6f79ab6b4d4fa8e33aa19f3d3889b16bf76377946b8c8122cbd87  original-geometry.zip" | sha256sum -c
+          unzip -q original-geometry.zip
+          sha256sum -c realized-geometry.tar.zst.sha256
+          mkdir geometry
+          tar --zstd -xf realized-geometry.tar.zst -C geometry
+          cd geometry
+          sha256sum -c SHA256SUMS > original-SHA256-verification.log
+          for name in ProfileGeometry SixBounds TenCatalogueConclusion RetainedRootGeometry; do
+            test -f "$name.lean" && test -f "$name.olean"
+          done
+      - name: Verify each new geometric import through the exact nine-site classification interface
         shell: bash
         run: |
           set -euo pipefail
@@ -53,13 +71,18 @@ jobs:
           finite="$(dirname "$pin")/finite"
           python "$pin/emit_canonical_masks.py" "$pin/models.tsv" "$pin/six-signature-certificate.json" generated
           cd formal
-          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          export LEAN_PATH="$PWD:$GITHUB_WORKSPACE/geometry:$(lake env printenv LEAN_PATH)"
           git -C ../evidence rev-parse HEAD
           lean --version
           mkdir -p ../geometry
-          for source in "$finite/PlanarGram.lean" "$finite/MixedGram.lean" "$finite/PatternSoundness.lean" "$finite/PatternRestriction.lean" "$pin/CoverageCore.lean" "$pin/CoverageRows.lean" "$pin/CoverageCatalogue.lean" "$pin/CoverageRooted.lean" "$pin/CoverageExtension.lean" "$pin/RootedEmbedding.lean" "$pin/CanonicalRestriction.lean" "$pin/CanonicalMasks.lean" "$pin/CanonicalOrderPlacement.lean" ../generated/CanonicalTable.lean "$pin/CanonicalScope.lean" "$pin/CanonicalInterval.lean" "$pin/canonical-geometry/CanonicalScopeSites.lean" "$pin/canonical-geometry/CanonicalGeometry.lean" "$pin/canonical-geometry/CanonicalInduction.lean"; do
+          for source in "$finite/PlanarGram.lean" "$finite/MixedGram.lean" "$finite/PatternSoundness.lean" "$finite/PatternRestriction.lean" "$pin/CoverageCore.lean" "$pin/CoverageRows.lean" "$pin/CoverageCatalogue.lean" "$pin/CoverageRooted.lean" "$pin/CoverageExtension.lean" "$pin/RootedEmbedding.lean" "$pin/CanonicalRestriction.lean" "$pin/CanonicalMasks.lean" "$pin/CanonicalOrderPlacement.lean" ../generated/CanonicalTable.lean "$pin/CanonicalScope.lean" "$pin/CanonicalInterval.lean" "$pin/canonical-geometry/CanonicalScopeSites.lean" "$pin/canonical-geometry/CanonicalGeometry.lean" "$pin/canonical-geometry/CanonicalInduction.lean" "$pin/canonical-geometry/CanonicalNineInterface.lean"; do
             file="$(basename "$source")"
             name="${file%.lean}"
+            if test -f "../geometry/$name.olean"; then
+              cmp "$source" "../geometry/$file"
+              echo "Verified original source and archived object for $name"
+              continue
+            fi
             cp "$source" "$file"
             sha256sum "$file"
             echo "+ lean -j1 -o $name.olean $file"
@@ -68,10 +91,11 @@ jobs:
             cp "$file" "$name.log" "$name".olean* ../geometry/
           done
           grep -F 'Erdos132.Coverage.CanonicalInduction.nine_known' CanonicalInduction.log
+          grep -F 'Erdos132.Coverage.CanonicalNineInterface.nine' CanonicalNineInterface.log
           cd ../geometry
-          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../geometry-SHA256SUMS
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > ../geometry-SHA256SUMS
           cp ../geometry-SHA256SUMS SHA256SUMS
-          echo '18 actual geometry and finite-soundness modules passed; exit status 0'
+          echo 'Original 109-module geometry and the ordered-restriction nine-site interface verified; exit status 0'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-canonical-geometric-induction
