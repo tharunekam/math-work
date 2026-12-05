@@ -308,3 +308,6 @@ Submit two exact finite-field arguments to the ordinary pinned Lean compiler. Au
 
 
 An interval second-moment argument gives at least cX/loglog X prime-plus-Catalan targets per large dyadic interval. Uniform no-carry block counts plus Brun–Titchmarsh give at most CX logloglog X/loglog X across [1,X]. The two bounds determine the exponent of loglog X. Together with the finite-prefix density theorem this strengthens the growing lower bound on every Fibonacci index of a positive-density set. Written result, original theorem still open.
+
+
+Submitted the complete 6,286-bit certificate to the pinned ordinary Lean kernel. Eight disjoint shard assignments cover 206 middle elliptic implications; each row carries source, compiled and axiom-audit receipts, with bounded resumable jobs. The first and last elliptic rows are independently rechecked. The final job composes the numeral-indexed implications proving the exact subject prime and the exact registered target has positive count. Neither the conditional nor this concrete witness claims the unrestricted theorem.

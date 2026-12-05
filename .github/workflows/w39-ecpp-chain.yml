@@ -1,0 +1,202 @@
+name: W39 exact 6286-bit ECPP chain and registered witness
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-ecpp-chain.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/chain/launch.json
+  workflow_dispatch:
+    inputs:
+      resume_run:
+        description: Optional prior completed run ID
+        type: string
+        required: false
+      resume_head:
+        description: Reviewed full commit SHA of the prior run
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean
+  GITHUB_TOKEN: ${{ github.token }}
+  INPUT_RESUME_RUN: ${{ inputs.resume_run }}
+  INPUT_RESUME_HEAD: ${{ inputs.resume_head }}
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 37
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/registered-statement.lean
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore pinned Lean and set trusted resume coordinates
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          bash "evidence/$PACKET/chain/runtime.sh"
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          config=json.loads((Path("evidence")/os.environ["PACKET"]/"chain"/"launch.json").read_text())
+          run=os.environ.get("INPUT_RESUME_RUN") or str(config["resume_run"] or "")
+          sha=os.environ.get("INPUT_RESUME_HEAD") or config["resume_head"]
+          if bool(run)!=bool(sha) or (run and (not run.isdecimal() or not re.fullmatch("[0-9a-f]{40}",sha))): raise ValueError("bad resume identifiers")
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              print("RESUME_RUN="+run,file=f);print("RESUME_HEAD="+sha,file=f)
+          PY
+      - name: Authenticate and prepare the supporting proofs
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          packet=evidence/$PACKET
+          mkdir -p results/shared
+          python3 "$packet/chain/fetch.py" checkpoint shared results/shared
+          if ! python3 "$packet/chain/fetch.py" endpoint old-head; then
+            python3 "$packet/full-head/build.py" "$packet/segment-benchmark/head.json" old-head
+          fi
+          cd formal
+          lake env python3 -u "../$packet/chain/prepare.py" "../$packet" ../results/shared ../old-head
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w39-chain-shared-a${{ github.run_attempt }}
+          path: results/shared/
+          retention-days: 90
+          if-no-files-found: warn
+  middle:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/registered-statement.lean
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore pinned Lean and set trusted resume coordinates
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          bash "evidence/$PACKET/chain/runtime.sh"
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          config=json.loads((Path("evidence")/os.environ["PACKET"]/"chain"/"launch.json").read_text())
+          run=os.environ.get("INPUT_RESUME_RUN") or str(config["resume_run"] or "")
+          sha=os.environ.get("INPUT_RESUME_HEAD") or config["resume_head"]
+          if bool(run)!=bool(sha) or (run and (not run.isdecimal() or not re.fullmatch("[0-9a-f]{40}",sha))): raise ValueError("bad resume identifiers")
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              print("RESUME_RUN="+run,file=f);print("RESUME_HEAD="+sha,file=f)
+          PY
+      - name: Authenticate source, common imports and prior checkpoints
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          mkdir -p results/shard
+          python3 "evidence/$PACKET/chain/fetch.py" current shared shared
+          python3 "evidence/$PACKET/chain/fetch.py" checkpoint "shard-$SHARD" results/shard
+      - name: Prove and seal the assigned elliptic rows
+        timeout-minutes: 53
+        run: |
+          set -euo pipefail
+          cd formal
+          packet="../evidence/$PACKET"
+          lake env python3 -u "$packet/chain/shard.py" "$packet" ../shared ../results/shard "$SHARD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w39-chain-shard-${{ matrix.shard }}-a${{ github.run_attempt }}
+          path: results/shard/
+          retention-days: 90
+          if-no-files-found: warn
+  registered:
+    needs: middle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 66
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/registered-statement.lean
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore pinned Lean and set trusted resume coordinates
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          bash "evidence/$PACKET/chain/runtime.sh"
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          config=json.loads((Path("evidence")/os.environ["PACKET"]/"chain"/"launch.json").read_text())
+          run=os.environ.get("INPUT_RESUME_RUN") or str(config["resume_run"] or "")
+          sha=os.environ.get("INPUT_RESUME_HEAD") or config["resume_head"]
+          if bool(run)!=bool(sha) or (run and (not run.isdecimal() or not re.fullmatch("[0-9a-f]{40}",sha))): raise ValueError("bad resume identifiers")
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              print("RESUME_RUN="+run,file=f);print("RESUME_HEAD="+sha,file=f)
+          PY
+      - name: Authenticate and unpack all eight proof archives
+        timeout-minutes: 31
+        run: |
+          set -euo pipefail
+          python3 "evidence/$PACKET/chain/fetch.py" current shared shared
+          for shard in 0 1 2 3 4 5 6 7; do
+            python3 "evidence/$PACKET/chain/fetch.py" current "shard-$shard" "shards/$shard"
+          done
+      - name: Link the closed prime and the registered positive count
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          cd formal
+          packet="../evidence/$PACKET"
+          lake env python3 -u "$packet/chain/final.py" "$packet" ../shared ../shards ../results/final
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w39-chain-final-a${{ github.run_attempt }}
+          path: results/final/
+          retention-days: 90
+          if-no-files-found: warn
