@@ -1,5 +1,13 @@
 # A154258 research checkpoint
 
+## December 5, 16:43 UTC
+
+The second-trillion checker has three independently audited 100-billion-input shards (0f622bcc). Shards 1 and 2 extend the continuous deterministic computation through 1,200,000,000,000. Shard 6 covers 1,500,000,000,001 through 1,600,000,000,000. Each of 120 parity rows reconciles to its expected population with zero missing inputs. The full two-trillion result awaits the other seven shards. The Lean-verified prefix remains one million.
+
+A349661's 3,686-byte shorter proof was merged upstream in 72b0f97d, identified by signed receipt 16481. Main tracking PR [#336](https://github.com/tharunekam/math-work/pull/336) merged; the accepted bytes and reconciliation are archived in 58085df4. The two MathOverflow PRs each merge cleanly by actual three-way Git replay against f1ea29bd. Both await their upstream checker wave. Worker W251 formally released its twice-green submission in 444fc802 for publication. Its submission is being processed. W116 and W241's two residual leaves retain their existing publication paths.
+
+The complete 663-prime catalogue fails to cover either parity (0cfcc607), including all 629 candidate primes of Fibonacci period up to 600 and 34 further primes. The exact unbounded collision classification, with nine small pairs and six surviving exceptional shifts, passed the native Lean kernel at 2f58991b. Exact ordered and distinct-prime counts through one hundred million have independent complete histogram replays (09111de6). Every n from 850942 to one hundred million has at least six distinct primes, and every n from 33064392 has at least seven. Arbitrary bit-layer extraction of pairwise distinct witnesses passed the Lean kernel in ec602882. Runs 47543468892 and 47542707403 check the finite multiplicity and standard-prime collision statements. The fresh square-modulus replay binds 47 successful native modules to their source and output hashes in 1cd33c23. The W47 generation-3 lease was renewed until 18:08:25Z at the complete both-parity result. The unrestricted A154258 theorem remains open.
+
 ## December 5, 16:21 UTC
 
 W154's paired source and reduction are officially signed as 43295 and 43296 in envelope f636d3d47a087f1b5ab75b6f. The authenticated ledger is in c5e7d5f7. The W116 five-file intake and the W241 H3/H4 canonical-parent test remain pending.
