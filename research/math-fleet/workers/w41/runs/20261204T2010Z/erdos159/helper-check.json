@@ -24,7 +24,12 @@
     "LossOrientationCountingAxiomGuard.lean",
     "TwoSupportBudgetAxiomGuard.lean",
     "CrossPairBudgetAxiomGuard.lean",
-    "ZeroSupportReductionAxiomGuard.lean"
+    "ZeroSupportReductionAxiomGuard.lean",
+    "DegreeNormalizationAxiomGuard.lean",
+    "StarPaddingAxiomGuard.lean",
+    "HighDegreeNormalizationAxiomGuard.lean",
+    "CanonicalErdos159R2AxiomGuard.lean",
+    "CanonicalDegreeBridgeAxiomGuard.lean"
   ],
   "compile_modules": [
     "C4IndependentCounting.lean",
@@ -51,7 +56,12 @@
     "C4LossOrientationCounting.lean",
     "C4TwoSupportBudget.lean",
     "C4CrossPairBudget.lean",
-    "C4ZeroSupportReduction.lean"
+    "C4ZeroSupportReduction.lean",
+    "C4DegreeNormalization.lean",
+    "C4StarPadding.lean",
+    "C4HighDegreeNormalization.lean",
+    "CanonicalErdos159R2.lean",
+    "C4CanonicalDegreeBridge.lean"
   ],
   "declarations": [
     "Erdos159Research.cycleFour_contained_of_edges",
@@ -175,7 +185,22 @@
     "Erdos159Research.zeroSupportResidual_independent_card_le",
     "Erdos159Research.zeroSupportResidual_exists_maximum",
     "Erdos159Research.zeroSupportResidual_indepNum",
-    "Erdos159Research.outside_mem_zeroSupportResidual_iff"
+    "Erdos159Research.outside_mem_zeroSupportResidual_iff",
+    "Erdos159DegreeNormalization.compl_clique_card_lt",
+    "Erdos159DegreeNormalization.no_indep_mono",
+    "Erdos159DegreeNormalization.degree_lt_of_triangle_free",
+    "Erdos159DegreeNormalization.doubled_order_bound",
+    "Erdos159DegreeNormalization.uniform_of_low_degree",
+    "Erdos159DegreeNormalization.high_degree_of_low_degree",
+    "Erdos159StarPadding.exists_high_degree_padding",
+    "Erdos159DegreeNormalization.padded_order_bound",
+    "Erdos159DegreeNormalization.uniform_of_high_degree",
+    "Erdos159DegreeNormalization.low_degree_of_high_degree",
+    "Erdos159DegreeNormalization.low_degree_iff_high_degree",
+    "OMA.R_Erdos159_erdos_159_R2.main",
+    "Erdos159CanonicalNormalization.root_of_canonical_low",
+    "Erdos159CanonicalNormalization.root_of_canonical_high",
+    "Erdos159CanonicalNormalization.canonical_degree_cases_iff"
   ],
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
@@ -183,7 +208,7 @@
   "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "schema_version": 1,
-  "scope": "Research counting and exchange helpers only; not a solution of Erdos159.erdos_159",
+  "scope": "Erdos159 research, including the two degree implications into the canonical R2 reduction",
   "sources": [
     {
       "file": "C4IndependentCounting.lean",
@@ -384,6 +409,46 @@
     {
       "file": "ZeroSupportReductionAxiomGuard.lean",
       "sha256": "b0724d6fc15d19504e347e71c9d93ed039c39bf7e39a6910721656ddce097917"
+    },
+    {
+      "file": "C4DegreeNormalization.lean",
+      "sha256": "dd4e6bc307623b65faa61948ef59ca11622e443293f208bae1cc12a26347623a"
+    },
+    {
+      "file": "DegreeNormalizationAxiomGuard.lean",
+      "sha256": "af3cf6a491f0f30683bab27e850038ce6148f6803b83bf4042c3834f7553d58f"
+    },
+    {
+      "file": "C4StarPadding.lean",
+      "sha256": "96e27cc4e226ea32d845d33b6eddcaf876d4216166fd44146c3bbf4b9c472821"
+    },
+    {
+      "file": "StarPaddingAxiomGuard.lean",
+      "sha256": "5011a8ef87bcd3816e75b16a98cc08dbe5580894435d8f5979770084aa41c40b"
+    },
+    {
+      "file": "C4HighDegreeNormalization.lean",
+      "sha256": "9e6bc75dc103b36a72c2b43d3a8e64dbaf3d707c0f20acc3dcf62df7ca900965"
+    },
+    {
+      "file": "HighDegreeNormalizationAxiomGuard.lean",
+      "sha256": "63ec3be19618f41d059e1d66da7f3eccf3ed513b08ca49e6d4aab770713645b6"
+    },
+    {
+      "file": "CanonicalErdos159R2.lean",
+      "sha256": "71faddbaa6ac6190a420efbac0b76c1413de786de76e1b38b00228f951769cae"
+    },
+    {
+      "file": "CanonicalErdos159R2AxiomGuard.lean",
+      "sha256": "49c865afe8d6049125417a70a90656d115cfef3e757f95289b3ddafa9d6da58d"
+    },
+    {
+      "file": "C4CanonicalDegreeBridge.lean",
+      "sha256": "eb6485d8635ad14b0f1d29e93e65990c6d7a50699cb394977417d3198d282858"
+    },
+    {
+      "file": "CanonicalDegreeBridgeAxiomGuard.lean",
+      "sha256": "eceaa4a57d02669aa5ba37c61bfcf64de8f80c3fc29e9cf27042f1cf4084708e"
     }
   ]
 }
