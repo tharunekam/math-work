@@ -6,12 +6,12 @@ public import CubicHoleDensity
 namespace Erdos41.CubicHoleLowerDensity
 open CubicHoleMultiplicative CubicDeletionBox CubicHoleDensity
 
-noncomputable def prefix (A : Nat → Prop) (h T : Nat) : List Nat :=
+noncomputable def upTo (A : Nat → Prop) (h T : Nat) : List Nat :=
   pick (fun k => 1≤k ∧ empty A h k) (List.range (T+1))
 
 theorem prefix_mem {A : Nat → Prop} {h T k : Nat} :
-    k∈prefix A h T ↔ 1≤k ∧ k≤T ∧ empty A h k := by
-  rw [prefix,pick_mem,List.mem_range]
+    k∈upTo A h T ↔ 1≤k ∧ k≤T ∧ empty A h k := by
+  rw [upTo,pick_mem,List.mem_range]
   omega
 
 theorem factor_pos (h : Nat) : 0<factor h :=
@@ -21,7 +21,7 @@ theorem factor_pos (h : Nat) : 0<factor h :=
 /-- Uniform positive lower density of starts of runs of h empty consecutive
 cubic intervals, in the finite all-large-T formulation with explicit constants. -/
 theorem lower_density (A : Nat → Prop) (valid : ListTripleBridge.Unique A) {h T : Nat} (hp : 0<h)
-    (late : 2*factor h≤T) : T≤(2*factor h*cost h)*(prefix A h T).length := by
+    (late : 2*factor h≤T) : T≤(2*factor h*cost h)*(upTo A h T).length := by
   let F := factor h
   let M := T/F
   have fp : 0<F := factor_pos h
@@ -33,7 +33,7 @@ theorem lower_density (A : Nat → Prop) (valid : ListTripleBridge.Unique A) {h 
   have inside : F*M≤T := by omega
   have approx : T≤(2*F)*M := by rw [Nat.mul_assoc]; omega
   have nd : (starts A h M).Nodup := pick_nodup _ List.nodup_range
-  have sub : starts A h M ⊆ prefix A h T := by
+  have sub : starts A h M ⊆ upTo A h T := by
     intro k hk
     obtain ⟨above,below,clear⟩ := starts_mem.mp hk
     exact prefix_mem.mpr ⟨by omega,Nat.le_trans below inside,clear⟩
