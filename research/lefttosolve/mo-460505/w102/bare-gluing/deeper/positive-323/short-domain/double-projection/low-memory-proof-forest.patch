@@ -1,0 +1,62 @@
+--- project-double-incidences.cpp
++++ project-double-incidences.cpp
+@@ -13,6 +13,8 @@
+ #include <map>
+ #include <numeric>
+ #include <queue>
++#include <cstdio>
++#include <unordered_map>
+ #include <set>
+ #include <stdexcept>
+ #include <string>
+@@ -57,7 +59,8 @@
+  UF global(V);long long merges=0;
+  const bool trace=getenv("W102_TRACE")!=nullptr;
+  struct Edge{int i,j,line,kind;array<int,6> data;int next[2];};
+- vector<Edge> edges;Vec head(trace?V:0,-1);
++ FILE* forest=trace?tmpfile():nullptr;
++ if(trace&&!forest)throw runtime_error("cannot create scratch forest");
+  int line=-1,kind=-1;vector<int> context;bool literal=false;
+  auto merge=[&](int i,int j){
+   int a=K[i],b=K[j];
+@@ -68,9 +71,9 @@
+   if(global.join(a,b)){
+    merges++;
+    if(trace){
+-    Edge e{i,j,line,kind,{}, {head[a],head[b]}};
++    Edge e{i,j,line,kind,{}, {-1,-1}};
+     copy(context.begin(),context.end(),e.data.begin());
+-    head[a]=head[b]=(int)edges.size();edges.push_back(e);
++    if(fwrite(&e,sizeof(e),1,forest)!=1)throw runtime_error("write forest");
+    }
+   }
+  };
+@@ -111,16 +114,25 @@
+  vector<uint8_t> status(V);
+  for(int i=0;i<V;i++)if(physical[i])status[global.root(K[i])]|=physical[i];
+  int conflict=-1;for(int i=0;i<V;i++)if(status[i]==3){conflict=i;break;}
++ if(conflict<0&&forest){fclose(forest);forest=nullptr;}
+  if(conflict>=0){
+   if(trace){
+-   Vec prev(V,-1);queue<int> todo;
+-   for(int i=0;i<V;i++)if(head[i]>=0&&prior[i]==1){prev[i]=-2;todo.push(i);}
++   vector<Edge> edges;unordered_map<int,int> head,prev;queue<int> todo;
++   auto lookup=[](const auto& map,int i){auto p=map.find(i);return p==map.end()?-1:p->second;};
++   rewind(forest);Edge entry;
++   while(fread(&entry,sizeof(entry),1,forest)==1){
++    int a=K[entry.i],b=K[entry.j];if(global.root(a)!=conflict)continue;
++    entry.next[0]=lookup(head,a);entry.next[1]=lookup(head,b);
++    head[a]=head[b]=edges.size();edges.push_back(entry);
++   }
++   if(ferror(forest))throw runtime_error("read forest");fclose(forest);forest=nullptr;
++   for(const auto& [i,e]:head)if(prior[i]==1){prev[i]=-2;todo.push(i);}
+    int end=-1;
+    while(!todo.empty()&&end<0){
+     int a=todo.front();todo.pop();
+     for(int e=head[a];e>=0;){
+      const auto& h=edges[e];int side=K[h.i]==a?0:1,b=K[side?h.i:h.j];
+-     if(prev[b]==-1){prev[b]=e;todo.push(b);if(prior[b]==2){end=b;break;}}
++     if(lookup(prev,b)==-1){prev[b]=e;todo.push(b);if(prior[b]==2){end=b;break;}}
+      e=h.next[side];
+     }
+    }
