@@ -32,10 +32,14 @@ struct Negative { std::vector<int> lits; int w0=0,w1=1; };
 
 
 std::ofstream proof("hitting-certificate.bin",std::ios::binary);
+#ifndef W117_PROOF_WORD_LIMIT
+#define W117_PROOF_WORD_LIMIT 3000000
+#endif
+constexpr unsigned proof_word_limit = W117_PROOF_WORD_LIMIT;
 unsigned proof_words=0;
 void write_step(int edge) {
-  if(++proof_words>3000000) throw std::length_error("bounded proof output exceeded");
   if(edge<0)return;
+  ++proof_words;
   unsigned id=edge+1;
   proof.put(char(id&255));proof.put(char(id>>8));
 }
@@ -140,7 +144,14 @@ class Search {
     if((calls%1024==0) && elapsed()>=max_sec) {dump_frontier();timeout=true;return false;}
     int edge,size;
     for (;;) {
-      edge=minimum(s,size);write_step(edge);
+      edge=minimum(s,size);
+      if(edge>=0 && proof_words>=proof_word_limit) {
+        dump_frontier();
+        timeout=true;
+        std::cout<<"bounded proof output limit "<<proof_word_limit<<" words\n";
+        return false;
+      }
+      write_step(edge);
       if (edge<0) {verify_model(s.red);std::cout<<"model red";s.red.each([](int v){std::cout<<" "<<v+1;});std::cout<<"\n";return true;}
       if (!size) {++killed;return false;}
       if (size!=1) break;
