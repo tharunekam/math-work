@@ -6,7 +6,7 @@ namespace Erdos132.ShortPopular
 
 open Finset
 open OMA.S_erdos_132 (pairMultiplicity rareDistances)
-open OMA.R_erdos_132_R2 (card_sub_two_le_two_mul_sq dist_pos_of_mem_image)
+open OMA.R_erdos_132_R2 (card_sub_two_le_two_mul_sq multiplicity_pos)
 open scoped Classical
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
@@ -33,7 +33,7 @@ theorem cluster (A S : Finset Plane) (t : ℝ) (inside : S ⊆ A)
       have realized : dist x y ∈ A.offDiag.image (fun p => dist p.1 p.2) :=
         mem_image.mpr ⟨(x,y),mem_offDiag.mpr ⟨inside hx,inside hy,ne⟩,rfl⟩
       by_cases few : pairMultiplicity A (dist x y) ≤ A.card
-      · exact mem_union_left _ (mem_filter.mpr ⟨realized,dist_pos_of_mem_image realized,few⟩)
+      · exact mem_union_left _ (mem_filter.mpr ⟨realized,multiplicity_pos realized,few⟩)
       · exact mem_union_right _ (mem_filter.mpr ⟨realized,small x hx y hy,lt_of_not_ge few⟩)
     have size := (card_le_card subset).trans (card_union_le _ _)
     have square := Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left size 2)
