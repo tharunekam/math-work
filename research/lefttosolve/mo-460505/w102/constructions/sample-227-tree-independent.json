@@ -1,0 +1,106 @@
+{
+  "problem": "mo-460505",
+  "scope": "The fixed two-host prefix of sample 227 in the 2,187-point elementary-abelian construction.",
+  "input_revision": "b64214ec2bc8459016e98b38bdd3a4be5cb333ce",
+  "verifier_commit": "890ef47865c87f41ab19fbacf38ab3d71b38dd0f",
+  "verifier": "verify-sample-227-tree.mjs",
+  "verification_method": "Executed the independent ECMAScript verification core in V8 with all 12 repository inputs verified by their immutable Git blob IDs. Recovered every admissible signed assignment on each selected orbit, checked exact parent and child labels, and repeatedly applied prescribed joins to construct 28 distinct points for each direct triangle row.",
+  "reproduce": "node verify-sample-227-tree.mjs",
+  "nodes": [
+    {
+      "certificate": "sample-227-orbit-11-complete.json",
+      "orbit": 11,
+      "signed_placements": 2868,
+      "direct_triangle_contradictions": 2727,
+      "other_recorded_rejections": 136,
+      "children": 5
+    },
+    {
+      "certificate": "sample-227-orbit-5-complete.json",
+      "orbit": 5,
+      "signed_placements": 2056,
+      "direct_triangle_contradictions": 2034,
+      "other_recorded_rejections": 19,
+      "children": 3
+    },
+    {
+      "certificate": "sample-227-orbit-11-complete-child-02.json",
+      "orbit": 31,
+      "signed_placements": 1920,
+      "direct_triangle_contradictions": 1910,
+      "other_recorded_rejections": 10,
+      "children": 0
+    },
+    {
+      "certificate": "sample-227-orbit-11-complete-child-03.json",
+      "orbit": 24,
+      "signed_placements": 1844,
+      "direct_triangle_contradictions": 1836,
+      "other_recorded_rejections": 8,
+      "children": 0
+    },
+    {
+      "certificate": "sample-227-third-choice-4-complete.json",
+      "orbit": 24,
+      "signed_placements": 1844,
+      "direct_triangle_contradictions": 1838,
+      "other_recorded_rejections": 6,
+      "children": 0
+    },
+    {
+      "certificate": "sample-227-third-choice-5-complete.json",
+      "orbit": 13,
+      "signed_placements": 2412,
+      "direct_triangle_contradictions": 2397,
+      "other_recorded_rejections": 15,
+      "children": 0
+    },
+    {
+      "certificate": "sample-227-depth-5.json",
+      "orbit": 30,
+      "signed_placements": 992,
+      "direct_triangle_contradictions": 992,
+      "other_recorded_rejections": 0,
+      "children": 0
+    },
+    {
+      "certificate": "sample-227-choice-2-exclusion.json",
+      "orbit": 30,
+      "signed_placements": 992,
+      "direct_triangle_contradictions": 992,
+      "other_recorded_rejections": 0,
+      "children": 0
+    },
+    {
+      "certificate": "sample-227-choice-3-exclusion.json",
+      "orbit": 30,
+      "signed_placements": 1032,
+      "direct_triangle_contradictions": 1032,
+      "other_recorded_rejections": 0,
+      "children": 0
+    }
+  ],
+  "signed_placements": 15960,
+  "direct_28_point_contradictions": 15758,
+  "other_recorded_rejections": 194,
+  "linked_children": 8,
+  "negative_tests": [
+    "A corrupted seed with repeated point labels caused 'Invalid triangle seed'.",
+    "Removing the last placement at the root caused 'Incomplete node coverage'."
+  ],
+  "remaining_scope": "The 194 other rejections rely on the original C++ plane/host consistency checks. The eight surviving rows are internal edges and all eight lead to verified child domains. No ambient model or proof of the registered existence theorem is claimed.",
+  "input_git_blobs": {
+    "rigid-bose-screen.json": "5ef40b2fcd50d12856f7ec68df99b7134bb1e2ce",
+    "k10-factorizations.txt": "f9b1dadfe373c8fd647d8b585bf8b5641dfd642f",
+    "sample-227-two-hosts.json": "0285ec4297d22e2467a57b3b193721499359d38e",
+    "sample-227-orbit-11-complete.json": "92574a0fe38764ce6925134fd43cc6eed363409b",
+    "sample-227-orbit-5-complete.json": "1dbcb3e65540f30d0d1f618a78b0c1b448bb81cc",
+    "sample-227-orbit-11-complete-child-02.json": "166eb3d6aefb78fc4751e905f555ff38ce656ceb",
+    "sample-227-orbit-11-complete-child-03.json": "2e27669e7e33133b6d2045d9dd1441b294c73b5b",
+    "sample-227-third-choice-4-complete.json": "bbee1fb4bcbd0567a57d8f24a3d0386f4dcbaa74",
+    "sample-227-third-choice-5-complete.json": "cd21e36fe44a48e837d88fd9e8867da18e5a1914",
+    "sample-227-depth-5.json": "b683fd1f2dd4d904028146eed5ddc951d1a4ab87",
+    "sample-227-choice-2-exclusion.json": "36375b5d177fab57b502d03d05915828644aaabe",
+    "sample-227-choice-3-exclusion.json": "e0692f8a2e096ac8761a27aabdb5c2968609e0e1"
+  }
+}
