@@ -31,8 +31,7 @@ theorem two_rare (A : Finset Plane) (symm : ClosedUnderNeg A) (m : ℕ)
   obtain ⟨one,rest⟩ := Erdos132.FrequencyBudget.even_saturated_counts A m
     (by omega) num (by
       refine Eq.trans (congrArg Finset.card ?_) spectrum
-      ext t
-      simp only [D,mem_image,mem_offDiag]) d hd (by omega)
+      exact Finset.ext (fun t => by simp only [D,mem_image,mem_offDiag])) d hd (by omega)
   have all : AllAntipodal A := by
     intro x hx y hy diff
     have realized : dist x y ∈ A.offDiag.image (fun p => dist p.1 p.2) :=
