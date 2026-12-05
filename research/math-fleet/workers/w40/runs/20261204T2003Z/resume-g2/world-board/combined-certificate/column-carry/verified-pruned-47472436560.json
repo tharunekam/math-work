@@ -1,0 +1,294 @@
+{
+  "head": "429b48b1b3526f48e01d0afd8cab50a83161b45f",
+  "run_id": 47472436560,
+  "job_id": 145523962344,
+  "conclusion": "success",
+  "artifact": {
+    "id": 15911519034,
+    "name": "w40-column-carry-47472436560",
+    "digest": "sha256:0984376cceaee46751631b5a4e55c7c1f2a4ba0aa6ca974da613e5b4a3888f32",
+    "bytes": 3338758
+  },
+  "verification": {
+    "candidate_sha256": "6b0fab7bdc91841539cc22f3f4564be4a537b9fb66824adea6ab962a23373bc7",
+    "candidate_bytes": 384714,
+    "total_stages": 220,
+    "representation": "pruned trie",
+    "git_head": "429b48b1b3526f48e01d0afd8cab50a83161b45f",
+    "workflow_run": "47472436560",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "archives": {
+      "15911138037": {
+        "run": 47470385112,
+        "sha256": "b219eef8e541e3ce68731283cb2e275f835088845d028c551c6b3fec7c45d9f0",
+        "bytes": 31202281
+      },
+      "15910664486": {
+        "run": 47470724815,
+        "sha256": "a169763e49549254710e2db9c2fa0b441cb2cececf15009756fc9cf84f726e16",
+        "bytes": 1585813
+      }
+    },
+    "combined_object_sha256": "8bf5b8b9f9aec329a4f64d7a9d5e334ed2c2306ff40d6635edc816ced08bd2c6",
+    "records": {
+      "PrunedCarry": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "-o",
+          "PrunedCarry.olean",
+          "PrunedCarry.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.4,
+        "peak_rss_kib": 606968,
+        "stdout": "'W40PrunedCarry.restore_difference' depends on axioms: [propext]\n'W40PrunedCarry.replay_changes' depends on axioms: [propext]\n'W40PrunedCarry.carry' depends on axioms: [propext, Quot.sound]\n",
+        "stderr": "",
+        "source_sha256": "73e36d3fb73b5a037bbe0aed5280a8287ffd160ecd6a2df7cde13744244ccfd5",
+        "object_sha256": "a373744c009cfacf6b26a2680d7fb9767bd20616672b978e13acc44bb5f17b02",
+        "object_bytes": 414368
+      },
+      "Full1": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "-o",
+          "Full1.olean",
+          "Full1.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.397,
+        "peak_rss_kib": 1051836,
+        "stdout": "",
+        "stderr": "",
+        "source_sha256": "b65ef797eea14f07e352ccd6fcfe742a8e2719530c704b310b13f6c3c9f095ea",
+        "object_sha256": "f1c749d5153e7d3c901d3257e9971c843006cf82b6ceaa60a8cff45dc56e840f",
+        "object_bytes": 2914352
+      },
+      "Delta1": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "-o",
+          "Delta1.olean",
+          "Delta1.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.659,
+        "peak_rss_kib": 1079452,
+        "stdout": "'W40DeltaStages.s1' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "source_sha256": "3a039cddfaaa7d0fa8cd6520bef1fae319429d5920db3c13fc3132b770f7a766",
+        "object_sha256": "32a0c627aff1fa9d5d79c02df44d35b6c05f17209c053e6f93afd9bfe53f7e0a",
+        "object_bytes": 1821008
+      },
+      "Eq1": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "-o",
+          "Eq1.olean",
+          "Eq1.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.438,
+        "peak_rss_kib": 1192884,
+        "stdout": "'W40DeltaStages.e1' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "source_sha256": "7d69f51d84784d9d193274e4bfcfc6134b5842654904797d7f7aaaea83c94ccd",
+        "object_sha256": "c8596dc1ae9dca2d3be29198f65cb7cadc3f8edb34ec563313cbe17201125aae",
+        "object_bytes": 13408
+      },
+      "Stats1": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "--run",
+          "Stats1.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.229,
+        "peak_rss_kib": 593348,
+        "stdout": "stage=1 rows=240 patch_values=244 distinct_changed_columns=244\n",
+        "stderr": "",
+        "source_sha256": "b78e03aa0d6f85481863c8b1a87db8b52e3bf8b5b722a3ac5e5c9d6e8f931d91",
+        "object_sha256": null,
+        "object_bytes": null
+      },
+      "Full2": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "-o",
+          "Full2.olean",
+          "Full2.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.817,
+        "peak_rss_kib": 1085760,
+        "stdout": "",
+        "stderr": "",
+        "source_sha256": "458fe5ffdf247c92b5c316304916355c6dcda9ae1caf9a9648f49ce0650998e9",
+        "object_sha256": "26864a80333f2270c7f5c452f51904a6474a155341cfe61887910cac108f65ff",
+        "object_bytes": 3032968
+      },
+      "Delta2": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "-o",
+          "Delta2.olean",
+          "Delta2.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.03,
+        "peak_rss_kib": 1123692,
+        "stdout": "'W40DeltaStages.s2' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "source_sha256": "04f021766d96a456b0b8aa861403f808d5a62076c6f81323c1a25d69c0027e39",
+        "object_sha256": "dbc3c37e6f3e94ae125fd696c89cb4c65286775fb6cb1482ec08a6b7d7e163b6",
+        "object_bytes": 1720216
+      },
+      "Eq2": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "-o",
+          "Eq2.olean",
+          "Eq2.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.55,
+        "peak_rss_kib": 1237892,
+        "stdout": "'W40DeltaStages.e2' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "source_sha256": "41d78fc2ee5c6be84ee0746ab5a7a4d71fe75f2aa3e5908d82a964c38e7fc89a",
+        "object_sha256": "aaa263c5fcd47a37e87071780221b47c063315843d2cabc5e13ea60c53f46278",
+        "object_bytes": 14264
+      },
+      "Stats2": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "--run",
+          "Stats2.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.227,
+        "peak_rss_kib": 594268,
+        "stdout": "stage=2 rows=240 patch_values=221 distinct_changed_columns=221\n",
+        "stderr": "",
+        "source_sha256": "66c2694b2691e49394783195590fe6fb05cb7892d806f06eb69b681e3c09f357",
+        "object_sha256": null,
+        "object_bytes": null
+      },
+      "Full3": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "-o",
+          "Full3.olean",
+          "Full3.lean"
+        ],
+        "exit": 0,
+        "seconds": 5.728,
+        "peak_rss_kib": 1095184,
+        "stdout": "",
+        "stderr": "",
+        "source_sha256": "2af7b074718a663378414dde464b2d74b4346bb7ff475bf12ba1e6a18ce75cdf",
+        "object_sha256": "7f1b15c92cb0fdb463b4666160d559855f252360422a35a39a3ab56c0080d080",
+        "object_bytes": 3109424
+      },
+      "Delta3": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "-o",
+          "Delta3.olean",
+          "Delta3.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.849,
+        "peak_rss_kib": 1145600,
+        "stdout": "'W40DeltaStages.s3' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "source_sha256": "efe25f9b181ab84e2fec9b50d0deb61775ef5ea1cc1571da3b67a167658b80b1",
+        "object_sha256": "f10bdd623390b5ac37346715e6364b2ed962b75653928322ce51163e146da4ae",
+        "object_bytes": 1894712
+      },
+      "Eq3": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "-o",
+          "Eq3.olean",
+          "Eq3.lean"
+        ],
+        "exit": 0,
+        "seconds": 6.598,
+        "peak_rss_kib": 1254852,
+        "stdout": "'W40DeltaStages.e3' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "source_sha256": "bda5679b5f35fb2c1ff26de5852970681f7fc0a3f1ed30f4535181b8ade05018",
+        "object_sha256": "8cfd546a0b86b15e2aaa09421661ab72d73ff94af1494e676e3dfa878f8b22cc",
+        "object_bytes": 14400
+      },
+      "Stats3": {
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-s",
+          "131072",
+          "--run",
+          "Stats3.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.272,
+        "peak_rss_kib": 595144,
+        "stdout": "stage=3 rows=240 patch_values=243 distinct_changed_columns=243\n",
+        "stderr": "",
+        "source_sha256": "07f246537521b5c78220a396a9d60f94b10971d1de7b38945150d3ceeeeb27f9",
+        "object_sha256": null,
+        "object_bytes": null
+      }
+    }
+  },
+  "scope": "Ordinary Lean checks restoration as exact structural equality for every pair of tries and the full Board. The sparse stage applies the original unmodified geometric sweep. Each first-three state is separately proved equal to the physical 220-stage candidate and checked by counting its changed values across all 2080 signed columns. Timings are single-run comparisons on one GitHub Actions runner."
+}
