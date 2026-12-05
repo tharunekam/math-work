@@ -14,8 +14,7 @@ here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here.parent))
 from plan import period
 from run import run
-sys.path.insert(0,str(here.parent/'selected-factors'))
-from fixed_checks import compressed_column,pairs
+from samples import compressed_column, pairs
 
 
 def result(line):
