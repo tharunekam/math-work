@@ -91,4 +91,51 @@ theorem strip_endpoint_balance {ι : Type*} (K : Finset ι) (lo hi : ι → ℕ)
     sub_self, mul_zero] at ht
   omega
 
+private theorem endpoint_exists_iff {ι : Type*} (K : Finset ι) (lo hi : ι → ℕ) (v : ℕ)
+    (counts : (K.filter fun i => hi i = v).card = (K.filter fun i => lo i = v).card) :
+    (∃ i ∈ K, hi i = v) ↔ (∃ i ∈ K, lo i = v) := by
+  have test (f : ι → ℕ) : (∃ i ∈ K, f i = v) ↔ 0 < (K.filter fun i => f i = v).card := by
+    simp only [Finset.card_pos, Finset.Nonempty, Finset.mem_filter]
+  rw [test hi, test lo, counts]
+
+/-- Every tile can be reached from the bottom; at an interior lower endpoint
+choose a terminating tile and recurse at its strictly smaller lower endpoint. -/
+private theorem strip_prefixes {ι : Type*} (K : Finset ι) (lo hi : ι → ℕ) (H : ℕ)
+    (hbounds : ∀ i ∈ K, lo i < hi i ∧ hi i ≤ H)
+    (balance : ∀ v, 0 < v → v < H → ((∃ i ∈ K, hi i = v) ↔ (∃ i ∈ K, lo i = v))) :
+    ∀ v, (∃ i ∈ K, lo i = v) → ∃ m, StripPath K lo hi 0 v m := by
+  intro v
+  induction v using Nat.strong_induction_on with
+  | h v ih =>
+    rintro ⟨i, hiK, hlo⟩
+    by_cases hz : v = 0
+    · rw [hz]
+      exact ⟨0, .stop 0⟩
+    obtain ⟨hlt, hle⟩ := hbounds i hiK
+    obtain ⟨j, hjK, htop⟩ := (balance v (Nat.pos_of_ne_zero hz) (by omega)).2 ⟨i, hiK, hlo⟩
+    have smaller : lo j < v := by simpa only [← htop] using (hbounds j hjK).1
+    obtain ⟨m, p⟩ := ih (lo j) smaller ⟨j, hjK, rfl⟩
+    exact ⟨m + 1, by simpa only [htop] using p.append (StripPath.single hjK)⟩
+
+/-- Dually, a terminating tile can be continued to the top. The remaining
+height decreases strictly whenever a successor is chosen. -/
+private theorem strip_suffixes {ι : Type*} (K : Finset ι) (lo hi : ι → ℕ) (H : ℕ)
+    (hbounds : ∀ i ∈ K, lo i < hi i ∧ hi i ≤ H)
+    (balance : ∀ v, 0 < v → v < H → ((∃ i ∈ K, hi i = v) ↔ (∃ i ∈ K, lo i = v))) :
+    ∀ v, (∃ i ∈ K, hi i = v) → ∃ m, StripPath K lo hi v H m := by
+  suffices aux : ∀ d v, H - v = d → (∃ i ∈ K, hi i = v) → ∃ m, StripPath K lo hi v H m by
+    exact fun v hv => aux (H - v) v rfl hv
+  intro d
+  induction d using Nat.strong_induction_on with
+  | h d ih =>
+    rintro v hd ⟨i, hiK, htop⟩
+    by_cases hH : v = H
+    · rw [hH]
+      exact ⟨0, .stop H⟩
+    obtain ⟨hlt, hle⟩ := hbounds i hiK
+    obtain ⟨j, hjK, hlo⟩ := (balance v (by omega) (by omega)).1 ⟨i, hiK, htop⟩
+    obtain ⟨hjl, hjh⟩ := hbounds j hjK
+    obtain ⟨m, p⟩ := ih (H - hi j) (by omega) (hi j) rfl ⟨j, hjK, rfl⟩
+    exact ⟨m + 1, by simpa only [hlo] using StripPath.step hjK p⟩
+
 end OblongPacking
