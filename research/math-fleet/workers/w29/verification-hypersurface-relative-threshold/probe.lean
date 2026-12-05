@@ -5680,8 +5680,8 @@ theorem hypersurface_hom_relation (P : Polynomial (MvPolynomial ι k))
   rw [hcoeff]
   change Polynomial.eval₂ (φ.toRingHom.comp (AdjoinRoot.of P))
     (φ (AdjoinRoot.root P)) P = 0
-  rw [← Polynomial.hom_eval₂]
-  simp
+  exact (Polynomial.hom_eval₂ P (AdjoinRoot.of P) φ.toRingHom
+    (AdjoinRoot.root P)).symm.trans (by rw [AdjoinRoot.eval₂_root, map_zero])
 
 /-- Actual algebra maps from the hypersurface quotient correspond bijectively
 to its full coordinate/root zero set. No field-size or smoothness assumption is needed. -/
@@ -5697,14 +5697,24 @@ noncomputable def hypersurface_hom_equiv_zeroSet
     apply AdjoinRoot.algHom_ext'
     · apply MvPolynomial.algHom_ext
       intro i
+      change Polynomial.eval₂
+        (MvPolynomial.aeval (fun j => φ (AdjoinRoot.of P (MvPolynomial.X j)))).toRingHom
+        (φ (AdjoinRoot.root P)) (C (MvPolynomial.X i)) =
+          φ (AdjoinRoot.of P (MvPolynomial.X i))
       simp
-    · simp
+    · change Polynomial.eval₂
+        (MvPolynomial.aeval (fun j => φ (AdjoinRoot.of P (MvPolynomial.X j)))).toRingHom
+        (φ (AdjoinRoot.root P)) X = φ (AdjoinRoot.root P)
+      rw [Polynomial.eval₂_X]
   right_inv xy := by
     apply Subtype.ext
     apply Prod.ext
     · funext i
+      change Polynomial.eval₂ (MvPolynomial.aeval xy.1.1).toRingHom
+        xy.1.2 (C (MvPolynomial.X i)) = xy.1.1 i
       simp
-    · simp
+    · change Polynomial.eval₂ (MvPolynomial.aeval xy.1.1).toRingHom xy.1.2 X = xy.1.2
+      rw [Polynomial.eval₂_X]
 
 /-- The coordinate count used by the line-incidence estimate is exactly the
 field-valued algebra-hom count of the affine hypersurface. -/
@@ -5795,7 +5805,7 @@ theorem exists_monic_quotient_point_threshold_of_generic_plane
   let Xp : Fin n → Fin 3 → D := fun i j => MvPolynomial.X (i, j)
   have hmap (i : Fin n) (j : Fin 3) : algebraMap D E (Xp i j) = p i j := by
     change ev (MvPolynomial.X (i, j)) = _
-    simp [ev]
+    exact MvPolynomial.aeval_X (fun q : Fin n × Fin 3 => p q.1 q.2) (i, j)
   have hgeneric : (fun i j => algebraMap D E (Xp i j)) = p :=
     funext fun i => funext (hmap i)
   obtain ⟨B, hB, d, hspecial⟩ :=
@@ -5806,7 +5816,7 @@ theorem exists_monic_quotient_point_threshold_of_generic_plane
   let v := scaledParameterVector (c, a, b)
   let φ : D →ₐ[k] F := MvPolynomial.aeval v
   have hφ (i : Fin n) (j : Fin 3) : φ (Xp i j) = v (i, j) := by
-    simp [φ, Xp]
+    exact MvPolynomial.aeval_X v (i, j)
   have hden (i : Fin n) : φ (Xp i 0) ≠ 0 := by
     rw [hφ]
     simpa [v, scaledParameterVector] using (c i).ne_zero
