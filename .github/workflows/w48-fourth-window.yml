@@ -1,0 +1,90 @@
+name: W48 finite fourfold rational-power window
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - '.github/workflows/w48-fourth-window.yml'
+      - 'research/lefttosolve/Erdos41.erdos_41/split_fourth_decoder.py'
+      - 'research/lefttosolve/Erdos41.erdos_41/check_fourth_window.py'
+permissions:
+  contents: write
+concurrency:
+  group: w48-fourth-window
+  cancel-in-progress: false
+env:
+  GIT_AUTHOR_NAME: w48 fourfold window verifier
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: w48 fourfold window verifier
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+jobs:
+  blocks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install the pinned compiler
+        id: prepare
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          stage="$RUNNER_TEMP/w48-three-halves-fourfold"
+          mkdir -p "$stage"
+          echo leanprover/lean4:v4.33.1 > "$stage/lean-toolchain"
+          leanbin=$(cd "$stage" && elan which lean)
+          version=$("$leanbin" --version)
+          echo "$version"
+          case "$version" in *'819816b2e0a3bf405af45ae5c7af2491d8f5bee6'*) ;; *) exit 1;; esac
+          echo "LEAN_BIN=$leanbin" >> "$GITHUB_ENV"
+          echo "STAGE=$stage" >> "$GITHUB_ENV"
+          echo "LEAN_PATH=$stage" >> "$GITHUB_ENV"
+          echo "PINNED_VERSION=$version" >> "$GITHUB_ENV"
+      - name: Check a disjoint residue class of first indices
+        run: python research/lefttosolve/Erdos41.erdos_41/check_fourth_window.py ${{ matrix.shard }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: first-indices-${{ matrix.shard }}
+          path: ${{ env.STAGE }}/block-certificate
+          if-no-files-found: error
+          retention-days: 7
+  combine:
+    needs: blocks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install the pinned compiler
+        id: prepare
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          stage="$RUNNER_TEMP/w48-three-halves-fourfold"
+          mkdir -p "$stage"
+          echo leanprover/lean4:v4.33.1 > "$stage/lean-toolchain"
+          leanbin=$(cd "$stage" && elan which lean)
+          version=$("$leanbin" --version)
+          echo "$version"
+          case "$version" in *'819816b2e0a3bf405af45ae5c7af2491d8f5bee6'*) ;; *) exit 1;; esac
+          echo "LEAN_BIN=$leanbin" >> "$GITHUB_ENV"
+          echo "STAGE=$stage" >> "$GITHUB_ENV"
+          echo "LEAN_PATH=$stage" >> "$GITHUB_ENV"
+          echo "PINNED_VERSION=$version" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: first-indices-*
+          merge-multiple: true
+          path: fourfold-artifacts
+      - name: Verify all first-index blocks together and persist the receipt
+        run: python research/lefttosolve/Erdos41.erdos_41/check_fourth_window.py tally fourfold-artifacts
