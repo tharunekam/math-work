@@ -1,0 +1,75 @@
+{
+  "schema": "w67-erdos712-native-order19-upper574-final-dual-implementation-v1",
+  "theorem": "Assuming the cited finite extremal cardinalities and the published complete catalogues of 2,028 order-17 maxima and 16 order-18 maxima, the tetrahedron-free triple-system extremal number at order 19 lies in [573,574].",
+  "scope": "A finite catalog-dependent native verification. No inference about all orders or the exact asymptotic value is made. The historical Markström table records an unknown at order 19; no assertion of literature priority.",
+  "argument": [
+    "If a 19-vertex family has at least 575 edges, thin to 575. Its 19 deletion sizes sum to 16·575=9200. Since 19·484=9196 and ex18=486, its largest deletion has size 485 or 486.",
+    "A size-486 deletion is one of the 16 published maxima. A 575-edge extension needs 89 pairs in its new link. The per-parent exact nonnegative subset duals bound all sixteen link sizes by 88.",
+    "With maximum deletion 485 every vertex has degree ≥90. The sum of the excesses over 90 is 3·575−19·90=15, so at least four vertices have degree 90. Deleting any two of them glues two 485-edge parents along their common 17-vertex core.",
+    "Every 485-edge 18-point parent similarly has at least three degree-80 vertices (ex17=405 and total excess 15), so it glues two of the 2,028 published 405-edge parents along a 16-vertex core. For a common core K and two link graphs P,Q, the shared-neighbour set C has |C|=M−2m+|K| and must be independent in P∩Q. Conversely, this condition exactly excludes tetrahedra that use both new vertices.",
+    "All 34,476 marked deletions of the original parents, grouped in 11,119 cores, yield precisely 823 isomorphism classes at size 485. All 14,814 marked deletions of these 823 classes, grouped in 7,115 cores, yield zero at size 575. Nauty and independently coded BLISS runs agree on each of the 823 intermediate classes and the final absence.",
+    "The standard cyclic construction in parts (6,6,7) is tetrahedron-free with 6·6·7 + C(6,2)·6 + C(6,2)·7 + C(7,2)·6=573 edges."
+  ],
+  "historic_inputs": {
+    "ordinary_covering_data": "http://abel.math.umu.se/~klasm/Data/hypergraphs/coveringdesign.html",
+    "historical_source_inspection": "5d671e796080a0a7fe405525e6e637366b398062",
+    "order17_masks_gz": "b504d325515997f23f0e968ac24de0df68562e79",
+    "order18_maxima_and_matching": "8f9d2befc450889e320beaf49d9d0796bf5b4be2",
+    "all_16_one_link_integer_duals": "9ebc2bcb3951a534b4eb01ebc59faf9fcc2f04da",
+    "independent_16_integer_duals": "bf3ed25c01b25b461b003f79b69adad830d0ba41"
+  },
+  "primary": {
+    "math_and_sources": "18b8dd62e0b4988bf8d49c2686e6d0f1958cd642",
+    "n17_marking": "695d78eda04d8fa6576ce6856ee5cae95436cd3d",
+    "n18_485_roster_gz": "263470ef8d81a4399c1f280f2994a9ce19b49e9b",
+    "roster_encoding": "823 ascending mask integers, each 102 bytes little-endian. Uncompressed SHA256 c8d03e2005eed1fcc5617f7c6305da317696f1e072eac743dc8cdcba59426257.",
+    "positive_lifts_and_permutations_gz": "e70a54a733ef1abdfc9593f33c1fa8ecee6d930e",
+    "positive_format": "Gzipped JSON rows [16-core ordinal, first public parent ID, its marked vertex, second parent ID, its marked vertex, a core automorphism to move the second link, the mask of shared neighbours, the 18-vertex labelling of the new family]. The independent witness verifier reconstructs each graph and all 823 masks.",
+    "n18_485_marking_gz": "64d5fdd492eebaf38127df18b9438e465ee52b27",
+    "n18_485_marking_encoding": "14,814 records in parent ordinal / removed vertex order. Each has a two-byte little-endian core ordinal and an eleven-byte unsigned integer giving the 17 canonical labels in consecutive five-bit fields. Raw SHA256 35766ea85b505474ceb4aae7d4bfb314ebb82e4e447c4d2056afc9b8e7b4de5b.",
+    "first_layer_ledger_gz": "63130cba2199f9d63b9d609b8da813267d1651ee",
+    "terminal_ledger_gz": "6aea593f6015b1ee6bd7312cc597a392749e10e3",
+    "ledger_encoding": "One <HI little-endian pair per ascending core mask. The first field is its number of original markings and the second is its number of admitted independent-set gluing visits. All 7,115 terminal second fields are zero.",
+    "primary_18": {
+      "parents": 2028,
+      "marks": 34476,
+      "cores": 11119,
+      "positive_visits": 6077,
+      "distinct": 823
+    },
+    "primary_19": {
+      "parents": 823,
+      "marks": 14814,
+      "cores": 7115,
+      "positive_visits": 0,
+      "distinct": 0
+    }
+  },
+  "independent": {
+    "source": "fb1d86a126822fb60d3cc8a0f41a66b3913b3736",
+    "algorithm": "igraph 1.0.0 BLISS canonical incidence graphs, with colored original vertices, an explicit random-relabel invariance test, full link-pool closure under verified group generators, oriented marked-link placements, and enumeration of k-subsets on allowed vertices. Every generated order18 family matched an expected representative and every expected class arose.",
+    "order18_receipt": "963f78a2a4ce06df154f8dbdd1636a9f7f5459c1",
+    "order18": {
+      "ordered_relative_pairs": 205043,
+      "after_degree_tests": 31036,
+      "positive_visits": 11209,
+      "distinct": 823
+    },
+    "order19_receipt": "c26c10a52133e6d88f7f7e034b859863bddffd5f",
+    "order19": {
+      "ordered_relative_pairs": 188483,
+      "after_degree_tests": 1594,
+      "positive_visits": 0,
+      "distinct": 0
+    },
+    "independent_positive_reconstruction_source": "0a9a62d5bf6980045f0087883e6f0aba0b5631de",
+    "positive_reconstruction_receipt": "c2a3a2d0f642426e25ccf1a316fee807896c24d3",
+    "checked": "Every original marked 17→16 map, every one of the 823 positive gluing witnesses, all 3,060 potential tetrahedra in each generated parent."
+  },
+  "reproduction": [
+    "Use Python 3.12, pynauty==2.8.8.1 and igraph==1.0.0. Materialize the four scripts and published17masks.txt as in the gluing and data manifests.",
+    "python marked19.py && python glue19.py --out glue-complete.jsonl.gz && python mark_485.py --from-glue glue-complete.jsonl.gz && python glue575.py --out gluing575.jsonl.gz",
+    "python bliss19.py --n 18 --out bliss18.json && python bliss19.py --n 19 --out bliss19.json (source fb1d86a… saved as bliss19.py)",
+    "python verify_positive.py --parents17 order17-masks.gz --marked marked17packed.gz --parents18 roster823.gz --maps witness823.gz"
+  ]
+}
