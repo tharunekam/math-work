@@ -1,0 +1,68 @@
+name: Reconcile newly landed previous proofs
+on:
+  push:
+    branches: [verification/w40-row-cache/ranks-20261205]
+    paths:
+      - .github/workflows/previous-open-pr-merge-audit.yml
+      - verification/fleet-ownership/20261205T0546Z-open-pr-discussions/merge-pins.json
+permissions:
+  contents: read
+jobs:
+  proof-blobs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/fleet-ownership/20261205T0546Z-open-pr-discussions/merge-pins.json
+      - name: Read exact authored-head, original merge and current canonical proof bytes
+        env:
+          PR_PINS: verification/fleet-ownership/20261205T0546Z-open-pr-discussions/merge-pins.json
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          pins = json.loads(Path(os.environ["PR_PINS"]).read_text())
+          subprocess.run(["git", "init", "--quiet", "canonical"], check=True)
+          def git(*args):
+              return subprocess.check_output(["git", "-C", "canonical", *args])
+          git("remote", "add", "origin", "https://github.com/" + pins["upstream"] + ".git")
+          wants = {pins["canonical"]}
+          for pr in pins["prs"]:
+              wants.update([pr["head"], pr["merge"], *pr["parents"]])
+          git("fetch", "--quiet", "--depth=1", "--no-tags", "--filter=blob:none", "origin", *sorted(wants))
+          report = {"canonical": pins["canonical"], "snapshot_base": pins["previous_ledger"], "pull_requests": []}
+          for pr in pins["prs"]:
+              path = pr["path"]
+              merge_object = git("cat-file", "-p", pr["merge"]).decode()
+              actual_parents = re.findall(r"^parent ([0-9a-f]{40})$", merge_object, re.M)
+              assert actual_parents == pr["parents"], (pr["number"], actual_parents)
+              at = lambda rev: git("rev-parse", rev + ":" + path).decode().strip()
+              submitted, merged, current = at(pr["head"]), at(pr["merge"]), at(pins["canonical"])
+              initial = subprocess.run(["git", "-C", "canonical", "rev-parse", "--verify", actual_parents[0] + ":" + path], capture_output=True)
+              initial_blob = initial.stdout.decode().strip() if initial.returncode == 0 else None
+              raw = git("cat-file", "blob", merged)
+              kind = sorted(set(re.findall(r"(?m)^\s*(?:theorem|lemma)\s+(?:_root_\.)?(?:OMA\.)?(solution|disproof)\b", raw.decode())))
+              assert pr["reported_changed_files"] == 1
+              assert submitted == merged == pr["archived_blob"], (pr["number"], submitted, merged, pr["archived_blob"])
+              assert current == submitted, (pr["number"], submitted, current)
+              report["pull_requests"].append({**pr, "file_category": path.split("/")[0],
+                  "declarations": kind, "submitted_blob": submitted, "original_merge_blob": merged,
+                  "first_parent_blob": initial_blob, "canonical_blob": current, "bytes": len(raw),
+                  "proof_sha256": hashlib.sha256(raw).hexdigest()})
+          Path("authenticated-merge-proofs.json").write_text(json.dumps(report, indent=2) + "\n")
+          print("VERIFIED_PREVIOUS_PR_MERGES " + json.dumps(report, separators=(",",":")))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-merge-proofs
+          path: authenticated-merge-proofs.json
+          if-no-files-found: error
+          retention-days: 30
