@@ -1,1747 +1,229 @@
 import OMAStatements.S_mo_361229
-
-namespace ProfiniteDomain.Decomposition
-
-open OMA.S_mo_361229
-
-variable {R : Type} [CommRing R]
-
-abbrev Stalk (m : MaximalSpectrum R) := Localization.AtPrime m.1
-abbrev maximal (m : MaximalSpectrum R) := IsLocalRing.maximalIdeal (Stalk m)
-abbrev Completed (m : MaximalSpectrum R) := AdicCompletion (maximal m) (Stalk m)
-
-noncomputable def stageEquiv (m : MaximalSpectrum R) (n : ℕ) :
-    (R ⧸ m.1 ^ n) ≃+* (Stalk m ⧸ maximal m ^ n) :=
-  (IsLocalization.AtPrime.equivQuotMaximalIdealPow m.1 (Stalk m) n).toRingEquiv
-
-theorem stageEquiv_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b)
-    (z : R ⧸ m.1 ^ b) :
-    Ideal.Quotient.factorPow (maximal m) h (stageEquiv m b z) =
-      stageEquiv m a (Ideal.Quotient.factorPow m.1 h z) := by
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z
-  rfl
-
-theorem eval_natural {A : Type*} [CommRing A] (I : Ideal A) {a b : ℕ} (h : a ≤ b)
-    (x : AdicCompletion I A) :
-    Ideal.Quotient.factorPow I h (AdicCompletion.evalₐ I b x) =
-      AdicCompletion.evalₐ I a x := by
-  have hk (n : ℕ) : I^n • (⊤ : Ideal A) ≤ I^n := Ideal.mul_le_left
-  rw [← AdicCompletion.factor_eval_eq_evalₐ I x (hk b),
-      ← AdicCompletion.factor_eval_eq_evalₐ I x (hk a)]
-  have hx := x.property h
-  change Submodule.mapQ _ _ LinearMap.id _ (x.val b) = x.val a at hx
-  change Ideal.Quotient.factorPow I h (Submodule.factor (hk b) (x.val b)) =
-    Submodule.factor (hk a) (x.val a)
-  rw [← hx]
-  obtain ⟨r, hr⟩ := Submodule.Quotient.mk_surjective _ (x.val b)
-  rw [← hr]
-  rfl
-
-noncomputable def stageValue (m : MaximalSpectrum R) (n : ℕ) (x : Completed m) : R ⧸ m.1 ^ n :=
-  (stageEquiv m n).symm (AdicCompletion.evalₐ (maximal m) n x)
-
-theorem stageValue_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b) (x : Completed m) :
-    Ideal.Quotient.factorPow m.1 h (stageValue m b x) = stageValue m a x := by
-  apply (stageEquiv m a).injective
-  rw [← stageEquiv_natural m h]
-  simpa [stageValue] using eval_natural (maximal m) h x
-
-variable [IsNoetherianRing R] (hres : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1))
-
-def powerIdeal (m : MaximalSpectrum R) (n : ℕ) : FinIdeal R :=
-  letI := hres m
-  ⟨m.1 ^ n, Ideal.finite_quotient_pow (IsNoetherian.noetherian _) n⟩
-
-def readFinite (I : FinIdeal R) : profCompl R →+* R ⧸ I.1 :=
-  (Pi.evalRingHom (fun J : FinIdeal R => R ⧸ J.1) I).comp (profCompl R).subtype
-
-noncomputable def localStage (m : MaximalSpectrum R) (n : ℕ) :
-    profCompl R →+* (Stalk m ⧸ maximal m ^ n) :=
-  (stageEquiv m n).toRingHom.comp (readFinite (powerIdeal hres m n))
-
-theorem localStage_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b) :
-    (Ideal.Quotient.factorPow (maximal m) h).comp (localStage hres m b) = localStage hres m a := by
-  apply RingHom.ext
-  intro x
-  change Ideal.Quotient.factorPow (maximal m) h (stageEquiv m b (x.val (powerIdeal hres m b))) =
-    stageEquiv m a (x.val (powerIdeal hres m a))
-  exact (stageEquiv_natural m h (x.val (powerIdeal hres m b))).trans
-    (congrArg (stageEquiv m a) (x.property (powerIdeal hres m b) (powerIdeal hres m a)
-      (Ideal.pow_le_pow_right h)))
-
-noncomputable def toProduct : profCompl R →+* ∀ m : MaximalSpectrum R, Completed m :=
-  RingHom.pi fun m => AdicCompletion.liftRingHom (maximal m)
-    (localStage hres m) (fun h => localStage_natural hres m h)
-
-theorem stageValue_toProduct (m : MaximalSpectrum R) (n : ℕ) (x : profCompl R) :
-    stageValue m n (toProduct hres x m) = x.val (powerIdeal hres m n) := by
-  change (stageEquiv m n).symm (AdicCompletion.evalₐ _ _ (AdicCompletion.liftRingHom (maximal m)
-    (localStage hres m) (fun h => localStage_natural hres m h) x)) = _
-  rw [AdicCompletion.evalₐ_liftRingHom]
-  exact (stageEquiv m n).symm_apply_apply _
-
-end ProfiniteDomain.Decomposition
-
-namespace ProfiniteDomain.Decomposition
-
-open OMA.S_mo_361229
-
-/-- Every finite-index ideal contains an intersection of powers of maximal
-ideals, indexed by the finite maximal spectrum of its quotient. -/
-theorem finite_quotient_power_cover {R : Type} [CommRing R] (I : FinIdeal R) :
-    ∃ (n : ℕ) (m : MaximalSpectrum (R ⧸ I.1) → MaximalSpectrum R),
-      (⨅ j, (m j).1 ^ n) ≤ I.1 := by
-  let Q := R ⧸ I.1
-  let : Finite Q := I.prop
-  let q : R →+* Q := Ideal.Quotient.mk I.1
-  have hq : Function.Surjective q := Ideal.Quotient.mk_surjective
-  let m (j : MaximalSpectrum Q) : MaximalSpectrum R :=
-    ⟨j.1.comap q, Ideal.comap_isMaximal_of_surjective q hq⟩
-  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_nilradical (R := Q)
-  refine ⟨n, m, ?_⟩
-  intro x hx
-  apply (Ideal.Quotient.eq_zero_iff_mem).mp
-  have h : q x ∈ ⨅ j : MaximalSpectrum Q, j.1 ^ n := by
-    apply Ideal.mem_iInf.mpr
-    intro j
-    have hj := Ideal.mem_map_of_mem q (Ideal.mem_iInf.mp hx j)
-    change q x ∈ Ideal.map q ((j.1.comap q) ^ n) at hj
-    rwa [Ideal.map_pow, Ideal.map_comap_of_surjective q hq] at hj
-  rw [← IsArtinianRing.nilradical_pow_eq_iInf Q n, hn] at h
-  exact h
-
-end ProfiniteDomain.Decomposition
-
-namespace ProfiniteDomain.Decomposition
-
-open OMA.S_mo_361229
-
-/-- Consistent prescriptions on any collection of finite quotient coordinates
-extend to an element of the full profinite completion. Finite approximation
-is provided by a single element of the original ring on each finite list. -/
-theorem lift_of_finite_approximation {R T : Type} [CommRing R]
-    (J : T → FinIdeal R) (v : (i : T) → R ⧸ (J i).1)
-    (approx : ∀ s : Finset T, ∃ r : R, ∀ i ∈ s, Ideal.Quotient.mk (J i).1 r = v i) :
-    ∃ x : profCompl R, ∀ i, x.val (J i) = v i := by
-  classical
-  choose a ha using approx
-  let β : FinIdeal R ⊕ T → Type := Sum.elim (fun I => R ⧸ I.1) (fun _ => PUnit)
-  have (i : FinIdeal R ⊕ T) : Finite (β i) := by
-    cases i with
-    | inl I => exact I.prop
-    | inr t => exact inferInstanceAs (Finite PUnit)
-  let g (s : Finset (FinIdeal R ⊕ T)) : (i : FinIdeal R ⊕ T) → β i
-    | .inl I => Ideal.Quotient.mk I.1 (a s.toRight)
-    | .inr _ => PUnit.unit
-  obtain ⟨χ, hχ⟩ := Finset.rado_selection g
-  let x (I : FinIdeal R) : R ⧸ I.1 := χ (.inl I)
-  have hx (I K : FinIdeal R) (hle : I.1 ≤ K.1) : Ideal.Quotient.factor hle (x I) = x K := by
-    obtain ⟨t, _, ht⟩ := hχ {Sum.inl I, Sum.inl K}
-    change Ideal.Quotient.factor hle (χ (.inl I)) = χ (.inl K)
-    rw [ht _ (by simp), ht _ (by simp)]
-    rfl
-  refine ⟨⟨x, hx⟩, ?_⟩
-  intro i
-  obtain ⟨t, hst, ht⟩ := hχ {Sum.inl (J i), Sum.inr i}
-  change χ (.inl (J i)) = v i
-  rw [ht _ (by simp)]
-  exact ha _ i (Finset.mem_toRight.mpr (hst (by simp)))
-
-end ProfiniteDomain.Decomposition
-
-namespace ProfiniteDomain.Decomposition
-
-/-- Compatible residues at all powers of maximal ideals can be realized on
-any finite list by one element of the ring. -/
-theorem finite_power_approximation {R : Type} [CommRing R]
-    (v : (m : MaximalSpectrum R) → (n : ℕ) → R ⧸ m.1 ^ n)
-    (hv : ∀ (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b),
-      Ideal.Quotient.factorPow m.1 h (v m b) = v m a)
-    (s : Finset (MaximalSpectrum R × ℕ)) :
-    ∃ r : R, ∀ p ∈ s, Ideal.Quotient.mk (p.1.1 ^ p.2) r = v p.1 p.2 := by
-  classical
-  let T := s.image Prod.fst
-  let N := s.sup Prod.snd
-  let J (m : T) : Ideal R := m.val.1 ^ N
-  have hcop : Pairwise (fun i j : T => IsCoprime (J i) (J j)) := by
-    intro i j hij
-    exact (i.val.isCoprime_of_ne (Subtype.val_injective.ne hij)).pow
-  obtain ⟨r, hr⟩ := Ideal.pi_quotient_surjective (I := J) hcop (fun m => v m.val N)
-  refine ⟨r, ?_⟩
-  intro p hp
-  have hm : p.1 ∈ T := Finset.mem_image.mpr ⟨p, hp, rfl⟩
-  have hn : p.2 ≤ N := Finset.le_sup (f := Prod.snd) hp
-  have htop : Ideal.Quotient.mk (p.1.1 ^ N) r = v p.1 N := hr ⟨p.1, hm⟩
-  exact (congrArg (Ideal.Quotient.factorPow p.1.1 hn) htop).trans (hv _ hn)
-
-end ProfiniteDomain.Decomposition
-
-namespace ProfiniteDomain.Decomposition
-
-open OMA.S_mo_361229
-
-variable {R : Type} [CommRing R] [IsNoetherianRing R]
-variable (hres : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1))
-
-theorem toProduct_injective : Function.Injective (toProduct hres) := by
-  classical
-  intro x y h
-  have hs (m : MaximalSpectrum R) (n : ℕ) :
-      x.val (powerIdeal hres m n) = y.val (powerIdeal hres m n) := by
-    change @Eq (R ⧸ m.1 ^ n) _ _
-    exact (stageValue_toProduct hres m n x).symm.trans
-      ((congrArg (stageValue m n) (congrFun h m)).trans (stageValue_toProduct hres m n y))
-  apply Subtype.ext
-  funext I
-  let Q := R ⧸ I.1
-  let : Finite Q := I.prop
-  obtain ⟨n, m, hbelow⟩ := finite_quotient_power_cover I
-  let F (j : MaximalSpectrum Q) : Ideal R := (m j).1 ^ n
-  let : ∀ j : MaximalSpectrum Q, Finite (R ⧸ F j) := fun j => (powerIdeal hres (m j) n).prop
-  let U : FinIdeal R := ⟨⨅ j, F j,
-    Finite.of_injective (Ideal.quotientInfToPiQuotient F) (Ideal.quotientInfToPiQuotient_inj F)⟩
-  have hU : x.val U = y.val U := by
-    apply Ideal.quotientInfToPiQuotient_inj F
-    funext j
-    let J := powerIdeal hres (m j) n
-    have hj : U.1 ≤ J.1 := iInf_le F j
-    have hf (z : R ⧸ U.1) :
-        Ideal.quotientInfToPiQuotient F z j = Ideal.Quotient.factor hj z := by
-      obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective z
-      rfl
-    rw [hf, hf, x.property U J hj, y.property U J hj]
-    exact hs (m j) n
-  exact (x.property U I hbelow).symm.trans ((congrArg (Ideal.Quotient.factor hbelow) hU).trans
-    (y.property U I hbelow))
-
-theorem toProduct_surjective : Function.Surjective (toProduct hres) := by
-  intro y
-  let J (p : MaximalSpectrum R × ℕ) := powerIdeal hres p.1 p.2
-  let v (p : MaximalSpectrum R × ℕ) : R ⧸ (J p).1 := stageValue p.1 p.2 (y p.1)
-  have happ (s : Finset (MaximalSpectrum R × ℕ)) :
-      ∃ r : R, ∀ p ∈ s, Ideal.Quotient.mk (J p).1 r = v p :=
-    finite_power_approximation (fun m n => stageValue m n (y m))
-      (fun m _ _ h => stageValue_natural m h (y m)) s
-  obtain ⟨x, hx⟩ := lift_of_finite_approximation J v happ
-  refine ⟨x, ?_⟩
-  funext m
-  apply AdicCompletion.ext_evalₐ
-  intro n
-  apply (stageEquiv m n).symm.injective
-  change stageValue m n (toProduct hres x m) = stageValue m n (y m)
-  rw [stageValue_toProduct]
-  exact hx (m, n)
-
-/-- Canonical decomposition of the exact finite-quotient profinite completion
-of a Noetherian commutative ring with finite closed residue fields. -/
-noncomputable def profiniteEquivCompletedStalks :
-    profCompl R ≃+* ∀ m : MaximalSpectrum R, Completed m :=
-  RingEquiv.ofBijective (toProduct hres) ⟨toProduct_injective hres, toProduct_surjective hres⟩
-
-
-end ProfiniteDomain.Decomposition
-
-namespace ProfiniteDomain.Decomposition
-
-variable {R : Type} [CommRing R] [IsNoetherianRing R]
-
-/-- Localization at a maximal ideal followed by completion keeps the closed
-point's residue field. -/
-noncomputable def closedResidueEquiv (m : MaximalSpectrum R) :
-    (R ⧸ m.1) ≃+* IsLocalRing.ResidueField (Completed m) :=
-  (IsLocalization.AtPrime.equivQuotMaximalIdeal m.1 (Stalk m)).trans
-    (RingEquiv.ofBijective (IsLocalRing.ResidueField.map (algebraMap (Stalk m) (Completed m)))
-      (AdicCompletion.residueField_map_bijective (Stalk m)))
-
-
-end ProfiniteDomain.Decomposition
-
-namespace ProfiniteDomain.Arithmetic
-
-theorem int_jacobson_bot : Ideal.jacobson (⊥ : Ideal ℤ) = ⊥ := by
-  apply le_antisymm ?_ bot_le
-  intro x hx
-  change x = 0
-  have hu := (Ideal.mem_jacobson_bot.mp hx) x
-  rcases Int.isUnit_iff.mp hu with h | h
-  · nlinarith [sq_nonneg x]
-  · nlinarith [sq_nonneg x]
-
-theorem int_isJacobsonRing : IsJacobsonRing ℤ := by
-  apply isJacobsonRing_iff_prime_eq.mpr
-  intro P hP
-  by_cases h : P = ⊥
-  · subst P
-    exact int_jacobson_bot
-  · let : P.IsMaximal := hP.isMaximal_of_ne_bot h
-    exact Ideal.jacobson_eq_self_of_isMaximal
-
-/-- A field which is a finite integer module must be a finite field. -/
-theorem finite_field_of_finite_int_module (K : Type*) [Field K] [Module.Finite ℤ K] :
-    Finite K := by
-  have hchar : ringChar K ≠ 0 := by
-    intro h
-    let : CharP K 0 := h ▸ (inferInstance : CharP K (ringChar K))
-    let : CharZero K := CharP.charP_to_charZero K
-    exact Int.not_isField
-      (isField_of_isIntegral_of_isField (FaithfulSMul.algebraMap_injective ℤ K)
-        (Field.toIsField K))
-  let : NeZero (ringChar K) := ⟨hchar⟩
-  let : Algebra (ZMod (ringChar K)) K := ZMod.algebra K (ringChar K)
-  let : Module.Finite (ZMod (ringChar K)) K :=
-    Module.Finite.of_restrictScalars_finite ℤ (ZMod (ringChar K)) K
-  exact Module.finite_of_finite (ZMod (ringChar K))
-
-/-- The arithmetic Nullstellensatz in the finite-field form needed by the completion argument. -/
-theorem finite_field_of_finiteType_int (K : Type*) [Field K] [Algebra.FiniteType ℤ K] :
-    Finite K := by
-  let : IsJacobsonRing ℤ := int_isJacobsonRing
-  let : Module.Finite ℤ K := finite_of_finite_type_of_isJacobsonRing ℤ K
-  exact finite_field_of_finite_int_module K
-
-/-- Every closed residue field of a finite-type integer algebra is finite. -/
-theorem finite_closed_residue (R : Type*) [CommRing R] [Algebra.FiniteType ℤ R]
-    (m : MaximalSpectrum R) : Finite (R ⧸ m.1) := by
-  let := Ideal.Quotient.field m.1
-  refine @finite_field_of_finiteType_int (R ⧸ m.1) (Ideal.Quotient.field m.1) ?_
-  exact Algebra.FiniteType.of_surjective (Ideal.Quotient.mk m.1).toIntAlgHom
-    Ideal.Quotient.mk_surjective
-
-
-end ProfiniteDomain.Arithmetic
-
-/-!
-# Reading local factors from an abstract product-ring isomorphism
-
-This verifies the local-factor step of the w02 proof for MO 361229. The index
-types of the two products can be infinite or empty.
--/
-
-
-namespace ProfiniteDomain.LocalFactors
-
-/-- An atom among the nonzero idempotents, ordered by multiplication. -/
-def Primitive {A : Type*} [CommRing A] (e : A) : Prop :=
-  e ≠ 0 ∧ IsIdempotentElem e ∧
-    ∀ f : A, IsIdempotentElem f → e * f = f → f = 0 ∨ f = e
-
-theorem local_idempotent_zero_or_one {A : Type*} [CommRing A] [IsLocalRing A]
-    {e : A} (he : IsIdempotentElem e) : e = 0 ∨ e = 1 := by
-  rcases IsLocalRing.isUnit_or_isUnit_one_sub_self e with h | h
-  · exact Or.inr ((IsIdempotentElem.iff_eq_one_of_isUnit h).mp he)
-  · left
-    have hc := (IsIdempotentElem.iff_eq_one_of_isUnit h).mp he.one_sub
-    simpa using hc
-
-variable {ι κ : Type*}
-variable (R : ι → Type*) (S : κ → Type*)
-variable [∀ i, CommRing (R i)] [∀ j, CommRing (S j)]
-
-/-- The idempotent of a single coordinate. -/
-noncomputable def coordinate (i : ι) : ∀ k, R k := by
-  classical exact Pi.single i 1
-
-@[simp] theorem coordinate_same (i : ι) : coordinate R i i = 1 := by
-  classical simp [coordinate]
-
-theorem coordinate_other {i k : ι} (h : k ≠ i) : coordinate R i k = 0 := by
-  classical simp [coordinate, h]
-
-theorem coordinate_idempotent (i : ι) : IsIdempotentElem (coordinate R i) := by
-  classical
-  change Pi.single i (1 : R i) * Pi.single i 1 = Pi.single i 1
-  rw [← Pi.single_mul, one_mul]
-
-variable [∀ i, IsLocalRing (R i)] [∀ j, IsLocalRing (S j)]
-
-theorem coordinate_nonzero (i : ι) : coordinate R i ≠ 0 := by
-  intro h
-  simpa using congrFun h i
-
-theorem coordinate_primitive (i : ι) : Primitive (coordinate R i) := by
-  classical
-  refine ⟨coordinate_nonzero R i, coordinate_idempotent R i, ?_⟩
-  intro f hf h
-  have hsingle : Pi.single i (f i) = f := by
-    simpa [coordinate] using ((Pi.single_mul_left (f := f) (i := i) (1 : R i)).trans h)
-  have hi : IsIdempotentElem (f i) := congrFun hf.eq i
-  rcases local_idempotent_zero_or_one hi with hz | ho
-  · exact Or.inl (by simpa [hz] using hsingle.symm)
-  · exact Or.inr (by simpa [ho, coordinate] using hsingle.symm)
-
-theorem primitive_iff_coordinate (e : ∀ i, R i) :
-    Primitive e ↔ ∃ i, e = coordinate R i := by
-  classical
-  constructor
-  · rintro ⟨hne, he, hmin⟩
-    obtain ⟨i, hi⟩ : ∃ i, e i ≠ 0 := by
-      by_contra! h
-      exact hne (funext h)
-    have hoi : e i = 1 :=
-      (local_idempotent_zero_or_one (show IsIdempotentElem (e i) from congrFun he.eq i)).resolve_left hi
-    have hfix : e * coordinate R i = coordinate R i := by
-      simpa [coordinate, hoi] using (Pi.single_mul_right (f := e) (i := i) (1 : R i)).symm
-    exact ⟨i, ((hmin _ (coordinate_idempotent R i) hfix).resolve_left (coordinate_nonzero R i)).symm⟩
-  · rintro ⟨i, rfl⟩
-    exact coordinate_primitive R i
-
-theorem coordinate_injective : Function.Injective (coordinate R) := by
-  intro i j h
-  by_contra hne
-  have h' := congrFun h i
-  rw [coordinate_same, coordinate_other R hne] at h'
-  exact one_ne_zero h'
-
-/-- All primitive idempotents in the product, indexed without repetition. -/
-noncomputable def coordinateEquiv : ι ≃ {e : ∀ i, R i // Primitive e} :=
-  Equiv.ofBijective (fun i => ⟨coordinate R i, coordinate_primitive R i⟩)
-    ⟨fun _ _ h => coordinate_injective R (congrArg Subtype.val h), by
-      intro e
-      obtain ⟨i, hi⟩ := (primitive_iff_coordinate R e.val).mp e.property
-      exact ⟨i, Subtype.ext hi.symm⟩⟩
-
-section Transport
-
-variable {A B : Type*} [CommRing A] [CommRing B]
-
-theorem Primitive.map (f : A ≃+* B) {e : A} (h : Primitive e) : Primitive (f e) := by
-  refine ⟨fun hz => h.1 (f.injective (by simpa using hz)), ?_, ?_⟩
-  · change f e * f e = f e
-    rw [← map_mul, h.2.1.eq]
-  · intro a ha hef
-    have hpre : IsIdempotentElem (f.symm a) := by
-      change f.symm a * f.symm a = f.symm a
-      rw [← map_mul, ha.eq]
-    have hfix : e * f.symm a = f.symm a := by
-      apply f.injective
-      simpa using hef
-    rcases h.2.2 _ hpre hfix with hz | he
-    · exact Or.inl (by simpa using congrArg f hz)
-    · exact Or.inr (by simpa using congrArg f he)
-
-/-- An abstract ring isomorphism carries primitive idempotents bijectively. -/
-def primitiveEquiv (f : A ≃+* B) : {e : A // Primitive e} ≃ {e : B // Primitive e} where
-  toFun e := ⟨f e.val, e.property.map f⟩
-  invFun e := ⟨f.symm e.val, e.property.map f.symm⟩
-  left_inv _ := Subtype.ext (f.symm_apply_apply _)
-  right_inv _ := Subtype.ext (f.apply_symm_apply _)
-
-end Transport
-
-variable (φ : (∀ i, R i) ≃+* (∀ j, S j))
-
-/-- The induced bijection of the indices of the two products. -/
-noncomputable def indexEquiv : ι ≃ κ :=
-  (coordinateEquiv R).trans ((primitiveEquiv φ).trans (coordinateEquiv S).symm)
-
-theorem map_coordinate (i : ι) :
-    φ (coordinate R i) = coordinate S (indexEquiv R S φ i) :=
-  congrArg Subtype.val ((coordinateEquiv S).apply_symm_apply
-    (primitiveEquiv φ (coordinateEquiv R i))).symm
-
-section Factor
-
-omit [∀ i, IsLocalRing (R i)] [∀ j, IsLocalRing (S j)] in
-open Classical in
-theorem eval_single {i : ι} {j : κ}
-    (h : φ (coordinate R i) = coordinate S j) (x : ∀ i, R i) :
-    φ (Pi.single i (x i)) j = φ x j := by
-  have heq : Pi.single i (x i) = coordinate R i * x := by
-    simpa [coordinate] using (Pi.single_mul_left (f := x) (i := i) (1 : R i))
-  simp [heq, map_mul, h]
-
-/-- The isomorphism on factors cut out by a corresponding pair of idempotents. -/
-noncomputable def factorEquivOfCoordinate {i : ι} {j : κ}
-    (h : φ (coordinate R i) = coordinate S j) : R i ≃+* S j := by
-  classical
-  have hh : φ.symm (coordinate S j) = coordinate R i := by rw [← h, φ.symm_apply_apply]
-  refine
-    { toFun := fun a => φ (Pi.single i a) j
-      invFun := fun b => φ.symm (Pi.single j b) i
-      left_inv := ?_
-      right_inv := ?_
-      map_mul' := ?_
-      map_add' := ?_ }
-  · intro a
-    simpa using eval_single S R φ.symm hh (φ (Pi.single i a))
-  · intro b
-    simpa using eval_single R S φ h (φ.symm (Pi.single j b))
-  · intro a b
-    simp [Pi.single_mul, map_mul]
-  · intro a b
-    simp [Pi.single_add, map_add]
-
-/-- An abstract isomorphism between products of commutative local rings
-restricts to a ring isomorphism on each corresponding pair of factors. -/
-noncomputable def factorEquiv (i : ι) : R i ≃+* S (indexEquiv R S φ i) :=
-  factorEquivOfCoordinate R S φ (map_coordinate R S φ i)
-
-/-- Evaluation at the matched coordinate intertwines the original isomorphism
-with the recovered factor isomorphism. -/
-theorem factorEquiv_eval (i : ι) (x : ∀ i, R i) :
-    factorEquiv R S φ i (x i) = φ x (indexEquiv R S φ i) := by
-  classical
-  exact eval_single R S φ (map_coordinate R S φ i) x
-
-include φ in
-/-- Reconstruct the indices and ring isomorphisms at once. -/
-theorem exists_factor_equivs :
-    ∃ σ : ι ≃ κ, ∀ i, Nonempty (R i ≃+* S (σ i)) :=
-  ⟨indexEquiv R S φ, fun i => ⟨factorEquiv R S φ i⟩⟩
-
-end Factor
-
-end ProfiniteDomain.LocalFactors
-
-namespace ProfiniteDomain.Decomposition
-
-/-- Homomorphisms into a finite target are determined by their values on a
-finite set of algebra generators. -/
-theorem finite_homs_to_finite (R K : Type*) [CommRing R] [CommRing K]
-    [Algebra.FiniteType ℤ R] [Finite K] : Finite (R →+* K) := by
-  classical
-  obtain ⟨s, hs⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra ℤ R).FG)
-  let eval (f : R →+* K) (i : s) := f i.1
-  apply Finite.of_injective eval
-  intro f g he
-  apply RingHom.toIntAlgHom_injective
-  apply AlgHom.ext_of_adjoin_eq_top hs
-  intro x hx
-  exact congrFun he ⟨x, hx⟩
-
-/-- Every residue-field norm occurs at only finitely many closed points of
-a finite-type integer algebra with finite residue fields. -/
-theorem finite_closedPointsOfNorm (R : Type*) [CommRing R] [Algebra.FiniteType ℤ R]
-    (hres : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1)) (q : ℕ) :
-    Finite {m : MaximalSpectrum R // Nat.card (R ⧸ m.1) = q} := by
-  classical
-  let T := {m : MaximalSpectrum R // Nat.card (R ⧸ m.1) = q}
-  rcases isEmpty_or_nonempty T with h | h
-  · exact inferInstanceAs (Finite T)
-  let b : T := Classical.choice h
-  let k (m : T) := R ⧸ m.1.1
-  let (m : T) : Field (k m) := Ideal.Quotient.field m.1.1
-  let (m : T) : Fintype (k m) := @Fintype.ofFinite (k m) (hres m.1)
-  let e (m : T) : k m ≃+* k b := FiniteField.ringEquivOfCardEq (by
-    rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]
-    exact m.2.trans b.2.symm)
-  let f (m : T) : R →+* k b := (e m).toRingHom.comp (Ideal.Quotient.mk m.1.1)
-  have hk (m : T) : RingHom.ker (f m) = m.1.1 :=
-    (RingHom.ker_comp_of_injective _ (e m).injective).trans Ideal.mk_ker
-  let : Finite (R →+* k b) := finite_homs_to_finite R (k b)
-  apply Finite.of_injective f
-  intro u v huv
-  apply Subtype.ext
-  apply MaximalSpectrum.ext
-  exact (hk u).symm.trans ((congrArg RingHom.ker huv).trans (hk v))
-
-
-end ProfiniteDomain.Decomposition
-
-namespace ProfiniteDomain.Decomposition
-
-open OMA.S_mo_361229
-
-variable {R S : Type} [CommRing R] [CommRing S] [hNR : IsNoetherianRing R] [hNS : IsNoetherianRing S]
-variable (hR : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1))
-variable (hS : ∀ m : MaximalSpectrum S, Finite (S ⧸ m.1))
-
-include hR hS hNR hNS
-
-/-- An abstract isomorphism of profinite completions matches closed points, identifying
-the complete local ring and the original residue field at each pair of points. -/
-theorem exists_closedPointMatching_of_finiteResidues (e : profCompl R ≃+* profCompl S) :
-    ∃ σ : MaximalSpectrum R ≃ MaximalSpectrum S, ∀ m,
-      Nonempty (Completed m ≃+* Completed (σ m)) ∧
-      Nonempty ((R ⧸ m.1) ≃+* (S ⧸ (σ m).1)) := by
-  let f := ((profiniteEquivCompletedStalks hR).symm.trans e).trans (profiniteEquivCompletedStalks hS)
-  let σ := LocalFactors.indexEquiv (Completed (R := R)) (Completed (R := S)) f
-  refine ⟨σ, fun m => ?_⟩
-  let g : Completed m ≃+* Completed (σ m) :=
-    LocalFactors.factorEquiv (Completed (R := R)) (Completed (R := S)) f m
-  exact ⟨⟨g⟩, ⟨((closedResidueEquiv m).trans
-    (IsLocalRing.ResidueField.mapEquiv g)).trans (closedResidueEquiv (σ m)).symm⟩⟩
-
-/-- Abstractly isomorphic completions give the same closed-point counts at
-every residue-field cardinality (the coefficients determining the Euler factors). -/
-theorem closedPointsOfNorm_equiv_of_finiteResidues (e : profCompl R ≃+* profCompl S) (q : ℕ) :
-    Nonempty ({m : MaximalSpectrum R // Nat.card (R ⧸ m.1) = q} ≃
-      {n : MaximalSpectrum S // Nat.card (S ⧸ n.1) = q}) := by
-  obtain ⟨σ, hσ⟩ := exists_closedPointMatching_of_finiteResidues hR hS e
-  have hcard (m : MaximalSpectrum R) : Nat.card (R ⧸ m.1) = Nat.card (S ⧸ (σ m).1) := by
-    obtain ⟨g⟩ := (hσ m).2
-    exact Nat.card_congr g.toEquiv
-  exact ⟨σ.subtypeEquiv (fun m => by rw [hcard])⟩
-
-
-end ProfiniteDomain.Decomposition
-
-namespace ProfiniteDomain.Decomposition
-
-open OMA.S_mo_361229
-
-/-- The registered profinite completion of a finite-type integer algebra is the product
-of its completed local rings at its closed points. -/
-noncomputable def finiteTypeProfiniteEquiv (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] :
-    profCompl R ≃+* ∀ m : MaximalSpectrum R, Completed m := by
-  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
-  exact profiniteEquivCompletedStalks (Arithmetic.finite_closed_residue R)
-
-
-end ProfiniteDomain.Decomposition
-
-namespace ProfiniteDomain.Decomposition
-
-open OMA.S_mo_361229
-
-variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
-
-/-- An abstract isomorphism of profinite completions matches closed points, identifying
-the complete local ring and the original residue field at each pair of points. -/
-theorem exists_closedPointMatching (e : profCompl R ≃+* profCompl S) :
-    ∃ σ : MaximalSpectrum R ≃ MaximalSpectrum S, ∀ m,
-      Nonempty (Completed m ≃+* Completed (σ m)) ∧
-      Nonempty ((R ⧸ m.1) ≃+* (S ⧸ (σ m).1)) := by
-  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
-  let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing ℤ S
-  exact exists_closedPointMatching_of_finiteResidues (Arithmetic.finite_closed_residue R)
-    (Arithmetic.finite_closed_residue S) e
-
-/-- Abstractly isomorphic completions give the same closed-point counts at
-every residue-field cardinality (the coefficients determining the Euler factors). -/
-theorem closedPointsOfNorm_equiv (e : profCompl R ≃+* profCompl S) (q : ℕ) :
-    Nonempty ({m : MaximalSpectrum R // Nat.card (R ⧸ m.1) = q} ≃
-      {n : MaximalSpectrum S // Nat.card (S ⧸ n.1) = q}) := by
-  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
-  let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing ℤ S
-  exact closedPointsOfNorm_equiv_of_finiteResidues (Arithmetic.finite_closed_residue R)
-    (Arithmetic.finite_closed_residue S) e q
-
-/-- The finite coefficient of every Euler factor agrees for the two rings. -/
-theorem closedPointCount_eq (e : profCompl R ≃+* profCompl S) (q : ℕ) :
-    (Finite {m : MaximalSpectrum R // Nat.card (R ⧸ m.1) = q}) ∧
-    (Finite {m : MaximalSpectrum S // Nat.card (S ⧸ m.1) = q}) ∧
-    Nat.card {m : MaximalSpectrum R // Nat.card (R ⧸ m.1) = q} =
-      Nat.card {m : MaximalSpectrum S // Nat.card (S ⧸ m.1) = q} := by
-  obtain ⟨g⟩ := closedPointsOfNorm_equiv e q
-  exact ⟨finite_closedPointsOfNorm R (Arithmetic.finite_closed_residue R) q,
-    finite_closedPointsOfNorm S (Arithmetic.finite_closed_residue S) q, Nat.card_congr g⟩
-
-
-end ProfiniteDomain.Decomposition
-
-
-
-
-
-namespace ProfiniteDomain.Components
-
-/-- Incomparability and going down identify the height of each prime with the
-height of its contraction. -/
-theorem height_under_integral_goingDown {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
-    [Algebra.IsIntegral A B] [Algebra.HasGoingDown A B] (P : Ideal B) [P.IsPrime] :
-    P.height = (P.under A).height := by
-  let f := PrimeSpectrum.comap (algebraMap A B)
-  have hf : StrictMono f := fun _ _ h => Ideal.IsIntegral.comap_lt_comap h
-  have hlift : ∀ a : PrimeSpectrum B, ∀ b : PrimeSpectrum A,
-      b < f a → ∃ a' : PrimeSpectrum B, a' < a ∧ f a' = b := by
-    intro a b hb
-    obtain ⟨Q, hQa, hQ, hlo⟩ := Ideal.exists_ideal_lt_liesOver_of_lt
-      (p := b.asIdeal) (q := a.asIdeal.under A) a.asIdeal hb
-    let : Q.LiesOver b.asIdeal := hlo
-    exact ⟨⟨Q, hQ⟩, hQa, PrimeSpectrum.ext_iff.mpr (Q.over_def b.asIdeal).symm⟩
-  let a : PrimeSpectrum B := ⟨P, inferInstance⟩
-  exact a.height_eq_orderHeight.trans ((Order.height_eq_of_strictMono f hf hlift a).trans
-    (f a).height_eq_orderHeight.symm)
-
-private theorem maxHeight_of_equiv {A B : Type*} [CommRing A] [CommRing B]
-    (e : A ≃+* B) (n : ℕ) (h : ∀ P : Ideal B, P.IsMaximal → P.height = n)
-    (P : Ideal A) (hP : P.IsMaximal) : P.height = n := by
-  let : P.IsMaximal := hP
-  exact (e.height_map P).symm.trans (h _ (Ideal.map_isMaximal_of_equiv e))
-
-private theorem maxHeight_polynomial {A : Type*} [CommRing A] [IsNoetherianRing A] [IsJacobsonRing A]
-    (n : ℕ) (h : ∀ P : Ideal A, P.IsMaximal → P.height = n)
-    (P : Ideal (Polynomial A)) (hP : P.IsMaximal) : P.height = n+1 := by
-  let : P.IsMaximal := hP
-  let p := P.under A
-  have hp : p.IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing P
-  rw [Polynomial.height_eq_height_add_one p P, h p hp]
-
-/-- Every maximal ideal in affine n-space over a field has height n. -/
-theorem height_maximal_mvPolynomial (K : Type*) [Field K] (n : ℕ)
-    (P : Ideal (MvPolynomial (Fin n) K)) (hP : P.IsMaximal) : P.height = n := by
-  induction n with
-  | zero =>
-    apply maxHeight_of_equiv (MvPolynomial.isEmptyRingEquiv K (Fin 0)) 0 _ P hP
-    intro J hJ
-    simp only [(IsSimpleOrder.eq_bot_or_eq_top J).resolve_right hJ.ne_top, Ideal.height_bot, Nat.cast_zero]
-  | succ n ih =>
-    apply maxHeight_of_equiv (MvPolynomial.finSuccEquiv K n).toRingEquiv (n+1) _ P hP
-    intro J hJ
-    exact_mod_cast maxHeight_polynomial n ih J hJ
-
-/-- All closed points of an affine integral variety over a field have the
-same height, obtained from an integral Noether normalization. -/
-theorem exists_uniform_maxHeight_of_finiteType_field (K A : Type*) [Field K] [CommRing A]
-    [Algebra K A] [Algebra.FiniteType K A] [IsDomain A] :
-    ∃ n : ℕ, ∀ P : Ideal A, P.IsMaximal → P.height = n := by
-  obtain ⟨n, g, hg, hint⟩ := exists_integral_inj_algHom_of_fg K A
-  let C := MvPolynomial (Fin n) K
-  let : Algebra C A := g.toRingHom.toAlgebra
-  let : FaithfulSMul C A := (faithfulSMul_iff_algebraMap_injective C A).mpr hg
-  let : Algebra.IsIntegral C A := ⟨hint⟩
-  refine ⟨n, fun P hP => ?_⟩
-  let : P.IsMaximal := hP
-  exact (height_under_integral_goingDown (A := C) P).trans
-    (height_maximal_mvPolynomial K n (P.under C) (Ideal.IsMaximal.under C P))
-
-/-- Closed local rings of a finite-type domain over a field have its global
-Krull dimension. -/
-theorem localDimension_eq_global_of_finiteType_field (K A : Type*) [Field K] [CommRing A]
-    [Algebra K A] [Algebra.FiniteType K A] [IsDomain A]
-    (m : Ideal A) [m.IsMaximal] : ringKrullDim (Localization.AtPrime m) = ringKrullDim A := by
-  obtain ⟨n, hn⟩ := exists_uniform_maxHeight_of_finiteType_field K A
-  rw [IsLocalization.AtPrime.ringKrullDim_eq_height m]
-  refine le_antisymm (Ideal.height_le_ringKrullDim_of_ne_top Ideal.IsPrime.ne_top') ?_
-  apply (ringKrullDim_le_iff_isMaximal_height_le _).mpr
-  intro P hP
-  rw [hn P hP, hn m inferInstance]
-
-end ProfiniteDomain.Components
-
-
-
-
-namespace ProfiniteDomain.Components
-
-/-- A common height of closed points rises by one per variable over a
-noetherian Jacobson base. -/
-theorem height_maximal_mvPolynomial_of_base (C : Type*) [CommRing C] [IsNoetherianRing C]
-    [IsJacobsonRing C] (b : ℕ) (hc : ∀ P : Ideal C, P.IsMaximal → P.height = b)
-    (n : ℕ) (P : Ideal (MvPolynomial (Fin n) C)) (hP : P.IsMaximal) : P.height = b+n := by
-  let : P.IsMaximal := hP
-  induction n with
-  | zero =>
-    let e := MvPolynomial.isEmptyRingEquiv C (Fin 0)
-    simpa only [Nat.cast_zero, add_zero] using
-      (e.height_map P).symm.trans (hc (P.map e) (Ideal.map_isMaximal_of_equiv e))
-  | succ n ih =>
-    let e := (MvPolynomial.finSuccEquiv C n).toRingEquiv
-    let Q := P.map e
-    let : Q.IsMaximal := Ideal.map_isMaximal_of_equiv e
-    let p := Q.under (MvPolynomial (Fin n) C)
-    have hp : p.IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing Q
-    let : Q.LiesOver p := ⟨rfl⟩
-    have hQ : Q.height = p.height + 1 := Polynomial.height_eq_height_add_one p Q
-    calc
-      P.height = Q.height := (e.height_map P).symm
-      _ = (b : ℕ∞) + n + 1 := hQ.trans (congrArg (· + 1) (ih p hp))
-      _ = (b : ℕ∞) + (n+1 : ℕ) := by simp [Nat.cast_add, add_assoc]
-
-/-- The maximal ideals of the integer principal open D(z) all have height one.
-The element z² + 1 remains a nonunit in the localization. -/
-theorem height_maximal_integer_away (z : ℤ) (hz : z ≠ 0) (P : Ideal (Localization.Away z))
-    [P.IsMaximal] : P.height = 1 := by
-  let C := Localization.Away z
-  have hpow : Submonoid.powers z ≤ nonZeroDivisors ℤ := powers_le_nonZeroDivisors_of_noZeroDivisors hz
-  let : IsDomain C := IsLocalization.isDomain_of_le_nonZeroDivisors C hpow
-  let : IsPrincipalIdealRing C := ⟨fun I => by
-    rw [← IsLocalization.map_under (Submonoid.powers z) C I]
-    infer_instance⟩
-  have hinj : Function.Injective (algebraMap ℤ C) := IsLocalization.injective C hpow
-  apply IsPrincipalIdealRing.height_eq_one_of_isMaximal P
-  intro hf
-  -- The nonunit z² + 1 is coprime to every power of z.
-  have hx : z * z + 1 ≠ 0 := by nlinarith [sq_nonneg z]
-  have hmap : algebraMap ℤ C (z * z + 1) ≠ 0 := by
-    intro h
-    apply hx
-    apply hinj
-    simpa using h
-  have hu : IsUnit (algebraMap ℤ C (z * z + 1)) :=
-    isUnit_iff_exists_inv.mpr (hf.mul_inv_cancel hmap)
-  obtain ⟨k, hk⟩ := (IsLocalization.Away.algebraMap_isUnit_iff (S := C) z).mp hu
-  have hc : IsCoprime (z * z + 1) z := ⟨1, -z, by ring⟩
-  have hunit : IsUnit (z * z + 1) := (hc.pow_right (n := k)).isUnit_of_dvd hk
-  rcases Int.isUnit_iff.mp hunit with h | h
-  · have hzz : z * z = 0 := by linarith
-    exact (mul_eq_zero.mp hzz).elim hz hz
-  · nlinarith [sq_nonneg z]
-
-/-- Noether-normalized integer algebras on D(z) have uniform closed local
-dimension. The finite integral injective normalization is a stated input. -/
-theorem localDimension_eq_global_of_integer_open_normalization (z : ℤ) (hz : z ≠ 0)
-    (n : ℕ) (A : Type*) [CommRing A] [IsDomain A]
-    [Algebra (MvPolynomial (Fin n) (Localization.Away z)) A]
-    [Algebra.IsIntegral (MvPolynomial (Fin n) (Localization.Away z)) A]
-    [FaithfulSMul (MvPolynomial (Fin n) (Localization.Away z)) A]
-    (m : Ideal A) [m.IsMaximal] : ringKrullDim (Localization.AtPrime m) = ringKrullDim A := by
-  let C := Localization.Away z
-  let hFT : Algebra.FiniteType ℤ C := by
-    change Algebra.FiniteType ℤ (Localization.Away z)
-    infer_instance
-  let D := MvPolynomial (Fin n) C
-  have hpow : Submonoid.powers z ≤ nonZeroDivisors ℤ := powers_le_nonZeroDivisors_of_noZeroDivisors hz
-  let : IsDomain C := IsLocalization.isDomain_of_le_nonZeroDivisors C hpow
-  let : IsPrincipalIdealRing C := ⟨fun I => by
-    rw [← IsLocalization.map_under (Submonoid.powers z) C I]
-    infer_instance⟩
-  let : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing ℤ C
-  let : IsJacobsonRing ℤ := Arithmetic.int_isJacobsonRing
-  let : IsJacobsonRing C := isJacobsonRing_of_finiteType (A := ℤ) (B := C)
-  have hclosed (P : Ideal A) (hp : P.IsMaximal) : P.height = (1 : ℕ∞) + n := by
-    let : P.IsMaximal := hp
-    exact (height_under_integral_goingDown (A := D) P).trans
-      (height_maximal_mvPolynomial_of_base C 1 (fun Q hQ => @height_maximal_integer_away z hz Q hQ)
-        n (P.under D) (Ideal.IsMaximal.under D P))
-  rw [IsLocalization.AtPrime.ringKrullDim_eq_height m]
-  refine le_antisymm (Ideal.height_le_ringKrullDim_of_ne_top Ideal.IsPrime.ne_top') ?_
-  apply (ringKrullDim_le_iff_isMaximal_height_le _).mpr
-  intro P hP
-  rw [hclosed P hP, hclosed m inferInstance]
-
-end ProfiniteDomain.Components
-
-
-
-
-namespace ProfiniteDomain.Components
-
-/-- A finite collection of elements integral after base and target localization
-has a single denominator which makes every element integral in the original algebra. -/
-theorem exists_common_integral_multiple {C A C' A' : Type*} [CommRing C] [CommRing A]
-    [CommRing C'] [CommRing A'] [Algebra C A] [Algebra C C'] [Algebra A A']
-    [Algebra C A'] [Algebra C' A'] [IsScalarTower C A A'] [IsScalarTower C C' A']
-    (M : Submonoid C) [IsLocalization M C']
-    [IsLocalization (Algebra.algebraMapSubmonoid A M) A']
-    (t : Finset A) (h : ∀ x ∈ t, IsIntegral C' (algebraMap A A' x)) :
-    ∃ c : M, ∀ x ∈ t, IsIntegral C ((c : C) • x) := by
-  classical
-  have single (x : A) (hx : IsIntegral C' (algebraMap A A' x)) :
-      ∃ c : M, IsIntegral C ((c : C) • x) := by
-    obtain ⟨u, hu⟩ := IsIntegral.exists_multiple_integral_of_isLocalization M (algebraMap A A' x) hx
-    have hux : IsIntegral C (algebraMap A A' ((u : C) • x)) := by
-      simpa only [Submonoid.smul_def, Algebra.smul_def, map_mul, ← IsScalarTower.algebraMap_apply] using hu
-    obtain ⟨v, hv, hint⟩ := IsLocalization.exists_isIntegral_smul_of_isIntegral_map
-      (Sₘ := A') M hux
-    exact ⟨⟨v * u, M.mul_mem hv u.property⟩, by simpa only [mul_smul] using hint⟩
-  induction t using Finset.induction_on with
-  | empty => exact ⟨1, by simp⟩
-  | @insert a t hat ih =>
-    obtain ⟨u, hu⟩ := single a (h a (Finset.mem_insert_self _ _))
-    obtain ⟨v, hv⟩ := ih fun x hx => h x (Finset.mem_insert_of_mem hx)
-    refine ⟨u * v, fun x hx => ?_⟩
-    rcases Finset.mem_insert.mp hx with rfl | hx
-    · simpa only [Submonoid.coe_mul, mul_comm (u : C) (v : C), mul_smul] using
-        IsIntegral.smul (v : C) hu
-    · simpa only [Submonoid.coe_mul, mul_smul] using IsIntegral.smul (u : C) (hv x hx)
-
-/-- Applied to the finite-type generators, one denominator suffices for all
-the monic polynomial relations in a generic Noether normalization. -/
-theorem exists_integral_multiple_generators {C A C' A' : Type*} [CommRing C] [CommRing A]
-    [CommRing C'] [CommRing A'] [Algebra C A] [Algebra C C'] [Algebra A A']
-    [Algebra C A'] [Algebra C' A'] [IsScalarTower C A A'] [IsScalarTower C C' A']
-    [Algebra.FiniteType C A] [Algebra.IsIntegral C' A'] (M : Submonoid C) [IsLocalization M C']
-    [IsLocalization (Algebra.algebraMapSubmonoid A M) A'] :
-    ∃ (t : Finset A) (c : M), Algebra.adjoin C (t : Set A) = ⊤ ∧
-      ∀ x ∈ t, IsIntegral C ((c : C) • x) := by
-  obtain ⟨t, ht⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra C A).FG)
-  obtain ⟨c, hc⟩ := exists_common_integral_multiple (C' := C') (A' := A') M t
-    (fun x _ => Algebra.IsIntegral.isIntegral (algebraMap A A' x))
-  exact ⟨t, c, ht, hc⟩
-
-/-- After the common denominator is inverted, each original generator becomes
-integral over the corresponding localized base. -/
-theorem integral_image_of_unit_multiple {C A L B : Type*}
-    [CommRing C] [CommRing A] [CommRing L] [CommRing B]
-    [Algebra C A] [Algebra C L] [Algebra C B] [Algebra A B] [Algebra L B]
-    [IsScalarTower C A B] [IsScalarTower C L B]
-    {c : C} {x : A} (hc : IsUnit (algebraMap C L c)) (hx : IsIntegral C (c • x)) :
-    IsIntegral L (algebraMap A B x) := by
-  obtain ⟨t, ht⟩ := isUnit_iff_exists_inv'.mp hc
-  have hu : algebraMap L B t * algebraMap C B c = 1 := by
-    simpa only [map_mul, map_one, ← IsScalarTower.algebraMap_apply] using congrArg (algebraMap L B) ht
-  apply IsIntegral.of_mul_unit (x := algebraMap A B x) (y := algebraMap C B c) (r := t) hu
-  have h := (hx.map (IsScalarTower.toAlgHom C A B)).tower_top (A := L)
-  simpa only [IsScalarTower.toAlgHom_apply, Algebra.smul_def, map_mul,
-    ← IsScalarTower.algebraMap_apply, mul_comm (algebraMap C B c) _] using h
-
-end ProfiniteDomain.Components
-
-
-
-
-namespace ProfiniteDomain.Components
-
-/-- The localized target is integral once a common denominator for integral
-multiples of a finite algebra generating set is inverted. -/
-theorem integral_on_one_open_of_generator_multiples {C A L B : Type*}
-    [CommRing C] [CommRing A] [CommRing L] [CommRing B]
-    [Algebra C A] [Algebra C L] [Algebra C B] [Algebra A B] [Algebra L B]
-    [IsScalarTower C A B] [IsScalarTower C L B]
-    (c : C) [IsLocalization.Away (algebraMap C A c) B]
-    (unit : IsUnit (algebraMap C L c)) (t : Finset A) (ht : Algebra.adjoin C (t : Set A) = ⊤)
-    (hm : ∀ x ∈ t, IsIntegral C (c • x)) : Algebra.IsIntegral L B := by
-  let f := IsScalarTower.toAlgHom C A B
-  let I := (integralClosure L B).restrictScalars C
-  have hle : Algebra.adjoin C (t : Set A) ≤ I.comap f := by
-    apply Algebra.adjoin_le
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 200000
+namespace ProfiniteDomain.PointBounds
+
+open Polynomial
+
+variable {k F : Type*} [CommRing k] [CommRing F] [Algebra k F]
+variable {ι : Type*}
+
+/-- The evaluations of the coefficient variables and the adjoined root satisfy
+the defining polynomial for every algebra homomorphism out of its quotient. -/
+theorem hypersurface_hom_relation (P : Polynomial (MvPolynomial ι k))
+    (φ : AdjoinRoot P →ₐ[k] F) :
+    Polynomial.eval₂
+      (MvPolynomial.eval₂Hom (algebraMap k F)
+        (fun i => φ (AdjoinRoot.of P (MvPolynomial.X i))))
+      (φ (AdjoinRoot.root P)) P = 0 := by
+  have hcoeff :
+      (MvPolynomial.aeval (fun i => φ (AdjoinRoot.of P (MvPolynomial.X i))) :
+        MvPolynomial ι k →ₐ[k] F) =
+      φ.comp (AdjoinRoot.ofAlgHom k P) := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    simp
+  change Polynomial.eval₂
+    (MvPolynomial.aeval (fun i => φ (AdjoinRoot.of P (MvPolynomial.X i)))).toRingHom
+    (φ (AdjoinRoot.root P)) P = 0
+  rw [hcoeff]
+  change Polynomial.eval₂ (φ.toRingHom.comp (AdjoinRoot.of P))
+    (φ (AdjoinRoot.root P)) P = 0
+  rw [← Polynomial.hom_eval₂]
+  simp
+
+/-- Actual algebra maps from the hypersurface quotient correspond bijectively
+to its full coordinate/root zero set. No field-size or smoothness assumption is needed. -/
+noncomputable def hypersurface_hom_equiv_zeroSet
+    (P : Polynomial (MvPolynomial ι k)) :
+    (AdjoinRoot P →ₐ[k] F) ≃
+      {xy : (ι → F) × F //
+        Polynomial.eval₂ (MvPolynomial.eval₂Hom (algebraMap k F) xy.1) xy.2 P = 0} where
+  toFun φ := ⟨((fun i => φ (AdjoinRoot.of P (MvPolynomial.X i))),
+    φ (AdjoinRoot.root P)), hypersurface_hom_relation P φ⟩
+  invFun xy := AdjoinRoot.liftAlgHom P (MvPolynomial.aeval xy.1.1) xy.1.2 xy.2
+  left_inv φ := by
+    apply AdjoinRoot.algHom_ext'
+    · apply MvPolynomial.algHom_ext
+      intro i
+      simp
+    · simp
+  right_inv xy := by
+    apply Subtype.ext
+    apply Prod.ext
+    · funext i
+      simp
+    · simp
+
+/-- The coordinate count used by the line-incidence estimate is exactly the
+field-valued algebra-hom count of the affine hypersurface. -/
+theorem card_hypersurface_hom_eq_zeroSet
+    (P : Polynomial (MvPolynomial ι k)) :
+    Nat.card (AdjoinRoot P →ₐ[k] F) =
+      Nat.card {xy : (ι → F) × F //
+        Polynomial.eval₂ (MvPolynomial.eval₂Hom (algebraMap k F) xy.1) xy.2 P = 0} :=
+  Nat.card_congr (hypersurface_hom_equiv_zeroSet P)
+
+/-- The same equality in the literal quotient notation used by the primitive
+principal-open chart. -/
+theorem card_hypersurface_quotient_hom_eq_zeroSet
+    (P : Polynomial (MvPolynomial ι k)) :
+    Nat.card ((Polynomial (MvPolynomial ι k) ⧸ Ideal.span {P}) →ₐ[k] F) =
+      Nat.card {xy : (ι → F) × F //
+        Polynomial.eval₂ (MvPolynomial.eval₂Hom (algebraMap k F) xy.1) xy.2 P = 0} :=
+  card_hypersurface_hom_eq_zeroSet P
+
+end ProfiniteDomain.PointBounds
+
+#print axioms ProfiniteDomain.PointBounds.hypersurface_hom_equiv_zeroSet
+#print axioms ProfiniteDomain.PointBounds.card_hypersurface_quotient_hom_eq_zeroSet
+
+
+namespace ProfiniteDomain.PointBounds
+
+open Polynomial
+
+/-- Actual points on the coefficient fiber are exactly points of the original algebra
+over the selected coefficient map into the residue extension. -/
+noncomputable def coefficient_fiber_points_equiv
+    (O A F : Type*) [CommRing O] [CommRing A] [CommRing F] [Algebra O A]
+    (p : Ideal O) [Algebra (O ⧸ p) F] [Algebra O F] [IsScalarTower O (O ⧸ p) F] :
+    ((A ⧸ p.map (algebraMap O A)) →ₐ[O ⧸ p] F) ≃ (A →ₐ[O] F) := by
+  let I := p.map (algebraMap O A)
+  let restrict (g : (A ⧸ I) →ₐ[O ⧸ p] F) := (g.restrictScalars O).comp (Ideal.Quotient.mkₐ O I)
+  have kills (f : A →ₐ[O] F) : I ≤ RingHom.ker f.toRingHom := by
+    apply Ideal.map_le_iff_le_comap.mpr
     intro x hx
-    exact integral_image_of_unit_multiple (A := A) (B := B) unit (hm x hx)
-  rw [ht] at hle
-  have halg (x : A) : IsIntegral L (algebraMap A B x) := hle (show x ∈ (⊤ : Subalgebra C A) from trivial)
-  constructor
-  intro b
-  obtain ⟨⟨x, ⟨s, hs⟩⟩, hb⟩ := IsLocalization.surj (Submonoid.powers (algebraMap C A c)) b
-  obtain ⟨k, hk⟩ := (Submonoid.mem_powers_iff s (algebraMap C A c)).mp hs
-  obtain ⟨v, hv⟩ := isUnit_iff_exists_inv'.mp (unit.pow k)
-  apply IsIntegral.of_mul_unit (y := algebraMap A B s) (r := v)
-  · rw [← hk, map_pow, ← IsScalarTower.algebraMap_apply C A B]
-    simpa only [map_mul, map_pow, map_one, ← IsScalarTower.algebraMap_apply C L B] using
-      congrArg (algebraMap L B) hv
-  · exact hb.symm ▸ halg x
+    change f (algebraMap O A x) = 0
+    rw [f.commutes, IsScalarTower.algebraMap_apply O (O ⧸ p) F]
+    change algebraMap (O ⧸ p) F (Ideal.Quotient.mk p x) = 0
+    rw [Ideal.Quotient.eq_zero_iff_mem.mpr hx, map_zero]
+  let lift (f : A →ₐ[O] F) : (A ⧸ I) →ₐ[O ⧸ p] F :=
+    { (Ideal.Quotient.liftₐ I f (kills f)).toRingHom with
+      commutes' := fun x => by
+        obtain ⟨r,rfl⟩ := Ideal.Quotient.mk_surjective x
+        change f (algebraMap O A r) = algebraMap (O ⧸ p) F (Ideal.Quotient.mk p r)
+        rw [f.commutes, IsScalarTower.algebraMap_apply O (O ⧸ p) F] <;> rfl }
+  exact { toFun := restrict, invFun := lift,
+          left_inv := fun g => AlgHom.ext fun x => by
+            obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective x
+            rfl,
+          right_inv := fun _ => AlgHom.ext fun _ => rfl }
 
-/-- An integral localization of a finite-type map spreads to one principal
-open. The statement records the denominator before choosing its two localizations. -/
-theorem exists_one_integral_open {C A C' A' : Type*} [CommRing C] [CommRing A]
-    [CommRing C'] [CommRing A'] [Algebra C A] [Algebra C C'] [Algebra A A']
-    [Algebra C A'] [Algebra C' A'] [IsScalarTower C A A'] [IsScalarTower C C' A']
-    [Algebra.FiniteType C A] [Algebra.IsIntegral C' A'] (M : Submonoid C) [IsLocalization M C']
-    [IsLocalization (Algebra.algebraMapSubmonoid A M) A'] :
-    ∃ c : M, ∀ (L B : Type) [CommRing L] [CommRing B] [Algebra C L] [Algebra C B]
-      [Algebra A B] [Algebra L B] [IsScalarTower C A B] [IsScalarTower C L B]
-      [IsLocalization.Away (algebraMap C A (c : C)) B],
-      IsUnit (algebraMap C L (c : C)) → Algebra.IsIntegral L B := by
-  obtain ⟨t, c, ht, hm⟩ := exists_integral_multiple_generators (A := A) (C' := C') (A' := A') M
-  refine ⟨c, ?_⟩
-  intro L B _ _ _ _ _ _ _ _ _ hc
-  exact integral_on_one_open_of_generator_multiples (c : C) hc t ht hm
+/-- A coefficient specialization of a monic model has precisely the same points as
+the integral model over that coefficient map. Monicity is not needed for this identity. -/
+theorem monic_model_specialization_points (O F : Type*) [CommRing O] [Field F]
+    [Algebra O F] {ι : Type*} (P : Polynomial (MvPolynomial ι O)) :
+    Nat.card ((Polynomial (MvPolynomial ι O) ⧸ Ideal.span {P}) →ₐ[O] F) =
+      Nat.card ((Polynomial (MvPolynomial ι F) ⧸ Ideal.span {P.map (MvPolynomial.map (algebraMap O F))}) →ₐ[F] F) := by
+  rw [card_hypersurface_quotient_hom_eq_zeroSet, card_hypersurface_quotient_hom_eq_zeroSet]
+  apply Nat.card_congr
+  apply Equiv.subtypeEquivRight
+  intro v
+  rw [Polynomial.eval₂_map]
+  have e : (MvPolynomial.eval₂Hom (algebraMap F F) v.1).comp (MvPolynomial.map (algebraMap O F)) =
+      MvPolynomial.eval₂Hom (algebraMap O F) v.1 := by
+    apply RingHom.ext
+    intro f
+    simp only [RingHom.comp_apply, MvPolynomial.eval₂Hom_map_hom]
+    rfl
+  rw [e]
 
-end ProfiniteDomain.Components
-
-
-
-
-namespace ProfiniteDomain.Components
-
-/-- Rescaling all affine coordinates by a unit is an automorphism. -/
-noncomputable def dilateCoordinates (K : Type*) [CommRing K] (ι : Type*) (u : Kˣ) :
-    MvPolynomial ι K ≃ₐ[K] MvPolynomial ι K :=
-  AlgEquiv.ofAlgHom
-    (MvPolynomial.aeval fun i : ι => MvPolynomial.C (u : K) * MvPolynomial.X i)
-    (MvPolynomial.aeval fun i : ι => MvPolynomial.C (↑u⁻¹ : K) * MvPolynomial.X i)
-    (by
-      apply MvPolynomial.algHom_ext
-      intro i
-      simp only [AlgHom.comp_apply, AlgHom.id_apply, map_mul, MvPolynomial.aeval_X,
-        MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
-      rw [← mul_assoc, ← MvPolynomial.C_mul]
-      simp)
-    (by
-      apply MvPolynomial.algHom_ext
-      intro i
-      simp only [AlgHom.comp_apply, AlgHom.id_apply, map_mul, MvPolynomial.aeval_X,
-        MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq]
-      rw [← mul_assoc, ← MvPolynomial.C_mul]
-      simp)
-
-/-- Normalization of the rational generic fiber can be chosen so that all of
-its independent coordinates are images of elements of the original algebra. -/
-theorem exists_lifted_generic_normalization (A B : Type*) [CommRing A] [CommRing B]
-    [Algebra A B] [Algebra ℚ B] [Algebra.FiniteType ℚ B] [Nontrivial B]
-    [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) B] :
-    ∃ (n : ℕ) (g : MvPolynomial (Fin n) ℚ →ₐ[ℚ] B), Function.Injective g ∧ g.IsIntegral ∧
-      ∀ i : Fin n, ∃ x : A, algebraMap A B x = g (MvPolynomial.X i) := by
-  obtain ⟨n, h, hinj, hint⟩ := exists_integral_inj_algHom_of_fg ℚ B
-  let M := Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)
-  obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finite M
-    (fun i : Fin n => h (MvPolynomial.X i))
-  obtain ⟨z, hz, heq⟩ := b.property
-  have hz0 : z ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp hz
-  let u : ℚˣ := Units.mk0 (z : ℚ) (Int.cast_ne_zero.mpr hz0)
-  let d := dilateCoordinates ℚ (Fin n) u
-  let g := h.comp d.toAlgHom
-  refine ⟨n, g, hinj.comp d.injective, ?_, ?_⟩
-  · exact RingHom.IsIntegral.trans d.toRingEquiv.toRingHom h.toRingHom
-      (RingHom.isIntegral_of_surjective _ d.surjective) hint
-  · intro i
-    obtain ⟨x, hx⟩ := hb i
-    have hval : (b : A) = (z : A) := by simpa using heq.symm
-    refine ⟨x, hx.trans ?_⟩
-    change (b : A) • h (MvPolynomial.X i) = g (MvPolynomial.X i)
-    rw [hval]
-    simp [g, d, dilateCoordinates, u, Algebra.smul_def, MvPolynomial.C_eq_algebraMap,
-      -MvPolynomial.algebraMap_eq]
-
-end ProfiniteDomain.Components
+end ProfiniteDomain.PointBounds
 
 
+namespace ProfiniteDomain.PointBounds
+
+open Polynomial
+
+/-- A monic equation gives a point bound in every characteristic, even on
+exceptional fibers where geometric irreducibility can fail. -/
+theorem monic_model_points_le (O F : Type*) [CommRing O] [Field F] [Finite F]
+    [Algebra O F] (d : ℕ) (P : Polynomial (MvPolynomial (Fin d) O)) (hP : P.Monic) :
+    Nat.card ((Polynomial (MvPolynomial (Fin d) O) ⧸ Ideal.span {P}) →ₐ[O] F) ≤
+      P.natDegree * Nat.card F ^ d := by
+  classical
+  letI := Fintype.ofFinite F
+  let ev (x : Fin d → F) := MvPolynomial.eval₂Hom (algebraMap O F) x
+  let h (x : Fin d → F) := P.map (ev x)
+  let T : Finset ((Fin d → F) × F) := Finset.univ.filter fun v => P.eval₂ (ev v.1) v.2 = 0
+  have hsub : T ⊆ Finset.univ.biUnion (fun x : Fin d → F => {x} ×ˢ (h x).roots.toFinset) := by
+    intro v hv
+    apply Finset.mem_biUnion.mpr
+    refine ⟨v.1, Finset.mem_univ _, Finset.mem_product.mpr ⟨Finset.mem_singleton_self _, ?_⟩⟩
+    apply Multiset.mem_toFinset.mpr
+    apply (Polynomial.mem_roots (hP.map (ev v.1)).ne_zero).mpr
+    change (P.map (ev v.1)).eval v.2 = 0
+    simpa only [Polynomial.eval_map] using (Finset.mem_filter.mp hv).2
+  have bound : T.card ≤ (Finset.univ : Finset (Fin d → F)).card * P.natDegree := by
+    refine (Finset.card_le_card hsub).trans (Finset.card_biUnion_le.trans ?_)
+    rw [← smul_eq_mul]
+    apply Finset.sum_le_card_nsmul
+    intro x _
+    rw [Finset.card_product, Finset.card_singleton, one_mul]
+    exact (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans Polynomial.natDegree_map_le)
+  rw [card_hypersurface_quotient_hom_eq_zeroSet, Nat.card_eq_fintype_card, Fintype.card_subtype]
+  simpa only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, Nat.card_eq_fintype_card, mul_comm] using bound
+
+end ProfiniteDomain.PointBounds
 
 
-namespace ProfiniteDomain.Components
+namespace ProfiniteDomain.PointBounds
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-/-- Rational normalization with lifted coordinates descends to one integer open. -/
-theorem exists_integer_open_normalization_of_generic (A B : Type)
-    [CommRing A] [CommRing B] [Algebra.FiniteType ℤ A]
-    [Algebra A B] [Algebra ℚ B] [Algebra.FiniteType ℚ B] [Nontrivial B]
-    [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) B] :
-    ∃ z : ℤ, z ≠ 0 ∧ ∃ n : ℕ,
-      ∃ f : MvPolynomial (Fin n) (Localization.Away z) →+* Localization.Away (z : A),
-        Function.Injective f ∧ RingHom.IsIntegral
-          (R := MvPolynomial (Fin n) (Localization.Away z))
-          (A := Localization.Away (z : A)) f := by
-  classical
-  obtain ⟨n, g, hg, hgi, hx⟩ := exists_lifted_generic_normalization A B
-  choose x hx using hx
-  let C := MvPolynomial (Fin n) ℤ
-  let C' := MvPolynomial (Fin n) ℚ
-  let h : C →ₐ[ℤ] A := MvPolynomial.aeval x
-  let : Algebra C C' := MvPolynomial.algebraMvPolynomial
-  have hcomm : (algebraMap A B).comp h.toRingHom =
-      g.toRingHom.comp (algebraMap C C') := by
-    apply MvPolynomial.ringHom_ext'
-    · exact Subsingleton.elim _ _
-    · intro i
-      change (algebraMap A B) ((MvPolynomial.aeval (R := ℤ) x) (MvPolynomial.X i)) =
-        g ((MvPolynomial.map (algebraMap ℤ ℚ)) (MvPolynomial.X i))
-      rw [MvPolynomial.aeval_X, MvPolynomial.map_X]
-      exact hx i
-  have hh : Function.Injective h := by
-    intro p q hpq
-    apply MvPolynomial.map_injective (algebraMap ℤ ℚ) Int.cast_injective
-    apply hg
-    change g (algebraMap C C' p) = g (algebraMap C C' q)
-    exact (DFunLike.congr_fun hcomm p).symm.trans
-      ((congrArg (algebraMap A B) hpq).trans (DFunLike.congr_fun hcomm q))
-  let : Algebra C A := h.toRingHom.toAlgebra
-  let : Algebra C B := ((algebraMap A B).comp h.toRingHom).toAlgebra
-  let : Algebra C' B := g.toRingHom.toAlgebra
-  let : IsScalarTower C A B := IsScalarTower.of_algebraMap_eq' rfl
-  let : IsScalarTower C C' B := IsScalarTower.of_algebraMap_eq' hcomm
-  let : Algebra.FiniteType C A := Algebra.FiniteType.of_restrictScalars_finiteType ℤ C A
-  let : Algebra.IsIntegral C' B := ⟨hgi⟩
-  let M := Algebra.algebraMapSubmonoid C (nonZeroDivisors ℤ)
-  let : IsLocalization M C' := by
-    change IsLocalization ((nonZeroDivisors ℤ).map MvPolynomial.C) C'
-    infer_instance
-  have hM : Algebra.algebraMapSubmonoid A M =
-      Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ) := by
-    ext a
-    simp only [M, Algebra.algebraMapSubmonoid, Submonoid.mem_map]
-    constructor
-    · rintro ⟨_, ⟨z, hz, rfl⟩, hza⟩
-      exact ⟨z, hz, by simpa only [← IsScalarTower.algebraMap_apply] using hza⟩
-    · rintro ⟨z, hz, rfl⟩
-      exact ⟨algebraMap ℤ C z, ⟨z, hz, rfl⟩, (IsScalarTower.algebraMap_apply ℤ C A z).symm⟩
-  let : IsLocalization (Algebra.algebraMapSubmonoid A M) B := hM.symm ▸ inferInstance
-  obtain ⟨c, hc⟩ := exists_one_integral_open (A := A) (C' := C') (A' := B) M
-  obtain ⟨z, hz, hzc⟩ := c.property
-  have hz0 : z ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp hz
-  let L := MvPolynomial (Fin n) (Localization.Away z)
-  let T := Localization.Away (z : A)
-  let : Algebra C L := MvPolynomial.algebraMvPolynomial
-  have hcA : algebraMap C A (c : C) = (z : A) := by
-    rw [← hzc]
-    exact (IsScalarTower.algebraMap_apply ℤ C A z).symm
-  let : IsLocalization.Away (c : C) L := by
-    rw [← hzc]
-    change IsLocalization (Submonoid.powers (MvPolynomial.C z)) L
-    rw [← Submonoid.map_powers]
-    infer_instance
-  let : IsLocalization.Away (algebraMap C A (c : C)) T := hcA.symm ▸ inferInstance
-  let : Algebra L T := localizationAlgebra (Submonoid.powers (c : C)) A
-  let : IsScalarTower C L T :=
-    isScalarTower_localizationAlgebra (Submonoid.powers (c : C)) A
-  have hu : IsUnit (algebraMap C L (c : C)) :=
-    IsLocalization.Away.algebraMap_isUnit (S := L) (c : C)
-  let : Algebra.IsIntegral L T := hc L T hu
-  refine ⟨z, hz0, n, algebraMap L T, ?_, ?_⟩
-  · exact localizationAlgebra_injective (M := Submonoid.powers (c : C)) (S := A) L T hh
-  · exact fun t => Algebra.IsIntegral.isIntegral t
-
-/-- The descended polynomial normalization makes closed local dimension uniform. -/
-theorem exists_uniform_integer_open_dimension_of_generic (A B : Type)
-    [CommRing A] [CommRing B] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
-    [Algebra A B] [Algebra ℚ B] [Algebra.FiniteType ℚ B] [Nontrivial B]
-    [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) B] :
-    ∃ z : ℤ, z ≠ 0 ∧ ∀ m : MaximalSpectrum (Localization.Away (z : A)),
-      ringKrullDim (Localization.AtPrime m.1) =
-        ringKrullDim (Localization.Away (z : A)) := by
-  obtain ⟨z, hz, n, f, hf, hfi⟩ := exists_integer_open_normalization_of_generic A B
-  let T := Localization.Away (z : A)
-  have hza : (z : A) ≠ 0 := Int.cast_ne_zero.mpr hz
-  let : IsDomain T := IsLocalization.isDomain_of_le_nonZeroDivisors T
-    (powers_le_nonZeroDivisors_of_noZeroDivisors hza)
-  let D := MvPolynomial (Fin n) (Localization.Away z)
-  let : Algebra D T := f.toAlgebra
-  let : FaithfulSMul D T := (faithfulSMul_iff_algebraMap_injective D T).mpr hf
-  let : Algebra.IsIntegral D T := ⟨hfi⟩
-  refine ⟨z, hz, fun m => ?_⟩
-  exact localDimension_eq_global_of_integer_open_normalization z hz n T m.1
-
-open scoped TensorProduct
-
-attribute [local instance] Algebra.TensorProduct.rightAlgebra in
-/-- A characteristic-zero affine integral integer algebra has an injective
-integral polynomial normalization after inverting a nonzero integer. -/
-theorem exists_integer_open_normalization (A : Type) [CommRing A] [IsDomain A]
-    [CharZero A] [Algebra.FiniteType ℤ A] :
-    ∃ z : ℤ, z ≠ 0 ∧ ∃ n : ℕ,
-      ∃ f : MvPolynomial (Fin n) (Localization.Away z) →+* Localization.Away (z : A),
-        Function.Injective f ∧ RingHom.IsIntegral
-          (R := MvPolynomial (Fin n) (Localization.Away z))
-          (A := Localization.Away (z : A)) f := by
-  let B := ℚ ⊗[ℤ] A
-  have hM : Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ) ≤ nonZeroDivisors A := by
-    rintro r ⟨z, hz, rfl⟩
-    exact mem_nonZeroDivisors_of_ne_zero
-      (Int.cast_ne_zero.mpr (mem_nonZeroDivisors_iff_ne_zero.mp hz))
-  let : IsDomain B := IsLocalization.isDomain_of_le_nonZeroDivisors B hM
-  exact exists_integer_open_normalization_of_generic A B
-
-/-- Every closed point has the global dimension on some principal integer open. -/
-theorem exists_uniform_integer_open_dimension (A : Type) [CommRing A] [IsDomain A]
-    [CharZero A] [Algebra.FiniteType ℤ A] :
-    ∃ z : ℤ, z ≠ 0 ∧ ∀ m : MaximalSpectrum (Localization.Away (z : A)),
-      ringKrullDim (Localization.AtPrime m.1) =
-        ringKrullDim (Localization.Away (z : A)) := by
-  obtain ⟨z, hz, n, f, hf, hfi⟩ := exists_integer_open_normalization A
-  let T := Localization.Away (z : A)
-  have hza : (z : A) ≠ 0 := Int.cast_ne_zero.mpr hz
-  let : IsDomain T := IsLocalization.isDomain_of_le_nonZeroDivisors T
-    (powers_le_nonZeroDivisors_of_noZeroDivisors hza)
-  let D := MvPolynomial (Fin n) (Localization.Away z)
-  let : Algebra D T := f.toAlgebra
-  let : FaithfulSMul D T := (faithfulSMul_iff_algebraMap_injective D T).mpr hf
-  let : Algebra.IsIntegral D T := ⟨hfi⟩
-  refine ⟨z, hz, fun m => ?_⟩
-  exact localDimension_eq_global_of_integer_open_normalization z hz n T m.1
-
-end ProfiniteDomain.Components
-
-
-
-
-namespace ProfiniteDomain.Components
-
-variable {A : Type*} [CommRing A]
-
-/-- A product of witnesses lies in every ideal on the list while avoiding the prime. -/
-private theorem exists_separator (P : Ideal A) (hp : P.IsPrime)
-    (T : Finset (Ideal A)) (hT : ∀ Q ∈ T, ¬ Q ≤ P) :
-    ∃ a : A, a ∉ P ∧ ∀ Q ∈ T, a ∈ Q := by
-  classical
-  induction T using Finset.induction_on with
-  | empty =>
-    exact ⟨1, fun h => hp.ne_top ((Ideal.eq_top_iff_one _).mpr h), by simp⟩
-  | @insert Q T hQT ih =>
-    have hQP := hT Q (Finset.mem_insert_self Q T)
-    have hex : ∃ x : A, x ∈ Q ∧ x ∉ P := by
-      by_contra! h
-      exact hQP (fun x hx => h x hx)
-    obtain ⟨x, hxQ, hxP⟩ := hex
-    obtain ⟨y, hyP, hy⟩ := ih (fun J hJ => hT J (Finset.mem_insert_of_mem hJ))
-    refine ⟨x * y, fun h => (hp.mem_or_mem h).elim hxP hyP, ?_⟩
-    intro J hJ
-    rcases Finset.mem_insert.mp hJ with rfl | hJ
-    · exact J.mul_mem_right y hxQ
-    · exact J.mul_mem_left x (hy J hJ)
-
-/-- Every basic open meeting a given irreducible component contains a closed point
-of that component which belongs to no other irreducible component. -/
-theorem exists_closedPoint_on_only_component [IsNoetherianRing A] [IsJacobsonRing A]
-    (P : minimalPrimes A) (f : A) (hf : f ∉ P.1) :
-    ∃ m : MaximalSpectrum A, P.1 ≤ m.1 ∧ f ∉ m.1 ∧
-      ∀ Q : minimalPrimes A, Q.1 ≤ m.1 → Q = P := by
-  classical
-  have hp : P.1.IsPrime := P.property.1.1
-  let others := (minimalPrimes.finite_of_isNoetherianRing A).toFinset.erase P.1
-  have hothers : ∀ Q ∈ others, ¬ Q ≤ P.1 := by
-    intro Q hQ hle
-    obtain ⟨hne, hmem⟩ := Finset.mem_erase.mp hQ
-    have hmin : Q ∈ minimalPrimes A := by simpa using hmem
-    exact hne (le_antisymm hle (P.property.2 ⟨hmin.1.1, bot_le⟩ hle))
-  obtain ⟨a, haP, ha⟩ := exists_separator P.1 hp others hothers
-  have haf : a * f ∉ P.1 := fun h => (hp.mem_or_mem h).elim haP hf
-  obtain ⟨M, hPM, hM, hafM⟩ : ∃ M : Ideal A, P.1 ≤ M ∧ M.IsMaximal ∧ a * f ∉ M := by
-    by_contra! h
-    apply haf
-    rw [← isJacobsonRing_iff_prime_eq.mp (inferInstance : IsJacobsonRing A) P.1 hp]
-    exact Ideal.mem_sInf.mpr fun J hJ => h J hJ.1 hJ.2
-  refine ⟨⟨M, hM⟩, hPM, fun h => hafM (M.mul_mem_left a h), ?_⟩
-  intro Q hQM
-  apply Subtype.ext
-  by_contra hne
-  have hmem : Q.1 ∈ others := by
-    apply Finset.mem_erase.mpr
-    exact ⟨hne, by simp⟩
-  exact hafM (M.mul_mem_right f (hQM (ha Q.1 hmem)))
-
-/-- At a closed point private to a component, the entire interval of primes
-below the maximal ideal belongs to that component. This identifies the prime
-chains available for computing the local dimension on the component. -/
-theorem le_every_prime_below_private_closedPoint
-    (P : minimalPrimes A) (m : MaximalSpectrum A)
-    (hprivate : ∀ Q : minimalPrimes A, Q.1 ≤ m.1 → Q = P)
-    (J : Ideal A) (hJ : J.IsPrime) (hJm : J ≤ m.1) : P.1 ≤ J := by
-  let : J.IsPrime := hJ
-  obtain ⟨Q, hQ, hQJ⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal A)) (J := J) bot_le
-  have heq := hprivate ⟨Q, hQ⟩ (hQJ.trans hJm)
-  exact (congrArg Subtype.val heq) ▸ hQJ
-
-end ProfiniteDomain.Components
-
-
-
-
-namespace ProfiniteDomain.Components
-
-variable {A : Type*} [CommRing A]
-
-/-- The point of a closed affine subscheme determined by an ambient prime
-containing the defining ideal. -/
-def quotientPoint (I : Ideal A) (q : PrimeSpectrum A) (hIq : I ≤ q.asIdeal) :
-    PrimeSpectrum (A ⧸ I) :=
-  ⟨q.asIdeal.map (Ideal.Quotient.mk I), Ideal.isPrime_map_quotientMk_of_isPrime hIq⟩
-
-set_option maxHeartbeats 1200000 in
-/-- If every prime below a point contains I, quotienting by I preserves its
-entire interval of generalizations, including its specialization order. -/
-def quotientPrimeInterval (I : Ideal A) (m : PrimeSpectrum A)
-    (h : ∀ q : PrimeSpectrum A, q ≤ m → I ≤ q.asIdeal) :
-    Set.Iic m ≃o Set.Iic (quotientPoint I m (h m le_rfl)) where
-  toFun q := ⟨quotientPoint I q.1 (h q.1 q.2), Ideal.map_mono q.2⟩
-  invFun q := by
-    let mk := Ideal.Quotient.mk I
-    refine ⟨⟨q.1.asIdeal.comap mk, Ideal.comap_isPrime mk q.1.asIdeal⟩, ?_⟩
-    have hle : q.1.asIdeal.comap mk ≤ (m.asIdeal.map mk).comap mk :=
-      Ideal.comap_mono q.2
-    exact hle.trans_eq (Ideal.comap_map_mk (h m le_rfl))
-  left_inv q := by
-    apply Subtype.ext
-    apply PrimeSpectrum.ext_iff.mpr
-    change (q.1.asIdeal.map (Ideal.Quotient.mk I)).comap (Ideal.Quotient.mk I) = q.1.asIdeal
-    exact Ideal.comap_map_mk (h q.1 q.2)
-  right_inv q := by
-    apply Subtype.ext
-    apply PrimeSpectrum.ext_iff.mpr
-    change (q.1.asIdeal.comap (Ideal.Quotient.mk I)).map (Ideal.Quotient.mk I) = q.1.asIdeal
-    exact Ideal.map_comap_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective q.1.asIdeal
-  map_rel_iff' := by
-    intro q r
-    change q.1.asIdeal.map (Ideal.Quotient.mk I) ≤ r.1.asIdeal.map (Ideal.Quotient.mk I) ↔
-      q.1.asIdeal ≤ r.1.asIdeal
-    rw [Ideal.map_le_iff_le_comap, Ideal.comap_map_mk (h r.1 r.2)]
-
-/-- The ambient local ring and the local ring of the closed subscheme have
-equal Krull dimension under the interval hypothesis. -/
-theorem localDimension_eq_quotient (I : Ideal A) (m : PrimeSpectrum A)
-    (h : ∀ q : PrimeSpectrum A, q ≤ m → I ≤ q.asIdeal) :
-    ringKrullDim (Localization.AtPrime m.asIdeal) =
-      ringKrullDim (Localization.AtPrime (quotientPoint I m (h m le_rfl)).asIdeal) := by
-  let q := quotientPoint I m (h m le_rfl)
-  let ambient := IsLocalization.AtPrime.primeSpectrumOrderIso
-    (Localization.AtPrime m.asIdeal) m.asIdeal
-  let component := IsLocalization.AtPrime.primeSpectrumOrderIso
-    (Localization.AtPrime q.asIdeal) q.asIdeal
-  exact Order.krullDim_eq_of_orderIso ((ambient.trans (quotientPrimeInterval I m h)).trans component.symm)
-
-/-- Each irreducible component has closed points in every basic open meeting
-it at which its own local dimension equals the ambient local dimension. -/
-theorem exists_closedPoint_with_component_dimension [IsNoetherianRing A] [IsJacobsonRing A]
-    (P : minimalPrimes A) (f : A) (hf : f ∉ P.1) :
-    ∃ (m : MaximalSpectrum A) (hPm : P.1 ≤ m.asIdeal), f ∉ m.asIdeal ∧
-      ringKrullDim (Localization.AtPrime m.toPrimeSpectrum.asIdeal) =
-        ringKrullDim (Localization.AtPrime (quotientPoint P.1 m.toPrimeSpectrum hPm).asIdeal) := by
-  obtain ⟨m, hPm, hfm, hprivate⟩ := exists_closedPoint_on_only_component P f hf
-  refine ⟨m, hPm, hfm, localDimension_eq_quotient P.1 m.toPrimeSpectrum ?_⟩
-  intro q hqm
-  exact le_every_prime_below_private_closedPoint P m hprivate q.asIdeal q.isPrime hqm
-
-end ProfiniteDomain.Components
-
-
-
-
-namespace ProfiniteDomain.Components
-
-open IsLocalRing
-
-/-- A system of at most `n` parameters, expressed solely in the local ring. -/
-def ParameterCover (A : Type*) [CommRing A] [IsLocalRing A] (n : ℕ) : Prop :=
-  ∃ s : Finset A, s.card ≤ n ∧ Ideal.span (s : Set A) ≤ maximalIdeal A ∧
-    ∃ k : ℕ, maximalIdeal A ^ k ≤ Ideal.span (s : Set A)
-
-/-- The least number of generators in these covers computes local dimension. -/
-theorem parameterCover_iff_height_le (A : Type*) [CommRing A] [IsLocalRing A]
-    [IsNoetherianRing A] (n : ℕ) : ParameterCover A n ↔ (maximalIdeal A).height ≤ n := by
-  constructor
-  · rintro ⟨s, hcard, hproper, k, hpower⟩
-    have hmin : maximalIdeal A ∈ (Ideal.span (s : Set A)).minimalPrimes := by
-      refine ⟨⟨inferInstance, hproper⟩, ?_⟩
-      intro J hJ _
-      let : J.IsPrime := hJ.1
-      exact Ideal.IsPrime.le_of_pow_le (hpower.trans hJ.2)
-    exact (Ideal.height_le_card_of_mem_minimalPrimes_span_finset hmin).trans (by exact_mod_cast hcard)
-  · intro h
-    obtain ⟨s, hmin, hcard⟩ :=
-      (maximalIdeal A).exists_finset_card_eq_height_of_isNoetherianRing
-    have hrad : maximalIdeal A ≤ (Ideal.span (s : Set A)).radical := by
-      rw [Ideal.radical_eq_sInf]
-      refine le_sInf fun J hJ => ?_
-      exact hmin.2 ⟨hJ.2, hJ.1⟩ (le_maximalIdeal hJ.2.ne_top)
-    obtain ⟨k, hk⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hrad
-      (IsNoetherian.noetherian (maximalIdeal A))
-    refine ⟨s, ?_, hmin.le, k, hk⟩
-    exact_mod_cast hcard.trans_le h
-
-/-- Extending the maximal ideal carries every parameter cover forward. -/
-theorem ParameterCover.map {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
-    (f : A →+* B) (hm : (maximalIdeal A).map f = maximalIdeal B) {n : ℕ}
-    (h : ParameterCover A n) : ParameterCover B n := by
-  classical
-  obtain ⟨s, hs, hsm, k, hk⟩ := h
-  refine ⟨s.image f, Finset.card_image_le.trans hs, ?_, k, ?_⟩
-  · simpa only [← hm, Finset.coe_image, ← Ideal.map_span] using Ideal.map_mono (f := f) hsm
-  · simpa only [← hm, Finset.coe_image, ← Ideal.map_span, ← Ideal.map_pow] using
-      Ideal.map_mono (f := f) hk
-
-/-- Evaluation on each infinitesimal quotient and Nakayama lift parameter covers
-back to the original noetherian local ring. The auxiliary local ring may be arbitrary. -/
-theorem ParameterCover.descend {A B : Type*} [CommRing A] [CommRing B]
-    [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A]
-    (f : A →+* B) (hm : (maximalIdeal A).map f = maximalIdeal B)
-    (truncation : ∀ k : ℕ, ∃ g : B →+* A ⧸ maximalIdeal A ^ k,
-      g.comp f = Ideal.Quotient.mk (maximalIdeal A ^ k)) {n : ℕ} (h : ParameterCover B n) :
-    ParameterCover A n := by
-  classical
-  obtain ⟨s, hcard, hproper, k, hpow⟩ := h
-  let m := maximalIdeal A
-  let mk := Ideal.Quotient.mk (m ^ (k + 1))
-  obtain ⟨g, hg⟩ := truncation (k + 1)
-  choose lift hlift using fun b : B => (Ideal.Quotient.mk_surjective (I := m ^ (k+1)) (g b))
-  let t := s.image lift
-  let I := Ideal.span (t : Set A)
-  have hI : I.map mk = (Ideal.span (s : Set B)).map g := by
-    change (Ideal.span ((s.image lift : Finset A) : Set A)).map mk = _
-    rw [Ideal.map_span, Ideal.map_span, Finset.coe_image, Set.image_image]
-    exact congrArg (fun v : B → A ⧸ m ^ (k + 1) => Ideal.span (v '' (s : Set B))) (funext hlift)
-  have hm' : (maximalIdeal B).map g = m.map mk := by rw [← hm, Ideal.map_map, hg]
-  have hIm : I ≤ m := by
-    have himage : I.map mk ≤ m.map mk := by rw [hI, ← hm']; exact Ideal.map_mono hproper
-    have hle := Ideal.map_le_iff_le_comap.mp himage
-    exact hle.trans_eq (Ideal.comap_map_mk (Ideal.pow_le_self (Nat.succ_ne_zero k)))
-  have hpow' : (m ^ k).map mk ≤ I.map mk := by
-    rw [Ideal.map_pow, ← hm', hI, ← Ideal.map_pow]
-    exact Ideal.map_mono hpow
-  have hlifted : m ^ k ≤ I ⊔ m ^ (k+1) := by
-    have hh := Ideal.map_le_iff_le_comap.mp hpow'
-    rw [Ideal.comap_map_of_surjective' mk Ideal.Quotient.mk_surjective I] at hh
-    simpa only [mk, Ideal.mk_ker] using hh
-  have hfinal : m ^ k ≤ I :=
-    Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian (m ^ k))
-      (maximalIdeal_le_jacobson (⊥ : Ideal A)) (by simpa only [m, Ideal.smul_eq_mul, pow_succ'] using hlifted)
-  exact ⟨t, Finset.card_image_le.trans hcard, hIm, k, hfinal⟩
-
-end ProfiniteDomain.Components
-
-
-
-
-namespace ProfiniteDomain.Components
-
-open IsLocalRing
-
-/-- Parameter covers in a noetherian local ring and in its completion have the
-same possible sizes. Only the finite quotients and Nakayama are used. -/
-theorem parameterCover_adicCompletion_iff (A : Type*) [CommRing A] [IsLocalRing A]
-    [IsNoetherianRing A] (n : ℕ) :
-    ParameterCover (AdicCompletion (maximalIdeal A) A) n ↔ ParameterCover A n := by
-  let f := algebraMap A (AdicCompletion (maximalIdeal A) A)
-  have hm : (maximalIdeal A).map f = maximalIdeal (AdicCompletion (maximalIdeal A) A) :=
-    AdicCompletion.maximalIdeal_eq_map.symm
-  constructor
-  · apply ParameterCover.descend f hm
-    intro k
-    refine ⟨(AdicCompletion.evalₐ (maximalIdeal A) k).toRingHom, ?_⟩
-    ext x
-    exact (AdicCompletion.evalₐ (maximalIdeal A) k).commutes x
-  · exact ParameterCover.map f hm
-
-private theorem height_le_of_completionEquiv (C D : Type*) [CommRing C] [CommRing D] [IsLocalRing C] [IsLocalRing D]
-    [IsNoetherianRing C] [IsNoetherianRing D]
-    (g : AdicCompletion (maximalIdeal C) C ≃+* AdicCompletion (maximalIdeal D) D) :
-    (maximalIdeal D).height ≤ (maximalIdeal C).height := by
-  let n := (maximalIdeal C).height.toNat
-  have hn : (n : ℕ∞) = (maximalIdeal C).height :=
-    ENat.natCast_toNat_eq_self.mpr (Ideal.height_ne_top Ideal.IsPrime.ne_top')
-  rw [← hn, ← parameterCover_iff_height_le]
-  apply (parameterCover_adicCompletion_iff D n).mp
-  apply ParameterCover.map g.toRingHom
-  · exact eq_maximalIdeal (Ideal.map_isMaximal_of_equiv g)
-  · apply (parameterCover_adicCompletion_iff C n).mpr
-    exact (parameterCover_iff_height_le C n).mpr hn.ge
-
-/-- An isomorphism of completions of noetherian local rings preserves the
-Krull dimensions of the original rings. -/
-theorem localDimension_eq_of_completionEquiv (A B : Type*) [CommRing A] [CommRing B]
-    [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A] [IsNoetherianRing B]
-    (e : AdicCompletion (maximalIdeal A) A ≃+* AdicCompletion (maximalIdeal B) B) :
-    ringKrullDim A = ringKrullDim B := by
-  have h : (maximalIdeal A).height = (maximalIdeal B).height :=
-    le_antisymm (height_le_of_completionEquiv B A e.symm) (height_le_of_completionEquiv A B e)
-  rw [← maximalIdeal_height_eq_ringKrullDim (R := A), ← maximalIdeal_height_eq_ringKrullDim (R := B), h]
-
-end ProfiniteDomain.Components
-
-
-
-
-namespace ProfiniteDomain.Decomposition
-
-open OMA.S_mo_361229
-
-variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
-
-omit [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] in
-/-- An integer vanishes at a closed point precisely when its image is zero in
-the residue field. Abstract residue-ring isomorphisms therefore preserve this condition. -/
-theorem int_mem_iff_of_residueEquiv (r : MaximalSpectrum R) (s : MaximalSpectrum S)
-    (g : (R ⧸ r.1) ≃+* (S ⧸ s.1)) (z : ℤ) : (z : R) ∈ r.1 ↔ (z : S) ∈ s.1 := by
-  have criterion (A : Type) [CommRing A] (I : Ideal A) :
-      (z : A) ∈ I ↔ (z : A ⧸ I) = 0 := by
-    simpa only [map_intCast] using (Ideal.Quotient.eq_zero_iff_mem (I := I) (a := (z : A))).symm
-  rw [criterion, criterion]
-  constructor
-  · intro h
-    simpa only [map_intCast, map_zero] using congrArg g h
-  · intro h
-    simpa only [map_intCast, map_zero] using congrArg g.symm h
-
-/-- Restricting to the principal open where an integer is invertible preserves
-both the matched completed stalks and the residue-field isomorphisms. -/
-theorem exists_matching_away (e : profCompl R ≃+* profCompl S) (z : ℤ) :
-    ∃ σ : {r : MaximalSpectrum R // (z : R) ∉ r.1} ≃ {s : MaximalSpectrum S // (z : S) ∉ s.1},
-      ∀ r, Nonempty (Completed r.1 ≃+* Completed (σ r).1) ∧
-        Nonempty ((R ⧸ r.1.1) ≃+* (S ⧸ (σ r).1.1)) := by
-  obtain ⟨σ, hσ⟩ := exists_closedPointMatching e
-  have keep (r : MaximalSpectrum R) : (z : R) ∉ r.1 ↔ (z : S) ∉ (σ r).1 := by
-    obtain ⟨g⟩ := (hσ r).2
-    exact (int_mem_iff_of_residueEquiv r (σ r) g z).not
-  exact ⟨σ.subtypeEquiv keep, fun r => hσ r.1⟩
-
-/-- The actual coefficient at each norm in the Euler product restricted to the
-principal open D(z) agrees. This does not equate a restricted and an unrestricted sum. -/
-theorem awayClosedPointCount_eq (e : profCompl R ≃+* profCompl S) (z : ℤ) (q : ℕ) :
-    Nat.card {r : MaximalSpectrum R // (z : R) ∉ r.1 ∧ Nat.card (R ⧸ r.1) = q} =
-      Nat.card {s : MaximalSpectrum S // (z : S) ∉ s.1 ∧ Nat.card (S ⧸ s.1) = q} := by
-  obtain ⟨σ, hσ⟩ := exists_closedPointMatching e
-  apply Nat.card_congr (σ.subtypeEquiv ?_)
-  intro r
-  obtain ⟨g⟩ := (hσ r).2
-  rw [int_mem_iff_of_residueEquiv r (σ r) g z, Nat.card_congr g.toEquiv]
-
-end ProfiniteDomain.Decomposition
-
-
-
-
-namespace ProfiniteDomain.Decomposition
-
-open OMA.S_mo_361229
-
-variable (A : Type) [CommRing A] [Algebra.FiniteType ℤ A] (x : A)
-
-private theorem localized_maximal_under (M : MaximalSpectrum (Localization.Away x)) :
-    (M.1.under A).IsMaximal := by
-  let C := Localization.Away x
-  let alg : Algebra ℤ C := inferInstance
-  have fg : @Algebra.FiniteType ℤ C _ _ alg := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
-  have forAlg (a : Algebra ℤ C) : @Algebra.FiniteType ℤ C _ _ a := by
-    exact (Subsingleton.elim alg a) ▸ fg
-  let : Finite (C ⧸ M.1) := @Arithmetic.finite_closed_residue C _ (forAlg _) M
-  let : Finite (A ⧸ M.1.under A) :=
-    Finite.of_injective (Ideal.quotientMap M.1 (algebraMap A C) le_rfl) Ideal.quotientMap_injective
-  exact Ideal.Quotient.maximal_of_isField _ (Finite.isField_of_domain _)
-
-/-- Closed points of the localized finite-type integer algebra are exactly the
-closed points of the starting algebra belonging to D(x). -/
-noncomputable def closedPointsLocalizedEquiv :
-    MaximalSpectrum (Localization.Away x) ≃ {r : MaximalSpectrum A // x ∉ r.1} where
-  toFun M := ⟨⟨M.1.under A, localized_maximal_under A x M⟩,
-    (Ideal.disjoint_powers_iff_notMem_of_isPrime x).mp
-      ((IsLocalization.disjoint_under_iff (Submonoid.powers x) (Localization.Away x) M.1).mpr M.isMaximal.ne_top)⟩
-  invFun r := by
-    let C := Localization.Away x
-    let J := r.1.asIdeal.map (algebraMap A C)
-    have hcon : J.under A = r.1.asIdeal := IsLocalization.under_map_of_isPrime_disjoint
-      (Submonoid.powers x) C r.1.isMaximal.isPrime ((Ideal.disjoint_powers_iff_notMem_of_isPrime x).mpr r.2)
-    let : (J.under A).IsMaximal := hcon.symm ▸ r.1.isMaximal
-    exact ⟨J, Ideal.IsMaximal.of_isLocalization_of_disjoint (Submonoid.powers x)⟩
-  left_inv M := by
-    apply MaximalSpectrum.ext
-    exact IsLocalization.map_under (Submonoid.powers x) (Localization.Away x) M.1
-  right_inv r := by
-    apply Subtype.ext
-    apply MaximalSpectrum.ext
-    exact IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers x) (Localization.Away x)
-      r.1.isMaximal.isPrime ((Ideal.disjoint_powers_iff_notMem_of_isPrime x).mpr r.2)
-
-/-- The identification of closed points above preserves the full residue field. -/
-noncomputable def localizedResidueEquiv (M : MaximalSpectrum (Localization.Away x)) :
-    (A ⧸ ((closedPointsLocalizedEquiv A x M).1.asIdeal)) ≃+* ((Localization.Away x) ⧸ M.asIdeal) :=
-  RingEquiv.ofBijective (Ideal.quotientMap M.1 (algebraMap A (Localization.Away x)) le_rfl)
-    ⟨Ideal.quotientMap_injective, IsLocalization.surjective_quotientMap_of_maximal_of_localization
-      (Submonoid.powers x) (Localization.Away x) (localized_maximal_under A x M)⟩
-
-/-- Localizing at x also leaves the dimension of each retained closed stalk unchanged. -/
-theorem localizedClosedDimension (M : MaximalSpectrum (Localization.Away x)) :
-    ringKrullDim (Stalk M) = ringKrullDim (Stalk (closedPointsLocalizedEquiv A x M).1) := by
-  rw [IsLocalization.AtPrime.ringKrullDim_eq_height M.1,
-      IsLocalization.AtPrime.ringKrullDim_eq_height ((closedPointsLocalizedEquiv A x M).1.asIdeal)]
-  exact congrArg (fun h : ℕ∞ => (h : WithBot ℕ∞))
-    (IsLocalization.height_under (Submonoid.powers x) M.1).symm
-
-variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
-
-/-- Equal norm multiplicities for the two actual rings obtained by inverting z.
-This supplies the arithmetic input for point masses computed on the opens. -/
-theorem localizedClosedPointCount_eq (e : profCompl R ≃+* profCompl S) (z : ℤ) (q : ℕ) :
-    Nat.card {r : MaximalSpectrum (Localization.Away (z : R)) //
-      Nat.card ((Localization.Away (z : R)) ⧸ r.1) = q} =
-    Nat.card {s : MaximalSpectrum (Localization.Away (z : S)) //
-      Nat.card ((Localization.Away (z : S)) ⧸ s.1) = q} := by
-  obtain ⟨σ, hσ⟩ := exists_matching_away e z
-  let a := closedPointsLocalizedEquiv R (z : R)
-  let b := closedPointsLocalizedEquiv S (z : S)
-  let τ := (a.trans σ).trans b.symm
-  apply Nat.card_congr (τ.subtypeEquiv ?_)
-  intro r
-  obtain ⟨g⟩ := (hσ (a r)).2
-  have hsrc := Nat.card_congr (localizedResidueEquiv R (z : R) r).toEquiv
-  have htgt := Nat.card_congr (localizedResidueEquiv S (z : S) (τ r)).toEquiv
-  have hmatch : Nat.card (R ⧸ (a r).1.1) = Nat.card (S ⧸ (b (τ r)).1.1) := by
-    rw [show b (τ r) = σ (a r) from b.apply_symm_apply _]
-    exact Nat.card_congr g.toEquiv
-  rw [hsrc.symm.trans (hmatch.trans htgt)]
-
-end ProfiniteDomain.Decomposition
-
-
-namespace ProfiniteDomain.Reducedness
-
-open OMA.S_mo_361229 ProfiniteDomain.Decomposition
-
-variable (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
-
-/-- The map from a finite-type integer algebra to its closed-point completions is faithful. -/
-noncomputable def stalkMap : R →+* ∀ m : MaximalSpectrum R, Completed m :=
-  RingHom.pi fun m ↦ (algebraMap (Stalk m) (Completed m)).comp (algebraMap R (Stalk m))
-
-theorem stalkMap_injective : Function.Injective (stalkMap R) := by
-  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
-  intro x y h
-  apply MaximalSpectrum.toPiLocalization_injective R
-  funext m
-  apply AdicCompletion.of_injective (maximal m) (Stalk m)
-  exact congrFun h m
-
-/-- An embedding into the precise completion appearing in the registered statement. -/
-noncomputable def faithfulCompletionMap : R →+* profCompl R :=
-  (finiteTypeProfiniteEquiv R).symm.toRingHom.comp (stalkMap R)
-
-theorem faithfulCompletionMap_injective : Function.Injective (faithfulCompletionMap R) :=
-  (finiteTypeProfiniteEquiv R).symm.injective.comp (stalkMap_injective R)
-
-variable {R} {S : Type} [CommRing S] [Algebra.FiniteType ℤ S]
-
-/-- A finite-type completion remembers each equation between integer constants. -/
-theorem intCast_eq_iff (e : profCompl R ≃+* profCompl S) (i j : ℤ) :
-    (i : R) = j ↔ (i : S) = j := by
-  constructor
-  · intro h
-    apply faithfulCompletionMap_injective S
-    simpa only [map_intCast] using congrArg (fun x : R ↦ e (faithfulCompletionMap R x)) h
-  · intro h
-    apply faithfulCompletionMap_injective R
-    simpa only [map_intCast] using congrArg (fun x : S ↦ e.symm (faithfulCompletionMap S x)) h
-
-/-- A nonzero integer in a source domain acts regularly on each of its completed stalks,
-by localization and flatness of Noetherian completion. -/
-theorem completed_int_mul_injective [IsDomain R] (m : MaximalSpectrum R) (z : ℤ) (hz : (z : R) ≠ 0) :
-    Function.Injective (fun x : Completed m ↦ (z : Completed m) * x) := by
-  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
-  have loc : Function.Injective (algebraMap R (Stalk m)) :=
-    IsLocalization.injective (Stalk m) m.1.primeCompl_le_nonZeroDivisors
-  have hn : (z : Stalk m) ≠ 0 := by
-    intro h
-    apply hz
-    apply loc
-    simpa only [map_intCast, map_zero] using h
-  have reg := Module.Flat.isSMulRegular_of_nonZeroDivisors (M := Completed m)
-    (mem_nonZeroDivisors_of_ne_zero hn)
-  intro x y h
-  apply reg
-  simpa only [Algebra.smul_def, map_intCast] using h
-
-/-- In every characteristic, an integer that is nonzero in the first domain is a
-non-zero-divisor in the second ring. No reducedness hypothesis on the latter is used. -/
-theorem int_mul_injective_of_equiv [IsDomain R] (e : profCompl R ≃+* profCompl S)
-    (z : ℤ) (hz : (z : R) ≠ 0) : Function.Injective (fun x : S ↦ (z : S) * x) := by
-  let f := (finiteTypeProfiniteEquiv R).toRingHom.comp
-    (e.symm.toRingHom.comp (faithfulCompletionMap S))
-  have hf : Function.Injective f :=
-    (finiteTypeProfiniteEquiv R).injective.comp
-      (e.symm.injective.comp (faithfulCompletionMap_injective S))
-  intro x y h
-  apply hf
-  funext m
-  apply completed_int_mul_injective m z hz
-  let q := (Pi.evalRingHom (fun m : MaximalSpectrum R ↦ Completed m) m).comp f
-  change (z : Completed m) * q x = (z : Completed m) * q y
-  simpa only [map_mul, map_intCast] using congrArg q h
-
-/-- In mixed characteristic, every nonzero rational integer acts injectively in the target. -/
-theorem charZero_int_mul_injective [IsDomain R] [CharZero R]
-    (e : profCompl R ≃+* profCompl S) (z : ℤ) (hz : z ≠ 0) :
-    Function.Injective (fun x : S ↦ (z : S) * x) :=
-  int_mul_injective_of_equiv e z (Int.cast_ne_zero.mpr hz)
-
-end ProfiniteDomain.Reducedness
-
-
-
-
-namespace ProfiniteDomain.Components
-
-open ProfiniteDomain.Decomposition
-
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-
-/-- On an affine characteristic-zero arithmetic domain of dimension at most one,
-every closed point has height exactly one. -/
-theorem closed_height_one_of_charZero_dimension_one (C : Type) [CommRing C] [IsDomain C]
-    [CharZero C] [Algebra.FiniteType ℤ C] [Ring.KrullDimLE 1 C]
-    (P : Ideal C) (hP : P.IsMaximal) : P.height = 1 := by
-  have hn : P ≠ ⊥ := by
-    rintro rfl
-    letI : Finite (C ⧸ (⊥ : Ideal C)) := Arithmetic.finite_closed_residue C ⟨_, hP⟩
-    letI : Finite C := Finite.of_equiv _ (RingEquiv.quotientBot C).toEquiv
-    exact not_finite C
-  apply le_antisymm
-  · have h : (P.height : WithBot ℕ∞) ≤ (1 : WithBot ℕ∞) :=
-      (Ideal.height_le_ringKrullDim_of_ne_top hP.ne_top).trans
-        (Ring.krullDimLE_iff.mp (inferInstance : Ring.KrullDimLE 1 C))
-    exact_mod_cast h
-  · exact Order.one_le_iff_ne_zero.mpr (fun h => hn (Ideal.height_eq_zero_iff_eq_bot.mp h))
-
-/-- The global dimension is the common dimension of closed stalks. -/
-theorem ringKrullDim_eq_of_uniform_closed_stalks (A : Type) [CommRing A] [Nontrivial A]
-    (d : WithBot ℕ∞) (h : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = d) :
-    ringKrullDim A = d := by
-  have hheight (M : Ideal A) (hM : M.IsMaximal) : (M.height : WithBot ℕ∞) = d := by
-    let m : MaximalSpectrum A := ⟨M, hM⟩
-    letI : M.IsPrime := hM.isPrime
-    exact (IsLocalization.AtPrime.ringKrullDim_eq_height M (Stalk m)).symm.trans (h m)
-  refine le_antisymm ((ringKrullDim_le_iff_isMaximal_height_le _).mpr fun M hm => (hheight M hm).le) ?_
-  obtain ⟨M,hM⟩ := Ideal.exists_maximal (α := A)
-  exact (hheight M hM).symm.le.trans (Ideal.height_le_ringKrullDim_of_ne_top hM.ne_top)
-
-/-- Every nonempty principal open of an affine arithmetic domain with uniform
-closed stalk dimension retains that dimension, at every closed point and globally. -/
-theorem principal_open_dimension_of_uniform_closed_stalks (A : Type) [CommRing A] [IsDomain A]
-    [Algebra.FiniteType ℤ A] (d : WithBot ℕ∞)
-    (h : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = d) (x : A) (hx : x ≠ 0) :
-    (∀ m : MaximalSpectrum (Localization.Away x), ringKrullDim (Stalk m) = d) ∧
-      ringKrullDim (Localization.Away x) = d := by
-  let B := Localization.Away x
-  letI : IsDomain B := IsLocalization.isDomain_of_le_nonZeroDivisors B
-    (powers_le_nonZeroDivisors_of_noZeroDivisors hx)
-  have hb (m : MaximalSpectrum B) : ringKrullDim (Stalk m) = d :=
-    (localizedClosedDimension A x m).trans (h (closedPointsLocalizedEquiv A x m).1)
-  exact ⟨hb, ringKrullDim_eq_of_uniform_closed_stalks B d hb⟩
-
-/-- A monic equation over affine d-space over an arithmetic curve has closed
-stalk dimension d+1. Monicity makes the algebra both finite and flat over that
-polynomial ring, so prime height agrees with contracted prime height. -/
-theorem monic_arithmetic_curve_closed_stalk_dimension
-    (C : Type) [CommRing C] [IsDomain C] [CharZero C]
-    [Algebra.FiniteType ℤ C] [Ring.KrullDimLE 1 C] (d : ℕ)
-    (P : Polynomial (MvPolynomial (Fin d) C)) (hP : P.Monic)
-    (m : MaximalSpectrum (AdjoinRoot P)) :
-    ringKrullDim (Stalk m) = ((d + 1 : ℕ) : WithBot ℕ∞) := by
-  let D := MvPolynomial (Fin d) C
-  let Q := AdjoinRoot P
-  letI : Module.Finite D Q := hP.finite_adjoinRoot
-  letI : Module.Free D Q := hP.free_adjoinRoot
-  letI : Algebra.HasGoingDown D Q := Algebra.HasGoingDown.of_flat
-  letI : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing ℤ C
-  letI : IsJacobsonRing ℤ := Arithmetic.int_isJacobsonRing
-  letI : IsJacobsonRing C := isJacobsonRing_of_finiteType (A := ℤ) (B := C)
-  have hu := height_under_integral_goingDown (A := D) m.asIdeal
-  have hd := height_maximal_mvPolynomial_of_base C 1 (closed_height_one_of_charZero_dimension_one C) d
-    (m.asIdeal.under D) (Ideal.IsMaximal.under D m.asIdeal)
-  rw [IsLocalization.AtPrime.ringKrullDim_eq_height m.asIdeal (Stalk m), hu, hd]
-  norm_cast <;> simp [add_comm]
-
-private theorem finiteType_change_integer_algebra {A : Type} [CommRing A] {a b : Algebra ℤ A}
-    (h : @Algebra.FiniteType ℤ A _ _ a) : @Algebra.FiniteType ℤ A _ _ b :=
-  (Subsingleton.elim a b) ▸ h
-
-/-- A monic domain model over O_K[1/s] has dimension d+1 globally, at every
-closed stalk, and globally and at every closed stalk of every nonempty principal open. -/
-theorem number_ring_monic_quotient_dimensions (K : Type) [Field K] [NumberField K]
-    (s : ℤ) (hs : s ≠ 0) (d : ℕ)
-    (P : Polynomial (MvPolynomial (Fin d) (Localization.Away (s : NumberField.RingOfIntegers K))))
-    (hP : P.Monic)
-    [IsDomain (AdjoinRoot P)] :
-    let Q := AdjoinRoot P
-    let D : WithBot ℕ∞ := (d+1 : ℕ)
-    (∀ m : MaximalSpectrum Q, ringKrullDim (Stalk m) = D) ∧ ringKrullDim Q = D ∧
-      ∀ x : Q, x ≠ 0 → (∀ m : MaximalSpectrum (Localization.Away x), ringKrullDim (Stalk m) = D) ∧
-        ringKrullDim (Localization.Away x) = D := by
+/-- A monic model over the integer localization of a number ring is of finite
+type over the canonical integer algebra, including when presented by AdjoinRoot. -/
+theorem number_ring_monic_adjoinRoot_int_finiteType (K : Type) [Field K] [NumberField K]
+    (s : ℤ) (d : ℕ)
+    (Q : Polynomial (MvPolynomial (Fin d) (Localization.Away (s : NumberField.RingOfIntegers K))))
+    (hQ : Q.Monic) :
+    @Algebra.FiniteType ℤ (AdjoinRoot Q) _ _ (Ring.toIntAlgebra _) := by
   let O := NumberField.RingOfIntegers K
-  let C := Localization.Away (s : O)
-  let B := MvPolynomial (Fin d) C
-  let Q := AdjoinRoot P
-  let D : WithBot ℕ∞ := (d+1 : ℕ)
-  have hr := powers_le_nonZeroDivisors_of_noZeroDivisors (Int.cast_ne_zero.mpr hs : (s : O) ≠ 0)
-  letI : IsDomain C := IsLocalization.isDomain_of_le_nonZeroDivisors C hr
-  letI : IsDedekindDomain C := IsLocalization.isDedekindDomain O hr C
-  letI : CharZero C := charZero_of_injective_ringHom (IsLocalization.injective C hr)
-  have hftC : Algebra.FiniteType ℤ C := Algebra.FiniteType.trans (S := O) inferInstance inferInstance
-  have hftB : Algebra.FiniteType ℤ B := Algebra.FiniteType.trans (S := C) hftC inferInstance
-  letI : Module.Finite B Q := hP.finite_adjoinRoot
-  have hftQ : Algebra.FiniteType ℤ Q := Algebra.FiniteType.trans (S := B) hftB inferInstance
-  have hcl (m : MaximalSpectrum Q) : ringKrullDim (Stalk m) = D :=
-    @monic_arithmetic_curve_closed_stalk_dimension C _ _ _ (finiteType_change_integer_algebra hftC)
-      _ d P hP m
-  exact ⟨hcl, ringKrullDim_eq_of_uniform_closed_stalks Q D hcl, fun x hx =>
-    @principal_open_dimension_of_uniform_closed_stalks Q _ _ (finiteType_change_integer_algebra hftQ)
-      D hcl x hx⟩
+  let L := Localization.Away (s : O)
+  let V := MvPolynomial (Fin d) L
+  let A := AdjoinRoot Q
+  have hL : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (S := O) inferInstance inferInstance
+  have hV : Algebra.FiniteType ℤ V := Algebra.FiniteType.trans (S := L) hL inferInstance
+  letI : Module.Finite V A := hQ.finite_adjoinRoot
+  have hA : Algebra.FiniteType ℤ A := Algebra.FiniteType.trans (S := V) hV inferInstance
+  have transfer {β γ : Algebra ℤ A} (h : @Algebra.FiniteType ℤ A _ _ β) :
+      @Algebra.FiniteType ℤ A _ _ γ := (Subsingleton.elim β γ) ▸ h
+  exact transfer hA
 
-/-- An isomorphism of nonempty principal opens identifies global dimensions
-when the two ambient domains have uniform closed stalk dimension. -/
-theorem dimension_eq_of_common_principal_open {A B : Type} [CommRing A] [CommRing B]
-    [IsDomain A] [IsDomain B] [Algebra.FiniteType ℤ A] [Algebra.FiniteType ℤ B]
-    (a : A) (ha : a ≠ 0) (b : B) (hb : b ≠ 0) (e : Localization.Away a ≃+* Localization.Away b)
-    (hdA : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = ringKrullDim A)
-    (d : WithBot ℕ∞) (hdB : ∀ m : MaximalSpectrum B, ringKrullDim (Stalk m) = d) :
-    ringKrullDim A = d :=
-  (principal_open_dimension_of_uniform_closed_stalks A _ hdA a ha).2.symm.trans
-    ((ringKrullDim_eq_of_ringEquiv e).trans
-      (principal_open_dimension_of_uniform_closed_stalks B d hdB b hb).2)
+/-- The AdjoinRoot presentation and the literal principal ideal quotient have
+the identical points over every coefficient ring mapping into the polynomial base. -/
+def monic_model_quotient_points_equiv (O L F : Type*) [CommRing O] [CommRing L] [CommRing F]
+    [Algebra O L] [Algebra O F] {ι : Type*} (Q : Polynomial (MvPolynomial ι L)) :
+    (AdjoinRoot Q →ₐ[O] F) ≃ ((Polynomial (MvPolynomial ι L) ⧸ Ideal.span {Q}) →ₐ[O] F) := by
+  first
+  | exact Equiv.refl _
+  | exact { toFun := fun f => { f.toRingHom with commutes' := f.commutes }
+            invFun := fun f => { f.toRingHom with commutes' := f.commutes }
+            left_inv := fun _ => AlgHom.ext fun _ => rfl
+            right_inv := fun _ => AlgHom.ext fun _ => rfl }
 
-end ProfiniteDomain.Components
+/-- After extension of the coefficient map to a field, the count computed with
+AdjoinRoot coincides with the count on the literal specialized hypersurface. -/
+theorem adjoinRoot_specialization_points (L F : Type*) [CommRing L] [Field F] [Algebra L F]
+    {ι : Type*} (Q : Polynomial (MvPolynomial ι L)) :
+    Nat.card (AdjoinRoot Q →ₐ[L] F) = Nat.card ((Polynomial (MvPolynomial ι F) ⧸
+      Ideal.span {Q.map (MvPolynomial.map (algebraMap L F))}) →ₐ[F] F) :=
+  (Nat.card_congr (monic_model_quotient_points_equiv L L F Q)).trans
+    (monic_model_specialization_points L F Q)
 
-#print axioms ProfiniteDomain.Components.closed_height_one_of_charZero_dimension_one
-#print axioms ProfiniteDomain.Components.ringKrullDim_eq_of_uniform_closed_stalks
-#print axioms ProfiniteDomain.Components.principal_open_dimension_of_uniform_closed_stalks
-#print axioms ProfiniteDomain.Components.monic_arithmetic_curve_closed_stalk_dimension
-#print axioms ProfiniteDomain.Components.number_ring_monic_quotient_dimensions
-#print axioms ProfiniteDomain.Components.dimension_eq_of_common_principal_open
+/-- All field-valued points obey the same monic degree bound in the
+AdjoinRoot presentation. -/
+theorem adjoinRoot_points_le (L F : Type*) [CommRing L] [Field F] [Finite F] [Algebra L F]
+    (d : ℕ) (Q : Polynomial (MvPolynomial (Fin d) L)) (hQ : Q.Monic) :
+    Nat.card (AdjoinRoot Q →ₐ[L] F) ≤ Q.natDegree * Nat.card F ^ d :=
+  (Nat.card_congr (monic_model_quotient_points_equiv L L F Q)).le.trans
+    (monic_model_points_le L F d Q hQ)
+
+end ProfiniteDomain.PointBounds
+
+#print axioms ProfiniteDomain.PointBounds.number_ring_monic_adjoinRoot_int_finiteType
+#print axioms ProfiniteDomain.PointBounds.monic_model_quotient_points_equiv
+#print axioms ProfiniteDomain.PointBounds.adjoinRoot_specialization_points
+#print axioms ProfiniteDomain.PointBounds.adjoinRoot_points_le
