@@ -94,9 +94,9 @@ jobs:
           reports+=re.findall(r"'(Erdos132\.InnerEquilateral\.[^']+)' depends on axioms: \[([^\]]*)\]",s)
           assert len(reports)==7,reports
           reports+=re.findall(r"'(Erdos132\.InnerBoundaryLeaf\.[^']+)' depends on axioms: \[([^\]]*)\]",s)
-          assert len(reports)==10,reports
+          assert len(reports)==13,reports
           reports+=re.findall(r"'(Erdos132\.(?:InnerArcAlgebra|InnerRedCap)\.[^']+)' depends on axioms: \[([^\]]*)\]",s)
-          assert len(reports)==14,reports
+          assert len(reports)==17,reports
           allowed={'propext','Classical.choice','Quot.sound'}
           for name, ax in reports:
               assert set(x.strip() for x in ax.split(',') if x.strip()) <= allowed,(name,ax)
