@@ -72,4 +72,18 @@ theorem no_missing_coboundary {m p : ℕ} {X : Family m} (hp : 2≤p)
   unfold W112.StoppingIncidence.occupancy at eq
   omega
 
+
+/-- Two complete lower stars cannot have all their exclusive physical
+cofaces missing. This is the obstruction in the constant equality label. -/
+theorem no_xor_stars {m p : ℕ} {X : Family m} {r q : Face m} (hp : 2≤p)
+    (ha : Acyclic X) (lower : ∀ t : Face m,t.card=p-1 → t∈X)
+    (dr : r.card=p-1) (dq : q.card=p-1)
+    (nonempty : ((star (p-1) r \ star (p-1) q) ∪ (star (p-1) q \ star (p-1) r)).Nonempty)
+    (sub : (star (p-1) r \ star (p-1) q) ∪ (star (p-1) q \ star (p-1) r) ⊆ missing X p) : False := by
+  obtain ⟨T,dt,odd⟩ := W112.StoppingIncidence.odd_in_subfamily hp ha lower sub nonempty
+  obtain ⟨z,eq⟩ := odd
+  have even := xor_parity _ _ T (star_parity (by omega) dr dt) (star_parity (by omega) dq dt)
+  unfold W112.StoppingIncidence.occupancy at eq
+  omega
+
 end W112.MissingCoboundary
