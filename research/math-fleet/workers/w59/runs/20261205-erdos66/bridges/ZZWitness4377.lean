@@ -76,6 +76,34 @@ theorem valid (n : ℕ) (hl : 64 ≤ n) (hu : n < 4377) :
   rw [← hr]
   simpa only [envelope,dyadicRow,Nat.log2_eq_log_two] using h hu
 
+
+/-- The same finite set already exceeds the upper bound at the first omitted row. -/
+theorem next_count : sumRep (support : Set ℕ) 4377 = 40 := by
+  have h := packed_square_bits support 9 4377 room
+  rw [square_exact] at h
+  calc
+    _ = row 4377 := h.symm
+    _ = _ := by decide +kernel
+
+/-- Every possible continuation retaining this whole support fails at the next row. -/
+theorem cannot_extend (A : Set ℕ) (hA : (support : Set ℕ) ⊆ A) :
+    ¬dyadicRow 4377 (sumRep A 4377) := by
+  classical
+  have hmono : sumRep (support : Set ℕ) 4377 ≤ sumRep A 4377 := by
+    simp only [sumRep_def]
+    apply Finset.card_le_card
+    intro p hp
+    obtain ⟨hm,hx,hy⟩ := Finset.mem_filter.mp hp
+    exact Finset.mem_filter.mpr ⟨hm,hA hx,hA hy⟩
+  rw [next_count] at hmono
+  intro hr
+  have hu := hr.2
+  have hcap : 2*Nat.log 2 (4377+1)+2*(Nat.sqrt (Nat.log 2 (4377+1)-1)+1) =
+      32 := by decide +kernel
+  rw [hcap] at hu
+  omega
+
 end Erdos66Certificates.Witness4377
 
 #print axioms Erdos66Certificates.Witness4377.valid
+#print axioms Erdos66Certificates.Witness4377.cannot_extend
