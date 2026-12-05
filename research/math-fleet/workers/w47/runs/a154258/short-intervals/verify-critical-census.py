@@ -33,12 +33,19 @@ def census(X, H, cutoffs):
             j += 1
         parities = []
         for p in (0,1):
-            rows = counts[(p-(X+1))%2::2].astype(np.int64)
-            parities.append(dict(parity=p, eligible_shifts=sum((u+1)%2==p for u in shifts[:j]),
-                                 inputs=int(rows.size), occupied=int((rows>0).sum()),
-                                 at_least_two=int((rows>1).sum()), incidences=int(rows.sum()),
-                                 ordered_distinct_pairs=int((rows*(rows-1)).sum()),
-                                 max_multiplicity=int(rows.max())))
+            items = counts[(p-(X+1))%2::2]
+            occupied = repeated = incidences = pairs = largest = 0
+            for k in range(0,len(items),65536):
+                rows = items[k:k+65536].astype(np.int64)
+                occupied += int(np.count_nonzero(rows))
+                repeated += int(np.count_nonzero(rows > 1))
+                incidences += int(rows.sum())
+                pairs += int((rows*(rows-1)).sum())
+                largest = max(largest,int(rows.max()))
+            parities.append(dict(parity=p,eligible_shifts=sum((u+1)%2==p for u in shifts[:j]),
+                                 inputs=len(items),occupied=occupied,at_least_two=repeated,
+                                 incidences=incidences,ordered_distinct_pairs=pairs,
+                                 max_multiplicity=largest))
         results.append(dict(cutoff=R,parities=parities))
     missing = np.flatnonzero(counts == 0).astype(np.int64) + X + 1
     return int(sieve.sum()), results, missing
