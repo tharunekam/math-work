@@ -17,3 +17,23 @@ On a two-by-two board the two perfect matchings use disjoint pairs of iid expone
 Therefore the coefficient of \(u^p\) in \(\log F(u)\) equals \(a_p=(3-2^{-p})/p\), for every \(p\ge1\). In particular \(a_1=5/2,\ a_2=11/8,\ a_3=23/24\), and \(a_1a_3-a_2^2=97/192>0\). Rescaling \(Y\) to \(C\) multiplies each coefficient by \(2^{-p}\) and preserves this strict failure of log-concavity. The accompanying Lean source uses the registered physical integral directly for the two-by-two board.
 
 The coefficients printed in §2.4 of the source yield a second direct check: on the original scale for the three-by-three board the first three are \(49/36,\ 73/288,\ 8185/139968\); the difference between the product of the neighbors and the square of the middle term is exactly 309313/20155392. This addresses the unnumbered coefficient observation. The positivity of the cumulants in Conjecture 10 and the full zero-free disk in Conjecture 11 are separate questions.
+
+## The reverse inequality on every rank-two rectangle
+
+There is in fact strict log-convexity in every positive degree on every \(m\)-by-\(n\) board of rank two, \(m,n\ge2\). Let \(u\) be the normalized argument and put \(A=m/[2(m-1)]\), \(B=n/[2(n-1)]\). Then
+\[
+ F(u)=\frac{1-u/2}{(1-u)(1-Au)(1-Bu)}.
+\]
+To see this from independent entries, remove their global minimum \(D\), of rate \(mn\), from all entries and relabel its position to the top left. Its contribution to every size-two matching is \(2D\). All other residual entries are independent unit exponentials. Let \(U\), \(V\) be the minimum residual entries in its row and column outside that top-left position, and \(W\) the minimum in the submatrix omitting that row and column. They have independent exponential laws with rates \(n-1,m-1,(m-1)(n-1)\) respectively. The residual optimum equals \(\min(W,U+V)\): a matching using the zero costs at least \(W\) and can attain it, a matching avoiding the submatrix costs at least \(U+V\) and can attain it, and any matching using a submatrix edge costs at least \(W\). Integrating this minimum gives the displayed formula. More explicitly, for rates \(a=n-1,\ b=m-1,\ c=ab\), the Laplace transform at \(s\ge0\) of the residual equals
+\[
+ 1-\frac{s}{s+c}\left(1-\frac{ab}{(s+c+a)(s+c+b)}\right)
+ =\frac{c(s+mn)}{(s+c+a)(s+c+b)} .
+\]
+This formula remains valid when \(m=n\). Multiply by the independent Laplace transform of \(2D\) and set \(s=-mn\,u/2\) by rational continuation.
+
+The degree-\(p\) log coefficient, \(p\ge1\), is therefore
+\[
+ a_p=\frac{1+A^p+B^p-2^{-p}}p
+ =\int_0^1 t^{p-1}dt+\int_0^A t^{p-1}dt+\int_{1/2}^{B}t^{p-1}dt .
+\]
+All three intervals carry positive Lebesgue measure or zero measure. The first interval alone has nonconstant coordinate. Strict Cauchy–Schwarz in their summed measure gives \(a_p^2<a_{p-1}a_{p+1}\) for every \(p\ge2\). Scaling back to the unnormalized cost preserves the inequality. Thus every rank-two rectangle exhibits the opposite strict inequality in every degree.
