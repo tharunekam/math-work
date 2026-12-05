@@ -1,5 +1,5 @@
 import Mathlib.NumberTheory.Bertrand
-import Mathlib.Tactic
+import Lean.Elab.Tactic.Omega
 
 /-! Integer dilates of the 36 square inventories in `domino-windmill-64.json`.
 Dividing out common scale factors leaves the 30 templates below. Each entry
@@ -54,10 +54,10 @@ private theorem misses_of_check {m u p : ℕ} (hm : m ≤ u) (hp : 0 < p)
     (checked : missingAt u p = true) : Misses m p := by
   intro b hb t hfit k hk hit
   have hkpos : 1 ≤ k := by
-    by_contra! hn
-    have hz : k = 0 := by omega
-    rw [hz, Nat.mul_zero] at hit
-    omega
+    by_cases hz : k = 0
+    · rw [hz, Nat.mul_zero] at hit
+      omega
+    · omega
   have htle : t ≤ p := calc
     t = t * 1 := by simp
     _ ≤ t * k := Nat.mul_le_mul_left t hkpos
