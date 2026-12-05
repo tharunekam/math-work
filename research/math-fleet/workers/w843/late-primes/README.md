@@ -18,6 +18,8 @@ Run `python3 -I matching.py` from this directory to regenerate checks.json. Its 
 
 ## Sharp failure of the uncolored matching test
 
+W106 gave the normalized construction {0,p,q−p,q} and its minimum diameter in research/math-fleet/workers/w106/erdos687/analytic/SHORT_WINDOWS.md, Git blob e7e592e1bc8bdee81f0752284cf0e86bdc9d4f64. Here it supplies a test separating ordinary and rainbow matching, a more general modular Lean statement, and checks of every one-site deletion.
+
 Let p < q be distinct odd primes. For the four even sites 0, 2(q−p), 2p, 2q there is an ordinary perfect matching: the pairs (0,2p) and (2(q−p),2q) both have color p. Color q also occurs on (0,2q). These are exactly the three possible colored edges. Modulo p the other two sites have the same nonzero residue 2q; modulo q only the endpoints agree. Each available q-edge intersects both p-edges, so a matching with different colors has size one. The best residue assignment covers exactly three sites, and every deletion of one site is coverable. Thus the ordinary matching number and the number of colors that occur both equal two, although no two-color matching has size two.
 
 The example has the smallest possible diameter for such a failure with these two moduli and a single parity class: if color q occurs, its two endpoints differ by a positive even multiple of q, so the diameter is at least 2q. Normalizing by the common factor 2 gives the four sites 0, q−p, p, q. The pure Lean statement uses this normalized formulation and only assumes p>0, d=q−p>0 and p does not divide d. An independent exact check validates the scaled examples and every one-site deletion for all 276 odd prime pairs through 97. For all 45 pairs through 31 it also runs direct Cartesian enumeration.
