@@ -2,7 +2,7 @@
 
 import argparse
 from datetime import datetime, timezone
-from hashlib import sha256
+from hashlib import file_digest, sha256
 import json
 import os
 from pathlib import Path
@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fleet_delta import scan_fleet
@@ -18,6 +19,14 @@ from plan_w67 import BASE, CATALOG_ID, LEGACY, OPS, PATHS, WORKER, git_blob, ide
 REPO = "tharunekam/math-work"
 REQUEST = BASE + "/atomic/request.json"
 CENSUS = ".github/workflows/w67-pinned-pr-census.yml"
+# This one successful workflow rebuilds the original run's missing shard and refreshes its tail.
+RECOVERY_RUN = 47506128011
+RECOVERY_WORKFLOW = ".github/workflows/w67-recover-47483022840.yml"
+RECOVERY_HEAD = "3000b54575c6b7a61aeaea771c02f44e024d93c6"
+RECOVERY_SUMMARY = "49386060a3cd34b8ba49c828af7d1c362c5d9f0d24dfbeacb4e59eb6608d256b"
+RECOVERY_ARTIFACT = 15930317939
+RECOVERY_ZIP = "49f56f5d07eb11eb135990b2e2e2a3dad5286b32e5212b8de8e805871d79b017"
+ORIGINAL_MANIFEST = "4d1f70872d5921d6fb4283aa86b3229d16057e139fcd852ad6212de7c2fb7218"
 SHA = re.compile("[a-f0-9]{40}")
 DIGEST = re.compile("[a-f0-9]{64}")
 LANES = "research/math-fleet/"
@@ -154,12 +163,23 @@ def check_request(req, now):
 
 def verify_archive(req, metadata, raw):
     src = req["archive"]
+    recovered = src["run"] == RECOVERY_RUN
+    if recovered:
+        require((src["attempt"], src["workflow_head"], src["summary_sha256"]) ==
+                (1, RECOVERY_HEAD, RECOVERY_SUMMARY), "Unexpected recovery attempt, head or receipt")
+    workflow = RECOVERY_WORKFLOW if recovered else CENSUS
     require((metadata["id"], metadata["run_attempt"], metadata["path"], metadata["head_branch"],
              metadata["head_sha"], metadata["status"], metadata["conclusion"], metadata["repository"]["full_name"])
-            == (src["run"], src["attempt"], CENSUS, WORKER, src["workflow_head"], "completed", "success", REPO),
+            == (src["run"], src["attempt"], workflow, WORKER, src["workflow_head"], "completed", "success", REPO),
             "Archive was not produced by the specified successful worker workflow attempt")
     require(sha256(raw).hexdigest() == src["summary_sha256"], "Archive summary SHA-256 mismatch")
     summary = json.loads(raw)
+    if recovered:
+        require(summary["producer"] == {"run": 47479909902, "attempt": 1} and
+                summary["base_heads_sha256"] == ORIGINAL_MANIFEST and summary["base_pairs"] == 142896 and
+                summary["total_pairs"] == summary["base_pairs"] + summary["delta_pairs"] and
+                summary["cohort"]["target_ids"] == ["Erdos165.erdos_165", "Erdos712.erdos_712"],
+                "Recovery does not cover the original producer, membership and cohort")
     dynamic = summary["schema"] == "w67-combined-dynamic-tail-paths-v2"
     require(dynamic or summary["schema"] == "w67-combined-tail-paths-v1", "Unsupported filing census schema")
     require(dynamic == ("scope_sha256" in src and "canonical_commit" in src),
@@ -203,8 +223,12 @@ def verify_archive(req, metadata, raw):
             "Screened proof path was observed in upstream PRs")
     require(utc(summary["cutoff"]) <= utc(summary["finished_at"]) <= utc(req["foreground"]["screened_at"]),
             "The screen predates the archive verifier")
-    return {"upstream_cutoff": summary["cutoff"], "filing_coverage": {
+    binding = {"upstream_cutoff": summary["cutoff"], "filing_coverage": {
         "total_pairs": total, "git_tree": trees, "complete_diff": diffs, "unresolved": 0}}
+    if recovered:
+        binding["recovered_from"] = {"run": 47483022840, "attempt": 1, "base_pairs": 142896,
+                                     "base_heads_sha256": ORIGINAL_MANIFEST, "artifact_id": RECOVERY_ARTIFACT}
+    return binding
 
 
 def archive_from_actions(req):
@@ -212,6 +236,23 @@ def archive_from_actions(req):
     run, attempt = src["run"], src["attempt"]
     meta = subprocess.check_output(["gh", "api", f"repos/{REPO}/actions/runs/{run}/attempts/{attempt}"],
                                    timeout=60)
+    if run == RECOVERY_RUN:
+        require(attempt == 1, "Unapproved recovery attempt")
+        jobs = json.loads(subprocess.check_output(
+            ["gh", "api", f"repos/{REPO}/actions/runs/{run}/attempts/{attempt}/jobs"], timeout=60))
+        expected = {("repair", 145630702742, "completed", "success"), ("tail", 145645609471, "completed", "success")}
+        require(jobs["total_count"] == len(jobs["jobs"]) == 2 and
+                {(j["name"], j["id"], j["status"], j["conclusion"]) for j in jobs["jobs"]} == expected,
+                "Recovery or tail job did not succeed")
+        with tempfile.TemporaryFile() as archive:
+            subprocess.run(["gh", "api", f"repos/{REPO}/actions/artifacts/{RECOVERY_ARTIFACT}/zip"],
+                           stdout=archive, check=True, timeout=300)
+            archive.seek(0)
+            require(file_digest(archive, "sha256").hexdigest() == RECOVERY_ZIP, "Recovery artifact digest mismatch")
+            with zipfile.ZipFile(archive) as bundle:
+                member = "refreshed/summary.json"
+                require(bundle.namelist().count(member) == 1, "Recovery summary missing or ambiguous")
+                return json.loads(meta), bundle.read(member)
     with tempfile.TemporaryDirectory() as directory:
         subprocess.run(["gh", "run", "download", str(run), "-R", REPO, "--name",
                         f"w67-paths-through-tail-{run}-{attempt}", "--dir", directory],
