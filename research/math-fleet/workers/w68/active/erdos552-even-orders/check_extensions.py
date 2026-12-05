@@ -68,5 +68,10 @@ for name, digest, deps in [
     module(path, "W68PrimeOrder", deps)
 module(packet / "spectral/PrimeGraph.lean", "W68PrimeGraph", ["PrimeReconstruction", "LeaveSymmetries"],
        ["prime_no_translation_leave"])
+module(packet / "spectral/PrimeTransitive.lean", "W68PrimeOrder", [], ["transitiveRelationCyclic"])
+module(packet / "spectral/TransitiveLeave.lean", "W68PrimeGraph", ["PrimeGraph", "PrimeTransitive"],
+       ["c4_of_prime_transitive_leave"])
+module(packet / "spectral/TriangleFreePentagons.lean", "W68TriangleFreePentagons", ["W18Defect"],
+       ["pentagons", "local_count"])
 check.main(specs, source_pins, ["FormalConjecturesForMathlib.Combinatorics.Basic",
                                 "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey"])
