@@ -62,7 +62,8 @@ def source(row, include_interval):
     primes = sorted(factors)
     assert math.prod(d**factors[d] for d in primes) == m
     module = f"PrimeRow{p}"
-    lines = ["import CheckpointPowerCertificate", "import QuadraticRingCertificate"]
+    lines = ["import CheckpointPowerCertificate", "import QuadraticRingCertificate",
+             "import Mathlib.Tactic.NormNum.Prime"]
     if include_interval:
         lines.append("import CertifiedQuarticInterval")
     lines.extend(["", f"namespace W91.{module}", "", "open W91.CheckpointPowerCertificate", "",
@@ -88,11 +89,14 @@ def source(row, include_interval):
                       "    (by decide) (by decide) (by decide)", ""])
     using = ",".join(str(d) for d in primes)
     multiplicity = "".join(f"if d = {d} then {factors[d]} else " for d in primes if factors[d] != 1) + "1"
-    lines.extend(["theorem order_certificate :", f"    W91.FiniteRingCertificate.checks",
+    lines.extend(["set_option maxRecDepth 16000 in", "theorem order_certificate :", f"    W91.FiniteRingCertificate.checks",
                   f"      (QuadraticAlgebra.omega : QuadraticAlgebra (ZMod {p}) (-{n}) {t}) {m} := by",
                   f"  let S : Finset ℕ := {{{using}}}",
                   f"  let e (d : ℕ) : ℕ := {multiplicity}",
-                  f"  apply checks_of_factor_powers x {m} S e (by decide) (by decide)",
+                  f"  apply checks_of_factor_powers x {m} S e (by decide)",
+                  "  · intro d hd", f"    change d ∈ ({{{using}}} : Finset ℕ) at hd",
+                  "    simp only [Finset.mem_insert,Finset.mem_singleton] at hd",
+                  "    rcases hd with " + "|".join("rfl" for _ in primes) + " <;> norm_num",
                   f"  · exact power{m}.trans (by decide)", "  · intro d hd",
                   f"    change d ∈ ({{{using}}} : Finset ℕ) at hd",
                   "    simp only [Finset.mem_insert,Finset.mem_singleton] at hd",
@@ -105,9 +109,9 @@ def source(row, include_interval):
                   "    n*t^2-n^2-n-t = 0 ∧ t^3-5*n*t+n^2+n ≠ 0 := by decide", ""])
     if include_interval:
         endpoint = (p-1)**2-4
-        lines.extend(["theorem interval_bound :",
+        lines.extend(["set_option maxRecDepth 16000 in", "theorem interval_bound :",
                       f"    {p} ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 ({endpoint} : ℕ)) := by",
-                      f"  letI : Fact (Nat.Prime {p}) := ⟨by decide⟩",
+                      f"  let _ : Fact (Nat.Prime {p}) := ⟨by norm_num⟩",
                       f"  exact W91.CertifiedQuarticInterval.interval_of_prime_row {p} (by decide)",
                       f"    {t} {n} order_certificate scalar_conditions.1 scalar_conditions.2", ""])
     lines.append(f"end W91.{module}")
