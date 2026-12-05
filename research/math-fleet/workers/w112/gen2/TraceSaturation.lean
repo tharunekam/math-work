@@ -84,4 +84,46 @@ theorem saturated {m p : ℕ} {M : Family m} {T : Face m} (hp : 2≤p) (dt : T.c
     by_contra distinct
     exact remove s sm (by omega) (fun _ => ⟨t,tm,distinct.symm,eq.symm⟩)
 
+
+/-- An asymmetric trace forces a physical two-exterior neighbor whose
+inside part is contained in that trace. With the unique pair supplied by
+saturation the same inside part must obey every asymmetric trace. -/
+theorem exchange_witness {m p : ℕ} {M : Family m} {T r : Face m} {v w : Fin m}
+    (hp : 1≤p) (degrees : ∀e∈M,e.card=p) (stop : Stopping M)
+    (vt : v∉T) (wt : w∉T) (vw : v≠w)
+    (left : r∈traces M p T v) (right : r∉traces M p T w) :
+    ∃ s∈M, s \ T={v,w} ∧ s ∩ T⊆r := by
+  classical
+  obtain ⟨pow,old⟩ := Finset.mem_filter.mp left
+  obtain ⟨rt,dr⟩ := Finset.mem_powersetCard.mp pow
+  have vr : v∉r := fun h => vt (rt h)
+  have wr : w∉r := fun h => wt (rt h)
+  have owner : insert w r∉M := fun h => right (Finset.mem_filter.mpr ⟨pow,h⟩)
+  have ws : w∉insert v r := by simp [vw.symm,wr]
+  obtain ⟨s,sm,win,sub⟩ := stop (insert v r) old w ws
+  have vin : v∈s := by
+    by_contra off
+    have inc : s⊆insert w r := by
+      intro x hx
+      rcases Finset.mem_insert.mp (sub hx) with xw | more
+      · exact Finset.mem_insert.mpr (Or.inl xw)
+      · exact Finset.mem_insert_of_mem ((Finset.mem_insert.mp more).resolve_left (fun eq => off (eq ▸ hx)))
+    have eq := Finset.eq_of_subset_of_card_le inc (by rw [Finset.card_insert_of_notMem wr,dr,degrees s sm];omega)
+    exact owner (eq ▸ sm)
+  refine ⟨s,sm,?_,?_⟩
+  · ext x
+    simp only [Finset.mem_sdiff,Finset.mem_insert,Finset.mem_singleton]
+    constructor
+    · rintro ⟨sx,off⟩
+      rcases Finset.mem_insert.mp (sub sx) with eq | more
+      · exact Or.inr eq
+      · exact Or.inl ((Finset.mem_insert.mp more).resolve_right (fun h => off (rt h)))
+    · rintro (eq|eq)
+      · exact eq ▸ ⟨vin,vt⟩
+      · exact eq ▸ ⟨win,wt⟩
+  · intro x hx
+    obtain ⟨sx,tx⟩ := Finset.mem_inter.mp hx
+    exact (Finset.mem_insert.mp ((Finset.mem_insert.mp (sub sx)).resolve_left (fun eq => wt (eq ▸ tx)))).resolve_left
+      (fun eq => vt (eq ▸ tx))
+
 end W112.TraceSaturation
