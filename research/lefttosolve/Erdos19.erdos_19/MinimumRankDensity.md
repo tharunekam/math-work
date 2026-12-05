@@ -46,9 +46,11 @@ The complete range H(t), the original graph conclusion for bounded ranks,
 and the example with mixed multiplicities five through eight are now
 kernel-checked in `MinimumRange.lean` and `NonuniformConfigurations.lean`.
 `MinimumMobileLines.lean` also proves a rank-weighted density obstruction.
-The last Cauchy–Schwarz argument converting the weighted count to a
-quadratic cardinality bound for arbitrary ranks is a mathematical derivation
-awaiting full Lean verification. [Checker receipt](receipts/47471134727/receipt.json)
+The original range verification is archived in its
+[checker receipt](receipts/47471134727/receipt.json). The version of the
+quadratic cardinality bound formalized below retains the unrounded
+mobile count. The slightly sharper ceiling-first version above is a
+mathematical derivation.
 
 ## Integer formulation used by the second-moment proof
 
@@ -64,5 +66,5 @@ The resulting test uses the unrounded mobile-count bound and is slightly
 weaker than first rounding b upward. It permits every shared vertex to
 belong to either four or five cliques, in any mixture, for n=1000 and at
 most 11916 shared vertices. `VariableDensity.lean` and `VariableRange.lean`
-implement this implication. Their exact verification status is recorded in
-the worker state's latest checker receipt.
+prove this implication, the hereditary coloring criterion, and the graph
+example. [Second-moment checker receipt](receipts/47472030202/receipt.json)

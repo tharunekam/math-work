@@ -9,10 +9,11 @@ working tree contains no official full-root submission.
   uniform density criterion and bounded multiplicity criterion. It also
   checks that solving the complementary cases suffices for the precise
   registered root.
-* `VariableDensity.lean` and `VariableRange.lean` implement the second
-  moment argument for mixed ranks. For subsequent builds read the most
-  recent successful receipt named in the worker state, then compare its
-  checked commit with the current source before using the stronger result.
+* The [mixed-density checker receipt](receipts/47472030202/receipt.json)
+  verifies `VariableDensity.lean` and `VariableRange.lean` through the
+  canonical graph statement. At n=1000 the proven ranges include 29006
+  shared vertices of multiplicity four, or 11916 shared vertices of
+  multiplicities four and five in any mixture.
 * Branches not covered by the numerical tests include dense affine-type
   configurations with easily colorable parallel classes. The explicit
   packing in [AffineResidual.md](AffineResidual.md) gives a test case.
