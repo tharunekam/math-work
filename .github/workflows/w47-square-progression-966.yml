@@ -1,0 +1,88 @@
+name: Verify four Fibonacci shift families, boundary bounds and modulus 966
+on:
+  push:
+    branches: [verification/w47-square-progression-966]
+    paths: ['.github/workflows/w47-square-progression-966.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Fetch immutable proof sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p packet results
+          while read -r name blob; do
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/tharunekam/math-work/git/blobs/$blob" |
+              jq -er .content | base64 -d > "packet/$name.lean"
+            test "$(git hash-object "packet/$name.lean")" = "$blob"
+            printf '%s %s\n' "$blob" "$name.lean" >> results/source-git-blobs
+          done <<'BLOBS'
+          FiftyBase 98eba7a47d9c7c332b6e7b14a768a2a0b9fa6825
+          FiftyFamily0 3874b7b79df833cbc08fe0d014245033840e6628
+          FiftyFamily1 5b0cc8abb9d4ce1394f20b13a0f8f492e238e6e5
+          FiftyFamily2 6cba798da047bb802ff88ba0ffee41ea66eeb18d
+          FiftyFamily3 8b38cfc83a345d74833e51e7dd0de282c48ba077
+          MovingBoundary 7c10c89b3b14242b337123c330f0daeed409ac04
+          FibonacciApplications 679357d3a6a4249cbbb93b5791ee3254ef1e8852
+          SquarePeriod f906a1eb1ff2c864cc5fe6f2c7d6fcfadca79306
+          SquareProfiles 77d52a10521cd6f02e17d683d7fae8ff3e71e2f7
+          Obstruction966 5ac5bab740c0fe302d1f0fd751b7b6278f82aaf3
+          BLOBS
+      - name: Install the pinned toolchain and compiled dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          mapfile -t imports < <(sed -nE 's/^public import (Mathlib[^ ]*)$/\1/p' ../packet/*.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+      - name: Check all sources and archive each kernel result
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake env bash -c '
+            set -euo pipefail
+            abs_paths=$(python3 -c "import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ[\"LEAN_PATH\"].split(os.pathsep) if p))")
+            cd ../packet
+            export LEAN_PATH="$PWD:$abs_paths"
+            result=0
+            for name in FiftyBase FiftyFamily0 FiftyFamily1 FiftyFamily2 FiftyFamily3 MovingBoundary FibonacciApplications SquarePeriod SquareProfiles Obstruction966; do
+              printf "lean -j2 --root=. -DautoImplicit=false -o %s.olean %s.lean\n" "$name" "$name" | tee -a ../results/commands
+              if lean -j2 --root=. -DautoImplicit=false -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log" && test -s "$name.olean" && ! grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then
+                echo 0 > "../results/$name.exit"
+              else
+                echo 1 > "../results/$name.exit"
+                result=1
+              fi
+            done
+            echo "$result" > ../results/check.exit
+            exit "$result"
+          '
+      - name: Archive compiler receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w47-square-progression-966
+          path: results/
