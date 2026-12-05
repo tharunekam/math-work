@@ -15,7 +15,7 @@ open ArithmeticFunction.sigma
 namespace W49.Erdos647ThirteenPass
 
 set_option maxHeartbeats 4000000
-set_option maxRecDepth 8192
+set_option maxRecDepth 32768
 
 /-- The index is a certified product of prime powers. Each distinct prime q
     in the product rules out the exponent (p−1)/q for this Lucas witness. -/
@@ -1069,130 +1069,6 @@ private theorem count_prime_power_mul {p e m c : ℕ} (hp : p.Prime)
     σ 0 (p ^ e * m) = (e + 1) * c := by
   rw [ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime hm,
     ArithmeticFunction.sigma_zero_apply_prime_pow hp, hc]
-
-/-- The endpoint checked by this certificate. -/
-abbrev nearMiss : ℕ := 8759969316349991991931680
-
-/-- Exact divisor count at offset 1. -/
-theorem offset_1 : σ 0 (nearMiss - 1) = 2 := by
-  apply count_prime_power_mul (p := 8759969316349991991931679) (e := 1) (m := 1) (c := 1) primality_8759969316349991991931679 (by decide)
-  simp
-
-/-- Exact divisor count at offset 2. -/
-theorem offset_2 : σ 0 (nearMiss - 2) = 4 := by
-  apply count_prime_power_mul (p := 2) (e := 1) (m := 4379984658174995995965839) (c := 2) primality_2 (by decide)
-  apply count_prime_power_mul (p := 4379984658174995995965839) (e := 1) (m := 1) (c := 1) primality_4379984658174995995965839 (by decide)
-  simp
-
-/-- Exact divisor count at offset 3. -/
-theorem offset_3 : σ 0 (nearMiss - 3) = 4 := by
-  apply count_prime_power_mul (p := 3) (e := 1) (m := 2919989772116663997310559) (c := 2) primality_3 (by decide)
-  apply count_prime_power_mul (p := 2919989772116663997310559) (e := 1) (m := 1) (c := 1) primality_2919989772116663997310559 (by decide)
-  simp
-
-/-- Exact divisor count at offset 4. -/
-theorem offset_4 : σ 0 (nearMiss - 4) = 6 := by
-  apply count_prime_power_mul (p := 2) (e := 2) (m := 2189992329087497997982919) (c := 2) primality_2 (by decide)
-  apply count_prime_power_mul (p := 2189992329087497997982919) (e := 1) (m := 1) (c := 1) primality_2189992329087497997982919 (by decide)
-  simp
-
-/-- Exact divisor count at offset 5. -/
-theorem offset_5 : σ 0 (nearMiss - 5) = 6 := by
-  apply count_prime_power_mul (p := 5) (e := 2) (m := 350398772653999679677267) (c := 2) primality_5 (by decide)
-  apply count_prime_power_mul (p := 350398772653999679677267) (e := 1) (m := 1) (c := 1) primality_350398772653999679677267 (by decide)
-  simp
-
-/-- Exact divisor count at offset 6. -/
-theorem offset_6 : σ 0 (nearMiss - 6) = 8 := by
-  apply count_prime_power_mul (p := 2) (e := 1) (m := 4379984658174995995965837) (c := 4) primality_2 (by decide)
-  apply count_prime_power_mul (p := 3) (e := 1) (m := 1459994886058331998655279) (c := 2) primality_3 (by decide)
-  apply count_prime_power_mul (p := 1459994886058331998655279) (e := 1) (m := 1) (c := 1) primality_1459994886058331998655279 (by decide)
-  simp
-
-/-- Exact divisor count at offset 7. -/
-theorem offset_7 : σ 0 (nearMiss - 7) = 4 := by
-  apply count_prime_power_mul (p := 7) (e := 1) (m := 1251424188049998855990239) (c := 2) primality_7 (by decide)
-  apply count_prime_power_mul (p := 1251424188049998855990239) (e := 1) (m := 1) (c := 1) primality_1251424188049998855990239 (by decide)
-  simp
-
-/-- Exact divisor count at offset 8. -/
-theorem offset_8 : σ 0 (nearMiss - 8) = 8 := by
-  apply count_prime_power_mul (p := 2) (e := 3) (m := 1094996164543748998991459) (c := 2) primality_2 (by decide)
-  apply count_prime_power_mul (p := 1094996164543748998991459) (e := 1) (m := 1) (c := 1) primality_1094996164543748998991459 (by decide)
-  simp
-
-/-- Exact divisor count at offset 9. -/
-theorem offset_9 : σ 0 (nearMiss - 9) = 6 := by
-  apply count_prime_power_mul (p := 3) (e := 2) (m := 973329924038887999103519) (c := 2) primality_3 (by decide)
-  apply count_prime_power_mul (p := 973329924038887999103519) (e := 1) (m := 1) (c := 1) primality_973329924038887999103519 (by decide)
-  simp
-
-/-- Exact divisor count at offset 10. -/
-theorem offset_10 : σ 0 (nearMiss - 10) = 8 := by
-  apply count_prime_power_mul (p := 2) (e := 1) (m := 4379984658174995995965835) (c := 4) primality_2 (by decide)
-  apply count_prime_power_mul (p := 5) (e := 1) (m := 875996931634999199193167) (c := 2) primality_5 (by decide)
-  apply count_prime_power_mul (p := 875996931634999199193167) (e := 1) (m := 1) (c := 1) primality_875996931634999199193167 (by decide)
-  simp
-
-/-- Exact divisor count at offset 11. -/
-theorem offset_11 : σ 0 (nearMiss - 11) = 4 := by
-  apply count_prime_power_mul (p := 11) (e := 1) (m := 796360846940908362902879) (c := 2) primality_11 (by decide)
-  apply count_prime_power_mul (p := 796360846940908362902879) (e := 1) (m := 1) (c := 1) primality_796360846940908362902879 (by decide)
-  simp
-
-/-- Exact divisor count at offset 12. -/
-theorem offset_12 : σ 0 (nearMiss - 12) = 12 := by
-  apply count_prime_power_mul (p := 2) (e := 2) (m := 2189992329087497997982917) (c := 4) primality_2 (by decide)
-  apply count_prime_power_mul (p := 3) (e := 1) (m := 729997443029165999327639) (c := 2) primality_3 (by decide)
-  apply count_prime_power_mul (p := 729997443029165999327639) (e := 1) (m := 1) (c := 1) primality_729997443029165999327639 (by decide)
-  simp
-
-/-- Exact divisor count at offset 13. -/
-theorem offset_13 : σ 0 (nearMiss - 13) = 16 := by
-  apply count_prime_power_mul (p := 13) (e := 1) (m := 673843793565383999379359) (c := 8) primality_13 (by decide)
-  apply count_prime_power_mul (p := 17) (e := 1) (m := 39637870209728470551727) (c := 4) primality_17 (by decide)
-  apply count_prime_power_mul (p := 15026911) (e := 1) (m := 2637792305399857) (c := 2) primality_15026911 (by decide)
-  apply count_prime_power_mul (p := 2637792305399857) (e := 1) (m := 1) (c := 1) primality_2637792305399857 (by decide)
-  simp
-
-/-- The first 12 positive shifts meet the canonical budget. -/
-theorem twelve_pass : ∀ k : ℕ, 1 ≤ k → k < 13 → σ 0 (nearMiss - k) ≤ k+2 := by
-  intro k lo hi
-  interval_cases k
-  · rw [offset_1]
-    decide
-  · rw [offset_2]
-  · rw [offset_3]
-    decide
-  · rw [offset_4]
-  · rw [offset_5]
-    decide
-  · rw [offset_6]
-  · rw [offset_7]
-    decide
-  · rw [offset_8]
-    decide
-  · rw [offset_9]
-    decide
-  · rw [offset_10]
-    decide
-  · rw [offset_11]
-    decide
-  · rw [offset_12]
-    decide
-
-/-- Shift 13 is the first strict divisor-budget failure at this endpoint. -/
-theorem first_failure_at_thirteen :
-    (∀ k : ℕ, 1 ≤ k → k < 13 → σ 0 (nearMiss-k) ≤ k+2) ∧
-    13+2 < σ 0 (nearMiss-13) := by
-  refine ⟨twelve_pass, ?_⟩
-  rw [offset_13]
-  decide
-
-#print axioms W49.Erdos647TwelvePass.offset_13
-#print axioms W49.Erdos647TwelvePass.twelve_pass
-#print axioms W49.Erdos647TwelvePass.first_failure_at_thirteen
-end W49.Erdos647TwelvePass
 
 /-- Endpoint with thirteen successful predecessor tests. -/
 abbrev nearMiss : ℕ := 15009176299374936500421600
