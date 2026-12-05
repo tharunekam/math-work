@@ -7,7 +7,7 @@ open OMA.S_mo_364725 OMA.R_mo_364725_R2 W112.SecondWeight W112.StoppingFamilies
 private def extensions {m : ℕ} (f : Face m) : Family m := fᶜ.image (fun v => insert v f)
 
 private theorem three_stars {m n : ℕ} {C : Family m} {a b c : Face m}
-    (room : n≤m) (pos : 1≤n) (hac : a.card=n-1) (hbc : b.card=n-1) (hcc : c.card=n-1)
+    (room : n≤ m) (pos : 1≤n) (hac : a.card=n-1) (hbc : b.card=n-1) (hcc : c.card=n-1)
     (hab : a≠b) (hac' : a≠c) (hbc' : b≠c)
     (sa : extensions a ⊆ C) (sb : extensions b ⊆ C) (sc : extensions c ⊆ C) :
     3*(m-n) ≤ C.card := by
@@ -39,7 +39,7 @@ private theorem three_stars {m n : ℕ} {C : Family m} {a b c : Face m}
 that lower face and two stopping neighbors force their complete physical
 stars into this same component. -/
 theorem cost_of_absent_lower {m n p : ℕ} {Y C : Family m}
-    (hp : 3≤p) (pn : p≤n) (room : 2≤m-p) (hY : IsComplex Y)
+    (hp : 3≤p) (pn : p≤n) (room : 2≤ m-p) (hY : IsComplex Y)
     (hd : HasDim Y n) (ha : Acyclic Y)
     (maximal : ∀ Z : Family m,Y ⊂ Z → IsComplex Z → HasDim Z n → Acyclic Z → False)
     (isol : W112.StoppingComponents.Isolated C Y p)
@@ -86,7 +86,7 @@ theorem cost_of_absent_lower {m n p : ℕ} {Y C : Family m}
 /-- Every nonempty isolated deficient component of a maximal extension has
 at least 3(m-p) members, with no completeness requirement below p. -/
 theorem cost_of_isolated {m n p : ℕ} {Y C : Family m}
-    (hp : 2≤p) (pn : p≤n) (room : 2≤m-p) (hY : IsComplex Y)
+    (hp : 2≤p) (pn : p≤n) (room : 2≤ m-p) (hY : IsComplex Y)
     (hd : HasDim Y n) (ha : Acyclic Y) (vertices : ∀ v : Fin m,{v}∈Y)
     (maximal : ∀ Z : Family m,Y ⊂ Z → IsComplex Z → HasDim Z n → Acyclic Z → False)
     (isol : W112.StoppingComponents.Isolated C Y p) (occupied : C.Nonempty) :
@@ -129,7 +129,7 @@ theorem cost_of_isolated {m n p : ℕ} {Y C : Family m}
 enough that each target-layer component separately has fewer than 3(m-p)
 members. This applies to either hard reduction and the registered root. -/
 theorem extend_layer_of_three_density_components {m n p : ℕ} {X : Family m}
-    (hp : 2≤p) (pn : p≤n) (room : 2≤m-p) (hX : IsComplex X) (hd : HasDim X n)
+    (hp : 2≤p) (pn : p≤n) (room : 2≤ m-p) (hX : IsComplex X) (hd : HasDim X n)
     (ha : Acyclic X) (vertices : ∀ v : Fin m,{v}∈X)
     (small : ∀e∈missing X p, ∃C : Family m, e∈C ∧ W112.StoppingComponents.Isolated C X p ∧
       C.card<3*(m-p)) :

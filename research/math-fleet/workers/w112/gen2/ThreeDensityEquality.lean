@@ -9,7 +9,7 @@ open W112.TraceSaturation W112.TraceConstant
 
 /-- A nonempty stopping family of missing p-ridges over a complete lower
 layer strictly exceeds three times its ambient codimension. -/
-theorem strict_cost {m p : ℕ} {Y M : Family m} (hp : 2≤p) (room : 2≤m-p)
+theorem strict_cost {m p : ℕ} {Y M : Family m} (hp : 2≤p) (room : 2≤ m-p)
     (ac : Acyclic Y) (lower : ∀ f : Face m,f.card=p-1 → f∈Y)
     (sub : M⊆missing Y p) (stop : Stopping M) (nonempty : M.Nonempty) :
     3*(m-p)<M.card := by
@@ -82,7 +82,7 @@ theorem strict_cost {m p : ℕ} {Y M : Family m} (hp : 2≤p) (room : 2≤m-p)
 /-- The original signed-chain extension at the first hard H2 boundary
 value, including all instances with exactly 3(m-p) missing p-faces. -/
 theorem extend_at_three_density {m n p : ℕ} {X : Family m} (hp : 2≤p) (pn : p≤n)
-    (room : 2≤m-p) (hX : IsComplex X) (hd : HasDim X n) (ha : Acyclic X)
+    (room : 2≤ m-p) (hX : IsComplex X) (hd : HasDim X n) (ha : Acyclic X)
     (lower : ∀ f : Face m,f.card=p-1 → f∈X) (few : (missing X p).card≤3*(m-p)) :
     ∃ Y : Family m,X⊆Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
       ∀ e : Face m,e.card=p → e∈Y := by
