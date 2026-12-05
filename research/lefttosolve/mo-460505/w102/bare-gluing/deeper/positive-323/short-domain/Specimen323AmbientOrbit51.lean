@@ -124,7 +124,7 @@ theorem specimen323_excludes_orbit51 {Plane : Type} (I : Incidence (Fin 2187) Pl
     · exact eq.symm ▸ h1930
     rcases List.mem_cons.mp hu with eq | hu
     · exact eq.symm ▸ h25
-    exact (List.not_mem_nil hu).elim
+    nomatch hu
   have bound := cap P xs (by decide) incl
   exact (show ¬ 28 ≤ 27 by decide) bound
 
