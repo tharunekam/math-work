@@ -22,7 +22,7 @@ env:
 
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - name: Check out the proof-only submission commit
@@ -103,6 +103,120 @@ jobs:
           lake build FormalConjecturesUtil FormalConjecturesForMathlib
           test -d .lake/build
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REF"
+      - name: Prepare the host-side scope observer
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/w108-observe.py" <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import time
+
+          output = Path(sys.argv[1])
+          stop = Path(sys.argv[2])
+          proof = os.fsencode(sys.argv[3])
+          root = Path('/sys/fs/cgroup')
+          start = int(time.time())
+
+
+          def read(path):
+              try:
+                  return path.read_text().strip()
+              except OSError:
+                  return ''
+
+
+          def execute(args):
+              return subprocess.run(args, text=True, capture_output=True, timeout=12).stdout
+
+
+          def counts(path):
+              return dict((k, int(v)) for k, v in (row.split() for row in read(path).splitlines()))
+
+
+          def snapshot(group):
+              result = {k: read(group / k) for k in ('memory.current', 'memory.peak', 'memory.max', 'memory.swap.max', 'memory.oom.group')}
+              result['memory.events'] = counts(group / 'memory.events')
+              result['memory.events.local'] = counts(group / 'memory.events.local')
+              processes = []
+              for pid in read(group / 'cgroup.procs').split():
+                  p = Path('/proc', pid)
+                  name = read(p / 'comm')
+                  if not name:
+                      continue
+                  try:
+                      args = (p / 'cmdline').read_bytes().decode(errors='replace').split('\0')
+                  except OSError:
+                      args = []
+                  status = dict(row.split(':', 1) for row in read(p / 'status').splitlines() if ':' in row)
+                  visible = [a for a in args[1:] if a in ('build','--json','env','lean','--run') or a.endswith(('.lean','.olean','.json')) or a.startswith(('OMAReductions.', 'FormalConjectures.'))]
+                  processes.append({'pid': int(pid), 'name': name, 'rss': status.get('VmRSS','').strip(), 'args': visible[-12:]})
+              result['processes'] = processes
+              return result
+
+
+          def locate():
+              for p in Path('/proc').glob('[0-9]*'):
+                  if read(p / 'comm') not in ('bash','bwrap','timeout','lean','lake'):
+                      continue
+                  try:
+                      args = (p / 'cmdline').read_bytes().split(b'\0')
+                  except OSError:
+                      continue
+                  if proof not in args or b'/work/out/verdict.json' not in args:
+                      continue
+                  for row in read(p / 'cgroup').splitlines():
+                      if row.startswith('0::'):
+                          group = root / row[3:].lstrip('/')
+                          if group.name.endswith('.scope') and read(group / 'memory.max') == str(6 * 1024**3):
+                              return group
+              return None
+
+
+          def save(name, data):
+              (output / name).write_text(json.dumps(data, indent=2) + '\n')
+
+
+          host_paths = (root, root / 'system.slice')
+          host_before = {str(p): counts(p / 'memory.events') for p in host_paths}
+          group = None
+          peak = 0
+          last_events = None
+          last_sample = 0.0
+          last_nonempty = None
+          (output / 'observer.started').touch()
+          with (output / 'scope-samples.jsonl').open('w') as stream:
+              while True:
+                  if group is None:
+                      group = locate()
+                  if group and group.exists():
+                      evt = counts(group / 'memory.events')
+                      now = time.monotonic()
+                      if now - last_sample >= 1 or evt != last_events:
+                          data = snapshot(group)
+                          if data['memory.current']:
+                              last_nonempty = data
+                              peak = max(peak, int(data['memory.peak'] or 0))
+                              stream.write(json.dumps({'unix':time.time(),'scope':str(group),**data})+'\n')
+                              stream.flush()
+                              last_sample, last_events = now, evt
+                  if stop.exists():
+                      break
+                  time.sleep(0.12)
+
+          report = {'scope': str(group) if group else None, 'scope_peak_bytes': peak, 'last_live_sample': last_nonempty, 'host_events_before': host_before, 'host_events_after': {str(p): counts(p / 'memory.events') for p in host_paths}}
+          if group:
+              report['systemd_after'] = execute(['systemctl','show',group.name,'-p','LoadState','-p','ActiveState','-p','Result','-p','MemoryPeak','-p','OOMPolicy','-p','RuntimeMaxUSec','-p','ManagedOOMMemoryPressure'])
+              report['scope_journal'] = execute(['sudo','-n','journalctl','--no-pager','-b','--since','@'+str(start),'-u',group.name,'-o','short-iso'])
+          raw = execute(['sudo','-n','journalctl','--no-pager','-k','-b','--since','@'+str(start),'-o','short-iso'])
+          report['kernel_memory_events'] = [line for line in raw.splitlines() if any(word in line.lower() for word in ('oom','out of memory','killed process','memory cgroup','segfault'))]
+          report['oomd_journal'] = execute(['sudo','-n','journalctl','--no-pager','-b','--since','@'+str(start),'-u','systemd-oomd','-o','short-iso'])
+          save('scope-result.json',report)
+          print('Observer scope',report['scope'],'peak bytes',peak,'events',last_events,flush=True)
+          PY
+          python3 -m py_compile "$RUNNER_TEMP/w108-observe.py"
       - name: Run the official kernel and axiom audit
         shell: bash
         run: |
@@ -122,10 +236,19 @@ jobs:
           test "$(git -C "$WS" show -s --format=%P "$SUBMISSION_REF")" = "$CHECKER_REF"
           proof="proofs/$PROBLEM.lean"
           test "$(git -C "$WS" hash-object -w "$GITHUB_WORKSPACE/worker/$proof")" = "$(git -C "$WS" rev-parse "$SUBMISSION_REF:$proof")"
+          observer_stop="$RUNNER_TEMP/w108-observer.stop"
+          python3 -u "$RUNNER_TEMP/w108-observe.py" "$GITHUB_WORKSPACE/results" "$observer_stop" "$proof" &
+          observer_pid=$!
+          for attempt in {1..50}; do test -f results/observer.started && break; sleep 0.1; done
+          test -f results/observer.started
+          finish_observer() { touch "$observer_stop"; wait "$observer_pid" || true; }
+          trap finish_observer EXIT
           set +e
           BASH_XTRACEFD=3 bash -x "$WS/tools/batch_check.sh" commit "$BC/check" 0 "$SUBMISSION_REF" 3>"$BC/trace" | tee results/batch.log
           echo "${PIPESTATUS[0]}" > results/wrapper-exit.txt
           set -e
+          finish_observer
+          trap - EXIT
           for f in verdict.json diff.txt lint.json lint.log; do
             if test -f "$BC/check/$f"; then cp "$BC/check/$f" "results/batch-$f"; fi
           done
@@ -147,6 +270,8 @@ jobs:
               "working_directory": "/work/root",
               "outer_command": ["bash", "tools/batch_check.sh", "commit", "$BC/check", "0", os.environ["SUBMISSION_REF"]],
               "sandbox": {"driver": "canonical bubblewrap", "MemoryMax": "6G", "MemorySwapMax": 0, "cap_enforced": (out / "memory-cap.txt").read_text().strip() == "enabled"},
+              "ubuntu_runner": "ubuntu-latest",
+              "host_observer": "scope-result.json and scope-samples.jsonl",
               "wrapper_exit_code": int((out / "wrapper-exit.txt").read_text()),
               "verdict_destination": "/work/out/verdict.json",
               "lean": (out / "lean-version.txt").read_text().strip(),
