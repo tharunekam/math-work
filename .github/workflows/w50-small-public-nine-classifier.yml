@@ -1,0 +1,48 @@
+name: W50 verify a compact public interface to every retained six-site root
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/hosted-universal-archive.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-original-111-small-public-interface
+  cancel-in-progress: false
+jobs:
+  classifier:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Re-import the exact universal theorem with the arithmetic corpus absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          pin='research/math-fleet/workers/w50/runs/20261204-erdos132/certificates'
+          asset="$(python -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["artifact_id"]))' "$pin/hosted-universal-archive.json")"
+          gh api "repos/tharunekam/math-work/actions/artifacts/$asset/zip" > original-kernel.zip
+          python "$pin/pack_small_retained_interface.py" original-kernel.zip "$pin/hosted-universal-archive.json" verified | tee actual-kernel.log
+          cp actual-kernel.log verified/actual-kernel.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-small-public-nine-classifier
+          path: verified/
+          if-no-files-found: error
+          retention-days: 21
