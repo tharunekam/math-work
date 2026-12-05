@@ -1,0 +1,122 @@
+name: W113 check the exact arbitrary weighted five-cycle minima on the original graph
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/native-weighted-five-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-original-weighted-five-minimum
+  cancel-in-progress: false
+jobs:
+  weighted:
+    name: Check arbitrary capacities, the quotient minimum and the 42 original supports
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: trigger
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/native-weighted-five-request.json
+      - name: Require the completed cyclic prerequisite and original archive identity
+        id: input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          marker=json.loads(Path('trigger/research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/native-weighted-five-request.json').read_bytes())
+          packet=marker['producer']
+          assert re.fullmatch(r'[0-9a-f]{40}',marker['recipe_commit'])
+          assert re.fullmatch(r'[0-9a-f]{64}',marker['plan_sha256'])
+          assert re.fullmatch(r'[0-9a-f]{40}',packet['head'])
+          assert re.fullmatch(r'[0-9a-f]{64}',packet['sha256'])
+          for key in ('run','attempt','job','artifact','bytes'):
+              assert type(packet[key]) is int and packet[key]>0
+          def api(s):
+              return json.loads(subprocess.check_output(['gh','api','repos/tharunekam/math-work/actions/'+s]))
+          run=api('runs/'+str(packet['run']))
+          assert (run['head_branch'],run['path'],run['status'],run['run_attempt'],run['head_sha'])==(
+              'research/math-fleet/w113','.github/workflows/w113-original-regular-cyclic-minima.yml','completed',packet['attempt'],packet['head'])
+          assert run['conclusion'] in ('success','failure')
+          art=api('artifacts/'+str(packet['artifact']))
+          assert not art['expired'] and art['workflow_run']['id']==run['id'] and art['workflow_run']['head_sha']==packet['head']
+          assert (art['name'],art['digest'],art['size_in_bytes'])==(
+              'w113-original-regular-and-cyclic-minima-'+packet['head'],'sha256:'+packet['sha256'],packet['bytes'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              print('recipe='+marker['recipe_commit'],file=out)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: recipe
+          ref: ${{ steps.input.outputs.recipe }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/native-weighted-five/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proof
+          ref: e48b606a74285dbd2ebb79d6ad60dba8eb74d342
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFive*.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/GeneralFibreLift.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/CyclicFibreGeneral.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/weighted-five-*.json
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/verify_weighted_five*.mjs
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/emit_weighted_five_lower.mjs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: producer-source
+          ref: cc8ef19e90211a95a3fa19e31a39cecd2ff44b51
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/transport/box/
+            /research/math-fleet/workers/w113/transport/Transport.lean
+            /research/math-fleet/workers/w113/notes/c00-sharpness/C00PrimitiveGuard*
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayMaskBits.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/native/RayMaskBits*
+            /research/math-fleet/workers/w113/notes/vega-uniform/native-interval-helpers/C5Polynomial*
+            /research/math-fleet/workers/w113/checks/original-cycle-tubes/47540895114-original.zip
+            /research/math-fleet/workers/w113/notes/vega-uniform/regular-center/check_real_minima.py
+            /research/math-fleet/workers/w113/notes/vega-uniform/regular-center/real-native-plan.json
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/CyclicFibreKernel.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/CyclicFibrePhysical.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/BalancedFiveCollapse.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+            /research/math-fleet/workers/w113/release/final/integrated.py
+      - name: Authenticate both mathematical inputs and replay the exact integer data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -S -m py_compile recipe/research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/native-weighted-five/check.py
+          python3 -S recipe/research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/native-weighted-five/check.py gate
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - name: Check all source-pinned real theorems on the original runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S recipe/research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/native-weighted-five/check.py compile
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-original-arbitrary-weighted-c5-${{ github.sha }}
+          path: weighted-five-verdict/
+          if-no-files-found: warn
+          retention-days: 30

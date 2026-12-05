@@ -1,0 +1,318 @@
+{
+  "proof_commit": "e48b606a74285dbd2ebb79d6ad60dba8eb74d342",
+  "source_registry_sha256": "109fa0d6a4fc393696bc4a5cea62ef87f5adaa7ef0e5ce86c34043a830842dee",
+  "source_registry_git_blob": "0be889a267ea74fc79f5ef470956eaa4836299a3",
+  "exact_data_commit": "b2589f319da3c7daea79c588ba1a5bba92fdb13f",
+  "quadratic_data_commit": "5c7136f575b1982e9ec276d2b8ef1341d9fb4071",
+  "pivot_source_commit": "1a7173856d5392e92c8ced145921a0d4f136da9e",
+  "physical_source_commit": "b610acdbfb0cffbb285e2686a964a3e569c928ce",
+  "allowed_branch": "research/math-fleet/w113",
+  "common": {
+    "artifact_id": 15926585423,
+    "zip_sha256": "a8185a81ed322a4a8caa49a85d3d61da4bcc42261ca11f7107141d2f328b1105",
+    "lean_revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "registered_bridge_source_sha256": "779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3",
+    "registered_bridge_object_sha256": "096b1d21e5e7c0601d6cfd7fba5edbc6f1dbf21c96bf431143051a6938cde9e5"
+  },
+  "producer": {
+    "recipe_commit": "cc8ef19e90211a95a3fa19e31a39cecd2ff44b51",
+    "path": ".github/workflows/w113-original-regular-cyclic-minima.yml",
+    "name": "W113 check the regular Vega13 and balanced cyclic original half minima",
+    "artifact_prefix": "w113-original-regular-and-cyclic-minima-",
+    "cyclic_target": "VegaCyclicFibres.Physical.original_balanced_minimum",
+    "source_plan_sha256": "ed6e895e1c65b2f45ecc3a6e3ce4431725c6f6f5bff45a91d05e61f582cda6c2",
+    "fallback": {
+      "run": 47545933837,
+      "head": "cfd1d1090335bebf8d912cffa04c62f58c99aeb6",
+      "name": "W113 prove the exact Vega13 minimum on the original cycle-481 ray",
+      "path": ".github/workflows/w113-original-ray-minimum.yml",
+      "artifact_name": "w113-original-ray-minimum-cfd1d1090335bebf8d912cffa04c62f58c99aeb6"
+    }
+  },
+  "runtime_tools": {
+    "frontier": "86e318cf3b68423049761639fd984395d155c67ac899b70332f19de24b28cb1c",
+    "integrated": "125a4ff753a89f49087c1fa50262edbce35f639986269f57b659abc3b5f904fc",
+    "cache": "16d019b2de583f880ab789b0ce88dbfbd08832ebe1671a311e2c236e537fed95",
+    "producer_helper": "5f9b80e0b0da18eb237a3a95704c5a0a0041ba5cdf97b935e814f213a17c00f5"
+  },
+  "prerequisites": [
+    {
+      "group": "regular",
+      "name": "BoxEndpoint",
+      "source": "transport/box/BoxEndpoint.lean",
+      "sha256": "affe49c3263c4866e7852b81318d511d6169e61e51e19208f501b99280df2be0",
+      "imports": [
+        "OMAReductions.R_Erdos128_erdos_128_R2_H2_R2_H2_R1"
+      ],
+      "theorems": [
+        "VegaBox.exists_endpoint",
+        "VegaBox.lower_bound_of_endpoints"
+      ]
+    },
+    {
+      "group": "regular",
+      "name": "BoxPolicy",
+      "source": "transport/box/BoxPolicy.lean",
+      "sha256": "e9891ca2c6ed5d60f1a8dd32946dcc4d4a46ce569d5e69b0390f918d3e65762c",
+      "imports": [
+        "BoxEndpoint"
+      ],
+      "theorems": [
+        "VegaBox.endpoint_realization",
+        "VegaBox.exists_policy_no_larger"
+      ]
+    },
+    {
+      "group": "cyclic",
+      "name": "CyclicFibreKernel",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/CyclicFibreKernel.lean",
+      "sha256": "beabfe4edc67e15ac8acede985c9599280dece883443fb9c610fc25c9468d8e7",
+      "imports": [
+        "C00PrimitiveGuard",
+        "Init.Data.List.Lemmas",
+        "Init.Data.Nat.Lemmas"
+      ],
+      "theorems": [
+        "VegaCyclicFibres.all_verified",
+        "VegaCyclicFibres.edge_agreement"
+      ]
+    },
+    {
+      "group": "cyclic",
+      "name": "BalancedFiveCollapse",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/BalancedFiveCollapse.lean",
+      "sha256": "b86a09f95311a7a3d9c214fb2bb9ef07e9b60fd6a5f28eef4723c80dc22e1884",
+      "imports": [
+        "Transport",
+        "C5Polynomial",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "theorems": [
+        "VegaBalancedCollapse.form_fiber",
+        "VegaBalancedCollapse.half_lower",
+        "VegaBalancedCollapse.lift_half",
+        "VegaBalancedCollapse.half_attained",
+        "VegaBalancedCollapse.minimum_unordered"
+      ]
+    },
+    {
+      "group": "cyclic",
+      "name": "CyclicFibrePhysical",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/CyclicFibrePhysical.lean",
+      "sha256": "27fac4292b688c51b211b5262286fc88bd3d523cbf65eae58bf7866b1d720f4e",
+      "imports": [
+        "CyclicFibreKernel",
+        "BalancedFiveCollapse",
+        "H1Bridge",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ],
+      "theorems": [
+        "VegaCyclicFibres.Physical.original_balanced_minimum"
+      ]
+    }
+  ],
+  "compile": [
+    {
+      "name": "GeneralFibreLift",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/GeneralFibreLift.lean",
+      "sha256": "31770825f29aa58bef9981713651a2a7f389ac45d2e3f45de6e9606b97bab869",
+      "git_blob": "f63174910bd289becf22881d74d05a5522844ab0",
+      "imports": [
+        "BalancedFiveCollapse"
+      ],
+      "theorems": [
+        "VegaFibreLift.project_conditional_lift",
+        "VegaFibreLift.conditional_lift_box",
+        "VegaFibreLift.feasible_energy_sets"
+      ]
+    },
+    {
+      "name": "CyclicFibreGeneral",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/CyclicFibreGeneral.lean",
+      "sha256": "e1e51c15b96e2f089900e75fed38135390242a202c454b13dcf1d2612aba6316",
+      "git_blob": "f84a28932bc743a55d7bc0078a4c685ee2980c15",
+      "imports": [
+        "GeneralFibreLift",
+        "CyclicFibrePhysical",
+        "Batteries.Tactic.OpenPrivate"
+      ],
+      "theorems": [
+        "VegaCyclicFibres.Physical.original_feasible_energy_set",
+        "VegaCyclicFibres.Physical.original_minimum_from_cycle"
+      ]
+    },
+    {
+      "name": "WeightedFiveDefs",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFiveDefs.lean",
+      "sha256": "b047eef4b8ed2558060aee88576f2f49f94630bcc844165c902db25c4d77aede",
+      "git_blob": "c62c85a6f0aa8167a9e84d240ef0440ae23310c5",
+      "imports": [
+        "BoxPolicy",
+        "BalancedFiveCollapse",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "theorems": []
+    },
+    {
+      "name": "WeightedFivePivot0",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFivePivot0.lean",
+      "sha256": "6d02c16486a3b106aaaeef53680e58de9a9de9e87ab966008a677bdb91c3b6cc",
+      "git_blob": "d465dafb99fa70da561f7e97058181a02ef23730",
+      "imports": [
+        "WeightedFiveDefs"
+      ],
+      "theorems": [
+        "VegaWeightedFive.pivot0_lower"
+      ]
+    },
+    {
+      "name": "WeightedFivePivot1",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFivePivot1.lean",
+      "sha256": "cf3558f37bde33d7aa048f5f85466cd92966dac5e163505114214e05d61061cb",
+      "git_blob": "c9e01f391fd78f7a7758fba5602ba5ee65dc06a3",
+      "imports": [
+        "WeightedFiveDefs"
+      ],
+      "theorems": [
+        "VegaWeightedFive.pivot1_lower"
+      ]
+    },
+    {
+      "name": "WeightedFivePivot2",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFivePivot2.lean",
+      "sha256": "a391bc720d1f4f6afd08703c4223fa15ddb5a773b3865ba2f593b5e265ffd57b",
+      "git_blob": "cd47ceba54c6103312c9da6d6da4cb9a4e111d56",
+      "imports": [
+        "WeightedFiveDefs"
+      ],
+      "theorems": [
+        "VegaWeightedFive.pivot2_lower"
+      ]
+    },
+    {
+      "name": "WeightedFivePivot3",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFivePivot3.lean",
+      "sha256": "7f4ac1b8eaf2c8c4e9147768b46452e5d963491bff20e35be9ec7de496f802c2",
+      "git_blob": "1b6c1820756705b73924f962ecc701d0531bd9c5",
+      "imports": [
+        "WeightedFiveDefs"
+      ],
+      "theorems": [
+        "VegaWeightedFive.pivot3_lower"
+      ]
+    },
+    {
+      "name": "WeightedFivePivot4",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFivePivot4.lean",
+      "sha256": "01b86591fb5a123c6350d75bcd329d762c728908a95147ec2d130fa5c7dd09f9",
+      "git_blob": "d62b6b072efd4708e397c88a4013d210ee507eb1",
+      "imports": [
+        "WeightedFiveDefs"
+      ],
+      "theorems": [
+        "VegaWeightedFive.pivot4_lower"
+      ]
+    },
+    {
+      "name": "WeightedFiveLower",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFiveLower.lean",
+      "sha256": "e6cd5444cc2e784af9c392f73a3c7f1c18914fe4b8ab8a4c84c8a9ed57f3572a",
+      "git_blob": "7efdbb33d1e2af26b0f71203fff7f31bbf964eba",
+      "imports": [
+        "WeightedFivePivot0",
+        "WeightedFivePivot1",
+        "WeightedFivePivot2",
+        "WeightedFivePivot3",
+        "WeightedFivePivot4"
+      ],
+      "theorems": [
+        "VegaWeightedFive.all_real_halves_lower"
+      ]
+    },
+    {
+      "name": "WeightedFiveExact",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFiveExact.lean",
+      "sha256": "5c4bd0db1cd434b103356c018e9fa87e653cd5f7ec943bbd6d7fffcecaf060b0",
+      "git_blob": "d7100fdf7f997a98dd825a0d0f8043ba804ff3ed",
+      "imports": [
+        "WeightedFiveLower",
+        "GeneralFibreLift",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Tactic.Push"
+      ],
+      "theorems": [
+        "VegaWeightedFive.exact_cycle_minimum"
+      ]
+    },
+    {
+      "name": "WeightedFiveStability",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFiveStability.lean",
+      "sha256": "8d496e2be60b45cc1b76fe4080916d602700c67fdbfdcedddd4abb4b1a27f64f",
+      "git_blob": "58d62cbd7bd205e56a18066a92a90cb751b24fb8",
+      "imports": [
+        "WeightedFiveExact"
+      ],
+      "theorems": [
+        "VegaWeightedFive.quantitative_bound",
+        "VegaWeightedFive.optimum_eq_iff"
+      ]
+    },
+    {
+      "name": "WeightedFivePhysical",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/WeightedFivePhysical.lean",
+      "sha256": "aa850aff8b7d171a02aa75bfd9cd20ac9626f32e7c2cfb275371e9cd04785d09",
+      "git_blob": "773720453112e4d86365331bb0aec7e4c4b33c6f",
+      "imports": [
+        "WeightedFiveStability",
+        "CyclicFibreGeneral"
+      ],
+      "theorems": [
+        "VegaCyclicFibres.Physical.original_arbitrary_cycle_minimum",
+        "VegaCyclicFibres.Physical.original_one_fiftieth_iff"
+      ]
+    }
+  ],
+  "numerical": [
+    {
+      "name": "emit_weighted_five_lower.mjs",
+      "sha256": "556567c2d21f542dcb6f7f6fcc8c2614b316a63da1343c195d678eba3eac387a",
+      "git_blob": "9b6b1020b12448feb3714596ba020cba0791f741"
+    },
+    {
+      "name": "verify_weighted_five.mjs",
+      "sha256": "3924dda19e70aa041300c58a557c3c9aedd6fb17ee76f120710b66fe58a5c241",
+      "git_blob": "3a923813fcc27bfefec1eca73508b75d48cc34d9"
+    },
+    {
+      "name": "verify_weighted_five_polynomials.mjs",
+      "sha256": "618e9da7c3cf52627178581d72c56f6bd86a414fda1d634893729f24f1120ded",
+      "git_blob": "362c815a71c85b623286760c0b3c712f346fbb2f"
+    },
+    {
+      "name": "weighted-five-exact.json",
+      "sha256": "aef8c41eac9adf4128c28f0326afaabe67325fa0bb5fe0780c622451c66347c2",
+      "git_blob": "2026e98f62725fc6aea4cd243933aa8d95d2d901"
+    },
+    {
+      "name": "weighted-five-polynomials.json",
+      "sha256": "c02b4a29da887950e9416a899d1da51d84ea669c37550e5cd98362698106481c",
+      "git_blob": "27c8f72350b47f54f40615b3b49a0c8f9b7ebdac"
+    }
+  ],
+  "root_theorems": [
+    "VegaWeightedFive.all_real_halves_lower",
+    "VegaWeightedFive.exact_cycle_minimum",
+    "VegaWeightedFive.quantitative_bound",
+    "VegaWeightedFive.optimum_eq_iff",
+    "VegaCyclicFibres.Physical.original_arbitrary_cycle_minimum",
+    "VegaCyclicFibres.Physical.original_one_fiftieth_iff"
+  ],
+  "runner_sha256": "4032309eea1734f70cef76aba5b1dedc584a5804eb16174555acfdf41a06514a",
+  "workflow_sha256": "e6f9b9f5d2a04a53b35bc85e6505753642ab71e5de088360b81f6ed826587055"
+}
