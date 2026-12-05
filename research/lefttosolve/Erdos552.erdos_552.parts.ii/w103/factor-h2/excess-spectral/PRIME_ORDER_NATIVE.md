@@ -9,3 +9,5 @@ The natural divisor characterization of primality occurs in `PrimeOrderObstructi
 `PrimeCauchy.cauchy` and `PrimeRelationAutos.divisible` give the prime-order cyclic labeling without an external group-theory axiom. The kernel checks the adjacency and leave identities, graph relabeling, and unique common neighbors. The attached audit lists the standard logical axioms of nine final declarations. It has no imported conjecture or admitted result.
 
 At both sample orders regular C4-free graphs of degree eight do exist. The obstruction pertains to their leave symmetry. The unrestricted near-square missing-order condition for Erdős 552(ii) remains open.
+
+For every fixed square-band offset c and threshold K, `PrimeScheduledLeave.band` produces an even k ≥ K and a prime p in [(k+c+1)²,(k+c+3)²) for which no k-regular C4-free graph has transitive leave. The argument assigns the scheduled degree using the integer square root of an arbitrarily large prime. It imposes no assumption on prime gaps within a band fixed in advance.
