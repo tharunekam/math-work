@@ -113,6 +113,39 @@ theorem doubled_pair_of_failed_reversal (f : Nat → Bool) (h : counterexampleCN
   have red₁ : f d = true := by cases q : f d <;> simp_all
   exact False.elim (noWitness ⟨d, low, high, neq, red₂, red₁⟩)
 
+def SignedGuard (f : Nat → Bool) (guard : Clause) : Prop :=
+  ∀ cell ∈ guard, f cell.1 = cell.2
+
+theorem normalized_guard {f : Nat → Bool} {guard : Clause}
+    (interior : ∀ p ∈ guard, 0 < p.1 ∧ p.1 < 278) :
+    SignedGuard f guard ↔ SignedGuard (reversed (reversed f)) guard := by
+  constructor <;> intro hv p hp
+  · have fit := interior p hp
+    rw [double_reversed f p.1 fit.2, if_neg (by omega)]
+    exact hv p hp
+  · have fit := interior p hp
+    have val := hv p hp
+    rw [double_reversed f p.1 fit.2, if_neg (by omega)] at val
+    exact val
+
+/-- For any guard avoiding physical index zero, endpoint canonicalization
+preserves the existence of a model of that guard under the exact left-pair
+boundary condition. -/
+theorem red_first_exists_iff (guard : Clause)
+    (interior : ∀ p ∈ guard, 0 < p.1 ∧ p.1 < 278) :
+    (∃ f, counterexampleCNF.eval f = true ∧ SignedGuard f guard ∧
+      f 0 = true ∧ f 1 = false ∧ f 2 = false) ↔
+    (∃ f, counterexampleCNF.eval f = true ∧ SignedGuard f guard ∧
+      f 1 = false ∧ f 2 = false ∧ EssentialLeftPairs f) := by
+  constructor
+  · rintro ⟨f, h, g, r, b₁, b₂⟩
+    have rev := preserves f h r b₁ b₂
+    exact ⟨f, h, g, (reversed_model_iff_essential f h).mp rev⟩
+  · rintro ⟨f, h, g, b₁, b₂, left⟩
+    obtain ⟨rev, both, _⟩ := normalized_partners f h b₁ b₂ left
+    have cols := boundary_of_model (reversed f) rev
+    exact ⟨reversed (reversed f), both, (normalized_guard interior).mp g, cols⟩
+
 end W117EndpointReflection
 #print axioms W117EndpointReflection.reversed_model_iff
 #print axioms W117EndpointReflection.double_reversed
@@ -122,3 +155,5 @@ end W117EndpointReflection
 #print axioms W117EndpointReflection.normalized_partners
 
 #print axioms W117EndpointReflection.doubled_pair_of_failed_reversal
+
+#print axioms W117EndpointReflection.red_first_exists_iff
