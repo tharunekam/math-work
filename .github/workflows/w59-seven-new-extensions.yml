@@ -1,0 +1,57 @@
+name: W59 seven-deletion extensions of newly covered seeds
+on:
+  push:
+    branches: [research/math-fleet/w59]
+    paths:
+      - .github/workflows/w59-seven-new-extensions.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      RUN_PATH: research/math-fleet/workers/w59/runs/20261205-erdos66
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate all 763 new seeds and independently check the prior exact duals
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUN_PATH"
+          python3 search/verify_six_suffix_duals.py
+          python3 - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import json, sys
+          dest = Path(sys.argv[1])
+          prior = Path("receipts/six-maximal-survivors.tsv").read_bytes().splitlines()
+          complete = Path("receipts/six-maximal-survivors-numeric-order.tsv").read_bytes().splitlines()
+          assert len(prior) == 768 and len(complete) == 1530
+          assert len(set(prior[1:])) == 767 and set(prior[1:]) <= set(complete)
+          new = sorted(set(complete) - set(prior[1:]))
+          assert len(new) == 763
+          (dest / "new.tsv").write_bytes(b"\n".join([prior[0]] + new) + b"\n")
+          donor = json.loads(Path("search/intermediate/horizon-4382.json").read_text())
+          (dest / "donor.in").write_text(f'{donor["horizon"]} {len(donor["elements"])}\n' +
+                                         " ".join(map(str, donor["elements"])) + "\n")
+          PY
+      - name: Enumerate all extra donor removals and all binary completions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUN_PATH"
+          c++ -O3 -std=c++20 -Wall -Wextra -Werror search/verify_seed_extensions.cc -o "$RUNNER_TEMP/replay"
+          cd "$RUNNER_TEMP"
+          echo "Source commit $GITHUB_SHA" > seven-new-receipt.txt
+          ./replay new.tsv seven-new-survivors.tsv seven-new-witnesses.tsv < donor.in | tee -a seven-new-receipt.txt
+          sha256sum new.tsv seven-new-survivors.tsv seven-new-witnesses.tsv | tee -a seven-new-receipt.txt
+          echo "Exit status 0" | tee -a seven-new-receipt.txt
+          if test "$(wc -l < seven-new-witnesses.tsv)" -gt 1; then cat seven-new-witnesses.tsv; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seven-new-exact
+          path: |
+            ${{ runner.temp }}/seven-new-survivors.tsv
+            ${{ runner.temp }}/seven-new-witnesses.tsv
+            ${{ runner.temp }}/seven-new-receipt.txt
