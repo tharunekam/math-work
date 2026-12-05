@@ -1,6 +1,6 @@
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.MeasureTheory.Measure.Portmanteau
+import Mathlib.Topology.Algebra.Indicator
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Topology.Clopen
 
@@ -9,7 +9,7 @@ import Mathlib.Topology.Clopen
 namespace W61FractionalCompact
 
 open MeasureTheory Set Topology
-open scoped ENNReal
+open scoped ENNReal NNReal
 
 variable {V : Type*}
 
@@ -29,15 +29,17 @@ theorem event_measurable [Countable V] (G : SimpleGraph V) (v : V) :
 private theorem compact_sample (G : SimpleGraph V) : CompactSpace (Sample G) := by
   let good : Set (V → Bool) := {x | ∀ i j, G.Adj i j → ¬ (x i = true ∧ x j = true)}
   have hc : IsClosed good := by
-    simp only [good, setOf_forall]
+    simp only [good, Set.ofPred_forall]
     apply isClosed_iInter
     intro i
     apply isClosed_iInter
     intro j
     apply isClosed_iInter
     intro _
-    exact (((isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply i)).inter
-      ((isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply j))).isClosed_compl
+    have cylinder (k : V) : IsOpen {x : V → Bool | x k = true} :=
+      (isOpen_discrete ({true} : Set Bool)).preimage
+        (continuous_apply k : Continuous (fun x : V → Bool => x k))
+    exact ((cylinder i).inter (cylinder j)).isClosed_compl
   exact isCompact_iff_compactSpace.mp hc.isCompact
 
 /-- A finite fractional coloring in probability form. For every finite F, a distribution
@@ -59,15 +61,20 @@ theorem exists_probability [Countable V] (G : SimpleGraph V) (ε : ℝ≥0∞)
   let C (v : V) : Set (ProbabilityMeasure (Sample G)) :=
     {μ | ε ≤ (μ : Measure (Sample G)) (event G v)}
   have closed (v : V) : IsClosed (C v) := by
-    have hc : Continuous (fun μ : ProbabilityMeasure (Sample G) => μ (event G v)) := by
-      apply continuous_iff_continuousAt.mpr
-      intro μ
-      exact ProbabilityMeasure.tendsto_measure_of_isClopen_of_tendsto tendsto_id
-        (event_isClopen G v)
-    have coeContinuous : Continuous ((↑) : ℝ≥0 → ℝ≥0∞) := by fun_prop
+    let f : C(Sample G, ℝ≥0) :=
+      ⟨(event G v).indicator (fun _ => 1), (event_isClopen G v).continuous_indicator continuous_const⟩
+    have integrand : (fun x : Sample G => (f x : ℝ≥0∞)) =
+        (event G v).indicator (fun _ => (1 : ℝ≥0∞)) := by
+      funext x
+      by_cases hx : x ∈ event G v <;> simp [f, hx]
+    have mass_eq : (fun μ : ProbabilityMeasure (Sample G) => ∫⁻ x, (f x : ℝ≥0∞) ∂(μ : Measure (Sample G))) =
+        (fun μ : ProbabilityMeasure (Sample G) => (μ : Measure (Sample G)) (event G v)) := by
+      funext μ
+      rw [integrand, lintegral_indicator (event_measurable G v)]
+      simp
     apply isClosed_le continuous_const
-    simpa only [Function.comp_def, ProbabilityMeasure.ennreal_coeFn_eq_coeFn_toMeasure] using
-      coeContinuous.comp hc
+    rw [← mass_eq]
+    exact ProbabilityMeasure.continuous_lintegral_continuousMap f
   have finite (F : Finset V) : (⋂ v ∈ F, C v).Nonempty := by
     obtain ⟨n, p, A, _, hA, mass⟩ := h F
     let point (i : Fin n) : Sample G := ⟨fun v => decide (v ∈ A i), by
