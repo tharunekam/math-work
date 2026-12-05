@@ -1,0 +1,64 @@
+name: Replay all 123 publisher entries on the exact canonical Git tree
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['.github/workflows/w840-intake-123-replay.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - name: Read the exact two-file patch proposed in PR 344
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f62a13e269663886011e76654496eeb313ffa66b
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: verification/oma-publication/reconciliation/2026-12-05
+      - name: Fetch the pinned root trees and exact proof objects in bulk
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,subprocess
+          path=Path("evidence/verification/oma-publication/reconciliation/2026-12-05/intake-123-at-23134bd9.json")
+          record=json.loads(path.read_bytes())
+          def git(repo,*args,stdin=None):
+              return subprocess.check_output(["git","-C",repo,*args],input=stdin)
+          for local,remote,head in [("work.git",record["publisher"],record["publisher_main"]),("up.git",record["upstream"],record["canonical"])]:
+              subprocess.run(["git","init","-q","--bare",local],check=True)
+              git(local,"remote","add","origin","https://github.com/"+remote+".git")
+              git(local,"config","remote.origin.promisor","true")
+              git(local,"config","remote.origin.partialclonefilter","blob:none")
+              git(local,"-c","protocol.version=2","fetch","-q","--no-tags","--no-write-fetch-head","--depth=1","--filter=blob:none","origin",head)
+              ids=set()
+              if local=="work.git":
+                  ids.add(record["manifest_blob"])
+                  ids.update(r["source_blob"] for r in record["files"])
+                  docs={p for r in record["files"] for p in r["existing_landing_records"]}
+                  lines=git(local,"ls-tree","-z",head,"--",*sorted(docs)).split(b"\0")
+                  for line in filter(None,lines):
+                      ids.add(line.split(b"\t",1)[0].split()[2].decode())
+              else:
+                  ids.add(record["prooflen_blob"])
+                  ids.update(r["canonical_blob"] for r in record["files"] if r["canonical_blob"])
+              git(local,"-c","protocol.version=2","-c","fetch.negotiationAlgorithm=noop","fetch","-q","--no-tags","--no-write-fetch-head","--no-auto-maintenance","--filter=blob:none","--stdin","origin",stdin=("\n".join(sorted(ids))+"\n").encode())
+              print(local,head,len(ids),"verified object requests",flush=True)
+          PY
+      - name: Run the original upstream character comparator and the full file replay
+        run: |
+          set -euo pipefail
+          export GIT_NO_LAZY_FETCH=1
+          report=evidence/verification/oma-publication/reconciliation/2026-12-05
+          python3 -I "$report/verify-intake-123.py" work.git up.git --report "$report/intake-123-at-23134bd9.json" | tee replay.json
+          sha256sum "$report/verify-intake-123.py" "$report/intake-123-at-23134bd9.json" replay.json > SHA256SUMS
+      - name: Retain the independent original replay and file digests
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: intake-123-exact-Git-replay
+          path: |
+            replay.json
+            SHA256SUMS
+          retention-days: 30
