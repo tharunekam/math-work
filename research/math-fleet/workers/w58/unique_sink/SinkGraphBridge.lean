@@ -1,4 +1,4 @@
-import SinkOutmap
+import SinkBinomial
 import CubeFaceBridge
 
 /-! The even-to-odd retained edges of a separating Boolean outmap form an
@@ -134,20 +134,47 @@ theorem graph_degree (F : Cube (Fin n) → Cube (Fin n)) (hF : Separates F)
   · have hpos : univ.filter (present F x) = supportEquiv (F x) := by
       ext i
       simp [present, hx, supportEquiv]
-    simp only [hpos, retainedDegree, if_pos hx, weight]
+    rw [hpos]
+    exact (if_pos hx).symm
   · have hneg : univ.filter (present F x) = (supportEquiv (F x))ᶜ := by
       ext i
       simp [present, hx, supportEquiv]
-    simp only [hneg, card_compl, retainedDegree, if_neg hx, weight]
+    rw [hneg, card_compl]
+    exact (if_neg hx).symm
 
 theorem edge_count (F : Cube (Fin n) → Cube (Fin n)) (hF : Separates F) :
     2 * (graph F hF).edgeSet.ncard = ∑ x : Cube (Fin n), retainedDegree F x := by
   rw [← sum_degree_eq_twice_ncard (graph F hF)]
   exact sum_congr rfl (fun x _ => graph_degree F hF x)
 
+/-- A graph edge contributes twice to ordinary degree and four times to the
+sum of the centered degrees. -/
+theorem signed_edge_count (F : Cube (Fin n) → Cube (Fin n)) (hF : Separates F) :
+    (4 : ℤ) * ((graph F hF).edgeSet.ncard : ℤ) - 2^n * (n : ℤ) =
+      ∑ x : Cube (Fin n), centeredDegree F x := by
+  have hedges : (2 : ℤ) * ((graph F hF).edgeSet.ncard : ℤ) =
+      ∑ x : Cube (Fin n), (retainedDegree F x : ℤ) := by
+    exact_mod_cast edge_count F hF
+  have hconst : (∑ _x : Cube (Fin n), (n : ℤ)) = 2^n * (n : ℤ) := by
+    simp [Cube, Fintype.card_pi, nsmul_eq_mul]
+  simp only [centeredDegree, Fintype.card_fin, Finset.sum_sub_distrib]
+  rw [← Finset.mul_sum, hconst, ← hedges]
+  ring
+
+/-- Exact central-binomial upper bound on the number of actual retained edges. -/
+theorem graph_central_upper (n : ℕ) (F : Cube (Fin (n+1)) → Cube (Fin (n+1)))
+    (hF : Separates F) :
+    (4 : ℤ) * ((graph F hF).edgeSet.ncard : ℤ) - 2^(n+1) * ((n : ℤ)+1) ≤
+      2*((n : ℤ)+1)*(n.choose (n/2) : ℤ) := by
+  simpa only [Nat.cast_add, Nat.cast_one] using
+    (show (4 : ℤ) * ((graph F hF).edgeSet.ncard : ℤ) -
+        2^(n+1) * ((n+1 : ℕ) : ℤ) ≤ 2*((n : ℤ)+1)*(n.choose (n/2) : ℤ) from
+      (signed_edge_count F hF).trans_le (signed_central_upper hF))
+
 #print axioms graph_le
 #print axioms graph_free
 #print axioms graph_degree
 #print axioms edge_count
+#print axioms graph_central_upper
 
 end MathFleet.W58.SinkGraphBridge
