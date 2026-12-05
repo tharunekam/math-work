@@ -1,3 +1,4 @@
+import TwoSiteLoci
 import QuarticResultant
 import EmptyArcExtension
 import GridSharpness
@@ -191,3 +192,11 @@ import CyclicBoundary
 #print axioms W91.QuarticResultant.eliminant_coeff_seven
 #print axioms W91.QuarticResultant.eliminant_natDegree
 #print axioms W91.QuarticResultant.eliminant_monic
+#print axioms W91.TwoSiteLoci.endpoint_denominators
+#print axioms W91.TwoSiteLoci.forced_phase
+#print axioms W91.TwoSiteLoci.zero_site_trace
+#print axioms W91.TwoSiteLoci.conic_interior_hit
+#print axioms W91.TwoSiteLoci.binary_line_interior_hit
+#print axioms W91.TwoSiteLoci.binary_fifth_site_trace
+#print axioms W91.TwoSiteLoci.binary_cubic_interior_hit
+#print axioms W91.TwoSiteLoci.artin_schreier_norm
