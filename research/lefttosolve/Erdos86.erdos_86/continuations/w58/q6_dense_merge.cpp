@@ -1,5 +1,7 @@
 // Build: c++ -std=c++17 -O3 q6_dense_merge.cpp -o q6_dense_merge
-// Run: ./q6_dense_merge q5_dense_reps.txt [--unrestricted-133 | --enumerate-132]
+// Modes: default empty-face test at 132, --unrestricted-133, --enumerate-132,
+// --count-131 (labelled census plus one-axis repair diagnostics), or
+// --enumerate-empty-131 (the same receipt and empty-only raw triples).
 // Enumeration writes three hex masks per line to stdout and its receipt to stderr.
 // Test: ./q6_dense_merge --self-test
 // Input: one complete Q5 orbit catalogue, each line "size hexmask orbitSize".
@@ -175,10 +177,12 @@ struct Rep {
     EdgeMask mask;
     Profile counts;
     Neighbors adj;
-    bool empty;
+    int empty;
 };
 struct Stats {
     uint64_t placements=0,feasible=0,facetCandidates=0,transverseTests=0,rungSets=0;
+    uint64_t rawEmpty=0,rawFacetEmpty=0,scaledExtensions=0;
+    std::map<int,std::array<uint64_t,3>> weighted;
 };
 using OutputRow=std::tuple<EdgeMask,EdgeMask,uint32_t>;
 static bool directCheck(EdgeMask a,EdgeMask b,uint32_t rungs,int required) {
@@ -195,30 +199,30 @@ static bool directCheck(EdgeMask a,EdgeMask b,uint32_t rungs,int required) {
     }
     check(pop(rungs)==required,"wrong witness rung count"); return empty;
 }
-static void printWitness(const char *label,EdgeMask a,EdgeMask b,uint32_t rungs,int target) {
-    std::cout<<label<<" lower="<<hex(a)<<" upper="<<hex(b)
+static void printWitness(const char *label,EdgeMask a,EdgeMask b,uint32_t rungs,int target,
+                         std::ostream &out=std::cout) {
+    out<<label<<" lower="<<hex(a)<<" upper="<<hex(b)
              <<" rungs="<<std::hex<<std::setfill('0')<<std::setw(8)<<rungs
              <<std::setfill(' ')<<std::dec<<" edges="<<target<<'\n';
 }
 // Independent sets split uniquely into even and odd subsets. Try every
 // even subset, then enumerate exactly the needed number of non-neighboring
 // odd vertices. This also works if a feasible overlay has surplus rungs.
-static void allRungs(const Neighbors &adj,EdgeMask a,EdgeMask b,int r,
-                     vector<OutputRow> &out,Stats &stats) {
-    std::array<uint16_t,65536> blocked{};
-    for (unsigned l=0;l<65536;++l) {
-        if (l) blocked[l]=blocked[l&(l-1)]|adj[low(l)];
-        unsigned allowed=65535u^blocked[l];
-        int need=r-pop(l);
-        if (need<0 || need>pop(allowed)) continue;
-        uint32_t even=sideBits(l,0);
+template<class Visit>
+static void allRungs(const Neighbors &adj,int r,const Visit &visit) {
+    auto scan=[&](auto&& self,int left,unsigned chosen,unsigned allowed,int need)->void {
+        if (need<0 || need>16-left+pop(allowed)) return;
+        if (left<16) {
+            self(self,left+1,chosen,allowed,need);
+            self(self,left+1,chosen|(1u<<left),allowed&~adj[left],need-1);
+            return;
+        }
+        uint32_t even=sideBits(chosen,0);
         auto choose=[&](auto&& self,unsigned remaining,int k,unsigned picked)->void {
             int available=pop(remaining);
             if (k==0 || k==available) {
                 if (k) picked|=remaining;
-                uint32_t sites=even|sideBits(picked,1);
-                directCheck(a,b,sites,r);
-                out.emplace_back(a,b,sites);++stats.rungSets;
+                visit(even|sideBits(picked,1));
                 return;
             }
             unsigned first=remaining&-remaining;
@@ -226,7 +230,86 @@ static void allRungs(const Neighbors &adj,EdgeMask a,EdgeMask b,int r,
             self(self,remaining^first,k,picked);
         };
         choose(choose,allowed,need,0);
+    };
+    scan(scan,0,0,65535,r);
+}
+
+// For each possible Q6 split and each Q5 site edge, identify its two
+// parallel horizontal edges in the Q6 directional masks.
+struct Crossing { int axis,left,right; uint32_t lo,hi,evenSite,oddSite; };
+static auto crossings() {
+    std::array<std::array<Crossing,80>,6> table{};
+    auto omit=[](int v,int i){return (v&((1<<i)-1))|((v>>(i+1))<<i);};
+    for (int split=0;split<6;++split) for (int e=0;e<80;++e) {
+        int j=e/16,u=endpoint(e),v=u^(1<<j),a=j+(j>=split);
+        int x=(u&((1<<split)-1))|((u>>split)<<(split+1));
+        if (__builtin_parity(unsigned(u))) std::swap(u,v);
+        table[split][e]={a,u>>1,v>>1,uint32_t(1)<<omit(x,a),
+            uint32_t(1)<<omit(x^(1<<split),a),uint32_t(1)<<u,uint32_t(1)<<v};
     }
+    return table;
+}
+// Return 0 for a direct addition, 1 for a one-direction replacement only,
+// and 2 if no one-direction replacement gains an edge. All six axes are
+// tested, irrespective of which least axis was used to enumerate the graph.
+static int repairClass(EdgeMask a,EdgeMask b,uint32_t rungs,bool testExchange,int &additions) {
+    static const auto table=crossings();
+    std::array<uint32_t,6> rows{};
+    for (int i=0;i<5;++i)
+        rows[i]=uint16_t(a>>(16*i))|(uint32_t(uint16_t(b>>(16*i)))<<16);
+    rows[5]=rungs;bool canReplace=false;additions=0;
+    for (int split=0;split<6;++split) {
+        auto sites=rows[split],blocked=sites;Neighbors overlap{};
+        for (const auto &c:table[split])
+            if ((rows[c.axis]&c.lo) && (rows[c.axis]&c.hi)) {
+                overlap[c.left]|=uint16_t(1u<<c.right);
+                if (sites&c.evenSite) blocked|=c.oddSite;
+                if (sites&c.oddSite) blocked|=c.evenSite;
+            }
+        additions+=pop(~blocked);
+        uint32_t witness=0;
+        if (testExchange && !additions && !canReplace)
+            canReplace=independent(overlap,65535,65535,pop(sites)+1,witness);
+    }
+    return additions ? 0 : canReplace ? 1 : 2;
+}
+static void countNear(const Rep &a,const Rep &b,EdgeMask upper,const Neighbors &common,
+                      int r,Stats &stats,vector<OutputRow> *enumeration) {
+    static std::set<std::pair<int,int>> sampled;
+    auto p=profile(upper);int minima=1;
+    for (int i=0;i<5;++i) minima+=int(p[i]+a.counts[i]==r);
+    // 6 choices of split axis, both facet orders when their orbits differ,
+    // and every placement of the normalized lower facet. Each labelled
+    // graph has exactly 'minima' eligible splits. Scale by lcm(1,...,6).
+    uint64_t scaled=uint64_t(360/minima)*a.orbitSize*(a.index==b.index?1:2);
+    vector<uint32_t> absent;
+    for (int e=0;e<80;++e) if (!((a.mask|upper)&edgeBit(e))) {
+        int u=endpoint(e),v=u^(1<<(e/16));
+        absent.push_back((uint32_t(1)<<u)|(uint32_t(1)<<v));
+    }
+    allRungs(common,r,[&](uint32_t sites){
+        ++stats.rungSets;
+        int empty=a.empty+b.empty;
+        for (auto endpoints:absent) empty+=int(!(sites&endpoints));
+        int additions=0;
+        int kind=repairClass(a.mask,upper,sites,empty>0,additions);
+        stats.scaledExtensions+=scaled*additions;
+        if (empty) {
+            ++stats.rawEmpty;
+            stats.rawFacetEmpty+=int(a.empty+b.empty>0);
+            if (sampled.emplace(empty,kind).second) {
+                check(directCheck(a.mask,upper,sites,r),"empty diagnostic witness mismatch");
+                std::ostream &out=enumeration ? std::cerr : std::cout;
+                out<<"sample empty="<<empty<<" repair-class="<<kind<<' ';
+                printWitness("graph",a.mask,upper,sites,131,out);
+            }
+            if (enumeration) {
+                check(directCheck(a.mask,upper,sites,r),"empty export mismatch");
+                enumeration->emplace_back(a.mask,upper,sites);
+            }
+        }
+        stats.weighted[empty][empty ? kind : 0]+=scaled;
+    });
 }
 static bool examine(const Rep &a,const Rep &b,EdgeMask upper,const Neighbors &adjB,
                     int r,int target,bool &printedLowerBound,Stats &stats,
@@ -237,8 +320,12 @@ static bool examine(const Rep &a,const Rep &b,EdgeMask upper,const Neighbors &ad
     uint32_t rungs=0;
     if (!independent(common,65535,65535,r,rungs)) return false;
     ++stats.feasible;
+    if (target==131) {countNear(a,b,upper,common,r,stats,enumeration);return false;}
     if (enumeration) {
-        allRungs(common,a.mask,upper,r,*enumeration,stats);
+        allRungs(common,r,[&](uint32_t sites){
+            directCheck(a.mask,upper,sites,r);
+            enumeration->emplace_back(a.mask,upper,sites);++stats.rungSets;
+        });
         return false;
     }
     uint32_t first=rungs;
@@ -305,10 +392,12 @@ int main(int argc,char **argv) {
     try {
         if (argc==2 && std::string(argv[1])=="--self-test") { selfTest();return 0; }
         const std::string mode=argc==3 ? argv[2] : "";
-        check(argc==2 || (argc==3 && (mode=="--unrestricted-133" || mode=="--enumerate-132")),
-              "usage: q6_dense_merge Q5_CATALOGUE [--unrestricted-133 | --enumerate-132] | --self-test");
-        const int target=mode=="--unrestricted-133" ? 133 : 132;
-        const bool enumerate=mode=="--enumerate-132";
+        const bool countNearMode=mode=="--count-131" || mode=="--enumerate-empty-131";
+        check(argc==2 || (argc==3 && (mode=="--unrestricted-133" ||
+                                     mode=="--enumerate-132" || countNearMode)),
+              "usage: q6_dense_merge Q5_CATALOGUE [--unrestricted-133 | --enumerate-132 | --count-131 | --enumerate-empty-131] | --self-test");
+        const int target=mode=="--unrestricted-133" ? 133 : countNearMode ? 131 : 132;
+        const bool enumerate=mode=="--enumerate-132" || mode=="--enumerate-empty-131";
         std::ostream &receipt=enumerate ? std::cerr : std::cout;
         std::ifstream in(argv[1]); check(bool(in),"cannot open Q5 catalogue");
         vector<Rep> reps; auto squares=faces();
@@ -323,8 +412,8 @@ int main(int argc,char **argv) {
             check(s>=54 && s<=56 && orb>0 && 3840%orb==0,"invalid size or orbit");
             EdgeMask x=parseHex(mask);Profile p=profile(x);int n=0;
             for (int v:p) n+=v;
-            check(n==s,"catalogue edge count mismatch"); bool empty=false;
-            for (EdgeMask face:squares) {check((x&face)!=face,"input fills a square");empty|=!(x&face);}
+            check(n==s,"catalogue edge count mismatch"); int empty=0;
+            for (EdgeMask face:squares) {check((x&face)!=face,"input fills a square");empty+=int(!(x&face));}
             int i=int(reps.size());
             reps.push_back({s,orb,i,x,p,adjacent(x),empty});groups[s][p].push_back(i);
             ++sizes[s];labels[s]+=orb;
@@ -374,8 +463,9 @@ int main(int argc,char **argv) {
         for (auto &[key,s]:totals) {
             receipt<<"facets="<<key.first<<'+'<<key.second<<" min-axis-compatible="
                    <<s.placements<<" feasible="<<s.feasible;
-            if (enumerate) receipt<<" rung-sets="<<s.rungSets;
-            else if (target==132) receipt<<" feasible-with-empty-facet="<<s.facetCandidates
+            if (enumerate || target==131) receipt<<" rung-sets="<<s.rungSets;
+            if (target==131) receipt<<" raw-empty="<<s.rawEmpty<<" raw-empty-in-facet="<<s.rawFacetEmpty;
+            else if (target==132 && !enumerate) receipt<<" feasible-with-empty-facet="<<s.facetCandidates
                                          <<" forced-transverse-tests="<<s.transverseTests;
             receipt<<'\n';
         }
@@ -388,7 +478,26 @@ int main(int argc,char **argv) {
                          <<std::setw(8)<<r<<std::dec<<'\n';
             }
             receipt<<"Distinct raw triples="<<enumeration.size()<<'\n';
-        } else if (target==132) receipt<<"No 132-edge square-free Q6 with an empty coordinate face.\n";
-        else receipt<<"No 133-edge square-free Q6. Every larger graph contains a 133-edge subgraph.\n";
+        }
+        if (target==131) {
+            std::map<int,std::array<uint64_t,3>> sum;
+            uint64_t extensions=0;
+            for (auto &[key,s]:totals) extensions+=s.scaledExtensions;
+            for (auto &[key,s]:totals) for (auto &[e,kinds]:s.weighted)
+                for (int k=0;k<3;++k) sum[e][k]+=kinds[k];
+            for (auto &[e,kinds]:sum) {
+                for (auto &n:kinds) {check(n%60==0,"fractional labelled census");n/=60;}
+                receipt<<"empty-faces="<<e<<" labelled="<<kinds[0]+kinds[1]+kinds[2];
+                if (e) receipt<<" direct-add="<<kinds[0]<<" axis-exchange-only="<<kinds[1]
+                              <<" no-axis-gain="<<kinds[2];
+                receipt<<'\n';
+            }
+            check(extensions%(60*132)==0,"deletion incidence mismatch");
+            receipt<<"labelled 131-to-132 one-edge extensions="<<extensions/60
+                   <<" implied labelled 132 graphs="<<extensions/(60*132)<<'\n';
+        } else if (target==132 && !enumerate)
+            receipt<<"No 132-edge square-free Q6 with an empty coordinate face.\n";
+        else if (target==133)
+            receipt<<"No 133-edge square-free Q6. Every larger graph contains a 133-edge subgraph.\n";
     } catch (const std::exception &e) { std::cerr<<"error: "<<e.what()<<'\n';return 1; }
 }
