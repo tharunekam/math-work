@@ -1,0 +1,66 @@
+name: W68 verification of MO 121687 strict monotonicity
+on:
+  push:
+    branches: [research/w68-mo121687-strict-verification]
+    paths:
+      - .github/workflows/w68-mo121687-strict.yml
+      - cleanup/mo121687-positive-orthant-checker-recovery/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      SOURCE: cleanup/mo121687-positive-orthant-checker-recovery
+      UPSTREAM: bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
+      FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/mo121687-positive-orthant-checker-recovery/
+            /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - name: Install exact Lean and Mathlib
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          cd formal
+          test "$(git rev-parse HEAD)" = "$FC"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          installer=../evidence/research/lefttosolve/oeis-a353709/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake exe cache get > ../cache.log 2>&1 || { tail -60 ../cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile the credited dependencies and check strict monotonicity
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD"
+          mkdir -p OMAStatements
+          base="https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$UPSTREAM"
+          curl -fsSL --retry 3 "$base/statements/mo-121687.lean" -o OMAStatements/S_mo_121687.lean
+          curl -fsSL --retry 3 "$base/proofs/mo-121687.lean" -o Accepted.lean
+          python3 -I "../evidence/$SOURCE/verify.py"
+      - name: Preserve raw compiler output and axiom evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w68-mo121687-strict-${{ github.run_id }}-${{ github.run_attempt }}
+          path: strict-results/
+          if-no-files-found: warn
+          retention-days: 30
