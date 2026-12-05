@@ -192,7 +192,11 @@ def main():
         p.error("Invalid cutoff, digest or time budget")
     args.out.mkdir(parents=True,exist_ok=True)
     try:
-        c=load(here/"census.py");req=c.source_request(args.request);scope=c.Cohort(args.scope,args.scope_sha256)
+        c=load(here/"census.py")
+        # Use exactly the same parent-mode semantics and receipt validator for
+        # the fresh delta and the recovered base union.
+        load(here/"repair_47483022840.py").install(c)
+        req=c.source_request(args.request);scope=c.Cohort(args.scope,args.scope_sha256)
         if args.restore:restore(c,req,args.sha256,args.producer)
         else:c.pin_manifest(args.producer,req,args.sha256)
         result=subprocess.run([sys.executable,"-I",str(here/"pr_census_tail.py"),"--base",str(args.producer),

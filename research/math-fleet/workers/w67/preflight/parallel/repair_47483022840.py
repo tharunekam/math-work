@@ -10,6 +10,8 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import re
+import subprocess
 from pathlib import Path
 import shutil
 import sys
@@ -20,7 +22,18 @@ HERE=Path(__file__).resolve().parent
 MANIFEST="4d1f70872d5921d6fb4283aa86b3229d16057e139fcd852ad6212de7c2fb7218"
 SCOPE="13f30515cff44e09d5244b97379e62c2e6635dca281d0be1995e410964f0e6eb"
 SHARD="3a6acd172cc1ca5ce1bf2a6f7f1667c9cb574286691bb6165dfa3af2a91ec6b2"
-NON_TREE_MODES={b"100644",b"100755",b"120000",b"160000"}
+# Git stores modes as octal text; older/noncanonical trees may use zero
+# padding or regular-file permission bits other than 0644/0755. A raw
+# mode string is not itself a type test. Keep the exact bytes in evidence.
+def mode_kind(raw):
+    if not isinstance(raw,bytes) or not re.fullmatch(rb"[0-7]{5,8}",raw):
+        return None
+    mode=int(raw,8)
+    if mode>0o177777:
+        return None
+    kind=mode & 0o170000
+    return {0o40000:"tree",0o100000:"non_tree",0o120000:"non_tree",
+            0o160000:"non_tree"}.get(kind)
 
 
 def load(name,path):
@@ -42,22 +55,29 @@ def scan_repaired(c,mod,work,shas,scope):
     with VerifiedReader(work) as reader:
         roots={sha:mod.commit_root(reader,sha) for sha in shas}
     mod.fetch(work,sorted(set(roots.values())),"tree:0")
-    dirs={};blocked={}
+    dirs={};blocked={};noncanonical={};bad={}
     with VerifiedReader(work) as reader:
         for root in sorted(set(roots.values())):
             entries=mod.tree_entries(reader,root,{d.encode() for d in c.DIRECTORIES})
-            dirs[root]={d:None for d in c.DIRECTORIES};blocked[root]={}
+            dirs[root]={d:None for d in c.DIRECTORIES};blocked[root]={};noncanonical[root]={}
             for name,(mode,oid) in entries.items():
                 d=name.decode()
                 if not c.valid_oid(oid):
                     raise ValueError("Invalid filing parent object ID")
-                if mode==b"40000":
+                kind=mode_kind(mode)
+                if kind=="tree":
                     dirs[root][d]=oid
-                elif mode in NON_TREE_MODES:
+                    if mode!=b"40000":
+                        noncanonical[root][d]={"mode":mode.decode(),"object":oid}
+                elif kind=="non_tree":
                     blocked[root][d]={"mode":mode.decode(),"object":oid}
                 else:
-                    raise ValueError("Unexpected filing parent mode")
-    trees={(d,oid) for by_dir in dirs.values() for d,oid in by_dir.items() if oid}
+                    # Isolate the exact root rather than losing all other
+                    # 383 immutable heads. Do not infer absence from unknown
+                    # modes, and retain the bytes needed for a further repair.
+                    bad[root]=f"Unexpected filing parent mode at root {root}, path {d}, raw hex {mode.hex()}, object {oid}"
+    trees={(d,oid) for root,by_dir in dirs.items() if root not in bad
+           for d,oid in by_dir.items() if oid}
     hits={}
     if trees:
         oids=sorted({oid for _,oid in trees})
@@ -68,10 +88,15 @@ def scan_repaired(c,mod,work,shas,scope):
                 hits[d,oid]=scope.matches(d,reader.get(oid,b"tree"))
     result={}
     for sha,root in roots.items():
+        if root in bad:
+            result[sha]={"method":"unresolved","reason":bad[root]}
+            continue
         ev={"method":"git_tree","root":root,"directories":dirs[root],
             "hits":{p:v for d,oid in dirs[root].items() for p,v in hits.get((d,oid),{}).items()}}
         if blocked[root]:
             ev["non_tree_parents"]=blocked[root]
+        if noncanonical[root]:
+            ev["noncanonical_tree_parents"]=noncanonical[root]
         result[sha]=ev
     return result
 
@@ -94,10 +119,21 @@ def install(c):
             for d,entry in parents.items():
                 if (d not in c.DIRECTORIES or ev["directories"][d] is not None
                         or not isinstance(entry,dict) or set(entry)!={"mode","object"}
-                        or entry["mode"] not in {m.decode() for m in NON_TREE_MODES}
+                        or not isinstance(entry["mode"],str)
+                        or mode_kind(entry["mode"].encode())!="non_tree"
                         or not c.valid_oid(entry["object"])
                         or any(p.startswith(d+"/") for p in ev["hits"])):
                     raise ValueError("Inconsistent non-tree filing parent")
+        if "noncanonical_tree_parents" in ev:
+            parents=ev["noncanonical_tree_parents"]
+            if ev["method"]!="git_tree" or not isinstance(parents,dict) or not parents:
+                raise ValueError("Noncanonical tree evidence must be a nonempty Git-tree parent map")
+            for d,entry in parents.items():
+                if (d not in c.DIRECTORIES or not isinstance(entry,dict) or set(entry)!={"mode","object"}
+                        or not isinstance(entry["mode"],str) or entry["mode"]=="40000"
+                        or mode_kind(entry["mode"].encode())!="tree"
+                        or not c.valid_oid(entry["object"]) or ev["directories"][d]!=entry["object"]):
+                    raise ValueError("Inconsistent noncanonical tree filing parent")
     c.scan_git=scan;c.validate=checked
 
 
@@ -120,6 +156,16 @@ def regression(c):
         (repo/"proofs").unlink()
         fixture.write(repo,"proofs","regular blob")
         blob=fixture.commit(repo,"proofs is a blob, not a tree")
+        def raw_mode_commit(base,old,new):
+            raw=subprocess.check_output(["git","-C",str(repo),"cat-file","tree",base+"^{tree}"])
+            assert raw.count(old)==1
+            oid=subprocess.check_output(["git","-C",str(repo),"hash-object","--literally","-w","-t","tree","--stdin"],
+                                        input=raw.replace(old,new)).decode().strip()
+            return fixture.git(repo,"commit-tree",oid,"-m","raw-mode regression")
+        padded=raw_mode_commit(normal,b"40000 proofs"+bytes([0]),b"040000 proofs"+bytes([0]))
+        legacy_blob=raw_mode_commit(blob,b"100644 proofs"+bytes([0]),b"100664 proofs"+bytes([0]))
+        assert mode_kind(b"040000")=="tree" and mode_kind(b"100664")=="non_tree"
+        assert mode_kind(b"060000") is None and mode_kind(b"invalid") is None
         scope=fixture.new_scope(root,normal)
         helper=c.load_helper(fixture.HELPER)
         work=root/"bare";work.mkdir()
@@ -133,9 +179,9 @@ def regression(c):
         else:
             raise AssertionError("Original scanner did not reproduce the observed failure")
         install(c)
-        got=c.scan_git(helper,work,[normal,symlink,blob],scope)
+        got=c.scan_git(helper,work,[normal,symlink,blob,padded,legacy_blob],scope)
         assert got[normal]==ordinary
-        for sha,mode in [(symlink,"120000"),(blob,"100644")]:
+        for sha,mode in [(symlink,"120000"),(blob,"100644"),(legacy_blob,"100664")]:
             ev=got[sha]
             assert ev["directories"]["proofs"] is None
             assert ev["non_tree_parents"]["proofs"]=={
@@ -151,7 +197,12 @@ def regression(c):
                 pass
             else:
                 raise AssertionError("Inconsistent parent accepted")
-        print(json.dumps({"regression":"passed","ordinary_evidence_unchanged":True,
+        ev=got[padded]
+        assert ev["directories"]==ordinary["directories"] and ev["hits"]==ordinary["hits"]
+        assert ev["noncanonical_tree_parents"]=={"proofs":{"mode":"040000","object":ordinary["directories"]["proofs"]}}
+        c.validate({"number":1,"sha":padded,"base":None},ev,scope)
+        assert "non_tree_parents" not in ev
+        print(json.dumps({"noncanonical_mode_regression":"passed","regression":"passed","ordinary_evidence_unchanged":True,
                           "blob_and_symlink_parent_absence_verified":True,
                           "other_directory_hits_retained":True,"bad_parent_evidence_rejected":True}))
 
