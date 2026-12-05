@@ -7,11 +7,11 @@ from emit_projection_cells import emit_group, read_groups
 from split_projection_page import split
 
 
-def prepare(root, source, checked, output, groups, chunk_size):
-    binding = (source / f'DescentLightDischarge{root}.lean').read_text()
+def prepare(root, source, checked, output, groups, chunk_size, prefix='Descent'):
+    binding = (source / f'{prefix}LightDischarge{root}.lean').read_text()
     pairs = sorted(set((int(p), int(g)) for p, g in re.findall(
         r'Erdos132\.Coverage\.ProjectionPages\.P(\d+)\.good(\d+)', binding)))
-    imports = [f'public import DescentLight{root}']
+    imports = [f'public import {prefix}Light{root}']
     modules = []
     for page, group in pairs:
         complete = f'ProjectionPage{page}'
@@ -33,7 +33,7 @@ def prepare(root, source, checked, output, groups, chunk_size):
         imports.append('public import '+name)
     binding = binding[binding.index('public section'):]
     binding = '\n'.join(['module', *dict.fromkeys(imports), binding])
-    target = f'DescentLightDischarge{root}'
+    target = f'{prefix}LightDischarge{root}'
     (output / (target+'.lean')).write_text(binding)
     order = list(dict.fromkeys([*modules, target]))
     (output / (target+'.order')).write_text('\n'.join(order)+'\n')
@@ -47,6 +47,7 @@ if __name__=='__main__':
     p.add_argument('roots',type=int,nargs='+')
     p.add_argument('--geometry',type=Path,action='append',default=[])
     p.add_argument('--chunk-size',type=int,default=16)
+    p.add_argument('--prefix',choices=('Descent','Projection','Ranked'),default='Descent')
     a=p.parse_args();a.output.mkdir(parents=True, exist_ok=True)
     groups=read_groups(Path(__file__).with_name('canonical-projection-cells.tsv.xz'))
-    for r in a.roots:prepare(r,a.source,a.geometry,a.output,groups,a.chunk_size)
+    for r in a.roots:prepare(r,a.source,a.geometry,a.output,groups,a.chunk_size,a.prefix)

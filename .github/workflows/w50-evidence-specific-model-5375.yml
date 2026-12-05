@@ -1,0 +1,58 @@
+name: Check the exact nine-site model over root 5375 from Lean source
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/archives/specific-model-5375-and-descent.tar.xz
+      - .github/workflows/w50-evidence-specific-model-5375.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-erdos132-single-exact-model-5375
+  cancel-in-progress: false
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CERT: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/archives
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Verify source digests and install pinned Lean
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          packet="$CERT/archives/specific-model-5375-and-descent.tar.xz"
+          manifest="$CERT/archives/specific-model-5375-and-descent.json"
+          echo "$(jq -r .archive_sha256 "$manifest")  $packet" | sha256sum -c
+          mkdir -p source
+          tar -xJf "$packet" -C source
+          jq -r '.source_sha256 | to_entries[] | .value+"  lean/"+.key' "$manifest" > source/expected-sha256
+          (cd source && sha256sum --quiet -c expected-sha256)
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - name: Prove the exact nine-site outcome and discharge both rooted descent cases
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python source/recheck_projection_source_tree.py source fresh --targets SpecificModel5375 DescentComplete5364 DescentComplete5375 | tee kernel.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: specific-nine-site-model-5375-from-source
+          path: |
+            kernel.log
+            fresh/order.txt
+            fresh/source-sha256sums.txt
+            fresh/*.log
+            fresh/SpecificModel5375.olean*
+            fresh/DescentComplete5364.olean*
+            fresh/DescentComplete5375.olean*
+          retention-days: 30
+          if-no-files-found: error
