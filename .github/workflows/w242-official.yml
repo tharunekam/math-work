@@ -1,0 +1,124 @@
+name: Dürer tetrahedron canonical proof check
+on:
+  push:
+    branches: [research/math-fleet/w242]
+    paths:
+      - .github/workflows/w242-official.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      UPSTREAM_BASE: a8a0f0566c26b1cb9ef30f641ee073b5b140aec3
+      EVIDENCE: 47600ccbd5687dc47d0820d597143444f58d4cc3
+      PROOF: proofs/wp-shephard-s-problem-a-k-a-durer-s-conjecture.R1.H1.lean
+      PROOF_BLOB: 12fe82fcfcffcd7188513fd73b718005de5b07f0
+      WORKER: research/math-fleet/workers/w242
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EVIDENCE }}
+          path: work
+          sparse-checkout: research/math-fleet/workers/w242/proofs
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM_BASE }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/wp-shephard-s-problem-a-k-a-durer-s-conjecture.lean
+            /reductions/wp-shephard-s-problem-a-k-a-durer-s-conjecture.R1.lean
+            /proofs/wp-shephard-s-problem-a-k-a-durer-s-conjecture.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the input objects and assemble a one-file canonical commit
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C checker rev-parse HEAD)" = "$UPSTREAM_BASE"
+          test "$(git -C work rev-parse HEAD)" = "$EVIDENCE"
+          test "$(git -C checker hash-object statements/wp-shephard-s-problem-a-k-a-durer-s-conjecture.lean)" = 8edaf4016c795810db86d3e7e95c05d2fcb63150
+          test "$(git -C checker hash-object reductions/wp-shephard-s-problem-a-k-a-durer-s-conjecture.R1.lean)" = 0b20536d3ceb310b1d3f6c0f665827473a73823f
+          ! git -C checker cat-file -e "$UPSTREAM_BASE:$PROOF" 2>/dev/null
+          mkdir -p checker/proofs
+          cp "work/$WORKER/$PROOF" "checker/$PROOF"
+          cd checker
+          test "$(git hash-object "$PROOF")" = "$PROOF_BLOB"
+          git add --sparse -- "$PROOF"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          GIT_AUTHOR_DATE="$(git -C ../work show -s --format=%cI "$EVIDENCE")"; export GIT_AUTHOR_DATE
+          GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"; export GIT_COMMITTER_DATE
+          git commit -m 'Prove the tetrahedral edge-unfolding theorem'
+          test "$(git rev-parse HEAD^)" = "$UPSTREAM_BASE"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$PROOF"
+          git diff --check HEAD^ HEAD
+          git cat-file commit HEAD > ../results/clean.commit
+          git diff --binary HEAD^ HEAD > ../results/submission.patch
+          {
+            echo "Upstream base $UPSTREAM_BASE"
+            echo "Worker evidence $EVIDENCE"
+            echo "Clean commit $(git rev-parse HEAD)"
+            echo "Submission tree $(git rev-parse HEAD^{tree})"
+            echo "Proof blob $PROOF_BLOB"
+            sha256sum "$PROOF"
+          } | tee ../results/receipt.txt
+      - name: Restore the exact toolchain and precompile canonical statement dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee -a ../results/receipt.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mkdir -p OMAStatements OMAReductions
+          cp ../checker/statements/wp-shephard-s-problem-a-k-a-durer-s-conjecture.lean OMAStatements/S_wp_shephard_s_problem_a_k_a_durer_s_conjecture.lean
+          cp ../checker/reductions/wp-shephard-s-problem-a-k-a-durer-s-conjecture.R1.lean OMAReductions/R_wp_shephard_s_problem_a_k_a_durer_s_conjecture_R1.lean
+          for lib in OMAStatements OMAReductions; do
+            printf '\n[[lean_lib]]\nname = "%s"\nglobs = ["%s.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' "$lib" "$lib" >> lakefile.toml
+          done
+          lake build OMAReductions.R_wp_shephard_s_problem_a_k_a_durer_s_conjecture_R1 2>&1 | tee ../results/prerequisite.log
+      - name: Run the unmodified stock kernel, signature, and axiom checker
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          echo "bash tools/check.sh $PROOF ../results/verdict.json" | tee -a ../results/receipt.txt
+          set +e
+          bash tools/check.sh "$PROOF" ../results/verdict.json > ../results/check.stdout 2> ../results/check.stderr
+          code=$?
+          set -e
+          echo "Exit status $code" | tee -a ../results/receipt.txt
+          cat ../results/check.stdout ../results/check.stderr
+          cat ../results/verdict.json
+          test "$code" = 0
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          v=json.loads(Path("../results/verdict.json").read_bytes())
+          assert v["ok"] and v["verdict"] == "accepted",v
+          assert v["target"] == "OMA.R_wp_shephard_s_problem_a_k_a_durer_s_conjecture_R1.H1",v
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w242-stock-${{ github.sha }}
+          path: results/
+          retention-days: 30
