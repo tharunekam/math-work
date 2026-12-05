@@ -45,7 +45,7 @@ def earlier(paths):
     for start in range(0,len(paths),15):
         group=paths[start:start+15]
         for api in ("pending","queue"):
-            q=urlencode({"view":"earliest","paths":",".join(group)})
+            q=urlencode({"view":"earliest","paths":",".join(group),**({"by":OWNER} if api=="pending" else {})})
             req=Request("https://lefttosolve.com/api/"+api+"?"+q,headers={"User-Agent":"W113-math-publisher/1"})
             with urlopen(req,timeout=25) as reply:
                 record=json.load(reply)
