@@ -1,0 +1,108 @@
+name: Check 2,892 contiguous 23-point prefixes against the 90-point interval bound
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-contiguous-family.yml'
+      - 'research/math-fleet/workers/w382/halves/**'
+permissions:
+  contents: read
+concurrency:
+  group: w382-contiguous-family
+  cancel-in-progress: false
+env:
+  SCRIPTS: current/research/math-fleet/workers/w382/halves
+  ORIGINAL: prior/research/math-fleet/workers/w128
+jobs:
+  base:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - &read
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - &setup
+        uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Check the source, interval bounds and 950 original geometric window codes
+        run: |
+          set -euo pipefail
+          python3 "$SCRIPTS/hosted.py" base "$ORIGINAL" build
+          tar -czf adjacent-base.tar.gz -C build .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: adjacent-base
+          path: adjacent-base.tar.gz
+          retention-days: 10
+      - &diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: adjacent-diagnostics-${{ github.job }}-${{ strategy.job-index || 0 }}
+          path: |
+            build/*.log
+            build/*.command
+            build/*.jsonl
+          retention-days: 10
+  cases:
+    needs: base
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - *read
+      - *setup
+      - &download
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: adjacent-base
+      - &unpack
+        run: mkdir -p build && tar -xzf adjacent-base.tar.gz -C build
+      - name: Check every displayed dual and every binary split in this group
+        env:
+          LANE: ${{ matrix.lane }}
+        run: python3 "$SCRIPTS/hosted.py" lane "$ORIGINAL" build --lane "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: adjacent-shard-${{ matrix.lane }}
+          path: adjacent-lane-*.tar.gz
+          retention-days: 10
+      - *diagnostics
+  join:
+    needs: cases
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - *read
+      - *setup
+      - *download
+      - *unpack
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: adjacent-shard-*
+          merge-multiple: true
+      - name: Match the sorted 2,892-mask catalogue and check the unconditional finite implication
+        run: |
+          set -euo pipefail
+          for shard in adjacent-lane-*.tar.gz; do tar -xzf "$shard" -C build; done
+          python3 "$SCRIPTS/hosted.py" join "$ORIGINAL" build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: contiguous-prefixes-${{ github.sha }}
+          path: |
+            build/checker-result.json
+            build/compiler.txt
+            build/AdjacentCatalogue.*
+            build/AuditAdjacentCatalogue.*
+            build/lane*.json
+            build/plan.json
+          retention-days: 30
+      - *diagnostics
