@@ -149,7 +149,6 @@ theorem transverse_fiber_b3 {θ l k : K} (tq : ¬Quadratic σ θ) (lq : ¬Quadra
       intro ind
       exact ny ⟨y,ind⟩
     rw [same b,same c,same d,same e,same f]
-    exact .refl _
 
 end Erdos41.QuarticSingerFibers
 #print axioms Erdos41.QuarticSingerFibers.transverse_fiber_b3
