@@ -229,3 +229,7 @@ Pinned check [47451652095](https://github.com/tharunekam/math-work/actions/runs/
 ## Successor refinement: full rectangle Horn phase and seed matching
 
 Read [HornClosure.md](HornClosure.md). Pair-expanded 2-SAT criterion (83) is exactly renamability to Horn, including nonincident variable pairs from long clauses. The complement paint eliminates all nonsingletons for a valid phase; hence the actual maximum-order full obstruction forces the positive singleton matching lower bound (84), and arbitrary phases yield the joint charge (85). In the Horn case bounded-width depth gives the full-clause shallow-packing/deep-derivation dichotomy (86). New HornClosure draft pending pinned check. Parent remains open.
+
+## Successor: verified HornClosure
+
+Pinned check 47452347284 passed all nine modules (41 declaration audits, seven new), zero Lean warnings/errors, approved axioms only. Promoted exact verified source with SHA-256 `ef69665321921b3318ec52c5e6e521b550dd4e84886cdf0f92173498cd012308`. Checked dependency hashes match previous records. See [receipt](HostedHelperCheck.run47452347284.json). There are now 32 verified helpers. The full parent remains open with two holes.
