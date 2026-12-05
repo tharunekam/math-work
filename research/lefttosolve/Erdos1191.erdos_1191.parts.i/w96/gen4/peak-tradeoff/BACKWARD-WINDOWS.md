@@ -60,8 +60,28 @@ $$
 $$
 The near-optimal case $\sigma=1$ proves (2) and makes the whole weighted sum in (6) tend to zero.
 
+## Slowly growing and fixed grids
+
+For $M_0\to\infty$ with $M_0=o(\log Y)$, **every extended value in $[0,\infty]$ occurs as the limit of the critical grid minimum**, under the same terminal condition $|S|\sim\sqrt Y$. The construction works for any choice of integers $M_0=M_0(p)\to\infty$, $M_0=o(\log p)$ along an unbounded sequence of primes $p$.
+
+Take a primitive root $g\bmod p$. For $0\le i<p-1$ choose the least nonnegative CRT representative with residues $i\bmod (p-1)$ and $g^i\bmod p$. These $p-1$ representatives form Ruzsa's modular Sidon set. Equal sums modulo $p(p-1)$ determine both the sum and the product of the corresponding two nonzero labels in $\mathbb F_p$, hence their unordered pair. Translate the representatives by one to obtain a positive integer Sidon set $B\subset[1,p(p-1)]$. Put $N=\lceil p(p-1)/M_0\rceil$ and $Y=NM_0$. Then $|B|=\sqrt Y+O(1)$ and $\log Y\sim2\log p$.
+
+Cilleruelo's Theorem 1.1 gives, uniformly over intervals $I\subset[1,Y]$,
+$$
+ |B\cap I|=|B|\,|I|/Y+O(Y^{3/8}).
+$$
+The error is $o(\sqrt Y/M_0)$. In particular every block $((\ell-1)N,\ell N]$ has $(1+o(1))\sqrt Y/M_0$ marks uniformly in $\ell$. Without deletion, the normalized count at checkpoint $\ell$ equals $(1+o(1))\sqrt{\ell\log(\ell N)/M_0}$, uniformly. The minimum is therefore asymptotic to $\sqrt{\log N/M_0}$ and diverges.
+
+For prescribed $L\in[0,\infty)$ retain exactly $\lfloor L\sqrt{N/\log N}\rfloor$ of the marks in $[1,N]$ and all marks above $N$. The requested number is available because $\sqrt{N/\log N}=o(\sqrt Y/M_0)$. The deletion removes $O(\sqrt Y/M_0)=o(\sqrt Y)$ marks and preserves the Sidon property. The normalized first count tends to $L$. For every $2\le\ell\le M_0$ the untouched blocks alone give a lower bound
+$$
+ (1-o(1))\frac{\ell-1}{\sqrt\ell}\sqrt{\frac{\log N}{M_0}},
+$$
+which tends to infinity uniformly. This proves the classification.
+
+When $M_0$ is a fixed positive integer, the classical Erdős–Freud fixed-proportion theorem implies $S(\ell N)\sim(\ell/M_0)\sqrt Y$ at each of the finitely many checkpoints of every asymptotically optimal family. Its minimum is then asymptotic to $\sqrt{\log N/M_0}$ and always tends to infinity. Thus the freedom to prescribe an arbitrary finite limit in the preceding construction uses the growth of $M_0$.
+
 ## Scope and precedents
 
-O'Bryant asks for the possible values of the minimum for various functions and parameters. Formula (2) specifies the critical function, a polynomial lower bound on the number of checkpoints and asymptotically optimal terminal cardinality. Formula (7) is an upper bound for intermediate terminal densities. The general question for arbitrary functions and checkpoint spacings, and the unrestricted infinite Erdős problem, remain open. Cilleruelo established the underlying centered short-window identity and interval discrepancy estimates. The argument here applies Hardy's inequality to that variance, and (5) also charges a separate progression in the same gap budget. An independent reader checked the centered Hardy step, endpoint correction and passage to an intermediate grid point. Exact rational controls verified the centered variance and shifted-count bounds for 6,156 small inputs and the grid-cell inequality for 684 inputs. Historical priority of this weighted grid corollary remains unverified.
+O'Bryant asks for the possible values of the minimum for various functions and parameters. Formula (2) specifies the critical function, a polynomial lower bound on the number of checkpoints and asymptotically optimal terminal cardinality. Formula (7) is an upper bound for intermediate terminal densities. The fixed-grid and slowly growing grid classifications use the classical finite distribution results and the CRT construction. The transition at logarithmic and subpolynomial grid growth beyond these ranges is unresolved here. The general question for arbitrary functions and checkpoint spacings, and the unrestricted infinite Erdős problem, remain open. Cilleruelo established the underlying centered short-window identity and interval discrepancy estimates. The argument here applies Hardy's inequality to that variance, and (5) also charges a separate progression in the same gap budget. An independent reader checked the centered Hardy step, endpoint correction, passage to an intermediate grid point, and the complete fixed and sublogarithmic grid cases. Exact rational controls verified the centered variance and shifted-count bounds for 6,156 small inputs and the grid-cell inequality for 684 inputs. Historical priority of this weighted grid corollary remains unverified.
 
 [O'Bryant, Part I, §5](https://arxiv.org/html/2606.28651v3#S5) · [Cilleruelo, Gaps in Dense Sidon Sets, Lemmas 2.1–2.2](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/gap.pdf) · [Ortega and Prendiville, §6 and Theorem 6.1](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1239.pdf) · [Finite shared difference and Hardy estimates](CONTINUOUS-WINDOW-MOMENT.md)
