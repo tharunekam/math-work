@@ -24,8 +24,11 @@ theorem left_edge (t : ℕ) : Rule30.state t (-(t : ℤ)) = true := by
   | succ t ih =>
     rw [Rule30.state_succ, Rule30.step]
     have eqr : -((t + 1 : ℕ) : ℤ) + 1 = -(t : ℤ) := by omega
-    simp [left_exterior t (-((t + 1 : ℕ) : ℤ) - 1) (by omega),
-      left_exterior t (-((t + 1 : ℕ) : ℤ)) (by omega), eqr, ih]
+    calc
+      _ = xor false (false || true) := by
+        rw [left_exterior t (-((t + 1 : ℕ) : ℤ) - 1) (by omega),
+          left_exterior t (-((t + 1 : ℕ) : ℤ)) (by omega), eqr, ih]
+      _ = true := rfl
 
 /-- For two actual ages T<U, identical center samples through tick U force a
 site-1 discrepancy strictly before tick U. -/
