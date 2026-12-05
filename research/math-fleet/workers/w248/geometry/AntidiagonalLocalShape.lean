@@ -175,12 +175,12 @@ theorem antidiagonal_shape {n r : Nat} (hn : 2 < n) (u : ZMod n) (hu : u*u = -1)
   have dy : AtDepth y r := by
     change HasWordOfLength n y r ∧ _
     simpa only [←hxr,←je] using And.intro hjword hjmin
-  have dplus : AtDepth (y*rotation n) (r+1) := yr ▸ dx
+  have dplus : AtDepth (y*rotation n) (r+1) := by rw [yr]; exact dx
   have dinv : AtDepth x⁻¹ (r+1) := by
     refine ⟨inv_word dx.1,?_⟩
     intro e he
     exact dx.2 e (by simpa only [inv_inv] using inv_word he)
-  have dminus : AtDepth (y*(rotation n)⁻¹) (r+1) := yri ▸ dinv
+  have dminus : AtDepth (y*(rotation n)⁻¹) (r+1) := by rw [yri]; exact dinv
   have closed (z : SL(2,ZMod n)) (hz : z ∈ generators n) : x*z*x⁻¹ ∈ generators n := by
     have on_inv (b : SL(2,ZMod n)) (fl : x*b*x⁻¹=b⁻¹) : x*b⁻¹*x⁻¹=b := by
       calc
