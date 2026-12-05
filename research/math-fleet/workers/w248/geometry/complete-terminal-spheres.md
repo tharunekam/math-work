@@ -17,3 +17,16 @@ At 1105 the mixed scalar 441 was measured at 53, and the three antidiagonal clas
 At level 1105 the same exhaustion process identifies 58 vertices in radius 50 against the 66 in the genuine full histogram. Its remaining eight members require additional data. Below are the 50 elements of the three completed spheres as explicit four-entry matrices modulo 1105; the enumeration follows the radius-descending construction above.
 
 [Full level-1105 census with all mixed scalar and negative-unity cells](https://github.com/tharunekam/math-work/blob/57efde00458af2c057a4607fd48943dc714469d7/research/math-fleet/workers/w248/enumeration/odd-1105-full-and-root-cells.json) · [Full level-1155 census](https://github.com/tharunekam/math-work/blob/a14911f13a56c6e938c926e6d3d7e9cf79b56db4/research/math-fleet/workers/w248/enumeration/high-composite-1155-physical.json) · [Explicit four-entry matrix data](https://github.com/tharunekam/math-work/blob/b4a48c0125fc9e2cb99af4bae44cd3b0fc27e6bd/research/math-fleet/workers/w248/enumeration/1105-three-last-spheres.json)
+
+## Two further complete last spheres from the independent hosted computation
+
+The untouched workflow archive for four even levels contains full and projective sphere counts and separately measured distances of every mixed scalar class. Each original histogram was reconstructed independently from the archived projective and correction profiles and checked against the exact group order.
+
+| Level | Group order | Peak radius | Diameter | Entire signed terminal sphere |
+|---:|---:|---:|---:|---|
+| 552 | 111,919,104 | 34 | 46 | $\{\pm139I\}$ |
+| 840 | 371,589,120 | 37 | 50 | $\{\pm349I,\ \pm391I\}$ |
+
+At both levels the central pairs displayed exhaust the measured terminal count, by the same rotation sign-flip argument. The same job found $\pm99I$ in the eight-member diameter-44 sphere at level 280 and $\pm125I$ in the eight-member diameter-48 sphere at level 744.
+
+[Untouched original ZIP in a content-verified envelope](https://github.com/tharunekam/math-work/blob/9efa28423eb44ed203ad337498dcc4994b111ef2/research/math-fleet/workers/w248/receipts/47520664295/mixed-0-original-archive.json)
