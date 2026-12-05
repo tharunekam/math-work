@@ -15,6 +15,13 @@ export function auditLean(source) {
     required(cells.length>0 && cells.length<=32,"unexpected bank extent");
     banks.push(cells);
   }
+  if (banks.length === 0) {
+    const joined=source.match(/private def cells : Array String := #\[([^\]]+)\]/);
+    required(joined,"missing row banks");
+    for(const q of joined[1].matchAll(/"([A-Za-z0-9+/.]+)"/g)) {
+      const chunk=q[1].split(".");required(chunk.length>0&&chunk.length<=32,"joined bank size");banks.push(chunk);
+    }
+  }
   const basesText=source.match(/private def bases : Array [^:]+ := #\[([\s\S]*?)\]/);
   required(basesText,"missing graph basis array");
   const bases=[...basesText[1].matchAll(/0x[0-9a-f]+/g)].map(x=>BigInt(x[0]));
@@ -25,7 +32,8 @@ export function auditLean(source) {
   required(conclusion, "missing certificate conclusion");
   const total=+conclusion[1], root=+conclusion[2];
   const rootNames=JSON.parse(source.match(/(?:near|near seed) db witness (\[[,\d]+\])/)[1]);
-  required(source.includes("decodeSaturatedCell 21 i (bases[k]?.getD 0) text"),"unexpected checker call");
+  const rankless=source.includes("decodeRanklessCell 21 i (bases[k]?.getD 0) text");
+  required(rankless || source.includes("decodeSaturatedCell 21 i (bases[k]?.getD 0) text"),"unexpected checker call");
   required(banks.length===bases.length&&banks.flat().length===total,"cell count");
   const rows=[], tally={}; const effort={neighborhood_list_pair_comparisons:0,neighborhood_mask_bit_tests:0,rank_range_candidates:0,rank_neighbor_candidates:0,rank_steps:0};
   const add=k=>{tally[k]=(tally[k]||0)+1;};
@@ -91,6 +99,25 @@ export function auditLean(source) {
       }
       return [...used,finish];
     }
+    function closeThrough(start,finish,length){
+      const layers=[1<<finish];
+      for(let d=1;d<=length-2;d++) {
+        let admitting=0;
+        for(let v=0;v<n;v++)if(v!==finish&&(old[v]&layers[d-1]))admitting|=1<<v;
+        layers.push(admitting);
+      }
+      const path=[start];
+      function find(u,k,visited) {
+        if(k===0)return Boolean((old[u]>>finish)&1);
+        for(const v of sequence(old[u]&layers[k]&~visited,n)) {
+          if(v===finish)continue;
+          path.push(v);if(find(v,k-1,visited|(1<<v)))return true;path.pop();
+        }
+        return false;
+      }
+      required(find(start,length-2,1<<start),"encoded closing cycle is absent");
+      return [...path,finish];
+    }
     const validWalk=(host,path)=>path.every(x=>nat(x,0,host.length))&&path.slice(1).every((v,k)=>(host[path[k]]>>v)&1);
     for(let j=0;j<n+(n<21?1:0);j++) {
       if(j===p||seen.includes(j))continue;
@@ -117,10 +144,10 @@ export function auditLean(source) {
         if(b!==undefined){ring=[p,a,b,j];break;}
       }
       if(!ring) {
-        if(small(1)===0) ring=recoverPath(old,p,j,8,gamma());
+        if(small(1)===0) ring=rankless?closeThrough(p,j,8):recoverPath(old,p,j,8,gamma());
         else {
           const kind=small(2);
-          if(kind===1) ring=recoverPath(old,p,j,16,gamma());
+          if(kind===1) ring=rankless?closeThrough(p,j,16):recoverPath(old,p,j,16,gamma());
           else if(kind===3) {
             const len=small(5),path=recoverPath(host,0,1,len,gamma(),j);
             required(path.length-1<d&&validWalk(host,path),"shorter route");

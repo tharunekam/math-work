@@ -72,7 +72,7 @@ def consume_legacy(fields,tag):
         fields.variable()
 
 
-def encode_saturated(index,row,summary):
+def encode_saturated(index,row,summary,*,omit_cycle_ranks=False):
     n,edges,pivot,seen,actions=row
     original=value(encode_row(index,row,local=True))
     length=12+5*len(seen)+n*(n-1)//2
@@ -96,7 +96,8 @@ def encode_saturated(index,row,summary):
                 raise ValueError(f"missing forced action at row {index}, branch {j}")
             code,ncode=codes[tag]
             bits.put(code,ncode)
-            bits.put(payload % (1 << width),width)
+            if not (omit_cycle_ranks and tag in (1,2)):
+                bits.put(payload % (1 << width),width)
             summary["residual_"+str(tag)]+=1
         else:
             kind="square" if isinstance(known,list) else next(iter(known))

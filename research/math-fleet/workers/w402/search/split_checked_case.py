@@ -21,7 +21,8 @@ def generate(source,output,rows_per_module=32,rows_per_check=4):
     data=stem+"Data"
     root=text.index("private theorem allRows")
     total=int(re.match(r"private theorem allRows \(i : Fin (\d+)\)",text[root:]).group(1))
-    if "import SaturatedLocal\n" not in text:raise ValueError("unrecognized graph witness encoding")
+    if not any(f"import {module}\n" in text for module in ("SaturatedLocal", "RanklessLocal")):
+        raise ValueError("unrecognized graph witness encoding")
     header=text[:text.index("private theorem eightBlocks")].rstrip()
     for keyword,decl in [("def","db"),("def","witness"),("def","guard"),
                          ("abbrev","Good"),("abbrev","Segment"),("theorem","append")]:
