@@ -97,7 +97,7 @@ def intersection (t : Nat) (f : Nat → Bool) (n : Nat) : Bool :=
 theorem central_gap {t : Nat} {ends : Bool} (check : (original t ends).Unsat)
     (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree r)
     (last : ends=true → bit r 276=false ∧ bit r 277=false) (bad : ¬Conclusion r) :
-    ∃ a d : Nat, 0<d ∧ a+16*d<278 ∧
+    ∃ a d : Nat, 0<d ∧ a+16*d<278 ∧ (∃ j : Fin 17, bit r (a+j.val*d)=true) ∧
       ∀ j : Fin 17, bit r (a+j.val*d)=true →
         t≤a+j.val*d ∧ t≤277-(a+j.val*d) ∧ bit r (277-(a+j.val*d))=false := by
   classical
@@ -148,7 +148,14 @@ theorem central_gap {t : Nat} {ends : Bool} (check : (original t ends).Unsat)
     have badLast := mono (⟨16,by decide⟩ : Fin 17)
     change q (a+16*d)=false at badLast
     simpa [eq,q,intersection,f,extend] using badLast
-  refine ⟨a,d,dp,fit',?_⟩
+  have hasRed : ∃ j : Fin 17, bit r (a+j.val*d)=true := by
+    by_contra none
+    apply hb ⟨a,by omega⟩ ⟨d,by omega⟩ dp fit'
+    intro j
+    apply Bool.eq_false_iff.mpr
+    intro h
+    exact none ⟨j,h⟩
+  refine ⟨a,d,dp,fit',hasRed,?_⟩
   intro j hit
   let n:=a+j.val*d
   have bound : j.val*d≤16*d := Nat.mul_le_mul_right d (by have := j.isLt;omega)
