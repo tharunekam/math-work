@@ -50,9 +50,12 @@ theorem sites_times_levels (A B : Finset ℂ) (nonzero : ∀ b∈B,b≠0) :
     intro z member
     obtain ⟨x,hx,rfl⟩ := mem_image.mp member
     exact mem_product.mpr ⟨key_mem hx,mem_univ _⟩
-  have lower := card_le_card maps
-  rw [card_image_of_injOn inj,card_product,show (univ : Finset Bool).card=2 by decide] at lower
-  simpa only [T,card_product,card_attach] using lower
+  calc
+    _ = T.card := by simp only [T,card_product,card_attach]
+    _ = (T.image (@tagged B)).card := (card_image_of_injOn inj).symm
+    _ ≤ ((signatures A B) ×ˢ (univ : Finset Bool)).card := card_le_card maps
+    _ = (signatures A B).card*2 := (card_product _ _).trans
+      (congrArg (fun k => (signatures A B).card*k) (by decide : (univ : Finset Bool).card=2))
 
 /-- Disjoint radial palettes remove the twofold ambiguity. -/
 theorem sites_times_levels_disjoint (A B : Finset ℂ) (nonzero : ∀ b∈B,b≠0)

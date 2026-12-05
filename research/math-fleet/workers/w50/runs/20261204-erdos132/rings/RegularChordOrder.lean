@@ -26,8 +26,9 @@ private def successorIndex (n : ℕ) (i : Fin (n/2)) : Fin (count n 0) :=
 theorem internal_strict {n : ℕ} {r : ℝ} (hn : 0 < n) (hr : 0 < r) :
     StrictMono (fun i : Fin (n/2) => sqChord n 0 r r (i.val+1)) := by
   intro i j h
-  exact chord_strict (n := n) (p := 0) (r := r) (s := r) hn (by decide) hr hr
-    (show successorIndex n i < successorIndex n j from Nat.add_lt_add_right h 1)
+  have mono := chord_strict (n := n) (p := 0) (r := r) (s := r) hn (by decide) hr hr
+  exact @mono (successorIndex n i) (successorIndex n j)
+    (Nat.add_lt_add_right (show i.val < j.val from h) 1)
 
 theorem cross_sorted {n p : ℕ} {r s : ℝ} (hn : 0 < n) (hp : p ≤ 1) (hr : 0 < r) (hs : 0 < s) :
     (crossList n p r s).Pairwise (· < ·) :=
@@ -71,8 +72,7 @@ theorem internal_image {n : ℕ} (hn : 2 ≤ n) (r : ℝ) :
     have kn := mem_range.mp member
     obtain ⟨j,which,same⟩ := representative (p := 0) hn (by decide) kn
     have jp : 0 < j.val := by rcases which with e | e <;> omega
-    have bound := j.isLt
-    rw [count_zero] at bound
+    have bound : j.val < n/2+1 := j.isLt.trans_le (count_zero n).le
     let i : Fin (n/2) := ⟨j.val-1,by omega⟩
     have next : i.val+1=j.val := by dsimp [i]; omega
     exact mem_image.mpr ⟨i,mem_univ _,by simp only [next,sqChord,same]⟩

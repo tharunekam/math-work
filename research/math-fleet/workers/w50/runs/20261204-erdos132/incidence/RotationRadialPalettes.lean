@@ -86,11 +86,12 @@ theorem product_le_twice (A B : Finset ℂ) :
     intro y hy
     obtain ⟨x,hx,rfl⟩ := mem_image.mp hy
     exact mem_product.mpr ⟨mem_image_of_mem _ hx,mem_univ _⟩
-  have count := card_le_card maps
-  rw [card_image_of_injective T oriented_injective,card_product,show (univ : Finset Bool).card=2 by decide] at count
   calc
     _ = T.card := (card_product _ _).symm
-    _ ≤ (T.image sumProduct).card*2 := count
+    _ = (T.image oriented).card := (card_image_of_injective T oriented_injective).symm
+    _ ≤ ((T.image sumProduct) ×ˢ (univ : Finset Bool)).card := card_le_card maps
+    _ = (T.image sumProduct).card*2 := (card_product _ _).trans
+      (congrArg (fun k => (T.image sumProduct).card*k) (by decide : (univ : Finset Bool).card=2))
     _ ≤ _ := Nat.mul_le_mul_right 2 (radial_card A B)
 
 /-- If the radial palettes are disjoint, no interchange of endpoints can
