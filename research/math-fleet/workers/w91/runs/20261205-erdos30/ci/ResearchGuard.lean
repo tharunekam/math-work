@@ -27,6 +27,7 @@ import BoseQuarticRelative
 import BoseQuarticField
 import SmallQuarticRulers
 import BoseQuarticInterval
+import BosePhaseWindow
 import BoseQuarticBridge
 import CertifiedTraceNorm
 import CertifiedBoseLine
@@ -337,3 +338,5 @@ import CyclicBoundary
 #print axioms W91.PrimeSieveProfile.partition_primes
 #print axioms W91.PrimeSieveProfile.tail_reciprocal_le
 #print axioms W91.PrimeSieveProfile.core_density_lower
+#print axioms W91.BosePhaseWindow.empty_arc_of_states
+#print axioms W91.BosePhaseWindow.interval_of_states
