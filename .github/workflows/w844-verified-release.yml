@@ -1,0 +1,159 @@
+name: Verify the selected W844 release on the actual clean submission commit
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - research/math-fleet/workers/w844/publication/selected.json
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-slim
+    outputs:
+      paths: ${{ steps.plan.outputs.paths }}
+      base: ${{ steps.plan.outputs.base }}
+      clean: ${{ steps.plan.outputs.clean }}
+      worker: ${{ steps.plan.outputs.worker }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w844/publication
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re,runpy
+          root=pathlib.Path('research/math-fleet/workers/w844/publication')
+          functions=runpy.run_path(str(root/'prepare.py'))
+          selected=json.loads((root/'selected.json').read_bytes())
+          worker,paths=functions['routes']()[selected['representation']]
+          assert sorted(selected['blobs'])==sorted(paths)
+          assert all(re.fullmatch('[0-9a-f]{40}',x) for x in [selected['base'],selected['clean'],*selected['blobs'].values()])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              for key,value in [('paths',json.dumps(paths)),('base',selected['base']),('clean',selected['clean']),('worker',worker)]:
+                  print(key+'='+value,file=f)
+          PY
+  check:
+    needs: plan
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        proof: ${{ fromJSON(needs.plan.outputs.paths) }}
+    env:
+      BASE: ${{ needs.plan.outputs.base }}
+      CLEAN: ${{ needs.plan.outputs.clean }}
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      WORKER: ${{ needs.plan.outputs.worker }}
+      PROOF: ${{ matrix.proof }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w844/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.CLEAN }}
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the exact changed file set, pinned prerequisite and source bytes
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C canonical rev-parse HEAD)" = "$CLEAN"
+          test "$(git -C canonical rev-parse HEAD^)" = "$BASE"
+          python3 - <<'PY'
+          import json,os,pathlib,subprocess
+          config=json.loads(pathlib.Path('work/research/math-fleet/workers/w844/publication/selected.json').read_bytes())
+          def git(*args): return subprocess.check_output(['git','-C','canonical',*args],text=True).strip()
+          assert sorted(git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines())==sorted(config['blobs'])
+          for path,blob in config['blobs'].items():
+              assert git('rev-parse','HEAD:'+path)==blob
+              assert (pathlib.Path('canonical')/path).read_bytes()==(pathlib.Path('work')/os.environ['WORKER']/path).read_bytes()
+          PY
+          cd canonical
+          git diff HEAD^ HEAD --check
+          test "$(git hash-object reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean)" = ef16c23edab3e656240a53630b59f6b570b7de88
+          git rev-parse HEAD > ../results/clean-commit.txt
+          git cat-file commit HEAD > ../results/clean.commit
+          git hash-object "$PROOF" > ../results/proof-blob.txt
+          sha256sum "$PROOF" > ../results/proof.sha256
+          python3 -I tools/lint.py "$PROOF" data/catalog.json | tee ../results/lint.json
+      - name: Install the exact Lean and Mathlib toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Run the stock checker with complete stdout and stderr
+        shell: bash
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$PROOF" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check-command.txt
+          rc=0
+          bash tools/check.sh "$PROOF" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check.stdout 2> ../results/check.stderr || rc=$?
+          echo "$rc" > ../results/check.exit
+          cat ../results/check.stdout
+          cat ../results/check.stderr >&2
+          cat ../results/verdict.json
+          test "$rc" = 0
+          jq -e '.verdict == "accepted"' ../results/verdict.json
+      - name: Save reproducible checker evidence
+        if: always() && hashFiles('results/verdict.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          from datetime import datetime, timezone
+          result = pathlib.Path("results")
+          data = {p.name:p.read_text() for p in result.iterdir() if p.is_file() and p.name != "cache.log"}
+          record = {"at":datetime.now(timezone.utc).isoformat(),"worker":os.environ["GITHUB_SHA"],"base":os.environ["BASE"],"formal_conjectures":os.environ["FCPIN"],"mathlib":os.environ["MATHPIN"],"target":os.environ["PROOF"],"workflow_run":os.environ["GITHUB_RUN_ID"],"files":data}
+          name = pathlib.Path(os.environ["PROOF"]).stem
+          path = f"{os.environ['WORKER']}/verification/{name}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}.json"
+          req = {"branch":"research/math-fleet/w844","message":f"A247824: preserve {name} stock verdict {json.loads(data['verdict.json'])['verdict']} and output","content":base64.b64encode((json.dumps(record,indent=2)+"\n").encode()).decode()}
+          subprocess.run(["gh","api","--method","PUT",f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{path}","--input","-"],input=json.dumps(req),text=True,check=True,stdout=subprocess.DEVNULL)
+          PY
+      - name: Keep stock diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w844-clean-${{ strategy.job-index }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
