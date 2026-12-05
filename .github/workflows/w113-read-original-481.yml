@@ -1,0 +1,41 @@
+name: W113 read original 481 compiler diagnostics and completed physical verdicts
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [.github/workflows/w113-read-original-481.yml]
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: w113-read-original-481-15951125555
+  cancel-in-progress: false
+jobs:
+  readback:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/checks/original-readback/
+            /research/math-fleet/workers/w113/notes/vega-uniform/original-minimum-source-bindings.json
+      - name: Read and verify the original compiler and checker output
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S research/math-fleet/workers/w113/checks/original-readback/read_returned_ray.py
+      - name: Retain the authenticated original ZIPs, source receipts and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-original-481-readback-${{ github.sha }}
+          path: ${{ runner.temp }}/readback-output/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Publish byte-validated evidence using a fast-forward branch update
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S research/math-fleet/workers/w113/checks/original-readback/store_returned_ray.py
