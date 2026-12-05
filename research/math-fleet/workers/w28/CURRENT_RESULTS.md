@@ -45,3 +45,8 @@ Read `runs/20261205T0350Z-signed-shell/signed-thin-product.md`: whole-box packin
 ## Checked packing lemma and independent arithmetic review
 
 The signed-shell finite lemma passed all four checks in [run 47476213625](https://github.com/tharunekam/math-work/actions/runs/47476213625). The [checker receipt](runs/20261205T0350Z-signed-shell/checked-47476213625.json) records the three standard axioms and one redundant tactic warning. The [independent paper review](runs/20261205T0350Z-signed-shell/independent-review-signed-shell.md) checked the incidence estimates and found a missing domain specification. The revised theorem states κ,γ≥0. With negative κ the proof gives max(κ,0)+11γ/9<1/3. The equality endpoint and the registered derivative theorem remain open.
+
+
+## A whole family excluded at unit defect
+
+For any solution of 4φ(m)=3m+1 with 5 dividing 4φ(m), that number has at least four distinct prime divisors. The [paper and exact certificate](runs/20261205T0536Z-fermat-support) exclude all exponent sizes and all choices of the third prime. The independent computation gives the smallest lower bound in the 2,5,7 case. The [neutral-cofactor argument](runs/20261205T0532Z-neutral-cofactor/neutral-cofactor.md) now proves every strict negative crossing misses the neutral core for every rational centre in (0,1), at every defect size.

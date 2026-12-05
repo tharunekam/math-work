@@ -241,3 +241,6 @@ The signed-shell finite lemma passed all four checks in [run 47476213625](https:
 
 
 The unrestricted small negative-defect classification at attained rational centres is in `runs/20261205T0532Z-neutral-cofactor`. It separates every sufficiently close neutral multiple as d times its single largest prime and excludes it from strict crossings. The new Lean request checks the exact arithmetic input. Verify its kernel receipt before updating its status.
+
+
+For any solution of 4φ(m)=3m+1 with 5 dividing 4φ(m), that number has at least four distinct prime divisors. The [paper and exact certificate](runs/20261205T0536Z-fermat-support) exclude all exponent sizes and all choices of the third prime. The independent computation gives the smallest lower bound in the 2,5,7 case. The [neutral-cofactor argument](runs/20261205T0532Z-neutral-cofactor/neutral-cofactor.md) now proves every strict negative crossing misses the neutral core for every rational centre in (0,1), at every defect size.

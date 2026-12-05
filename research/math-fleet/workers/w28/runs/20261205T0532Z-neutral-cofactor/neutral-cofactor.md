@@ -12,7 +12,7 @@ Suppose D divides m. Factor m=d t where d contains exactly the full prime powers
 
 Here t=1 is precisely the zero-defect case. If t≥2, the defect is negative. The following classification holds with strict inequality and without a restriction on the size or number of primes in m:
 
-    |k|² < a²m  if and only if  t is a prime p and p>d.
+    0 < |k|² < a²m  if and only if  t is a prime p and p>d.
 
 To see this, every proper divisor u of t satisfies u≤t−φ(t). Indeed the divisors of u are proper divisors of t and Σ_{v|u}φ(v)=u. If t is composite, take t=uv with u,v<t. Both factors are ≤t−φ(t), giving t≤(t−φ(t))². For prime t one has t−φ(t)=1. Cancelling the positive common factor a²d in the displayed inequality now gives the stated equivalence. For the exceptional inputs m=dp it gives k=−ad and bφ(m)=ad(p−1) exactly. Since p>d, p is the unique largest prime factor of m and m/p=d has the exact ratio a/b. At t=4 the composite bound is an equality. This explains the strict square threshold.
 
@@ -20,7 +20,7 @@ Conversely, if D does not divide m, no squarefree product of primes dividing m c
 
 ## Consequence for a strict crossing
 
-An immediate negative crossing in the Euler-product tree is squarefree and arises by inserting the largest prime into a parent whose ratio is strictly greater than a/b. The resulting ratio is strictly smaller than a/b. If its input m had D|m and |k|²<a²m, the classification would give ρ(m/p)=a/b for the largest prime p. That contradicts strict positivity of the parent. Thus every such crossing satisfies the prefix gap, including at attained rational centres. Positive defects also satisfy the prefix gap since deletion increases the totient ratio.
+An immediate negative crossing arises by appending a new largest prime P to a parent with ratio strictly greater than a/b and obtaining a child with ratio strictly smaller than a/b. Every such child satisfies D∤m, at every defect size. Suppose instead that D|m. If P∤D, the parent already contains all prime factors of D, so its ratio is at most a/b. If P|D, strict negativity requires at least one extraneous prime q|m with q∤D. This prime precedes P, so q<P. The parent's ratio is at most ρ(D/P)(1−1/q), strictly smaller than ρ(D/P)(1−1/P)=a/b. Both alternatives contradict strict positivity. This argument applies without the square threshold. It uses insertion of a new distinct largest prime.
 
 In the dyadic fixed-support sectors of the signed shell count, log(m) is comparable to the maximum prime exponent M and log|k|≤M^κ with 0≤κ<1/3. The strict square threshold is automatic on the tail. Consequently the convergence statement with nonnegative growth exponents κ+11γ/9<1/3 holds at **every rational centre** for the union of positive inputs and immediate negative crossings. Use |k|≤N/2, where N=bφ(m), to make all small initial weights finite. The underlying series on these terms has weights 1/(|k| log²(2N/|k|)). The proof also bounds both signs on all integers m for which D∤m, without assuming squarefreeness.
 
