@@ -1,0 +1,51 @@
+name: Prove the 4642 original prime-43 zero roots of size at most 32
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-zero-through-32.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 270
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5a3ba54c1a46d55338b4d8c8529698075f617670
+          sparse-checkout: |
+            research/math-fleet/workers/w406/zero
+            research/math-fleet/workers/w406/positive
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Reconstruct 15462 original nodes and the exact 4958-root interface
+        run: |
+          set -euo pipefail
+          mkdir -p native/MathFleet/W114 results
+          original=research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ZeroThree.lean
+          directory=research/math-fleet/workers/w406/zero
+          python3 "$directory/retuned/make_shared.py" "$original" native/MathFleet/W114/ZeroThree.lean
+          python3 "$directory/frontier/render_terminals.py" . native > results/base-inventory.json
+          node "$directory/frontier/render_small.cjs" . native 32 > results/complete-inventory.json
+          jq -e '.discharged==4642 and .remaining==316 and .proved_rows==15462' results/complete-inventory.json
+          cat results/complete-inventory.json
+          git rev-parse HEAD > results/source-commit
+          find native -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > results/source.sha256
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+      - name: Compile every root using the original Valid constructor and check the final axiom report
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          lean --version | tee results/lean-version.txt
+          python3 research/math-fleet/workers/w406/zero/frontier/check_small.py native results "$(elan which lean)"
+          cat results/SmallFrontier.json
+          tar -C native -czf results/verified-modules.tar.gz MathFleet
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: zero-4642-bounded-trees
+          path: results/
