@@ -10,7 +10,8 @@ from render_blocks import JOIN, lean_list
 def render(data,payload):
     assert data["near_cubic"]
     d, bound, rows = data["distance"],data["bound"],payload
-    namespace = f"LocalDistance{d}"
+    mask = data.get("ear_mask")
+    namespace = f"LocalDistance{d}" if mask is None else f"EarDistance{d}Mask{mask}"
     out = ["import PackedLocal", "", f"namespace W402.{namespace}", "", "open SimpleGraph", ""]
     width = 32
     banks = (len(rows) + width - 1) // width
@@ -53,7 +54,8 @@ def render(data,payload):
     checked = verify(0, len(rows))
     root = data["root"]
     if isinstance(root,int):
-        labels = list(range(d+1))
+        size = d+1 if mask is None else 2*(d+1)-mask.bit_count()
+        labels = list(range(size))
     else:
         labels,root = root["labels"],root["row"]
     out.extend([f"private theorem allRows (i : Fin {len(rows)}) : guardedRowValid db guard {bound} i = true := by",
@@ -67,7 +69,15 @@ def render(data,payload):
                 f"  local_search_conclude (total := {len(rows)}) (root := {root}) G connected (by decide)",
                 f"    distance cap floor ordinary atA atB near db witness {lean_list(labels)}",
                 "    (by decide) (by decide +kernel) allRows", "", f"end W402.{namespace}", ""])
-    return "\n".join(out), sum(map(len,payload))
+    text = "\n".join(out)
+    if mask is not None:
+        text = text.replace("import PackedLocal","import PackedLocal\nimport EarSeed")
+        text = text.replace("{a b : V} (connected : G.Connected)","{a b : V}")
+        text = text.replace("G.degree c = 3) : Dyadic G :=",
+                            f"G.degree c = 3)\n    (seed : EarSeed G a b {d} {mask}) : Dyadic G :=")
+        text = text.replace("local_search_conclude","ear_search_conclude").replace("G connected (by decide)","G")
+        text = text.replace("atB near db witness","atB near seed db witness")
+    return text, sum(map(len,payload))
 
 
 if __name__ == "__main__":

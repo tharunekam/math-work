@@ -176,6 +176,7 @@ def main():
     mode.add_argument("--distance", type=int)
     mode.add_argument("--ring", type=int)
     parser.add_argument("--arc", type=int, default=0)
+    parser.add_argument("--ears",type=int)
     parser.add_argument("--near-cubic", action="store_true")
     parser.add_argument("--exact-two", action="store_true")
     parser.add_argument("--fast", action="store_true")
@@ -183,6 +184,10 @@ def main():
     args = parser.parse_args()
     if not 3 <= args.order <= 21 or args.minutes <= 0:
         parser.error("the order must be between 3 and 21, with a positive time slice")
+    if args.ears is not None:
+        if args.distance is None or args.ears < 0 or args.ears >= 1 << args.distance or args.ears & (args.ears << 1):
+            parser.error("an ear pattern is a matching of successive shortest-path positions")
+        args.near_cubic = True
     if args.near_cubic and args.distance is None:
         parser.error("known cubic neighbors require a geodesic seed")
     if args.ring is not None or args.near_cubic:
@@ -197,6 +202,8 @@ def main():
         config.update(longest=args.ring, arc=args.arc)
     if args.near_cubic:
         config["near_cubic"] = True
+    if args.ears is not None:
+        config["ear_mask"] = args.ears
     config_path = args.out / "config.json"
     if config_path.exists():
         if config != json.loads(config_path.read_bytes()):
@@ -218,6 +225,13 @@ def main():
         graph = (0,) * len(path)
         for u, v in zip(path, path[1:]):
             graph = additional(graph, u, v)
+        if args.ears is not None:
+            outside = 0
+            for i, vertex in enumerate(path):
+                if i == 0 or not (args.ears >> (i-1)) & 1:
+                    outside = len(graph)
+                    graph += (0,)
+                graph = additional(graph,vertex,outside)
     rows = SavedRows(args.out)
     engine.rows = rows
     engine.needed = EdgeMasks()
@@ -254,6 +268,8 @@ def main():
             scope = {"distance": args.distance} if args.ring is None else {"longest": args.ring, "arc": args.arc}
             if args.near_cubic:
                 scope["near_cubic"] = True
+            if args.ears is not None:
+                scope["ear_mask"] = args.ears
             prefix = {"bound": args.order, **scope, "exact_two": args.exact_two, "root": root}
             status.update(inspect_certificate({**prefix, "rows": result}))
         out = args.out / "certificate.json.gz"

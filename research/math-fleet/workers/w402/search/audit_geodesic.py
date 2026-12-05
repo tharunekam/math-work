@@ -97,6 +97,22 @@ def inspect_certificate(data):
         initial = {edge(u, v) for u, v in zip(start, start[1:])}
         size = distance + 1
         scope = {"distance": distance}
+        if "ear_mask" in data:
+            mask = data["ear_mask"]
+            assert isinstance(mask,int) and 0 <= mask < 1 << distance and mask & (mask << 1) == 0
+            # Reconstruct names from the matching's blocks. Distinct blocks
+            # give distinct off-path vertices, in their first occurrence order.
+            groups = []
+            for i,node in enumerate(start):
+                if i and mask & (1 << (i-1)):
+                    groups[-1].append(node)
+                else:
+                    groups.append([node])
+            for k,group in enumerate(groups):
+                for node in group:
+                    initial.add(edge(node,size+k))
+            size += len(groups)
+            scope["ear_mask"] = mask
     else:
         arc = data["arc"]
         assert (longest == arc == 0) or (2 <= arc <= longest // 2 and longest not in (4, 8, 16))
