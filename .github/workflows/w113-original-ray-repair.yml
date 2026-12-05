@@ -42,6 +42,14 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/
+      - name: Read the separate strict-ray original compiler diagnostic
+        if: always() && steps.sources.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/read_strict_original.py
+          python3 -S recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/read_strict_original.py
       - name: Compile both exact Python source files before restoring Lean
         run: python3 -m py_compile recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/{check_retry,restore_originals}.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
