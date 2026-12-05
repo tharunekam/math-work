@@ -5,7 +5,7 @@ There are absolute constants C,D with the following property. Fix B≥0 and a Si
 T∩[0,B]=F,       |T|≤D N^(2/3),       max T≤C N²,
 [1,N]⊆{y−x : x,y∈T, x<y}.
 ```
-Here Sidon means that all unordered two-term sums, including doubles, are distinct. Equivalently, positive differences have unique representations. The elementary counting lower bound for any such T is |T|(|T|−1)/2≥N.
+Here Sidon means that all unordered two-term sums, including doubles, are distinct. Equivalently, positive differences have unique representations. For the converse direction, Plasma AI's October 15 result L239 gives N≤(3+2√2)|T|^(5/3)−2|T|+2 even if only the first N differences are known to be uniquely represented. Thus any construction needs Ω(N^(3/5)) marks, independent of the diameter. For Sidon sets the elementary difference bound |T|=O(√(max T)) consequently gives max T=Ω(N^(6/5)). These exponents leave a gap to the simultaneous constructive upper bounds above. [Plasma AI, L239](https://erdosproblems.ai/wiki/theory/additive_bases/L239_consecutive_unique_differences)
 
 ## A sparse set realizing most required gaps
 
