@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w248/structure/finite-certificates/*.lean'
       - 'research/math-fleet/workers/w248/structure/inward-matchings/*.lean'
+      - 'research/math-fleet/workers/w248/structure/odd-parity-cover/PrimitiveStrata.lean'
       - '.github/workflows/w248-finite-distance.yml'
 permissions:
   contents: read
@@ -70,6 +71,7 @@ jobs:
           cp evidence/research/math-fleet/workers/w248/structure/finite-certificates/*.lean "$src/"
           cp evidence/research/math-fleet/workers/w248/structure/inward-matchings/*.lean "$src/"
           cp evidence/research/math-fleet/workers/w248/structure/odd-parity-cover/VerticalCost.lean "$src/"
+          cp evidence/research/math-fleet/workers/w248/structure/odd-parity-cover/{OddGirthCore,PrimitiveStrata}.lean "$src/"
           export LEAN_PATH="$out:$(cd formal && lake env printenv LEAN_PATH)"
           sha256sum "$src"/OMAStatements/*.lean "$src"/*.lean | tee "$logs/sources.sha256"
           lean -R "$src" -o "$out/OMAStatements/S_mo_515077.olean" "$src/OMAStatements/S_mo_515077.lean" 2>&1 | tee "$logs/statement.log"
@@ -95,11 +97,16 @@ jobs:
               compile_module SmallLevels || result=1
             fi
           fi
-          if compile_module VerticalCost && compile_module MeetInMiddle && compile_module HallNine; then
-            compile_module RegisteredHallNine || result=1
+          if compile_module VerticalCost && compile_module MeetInMiddle; then
+            hall_ok=1
+            for name in HallNineBase HallNineInside3 HallNineInside4 HallNineOutside3 HallNineOutside4 HallNine RegisteredHallNine; do
+              if ! compile_module "$name"; then hall_ok=0; break; fi
+            done
+            if test "$hall_ok" -eq 0; then result=1; fi
           else
             result=1
           fi
+          if compile_module OddGirthCore; then compile_module PrimitiveStrata || result=1; else result=1; fi
           sha256sum "$out"/OMAStatements/*.olean "$out"/*.olean | tee "$logs/objects.sha256"
           exit "$result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

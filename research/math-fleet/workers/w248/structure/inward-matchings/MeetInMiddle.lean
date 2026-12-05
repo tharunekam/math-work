@@ -73,7 +73,41 @@ theorem exclude (nbr : V → List V) (symm : ∀ {v w}, w ∈ nbr v → v ∈ nb
   simp at no
   exact no right
 
+/-- Check a Boolean predicate along every walk of length at most r. -/
+def allPaths {T : Type} (adj : T → List T) (f : T → Bool) (v : T) : Nat → Bool
+  | 0 => f v
+  | k+1 => f v && (adj v).all (fun w => allPaths adj f w k)
+
+theorem test_back {T : Type} (adj : T → List T) (f : T → Bool)
+    (symmetry : ∀ {x y}, y ∈ adj x → x ∈ adj y) {a b : T} {d : Nat}
+    (p : Word (fun x y => y ∈ adj x) a b d) (r : Nat) (le : d ≤ r)
+    (passed : allPaths adj f b r = true) : f a = true := by
+  induction p generalizing r with
+  | empty =>
+    cases r with
+    | zero => exact passed
+    | succ r => exact (Bool.and_eq_true_iff.mp passed).1
+  | extend prev e ih =>
+    cases r with
+    | zero => omega
+    | succ r =>
+      have children := (Bool.and_eq_true_iff.mp passed).2
+      exact ih r (by omega) (List.all_eq_true.mp children _ (symmetry e))
+
+theorem separate {T : Type} (adj : T → List T)
+    (symmetry : ∀ {x y}, y ∈ adj x → x ∈ adj y) (f : T → Bool)
+    {a b : T} {r t d : Nat} (left : allPaths adj f a r = true)
+    (right : allPaths adj (fun x => !(f x)) b t = true) (le : d ≤ r+t) :
+    ¬ Word (fun x y => y ∈ adj x) a b d := by
+  intro path
+  obtain ⟨x,front,back⟩ := split_at path (min d r) (Nat.min_le_left _ _)
+  have yes := test_back adj f symmetry (reverse symmetry front) r (Nat.min_le_right _ _) left
+  have no := test_back adj (fun x => !(f x)) symmetry back t (by omega) right
+  simp only [yes,Bool.not_true] at no
+  exact Bool.noConfusion no
+
 #print axioms split_at
 #print axioms exclude
+#print axioms separate
 
 end MO515077.MeetInMiddle
