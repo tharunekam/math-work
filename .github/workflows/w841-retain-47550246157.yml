@@ -1,0 +1,67 @@
+name: Retain original accepted W841 stock artifact
+on:
+  push:
+    branches: [research/math-fleet/w841]
+    paths: ['.github/workflows/w841-retain-47550246157.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  retain:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w841
+          sparse-checkout: research/math-fleet/workers/w841
+      - name: Copy and verify original archive and exact receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work=research/math-fleet/workers/w841/verification/stock-47550246157
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47550246157" > "$RUNNER_TEMP/run.json"
+          jq -e '.head_sha=="d8a04d6bfa89e2217c116155e538f762bcc389a8" and .conclusion=="success" and .run_attempt==1' "$RUNNER_TEMP/run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47550246157/artifacts" > "$RUNNER_TEMP/artifacts.json"
+          jq -e '.artifacts[] | select(.id==15954253541 and .size_in_bytes==28645 and .digest=="sha256:55e59c9e0b10344ac5993aaa5b618c97d5e849ddf37e4a9bc0fff0f9666f333c")' "$RUNNER_TEMP/artifacts.json" > "$work/artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15954253541/zip" > "$work/original.zip"
+          printf '%s  %s\n' 55e59c9e0b10344ac5993aaa5b618c97d5e849ddf37e4a9bc0fff0f9666f333c "$work/original.zip" | sha256sum -c -
+          python3 - "$work" <<'PY'
+          import hashlib, json, sys, zipfile
+          from pathlib import Path
+
+          folder = Path(sys.argv[1])
+          target = "opg-exact-colorings-of-graphs.R2.H1.R1.H1"
+          official_path = "proofs/" + target + ".lean"
+          actual = (folder.parent.parent / official_path).read_bytes()
+          assert hashlib.sha256(actual).hexdigest() == "715ece0144aeab7bda0f5b57dad59ce1b80809d5f48e5070b035731f66c6c977"
+          with zipfile.ZipFile(folder / "original.zip") as archive:
+              entries = {i.filename.removeprefix("./"): i for i in archive.infolist() if not i.is_dir()}
+              def read(name):
+                  return archive.read(entries[name])
+              assert read("sources/Solution.lean") == actual
+              assert read("checker.exit").strip() == b"0"
+              verdict = json.loads(read("verdict.json"))
+              assert verdict["verdict"] == "accepted" and verdict["ok"] and verdict["errors"] == []
+              assert verdict["file"] == official_path
+              assert verdict["target"] == "OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1.H1"
+              assert verdict["theorem"] == "OMA.solution"
+              checks = {p.removeprefix("./"): h for h, p in
+                        (line.split(maxsplit=1) for line in read("SHA256SUMS").decode().splitlines())}
+              for name in ("verdict.json", "lint.json", "checker.exit", "checker.log", "sources/Solution.lean"):
+                  assert hashlib.sha256(read(name)).hexdigest() == checks[name], name
+              for name in ("verdict.json", "lint.json", "checker.exit", "checker.log",
+                           "SHA256SUMS", "run-url.txt", "lean-version.txt"):
+                  (folder / name).write_bytes(read(name))
+              print(read("verdict.json").decode())
+              print("checker.log bytes", len(read("checker.log")))
+          PY
+          git add -- "$work"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Erickson boundary: retain the original accepted stock verdict, logs and verified ZIP'
+          git push origin HEAD:refs/heads/research/math-fleet/w841
