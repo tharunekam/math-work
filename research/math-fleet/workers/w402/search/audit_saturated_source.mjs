@@ -85,6 +85,8 @@ export function auditLean(source, supplied = {}) {
   required(rankless || source.includes("decodeSaturatedCell 21 i (bases[k]?.getD 0) text"),"unexpected checker call");
   required(banks.length===bases.length&&banks.flat().length===total,"cell count");
   const rows=[], tally={};
+  let currentNeighbor=0;
+  const listVisits={indexed:0,sequential:0};
   let hostMask=0n;
   const maskWork={identity:0,embeddings:0,selected_image_edges:0};
   const coordinates=[];
@@ -93,7 +95,12 @@ export function auditLean(source, supplied = {}) {
   if (supplied.sharedLayers) Object.assign(effort, {
     original_reachability_vertex_visits: 0, shared_reachability_vertex_visits: 0, reversed_path_nodes: 0,
   });
-  const add=k=>{tally[k]=(tally[k]||0)+1;};
+  const add=k=>{
+    tally[k]=(tally[k]||0)+1;
+    if(k!=="root_embedding")
+      listVisits.indexed+=(currentNeighbor+1)*
+        (["degree_overflow","full_neighbor","shorter_walk"].includes(k)?1:2);
+  };
   const nat=(x,lo,hi)=>Number.isInteger(x)&&lo<=x&&x<hi;
   const sequence=(x,n)=>Array.from({length:n},(_,i)=>i).filter(i=>(x>>i)&1);
   function verifyCopy(host,labels,child,limit,identity) {
@@ -222,7 +229,9 @@ export function auditLean(source, supplied = {}) {
     const index = supplied.countEdgeComparisons ? Array.from({length:n},()=>Array(n).fill(0)) : null;
     if (index) edges.forEach(([u,v],k)=>{index[v][u]=k+1;});
     const validWalk=(host,path)=>path.every(x=>nat(x,0,host.length))&&path.slice(1).every((v,k)=>{if(measure)measure(path[k],v);return (host[path[k]]>>v)&1;});
+    listVisits.sequential+=n+(n<21?1:0);
     for(let j=0;j<n+(n<21?1:0);j++) {
+      currentNeighbor=j;
       if(j===p||seen.includes(j))continue;
       if(index) measure=(u,v)=>{const len=edges.length+1,forward=index[u]?.[v]??0,reverse=index[v]?.[u]??0;let count;if(u===p&&v===j)count=1;else if(forward)count=1+forward;else if(v===p&&u===j)count=len+1;else if(reverse)count=len+1+reverse;else throw Error("absent measured edge");checkedPairs++;comparisons+=count;};
       if (supplied.checkMaskActions) {
@@ -291,7 +300,7 @@ export function auditLean(source, supplied = {}) {
     for(let i=0;i<=d;i++){if(i===0||!(ear&(1<<(i-1)))){label++;start.push(0);}connect(path[i],label);}
   }
   measure=null;verifyCopy(start,rootNames,root,total,false);
-  return {distance:d,ear_mask:ear,rows:total,root,...(supplied.checkMaskActions?{maskWork}:{}),...(supplied.countEdgeComparisons?{checkedPairs,comparisons}:{}),effort,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
+  return {distance:d,ear_mask:ear,rows:total,root,listVisits,...(supplied.checkMaskActions?{maskWork}:{}),...(supplied.countEdgeComparisons?{checkedPairs,comparisons}:{}),effort,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

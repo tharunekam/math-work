@@ -22,11 +22,11 @@ export function auditSubset(full, distance, options = {}) {
     throw Error("row-block count disagrees with the theorem");
   const decodedActions = full.includes("let actions := automaticActions idx pivot old seen") ||
     full.includes("let actions := ranklessActions idx pivot old seen");
-  const maskActions = source.match(/private def rowActions \(i : ℕ\) : List \(Outcome × LocalWitness\) :=\n  let r := fields i\n  (automaticActions|ranklessActions|sharedClosingActions (true|false)) i r\.pivot r\.neighborhoods r\.seen \(r\.order\+\(if r\.order < 21 then 1 else 0\)\) (0 )?r\.residual/);
+  const maskActions = source.match(/private def rowActions \(i : ℕ\) : List \(Outcome × LocalWitness\) :=\n  let r := fields i\n  (automaticActions|ranklessActions|sharedClosingActions (true|false)|sharedAutomaticActions|sharedRanklessActions) i r\.pivot r\.neighborhoods r\.seen \(r\.order\+\(if r\.order < 21 then 1 else 0\)\) (0 )?r\.residual/);
   if (decodedActions === Boolean(maskActions)) throw Error("ambiguous Lean witness constructor");
-  const automatic = maskActions ? maskActions[1] === "automaticActions" || maskActions[2] === "true" :
+  const automatic = maskActions ? maskActions[1] === "automaticActions" || maskActions[1] === "sharedAutomaticActions" || maskActions[2] === "true" :
     full.includes("let actions := automaticActions idx pivot old seen");
-  const shared = Boolean(maskActions?.[1].startsWith("sharedClosingActions"));
+  const shared = Boolean(maskActions?.[1].startsWith("shared"));
   if (maskActions) {
     if (Boolean(maskActions[3]) === shared ||
         !source.includes("subsetRowFields 21 (bases[i/32]?.getD 0) (finiteRowWord block (i%16))"))

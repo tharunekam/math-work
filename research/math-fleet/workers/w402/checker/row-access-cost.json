@@ -1,0 +1,53 @@
+{
+  "scope": "List entries visited by the specified independent index lookups, compared with one sequential validation pass",
+  "kernel_checked": false,
+  "measured_runtime": false,
+  "command": "node search/audit_subset_source.mjs <generated-file> <distance> --check-mask-actions",
+  "lean_candidate": "lean/PairedRows.lean",
+  "source_manifest": "checker/shared-masked-packet.json",
+  "counting_rule": "For each required neighbor j, the local witness lookup visits j+1 entries. If that witness is false, the action lookup visits another j+1 entries. A sequential pass visits each entry once, including exclusions. These source-level counts treat the index lookups independently and make no assumption about Lean evaluator caching.",
+  "total_indexed": 23321404,
+  "total_sequential": 1441972,
+  "cases": [
+    {
+      "distance": 2,
+      "indexed": 4614827,
+      "sequential": 282735
+    },
+    {
+      "distance": 3,
+      "indexed": 4860403,
+      "sequential": 297368
+    },
+    {
+      "distance": 4,
+      "indexed": 6277504,
+      "sequential": 385218
+    },
+    {
+      "distance": 5,
+      "indexed": 5253016,
+      "sequential": 324160
+    },
+    {
+      "distance": 6,
+      "indexed": 1656228,
+      "sequential": 105008
+    },
+    {
+      "distance": 7,
+      "indexed": 424034,
+      "sequential": 29013
+    },
+    {
+      "distance": 8,
+      "indexed": 173821,
+      "sequential": 13414
+    },
+    {
+      "distance": 9,
+      "indexed": 61571,
+      "sequential": 5056
+    }
+  ]
+}
