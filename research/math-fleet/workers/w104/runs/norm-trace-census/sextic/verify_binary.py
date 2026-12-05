@@ -27,14 +27,15 @@ def verify(packet):
     for p in range(2,n+1):
         if n%p==0 and all(p%t for t in range(2,math.isqrt(p)+1)):
             assert gcd_poly(m,modpow(2,1<<(n//p),m)^2)==1
+    size=packet.get('fibre_size',6);assert size in (6,8)
     out=[]
     for j,row in enumerate(packet['rows']):
         d=int(row['exponent']); y=int(row['output_hex'],0);xs=[int(a,0) for a in row['inputs_hex']]
         assert 0<d<q*q-1 and d%(q+1)==1 and d%(q-1)==(-(1<<((j+1)*n//6)))%(q-1)
-        assert len(xs)==len(set(xs))==6 and all(0<=x<q*q and (x^1) in xs for x in xs)
+        assert len(xs)==len(set(xs))==size and all(0<=x<q*q and (x^1) in xs for x in xs)
         assert all(modpow(x,d,m)^modpow(x^1,d,m)==y for x in xs)
         out.append(d)
     assert len(out)==2 and out[0]*out[1]%(q*q-1)==1
-    return {'dimension':n,'irreducible':True,'direct_exponents':len(out),'verified_original_inputs':12}
+    return {'dimension':n,'irreducible':True,'direct_exponents':len(out),'verified_original_inputs':2*size}
 if __name__=='__main__':
     for filename in sys.argv[1:]:print(json.dumps(verify(json.loads(Path(filename).read_text()))))
