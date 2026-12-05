@@ -47,7 +47,8 @@ theorem packed (f : Nat → Nat) (G D L n : Nat) (m r : Nat → Nat)
   have nodup : rows.Nodup := by
     apply List.pairwise_map.mpr
     apply List.Pairwise.imp_of_mem _ (distinct_catalog L m r)
-    exact fun z w hz hw ne h => ne (distinguish inc separate hz hw h)
+    intro z w hz hw ne h
+    exact ne (distinguish inc separate hz hw h)
   have good (u : Row) (hu : u∈rows) : u.valid (fun a => ∃i,f i=a) ∧
       -(((G*(D+1)^2)*n : Nat) : Int)≤u.signedValue ∧ u.signedValue≤0 := by
     obtain ⟨⟨j,t⟩,hz,rfl⟩ := List.mem_map.mp hu
