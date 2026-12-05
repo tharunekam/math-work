@@ -1,0 +1,104 @@
+name: Preserve W117 checked eight-red proof and verify its SAT consequence
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-green17-learned-eight.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      roots: ${{ steps.root-artifact.outputs.artifact-id }}
+      derived: ${{ steps.derived-artifact.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/chunk-verification
+      - name: Recover the three attested proofs and verify all original terminal objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          packet="evidence/research/math-fleet/workers/w117/chunk-verification"
+          python3 "$packet/restore_roots.py" "$packet" original imports
+          cat original/exact-eight-checked.json
+      - id: root-artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w117-authenticated-original-root-and-signed-proofs
+          path: original/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Check the literal clause and pointwise preservation of every assignment
+        run: |
+          set -euo pipefail
+          cp evidence/research/math-fleet/workers/w117/chunk-verification/learned/*.lean derived/
+          cd formal
+          lake env bash -c 'set -euo pipefail; cd ../derived; export LEAN_PATH="$PWD:$PWD/../imports:$LEAN_PATH"; for module in NegativeClause LearnedEight; do { time lean -Dexponentiation.threshold=1024 -j 1 -M 4200 -s 32768 -o "$module.olean" "$module.lean"; } 2>&1 | tee "$module.check.log"; if grep -E "warning:|error:|sorryAx|Lean.ofReduceBool" "$module.check.log"; then exit 1; fi; done; sha256sum *.lean *.olean > objects.sha256'
+          grep -F "'GreenHitting.original_unsat_of_augmented' depends on axioms:" ../derived/LearnedEight.check.log
+          echo "$GITHUB_SHA" > ../derived/source-commit.txt
+          echo "$GITHUB_RUN_ID" > ../derived/verification-run.txt
+      - id: derived-artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w117-checked-pointwise-eight-clause-equivalence
+          path: derived/
+  archive:
+    needs: verify
+    if: always() && needs.verify.outputs.roots != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w117-chunks
+          sparse-checkout: research/math-fleet/workers/w117/chunk-verification
+      - name: Archive only verified evidence on this private research branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROOT_ARTIFACT: ${{ needs.verify.outputs.roots }}
+          CLAUSE_ARTIFACT: ${{ needs.verify.outputs.derived }}
+        run: |
+          set -euo pipefail
+          dst="research/math-fleet/workers/w117/chunk-verification/verified/linked-eight"
+          mkdir -p "$dst/original"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ROOT_ARTIFACT/zip" > "$RUNNER_TEMP/original.zip"
+          unzip -q "$RUNNER_TEMP/original.zip" -d "$dst/original"
+          if [[ -n "$CLAUSE_ARTIFACT" ]]; then
+            mkdir -p "$dst/learned"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$CLAUSE_ARTIFACT/zip" > "$RUNNER_TEMP/derived.zip"
+            unzip -q "$RUNNER_TEMP/derived.zip" -d "$dst/learned"
+          fi
+          git add -- "$dst"
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "W117: archive authenticated original eight-red root and checked logical consequences"
+          git push origin HEAD:refs/heads/research/math-fleet/w117-chunks
