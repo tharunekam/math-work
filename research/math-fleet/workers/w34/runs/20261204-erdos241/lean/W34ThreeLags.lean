@@ -23,7 +23,7 @@ private theorem sum_mem {A : Finset ℕ} {y z : ℕ}
 theorem forward_starts_three {A : Finset ℕ} (hA : IsB3 A) {a b c d : ℕ}
     (ha : a ∈ A) (hb : b ∈ A) (hc : c ∈ A) (hd : d ∈ A) (hab : a ≠ b) :
     startsThree A ((b : ℤ) - a) ((c : ℤ) - b) ((d : ℤ) - c) =
-      A.image (fun z => (a : ℤ) + z) := by
+      A.image (fun z : ℕ => (a : ℤ) + (z : ℤ)) := by
   ext s
   constructor
   · intro hs
@@ -33,7 +33,8 @@ theorem forward_starts_three {A : Finset ℕ} (hA : IsB3 A) {a b c d : ℕ}
     refine Finset.mem_filter.mpr ⟨?_, ?_⟩
     · rwa [forward_starts hA ha hb hc hab]
     · obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hs
-      convert sum_mem hd hz using 1 <;> ring
+      convert sum_mem hd hz using 1
+      ring
 
 /-- The first two reverse moves force the starting pair b+c, which becomes
 c+d. A third reverse move would require a as one of these two entries. -/
