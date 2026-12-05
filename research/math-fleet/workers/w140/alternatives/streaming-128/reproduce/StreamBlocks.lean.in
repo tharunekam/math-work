@@ -1,0 +1,85 @@
+namespace W140Blocks
+open W134Resolution
+
+/-- Local rows are newest first. Any missing position is a tautology. -/
+def entry : List Clause → Nat → Clause
+  | [], _ => taut
+  | c :: _, 0 => c
+  | _ :: cs, j+1 => entry cs j
+
+def Known (v : Valuation) : List Clause → Prop
+  | [] => True
+  | c :: cs => Sat v c ∧ Known v cs
+
+theorem entry_sat {v : Valuation} {rows : List Clause} (h : Known v rows) (j : Nat) :
+    Sat v (entry rows j) := by
+  induction rows generalizing j with
+  | nil => exact taut_sat _
+  | cons c cs ih =>
+    cases j with
+    | zero => exact h.1
+    | succ j =>
+      apply ih
+      exact h.2
+
+def PrefixGood (v : Valuation) (expected : Nat → Clause) (stop : Nat) :=
+  ∀ j, j < stop → Sat v (expected j)
+
+def prior (start pos : Nat) (expected : Nat → Clause) (rows : List Clause) (j : Nat) :=
+  if j < start then expected j else entry rows (pos-1-j)
+
+theorem prior_sat {v : Valuation} {start pos : Nat} {expected : Nat → Clause}
+    {rows : List Clause} (hp : PrefixGood v expected start) (hl : Known v rows) (j : Nat) :
+    Sat v (prior start pos expected rows j) := by
+  unfold prior
+  split
+  · exact hp _ ‹_›
+  · exact entry_sat hl _
+
+/-- Check each exported row as soon as it is derived. -/
+def scan (start : Nat) (expected : Nat → Clause) (parents : Nat → List Nat) :
+    Nat → Nat → List Clause → Bool
+  | 0, _, _ => true
+  | k+1, pos, rows =>
+    let c := W140PureReplay.consequence (prior start pos expected rows) (parents pos)
+    if expected pos = taut ∨ c = expected pos then
+      scan start expected parents k (pos+1) (c::rows)
+    else false
+
+theorem scan_sound {v : Valuation} {start : Nat} {expected : Nat → Clause}
+    {parents : Nat → List Nat} (hp : PrefixGood v expected start) (k pos : Nat)
+    (rows : List Clause) (hr : Known v rows) (hpos : PrefixGood v expected pos)
+    (ok : scan start expected parents k pos rows = true) : PrefixGood v expected (pos+k) := by
+  induction k generalizing pos rows with
+  | zero => simpa using hpos
+  | succ k ih =>
+    let c := W140PureReplay.consequence (prior start pos expected rows) (parents pos)
+    have hc : Sat v c := W140PureReplay.consequence_sat (prior_sat hp hr) _
+    change (if expected pos = taut ∨ c = expected pos then
+      scan start expected parents k (pos+1) (c::rows) else false) = true at ok
+    by_cases h : expected pos = taut ∨ c = expected pos
+    · rw [if_pos h] at ok
+      have hx : PrefixGood v expected (pos+1) := by
+        intro j hj
+        by_cases hj' : j < pos
+        · exact hpos j hj'
+        · have he : j = pos := by omega
+          subst j
+          rcases h with ht | ht
+          · rw [ht]
+            exact taut_sat _
+          · rwa [← ht]
+      have hnext := ih (pos+1) (c::rows) (show Known v (c::rows) from ⟨hc, hr⟩) hx ok
+      have he : pos+1+k = pos+(k+1) := by omega
+      rwa [he] at hnext
+    · simp [h] at ok
+
+def checked (start n : Nat) (expected : Nat → Clause) (parents : Nat → List Nat) : Bool :=
+  scan start expected parents n start []
+
+theorem extend {v : Valuation} {start n : Nat} {expected : Nat → Clause}
+    {parents : Nat → List Nat} (hp : PrefixGood v expected start)
+    (ok : checked start n expected parents = true) : PrefixGood v expected (start+n) :=
+  scan_sound hp n start [] (by trivial) hp ok
+
+end W140Blocks
