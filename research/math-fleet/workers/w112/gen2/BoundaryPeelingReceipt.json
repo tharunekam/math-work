@@ -1,0 +1,63 @@
+{
+  "problem": "mo-364725",
+  "worker": "w112",
+  "scope": "Exact signed odd coefficient peeling, finite oriented boundary variation, and a physical unit-facet witness",
+  "status": "SOURCE_COMPILED_SIX_AXIOMS_RECORDED",
+  "worker_source": {
+    "commit": "007c728f03d499e8a431a3b55a07bdf14c1ec51c",
+    "path": "research/math-fleet/workers/w112/gen2/BoundaryPeeling.lean",
+    "blob": "c4b0224bf6dde5e34998c44a17422baa5cde6ea4",
+    "sha256": "af6af03539aa7880b56765290605d78e1a262b37ff091c95e78534be2c665a74",
+    "public_theorems": 9,
+    "source_holes": 0
+  },
+  "environment": {
+    "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "canonical_repository": "lefttosolve2/open-math-agents",
+    "canonical_commit": "cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462"
+  },
+  "checks": [
+    {
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47527104446",
+      "job": "145695987357",
+      "attempt": 1,
+      "round": 2,
+      "workflow_commit": "94d57ca90d42bedc7857cca601c1a548569b5e29",
+      "worker_commit": "007c728f03d499e8a431a3b55a07bdf14c1ec51c",
+      "artifact_id": "15938082934",
+      "artifact_name": "w112-warm-47527104446-1-r2-007c728f03d499e8a431a3b55a07bdf14c1ec51c",
+      "artifact_sha256": "059986324bf850fa2524f2f4277be6156b887280a91dda57d104dd821f8c6f4a",
+      "archive_bytes": 81079,
+      "compile": {
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          ".lake/build/lib/lean/BoundaryPeeling.olean",
+          "BoundaryPeeling.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "axioms": {
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "Audit.lean"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "'W112.BoundaryPeeling.odd_decomposition' depends on axioms: [propext, Quot.sound]\n'W112.BoundaryPeeling.scalar_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W112.BoundaryPeeling.oriented_row_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W112.BoundaryPeeling.variation_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W112.BoundaryPeeling.variation_sign_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W112.BoundaryPeeling.variation_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    }
+  ],
+  "pending_axiom_run": "https://github.com/tharunekam/math-work/actions/runs/47528132185",
+  "reason": "The complete nine-theorem source compiled. The second manifest separately prints the quantitative extension's three axiom lists."
+}
