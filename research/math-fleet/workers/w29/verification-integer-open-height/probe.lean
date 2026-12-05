@@ -112,7 +112,8 @@ theorem fraction_numberField_of_dimension_one (A : Type) [CommRing A] [IsDomain 
       ((IsLocalization.injective B hm) (h.trans (map_zero _).symm)))
   have hf := finite_of_finite_type_of_isJacobsonRing ℚ B
   letI : CharZero B := charZero_of_injective_ringHom (algebraMap ℚ B).injective
-  letI : NumberField B := { to_charZero := inferInstance,
+  letI : NumberField B := {
+    to_charZero := inferInstance
     to_finiteDimensional := finite_rat_module_of_finite B hf }
   exact NumberField.of_ringEquiv B (FractionRing A) (FractionRing.algEquiv A B).symm.toRingEquiv
 
