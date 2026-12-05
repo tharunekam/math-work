@@ -1,8 +1,9 @@
 // Rebuild the direct original H4 from the four separate accepted-target candidates.
 // Sources at c8838f9bb739267fa964aa6bb41c7bf77e3a4b31, in dependency order.
 import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
 
-function decls(source){
+export function decls(source){
  const ls=source.split('\n'),ds=[];let ns='',ctx='',upper=0;
  const rx=/^(?:(?:private|noncomputable|protected|unsafe|partial|nonrec) )*(?:def|theorem|lemma|abbrev|structure|class|inductive)\s+([\p{L}_][\p{L}\p{N}_'!?]*)/u;
  const finish=(i)=>{if(ds.length>upper)ds.at(-1).body=ls.slice(ds.at(-1).j,i).join('\n').trimEnd();};
@@ -11,7 +12,7 @@ function decls(source){
  finish(j);const name=m?m[1]:'inst_'+(l.includes('Surv')?'surv':'lv');ds.push({key:ns+'.'+name,ns,name,ctx,i,j,body:''});}
  return ds;}
 
-function direct(sources, parse, options={}) {
+export function direct(sources, parse, options={}) {
  const all=new Map(),byName=new Map();
  for(const s of sources)for(const d of parse(s))if(!all.has(d.key)){all.set(d.key,d);if(!byName.has(d.name))byName.set(d.name,[]);byName.get(d.name).push(d);}
  const retained=new Map(),roots=['W844T4.endpoint','W844T5.endpoint','W844T6.endpoint','W844Large3.endpoint','W844Large4.endpoint','H2SegT.inst_surv','H1P2E.inst_lv'];
@@ -56,8 +57,10 @@ states and bounds each prime count to recover its unique representative.
  return {text:imports+'\n\n'+hdr+'\n\n'+parts.join('')+'\n'+conj,used:[...retained.keys()],all:all.size};
 }
 
-const id='OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4';
-const inputs=[4,3,1,2].map(n=>fs.readFileSync(new URL('../proofs/'+id+'.R1.H'+n+'.lean',import.meta.url),'utf8'));
-const result=direct(inputs,decls);
-if(Buffer.byteLength(result.text)>512*1024)throw Error('direct source exceeds checker limit');
-fs.writeFileSync(new URL('proofs/'+id+'.lean',import.meta.url),result.text);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const id='OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4';
+  const inputs=[4,3,1,2].map(n=>fs.readFileSync(new URL('../proofs/'+id+'.R1.H'+n+'.lean',import.meta.url),'utf8'));
+  const result=direct(inputs,decls);
+  if(Buffer.byteLength(result.text)>512*1024)throw Error('direct source exceeds checker limit');
+  fs.writeFileSync(new URL('proofs/'+id+'.lean',import.meta.url),result.text);
+}
