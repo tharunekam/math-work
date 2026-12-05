@@ -31,7 +31,7 @@ theorem square_le_rows_mul_cap (F T : Finset ℕ) (A : Set ℕ) (K : ℕ)
       obtain ⟨ha,hb⟩ := Finset.mem_product.mp hp
       exact hT a ha b hb
     _ ≤ ∑ _n ∈ T, K := Finset.sum_le_sum fun n hn => (hf n).trans (hcap n hn)
-    _ = _ := by simp [nsmul_eq_mul]
+    _ = _ := by simp
 
 /-- Uniform finite obstruction under arbitrary deletion or replacement.
 At every scale, each constituent's retained population obeys this inequality. -/

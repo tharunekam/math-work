@@ -33,7 +33,7 @@ theorem pack_digit {N B : ℕ} (hB : 1 < B) (p : Fin N → ℕ)
       simp [Nat.mod_eq_of_lt (hp 0)]
     · change (pack B p / B^(i.val+1)) % B = p i.succ
       have divide : pack B p / B = pack B (fun i : Fin N => p i.succ) := by
-        rw [pack_step B p, Nat.add_mul_div_left _ _ (zero_lt_of_lt hB),
+        rw [pack_step B p, Nat.add_mul_div_left _ _ (by omega : 0 < B),
           Nat.div_eq_of_lt (hp 0), zero_add]
       rw [pow_succ', ← Nat.div_div_eq_div_mul, divide]
       exact ih (fun t : Fin N => p t.succ) (fun t => hp t.succ) i

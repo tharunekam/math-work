@@ -14,12 +14,15 @@ theorem sumRep_le_after_deletions (F : Finset ℕ) (A : Set ℕ) (n : ℕ) :
     fun p : ℕ × ℕ => p.1 ∈ B ∧ p.2 ∈ B
   have hcard (B : Set ℕ) : sumRep B n = (pairs B).card := by
     simp only [pairs, sumRep_def]
+  have mem_pairs {B : Set ℕ} {p : ℕ × ℕ} (hp : p ∈ pairs B) :
+      p ∈ Finset.HasAntidiagonal.antidiagonal n ∧ p.1 ∈ B ∧ p.2 ∈ B :=
+    Finset.mem_filter.mp hp
   let missing := F.filter fun x => x ∉ A
   let first := missing.image fun x => (x, n-x)
   let second := missing.image fun x => (n-x, x)
   have hcover : pairs (F : Set ℕ) ⊆ (pairs A ∪ first) ∪ second := by
     rintro ⟨a,b⟩ hp
-    obtain ⟨hd,ha,hb⟩ := Finset.mem_filter.mp hp
+    obtain ⟨hd,ha,hb⟩ := mem_pairs hp
     have h : a+b=n := Finset.HasAntidiagonal.mem_antidiagonal.mp hd
     by_cases hA : a ∈ A
     · by_cases hB : b ∈ A

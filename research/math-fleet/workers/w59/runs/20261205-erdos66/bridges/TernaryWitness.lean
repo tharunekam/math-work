@@ -147,7 +147,7 @@ theorem staircase_limit :
       (div_le_div_iff₀ hL hB).mpr (by linarith)
     calc
       _ = (2*(k:ℝ)/Real.log n - 2/Real.log 4) + 2/Real.log n := by ring
-      _ ≤ 0 + 2/Real.log n := add_le_add_right (sub_nonpos.mpr hmain) _
+      _ ≤ 0 + 2/Real.log n := by linarith only [hmain]
       _ = _ := zero_add _
   have hε' : (2:ℝ)/Real.log n < ε := by
     simpa only [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity : 0 ≤ (2:ℝ)/Real.log n)] using herr
