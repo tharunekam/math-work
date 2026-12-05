@@ -1,5 +1,5 @@
 """Audit all interior and endpoint rows against the exact original formula, with unit propagation."""
-from collections import defaultdict, deque
+from unit_closure import closure_for
 import hashlib
 import json
 from pathlib import Path
@@ -25,29 +25,7 @@ if catalogue is not None:
     prior = [tuple(row["clause"]) for row in json.loads(material)]
     assert len(prior)==1760
     base += prior + [tuple(rows[43])]
-incidence = defaultdict(list)
-for cid,clause in enumerate(base,1):
-    for literal in clause: incidence[literal].append(cid)
-
-def unit_closure(assumptions):
-    facts = set()
-    queue = deque((v,0) for v in assumptions)
-    queue.extend((c[0],i) for i,c in enumerate(base,1) if len(c) == 1)
-    while queue:
-        literal,reason = queue.popleft()
-        if literal in facts: continue
-        if -literal in facts: return facts,reason
-        facts.add(literal)
-        for i in incidence[-literal]:
-            clause = base[i-1]
-            if any(v in facts for v in clause): continue
-            left = [v for v in clause if -v not in facts]
-            if not left: return facts,i
-            if len(left)==1: queue.append((left[0],i))
-    for clause in base:
-        if not any(v in facts for v in clause):
-            assert sum(-v not in facts for v in clause) >= 2
-    return facts,None
+unit_closure = closure_for(base)
 
 results = []
 chosen = []
