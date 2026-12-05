@@ -1,6 +1,9 @@
 """Ensure an explicitly released fork travels as one checked commit."""
 from contextlib import ExitStack
 from copy import deepcopy
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
 from unittest import TestCase, mock
 
 from tools import oma_publish as publisher
@@ -157,3 +160,88 @@ class VerifiedForkTests(TestCase):
         self.assertEqual(guard.call_count, 2)
         send.assert_called_once()
         self.assertEqual(entry["status"], "verified_fork_hold")
+
+    def test_native_fallback_rechecks_custody_before_reporting_clear(self):
+        entry = self.enroll()
+        self.patch("verified_fork_inputs_current", side_effect=[True, False])
+        self.patch("competing_batch_paths", side_effect=publisher.Unavailable("expensive GraphQL field"))
+        native = self.patch("verified_git_batch_paths", return_value=set())
+        fresh = self.patch("fetch_upstream", return_value=self.upstream)
+        state = {}
+        self.assertFalse(publisher.verified_fork_current("math-work", "fork", entry, self.upstream, state, "state"))
+        native.assert_called_once_with("fork", self.upstream["head"], "state", state)
+        fresh.assert_called_once_with("fork", True)
+
+    def test_unreadable_native_inventory_keeps_the_release_held(self):
+        entry = self.enroll()
+        self.patch("verified_fork_inputs_current", return_value=True)
+        self.patch("competing_batch_paths", side_effect=publisher.Unavailable("GraphQL offline"))
+        self.patch("verified_git_batch_paths", side_effect=publisher.Unavailable("missing immutable head"))
+        with self.assertRaisesRegex(publisher.Unavailable, "missing immutable head"):
+            publisher.verified_fork_current("math-work", "fork", entry, self.upstream, {}, "state")
+
+
+class VerifiedGitPriorityTests(TestCase):
+    def test_revised_pr_base_invalidates_the_native_cache_and_renames_protect_both_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp)
+            oma = state_dir / "fixture"
+            oma.mkdir()
+            publisher.git(oma, "init", "--quiet")
+            publisher.git(oma, "config", "user.name", "Test")
+            publisher.git(oma, "config", "user.email", "test@example.invalid")
+            proofs = oma / "proofs"
+            proofs.mkdir()
+            old, new, leaf = (proofs / name for name in ["Ancestor.lean", "Replacement.lean", "Leaf.lean"])
+            old.write_text("example : True := trivial\n")
+            def commit(message):
+                publisher.git(oma, "add", "-A")
+                publisher.git(oma, "commit", "-q", "-m", message)
+                return publisher.git_text(oma, "rev-parse", "HEAD")
+            first = commit("initial")
+            old.rename(new)
+            renamed = commit("rename")
+            leaf.write_text("example : 1 = 1 := rfl\n")
+            final = commit("leaf")
+            state = {}
+            with mock.patch.object(publisher, "verified_batch_revisions",
+                                   side_effect=[{14: (renamed, final)}, {}, {14: (first, final)}, {}]):
+                self.assertEqual(publisher.verified_git_batch_paths(oma, first, state_dir, state), {"proofs/Leaf.lean"})
+                self.assertEqual(publisher.verified_git_batch_paths(oma, first, state_dir, state),
+                                 {"proofs/Ancestor.lean", "proofs/Replacement.lean", "proofs/Leaf.lean"})
+            # A new terminal head cannot inherit the clean result for a previous revision.
+            remote_failure = publisher.Unavailable("new head unavailable")
+            real_git = publisher.git
+            def offline(repo, *argv, **kwargs):
+                if argv[0] == "fetch":
+                    raise remote_failure
+                return real_git(repo, *argv, **kwargs)
+            with mock.patch.object(publisher, "verified_batch_revisions", side_effect=[
+                    {14: (renamed, final)}, {14: (renamed, "a" * 40)}]), mock.patch.object(publisher, "git", offline):
+                with self.assertRaisesRegex(publisher.Unavailable, "new head unavailable"):
+                    publisher.verified_git_batch_paths(oma, first, state_dir, state)
+
+    def test_rest_fallback_requires_the_complete_upstream_roster(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp)
+            refs = {8: ("a" * 40, "b" * 40), 9: ("c" * 40, "d" * 40)}
+            def fake_run(*argv, **kwargs):
+                if argv[0] == "bash":
+                    Path(argv[-1]).write_text("8 owner time\n9 owner time\n")
+                    return SimpleNamespace(stdout=b"")
+                self.assertIn("--paginate", argv)
+                return SimpleNamespace(stdout="".join(f"{n}\t{base}\t{head}\n"
+                                                      for n, (base, head) in refs.items()).encode())
+            with mock.patch.object(publisher, "open_competing_batches", side_effect=publisher.Unavailable("offline")), \
+                    mock.patch.object(publisher, "git_blob", return_value=b""), \
+                    mock.patch.object(publisher, "run", side_effect=fake_run), \
+                    mock.patch.object(publisher, "gh_json", return_value={"number": 9, "state": "closed"}) as one:
+                self.assertEqual(publisher.verified_batch_revisions(None, "base", state_dir), refs)
+                # One new PR may enter the live list while an older one closes.
+                refs[10] = ("e" * 40, "f" * 40)
+                refs.pop(9)
+                self.assertEqual(publisher.verified_batch_revisions(None, "base", state_dir), refs)
+                one.assert_called_once_with(f"repos/{publisher.UPSTREAM}/pulls/9")
+                one.return_value = {}
+                with self.assertRaisesRegex(publisher.Unavailable, "account for an open batch"):
+                    publisher.verified_batch_revisions(None, "base", state_dir)
