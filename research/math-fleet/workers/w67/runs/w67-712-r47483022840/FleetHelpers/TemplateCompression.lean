@@ -1,7 +1,9 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-! Compression on a two-colour face of a homogeneous tensor cubic. -/
@@ -60,7 +62,7 @@ theorem merge_nonneg {I : Type*} [DecidableEq I] (w : I → ℝ) (hn : ∀ i, 0 
   by_cases hb : i = b
   · simp [merge, hb]
   by_cases ha : i = a
-  · simpa [merge, hb, ha] using add_nonneg (hn a) (hn b)
+  · simpa only [merge, if_neg hb, if_pos ha] using add_nonneg (hn a) (hn b)
   simpa [merge, ha, hb] using hn i
 
 theorem merge_mass {I : Type*} [Fintype I] [DecidableEq I] (w : I → ℝ)
@@ -80,17 +82,17 @@ theorem merge_support_lt {I : Type*} [Fintype I] [DecidableEq I] (w : I → ℝ)
     {a b : I} (ha : a ∈ support w) (hb : b ∈ support w) :
     (support (merge w a b)).card < (support w).card := by
   classical
-  apply lt_of_le_of_lt (Finset.card_le_card (s₂ := (support w).erase b) ?_)
-    (Finset.card_erase_lt_of_mem hb)
-  intro i hi
-  have hp : 0 < merge w a b i := (Finset.mem_filter.mp hi).2
-  have hn : i ≠ b := by
-    intro eq
-    simp [merge, eq] at hp
-  refine Finset.mem_erase.mpr ⟨hn, ?_⟩
-  by_cases eq : i = a
-  · exact eq.symm ▸ ha
-  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa [merge, hn, eq] using hp⟩
+  have hs : support (merge w a b) ⊆ (support w).erase b := by
+    intro i hi
+    have hp : 0 < merge w a b i := (Finset.mem_filter.mp hi).2
+    have hn : i ≠ b := by
+      intro eq
+      simp [merge, eq] at hp
+    refine Finset.mem_erase.mpr ⟨hn, ?_⟩
+    by_cases eq : i = a
+    · exact eq.symm ▸ ha
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa [merge, hn, eq] using hp⟩
+  exact lt_of_le_of_lt (Finset.card_le_card hs) (Finset.card_erase_lt_of_mem hb)
 
 /-- Any objective admitting one of the two endpoint moves on every incompatible
 positive pair attains at least its starting value on a clique-supported profile. -/

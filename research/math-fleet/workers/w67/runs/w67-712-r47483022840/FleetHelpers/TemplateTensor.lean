@@ -74,7 +74,7 @@ theorem basis_sum {I : Type*} [Fintype I] [DecidableEq I] (es : List (Word I))
     | @insert k s hk ih =>
       simp only [Finset.sum_insert hk]
       rw [quad_add, quad_smul, ih]
-  simpa [unit] using h Finset.univ
+  simpa [unit, mul_ite] using h Finset.univ
 
 /-- A nonedge in the obstruction graph is recognised by finite, per-colour
 inequalities. No optimisation oracle or quotient template is used. -/
@@ -94,7 +94,7 @@ theorem admissible_endpoint {I : Type*} [Fintype I] [DecidableEq I] (es : List (
   simp only [mul_add, Finset.sum_add_distrib, ← mul_assoc, ← Finset.sum_mul] at hn
   simp only [mul_sub, Finset.sum_sub_distrib] at hn
   have coef : 0 ≤ quad es w d+(w b-w a)*value es d := by
-    simpa [← basis_sum, unit] using hn
+    simpa [← basis_sum, unit, mul_ite] using hn
   have hh := directional_chord es w d (w a) (w b)
   obtain ⟨e₁, e₂⟩ := endpoint_vectors w hab
   change (fun k => w k+w b*d k) = _ at e₁
@@ -116,5 +116,15 @@ theorem obstruction_support {I : Type*} [Fintype I] [DecidableEq I] (es : List (
   intro w hw a ha b hb hne h
   exact admissible_endpoint es w hw hne (Finset.mem_filter.mp ha).2
     (Finset.mem_filter.mp hb).2 (Classical.not_not.mp h)
+
+
+/-- An upper bound on profiles supported on obstruction cliques holds on the
+whole nonnegative simplex, in every finite arity. -/
+theorem upper_of_cliques {I : Type*} [Fintype I] [DecidableEq I] (es : List (Word I))
+    (s U : ℝ) (bound : ∀ w : I → ℝ, (∀ i, 0 ≤ w i) → (∑ i, w i) = s →
+      (∀ a ∈ support w, ∀ b ∈ support w, a ≠ b → ¬compatible es a b) → value es w ≤ U)
+    (x : I → ℝ) (hx : ∀ i, 0 ≤ x i) (hs : (∑ i, x i) = s) : value es x ≤ U := by
+  obtain ⟨w,hn,hm,hv,hc⟩ := obstruction_support es x hx
+  exact hv.trans (bound w hn (hm.trans hs) hc)
 
 end FleetHelpers.TemplateTensor
