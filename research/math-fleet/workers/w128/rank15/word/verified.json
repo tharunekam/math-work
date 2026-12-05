@@ -1,0 +1,26 @@
+{
+  "scope": "Certified word-level cardinality pruning for a four-term-progression-free suffix of the 90-position interval.",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "rank_table_receipt_commit": "281e9ec58a8a276c4bb57cacc07a56b992c6c5d3",
+  "word_mask": "Position i of the original 90-position interval corresponds to bit i, for suffix indices 45 through 89.",
+  "bit_compression": "A shift and mask extract stride 1. Four stages of masks and right shifts extract strides 2, 3, 4. Word.wordExtract_eq proves equality with mathematical extraction for arbitrary input words.",
+  "criterion": "For any duplicate-free candidate list of allowed suffix indices, if a free set selects at least need of them, all twelve checked affine covers admit a capacity of at least need. The Boolean function short-circuits after a cover rejects or a partial sum already reaches the threshold.",
+  "examples": "16 input masks, with a verified success at their independently computed cap and rejection at the successor for each.",
+  "axiom_output": [
+    "'FourTermInterval.DensitySweep.Word.checkedExamples' depends on axioms: [propext]",
+    "'FourTermInterval.Rank15.Word.wordExtract_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.DensitySweep.Word.canReach_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "sha256_by_worker_relative_path": {
+    "rank15/word/Gather.lean": "f8c997761f1f23b436381ce18882a369e45c5f993467cf7b4bc1b5c0694a0361",
+    "rank15/word/WordCapExamples.lean": "568bd687417cf3c4f7b692d2860eaf0cd892e6a6be8d1767a78725bfcf0b5825",
+    "rank15/word/WordExtract.lean": "30f4a19f9f7d6cead2ffcf3561e9ace99660d51c113064b587d00cf5380d1f46",
+    "rank15/word/WordReach.lean": "542964c7e9161fbc28bcf1ba11944614bd545d342157c37c15203c5b17b21516",
+    "rank15/word/WordReachSound.lean": "cd87a737f541f8e59af6d5b2cc9a128aeef57d6f1d1d2dbd8ac9f6c53e1ce92d",
+    "rank15/word/make_gather.py": "d8c50945a3d2ea3ec1b0fbb6fdcae19750d151efb369a5deb1df86542943e108",
+    "adaptive/beyond48/SuffixSearch.lean": "4425cc88467be6b8a4e888185ec2fd8158522d2070ce8fa1bd8cae6129213977",
+    "adaptive/beyond48/PartitionBound.lean": "4e496def50b2fec4ea9227983db06bda34c669762f5d6e4c216f181c3b47cba6",
+    "adaptive/beyond48/SweepCovers.lean": "6cbf487f6bfde5ea1a9264aa3094d941c347dd750736936a4efba56a53583d09",
+    "rank15/VerifiedRankWindow.lean": "5d154a48b7cd386b20904dec265ea6d9fefdae2312ca937480f912fbd6bd7fcc"
+  }
+}
