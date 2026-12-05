@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           sparse-checkout: research/math-fleet/workers/w383
       - name: Replay the mathematical certificate modules in pinned Lean
@@ -59,7 +59,7 @@ jobs:
               assert all(not a or set(a.split(', ')) <= {'Classical.choice','propext','Quot.sound'} for n,a in actual), f
               assert 'error:' not in p and 'warning:' not in p, f
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: w383-diagonal-clocks

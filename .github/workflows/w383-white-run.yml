@@ -5,6 +5,9 @@ on:
     paths:
       - research/math-fleet/workers/w383/white-run/**
       - .github/workflows/w383-white-run.yml
+concurrency:
+  group: w383-single-seed-run-bounds
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
