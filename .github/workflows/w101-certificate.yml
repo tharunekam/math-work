@@ -1,0 +1,81 @@
+name: W101 finite H2 certificate bridge
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - 'research/math-fleet/workers/w101/packing/certificate/**'
+      - '.github/workflows/w101-certificate.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/certificate/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 96afaee5bdb1beee8496319c0513faccc76625ed
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/mo-314229.lean
+            /reductions/mo-314229.R1.lean
+      - name: Verify the certificate bridge and the finite positive geometry fixture
+        run: |
+          set -euo pipefail
+          src="$PWD/work/research/math-fleet/workers/w101/packing/certificate"
+          top="$PWD"
+          mkdir results
+          git -C work rev-parse HEAD | tee results/work.sha
+          sha256sum "$src/Bridge.lean" "$src/Fixture.lean" "$src/render.py" | tee results/source.sha256
+          test "$(git -C upstream rev-parse HEAD)" = 96afaee5bdb1beee8496319c0513faccc76625ed
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods="$RUNNER_TEMP/w101modules"
+          mkdir -p "$mods/OMAStatements" "$mods/OMAReductions"
+          cp "$top/upstream/statements/mo-314229.lean" "$mods/OMAStatements/S_mo_314229.lean"
+          cp "$top/upstream/reductions/mo-314229.R1.lean" "$mods/OMAReductions/R_mo_314229_R1.lean"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          for p in OMAStatements/S_mo_314229 OMAReductions/R_mo_314229_R1; do
+            lean --root="$mods" -o "$mods/$p.olean" "$mods/$p.lean" >> ../results/official-dependencies.log
+          done
+          cat "$src/Bridge.lean" "$src/Fixture.lean" > "$mods/VerifyBridge.lean"
+          cp "$mods/VerifyBridge.lean" ../results/input.lean
+          printf 'lean --root=%s %s/VerifyBridge.lean\n' "$mods" "$mods" | tee ../results/command.txt
+          rc=0
+          lean --root="$mods" "$mods/VerifyBridge.lean" > ../results/stdout 2>&1 || rc=$?
+          cat ../results/stdout
+          echo "$rc" | tee ../results/exit
+          test "$rc" = 0
+          ! grep -Eq 'warning:|sorryAx' ../results/stdout
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-certificate-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
