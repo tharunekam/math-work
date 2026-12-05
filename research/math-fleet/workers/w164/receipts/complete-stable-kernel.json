@@ -1,0 +1,46 @@
+{
+  "problem_id": "oeis-a323748.R1.H3",
+  "source_commit": "282dc21234b64ced11a944b5220ba4aebf084c69",
+  "source_sha256": "f3b837bf836d72a268698d9c4c9ad469ce7707de18966449afe7691777555a3b",
+  "replay_sha256": "b7729b56eb71b301ffb7828f640c0c81d9df5ce9b59b3f9529cba836a7afb11e",
+  "replay_commit": "c291bfa99a930d90c80eccf892034bc129454e34",
+  "upstream_snapshot": "e6a5dcd8c97cf230313979c17229f5e22cdee442",
+  "parent_blob": "91f256ca2326bb4735f7501aed39b0bf155b4243",
+  "upstream_lint": {
+    "command": "python -I tools/lint.py proofs/oeis-a323748.R1.H3.lean data/catalog.json",
+    "exit": 0,
+    "verdict": {
+      "file": "proofs/oeis-a323748.R1.H3.lean",
+      "type": "step",
+      "problem": "oeis-a323748.R1.H3",
+      "ok": true,
+      "kind": "step",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_oeis_a323748_R1",
+      "errors": [],
+      "target": "OMA.R_oeis_a323748_R1.H3",
+      "prerequisite": "reductions/oeis-a323748.R1.lean",
+      "needsReduction": "oeis-a323748.R1"
+    }
+  },
+  "independent_check": {
+    "version": "Lean 4.36.0 with Mathlib (stable project on live.lean-lang.org)",
+    "command": "#print axioms OMA.solution",
+    "errors": 0,
+    "warnings": 0,
+    "messages": "mathlib-stable.lean:1:0\nNo info found.\nAll Messages ( 1)\nmathlib-stable.lean:2013:0\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\nRestart File",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "method": "Replace the generated OMAReductions import with Mathlib and the verbatim named H3 definition from the pinned parent; compile the entire body and request the transitive kernel axioms. The repository checker runs separately with the generated import on Lean 4.33.1."
+  },
+  "attribution": {
+    "target": "@7fff-zip, #179876",
+    "prime_cases": "@laurilehtinen #157886",
+    "unscaled_cube": "@laurilehtinen #157864, Tzanakis",
+    "scaled_fourth_power": "Zhu Huilin (2008), Lemma 1, formalized in this worker"
+  }
+}
