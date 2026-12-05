@@ -36,6 +36,17 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /proofs/Erdos161.erdos_161.parts.ii.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Chrislysen/stepping-up-ramsey
+          ref: 0f1fbcd4d050b36e2c2f8cb361b121fbb159be7f
+          path: stepping
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Proofs/Defs.lean
+            /Proofs/stepping_up_two_colourings.lean
+            /LICENSE
       - name: Restore pinned Lean and build the catalog module
         working-directory: formal
         run: |
@@ -57,12 +68,35 @@ jobs:
           test "$(git hash-object "$prior")" = 8bf06b32b48724f393d5fd08409f2b779b353ebb
           cp "$prior" PartTwo.lean
           lake env lean -o .lake/build/lib/lean/PartTwo.olean PartTwo.lean
+          mkdir -p Proofs .lake/build/lib/lean/Proofs
+          cp ../stepping/Proofs/*.lean Proofs/
+          echo 'ab28194a04411fbc8d1319b81a6b40ed9bdc1ec6dc3106d6872642d76f370802  Proofs/Defs.lean' | sha256sum -c -
+          echo '61a22eae1889c05aa48e68195e92e1ed8dda322bda7ed1eaba5af219a8c37654  Proofs/stepping_up_two_colourings.lean' | sha256sum -c -
           result=0
+          for name in Defs stepping_up_two_colourings; do
+            lake env lean -o ".lake/build/lib/lean/Proofs/$name.olean" "Proofs/$name.lean" || result=1
+          done
           directory=../evidence/research/lefttosolve/Erdos161.erdos_161.parts.i
-          for name in TOne Endpoint InverseGrowth TTwo Classes UniformityLift RamseyCrossing; do
+          mkdir -p ../receipts
+          git -C ../evidence rev-parse HEAD > ../receipts/research-commit.txt
+          git rev-parse HEAD > ../receipts/formal-conjectures-commit.txt
+          lean --version > ../receipts/lean-version.txt
+          for name in TOne Endpoint InverseGrowth TTwo Classes UniformityLift RamseyCrossing TripleCriterion FourStep; do
             cp "$directory/$name.lean" "$name.lean"
-            sha256sum "$name.lean"
-            if ! lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$name.olean" "$name.lean" 2>&1 | tee compile.log; then result=1; continue; fi
+            sha256sum "$name.lean" | tee "../receipts/$name.sha256"
+            echo "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/$name.olean $name.lean" > "../receipts/$name.command"
+            rc=0
+            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$name.olean" "$name.lean" > "../receipts/$name.stdout" 2>&1 || rc=$?
+            cat "../receipts/$name.stdout" | tee compile.log
+            echo "$rc" > "../receipts/$name.exit"
+            if [ "$rc" -ne 0 ]; then result=1; continue; fi
             python3 -c 'import re,sys; s=open("compile.log").read(); matches=re.findall(r"depends on axioms:\s*\[([^]]*)\]",s); sys.exit(0 if (matches or "does not depend on any axioms" in s) and all(set(x.strip() for x in group.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"} for group in matches) else 1)' || result=1
           done
           exit "$result"
+      - name: Preserve the research checker receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos161-research-${{ github.sha }}
+          path: receipts/
+          if-no-files-found: warn
