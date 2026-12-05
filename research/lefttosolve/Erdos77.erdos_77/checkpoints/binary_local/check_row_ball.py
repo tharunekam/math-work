@@ -20,7 +20,8 @@ MODULES = {
     "RamseyRowBallCritical": 2,
     "RamseyRowBallSharp": 3,
     "RamseyRowBallDegree": 4,
-    "RamseyRowBallScale": 4
+    "RamseyRowBallScale": 4,
+    "RamseyRowBallEveryLevel": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
