@@ -1,0 +1,4 @@
+function signedDirections(R){let mat=[[1,0,0,1]],dst=[0],id=new Map([['1,0,0,1',0]]),seen=[];function canon(g){return g;}for(let i=0;i<mat.length;i++){let [a,b,c,d]=mat[i],h=dst[i];if(h>R)break;let mask=0;for(let [j,y] of [[0,[b,-a,d,-c]],[1,[-b,a,-d,c]],[2,[a,a+b,c,c+d]],[3,[a,b-a,c,d-c]]]){let z=canon(y),key=z.join();let v=id.get(key);if(v===undefined){v=mat.length;mat.push(z);dst.push(h+1);id.set(key,v);}if(dst[v]===h-1)mask+=1<<j;}if(!seen[h])seen[h]=Array(16).fill(0);seen[h][mask]++;}return seen;}
+const R=Number(process.argv[2]||17),F=[0,1];for(let i=2;i<=R+4;i++)F.push(F[i-1]+F[i-2]);
+for(const [d,x] of signedDirections(R).entries()){if(x.some((w,i)=>w&&(i&12)===12))throw Error('two translation predecessors');if(d<3)continue;let a=Array(16).fill(0);a[1]=a[2]=2;a[4]=a[8]=2*F[d+1]-1;a[3]=4*F[d-1]-4;a[7]=a[11]=2*F[d-2]+1;if(x.join()!==a.join())throw Error('signed census at '+d);}
+console.log('Signed rotation and translation masks verified through radius '+R);
