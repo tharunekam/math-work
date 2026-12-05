@@ -25,7 +25,7 @@ def compile_module(name):
     seen.add(name)
     path = base / (name + '.lean')
     if not path.exists():
-        options = [base.parent / collection / path.name for collection in ('period11-center','dense-periods','western-gap16','seven-history')]
+        options = [base.parent / collection / path.name for collection in ('period11-center','dense-periods','western-gap16','seven-history','center-coverage','center-eight')]
         available = [f for f in options if f.is_file()]
         assert len(available) == 1, name
         path = available[0]
@@ -90,6 +90,8 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     targets=[]
     if 'seven-history' in groups:
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
+        if 'W51CausalLift' in seven:
+            targets.append('W51CausalLift')
         if any(n.startswith('W51Memory') for n in seven):
             targets.extend(['W51MemoryClock','W51MemoryPhysical'])
         if any(n.startswith('W51Coverage') for n in seven):
@@ -101,7 +103,7 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
                 targets.append('W51ThreeResult' if (base.parent/'seven-history'/'W51ThreeResult.lean').is_file() else 'W51ThreeCalibration')
         elif seven & {'W51EasternSynchronization','W51NineWitness'}:
             targets.append('W51NineWitness')
-        elif any(not n.startswith(('W51Coverage','W51Memory')) for n in seven):
+        elif any(n!='W51CausalLift' and not n.startswith(('W51Coverage','W51Memory')) for n in seven):
             targets.append('W51SevenCatalogue')
     if 'dense-periods' in groups:
         dense={Path(p).stem for p in changed if '/candidate/dense-periods/' in p and p.endswith('.lean')}

@@ -29,7 +29,7 @@ scope='research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate'
 objects={}
 for line in git('ls-tree','-r',args.commit,scope).decode().splitlines():
     header,name=line.split('\t')
-    if name.startswith(tuple(scope+'/'+v+'/' for v in ('gate-language','dense-periods','period11-center','seven-history','western-gap16'))):
+    if name.startswith(tuple(scope+'/'+v+'/' for v in ('gate-language','dense-periods','period11-center','seven-history','western-gap16','center-coverage','center-eight'))):
         leaf=Path(name).name
         if leaf.endswith('.lean'):
             assert leaf not in objects or objects[leaf][0]==header.split()[2]
@@ -127,6 +127,20 @@ with zipfile.ZipFile(args.archive) as z:
             fresh=json.loads(subprocess.check_output([sys.executable,folder/'audit.py']))
             assert fresh==original
             independent['short-memory.json']=fresh
+    if 'eight-center.json' in z.namelist():
+        numerical=json.loads(z.read('eight-center.json'))
+        with tempfile.TemporaryDirectory() as temporary:
+            parent=Path(temporary)
+            for collection,name in [('center-eight','verify.py'),('center-eight','W51CenterEightData.lean'),('center-coverage','W51CoverageChain.lean')]:
+                p=scope+'/'+collection+'/'+name
+                data=git('show',args.commit+':'+p)
+                assert oid(data)==git('rev-parse',args.commit+':'+p).decode().strip()
+                dest=parent/collection/name
+                dest.parent.mkdir(exist_ok=True)
+                dest.write_bytes(data)
+            fresh=json.loads(subprocess.check_output([sys.executable,parent/'center-eight/verify.py',parent/'center-eight']))
+            assert fresh==numerical
+            independent['eight-center.json']=fresh
 record={'run':int(args.run),'job':int(args.job),'artifact':int(args.artifact),'digest':args.digest,'bytes':args.archive.stat().st_size,
         'source_commit':args.commit,'source_tree':git('rev-parse',args.commit+'^{tree}').decode().strip(),
         'version':r['lean'],'modules':results,'passed':r['passed'],'root_proved':False,'independent_numerical':independent}
