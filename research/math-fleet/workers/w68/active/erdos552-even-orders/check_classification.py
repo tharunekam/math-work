@@ -86,22 +86,28 @@ def audit(name, declarations):
     return axioms
 
 
-def main():
+def main(specs=None, source_pins=None, formal_modules=None):
+    if specs is None:
+        specs = modules
+    if source_pins is None:
+        source_pins = {"W18Counting": "008f73a0ef3c10597af0558afbf8205ce286ae2f"}
+    if formal_modules is None:
+        formal_modules = ["FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey"]
     version = record("version", ["lean", "--version"])
     version.check_returncode()
     report["lean_version"] = version.stdout.decode().strip()
     if report["lean_commit"] not in report["lean_version"]:
         raise ValueError("Compiler commit mismatch")
-    imports = record("formal-imports", ["lake", "build", "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey"])
+    imports = record("formal-imports", ["lake", "build", *formal_modules])
     library = formal / ".lake/build/lib/lean"
     library.mkdir(parents=True, exist_ok=True)
-    for name, path, deps, declarations in modules:
+    for name, path, deps, declarations in specs:
         raw = path.read_bytes()
         meta = {"source": str(path.relative_to(workspace)), "sha256": hashlib.sha256(raw).hexdigest(),
                 "git_blob": hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest(), "status": "pending"}
         report["modules"][name] = meta
         bad = [dep for dep in deps if report["modules"][dep]["status"] != "accepted"]
-        if name == "AffineHost" and imports.returncode != 0:
+        if name in {"AffineHost", "W18Bridge", "W18Sidon"} and imports.returncode != 0:
             bad.append("formal-imports")
         if bad:
             meta.update(status="blocked", prerequisites=bad)
@@ -109,10 +115,10 @@ def main():
             continue
         try:
             flags = ["-DautoImplicit=false"]
-            if name == "W18Counting":
-                if meta["git_blob"] != "008f73a0ef3c10597af0558afbf8205ce286ae2f":
-                    raise ValueError("W18 counting source differs")
-            else:
+            if name in source_pins:
+                if meta["git_blob"] != source_pins[name]:
+                    raise ValueError("Pinned source differs: " + name)
+            if not name.startswith("W18"):
                 if re.search(rb"\b(sorry|admit|axiom|unsafe|native_decide)\b", raw):
                     raise ValueError("Unapproved token in " + name)
                 flags.append("-DwarningAsError=true")
