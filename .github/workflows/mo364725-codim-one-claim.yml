@@ -30,6 +30,19 @@ jobs:
             Q=research/math-fleet/CONTROL.json
             git show "$H:$P" >/tmp/ops.json
             git show "$L:$Q" >/tmp/legacy.json
+            if python3 - "$H" <<'PY'
+          import datetime,json,sys
+          now=datetime.datetime.now(datetime.UTC)
+          state=json.load(open('/tmp/ops.json'))
+          record=state['tasks']['cleanup:support-9967765e2b1e0b0a730e8437794f6c643f41a75d5a975081cf33088f2ca7399e']
+          if record['run_id']!='mo364725-codim-one-20261205t0732z' or not record['expires_at'] or datetime.datetime.fromisoformat(record['expires_at'])<=now:
+              sys.exit(1)
+          assert record['phase']=='work' and record['support']['scope']=='codim-one-tree-lean'
+          with open('/tmp/claim-receipt/claim.json','w') as f:
+              json.dump(dict(status='already_owned',remote_head=sys.argv[1],assignment=record),f,indent=2)
+          print('Confirmed live support generation',record['generation'])
+          PY
+            then exit 0; fi
             python3 - <<'PY'
           import json, datetime
           s=json.load(open('/tmp/ops.json'))
