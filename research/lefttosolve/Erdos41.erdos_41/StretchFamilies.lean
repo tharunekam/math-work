@@ -113,7 +113,7 @@ theorem issued (f : Nat → Nat) (inc : Increasing f) (valid : ListTripleBridge.
     | nil => rfl
     | cons p xs ih =>
       change _+measure (xs.map (make d K)) _=_+measure xs _
-      rw [ih]
+      rw [ih]; rfl
   rwa [convert] at result
 
 end Erdos41.StretchFamilies
