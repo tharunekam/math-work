@@ -1,0 +1,10 @@
+AbsoluteGradeComplex.lean:152:46: error: unsolved goals
+m : ℕ
+X : Family m
+a : Fin m
+present : {a} ∈ X
+y : Faces (insert ∅ X) 0 → ℤ
+e : Faces (insert ∅ X) 0 := ⟨∅, ⋯⟩
+c : Faces (insert ∅ X) 1 → ℤ := fun s => if ↑s = {a} then 1 else 0
+ec : extend c = fun t => if insert a ∅ = t then 1 else 0
+⊢ (-1) ^ {x ∈ {a} | x < a}.card = 1
