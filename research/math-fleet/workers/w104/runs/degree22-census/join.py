@@ -30,7 +30,10 @@ def copy(src,dest):
     out.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(src,out)
 
-copy(base/"checker/statements/oeis-a401119.lean","OMAStatements/S_oeis_a401119.lean")
+canonical = base/"checker/statements/oeis-a401119.lean"
+if hashlib.sha256(canonical.read_bytes()).hexdigest() != "dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737":
+    raise ValueError("The canonical A401119 statement differs from the pinned prerequisite")
+copy(canonical,"OMAStatements/S_oeis_a401119.lean")
 for name in ["Degree22NormalizationArithmetic","Degree22Normalization","Degree22Upper","Degree22Exact"]:
     copy(packet/(name+".lean"),name+".lean")
 copy(packed/"PackedWitness.lean","PackedWitness.lean")
@@ -69,7 +72,8 @@ def compile_one(module):
     (results/(module+".log")).write_text(text)
     warnings=[s for s in text.splitlines() if "warning:" in s]
     if module=="OMAStatements.S_oeis_a401119":
-        warnings=[s for s in warnings if "declaration uses 'sorry'" not in s]
+        expected = f"{p}:33:8: warning: declaration uses `sorry`"
+        warnings = [line for line in warnings if line != expected]
     good=run.returncode==0 and not warnings and "error:" not in text and "sorryAx" not in text
     audits=[s for s in text.splitlines() if "depends on axioms:" in s or "does not depend on any axioms" in s]
     for s in audits:

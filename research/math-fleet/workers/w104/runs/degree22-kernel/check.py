@@ -13,6 +13,8 @@ subprocess.run([sys.executable,"-I",str(packet/"generate.py"),str(workers/"w23/r
 stmt=sources/"OMAStatements/S_oeis_a401119.lean"
 stmt.parent.mkdir(exist_ok=True)
 shutil.copyfile(base/"checker/statements/oeis-a401119.lean",stmt)
+if hashlib.sha256(stmt.read_bytes()).hexdigest() != "dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737":
+    raise ValueError("The canonical A401119 statement differs from the pinned prerequisite")
 lookup=[str(Path(p).resolve()) for p in os.environ.get("LEAN_PATH","").split(os.pathsep) if p]
 env=dict(os.environ)
 env["LEAN_PATH"]=os.pathsep.join([str(sources),*lookup])
@@ -24,7 +26,9 @@ def compile_module(p):
     log=proc.stdout
     (results/(module+".log")).write_text(log)
     warnings=[s for s in log.splitlines() if "warning:" in s]
-    if p==stmt: warnings=[s for s in warnings if "declaration uses 'sorry'" not in s]
+    if p == stmt:
+        expected = f"{stmt}:33:8: warning: declaration uses `sorry`"
+        warnings = [line for line in warnings if line != expected]
     ok=proc.returncode==0 and not warnings and not any(w in log for w in ["error:","sorryAx"])
     audits=[s for s in log.splitlines() if "depends on axioms:" in s or "does not depend on any axioms" in s]
     if module in ("Degree22Window","Audit"):
