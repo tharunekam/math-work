@@ -13,19 +13,7 @@ theorem shifted_mem {t e v L U P : ℕ} (hsplit : t=0 ∨ e=0) (hpad : 10^e ≤ 
     (hlo : L*P*10^t ≤ v*10^e) (hhi : v*10^e < U*P*10^t) :
     shifted t e v ∈ Ico (L*P) ((U+1)*P) := by
   rw [mem_Ico]
-  rcases hsplit with rfl | rfl
-  · simp only [shifted, pow_zero, Nat.div_one, Nat.mul_one] at *
-    have size := appendNines_size e v
-    rw [Nat.add_mul, Nat.one_mul] at size
-    rw [Nat.add_mul, Nat.one_mul]
-    have pos : 0 < 10^e := by positivity
-    omega
-  · simp only [shifted, appendNines, pow_zero, Nat.mul_one] at *
-    have pos : 0 < 10^t := by positivity
-    have low := (Nat.le_div_iff_mul_le pos).mpr hlo
-    have high := (Nat.div_lt_iff_lt_mul pos).mpr hhi
-    rw [Nat.add_mul, Nat.one_mul]
-    omega
+  exact padded_interval hsplit hpad (appendNines_size e (v/10^t)) hlo hhi
 
 /-- Prefix separation proved by @ordinarybob for the decimal cofactor bands. -/
 theorem separated {n a b qa qb ceiling step : ℕ}
@@ -67,13 +55,7 @@ theorem shifted_injective {n t e ceiling : ℕ} {s : Finset ℕ}
         have div := Nat.div_le_div_right (c:=10^t) sep
         rw [Nat.add_div_right _ (by positivity)] at div
         omega
-    have left := appendNines_size e (a/10^t)
-    have right := appendNines_size e (b/10^t)
-    have lt : (a/10^t+1)*10^e < (b/10^t+1)*10^e :=
-      Nat.mul_lt_mul_of_pos_right (by omega) (by positivity : 0 < 10^e)
-    rw [← left, ← right] at lt
-    unfold shifted
-    omega
+    exact padded_strict orderedHeads (appendNines_size e (a/10^t)) (appendNines_size e (b/10^t))
   intro a ha b hb eq
   rcases lt_trichotomy a b with h | h | h
   · exact ((inc ha hb h).ne eq).elim
