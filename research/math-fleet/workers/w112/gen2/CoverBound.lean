@@ -96,14 +96,17 @@ theorem registered_extension_of_bounded_cover {X R : Family m} (hn : 0<n)
         have order := removable_at_equality_of_nonprivate degree eq hr hs sr other
         exact extend_of_removable_small_cover hX hd ac a degree budget order unused cover
 
+noncomputable def uncoveredBad (X P : Family m) (n : ℕ) : Family m := by
+  classical
+  exact Finset.univ.filter (fun t : Face m => t.card=n+1 ∧ 3 ≤ (absent X n t).card ∧ avoids P t)
+
 /-- An arbitrary family of unused marked ridges can cover part of the bad
 cofaces. One additional mark for each uncovered coface suffices. -/
 theorem extend_of_partial_cover {X P : Family m} (hn : 0<n)
     (hX : IsComplex X) (hd : HasDim X n) (verts : ∀ v : Fin m, {v} ∈ X)
     (ac : Acyclic X) (degree : ∀ r ∈ P, r.card=n)
     (unused : ∀ r ∈ P, ∀ v : Fin m, v ∉ r → insert v r ∉ X)
-    (few : P.card+(Finset.univ.filter (fun t : Face m => t.card=n+1 ∧
-      3 ≤ (absent X n t).card ∧ avoids P t)).card ≤ m-n) :
+    (few : P.card+(uncoveredBad X P n).card ≤ m-n) :
     ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
       ∀ s : Face m, s.card=n → s ∈ Y := by
   classical
@@ -146,7 +149,7 @@ theorem registered_extension_of_few_bad_cofaces {X : Family m} (hn : 0<n)
     ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
       ∀ s : Face m, s.card=n → s ∈ Y := by
   apply extend_of_partial_cover hn hX hd verts ac (P:=∅) (by simp) (by simp)
-  simpa [avoids] using few
+  simpa [uncoveredBad,avoids] using few
 
 /-- A complete star of bad cofaces saves k−1 marks, where k=m−n. Hence
 2k−1 bad cofaces are allowed in the complete-star branch. -/
