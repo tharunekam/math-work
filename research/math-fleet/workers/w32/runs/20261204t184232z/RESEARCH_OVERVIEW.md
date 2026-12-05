@@ -372,3 +372,7 @@ The anchored shell equivalence, translation lemma and finite witness are staged 
 ## Generation 17: scalar collision rigidity for sparse affine CRT codes
 
 [Proof and experiment](research/continuations/lts-w32-20261205t175512z/SCALAR-SYNDROME-FIBERS.md) establishes that two integer vectors of equal squared norm and the same affine split-prime difference syndrome satisfy P²/d_delta | |v-w|², with d_delta the product of zero slots. Hence the actual scalar fiber within a syndrome is singleton when P²/d_delta>4X and is otherwise bounded by a circle-spacing estimate. The weighted vector-energy and divisor-overlap lower bounds apply to arbitrary unequal quotas. [Second arithmetic review](research/continuations/lts-w32-20261205t175512z/REVIEW.md) proves the exact one-hot block energy formula and reproduces seven summary fields in all 18 binary/ternary two-block scopes using a separately written Python implementation. All 167391 cross pairs are included; 91589 of 93794 actual syndrome-norm fibers satisfy the singleton criterion, and all spectra are primitive. No mask improves the grid reference. Three elementary standalone Lean lemmas are uncompiled; 442-declaration run 47544841111 remains queued; last clean baseline 438 declarations. Root open, external site ownership unconfirmed, no submission.
+
+## Clean 442-declaration research receipt
+
+[Run 47544841111](checks/run-47544841111/README.md) completed successfully with zero Lean errors/warnings and permitted axioms only. All 442 research declarations are audited; no root verdict.
