@@ -44,6 +44,9 @@ def build(repo, base, destination):
             raise ValueError("compare the updated upstream H2 declaration before using this assembly")
         fingerprints[name] = {"primary": original, "clean": current}
     paths = sorted(first["files"])
+    direct = "proofs/" + first["problem"] + ".lean"
+    if git(repo, "ls-tree", base, "--", direct):
+        raise ValueError("canonical main now has a direct proof for this H2 step")
     if git(repo, "ls-tree", base, "--", *paths):
         raise ValueError("at least one requested path already exists on canonical main")
     directories = defaultdict(dict)

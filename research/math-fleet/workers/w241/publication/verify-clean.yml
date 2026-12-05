@@ -67,6 +67,7 @@ jobs:
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir -p result canonical/proofs
+          test ! -e "canonical/proofs/$TARGET.lean"
           test "$(git -C canonical rev-parse HEAD:reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean)" = f67bebbb89b4de94b4caa68a1aabf0163098b3e3
           printf '%s\n' "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" > result/revisions.txt
           python3 - <<'PYTHON'
