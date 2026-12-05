@@ -74,6 +74,27 @@ def formulate(boards,n,ms,labels):
             expr.append(f'(assert (and (<= {lo} {k}) (<= {k} {hi})))')
             expr.append(f'(assert (= (+ {w} {h}) (+ (* 2 {k}) 1)))')
             expr.append(f'(assert (or (= {w} {k}) (= {h} {k})))')
+    domains=[]
+    for topology,s in boards:domains.extend(ranges(topology,s,n))
+    viable=[]
+    for i,(lo,hi) in enumerate(domains):
+        rest=domains[:i]+domains[i+1:]
+        allowed=[k for k in labels if lo<=k<=hi and interval_match(rest,n,[j for j in labels if j!=k])]
+        if not allowed:
+            expr.append('(assert false)');return expr,names,coords
+        viable.append(allowed)
+        choices=' '.join(f'(= {all_k[i]} {k})' for k in allowed)
+        expr.append('(assert (or '+choices+'))')
+    for k in labels:
+        choices=' '.join(f'(= {all_k[i]} {k})' for i,opts in enumerate(viable) if k in opts)
+        expr.append('(assert (or '+choices+'))')
+    offset=0
+    for topology,s in boards:
+        terms=[]
+        for i in range(offset,offset+len(topology[0])):
+            for k in viable[i]:terms.append(f'(ite (= {all_k[i]} {k}) {k*(k+1)} 0)')
+        expr.append('(assert (= (+ '+' '.join(terms)+f') {s*s}))')
+        offset+=len(topology[0])
     expr.append('(assert (distinct '+' '.join(all_k)+'))')
     for k in set(range(1,n+1))-set(labels):
         for name in all_k:expr.append(f'(assert (not (= {name} {k})))')
@@ -124,7 +145,7 @@ if __name__=='__main__':
     prefixes=json.loads(Path(__file__).with_name('prefix-dissection-data.json').read_text())['prefixes']
     P=prepare(next(rec['tiles'] for rec in prefixes if rec['n']==34))
     counts=Counter()
-    for line in raw.decode().splitlines():
+    for lineno,line in enumerate(raw.decode().splitlines(),1):
         order=int(line.split(',')[0].split()[1])
         if order not in (14,16):continue
         _,_,_,g=decode(line)
@@ -138,5 +159,6 @@ if __name__=='__main__':
             if counts['matching']>args.max_models:continue
             status,witness=check_boards([(P,s),(T,t)],n,args.milliseconds)
             counts[status]+=1
+            print(json.dumps({'line':lineno,'n':n,'sides':[s,t],'status':status}),flush=True)
             if witness:print(json.dumps({'n':n,'squares':witness}),flush=True)
     print(json.dumps(counts),flush=True)
