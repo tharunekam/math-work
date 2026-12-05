@@ -34,10 +34,10 @@ def torsion_bound(roots):
         orders.append((prime,order))
     raise ValueError("No small cross-prime torsion bound")
 
-def verified_model(row):
+def verified_model(row, max_rank=6):
     a,b,c = row["abc"]
     rank = row["rank"]
-    assert 0 < a < b < c < 4*10**7 and 1 <= rank <= 6
+    assert 0 < a < b < c < 4*10**7 and 1 <= rank <= max_rank
     roots = [a*b,a*c,b*c]
     h,j,k = roots
     disc = 16*((h-j)*(j-k)*(h-k))**2
