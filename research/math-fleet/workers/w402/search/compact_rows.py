@@ -1,0 +1,171 @@
+"""Extract exactly the old edges on which each search-row proof depends.
+
+A pivot of degree at least d has a neighbor outside any d-1 given names.
+Names omitted from branching therefore need not be established neighbors.
+The generated rows are interpreted by the same Lean checker as ordinary rows.
+"""
+import argparse
+import ctypes
+from collections import Counter, defaultdict
+import json
+from pathlib import Path
+from row_certificate import additional, blocking_path, known_edges, render
+
+
+def edge(i, j):
+    return tuple(sorted((i, j), reverse=True))
+
+
+def used_cycle(vertices):
+    return {edge(a, b) for a, b in zip(vertices, vertices[1:] + vertices[:1])}
+
+
+class Compiler:
+    def __init__(self, limit, embeddings=False, fast=False):
+        self.limit = limit
+        self.fast = fast
+        self.lib = None
+        if embeddings:
+            self.lib = ctypes.CDLL(str(Path(__file__).with_name("marked_embedding.so").resolve()))
+            words=ctypes.POINTER(ctypes.c_uint32)
+            self.lib.find_row.argtypes=[ctypes.c_int,words,ctypes.POINTER(ctypes.c_int),ctypes.c_int]
+            self.lib.register_row.argtypes=[ctypes.c_int,ctypes.c_int,words]
+        self.rows = []
+        self.needed = []
+        self.memo = {}
+        self.database = defaultdict(list)
+        self.stats = Counter()
+
+    @staticmethod
+    def array(n, edges):
+        masks=(ctypes.c_uint32 * n)()
+        for a,b in edges:
+            masks[a] |= 1 << b
+            masks[b] |= 1 << a
+        return masks
+
+    def contained(self, n, edges):
+        if self.lib:
+            labels=(ctypes.c_int * n)()
+            idx=self.lib.find_row(n,self.array(n,edges),labels,150)
+            if idx<0:return None
+            k=self.rows[idx][0]
+            names=list(labels[:k])
+            if k==n and names==list(range(n)):return idx
+            return {"row":idx,"labels":names}
+        for idx in reversed(self.database[n]):
+            if self.needed[idx] <= edges:
+                return idx
+        return None
+
+    def visit(self, graph):
+        n = len(graph)
+        if graph in self.memo:
+            return self.memo[graph]
+        current = frozenset(known_edges(graph))
+        short = self.contained(n, current)
+        if short is not None:
+            self.stats["reuse"] += 1
+            return short
+        proposals = []
+        for i, mask in enumerate(graph):
+            minimum = 2 if i < 2 else 3
+            degree = mask.bit_count()
+            if degree >= minimum:
+                continue
+            blocked = [j for j in range(n) if (mask >> j) & 1]
+            witnesses = {}
+            candidates = []
+            for j in range(n):
+                if j != i and j not in blocked:
+                    if self.fast:
+                        witness=blocking_path(graph,i,j)
+                    else:
+                        ref = self.contained(n, current | {edge(i, j)})
+                        witness = ref if ref is not None else blocking_path(graph, i, j)
+                    witnesses[j] = witness
+                    if witness is None:
+                        candidates.append(j)
+            skip = minimum - degree - 1
+            candidates.sort(key=lambda j: (graph[j].bit_count(),j))
+            omit = candidates[:skip]
+            if len(omit) < skip:
+                rings = sorted((j for j, w in witnesses.items() if isinstance(w,tuple)),
+                               key=lambda j: -len(witnesses[j]))
+                omit += rings[:skip-len(omit)]
+            seen = sorted(blocked + omit)
+            for j in omit:
+                del witnesses[j]
+            if n < self.limit:
+                witnesses[n] = None
+            cost = sum(w is None for w in witnesses.values())
+            score = (cost, sum(len(w) if isinstance(w,tuple) else 0 for w in witnesses.values()),degree-minimum,i)
+            proposals.append((score,i,seen,witnesses))
+        if not proposals:
+            raise ValueError(("counterexample",graph))
+        _,i,seen,witnesses=min(proposals,key=lambda p:p[0])
+        keep=set()
+        actions=[None]*(n+(n<self.limit))
+        for j,w in witnesses.items():
+            if w is None:
+                w = self.visit(additional(graph,i,j))
+            if isinstance(w,tuple):
+                used = used_cycle(w)
+                actions[j]=list(w)
+            elif isinstance(w,dict):
+                labels=w["labels"]
+                used={edge(labels[a],labels[b]) for a,b in self.needed[w["row"]]}
+                actions[j]=w
+            else:
+                used = self.needed[w]
+                actions[j]=w
+            keep.update(used - {edge(i,j)})
+        assert keep <= current
+        found = self.contained(n,keep)
+        if found is not None:
+            return found
+        idx=len(self.rows)
+        self.rows.append((n,sorted(keep),i,seen,actions))
+        self.needed.append(frozenset(keep))
+        if self.lib:self.lib.register_row(n,idx,self.array(n,keep))
+        self.memo[graph]=idx
+        self.database[n]=[v for v in self.database[n] if not keep <= self.needed[v]]
+        self.database[n].append(idx)
+        self.stats["removed"] += len(current)-len(keep)
+        return idx
+
+    def reachable(self,root):
+        if isinstance(root,dict):
+            assert self.rows[root["row"]][0]==2 and not self.rows[root["row"]][1]
+            root=root["row"]
+        todo=[root]; used=set()
+        while todo:
+            idx=todo.pop()
+            if idx in used:continue
+            used.add(idx)
+            todo.extend(a for a in self.rows[idx][-1] if isinstance(a,int))
+            todo.extend(a["row"] for a in self.rows[idx][-1] if isinstance(a,dict))
+        remap={old:new for new,old in enumerate(sorted(used))}
+        return [(n,e,i,seen,[remap[a] if isinstance(a,int) else {**a,"row":remap[a["row"]]} if isinstance(a,dict) else a for a in actions])
+                for idx in sorted(used) for n,e,i,seen,actions in [self.rows[idx]]]
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("bound",type=int)
+    parser.add_argument("--json",type=Path)
+    parser.add_argument("--source",type=Path)
+    parser.add_argument("--embeddings",action="store_true")
+    parser.add_argument("--fast",action="store_true",help="consider embedded rows only after selecting the pivot")
+    args=parser.parse_args()
+    compiler=Compiler(args.bound,args.embeddings,args.fast)
+    root=compiler.visit((0,0))
+    rows=compiler.reachable(root)
+    src=render(args.bound,rows)
+    if args.source:args.source.write_text(src)
+    if args.json:args.json.write_text(json.dumps(rows,separators=(",",":"))+"\n")
+    print(json.dumps(dict(bound=args.bound,rows=len(rows),generated=len(compiler.rows),
+                          source_bytes=len(src.encode()),**compiler.stats)))
+
+if __name__=="__main__":
+    main()

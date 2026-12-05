@@ -88,6 +88,8 @@ def render(bound, rows):
     def outcome(x):
         if x is None:
             return '.previous 0'
+        if isinstance(x, dict):
+            return f'.copy {x["row"]} ' + lean_list(x['labels'])
         if isinstance(x, int):
             return '.previous ' + str(x)
         return f'.ring {x[0]} {x[-1]} ' + lean_list(x)
