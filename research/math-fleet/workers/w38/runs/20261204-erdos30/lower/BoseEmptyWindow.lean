@@ -94,6 +94,7 @@ theorem avoiding_shifted_line [Fintype F] [Fintype E]
     have hJ : J (w,1) = θ + algebraMap F E w := by
       change algebraMap F E w + θ * algebraMap F E 1 = _
       simp [add_comm]
+    change θ + algebraMap F E w = J (x,y)*a i at hw
     rw [← hcoord, ← hw, ← hJ, J.symm_apply_apply]
 
 /-- The first s powers of a cyclic generator give all cosets of an embedded
@@ -147,7 +148,10 @@ theorem quadratic_empty_arc [Fintype F] [Fintype E] {M : ℕ} [NeZero M]
     rw [hM']
     cases b with
     | zero => omega
-    | succ k => simp only [Nat.succ_sub_one, Nat.succ_eq_add_one]; ring_nf <;> omega
+    | succ k =>
+      simp only [Nat.succ_sub_one]
+      ring_nf
+      omega
   have hU : Fintype.card (Additive Fˣ) = b-1 := by rw [Fintype.card_additive, Fintype.card_units]
   have hG : Fintype.card (Additive Eˣ) = M := by
     rw [Fintype.card_additive, Fintype.card_units, hsize, hM]
