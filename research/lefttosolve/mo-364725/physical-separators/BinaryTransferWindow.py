@@ -80,6 +80,39 @@ def main():
     print("normalized support", normalized)
     print("all integral cone identities and the full boundary composition verified")
 
+    # Check the full transfer-image construction on every binary window of this size.
+    rank_counts = [0] * 4
+    for mask in range(512):
+        side = {middle}
+        for i in range(3):
+            for j in range(3):
+                if not (mask >> (3*i+j)) & 1:
+                    side.add(ridges[i] | {external[j]})
+        columns = [tuple(sum(entry(r, chamber)*entry(chamber, h) for chamber in side)
+                         for r in ridges) for h in faces[6]]
+        pivots = {}
+        for column in columns:
+            support = [i for i, val in enumerate(column) if val]
+            if len(support) == 1:
+                i, = support
+                assert abs(column[i]) == 1
+                pivots[i] = column
+        residual = [i for i in range(3) if i not in pivots]
+        extra = next((c for c in columns if any(c[i] for i in residual)), None)
+        if extra:
+            j = next(i for i in residual if extra[i])
+            assert abs(extra[j]) == 1
+        for column in columns:
+            sign = column[j] * extra[j] if extra else 0
+            rest = [val - sign * (extra[i] if extra else 0)
+                    for i, val in enumerate(column)]
+            assert all(not rest[i] for i in residual)
+            assert all(column[i] == sign * (extra[i] if extra else 0) +
+                       sum(rest[t]*pivots[t][t]*pivots[t][i] for t in pivots)
+                       for i in range(3))
+        rank_counts[len(pivots) + int(extra is not None)] += 1
+    print("all 512 complete transfer images had actual unit bases; ranks 0..3", rank_counts)
+
 
 if __name__ == "__main__":
     main()
