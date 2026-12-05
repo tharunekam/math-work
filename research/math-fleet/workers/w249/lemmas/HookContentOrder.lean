@@ -100,7 +100,8 @@ theorem hcRight_normal (t : HCGrid) (a : Cell) :
     <;> omega
   by_cases hb : c = hcRight a
   · subst c
-    simp [hcNormal, hcSlideEdge, hcReplacePair, ha, hcRight]
+    have ne : (a.1,a.2+1) ≠ a := ha
+    simp [hcNormal, hcSlideEdge, hcReplacePair, ne, hcRight]
   · simp [hcNormal, hcSlideEdge, hcReplacePair, ha, hb]
 
 theorem hcDown_normal (t : HCGrid) (a : Cell) :
@@ -113,7 +114,8 @@ theorem hcDown_normal (t : HCGrid) (a : Cell) :
     <;> omega
   by_cases hb : c = hcDown a
   · subst c
-    simp [hcNormal, hcSlideEdge, hcReplacePair, ha, hcDown]
+    have ne : (a.1+1,a.2) ≠ a := ha
+    simp [hcNormal, hcSlideEdge, hcReplacePair, ne, hcDown]
     <;> omega
   · simp [hcNormal, hcSlideEdge, hcReplacePair, ha, hb]
 
