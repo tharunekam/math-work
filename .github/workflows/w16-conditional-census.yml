@@ -9,6 +9,7 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyLowPinBarrier.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyMaskCensus.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCloneCapacity.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTwinForest.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_conditional.py'
 permissions:
   contents: read
@@ -67,7 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           lean=$(cd formal && "$HOME/.elan/bin/elan" which lean)
-          for mod in BinaryFibers RamseyCriticalRows RamseyOppositeClique BinaryGraphCaps BinaryBent BinaryTripleException RamseySwitchRigidity RamseyLocalWalsh RamseyCliqueLocal RamseyConditionalCovariance RamseyChildCovariance RamseyConditionalTest RamseyCubeWalk RamseyCycleGap RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyHarris RamseyTwoClosures RamseyAnchorCylinder RamseySlicedDensity RamseyPairCylinder RamseyCliqueIndependence RamseyPropertyBCensus RamseyCliqueFamily RamseyActualConditional RamseyPinnedCliques RamseyPinnedOpposites RamseyPinnedFamily RamseyTwoPinBound RamseyPinnedCodegrees RamseyCliqueCovariance RamseyMatchingCensus RamseyFreeCliqueCovariance RamseyLowPinBarrier RamseyMaskCensus RamseySpliceTools RamseyBalancedSplit RamseyOppositeClones RamseyGeometricPinBarrier RamseyCloneWeights RamseyCloneCapacity; do
+          for mod in BinaryFibers RamseyCriticalRows RamseyOppositeClique BinaryGraphCaps BinaryBent BinaryTripleException RamseySwitchRigidity RamseyLocalWalsh RamseyCliqueLocal RamseyConditionalCovariance RamseyChildCovariance RamseyConditionalTest RamseyCubeWalk RamseyCycleGap RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyHarris RamseyTwoClosures RamseyAnchorCylinder RamseySlicedDensity RamseyPairCylinder RamseyCliqueIndependence RamseyPropertyBCensus RamseyCliqueFamily RamseyActualConditional RamseyPinnedCliques RamseyPinnedOpposites RamseyPinnedFamily RamseyTwoPinBound RamseyPinnedCodegrees RamseyCliqueCovariance RamseyMatchingCensus RamseyFreeCliqueCovariance RamseyLowPinBarrier RamseyMaskCensus RamseySpliceTools RamseyBalancedSplit RamseyOppositeClones RamseyGeometricPinBarrier RamseyCloneWeights RamseyCloneCapacity RamseyCloneIncidence RamseyCloneCyclic RamseyCloneGrowth RamseyTwinTree RamseyTwinRefine RamseyTwinForest; do
             cp "evidence/$PACKET/$mod.lean" build/
           done
           test "$(git -C prerequisite rev-parse HEAD)" = afe518111ea702c7d57beedf2217add50a3b6f80
