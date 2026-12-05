@@ -2,8 +2,9 @@ import Rule30Gap16Spacetime
 import Rule30Gap16Singleton
 
 /-! The exact first period-16 obstruction and its permanent 32-tick cycle
-in the singleton spacetime. G. P. J. W. Quint and Gemini first obtained
-this period doubling under a gate hypothesis in R30-20261109-a7e128. -/
+in the singleton spacetime. Proposition 1 of fractastical/morpholib already
+reported diagonal 87,867 and lock tick 117,324 by finite computation.
+Quint and Gemini also treated the conditional gate in R30-20261109-a7e128. -/
 
 namespace W51.Gap16Result
 
