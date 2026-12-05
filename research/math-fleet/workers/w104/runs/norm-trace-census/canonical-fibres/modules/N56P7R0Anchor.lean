@@ -1,0 +1,20 @@
+import PackedWitness
+namespace MathFleet.W104.OddFibres.N56P7R0
+open MathFleet.W23.A401119 MathFleet.W104.PackedWitness
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 300000
+def inputs : List Nat := [6050361109450156, 6050361109450157, 29956701422682035, 29956701422682034, 6028154456042020, 6028154456042021]
+def inverse : Nat → Nat
+  | 1 => 1
+  | 22361440118664 => 50590885149915337
+  | 22361440118665 => 63005582314458415
+  | 35756002304333206 => 47960044560505546
+  | 35756002304333207 => 54154027389869734
+  | 35768983345033758 => 1807442821418899
+  | 35768983345033759 => 1712104653059936
+  | _ => 0
+theorem model : packedPow 56 29278737992233761 2 57 72057594037927936 = 2 := by decide +kernel
+theorem original_row : rowCheck 56 29278737992233761 56 40567855779021824 134082328204242 inputs inverse = true := by decide +kernel
+#print axioms model
+#print axioms original_row
+end MathFleet.W104.OddFibres.N56P7R0
