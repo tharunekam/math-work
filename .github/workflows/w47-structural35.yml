@@ -1,0 +1,112 @@
+name: Verify the 35-prime structural Fibonacci covering search
+on:
+  push:
+    branches: [verification/w47-k35-structural]
+    paths: ['.github/workflows/w47-structural35.yml']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        parity: [0, 1]
+        three: [-1, 0, 1, 2]
+    env:
+      PARITY: ${{ matrix.parity }}
+      THREE: ${{ matrix.three }}
+    steps:
+      - name: Recover checked search sources by immutable Git object
+        run: |
+          set -euo pipefail
+          git init --quiet sources
+          git -C sources remote add origin https://github.com/tharunekam/math-work.git
+          git -C sources -c protocol.version=2 fetch --quiet --no-tags --depth=1 --filter=blob:none origin bc38d12915f9bd1b7b58bf05b86cb47b53e71d6c
+          git -C sources ls-tree -r FETCH_HEAD > tree-list
+          archive=$(awk -F '\t' '$1 ~ /1c662bc9dab8c4395415574fd6d6529bd8800f9a$/ {print $2;exit}' tree-list)
+          test -n "$archive"
+          git -C sources show "FETCH_HEAD:$archive" > programs.tar.gz
+          echo '18b5dfaca3d1f756a71fdfad9f652e7d657ffb01407a9773be22c6b910ad3d21  programs.tar.gz' | sha256sum --check
+          mkdir programs
+          tar -xzf programs.tar.gz -C programs
+      - name: Reconstruct and compare both original and structurally restricted matrix hashes
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import collections, hashlib, json, os
+          d=Path('programs/data'); source=json.loads((d/'periods-and-filters.json').read_text())
+          height=9_000_000_000_000_000_000
+          fib=[1,2]
+          while fib[-1]<height:
+              fib.append(fib[-1]+fib[-2])
+          p=int(os.environ['PARITY'])
+          shifts=sorted({s+t*t for s in fib for t in fib if s+t*t<=height and (s%2 or t%2) and (s+t*t)%2!=p})
+          n=len(shifts)
+          complete=[]; filtered=[]
+          for raw in sorted(source['periods'],key=int):
+              prime=int(raw)
+              groups=collections.defaultdict(list)
+              for i,v in enumerate(shifts):
+                  groups[v%prime].append(i)
+              take=sorted((a for a in groups.values() if len(a)>4), key=len, reverse=True)
+              if not take:
+                  continue
+              rows=[f'{prime} {len(take)}',*[' '.join(map(str,[len(a),*a])) for a in take]]
+              complete.append(rows)
+              if not source['periods'][raw]['excluded']:
+                  filtered.append(rows)
+          def text(rows):
+              return ('\n'.join([f'{n} 4 {len(rows)}',*[line for group in rows for line in group]])+'\n').encode()
+          meta=next(r for r in source['matrices'] if r['input']==f'ninewide-{p}.txt')
+          for key,rows in [('input_sha256',complete),('output_sha256',filtered)]:
+              output=text(rows)
+              actual=hashlib.sha256(output).hexdigest()
+              print(key,actual,flush=True)
+              assert actual==meta[key]
+          (d/f'ninewide-{p}.txt').write_bytes(text(filtered))
+          PY
+      - name: Compile and replay the small direct-enumeration reference
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -std=c++20 programs/structural-count.cpp -o structural-count
+          python programs/check-structural.py ./structural-count regression.json
+      - name: Exhaust every 5 and 7 class at this fixed parity and 3 class
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import concurrent.futures, hashlib, itertools, json, os, subprocess
+          p=int(os.environ['PARITY']);three=int(os.environ['THREE'])
+          d=Path('programs');out=Path('receipts');out.mkdir(exist_ok=True)
+          mat=(d/'data'/f'ninewide-{p}.txt').read_bytes()
+          profile=d/'data/period-profiles.txt'
+          sh=hashlib.sha256((d/'structural-count.cpp').read_bytes()).hexdigest()
+          assert sh=='740cfa83e01a30e8ef701b1416afa98a0b32df00be9a0c9bb134425dc5352ee0'
+          def solve(c):
+              v,s=c
+              z=subprocess.run(['./structural-count','35',str(three),str(v),str(profile),str(s)],input=mat,capture_output=True,check=True)
+              k,t,f,ok,nodes,cuts=map(int,z.stdout.split())
+              assert (k,t,f)==(35,three,v) and ok in (0,1) and nodes>0 and not z.stderr
+              r={'parity':p,'three':t,'five':v,'seven':s,'budget':k,'feasible':bool(ok),'nodes':nodes,'cuts':cuts,'matrix_sha256':hashlib.sha256(mat).hexdigest(),'profile_sha256':hashlib.sha256(profile.read_bytes()).hexdigest(),'solver_sha256':sh}
+              (out/f'{p}_{t}_{v}_{s}.json').write_text(json.dumps(r)+'\n')
+              print(p,t,v,s,ok,nodes,flush=True)
+          tasks=list(itertools.product(range(-1,5),range(-1,7)))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              list(pool.map(solve,tasks))
+          files=list(out.glob('*.json'))
+          assert len(files)==48
+          print('coverage',len(files),'positive',sum(json.loads(x.read_text())['feasible'] for x in files),flush=True)
+          PY
+      - name: Upload individual partition outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-k35-${{ matrix.parity }}-${{ matrix.three }}
+          path: |
+            receipts/*.json
+            regression.json
+          if-no-files-found: warn
