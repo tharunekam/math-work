@@ -287,6 +287,66 @@ $A>D+2$ gives the stated common exceptional set. If doubled moduli
 are used, take the dyadic range up to $4Q$ as well. Reduce $\rho$
 if necessary to have $\log(H/q)\asymp\log X$ in the progression sieve.
 
+### Removing the prime-factor-count restriction for almost all moduli
+
+For almost all $q\in(Q,2Q]$, uniformly for $Q\le X^\rho$, the full
+prime-factor count need not be bounded. In every supported class one
+still obtains $H/(q\,m^{o(1)})$ inputs, each having $m^{1-o(1)}$
+matched witnesses. The same exceptional set works for every compatible
+residue and parity and every allowed $H$ at the given $X$. For every
+fixed $\epsilon>0$, a stronger constant-order conclusion holds on at
+least $(1-\epsilon)Q$ moduli: $c_\epsilon m$ witnesses on
+$\delta_\epsilon H/q$ inputs with positive constants independent of $Q$.
+
+Here is the tail estimate for the periods used in both versions:
+$\sum_{p>Y}{1\over pP_p}\ll Y^{-1/3}.$
+In $P<p\le2P$, every prime whose Fibonacci-pair period is at most
+$P^{1/3}$ divides $\prod_{1\le j\le P^{1/3}}F_j$. The logarithm of
+this product is $O(P^{2/3})$, hence the number of such primes is
+$O(P^{2/3}/\log P)$. Their contribution is at most $O(P^{-1/3})$.
+For the others use $1/P_p<P^{-1/3}$ and $\sum_{P<p\le2P}1/p=O(1)$.
+Summation over dyadic $P$ gives the bound.
+
+Write $k_Y(q)$ for the number of distinct odd primes up to $Y$ in $q$.
+The proportion of $q\in(Q,2Q]$ divisible by $p\le2Q$ is at most
+$1/p+1/Q\le3/p$ (integer $Q$). Hence the respective averages of
+$k_Y(q)$ and $\sum_{p\mid q,p>Y}1/P_p$ are
+$O(\log\log Y)$ and $O(Y^{-1/3})$. Set $Y=\log m$ and
+$K=\lceil(\log\log Y)^2\rceil$. Markov's inequality removes at most
+$O(Q/\log\log Y+Q Y^{-1/6})$ moduli before both $k_Y(q)\le K$ and
+$\sum_{p\mid q,p>Y}1/P_p\le Y^{-1/6}$ hold. Add the exceptional
+set for the prime minorant. All these estimates are uniform in $Q$.
+
+For any supported residue, first impose the primes up to $Y$. The
+translated rectangle result gives at least $c m^2/B_K^2$ remaining
+pairs of the needed input parity. For fixed $t$ a larger prime $p$
+spoils at most $4(Cm/P_p+1)$ ordinary indices by Cassini on the
+full consecutive ordinary-index band. Summing all squared indices
+and large prime divisors removes at most
+$C m^2\left(Y^{-1/6}+{\omega(q)\over m}\right).$
+The factorial bound and $q\le2X^\rho$ give
+$\omega(q)/m=O(1/\log m)$. As $B_K^2=\exp(O((\log\log Y)^2))
+=Y^{o(1)}$, the large-prime losses are eventually less than half the
+small-prime lower bound. All counts are simultaneous in the forbidden
+target residues. The first moment and progression degree estimates
+therefore yield $\gg H/(q B_K^4)$ inputs with $\gg m/B_K^4$ matched
+witnesses. For fixed $Q$ the conclusion also follows from the
+unconditional polylogarithmic-modulus theorem above.
+
+For a prescribed $\epsilon$ instead take $Y$ fixed and
+$K=\lceil C_\epsilon\log\log Y\rceil$ with a sufficiently large
+$C_\epsilon$. The small-factor exception then has proportion
+$<\epsilon/3$. Choose $Y$ sufficiently large, depending only on
+$\epsilon$, so that the tail's mean $O(Y^{-1/3})$ times $B_K^2$ is
+much smaller than $\epsilon$. This is possible because
+$B_K^2=(\log Y)^{O_\epsilon(1)}$. Markov's inequality leaves
+at most $\epsilon Q/3$ tail exceptions while keeping the excluded
+pair count below one quarter of the small-prime first moment in
+pair space. The deterministic $\omega(q)/m$ contribution and the
+minorant exceptional proportion are eventually sufficiently small.
+Now $B_K$ is constant in $X$ and gives the asserted uniform positive
+constants on a proportion $1-\epsilon$ of the moduli.
+
 Alweiss and Luo, [Theorem 2.3](https://arxiv.org/pdf/1707.05437#page=8);
 Ford, [*Sieve methods lecture notes*](https://ford126.web.illinois.edu/sieve2023.pdf);
 Freyd's period bound, [proof](https://www.mathpages.com/home/kmath078/kmath078.htm).
