@@ -285,7 +285,7 @@ theorem exposed_eq_hull_vertices {E : Type*} [NormedAddCommGroup E] [NormedSpace
     intro x hx
     exact ⟨extremePoints_convexHull_subset (hF.isExtreme.extremePoints_subset_extremePoints hx),
       extremePoints_subset hx⟩
-  apply Set.Subset.antisymm _ (convexHull_min inter_subset_right hconv)
+  refine Set.Subset.antisymm ?_ (convexHull_min inter_subset_right hconv)
   exact (closure_convexHull_extremePoints hcomp hconv).symm.subset.trans <|
     closure_minimal (convexHull_mono hext)
       ((S.finite_toSet.subset inter_subset_left).isClosed_convexHull ℝ)
@@ -350,7 +350,7 @@ theorem exposed_vertexHull [FiniteDimensional ℝ E] (b : AffineBasis ι ℝ E)
   let F := L.toExposed P
   have hL (x : E) : L x = (∑ i ∈ t, b.coord i x) - ∑ i ∈ t, b.coord i 0 := by
     rw [← Finset.sum_sub_distrib]
-    simp only [L, ContinuousLinearMap.sum_apply]
+    simp only [L, _root_.sum_apply]
     apply Finset.sum_congr rfl
     intro i hi
     simpa only [vsub_eq_sub, sub_zero] using (b.coord i).linearMap_vsub x (0 : E)
@@ -397,7 +397,7 @@ theorem inter_vertexHull (b : AffineBasis ι ℝ E) (s t : Finset ι) :
     exact b.ind.range
   have hs : s.image b ⊆ S := Finset.image_subset_image (Finset.subset_univ s)
   have ht : t.image b ⊆ S := Finset.image_subset_image (Finset.subset_univ t)
-  simpa only [vertexHull, Finset.coe_inter, Finset.coe_image, Set.image_inter b.injective]
+  simpa only [vertexHull, Finset.coe_inter, Finset.coe_image, Set.image_inter b.ind.injective]
     using (hi.convexHull_inter hs ht).symm
 
 /-- Nonempty exposed faces of dimension k are spanned by exactly k+1 basis vertices. -/
@@ -421,8 +421,7 @@ def tetraFacet (b : AffineBasis (Fin 4) ℝ E) (i : Fin 4) : Set E :=
   vertexHull b (Finset.univ.erase i)
 
 private lemma three_vertices (i : Fin 4) : (Finset.univ.erase i).card = 3 := by
-  rw [Finset.card_erase_of_mem (Finset.mem_univ i)]
-  decide
+  simp [Finset.card_erase_of_mem (Finset.mem_univ i)]
 
 theorem mem_tetraFacet_vertex [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) ℝ E)
     (i j : Fin 4) : b j ∈ tetraFacet b i ↔ j ≠ i := by
@@ -656,8 +655,8 @@ theorem exists_facet_placement (a b c : E3) (a' b' z : E2)
   have ha : a ∈ S := subset_affineSpan ℝ _ (by simp)
   have hb : b ∈ S := subset_affineSpan ℝ _ (by simp)
   have hc : c ∈ S := subset_affineSpan ℝ _ (by simp)
-  let u : W := ⟨b - a, S.vsub_mem_direction hb ha⟩
-  let v : W := ⟨c - a, S.vsub_mem_direction hc ha⟩
+  let u : W := ⟨b - a, AffineSubspace.vsub_mem_direction (s := S) hb ha⟩
+  let v : W := ⟨c - a, AffineSubspace.vsub_mem_direction (s := S) hc ha⟩
   have hdim : Module.finrank ℝ W = 2 := by
     have h := (affineIndependent_iff_not_collinear_set.mpr hn).finrank_vectorSpan
       (n := 2) (by decide)
@@ -683,7 +682,7 @@ theorem exists_facet_placement (a b c : E3) (a' b' z : E2)
   let L : E3 →ₗ[ℝ] E2 := g.toLinearEquiv.toLinearMap.comp W.orthogonalProjectionOnto.toLinearMap
   have hL (w : W) : L w = g w := by
     change g (W.orthogonalProjectionOnto w) = g w
-    rw [W.orthogonalProjectionOnto_mem_subspace_eq_self]
+    simp only [Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
   let f : E3 →ᵃ[ℝ] E2 := AffineMap.mk' (fun x => L (x - a) + a') L a (by
     intro x
     simp)
@@ -693,7 +692,7 @@ theorem exists_facet_placement (a b c : E3) (a' b' z : E2)
   · change L (u : E3) + a' = b'
     rw [hL, hgu, sub_add_cancel]
   · intro x hx y hy
-    let w : W := ⟨x - y, S.vsub_mem_direction hx hy⟩
+    let w : W := ⟨x - y, AffineSubspace.vsub_mem_direction (s := S) hx hy⟩
     change dist (L (x - a) + a') (L (y - a) + a') = dist x y
     rw [dist_eq_norm, dist_eq_norm]
     have hsub : L (x - a) + a' - (L (y - a) + a') = L (x - y) := by
@@ -976,7 +975,7 @@ theorem side_agrees_on_hinge (b : AffineBasis (Fin 4) ℝ E3) (f : Fin 4 → E3 
   let t := (Finset.univ.erase i) ∩ (Finset.univ.erase (3 : Fin 4))
   have hface : tetraFacet b i ∩ tetraFacet b 3 = vertexHull b t := inter_vertexHull b _ _
   rw [hface]
-  apply Set.EqOn.mono _ (convexHull_subset_affineSpan _)
+  apply Set.EqOn.mono (convexHull_subset_affineSpan _)
   apply AffineMap.eqOn_affineSpan
   rintro x ⟨k, hk, rfl⟩
   have h : k ≠ i ∧ k ≠ 3 := by simpa [t] using hk
