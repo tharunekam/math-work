@@ -44,7 +44,7 @@ theorem admissibleTour_congr {k : Nat} (w w' : Nat → Nat → ℝ) (t : List Na
 theorem effectiveWeight_agree (n : Nat) (w : Nat → Nat → ℝ) (i j : Nat) (hi : i<n) (hj : j<n) :
     effectiveWeight n w i j = undirected w i j :=
   undirected_agree_on_range (inputWeight n w) w
-    (fun a b ha hb => if_pos ⟨ha,hb⟩) i j hi hj
+    (fun _ _ ha hb => if_pos ⟨ha,hb⟩) i j hi hj
 
 theorem effectivePath_iff (n : Nat) (w : Nat → Nat → ℝ) (t : List Nat) :
     admissiblePath n (effectiveWeight n w) t ↔ admissiblePath n (undirected w) t :=

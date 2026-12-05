@@ -13,7 +13,7 @@ def outputOrder (n : Nat) (s : Registers) : List Nat := (List.range n).map s.nat
 /-- The physical machine obligation uses the clipped input supplied by the statement and the
 exact output order at the first halt address. The same cap restricts every oracle call. -/
 def FinishedTrace (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeOracle) : Prop :=
-  ∃ ticks (done : Registers),
+  ∃ (ticks : Nat) (done : Registers),
     W254.Exec (program tour) (inputWeight n w) o ((n+1)^7) ticks (initialRegisters n) done ∧
     ticks≤W254.programBound n ∧ done.pc=217 ∧
     goalFor tour n (effectiveWeight n w) (outputOrder n done)
