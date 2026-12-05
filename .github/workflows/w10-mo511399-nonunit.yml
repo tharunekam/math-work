@@ -53,7 +53,7 @@ jobs:
           python3 "$PACKET/nonunit/shard.py" "$FIRST" "$LAST" 1024 32768 100000000000 ./census output --workers 2
       - name: Save per-slope complete and partial computational receipts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: mo511399-nonunit-${{ matrix.first }}-${{ matrix.last }}-${{ github.sha }}
           path: output/
