@@ -1,0 +1,74 @@
+name: Authenticate the four original W140 official checker archives
+on:
+  push:
+    branches: [research/math-fleet/w140]
+    paths: [.github/workflows/w140-originals-47511477286.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PACKET: research/math-fleet/workers/w140/alternatives/forced-orientations
+      SOURCE: f9bf164a43dabba61db7db5a9f5be865c141c442
+      BASE: 995ef16d79e11885e7612a7cbc0577ebd8cf9e78
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w140/alternatives/forced-orientations
+      - name: Download the original archive bytes and independently compare every verdict
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p authenticated packet
+          cp -R "evidence/$PACKET/proofs" "evidence/$PACKET/reductions" packet/
+          while read -r label job artifact digest file; do
+            dir="authenticated/$label"
+            mkdir -p "$dir"
+            curl -fsSL --retry 3 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "$dir/original.zip"
+            printf '%s  %s\n' "$digest" "$dir/original.zip" | sha256sum -c -
+            original="evidence/$PACKET/verification/working-47511477286/$label/verdict.json"
+            unzip -p "$dir/original.zip" verdict.json > "$dir/verdict.json"
+            cmp "$original" "$dir/verdict.json"
+            jq 'del(.verdict, .reason, .log)' "$original" > "packet/$(basename "$file" .lean).lint.json"
+            python3 "evidence/$PACKET/reproduce/verify_receipt.py" "$dir/original.zip" "$digest" \
+              --run 47511477286 --job "$job" --artifact "$artifact" --worker "$SOURCE" \
+              --canonical "$BASE" --packet packet > "$dir/authenticated.json"
+            jq -e --arg file "$file" '.file == $file and .checker_exit == 0 and .verdict == "accepted" and .warnings_or_errors == []' "$dir/authenticated.json" >/dev/null
+          done <<'RECEIPTS'
+          joined-chains 145647494774 15931078813 f26e061f1821ac13d273347b31e14acebd248a00783f9e4951cbe92385b3c4d1 proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.R1.H3.lean
+          reduction 145647494904 15931826881 a879866cc73389f79f7989cf91e119cca09d6423fc7b53504569129d99c1c5a7 reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.R1.lean
+          forced 145647495006 15933010280 50135a1e9e02a58d92c6bedaf2e162e1d99514f5f091549f476e02c5e145c309 proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.R1.H1.lean
+          second-orientation 145647495051 15932393216 65fad9a1f3696a4ae545cf831842ae2331e1e51ee062caa80033a31b3352ba2a proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.R1.H2.lean
+          RECEIPTS
+      - name: Preserve authentic original ZIPs and their receipts on the worker branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w140
+          destination="$PACKET/verification/working-47511477286"
+          git -C evidence config user.name 'github-actions[bot]'
+          git -C evidence config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git -C evidence fetch --no-tags --depth=1 origin "refs/heads/$branch"
+            git -C evidence reset --hard FETCH_HEAD
+            for part in joined-chains reduction forced second-orientation; do
+              mkdir -p "evidence/$destination/$part"
+              for member in original.zip verdict.json authenticated.json; do
+                to="evidence/$destination/$part/$member"
+                if [[ -f "$to" ]]; then cmp "$to" "authenticated/$part/$member"; else cp "authenticated/$part/$member" "$to"; fi
+              done
+            done
+            git -C evidence add -- "$destination"
+            if git -C evidence diff --cached --quiet; then exit 0; fi
+            git -C evidence commit -m 'W140 Erdos107: preserve four authenticated official ZIPs and all original checker streams (0 sorry)'
+            if git -C evidence push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+          done
+          exit 1
