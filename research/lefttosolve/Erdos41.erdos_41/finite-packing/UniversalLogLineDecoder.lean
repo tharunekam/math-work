@@ -41,7 +41,7 @@ theorem decoder_identity : normalize decoded = [0,1] := by decide +kernel
 universe u
 variable {K : Type u} [Field K]
 
-private theorem compose_eval (x : K) (q p : Poly) :
+theorem compose_eval (x : K) (q p : Poly) :
     atPoint x (compose q p) = atPoint (atPoint x q) p := by
   induction p with
   | nil => rfl
@@ -49,13 +49,13 @@ private theorem compose_eval (x : K) (q p : Poly) :
     simp only [compose, at_add, at_mul, ih, atPoint, Semiring.mul_zero,
       Semiring.add_zero]
 
-private theorem base_eval (B : Base K) {z : K} (hz : B.Mem z) (p : Poly) :
+theorem base_eval (B : Base K) {z : K} (hz : B.Mem z) (p : Poly) :
     B.Mem (atPoint z p) := by
   induction p with
   | nil => exact B.zero
   | cons a p ih => exact B.add (B.integer a) (B.mul hz ih)
 
-private theorem parameter_eq (x : K) :
+theorem parameter_eq (x : K) :
     atPoint x parameter = atPoint x (geometric 4) - 1 := by
   change (↑(0:Int):K) + x*((↑(1:Int):K)+x*((↑(1:Int):K)+x*((↑(1:Int):K)+x*0))) =
     ((↑(1:Int):K)+x*((↑(1:Int):K)+x*((↑(1:Int):K)+x*((↑(1:Int):K)+x*0))))-1

@@ -29,6 +29,7 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/SymmetricTripleSpectrum.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/UniversalLogLineDecoder.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/FiveLogLineArithmetic.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/FiveLogLineField.lean
 permissions:
   contents: write
 concurrency:
@@ -83,6 +84,7 @@ jobs:
               'BosePolynomialEvaluation': ['BoseFourPointIdentity'],
               'UniversalLogLineDecoder': ['BoseDegreeBase','BosePolynomialEvaluation'],
               'FiveLogLineArithmetic': ['UniversalLogLineDecoder'],
+              'FiveLogLineField': ['FiveLogLineArithmetic'],
               'BosePowerRemainder': ['BoseQuarticReduction','BosePolynomialEvaluation'],
               'BoseFieldMinors': ['BosePowerRemainder'],
               'BoseFourPointUniversalRoot': ['BoseFourPointIdentity'],
