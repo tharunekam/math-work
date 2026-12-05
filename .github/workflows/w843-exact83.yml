@@ -6,6 +6,8 @@ on:
       - '.github/workflows/w843-exact83.yml'
       - 'research/math-fleet/workers/w843/finite-next/certificate83.json'
       - 'research/math-fleet/workers/w843/finite-next/witness83.json'
+      - 'research/math-fleet/workers/w843/late-primes/Fractional83.lean'
+      - 'research/math-fleet/workers/w843/late-primes/FractionalGap83.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -87,6 +89,19 @@ jobs:
           (cd "$gen" && LC_ALL=C shasum -a 256 *.lean modules.txt) > "$report/generated83.sha256"
           cp -a "$gen" "$report/sources"
           lake env python3 -I "$src/check.py" "$gen" "$obj" "$report"
+          late="$PWD/../evidence/research/math-fleet/workers/w843/late-primes"
+          lake env python3 - "$late" "$gen" "$obj" "$report" <<'PY'
+          import os, pathlib, runpy, shutil, sys
+          late,source,objects,report=map(pathlib.Path,sys.argv[1:])
+          env=dict(os.environ)
+          env["LEAN_PATH"]=os.pathsep.join([str(objects),env.get("LEAN_PATH","")])
+          compile_module=runpy.run_path(str(late/"admissible-transfer"/"check.py"))["compile_module"]
+          for name,theorems in [("Fractional83",["residues_valid","prime_budget","every_site"]),
+                  ("FractionalGap83",["strict_fractional_integrality_gap"])]:
+              shutil.copyfile(late/(name+".lean"),source/(name+".lean"))
+              compile_module(name,source,objects,report,env,
+                  ["Fleet687.Fractional83."+t for t in theorems])
+          PY
       - name: Archive source, immutable commit and kernel output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

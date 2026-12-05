@@ -19,10 +19,11 @@ def main():
     kit = worker / "finite-next"
     subprocess.run([sys.executable, "-I", str(kit / "export.py"), str(kit / "certificate67.json"),
                     str(kit / "verified67.json"), str(dest)], check=True)
-    for path in (worker / "late-primes/FourSiteObstruction.lean", worker / "exact61/IntegerWitness61.lean"):
+    for path in (worker / "late-primes/FourSiteObstruction.lean", worker / "exact61/IntegerWitness61.lean", worker / "late-primes/Fractional83.lean"):
         shutil.copyfile(path, dest / path.name)
     modules = [
         ("IntegerWitness61", "Exact61", ["integer_cover_131"]),
+        ("Fractional83", "Fractional83", ["residues_valid","prime_budget","every_site"]),
         ("FourSiteObstruction", "Obstruction", ["uncovered_in_four", "all_deletions_covered", "individual_pairs"]),
         ("WeightedCover", "Weighted", ["leafOK_of_bucketOK", "blockedFromPrimes_of_leaf", "blockedFromPrimes_of_all_residues"]),
         ("Spec67", "Exact67", []),
