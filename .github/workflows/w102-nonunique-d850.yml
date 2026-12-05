@@ -1,0 +1,70 @@
+name: W102 nonunique D850 conditional host census
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/double-projection/requests/nonunique-d850-upper-v1.json
+permissions:
+  contents: write
+concurrency:
+  group: w102-d850-nonunique-upper-112
+  cancel-in-progress: false
+jobs:
+  upper:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, '[W102 D850 nonunique] ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      WORKER_BRANCH: research/math-fleet/w102
+      SCIENCE_SHA: b0332b6b0689902aff473858d7d212bcdc77a89c
+      SHORT_DOMAIN: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+      OPERATOR: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/double-projection/coordinate-upper-112.py
+      REQUEST: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/double-projection/requests/nonunique-d850-upper-v1.json
+      NODE_OPTIONS: --max-old-space-size=368 --max-semi-space-size=2
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - name: Check out triggering research request
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: operation
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/double-projection
+      - name: Validate authorized request and publishing code
+        working-directory: operation
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_REF" = "refs/heads/$WORKER_BRANCH"
+          echo "097760d134b88b1719a41e496e61d7b9288965c4052edee31932f760d8a546c5  $REQUEST" | sha256sum -c -
+          echo "65ad2cabe741fcd2e6b0664f556e3aa99fdf3834a59acaebcc82c8387961703b  $OPERATOR" | sha256sum -c -
+      - name: Check out pinned mathematical source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: science
+          ref: b0332b6b0689902aff473858d7d212bcdc77a89c
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/native-pair-census/pencil-41
+      - name: Reconstruct the two original incidence ledgers and 529 host census
+        run: |
+          set -euo pipefail
+          test "$(git -C science rev-parse HEAD)" = "$SCIENCE_SHA"
+          python3 -m venv "$RUNNER_TEMP/w102-python"
+          py="$RUNNER_TEMP/w102-python/bin/python"
+          "$py" -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.2.6
+          echo "PYTHON=$py" >> "$GITHUB_ENV"
+          unit="$GITHUB_WORKSPACE/science/$SHORT_DOMAIN"
+          "$py" "$unit/replay-signed850-hosts.py" --work "$RUNNER_TEMP/cold"
+          "$py" "$unit/double-projection/prepare-double-projection.py" "$RUNNER_TEMP/cold" "$unit" "$RUNNER_TEMP/prepared"
+          g++ -std=c++17 -O2 "$unit/double-projection/project-double-incidences.cpp" -o "$RUNNER_TEMP/projector"
+          g++ -std=c++17 -O2 "$unit/double-projection/scan-projected-triples.cpp" -o "$RUNNER_TEMP/triples"
+      - name: Screen 112 individually identified rows and preserve each checked result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: operation
+        run: |
+          set -euo pipefail
+          "$PYTHON" "$OPERATOR" "$GITHUB_WORKSPACE/science" "$REQUEST" "$RUNNER_TEMP/prepared" "$RUNNER_TEMP/projector" "$RUNNER_TEMP/triples" "$RUNNER_TEMP/cold" "$RUNNER_TEMP/checkpoints"
