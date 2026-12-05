@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/w112-small-cover.yml
       - research/math-fleet/workers/w112/PrivateCover.lean
+      - research/math-fleet/workers/w112/gen2/BinarySecondWeight.lean
+      - research/math-fleet/workers/w112/gen2/SecondWeightBound.lean
       - research/math-fleet/workers/w112/gen2/SecondWeightInterface.lean
       - research/math-fleet/workers/w112/gen2/SecondWeightApplication.lean
       - research/math-fleet/workers/w112/gen2/QuadraticLower.lean
@@ -105,7 +107,7 @@ jobs:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
           dependencies={
             "SignedColumnBasis":[],"RelativeChains":[],"OddCofaceCount":[],"ExteriorCut":[],
-            "SecondWeightInterface":["OddCofaceCount"],"TwoMissingRidges":[],"QuantitativeLower":["TwoMissingRidges"],"QuadraticLower":["QuantitativeLower"],"MaximalObstruction":["QuantitativeLower","OddCofaceCount"],
+            "SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"TwoMissingRidges":[],"QuantitativeLower":["TwoMissingRidges"],"QuadraticLower":["QuantitativeLower"],"MaximalObstruction":["QuantitativeLower","OddCofaceCount"],
             "MinimalPresentation":["RelativeChains"],"CoverChains":["RelativeChains"],
             "SharedCoface":["CoverChains"],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],
             "CoverProjection":["SignedColumnBasis","CoverChains"],"CoverAssembly":["CoverProjection","SelectFacets"],
@@ -113,9 +115,11 @@ jobs:
             "PrivateCover":["CoverAssembly","OddCofaceCount"],"OrderedCover":["CoverAssembly","RidgeTransport"],
             "SmallCover":["RidgeTransport","PrivateCover"],"LocalCover":["OrderedCover","OddCofaceCount"],
             "CentralCover":["OrderedCover"],"CoverBound":["SmallCover","CentralCover","CommonApex","MinimalPresentation"],
-            "SecondWeightApplication":["SecondWeightInterface","CoverBound","TwoStar","MaximalObstruction"]}
-          under_gen2={"QuadraticLower","SecondWeightInterface","SecondWeightApplication","MaximalObstruction","TwoStar","SharedCoface","ExteriorCut","RidgeTransport","SmallCover","OrderedCover","LocalCover","CentralCover","CoverBound"}
+            "SecondWeightApplication":["SecondWeightInterface","CoverBound","TwoStar","MaximalObstruction"],
+            "SecondWeightBound":["BinarySecondWeight","SecondWeightApplication"]}
+          under_gen2={"BinarySecondWeight","SecondWeightBound","QuadraticLower","SecondWeightInterface","SecondWeightApplication","MaximalObstruction","TwoStar","SharedCoface","ExteriorCut","RidgeTransport","SmallCover","OrderedCover","LocalCover","CentralCover","CoverBound"}
           exports={
+            "BinarySecondWeight":["classification"],"SecondWeightBound":["registered_extension_of_second_weight_bound"],
             "QuadraticLower":["all_exterior_pairs_bad","extend_lower_of_no_bad_pair_star","extend_lower_of_binomial_bound","missing_ridge_bound_of_bad_pair_star","extend_lower_of_missing_ridge_count"],
             "SecondWeightApplication":["registered_extension_of_second_weight"],
             "MaximalObstruction":["odd_singleton_star","extension_or_odd_obstruction","extension_of_no_bad_coboundary"],
@@ -133,7 +137,7 @@ jobs:
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
-          info["declarations"]=["W112."+("SecondWeight" if m=="SecondWeightApplication" else m)+"."+n for m in exports for n in exports[m]]
+          info["declarations"]=["W112."+("SecondWeight" if m in {"SecondWeightApplication","SecondWeightBound"} else m)+"."+n for m in exports for n in exports[m]]
           checked=info["checked"]={}
           try:
               if call("canonical",["lake","build","OMAReductions.R_mo_364725_R2"]):raise SystemExit(1)
@@ -143,7 +147,7 @@ jobs:
                   if call(m,["lake","env","lean","-DwarningAsError=true","-o",".lake/build/lib/lean/"+m+".olean",m+".lean"]):
                       checked[m]="compile-failed"; continue
                   checked[m]="passed"
-                  names=["W112."+("SecondWeight" if m=="SecondWeightApplication" else m)+"."+n for n in exports.get(m,[])]
+                  names=["W112."+("SecondWeight" if m in {"SecondWeightApplication","SecondWeightBound"} else m)+"."+n for n in exports.get(m,[])]
                   if not names:continue
                   Path("formal/Audit.lean").write_text("import "+m+"\n"+"".join("#print axioms _root_."+n+"\n" for n in names))
                   if call(m+"-axioms",["lake","env","lean","-DwarningAsError=true","Audit.lean"]):
@@ -199,7 +203,7 @@ jobs:
           with (dest/"checker.zip").open("wb") as out:subprocess.run(["gh","api",base+f"artifacts/{a['id']}/zip"],stdout=out,check=True)
           raw=(dest/"checker.zip").read_bytes();hash_=hashlib.sha256(raw).hexdigest()
           assert len(raw)==a["size_in_bytes"] and "sha256:"+hash_==a["digest"]
-          modules={"canonical","QuadraticLower","SecondWeightInterface","SecondWeightApplication","TwoMissingRidges","QuantitativeLower","MaximalObstruction","TwoStar","SharedCoface","SignedColumnBasis","RelativeChains","OddCofaceCount","ExteriorCut","MinimalPresentation","CoverChains",
+          modules={"canonical","BinarySecondWeight","SecondWeightBound","QuadraticLower","SecondWeightInterface","SecondWeightApplication","TwoMissingRidges","QuantitativeLower","MaximalObstruction","TwoStar","SharedCoface","SignedColumnBasis","RelativeChains","OddCofaceCount","ExteriorCut","MinimalPresentation","CoverChains",
               "CompletionBasis","SelectFacets","CoverProjection","CoverAssembly","CommonApex","RidgeTransport","PrivateCover",
               "OrderedCover","SmallCover","LocalCover","CentralCover","CoverBound"}
           allowed={"receipt.json","lean-version.txt","cache.log"} | {m+a+"."+c+".log" for m in modules for a in ["","-axioms"] for c in ["stdout","stderr"]}
