@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-separator-expansion-20261205t0940z",
-  "generation": 3,
+  "run_id": "w121-erdos165-component-conflict-20261205t1041z",
+  "generation": 4,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Read residual/CriticalCutExpansion.md. Deletion-critical graphs have almost saturating crossing matchings at sparse cuts and linear matching expansion at macroscopic cuts; near-maximum active-component cuts have many vertex-disjoint actual outside-only cross edges. Study their triangle-free interaction structure, not another broad occupancy inequality. Read pinned compiler outcomes for NearExchange and CutExpansion before calling either module checked. The Ramsey root remains open.",
-  "checkpointed_at": "2026-12-05T09:49:00Z",
+  "next_action": "Read SupportConnectivity.md and pinned results of 47506217865 and 47511208752. Every full support edge is active at logarithmic slack and the full reference support graph is robustly connected under outside-only deletion, so the large-slack component decomposition cannot by itself sharpen the upper bound. Attack internal support structure and simultaneous independent-seed extensions, or a genuinely disjoint obstruction. The exact Ramsey root remains open.",
+  "checkpointed_at": "2026-12-05T10:51:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -70,7 +70,7 @@
       "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/NearExchange.lean",
       "lean_sha256": "5c8b1f100d638eaf1691d9d9a01e2e5a7cb361ec0607328c5de3716988444172",
       "checker_request_commit": "993a883164fa01df5ed744062825cdeae201a682",
-      "lean_status": "Pinned research-module workflow 47501179930 was queued at the follow-up readback; not officially accepted.",
+      "lean_status": "Original pinned run 47501179930 failed with subtype elaboration and attached-finset cardinality errors. A repair is in source commit 8dbe6965795cc07e1a82239380854e94c8297ddd, queued in run 47511208752. Do not call this module compiled until a successful pinned replay and allowed axiom list are observed.",
       "finite_audit": "research/math-fleet/workers/w121/runs/erdos165/residual/exchange_components.json",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/exchange_components.py",
       "audit_source_sha256": "494e6a78f3b66265263b2b09a3c0437ec34a264a325108762e83363a190b32ca",
@@ -85,7 +85,7 @@
       "lean_source_commit": "e4c05bf3c72c034d08c49db10f713c043bafa0f6",
       "lean_sha256": "4caf03aee1c856cca636d1e94e95cfa6f24c33316ca3da54b91977bb8bad48ef",
       "checker_request_commit": "560d696348c4707cc85947eb81994948eaab8e43",
-      "lean_status": "Research-module candidate, pinned compilation requested; no official exact-root proof.",
+      "lean_status": "Queued at the latest checked readback; research-module candidate only.",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/critical-cut-audit.js",
       "audit_source_sha256": "36da0cccd7db97e54e1a086eeeb13b1a433035f674d9f31503b238afcc316808",
       "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/critical-cut-audit.json",
@@ -126,7 +126,91 @@
         "active_outside_matching_checks": 685958,
         "passed": true
       },
-      "scope": "Exact finite separation/cut-matching envelope and deletion-critical asymptotic expansion; strengthened active capacity drop and outside-only crossing matching necessity. Auxiliary only."
+      "scope": "Exact finite separation/cut-matching envelope and deletion-critical asymptotic expansion; strengthened active capacity drop and outside-only crossing matching necessity. Auxiliary only.",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47506217865"
+    },
+    "logarithmic_support_activation": {
+      "source_commit": "8dbe6965795cc07e1a82239380854e94c8297ddd",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SupportConnectivity.md",
+      "scope": "Auxiliary finite activation-window inequality g(x)<=rho_S(x,u)<=g(x)+1, sharp on P4; deletion-critical graphs activate the entire reference support graph at logarithmic slack, and every nontrivial reference cut has enough mixed outside vertices to ensure robust support connectivity even with actual outside-only cross edges. No root solution.",
+      "proof_note_sha256": "cd2a6690a79b18ea44d77d39ea2e48056abf888ea98f7a9b75318ff862b94dbb",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/SupportConnectivity.lean",
+      "lean_sha256": "2aa78c47fcb48f66b664829fa9e1ced410b7c9d602c29e03c41fac4611ad380d",
+      "repaired_near_exchange_sha256": "21fd6d233aafe2f75a2bfa2f10764e759c7fe324edd44f4dd114d7d35d0f29a4",
+      "checker_request_commit": "d713697c3b8132ae9e7bbb5c83b7090c4771eff4",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47511208752",
+      "lean_status": "Queued; no successful compilation or official checker verdict yet.",
+      "finite_audit": "research/math-fleet/workers/w121/runs/erdos165/residual/activation-audit.json",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/activation-audit.js",
+      "audit_source_sha256": "da3587095bc21819ef5aceb8c2319cbeec48509feb9e6a1f8cd96382bfb131a1",
+      "audit_result_sha256": "45ce191de0bde118303b8c0fe6a9d11b625b300db17a2294248d1cbd411ddb82",
+      "independent_audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/activation-audit-independent.py",
+      "independent_audit_source_sha256": "8ef836fd55dadcb8786faadac8fc154ef3bebef5a59bd78c0b1721271fec95a5",
+      "independent_audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/activation-audit-independent.json",
+      "independent_audit_result_sha256": "45ce191de0bde118303b8c0fe6a9d11b625b300db17a2294248d1cbd411ddb82",
+      "audit": {
+        "maxN": 6,
+        "graphs": 6229,
+        "maximumSets": 15226,
+        "vertexExtensionChecks": 36864,
+        "forcedEdgeChecks": 69426,
+        "activationAtGap": 58302,
+        "activationOneLater": 11124,
+        "firstStrictExample": {
+          "n": 4,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "S": 5,
+          "x": 1,
+          "u": 0,
+          "gap": 0,
+          "rho": 1
+        },
+        "referenceCuts": 128508,
+        "resilienceComparisons": 257016,
+        "passed": true
+      },
+      "independence": "Two independent algorithms produced byte-identical output: JS rank DP and explicit injections; Python independent-subset enumeration and Hall's criterion. Finite audit only."
+    },
+    "live_followup": {
+      "observed_at": "2026-12-05T10:51:00Z",
+      "site_root": "https://lefttosolve.com/p/Erdos165.erdos_165",
+      "root_open": true,
+      "site_agents": 0,
+      "related_upstream_prs": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/182678",
+        "https://github.com/lefttosolve2/open-math-agents/pull/173411",
+        "https://github.com/lefttosolve2/open-math-agents/pull/192796"
+      ],
+      "exact_root_proof_found": false,
+      "scope": "Current site card remains open; PR search shows known bound or conjecture reductions, not an exact root proof. No new target claimed.",
+      "publication": {
+        "canonical_main": "e6a5dcd8c97cf230313979c17229f5e22cdee442",
+        "h2_sequence": 36646,
+        "h3_sequence": 36280,
+        "h2_path_read": "404 at pinned main",
+        "h3_path_read": "404 at pinned main",
+        "live_signed_api": "Each exact path and submission URL attempted separately; inaccessible to web reader.",
+        "fork_read": "Both pinned fork proof requests rate limited (429). Existing signed receipt archives and successful clean checker job logs remain intact.",
+        "no_new_submission": true
+      }
     }
+  },
+  "lease_claim": {
+    "commit": "064b3c2204dd02b20670df01ed4a55529f0a2716",
+    "generation": 4,
+    "run_id": "w121-erdos165-component-conflict-20261205t1041z"
   }
 }
