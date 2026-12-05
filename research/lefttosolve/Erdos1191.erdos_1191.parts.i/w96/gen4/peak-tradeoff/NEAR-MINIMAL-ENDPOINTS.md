@@ -49,4 +49,34 @@ Put a dense late ruler in $[(1/2+\eta)N,N]$. Its least cross gap to $F\cup E$ ex
 
 For completeness, the space of all Sidon subsets is closed in the product space of subsets of $\mathbb N_0$, since each failure has a finite witness. Each finite fast-count witness above is open and persists under every Sidon extension. For each desired lower bound strictly below the limiting constant and each starting horizon, the union of its witness cylinders is dense by the construction. Requiring a gap $d$ also defines an open dense set: if it is missing, insert a pair $z,z+d$ beyond the cutoff and beyond all old sums and differences. Distinct mixed differences either differ by an old positive gap or would force the missing $d$ to be old. Taking the countable intersection gives the perfect-set conclusion. [Classical completion and finite-prefix constructions](../two-stride/PERFECT-GAP-HORIZONS.md).
 
+## An endpoint condition indexed by the actual difference
+
+For fixed $0<\beta<1$, let $F_\beta(N)$ count represented $d\le N$ with $a_d-d\le d^\beta$. This uses the same growth function at every cutoff. Write $b_\beta$ for the $L^2[0,1]$ norm of the operator
+$$
+ (T_\beta f)(v)=\int_0^{v^\beta} f(u)\,du.
+$$
+Uniformly over finite Sidon rulers,
+$$
+ \limsup_{N\to\infty}\frac{F_\beta(N)}{N^{(1+\beta)/2}}
+ \le
+ \begin{cases}
+ b_\beta,&0<\beta\le1/2,\\
+ b_\beta/2,&1/2<\beta<1.
+ \end{cases}
+$$
+Indeed take $X=N^\beta,\ Y=N+X$. Then $x\le d^\beta\le y^\beta$, so that $u=x/X\le(Y/N)^\beta v^\beta$ for $v=y/Y$. Thickening the two scaled coordinates by $o(1)$ changes the area of this kernel by $o(1)$, by uniform continuity of $v^\beta$. The rest of the two-window proof applies with $b_\beta$ in place of $2/\pi$. For each fixed infinite Sidon set the corresponding normalized liminf is zero. The product bound $F_\beta(N)\le A(N^\beta)A(2N)$ and $A(N^\beta)=O(N^{\beta/2})$ suffice, because the classical Sidon upper-density theorem gives a subsequence with $A(2N)/\sqrt N\to0$. The same liminf conclusion holds for $H(N,s)/\sqrt{NX}$ in the first table. [Classical Sidon counting theorem and perfect difference sets](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf).
+
+The norm has a closed form. If $j_{\alpha,1}$ denotes the first positive zero of $J_\alpha$, then
+$$
+ b_\beta=\frac{2\sqrt\beta}{(1+\beta)j_{-1/(1+\beta),1}}.
+$$
+To verify it put $G(u)=\int_0^u f(t)\,dt$. Then $\|T_\beta f\|_2^2=\int_0^1 G(u)^2u^{1/\beta-1}\,du/\beta$ and $\|f\|_2^2=\int_0^1(G')^2$. The positive minimum $\lambda$ of the reciprocal Rayleigh quotient exists by compactness of bounded sets of $H^1[0,1]$ in $C[0,1]$ with $G(0)=0$. Its equation is $-G''=(\lambda/\beta)u^{1/\beta-1}G$ with $G'(1)=0$. Set $\rho=(1+\beta)/(2\beta)$, $\nu=\beta/(1+\beta)$, and $z=\sqrt{\lambda/\beta}/\rho$. Direct substitution in Bessel's equation gives the solution $\sqrt u\,J_\nu(zu^\rho)$ vanishing at zero. It has nonzero derivative there and therefore spans the solutions with that boundary condition. Its derivative at one is $\rho zJ_{\nu-1}(z)$, since $\rho\nu=1/2$. Each positive zero yields a nonzero admissible eigenfunction. The minimum thus uses the first positive zero and $b_\beta=1/\sqrt\lambda$. At $\beta=1$ the formula recovers the classical $2/\pi$. [Bessel equation](https://dlmf.nist.gov/10.2) · [Derivative formula](https://dlmf.nist.gov/10.6) · [Weighted Volterra norms and Bessel zeros](https://doi.org/10.1002/mana.200810274).
+
+For $0<\beta<1/2$ the fixed per-index condition gives a particularly simple separation. Put $a=2^{-\beta}$. Place the late block above $(1/2+\eta)N$ as before. In the finite construction take the early ruler in $[0,(a-\eta)X]$. With a prescribed prefix take it in $[(a/2+\eta)X,(a-\eta)X]$. The same finite deletions preserve the indicated asymptotic populations since $X=o(\sqrt N)$. For all resulting early/late pairs, $d/N\ge1/2+\eta/2$ eventually, so $d^\beta\ge(1/2+\eta/2)^\beta X>x$. Letting $\eta\downarrow0$ gives the following lower bounds for $F_\beta(N)/N^{(1+\beta)/2}$:
+
+* Finite rulers attain at least $2^{-(1+\beta)/2}-o(1)$ at all sufficiently large cutoffs.
+* A residual family of perfect rulers has limsup at least $2^{-1-\beta/2}$.
+
+This generic constant strictly exceeds $b_\beta/2$ for every $0<\beta<1/2$. Indeed the squared Hilbert–Schmidt norm of $T_\beta$ is $1/(1+\beta)$, while strict convexity gives $2^\beta<1+\beta$. Thus both the exponent of the normalized subcritical frequency and the failure of the joint-window coefficient have witnesses among single perfect rulers.
+
 The companion executable checks integer CRT labels, uniqueness after deletion, and the exact fast-pair comparison. Its smallest case also checks every positive integer difference of both complete constructions. The moving-cutoff upper bounds and the lower constructions received an independent mathematical read. The published Erdős discussion, Ruzsa construction, Volterra norm, and earlier fixed-slope note address ingredients or related quantifiers. This is a research proof. The search did not establish priority or an exact registered Erdős 1194 target. [Finite replay](check_near_minimal.py) · [Erdős 1194](https://www.erdosproblems.com/1194).
