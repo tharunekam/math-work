@@ -75,7 +75,7 @@ theorem no_extension :
   have inj : Function.Injective f := by
     intro v w eqn
     by_contra ne
-    have diff : spoke v ≠ spoke w := fun h => ne (Fin.ext (congrArg Fin.val h))
+    have diff : spoke v ≠ spoke w := fun h => ne (Fin.ext (congrArg (fun i : Fin 16 => i.val) h))
     exact proper _ _ diff (spokes_intersect v w) (congrArg Subtype.val eqn)
   have count := Fintype.card_le_of_injective f inj
   have eight : pool.card = 8 := by decide
