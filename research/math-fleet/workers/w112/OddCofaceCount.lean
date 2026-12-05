@@ -238,4 +238,79 @@ theorem oddCofaceMinimumStar {n m : ℕ} (M : Finset (Finset (Fin m)))
         rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ,
           Fintype.card_fin, hrc, hmin]
 
+namespace BoundaryCut
+
+abbrev Family (m : ℕ) := Finset (Finset (Fin m))
+
+/-- The physical ridges that meet an odd number of a selected set of top simplices. -/
+def oddRidges {m : ℕ} (d : ℕ) (A : Family m) : Family m :=
+  Finset.univ.filter fun r => r.card = d ∧ (A.filter (fun t => r ⊆ t)).card % 2 = 1
+
+private def dual {m : ℕ} (A : Family m) : Family m := A.image (fun s => sᶜ)
+
+@[simp] private theorem mem_dual {m : ℕ} {A : Family m} {s : Finset (Fin m)} :
+    s ∈ dual A ↔ sᶜ ∈ A := by
+  constructor
+  · intro h
+    obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp h
+    simpa using hv
+  · intro h
+    exact Finset.mem_image.mpr ⟨sᶜ, h, compl_compl _⟩
+
+@[simp] private theorem card_dual {m : ℕ} (A : Family m) : (dual A).card = A.card := by
+  exact Finset.card_image_of_injective _ (fun _ _ h => compl_injective h)
+
+private theorem reverse_subset {m : ℕ} (a b : Finset (Fin m)) : aᶜ ⊆ bᶜ ↔ b ⊆ a := by
+  constructor
+  · intro h x hx
+    by_contra hnot
+    exact (Finset.mem_compl.mp (h (Finset.mem_compl.mpr hnot))) hx
+  · intro h x hx
+    exact Finset.mem_compl.mpr (fun hb => (Finset.mem_compl.mp hx) (h hb))
+
+private theorem count_dual {m : ℕ} (A : Family m) (t : Finset (Fin m)) :
+    ((dual A).filter (fun s => s ⊆ tᶜ)).card = (A.filter (fun s => t ⊆ s)).card := by
+  have e : (dual A).filter (fun s => s ⊆ tᶜ) = dual (A.filter (fun s => t ⊆ s)) := by
+    ext s
+    simp only [Finset.mem_filter, mem_dual]
+    have h := reverse_subset sᶜ t
+    simpa only [compl_compl] using and_congr_right (fun _ : sᶜ ∈ A => h)
+  rw [e, card_dual]
+
+private theorem cardinal_complement {m : ℕ} (s : Finset (Fin m)) :
+    sᶜ.card = m - s.card := by simp [Finset.card_compl]
+
+private theorem dual_boundary {m d n : ℕ} (hm : m = n+d+1) (A : Family m) :
+    dual (oddRidges d A) = oddCofaces n (dual A) := by
+  ext s
+  rw [mem_dual]
+  simp only [oddRidges, oddCofaces, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hcount := count_dual A sᶜ
+  rw [compl_compl] at hcount
+  rw [hcount, cardinal_complement]
+  have hs := Finset.card_le_card (Finset.subset_univ s)
+  simp only [Finset.card_univ, Fintype.card_fin] at hs
+  exact and_congr_left (fun _ => by omega)
+
+/-- Any nonempty odd boundary of a homogeneous top-facet family uses at
+least as many physical ridges as a single top simplex has vertices. -/
+theorem oddRidgeCount {m d : ℕ} (hm : d+1 ≤ m) (A : Family m)
+    (hA : ∀ s ∈ A, s.card = d+1) (hn : (oddRidges d A).Nonempty) :
+    d+1 ≤ (oddRidges d A).card := by
+  let n := m-(d+1)
+  have hmn : m = n+d+1 := by dsimp [n]; omega
+  have homogeneous (s : Finset (Fin m)) (hs : s ∈ dual A) : s.card = n := by
+    have hg := hA sᶜ (mem_dual.mp hs)
+    rw [cardinal_complement] at hg
+    dsimp [n]
+    omega
+  have hc : (oddCofaces n (dual A)).card = (oddRidges d A).card := by
+    rw [← dual_boundary hmn, card_dual]
+  have hpos := Finset.card_pos.mpr hn
+  have hex : (oddCofaces n (dual A)).Nonempty := Finset.card_pos.mp (hc ▸ hpos)
+  have hbound := oddCofaceCount (dual A) homogeneous hex
+  omega
+
+end BoundaryCut
+
 end W112
