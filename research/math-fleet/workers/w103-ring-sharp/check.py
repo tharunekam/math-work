@@ -67,9 +67,13 @@ for module,row in manifest.items():
         failed.append(module);continue
     report['steps'][module]['object_sha256']=source_digest(objects/(module+'.olean'))
 report['failed']=failed
-if failed:
-    report['verdict']='failed';record();raise SystemExit(1)
-probe=''.join('import '+m+'\n' for m in manifest)+''.join('#print axioms '+s+'\n' for s in symbols)
+successful=[m for m in manifest if m not in failed]
+symbols=[n for m in successful for n in manifest[m]['declarations']]
+report['compiled_modules']=successful
+report['failed']=failed
+report['verdict']='pending fresh import'
+record()
+probe=''.join('import '+m+'\n' for m in successful)+''.join('#check '+s+'\n#print axioms '+s+'\n' for s in symbols)
 (results/'Fresh.lean').write_text(probe)
 if run('fresh',[lean,'-j1','Fresh.lean'],results,env):
     report['verdict']='fresh import failed';record();raise SystemExit(1)
@@ -85,5 +89,8 @@ for s in symbols:
     assert actual<= {'propext','Classical.choice','Quot.sound'},(s,actual)
     proofs[s]=sorted(actual)
 report['declarations']=proofs
-report['verdict']='accepted';record()
+report['module_verdicts']={m:('failed' if m in failed else 'accepted') for m in manifest}
+report['verdict']='failed' if failed else 'accepted';record()
 print('Fresh-imported',len(proofs),'declarations.',flush=True)
+
+if failed:raise SystemExit(1)

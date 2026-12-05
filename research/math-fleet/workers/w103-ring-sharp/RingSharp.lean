@@ -16,6 +16,7 @@ theorem factor_colors (a : R) (nz : a≠0) (nu : ¬IsUnit a) :
   classical
   let I : Ideal R := Ideal.span {a}
   letI : Fintype I := Fintype.ofFinite I
+  letI : Finite (R ⧸ I) := Finite.of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
   letI : Fintype (R ⧸ I) := Fintype.ofFinite (R ⧸ I)
   let q := Ideal.Quotient.mk I
   let mult (v : R) : I := ⟨a*v,Ideal.mem_span_singleton.mpr ⟨v,rfl⟩⟩

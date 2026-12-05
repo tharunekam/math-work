@@ -1,0 +1,138 @@
+{
+  "source_commit": "ac2003155bfc8cffdf352522a0f357560af91429",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_manifest": {
+    "DenseTable": {
+      "sha256": "2a0a5ba0abf929fb012225111149d5d344c58608badace5b6bbc3062679cf2b2",
+      "declarations": [
+        "Ramsey552.DenseTable.lift",
+        "Ramsey552.DenseTable.witness"
+      ]
+    },
+    "FactorOrientation": {
+      "sha256": "6056f43bc35e275aace93b178a6ad73fdc423ca476ace7b04ef6c06763ec281e",
+      "declarations": [
+        "Ramsey552.FactorOrientation.orient",
+        "Ramsey552.FactorOrientation.witness"
+      ]
+    },
+    "ColoredTriple": {
+      "sha256": "c1ff686ff1035012878d149e0667d228d3d2c45f26610fadb21ff264809afef2",
+      "declarations": [
+        "Ramsey552.ColoredTriple.rectangle"
+      ]
+    },
+    "FullTableHalf": {
+      "sha256": "717026b9c04af1e0e2717d2dcb6c3699d561a546941bc53e6fa9b2f4559cc8d5",
+      "declarations": [
+        "Ramsey552.FullTableHalf.witness"
+      ]
+    },
+    "RingColors": {
+      "sha256": "f180328ac825508a8cb324831d9e78028c80adaa3845e776a7cec34ca3b2695a",
+      "declarations": [
+        "Ramsey552.RingColors.collision",
+        "Ramsey552.RingColors.of_nonunit",
+        "Ramsey552.RingColors.nonunit_of_not_isField",
+        "Ramsey552.RingColors.of_not_isField"
+      ]
+    },
+    "RingSharp": {
+      "sha256": "9fc2422cea1ceb3ab104423fddb2b2ca492fcc6c6916416d194353b510973308",
+      "declarations": [
+        "Ramsey552.RingSharp.factor_colors",
+        "Ramsey552.RingSharp.nonfield"
+      ]
+    },
+    "RingFullHalf": {
+      "sha256": "cdc7f1f98f7e2ab4292e5b7d69541f588edc5898b126c3d87cf26d1a13a927d5",
+      "declarations": [
+        "Ramsey552.RingFullHalf.nonfield"
+      ]
+    }
+  },
+  "steps": {
+    "cache-1": {
+      "exit": 0,
+      "seconds": 29.564,
+      "stdout_sha256": "ea2c7508241233f57101e8516407e9f7b35f6d2f0c4a7eeeb7029811df3515dc"
+    },
+    "DenseTable": {
+      "exit": 0,
+      "seconds": 0.703,
+      "stdout_sha256": "7abf2557d589297bfe6700dbdd1deced1baf1b453cc744c2c5e5a6d9045dfb79",
+      "object_sha256": "3ed5ace0a92b04d479183e70c5c9f54d82f8ae65a4384faae31bbb11c6a0efc9"
+    },
+    "FactorOrientation": {
+      "exit": 0,
+      "seconds": 0.6,
+      "stdout_sha256": "e2372cdb41687fa1bdd9106707ea96625602f93d4ec9b39cd320612557b8d058",
+      "object_sha256": "4b9728cf2eed732f6f0853068fe9f5fd68a9900e420da5a01785be0672288a10"
+    },
+    "ColoredTriple": {
+      "exit": 0,
+      "seconds": 1.019,
+      "stdout_sha256": "6c6f50b908535bcb77d5e23c41c1f27a43d15da6a0002b379c140455ad55f3bc",
+      "object_sha256": "2d1867f93e352567666affe234de86833eb5a3be5212b6ab5a80bcceb9d7ee30"
+    },
+    "FullTableHalf": {
+      "exit": 0,
+      "seconds": 0.656,
+      "stdout_sha256": "1b6c0c2edfcf5576c73d326bbc2ad5db38a15dd914ae946278e43345d132eae1",
+      "object_sha256": "24e8a9dd1eba9ff8fb1586d4b53d1dceaf1e4528d03c29c2a3c19b68c9fe46e7"
+    },
+    "RingColors": {
+      "exit": 1,
+      "seconds": 1.477,
+      "stdout_sha256": "6431fe9877ccf18cddf9f5ba1f29c6ab3ce825784cf7fb65367a7e53e0c80017"
+    },
+    "RingSharp": {
+      "exit": 1,
+      "seconds": 0.243,
+      "stdout_sha256": "b3838b0faefe147f51a5bcb79d7a60ddc688d646090f90af8abaee2ccde8988e"
+    },
+    "RingFullHalf": {
+      "exit": 1,
+      "seconds": 0.153,
+      "stdout_sha256": "e151b38d685b9c0301823032189a585205e9a528620378e79a9563458f99520a"
+    }
+  },
+  "dependencies": {
+    "DenseTable": [
+      "Std"
+    ],
+    "FactorOrientation": [
+      "DenseTable",
+      "Init.Data.Nat.Sqrt.Lemmas"
+    ],
+    "ColoredTriple": [
+      "DenseTable"
+    ],
+    "FullTableHalf": [
+      "ColoredTriple"
+    ],
+    "RingColors": [
+      "Mathlib.Algebra.Field.IsField",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.LinearAlgebra.Quotient.Card",
+      "Mathlib.RingTheory.Ideal.Quotient.Defs",
+      "Mathlib.RingTheory.Ideal.Span",
+      "Mathlib.Tactic.Ring"
+    ],
+    "RingSharp": [
+      "FactorOrientation",
+      "RingColors"
+    ],
+    "RingFullHalf": [
+      "RingSharp",
+      "FullTableHalf"
+    ]
+  },
+  "verdict": "failed",
+  "failed": [
+    "RingColors",
+    "RingSharp",
+    "RingFullHalf"
+  ]
+}
