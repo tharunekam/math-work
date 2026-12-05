@@ -76,7 +76,16 @@ function certificate() {
   if (forbidden(small)) throw new Error("The shattered-triple example has a forbidden subgraph");
   const traces = masks.map((_, i) => [0,1,2].reduce((s,j) => s + (Number(small[3+i][j]) << j), 0));
   if (new Set(traces).size !== 8) throw new Error("Missing triple trace");
-  return {...report, lower_example: {vertices: small.length, columns: [0,1,2], traces}};
+  const rows = [0, 49152, 41472, 63344, 35336, 52744, 43528, 65280, 32904, 54524, 41640, 61680, 35464, 52428, 43690, 32766];
+  const columns = [14,13,11,7];
+  const sharp = rows.map(bits => Array.from({length:16}, (_, i) => !!(bits & (1 << i))));
+  for (const [i,j] of pairs(16)) if (sharp[i][j] !== sharp[j][i]) throw new Error("Asymmetric graph");
+  if (sharp.some((row,i) => row[i]) || forbidden(sharp)) throw new Error("Invalid four-column example");
+  const four = sharp.map(row => columns.reduce((s,c,i) => s + (Number(row[c]) << i), 0));
+  if (four.some((value,i) => value !== i)) throw new Error("Missing four-column trace");
+  return {...report, lower_example: {vertices: small.length, columns: [0,1,2], traces},
+          sharp_example: {vertices: 16, edges: pairs(16).filter(([i,j]) => sharp[i][j]).length,
+                          columns, row_bits: rows, traces: four}};
 }
 
 console.log(JSON.stringify(certificate(), null, 2));

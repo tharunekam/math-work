@@ -9,6 +9,10 @@ Suppose five columns are shattered. A nonedge (i,j) and a disjoint edge (k,l) ca
 
 Three columns can be shattered in this abstract graph class. Form a clique on three vertices and add eight independent vertices, one for each subset of the clique, with that subset as its neighborhood. The resulting split graph avoids two disjoint induced edges. Its only four-clique consists of the original clique and the row with full trace. Every other row misses that full-trace vertex, so no two rows see complementary pairs on the four-clique. This example concerns the two graph restrictions alone.
 
+Four columns are attainable. Number the sixteen vertices from 0 through 15 and choose columns 14, 13, 11 and 7 in that order. The adjacency masks by row are
+`[0, 49152, 41472, 63344, 35336, 52744, 43528, 65280, 32904, 54524, 41640, 61680, 35464, 52428, 43690, 32766]`.
+The trace of each vertex is its own number in binary. The adjacency relation is symmetric and irreflexive, has fifty edges, and contains neither forbidden induced graph. A shattered four-set requires at least sixteen distinct traces, so the example also has the least possible number of vertices for this abstract graph class. Its Lean statement is `W390FourSharp.sharp`.
+
 The independent verifier enumerates all 1,024 labeled five-column graphs. For each of the 1,022 mixed graphs it checks both possibilities for the edge between the two required singleton rows. For each constant graph it checks all 64 edge assignments on the four required pair rows. It tests the forbidden patterns themselves in each resulting graph and checks all eight traces and the absence of both patterns in the eleven-vertex example.
 
 `W390FiveTrace.five_columns_forbidden` states the five-column theorem in Lean. The binding of the submitted-form H2 candidate is separate. Run `node verification/check_five_columns.js` to reproduce the finite calculation.
