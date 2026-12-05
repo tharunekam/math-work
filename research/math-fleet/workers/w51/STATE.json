@@ -10,14 +10,15 @@
   "root_pr": null,
   "publication_ready": false,
   "current_run_path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z",
-  "as_of": "2026-12-05T02:24:49Z",
+  "as_of": "2026-12-05T03:07:00Z",
   "ownership": {
     "source": "agent-operations:research/agent-operations/CONTROL.json",
     "initial_claim": "a7bca8c71ac5c878aa6d8d9ccca1ac6b59f10690",
-    "latest_observed_renewal": "a84e3ba6f1c44acb5d9c1d91eac5194c487abcc8",
-    "expires_at": "2026-12-05T03:50:26Z",
+    "latest_observed_renewal": "f67551f87cb66c43d10461a7fc494545fb393795",
+    "expires_at": "2026-12-05T04:36:07.140451Z",
     "public_desk_exact_assignment": "Rule30.centerColumn_not_eventually_periodic",
-    "others_at_assignment": 0
+    "others_at_assignment": 0,
+    "public_desk_rechecked": "2026-12-05T03:04Z"
   },
   "toolchain": {
     "lean": "4.33.1",
@@ -31,18 +32,16 @@
     "modules": 10
   },
   "latest_compilation": {
-    "run": 47466628082,
-    "commit": "eb37171cf7d1d1ebdf7b6057eacb5fc67729d1a9",
-    "conclusion": "failure",
-    "passed_declared_helpers": 51,
-    "passed_modules": 14,
-    "new_passing_modules": [
-      "Rule30TwoFronts",
-      "Rule30FrontParity",
-      "Rule30FrontRadii",
-      "Rule30BlackBlockWidth"
+    "run": 47470580105,
+    "commit": "d23a71ca72640bce919cef860378c6f2b253958c",
+    "conclusion": "partial; two modules failed at this historical commit",
+    "confirmed": [
+      "W51.MixedClock.Padded.no_periodic_padded_mixture",
+      "W51.MixedClock.Recurrent.exponential_words",
+      "W51.StripLanguage.periodic_passes",
+      "W51.MixedClock.ShortWords.excludes",
+      "W51.MixedClock.ShortWords.bounded_runs"
     ],
-    "raw_receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/verification/47466628082/receipt.json",
     "current_changes_pending_verification": true
   },
   "open_obligation": "Given every onset N and period p>0, prove the existence of a nonzero reconstructed initial bit at some positive depth d≥N. Tested finite windows and a reduction to that condition do not discharge the universal goal.",
@@ -54,7 +53,19 @@
       47466757946,
       47466872685
     ],
-    "disposition": "Both proposals were verified and discarded because unrelated writes changed the registry parent before application. Native original planner subsequently renewed generation 3."
+    "disposition": "Both proposals were verified and discarded because unrelated writes changed the registry parent before application. Native original planner subsequently renewed generation 3.",
+    "tested_transaction": {
+      "request": "d3535b35b7dc436f4b87049f97b6587c39789309",
+      "run": 47471317524,
+      "job": 145520294834,
+      "registry_commit": "f67551f87cb66c43d10461a7fc494545fb393795",
+      "caller": "research/math-fleet/workers/w51/host-apply/CALLER.md"
+    }
   },
-  "recurring_research": "active; recheck actual registry and latest worker commit on every run"
+  "recurring_research": "active; recheck actual registry and latest worker commit on every run",
+  "mathematical_next_steps": [
+    "Eliminate arbitrary periodic clocks by a genuine singleton-specific argument.",
+    "The six-cell fixed-word test, mixed blocks, return-loop obstruction and dyadic virtual row are research, with precise limitations in the run folder.",
+    "A 64-state stabilization bound and stronger nine-cell/table results have pending checks."
+  ]
 }
