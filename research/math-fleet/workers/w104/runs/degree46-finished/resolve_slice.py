@@ -27,10 +27,10 @@ def record(row):
     pts={u for k in ('x0','x1','x2') for u in (rec[k],rec[k]^1)}
     assert len(pts)==6 and all(0<=u<q*q and power(u,d)^power(u^1,d)==b for u in pts)
     done[r]=rec
-for path in sorted(P.glob('witnesses-*.csv')):
+for path in [P/'complete-dyadic-witnesses.csv', *sorted(P.glob('witnesses-*.csv'))]:
     with path.open() as f:
         for row in csv.DictReader(f):
-            if int(row['s'])==s and int(row['r']) in targets:record(row)
+            if int(row['s'])==s and int(row['r']) in targets and int(row['r']) not in done:record(row)
 for r,t in targets.items():
     if r in done:continue
     v=witness(*t[:3])
