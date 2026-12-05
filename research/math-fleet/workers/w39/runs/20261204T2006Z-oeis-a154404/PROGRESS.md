@@ -338,3 +338,6 @@ Submitted the number-field analytic bridge to the presumed finite-prefix argumen
 
 
 Generation 3 recovery acquired through the unchanged planner (run 47491195106, job 145584908808) with exact CAS at f481369cbc7a18ef5536ba2d3c455886f3652011. The previous degree-one compile succeeded in EulerProduct, DedekindLocal and DegreeOneTransport but failed in DegreeOneBounds. Rename the reserved parser token `partial` to `hpartial`, preserving all mathematical statements. Retain the previous raw failed job log and artifact identity; the new run is a proposed repair, not a verified theorem. The unrestricted root remains open.
+
+
+All five ordinary Lean compiler invocations in run 47491667446 exited zero. The unconditional `W39.DegreeOne.degree_one_prime_reciprocals_diverge` theorem depends only on propext, Classical.choice and Quot.sound. The exact downloaded 3,964-byte ZIP matches the CI SHA-256; its 12 member hashes and the raw job log are archived. This establishes the analytic helper, not the full registered positivity theorem or the entire prescribed-minimum density argument.
