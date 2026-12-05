@@ -171,7 +171,6 @@ theorem eliminates_pair {f : Nat → Bool} (free : NoAP f 46)
     (left : 9 ≤ tally f 0 23) (right : 8 ≤ tally f 23 23) : False := by
   have ok := fronts free 8 23 0 0 0 9 (by decide) (by intro j h; simp at h)
     (by intro j _ h;simp at h) left right
-  rw [checked] at ok
-  contradiction
+  exact Bool.noConfusion (checked.symm.trans ok)
 
 end Green17Upper.Fast
