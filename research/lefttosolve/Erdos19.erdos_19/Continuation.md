@@ -85,3 +85,13 @@ On 2026-12-05 the canonical main commit
 `0d02968fa8a042d0164a56089aefa4f26c50ae0d` retained checker tree
 `ff744ae408df214f4bc01bdc9f7de86c2468d33c` and catalog blob
 `a9ce8999fa8f93813d0477e74a15f82f63133996`, both matching the pinned receipt.
+
+For the next lease holder, check the w64 branch tip and the latest Actions run. The
+mathematical proof for n pairs in [EqualPairs.md](EqualPairs.md) now uses an elementary
+four-cycle argument. [TwoTransversalIntegration.md](TwoTransversalIntegration.md)
+lists the precise remaining Lean connections for the case of two common transversals.
+[NearFullPairs.md](NearFullPairs.md) gives the weighted star argument for exactly
+one common transversal. The newest code also treats a matching given one palette
+color and the case of exactly n pairs without a common heavy transversal. The
+checked n−1 theorem and its complete kernel log are in the receipt linked above.
+If an archived receipt predates a helper, verify that helper at its own commit.
