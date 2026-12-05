@@ -1,0 +1,185 @@
+{
+  "result": "VegaFaceMasks.Physical.greatest_original_independent_mass",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registered_source_sha256": "779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3",
+  "registered_object_sha256": "096b1d21e5e7c0601d6cfd7fba5edbc6f1dbf21c96bf431143051a6938cde9e5",
+  "original_runtime": {
+    "artifact_id": 15926585423,
+    "zip_sha256": "a8185a81ed322a4a8caa49a85d3d61da4bcc42261ca11f7107141d2f328b1105",
+    "lean_revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "source_registry_sha256": "e9fdc997afa609bbc9f8321d06075751b5a5e65cb41439cf96174ced4b3aa394",
+  "modules": [
+    {
+      "module": "C00PrimitiveGuard",
+      "source": "notes/c00-sharpness/C00PrimitiveGuard.lean",
+      "git_blob": "20f2dbfd006403e3fd71c13fd48b27d475f22b7e",
+      "bytes": 26823,
+      "sha256": "680f3e5fcf2698f80a6c54912f2a59456f084c0c6ee78410326302b82b34324b",
+      "imports": [
+        "Init.Prelude"
+      ],
+      "theorems": [
+        "VegaC00Primitive.original_adjacency_table",
+        "VegaC00Primitive.all_base_and_low_guards",
+        "VegaC00Primitive.endpoint_capacity",
+        "VegaC00Primitive.endpoint_masses",
+        "VegaC00Primitive.uniform_mass",
+        "VegaC00Primitive.first_half_mass",
+        "VegaC00Primitive.second_half_mass",
+        "VegaC00Primitive.full_cc",
+        "VegaC00Primitive.full_cu",
+        "VegaC00Primitive.full_uc",
+        "VegaC00Primitive.full_uu",
+        "VegaC00Primitive.half_cc",
+        "VegaC00Primitive.half_cu",
+        "VegaC00Primitive.half_uc",
+        "VegaC00Primitive.half_uu",
+        "VegaC00Primitive.count_independent",
+        "VegaC00Primitive.no_bad_independent"
+      ]
+    },
+    {
+      "module": "CycleFamily",
+      "source": "uniform/cycle-family/CycleFamily.lean",
+      "git_blob": "384809d59dfbdff191a40a148bd55ba3b2f18dbe",
+      "bytes": 8595,
+      "sha256": "1e39a9d8748e27db2f4aa9aff066a44e1b29c16dfd694c42bc642abd29c9f9dd",
+      "imports": [
+        "C00PrimitiveGuard"
+      ],
+      "theorems": [
+        "VegaCycleCensus.exact_family"
+      ]
+    },
+    {
+      "module": "RayMaskBits",
+      "source": "notes/vega-uniform/RayMaskBits.lean",
+      "git_blob": "ffce3ac53524774e63581fd760f7a540ddf6db3e",
+      "bytes": 2793,
+      "sha256": "5697a8b0ab3c7cb7f68298839e65ee045b329cfb2ba4651adab034b3b8c80ab4",
+      "imports": [
+        "C00PrimitiveGuard",
+        "Init.Data.Nat.Bitwise.Lemmas",
+        "Init.Data.Nat.Dvd",
+        "Init.Data.Bool"
+      ],
+      "theorems": [
+        "VegaRayPolicies.MaskBits.represents",
+        "VegaRayPolicies.MaskBits.insert_bits",
+        "VegaRayPolicies.MaskBits.lower_bit_clear"
+      ]
+    },
+    {
+      "module": "FaceMaskCensus",
+      "source": "notes/vega-uniform/cycle-envelope/FaceMaskCensus.lean",
+      "git_blob": "ff8dea9863aea407b0927a68997777e863158d98",
+      "bytes": 22351,
+      "sha256": "168b2d20f6b6f1a58d612b25c3f38f518d172a04c93da9aca06a1fd593dcfe4b",
+      "imports": [
+        "CycleFamily",
+        "Init.Data.List.Lemmas",
+        "Init.Data.Nat.Basic"
+      ],
+      "theorems": [
+        "VegaFaceMasks.independent_iff",
+        "VegaFaceMasks.pentagon_iff",
+        "VegaFaceMasks.exact_lengths"
+      ]
+    },
+    {
+      "module": "FaceMass",
+      "source": "notes/vega-uniform/cycle-envelope/FaceMass.lean",
+      "git_blob": "f03d7af606e08494dd4ae53c859f5b15fe384f23",
+      "bytes": 3415,
+      "sha256": "96b068b8aae78f34245fde20263a62c155863ba96ec0fc364ab814e15a0e5824",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "theorems": [
+        "VegaFaceMass.ordinary",
+        "VegaFaceMass.exceptional"
+      ]
+    },
+    {
+      "module": "FaceSupport",
+      "source": "notes/vega-uniform/cycle-envelope/FaceSupport.lean",
+      "git_blob": "7b2a28f736cbd43c31d31ea52e780766176d4ce6",
+      "bytes": 15524,
+      "sha256": "5fd731086978ad0f96da8ac6e406b561ed42bc53f9c5f2c9043099b7c5ddedd5",
+      "imports": [
+        "FaceMaskCensus",
+        "Init.Data.List.Lemmas"
+      ],
+      "theorems": [
+        "VegaFaceMasks.coordinate_bounds",
+        "VegaFaceMasks.maximizing_iff",
+        "VegaFaceMasks.shared_iff",
+        "VegaFaceMasks.exceptional_witnesses"
+      ]
+    },
+    {
+      "module": "FaceExact",
+      "source": "notes/vega-uniform/cycle-envelope/FaceExact.lean",
+      "git_blob": "a3f3139ff7af8e3d96546b60a2821c0075b06b52",
+      "bytes": 3632,
+      "sha256": "6fc3727f1297959644bb15f7a66b6d78368c6165f89b2d9e78f7c0b7bec9397e",
+      "imports": [
+        "FaceSupport",
+        "FaceMass",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "theorems": [
+        "VegaFaceMasks.every_original_face"
+      ]
+    },
+    {
+      "module": "FacePhysical",
+      "source": "notes/vega-uniform/cycle-envelope/FacePhysical.lean",
+      "git_blob": "6a90a5d1b125000510bcbc16b2547593fe8e69ee",
+      "bytes": 6054,
+      "sha256": "fe34ef470b137c91ad1c205b0bd0add33494e7ab2317ada0af3e1d52bc374c6a",
+      "imports": [
+        "FaceExact",
+        "RayMaskBits",
+        "H1Bridge"
+      ],
+      "theorems": [
+        "VegaFaceMasks.Physical.independent_support",
+        "VegaFaceMasks.Physical.mass_support",
+        "VegaFaceMasks.Physical.scores_are_physical",
+        "VegaFaceMasks.Physical.greatest_original_independent_mass"
+      ]
+    }
+  ],
+  "data": [
+    {
+      "source": "notes/vega-uniform/cycle-envelope/pair_independence.mjs",
+      "git_blob": "a2648760c1aa5af557ea8c38c7fcd7f271ead9cb",
+      "bytes": 4123,
+      "sha256": "1035466b2b48cddcef012fc247ed6839a9a9db27322e52664594bd2ac7377761"
+    },
+    {
+      "source": "notes/vega-uniform/cycle-envelope/pair-independence.json",
+      "git_blob": "8dae41bd3b6780570dec3ee56f03e5e7e2e14f1a",
+      "bytes": 15210,
+      "sha256": "1cea0268f4f4be72ef510fd81270b82fbae0205d3a92f5cf52ad7fc7beb3c3ab"
+    },
+    {
+      "source": "notes/vega-uniform/check_pentagon_faces.py",
+      "git_blob": "e43d0c2e965aa0499772636fc2420950fac8798c",
+      "bytes": 2285,
+      "sha256": "8932c79765c8d92244d8fa5f00f70748e5b3f86e16ecee2dceec28671369fe36"
+    },
+    {
+      "source": "notes/vega-uniform/check_registered_ray.py",
+      "git_blob": "b75e9630f4239c58a2f9d63bcd3b1769fb09357f",
+      "bytes": 12480,
+      "sha256": "16d019b2de583f880ab789b0ce88dbfbd08832ebe1671a311e2c236e537fed95"
+    }
+  ]
+}
