@@ -16,13 +16,10 @@ def walkWord (x : Fin 10) : List (Fin 10) → List Nat
   | [] => []
   | y :: ys => stepSize x y :: walkWord y ys
 
-private theorem step_exact (s : Fin 32) (y : Fin 10) (d : Fin 10) :
-    seen (transition s d) y = true ↔ ∃ x : Fin 10, seen s x = true ∧ stepSize x y = d.val := by
-  exact (by decide : ∀ (s : Fin 32) (y : Fin 10) (d : Fin 10),
-    seen (transition s d) y = true ↔ ∃ x : Fin 10, seen s x = true ∧ stepSize x y = d.val) s y d
-
-private theorem step_small (x y : Fin 10) : stepSize x y < 10 := by
-  exact (by decide : ∀ (x y : Fin 10), stepSize x y < 10) x y
+private theorem step_forward (s : Fin 32) (x y : Fin 10) (hx : seen s x = true) :
+    seen (transition s (stepSize x y)) y = true := by
+  exact (by decide : ∀ (s : Fin 32) (x y : Fin 10), seen s x = true →
+    seen (transition s (stepSize x y)) y = true) s x y hx
 
 private theorem seen_ne_zero (s : Nat) (x : Fin 10) (h : seen s x = true) : s ≠ 0 := by
   rintro rfl
@@ -35,7 +32,7 @@ theorem accepts_physical_walk (s : Nat) (x : Fin 10) (ys : List (Fin 10))
   induction ys generalizing s x with
   | nil => exact seen_ne_zero s x hx
   | cons y ys ih =>
-    have h := (step_exact ⟨s,hs⟩ y ⟨stepSize x y,step_small x y⟩).2 ⟨x,hx,rfl⟩
+    have h := step_forward ⟨s,hs⟩ x y hx
     exact ih _ y (Nat.lt_succ_of_le Nat.and_le_right) h
 
 theorem accepts_from_full (x : Fin 10) (ys : List (Fin 10)) :
