@@ -1,22 +1,148 @@
 {
   "target": "e66-log2-v1",
-  "algorithm": "overlapping refits with forward row penalties",
+  "algorithm": "independent protected starts and global full-prefix refits",
   "max_horizon": 32768,
-  "wall_seconds": 10200,
-  "slice_seconds": 850,
-  "attempt_seconds": [
-    5,
-    8,
-    12,
-    18,
-    7,
-    15,
-    25,
-    40,
-    10,
-    20,
-    35,
-    60
-  ],
-  "seed": 660061
+  "wall_seconds": 8400,
+  "seed": 660062,
+  "families": {
+    "even": {
+      "file": "even-anchor-2908-b67ac6c24615.json",
+      "freeze": 40
+    },
+    "nozero": {
+      "file": "no-zero-2530-34b4166e89a2.json",
+      "freeze": 16
+    },
+    "frozen1024": {
+      "file": "original-next-3632-1a382ffbf7d6.json",
+      "freeze": 1024
+    }
+  },
+  "trials": [
+    {
+      "family": "frozen1024",
+      "seconds": 105,
+      "attempt_seconds": 2
+    },
+    {
+      "family": "even",
+      "seconds": 105,
+      "attempt_seconds": 2
+    },
+    {
+      "freeze": 0,
+      "seconds": 105,
+      "attempt_seconds": 2
+    },
+    {
+      "family": "nozero",
+      "seconds": 105,
+      "attempt_seconds": 2
+    },
+    {
+      "freeze": 8,
+      "seconds": 105,
+      "attempt_seconds": 2
+    },
+    {
+      "family": "frozen1024",
+      "seconds": 300,
+      "attempt_seconds": 2
+    },
+    {
+      "family": "even",
+      "seconds": 300,
+      "attempt_seconds": 4
+    },
+    {
+      "freeze": 0,
+      "seconds": 300,
+      "attempt_seconds": 6
+    },
+    {
+      "family": "nozero",
+      "seconds": 300,
+      "attempt_seconds": 8
+    },
+    {
+      "freeze": 8,
+      "seconds": 300,
+      "attempt_seconds": 10
+    },
+    {
+      "family": "frozen1024",
+      "seconds": 480,
+      "attempt_seconds": 2
+    },
+    {
+      "family": "even",
+      "seconds": 480,
+      "attempt_seconds": 4
+    },
+    {
+      "freeze": 0,
+      "seconds": 480,
+      "attempt_seconds": 6
+    },
+    {
+      "family": "nozero",
+      "seconds": 480,
+      "attempt_seconds": 8
+    },
+    {
+      "freeze": 8,
+      "seconds": 480,
+      "attempt_seconds": 10
+    },
+    {
+      "family": "frozen1024",
+      "seconds": 780,
+      "attempt_seconds": 5
+    },
+    {
+      "family": "even",
+      "seconds": 780,
+      "attempt_seconds": 10
+    },
+    {
+      "freeze": 0,
+      "seconds": 780,
+      "attempt_seconds": 15
+    },
+    {
+      "family": "nozero",
+      "seconds": 780,
+      "attempt_seconds": 20
+    },
+    {
+      "freeze": 8,
+      "seconds": 780,
+      "attempt_seconds": 25
+    },
+    {
+      "freeze": 0,
+      "seconds": 300,
+      "attempt_seconds": 12
+    },
+    {
+      "family": "even",
+      "seconds": 300,
+      "attempt_seconds": 12
+    },
+    {
+      "family": "nozero",
+      "seconds": 300,
+      "attempt_seconds": 12
+    },
+    {
+      "family": "frozen1024",
+      "seconds": 300,
+      "attempt_seconds": 12
+    },
+    {
+      "freeze": 0,
+      "seconds": 300,
+      "attempt_seconds": 12
+    }
+  ]
 }

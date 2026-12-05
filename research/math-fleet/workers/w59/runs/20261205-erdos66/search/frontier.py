@@ -10,7 +10,7 @@ from scipy.fft import irfft, next_fast_len, rfft
 from search import interval, read, record
 
 
-def adjust(horizon, elements, target, rng, deadline):
+def adjust(horizon, elements, target, rng, deadline, freeze_prefix=None):
     """Attempt a longer witness while allowing edits throughout most of its prefix."""
     size = 2*target
     fft_length = next_fast_len(3*target)
@@ -25,7 +25,7 @@ def adjust(horizon, elements, target, rng, deadline):
     lower = np.zeros(size, dtype=int)
     upper = np.full(size, size+1, dtype=int)
     lower[64:], upper[64:] = np.array([interval(n) for n in range(64,size)]).T
-    freeze = int(rng.choice([16,20,24,32]))
+    freeze = int(rng.choice([16,20,24,32])) if freeze_prefix is None else freeze_prefix
     # Holding these low bits fixed gives a conservative allowance for future mixed pairs.
     lower[target:] -= 2*np.searchsorted(members[members<freeze], np.arange(target), side="right")
     weights = np.ones(size)
@@ -80,8 +80,14 @@ def adjust(horizon, elements, target, rng, deadline):
 def run(args):
     rng = np.random.default_rng(args.seed)
     horizon, points = read(args.resume,dyadic=False)
+    if args.freeze_prefix is not None and not 0 <= args.freeze_prefix <= horizon:
+        raise ValueError("fixed prefix length must lie within the input horizon")
     if args.output.exists():
         saved, saved_points = read(args.output,dyadic=False)
+        if args.freeze_prefix is not None:
+            bound=args.freeze_prefix
+            if [x for x in saved_points if x<bound] != [x for x in points if x<bound]:
+                raise ValueError("saved output has a different fixed prefix; use the file for this seed family")
         if saved > horizon:
             horizon, points = saved, saved_points
     stack = [(horizon,points)]
@@ -92,7 +98,7 @@ def run(args):
     while time.monotonic()<deadline and best<args.max_horizon:
         next_power = 1 << horizon.bit_length()
         target = min(args.max_horizon, next_power, horizon+stride)
-        result = adjust(horizon,points,target,rng,min(deadline,time.monotonic()+args.attempt_seconds))
+        result = adjust(horizon,points,target,rng,min(deadline,time.monotonic()+args.attempt_seconds),args.freeze_prefix)
         if result is not None:
             horizon, points = target, result
             if horizon>best:
@@ -122,6 +128,7 @@ if __name__ == '__main__':
     p.add_argument('--attempt-seconds',type=float,default=4)
     p.add_argument('--max-horizon',type=int,default=8192)
     p.add_argument('--seed',type=int,default=65)
+    p.add_argument('--freeze-prefix',type=int,help='preserve every membership bit below this index during refits')
     args=p.parse_args()
     if not all(math.isfinite(t) and t>0 for t in (args.seconds,args.attempt_seconds)):
         p.error('time budgets must be positive and finite')

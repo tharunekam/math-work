@@ -1,66 +1,85 @@
-"""Run a bounded search and publish independently checked, increasing dyadic certificates."""
-from pathlib import Path
+"""Advance independent finite prefixes and push exact, strictly improved records."""
 import hashlib
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
 import time
 
+
 search = Path(__file__).resolve().parent
-checkpoints = Path("checkpoints").resolve()
-relative = Path(os.environ["SEARCH"]) / "certificates"
-dest = checkpoints / relative
-intermediate = relative.parent / "intermediate"
-branch = os.environ["BRANCH"]
-out = Path(os.environ["RUNNER_TEMP"]) / "current-certificate.json"
-plan = json.loads((search / "experiment.json").read_text())
-
-
-def command(argv, **kw):
-    return subprocess.run(argv, check=True, **kw)
+checkout = Path('checkpoints').resolve()
+area = Path(os.environ['SEARCH'])
+branch = os.environ['BRANCH']
+work = Path(os.environ['RUNNER_TEMP'])
+plan = json.loads((search / 'experiment.json').read_text())
 
 
 def git(*args):
-    command(["git", "-C", str(checkpoints), *args])
+    subprocess.run(['git', '-C', str(checkout), *args], check=True)
 
 
-def check(path):
-    command([sys.executable, str(search / "search.py"), "--verify", str(path)])
-    cert = json.loads(path.read_text())
-    # Recompute each ordered count as a sum of membership indicators, including the diagonal.
-    points = set(cert["elements"])
-    for n in range(64, cert["horizon"]):
-        k = (n + 1).bit_length() - 1
-        reps = sum(n - a in points for a in points)
-        delta = abs(reps - 2 * k)
-        from math import isqrt
-        if delta > 2 * (1 + isqrt(k - 1)):
-            raise ValueError((n, reps, delta))
-    return cert
+def refresh():
+    git('fetch', '--quiet', 'origin', branch)
+    git('reset', '--hard', 'FETCH_HEAD')
 
 
-def publish(payload):
-    h = payload["horizon"]
-    directory = relative if h & (h - 1) == 0 else intermediate
-    name = directory / f"horizon-{h}.json"
-    blob = json.dumps(payload, separators=(",", ":")) + "\n"
+def horizon(path):
+    return int(path.stem.split('-')[-1])
+
+
+def global_records():
+    return [path for dirname in ['intermediate', 'certificates']
+            for path in (checkout / area / dirname).glob('horizon-*.json')]
+
+
+def best_global():
+    return max(global_records(), key=horizon)
+
+
+def family_seed(family):
+    rows = list((checkout / area / 'families' / family).glob('horizon-*.json'))
+    seed = search / 'bank' / plan['families'][family]['file']
+    return max(rows, key=horizon) if rows else seed
+
+
+def checked(path):
+    for script, switches in [('search.py', ['--verify']), ('packed_check.py', [])]:
+        subprocess.run([sys.executable, str(search / script), *switches, str(path)], check=True)
+    return json.loads(path.read_text())
+
+
+def push_record(payload, family=None, *, save_global=True, save_family=False):
+    h = payload['horizon']
     for attempt in range(4):
-        git("fetch", "--quiet", "origin", branch)
-        git("reset", "--hard", "FETCH_HEAD")
-        path = checkpoints / name
-        if path.exists():
-            check(path)
+        refresh()
+        paths = []
+        if save_global and h > horizon(best_global()):
+            folder = 'certificates' if h & (h-1) == 0 else 'intermediate'
+            paths.append(area / folder / f'horizon-{h}.json')
+        if save_family and family is not None:
+            saved = json.loads(family_seed(family).read_text())
+            frozen = plan['families'][family]['freeze']
+            if [v for v in saved['elements'] if v < frozen] != [v for v in payload['elements'] if v < frozen]:
+                raise ValueError('protected family prefix changed')
+            if saved['horizon'] < h:
+                paths.append(area / 'families' / family / f'horizon-{h}.json')
+        if not paths:
             return
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(blob)
-        check(path)
-        git("add", "--", str(name))
-        git("commit", "-m", f"Erdos66: verify every row 64..{h-1}; root 1 sorry")
+        blob = json.dumps(payload, separators=(',', ':')) + '\n'
+        for relative in paths:
+            dest = checkout / relative
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            dest.write_text(blob)
+        checked(checkout / paths[0])
+        git('add', '--', *map(str, paths))
+        label = family or 'global search'
+        git('commit', '-m', f'Erdos66: check {label} through row {h-1}; root 1 sorry')
         try:
-            git("push", "origin", f"HEAD:refs/heads/{branch}")
-            print(f"Published horizon {h} sha256 {hashlib.sha256(blob.encode()).hexdigest()}", flush=True)
+            git('push', 'origin', f'HEAD:refs/heads/{branch}')
+            print(f'Published {paths} sha256 {hashlib.sha256(blob.encode()).hexdigest()}', flush=True)
             return
         except subprocess.CalledProcessError:
             if attempt == 3:
@@ -68,53 +87,55 @@ def publish(payload):
             time.sleep(2**attempt)
 
 
-def latest():
-    paths = list(dest.glob("horizon-*.json")) + list((checkpoints / intermediate).glob("horizon-*.json"))
-    return max(paths, key=lambda p: int(p.stem.split("-")[-1]))
+def publish_improvements(out, family, force=False):
+    if not out.exists():
+        return
+    data = json.loads(out.read_text())
+    h = data['horizon']
+    old = horizon(best_global())
+    power = 1 << old.bit_length()
+    while power < h:
+        truncation = {**data, 'horizon': power, 'elements': [v for v in data['elements'] if v < power]}
+        push_record(truncation)
+        power *= 2
+    save_global = h > old and (h == power or force or h - old >= 384)
+    save_family = False
+    if family is not None:
+        before = json.loads(family_seed(family).read_text())['horizon']
+        save_family = h > before and (force or h - before >= 384)
+    if save_global or save_family:
+        push_record(data, family, save_global=save_global, save_family=save_family)
 
 
-seed_file = latest()
-best = check(seed_file)["horizon"]
-last_saved = time.monotonic()
-stop = last_saved + plan["wall_seconds"]
-for index, seconds_per_attempt in enumerate(plan["attempt_seconds"]):
-    remaining = stop - time.monotonic()
-    if remaining <= 0 or best >= plan["max_horizon"]:
-        break
-    duration = min(plan["slice_seconds"], remaining)
-    argv = [sys.executable, "-u", str(search / "frontier.py"), "--resume", str(seed_file),
-            "--output", str(out), "--seed", str(plan["seed"] + index),
-            "--seconds", str(duration), "--attempt-seconds", str(seconds_per_attempt),
-            "--max-horizon", str(plan["max_horizon"])]
-    print(" ".join(argv), flush=True)
-    with subprocess.Popen(argv, stdout=subprocess.PIPE, text=True) as proc:
-        for line in proc.stdout:
-            print(line, end="", flush=True)
-            if not re.match(r"Verified every row ", line):
-                continue
-            data = json.loads(out.read_text())
-            h = data["horizon"]
-            if h <= best:
-                continue
-            next_power = 1 << best.bit_length()
-            if h >= next_power:
-                cert = {**data, "horizon": next_power,
-                        "elements": [v for v in data["elements"] if v < next_power]}
-                publish(cert)
-                best = next_power
-                last_saved = time.monotonic()
-            if h > best and (h - best >= 384 or time.monotonic() - last_saved >= 900):
-                publish(data)
-                best = h
-                last_saved = time.monotonic()
-        if proc.wait():
-            raise RuntimeError(f"search exited {proc.returncode}")
-    if out.exists():
-        data = json.loads(out.read_text())
-        if data["horizon"] > best:
-            publish(data)
-            best = data["horizon"]
-            last_saved = time.monotonic()
-    seed_file = latest()
-    best = max(best, check(seed_file)["horizon"])
-print(f"Completed bounded search; maximum certified horizon {best}", flush=True)
+def run():
+    stop = time.monotonic() + plan['wall_seconds']
+    for index, trial in enumerate(plan['trials']):
+        refresh()
+        if horizon(best_global()) >= plan['max_horizon'] or time.monotonic() >= stop:
+            break
+        family = trial.get('family')
+        seed = family_seed(family) if family else best_global()
+        checked(seed)
+        out = work / f'frontier-{index}.json'
+        argv = [sys.executable, '-u', str(search / 'frontier.py'), '--resume', str(seed),
+                '--output', str(out), '--seed', str(plan['seed'] + index),
+                '--seconds', str(min(trial['seconds'], max(0.01, stop-time.monotonic()))),
+                '--attempt-seconds', str(trial['attempt_seconds']), '--max-horizon', str(plan['max_horizon'])]
+        freeze = plan['families'][family]['freeze'] if family else trial.get('freeze')
+        if freeze is not None:
+            argv.extend(['--freeze-prefix', str(freeze)])
+        print(' '.join(argv), flush=True)
+        with subprocess.Popen(argv, stdout=subprocess.PIPE, text=True) as proc:
+            for line in proc.stdout:
+                print(line, end='', flush=True)
+                if re.match(r'Verified every row ', line):
+                    publish_improvements(out, family)
+            if proc.wait():
+                raise RuntimeError(f'frontier solver exited {proc.returncode}')
+        publish_improvements(out, family, force=True)
+    refresh()
+    print(f'Largest certified exclusive horizon: {horizon(best_global())}', flush=True)
+
+
+if __name__ == '__main__':
+    run()
