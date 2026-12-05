@@ -133,6 +133,29 @@ Replacing the inner integral by $\int_u^1 h(y)\,dy$ has uniform absolute error a
 
 The adjoint Volterra integration operator $Vh(u)=\int_u^1h(y)\,dy$ has $L^2[0,1]$ norm $2/\pi$. Thus $\langle g,Vh\rangle\le(2/\pi)\|g\|_2\|h\|_2\le1/\pi$. For the reverse bound take $f(su)=s^{-1/2}\cos(\pi u/2)$ on $0\le su\le s$, $f(y)=\sin(\pi y/2)$ on $s<y\le1$, and zero elsewhere. Before normalization its squared norm is $1-O(s^3)$, since both untrimmed singular vectors have squared norm $1/2$. The identity $V(\sin(\pi\,\cdot/2))(u)=(2/\pi)\cos(\pi u/2)$ gives $\langle g,Vh\rangle=1/\pi+O(s^{3/2})$, so the same uniform estimate supplies the matching bound with absolute error $O(s)$ for $S(1+s)$. This proves the small-slope asymptotic for the relaxation and hence an upper bound on the frequency in every integer ruler. [Classical Volterra norm](https://doi.org/10.1216/jiea/1181074282).
 
+## Growing slopes at every cutoff
+
+The constant $\kappa$ also gives a uniform integer estimate when the slope increases with the cutoff. For any real $C=C_N\to\infty$ with $C^{11/3}=o(N)$, every sequence of finite Sidon rulers satisfies
+$
+ H_C(N)/N\ \le\ 1-(\kappa-o(1))C^{-2/3}.
+$
+Consequently for every fixed $0<\alpha<3/11$ and every sufficiently large cutoff $N$, a perfect difference set has at least $(\kappa-o(1))N^{1-2\alpha/3}$ distinct $d\le N$ with $a_d>d^{1+\alpha}$. The error is uniform in the ruler. This controls the count at every cutoff. The earlier nearly quadratic lower bounds address the size of individual exceptionally large endpoints.
+
+Here is a finite comparison with the same integral as before. Fix $0<\eta\le1$, set $C'=(1+\eta)C$, and take an integer $h\ge1$. Let $S=A\cap[0,CN]$, $m=|S|$, and $N'=N+h$. Smooth the marks of $S$ with windows $[y/N',(y+h)/N')$ and multiplier $\sqrt{N'}/h$ to obtain $F$. As above $\|F\|_2^2\le1+(m-1)/h$. Its support is contained in $[0,C']$ since $CN+h\le C'(N+h)$.
+
+If $d=y-x\le N$ and $y\le Cd$, consider points $x+u,y+v$ for $0\le u,v<h$. Their difference is positive, at most $N'$, and their upper endpoint is at most $C'$ times their difference whenever
+$
+ d>\frac{(C'+1)h}{C'-C}.
+$
+Indeed their unscaled difference is greater than $d-h$, and their upper endpoint is at most $Cd+h$. Each qualifying pair contributes its entire window-product mass $1/N'$ to $J_{C'}(F)$. All other contributions are nonnegative, and the number of excluded positive integer $d$ is at most the displayed threshold. Homogeneity of $J_{C'}$ therefore gives
+$
+ H_C(N)\le\frac{(C'+1)h}{C'-C}
+       +(N+h)\bigl(1+(m-1)/h\bigr)S(C').
+$
+Using $m\le1+\sqrt{2CN}$, choose $h=\lceil\sqrt\eta\,N^{3/4}C^{1/4}\rceil$. In the stated range $C=o(N^{3/11})$, choose $\eta\to0$ slowly enough that $\eta^{-1/2}(C^{11/3}/N)^{1/4}\to0$ and $1/(\eta N)=o(C^{-2/3})$. Then $h/N=o(1)$ and the additive normalized error is $O(\eta^{-1/2}(C/N)^{1/4}+1/(\eta N))=o(C^{-2/3})$. Apply the Airy asymptotic at $C'$ and use $C'/C\to1$. The polynomial corollary follows since $N^\alpha d\ge d^{1+\alpha}$ for $d\le N$.
+
+The critical exponent also gives a version with absolute, unoptimized constants. Take $\eta=1$ and $C=\lambda N^{3/11}$. The normalized comparison error divided by $C^{-2/3}$ is $O(\lambda^{11/12})+o(1)$, while $1-S(2C)\sim2^{-2/3}\kappa C^{-2/3}$. For some fixed sufficiently small $\lambda>0$ and $b>0$, every perfect difference set therefore has at least $bN^{9/11}$ indices $d\le N$ such that $a_d>\lambda d^{14/11}$ at every sufficiently large cutoff.
+
 ## Relation to Erdős 1194
 
 Erdős 1194 asks how rapidly the larger endpoint must grow. The problem discussion includes substantially larger lower bounds along infinitely many individual differences, including a logarithmic refinement by Lech Mazur. Here the threshold is linear and the conclusion counts a positive proportion in the limit inferior over cutoffs, with a quantified loss as the slope increases. Cilleruelo and Nathanson's construction transfers dense Sidon sets to perfect difference sets. The companion W96 note treats fast subsequences, endpoint sums and constructions. [Erdős 1194 discussion](https://www.erdosproblems.com/forum/thread/1194), [Cilleruelo and Nathanson (2008)](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf), [companion note](../two-stride/PERFECT-GAP-FREQUENCY.md).
