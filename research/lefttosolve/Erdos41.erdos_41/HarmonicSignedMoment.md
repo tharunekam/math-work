@@ -64,3 +64,7 @@ Set t_j=(j/500)³ for 397≤j≤463 and g_j=g(t_j), with g_396=0. A triple's add
     S = Σ_(j=397)^463 (g_j−g_(j−1)) [1−3t_j^(2/3)+2t_j]/[2(1−t_j)].
 
 All summands are nonnegative rationals. Flooring each separately after multiplication by 10^8 gives a total of 5648831 and hence S≥0.05648831. The formula for the last rational factor simplifies, with D=500, to (D−j)²(D+2j)/[2(D³−j³)]. For g_j write T=D³, e=max(2j³−T,0), den=T²−e² and use numerator min(den,2e²) over den. These integer formulas avoid any floating-point approximation. The comparison 71·5648831−4·10^8=1067001 is strictly positive. This proves the improved coefficient uniformly over every multiplicative band.
+
+## Relation to finite signed counting
+
+Erazo, López and Trujillo study the positive and negative orientations of sorted triples in finite B₃ sets, including the loss from signed values outside the ambient interval. The argument above uses capped reciprocal weights and sums across logarithmic bands. Its bound concerns an occupation moment of a single increasing set, whereas a finite extremal bound controls the size at each individual endpoint. [Erazo, López and Trujillo, *A combinatorial problem*, 2019, Section 1](https://revistas.unal.edu.co/index.php/recolma/article/download/85538/74109).
