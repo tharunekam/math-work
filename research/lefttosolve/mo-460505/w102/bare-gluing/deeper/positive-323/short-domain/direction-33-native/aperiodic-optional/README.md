@@ -1,0 +1,11 @@
+# The aperiodic marked plane under D(1297)=33
+
+The two exhaustive vector-host tables are 1660 and 1664. The canonical marked plane is compulsory fragment 2, with initial points 0, 11, 243, 322, 416, 892, 901, 1781, and 2022. The separate unconditional aperiodicity ledger is pinned in `optional-census.json`. It proves this plane differs from every nonzero translate. Other incidence premises come from the two original-coordinate 43-pencil certificates and the ledger of conditional forbidden signed cells.
+
+On each remaining optional point hypothesis, close the marked plane under known signed joins. If it and one nonzero translate have three common points, the points form a line, which determines the signed total on its entire orbit. Four common points contradict aperiodicity. The two primary tables give 20 and 28 positive exclusions with this test. The counted residuals were bounded within these deductions.
+
+Next compare the surviving enlarged plane with translates of the 3,481 previously certified compulsory plane fragments. Four shared points, or three points whose common line is excluded, force equality of two containing planes. Every known member and exterior incidence transfers across the resulting translation. A confirmed separation instead forces every three shared points onto a single line. These deductions rule out 35 and 11 additional point hypotheses. The stored witnesses retain the specific joins, translated planes and separated incidences. The verification program rechecks every positive witness without repeating the search.
+
+The common conditional exterior of the marked plane has grown from 585 to 630 original-coordinate hypotheses after accounting for past exclusions in either model. The 45 new common point exclusions imply new signed restrictions using the nine known point pairs. There are 268 newly excluded signed families and 802 physical signed cells, including the nonshort direction 1022. All these facts assume D(1297)=33 in bare specimen 323.
+
+Run `node verify-optional.mjs` for the proof replay. Run `node search-optional.mjs 1660` and `node search-optional.mjs 1664` to repeat both finite searches. The complete optional-point candidate sizes, positive certificates and residual histograms are in `optional-census.json`.
