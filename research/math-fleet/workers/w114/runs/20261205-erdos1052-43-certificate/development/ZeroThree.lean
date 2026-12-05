@@ -1287,4 +1287,17 @@ theorem derive_of_valid {l b D : ℕ} {xs : List ℕ} (hn : xs.Nodup)
         · obtain ⟨hgt', hle'⟩ := hvb f hf'
           exact ⟨hgt', hle'.trans hlo.le⟩
 
+
+/-- The conservative candidate enumeration used by the soundness theorem. -/
+abbrev successorList := genChildren
+
+/-- Boolean compositeness test used to reconstruct numerical witnesses. -/
+abbrev compositeTest := isComp
+
+/-- Integer validation of one zero-three charge assignment. -/
+abbrev nodeTest := checkNode
+
+/-- Greedy dyadic prices originally implemented by Julian Ibarz. -/
+abbrev reconstructedGreedy := greedyA
+
 end MathFleet.W114.ZeroThree
