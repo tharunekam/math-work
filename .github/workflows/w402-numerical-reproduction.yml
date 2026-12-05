@@ -1,0 +1,52 @@
+name: Reproduce both exact W402 numerical proof packets
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-numerical-reproduction.yml'
+      - 'research/math-fleet/workers/w402/search/natural_codes.py'
+      - 'research/math-fleet/workers/w402/search/natural_seven.py'
+      - 'research/math-fleet/workers/w402/search/seven_packet.py'
+      - 'research/math-fleet/workers/w402/search/subset_packet.py'
+      - 'research/math-fleet/workers/w402/checker/subset-packet.json'
+      - 'research/math-fleet/workers/w402/checker/reproduce_numeric.py'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: 8988873ef82ac3eb5cd29276bf6ab8f761e609c8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - name: Reconstruct from the positive graph archives and run the original static checker
+        run: |
+          set -euo pipefail
+          worker=evidence/research/math-fleet/workers/w402
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = 8988873ef82ac3eb5cd29276bf6ab8f761e609c8
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          python3 "$worker/checker/reproduce_numeric.py" "$worker" canonical result
+      - name: Preserve every return code, reconstructed digest, original lint verdict and graph replay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-numerical-reproduction-${{ github.run_id }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
