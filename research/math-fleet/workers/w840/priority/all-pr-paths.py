@@ -34,7 +34,12 @@ def output(name, item):
 def inventory_rows(stream):
     for line in stream:
         row=json.loads(line)
-        assert len(row["paths"]) >= row["changed"] >= 0
+        paths=row["paths"];count=row["changed"]
+        assert len(paths)==len(set(paths)) and all(isinstance(p,str) and p for p in paths)
+        if count is None:
+            assert {194321:100795,194681:101539}.get(row["pr"])==len(paths)
+        else:
+            assert type(count) is int and len(paths)>=count>=0
         yield row
 def evaluate(records):
     hits={name:[] for name in candidates}
@@ -47,41 +52,64 @@ def evaluate(records):
                     hits[key].append({k:row[k] for k in ("pr","base","head")} | {"path":path})
     return hits
 def lightweight_pulls(budget, updated_since=None):
-    """GraphQL lists every open main-bound PR and merged main-bound PRs for the last day."""
-    query="""query($cursor:String,$state:PullRequestState!,$order:IssueOrderField!) {
+    """Read the first changed paths in the same GraphQL snapshot as every PR identity."""
+    query="""query($cursor:String,$limit:Int!,$state:PullRequestState!,$order:IssueOrderField!,$paths:Boolean!) {
       repository(owner:"lefttosolve2",name:"open-math-agents") {
-        pullRequests(first:100,after:$cursor,baseRefName:"main",states:[$state],orderBy:{field:$order,direction:DESC}) {
-          nodes {number baseRefOid headRefOid mergedAt updatedAt}
+        pullRequests(first:$limit,after:$cursor,baseRefName:"main",states:[$state],orderBy:{field:$order,direction:DESC}) {
+          nodes {number baseRefOid headRefOid mergedAt updatedAt
+                 files(first:12) @include(if:$paths) {pageInfo {hasNextPage} nodes {path changeType}}}
           pageInfo {hasNextPage endCursor}
         }
       }
     }"""
     items={}
-    now=datetime.now(timezone.utc)
-    recent=(now-dt.timedelta(days=1)).isoformat()
+    recent=(datetime.now(timezone.utc)-dt.timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
     reports={}
     for state,order in (("OPEN","CREATED_AT"),("MERGED","UPDATED_AT")):
         if updated_since is not None: order="UPDATED_AT"
         cursor=None
-        count=pages=0
+        count=pages=short=0
         while True:
             budget.check()
-            request={"query":query,"variables":{"cursor":cursor,"state":state,"order":order}}
-            response=audit.api_json(["graphql","--input","-"],payload=request)
-            if response.get("errors"):raise RuntimeError(str(response["errors"])[:350])
-            page=response["data"]["repository"]["pullRequests"]
+            # A very large diff can time out its file field; the roster-only fallback
+            # preserves every head for the native complete-DAG path check below.
+            page=None
+            for limit,with_paths in ((100,True),(30,True),(100,False),(30,False)):
+                request={"query":query,"variables":{"cursor":cursor,"limit":limit,"paths":with_paths,"state":state,"order":order}}
+                try:
+                    response=audit.api_json(["graphql","--input","-"],payload=request,timeout=85)
+                    candidate=response["data"]["repository"]["pullRequests"]
+                    if candidate is None or any(not p for p in candidate["nodes"]):continue
+                    # Ignore file resolver errors only when the parent identity is intact.
+                    errors=response.get("errors",[])
+                    if any("files" not in error.get("path",[]) for error in errors):continue
+                    damaged={error["path"][3] for error in errors if len(error.get("path",[]))>=5 and isinstance(error["path"][3],int)}
+                    for i in damaged:
+                        candidate["nodes"][i].pop("files",None)
+                    page=candidate;break
+                except (audit.ApiFailure,KeyError,TypeError,subprocess.TimeoutExpired):
+                    continue
+            if page is None:raise RuntimeError("Could not read a complete listing at cursor "+str(cursor))
             pages+=1
             for pr in page["nodes"]:
                 audit.version(pr)
                 if state=="MERGED" and (not pr["mergedAt"] or pr["mergedAt"]<recent):continue
-                if updated_since and pr["updatedAt"] < updated_since:continue
-                items[pr["number"]]=pr
-                count+=1
+                if updated_since and pr["updatedAt"]<updated_since:continue
+                files=pr.pop("files",None)
+                items[pr["number"]]=pr;count+=1
+                if cache.get(pr) is not None or files is None or files["pageInfo"]["hasNextPage"]:continue
+                parts=files.get("nodes")
+                if not parts or any(not f or f["changeType"] not in ("ADDED","MODIFIED","DELETED") for f in parts):continue
+                paths={f["path"] for f in parts}
+                if len(paths)!=len(parts):continue
+                cache.put(dict(pr,changedFiles=len(paths)),paths,method="github-complete-files-same-response")
+                short+=1
+            if pages%25==0:print("GraphQL",state,pages,count,short,flush=True)
             bound=updated_since or (recent if state=="MERGED" else None)
             if not page["pageInfo"]["hasNextPage"] or bound and any(pr["updatedAt"]<bound for pr in page["nodes"]):break
             cursor=page["pageInfo"]["endCursor"]
             if not cursor:raise ValueError("incomplete PR cursor")
-        reports[state]={"pages":pages,"listed":count}
+        reports[state]={"pages":pages,"listed":count,"complete_small_diffs":short}
     return items,reports,recent
 
 archive=ROOT/"w245.zip"
@@ -99,7 +127,7 @@ with ZipFile(archive) as z:
 summary={"as_of":stamp(),"prior_run":47542558178,"prior_heads":len(rows),"previous_cutoff":terminal["check_end"],"previous_hits":evaluate(rows),"complete_at_new_cutoff":False}
 output("coverage.json",summary)
 print("IMMUTABLE_BASELINE "+json.dumps({k:summary[k] for k in ("prior_heads","previous_cutoff","previous_hits")}),flush=True)
-budget=audit.Budget(105)
+budget=audit.Budget(200)
 start=(datetime.now(timezone.utc)-dt.timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
 items,roster,since=lightweight_pulls(budget)
 unseen={n:p for n,p in items.items() if cache.get(p) is None}
