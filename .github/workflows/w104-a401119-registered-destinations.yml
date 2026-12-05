@@ -1,0 +1,35 @@
+name: W104 check exact registered A401119 destinations at canonical main
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-a401119-registered-destinations.yml'
+      - 'research/math-fleet/workers/w104/runs/degree22-upstream-check/inspect_registered.py'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/degree22-upstream-check/
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: upstream
+          sparse-checkout: |
+            statements/oeis-a401119.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Enumerate every tracked destination and the public database step list
+        run: python evidence/research/math-fleet/workers/w104/runs/degree22-upstream-check/inspect_registered.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: degree22-upstream-destinations-${{ github.sha }}
+          path: results/
