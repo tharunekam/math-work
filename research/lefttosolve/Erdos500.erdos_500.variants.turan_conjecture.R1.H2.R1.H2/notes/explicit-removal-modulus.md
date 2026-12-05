@@ -170,7 +170,32 @@ F(x)=F(1)u^3+(3F(1)+F'(1))tu^2+(3F(2)-F'(2))t^2u+F(2)t^3
 
 now gives $F(x)\ge0$ on the whole interval. Every transversal of an arbitrary clean repair obeys this lower bound, whether or not vertices with the same label are edited identically. Averaging over all transversals proves the host lower bound. Blowing up the six displayed toggles proves equality.
 
-For $r=q/M$, let $N(r)=1277+3416r$, $E(r)=6Ar/N(r)^3$ and $P(r)=24\cdot454757198760r^4/N(r)^4$. Multiplying all classes by the same arbitrarily large integer shows that $\eta<E(r)$ implies $\delta(\eta)\le P(r)$ on positive rational $r\le1/19$. The function $E$ increases strictly near zero. For each sufficiently small positive $\eta$, approximate the solution of $E(r)=\eta$ by rationals from above. The estimate applies to each $\eta$ independently, giving
+The file `verification/generate_nine_flip_certificates.js` reproduces the two Lean certificate modules and replays their 10,769 nodes. Run the following commands from this problem directory.
+
+```sh
+node verification/generate_nine_flip_certificates.js --check . W390NineCertificateData.lean
+node verification/all_scale_distance.js
+node verification/verify_all_scale_clauses.js
+```
+
+The indexed data have 84 triples, 126 quartets and 45 present triples. Four deliberate corruptions of an incidence row, weight, branch state and leaf each fail verification. The Lean source `W390NineBridge.lean` identifies these indices with actual vertex sets. `W390NineOptimum.lean` applies the five inequalities to every uniform clean graph. Kernel verification of these research modules is pending.
+
+### Finite bounds on the H2 modulus
+
+For $r=q/M$ put $N(r)=1277+3416r$ and write the normalized minimum edit and defect densities as
+\[
+D(r)=\frac{6(Ar+Br^2+Cr^3)}{N(r)^3},\qquad P(r)=\frac{24\cdot454757198760r^4}{N(r)^4}.
+\]
+For each rational $0<r\le1$, a valid nonnegative threshold obeys $\delta(\eta)\le P(r)$ whenever $0<\eta\le D(r)$. To see why equality at the upper edit budget is included, enlarge every class by the same positive integer. For every sufficiently large order $n$ the normalized minimum edit distance strictly exceeds $D(r)$ because $6\binom n3<n^3$. The defect density tends to $P(r)$. If $\delta(\eta)>P(r)$, the hypothesis of the registered theorem would therefore hold on arbitrarily large hosts whose cheapest repair exceeds the budget.
+
+The function $D$ is strictly increasing on $[0,1]$. Its derivative is $6(157038513120+62809256520r+403899435000r^2)/N(r)^4$. Consequently, given any $0<\eta<D(1)$ there is a unique $r_*\in(0,1)$ with $D(r_*)=\eta$. Approximating $r_*$ by rationals from above gives the pointwise bound $\delta(\eta)\le P(r_*)$. At $\eta=D(1)$ the rational profile $r=1$ applies directly. This uses no continuity or monotonicity assumption on $\delta$.
+
+| Light to heavy scale $q/M$ | Maximum edit tolerance $\eta$ for this row | Necessary upper bound on $\delta(\eta)$ |
+| --- | ---: | ---: |
+| $1$ | $5383250280/103359800557$ | $10914172770240/485067544014001$ |
+| $1/10$ | $12190242420/530064380357$ | $682135798140/4289811030229201$ |
+
+For the small-tolerance estimate take $E(r)=6Ar/N(r)^3$. The inequality $E(r)\le D(r)$ gives the earlier reciprocal-scale tests as special cases. The function $E$ increases strictly near zero. For each sufficiently small positive $\eta$, approximate the solution of $E(r)=\eta$ by rationals from above. The estimate applies to each $\eta$ independently, giving
 
 \[
 \limsup_{\eta\downarrow0}\frac{\delta(\eta)}{\eta^4}

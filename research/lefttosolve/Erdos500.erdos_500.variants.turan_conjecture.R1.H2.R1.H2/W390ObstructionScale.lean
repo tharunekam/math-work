@@ -17,7 +17,7 @@ def ValidAt (η δ : ℝ) : Prop :=
       ((G \ H).card : ℝ) + ((H \ G).card : ℝ) ≤ η * (n.choose 3 : ℝ)
 
 private theorem choose_bounds (n : ℕ) (hn : 4 ≤ n) :
-    6 * (n.choose 3 : ℝ) ≤ (n : ℝ)^3 ∧
+    6 * (n.choose 3 : ℝ) < (n : ℝ)^3 ∧
     (n : ℝ)^4 - 6*(n : ℝ)^3 ≤ 24 * (n.choose 4 : ℝ) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 4 := ⟨n-4, by omega⟩
   have three : (m+2)*((m+3)*((m+4)*1)) = 6*(m+4).choose 3 :=
@@ -41,9 +41,9 @@ def ScaledWitness (D P E : ℕ) : Prop :=
 
 /-- A uniform family at arbitrarily large orders rules out a threshold
 strictly above its limiting bad-quartet density. -/
-theorem necessary_counts (D P E : ℕ) (hD : 0 < D) (family : ScaledWitness D P E)
+private theorem necessary_counts_aux (D P E : ℕ) (hD : 0 < D) (family : ScaledWitness D P E)
     (η δ : ℝ) (hη : 0 ≤ η) (hδ : 0 ≤ δ) (valid : ValidAt η δ)
-    (edit : η*(D : ℝ)^3 < 6*(E : ℝ)) :
+    (edit : η*(D : ℝ)^3 ≤ 6*(E : ℝ)) (strict : 0 < η ∨ η*(D : ℝ)^3 < 6*(E : ℝ)) :
     δ*(D : ℝ)^4 ≤ 24*(P : ℝ) := by
   by_contra! large
   have gap : 0 < δ*(D : ℝ)^4 - 24*(P : ℝ) := sub_pos.mpr large
@@ -64,16 +64,36 @@ theorem necessary_counts (D P E : ℕ) (hD : 0 < D) (family : ScaledWitness D P 
   have scaled := mul_lt_mul_of_pos_right late (pow_pos hkR 3)
   obtain ⟨upper, lower⟩ := choose_bounds n hn4
   have count4 := mul_le_mul_of_nonneg_left lower hδ
-  have count3 := mul_le_mul_of_nonneg_left upper hη
-  rw [hnR] at count3 count4
+  rw [hnR] at upper count4
   have fits : ((W390.singleFour G).card : ℝ) ≤ δ * (n.choose 4 : ℝ) := by
     rw [bad, Nat.cast_mul, Nat.cast_pow]
     nlinarith only [scaled, count4]
   obtain ⟨H, hH, hfree, hsingle, cheap⟩ := after n hnN G uniform free fits
   have costly : (k : ℝ)^3*(E : ℝ) ≤ ((G \ H).card : ℝ) + ((H \ G).card : ℝ) := by
     exact_mod_cast far H hH ⟨hfree, hsingle⟩
-  have incompatible := mul_lt_mul_of_pos_right edit (pow_pos hkR 3)
-  nlinarith only [costly, cheap, count3, incompatible]
+  rcases strict with pos | less
+  · have count3 := mul_lt_mul_of_pos_left upper pos
+    have incompatible := mul_le_mul_of_nonneg_right edit (pow_nonneg hkR.le 3)
+    nlinarith only [costly, cheap, count3, incompatible]
+  · have count3 := mul_le_mul_of_nonneg_left upper.le hη
+    have incompatible := mul_lt_mul_of_pos_right less (pow_pos hkR 3)
+    nlinarith only [costly, cheap, count3, incompatible]
+
+/-- A uniform family at arbitrarily large orders rules out a threshold
+strictly above its limiting bad-quartet density. -/
+theorem necessary_counts (D P E : ℕ) (hD : 0 < D) (family : ScaledWitness D P E)
+    (η δ : ℝ) (hη : 0 ≤ η) (hδ : 0 ≤ δ) (valid : ValidAt η δ)
+    (edit : η*(D : ℝ)^3 < 6*(E : ℝ)) :
+    δ*(D : ℝ)^4 ≤ 24*(P : ℝ) :=
+  necessary_counts_aux D P E hD family η δ hη hδ valid edit.le (Or.inr edit)
+
+/-- At positive edit tolerance, the strict finite binomial inequality also excludes
+a density above the limiting defect fraction at the endpoint of the edit budget. -/
+theorem necessary_counts_endpoint (D P E : ℕ) (hD : 0 < D) (family : ScaledWitness D P E)
+    (η δ : ℝ) (hη : 0 < η) (hδ : 0 ≤ δ) (valid : ValidAt η δ)
+    (edit : η*(D : ℝ)^3 ≤ 6*(E : ℝ)) :
+    δ*(D : ℝ)^4 ≤ 24*(P : ℝ) :=
+  necessary_counts_aux D P E hD family η δ hη.le hδ valid edit (Or.inl hη)
 
 /-- The equal-weight nine-vertex obstruction specialized to its two class sizes. -/
 theorem necessary_profile (q M : ℕ) (hq : 0 < q) (hqM : q ≤ M)

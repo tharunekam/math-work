@@ -62,13 +62,12 @@ private theorem base_lower {V : Type*} [Fintype V] (c : V → Vertex) (q M : ℕ
           (fun _ he => edit_size H hH (sub he)) (fun _ he => (Finset.mem_filter.mp he).2)).symm
       _ ≤ weightedCost c witness H := Finset.sum_le_sum_of_subset sub
 
-/-- The graph has exactly the displayed number of exceptional quartets. Every
-uniform clean repair obeys the same weighted lower bound as its transversals. -/
-theorem exists_host (q M : ℕ) (hq : 0 < q) (hscale : 19*q ≤ M) :
-    ∃ G : Finset (Finset (Fin (3416*q+1277*M))), G ⊆ Finset.univ.powersetCard 3 ∧
-      ¬ G.ContainsCompleteHypergraph 3 4 ∧ (W390.singleFour G).card = 454757198760*q^4 ∧
-      ∀ H : Finset (Finset (Fin (3416*q+1277*M))), H ⊆ Finset.univ.powersetCard 3 →
-        W390Structure.Clean H → 122974560*(q*M^2) ≤ (G \ H).card + (H \ G).card := by
+/-- Prescribed positive class sizes yield the exact number of exceptional four-sets. -/
+theorem host_coloring (q M : ℕ) (hq : 0 < q) (hM : 0 < M) :
+    ∃ c : Fin (3416*q+1277*M) → Vertex,
+      (∀ i, Fintype.card (Fiber c i) = classSize baseSize heavy q M i) ∧
+      (∀ i, 0 < Fintype.card (Fiber c i)) ∧
+      (W390.singleFour (pull c witness)).card = 454757198760*q^4 := by
   obtain ⟨c, sizes⟩ := W390PrescribedClasses.exists_coloring _ _ (total_size q M)
   have base_pos : ∀ i : Vertex, 0 < baseSize i := by decide +kernel
   have scale_pos : ∀ i : Vertex, 0 < (if i ∈ heavy then M else q) := by
@@ -82,8 +81,18 @@ theorem exists_host (q M : ℕ) (hq : 0 < q) (hscale : 19*q ≤ M) :
     have outside : (exceptional \ heavy).card = 4 := by decide +kernel
     have coeff : coefficient baseSize exceptional = 454757198760 := by decide +kernel
     rw [weight_eq c baseSize heavy exceptional q M sizes, cap, outside, coeff, pow_zero, one_mul]
-  refine ⟨pull c witness, pull_uniform c witness, free_pull c witness witness_uniform witness_free,
-    (unique_single_count c pos witness witness_uniform exceptional witness_singleFour).trans exceptional_weight, ?_⟩
+  exact ⟨c, sizes, pos,
+    (unique_single_count c pos witness witness_uniform exceptional witness_singleFour).trans exceptional_weight⟩
+
+/-- The graph has exactly the displayed number of exceptional quartets. Every
+uniform clean repair obeys the same weighted lower bound as its transversals. -/
+theorem exists_host (q M : ℕ) (hq : 0 < q) (hscale : 19*q ≤ M) :
+    ∃ G : Finset (Finset (Fin (3416*q+1277*M))), G ⊆ Finset.univ.powersetCard 3 ∧
+      ¬ G.ContainsCompleteHypergraph 3 4 ∧ (W390.singleFour G).card = 454757198760*q^4 ∧
+      ∀ H : Finset (Finset (Fin (3416*q+1277*M))), H ⊆ Finset.univ.powersetCard 3 →
+        W390Structure.Clean H → 122974560*(q*M^2) ≤ (G \ H).card + (H \ G).card := by
+  obtain ⟨c, sizes, pos, bad⟩ := host_coloring q M hq (by omega)
+  refine ⟨pull c witness, pull_uniform c witness, free_pull c witness witness_uniform witness_free, bad, ?_⟩
   intro H hH clean
   rw [← edits_card]
   apply clean_repair_lower c pos witness H witness_uniform hH ((cleanOn_univ_iff H hH).mpr clean)
