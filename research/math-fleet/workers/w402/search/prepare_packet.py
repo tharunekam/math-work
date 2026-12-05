@@ -76,6 +76,9 @@ def prepare(worker,canonical,out):
         a=(files/path).read_bytes()
         if a!=(worker/"packet"/path).read_bytes():raise ValueError("registered parent packet mismatch: "+path)
     for path in [*primary,*[r["path"] for r in generated]]:
+        archived=worker/"packet"/path
+        if archived.is_file() and archived.read_bytes()!=(files/path).read_bytes():
+            raise ValueError("the independently materialized Lean candidate differs: "+path)
         target=canonical/path
         if target.exists():raise ValueError("candidate overlaps existing canonical source: "+path)
         target.parent.mkdir(parents=True,exist_ok=True)
