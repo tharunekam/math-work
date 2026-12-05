@@ -1,0 +1,29 @@
+name: Resolve the eight wider original W117 1214 red alternatives
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['.github/workflows/w117-frontier6-wider-1214.yml']
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs
+      - name: Check the original RUP partition, solve two new disjoint children and replay their certificates
+        run: python3 research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1214/hosted.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-wider-1214-original-${{ matrix.part }}
+          path: receipts
