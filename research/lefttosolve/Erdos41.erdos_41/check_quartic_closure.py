@@ -12,7 +12,8 @@ import time
 from depth16_global_optimize import push_file
 from depth15_hosted import PROBLEM, RECEIPTS
 
-TARGETS = ('CubicPairWeightBound', 'UnitGeometricScalar', 'UnitCubicSeparation', 'PairKernelSeries')
+TARGETS = ('EndpointTripleMomentNumerics', 'PairKernelSeries', 'UnitCubicSeparation',
+           'FiniteUnitCubicHorizon')
 IMPORT = re.compile(r'^\s*(?:(?:public|meta)\s+)*import\s+([A-Za-z0-9_.]+)', re.M)
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
