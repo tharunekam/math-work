@@ -1,3 +1,4 @@
+import SquarefreeDivisorSieve
 import FiniteSieveMoment
 import PrimitivePointSieve
 import BoundaryWeilSieve
@@ -319,3 +320,5 @@ import CyclicBoundary
 #print axioms W91.FiniteSieveMoment.sifted_window_error
 #print axioms W91.PrimitivePointSieve.exists_survivor
 #print axioms W91.PrimitivePointSieve.exists_point_of_order
+#print axioms W91.SquarefreeDivisorSieve.intersection_eq_product
+#print axioms W91.SquarefreeDivisorSieve.exists_of_divisor_counts
