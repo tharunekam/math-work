@@ -10,7 +10,8 @@ private def forget (k n : ℕ) : (Fin k ↪ Fin n) ↪ (Fin k → Fin n) where
   toFun e := e
   inj' := by
     intro e f h
-    ext i
+    apply Function.Embedding.ext
+    intro i
     exact congrFun h i
 
 /-- The ordered samples of distinct vertices. -/
@@ -106,7 +107,7 @@ private theorem average_mixture_error (G B D C : ℝ)
   have hq1 : G / D ≤ 1 := (div_le_iff₀ hD).2 (by simpa using hGD)
   have hh : (B + G) / (C + D) - G / D = (B - G / D * C) / (C + D) := by
     field_simp [ne_of_gt hD, ne_of_gt hT]
-    <;> ring
+    ring
   rw [hh, abs_div, abs_of_pos hT]
   apply div_le_div_of_nonneg_right _ hT.le
   apply abs_le.mpr
@@ -165,7 +166,6 @@ theorem average_injective_error (k n : ℕ) (hk : k ≤ n) (hn : 0 < n)
       | succ t =>
         simp only [Nat.succ_sub_one, pow_succ]
         field_simp [ne_of_gt hn']
-        <;> ring
 
 /-- Average a statistic over independent, ordered extensions of a fixed root.
 Each vertex is sampled with replacement. -/
@@ -216,7 +216,6 @@ private theorem normalize_weight_sum {α : Type*} (s : Finset α) (w : α → �
   simp only [Finset.sum_const, nsmul_eq_mul]
   have hs' : 0 < (s.card : ℝ) := by exact_mod_cast hs
   field_simp [ne_of_gt hs', ne_of_gt (sub_pos.mpr hLU)]
-  <;> ring
 
 /-- Signed statistics, such as the coefficients of a flag certificate, incur
 the collision error times the width of any enclosing interval. -/

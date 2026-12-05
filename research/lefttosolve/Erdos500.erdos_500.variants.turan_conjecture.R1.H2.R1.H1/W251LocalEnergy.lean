@@ -85,7 +85,6 @@ theorem edge_product_upper {α : Type*} [Fintype α] [Nonempty α] (e : α → �
     _ ≤ _ := h
     _ = _ := by
       field_simp [hcard.ne']
-      ring
 
 /-- An additive error for the certificate transfers to the global edge density. -/
 theorem density_of_certificate_error {α : Type*} [Fintype α] [Nonempty α]
