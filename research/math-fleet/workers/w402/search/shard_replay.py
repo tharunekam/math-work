@@ -32,9 +32,15 @@ def generate(rows, bound, directory, width=48):
             actions=lean_list(lean_action(a) for a in actions)
             lines.extend([f'def row{idx} : SearchRow :=',
                           f'  ⟨{n},{edges},{pivot},{lean_list(seen)},{actions}⟩',''])
+        lines += [f'def lookupGroup{number} (i : ℕ) : SearchRow :=', '  '+lookup(lo,hi)]
         write(0,f'W402Data{number:03d}',['RowCertificate'],'\n'.join(lines))
     dbname='W402ShardDB'
-    db='def db (i : ℕ) : SearchRow :=\n  '+lookup(0,len(rows))+'\n\n'+JOIN.replace('private theorem','theorem')
+    def select_group(first,last):
+        if last-first==1:
+            return f'lookupGroup{first} i'
+        mid=(first+last)//2
+        return f'(if i < {groups[mid][0]} then {select_group(first,mid)} else {select_group(mid,last)})'
+    db='def db (i : ℕ) : SearchRow :=\n  '+select_group(0,len(groups))+'\n\n'+JOIN.replace('private theorem','theorem')
     write(1,dbname,stages[0],db)
     for number,(lo,hi) in enumerate(groups):
         lines=[];sequence=0
