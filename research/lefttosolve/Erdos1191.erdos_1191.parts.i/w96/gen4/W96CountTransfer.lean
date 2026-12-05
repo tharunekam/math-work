@@ -50,7 +50,7 @@ theorem eventual_threshold {A B : ℕ → ℕ} (mono : Monotone B)
     simpa using (lt_div_iff₀ he).mp hrd
   have factors : (s * r) * e = d := by
     dsimp [s]
-    field_simp [hrpos.ne', he.ne'] <;> ring
+    field_simp [hrpos.ne', he.ne']
   have sq : 0 < r ^ 2 - 4 := by nlinarith [sq_nonneg (r-2)]
   obtain ⟨N, hN⟩ := exists_nat_ge (((C : ℝ) + 4) / (r^2 - 4))
   obtain ⟨M, hM⟩ := exists_nat_ge ((q : ℝ) / (s-1))
@@ -88,8 +88,8 @@ theorem half_liminf_le {A B : ℕ → ℕ} (mono : Monotone B)
       liminf (fun n => ENNReal.ofReal (critical B n)) atTop := by
   apply ENNReal.le_of_forall_pos_nnreal_lt
   intro e he heL
-  have mulLt := (ENNReal.lt_div_iff_mul_lt (Or.inl (by norm_num : (2 : ℝ≥0∞) ≠ 0))
-    (Or.inl (by norm_num : (2 : ℝ≥0∞) ≠ ⊤))).mp heL
+  have mulLt := (ENNReal.lt_div_iff_mul_lt (Or.inl (by norm_num : (2 : ENNReal) ≠ 0))
+    (Or.inl (by norm_num : (2 : ENNReal) ≠ ⊤))).mp heL
   obtain ⟨z, hez, hz⟩ := exists_between mulLt
   have hzt : z ≠ ⊤ := (lt_of_lt_of_le hz le_top).ne
   have he' : (0 : ℝ) < e := by exact_mod_cast he

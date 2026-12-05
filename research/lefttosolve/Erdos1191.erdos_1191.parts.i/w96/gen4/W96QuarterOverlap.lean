@@ -14,6 +14,29 @@ open scoped Topology
 /-- The selected marks of the source Sidon set. -/
 def selected (α : ℝ) (S : Set ℕ) : Set ℕ := {x | x ∈ S ∧ nearParity α 1 x}
 
+/-- Positive cutoff counts of any infinite set of natural numbers diverge. -/
+theorem count_diverges {X : Set ℕ} (hinf : X.Infinite) : Tendsto (count X) atTop atTop := by
+  have hpos := hinf.sdiff (Set.finite_singleton (0 : ℕ))
+  rw [Filter.tendsto_atTop]
+  intro n
+  obtain ⟨V,sub,size⟩ := hpos.exists_subset_card_eq n
+  filter_upwards [Filter.eventually_ge_atTop (V.sup id)] with x hx
+  have cover : (V : Set ℕ) ⊆ X ∩ Icc 1 x := by
+    intro z hz
+    obtain ⟨hzX,hn⟩ := sub hz
+    have nonzero : z ≠ 0 := fun he => hn (by simpa only [Set.mem_singleton_iff] using he)
+    have hmax : z ≤ V.sup id := Finset.le_sup (f := id) hz
+    exact ⟨hzX,by omega,hmax.trans hx⟩
+  have fin : (X ∩ Icc 1 x).Finite := (Set.finite_Icc 1 x).subset Set.inter_subset_right
+  have h := Set.ncard_le_ncard cover fin
+  rwa [Set.ncard_coe_finset,size] at h
+
+private theorem hits_infinite {α : ℝ} {S : Set ℕ} (hits : Hits α S) : S.Infinite := by
+  intro fin
+  obtain ⟨L,hL⟩ := fin.bddAbove
+  obtain ⟨x,hx,hlarge,_⟩ := hits 0 1 (by norm_num) L
+  exact (not_le_of_gt hlarge) (hL hx)
+
 /-- Under dense phase visits, a perfect difference extension of the prescribed
 prefix differs from the selected source on negligibly many marks for every
 one of countably many divergent counting gauges. -/
@@ -50,8 +73,7 @@ quarter-density counts, including counts of actual common marks. -/
 theorem quarter_overlap {α : ℝ} {S : Set ℕ} (F : Finset ℕ) (B : ℕ)
     (hS : IsSidon S) (hF : IsSidon (F : Set ℕ)) (bound : ∀ f ∈ F, f ≤ B)
     (phaseF : ∀ f ∈ F, nearParity α 0 f) (irr : Irrational α) (hits : Hits α S)
-    (P : ℕ → Set ℕ) (sourceGrows : Tendsto (count S) atTop atTop)
-    (testGrows : ∀ i, Tendsto (count (P i)) atTop atTop)
+    (P : ℕ → Set ℕ) (testInfinite : ∀ i, (P i).Infinite)
     (sourceDensity : Tendsto (fun x => (count (selected α S) x : ℝ)/(count S x : ℝ)) atTop (𝓝 (1/4)))
     (testDensity : ∀ i, Tendsto (fun x => (count (selected α S ∩ P i) x : ℝ)/(count (P i) x : ℝ))
       atTop (𝓝 (1/4))) :
@@ -63,8 +85,8 @@ theorem quarter_overlap {α : ℝ} {S : Set ℕ} (F : Finset ℕ) (B : ℕ)
   let W : ℕ → ℕ → ℕ := Nat.rec (count S) (fun i _ => count (P i))
   have grows (i : ℕ) : Tendsto (W i) atTop atTop := by
     cases i with
-    | zero => exact sourceGrows
-    | succ i => exact testGrows i
+    | zero => exact count_diverges (hits_infinite hits)
+    | succ i => exact count_diverges (testInfinite i)
   obtain ⟨A,hs,hp,hseg,small⟩ := perfect_negligible_edits F B hS hF bound phaseF irr hits W grows
   have nonneg (X : Set ℕ) : ∀ᶠ x in atTop, (0 : ℝ) ≤ count X x :=
     Filter.Eventually.of_forall (fun x => Nat.cast_nonneg _)

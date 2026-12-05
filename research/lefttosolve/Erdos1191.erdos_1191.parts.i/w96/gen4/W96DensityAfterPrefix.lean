@@ -10,7 +10,7 @@ namespace W96DensityAfterPrefix
 open Set Filter
 
 /-- Critical lower density of the positive marks of an increasing natural sequence. -/
-noncomputable def lowerDensity (a : ℕ → ℕ) : ℝ≥0∞ :=
+noncomputable def lowerDensity (a : ℕ → ℕ) : ENNReal :=
   liminf (fun x => ENNReal.ofReal (W96CountTransfer.critical
     (fun n => (range a ∩ Icc 1 n).ncard) x)) atTop
 
