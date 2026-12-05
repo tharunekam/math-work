@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/w57-geometry.yml'
       - 'research/math-fleet/workers/w57/erdos99/lean/*.lean'
+      - 'research/math-fleet/workers/w57/erdos99/prerequisites/Erdos99.erdos_99.R2.lean'
 
 permissions:
   contents: read
@@ -32,7 +33,9 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: evidence
-          sparse-checkout: ${{ env.SOURCE }}
+          sparse-checkout: |
+            research/math-fleet/workers/w57/erdos99/lean
+            research/math-fleet/workers/w57/erdos99/prerequisites
           persist-credentials: false
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -111,7 +114,7 @@ jobs:
           reduction=OMAReductions/R_Erdos99_erdos_99_R2
           (
             set -euxo pipefail
-            curl -fsSL --retry 3 -o "$reduction.lean" "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$UPSTREAM/reductions/Erdos99.erdos_99.R2.lean"
+            cp "$src/../prerequisites/Erdos99.erdos_99.R2.lean" "$reduction.lean"
             test "$(git hash-object "$reduction.lean")" = "$REDUCTION_BLOB"
             printf '%s  %s\n' "$REDUCTION_SHA256" "$reduction.lean" | sha256sum --strict --check
             lean --root=. -o "$reduction.olean" "$reduction.lean"
