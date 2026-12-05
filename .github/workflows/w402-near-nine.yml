@@ -1,0 +1,64 @@
+name: Verify W402 distance-nine arithmetic
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-near-nine.yml'
+      - 'research/math-fleet/workers/w402/search/numerical_core.py'
+      - 'research/math-fleet/workers/w402/lean/LocalDistance9.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-slim
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          sparse-checkout-cone-mode: false
+      - name: Rebuild the numerical checker from the worker's exact Lean definitions
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w402
+          sha256sum "$worker/lean/LocalDistance9.lean" "$worker/search/numerical_core.py"
+          python3 "$worker/search/numerical_core.py" "$worker/lean" replay
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          printf '%s\n' 'leanprover/lean4:v4.33.1' > replay/lean-toolchain
+      - name: Check all 251 rows, their composition, and the shortest-path starting state
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd replay
+          export LEAN_PATH="$PWD"
+          mkdir -p receipts
+          git rev-parse HEAD | tee receipts/worker-head
+          lean --version | tee receipts/lean-version
+          while read -r module; do
+            sha256sum "$module.lean" >> receipts/source-sha256
+            echo "lean -j1 -o $module.olean $module.lean" | tee -a receipts/commands
+            if timeout 240 lean -j1 -o "$module.olean" "$module.lean" > "receipts/$module.log" 2>&1; then
+              echo 0 > "receipts/$module.exit"
+              sha256sum "$module.olean" >> receipts/olean-sha256
+              cat "receipts/$module.log"
+            else
+              status=$?
+              echo "$status" > "receipts/$module.exit"
+              cat "receipts/$module.log"
+              exit "$status"
+            fi
+          done < modules.txt
+      - name: Preserve every command, exit status, original output, and source digest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-near-nine-${{ github.run_id }}
+          path: replay/receipts
+          retention-days: 30
