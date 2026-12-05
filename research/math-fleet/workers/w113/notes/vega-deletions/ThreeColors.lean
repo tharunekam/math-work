@@ -99,5 +99,36 @@ theorem properDeleted (d : Nat) (hd : 2 ≤ d) (x y : Deleted d) (adj : apexDele
 theorem noHomToDeleted (d : Nat) (hd : 2 ≤ d) (f : Fin 13 → Deleted d)
     (hf : ∀ x y, edge13 x y = true → apexDeletedEdge d (f x) (f y)) : False :=
   noThreeColoring (fun x => lightColor d (f x)) (fun x y h => properDeleted d hd _ _ (hf x y h))
+-- Verbatim adjacency from the checked root four-stratum reduction.
+def registeredAdj : Fin 5 ⊕ Fin 8 → Fin 5 ⊕ Fin 8 → Prop := fun x y =>
+    match x, y with
+    | Sum.inl p, Sum.inl q =>
+        2 ≤ (q.val + 5 - p.val) % 5 ∧ (q.val + 5 - p.val) % 5 ≤ 3
+    | Sum.inl p, Sum.inr t | Sum.inr t, Sum.inl p =>
+        ((t.val = 0 ∨ t.val = 3) ∧ p.val < 2) ∨
+        ((t.val = 4 ∨ t.val = 1) ∧ 2 ≤ p.val ∧ p.val < 4) ∨
+        ((t.val = 2 ∨ t.val = 5) ∧ 4 ≤ p.val)
+    | Sum.inr t₁, Sum.inr t₂ =>
+        (t₁.val < 6 ∧ t₂.val < 6 ∧ ((t₁.val + 1) % 6 = t₂.val ∨ (t₂.val + 1) % 6 = t₁.val)) ∨
+        (t₁.val = 6 ∧ (t₂.val = 0 ∨ t₂.val = 4 ∨ t₂.val = 2 ∨ t₂.val = 7)) ∨
+        (t₂.val = 6 ∧ (t₁.val = 0 ∨ t₁.val = 4 ∨ t₁.val = 2 ∨ t₁.val = 7)) ∨
+        (t₁.val = 7 ∧ (t₂.val = 3 ∨ t₂.val = 1 ∨ t₂.val = 5 ∨ t₂.val = 6)) ∨
+        (t₂.val = 7 ∧ (t₁.val = 3 ∨ t₁.val = 1 ∨ t₁.val = 5 ∨ t₁.val = 6))
+
+def fromIndex (x : Fin 13) : Fin 5 ⊕ Fin 8 :=
+  if h : x.val < 5 then .inl ⟨x.val, h⟩ else .inr ⟨x.val-5, by omega⟩
+
+instance (a b : Fin 5 ⊕ Fin 8) : Decidable (registeredAdj a b) := by
+  cases a <;> cases b <;> unfold registeredAdj <;> infer_instance
+
+set_option maxHeartbeats 500000 in
+theorem flatAdj (x y : Fin 13) : edge13 x y = true ↔ registeredAdj (fromIndex x) (fromIndex y) := by
+  by_cases hx : x.val < 5 <;> by_cases hy : y.val < 5 <;>
+    simp [edge13, fromIndex, registeredAdj, crossAdj, exteriorAdj, hx, hy]
+
+theorem noRegisteredHomToDeleted (d : Nat) (hd : 2 ≤ d)
+    (f : (Fin 5 ⊕ Fin 8) → Deleted d)
+    (hf : ∀ x y, registeredAdj x y → apexDeletedEdge d (f x) (f y)) : False :=
+  noHomToDeleted d hd (fun x => f (fromIndex x)) (fun x y h => hf _ _ ((flatAdj x y).mp h))
 end Vega13Colors
-#print axioms Vega13Colors.noHomToDeleted
+#print axioms Vega13Colors.noRegisteredHomToDeleted
