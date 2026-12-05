@@ -7,7 +7,7 @@ namespace OMA.S_mo_460505.Projection
 
 open PlaneIntersection
 
-variable {S : Type} [Finite S] {L : Set (Set S)}
+variable {S : Type} {L : Set (Set S)}
 
 def DirectionPoint (c : S) (A : Set S) := {x : S // x ∈ A ∧ x ≠ c}
 
@@ -73,7 +73,7 @@ theorem transverse_triple (hL : IsLinearSpace L) (f : Frame L c A B D)
 
 private def planeOf (hL : IsLinearSpace L) (f : Frame L c A B D)
     (t : DirectionPoint c A × DirectionPoint c B × DirectionPoint c D) :
-    External L c A B D := by
+    External L c A B D := ⟨hull L {t.1.val,t.2.1.val,t.2.2.val}, by
   obtain ⟨x,y,z⟩ := t
   let P := hull L {x.val,y.val,z.val}
   have hp : IsPlane L P := ⟨x.val, y.val, z.val,
@@ -84,12 +84,14 @@ private def planeOf (hL : IsLinearSpace L) (f : Frame L c A B D)
   obtain ⟨hx,hy,hz⟩ := generators_mem (L := L) (x := x.val) (y := y.val) (z := z.val)
   have hc : c ∉ P := fun hc => f.noPlane P hp (line_in_plane hp f.lineA hc f.rootA x hx)
     (line_in_plane hp f.lineB hc f.rootB y hy) (line_in_plane hp f.lineD hc f.rootD z hz)
-  exact ⟨P, hp, hc, ⟨_,hx,x.property.1⟩, ⟨_,hy,y.property.1⟩, ⟨_,hz,z.property.1⟩⟩
+  exact ⟨hp, hc, ⟨_,hx,x.property.1⟩, ⟨_,hy,y.property.1⟩, ⟨_,hz,z.property.1⟩⟩⟩
 
 private theorem intersection_single {P E : Set S} (hp : IsPlane L P) (hc : c ∉ P)
     (he : E ∈ L) (hr : c ∈ E) {x y : S} (hx : x ∈ P ∩ E) (hy : y ∈ P ∩ E) : x = y := by
   by_contra h
   exact hc (plane_isClosed hp E he x hx.1 y hy.1 h hx.2 hy.2 hr)
+
+variable [Finite S]
 
 /-- Plane multiplicities retain their exact endpoint assignments. -/
 noncomputable def externalPlaneEquiv (hL : IsLinearSpace L) (hb : IsBalanced L)
@@ -118,7 +120,7 @@ noncomputable def externalPlaneEquiv (hL : IsLinearSpace L) (hb : IsBalanced L)
     let Q := planeOf hL f (xa,yb,zd)
     apply Set.eq_of_subset_of_ncard_le (s := Q.val) (t := P)
     · apply hull_subset_closed _ (plane_isClosed hp)
-      simpa using (show x ∈ P ∧ y ∈ P ∧ z ∈ P from ⟨hxp,hyp,hzp⟩)
+      simpa only [Set.insert_subset_iff, Set.singleton_subset_iff] using (show x ∈ P ∧ y ∈ P ∧ z ∈ P from ⟨hxp,hyp,hzp⟩)
     · exact (hb.2 P Q.val hp Q.property.1).le
 
 theorem externalPlane_card (hL : IsLinearSpace L) (hb : IsBalanced L)
