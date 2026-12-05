@@ -7,6 +7,12 @@ open Erdos132.PatternRestriction
 def HasRepresentative {n : ℕ} (keep : ℕ → ℕ → Prop) (d : Colouring n 4) : Prop :=
   ∃ code, keep n code ∧ Nonempty (Embedding (packed n code) d)
 
+/-- Transport a packed model across an equality of its site cardinality. -/
+theorem reindex_site_count {m n k : Nat} {d : Colouring k 4} {code : Nat}
+    (size : m = n) (e : Embedding (packed m code) d) : Nonempty (Embedding (packed n code) d) := by
+  cases size
+  exact ⟨e⟩
+
 /-- Deleting the last site is the first operation of the coverage induction. -/
 def deleteLast {n : ℕ} (d : Colouring (n+1) 4) : Colouring n 4 :=
   fun i j => d i.castSucc j.castSucc
@@ -60,7 +66,7 @@ theorem representatives_of_matches {n k : ℕ} {keep : ℕ → ℕ → Prop}
   rcases split j ok with no | ⟨size, isKept⟩
   · exact (no (restrict_realization e h)).elim
   · refine ⟨codes j, isKept, ?_⟩
-    simpa only [size] using (show Nonempty (Embedding (packed (sites j) (codes j)) _) from ⟨e⟩)
+    exact reindex_site_count size e
 
 end Erdos132.Coverage
 
