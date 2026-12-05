@@ -1,3 +1,4 @@
+import PrimePowerEmptyArc
 import BoseEmptyWindow
 import GridPuncture
 import EmptyArcLift
@@ -166,3 +167,5 @@ import CyclicBoundary
 #print axioms W38.GridPuncture.exists_avoiding_linear_forms
 #print axioms W38.GridPuncture.exists_avoiding_linear_forms_of_lt
 #print axioms W38.BoseEmptyWindow.quadratic_empty_arc
+#print axioms W38.PrimePowerEmptyArc.finite_field_square_predecessor
+#print axioms W38.PrimePowerEmptyArc.prime_power_square_predecessor
