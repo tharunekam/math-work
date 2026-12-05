@@ -13,6 +13,7 @@ on:
       - research/math-fleet/workers/w112/QuantitativeExtension.lean
       - research/math-fleet/workers/w112/RelativeChains.lean
       - research/math-fleet/workers/w112/IntegralBasisLifting.lean
+      - research/math-fleet/workers/w112/CoverChains.lean
 permissions:
   contents: read
 jobs:
@@ -81,7 +82,7 @@ jobs:
           stage("canonical","reductions/mo-364725.R1.lean","OMAReductions.R_mo_364725_R1","b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8")
           stage("canonical","reductions/mo-364725.R2.lean","OMAReductions.R_mo_364725_R2","f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258")
           stage("gluing","research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/gluing/Gluing.lean","Gluing","f100d646632a7f265e223a82df7bcb8645966262f749f1e864894513689f167a")
-          for m in ("VertexExtension","VertexLink","SparseParity","TwoMissingRidges","QuantitativeLower","OddCofaceCount","QuantitativeExtension","RelativeChains","IntegralBasisLifting"):
+          for m in ("VertexExtension","VertexLink","SparseParity","TwoMissingRidges","QuantitativeLower","OddCofaceCount","QuantitativeExtension","RelativeChains","IntegralBasisLifting","CoverChains"):
               stage("worker",f"research/math-fleet/workers/w112/{m}.lean",m)
           assert git("formal","rev-parse","HEAD")=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
           assert hashlib.sha256(Path("formal/lake-manifest.json").read_bytes()).hexdigest()=="c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
@@ -158,13 +159,14 @@ jobs:
               geo=pool.submit(geometry)
               sparse=pool.submit(parity)
               def odd():
-                  return compile_module("OddCofaceCount") and audit("OddCofaceCount",["W112.eraseCofaceIncidences","W112.oddCofaceCount"])
+                  return compile_module("OddCofaceCount") and audit("OddCofaceCount",["W112.eraseCofaceIncidences","W112.oddCofaceCount","W112.oddCofaceCountAvoidingRidge"])
               incidence=pool.submit(odd)
               def basis():
                   return compile_module("IntegralBasisLifting") and audit("IntegralBasisLifting",["W112.splitIntegralBasisCoefficients"])
               lift=pool.submit(basis)
               result={**geo.result(),"parity":sparse.result(),"odd_coface_count":incidence.result(),"integral_basis":lift.result()}
           result["quantitative_extension"]=result["two_missing_ridges"] and result["odd_coface_count"] and compile_module("QuantitativeExtension") and audit("QuantitativeExtension",["W112.Quantitative.extend_of_few_bad_cofaces"])
+          result["cover_chains"]=result["relative_chains"] and compile_module("CoverChains") and audit("CoverChains",["W112.CoverChains."+n for n in ("unused_coordinate_unique","fill_avoiding_ridges","apex_unit_section")])
           (R/"results.json").write_text(json.dumps(result,indent=2)+"\n")
           sys.exit(0 if all(result.values()) else 1)
           PY
