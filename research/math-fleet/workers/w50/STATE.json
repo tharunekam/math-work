@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T13:01:25Z",
+  "updated_at": "2026-12-05T13:15:00Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -384,7 +384,7 @@
   },
   "vesztergombi": {
     "target": "erdos-132.R2.H1.R1.H1",
-    "status": "Complete 18-module source candidate exists for the exact canonical child. Full official checker is pending. No proof claim or submission until accepted.",
+    "status": "HELD_EXISTING_PR",
     "deconfliction": [
       "receipts/second-distance-fleet-claims.json",
       "receipts/second-distance-fork-trees.json"
@@ -405,38 +405,43 @@
       ]
     },
     "remaining": [
-      "Read first canonical checker diagnostics, repair sources, regenerate, rerun until accepted. Verify deconfliction on filing."
+      "Capture official repaired candidate checker result as root research. Monitor existing upstream batch."
     ],
     "candidate": {
-      "source": "3a88e88218af7f12eca27c7a0ff41b62b04b0bc7",
+      "source": "8fa3e63f98ed7995e7c934904498bb5b8eba3677",
       "file": "canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",
       "target": "OMA.R_erdos_132_R2_H1_R1.H1",
-      "official_run": 47522009313,
+      "official_run": 47523415371,
       "inner_geometry_run": 47518526487,
       "finite_charge_run": 47519160212,
       "oriented_chord_run": 47520388225,
       "angular_and_degree_run": 47520143933,
       "first_official_run": 47520526468,
-      "sha256": "7184dae5d5bb3b44988f8ef40d9feba152ea4a1429158251e73a8236f87794a3",
+      "sha256": "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777",
       "verified_support": [
         "extreme lens",
         "selection of ordered rays at an extreme vertex (targeted imports)",
         "degree-four incidence theorem",
         "strict chord ordering, canonical parent imports, hosted ARM"
       ],
-      "local_lint": "receipts/second-distance-lint.json"
+      "local_lint": "receipts/second-distance-lint.json",
+      "independent_source_review": "canonical-second/reviews/independent-source-263f00c8.json",
+      "independent_prerequisites": "checks/second-distance-independent-prerequisites.json"
     },
     "first_verified_geometry": {
       "run": 47515702801,
       "job": 145660648138,
       "receipt": "receipts/rank-one-inner-baseline.txt"
-    }
+    },
+    "open_pr": "https://github.com/lefttosolve2/open-math-agents/pull/198111"
   },
   "golden_residues": {
     "job": 145650805327,
     "receipt": "receipts/golden-four-residue-field.json",
     "scope": "real embedding, four-element residue field, kernel equal to twice the ring, separated dyadic filtration",
-    "plane_status": "awaiting full chain"
+    "plane_status": "KERNEL_VERIFIED",
+    "full_check": "receipts/golden-plane-full.json",
+    "conclusion": "A finite planar configuration with all coordinates in ℚ(√5) satisfies |A| ≤ 2^|rareDistances A|."
   },
   "previous_fleet_publication": {
     "worker": "w116",
