@@ -1,0 +1,171 @@
+{
+  "source_commit": "bdf7cbe04807dfe9f21f8b540574299f47557262",
+  "canonical_commit": "cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sources": {
+    "OMAStatements.S_mo_364725": {
+      "origin": "canonical",
+      "commit": "cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462",
+      "path": "statements/mo-364725.lean",
+      "snapshot": "sources/canonical/OMAStatements.S_mo_364725.lean",
+      "sha256": "ee1683863e1a50d8a1f70997d2345c129b2f994c19f32f8b0bdcd6c3dc82fd8c",
+      "blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62"
+    },
+    "OMAReductions.R_mo_364725_R2": {
+      "origin": "canonical",
+      "commit": "cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462",
+      "path": "reductions/mo-364725.R2.lean",
+      "snapshot": "sources/canonical/OMAReductions.R_mo_364725_R2.lean",
+      "sha256": "f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258",
+      "blob": "8aa2c0a7fbe7863b060425fa2d319b89d016b073"
+    },
+    "CutRidgeExactness": {
+      "origin": "worker",
+      "commit": "bdf7cbe04807dfe9f21f8b540574299f47557262",
+      "path": "research/math-fleet/workers/w112/gen2/CutRidgeExactness.lean",
+      "snapshot": "sources/worker/CutRidgeExactness.lean",
+      "sha256": "5de6acc5d29267caa666c3e135e32304462bb8a04e190f63c4f1e8fa6c3b3d66",
+      "blob": "d05fa9d12f0d5ad4a00afa4335fb4d51fba31052"
+    },
+    "CutRidgeSimplex": {
+      "origin": "worker",
+      "commit": "bdf7cbe04807dfe9f21f8b540574299f47557262",
+      "path": "research/math-fleet/workers/w112/gen2/CutRidgeSimplex.lean",
+      "snapshot": "sources/worker/CutRidgeSimplex.lean",
+      "sha256": "627a4baa73f01d3068ffa0a7a93b57a31be02e4e2c9ee65f98f892e996502c67",
+      "blob": "84998f60c49fd37ecf52122208f86e7ed6154f3c"
+    },
+    "TransferTwoMinors": {
+      "origin": "worker",
+      "commit": "bdf7cbe04807dfe9f21f8b540574299f47557262",
+      "path": "research/math-fleet/workers/w112/gen2/TransferTwoMinors.lean",
+      "snapshot": "sources/worker/TransferTwoMinors.lean",
+      "sha256": "cf7f532cee7bab15610bf6d0782e20b98319500253b63dceeca522472fd2bb0c",
+      "blob": "594df7e1c9d1d5c5a1e0b35363aa13da9615e847"
+    },
+    "CommonCoreTransfer": {
+      "origin": "worker",
+      "commit": "bdf7cbe04807dfe9f21f8b540574299f47557262",
+      "path": "research/math-fleet/workers/w112/gen2/CommonCoreTransfer.lean",
+      "snapshot": "sources/worker/CommonCoreTransfer.lean",
+      "sha256": "c0751c3461611a7a58dcb392a6c73cfd50c2f2d5808f7828b7ddc4af4cbcc259",
+      "blob": "5d3a0127602a35dcb67eabc1ade61e6fa0ed5b56"
+    }
+  },
+  "commands": [
+    {
+      "label": "canonical",
+      "argv": [
+        "lake",
+        "build",
+        "OMAReductions.R_mo_364725_R2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "CutRidgeExactness",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CutRidgeExactness.olean",
+        "CutRidgeExactness.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "CutRidgeExactness-axioms",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "CutRidgeSimplex",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CutRidgeSimplex.olean",
+        "CutRidgeSimplex.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "CutRidgeSimplex-axioms",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "TransferTwoMinors",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/TransferTwoMinors.olean",
+        "TransferTwoMinors.lean"
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "CommonCoreTransfer",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CommonCoreTransfer.olean",
+        "CommonCoreTransfer.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "runner_arch": "aarch64",
+  "workflow_commit": "38e1db57feb78c87d8d52c88c9dc90d68aaacb97",
+  "run_id": "47536236372",
+  "round": 1,
+  "observed_worker_ref": "refs/heads/research/math-fleet/w112",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "declarations": [
+    "W112.CutRidgeExactness.side_eval_of_two_term",
+    "W112.CutRidgeExactness.positive_periods_eq_one",
+    "W112.CutRidgeExactness.exact_project_drop",
+    "W112.CutRidgeExactness.exact_project_keep",
+    "W112.CutRidgeExactness.unit_period_of_other_zero",
+    "W112.CutRidgeExactness.simplex_boundary_two_term",
+    "W112.CutRidgeExactness.simplex_positive_periods_eq_one",
+    "W112.TransferTwoMinors.signed_by_membership",
+    "W112.TransferTwoMinors.rectangle_factors",
+    "W112.TransferTwoMinors.all_two_minors_small",
+    "W112.CommonCoreTransfer.total_zero",
+    "W112.CommonCoreTransfer.unit_coefficients",
+    "W112.CommonCoreTransfer.supported_outside_core",
+    "W112.CommonCoreTransfer.graphic_transfer",
+    "W112.CommonCoreTransfer.graphic_transfer_all"
+  ],
+  "checked": {
+    "CutRidgeExactness": "passed",
+    "CutRidgeSimplex": "passed",
+    "TransferTwoMinors": "compile-failed",
+    "CommonCoreTransfer": "compile-failed"
+  },
+  "accepted": false
+}

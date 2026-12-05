@@ -1,0 +1,97 @@
+CommonCoreTransfer.lean:47:83: error: unexpected token ',*'; expected ']'
+CommonCoreTransfer.lean:32:85: error: unsolved goals
+case neg.inl.inl
+m : ℕ
+J : Type u_1
+inst✝ : Fintype J
+select : J ↪ PhysicalFace m
+r H : PhysicalFace m
+a : Fin m
+ha : a ∉ r
+term : twoTerm fun i => simplexEntry (insert a r) (select i) * simplexEntry (select i) H
+h : sgn (insert a r) a = 1
+hz : ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 0
+⊢ ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 0 ∨
+    ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1 ∨
+      ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = -1
+
+case neg.inl.inr.inl
+m : ℕ
+J : Type u_1
+inst✝ : Fintype J
+select : J ↪ PhysicalFace m
+r H : PhysicalFace m
+a : Fin m
+ha : a ∉ r
+term : twoTerm fun i => simplexEntry (insert a r) (select i) * simplexEntry (select i) H
+h : sgn (insert a r) a = 1
+hp : ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1
+⊢ ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 0 ∨
+    ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1 ∨
+      ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = -1
+
+case neg.inl.inr.inr
+m : ℕ
+J : Type u_1
+inst✝ : Fintype J
+select : J ↪ PhysicalFace m
+r H : PhysicalFace m
+a : Fin m
+ha : a ∉ r
+term : twoTerm fun i => simplexEntry (insert a r) (select i) * simplexEntry (select i) H
+h : sgn (insert a r) a = 1
+hn : ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = -1
+⊢ ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 0 ∨
+    ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1 ∨
+      ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = -1
+
+case neg.inr.inl
+m : ℕ
+J : Type u_1
+inst✝ : Fintype J
+select : J ↪ PhysicalFace m
+r H : PhysicalFace m
+a : Fin m
+ha : a ∉ r
+term : twoTerm fun i => simplexEntry (insert a r) (select i) * simplexEntry (select i) H
+h : sgn (insert a r) a = -1
+hz : ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 0
+⊢ ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 0 ∨
+    -∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1 ∨
+      ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1
+
+case neg.inr.inr.inl
+m : ℕ
+J : Type u_1
+inst✝ : Fintype J
+select : J ↪ PhysicalFace m
+r H : PhysicalFace m
+a : Fin m
+ha : a ∉ r
+term : twoTerm fun i => simplexEntry (insert a r) (select i) * simplexEntry (select i) H
+h : sgn (insert a r) a = -1
+hp : ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1
+⊢ ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 0 ∨
+    -∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1 ∨
+      ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1
+
+case neg.inr.inr.inr
+m : ℕ
+J : Type u_1
+inst✝ : Fintype J
+select : J ↪ PhysicalFace m
+r H : PhysicalFace m
+a : Fin m
+ha : a ∉ r
+term : twoTerm fun i => simplexEntry (insert a r) (select i) * simplexEntry (select i) H
+h : sgn (insert a r) a = -1
+hn : ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = -1
+⊢ ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 0 ∨
+    -∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1 ∨
+      ∑ j, simplexEntry (insert a r) (select j) * simplexEntry (select j) H = 1
+CommonCoreTransfer.lean:109:2: error: 'change' tactic failed, pattern
+  f a = (if plus = some a then 1 else 0) - if minus = some a then 1 else 0
+is not definitionally equal to target
+  f a = W112.CutRidgeExactness.atom✝ plus a - W112.CutRidgeExactness.atom✝ minus a
+'W112.CommonCoreTransfer.graphic_transfer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W112.CommonCoreTransfer.graphic_transfer_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
