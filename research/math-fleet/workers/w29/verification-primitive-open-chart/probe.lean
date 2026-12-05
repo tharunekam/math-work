@@ -835,7 +835,7 @@ noncomputable def principalOpenPoints (a : A) :
   have hr (f : {g : A →ₐ[k] K // g a ≠ 0}) : (restrict (extend f)).1 = f.1 := by
     apply AlgHom.ext
     intro x
-    exact IsLocalization.Away.lift_eq a _ x
+    exact IsLocalization.Away.lift_eq a (g := f.1.toRingHom) (isUnit_iff_ne_zero.mpr f.2) x
   exact
     { toFun := restrict
       invFun := extend
@@ -919,8 +919,8 @@ theorem common_principal_open_point_bound (k A B : Type*) [Field k] [CommRing A]
   refine ⟨max c c', ?_⟩
   intro K _ _ _
   have hopen := Nat.card_congr (pointsCongr (K := K) e)
-  have hleft := point_count_open_add_closed (K := K) a
-  have hright := point_count_open_add_closed (K := K) b
+  have hleft := point_count_open_add_closed (k := k) (K := K) a
+  have hright := point_count_open_add_closed (k := k) (K := K) b
   have lc := (hc K).trans (Nat.mul_le_mul_right _ (le_max_left c c'))
   have rc := (hc' K).trans (Nat.mul_le_mul_right _ (le_max_right c c'))
   exact ⟨by omega, by omega⟩
@@ -1512,7 +1512,7 @@ theorem ringKrullDim_away_eq_of_affine_domain
   obtain ⟨m, hm⟩ := Ideal.exists_maximal (α := T)
   letI : m.IsMaximal := hm
   letI : (m.under A).IsMaximal :=
-    ((IsLocalization.isMaximal_iff_isMaximal_disjoint a T m).mp hm).1
+    ((IsLocalization.isMaximal_iff_isMaximal_disjoint T a m).mp hm).1
   calc
     ringKrullDim T = ringKrullDim (Localization.AtPrime m) :=
       (Components.localDimension_eq_global_of_finiteType_field k T m).symm
