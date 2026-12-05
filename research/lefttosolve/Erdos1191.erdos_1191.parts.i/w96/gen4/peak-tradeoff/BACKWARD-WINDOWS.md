@@ -1,0 +1,67 @@
+# Counting before a dense terminal Sidon prefix
+
+Let $S\subset[1,Y]$ be a finite Sidon set, $M=|S|$ and $S(x)=|S\cap[1,x]|$. Along any sequence with $Y\to\infty$ and $M/\sqrt Y\to1$,
+$$
+ \int_X^Z \frac{S(x)^2}{x^2}\,dx\longrightarrow0
+ \qquad \left(\frac{\sqrt Y}{X}\to0,\quad X\le Z,\quad\frac ZY\to0\right). \tag{1}
+$$
+The convergence holds even for sets varying with $Y$, with no required rate for $M/\sqrt Y\to1$.
+
+This determines a case of the finite question in §5 of Kevin O'Bryant’s *On the Thickness of Infinite Generalized Sidon Sets, I*. Take integers $Y=NM_0\to\infty$, $M_0\ge N^\beta$ for a fixed $\beta>0$, and $f(x)=\sqrt{x/\log x}$ for $x\ge2$. Then
+$$
+ \min_{1\le\ell\le M_0,\,\ell N\ge2}\frac{S(\ell N)}{f(\ell N)}\longrightarrow0
+ \quad\text{if } |S|\sim\sqrt{NM_0}. \tag{2}
+$$
+For the half-open convention in O'Bryant’s paper, translate the set in $[0,Y)$ by one. This identifies its counts below integer checkpoints with the counts used here.
+
+## Finite variance and Hardy's inequality
+
+A more general bound permits simultaneous marks in an independently positioned arithmetic progression, including a progression outside $[1,Y]$. In a finite or infinite positive integer Sidon set $A$, let $E$ be any $m$ marks in an $H$-term arithmetic progression of step $q\ge1$. Put $R=(A\cap[1,Y])\setminus E$, $r=|R|$, choose an integer $h\ge1$, and write
+$$
+ w=qh,\quad T=Y+w,\quad z=r^2/T,\quad D=1+(m+r-1)/h-m^2/(H+h-1).
+$$
+Define $f(t)=w^{-1}\sum_{a\in R}\mathbf 1_{[a,a+w)}(t)$ and $F(t)=\int_0^t f(u)\,du$. The [finite shared difference estimate](CONTINUOUS-WINDOW-MOMENT.md) gives $\int_0^T f^2\le D$. It follows by summing window overlaps within each residue modulo $q$, and charging the positive gaps $qd$ of $E$ and $R$ to the same budget $\sum_{1\le d<h}(h-d)$. For $q=1$ and $E=\varnothing$ the corresponding integer sliding-window variance identity is Cilleruelo's Lemma 2.1. The inessential endpoint change here extends the smoothing to $[0,Y+h]$.
+
+Since $F(T)=r$, Cauchy–Schwarz gives $0\le z\le D$. Put $c=r/T$. The centered function $g=(f-c)\mathbf1_{[0,T]}$ has integral zero and $\int g^2\le D-z$. Its primitive $G(t)$ equals $F(t)-ct$ on $[0,T]$ and vanishes for $t\ge T$. The continuous Hardy inequality gives $\int_0^T G(t)^2/t^2\,dt\le4(D-z)$. For completeness, integrate by parts to get $\int G^2/t^2=2\int (G/t)g$ and apply Cauchy–Schwarz. At zero $G(t)=-ct$ for $0\le t<1$, so the boundary term vanishes.
+
+Every mark of $R$ at most $x$ has contributed its whole unit to $F(x+w)$. Hence $A(x)\le m+F(x+w)$. For $1\le X\le Z\le Y$, the triangle inequality and $(x+w)/x\le1+w/X$ give the finite bound
+$$
+ \left(\int_X^Z\frac{A(x)^2}{x^2}\,dx\right)^{1/2}
+ \le \frac{m}{\sqrt X}+2(1+w/X)\sqrt{D-z}
+          +\frac rT\left(\sqrt Z+\frac{w}{\sqrt X}\right). \tag{3}
+$$
+In particular, with $E=\varnothing$, $q=1$ and $\sqrt Y\ll h\ll X$ in the sense $\sqrt Y/h\to0$, $h/X\to0$, we have $D-z=1-M^2/Y+o(1)$. The final term in (3) tends to zero for $Z=o(Y)$ since $M\le2\sqrt Y$. This proves (1).
+
+For integration through $Y$ there is a different sharp boundary term. If $I_F=\int_0^T F(t)^2/t^2\,dt$, integration by parts gives $I_F+z\le2\sqrt{DI_F}$. Thus $\sqrt{I_F}\le\sqrt D+\sqrt{D-z}$ and
+$$
+ \left(\int_X^Y\frac{A(x)^2}{x^2}\,dx\right)^{1/2}
+ \le \frac m{\sqrt X}+(1+w/X)(\sqrt D+\sqrt{D-z}). \tag{4}
+$$
+For $E=\varnothing$, $M\sim\sqrt Y$ and $\sqrt Y=o(X)$, (4) gives a bound of $1+o(1)$ for the integral all the way through $Y$.
+
+When $X=H^\gamma$, $Y=H^\lambda$, $q\le H^\theta$, $1<\gamma<\lambda<2$, $0\le\theta<1$ and $\gamma>\theta+\lambda/2$, choose $h=\lfloor H^\rho\rfloor$ with $\lambda/2<\rho<\min(1,\gamma-\theta)$. Then $D=1-m^2/H+o(1)$, $z=A(Y)^2/Y+o(1)$ and $m/\sqrt X+w/X=o(1)$ uniformly. For the second equality use $0\le A(Y)-r\le m\le2\sqrt H$ and $Y/H\to\infty$. Equation (3) now gives the joint bound
+$$
+ \frac{m^2}{H}+\frac{A(Y)^2}{Y}+\frac14\int_X^Z\frac{A(x)^2}{x^2}\,dx\le1+o(1)
+ \qquad(X\le Z=o(Y)). \tag{5}
+$$
+
+## Grid minimum and its weighted mean
+
+Write $\sigma=\liminf M^2/Y$. It lies in $[0,1]$ by the variance bound $z\le D$, using $E=\varnothing$, $\sqrt Y=o(h)$ and $h=o(Y)$. Choose fixed $\max(1/2,1/(1+\beta))<\gamma<\lambda<1$, $X=Y^\gamma$, $Z=Y^\lambda$. Equation (3) gives $\limsup\int_X^Z S(x)^2/x^2\,dx\le4(1-\sigma)$. The entire intermediate grid satisfies
+$$
+ \sum_{\ell:\;X\le\ell N<(\ell+1)N\le Z}
+ \frac{(S(\ell N)/f(\ell N))^2}{(\ell+1)\log(\ell N)}
+ \le \int_X^Z\frac{S(x)^2}{x^2}\,dx. \tag{6}
+$$
+Indeed the integral on one cell is at least $S(\ell N)^2/(N\ell(\ell+1))$ by monotonicity. Because $N\le Y^{1/(1+\beta)}=o(X)$, the weights in (6) sum to $\log(\lambda/\gamma)+o(1)$. This follows uniformly on every retained cell by comparison with $\int_{\ell N}^{(\ell+1)N} dx/(x\log x)$; the two incomplete boundary cells have vanishing measure. The minimum over all requested checkpoints is no larger than the minimum on these cells. Let $\lambda\uparrow1$ and $\gamma\downarrow\max(1/2,1/(1+\beta))$ to obtain
+$$
+ \limsup \min_{1\le\ell\le M_0,\,\ell N\ge2}\frac{S(\ell N)}{f(\ell N)}
+ \le 2\sqrt{\frac{1-\sigma}{\log(\min(2,1+\beta))}}. \tag{7}
+$$
+The near-optimal case $\sigma=1$ proves (2) and makes the whole weighted sum in (6) tend to zero.
+
+## Scope and precedents
+
+O'Bryant asks for the possible values of the minimum for various functions and parameters. Formula (2) specifies the critical function, a polynomial lower bound on the number of checkpoints and asymptotically optimal terminal cardinality. Formula (7) is an upper bound for intermediate terminal densities. The general question for arbitrary functions and checkpoint spacings, and the unrestricted infinite Erdős problem, remain open. Cilleruelo established the underlying centered short-window identity and interval discrepancy estimates. The argument here applies Hardy's inequality to that variance, and (5) also charges a separate progression in the same gap budget. An independent reader checked the centered Hardy step, endpoint correction and passage to an intermediate grid point. Exact rational controls verified the centered variance and shifted-count bounds for 6,156 small inputs and the grid-cell inequality for 684 inputs. Historical priority of this weighted grid corollary remains unverified.
+
+[O'Bryant, Part I, §5](https://arxiv.org/html/2606.28651v3#S5) · [Cilleruelo, Gaps in Dense Sidon Sets, Lemmas 2.1–2.2](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/gap.pdf) · [Ortega and Prendiville, §6 and Theorem 6.1](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1239.pdf) · [Finite shared difference and Hardy estimates](CONTINUOUS-WINDOW-MOMENT.md)
