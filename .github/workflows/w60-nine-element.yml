@@ -1,0 +1,65 @@
+name: Replay the canonical Erdős 1 nine-element proof
+on:
+  push:
+    branches: [research/math-fleet/w60]
+    paths:
+      - 'cleanup/erdos1-least-n-nine-20261205/replay.py'
+      - 'cleanup/erdos1-least-n-nine-20261205/source-closure.json'
+      - '.github/workflows/w60-nine-element.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w60-nine-element-replay
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/erdos1-least-n-nine-20261205
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos1.erdos_1.variants.least_N_9.*.lean
+            /reductions/Erdos1.erdos_1.variants.least_N_9.*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Build the pinned mathematics library and replay the complete proof
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          installer=../evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake env lean --version
+          lake exe cache get
+          lake build 'FormalConjectures.ErdosProblems.«1»'
+          packet=../evidence/cleanup/erdos1-least-n-nine-20261205
+          python3 -u "$packet/replay.py" ../canonical "$packet/source-closure.json"
+      - name: Keep checker logs and root Lean terms
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nine-element-check-${{ github.sha }}
+          path: |
+            formal/receipts
+            formal/Assembly.lean
+            formal/LeastNine.lean
+          if-no-files-found: warn
