@@ -1,0 +1,50 @@
+{
+  "scope": "Standalone exact valuations of both free coordinates for OeisA308734.conjecture",
+  "root_proved": false,
+  "upstream_checker_run": false,
+  "checked_utc": "2026-12-05T05:54:37.917217+00:00",
+  "pinned_formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "pinned_mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "upstream_repo_checkout": "96afaee5bdb1beee8496319c0513faccc76625ed",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "cwd": "directory containing the three hashed sources",
+  "BUILD": "fresh empty temporary directory",
+  "sources": {
+    "ThreeAdic.lean": {
+      "sha256": "1a5db5a085b7e10d0d4f86ec014f53505f0b4f8289a0b15483b2593a7c3b3eaf",
+      "git_blob": "a3bf0b20076acb49e8073a4f41b828b909ab3a96"
+    },
+    "ThreeAdicValuations.lean": {
+      "sha256": "c5bf8f4c66e99d17b56baef40e1a5bb8689a752863fd2f61e6276b92e59d8590",
+      "git_blob": "683e8d34d23a65c20a795072fe3c4394b87cf8f5"
+    },
+    "ThreeAdicValuationsAudit.lean": {
+      "sha256": "e7fd40e2a3eb805c9e36e3af5f3d41503a90ca1145d6f6f241522838cd7f11b8",
+      "git_blob": "21a07a92ca1c48ce76a80b048d5034ef9968c147"
+    }
+  },
+  "commands": [
+    {
+      "command": "lean -o BUILD/ThreeAdic.olean ThreeAdic.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=BUILD lean -o BUILD/ThreeAdicValuations.olean ThreeAdicValuations.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=BUILD lean ThreeAdicValuationsAudit.lean",
+      "exit_code": 0,
+      "stdout": "'A308734Research.three_adic_free_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A308734Research.sun_three_adic_exact_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "import_dependencies": [
+    "ThreeAdic",
+    "Lean core"
+  ]
+}
