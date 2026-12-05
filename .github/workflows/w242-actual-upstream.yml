@@ -1,0 +1,68 @@
+name: W242 official receipt and canonical proof reconciliation
+on:
+  push:
+    branches: [research/math-fleet/w242]
+    paths:
+      - .github/workflows/w242-actual-upstream.yml
+permissions:
+  contents: write
+jobs:
+  receipts:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w242/checks/actual-upstream.py
+      - name: Read the canonical main commit
+        id: canonical
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/wp-shephard-s-problem-a-k-a-durer-s-conjecture.R1.H1.lean
+            /proofs/mo-270482.lean
+      - name: Read signed queue, both public receipts, registered desk, and original PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w242/checks/actual-upstream.py
+      - name: Preserve the exact result on the owning worker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,json,os,subprocess,time
+          from pathlib import Path
+          data=Path("receipt.json").read_bytes()
+          run=os.environ["GITHUB_RUN_ID"]
+          branch="research/math-fleet/w242"
+          path=f"research/math-fleet/workers/w242/checks/publication/{run}.json"
+          url=f"repos/tharunekam/math-work/contents/{path}"
+          payload=json.dumps({"branch":branch,"message":"W242 signed receipts and main proof-object observation "+run,"content":base64.b64encode(data).decode()}).encode()
+          expected=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+          for retry in range(5):
+              sent=subprocess.run(["gh","api","--method","PUT",url,"--input","-"],input=payload,capture_output=True)
+              if not sent.returncode:
+                  print("Receipt commit",json.loads(sent.stdout)["commit"]["sha"]);break
+              old=subprocess.run(["gh","api",url+"?ref="+branch],capture_output=True)
+              if not old.returncode:
+                  assert json.loads(old.stdout)["sha"]==expected
+                  break
+              time.sleep(3)
+          else:
+              raise RuntimeError("Saving the exact receipt failed")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-upstream-receipt
+          path: receipt.json
+          retention-days: 30
