@@ -239,3 +239,7 @@ The integrated positive candidate is `research/unequal-candidate/Erdos661Helpers
 ## Durable evidence and rejected routes
 
 All source milestones, complete checker logs and corrected candidates are committed on this worker branch. Failed candidates are retained with explicit rejection receipts. In particular, neither a residue-envelope lower bound nor the existence of many unit-distance pairs may be inverted into a root solution.
+
+## Arbitrary smaller color and a second quadratic form
+
+The [two-cardinality minimum source](research/unequal-modules/14-general-small-side.lean) derives attainment and the arbitrary prescribed m(n)=o(n) bound from the fixed-imbalance construction. It awaits the pinned checker. The [large-sieve argument](audit/second-quadratic-norm-box-large-sieve.md) bounds the population by O(T log(2T)) in two independently translated Gaussian lattice boxes if every squared cross norm also has the form u²+2v². This is an ordinary mathematical bound conditional on that geometric restriction.
