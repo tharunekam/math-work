@@ -30,7 +30,7 @@ function run(m,poly,t) {
       let n=0;
       for(let i=a;i<M;i+=a)n+=histogram.get(pow(hh[i],N-t))||0;
       const degree=a*b,genus=1+degree*(t+1)-a-b;
-      ensure((degree*n-M)**2<=4*genus**2*Q);++coverChecks;
+      ensure(BigInt(degree*n-M)**2n<=4n*BigInt(genus)**2n*BigInt(Q));++coverChecks;
       mobius+=mu(a)*mu(b)*n;
     }
   }
