@@ -103,7 +103,7 @@ def main(prior,builddir,solver,checker,fixed):
             path,sha=BASE[n];data=(prior/path).read_bytes()
             assert sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==sha
             dst.write_bytes(data)
-        elif n=="FiberResolution":shutil.copyfile(HERE/dst.name,dst)
+        elif n in {"FiberResolution","FiberApplication"}:shutil.copyfile(HERE/dst.name,dst)
         else:shutil.copyfile(HERE.parent/"lean"/dst.name,dst)
         for dep in imports(dst):common(dep)
         kernel(builddir,n);done.add(n)
@@ -111,7 +111,15 @@ def main(prior,builddir,solver,checker,fixed):
     plan,info,final,ns=chain_proof(builddir,solver,checker,fixed)
     for level in plan:
         with ThreadPoolExecutor(2) as pool:list(pool.map(lambda n:kernel(builddir,n),level))
-    info.update(compiler=version,worker=os.environ["GITHUB_SHA"],declarations=audit(builddir,"AuditPhysical",[(final,ns+".Physical.upper")]),
+    declarations=[(final,ns+".Physical.upper")]
+    if fixed==31512205329045:
+        common("FiberApplication")
+        extra="AnchorFamily25"
+        shutil.copyfile(HERE/(extra+".lean"),builddir/(extra+".lean"))
+        kernel(builddir,extra)
+        done.add(extra)
+        declarations.extend((extra,"Erdos142Interval90.AnchorFamily25."+n) for n in ("covers25","reaches17"))
+    info.update(compiler=version,worker=os.environ["GITHUB_SHA"],declarations=audit(builddir,"AuditPhysical",declarations),
                 modules=sum(map(len,plan))+len(done),exit_status=0)
     (builddir/"result.json").write_text(json.dumps(info,indent=2)+"\n")
 
