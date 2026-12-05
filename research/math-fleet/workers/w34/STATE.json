@@ -5,7 +5,7 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-05T03:25:25Z",
+  "timestamp": "2026-12-05T03:26:51Z",
   "status": "IN_PROGRESS",
   "operations_claim_commit": "d462f6dbb4898a71f65f0733116e900d03920dd9",
   "generation": 1,
@@ -450,7 +450,7 @@
     "canonical_white_blob": "c74f5e3cfa7313cb174160f4fa3e75570d466e82",
     "canonical_white_sha256": "6d7fcb5265346960233c1f45cc2a079d99cd30c84a77619d32674c7d2496e2ad",
     "bridge_sha256": "a839af1907d0e76c2d174befb1371abd7bfcc25366da4609f98cd78019e03295",
-    "status": "requested_unverified",
+    "status": "development_failed",
     "official_checked": false,
     "family": "white",
     "workflow_path": ".github/workflows/w34-white-development.yml",
@@ -459,7 +459,9 @@
     "run_id": 47471126244,
     "job_id": 145519668934,
     "source_commit": "ee25935b11f3e9a467eba67c35e228a15e33affd",
-    "requested_declarations": 57
+    "requested_declarations": 57,
+    "receipt_sha256": "eedfeb42058d52567425d939eebf6eee3d74a4d5f3559395bc9e583b0c8606b0",
+    "passed_declarations": 49
   },
   "queue_handoff": {
     "status": "original core run superseded without any job; identical request reissued in isolated core group",
@@ -747,37 +749,48 @@
     }
   },
   "latest_white_development_check": {
-    "run_id": 47469154284,
-    "job_id": 145513235698,
-    "source_commit": "f1882e24c317f12f0a9ebd9186a0b9fba614fdbc",
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47469154284",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47469154284/artifact/development-receipt.json",
-    "receipt_sha256": "fbd70b8c07dfd843ac6a7a2e8fe1bf685cc1ace085c5257d0ea7a0542be9b340",
-    "receipt_git_blob": "8c89fa413550bd540d585379798130690a8fe289",
-    "artifact_id": 15911917066,
-    "artifact_zip_sha256": "1748bfef2fea7fb49c4c19f2ae2670d66a996ea7c2809beba0f7b0553c097eac",
+    "run_id": 47471126244,
+    "job_id": 145519668934,
+    "source_commit": "ee25935b11f3e9a467eba67c35e228a15e33affd",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47471126244",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47471126244/artifact/development-receipt.json",
+    "receipt_sha256": "eedfeb42058d52567425d939eebf6eee3d74a4d5f3559395bc9e583b0c8606b0",
+    "receipt_git_blob": "13a0be949107b4c242fb92d59090289e06384c2b",
+    "artifact_id": 15913055994,
+    "artifact_zip_sha256": "aa7500139f11ad5adc1613f9e325c9302216199a2b42748504b366d92faaa349",
     "status": "development_failed",
-    "requested_modules": 8,
-    "requested_declarations": 52,
-    "passing_modules": 6,
-    "passed_declarations": 42,
+    "requested_modules": 10,
+    "requested_declarations": 57,
+    "passing_modules": 8,
+    "passed_declarations": 49,
     "standard_axioms_only": true,
     "official_checked": false,
     "directly_failed_modules": [
-      "W34CanonicalWhite"
-    ],
-    "failed_modules": [
-      "W34CanonicalWhite",
       "W34WhiteUnrounded"
     ],
-    "compile_warnings": [],
+    "failed_modules": [
+      "W34WhiteUnrounded",
+      "W34WhiteFinite"
+    ],
+    "compile_warnings": [
+      {
+        "module": "W34CanonicalWhite",
+        "headers": [
+          "W34CanonicalWhite.lean:2142:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+          "W34CanonicalWhite.lean:2142:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+          "W34CanonicalWhite.lean:2142:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+        ]
+      }
+    ],
     "accepted_module_names": [
       "W34Signed",
       "W34Affine",
       "W34SignedCount",
       "W34SignedSupport",
       "W34Maximum",
-      "W34UpstreamBridge"
+      "W34UpstreamBridge",
+      "W34CanonicalWhite",
+      "W34WhiteFiniteAlgebra"
     ]
   },
   "verified_finite_group_classification": {

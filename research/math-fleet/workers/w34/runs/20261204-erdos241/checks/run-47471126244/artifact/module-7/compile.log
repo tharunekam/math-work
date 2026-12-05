@@ -1,0 +1,24 @@
+/home/runner/work/_temp/w34-lean-64ojpegg/W34WhiteUnrounded.lean:38:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Matroid ?m.200) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Matroid ?m.200
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/_temp/w34-lean-64ojpegg/W34WhiteUnrounded.lean:38:19: error(lean.unknownIdentifier): Unknown identifier `odeAmp`
+/home/runner/work/_temp/w34-lean-64ojpegg/W34WhiteUnrounded.lean:34:34: error: unsolved goals
+g : ℝ → ℝ
+hg : OMA.Energy241.UnitDensity g
+hi : Integrable (g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) volume
+hs : Integrable (fun x => (g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) x ^ 2) volume
+cert : finiteBound
+U : C(AddCircle 2, ℂ)
+hU : ∀ x ∈ Set.Icc 0 1, U ↑x = 1
+hzero : fourierCoeff (⇑U) 0 = 0
+hcoef :
+  ∀ (n : ℤ),
+    n ≠ 0 →
+      ‖fourierCoeff (⇑U) n‖ =
+        ↑M * |(List.map (fun z => ↑z.2 * Real.cos (π * ↑n.natAbs * ↑z.1 / ↑M)) J).sum| / (↑H * π ^ 2 * ↑n.natAbs ^ 2)
+B : ℕ → ℝ := fun n => modeAmp n / ↑n ^ 2
+⊢ gamma ≤ ∫ (x : ℝ), (g ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) x ^ 2
