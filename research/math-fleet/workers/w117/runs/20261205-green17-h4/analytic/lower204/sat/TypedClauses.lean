@@ -24,11 +24,10 @@ def assignment (f : Nat → Bool) (id : Nat) : Bool :=
 @[simp] theorem prefix_value (f : Nat → Bool) (i k : Nat) (hk : k<18) :
     assignment f (prefixId i k) = threshold f i k := by
   unfold assignment prefixId
-  have p : (2*(18*i+k)+1)%2≠0 := by omega
   have q : (2*(18*i+k)+1)/2=18*i+k := by omega
   have r : (18*i+k)/18=i := by omega
   have t : (18*i+k)%18=k := by omega
-  simp [p,q,r,t]
+  simp [q,r,t]
 
 theorem count_at (f : Nat → Bool) (s n j : Nat) (lt : j<n) (red : f (s+j)=true) :
     1 ≤ count f s n := by

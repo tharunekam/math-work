@@ -47,7 +47,7 @@ def formula : CNF Nat := ⟨(allClauses.map CheckedClause.clause).toArray⟩
 
 theorem model_satisfies (f : Nat → Bool) (m : LocalModel f) : formula.Sat (assignment f) := by
   change (allClauses.map CheckedClause.clause).toArray.all (fun c => c.eval (assignment f)) = true
-  apply Array.all_eq_true.mpr
+  apply Array.all_eq_true_iff_forall_mem.mpr
   intro c hc
   have mem : c ∈ allClauses.map CheckedClause.clause := by simpa using hc
   obtain ⟨checked,_,rfl⟩ := List.mem_map.mp mem
