@@ -19,6 +19,20 @@ variable {m : ℕ}
 /-- Each factor is minus one to the ambient position of the vertex. -/
 def weight (s : Face m) : ℤ := ∏ v ∈ s, sgn Finset.univ v
 
+/-- This weight is the signed complement normalized by a degree-only sign:
+its exponent is the sum of the zero-based ambient indices of the vertices. -/
+theorem weight_eq_index_sum (s : Face m) : weight s = (-1 : ℤ)^(∑ v ∈ s, v.val) := by
+  classical
+  have ambient (v : Fin m) : sgn Finset.univ v = (-1 : ℤ)^v.val := by
+    have interval : (Finset.univ.filter (· < v)) = Finset.Iio v := by ext u; simp
+    rw [sgn, interval, Fin.card_Iio]
+  induction s using Finset.induction_on with
+  | empty => simp [weight]
+  | @insert v s hv ih =>
+    have hi : weight (insert v s) = sgn Finset.univ v * weight s :=
+      Finset.prod_insert hv
+    rw [hi, ambient, ih, Finset.sum_insert hv, pow_add]
+
 /-- The original boundary ranks on a face and its complement partition the
 ambient rank preceding a vertex. -/
 theorem complementary_incidence (s : Face m) (v : Fin m) :
@@ -32,7 +46,8 @@ theorem complementary_incidence (s : Face m) (v : Fin m) :
     exact Finset.mem_compl.mp (Finset.mem_filter.mp hb).1 (Finset.mem_filter.mp ha).1
   have union : A ∪ B = Finset.univ.filter (· < v) := by
     ext x
-    simp [A, B]
+    simp only [A, B, Finset.mem_union, Finset.mem_filter, Finset.mem_compl,
+      Finset.mem_univ, true_and]
     tauto
   have count : (Finset.univ.filter (· < v)).card = A.card + B.card := by
     rw [← union, Finset.card_union_of_disjoint sep]
