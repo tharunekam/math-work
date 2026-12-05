@@ -1,0 +1,7 @@
+# Independent joint-conductor computation
+
+The compact and extended audit packets begin with an empty assignment and recursively fix small prime residues only when an integer inequality is insufficient. They rebuild the prime and cofactor model and generate fresh row weights. A negative node in the primary coverage search also qualifies only when its reported weights pass the following second evaluation.
+
+For a group of columns, bin the integer row weights by the full tuple of residue labels. For each axis replace every entry by the sum of the other entries along that axis. After processing all axes, a cell contains exactly the weight of rows whose label differs from the indexed value on every axis. Subtracting its smallest entry from total row weight therefore gives the greatest possible covered union in the group. Across groups one may add these upper bounds. The largest wildcard-many weights bound the additional covered rows. A result below total gives an integer certificate. This computation uses neither the inclusion-exclusion formulas nor the branch-and-bound implementation of the original compact and extended search.
+
+The optimizer and complement evaluator matched on 1,000 small generated matrices, in addition to the 400 unequal-size direct-enumeration tests of the primary solver. For the first fifteen even 5040 assignments, the separate receipt verifier independently reconstituted all 45 terminal weight vectors, their recorded fingerprints and capacities and the exhaustive residue-prefix tree. 
