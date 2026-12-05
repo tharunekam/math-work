@@ -1,0 +1,130 @@
+name: A214294 W89 physical bridge and predecessor path soundness
+on:
+  push:
+    branches: [research/math-fleet/w89]
+    paths:
+      - .github/workflows/a214294-lower-endpoint-bridge-w89.yml
+      - research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/compact33/profiles/**
+permissions:
+  contents: read
+concurrency:
+  group: a214294-lower-endpoint-bridge-w89
+  cancel-in-progress: false
+jobs:
+  profile:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [upper-band-core-w70, lower-endpoint-bridge-w70, lower-endpoint-plan-w89]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      PROFILE: ${{ matrix.profile }}
+      PACKET: research/lefttosolve/oeis-a214294/continuations/w30-20261204
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Read the exact kernel pilot and axiom audit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/compact33/profiles/**
+            /research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute/check_profiles.py
+      - name: Read the unchanged canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: d61454e96eda304c0866bf78fa53f2c8ba011321
+          path: official
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/oeis-a214294.lean
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Read the archived installer from the checked W10 run
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 817080fdeb432d02671c627dac146354c2ecc719
+          path: tool
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+      - name: Verify sources and restore pinned dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C job rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C official rev-parse HEAD)" = d61454e96eda304c0866bf78fa53f2c8ba011321
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C tool rev-parse HEAD)" = 817080fdeb432d02671c627dac146354c2ecc719
+          test "$(git -C official rev-parse HEAD:statements/oeis-a214294.lean)" = 8e6f47db25dce111b34a67c5e5c0c7e474202d37
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "tool/$INSTALLER" | sha256sum -c -
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c -
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          timeout -k 15 300 bash "tool/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          timeout -k 15 600 elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          (cd formal && timeout -k 20 1200 lake exe cache get) > results/cache.log 2>&1
+          while read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+            printf '%s\t%s\n' "$name" "$rev" >> results/dependency-heads.tsv
+          done < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cp formal/lake-manifest.json official/statements/oeis-a214294.lean results/
+          cp "job/$PACKET/compute/check_profiles.py" results/
+      - name: Compile and audit one isolated kernel control
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean_bin=$(cd formal && elan which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          rootfs="$RUNNER_TEMP/a214294-profiles-base"
+          output="$RUNNER_TEMP/a214294-profiles-output"
+          mkdir -p "$rootfs"/{usr,etc,tmp,evidence,formal,pinned,out} "$output"
+          for n in bin sbin lib lib64; do ln -s "usr/$n" "$rootfs/$n"; done
+          tar -C "$rootfs" -cf - . | docker import - a214294-profiles:local >/dev/null
+          container="a214294-profiles-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          rc=0
+          timeout -k 20 2100 docker run --rm --name "$container" --network none --read-only \
+            --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+            --pids-limit 512 --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro -v "$toolchain:$toolchain:ro" \
+            -v "$PWD/job/$PACKET:/evidence:ro" -v "$PWD/official/statements:/pinned:ro" \
+            -v "$PWD/formal:/formal:ro" -v "$output:/out:rw" -w /out \
+            -e LANG=C.UTF-8 -e PROFILE="$PROFILE" -e EVIDENCE_COMMIT="$GITHUB_SHA" -e PATH="$toolchain/bin:/usr/bin:/bin" \
+            a214294-profiles:local python3 -I /evidence/compute/check_profiles.py 2>&1 | tee results/kernel.log || rc=$?
+          cp -a "$output/." results/
+          printf '%s\n' "$rc" > results/kernel.exit
+          test "$rc" = 0
+          jq -e '.profile_passed and (.full_root_accepted == false)' results/isolated-profile-receipt.json
+      - name: Expose exact candidate diagnostics
+        if: always()
+        shell: bash
+        run: |
+          for n in LowerBand LowerBandControl LowerBandShared LowerBandSharedControl UpperBandCore LowerEndpoint LowerEndpointUnion LowerEndpointUnionControl AuditLowerEndpointUnion BandChart LowerBandChart LowerBandLedger LowerBandNumeric LowerBandBellman LowerEndpointBridge AuditLowerEndpointBridgeW70 LowerEndpointPlan AuditLowerEndpointPlan; do
+            for e in command.json jsonl stderr time.txt; do
+              f="results/$n.$e"
+              if test -f "$f"; then echo "$f"; cat "$f"; fi
+            done
+          done
+          if test -f results/isolated-profile-receipt.json; then cat results/isolated-profile-receipt.json; fi
+      - name: Preserve exact source, compiler logs, and kernel pilot receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a214294-profiles-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

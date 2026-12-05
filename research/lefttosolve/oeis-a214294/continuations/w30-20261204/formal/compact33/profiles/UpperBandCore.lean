@@ -10,7 +10,7 @@ open CapDP.GeometryTransfer CapDP.PhysicalProjection CapDP.InterfaceProjection
 
 def bandCover (F : Family) (lo hi : Nat) : Tile := upperCovered F hi \ upperCovered F lo
 
-theorem upper_mono (F : Family) {lo hi : Nat} (le : lo≤hi) : upperCovered F lo ⊆ upperCovered F hi := by
+theorem upper_mono (F : Family) {lo hi : Nat} (le : lo ≤ hi) : upperCovered F lo ⊆ upperCovered F hi := by
   intro p used
   obtain ⟨i,j,a,b,irow,jcol,ha,hb,chosen,cell⟩ := (upper_witness F lo p).mp used
   exact (upper_witness F hi p).mpr ⟨i,j,a,b,Nat.lt_of_lt_of_le irow le,jcol,ha,hb,chosen,cell⟩
@@ -23,7 +23,7 @@ theorem band_witness {F : Family} (valid : IsPacking 33 F) (lo hi : Nat) (p : Ce
   · intro member
     obtain ⟨high,old⟩ := Finset.mem_sdiff.mp member
     obtain ⟨i,j,a,b,up,col,ha,hb,chosen,pt⟩ := (upper_witness F hi p).mp high
-    have lower : lo≤i := Nat.le_of_not_lt (fun tooEarly =>
+    have lower : Nat.le lo i := Nat.le_of_not_lt (fun tooEarly =>
       old ((upper_witness F lo p).mpr ⟨i,j,a,b,tooEarly,col,ha,hb,chosen,pt⟩))
     exact ⟨i,j,a,b,lower,up,col,ha,hb,chosen,pt⟩
   · rintro ⟨i,j,a,b,lower,up,col,ha,hb,chosen,pt⟩
