@@ -52,6 +52,18 @@ The product of the three reduced denominators of every returning triple is an up
 
 The admissible real interval has length ≫N and the allowed residue class has step mD_K. With K=floor((log N/(2C₂))^(1/3)), we have D_K≤√N, so such a T exists for every sufficiently large N. Apply (Tx−r)/m to every recovered coordinate. All indices are integers in (θN,N], by the congruences in Q_ℓ and the choice of T. The common rational first and third moments before scaling give common integer first moments and common sums of (mn+r)³ after scaling. Distinct unordered triples remain distinct. Since P(n) differs from (α/m³)(mn+r)³ by a linear polynomial, the assertion about P follows.
 
+## Positive-density exceptional indices for B3 sequences
+
+For the same rational shift r/m and real polynomial P, there are constants c₀,c₁,C>0 depending on m,r,θ such that every strictly increasing integer sequence f with B3 range satisfies, for all sufficiently large N and 0≤H≤c₀(log N)^(1/3),
+
+    #{θN<n≤N : |f(n)−P(n)|>H} ≥ c₁ N exp(−C(1+H)³).
+
+In particular, fixing any H, bounded agreement with P to tolerance H on a set of upper natural density one is impossible. For each ε>0, the number of exceptional indices is at least N^(1−ε) at tolerance c_ε(log N)^(1/3) for all sufficiently large N and an appropriate c_ε>0.
+
+Take K=ceil(C₃(1+H)) in the construction above, with C₃ large enough that the number M of distinct unordered returning triples satisfies M≥2(floor(6H)+1). A single fiber of positive triples with fixed first and cubic sums is a matching: if two triples share an entry then the remaining pair has common sum u>0 and common cubic sum v. Its product is (u³−v)/(3u), so it is the same unordered pair. This also holds after the affine change of variables.
+
+For any one admissible dilation T the sums of P across all M triples coincide. At most floor(6H)+1 triples have all three errors within H, because their integer sums of f lie in an interval of length 6H and are pairwise distinct. By disjointness the other triples contain at least M/2 distinct exceptional indices for this T. If c₀ is small enough, mD_K≤m exp(C₂K³)≤m√N for all H in the indicated range and all large N. The number of admissible T is at least c₄N/(mD_K) from the length of the displayed interval for T. A fixed exceptional n can come from at most 3M different T: once a positive rational coordinate x from one of the M triples is specified, T=(mn+r)/x is forced. Counting incidences gives at least c₄N/(6mD_K) exceptional indices, proving the estimate after adjusting constants.
+
 ## A category corollary for real quadratic/leading ratios
 
 For every fixed nonnegative nondecreasing g(N) = o((log N)^(1/3)) there is a dense G-delta set of real parameters t, containing the rationals, with the following property. For any real α ≠ 0, γ and δ, no strictly increasing integer sequence f(n)=α(n³+3tn²)+γn+δ+O(1+g(n)) has B3 range.
