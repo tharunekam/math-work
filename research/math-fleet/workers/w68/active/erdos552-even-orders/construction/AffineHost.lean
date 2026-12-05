@@ -25,7 +25,10 @@ def Inc : Vertex F → Vertex F → Prop
   | _, _ => False
 
 theorem inc_symmetric {a b : Vertex F} (h : Inc a b) : Inc b a := by
-  cases a <;> cases b <;> simpa only [Inc, add_comm, mul_comm] using h
+  cases a <;> cases b <;> first | exact h | skip
+  change _ + _ = _ * _
+  rw [add_comm, mul_comm]
+  exact h
 
 def host (F : Type*) [Field F] : SimpleGraph (Vertex F) where
   Adj a b := a ≠ b ∧ Inc a b
