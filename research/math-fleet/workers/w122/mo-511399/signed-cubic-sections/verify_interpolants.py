@@ -13,6 +13,10 @@ def same_ray(A,B):
 
 def check_contacts():
     F,xs,jets=setup()
+    for x,terms in zip(xs,jets):
+        for k in range(len(terms)):
+            coefficient=sum((terms[j]*terms[k-j] for j in range(k+1)),start=Rat(0))
+            assert not (coefficient-series_at(F,x,k)).n
     path=root/'hermite-cubics.jsonl'
     expected=[v for v in combinations_with_replacement(range(9),4)
                 if not any(v.count(j)>1 for j in range(6,9)) and not(len(set(v))==4 and v[-1]<6)]
