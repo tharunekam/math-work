@@ -17,7 +17,7 @@
   "upstream_pr": null,
   "proof_complete": false,
   "phase": "research",
-  "as_of": "2026-12-05T18:06:50Z",
+  "as_of": "2026-12-05T18:07:36Z",
   "research": {
     "translation": "033ec43d",
     "multiplier_and_barriers": "a49879b7",
@@ -194,6 +194,43 @@
         "nontrivial_query_inequalities": 376,
         "all_first_primes": 20,
         "formal_status": "The optimization itself is independently integer-checked. The canonical equality Y(73)=189 and the generic path-product lemma already have separate Lean-kernel acceptances."
+      },
+      "matching_integrality_obstruction": {
+        "canonical_partial_sieve": 37,
+        "interval": [
+          0,
+          42
+        ],
+        "integral_maximum": 7,
+        "fractional_maximum": 8,
+        "kernel_theorems": [
+          "WheelMatchingGap.integral_obstruction",
+          "WheelMatchingGap.double_fractional_cover",
+          "WheelMatchingGap.all_weights_below_capacity"
+        ],
+        "native_receipt": {
+          "LEAN_PATH": "/dev/shm/w388-matching-verifier",
+          "argv": [
+            "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean",
+            "-j1",
+            "-M245",
+            "-DElab.async=false",
+            "-DwarningAsError=true",
+            "--json",
+            "-o",
+            "MatchingGap.olean",
+            "MatchingGap.lean"
+          ],
+          "cwd": "/dev/shm/w388-matching-verifier",
+          "elapsed_s": 468.783,
+          "exit": 0,
+          "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "olean_sha256": "492f297260cb8f469c40af3fd4cf50d19ce44c0dfa50f82d6b2a64ed81d82ac8",
+          "source_sha256": "478d75a1b4a3d8dfae99506178155adbbf9d0e91ec50952aee4bb578749925dd",
+          "stdout_sha256": "35121b7c5826c9dc421762b9e4ee8e350e85f73e888f0dcc1e341d241d3bcedd"
+        },
+        "verification_source": "f13bb534139ebb38f21585b9a35e0de504ab24af",
+        "scope": "Actual fixed residues. General written construction gives arbitrarily deficient and superpolynomially hard full-residue/strict-weight residual certificates, even with vanishing free reciprocal sum."
       }
     }
   }
