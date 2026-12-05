@@ -101,6 +101,8 @@ theorem finite_separableClosure_kernel_aux_domain
   have e2 : TensorProduct k B k' ≃ₐ[k] TensorProduct k k' B := Algebra.TensorProduct.comm k _ _
   exact e2.symm.toMulEquiv.isDomain (TensorProduct k B k')
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_separableClosure_kernel (k K : Type*) [Field k] [Field K] [Algebra k K]
     (s : Finset K) (htb : IsTranscendenceBasis k (fun x : (s : Set K) => (x : K)))
     (hfin : Module.Finite ↥(IntermediateField.adjoin k (s : Set K))
@@ -1599,7 +1601,8 @@ theorem perfectBase_fg_assemble
         have hxnil : IsNilpotent ((x : P ⊗[Ls] L)) := by
           apply hker
           have hx2 : g.toLinearMap (x : P ⊗[Ls] L) = 0 := x.property
-          simp [AlgHom.toRingHom_eq_coe]
+          change g (x : P ⊗[Ls] L) = 0
+          exact hx2
         obtain ⟨n, hn⟩ := hxnil
         refine IsNilpotent.map ?_ estar.toRingHom
         refine ⟨n, ?_⟩
@@ -3687,6 +3690,8 @@ private theorem self_mem_adjoin_adjoin {F E : Type u} [Field F] [Field E] [Algeb
   (IntermediateField.adjoin (IntermediateField.adjoin F {t}) s).algebraMap_mem
     ⟨t, IntermediateField.mem_adjoin_simple_self F t⟩
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem exists_mem_adjoin_of_separable_family
     {F E I : Type u} [Field F] [Field E] [Algebra F E] [Infinite I]
     (hE : Algebra.IsGeometricallyIrreducible F E)
