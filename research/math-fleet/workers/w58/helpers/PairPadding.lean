@@ -47,7 +47,7 @@ def graph (H : Rail → SimpleGraph α) (color : α → Bool) : SimpleGraph (α 
     · exact Or.inr ⟨h.1.symm, by rw [← h.1, h.2, partner_invol]⟩⟩
   loopless := ⟨by
     rintro u (h | h)
-    · exact (H u.2).loopless u.1 h.2
+    · exact (H u.2).irrefl h.2
     · exact partner_ne _ _ h.2.symm⟩
 
 /-- Four edges with both diagonals nondegenerate are forbidden. -/
@@ -117,13 +117,17 @@ theorem graph_degree [Fintype α] (H : Rail → SimpleGraph α) (color : α → 
     rw [mem_neighborFinset, mem_insert]
     constructor
     · rintro (⟨h,e⟩ | ⟨h,e⟩)
-      · exact Or.inr (Finset.mem_map.mpr ⟨z, mem_neighborFinset.mpr e, Prod.ext rfl h⟩)
+      · exact Or.inr (Finset.mem_map.mpr ⟨z, ((H y).mem_neighborFinset x z).mpr e, Prod.ext rfl h⟩)
       · exact Or.inl (Prod.ext h.symm e)
     · rintro (h | h)
       · exact Or.inr ⟨(congrArg Prod.fst h).symm, congrArg Prod.snd h⟩
       · obtain ⟨t, ht, he⟩ := Finset.mem_map.mp h
-        have ht' : t = z := congrArg Prod.fst he
-        exact Or.inl ⟨congrArg Prod.snd he, ht' ▸ mem_neighborFinset.mp ht⟩
+        have hvertex := congrArg Prod.fst he
+        have hlayer := congrArg Prod.snd he
+        change t = z at hvertex
+        change y = v at hlayer
+        have hadj : (H y).Adj x t := ((H y).mem_neighborFinset x t).mp ht
+        exact Or.inl ⟨hlayer, hvertex ▸ hadj⟩
   rw [← card_neighborFinset_eq_degree, hn, Finset.card_insert_of_notMem fresh]
   simp [old, card_neighborFinset_eq_degree]
 

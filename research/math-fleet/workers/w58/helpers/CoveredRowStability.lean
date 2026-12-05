@@ -80,7 +80,7 @@ private theorem second_moment :
     _ = ∑ x, ∑ i, C.sign i x * degree C x := by
       apply Finset.sum_congr rfl
       intro x _
-      rw [pow_two, ← Finset.sum_mul]
+      simp only [degree, pow_two, Finset.sum_mul]
     _ = ∑ i, ∑ x, C.sign i x * degree C x := Finset.sum_comm
     _ = _ := by
       simp only [row_degree, Finset.sum_sub_distrib, Finset.sum_const,
