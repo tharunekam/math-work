@@ -1,0 +1,65 @@
+name: W112 signed handoff release
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: [.github/workflows/w112-release-gen1.yml]
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w112/
+      - name: Release the signed-off W112 generation using the official planner
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=mo-364725
+          run=w112-mo364725-20261205
+          key=lefttosolve:$target
+          state=research/agent-operations/CONTROL.json
+          oldstate=research/math-fleet/CONTROL.json
+          work=$(mktemp -d)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          request=research/math-fleet/workers/w112/checkpoint-request.json
+          jq -e --arg target "$target" --arg run "$run" '.op=="heartbeat" and .track=="lefttosolve" and .task==$target and .run_id==$run and .generation==1 and (.checkpoint.commit|test("^[0-9a-f]{40}$")) and (.checkpoint.path|startswith("research/lefttosolve/mo-364725/"))' "$request" >/dev/null
+          point=$(jq -r .checkpoint.commit "$request")
+          path=$(jq -r .checkpoint.path "$request")
+          git fetch -q --no-tags --depth=1 --filter=blob:none origin "$point"
+          test "$(git cat-file -t "$point:$path")" = blob
+          git fetch -q --no-tags --depth=1 --filter=blob:none origin 6b548279d30907f07bcc1c8da79c9d9e104ba167
+          test "$(git cat-file -t 6b548279d30907f07bcc1c8da79c9d9e104ba167:research/math-fleet/workers/w112/HANDOFF.json)" = blob
+          for i in 1 2 3 4; do
+            git fetch -q --no-tags --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            base=$(git rev-parse origin/agent-operations)
+            old=$(git rev-parse origin/math-fleet-control)
+            git show "$base:$state" > "$work/modern"
+            git show "$old:$oldstate" > "$work/legacy"
+            git show "$base:tools/agent_claims.py" > "$work/planner.py"
+            jq -e --arg k "$key" --arg r "$run" --arg p "$point" --arg f "$path" '.tasks[$k] | select(.generation==1 and .run_id==$r and .expires_at!=null and .checkpoint.commit==$p and .checkpoint.path==$f)' "$work/modern" >/dev/null
+            jq --arg now "$(date -u +%FT%TZ)" '.now=$now | .op="release"' "$request" > "$work/action"
+            python3 -I "$work/planner.py" --state "$work/modern" --action "$work/action" --head "$base" --blob "$(git rev-parse "$base:$state")" --legacy-state "$work/legacy" --legacy-head "$old" --legacy-blob "$(git rev-parse "$old:$oldstate")" > "$work/plan"
+            jq 'del(.content,.earlier_tasks)' "$work/plan"
+            if ! jq -e .changed "$work/plan" >/dev/null; then
+              exit 1
+            fi
+            jq -e --arg r "$run" '.status=="release" and .run_id==$r and .generation==1' "$work/plan" >/dev/null
+            blob=$(jq -j .content "$work/plan" | git hash-object -w --stdin)
+            test "$blob" = "$(jq -r .new_blob "$work/plan")"
+            export GIT_INDEX_FILE="$work/index"
+            git read-tree "$base"
+            git update-index --cacheinfo "100644,$blob,$state"
+            commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "MO 364725: release gen1 for the signed W112 successor")
+            test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$old" || continue
+            if git push -q origin "$commit:refs/heads/agent-operations"; then
+              git fetch -q --no-tags origin refs/heads/agent-operations
+              git show "FETCH_HEAD:$state" | jq -e --arg k "$key" --arg r "$run" --arg p "$point" --arg f "$path" '.tasks[$k] | select(.run_id==$r and .generation==1 and .expires_at==null and .checkpoint.commit==$p and .checkpoint.path==$f)'
+              echo "registry_commit=$commit"
+              exit 0
+            fi
+          done
+          exit 1
