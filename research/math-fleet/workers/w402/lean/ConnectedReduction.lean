@@ -37,7 +37,7 @@ theorem connected_reduction
     apply ordinary
     intro inM
     exact notMarked (Finset.mem_filter.mpr ⟨Finset.mem_univ x, inM⟩)
-  let center : C.supp := ⟨r, G.connectedComponentMk_mem⟩
+  let center : C.supp := ⟨r, (C.mem_supp_iff r).mpr rfl⟩
   have lower : 3 ≤ Fintype.card C.supp :=
     (restrictedFloor center).trans_lt (H.degree_lt_card_verts center)
   have upper := (Fintype.card_le_of_injective embed embed.injective).trans cap

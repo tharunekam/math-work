@@ -26,7 +26,9 @@ theorem neighbor_off_geodesic {V : Type*} [Fintype V] (G : SimpleGraph V) [Decid
   have room : (left++right).length < G.degree (p.getVert i) := by
     have low := floor (p.getVert i)
     by_cases first : i = 0
-    · by_cases next : i < p.length <;> simp [left,right,first,next] <;> omega
+    · subst i
+      have atStart := floor a
+      by_cases next : 0 < p.length <;> simp [left,right,next] <;> omega
     by_cases last : i = p.length
     · have prev : 0 < i := by omega
       have noNext : ¬ i < p.length := by omega
