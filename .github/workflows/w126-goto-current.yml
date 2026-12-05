@@ -18,6 +18,7 @@ env:
   TARGET: Erdos1052.erdos_1052.R48.H1
   EXPECTED: OMA.R_Erdos1052_erdos_1052_R48.H1
   CANONICAL: 244570095f441e16a1d987ffc4a902b486feb10c
+  FORK_HEAD: 4723d0c4f047d507d593a4d46e3b4da4db666584
   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
   LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
@@ -40,6 +41,18 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w126/publication/erdos1052-r48-h1
             research/lefttosolve/oeis-a271648/checker
+
+      - name: Read the immutable one-file fork submission
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.FORK_HEAD }}
+          fetch-depth: 2
+          path: fork
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos1052.erdos_1052.R48.H1.lean
 
       - name: Read trusted checker, catalogue and reduction ancestors
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -70,12 +83,18 @@ jobs:
           test "$(git -C canonical write-tree --missing-ok)" = 7be4bc6a52a0e0b3989b9f5897df9633870c1e2e
           mkdir -p canonical/proofs result
           git -C canonical show ":$file" > "canonical/$file"
+          test "$(git -C fork rev-parse HEAD)" = "$FORK_HEAD"
+          test "$(git -C fork show -s --format=%P HEAD)" = "$CANONICAL"
+          test "$(git -C fork rev-parse 'HEAD^{tree}')" = 7be4bc6a52a0e0b3989b9f5897df9633870c1e2e
+          test "$(git -C fork diff --no-renames --name-status HEAD^ HEAD)" = "$(printf 'A\t%s' "$file")"
+          cmp "fork/$file" "canonical/$file"
+          cp "fork/$file" "canonical/$file"
           worker_blob=$(git -C canonical rev-parse ":$file")
           test "$worker_blob" = 3e7d9d16a4894bb29a222dc2aa096e8e1793705e
           printf '%s  %s\n' 55c985659ec3d0fb73e092aaff4514bc722bfcfbc6416e583cf2bde70ee1dce1 "canonical/$file" > result/proof.sha256
           sha256sum --check result/proof.sha256
-          printf 'canonical=%s\nformal=%s\nmathlib=%s\nworker_commit=%s\nclean_fork=\nproof_blob=%s\ncandidate_tree=%s\nprevious_verified_fork=%s\n' \
-            "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" "$worker_blob" 7be4bc6a52a0e0b3989b9f5897df9633870c1e2e 4e0e8fbd942b9d36f72a7a2c37398562b7b97ea4 > result/revisions.txt
+          printf 'canonical=%s\nformal=%s\nmathlib=%s\nworker_commit=%s\nclean_fork=%s\nproof_blob=%s\ncandidate_tree=%s\nprevious_verified_fork=%s\n' \
+            "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" "$FORK_HEAD" "$worker_blob" 7be4bc6a52a0e0b3989b9f5897df9633870c1e2e 4e0e8fbd942b9d36f72a7a2c37398562b7b97ea4 > result/revisions.txt
           jq -e --arg target "$FORMAL" '.meta.upstreamCommit == $target' canonical/data/catalog.json >/dev/null
           code=0
           (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) >result/lint.json 2>result/lint.stderr || code=$?
