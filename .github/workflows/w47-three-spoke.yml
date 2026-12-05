@@ -1,0 +1,69 @@
+name: W47 three-spoke arithmetic and pinned helpers
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - research/math-fleet/workers/w47/runs/a154258/two-spoke-recovered/BudgetCertificates.lean
+      - research/math-fleet/workers/w47/runs/a154258/three-spoke/ThreeSpokeEscape.lean
+      - .github/workflows/w47-three-spoke.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Exact deterministic arithmetic replay
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          cd "$packet/two-spoke-recovered"
+          sha256sum -c SHA256SUMS
+          for f in audit orbit_audit nested_nine; do
+            python3 "$f.py" > "/tmp/$f.log"
+            cmp "$f.log" "/tmp/$f.log"
+            echo "$f.py: exact replay exit 0"
+          done
+          cd "$packet/three-spoke"
+          python3 three_spoke.py > /tmp/three_spoke.log
+          cmp three_spoke.log /tmp/three_spoke.log
+          cat /tmp/three_spoke.log
+          python3 overlap_budget.py > /tmp/overlap_budget.log
+          cmp overlap_budget.log /tmp/overlap_budget.log
+          cat /tmp/overlap_budget.log
+      - name: Install pinned Lean and fetch Mathlib
+        working-directory: formal
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          lake exe cache get Mathlib
+      - name: Verify exact supporting sources
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          echo "source_commit=$GITHUB_SHA"
+          cp "$packet/two-spoke-recovered/BudgetCertificates.lean" /tmp/BudgetCertificates.lean
+          cp "$packet/three-spoke/ThreeSpokeEscape.lean" /tmp/ThreeSpokeEscape.lean
+          sha256sum /tmp/BudgetCertificates.lean /tmp/ThreeSpokeEscape.lean
+          lake env lean -j1 --root=/tmp -DautoImplicit=false -DmaxHeartbeats=0 -DmaxRecDepth=100000 /tmp/BudgetCertificates.lean 2>&1 | tee /tmp/budget-check.log
+          lake env lean -j1 --root=/tmp -DautoImplicit=false -DmaxHeartbeats=0 /tmp/ThreeSpokeEscape.lean 2>&1 | tee /tmp/escape-check.log
+          cp /tmp/BudgetCertificates.lean /tmp/BudgetAxiomAudit.lean
+          for name in singletonLarge matchingEdge nestedTwo nestedThree nestedFour nestedBudget nestedSubunit cycleBudget; do
+            printf '\n#print axioms W47TwoSpoke.%s\n' "$name" >> /tmp/BudgetAxiomAudit.lean
+          done
+          lake env lean -j1 --root=/tmp -DautoImplicit=false -DmaxHeartbeats=0 -DmaxRecDepth=100000 /tmp/BudgetAxiomAudit.lean 2>&1 | tee /tmp/budget-axioms.log
+          if grep -Eq '(warning:|sorryAx|Lean.ofReduceBool)' /tmp/budget-check.log /tmp/escape-check.log /tmp/budget-axioms.log; then exit 1; fi
+          echo "Supporting helper checks complete; this is NOT a root verdict."
