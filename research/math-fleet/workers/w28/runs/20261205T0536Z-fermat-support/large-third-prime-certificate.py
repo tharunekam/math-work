@@ -46,7 +46,7 @@ def main():
             if not rt.excludes(r, True)[0]:
                 failures.append(r)
     print(args.bits, args.part, len(candidates), refined, failures, flush=True)
-    if args.bits in (65, 74):
+    if args.bits in (62, 64, 65, 74):
         assert not failures
 
 
