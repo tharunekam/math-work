@@ -8,4 +8,6 @@ Let $F$ be the closed hull of $x,y,z,w$. Give $F$ the lines of the original spac
 
 In a plane, the lines through a point $u$ partition the other $m-1$ points into sets of size $k-1$. Exactly $k$ of these $s=(m-1)/(k-1)$ lines meet a specified plane line $d$ off $u$, one per point of $d$. Thus $s-k\ge2$ lines through $u$ miss $d$. This property survives restriction to $F$ because any such plane and all its lines already lie in $F$. Equivalently one can start with the registered Lobachevsky condition in the ambient space and inherit its original two witnesses.
 
+Since $m=1+s(k-1)$, the condition $s\ge k+2$ is equivalent to $m>k^2$. Conversely, any registered example has a proper plane (the four generators cannot all lie in it), and the two required parallels force $s\ge k+2$. Thus the original existence question is equivalent to finding a finite linear space with common line size $k\ge2$ and common noncollinear triangle-hull size $m$ satisfying $k^2<m<v$.
+
 The cardinal threshold $t<1+s(s-1)$ in ClosedPlaneGeneration.md guarantees that the four points generate the original carrier. The restriction argument gives the existential conclusion for every $t$. For example, any finite Steiner triple system with more than $m$ points whose noncollinear triples all generate exactly $m\ge13$ points would give a witness. Constructing such a finite system remains necessary.

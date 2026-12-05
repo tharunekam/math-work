@@ -160,7 +160,13 @@ theorem witness_of_noncoplanar_four [Finite S] (hL : IsLinearSpace L)
     exact Set.image_mono hBP
   · change hull (lines L F) B = Set.univ
     apply Set.image_injective.mpr (Subtype.coe_injective : Function.Injective (Subtype.val : F → S))
-    rw [image_hull hF, hBA, Set.image_univ, Set.range_val]
+    rw [image_hull hF, hBA]
+    change F = (Subtype.val : F → S) '' Set.univ
+    apply Set.Subset.antisymm
+    · intro u hu
+      exact ⟨⟨u, hu⟩, Set.mem_univ _, rfl⟩
+    · rintro _ ⟨u, _, rfl⟩
+      exact u.property
 
 /-- An exterior point and a noncollinear triangle suffice, with no bound on
 the number of planes through a line or on the number of ambient points. -/

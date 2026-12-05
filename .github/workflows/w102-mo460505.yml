@@ -31,6 +31,7 @@ on:
       - '**/Projective19Tangents.lean'
       - '**/ClosedRestriction.lean'
       - '**/CardinalWitness.lean'
+      - '**/CardinalEquivalence.lean'
       - '**/ClosedPencil.lean'
       - '**/ClosedPlaneCounts.lean'
       - '**/DisjointTriplePlanes.lean'
@@ -93,7 +94,7 @@ jobs:
           import hashlib, json, os, subprocess
           files = subprocess.check_output(['git','-C','research','ls-files','-z']).decode().split('\0')
           inputs = {}
-          for name in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate','Morphism','SimpleSteiner','TranslationPlane27','NettoJoins','NettoDivisibility','Order57Internal','Order57Witnesses','Order57Table','PencilCapacity','LobachevskyBound','GlobalMorphism','BosePlane27','Pappus25','GridOrbit','BoseForced','FieldDescentCount','Projective19Count','UnitalClosure','AuxiliaryHulls','Projective19Tangents','ClosedRestriction','CardinalWitness','ClosedPencil','ClosedPlaneCounts','DisjointTriplePlanes','BoseFourRow','QSteiner13','LocalPappus']:
+          for name in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate','Morphism','SimpleSteiner','TranslationPlane27','NettoJoins','NettoDivisibility','Order57Internal','Order57Witnesses','Order57Table','PencilCapacity','LobachevskyBound','GlobalMorphism','BosePlane27','Pappus25','GridOrbit','BoseForced','FieldDescentCount','Projective19Count','UnitalClosure','AuxiliaryHulls','Projective19Tangents','ClosedRestriction','CardinalWitness','CardinalEquivalence','ClosedPencil','ClosedPlaneCounts','DisjointTriplePlanes','BoseFourRow','QSteiner13','LocalPappus']:
               paths = [p for p in files if Path(p).name == name + '.lean']
               own = [p for p in paths if '/w102/' in '/' + p]
               selected = own or paths
@@ -133,7 +134,7 @@ jobs:
           out="$GITHUB_WORKSPACE/outputs"
           export LEAN_PATH="$stage${LEAN_PATH:+:$LEAN_PATH}"
           any_failed=0
-          for mod in OMAStatements/S_mo_460505 HullPlane ExternalPlane Complement OrbitHulls Order21 NettoCertificate Morphism SimpleSteiner TranslationPlane27 NettoJoins NettoDivisibility Order57Internal Order57Witnesses Order57Table PencilCapacity LobachevskyBound GlobalMorphism BosePlane27 Pappus25 GridOrbit BoseForced FieldDescentCount Projective19Count UnitalClosure AuxiliaryHulls Projective19Tangents ClosedRestriction CardinalWitness ClosedPencil ClosedPlaneCounts DisjointTriplePlanes BoseFourRow QSteiner13 LocalPappus; do
+          for mod in OMAStatements/S_mo_460505 HullPlane ExternalPlane Complement OrbitHulls Order21 NettoCertificate Morphism SimpleSteiner TranslationPlane27 NettoJoins NettoDivisibility Order57Internal Order57Witnesses Order57Table PencilCapacity LobachevskyBound GlobalMorphism BosePlane27 Pappus25 GridOrbit BoseForced FieldDescentCount Projective19Count UnitalClosure AuxiliaryHulls Projective19Tangents ClosedRestriction CardinalWitness CardinalEquivalence ClosedPencil ClosedPlaneCounts DisjointTriplePlanes BoseFourRow QSteiner13 LocalPappus; do
             log="$out/${mod##*/}.log"
             printf '%q ' lake env lean -j2 -R "$stage" -o "$stage/$mod.olean" "$stage/$mod.lean" >> "$out/commands.txt"
             printf '\n' >> "$out/commands.txt"
@@ -177,13 +178,14 @@ jobs:
           groups['Projective19Count']+=' medium_pencils medium_field no_medium_tangents'
           groups['OMA.S_mo_460505.ClosedRestriction']='restrict_linear closed_preimage closed_image image_hull image_collinear collinear_of_image image_plane restrict_balanced restrict_lobachevsky witness_of_noncoplanar_four witness_of_triangle_exterior'
           groups['OMA.S_mo_460505.CardinalWitness']='lobachevsky_of_large_planes witness_of_cardinalities'
+          groups['OMA.S_mo_460505.CardinalWitness']+=' existence_iff_uniform_sizes'
           groups['OMA.S_mo_460505.ClosedPencil']='trace_eq_line pencil_embedding'
           groups['ClosedPlaneCounts']='lower_bound upper_bound parameters_133 parameters_2187'
           groups['DisjointTriplePlanes']='at_least_three'
           groups['LobachevskyBoseFourRow']='joins'
           groups['LobachevskyQSteiner13']='only_dimension square_bound'
           declarations=[f'{ns}.{n}' for ns,names in groups.items() for n in names.split()] + ['TranslationPlane27.pappus_join_values']
-          audit=''.join(f'import {m}\n' for m in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate','Morphism','SimpleSteiner','TranslationPlane27','NettoJoins','NettoDivisibility','Order57Internal','Order57Witnesses','Order57Table','PencilCapacity','LobachevskyBound','GlobalMorphism','BosePlane27','Pappus25','GridOrbit','BoseForced','FieldDescentCount','Projective19Count','UnitalClosure','AuxiliaryHulls','Projective19Tangents','ClosedRestriction','CardinalWitness','ClosedPencil','ClosedPlaneCounts','DisjointTriplePlanes','BoseFourRow','QSteiner13','LocalPappus'])
+          audit=''.join(f'import {m}\n' for m in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate','Morphism','SimpleSteiner','TranslationPlane27','NettoJoins','NettoDivisibility','Order57Internal','Order57Witnesses','Order57Table','PencilCapacity','LobachevskyBound','GlobalMorphism','BosePlane27','Pappus25','GridOrbit','BoseForced','FieldDescentCount','Projective19Count','UnitalClosure','AuxiliaryHulls','Projective19Tangents','ClosedRestriction','CardinalWitness','CardinalEquivalence','ClosedPencil','ClosedPlaneCounts','DisjointTriplePlanes','BoseFourRow','QSteiner13','LocalPappus'])
           audit+='\n'+''.join(f'#print axioms _root_.{d}\n' for d in declarations)
           (root/'stage/Audit.lean').write_text(audit)
           (root/'outputs/declarations.txt').write_text('\n'.join(declarations)+'\n')
