@@ -17,7 +17,7 @@ theorem five_packet_bound (m b d : ℕ) (packet : 2^b*4^d≤5^d) :
     2^(b*u)*4^m = (2^b*4^d)^u*4^z :=by
       conv_lhs => rw [←split,pow_add]
       rw [mul_pow,←pow_mul,←pow_mul]
-      ac_rfl
+      simp only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
     _ ≤ (5^d)^u*5^z:=Nat.mul_le_mul (Nat.pow_le_pow_left packet _) (Nat.pow_le_pow_left (by decide) _)
     _ = 5^m:=by rw [←pow_mul,←pow_add,split]
 
@@ -45,6 +45,7 @@ theorem all_indices_seed_gap (n k b d : ℕ) (hk : 2≤k) (packet : 2^b*4^d≤5^
   have pair : p*p=4^m:=by
     change (2:ℕ)^m*2^m=4^m
     rw [←mul_pow]
+    exact congrArg (fun x : ℕ=>x^m) (by decide : 2*2=4)
   have sq : (k-1)*(k-1)≤4*4^m :=by
     calc
       _ ≤ (2*p)*(2*p) :=Nat.mul_le_mul high.le high.le
