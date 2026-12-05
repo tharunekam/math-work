@@ -113,3 +113,42 @@ print('full chain contraction checked on',len(relative),'actual faces')
 print('actual transfers',len(H),'nonzero and one zero; rank and fixed row selection',len(selection))
 print('signed determinants of every deletion on the same 44 physical rows',dict(sorted(Counter(determinants).items())))
 print('intrinsic lattice index per omitted triangle',dict(sorted(Counter(map(abs,cycle)).items())))
+
+def full_simplex_repair(p,q):
+    from math import gcd
+    assert p>=2 and q>=2 and gcd(p,q)==1
+    first, cursor=sheet(p,3)
+    second, apex_vertex=sheet(q,cursor)
+    cols=first+second
+    z1,_,flux1=orient_and_tree(first)
+    z2,_,flux2=orient_and_tree(second)
+    assert (flux1,flux2)==(p,q)
+    relation=[q*a for a in z1]+[-p*a for a in z2]
+    seam=frozenset({0,1})
+    A=[i for i,c in enumerate(first) if seam<=c]
+    B=[len(first)+j for j,c in enumerate(second) if seam<=c]
+    t=pow(q,-1,p)
+    s=(t*q-1)//p
+    assert 1<=t<p and 1<=s<q
+    selected=A[:t]+B[:s]
+    lifts=[]
+    for i,c in enumerate(cols):
+        if i not in selected:
+            h=c|{apex_vertex}
+            lifts.append([entry(d,h) for d in cols])
+    anchor=selected[0]
+    for other in selected[1:]:
+        h=cols[anchor]|cols[other]
+        assert len(h)==4
+        paired=[i for i,c in enumerate(cols) if c<=h]
+        assert set(paired)=={anchor,other}
+        lifts.append([entry(c,h) for c in cols])
+    lifts.append(relation)
+    det=minor_det([list(row) for row in zip(*lifts)])
+    assert abs(det)==1
+    print('full ambient simplex coprime degrees',p,q,'Bezout chambers',t,s,
+          'coefficient-completion determinant',det)
+
+
+for p,q in ((2,3),(3,5),(3,7),(4,7),(5,8),(7,11)):
+    full_simplex_repair(p,q)
