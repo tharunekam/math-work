@@ -1,0 +1,45 @@
+name: W39 fresh plateau witness archival replay
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - 'research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/high-plateau-neighborhood/fresh-three/plateau.cpp'
+      - 'research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/high-plateau-neighborhood/fresh-three/audit.cpp'
+      - 'research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/high-plateau-neighborhood/fresh-three/witness.sha256'
+      - '.github/workflows/w39-fresh-plateau.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/high-plateau-neighborhood/fresh-three
+      - name: Reproduce exact original witness bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/high-plateau-neighborhood/fresh-three"
+          mkdir results
+          cd results
+          g++ --version > compiler.txt
+          g++ -std=c++20 -O3 -pthread -Wall -Wextra "$src/plateau.cpp" -o plateau > compile.log 2>&1
+          g++ -std=c++20 -O3 -pthread -Wall -Wextra "$src/audit.cpp" -o audit > audit-compile.log 2>&1
+          /usr/bin/time -v -o time.txt ./plateau > stdout.txt
+          echo 0 > exit-status.txt
+          /usr/bin/time -v -o audit-time.txt ./audit > audit-stdout.txt
+          echo 0 > audit-exit-status.txt
+          sha256sum -c "$src/witness.sha256" | tee witness-check.txt
+          cmp stdout.txt "$src/stdout.txt"
+          cmp audit-stdout.txt "$src/audit-stdout.txt"
+          for f in phase*.low.tsv; do test ! -s "$f"; done
+          cat stdout.txt audit-stdout.txt
+          rm plateau audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-fresh-plateau-witnesses
+          path: results/
+          retention-days: 90

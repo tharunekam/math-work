@@ -1,0 +1,51 @@
+{
+  "run_id": "w39-recovery-20261205t0653z",
+  "registered_statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+  "scout_blob": "79138a41179535035fda848ce248f426cbc48652",
+  "interval": [
+    3113727294629421,
+    3416454622906710
+  ],
+  "modulus": 223092870,
+  "residues": [
+    216181945,
+    41587525,
+    187625515,
+    43418365
+  ],
+  "counts": [
+    1356956,
+    1356957,
+    1356956,
+    1356957
+  ],
+  "targets": 5427826,
+  "distinct_shifts": 2137,
+  "lower_bound_distinct_prime_summands": 3,
+  "verified_witnesses": 16283478,
+  "low_cases": 0,
+  "witness_bytes": 32566956,
+  "compiler": "g++ 14.2.0",
+  "commands": [
+    "g++ -std=c++20 -O3 -pthread -Wall -Wextra plateau.cpp -o plateau",
+    "g++ -std=c++20 -O3 -pthread -Wall -Wextra audit.cpp -o audit",
+    "./plateau",
+    "./audit"
+  ],
+  "exit_status": [
+    0,
+    0
+  ],
+  "wall_seconds": [
+    18.43,
+    20.09
+  ],
+  "source_sha256": {
+    "plateau.cpp": "7fe539b065b3111c4b3ff5eab7edfe903e8ce5f7917821c1982800f52cd65d5a",
+    "audit.cpp": "b2b1bd01fa545baee0280c0f55fda0d868561f1d111aec0a834da7c58b302ebc"
+  },
+  "stdout_sha256": "0260cbf563998630065c7492a5e0971358eebb1812feb0fae7f32e423577547e",
+  "audit_stdout_sha256": "89043a8928116ed5e1d73135ae0c39b59cde42a498bf3512d347533a1d0874eb",
+  "evidence_class": "exact finite computational lower bounds using deterministic bounded Miller-Rabin; not Lean",
+  "ci_archive": "pending byte-identical replay"
+}
