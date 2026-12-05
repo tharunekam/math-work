@@ -17,7 +17,7 @@ theorem five_packet_bound (m b d : ℕ) (packet : 2^b*4^d≤5^d) :
     2^(b*u)*4^m = (2^b*4^d)^u*4^z :=by
       conv_lhs => rw [←split,pow_add]
       rw [mul_pow,←pow_mul,←pow_mul]
-      simp only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
+      simp only [Nat.mul_left_comm,Nat.mul_comm]
     _ ≤ (5^d)^u*5^z:=Nat.mul_le_mul (Nat.pow_le_pow_left packet _) (Nat.pow_le_pow_left (by decide) _)
     _ = 5^m:=by rw [←pow_mul,←pow_add,split]
 
