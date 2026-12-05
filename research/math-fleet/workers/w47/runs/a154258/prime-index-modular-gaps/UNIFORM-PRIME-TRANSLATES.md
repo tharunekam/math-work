@@ -16,7 +16,7 @@ cyclic arcs of length O(ηM). Translation by −h does not change this count or 
 
 ## Two interval lengths
 
-Use the interval Brun–Titchmarsh inequality. For an arithmetic progression a mod u with gcd(a,u)=1 and interval length V>u, its prime count is at most 2V/(φ(u)log(V/u)), uniformly in the starting point. The case u=1 bounds primes in an arbitrary ordinary interval. The absolute-constant versions suffice throughout. See Terence Tao, [254A, Notes 4, Theorem 11 and ensuing discussion](https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/), or H. L. Montgomery and R. C. Vaughan, *The large sieve*, Mathematika 20 (1973), 119–134.
+Use the interval Brun–Titchmarsh inequality. For an arithmetic progression a mod u with gcd(a,u)=1 and interval length V>u, its prime count is at most 2V/(φ(u)log(V/u)), uniformly in the starting point. The case u=1 bounds primes in an arbitrary ordinary interval. The absolute-constant versions suffice throughout. The exact primary statement is H. L. Montgomery and R. C. Vaughan, [The large sieve, Theorem 2, inequality (1.10)](https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf), Mathematika 20 (1973), 119–134. Their hypothesis is just V>u, with unrestricted positive starting point and reduced class. Terence Tao also discusses the uniform interval form in [254A, Notes 4, Exercise 33](https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/).
 
 When M≤X≤M², the counting window intersects O(X/M) translated periods. The u=1 bound in each of the K covering arcs is O(ηM/log M), since ηM≥√M. Thus the total is O(Kη X/log M), which is O(Kη X/log X) in this range. This works for starts arbitrarily far beyond X.
 
@@ -31,3 +31,5 @@ Indeed for each squarefree divisor d of M the multiple count differs from |I|/d 
 The first inequality follows by φ(M)≥M/2^ω(M). For the second, in 4^ω(M)/√M each factor from a prime q≥17 is at most one, while the product of the remaining upper bounds is at most 4⁶/√(2·3·5·7·11·13)<24. Consequently each covering arc contains O(ηφ(M)) reduced classes, because η≥M^(−1/2). Summing over the K arcs gives O(Kη X/log X). A prime in a nonreduced class divides M, so at most ω(M) additional primes occur in the entire interval. For X≥M² this term is absorbed by ηX/log X. This completes the estimate uniformly over all Fibonacci moduli without a lower bound on φ(M)/M.
 
 The every-class Dirichlet results for M=F_l and M=F_{2l}, l≥7 prime, are a separate pointwise conclusion. This estimate concerns the frequency among genuine prime translates for every Fibonacci modulus, irrespective of the prime factorization of its index.
+
+For any family of intervals satisfying an independent lower bound π(T+X)−π(T)≥cX/log X with a fixed c>0, division gives the same 1−o(1) relative frequency as in dyadic intervals, uniformly across that family. Without such a lower bound the theorem gives the absolute exceptional count stated above.
