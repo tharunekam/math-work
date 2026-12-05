@@ -39,6 +39,11 @@ def families(side, geometry, limit, split_axis=None, extra_height=0, distinct_la
         x_edges,x_length=axis_segments(original_width,geometry,0,split_axis==0)
         y_edges,y_length=axis_segments(original_height,geometry,1,split_axis==1)
         ribs=[(x_edges[2*i],x_edges[2*i+1],y_edges[2*i],y_edges[2*i+1]) for i in range(len(geometry))]
+    square_weights=None
+    if all(w==h for _,x,y,w,h in geometry):
+        square_weights=np.array([w for _,x,y,w,h in geometry],dtype=np.int64)
+    difference=original_height-height_multiple*original_width
+    min_area=len(geometry)*(len(geometry)+1)*(len(geometry)+2)//3 if distinct_labels else 2*len(geometry)
     nx=x_length-2
     dim=nx+y_length-2
     m=len(geometry)
@@ -66,6 +71,19 @@ def families(side, geometry, limit, split_axis=None, extra_height=0, distinct_la
     orientation=np.arange(m,dtype=np.int64)
     for start in range(0,1<<m,2048):
         signs=1-2*((np.arange(start,min(1<<m,start+2048))[:,None]>>orientation)&1)
+        if square_weights is not None:
+            # Sum the target widths over every source horizontal strip and
+            # the target heights over every source vertical strip. Subtracting
+            # gives sum(source_width_i * sign_i) = H*new_width - W*new_height.
+            rhs_area=signs@square_weights+original_width*extra_height
+            if difference:
+                ss=rhs_area//difference
+                ok=(rhs_area==ss*difference)&(ss>0)&(ss<=maxside)
+                ok &= ss*(height_multiple*ss+extra_height)>=min_area
+                ok &= (ss*(height_multiple*ss+extra_height))%2==0
+            else:ok=rhs_area==0
+            signs=signs[ok]
+            if not len(signs):continue
         rhs=signs-constant
         intercept=rhs[:,piv]@acc.T
         residual=rhs*den-intercept@A.T
