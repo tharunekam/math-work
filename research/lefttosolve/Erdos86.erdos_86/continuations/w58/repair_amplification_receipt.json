@@ -1,0 +1,89 @@
+{
+  "run_id": 47477894207,
+  "job_id": 145541601426,
+  "head_sha": "ad50e15f2a3d8956bf24e02c87eafd59f20c3097",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47477894207",
+  "workflow": {
+    "id": 47477894207,
+    "name": "W58 repair amplification replay",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 1,
+    "jobs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47477894207/jobs",
+    "logs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47477894207/logs",
+    "workflow_id": 441668130
+  },
+  "job": {
+    "id": 145541601426,
+    "name": "replay",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47477894207,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Exact replay",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15914956293,
+    "name": "w58-repair-amplification-ad50e15f2a3d8956bf24e02c87eafd59f20c3097-1",
+    "size_in_bytes": 1442,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15914956293",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15914956293/zip",
+    "expired": false,
+    "created_at": "2026-12-05T04:18:13Z",
+    "expires_at": "2027-01-04T04:18:12Z",
+    "updated_at": "2026-12-05T04:18:13Z",
+    "digest": "sha256:8b7034f74dbd89b525e72cf2a7442b4750f6ab178756b67bec225277443ca5bf",
+    "workflow_run": {
+      "id": 47477894207,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w58",
+      "head_sha": "ad50e15f2a3d8956bf24e02c87eafd59f20c3097"
+    }
+  },
+  "command": "python3 -B repair_amplification.py 2 3 4",
+  "python": "3.12.3",
+  "exit_status": 0,
+  "byte_exact_diff": "success",
+  "source_sha256": "a5204a0eede8e5b03f73e45eeb4f1c7a0ab83eb7286c2b9bbfdc202f6bf5aff8",
+  "expected_and_actual_json_sha256": "6a9b4458b4f721336ae8d04517805c5ef753b1266a5c78553f231cf9d69181d8",
+  "verification_scope": "Finite integer replay, not Lean or root certification",
+  "exact_replay_and_upload_log": "2026-12-05T04:18:08.6805353Z ##[group]Run set -euo pipefail\n2026-12-05T04:18:08.6805701Z \u001b[36;1mset -euo pipefail\u001b[0m\n2026-12-05T04:18:08.6806028Z \u001b[36;1mmkdir -p results\u001b[0m\n2026-12-05T04:18:08.6806369Z \u001b[36;1mgit rev-parse HEAD | tee results/worker-commit.txt\u001b[0m\n2026-12-05T04:18:08.6806768Z \u001b[36;1mpython3 --version | tee results/python-version.txt\u001b[0m\n2026-12-05T04:18:08.6807132Z \u001b[36;1mcd research/lefttosolve/Erdos86.erdos_86/continuations/w58/\u001b[0m\n2026-12-05T04:18:08.6807661Z \u001b[36;1msha256sum repair_amplification.py repair_amplification.json | tee \"$GITHUB_WORKSPACE/results/source-sha256.txt\"\u001b[0m\n2026-12-05T04:18:08.6808266Z \u001b[36;1mprintf '%s\\n' 'python3 -B repair_amplification.py 2 3 4' > \"$GITHUB_WORKSPACE/results/command.txt\"\u001b[0m\n2026-12-05T04:18:08.6808658Z \u001b[36;1mrc=0\u001b[0m\n2026-12-05T04:18:08.6809128Z \u001b[36;1mpython3 -B repair_amplification.py 2 3 4 > \"$GITHUB_WORKSPACE/results/replay.json\" 2> \"$GITHUB_WORKSPACE/results/stderr.log\" || rc=$?\u001b[0m\n2026-12-05T04:18:08.6809777Z \u001b[36;1mprintf '%s\\n' \"$rc\" > \"$GITHUB_WORKSPACE/results/exit-status.txt\"\u001b[0m\n2026-12-05T04:18:08.6810177Z \u001b[36;1mcat \"$GITHUB_WORKSPACE/results/replay.json\"\u001b[0m\n2026-12-05T04:18:08.6810453Z \u001b[36;1mtest \"$rc\" = 0\u001b[0m\n2026-12-05T04:18:08.6810755Z \u001b[36;1mdiff -u repair_amplification.json \"$GITHUB_WORKSPACE/results/replay.json\"\u001b[0m\n2026-12-05T04:18:09.0390842Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\n2026-12-05T04:18:09.0391410Z ##[endgroup]\n2026-12-05T04:18:09.0486833Z ad50e15f2a3d8956bf24e02c87eafd59f20c3097\n2026-12-05T04:18:09.0497605Z Python 3.12.3\n2026-12-05T04:18:09.0516624Z a5204a0eede8e5b03f73e45eeb4f1c7a0ab83eb7286c2b9bbfdc202f6bf5aff8  repair_amplification.py\n2026-12-05T04:18:12.2678800Z 6a9b4458b4f721336ae8d04517805c5ef753b1266a5c78553f231cf9d69181d8  repair_amplification.json\n2026-12-05T04:18:12.2679568Z [\n2026-12-05T04:18:12.2680081Z   {\n2026-12-05T04:18:12.2680365Z     \"r\": 2,\n2026-12-05T04:18:12.2680602Z     \"n\": 5,\n2026-12-05T04:18:12.2680823Z     \"centers\": 2,\n2026-12-05T04:18:12.2681091Z     \"edges\": 54,\n2026-12-05T04:18:12.2681356Z     \"ambient_edges\": 80,\n2026-12-05T04:18:12.2681645Z     \"face_counts\": [\n2026-12-05T04:18:12.2681904Z       2,\n2026-12-05T04:18:12.2682130Z       6,\n2026-12-05T04:18:12.2682344Z       6,\n2026-12-05T04:18:12.2682537Z       66,\n2026-12-05T04:18:12.2682742Z       0\n2026-12-05T04:18:12.2682922Z     ],\n2026-12-05T04:18:12.2683118Z     \"crossing_optimum\": 12,\n2026-12-05T04:18:12.2683394Z     \"covered_crossing_optimum\": 8,\n2026-12-05T04:18:12.2683859Z     \"matching_L\": 4,\n2026-12-05T04:18:12.2684080Z     \"matching_R\": 8,\n2026-12-05T04:18:12.2684342Z     \"penalty\": 4,\n2026-12-05T04:18:12.2684626Z     \"improving_j_edges\": 56,\n2026-12-05T04:18:12.2684996Z     \"improved_face_counts\": [\n2026-12-05T04:18:12.2685283Z       0,\n2026-12-05T04:18:12.2685550Z       8,\n2026-12-05T04:18:12.2685770Z       0,\n2026-12-05T04:18:12.2685964Z       72,\n2026-12-05T04:18:12.2686178Z       0\n2026-12-05T04:18:12.2686359Z     ]\n2026-12-05T04:18:12.2686529Z   },\n2026-12-05T04:18:12.2686727Z   {\n2026-12-05T04:18:12.2686922Z     \"r\": 3,\n2026-12-05T04:18:12.2687123Z     \"n\": 9,\n2026-12-05T04:18:12.2687331Z     \"centers\": 16,\n2026-12-05T04:18:12.2687553Z     \"edges\": 1456,\n2026-12-05T04:18:12.2687782Z     \"ambient_edges\": 2304,\n2026-12-05T04:18:12.2688001Z     \"face_counts\": [\n2026-12-05T04:18:12.2688223Z       16,\n2026-12-05T04:18:12.2688414Z       1008,\n2026-12-05T04:18:12.2688619Z       112,\n2026-12-05T04:18:12.2688899Z       3472,\n2026-12-05T04:18:12.2689143Z       0\n2026-12-05T04:18:12.2689440Z     ],\n2026-12-05T04:18:12.2689742Z     \"crossing_optimum\": 224,\n2026-12-05T04:18:12.2690044Z     \"covered_crossing_optimum\": 128,\n2026-12-05T04:18:12.2690374Z     \"matching_L\": 32,\n2026-12-05T04:18:12.2690687Z     \"matching_R\": 128,\n2026-12-05T04:18:12.2690990Z     \"penalty\": 96,\n2026-12-05T04:18:12.2691325Z     \"improving_j_edges\": 1472,\n2026-12-05T04:18:12.2691655Z     \"improved_face_counts\": [\n2026-12-05T04:18:12.2691957Z       0,\n2026-12-05T04:18:12.2692194Z       1024,\n2026-12-05T04:18:12.2692451Z       0,\n2026-12-05T04:18:12.2692888Z       3584,\n2026-12-05T04:18:12.2693079Z       0\n2026-12-05T04:18:12.2693274Z     ]\n2026-12-05T04:18:12.2693489Z   },\n2026-12-05T04:18:12.2694020Z   {\n2026-12-05T04:18:12.2694288Z     \"r\": 4,\n2026-12-05T04:18:12.2694540Z     \"n\": 17,\n2026-12-05T04:18:12.2694779Z     \"centers\": 2048,\n2026-12-05T04:18:12.2695103Z     \"edges\": 645120,\n2026-12-05T04:18:12.2695387Z     \"ambient_edges\": 1114112,\n2026-12-05T04:18:12.2695664Z     \"face_counts\": [\n2026-12-05T04:18:12.2695966Z       2048,\n2026-12-05T04:18:12.2696191Z       1505280,\n2026-12-05T04:18:12.2696532Z       30720,\n2026-12-05T04:18:12.2696946Z       2918400,\n2026-12-05T04:18:12.2697192Z       0\n2026-12-05T04:18:12.2697388Z     ],\n2026-12-05T04:18:12.2697590Z     \"crossing_optimum\": 61440,\n2026-12-05T04:18:12.2697864Z     \"covered_crossing_optimum\": 32768,\n2026-12-05T04:18:12.2698149Z     \"matching_L\": 4096,\n2026-12-05T04:18:12.2698367Z     \"matching_R\": 32768,\n2026-12-05T04:18:12.2698596Z     \"penalty\": 28672,\n2026-12-05T04:18:12.2698833Z     \"improving_j_edges\": 647168,\n2026-12-05T04:18:12.2699638Z     \"improved_face_counts\": [\n2026-12-05T04:18:12.2700215Z       0,\n2026-12-05T04:18:12.2700468Z       1507328,\n2026-12-05T04:18:12.2700700Z       0,\n2026-12-05T04:18:12.2700911Z       2949120,\n2026-12-05T04:18:12.2701196Z       0\n2026-12-05T04:18:12.2701400Z     ]\n2026-12-05T04:18:12.2701610Z   }\n2026-12-05T04:18:12.2701794Z ]\n2026-12-05T04:18:12.2773119Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n2026-12-05T04:18:12.2773501Z with:\n2026-12-05T04:18:12.2774044Z   name: w58-repair-amplification-ad50e15f2a3d8956bf24e02c87eafd59f20c3097-1\n2026-12-05T04:18:12.2774400Z   path: results/\n2026-12-05T04:18:12.2774618Z   retention-days: 30\n2026-12-05T04:18:12.2774840Z   if-no-files-found: warn\n2026-12-05T04:18:12.2775088Z   compression-level: 6\n2026-12-05T04:18:12.2775412Z   overwrite: false\n2026-12-05T04:18:12.2775616Z   include-hidden-files: false\n2026-12-05T04:18:12.2775864Z ##[endgroup]\n2026-12-05T04:18:12.4049549Z (node:2246) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n2026-12-05T04:18:12.4050183Z (Use `node --trace-deprecation ...` to show where the warning was created)\n2026-12-05T04:18:12.4090182Z With the provided path, there will be 7 files uploaded\n2026-12-05T04:18:12.4094200Z Artifact name is valid!\n2026-12-05T04:18:12.4095060Z Root directory input is valid!\n2026-12-05T04:18:12.8216319Z Beginning upload of artifact content to blob storage\n2026-12-05T04:18:12.8417073Z (node:2246) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n2026-12-05T04:18:12.9604437Z Uploaded bytes 1442\n2026-12-05T04:18:12.9988595Z Finished uploading artifact content to blob storage!\n2026-12-05T04:18:12.9989266Z SHA256 digest of uploaded artifact zip is 8b7034f74dbd89b525e72cf2a7442b4750f6ab178756b67bec225277443ca5bf\n2026-12-05T04:18:12.9990122Z Finalizing artifact upload\n2026-12-05T04:18:13.3274937Z Artifact w58-repair-amplification-ad50e15f2a3d8956bf24e02c87eafd59f20c3097-1.zip successfully finalized. Artifact ID 15914956293\n2026-12-05T04:18:13.3276220Z Artifact w58-repair-amplification-ad50e15f2a3d8956bf24e02c87eafd59f20c3097-1 has been successfully uploaded! Final size is 1442 bytes. Artifact ID is 15914956293\n2026-12-05T04:18:13.3280700Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47477894207/artifacts/15914956293\n"
+}
