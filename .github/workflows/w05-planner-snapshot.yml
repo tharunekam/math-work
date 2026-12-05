@@ -1,0 +1,49 @@
+name: W05 exact planner snapshot transport
+on:
+  push:
+    branches: [verification/w05-planner-snapshot-20261205]
+    paths: ['.github/workflows/w05-planner-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Capture exact public registry snapshots and pinned official planners
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir snapshot
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, urllib.request
+          base = 'https://api.github.com/repos/tharunekam/math-work/'
+          root = pathlib.Path('snapshot')
+          def get(path):
+              req = urllib.request.Request(base + path, headers={'Authorization': 'Bearer '+os.environ['GH_TOKEN'], 'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with urllib.request.urlopen(req, timeout=30) as res: return json.load(res)
+          def blob(raw): return hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()
+          def file(ref,path,name,expected=None):
+              obj=get('contents/'+path+'?ref='+ref)
+              assert obj['type']=='file' and obj['path']==path and obj['encoding']=='base64'
+              data=base64.b64decode(obj['content'])
+              assert blob(data)==obj['sha'] and (expected is None or expected==obj['sha'])
+              (root/name).write_bytes(data)
+              return {'commit':ref,'path':path,'blob':obj['sha'],'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}
+          manifest={}
+          for branch,path,name in [('agent-operations','research/agent-operations/CONTROL.json','operations.json'),('math-fleet-control','research/math-fleet/CONTROL.json','fleet.json')]:
+              head=get('git/ref/heads/'+branch)['object']['sha']
+              manifest[name]=file(head,path,name)
+          manifest['agent_claims.py']=file('0b8aa0c96d5f069a8ab7199c71a415a95df801fe','tools/agent_claims.py','agent_claims.py','64238cfd456f6017c3e78dbf0747b44ac0cb435d')
+          manifest['coordination.py']=file('67ae198647636cb96013e3aeea4addfb8be1157d','research/math-fleet/tools/coordination.py','coordination.py','065eb9ba371c29a2939d478e430c22b78ea36a1b')
+          manifest['remote_write_performed']=False
+          (root/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          print(json.dumps(manifest,indent=2))
+          PY
+      - name: Upload immutable snapshot bytes
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w05-exact-public-snapshots
+          path: snapshot/
+          retention-days: 7
+          if-no-files-found: error
