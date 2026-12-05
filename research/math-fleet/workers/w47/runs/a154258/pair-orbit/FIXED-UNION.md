@@ -1,0 +1,9 @@
+# Fixed-cell union for even inputs
+
+The old parity-0 conditional peak method could not peel the seven primes 101,151,401,601,701,1051,1201 because the maximum cost over all 16 cells was 26/25, attained at (s mod 6,t mod 6)=(2,0),(4,0). It suffices to show that no covering assignment covers a *subset* of the full admissible shifts. Restrict to the other 14 cells. The exact convolution maxima of the seven primes, computed by fixed-cell-peel.js, now give worst cost 23/25 < 1. Independently replayed by replay-fixed-union.py using integer sort and Fraction. Every shift of both indices by the kept-period lcm (including 6) preserves the selected cells. Thus the usual two-coordinate lift restores these primes, leaving the same 42-prime core already obtained for odd inputs.
+
+Run g++ -O3 -march=native fixed-union.cpp -o fixed-union && ./fixed-union 145. Actual completed output: N 145 pairs 8064 nodes 224213 cover 0. The DFS checks every possible residue assignment modulo the 42 remaining primes on these 8064 pairs, with exact marginal capacity pruning. The 193 window and alternate branching replay at 145 timed out; no result is claimed for those runs. This gives a second, differently restricted route to the existing even-input 1499 exclusion and a smaller core for future work, not an extension of the largest-prime bound.
+
+Exploration: restricting to only cell (1,3) is too weak on the 193 window. fixed-cell-cover.js found a 19-prime cover of all 1024 pairs there. The displayed assignment fails at (s,t)=(73,285); in the extended 40200-pair window (s=7..1201, t=3..1203, stride 6) it misses 747 pairs. This finite cover is not an arithmetic-progression obstruction. The cheap structural min(m_s,m_t)/d bound alone did not peel any more primes in the 49-prime core, so the successful 14-cell cut used exact convolution peaks.
+
+This is computational and mathematical research, not a kernel-certified root proof. No upstream submission.
