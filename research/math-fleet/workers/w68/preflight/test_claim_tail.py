@@ -1,5 +1,13 @@
 """Offline tests for the claim-time reader; all network responses are fixtures."""
 import importlib.util
+import http.client
+import io
+import json
+import sqlite3
+import time
+import tempfile
+from types import SimpleNamespace
+from unittest.mock import Mock
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -50,6 +58,61 @@ def page(rows, more=False, cursor=None):
 
 
 class TailTest(unittest.TestCase):
+    def test_incomplete_http_body_retries_with_budget(self):
+        def truncated():
+            res=io.BytesIO(b"")
+            res.read=Mock(side_effect=http.client.IncompleteRead(b"part",10085008))
+            res.headers={}
+            return res
+        result=io.BytesIO(b'{"safe":true}');result.headers={}
+        api=ct.GitHub(None,4,60,0)
+        with patch.object(ct,"urlopen",side_effect=[truncated(),result]),patch.object(ct.time,"sleep"):
+            self.assertEqual(api.request("fork-tree"),{"safe":True})
+        self.assertEqual(api.used,2)
+        with patch.object(ct,"urlopen",side_effect=[truncated() for _ in range(4)]),patch.object(ct.time,"sleep"):
+            api=ct.GitHub(None,4,60,0)
+            with self.assertRaisesRegex(ct.Incomplete,"IncompleteRead"):
+                api.request("fork-tree")
+            self.assertEqual(api.used,4)
+
+    def test_repeated_truncation_writes_partial_receipt(self):
+        def fail(api,*args):
+            def truncated(*unused,**kw):
+                response=io.BytesIO(b"");response.headers={}
+                response.read=Mock(side_effect=http.client.IncompleteRead(b"data",10085008))
+                return response
+            with patch.object(ct,"urlopen",side_effect=truncated),patch.object(ct.time,"sleep"):
+                api.request("fork-tree")
+        with tempfile.TemporaryDirectory() as temp:
+            dest=Path(temp)/"tail.json"
+            argv=["claim_tail","--native-zip","native.zip","--initial-summary","s.json",
+                  "--summary-sha256","ab","--output",str(dest)]
+            with patch.object(ct.sys,"argv",argv),patch.object(ct,"native_input",return_value=({},set(),{})), \
+                 patch.object(ct,"run",side_effect=fail):
+                self.assertEqual(ct.main(),2)
+            report=json.loads(dest.read_text())
+            self.assertFalse(report["tail_complete"])
+            self.assertFalse(report["claim_clearance"])
+            self.assertEqual(report["requests"],4)
+            self.assertIn("IncompleteRead",report["error"])
+
+    def test_verified_directory_avoids_large_rest_response(self):
+        db=sqlite3.connect(":memory:")
+        db.execute("CREATE TABLE trees(kind TEXT,oid TEXT,data TEXT,PRIMARY KEY(kind,oid))")
+        dirs={"proofs":C,"reductions":None,"statements":None}
+        db.execute("INSERT INTO trees VALUES (?,?,?)",("root",B,json.dumps(dirs)))
+        fetch=Mock(return_value=({C:{}},None))
+        api=SimpleNamespace(reserve=Mock(),deadline=time.monotonic()+60,
+                            request=Mock(return_value={"sha":A,"tree":{"sha":B}}))
+        api.certified=ct.CertifiedTrees(api,db,None,fetch,None)
+        self.assertEqual(ct.tree_targets(api,ct.FORK,A,{}),{})
+        self.assertEqual(ct.tree_targets(api,ct.FORK,A,{}),{})
+        self.assertEqual([c.args[0] for c in api.request.call_args_list],
+                         [f"repos/{ct.FORK}/git/commits/{A}"]*2)
+        self.assertEqual(fetch.call_count,1)
+        self.assertEqual((api.certified.fetched,api.certified.hits),(1,3))
+        db.close()
+
     def test_target_scope(self):
         for p in (TARGET,DIRECT,"statements/wp-birch-and-swinnerton-dyer-conjecture.lean"):
             self.assertTrue(ct.relevant(p))
