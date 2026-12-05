@@ -1,5 +1,5 @@
 import W390LinkVC
-import W390Clone
+import W390PullClean
 
 /-! Connecting the induced four-set condition to the ordered link and landmark tables. -/
 
@@ -65,7 +65,7 @@ theorem law_of_clean_samples {U : Type*} (G : Finset (Finset V))
   let f : Fin 4 → V := ![p a,p b,p c,p d]
   have hrange (i : Fin 4) : f i ∈ C := by fin_cases i <;> apply hp
   have hc := W390Clone.pull_clean f G hG C hrange hC
-    (Finset.univ : Finset (Fin 4)) (Finset.Subset.rfl) (by decide)
+    (Finset.univ : Finset (Fin 4)) (Finset.subset_univ _) (by decide)
   have eq := pull_four_count G f
   rw [eq] at hc
   exact hc

@@ -10,9 +10,12 @@ theorem normalize_pivot_count {p b L n m q : ℕ} (hn : 0 < n) (hs : 4 ≤ m + q
     (p : ℝ) * ρ ^ m ≤ 2 * δ * ((m + q + 1 : ℕ) : ℝ) ^ 4 * (n : ℝ) := by
   let N : ℝ := n
   let C : ℝ := (m + q + 1 : ℕ)
-  have hN : 0 < N := by exact_mod_cast hn
+  have hN : 0 < N := by
+    change (0 : ℝ) < (n : ℝ)
+    exact_mod_cast hn
   have hreal : (p : ℝ) * ((L : ℝ) ^ m * N ^ q) ≤
       2 * ((b : ℝ) * C ^ 4 * N ^ (m + q + 1 - 4)) := by
+    dsimp only [N, C]
     exact_mod_cast hcount
   have he : N ^ 4 * N ^ (m + q + 1 - 4) = N ^ (m + q + 1) := by
     rw [← pow_add]

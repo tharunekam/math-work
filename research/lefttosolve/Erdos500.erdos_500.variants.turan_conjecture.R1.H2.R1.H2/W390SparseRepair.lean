@@ -4,16 +4,6 @@ namespace W390Clone
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- Induced four-sets forbidden by the simultaneous removal problem. -/
-def violations (G : Finset (Finset V)) : Finset (Finset V) :=
-  (Finset.univ.powersetCard 4).filter (fun S =>
-    (G.hypergraphInduce S).card = 1 ∨ (G.hypergraphInduce S).card = 4)
-
-theorem mem_violations (G : Finset (Finset V)) (S : Finset V) :
-    S ∈ violations G ↔ S.card = 4 ∧
-      ((G.hypergraphInduce S).card = 1 ∨ (G.hypergraphInduce S).card = 4) := by
-  simp only [violations, Finset.mem_filter, Finset.mem_powersetCard, Finset.subset_univ, true_and]
-
 /-- Mark one vertex per violating set. Cloning unmarked vertices repairs both
 forbidden patterns, with a bound linear in the number of violations. -/
 theorem sparse_repair (G : Finset (Finset V)) (hG : G ⊆ Finset.univ.powersetCard 3)

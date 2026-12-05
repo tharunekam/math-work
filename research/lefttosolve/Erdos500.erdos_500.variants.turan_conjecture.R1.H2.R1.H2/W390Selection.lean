@@ -1,5 +1,5 @@
 import W390Representatives
-import W390SparseRepair
+import W390CleanFacts
 
 /-! Selecting a clean pullback under a strict upper bound on mean edit cost. -/
 

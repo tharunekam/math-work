@@ -32,10 +32,10 @@ theorem bad_pivot_witness (G : Finset (Finset V)) (hG : G ⊆ Finset.univ.powers
     ∃ S ∈ W390Clone.violations G, S ⊆ Finset.univ.image (![a,b,c,d] : Fin 4 → V) := by
   classical
   let f : Fin 4 → V := ![a,b,c,d]
-  by_contra! noBad
+  by_contra noBad
   have clean : W390Clone.CleanOn G (Finset.univ.image f) := by
     intro S hsub hs
-    have hnot : S ∉ W390Clone.violations G := fun hv => noBad S hv hsub
+    have hnot : S ∉ W390Clone.violations G := fun hv => noBad ⟨S,hv,hsub⟩
     exact ⟨fun h1 => hnot ((W390Clone.mem_violations G S).mpr ⟨hs, Or.inl h1⟩),
       fun h4 => hnot ((W390Clone.mem_violations G S).mpr ⟨hs, Or.inr h4⟩)⟩
   have hlaw := W390FaceLaw.law_of_clean_samples G hG (Finset.univ.image f) clean f

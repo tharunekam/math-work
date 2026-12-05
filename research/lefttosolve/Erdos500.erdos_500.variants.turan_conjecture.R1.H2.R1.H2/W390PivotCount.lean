@@ -41,7 +41,7 @@ theorem witness_has_ordered_bad_four {n m q d : ℕ} (G : Finset (Finset (Fin n)
     (Finset.mem_sigma.mp (Finset.mem_sigma.mp hx).2).2
   obtain ⟨S, hS, hcover⟩ := bad_four_of_separating_slots G hG (assign x) none
     (fun i => some (.inl i)) (columnSlots m q) (Finset.mem_filter.mp hxcol).2 hsauer
-  obtain ⟨e, he⟩ := ordered_four_lift (assign x) S (W390Clone.mem_violations.mp hS).1 hcover
+  obtain ⟨e, he⟩ := ordered_four_lift (assign x) S ((W390Clone.mem_violations G S).mp hS).1 hcover
   exact ⟨e, he.symm ▸ hS⟩
 
 /-- Compare all row/column witnesses over the bad pivots with all assignments
@@ -74,7 +74,7 @@ theorem total_pivot_bound {n : ℕ} (G : Finset (Finset (Fin n)))
   have hslots : Fintype.card (PivotSlots m q) = m + q + 1 := by simp [PivotSlots]
   have hup : hits.card ≤ B.card * (m + q + 1) ^ 4 * n ^ (m + q + 1 - 4) := by
     simpa only [hslots, Fintype.card_fin] using
-      four_set_union_bound (U := PivotSlots m q) B (fun S h => (W390Clone.mem_violations.mp h).1)
+      four_set_union_bound (U := PivotSlots m q) B (fun S h => ((W390Clone.mem_violations G S).mp h).1)
   exact hlow.trans (Nat.mul_le_mul_left 2 (hmap.trans hup))
 
 /-- On a tetrahedron-free uniform host the only forbidden four-sets are the one-edge sets. -/
@@ -95,8 +95,7 @@ theorem violations_eq_singleFour {n : ℕ} (G : Finset (Finset (Fin n)))
         exact Finset.mem_powersetCard.mpr ⟨hS, (Finset.mem_powersetCard.mp (hG hg)).2⟩
       have heq : G.hypergraphInduce S = S.powersetCard 3 := by
         apply Finset.eq_of_subset_of_card_le hsub
-        rw [Finset.card_powersetCard, hs, h4]
-        decide
+        simpa only [Finset.card_powersetCard, hs, h4] using (show (4 : ℕ).choose 3 ≤ 4 by decide)
       intro e he
       exact (Finset.mem_filter.mp (heq.symm ▸ he : e ∈ G.hypergraphInduce S)).1
   · exact fun h => ⟨h.1, Or.inl h.2⟩

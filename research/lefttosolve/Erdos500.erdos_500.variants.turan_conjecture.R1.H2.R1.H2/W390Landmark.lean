@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import W390Structure
+import W390LocalStructure
 
 /-! Uniform sampling with replacement for the two-stage link predictor. -/
 namespace W390Landmark
