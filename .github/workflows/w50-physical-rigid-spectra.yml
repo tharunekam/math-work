@@ -1,0 +1,105 @@
+name: Verify exact physical rotation spectra and bounded rigid placements of finite templates
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-physical-rigid-spectra.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-physical-rigid-spectra
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 38ebfd0c91741bdb14ad9d89f84344e4220c8d72
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the exact template placement and planar chart
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5892e2cbff0ba49b83e3d935404f6536f9a6275f
+          path: placement
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+      - name: Read the exact finite translation and parabolic equation bounds
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3f1f3159fb659f456175baf13ffc51a9b53d93de
+          path: translation
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+      - name: Read the canonical Euclidean rare-distance statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Compile the rotation identities and finite-exception certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          failed=0
+          check_module() {
+            local name="$1"
+            echo "::group::$name"
+            sha256sum "$name.lean"
+            echo "+ lean -o $name.olean $name.lean"
+            set +e
+            lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
+            local status=("${PIPESTATUS[@]}")
+            set -e
+            echo "Lean exit ${status[0]}"
+            if (( status[0] != 0 || status[1] != 0 )); then failed=1; fi
+            python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
+            echo "::endgroup::"
+          }
+          mkdir -p OMAStatements
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          sha256sum OMAStatements/S_erdos_132.lean
+          lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          source_dir="research/math-fleet/workers/w50/runs/20261204-erdos132"
+          for entry in placement:incidence/IncidenceBudget placement:incidence/CircleIncidence placement:lines/CollinearRare placement:rings/SeparatedCircles placement:rings/TwoRingGeometry placement:rings/RegularRingCoordinates evidence:incidence/RotationRationalParameters evidence:incidence/DistinctDisplacements evidence:incidence/RotationExceptions evidence:incidence/RotationCoincidence evidence:incidence/GenericRotationSpectrum placement:incidence/TemplateRotation placement:incidence/TemplatePlacement placement:rings/TemplateCrossRarity translation:rings/TranslationParabola translation:rings/GenericTranslation translation:rings/TranslationParameterBudget evidence:incidence/PhysicalRotationSpectrum evidence:incidence/GenericRigidPlacement; do
+            source_repo="${entry%%:*}"
+            module="${entry#*:}"
+            name="${module##*/}"
+            cp "$GITHUB_WORKSPACE/$source_repo/$source_dir/$module.lean" "$name.lean"
+            check_module "$name"
+          done
+          exit "$failed"
