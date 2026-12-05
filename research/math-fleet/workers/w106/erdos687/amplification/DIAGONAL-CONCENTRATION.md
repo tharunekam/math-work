@@ -32,7 +32,16 @@ At $h=0$ both sides equal one. At the inductive step the product of $1+h/L$ by $
 $$
  \boxed{C(2L+1)^mL^k\le(2L)^m\prod_{p\in F}(pL+m).}
 $$
-Since $L\log(1+1/(2L))\ge L/(2L+1)\ge1/3$, the conditional probability is at most $\exp[-(1/3-R)m/L]$. The elementary Chebyshev estimate in the proof below has $\limsup R<1/3$, which is sufficient for the same equivalence. The sharper choice $s=\log2$ above also gives an integer estimate by raising to the $L$-th power before exponentiating the product: $2^mL^{kL}C^L\le(\prod_{p\in F}(pL+m))^L$.
+Since $L\log(1+1/(2L))\ge L/(2L+1)\ge1/3$, the conditional probability is at most $\exp[-(1/3-R)m/L]$. The elementary Chebyshev estimate in the proof below has $\limsup R<1/3$, which is sufficient for the same equivalence. The sharper integer estimate $2^mL^{kL}C^L\le(\prod_{p\in F}(pL+m))^L$ follows from the same weights. For $0\le h\le L$, apply arithmetic–geometric mean to $h$ copies of 2 and $L-h$ copies of 1. Their sum is $L+h$ and their product is $2^h$, so $(L+h)^L\ge L^L2^h$. Each cover therefore satisfies $w(a)\ge L^k 2^{m/L}$. Summing over covers and raising to the $L$-th power proves the sharper estimate and recovers the coefficient $\log 2-R$. 
+
+For every pair of positive integers $a,b$, the same proof gives an exact certificate with the rational parameter $\lambda=a/b$. If $m>kL$, even the total number of hits of any assignment is at most $kL$, so $C=0$. Otherwise give each row with $h$ hits the weight $bL+ah$. Applying arithmetic–geometric mean to $h$ copies of $a+b$ and $L-h$ copies of $b$ gives $(bL+ah)^L\ge L^L (a+b)^h b^{L-h}$. On a cover the total hit count is at least $m$, and replacing a factor $b$ by $a+b$ increases the product. The sum of all assignment weights is $\prod_{p\in F}(bpL+am)$. Hence
+$$
+ C^L L^{kL}b^{kL-m}(a+b)^m\le\prod_{p\in F}(bpL+am)^L.
+$$
+After division by the total number of assignments this implies $\Pr(\mathrm{cover})\le\exp[-(\log(1+\lambda)-\lambda R)m/L]$. The supremum over positive rationals equals $-\log R-1+R$ when $0<R<1$, since the real maximizing parameter is $1/R-1$. In particular $\lambda=1/2$ gives the positive coefficient $\log(3/2)-(\log2)/2=\tfrac12\log(9/8)$ at $R=\log2$, by the exact inequality $(3/2)^2>2$. This includes the one-stage estimate at the square-root sieving cutoff. The independent `check_rational_tail.py` tests the integer claim for arbitrary finite rows, the zero-cover case $m>kL$, and scaled as well as reduced pairs $(a,b)$.
+
+
+The row inequality also follows from the binomial theorem in natural-number arithmetic. In the two expansions of $(bL+ah)^L$ and $L^L(a+b)^h b^{L-h}$, compare coefficients of $a^j b^{L-j}$. After canceling $L^{L-j}$ the required comparison is $\binom Lj h^j\ge\binom hj L^j$. For $j>h$ the right side is zero. For $j\le h$, multiply by $j!$ and compare the $j$ factors $h(L-r)\ge L(h-r)$ for $0\le r<j$. Each comparison holds since $r(L-h)\ge0$.
 
 ## The bounded-differences alternative
 
@@ -42,7 +51,7 @@ $$
 $$
 when the sum in the denominator is positive. In the linear-window case $N=X$ one has $\sum c_p^2\le 4 X^2\sum_{n>z}n^{-2}\le4X^2/z$. These finite identities and estimates require no hypothesis about prime gaps.
 
-Pinned Mathlib includes Hoeffding's lemma, Hoeffding bounds for independent sums, and an Azuma–Hoeffding theorem for conditionally sub-Gaussian increments in the module Probability.Moments.SubGaussian. The step identifying the above sieve exposure with a bounded-differences martingale is additional work. The preceding proof by independent hit counts avoids that martingale entirely. No checked Lean proof of the diagonal equivalence is claimed by this note.
+Pinned Mathlib includes the theorems hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero, measure_sum_ge_le_of_iIndepFun and measure_sum_ge_le_of_hasCondSubgaussianMGF in the module Probability.Moments.SubGaussian. These give Hoeffding’s lemma, a bound for independent sums and an Azuma–Hoeffding bound for conditionally sub-Gaussian increments, respectively. The step identifying the above sieve exposure with a bounded-differences martingale is additional work. The preceding proof by independent hit counts avoids that martingale entirely. No checked Lean proof of the diagonal equivalence is claimed by this note.
 
 ## From a gap bound to a small diagonal probability
 
@@ -52,7 +61,7 @@ $$
 $$
 Otherwise assign each residual site to a different prime between $z$ and $t$, cover it with that prime's chosen residue, and fill unused rows arbitrarily. CRT would give a completely covered length-$X$ interval at cutoff $t$. Eventually $z<t/4$, so the classical Chebyshev lower bound for the number of primes in $(t/4,t]$ gives $m\gg t/\log t\gg X^{1-\rho}/\log X$, independently of the profile. This quarter-interval estimate is already formalized inside the accepted W106 Fourier-expansion child.
 
-Mertens' theorem gives $R\to-\log(1-\delta)<\log2$. Alternatively use only an eventual Chebyshev upper bound $\pi(v)\le3v/\log v$. Partition $(z,X]$ into consecutive ratio-two bands, allowing a truncated end band. Each contributes at most $6/\log z$, and there are at most $\log(X/z)/\log2+1$ bands. Thus $\limsup R\le 6\delta/[(1-\delta)\log2]<\log2$ for the chosen $\delta$. Taking $L=\lceil X/z\rceil\ll X^\delta$, the independent hit-count bound gives, uniformly in the frozen profile,
+Mertens' theorem gives $R\to-\log(1-\delta)<\log2$. Alternatively use only an eventual Chebyshev upper bound $\pi(v)\le3v/\log v$. Partition $(z,X]$ into consecutive ratio-two bands, allowing a truncated end band. Each contributes at most $6/\log z$, and there are at most $\log(X/z)/\log2+1$ bands. Thus $\limsup R\le 6\delta/[(1-\delta)\log2]<1/3<\log2$ for the chosen $\delta$. Taking $L=\lceil X/z\rceil\ll X^\delta$, the independent hit-count bound gives, uniformly in the frozen profile,
 $$
  \mathbb P(W=0\mid\text{early residues})
  \le \exp[-c_\delta X^{1-\rho-\delta}/\log X].

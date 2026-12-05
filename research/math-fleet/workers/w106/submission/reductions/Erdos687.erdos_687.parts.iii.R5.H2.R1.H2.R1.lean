@@ -93,7 +93,7 @@ theorem main : H1 → H2 → OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1.H2 := b
     by_contra! h
     exact bad.not_ge ((Nat.pow_le_pow_left h.le k).trans (rounded_pow_le (k := k) (x := x) (by omega)))
   have hxX : x ≤ X := by
-    exact Nat.le_mul_of_pos_right _ (Nat.pow_pos (by decide) _)
+    exact Nat.le_mul_of_pos_right _ (Nat.pow_pos (by decide : 0 < 2))
   have cover : ∃ a : ℕ → ℕ, ∀ m ∈ Icc 1 X, ∃ p ≤ x, p.Prime ∧ m % p = a p % p := by
     refine ⟨a, fun m hm => ha m ?_⟩
     exact mem_Icc.mpr ⟨(mem_Icc.mp hm).1, (mem_Icc.mp hm).2.trans hXy⟩

@@ -1,4 +1,4 @@
-import Lean.Elab.Tactic.Omega
+import Init
 
 namespace W106.DiagonalTail
 
@@ -9,15 +9,19 @@ theorem row_weight (L h : Nat) (hh : h ≤ L) :
   induction h with
   | zero => simp
   | succ h ih =>
+    have hh' : h ≤ L := Nat.le_trans (Nat.le_succ h) hh
+    have hdouble : L + h ≤ 2 * L := by
+      simpa only [Nat.two_mul] using Nat.add_le_add_left hh' L
     have hstep : (L+h)*(2*L+1) ≤ (L+(h+1))*(2*L) := by
       calc
         _ = (L+h)*(2*L) + (L+h) := by rw [Nat.mul_add, Nat.mul_one]
-        _ ≤ (L+h)*(2*L) + 2*L := Nat.add_le_add_left (by omega) _
+        _ ≤ (L+h)*(2*L) + 2*L := Nat.add_le_add_left hdouble _
         _ = _ := by
-          rw [show L+(h+1) = (L+h)+1 by omega, Nat.add_mul, Nat.one_mul]
+          rw [← Nat.add_assoc L h 1]
+          exact (Nat.succ_mul (L+h) (2*L)).symm
     calc
       _ = (L*(2*L+1)^h)*(2*L+1) := by rw [Nat.pow_succ, Nat.mul_assoc]
-      _ ≤ ((L+h)*(2*L)^h)*(2*L+1) := Nat.mul_le_mul_right _ (ih (by omega))
+      _ ≤ ((L+h)*(2*L)^h)*(2*L+1) := Nat.mul_le_mul_right _ (ih hh')
       _ = ((L+h)*(2*L+1))*(2*L)^h := by
         simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
       _ ≤ ((L+(h+1))*(2*L))*(2*L)^h := Nat.mul_le_mul_right _ hstep
