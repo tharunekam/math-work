@@ -1,0 +1,73 @@
+{
+  "repository": "tharunekam/math-work",
+  "branch": "research/math-fleet/w102",
+  "commit_checked": "c08b86e5e7a0dafaddc1cfcd97679ba477659f26",
+  "source_prefix": "research/lefttosolve/mo-460505/w102/constructions/",
+  "scope": "The three specified translation orbits force every one of 81 labels into one triangle hull. An injective realization excludes uniform 27-point hulls. The upstream existence theorem remains open.",
+  "inputs": {
+    "SimpleSteiner.lean": {
+      "git_blob": "6e530154a4600393ae704472f34ad5f40a64aa06",
+      "sha256": "26afe3313b047437d9a9cb680dc5964ce6bed8f0e6de90e85d5239a862788f8e"
+    },
+    "RankFourDiagram.lean": {
+      "git_blob": "ef8d340e7529b912fe96f4e7420a9138e239c368",
+      "sha256": "ebc80a33bb98b047fb1bf5ce9f3910e33e4f4d25c8644a83eed5d9fdcfc2dfc8"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-o",
+        "SimpleSteiner.olean",
+        "SimpleSteiner.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'SimpleSteiner.injective_or_constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-o",
+        "RankFourDiagram.olean",
+        "RankFourDiagram.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'RankFourDiagram.all_mem_hull' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RankFourDiagram.seed_noncollinear' depends on axioms: [propext]\n'RankFourDiagram.cover_length' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RankFourDiagram.no_cover_of_length_27' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RankFourDiagram.excludes_uniform_27' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "SimpleSteiner",
+        "RankFourDiagram"
+      ],
+      "exit_status": 0,
+      "stdout": "replaying RankFourDiagram\nreplaying SimpleSteiner\n",
+      "stderr": ""
+    }
+  ],
+  "working_directory": "fresh directory containing only the two checked source files before compilation",
+  "environment": {
+    "LEAN_PATH": ".",
+    "PATH_prefix": "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin"
+  },
+  "standard_axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_source_tokens_found": [],
+  "verified_at": "2026-12-05T09:47:35.127746+00:00"
+}
