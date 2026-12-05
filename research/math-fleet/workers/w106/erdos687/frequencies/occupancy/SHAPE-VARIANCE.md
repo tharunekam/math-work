@@ -76,4 +76,6 @@ $$
 $$
 The thresholds give 124 strict comparisons in total. At and beyond the outer thresholds the two expectations agree by equality of means or by vanishing. Every convex function on this finite integer support is a linear term plus a nonnegative combination of the functions $u\mapsto(u-t)_+$, by taking its second differences. Thus these *15 recorded diagonal transitions* obey convex order. At $t=1$ the inequality is exactly the observed increase in empty probability, because $(u-1)_+=u-1+\mathbf1_{u=0}$ for nonnegative integer $u$.
 
+These 124 strict inequalities remain true after adjoining any finite set of larger primes to both moduli. For a different starting wheel the empty probability can decrease at a prime step. [Exact thinning identity and a family of counterexamples](LATE-PRIMES.md)
+
 The [exact verifier](check_shapes.py) compares the divisor formula and its equality criterion with direct gcd evaluation on all 65,534 subsets of residues across moduli 1 through 15. It checks 287 coprime modulus-and-prime transitions with $1\le N\le30$ and prime $p\le31$, and evaluates the 124 convex-order inequalities against the existing integer CSV. Run it from this directory with `python3 -I check_shapes.py`.
