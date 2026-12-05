@@ -1,8 +1,18 @@
 {
   "schema": 1,
-  "reviewed_utc": "2026-12-05 09:59:39 UTC",
-  "source": null,
-  "source_binding": "The final accepted candidate must be inspected and its exact commit, path, Git blob, SHA-256 and byte count supplied before this record enters the publication packet.",
+  "reviewed_utc": "2026-12-05 11:30 UTC",
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "572b549c0a9196f364cc95a871b02bf658d4363c",
+    "path": "research/math-fleet/workers/w156/proofs/oeis-a093811.R1.H3.R1.H2.lean",
+    "blob": "1d23906728c5990f74c92bc67f9640a287fb754a",
+    "sha256": "adbf2c2493541e210de2984f0b17cabbcb0bb6f2344def677df8a73b7cb4ba26",
+    "bytes": 38506,
+    "clean_fork_repository": "tharunekam/open-math-agents",
+    "clean_fork_commit": "0b7b1de7d11c4034be8fb3772ee5d4fc6269f05b",
+    "clean_fork_path": "proofs/oeis-a093811.R1.H3.R1.H2.lean"
+  },
+  "source_binding": "Exact reviewed worker bytes matched the one-file clean-fork submission and private intake by Git blob and SHA-256. I independently read both full official checker logs and both returned OMA.solution accepted with the permitted axioms.",
   "reviewer": "Mathematical and certificate reviewer for the Codex work session. The reviewer wrote the shared cofactor-partition proofs.",
   "scope": "Independent reproduction of the numeric certificate and mathematical review of the mantissa, rounding and geometric arguments. This reviewer also contributed the shared cofactor-partition proofs used by both submissions.",
   "full_source_nonauthor_attestation": false,
@@ -280,7 +290,7 @@
     "For n≥10^7 the width D is at least 8, so the cofactor tail starts at d=2, covers all middle decades, and reaches the large-cofactor residual without a gap.",
     "Summed the exact geometric series from d=2 and separately checked the smallest possible global power against the residual. The formal argument may relax the middle coefficient to 5 and still has strict positive slack."
   ],
-  "outcome": "mathematical_checks_passed_awaiting_source_binding",
+  "outcome": "passed_within_declared_scope",
   "h2_core_check": {
     "repository": "tharunekam/math-work",
     "commit": "9636c4ecd541dadb9d6676b31193f7d9a346db68",
@@ -372,5 +382,49 @@
       "sha256": "92b6661773a785ab8bb6b6b959b13365fe47b3272f718f7546acc3c36e462a7b"
     },
     "applicability": "Exact H2 declarations for the concrete Finset bridge, the small-cofactor bound, and the small-index argument."
-  }
+  },
+  "accepted_runs": [
+    {
+      "run_id": 47509796100,
+      "job_id": 145642225728,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47509796100/job/145642225728",
+      "checked_source_commit": "572b549c0a9196f364cc95a871b02bf658d4363c",
+      "workflow_head": "572b549c0a9196f364cc95a871b02bf658d4363c",
+      "verdict": "accepted",
+      "theorem": "OMA.solution",
+      "target": "OMA.R_oeis_a093811_R1_H3_R1.H2",
+      "errors": [],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "artifact": {
+        "id": 15929947318,
+        "bytes": 3812,
+        "sha256": "537503158203c57e10e9ae6e18c2295521444739a9ec91299894c430e30f227e"
+      }
+    },
+    {
+      "run_id": 47510362961,
+      "job_id": 145643976421,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47510362961/job/145643976421",
+      "checked_source_commit": "0b7b1de7d11c4034be8fb3772ee5d4fc6269f05b",
+      "workflow_head": "5447bda235b3a4588b7b422e1339f5ed8bb1b674",
+      "verdict": "accepted",
+      "theorem": "OMA.solution",
+      "target": "OMA.R_oeis_a093811_R1_H3_R1.H2",
+      "errors": [],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "artifact": {
+        "id": 15930018504,
+        "bytes": 4944,
+        "sha256": "451aba9bea6e3059123018bd52451ce7f2f4d0d009b93e0838553ba729241c00"
+      }
+    }
+  ]
 }
