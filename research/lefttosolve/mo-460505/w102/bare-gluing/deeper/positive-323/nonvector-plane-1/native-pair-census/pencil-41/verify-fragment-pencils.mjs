@@ -159,7 +159,10 @@ for(const [id,b]of receipt.extra_fragments){const v=original[id][1];assert(v.som
 const raw=one.partitions.find(x=>x.direction===41).surviving,exclude=new Set(two.certificates.filter(x=>x.d===41&&x.end).map(x=>x.t));const opts=raw.filter(t=>!exclude.has(t));assert.equal(opts.length,receipt.input_domain);
 const output=read(p+'/native-pair-census/pencil-41/fragment-intersections.json');
 const domain=receipt.remaining.filter(t=>!output.precluded_large_cases.includes(t));assert.equal(domain.length,765);
-const all=scanConditionalPencil(spec,ext,history,F,two.certificates,mask,domain);
-const passed=all.filter(x=>!x.end).map(x=>x.t);assert.deepEqual(passed,output.remaining);
-const selected=all.filter(x=>x.end).map(reducePencilProof).map(({t,end,ops,implied_orbits})=>({t,end,ops,implied_orbits}));assert.deepEqual(selected,output.proofs);
+const passed=[],selected=[];
+for(let start=0;start<domain.length;start+=24){
+ const batch=scanConditionalPencil(spec,ext,history,F,two.certificates,mask,domain.slice(start,start+24));
+ for(const row of batch){if(!row.end){passed.push(row.t);continue;}const {t,end,ops,implied_orbits}=reducePencilProof(row);selected.push({t,end,ops,implied_orbits});}
+}
+assert.deepEqual(passed,output.remaining);assert.deepEqual(selected,output.proofs);
 const independent=replayPencilProofs(spec,ext,history,F,two.certificates,mask,output.proofs);assert.deepEqual(independent,output.independent);console.log(JSON.stringify({remaining:passed.length,...independent}));
