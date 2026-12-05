@@ -49,7 +49,7 @@ theorem leading_from_three (A B C i d q : ℕ) (hq : 0 < q)
   exact_mod_cast this
 
 private theorem two_times_square (X : ℕ) (h : IsSquare (2*(X:ℚ))) : ∃ z, X = 2*(z*z) := by
-  obtain ⟨w, hw⟩ := Rat.isSquare_natCast_iff.mp (n := 2*X) (by simpa using h)
+  obtain ⟨w, hw⟩ := (Rat.isSquare_natCast_iff (n := 2*X)).mp (by simpa using h)
   have hd : 2 ∣ w*w := ⟨X,hw.symm⟩
   have hw2 : 2 ∣ w := (Nat.prime_two.dvd_mul.mp hd).elim id id
   obtain ⟨z, rfl⟩ := hw2
