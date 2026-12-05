@@ -58,24 +58,34 @@ jobs:
           set -euo pipefail
           mkdir -p results checker/proofs
           test "$(uname -m)" = arm64
-          # The deployed checker invokes GNU timeout and sha256sum by name.
-          gnu="$(brew --prefix coreutils)/libexec/gnubin"
-          test -x "$gnu/timeout"
-          export PATH="$gnu:$PATH"
-          echo "$gnu" >> "$GITHUB_PATH"
+          # The stock checker calls GNU timeout. Resolve its actual executable on this runner.
+          if ! command -v timeout >/dev/null; then
+            if ! command -v gtimeout >/dev/null; then brew install coreutils; fi
+            dirs="$(brew --prefix coreutils)"
+            export PATH="$dirs/libexec/gnubin:$dirs/bin:$PATH"
+            echo "$dirs/libexec/gnubin" >> "$GITHUB_PATH"
+            echo "$dirs/bin" >> "$GITHUB_PATH"
+            if ! command -v timeout >/dev/null; then
+              mkdir -p "$RUNNER_TEMP/w390-tools"
+              ln -s "$(command -v gtimeout)" "$RUNNER_TEMP/w390-tools/timeout"
+              export PATH="$RUNNER_TEMP/w390-tools:$PATH"
+              echo "$RUNNER_TEMP/w390-tools" >> "$GITHUB_PATH"
+            fi
+          fi
+          timeout 5 true
           test "$(git -C checker rev-parse HEAD)" = "$CHECKER_REF"
           test "$(git -C checker rev-parse HEAD:reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.lean)" = 150353c688c29e9b982a757a21896730c6c98c3d
           test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
           test "$(jq -er .meta.upstreamCommit checker/data/catalog.json)" = "$FORMAL"
           test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
-          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum --check
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | shasum -a 256 -c -
           python3 -I "worker/$SOURCE/assemble.py" --source "worker/$SOURCE" --destination checker > results/assembly.json
           cmp "worker/$SOURCE/candidate-binding.json" results/assembly.json
           (cd checker && python3 -I tools/lint.py "$ITEM" data/catalog.json) | tee results/lint.json
           archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
           curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
-          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | sha256sum --check
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 -c -
           zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
           rm "$archive"
           bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"

@@ -38,22 +38,19 @@ jobs:
           ref: ${{ env.EVIDENCE }}
           persist-credentials: false
           sparse-checkout: cleanup/w116-erdos107-publication/owner-f1ea29bd
-      - name: Recover the source archive from the owner's five successful stock jobs
+      - id: prepare
+        name: Recover the source archive from the owner's five successful stock jobs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir results
-          gnu="$(brew --prefix coreutils)/libexec/gnubin"
-          test -x "$gnu/sha256sum"
-          export PATH="$gnu:$PATH"
-          echo "$gnu" >> "$GITHUB_PATH"
           test "$(git -C evidence rev-parse HEAD)" = "$EVIDENCE"
           gh api repos/tharunekam/math-work/actions/artifacts/15949707196 > results/artifact.json
           jq -e '.id == 15949707196 and .expired == false and .workflow_run.id == 47553121704 and .workflow_run.head_sha == "af6b85c3a7f513e13cf4e51ddf3eca7b65e40dab" and .digest == "sha256:60e4736d6afb6374c63881f25768bd9cdbc94a76c2c274f9f6668f5db1281f02"' results/artifact.json
           gh api repos/tharunekam/math-work/actions/artifacts/15949707196/zip > owner.zip
-          echo '60e4736d6afb6374c63881f25768bd9cdbc94a76c2c274f9f6668f5db1281f02  owner.zip' | sha256sum --check
-          gh api repos/tharunekam/math-work/git/blobs/633e7521ecf0ee13716a34a1adc7514afb6b119a --jq '.content' | base64 --decode > pinned-publisher.py
+          echo '60e4736d6afb6374c63881f25768bd9cdbc94a76c2c274f9f6668f5db1281f02  owner.zip' | shasum -a 256 -c -
+          gh api repos/tharunekam/math-work/git/blobs/633e7521ecf0ee13716a34a1adc7514afb6b119a --jq '.content' | python3 -Ic 'import base64,sys;sys.stdout.buffer.write(base64.b64decode(sys.stdin.buffer.read()))' > pinned-publisher.py
           test "$(git hash-object pinned-publisher.py)" = 633e7521ecf0ee13716a34a1adc7514afb6b119a
       - name: Test the deployed priority readers against known HTTP responses
         run: |
@@ -65,11 +62,14 @@ jobs:
           python3 -IB "packet/$PACKET/observe-priority.py" pinned-publisher.py "packet/$PACKET/READY_FOR_PUBLISH.json" > results/owner-priority.json
           cat results/owner-priority.json
       - name: Verify the native bundle and inspect the proposed fork ref
+        id: transport
+        if: always() && !cancelled() && steps.prepare.outcome == 'success'
         run: |
           set -euo pipefail
           python3 -IB "packet/$PACKET/verify-owner-bundle.py" owner.zip "evidence/$PACKET/stock-receipt.json" --receiver "$RUNNER_TEMP/w116-owner.git" --output results/owner-transport.json
           cat results/owner-transport.json
       - name: Exercise the deployed publisher with the real tree and receipts in an isolated local repository
+        if: always() && !cancelled() && steps.transport.outcome == 'success'
         run: |
           set -euo pipefail
           python3 -IB "packet/$PACKET/validate-production.py" evidence "$RUNNER_TEMP/w116-owner.git" "packet/$PACKET/READY_FOR_PUBLISH.json" --publisher-file pinned-publisher.py > results/owner-schema.json
