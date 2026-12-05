@@ -1,0 +1,22 @@
+name: W51 replay the official heartbeat planner
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination/recovery-replay.json
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination
+      - name: Reproduce the original planner bytes on exact Git blobs
+        run: |
+          set -euo pipefail
+          work="research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination"
+          python3 -I "$work/replay_heartbeat.py" "$work/recovery-replay.json"
