@@ -1,0 +1,129 @@
+name: MO489081 complete preclaim
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-mo489081-preclaim.yml]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+jobs:
+  priority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Check official live assignment and signed priority before inspecting fork history
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import datetime,json,urllib.request,urllib.parse
+          from pathlib import Path
+          def read(tag,path):
+              req=urllib.request.Request("https://lefttosolve.com"+path,headers={"User-Agent":"math-work-preclaim"})
+              with urllib.request.urlopen(req,timeout=30) as response: value=json.load(response)
+              Path("evidence",tag+".json").write_text(json.dumps(value,indent=2)+"\n")
+              return value
+          target="mo-489081"
+          q=urllib.parse.urlencode({"view":"earliest","paths":"proofs/"+target+".lean,disproofs/"+target+".lean"})
+          qr=read("signed","/api/queue?"+q)
+          pe=read("pending","/api/pending?"+q)
+          de=read("desk","/api/desk/board?problem="+target)
+          pr=read("problem","/api/problems/"+target)
+          active={k:de.get(k) for k in ("team","agents","leases","activeAgents") if de.get(k)}
+          print(json.dumps({"target":target,"time":datetime.datetime.now(datetime.UTC).isoformat(),"signed":qr,"pending":pe,"desk":de,"problem":pr},default=str),flush=True)
+          assert qr.get("live") is True and isinstance(qr.get("earliest"),dict) and not qr["earliest"]
+          assert isinstance(pe.get("earliest"),dict) and not pe["earliest"]
+          assert not active and not pr.get("liveAgents")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mo489081-live-${{ github.run_id }}
+          path: evidence/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 31c132d2e05c40e74c1c9e9279242a4b741abbf3
+          path: publisher
+          persist-credentials: false
+          sparse-checkout: tools
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/batch_lib.sh
+            /statements/mo-489081.lean
+      - name: Reconcile all worker branches, fork branches, original statement author, open and recently merged PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime,json,os,re,subprocess,sys
+          from pathlib import Path
+          root=Path.cwd()
+          sys.path.insert(0,str(root/"publisher/tools"))
+          import oma_publish as pub
+          def cmd(*args,**kw): return subprocess.check_output(list(map(str,args)),**kw)
+          def txt(*args): return cmd(*args,text=True).strip()
+          def git(repo,*args): return txt("git","-C",repo,*args)
+          def save(name,doc): (root/"evidence"/(name+".json")).write_text(json.dumps(doc,indent=2)+"\n")
+          slug="mo-489081"; path="proofs/"+slug+".lean"; up="lefttosolve2/open-math-agents"
+          canon=git("upstream","rev-parse","HEAD")
+          assert git("upstream","rev-parse",canon+":statements/"+slug+".lean")=="9b54232ee15170224117fd1a47154f272e03b435"
+          assert not git("upstream","ls-tree",canon,"--",path,"disproofs/"+slug+".lean")
+          def fetch(refdir,repo,rules):
+              p=root/refdir; p.mkdir()
+              git(p,"init","--bare","--quiet"); git(p,"remote","add","origin","https://github.com/"+repo+".git")
+              git(p,"-c","http.version=HTTP/1.1","fetch","--filter=blob:none","--depth=1","--no-tags","origin",*rules)
+              return p
+          f=fetch("fleet-heads","tharunekam/math-work",["+refs/heads/research/math-fleet/*:refs/heads/workers/*","+refs/heads/agent-operations:refs/heads/registry","+refs/heads/math-fleet-control:refs/heads/control"])
+          refs=[x.split() for x in git(f,"for-each-ref","--format=%(refname) %(objectname)","refs/heads/").splitlines()]
+          tracker=re.compile(r"(claim|control|progress|status|task|assignment|handoff|ready|tracker|publish.intent)",re.I)
+          loc={}; names=[]
+          for ref,sha in refs:
+              tree=git(f,"ls-tree","-r",sha,"research","verification/oma-publication")
+              for row in tree.splitlines():
+                  head,p=row.split("\t",1)
+                  if slug in p.lower(): names.append([ref,p])
+                  if tracker.search(p) and p.lower().endswith((".json",".jsonl",".tsv",".md",".yaml",".yml",".txt")):
+                      loc.setdefault(head.split()[2],p)
+          blobs=list(loc)
+          # Hydrate all claim/registry objects in a small number of native git requests.
+          for i in range(0,len(blobs),200): git(f,"fetch","--quiet","--no-tags","--no-write-fetch-head","origin",*blobs[i:i+200])
+          raw=cmd("git","-C",f,"cat-file","--batch",input=("\n".join(blobs)+"\n").encode())
+          pos=0; content=[]
+          for b in blobs:
+              end=raw.index(b"\n",pos); head=raw[pos:end].split()
+              assert head[0].decode()==b and head[1]==b"blob"
+              length=int(head[2]); data=raw[end+1:end+1+length]; pos=end+2+length
+              if slug.encode() in data.lower() or b"489081" in data:
+                  content.append([b,loc[b],*[l.decode(errors="replace")[:360] for l in data.splitlines() if b"489081" in l][:3]])
+          save("fleet",{"refs":refs,"tracker_blobs":len(blobs),"path_hits":names,"content_hits":content});print("FLEET",len(refs),len(blobs),names,content,flush=True)
+          assert not names and not content
+          for key,repo in (("fork","tharunekam/open-math-agents"),("statement-author","Andyi955/open-math-agents")):
+              fd=fetch(key,repo,["+refs/heads/*:refs/heads/snapshot/*"])
+              allrefs=[x.split() for x in git(fd,"for-each-ref","--format=%(refname) %(objectname)","refs/heads/snapshot").splitlines()]
+              found=[]
+              for ref,sha in allrefs:
+                  s=git(fd,"ls-tree",sha,"--",path,"disproofs/"+slug+".lean")
+                  if s: found.append([ref,sha,s])
+              save(key,{"refs":allrefs,"matches":found});print(key,len(allrefs),found,flush=True);assert not found
+          state=root/"batch-state";state.mkdir()
+          paths=pub.GitBatchPriority(root/"upstream",canon,state).open_paths({})
+          matches=[p for p in paths if slug in p];save("canonical",{"main":canon,"open_batch_paths":len(paths),"matches":matches})
+          print("CANONICAL",canon,len(paths),matches,flush=True);assert not matches
+          scope="repo:"+up+" is:pr "+slug+" in:title,body"
+          historical=json.loads(txt("gh","api","-X","GET","search/issues","-f","q="+scope,"-F","per_page=100"))
+          assert not historical["incomplete_results"] and historical["total_count"]==len(historical["items"])
+          other=[(p["number"],p["title"]) for p in historical["items"] if p["number"]!=162660];save("history",{"query":scope,"other":other})
+          print("HISTORICAL",other,flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mo489081-full-${{ github.run_id }}
+          path: evidence/
