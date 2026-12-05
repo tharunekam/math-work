@@ -31,6 +31,14 @@ jobs:
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: afe518111ea702c7d57beedf2217add50a3b6f80
+          path: prerequisite
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTripleEnergy.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
@@ -53,7 +61,9 @@ jobs:
           jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
           while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          for module in BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryBlueHistogram BinaryAntipodal BinaryAntipodalCaps BinaryNative; do
+          test "$(git -C prerequisite rev-parse HEAD)" = afe518111ea702c7d57beedf2217add50a3b6f80
+          cp "prerequisite/$RESEARCH/checkpoints/binary_local/RamseyTripleEnergy.lean" stage/
+          for module in BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryBlueHistogram BinaryAntipodal BinaryAntipodalCaps BinaryNative RamseyInducedBias RamseyWelch RamseyWelchFour RamseyWelchCells RamseyWelchExterior RamseyWelchGraph; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$module.lean" stage/
           done
           python3 "evidence/$RESEARCH/checkpoints/binary_local/check_binary_barrier.py"
@@ -81,12 +91,12 @@ jobs:
             -v "$PWD/stage:/src:ro" -v "$RUNNER_TEMP/w16-ramsey-out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
             -e LEAN_PATH="/out:$lean_path" -w "$PWD/formal" w16-ramsey-rootfs:local \
-            bash -c 'set +e; for mod in BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryBlueHistogram BinaryAntipodal BinaryAntipodalCaps BinaryNative; do
+            bash -c 'set +e; for mod in RamseyTripleEnergy BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryBlueHistogram BinaryAntipodal BinaryAntipodalCaps BinaryNative RamseyInducedBias RamseyWelch RamseyWelchFour RamseyWelchCells RamseyWelchExterior RamseyWelchGraph; do
               lean -j1 -DwarningAsError=true --json --root=/src -o "/out/$mod.olean" "/src/$mod.lean" > "/out/$mod.log" 2>&1
               code=$?; printf "%s\n" "$code" > "/out/$mod.exit"
             done' > results/compile-console.log 2>&1 || rc=$?
           printf '%s\n' "$rc" > results/runner.exit
-          for mod in BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryBlueHistogram BinaryAntipodal BinaryAntipodalCaps BinaryNative; do
+          for mod in RamseyTripleEnergy BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryBlueHistogram BinaryAntipodal BinaryAntipodalCaps BinaryNative RamseyInducedBias RamseyWelch RamseyWelchFour RamseyWelchCells RamseyWelchExterior RamseyWelchGraph; do
             cp "$RUNNER_TEMP/w16-ramsey-out/$mod.log" "$RUNNER_TEMP/w16-ramsey-out/$mod.exit" results/ || true
           done
           python3 - <<'PY'
@@ -94,7 +104,7 @@ jobs:
           out=pathlib.Path('results')
           allowed={'propext','Classical.choice','Quot.sound'}
           result={'kind':'development_helper_check','parent_complete':False,'official_checker_run':False,'modules':{}}
-          for mod,count in [('BinaryFibers', 4), ('BinaryScales', 7), ('BinaryGraphCaps', 6), ('BinaryCapacity', 8), ('BinaryIsotropic', 5), ('BinaryScaleBarrier', 4), ('BinaryTriple', 4), ('BinaryThirdScale', 3), ('BinaryTripleException', 3), ('BinaryTriplePatterns', 4), ('BinaryBent', 5), ('BinarySwitched', 3), ('BinarySwitchSharp', 3), ('BinarySwitchGram', 7), ('BinarySwitchFrequency', 4), ('BinaryBlueSurplus', 4), ('BinaryBlueHistogram', 1), ('BinaryAntipodal', 7), ('BinaryAntipodalCaps', 5), ('BinaryNative', 6)]:
+          for mod,count in [('BinaryFibers', 4), ('BinaryScales', 7), ('BinaryGraphCaps', 6), ('BinaryCapacity', 8), ('BinaryIsotropic', 5), ('BinaryScaleBarrier', 4), ('BinaryTriple', 4), ('BinaryThirdScale', 3), ('BinaryTripleException', 3), ('BinaryTriplePatterns', 4), ('BinaryBent', 5), ('BinarySwitched', 3), ('BinarySwitchSharp', 3), ('BinarySwitchGram', 7), ('BinarySwitchFrequency', 4), ('BinaryBlueSurplus', 4), ('BinaryBlueHistogram', 1), ('BinaryAntipodal', 7), ('BinaryAntipodalCaps', 5), ('BinaryNative', 6), ('RamseyTripleEnergy', 3), ('RamseyInducedBias', 4), ('RamseyWelch', 3), ('RamseyWelchFour', 2), ('RamseyWelchCells', 2), ('RamseyWelchExterior', 3), ('RamseyWelchGraph', 3)]:
               src=pathlib.Path('stage',mod+'.lean')
               log=out/(mod+'.log')
               code=out/(mod+'.exit')
