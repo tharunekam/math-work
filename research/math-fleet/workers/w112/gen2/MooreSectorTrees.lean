@@ -92,7 +92,7 @@ theorem grow_left [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] (w : A
         exact in_neighbors.mpr ⟨u,Finset.mem_insert_of_mem hu,ok⟩
 
 private theorem grow_right [Fintype B] [DecidableEq A] [DecidableEq B] (w : A → B → ℕ) {s : Finset A} {t : Finset B}
-    (tree : Grown w s t) (sub : t ⊆ neighbors w s) (k : ℕ)
+    (tree : Grown w s t) (k : ℕ)
     (enough : t.card+k≤(neighbors w s).card) :
     ∃ u : Finset B,Grown w s u ∧ u.card=t.card+k := by
   induction k with
@@ -113,12 +113,12 @@ theorem connected_counts [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
     (row : ∀ a,∑ b,w a b=q) (col : ∀ b,∑ a,w a b=p) (a₀ : A)
     (i y : ℕ) (bound : i+1 ≤ p) (space : i ≤ y) (budget : y*p≤(i+1)*q) :
     ∃ s : Finset A,∃ t : Finset B,Grown w s t ∧ s.card=i+1 ∧ t.card=y := by
-  obtain ⟨s,t,tree,sz,tz,sub⟩ := grow_left w cop row col a₀ i bound
+  obtain ⟨s,t,tree,sz,tz,_⟩ := grow_left w cop row col a₀ i bound
   have cap := neighbor_capacity w row col s
   rw [sz] at cap
   have avail : y≤(neighbors w s).card :=
     Nat.le_of_mul_le_mul_right (budget.trans cap) hp
-  obtain ⟨u,grown,size⟩ := grow_right w tree sub (y-t.card) (by omega)
+  obtain ⟨u,grown,size⟩ := grow_right w tree (y-t.card) (by omega)
   exact ⟨s,u,grown,sz,by omega⟩
 
 end W112.MooreSectorTrees
