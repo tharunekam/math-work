@@ -60,13 +60,13 @@ def aggregate(output, imports, ranges):
     compile_files(shutil.which('lean'),output,imports,output,{file.name:hashlib.sha256(file.read_bytes()).hexdigest()},[file.stem])
 
 
-def archive_dependencies(work, checked, bound, support, numeric, batches, release):
+def archive_dependencies(work, checked, bound, support, numeric, batches, release, extras=None):
     """Make one importable object bundle and audit it in a clean LEAN_PATH."""
     objects=checked/'imports'
     objects.mkdir()
     written={}
     pattern=re.compile(r'([A-Z][A-Za-z0-9]*)\.olean(?:\.(?:private|server))?')
-    for directory in [support,numeric,bound,checked]:
+    for directory in [support,numeric,bound,checked]+([extras] if extras else []):
         for file in directory.iterdir():
             if not file.is_file() or not pattern.fullmatch(file.name):
                 continue
@@ -78,6 +78,22 @@ def archive_dependencies(work, checked, bound, support, numeric, batches, releas
                 continue
             (objects/file.name).write_bytes(b)
             written[file.name]={'sha256':digest,'bytes':len(b)}
+    private_records=[]
+    if extras is not None:
+        visited=set()
+        for path in sorted(extras.glob('private-*-closure.json')):
+            record=json.loads(path.read_text())
+            roots=set(range(record['first'],record['last']+1))
+            if visited & roots:
+                raise ValueError('overlapping private import shards')
+            visited |= roots
+            for name,h in record['sha256'].items():
+                if hashlib.sha256((extras/name).read_bytes()).hexdigest()!=h:
+                    raise ValueError('private shard receipt or object hash differs: '+name)
+            private_records.append(record)
+        if visited!=set(range(5359,5470)):
+            raise ValueError('private import shards do not cover all 111 roots')
+        (checked/'arithmetic-private-manifests.json').write_text(json.dumps(private_records,indent=2)+'\n')
     if 'RetainedSixClassification.olean' not in written:
         raise ValueError('the final theorem module is not present')
     run=os.environ['GITHUB_RUN_ID']
@@ -121,16 +137,24 @@ def archive_dependencies(work, checked, bound, support, numeric, batches, releas
     compile_files(shutil.which('lean'),smoke,[objects],smoke,{source.name:hashlib.sha256(source.read_bytes()).hexdigest()},[name])
     for suffix in ['.lean','.checked.json','.log']:
         shutil.copy2(smoke/(name+suffix),checked/(name+suffix))
-    legacy=work/'clean-legacy-import'
-    legacy.mkdir()
-    legacy_name='RetainedSixLegacyAudit'
-    legacy_source=legacy/(legacy_name+'.lean')
-    ordinary=source.read_text().replace('module\npublic import RetainedSixClassification\npublic section\n','import RetainedSixClassification\n')
-    legacy_source.write_text(ordinary.replace(name,legacy_name))
-    compile_files(shutil.which('lean'),legacy,[objects],legacy,
-                  {legacy_source.name:hashlib.sha256(legacy_source.read_bytes()).hexdigest()},[legacy_name])
-    for suffix in ['.lean','.checked.json','.log']:
-        shutil.copy2(legacy/(legacy_name+suffix),checked/(legacy_name+suffix))
+    legacy_name=None
+    if extras is not None:
+        legacy=work/'clean-legacy-import'
+        legacy.mkdir()
+        legacy_name='RetainedSixLegacyAudit'
+        legacy_source=legacy/(legacy_name+'.lean')
+        ordinary=source.read_text().replace('module\npublic import RetainedSixClassification\npublic section\n','import RetainedSixClassification\n')
+        legacy_source.write_text(ordinary.replace(name,legacy_name))
+        compile_files(shutil.which('lean'),legacy,[objects],legacy,
+                      {legacy_source.name:hashlib.sha256(legacy_source.read_bytes()).hexdigest()},[legacy_name])
+        for suffix in ['.lean','.checked.json','.log']:
+            shutil.copy2(legacy/(legacy_name+suffix),checked/(legacy_name+suffix))
+    if extras is not None:
+        audit=checked/'private-numerical-receipts'
+        audit.mkdir()
+        for f in extras.iterdir():
+            if f.name.endswith(('.checked.json','.log','-closure.json')):
+                shutil.copy2(f,audit/f.name)
     originals=[]
     for a in batches:
         archived=checked/'original-numerical-source-archives'/f"arithmetic-{a['first']}-{a['last']}.zip"
@@ -159,7 +183,7 @@ def archive_dependencies(work, checked, bound, support, numeric, batches, releas
         'module':'RetainedSixClassification','import_path':'imports','initial_numerical_artifacts':release['numeric'],
         'geometric_and_terminal_support_artifacts':release['support'],'bound_interval_artifacts':interval_records,
         'compiled_objects':dict(sorted(written.items())),'clean_import':name+'.checked.json',
-        'traditional_import':legacy_name+'.checked.json','original_numerical_source_archives':originals}
+        'traditional_import':legacy_name+'.checked.json' if legacy_name else None,'original_numerical_source_archives':originals}
     (checked/'transitive-objects.json').write_text(json.dumps(record,indent=2)+'\n')
     (checked/'transitive-sha256sums.txt').write_text(''.join(written[n]['sha256']+'  imports/'+n+'\n' for n in sorted(written)))
     srcs=checked/'interval-source'
@@ -172,7 +196,9 @@ def archive_dependencies(work, checked, bound, support, numeric, batches, releas
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=['chunk','aggregate'])
+    parser.add_argument('mode',choices=['chunk','aggregate','private'])
+    parser.add_argument('--last',type=int)
+    parser.add_argument('--extra-imports',type=Path)
     parser.add_argument('release',type=Path)
     parser.add_argument('work',type=Path)
     parser.add_argument('--first',type=int)
@@ -195,20 +221,30 @@ def main():
         folder.mkdir(exist_ok=True,parents=True)
     with TemporaryDirectory() as temp:
         temp=Path(temp)
+        if opt.mode=='private':
+            a=next(b for b in batches if b['first']<=opt.first<=opt.last<=b['last'])
+            numerical(a,numeric,temp,True)
+            original=next(b for b in data['support'] if b.get('mode')=='support')
+            restore(original,support,temp)
+            subprocess.run([sys.executable,str(src/'restore_private_numerical.py'),str(opt.first),str(opt.last),
+                            str(numeric),str(support),str(output)],check=True)
+            return
         for a in data['support']:
             restore(a,support,temp)
         if full:
             if any(not (support/(name+'.olean')).is_file() for name in data['required_pages']):
                 raise ValueError('an original geometric or terminal import is missing')
-            name='ProjectionDirectRange'
-            compile_files(shutil.which('lean'),src,[support],support,{name+'.lean':data['window_source_sha256']},[name])
+            needed={'JoinRootSupport.lean':'6a79156959617ace7f3a8dd9af58abfa616c682d033a0b3ba17f95e0a3f15dae',
+                    'ProjectionDirectRange.lean':data['window_source_sha256']}
+            compile_files(shutil.which('lean'),src,[support],support,needed,['JoinRootSupport','ProjectionDirectRange'])
         if opt.mode=='aggregate':
             if not opt.bound_input:
                 parser.error('aggregate requires all sealed interval shards')
             for a in batches:
                 numerical(a,numeric,temp,False,output/'original-numerical-source-archives')
             aggregate(output,[opt.bound_input.resolve(),numeric,support],ranges)
-            archive_dependencies(work,output,opt.bound_input.resolve(),support,numeric,batches,data)
+            archive_dependencies(work,output,opt.bound_input.resolve(),support,numeric,batches,data,
+                                 opt.extra_imports.resolve() if opt.extra_imports else None)
             return
         a=next(x for x in batches if x['first']==opt.first)
         first,last=a['first'],a['last']
