@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w840-cash-root-claims.yml'
       - 'research/math-fleet/workers/w840/priority/cash-physical.py'
       - 'research/math-fleet/workers/w840/priority/authored-pr-heads.py'
+      - 'research/math-fleet/workers/w840/priority/cash-claim-summary.py'
 permissions:
   contents: write
 jobs:
@@ -18,6 +19,8 @@ jobs:
         with:
           fetch-depth: 16
           sparse-checkout: research/math-fleet/workers/w840/priority
+      - name: Classify physical ownership and broad versus focused PR changes
+        run: python3 -I -u research/math-fleet/workers/w840/priority/cash-claim-summary.py
       - name: Match actual source blobs, ownership, reviews and CI
         env:
           GH_TOKEN: ${{ github.token }}
@@ -35,7 +38,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          for name in cash-roots authored-open-prs; do
+          for name in cash-claim-summary authored-open-prs; do
             if test -s "evidence/$name.json"; then
               cp "evidence/$name.json" "research/math-fleet/workers/w840/priority/$name.json"
               git add --sparse "research/math-fleet/workers/w840/priority/$name.json"
