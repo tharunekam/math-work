@@ -118,6 +118,8 @@ def main():
     runtime = {
         "worker": os.environ["GITHUB_SHA"], "mathlib": os.environ["MATHLIB"],
         "kernel": KERNEL, "platform": sys.platform, "complete": False,
+        "runner_image": os.environ.get("ImageOS"),
+        "runner_image_version": os.environ.get("ImageVersion"),
         "source_preparation": "Explicit UTF-8 and LF preserve the original certificate bytes on Windows.",
     }
     try:

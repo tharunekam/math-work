@@ -5,6 +5,7 @@ import json
 import os
 import re
 import runpy
+import shutil
 import subprocess
 import time
 
@@ -55,6 +56,10 @@ def audit(log,name):
     return axioms
 def main():
     BRIDGE.mkdir(exist_ok=True);RESULT.mkdir(exist_ok=True)
+    sources = RESULT / "geometric-sources"
+    objects = RESULT / "geometric-objects"
+    sources.mkdir(exist_ok=True)
+    objects.mkdir(exist_ok=True)
     closure=verify_numerical();save(RESULT/"numerical-closure.json",closure)
     lean=os.environ["LEAN_BIN"]
     version=subprocess.check_output([lean,"--version"],text=True,encoding="utf-8").strip()
@@ -67,6 +72,7 @@ def main():
               else (ROOT/(name+".lean")).read_bytes())
         if re.search(rb"\b(sorry|admit|axiom|native_decide|sorryAx)\b",data):raise ValueError("unexpected proof escape: "+name)
         (BRIDGE/(name+".lean")).write_bytes(data)
+        (sources / (name+".lean")).write_bytes(data)
         cmd=[lean,"-DwarningAsError=true","-o",name+".olean",name+".lean"]
         start=time.monotonic()
         proc=subprocess.run(cmd,cwd=BRIDGE,env=env,text=True,encoding="utf-8",capture_output=True)
@@ -80,6 +86,10 @@ def main():
         if proc.returncode or proc.stderr or "sorryAx" in proc.stdout or "declaration uses 'sorry'" in proc.stdout:
             raise ValueError("unverified bridge: "+name)
         row["artifact"]=sha((BRIDGE/(name+".olean")).read_bytes())
+        row["objects"] = {}
+        for artifact in sorted(BRIDGE.glob(name + ".olean*")):
+            row["objects"][artifact.name] = sha(artifact.read_bytes())
+            shutil.copyfile(artifact, objects / artifact.name)
         for theorem in FINAL.get(name,[]):report["verified"][theorem]=audit(proc.stdout,theorem)
     report["complete"]=True;report["exit"]=0
     save(RESULT/"official.json",report)
