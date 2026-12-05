@@ -13,3 +13,13 @@ The chosen set is independent. Its order type is at least κ^kⱼ for each j by 
 The argument gives a necessary condition on any counterexample. If internally independent pieces Aⱼ have type at least κ^(2j), then for every cutoff J, some j ≥ J and i ≥ J with i ≠ j admit x ∈ Aᵢ whose neighbors in Aⱼ have order type at least κ^j. Otherwise the criterion on the tail with bⱼ = kⱼ = j would give a full independent set.
 
 This is a mathematical derivation. A pinned Lean proof of the underlying finite-avoidance step occurs in the [W19 uniform-rank module](https://github.com/tharunekam/math-work/blob/7303d82acc75f331a6d3dc1cbd799ba312f70c2f/research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592/lean/W19UniformRanks.lean). The full row-dependent criterion has not received a separate Lean check.
+
+## Either direction can occur in a graph with a full independent set
+
+For every positive integer j choose a piece Aⱼ of type κ^(2j) in the physical length-4j row. Inside it there are κ^j successive cells of type κ^j, since κ^(2j) = κ^j · κ^j. Reserve countably many disjoint cells for leaf sets and distinct points outside those cells for centers. The pieces are internally independent.
+
+For the forward direction, for each pair i < j of positive indices, give a fresh center in Aᵢ its own leaf cell in Aⱼ. Add precisely the edges of these disjoint stars. Every pair admits a center in the earlier piece with a neighbor set of type κ^j in the later piece. In the opposite direction each vertex has at most one neighbor in a given earlier piece, which is too small to reach κ^i.
+
+For the backward direction, instead put the center for i < j in Aⱼ and give it a fresh leaf cell of type κ^i in Aᵢ. Each earlier piece has enough cells for its countably many later partners. Every pair is now heavy in the backward direction alone. In either construction the union of the leaf cells is independent and has order type κ^ω, since cells of unbounded rank occur. Every single center has its neighborhood in just one row.
+
+Consequently a single prescribed sequence of uniformly oriented pairs cannot rule out a full independent set, even if all pairs have the same unique direction. What a counterexample would have to sustain is a large-neighborhood obstruction after every admissible thinning of the pieces.
