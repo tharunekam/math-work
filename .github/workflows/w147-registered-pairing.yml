@@ -1,0 +1,98 @@
+name: W147 registered pairing and arbitrary torsion lifts
+on:
+  push:
+    branches: [research/math-fleet/w147]
+    paths:
+      - '.github/workflows/w147-registered-pairing.yml'
+      - 'research/math-fleet/workers/w147/regulator/pairing/RegisteredPairing.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w147-registered-pairing
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w147/regulator
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: registry
+          repository: lefttosolve2/open-math-agents
+          ref: 0fc25ebec133404b0ba28ea80a6abadb7f1953ee
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/wp-birch-and-swinnerton-dyer-conjecture.lean
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Verify the registered statement and the worker's research declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results kernel/OMAStatements kernel/BSDResearch
+          cp registry/statements/wp-birch-and-swinnerton-dyer-conjecture.lean kernel/OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean
+          test "$(git hash-object kernel/OMAStatements/*.lean)" = d777574fd753d6e66a17c66e6fd16fdb36b5276b
+          cp worker/research/math-fleet/workers/w147/regulator/pairing/RegisteredPairing.lean kernel/BSDResearch/
+          cp kernel/BSDResearch/RegisteredPairing.lean results/
+          git -C worker rev-parse HEAD > results/worker-commit
+          git -C registry rev-parse HEAD > results/registry-commit
+          sha256sum kernel/OMAStatements/*.lean kernel/BSDResearch/*.lean > results/source-sha256
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version
+          lake exe cache get Mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env printenv LEAN_PATH > ../results/formal-leanpath
+          export LEAN_PATH="$(realpath ../kernel):$(python3 -c 'import os;print(":".join(os.path.abspath(p) for p in open("../results/formal-leanpath").read().strip().split(":")))')"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          cd ../kernel
+          lean -o OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.olean OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean 2>&1 | tee ../results/statement.log
+          set +e
+          lean --json BSDResearch/RegisteredPairing.lean > ../results/regulator.jsonl 2> ../results/stderr.txt
+          status=$?
+          set -e
+          printf '%d\n' "$status" > ../results/returncode
+          cat ../results/regulator.jsonl ../results/stderr.txt
+          test "$status" = 0
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+          root = Path('../results')
+          messages = [json.loads(line) for line in (root / 'regulator.jsonl').read_text().splitlines() if line.strip()]
+          assert not any(m.get('severity') == 'error' for m in messages)
+          names = ['height_parallelogram', 'pairing_add_right', 'pairing_add_left', 'regulator_eq_of_lifts']
+          axioms = {}
+          for name in names:
+              full = 'OMA.S_wp_birch_and_swinnerton_dyer_conjecture.RegisteredPairing.' + name
+              prefix = "'" + full + "'"
+              vals = [m['data'] for m in messages if m.get('severity') == 'information' and m.get('data', '').startswith(prefix)]
+              assert len(vals) == 1, (name, vals)
+              if 'does not depend on any axioms' in vals[0]:
+                  axioms[name] = []
+              else:
+                  match = re.search(r'depends on axioms:\s*\[([^\]]*)\]', vals[0], re.S)
+                  assert match, vals
+                  axioms[name] = [s.strip() for s in match[1].split(',') if s.strip()]
+              assert set(axioms[name]) <= {'propext', 'Classical.choice', 'Quot.sound'}, axioms[name]
+          receipt = {'result': 'accepted', 'scope': 'research, registered number-field BSD height and regulator', 'worker_commit': (root/'worker-commit').read_text().strip(), 'registry_commit': (root/'registry-commit').read_text().strip(), 'lean': (root/'lean-version').read_text().strip(), 'return_code': 0, 'axioms': axioms}
+          (root/'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print('REGULATOR_RECEIPT=' + json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w147-registered-pairing-${{ github.run_id }}
+          path: results
