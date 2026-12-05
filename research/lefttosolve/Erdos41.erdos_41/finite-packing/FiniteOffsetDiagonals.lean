@@ -14,7 +14,7 @@ abbrev Index := Nat × (Nat × Nat)
 def orientations (d : Nat) : Nat := if d=0 then 1 else 2
 
 def slice (J : Nat) (s : Nat → Nat) (d : Nat) : List Index :=
-  (pairs (List.range (J-d-s d)) (List.range (orientations d))).map (fun rz => (d,rz))
+  (pairs (List.range (orientations d)) (List.range (J-d-s d))).map (fun rz => (d,rz))
 
 def indices (J M : Nat) (s : Nat → Nat) : List Index :=
   (List.range (M+1)).flatMap (slice J s)
