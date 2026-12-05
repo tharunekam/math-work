@@ -100,7 +100,7 @@ jobs:
           cd formal
           lean --version | tee ../results/lean-version.txt
           lake exe cache get
-          lake build FormalConjecturesUtil FormalConjecturesForMathlib FormalConjectures.ErdosProblems.107
+          lake build FormalConjecturesUtil FormalConjecturesForMathlib
           test -d .lake/build
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REF"
       - name: Run the official kernel and axiom audit
