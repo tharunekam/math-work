@@ -66,7 +66,7 @@ private theorem grade_cone {v : Fin m} {c : Face m → ℤ} (g : Grade (p+1) c)
   rw [Finset.card_erase_of_mem vs] at small
   omega
 
-private theorem fill_on_initial {X J : Family m} (v : Fin m)
+theorem filling_at_mark {X J : Family m} (v : Fin m)
     (hj : ∀ T∈J,T∈X ∧ v∉T ∧ T.card=p+1 ∧ insert v T∉X) (basis : ChartBasis X J v p)
     (z : Face m → ℤ) (gz : Grade (p+1) z) (closed : ∀ s,bd z s=0) :
     ∃ u : Face m → ℤ,IsChain (selected X J v p) (p+1) u ∧ ∀ s,s∉X → bd u s=z s := by
@@ -131,7 +131,7 @@ private theorem fill_on_initial {X J : Family m} (v : Fin m)
       rw [old_cone v w vs]
       simp [w,M,missingPart,offPart,vs,sx,dz]
 
-private theorem vanishes {X J : Family m} (v : Fin m) (basis : ChartBasis X J v p)
+theorem injective_at_mark {X J : Family m} (v : Fin m) (basis : ChartBasis X J v p)
     {u : Face m → ℤ} (hu : IsChain (selected X J v p) (p+1) u)
     (zero : ∀ s,s∉X → bd u s=0) : ∀ s,u s=0 := by
   classical
@@ -195,7 +195,7 @@ theorem registered_of_initial_columns {X J : Family m} (v : Fin m)
     · have fresh := (hj _ old).2.2.2
       rwa [Finset.insert_erase vs] at fresh
   · intro z gz cz
-    obtain ⟨u,hu,fill⟩ := fill_on_initial v hj basis z gz cz
+    obtain ⟨u,hu,fill⟩ := filling_at_mark v hj basis z gz cz
     refine ⟨u,⟨hu,fill⟩,?_⟩
     rintro w ⟨hw,wfill⟩
     let diff : Face m → ℤ := fun t => w t+(-1)*u t
@@ -209,7 +209,7 @@ theorem registered_of_initial_columns {X J : Family m} (v : Fin m)
       rw [bd_add_mul,wfill s out,fill s out]
       ring
     funext t
-    have eq := vanishes v basis chain oldzero t
+    have eq := injective_at_mark v basis chain oldzero t
     change w t+(-1)*u t=0 at eq
     omega
 
