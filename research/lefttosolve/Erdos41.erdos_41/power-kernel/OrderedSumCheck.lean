@@ -99,15 +99,79 @@ private theorem increasing_sound (a : Nat) (xs : List Nat) (pass : increasingFro
     · exact ab
     · exact Nat.lt_trans ab ((List.pairwise_cons.mp sorted).1 x hx)
 
+
+/-- Structural merge with fuel. Even the exhausted branch preserves all
+entries. Supplying the combined length sorts two increasing inputs. -/
+def mergeFuel : Nat → List Nat → List Nat → List Nat
+  | 0,xs,ys => xs++ys
+  | _+1,[],ys => ys
+  | _+1,xs,[] => xs
+  | n+1,x::xs,y::ys =>
+      if x≤y then x::mergeFuel n xs (y::ys) else y::mergeFuel n (x::xs) ys
+
+private theorem merge_perm (n : Nat) (xs ys : List Nat) : (mergeFuel n xs ys).Perm (xs++ys) := by
+  induction n generalizing xs ys with
+  | zero => rfl
+  | succ n ih =>
+    cases xs with
+    | nil => simp [mergeFuel]
+    | cons x xs =>
+      cases ys with
+      | nil => simp [mergeFuel]
+      | cons y ys =>
+        simp only [mergeFuel]
+        split
+        · exact (ih ..).cons x
+        · exact ((ih ..).cons y).trans
+            ((List.Perm.swap x y _).trans (List.perm_middle.symm.cons x))
+
+def mergePairs : List (List Nat) → List (List Nat)
+  | [] => []
+  | [xs] => [xs]
+  | xs::ys::rest => mergeFuel (xs.length+ys.length) xs ys :: mergePairs rest
+
+private theorem pairs_perm : ∀ runs : List (List Nat), (mergePairs runs).flatten.Perm runs.flatten
+  | [] => .refl _
+  | [_] => .refl _
+  | xs::ys::rest => by
+    simpa only [mergePairs,List.flatten_cons,List.append_assoc] using
+      (merge_perm (xs.length+ys.length) xs ys).append (pairs_perm rest)
+
+def collapse : Nat → List (List Nat) → List Nat
+  | 0,runs => runs.flatten
+  | _+1,[] => []
+  | _+1,[xs] => xs
+  | n+1,x::y::rest => collapse n (mergePairs (x::y::rest))
+
+private theorem collapse_perm (n : Nat) (runs : List (List Nat)) :
+    (collapse n runs).Perm runs.flatten := by
+  induction n generalizing runs with
+  | zero => rfl
+  | succ n ih =>
+    cases runs with
+    | nil => rfl
+    | cons x runs =>
+      cases runs with
+      | nil => simp [collapse]
+      | cons y rest => exact (ih _).trans (pairs_perm (x::y::rest))
+
+def sort (xs : List Nat) : List Nat := collapse xs.length (xs.map (fun a => [a]))
+
+private theorem sort_perm (xs : List Nat) : (sort xs).Perm xs := by
+  have same : (xs.map (fun a => [a])).flatten=xs := by
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => simp [ih]
+  simpa only [sort,same] using collapse_perm xs.length (xs.map (fun a => [a]))
+
 def check (row : List Nat) (h : Nat) : Bool :=
-  strictlyIncreasing ((sums row h 0).mergeSort (fun a b => decide (a≤b)))
+  strictlyIncreasing (sort (sums row h 0))
 
 theorem certified (row : List Nat) (h : Nat) (pass : check row h=true) :
     BH h (fun x => x∈row) := by
   let xs := sums row h 0
-  let cmp (a b : Nat) := decide (a≤b)
-  let seq := xs.mergeSort cmp
-  have perm : seq.Perm xs := List.mergeSort_perm xs cmp
+  let seq := sort xs
+  have perm : seq.Perm xs := sort_perm xs
   have strict : seq.Pairwise (·<·) := by
     change strictlyIncreasing seq=true at pass
     cases eq : seq with
