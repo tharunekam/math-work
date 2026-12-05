@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -33,6 +34,8 @@ function project(g,{K,flags,positive,hosts,extra,classFlags=false,only=null}) {
  }
  const states=new Uint8Array(V);if(classFlags){for(let i=0;i<V;i++)if(flags[i])states[root(i)]|=flags[i];}else{for(let i=0;i<V;i++)if(flags[i])states[root(K[i])]|=flags[i];}
  const bad=states.indexOf(3);if(bad!==-1)return{failure:'status',class:bad};const phys=new Uint8Array(V),labels=new Uint32Array(V);for(let i=0;i<V;i++){const c=root(K[i]);labels[i]=c;if((i/N|0)!==2)phys[i]=states[c];}return {K:labels,flags:phys,pencils:observed.size};}
+export {geometry, selectedAxes, project};
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const [geometryPath,prepared,casePath,flagsPath,receiptPath]=process.argv.slice(2);
 if(!receiptPath)throw Error('Usage: node two-native-waves.mjs GEOMETRY45 PREPARED CASE_JSON FLAGS_OUT RECEIPT_OUT');
 const record=JSON.parse(readFileSync(casePath)),row=record.case,profile=record.physical_prerequisite;
@@ -56,3 +59,4 @@ if(sha(state.flags)!==record.physical_sha256)throw Error('unverified native host
 writeFileSync(flagsPath,state.flags);
 writeFileSync(receiptPath,JSON.stringify({row:record.row,verified:true,status:'bounded',physical_sha256:record.physical_sha256,required_lines:[]})+'\n');
 console.log(JSON.stringify({row:record.row,selected:focus.length,rounds:2,pencils:state.pencils,physical_sha256:sha(state.flags)}));
+}
