@@ -4,7 +4,8 @@ import OMAReductions.R_mo_361229_R1_H2_R1
 namespace ProfiniteDomain.Registration
 open Polynomial
 abbrev ModelEstimate : Prop := ∀ (k K : Type) [Field k] [PerfectField k] [Field K] [Algebra k K]
-    [Algebra.EssFiniteType k K] [Algebra.IsGeometricallyIrreducible k K]
+    [Algebra.EssFiniteType k K] [AlgebraicGeometry.GeometricallyIrreducible
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))]
     {z : K} (hz : Transcendental k z),
     ∃ (n : ℕ) (t : Fin (n + 1) → K) (y : K) (P : Polynomial (MvPolynomial (Fin (n + 1)) k)),
       AlgebraicIndependent k t ∧ P.Monic ∧
