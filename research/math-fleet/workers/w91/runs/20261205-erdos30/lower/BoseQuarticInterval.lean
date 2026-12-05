@@ -31,6 +31,7 @@ theorem trace_ruler_card_lower (F : Type*) [Field F] [Fintype F] [Algebra F E]
   let idx (a : F) : ZMod M := e.symm (Additive.ofMul (Units.mk0 (point a) (hne a)))
   have heval (a : F) : phase e (idx a)=point a := by
     simp only [phase, idx, e.apply_symm_apply]
+    rfl
   have hinj : Function.Injective idx := by
     intro a b hab
     have hp := congrArg (phase e) hab

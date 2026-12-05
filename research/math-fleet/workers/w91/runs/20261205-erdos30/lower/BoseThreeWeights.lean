@@ -57,7 +57,6 @@ theorem weighted_sum_eq (x w : K) (r : ℕ) (hr : 2≤r) (hx : x≠0) (hw : w=x^
   have hp : w^(r+2) = 1 := ho ▸ pow_orderOf_eq_one w
   have hw0 : w≠0 := by rw [hw]; exact pow_ne_zero r hx
   rw [three_term_sum w (siteWeight x r) r hr ho hc]
-  dsimp only
   rw [tail_weight x w r (r-1) 3 hx hw hp (by omega) (by omega),
     tail_weight x w r r 2 hx hw hp (by omega) (by omega),
     tail_weight x w r (r+1) 1 hx hw hp (by omega) (by omega)]

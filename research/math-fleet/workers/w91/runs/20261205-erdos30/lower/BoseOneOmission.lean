@@ -1,4 +1,4 @@
-import BoseCriticalMoment
+import BoseWindowPolynomial
 import Mathlib.Algebra.Polynomial.Expand
 
 namespace W91.BoseOneOmission

@@ -33,7 +33,7 @@ actual_mathlib = subprocess.check_output(
     ['git', '-C', str(fc / '.lake/packages/mathlib'), 'rev-parse', 'HEAD'], text=True).strip()
 if actual_mathlib != mathlib_pin:
     raise SystemExit('Mathlib pin mismatch')
-source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean', 'lower/EmptyArcLift.lean', 'lower/GridPuncture.lean', 'lower/BoseEmptyWindow.lean', 'lower/PrimePowerEmptyArc.lean', 'lower/GridSharpness.lean', 'lower/EmptyArcExtension.lean', 'lower/QuarticResultant.lean', 'lower/TwoSiteLoci.lean', 'lower/BoseMomentArithmetic.lean', 'lower/PhaseCount.lean', 'lower/FiniteRingCertificate.lean', 'lower/BinaryRingCertificate.lean', 'lower/QuadraticRingCertificate.lean', 'lower/CertifiedBoseLine.lean', 'lower/CertifiedTraceNorm.lean', 'lower/BoseQuarticBridge.lean', 'lower/BoseQuarticInterval.lean', 'lower/SmallQuarticRulers.lean', 'lower/BoseQuarticField.lean', 'lower/BoseQuarticRelative.lean', 'lower/OneOmissionScalar.lean', 'lower/HermiteNodes.lean', 'lower/HermitePolynomial.lean', 'lower/HermiteTail.lean', 'lower/BoseThreeWeights.lean', 'lower/BoseCriticalMoment.lean', 'lower/BoseOneOmission.lean', 'lower/BoseOmittedSite.lean', 'lower/BoseOmittedCycle.lean', 'lower/BosePrimitiveCycle.lean', 'lower/BoseQuarticCriterion.lean', 'lower/BoseQuarticConstruction.lean', 'lower/BoseChosenGenerator.lean']
+source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean', 'lower/EmptyArcLift.lean', 'lower/GridPuncture.lean', 'lower/BoseEmptyWindow.lean', 'lower/PrimePowerEmptyArc.lean', 'lower/GridSharpness.lean', 'lower/EmptyArcExtension.lean', 'lower/QuarticResultant.lean', 'lower/TwoSiteLoci.lean', 'lower/BoseMomentArithmetic.lean', 'lower/PhaseCount.lean', 'lower/FiniteRingCertificate.lean', 'lower/BinaryRingCertificate.lean', 'lower/QuadraticRingCertificate.lean', 'lower/CertifiedBoseLine.lean', 'lower/CertifiedTraceNorm.lean', 'lower/BoseQuarticBridge.lean', 'lower/BoseQuarticInterval.lean', 'lower/SmallQuarticRulers.lean', 'lower/BoseQuarticField.lean', 'lower/BoseQuarticRelative.lean', 'lower/OneOmissionScalar.lean', 'lower/HermiteNodes.lean', 'lower/HermitePolynomial.lean', 'lower/HermiteTail.lean', 'lower/BoseThreeWeights.lean', 'lower/BoseWindowPolynomial.lean', 'lower/BoseCriticalMoment.lean', 'lower/BoseOneOmission.lean', 'lower/BoseOmittedSite.lean', 'lower/BoseOmittedCycle.lean', 'lower/BosePrimitiveCycle.lean', 'lower/BoseQuarticCriterion.lean', 'lower/BoseQuarticConstruction.lean', 'lower/BoseChosenGenerator.lean']
 source_text = '\n'.join((root / path).read_text() for path in source_paths)
 if re.search(r'\b(?:sorry|admit|axiom|unsafe|partial|native_decide|sorryAx)\b', source_text):
     raise SystemExit('Forbidden source token')
@@ -142,6 +142,7 @@ modules = [
     (root / 'lower/HermitePolynomial.lean', root / 'lower', 'HermitePolynomial'),
     (root / 'lower/HermiteTail.lean', root / 'lower', 'HermiteTail'),
     (root / 'lower/BoseThreeWeights.lean', root / 'lower', 'BoseThreeWeights'),
+    (root / 'lower/BoseWindowPolynomial.lean', root / 'lower', 'BoseWindowPolynomial'),
     (root / 'lower/BoseCriticalMoment.lean', root / 'lower', 'BoseCriticalMoment'),
     (root / 'lower/BoseOneOmission.lean', root / 'lower', 'BoseOneOmission'),
     (root / 'lower/BoseOmittedSite.lean', root / 'lower', 'BoseOmittedSite'),
@@ -180,18 +181,19 @@ if ok:
     ok, audit = audit_guard('ResearchGuard')
     receipt.update(audit)
 
-core_source = root / 'ci/VerifiedCoreGuard.lean'
-core_modules = set(re.findall(r'^import (\w+)$', core_source.read_text(), re.M))
-passed = {Path(step['source']).stem for step in receipt['steps'] if step['exit_code'] == 0}
-if core_modules <= passed:
-    core_ok = compile_source(core_source, root / 'ci', 'VerifiedCoreGuard')
-    core_step = receipt['steps'].pop()
-    details = {}
-    if core_ok:
-        core_ok, details = audit_guard('VerifiedCoreGuard')
-    receipt['verified_core'] = {'succeeded': core_ok, 'step': core_step,
-                                'modules': sorted(core_modules), **details}
-    ok = ok and core_ok
+for guard_name, receipt_key in [('VerifiedCoreGuard', 'verified_core'), ('VerifiedNextGuard', 'verified_next')]:
+    source = root / 'ci' / (guard_name + '.lean')
+    imports = set(re.findall(r'^import (\w+)$', source.read_text(), re.M))
+    passed = {Path(step['source']).stem for step in receipt['steps'] if step['exit_code'] == 0}
+    if imports <= passed:
+        guard_ok = compile_source(source, root / 'ci', guard_name)
+        step = receipt['steps'].pop()
+        details = {}
+        if guard_ok:
+            guard_ok, details = audit_guard(guard_name)
+        receipt[receipt_key] = {'succeeded': guard_ok, 'step': step,
+                                'modules': sorted(imports), **details}
+        ok = ok and guard_ok
 
 receipt['kernel_commands_and_axiom_audit_succeeded'] = ok
 receipt['completed_at'] = datetime.datetime.now(datetime.timezone.utc).isoformat()

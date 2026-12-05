@@ -1,6 +1,6 @@
 import BinaryRingCertificate
 import Mathlib.Algebra.QuadraticAlgebra.Basic
-import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
 
 /-! Applying a binary order certificate to F[X]/(X²−tX+n). -/
 
@@ -38,7 +38,7 @@ theorem order_certificate_five :
 theorem field_and_order_five :
     IsField (QuadraticAlgebra (ZMod 5) (-2) 1) ∧
       orderOf (QuadraticAlgebra.omega : QuadraticAlgebra (ZMod 5) (-2) 1) = 24 := by
-  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  let _ : Fact (Nat.Prime 5) := ⟨by decide⟩
   apply field_and_order (1 : ZMod 5) 2 24 (by decide)
   · simpa only [ZMod.card] using (show 5^2 = 24+1 by decide)
   · exact order_certificate_five

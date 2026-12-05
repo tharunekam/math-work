@@ -33,8 +33,6 @@ theorem phase_injective (e : ZMod M ≃+ Additive Eˣ) :
   change Additive.toMul (e a) = Additive.toMul (e b)
   exact Units.ext h
 
-variable [NeZero M]
-
 theorem phase_pow_ne_one (e : ZMod M ≃+ Additive Eˣ) (i : ℕ) (hi : 0 < i) (hm : i < M) :
     (phase e 1)^i ≠ 1 := by
   intro he
@@ -43,6 +41,8 @@ theorem phase_pow_ne_one (e : ZMod M ≃+ Additive Eˣ) (i : ℕ) (hi : 0 < i) (
   have hv := congrArg ZMod.val hcast
   rw [ZMod.val_natCast_of_lt hm, ZMod.val_zero] at hv
   omega
+
+variable [NeZero M]
 
 /-- Exponents on the trace-one affine line for the specified conjugation. -/
 def ruler (e : ZMod M ≃+ Additive Eˣ) (σ : E ≃+* E) : Finset (ZMod M) := by

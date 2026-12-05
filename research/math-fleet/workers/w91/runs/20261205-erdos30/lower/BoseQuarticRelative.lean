@@ -46,7 +46,9 @@ theorem difference_iff_not_fixed (e : ZMod M ≃+ Additive Eˣ) (σ : E ≃+* E)
       rw [h,map_zero,add_zero] at hz
       exact zero_ne_one hz
     let a := e.symm (Additive.ofMul (Units.mk0 z hn))
-    have ha : phase e a=z := by simp only [phase,a,e.apply_symm_apply]
+    have ha : phase e a=z := by
+      simp only [phase,a,e.apply_symm_apply]
+      rfl
     refine ⟨a,(mem_ruler e σ a).mpr ?_,(mem_ruler e σ (a+d)).mpr ?_⟩
     · rw [ha]
       exact hz

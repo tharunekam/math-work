@@ -293,3 +293,5 @@ import CyclicBoundary
 #print axioms W91.BoseQuarticConstruction.interval_of_nonexceptional_quartic
 #print axioms W91.BoseChosenGenerator.exists_phase_equiv
 #print axioms W91.BoseChosenGenerator.interval_of_primitive_point
+#print axioms W91.SmallQuarticRulers.seven_le_h_twenty_six
+#print axioms W91.SmallQuarticRulers.h_five_eq_three
