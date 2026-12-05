@@ -36,25 +36,12 @@ jobs:
         run: |
           python3 -I research/math-fleet/workers/w68/eligibility/check.py checked
           python3 -I research/math-fleet/workers/w68/preflight/test_claim_tail.py
-      - name: Identify previous attempt
-        id: previous
-        run: echo "attempt=$((GITHUB_RUN_ATTEMPT - 1))" >> "$GITHUB_OUTPUT"
-      - name: Restore the prior immutable-object checkpoint
-        if: github.run_attempt > 1
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
-        continue-on-error: true
-        with:
-          name: w68-eligibility-${{ github.run_id }}-${{ steps.previous.outputs.attempt }}
-          path: previous
-      - name: Check certified native observations against new targets
+      - name: Resume verified Git tree observations
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p eligibility-result
-          if test -s previous/cache.sqlite; then
-            cp previous/cache.sqlite* eligibility-result/
-          fi
-          python3 -I research/math-fleet/workers/w68/eligibility/audit.py --source checked
+          eligibility=research/math-fleet/workers/w68/eligibility
+          python3 -I "$eligibility/audit.py" --source checked --resume-from "$eligibility/resume.json"
       - name: Refresh pull requests, fork refs and canonical target files
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,6 +51,7 @@ jobs:
           python3 -I research/math-fleet/workers/w68/preflight/claim_tail.py \
             --native-zip eligibility-input/15917524506.zip \
             --initial-summary "$summary" --summary-sha256 "$sha" \
+            --eligibility-cache eligibility-result/cache.sqlite --checked-source checked \
             --output eligibility-result/tail.json
       - name: Preserve results and resumable cache
         if: always()
