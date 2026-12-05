@@ -65,7 +65,7 @@ private theorem wrap_value {b : ℕ} (p u s : List (Fin b)) (o : ℕ) :
     value u * b ^ (s.length + o) +
         (value p * b ^ (u.length + s.length + o) + value s * b ^ o) =
       value (p ++ u ++ s) * b ^ o := by
-  simp only [value_join, List.length_append, pow_add]
+  simp only [value_join, pow_add]
   ring
 
 /-- A Sidon output at one length has at most quadratically many values.
@@ -103,7 +103,7 @@ theorem cardinal_bound_of_proper {V T R : Type*} [Fintype T] [Fintype R] {b : �
       simpa only [shift, hl] using (wrap_value (G.pre r) u (G.post r) o.val).symm) (by
     intro g hg z hz
     cases g with
-    | zero => exact (hg (Set.subsingleton_singleton _)).elim
+    | zero => exact (hg Set.subsingleton_singleton).elim
     | entry v len off =>
       obtain ⟨hn,w,hw,hl,rfl⟩ := hz
       cases hw with

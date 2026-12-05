@@ -72,11 +72,8 @@ private theorem rule_sound (r : R) (hr : r ∈ grammar.rules) (w : List ℕ)
     (h : reads r.output w) : meaning (var r.input) w := by
   have hc : r = startRule ∨ r = loopRule .outer ∨ r = splitRule ∨
       r = loopRule .middle ∨ r = endRule := by
-    first
-    | change r ∈ ({startRule,loopRule .outer,splitRule,loopRule .middle,endRule} : Finset R) at hr
-      simpa only [Finset.mem_insert,Finset.mem_singleton] using hr
-    | change r ∈ ([startRule,loopRule .outer,splitRule,loopRule .middle,endRule] : List R) at hr
-      simpa only [List.mem_cons,List.not_mem_nil,or_false] using hr
+    change r ∈ ({startRule, loopRule .outer, splitRule, loopRule .middle, endRule} : Finset R) at hr
+    simpa only [Finset.mem_insert, Finset.mem_singleton] using hr
   rcases hc with rfl | rfl | rfl | rfl | rfl
   · obtain ⟨d, v, hd, ⟨u, t, ⟨a,b,c,hu⟩, ht, hv⟩, hw⟩ := h
     change d = [1] at hd

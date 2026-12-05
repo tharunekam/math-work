@@ -12,7 +12,7 @@ theorem card_le_square (A : Set ℕ) (W D : Finset ℕ) (N : ℕ)
     (gaps : ∀ d ∈ D, d < N ∧ ∃ a ∈ A, a+(d+1) ∈ A) :
     D.card ≤ W.card^2 := by
   classical
-  have pair (d : D) : ∃ p : (W : Type) × (W : Type),
+  have pair (d : D) : ∃ p : Prod (↥W) (↥W),
       p.1.val + (d.val+1) ≡ p.2.val [MOD N] := by
     obtain ⟨a,ha,hb⟩ := (gaps d d.property).2
     obtain ⟨u,hu,he⟩ := cover a ha

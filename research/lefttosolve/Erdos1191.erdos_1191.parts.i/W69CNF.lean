@@ -83,31 +83,31 @@ theorem cardinal_bound {V : Type*} [Fintype V] {b : ℕ} (G : Grammar V b) (n : 
       ring) (by
     intro g hg z hz
     cases g with
-    | zero => exact (hg (Set.subsingleton_singleton _)).elim
-    | digit d o => exact (hg (Set.subsingleton_singleton _)).elim
+    | zero => exact (hg Set.subsingleton_singleton).elim
+    | digit d o => exact (hg Set.subsingleton_singleton).elim
     | entry g len off =>
       obtain ⟨hn,w,hw,hl,rfl⟩ := hz
       cases hw with
-      | @digit v d h =>
+      | @digit _ d h =>
         have hlen : 1 = len := hl
         subst len
         let o : Fin (n+1) := ⟨off,by omega⟩
-        let r : Rule V b n := .inl (v,d,o)
+        let r : Rule V b n := .inl (g,d,o)
         refine ⟨r,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h,hn⟩,rfl,
           d.val*b^off,rfl,0,rfl,?_⟩
         simp [value]
-      | @join v l r u w h hu hw =>
+      | @join _ l r u w h hu hw =>
         have hlen : u.length+w.length = len := by simpa using hl
         have hi := positive_length hu
         have hj := positive_length hw
         let i : Fin (n+1) := ⟨u.length,by omega⟩
         let j : Fin (n+1) := ⟨w.length,by omega⟩
         let o : Fin (n+1) := ⟨off,by omega⟩
-        let rule : Rule V b n := .inr ((v,l,r),i,j,o)
+        let rule : Rule V b n := .inr ((g,l,r),i,j,o)
         have he : rule ∈ E := Finset.mem_filter.mpr ⟨Finset.mem_univ _,h,hi,hj,by
           change u.length+w.length+off ≤ n
           omega⟩
-        refine ⟨rule,he,congrArg (fun k => Node.entry v k off) hlen,
+        refine ⟨rule,he,congrArg (fun k => Node.entry g k off) hlen,
           value u * b^(w.length+off),⟨by change u.length+(w.length+off) ≤ n; omega,
           u,hu,rfl,rfl⟩,value w * b^off,⟨by change w.length+off ≤ n; omega,
           w,hw,rfl,rfl⟩,?_⟩

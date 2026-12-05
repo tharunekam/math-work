@@ -73,7 +73,9 @@ private theorem rule_mem {g : ContextFreeGrammar (Fin b)} {r} (hr : r ∈ g.rule
 into a yield of the parent state. This also absorbs chains of unit and nullable rules. -/
 noncomputable def normalized (g : ContextFreeGrammar (Fin b)) :
     W69CNF.Grammar (State g) b where
-  start := ⟨[.nonterminal g.initial], seed_mem (by classical; simp [seeds])⟩
+  start := ⟨[.nonterminal g.initial], seed_mem (g := g) (by
+    classical
+    simp [seeds])⟩
   terminal s a := Forest g s.val [a]
   binary s l r := ∀ {u v}, Forest g l.val u → Forest g r.val v → Forest g s.val (u ++ v)
 
@@ -109,11 +111,11 @@ private theorem complete {g : ContextFreeGrammar (Fin b)} {s w}
   | @terminal a s v rest ih =>
     intro hs _
     cases v with
-    | nil => exact .digit (.terminal a rest)
+    | nil => exact .digit (Forest.terminal a rest)
     | cons d ds =>
       have right := ih (tail_mem hs) (by simp)
       have left : W69CNF.Generates (normalized g) ⟨[.terminal a], terminal_mem g a⟩ [a] :=
-        .digit (.terminal a .nil)
+        .digit (Forest.terminal a Forest.nil)
       exact W69CNF.Generates.join (by
         intro x y hx hy
         exact appendForest hx hy) left right

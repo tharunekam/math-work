@@ -33,7 +33,7 @@ theorem critical_tendsto_of_log_bound (A : Set ℕ) (C r : ℝ)
           mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right h (by positivity))
             (Real.rpow_nonneg hln.le _)
         _ = _ := by
-          change _ = C * ((Real.log n) ^ (r + 1/2 : ℝ) / (n : ℝ) ^ (1/2 : ℝ))
+          simp only [one_div]
           rw [Real.rpow_add hln]
           ring
   simpa only [Function.comp_def, ENNReal.ofReal_zero] using
