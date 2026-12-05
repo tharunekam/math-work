@@ -34,7 +34,11 @@ for issue_name, pr_name, since in [('since-issues-official','updated-prs-officia
     source = records(issue_name)
     issues = {row[0]:row for row in source if row[6]}
     prs = {}
-    for row in records(pr_name):
+    details=records(pr_name)
+    exact=base/(pr_name+'-direct.jsonl')
+    if exact.exists():
+        details += [json.loads(line) for line in exact.read_text().splitlines()]
+    for row in details:
         n = row[0]
         if n not in prs or prs[n][2] < row[2]:
             prs[n] = row
