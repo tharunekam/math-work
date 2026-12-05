@@ -59,7 +59,7 @@ def main():
     def check(name, source, declarations=()):
         path = out / (name + ".lean")
         path.write_text(source)
-        command = [lean, "-j", "1", "-M", "4200", "-s", "32768", "-o", name + ".olean", path.name]
+        command = [lean, "-Dexponentiation.threshold=1024", "-j", "1", "-M", "4200", "-s", "32768", "-o", name + ".olean", path.name]
         rec = {"module": name, "lean_version": version, "source_sha256": sha(path.read_bytes()), "command": command, "cwd": str(out), "LEAN_PATH": str(out), "started_utc": utc()}
         write_json(out / (name + ".running.json"), rec)
         t = time.monotonic()
@@ -75,12 +75,18 @@ def main():
         for decl in declarations:
             if not re.search(r"'"+ re.escape(decl) + r"' (?:does not depend on any axioms|depends on axioms:)", stdout):
                 checked = False
+        for axiom_list in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", stdout):
+            axioms = {x.strip() for x in axiom_list.split(",") if x.strip()}
+            if axioms - {"propext", "Classical.choice", "Quot.sound"}:
+                checked = False
         if re.search(r"\bwarning:|\berror:|sorryAx|Lean\.ofReduceBool",stdout):
             checked = False
         rec.update(exit=rc, elapsed_seconds=round(time.monotonic()-t,3), finished_utc=utc(), stdout_sha256=sha(log.read_bytes()), stdout=stdout, object_sha256=sha(opname.read_bytes()) if checked else None, named_theorems=list(declarations), verified=checked)
         write_json(out / (name + ".receipt.json"),rec)
         (out / (name + ".running.json")).unlink()
         print(name, rc, rec["elapsed_seconds"], checked, flush=True)
+        if stdout:
+            print(stdout.rstrip(),flush=True)
         if not checked:
             raise RuntimeError(f"{name}: {stdout[-1500:]}")
     core_text = core.decode()
