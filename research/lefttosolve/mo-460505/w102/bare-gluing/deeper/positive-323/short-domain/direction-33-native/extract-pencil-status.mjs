@@ -22,10 +22,10 @@ function tracePass(g,{K,flags,positive,hosts,extra,classFlags=false,only=null,al
  const states=new Uint8Array(V);if(classFlags){for(let i=0;i<V;i++)if(flags[i])states[root(i)]|=flags[i];}else{for(let i=0;i<V;i++)if(flags[i])states[root(K[i])]|=flags[i];}
  const bad=states.indexOf(3);if(bad<0)return null;
  if(allowed)return {forest};
- const region=new Uint8Array(V);let positive=-1,exterior=-1;
- for(let i=0;i<V;i++)if(root(K[i])===bad){region[K[i]]=1;if(flags[i]===1&&positive<0)positive=i;if(flags[i]===2&&exterior<0)exterior=i;}
- if(positive<0||exterior<0)throw Error('no opposed physical endpoints');
- return {positive,exterior,region};
+ const region=new Uint8Array(V);let positiveEndpoint=-1,exterior=-1;
+ for(let i=0;i<V;i++)if(root(K[i])===bad){region[K[i]]=1;if(flags[i]===1&&positiveEndpoint<0)positiveEndpoint=i;if(flags[i]===2&&exterior<0)exterior=i;}
+ if(positiveEndpoint<0||exterior<0)throw Error('no opposed physical endpoints');
+ return {positive:positiveEndpoint,exterior,region};
 }
 
 function findComponent({N,add,sub,opp,rep,native,flags,primary,secondary,extra,additionalHosts,requiredPencil,requiredPair}) {
