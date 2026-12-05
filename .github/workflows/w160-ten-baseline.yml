@@ -1,0 +1,54 @@
+name: Check 350 original and facet ten-class continuum theorems
+on:
+  push:
+    branches: [research/math-fleet/w160]
+    paths:
+      - research/math-fleet/workers/w160/vega16/ten/lean/baseline.py
+      - .github/workflows/w160-ten-baseline.yml
+concurrency:
+  group: w160-ten-baseline
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      SHARD: ${{ matrix.shard }}
+      SHARDS: '4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w160/vega16
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/actions/w113-modular-lean/
+      - uses: ./runtime/.github/actions/w113-modular-lean
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w113-kernel-shared
+          path: common
+          run-id: 47496871673
+          github-token: ${{ github.token }}
+      - name: Restore the pinned Lean and Mathlib imports
+        run: tar --zstd -xf common/kernel-shared.tar.zst
+      - name: Check exact Lean sources and audit all theorem dependencies
+        run: python evidence/research/math-fleet/workers/w160/vega16/ten/lean/baseline.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w160-ten-continuum-baseline-${{ matrix.shard }}
+          path: result
+          if-no-files-found: error
