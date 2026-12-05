@@ -2,7 +2,7 @@ name: W112 sixteen-column rank-twelve physical census
 on:
   push:
     branches: [research/math-fleet/w112]
-    paths: ['.github/workflows/w112-sixteen-twenty-eight-once.yml']
+    paths: ['research/lefttosolve/mo-364725/sixteen-column-apex/replay-twenty-eight.request']
 permissions:
   contents: read
 jobs:
@@ -42,7 +42,7 @@ jobs:
           inp=[list(map(int,x.split())) for x in open(p+"/marked-input.txt")]
           reported=[x.split() for x in open(p+"/marked-output.txt") if x.startswith("id ")]
           expected={(z[0],n) for z in inp for n in range(z[2],z[3]+1)}
-          assert {(int(z[1]),int(z[5])) for z in reported} == expected and len(reported)==len(expected)
+          assert {(int(z[1]),int(z[z.index("n")+1])) for z in reported} == expected and len(reported)==len(expected)
           assert all(z[-2:] == ["failed","0"] for z in reported)
           PY
       - name: Archive the exact inputs and physical decisions
