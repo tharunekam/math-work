@@ -1,0 +1,11 @@
+# Complete degree-80 unit-circle Frobenius census
+
+Of the 473702400000 Frobenius orbits of permutation powers on GF(2^80) restricting to a Frobenius on the subgroup of order 2^40+1, precisely one has differential uniformity four: the inverse orbit. This result imposes only the outer unit-circle condition.
+
+Let q=2^40. Every eligible orbit has a unique representative with torus residue one. CRT identifies these permutation representatives with the φ(q−1)=473702400000 units on GF(q). The factorization of the ground order is 3 × 5^2 × 11 × 17 × 31 × 41 × 61681. The established finite census in degree 40 gives a(40)=1. Restriction of a four-uniform permutation power to the ground field still has uniformity exactly four, because all four elements of GF(4) share their derivative. Thus b=−2^k on the ground, for 0≤k<40.
+
+The norm-fibre inequality in the parent research rules out gcd(b−1,q−1)>1. Since 40=8·5, the five admissible shifts are 0,8,16,24,32. The k=0 class is exactly −q (inverse after Frobenius). For k=8 and 16 two different searches produced ten distinct original inputs sharing a derivative, and the inverses k=32 and 24 have separate explicit ten-input fibres. `degree80-complete-binary.json` contains all four exponents, outputs and original inputs in irreducible-polynomial coordinates. `python3 verify_binary.py degree80-complete-binary.json` checks the two moduli, all congruences and all forty derivatives. None of the four bounds requires exhaustive sample coverage.
+
+The k=16 witness used the cubic ground-translation polynomial in a quintic Kummer basis over GF(256). The direct field reconstruction is in `kummer80.cjs` and the exact parameter sample is archived in `degree80-cubic-search.json`. This particular search found the witness after a total of 58,331,753 sampled X across its sequence of seeds; the seed and within-seed index in the receipt reproduce it independently. The k=8 witness used the norm-ratio search. The independent permutation-inverse normalization translates a physical point x to F(x)/y, so the inverse derivative has increment one.
+
+The unrestricted degree-80 census remains open. All four lower bounds are finite original-field certificates; canonical Lean compilation is recorded separately.
