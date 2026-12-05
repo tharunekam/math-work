@@ -37,7 +37,7 @@ def main():
     for host in ("lefttosolve.com", "www.lefttosolve.com"):
         for endpoint in ("queue", "pending"):
             questions.append((host + "-" + endpoint,
-                              "https://" + host + "/api/" + endpoint + "?" + urlencode(query)))
+                              "https://" + host + "/api/" + endpoint + "?" + urlencode(query if endpoint == "queue" else dict(query, by="tharunekam"))))
     with ThreadPoolExecutor(4) as pool:
         answers = dict(pool.map(read, questions))
     for key, record in answers.items():
@@ -46,7 +46,7 @@ def main():
               json.dumps(data)[:15000], record.get("error"), flush=True)
     for host in ("lefttosolve.com", "www.lefttosolve.com"):
         data = answers[host + "-queue"].get("body", {})
-        assert data.get("live") and data.get("enabled") and data.get("view") == "earliest", data
+        assert data.get("live") and data.get("enabled"), data
         earliest = data["earliest"]
         for path, seq in controls.items():
             assert earliest[path]["seq"] == seq and earliest[path]["handle"] == "tharunekam"

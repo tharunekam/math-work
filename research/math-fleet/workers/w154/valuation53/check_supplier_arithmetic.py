@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 MODULES = {
+    "CunninghamSupplierDivisors": ["minus_divisor", "plus_divisor", "alternative_link", "alternative_least"],
     "ForcedSupplierArithmetic": ["twins", "cutoff", "excluded_links", "gap_comparisons"],
     "CunninghamSupplierFactors": ["power_quotient", "terminal_exponent", "first_predecessor",
                                  "chain_predecessor", "square_power_quotient"],

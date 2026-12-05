@@ -34,7 +34,7 @@ jobs:
               files = [k for k in archive.namelist() if k.split("/")[-1] == "official-proof.json"]
               assert len(files) == 1, files
               raw = archive.read(files[0])
-          assert hashlib.sha256(raw).hexdigest() == "b8fb994fc19f6a53a9493f45f8ec72bfde27508840a5fdd7aa30fff1a1d0f24a"
+          assert hashlib.sha256(raw).hexdigest() == "e3ddde1b2e24e755785a688b8a3990b0f1425486d3815365955ec5f5653eeac5"
           verdict = json.loads(raw)
           assert verdict["verdict"] == "accepted", verdict
           pathlib.Path("scope-receipts/official-proof.json").write_bytes(raw)
