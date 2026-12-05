@@ -1,3 +1,6 @@
+import EisensteinCarryGap
+import EisensteinCyclicGap
+import EisensteinInertPrime
 import PrimeSieveProfile
 import PrimorialSieveGrowth
 import CyclicCoverSieve
@@ -340,3 +343,10 @@ import CyclicBoundary
 #print axioms W91.PrimeSieveProfile.core_density_lower
 #print axioms W91.BosePhaseWindow.empty_arc_of_states
 #print axioms W91.BosePhaseWindow.interval_of_states
+#print axioms W91.EisensteinCarry.same_pairs_identity
+#print axioms W91.EisensteinCarry.local_defect_identity
+#print axioms W91.EisensteinCarry.natural_modulus_defect
+#print axioms W91.EisensteinCarry.rank86_defect
+#print axioms W91.EisensteinCarry.cyclic_natural_modulus
+#print axioms W91.EisensteinCarry.rank86_cyclic
+#print axioms W91.EisensteinCarry.odd_inert_valuation_excludes
