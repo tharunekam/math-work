@@ -1,6 +1,7 @@
 import CanonicalOrderPlacement
 import CanonicalInterval
 import RootedEmbedding
+import CanonicalScopeSites
 
 namespace Erdos132.Coverage.CanonicalGeometry
 open Erdos132.PatternRestriction
@@ -52,25 +53,8 @@ private def pullEmbedding {m n : Nat} (s : Fin m ↪ Fin n) (d : Colouring n 4) 
 
 private def includeScope {n : Nat} (s : Fin 5 → Fin n) (inj : Function.Injective s) :
     Fin 6 ↪ Fin (n+1) where
-  toFun := Fin.lastCases (Fin.last n) (fun i => (s i).castSucc)
-  inj' := by
-    intro a
-    refine Fin.lastCases ?_ (fun i => ?_) a
-    · intro b
-      refine Fin.lastCases (fun _ => rfl) (fun j => ?_) b
-      intro e
-      have h : n = (s j).val := by simpa using congrArg Fin.val e
-      have inside := (s j).isLt
-      omega
-    · intro b
-      refine Fin.lastCases ?_ (fun j => ?_) b
-      · intro e
-        have h : (s i).val = n := by simpa using congrArg Fin.val e
-        have inside := (s i).isLt
-        omega
-      · intro e
-        have h : s i = s j := Fin.ext (by simpa using congrArg Fin.val e)
-        exact congrArg Fin.castSucc (inj h)
+  toFun := CanonicalScopeSites.site s
+  inj' := CanonicalScopeSites.independent s (fun _ _ h => inj h)
 
 private theorem oldLabel {n : Nat} (code : Nat) (f : Fin n → Colour) (a b : Fin n) :
     label (addRow (packed n code) f) a.castSucc b.castSucc =
@@ -101,11 +85,11 @@ theorem safe {n code : Nat} (f : Fin n → Colour) (realized : Realizable (addRo
   have old (a b : Fin 5) : label d a.castSucc b.castSucc =
       packed n code (lower (s a) (s b)) (upper (s a) (s b)) := by
     rw [show label d a.castSucc b.castSucc = label arena (incl a.castSucc) (incl b.castSucc) from pulled incl arena _ _]
-    simpa only [incl, includeScope, Function.Embedding.coeFn_mk, Fin.lastCases_castSucc] using
+    simpa only [incl, includeScope, Function.Embedding.coeFn_mk, CanonicalScopeSites.site_old] using
       oldLabel code f (s a) (s b)
   have newSite (a : Fin 5) : label d a.castSucc (Fin.last 5) = f (s a) := by
     rw [show label d a.castSucc (Fin.last 5) = label arena (incl a.castSucc) (incl (Fin.last 5)) from pulled incl arena _ _]
-    simpa only [incl, includeScope, Function.Embedding.coeFn_mk, Fin.lastCases_castSucc, Fin.lastCases_last] using
+    simpa only [incl, includeScope, Function.Embedding.coeFn_mk, CanonicalScopeSites.site_old, CanonicalScopeSites.site_last] using
       newLabel code f (s a)
   have oldView : (view (label d) id).1 = CanonicalScope.base n code s := by
     simp only [view, id_eq, CanonicalScope.base]
