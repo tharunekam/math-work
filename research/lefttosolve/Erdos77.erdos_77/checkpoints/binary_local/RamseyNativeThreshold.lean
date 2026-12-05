@@ -15,7 +15,8 @@ private theorem clique_from_table {n k : ℕ} (G : SimpleGraph (Fin n)) (c : Boo
   obtain ⟨s,sz,mono⟩:=hit
   let S : Finset (Fin n):=Finset.univ.filter (fun v => s v=true)
   have count : S.card=k := by
-    simpa only [S,size_sum,Finset.sum_boole] using sz
+    rw [size_sum,Finset.sum_boole] at sz
+    simpa [S] using sz
   let H:=if c then G else Gᶜ
   have adj {u v : Fin n} (vu : v.val<u.val) (su : s u=true) (sv : s v=true) : H.Adj u v := by
     have e:=mono u.val u.isLt v.val vu su sv
