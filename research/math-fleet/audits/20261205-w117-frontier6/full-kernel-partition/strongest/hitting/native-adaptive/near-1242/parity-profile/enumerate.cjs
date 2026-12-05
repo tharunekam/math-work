@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const fs = require('node:fs'),path = require('node:path'),crypto = require('node:crypto');
-const [formulaFile, rosterFile, out, rankText, capText] = process.argv.slice(2);
+const [formulaFile, rosterFile, out, rankText, capText, switchText] = process.argv.slice(2);
 const rank=Number(rankText),budget=Number(capText);
 if(!Number.isSafeInteger(rank)||rank<1||!Number.isSafeInteger(budget)||budget<=0)throw Error('rank and node limit required');
 const bytes=fs.readFileSync(formulaFile),rosterBytes=fs.readFileSync(rosterFile),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -99,11 +99,11 @@ const sliced=[];for(let i=0;i<rows.length;i++){if(rows[i].some(l=>root.st[Math.a
   const rest=rows[i].filter(l=>!root.st[Math.abs(l)]);
   if(rest.length&&rest.every(l=>Math.abs(l)%2===1))sliced.push({id:i+1,row:rest});
 }
-const result=rankParity(sliced,root.q,rank,budget,{window69:true});
+const result=rankParity(sliced,root.q,rank,budget,{window69:switchText!=='--bare'});
 function verify(words){const r=new Set(words);if(r.size!==rank||r.has(207))throw Error('profile');
   for(const p of root.q){if(Math.abs(p)%2===1&&r.has(Math.abs(p))!==(p>0))throw Error('fixed parity literal')}
   for(const {row} of sliced)if(!row.some(l=>r.has(Math.abs(l))===(l>0)))throw Error('violated original projection');
-  for(let start=0;start+68<139;start++){let n=0;for(let i=start;i<start+69;i++)if(r.has(2*i+1))n++;if(n<5)throw Error('window69')}}
+  for(let start=0;start+68<139;start++){let n=0;for(let i=start;i<start+69;i++)if(r.has(2*i+1))n++;if(switchText!=='--bare'&&n<5)throw Error('window69')}}
 for(const v of result.keep)verify(v);const records=result.keep;delete result.keep;
 fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'profiles-'+rank+'.json'),JSON.stringify(records)+'\n');
 const data={source_sha256:sha(bytes),roster_sha256:sha(rosterBytes),guard:g,case:1242,projected_clause_count:sliced.length,parity:'positive odd DIMACS numbers among 1..277',extra_blue207_hints:test.proof,
