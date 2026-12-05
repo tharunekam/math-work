@@ -2,7 +2,7 @@ name: Kernel-check sparse original Green17 cases
 on:
   push:
     branches: [research/math-fleet/w117]
-    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/sparse/plan.json', '.github/workflows/w117-sparse-table.yml']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/sparse/plan.json']
 permissions:
   contents: write
 jobs:
@@ -63,7 +63,7 @@ jobs:
             lean --version >> "$report"
             echo "lake env bash -c 'export LEAN_PATH=\$PWD:\$LEAN_PATH; lean -DwarningAsError=true -o $module.olean $module.lean'" >> "$report"
             lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -DwarningAsError=true -o "$1.olean" "$1.lean"' _ "$module" 2>&1 | tee -a "$report"
-            grep -F "excludes$k' depends on axioms: [propext, Classical.choice, Quot.sound]" "$report"
+            python3 "$math/sparse/check_axioms.py" "$report" "excludes$k"
             sha256sum "$module.lean" "$module.olean" >> "$report"
             echo 'exit_status=0' >> "$report"
             cp "$module.lean" "$RUNNER_TEMP/green-accepted/"
