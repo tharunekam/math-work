@@ -19,8 +19,12 @@ noncomputable def closedEquiv {A B : Type} [CommRing A] [CommRing B] (e : A ≃+
     MaximalSpectrum A ≃ MaximalSpectrum B where
   toFun m := ⟨m.asIdeal.map e, inferInstance⟩
   invFun n := ⟨n.asIdeal.map e.symm, inferInstance⟩
-  left_inv m := MaximalSpectrum.ext (by simp [Ideal.map_map])
-  right_inv n := MaximalSpectrum.ext (by simp [Ideal.map_map])
+  left_inv m := MaximalSpectrum.ext (by
+    simp only [Ideal.map_symm]
+    exact Ideal.comap_map_of_bijective e e.bijective)
+  right_inv n := MaximalSpectrum.ext (by
+    simp only [Ideal.map_symm]
+    exact Ideal.map_comap_of_surjective e e.surjective _)
 
 theorem mass_eq_of_equiv {A B : Type} [CommRing A] [CommRing B] (e : A ≃+* B) :
     mass A = mass B := by
