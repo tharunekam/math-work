@@ -14,6 +14,6 @@ Gaussian gap and a squared retained ideal norm. -/
 theorem small_nat_dvd_eq_zero (m n : ℕ) (h : m ∣ n) (hlt : n < m) :
     n = 0 := by
   by_contra hn
-  exact (Nat.not_le_of_gt hlt) (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) h)
+  exact (not_le_of_gt hlt) (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) h)
 
 end Fleet661

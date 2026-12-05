@@ -376,3 +376,7 @@ The anchored shell equivalence, translation lemma and finite witness are staged 
 ## Clean 442-declaration research receipt
 
 [Run 47544841111](checks/run-47544841111/README.md) completed successfully with zero Lean errors/warnings and permitted axioms only. All 442 research declarations are audited; no root verdict.
+
+## Generation 19: cross-support weighted packing and nearest-tag balanced masks
+
+[Proof and experiment](research/continuations/lts-w32-20261205t195526z/CROSS-SUPPORT.md) establishes (P/D)^2 | N(v^2-w^2) for equal norm t and symmetric-difference product D of zero supports. Distinct squares require D>=P/(2t); a weighted Hamming packing bound improves the per-norm support count when P>2t. Thirty nearest-tag balanced masks across three separated prime lists and n=8..128 include 130944 actual ordered cross pairs, all primitive spectra, exact CRT reconstruction and independent arithmetic recount; 57871 observed low norm fibers and 13 cross-support distinct-square collisions. No improvement on grid scale. Eight elementary Lean extensions (six previous plus two new) integrated with the 442-declaration verified baseline, candidate 450 declarations, SHA-256 ac0bcf127038587ee4dd80055ab438a849b214f6291c9662ea68a5456ea9a53e. Full analytic result not kernel-verified, no root submission.
