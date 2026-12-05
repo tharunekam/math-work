@@ -1,0 +1,21 @@
+diff --git a/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/Rule30WesternSeparation.lean b/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/Rule30WesternSeparation.lean
+--- a/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/Rule30WesternSeparation.lean
++++ b/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/Rule30WesternSeparation.lean
+@@ -25,7 +25,7 @@
+ /-- The physical column at -d, read r ticks after its first occupied time. -/
+ def trace (d r : ℕ) : Bool := Rule30.state (d+r) (-(d : ℤ))
+ 
+-private theorem chart (d r : ℕ) : trace d r = west r (d+r) := by
++theorem chart (d r : ℕ) : trace d r = west r (d+r) := by
+   unfold trace west
+   exact congrArg (Rule30.state (d+r)) (by omega)
+ 
+@@ -40,7 +40,7 @@
+   · rw [west_one, west_one]
+   · rw [west_step, west_step, h j (by omega), h (j+1) (by omega), h (j+2) bound]
+ 
+-private theorem steps {t u R : ℕ} (h : Agree t u R) (n : ℕ) :
++theorem steps {t u R : ℕ} (h : Agree t u R) (n : ℕ) :
+     Agree (t+n) (u+n) R := by
+   induction n with
+   | zero => exact h
