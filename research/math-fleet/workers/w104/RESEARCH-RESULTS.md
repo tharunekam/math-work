@@ -27,7 +27,11 @@ A separate congruence argument determines all three-bit solutions at degree 4s f
 
 ## Remaining mathematical obstacle
 
-For n=2p with p≥5 an odd prime and Q=2^p, restricting an exponent to the inverse on GF(Q) already permits φ(Q+1)/2 Frobenius orbits. Every representative in these orbits, including after taking compositional inverses, has binary weight at least p−1. The exponent d=2−3Q modulo Q²−1 supplies a concrete obstruction to the existing method. Every derivative output in the base field has at most four full-field inputs. Any six-input exclusion for that exponent must therefore use an output outside GF(Q). The degree-34 and degree-38 witnesses do this at the specific half-degrees 17 and 19. A uniform exclusion across the arbitrary torus residues and the remaining base exponents is still missing.
+For n=2p with p≥5 an odd prime and Q=2^p, restricting an exponent to the inverse on GF(Q) already permits φ(Q+1)/2 Frobenius orbits. Every representative in these orbits, including after taking compositional inverses, has binary weight at least p−1. The exponent d=2−3Q modulo Q²−1 supplies a concrete obstruction to the existing method. Every derivative output in the base field has at most four full-field inputs. Any six-input exclusion for that exponent must therefore use an output outside GF(Q). The first such witnesses were found at half-degrees 17 and 19. A new curve argument now rules this exponent out at every odd half-degree m≥5. An explicit smooth point over GF(2³¹) identifies a geometrically integral component of the curve of triple collisions. Hasse–Weil covers m≥69, and 19 direct certificates cover the smaller degrees by subfield inheritance. Five new Lean lemmas verify the derivative identities used in this argument.
+
+[All odd half-degrees for slope five](runs/high-weight/slope-five/SLOPE-FIVE-ALL-ODD.md) · [Independent replay](runs/high-weight/slope-five/replay.txt) · [Lean derivative identities](runs/high-weight/PrimeHalfDerivative.lean) · [Lean receipt](runs/high-weight/PrimeHalfDerivative-receipt.json)
+
+ A uniform exclusion across the arbitrary torus residues and the remaining base exponents is still missing.
 
 [Prime-half-degree obstruction](runs/quadratic-census/PRIME-HALF-DEGREE-OBSTACLE.md) · [Exact finite-field derivative moment criterion](runs/derivative-moments/DerivativeMoments.lean)
 
