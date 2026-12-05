@@ -135,5 +135,47 @@ theorem pack (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
   have out := noc.length_le_of_subset covered
   simpa only [clen,plen,List.length_range] using out
 
+
+theorem twice_triangle_add (n : Nat) : 2*triangle n+n=n*n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    change 2*(n+triangle n)+(n+1)=(n+1)*(n+1)
+    simp only [Nat.mul_add,Nat.add_mul,Nat.one_mul,Nat.mul_one]
+    omega
+
+theorem square_excess_le (n : Nat) : (n-1)^2≤2*triangle n := by
+  cases n with
+  | zero => decide
+  | succ k =>
+    have ht := twice_triangle_add (k+1)
+    change k^2 ≤ 2*triangle (k+1)
+    simp only [Nat.pow_two,Nat.add_mul,Nat.mul_add,Nat.mul_one,Nat.one_mul] at *
+    omega
+
+private theorem squares_sum (bs : List (List Nat)) :
+    (bs.map (fun s => (s.length-1)^2)).sum ≤ 2*(bs.map (fun s => triangle s.length)).sum := by
+  induction bs with
+  | nil => simp
+  | cons a bs ih =>
+    simp only [List.map_cons,List.sum_cons,Nat.mul_add]
+    exact Nat.add_le_add (square_excess_le a.length) ih
+
+theorem square_packing (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
+    (low : List Nat) (boxes : List (List Nat)) (L H : Nat)
+    (nd : low.Nodup) (lo : ∀ a∈low, P a ∧ a≤L)
+    (inc : ∀ s∈boxes, s.Pairwise (·<·))
+    (disj : boxes.Pairwise (fun u v => ∀ a∈u, a∈v → False))
+    (entries : ∀ s∈boxes, ∀ a∈s, P a ∧ L<a)
+    (width : ∀ s∈boxes, ∀ a∈s, ∀ b∈s, b≤a+H) :
+    low.length*(boxes.map (fun s => (s.length-1)^2)).sum ≤ 2*(L+H) := by
+  have count := pack P uniq low boxes L H nd lo inc disj entries width
+  calc
+    _ ≤ low.length*(2*(boxes.map (fun s => triangle s.length)).sum) :=
+      Nat.mul_le_mul_left _ (squares_sum boxes)
+    _ = 2*(low.length*(boxes.map (fun s => triangle s.length)).sum) := Nat.mul_left_comm ..
+    _ ≤ 2*(L+H) := Nat.mul_le_mul_left 2 count
+
 end Erdos41.LocalClusterPacking
 #print axioms Erdos41.LocalClusterPacking.pack
+#print axioms Erdos41.LocalClusterPacking.square_packing
