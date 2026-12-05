@@ -15,12 +15,14 @@ structure Prices where
 
 abbrev Child := Nat × Nat × Nat × List Nat
 
-private def exponentAt (z : Nat) : Nat :=
-  if z ≤ 127 then 7 else if z ≤ 8191 then 13 else if z ≤ 131071 then 17
-  else if z ≤ 524287 then 19 else if z ≤ 2147483647 then 31
-  else if z ≤ 2305843009213693951 then 61 else 89
+def exponentAt (z : Nat) : Nat :=
+  cond (Nat.ble z 127) 7
+    (cond (Nat.ble z 8191) 13
+      (cond (Nat.ble z 131071) 17
+        (cond (Nat.ble z 524287) 19
+          (cond (Nat.ble z 2147483647) 31 (cond (Nat.ble z 2305843009213693951) 61 89)))))
 
-private def chargeRun (comp : Nat → Bool) (z H M a : Nat) : Nat → Nat → Bool
+def chargeRun (comp : Nat → Bool) (z H M a : Nat) : Nat → Nat → Bool
   | 0, _ => true
   | fuel+1, v =>
     let q := v-1
@@ -29,12 +31,12 @@ private def chargeRun (comp : Nat → Bool) (z H M a : Nat) : Nat → Nat → Bo
     else if z ≤ q ∧ comp q = false then false
     else chargeRun comp z H M a fuel (2*v)
 
-private structure Selection where
+structure Selection where
   product : Nat
   charge : Nat
   used : Bool
 
-private def selections (cap : Nat) : List (Nat × Nat) → List Selection
+def selections (cap : Nat) : List (Nat × Nat) → List Selection
   | [] => [⟨1,0,false⟩]
   | (x,a) :: xs =>
     let rest := selections cap xs
@@ -73,7 +75,7 @@ def check (comp : Nat → Bool) (b c D : Nat) (xs : List Nat) (p : Prices) : Boo
     else chargeRun comp z H m (j*p.rateNum+t.charge) ((H+1).log2+1) (2*(3^j*t.product))
 
 /-- Product plus unused factors, as in W114's PositiveSelections. -/
-private def choices (cap : Nat) : List Nat → List (Nat × List Nat)
+def choices (cap : Nat) : List Nat → List (Nat × List Nat)
   | [] => [(1, [])]
   | x :: xs =>
     let rest := choices cap xs
