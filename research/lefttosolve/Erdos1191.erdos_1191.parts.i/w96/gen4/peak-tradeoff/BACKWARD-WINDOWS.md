@@ -129,8 +129,42 @@ $$
 $$
 Their harmonic weights sum to at least $\log((b+1)/(a+1))\ge\log(Z/X)-\log3$ because $X/N\ge1$. Since $\log(Z/X)=\log Q-\log\log Q$, this proves (9). If $\delta=O(1/\log Y)$, the harmonic weight of cells with $g_\ell\ge\epsilon$ stays bounded for every fixed $\epsilon>0$, while the total weight tends to infinity.
 
+## Sharp cost of a small value on a sublogarithmic grid
+
+Write $m=M_0$, $Y=mN$ and $g_\ell=S(\ell N)/\sqrt{\ell N/\log(\ell N)}$. Suppose $m\to\infty$, $m=o(\log Y)$. If the minimum $G$ stays bounded, then
+$$
+         \liminf m\delta\ge1. \tag{10}
+$$
+This constant is attained for every prescribed finite limit of $G$. On a logarithmic grid $m\sim\kappa\log Y$, a vanishing minimum requires $\liminf\delta\log Y\ge1/\kappa$, and this constant is attained as well.
+
+A direct proof uses the classical Erdős–Turán finite Sidon bound $|B|\le\sqrt D+O(D^{1/4}+1)$ on an interval of $D$ integers. The marks strictly above $x=\ell N$ form a Sidon subset of an interval of length $Y-x$, so
+$$
+ M\le S(x)+\sqrt{Y-x}+O(Y^{1/4}+1).
+$$
+The same finite bound on $[1,Y]$ gives $M/\sqrt Y\le1+O(Y^{-1/4})$. Multiplying the bound on $M-\sqrt{Y-x}$ by $M+\sqrt{Y-x}$ gives $M^2-(Y-x)\le (S(x)+O(Y^{1/4}+1))(M+\sqrt{Y-x})$. For $m=O(\log Y)$ the logarithms of all checkpoints are uniformly asymptotic to $\log Y$. It follows that
+$$
+ m\delta\ge \ell-O\!\left(g_\ell\sqrt{m\ell/\log Y}+mY^{-1/4}\right). \tag{11}
+$$
+When $m=o(\log Y)$ and $g_\ell$ is bounded, the error is $o(\ell)$ uniformly because $\ell\ge1$. This proves (10). The same conclusion holds on $m\sim\kappa\log Y$ when $g_\ell\to0$. More generally, if $\limsup m\delta\le k$ for a fixed positive integer $k$, any indices with bounded values on a sublogarithmic grid, or vanishing values on a logarithmic one, eventually lie among the first $k$ checkpoints.
+
+For the construction, take a prime $p$, set $V=p(p-1)$ and let $B\subset[1,V]$ be the ordinary $p-1$ mark CRT Sidon ruler. Fix $m=m(p)\to\infty$ with $m=O(\log V)$. Choose $0\le\alpha\le1$ and set
+$$
+ N=\lceil V/(m-\alpha)\rceil,\quad Y=mN,\quad t=Y-V,\quad S=t+B.
+$$
+Then $0\le t-\alpha N<m$, and $M=p-1$. Thus $m\delta=\alpha+o(1)$, since $V-(p-1)^2=p-1$. Cilleruelo's uniform interval discrepancy gives $B(v)=v/\sqrt V+O(V^{3/8})$ for $0\le v\le V$. Apply it at $(\ell N-t)_+$ to obtain, uniformly on the entire grid,
+$$
+ g_\ell=\frac{\ell-\alpha}{\sqrt\ell}\sqrt{\frac{\log V}{m-\alpha}}+o(1).
+$$
+The normalized discrepancy is $O(V^{-1/8}\sqrt{m\log V})$. Replacing the square root of $\log(\ell N)$ by that of $\log V$ costs $O(\log m/\sqrt{\log V})$ uniformly. Both errors vanish. The positive part covers $\alpha=1$, when $t\ge N$ and the first checkpoint is empty. The displayed main term increases with $\ell$, giving the minimum at the first checkpoint up to $o(1)$.
+
+For $m=o(\log V)$ and finite $L\ge0$, choose $\alpha=1-L\sqrt{m/\log V}$ for all sufficiently large $p$. Then $G\to L$ and $m\delta\to1$. For $m\sim\kappa\log V$ and $0\le L\le1/\sqrt\kappa$, choose $\alpha=1-L\sqrt\kappa$. This gives
+$$
+ G\to L,\qquad \delta\log Y\to\kappa^{-1}-L/\sqrt\kappa. \tag{12}
+$$
+Consequently the exact constant in the logarithmic-grid necessary bound for $G\to0$ is attained. Formula (12) also improves the cost of first-block deletion for intermediate $L$. The optimal cost for those intermediate positive limits remains undetermined. For any fixed $k\ge1$, the separate choice $N=\lceil V/(m-k)\rceil$ and $t=mN-V$ leaves the first $k$ checkpoints empty with $m\delta\to k$. This attains the location bound in (11).
+
 ## Scope and precedents
 
-O'Bryant asks for the possible values of the minimum for various functions and parameters. Formula (2) specifies the critical function, a polynomial lower bound on the number of checkpoints and asymptotically optimal terminal cardinality. Formula (7) bounds intermediate terminal densities. The fixed-grid and slowly growing grid classifications use classical finite distribution results and the CRT construction. Formulas (8) and (9) treat logarithmic and superlogarithmic growth with a quantified terminal deficit. Larger deficits on subpolynomial grids, the general question for arbitrary functions and checkpoint spacings, and the unrestricted infinite Erdős problem remain open here. Cilleruelo established the underlying centered short-window identity and interval discrepancy estimates. The argument applies Hardy's inequality to that variance, and (5) also charges a separate progression in the same gap budget. An independent reader checked the centered Hardy step, endpoint correction, passage to an intermediate grid point, the fixed and sublogarithmic grid cases, and the logarithmic-grid rigidity and thinning argument. Exact rational controls verified the centered variance and shifted-count bounds for 6,156 small inputs and the grid-cell inequality for 684 inputs. Historical priority of the weighted grid corollaries remains unverified.
+O'Bryant asks for the possible values of the minimum for various functions and parameters. Formula (2) specifies the critical function, a polynomial lower bound on the number of checkpoints and asymptotically optimal terminal cardinality. Formula (7) bounds intermediate terminal densities. The fixed-grid and slowly growing grid classifications use classical finite distribution results and the CRT construction. Formulas (8) and (9) treat logarithmic and superlogarithmic growth with a quantified terminal deficit. Larger deficits on subpolynomial grids, the general question for arbitrary functions and checkpoint spacings, and the unrestricted infinite Erdős problem remain open here. Cilleruelo established the underlying centered short-window identity and interval discrepancy estimates. The argument applies Hardy's inequality to that variance, and (5) also charges a separate progression in the same gap budget. An independent reader checked the centered Hardy step, endpoint correction, passage to an intermediate grid point, the fixed and sublogarithmic grid cases, and the logarithmic-grid rigidity, thinning and translated-CRT arguments, including the positive-part correction at the first cutoff. Exact rational controls verified the centered variance and shifted-count bounds for 6,156 small inputs and the grid-cell inequality for 684 inputs. A separate replay of 1,692 translated finite rulers checked 11,844 positive-part and mark-count identities. Historical priority of the weighted grid corollaries remains unverified.
 
 [O'Bryant, Part I, §5](https://arxiv.org/html/2606.28651v3#S5) · [Cilleruelo, Gaps in Dense Sidon Sets, Lemmas 2.1–2.2](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/gap.pdf) · [Ortega and Prendiville, §6 and Theorem 6.1](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1239.pdf) · [Finite shared difference and Hardy estimates](CONTINUOUS-WINDOW-MOMENT.md)
