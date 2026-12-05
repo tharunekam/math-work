@@ -1,8 +1,9 @@
 "use strict";
 
-function rank17PrefixSearch(seed, initialP, initialQ) {
-  const N=17, max=4500, words=Math.ceil((3*max+1)/32)+2;
-  const row=new Int32Array(N), pairs=Array.from({length:N+1},()=>new Int32Array(153));
+function rank17PrefixSearch(seed, initialP, initialQ, targetRank = 17) {
+  if (targetRank !== 17 && targetRank !== 18) throw Error("supported ranks: 17 and 18");
+  const N=targetRank, max=N===17?4500:6000, words=Math.ceil((3*max+1)/32)+2;
+  const row=new Int32Array(N), pairs=Array.from({length:N+1},()=>new Int32Array(N*(N+1)/2));
   const triples=Array.from({length:N+1},()=>new Uint32Array(words));
   const blocked=Array.from({length:N},()=>new Uint32Array(Math.ceil((max+1)/32)+2));
   const caps=new Int32Array(N), cube=Array.from({length:N},(_,i)=>(i+1)**3);
@@ -10,7 +11,7 @@ function rank17PrefixSearch(seed, initialP, initialQ) {
   let p=initialP,q=initialQ,best=null;
   const reset=()=>{for(let i=0;i<N;i++)caps[i]=Math.floor((p*cube[i]-1)/q);};
   const gcd=(a,b)=>b?gcd(b,a%b):a;
-  reset();if(caps[N-1]>max||(seed.length<1||seed.length>17)||seed[0]!==0)throw Error("bad requested range");
+  reset();if(caps[N-1]>max||(seed.length<1||seed.length>N)||seed[0]!==0)throw Error("bad requested range");
   function visit(k,num,den) {
     byDepth[k]++;
     if(k===N){
@@ -59,6 +60,6 @@ function rank17PrefixSearch(seed, initialP, initialQ) {
 
 
 if (typeof require !== "undefined" && require.main === module) {
-  const [prefix, numerator, denominator] = process.argv.slice(2);
-  console.log(JSON.stringify(rank17PrefixSearch(JSON.parse(prefix), Number(numerator), Number(denominator)), null, 2));
+  const [prefix, numerator, denominator, targetRank="17"] = process.argv.slice(2);
+  console.log(JSON.stringify(rank17PrefixSearch(JSON.parse(prefix), Number(numerator), Number(denominator), Number(targetRank)), null, 2));
 }

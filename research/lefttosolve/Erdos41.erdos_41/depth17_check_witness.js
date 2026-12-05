@@ -1,9 +1,10 @@
 "use strict";
 
-function verify(row) {
-  if (row.length !== 17 || row[0] !== 0 ||
+function verify(row, targetRank = 17) {
+  if (targetRank !== 17 && targetRank !== 18) throw Error("supported ranks: 17 and 18");
+  if (row.length !== targetRank || row[0] !== 0 ||
       row.some((x,i) => !Number.isSafeInteger(x) || (i && x <= row[i-1]))) {
-    throw Error("expected a normalized increasing seventeen-element row");
+    throw Error("expected a normalized increasing row of the specified rank");
   }
   const triples = new Set();
   const tight = [];
@@ -29,5 +30,5 @@ function verify(row) {
 }
 
 if (typeof require !== "undefined" && require.main === module) {
-  console.log(JSON.stringify(verify(JSON.parse(process.argv[2])), null, 2));
+  console.log(JSON.stringify(verify(JSON.parse(process.argv[2]), Number(process.argv[3] || 17)), null, 2));
 }

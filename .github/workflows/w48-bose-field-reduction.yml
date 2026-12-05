@@ -22,6 +22,9 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/PairWindowBudget.lean
       - research/lefttosolve/Erdos41.erdos_41/ListTripleBridge.lean
       - research/lefttosolve/Erdos41.erdos_41/CubicWindowPacking.lean
+      - research/lefttosolve/Erdos41.erdos_41/DepthEighteenCatalogUpper.lean
+      - research/lefttosolve/Erdos41.erdos_41/QuarticChartResultant.lean
+      - research/lefttosolve/Erdos41.erdos_41/ProjectiveChartTraces.lean
 permissions:
   contents: write
 concurrency:
@@ -56,11 +59,12 @@ jobs:
           root=Path.cwd()
           folder=root/'finite-packing'
           receipt={'source_commit':os.environ['GITHUB_SHA'],'lean_version':Path('/tmp/lean-version').read_text().strip(),'modules':[]}
-          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper','ListTripleBridge','CubicWindowPacking'):
+          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper','DepthEighteenCatalogUpper','QuarticChartResultant','ProjectiveChartTraces','ListTripleBridge','CubicWindowPacking'):
               shutil.copyfile(root/(source+'.lean'),folder/(source+'.lean'))
           dependencies={
               'PrefixTransplant': [], 'SortedTripleMask': ['PrefixTransplant'],
-              'DepthSeventeenCatalogUpper': ['SortedTripleMask'], 'FourDigitProjections': [],
+              'DepthSeventeenCatalogUpper': ['SortedTripleMask'], 'DepthEighteenCatalogUpper': ['SortedTripleMask'],
+              'QuarticChartResultant': [], 'ProjectiveChartTraces': [], 'FourDigitProjections': [],
               'FourDigitLanguage': ['FourDigitProjections'],
               'FourDigitB3': ['PrefixTransplant','FourDigitLanguage'],
               'ListTripleBridge': [], 'CubicWindowPacking': ['ListTripleBridge'],
