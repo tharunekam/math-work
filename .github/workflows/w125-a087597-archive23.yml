@@ -1,0 +1,32 @@
+name: W125 verify archived 23-digit extrema
+on:
+  push:
+    branches:
+      - research/math-fleet/w125
+    paths:
+      - research/math-fleet/workers/w125/census/layer23/full-layer.json
+      - research/math-fleet/workers/w125/census/verify_layer23_archive.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    name: Replay all receipts and authenticate the published minimum
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w125/census
+      - name: Check the official OEIS content-addressed object and the complete archive
+        run: |
+          set -euo pipefail
+          data="$RUNNER_TEMP/oeis-layer23"
+          git init -q "$data"
+          git -C "$data" config remote.origin.url https://github.com/oeis/oeisdata.git
+          git -C "$data" config lfs.url https://oeis.org/lfs/
+          printf '%s\n' 'version https://git-lfs.github.com/spec/v1' 'oid sha256:ec09e09967fd62942936b03bb7e3b11bed418c2c00deb5b6168d9c8b359e5ee1' 'size 460' > "$data/table.pointer"
+          git -C "$data" lfs smudge b087599.txt < "$data/table.pointer" > "$data/b087599.txt"
+          base=research/math-fleet/workers/w125/census
+          python3 "$base/verify_layer23_archive.py" "$base/layer23" "$data/b087599.txt"
