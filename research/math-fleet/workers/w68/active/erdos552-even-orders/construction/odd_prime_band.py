@@ -86,11 +86,11 @@ def construct(q, n):
     return construct_on_columns(q, q - 5, n, exception_columns)
 
 
-def construct_on_columns(q, k, n, column_supply):
+def construct_on_columns(q, k, n, column_supply, pole=False):
     t, r = divmod(n, q)
     assert k + 1 <= t < q and 4 <= k and k % 2 == 0
     if r > t:
-        cols, switches, center_pairs, triple, base = column_supply(q, t, r - t)
+        cols, switches, center_pairs, triple, base = column_supply(q, t, r - t - int(pole))
         lone = None
     else:
         cols = list(range(1, t + 1))
@@ -119,7 +119,7 @@ def construct_on_columns(q, k, n, column_supply):
             edges.remove(edge(u, v))
             edges.update((edge(u, new), edge(v, new)))
     for a, b in center_pairs:
-        for y in range(k):
+        for y in range(k - int(pole)):
             to_centers(a, y, b, a * b - y)
     if lone:
         a, b = lone
@@ -134,12 +134,16 @@ def construct_on_columns(q, k, n, column_supply):
         a, b, c = triple
         pivot = (a*b - b*c + c*a) % q
         orbits = [(y, (pivot-y) % q) for y in range(q) if y < (pivot-y) % q]
-        for y, w in orbits[:k//2]:
+        for orbit_index, (y, w) in enumerate(orbits[:k//2]):
             traversal = []
             for v in (y, w):
                 traversal.extend(((a, v), (b, a*b-v), (c, b*c-a*b+v)))
             for i in (0, 2, 4):
-                to_centers(*traversal[i], *traversal[(i + 1) % 6])
+                if not (pole and orbit_index == 0 and i == 0):
+                    to_centers(*traversal[i], *traversal[(i + 1) % 6])
+    if pole:
+        assert t == k + 1 and len(triple) == 3
+        edges.update(edge(center(x), n - 1) for x in cols if x != triple[2])
     return sorted(edges)
 
 
