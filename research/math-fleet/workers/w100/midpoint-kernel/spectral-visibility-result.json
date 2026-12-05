@@ -1,0 +1,90 @@
+{
+  "complete_local_visibility_audit": {
+    "pin": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "registered_module_original_sha256": "99fcb1adeb4ff04140971ef97a404dcf9485c110b4a4ad3b716e9b53e7f98680",
+    "registered_module_repaired_sha256": "cd9b4d372f1b583a620d94f96cc92175c9da36ff1adce101362078b5e048fd98",
+    "newly_exposed_definitions": [
+      "spectralQuotient",
+      "spectralCore",
+      "spectralSign",
+      "weights1",
+      "row1",
+      "weights2",
+      "row2",
+      "weights3",
+      "row3",
+      "weights4",
+      "row4",
+      "weights5",
+      "row5",
+      "weights6",
+      "row6",
+      "weights7",
+      "row7",
+      "weights8",
+      "row8",
+      "weights9",
+      "row9"
+    ],
+    "source_fixture": "Exact rational data, nine certificate bodies, and weight projections, directly derived from VerifyIntervals.lean. The module-system check concerns visibility of definitions. The independent depth and sign proofs are covered in earlier receipts.",
+    "baseline_seconds": 71.627,
+    "baseline_private_diagnostics": 45,
+    "exposed_seconds": 32.956,
+    "fresh_seconds": 4.281,
+    "axioms": [
+      "'EuclideanMidpointRigidity.Spectral.case1_weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EuclideanMidpointRigidity.Spectral.case2_weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EuclideanMidpointRigidity.Spectral.case3_weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EuclideanMidpointRigidity.Spectral.case4_weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EuclideanMidpointRigidity.Spectral.case5_weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EuclideanMidpointRigidity.Spectral.case6_weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EuclideanMidpointRigidity.Spectral.case7_weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EuclideanMidpointRigidity.Spectral.case8_weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'EuclideanMidpointRigidity.Spectral.case9_weights' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "fixture_sha256": "1d41a40e9c635db21aca38523a9a7018e068d598a3cc835926414ac039cdac8b",
+    "physical_olean_sha256": "a782285ea829e180de75b25f51f2601bdde2d3d6894c650beb026c31fc4306cd"
+  },
+  "hosted_prior_build": {
+    "run": 47524047610,
+    "job": 145686450819,
+    "commit": "6d11d3f0f3a76c19c68dcdcd045acbeabde04359",
+    "artifact": 15937957738,
+    "artifact_sha256": "b551c7207fbd57a754f323513839164f649c14d56d125934bd8be49db1e56649",
+    "rigidity_log_raw_bytes": 132029,
+    "rigidity_log_raw_sha256": "145f727345d6180e44a2606125e794ae57b81a3a0156e2bc951069c14c2266c3",
+    "source_errors_by_module": {
+      "SpectralIntervals": 101,
+      "SpatialTaylor": 8,
+      "PrimitiveFlow": 4,
+      "LineOperators": 4,
+      "SpatialSlices": 2
+    },
+    "newly_built_previous_blockers": [
+      "JetAlgebra",
+      "FieldJets",
+      "SpatialTaylorBound",
+      "AxialTaylor",
+      "DilatedJets",
+      "ExponentialPrimitives"
+    ],
+    "change": "Expose the three reconstruction functions, the nine weights and the nine rows whose definitions occur inside exposed public values. The numerical declarations and theorems retain their mathematical contents. The four remaining source failures use the prior generation of calculus proofs. Their replacements are in catalog-root-diagnostics.patch."
+  },
+  "fixtures": {
+    "spectral-visibility-fixture.tar.gz": {
+      "sha256": "23d259b0c23b5fcd81e25b5fb7b5702a61e920cca23cf0f9b1adb598144212fe",
+      "bytes": 32961
+    },
+    "fixed5-modular.log.gz": {
+      "sha256": "087eaf91d6ba7adedb787b32eb2f4f3ac3b87992e891dbf3c84c8abf678bb591",
+      "bytes": 11668
+    }
+  },
+  "replay": [
+    "tar xzf spectral-visibility-fixture.tar.gz",
+    "lean PrivateWitnesses.lean  # expected to diagnose private definitions in exposed public case1 through case9",
+    "lean -o ExposedWitnesses.olean ExposedWitnesses.lean",
+    "LEAN_PATH=. lean Reimport.lean"
+  ],
+  "standalone_candidate": "The ordinary complete upstream-style file is assembled outside the Lean module-system export mode. Its SHA-256 remains 9ee34099ebb106cd0a57dacb98c20aa7f541d0b861a6e510205d587da4aa385e."
+}

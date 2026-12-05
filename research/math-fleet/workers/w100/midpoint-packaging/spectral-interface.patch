@@ -1,0 +1,146 @@
+--- a/EuclideanMidpointRigidity/SpectralIntervals.lean
++++ b/EuclideanMidpointRigidity/SpectralIntervals.lean
+@@ -15,7 +15,7 @@
+ 
+ /-- Divide a polynomial in ascending powers by a divisor whose constant
+ coefficient is nonzero. The degree bound controls the quotient length. -/
+-private def spectralQuotient (divisor : List ℚ) : Nat → List ℚ → List ℚ
++def spectralQuotient (divisor : List ℚ) : Nat → List ℚ → List ℚ
+   | 0, _ => []
+   | n+1, p =>
+     let c := p.headD 0 / divisor.headD 0
+@@ -24,7 +24,7 @@
+ 
+ /-- Undo the square and endpoint factors used by the interval witness and
+ then invert its affine coordinate change. -/
+-private def spectralCore (p : List ℚ) (scale : ℚ) (left right : Bool)
++def spectralCore (p : List ℚ) (scale : ℚ) (left right : Bool)
+     (square : List ℚ) : List ℚ :=
+   let l := if left then [1,1] else [1]
+   let r := if right then [1,-2] else [1]
+@@ -35,7 +35,7 @@
+   let normalized := spectralQuotient divisor (q.length + 1 - divisor.length) q
+   IntervalPolynomial.trim (IntervalPolynomial.affine (-1) (3/2) normalized)
+ 
+-private def spectralSign (p : List ℚ) (scale : ℚ) (left right : Bool)
++def spectralSign (p : List ℚ) (scale : ℚ) (left right : Bool)
+     (square : List ℚ) (depth : Nat) : SignWitness :=
+   ⟨scale, left, right, square, spectralCore p scale left right square, depth⟩
+ 
+@@ -46,9 +46,9 @@
+    all_goals as_aux_lemma => decide +kernel))
+ 
+ /-- The certificate for `0 ≤ s ≤ 1/4`. -/
+-private def weights1 : List ℚ := [7735309/625000, -70064773/5000000, 1305337/5000000, 225501/2500000, 307057/10000000, -12675413/2500000, 116087359/10000000, -824951/2500000, -28405921/5000000]
+-
+-private def row1 : Row := CertificateRows.weightedRows weights1 []
++def weights1 : List ℚ := [7735309/625000, -70064773/5000000, 1305337/5000000, 225501/2500000, 307057/10000000, -12675413/2500000, 116087359/10000000, -824951/2500000, -28405921/5000000]
++
++def row1 : Row := CertificateRows.weightedRows weights1 []
+ 
+ def case1 : MixedCertificate :=
+   ⟨weights1,
+@@ -66,9 +66,9 @@
+ theorem case1_verified : case1.verify = true := by verify_interval case1_combined
+ 
+ /-- The certificate for `1/4 ≤ s ≤ 23/50`. -/
+-private def weights2 : List ℚ := [44147277/1250000, -77248723/2500000, 19807637/10000000, 632169/2500000, -3892841/10000000, -154863521/10000000, 255310987/10000000, -14301729/10000000, -161767461/10000000]
+-
+-private def row2 : Row := CertificateRows.weightedRows weights2 []
++def weights2 : List ℚ := [44147277/1250000, -77248723/2500000, 19807637/10000000, 632169/2500000, -3892841/10000000, -154863521/10000000, 255310987/10000000, -14301729/10000000, -161767461/10000000]
++
++def row2 : Row := CertificateRows.weightedRows weights2 []
+ 
+ def case2 : MixedCertificate :=
+   ⟨weights2,
+@@ -86,9 +86,9 @@
+ theorem case2_verified : case2.verify = true := by verify_interval case2_combined
+ 
+ /-- The certificate for `23/50 ≤ s ≤ 14/25`. -/
+-private def weights3 : List ℚ := [889556607/5000000, -1212150141/10000000, 117571283/10000000, 366729/250000, -3188779/1250000, -401800763/5000000, 986247511/10000000, -45250157/5000000, -830550787/10000000]
+-
+-private def row3 : Row := CertificateRows.weightedRows weights3 []
++def weights3 : List ℚ := [889556607/5000000, -1212150141/10000000, 117571283/10000000, 366729/250000, -3188779/1250000, -401800763/5000000, 986247511/10000000, -45250157/5000000, -830550787/10000000]
++
++def row3 : Row := CertificateRows.weightedRows weights3 []
+ 
+ def case3 : MixedCertificate :=
+   ⟨weights3,
+@@ -106,9 +106,9 @@
+ theorem case3_verified : case3.verify = true := by verify_interval case3_combined
+ 
+ /-- The certificate for `14/25 ≤ s ≤ 31/50`. -/
+-private def weights4 : List ℚ := [438095643/2000000, -288926583/10000000, 95890859/5000000, 13866771/5000000, -53475521/10000000, -966464551/10000000, 30260339/2000000, -64737169/10000000, -522706819/5000000]
+-
+-private def row4 : Row := CertificateRows.weightedRows weights4 [CertificateRows.normRow.scale (148603749/5000000)]
++def weights4 : List ℚ := [438095643/2000000, -288926583/10000000, 95890859/5000000, 13866771/5000000, -53475521/10000000, -966464551/10000000, 30260339/2000000, -64737169/10000000, -522706819/5000000]
++
++def row4 : Row := CertificateRows.weightedRows weights4 [CertificateRows.normRow.scale (148603749/5000000)]
+ 
+ def case4 : MixedCertificate :=
+   ⟨weights4,
+@@ -126,9 +126,9 @@
+ theorem case4_verified : case4.verify = true := by verify_interval case4_combined
+ 
+ /-- The certificate for `31/50 ≤ s ≤ 17/25`. -/
+-private def weights5 : List ℚ := [4230332593/10000000, -12760619/250000, 198700081/5000000, 71598957/10000000, -32548697/5000000, -366967071/2000000, 377548363/10000000, -33738393/2000000, -506449279/2500000]
+-
+-private def row5 : Row := CertificateRows.weightedRows weights5 [CertificateRows.normRow.scale (295182529/2500000)]
++def weights5 : List ℚ := [4230332593/10000000, -12760619/250000, 198700081/5000000, 71598957/10000000, -32548697/5000000, -366967071/2000000, 377548363/10000000, -33738393/2000000, -506449279/2500000]
++
++def row5 : Row := CertificateRows.weightedRows weights5 [CertificateRows.normRow.scale (295182529/2500000)]
+ 
+ def case5 : MixedCertificate :=
+   ⟨weights5,
+@@ -146,9 +146,9 @@
+ theorem case5_verified : case5.verify = true := by verify_interval case5_combined
+ 
+ /-- The certificate for `17/25 ≤ s ≤ 18/25`. -/
+-private def weights6 : List ℚ := [3710640481/10000000, -514278111/10000000, 348031953/10000000, 34132289/5000000, -39995653/10000000, -401485007/2500000, 85440197/2000000, -87448457/5000000, -891974093/5000000]
+-
+-private def row6 : Row := CertificateRows.weightedRows weights6 [CertificateRows.normRow.scale (1162455109/10000000)]
++def weights6 : List ℚ := [3710640481/10000000, -514278111/10000000, 348031953/10000000, 34132289/5000000, -39995653/10000000, -401485007/2500000, 85440197/2000000, -87448457/5000000, -891974093/5000000]
++
++def row6 : Row := CertificateRows.weightedRows weights6 [CertificateRows.normRow.scale (1162455109/10000000)]
+ 
+ def case6 : MixedCertificate :=
+   ⟨weights6,
+@@ -166,9 +166,9 @@
+ theorem case6_verified : case6.verify = true := by verify_interval case6_combined
+ 
+ /-- The certificate for `18/25 ≤ s ≤ 77/100`. -/
+-private def weights7 : List ℚ := [255245667/2000000, -68268063/2000000, 29860379/2500000, 8276293/2500000, 17502027/10000000, -544663403/10000000, 361764059/10000000, -27741657/2500000, -124422741/2000000]
+-
+-private def row7 : Row := CertificateRows.weightedRows weights7 [CertificateRows.normRow.scale (661684677/10000000)]
++def weights7 : List ℚ := [255245667/2000000, -68268063/2000000, 29860379/2500000, 8276293/2500000, 17502027/10000000, -544663403/10000000, 361764059/10000000, -27741657/2500000, -124422741/2000000]
++
++def row7 : Row := CertificateRows.weightedRows weights7 [CertificateRows.normRow.scale (661684677/10000000)]
+ 
+ def case7 : MixedCertificate :=
+   ⟨weights7,
+@@ -186,9 +186,9 @@
+ theorem case7_verified : case7.verify = true := by verify_interval case7_combined
+ 
+ /-- The certificate for `77/100 ≤ s ≤ 81/100`. -/
+-private def weights8 : List ℚ := [67934329/2000000, -17757263/1000000, 1980443/625000, 6525493/5000000, 4452377/2500000, -14022667/1000000, 204222227/10000000, -6141163/1250000, -42515319/2500000]
+-
+-private def row8 : Row := CertificateRows.weightedRows weights8 [CertificateRows.normRow.scale (160048531/5000000)]
++def weights8 : List ℚ := [67934329/2000000, -17757263/1000000, 1980443/625000, 6525493/5000000, 4452377/2500000, -14022667/1000000, 204222227/10000000, -6141163/1250000, -42515319/2500000]
++
++def row8 : Row := CertificateRows.weightedRows weights8 [CertificateRows.normRow.scale (160048531/5000000)]
+ 
+ def case8 : MixedCertificate :=
+   ⟨weights8,
+@@ -206,9 +206,9 @@
+ theorem case8_verified : case8.verify = true := by verify_interval case8_combined
+ 
+ /-- The certificate for `81/100 ≤ s ≤ 1`. -/
+-private def weights9 : List ℚ := [-50736707/10000000, -19213429/2000000, -341769/200000, 5225551/10000000, 8378231/5000000, 2444669/2000000, 64055001/5000000, -180609/78125, 0]
+-
+-private def row9 : Row := CertificateRows.weightedRows weights9 [CertificateRows.normRow.scale (96230247/5000000)]
++def weights9 : List ℚ := [-50736707/10000000, -19213429/2000000, -341769/200000, 5225551/10000000, 8378231/5000000, 2444669/2000000, 64055001/5000000, -180609/78125, 0]
++
++def row9 : Row := CertificateRows.weightedRows weights9 [CertificateRows.normRow.scale (96230247/5000000)]
+ 
+ def case9 : MixedCertificate :=
+   ⟨weights9,
