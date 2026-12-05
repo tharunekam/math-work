@@ -1,0 +1,147 @@
+name: Diagnose the registered W390 proof on native macOS arm64
+'on':
+  workflow_dispatch: {}
+  push:
+    branches: ['research/math-fleet/w390']
+    paths:
+      - '.github/workflows/w390-arm64.yml'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/candidate-binding.json'
+permissions:
+  contents: read
+concurrency:
+  group: w390-arm64-registered
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 85
+    env:
+      CHECKER_REF: 72b0f97d0723ed9afd3ead352e4435c33091d7d7
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      ITEM: proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean
+      SOURCE: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CHECKER_REF }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.lean
+            /reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the Lean installation, inputs and assembled source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results checker/proofs
+          test "$(uname -m)" = arm64
+          # The deployed checker invokes GNU timeout and sha256sum by name.
+          gnu="$(brew --prefix coreutils)/libexec/gnubin"
+          test -x "$gnu/timeout"
+          export PATH="$gnu:$PATH"
+          echo "$gnu" >> "$GITHUB_PATH"
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_REF"
+          test "$(git -C checker rev-parse HEAD:reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.lean)" = 150353c688c29e9b982a757a21896730c6c98c3d
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -er .meta.upstreamCommit checker/data/catalog.json)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum --check
+          python3 -I "worker/$SOURCE/assemble.py" --source "worker/$SOURCE" --destination checker > results/assembly.json
+          cmp "worker/$SOURCE/candidate-binding.json" results/assembly.json
+          (cd checker && python3 -I tools/lint.py "$ITEM" data/catalog.json) | tee results/lint.json
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$bin" >> "$GITHUB_PATH"
+      - name: Restore the pinned mathematical dependencies
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name revision; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
+          done < ../results/packages.tsv
+      - name: Run the unchanged upstream theorem and axiom checker
+        working-directory: checker
+        shell: bash
+        env:
+          OMA_FC: ${{ github.workspace }}/formal
+          LEAN_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          hook="$RUNNER_TEMP/w390-diagnostics.bash"
+          cat > "$hook" <<'BASH'
+          unset BASH_ENV
+          w390_retain_messages() {
+            local rc=$?
+            trap - EXIT
+            if [ "${MSGS+x}" = x ]; then printf '%s\n' "$MSGS" > "$GITHUB_WORKSPACE/results/lean-messages.jsonl"; fi
+            if [ "${LOG+x}" = x ]; then printf '%s\n' "$LOG" > "$GITHUB_WORKSPACE/results/lean-diagnostics.log"; fi
+            exit "$rc"
+          }
+          trap w390_retain_messages EXIT
+          BASH
+          set +e
+          env BASH_ENV="$hook" bash tools/check.sh "$ITEM" "$results/verdict.json" 2>&1 | tee "$results/check.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "$rc" > "$results/exit-code.txt"
+          [ ! -f "$results/lean-diagnostics.log" ] || head -n 400 "$results/lean-diagnostics.log"
+          python3 -I - "$rc" <<'PY'
+          import hashlib, json, os, platform, sys
+          from pathlib import Path
+          out = Path(os.environ["GITHUB_WORKSPACE"]) / "results"
+          path = Path(os.environ["ITEM"])
+          receipt = {"worker": os.environ["GITHUB_SHA"], "checker": os.environ["CHECKER_REF"],
+                     "formal": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
+                     "lean": (out/"lean-version.txt").read_text().strip(), "platform": platform.platform(),
+                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "bytes": path.stat().st_size,
+                     "command": ["bash", "tools/check.sh", str(path), str(out/"verdict.json")],
+                     "exit_code": int(sys.argv[1]), "verdict": json.loads((out/"verdict.json").read_text())}
+          (out/"receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+"\n")
+          print(json.dumps(receipt, ensure_ascii=False))
+          if receipt["sha256"] != json.loads((out/"assembly.json").read_text())["sha256"]:
+              raise SystemExit("Checked source differs from registered assembly")
+          if receipt["exit_code"] or receipt["verdict"].get("verdict") != "accepted":
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w390-arm64-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
+          if-no-files-found: error
