@@ -64,7 +64,7 @@ jobs:
           cp "evidence/$RESEARCH/ConditionedSelection.lean" stage/
           printf '%s  %s\n' 0c59179f18c10267118ef60014ea00e75529b4499f6bc403817da99fcfcb003b stage/ConditionedSelection.lean | sha256sum --check
           cp "evidence/$RESEARCH/checkpoints/endpoint_weight_trade/EndpointWeightTrade.lean" stage/
-          for module in InteractionTrade PaleyInteraction HitterIsolation AbstractIsolation CliqueRealizability TwoRow; do
+          for module in InteractionTrade PaleyInteraction HitterIsolation AbstractIsolation CliqueRealizability TwoRow InteractionRank TriangleIsolation TriangleSharpness; do
             cp "evidence/$RESEARCH/checkpoints/interaction_trade/$module.lean" stage/
           done
           printf '%s  %s\n' 69eb6126db0a175f54b4f768bd8c413cd1119aaa4bff7de024d2cd0a5d53c1f6 stage/Support.lean | sha256sum --check
@@ -98,12 +98,12 @@ jobs:
             -v "$PWD/stage:/src:ro" -v "$RUNNER_TEMP/w16-ramsey-out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
             -e LEAN_PATH="/out:$lean_path" -w "$PWD/formal" w16-ramsey-rootfs:local \
-            bash -c 'set +e; for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort HornClosure OneColorSelection PrioritySelection ConditionedSelection EndpointWeightTrade InteractionTrade PaleyInteraction HitterIsolation AbstractIsolation CliqueRealizability TwoRow; do
+            bash -c 'set +e; for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort HornClosure OneColorSelection PrioritySelection ConditionedSelection EndpointWeightTrade InteractionTrade PaleyInteraction HitterIsolation AbstractIsolation CliqueRealizability TwoRow InteractionRank TriangleIsolation TriangleSharpness; do
               lean -j1 -DwarningAsError=true --json --root=/src -o "/out/$mod.olean" "/src/$mod.lean" > "/out/$mod.log" 2>&1
               code=$?; printf "%s\n" "$code" > "/out/$mod.exit"
             done' > results/compile-console.log 2>&1 || rc=$?
           printf '%s\n' "$rc" > results/runner.exit
-          for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort HornClosure OneColorSelection PrioritySelection ConditionedSelection EndpointWeightTrade InteractionTrade PaleyInteraction HitterIsolation AbstractIsolation CliqueRealizability TwoRow; do
+          for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort HornClosure OneColorSelection PrioritySelection ConditionedSelection EndpointWeightTrade InteractionTrade PaleyInteraction HitterIsolation AbstractIsolation CliqueRealizability TwoRow InteractionRank TriangleIsolation TriangleSharpness; do
             cp "$RUNNER_TEMP/w16-ramsey-out/$mod.log" "$RUNNER_TEMP/w16-ramsey-out/$mod.exit" results/ || true
           done
           python3 - <<'PY'
@@ -111,7 +111,7 @@ jobs:
           out=pathlib.Path('results')
           allowed={'propext','Classical.choice','Quot.sound'}
           result={'kind':'development_helper_check','parent_complete':False,'official_checker_run':False,'modules':{}}
-          for mod,count in [('Support',None),('JointWitnessHall',1),('InterfaceCore',6),('ShortCore',6),('ShortDeficiency',3),('MixedCoreCapacity',5),('ForestShort',3),('BipartiteShort',6),('HornClosure',7),('OneColorSelection',4),('PrioritySelection',3),('ConditionedSelection',9),('EndpointWeightTrade',7),('InteractionTrade',5),('PaleyInteraction',4),('HitterIsolation',1),('AbstractIsolation',4),('CliqueRealizability',4),('TwoRow',7)]:
+          for mod,count in [('Support',None),('JointWitnessHall',1),('InterfaceCore',6),('ShortCore',6),('ShortDeficiency',3),('MixedCoreCapacity',5),('ForestShort',3),('BipartiteShort',6),('HornClosure',7),('OneColorSelection',4),('PrioritySelection',3),('ConditionedSelection',9),('EndpointWeightTrade',7),('InteractionTrade',5),('PaleyInteraction',4),('HitterIsolation',1),('AbstractIsolation',4),('CliqueRealizability',4),('TwoRow',7),('InteractionRank',5),('TriangleIsolation',1),('TriangleSharpness',8)]:
               src=pathlib.Path('stage',mod+'.lean')
               log=out/(mod+'.log')
               code=out/(mod+'.exit')
