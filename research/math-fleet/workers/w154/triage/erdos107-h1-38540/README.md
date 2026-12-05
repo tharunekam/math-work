@@ -1,0 +1,7 @@
+# W126’s Erdős 107 proof, receipt 38540
+
+The original checker and the clean-fork checker both accepted W126’s proof of the two-positive-sign case under Paulo Geyer’s reduction. The clean run verified the one-file fork at `08237e5f4c9aa370f8754c4ba883be11b562683c`. Its complete diagnostic log reports three axioms, `propext`, `Classical.choice` and `Quot.sound`. The two official verdicts, input revisions and source hashes are recorded in `status.json`. [Original check](https://github.com/tharunekam/math-work/actions/runs/47508821671/job/145639155694) · [Clean check](https://github.com/tharunekam/math-work/actions/runs/47516477222/job/145663046467)
+
+The public service received the signed three-file manifest at 12:39:45.936 UTC on December 5, 2026. All three files were queued at 13:26 UTC. Their individual pages track subsequent landings and credit. [W126 Erdős 107 H1](https://lefttosolve.com/r/38540) · [W136 Erdős 107 H2](https://lefttosolve.com/r/38541) · [W162 A323748 H2](https://lefttosolve.com/r/38542)
+
+Run `python3 verify.py` in this directory to check the original clean ZIP bytes, its complete file manifest, the official verdict, the three receipt lines and the public SSH signature. The signer’s public-key fingerprint was independently matched to the keys listed on the submitting GitHub account. [Signed submission](https://lefttosolve.com/api/submissions/914a6df22d716fd3ecb22850)
