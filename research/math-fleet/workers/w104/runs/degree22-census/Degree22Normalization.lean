@@ -7,6 +7,8 @@ namespace MathFleet.W104.Degree22Normalization
 
 open OMA.S_oeis_a401119 MathFleet.W23.A401119
 
+set_option maxHeartbeats 10000000
+
 /-- Rotate any canonical admissible exponent so its restriction to degree 11 is
 the chosen binary necklace representative, keeping its degree-22 orbit and uniformity. -/
 theorem normalize_slot {d : ℕ} (hd : 1 ≤ d) (_hdmax : d ≤ 4194302)
@@ -26,7 +28,7 @@ theorem normalize_slot {d : ℕ} (hd : 1 ≤ d) (_hdmax : d ≤ 4194302)
   have hu0 : u ≠ 0 := by
     intro hz
     rw [hz, Nat.gcd_zero_left] at hu
-    contradiction
+    exact (by decide : (4194303 : ℕ) ≠ 1) hu
   have hres : u % 2047 = BaseEleven.representative (d % 2047) :=
     shift_restriction d k
   have hseed : u % 2047 ∈ BaseEleven.survivors := by
