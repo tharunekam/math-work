@@ -50,7 +50,8 @@ theorem quotient_and_step_unique (σ : K →+* K) (inj : Function.Injective σ)
   rw [same_ratio] at step
   have hn : σ (x' / d') + x' / d' + 1 ≠ 0 := by
     intro h
-    simp [h] at step'
+    rw [h, mul_zero] at step'
+    exact (neg_ne_zero.mpr one_ne_zero) step'.symm
   have h : (σ d - σ d') * (σ (x' / d') + x' / d' + 1) = 0 := by
     linear_combination step - step'
   exact ⟨same_ratio, inj (sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_right hn))⟩
