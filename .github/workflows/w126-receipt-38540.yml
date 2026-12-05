@@ -1,0 +1,54 @@
+name: Authenticate W126 receipt 38540 and the second official checker archive
+on:
+  push:
+    branches: [research/math-fleet/w126]
+    paths:
+      - .github/workflows/w126-receipt-38540.yml
+      - research/math-fleet/workers/w126/delivery/verify-38540.py
+permissions:
+  contents: write
+  actions: read
+jobs:
+  authenticate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w126
+      - name: Fetch the original Actions archive and verify the public signature
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-out
+          gh api '/repos/tharunekam/math-work/actions/artifacts/15933593777/zip' > evidence-out/original.zip
+          python3 research/math-fleet/workers/w126/delivery/verify-38540.py
+      - name: Keep the immutable evidence even if an external service is unavailable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w126-receipt-38540-${{ github.run_id }}
+          path: evidence-out/
+          if-no-files-found: error
+      - name: Checkpoint the authenticated proof archive and signed submission
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w126
+          dest=research/math-fleet/workers/w126/verification/clean-fork-47516477222/receipt-38540
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin "refs/heads/$branch"
+            git reset --hard FETCH_HEAD
+            mkdir -p "$dest"
+            for file in original.zip archive.json manifest signature allowed-signers public-submission.json verified.json; do
+              if test -f "$dest/$file"; then cmp "$dest/$file" "evidence-out/$file"; else cp "evidence-out/$file" "$dest/$file"; fi
+            done
+            git add -- "$dest"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Erdos107 W126: authenticate receipt 38540 signature and retain the original clean-fork checker ZIP (0 sorry)'
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+          done
+          exit 1
