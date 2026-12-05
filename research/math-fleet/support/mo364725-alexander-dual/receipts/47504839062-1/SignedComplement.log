@@ -1,0 +1,12 @@
+SignedComplement.lean:89:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Finset.erase ?t ?v)ᶜ
+in the target expression
+  weight tᶜ * (sgn (insert v tᶜ) v * c (insert v tᶜ)) = sgn t v * (fun t => weight tᶜ * c tᶜ) (Finset.erase t v)
+
+m : ℕ
+c : Face m → ℤ
+t : Face m
+back : Finset.univ \ tᶜ = t
+v : Fin m
+hv : v ∈ t
+⊢ weight tᶜ * (sgn (insert v tᶜ) v * c (insert v tᶜ)) = sgn t v * (fun t => weight tᶜ * c tᶜ) (Finset.erase t v)
