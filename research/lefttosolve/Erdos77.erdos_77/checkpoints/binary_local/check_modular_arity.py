@@ -14,7 +14,7 @@ MODULES = {
     "ErdosFirstMomentFinite": 3,
     "ErdosFirstMomentAnalytic": 3,
     "ErdosFirstMomentLinear": 4,
-    "ErdosFirstMomentSharp": 3,
+    "ErdosFirstMomentSharp": 5,
     "RamseyTwinTree": 4,
     "RamseyTwinRefine": 4,
     "RamseyTwinForest": 4,

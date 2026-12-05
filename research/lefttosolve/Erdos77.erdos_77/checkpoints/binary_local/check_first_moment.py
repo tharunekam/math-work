@@ -13,8 +13,10 @@ MODULES = {
     "ErdosFirstMomentFinite": 3,
     "ErdosFirstMomentAnalytic": 3,
     "ErdosFirstMomentLinear": 4,
-    "ErdosFirstMomentSharp": 3,
-    "ErdosFirstMomentCluster": 3
+    "ErdosFirstMomentSharp": 5,
+    "ErdosFirstMomentCluster": 3,
+    "ErdosRamseyModel": 4,
+    "ErdosAlteration": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

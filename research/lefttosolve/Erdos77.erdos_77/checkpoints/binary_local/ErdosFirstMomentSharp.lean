@@ -20,6 +20,20 @@ private theorem pair_and_diagonal (k : ℕ) : k+2*k.choose 2=k*k := by
     rw [Nat.choose_succ_succ k 1,Nat.choose_one_right,Nat.mul_add,Nat.succ_mul,Nat.mul_succ]
     omega
 
+theorem exp_factorial_power (k : ℕ) : (k:ℝ)^k≤(Real.exp 1)^k*(k.factorial:ℝ) := by
+  have a:=Real.pow_div_factorial_le_exp (Nat.cast_nonneg k) k
+  have b := (div_le_iff₀ (by exact_mod_cast Nat.factorial_pos k : (0:ℝ)<k.factorial)).mp a
+  rwa [Real.exp_one_pow]
+
+theorem sqrt_two_square_index (k : ℕ) :
+    ((Real.sqrt 2)^k)^k=(Real.sqrt 2)^k*2^(k.choose 2) := by
+  let q:=Real.sqrt 2
+  calc
+    (q^k)^k=q^(k*k) := (pow_mul _ _ _).symm
+    _ = q^(k+2*k.choose 2) := congrArg (fun j : ℕ => q^j) (pair_and_diagonal k).symm
+    _ = q^k*(q^2)^(k.choose 2) := by rw [pow_add,pow_mul]
+    _ = q^k*2^(k.choose 2) := by rw [show q^2=2 from Real.sq_sqrt (by norm_num)]
+
 /-- Failure of the first-moment test at the exact Ramsey threshold,
 with the falling factorial bounded by the ordinary kth power. -/
 theorem factorial_entropy (k : ℕ) (hk : 2≤k) :
@@ -41,10 +55,7 @@ theorem erdos_power_prefactor (k : ℕ) (hk : 2≤k) :
   let R:ℝ:=SimpleGraph.diagonalRamsey k
   let q:=Real.sqrt 2
   have q0 : 0<q := by dsimp [q];positivity
-  have factorial : (k:ℝ)^k≤(Real.exp 1)^k*(k.factorial:ℝ) := by
-    have a:=Real.pow_div_factorial_le_exp (Nat.cast_nonneg k) k
-    have b := (div_le_iff₀ (by exact_mod_cast Nat.factorial_pos k : (0:ℝ)<k.factorial)).mp a
-    rwa [Real.exp_one_pow]
+  have factorial:=exp_factorial_power k
   have count : (k.factorial:ℝ)*(2:ℝ)^(k.choose 2)≤2*R^k := by
     exact_mod_cast factorial_entropy k hk
   have combined : (2:ℝ)^(k.choose 2)*(k:ℝ)^k≤2*((Real.exp 1)*R)^k :=
@@ -54,11 +65,7 @@ theorem erdos_power_prefactor (k : ℕ) (hk : 2≤k) :
       _ = (Real.exp 1)^k*((k.factorial:ℝ)*2^(k.choose 2)) := by ring
       _ ≤ (Real.exp 1)^k*(2*R^k) := mul_le_mul_of_nonneg_left count (by positivity)
       _ = 2*(Real.exp 1*R)^k := by rw [mul_pow];ring
-  have pp : (q^k)^k=q^k*2^(k.choose 2) := calc
-    (q^k)^k=q^(k*k) := (pow_mul _ _ _).symm
-    _ = q^(k+2*k.choose 2) := congrArg (fun j : ℕ => q^j) (pair_and_diagonal k).symm
-    _ = q^k*(q^2)^(k.choose 2) := by rw [pow_add,pow_mul]
-    _ = q^k*2^(k.choose 2) := by rw [show q^2=2 from Real.sq_sqrt (by norm_num)]
+  have pp : (q^k)^k=q^k*2^(k.choose 2) := sqrt_two_square_index k
   calc
     ((k:ℝ)*q^k)^k = q^k*(2^(k.choose 2)*(k:ℝ)^k) := by rw [mul_pow,pp];ring
     _ ≤ q^k*(2*(Real.exp 1*R)^k) := mul_le_mul_of_nonneg_left combined (by positivity)
@@ -93,6 +100,8 @@ theorem erdos_eventual_prefactor (c : ℝ) (positive : 0<c) (small : c<1) :
 
 end Erdos77FirstMoment
 
+#print axioms Erdos77FirstMoment.exp_factorial_power
+#print axioms Erdos77FirstMoment.sqrt_two_square_index
 #print axioms Erdos77FirstMoment.factorial_entropy
 #print axioms Erdos77FirstMoment.erdos_power_prefactor
 #print axioms Erdos77FirstMoment.erdos_eventual_prefactor
