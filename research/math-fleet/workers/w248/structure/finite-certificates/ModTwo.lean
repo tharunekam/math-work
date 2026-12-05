@@ -87,7 +87,9 @@ theorem peak : (∀ d < 1, count d ≤ count (d+1)) ∧ (∀ d ≥ 1, count (d+1
     match d with
     | 0 => omega
     | 1 | 2 | 3 => decide
-    | k+4 => rw [extinct (by omega : 4 ≤ k+4+1), extinct (by omega : 4 ≤ k+4)]
+    | k+4 =>
+      rw [extinct (by omega : 4 ≤ k+4+1), extinct (by omega : 4 ≤ k+4)]
+      exact Nat.le_refl 0
 
 #print axioms complete
 #print axioms matrix_edges
