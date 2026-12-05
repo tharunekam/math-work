@@ -1,0 +1,37 @@
+{
+  "source_sha256": {
+    "MathFleet/W406/ProofSort.lean": "81ae8d04c19768fc00ef03097fbf7857d5f65aba7a5f02aecf3baaca2b67fef6",
+    "MathFleet/W406/PositiveNat.lean": "061cefd6c148285409f4d8c49ff52e58fd47891c51a2f8343be012ef45c521ae",
+    "MathFleet/W406/CatalogueCore.lean": "87d7ed38b40dc39f0e5ad98839e64763604585d89c6f0761f5bf37b5125645a8",
+    "Replay.lean": "bc9dac3a4c9203b996ccfe05aba9675862ee7dfef41ba3b7f9d9124e32382bdf",
+    "positive-src/stream_table.py": "b5cb8fefe0a26e4b08cc8fe2d945598ca5f81752dc793f2b66f5d6a2a6b243a9",
+    "positive-src/catalogue.py": "80fe254b9bf17ccc02136a8d9d55e2b2d5d5454a07e499e5e96f27f2760488c4",
+    "table.txt": "8d3604e0d3e301a1c74b14b41b93c622ff77ea33b8d49b9d5e84cfe9513f7463"
+  },
+  "stdout": "Lean accepted 3973 ordered positive or terminal rows.\n",
+  "exit_status": 0,
+  "working_directory": "/workspace/scratch/6a9c5f33a3f9/w101-mini",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "worker_module_commit": "529b1226143edebb9519ae4192e35a5803e28f88",
+  "w114_commit": "65636a5254d440b7e5af90fe02a3531c0cb5b653",
+  "inputs": {
+    "root_blob": "ba21e52a2d5c7a0ef4aee9cd9ae2134de20438b9",
+    "positive_catalogue_blob": "7942d5a1596d940563df5e39507669be70f31721"
+  },
+  "commands": [
+    "python3 positive-src/stream_table.py evidence table.txt",
+    "lean -j1 -M 850 -DwarningAsError=true --root=$PWD -o MathFleet/W406/ProofSort.olean MathFleet/W406/ProofSort.lean",
+    "lean -j1 -M 850 -DwarningAsError=true --root=$PWD -o MathFleet/W406/PositiveNat.olean MathFleet/W406/PositiveNat.lean",
+    "lean -j1 -M 850 -DwarningAsError=true --root=$PWD -o MathFleet/W406/CatalogueCore.olean MathFleet/W406/CatalogueCore.lean",
+    "LEAN_PATH=$PWD lean -j1 -M 900 -DwarningAsError=true --run Replay.lean table.txt"
+  ],
+  "rows": {
+    "total": 3973,
+    "initial": 1,
+    "interior_priced": 3267,
+    "interior_terminal": 705,
+    "exact_ordered_edges": 8935
+  },
+  "scope": "All rows, strict budgets, arithmetic filters and exact ordered child lists executed successfully in Lean's interpreter. The ProofSort, PositiveNat and CatalogueCore module builds also exited zero. Per-row kernel theorem and axiom checks are tracked independently."
+}
