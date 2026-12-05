@@ -37,7 +37,7 @@ theorem represents {q : ℚ} (even : Even (padicValRat 2 q)) (residue : UnitOneM
     _ = ((w.num : ℚ)/(w.den : ℚ))*((2 : ℚ)^k)^2 :=
       congrArg (fun v : ℚ => v*((2 : ℚ)^k)^2) w.num_div_den.symm
     _ = ((w.num : ℚ)*(w.den : ℚ))*((2 : ℚ)^k/(w.den : ℚ))^2 := by
-      field_simp [den] <;> ring
+      field_simp [den]
     _ = _ := by rw [coeffQ]
 
 end Erdos132.RationalOneModFour
