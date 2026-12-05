@@ -1,0 +1,51 @@
+name: Preserve signed W117 proof receipts and compiled objects
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/kernel-results/archived-source-selection.json']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Authenticate the three signed result archives and store immutable Git blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import base64, hashlib, io, json, os, pathlib, subprocess, tempfile, urllib.request, zipfile
+          repo='tharunekam/math-work'
+          assert os.environ['GITHUB_REPOSITORY']==repo
+          expected=json.loads('[{"name":"sharp231-original","id":15948164899,"run":47544322693,"bytes":386244,"sha256":"772f9428f3446a042b61f6fbd54c4ff781c9ea089375cd27c01903651a7695c4"},{"name":"sharp62-true","id":15946625115,"run":47539247604,"bytes":170566,"sha256":"9b1688afd7c45382a2f82cefdaf196fd371d3ce606d0cc5d7f7b18452878e79f"},{"name":"sharp83-geometry-and-229-witness","id":15947567798,"run":47543640816,"bytes":3377438,"sha256":"ac4e1c7ef81f5b196f37b719a54786fa7399d5231677ca0aaf48761206968b86"}]')
+          records=[]
+          for artefact in expected:
+              path=f'/repos/{repo}/actions/artifacts/{artefact["id"]}'
+              info=json.loads(subprocess.check_output(['gh','api',path]))
+              assert info['workflow_run']['id']==artefact['run']
+              assert info['digest']=='sha256:'+artefact['sha256'] and info['size_in_bytes']==artefact['bytes']
+              data=subprocess.check_output(['gh','api',path+'/zip'])
+              assert hashlib.sha256(data).hexdigest()==artefact['sha256'] and len(data)==artefact['bytes']
+              record={**artefact,'parts':[],'entries':[]}
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  for name in z.namelist():
+                      if name.endswith('/'):continue
+                      body=z.read(name)
+                      record['entries'].append({'name':name,'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()})
+              for start in range(0,len(data),393216):
+                  part=data[start:start+393216];key=hashlib.sha1(b'blob '+str(len(part)).encode()+b'\0'+part).hexdigest()
+                  blob={'content':base64.b64encode(part).decode('ascii'),'encoding':'base64'}
+                  result=subprocess.run(['gh','api','--method','POST',f'/repos/{repo}/git/blobs','--input','-'],input=json.dumps(blob).encode('ascii'),stdout=subprocess.PIPE,check=True)
+                  assert json.loads(result.stdout)['sha']==key
+                  record['parts'].append({'index':len(record['parts']),'bytes':len(part),'sha':key})
+              records.append(record)
+              print('W117-ARCHIVE '+json.dumps(record,separators=(',',':')),flush=True)
+          pathlib.Path('archive-manifest.json').write_text(json.dumps(records,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: immutable-w117-proof-blobs
+          path: archive-manifest.json
