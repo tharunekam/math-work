@@ -6,6 +6,7 @@ import json
 import math
 from fractions import Fraction
 from pathlib import Path
+import re
 
 PRIM = 62423262560583236445063884922828353479917350883776658339787671187864303340718122976851763739386728349367658265960803748319242442708370014514271302946930727872656968737135830828274115079532598206619134320445
 EXPECTED = "7942d5a1596d940563df5e39507669be70f31721"
@@ -21,7 +22,26 @@ def composite(q):
         return any(q > a and pow(a, q-1, q) != 1 for a in (2, 3))
     return False
 
-def audit(raw):
+def hinted_classifier(source):
+    def array(name):
+        pattern = rf"private def {name} : Array ℕ := #\[(.*?)\]"
+        values = re.search(pattern,source,re.S).group(1)
+        return [int(x.strip(),0) for x in values.split(",") if x.strip()]
+    bins, bits_a, bits_b = map(array, ("w47FactorBins","w47BloomA","w47BloomB"))
+    assert (len(bins),len(bits_a),len(bits_b)) == (251,255,254)
+    def bit(table,mod,q):
+        k = q%mod
+        return (table[k//128] >> (k%128)) & 1
+    def test(q):
+        if q > 13 and any(q%f == 0 for f in (3,5,7,11,13)):
+            return True
+        g = math.gcd(q, PRIM*bins[q%251])
+        if 1 < g < q:
+            return True
+        return (q <= 1 or g == q or (bit(bits_a,32611,q) and bit(bits_b,32423,q))) and composite(q)
+    return test
+
+def audit(raw,comp=composite):
     assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() == EXPECTED
     counts = dict(nonterminal_rows=0, base_quantifier_triples=0, rational_comparisons=0,
                   initial_sequences=0, fast_doublings_visited=0, fast_composite_calls=0,
@@ -52,7 +72,7 @@ def audit(raw):
                         counts["rational_comparisons"] += 1
                         cheap = 2*M <= price*(q-1)
                         assert cheap == (Fraction(2,q-1) <= frac)
-                        assert cheap or composite(q), (st,q)
+                        assert cheap or comp(q), (st,q)
                 counts["initial_sequences"] += 1
                 v = v0
                 for _ in range(fuel):
@@ -66,7 +86,7 @@ def audit(raw):
                         break
                     if z <= q:
                         counts["fast_composite_calls"] += 1
-                        assert composite(q), (st,q)
+                        assert comp(q), (st,q)
                     v *= 2
     assert counts == {
         "nonterminal_rows":3267, "base_quantifier_triples":3456928,
@@ -79,5 +99,7 @@ def audit(raw):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("positive_jsonl_gz", type=Path)
+    p.add_argument("--zero-three", type=Path, help="Use the factor-bin and Bloom hints from the given Lean source")
     args = p.parse_args()
-    print(json.dumps(audit(args.positive_jsonl_gz.read_bytes()),indent=2,sort_keys=True))
+    check = hinted_classifier(args.zero_three.read_text()) if args.zero_three else composite
+    print(json.dumps(audit(args.positive_jsonl_gz.read_bytes(),check),indent=2,sort_keys=True))
