@@ -33,18 +33,20 @@ theorem shared_entry_is_common_endpoint {h : Coloring} {xs ys : List Point}
   · subst i
     left
     refine ⟨rfl, ?_⟩
-    by_contra jz
-    have lt := pos.1 0 j (by omega) jy
-    rw [← first, shared] at lt
-    exact Nat.lt_irrefl _ lt
+    by_cases jz : j = 0
+    · exact jz
+    · have lt := pos.1 0 j (by omega) jy
+      rw [← first, shared] at lt
+      exact (Nat.lt_irrefl _ lt).elim
   by_cases ilast : i + 1 = xs.length
   · right
     refine ⟨ilast, ?_⟩
-    by_contra jlast
-    have lt := pos.1 j (ys.length - 1) (by omega) (by omega)
-    have ii : xs.length - 1 = i := by omega
-    rw [← last, ii, shared] at lt
-    exact Nat.lt_irrefl _ lt
+    by_cases jlast : j + 1 = ys.length
+    · exact jlast
+    · have lt := pos.1 j (ys.length - 1) (by omega) (by omega)
+      have ii : xs.length - 1 = i := by omega
+      rw [← last, ii, shared] at lt
+      exact (Nat.lt_irrefl _ lt).elim
   by_cases jz : j = 0
   · subst j
     have lt := neg.1 0 i (by omega) ix
