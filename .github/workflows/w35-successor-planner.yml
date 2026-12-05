@@ -1,4 +1,4 @@
-name: W35 exact recovery lease release
+name: W35 exact recovery lease CAS
 on:
   push:
     branches: [research/math-fleet/w35-successor-planner]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 jobs:
-  release:
+  claim:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -14,7 +14,7 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: true
-      - name: Official planner and non-force Git CAS to release the exact recovered lease
+      - name: Official planner and non-force Git CAS for the exact expired lease
         shell: bash
         run: |
           set -euo pipefail
@@ -31,11 +31,10 @@ jobs:
           root = pathlib.Path("tools/agent_claims.py")
           assert git("hash-object", str(root)).decode().strip() == "64238cfd456f6017c3e78dbf0747b44ac0cb435d"
           target = "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1"
-          run_id = "w35-20261205t0047z-recovery"
+          run_id = "w35-20261205t0131z-reconcile"
           paths = {"agent-operations": "research/agent-operations/CONTROL.json", "math-fleet-control": "research/math-fleet/CONTROL.json"}
           worker_ref = "research/math-fleet/w35"
           expected_worker = "6b48bf775f8188d31aae118b2529ed4437dc5bb2"
-          checkpoint = {"commit":"eabe2f8d349f097393c0c309461c804d06ab52dc","path":"research/math-fleet/workers/w35/runs/w35-20261205t0047z-recovery/research/CHECKPOINT-26.md"}
           refs = list(paths) + [worker_ref]
           def live():
               return {line.split()[1].removeprefix("refs/heads/"): line.split()[0]
@@ -59,10 +58,10 @@ jobs:
               ob, state = snapshot(heads["agent-operations"], paths["agent-operations"], "ops.json")
               lb, _ = snapshot(heads["math-fleet-control"], paths["math-fleet-control"], "legacy.json")
               prior = state["tasks"]["lefttosolve:" + target]
-              if prior["run_id"] != run_id or prior["generation"] != 2 or prior["expires_at"] is None:
+              if prior["run_id"] != "w35-20261205t0047z-recovery" or prior["generation"] != 2:
                   print("W35_NO_WRITE previous owner/generation changed")
                   break
-              action = {"op":"release","track":"lefttosolve","task":target,"run_id":run_id,"generation":2,"checkpoint":checkpoint,
+              action = {"op":"claim","track":"lefttosolve","task":target,"run_id":run_id,
                         "now":now().isoformat().replace("+00:00","Z")}
               pathlib.Path("action.json").write_text(json.dumps(action))
               p = json.loads(subprocess.check_output(["python3", str(root), "--state", "ops.json",
@@ -71,11 +70,11 @@ jobs:
               if not p["changed"]:
                   print("W35_NO_WRITE", p["status"])
                   break
-              assert p["status"] == "release" and p["generation"] == 2 and p["run_id"] == run_id
+              assert p["status"] == "claim" and p["generation"] == 3 and p["run_id"] == run_id
               assert p["expected_head"] == heads["agent-operations"] and p["legacy_head"] == heads["math-fleet-control"]
               updated = json.loads(p["content"])
               old = state["tasks"]["lefttosolve:" + target]
-              old.update(checkpoint=checkpoint,expires_at=None)
+              old.update(run_id=run_id,generation=3,expires_at=p["expires_at"])
               state["revision"] += 1
               assert state == updated, "unexpected registry modification"
               if live() != heads:
@@ -88,7 +87,7 @@ jobs:
                   git("read-tree",heads["agent-operations"],env=env)
                   git("update-index","--cacheinfo","100644,"+blob+","+paths["agent-operations"],env=env)
                   tree = git("write-tree",env=env).decode().strip()
-              commit = git("commit-tree",tree,"-p",heads["agent-operations"],"-m","Release recovered W35 H1 generation 2 with checkpoint 26").decode().strip()
+              commit = git("commit-tree",tree,"-p",heads["agent-operations"],"-m","Recover exact W35 H1 lease at generation 3").decode().strip()
               if live() != heads:
                   print("W35_CAS_REPLAN refs advanced before push")
                   continue
@@ -99,15 +98,15 @@ jobs:
               observed = fetch()
               read_blob, read_state = snapshot(observed["agent-operations"],paths["agent-operations"],"readback.json")
               record = read_state["tasks"]["lefttosolve:" + target]
-              if (record["run_id"] == run_id and record["generation"] == 2 and
-                  record["expires_at"] is None and record["checkpoint"] == checkpoint):
+              if (record["run_id"] == run_id and record["generation"] == 3 and
+                  record["expires_at"] == p["expires_at"]):
                   assert result.returncode == 0 or observed["agent-operations"] == commit
                   assert observed[worker_ref] == expected_worker
-                  print("W35_RELEASE_READBACK",json.dumps({"commit":commit,"head":observed["agent-operations"],"blob":read_blob,"planned_blob":blob,"record":record},sort_keys=True))
+                  print("W35_CLAIM_READBACK",json.dumps({"commit":commit,"head":observed["agent-operations"],"blob":read_blob,"planned_blob":blob,"record":record},sort_keys=True))
                   break
               if result.returncode == 0:
-                  raise RuntimeError("successful push without exact release readback")
+                  raise RuntimeError("successful push without exact claim readback")
               print("W35_CAS_REPLAN push rejected, reconciled current owner")
           else:
-              raise RuntimeError("three guarded CAS attempts did not release; no forced updates")
+              raise RuntimeError("three guarded CAS attempts did not acquire; no forced updates")
           PY
