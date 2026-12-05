@@ -5,10 +5,10 @@
 // [a,S]x[d,S] and [a,b]x[c,d], for 0<a<b<S and 0<c<d<S. Reflection
 // realizes the other chirality. A group-wide mandatory-label intersection only
 // prunes impossible combinations; actual masks are required disjoint at all
-// five choices. The cutoff of 40 distinct solutions is explicit in the output.
+// five choices. The solution limit is explicit in the output.
 // Run with `node guillotine.mjs`. This exhausts guillotine dissections for one
 // or both square boards. A nonguillotine board can still tile successfully.
-function wholeWindmill(pieces, maximumSide, targetSides) {
+function wholeWindmill(pieces, maximumSide, targetSides, stopAt) {
   const queue = [];
   const seen = Array.from({length:maximumSide+1}, () => new Set());
   const edges = Array.from({length:maximumSide+1}, () => []);
@@ -77,7 +77,7 @@ function wholeWindmill(pieces, maximumSide, targetSides) {
     for(let v=0;v<5;v++){const [g,x,y]=groups[v];place(chosen[v],x,y,g.w,g.h,placements);}
     solutions.push({complement:labels.filter((k,i)=>!(mask & (1n<<BigInt(i)))),placements});return;
     }
-    nodes++;const g=groups[index][0];for(const i of g.items){const m=queue[i].mask;if(mask&m)continue;chosen[index]=i;assign(groups,index+1,mask|m);if(solutions.length>=40)return;}
+    nodes++;const g=groups[index][0];for(const i of g.items){const m=queue[i].mask;if(mask&m)continue;chosen[index]=i;assign(groups,index+1,mask|m);if(solutions.length>=stopAt)return;}
   }
   for(let b=1;b<side;b++)for(const lo of byWidth[b]){const c=lo.h;if(c>=side)continue;
     for(const ri of byWidth[side-b]){const d=ri.h;if(d<=c||d>=side||lo.must&ri.must)continue;const two=lo.must|ri.must;
@@ -85,22 +85,24 @@ function wholeWindmill(pieces, maximumSide, targetSides) {
         const to=byDim.get(key(side-a,side-d)),ce=byDim.get(key(b-a,d-c));if(!to||!ce)continue;geometry++;
         const three=two|le.must;if(to.must&three||ce.must&(three|to.must))continue;possible++;
         const groups=[[lo,0,0],[ri,b,0],[le,0,c],[to,a,d],[ce,a,c]].sort((u,v)=>u[0].items.length-v[0].items.length);
-        assign(groups,0,0n);if(solutions.length>=40)return {types:byDim.size,geometry,possible,nodes,solutions,complete:false};
+        assign(groups,0,0n);if(solutions.length>=stopAt)return {types:byDim.size,geometry,possible,nodes,solutions,complete:false};
       }
     }
   }
   return {types:byDim.size,geometry,possible,nodes,solutions,complete:true};
 }
 const pieces=Array.from({length:51},(_,i)=>[i+1,i+1,i+2]);
-const result=wholeWindmill(pieces,176,[]);
+const side=Number(process.argv[2]||176),stopAt=Number(process.argv[3]||40);
+if(!Number.isInteger(side)||side<1||!Number.isSafeInteger(stopAt)||stopAt<1)throw Error('expected positive SIDE and SOLUTION_LIMIT');
+const result=wholeWindmill(pieces,side,[],stopAt);
 for(const solution of result.solutions){
-  const cells=new Uint8Array(176*176), used=new Set();
+  const cells=new Uint8Array(side*side), used=new Set();
   for(const [k,x,y,w,h] of solution.placements){
     if(used.has(k)||Math.min(w,h)!==k||Math.max(w,h)!==k+1||
-        x<0||y<0||x+w>176||y+h>176)throw Error('bad placement');
+        x<0||y<0||x+w>side||y+h>side)throw Error('bad placement');
     used.add(k);
     for(let row=y;row<y+h;row++)for(let col=x;col<x+w;col++){
-      if(cells[176*row+col]++)throw Error('overlap');
+      if(cells[side*row+col]++)throw Error('overlap');
     }
   }
   if(cells.some(x=>x!==1))throw Error('uncovered cell');
