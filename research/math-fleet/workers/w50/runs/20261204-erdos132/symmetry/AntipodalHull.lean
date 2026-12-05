@@ -50,9 +50,9 @@ theorem endpoint_in_old_hull (S : Set E) {a o b : E} (ho : o ∈ convexHull ℝ 
     (mid : Wbtw ℝ b o a) (ha : a ∈ convexHull ℝ (insert b S)) : a ∈ convexHull ℝ S := by
   have nonempty : S.Nonempty := convexHull_nonempty_iff.mp ⟨o,ho⟩
   rw [convexHull_insert nonempty] at ha
-  obtain ⟨p,hp,q,hq,ha⟩ := mem_convexJoin.mp ha
-  obtain rfl : p = b := Set.mem_singleton_iff.mp hp
-  exact (convex_convexHull ℝ S).mem_of_wbtw ((mem_segment_iff_wbtw.mp ha).trans_left_right mid) ho hq
+  obtain ⟨p,hp,q,hq,hseg⟩ := mem_convexJoin.mp ha
+  rw [Set.mem_singleton_iff.mp hp] at hseg
+  exact (convex_convexHull ℝ S).mem_of_wbtw ((mem_segment_iff_wbtw.mp hseg).trans_left_right mid) ho hq
 
 end Erdos132.AntipodalHull
 
