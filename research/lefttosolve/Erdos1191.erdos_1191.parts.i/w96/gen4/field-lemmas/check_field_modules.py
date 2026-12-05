@@ -1,0 +1,91 @@
+"""Compile the selected pinned modules, saving a receipt before and after each file."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+
+def run(command, limit):
+    start = time.monotonic()
+    try:
+        proc = subprocess.run(command, text=True, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, timeout=limit)
+        code, output = proc.returncode, proc.stdout
+    except subprocess.TimeoutExpired as exc:
+        raw = exc.stdout or b""
+        code, output = 124, raw if isinstance(raw, str) else raw.decode(errors="replace")
+    return {"exit": code, "seconds": round(time.monotonic() - start, 2), "output": output}
+
+
+def axioms_clean(output, names):
+    lines = output.strip().splitlines()
+    if len(lines) != len(names):
+        return False
+    for line, name in zip(lines, names):
+        if line == f"'{name}' does not depend on any axioms":
+            continue
+        m = re.fullmatch(re.escape(f"'{name}' depends on axioms: ") + r"\[([^\]]*)\]", line)
+        if not m or not set(m[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
+            return False
+    return True
+
+
+def main():
+    sources, results = (Path(s).resolve() for s in sys.argv[1:])
+    manifest = json.loads((sources / "helpers.json").read_text())
+    results.mkdir(exist_ok=True)
+    objects = Path("FieldObjects")
+    objects.mkdir(exist_ok=True)
+    report = {"commit": os.environ["GITHUB_SHA"], "formal": os.environ["FORMAL"],
+              "mathlib": os.environ["MATHLIB"], "lean": run(["lean", "--version"], 30), "files": {}}
+    def save():
+        tmp = results / "receipt.tmp"
+        tmp.write_text(json.dumps(report, indent=2) + "\n")
+        tmp.replace(results / "field-receipt.json")
+    save()
+    env = dict(os.environ)
+    init = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], text=True, check=True,
+                          stdout=subprocess.PIPE)
+    env["LEAN_PATH"] = str(objects.resolve()) + ":" + init.stdout.strip()
+    os.environ["LEAN_PATH"] = env["LEAN_PATH"]
+    external = set()
+    for filename in manifest:
+        for line in (sources / filename).read_text().splitlines():
+            if line.startswith("import ") and line[7:] + ".lean" not in manifest:
+                external.add(line)
+    Path("FieldWarm.lean").write_text("\n".join(sorted(external)) + "\n")
+    report["warm"] = run(["lake", "lean", "FieldWarm.lean"], 480)
+    save()
+    if report["warm"]["exit"]:
+        return 1
+    for filename, names in manifest.items():
+        source = sources / filename
+        module = source.stem
+        row = {"sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "status": "compiling"}
+        report["files"][filename] = row
+        save()
+        shutil.copyfile(source, filename)
+        row["compile"] = run(["lean", "-o", str(objects / (module + ".olean")), filename], 1200)
+        if row["compile"]["exit"] == 0:
+            Path("FieldAudit.lean").write_text("import " + module + "\n\n" +
+                "".join("#print axioms _root_." + n + "\n" for n in names))
+            row["audit"] = run(["lean", "FieldAudit.lean"], 120)
+            row["passed"] = (not row["compile"]["output"].strip() and row["audit"]["exit"] == 0
+                             and axioms_clean(row["audit"]["output"], names))
+        else:
+            row["passed"] = False
+        row["status"] = "passed" if row["passed"] else "failed"
+        save()
+        print(filename, row["status"], row["compile"]["output"], flush=True)
+        if not row["passed"]:
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

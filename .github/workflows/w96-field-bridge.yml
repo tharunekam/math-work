@@ -1,0 +1,24 @@
+name: W96 affine field certificate
+'on':
+  push:
+    branches: ['research/math-fleet/w96']
+    paths:
+      - '.github/workflows/w96-field-bridge.yml'
+      - '.github/workflows/w96-field-bridge-packet.yml'
+      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/field-lemmas/**'
+permissions:
+  contents: read
+jobs:
+  control:
+    uses: ./.github/workflows/w96-field-bridge-packet.yml
+    with:
+      packet: Control
+  packets:
+    needs: control
+    strategy:
+      fail-fast: false
+      matrix:
+        packet: [H10, H15]
+    uses: ./.github/workflows/w96-field-bridge-packet.yml
+    with:
+      packet: ${{ matrix.packet }}
