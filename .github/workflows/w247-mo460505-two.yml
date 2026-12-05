@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Bind the retained source to its checked physical witness
         shell: bash
         run: |
@@ -55,7 +55,7 @@ jobs:
               assert set(re.findall(r"[\w.]+",group)) <= {"propext","Quot.sound","Classical.choice"}, group
           PY
           (cd packet && sha256sum Certified.lean kernel.stdout kernel.stderr witness.json > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: w247-two-129-kernel
