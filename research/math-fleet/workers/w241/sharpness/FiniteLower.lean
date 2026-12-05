@@ -57,14 +57,18 @@ theorem list_of_even_set {bits bound : Nat}
   have image : xs.toFinset = s.image Fin.val := by
     ext n
     simpa only [List.mem_toFinset, Finset.mem_image] using lookup n
-  have nodup : xs.Nodup := List.Nodup.sublist sub (by simp [points])
+  have nodup : xs.Nodup := List.Nodup.sublist sub (by
+    first
+    | exact List.nodup_range
+    | exact List.nodup_range 16
+    | exact List.Pairwise.imp (fun h => Nat.ne_of_lt h) List.pairwise_lt_range)
   have six : xs.length = 6 := by
     rw [← List.toFinset_card_of_nodup nodup, image,
       Finset.card_image_of_injective s (fun _ _ eq => Fin.ext eq), count]
   refine ⟨xs, sub, six, ?_, ?_⟩
   · apply List.all_eq_true.mpr
-    intro q hq
-    obtain ⟨sq, n⟩ := choices_sound hq
+    intro quad selected
+    obtain ⟨sq, n⟩ := choices_sound selected
     obtain ⟨a,b,c,d,rfl⟩ := List.length_eq_four.mp n
     have increasing : [a,b,c,d].Pairwise (· < ·) :=
       List.Pairwise.sublist (sq.trans sub) (by first | exact List.pairwise_lt_range | exact List.pairwise_lt_range 16)
@@ -72,11 +76,11 @@ theorem list_of_even_set {bits bound : Nat}
       simp at increasing
       omega
     obtain ⟨p, hp, rfl⟩ := (lookup a).mp (sq.subset (by simp))
-    obtain ⟨q, hq, rfl⟩ := (lookup b).mp (sq.subset (by simp))
+    obtain ⟨q, qmem, rfl⟩ := (lookup b).mp (sq.subset (by simp))
     obtain ⟨r, hr, rfl⟩ := (lookup c).mp (sq.subset (by simp))
     obtain ⟨t, ht, rfl⟩ := (lookup d).mp (sq.subset (by simp))
-    have eq := even p hp q hq r hr t ht four.1 four.2.1 four.2.2
-    simpa only [evenPacket, finPaint, Bool.not_eq_true] using eq
+    have eq := even p hp q qmem r hr t ht four.1 four.2.1 four.2.2
+    exact congrArg Bool.not eq
   · have ne : xs ≠ [] := by intro eq; simp [eq] at six
     have hs : xs.headD 0 ∈ xs := by
       rw [List.headD_eq_head?_getD, List.head?_eq_some_head ne]
