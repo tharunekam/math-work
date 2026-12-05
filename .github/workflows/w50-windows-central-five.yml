@@ -1,0 +1,115 @@
+name: Verify the complete 96-module central five-site threshold on Windows
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-windows-central-five.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-windows-central-five
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2022
+    timeout-minutes: 240
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Preserve raw source bytes and support long Lean paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 336c2fcd24f3eaede7aba6ef273c1e0bdbbad866
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the three pinned membership and geometry repairs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9b99ab23f1220ceed67eb87d1acbee655ee5c92d
+          path: repairs
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry
+      - name: Read the antipodal hull sources for this commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5f2fc5475f04c712759ef721e7db1c340f8f0791
+          path: odd
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry
+      - name: Read the verified five-through-eight sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e27092fdbc5980831f626931a15f1a883f8d4f67
+          path: finite
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c65b9385b8be7e1ca05afadda6b70613c6066057
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R1.lean
+            /reductions/erdos-132.R1.H1.R1.lean
+            /proofs/erdos-132.R1.H1.R1.H1.lean
+            /proofs/erdos-132.R1.H1.R1.H3.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Read the immutable native checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: cbd0a156bce0745588578fd23c8c42b8fe7cc801
+          path: runner
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_native_central_five.py
+      - name: Verify and install the pinned native Lean release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Download exact Mathlib for the original canonical imports
+        working-directory: formal
+        shell: pwsh
+        run: |
+          if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong Lean pin" }
+          lake.exe exe cache get Mathlib
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git -C .lake/packages/mathlib rev-parse HEAD).Trim() -ne "0df444a360eaa60ab8c11dca51a86af692955474") { throw "Wrong Mathlib pin" }
+      - name: Compile raw canonical statement, all dependencies and the sharp threshold
+        working-directory: formal
+        shell: pwsh
+        run: |
+          lake.exe env python "../runner/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_native_central_five.py"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
