@@ -1,0 +1,58 @@
+name: W47 verify Fibonacci modular gaps
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/ModularGapBands.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/modular-shift-gap.mjs
+      - .github/workflows/w47-modular-shift-gap.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay complete modular sets and the rational table
+        shell: bash
+        working-directory: research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps
+        run: |
+          set -euo pipefail
+          node modular-shift-gap.mjs > "$RUNNER_TEMP/modular-shift-gap-results.json"
+          diff -u modular-shift-gap-results.json "$RUNNER_TEMP/modular-shift-gap-results.json"
+          git rev-parse HEAD
+          git hash-object modular-shift-gap.mjs ModularGapBands.lean
+      - name: Check modular transfer and signed table on stock Lean 4.33.1
+        shell: bash
+        working-directory: research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --retry 3 --fail --location --silent --show-error https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output "$archive"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version
+          echo 'lean -j1 -DautoImplicit=false --root=. -o ModularGapBands.olean ModularGapBands.lean'
+          "$lean" -j1 -DautoImplicit=false --root=. -o "$RUNNER_TEMP/ModularGapBands.olean" ModularGapBands.lean 2>&1 | tee "$RUNNER_TEMP/modular-shift-gap-lean.log"
+          test -s "$RUNNER_TEMP/ModularGapBands.olean"
+          python - "$RUNNER_TEMP/modular-shift-gap-lean.log" <<'PY'
+          import re, sys
+          from pathlib import Path
+          log = Path(sys.argv[1]).read_text()
+          names = ["exactly_six_patterns", "meets_of_sum", "residual_lower_of_gap"]
+          for name in names:
+              assert "A154258.ModularGap." + name in log, name
+          assert not re.search(r"\b(?:error|warning):", log), log
+          for axioms in re.findall(r"depends on axioms: \[([^\]]*)\]", log):
+              assert set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}
+          PY
+          echo 'Lean exit status 0'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w47-modular-shift-gap-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/modular-shift-gap-lean.log
+            ${{ runner.temp }}/modular-shift-gap-results.json
