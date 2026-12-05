@@ -1,0 +1,56 @@
+name: W388 independent 125-case native kernel replay
+on:
+  push:
+    branches: [verification/w388-wheel-residue-gaps-20261205]
+    paths:
+      - '.github/workflows/w388-native-single-cases.yml'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/independent/check.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      WHEEL: research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover
+      INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: sources
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+            /research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 28b6b8f80ceaab4e1cd5d37a254d7e2c51e50811
+          path: archived
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/official-20261205/exact/ARCHIVE.json
+            /research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/official-20261205/generated/
+      - name: Check immutable source identities, all case modules and the combined theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          git -C sources rev-parse HEAD | tee results/source-commit.txt
+          test "$(cat results/source-commit.txt)" = "$GITHUB_SHA"
+          git -C archived rev-parse HEAD | tee results/archive-commit.txt
+          test "$(cat results/archive-commit.txt)" = 28b6b8f80ceaab4e1cd5d37a254d7e2c51e50811
+          cd sources
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$INSTALLER" | sha256sum --check
+          bash "$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          python3 -u "$WHEEL/independent/check.py" "$WHEEL" "../archived/$WHEEL/official-20261205" "$RUNNER_TEMP/w388-singles" ../results
+      - name: Archive each source, olean, exact command and diagnostic receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w388-native-125-${{ github.sha }}
+          path: results/
+          retention-days: 30
