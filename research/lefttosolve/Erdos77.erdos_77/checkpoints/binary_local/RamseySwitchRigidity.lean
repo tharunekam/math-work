@@ -19,7 +19,7 @@ theorem sum_diff (n : Nat) (f g : Cube n → Int) :
   | succ n ih => simp only [total,ih]; omega
 
 theorem sum_single (n : Nat) (u : Cube n) (c : Int) :
-    total n (fun x => if x=u then c else 0)=c := by
+    total n (fun x => @ite Int (x=u) (Classical.propDecidable _) c 0)=c := by
   classical
   induction n with
   | zero => cases u; exact if_pos rfl
@@ -130,7 +130,9 @@ theorem sparse_switch (n : Nat) (f : Cube n → Bool) (B : Int) (B0 : 0≤B)
   have small (a b : Int) (eq : a+b=Q) (ab : a≤b) (a0 : 0≤a) (prod : 4*(a*b)≤Q*(B*B)-B*B) :
       2*a≤B*B := by
     have h:=Int.mul_le_mul_of_nonneg_left ab a0
-    have qa : Q*(2*a)=2*(a*a+a*b) := by rw [←eq,Int.add_mul]; simp only [Int.mul_assoc,Int.mul_comm,Int.mul_left_comm]; omega
+    have qa : Q*(2*a)=2*(a*a+a*b) := by
+      rw [←eq,show 2*a=a+a by omega,Int.mul_add,Int.add_mul,Int.mul_comm b a]
+      omega
     have le : Q*(2*a)≤Q*(B*B) := by rw [qa]; omega
     apply Classical.byContradiction; intro no
     have v:=Int.mul_lt_mul_of_pos_left (show B*B<2*a by omega) qpos
