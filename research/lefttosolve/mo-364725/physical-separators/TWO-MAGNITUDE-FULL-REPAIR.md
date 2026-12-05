@@ -25,3 +25,9 @@ z\longmapsto\left(\sum_{c\in S_j}[r:c]z_c\right)_{j=1}^d.
 $$
 
 If this map is an integral isomorphism, the $|C|-d$ chosen physical higher transfers form an intrinsic basis. Conversely the specific singleton-and-tree choices in this construction yield a basis only if this map is an isomorphism. Indeed their lift generates a direct summand of rank $|C|-d$ in the coefficient group, and it maps isomorphically onto the quotient by the actual kernel precisely when the kernel maps isomorphically onto the residual $\mathbb Z^d$. This gives a concrete determinant test on the signed group charges for any chosen lattice basis of kernel cycles.
+
+## Local higher witnesses without an unused global vertex
+
+Only the selected chambers outside the sets $S_j$ require singleton coefficient lifts. It suffices for each such chamber $c$ to have a higher coface $h=c\cup\{v\}$ containing no other selected middle chamber. This can hold even when every ambient vertex belongs to some selected chamber. Each other selected chamber adjacent to $c$ can block at most one exterior vertex, its unique vertex outside $c$. If the number of distinct such blocking labels is less than $m-(k+1)$, a private higher coface exists for $c$. A uniform sufficient count is $m>k+|C|$. The row used for transfer makes a private higher coface eligible whenever its chamber has a retained incident row.
+
+A triangular elimination also suffices. Order the chambers outside $\bigcup_j S_j$ so that each has an eligible higher coface containing it and no other chamber except earlier ones. The coefficient submatrix on those outside indices is triangular with unit diagonal and vanishes on all $S_j$. Its actual higher cofaces generate the entire integral outside coordinate group. The tree proof and its residual charge test now apply unchanged.
