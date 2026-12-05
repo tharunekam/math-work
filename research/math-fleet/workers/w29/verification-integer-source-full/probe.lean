@@ -5920,7 +5920,11 @@ noncomputable def integerOpenCongr {A B : Type} [CommRing A] [CommRing B]
     (e : A ≃+* B) (w : ℤ) : Localization.Away (w : A) ≃+* Localization.Away (w : B) :=
   IsLocalization.ringEquivOfRingEquiv (M := Submonoid.powers (w : A))
     (T := Submonoid.powers (w : B)) _ _ e (by
-      simpa only [Submonoid.map_powers] using congrArg Submonoid.powers (map_intCast e w))
+      calc
+        _ = Submonoid.powers (e.toMonoidHom (w : A)) :=
+          Submonoid.map_powers e.toMonoidHom (w : A)
+        _ = _ := congrArg Submonoid.powers
+          ((show e.toMonoidHom (w : A) = e (w : A) from rfl).trans (map_intCast e w)))
 
 theorem localized_target_dimension_le_one {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
@@ -5956,6 +5960,8 @@ theorem regular_integers_on_target_open {R S : Type} [CommRing R] [CommRing S]
     intro x hx
     exact Reducedness.charZero_int_mul_injective e w (mem_nonZeroDivisors_iff_ne_zero.mp hw)
       (hx.trans (mul_zero _).symm)
+  rw [show algebraMap ℤ (Localization.Away (z : S)) =
+    Int.castRingHom (Localization.Away (z : S)) from Subsingleton.elim _ _]
   change (w : Localization.Away (z : S)) ∈ nonZeroDivisors _
   rw [← map_intCast (algebraMap S (Localization.Away (z : S))) w]
   exact IsLocalization.nonZeroDivisors_le_comap (Submonoid.powers (z : S))
@@ -6068,5 +6074,86 @@ theorem domain_of_number_field_embedding {R S : Type} [CommRing R] [CommRing S]
 
 end ProfiniteDomain.FiniteProductMass
 
+
+namespace ProfiniteDomain.Spreading
+
+/-- Every nonzero prime of a one-dimensional affine characteristic-zero integer
+domain is maximal with finite residue. Thus the rational generic fiber is a field. -/
+theorem isField_integer_generic_of_dimension_one (A B : Type) [CommRing A] [IsDomain A]
+    [CharZero A] [Algebra.FiniteType ℤ A] [Ring.KrullDimLE 1 A]
+    [CommRing B] [Nontrivial B] [Algebra A B] [Algebra ℚ B]
+    [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) B] : IsField B := by
+  classical
+  obtain ⟨M, hM⟩ := Ideal.exists_maximal (α := B)
+  letI : M.IsMaximal := hM
+  let P := M.under A
+  have hP : P.IsPrime := Ideal.comap_isPrime (algebraMap A B) M
+  have hz : P = ⊥ := by
+    by_contra hne
+    letI : P.IsMaximal := hP.isMaximal_of_ne_bot hne
+    letI : Finite (A ⧸ P) := ProfiniteDomain.Arithmetic.finite_closed_residue A ⟨P, inferInstance⟩
+    letI := Ideal.Quotient.field M
+    letI : CharZero (B ⧸ M) := charZero_of_injective_ringHom (algebraMap ℚ (B ⧸ M)).injective
+    let f : A →+* B ⧸ M := (Ideal.Quotient.mk M).comp (algebraMap A B)
+    let g : A ⧸ P →+* B ⧸ M := Ideal.Quotient.lift P f (fun a ha =>
+      Ideal.Quotient.eq_zero_iff_mem.mpr ha)
+    have hinj : Function.Injective (fun n : ℕ => (n : A ⧸ P)) := by
+      intro m n h
+      exact Nat.cast_injective (R := B ⧸ M) (by simpa only [map_natCast] using congrArg g h)
+    letI : Finite ℕ := Finite.of_injective _ hinj
+    exact not_finite ℕ
+  have ht : M = ⊥ := by
+    rw [← IsLocalization.map_under (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) B M]
+    change Ideal.map _ P = ⊥
+    rw [hz, Ideal.map_bot]
+  exact Ring.isField_iff_maximal_bot.mpr (ht ▸ hM)
+
+private theorem finite_rat_module_of_finite (E : Type*) [AddCommGroup E]
+    {m n : Module ℚ E} (h : @Module.Finite ℚ E _ _ m) : @Module.Finite ℚ E _ _ n :=
+  (Subsingleton.elim m n) ▸ h
+
+open scoped TensorProduct
+attribute [local instance] Algebra.TensorProduct.rightAlgebra in
+/-- Each characteristic-zero, dimension-at-most-one affine integer domain has a number
+field as fraction field. This applies separately to the horizontal components. -/
+theorem fraction_numberField_of_dimension_one (A : Type) [CommRing A] [IsDomain A]
+    [CharZero A] [Algebra.FiniteType ℤ A] [Ring.KrullDimLE 1 A] : NumberField (FractionRing A) := by
+  classical
+  let B := ℚ ⊗[ℤ] A
+  let M := Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)
+  have hm : M ≤ nonZeroDivisors A := by
+    rintro r ⟨z, hz, rfl⟩
+    exact mem_nonZeroDivisors_of_ne_zero (Int.cast_ne_zero.mpr (mem_nonZeroDivisors_iff_ne_zero.mp hz))
+  letI : IsDomain B := IsLocalization.isDomain_of_le_nonZeroDivisors B hm
+  have hb := isField_integer_generic_of_dimension_one A B
+  letI := hb.toField
+  letI : IsFractionRing A B := IsLocalization.of_le M (nonZeroDivisors A) hm fun a ha =>
+    isUnit_iff_ne_zero.mpr (fun h => (mem_nonZeroDivisors_iff_ne_zero.mp ha)
+      ((IsLocalization.injective B hm) (h.trans (map_zero _).symm)))
+  have hf := finite_of_finite_type_of_isJacobsonRing ℚ B
+  letI : CharZero B := charZero_of_injective_ringHom (algebraMap ℚ B).injective
+  letI : NumberField B := {
+    to_charZero := inferInstance
+    to_finiteDimensional := finite_rat_module_of_finite B hf }
+  exact NumberField.of_ringEquiv B (FractionRing A) (FractionRing.algEquiv A B).symm.toRingEquiv
+
+end ProfiniteDomain.Spreading
+
+
+namespace ProfiniteDomain.FiniteProductMass
+
+open OMA.S_mo_361229
+
+/-- Every characteristic-zero, dimension-at-most-one affine integer domain is
+profinally distinguished from all finite-type integer rings which are not domains. -/
+theorem domain_of_charZero_dimension_one {R S : Type} [CommRing R] [CommRing S]
+    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsDomain R] [CharZero R]
+    [Ring.KrullDimLE 1 R] (e : profCompl R ≃+* profCompl S) : IsDomain S := by
+  letI := ProfiniteDomain.Spreading.fraction_numberField_of_dimension_one R
+  exact domain_of_number_field_fraction (FractionRing R) e
+
+end ProfiniteDomain.FiniteProductMass
+
 #print axioms ProfiniteDomain.FiniteProductMass.domain_of_number_field_fraction
 #print axioms ProfiniteDomain.FiniteProductMass.domain_of_number_field_embedding
+#print axioms ProfiniteDomain.FiniteProductMass.domain_of_charZero_dimension_one
