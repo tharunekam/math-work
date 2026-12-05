@@ -76,3 +76,5 @@ python3 -I diagonal.py | diff - diagonal.csv
 - **alpha.csv** contains all 270 combinations of individual integer cutoff and rational α in the program's grid. It includes the exact numerator E_x(h) and denominator P, along with rounded decimal fractions and rates. Two decimal precision settings independently check the floor.
 - **integer-criterion.csv** contains all 450 integer comparisons with exact counts and pass/fail indicators.
 - **direct-gaps.csv** contains the independent whole-period native scans. Its span column counts consecutive gaps.
+
+The [complete gap distributions through 59](through59/README.md) now give exact counts for every window length at the six further prime cutoffs from 37 to 59. The R5 diagonal table includes every scaled argument through 60.

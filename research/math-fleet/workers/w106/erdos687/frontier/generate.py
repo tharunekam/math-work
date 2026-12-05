@@ -13,9 +13,10 @@ CASES = {31:58,37:66,41:74,43:90,47:100,53:106}
 PROFILES = list(product(range(2),range(3),range(5)))
 ROOT = Path(__file__).resolve().parent
 
-def program(x, length, residues):
-    primes = [p for p in PRIMES[len(residues):] if p <= x]
-    sites = [n for n in range(1,length+1) if all(n%p!=r for p,r in zip(PRIMES,residues))]
+def program(x, length, residues, prime_order=None):
+    order = PRIMES if prime_order is None else prime_order
+    primes = [p for p in order[len(residues):] if p <= x]
+    sites = [n for n in range(1,length+1) if all(n%p!=r for p,r in zip(order,residues))]
     rows = [(p,r) for p in primes for r in range(p) if any(n%p==r for n in sites)]
     hits = np.array([[n%p==r for p,r in rows] for n in sites],dtype=int)
     families = np.array([[p==q for p,r in rows] for q in primes],dtype=int)
@@ -23,8 +24,8 @@ def program(x, length, residues):
     b = np.r_[-np.ones(len(sites)), np.ones(len(primes))]
     return primes,sites,rows,A,b
 
-def fractional(x,length,residues):
-    primes,sites,rows,A,b = program(x,length,residues)
+def fractional(x,length,residues,prime_order=None):
+    primes,sites,rows,A,b = program(x,length,residues,prime_order)
     res = linprog(np.ones(len(rows)),A_ub=A,b_ub=b,bounds=(0,None),method='highs')
     if res.success:
         vals=[Fraction(float(w)).limit_denominator(1000000) for w in res.x]
