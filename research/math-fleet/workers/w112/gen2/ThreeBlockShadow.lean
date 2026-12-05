@@ -92,7 +92,8 @@ theorem shadow_bound {m r i : ℕ} (S : Family m) (uniform : (S : Set (Face m)).
       · exact Or.inl (Fin.ext eq)
   have pu : P⊆U := by
     intro x hx
-    have lt : x.val<a.val := Finset.mem_Iio.mp hx
+    have lt : x<a := Finset.mem_Iio.mp hx
+    change x.val<a.val at lt
     exact (inU x).mpr (by omega)
   have count (j : ℕ) (fit : j+1≤r+2) :
       (segment U P (r+2-(j+1))).card =
@@ -102,6 +103,7 @@ theorem shadow_bound {m r i : ℕ} (S : Family m) (uniform : (S : Set (Face m)).
     have x := Nat.choose_succ_succ (r+1) j
     have y := Nat.choose_succ_succ r j
     have z := Nat.choose_succ_succ (r-1) j
+    simp only [Nat.succ_eq_add_one] at x y z
     rw [show r-1+1=r by omega] at z
     omega
   let D := segment U P r
@@ -133,8 +135,9 @@ theorem shadow_bound {m r i : ℕ} (S : Family m) (uniform : (S : Set (Face m)).
       apply allTop
       refine Finset.mem_sdiff.mpr ⟨su hy,?_⟩
       intro yp
-      have ya : y.val<a.val := Finset.mem_Iio.mp yp
-      exact (Finset.mem_sdiff.mp top).2 (Finset.mem_Iio.mpr ((show x.val≤y.val from xy).trans_lt ya))
+      have ya : y<a := Finset.mem_Iio.mp yp
+      change y.val<a.val at ya
+      exact (Finset.mem_sdiff.mp top).2 (Finset.mem_Iio.mpr (show x<a from (show x.val≤y.val from xy).trans_lt ya))
   have shadows : segment U P (r-i) ⊆ ((Finset.shadow^[i]) D) := by
     intro t ht
     obtain ⟨tm,avoid⟩ := Finset.mem_filter.mp ht
@@ -142,7 +145,7 @@ theorem shadow_bound {m r i : ℕ} (S : Family m) (uniform : (S : Set (Face m)).
     obtain ⟨y,top,yt⟩ := Finset.not_subset.mp avoid
     have yu := (Finset.mem_sdiff.mp top).1
     let Q := U.erase y
-    have dq : Q.card=r+1 := by change (U.erase y).card=_;rw [Finset.card_erase_of_mem yu,uSize]
+    have dq : Q.card=r+1 := by change (U.erase y).card=_;rw [Finset.card_erase_of_mem yu,uSize];omega
     have tq : t⊆Q := fun x hx => Finset.mem_erase.mpr ⟨fun eq => yt (eq ▸ hx),tu hx⟩
     have out : 0<(Q \ t).card := by rw [Finset.card_sdiff_of_subset tq,dq,dt];omega
     obtain ⟨z,hz⟩ := Finset.card_pos.mp out

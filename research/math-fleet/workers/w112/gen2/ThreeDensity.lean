@@ -25,7 +25,7 @@ theorem count_of_maximal {m n p : ℕ} {Y : Family m} (hp : 2 ≤ p) (pn : p≤n
     intro s hs v off
     obtain ⟨q,hq,vq,qs⟩ := stop s hs v off
     exact ⟨q,hq,fun eq => off (eq ▸ vq),qs⟩
-  · push_neg at lower
+  · push Not at lower
     obtain ⟨e,de,absent⟩ := lower
     have p3 : 3≤p := by
       by_contra! small

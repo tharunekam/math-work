@@ -60,7 +60,7 @@ theorem strict_cost {m p : ℕ} {Y M : Family m} (hp : 2≤p) (room : 2≤m-p)
   by_cases constant : ∀w∈W,F w=F a
   · obtain ⟨d,_,dis⟩ := W112.TraceBudget.constant_case ha constant minTwo small notAll budget
     exact exclude_constant hp dt degrees stop (Finset.mem_compl.mp ha) three d dis constant ac lower sub
-  · push_neg at constant
+  · push Not at constant
     obtain ⟨b,hb,bDiff⟩ := constant
     by_cases large : ∃v∈W,2<(F v).card
     · obtain ⟨v,hv,big⟩ := large
@@ -72,7 +72,7 @@ theorem strict_cost {m p : ℕ} {Y M : Family m} (hp : 2≤p) (room : 2≤m-p)
       obtain ⟨dv,dz,_,dis,_,_⟩ := W112.TraceBudget.mixed_large hv hz vz big minTwo small notAll unlike budget
       exact W112.TraceExceptional.no_disjoint_five hp dt degrees stop (Finset.mem_compl.mp hv)
         (Finset.mem_compl.mp hz) (fun eq => vz (eq ▸ rfl)) (unlike v hv z hz vz) uniquePair dis (by omega)
-    · push_neg at large
+    · push Not at large
       have two (w : Fin m) (hw : w∈W) : (F w).card=2 := Nat.le_antisymm (large w hw) (minTwo w hw)
       obtain ⟨allPairs,_⟩ := W112.TraceBudget.small_case ha hb (Ne.symm bDiff) two
         (fun w hw => small w hw (two w hw)) qCap notAll unlike budget

@@ -117,7 +117,7 @@ theorem cost_of_isolated {m n p : ℕ} {Y C : Family m}
         ha dr ur facets
       exact (Finset.mem_filter.mp (isol.1 (full v vr))).2.2 old
     exact (W112.StoppingIncidence.cost_without_star hp room degrees noStar stop dt odd).1
-  · push_neg at localBoundary
+  · push Not at localBoundary
     obtain ⟨e,he,r,re,dr,absent⟩ := localBoundary
     have p3 : 3≤p := by
       by_contra! small

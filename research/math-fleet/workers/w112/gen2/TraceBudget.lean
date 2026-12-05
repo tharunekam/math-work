@@ -123,7 +123,7 @@ theorem small_case {W : Finset ι} {F : ι → Finset α} {P : Finset (Finset ι
   obtain ⟨x,hx⟩ := Finset.card_pos.mp (show 0<(F a ∩ F b).card by omega)
   obtain ⟨xa,xb⟩ := Finset.mem_inter.mp hx
   have none := notAll x (inQ a ha xa)
-  push_neg at none
+  push Not at none
   obtain ⟨c,hc,xc⟩ := none
   have third := (label_pairs F U (includes pairs) ha hb diff).2
     ⟨c,hc,fun eq => xc (eq ▸ xa),fun eq => xc (eq ▸ xb)⟩
