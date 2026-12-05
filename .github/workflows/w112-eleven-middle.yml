@@ -1,0 +1,45 @@
+name: MO364725 eleven-row physical minor census
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths:
+      - .github/workflows/w112-eleven-middle.yml
+      - research/lefttosolve/mo-364725/middle-order-eleven/middle_forced.cjs
+      - research/lefttosolve/mo-364725/middle-order-eleven/order11_audit.cpp
+      - research/lefttosolve/mo-364725/middle-order-eleven/run_shards.py
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-364725/middle-order-eleven
+      - name: Verify eight disjoint shards
+        working-directory: research/lefttosolve/mo-364725/middle-order-eleven
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 -Wall -Wextra -Werror order11_audit.cpp -o order11_audit
+          sha256sum middle_forced.cjs order11_audit.cpp run_shards.py > source.sha256
+          python3 -u run_shards.py $(seq "$((8*BATCH))" "$((8*BATCH+7))")
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: middle-eleven-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.batch }}
+          path: |
+            research/lefttosolve/mo-364725/middle-order-eleven/native-*.json
+            research/lefttosolve/mo-364725/middle-order-eleven/native-*.log
+            research/lefttosolve/mo-364725/middle-order-eleven/native-*.out
+            research/lefttosolve/mo-364725/middle-order-eleven/source.sha256
+          if-no-files-found: error
