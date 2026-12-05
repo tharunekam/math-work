@@ -70,7 +70,7 @@ jobs:
           from pathlib import Path
           old=Path('submission/reductions/oeis-a401119.R1.lean').read_bytes()
           new=Path('evidence/verification/oma-publication/fleet-ready-20261205T0756Z/clean/reductions/oeis-a401119.R1.lean').read_bytes()
-          before=b'  letI : Fintype (GaloisField 2 n) := Fintype.ofFinite _'
+          before=b'\n  letI : Fintype (GaloisField 2 n) := Fintype.ofFinite _\n'
           assert old.count(before)==1 and old.replace(before,before.replace(b'letI',b'let'),1)==new
           PYCODE
           cp "evidence/verification/oma-publication/fleet-ready-20261205T0756Z/clean/reductions/oeis-a401119.R1.lean" "upstream/$TARGET"
