@@ -14,7 +14,7 @@ from model import EDGES, ORDER, vertices
 from independent_pairs import maximal_sets, pair_half
 
 
-def sample(size=1000, seed=160):
+def sample_weights(size=1000, seed=160):
     rng = np.random.default_rng(seed)
     masks = maximal_sets()
     A = [[int(i in vertices(m)) for i in range(ORDER)] for m in masks]
@@ -35,6 +35,11 @@ def sample(size=1000, seed=160):
     for _ in range(size):
         indices = rng.integers(0, unique_vertices, size=4)
         points.append(tuple(sum(points[i][k] for i in indices)/4 for k in range(ORDER)))
+    return unique_vertices, points
+
+
+def sample(size=1000, seed=160):
+    unique_vertices, points = sample_weights(size, seed)
     samples = []
     for w in points:
         scale = reduce(lcm,(v.denominator for v in w),2)
