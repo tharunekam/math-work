@@ -147,18 +147,38 @@ jobs:
             tag=$(basename "$file" .lean)
             dest="result/$tag"
             mkdir -p "$dest" "$out/$tag"
+            cat >"$out/$tag/profile.sh" <<'PROFILE'
+          set -u
+          snapshot() {
+            for metric in memory.events memory.current memory.peak memory.max pids.events; do
+              if test -r "/sys/fs/cgroup/$metric"; then cp "/sys/fs/cgroup/$metric" "/out/$1.$metric"; fi
+            done
+          }
+          snapshot before
+          rc=0
+          if test -x /usr/bin/time; then
+            /usr/bin/time -v -o /out/checker.time bash /repo/tools/check.sh "$1" /out/verdict.json || rc=$?
+          else
+            bash /repo/tools/check.sh "$1" /out/verdict.json || rc=$?
+          fi
+          snapshot after
+          exit "$rc"
+          PROFILE
+            container="w241-clean-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GROUP"
+            trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
             printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" > "$dest/command.txt"
             sha256sum "canonical/$file" > "$dest/source.sha256"
             rc=0
-            timeout -k 20 3300 docker run --rm --network none --read-only --cap-drop ALL \
+            timeout -k 20 3300 docker run --name "$container" --network none --read-only --cap-drop ALL \
               --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
               --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
               -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
               -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
               -v "$PWD/formal:$PWD/formal:rw" -v "$out/$tag:/out:rw" \
               -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
-              -w /repo w241-lts-rootfs:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              -w /repo w241-lts-rootfs:local bash /out/profile.sh "$file" \
               > "$dest/checker.log" 2>&1 || rc=$?
+            docker inspect --format '{{json .State}}' "$container" >"$dest/container-state.json" || true
             cat "$dest/checker.log"
             printf '%s\n' "$rc" > "$dest/checker.exit"
             cp -a "$out/$tag/." "$dest/"
