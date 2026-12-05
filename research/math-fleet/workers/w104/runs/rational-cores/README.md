@@ -4,7 +4,7 @@ Let n=2m and q=2^m. Fix coprime odd integers 1<a<b≤31 with gcd(ab,3)=1, and su
 
     q ≥ [2(1+(K−1)²(2K−5))+12]².
 
-The same exclusion holds for b/a and after Frobenius rotations. The condition on multiples of three is automatic for units in even dimension. The archived 44 results include values of v₂(b−a) for which the earlier valuation restriction allows four-uniformity. This packet proves the stated eventual exclusion in ordinary mathematics. It records the arithmetic data needed to reproduce the geometric argument. The finite residuals below the displayed bound are checked separately.
+The same exclusion holds for b/a and after Frobenius rotations. The condition on multiples of three is automatic for units in even dimension. The archived 44 results include values of v₂(b−a) for which the earlier valuation restriction allows four-uniformity. Combining the bound with the finite certificates below gives a classification for every even n ≥ 12. Exactly one admissible four-uniform permutation occurs among the 44 listed orientations: n=14 and a/b=5/17. Its exponent is 964=4·241 modulo 16,383, a rotation of the Kasami exponent with index four. The reciprocal and Frobenius equivalents follow from their invariance. This is an ordinary mathematical proof with independently replayed finite certificates.
 
 ## A rational function for unordered input pairs
 
@@ -39,3 +39,11 @@ The search uses distinct-degree factorization. The independent verifier construc
     python3 verify-splitting.py range31.json
 
 The polynomial-specialization method adapts the W104 selected-root construction in research commit 09ca3f7ac9b76b63a12df7757b089513cace22a3. Splitting-field approaches to differential uniformity in polynomial families also appear in Aubry, Herbaut and Voloch, Acta Arithmetica 188 (2019), [doi:10.4064/aa170806-11-7](https://doi.org/10.4064/aa170806-11-7). The rational pair parametrization and its symbolic subfamilies are documented in the W104 branch at e7461fb87f9b41857f82f29399d70155a6eb35ce. Hasse–Weil and the genus facts use the standard curve results in H. Stichtenoth, [Algebraic Function Fields and Codes](https://doi.org/10.1007/978-3-540-76878-4).
+
+## Every smaller even dimension
+
+There are 1,741 small cases below the individual thresholds. Exactly 684 give a numerator or denominator that is a nonunit. One is the n=14 Kasami case above. The remaining 1,056 have explicit differential fibres of size at least six. Of these, 1,044 are stored as three half-field parameters. The replay chooses a common quadratic tower, solves each Artin–Schreier equation by binary linear algebra, reconstructs six distinct elements x in that tower and directly checks their original powers with the full modular exponent. The other 12 already give six ambient points. The verifier regenerates the complete expected set from the inequalities and checks the exact classical list.
+
+    python3 verify-finite.py range31.json ambient-witnesses.jsonl folded-31.txt.gz
+
+The separate discovery files finite.cpp and field-poly.hpp use a Frobenius gcd in the half-field. They are unnecessary for verification. Field irreducibility, direct powers and standard-family enumeration are shared with the independently verified sibling packet at ../fixed-cores-finite/verify.py.
