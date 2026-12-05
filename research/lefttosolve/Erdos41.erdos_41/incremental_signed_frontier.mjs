@@ -15,10 +15,15 @@ function insertValue(previous, value, ceiling) {
   const positive = BigInt(value);
   const negative = BigInt(ceiling - value);
   for (let p = 0; p <= 3; p++) {
+    for (let q = 1; q <= 2; q++) {
+      const i = 3*p + q;
+      next[i] |= next[i-1] << negative;
+    }
+  }
+  for (let p = 1; p <= 3; p++) {
     for (let q = 0; q <= 2; q++) {
       const i = 3*p + q;
-      if (p > 0) next[i] |= next[i-3] << positive;
-      if (q > 0) next[i] |= next[i-1] << negative;
+      next[i] |= next[i-3] << positive;
     }
   }
   return next;
