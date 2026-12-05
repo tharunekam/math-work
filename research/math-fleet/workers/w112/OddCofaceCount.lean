@@ -157,4 +157,85 @@ theorem oddCofaceCountAvoidingRidge {n m : ℕ} (M : Finset (Finset (Fin m)))
   change m - n - 1 ≤ good.card
   omega
 
+/-- An odd coface family of minimum size is the full star of one ridge. -/
+theorem oddCofaceMinimumStar {n m : ℕ} (M : Finset (Finset (Fin m)))
+    (hM : ∀ s ∈ M, s.card = n) (hk : 2 ≤ m - n)
+    (hmin : (oddCofaces n M).card = m - n) :
+    ∃ r : Finset (Fin m), r.card = n ∧ oddCofaces n M =
+      Finset.univ.filter (fun t => t.card = n + 1 ∧ r ⊆ t) := by
+  classical
+  have hpos : 0 < (oddCofaces n M).card := by omega
+  obtain ⟨t, ht⟩ := Finset.card_pos.mp hpos
+  have htc := (Finset.mem_filter.mp ht).2.1
+  have hout : 0 < ((Finset.univ : Finset (Fin m)) \ t).card := by
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ,
+      Fintype.card_fin, htc]
+    omega
+  obtain ⟨w, hw⟩ := Finset.card_pos.mp hout
+  have hwt := (Finset.mem_sdiff.mp hw).2
+  obtain ⟨q, hq, hwq, hqsub⟩ := oddNeighbor M hM ht w hwt
+  have hqt : q ≠ t := fun h => hwt (h ▸ hwq)
+  have hqc := (Finset.mem_filter.mp hq).2.1
+  let r := q.erase w
+  have hrc : r.card = n := by
+    change (q.erase w).card = n
+    rw [Finset.card_erase_of_mem hwq, hqc]
+    omega
+  have hrq : r ⊆ q := Finset.erase_subset _ _
+  have hrt : r ⊆ t := by
+    intro x hx
+    exact (Finset.mem_insert.mp (hqsub (hrq hx))).resolve_left (Finset.mem_erase.mp hx).1
+  let O := oddCofaces n M
+  let outside := O.filter (fun u => ¬ r ⊆ u)
+  have hall (u : Finset (Fin m)) (hu : u ∈ O) : r ⊆ u := by
+    by_contra hru
+    have hlow := oddCofaceCountAvoidingRidge M hM r
+      ⟨u, Finset.mem_filter.mpr ⟨hu, hru⟩⟩
+    change m - n - 1 ≤ outside.card at hlow
+    have hupper : outside.card ≤ ((O.erase t).erase q).card := by
+      apply Finset.card_le_card
+      intro x hx
+      obtain ⟨hxo, hrx⟩ := Finset.mem_filter.mp hx
+      exact Finset.mem_erase.mpr ⟨fun h => hrx (h ▸ hrq),
+        Finset.mem_erase.mpr ⟨fun h => hrx (h ▸ hrt), hxo⟩⟩
+    have hq' : q ∈ O.erase t := Finset.mem_erase.mpr ⟨hqt, hq⟩
+    rw [Finset.card_erase_of_mem hq', Finset.card_erase_of_mem ht] at hupper
+    change (oddCofaces n M).card - 1 - 1 ≥ outside.card at hupper
+    omega
+  refine ⟨r, hrc, Finset.eq_of_subset_of_card_le ?_ ?_⟩
+  · intro u hu
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hu).2.1, hall u hu⟩
+  · let extVerts := (Finset.univ : Finset (Fin m)) \ r
+    have hsub : Finset.univ.filter (fun t => t.card = n + 1 ∧ r ⊆ t) ⊆
+        extVerts.image (fun v => insert v r) := by
+      intro u hu
+      obtain ⟨huc, hru⟩ := (Finset.mem_filter.mp hu).2
+      have hone : (u \ r).card = 1 := by
+        rw [Finset.card_sdiff_of_subset hru, huc, hrc]
+        omega
+      obtain ⟨v, hv⟩ := Finset.card_eq_one.mp hone
+      have hvu : v ∈ u \ r := by rw [hv]; exact Finset.mem_singleton_self _
+      obtain ⟨hv_u, hv_r⟩ := Finset.mem_sdiff.mp hvu
+      apply Finset.mem_image.mpr
+      refine ⟨v, Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hv_r⟩, ?_⟩
+      ext x
+      constructor
+      · intro hx
+        rcases Finset.mem_insert.mp hx with rfl | hxr
+        · exact hv_u
+        · exact hru hxr
+      · intro hxu
+        by_cases hxr : x ∈ r
+        · exact Finset.mem_insert_of_mem hxr
+        · have hxs := Finset.mem_sdiff.mpr ⟨hxu, hxr⟩
+          rw [hv, Finset.mem_singleton] at hxs
+          exact Finset.mem_insert.mpr (Or.inl hxs)
+    calc
+      _ ≤ _ := Finset.card_le_card hsub
+      _ ≤ extVerts.card := Finset.card_image_le
+      _ = _ := by
+        change ((Finset.univ : Finset (Fin m)) \ r).card = (oddCofaces n M).card
+        rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ,
+          Fintype.card_fin, hrc, hmin]
+
 end W112
