@@ -296,3 +296,6 @@ For a uniquely represented shift F_a+C_m, infinitely many n attain both coordina
 
 
 Both exhaustive C++ implementations found a registered odd-prime witness for every integer from 50,000,000,000,001 through 50,004,294,967,296. Eight shards and their exact union passed; 1,024 primary and 4,096 independent chunks covered the range. All 107,963 primary full-search cases and all 1,145 independent fallback cases were represented. The reported interval begins immediately after McNeil's OEIS bound. Separately, strengthen the prescribed-index theorem to isolate any finite prefix, preserving its forced equal-shift witnesses.
+
+
+For every fixed 1≤m≤T, a positive fraction of every sufficiently high dyadic interval has exactly one witness with Catalan index at most T, at precisely index m. In particular every possible least Catalan index occurs with positive lower natural density. A stronger CRT normalization and uniform moments let the planted Fibonacci index vary over ≫log X choices; uniqueness makes the resulting sets disjoint. An alternative proof uses degree-one prime ideals in a fixed number field. Both uniformity and disjointness have independent written reviews. No full-target claim.
