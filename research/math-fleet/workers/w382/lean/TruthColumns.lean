@@ -83,7 +83,6 @@ theorem population_at (i : Nat) (cs : List Nat) :
   | nil => rfl
   | cons c cs ih =>
     simp only [populations, value_increment, ih, List.countP_cons]
-    cases c.testBit i <;> simp
 
 #print axioms column_get
 #print axioms population_at

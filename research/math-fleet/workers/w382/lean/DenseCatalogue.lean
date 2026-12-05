@@ -7,6 +7,32 @@ open FourTermInterval FourTermInterval.Extrema Erdos142Interval90.TruthColumns
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 
+def catalogue23 : Catalogue :=
+  (.branch 7562603 (.branch 7220461 (.branch 6003259 (.item 6003255)
+  (.branch 1030444 (.item 6003259)
+  (.item 7033703)))
+  (.branch 232394 (.item 7220461)
+  (.branch 8576 (.item 7452855)
+  (.item 7461431))))
+  (.branch 182146 (.branch 13516 (.item 7562603)
+  (.branch 168624 (.item 7576119)
+  (.item 7744743)))
+  (.branch 218 (.item 7744749)
+  (.branch 24832 (.item 7744967)
+  (.item 7769799)))))
+
+theorem size23 : catalogue23.size = 12 := by decide +kernel
+
+theorem cover23 : classify id catalogue23.words 23 0 [] 0 14 = true := by
+  decide +kernel
+
+/-- Every progression-free 14-point set of width 23 has one of these 12 masks. -/
+theorem census23 {s : Nat → Bool} (hf : Free s 23) (num : count s 0 23 = 14) :
+    ∃ i < 12, catalogue23.entry i = mask s 0 23 := by
+  simpa only [size23] using catalogue23.census_of_search hf (Nat.le_of_eq num.symm) cover23
+
+#print axioms census23
+
 def catalogue22 : Catalogue :=
   (.branch 3613111 (.branch 3507127 (.branch 3001623 (.branch 2575931 (.branch 1936187 (.branch 1808951 (.branch 1803191 (.item 1423543)
   (.branch 1924 (.item 1803191)
@@ -221,40 +247,14 @@ def catalogue22 : Catalogue :=
 
 theorem size22 : catalogue22.size = 210 := by decide +kernel
 
-theorem cover22 : validMasks 22 13 &&& catalogue22.raw 0 = validMasks 22 13 := by
+theorem cover22 : classify id catalogue22.words 22 0 [] 0 13 = true := by
   decide +kernel
 
 /-- Every progression-free 13-point set of width 22 has one of these 210 masks. -/
 theorem census22 {s : Nat → Bool} (hf : Free s 22) (num : count s 0 22 = 13) :
     ∃ i < 210, catalogue22.entry i = mask s 0 22 := by
-  simpa only [size22] using catalogue22.represents cover22 hf num
+  simpa only [size22] using catalogue22.census_of_search hf (Nat.le_of_eq num.symm) cover22
 
 #print axioms census22
-
-def catalogue23 : Catalogue :=
-  (.branch 7562603 (.branch 7220461 (.branch 6003259 (.item 6003255)
-  (.branch 1030444 (.item 6003259)
-  (.item 7033703)))
-  (.branch 232394 (.item 7220461)
-  (.branch 8576 (.item 7452855)
-  (.item 7461431))))
-  (.branch 182146 (.branch 13516 (.item 7562603)
-  (.branch 168624 (.item 7576119)
-  (.item 7744743)))
-  (.branch 218 (.item 7744749)
-  (.branch 24832 (.item 7744967)
-  (.item 7769799)))))
-
-theorem size23 : catalogue23.size = 12 := by decide +kernel
-
-theorem cover23 : validMasks 23 14 &&& catalogue23.raw 0 = validMasks 23 14 := by
-  decide +kernel
-
-/-- Every progression-free 14-point set of width 23 has one of these 12 masks. -/
-theorem census23 {s : Nat → Bool} (hf : Free s 23) (num : count s 0 23 = 14) :
-    ∃ i < 12, catalogue23.entry i = mask s 0 23 := by
-  simpa only [size23] using catalogue23.represents cover23 hf num
-
-#print axioms census23
 
 end Erdos142Interval90.DenseCatalogue

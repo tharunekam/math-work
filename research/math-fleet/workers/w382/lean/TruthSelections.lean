@@ -107,7 +107,8 @@ theorem upper15 {s : Nat → Bool} (hf : Free s 15) : count s 0 15 ≤ 10 := by
   by_cases fit : count s 0 15 ≤ 10
   · exact fit
   have cap := count_le s 0 15
-  have zero := over15 ⟨count s 0 15, by omega⟩ (by omega)
+  have zero : validMasks 15 (count s 0 15) = 0 :=
+    over15 ⟨count s 0 15, by omega⟩ (by change 10 < count s 0 15; omega)
   have present := valid_member hf (rfl : count s 0 15 = _)
   rw [zero] at present
   simp at present

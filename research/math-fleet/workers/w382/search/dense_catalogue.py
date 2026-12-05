@@ -31,7 +31,7 @@ def render():
                "", "open FourTermInterval FourTermInterval.Extrema Erdos142Interval90.TruthColumns",
                "", "set_option maxRecDepth 65536", "set_option maxHeartbeats 0", ""]
     receipt = {}
-    for n,k,length in [(22,13,210), (23,14,12)]:
+    for n,k,length in [(23,14,12), (22,13,210)]:
         words = list(high_masks(n,k))
         assert len(words) == length and words == sorted(set(words))
         raw = "".join(f"{m}\n" for m in words).encode()
@@ -41,12 +41,12 @@ def render():
         modules.extend([
             f"def {name} : Catalogue :=", "  " + sparse(words), "",
             f"theorem size{n} : {name}.size = {length} := by decide +kernel", "",
-            f"theorem cover{n} : validMasks {n} {k} &&& {name}.raw 0 = validMasks {n} {k} := by",
+            f"theorem cover{n} : classify id {name}.words {n} 0 [] 0 {k} = true := by",
             "  decide +kernel", "",
             f"/-- Every progression-free {k}-point set of width {n} has one of these {length} masks. -/",
             f"theorem census{n} {{s : Nat → Bool}} (hf : Free s {n}) (num : count s 0 {n} = {k}) :",
             f"    ∃ i < {length}, {name}.entry i = mask s 0 {n} := by",
-            f"  simpa only [size{n}] using {name}.represents cover{n} hf num", "",
+            f"  simpa only [size{n}] using {name}.census_of_search hf (Nat.le_of_eq num.symm) cover{n}", "",
             f"#print axioms census{n}", ""])
     modules.extend(["end Erdos142Interval90.DenseCatalogue", ""])
     return "\n".join(modules), receipt

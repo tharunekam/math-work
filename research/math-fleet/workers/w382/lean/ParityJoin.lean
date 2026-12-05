@@ -27,14 +27,14 @@ theorem cannot_cover {width p : Nat} {r : Row} (ok : legal width p r = true)
     {s : Nat → Bool} (free : Free s width) (f₀ : s (2*r.f₀+p) = true)
     (f₁ : s (2*r.f₁+p) = true) (g₀ : s (2*r.g₀+(1-p)) = true)
     (g₁ : s (2*r.g₁+(1-p)) = true) : False := by
-  have h := Bool.and_eq_true.mp ok
-  obtain ⟨pos, inside⟩ := of_decide_eq_true h.1
+  simp only [legal, Bool.and_eq_true] at ok
+  obtain ⟨pos, inside⟩ := of_decide_eq_true ok.1
   cases side : r.fixedFirst
-  · have order := h.2
+  · have order := ok.2
     simp [side] at order
     rcases order with ⟨a, b, c, d⟩
     exact free r.first r.step pos inside (a ▸ g₀) (b ▸ f₀) (c ▸ g₁) (d ▸ f₁)
-  · have order := h.2
+  · have order := ok.2
     simp [side] at order
     rcases order with ⟨a, b, c, d⟩
     exact free r.first r.step pos inside (a ▸ f₀) (b ▸ g₀) (c ▸ f₁) (d ▸ g₁)
@@ -46,18 +46,18 @@ def blocked (fixed : Nat) (columns : Nat → Nat) : List Row → Nat
     (if fixed.testBit r.f₀ && fixed.testBit r.f₁ then columns r.g₀ &&& columns r.g₁ else 0)
       ||| blocked fixed columns rows
 
-def survivors (universe fixed : Nat) (columns : Nat → Nat) (rows : List Row) :=
-  universe ^^^ (universe &&& blocked fixed columns rows)
+def survivors (domain fixed : Nat) (columns : Nat → Nat) (rows : List Row) :=
+  domain ^^^ (domain &&& blocked fixed columns rows)
 
 /-- A progression-free selector survives every row of the bit-parallel join.
 The representation permits either original parity on the fixed side. -/
-theorem keeps_free {s : Nat → Bool} {width p fixed entry universe : Nat}
-    (free : Free s width) (inUniverse : universe.testBit entry = true)
+theorem keeps_free {s : Nat → Bool} {width p fixed entry domain : Nat}
+    (free : Free s width) (inUniverse : domain.testBit entry = true)
     (columns : Nat → Nat) (rows : List Row)
     (rowsOK : ∀ r ∈ rows, legal width p r = true)
     (left : ∀ j, fixed.testBit j = true → s (2*j+p) = true)
     (right : ∀ j, (columns j).testBit entry = true → s (2*j+(1-p)) = true) :
-    (survivors universe fixed columns rows).testBit entry = true := by
+    (survivors domain fixed columns rows).testBit entry = true := by
   have clear : (blocked fixed columns rows).testBit entry = false := by
     induction rows with
     | nil => simp [blocked]
@@ -68,10 +68,9 @@ theorem keeps_free {s : Nat → Bool} {width p fixed entry universe : Nat}
       · simp only [active, if_true, Nat.testBit_and]
         apply Bool.eq_false_iff.mpr
         intro conflict
-        have hs := Bool.and_eq_true.mp active
-        have ht := Bool.and_eq_true.mp conflict
+        simp only [Bool.and_eq_true] at active conflict
         exact cannot_cover (rowsOK r (by simp)) free
-          (left _ hs.1) (left _ hs.2) (right _ ht.1) (right _ ht.2)
+          (left _ active.1) (left _ active.2) (right _ conflict.1) (right _ conflict.2)
       · simp [active]
   simp [survivors, Nat.testBit_and, Nat.testBit_xor, clear, inUniverse]
 

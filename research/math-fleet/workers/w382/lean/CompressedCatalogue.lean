@@ -44,7 +44,7 @@ theorem raw_sound (tree : Catalogue) (base pos : Nat)
     by_cases h : base ≤ word
     · have same : word-base = pos := by
         simpa only [raw, if_pos h, Nat.testBit_two_pow, decide_eq_true_eq] using live
-      exact ⟨0, by decide, by simp only [entry]; omega⟩
+      exact ⟨0, by simp [size], by simp only [entry]; omega⟩
     · simp [raw, h] at live
   | branch cut left right ihl ihr =>
     rw [raw, append_get] at live
@@ -73,6 +73,36 @@ theorem bits_at (tree : Catalogue) (i j : Nat) (inside : i < tree.size) :
     · simpa only [entry, bits, append_get, if_pos low] using ihl i low
     · have tail : i-left.size < right.size := by omega
       simpa only [entry, bits, append_get, if_neg low] using ihr (i-left.size) tail
+
+def words : Catalogue → List Nat
+  | .empty => []
+  | .item word => [word]
+  | .branch _ left right => left.words ++ right.words
+
+theorem entry_of_mem (tree : Catalogue) {m : Nat} (member : m ∈ tree.words) :
+    ∃ i < tree.size, tree.entry i = m := by
+  induction tree with
+  | empty => simp [words] at member
+  | item word =>
+    have eq : m = word := by simpa only [words, List.mem_singleton] using member
+    exact ⟨0, by simp [size], eq.symm⟩
+  | branch cut left right ihl ihr =>
+    rcases List.mem_append.mp member with l | r
+    · obtain ⟨i, inside, found⟩ := ihl l
+      exact ⟨i, by simp only [size]; omega, by simpa only [entry, if_pos inside] using found⟩
+    · obtain ⟨i, inside, found⟩ := ihr r
+      have hi : ¬ left.size+i < left.size := by omega
+      exact ⟨left.size+i, by simp only [size]; omega,
+        by simpa only [entry, if_neg hi, Nat.add_sub_cancel_left] using found⟩
+
+theorem census_of_search {s : Nat → Bool} {n k : Nat} (tree : Catalogue)
+    (hf : Free s n) (enough : k ≤ count s 0 n)
+    (checked : classify id tree.words n 0 [] 0 k = true) :
+    ∃ i < tree.size, tree.entry i = mask s 0 n := by
+  apply tree.entry_of_mem
+  have found := classify_sound (caps := id) hf (fun j len _ => count_le s j len)
+    n 0 [] 0 k (by omega) (by simp) enough checked
+  simpa only [Nat.pow_zero, Nat.one_mul, Nat.zero_add] using found
 
 /-- A bitwise cover of the uncompressed valid words gives an index for every
 actual free set of the specified cardinality. -/

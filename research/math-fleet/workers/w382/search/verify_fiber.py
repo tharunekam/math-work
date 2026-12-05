@@ -22,15 +22,16 @@ def initial(reverse):
     return e,o,forbidden
 
 
-def derive(forbidden, cap):
+def derive(forbidden, cap, width=45, selected=0, excluded=0):
+    assert not selected & excluded and (selected | excluded) < 1<<width
     tree = []
     def visit(ones, avail):
-        if ones.bit_count() > cap:
-            raise ValueError(f'counterexample in this fiber with odd mask {ones}')
         live = ones | avail
         reduced = {f & ~ones for f in forbidden if (f & live) == f}
         if 0 in reduced:
             tree.append(['conflict']); return
+        if ones.bit_count() > cap:
+            raise ValueError(f'counterexample in this fiber with moving mask {ones}')
         units = sum(r for r in reduced if r.bit_count()==1)
         avail &= ~units
         reduced = sorted((r for r in reduced if r & units == 0),key=lambda r:(r.bit_count(),r))
@@ -40,19 +41,20 @@ def derive(forbidden, cap):
                 used |= r; disjoint.append(r)
         if (ones|avail).bit_count()-len(disjoint) <= cap:
             tree.append(['bound',units,disjoint]);return
-        score=[0]*45
+        score=[0]*width
         for r in reduced:
             weight=6//r.bit_count(); z=r
             while z:
                 bit=z & -z; z ^= bit;score[bit.bit_length()-1]+=weight
-        choices=[i for i in range(45) if avail>>i & 1]
+        choices=[i for i in range(width) if avail>>i & 1]
         i=max(choices,key=lambda i:(score[i],-i));b=1<<i
         tree.append(['split',i,units]); visit(ones|b,avail^b);visit(ones,avail^b)
-    visit(0,(1<<45)-1)
+    visit(selected,((1<<width)-1) & ~(selected|excluded))
     return tree
 
 
-def replay(tree, forbidden, cap):
+def replay(tree, forbidden, cap, width=45, selected=0, excluded=0):
+    assert not selected & excluded and (selected | excluded) < 1<<width
     it = iter(tree);visited=0
     def descend(ones, avail):
         nonlocal visited
@@ -73,10 +75,10 @@ def replay(tree, forbidden, cap):
                 assert any(f & ~ones == mask for f in forbidden)
                 taken|=mask
             assert ones.bit_count()+avail.bit_count()-len(node[2])<=cap;return
-        assert kind=='split' and 0<=node[1]<45
+        assert kind=='split' and 0<=node[1]<width
         b=1<<node[1];assert avail & b
         descend(ones|b,avail^b);descend(ones,avail^b)
-    descend(0,(1<<45)-1);assert next(it,None) is None
+    descend(selected,((1<<width)-1) & ~(selected|excluded));assert next(it,None) is None
     return visited
 
 
