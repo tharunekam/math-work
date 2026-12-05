@@ -46,3 +46,45 @@ The inputs to `python screen-plane-classes.py --force-shorts` are
 survivors and all 50 Sidon types) and `forced-host-scan.json`. The 8 labelled
 embeddings of each factorization/type pair are samples. These quantities do
 not count all possible presentations or solve the original existence problem.
+
+## The bare four-host ancestor is impossible
+
+The selected original underlying Bose plane in `filtered-bose-base.json`
+already forbids every extension, even with no host choices prescribed.
+Its seeds (0,83,1421) and (0,480,887) each force six points of affine
+span 81, including an ambient triple in directions 852 and 1379 respectively.
+Both directions must be native. After adding their prescribed native joins,
+(0,9,643) forces 28 points. Run `python verify-bare-forced-shorts.py` to
+reproduce the two affine ranks and all 25 final joins. The recorded
+`bare-forced-shorts-obstruction.json` contains the entire certificate.
+
+## Surviving partial assignment for specimen 185
+
+Across the 8,800 sampled labelled embeddings the successive survivor counts
+were 325 after mandatory direct triangle hulls, 221 after vector host support
+checks, 206 after the single direct class pass, 145 after the fixed-point
+class calculation and 38 after forced native joins and the cap check. Testing
+all 121 possible three-dimensional vector spaces through every specified
+two-dimensional long support against the resulting class constraints left the
+same 38. They lie in three Sidon types: 23 of type 6.18, eight of type 6.20
+and seven of type 6.19. The full 38 are stored in `host-existence-scan.json`
+as rows with status zero and an index into `rigid-bose-screen.json`.
+
+The canonical surviving constructive checkpoint is `guarded-185-five.json`
+on `host-search-base-185.json`. Specimen 185 uses factorization 388, root 9,
+and Sidon type 6.18. Its fixed assignment has five locally complete vector
+hosts. Exhaustive checks concern the assigned local planes, the prescribed
+partial joins and the listed necessary conditions. They do not enumerate all
+possible global completions. The five choices were found in a randomized
+search with seed 534140 and a cap of 12 signed host attempts per remaining
+orbit per round. A second run from the frozen five choices with seed 534141
+and limit 160 tried 4,960 signed candidates without adding a sixth. The
+search did not exhaust all possible sixth hosts or all first five choices.
+
+Run `python verify-sample-185.py` to rebuild the checker in a fresh temporary
+directory, reconstruct the signed joins, check the original K10 factorization,
+verify every local triple, and rerun the ambient filters on the frozen five
+choices. It prints the JSON receipt in `guarded-185-five-receipt.json`.
+The long support host availability scan records the number of separate
+ordinary subspaces that pass the stated necessary checks. It does not certify
+jointly compatible host orientations or a completion of the finite design.

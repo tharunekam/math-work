@@ -16,6 +16,8 @@ import time
 parser = ArgumentParser(description=__doc__)
 parser.add_argument('--out', type=Path, required=True)
 parser.add_argument('--lean', default='lean')
+parser.add_argument('--checks-per-process', type=int, default=0,
+                    help='Split the 568 independent finite checks to cap peak memory.')
 args = parser.parse_args()
 src = Path(__file__).resolve().parent
 out = args.out.resolve()
@@ -56,10 +58,32 @@ expected.add('SmallProjectiveOrders.negative136')
 assert re.findall(r'^theorem (\w+) :', defs, re.M) == ['negative136']
 assert set(re.findall(r'^#print axioms (\S+)', checks, re.M)) == expected
 assert len(expected) == 569
-receipt = {'lean_git_hash':git_hash,'lean_version':version,'source_sha256':hashes,'commands':[]}
+compile_mods = list(mods)
+if args.checks_per_process < 0:
+    parser.error('--checks-per-process must be nonnegative')
+if args.checks_per_process:
+    lines = checks.splitlines()
+    theorem_lines = [line for line in lines if line.startswith('theorem ')]
+    before = lines[:next(i for i,line in enumerate(lines) if line.startswith('theorem '))]
+    assert all(line.endswith(' := rfl') for line in theorem_lines)
+    assert all(not line or line.startswith(('theorem ','end ','#print axioms '))
+               for line in lines[len(before):])
+    compile_mods = [mods[0]]
+    for i in range(0,len(theorem_lines),args.checks_per_process):
+        chunk = theorem_lines[i:i+args.checks_per_process]
+        names = ['SmallProjectiveOrders.Checks.'+line.split(' ',2)[1] for line in chunk]
+        if i == 0:
+            names.append('SmallProjectiveOrders.negative136')
+        module = f'SmallProjectivePart{i:03}'
+        body = before + chunk + ['end SmallProjectiveOrders.Checks',''] + [
+            '#print axioms '+name for name in names]
+        (stage/(module+'.lean')).write_text('\n'.join(body)+'\n')
+        compile_mods.append(module)
+receipt = {'lean_git_hash':git_hash,'lean_version':version,'source_sha256':hashes,
+           'checks_per_process':args.checks_per_process,'commands':[]}
 def save():
     (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
-for mod in mods:
+for mod in compile_mods:
     cmd = [lean,'-j1','-R',str(stage)]
     if mod == mods[0]:
         cmd.extend(['-o',str(stage/(mod+'.olean'))])
@@ -76,10 +100,12 @@ for mod in mods:
     if proc.returncode:
         raise SystemExit(f'{mod} returned {proc.returncode}. See {log}.')
 observed = {}
-for line in (out/'SmallProjectiveChecks.log').read_text().splitlines():
+audit_lines = [line for mod in compile_mods[1:] for line in (out/(mod+'.log')).read_text().splitlines()]
+for line in audit_lines:
     m = re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.*?)\])",line)
     if not m:
         raise SystemExit('Unexpected compiler output: '+line)
+    assert m[1] not in observed
     observed[m[1]] = [a.strip() for a in (m[2] or '').split(',') if a.strip()]
 assert set(observed) == expected
 assert not {a for axioms in observed.values() for a in axioms} - {'propext','Classical.choice','Quot.sound'}

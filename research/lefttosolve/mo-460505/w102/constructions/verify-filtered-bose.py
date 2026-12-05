@@ -1,5 +1,5 @@
 """Independent checker for the guarded host fragment. Writes signed ternary defect data."""
-import ctypes as C,json,sys
+import ctypes as C,json,os,sys
 from itertools import combinations
 from pathlib import Path
 root=Path(__file__).parent
@@ -38,6 +38,6 @@ for model in sets:
   assert len(pts)==(3 if J[a][b]==c else 27)
 cd=(C.c_short*2187)(*([-1]*2187));w=(C.c_int*3)()
 for a,b in D.items():cd[id(a)]=id(b)
-l=C.CDLL('/tmp/check-partial-hulls.so');l.check_partial.argtypes=[C.POINTER(C.c_short),C.POINTER(C.c_int)];assert l.check_partial(cd,w)==0
+l=C.CDLL(os.environ.get('BOSE_HULL_LIBRARY','/tmp/check-partial-hulls.so'));l.check_partial.argtypes=[C.POINTER(C.c_short),C.POINTER(C.c_int)];assert l.check_partial(cd,w)==0
 if len(sys.argv)>2:Path(sys.argv[2]).write_text(''.join(f'{id(a)} {id(b)}\n'for a,b in sorted(D.items())))
 print(json.dumps({'source':hostfile.name,'assigned_directions':len(D)//2,'unassigned_directions':1093-len(D)//2,'vector_hosts':len(allplanes),'prescribed_shorts':len(hs),'certified_27_point_plane_cosets':729+81*len(allplanes),'every_triangle_class_passes_forced_join_test':True,'theorem_complete':False},indent=2))
