@@ -1,0 +1,135 @@
+name: W28 native Git replay and stock MO 259626 checker
+on:
+  push:
+    branches: [research/math-fleet/w28]
+    paths: ['.github/workflows/w28-mo259626-native-replay.yml']
+permissions:
+  contents: read
+concurrency:
+  group: w28-mo259626-native-replay-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: macos-15
+    timeout-minutes: 125
+    env:
+      BASE: cb151dc4c59778f93d1616d2876f36655f85e5d8
+      CANDIDATE: f740e8db9a159c5febde2be65a992f77be6a1707
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      PACKET: evidence/research/math-fleet/workers/w28/runs/20261204T1907Z-mo259626/publication/short-cb151dc4
+    steps:
+      - name: Read the packet from the triggering commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w28/runs/20261204T1907Z-mo259626/publication/short-cb151dc4/
+      - name: Fetch the canonical prerequisite and stock checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cb151dc4c59778f93d1616d2876f36655f85e5d8
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-259626.lean
+            /proofs/mo-259626.lean
+      - name: Verify the incremental bundle and reconstruct its clean submission
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse HEAD:proofs)" = 7f7ca126d339c9be42550628cc4c468923cfd59a
+          git -C canonical cat-file -e "$BASE:proofs"
+          git --version | tee results/git-version.txt
+          python3 -I "$PACKET/replay.py" canonical 2>&1 | tee results/native-git.log
+          python3 -c 'from pathlib import Path; import base64,sys; Path(sys.argv[2]).write_bytes(base64.b64decode(b"".join(Path(sys.argv[1]).read_bytes().split()),validate=True))' "$PACKET/mo-259626.bundle.b64" "$RUNNER_TEMP/short.bundle"
+          git -C canonical bundle unbundle "$RUNNER_TEMP/short.bundle"
+          git -C canonical checkout --detach "$CANDIDATE"
+          proof=proofs/mo-259626.lean
+          test "$(git -C canonical rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C canonical diff-tree --no-commit-id --name-status --no-renames -r "$BASE" HEAD)" = $'A\tproofs/mo-259626.lean'
+          test -z "$(git -C canonical status --porcelain)"
+          echo "1e2deabe7aa9172d46c3d840e82176682355a14fb470879282c6768664243820  canonical/$proof" | shasum -a 256 -c -
+          python3 -I canonical/tools/lint.py "canonical/$proof" canonical/data/catalog.json > results/lint.json
+          cat results/lint.json
+          python3 - "$GITHUB_SHA" "$BASE" "$CANDIDATE" <<'PY' > results/checkout.json
+          import json, platform, sys
+          print(json.dumps(dict(worker=sys.argv[1], prerequisite=sys.argv[2], candidate=sys.argv[3], os=platform.platform(), machine=platform.machine(), only_path="proofs/mo-259626.lean", proof_sha256="1e2deabe7aa9172d46c3d840e82176682355a14fb470879282c6768664243820", bundle_sha256="5ef8c580e7e1d525c4b9c1a53e0455f7dd42245f7c1f0d039f4a4c1283882fe7", native_git_exit=0), indent=2))
+          PY
+      - name: Archive native Git and lint receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w28-native-mo259626-git
+          path: results/
+          if-no-files-found: warn
+      - name: Check out the immutable formal environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned arm64 compiler and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
+          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
+          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$tarball"
+          if ! command -v timeout >/dev/null && ! command -v gtimeout >/dev/null; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install coreutils
+          fi
+          gnu_path="$(brew --prefix coreutils)/libexec/gnubin"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$gnu_path:$PATH"
+          command -v timeout
+          printf '%s\n' "$gnu_path" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1 || (cd formal && lake exe cache get) >> results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+      - name: Run the unmodified stock checker on candidate HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          printf '%s\n' 'OMA_FC=<workspace>/formal bash tools/check.sh proofs/mo-259626.lean <workspace>/results/verdict.json' > results/command.txt
+          rc=0
+          (cd canonical && bash tools/check.sh proofs/mo-259626.lean "$GITHUB_WORKSPACE/results/verdict.json") > results/stock-check.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" > results/stock-check.exit
+          cat results/stock-check.log
+          if test -f results/verdict.json; then cat results/verdict.json; fi
+          test "$rc" = 0
+          python3 -I - <<'PY'
+          import json
+          from pathlib import Path
+          verdict=json.loads(Path("results/verdict.json").read_text())
+          if verdict.get("verdict") != "accepted":
+              raise SystemExit("stock checker did not accept this candidate")
+          PY
+      - name: Preserve native checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-native-mo259626-stock
+          path: results/
+          if-no-files-found: warn

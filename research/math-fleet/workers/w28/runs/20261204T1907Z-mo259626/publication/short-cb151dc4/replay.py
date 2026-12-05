@@ -76,6 +76,9 @@ def main():
         receiver = temp / "receiver.git"
         git(temp, "init", "--quiet", "--bare", "--object-format=sha1", str(receiver))
         (receiver / "objects/info/alternates").write_text(objects + "\n")
+        # Only this prerequisite and its trees are required for the incremental packet.
+        # The alternate can itself be a depth-one canonical checkout.
+        (receiver / "shallow").write_text(BASE + "\n", encoding="ascii")
         require(git(receiver, "rev-parse", BASE + "^{tree}").decode().strip() == BASE_TREE,
                 "incorrect base root tree")
         require(git(receiver, "rev-parse", BASE + ":proofs").decode().strip() == BASE_PROOFS,
