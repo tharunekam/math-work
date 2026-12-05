@@ -1,0 +1,27 @@
+{
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    "cc -std=c11 -O1 replay-small.c -o replay-small",
+    "python -I decode.py full.sharp.txt 61_decision_files 7256.tape",
+    "./replay-small 7256.tape",
+    "cc -std=c11 -O1 replay-additional.c -o replay-four",
+    "./replay-four extra-four.tape 4"
+  ],
+  "statuses": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "separate_native_verifier": true,
+  "total_embeddings": 7260,
+  "unit_propagation_failed_literals": 353480,
+  "true_original_clause_contradictions": 385522,
+  "original_row_inspections": 1477817150,
+  "original_clauses": 21460,
+  "source_population_7258": "a55fb17325c2369bb961805617e3152ced23ab1eac50e0014a6ca37b493062e1",
+  "native_decision_archive": "722027fb36f1e2478dd444dc1221c4f7e1188f4d",
+  "baseline_archive": "92561009265ba132ce3d29de15f0e8e971ce93f7",
+  "scope": "Full native replay. Current ordinary certificates are individual geometric cases and structural transfers."
+}
