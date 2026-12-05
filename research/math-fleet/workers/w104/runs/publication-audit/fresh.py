@@ -55,6 +55,15 @@ def evidence_for_pr(number):
                     "author": pr["user"]["login"], "head": pr["head"]["sha"], "files": files}
 
 
+def checked_pr(number):
+    try:
+        return evidence_for_pr(number)
+    except (OSError, ValueError) as exc:
+        # The public PR-files endpoint can return 500 for very large batches.
+        # Its failure does not invalidate canonical Git or either site's exact-path result.
+        return number, {"state": "unverified", "files": [], "error": str(exc)}
+
+
 def immediate(path):
     kind, name = path.split("/", 1)
     stem = name.removesuffix(".lean")
@@ -90,7 +99,7 @@ def main(output):
                 if hit:
                     priority_by_path[target][service] = hit
         numbers = set(cfg["known_prs"].values())
-        prior = dict(pool.map(evidence_for_pr, sorted(numbers)))
+        prior = dict(pool.map(checked_pr, sorted(numbers)))
     for row in records:
         p = row["path"]
         row["canonical_blob"] = tree.get(p)
@@ -104,8 +113,12 @@ def main(output):
     out = {"checked_at":datetime.now(timezone.utc).isoformat(),"upstream_main":head,
            "paths_checked":len(checks),"checks":["Git tree","signed priority","pending priority",
               "known open PR changed files"],"records":records,
+           "pr_path_rechecks_complete": all("error" not in value for value in prior.values()),
            "pulls":{n:{k:v for k,v in pr.items() if k!="files"} for n,pr in prior.items()}}
     Path(output).write_text(json.dumps(out, indent=2)+"\n")
+    errors = {n: pr["error"] for n, pr in prior.items() if "error" in pr}
+    if errors:
+        print("Ancillary PR path reads requiring independent evidence:", errors)
     print("checked", len(records), "destinations and", len(checks), "distinct destination/prerequisite paths")
     for row in records:
         if not row["canonical_blob"] and not row["priority"] and not row["known_open_prs"]:
