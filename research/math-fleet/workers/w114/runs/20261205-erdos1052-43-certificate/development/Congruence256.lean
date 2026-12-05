@@ -51,7 +51,9 @@ private def advance (mask d : ℕ) : ℕ :=
 private theorem keeps {mask i : ℕ} (d : ℕ) (h : mask.testBit i = true) :
     (advance mask d).testBit i = true := by
   unfold advance
-  split <;> simp [Nat.testBit_or,h]
+  split
+  · exact h
+  · simp only [Nat.testBit_or,h,Bool.true_or]
 
 private theorem includes {mask i d : ℕ} (hi : i<64) (hd : d<64) (h : mask.testBit i=true) :
     (advance mask d).testBit ((d+i)%64) = true := by
