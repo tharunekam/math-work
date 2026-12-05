@@ -6,12 +6,20 @@ on:
       - research/math-fleet/workers/w844/priority/fast-coverage.py
 permissions:
   contents: write
-  actions: read
+  actions: write
 jobs:
   census:
     runs-on: macos-15
     timeout-minutes: 155
     steps:
+      - name: Retire the earlier W844 census only if it has not started
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47571713812" --jq '[.head_sha,.status]|join(" ")')
+          if [[ "$prior" == "f84249684e1f8993c76dae4092fc65e0897df949 queued" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/47571713812/cancel" || true
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           sparse-checkout: research/math-fleet/workers/w844/priority

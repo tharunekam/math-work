@@ -2,6 +2,7 @@
 import concurrent.futures
 import datetime
 import gzip
+import hashlib
 import json
 import os
 import pathlib
@@ -83,6 +84,26 @@ def work():
         for pr,head,fset in db.execute('select pr,head,paths from files_v1'):
             seq=json.loads(fset)
             if seq: seed[pr,head]=relevant(seq)
+    with open('w245.zip','wb') as dest:
+        subprocess.run(['gh','api','repos/tharunekam/math-work/actions/artifacts/15947588488/zip'],stdout=dest,check=True)
+    assert hashlib.sha256(pathlib.Path('w245.zip').read_bytes()).hexdigest()=='f229e9a8520717d269584b34d2543485a1736782751efa521d591bece0dc2a28'
+    effective={188769:'0d8733661f88d30bdc15bdcc5bcf38c7c94e5caa',189459:'ac71ffb4f6f2bf669ae0cf41eade86ec7a66eea1',194170:'f1f8deeb03185b83afe306d41700c3795fc40135',194238:'b315815ca5692e41ab739c0d153e6d1c559acd3d'}
+    w245hits=[]; versions=set(); endpoints=0
+    with zipfile.ZipFile('w245.zip') as arc:
+        clearance=json.loads(arc.read('clearance.json'))
+        assert clearance['terminal_profiles']['gaps']==0
+        with arc.open('current-changed-paths.jsonl.gz') as raw,gzip.GzipFile(fileobj=raw) as gz:
+            for line in gz:
+                row=json.loads(line); pr,head,seq=row['pr'],row['head'],row['paths']
+                assert (pr,head) not in versions and len(seq)==len(set(seq))
+                if not seq: assert effective.get(pr)==head
+                versions.add((pr,head)); endpoints+=len(seq)
+                got=relevant(seq); seed[pr,head]=got
+                w245hits.extend([pr,head,p] for p in got)
+    assert len(versions)==6464 and endpoints==264728
+    post('w245',{'archive':15947588488,'nominal_empty_native_resolution':47568533869,
+                 'versions':len(versions),'paths':endpoints,'hits':w245hits,
+                 'cutoff':clearance['terminal_profiles']['check_end'],'scope':clearance['scope']})
     before=count();rows={}
     pages=list(range(1,(before+99)//100+3))
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
