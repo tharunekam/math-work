@@ -4,10 +4,9 @@ on:
     branches: [research/math-fleet/w242]
     paths:
       - '.github/workflows/w242-geometry.yml'
-      - 'research/math-fleet/workers/w242/lemmas/**.lean'
 concurrency:
   group: w242-unfolding-geometry
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -68,7 +67,7 @@ jobs:
           lean -j1 -o "$target.olean" "$target.lean" > "$top/results/canonical-import.log" 2>&1
           : > "$top/results/command.txt"
           status=0
-          for module in RayPerimeter PlanarSectors FacetClassification FacetPlacement; do
+          for module in RayPerimeter RelativeInterior PlanarSectors FacetClassification FacetPlacement TriangleInterior Hinges; do
             echo "lean -j1 -o $module.olean $module.lean" | tee -a "$top/results/command.txt"
             lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee -a "$top/results/stdout" || status=1
           done
@@ -78,6 +77,16 @@ jobs:
           import PlanarSectors
           import FacetPlacement
           import FacetClassification
+          import TriangleInterior
+          import Hinges
+          #print axioms DurerFleet.facet_interior_mem_openCone
+          #print axioms DurerFleet.agree_on_hinge_line
+          #print axioms DurerFleet.agree_on_hinge
+          #print axioms DurerFleet.dual_star_isTree
+          #print axioms DurerFleet.isTree_of_base_facet
+          #print axioms DurerFleet.pos_on_intrinsicInterior
+          #print axioms DurerFleet.exposed_vertexHull
+          #print axioms DurerFleet.inter_vertexHull
           #print axioms DurerFleet.exists_facet_placement
           #print axioms DurerFleet.exposed_eq_hull_vertices
           #print axioms DurerFleet.three_ray_perimeter
