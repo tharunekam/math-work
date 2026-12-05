@@ -47,10 +47,16 @@ def main():
     certs=[edge_certificate(p,r) for p,r in [(1,3),(2,8),(4,29),(8,400)]]
     by_p={c["spacing"]:c for c in certs}
     pstats={}
+    odd_factor_pairs=0
     for p in range(1,max_spacing+1):
         ages=[]
         for d in range(west_limit+1):
             bits=traces[d]^traces[d+p]
+            least=bits & -bits
+            power=p & -p
+            power_diff=traces[d]^traces[d+power]
+            assert least==(power_diff & -power_diff)
+            odd_factor_pairs+=1
             ages.append(first_bit(bits) if bits else max_age+1)
         assert all(a<=b for a,b in zip(ages,ages[1:])),p
         power=p&-p
@@ -64,7 +70,10 @@ def main():
     path=Path(__file__).with_name("Rule30WesternSeparation.lean")
     if not path.exists():
         path=Path(__file__).resolve().parent.parent/"w51-rule30-20261205t0202z"/"lean"/path.name
+    odd=path.with_name("Rule30WesternOddScales.lean")
     return {"source_sha256":sha256(path.read_bytes()).hexdigest(),
+            "western_odd_scales_sha256":sha256(odd.read_bytes()).hexdigest(),
+            "odd_factor_pairs":odd_factor_pairs,
             "fixed_coordinate_observations":(last_site+1)*(max_age+1),
             "pointwise_spacetime_comparisons":comparisons,
             "physical_observer_pairs":(west_limit+1)*max_spacing,

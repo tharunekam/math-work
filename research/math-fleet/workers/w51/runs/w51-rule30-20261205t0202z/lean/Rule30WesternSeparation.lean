@@ -236,4 +236,63 @@ theorem eventually_exact (p : ℕ) (positive : 0 < p) :
     · exact prefix j (by omega)
     · simpa only [show j=c by omega] using matching
 
+/-- A later common p-step return exists at depth R exactly when R precedes
+the eventual first-disagreement age. -/
+theorem cutoff_gt_iff (p R : ℕ) (positive : 0<p) :
+    R < cutoff p positive ↔ ∃ t, Agree t (t+p) R := by
+  classical
+  constructor
+  · intro small
+    have ok : ¬ fails p R := Nat.find_min (some_failure p positive) small
+    exact not_not.mp ok
+  · rintro ⟨t,h⟩
+    by_contra! smaller
+    have bad : fails p (cutoff p positive) := Nat.find_spec (some_failure p positive)
+    exact bad ⟨t, fun j hj => h j (by omega)⟩
+
+/-- Appending one binary diagonal to a returning prefix allows a return at
+twice the spacing. At three consecutive p-spaced observations of the new
+bit, two agree, while the entire smaller window is already equal. -/
+theorem extend_return {t p R : ℕ} (h : Agree t (t+p) R) :
+    ∃ v, Agree v (v+2*p) (R+1) := by
+  have append {a b : ℕ} (low : Agree a b R) (edge : west (R+1) a=west (R+1) b) :
+      Agree a b (R+1) := by
+    intro j hj
+    by_cases inside : j≤R
+    · exact low j inside
+    · simpa only [show j=R+1 by omega] using edge
+  have twice {v : ℕ} (one : Agree v (v+p) (R+1)) : Agree v (v+2*p) (R+1) := by
+    have next := steps one p
+    intro j hj
+    rw [show v+2*p=v+p+p by omega]
+    exact (one j hj).trans (next j hj)
+  have h2 := steps h p
+  let a := west (R+1) t
+  let b := west (R+1) (t+p)
+  let c := west (R+1) (t+p+p)
+  by_cases ab : a=b
+  · exact ⟨t,twice (append h ab)⟩
+  by_cases bc : b=c
+  · exact ⟨t+p,twice (append h2 bc)⟩
+  have ac : a=c := by cases a <;> cases b <;> cases c <;> simp_all
+  refine ⟨t, ?_⟩
+  rw [show t+2*p=t+p+p by omega]
+  exact append (fun j hj => (h j hj).trans (h2 j hj)) ac
+
+/-- The sharp worst-case age strictly increases on doubling a western
+spacing. In particular arbitrarily many early observations may agree. -/
+theorem cutoff_double_strict (p : ℕ) (positive : 0<p) :
+    cutoff p positive < cutoff (2*p) (by omega) := by
+  let c := cutoff p positive
+  have nonzero : 0<c := by
+    apply (cutoff_gt_iff p 0 positive).mpr
+    refine ⟨0, ?_⟩
+    intro j hj
+    obtain rfl : j=0 := by omega
+    rw [west_zero,west_zero]
+  obtain ⟨t,h⟩ := (cutoff_gt_iff p (c-1) positive).mp (by change c-1<c; omega)
+  obtain ⟨v,extended⟩ := extend_return h
+  apply (cutoff_gt_iff (2*p) c (by omega)).mpr
+  exact ⟨v,by rwa [show c-1+1=c by omega] at extended⟩
+
 end W51.WesternSeparation
