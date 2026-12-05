@@ -6,6 +6,8 @@ on:
       - '.github/workflows/w16-inverse-threshold.yml'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyOrderInverse.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyInverseLimits.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyInverseSection.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyInverseCluster.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_inverse.py'
 permissions:
   contents: read
@@ -67,7 +69,9 @@ jobs:
           cp "prerequisite/$RESEARCH/Support.lean" stage/Support.lean
           cp "prerequisite/$RESEARCH/checkpoints/ramsey_cluster/RamseyDrift.lean" stage/RamseyDrift.lean
           printf '%s  %s\n' 69eb6126db0a175f54b4f768bd8c413cd1119aaa4bff7de024d2cd0a5d53c1f6 stage/Support.lean e1f33c859be781a8618603d03e5b76aa55814419e1b9618b4f25d64135d0147b stage/RamseyDrift.lean | sha256sum --check
-          for mod in RamseyOrderInverse RamseyInverseLimits; do
+          cp "prerequisite/$RESEARCH/checkpoints/ramsey_cluster/ClusterInterval.lean" stage/ClusterInterval.lean
+          printf '%s  %s\n' 72ce3c9663f7ebba27030b95b3357c6519766942bc1128e5e906ca10a234e2b3 stage/ClusterInterval.lean | sha256sum --check
+          for mod in RamseyOrderInverse RamseyInverseLimits RamseyInverseSection RamseyInverseCluster; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
           sha256sum stage/*.lean > results/source.sha256

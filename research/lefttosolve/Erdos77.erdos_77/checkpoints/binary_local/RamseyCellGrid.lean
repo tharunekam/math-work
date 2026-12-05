@@ -14,10 +14,10 @@ theorem many_heavy (N q L : ℕ) (pos : 0<N) (qp : 0<q) (small : 2*q*L≤N)
   have split : (∑v∈X,D v)+(∑v∈Y,D v)=∑v,D v:=
     sum_filter_add_sum_filter_not univ (fun v=>L≤D v) D
   have ex : (∑v∈X,D v)≤X.card*N :=by
-    simpa only [sum_const,nsmul_eq_mul] using sum_le_sum (s:=X) (fun v _=>cap v)
+    simpa only [sum_const,nsmul_eq_mul,Nat.cast_id] using sum_le_sum (s:=X) (fun v _=>cap v)
   have ey : (∑v∈Y,D v)≤Y.card*L :=by
     have h (v) (hv : v∈Y) : D v≤L:=(Nat.lt_of_not_ge (mem_filter.mp hv).2).le
-    simpa only [sum_const,nsmul_eq_mul] using sum_le_sum h
+    simpa only [sum_const,nsmul_eq_mul,Nat.cast_id] using sum_le_sum h
   have cy : Y.card≤N:=by simpa using card_le_card (filter_subset (fun v : Fin N=>¬L≤D v) univ)
   change L≤X.card
   by_contra! h
@@ -56,7 +56,7 @@ theorem arbitrary_cell_grid (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0<q)
   obtain ⟨a,_,maximal⟩:=exists_max_image univ freq populated
   have frequent : N*N≤q*(freq a) :=by
     rw [total]
-    simpa only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] using
+    simpa only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_id] using
       sum_le_sum (s:=univ) (fun b hb=>maximal b hb)
   let X:=univ.filter (fun v=>L≤(row a v).card)
   let Y:=univ.filter (fun w=>L≤(col a w).card)

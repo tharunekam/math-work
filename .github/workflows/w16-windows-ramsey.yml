@@ -1,0 +1,124 @@
+name: W16 native Windows Ramsey proof checks
+on:
+  push:
+    branches: [verification/w16-erdos77-binary-local-20261205]
+    paths:
+      - '.github/workflows/w16-windows-ramsey.yml'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_windows_ramsey.py'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCell*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyInverse*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyOrderInverse.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTwinAllIndices.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMoment*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosSpencerChoir.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosSpencerArithmetic.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosAlteration.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosRamseyModel.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/port_first_moment.py'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidth*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_modular_arity.py'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_inverse.py'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_twin_all.py'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_cell_grid.py'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_first_moment.py'
+permissions:
+  contents: read
+concurrency:
+  group: w16-windows-ramsey-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2022
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: inverse
+            prerequisite: 3c856d3983ac62d1df35f8fc36b4401f9717e1dc
+          - suite: first-moment
+            prerequisite: 635600fa927293dbbf96f81231beddb703aafacd
+          - suite: width
+            prerequisite: 635600fa927293dbbf96f81231beddb703aafacd
+          - suite: cell
+            prerequisite: afe518111ea702c7d57beedf2217add50a3b6f80
+          - suite: twin-all
+            prerequisite: afe518111ea702c7d57beedf2217add50a3b6f80
+    name: ${{ matrix.suite }}
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve Git source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.prerequisite }}
+          path: prerequisite
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: matrix.suite == 'cell' || matrix.suite == 'first-moment' || matrix.suite == 'width'
+        with:
+          repository: yidiq7/ProbMethodCombinatorics
+          ref: 12a1781f83ae71745f9bf2ca67afb717125508e5
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ProbMethodCombinatorics/
+            /lean-toolchain
+            /lake-manifest.json
+      - name: Install byte-pinned native Lean
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+      - name: Restore pinned package cache and compile the genuine FC Ramsey dependency
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum --check
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) >results/cache.log 2>&1 || { tail -c 8000 results/cache.log; exit 1; }
+          (cd formal && lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey) >results/ramsey-build.log 2>&1 || { cat results/ramsey-build.log; exit 1; }
+      - name: Strict native proof and axiom checks
+        env:
+          W16_SUITE: ${{ matrix.suite }}
+          W16_FROZEN: ${{ matrix.prerequisite }}
+        run: python "evidence/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_windows_ramsey.py" "$W16_SUITE" "$W16_FROZEN"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w16-native-windows-${{ matrix.suite }}-${{ github.sha }}
+          path: results/
+          retention-days: 30

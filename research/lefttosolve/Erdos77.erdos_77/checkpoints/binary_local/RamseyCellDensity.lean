@@ -101,7 +101,7 @@ theorem clique_with_many_columns {V W : Type*} [DecidableEq V] [DecidableEq W]
       _ ≤ (B-1)*(S.card.choose t) :=Nat.mul_le_mul_left _ sizeF
   have lower : Y.card*L.choose t≤(∑w∈Y,(F.filter (fun e=>e⊆nbr w)).card)*(A.choose t) :=by
     rw [sum_mul]
-    simpa only [sum_const,nsmul_eq_mul] using sum_le_sum localcount
+    simpa only [sum_const,nsmul_eq_mul,Nat.cast_id] using sum_le_sum localcount
   exact (Nat.not_lt_of_ge (lower.trans (Nat.mul_le_mul_right _ total))) mass
 
 end Erdos77CellRules

@@ -1,4 +1,4 @@
-"""Compile the full finite-graph and discrepancy development with the pinned Lean."""
+"""Compile the critically seeded arbitrary grid-cell label obstruction with the pinned Lean."""
 import argparse
 import hashlib
 import json
@@ -10,8 +10,11 @@ import subprocess
 MODULES = {
     "Support": 4,
     "RamseyDrift": 9,
-    "RamseyOrderInverse": 7,
-    "RamseyInverseLimits": 4
+    "ClusterInterval": 4,
+    "RamseyOrderInverse": 8,
+    "RamseyInverseLimits": 6,
+    "RamseyInverseSection": 5,
+    "RamseyInverseCluster": 3
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
@@ -29,17 +32,28 @@ def check(args):
         raise ValueError(version)
     records = {}
     for name, expected in MODULES.items():
-        path = source / (name + ".lean")
+        module_path = Path(*name.split("."))
+        path = (source / module_path).with_suffix(".lean")
         data = path.read_bytes()
         module = data.decode()
-        dependencies = re.findall(r"^import (\w+)\s*$", module, re.M)
-        for dep in dependencies:
-            if dep not in records or not records[dep]["accepted"]:
-                raise ValueError(f"{name} imported unverified {dep}")
+        imports = re.findall(r"^(?:public )?import ([A-Za-z0-9_.]+)\s*$", module, re.M)
+        dependencies = [dep for dep in imports if dep in MODULES]
+        missing = [dep for dep in dependencies if dep not in records]
+        if missing:
+            raise ValueError(f"{name} has missing or unordered dependencies {missing}")
+        blocked = [dep for dep in dependencies if not records[dep]["accepted"]]
+        if blocked:
+            records[name] = {"accepted": False, "blocked": blocked, "axioms": {}, "source_sha256": digest(data)}
+            print(name, "BLOCKED", blocked, flush=True)
+            continue
         declarations = re.findall(r"^#print axioms (\S+)\s*$", module, re.M)
+        if name == "ClusterInterval":
+            if digest(data) != "72ce3c9663f7ebba27030b95b3357c6519766942bc1128e5e906ca10a234e2b3": raise ValueError("unexpected frozen cluster source")
+            declarations = ["Erdos77Cluster." + name for name in declarations]
         if len(set(declarations)) != expected or len(declarations) != expected:
             raise ValueError(f"{name}: incorrect number of declarations")
-        obj = build / (name + ".olean")
+        obj = (build / module_path).with_suffix(".olean")
+        obj.parent.mkdir(parents=True, exist_ok=True)
         cmd = [args.lean, "-j1", "-DwarningAsError=true", "--json", "--root=" + str(source), "-o", str(obj), str(path)]
         search_path = os.pathsep.join(filter(None, (str(build), args.core_overlay)))
         run = subprocess.run(cmd, env=dict(os.environ, LEAN_PATH=search_path), stdout=subprocess.PIPE,
@@ -67,8 +81,10 @@ def check(args):
         receipt = {"source_commit": args.commit, "lean_version": version, "modules": records}
         (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
         print(name, len(axioms), accepted, diagnostics, flush=True)
-        if not accepted:
-            raise SystemExit(1)
+    receipt = {"source_commit": args.commit, "lean_version": version, "modules": records}
+    (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    if not all(item["accepted"] for item in records.values()):
+        raise SystemExit(1)
     print(f"{len(records)} modules, {sum(len(r['axioms']) for r in records.values())} verified axiom audits")
 
 if __name__ == "__main__":

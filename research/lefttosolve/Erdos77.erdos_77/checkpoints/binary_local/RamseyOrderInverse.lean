@@ -20,7 +20,7 @@ private theorem diagonal_zero : SimpleGraph.diagonalRamsey 0=0 :=by
   by_contra nonzero
   have bad:=Nat.pos_of_ne_zero nonzero
   obtain ⟨G,red,_⟩:=exists_ramseyFree_of_lt (n:=0) (k:=0) (l:=0) bad
-  exact G.not_cliqueFree_zero red
+  exact red ∅ (by simp)
 
 /-- Exact order adjunction for all natural indices, including zero. -/
 theorem index_le_guaranteed {k N : ℕ} : k≤guaranteed N ↔ SimpleGraph.diagonalRamsey k≤N :=by
@@ -66,6 +66,13 @@ theorem extremal_graph (N : ℕ) : ∃G : SimpleGraph (Fin N),graphScore G=guara
   exact max_le (Nat.lt_succ_iff.mp (cliqueNum_lt_of_free G red))
     (Nat.lt_succ_iff.mp (cliqueNum_lt_of_free Gᶜ blue))
 
+/-- The inverse is literally the least value of Mathlib's two graph
+clique numbers under every graph coloring at this order. -/
+theorem isLeast_graphScore (N : ℕ) : IsLeast (Set.range (graphScore (N:=N))) (guaranteed N) :=by
+  refine ⟨extremal_graph N,?_⟩
+  rintro z ⟨G,rfl⟩
+  exact guaranteed_le_graphScore G
+
 theorem guaranteed_tendsto : Tendsto guaranteed atTop atTop :=by
   apply tendsto_atTop.2
   intro k
@@ -92,5 +99,6 @@ end Erdos77Inverse
 #print axioms Erdos77Inverse.at_guaranteed
 #print axioms Erdos77Inverse.guaranteed_le_graphScore
 #print axioms Erdos77Inverse.extremal_graph
+#print axioms Erdos77Inverse.isLeast_graphScore
 #print axioms Erdos77Inverse.guaranteed_tendsto
 #print axioms Erdos77Inverse.diagonal_pred_tendsto

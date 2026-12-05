@@ -39,6 +39,7 @@ theorem backward_sandwich {k : ℕ} (kp : 0<k) (big : 2≤SimpleGraph.diagonalRa
       Real.log 2/(guaranteed (SimpleGraph.diagonalRamsey k-1):ℝ) :=by
   let r:=SimpleGraph.diagonalRamsey k
   let p:=guaranteed (r-1)
+  have rb : 2≤r:=big
   have htop : k≤guaranteed r:=index_le_guaranteed.mpr le_rfl
   have hbot : p<k:=by
     apply Nat.lt_of_not_ge
@@ -119,8 +120,54 @@ theorem ramsey_limit_iff_extremal_clique_rate {L : ℝ} (large : 1<L) :
     rw [formula]
     simpa only [Real.exp_log lp] using actual.exp
 
+noncomputable def inverseRoot (N : ℕ) : ℝ :=(N:ℝ)^(1/(guaranteed N:ℝ))
+
+theorem inverseRoot_eq_exp (N : ℕ) : inverseRoot N=Real.exp (inverseLog N) :=by
+  rcases N.eq_zero_or_pos with rfl|hn
+  · have bounded:=at_guaranteed 0
+    have lower:=le_diagonalRamsey (guaranteed 0)
+    have hz : guaranteed 0=0:=by omega
+    simp [inverseRoot,inverseLog,hz]
+  · rw [inverseRoot,Real.rpow_def_of_pos (by exact_mod_cast hn : (0:ℝ)<N),inverseLog,
+      one_div,div_eq_mul_inv]
+
+theorem inverseRoot_at_least_one (N : ℕ) : 1≤inverseRoot N :=by
+  rw [inverseRoot_eq_exp,←Real.exp_zero]
+  apply Real.exp_le_exp.mpr
+  rcases N.eq_zero_or_pos with rfl|hn
+  · simp [inverseLog]
+  · exact div_nonneg (Real.log_nonneg (by exact_mod_cast (show 1≤N from hn))) (Nat.cast_nonneg _)
+
+/-- Exact equivalence for every real candidate, including both sides
+of the canonical value question before any nontrivial lower bound is used. -/
+theorem ramsey_limit_iff_inverse_root (L : ℝ) :
+    Tendsto (fun k : ℕ=>(SimpleGraph.diagonalRamsey k:ℝ)^(1/(k:ℝ))) atTop (𝓝 L) ↔
+    Tendsto inverseRoot atTop (𝓝 L) :=by
+  have rf : normalizedRoot=(fun k=>Real.exp (normalizedLog k)):=funext normalizedRoot_eq_exp
+  have gf : inverseRoot=(fun N=>Real.exp (inverseLog N)):=funext inverseRoot_eq_exp
+  change Tendsto normalizedRoot atTop (𝓝 L) ↔ _
+  constructor
+  · intro h
+    have one : 1≤L:=ge_of_tendsto h (Filter.Eventually.of_forall fun k=>(normalizedRoot_mem_Icc k).1)
+    have pos : 0<L:=lt_of_lt_of_le zero_lt_one one
+    rw [rf] at h
+    have orig : Tendsto normalizedLog atTop (𝓝 (Real.log L)):=by
+      simpa only [Real.log_exp] using h.log pos.ne'
+    rw [gf]
+    simpa only [Real.exp_log pos] using ((log_limit_iff_inverse_log _).mp orig).exp
+  · intro h
+    have one : 1≤L:=ge_of_tendsto h (Filter.Eventually.of_forall inverseRoot_at_least_one)
+    have pos : 0<L:=lt_of_lt_of_le zero_lt_one one
+    rw [gf] at h
+    have orig : Tendsto inverseLog atTop (𝓝 (Real.log L)):=by
+      simpa only [Real.log_exp] using h.log pos.ne'
+    rw [rf]
+    simpa only [Real.exp_log pos] using ((log_limit_iff_inverse_log _).mpr orig).exp
+
 end Erdos77Inverse
 
+#print axioms Erdos77Inverse.inverseRoot_eq_exp
+#print axioms Erdos77Inverse.ramsey_limit_iff_inverse_root
 #print axioms Erdos77Inverse.forward_sandwich
 #print axioms Erdos77Inverse.backward_sandwich
 #print axioms Erdos77Inverse.log_limit_iff_inverse_log
