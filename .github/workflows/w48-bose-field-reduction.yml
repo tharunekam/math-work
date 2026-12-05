@@ -7,6 +7,11 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseDegreeBase.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseDegreeAlgebra.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseQuarticReduction.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/BosePowerRemainder.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseFieldMinors.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseFieldObstruction.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/DigitProgramWidth.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/BosePolynomialEvaluation.lean
 permissions:
   contents: write
 concurrency:
@@ -15,7 +20,7 @@ concurrency:
 jobs:
   field:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -41,28 +46,45 @@ jobs:
           root=Path.cwd()
           folder=root/'finite-packing'
           receipt={'source_commit':os.environ['GITHUB_SHA'],'lean_version':Path('/tmp/lean-version').read_text().strip(),'modules':[]}
-          for module in ('BoseDegreeBase','BoseDegreeAlgebra','BoseQuarticReduction'):
+          dependencies={
+              'DigitProgramWidth': [], 'BoseDegreeBase': [],
+              'BoseDegreeAlgebra': ['BoseDegreeBase'],
+              'BoseQuarticReduction': ['BoseDegreeAlgebra'],
+              'BoseFourPointIdentity': [],
+              'BosePolynomialEvaluation': ['BoseFourPointIdentity'],
+              'BosePowerRemainder': ['BoseQuarticReduction','BosePolynomialEvaluation'],
+              'BoseFieldMinors': ['BosePowerRemainder'],
+              'BoseFourPointUniversalRoot': ['BoseFourPointIdentity'],
+              'BoseFieldObstruction': ['BoseFieldMinors','BoseFourPointUniversalRoot']}
+          passed=set()
+          for module, prerequisites in dependencies.items():
+              missing=set(prerequisites)-passed
+              if missing:
+                  receipt['modules'].append({'module':module,'blocked_dependencies':sorted(missing)})
+                  continue
               command=['lean','-j1','-DElab.async=false','-o',module+'.olean',module+'.lean']
               start=time.monotonic()
               result=subprocess.run(command,cwd=folder,env=dict(os.environ,LEAN_PATH='.'),text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-              print(result.stdout,flush=True)
-              if result.returncode or re.search(r'warning:|error:|sorryAx',result.stdout):
-                  raise SystemExit(result.returncode or 1)
-              for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',result.stdout):
-                  if set(x.strip() for x in ax.split(','))-{'propext','Classical.choice','Quot.sound'}:
-                      raise SystemExit('unexpected axiom list '+ax)
-              if 'axioms' not in result.stdout or not (folder/(module+'.olean')).stat().st_size:
-                  raise SystemExit('missing axiom or kernel output')
-              receipt['modules'].append({'module':module,'command':command,'source_sha256':hashlib.sha256((folder/(module+'.lean')).read_bytes()).hexdigest(),'exit_status':result.returncode,'seconds':round(time.monotonic()-start,3),'stdout':result.stdout})
-          (root/'receipts/bose-field-quartic-hosted.json').write_text(json.dumps(receipt,indent=2)+'\n')
+              print(f'{module}: status {result.returncode}\n{result.stdout}',flush=True)
+              allowed={'propext','Classical.choice','Quot.sound'}
+              axiom_lists=re.findall(r'depends on axioms: \[([^\]]*)\]',result.stdout)
+              output=folder/(module+'.olean')
+              good=(result.returncode==0 and output.exists() and output.stat().st_size>0
+                    and 'axioms' in result.stdout and not re.search(r'warning:|error:|sorryAx',result.stdout)
+                    and all({x.strip() for x in ax.split(',')}<=allowed for ax in axiom_lists))
+              if good: passed.add(module)
+              receipt['modules'].append({'module':module,'command':command,'source_sha256':hashlib.sha256((folder/(module+'.lean')).read_bytes()).hexdigest(),'exit_status':result.returncode,'seconds':round(time.monotonic()-start,3),'validated':good,'stdout':result.stdout})
+          receipt['all_passed']=len(passed)==len(dependencies)
+          (root/'receipts/bose-field-stages-hosted.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          if receipt['all_passed']: Path('/tmp/w48-field-complete').touch()
           PY
           git config user.name 'math-fleet w48'
           git config user.email 'math-fleet-w48@users.noreply.github.com'
-          git add receipts/bose-field-quartic-hosted.json
-          git commit -m 'Erdos41: archive pinned quartic collinearity reduction [root sorry: 1]'
+          git add receipts/bose-field-stages-hosted.json
+          git commit -m 'Erdos41: record checked collinearity and digit-program stages [root sorry: 1]'
           for attempt in 1 2 3 4 5 6; do
             git pull --rebase origin research/math-fleet/w48
-            if git push origin HEAD:research/math-fleet/w48; then exit 0; fi
+            if git push origin HEAD:research/math-fleet/w48; then test -f /tmp/w48-field-complete; exit; fi
             sleep 4
           done
           exit 1
