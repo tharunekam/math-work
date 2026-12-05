@@ -5,7 +5,7 @@
   "url": "https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture",
   "timestamp": "2026-12-05T09:10:08Z",
   "status": "IN_PROGRESS",
-  "stage": "registered_regulator_basis_change_and_prime_kernel_verified",
+  "stage": "registered_finite_galois_factorization_and_regulator_basis_verified",
   "scope": "The full strong Birch–Swinnerton-Dyer conjecture over all number fields and all elliptic curves, with the specific WP definitions of period, regulator, Sha, Tamagawa and torsion. Research on the clean WP target also counts the mathematically overlapping number-field strongBSD entry as occupied.",
   "canonical_statement_git_blob": "d777574fd753d6e66a17c66e6fd16fdb36b5276b",
   "canonical_statement": "statements/wp-birch-and-swinnerton-dyer-conjecture.lean",
@@ -170,6 +170,13 @@
       "run": 47511691736,
       "record": "https://github.com/tharunekam/math-work/blob/7d000ffdb9e76647d371b9cc894743c8ed3ba99a/research/math-fleet/workers/w147/verification/47511691736-registered-prime-kernel.json",
       "scope": "At K : Type, every prime kernel of the registered Sha model is finite, by applying the prior proof of @wnf2s7jpj8-ops. Promotion to arbitrary universes is being checked in run 47517121156."
+    },
+    "registered_galois_factorization": {
+      "run": 47514487526,
+      "result": "verified",
+      "scope": "Each registered representative factors through a surjective restriction to a finite Galois group. A normal field on whose absolute subgroup the representative vanishes also supplies such a factorization.",
+      "artifact_sha256": "ea6a4e8ce97197bf8bcaa8b052c0436493fe5fd7b91474d61aa200b9a25f8696",
+      "receipt": "https://github.com/tharunekam/math-work/blob/c8f9d6a3bbb2a99304e62657eeec8cc6ef2e0f7c/research/math-fleet/workers/w147/descent/verification/47514487526.json"
     }
   },
   "publication": {
@@ -213,8 +220,8 @@
       "fact": "A nonzero meromorphic trailing coefficient together with the exact leading term implies finiteness of sha E. The proof of the rank and leading-term identity is still open."
     },
     "current_registered_sha_verifier": {
-      "run": 47516576998,
-      "corrected_source": "c1d1ecf9a9de68aa1dd1e2f25c1eb4d756351b3d",
+      "run": 47520333776,
+      "corrected_source": "426abe79e103271b0000746baa4ac102bd76613b",
       "status": "awaiting_pinned_verification"
     },
     "classical_cubic_rational_descent": "51dcf4f58dcb10689d2187246ef48467e839da4e",
@@ -231,6 +238,11 @@
       "embedding_independence_candidate": {
         "source": "f168afc920e07ce5e85b6c0efa8c170c0f5c11aa",
         "run": 47517492446
+      },
+      "global_model_change": {
+        "source": "cf529991073023db10ea939a86747dcc05c37ead",
+        "run": 47518138359,
+        "status": "awaiting_verification"
       }
     },
     "current_prime_tower_verifier": {
@@ -241,6 +253,30 @@
     "public_basis_note": {
       "id": 1433579,
       "commit": "16943cfbf116fc89c4df216e5e91b6cd68d14dd0"
+    },
+    "period_index_verification": {
+      "degree": 47520333744,
+      "full_index": 47520353917,
+      "shared_source": "426abe79e103271b0000746baa4ac102bd76613b"
+    },
+    "conductor32": {
+      "curve": "y²=x³−x over ℚ, LMFDB 32.a3",
+      "historic_analytic_formula": "Huber, Liu, McLaughlin, Ye, Yuan and Zhang evaluate L(f32,1) as B(1/2,1/4)/8 in section 3 of Computing Special L-Values of Certain Modular Forms with Complex Multiplication.",
+      "paper": "https://github.com/tharunekam/math-work/blob/34b1c35f3aa329ae369b73e2842eb65b55f32eac/research/math-fleet/workers/w147/period-calibration/classical-level-32.md",
+      "numerical_replay": {
+        "status": "passed",
+        "receipt_commit": "43bbb8eb3d6fdca1a467085bf84d213d127cde18",
+        "method": "Exact rational interval calculations for the central exponential sum and the whole real period on the registered minimal model, with explicit tails."
+      },
+      "finite_coefficients_lean": {
+        "run": 47519098773,
+        "status": "awaiting_verification"
+      },
+      "rational_points_lean": {
+        "run": 47519510817,
+        "status": "awaiting_verification",
+        "prior_descent": "Daniel Veljjanoski, Fermat's unit-area theorem, 11f00a9b53956ee79ae72574ff8348b1bdeb5ac2"
+      }
     }
   }
 }
