@@ -52,7 +52,7 @@ theorem rare_of_dyadic_gram (A : Finset Plane) (o u v : Plane) (ho : o ∈ A)
     (hu : u ∈ A) (hv : v ∈ A) (L : ℝ) (pos : 0 < L)
     (rational : ∀ x ∈ A, ∀ y ∈ A, ∃ r : ℚ, L*(r : ℝ) = sqDist x y)
     (allowed : let G := gramDeterminant (distanceLabel L u o) (distanceLabel L v o)
-        (distanceLabel L u v)
+        (distanceLabel L u v);
       Odd (padicValRat 2 G) ∨ (Even (padicValRat 2 G) ∧ RationalOneModFour.UnitOneModFour G)) :
     A.card ≤ 2^(rareDistances A).card := by
   rcases allowed with odd | ⟨even,residue⟩
