@@ -134,7 +134,8 @@ theorem width_le_visible_counts {V : Finset ℂ} {E : Finset (Sym2 ℂ)}
   have span (e : Sym2 ℂ) (he : e ∈ E) : hi e - lo e ≤ 1 := by
     induction e using Sym2.ind with
     | _ a b =>
-      have hh : |a.re - b.re| ≤ 1 := (abs_re_le_norm (a-b)).trans (hedge a b he)
+      have hh : |a.re - b.re| ≤ 1 := (abs_re_le_norm (a-b)).trans (by
+        simpa only [dist_eq_norm] using hedge a b he)
       change max a.re b.re - min a.re b.re ≤ 1
       rcases le_total a.re b.re with h | h
       · rw [max_eq_right h, min_eq_left h]
@@ -173,13 +174,15 @@ theorem width_le_visible_counts {V : Finset ℂ} {E : Finset (Sym2 ℂ)}
     intro t ht
     by_cases hn : t ∈ exc
     · exact Or.inl hn
-    · exact Or.inr (mem_iUnion₂.mpr (covered ht hn).1)
+    · obtain ⟨e,he,ht'⟩ := (covered ht hn).1
+      exact Or.inr (mem_iUnion₂.mpr ⟨e,he,ht'⟩)
   · apply width_le_card_of_cover _ lo hi exc p.re q.re
       (fun e he => span e (Finset.mem_filter.mp he).1)
     intro t ht
     by_cases hn : t ∈ exc
     · exact Or.inl hn
-    · exact Or.inr (mem_iUnion₂.mpr (covered ht hn).2)
+    · obtain ⟨e,he,ht'⟩ := (covered ht hn).2
+      exact Or.inr (mem_iUnion₂.mpr ⟨e,he,ht'⟩)
 
 /-- A connected triangle-free unit graph on a separated complex point set has
 at most twice its order minus two minus the projected distance of any pair. -/
@@ -253,7 +256,7 @@ theorem edge_bound_unit_distance (V : Finset ℂ)
   · subst q
     simpa using edge_bound_unit_horizontal V hsep htri hG hp hp
   let w := q - p
-  have hw : w ≠ 0 := sub_ne_zero.mpr hpq.symm
+  have hw : w ≠ 0 := sub_ne_zero.mpr (fun h => hpq h.symm)
   have hn : ‖w‖ ≠ 0 := norm_ne_zero_iff.mpr hw
   let f : ℂ → ℂ := fun z => ((z-p)/w) * (‖w‖ : ℂ)
   have hf : Isometry f := Isometry.of_dist_eq (by

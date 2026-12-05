@@ -174,7 +174,7 @@ theorem bounded_faces_visible_budget {V : Finset ℂ} {E : Finset (Sym2 ℂ)}
   | _ a b =>
     rcases le_total a.re b.re with hab | hba
     · exact oriented_side_budget hP B hB a b he hab
-    · rw [Sym2.eq_swap a b] at he ⊢
+    · rw [show s(a,b) = s(b,a) from Sym2.eq_swap] at he ⊢
       exact oriented_side_budget hP B hB b a he hba
 
 end W57.OuterDiameter
