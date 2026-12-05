@@ -8,7 +8,7 @@ namespace MO121687Supplement
 only in the first coordinate. -/
 theorem separates_first {n : ℕ} (hn : 3 ≤ n) (j : Fin n) (hj : j.val = 0) :
     ∃ s t : Fin n → ℝ, (∀ i, i ≠ j → s i = t i) ∧
-      form (prefix s) ≠ form (prefix t) := by
+      form (prefixSums s) ≠ form (prefixSums t) := by
   classical
   let last : Fin n := ⟨n - 1, by omega⟩
   have htop (i : Fin n) : last ≤ i ↔ i = last := by
@@ -25,24 +25,24 @@ theorem separates_first {n : ℕ} (hn : 3 ≤ n) (j : Fin n) (hj : j.val = 0) :
     change j.val ≤ i.val
     rw [hj]
     exact Nat.zero_le _
-  have hsingle : form (prefix (pulse last)) =
+  have hsingle : form (prefixSums (pulse last)) =
       (1 / (n : ℝ)) ^ (2 * n - 2) := by
     have h := form_binary hn ({last} : Finset (Fin n))
-      (by simpa using (show 1 < n by omega)) (prefix (pulse last))
+      (by simpa using (show 1 < n by omega)) (prefixSums (pulse last))
       (fun i => by simp [htop])
     simpa [show 2 ≠ n by omega] using h
   let t := pulse last - pulse j
-  have ht (i : Fin n) : (-prefix t) i =
+  have ht (i : Fin n) : (-prefixSums t) i =
       if i ∈ Finset.univ.erase last then 1 else 0 := by
     by_cases hi : i = last <;> simp [t, prefix_sub, htop, hfirst, hi]
   have hcard : (Finset.univ.erase last).card = n - 1 := by simp
-  have hmany : form (prefix t) =
+  have hmany : form (prefixSums t) =
       (((n : ℝ) - 1) / n) ^ (2 * n - 2) - (1 / 2 : ℝ) ^ n := by
     calc
-      form (prefix t) = form (-prefix t) := (form_neg _).symm
+      form (prefixSums t) = form (-prefixSums t) := (form_neg _).symm
       _ = _ := by
         have h := form_binary hn (Finset.univ.erase last)
-          (by rw [hcard]; omega) (-prefix t) ht
+          (by rw [hcard]; omega) (-prefixSums t) ht
         have h1 : 1 ≤ n := by omega
         simpa [hcard, show n - 1 + 1 = n by omega, Nat.cast_sub h1] using h
   refine ⟨pulse last, t, ?_, ?_⟩

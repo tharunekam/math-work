@@ -29,7 +29,7 @@ theorem form_binary {n : ℕ} (hn : 3 ≤ n) (S : Finset (Fin n))
   obtain ⟨z, hz⟩ : ∃ z : Fin n, z ∉ S := by
     by_contra! hall
     have hU : S = Finset.univ := by ext i; simp [hall i]
-    simpa [hU] using hs
+    simp [hU] at hs
   have hsub : S ⊆ Finset.univ.erase z := by
     intro i hi
     refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ _⟩
