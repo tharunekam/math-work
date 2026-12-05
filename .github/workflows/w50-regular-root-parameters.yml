@@ -4,11 +4,12 @@ on:
     branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
     paths:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularRootParameters.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularRootCovers.lean'
       - '.github/workflows/w50-regular-root-parameters.yml'
 permissions:
   contents: read
 concurrency:
-  group: w50-regular-root-parameters-algebra
+  group: w50-regular-root-parameters-and-covers
   cancel-in-progress: true
 jobs:
   algebra:
@@ -43,18 +44,21 @@ jobs:
       - name: Verify root, coset and nonidentity parameterizations
         run: |
           set -euo pipefail
-          cp "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularRootParameters.lean" formal/
+          cp "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularRootParameters.lean" "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularRootCovers.lean" formal/
           cd formal
           git -C ../evidence rev-parse HEAD
           lake env lean --version
-          sha256sum RegularRootParameters.lean
-          echo '+ lake env lean -j1 -o RegularRootParameters.olean RegularRootParameters.lean'
-          lake env lean -j1 -o RegularRootParameters.olean RegularRootParameters.lean 2>&1 | tee RegularRootParameters.log
-          python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py" RegularRootParameters.lean RegularRootParameters.log
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
           mkdir ../checked
-          cp RegularRootParameters.lean RegularRootParameters.log RegularRootParameters.olean* ../checked/
+          for module in RegularRootParameters RegularRootCovers; do
+            sha256sum "$module.lean"
+            echo "+ lean -j1 -o $module.olean $module.lean"
+            lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"
+            python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py" "$module.lean" "$module.log"
+            cp "$module.lean" "$module.log" "$module".olean* ../checked/
+          done
           cd ../checked
-          sha256sum RegularRootParameters.* > SHA256SUMS
+          sha256sum RegularRoot*.lean RegularRoot*.log RegularRoot*.olean* > SHA256SUMS
           echo 'Regular-polygon algebraic root parameterization passed; exit status 0'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
