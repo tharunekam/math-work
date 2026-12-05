@@ -94,6 +94,6 @@ The first command audits the arithmetic model, independently minimizing the degr
 
 The generator writes `candidate-homogeneous.csv`, `candidate-bins.json` and `remaining.json`. It records intermediate checkpoints and finishes with an empty residual map. Its fixed-seed search for selected rows and columns is deterministic. The earlier homogeneous templates it reads are already present in `../bounded-nine-sweep/homogeneous.csv`. The shared literal-color verifier is `../bounded-nine-model.mjs`.
 
-The final command independently consumes all required pairs and checks every supplied graph. [verified-report.json](verified-report.json) records both full checks and the SHA-256 digests of the generated files. The completed runs used the available V8 runtime with in-memory file inputs. Native Lean is pending.
+The final command independently consumes all required pairs and checks every supplied graph. [verified-report.json](verified-report.json) records both full checks and the SHA-256 digests of the generated files. The completed runs used the available V8 runtime with in-memory file inputs.
 
 The compact encodings of the four numerical lists match the independently recorded checksums from before the temporary controller restart. The generator and verifier regenerate the complete finite output from the retained sources. The earlier target list comes from `paired/all-c-targets-560.json` and the affine-grid proof of 167 at commit `dd79f9c504db04fd27d90bbf7ed03ea381ac895e`.

@@ -1,5 +1,5 @@
 // Arithmetic model for the degree-six bipartite bin construction.
-// generate.mjs supplies all residual witnesses; replay.mjs verifies them.
+// generate.mjs supplies the residual witnesses that replay.mjs verifies.
 export const cutoff = 9591;
 export const smallOffsets = [[],[0],[0],[0,1],[0,1],[0,1],[0,1],[0,1,3],[0,1,3],[0,1,3],[0,1,3],[0,1,3],[0,1,3],[0,1,3,9],[0,1,4,6],[0,1,3,7],[0,1,3,7],[0,1,3,7],[0,1,3,7],[0,1,3,7],[0,1,3,7],[0,1,4,14,16],[0,1,3,7],[0,1,3,8,14],[0,1,3,9,20],[0,1,3,7,12],[0,1,3,7,12],[0,1,3,7,12],[0,1,3,7,12],[0,1,3,7,12],[0,1,3,7,12],[0,1,3,8,12,18],[0,1,3,7,12],[0,1,3,7,12],[0,1,3,7,12]];
 export const largeOffsets = [0, 1, 4, 10, 12, 17];
