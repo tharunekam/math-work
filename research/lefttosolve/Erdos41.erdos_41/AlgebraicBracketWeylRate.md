@@ -1,0 +1,31 @@
+# A power estimate for algebraic bracket quadratics
+
+Let the coefficients g,a_j,b_j of a nonexceptional bracket phase P(n)=gn²+∑a_j n floor(b_j n) belong to a fixed real number field of degree ℓ. Use the nonzero-derivative criterion on its rotation subgroup from [CrossBlockBracketQuadratics.md](CrossBlockBracketQuadratics.md). For rich integer B₃ blocks B,C of respective lengths M≤N and bounded endpoint weights, one has, for every ε>0,
+
+    |E_(x∈B,y∈C) u_x v_y e(P(x+y+h))| ≤ C_(P,η,ε) M^(−1/(18ℓ)+ε),
+
+uniformly over integer h. The nonexceptional case requires ℓ≥2. In particular the basic Heisenberg bracket with rationally independent slopes sqrt(2), sqrt(3), and any fixed quadratic coefficient in Q(sqrt(2),sqrt(3)) has exponent 1/72−ε. This is a bound for fixed algebraic data; it does not provide uniform constants as the number field or the heights of the coefficients change.
+
+## Quantitative discrepancy of the effective frequency
+
+Write c=2g+∑a_j b_j and θ(n)=cn+∑[b_j{a_j n}−a_j{b_j n}] modulo one. Let τ=(c,a_1,…,a_s,b_1,…,b_s) and let H be its orbit closure. For an integer vector v of norm at most R with v·τ not an integer, one has ‖v·τ‖≥c_P(1+R)^(−(ℓ−1)). Indeed clear the fixed denominators so a multiple of v·τ−nearest integer is a nonzero algebraic integer. Each of its other conjugates is O_P(1+R), whereas its absolute norm is a positive integer. Thus every such character has average along a length-X integer interval of size at most C_P(1+R)^(ℓ−1)/X. The same statement holds after translating the interval. Trivial characters have identical empirical and Haar averages. In particular by the one-dimensional Erdős–Turán discrepancy inequality each irrational individual linear coordinate has interval discrepancy O_P(X^(−1/ℓ) polylog X) compared with Lebesgue measure (sum the geometric-series character bound up to H_0≈X^(1/ℓ)). Rational individual coordinates can be treated exactly by a finite periodic Fourier expansion.
+
+For integer |k|≤R compare e(kθ(n)) with its full rotation-orbit Haar average. Each nonlinear factor has the form exp(2πi k v {ωn}). Write kv=h+ρ with integer h and |ρ|≤1/2. The integer part is a linear character. Approximate exp(2πiρ{x}) by its degree-R Fejér mean on the circle. Its Fourier coefficient ℓ¹ norm is O(log(2+R)) uniformly in ρ, by integrating the coefficients of the exponential on [0,1]. The averaged approximation error against the irrational coordinate sample is O(log(2+R)/R+D_X(ω)), uniformly in k and h. For a translation t of the argument its pointwise variation is O(‖t‖) except on an arc of length O(‖t‖) meeting the discontinuity; integrate against the Fejér kernel, using the coordinate interval discrepancy for the exceptional arc. Against Haar the discrepancy term is absent. The approximants are bounded by one since Fejér averaging is positive. For rational coordinates use exact finite Fourier expansion on their orbit; the finite ℓ¹ cost is bounded in terms of their fixed denominator, independent of k.
+
+The product approximation has ℓ¹ coefficient size O_P(log(2+R)^(2s)) and uses full rotation characters of frequency O_P(R), including the shifted integer parts of k v. Subtracting their two averages and using the algebraic norm bound now controls each k-th scalar Fourier discrepancy by
+
+    C_P[(log R)/R + max D_X(ω) + log(2+R)^(2s) R^(ℓ−1)/X].
+
+Take R comparable to X^(1/ℓ). Haar pushed forward by θ has bounded density in the nonexceptional case: on each of finitely many affine chart polytopes it is a linear projection with fixed nonzero derivative, with bounded cross-sections; reduction modulo one has bounded multiplicity on these compact polytopes. Apply degree-R trigonometric Selberg majorants/minorants of circle arcs, whose Lebesgue L¹ errors are O(1/R) and whose nonconstant coefficient magnitudes are O(1/|k|+1/R). Boundedness of the target density transfers the approximation error to that law. Thus the empirical interval discrepancy relative to this target law is O_P(X^(−1/ℓ) polylog X). Alternatively one may use the generalized Erdős–Turán inequality for a target with bounded density. These estimates also work on translated full integer intervals: compact horizontal coordinate charts can be translated with a bounded number of new cuts and the linear-character bounds are uniform.
+
+## Transfer to sparse integer blocks and carries
+
+As in the qualitative proof, K vertices in the short θ-arc produce at least K³/6 distinct ordinary triple sums, all in a fixed finite union of arcs of radius 3/N. The discrepancy just obtained and boundedness of the target density imply
+
+    K/|B| ≤ C_(P,η) (N^(−1)+M^(−1/ℓ) polylog M)^(1/3).
+
+The sixth-moment large sieve for the longer block then supplies M^(−1/(18ℓ)) times polylogarithms for the crossed character e(yθ(x)) with arbitrary separate weights.
+
+To see that separating the floor carries loses only logarithms, take a single carry interval condition in the scalar variable {b_j x}+{b_j y}, on a fixed real interval of length two. Periodize its indicator on a larger fixed circle without identifying the endpoints of that range, and take its degree-R' Fejér mean, e.g. R'=ceil(M²). Its Fourier ℓ¹ norm is O(log M); every mode separates between the two endpoints. At distance δ=M^(−1/2) or more from the finitely many translated thresholds the pointwise error is O(1/(R'δ)). Near a threshold fix one endpoint, and apply the linear-coordinate triple-count argument to the other: its probability is O_(P,η)((δ+M^(−1/ℓ) polylog M)^(1/3)). If the coordinate is rational, split its finitely many possible values exactly. Thus the carry error is smaller than the claimed main bound even when ℓ=2. For finitely many carries use the product approximation and the triangle inequality. The smooth factors exp(−2πi{a_j x}{b_j y}) have uniformly absolutely summable separated expansions. This proves the stated power estimate.
+
+The numerical [coordinate validator](verify_bracket_phase_coordinates.js) separately checks 47,040 translated pair expansions and 724 instances of the algebraic exceptional-case reduction, with maximum circle discrepancy below 1.5×10^(−11) in floating point. It verifies the coordinate formulas on those inputs, not the asymptotic estimate. None of these analytic results is presented as a formal solution of the unrestricted root.
