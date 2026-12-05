@@ -298,7 +298,7 @@ private def genChildrenRec (b D z : ℕ) : List ℕ → ℕ → List ℕ → Lis
       (genChildrenRec b D z xs fp vs acc1)
 
 private def genChildren (b D : ℕ) (xs : List ℕ) (z : ℕ) : List (ℕ × ℕ × List ℕ) :=
-  genChildrenRec b D z xs 1 [] []
+  if z ≤ b+1 then [] else genChildrenRec b D z xs 1 [] []
 
 -- Unverified greedy cost reconstructor (checked by checkNode!)
 private def sumMask : List ℕ → ℕ → ℕ
@@ -1456,7 +1456,9 @@ theorem derive_of_valid {l b D : ℕ} {xs : List ℕ} (hn : xs.Nodup)
         have hf' := List.mem_toFinset.mpr hf
         rw [hset'] at hf'
         exact hb f (List.mem_toFinset.mp (Finset.mem_sdiff.mp hf').1)
-      refine ⟨rfl, y :: vs', ?_, ?_, ?_, hch _ hmem⟩
+      have hgap : ¬ z ≤ b+1 := by omega
+      refine ⟨rfl, y :: vs', ?_, ?_, ?_, hch _ (by
+        simpa only [genChildren, if_neg hgap] using hmem)⟩
       · refine List.nodup_cons.mpr ⟨fun hy => ?_, hnv⟩
         exact (not_le_of_gt hlo) (hvb y hy).2
       · ext x
