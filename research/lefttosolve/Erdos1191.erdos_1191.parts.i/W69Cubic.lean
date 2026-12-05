@@ -56,7 +56,9 @@ private def bit (S : Finset ℕ) (k : ℕ) : ℕ := if k ∈ S then 1 else 0
 private theorem value_set (S : Finset ℕ) (n : ℕ) (hs : ∀ k ∈ S, k < n) :
     value n (bit S) = ∑ k ∈ S, 3 ^ k := by
   induction S using Finset.induction_on with
-  | empty => simpa [bit] using value_zero n
+  | empty =>
+    have he : bit (∅ : Finset ℕ) = (fun _ => 0) := by funext k; simp [bit]
+    rw [he, value_zero, Finset.sum_empty]
   | @insert x s hx ih =>
     have he : bit (insert x s) = fun k => (if k = x then 1 else 0) + bit s k := by
       funext k

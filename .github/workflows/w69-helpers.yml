@@ -3,11 +3,7 @@ name: Check w69 standalone Lean helpers
 'on':
   push:
     branches: ['verification/w69-context-free-20261205']
-    paths:
-      - '.github/workflows/w69-helpers.yml'
-      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/*.lean'
-      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/check_helpers.py'
-      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/helpers.json'
+    paths: ['.github/workflows/w69-helpers.yml']
 
 permissions:
   contents: read
@@ -60,15 +56,295 @@ jobs:
           while read -r name revision; do
             test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
           done < ../results/packages.tsv
-      - name: Compile the source and audit the specified declarations
+      - name: Pin the verifier for this job
+        run: cp "evidence/$HELPERS/check_batch.py" "$RUNNER_TEMP/w69-check.py"
+      - name: Check revision 1
+        id: pass1
         working-directory: formal
         run: |
           set -euo pipefail
-          python3 "../evidence/$HELPERS/check_helpers.py" "../evidence/$HELPERS" ../results
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+          if test -e ../results/done; then exit 0; fi
+          old=$(cat ../results/last-sha 2>/dev/null || true)
+          ref=refs/heads/verification/w69-context-free-20261205
+          for attempt in $(seq 1 33); do
+            new=$(git -C ../evidence ls-remote origin "$ref" | cut -f1)
+            test -n "$new"
+            if test "$new" != "$old"; then break; fi
+            if test "$attempt" = 33; then touch ../results/done; exit 0; fi
+            sleep 15
+          done
+          git -C ../evidence fetch --quiet --no-tags --depth=1 origin "$new"
+          git -C ../evidence checkout --quiet --detach "$new"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$new"
+          python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass1" "$new"
+          if jq -e .passed "../results/pass1/helper-receipt.json" >/dev/null; then
+            mv W69Objects W69Objects-incremental
+            python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass1" "$new"
+            if jq -e .passed "../results/pass1/helper-receipt.json" >/dev/null; then
+              touch ../results/verified ../results/done
+            fi
+          fi
+          echo "$new" > ../results/last-sha
+          echo "sha=$new" >> "$GITHUB_OUTPUT"
+      - name: Save receipt 1
+        if: steps.pass1.outputs.sha != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: 'w69-helpers-${{ github.sha }}-${{ github.run_attempt }}'
-          path: results/
-          if-no-files-found: warn
+          name: w69-pass-1-${{ steps.pass1.outputs.sha }}
+          path: results/pass1/helper-receipt.json
+          if-no-files-found: error
           retention-days: 14
+      - name: Check revision 2
+        id: pass2
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if test -e ../results/done; then exit 0; fi
+          old=$(cat ../results/last-sha 2>/dev/null || true)
+          ref=refs/heads/verification/w69-context-free-20261205
+          for attempt in $(seq 1 33); do
+            new=$(git -C ../evidence ls-remote origin "$ref" | cut -f1)
+            test -n "$new"
+            if test "$new" != "$old"; then break; fi
+            if test "$attempt" = 33; then touch ../results/done; exit 0; fi
+            sleep 15
+          done
+          git -C ../evidence fetch --quiet --no-tags --depth=1 origin "$new"
+          git -C ../evidence checkout --quiet --detach "$new"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$new"
+          python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass2" "$new"
+          if jq -e .passed "../results/pass2/helper-receipt.json" >/dev/null; then
+            mv W69Objects W69Objects-incremental
+            python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass2" "$new"
+            if jq -e .passed "../results/pass2/helper-receipt.json" >/dev/null; then
+              touch ../results/verified ../results/done
+            fi
+          fi
+          echo "$new" > ../results/last-sha
+          echo "sha=$new" >> "$GITHUB_OUTPUT"
+      - name: Save receipt 2
+        if: steps.pass2.outputs.sha != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w69-pass-2-${{ steps.pass2.outputs.sha }}
+          path: results/pass2/helper-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check revision 3
+        id: pass3
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if test -e ../results/done; then exit 0; fi
+          old=$(cat ../results/last-sha 2>/dev/null || true)
+          ref=refs/heads/verification/w69-context-free-20261205
+          for attempt in $(seq 1 33); do
+            new=$(git -C ../evidence ls-remote origin "$ref" | cut -f1)
+            test -n "$new"
+            if test "$new" != "$old"; then break; fi
+            if test "$attempt" = 33; then touch ../results/done; exit 0; fi
+            sleep 15
+          done
+          git -C ../evidence fetch --quiet --no-tags --depth=1 origin "$new"
+          git -C ../evidence checkout --quiet --detach "$new"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$new"
+          python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass3" "$new"
+          if jq -e .passed "../results/pass3/helper-receipt.json" >/dev/null; then
+            mv W69Objects W69Objects-incremental
+            python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass3" "$new"
+            if jq -e .passed "../results/pass3/helper-receipt.json" >/dev/null; then
+              touch ../results/verified ../results/done
+            fi
+          fi
+          echo "$new" > ../results/last-sha
+          echo "sha=$new" >> "$GITHUB_OUTPUT"
+      - name: Save receipt 3
+        if: steps.pass3.outputs.sha != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w69-pass-3-${{ steps.pass3.outputs.sha }}
+          path: results/pass3/helper-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check revision 4
+        id: pass4
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if test -e ../results/done; then exit 0; fi
+          old=$(cat ../results/last-sha 2>/dev/null || true)
+          ref=refs/heads/verification/w69-context-free-20261205
+          for attempt in $(seq 1 33); do
+            new=$(git -C ../evidence ls-remote origin "$ref" | cut -f1)
+            test -n "$new"
+            if test "$new" != "$old"; then break; fi
+            if test "$attempt" = 33; then touch ../results/done; exit 0; fi
+            sleep 15
+          done
+          git -C ../evidence fetch --quiet --no-tags --depth=1 origin "$new"
+          git -C ../evidence checkout --quiet --detach "$new"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$new"
+          python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass4" "$new"
+          if jq -e .passed "../results/pass4/helper-receipt.json" >/dev/null; then
+            mv W69Objects W69Objects-incremental
+            python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass4" "$new"
+            if jq -e .passed "../results/pass4/helper-receipt.json" >/dev/null; then
+              touch ../results/verified ../results/done
+            fi
+          fi
+          echo "$new" > ../results/last-sha
+          echo "sha=$new" >> "$GITHUB_OUTPUT"
+      - name: Save receipt 4
+        if: steps.pass4.outputs.sha != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w69-pass-4-${{ steps.pass4.outputs.sha }}
+          path: results/pass4/helper-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check revision 5
+        id: pass5
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if test -e ../results/done; then exit 0; fi
+          old=$(cat ../results/last-sha 2>/dev/null || true)
+          ref=refs/heads/verification/w69-context-free-20261205
+          for attempt in $(seq 1 33); do
+            new=$(git -C ../evidence ls-remote origin "$ref" | cut -f1)
+            test -n "$new"
+            if test "$new" != "$old"; then break; fi
+            if test "$attempt" = 33; then touch ../results/done; exit 0; fi
+            sleep 15
+          done
+          git -C ../evidence fetch --quiet --no-tags --depth=1 origin "$new"
+          git -C ../evidence checkout --quiet --detach "$new"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$new"
+          python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass5" "$new"
+          if jq -e .passed "../results/pass5/helper-receipt.json" >/dev/null; then
+            mv W69Objects W69Objects-incremental
+            python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass5" "$new"
+            if jq -e .passed "../results/pass5/helper-receipt.json" >/dev/null; then
+              touch ../results/verified ../results/done
+            fi
+          fi
+          echo "$new" > ../results/last-sha
+          echo "sha=$new" >> "$GITHUB_OUTPUT"
+      - name: Save receipt 5
+        if: steps.pass5.outputs.sha != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w69-pass-5-${{ steps.pass5.outputs.sha }}
+          path: results/pass5/helper-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check revision 6
+        id: pass6
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if test -e ../results/done; then exit 0; fi
+          old=$(cat ../results/last-sha 2>/dev/null || true)
+          ref=refs/heads/verification/w69-context-free-20261205
+          for attempt in $(seq 1 33); do
+            new=$(git -C ../evidence ls-remote origin "$ref" | cut -f1)
+            test -n "$new"
+            if test "$new" != "$old"; then break; fi
+            if test "$attempt" = 33; then touch ../results/done; exit 0; fi
+            sleep 15
+          done
+          git -C ../evidence fetch --quiet --no-tags --depth=1 origin "$new"
+          git -C ../evidence checkout --quiet --detach "$new"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$new"
+          python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass6" "$new"
+          if jq -e .passed "../results/pass6/helper-receipt.json" >/dev/null; then
+            mv W69Objects W69Objects-incremental
+            python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass6" "$new"
+            if jq -e .passed "../results/pass6/helper-receipt.json" >/dev/null; then
+              touch ../results/verified ../results/done
+            fi
+          fi
+          echo "$new" > ../results/last-sha
+          echo "sha=$new" >> "$GITHUB_OUTPUT"
+      - name: Save receipt 6
+        if: steps.pass6.outputs.sha != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w69-pass-6-${{ steps.pass6.outputs.sha }}
+          path: results/pass6/helper-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check revision 7
+        id: pass7
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if test -e ../results/done; then exit 0; fi
+          old=$(cat ../results/last-sha 2>/dev/null || true)
+          ref=refs/heads/verification/w69-context-free-20261205
+          for attempt in $(seq 1 33); do
+            new=$(git -C ../evidence ls-remote origin "$ref" | cut -f1)
+            test -n "$new"
+            if test "$new" != "$old"; then break; fi
+            if test "$attempt" = 33; then touch ../results/done; exit 0; fi
+            sleep 15
+          done
+          git -C ../evidence fetch --quiet --no-tags --depth=1 origin "$new"
+          git -C ../evidence checkout --quiet --detach "$new"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$new"
+          python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass7" "$new"
+          if jq -e .passed "../results/pass7/helper-receipt.json" >/dev/null; then
+            mv W69Objects W69Objects-incremental
+            python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass7" "$new"
+            if jq -e .passed "../results/pass7/helper-receipt.json" >/dev/null; then
+              touch ../results/verified ../results/done
+            fi
+          fi
+          echo "$new" > ../results/last-sha
+          echo "sha=$new" >> "$GITHUB_OUTPUT"
+      - name: Save receipt 7
+        if: steps.pass7.outputs.sha != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w69-pass-7-${{ steps.pass7.outputs.sha }}
+          path: results/pass7/helper-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check revision 8
+        id: pass8
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if test -e ../results/done; then exit 0; fi
+          old=$(cat ../results/last-sha 2>/dev/null || true)
+          ref=refs/heads/verification/w69-context-free-20261205
+          for attempt in $(seq 1 33); do
+            new=$(git -C ../evidence ls-remote origin "$ref" | cut -f1)
+            test -n "$new"
+            if test "$new" != "$old"; then break; fi
+            if test "$attempt" = 33; then touch ../results/done; exit 0; fi
+            sleep 15
+          done
+          git -C ../evidence fetch --quiet --no-tags --depth=1 origin "$new"
+          git -C ../evidence checkout --quiet --detach "$new"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$new"
+          python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass8" "$new"
+          if jq -e .passed "../results/pass8/helper-receipt.json" >/dev/null; then
+            mv W69Objects W69Objects-incremental
+            python3 "$RUNNER_TEMP/w69-check.py" "../evidence/$HELPERS" "../results/pass8" "$new"
+            if jq -e .passed "../results/pass8/helper-receipt.json" >/dev/null; then
+              touch ../results/verified ../results/done
+            fi
+          fi
+          echo "$new" > ../results/last-sha
+          echo "sha=$new" >> "$GITHUB_OUTPUT"
+      - name: Save receipt 8
+        if: steps.pass8.outputs.sha != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w69-pass-8-${{ steps.pass8.outputs.sha }}
+          path: results/pass8/helper-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Require the clean full suite
+        run: test -e results/verified

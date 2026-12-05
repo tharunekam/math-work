@@ -45,8 +45,10 @@ theorem untrimmed {Node Rule : Type*} (E : Finset Rule)
     obtain ⟨t, ht⟩ := hd
     constructor
     · exact ⟨y+t, fun z hz => by simpa only [Nat.add_assoc] using ht _ (hadd r hr z hz y hy)⟩
-    · exact ⟨x+t, fun z hz => by simpa [Nat.add_comm,Nat.add_left_comm,Nat.add_assoc]
-        using ht _ (hadd r hr x hx z hz)⟩
+    · refine ⟨x+t, ?_⟩
+      intro z hz
+      simpa only [Nat.add_comm,Nat.add_left_comm,Nat.add_assoc] using
+        ht (x+z) (hadd r hr x hx z hz)
   have rootEq : T root = S root := if_pos rootLive
   obtain ⟨hf,hc⟩ := W69Circuit.ncard_le_wires active src D shift rank T root
     (rootEq.symm ▸ hs) (rootEq.symm ▸ hm) (by

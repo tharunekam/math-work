@@ -10,7 +10,9 @@ private theorem hockey (n k : ℕ) :
     (∑ j ∈ range n, j.choose k) = n.choose (k+1) := by
   induction n with
   | zero => simp
-  | succ n ih => rw [sum_range_succ,ih,Nat.choose_succ_succ]; omega
+  | succ n ih =>
+    rw [sum_range_succ,ih,Nat.choose_succ_succ]
+    exact Nat.add_comm _ _
 
 /-- Enumeration by the three separator positions in a weak composition with a slack part. -/
 theorem parameter_count (t : ℕ) :
@@ -52,7 +54,8 @@ theorem parameter_count (t : ℕ) :
       apply mem_image.mpr
       refine ⟨⟨a+b+c+2,⟨a+b+1,a⟩⟩,(memP _ _ _).mpr (by omega),?_⟩
       change (a,a+b+1-a-1,a+b+c+2-(a+b+1)-1) = (a,b,c)
-      simp only [Prod.mk.injEq]
-      omega
+      have e₁ : a+b+1-a-1 = b := by omega
+      have e₂ : a+b+c+2-(a+b+1)-1 = c := by omega
+      rw [e₁,e₂]
 
 end W69Grammar

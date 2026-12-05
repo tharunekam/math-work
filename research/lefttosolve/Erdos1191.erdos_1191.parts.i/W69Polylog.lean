@@ -17,7 +17,7 @@ theorem critical_tendsto_of_log_bound (A : Set ℕ) (C r : ℝ)
         Real.log n ^ (1/2 : ℝ))) atTop (𝓝 0) := by
   have small : Tendsto (fun n : ℕ => (Real.log n) ^ (r + 1/2 : ℝ) /
       (n : ℝ) ^ (1/2 : ℝ)) atTop (𝓝 0) :=
-    (Real.isLittleO_log_rpow_rpow_atTop (r + 1/2) (by norm_num : 0 < (1/2 : ℝ)))
+    (isLittleO_log_rpow_rpow_atTop (r + 1/2) (by norm_num : 0 < (1/2 : ℝ)))
       |>.tendsto_div_nhds_zero |>.comp tendsto_natCast_atTop_atTop
   have real_limit : Tendsto (fun n : ℕ =>
       ((A ∩ Set.Icc 1 n).ncard : ℝ) / (n : ℝ) ^ (1/2 : ℝ) *
@@ -32,7 +32,10 @@ theorem critical_tendsto_of_log_bound (A : Set ℕ) (C r : ℝ)
         _ ≤ C * (Real.log n) ^ r / (n : ℝ) ^ (1/2 : ℝ) * Real.log n ^ (1/2 : ℝ) :=
           mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right h (by positivity))
             (Real.rpow_nonneg hln.le _)
-        _ = _ := by rw [Real.rpow_add hln]; ring
+        _ = _ := by
+          change _ = C * ((Real.log n) ^ (r + 1/2 : ℝ) / (n : ℝ) ^ (1/2 : ℝ))
+          rw [Real.rpow_add hln]
+          ring
   simpa only [Function.comp_def, ENNReal.ofReal_zero] using
     (ENNReal.continuous_ofReal.tendsto (0 : ℝ)).comp real_limit
 
