@@ -406,8 +406,12 @@ theorem forced {Q : Finset ℕ}
   have qual (q : ℕ) (hq : q∈Q) : q.Prime ∧ 3<q ∧ q∉ban := by
     obtain ⟨qp,fl,h47,h61,h103,h137,h547⟩ := pr q hq
     refine ⟨qp,by omega,?_⟩
-    simp only [ban,Finset.mem_union,Finset.mem_Icc,Finset.mem_insert,Finset.mem_singleton]
-    rintro (z|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> first | contradiction | omega
+    have excludes (p : ℕ) (miss : p ∉ Q) : q ≠ p := by
+      rintro rfl
+      exact miss hq
+    simp only [ban,Finset.mem_union,Finset.mem_Icc,Finset.mem_insert,Finset.mem_singleton,not_or]
+    exact ⟨fun z => (not_le_of_gt fl) z.2, h47, h61, excludes 71 ha, h103, h137,
+      excludes 191 hb, excludes 257 hc, excludes 383 hd, h547⟩
   have prim (q : ℕ) (hq : q∈Q) := (pr q hq).1
   have pos (q : ℕ) (hq : q∈Q) := (prim q hq).pos
   have not27 := no27_here (fun q h => ⟨prim q h,(qual q h).2.1⟩) hdv
@@ -424,7 +428,7 @@ theorem forced {Q : Finset ℕ}
   have lo : ((2:ℚ)^256*(3*5770557))/(((2:ℚ)^256+1)*2^24) ≤ ∏q∈Q,abundance q := by
     apply (div_le_iff₀ (by positivity)).mpr
     apply le_of_mul_le_mul_right _ nz
-    convert qlow using 1 <;> ring
+    simpa only [mul_assoc, mul_left_comm, mul_comm] using qlow
   have expand (w : ℕ → ℚ) : primeWeightProduct w 5770557 = w 3*w 3*w 13*w 31*w 37*w 43 := by
     rw [show (5770557:ℕ)=3*3*13*31*37*43 by decide]
     repeat' rw [primeWeightProduct_mul w (by decide) (by decide)]
@@ -4901,7 +4905,7 @@ theorem solved71 : H1 := by
     ?_, by decide, ?_, ?_, fun r h => (pr r h).2.1, ?_, ?_, ?_⟩
   · intro r hr
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> decide
+    rcases hr with rfl | rfl | rfl | rfl | rfl <;> norm_num
   · intro r hr hQ
     obtain ⟨_,fl,h47,h61,h103,h137,h547,hp⟩ := pr r hQ
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hr
@@ -4922,7 +4926,7 @@ theorem solved191 : H2 := by
     ?_, by decide, ?_, ?_, fun r h => (pr r h).2.1, ?_, ?_, ?_⟩
   · intro r hr
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
   · intro r hr hQ
     obtain ⟨_,fl,h47,h61,h103,h137,h547,hp⟩ := pr r hQ
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hr
@@ -4943,7 +4947,7 @@ theorem solved257 : H3 := by
     ?_, by decide, ?_, ?_, fun r h => (pr r h).2.1, ?_, ?_, ?_⟩
   · intro r hr
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl <;> decide
+    rcases hr with rfl | rfl | rfl | rfl | rfl <;> norm_num
   · intro r hr hQ
     obtain ⟨_,fl,h47,h61,h103,h137,h547,hp⟩ := pr r hQ
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hr
@@ -4964,7 +4968,7 @@ theorem solved383 : H4 := by
     ?_, by decide, ?_, ?_, fun r h => (pr r h).2.1, ?_, ?_, ?_⟩
   · intro r hr
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
   · intro r hr hQ
     obtain ⟨_,fl,h47,h61,h103,h137,h547,hp⟩ := pr r hQ
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hr
