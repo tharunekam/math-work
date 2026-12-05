@@ -4,7 +4,15 @@
 one `sorry`. This packet is research infrastructure and a restricted graph
 theorem, not an official problem submission.
 
-## Current 25-module pinned run
+## Current 34-module pinned run
+
+Source `88dbfe7df0428c0181bf09f1aafac555c2215741` passed all 34 module compilations and 34 independent guards. All 158 requested axiom reports were present, using only propext, Classical.choice and Quot.sound. Every recorded command exited zero. Module compiler output and stderr were empty. The guards had no warnings. The verified run used Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
+
+Each registered R2 degree premise is equivalent to the exact Erdős 159 statement, by the literal canonical definitions and independently spelled-out root type. The reverse implication uses the natural infimum defining graphRamsey and an explicit finite Ramsey witness. For graphs containing no triangle, four-cycle or pentagon, the verified bound is |V| ≤ a(⌊√a⌋+2), hence |V|² ≤ 9a³.
+
+The original archive, checker input and output, and SHA-256 manifest are in `verification/attempt-20/original-artifact.zip`. Receipt SHA-256 `29c16f2cb137d2955e2f5f3fac09799ce78390d191ddc4e0f35d648ed7e87a96`. Archive SHA-256 `6c2b3901ca90a9944a876b282e6e0454eee43863408f43ed11cbfac158703fa0`. [GitHub Actions](https://github.com/tharunekam/math-work/actions/runs/47467372324).
+
+## Historical 25-module pinned run
 
 Source `e228a1a679c4628bc55133b568ec34f36cbe34f1` passed at
 https://github.com/tharunekam/math-work/actions/runs/47438176307 , job
