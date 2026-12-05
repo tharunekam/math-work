@@ -32,8 +32,8 @@ def chain(terms):
     return t
 
 
-def write(out,basename,ns,imports,lines,thm):
-    src=['module']+['public import '+i for i in imports]+['public section',f'namespace {ns}',
+def write(out,basename,ns,imports,lines,thm,proof_imports=()):
+    src=['module']+['public import '+i for i in imports]+['import '+i for i in proof_imports]+['public section',f'namespace {ns}',
          'open Erdos132.Coverage Erdos132.Coverage.ProjectionUniversal Erdos132.Coverage.ProjectionFinish',
          'open Erdos132.Coverage.TriangleJoin Erdos132.Coverage.ProjectionCovered Erdos132.Coverage.ProjectionCell',
          'open Erdos132.Coverage.JoinCatalogue Erdos132.Coverage.Catalogue Erdos132.Coverage.ReducedExcluded',
@@ -51,7 +51,7 @@ def main():
         if a.root is not None and a.root not in roots:continue
         if a.root is not None:roots=[a.root]
         lines=[];page=f'JoinPages.P{n}'
-        for root in roots:
+        for root in (roots if a.root is not None else []):
             d=f'{page}.d{root}';j=f'JoinReplay.R{root}';r=f'ProjectionRoot.R{root}'
             lines += [f'theorem complete{root} : Complete {d} := by','  constructor',
                 '  · intro y',f'    change y∈{j}.profiles ∨ Forbidden (graph (extensions false (codes ({root} : Id)) 0 y.val 0))',
@@ -65,17 +65,17 @@ def main():
                           f'  ProjectionFinish.classify (codes {d}.root) {d}.profiles {d}.adjacency {d}.words',
                           f'    complete{r}.singles complete{r}.pairs {page}.ok{r} t'])
             write(out,f'ProjectionComplete{r}',f'Erdos132.Coverage.ProjectionComplete.R{r}',
-                  ['ProjectionUniversal',f'JoinPage{n}',f'ProjectionR{r}'],lines,'classify_root')
+                  ['ProjectionUniversal',f'JoinPage{n}'],lines,'classify_root',[f'ProjectionR{r}'])
             print(f'root {r} aligns with exact terminal-join page {n}')
             return
-        lines += [f'theorem all_rows : On Complete {page}.data :=', '  '+chain([f'complete{r}' for r in roots])]
+        lines += [f'theorem all_rows : On Complete {page}.data :=', '  '+chain([f'ProjectionComplete.R{r}.complete{r}' for r in roots])]
         write(out,f'ProjectionJoinedPage{n}',f'Erdos132.Coverage.ProjectionJoinedPages.P{n}',
-              ['ProjectionUniversal',f'JoinPage{n}']+[f'ProjectionR{r}' for r in roots],lines,'all_rows')
+              ['ProjectionUniversal',f'JoinPage{n}'],lines,'all_rows',[f'ProjectionComplete{r}' for r in roots])
     for s,pages_ in enumerate(buckets):
         ns=f'Erdos132.Coverage.ProjectionJoinedShards.S{s}'
         lines=[f'theorem all_rows : On Complete JoinShards.S{s}.pages.flatten :=',
                '  on_flatten ('+chain([f'ProjectionJoinedPages.P{n}.all_rows' for n in sorted(pages_)])+')']
-        write(out,f'ProjectionJoinedShard{s}',ns,[f'JoinShard{s}']+[f'ProjectionJoinedPage{n}' for n in sorted(pages_)],lines,'all_rows')
+        write(out,f'ProjectionJoinedShard{s}',ns,['ProjectionUniversal',f'JoinShard{s}'],lines,'all_rows',[f'ProjectionJoinedPage{n}' for n in sorted(pages_)])
     lines=['theorem complete : On Complete JoinAll.groups.flatten :=',
            '  on_flatten ('+chain([f'ProjectionJoinedShards.S{s}.all_rows' for s in range(a.shards)])+')',
            'theorem exhaustive (i : Id) (hi : sites i=6) (he : excluded i=false) (t : Triple) :',
@@ -83,7 +83,7 @@ def main():
            '  apply classify_all JoinAll.groups.flatten JoinAll.checked ?_ complete i hi he t',
            '  intro j n ex','  exact JoinAll.covers j (by simp [qualifies,n,ex])']
     write(out,'ProjectionExhaustive','Erdos132.Coverage.ProjectionExhaustive',
-          ['JoinAll']+[f'ProjectionJoinedShard{s}' for s in range(a.shards)],lines,'exhaustive')
+          ['ProjectionUniversal','JoinAll'],lines,'exhaustive',[f'ProjectionJoinedShard{s}' for s in range(a.shards)])
     print(len(pages),'join pages and',sum(len(p) for p,_ in pages),'root connections')
 
 

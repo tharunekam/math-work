@@ -1,0 +1,184 @@
+name: Certify every six-to-nine profile assignment in Lean
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/projection-matrix-release.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-six-nine-exhaustive-geometry
+  cancel-in-progress: true
+env:
+  CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+jobs:
+  support:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      geometry: ${{ steps.inputs.outputs.geometry }}
+      joins: ${{ steps.inputs.outputs.joins }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - name: Verify the exact completed prerequisite runs
+        id: inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - "$CERTIFICATES/projection-matrix-release.json" <<'PYRUN'
+          import json,os,subprocess,sys
+          release=json.load(open(sys.argv[1]))
+          for name in ('geometry','joins','canary'):
+              row=release[name]
+              meta=json.loads(subprocess.check_output(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{row['run']}"]))
+              assert meta['head_sha']==row['head'] and meta['conclusion']=='success' and meta['event']=='push'
+              assert meta['workflow_id']==row['workflow_id'] and meta['head_branch']==release['branch']
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:print(f"{name}={row['run']}",file=f)
+          PYRUN
+      - name: Build the checked common kernel objects and reconstruct the row selection certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_projected_root.py" support --support-only
+          python "$CERTIFICATES/replay_projected_cover.py" numerical
+          cp numerical/root-projected-sets.tsv.xz support/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.inputs.outputs.geometry }}
+          pattern: w50-mask-shard-*
+          path: support
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.inputs.outputs.joins }}
+          pattern: w50-join-shard-*
+          path: support
+          merge-multiple: true
+      - name: Verify all serialized geometric and terminal pages arrived
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PYRUN'
+          from pathlib import Path
+          p=Path('support')
+          for n,m in [('ProjectionPage',118),('ProjectionShard',8),('JoinPage',258),('JoinShard',12)]:
+              assert all((p/f'{n}{i}.olean').is_file() for i in range(m)),n
+          PYRUN
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-projection-support
+          path: |
+            support/*.olean*
+            support/root-projected-sets.tsv.xz
+          retention-days: 14
+          if-no-files-found: error
+  range:
+    needs: support
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w50-projection-support
+          path: support
+      - name: Certify every root in the assigned weighted range
+        shell: bash
+        env:
+          INDEX: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_projected_root.py" range --prepared support --cover support/root-projected-sets.tsv.xz --range-index "$INDEX" --shards 96
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-projection-range-${{ matrix.index }}
+          path: |
+            range/ProjectionR*.olean*
+            range/ProjectionComplete*.olean*
+          retention-days: 14
+          if-no-files-found: error
+  aggregate:
+    needs: range
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w50-projection-support
+          path: support
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w50-projection-range-*
+          merge-multiple: true
+          path: aggregate
+      - name: Assemble 4,925 checked roots, 258 join pages, and a universal nine-site theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_projected_root.py" aggregate --prepared support --aggregate
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-projection-universal-receipt
+          path: |
+            aggregate/ProjectionJoinedPage*.olean*
+            aggregate/ProjectionJoinedShard*.olean*
+            aggregate/ProjectionExhaustive.*
+            aggregate/JoinAll.*
+          retention-days: 30
+          if-no-files-found: error

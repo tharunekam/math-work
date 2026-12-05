@@ -1,0 +1,82 @@
+{
+  "problem": "erdos-132",
+  "scope": "six-site to nine-site four-colour classification",
+  "toolchain": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "root_eligibility": {
+    "definition": "sites i = 6 and ReducedExcluded.excluded i = false",
+    "count": 4925
+  },
+  "inputs": {
+    "terminal_join": {
+      "head": "46043e88b38f53d1a102972c8f6ad3225b1fc253",
+      "run": 47504629578,
+      "artifact_pattern": "w50-join-shard-*",
+      "members": [
+        "JoinPage*.olean*",
+        "JoinShard*.olean*"
+      ],
+      "positive_or_excluded_triples": 16716
+    },
+    "geometry_masks": {
+      "head": "a7beafa866d47a60b9dd64cdfdf9c7a0060dafb1",
+      "run": 47507672193,
+      "artifact_pattern": "w50-mask-shard-*",
+      "members": [
+        "ProjectionPage*.olean*",
+        "ProjectionShard*.olean*"
+      ],
+      "groups": 718,
+      "local_geometric_cells": 7848
+    },
+    "coordinate_adapters": {
+      "head": "358804d2474ce448f7269bf842619a5b22c11c55",
+      "run": 47509676322,
+      "count": 62762
+    },
+    "whole_root_canary": {
+      "head": "b382fbe6872cff00d9c632b18efa7d29dd25f140",
+      "run": 47510012058,
+      "root": 524
+    }
+  },
+  "numerical_replay": {
+    "row_equations": 688381,
+    "single_assignments": 20172800,
+    "pair_assignments": 33934216,
+    "accepted_single_profiles": 170864,
+    "accepted_coloured_pairs": 234620,
+    "raw_subset_table_sha256": "0cef460267183c3c2842ddc3092b53fd6eae46a04ce2afbf2c866dd8fd2928ec",
+    "raw_mask_references": 3959124,
+    "canonical_mask_references_after_greedy_removal": 3282355,
+    "distinct_canonical_placements_after_removal": 229141
+  },
+  "public_lean_interfaces": {
+    "root_certificate": "Erdos132.Coverage.ProjectionUniversal.Complete",
+    "root_module_template": "ProjectionComplete{root}.lean",
+    "root_theorem_template": "Erdos132.Coverage.ProjectionComplete.R{root}.complete{root}",
+    "page_module_template": "ProjectionJoinedPage{page}.lean",
+    "join_pages": 258,
+    "join_shards": 12,
+    "assembly": "Erdos132.Coverage.ProjectionUniversal.classify_all",
+    "generated_terminal_theorem": "Erdos132.Coverage.ProjectionExhaustive.exhaustive"
+  },
+  "range_outputs": [
+    "ProjectionR*.olean*",
+    "ProjectionComplete*.olean*"
+  ],
+  "commands": [
+    "python replay_projected_cover.py numerical",
+    "python projected_domains.py numerical/root-projected-sets.tsv.xz",
+    "python run_projected_root.py prepared --support-only",
+    "python run_projected_root.py replay --prepared prepared --cover numerical/root-projected-sets.tsv.xz --shards 96 --range-index 0",
+    "python run_projected_root.py aggregate --prepared prepared --aggregate"
+  ],
+  "assembly_requirements": [
+    "The prepared directory supplies the core objects, AllProfileColumns, and all 118 normalized geometry pages and 258 join pages.",
+    "The aggregate directory supplies the compiled range outputs for all 4925 roots. Lean checks each page-level Complete proof using only its already proved root entries.",
+    "The two source actions must finish successfully at their specified heads before importing their artifacts."
+  ]
+}
