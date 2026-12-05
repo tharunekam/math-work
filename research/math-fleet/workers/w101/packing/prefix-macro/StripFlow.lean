@@ -73,6 +73,37 @@ theorem append {ι : Type*} {K : Finset ι} {lo hi : ι → ℕ} {a b c m n : �
   | stop => simpa using q
   | step hiK _ ih => simpa [Nat.succ_add] using StripPath.step hiK (ih q)
 
+/-- The tiles of a strictly increasing path form a subset of the given tiles.
+Their number is its length and their total height is its endpoint difference. -/
+theorem support {ι : Type*} {K : Finset ι} {lo hi : ι → ℕ} {a b m : ℕ}
+    (p : StripPath K lo hi a b m) (hincr : ∀ i ∈ K, lo i < hi i) :
+    ∃ T : Finset ι, T ⊆ K ∧ T.card = m ∧
+      (∑ i ∈ T, (hi i - lo i)) = b - a ∧ ∀ i ∈ T, a ≤ lo i := by
+  classical
+  have levels_le {x y n : ℕ} (q : StripPath K lo hi x y n) : x ≤ y := by
+    induction q with
+    | stop => exact le_rfl
+    | step hiK _ ih => exact (hincr _ hiK).le.trans ih
+  induction p with
+  | stop v => exact ⟨∅, by simp⟩
+  | @step i v n hiK tail ih =>
+    obtain ⟨T, hsub, hcard, hsum, hlower⟩ := ih
+    have hinc := hincr i hiK
+    have hend := levels_le tail
+    have fresh : i ∉ T := fun h => (not_le_of_gt hinc) (hlower i h)
+    refine ⟨insert i T, ?_, ?_, ?_, ?_⟩
+    · intro j hj
+      rcases Finset.mem_insert.mp hj with rfl | hj
+      · exact hiK
+      · exact hsub hj
+    · simp [fresh, hcard]
+    · rw [Finset.sum_insert fresh, hsum]
+      omega
+    · intro j hj
+      rcases Finset.mem_insert.mp hj with rfl | hj
+      · exact le_rfl
+      · exact hinc.le.trans (hlower j hj)
+
 end StripPath
 
 /-- At an interior level the number of terminating intervals equals the
