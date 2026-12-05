@@ -84,6 +84,20 @@ def main(modules, out):
     assert cases == list(map(str, range(1,10))) and len(names)==27
     packed = packed.replace('local macro "verify_interval"',helpers+'\nlocal macro "verify_interval"')
     (out/'SpectralIntervals.lean').write_text(packed)
+    stored_rows = packed
+    for m in CASE.finditer(raw):
+        original_case, n, original_row = m.groups()
+        weights = re.search(r'⟨(\[[^\n]*\]),', original_case)[1]
+        first = stored_rows.index(f'private def weights{n} :')
+        next_case = stored_rows.index(f'def case{n} :', first)
+        stored_rows = stored_rows[:first] + original_row + '\n\n' + stored_rows[next_case:]
+        stored_rows = stored_rows.replace(f'  ⟨weights{n},', f'  ⟨{weights},', 1)
+        original_comparison = (f'  _ = row{n} := by\n    apply CertificateRows.row_eq'
+                               '\n    all_goals as_aux_lemma => decide +kernel')
+        assert original_comparison in raw
+        stored_rows = stored_rows.replace(f'  _ = row{n} := rfl', original_comparison, 1)
+    (out/'SpectralIntervalsLiteralRows.lean').write_text(stored_rows)
+
     for n in cases:
         parts=[x for x in fixture if not x.startswith('theorem ')]
         name_list=[k for k in checks if re.match(r'^(case|row)'+n+r'_',k)]

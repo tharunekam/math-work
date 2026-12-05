@@ -27,3 +27,17 @@ python shards.py "$LEAN_EXE" "$OUTPUT" --select 'integral.*'
 ```
 
 The standard single-file replay with both reductions now measures 1,280,822 bytes. See the packaging packet's compact-arithmetic.json for the exact canonical lint result and candidate digest. The real-variable verification and original path identities are due to Jones.
+
+## Kernel checks of the interval conditions
+
+The pinned Lean 4.33.1 kernel has checked all 99 scalar conditions, eleven on each of Jones's nine intervals. For the ninth spectral determinant, two successive dyadic bisections reduce the depth-ten calculation to four depth-eight positivity checks. The kernel checks all six rational affine transformations and derives the original depth-ten conclusion by the same recursion as Jones's verifier. The source digests and the ten signed integral comparisons are in `scalar-receipt.json`.
+
+The following commands generate ordinary Lean modules for the stronger Boolean conclusion `compact.verify = true`. For each interval, the conclusion combines five reconstructed row comparisons, five comparisons of the published verifier's weighted row, three reconstructed sign polynomial comparisons, and the eleven scalar checks. `OBJECTS` must be a fresh directory. The generated `Sign9Split.lean` also replays the subdivided determinant directly.
+
+```bash
+python combine.py "$OUTPUT" "$OBJECTS"
+python split_determinant.py "$OUTPUT" "$OBJECTS"
+python replay_compact.py "$LEAN_EXE" "$OBJECTS"
+```
+
+The generator also emits `SpectralIntervalsLiteralRows.lean`, a 60,984-byte alternative that keeps the published row lists and recovers only the sign polynomials. With the Green integral reduction its flattened source measures 1,325,649 bytes. The 1,280,822-byte candidate remains the smaller representation. The complete geometric theorem still requires a successful pinned replay and the catalog's large-proof process.
