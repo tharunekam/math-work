@@ -39,7 +39,11 @@ MODULES = {
     "RamseyCliqueIndependence": 1,
     "RamseyCliqueFamily": 3,
     "RamseyMatchingCensus": 3,
-    "RamseyNativeMatching": 3
+    "RamseyNativeMatching": 3,
+    "RamseyOppositeClones": 5,
+    "RamseyCloneWeights": 3,
+    "RamseyCloneCapacity": 4,
+    "RamseyNativeClones": 3
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
