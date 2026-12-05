@@ -1,0 +1,107 @@
+name: Public branch priority for mo-111747
+on:
+  push:
+    branches: [research/math-fleet/audit-mo111747-20261205-1945z]
+    paths: [.github/workflows/public-branches-mo111747.yml]
+permissions: {}
+jobs:
+  public-refs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Scan public submission paths and published worker claims anonymously
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import collections
+          import json
+          import pathlib
+          import re
+          import subprocess
+          
+          TARGET = 'mo-111747'
+          NEEDLES = (b'mo-111747', b'mo_111747', b'ehrhart-style interpolation for real polytopes')
+          base_path = 'proofs/' + TARGET + '.lean'
+          
+          def git(*args, data=None, root=None):
+              return subprocess.run(['git', *args], cwd=root, input=data, stdout=subprocess.PIPE, check=True).stdout
+          
+          def branches(repo):
+              return [(row.split()[1], row.split()[0]) for row in
+                      git('ls-remote', '--heads', 'https://github.com/tharunekam/'+repo+'.git').decode().splitlines()]
+          
+          def relevant(ref):
+              return (ref == 'refs/heads/main' or 'math-fleet' in ref or TARGET in ref or
+                      re.search(r'(?:^|[/_-])w0*\d+(?:$|[/_.-])',ref,re.I))
+          
+          def work_tree(repo, refs):
+              root = pathlib.Path(repo+'.git')
+              git('init','--bare',repo+'.git')
+              git('remote','add','origin','https://github.com/tharunekam/'+repo+'.git',root=root)
+              git('config','remote.origin.promisor','true',root=root)
+              git('config','remote.origin.partialclonefilter','blob:none',root=root)
+              specs = ''.join('+'+ref+':refs/scan/'+str(i)+'\n' for i,(ref,sha) in enumerate(refs))
+              git('fetch','-q','--depth=1','--filter=blob:none','--no-tags','--stdin','origin',
+                  root=root,data=specs.encode())
+              return root
+          
+          def ls(root, ref, *paths):
+              buf=git('ls-tree','-r','-z',ref,'--',*paths,root=root)
+              for row in buf.split(b'\0'):
+                  if not row:
+                      continue
+                  hdr,path=row.split(b'\t',1)
+                  mode,kind,sha=hdr.decode().split()
+                  if kind=='blob':
+                      yield path.decode(errors='replace'),sha
+          
+          def announced_claim(path):
+              low=path.lower()
+              name=low.rsplit('/',1)[-1]
+              if low.startswith('research/agent-operations/') or any(x in low for x in
+                  ('/private/','/credentials/','/secrets/','/control/','/vendor/','/node_modules/')):
+                  return False
+              if not name.endswith(('.md','.txt','.json','.jsonl','.yaml','.yml','.tsv','.csv')):
+                  return False
+              if name.startswith(('claim','assignment','reservation','current-target','active-task')):
+                  return True
+              if '/claims/' in low or '/reservations/' in low:
+                  return True
+              return bool(re.search(r'(^|/)(workers?/)?w\d+/(status|task|handoff)\.',low))
+          
+          def report(kind, **rest):
+              print(json.dumps({'kind':kind,**rest},sort_keys=True),flush=True)
+          
+          fork=branches('open-math-agents')
+          work=[r for r in branches('math-work') if relevant(r[0])]
+          for repo,refs in [('open-math-agents',fork),('math-work',work)]:
+              root=work_tree(repo,refs)
+              sha_refs=collections.defaultdict(list)
+              for i,(name,old_sha) in enumerate(refs):
+                  got=git('rev-parse','refs/scan/'+str(i),root=root).decode().strip()
+                  sha_refs[got].append(name)
+              batch=collections.defaultdict(set)
+              hits=[]
+              for sha,names in sha_refs.items():
+                  if repo=='open-math-agents':
+                      hits.extend((sha,path,names) for path,_ in ls(root,sha,base_path))
+                  else:
+                      for path,blob in ls(root,sha):
+                          if TARGET in path.lower() or 'mo_111747' in path.lower():
+                              hits.append((sha,path,names))
+                          if announced_claim(path):
+                              batch[blob].add(path)
+              report('public_path_scan',repo=repo,refs=len(refs),tips=len(sha_refs),matches=hits)
+              if not batch:
+                  continue
+              ids=sorted(batch)
+              for j in range(0,len(ids),100):
+                  git('fetch','-q','--no-tags','--no-write-fetch-head','--filter=blob:none','--stdin','origin',
+                      data=('\n'.join(ids[j:j+100])+'\n').encode(),root=root)
+              matches=[]
+              for obj in ids:
+                  buf=git('cat-file','blob',obj,root=root).lower()
+                  if any(k in buf for k in NEEDLES):
+                      matches.append({'blob':obj,'paths':sorted(batch[obj])})
+              report('public_claim_scan',repo=repo,claim_blobs=len(ids),matches=matches)
+          PY
