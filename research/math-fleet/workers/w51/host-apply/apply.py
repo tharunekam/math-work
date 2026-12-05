@@ -12,7 +12,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request
 
 
-DRIVER_HASH = "8c8468336ddc37f851242e2d3bcc16fc4f06922e9982fc84cdf6cf3e3a293f5f"
+DRIVER_HASH = "9589f6a11caba377736ba7969cbba7c6ed5909d9b46c159165020f263744f8b4"
 REQUEST_PATH = "research/math-fleet/workers/w51/host-apply/request.json"
 RESPONSE_LIMIT = 1024 * 1024
 MUTATION = """mutation($input:CreateCommitOnBranchInput!) {

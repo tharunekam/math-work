@@ -4,7 +4,7 @@ This host produces original-planner claim, heartbeat and release proposals for `
 
 ## Install on the worker branch
 
-On `tharunekam/math-work:research/math-fleet/w51`, install the workflow at `.github/workflows/w51-successor-proposal.yml` and install `driver.py`, `decode-log.js` and this file under `research/math-fleet/workers/w51/future-host/`. The workflow pins the driver by SHA-256. The original planner at `main:tools/agent_claims.py` must match Git blob `03eace2012e8420453fafd4702a0f93d5927b545` and SHA-256 `80065edcec4a1d7be984cb153f95ee74e5788d82ae2aa03cc7b5abdf0519df3f`. It runs with an empty environment.
+On `tharunekam/math-work:research/math-fleet/w51`, install the workflow at `.github/workflows/w51-successor-proposal.yml` and install `driver.py`, `decode-log.js` and this file under `research/math-fleet/workers/w51/future-host/`. The workflow pins the driver by SHA-256. The original planner at `main:tools/agent_claims.py` must match Git blob `542477b7681c3b2c082689038e4fd6d59bc5a66b` and SHA-256 `553edba88110f4e28feb4c7ada79ddaecb80ef83a627436b2394984aa6c4b776`. It runs with an empty environment.
 
 ## Request a proposal
 
