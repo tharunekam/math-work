@@ -9,8 +9,10 @@ permissions:
   contents: write
 concurrency:
   group: w48-depth16-global
-  # A queued continuation reads the final durable position of each preceding shard.
-  cancel-in-progress: false
+  # Ordinary continuations wait for running shard searches. A maintainer can
+  # release a run whose shards are all finished and whose queued tally is known
+  # to be incomplete, after checking all live jobs and durable shard receipts.
+  cancel-in-progress: ${{ contains(github.event.head_commit.message, '[w48-release-idle-tally]') }}
 env:
   GIT_AUTHOR_NAME: w48 finite deadline search
   GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
