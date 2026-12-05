@@ -17,7 +17,7 @@ theorem choir_spencer {n k : ℕ} (hk : 2≤k)
 
 theorem choir_integer {n k : ℕ} (hk : 2≤k) (ok : criterion n k) :
     n<SimpleGraph.diagonalRamsey k :=by
-  let D : ℝ:=k.choose 2*n.choose (k-2)
+  let D : ℝ:=((k.choose 2*n.choose (k-2) : ℕ):ℝ)
   have he : 2*Real.exp 1≤(6:ℝ):=by linarith [Real.exp_one_lt_three]
   apply choir_spencer hk
   change Real.exp 1*(2*D+2)≤_
