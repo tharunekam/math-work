@@ -181,3 +181,6 @@ import CyclicBoundary
 #print axioms W91.EmptyArcExtension.conjugate_secant_identity
 #print axioms W91.EmptyArcExtension.affine_secant_preserves_hit
 #print axioms W91.EmptyArcExtension.secant_ratio_fixed
+#print axioms W91.EmptyArcExtension.extend_of_missing_difference
+#print axioms W91.EmptyArcExtension.three_successive_extensions
+#print axioms W91.EmptyArcExtension.base_scale_cannot_hit_twice

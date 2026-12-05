@@ -110,4 +110,43 @@ theorem secant_ratio_fixed {E : Type*} [Field E] (σ : E ≃+* E) (A B : E)
   exact hdet.symm
 
 
+/-- A missing cyclic difference rules out maximality of an empty arc. -/
+theorem extend_of_missing_difference {M : ℕ} [NeZero M] (S : Finset (ZMod M)) (L : ℕ)
+    (hmiss : ∀ w ∈ S, w+((L+1 : ℕ) : ZMod M) ∉ S)
+    {t : ZMod M} (ht : avoids S L t) : ∃ v, avoids S (L+1) v := by
+  classical
+  by_contra hnone
+  obtain ⟨hl,hr⟩ := blocked_endpoints S L hnone t ht
+  apply hmiss (t-1) hl
+  have he : t-1+((L+1 : ℕ) : ZMod M) = t+(L : ZMod M) := by push_cast; abel
+  exact he.symm ▸ hr
+
+/-- Two occupied triples and one missing subgroup difference transfer the
+shorter field construction to the 2q+2-site arc. -/
+theorem three_successive_extensions {M : ℕ} [NeZero M] (S : Finset (ZMod M))
+    (hs : IsSidon (S : Set (ZMod M))) (q : ℕ) (hq : 3 ≤ q) (hm : 2*q+2 < M)
+    (first : ∃ a ∈ S, a+((2*q : ℕ) : ZMod M) ∈ S ∧ a+((q+2 : ℕ) : ZMod M) ∈ S)
+    (second : ∃ a ∈ S, a+((2*q+1 : ℕ) : ZMod M) ∈ S ∧ a+(2 : ZMod M) ∈ S)
+    (missing : ∀ a ∈ S, a+((2*q+2 : ℕ) : ZMod M) ∉ S)
+    (start : ∃ t, avoids S (2*q-1) t) : ∃ v, avoids S (2*q+2) v := by
+  obtain ⟨t,ht⟩ := start
+  obtain ⟨a,ha,he,hi⟩ := first
+  have hn : 2*q-1+1 = 2*q := by omega
+  have h₁ := extend_of_interior_mark S hs (2*q-1) (q+2) (by omega) (by omega)
+    (by omega) a t ha (by rwa [hn]) hi ht
+  rw [hn] at h₁
+  obtain ⟨u,hu⟩ := h₁
+  obtain ⟨b,hb,he',hi'⟩ := second
+  obtain ⟨v,hv⟩ := extend_of_interior_mark S hs (2*q) 2 (by omega) (by omega)
+    (by omega) b u hb he' (by simpa only [Nat.cast_ofNat] using hi') hu
+  exact extend_of_missing_difference S (2*q+1) missing hv
+
+/-- An affine level equal to one cannot contain a pair differing by a
+nonidentity base-field scaling. -/
+theorem base_scale_cannot_hit_twice {F E : Type*} [Field F] [Field E] [Algebra F E]
+    (f : E →ₗ[F] F) (z : E) {c : F} (hc : c ≠ 1) (hz : f z=1) :
+    f (c • z) ≠ 1 := by
+  simpa only [map_smul, hz, smul_eq_mul, mul_one] using hc
+
+
 end W91.EmptyArcExtension
