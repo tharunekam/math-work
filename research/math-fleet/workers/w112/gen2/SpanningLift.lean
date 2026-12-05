@@ -95,7 +95,7 @@ theorem extend_lower_from_tree {X Q B : Family m} (cx : IsComplex X)
   have eq := retained_intersection cx qdeg tree inc ab db.2
   refine ⟨X ∪ B,Finset.subset_union_left, isComplex_union cx cb,
     hasDim_union_of_card_le dx (fun s hs => by have bound := db.2 s hs;omega),
-    acyclic_union_of_inter cx cb a va vb ax ab (eq ▸ tree),
+    acyclic_union_of_inter cx cb a va vb ax ab (by rw [eq];exact tree),
     fun s h => Finset.mem_union_right _ (full s h),?_⟩
   intro s hs sz
   rcases Finset.mem_union.mp hs with old | added
