@@ -1,4 +1,4 @@
-name: W100 check the two raw tensor reductions and their four rewritten proof files
+name: W100 check the raw tensor cuts with the repaired shared ancestor
 on:
   push:
     branches: [research/math-fleet/w100]
@@ -16,35 +16,7 @@ jobs:
       PROBLEM: arxiv-2609.07551
       PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
     steps:
-      - name: Replace only the superseded queued check
-        id: supersede
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          python3 -I - <<'PY'
-          import json, os, urllib.request
-          repo = "tharunekam/math-work"
-          run_id = 47571422954
-          expected_head = "1238b3fd600b1471e12d6390c73f58b6b89273f9"
-          assert os.environ["GITHUB_REPOSITORY"] == repo
-          base = f"https://api.github.com/repos/{repo}/actions/runs/{run_id}"
-          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
-                     "Accept": "application/vnd.github+json"}
-          with urllib.request.urlopen(urllib.request.Request(base, headers=headers), timeout=30) as response:
-              previous = json.load(response)
-          assert previous["head_sha"] == expected_head
-          replay = previous["status"] == "queued"
-          if replay:
-              request = urllib.request.Request(base + "/cancel", data=b"", headers=headers, method="POST")
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  assert response.status == 202
-          print(json.dumps({"previous": run_id, "head": expected_head,
-                            "status": previous["status"], "replacement": replay}))
-          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              out.write("replay=" + str(replay).lower() + "\n")
-          PY
-      - if: steps.supersede.outputs.replay == 'true'
+      - name: Read the exact midpoint sources and immutable verification manifest
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
@@ -52,24 +24,23 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H1.R1.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H1.R1.H1.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H1.R1.H2.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.lean
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.*.lean
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/raw-cuts-stock-package.json
-            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/retire_superseded_checks.py
+      - name: Select current sources and retire exact superseded queued checks
+        id: supersede
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "work/$PACK/retire_superseded_checks.py" "work/$PACK/raw-cuts-stock-package.json"
       - if: steps.supersede.outputs.replay == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 02554452c026a5260138a37543de67b8a1b8b1ab
+          ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -113,7 +84,7 @@ jobs:
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=canonical)
               (results / (pathlib.Path(rel).name + "-lint.json")).write_bytes(check.stdout)
               print(check.stdout.decode())
-          (results / "targets.txt").write_text("".join(f'{row["path"]}\n' for row in package["targets"]))
+          (results / "targets.txt").write_bytes((results / "selected-targets.txt").read_bytes())
           PY
           cd canonical
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | shasum -a 256 -c -
@@ -136,7 +107,15 @@ jobs:
               (canonical / path).write_bytes(data)
               entries.append({"path": str(path), "bytes": len(data),
                               "sha256": hashlib.sha256(data).hexdigest()})
+          manifest = json.loads((source / "registered-proof-tree.json").read_text())
+          expected = {item["path"]: item for item in manifest["files"]}
+          assert set(expected) == {entry["path"] for entry in entries}
           for entry in entries:
+              item = expected[entry["path"]]
+              assert item["utf8_bytes"] == entry["bytes"] and item["sha256"] == entry["sha256"], item
+              src = source / pathlib.Path(entry["path"]).name
+              blob = subprocess.check_output(["git", "hash-object", str(src)], text=True).strip()
+              assert blob == item["git_blob"], item
               result = subprocess.run(["python3", "-I", "tools/lint.py", entry["path"], "data/catalog.json"],
                                       cwd=canonical, capture_output=True, text=True)
               entry["returncode"] = result.returncode
@@ -146,6 +125,8 @@ jobs:
                   entry["verdict"] = {"stdout": result.stdout, "stderr": result.stderr}
               print(entry["path"], result.returncode, entry["verdict"].get("reason", entry["verdict"].get("errors")))
           pathlib.Path("results/all-registered-preflight.json").write_text(json.dumps(entries, indent=2))
+          failures = [e["path"] for e in entries if e["returncode"] or not e["verdict"].get("ok")]
+          assert not failures, failures
           PY
       - if: steps.supersede.outputs.replay == 'true'
         name: Restore the pinned arm64 compiler and Mathlib
@@ -177,7 +158,7 @@ jobs:
             test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
           done < results/packages.tsv
       - if: steps.supersede.outputs.replay == 'true'
-        name: Check the corrected registered reductions and proof files
+        name: Check each selected registered reduction and proof file
         run: |
           set -euo pipefail
           export OMA_FC="$PWD/formal"
@@ -190,14 +171,24 @@ jobs:
             for failed in ${failed_reductions[@]+"${failed_reductions[@]}"}; do
               if [[ "$kind" == "$failed".H* ]]; then skip=true; break; fi
             done
-            if "$skip"; then continue; fi
+            if "$skip"; then
+              printf '%s\n' "$rel" >> ../results/blocked-by-failed-reduction.txt
+              continue
+            fi
             set +e
             bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
             rc=$?
             set -e
-            cat "../results/$kind-verdict.json"
-            if [ "$rc" -ne 0 ]; then
+            printf '%s\n' "$rc" > "../results/$kind-check.exit"
+            if test -f "../results/$kind-verdict.json"; then
+              cat "../results/$kind-verdict.json"
+            else
               tail -40 "../results/$kind-check.log"
+              rc=2
+            fi
+            if [ "$rc" -ne 0 ]; then
+              sed -n '1,180p' "../results/$kind-check.log"
+              tail -100 "../results/$kind-check.log"
               errors=$((errors + 1))
               if [[ "$rel" == reductions/* ]]; then failed_reductions+=("${kind%.lean}"); fi
             else

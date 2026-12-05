@@ -1,4 +1,4 @@
-name: W100 complete the six remaining registered midpoint checks
+name: W100 check the remaining midpoint steps with the repaired shared ancestor
 on:
   push:
     branches: [research/math-fleet/w100]
@@ -27,84 +27,15 @@ jobs:
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.*.lean
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/remaining-stock-package.json
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
-            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
-      - name: Replace only the three superseded queued checks
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/retire_superseded_checks.py
+      - name: Select current sources and retire exact superseded queued checks
         id: supersede
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          python3 -I - <<'PY'
-          import hashlib, json, os, pathlib, urllib.error, urllib.request
-          source = pathlib.Path("work") / os.environ["PACK"]
-          results = pathlib.Path("results")
-          results.mkdir(exist_ok=True)
-          package = json.loads((source / "remaining-stock-package.json").read_text())
-          manifest_bytes = (source / "registered-proof-tree.json").read_bytes()
-          assert hashlib.sha256(manifest_bytes).hexdigest() == package["registered_manifest_sha256"]
-          manifest = json.loads(manifest_bytes)
-          expected = {entry["path"]: entry for entry in manifest["files"]}
-          assert len(expected) == 22
-          assert {p.name for p in source.glob("arxiv-2609.07551.*.lean")} == {
-              pathlib.Path(path).name for path in expected}
-          for path, entry in expected.items():
-              data = (source / pathlib.Path(path).name).read_bytes()
-              assert len(data) == entry["utf8_bytes"] <= manifest["byte_limit"], path
-              assert hashlib.sha256(data).hexdigest() == entry["sha256"], path
-              header = b"blob " + str(len(data)).encode() + b"\0"
-              assert hashlib.sha1(header + data).hexdigest() == entry["git_blob"], path
-          for entry in package["targets"] + package["prerequisites"]:
-              assert expected[entry["path"]] == entry
-          assert len(package["targets"]) == 6
-          assert os.environ["GITHUB_REPOSITORY"] == package["repository"]
-          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
-                     "Accept": "application/vnd.github+json"}
-          def read_run(spec):
-              url = f'https://api.github.com/repos/{package["repository"]}/actions/runs/{spec["run_id"]}'
-              with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
-                  run = json.load(response)
-              assert run["head_sha"] == spec["head_sha"]
-              assert run["head_branch"] == package["branch"]
-              assert run["path"] == spec["workflow"]
-              return url, run
-          snapshots = []
-          for spec in package["superseded_runs"]:
-              url, run = read_run(spec)
-              snapshots.append({"run_id": spec["run_id"], "head_sha": spec["head_sha"],
-                                "workflow": spec["workflow"], "status": run["status"],
-                                "conclusion": run["conclusion"], "url": url,
-                                "targets": spec["targets"], "replacement": False})
-          selected = set()
-          try:
-              for spec, state in zip(package["superseded_runs"], snapshots):
-                  if state["status"] != "queued":
-                      print(json.dumps(state), flush=True)
-                      continue
-                  request = urllib.request.Request(state["url"] + "/cancel", data=b"",
-                                                   headers=headers, method="POST")
-                  try:
-                      with urllib.request.urlopen(request, timeout=30) as response:
-                          assert response.status == 202
-                  except urllib.error.HTTPError as error:
-                      if error.code != 409:
-                          raise
-                      _, current = read_run(spec)
-                      assert current["status"] != "queued"
-                      state["status"] = current["status"]
-                      state["conclusion"] = current["conclusion"]
-                      print(json.dumps(state), flush=True)
-                      continue
-                  state["replacement"] = True
-                  selected.update(spec["targets"])
-                  print(json.dumps(state), flush=True)
-          finally:
-              (results / "superseded-checks.json").write_text(json.dumps(snapshots, indent=2) + "\n")
-          order = [entry["path"] for entry in package["targets"] if entry["path"] in selected]
-          assert selected == set(order)
-          (results / "selected-targets.txt").write_text("".join(path + "\n" for path in order))
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write("replay=" + str(bool(order)).lower() + "\n")
-          PY
+          set -euo pipefail
+          python3 -I "work/$PACK/retire_superseded_checks.py" "work/$PACK/remaining-stock-package.json"
       - if: steps.supersede.outputs.replay == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -227,7 +158,7 @@ jobs:
             test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
           done < results/packages.tsv
       - if: steps.supersede.outputs.replay == 'true'
-        name: Check every selected remaining reduction and proof file
+        name: Check each selected registered reduction and proof file
         run: |
           set -euo pipefail
           export OMA_FC="$PWD/formal"
@@ -256,7 +187,8 @@ jobs:
               rc=2
             fi
             if [ "$rc" -ne 0 ]; then
-              tail -40 "../results/$kind-check.log"
+              sed -n '1,180p' "../results/$kind-check.log"
+              tail -100 "../results/$kind-check.log"
               errors=$((errors + 1))
               if [[ "$rel" == reductions/* ]]; then failed_reductions+=("${kind%.lean}"); fi
             else
@@ -273,6 +205,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: midpoint-remaining-six-${{ github.sha }}-${{ github.run_attempt }}
+          name: midpoint-remaining-five-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           retention-days: 14
