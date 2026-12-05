@@ -45,6 +45,17 @@ private theorem positive_neg (x : Plane) (nz : x ≠ 0) : positive (-x) ↔ ¬po
     simpa [e,neg_pos,not_lt] using (show x 1<0 ↔ x 1≤0 from ⟨le_of_lt,fun h => lt_of_le_of_ne h n⟩)
   · simpa [e,neg_pos,not_lt] using (show x 0<0 ↔ x 0≤0 from ⟨le_of_lt,fun h => lt_of_le_of_ne h e⟩)
 
+/-- Negation pairs all sites of a centrally symmetric set omitting the origin. -/
+theorem even_card_without_origin (A : Finset Plane) (closed : ∀ x ∈ A, -x ∈ A)
+    (absent : (0 : Plane) ∉ A) : ∃ m : ℕ, A.card=2*m := by
+  classical
+  refine ⟨(A.filter positive).card,?_⟩
+  apply twice_part A positive Neg.neg closed (fun x => neg_neg x)
+  intro x hx
+  apply positive_neg
+  rintro rfl
+  exact absent hx
+
 /-- In a centrally symmetric finite Euclidean configuration, odd unordered
 multiplicity forces an antipodal realization of the distance. First orient
 each edge by its displacement. Then orient its midpoint against the origin.
@@ -106,4 +117,5 @@ theorem antipodal_of_odd (A : Finset Plane) (closed : ∀ x ∈ A, -x ∈ A) (d 
 
 end Erdos132.CentralParity
 
+#print axioms Erdos132.CentralParity.even_card_without_origin
 #print axioms Erdos132.CentralParity.antipodal_of_odd
