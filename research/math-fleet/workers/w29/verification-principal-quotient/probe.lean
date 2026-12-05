@@ -64,11 +64,8 @@ variable (h_dimension_eq_of_common_principal_open : ∀ {A B : Type} [CommRing A
     (hdA : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = ringKrullDim A)
     (d : WithBot ℕ∞) (hdB : ∀ m : MaximalSpectrum B, ringKrullDim (Stalk m) = d), ringKrullDim A = d)
 
-variable (h_arithmetic_constant_field_bertini_inputs : ∀ (A K : Type) [CommRing A] [IsDomain A]
-    [Algebra.FiniteType ℤ A] [Field K] [CharZero K] [Algebra A K] [IsFractionRing A K]
-    (hn : ¬ NumberField K), let k := algebraicClosure ℚ K
-    NumberField k ∧ Algebra.EssFiniteType k K ∧ Algebra.IsGeometricallyIrreducible k K ∧
-      Algebra.IsGeometricallyReduced k K ∧ ∃ z : K, Transcendental k z)
+variable (h_numberField_constants_of_finiteType_int : ∀ (A K : Type) [CommRing A] [IsDomain A] [Field K] [CharZero K]
+    [Algebra A K] [IsFractionRing A K] [Algebra.FiniteType ℤ A], NumberField (algebraicClosure ℚ K))
 
 variable (h_exists_arithmetic_primitive_model_with_generic_plane : ∀ (A K : Type)
     [CommRing A] [IsDomain A] [Algebra.FiniteType ℤ A] [Field K] [CharZero K]
@@ -189,7 +186,7 @@ theorem not_number_field_of_uniform_dimension (A : Type) [CommRing A] [IsDomain 
   omega
 
 
-include h_exists_numberRing_integer_open h_principal_open_dimension_of_uniform_closed_stalks h_number_ring_monic_quotient_dimensions h_dimension_eq_of_common_principal_open h_arithmetic_constant_field_bertini_inputs h_exists_arithmetic_primitive_model_with_generic_plane h_exists_integral_bertini_model_of_primitive_data h_common_principal_open_of_same_fraction_field h_localized_monic_model_all_open_mass_one h_exists_integer_open_mass_of_common_chart h_exists_negligible_integer_open_of_dimension_gap h_mass_one_of_equiv_principal_opens in
+include h_exists_numberRing_integer_open h_principal_open_dimension_of_uniform_closed_stalks h_number_ring_monic_quotient_dimensions h_dimension_eq_of_common_principal_open h_numberField_constants_of_finiteType_int h_exists_arithmetic_primitive_model_with_generic_plane h_exists_integral_bertini_model_of_primitive_data h_common_principal_open_of_same_fraction_field h_localized_monic_model_all_open_mass_one h_exists_integer_open_mass_of_common_chart h_exists_negligible_integer_open_of_dimension_gap h_mass_one_of_equiv_principal_opens in
 theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] (d : ℕ)
     (hd : ringKrullDim A = ((d+1)+1 : ℕ))
@@ -199,7 +196,7 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
   let K := FractionRing A
   let k := algebraicClosure ℚ K
   have hn := not_number_field_of_uniform_dimension h_exists_numberRing_integer_open h_principal_open_dimension_of_uniform_closed_stalks A d hu
-  letI : NumberField k := (h_arithmetic_constant_field_bertini_inputs A K hn).1
+  letI : NumberField k := h_numberField_constants_of_finiteType_int A K
   obtain ⟨n,t,y,P,_,hP,hker,_,hgen,E,_,_,p,hind,hpar,habs⟩ :=
     h_exists_arithmetic_primitive_model_with_generic_plane A K hn
   obtain ⟨s,hs,Q,hQ,hdom,⟨α,hfrac⟩,z,hz,C,hC,hbound⟩ :=
@@ -210,6 +207,7 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
   letI : IsDomain B := hdom
   letI : Algebra B K := α
   letI : IsFractionRing B K := hfrac
+  letI : IsScalarTower ℤ B K := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
   letI : Module.Finite V B := hQ.finite_adjoinRoot
   have ftL : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (R := ℤ) (S := RingOfIntegers k)
     (A := L) inferInstance inferInstance
@@ -235,7 +233,7 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
     h_mass_one_of_equiv_principal_opens ((n+1)+1) hdB heq b hb a ha e.symm.toRingEquiv mass
 
 
-include h_exists_numberRing_integer_open h_principal_open_dimension_of_uniform_closed_stalks h_number_ring_monic_quotient_dimensions h_dimension_eq_of_common_principal_open h_arithmetic_constant_field_bertini_inputs h_exists_arithmetic_primitive_model_with_generic_plane h_exists_integral_bertini_model_of_primitive_data h_common_principal_open_of_same_fraction_field h_localized_monic_model_all_open_mass_one h_exists_integer_open_mass_of_common_chart h_exists_negligible_integer_open_of_dimension_gap h_mass_one_of_equiv_principal_opens h_charZero_domain_transfer_of_positive_uniform_mass h_prime_characteristic_domain_transfer in
+include h_exists_numberRing_integer_open h_principal_open_dimension_of_uniform_closed_stalks h_number_ring_monic_quotient_dimensions h_dimension_eq_of_common_principal_open h_numberField_constants_of_finiteType_int h_exists_arithmetic_primitive_model_with_generic_plane h_exists_integral_bertini_model_of_primitive_data h_common_principal_open_of_same_fraction_field h_localized_monic_model_all_open_mass_one h_exists_integer_open_mass_of_common_chart h_exists_negligible_integer_open_of_dimension_gap h_mass_one_of_equiv_principal_opens h_charZero_domain_transfer_of_positive_uniform_mass h_prime_characteristic_domain_transfer in
 theorem profinite_completion_domain_transfer : ∀ (R₁ R₂ : Type) [CommRing R₁] [CommRing R₂],
     Algebra.FiniteType ℤ R₁ → Algebra.FiniteType ℤ R₂ →
     Nonempty (profCompl R₁ ≃+* profCompl R₂) → IsDomain R₁ → IsDomain R₂ := by
@@ -247,7 +245,7 @@ theorem profinite_completion_domain_transfer : ∀ (R₁ R₂ : Type) [CommRing 
   rcases CharP.exists' R with hc | ⟨p,hp,hc⟩
   · letI : CharZero R := hc
     exact h_charZero_domain_transfer_of_positive_uniform_mass
-      (uniform_arithmetic_domain_mass h_exists_numberRing_integer_open h_principal_open_dimension_of_uniform_closed_stalks h_number_ring_monic_quotient_dimensions h_dimension_eq_of_common_principal_open h_arithmetic_constant_field_bertini_inputs h_exists_arithmetic_primitive_model_with_generic_plane h_exists_integral_bertini_model_of_primitive_data h_common_principal_open_of_same_fraction_field h_localized_monic_model_all_open_mass_one h_exists_integer_open_mass_of_common_chart h_exists_negligible_integer_open_of_dimension_gap h_mass_one_of_equiv_principal_opens) e
+      (uniform_arithmetic_domain_mass h_exists_numberRing_integer_open h_principal_open_dimension_of_uniform_closed_stalks h_number_ring_monic_quotient_dimensions h_dimension_eq_of_common_principal_open h_numberField_constants_of_finiteType_int h_exists_arithmetic_primitive_model_with_generic_plane h_exists_integral_bertini_model_of_primitive_data h_common_principal_open_of_same_fraction_field h_localized_monic_model_all_open_mass_one h_exists_integer_open_mass_of_common_chart h_exists_negligible_integer_open_of_dimension_gap h_mass_one_of_equiv_principal_opens) e
   · letI : Fact p.Prime := hp
     letI : CharP R p := hc
     exact h_prime_characteristic_domain_transfer p R S e hr

@@ -5,25 +5,27 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "mo-361229",
   "source_input": "probe.lean",
-  "source_sha256": "05d408dd3bb5620240e063e82ee99a53b6d07b685b967e06059951b9c456d1c6",
+  "source_sha256": "bc513ad9c89de49efeaeeb52b28beb651e430bbba1c06940d97a6d9d8f0939b1",
   "import_module": "OMAStatements.S_mo_361229",
-  "timeout_seconds": 900,
+  "timeout_seconds": 1800,
   "expected_prerequisite": {
     "path": "statements/mo-361229.lean",
     "git_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef"
   },
-  "purpose": "Check the source-field, Krull-dimension-at-most-zero domain, and Krull-dimension-equal-zero domain subcases of mo-361229, together with the corrected finite-source transfer; audit all dependencies on the canonical fixed completion.",
+  "purpose": "Rebuild all algebraic, arithmetic, incidence and component dependencies from Lean sources and check the whole registered mathematical implication, on the pinned upstream toolchain. Research compilation is separate from official proof intake.",
   "inspect_target_inventory": true,
   "requested_helper_axiom_reports": [
-    "ProfiniteDomainResearch.toCompletion_injective_of_finite_residues",
-    "ProfiniteDomainResearch.toCompletion_injective_of_finiteType",
-    "ProfiniteDomainResearch.finite_of_finite_completion",
-    "ProfiniteDomainResearch.ringEquiv_of_finite_source",
-    "ProfiniteDomainResearch.finite_source_domain_transfer",
-    "ProfiniteDomainResearch.finite_of_maximal_bot",
-    "ProfiniteDomainResearch.field_and_finite_of_krullDimLE_zero",
-    "ProfiniteDomainResearch.field_source_domain_transfer",
-    "ProfiniteDomainResearch.krullDimLE_zero_source_domain_transfer",
-    "ProfiniteDomainResearch.krullDim_zero_source_domain_transfer"
-  ]
+    "ProfiniteDomain.TwoComponentMass.uniform_arithmetic_domain_mass",
+    "ProfiniteDomain.profinite_completion_domain_transfer"
+  ],
+  "research_modules": {
+    "W29MonicCount.lean": "acc52156378c5f32deef4fc2fce226868e3eb6b24803680d99b2765705b45f4b",
+    "W29Bertini.lean": "6429baa34290926278c474e047d3b47dacac08a0e71aa70c7c007172207b58cb",
+    "W29AffineChart.lean": "e4876663850d70e84cf4fe2496d29e72cac441bbe895763e3b1a760eae0a8d13",
+    "W29AffinePoints.lean": "ad794171100e75dc5da9620a0527b1dddfcb84dcc7b65d8122422df3e4bc1941",
+    "W29PeriodicPoints.lean": "ef01923cc6b1d276699f4b72d7beb0f84f2f035eedc87b60422ff9ebd8c109a3",
+    "W29PrimeComponents.lean": "0c5d67353a39c16cafeb61a9500fdaa5d9c0de4474aba364845818ae54542397",
+    "W29ArithmeticMass.lean": "f5a914baadf88f1fda721cd69f572d970f5a653310664f136fb5a361a742534a",
+    "W29ArithmeticModels.lean": "75aa6ad5b285b69c8276121ad07ee93cca084b22b3c26dded53bcef7edf730a5"
+  }
 }

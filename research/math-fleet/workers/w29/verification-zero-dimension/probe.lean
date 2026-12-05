@@ -1,232 +1,150 @@
 import OMAStatements.S_mo_361229
+import W29ArithmeticModels
 
-namespace ProfiniteDomainResearch
+namespace ProfiniteDomain.PointBounds
 
-open OMA.S_mo_361229
+open scoped TensorProduct
 
-/-- The canonical map to the registered compatible-family completion. -/
-def toCompletion (R : Type) [CommRing R] : R →+* profCompl R where
-  toFun r := ⟨fun I => Ideal.Quotient.mk I.1 r, by
-    intro I J h
-    exact Ideal.Quotient.factor_mk h r⟩
-  map_one' := by rfl
-  map_mul' _ _ := by rfl
-  map_zero' := by rfl
-  map_add' _ _ := by rfl
+/-- Uniform geometric point count on every positive-dimensional geometrically
+integral affine algebra over a finite field. -/
+theorem geometric_affine_point_threshold
+    (k B : Type) [Field k] [Finite k] [CommRing B] [Algebra k B] [Algebra.FiniteType k B]
+    [IsDomain (B ⊗[k] AlgebraicClosure k)] (n : ℕ)
+    (hd : ringKrullDim B = (n : WithBot ℕ∞) + 1) :
+    ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, ∀ (F : Type) [Field F] [Algebra k F] [Finite F],
+      M ≤ Nat.card F → |(Nat.card (B →ₐ[k] F) : ℝ) / (Nat.card F : ℝ)^(n+1) - 1| ≤ ε := by
+  apply geometric_point_threshold_of_generic_models k B n hd
+  intro K _ _ _ _ A _ _ z hz
+  letI : Algebra.IsGeometricallyIrreducible k K :=
+    ((AlgebraicGeometry.geometricallyIrreducible_tfae k K
+      (separableClosure k (AlgebraicClosure k)) (AlgebraicClosure k)).out 3 4).mp
+        (inferInstance : IrreducibleSpace (PrimeSpectrum (K ⊗[k] AlgebraicClosure k)))
+  exact exists_affine_point_threshold_of_transcendental k K A hz
 
-/-- Projection to an actual finite quotient from the registered inverse limit. -/
-def projection (R : Type) [CommRing R] (I : FinIdeal R) : profCompl R →+* R ⧸ I.1 where
-  toFun f := f.1 I
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
+end ProfiniteDomain.PointBounds
 
-theorem projection_toCompletion (R : Type) [CommRing R] (I : FinIdeal R) (r : R) :
-    projection R I (toCompletion R r) = Ideal.Quotient.mk I.1 r := rfl
-
-def zeroFiniteIdeal (R : Type) [CommRing R] [Finite R] : FinIdeal R :=
-  ⟨⊥, Finite.of_surjective (Ideal.Quotient.mk (⊥ : Ideal R)) Ideal.Quotient.mk_surjective⟩
-
-def fromFiniteCompletion (R : Type) [CommRing R] [Finite R] : profCompl R →+* R :=
-  (RingEquiv.quotientBot R).toRingHom.comp (projection R (zeroFiniteIdeal R))
-
-theorem fromFiniteCompletion_toCompletion (R : Type) [CommRing R] [Finite R] (r : R) :
-    fromFiniteCompletion R (toCompletion R r) = r := by
-  exact RingEquiv.quotientBot_mk r
-
-theorem toCompletion_fromFiniteCompletion (R : Type) [CommRing R] [Finite R]
-    (f : profCompl R) : toCompletion R (fromFiniteCompletion R f) = f := by
-  apply Subtype.ext
-  funext I
-  change Ideal.Quotient.mk I.1 ((RingEquiv.quotientBot R) (f.1 (zeroFiniteIdeal R))) = f.1 I
-  have hquot (x : R ⧸ (⊥ : Ideal R)) :
-      Ideal.Quotient.mk I.1 ((RingEquiv.quotientBot R) x) =
-        Ideal.Quotient.factor (bot_le : (⊥ : Ideal R) ≤ I.1) x := by
-    obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
-    rfl
-  exact (hquot (f.1 (zeroFiniteIdeal R))).trans (f.2 (zeroFiniteIdeal R) I bot_le)
-
-/-- For a finite ring, the registered completion is canonically the original ring. -/
-noncomputable def finiteCompletionEquiv (R : Type) [CommRing R] [Finite R] : R ≃+* profCompl R :=
-  RingEquiv.ofBijective (toCompletion R)
-    ⟨Function.LeftInverse.injective (fromFiniteCompletion_toCompletion R),
-      Function.RightInverse.surjective (toCompletion_fromFiniteCompletion R)⟩
-
-/-- The full profinite-domain implication when both input rings are finite. -/
-theorem finite_domain_transfer (R S : Type) [CommRing R] [CommRing S] [Finite R] [Finite S]
-    (e : profCompl R ≃+* profCompl S) [IsDomain R] : IsDomain S := by
-  let rs : R ≃+* S := ((finiteCompletionEquiv R).trans e).trans (finiteCompletionEquiv S).symm
-  exact (MulEquiv.isDomain_iff rs.toMulEquiv).mp inferInstance
-
-end ProfiniteDomainResearch
-
-namespace ProfiniteDomain.Arithmetic
-
-theorem int_jacobson_bot : Ideal.jacobson (⊥ : Ideal ℤ) = ⊥ := by
-  apply le_antisymm ?_ bot_le
-  intro x hx
-  change x = 0
-  have hu := (Ideal.mem_jacobson_bot.mp hx) x
-  rcases Int.isUnit_iff.mp hu with h | h
-  · nlinarith [sq_nonneg x]
-  · nlinarith [sq_nonneg x]
-
-theorem int_isJacobsonRing : IsJacobsonRing ℤ := by
-  apply isJacobsonRing_iff_prime_eq.mpr
-  intro P hP
-  by_cases h : P = ⊥
-  · subst P
-    exact int_jacobson_bot
-  · let : P.IsMaximal := hP.isMaximal_of_ne_bot h
-    exact Ideal.jacobson_eq_self_of_isMaximal
-
-/-- A field which is a finite integer module must be a finite field. -/
-theorem finite_field_of_finite_int_module (K : Type*) [Field K] [Module.Finite ℤ K] :
-    Finite K := by
-  have hchar : ringChar K ≠ 0 := by
-    intro h
-    let : CharP K 0 := h ▸ (inferInstance : CharP K (ringChar K))
-    let : CharZero K := CharP.charP_to_charZero K
-    exact Int.not_isField
-      (isField_of_isIntegral_of_isField (FaithfulSMul.algebraMap_injective ℤ K)
-        (Field.toIsField K))
-  let : NeZero (ringChar K) := ⟨hchar⟩
-  let : Algebra (ZMod (ringChar K)) K := ZMod.algebra K (ringChar K)
-  let : Module.Finite (ZMod (ringChar K)) K :=
-    Module.Finite.of_restrictScalars_finite ℤ (ZMod (ringChar K)) K
-  exact Module.finite_of_finite (ZMod (ringChar K))
-
-/-- The arithmetic Nullstellensatz in the finite-field form needed by the completion argument. -/
-theorem finite_field_of_finiteType_int (K : Type*) [Field K] [Algebra.FiniteType ℤ K] :
-    Finite K := by
-  let : IsJacobsonRing ℤ := int_isJacobsonRing
-  let : Module.Finite ℤ K := finite_of_finite_type_of_isJacobsonRing ℤ K
-  exact finite_field_of_finite_int_module K
-
-/-- Every closed residue field of a finite-type integer algebra is finite. -/
-theorem finite_closed_residue (R : Type*) [CommRing R] [Algebra.FiniteType ℤ R]
-    (m : MaximalSpectrum R) : Finite (R ⧸ m.1) := by
-  let := Ideal.Quotient.field m.1
-  refine @finite_field_of_finiteType_int (R ⧸ m.1) (Ideal.Quotient.field m.1) ?_
-  exact Algebra.FiniteType.of_surjective (Ideal.Quotient.mk m.1).toIntAlgHom
-    Ideal.Quotient.mk_surjective
-
-
-end ProfiniteDomain.Arithmetic
-
-namespace ProfiniteDomainResearch
+namespace ProfiniteDomain.PrimeEndgame
 
 open OMA.S_mo_361229
 
-/-- If all maximal residue fields of a Noetherian ring are finite, its finite quotients
-separate elements. The map here is the diagonal into the registered inverse limit. -/
-theorem toCompletion_injective_of_finite_residues (R : Type) [CommRing R] [IsNoetherianRing R]
-    (residue : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1)) :
-    Function.Injective (toCompletion R) := by
-  intro x y hxy
-  apply MaximalSpectrum.toPiLocalization_injective R
-  funext m
-  let A := Localization.AtPrime m.1
-  let M := IsLocalRing.maximalIdeal A
-  change algebraMap R A x = algebraMap R A y
-  apply AdicCompletion.of_injective M A
-  apply AdicCompletion.ext_evalₐ
-  intro n
-  simp only [AdicCompletion.evalₐ_of]
-  let : Finite (R ⧸ m.1) := residue m
-  let J : FinIdeal R := ⟨m.1 ^ n, Ideal.finite_quotient_pow (IsNoetherian.noetherian _) n⟩
-  have hJ : Ideal.Quotient.mk (m.1 ^ n) x = Ideal.Quotient.mk (m.1 ^ n) y :=
-    congrArg (projection R J) hxy
-  simpa only [IsLocalization.AtPrime.equivQuotMaximalIdealPow_apply_mk] using
-    congrArg (IsLocalization.AtPrime.equivQuotMaximalIdealPow m.1 A n) hJ
+/-- The prime-characteristic case of the registered profinite domain-transfer question. -/
+theorem prime_characteristic_domain_transfer
+    (p : ℕ) [Fact p.Prime] (R S : Type) [CommRing R] [CommRing S]
+    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [CharP R p]
+    (e : profCompl R ≃+* profCompl S) (domain : IsDomain R) : IsDomain S := by
+  letI := domain
+  apply domain_of_prime_periodic_estimate p R S e
+  intro A _ _ _ _ d hd
+  obtain ⟨r, hr, hp⟩ := PointBounds.integral_periodic_threshold_of_geometric (ZMod p) A d hd
+    (fun E B _ _ _ _ _ _ n => PointBounds.geometric_affine_point_threshold E B n)
+  obtain ⟨M, hM⟩ := hp (1/4) (by norm_num)
+  refine ⟨r, hr, M, fun F _ _ _ hF => ?_⟩
+  have h := hM F hF
+  split_ifs at h <;> simpa [FrobeniusCounts.orbitContribution, *] using h
 
-/-- Finite-type integer algebras embed into their registered profinite completions. -/
-theorem toCompletion_injective_of_finiteType (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] :
-    Function.Injective (toCompletion R) := by
-  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
-  exact toCompletion_injective_of_finite_residues R (ProfiniteDomain.Arithmetic.finite_closed_residue R)
+end ProfiniteDomain.PrimeEndgame
 
-/-- Finiteness of the registered completion detects finiteness of a finite-type integer algebra. -/
-theorem finite_of_finite_completion (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
-    [Finite (profCompl R)] : Finite R :=
-  Finite.of_injective (toCompletion R) (toCompletion_injective_of_finiteType R)
+namespace ProfiniteDomain.TwoComponentMass
 
-/-- Any finite ring is determined, among finite-type integer algebras, by its completion. -/
-noncomputable def ringEquiv_of_finite_source (R S : Type) [CommRing R] [CommRing S]
-    [Finite R] [Algebra.FiniteType ℤ S] (e : profCompl R ≃+* profCompl S) : R ≃+* S := by
-  let : Finite (profCompl R) :=
-    Finite.of_surjective (finiteCompletionEquiv R) (finiteCompletionEquiv R).surjective
-  let : Finite (profCompl S) := Finite.of_surjective e e.surjective
-  let : Finite S := finite_of_finite_completion S
-  exact ((finiteCompletionEquiv R).trans e).trans (finiteCompletionEquiv S).symm
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
-/-- The registered domain-transfer implication when only the source is assumed finite. -/
-theorem finite_source_domain_transfer (R S : Type) [CommRing R] [CommRing S] [Finite R]
-    (fg : Algebra.FiniteType ℤ S) (equiv : Nonempty (profCompl R ≃+* profCompl S))
-    (domain : IsDomain R) : IsDomain S := by
-  let : Algebra.FiniteType ℤ S := fg
-  let : IsDomain R := domain
-  obtain ⟨e⟩ := equiv
-  exact (MulEquiv.isDomain_iff (ringEquiv_of_finite_source R S e).toMulEquiv).mp domain
+open NumberField Polynomial Filter Topology
+open ProfiniteDomain Components Decomposition RealPointMass PointBounds
 
-end ProfiniteDomainResearch
+/-- Uniform positive-dimensional closed stalks rule out number-field fraction
+field, by comparing integer opens with the one-dimensional ring of integers. -/
+theorem not_number_field_of_uniform_dimension (A : Type) [CommRing A] [IsDomain A]
+    [CharZero A] [Algebra.FiniteType ℤ A] (d : ℕ)
+    (hu : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = ((d+1)+1 : ℕ)) :
+    ¬ NumberField (FractionRing A) := by
+  intro hf
+  letI : NumberField (FractionRing A) := hf
+  let O := RingOfIntegers (FractionRing A)
+  obtain ⟨z,hz,⟨e⟩⟩ := Spreading.exists_numberRing_integer_open A (FractionRing A)
+  let T := Localization.Away (z : O)
+  have hzO : (z : O) ≠ 0 := Int.cast_ne_zero.mpr hz
+  let hreg := powers_le_nonZeroDivisors_of_noZeroDivisors hzO
+  letI : IsDomain T := IsLocalization.Away.isDomain _ hzO
+  letI : IsDedekindDomain T := IsLocalization.isDedekindDomain O hreg T
+  have hlo := (principal_open_dimension_of_uniform_closed_stalks A (((d+1)+1 : ℕ) : WithBot ℕ∞)
+    hu (z : A) (Int.cast_ne_zero.mpr hz)).2
+  have hle : ringKrullDim T ≤ 1 := Ring.krullDimLE_iff.mp (inferInstance : Ring.KrullDimLE 1 T)
+  rw [← ringKrullDim_eq_of_ringEquiv e, hlo] at hle
+  have hnat : d+1+1 ≤ 1 := by exact_mod_cast hle
+  omega
 
-#print axioms ProfiniteDomainResearch.toCompletion_injective_of_finite_residues
-#print axioms ProfiniteDomainResearch.toCompletion_injective_of_finiteType
-#print axioms ProfiniteDomainResearch.finite_of_finite_completion
-#print axioms ProfiniteDomainResearch.ringEquiv_of_finite_source
-#print axioms ProfiniteDomainResearch.finite_source_domain_transfer
+/-- The intrinsic leading closed-point mass is one on a nonempty integer open
+of any positive-relative-dimensional arithmetic domain with uniform closed height. -/
+theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
+    [CharZero A] [Algebra.FiniteType ℤ A] (d : ℕ)
+    (hd : ringKrullDim A = ((d+1)+1 : ℕ))
+    (hu : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = ((d+1)+1 : ℕ)) :
+    ∃ w : ℤ, w ≠ 0 ∧ Tendsto (normalizedMass (Localization.Away (w : A)) ((d+1)+1))
+      (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+  let K := FractionRing A
+  let k := algebraicClosure ℚ K
+  have hn := not_number_field_of_uniform_dimension A d hu
+  letI : NumberField k := FiniteConstants.numberField_constants_of_finiteType_int A K
+  obtain ⟨n,t,y,P,_,hP,hker,_,hgen,E,_,_,p,hind,hpar,habs⟩ :=
+    exists_arithmetic_primitive_model_with_generic_plane A K hn
+  obtain ⟨s,hs,Q,hQ,hdom,⟨α,hfrac⟩,z,hz,C,hC,hbound⟩ :=
+    exists_integral_bertini_model_of_primitive_data k K t y P hP hker hgen E p hind hpar habs
+  let L := Localization.Away (s : RingOfIntegers k)
+  let V := MvPolynomial (Fin (n+1)) L
+  let B := AdjoinRoot Q
+  letI : IsDomain B := hdom
+  letI : Algebra B K := α
+  letI : IsFractionRing B K := hfrac
+  letI : IsScalarTower ℤ B K := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
+  letI : Module.Finite V B := hQ.finite_adjoinRoot
+  have ftL : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (R := ℤ) (S := RingOfIntegers k)
+    (A := L) inferInstance inferInstance
+  have ftV : Algebra.FiniteType ℤ V := Algebra.FiniteType.trans (R := ℤ) (S := L) (A := V) ftL inferInstance
+  have ftB : Algebra.FiniteType ℤ B := Algebra.FiniteType.trans (R := ℤ) (S := V) (A := B) ftV inferInstance
+  have rebase (β γ : Algebra ℤ B) (h : @Algebra.FiniteType ℤ B _ _ β) : @Algebra.FiniteType ℤ B _ _ γ := by
+    cases Subsingleton.elim β γ
+    exact h
+  letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra _) := rebase _ _ ftB
+  obtain ⟨a,b,ha,hb,⟨e⟩⟩ := Spreading.common_principal_open_of_same_fraction_field ℤ A B K
+  obtain ⟨hcl,hdB,_⟩ := number_ring_monic_quotient_dimensions k s hs (n+1) Q hQ
+  have heq := dimension_eq_of_common_principal_open a ha b hb e.toRingEquiv
+    (fun m => (hu m).trans hd.symm) (((n+1)+1 : ℕ) : WithBot ℕ∞) hcl
+  have hnat : ((d+1)+1 : ℕ) = (n+1)+1 := by exact_mod_cast (hd.symm.trans heq)
+  have mass : ∀ w : ℤ, w ≠ 0 → Tendsto (normalizedMass (Localization.Away (w : B)) ((n+1)+1))
+      (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+    intro w hw
+    have h := ArithmeticGlobalMass.localized_monic_model_all_open_mass_one k s hs (n+1) Q hQ z hz C hC hbound w hw
+    simpa only [RealPointMass.normalizedMass, ArithmeticGlobalMass.pointWeight, Nat.cast_add,
+      Nat.cast_one] using h
+  rw [hnat]
+  exact exists_integer_open_mass_of_common_chart exists_negligible_integer_open_of_dimension_gap
+    mass_one_of_equiv_principal_opens ((n+1)+1) hdB heq b hb a ha e.symm.toRingEquiv mass
 
-namespace ProfiniteDomainResearch
+end ProfiniteDomain.TwoComponentMass
+
+namespace ProfiniteDomain
 
 open OMA.S_mo_361229
 
-/-- A finite-type integer algebra whose zero ideal is a closed point is finite. -/
-theorem finite_of_maximal_bot (R : Type*) [CommRing R] [Algebra.FiniteType ℤ R]
-    (closed : (⊥ : Ideal R).IsMaximal) : Finite R := by
-  let : Finite (R ⧸ (⊥ : Ideal R)) :=
-    ProfiniteDomain.Arithmetic.finite_closed_residue R ⟨⊥, closed⟩
-  exact Finite.of_surjective (RingEquiv.quotientBot R) (RingEquiv.quotientBot R).surjective
+/-- Domain transfer for abstractly isomorphic profinite completions of arbitrary
+finite-type commutative rings over the integers. -/
+theorem profinite_completion_domain_transfer : ∀ (R₁ R₂ : Type) [CommRing R₁] [CommRing R₂],
+    Algebra.FiniteType ℤ R₁ → Algebra.FiniteType ℤ R₂ →
+    Nonempty (profCompl R₁ ≃+* profCompl R₂) → IsDomain R₁ → IsDomain R₂ := by
+  intro R S _ _ hR hS he hr
+  letI : Algebra.FiniteType ℤ R := hR
+  letI : Algebra.FiniteType ℤ S := hS
+  letI : IsDomain R := hr
+  obtain ⟨e⟩ := he
+  rcases CharP.exists' R with hc | ⟨p,hp,hc⟩
+  · letI : CharZero R := hc
+    exact TwoComponentMass.charZero_domain_transfer_of_positive_uniform_mass
+      TwoComponentMass.uniform_arithmetic_domain_mass e
+  · letI : Fact p.Prime := hp
+    letI : CharP R p := hc
+    exact PrimeEndgame.prime_characteristic_domain_transfer p R S e hr
 
-/-- A zero-dimensional finite-type integer domain is a finite field. The field assertion
-is formulated as a property of the given ring operations. -/
-theorem field_and_finite_of_krullDimLE_zero (R : Type*) [CommRing R] [IsDomain R]
-    [Algebra.FiniteType ℤ R] [Ring.KrullDimLE 0 R] : IsField R ∧ Finite R :=
-  ⟨Ring.KrullDimLE.isField_of_isDomain, finite_of_maximal_bot R (Ideal.isPrime_bot.isMaximal')⟩
-
-/-- If the source is a field, its finite-type hypothesis makes it finite. -/
-theorem field_source_domain_transfer (K S : Type) [Field K] [CommRing S]
-    (sourceFG : Algebra.FiniteType ℤ K) (targetFG : Algebra.FiniteType ℤ S)
-    (equiv : Nonempty (profCompl K ≃+* profCompl S)) : IsDomain S := by
-  let : Algebra.FiniteType ℤ K := sourceFG
-  let : Finite K := ProfiniteDomain.Arithmetic.finite_field_of_finiteType_int K
-  exact finite_source_domain_transfer K S targetFG equiv inferInstance
-
-/-- Domain transfer for a source of Krull dimension at most zero. -/
-theorem krullDimLE_zero_source_domain_transfer (R S : Type) [CommRing R] [CommRing S]
-    (sourceFG : Algebra.FiniteType ℤ R) (targetFG : Algebra.FiniteType ℤ S)
-    (equiv : Nonempty (profCompl R ≃+* profCompl S)) (domain : IsDomain R)
-    (dim : Ring.KrullDimLE 0 R) : IsDomain S := by
-  let : IsDomain R := domain
-  let : Algebra.FiniteType ℤ R := sourceFG
-  let : Ring.KrullDimLE 0 R := dim
-  let : Finite R := (field_and_finite_of_krullDimLE_zero R).2
-  exact finite_source_domain_transfer R S targetFG equiv domain
-
-/-- The equality-of-dimensions formulation uses the domain's nontriviality. -/
-theorem krullDim_zero_source_domain_transfer (R S : Type) [CommRing R] [CommRing S]
-    (sourceFG : Algebra.FiniteType ℤ R) (targetFG : Algebra.FiniteType ℤ S)
-    (equiv : Nonempty (profCompl R ≃+* profCompl S)) (domain : IsDomain R)
-    (dim : ringKrullDim R = 0) : IsDomain S := by
-  let : IsDomain R := domain
-  exact krullDimLE_zero_source_domain_transfer R S sourceFG targetFG equiv domain
-    (ringKrullDimZero_iff_ringKrullDim_eq_zero.mpr dim)
-
-end ProfiniteDomainResearch
-
-#print axioms ProfiniteDomainResearch.finite_of_maximal_bot
-#print axioms ProfiniteDomainResearch.field_and_finite_of_krullDimLE_zero
-#print axioms ProfiniteDomainResearch.field_source_domain_transfer
-#print axioms ProfiniteDomainResearch.krullDimLE_zero_source_domain_transfer
-#print axioms ProfiniteDomainResearch.krullDim_zero_source_domain_transfer
+end ProfiniteDomain
+#print axioms ProfiniteDomain.TwoComponentMass.uniform_arithmetic_domain_mass
+#print axioms ProfiniteDomain.profinite_completion_domain_transfer

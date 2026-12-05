@@ -39,7 +39,7 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
   let K := FractionRing A
   let k := algebraicClosure ℚ K
   have hn := not_number_field_of_uniform_dimension A d hu
-  letI : NumberField k := (FiniteConstants.arithmetic_constant_field_bertini_inputs A K hn).1
+  letI : NumberField k := FiniteConstants.numberField_constants_of_finiteType_int A K
   obtain ⟨n,t,y,P,_,hP,hker,_,hgen,E,_,_,p,hind,hpar,habs⟩ :=
     exists_arithmetic_primitive_model_with_generic_plane A K hn
   obtain ⟨s,hs,Q,hQ,hdom,⟨α,hfrac⟩,z,hz,C,hC,hbound⟩ :=
@@ -50,6 +50,7 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
   letI : IsDomain B := hdom
   letI : Algebra B K := α
   letI : IsFractionRing B K := hfrac
+  letI : IsScalarTower ℤ B K := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
   letI : Module.Finite V B := hQ.finite_adjoinRoot
   have ftL : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (R := ℤ) (S := RingOfIntegers k)
     (A := L) inferInstance inferInstance
