@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Last updated 2026-12-05T00:49:50Z.
+Last updated 2026-12-05T00:55:49Z.
 Worker `research/math-fleet/w32` holds `Erdos661.erdos_661` with status `IN_PROGRESS` and one remaining hole in the canonical root.
 
 ## Exact unresolved objective
@@ -9,7 +9,7 @@ Construct, for every sufficiently large n, two disjoint n-point subsets of the r
 
 ## Kernel-verified work
 
-The current clean receipt verifies 361 declarations at commit `d011f2663364b9e1d7e2d780eaaf12b655f57052`, with source SHA-256 `953d3b00e4349cb3f0aa4263de059badac1b75666c11bd7a756e89cef3896029`. For every prescribed smaller size m(n)=o(n), the attained Euclidean two-color minimum is o(n/√log n). The checker also verifies that a fixed positive color proportion with this gain at every accuracy would imply the balanced root. The earlier direct sieve gives F(n)=o(n), and the finite disk constructions give F(64)≤28 and F(100)≤41. [Full checker receipt](checks/run-47454568642/README.md)
+The current clean receipt verifies 373 declarations at commit `e3ba264d4658c98e034f034ea28789bb2c4ca6e6`, with source SHA-256 `d296d28c558a7bdbec50e70008184ddca5b217098c583337ef2fa8052a3a2c05`. For every prescribed smaller size m(n)=o(n), the attained Euclidean two-color minimum is o(n/√log n). The checker also verifies that a fixed positive color proportion with this gain at every accuracy would imply the balanced root. The earlier direct sieve gives F(n)=o(n), and the finite disk constructions give F(64)≤28 and F(100)≤41. [Full checker receipt](checks/run-47457039329/README.md)
 
 - Receipt and complete logs: [run 47452036837](checks/run-47452036837/README.md). Earlier 289-declaration [run 47448823981](checks/run-47448823981/README.md). Earlier 280-declaration [run 47447663792](checks/run-47447663792/README.md). Earlier 273-declaration [run 47444678048](checks/run-47444678048/README.md). Earlier 259-declaration [run 47438727944](checks/run-47438727944/README.md). Previous clean [243-declaration run](checks/run-47437038845/README.md) and [238-declaration run](checks/run-47429591052/README.md) remain archived.
 - Lean4.33.1, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
@@ -277,3 +277,7 @@ Correct the represented-integer membership lemma in the quantitative plane theor
 The [common-cube proof](audit/multiquadratic-sign-cube-linear-palette.md) gives at least n/2 actual cross distances for arbitrary n-point subsets of a multiquadratic sign cube with independent positive rational square classes. The [distinct-cube addendum](audit/multiquadratic-distinct-sign-cubes-pinned-bound.md) recovers most signs from a mixed coefficient and restricts the remaining opposite points to a line. The [logarithmic prime-collision estimate](research/log-collision-bound-varying-gaussian-prime-divisors.md) constrains any balanced Gaussian construction whose proposed scalar palette is a union of divisible norms from a single dyadic split-prime block. Run 47456437911 found a single membership-lemma name needed correction in the explicit growth theorem, with one consequent elaboration error and no warnings. The corrected 373-declaration source is in [run 47457039329](https://github.com/tharunekam/math-work/actions/runs/47457039329).
 
 The [independent sign-cube review](audit/multiquadratic-sign-cube-independent-review.md) confirms the n/2 bound and the small equality example. The [rational-coefficient argument](research/independent-radical-direction-blocks.md) gives n≤8k+2 unless both colors lie in a common affine block using only parallel and perpendicular physical directions. The ongoing owner can resume from STATE.json while the originating worker finishes its pinned run.
+
+## Uniform quantitative theorem for prescribed unequal sizes
+
+[Run 47457039329](checks/run-47457039329/README.md) verified 373 declarations with zero errors and zero warnings. For some C>0 and N, every pair of integers r≥1 and n≥N with 2^{20r²}≤n has disjoint real plane masks of exact sizes n and floor(n/2^{10r²}) and at most (C/2^r)n/√log n cross distances. The constant and threshold are independent of r. The same run checked the accuracy-dependent ε/H criterion for the balanced root. The [independent mathematical review](audit/log-collision-and-radical-localization-independent-review.md) confirms the stated scope of the Gaussian and radical-family restrictions. The successor holds generation 2 and has begun an actual two-block Euclidean search.
