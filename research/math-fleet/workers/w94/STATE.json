@@ -2,12 +2,11 @@
   "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1",
   "worker": "w94",
   "run_id": "w94-erdos1052-20261205-v4",
-  "status": "IN_PROGRESS",
+  "status": "PRIOR_STRONGER_FILING",
   "generation": 8,
   "claim_commit": "407a75f389a3abaa59d3aac86e48c9007645151c",
   "source_commit": "e2c254b8c8a2bee2847a349c6c9d9b541b97c0af",
   "proof_sha256": "8586863964d441aa4635db9144b21138699412d1c19b4b53d0545dd3840f4356",
-  "remaining": "Fresh official check and predecessor comparison. PR #45761 claims a stronger bound on a distinct ancestor. If its checked statement subsumes H1, retain predecessor priority and do not publish a redundant proof.",
   "claim_time": "2026-12-05T05:37:54Z",
   "direct_queue": {
     "enabled": true,
@@ -52,5 +51,69 @@
       "receipt": "https://lefttosolve.com/r/11279",
       "tracker_state": "closed"
     }
-  ]
+  ],
+  "proof_scope": "Conditional H1 involving a branch of the unitary-perfect-number forest in Erdős 1052",
+  "fresh_official_check": {
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47484989127/job/145564461593",
+    "conclusion": "success",
+    "duration_seconds": 900,
+    "artifact_sha256": "6f83e7cfaeb9aa559e5eae05808eb63ff527e64c33f1e2074fe284a1551aca31",
+    "official_checker_base": "96afaee5bdb1beee8496319c0513faccc76625ed",
+    "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "official_checked": true,
+    "verdict": "accepted",
+    "verdict_sha256": "0477cf68f262887bc2a73d5270b425cbb07d6fc37e2f5f36d5c5de45f867742b",
+    "checker_elapsed_s": 788.983,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "archived_in": "d3133f29a7e4c5b7c6e63c5dc5e5b4b271cfd800",
+    "completed_at": "2026-12-05T05:55:07Z",
+    "linter_warnings": "Accepted verdict includes non-fatal style and unused-variable warnings.",
+    "receipt_path": "research/math-fleet/workers/w94/receipts/47484989127/official/verdict.json"
+  },
+  "earlier_stronger_submission": {
+    "author": "Dolcruz",
+    "pr": "https://github.com/lefttosolve2/open-math-agents/pull/45761",
+    "head": "ae19e5e9174aaad262493f301efb36b7ca333c8e",
+    "source_sha256": "0a33c918870c75eaab6a85bb91a05f2544338bdc8b63c53fa4e4e9c81f7e8333",
+    "finite_bound": 127,
+    "certificate_rows_independently_replayed": 7054,
+    "ancestor": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
+    "upstream_state": "open at filing review",
+    "independent_implication": {
+      "commit": "2c5a406cf4e1495516aeefc7fa2548cd69f71f76",
+      "sha256": "7ef0a270a2edc290d22877c042410d0d10d247f8004aaae57dd9835806b998cb",
+      "declaration": "W94.ancestor_implies_w35",
+      "job": "https://github.com/tharunekam/math-work/actions/runs/47485179237/job/145565057250",
+      "archive_commit": "d3133f29a7e4c5b7c6e63c5dc5e5b4b271cfd800",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "verdict": "compiled with warnings as errors",
+      "artifact_sha256": "889742d5812726a12b7a5eed32a7462ede490e6d5ea84e4a6a88be78a3a6bd4a",
+      "completed_at": "2026-12-05T05:52:44Z",
+      "receipt_path": "research/math-fleet/workers/w94/receipts/47485179237/bridge/receipt-manifest.json"
+    },
+    "independent_recheck": {
+      "job": "https://github.com/tharunekam/math-work/actions/runs/47484989127/job/145564461889",
+      "job_conclusion": "failure",
+      "process_exit": 143,
+      "elapsed_s": 1469,
+      "lean_verdict": null,
+      "interpretation": "The runner terminated the process before any final Lean verdict artifact was uploaded. The checked implication proves containment of theorem statements. The foreign proof's kernel acceptance remains unconfirmed.",
+      "preflight_sha256": "273541a49fb5c33ef57a8fa03611e37be9049f8d9cb94e518567fd72e4d4233e",
+      "archive_commit": "3c3114e03810278ab1a1564ba13dd6e685e7a5e9",
+      "archive_path": "research/math-fleet/workers/w94/receipts/47484989127/ancestor_45761",
+      "signal_issuer": "undetermined"
+    }
+  },
+  "independent_review_commit": "4621e1b78793e29109e9ba66fdcfe045fc1c2da2",
+  "upstream_pr_for_this_worker": null,
+  "follow_up": "Respect the earlier ancestor filing and its author. Reassess this exact child only if the disposition of the earlier filing or its mathematical validity changes."
 }
