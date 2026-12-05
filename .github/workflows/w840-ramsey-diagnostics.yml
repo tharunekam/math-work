@@ -1,0 +1,47 @@
+name: Recover the original weighted Ramsey compiler diagnostics
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['.github/workflows/w840-ramsey-diagnostics.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Verify the archive and print the exact Lean messages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15955243786/zip > source.zip
+          echo '9a23c31fbc4b7398bdb2a540ae755de1eaf3613da49c871995f7bd9581609975  source.zip' | sha256sum --check
+          python - <<'PY'
+          import base64,hashlib,json,zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("source.zip") as z:
+              receipt=json.loads(z.read("receipt.json"))
+              assert receipt["workflow"]=="cab24ded8ae41256e725cfc05e6e8a6916b735b6"
+              for name,row in receipt["modules"].items():
+                  raw=z.read("logs/"+name+".log")
+                  assert hashlib.sha256(raw).hexdigest()==row["stdout_sha256"]
+                  print("RAMSEY_ORIGINAL_MODULE",name,json.dumps(row,ensure_ascii=True),flush=True)
+                  if not row["accepted"]:
+                      print("RAMSEY_ORIGINAL_LOG",name,base64.b64encode(raw).decode(),flush=True)
+              Path("verified-original-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          assert 43**43 <= 4*41**41*3258 and 43**43 > 4*41**41*3257
+          assert (2**1681)*(3258**191) <= 2**3910
+          print("Integer bounds verified for the 41-row, 191-denominator certificate.")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-weighted-compiler-receipt
+          path: verified-original-receipt.json
+          retention-days: 30
