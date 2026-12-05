@@ -1,0 +1,49 @@
+{
+  "scope": "Independent verification repair only; no claim or upstream submission for the original, no change to W97 or fleet registries.",
+  "failed_source": "8cd301c0aae774882cf931a976a1991732881188",
+  "failed_run": 47500190416,
+  "failed_job": 145612294979,
+  "artifact_id": 15925517532,
+  "artifact_sha256": "d70be424cd04919f1b69007402472f26a6d43a3913bd3132455b54e6c0672563",
+  "verified_command_streams": 48,
+  "finished_at": "2026-12-05T09:14:18.435003+00:00",
+  "failed_module": "W19AdaptiveCuts",
+  "failed_stdout_sha256": "38ccd5f408080ea6e21be723f67a58a510dd33bd327bb74a8ff9dc71b0df5eab",
+  "diagnostics": [
+    "line 53 dependent rewrite of subtype neighborSection failed because the inferred IsWellOrder instance depends on the carrier",
+    "line 62 Finset.le_sup could not infer the sup function"
+  ],
+  "passed_audits": {
+    "W97RankSparsify.sparsify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W97CubicRowRankGap.independent_of_row_rank_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W97PairRamsey.homogeneous_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W97CubicRankOrientation.homogeneous_heavy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W97CubicRankOrientation.physical_homogeneous_heavy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W97AdaptiveRows.independent_selection": [
+      "propext",
+      "Classical.choice"
+    ]
+  },
+  "repair": "Use type_mono into the empty set rather than rewriting a dependent ordinal type. Give the sup function explicitly. The repair is a candidate pending the pinned native verifier, not a validated theorem or prize solution.",
+  "attribution": "Existing W19/W97 supporting theorems and sources retained."
+}

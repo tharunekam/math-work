@@ -50,16 +50,21 @@ theorem rules (G : SimpleGraph Host) (A : ℕ → Set Host) (b k : ℕ → ℕ)
         apply Set.eq_empty_iff_forall_notMem.mpr
         intro x hx
         have ge := hx.2
-        rw [self i x hx.1, show typeLT (∅ : Set Host) = 0 from type_eq_zero_of_empty _] at ge
-        exact (not_le_of_gt (pos _)) ge
-      rw [empty, show typeLT (∅ : Set Host) = 0 from type_eq_zero_of_empty _]
-      exact pos _
+        have sub : neighborSection G (A i) x ⊆ (∅ : Set Host) :=
+          le_of_eq (self i x hx.1)
+        have zero : typeLT (neighborSection G (A i) x) ≤ 0 :=
+          (type_mono sub).trans_eq (type_eq_zero_of_empty _)
+        exact (not_le_of_gt (pos _)) (ge.trans zero)
+      have sub : highCenters G A b i i ⊆ (∅ : Set Host) := le_of_eq empty
+      exact (type_mono sub).trans_lt
+        ((show typeLT (∅ : Set Host) = 0 from type_eq_zero_of_empty _).symm ▸ pos _)
     · exact small _ _ h
   choose bound bounded using ambient
   constructor
   · intro n rows past
     let m := Finset.univ.sup (fun i : Fin n => max (rows i) (bound (past i)))
-    have cover (i : Fin n) : max (rows i) (bound (past i)) ≤ m := Finset.le_sup (Finset.mem_univ i)
+    have cover (i : Fin n) : max (rows i) (bound (past i)) ≤ m :=
+      Finset.le_sup (f := fun i : Fin n => max (rows i) (bound (past i))) (Finset.mem_univ i)
     refine ⟨m+1, fun i => Nat.lt_succ_of_le ((Nat.le_max_left _ _).trans (cover i)), ?_⟩
     intro i
     have h : bound (past i) ≤ b (m+1) :=

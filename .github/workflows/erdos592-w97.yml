@@ -1,8 +1,8 @@
-name: Erdős 592 ordinal verification
+name: Erdős 592 isolated adaptive-cuts verification
 
 on:
   push:
-    branches: [research/math-fleet/w97]
+    branches: [verification/w60-erdos592-adaptive-cuts-8cd301c]
     paths:
       - .github/workflows/erdos592-w97.yml
       - research/lefttosolve/Erdos592.erdos_592/w97/W97ForwardProfiles.lean
@@ -21,12 +21,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: erdos592-w97-subdivision-check
+  group: erdos592-w60-adaptive-cuts-check
   cancel-in-progress: false
 
 jobs:
   verify:
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w97'
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verification/w60-erdos592-adaptive-cuts-8cd301c'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
