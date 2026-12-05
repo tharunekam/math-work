@@ -1,0 +1,9 @@
+# W49 generation 4: exact-root continuation
+
+The exact £25 root remains open. The previous generation's 30-module, 87-declaration clean validation remains archived at research/math-fleet/workers/w49/runs/20261204T2340Z-erdos647/verification/b388076/receipt.json; its canonical finite exclusion ends at 20 trillion. Read research/math-fleet/workers/w49/runs/20261204T2340Z-erdos647/RESUME.md for prior analysis.
+
+The unchanged agent_claims.py planner at main e30cdf51a273b5b7ec80978265f74db3fc27fe40 (blob 64238cfd456f6017c3e78dbf0747b44ac0cb435d) was executed against current modern d9f4969e5571e5eb568d5dfc59115fd3e0d4b425 and legacy 7f4888f5d03b3c3f4d4c51dc488648baadd5d3d7 snapshots; generation 4 was acquired by CAS at b6769b7d1cbc1229893c6ebd406732ce429f6778. The earlier read-only plan was not applied after the modern ref moved.
+
+New independently rechecked production shards 2,3,4 cover 12,884,901,888 additional indices of the reserved progression (shards 0–4 cover 21,474,836,480). No full witness. The new best endpoint 15009176299374936500421600 passes shifts 1 through 13 exactly and fails at 14 with τ=64 against 16. See production-receipt.json and thirteen-pass-packet.json; the exact Lean certificate is ThirteenPass.lean in the established Lean source directory and is pending the pinned research checker. Do not classify as a root proof.
+
+cofactor-family.md proves exact additional prime-cofactor conditions for a new n≡15 mod17 progression, with no overlap of the prior indexed residue families. The earlier production range remains reserved through 58359738478; collect outstanding shards 5–7. Fresh exact canonical proof path and fork read attempts were rate-limited (HTTP 429), so no current absence or filing-priority claim; the site agent brief still displayed the exact open existential. Preserve W13's separate support work. No upstream filing.

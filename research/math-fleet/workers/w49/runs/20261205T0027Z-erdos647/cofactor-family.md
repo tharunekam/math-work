@@ -1,0 +1,12 @@
+# Exact cofactor constraints for a new progression
+
+Let K = 20952672380640 = 2^5·3^2·5·7·11·13·19·23·29·31·37 and let n be a multiple of K, n>2K. Write τ for the divisor function. The target requires τ(n-d)≤d+2 for every positive d<n.
+
+* For d∈{1,2,3,4,6,8,12,16,24}, the budget is equivalent to n/d−1 being prime. The cofactor is coprime to d because K/d is divisible by rad(d). For d=16 and 24 the quotient budget for τ(n/d−1) is at most 3, and n/d−1≡2 mod 3, ruling out prime squares. The same argument covers d=1; for the other d the quotient budget is at most 2. Since n>2K, the cofactor exceeds one.
+* For d=5·2^j with j=0,1,2, write n−d=2^j 5^a u, gcd(u,10)=1, a≥1. Since 32|n, u≡3 mod 4, so u>1 and is not a square. The budget forces τ(u)≤3, hence u is prime. With τ(u)=2 the budget becomes a≤2, and both a=1,2 suffice. This gives exactly n−d=2^j·5^a·p with a∈{1,2}, p prime and coprime to 10.
+* For d=9·2^j with j=0,1, write n−d=2^j·3^a·u with a≥2 and gcd(u,6)=1. The odd part is 7 mod 8, so u≠1 (powers of 3 are 1 or 3 mod 8). When a=2, u≡3 mod 4 and the quotient budget is at most 3. When a≥3 it is at most 2. Consequently u is prime, and exactly a∈{2,3,4} satisfies the budget.
+* In the new class n≡15 mod17 the shift 15 budget is equivalent to n−15=255p with p prime, p∤255. Indeed n−15=3·5^b·17^c·u, b,c≥1, gcd(u,255)=1, since 9|n. Removing these factors leaves u≡3 mod4, so u>1 and nonsquare. The budget 17 forces τ(u)≤2, then b=c=1. Conversely the displayed factorization has 16 divisors.
+
+Thus the progression n=K(17v+6), v≥1, admits an exact 15-shift prime-cofactor filter. It differs from the previous affine (0 mod17), quadratic (16), generated dyadic-chain (3⟨2⟩), and current production (13) families. For a prime p>37, p not dividing K·17, any n≡d mod p in the indicated 15 offsets rules out the budget whenever the resulting required prime cofactor exceeds p. A search can therefore sieve all 15 offsets together, then enforce the exact 3/5 valuations and the 255 condition before expensive factoring. This also explains why the two optional dyadic checks at shifts 16 and 32 in the earlier production search are not interchangeable: 16 is necessary, 32 is not asserted here.
+
+The equivalences are elementary integer arguments, not yet separately Lean formalized. They impose genuine constraints on every endpoint in the stated family, but not on all possible endpoints. Even passing all fifteen only leaves the remaining original budgets. We do not claim an unbounded result.
