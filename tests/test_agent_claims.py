@@ -93,6 +93,26 @@ class AgentClaimsTests(unittest.TestCase):
             self.apply(raw, op="heartbeat", generation=2)
 
 
+    def test_uncheckpointed_imported_claim_remains_owned_and_accepts_first_checkpoint(self):
+        state = json.loads(self.apply()["content"])
+        del state["tasks"]["justin-sun:oeis-a280831"]["checkpoint"]
+        raw = json.dumps(state).encode()
+
+        scan = self.apply(raw, task="a-new-problem", run_id="sun-worker-b")
+        self.assertEqual("finish_existing_work", scan["status"])
+        self.assertTrue(scan["earlier_tasks"][0]["owned"])
+        self.assertIsNone(scan["earlier_tasks"][0]["checkpoint"])
+        self.assertFalse(scan["changed"])
+        self.assertEqual("busy", self.apply(raw, run_id="sun-worker-b")["status"])
+        with self.assertRaisesRegex(ValueError, "checkpoint"):
+            self.apply(raw, op="ready", generation=1)
+        support = self.apply(raw, op="offer_support", generation=1, scope="first-review",
+                             deliverable="Review the first proof.", checkpoint=CHECKPOINT)
+        self.assertTrue(support["changed"])
+        beat = self.apply(raw, op="heartbeat", generation=1, checkpoint=CHECKPOINT)
+        self.assertEqual(CHECKPOINT, beat["checkpoint"])
+        self.assertEqual(1, beat["generation"])
+
     def test_existing_work_blocks_starting_another_problem(self):
         raw = self.apply()["content"].encode()
         result = self.apply(raw, task="a-new-problem", run_id="sun-worker-b")
