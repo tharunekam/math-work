@@ -2,6 +2,12 @@
 
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
+## December 5 at 10:37 UTC
+
+A seven-module clean pinned Lean build proved that every n from 5 through 65,535 has an odd prime plus two Fibonacci terms satisfying the full index and parity conditions, using elementary natural-number definitions for factorization and Fibonacci. A separate bridge to Mathlib's exact theorem predicate is in verification. The proof uses 6,541 odd-prime bits, 61 admissible shifts and 254 factor masks. Each source was rebuilt in a fresh directory, with exit 0, zero warnings and only the three approved axioms. [Clean kernel receipt](bit-prefix/clean-65535.json) · [Exact elementary predicate](bit-prefix/CorePrefix.lean)
+
+Finite search over 48 unrestricted cases gives at least 32 distinct odd least prime factors of the admissible residuals for even n ≥ 867809064548559230 or odd n ≥ 912170351456154965. With the fourth-prime improvement to 257, a full counterexample progression's odd radical is at least 40749646743858004692229973420731005880518481095503453415. [Full case receipts](cardinal-25/unrestricted-native-31.json) · [Ordered factors](cardinal-25/ranked-32-radical.json)
+
 ## December 5 at 10:20 UTC
 
 The correct-parity exhaustive prefix now reaches **600,000,000,000**, with zero uncovered among 599,999,999,996 integers. Seven completed hosted shards cover (200 billion, 600 billion] and (700 billion, one trillion]. Each 5-billion subinterval was checked independently for odd and even inputs. The earlier receipt overlaps the lower hosted shard. [Joined prefix](interval/correct-parity-through-600b.json) · [Original stdout](interval/hosted-trillion)
