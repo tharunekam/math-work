@@ -21,7 +21,7 @@ theorem recurring_blocks (F : ℕ → ℝ) (inc : Monotone F) (lo hi : ℝ)
     exact ⟨n, hn, lowN⟩
   let m := Nat.find existsLow
   have endLow : a < m ∧ F m ≤ lo * (m : ℝ) := Nat.find_spec existsLow
-  let peaks := (Finset.Ico a m).filter (fun n => hi * (n : ℝ) ≤ F n)
+  let peaks := (Finset.Ico a m).filter (fun n : ℕ => hi * (n : ℝ) ≤ F n)
   have memA : a ∈ peaks := Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨le_rfl, endLow.1⟩, highA⟩
   let j := peaks.max' ⟨a, memA⟩
   have memJ : j ∈ peaks := peaks.max'_mem _
@@ -45,10 +45,10 @@ theorem frequent_occupancy (F : ℕ → ℝ) (inc : Monotone F) (lo hi : ℝ) (h
     (oftenLow : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ F n ≤ lo * (n : ℝ)) (N : ℕ) :
     ∃ m : ℕ, N < m ∧
       (hi - lo) * (m : ℝ) ≤ hi * ((((Finset.range m).filter
-        (fun n => lo * (n : ℝ) < F n ∧ F n < hi * (n : ℝ))).card : ℝ) + 1) := by
+        (fun n : ℕ => lo * (n : ℝ) < F n ∧ F n < hi * (n : ℝ))).card : ℝ) + 1) := by
   classical
   obtain ⟨j, m, hNj, hjm, ratio, block⟩ := recurring_blocks F inc lo hi oftenHigh oftenLow N
-  let inside := (Finset.range m).filter (fun n => lo * (n : ℝ) < F n ∧ F n < hi * (n : ℝ))
+  let inside := (Finset.range m).filter (fun n : ℕ => lo * (n : ℝ) < F n ∧ F n < hi * (n : ℝ))
   have incl : Finset.Ioo j m ⊆ inside := by
     intro n hn
     obtain ⟨hjn, hnm⟩ := Finset.mem_Ioo.mp hn

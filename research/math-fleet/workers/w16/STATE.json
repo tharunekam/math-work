@@ -363,19 +363,21 @@
     },
     {
       "source": "research/lefttosolve/Erdos77.erdos_77/checkpoints/ramsey_cluster/ClusterInterval.lean",
-      "receipt": "research/lefttosolve/Erdos77.erdos_77/checkpoints/ramsey_cluster/verification/ClusterInterval.local.json",
+      "receipt": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47495342016.json",
       "sha256": "72ce3c9663f7ebba27030b95b3357c6519766942bc1128e5e906ca10a234e2b3",
-      "scope": "For a bounded real sequence with vanishing downward one-step jumps, every value between its lower and upper limiting values occurs along a strictly increasing subsequence.",
+      "scope": "The cluster values of a bounded real sequence with vanishing downward jumps form its full liminf-to-limsup interval.",
       "exit_code": 0,
-      "sorry_count": 0
+      "sorry_count": 0,
+      "additional_local_receipt": "research/lefttosolve/Erdos77.erdos_77/checkpoints/ramsey_cluster/verification/ClusterInterval.local.json"
     },
     {
       "source": "research/lefttosolve/Erdos77.erdos_77/checkpoints/ramsey_cluster/RamseyDrift.lean",
-      "receipt": "research/lefttosolve/Erdos77.erdos_77/checkpoints/ramsey_cluster/verification/RamseyDrift.local.json",
+      "receipt": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47495342016.json",
       "sha256": "e1f33c859be781a8618603d03e5b76aa55814419e1b9618b4f25d64135d0147b",
-      "scope": "The exact diagonal Ramsey logarithmic rate and root have eventual vanishing downward steps, with explicit bounds log(4)/(n+1) and 4 log(4)/(n+1).",
+      "scope": "The exact Ramsey logarithmic and root rates admit explicit downward one-step bounds.",
       "exit_code": 0,
-      "sorry_count": 0
+      "sorry_count": 0,
+      "additional_local_receipt": "research/lefttosolve/Erdos77.erdos_77/checkpoints/ramsey_cluster/verification/RamseyDrift.local.json"
     },
     {
       "source": "research/lefttosolve/Erdos77.erdos_77/checkpoints/interaction_trade/TriangleIsolation.lean",
@@ -408,6 +410,14 @@
       "scope": "The explicit Paley graph avoids monochromatic four-cliques. For all sixteen paints, combined two-color avoidance on the seven-vertex replacement is equivalent to combined path satisfiability.",
       "exit_code": 0,
       "sorry_count": 0
+    },
+    {
+      "source": "research/lefttosolve/Erdos77.erdos_77/checkpoints/ramsey_cluster/RamseyClusterInterval.lean",
+      "receipt": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47495342016.json",
+      "sha256": "06e2d397890e8d8828ff8f558291f757fa54cc0a99690df512b9ebc651db5124",
+      "scope": "Every point between the lower and upper subsequential normalized Ramsey roots is the limit along a strictly increasing subsequence of the exact diagonal Ramsey roots.",
+      "exit_code": 0,
+      "sorry_count": 0
     }
   ],
   "official_verdict": null,
@@ -417,7 +427,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-05T07:43:52Z",
+  "updated_at": "2026-12-05T07:46:22Z",
   "operations_registry": {
     "commit": "4a70e9f5e385fb5d0fb6e900adfde91d26998d7a",
     "generation": 20,
@@ -653,20 +663,21 @@
   "last_verified_code_commit": "9039f19b7331975d97edef15cf0b3317997f72f1",
   "foreground_handoff": {
     "status": "in_progress",
-    "next": "Check the composed cluster-set theorem on the actual Ramsey roots, then the consecutive-block and square-mesh theorems. The open parent still requires convergence and its value."
+    "next": "Every value in the complete interval of subsequential limits of the actual Ramsey roots now has a checked convergent subsequence. The remaining parent claim is that its endpoints coincide, with an identified value. Test graph-specific bounds that constrain the repeated long-block oscillations."
   },
   "hosted_helper_verification": {
     "status": "partial",
-    "run_id": 47493566482,
-    "head_sha": "9b2273bf9b75cc3338ac9311938cfb2721da160c",
-    "receipt": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47493566482.json",
-    "modules": 27,
-    "passing_modules": 25,
+    "run_id": 47495342016,
+    "head_sha": "4732d192bc2a8f88a327ac5e547a6403bbf68a2a",
+    "receipt": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47495342016.json",
+    "modules": 7,
+    "passing_modules": 4,
     "failed_modules": [
-      "GuardedDominance",
-      "GuardedSharpness"
+      "CrossingBlocks",
+      "RamseyOccupancy",
+      "RamseyMesh"
     ],
-    "passing_axiom_audits": 118
+    "passing_axiom_audits": 20
   },
   "pending_drafts": []
 }

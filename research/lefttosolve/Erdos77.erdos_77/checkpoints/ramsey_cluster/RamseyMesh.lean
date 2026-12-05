@@ -109,7 +109,7 @@ private theorem square_ratio : Tendsto (fun k : ℕ =>
   filter_upwards [eventually_ge_atTop (1 : ℕ)] with k hk
   have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hk)
   push_cast
-  field_simp [hk'] <;> ring
+  field_simp [hk']
 
 /-- The square-index test for the exact sequence in Erdős 77. -/
 theorem root_tendsto_iff_squares (L : ℝ) :

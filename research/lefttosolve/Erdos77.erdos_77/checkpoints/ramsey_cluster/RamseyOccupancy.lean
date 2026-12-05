@@ -33,7 +33,7 @@ theorem frequent_occupancy_between_limits (lo hi : ℝ) (hhi : 0 < hi)
     (hlo : liminf normalizedLog atTop < lo) (hup : hi < limsup normalizedLog atTop)
     (N : ℕ) :
     ∃ m : ℕ, N < m ∧ (hi - lo) * (m : ℝ) ≤ hi *
-      ((((Finset.range m).filter (fun n => lo < normalizedLog n ∧ normalizedLog n < hi)).card : ℝ) + 1) := by
+      ((((Finset.range m).filter (fun n : ℕ => lo < normalizedLog n ∧ normalizedLog n < hi)).card : ℝ) + 1) := by
   classical
   have lower : IsBoundedUnder (· ≥ ·) atTop normalizedLog :=
     isBoundedUnder_of ⟨0, normalizedLog_nonneg⟩
@@ -59,8 +59,8 @@ theorem frequent_occupancy_between_limits (lo hi : ℝ) (hhi : 0 < hi)
   apply mul_le_mul_of_nonneg_left _ hhi.le
   apply add_le_add_right
   exact_mod_cast (Finset.card_le_card (s := (Finset.range m).filter
-    (fun n => lo * (n : ℝ) < numerator n ∧ numerator n < hi * (n : ℝ)))
-    (t := (Finset.range m).filter (fun n => lo < normalizedLog n ∧ normalizedLog n < hi))
+    (fun n : ℕ => lo * (n : ℝ) < numerator n ∧ numerator n < hi * (n : ℝ)))
+    (t := (Finset.range m).filter (fun n : ℕ => lo < normalizedLog n ∧ normalizedLog n < hi))
     (by
       intro n hn
       obtain ⟨before, h₁, h₂⟩ := Finset.mem_filter.mp hn
