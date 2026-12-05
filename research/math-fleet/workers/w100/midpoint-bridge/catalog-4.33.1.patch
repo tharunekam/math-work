@@ -1,0 +1,139 @@
+--- a/EuclideanMidpointRigidity/ChannelOverlap.lean
++++ b/EuclideanMidpointRigidity/ChannelOverlap.lean
+@@ -82,7 +82,9 @@
+     have h := heval 0
+     rw [hz] at h
+     norm_num [regularDenominator] at h
+-  exact ((Polynomial.eventually_eval_ne_zero_cofinite hn).filter_mono (nhdsNE_le_cofinite s)).mono
++  have hfinite : ∀ᶠ t in Filter.cofinite, f.eval t ≠ 0 :=
++    (Polynomial.finite_setOfPred_isRoot hn).compl_mem_cofinite
++  exact (hfinite.filter_mono (nhdsNE_le_cofinite s)).mono
+     (fun t ht ↦ heval t ▸ ht)
+ 
+ /-- Positivity of a continuous raw angular quadratic at a chart singularity
+--- a/EuclideanMidpointRigidity/CharacteristicSection.lean
++++ b/EuclideanMidpointRigidity/CharacteristicSection.lean
+@@ -38,7 +38,7 @@
+     ((H.smoothPosition.contDiffAt (H.isOpen.mem_nhds H.center)).differentiableAt (by simp)) hstart (H.velocity _ H.center)
+   let N := R ∩ fderiv ℝ X ⁻¹' {L : E →L[ℝ] E | L.IsInvertible}
+   have hN : IsOpen N := (hX.continuousOn_fderiv_of_isOpen hR (by simp)).isOpen_inter_preimage hR
+-    ContinuousLinearMap.isOpen_setOfPred_isInvertible
++    ContinuousLinearEquiv.isOpen
+   have hpN : p ∈ N := by
+     refine ⟨hpR,?_⟩
+     change (fderiv ℝ X p).IsInvertible
+--- a/EuclideanMidpointRigidity/FixedOsculatingSpace.lean
++++ b/EuclideanMidpointRigidity/FixedOsculatingSpace.lean
+@@ -36,7 +36,7 @@
+     rw [fp]; exact V.orthogonalProjectionOnto_mem_subspace_eq_self v
+   have ht : (T p).IsInvertible := hTp ▸ ⟨ContinuousLinearEquiv.refl ℝ V,rfl⟩
+   have hnear : ∀ᶠ x in 𝓝 p, (T x).IsInvertible :=
+-    (hT.contDiffAt (hW.mem_nhds hp)).continuousAt (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds ht)
++    (hT.contDiffAt (hW.mem_nhds hp)).continuousAt (ContinuousLinearEquiv.isOpen.mem_nhds ht)
+   obtain ⟨r,hr,hball⟩ := Metric.mem_nhds_iff.mp (inter_mem (hW.mem_nhds hp) hnear)
+   let U := ball p r
+   have hi : U ⊆ W := fun _ hx ↦ (hball hx).1
+--- a/EuclideanMidpointRigidity/FlowPaths.lean
++++ b/EuclideanMidpointRigidity/FlowPaths.lean
+@@ -44,7 +44,7 @@
+   have hr := contDiff_flowResidual f hf
+   have hL : Continuous L := (hr.continuous_fderiv (by decide)).clm_comp continuous_const
+   let O := L ⁻¹' {T : P →L[ℝ] P | T.IsInvertible}
+-  have hO : IsOpen O := ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage hL
++  have hO : IsOpen O := ContinuousLinearEquiv.isOpen.preimage hL
+   have hu : u ∈ O := by
+     have hcomp := ((hr.differentiable (by decide) u).hasFDerivAt).comp u.2
+       (hasFDerivAt_prodMk_right (𝕜 := ℝ) u.1 u.2)
+--- a/EuclideanMidpointRigidity/GeodesicFlow.lean
++++ b/EuclideanMidpointRigidity/GeodesicFlow.lean
+@@ -25,7 +25,7 @@
+   have hinc := ContinuousLinearMap.hasStrictFDerivAt (𝕜 := ℝ) («E» := Cubic d)
+     (F := E →L[ℝ] E →L[ℝ] E) (x := C p) inc
+   have hc := (hinc.comp p
+-    (hC.hasStrictFDerivAt_fderiv one_ne_zero)).comp z₀ (hasStrictFDerivAt_fst (𝕜 := ℝ))
++    (hC.hasStrictFDerivAt one_ne_zero)).comp z₀ (hasStrictFDerivAt_fst (𝕜 := ℝ))
+   have hv := hasStrictFDerivAt_snd (𝕜 := ℝ) (p := z₀)
+   apply (((hc.clm_apply hv).clm_apply hv).const_smul (-σ)).congr_fderiv
+   apply ContinuousLinearMap.ext
+--- a/EuclideanMidpointRigidity/HorizontalMotion.lean
++++ b/EuclideanMidpointRigidity/HorizontalMotion.lean
+@@ -53,7 +53,7 @@
+     have hcomp := ((hX.contDiffAt (hO.mem_nhds hpO)).differentiableAt (by simp)).hasFDerivAt.comp p (hasFDerivAt_prodMk_left (𝕜 := ℝ) p (0:ℝ))
+     exact hcomp.unique hid
+   let N := O ∩ J ⁻¹' {A : E →L[ℝ] E | A.IsInvertible}
+-  have hN : IsOpen N := hJ.isOpen_inter_preimage hO ContinuousLinearMap.isOpen_setOfPred_isInvertible
++  have hN : IsOpen N := hJ.isOpen_inter_preimage hO ContinuousLinearEquiv.isOpen
+   have hpN : (p,(0:ℝ)) ∈ N := ⟨hpO,by change (J (p,0)).IsInvertible; rw [hj₀]; exact ⟨ContinuousLinearEquiv.refl ℝ E,rfl⟩⟩
+   obtain ⟨M,hM,L,hL,hmL⟩ := mem_nhds_prod_iff.mp (hN.mem_nhds hpN)
+   obtain ⟨U,hUM,hU,hpU⟩ := _root_.mem_nhds_iff.mp hM
+--- a/EuclideanMidpointRigidity/InverseComparison.lean
++++ b/EuclideanMidpointRigidity/InverseComparison.lean
+@@ -25,7 +25,7 @@
+   have hG : ContDiffAt ℝ ∞ G (f p) := hf.to_localInverse hd hn
+   have hGp : G (f p)=p := hf.localInverse_apply_image hd hn
+   have hgg : ContDiffAt ℝ ∞ (g ∘ G) (f p) := (hGp ▸ hg).comp _ hG
+-  obtain ⟨K,U,hU,hL⟩ := (hgg.hasStrictFDerivAt_fderiv (by simp)).exists_lipschitzOnWith
++  obtain ⟨K,U,hU,hL⟩ := (hgg.hasStrictFDerivAt (by simp)).exists_lipschitzOnWith
+   refine ⟨K,K.coe_nonneg,Φ.source ∩ f ⁻¹' U,inter_mem (Φ.open_source.mem_nhds hp) (hf.continuousAt hU),?_⟩
+   intro x hx y hy
+   have ex : G (f x)=x := Φ.left_inv hx.1
+--- a/EuclideanMidpointRigidity/ParameterPatches.lean
++++ b/EuclideanMidpointRigidity/ParameterPatches.lean
+@@ -36,7 +36,8 @@
+   refine ⟨i,U ∩ coborder (T i),hU.inter (hT i).isOpen_coborder,
+     ⟨y,hy,subset_coborder ht⟩,fun _ h ↦ hUW h.1,?_⟩
+   intro w hw
+-  exact mem_coborder_iff_imp.mp hw.2 (hUF hw.1)
++  by_contra hn
++  exact hw.2 ⟨hUF hw.1, hn⟩
+ 
+ end EuclideanMidpointRigidity
+ 
+--- a/EuclideanMidpointRigidity/PolynomialGerms.lean
++++ b/EuclideanMidpointRigidity/PolynomialGerms.lean
+@@ -1,7 +1,7 @@
+ module
+ 
+ public import Mathlib.Algebra.Polynomial.Roots
+-public import Mathlib.Topology.Algebra.Order.Polynomial
++public import Mathlib.Analysis.Polynomial.Basic
+ public import Mathlib.Tactic
+ 
+ /-! # Polynomial germs of bounded Euclidean coordinates -/
+--- a/EuclideanMidpointRigidity/ShiftedPhase.lean
++++ b/EuclideanMidpointRigidity/ShiftedPhase.lean
+@@ -41,7 +41,7 @@
+   exact F.regular q hq
+ 
+ theorem eventually_shift_regular {q : H} (hq : q ∈ F.domain) : ∀ᶠ v in 𝓝 (0:E), (F.shiftJacobian q v).IsInvertible :=
+-  (F.continuous_shiftJacobian q).continuousAt (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds (F.shiftJacobian_zero hq))
++  (F.continuous_shiftJacobian q).continuousAt (ContinuousLinearEquiv.isOpen.mem_nhds (F.shiftJacobian_zero hq))
+ 
+ theorem continuousAt_shiftInverse {q : H} (hq : q ∈ F.domain) :
+     ContinuousAt (fun v ↦ (F.shiftJacobian q v).inverse) 0 :=
+--- a/EuclideanMidpointRigidity/SpatialInverse.lean
++++ b/EuclideanMidpointRigidity/SpatialInverse.lean
+@@ -21,7 +21,7 @@
+       ∀ q ∈ V, r q ∈ W ∧ f (r q)=q ∧ (fderiv ℝ f (r q)).IsInvertible := by
+   let W' := W ∩ fderiv ℝ f ⁻¹' {T : E →L[ℝ] F | T.IsInvertible}
+   have hW' : IsOpen W' := (hf.continuousOn_fderiv_of_isOpen hW (by simp)).isOpen_inter_preimage hW
+-    ContinuousLinearMap.isOpen_setOfPred_isInvertible
++    ContinuousLinearEquiv.isOpen
+   let O := (univ : Set F) ×ˢ W'
+   have hO : IsOpen O := isOpen_univ.prod hW'
+   let G := fun v : F × E ↦ f v.2-v.1
+--- a/EuclideanMidpointRigidity/UnivariateFamilies.lean
++++ b/EuclideanMidpointRigidity/UnivariateFamilies.lean
+@@ -30,7 +30,11 @@
+     ContinuousOn (fun x ↦ (Polynomial.taylor (a x) (fiber P x)).coeff j) W := by
+   have h := (smooth_fiber_eval (Polynomial.hasseDeriv j P)).continuousOn.comp
+     (continuousOn_id.prodMk ha) (fun x hx ↦ show (x,a x) ∈ W ×ˢ univ from ⟨hx,trivial⟩)
+-  simpa only [fiber,Polynomial.taylor_coeff,Polynomial.hasseDeriv_map,Function.comp_def,id_eq] using h
++  have hmap (x : E) : Polynomial.hasseDeriv j (P.map (evaluateCoefficient x)) =
++      (Polynomial.hasseDeriv j P).map (evaluateCoefficient x) := by
++    ext n
++    simp [Polynomial.hasseDeriv_coeff]
++  simpa only [fiber,Polynomial.taylor_coeff,hmap,Function.comp_def,id_eq] using h
+ 
+ /-- The leading coefficient is one even if the lower coefficients change degree. -/
+ def monicEquation {N : ℕ} (c : Fin N → A) : Polynomial A :=

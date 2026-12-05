@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pin: [catalog, jones]
+        pin: ${{ fromJSON(startsWith(github.event.head_commit.message, '[catalog-only]') && '["catalog"]' || '["catalog","jones"]') }}
     env:
       PIN: ${{ matrix.pin }}
       PACKET: research/math-fleet/workers/w100/midpoint-bridge
@@ -64,10 +64,10 @@ jobs:
             cd formal
             git rev-parse HEAD > ../results/formal.sha
             cp -r ../jones/EuclideanMidpointRigidity .
-            file=EuclideanMidpointRigidity/PolynomialGerms.lean
-            echo "3868f745b06676ec80c307e1e70b2c02dc90ddd4ace24f5e6f0af24f49a48ab8  $file" | sha256sum -c -
-            sed -i 's/^public import Mathlib.Topology.Algebra.Order.Polynomial$/public import Mathlib.Analysis.Polynomial.Basic/' "$file"
-            diff -u "../jones/$file" "$file" > ../results/catalog-port.patch || test "$?" = 1
+            sha256sum -c "../work/$PACKET/port-originals.sha256"
+            git apply --check "../work/$PACKET/catalog-4.33.1.patch"
+            git apply "../work/$PACKET/catalog-4.33.1.patch"
+            cp "../work/$PACKET/catalog-4.33.1.patch" ../results/
             printf '\n[[lean_lib]]\nname = "EuclideanMidpointRigidity"\n' >> lakefile.toml
             wanted=0df444a360eaa60ab8c11dca51a86af692955474
           else
@@ -105,6 +105,8 @@ jobs:
           cd "$PROJECT"
           lake build +EuclideanMidpointRigidity.Rigidity |& tee "$root/results/jones-rigidity.log"
           lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o JonesConclusion.olean JonesConclusion.lean' |& tee "$root/results/conclusion.log"
+          printf 'import JonesConclusion\n#print axioms MidpointCatalogBridge.exact_rigidity\n' > BridgeAxioms.lean
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean BridgeAxioms.lean' |& tee "$root/results/axioms.log"
       - name: Extract kernel declaration dependencies for size measurement
         run: |
           set -euo pipefail
