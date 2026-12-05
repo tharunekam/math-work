@@ -13,6 +13,16 @@ private def sourceIndex : V → ℕ
 private def side (mixed : Bool) (x : V) : Bool :=
   (if mixed then 27000 else 27151 : ℕ).testBit (sourceIndex x)
 
+/-- A decidable arithmetic description of the two fixed masks. -/
+private def explicitSide (mixed : Bool) (x : V) : Bool :=
+  let j := sourceIndex x
+  if mixed then decide (j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨
+    j = 8 ∨ j = 11 ∨ j = 13 ∨ j = 14)
+  else decide (j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨
+    j = 9 ∨ j = 11 ∨ j = 13 ∨ j = 14)
+
+private theorem side_table : ∀ k x, side k x = explicitSide k x := by decide
+
 def cap (a b : ℝ) : V → ℝ
   | .inl _ => a
   | .inr _ => b
@@ -33,14 +43,14 @@ private theorem split_mass (k : Bool) (w : V → ℝ) :
 private theorem cap_mass (k c : Bool) (a b : ℝ) :
     (∑ x, part k c (cap a b) x) = 4*a + 4*b := by
   rw [sum_V]
-  cases k <;> cases c <;> norm_num [part,side,sourceIndex,cap] <;> ring
+  cases k <;> cases c <;> norm_num [part,side_table,explicitSide,sourceIndex,cap] <;> ring
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 4000000 in
 private theorem cap_energy (k c : Bool) (a b : ℝ) :
     energy (part k c (cap a b)) = 2 * cost k a b := by
   cases k <;> cases c <;> simp only [energy,sum_V] <;>
-    norm_num [adj, part, side, sourceIndex, cap, cost, Fin.ext_iff] <;> ring
+    norm_num [adj, part, side_table, explicitSide, sourceIndex, cap, cost, Fin.ext_iff] <;> ring
 
 /-- The heavier side can be scaled to a feasible half even when every actual
 vertex weight differs from both of the nominal capacities. -/
