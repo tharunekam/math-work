@@ -29,3 +29,15 @@ For an integer H≥1 with 2H<n, construct one positive integral B for each copri
 In particular for every fixed 1/log α<c<2/log α, writing d=⌊c log n⌋, the original signed group has at least C(c) n^(4−2c log α) elements of distance ≥d for all sufficiently large n. Take H=⌊n^(2−c log α)/(40α)⌋. This gives a lower bound on the total population from d to the diameter. It alone does not control differences of adjacent sphere sizes.
 
 The underlying integral trace obstruction and sharp norm constant appear in the earlier W03 layers note. The bounded-denominator rational target, its parabolic displacement estimate, the all-level antipodal lower bound, and the explicit tail population estimate are the advances here. This is a mathematical proof. Native Lean component verification is recorded separately.
+
+## Pointwise late-sphere lower bound by uniform expansion
+
+The same polynomial lower bound holds on each individual sphere when
+
+    4/(2 log α + log φ) < c < 2/log α,
+
+where φ=(1+√5)/2. Let U_d denote the complement of the closed radius-d ball in the original signed Cayley graph. The radius-d sphere contains the external vertex boundaries of both U_d and B_{d−1}. These sets are disjoint, so at least one has size at most half the group. The known uniform vertex expansion for the congruence family with these fixed generators therefore gives g_n(d)≥h min(|B_{d−1}|,|U_d|) with a constant h>0 independent of n. For U_d use the preceding construction at d+1, absorbing the one-step change in H into its constant. For the ball side, the proven positive-density integral growth through every radius c₀ log n with c₀≤5.3374 gives |B_{d−1}|≫n^(min(c,5.3374) log φ). In the displayed range this exponent exceeds 4−2c log α. We obtain
+
+    g_n(⌊c log n⌋) ≫_c n^(4−2c log α)
+
+for every sufficiently large n. The expansion input is the fixed-generator congruence property τ used in the earlier strided-unimodality proof. Only this individual-sphere corollary uses expansion; the explicit antipode and the cumulative counting theorem are elementary.
