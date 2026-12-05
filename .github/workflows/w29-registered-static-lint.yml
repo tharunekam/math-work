@@ -1,0 +1,76 @@
+name: W29 registered source lint
+on:
+  push:
+    branches: [research/math-fleet/w29]
+    paths:
+      - research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate/filing-layout.json
+      - .github/workflows/w29-registered-static-lint.yml
+permissions:
+  contents: read
+concurrency:
+  group: w29-registered-source-lint
+  cancel-in-progress: true
+jobs:
+  lint:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Read this exact proof layout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate
+      - name: Read the original checker and registered statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 29235e86dcf6e605322549728cd4d97359153c25
+          path: checker
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-361229.lean
+      - name: Run upstream lint on the fourteen actual files
+        env:
+          FAMILY: research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate
+        run: |
+          python3 -I - <<'PY'
+          import hashlib,json,os,subprocess,sys
+          from pathlib import Path
+          root=Path('checker').resolve()
+          source=Path('evidence')/os.environ['FAMILY']
+          layout=json.loads((source/'filing-layout.json').read_text())
+          rows=layout['files']
+          assert len(rows)==14 and len({r['upstream_path'] for r in rows})==14
+          def git(*args):
+              return subprocess.check_output(['git','-C',root,*args],text=True).strip()
+          assert git('rev-parse','HEAD')=='29235e86dcf6e605322549728cd4d97359153c25'
+          assert git('hash-object',layout['root_statement'])==layout['root_statement_git_blob']
+          assert git('hash-object','tools/lint.py')=='1de1860775096b64aa201a05483e73a5b8309d61'
+          for row in rows:
+              raw=(source/row['source']).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==row['sha256'] and len(raw)==row['bytes']<=524288
+              dst=root/row['upstream_path']
+              dst.parent.mkdir(exist_ok=True)
+              dst.write_bytes(raw)
+          approved={}
+          for row in rows:
+              file=row['upstream_path']
+              args=[sys.executable,'-I','tools/lint.py',file,'data/catalog.json','--id-cache','/tmp/w29-registry-lint.json']
+              result=subprocess.run(args,cwd=root,text=True,capture_output=True)
+              data=json.loads(result.stdout)
+              print(file,result.returncode,data.get('ok'),data.get('errors'),flush=True)
+              assert result.returncode==0 and data['ok'] and not data['errors'] and data['file']==file
+              approved[file]={'sha256':row['sha256'],'source_bytes':row['bytes'],'stock_lint':data}
+          report={'upstream':git('rev-parse','HEAD'),'scope':'Unchanged upstream static checker run on the fourteen original candidate sources and their registered prerequisites.',
+                  'command':['python3','-I','tools/lint.py','<file>','data/catalog.json','--id-cache','<private index>'],
+                  'lint_git_blob':git('hash-object','tools/lint.py'),'catalog_git_blob':git('hash-object','data/catalog.json'),'files':approved}
+          print('W29_STATIC '+json.dumps(report,separators=(',',':')),flush=True)
+          PY
