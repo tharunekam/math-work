@@ -38,7 +38,7 @@ private theorem every_at (n : Nat) (f : Nat → Bool) (h : every n f=true) :
     intro i hi
     rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with lt | eq
     · exact ih before i lt
-    · exact eq ▸ last
+    · simpa only [eq] using last
 
 theorem fit_sound {a : Atom} {p : Point} (h : fits a p=true) :
     p.2=denominator a ∧ 2*tabulateSum 13 (coordinate p)=p.2 ∧
@@ -47,6 +47,12 @@ theorem fit_sound {a : Atom} {p : Point} (h : fits a p=true) :
   obtain ⟨mass,box⟩ := split k
   exact ⟨Nat.eq_of_beq_eq_true den,Nat.eq_of_beq_eq_true mass,
     fun i => Nat.le_of_ble_eq_true (every_at 13 _ box i.val i.isLt)⟩
+
+theorem reverse_pair {p q : Point} (h : checkPair (p,q)=true) : checkPair (q,p)=true := by
+  have h' : both (bound p q) (bound q p)=true := h
+  obtain ⟨h1,h2⟩ := split h'
+  change both (bound q p) (bound p q)=true
+  simp only [h1,h2,both]
 
 structure Triangle (a b c : Atom) where
   p0 : Point
