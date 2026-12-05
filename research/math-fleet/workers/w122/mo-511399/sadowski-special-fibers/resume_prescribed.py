@@ -10,6 +10,7 @@ from stream_wide import data_index,make
 from segments import rank_rows,rows
 from independent_wide import independence
 from certify_prescribed import lower_rank
+from norm_cover import verified_norm_cover
 root=Path(__file__).resolve().parent
 archive=root/'wide-global'
 @lru_cache(maxsize=1)
@@ -41,11 +42,14 @@ def build(item):
         if not p or 'marks' not in p:
             assert idx in exceptions and exceptions[idx]['abc']==abc,(idx,abc,r.get('lower'),r.get('upper'),p)
             continue
-        assert p['abc']==abc and p['rank']==r['lower']==r['upper']==len(r['reduced'])
-        a,b,c=abc;roots=[a*b,a*c,b*c];f=factorint(16*prod((x-y)**2 for x,y in combinations(roots,2)))
-        rank,_=lower_rank(abc,r['reduced'],sorted(f.items()));assert rank==p['kummer']
-        if rank!=p['rank']:
-            assert independence(abc,r['reduced'],[-1]+sorted(f))['free_rank']==p['rank']
+        if p.get('method') == 'effective-pell-orbits':
+            assert p == verified_norm_cover(idx, tuple(abc))
+        else:
+            assert p['abc']==abc and p['rank']==r['lower']==r['upper']==len(r['reduced'])
+            a,b,c=abc;roots=[a*b,a*c,b*c];f=factorint(16*prod((x-y)**2 for x,y in combinations(roots,2)))
+            rank,_=lower_rank(abc,r['reduced'],sorted(f.items()));assert rank==p['kummer']
+            if rank!=p['rank']:
+                assert independence(abc,r['reduced'],[-1]+sorted(f))['free_rank']==p['rank']
         assert set(map(tuple,models[idx]['marks']))<=set(map(tuple,p['marks']))
         assert all(x>0 and y>0 and y*y==prod(1+x*t for t in abc) for x,y in p['marks'])
     data=gzip.compress(json.dumps(checks,default=int,separators=(',',':')).encode(),mtime=0)

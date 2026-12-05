@@ -21,6 +21,10 @@ def check(worker, results):
     signatures = {}
     resolving = set()
 
+    def packet(source):
+        parts = source.relative_to(worker).parts
+        return parts[:3] if parts[0] == 'runs' else parts[:1]
+
     def resolve(source):
         if source in signatures:
             return signatures[source]
@@ -36,7 +40,8 @@ def check(worker, results):
                 continue
             matches = by_name[name]
             siblings = [p for p in matches if p.parent == source.parent]
-            choices = siblings or matches
+            in_packet = [p for p in matches if packet(p) == packet(source)]
+            choices = siblings or in_packet or matches
             fingerprints = {resolve(p) for p in choices}
             if len(fingerprints) != 1:
                 raise ValueError(f'Ambiguous local import {name} in {source}: {choices}')

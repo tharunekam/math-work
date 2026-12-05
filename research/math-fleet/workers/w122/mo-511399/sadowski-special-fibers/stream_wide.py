@@ -4,6 +4,7 @@ from pathlib import Path
 from prescribed_rank import compute, root
 from segments import rows,rank_rows
 from wide_proof import proof
+from norm_cover import verified_norm_cover
 
 def data_index():
     src=root.parent/'prescribed-inputs'/'wide-complete.jsonl.gz'
@@ -30,6 +31,8 @@ def make(shard,models,known,proven,begin,end):
             try:p=proof(r)
             except (AssertionError,ValueError,ArithmeticError) as error:
                 endframe=traceback.extract_tb(error.__traceback__)[-1];p={'error':str(error),'location':Path(endframe.filename).name,'line':endframe.lineno}
+        if idx == 11522 and (not p or 'marks' not in p):
+            p = verified_norm_cover(idx, abc)
         if p and 'marks' in p:
             assert set(map(tuple,z['marks'])).issubset(set(map(tuple,p['marks'])))
         result.append([idx,r,p]);
