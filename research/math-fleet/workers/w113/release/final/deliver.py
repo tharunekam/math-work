@@ -2,7 +2,7 @@
 import base64,hashlib,json,os,shutil,subprocess,sys,tarfile,tempfile,time,zipfile
 from pathlib import Path
 from integrated import api,artifacts,get_zip,need,read,run,sha,write,TYPE,TARGET,ALLOWED,FORMAL_REV
-from official import WS,EVIDENCE,W,STAGE,ROOT,load_sources,check_tree
+from official import WS,EVIDENCE,W,STAGE,ROOT,load_sources,check_tree,REPLACEMENT_RUN
 sys.path.insert(0,str(W/"search"))
 import endpoint_frontier as ep
 from endpoint_c00_export import registered_parts
@@ -47,8 +47,21 @@ def accepted(m,region):
             need(z.testzip() is None and z.read("targets.txt").decode().split()==ts,"checker lane ownership")
             versions=z.read("versions.txt").decode();need(m["upstream"] in versions and m["formal"] in versions,"wrong current checker versions")
             manifest=json.loads(z.read("manifest.json"));need(manifest=={s:m["files"][s] for s in ts},"wrong checked SHA list")
+            prior=json.loads(z.read("prior-official.json")) if "prior-official.json" in z.namelist() else {}
+            need(set(prior)<=set(ts),"unexpected deferred paths")
             for t in ts:
-                need(t not in rows,"duplicate verdict");rows[t]=dict(validate_lane(z,t,m),run=RUN,zip_id=a["id"],zip_sha256=a["digest"])
+                need(t not in rows,"duplicate verdict")
+                if t not in prior:
+                    rows[t]=dict(validate_lane(z,t,m),run=RUN,zip_id=a["id"],zip_sha256=a["digest"])
+                    continue
+                r=prior[t];aid=r["zip_id"];original=r["original_archive"];q=rawdir/f"{aid}.zip"
+                need(r["run"]==original["run"]==REPLACEMENT_RUN and r["sha256"]==m["files"][t] and original["sha256"]==r["zip_sha256"],"wrong deferred source")
+                with z.open(f"original-receipts/{aid}.zip") as inf,q.open("wb") as outf:shutil.copyfileobj(inf,outf)
+                need(q.stat().st_size==original["bytes"] and "sha256:"+sha(q)==r["zip_sha256"],"altered original deferred receipt")
+                with zipfile.ZipFile(q) as oz:
+                    need(oz.testzip() is None and t in oz.read("targets.txt").decode().split() and json.loads(oz.read("manifest.json"))[t]==m["files"][t],"deferred target manifest mismatch")
+                    checked=validate_lane(oz,t,m)
+                rows[t]=dict(checked,run=REPLACEMENT_RUN,zip_id=aid,zip_sha256=r["zip_sha256"])
         fresh.append({"id":a["id"],"sha256":a["digest"],"bytes":a["size_in_bytes"],"targets":ts})
     need(set(rows)==set(m["files"]) and all(rows[t]["sha256"]==m["files"][t] for t in rows),"missing accepted official obligation")
     return rows,fresh

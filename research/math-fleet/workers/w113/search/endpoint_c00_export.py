@@ -44,6 +44,19 @@ def git(*args, data=None, env=None, check=True):
                           stderr=subprocess.PIPE, env=env, check=check, timeout=900)
 
 
+OVERLAY = SEARCH / "endpoint-n3-overlay"
+def effective_original(head,slot):
+    source=original_path(slot)
+    if slot!=3:return source,None
+    raw=ep.load_at(head,OVERLAY/"complete.json")
+    if raw is None:return source,None
+    marker=json.loads(raw);path=OVERLAY/"node3.json.xz"
+    ep.require(marker["source_run"]==SOURCE_RUNS[0] and marker["pending"]==0 and marker["source_blob"]==ep.git_oid(head,source)
+               and marker["node3_path"]==str(path) and marker["node3_blob"]==ep.git_oid(head,path)
+               and re.fullmatch(r"[a-f0-9]{64}",marker["node3_sha256"]) is not None,
+               "invalid terminal N3 overlay")
+    return path,marker
+
 def original_path(slot):
     return SEARCH / "endpoint-cone-results" / "C00" / f"node{slot}.json.xz"
 
@@ -83,7 +96,8 @@ def readiness(head):
     if ep.git_oid(head,MARKER):return "registered",state
     counts=[]
     for n in SLOTS:
-        oid=ep.git_oid(head,original_path(n))
+        path,_=effective_original(head,n)
+        oid=ep.git_oid(head,path)
         if not oid:counts.append(None);continue
         m=metadata(oid)
         ep.require(m["cell"]==0 and m["node"]==n,"wrong original source card")
@@ -136,6 +150,8 @@ def observe(args):
             done=all(capture.get(f"/actions/runs/{n}")["status"]=="completed" for n in SOURCE_RUNS)
         except OSError:
             done=False
+        if done and counts.get("original",[None])[0] not in (None,0) and ep.git_oid(head,OVERLAY/"partial.json") is None:
+            done=False
         if done:
             final=ep.remote_head()
             if final!=head:continue
@@ -186,7 +202,11 @@ def broad_source(route,head,work,out):
 def original_source(head,work,out):
     ins=work/"originals";ins.mkdir();inputs=[]
     for n in SLOTS:
-        inputs.append(load_file(head,original_path(n),ins/f"node{n}.json.xz"))
+        path,overlay=effective_original(head,n);output=ins/f"node{n}.json.xz"
+        inputs.append(load_file(head,path,output))
+        if overlay:
+            ep.require(digest(output)==overlay["node3_sha256"],"terminal overlay digest disagrees with final proof source")
+            inputs.append(load_file(head,OVERLAY/"complete.json",work/"terminal-overlay-receipt.json"))
     norm=work/"normalized";norm.mkdir()
     env=dict(os.environ,W113_C00_CONES=str(ins),W113_C00_OUTPUT=str(norm),W113_C00_TEMP=str(work),
              W113_C00_MERGED_PACKET_XZ=str(out/"normalized-source.json.xz"))
@@ -321,7 +341,7 @@ def selftest():
         ps=registered_parts(Path("example"),f,t,3)
         ep.require(b"".join(p.read_bytes() for _,p in ps[:-1])==f.read_bytes() and
                    json.loads(ps[-1][1].read_bytes())["sha256"]==digest(f),"invalid multipart registry")
-    ep.require(json.loads((HERE/REQUEST).read_bytes())=={"schema":1,"cell":0,"source_runs":list(SOURCE_RUNS),"revision":2},
+    ep.require(json.loads((HERE/REQUEST).read_bytes())=={"schema":1,"cell":0,"source_runs":list(SOURCE_RUNS),"revision":3},
                "incorrect one-time export request")
 
 

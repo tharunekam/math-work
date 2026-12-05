@@ -1,0 +1,120 @@
+name: W113 verify a bounded window of official Lean targets
+'on':
+  workflow_call:
+    inputs:
+      proof_commit:
+        type: string
+        required: true
+      upstream:
+        type: string
+        required: true
+      deferred:
+        type: boolean
+        required: true
+      start:
+        type: number
+        required: true
+      count:
+        type: number
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  enumerate:
+    name: Enumerate bounded checker lanes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+    - name: Check the exact matrix range
+      run: |-
+        python3 - <<'PYR'
+        import json,os
+        start,count=int(os.environ['START']),int(os.environ['COUNT'])
+        assert 1<=count<=256 and start>=0
+        with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+            print('matrix='+json.dumps({'part':list(range(start,start+count))},separators=(',',':')),file=f)
+        PYR
+      id: make
+      env:
+        START: ${{ inputs.start }}
+        COUNT: ${{ inputs.count }}
+    outputs:
+      matrix: ${{ steps.make.outputs.matrix }}
+  check:
+    name: Original checker lane ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+    - name: Check out evidence
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /research/math-fleet/workers/w113/release/final/
+          /.github/actions/w113-modular-lean/
+        ref: ${{ inputs.proof_commit }}
+    - name: Check out checker
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: checker
+        persist-credentials: false
+        repository: lefttosolve2/open-math-agents
+        ref: ${{ inputs.upstream }}
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |-
+          /reductions/Erdos128.erdos_128.R2.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+          /tools/
+          /data/
+    - name: Install pinned Lean
+      uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Check out formal
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: formal
+        persist-credentials: false
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    - name: Restore pinned Mathlib objects
+      run: |-
+        set -euo pipefail
+        command -v strace || { sudo apt-get update -qq && sudo apt-get install -y strace; }
+        lake exe cache get
+        test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      working-directory: formal
+    - name: Restore w113-h1-proposal-${{ github.sha }}
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: w113-h1-proposal-${{ github.sha }}
+        path: proposal
+    - name: Restore w113-h1-deferred-zips-${{ github.sha }}
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: w113-h1-deferred-zips-${{ github.sha }}
+        path: deferred
+      if: inputs.deferred
+    - name: Run the unchanged upstream checker on every assigned source
+      run: python3 -S evidence/research/math-fleet/workers/w113/release/final/official.py check --part "$PART"
+      env:
+        PART: ${{ matrix.part }}
+        GH_TOKEN: ${{ github.token }}
+    - name: Retain w113-h1-final-official-${{ matrix.part }}-${{ github.sha }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-h1-final-official-${{ matrix.part }}-${{ github.sha }}
+        path: results/lane${{ matrix.part }}/
+        if-no-files-found: warn
+        compression-level: 0
+        retention-days: 30
+        overwrite: true
+      if: always()
+    needs: enumerate
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.enumerate.outputs.matrix) }}

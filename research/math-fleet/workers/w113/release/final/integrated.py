@@ -51,17 +51,13 @@ def official_region(region,active_run,proof_commit):
     elif region==8:
         rid=47499932264;name=f"w113-kernel-verdict-{C08_SHA}";expected=C08_SHA
     else:
-        name="w113-C04-regional-objects-"+C04_SHA;expected=C04_SHA;rid=None
-        listing=api("/actions/workflows/w113-export-regional.yml/runs?branch=research%2Fmath-fleet%2Fw113&per_page=100")
-        for row in listing["workflow_runs"]:
-            if row["conclusion"]=="success" and any(x["name"]==name and not x["expired"] for x in artifacts(row["id"])):
-                rid=row["id"];break
-        if rid is None:return None
+        name="w113-C04-regional-objects-"+C04_SHA;expected=C04_SHA;rid=47504628742
     r=api(f"/actions/runs/{rid}")
     if region!=0:
         if r["status"]!="completed":return None
         need(r["conclusion"]=="success" and r["head_branch"]=="research/math-fleet/w113",f"regional producer failed: {rid}")
         if region==8:need(r["head_sha"]==expected,"incorrect C08 workflow commit")
+        if region==4:need(r["head_sha"]=="714ab04e4cc7c0cf7dfdd2557211b7bf366a25d4","incorrect C04 retained-object producer")
     art=next((a for a in artifacts(rid) if a["name"]==name and not a["expired"]),None)
     if not art:return None
     return rid,art,expected

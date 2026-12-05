@@ -1,5 +1,5 @@
 """Restore every physical target, reuse exact compatible official verdicts, and check all remaining files."""
-import argparse,base64,hashlib,io,json,lzma,math,os,re,shutil,subprocess,sys,tarfile,tempfile,zipfile
+import argparse,base64,hashlib,heapq,io,json,lzma,math,os,re,shutil,subprocess,sys,tarfile,tempfile,zipfile
 from pathlib import Path
 from integrated import api,artifacts,get_zip,need,read,sha,write,run,FORMAL_REV,MATHLIB
 WS=Path(os.environ.get("GITHUB_WORKSPACE",os.getcwd())).resolve()
@@ -11,11 +11,13 @@ FIXED={4:"2ffbec3d3192a4b7c1323cdc5d4c6197a75ce71f4c6fce2fe5a61e80573d0518",8:"1
 PILOTS=(("four-strata-verification.json","paths",5,"975b968916ff135ef6e35da196889cdb9fcbfc86e0be9b025ee35b87ea68ff97"),
         ("three-strata-verification.json","test_paths",12,"aa943da65758e8809c2eec69b0c456d2730183b942e6d0c01c2086dade680a66"),
         ("C12-explicit-cut.json","targets",9,"755c49c16c2894729721635111d13e6909cbc10c17e9aae7c0bd943bc31b5603"))
+REPLACEMENT_RUN=47503528689
 RUNS=((47495300516,"fa2470480cf505e98a512c7e609716efcbf2fabf","w113-light-strata-"),
       (47496754867,"4a6a727ed994f32c28558f67287a3b4b5a2da994","w113-additional-strata-"),
       (47496150116,"c7374a33989fffd825a1cb7e550a392fa22c4edb","w113-c12-physical-0-"),
       (47497688121,"bbbe0467ba448a04fbd209a8bf9660f0f94d7961","w113-c12-signed-cut-"),
-      (47500557749,"057e756203d9263c50c08d30a8c99a31e9f9cb05","w113-physical-c"))
+      (47500557749,"057e756203d9263c50c08d30a8c99a31e9f9cb05","w113-physical-c"),
+      (REPLACEMENT_RUN,"d39c5dd8e373489e6b38a818a2fb452cfc035fb7","w113-physical-c"))
 TOOLS=("tools/check.sh","tools/lint.py","tools/oma_stage.lean","tools/oma_audit.lean","tools/proof_checkout.py")
 PREREQS=("Erdos128.erdos_128.R2","Erdos128.erdos_128.R2.H2.R2","Erdos128.erdos_128.R2.H2.R2.H2.R1","Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1")
 
@@ -87,9 +89,9 @@ def compatible(base):
         return d["meta"]["upstreamCommit"],[v for v in d["problems"] if v["id"]=="Erdos128.erdos_128"]
     source=entry(OLD);same["catalog_entry"]=entry(base)==source and source[0]==FORMAL_REV and len(source[1])==1
     return same
-def collect_prior(proposed,current_lint,compat):
+def collect_prior(proposed,current_lint,compat,runs=RUNS):
     reused={};archives=[]
-    for rid,expected,prefix in RUNS:
+    for rid,expected,prefix in runs:
         info=api(f"/actions/runs/{rid}");need(info["head_sha"]==expected,"incorrect existing checker run")
         for a in artifacts(rid):
             if a["expired"] or not a["name"].startswith(prefix) or not a["name"].endswith(expected):continue
@@ -97,17 +99,18 @@ def collect_prior(proposed,current_lint,compat):
             with zipfile.ZipFile(out) as z:
                 need(z.testzip() is None,"damaged original official ZIP")
                 names=set(z.namelist())
-                if "versions.txt" not in names or "manifest.json" not in names:continue
+                if not {"versions.txt","manifest.json"}<=names or not {"target.txt","targets.txt"}&names:continue
                 readtext=lambda n:z.read(n).decode().strip()
                 versions=readtext("versions.txt");need(OLD in versions and FORMAL_REV in versions,"prior checker versions")
                 many="targets.txt" in names
                 ts=readtext("targets.txt" if many else "target.txt").splitlines();m=json.loads(readtext("manifest.json"))
-                if rid==47500557749:
+                if rid in (47500557749,REPLACEMENT_RUN):
+                    if "allocation.json" not in names:continue
                     alloc=json.loads(readtext("allocation.json"));need(alloc["archive_sha256"]==FIXED[alloc["region"]],"prior physical package changed")
                 for path in ts:
                     if path not in proposed or m.get(path)!=proposed[path]:continue
                     pre=Path(path).stem+"/" if many else ""
-                    if pre+"verdict.json" not in names or pre+"lint.json" not in names:continue
+                    if any(pre+k not in names for k in ("verdict.json","lint.json","command.txt","exit-code.txt")):continue
                     v=json.loads(readtext(pre+"verdict.json"));l=json.loads(readtext(pre+"lint.json"))
                     if v.get("verdict")!="accepted" or not l.get("ok") or readtext(pre+"exit-code.txt")!="0":continue
                     need(v["file"]==path==l["file"],"prior verdict path mismatch")
@@ -133,11 +136,50 @@ def load_sources(archive,root):
         for n in tar:
             need(n.isfile() and safe_name(n.name) and 0<n.size<=524288,"unsafe official bundle")
             f=root/n.name;f.parent.mkdir(exist_ok=True,parents=True);f.write_bytes(tar.extractfile(n).read())
+def limited_lanes(targets,source):
+    if not targets:return []
+    count=(len(targets)+3)//4
+    jobs=[[] for _ in range(count)]
+    available=[(0,i) for i in range(count)]
+    for target in sorted(targets,key=lambda t:(-(source/t).stat().st_size,t)):
+        load,i=heapq.heappop(available)
+        jobs[i].append(target)
+        if len(jobs[i])<4:heapq.heappush(available,(load+(source/target).stat().st_size+20000,i))
+    for lane in jobs:lane.sort(key=lambda n:(n.count("."),n))
+    return jobs
+
+def windows(start,length):
+    chunks=[{"start":i,"count":min(256,start+length-i)} for i in range(start,start+length,256)]
+    need(len(chunks)<=256,"actual proposal exceeds 262144 per-phase official files")
+    return {"include":chunks or [{"start":0,"count":0}]}
+
+def wait_physical():
+    import time
+    ref=RUNS[-1]
+    end=time.monotonic()+280*60
+    while True:
+        r=api(f"/actions/runs/{REPLACEMENT_RUN}")
+        need(r["head_sha"]==ref[1] and r["head_branch"]=="research/math-fleet/w113","foreign physical checker")
+        if r["status"]=="completed" or time.monotonic()>=end:
+            with open(os.environ["GITHUB_OUTPUT"],"a") as f:print("terminal="+str(r["status"]=="completed").lower(),file=f)
+            return
+        time.sleep(60)
+
+def reconcile():
+    m=read(STAGE/"manifest.json");pending=m["current_physical_lint"]
+    info=api(f"/actions/runs/{REPLACEMENT_RUN}");need(info["status"]=="completed","physical ownership still active")
+    prior,archives=collect_prior({t:m["files"][t] for t in pending},pending,m["identical_inputs"],RUNS[-1:])
+    by_id={a["id"]:a for a in archives};output=WS/"deferred"
+    for t,r in prior.items():r["original_archive"]=by_id[r["zip_id"]]
+    write(output/"prior-official.json",prior)
+    for aid in {r["zip_id"] for r in prior.values()}:
+        shutil.copyfile(STAGE/"original-receipts"/f"{aid}.zip",output/f"{aid}.zip")
+
 def prepare():
     STAGE.mkdir(exist_ok=True);source=STAGE/"source";proposed={};packs=[]
     marker=read(WS/"certificate/research/math-fleet/workers/w113/search/endpoint-c00-export/whole-cell-export.json")
     need(marker["whole_cell"] and marker["open_leaves"]==0,"unresolved canonical C00")
-    archive,lowering=physical_assets(marker);out=STAGE/"C00"
+    archive,lowering=physical_assets(marker);out=STAGE/"C00";external_files=set()
     subprocess.run([sys.executable,"-S",str(W/"release/reproduce-C00.py"),"--worker",str(W),"--archive",str(archive),"--receipt",str(lowering),"--output",str(out)],check=True)
     for name,key,count,expected in PILOTS:
         p=read(W/"release"/name);raw=base64.b64decode(p["archive"],validate=True);ts=p[key]
@@ -145,7 +187,9 @@ def prepare():
         add_tar(raw,p,ts,source,proposed);packs.append({"package":name,"source_sha256":p["sha256"],"targets":len(ts)})
     for region,dir_ in ((4,W/"release/physical/C04"),(8,W/"release/physical/C08"),(0,out)):
         raw,m=load_parts(dir_,region);ts=[r["file"] for r in m["physical_cases"]]
-        if region in FIXED:need(m["sha256"]==FIXED[region] and len(ts)=={4:82,8:154}[region],"changed physical case family")
+        if region in FIXED:
+            need(m["sha256"]==FIXED[region] and len(ts)=={4:82,8:154}[region],"changed physical case family")
+            external_files.update(ts)
         add_tar(raw,m,ts,source,proposed);packs.append({"region":region,"source_sha256":m["sha256"],"targets":len(ts)})
     check_tree(source,proposed)
     base=run("git","rev-parse","HEAD",cwd=CHECKER);compat=compatible(base);already=[]
@@ -158,18 +202,22 @@ def prepare():
     for path in sorted(proposed):
         resp=json.loads(run(sys.executable,"-I","tools/lint.py",path,"data/catalog.json",cwd=CHECKER));need(resp["ok"],f"current lint failed {path}");current_lint[path]=resp
     reused,archives=collect_prior(proposed,current_lint,compat)
-    pending=sorted(set(proposed)-set(reused));lanes=max(1,min(96,math.ceil(len(pending)/8)))
-    jobs=[[] for _ in range(lanes)];loads=[0]*lanes
-    for t in sorted(pending,key=lambda q:(-(source/q).stat().st_size,q)):
-        i=min(range(lanes),key=lambda j:(loads[j],j));jobs[i].append(t);loads[i]+=(source/t).stat().st_size+20000
-    for lane in jobs:lane.sort(key=lambda n:(n.count("."),n))
+    pending=set(proposed)-set(reused)
+    # Every C00 lane can start immediately. The previous 236-file run retains any unfinished work.
+    late=sorted(pending & external_files)
+    fresh=limited_lanes(pending-external_files,source);later=limited_lanes(late,source)
+    jobs=fresh+later
     tar=STAGE/"sources.tar.xz";deterministic_tar(source,proposed,tar)
     manifest={"root":ROOT,"upstream":base,"original_upstream":OLD,"formal":FORMAL_REV,"mathlib":MATHLIB,"physical_archives":packs,
               "files":proposed,"preexisting":sorted(set(already)&set(proposed)),"closed_tree":True,"archive_sha256":sha(tar),"identical_inputs":compat,
-              "reused_verdicts":reused,"original_receipt_archives":archives,"assignments":jobs}
+              "reused_verdicts":reused,"original_receipt_archives":archives,"assignments":jobs,"late_start":len(fresh),
+              "current_physical_lint":{t:current_lint[t] for t in late}}
     write(STAGE/"manifest.json",manifest);print("official proposal",len(proposed),"reused",len(reused),"new",len(pending),flush=True)
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
-        print("matrix="+json.dumps({"part":list(range(lanes))},separators=(",",":")),file=f);print("upstream="+base,file=f)
+        for name,start,length in (("early",0,len(fresh)),("late",len(fresh),len(later))):
+            print(name+"="+json.dumps(windows(start,length),separators=(",",":")),file=f)
+            print("has_"+name+"="+str(bool(length)).lower(),file=f)
+        print("upstream="+base,file=f)
 def check(part):
     m=read(STAGE/"manifest.json");need(sha(STAGE/"sources.tar.xz")==m["archive_sha256"],"official proposal archive")
     need(run("git","rev-parse","HEAD",cwd=CHECKER)==m["upstream"],"wrong checker checkout")
@@ -177,8 +225,15 @@ def check(part):
     output=RESULTS/f"lane{part}";output.mkdir(parents=True,exist_ok=True);targets=m["assignments"][part]
     versions="\n".join([m["upstream"],m["formal"],run("lean","--version"),*(" ".join((sha(CHECKER/p),p)) for p in TOOLS)])+"\n"
     (output/"versions.txt").write_text(versions);(output/"targets.txt").write_text("\n".join(targets)+"\n");write(output/"manifest.json",{t:m["files"][t] for t in targets})
-    failed=[]
+    failed=[];prior={}
+    if part>=m["late_start"]:
+        prior={t:r for t,r in read(WS/"deferred/prior-official.json").items() if t in targets}
+        (output/"original-receipts").mkdir(exist_ok=True)
+        for aid in {r["zip_id"] for r in prior.values()}:
+            shutil.copyfile(WS/"deferred"/f"{aid}.zip",output/"original-receipts"/f"{aid}.zip")
+        write(output/"prior-official.json",prior)
     for t in targets:
+        if t in prior:continue
         dst=output/Path(t).stem;dst.mkdir();digest=sha(CHECKER/t);need(digest==m["files"][t],"official source mutated")
         (dst/"source.sha256").write_text(digest+"  "+t+"\n")
         cmd=["bash","tools/check.sh",t,str(dst/"verdict.json")];(dst/"command.txt").write_text(" ".join(cmd)+"\n")
@@ -191,5 +246,8 @@ def check(part):
         if rc!=0 or not (dst/"verdict.json").is_file() or read(dst/"verdict.json").get("verdict")!="accepted":failed.append(t)
     need(not failed,"unaccepted official targets: "+repr(failed))
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("phase",choices=("prepare","check"));p.add_argument("--part",type=int);a=p.parse_args()
-    prepare() if a.phase=="prepare" else check(a.part)
+    p=argparse.ArgumentParser();p.add_argument("phase",choices=("prepare","check","wait-physical","reconcile"));p.add_argument("--part",type=int);a=p.parse_args()
+    if a.phase=="prepare":prepare()
+    elif a.phase=="wait-physical":wait_physical()
+    elif a.phase=="reconcile":reconcile()
+    else:check(a.part)

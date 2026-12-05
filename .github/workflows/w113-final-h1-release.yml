@@ -31,6 +31,7 @@ jobs:
           /.github/actions/w113-modular-lean/
           /research/math-fleet/workers/w113/bridge/*.lean.xz.b64
           /research/math-fleet/workers/w113/release/physical/tools/assembly/
+        ref: ${{ inputs.proof_commit }}
     - name: Check out checker
       uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       with:
@@ -96,6 +97,7 @@ jobs:
           /research/math-fleet/workers/w113/release/reproduce-C00.py
           /research/math-fleet/workers/w113/bridge/H1Bridge.lean.xz.b64
           /research/math-fleet/workers/w113/search/*.py
+        ref: ${{ inputs.proof_commit }}
     - name: Check out certificate
       uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       with:
@@ -153,76 +155,10 @@ jobs:
       if: always()
     outputs:
       upstream: ${{ steps.prepare.outputs.upstream }}
-      matrix: ${{ steps.prepare.outputs.matrix }}
-  official:
-    name: Original checker lane ${{ matrix.part }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 340
-    steps:
-    - name: Check out evidence
-      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      with:
-        path: evidence
-        persist-credentials: false
-        sparse-checkout-cone-mode: false
-        sparse-checkout: |-
-          /research/math-fleet/workers/w113/release/final/
-          /.github/actions/w113-modular-lean/
-    - name: Check out checker
-      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      with:
-        path: checker
-        persist-credentials: false
-        repository: lefttosolve2/open-math-agents
-        ref: ${{ needs.prepare.outputs.upstream }}
-        sparse-checkout-cone-mode: false
-        sparse-checkout: |-
-          /reductions/Erdos128.erdos_128.R2.lean
-          /reductions/Erdos128.erdos_128.R2.H2.R2.lean
-          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
-          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
-          /tools/
-          /data/
-    - name: Install pinned Lean
-      uses: ./evidence/.github/actions/w113-modular-lean
-    - name: Check out formal
-      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      with:
-        path: formal
-        persist-credentials: false
-        repository: google-deepmind/formal-conjectures
-        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-    - name: Restore pinned Mathlib objects
-      run: |-
-        set -euo pipefail
-        command -v strace || { sudo apt-get update -qq && sudo apt-get install -y strace; }
-        lake exe cache get
-        test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      working-directory: formal
-    - name: Restore w113-h1-proposal-${{ github.sha }}
-      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-      with:
-        name: w113-h1-proposal-${{ github.sha }}
-        path: proposal
-    - name: Run the unchanged upstream checker on every assigned source
-      run: python3 -S evidence/research/math-fleet/workers/w113/release/final/official.py check --part "$PART"
-      env:
-        PART: ${{ matrix.part }}
-    - name: Retain w113-h1-final-official-${{ matrix.part }}-${{ github.sha }}
-      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-      with:
-        name: w113-h1-final-official-${{ matrix.part }}-${{ github.sha }}
-        path: results/lane${{ matrix.part }}/
-        if-no-files-found: warn
-        compression-level: 0
-        retention-days: 30
-        overwrite: true
-      if: always()
-    needs: prepare
-    strategy:
-      fail-fast: false
-      max-parallel: 16
-      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+      early: ${{ steps.prepare.outputs.early }}
+      late: ${{ steps.prepare.outputs.late }}
+      has_early: ${{ steps.prepare.outputs.has_early }}
+      has_late: ${{ steps.prepare.outputs.has_late }}
   deliver:
     name: Register all verified sources and submit the complete proof
     runs-on: ubuntu-24.04
@@ -237,6 +173,7 @@ jobs:
         sparse-checkout: |-
           /research/math-fleet/workers/w113/release/final/
           /research/math-fleet/workers/w113/search/*.py
+        ref: ${{ inputs.proof_commit }}
     - name: Restore w113-h1-proposal-${{ github.sha }}
       uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
@@ -275,7 +212,120 @@ jobs:
     needs:
     - integrated
     - prepare
-    - official
+    - early
+    - late
     permissions:
       contents: write
       actions: read
+    if: always() && needs.integrated.result == 'success' && needs.prepare.result == 'success' && (needs.prepare.outputs.has_early == 'false' || needs.early.result
+      == 'success') && (needs.prepare.outputs.has_late == 'false' || needs.late.result == 'success')
+  early:
+    name: Check new files from lane ${{ matrix.start }}
+    needs: prepare
+    if: needs.prepare.outputs.has_early == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.early) }}
+    uses: ./.github/workflows/w113-final-h1-lanes.yml
+    with:
+      proof_commit: ${{ inputs.proof_commit }}
+      upstream: ${{ needs.prepare.outputs.upstream }}
+      start: ${{ matrix.start }}
+      count: ${{ matrix.count }}
+      deferred: false
+  wait_physical:
+    name: Wait for reserved C04 and C08 sources while C00 is checked
+    runs-on: ubuntu-24.04
+    timeout-minutes: 295
+    steps:
+    - name: Check out evidence
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        persist-credentials: false
+        ref: ${{ inputs.proof_commit }}
+        sparse-checkout-cone-mode: false
+        sparse-checkout: /research/math-fleet/workers/w113/release/final/
+    - name: Observe only the active published physical checker
+      run: python3 -S evidence/research/math-fleet/workers/w113/release/final/official.py wait-physical
+      env:
+        GH_TOKEN: ${{ github.token }}
+      id: wait
+    needs: prepare
+    if: needs.prepare.outputs.has_late == 'true'
+    outputs:
+      terminal: ${{ steps.wait.outputs.terminal }}
+  wait_extension:
+    name: Retain original physical ownership through checkout and runner delays
+    runs-on: ubuntu-24.04
+    timeout-minutes: 295
+    steps:
+    - name: Check out evidence
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        persist-credentials: false
+        ref: ${{ inputs.proof_commit }}
+        sparse-checkout-cone-mode: false
+        sparse-checkout: /research/math-fleet/workers/w113/release/final/
+    - name: Observe only the active published physical checker
+      run: python3 -S evidence/research/math-fleet/workers/w113/release/final/official.py wait-physical
+      env:
+        GH_TOKEN: ${{ github.token }}
+      id: wait
+    needs: wait_physical
+    if: needs.wait_physical.outputs.terminal == 'false'
+    outputs:
+      terminal: ${{ steps.wait.outputs.terminal }}
+  reconcile:
+    name: Collect every positive physical verdict after its original check ends
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+    - name: Check out evidence
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        persist-credentials: false
+        ref: ${{ inputs.proof_commit }}
+        sparse-checkout-cone-mode: false
+        sparse-checkout: /research/math-fleet/workers/w113/release/final/
+    - name: Restore w113-h1-proposal-${{ github.sha }}
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: w113-h1-proposal-${{ github.sha }}
+        path: proposal
+    - name: Authenticate physical receipts and preserve their original ZIPs
+      run: python3 -S evidence/research/math-fleet/workers/w113/release/final/official.py reconcile
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Retain w113-h1-deferred-zips-${{ github.sha }}
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-h1-deferred-zips-${{ github.sha }}
+        path: deferred/
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: 30
+        overwrite: true
+    needs:
+    - prepare
+    - wait_physical
+    - wait_extension
+    if: always() && needs.prepare.outputs.has_late == 'true' && (needs.wait_physical.outputs.terminal == 'true' || needs.wait_extension.outputs.terminal == 'true')
+  late:
+    name: Check reserved physical files from lane ${{ matrix.start }}
+    needs:
+    - prepare
+    - reconcile
+    if: needs.prepare.outputs.has_late == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.late) }}
+    uses: ./.github/workflows/w113-final-h1-lanes.yml
+    with:
+      proof_commit: ${{ inputs.proof_commit }}
+      upstream: ${{ needs.prepare.outputs.upstream }}
+      start: ${{ matrix.start }}
+      count: ${{ matrix.count }}
+      deferred: true
