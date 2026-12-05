@@ -1,0 +1,13 @@
+# Periodic center clocks and a virtual initial row
+
+Take an onset N and a proposed period p>0. Copy the true positive half-row at age N. From then on, impose the periodic repetition of the first p true center bits. The driven positive half evolves independently of any actual center value after that sample.
+
+At depth d≥N, d>0, the test reads physical site 2^d−d at absolute age 2^d. The actual singleton bit there is white. If the first failed clock sample is at elapsed time s, the test at d=N+s is black. An unequal left input propagates east by one site per tick, with agreement strictly farther east. The largest time in the definition is exponential in d. Its computation has a shorter expression.
+
+At any absolute age D≥d, take the driven row on physical sites D,D−1,…,0 and apply D triangular inverse ticks. The bit at depth d in the reconstructed row equals the dyadic test. Thus one area of order D² suffices for all probes from N through D when the needed starting row and sample are given. One inverse tick reads O(D) bits successively. The first black bit among these positive depths occurs at the first age at which the imposed clock fails. A genuine singleton virtual initial row would have just its depth-zero bit black.
+
+The sponsor already proves that an arbitrary center word and fixed right half determine an initial row, that its newest observed bit flips the newest recovered bit, that the right-edge map is bijective, that all its depth-d prefixes return after 2^d ticks, and that a front travels at unit speed. The W51 development connects the physical sampled point to the rewound common snapshot and formalizes these ingredients in the upstream toolchain. It makes no priority claim for realization, triangular periodicity, or front propagation. [Sponsor catalog, realization](https://github.com/WolframInstitute/Rule30PrizeKit/blob/9cf48d591785a51168f591c763de379ae7bb22b6/equivalents/CATALOG.md) · [Right periods](https://github.com/WolframInstitute/Rule30PrizeKit/blob/9cf48d591785a51168f591c763de379ae7bb22b6/lean/Ruliology/CellularAutomata/Rule30RightPeriods.lean)
+
+The independent Python test compared 1,170 literal dyadic samples on arbitrary small imposed clocks against triangular inversion. Across 2,352 sampled-clock pairs (0≤N≤48, 1≤p≤48), the first reconstructed extra black bit agreed exactly with the earliest independently computed actual error. The maximal first-witness age in this grid was 97. These are finite computations.
+
+The unresolved step is to establish such a black bit for *every* onset and period. A finite test that waits for one can certify that particular pair. Neither its termination for all pairs nor a uniform stopping bound follows from the computations.
