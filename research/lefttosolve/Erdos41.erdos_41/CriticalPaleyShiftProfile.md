@@ -17,3 +17,17 @@ For 0<|t|<p, an integer difference of t leaves the middle digit unchanged becaus
 For nonzero t modulo p there are exactly (p−3)/4 oriented pairs of nonzero square cells with difference t modulo p. Indeed, u²−v²=t has p−1 solutions via the ordered factors (u−v,u+v). Exactly two solutions have u=0 or v=0, since exactly one of t and −t is square, and each square pair with both entries nonzero has four preimages. For positive t<p, at most t oriented pairs wrap past p, each of the two band boundaries excludes at most t further pairs, and removing at most two cells eliminates at most four incidences. This proves the bound. Sign reversal handles negative t.
 
 The limit permits large normalized shared counts in every fixed-shift recurrence, uniformly through a growing range with cubic density bounded away from zero. The construction gives separate finite sets at each prime and imposes no nesting of their integer vertices across scales.
+
+## A continuous interval of simultaneous correlation limits
+
+More generally, for every λ∈[0,3/4] the same family admits thinnings with equal color sizes m_λ and
+
+    B(t)/m_λ² → λ uniformly when 1≤|t|≤o(m_λ).
+
+The lower cubic density bound can be made absolute, independent of λ. To see this, fix ρ∈[0,1]. Independently for each cell retain both its vertices with probability ρ. Otherwise retain one vertex, choosing between its two vertices with equal probabilities. Each initial color then has expected size m(1+ρ)/2. For a given t the same-band cell records from the proof survive precisely when both endpoint cells are full. Their expected number is ρ² times the original count. Each cell choice affects at most two such records at a given shift and at most one vertex of any color. The bounded-differences inequality and a union bound over the three colors and p−1 shifts provide a choice simultaneously differing from all these expectations by O(√(p log p)), with an absolute implied constant. This follows directly by applying the standard martingale inequality to the independent cell choices, with each martingale difference bounded by two.
+
+Trim surplus vertices of each color to match the smallest post-selection color size. This removes O(√(p log p)) vertices in total, and therefore loses at most O(√(p log p)) records at each nonzero shift, since each removed vertex belongs to one cell and at most two oriented cell records. All nontrivial shared records still come from full cells, so every surviving record has exactly m_λ choices for its common third vertex. Now m_λ=(1+ρ)p/6+o(p) and B(t)/m_λ=ρ²p/4+O(|t|+√(p log p)), giving the claimed limit
+
+    λ = 3ρ²/(2(1+ρ)).
+
+This continuous function takes every value in [0,3/4]. Even at ρ=0 there are p/6+o(p) vertices of each color. At that endpoint there are no full cells, so every pair sum from the retained set avoids all nonzero differences with |t|<p, including pairs in a single color. This yields an ordinary finite B₃ set of critical size with an interval of length proportional to its cardinality omitted by the difference set of its two-fold sumset.
