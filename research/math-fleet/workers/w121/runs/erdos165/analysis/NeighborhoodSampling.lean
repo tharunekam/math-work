@@ -21,6 +21,22 @@ theorem avoiding_subsets {V : Type*} [DecidableEq V] (D B : Finset V) (q : ℕ) 
       exact Finset.disjoint_left.mpr (fun _ hx => (Finset.mem_sdiff.mp (h hx)).2)
   rw [set_eq, Finset.card_powersetCard]
 
+/-- Total surviving items over all q-subsets, allowing a different set
+of blocking vertices for each item. Instantiate items with vertices or edges. -/
+theorem total_survivors {V ι : Type*} [DecidableEq V]
+    (D : Finset V) (items : Finset ι) (bad : ι → Finset V) (q : ℕ) :
+    ∑ S ∈ D.powersetCard q, (items.filter (fun i => Disjoint S (bad i))).card =
+      ∑ i ∈ items, (D \ bad i).card.choose q := by
+  classical
+  calc
+    _ = ∑ S ∈ D.powersetCard q, ∑ i ∈ items,
+        if Disjoint S (bad i) then (1 : ℕ) else 0 := by simp
+    _ = ∑ i ∈ items, ∑ S ∈ D.powersetCard q,
+        if Disjoint S (bad i) then (1 : ℕ) else 0 := Finset.sum_comm
+    _ = _ := by
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      simpa using avoiding_subsets D (bad i) q
+
 /-- Sum a supporting-line estimate over the sampled subsets. At the
 aggregate mean degree d, the sum of the linear correction is zero. -/
 theorem aggregate_support {ι K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -35,5 +51,6 @@ theorem aggregate_support {ι K : Type*} [CommRing K] [LinearOrder K] [IsStrictO
 
 end W121.NeighborhoodSampling
 
+#print axioms W121.NeighborhoodSampling.total_survivors
 #print axioms W121.NeighborhoodSampling.avoiding_subsets
 #print axioms W121.NeighborhoodSampling.aggregate_support
