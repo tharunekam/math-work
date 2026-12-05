@@ -13,6 +13,9 @@ namespace MathFleet.W99.SupplierLedger
 
 open scoped BigOperators
 
+set_option maxRecDepth 20000
+set_option maxHeartbeats 2000000
+
 def stripped : Finset ℕ := {5,7,11,13,19}
 
 /-- Cancel the five fixed prime factors without any approximation. -/
