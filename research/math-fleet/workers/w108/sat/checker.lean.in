@@ -1,0 +1,120 @@
+
+private def decodeRule (w : Nat) : Clause :=
+  rule (w >>> 24)
+    (Fin.ofNat 16 (w >>> 20)) (Fin.ofNat 16 (w >>> 16)) (Fin.ofNat 16 (w >>> 12))
+    (Fin.ofNat 16 (w >>> 8)) (Fin.ofNat 16 (w >>> 4)) (Fin.ofNat 16 w)
+
+private def extendUnit (c s : Clause) : Option Clause :=
+  let r := rem c s
+  if r.1 = 0 ∧ r.2 = 0 then none
+  else if r.2 = 0 ∧ r.1 = pt (bitIndex10 r.1) then some (s.1 ||| pt (bitIndex10 r.1), s.2)
+  else if r.1 = 0 ∧ r.2 = pt (bitIndex10 r.2) then some (s.1, s.2 ||| pt (bitIndex10 r.2))
+  else some s
+
+private theorem extendUnit_sound (v : Nat → Bool) {c s : Clause}
+    (hc : Holds v c) (hs : Extends v s) : OptOk v (extendUnit c s) := by
+  have hr := rem_sound hc hs
+  unfold extendUnit
+  generalize he : rem c s = r at hr ⊢
+  obtain ⟨p,n⟩ := r
+  dsimp only
+  split
+  · rename_i h; obtain ⟨rfl,rfl⟩ := h
+    exact not_holds_empty _ hr
+  · split
+    · rename_i h
+      have heq : (p,n) = (pt (bitIndex10 p), 0) := Prod.ext h.2 h.1
+      have hr' := (congrArg (Holds v) heq).mp hr
+      exact extends_or_pos hs (pos_unit hr')
+    · split
+      · rename_i h
+        have heq : (p,n) = (0, pt (bitIndex10 n)) := Prod.ext h.1 h.2
+        have hr' := (congrArg (Holds v) heq).mp hr
+        exact extends_or_neg hs (neg_unit hr')
+      · exact hs
+
+private theorem swapped_extends {v : Nat → Bool} {c : Clause} (h : ¬ Holds v c) :
+    Extends v (c.2,c.1) := by
+  constructor
+  · intro i hi
+    cases e : v i
+    · exact (h ⟨i, Or.inr ⟨hi,e⟩⟩).elim
+    · rfl
+  · intro i hi
+    cases e : v i
+    · rfl
+    · exact (h ⟨i, Or.inl ⟨hi,e⟩⟩).elim
+
+private def proofHints (original learned : Nat → Clause) (base ci : Nat) :
+    Nat → Nat → Clause → Bool
+  | 0, _, _ => false
+  | fuel + 1, data, s =>
+    let h := data &&& 16383
+    if h = 0 then false else
+    let k := h - 1
+    if k < base + ci then
+      let c := if k < base then original k else learned (k-base)
+      match extendUnit c s with
+      | none => true
+      | some t => proofHints original learned base ci fuel (data >>> 14) t
+    else false
+
+private theorem proofHints_sound {v : Nat → Bool} (original learned : Nat → Clause)
+    (base ci : Nat)
+    (ho : ∀ j, Holds v (original j)) (hl : ∀ j < ci, Holds v (learned j)) :
+    ∀ fuel data s, Extends v s → proofHints original learned base ci fuel data s = true → False := by
+  intro fuel
+  induction fuel with
+  | zero => simp [proofHints]
+  | succ fuel ih =>
+    intro data s hs h; simp only [proofHints] at h
+    split at h
+    · contradiction
+    · split at h
+      · rename_i hlt
+        let k := (data &&& 16383) - 1
+        let c := if k < base then original k else learned (k-base)
+        have hklt : k < base + ci := hlt
+        have hc : Holds v c := by
+          dsimp [c]; split
+          · exact ho _
+          · apply hl; omega
+        have hk := extendUnit_sound v hc hs
+        change (match extendUnit c s with | none => true | some t => proofHints original learned base ci fuel (data >>> 14) t) = true at h
+        cases he : extendUnit c s with
+        | none => rw [he] at hk; exact hk
+        | some t => rw [he] at hk h; exact ih _ t hk h
+      · contradiction
+
+private def checkRows (o l : Nat → Clause) (ht : Nat → Nat) (base fuel : Nat) : Nat → Nat → Bool
+  | 0, _ => true
+  | n+1, i => proofHints o l base i fuel (ht i) ((l i).2,(l i).1) && checkRows o l ht base fuel n (i+1)
+
+private theorem rows_sound {v : Nat → Bool} (o l : Nat → Clause) (ht : Nat → Nat) (base fuel : Nat)
+    (ho : ∀ j, Holds v (o j)) : ∀ n i, (∀ j < i, Holds v (l j)) →
+      checkRows o l ht base fuel n i = true → ∀ j < i+n, Holds v (l j) := by
+  intro n
+  induction n with
+  | zero =>
+    intro i prev _ j hj
+    exact prev j (by omega)
+  | succ n ih =>
+    intro i prev h j hj
+    have hh := Bool.and_eq_true_iff.mp h
+    have hi : Holds v (l i) := by
+      by_contra hnot
+      exact proofHints_sound o l base i ho prev fuel _ _ (swapped_extends hnot) hh.1
+    have prev' : ∀ k < i+1, Holds v (l k) := by
+      intro k hk; rcases Nat.lt_or_eq_of_le (by omega : k ≤ i) with hk | rfl
+      · exact prev k hk
+      · exact hi
+    exact ih (i+1) prev' hh.2 j (by omega)
+
+private def decodeLearn : Nat → Nat → Clause → Clause
+  | 0, _, s => s
+  | k+1, u, s =>
+    if u = 0 then s else
+    let v := ((u &&& 2047) >>> 1) - 1
+    let m := pt v
+    let t := if u &&& 1 = 1 then (s.1 ||| m,s.2) else (s.1,s.2 ||| m)
+    decodeLearn k (u >>> 11) t
