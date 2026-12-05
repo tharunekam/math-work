@@ -1,4 +1,5 @@
 import BoseChosenGenerator
+import CertifiedExactRulers
 import CertifiedQuarticInterval
 import CertifiedQuarticExamples
 import BoseQuarticConstruction
@@ -297,6 +298,10 @@ import CyclicBoundary
 #print axioms W91.BoseChosenGenerator.interval_of_primitive_point
 #print axioms W91.SmallQuarticRulers.seven_le_h_twenty_six
 #print axioms W91.SmallQuarticRulers.h_five_eq_three
+#print axioms W91.CertifiedExactRulers.rulerEleven_spec
+#print axioms W91.CertifiedExactRulers.rulerThirteen_spec
+#print axioms W91.CertifiedExactRulers.eleven_le_h_ninety_three
+#print axioms W91.CertifiedExactRulers.thirteen_le_h_one_hundred_eighteen
 #print axioms W91.CertifiedQuarticInterval.interval_of_checks
 #print axioms W91.CertifiedQuarticInterval.interval_of_prime_row
 #print axioms W91.CertifiedQuarticExamples.order_certificate_eleven
