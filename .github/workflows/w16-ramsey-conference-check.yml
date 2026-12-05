@@ -1,5 +1,6 @@
 name: W16 Ramsey conference bound checks
 on:
+  workflow_dispatch:
   push:
     branches: [research/math-fleet/w16]
     paths:
@@ -9,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: w16-ramsey-conference
+  group: w16-ramsey-conference-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -61,6 +62,9 @@ jobs:
           done
           sha256sum stage/*.lean > results/source.sha256
           cat results/source.sha256
+          for module in Support ConferenceBound ConferenceEquality ConferenceSaturation; do
+            printf 'lean -j1 -DwarningAsError=true --json --root=/src -o /out/%s.olean /src/%s.lean\n' "$module" "$module"
+          done > results/commands.txt
           printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
           cp formal/lake-manifest.json results/
       - name: Compile independent helper modules and audit axioms offline
