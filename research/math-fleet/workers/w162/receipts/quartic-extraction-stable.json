@@ -1,0 +1,33 @@
+{
+  "environment": "Lean 4.36.0 with mathlib, https://live.lean-lang.org",
+  "checks": [
+    {
+      "file": "Quartic.lean",
+      "sha256": "eb5ef5ce017421b9f35cc99b56ce2c66a9c9350e99b7c9bbef2dea4d40f91856",
+      "source": "f852e6f8ff4fb42d3f199a22e8e132004a7c5ccf",
+      "command": "#print axioms RefactorableFC.LjunggrenProof.ljunggren",
+      "errors": 0,
+      "warnings": 0,
+      "information": 1
+    },
+    {
+      "file": "Extraction.lean",
+      "sha256": "49391e69819de72f6853a9291b4793d639737ea534e14bdc8205efc209d61e86",
+      "source": "279a3c3e5065c67e936f9edcf3c39df742a92788",
+      "command": "#print axioms Stormer.extract_gaussian_power",
+      "errors": 0,
+      "warnings": 3,
+      "information": 1,
+      "notes": [
+        "Prime.not_unit is deprecated in the stable project.",
+        "Two linter diagnostics refer to the same unnecessary tactic sequence at line 66."
+      ]
+    }
+  ],
+  "axioms_for_each": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "attribution": "Quartic.lean replays the formalization already supplied in upstream PR #3031; Extraction.lean is this worker's new Gaussian factorization."
+}
