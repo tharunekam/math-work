@@ -37,7 +37,7 @@ private theorem sum3_swap (n : Nat) (f : Bool → Bool → Bool → Nat → Int)
     change sum3 (fun p q r => total n (f p q r)+f p q r n) =
       total n (fun x => sum3 (fun p q r => f p q r x))+sum3 (fun p q r => f p q r n)
     rw [←ih]
-    unfold sum3 bsum
+    dsimp only [sum3,bsum]
     omega
 
 private theorem point : ∀e a b c d : Bool,
@@ -50,7 +50,7 @@ private theorem parity_bound (n : Nat) (a b c d : Nat → Bool) (D : Int)
   have h:=sum3_mono (fun p q r => bound p q r (lastBit e p q r))
   have lhs : sum3 (fun p q r => 16*f p q r)=16*sum3 f := by
     simp only [sum3,bsum,Int.mul_add]
-  have rhs : sum3 (fun _ _ _ => (n:Int)+D)=8*((n:Int)+D) := by unfold sum3 bsum; omega
+  have rhs : sum3 (fun _ _ _ => (n:Int)+D)=8*((n:Int)+D) := by dsimp only [sum3,bsum]; omega
   change sum3 (fun p q r => 16*f p q r)≤sum3 (fun _ _ _ => (n:Int)+D) at h
   rw [lhs,rhs] at h
   have sz : sum3 f=total n (fun x => bit e (parity (a x) (b x) (c x) (d x))) := by
@@ -65,7 +65,7 @@ private theorem parity_bound (n : Nat) (a b c d : Nat → Bool) (D : Int)
 theorem four_bounds_of_cells (n : Nat) (a b c d : Nat → Bool) (D : Int)
     (bound : ∀p q r s, 16*cell n a b c d p q r s≤(n:Int)+D) :
     let h:=total n (fun x => (phase (a x)*phase (b x))*(phase (c x)*phase (d x)))
-    -D≤h ∧ h≤D := by
+    (-D≤h ∧ h≤D) := by
   let f (x : Nat) := parity (a x) (b x) (c x) (d x)
   let z (x : Nat) := (phase (a x)*phase (b x))*(phase (c x)*phase (d x))
   have hp:=parity_bound n a b c d D bound false
