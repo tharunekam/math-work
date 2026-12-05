@@ -19,6 +19,7 @@ def Witness (n : ℕ) (w : Triple) : Prop :=
   w.1.Prime ∧ Odd w.1 ∧ 1 < w.2.1 ∧ 1 < w.2.2 ∧
   (Odd (Nat.fib w.2.1) ∨ Odd (Nat.fib w.2.2)) ∧ total w = n
 
+set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 16000 in
 theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
     ∃ n > B, ∃ W : Finset Triple, K < W.card ∧
@@ -48,8 +49,9 @@ theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
   have point {w : Triple} (hw : w ∈ S) :
       Witness (total w) w ∧ B < w.2.1 ∧ B < w.2.2 ∧
       B < total w ∧ total w ≤ 3*X := by
-    obtain ⟨hp,hs,ht⟩ := (show w.1 ∈ P ∧ w.2.1 ∈ linearIndices N ∧ w.2.2 ∈ squareIndices N by
-      simpa only [S,Finset.mem_product] using hw)
+    change w ∈ P ×ˢ (linearIndices N ×ˢ squareIndices N) at hw
+    obtain ⟨hp,hst⟩ := Finset.mem_product.mp hw
+    obtain ⟨hs,ht⟩ := Finset.mem_product.mp hst
     obtain ⟨hn2,hpr⟩ := Finset.mem_erase.mp hp
     obtain ⟨hpX,hpp⟩ := Nat.mem_primesLE.mp hpr
     obtain ⟨hslo,hshi,hodd⟩ := linear_bounds hs
@@ -92,10 +94,12 @@ theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
     subst q
     obtain ⟨hw,hnw⟩ := Finset.mem_filter.mp hw
     obtain ⟨hz,hnz⟩ := Finset.mem_filter.mp hz
-    obtain ⟨_,hs,ht⟩ := (show p ∈ P ∧ s ∈ linearIndices N ∧ t ∈ squareIndices N by
-      simpa only [S,Finset.mem_product] using hw)
-    obtain ⟨_,hu,hv⟩ := (show p ∈ P ∧ u ∈ linearIndices N ∧ v ∈ squareIndices N by
-      simpa only [S,Finset.mem_product] using hz)
+    change (p,s,t) ∈ P ×ˢ (linearIndices N ×ˢ squareIndices N) at hw
+    change (p,u,v) ∈ P ×ˢ (linearIndices N ×ˢ squareIndices N) at hz
+    obtain ⟨_,hst⟩ := Finset.mem_product.mp hw
+    obtain ⟨_,huv⟩ := Finset.mem_product.mp hz
+    obtain ⟨hs,ht⟩ := Finset.mem_product.mp hst
+    obtain ⟨hu,hv⟩ := Finset.mem_product.mp huv
     have ht1 := (square_bounds ht).1
     have hv1 := (square_bounds hv).1
     have hsum : Nat.fib s+Nat.fib t^2 = Nat.fib u+Nat.fib v^2 := by
