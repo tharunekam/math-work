@@ -1,0 +1,152 @@
+name: W138 official native FTT measured case checks
+on:
+  push:
+    branches: [verification/w138-e107-solver-20261205]
+    paths:
+      - 'verification/w138-e107-solver/native-FTT/index.json'
+permissions:
+  contents: read
+concurrency:
+  group: w138-native-FTT-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    name: Complete native case tree
+    runs-on: ubuntu-22.04
+    timeout-minutes: 340
+    env:
+      CANONICAL: ecd11c4acf562aceeae4a14a0a8af77ff66e0ecb
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Check out the exact submitted source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w138-e107-solver/native-FTT/
+            /verification/w138-e107-solver/fast-stock/
+            /verification/w138-e107-solver/fast-stock/ancestry.tsv
+            /verification/w138-e107-solver/fast-stock/PinAudit.lean
+      - name: Obtain the canonical checker, catalogue and R2.H1 ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Check bytes and canonical prerequisites
+        run: |
+          set -euo pipefail
+          bank=evidence/verification/w138-e107-solver/native-FTT
+          mkdir -p result bundle
+          echo "a867893f9c008e7d30510b92c8862fa2a759707f4f545bf26c685cb0319b23c4  $bank/candidates.zip" | sha256sum -c -
+          unzip -q "$bank/candidates.zip" -d bundle
+          cmp "$bank/index.json" bundle/index.json
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          while IFS=$'\t' read -r blob path; do
+            test "$(git -C canonical rev-parse "HEAD:$path")" = "$blob"
+          done < evidence/verification/w138-e107-solver/fast-stock/ancestry.tsv
+          cp bundle/index.json result/
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > result/package-pins.tsv
+          printf '%s\n' "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" > result/revisions.txt
+          mkdir -p canonical/proofs
+          jq -r '.sources | to_entries[] | [.value,.key] | @tsv' bundle/index.json | while IFS=$'\t' read -r digest file; do
+            test -z "$(git -C canonical ls-tree HEAD -- "$file")"
+            echo "$digest  bundle/$file" | sha256sum -c -
+            cp "bundle/$file" "canonical/$file"
+          done
+          jq -r '.targets[]' bundle/index.json | while read -r file; do
+            label=$(basename "$file" .lean)
+            (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) > "result/$label.lint.json"
+          done
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check each source with the stock offline checker
+        run: |
+          set -euo pipefail
+          toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
+          base="$RUNNER_TEMP/w138-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out}
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w138-lts-rootfs:local >/dev/null
+          jq -r '.targets[]' bundle/index.json | while read -r file; do
+            label=$(basename "$file" .lean)
+            dest="$PWD/result/$label"
+            mkdir -p "$dest"
+            cp "canonical/$file" "$dest/submission.lean"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" > "$dest/command.txt"
+            set +e
+            timeout -k 20 5300 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$dest:/out:rw" \
+              -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w138-lts-rootfs:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              > "$dest/checker.log" 2>&1
+            rc=$?
+            set -e
+            printf '%s\n' "$rc" > "$dest/checker.exit"
+            cat "$dest/checker.log"
+            test "$rc" = 0
+            jq -e --arg f "$file" '.file == $f and .verdict == "accepted" and ((.log // "") | test("warning:"; "i") | not)' "$dest/verdict.json"
+            echo "Accepted $file"
+          done
+      - name: Bind final logs to this Action run
+        if: always()
+        run: |
+          mkdir -p result
+          printf '%s\n' "${{ job.status }}" > result/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
+          (cd result && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Archive the exact checker outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w138-native-FTT-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
