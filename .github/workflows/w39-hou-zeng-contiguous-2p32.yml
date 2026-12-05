@@ -1,0 +1,77 @@
+name: W39 exhaust the next contiguous 2^32 integers
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-hou-zeng-contiguous-2p32.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-2p32/primary.cpp
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-2p32/independent.cpp
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-2p32/audit.py
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-2p32
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        id: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      SHARD: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set the fixed inclusive endpoints and compile both independent programs
+        run: |
+          mkdir -p "results/shard-$SHARD"
+          python3 "$PACKET/audit.py" bounds "$SHARD" >> "$GITHUB_ENV"
+          g++ -O3 -march=native -std=c++20 "$PACKET/primary.cpp" -lcrypto -o "$RUNNER_TEMP/primary"
+          g++ -O3 -march=native -std=c++20 "$PACKET/independent.cpp" -lcrypto -o "$RUNNER_TEMP/independent"
+      - name: Exhaust the contiguous shard by shifted Eratosthenes masks and full fallback
+        run: "$RUNNER_TEMP/primary --lo $LO --hi $HI --output results/shard-$SHARD/primary.jsonl"
+      - name: Check the entire shard with the independent verifier
+        run: "$RUNNER_TEMP/independent --lo $LO --hi $HI --output results/shard-$SHARD/independent.json"
+      - name: Cross-check classifications and certify direct prime samples
+        run: python3 -u "$PACKET/audit.py" shard "$SHARD" "results/shard-$SHARD"
+      - name: Preserve complete or partial shard receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-contig-shard-${{ matrix.id }}-${{ github.run_attempt }}
+          path: results/shard-${{ matrix.id }}/
+          if-no-files-found: warn
+  verify-union:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w39-contig-shard-*-${{ github.run_attempt }}
+          path: downloads
+      - name: Reconcile all inclusive endpoints and both complete results
+        env:
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          mkdir -p aggregate
+          for i in 0 1 2 3 4 5 6 7; do
+            mv "downloads/w39-contig-shard-$i-$ATTEMPT" "aggregate/shard-$i"
+          done
+          python3 -u "$PACKET/audit.py" combine aggregate
+      - name: Preserve combined interval receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-contig-final-${{ github.run_attempt }}
+          path: aggregate/receipt.json
+          if-no-files-found: warn

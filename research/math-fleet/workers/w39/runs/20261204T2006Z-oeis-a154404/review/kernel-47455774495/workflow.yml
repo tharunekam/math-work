@@ -1,0 +1,92 @@
+name: W39 actual head affine replay benchmark
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-ecpp-head-segments.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/segment-benchmark/**
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/ComputedTrace.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/segment-benchmark/
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore and record the pinned runtime
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          mkdir results
+          bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -
+          bash "$bootstrap" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.33.1"
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          { lake env lean --version; git rev-parse HEAD; git -C .lake/packages/mathlib rev-parse HEAD; } | tee ../results/toolchain.log
+      - name: Measure a control and three adjacent windows of the actual scalar
+        timeout-minutes: 17
+        run: |
+          set -euo pipefail
+          src=evidence/research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean
+          cp "$src/ComputedTrace.lean" formal/
+          cp "$src/segment-benchmark/VerifiedSegment.lean" formal/
+          python3 "$src/segment-benchmark/segment.py" "$src/segment-benchmark/head.json" results
+          cp results/{Control,Head8,Head16,Head32}.lean formal/
+          cd formal
+          printf '\n#print axioms Hex.ECPP.replayBits_rep\n' >> VerifiedSegment.lean
+          lake env python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          env = dict(os.environ)
+          env["LEAN_PATH"] = str(Path.cwd()) + os.pathsep + env.get("LEAN_PATH","")
+          out = Path("../results")
+          outcome = {}
+          for name in ("ComputedTrace","VerifiedSegment","Control","Head8","Head16","Head32"):
+              cmd = ["/usr/bin/time","-o",str(out/(name+".time")),"-f","elapsed_seconds=%e user_seconds=%U sys_seconds=%S max_rss_kib=%M","timeout","--kill-after=8s","135s","lean","-o",name+".olean",name+".lean"]
+              p = subprocess.run(cmd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              raw = p.stdout.decode(errors="replace")
+              (out/(name+".log")).write_bytes(p.stdout)
+              wanted = None if name == "ComputedTrace" else ("Hex.ECPP.replayBits_rep" if name == "VerifiedSegment" else "W39TraceBench."+name)
+              okay = p.returncode == 0
+              axioms = []
+              if wanted is not None:
+                  match = re.search("'"+re.escape(wanted)+r"' depends on axioms:\s*\[([^\]]*)\]",raw)
+                  noop = "'"+wanted+"' does not depend on any axioms" in raw
+                  if not match and not noop: okay = False
+                  if match: axioms = [s.strip() for s in match[1].split(",") if s.strip()]
+                  if set(axioms)-{"propext","Classical.choice","Quot.sound"}: okay = False
+              outcome[name] = dict(time=(out/(name+".time")).read_text().strip(),exit_code=p.returncode,passed=okay,axioms=axioms)
+              print(name,outcome[name],raw,flush=True)
+              (out/"timings.json").write_text(json.dumps(outcome,indent=2)+"\n")
+              if name in ("ComputedTrace","VerifiedSegment") and not okay: break
+          if len(outcome)!=6 or not all(x["passed"] for x in outcome.values()): raise SystemExit(1)
+          PY
+      - name: Preserve all sources, per-window timings, raw output, and sizes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-actual-ecpp-head-segments-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn

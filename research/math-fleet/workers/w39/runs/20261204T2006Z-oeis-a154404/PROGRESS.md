@@ -281,3 +281,6 @@ For every fixed odd-target progression with at most 17 distinct odd prime factor
 
 
 A control and three adjacent scalar segments from the real certificate successfully kernel-checked in 3.01–3.20 seconds each on the 6,286-bit modulus. The bounded next run compiles all 197 segments of the root row and assembles primality conditional on the next certificate node. It uses 25 generated Lean files and authenticates the 9,403 supplied inverses.
+
+
+Eight disjoint inclusive shards each cover 2^29 consecutive integers above the OEIS endpoint. Independent C++ implementations generate the legal summands and verify odd primality. Both preserve any exact zero with proper-factor evidence. The union check requires exact endpoints, identical zero lists and complete coverage in both runs. Archive the successful head-segment metrics and draft a separate Lean bridge from the explicit 6,286-bit summand to the registered counting function.
