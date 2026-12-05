@@ -7,16 +7,22 @@ permissions:
   contents: read
 jobs:
   audit:
-    runs-on: ubuntu-24.04-arm
+    runs-on: windows-2025
     timeout-minutes: 22
     steps:
+      - name: Preserve canonical source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w843/operations
       - name: Verify each canonical Git blob and read the current publication indices
-        run: python3 -I research/math-fleet/workers/w843/operations/canonical_family.py
+        shell: pwsh
+        run: |
+          python -I research/math-fleet/workers/w843/operations/canonical_family.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -29,6 +29,16 @@ def save(name,data):
     (RESULT/name).write_text(json.dumps(data,indent=2,sort_keys=True)+"\n")
 
 
+def log_summary(value):
+    if isinstance(value, str) and len(value) > 512:
+        return {"characters": len(value), "sha256": hashlib.sha256(value.encode()).hexdigest()}
+    if isinstance(value, dict):
+        return {key: log_summary(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return {"count": len(value), "first": [log_summary(item) for item in value[:12]]}
+    return value
+
+
 def main():
     subprocess.run(["git","clone","--depth=1","--single-branch","--branch","main","--filter=blob:none",
         "--no-checkout","https://github.com/lefttosolve2/open-math-agents.git",str(ROOT)],check=True,timeout=240)
@@ -82,6 +92,10 @@ def main():
     save("signed-publication.json",{"observed":stamp(),"head":head,"paths":paths,"upstream":{p:entries.get(p) for p in paths},
         "path_indices":pending,"already_signed_packet":packet})
     for name,rec in pending.items():print(name,"indexed",len(rec.get("earliest",{})),"curl",rec.get("curl_exit",0),flush=True)
+    print("PUBLICATION_RESPONSES_BEGIN", flush=True)
+    print(json.dumps(log_summary({"canonical":head,"upstream":{p:entries.get(p) for p in paths},
+        "path_indices":pending,"signed_packet":packet}), sort_keys=True), flush=True)
+    print("PUBLICATION_RESPONSES_END", flush=True)
 
 
 if __name__=="__main__":
