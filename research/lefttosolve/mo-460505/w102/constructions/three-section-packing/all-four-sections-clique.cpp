@@ -11,5 +11,5 @@ bool test(vector<U> f,int need){assert(f.size()<=130);adj.assign(f.size(),0);for
 vector<U> caps;
 void enumerate(U s,int pos){caps.push_back(s);for(int j=pos;j<40;j++){U t=1ULL<<j;if(s&t)continue;bool ok=true;for(U l:lines)if((l&t)&&pc(l&s)>=2){ok=false;break;}if(ok)enumerate(s|t,j+1);}}
 int main(){for(int i=1;i<81;i++)if(proj(v(i))==i){ix[i]=pts.size();pts.push_back(i);}assert(pts.size()==40);all=(1ULL<<40)-1;set<U> ls;for(int a:pts)for(int b:pts)if(a<b)ls.insert(span(a,b));for(U l:ls){lines.push_back(l);if(l<1ULL<<13)inside.push_back(l);else outside.push_back(l);}assert(inside.size()==13&&outside.size()==117);
-U base=B(1)|B(3)|B(9)|B(27);enumerate(base,0);map<pair<int,int>,int> count;for(U cap:caps){int n=pc(cap);assert(n<=10);vector<U> fs;for(U l:lines)fs.push_back(l&~cap);int k=15;while(k>=13&&!test(fs,k))--k;count[{n,k}]++;}for(auto [x,c]:count)cout<<x.first<<" "<<x.second<<" "<<c<<endl;cerr<<"clique nodes "<<nodes<<endl;
+U base=B(1)|B(3)|B(9)|B(27);enumerate(base,0);map<pair<int,int>,int> count;for(U cap:caps){int n=pc(cap);assert(n<=10);vector<U> fs;for(U l:lines)fs.push_back(l&~cap);int k=15;while(k>=14&&!test(fs,k))--k;count[{n,k}]++;}for(auto [x,c]:count)cout<<x.first<<" "<<x.second<<" "<<c<<endl;cerr<<"clique nodes "<<nodes<<endl;
 }
