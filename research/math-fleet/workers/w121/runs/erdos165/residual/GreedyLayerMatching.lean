@@ -12,7 +12,7 @@ def Independent (E : V → V → Prop) (S : Finset V) : Prop :=
 structure CoveringMatching (E : V → V → Prop) (B A : Finset V) where
   toFun : ↥B → ↥A
   injective : Function.Injective toFun
-  edge : ∀ x, E (x : V) (toFun x : V)
+  edge : ∀ (x : ↥B), E (x : V) (toFun x : V)
 
 /-- Hall's theorem within an induced residual vertex set. Every independent
 set disjoint from a maximum set in that residual admits a covering matching
@@ -84,7 +84,7 @@ theorem greedy_triple (E : V → V → Prop) {W A B C : Finset V}
     (hmaxA : ∀ J ⊆ W, Independent E J → J.card ≤ A.card)
     (hmaxB : ∀ J ⊆ W \ A, Independent E J → J.card ≤ B.card) :
     ∃ (f : CoveringMatching E B A) (g : CoveringMatching E C A)
-      (h : CoveringMatching E C B), ∀ x, f.toFun (h.toFun x) ≠ g.toFun x := by
+      (h : CoveringMatching E C B), ∀ (x : ↥C), f.toFun (h.toFun x) ≠ g.toFun x := by
   classical
   have hBW : B ⊆ W := hB.trans Finset.sdiff_subset
   have hCW : C ⊆ W := hC.trans Finset.sdiff_subset
