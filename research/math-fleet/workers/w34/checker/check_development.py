@@ -13,6 +13,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import urllib.request
 from threading import Lock
 
 LOG_LOCK = Lock()
@@ -22,6 +24,17 @@ PREFIX = Path("research/math-fleet/workers/w34/runs")
 FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MANIFEST = "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
 LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+
+
+LOWER_BRIDGE = "W34VerifiedLowerBridge"
+LOWER_MODULE = "W34CanonicalLower"
+LOWER_REV = "376d9f4680c31697433c5452c268a9c3feadc85c"
+LOWER_PATH = "proofs/Erdos241.erdos_241.variants.lower_bound.lean"
+LOWER_BLOB = "38dbff67cd4b942e4701b62ae5c4d418c9a4eeed"
+LOWER_SHA256 = "fbec7c51522446809f272bad714e65466ba1d1b089cc294a6b115bee62a2e33a"
+LOWER_BYTES = 152967
+LOWER_URL = ("https://raw.githubusercontent.com/lefttosolve2/open-math-agents/"
+             + LOWER_REV + "/" + LOWER_PATH)
 
 def require(ok, message):
     if not ok:
@@ -93,6 +106,66 @@ def audit(raw, declarations):
         result[decl] = sorted(used)
     return result
 
+
+def fetch_canonical_lower():
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(LOWER_URL, timeout=60) as response:
+                return response.read(LOWER_BYTES + 1)
+        except urllib.error.HTTPError as error:
+            if attempt == 2 or (error.code != 429 and error.code < 500):
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
+
+def build_canonical_lower(work, formal, env, out, receipt, names):
+    folder = out / "prerequisite-canonical-lower"
+    folder.mkdir()
+    entry = {"module": LOWER_MODULE, "theorem": "OMA.solution",
+             "repository": "lefttosolve2/open-math-agents", "commit": LOWER_REV,
+             "path": LOWER_PATH, "url": LOWER_URL, "git_blob": LOWER_BLOB,
+             "sha256": LOWER_SHA256, "bytes": LOWER_BYTES, "status": "failed"}
+    receipt.setdefault("prerequisites", []).append(entry)
+    save(out / "development-receipt.json", receipt)
+    source = work / (LOWER_MODULE + ".lean")
+    compiled = source.with_suffix(".olean")
+    check = work / "W34CanonicalLowerAudit.lean"
+    owns_outputs = False
+    try:
+        require(LOWER_MODULE not in names and "W34CanonicalLowerAudit" not in names,
+                "reserved canonical dependency module name")
+        require(not source.exists() and not compiled.exists() and not check.exists(),
+                "canonical dependency work path already occupied")
+        data = fetch_canonical_lower()
+        require(len(data) == LOWER_BYTES and sha(data) == LOWER_SHA256,
+                "canonical lower proof length or SHA-256 mismatch")
+        header = ("blob " + str(len(data)) + "\0").encode()
+        require(hashlib.sha1(header + data).hexdigest() == LOWER_BLOB,
+                "canonical lower proof Git blob mismatch")
+        source.write_bytes(data)
+        owns_outputs = True
+        invoke(["lean", "--root=" + str(work), "-o", str(compiled), str(source)],
+               formal, env, folder, "compile", 1800)
+        entry["compile_exit"] = 0
+        require(compiled.is_file(), "missing canonical lower proof object")
+        check.write_text("import " + LOWER_MODULE + "\n\n#print axioms OMA.solution\n")
+        shutil.copyfile(check, folder / "AxiomAudit.lean")
+        raw = invoke(["lean", "--root=" + str(work), str(check)],
+                     formal, env, folder, "axioms", 900)
+        entry["axioms"] = audit(raw, ["OMA.solution"])
+        entry["audit_exit"] = 0
+        entry["olean_sha256"] = sha(compiled.read_bytes())
+        entry["status"] = "built"
+    except Exception as error:
+        entry["error"] = str(error)
+        if owns_outputs:
+            compiled.unlink(missing_ok=True)
+    save(folder / "reference.json", entry)
+    save(out / "development-receipt.json", receipt)
+    return entry
+
 def audit_module(index, spec, row, folder, work, formal, env, timeout):
     if row.get("compile_exit") != 0:
         return row
@@ -111,7 +184,7 @@ def audit_module(index, spec, row, folder, work, formal, env, timeout):
         row["error"] = str(error)
     return row
 
-def check_modules(copied, work, formal, env, out, timeout, receipt):
+def check_modules(copied, work, formal, env, out, timeout, receipt, blocked=None):
     def record(future):
         receipt["modules"].append(future.result())
         save(out / "development-receipt.json", receipt)
@@ -126,6 +199,8 @@ def check_modules(copied, work, formal, env, out, timeout, receipt):
             folder = out / ("module-" + str(i))
             folder.mkdir()
             try:
+                if blocked and spec["module"] in blocked:
+                    raise ValueError(blocked[spec["module"]])
                 invoke(["lean", "--root=" + str(work), "-o", str(local.with_suffix(".olean")), str(local)],
                        formal, env, folder, "compile", timeout)
                 row["compile_exit"] = 0
@@ -173,7 +248,8 @@ def main():
         env = {k: v for k, v in os.environ.items()
                if not k.startswith(("OMA_", "GH_", "GITHUB_", "ACTIONS_"))
                and k not in {"GIT_ASKPASS", "SSH_ASKPASS"}}
-        if any(spec.get("module") == "W34UpstreamBridge" for spec in specs):
+        needs_lower = any(spec.get("module") == LOWER_BRIDGE for spec in specs)
+        if needs_lower or any(spec.get("module") == "W34UpstreamBridge" for spec in specs):
             prerequisite = out / "prerequisite-erdos241"
             prerequisite.mkdir()
             source_rel = Path("FormalConjectures/ErdosProblems/241.lean")
@@ -220,7 +296,12 @@ def main():
                 archive.parent.mkdir(parents=True, exist_ok=True)
                 archive.write_bytes(raw)
                 copied.append((spec, local))
-            check_modules(copied, work, formal, env, out, timeout, receipt)
+            blocked = {}
+            if needs_lower:
+                entry = build_canonical_lower(work, formal, env, out, receipt, names)
+                if entry["status"] != "built":
+                    blocked[LOWER_BRIDGE] = "canonical lower prerequisite failed: " + entry["error"]
+            check_modules(copied, work, formal, env, out, timeout, receipt, blocked)
             require(snapshot(formal) == before, "runtime changed during compilation")
             require(all(r["status"] == "compiled_and_audited" for r in receipt["modules"]),
                     "one or more research modules failed")
