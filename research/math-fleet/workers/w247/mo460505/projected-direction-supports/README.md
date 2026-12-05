@@ -33,4 +33,19 @@ In every rooted STS(13), at most two direction triples carry opposite lines. Eac
 
 The six ray pairs are fixed and labeled. A transverse line chooses one of 20 triples of rays and one of eight sign assignments, giving 160 candidates. The 60 pairs of physical points on different rays must each appear exactly once. The verifier branches on an uncovered physical pair with the fewest available candidates and tests each candidate containing it. Choosing a row removes every row sharing a covered physical pair. Thus the branches are exhaustive and disjoint, and each depth-20 leaf gives exactly one completion. The 115,200 leaves, covering all 1,070,567 visited nodes including dead ends, produce the displayed table. Reproduce directly using Node.js with `node rooted_sts13.js`. No external data or packages are required.
 
-If T is the number of doubled supports, the incidence count gives 10T ≤ 143 × 2 × 12 = 3,432. Thus T ≤ 343. With 1,320 exterior planes and multiplicities one or two, there are **at least 977 distinct 13-direction supports**. At least 634 of these must have multiplicity one. The pair and triple weights, 0/1/3 root-block intersection rule, and at-most-nine intersection between different supports give simultaneous restrictions. None establishes the existence or impossibility of the full plane space.
+If T is the number of doubled supports, the incidence count gives 10T ≤ 143 × 2 × 12 = 3,432. Thus T ≤ 343. With 1,320 exterior planes and multiplicities one or two, there are **at least 977 distinct 13-direction supports**. At least 634 of these must have multiplicity one. The pair and triple weights, 0/1/3 root-block intersection rule, and at-most-nine intersection between different supports give simultaneous restrictions. The local inequality m ≤ 2 has an elementary check. In the multiset of the 20 transverse triples of directions, a fixed ray appears ten times and a fixed ray pair appears four times. For a three-ray set U, inclusion-exclusion gives m(Uᶜ) = 20 − 30 + 12 − m(U) = 2 − m(U).
+
+## Choosing the root gives at least 1,188 supports
+
+Reroot each completed physical STS at all 13 of its points. In each case, the involution on the other twelve points sends v to the unique third point on the line from the new root to v. For each of the twenty lines avoiding the root, test whether its three involution images form a line. Divide the count by two, since the involution exchanges the two lines of an opposite pair.
+
+| Points having 0 opposite pairs | Points having 1 | Points having 2 | Completions in the fixed labeling |
+| ---: | ---: | ---: | ---: |
+| 6 | 4 | 3 | 99,840 |
+| 13 | 0 | 0 | 15,360 |
+
+Thus a whole physical plane has either ten opposite pairs summed over its possible roots or zero. This conclusion applies to every plane because any STS(13) can be labeled with root and rays as in the enumeration. Let N denote the number of the 1,463 physical planes having ten. For a point O let T(O) denote its number of doubled exterior supports. Sum the preceding inequality over all 133 possible roots. Each physical plane of the first kind contributes at most 12 × 10 on the right-hand side, giving
+
+**Σ_O T(O) ≤ 12N ≤ 17,556.**
+
+Some root has at most 132 doubled supports and hence at least **1,188 distinct supports**, including at least 1,056 of multiplicity one. In fact the mean number of distinct supports is at least 1,320 − 12N/133. If N = 0, the 1,320 supports are all distinct at every root. The verifier computes both tables from the explicit line sets. These are necessary conditions for existence of the full space.
