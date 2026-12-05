@@ -2,7 +2,7 @@ name: W102 native host arc consistency kernel
 on:
   push:
     branches: ['research/math-fleet/w102']
-    paths: ['research/lefttosolve/mo-460505/w102/kernel-requests/native-host-arc-v1.json']
+    paths: ['research/lefttosolve/mo-460505/w102/kernel-requests/native-host-arc-v2.json']
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
       - name: Check out sources at the exact proof commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: b355d9d0496b13ceced9be8b35b913d4a29e2721
+          ref: 809bf7014079d9bc8092cdb6ad4ac8e0efc30da8
           persist-credentials: false
           sparse-checkout: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap
       - name: Identify the original Git blob
@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p stage receipts
-          test "$(git rev-parse HEAD)" = b355d9d0496b13ceced9be8b35b913d4a29e2721
+          test "$(git rev-parse HEAD)" = 809bf7014079d9bc8092cdb6ad4ac8e0efc30da8
           echo "source_commit=$(git rev-parse HEAD)" | tee receipts/source-identity.txt
           echo "trigger=$GITHUB_SHA run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT" | tee -a receipts/source-identity.txt
           while read -r module expected; do
@@ -33,7 +33,7 @@ jobs:
             cmp "$p" "stage/$module.lean"
             echo "$module $actual" | tee -a receipts/source-identity.txt
           done <<'BLOBS'
-          NativeHostArc ea159616511f66d102ccd4f6690b7719b6ee8613
+          NativeHostArc 775c2abb34228162e34d71e9863382c7dfeb1fa0
           BLOBS
           sha256sum stage/*.lean | tee receipts/source-sha256.txt
           python3 - <<'PY'
