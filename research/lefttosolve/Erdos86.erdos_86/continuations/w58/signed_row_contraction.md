@@ -6,22 +6,17 @@ Let \(K_n\) be the convex hull of the pairs \((p,s)\) arising from square-free s
 
 ## Replacing entire coordinate rows
 
-Fix an individual square-free graph \(G\) and \(0\le t\le1\). Independently for each coordinate \(i\), keep its entire edge row with probability \(t\). Otherwise draw a fair bit \(b_i\) and put in the \(i\)-edge at \(x\) exactly when \(\sum_{j\ne i}x_j\equiv b_i\pmod2\). Both endpoints give the same answer. Any square using a replaced direction misses one of the two edges parallel to that direction, since the transverse flip reverses the parity used by the row. A square whose two directions were kept retains its old sides. Every outcome is therefore square-free.
+Fix an individual square-free graph \(G\) and \(0\le t\le1\). Independently for each coordinate \(i\), keep its entire edge row with probability \(t\). Otherwise put in the \(i\)-edge at \(x\) exactly when \(\sum_{j\ne i}x_j\equiv b_i\pmod2\), where the phase \(b_i\) can be any fixed bit. Both endpoints give the same answer. A square using a replaced direction has **exactly one** of its edges in that direction, since the transverse flip reverses the row parity. Such a square contains neither zero edges, nor exactly two opposite edges, nor all four edges. Squares whose directions are both kept retain their old sides. Every outcome is therefore square-free.
 
-Write \(X_i(x)\in\{-1,1\}\) for the sign of the old \(i\)-edge at \(x\), with retained edges positive, and \(X'_i(x)\) for its replacement. At each fixed vertex,
+Write \(v\) and \(o\) for the fractions of empty and opposite-edge squares, so \(s=v-o\). Each replaced row occupies exactly half its edges. Each empty or opposite-edge square survives with probability \(t^2\), and no new square of either type appears. The exact expected statistics are therefore
 \[
- \mathbb E X'_i(x)=tX_i(x),\qquad
- \mathbb E[X'_i(x)X'_j(x)]=t^2 X_i(x)X_j(x)\quad (i\ne j).
+ (p,v,o)\longmapsto\bigl(\tfrac12+t(p-\tfrac12),\ t^2v,\ t^2o\bigr).
 \]
-The second identity uses the independent choices of the two directions. The uniform rooted means of \(X_i(x)\) and \(X_i(x)X_j(x)\) for distinct axes are \(2p-1\) and \(s\), respectively. For the latter identity, the sum of the four corner products of a square with signs \(a,b,c,d\) in cyclic order is \((a+c)(b+d)\). This is four on an empty square, minus four on a square with two opposite edges, and zero on every other square-free pattern. Hence the new pair has mean
-\[
- T_t(p,s)=\left(\tfrac12+t(p-\tfrac12),\ t^2s\right).
-\]
-It belongs to \(K_n\). The map \(T_t\) is affine in the two statistics, so \(T_tK_n\subseteq K_n\) and \(T_tK\subseteq K\). At \(t=0\) the new pair is \((1/2,0)\) even before averaging: each row occupies half its edges and each square has two adjacent edges.
+This does not require randomness in the parity phases. Uniformly retaining exactly \(k\) directions instead gives the same formula with respective multipliers \(k/n\) and \(k(k-1)/(n(n-1))\). In particular, the map \(T_t(p,s)=(1/2+t(p-1/2),t^2s)\) sends each graph point into \(K_n\). It is affine in the two input statistics, so \(T_tK_n\subseteq K_n\) and \(T_tK\subseteq K\). At \(t=0\) the pair is \((1/2,0)\) even before averaging. Every square then has two adjacent edges.
 
-Limits of individual graphs also admit this operation directly. Changing the random choice for one entire direction changes \(p\) by at most \(1/n\). It affects only the \(2/n\) fraction of squares using that direction, with a change of at most two in each signed score. The bounded-differences inequality and a union bound show that the probability of an error exceeding \(a>0\) in either coordinate is at most
+Limits of individual graphs also admit this operation directly. Changing the random choice for one entire direction changes \(p\) by at most \(1/n\). It affects only the \(2/n\) fraction of squares using that direction, and on each of them the signed score changes between its original value and zero. The change in \(s\) is at most \(2/n\). The bounded-differences inequality and a union bound show that the probability of an error exceeding \(a>0\) in either coordinate is at most
 \[
- 2e^{-2na^2}+2e^{-na^2/8}.
+ 2e^{-2na^2}+2e^{-na^2/2}.
 \]
 For instance, taking \(a=n^{-1/3}\) realizes the transformed limit by individual graphs. This estimate is uniform in the original graph and the choice of \(t\).
 
@@ -40,6 +35,8 @@ For \(\delta>0\), completing the square gives \(\lambda(\delta-\lambda s)\le\del
  \lim_{\lambda\to\infty}\lambda(L(\lambda)-1/2)=C.
 \]
 For *every* fixed positive price, an original point with \(\delta>0\) can be contracted by any sufficiently small positive \(t\) so that \(t\delta>\lambda t^2s\). This proves the single-price criterion. Conversely when \(p_*=1/2\) every feasible point has \(p\le1/2\), \(s\ge0\), and \((1/2,0)\) attains the maximum for every price. In particular an estimate \(L(\lambda)-1/2=o(1/\lambda)\) along just one unbounded price sequence would suffice to prove the Erdős conjecture.
+
+The same single-price test works with the nonnegative empty-square fraction alone. Define \(V(\lambda)=\max(p-\lambda v)\) on the limiting feasible set of \((p,v)\), obtained by the same nested-facet construction. Its maximum density is also \(p_*\). A superhalf point contracts to one with \(t\delta-\lambda t^2v>0\) for sufficiently small \(t>0\). Conversely, if \(p_*=1/2\), \(v\ge0\) and the parity construction attains \(V(\lambda)=1/2\). Thus one dimension-uniform asymptotic inequality \(p\le1/2+\lambda v\) for a finite positive constant \(\lambda\) would settle the conjecture.
 
 ## Curvature of the lower boundary
 

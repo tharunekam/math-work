@@ -1,4 +1,4 @@
-"""Check the exact two signed expectations by enumerating coordinate replacements."""
+"""Check the exact density, vacancy and opposite-square expectations by enumerating coordinate replacements."""
 from itertools import combinations, product
 
 
@@ -17,14 +17,15 @@ def replay(n):
                               bits[v, v+b] | bits[v+a, v+a+b]))
     measured = {}
     for mask in range(1 << edge_count):
-        signed = 0
+        empty = opposite = 0
         for x, y in faces:
             local = mask & (x | y)
             if local == (x | y):
                 break
-            signed += (local == 0) - (local == x or local == y)
+            empty += local == 0
+            opposite += local == x or local == y
         else:
-            measured[mask] = (2*mask.bit_count()-edge_count, signed)
+            measured[mask] = (2*mask.bit_count()-edge_count, empty, opposite)
     assert len(measured) == {2: 15, 3: 2902}[n]
 
     protected = [
@@ -37,19 +38,24 @@ def replay(n):
     # Choice 0 keeps the row; choices 1 and 2 insert its two parity patterns.
     weights = [[(2*a)**c.count(0) * (b-a)**(n-c.count(0))
                 for c in choices] for a, b in parameters]
-    for mask, (edge_bias, signed) in measured.items():
+    for mask, (edge_bias, empty, opposite) in measured.items():
         rows = [[mask & (row_mask << (i*width)), *protected[i]] for i in range(n)]
         outcomes = [measured[sum(rows[i][c[i]] for i in range(n))] for c in choices]
+        by_kept = {}
+        for c, outcome in zip(choices, outcomes):
+            kept = tuple(i for i in range(n) if c[i] == 0)
+            assert by_kept.setdefault(kept, outcome) == outcome
         for (a, b), coeffs in zip(parameters, weights):
             total = (2*b)**n
             assert sum(coeffs) == total
-            bias_sum = sum(w*bias for w,(bias,_) in zip(coeffs,outcomes))
-            square_sum = sum(w*score for w,(_,score) in zip(coeffs,outcomes))
+            bias_sum = sum(w*y[0] for w,y in zip(coeffs,outcomes))
             assert b*bias_sum == a*total*edge_bias
-            assert b*b*square_sum == a*a*total*signed
+            for j, score in ((1, empty), (2, opposite)):
+                weighted = sum(w*y[j] for w,y in zip(coeffs,outcomes))
+                assert b*b*weighted == a*a*total*score
     print(f"Q{n}: {len(measured)} square-free inputs, {len(choices)} row assignments each, "
           f"{len(measured)*len(choices)} outputs checked, "
-          f"{len(parameters)} exact expectation pairs per input")
+          f"{len(parameters)} exact expectation triples per input")
 
 
 if __name__ == "__main__":
