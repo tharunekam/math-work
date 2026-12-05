@@ -31,6 +31,12 @@ entries = [
      "reductions/oeis-a401119.R1.lean", "OMA.R_oeis_a401119_R1_H4_R1.main", "OMA.R_oeis_a401119_R1.H4"),
     ("StandalonePositive.lean", "proofs/oeis-a401119.R1.H4.R1.H1.lean",
      "reductions/oeis-a401119.R1.H4.R1.lean", "OMA.solution", "OMA.R_oeis_a401119_R1_H4_R1.H1")]
+entries.extend([
+    ("OMAReductions/R_oeis_a401119_R1_H4_R1_H2_R1.lean", "reductions/oeis-a401119.R1.H4.R1.H2.R1.lean",
+     "reductions/oeis-a401119.R1.H4.R1.lean", "OMA.R_oeis_a401119_R1_H4_R1_H2_R1.main", "OMA.R_oeis_a401119_R1_H4_R1.H2"),
+    ("StandaloneRunGcd.lean", "proofs/oeis-a401119.R1.H4.R1.H2.R1.H1.lean",
+     "reductions/oeis-a401119.R1.H4.R1.H2.R1.lean", "OMA.solution", "OMA.R_oeis_a401119_R1_H4_R1_H2_R1.H1"),
+])
 for src, rel, prerequisite, theorem, target in entries:
     dest = checker / rel
     dest.parent.mkdir(exist_ok=True)
