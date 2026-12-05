@@ -78,7 +78,7 @@ theorem copy_high_loop (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) 
   · have large : 32<s.natReg 7 := by omega
     obtain ⟨u,first,upc,dec,zero,one,cut,B,copy⟩ := copy_high_step tour w o limit s pc setup large
     have usetup : HighSetup u :=
-      ⟨zero,one,cut,B ▸ setup.2.2.2.1,by rw [dec,B]; exact Nat.le_trans (Nat.sub_le ..) setup.2.2.2.2⟩
+      ⟨zero,one,cut,by rw [B]; exact setup.2.2.2.1,by rw [dec,B]; exact Nat.le_trans (Nat.sub_le ..) setup.2.2.2.2⟩
     obtain ⟨k,kbound,t,rest,hpc,zeroT,baseT,post⟩ := copy_high_loop tour w o limit u upc usetup
     refine ⟨6+k,by omega,t,first.trans rest,hpc,zeroT,baseT.trans B,?_⟩
     intro r hr
@@ -92,7 +92,8 @@ theorem copy_high_loop (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) 
     · rw [if_neg before,copy r hr]
       by_cases last : r=s.natReg 7-1
       · subst r
-        simp [large]
+        have lt : s.natReg 7-1<s.natReg 7 := by omega
+        simp [lt]
       · have ge : ¬ r<s.natReg 7 := by omega
         simp [last,ge]
 termination_by s.natReg 7
@@ -103,7 +104,7 @@ theorem copy_to_halt (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (l
     ∃ k ≤ 6*s.natReg 7+98, ∃ t, W254.Exec (program tour) w o limit k s t ∧ t.pc=217 ∧
       ∀ i, i<s.natReg 7 → t.natReg i=s.natReg (s.natReg 5+i) := by
   obtain ⟨k,hk,u,first,upc,zero,B,stable⟩ := copy_high_loop tour w o limit s pc setup
-  obtain ⟨t,second,halt,low,high⟩ := CopyLow.copy_low tour u w o limit upc zero (B ▸ setup.2.2.2.1)
+  obtain ⟨t,second,halt,low,high⟩ := CopyLow.copy_low tour u w o limit upc zero (by rw [B]; exact setup.2.2.2.1)
   refine ⟨k+97,by omega,t,first.trans second,halt,?_⟩
   intro i hi
   by_cases lt : i<32
