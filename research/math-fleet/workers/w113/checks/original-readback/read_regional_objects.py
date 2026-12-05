@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import tarfile
@@ -60,6 +61,19 @@ def copy_hash(source, dest):
     return length, hashed.hexdigest()
 
 
+def original_url(metadata):
+    reference_file = os.environ.get("W113_AUTHENTICATED_ZIP_URLS")
+    original = f'https://nightly.link/tharunekam/math-work/actions/artifacts/{int(metadata["id"])}.zip'
+    if not reference_file:
+        return original
+    from urllib.parse import urlsplit
+    entry = json.loads(Path(reference_file).read_bytes())[str(metadata["id"])]
+    assert entry["bytes"] == metadata["size_in_bytes"] and entry["digest"] == metadata["digest"]
+    locator = urlsplit(entry["url"])
+    assert locator.scheme == "https" and (locator.hostname or "").endswith(".oaiusercontent.com")
+    return entry["url"]
+
+
 def download_exact(metadata, destination, chunk_size=8 * 1024 * 1024):
     """Read bounded explicit ranges and verify one digest across all original ZIP bytes."""
     from concurrent.futures import ThreadPoolExecutor
@@ -67,8 +81,15 @@ def download_exact(metadata, destination, chunk_size=8 * 1024 * 1024):
     from time import sleep
     from urllib.parse import urlsplit
 
-    origin = f'https://nightly.link/tharunekam/math-work/actions/artifacts/{int(metadata["id"])}.zip'
+    origin = original_url(metadata)
     size = metadata["size_in_bytes"]
+    if os.environ.get("W113_AUTHENTICATED_ZIP_URLS"):
+        request = Request(origin, headers={"User-Agent": "W113 registered original object readback"})
+        with urlopen(request, timeout=80) as response, destination.open("wb") as target:
+            count, digest = copy_hash(response, target)
+        if count != size or "sha256:" + digest != metadata["digest"]:
+            raise ValueError("Authenticated original ZIP differs from its registered raw bytes")
+        return
 
     def get_range(start, address):
         stop = min(size, start + chunk_size)

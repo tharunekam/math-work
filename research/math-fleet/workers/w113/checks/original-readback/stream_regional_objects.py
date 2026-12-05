@@ -15,7 +15,7 @@ from http.client import IncompleteRead
 import zipfile
 import zlib
 
-from read_regional_objects import RUNS, inspect
+from read_regional_objects import RUNS, inspect, original_url
 
 BLOCK = 4 * 1024 * 1024
 
@@ -23,7 +23,7 @@ BLOCK = 4 * 1024 * 1024
 class OriginalArtifact:
     def __init__(self, artifact):
         self.size = artifact["size_in_bytes"]
-        self.origin = f'https://nightly.link/tharunekam/math-work/actions/artifacts/{int(artifact["id"])}.zip'
+        self.origin = original_url(artifact)
         self.storage = self.origin
 
     def read(self, start, stop):
