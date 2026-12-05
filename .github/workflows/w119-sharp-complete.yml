@@ -5,6 +5,9 @@ on:
     paths:
       - research/math-fleet/workers/w119/a093811-tail/SharpAnalytic.lean
       - research/math-fleet/workers/w119/a093811-tail/SharpFinal.lean
+      - research/math-fleet/workers/w119/a093811-tail/verification/assemble_strict.py
+      - research/math-fleet/workers/w119/a093811-tail/UniformBound.lean
+      - research/math-fleet/workers/w119/a093811-tail/ResidualByCard.lean
       - research/math-fleet/workers/w119/a093811-tail/quotient-blocks/verify.py
       - research/math-fleet/workers/w119/a093811-tail/quotient-blocks/HeadSegments.lean
       - .github/workflows/w119-sharp-complete.yml
@@ -89,10 +92,12 @@ jobs:
           results="$GITHUB_WORKSPACE/results"
           echo "adbf2c2493541e210de2984f0b17cabbcb0bb6f2344def677df8a73b7cb4ba26  $parent" | sha256sum -c
           cd formal
-          { echo 'import Mathlib'; echo 'import SharpHeads'; sed -n '2,/^theorem OMA.solution/{/^theorem OMA.solution/!p;}' "$parent"; sed '/^private def threeCap/,$d' "$dir/UniformBound.lean"; echo 'end OMA.A093811Tail'; cat "$dir/SharpAnalytic.lean" "$dir/SharpFinal.lean"; } > SharpCheck.lean
+          python "$dir/verification/assemble_strict.py" "$parent" "$dir" SharpCheck.lean
           sha256sum "$RUNNER_TEMP/three-digit/SharpHeads.lean" SharpCheck.lean "$dir/SharpAnalytic.lean" | tee "$results/inputs.sha256"
           cp SharpCheck.lean "$results/"
-          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP/three-digit:$LEAN_PATH"; lean SharpCheck.lean' 2>&1 | tee "$results/kernel.log"
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP/three-digit:$LEAN_PATH"; lean -j1 -DwarningAsError=true SharpCheck.lean' 2>&1 | tee "$results/kernel.log"
+          grep -F 'A093811Tail.uniform_earlier' "$results/kernel.log"
+          grep -F 'A093811Tail.residualByDivisorCount' "$results/kernel.log"
           grep -F 'A093811Tail.sharp_earlier' "$results/kernel.log"
           if grep -F 'sorryAx' "$results/kernel.log"; then exit 1; fi
       - name: Retain original inputs and diagnostics
