@@ -1,0 +1,144 @@
+name: W108 Erdős 107 finite step
+on:
+  push:
+    branches: [research/math-fleet/w108]
+    paths:
+      - .github/workflows/w108-check.yml
+      - research/math-fleet/workers/w108/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1.lean
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w108-official-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROBLEM: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1
+  CHECKER_REF: a7cdb5caaf892ade47caeb4941cbd76b3630953e
+  FC_REF: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB_REF: 0df444a360eaa60ab8c11dca51a86af692955474
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w108/proofs/
+      - name: Check out the official checker and reduction ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CHECKER_REF }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.lean
+      - name: Check out the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC_REF }}
+          path: formal
+          persist-credentials: false
+      - name: Verify pins and static gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results checker/proofs
+          proof="proofs/$PROBLEM.lean"
+          cp "worker/research/math-fleet/workers/w108/$proof" "checker/$proof"
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_REF"
+          test "$(git -C formal rev-parse HEAD)" = "$FC_REF"
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          catalog = json.loads(Path("checker/data/catalog.json").read_text())
+          assert catalog["meta"]["upstreamCommit"] == os.environ["FC_REF"]
+          deps = json.loads(Path("formal/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in deps if p["name"] == "mathlib") == os.environ["MATHLIB_REF"]
+          PY
+          (cd checker && python3 -I tools/lint.py "$proof" data/catalog.json) | tee results/lint.json
+      - name: Install Lean and retrieve the pinned Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REF"
+      - name: Run the official kernel and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          cd checker
+          set +e
+          bash tools/check.sh "proofs/$PROBLEM.lean" "$GITHUB_WORKSPACE/results/verdict.json" 2>&1 | tee ../results/check.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "$rc" > ../results/exit-code.txt
+          cd ..
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          out = Path("results")
+          proof = f'proofs/{os.environ["PROBLEM"]}.lean'
+          candidate = (Path("checker") / proof).read_bytes()
+          verdict_file = out / "verdict.json"
+          verdict = json.loads(verdict_file.read_text()) if verdict_file.exists() else {}
+          receipt = {
+              "command": ["bash", "tools/check.sh", proof, os.environ["GITHUB_WORKSPACE"] + "/results/verdict.json"],
+              "working_directory": "checker",
+              "verdict_destination": "$GITHUB_WORKSPACE/results/verdict.json",
+              "lean": (out / "lean-version.txt").read_text().strip(),
+              "worker_commit": os.environ["GITHUB_SHA"],
+              "checker_commit": os.environ["CHECKER_REF"],
+              "formal_conjectures_commit": os.environ["FC_REF"],
+              "mathlib_commit": os.environ["MATHLIB_REF"],
+              "proof_sha256": hashlib.sha256(candidate).hexdigest(),
+              "proof_bytes": len(candidate),
+              "job_url": f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}',
+              "exit_code": int((out / "exit-code.txt").read_text()),
+              "verdict": verdict,
+          }
+          print(json.dumps(receipt, indent=2))
+          (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          assert receipt["exit_code"] == 0 and verdict.get("verdict") == "accepted", "official checker did not accept"
+          PY
+      - name: Archive the exact proof and checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos107-w108-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: |
+            results/
+            checker/proofs/*.lean
+          if-no-files-found: warn
