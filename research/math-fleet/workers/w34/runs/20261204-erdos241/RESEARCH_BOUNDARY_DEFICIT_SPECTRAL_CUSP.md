@@ -60,7 +60,7 @@ On each dyadic frequency shell T≤|ξ|≤2T, T≥1, Hölder and (6) give ∫|G|
 
 It suffices to study a sequence with |A|≥M(N). The previous finite White inequality gives |A|/M(N)→1 on every such sequence, so a weak-limit subsequence saturates with λ=2/c. In particular the unique scalar minimizer used in the finite smoothing comparison has property (7). If no such subsequence exists then (1) is immediate.
 
-For m=|A|, take ε=(log N)^(−1/4), H=ceil(√(Nm)(log N)^(1/4)), L=N+H and u=H/L. The finite stability inequality in RESEARCH_WHITE_LOG_COEFFICIENT.md gives
+For m=|A|, take ε=(log N)^(−1/4), H=ceil(√(Nm)(log N)^(1/4)), L=N−1+H and u=H/L. The finite stability inequality in RESEARCH_WHITE_LOG_COEFFICIENT.md gives
 
     c m³ ≤ 2L+2(1+ε)m²∫|G(ξ)|² |Φ(uξ)|²dξ+2m(1+1/ε)²/u.
 
