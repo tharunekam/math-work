@@ -1,5 +1,8 @@
 import Mathlib
 
+set_option maxRecDepth 32768
+set_option maxHeartbeats 2000000
+
 namespace Erdos19Packing.MatchingCoverExample
 
 open Finset
@@ -25,7 +28,7 @@ theorem linear_family :
     pairs.card = 10 ∧ heavy.card = 3 ∧ (pairs ∪ heavy).card = 13 ∧
     (∀ e ∈ pairs, e.card = 2) ∧ (∀ A ∈ heavy, A.card = 3) ∧
     ∀ A ∈ pairs ∪ heavy, ∀ D ∈ pairs ∪ heavy, A ≠ D → (A ∩ D).card ≤ 1 := by
-  decide
+  decide +kernel
 
 /-- Exactly eight pairs meet both selected heavy supports. Each heavy support by
 itself meets nine, and misses a single pair. -/
@@ -34,12 +37,12 @@ theorem selected_pair :
     missed first = {{3,7}} ∧ missed second = {{0,7}} ∧
     (kept {first}).card = 9 ∧ (kept {second}).card = 9 ∧
     (kept {first, second}).card = 8 := by
-  decide
+  decide +kernel
 
 /-- These incidence data satisfy the simultaneous matching-cover criterion. -/
 theorem simultaneous_cover :
     ∃ D ⊆ heavy, (∀ A ∈ D, IsMatching (missed A)) ∧ (kept D).card ≤ 8 := by
-  refine ⟨{first, second},selected_pair.1,?_,by decide⟩
+  refine ⟨{first, second},selected_pair.1,?_,selected_pair.2.2.2.2.2.le⟩
   intro A hA
   simp only [mem_insert,mem_singleton] at hA
   rcases hA with rfl | rfl
@@ -53,7 +56,7 @@ theorem simultaneous_cover :
 /-- The pair count exceeds eight, and no heavy support meets every pair. -/
 theorem outside_pair_and_transversal_criteria :
     8 < pairs.card ∧ ∀ A ∈ heavy, (missed A).Nonempty := by
-  decide
+  decide +kernel
 
 /-- No single selected support works, even allowing eight residual pairs.
 The third heavy support misses two pairs that meet at index one. -/
@@ -62,10 +65,14 @@ theorem no_single_cover (A : Support) (inH : A ∈ heavy) :
   intro h
   simp only [heavy, mem_insert, mem_singleton] at inH
   rcases inH with rfl | rfl | rfl
-  · exact (by decide : ¬ (kept {first}).card ≤ 8) h.2
-  · exact (by decide : ¬ (kept {second}).card ≤ 8) h.2
-  · have clash := h.1 {1,4} (by decide) {1,5} (by decide) (by decide)
-    exact (by decide : ¬ Disjoint ({1,4} : Support) {1,5}) clash
+  · have bound := h.2
+    rw [selected_pair.2.2.2.1] at bound
+    omega
+  · have bound := h.2
+    rw [selected_pair.2.2.2.2.1] at bound
+    omega
+  · have clash := h.1 {1,4} (by decide +kernel) {1,5} (by decide +kernel) (by decide +kernel)
+    exact (by decide +kernel : ¬ Disjoint ({1,4} : Support) {1,5}) clash
 
 /-- To realize this support family with eight cliques of order eight, assign
 one shared vertex to each support and fill each remaining place with a
@@ -73,6 +80,6 @@ private vertex. The 13 shared vertices need 35 private vertices. -/
 theorem clique_padding :
     (∀ i : Fin 8, ((pairs ∪ heavy).filter fun A => i ∈ A).card ≤ 8) ∧
     (∑ i : Fin 8, (8 - ((pairs ∪ heavy).filter fun A => i ∈ A).card)) = 35 := by
-  decide
+  decide +kernel
 
 end Erdos19Packing.MatchingCoverExample
