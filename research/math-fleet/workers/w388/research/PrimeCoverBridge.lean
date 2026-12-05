@@ -1,6 +1,13 @@
 import FormalConjectures.ErdosProblems.«687»
 import ElementaryCover
 
+/-!
+# A symmetric covered interval for the primorial sieve
+
+Two distinct primes in `(y, x]` extend the centered covering to the first `2*y+1`
+positive integers. This file expresses that construction using the canonical `Erdos687.Y`.
+-/
+
 namespace WheelCover
 
 /-- Convert the explicit covering centered at y+1 to the canonical lower bound. -/
