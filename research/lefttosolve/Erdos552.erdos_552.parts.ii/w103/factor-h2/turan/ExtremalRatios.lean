@@ -25,7 +25,9 @@ theorem tends_to_one (E R : Nat → Int)
   have scaled : (d:ℝ)*(E n:ℝ)≤((d:ℝ)+1)*(R n:ℝ) := by exact_mod_cast upper
   have left : 1≤(E n:ℝ)/(R n:ℝ) := (le_div_iff₀ Rpos).mpr (by simpa using Ege)
   have right : (E n:ℝ)/(R n:ℝ)≤((d:ℝ)+1)/d := (div_le_div_iff₀ Rpos dpos).mpr (by
-    simpa only [mul_comm (E n:ℝ)] using scaled)
+    calc
+      (E n:ℝ)*(d:ℝ) = (d:ℝ)*(E n:ℝ) := mul_comm _ _
+      _ ≤ _ := scaled)
   have expand : ((d:ℝ)+1)/d=1+1/(d:ℝ) := by
     field_simp [ne_of_gt dpos] <;> ring
   change dist ((E n:ℝ)/(R n:ℝ)) 1 < ε

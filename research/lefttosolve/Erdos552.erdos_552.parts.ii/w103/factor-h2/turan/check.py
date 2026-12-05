@@ -18,7 +18,7 @@ def main():
     build.mkdir(parents=True, exist_ok=True)
     modules = json.loads((source_dir / "modules.json").read_text())
     if os.environ.get("PIN") == "platform":
-        analytic = {"RelativePrimes", "PrimeDensity", "TuranLimit", "RegularTuran"}
+        analytic = {"RelativePrimes", "PrimeDensity", "TuranLimit", "RegularTuran", "RamseyDensity"}
         modules = {name: path for name, path in modules.items() if name not in analytic}
     if sys.argv[1:] == ["--imports"]:
         roots = set()

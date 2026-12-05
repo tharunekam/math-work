@@ -1,29 +1,13 @@
 import SimpleEdgeCount
 import TuranExtrema
-import GraphCut
+import CycleCopies
 import Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
 
 /-! The finite extremal quantities expressed with mathlib's non-induced four-cycle,
 ordinary edge counts, and its standard unrestricted extremal number. -/
 namespace Ramsey552.NativeExtrema
-open SimpleGraph EdgePentagons SimpleFour SimpleEdgeCount TuranComparison TuranExtrema
+open SimpleGraph EdgePentagons SimpleFour CycleCopies SimpleEdgeCount TuranComparison TuranExtrema
 open scoped Classical
-
-theorem literal_of_free {V : Type} (G : SimpleGraph V) (h : (cycleGraph 4).Free G) :
-    ¬LiteralFour.HasFour G.Adj := by
-  rintro ⟨a,b,c,d,_,ac,_,_,bd,_,ab,bc,cd,da⟩
-  exact h (GraphCut.cycle_four_of_two_common G ac bd ab bc.symm da.symm cd)
-
-theorem native_free {V : Type} (g : Graph V) : (cycleGraph 4).Free (asSimple g) := by
-  rintro ⟨f⟩
-  have ac : f 0 ≠ f 2 := fun eq => (by decide : (0:Fin 4)≠2) (f.injective eq)
-  apply (by decide : (1:Fin 4)≠3)
-  apply f.injective
-  exact g.unique ac
-    (f.toHom.map_adj (show (cycleGraph 4).Adj 0 1 by decide))
-    (f.toHom.map_adj (show (cycleGraph 4).Adj 2 1 by decide))
-    (f.toHom.map_adj (show (cycleGraph 4).Adj 0 3 by decide))
-    (f.toHom.map_adj (show (cycleGraph 4).Adj 2 3 by decide))
 
 theorem count {n : Nat} (g : Graph (Fin n)) :
     directed g=2*((asSimple g).edgeFinset.card:Int) := by
@@ -68,7 +52,9 @@ theorem regularNumber_attained (n : Nat) :
   let g := regularExtremalGraph n
   have regular : IsRegular g := by
     dsimp only [g,regularExtremalGraph]
-    exact (Classical.choose_spec _).1
+    have get {P : Graph (Fin n)→Prop} (h : ∃ G, IsRegular G ∧ P G) :
+        IsRegular (Classical.choose h) := (Classical.choose_spec h).1
+    exact get _
   obtain ⟨k,hk⟩ := regular
   refine ⟨asSimple g,k,native_free g,?_,rfl⟩
   apply (degree_iff (asSimple g) (LiteralFour.no_four g)).mp
