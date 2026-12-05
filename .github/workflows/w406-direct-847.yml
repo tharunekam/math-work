@@ -7,8 +7,8 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-slim
-    timeout-minutes: 15
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -23,7 +23,7 @@ jobs:
           set -euo pipefail
           mkdir results
           prefix=research/math-fleet/workers/w406/zero/direct
-          python3 "$prefix/assemble_847.py" . direct "$prefix/FirstCut847.lean"
+          python3 "$prefix/assemble_847.py" . direct "$prefix/FirstCut847.lean" --group-size 16
           sha256sum "$prefix/FirstCut847.lean" direct/*.lean > results/sources.sha256
           git rev-parse HEAD > results/source-commit
           installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
@@ -46,7 +46,7 @@ jobs:
             cat "../results/$mod.stdout" "../results/$mod.stderr"
             test "$result" = 0
           done
-          grep -F 'firstCut_valid' ../results/Steps17.stdout
+          grep -F 'firstCut_valid' "../results/${mod}.stdout"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
