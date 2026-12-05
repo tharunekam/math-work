@@ -26,7 +26,7 @@ theorem card_tile (b : Index) : (tile b).card = 3 := by
 theorem anchor_color (z : Index) : color (anchor z) = 0 := by
   rcases z with ⟨i,j⟩
   simp only [anchor, color]
-  split_ifs <;> dsimp <;> omega
+  split_ifs <;> (try dsimp) <;> omega
 
 theorem mem_anchor_tile (z : Index) : z ∈ tile (anchor z) := by
   rcases z with ⟨i,j⟩
