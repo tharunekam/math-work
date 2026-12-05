@@ -56,9 +56,9 @@ theorem extends_row_union (n : ℕ) (P T : Finset ℕ) (k : ℕ)
         · simp [e]
       have eqstate : row (insert k P) = insertWeight (row P) (k+1) :=
         funext (row_insert hp)
-      have rec := ih (insert k P) (T.erase k) (k+1) hsmall hr'
-      rw [eqsets, eqstate] at rec
-      exact Extends.take rec
+      have restProof := ih (insert k P) (T.erase k) (k+1) hsmall hr'
+      rw [eqsets, eqstate] at restProof
+      exact Extends.take restProof
     · have hr' : ∀ j ∈ T, k+1 ≤ j ∧ j < k+1+n := by
         intro j hj
         have := hr j hj
