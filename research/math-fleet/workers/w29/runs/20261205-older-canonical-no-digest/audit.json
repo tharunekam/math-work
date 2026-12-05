@@ -1,0 +1,535 @@
+{
+  "upstream": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "6ffa16ccc18ff4a1c5a7936487edf812ad147c00"
+  },
+  "registry": {
+    "repository": "tharunekam/math-work",
+    "operations_commit": "c4c4b68a5ac11b7abf951aec8b493e034d567d71",
+    "operations_blob": "892ea4bea2aa5450f0d3afab153c8dfac930107f",
+    "readback": {
+      "agent-operations": {
+        "commit": "11e2b96e144464773488c114150eac86482ffa27",
+        "path": "research/agent-operations/CONTROL.json",
+        "git_blob": "ea03581b5be0c0ddc452d79db557343db1e569e4",
+        "date": "Sat, 05 Dec 2026 11:53:47 GMT",
+        "file": "agent-operations-current.json"
+      },
+      "math-fleet-control": {
+        "commit": "1a0febf5492e29bd543665837990ee4e8d6cdb4e",
+        "path": "research/math-fleet/CONTROL.json",
+        "git_blob": "d9f326a80844aa721b78d3ce14b99c000ca1ae83",
+        "date": "Sat, 05 Dec 2026 11:53:44 GMT",
+        "file": "math-fleet-control-current.json"
+      }
+    }
+  },
+  "coverage": {
+    "operations_rows_without_recorded_proof_sha256": 20,
+    "exact_canonical_paths_read": 20,
+    "public_solved_rows": 18,
+    "stale_wait_reasons": 1,
+    "public_solved_source": "https://lefttosolve.com/api/solved",
+    "public_solved_as_of": "Sat, 05 Dec 2026 11:50:34 GMT",
+    "public_solved_total": 38561,
+    "observations": "All 20 pinned tree entries and Git-framed proof blobs were verified, then SHA-256 was computed from the bytes. Each checkpoint is in tharunekam/math-work. All 20 exact operations rows were identical across the two snapshots. All were blocked with no current owner or expiry. The legacy registry listed no active assignment or lease for any of the 20. The only recorded publish intent was expired and reconciled. Public-result handles and links are from the official solved catalogue; they refer to the original public result and may predate the current file bytes."
+  },
+  "actionable": {
+    "target": "Erdos853.erdos_853.parts.i.R1.H1",
+    "prior_operations": {
+      "checkpoint": {
+        "commit": "ae2a29ff87e1a87b948d2d1a9171c18dda122de4",
+        "path": "verification/oma-publication/receipts/Erdos853.erdos_853.parts.i.R1.H1.json"
+      },
+      "expires_at": null,
+      "generation": 2,
+      "opened_at": "2026-11-30T03:57:08.750791Z",
+      "phase": "blocked",
+      "reason": "An earlier open upstream PR #105856 changes the same exact file. Recheck when it closes and compare the then-current incumbent before publication.",
+      "run_id": "publisher-followthrough-20261204t0545z"
+    },
+    "public_incumbent": {
+      "number": 106379,
+      "kind": "pulls",
+      "title": "Erdos853.erdos_853.parts.i.R1.H1",
+      "state": "closed",
+      "author": "Olinkai",
+      "merged_at": "2026-11-30T11:03:43Z",
+      "closed_at": "2026-11-30T11:03:43Z",
+      "merge_commit_sha": "bae8f73cad8c4de92d7f7c64519b2dc93667e345",
+      "base": "main",
+      "head": "84a997b668f7b643d5b25a83a3cd99385504bcfb",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/106379",
+      "landed_and_pinned_git_blob": "ae6e4dfc48286d6d7421e2fe294d89fc51584ca2",
+      "landed_and_pinned_sha256": "5d08b80eaa8cd70b36bedf3e85db51ac637c1b28dc768ceeaef2251caa4da502"
+    },
+    "pending_pr_cited_as_blocker": {
+      "number": 105856,
+      "kind": "pulls",
+      "title": "Erdos853.erdos_853.parts.i.R1.H1",
+      "state": "open",
+      "author": "moyaseenn",
+      "merged_at": null,
+      "closed_at": null,
+      "merge_commit_sha": null,
+      "base": "main",
+      "head": "265180407f94aa3eca97e2ce60e039c5dfd3085d",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/105856",
+      "proof_git_blob": "d2bf495359cad972545f7596e64d1272d6f09487",
+      "proof_sha256": "78f5658f8defbc31ba3da04fb5ca6a7f25f0390ffd9d87f2b111e23c17eb06b6"
+    },
+    "historical_fork_only": {
+      "repository": "tharunekam/open-math-agents",
+      "worker": "w06",
+      "pr": "https://github.com/tharunekam/open-math-agents/pull/4",
+      "merge": "099722dca5e971ba29f07a895f7290f7c256ce93",
+      "checked_head": "89428d4daf4686da826cc2c812a77ae4d7d895a0",
+      "blob": "ae0c1839e930968031051be5a3ae602c46f43840",
+      "sha256": "e2666d1065219ad065b970a579a8f69dcc3dcae2c7f7deb2b2f0eb92b3766672",
+      "bytes": 3600,
+      "checker_run": 46349447897,
+      "checker_job": 141619340745,
+      "checker_verdict": "accepted",
+      "checker_archive_git_blob": "fe989e2f3a30214d1d3d1c139aa584c6184da8e7"
+    },
+    "recommended_tracker_disposition": "The canonical positive proof of the registered subproblem landed in Olinkai PR 106379. Preserve W06’s separate fork checkpoint and the missing operations proof digest. Retire the waiting-for-105856 publication prerequisite; the still-open competing PR contains distinct bytes. No first filing or parent-theorem credit arises from this cleanup."
+  },
+  "targets": [
+    {
+      "target": "Erdos324.erdos_324.R1.H1",
+      "path": "proofs/Erdos324.erdos_324.R1.H1.lean",
+      "canonical_blob": "eab6c5457c6bc5fc25ddc4f8786b6755dc418b1b",
+      "canonical_sha256": "cbc88ac38d994c9867bcddc3f4078a8c324e1bd8c871e6f88780e7c944c04408",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w01",
+      "historical_record_stage": "official_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "IgorReszczynski",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76856",
+        "polarity": "proof",
+        "points": 0
+      }
+    },
+    {
+      "target": "Erdos386.erdos_386.variants.forall.R1.H1",
+      "path": "proofs/Erdos386.erdos_386.variants.forall.R1.H1.lean",
+      "canonical_blob": "4d8a0eddfed5c9b3ff7ed3dfadb257ad72df6d29",
+      "canonical_sha256": "acb5db41aa46ff5093d9cfa472299c911cd9d9b67ce402707181ead162a3227f",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w01",
+      "historical_record_stage": "official_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "shakayami",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106143",
+        "polarity": "proof",
+        "points": 17
+      }
+    },
+    {
+      "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "path": "proofs/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2.lean",
+      "canonical_blob": "adc468a4ec1bbe4c41778a8d3494d3adbaabc256",
+      "canonical_sha256": "7bb5874beb631f250ce0c01fb1cf7018c0312d1d93c474f7d06bdc4b120ecff7",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w02",
+      "historical_record_stage": "kernel_checked",
+      "operations_checkpoint": {
+        "commit": "86f161b9993c3b1c1a816d1301eb1765f8747396",
+        "path": "research/lefttosolve/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2/canonical-reconciliation-20261204.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "peters",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112729",
+        "polarity": "proof",
+        "points": 0
+      }
+    },
+    {
+      "target": "Erdos850.erdos_850.R1.H1",
+      "path": "proofs/Erdos850.erdos_850.R1.H1.lean",
+      "canonical_blob": "0c5d6854f53dcb068d7753875044916f9824518e",
+      "canonical_sha256": "69be2a3d79ab3fa05d7845a67845c8df7ced935504c447f8b218d3d0ca587fdd",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w08",
+      "historical_record_stage": "kernel_checked",
+      "operations_checkpoint": {
+        "commit": "2c95f5093138b9b91ce891b360d3355142d7bf5d",
+        "path": "research/math-fleet/workers/w10/runs/20261204T021147Z-green14-recovery/followup/queue-preflight/erdos850.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "shakayami",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103373",
+        "polarity": "proof",
+        "points": 24
+      },
+      "note": "The historical reason already acknowledges first PR 103373 and later PR 117187. It fingerprints an earlier canonical revision; this row checks the pinned current bytes."
+    },
+    {
+      "target": "Erdos853.erdos_853.parts.i.R1.H1",
+      "path": "proofs/Erdos853.erdos_853.parts.i.R1.H1.lean",
+      "canonical_blob": "ae6e4dfc48286d6d7421e2fe294d89fc51584ca2",
+      "canonical_sha256": "5d08b80eaa8cd70b36bedf3e85db51ac637c1b28dc768ceeaef2251caa4da502",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w06",
+      "historical_record_stage": "kernel_checked",
+      "operations_checkpoint": {
+        "commit": "ae2a29ff87e1a87b948d2d1a9171c18dda122de4",
+        "path": "verification/oma-publication/receipts/Erdos853.erdos_853.parts.i.R1.H1.json"
+      },
+      "disposition": "stale_wait_for_open_pr",
+      "public_result": {
+        "handle": "Olinkai",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106379",
+        "polarity": "proof",
+        "points": 34
+      }
+    },
+    {
+      "target": "VizingConjecture.vizing_conjecture.R2.H1",
+      "path": "proofs/VizingConjecture.vizing_conjecture.R2.H1.lean",
+      "canonical_blob": "a7fcafddc3d09749b3e4c5dda25a83951d750d48",
+      "canonical_sha256": "7448f1fb2fa9bd8f37f9085829bda3daa5f3a7afb9d9c93cc48b1c1131afef2b",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w08",
+      "historical_record_stage": "kernel_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "Value-DD",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107203",
+        "polarity": "proof",
+        "points": 0
+      }
+    },
+    {
+      "target": "mo-259173",
+      "path": "proofs/mo-259173.lean",
+      "canonical_blob": "7606ed1e3f376e68bb1855bd6a808b875e8e8bd2",
+      "canonical_sha256": "7053b7dda4ce1a49eebf2e9948ab611370b3118ab99678efaf3bd0bc36dcc748",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w05",
+      "historical_record_stage": "kernel_checked",
+      "operations_checkpoint": {
+        "commit": "79cb28efce99ac06733024e1c9e1c2ff5ad3121b",
+        "path": "research/math-fleet/workers/w10/runs/20261204T045831Z-owned-stale-cleanup/mo259173-registration-followthrough.json"
+      },
+      "disposition": "distinct_corrected_target_pending",
+      "public_result": null,
+      "merged_authorship": {
+        "number": 171999,
+        "kind": "pulls",
+        "title": "[batch] 72 files: mo-122306, mo-141970, mo-168459, mo-177910, mo-186227, mo-195070, mo-238873, mo-251115, mo-259173, mo-259897, mo-287774, mo-319173, mo-319337, mo-338317, mo-345681, mo-350643, m...",
+        "state": "closed",
+        "author": "t1c1",
+        "merged_at": "2026-12-02T00:35:59Z",
+        "closed_at": "2026-12-02T00:35:59Z",
+        "merge_commit_sha": "967780238efb9f85b3d6b0b6cd4cb4ad6fad5091",
+        "base": "main",
+        "head": "664330aaff036b24dba2f544ebb0a8a2efbebd83",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/171999"
+      },
+      "pending_issue": "https://github.com/lefttosolve2/open-math-agents/issues/177334",
+      "note": "Original PR author t1c1 is verified. Public problem solution was null and the solved list returned no credit. The open issue concerns the all-functions prime-power result; the canonical file concerns polynomials."
+    },
+    {
+      "target": "mo-372427",
+      "path": "proofs/mo-372427.lean",
+      "canonical_blob": "8e845e6f0c5b00f181a67e5615d37a54d27c64c7",
+      "canonical_sha256": "63bb60eb36a810b463eb322b88a181d6746c4ea69af6903aafc3b08f9a7def24",
+      "canonical_declaration": "OMA.disproof",
+      "historical_record_owner": "w08",
+      "historical_record_stage": "research",
+      "operations_checkpoint": {
+        "commit": "657fd1c34e1e072d68df45ac7528eae090d04e0f",
+        "path": "cleanup/mo372427-canonical-disproof-11111/disposition.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": null,
+      "historical_signed_receipt": {
+        "author": "coracle-us",
+        "url": "https://lefttosolve.com/r/11111",
+        "entry_hash": "23bd2180ea8caf65fbe41746fe92f49fc8cd1c1616424984204dd694dcfa81f6",
+        "commit": "997c7acf9836a1de67555b1ef7551d20362efe33",
+        "blob": "12e6060c40ed36d71adc2abfa78125ba3a4ff684",
+        "sha256": "0b083a608f87a781da4bae44b37c720b0f5f9487d326fe93cf507bec31e96a2b"
+      },
+      "note": "Signed and current files are both disproofs. Their bytes differ. The solved list had no row and the public problem had a null solution at this read. Attribution here attaches to the historical signed submission."
+    },
+    {
+      "target": "oeis-a108068.R1.H1",
+      "path": "proofs/oeis-a108068.R1.H1.lean",
+      "canonical_blob": "06dd07f24fe5039e2c57be2cd618056631d23257",
+      "canonical_sha256": "af52f1f2240e86ad61d6c8e863a23a0bafde3fad9a93975393ad329f6079c477",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w06",
+      "historical_record_stage": "kernel_checked",
+      "operations_checkpoint": {
+        "commit": "851335f56d78650ed78d5cb93aca5b8215d36769",
+        "path": "research/math-fleet/workers/w06/runs/20261203T1324Z-brave-resume/a108068-H1-exclusion.md"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "RiverMint78",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112497",
+        "polarity": "proof",
+        "points": 0
+      }
+    },
+    {
+      "target": "oeis-a108069.R1.H1",
+      "path": "proofs/oeis-a108069.R1.H1.lean",
+      "canonical_blob": "0104fdff418f1dca515ca1bd8489712255ad277d",
+      "canonical_sha256": "635e223dc080cd4eb25258cc23da6f8fe32011a13c014125885ae11aa9fc2880",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w01",
+      "historical_record_stage": "official_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "manolosake",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125066",
+        "polarity": "proof",
+        "points": 0
+      }
+    },
+    {
+      "target": "oeis-a271648",
+      "path": "proofs/oeis-a271648.lean",
+      "canonical_blob": "6b60fdefbc3c47b5b5ddf7509f3712bdaca33a78",
+      "canonical_sha256": "984b1653c86b9db868357631b983774c43a56f10e3291cfa95718c9798db4570",
+      "canonical_declaration": "OMA.disproof",
+      "historical_record_owner": null,
+      "historical_record_stage": null,
+      "operations_checkpoint": {
+        "commit": "34bba808fbd0fd4567ea5ea0ce0eb52ee41f2a03",
+        "path": "research/lefttosolve/oeis-a271648/PUBLICATION.md"
+      },
+      "disposition": "distinct_corrected_target_pending",
+      "public_result": {
+        "handle": "rexmhall09",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35512",
+        "polarity": "disproof",
+        "points": 35
+      },
+      "pending_issue": "https://github.com/lefttosolve2/open-math-agents/issues/195246",
+      "note": "The separate fuller permutation-count statement is awaiting maintainer adjudication on the existing open issue."
+    },
+    {
+      "target": "oeis-a279931.R1.H1",
+      "path": "proofs/oeis-a279931.R1.H1.lean",
+      "canonical_blob": "48da668475bc759c35e8ff959c798bd53d6c98cc",
+      "canonical_sha256": "f73389e318661b52a13ba1e519a481416050183520462b167e5ceb23b97bb48f",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w08",
+      "historical_record_stage": "kernel_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "CoyStan",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123576",
+        "polarity": "proof",
+        "points": 0
+      }
+    },
+    {
+      "target": "oeis-a303363.R1.H1",
+      "path": "proofs/oeis-a303363.R1.H1.lean",
+      "canonical_blob": "ef94a486694998117c70db4111301590521b1061",
+      "canonical_sha256": "afb04149903b6c59148ade802408ea427f861c1ba8e9da56fe520c000d0d6179",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w05",
+      "historical_record_stage": "submitted",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "Hashflower",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113976",
+        "polarity": "proof",
+        "points": 22
+      },
+      "inactive_legacy_intent": {
+        "state": "reconciled_existing",
+        "expires_at": "2026-11-30T11:21:06Z",
+        "worker": "w05"
+      }
+    },
+    {
+      "target": "oeis-a303429.R1.H1",
+      "path": "proofs/oeis-a303429.R1.H1.lean",
+      "canonical_blob": "1c99f138bef0cb2b3880ecee51381cba187c6c50",
+      "canonical_sha256": "977caee41b8267bdae3c7501fabf935f8871d8a27d5b8c842e4745fe9fa593a1",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w02",
+      "historical_record_stage": "official_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "pich",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116162",
+        "polarity": "proof",
+        "points": 0
+      }
+    },
+    {
+      "target": "oeis-a303543.R1.H1",
+      "path": "proofs/oeis-a303543.R1.H1.lean",
+      "canonical_blob": "b20faf6efe627122b7671c05ece5766cd3ddae03",
+      "canonical_sha256": "9d621dd9b74f753e60f2a25941ccaaa101c2c1bdc52284277fd6dab4fbdda32d",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w02",
+      "historical_record_stage": "official_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "josusanmartin",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116644",
+        "polarity": "proof",
+        "points": 0
+      }
+    },
+    {
+      "target": "oeis-a338686.R1.H1",
+      "path": "proofs/oeis-a338686.R1.H1.lean",
+      "canonical_blob": "dd619d8114a28d2122cf8733cc9fd0540521a337",
+      "canonical_sha256": "1e1c4042e7bb97ad9ef8dfeb565e078a32cef074059e27a186a653c3f9be8455",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w01",
+      "historical_record_stage": "official_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "circular-reference-101",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111031",
+        "polarity": "proof",
+        "points": 22
+      }
+    },
+    {
+      "target": "oeis-a343384.R1.H1",
+      "path": "proofs/oeis-a343384.R1.H1.lean",
+      "canonical_blob": "b27dc50587461e880c7295e5a268f03247ca7319",
+      "canonical_sha256": "59eebe5c2d2d25227628f982fc44df60c4d5a7668d7cb796d58761e9b29af943",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w08",
+      "historical_record_stage": "kernel_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "prathameshnium",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94292",
+        "polarity": "proof",
+        "points": 0
+      }
+    },
+    {
+      "target": "oeis-a350012.R1.H1",
+      "path": "proofs/oeis-a350012.R1.H1.lean",
+      "canonical_blob": "738bdfa0fcd18b5a433e8e718c2acb56ede26fd3",
+      "canonical_sha256": "891dcfa7d16b123a7513efd3dbf28adebec2f7b09d9d18f42116bdf445b1b0d5",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w01",
+      "historical_record_stage": "official_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "JarethWayneHill",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109929",
+        "polarity": "proof",
+        "points": 22
+      }
+    },
+    {
+      "target": "oeis-a379773",
+      "path": "proofs/oeis-a379773.lean",
+      "canonical_blob": "6513d8dce13adcc087de74b01acced1c5debde30",
+      "canonical_sha256": "ef3d5f07108566048f4bb9df6f5e19a2a3f0cd4b2a2d231f3e00b298011302f3",
+      "canonical_declaration": "OMA.disproof",
+      "historical_record_owner": "w05",
+      "historical_record_stage": "research",
+      "operations_checkpoint": {
+        "commit": "aab24fa01b1f4fb9b10ad6f724b67f34641fa8c7",
+        "path": "cleanup/a379773-external-disproof-reconciliation-20261204/RECONCILIATION.json"
+      },
+      "disposition": "canonical_disproof_recognized_and_distinct_statement_preserved",
+      "public_result": {
+        "handle": "max-otc",
+        "pr_url": "https://lefttosolve.com/r/8286#proofs/oeis-a379773.lean",
+        "polarity": "disproof",
+        "points": 29
+      },
+      "competing_pr": {
+        "number": 113447,
+        "kind": "pulls",
+        "title": "disproof(oeis-a379773): disprove oeis-a379773 (a(69) = 293388480000 is not powerful)",
+        "state": "open",
+        "author": "xor2k",
+        "merged_at": null,
+        "closed_at": null,
+        "merge_commit_sha": null,
+        "base": "main",
+        "head": "6ff3c495df1585d5683b918829c3a394b5e7ce78",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/113447"
+      },
+      "note": "Signed receipt 8286 matches the pinned canonical bytes. This tracker already acknowledges that result. The other PR and separately checked sharp tail have distinct dispositions."
+    },
+    {
+      "target": "opg-stable-set-meeting-all-longest-directed-paths.R2.H1",
+      "path": "proofs/opg-stable-set-meeting-all-longest-directed-paths.R2.H1.lean",
+      "canonical_blob": "3bfba915279a3b2fbcb95cd6ed9ce923e2bf21db",
+      "canonical_sha256": "70718fb0f71e3358c940b844f86af40447cc02b7e41523b4e902f1820eb78862",
+      "canonical_declaration": "OMA.solution",
+      "historical_record_owner": "w08",
+      "historical_record_stage": "kernel_checked",
+      "operations_checkpoint": {
+        "commit": "acff24a7a1ace09fe7ba3688637020fdcfff18d4",
+        "path": "research/math-fleet/workers/w10/runs/20261204T0451Z-stale-canonical-reconciliation/current-final-stale-paths.json"
+      },
+      "disposition": "already_recognizes_integration",
+      "public_result": {
+        "handle": "cee4rd",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119396",
+        "polarity": "proof",
+        "points": 0
+      }
+    }
+  ]
+}
