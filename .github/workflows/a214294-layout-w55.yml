@@ -1,0 +1,36 @@
+name: W55 compact endpoint layout roundtrip
+on:
+  push:
+    branches: [research/math-fleet/w55]
+    paths:
+      - .github/workflows/a214294-layout-w55.yml
+      - research/lefttosolve/oeis-a214294/continuations/w55-20261205/optimize_endpoint_layout.py
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/oeis-a214294/continuations/w55-20261205/optimize_endpoint_layout.py
+            /research/lefttosolve/oeis-a214294/continuations/w55-20261205/terminal_audit.py
+            /research/lefttosolve/oeis-a214294/continuations/w30-20261204/audit/lower-row-mdd/m6-endpoints.evp
+            /research/lefttosolve/oeis-a214294/continuations/w30-20261204/audit/row-mdd/output/weighted-six-masks.json.zlib
+      - name: Compare exact wire-preserving layouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 --version
+          src=research/lefttosolve/oeis-a214294/continuations/w55-20261205/optimize_endpoint_layout.py
+          sha256sum "$src"
+          python3 -I "$src" research/lefttosolve/oeis-a214294/continuations/w30-20261204 result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w55-optimized-layout
+          path: result/
