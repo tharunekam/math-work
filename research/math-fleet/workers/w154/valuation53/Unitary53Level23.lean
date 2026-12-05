@@ -1,4 +1,5 @@
 import Unitary53Classification
+import Unitary53Seed23
 
 /-! At level 23 the seed prime 970157363036161 leads through 7333, 193 and
 97 to a forced square divisor 7². The modular certificate uses the published
@@ -11,27 +12,13 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1_H1_R3
   (chain_step)
 
-private theorem seed_prime : Nat.Prime 970157363036161 :=
-  Repeated53Levels.prime_of_lucas 970157363036161 14 13
-    [(2, 24), (3, 1), (5, 1), (13, 2), (22811, 1)]
-    (by norm_num) (by norm_num) (by decide +kernel)
-    (by simp only [List.forall_mem_cons]
-        exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩)
-    (by decide +kernel) (by decide +kernel)
-
 /-- Only the unique repeated odd prime hypothesis is required for this exclusion. -/
 theorem excludes_twenty_three {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (unique : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 53) :
     n.factorization 53 % 16777216 ≠ 8388608 := by
   intro level
   have hn := h.2.ne'
-  have h53n : 53 ∣ n := (by decide : 53 ∣ 53^2).trans ((unique 53).mpr rfl).2.2
-  have h53 := single_dvd h (mem_pf hn (by norm_num : Nat.Prime 53) h53n)
-  have seed := Repeated53Levels.dvd_pow_add_one_of_powMod 53 (2^23) 970157363036161 6
-    (by norm_num) (by norm_num) (by decide +kernel)
-  have hq : 970157363036161 ∣ n :=
-    odd_dvd ((Nat.coprime_primes seed_prime Nat.prime_two).mpr (by decide))
-      ((seed.trans (Repeated53Levels.pow53_dvd (k := 23) level)).trans h53)
+  have hq := seed_dvd_of_level h level
   have h7333 : 7333 ∣ n := chain_step h unique seed_prime (by decide) (by decide) hq
     (by norm_num) (by decide) (by decide)
   have h193 : 193 ∣ n := chain_step h unique (by norm_num) (by decide) (by decide) h7333
