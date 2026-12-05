@@ -232,4 +232,45 @@ theorem root_iff_endpoints :
 
 #print axioms root_iff_endpoints
 
+/-- At most one new mark is gained by extending the allowable interval by one. -/
+theorem h_succ_le (N : ℕ) : h (N+1) ≤ h N + 1 := by
+  classical
+  unfold Erdos30.h Finset.maxSidonSubsetCard
+  apply Finset.sup_le
+  intro A hA
+  obtain ⟨sub, sid⟩ := Finset.mem_filter.mp hA
+  have inside : A.erase (N+1) ⊆ Finset.Icc 1 N := by
+    intro a ha
+    obtain ⟨hne, ham⟩ := Finset.mem_erase.mp ha
+    obtain ⟨lo, hi⟩ := Finset.mem_Icc.mp (Finset.mem_powerset.mp sub ham)
+    exact Finset.mem_Icc.mpr ⟨lo, by omega⟩
+  have keep : IsSidon ((A.erase (N+1) : Finset ℕ) : Set ℕ) :=
+    Set.IsSidon.subset sid (fun _ ha => Finset.mem_of_mem_erase ha)
+  have bound : (A.erase (N+1)).card ≤ h N := by
+    unfold Erdos30.h Finset.maxSidonSubsetCard
+    exact Finset.le_sup (f := Finset.card) (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr inside, keep⟩)
+  change A.card ≤ h N + 1
+  by_cases last : N+1 ∈ A
+  · rw [Finset.card_erase_of_mem last] at bound
+    omega
+  · simpa [Finset.erase_eq_of_notMem last] using bound.trans (Nat.le_succ _)
+
+/-- Every positive cardinality is reached exactly at its first possible length. -/
+theorem h_first (k : ℕ) : h (first k) = k := by
+  have reached : k ≤ h (first k) := first_le_iff.mp le_rfl
+  by_cases z : first k = 0
+  · have h0 : h 0 = 0 := by simp [Erdos30.h, Finset.maxSidonSubsetCard]
+    rw [z, h0] at reached ⊢
+    omega
+  · have small : ¬ k ≤ h (first k-1) := by
+      intro bad
+      have := first_le_iff.mpr bad
+      omega
+    have step := h_succ_le (first k-1)
+    rw [show first k-1+1 = first k by omega] at step
+    omega
+
+#print axioms h_succ_le
+#print axioms h_first
+
 end W65.PlateauEndpoints
