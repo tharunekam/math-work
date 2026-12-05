@@ -13,7 +13,8 @@ using Block = std::array<int, 6>;
 struct Search {
     std::mt19937_64 rng;
     int n, cost = 0, best = 1000, classes = 0;
-    int index[66][66]{}, counts[165]{};
+    int index[66][66]{}, counts[165]{}, internal[165]{};
+    bool prefer_partial = false;
     std::vector<Block> rows;
     std::string prefix;
     int random_int(int k) { return int(rng() % k); }
@@ -40,6 +41,16 @@ struct Search {
         }
         return true;
     }
+    void recount() {
+        std::fill(std::begin(counts), std::end(counts), 0);
+        std::fill(std::begin(internal), std::end(internal), 0);
+        cost = 0;
+        for (int r=0; r<n; ++r) for (int i=0;i<6;++i) for (int j=0;j<i;++j) {
+            int code=index[rows[r][i]][rows[r][j]];
+            cost += (prefer_partial ? 9 : 1) * counts[code]++;
+            if (prefer_partial && r==n-1) cost -= 8*internal[code]++;
+        }
+    }
     void reset() {
         for (auto &r : rows) r.fill(-1);
         for (int j = 0; j < 4; ++j) {
@@ -54,16 +65,19 @@ struct Search {
             do { p = random_int(65); } while (!legal(r, j, p));
             rows[r][j] = p;
         }
-        std::fill(std::begin(counts), std::end(counts), 0);
-        cost = 0;
-        for (auto row : rows) for (int i = 0; i < 6; ++i) for (int j = 0; j < i; ++j) cost += counts[index[row[i]][row[j]]]++;
+        recount();
     }
     void put(int r, int pos, int fresh) {
         int old = rows[r][pos];
         for (int j = 0; j < 6; ++j) if (j != pos) {
             int neighbor = rows[r][j];
-            cost -= --counts[index[old][neighbor]];
-            cost += counts[index[fresh][neighbor]]++;
+            int old_code=index[old][neighbor], new_code=index[fresh][neighbor];
+            cost -= (prefer_partial ? 9 : 1) * --counts[old_code];
+            cost += (prefer_partial ? 9 : 1) * counts[new_code]++;
+            if (prefer_partial && r==n-1) {
+                cost += 8*--internal[old_code];
+                cost -= 8*internal[new_code]++;
+            }
         }
         rows[r][pos] = fresh;
     }
@@ -85,9 +99,7 @@ struct Search {
             reset();
             if (epoch && epoch%5) {
                 rows = best_rows;
-                std::fill(std::begin(counts), std::end(counts), 0);
-                cost = 0;
-                for (auto b : rows) for (int i = 0; i < 6; ++i) for (int j = 0; j < i; ++j) cost += counts[index[b[i]][b[j]]]++;
+                recount();
             }
             if (cost < best) { save(epoch, 0); best_rows = rows; }
             for (int t = 0; t < attempts; ++t) {
@@ -114,7 +126,7 @@ struct Search {
                 }
                 int before=cost;
                 put(r,j,p);
-                double heat=0.03+0.75*std::pow(1.0-double(t)/attempts,2);
+                double heat=(prefer_partial ? 8.1 : 1.0)*(0.03+0.75*std::pow(1.0-double(t)/attempts,2));
                 if (cost>before && std::generate_canonical<double,53>(rng) >= std::exp((before-cost)/heat)) put(r,j,old);
                 if (cost < best) { save(epoch,t); best_rows=rows; }
             }
@@ -122,8 +134,9 @@ struct Search {
     }
 };
 int main(int argc,char **argv) {
-    if (argc != 6) return 2;
+    if (argc != 6 && argc != 7) return 2;
     int n=std::stoi(argv[1]); assert(n>=5 && n<=11);
     Search search(n,std::stoul(argv[2]),argv[5]);
+    search.prefer_partial = argc==7;
     search.run(std::stoi(argv[3]),std::stoi(argv[4]));
 }
