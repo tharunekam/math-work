@@ -33,7 +33,7 @@ actual_mathlib = subprocess.check_output(
     ['git', '-C', str(fc / '.lake/packages/mathlib'), 'rev-parse', 'HEAD'], text=True).strip()
 if actual_mathlib != mathlib_pin:
     raise SystemExit('Mathlib pin mismatch')
-source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean', 'lower/EmptyArcLift.lean', 'lower/GridPuncture.lean', 'lower/BoseEmptyWindow.lean', 'lower/PrimePowerEmptyArc.lean', 'lower/GridSharpness.lean', 'lower/EmptyArcExtension.lean', 'lower/QuarticResultant.lean', 'lower/TwoSiteLoci.lean']
+source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean', 'lower/EmptyArcLift.lean', 'lower/GridPuncture.lean', 'lower/BoseEmptyWindow.lean', 'lower/PrimePowerEmptyArc.lean', 'lower/GridSharpness.lean', 'lower/EmptyArcExtension.lean', 'lower/QuarticResultant.lean', 'lower/TwoSiteLoci.lean', 'lower/BoseMomentArithmetic.lean', 'lower/PhaseCount.lean', 'lower/FiniteRingCertificate.lean', 'lower/BinaryRingCertificate.lean', 'lower/QuadraticRingCertificate.lean', 'lower/CertifiedBoseLine.lean', 'lower/CertifiedTraceNorm.lean', 'lower/BoseQuarticBridge.lean', 'lower/BoseQuarticInterval.lean', 'lower/SmallQuarticRulers.lean', 'lower/BoseQuarticField.lean']
 source_text = '\n'.join((root / path).read_text() for path in source_paths)
 if re.search(r'\b(?:sorry|admit|axiom|unsafe|partial|native_decide|sorryAx)\b', source_text):
     raise SystemExit('Forbidden source token')
@@ -125,6 +125,17 @@ modules = [
     (root / 'lower/EmptyArcExtension.lean', root / 'lower', 'EmptyArcExtension'),
     (root / 'lower/QuarticResultant.lean', root / 'lower', 'QuarticResultant'),
     (root / 'lower/TwoSiteLoci.lean', root / 'lower', 'TwoSiteLoci'),
+    (root / 'lower/BoseMomentArithmetic.lean', root / 'lower', 'BoseMomentArithmetic'),
+    (root / 'lower/PhaseCount.lean', root / 'lower', 'PhaseCount'),
+    (root / 'lower/FiniteRingCertificate.lean', root / 'lower', 'FiniteRingCertificate'),
+    (root / 'lower/BinaryRingCertificate.lean', root / 'lower', 'BinaryRingCertificate'),
+    (root / 'lower/QuadraticRingCertificate.lean', root / 'lower', 'QuadraticRingCertificate'),
+    (root / 'lower/CertifiedBoseLine.lean', root / 'lower', 'CertifiedBoseLine'),
+    (root / 'lower/CertifiedTraceNorm.lean', root / 'lower', 'CertifiedTraceNorm'),
+    (root / 'lower/BoseQuarticBridge.lean', root / 'lower', 'BoseQuarticBridge'),
+    (root / 'lower/BoseQuarticInterval.lean', root / 'lower', 'BoseQuarticInterval'),
+    (root / 'lower/SmallQuarticRulers.lean', root / 'lower', 'SmallQuarticRulers'),
+    (root / 'lower/BoseQuarticField.lean', root / 'lower', 'BoseQuarticField'),
     (root / 'ci/ResearchGuard.lean', root / 'ci', 'ResearchGuard'),
 ]
 
