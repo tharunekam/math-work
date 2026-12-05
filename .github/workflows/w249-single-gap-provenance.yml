@@ -1,0 +1,182 @@
+name: Match open single-gap reduction trees to verified canonical sources
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-single-gap-provenance.yml]
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/
+      - name: Trace matching canonical statements and check filing provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import collections, concurrent.futures, datetime, functools, hashlib, json, os, re, subprocess, time
+          import urllib.parse, urllib.request
+          from pathlib import Path
+          
+          base = Path("upstream")
+          repo = "lefttosolve2/open-math-agents"
+          def git(*args):
+              return subprocess.check_output(["git","-C",str(base),*args])
+          def objects(tree):
+              return {p[:-5]: meta.split()[-1] for meta,p in
+                      (l.split("\t") for l in git("ls-tree","HEAD:"+tree).decode().splitlines()) if p.endswith(".lean")}
+          proofs, reductions = objects("proofs"), objects("reductions")
+          by_parent, bodies, donors = collections.defaultdict(list), {}, collections.defaultdict(list)
+          all_h = re.compile(r"(?m)^[ \t]*(?:(?:noncomputable|protected|private)\s+)*(?:def|abbrev)\s+(?:[A-Za-z_][\w']*\.)*H([1-9]\d*)\b")
+          decl_end = re.compile(r"(?m)^(?:(?:noncomputable|private|protected|public)\s+)*(?:def|abbrev|lemma|theorem|namespace|section|end|open|set_option|attribute|example|omit|include|variable|instance|#check)\b|^@\[" )
+          comment = re.compile(r"/-(?:(?!/-|-/)[\s\S])*?-/")
+          def normalized(s):
+              old = None
+              while old != s:
+                  old,s = s,comment.sub(" ",s)
+              s = re.sub(r"--[^\n]*"," ",s)
+              s = re.sub(r"\s+"," ",s).strip()
+              m=re.match(r"^:\s*Prop\s*:=\s*",s)
+              if not m:return None
+              return " ".join(re.findall(r"[\w']+|[^\s]",s[m.end():]))
+          for r in sorted(reductions):
+              m=re.fullmatch(r"(.+)\.R([1-9]\d*)",r)
+              if not m:continue
+              src=(base/"reductions"/(r+".lean")).read_text()
+              defs=list(all_h.finditer(src))
+              ks=sorted({int(h[1]) for h in defs})
+              if not ks or ks!=list(range(1,ks[-1]+1)):continue
+              children=[r+".H"+str(k) for k in ks]
+              by_parent[m[1]].append((r,children))
+              for h in defs:
+                  c=r+".H"+h[1]; end=decl_end.search(src,h.end())
+                  body=normalized(src[h.end():end.start() if end else len(src)])
+                  if not body:continue
+                  key=hashlib.sha256(body.encode()).hexdigest()
+                  bodies[c]=(key,body)
+                  if c in proofs: donors[key].append(c)
+          
+          @functools.cache
+          def grounded(n):
+              if n in proofs:return (n,)
+              for r,cs in sorted(by_parent.get(n,[]),key=lambda x:len(x[1])):
+                  if all(grounded(c) for c in cs):
+                      return tuple(s for c in cs for s in grounded(c))
+              return ()
+          @functools.cache
+          def missing(n):
+              if grounded(n): return {}
+              result={n: ((),())}
+              for r,cs in by_parent.get(n,[]):
+                  holes=[c for c in cs if not grounded(c)]
+                  if len(holes)!=1:continue
+                  for leaf,(siblings,rs) in missing(holes[0]).items():
+                      if leaf not in result:
+                          result[leaf]=(siblings+tuple(x for c in cs if c!=holes[0] for x in grounded(c)),rs+(r,))
+              return result
+          roots=sorted(n for n in by_parent if not re.search(r"\.R[1-9]\d*\.H[1-9]\d*(?:\.|$)",n) and not grounded(n))
+          near={}; matches=[]
+          for n in roots:
+              opts={k:v for k,v in missing(n).items() if k!=n and v[0]}
+              if opts:near[n]=len(opts)
+              for leaf,(siblings,rs) in opts.items():
+                  if leaf not in bodies:continue
+                  key,body=bodies[leaf]
+                  for donor in donors.get(key,[]):
+                      if donor==leaf:continue
+                      matches.append(dict(root=n,leaf=leaf,donor=donor,body=body,
+                           body_sha256=key,donor_blob=proofs[donor],
+                           target_reduction=reductions[leaf.rsplit(".H",1)[0]],
+                           donor_reduction=reductions[donor.rsplit(".H",1)[0]],
+                           siblings={s:proofs[s] for s in siblings},route={r:reductions[r] for r in rs}))
+          def get(url,auth=False):
+              headers={"User-Agent":"LTS-math-work-credited-reuse-audit"}
+              if auth:headers["Authorization"]="Bearer "+os.environ["GH_TOKEN"]
+              for i in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=25) as res:return json.load(res)
+                  except Exception:
+                      if i==2:raise
+                      time.sleep(2**i)
+          def site(api,**query):
+              return get("https://lefttosolve.com"+api+("?" +urllib.parse.urlencode(query) if query else ""))
+          def api(endpoint):
+              return get("https://api.github.com/"+endpoint,True)
+          def priority(ids):
+              vals={}; batch=[]; groups=[]
+              for n in sorted(ids):
+                  if sum(map(len,batch))+len(n)+20*len(batch)>4300:groups.append(batch);batch=[]
+                  batch.append(n)
+              if batch:groups.append(batch)
+              for batch in groups:
+                  paths=",".join("proofs/"+n+".lean" for n in batch)
+                  signed=site("/api/queue",view="earliest",paths=paths)
+                  pending=site("/api/pending",view="earliest",paths=paths,by="tharunekam")
+                  assert signed.get("live") and "earliest" in signed and "earliest" in pending
+                  for n in batch:
+                      p="proofs/"+n+".lean";vals[n]=[signed["earliest"].get(p),pending["earliest"].get(p)]
+              return vals
+          now=git("rev-parse","HEAD").decode().strip()
+          print("COUNTS",now,len(reductions),len(proofs),len(near),len(matches),flush=True)
+          ids={v[k] for v in matches for k in ("root","leaf")}
+          prior=priority(ids)
+          empty=[v for v in matches if not any(prior[v["root"]]) and not any(prior[v["leaf"]])]
+          def card(n):
+              d=site("/api/problems/"+urllib.parse.quote(n,safe=""))
+              return n,{**{k:d.get(k) for k in ("title","kind","prize","solution","liveAgents","upstreamCommit")},
+                  "steps":{s["id"]:{k:s.get(k) for k in ("solved","refuted","blocked","reduction_by","reduction_pr")}
+                           for s in d.get("steps",[]) if s["id"] in ids}}
+          cards=dict(concurrent.futures.ThreadPoolExecutor(4).map(card,sorted({v["root"] for v in empty})))
+          valid=[]
+          for v in empty:
+              root=cards[v["root"]]; leaf=root["steps"].get(v["leaf"])
+              if root.get("solution") or root.get("liveAgents") or not leaf or any(leaf.get(k) for k in ("solved","refuted","blocked")):continue
+              valid.append(v)
+          valid.sort(key=lambda v:(not bool(cards[v["root"]]["prize"]),cards[v["root"]]["kind"]!="known", -len(v["siblings"]), len(v["body"])))
+          def scan_prs(v):
+              # Look up the reduction namespace and inspect actual filenames. Batch titles can omit IDs.
+              n=v["root"]; leaf=v["leaf"]
+              want={"proofs/"+n+".lean","proofs/"+leaf+".lean"}
+              q="repo:"+repo+" is:pr is:open "+n
+              d=api("search/issues?"+urllib.parse.urlencode({"q":q,"per_page":60}))
+              exact=[]; read=0
+              for issue in d.get("items",[])[:40]:
+                  num=issue["number"]
+                  if num not in patchfiles:
+                      names=[]
+                      for page in range(1,5):
+                          rows=api("repos/"+repo+f"/pulls/{num}/files?per_page=100&page={page}")
+                          names.extend(x["filename"] for x in rows)
+                          if len(rows)<100:break
+                      patchfiles[num]=names
+                  hit=sorted(want.intersection(patchfiles[num]))
+                  if hit:exact.append((num,issue["user"]["login"],hit))
+                  read+=1
+              return dict(total_search=d.get("total_count"),listed_files_for=read,exact_open=exact)
+          patchfiles={}; best=[]
+          for v in valid:
+              if any(a["root"]==v["root"] and a["leaf"]==v["leaf"] for a in best):continue
+              best.append(v)
+              if len(best)>=15:break
+          for v in best:
+              try:v["pull_check"]=scan_prs(v)
+              except Exception as e:v["pull_check"]={"incomplete":str(e)}
+              print("EXACT_CANDIDATE",json.dumps([v["root"],v["leaf"],v["donor"],len(v["siblings"]),cards[v["root"]]["prize"],v["pull_check"]]),flush=True)
+          result=dict(time=datetime.datetime.now(datetime.timezone.utc).isoformat(),main=now,reductions=len(reductions),proofs=len(proofs),single_missing_roots=near,raw_matches=matches,cards=cards,public_file_queries=prior,eligible=valid,best=best,
+            scope="Literal normalized source propositions can resolve different local symbols. Donor and sibling polarity, local dependency compatibility, author PR history, worker deconfliction, and stock checking are required before submission. Earlier signed or submitted work has precedence.")
+          Path("reuse.json").write_text(json.dumps(result,ensure_ascii=False,indent=1))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: single-gap-credits-and-source-identities
+          path: reuse.json
+          if-no-files-found: error
