@@ -62,3 +62,25 @@ Every bucket of integer endpoints $b_0<b_1$ consists of $b_0<t\le b_1$ and has e
 | $U_{\rm den}$ | 38701376000000 |
 
 The verifier checks that the blocks account for exactly $n^2$ ordered pairs, that each physical assignment goes to its first eligible bucket, and that the final test is decreasing. It then checks $L_{16}U_{\rm den}>16U_{\rm num}$ by integer multiplication. The relative separation exceeds $6317$ parts per million. This contradicts (1) and the lower test simultaneously.
+
+## A smaller certificate at 175,000 ranks
+
+The same verifier now replays a second obstruction with $n=175000$. This improves the bound by sharpening the count of padded positive differences. In fact
+\[
+              (k-1)F(t)\le t+k^3+\binom{k}{3}.
+\]
+There are at most $t+k^3$ possible integer outputs $x-y+z$. A duplicate output must arise from swapping $x$ and $z$ while keeping $y$ fixed, by ordinary triple uniqueness. For both padded gaps to belong to the positive-gap list, $x>y$ and $z>y$; for both orientations to use one of the initial $k$ anchors, $x,z$ both belong to that initial prefix. A duplicate therefore determines three different vertices in the prefix with $y$ the smallest. This gives at most one excess copy per unordered three-subset, hence the displayed bound. Summation over the integer triangle and both signs now gives
+\[
+         G:=\sum_{d\ne0,\ {\rm old}}K_h(d)
+              \le\frac{h+2k^3+2\binom{k}{3}}{h(k-1)} .
+\]
+
+For this certificate use the same rank-charge formula with 3000 in place of 5600, geometric grid $321/320$, $h=1236^3$, $k=740$, and twelve equal smoothing pieces. Accordingly $144H\ge L_{144}$ replaces the four-piece lower bound. With the refined $G$ contributing $2nL_{\max}G$ in (1), the verifier outputs
+\[
+\begin{aligned}
+ L_{144}&=27331673557624624771394,\\
+ U_{\rm num}&=264773524960047190940003220443968,\qquad
+ U_{\rm den}=1395403637184 .
+\end{aligned}
+\]
+There are 2525 rank blocks, 5874 physical buckets, and 1536 final decreasing blocks. The integer comparison $L_{144} U_{\rm den}>144 U_{\rm num}$ holds with a relative margin exceeding 297 parts per million. Thus no ordinary unit-cubic row can reach index 175000. The original 500000-rank certificate remains independently reproducible.
