@@ -31,8 +31,14 @@ theorem sum_ge_tri (D : Finset ℕ) (hD : ∀ x ∈ D, 1 ≤ x) :
     rw [← add_sum_erase _ _ hM]
     nlinarith only [hn, hle, hih]
 
-private theorem telescoping_le {total shifted initial prefix tail diff cap : ℕ}
-    (hd : diff + initial = shifted) (hp : shifted + prefix = total)
+private theorem triangular_sum (r : ℕ) : ∑ d ∈ Icc 1 r, d = r * (r + 1) / 2 := by
+  suffices 2 * ∑ d ∈ Icc 1 r, d = r * (r + 1) by omega
+  induction r with
+  | zero => simp
+  | succ m ih => rw [sum_Icc_succ_top (by omega), mul_add, ih]; ring
+
+private theorem telescoping_le {total shifted initial firstPart tail diff cap : ℕ}
+    (hd : diff + initial = shifted) (hp : shifted + firstPart = total)
     (ht : initial + tail = total) (hle : tail ≤ cap) : diff ≤ cap := by omega
 
 /-- The exact Lindström inequality for any chosen number of index lags. -/
@@ -65,11 +71,7 @@ theorem lag_bound (N r : ℕ) (A : Finset ℕ) (hA : A ⊆ Icc 1 N)
       have := hpair.2; simp only [a, dif_pos (show p1.2 < k by omega), dif_pos (show p2.2 < k by omega)] at this
       exact congrArg Fin.val (e.injective (Subtype.ext this))
     cases p1; cases p2; simp only at h1' h2'; congr 1; omega
-  have htri : ∑ d ∈ Icc 1 r, d = r * (r + 1) / 2 := by
-    suffices 2 * ∑ d ∈ Icc 1 r, d = r * (r + 1) by omega
-    induction r with
-    | zero => simp
-    | succ m ih => rw [sum_Icc_succ_top (by omega), mul_add, ih]; ring
+  have htri := triangular_sum r
   have hP_card : P.card = r * k - r * (r + 1) / 2 := by
     rw [card_sigma]; simp only [card_range]
     have h1 : ∑ d ∈ Icc 1 r, (k - d) + ∑ d ∈ Icc 1 r, d = r * k := by
