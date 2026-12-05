@@ -35,7 +35,7 @@ theorem swapSlots_last {U : List Nat} {i : Nat} (hi : i < U.length) :
 
 theorem swapErase_cons_perm {U : List Nat} {i : Nat} (hi : i < U.length) :
     ((U[i]?.getD 0) :: swapErase U i).Perm U := by
-  obtain ⟨prefix, repr⟩ := List.getLast?_eq_some_iff.mp (swapSlots_last hi)
+  obtain ⟨ys, repr⟩ := List.getLast?_eq_some_iff.mp (swapSlots_last hi)
   have hperm := swapSlots_perm hi
   rw [repr] at hperm
   rw [swapErase, repr, List.dropLast_concat]
@@ -58,8 +58,8 @@ theorem swapErase_read (U : List Nat) (i j : Nat) (hj : j < U.length - 1) :
       if j = i then U[U.length - 1]?.getD 0 else U[j]?.getD 0 := by
   have hne : U.length - 1 ≠ j := by omega
   have jbound : j < U.length := by omega
-  simp only [swapErase, List.getElem?_dropLast, swapSlots_length, if_pos hj, swapSlots,
-    List.getElem?_set_ne hne]
+  simp only [swapErase, List.getElem?_dropLast, swapSlots_length, if_pos hj]
+  simp only [swapSlots, List.getElem?_set_ne hne]
   by_cases eq : j = i
   · subst i
     simp [List.getElem?_set_self jbound]
