@@ -28,7 +28,8 @@ private theorem incoming_update (t : Trie) (l : Lit) (bits : Nat) :
   · subst bits
     simp [incoming,W40TrieUpdate.update]
   · have nz : bits <<< (room*(key l &&& 31)) ≠ 0 := by
-      simp [Nat.shiftLeft_eq,z]
+      rw [Nat.shiftLeft_eq]
+      exact Nat.ne_of_gt (Nat.mul_pos (Nat.pos_of_ne_zero z) (Nat.two_pow_pos _))
     simp only [incoming,W40TrieUpdate.update,if_neg z,if_neg nz]
     cases W40TrieUpdate.updateAux (bits <<< (room*(key l &&& 31))) ((key l >>> 5)+1)
       t (key l >>> 5) <;> rfl
@@ -40,7 +41,8 @@ private theorem shifted_source {word q k r : Nat} (hr : r < room)
   simp only [Nat.testBit_shiftLeft,Bool.and_eq_true,decide_eq_true_eq] at set
   obtain ⟨lower,atBit⟩ := set
   have low : q%32 = k%32 := by
-    by_contra wrong
+    apply Classical.byContradiction
+    intro wrong
     have outside : room ≤ room*(q &&& 31)+r-room*(k &&& 31) := by
       simp only [low_index,room] at lower hr ⊢
       omega
@@ -121,6 +123,14 @@ private theorem clipped (t : Trie) (k : Nat) :
     physicalColumn 31 5 t k &&& activeMask = physicalColumn 31 5 t k := by
   simp [physicalColumn,Nat.and_assoc]
 
+private theorem left_clipped (t : Trie) (k : Nat) :
+    activeMask &&& physicalColumn 31 5 t k = physicalColumn 31 5 t k := by
+  rw [Nat.and_comm,clipped]
+
+private theorem left_chain (t : Trie) (k n : Nat) :
+    activeMask &&& (physicalColumn 31 5 t k &&& n) = physicalColumn 31 5 t k &&& n := by
+  rw [←Nat.and_assoc,left_clipped]
+
 private theorem swap_and (a b c : Nat) : a &&& (b &&& c) = b &&& (a &&& c) := by
   rw [← Nat.and_assoc,Nat.and_comm a b,Nat.and_assoc]
 
@@ -128,7 +138,7 @@ theorem row_sound {v : Nat → Bool} {r : Nat} (hr : r < room) (t : Trie) (ls : 
     (old : Sound v r t) (ok : modelsClause v ls) : Sound v r (row 5 31 t ls) := by
   have ref := visit_sound hr old [] ls t old ok
   rcases ls with _ | ⟨x,_ | ⟨y,_ | ⟨z,_ | ⟨w,_ | ⟨a,tail⟩⟩⟩⟩⟩
-  all_goals first | exact old | simpa [row,visit32,falsities,clipped,Nat.and_assoc,swap_and,Nat.and_comm] using ref
+  all_goals first | exact old | simpa [row,visit32,falsities,clipped,left_clipped,left_chain,Nat.and_assoc,swap_and,Nat.and_comm] using ref
 
 theorem sweep_sound {v : Nat → Bool} {r : Nat} (hr : r < room) (t : Trie) (rs : List (List Lit))
     (old : Sound v r t) (ok : ∀ c ∈ rs, modelsClause v c) : Sound v r (sweep 5 rs t) := by
