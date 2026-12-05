@@ -20,10 +20,20 @@ export function auditSubset(full, distance, options = {}) {
   const total = Number(source.match(/local_search_conclude \(total := (\d+)\)/)[1]);
   if (blocks.length !== Math.ceil(total / 16) || bases.length !== Math.ceil(total / 32))
     throw Error("row-block count disagrees with the theorem");
-  const automatic = full.includes("let actions := automaticActions idx pivot old seen");
-  const rankless = full.includes("let actions := ranklessActions idx pivot old seen");
-  if (automatic === rankless || !source.includes("decodeSubsetRow 21 i"))
-    throw Error("unexpected Lean witness constructor");
+  const decodedActions = full.includes("let actions := automaticActions idx pivot old seen") ||
+    full.includes("let actions := ranklessActions idx pivot old seen");
+  const maskActions = source.match(/private def rowActions \(i : ℕ\) : List \(Outcome × LocalWitness\) :=\n  let r := fields i\n  (automaticActions|ranklessActions|sharedClosingActions (true|false)) i r\.pivot r\.neighborhoods r\.seen \(r\.order\+\(if r\.order < 21 then 1 else 0\)\) (0 )?r\.residual/);
+  if (decodedActions === Boolean(maskActions)) throw Error("ambiguous Lean witness constructor");
+  const automatic = maskActions ? maskActions[1] === "automaticActions" || maskActions[2] === "true" :
+    full.includes("let actions := automaticActions idx pivot old seen");
+  const shared = Boolean(maskActions?.[1].startsWith("sharedClosingActions"));
+  if (maskActions) {
+    if (Boolean(maskActions[3]) === shared ||
+        !source.includes("subsetRowFields 21 (bases[i/32]?.getD 0) (finiteRowWord block (i%16))"))
+      throw Error("unexpected masked row decoder");
+  } else if (!source.includes("decodeSubsetRow 21 i")) {
+    throw Error("unexpected direct row decoder");
+  }
 
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   const bitLength = x => x === 0n ? 0 : x.toString(2).length;
@@ -101,7 +111,8 @@ export function auditSubset(full, distance, options = {}) {
     if (sizes || (data >> BigInt(offset))) throw Error("trailing row-block data");
   }
   const banks = Array.from({length:Math.ceil(total/32)}, (_,j) => words.slice(32*j,32*j+32));
-  return auditLean(source, {...options,banks,automatic,rankless:true});
+  return auditLean(source, {...options,banks,automatic,rankless:true,
+    sharedLayers:shared || Boolean(options.sharedLayers)});
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
