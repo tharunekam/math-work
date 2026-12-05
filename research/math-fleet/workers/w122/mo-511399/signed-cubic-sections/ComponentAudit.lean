@@ -1,0 +1,8 @@
+import PellComponentArithmetic
+#check SadowskiDouble.parameter_mod_eight
+#check SadowskiComponents.has_divisor_prime_to_six
+#check SadowskiComponents.translated_unit_obstruction
+#print axioms SadowskiDouble.no_integral_rational_double
+#print axioms SadowskiDouble.parameter_mod_eight
+#print axioms SadowskiComponents.has_divisor_prime_to_six
+#print axioms SadowskiComponents.translated_unit_obstruction

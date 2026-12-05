@@ -3,8 +3,16 @@ import Init.Data.Rat.Lemmas
 namespace SadowskiDouble
 
 private def allowed (u : Int) : Prop :=
-  u % 132=1 ∨ u%132=23 ∨ u%132=10 ∨ u%132=98 ∨
-  u%132=34 ∨ u%132=122 ∨ u%132=109 ∨ u%132=131
+  u % 264=1 ∨ u%264=155 ∨ u%264=10 ∨ u%264=230 ∨
+  u%264=34 ∨ u%264=254 ∨ u%264=109 ∨ u%264=263
+
+private theorem carry_residue (u v r : Int) (linear : u=23*v+132*r)
+    (parity : v%2=r%2) (old : allowed v) : allowed u := by
+  have shift : u%264=(155*v)%264 := by omega
+  rw [Int.mul_emod] at shift
+  unfold allowed at old ⊢
+  rw [shift]
+  rcases old with h|h|h|h|h|h|h|h <;> rw [h] <;> decide
 
 private theorem square_mono {a b : Int} (ha : 0≤a) (h : a≤b) : a*a≤b*b :=
   Int.le_trans (Int.mul_le_mul_of_nonneg_right h ha)
@@ -71,14 +79,27 @@ private theorem pell_residue (s : Nat) : ∀ u : Int, 0<u → u*u+32=33*(s:Int)*
       have lt : r.toNat<s := by dsimp [r]; omega
       have old : allowed v := ih r.toNat lt v hv (by rw [cast]; exact eqn)
       have linear : u=23*v+132*r := by dsimp [v,r]; omega
-      unfold allowed at *
-      omega
+      have sq (n : Int) : (n*n)%2=n%2 := by
+        rw [Int.mul_emod]
+        have cover : n%2=0 ∨ n%2=1 := by omega
+        rcases cover with h|h <;> rw [h] <;> decide
+      have parity : v%2=r%2 := by
+        have h : v*v+32=33*(r*r) := by change v*v+32=33*r*r at eqn; grind only
+        have vpar := sq v
+        have rpar := sq r
+        omega
+      exact carry_residue u v r linear parity old
 
-theorem parameter_residue (t s : Nat) (pell : s*s=33*t*t+46*t+17) :
-    t%4=0 ∨ t%4=3 := by
+theorem parameter_mod_eight (t s : Nat) (pell : s*s=33*t*t+46*t+17) :
+    t%8=4 ∨ t%8=7 := by
   have eqn : (s:Int)*s=33*(t:Int)*t+46*t+17 := by exact_mod_cast pell
   have h := pell_residue s (33*(t:Int)+23) (by omega) (by grind only)
   unfold allowed at h
+  omega
+
+theorem parameter_residue (t s : Nat) (pell : s*s=33*t*t+46*t+17) :
+    t%4=0 ∨ t%4=3 := by
+  have h := parameter_mod_eight t s pell
   omega
 
 private theorem sq_mod_four (v : Int) : (v*v)%4=0 ∨ (v*v)%4=1 := by
@@ -162,6 +183,7 @@ theorem no_integral_rational_double (t s : Nat) (pell : s*s=33*t*t+46*t+17)
   obtain ⟨u,v,h⟩ := tangent_integral_coordinate _ _ _ X Y m hy curve slope doubled
   exact no_double_squareclass t s pell x u v h
 
+#print axioms parameter_mod_eight
 #print axioms no_integral_rational_double
 #print axioms parameter_residue
 #print axioms no_double_squareclass

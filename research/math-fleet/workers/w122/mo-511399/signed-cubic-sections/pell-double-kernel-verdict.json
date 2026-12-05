@@ -1,15 +1,18 @@
 {
   "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "source_sha256": {
-    "PellDoubleObstruction.lean": "b67ad6c5f5afe4f889719bc5d9249ff0473b6ed39736e0cd57eb2faf8f591a2d",
+    "PellDoubleObstruction.lean": "0a61f53fdb2cf02a0995356c662e613290ef734e41fb52aed3037c3f4f07c078",
+    "DenominatorPersistence.lean": "087ebdf52696b6e69741fc1528c593a08116d0bd5c010b4e6af2946c3cd7b4d9",
     "ReimportPellDouble.lean": "151ce582feadc7f2d421d21be00e75de2da7c0d4851faae32a5467c87ffa3620",
-    "DenominatorPersistence.lean": "087ebdf52696b6e69741fc1528c593a08116d0bd5c010b4e6af2946c3cd7b4d9"
+    "PellComponentArithmetic.lean": "13133c654b618ab51afda59ac7367ed9b16aaba26fdc9e9ee3f8238f8e93b54d",
+    "ComponentAudit.lean": "a166d135b13971b7a7e4040e47e3c507096dc92e3fbff8bfbe750d3909b85f0c"
   },
   "stages": [
     {
       "command": "lean -j1 -o PellDoubleObstruction.olean PellDoubleObstruction.lean",
       "exit_status": 0,
       "stdout": [
+        "'SadowskiDouble.parameter_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'SadowskiDouble.no_integral_rational_double' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'SadowskiDouble.parameter_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'SadowskiDouble.no_double_squareclass' depends on axioms: [propext, Classical.choice, Quot.sound]"
@@ -29,6 +32,30 @@
         "'SadowskiDouble.no_integral_rational_double' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'SadowskiDouble.parameter_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'SadowskiDouble.no_double_squareclass' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "command": "LEAN_PATH=. lean -j1 -o PellComponentArithmetic.olean PellComponentArithmetic.lean",
+      "exit_status": 0,
+      "stdout": [
+        "'SadowskiComponents.has_divisor_prime_to_six' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SadowskiComponents.translated_unit_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "command": "LEAN_PATH=. lean -j1 ComponentAudit.lean",
+      "exit_status": 0,
+      "stdout": [
+        "SadowskiDouble.parameter_mod_eight (t s : Nat) (pell : s * s = 33 * t * t + 46 * t + 17) : t % 8 = 4 ∨ t % 8 = 7",
+        "SadowskiComponents.has_divisor_prime_to_six (t s : Nat) (pell : s * s = 33 * t * t + 46 * t + 17) :",
+        "  have c := 12 * t * t + 19 * t + 8;",
+        "  ∃ h, 1 < h ∧ h ∣ c ∧ h % 2 = 1 ∧ h % 3 ≠ 0",
+        "SadowskiComponents.translated_unit_obstruction (p b c x u v : Int) (pc : p ∣ c) (unit : ¬p ∣ v * ((b - c) * (b - 1)))",
+        "  (translate : (u + c * v) * (1 + b * x) = v * ((b - c) * (b - 1))) : ¬p ∣ u",
+        "'SadowskiDouble.no_integral_rational_double' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SadowskiDouble.parameter_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SadowskiComponents.has_divisor_prime_to_six' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SadowskiComponents.translated_unit_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
     {
