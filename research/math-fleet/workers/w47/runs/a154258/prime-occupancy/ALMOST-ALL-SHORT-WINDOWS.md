@@ -34,21 +34,25 @@ Set $\alpha=1/20+\epsilon$ with $0<\epsilon<\delta$. For $u$ in the needed range
 
 Every prime in these translated windows is odd. Choosing a box family of the required shift parity for each of the two input parities therefore requires no prime progression theorem. The same sieve and incidence bounds give the stated $\gg H$ inputs and $\gg m$ matched primes for each parity.
 
-## Decimal classes at the ordinary-prime threshold
+## Optimal counts for all decimal moduli up to a constant times log X
 
-The exponent $1/20+\delta$ also holds for all fixed binary–quinary moduli and all residues, with a restriction on one of the two index bands. Use an ordinary Fibonacci band with upper exponent strictly below $1/20+\delta$, and any separated larger squared-Fibonacci band with upper exponent strictly below one. Thus $F_s=o(H)$, while $F_t^2$ may be much larger than $H$. For prescribed $q=2^a5^b$ and the input parity lift $r\bmod M$, take squared indices $t$ with $F_t\equiv r\bmod2$. Such $t$ exist in every three consecutive indices, from the Fibonacci recurrence modulo 2. The [binary–quinary Fibonacci residue proof](DECIMAL-MATCHING.md) gives an index for every odd target modulo $M$; periodicity repeats that value within every block of $\pi_F(M)\le6M$ consecutive ordinary indices.
+The ordinary-prime exponent $1/20+\delta$ holds uniformly for **every** binary–quinary modulus $q=2^a5^b\le c_0\log X$ and every residue and compatible parity, with both optimal-order bounds. Here $c_0>0$ depends only on the chosen bands. Choose an ordinary Fibonacci band with upper exponent strictly below $1/20+\delta$, and any separated larger squared-Fibonacci band with upper exponent strictly below one. Thus $F_s=o(H)$, while $F_t^2$ may be much larger than $H$. Except for $O_{L,\delta}(X/m^L)$ starting points, simultaneously for all these $q$, residues and $H$, there are $\gg H/q$ inputs with $\gg m$ matched prime witnesses each. This includes every terminal string modulo $10^j\le c_0\log X$ and allows arbitrarily large fixed sublinear lower-deficit exponents through the squared term.
 
-For each candidate squared index $t$ and each dyadic subwindow of width $h\asymp H$, take a common bulk prime interval $(y-F_t^2,y-F_t^2+h/2]$. Jia's exceptional-set argument above supplies $\gg h/m$ primes there, simultaneously for all these $O(m)$ translations and $O(m)$ widths. All of them give inputs in the full window after adding $F_t^2$ and any allowed $F_s$, for $X$ sufficiently large. Choose a reduced class $a_t\bmod M$ containing at least a $1/\varphi(M)$ fraction of those primes. The choice may depend on $t$ and on the window. Since $a_t$ is odd and $F_t$ has the input parity, $r-a_t-F_t^2$ is odd. Every ordinary-index interval of length $6M$ therefore has some $s$ with $F_s\equiv r-a_t-F_t^2\bmod M$. This supplies $\gg H/(\varphi(M)m)$ primes for that selected pair in the needed congruence class of inputs. In particular, selecting one such pair per full product of two $6M$-term index intervals supplies the first moment of the concentration argument with box parameter $6M$.
+Lift the given class and parity to $r\bmod M$ with $M=\operatorname{lcm}(2,q)$. Take the $\gg m$ squared indices $t$ for which $F_t\equiv r\bmod2$. These have gaps of at most three indices by the Fibonacci recurrence modulo 2. For each such $t$ and each dyadic subwindow of width $h\asymp H$, use the prime interval $(y-F_t^2,y-F_t^2+h/2]$. The preceding Jia argument gives $\gg H/m$ primes here simultaneously for all $O(m)$ translations and $O(m)$ widths, with the same exceptional-start estimate. These prime counts do not involve the modulus. All ordinary summands are eventually at most $h/2$, so adding $F_s+F_t^2$ sends every one of these primes into the target window.
 
-For every fixed binary–quinary modulus the result is $\gg_q H/q$ inputs per residue and compatible parity, each with $\gg_q\log X$ matched prime witnesses in every $H\ge X^{1/20+\delta}$ up to $X$, off $O_L(X/m^L)$ starting points. Arbitrarily large fixed sublinear deficit exponents are possible through the larger squared term. The common bulk restricts only the ordinary term. The same starting set works simultaneously across these moduli, since the applications of Jia involve no modulus.
+For **each** prime $p$ in this bulk, $r-p-F_t^2$ is an odd residue modulo $M$. By the [binary–quinary Fibonacci residue theorem](DECIMAL-MATCHING.md), every odd residue occurs in the Fibonacci sequence modulo $M$. Its pair period satisfies $\pi_F(M)\le6M$. Each ordinary-index band has length at least $c_1m$. Choose $c_0$ small enough that $6M\le c_1m/2$. Then each required residue occurs at least $\lfloor c_1m/\pi_F(M)\rfloor\gg m/M$ times within that band. Every such $s$ gives a representation with $n\equiv r\bmod M$ and with the Sun parity condition, since $F_s$ is odd. The allowed $s$ can depend on both $p$ and $t$. This counts primes in every bulk residue class together and requires no lower bound for a particular prime progression.
 
-Quantitatively let any fixed $\eta>0$ be given and take all $q=2^a5^b\le m^{1/4-\eta}$. The relative singular-weight error for the selected family is then $O((6M)^4\log(2m)/m)=o(1)$. Also $M/\varphi(M)$ is bounded by $5/2$. The remaining argument of the [concentration proof](MATCHING-CONCENTRATION.md), using its unrestricted sieve upper bounds for the selected edges, gives uniformly
+Summing over all $t,p,s$, the prime-incidence count on the prescribed progression satisfies
 \[
- \gg {H\over M\log(2M)}
- \quad\text{inputs with}\quad
- \gg {M\over\varphi(M)}\,{m\over M^2}
+ \sum_n E_n\gg m\cdot{H\over m}\cdot{m\over M}={Hm\over M}.
 \]
-matched witnesses. Thus all prescribed terminal strings modulo $10^j\le m^{1/4-\eta}$ are included. The ordinary prime supply in each bulk and numerical constants remain independent of the modulus.
+For the full graph on the two bands the unrestricted polynomial singular moment and the two-form progression sieve give
+\[
+ \sum_n\sum_v\deg_n(v)^2
+ \ll {HmM\over\varphi(M)^2}
+ \ll {Hm\over M},
+\]
+uniformly since $M/\varphi(M)\le5/2$ for this modulus family. Indeed there are $O(m^2)$ single-edge terms and the weights of all common-index off-diagonal collisions total $O(m^3)$. A shift whose residual is not reduced contributes no prime since the primes are comparable with $X$ and $M=O(m)$. Cauchy–Schwarz for the endpoints of a maximal matching now gives $\sum_n\nu_n\gg Hm/M$. At most $2H/M$ inputs are in the class, and $\nu_n=O(m)$ for each. Discarding those with $\nu_n$ at most a sufficiently small multiple of $m$ leaves $\gg H/M$ qualifying inputs. No constants in this argument deteriorate with the decimal length.
 
 ## An almost-all-moduli extension
 
