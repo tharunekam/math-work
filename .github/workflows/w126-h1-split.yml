@@ -1,0 +1,182 @@
+name: Check both geometric cases of Erdős 107 H1
+
+on:
+  push:
+    branches: [research/math-fleet/w126]
+    paths:
+      - .github/workflows/w126-h1-split.yml
+      - research/math-fleet/workers/w126/erdos107-h1/split/proofs/*.lean
+      - research/math-fleet/workers/w126/erdos107-h1/split/reductions/*.lean
+
+permissions:
+  contents: read
+
+env:
+  CANONICAL: c349c38bc0ef0c7c2ba8d955fbc491bd3182e26f
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  WORKER: research/math-fleet/workers/w126/erdos107-h1/split
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: reduction
+            file: reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1.R1.lean
+            target: OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.H1
+            type: reduction
+          - label: forced
+            file: proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1.R1.H1.lean
+            target: OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H1_R1.H1
+            type: step
+          - label: positive
+            file: proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1.R1.H2.lean
+            target: OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H1_R1.H2
+            type: step
+    name: Verify ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      FILE: ${{ matrix.file }}
+      EXPECTED: ${{ matrix.target }}
+      TYPE: ${{ matrix.type }}
+    steps:
+      - name: Read both proof files and their reduction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w126/erdos107-h1/split
+            research/lefttosolve/oeis-a271648/checker
+
+      - name: Read trusted checker, catalogue and reduction ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107*.lean
+
+      - name: Bind every proposed file to the worker commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p result canonical/proofs canonical/reductions
+          for kind in proofs reductions; do
+            for source in evidence/"$WORKER"/"$kind"/*.lean; do
+              dest="$kind/$(basename "$source")"
+              test -z "$(git -C canonical ls-tree "$CANONICAL" -- "$dest")"
+              blob=$(git -C evidence rev-parse "HEAD:$WORKER/$dest")
+              cp "$source" "canonical/$dest"
+              test "$(git -C canonical hash-object "$dest")" = "$blob"
+              sha256sum "canonical/$dest" >> result/sources.sha256
+            done
+          done
+          printf 'canonical=%s\nformal=%s\nmathlib=%s\nworker_commit=%s\n' "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" > result/revisions.txt
+          jq -e --arg target "$FORMAL" '.meta.upstreamCommit == $target' canonical/data/catalog.json >/dev/null
+          (cd canonical && python3 -I tools/lint.py "$FILE" data/catalog.json) > result/lint.json
+          jq -e --arg file "$FILE" --arg target "$EXPECTED" --arg type "$TYPE" '.ok and .errors==[] and .file==$file and .target==$target and .type==$type' result/lint.json > /dev/null
+
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install pinned Lean and restore upstream Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F "$LEAN_COMMIT" result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Check the exact upstream declaration and its axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$bin")")
+          rootfs="$RUNNER_TEMP/w126-rootfs"
+          out="$RUNNER_TEMP/w126-out"
+          mkdir -p "$rootfs"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w126-split:local >/dev/null
+          cmd=(bash /repo/tools/check.sh "$FILE" /out/verdict.json)
+          printf '%q ' "${cmd[@]}" >result/command.txt
+          printf '\n' >>result/command.txt
+          rc=0
+          timeout -k 20 4100 docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -e LEAN_NUM_THREADS=1 -w /repo w126-split:local \
+            /usr/bin/time -v -o /out/resource-usage.txt "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+          printf '%s\n' "$rc" >result/checker.exit
+          cp -a "$out/." result/
+          cat result/checker.stdout
+          cat result/checker.stderr >&2
+          test "$rc" = 0
+          jq -e --arg file "$FILE" --arg target "$EXPECTED" --arg type "$TYPE" '.verdict=="accepted" and .ok and .errors==[] and .file==$file and .target==$target and .type==$type' result/verdict.json > /dev/null
+          cat result/verdict.json
+
+      - name: Require a complete warning-free Lean diagnostic log
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import json, pathlib, re
+          verdict = json.loads(pathlib.Path("result/verdict.json").read_bytes())
+          log = verdict["log"]
+          # tools/check.sh retains at most the final 6000 characters of the
+          # compile diagnostics. A full log at the cap cannot certify cleanliness.
+          if len(log) >= 6000:
+              raise SystemExit("The official Lean diagnostic log reached its truncation limit")
+          if re.search(r"(?m)^.*:\d+:\d+: (?:warning|error):", log):
+              raise SystemExit("The accepted proof has compiler warnings or errors; see verdict.json")
+          print("Complete Lean diagnostic log has zero warnings and zero errors")
+          PYTHON
+
+      - name: Hash receipt files
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          (cd result && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum) > result/SHA256SUMS
+
+      - name: Archive original checker outputs
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w126-h1-split-${{ matrix.label }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+
