@@ -15,6 +15,49 @@ open scoped Classical
 
 noncomputable section
 
+/-- The arithmetic condition used by the bounded-profile reduction. -/
+def Compatible (b : ℕ → ℕ) : Prop :=
+  ∀ i j x y : ℕ, 0 < i → 0 < j → 0 < b i → 0 < b j →
+    (x = b i ∨ x = b i+i) → (y = b j ∨ y = b j+j) →
+    x < y → b (y-x) = x
+
+/-- Recover the represented marks from positive cells. The endpoints in the
+code are increased by one, so this works when the recovered ruler contains zero. -/
+def carried (b : ℕ → ℕ) : Set ℕ :=
+  {x | ∃ i, 0 < i ∧ 0 < b i ∧ (x+1 = b i ∨ x+1 = b i+i)}
+
+theorem carried_represents {b : ℕ → ℕ} (compat : Compatible b) (i : ℕ) (hi : 0 < i)
+    (x : ℕ) : b i = x+1 ↔ x ∈ carried b ∧ x+i ∈ carried b := by
+  constructor
+  · intro eq
+    exact ⟨⟨i, hi, by omega, Or.inl eq.symm⟩,
+      ⟨i, hi, by omega, Or.inr (by omega)⟩⟩
+  · rintro ⟨⟨u, hu, bu, xu⟩, ⟨v, hv, bv, yv⟩⟩
+    have h := compat u v (x+1) (x+i+1) hu hv bu bv xu yv (by omega)
+    rwa [show x+i+1-(x+1)=i by omega] at h
+
+/-- The same cross-cell identity forces Sidonicity of the reconstructed ruler. -/
+theorem carried_sidon {b : ℕ → ℕ} (compat : Compatible b) : IsSidon (carried b) := by
+  have lower {x y : ℕ} (hx : x ∈ carried b) (hy : y ∈ carried b) (hle : x < y) :
+      b (y-x) = x+1 :=
+    (carried_represents compat (y-x) (by omega) x).mpr
+      ⟨hx, by rwa [show x + (y-x) = y by omega]⟩
+  intro a ha c hc u hu v hv eq
+  rcases Nat.lt_trichotomy a c with lt | ac | gt
+  · have e₁ := lower ha hc lt
+    have e₂ := lower hv hu (by omega)
+    rw [show u-v=c-a by omega] at e₂
+    right
+    exact ⟨by omega, by omega⟩
+  · left
+    exact ⟨ac, by omega⟩
+  · have e₁ := lower hc ha gt
+    have e₂ := lower hu hv (by omega)
+    rw [show v-u=a-c by omega] at e₂
+    right
+    exact ⟨by omega, by omega⟩
+
+
 /-- Every positive difference has either its unique lower mark, shifted by one,
 or a zero entry. The value at zero is immaterial to the sum. -/
 theorem exists_code {A : Set ℕ} (sid : IsSidon A) :
