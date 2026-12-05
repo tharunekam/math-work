@@ -64,13 +64,14 @@ theorem support_stable (w : List Bool) (k : ℕ) :
 private theorem support_after (w : List Bool) (b k : ℕ) (hb : 63 ≤ b) :
     support w (w.length*b+k) = support w (w.length*63+k) := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hb
+  clear hb
   induction d with
   | zero => rfl
   | succ d ih =>
     have now := support_stable w (w.length*d+k)
     have a : w.length*(63+(d+1))+k =
         w.length + w.length*63 + (w.length*d+k) := by
-      rw [Nat.mul_add, Nat.mul_succ]; omega
+      rw [Nat.mul_add w.length 63 (d+1), Nat.mul_succ w.length d]; omega
     have b : w.length*(63+d)+k = w.length*63+(w.length*d+k) := by
       rw [Nat.mul_add]; omega
     rw [a, now, ←b]
