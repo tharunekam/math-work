@@ -36,7 +36,7 @@ theorem outside_column [Fintype R] [DecidableEq R] [Fintype C]
     ext i t
     exact congrFun (hcol t) i
   apply nonunit
-  apply Matrix.isUnit_iff_isUnit_det.mp
+  apply (Matrix.isUnit_iff_isUnit_det B).mp
   apply Matrix.mulVec_surjective_iff_isUnit.mp
   intro y
   obtain ⟨v,hv⟩ := onto y
