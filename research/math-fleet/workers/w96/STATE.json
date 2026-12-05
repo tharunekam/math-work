@@ -55,7 +55,7 @@
     "kernel_finite_example": "65 marks, coefficient 1, horizon 6"
   },
   "written_result": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/GROWING-RULERS.md",
-  "remaining": "Prove that the optimal finite coefficient tends to infinity, or bound it uniformly and extract a counterexample by compactness. Its exact optimum is 1 through horizon 10. The available upper bounds are 5/4 at horizon 11 and 261937/131072 at horizon 12.",
+  "remaining": "Prove that the optimal finite coefficient diverges or bound it uniformly at every horizon. Finite optima are one through H=10. Native upper bounds are 352937/294912 at H=11 and 45055/28672 at H=12.",
   "finite_witnesses": [
     {
       "D": 1,
@@ -108,11 +108,76 @@
     "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/RUZSA-LIFT-BOUND.md"
   ],
   "finite_envelopes": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/finite/FINITE-ENVELOPES.md",
-  "phase": "Proving the precise arbitrary finite-prefix equivalence and checking a full finite optimum in Lean",
+  "phase": "Verifying finite and analytic modules against pinned Lean. Building larger examples and seeking an obstruction at unbounded horizons.",
   "upstream_pr": null,
   "continuation": {
     "scheduled": "conditional fallback in the existing prize-research schedule",
     "recurring_task": "Advance the claimed prize proof",
     "baseline": "797c6550e0436cbc1052c4262faff48b6a55d754"
+  },
+  "updated_at": "2026-12-05T08:43:00Z",
+  "operations_heartbeat": "490084fe1646fab0ac9a69496bcab162f5dac1dc",
+  "finite_best_by_horizon": [
+    {
+      "H": 10,
+      "lower": "1",
+      "upper": "1",
+      "checks": "all gaps and unordered sums; Lean audit queued"
+    },
+    {
+      "H": 11,
+      "lower": "1",
+      "upper": "352937/294912",
+      "H_attained": 8,
+      "marks": 2049,
+      "last": 58487555,
+      "source": "966cab395e8b774031aa92a85927578ced948f44",
+      "receipt": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/finite/H11-checks.json"
+    },
+    {
+      "H": 12,
+      "lower": "1",
+      "upper": "45055/28672",
+      "H_attained": 6,
+      "marks": 4097,
+      "last": 320565982,
+      "source": "966cab395e8b774031aa92a85927578ced948f44",
+      "receipt": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/finite/H12-checks.json"
+    }
+  ],
+  "generation_4": {
+    "ordinary_proofs": [
+      {
+        "commit": "41dafc2ea6a4e7d4cac5d8d9e46ef6bbc059991c",
+        "path": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/UNIFORM-PREFIX.md"
+      },
+      {
+        "commit": "964b83b2e0b61619c5c20d0751cc1ba4f1b9c65e",
+        "path": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/PERFECT-DIFFERENCE-OVERLAP.md"
+      },
+      {
+        "commit": "964b83b2e0b61619c5c20d0751cc1ba4f1b9c65e",
+        "path": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/CATEGORY-BARRIER.md"
+      }
+    ],
+    "verification_in_flight": [
+      {
+        "name": "finite H10 and integer optima",
+        "sha": "41dafc2ea6a4e7d4cac5d8d9e46ef6bbc059991c",
+        "run": 47499287234
+      },
+      {
+        "name": "finite deletion, prefix, and counting theorems",
+        "sha": "41dafc2ea6a4e7d4cac5d8d9e46ef6bbc059991c",
+        "run": 47499287259
+      },
+      {
+        "name": "one residue at each of H11 and H12, previous packets",
+        "sha": "e1bbf07470c16383a92a8bc5cf20bdd06f40366d",
+        "run": 47499325594
+      }
+    ],
+    "finite_reproduction": "966cab395e8b774031aa92a85927578ced948f44",
+    "queue_verified": "The exact sparse-difference child already has official PR 88790, four child proof files have signed prior submissions, and the bounded-window refutation is already present in a replacement reduction."
   }
 }
