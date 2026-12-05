@@ -8,31 +8,37 @@ open W91.DyadicDropCount W91.ExactDoublingObstruction
 noncomputable def shortDrops (Y c : ℕ) : Finset ℕ :=
   (Finset.Ico Y (2*Y^2)).filter fun n => squareSize (2*n)+c < 2*squareSize n
 
-theorem short_witness (a m c : ℕ) (ha : 1 ≤ a)
-    (hm : m < 2*2^a) (hsur : m+1+c ≤ squareSize m) :
-    ∃ j < a+1, squareSize (2*(2^j*m))+c < 2*squareSize (2^j*m) := by
-  let Y : ℕ := 2^a
-  let t : ℕ := 2*Y
-  let n : ℕ := t*m
-  have hy : 2 ≤ Y := (show (2:ℕ)^1 ≤ 2^a from Nat.pow_le_pow_right (by decide) ha)
-  have ht : 2 ≤ t := by dsimp [t]; omega
-  have hend : squareSize n < t*(m+1) := W91.LindstromProductEndpoint.product_endpoint t m ht hm
+/-- An additional surplus s forces a drop of size c+1 by any dyadic
+multiplier satisfying m≤s(2^d s−1). -/
+theorem surplus_witness (m s c d : ℕ) (hts : 2 ≤ 2^d*s) (hm : m ≤ s*(2^d*s-1))
+    (hsur : m+s+c ≤ squareSize m) :
+    ∃ j < d, squareSize (2*(2^j*m))+c < 2*squareSize (2^j*m) := by
+  have hend : squareSize (2^d*m) < 2^d*(m+s) :=
+    W91.LindstromProductEndpoint.product_endpoint_surplus (2^d) m s hts hm
   by_contra! hall
-  have iterate (j : ℕ) (hj : j ≤ a+1) :
-      2^j*(m+1)+c ≤ squareSize (2^j*m) := by
+  have iterate (j : ℕ) (hj : j ≤ d) :
+      2^j*(m+s)+c ≤ squareSize (2^j*m) := by
     induction j with
     | zero => simpa using hsur
     | succ j ih =>
       have prev := Nat.mul_le_mul_left 2 (ih (by omega))
       have step := hall j (by omega)
       have mul (x : ℕ) : 2^(j+1)*x = 2*(2^j*x) := by rw [pow_succ]; ring
-      rw [mul (m+1), mul m]
+      rw [mul (m+s),mul m]
       omega
-  have hit := iterate (a+1) le_rfl
-  have hpow : (2:ℕ)^(a+1)=t := by dsimp [t,Y]; rw [pow_succ]; ring
-  rw [hpow] at hit
-  change t*(m+1)+c ≤ squareSize n at hit
+  have hit := iterate d le_rfl
   omega
+
+theorem short_witness (a m c : ℕ) (ha : 1 ≤ a)
+    (hm : m < 2*2^a) (hsur : m+1+c ≤ squareSize m) :
+    ∃ j < a+1, squareSize (2*(2^j*m))+c < 2*squareSize (2^j*m) := by
+  have hY : 2 ≤ 2^a := (show (2:ℕ)^1 ≤ 2^a from Nat.pow_le_pow_right (by decide) ha)
+  have he : (2:ℕ)^(a+1)=2*2^a := by rw [pow_succ, Nat.mul_comm]
+  refine surplus_witness m 1 c (a+1) ?_ ?_ hsur
+  · rw [he,Nat.mul_one]
+    omega
+  · rw [he,Nat.mul_one,Nat.one_mul]
+    omega
 
 theorem starts_le_short (a c : ℕ) (ha : 1 ≤ a) :
     (starts (2^a) c).card ≤ (shortDrops (2^a) c).card := by

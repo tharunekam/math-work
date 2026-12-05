@@ -14,6 +14,22 @@ function replay() {
       if (m === r) boundaryPairs++;
     }
   }
+  let surplusTests = 0;
+  let surplusBoundaryTests = 0;
+  for (let t = 1n; t <= 32n; t++) {
+    for (let s = 1n; s <= 8n; s++) {
+      const r = t * s - 1n;
+      if (r === 0n) continue;
+      for (let m = 0n; m <= s * r; m++) {
+        const twiceP = r * t * (2n * m + s);
+        const delta = twiceP ** 2n - 4n * r * (r + 1n) * (t * m) ** 2n;
+        const factored = r * t ** 2n * (4n * m * (s * r - m) + r * s ** 2n);
+        if (delta !== factored || delta <= 0n) throw Error("surplus endpoint identity");
+        surplusTests++;
+        if (m === s*r) surplusBoundaryTests++;
+      }
+    }
+  }
   let sidonSets = 0;
   let testedLags = 0;
   let allSubsets = 0;
@@ -56,7 +72,7 @@ function replay() {
       exactSizeTests++;
     }
   }
-  return {parameterPairs, boundaryPairs, allSubsets, sidonSets, testedLags, exactSizeTests, h};
+  return {parameterPairs, boundaryPairs, surplusTests, surplusBoundaryTests, allSubsets, sidonSets, testedLags, exactSizeTests, h};
 }
 
-console.log(JSON.stringify(replay(), null, 2));
+console.log(JSON.stringify({arithmetic: "BigInt identities, integer subset enumeration, V8 replay", ...replay()}, null, 2));

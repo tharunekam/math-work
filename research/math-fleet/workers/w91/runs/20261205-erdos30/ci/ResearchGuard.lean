@@ -110,6 +110,9 @@ import PartialCostasRuler
 import Singer707Interval
 import LindstromProductEndpoint
 import ShortDyadicShell
+import ShortDyadicExamples
+import ShortPublishedDrops
+import SingerElementaryInterval
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -536,3 +539,13 @@ import ShortDyadicShell
 #print axioms W91.ShortDyadicShell.short_witness
 #print axioms W91.ShortDyadicShell.starts_le_short
 #print axioms W91.ShortDyadicShell.covered_le_short
+#print axioms W91.LindstromProductEndpoint.product_endpoint_surplus
+#print axioms W91.ShortDyadicShell.surplus_witness
+#print axioms W91.ShortDyadicExamples.strict_drop_at_eleven_or_twenty_two
+#print axioms W91.ShortDyadicExamples.two_mark_drop
+#print axioms W91.ShortPublishedDrops.four_mark_drop
+#print axioms W91.ShortPublishedDrops.two_mark_drop
+#print axioms W91.ShortPublishedDrops.one_mark_drop
+#print axioms W91.SingerElementaryInterval.constant_cap
+#print axioms W91.SingerElementaryInterval.singer_gap
+#print axioms W91.SingerElementaryInterval.prime_power_interval
