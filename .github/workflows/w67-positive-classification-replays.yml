@@ -1,0 +1,70 @@
+name: W67 positive extension classification replays
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: ['research/math-fleet/workers/w67/positive-classification-replays/request.json']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        cohort: [independent405, unique335]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify and replay
+        env:
+          COHORT: ${{ matrix.cohort }}
+          SHARD: ${{ matrix.shard }}
+          PACKET: research/math-fleet/workers/w67/positive-classification-replays
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          p=pathlib.Path(os.environ['PACKET']);r=json.loads((p/'request.json').read_bytes());assert r['schema']=='w67-positive-classification-replays-v1' and r['shards_each']==32
+          assert hashlib.sha256((p/'run.py').read_bytes()).hexdigest()==r['runner_sha256']
+          subprocess.run(['python',str(p/'run.py'),os.environ['COHORT'],os.environ['SHARD']],check=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: positives-${{ matrix.cohort }}-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            results/receipt.json
+            results/rows.*.xz
+            results/labels.xz
+            results/out.*.xz
+          if-no-files-found: error
+  combine:
+    runs-on: ubuntu-latest
+    needs: check
+    if: always()
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: positives-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: shards
+      - name: Validate both cohorts and reconstruct the global positive table
+        env:
+          PACKET: research/math-fleet/workers/w67/positive-classification-replays
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          p=pathlib.Path(os.environ['PACKET']);r=json.loads((p/'request.json').read_bytes());assert hashlib.sha256((p/'combine.py').read_bytes()).hexdigest()==r['aggregate_sha256']
+          subprocess.run(['python',str(p/'combine.py'),'shards','combined'],check=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: positives-combined-${{ github.run_id }}-${{ github.run_attempt }}
+          path: combined/
+          if-no-files-found: error
