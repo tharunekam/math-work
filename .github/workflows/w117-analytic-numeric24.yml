@@ -1,0 +1,147 @@
+name: Verify the full Green17 sparse-even inference chain
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/selection.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  CODE: research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24
+  BASE: research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional
+      - name: Set up the pinned kernel
+        run: |
+          set -euo pipefail
+          mkdir -p work receipts
+          cd work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee ../receipts/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipts/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reconstruct both signed inputs and compile the primitive clause types
+        run: |
+          set -euo pipefail
+          code="$PWD/$CODE"
+          base="$PWD/$BASE"
+          cd work
+          python3 -I "$code/cnf.py" known
+          cat "$code"/exact-native-tape/part-* > packed.xz
+          printf '%s  %s\n' 777f9dd0f8c554ff8d7f68d5aabd693d4eaebb8a84e622b046d69b328eae06b8 packed.xz | sha256sum -c -
+          xz -dc packed.xz > trace.lrat
+          printf '%s  %s\n' eaa06374f2e556f63c639234dbff7641cffbc378afeaf65a683eb4c5731641a2 input.cnf af3525823399b81167799ec706325bf72aab53c58d3a5453127add05b51678ff trace.lrat | sha256sum -c -
+          c++ -std=c++20 -O2 "$code/strict.cpp" -o strict
+          ./strict input.cnf trace.lrat | tee ../receipts/replay.json
+          python3 -I "$base/translate.py" input.cnf trace.lrat . --size 96 --pages 2000
+          python3 -I "$base/connect.py" trace.lrat .
+          python3 -I "$code/source_prefix.py" input.cnf . .
+          cp manifest.json initial-map.json original24-sources.json ../receipts/
+          tar -cf - -- *.lean manifest.json initial-map.json original24-sources.json | xz -T2 -3 > ../receipts/source-24.tar.xz
+          python3 -I "$code/build.py" prepare . ../receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-sparse24-base
+          path: receipts
+  prove:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 280
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional
+      - name: Set up the pinned kernel
+        run: |
+          set -euo pipefail
+          mkdir -p work receipts
+          cd work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee ../receipts/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipts/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify each assigned inference page against the genuine source-bound clause types
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          python3 -I "$BASE/get.py" green17-sparse24-base source-24.tar.xz work/source.tar.xz
+          tar -xJf work/source.tar.xz -C work
+          python3 -I "$BASE/get.py" green17-sparse24-base prepare-objects.tar.xz work/base.tar.xz
+          tar -xJf work/base.tar.xz -C work
+          python3 -I "$CODE/build.py" shard work receipts --index "$SHARD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-sparse24-shard-${{ matrix.index }}
+          path: receipts
+  link:
+    needs: prove
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional
+      - name: Set up the pinned kernel
+        run: |
+          set -euo pipefail
+          mkdir -p work receipts
+          cd work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee ../receipts/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipts/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Chain every actual premise through the empty clause
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I "$BASE/get.py" green17-sparse24-base source-24.tar.xz work/source.tar.xz
+          tar -xJf work/source.tar.xz -C work
+          python3 -I "$BASE/get.py" green17-sparse24-base prepare-objects.tar.xz work/base.tar.xz
+          tar -xJf work/base.tar.xz -C work
+          for shard in {0..23}; do
+            python3 -I "$BASE/get.py" "green17-sparse24-shard-$shard" "shard$shard-objects.tar.xz" "work/checked$shard.tar.xz"
+            tar -xJf "work/checked$shard.tar.xz" -C work
+            rm "work/checked$shard.tar.xz"
+          done
+          python3 -I "$CODE/build.py" link work receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-sparse24-final-derivation
+          path: receipts

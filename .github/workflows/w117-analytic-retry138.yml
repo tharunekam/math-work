@@ -1,0 +1,107 @@
+name: Complete all Green17 138-cell finite proofs from the previously verified base
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional/retry-selection.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  CODE: research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138
+jobs:
+  certify:
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138
+      - name: Reconstruct and bind the complete 138-cell proof input
+        shell: bash
+        run: |
+          set -euo pipefail
+          code="$PWD/$CODE"
+          mkdir -p work receipts
+          cd work
+          python3 -I "$code/typed_interval.py" 138 10 density input.cnf
+          cat "$code"/trace/part-* | xz -dc > trace.lrat
+          printf '%s  %s\n' 39e83598ffe4bd921e035a1374aa7356bbb42b92b8f55ae29b4c2c37aa668756 input.cnf 7c5b01051080c365f87c8f4d91c99fb3d96c09e01273471ab7ae4a6fdac62eaf trace.lrat | sha256sum -c -
+          python3 -I "$code/propositional/translate.py" input.cnf trace.lrat .
+          python3 -I "$code/propositional/connect.py" trace.lrat .
+          cp manifest.json ../receipts/
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee ../receipts/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipts/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check every assigned direct propositional proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          python3 -I "$CODE/propositional/get.py" green17-bool138-base prepare-objects.tar.xz work/base.tar.xz --run 47521165645 --sha256 a19edb34daa52e63f3f246e88dce3fa58a31595baa210cd3b4e3b30b2a3508f1
+          tar -xJf work/base.tar.xz -C work
+          python3 -I "$CODE/propositional/build.py" shard work receipts --index "$SHARD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-bool138-shard-${{ matrix.index }}
+          path: receipts
+  link:
+    needs: certify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138
+      - name: Reconstruct and bind the complete 138-cell proof input
+        shell: bash
+        run: |
+          set -euo pipefail
+          code="$PWD/$CODE"
+          mkdir -p work receipts
+          cd work
+          python3 -I "$code/typed_interval.py" 138 10 density input.cnf
+          cat "$code"/trace/part-* | xz -dc > trace.lrat
+          printf '%s  %s\n' 39e83598ffe4bd921e035a1374aa7356bbb42b92b8f55ae29b4c2c37aa668756 input.cnf 7c5b01051080c365f87c8f4d91c99fb3d96c09e01273471ab7ae4a6fdac62eaf trace.lrat | sha256sum -c -
+          python3 -I "$code/propositional/translate.py" input.cnf trace.lrat .
+          python3 -I "$code/propositional/connect.py" trace.lrat .
+          cp manifest.json ../receipts/
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee ../receipts/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipts/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Link all eleven thousand seven hundred ninety-two actual deductions through the final empty clause
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I "$CODE/propositional/get.py" green17-bool138-base prepare-objects.tar.xz work/base.tar.xz --run 47521165645 --sha256 a19edb34daa52e63f3f246e88dce3fa58a31595baa210cd3b4e3b30b2a3508f1
+          tar -xJf work/base.tar.xz -C work
+          for shard in {0..7}; do
+            python3 -I "$CODE/propositional/get.py" "green17-bool138-shard-$shard" "shard$shard-objects.tar.xz" "work/checked$shard.tar.xz"
+            tar -xJf "work/checked$shard.tar.xz" -C work
+          done
+          python3 -I "$CODE/propositional/build.py" link work receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-bool138-final-derivation
+          path: receipts
