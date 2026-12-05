@@ -13,7 +13,7 @@ theorem nonnegative_on_interval (a b c l r t : ℝ) (hlt : l≤t) (htr : t≤r)
   by_cases eq : r=l
   · have ht : t=l := by linarith
     simpa only [ht] using left
-  have width : 0<(r-l)^2 := sq_pos_of_pos (by linarith)
+  have width : 0<(r-l)^2 := sq_pos_of_pos (sub_pos.mpr (lt_of_le_of_ne (hlt.trans htr) (Ne.symm eq)))
   have ident : (r-l)^2*quadratic a b c t =
       (r-t)^2*quadratic a b c l+(r-t)*(t-l)*(2*a+b*(l+r)+2*c*l*r)
         +(t-l)^2*quadratic a b c r := by unfold quadratic; ring
