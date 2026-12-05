@@ -1,0 +1,22 @@
+name: Recover final public PR source manifests
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/prior-individual-public-pr-diffs.yml]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/finite-h1-destination/read_remaining_public_diffs.py
+          persist-credentials: false
+      - run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/finite-h1-destination/read_remaining_public_diffs.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-filed-public-manifests
+          path: filed-public-diffs.json
