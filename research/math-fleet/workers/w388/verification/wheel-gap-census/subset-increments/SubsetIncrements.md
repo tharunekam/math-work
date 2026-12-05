@@ -12,7 +12,7 @@ Now fix \(s\in S\) and put the chosen subset of intervals first. If the old rows
 
 ## Consequences for the actual sequence
 
-Modulo a prime, adjoining a nonzero element to a nonempty, nonfull subset-sum set increases its size by at least one: invariance under its nonzero translate would imply invariance under the entire cyclic group. Therefore under equality at most \(p-2\) entries of the enlarged list can be nonzero mod \(p\). In particular,
+Modulo a prime, adjoining a nonzero element to a nonempty, nonfull subset-sum set increases its size by at least one: invariance under its nonzero translate would imply invariance under the entire cyclic group. Brunel formalized the same elementary modular fact as [CubesCongruences687.nonzero_directions](https://github.com/francoisbrunel/open-math-agents/blob/12a9f5d8f7fd3a39b7e3fafe4c5c168491243bb2/research/erdos687/CubesCongruences687.lean) and used it for cubes common to many prime-owner rows. Applied to the enlarged list forced above, it shows that under equality at most \(p-2\) entries of the enlarged list can be nonzero mod \(p\). In particular,
 \[
   \prod_{p\le\min(x,r+2)}p^{\,r+3-p}
            \ \mid\ (Y(z)+1)\prod_{i=1}^r h_i .
@@ -31,4 +31,4 @@ The last equality follows by summing the Chebyshev function and the prime number
 
 The old-site insertion also permits a finite correction larger than one. If for some chosen prefix sum \(s\) the original old rows already cover \(J\) consecutive sites beginning at \(d+s\), include this entire run before patching the remaining blocks. The actual lower bound becomes \(N+T+J\). Its unconditional use requires a guarantee that the prefix sums reach the start of such an old run.
 
-The Lean source proves finite residual additivity, arbitrary ordered block quotas, the canonical one-extra-site implication, its tight-prefix converse, and the modulus-three two-block corollary with one unit of strict gain. The reflected statement, the general modulus/divisor bound, the even-parity strengthening, and the asymptotic aggregation above are paper deductions. The principal \(Y\)-growth question remains open. The subset-sum/divisibility proof received an independent mathematical review, and no priority is claimed.
+The Lean source proves finite residual additivity, arbitrary ordered block quotas, the canonical one-extra-site implication, its tight-prefix converse, and the modulus-three two-block corollary with one unit of strict gain. A second module `SubsetSymmetry.lean` states the reflected implication for all splits of every permutation and the enlarged subset-sum conclusion for the actual `Y`. Its separate pinned kernel workflow records any accepted verdict. The general modulus/divisor bound, the even-parity strengthening, and the asymptotic aggregation above are paper deductions. The principal \(Y\)-growth question remains open. The subset-sum/divisibility proof received an independent mathematical review, and no priority is claimed.
