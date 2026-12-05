@@ -13,7 +13,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   official-check:
-    runs-on: ubuntu-22.04
+    name: Canonical checker on ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     env:
       PROOF: proofs/erdos-132.R2.H1.R1.H1.lean
@@ -118,6 +123,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w50-second-distance-proof-and-receipt
+          name: w50-second-distance-proof-and-receipt-${{ matrix.runner }}
           path: results/
           if-no-files-found: error
