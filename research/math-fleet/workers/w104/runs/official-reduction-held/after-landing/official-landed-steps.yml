@@ -1,4 +1,4 @@
-name: W104 A401119 child checks after upstream parent landing
+name: W104 A401119 dependent checks after upstream parent landing
 on:
   push:
     branches: [research/math-fleet/w104]
@@ -23,6 +23,7 @@ jobs:
             research/math-fleet/workers/w104/runs/official-reduction-held
             research/math-fleet/workers/w104/runs/official-reduction-landed
             research/math-fleet/workers/w104/runs/official-reduction-steps
+            research/math-fleet/workers/w104/runs/h4-minpoly-diagnostic/inputs/OMAReductions
             research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
       - name: Check out upstream checker and canonical prerequisite
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -72,14 +73,14 @@ jobs:
           df -h . >"$GITHUB_WORKSPACE/bootstrap/disk-before-cache.log"
           lake exe cache get >"$GITHUB_WORKSPACE/bootstrap/cache.log" 2>&1
           df -h . >"$GITHUB_WORKSPACE/bootstrap/disk-after-cache.log"
-      - name: Check all three proof files against the merged reduction
+      - name: Check the three proofs and nested reduction against the merged parent
         shell: bash
         env:
           CHECKER_HEAD: ${{ steps.upstream.outputs.head }}
         run: |
           set -euo pipefail
           runs="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs"
-          python3 -I "$runs/official-reduction-landed/verify-landed-children.py" --canonical-commit "$CHECKER_HEAD" --checker checker --formal formal --manifest "$runs/official-reduction-held/HELD.json" --proofs "$runs/official-reduction-steps/proofs" --results results
+          python3 -I "$runs/official-reduction-landed/verify-landed-children.py" --canonical-commit "$CHECKER_HEAD" --checker checker --formal formal --manifest "$runs/official-reduction-held/after-landing/DEPENDENTS.json" --evidence-root "$GITHUB_WORKSPACE/evidence" --results results
       - name: Preserve exact egress-independent checker receipt and logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
