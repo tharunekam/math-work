@@ -19,7 +19,7 @@ theorem radius_scale {s : ℝ} (hs : s ≠ 0) (x y z : ℝ) :
   rw [den]
   by_cases h : denominator x y z = 0
   · simp [h]
-  · field_simp [hs,h] <;> ring
+  · field_simp [hs,h]
 
 theorem radius_in_scaled (K : Subfield ℝ) {s x y z : ℝ} (hs : s ≠ 0)
     (hx : Scaled K s x) (hy : Scaled K s y) (hz : Scaled K s z) :
