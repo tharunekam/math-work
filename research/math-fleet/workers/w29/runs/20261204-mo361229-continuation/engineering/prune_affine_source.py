@@ -180,6 +180,8 @@ def prune_module(source, intervals, used, keep_all):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compact-layout", action="store_true",
+                        help="Use one space per two-space indentation level and omit the space after commas")
     parser.add_argument("receipt", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--keep", action="append", default=[], metavar="DECLARATION",
@@ -205,9 +207,18 @@ def main():
         pieces.extend(("section", body, "end"))
         records[m] = dict(source_bytes=len(sources[m].encode()), pruned_body_bytes=len(body.encode()),
                           range_groups=groups, removed_groups=dropped, retained_whole_because_unlocated=unmapped)
-    candidate = "\n".join(pieces).encode()
+    text = "\n".join(pieces)
+    if args.compact_layout:
+        compact = []
+        for line in text.splitlines():
+            spaces = len(line) - len(line.lstrip(" "))
+            if spaces % 2:
+                raise ValueError("Expected two-space indentation before compact layout")
+            compact.append(" " * (spaces // 2) + line[spaces:].replace(", ", ","))
+        text = "\n".join(compact) + "\n"
+    candidate = text.encode()
     (args.out / "AffinePointThreshold.lean").write_bytes(candidate)
-    summary = dict(root=TOP, elaboration_support=args.keep, evidence_run=result["github_run_id"], evidence_sha=result["github_sha"],
+    summary = dict(root=TOP, compact_layout=args.compact_layout, elaboration_support=args.keep, evidence_run=result["github_run_id"], evidence_sha=result["github_sha"],
                    total_declarations=len(graph), reachable_declarations=len(used),
                    reachable_by_module=dict(Counter(graph[n]["module"] for n in used)),
                    unresolved_referenced_names=sorted(external), modules=records,
