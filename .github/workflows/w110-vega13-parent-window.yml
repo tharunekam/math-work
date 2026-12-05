@@ -1,0 +1,39 @@
+name: Observe the exact registered H1 producer
+on:
+  workflow_call:
+    inputs:
+      window:
+        type: number
+        required: true
+    outputs:
+      state:
+        value: ${{ jobs.observe.outputs.state }}
+permissions:
+  actions: read
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 127
+    outputs:
+      state: ${{ steps.poll.outputs.state }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w110/native/observe_parent.py
+          /research/math-fleet/workers/w110/native/verify_parent.py
+    - id: poll
+      name: Observe a bounded two-hour window
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -S research/math-fleet/workers/w110/native/observe_parent.py wait --seconds 7200
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: vega13-parent-observer-${{ github.run_id }}-${{ github.run_attempt }}-window-${{ inputs.window }}
+        path: observer-receipt.json
+        if-no-files-found: warn
+        retention-days: 30

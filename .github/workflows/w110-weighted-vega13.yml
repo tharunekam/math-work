@@ -1,5 +1,10 @@
 name: W110 and W113 verify the weighted base Vega graph
 on:
+  workflow_call:
+    inputs:
+      request_commit:
+        required: true
+        type: string
   push:
     branches: [research/math-fleet/w110]
     paths: [research/math-fleet/workers/w110/native/parent/request.json]
@@ -14,6 +19,7 @@ jobs:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       with:
         path: parent
+        ref: ${{ inputs.request_commit || github.sha }}
         persist-credentials: false
         sparse-checkout: research/math-fleet/workers/w110/native
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -54,6 +60,7 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         native=parent/research/math-fleet/workers/w110/native
+        echo "0b3664e4574f2834936457475a384b210b70d0b0f5796f5240fce17fc4e1155f  $native/verify_parent.py" | sha256sum --check
         python3 -S "$native/verify_parent.py" "$native/parent/request.json"
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       if: always()

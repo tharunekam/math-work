@@ -1,0 +1,114 @@
+name: Observe the H1 kernel and request the verified Vega13 parent
+on:
+  push:
+    branches: [research/math-fleet/w110]
+    paths: [.github/workflows/w110-vega13-parent-observer.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w110-vega13-parent-observer
+  cancel-in-progress: false
+jobs:
+  window1:
+    uses: ./.github/workflows/w110-vega13-parent-window.yml
+    with:
+      window: 1
+  window2:
+    needs: window1
+    if: needs.window1.outputs.state == 'waiting'
+    uses: ./.github/workflows/w110-vega13-parent-window.yml
+    with:
+      window: 2
+  window3:
+    needs: window2
+    if: needs.window2.outputs.state == 'waiting'
+    uses: ./.github/workflows/w110-vega13-parent-window.yml
+    with:
+      window: 3
+  window4:
+    needs: window3
+    if: needs.window3.outputs.state == 'waiting'
+    uses: ./.github/workflows/w110-vega13-parent-window.yml
+    with:
+      window: 4
+  window5:
+    needs: window4
+    if: needs.window4.outputs.state == 'waiting'
+    uses: ./.github/workflows/w110-vega13-parent-window.yml
+    with:
+      window: 5
+  window6:
+    needs: window5
+    if: needs.window5.outputs.state == 'waiting'
+    uses: ./.github/workflows/w110-vega13-parent-window.yml
+    with:
+      window: 6
+  window7:
+    needs: window6
+    if: needs.window6.outputs.state == 'waiting'
+    uses: ./.github/workflows/w110-vega13-parent-window.yml
+    with:
+      window: 7
+  window8:
+    needs: window7
+    if: needs.window7.outputs.state == 'waiting'
+    uses: ./.github/workflows/w110-vega13-parent-window.yml
+    with:
+      window: 8
+  authenticate:
+    needs: [window1, window2, window3, window4, window5, window6, window7, window8]
+    if: ${{ !cancelled() && contains(needs.*.outputs.state, 'ready') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    outputs:
+      start: ${{ steps.issue.outputs.start }}
+      request_commit: ${{ steps.issue.outputs.request_commit }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w110/native/observe_parent.py
+          /research/math-fleet/workers/w110/native/verify_parent.py
+          /research/math-fleet/workers/w110/native/source-bindings.json
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        ref: 05bd98fb1aea37d8b88a1d98b19e7c7428d79f2c
+        path: evidence
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/bridge/*.lean.xz.b64
+          /research/math-fleet/workers/w113/release/final/
+          /research/math-fleet/workers/w113/release/physical/tools/assembly/
+    - id: issue
+      name: Authenticate both original ZIPs and create the canonical request once
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -S research/math-fleet/workers/w110/native/observe_parent.py issue --evidence evidence/research/math-fleet/workers/w113
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: vega13-parent-observer-${{ github.run_id }}-${{ github.run_attempt }}-request
+        path: observer-receipt.json
+        retention-days: 30
+  parent:
+    needs: authenticate
+    if: ${{ !cancelled() && needs.authenticate.outputs.start == 'true' }}
+    uses: ./.github/workflows/w110-weighted-vega13.yml
+    with:
+      request_commit: ${{ needs.authenticate.outputs.request_commit }}
+  expired:
+    needs: window8
+    if: ${{ !cancelled() && needs.window8.outputs.state == 'waiting' }}
+    runs-on: ubuntu-24.04
+    steps:
+    - name: Record bounded wait expiry
+      run: |
+        echo 'Sixteen hours of observation ended before the pinned H1 producer completed. Rerun this observer after checking the producer; no parent request was issued.' >> "$GITHUB_STEP_SUMMARY"
+        exit 1
