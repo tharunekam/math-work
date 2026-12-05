@@ -73,6 +73,17 @@ if os.environ.get("W117_RECOVERY_BASELINE"):
     known.update(updated["ids"])
     mine = [i for i in mine if i not in known]
     git_prefix += "/recovery-" + str(os.environ["W117_PRIOR_FAILED_JOB"])
+if os.environ.get("W117_UNVISITED_PLAN"):
+    raw_plan = (source / os.environ["W117_UNVISITED_PLAN"]).read_bytes()
+    assert sha(raw_plan) == os.environ["W117_UNVISITED_PLAN_SHA256"]
+    plan = json.loads(raw_plan)
+    worker = plan["workers"][str(shard)]
+    assert str(worker["job"]) == os.environ["W117_PRIOR_FAILED_JOB"]
+    assert worker["assigned"] == old_mine
+    assert old_mine[:len(worker["attempted"])] == worker["attempted"]
+    never_attempted = set(old_mine[len(worker["attempted"]):])
+    mine = [i for i in mine if i in never_attempted]
+    assert mine == worker["unseen"]
 dest=work/"checked"
 dest.mkdir(exist_ok=True)
 exe=work/"hit"
