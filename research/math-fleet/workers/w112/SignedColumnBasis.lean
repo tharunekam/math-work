@@ -191,6 +191,165 @@ private theorem nonedge_single {f : R → ℤ} (hc : TwoSparse f) (no : ¬Edge f
           by_cases e : s=i <;> simp [axis,e]
       · exact (no ⟨i,j,a,b,h,ha,hb,rfl⟩).elim
 
+
+private theorem lift_singleton_basis {A : R → C → ℤ} {S J : Finset C} {b : C} {i : R}
+    (hb : b ∈ S) (nz : A i b ≠ 0)
+    (mult : ∀ c ∈ S, A i c ≠ 0 → ∃ t : ℤ, ∀ r, t * A r b = A r c)
+    (basis : ColumnBasis A (S.filter fun c => A i c = 0) J) :
+    ColumnBasis A S (insert b J) := by
+  obtain ⟨sub,span,indep⟩ := basis
+  have hbJ : b ∉ J := fun h => nz (Finset.mem_filter.mp (sub h)).2
+  refine ⟨Finset.insert_subset hb (sub.trans (Finset.filter_subset _ _)),?_,?_⟩
+  · intro c hc
+    by_cases z : A i c = 0
+    · obtain ⟨w,hw⟩ := span c (Finset.mem_filter.mpr ⟨hc,z⟩)
+      refine ⟨fun j => if j = b then 0 else w j,?_⟩
+      intro r
+      rw [eval_assign A hbJ,zero_mul,zero_add,hw]
+    · obtain ⟨t,ht⟩ := mult c hc z
+      refine ⟨fun j => if j = b then t else 0,?_⟩
+      intro r
+      rw [eval_assign A hbJ (fun _ => 0)]
+      simpa [eval] using ht r
+  · intro w hz
+    have rest : eval A J w i = 0 := by
+      apply Finset.sum_eq_zero
+      intro c hc
+      rw [(Finset.mem_filter.mp (sub hc)).2,mul_zero]
+    have e := hz i
+    rw [eval_insert A hbJ,rest,add_zero] at e
+    have wb := (mul_eq_zero.mp e).resolve_right nz
+    have zJ (r : R) : eval A J w r = 0 := by
+      have v := hz r
+      simpa only [eval_insert A hbJ,wb,zero_mul,zero_add] using v
+    intro c hc
+    rcases Finset.mem_insert.mp hc with rfl | hm
+    · exact wb
+    · exact indep w zJ c hm
+
+private theorem nonedge_at {f : R → ℤ} {i : R} (s : TwoSparse f) (no : ¬Edge f) (nz : f i ≠ 0) :
+    -2 ≤ f i ∧ f i ≤ 2 ∧ f = axis i (f i) := by
+  obtain z | ⟨j,t,lo,hi,eq⟩ := nonedge_single s no
+  · exact (nz (by rw [z]; rfl)).elim
+  · have ij : i = j := by
+      by_contra h
+      exact nz (by simpa [axis,h] using congrFun eq i)
+    subst j
+    have val : f i = t := by simpa [axis] using congrFun eq i
+    rw [val]
+    exact ⟨lo,hi,eq⟩
+
+private theorem coefficient_multiple {u v : ℤ} (u0 : u ≠ 0) (v0 : v ≠ 0)
+    (ul : -2 ≤ u) (uh : u ≤ 2) (vl : -2 ≤ v) (vh : v ≤ 2)
+    (preferred : Sign v → Sign u) : ∃ t : ℤ, t*u = v := by
+  by_cases h : Sign u
+  · rcases h with rfl | rfl
+    · exact ⟨v,by ring⟩
+    · exact ⟨-v,by ring⟩
+  · have h' : ¬Sign v := fun s => h (preferred s)
+    change ¬(u = 1 ∨ u = -1) at h
+    change ¬(v = 1 ∨ v = -1) at h'
+    have eq : v = u ∨ v = -u := by omega
+    rcases eq with rfl | rfl
+    · exact ⟨1,by ring⟩
+    · exact ⟨-1,by ring⟩
+
+private theorem chooseOnRows (N : ℕ) :
+    ∀ (I : Finset R) (S : Finset C) (A : R → C → ℤ), I.card ≤ N →
+      (∀ r c, c ∈ S → A r c ≠ 0 → r ∈ I) →
+      (∀ c ∈ S, TwoSparse (fun r => A r c)) → ∃ J, ColumnBasis A S J := by
+  induction N with
+  | zero =>
+    intro I S A budget supp _
+    have empty : I = ∅ := Finset.card_eq_zero.mp (by omega)
+    refine ⟨∅,Finset.empty_subset _,?_,?_⟩
+    · intro c hc
+      refine ⟨fun _ => 0,?_⟩
+      intro r
+      have z : A r c = 0 := by
+        by_contra h
+        have v := supp r c hc h
+        simp [empty] at v
+      simp [eval,z]
+    · simp
+  | succ N rec =>
+    intro I S A budget supp sparse
+    by_cases edge : ∃ b ∈ S, Edge (fun r => A r b)
+    · obtain ⟨b,hb,i,j,a,d,hij,ha,hd,pivot⟩ := edge
+      have val : A i b = a := by simpa [axis,hij] using congrFun pivot i
+      have unit : A i b * A i b = 1 := by
+        rw [val]
+        rcases ha with rfl | rfl <;> norm_num
+      have nz : A i b ≠ 0 := by intro z; simp [z] at unit
+      have hi := supp i b hb nz
+      have next : (I.erase i).card ≤ N := by rw [Finset.card_erase_of_mem hi]; omega
+      have support (r : R) (c : C) (hc : c ∈ S.erase b) (hn : contract A i b r c ≠ 0) :
+          r ∈ I.erase i := by
+        have hcs := (Finset.mem_erase.mp hc).2
+        apply Finset.mem_erase.mpr
+        constructor
+        · rintro rfl
+          apply hn
+          calc
+            contract A r b r c = A r c * (1 - A r b * A r b) := by unfold contract; ring
+            _ = 0 := by rw [unit]; ring
+        · by_contra h
+          have van (t : C) (ht : t ∈ S) : A r t = 0 := by
+            by_contra bad
+            exact h (supp r t ht bad)
+          exact hn (by simp [contract,van c hcs,van b hb])
+      obtain ⟨J,hJ⟩ := rec (I.erase i) (S.erase b) (contract A i b) next support
+        (fun c hc => twoSparse_contract hij ha hd pivot (sparse c (Finset.mem_erase.mp hc).2))
+      exact ⟨insert b J,lift_contracted_basis hb unit hJ⟩
+    · by_cases hit : ∃ c ∈ S, ∃ i, A i c ≠ 0
+      · obtain ⟨c,hc,i,hci⟩ := hit
+        obtain ⟨b,hb,bnz,best⟩ :
+            ∃ b ∈ S, A i b ≠ 0 ∧ ∀ j ∈ S, Sign (A i j) → Sign (A i b) := by
+          by_cases one : ∃ j ∈ S, Sign (A i j)
+          · obtain ⟨j,hj,sg⟩ := one
+            refine ⟨j,hj,?_,fun _ _ _ => sg⟩
+            rcases sg with h | h <;> omega
+          · exact ⟨c,hc,hci,fun j hj sg => (one ⟨j,hj,sg⟩).elim⟩
+        have hi := supp i b hb bnz
+        have next : (I.erase i).card ≤ N := by rw [Finset.card_erase_of_mem hi]; omega
+        let T := S.filter fun c => A i c = 0
+        have support (r : R) (j : C) (hj : j ∈ T) (ne : A r j ≠ 0) : r ∈ I.erase i := by
+          obtain ⟨hs,z⟩ := Finset.mem_filter.mp hj
+          exact Finset.mem_erase.mpr ⟨fun eq => ne (eq ▸ z),supp r j hs ne⟩
+        obtain ⟨J,hJ⟩ := rec (I.erase i) T A next support
+          (fun j hj => sparse j (Finset.mem_filter.mp hj).1)
+        refine ⟨insert b J,lift_singleton_basis hb bnz ?_ hJ⟩
+        intro j hj jnz
+        have atone (k : C) (hk : k ∈ S) (knz : A i k ≠ 0) :=
+          nonedge_at (sparse k hk) (fun e => edge ⟨k,hk,e⟩) knz
+        obtain ⟨bl,bu,beq⟩ := atone b hb bnz
+        obtain ⟨jl,ju,jeq⟩ := atone j hj jnz
+        obtain ⟨t,ht⟩ := coefficient_multiple bnz jnz bl bu jl ju (best j hj)
+        refine ⟨t,?_⟩
+        intro r
+        by_cases ri : r = i
+        · subst r
+          exact ht
+        · have bz : A r b = 0 := by simpa [axis,ri] using congrFun beq r
+          have jz : A r j = 0 := by simpa [axis,ri] using congrFun jeq r
+          rw [bz,jz,mul_zero]
+      · refine ⟨∅,Finset.empty_subset _,?_,?_⟩
+        · intro c hc
+          refine ⟨fun _ => 0,?_⟩
+          intro r
+          have z : A r c = 0 := by
+            by_contra h
+            exact hit ⟨c,hc,r,h⟩
+          simp [eval,z]
+        · simp
+
+/-- A finite family of two-sparse signed integer columns contains an integral
+basis of its own column lattice, even when this lattice is not primitive. -/
+theorem twoSparse_columnBasis [Fintype R] (A : R → C → ℤ) (S : Finset C)
+    (sparse : ∀ c ∈ S, TwoSparse (fun r => A r c)) :
+    ∃ J, ColumnBasis A S J :=
+  chooseOnRows _ Finset.univ S A (le_refl _) (fun r _ _ _ => Finset.mem_univ r) sparse
+
 end Sparse
 
 end W112.SignedColumnBasis
