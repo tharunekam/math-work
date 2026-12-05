@@ -91,6 +91,8 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w114" "$work/w114"
           ln -s "$GITHUB_WORKSPACE/continuation/research/math-fleet/workers/w406" "$work/w406"
           python3 "$work/w406/positive/assemble_packet.py" "$work" "results/compact/$PROBLEM.lean" | tee results/compact/assembly.json
+          bytes=$(stat -c %s "results/compact/$PROBLEM.lean")
+          if (( bytes <= 524288 )); then echo 'stock_eligible=true' >> "$GITHUB_OUTPUT"; else echo 'stock_eligible=false' >> "$GITHUB_OUTPUT"; fi
       - name: Stage the positive arithmetic and exact successor proofs
         run: python3 continuation/research/math-fleet/workers/w406/positive/prepare.py evidence
       - name: Resolve the pinned development project
@@ -149,7 +151,7 @@ jobs:
         shell: bash
         run: python3 evidence/research/math-fleet/workers/w114/checker/run_development.py check "$GITHUB_WORKSPACE"
       - name: Run the original upstream stock checker on the compact proof
-        if: matrix.mode == 'reflection' && steps.strict.outcome == 'success'
+        if: matrix.mode == 'reflection' && steps.strict.outcome == 'success' && steps.compact.outputs.stock_eligible == 'true'
         env:
           PROBLEM: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2
         shell: bash

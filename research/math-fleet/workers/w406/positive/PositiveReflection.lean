@@ -42,9 +42,7 @@ theorem bounds {b c D : ℕ} {xs : List ℕ} {p : PositiveNat.Prices}
       rw [zip]
       exact List.mem_map.mpr ⟨f,List.mem_toFinset.mp hf,rfl⟩
     exact floor_of_nat hh hm (hcost _ (List.of_mem_zip hmem).2)
-  · intro j U hu
-    dsimp only
-    intro hj hlo hhi hmod
+  · intro j U hu hj hlo hhi hmod
     obtain ⟨hsub, hcap⟩ := PositiveWeights.bounds (by omega) hu
     obtain ⟨s, hs, sp, _, _⟩ := complete weight hn hpos hsub hcap
     rw [← zip] at hs
