@@ -1,4 +1,4 @@
-export function translatedFragmentScreen(fragments) {
+export function translatedFragmentScreen(fragments, physicalFlags=null) {
  const N=2187;
  const fs=fragments.map(row=>row[1]);
  let index;
@@ -30,12 +30,15 @@ export function translatedFragmentScreen(fragments) {
        const F=fs[k].map(x=>plus(x,shift)),shared=F.filter(x=>inside[x]);
        if(shared.length<3)throw Error('Invalid translated triangle index.');
        const fresh=F.filter(x=>!inside[x]);
-       if(!fresh.length)continue;
-       const outside=fresh.find(x=>!allowed[x]),noEquality=outside!==undefined||fresh.length+points.length>27;
+       if(!fresh.length&&!physicalFlags)continue;
+       const outside=fresh.find(x=>!allowed[x]);
+       const reverseOutside=physicalFlags ? points.find(x=>physicalFlags[k*N+minus(x,shift)]===2) : undefined;
+       if(!fresh.length&&reverseOutside===undefined)continue;
+       const noEquality=outside!==undefined||reverseOutside!==undefined||fresh.length+points.length>27;
        const [x,y,z]=shared,d=axis(x,y),t=plus(x,plus(y,z));
        const equality=shared.length>3||!legal(d,t);
        if(equality){
-         if(noEquality)return {terminal:['translated-fragment',k,shift,shared,outside??-1,fresh.length+points.length],mandatory:[],restrictions:[]};
+         if(noEquality)return {terminal:['translated-fragment',k,shift,shared,outside??-1,fresh.length+points.length,...(reverseOutside===undefined?[]:[reverseOutside])],mandatory:[],restrictions:[]};
          for(const q of fresh)mandatory.add(q);
        }else if(noEquality){
          if(signed.has(d)&&signed.get(d)!==t)return {terminal:['incompatible-fragment-lines',k,shift,d,signed.get(d),t],mandatory:[],restrictions:[]};
