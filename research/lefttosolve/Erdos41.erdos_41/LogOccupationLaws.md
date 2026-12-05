@@ -107,3 +107,45 @@ For every integer 1≤j≤W choose integers p_j,s_j approximating log j by p_j l
     max(d(log q),d(log r)) ≥ d_*/(2B).
 
 Thus one may take c(m,q,r)=(d_*/(2B))³ in the displayed limiting assertion. If m>18 there are no such bands. The Markov converse used for a positive fraction of deviating cutoffs follows from the uniform upper bound on both individual changes and the positive lower mean.
+
+## Logarithmic increments down to arbitrary shrinking scales
+
+Let positive integer B₃ sets A_j vary arbitrarily, let I_j=[log U_j,log V_j] with 1≤U_j<V_j and lengths L_j→∞, and choose any real h_j>0 tending to zero. Put W_j(t)=e^(−t/3) C_j(e^t), write E_j for the uniform average on I_j, and set D_j(t)=[W_j(t+h_j)−W_j(t)]/h_j. The following limits hold even when the shifts are much smaller than an integer lattice spacing in value coordinates:
+
+    D_j + W_j/3 → 0 in E_j-probability,
+    E_j |D_j| − (2/3) E_j W_j → 0.
+
+If liminf E_j W_j³>0, then E_j |D_j|^p→∞ for every p>1. More generally the same divergence holds for E_j Φ(|D_j|) for every nonnegative increasing function Φ with Φ(y)/y→∞. These assertions use no uniform pointwise lower bound over the bands. They describe one-sided signed variation at real logarithmic cutoffs; the underlying data throughout are the exact integer counting functions.
+
+To see the small-scale assertion, use the random measure μ_(A_j,X) with log X uniform on I_j. After a subsequence its distribution approaches a full-flow invariant law. Every limiting measure obeys the common signed capacity (including when A_j varies), because the proof on each fixed compact interval uses only the B₃ integer count. Every such invariant law is almost surely singular by the recurrence and signed-capacity argument in [UnconditionalStationaryTangents.md](UnconditionalStationaryTangents.md). Finite initial logarithmic intervals have probability tending to zero.
+
+For any compactly convergent sequence of locally finite positive measures μ_j with singular limit μ, the ratio μ_j((r,r exp(h_j)])/h_j tends to zero in dr-measure on [1,2]. On [1,3] cover a compact portion of μ carrying all but δ mass by finitely many open intervals of total length <δ. The closed complement has μ_j-mass at most 2δ eventually. The r for which the test interval hits this cover occupy at most δ+O(s h_j), with s the number of covering intervals. For the residual measure one obtains an exceptional set of length at most O(δ/λ) directly by Fubini: every residual point y is counted for r in [y exp(−h_j),y), of length O(h_j), and Markov's inequality applies at threshold λ h_j. Let δ↓0. This also proves the assertion in dr/r-measure. Apply the sequential statement to the converging laws, for example by an almost surely convergent coupling on their compact metrizable measure space and bounded convergence for the fractions of exceptional r. Averaging over r∈[1,2] perturbs uniform log-band probabilities by at most O(1/L_j). Therefore the nonnegative quantities
+
+    Y_j(t)=[W_j(t+h_j)−exp(−h_j/3)W_j(t)]/h_j
+
+converge to zero in E_j-probability. Subtracting b_j W_j, with b_j=(1−exp(−h_j/3))/h_j→1/3, proves the first limit for D_j.
+
+The negative part (−D_j)_+ is bounded by b_j W_j uniformly. Its difference from b_j W_j goes to zero in probability and hence in mean. Telescoping the two ends of I_j gives |E_j D_j|≤2 sup_j ||W_j||∞/L_j, independently of h_j. Thus E_j|D_j|=2 E_j(−D_j)_+ +o(1), proving the exact coefficient 2/3. In particular E_j(D_j)_+ = E_j W_j/3+o(1), even though (D_j)_+ tends to zero in probability. Positive lower cubic mean bounds E_j W_j below by a fixed positive constant, by the triple-count upper bound. The positive-part first moments on every fixed bounded range vanish, while their remaining first moments stay bounded below. The asserted superlinear divergence follows.
+
+## Spectrum of a stationary positive-lower-density candidate
+
+For a full-flow stationary law of tangents write Z(t)=exp(−t/3) μ([0,exp t]). Its bounded continuous paths define a second-order stationary real process. Let σ be its finite spectral measure, using the convention E[Z(0)Z(t)]=∫exp(i t ξ)dσ(ξ). If the law has positive probability of nonzero mass then
+
+    ∫ |ξ|² dσ(ξ)=∞.
+
+If it comes from a positive-lower-cubic-density integer B₃ set, it also obeys the endpoint bound
+
+    ∫ |ξ|^(5/3) dσ(ξ)<∞.
+
+For the lower regularity obstruction, on almost every stationary path the derivative is −Z(t)/3 for Lebesgue-almost every t by singularity; stationarity gives the same conclusion almost surely at t=0. The preceding one-sided variation argument now applies in the stationary probability space itself. In particular E|Z(h)−Z(0)|²/h²→∞ whenever E Z(0)>0. Every nonzero typical tangent charges [0,1], so the hypothesis suffices. Finite second spectral moment would bound this ratio by ∫ξ² dσ via |exp(i hξ)−1|≤h|ξ|.
+
+For the upper endpoint, [StationaryTangents.md](StationaryTangents.md) proves finite expected 2/3-energy of μ restricted to any fixed compact J⊂(0,∞), assuming positive lower cubic density. Set J=[1,exp(5/4)] and write P_s=(μ restricted to J)²{|y−z|≤s}. For 0<h<1/4 stationarity and integration in t∈[0,1] give
+
+    E|Z(h)−Z(0)|² ≤ C h² + C h E P_(Ch).
+
+Indeed the smooth denominator change is O(h) uniformly. For the squared mass increment, each ordered pair y,z belongs to (exp t,exp(t+h)]² for a set of t of length at most h and only when |y−z|≤C h. Multiply by h^(−1−5/3) and integrate. The first term is integrable and Fubini bounds the second by a constant multiple of the expected 2/3-energy. For h≥1/4 boundedness suffices. Finally the elementary spectral identity
+
+    ∫₀^∞ E|Z(h)−Z(0)|² dh/h^(1+α)
+       = [∫₀^∞ 2(1−cos y) dy/y^(1+α)] ∫ |ξ|^α dσ(ξ),    0<α<2,
+
+follows by Tonelli and scaling. Taking α=5/3 gives the claimed endpoint. This excludes mean-square differentiable counting profiles and quantitatively bounds their intermediate logarithmic roughness. The continuum arguments and the unrestricted root have no Lean certificate here.
