@@ -1,0 +1,248 @@
+{
+  "theorem": "VegaInvariantSubdivision.Leaf.original_invariant_upper_and_range",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "registered_source_sha256": "779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3",
+  "registered_object_sha256": "096b1d21e5e7c0601d6cfd7fba5edbc6f1dbf21c96bf431143051a6938cde9e5",
+  "trace_sha256": "29c1802d37dce14741e3fffefb8d62a832fd74b65dbceda581fed6efa7e4b45c",
+  "partition_registry_sha256": "525deaf80f0a0823d0e13e3fbbdac5b1cf453037f89dd2db2d74e23f663561f4",
+  "original_tubes": {
+    "id": 15956450070,
+    "run": 47553974196,
+    "head": "c2922224e754bd73df169ef4f448fc157c1af2c7",
+    "bytes": 2107792,
+    "sha256": "0ccafb70a157cc69b6532f4fce45fc078ede5da1c46330a3cdc001b0e785d8a5",
+    "modules": [
+      {
+        "module": "Transport",
+        "source": "transport/Transport.lean",
+        "sha256": "c551647ca899e6d2e89911b2c1fd73301c70fc53ef974f6f18830dcb1e585a63",
+        "theorems": [
+          "VegaTransport.transfer"
+        ]
+      },
+      {
+        "module": "AnchorRadius",
+        "source": "transport/anchors/AnchorRadius.lean",
+        "sha256": "eb5bc1123cb11c844154e96a2168789124f29e15f53af4e19d6c5000d031d22f",
+        "theorems": [
+          "VegaTransport.sparse_half_in_anchor_ball"
+        ]
+      },
+      {
+        "module": "C00PrimitiveGuard",
+        "source": "notes/c00-sharpness/C00PrimitiveGuard.lean",
+        "sha256": "680f3e5fcf2698f80a6c54912f2a59456f084c0c6ee78410326302b82b34324b",
+        "theorems": [
+          "VegaC00Primitive.original_adjacency_table",
+          "VegaC00Primitive.all_base_and_low_guards",
+          "VegaC00Primitive.endpoint_capacity",
+          "VegaC00Primitive.endpoint_masses",
+          "VegaC00Primitive.uniform_mass",
+          "VegaC00Primitive.first_half_mass",
+          "VegaC00Primitive.second_half_mass",
+          "VegaC00Primitive.full_cc",
+          "VegaC00Primitive.full_cu",
+          "VegaC00Primitive.full_uc",
+          "VegaC00Primitive.full_uu",
+          "VegaC00Primitive.half_cc",
+          "VegaC00Primitive.half_cu",
+          "VegaC00Primitive.half_uc",
+          "VegaC00Primitive.half_uu",
+          "VegaC00Primitive.count_independent",
+          "VegaC00Primitive.no_bad_independent"
+        ]
+      },
+      {
+        "module": "TubeInterpolation",
+        "source": "uniform/cycle-tubes/TubeInterpolation.lean",
+        "sha256": "b69905f6bb20312d32b7949be7b76f75a6cd315b9a5fcc8c5f8d16d302976870",
+        "theorems": [
+          "VegaTube.mix_energy",
+          "VegaTube.sparse_half_in_tube",
+          "VegaTube.mix_subsegment",
+          "VegaTube.bernstein_quadratic_subsegment"
+        ]
+      }
+    ]
+  },
+  "modules": {
+    "InvariantSubdivisionKernel": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantSubdivisionKernel.lean",
+      "sha256": "9f926257d9fdcfec44a79f4472fb17ded24bbd61e9af8fd352f1551103d95498",
+      "bytes": 3539,
+      "imports": [
+        "Init",
+        "C00PrimitiveGuard"
+      ],
+      "targets": []
+    },
+    "InvariantSubdivisionGeometry": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantSubdivisionGeometry.lean",
+      "sha256": "249ff4c61e2875a56b5e35d33b717f443bad1bf50552e9e8e461e7ceadc75968",
+      "bytes": 8128,
+      "imports": [
+        "InvariantSubdivisionKernel",
+        "Mathlib.Tactic"
+      ],
+      "targets": [
+        "VegaInvariantSubdivision.Real.split_contains",
+        "VegaInvariantSubdivision.Real.sound_of_leaf",
+        "VegaInvariantSubdivision.Real.root_contains"
+      ]
+    },
+    "InvariantSubdivisionCoverage": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantSubdivisionCoverage.lean",
+      "sha256": "0f1d3a4136750e856bcdfd56903eadabd4f4ce931761bec10198736ca416114d",
+      "bytes": 598,
+      "imports": [
+        "InvariantOriginalPartition",
+        "InvariantSubdivisionGeometry"
+      ],
+      "targets": [
+        "VegaInvariantSubdivision.Real.original_cover"
+      ]
+    },
+    "InvariantTwoPolicies": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantTwoPolicies.lean",
+      "sha256": "57ac3387bf17844627c3527cd1c39b5a5accbbb8135685ac0b29e9cc618513f9",
+      "bytes": 10750,
+      "imports": [
+        "H1Bridge",
+        "Transport",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "targets": [
+        "VegaInvariantPolicies.original_capacity",
+        "VegaInvariantPolicies.two_original_policies",
+        "VegaInvariantPolicies.minimum_polynomial_upper",
+        "VegaInvariantPolicies.weighted_average",
+        "VegaInvariantPolicies.original_upper_and_equality",
+        "VegaInvariantPolicies.equality_line_witnesses"
+      ]
+    },
+    "InvariantLeafInterpolation": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantLeafInterpolation.lean",
+      "sha256": "3ae2e1786199286a25ed382629508fe417efe7398e0cb7f9967b86e961a61e6d",
+      "bytes": 8004,
+      "imports": [
+        "AnchorRadius",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+      ],
+      "targets": [
+        "VegaInvariantInterpolation.policy_leaf",
+        "VegaInvariantInterpolation.distance_to_mix",
+        "VegaInvariantInterpolation.transfer_leaf",
+        "VegaInvariantInterpolation.policy_scale",
+        "VegaInvariantInterpolation.transfer_scale"
+      ]
+    },
+    "InvariantLeafNormalization": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantLeafNormalization.lean",
+      "sha256": "b157dcbe81c0a7a145a4d3bca9d3ad88d8bc1a78b7b7fb02c706d65da757a3f5",
+      "bytes": 5905,
+      "imports": [
+        "InvariantSubdivisionKernel",
+        "InvariantLeafInterpolation",
+        "H1Bridge",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "targets": [
+        "VegaInvariantSubdivision.Leaf.selector_units",
+        "VegaInvariantSubdivision.Leaf.normalized_fit",
+        "VegaInvariantSubdivision.Leaf.registered_row",
+        "VegaInvariantSubdivision.Leaf.normalized_form"
+      ]
+    },
+    "InvariantLeafCoordinates": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantLeafCoordinates.lean",
+      "sha256": "90117ba24640092b51446b3f366cbb85ae42c65b279372d858a8da831893fa42",
+      "bytes": 5658,
+      "imports": [
+        "InvariantLeafNormalization",
+        "InvariantSubdivisionGeometry",
+        "InvariantTwoPolicies"
+      ],
+      "targets": [
+        "VegaInvariantSubdivision.Leaf.contains_mixture",
+        "VegaInvariantSubdivision.Leaf.center_mass",
+        "VegaInvariantSubdivision.Leaf.normalized_distance",
+        "VegaInvariantSubdivision.Leaf.original_of_flat"
+      ]
+    },
+    "InvariantPolicyTransferLeaves": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantPolicyTransferLeaves.lean",
+      "sha256": "817cd127f9affb628d483b38416bcceb457da19c764c5d9951ddc9fbac346cee",
+      "bytes": 6147,
+      "imports": [
+        "InvariantLeafCoordinates",
+        "TubeInterpolation"
+      ],
+      "targets": [
+        "VegaInvariantSubdivision.Leaf.policy_original",
+        "VegaInvariantSubdivision.Leaf.transfer_original"
+      ]
+    },
+    "InvariantHeavyLeaf": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantHeavyLeaf.lean",
+      "sha256": "b15a94399d58cbfeded845713d2f4f814eba4c450c8ce4416fbe60d0a05326ac",
+      "bytes": 3973,
+      "imports": [
+        "InvariantLeafCoordinates"
+      ],
+      "targets": [
+        "VegaInvariantSubdivision.Leaf.heavy_original"
+      ]
+    },
+    "InvariantAverageLeaf": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantAverageLeaf.lean",
+      "sha256": "07a29d1880b551ccf032e94f843e2284072a845f8eb362132e17f793a5f5434d",
+      "bytes": 6406,
+      "imports": [
+        "InvariantLeafCoordinates"
+      ],
+      "targets": [
+        "VegaInvariantSubdivision.Leaf.average_original",
+        "VegaInvariantSubdivision.Leaf.average_line_parameter"
+      ]
+    },
+    "InvariantPhysicalUpper": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantPhysicalUpper.lean",
+      "sha256": "d52d15f3743d333ec514229f1e001da0fe9e52d9ea31b1919328f8bd4cd61855",
+      "bytes": 4290,
+      "imports": [
+        "InvariantSubdivisionCoverage",
+        "InvariantEqualityEndpoint",
+        "InvariantHeavyLeaf",
+        "InvariantPolicyTransferLeaves"
+      ],
+      "targets": [
+        "VegaInvariantSubdivision.Leaf.interpret_original_leaf",
+        "VegaInvariantSubdivision.Leaf.original_invariant_upper_and_range",
+        "VegaInvariantSubdivision.Leaf.original_invariant_upper",
+        "VegaInvariantSubdivision.Leaf.original_invariant_gap"
+      ]
+    },
+    "InvariantEqualityEndpoint": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantEqualityEndpoint.lean",
+      "sha256": "53851a661c85c4d5c0244c4e1ed6f95da54afc5f71b0b785dd8926e67a563ce4",
+      "bytes": 5303,
+      "imports": [
+        "InvariantAverageLeaf",
+        "TubeInterpolation",
+        "Mathlib.Analysis.Real.Sqrt"
+      ],
+      "targets": [
+        "VegaInvariantEquality.competitor_feasible_iff",
+        "VegaInvariantEquality.competitor_original_energy",
+        "VegaInvariantEquality.line_necessary_endpoint",
+        "VegaInvariantEquality.average_necessary_endpoint"
+      ]
+    }
+  }
+}
