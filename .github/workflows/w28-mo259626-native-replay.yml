@@ -6,8 +6,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: w28-mo259626-native-replay-${{ github.sha }}
-  cancel-in-progress: false
+  # Coalesce with the initial native replay, including the first queued run.
+  group: w28-mo259626-native-replay-63a588fbdfbe692dc4f462bb28bc970e87b4ff41
+  cancel-in-progress: true
 jobs:
   replay:
     runs-on: macos-15
@@ -59,7 +60,7 @@ jobs:
           test "$(git -C canonical diff-tree --no-commit-id --name-status --no-renames -r "$BASE" HEAD)" = $'A\tproofs/mo-259626.lean'
           test -z "$(git -C canonical status --porcelain)"
           echo "1e2deabe7aa9172d46c3d840e82176682355a14fb470879282c6768664243820  canonical/$proof" | shasum -a 256 -c -
-          python3 -I canonical/tools/lint.py "canonical/$proof" canonical/data/catalog.json > results/lint.json
+          (cd canonical && python3 -I tools/lint.py "$proof" data/catalog.json) > results/lint.json
           cat results/lint.json
           python3 - "$GITHUB_SHA" "$BASE" "$CANDIDATE" <<'PY' > results/checkout.json
           import json, platform, sys
