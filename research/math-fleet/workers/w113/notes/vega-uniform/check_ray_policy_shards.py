@@ -4,6 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 import os
+import re
+import shutil
 from pathlib import Path
 import subprocess
 import time
@@ -27,9 +29,19 @@ def verify(lean,out,imports,pivots,jobs,depth,chunk):
         source=out/(name+'.lean'); obj=out/(name+'.olean'); log=out/(name+'.log')
         record=out/(name+'.json')
         before=digest(source)
+        dependencies = {}
+        for imp in re.findall(r'^import (\w+)$', source.read_text(), re.M):
+            obj_file = next((d / (imp + '.olean') for d in [out, imports]
+                             if (d / (imp + '.olean')).is_file()), None)
+            if obj_file is None:
+                raise RuntimeError(f'{name}: missing original import {imp}')
+            dependencies[imp] = digest(obj_file)
         if record.exists() and obj.exists() and log.exists():
             old=json.loads(record.read_bytes())
-            if (old['binding']==bind and old['source_sha256']==before and old['object_sha256']==digest(obj)
+            old_imports = old.get('dependency_objects')
+            if old_imports is None and set(dependencies) == {'RayPolicyKernel'}:
+                old_imports = {'RayPolicyKernel': old['binding']['kernel_object']}
+            if (old_imports == dependencies and old['binding']==bind and old['source_sha256']==before and old['object_sha256']==digest(obj)
                 and old['log_sha256']==digest(log) and old['native_exit']==0):
                 return old
         cmd=[lean,'-j1','-DautoImplicit=false','-o',obj.name,source.name]
@@ -40,22 +52,27 @@ def verify(lean,out,imports,pivots,jobs,depth,chunk):
         if result.returncode:
             raise RuntimeError(f'{name} exit {result.returncode}: '+log.read_text()[-700:])
         assert digest(source)==before and 'sorryAx' not in log.read_text() and 'error:' not in log.read_text()
-        receipt={'binding':bind,'command':cmd,'source_sha256':before,'log_sha256':digest(log),
+        receipt={'binding':bind,'dependency_objects':dependencies,'command':cmd,'source_sha256':before,'log_sha256':digest(log),
                  'object_sha256':digest(obj),'native_exit':0,'seconds':elapsed}
         record.write_text(json.dumps(receipt,sort_keys=True)+'\n')
         return receipt
+    shutil.copyfile(sources / 'RayPolicySteps.lean', out / 'RayPolicySteps.lean')
+    steps = one('RayPolicySteps')
     for pivot in pivots:
         modules=emit(pivot,out,depth=depth,chunk=chunk)
-        with ThreadPoolExecutor(max_workers=jobs) as executor:
-            for _ in executor.map(one,modules[:-1]):
-                pass
+        root_name = modules[-1]
+        for marker in ('S', 'G'):
+            level = [name for name in modules[:-1] if name.startswith(root_name + marker)]
+            with ThreadPoolExecutor(max_workers=jobs) as executor:
+                for _ in executor.map(one, level):
+                    pass
         root=modules[-1]
         summary=one(root)
         line=f"'VegaRayPolicies.pivot{pivot}' does not depend on any axioms"
         assert line in (out/(root+'.log')).read_text()
         all_records={n:json.loads((out/(n+'.json')).read_bytes()) for n in modules}
         report={'pivot':pivot,'certified_policy_count':4096,'theorem':'VegaRayPolicies.pivot'+str(pivot),
-                'axioms':[],'native_exit':0,'binding':bind,'object_sha256':summary['object_sha256'],'modules':all_records}
+                'axioms':[],'native_exit':0,'binding':bind,'step_object':steps['object_sha256'],'object_sha256':summary['object_sha256'],'modules':all_records}
         (out/(root+'-accepted.json')).write_text(json.dumps(report,indent=2)+'\n')
         print('NATIVE_ACCEPTED',pivot,summary['object_sha256'],flush=True)
 

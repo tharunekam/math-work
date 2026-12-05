@@ -33,7 +33,6 @@ def emit(pivot,target,depth=4,chunk=32):
     prefix='RayP'+str(pivot).zfill(2)
     target.mkdir(parents=True,exist_ok=True)
     primitives='prelude\nimport RayPolicyKernel\n\nnamespace VegaRayPolicies\n'
-    prefix_open='prelude\nimport RayPolicyKernel\n'
     names=[]
     for start in range(0,len(groups),chunk):
         name=prefix+'S'+str(start//chunk).zfill(2); names.append(name)
@@ -41,26 +40,53 @@ def emit(pivot,target,depth=4,chunk=32):
         for mask in groups[start:start+chunk]:
             text+='theorem '+name_of(pivot,depth,mask)+' : Eq ('+position(pivot,depth,mask)+') true := rfl\n'
         (target/(name+'.lean')).write_text(text+'end VegaRayPolicies\n')
-    prefix_open+=''.join('import '+s+'\n' for s in names)
-    out=[prefix_open,'namespace VegaRayPolicies']
-    out.append('private theorem join {a b : Bool} (ha : Eq a true) (hb : Eq b true) :\n'
-               '    Eq (VegaC00Primitive.both a b) true :=\n'
-               '  Eq.trans (congrArg (fun x => VegaC00Primitive.both x b) ha) hb')
-    def glue(n,mask):
-        nm=name_of(pivot,n,mask)
-        if n==depth:
-            return nm
-        i=n-1
-        no=glue(i,mask)
-        expr=no if i==pivot else 'join '+no+' '+glue(i,mask+(1<<i))
-        out.append('private theorem '+nm+' : Eq ('+position(pivot,n,mask)+') true := '+expr)
-        return nm
-    top=glue(13,0)
-    theorem='pivot'+str(pivot)
-    out+=[f'theorem {theorem} : Eq (verify {pivot}) true := {top}','end VegaRayPolicies',
-          '#print axioms VegaRayPolicies.'+theorem]
-    (target/(prefix+'.lean')).write_text('\n'.join(out)+'\n')
-    return names+[prefix]
+    leaf_owner = {mask: names[index // chunk] for index, mask in enumerate(groups)}
+    cut = min(12, depth + 4)
+    top_names = {}
+    def middle_states(n, mask):
+        if n == cut:
+            top_names[mask] = prefix + 'G' + str(len(top_names)).zfill(2)
+            return
+        middle_states(n - 1, mask)
+        if n - 1 != pivot:
+            middle_states(n - 1, mask + (1 << (n - 1)))
+    middle_states(13, 0)
+
+    def write_tree(module, n, mask, boundary, owners, final=False):
+        imports = {'RayPolicySteps'}
+        lines = []
+        def descend(level, current):
+            name = name_of(pivot, level, current)
+            if level == boundary:
+                imports.add(owners[current])
+                return name
+            i = level - 1
+            left = descend(i, current)
+            counts = state(current, pivot)
+            if i == pivot:
+                proof = f'checked_skip {pivot} {i} {current} {counts} rfl {left}'
+            else:
+                child = current + (1 << i)
+                right = descend(i, child)
+                inserted = state(child, pivot)
+                proof = (f'checked_take_or_skip {pivot} {i} {current} {child} '
+                         f'{counts} {inserted} rfl rfl rfl {left} {right}')
+            visibility = '' if level == n and not final else 'private '
+            lines.append(f'{visibility}theorem {name} : Eq ({position(pivot, level, current)}) true :=\n  {proof}')
+            return name
+        top = descend(n, mask)
+        imports_text = 'prelude\n' + ''.join('import ' + imp + '\n' for imp in sorted(imports))
+        if final:
+            lines.append(f'theorem pivot{pivot} : Eq (verify {pivot}) true := {top}')
+        text = imports_text + '\nnamespace VegaRayPolicies\n' + '\n'.join(lines) + '\nend VegaRayPolicies\n'
+        if final:
+            text += f'#print axioms VegaRayPolicies.pivot{pivot}\n'
+        (target / (module + '.lean')).write_text(text)
+
+    for mask, module in top_names.items():
+        write_tree(module, cut, mask, depth, leaf_owner)
+    write_tree(prefix, 13, 0, cut, top_names, final=True)
+    return names + list(top_names.values()) + [prefix]
 
 def name_of(p,n,m):
     return 'p'+str(p)+'n'+str(n)+'m'+str(m)
