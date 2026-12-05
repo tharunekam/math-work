@@ -36,3 +36,9 @@ The part before the wrap starts above the mixed range. The part after the wrap e
 Only a fixed finite number of original marks have been deleted. All remaining $z\le(x-r)/(3+\epsilon)$ contribute a point of $A$ by $x$, which proves the counting inequality. For any fixed $t>0$ and shift $C$, $\sqrt{((x-C)/t)/\log((x-C)/t)}\,/\sqrt{x/\log x}\to t^{-1/2}$. This gives the liminf conclusion, also for counts which disregard the mark zero.
 
 The construction supplies an equivalence for the full conjecture. Producing a positive critical lower limit or ruling it out still requires control at every sufficiently large scale.
+
+## A topological consequence
+
+Give infinite increasing Sidon sequences the topology whose basic open sets prescribe a finite initial segment. For integers $j,N\ge1$, the set of sequences having $A(n)/s(n)<1/j$ at some integer $n>\max(N,1)$ is open and dense. A finite prefix ending past $n$ decides that inequality. To obtain the inequality inside any prescribed prefix, choose $n$ so large that the fixed number of marks is less than $s(n)/j$, and place the next mark beyond $n$. This can be continued indefinitely by taking each new mark larger than twice the current maximum. Thus the sequences with zero critical lower limit are a countable intersection of open dense sets.
+
+If even one counterexample has lower limit $L>0$, then for every $0<d<L/\sqrt{3}$ the sequences with lower limit at least $d$ are also dense. Given any basic open set, choose $\epsilon>0$ so that $L/\sqrt{3+\epsilon}>d$ and apply the prescribed-prefix construction to its defining marks. These positive-density sequences would form a subset of the meager complement of the zero-liminf sequences. Thus a generic zero-liminf statement in this topology holds regardless of the answer to the full conjecture.
