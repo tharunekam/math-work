@@ -31,15 +31,21 @@ def list_refs(url,pat):
     return {l.split()[1].removeprefix('refs/heads/'):l.split()[0] for l in cmd(['git','ls-remote','--heads',url,pat]).decode().splitlines()}
 def has(db,h):
     return subprocess.run(['git','-C',str(db),'cat-file','-e',h],env={**os.environ,'GIT_NO_LAZY_FETCH':'1'},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
-def load_objects(db,url,ids):
+def load_objects(db,url,ids,kind="tree"):
+    # An explicitly requested tree must be included in the fetched pack.
+    # blob:none includes it and its child trees. Explicit blobs use no filter.
+    selection={"tree":"--filter=blob:none","blob":"--no-filter","commit":"--filter=tree:0"}[kind]
     need=[h for h in sorted(set(ids)) if not has(db,h)]
     for i in range(0,len(need),75):
-        git(db,'fetch','--quiet','--no-tags','--depth=1','--no-write-fetch-head','--no-auto-maintenance','--filter=tree:0',url,*need[i:i+75])
+        git(db,'fetch','--quiet','--no-tags','--depth=1','--no-write-fetch-head','--no-auto-maintenance',selection,'origin',*need[i:i+75])
 def remote_head_objects(db,url,refs,treefilter):
     cmd(['git','init','--bare','--quiet',str(db)])
+    git(db,'remote','add','origin',url)
+    git(db,'config','remote.origin.promisor','true')
+    git(db,'config','remote.origin.partialclonefilter','tree:0')
     refspec=['+refs/heads/'+b+':refs/audit/'+b for b in refs]
     for i in range(0,len(refspec),70):
-        git(db,'fetch','--quiet','--no-tags','--depth=1','--no-write-fetch-head','--no-auto-maintenance','--filter='+treefilter,url,*refspec[i:i+70])
+        git(db,'fetch','--quiet','--no-tags','--depth=1','--no-write-fetch-head','--no-auto-maintenance','--filter='+treefilter,'origin',*refspec[i:i+70])
     return {b:git(db,'rev-parse','refs/audit/'+b).decode().strip() for b in refs}
 def entries(db,node):
     data=git(db,'ls-tree','-z',node)
@@ -137,7 +143,7 @@ with TemporaryDirectory() as tmp:
             if not base.endswith((".json",".jsonl",".md",".txt",".tsv",".yaml",".yml")):continue
             oid=h.split()[2].decode()
             found[oid].append([b,name])
-    load_objects(math,remote_math,found)
+    load_objects(math,remote_math,found,"blob")
     for offset in range(0,len(found),70):
         ids=sorted(found)[offset:offset+70]
         for oid,data in read_blobs(math,ids):

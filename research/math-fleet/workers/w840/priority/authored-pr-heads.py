@@ -55,7 +55,7 @@ def compare_open_prs(up, fk, remote_up, remote_fork, canonical_tree, forkheads, 
         if forkheads.get(branch)==head:
             source_tree=fork_trees[branch]
         else:
-            load_objects(fk,remote_fork,[head])
+            load_objects(fk,remote_fork,[head],"commit")
             source_tree=commit_tree(fk,head)
         checks=row["commits"]["nodes"][0]["commit"]
         assert checks["oid"]==head
