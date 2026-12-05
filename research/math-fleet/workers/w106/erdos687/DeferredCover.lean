@@ -18,18 +18,18 @@ def search : (ps : List ℕ) → (S : Finset ℕ) → (b : ℕ) → Bool
   | [], S, b => decide (S.card ≤ b)
   | p :: ps, S, b =>
       search ps S (b + 1) ||
-        (S.image (fun n => n % p)).toList.any (fun r =>
-          decide (2 ≤ (row S p r).card) && search ps (miss S p r) b)
+        decide (∃ r ∈ S.image (fun n => n % p),
+          2 ≤ (row S p r).card ∧ search ps (miss S p r) b = true)
 
 private theorem uncovered_cons (ps : List ℕ) (a : ℕ → ℕ) (S : Finset ℕ) (p : ℕ) :
     uncovered (p :: ps) a S = miss (uncovered ps a S) p (a p) := by
   ext n
-  simp [uncovered, miss, and_assoc, and_left_comm, and_comm]
+  simp [uncovered, miss, and_left_comm, and_comm]
 
 private theorem uncovered_miss (ps : List ℕ) (a : ℕ → ℕ) (S : Finset ℕ) (p r : ℕ) :
     uncovered ps a (miss S p r) = miss (uncovered ps a S) p r := by
   ext n
-  simp [uncovered, miss, and_assoc, and_left_comm, and_comm]
+  simp [uncovered, miss, and_assoc, and_comm]
 
 private theorem uncovered_update {ps : List ℕ} {p : ℕ} (hn : p ∉ ps)
     (a : ℕ → ℕ) (r : ℕ) (S : Finset ℕ) :
@@ -38,7 +38,10 @@ private theorem uncovered_update {ps : List ℕ} {p : ℕ} (hn : p ∉ ps)
   intro n _
   have eqv : ∀ q ∈ ps, Function.update a p r q = a q := by
     intro q hq
-    exact Function.update_of_ne (fun h => hn (h ▸ hq)) _ _
+    have hqp : q ≠ p := by
+      rintro rfl
+      exact hn hq
+    exact Function.update_of_ne hqp _ _
   constructor <;> intro h q hq <;> simpa only [eqv q hq] using h q hq
 
 private theorem split_card (S : Finset ℕ) (p r : ℕ) :
@@ -52,8 +55,7 @@ theorem search_iff (ps : List ℕ) (distinct : ps.Nodup) (S : Finset ℕ) (b : �
   | nil => simp [search, uncovered]
   | cons p ps ih =>
     obtain ⟨fresh, tail⟩ := List.nodup_cons.mp distinct
-    simp only [search, Bool.or_eq_true, List.any_eq_true, Finset.mem_toList,
-      Bool.and_eq_true, decide_eq_true_eq]
+    simp only [search, Bool.or_eq_true, decide_eq_true_eq]
     constructor
     · rintro (skip | ⟨r, _, _, heavy⟩)
       · obtain ⟨a, ha⟩ := (ih tail S (b+1)).mp skip
