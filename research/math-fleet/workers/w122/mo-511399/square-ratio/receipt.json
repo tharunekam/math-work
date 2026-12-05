@@ -1,0 +1,40 @@
+{
+  "target": "mo-511399",
+  "scope": "two-factor all-input classification; finite full-cubic projections",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_stdout": "'SixInputs.SquarePair.norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SixInputs.SquarePair.input_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "commands": [
+    "lean -o SquarePair.olean SquarePair.lean",
+    "g++ -std=c++17 -O3 -Wall -Wextra -Werror census.cpp -o scan",
+    "./scan 1 5000000 > extended.tsv 2>extended.hist",
+    "./scan 48 50000 > rectangle.tsv 2>rectangle.hist",
+    "python lift.py 100000000000 extended.tsv rectangle.tsv > extended-lifts.jsonl 2>extended-lifts.json",
+    "python project.py . extended-lifts.jsonl 150 20000 45 2 > extended-projections.jsonl 2>extended-projections.hist",
+    "python pairs.py 12 3000 > pilot.jsonl 2>pilot-hist.json",
+    "./scan 12 3000 > pilot-native.tsv 2>pilot-native.hist",
+    "python check.py"
+  ],
+  "exit_codes": 0,
+  "sha256": {
+    "SquarePair.lean": "f9db738d71e94d3640262345da094f1ef32343e604b1af62ea69ca587ee8bb0a",
+    "square-check.log": "f7cc9585779748980fec550e4ce9ecc2a3ae5530b8f56ceea1503188386153a3",
+    "pairs.py": "083d470820158dbe2f10f5144df78e1e9458da1290ddf38871af18c760e29318",
+    "census.cpp": "f816349e1eff449e5710069fc66e369d543701f38cc07809af3fc5f1915fe795",
+    "check.py": "ddc04e83ba989265ebb05edc50dd696bda1674f4e5d8560e8ea9647c6ab26727",
+    "lift.py": "c949df01a1ad6253117364c8dc798ccd22c80adb04dc4c430a94457e94168037",
+    "project.py": "cae5edcdabac7f9d86381ba172789fa8f47ccb07985f39d33a0816efd41892e2",
+    "pair-oracle.json": "33c4e9058aa94d1793d71a90ffe7163628e1a8d7109890a95fcb6927605879f7",
+    "extended.tsv": "557f0244c9cc42e8495ed5e7468614acff707799475a76b6f50d3f79fb7632e4",
+    "extended.hist": "ba1dd5d8cd3e1f9a4182396803b9e409b65c01198cf8f6b8d39dfda78885f44f",
+    "rectangle.tsv": "bdd95b94b4cf8d015eb6ed06a9c2c6f0c7dceefdaec6f69642311a85248fcb5c",
+    "rectangle.hist": "da5f966076970a2cff03581c4eaae67059a7263df66fbab7918b162dab1d1911",
+    "extended-lifts.jsonl": "5f5812d1a0462018a397684638a38e4815dfb8d2b5e5282941e5db392d4f35c4",
+    "extended-lifts.json": "d53d10800a8a97cb5776e9f8ce23f1639b074223a06efddd989f0dc3d4c2720d",
+    "extended-projections.jsonl": "4c952dd038e6bbecf93b1adfe61a0c450226385ac108e2001168435a9812ccd0",
+    "extended-projections.hist": "4d83c5a5cb80f6d51039c6e02ea3a80f08cd4d906a5ae5c430186a4c10efc3b8",
+    "w10_follow.py": "15ffc550a7656435e35d279df805a52ea24ae42753e68887787a2a32b0cdc790",
+    "pell_fibers.py": "4408e1a282d4a2ab3afe5e0aee1adfd2b4eda24a4e8c2c5d195d87bc70a7df90",
+    "RESULTS.md": "69258c6f2262e3c0793a737bc66d89c1ef15ae40eb5b31c47763ddc039e6e4c7"
+  }
+}
