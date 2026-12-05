@@ -57,7 +57,7 @@ def main():
     BRIDGE.mkdir(exist_ok=True);RESULT.mkdir(exist_ok=True)
     closure=verify_numerical();save(RESULT/"numerical-closure.json",closure)
     lean=os.environ["LEAN_BIN"]
-    version=subprocess.check_output([lean,"--version"],text=True).strip()
+    version=subprocess.check_output([lean,"--version"],text=True,encoding="utf-8").strip()
     if "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" not in version:raise ValueError("incorrect Lean kernel")
     env={**os.environ,"LEAN_PATH":os.pathsep.join((str(BRIDGE),str(BUILD),os.environ["MATHLIB_PATH"]))}
     report={"worker":os.environ["GITHUB_SHA"],"numerical_source":"b7dde29f7319a7658c94ff7d8fe452402436f169",
@@ -69,7 +69,7 @@ def main():
         (BRIDGE/(name+".lean")).write_bytes(data)
         cmd=[lean,"-o",name+".olean",name+".lean"]
         start=time.monotonic()
-        proc=subprocess.run(cmd,cwd=BRIDGE,env=env,text=True,capture_output=True)
+        proc=subprocess.run(cmd,cwd=BRIDGE,env=env,text=True,encoding="utf-8",capture_output=True)
         row={"source":sha(data),"command":cmd,"seconds":round(time.monotonic()-start,3),"exit":proc.returncode,
              "stdout":proc.stdout,"stderr":proc.stderr}
         report["modules"][name]=row

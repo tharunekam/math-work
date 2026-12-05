@@ -20,7 +20,7 @@ def prepare():
     new={}
     for name,count in SPLITS.items():
         r=rows[name]
-        text=(BUILD/(name+".lean")).read_text()
+        text=(BUILD/(name+".lean")).read_text(encoding="utf-8")
         match=re.fullmatch(r"(import \w+\n\nnamespace ([\w.]+)\n\n)(.*?)(\n\nend \2\n)",text,flags=re.S)
         if not match:raise ValueError("unexpected original Lean module layout: "+name)
         head,namespace,body,tail=match.groups()
@@ -31,22 +31,22 @@ def prepare():
             selected=defs[k*len(defs)//count:(k+1)*len(defs)//count]
             if not selected:raise ValueError("empty slice")
             part=name+"Part"+str(k)
-            source=BUILD/(part+".lean");source.write_text(head+"\n".join(selected)+tail)
+            source=BUILD/(part+".lean");source.write_text(head+"\n".join(selected)+tail, encoding="utf-8", newline="\n")
             new[part]={"name":part,"original":name,"sha256":sha(source),"imports":r["imports"],"declarations":len(selected)}
             names.append(part)
-        restored="\n".join((BUILD/(q+".lean")).read_text()[len(head):-len(tail)] for q in names)
+        restored="\n".join((BUILD/(q+".lean")).read_text(encoding="utf-8")[len(head):-len(tail)] for q in names)
         if head+restored+tail!=text:raise ValueError("slices did not reconstruct the original source")
     replacement=[]
     orig_final=rows["Conclusion"]
-    final=(BUILD/"Conclusion.lean").read_text()
+    final=(BUILD/"Conclusion.lean").read_text(encoding="utf-8")
     for name in orig_final["imports"]:
         replacement.extend((q for q,v in new.items() if v["original"]==name) if name in SPLITS else [name])
     original_header="".join("import "+x+"\n" for x in orig_final["imports"])
     if not final.startswith(original_header+"\n"):raise ValueError("unexpected conclusion imports")
     proof=final[len(original_header):]
     final_path=BUILD/"SlicedConclusion.lean"
-    final_path.write_text("".join("import "+x+"\n" for x in replacement)+proof)
-    if final_path.read_text().split("\n\n",1)[1]!=final.split("\n\n",1)[1]:raise ValueError("numerical conclusion body changed")
+    final_path.write_text("".join("import "+x+"\n" for x in replacement)+proof, encoding="utf-8", newline="\n")
+    if final_path.read_text(encoding="utf-8").split("\n\n",1)[1]!=final.split("\n\n",1)[1]:raise ValueError("numerical conclusion body changed")
     new["SlicedConclusion"]={"name":"SlicedConclusion","original":"Conclusion","sha256":sha(final_path),"imports":replacement,
          "original_checked_conclusion_sha256":orig_final["sha256"]}
     return rows,new
@@ -66,11 +66,11 @@ def compile_one(name,rows,new):
             if n!="SlicedConclusion":check_derived(n,v)
     else:
         for dep in r["imports"]:V["check_record"](BUILD,rows[dep])
-    ver=subprocess.check_output([*LEAN,"--version"],text=True).strip()
+    ver=subprocess.check_output([*LEAN,"--version"],text=True,encoding="utf-8").strip()
     if REV not in ver:raise ValueError("wrong Lean compiler")
     cmd=[*LEAN,"-o",name+".olean",name+".lean"]
     start=time.monotonic()
-    proc=subprocess.run(cmd,cwd=BUILD,env={**os.environ,"LEAN_PATH":str(BUILD)},capture_output=True,text=True)
+    proc=subprocess.run(cmd,cwd=BUILD,env={**os.environ,"LEAN_PATH":str(BUILD)},capture_output=True,text=True,encoding="utf-8")
     obj={p.name:sha(p) for p in BUILD.glob(name+".olean*")}
     rec={"name":name,"source_sha256":r["sha256"],"outer_provenance":r,"lean":ver,"command":cmd,"exit":proc.returncode,
          "seconds":round(time.monotonic()-start,3),"stdout":proc.stdout,"stderr":proc.stderr,"objects":obj}

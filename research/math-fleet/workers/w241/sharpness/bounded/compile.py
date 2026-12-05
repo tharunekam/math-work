@@ -8,7 +8,8 @@ import shutil
 import subprocess
 import time
 
-LEAN = ["elan", "run", "leanprover/lean4:v4.33.1", "lean"]
+NATIVE_LEAN = os.environ.get("W241_NATIVE_LEAN")
+LEAN = [NATIVE_LEAN] if NATIVE_LEAN else ["elan", "run", "leanprover/lean4:v4.33.1", "lean"]
 REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 SHARDS = 12
 
@@ -33,7 +34,7 @@ def compile_part(build, phase, evidence):
     records.mkdir(exist_ok=True)
     expected = json.loads((build / "manifest.json").read_bytes())["modules"]
     by_name = {row["name"]:row for row in expected}
-    version = subprocess.check_output([*LEAN, "--version"],text=True).strip()
+    version = subprocess.check_output([*LEAN, "--version"],text=True,encoding="utf-8").strip()
     if REVISION not in version:
         raise ValueError("unexpected Lean compiler")
     for row in expected:
@@ -62,7 +63,7 @@ def compile_part(build, phase, evidence):
         command = [*LEAN, "-o", name+".olean", name+".lean"]
         begin = time.monotonic()
         result = subprocess.run(command,cwd=build,env={**os.environ,"LEAN_PATH":str(build)},
-                                capture_output=True,text=True)
+                                capture_output=True,text=True,encoding="utf-8")
         duration = round(time.monotonic()-begin,3)
         if result.returncode == 0 and ("sorryAx" in result.stdout or "declaration uses 'sorry'" in result.stdout):
             raise ValueError("unchecked declaration in " + name)
