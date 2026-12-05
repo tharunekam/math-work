@@ -1,0 +1,50 @@
+name: W102 alternate three-host descendant search
+on:
+  push:
+    branches: [research/math-fleet/w102]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ startsWith(github.event.head_commit.message, '[w102-alt-tree] ') && 'w102-active-alternate-tree' || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  previous_obstructions:
+    if: >-
+      github.repository == 'tharunekam/math-work' &&
+      github.ref == 'refs/heads/research/math-fleet/w102' &&
+      startsWith(github.event.head_commit.message, '[w102-alt-tree] ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Independently check the 15952 prior obstruction witnesses
+        run: node research/lefttosolve/mo-460505/w102/constructions/verify-sample-227-secondary.mjs
+  descendants:
+    if: >-
+      github.repository == 'tharunekam/math-work' &&
+      github.ref == 'refs/heads/research/math-fleet/w102' &&
+      startsWith(github.event.head_commit.message, '[w102-alt-tree] ')
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lane: [0, 1, 2]
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - name: Resume this disjoint lane and publish complete prefix censuses
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 research/lefttosolve/mo-460505/w102/hosted-alt-tree/search.py --lane ${{ matrix.lane }}
