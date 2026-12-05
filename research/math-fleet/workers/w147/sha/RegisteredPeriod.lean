@@ -1,6 +1,7 @@
 import BSDResearch.RegisteredShaTorsion
 import BSDResearch.OrbitPeriod
 
+open scoped Classical
 open WeierstrassCurve NumberField IsDedekindDomain
 open OMA.S_wp_birch_and_swinnerton_dyer_conjecture
 
