@@ -1,0 +1,30 @@
+{
+  "kind": "synthetic_scheduler_regression",
+  "scope": "w34 development driver",
+  "executed_at_utc": "2026-12-05T00:54:12Z",
+  "baseline_driver_sha256": "a3adf16687f1ccf4784640ff33daea607dd86f0d4e1ccc661723f7b8b8ba6cf7",
+  "candidate_driver_sha256": "bd931a85a09ffe981cfe5faa98a705e3c05352e048c3bdba16007094b82f954a",
+  "reproduce": [
+    "python3",
+    "research/math-fleet/workers/w34/checker/tests/test_overlap_scheduler.py",
+    "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47455673576/artifact/check_development.py",
+    "research/math-fleet/workers/w34/checker/check_development.py"
+  ],
+  "exit_code": 0,
+  "stdout": {
+    "fixture_modules": 7,
+    "matching_text_artifacts": 16,
+    "matching_invocations_except_elapsed_and_temp_paths": 11,
+    "checks": [
+      "pass",
+      "warning",
+      "direct failure",
+      "dependent failure",
+      "forbidden transitive axiom",
+      "subprocess timeout 124",
+      "success after failures",
+      "adjacent compiler and prior audit proved to overlap",
+      "ordered receipt and original artifact names"
+    ]
+  }
+}

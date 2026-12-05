@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compile research modules; this is not the official OMA checker."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -12,7 +13,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from threading import Lock
 
+LOG_LOCK = Lock()
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*\Z")
 PREFIX = Path("research/math-fleet/workers/w34/runs")
@@ -66,7 +69,8 @@ def invoke(command, cwd, env, folder, label, timeout):
     save(folder / (label + ".invocation.json"), result)
     raw = (folder / (label + ".log")).read_text(errors="replace")
     if raw.strip():
-        print(label + ":\n" + raw, flush=True)
+        with LOG_LOCK:
+            print(label + ":\n" + raw, flush=True)
     require(code == 0, label + " exited " + str(code))
     return raw
 
@@ -88,6 +92,50 @@ def audit(raw, declarations):
         require(used <= ALLOW, "disallowed axioms for " + decl + ": " + str(sorted(used - ALLOW)))
         result[decl] = sorted(used)
     return result
+
+def audit_module(index, spec, row, folder, work, formal, env, timeout):
+    if row.get("compile_exit") != 0:
+        return row
+    try:
+        check = work / ("W34Audit" + str(index) + ".lean")
+        require(not check.exists(), "audit filename collides with source")
+        check.write_text("import " + spec["module"] + "\n\n" +
+                         "/-! Standard-axiom audit of the requested development declarations. -/\n\n" +
+                         "".join("#print axioms " + d + "\n" for d in spec["declarations"]))
+        shutil.copyfile(check, folder / "AxiomAudit.lean")
+        raw = invoke(["lean", "--root=" + str(work), str(check)],
+                     formal, env, folder, "axioms", timeout)
+        row["axioms"] = audit(raw, spec["declarations"])
+        row["status"] = "compiled_and_audited"
+    except Exception as error:
+        row["error"] = str(error)
+    return row
+
+def check_modules(copied, work, formal, env, out, timeout, receipt):
+    def record(future):
+        receipt["modules"].append(future.result())
+        save(out / "development-receipt.json", receipt)
+
+    # Each compiler reads previously built modules in manifest order. The preceding
+    # axiom check reads its finished .olean and writes only its own artifact folder.
+    with ThreadPoolExecutor(max_workers=1) as audits:
+        previous = None
+        for i, (spec, local) in enumerate(copied):
+            row = {"module": spec["module"], "source": spec["source"],
+                   "sha256": spec["sha256"], "status": "failed"}
+            folder = out / ("module-" + str(i))
+            folder.mkdir()
+            try:
+                invoke(["lean", "--root=" + str(work), "-o", str(local.with_suffix(".olean")), str(local)],
+                       formal, env, folder, "compile", timeout)
+                row["compile_exit"] = 0
+            except Exception as error:
+                row["error"] = str(error)
+            if previous is not None:
+                record(previous)
+            previous = audits.submit(audit_module, i, spec, row, folder, work, formal, env, timeout)
+        if previous is not None:
+            record(previous)
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -172,29 +220,7 @@ def main():
                 archive.parent.mkdir(parents=True, exist_ok=True)
                 archive.write_bytes(raw)
                 copied.append((spec, local))
-            for i, (spec, local) in enumerate(copied):
-                row = {"module": spec["module"], "source": spec["source"],
-                       "sha256": spec["sha256"], "status": "failed"}
-                folder = out / ("module-" + str(i))
-                folder.mkdir()
-                try:
-                    invoke(["lean", "--root=" + str(work), "-o", str(local.with_suffix(".olean")), str(local)],
-                           formal, env, folder, "compile", timeout)
-                    row["compile_exit"] = 0
-                    check = work / ("W34Audit" + str(i) + ".lean")
-                    require(not check.exists(), "audit filename collides with source")
-                    check.write_text("import " + spec["module"] + "\n\n" +
-                                     "/-! Standard-axiom audit of the requested development declarations. -/\n\n" +
-                                     "".join("#print axioms " + d + "\n" for d in spec["declarations"]))
-                    shutil.copyfile(check, folder / "AxiomAudit.lean")
-                    raw = invoke(["lean", "--root=" + str(work), str(check)],
-                                 formal, env, folder, "axioms", timeout)
-                    row["axioms"] = audit(raw, spec["declarations"])
-                    row["status"] = "compiled_and_audited"
-                except Exception as error:
-                    row["error"] = str(error)
-                receipt["modules"].append(row)
-                save(out / "development-receipt.json", receipt)
+            check_modules(copied, work, formal, env, out, timeout, receipt)
             require(snapshot(formal) == before, "runtime changed during compilation")
             require(all(r["status"] == "compiled_and_audited" for r in receipt["modules"]),
                     "one or more research modules failed")
