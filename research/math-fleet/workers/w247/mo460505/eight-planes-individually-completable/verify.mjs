@@ -59,9 +59,9 @@ function ambientExtensionCheck(lines){
 }
 
 const read=(p)=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
-const extended=process.argv[2]==='extended';
-const folder=extended?'extended/':'';
-const expectedLines=extended?478:406, expectedRooted=extended?13:9;
+const modes={base:['',406,9],extended:['extended/',478,13],collective:['../three-triangle-obstruction/',406,9]};
+const spec=modes[process.argv[2]??'base'];assert(spec);
+const [folder,expectedLines,expectedRooted]=spec;
 const A=read(folder+'ambient-lines.txt').trim().split(/\n/).map(s=>s.trim().split(/\s+/).map(Number));
 const P=JSON.parse(read(folder+'planes.json'));
 const models=Object.fromEntries(Object.entries(JSON.parse(read('../fifteen-line-decoding/systems.json'))).map(([k,v])=>[k,v.lines]));
