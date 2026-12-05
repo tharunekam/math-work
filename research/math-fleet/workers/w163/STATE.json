@@ -7,8 +7,8 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "65f99e0347a330447b6685687a46430276c80162",
-  "generation": 3,
+  "modern_claim": "d70d3aa0507d11e6a6f03e26265e9c73fca5aa3a",
+  "generation": 4,
   "run_id": "w163-erdos161-triple-constraints",
   "previous_worker": "e74594051bad132c077575bc3afb0889a58db6ee",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Study matching-circuit overlaps at sixteen or a genuinely asymptotic nonlinear lift/upper bound. Fifteen-point direction-affine feasibility is proved analytically, not a Ramsey endpoint proof.",
+  "next_work": "Investigate slope alignment and anchor path transfer without full W-cosets; alternatively use an independent asymptotic nonlinear lift or upper bound. Do not confuse the sharp auxiliary Freiman theorem or the full-anchor separator with a resolution of the mixed triple Ramsey endpoint.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -49,6 +49,53 @@
       "3,3": 12000
     },
     "lean_status": "candidate; hosted pinned run pending",
-    "full_root_proved": false
-  }
+    "full_root_proved": false,
+    "sixteen_support": "01b00b0cb76f6aeea551d224abd4fb5c44ee7c42 (analytic, not integrated or kernel-verified)",
+    "fourteen_ci_repair": {
+      "failed_run": 47547391360,
+      "job": 145758999032,
+      "actual_failure": "classify_orbits could not infer full-square count argument f; fixed by explicit total arguments",
+      "repair_commit": "78e66b9fc50179d0f301b6181bbbc1020d3b2c9f",
+      "replay": [
+        {
+          "id": 47578973064,
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    "fifteen_ci": {
+      "run": 47555802164,
+      "conclusion": "queued at last observation"
+    }
+  },
+  "minimal_odd_circuit_research": {
+    "proof_commit": "efb8c8bb0d5eb33cd291eae17ada7907edb47173",
+    "proof": "research/math-fleet/workers/w163/affine/minimal-odd-circuit/MINIMAL_ODD_CIRCUIT.md",
+    "result": "If a nonaffine Freiman label has minimum odd circuit length m, every coset of its (m-2)-dimensional span has at most m vertices. Sharp universal rigidity threshold >3/8; no full-difference-set assumption. Above 11/32 density, nonaffine examples are subsets of affine translated families of six-point circuits.",
+    "audit": {
+      "exhaustive": 65808,
+      "sharpSets": 448,
+      "nonrigidSets": 448,
+      "extensions": 624,
+      "affineTranslations": 240,
+      "nonaffineTranslations": 240,
+      "stabilityChecks": 1291
+    }
+  },
+  "full_anchor_separator": {
+    "proof_commit": "a0670227ef4ee406acfb0c17c472f0e9f4d6e54a",
+    "proof": "research/math-fleet/workers/w163/affine/minimal-odd-circuit/FULL_ANCHOR_SEPARATOR.md",
+    "result": "For skew affine pieces with aligned W slopes and a full W-coset in each, translated triangle path transfer removes ALL cross matching density and rigidity conditions.",
+    "audit": {
+      "tested": 24,
+      "nonzero_cycle_space": 24,
+      "six_point_bad_fibers": 24,
+      "local_infeasible_skipped": 0
+    },
+    "lean_candidate": "64b0f4a1e97bc5d0c91e192f8dd573b402deef4d",
+    "hosted_run": 47578929152,
+    "status": "queued; analytic proof only; no stock root checker"
+  },
+  "historical_priority": "Retain W99 H1–H4 solved-elsewhere exclusions 1426878, 1427141, 1427223, 1427281, H1 signed 36645; no new claims. W72 receipts 36121 and 36124 are unrelated and were inaccessible via public web on this run."
 }
