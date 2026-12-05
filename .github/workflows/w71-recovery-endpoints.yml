@@ -1,0 +1,100 @@
+name: W43 finite endpoint recovery
+on:
+  push:
+    branches:
+      - research/math-fleet/w71
+    paths:
+      - .github/workflows/w71-recovery-endpoints.yml
+permissions:
+  contents: read
+jobs:
+  endpoint:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [site, prs, trees]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check exact paths and direct reductions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCOPE: ${{ matrix.scope }}
+        run: |
+          set -euo pipefail
+          python3 - "$SCOPE" <<'PY'
+          import datetime, hashlib, json, os, pathlib, re, subprocess, sys, time, urllib.parse, urllib.request
+          targets=["Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H1","Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H1","Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2"]
+          out=pathlib.Path("endpoint-"+sys.argv[1]);out.mkdir(exist_ok=True)
+          UP="lefttosolve2/open-math-agents"; FORK="tharunekam/open-math-agents"
+          def save(k,v): (out/k).write_text(json.dumps(v,indent=2,sort_keys=True)+"\n")
+          def read(url,github=False):
+           headers={"User-Agent":"w71-fleet-recovery"}
+           if github: headers["Authorization"]="Bearer "+os.environ["GH_TOKEN"]
+           with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=40) as r: return r.read()
+          def api(p,args=None):return json.loads(read("https://api.github.com/"+p+("?" + urllib.parse.urlencode(args) if args else ""),True))
+          def exact(path):
+           return any(path=="proofs/"+t+".lean" or re.fullmatch(re.escape("reductions/"+t)+r"\.R\d+\.lean",path) for t in targets)
+          if sys.argv[1]=="site":
+           paths=["proofs/"+t+".lean" for t in targets]+["reductions/"+t+f".R{i}.lean" for t in targets for i in range(1,6)]
+           for job,kind,by in [("pending","pending","tharunekam"),("pending-other","pending","lefttosolve2"),("queue","queue",None)]:
+            q={"view":"earliest","paths":",".join(paths)}
+            if by:q["by"]=by
+            url="https://lefttosolve.com/api/"+kind+"?"+urllib.parse.urlencode(q)
+            data=read(url)
+            (out/(job+".url")).write_text(url+"\n");(out/(job+".json")).write_bytes(data)
+            assert "earliest" in json.loads(data)
+           save("sample.json",{"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"paths":paths})
+          elif sys.argv[1]=="prs":
+           for org,repo in [("up",UP),("fork",FORK)]:
+            listed={};hits={};counts={}
+            for t in targets:
+             qs=f'repo:{repo} is:pr "{t}"'
+             for pg in range(1,11):
+              v=api("search/issues",{"q":qs,"per_page":100,"page":pg})
+              assert not v["incomplete_results"] and v["total_count"]<=1000
+              counts[t]=v["total_count"]
+              for p in v["items"]:
+               listed[p["number"]]={k:p[k] for k in ["state","title","created_at","closed_at","html_url"]}|{"author":p["user"]["login"]}
+              if pg*100>=v["total_count"]:break
+              time.sleep(3)
+             time.sleep(2.5)
+            for n in sorted(listed):
+             for pg in range(1,31):
+              files=api(f"repos/{repo}/pulls/{n}/files",{"per_page":100,"page":pg})
+              for f in files:
+               if exact(f["filename"]):hits.setdefault(n,[]).append({"path":f["filename"],"status":f["status"],"sha":f["sha"]})
+              if len(files)<100:break
+            save(org+".json",{"compared":listed,"counts":counts,"exact":hits})
+          elif sys.argv[1]=="trees":
+           def git(*a):return subprocess.check_output(["git","--git-dir=endpoints.git",*a],text=True)
+           subprocess.run(["git","init","--bare","endpoints.git"],check=True)
+           for remote,repo,spec in [("up",UP,"+refs/heads/main:refs/remotes/up/main"),("fork",FORK,"+refs/heads/*:refs/remotes/fork/*")]:
+            git("remote","add",remote,"https://github.com/"+repo+".git")
+            git("config","remote."+remote+".promisor","true")
+            git("config","remote."+remote+".partialclonefilter","blob:none")
+            git("fetch","--quiet","--depth=1","--filter=blob:none","--no-tags",remote,spec)
+           heads=dict(pair.split() for pair in git("for-each-ref","--format=%(refname) %(objectname)","refs/remotes").splitlines());cache={};matches={}
+           for ref,sha in sorted(heads.items()):
+            matched={}
+            for folder in ["proofs","reductions"]:
+             tree=git("ls-tree",sha,"--",folder).split()
+             if not tree:continue
+             treesha=tree[2]
+             if treesha not in cache:
+              cache[treesha]={}
+              for item in git("ls-tree",treesha).splitlines():
+               meta,name=item.split("\t",1); path=folder+"/"+name
+               if any(name.startswith(t+".") for t in targets):cache[treesha][path]=meta.split()[2]
+             matched.update(cache[treesha])
+            if matched:matches[ref]=matched
+           save("all-heads.json",heads)
+           save("all-matches.json",matches)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: endpoint-${{ matrix.scope }}-${{ github.sha }}
+          path: endpoint-${{ matrix.scope }}/
+          if-no-files-found: error
+          retention-days: 30
