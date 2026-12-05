@@ -276,10 +276,23 @@ private abbrev Tick (j : Fin 32) (m : Mode) (bad : Bool) (v : View) (z : Bool) :
   pot (pos (j.val+1)) m (bad || ((pulse j.val || v.one) != visible m j.val))
     (step8 (pulse j.val) z v) ≤ pot j m bad v
 
-private theorem tick_bits : ∀ (j : Fin 32) (m : Mode) (bad a b c d e f g h z : Bool),
-    Tick j m bad ⟨a,b,c,d,e,f,g,h⟩ z := by
+private theorem pot_le_four (j : Fin 32) (m : Mode) (bad : Bool) (v : View) :
+    pot j m bad v ≤ 4 := Nat.sub_le _ _
+
+/-- Test both exterior bits only when the starting history is reachable. -/
+private theorem tick_reachable : ∀ (j : Fin 32) (m : Mode) (bad a b c d e f g h : Bool),
+    let v : View := ⟨a,b,c,d,e,f,g,h⟩
+    pot j m bad v < 4 → ∀ z : Bool, Tick j m bad v z := by
   intro j
   fin_cases j <;> decide
+
+private theorem tick_bits (j : Fin 32) (m : Mode) (bad a b c d e f g h z : Bool) :
+    Tick j m bad ⟨a,b,c,d,e,f,g,h⟩ z := by
+  let v : View := ⟨a,b,c,d,e,f,g,h⟩
+  change Tick j m bad v z
+  by_cases small : pot j m bad v < 4
+  · exact tick_reachable j m bad a b c d e f g h small z
+  · exact (pot_le_four _ _ _ _).trans (Nat.le_of_not_gt small)
 
 theorem advance_tick (k : ℕ) (m : Mode) (bad : Bool) (x : View) (z : Bool) :
     pot (pos (k+1)) m (bad || ((pulse k || x.one) != visible m k))
@@ -293,10 +306,23 @@ private abbrev EndCheck (j : Fin 32) (m : Mode) (bad : Bool) (v : View) : Prop :
   13≤j.val → value v ≤ pot j m bad v ∧
     (value v = pot j m bad v → bad=false ∧ nextMode (category (j.val-6)) m (modeOf v) = true)
 
-private theorem end_bits : ∀ (j : Fin 32) (m : Mode) (bad a b c d e f g h : Bool),
-    EndCheck j m bad ⟨a,b,c,d,e,f,g,h⟩ := by
+private theorem end_reachable : ∀ (j : Fin 32), 13 ≤ j.val →
+    ∀ (m : Mode) (bad a b c d e f g h : Bool),
+    let v : View := ⟨a,b,c,d,e,f,g,h⟩
+    pot j m bad v < 4 → EndCheck j m bad v := by
   intro j
   fin_cases j <;> decide
+
+private theorem end_bits (j : Fin 32) (m : Mode) (bad a b c d e f g h : Bool) :
+    EndCheck j m bad ⟨a,b,c,d,e,f,g,h⟩ := by
+  let v : View := ⟨a,b,c,d,e,f,g,h⟩
+  change EndCheck j m bad v
+  intro late
+  by_cases small : pot j m bad v < 4
+  · exact end_reachable j late m bad a b c d e f g h small late
+  · have low : value v < 4 := Nat.mod_lt _ (by decide)
+    have strict : value v < pot j m bad v := by omega
+    exact ⟨strict.le, fun same => (strict.ne same).elim⟩
 
 theorem finish (q : ℕ) (hq : 7≤q) (m : Mode) (bad : Bool) (x : View) :
     value x ≤ pot (pos (6+q)) m bad x ∧ (value x = pot (pos (6+q)) m bad x →
