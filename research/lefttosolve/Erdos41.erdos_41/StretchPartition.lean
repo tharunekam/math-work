@@ -39,7 +39,8 @@ theorem accounting (bad : Nat → Bool) (n b : Nat) :
   | zero => simp [runs,scan,badCount,Split.runs]
   | succ n ih =>
     obtain ⟨len,sum⟩ := ih (b+1)
-    dsimp only [runs,Split.runs,List.length_cons,List.map_cons,List.sum_cons] at len sum
+    change (scan bad (b+1) n).rest.length+1=badCount bad (b+1) n+1 at len
+    change badCount bad (b+1) n+((scan bad (b+1) n).first+((scan bad (b+1) n).rest.map Prod.snd).sum)=n at sum
     by_cases p : bad b=true
     · simp only [runs,scan,Split.runs,badCount,p,if_true,List.length_cons,List.map_cons,List.sum_cons]
       omega
@@ -74,6 +75,7 @@ theorem members (bad : Nat → Bool) (n b : Nat) : ∀r∈runs bad b n,Smooth ba
       simp only [scan,no,Bool.false_eq_true,if_false,Split.runs,List.mem_cons] at hr
       rcases hr with rfl|h
       · obtain ⟨_,hi,clear⟩ := old (b+1,s.first) List.mem_cons_self
+        dsimp only [s] at hi clear
         refine ⟨Nat.le_refl _,by dsimp only at hi ⊢; omega,?_⟩
         intro j lo hi
         by_cases eq : j=b

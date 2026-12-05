@@ -32,6 +32,7 @@ theorem triple_mem {s : Stretch} {i j q : Nat} : (i,j,q)∈triples s ↔
     obtain ⟨vM,wR⟩ := mem_family.mp inner
     rw [List.mem_range] at uA vM wR
     cases eq
+    change s.anchors≤s.anchors+u ∧ s.anchors+u<2*s.anchors ∧ s.start≤s.start+v ∧ s.start+v<s.start+s.middle ∧ w<s.offsets
     exact ⟨by omega,by omega,by omega,by omega,wR⟩
   · rintro ⟨ai,ii,bj,jj,qq⟩
     apply List.mem_map.mpr
@@ -91,7 +92,8 @@ theorem budget (f : Nat → Nat) (inc : Increasing f)
   let ts := ss.flatMap triples
   have unique : ts.Nodup := by
     apply List.pairwise_flatMap.mpr
-    refine ⟨fun s _ => distinct s,List.Pairwise.imp_of_mem _ nd⟩
+    refine ⟨fun s _ => distinct s,?_⟩
+    apply List.Pairwise.imp_of_mem _ nd
     intro s u hs hu su x hx y hy eq
     obtain ⟨i,j,q⟩ := x
     subst y
@@ -126,7 +128,7 @@ theorem budget (f : Nat → Nat) (inc : Increasing f)
     induction ls with
     | nil => rfl
     | cons s ls ih =>
-      change (triples s++ls.flatMap triples).length=s.anchors*s.middle*s.offsets+_
+      change (triples s++ls.flatMap triples).length=s.anchors*s.middle*s.offsets+measure ls (fun u => u.anchors*u.middle*u.offsets)
       rw [List.length_append,count,ih]
   change (ss.flatMap triples).length≤(List.range (X+1)).length at token
   simpa only [total,List.length_range] using token
