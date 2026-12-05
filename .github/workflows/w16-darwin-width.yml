@@ -1,0 +1,107 @@
+name: W16 native Darwin modular-arity replay
+on:
+  push:
+    branches: [verification/w16-erdos77-binary-local-20261205]
+    paths:
+      - '.github/workflows/w16-darwin-width.yml'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidth*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMoment*Width*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_modular_arity.py'
+permissions:
+  contents: read
+concurrency:
+  group: w16-darwin-width
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 35
+    strategy:
+      matrix:
+        include:
+          - suite: width
+            prerequisite: 635600fa927293dbbf96f81231beddb703aafacd
+    name: ${{ matrix.suite }}
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve Git source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.prerequisite }}
+          path: prerequisite
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: matrix.suite == 'cell' || matrix.suite == 'first-moment' || matrix.suite == 'width'
+        with:
+          repository: yidiq7/ProbMethodCombinatorics
+          ref: 12a1781f83ae71745f9bf2ca67afb717125508e5
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ProbMethodCombinatorics/
+            /lean-toolchain
+            /lake-manifest.json
+      - name: Install checksum-pinned native macOS Lean
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            arm64) target=darwin_aarch64; checksum=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d ;;
+            x86_64) target=darwin; checksum=93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf ;;
+            *) exit 1 ;;
+          esac
+          release="lean-4.33.1-$target"
+          archive="$RUNNER_TEMP/$release.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release.tar.zst" -o "$archive"
+          echo "$checksum  $archive" | shasum -a 256 -c -
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          bin="$RUNNER_TEMP/$release/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$bin/lean" >> "$GITHUB_ENV"
+          echo "NATIVE_RELEASE_SHA256=$checksum" >> "$GITHUB_ENV"
+      - name: Restore pinned package cache and compile the genuine FC Ramsey dependency
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | shasum -a 256 -c -
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) >results/cache.log 2>&1 || { tail -c 8000 results/cache.log; exit 1; }
+          (cd formal && lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey) >results/ramsey-build.log 2>&1 || { cat results/ramsey-build.log; exit 1; }
+      - name: Strict native proof and axiom checks
+        env:
+          W16_SUITE: ${{ matrix.suite }}
+          W16_FROZEN: ${{ matrix.prerequisite }}
+        run: python3 "evidence/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_windows_ramsey.py" "$W16_SUITE" "$W16_FROZEN"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w16-native-darwin-${{ matrix.suite }}-${{ github.sha }}
+          path: results/
+          retention-days: 30

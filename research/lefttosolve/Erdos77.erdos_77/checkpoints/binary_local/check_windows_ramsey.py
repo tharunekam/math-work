@@ -1,9 +1,10 @@
-"""Run the existing pinned Linux-proof checkers with the same sources on native Windows."""
+"""Replay the pinned proof checkers on the native compiler and preserve its raw output."""
 import argparse
 import base64
 import importlib.util
 import json
 import os
+import platform
 from pathlib import Path
 import shutil
 import subprocess
@@ -82,9 +83,14 @@ def main(args):
     (out/"source-sha256.json").write_text(json.dumps(sources,indent=2)+"\n",encoding="utf-8")
     lake_path=subprocess.check_output(["lake","env",sys.executable,"-c","import os;print(os.environ['LEAN_PATH'])"],cwd=formal,text=True).strip()
     cmd=[sys.executable,str(checker),"--lean",os.environ["NATIVE_LEAN"],"--commit",head(ev),"--source",str(stage),"--output",str(out),"--core-overlay",lake_path]
+    release_hash = os.environ.get("NATIVE_RELEASE_SHA256", "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a")
+    expected = {"Windows": {"f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a"},
+                "Darwin": {"88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d",
+                           "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf"}}
+    if release_hash not in expected.get(platform.system(), set()): raise ValueError("unexpected native compiler release for platform")
     (out/"invocation.json").write_text(json.dumps({"command":cmd,"suite":args.suite,"workspace_commit":head(ev),
         "prerequisite_commit":head(old),"formal_conjectures_commit":FORMAL,"mathlib_commit":MATHLIB,
-        "release_archive":"f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a"},indent=2)+"\n",encoding="utf-8")
+        "release_archive":release_hash, "platform":platform.system(), "machine":platform.machine()},indent=2)+"\n",encoding="utf-8")
     status=subprocess.run(cmd,cwd=formal).returncode
     if (out/"olean").is_dir():shutil.rmtree(out/"olean")
     if (out/"receipt.json").is_file():

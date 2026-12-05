@@ -30,7 +30,9 @@ MODULES = {
     "RamseyPivotThreshold": 3,
     "RamseyNativeThreshold": 3,
     "RamseyModuleMixed": 3,
-    "RamseyModuleColor": 2
+    "RamseyModuleColor": 2,
+    "RamseyTwinTree": 4,
+    "RamseyModuleTree": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
