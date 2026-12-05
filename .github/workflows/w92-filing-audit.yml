@@ -7,12 +7,14 @@ on:
       - research/math-fleet/workers/w92/filing_audit.py
       - research/math-fleet/workers/w92/filing_report.py
       - research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/filing-47487904383/replay-request.json
+      - research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/previous-credits/verify_certificates.py
+      - research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/previous-credits/verification-inputs.json
 permissions:
   contents: read
   pull-requests: read
 jobs:
   audit:
-    if: ${{ !contains(github.event.head_commit.message, '[filing-receipt]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[filing-receipt]') && !contains(github.event.head_commit.message, '[credit-receipt]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 95
     steps:
@@ -45,3 +47,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 research/math-fleet/workers/w92/filing_report.py research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/filing-47487904383/replay-request.json
+  previous_credits:
+    if: ${{ github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w92' && contains(github.event.head_commit.message, '[credit-receipt]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/previous-credits
+      - name: Verify two archived Ed25519 certificates
+        run: python3 research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/previous-credits/verify_certificates.py
