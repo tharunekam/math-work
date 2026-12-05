@@ -4,17 +4,49 @@ from math import gcd, isqrt
 from itertools import combinations
 from collections import defaultdict, Counter
 
-def families(side, geometry, limit):
-    xs=sorted({0,side} | {u for _,x,y,w,h in geometry for u in (x,x+w)})
-    ys=sorted({0,side} | {v for _,x,y,w,h in geometry for v in (y,y+h)})
-    ribs=[(xs.index(x),xs.index(x+w),ys.index(y),ys.index(y+h)) for _,x,y,w,h in geometry]
-    nx=len(xs)-2
-    dim=nx+len(ys)-2
+def axis_segments(side, geometry, axis, split_cross):
+    # Each shared segment carries a common integer coordinate. A cross cut can
+    # be opened in this axis if we hold the perpendicular boundary continuous.
+    e=[]
+    for _,x,y,w,h in geometry:
+        coord,extent,other,span=(x,w,y,h) if axis==0 else (y,h,x,w)
+        e.extend(((coord,other,other+span),(coord+extent,other,other+span)))
+    parent=list(range(len(e)))
+    def root(i):
+        while parent[i]!=i:
+            parent[i]=parent[parent[i]]
+            i=parent[i]
+        return i
+    for i,(coordinate,lo,hi) in enumerate(e):
+        for j in range(i):
+            c,l,h=e[j]
+            if c!=coordinate:continue
+            if coordinate in (0,side) or max(l,lo)<min(h,hi) or (not split_cross and max(l,lo)==min(h,hi)):
+                parent[root(i)]=root(j)
+    classes=sorted({root(i) for i in range(len(e))},key=lambda i:(e[i][0],i))
+    order={group:i for i,group in enumerate(classes)}
+    return [order[root(i)] for i in range(len(e))],len(classes)
+
+def families(side, geometry, limit, split_axis=None, extra_height=0):
+    if split_axis is None:
+        xs=sorted({0,side} | {u for _,x,y,w,h in geometry for u in (x,x+w)})
+        ys=sorted({0,side} | {v for _,x,y,w,h in geometry for v in (y,y+h)})
+        ribs=[(xs.index(x),xs.index(x+w),ys.index(y),ys.index(y+h)) for _,x,y,w,h in geometry]
+        x_length,y_length=len(xs),len(ys)
+    else:
+        x_edges,x_length=axis_segments(side,geometry,0,split_axis==0)
+        y_edges,y_length=axis_segments(side,geometry,1,split_axis==1)
+        ribs=[(x_edges[2*i],x_edges[2*i+1],y_edges[2*i],y_edges[2*i+1]) for i in range(len(geometry))]
+    nx=x_length-2
+    dim=nx+y_length-2
     m=len(geometry)
     A=np.zeros((m,dim),dtype=np.int64)
     b=np.zeros(m,dtype=np.int64)
+    constant=np.zeros(m,dtype=np.int64)
     for i,(l,r,d,u) in enumerate(ribs):
-        for j,v,n,start in [(l,-1,len(xs),0),(r,1,len(xs),0),(d,1,len(ys),nx),(u,-1,len(ys),nx)]:
+        if u==y_length-1:constant[i]-=extra_height
+        if d==y_length-1:constant[i]+=extra_height
+        for j,v,n,start in [(l,-1,x_length,0),(r,1,x_length,0),(d,1,y_length,nx),(u,-1,y_length,nx)]:
             if j==n-1:b[i]+=v
             elif j>0:A[i,start+j-1]+=v
     piv=list(sp.Matrix(A.T).rref()[1])
@@ -31,8 +63,9 @@ def families(side, geometry, limit):
     orientation=np.arange(m,dtype=np.int64)
     for start in range(0,1<<m,2048):
         signs=1-2*((np.arange(start,min(1<<m,start+2048))[:,None]>>orientation)&1)
-        intercept=signs[:,piv]@acc.T
-        residual=signs*den-intercept@A.T
+        rhs=signs-constant
+        intercept=rhs[:,piv]@acc.T
+        residual=rhs*den-intercept@A.T
         if np.any(fixed_side_coefficients):
             equation=np.flatnonzero(fixed_side_coefficients)[0]
             divisor=fixed_side_coefficients[equation]
@@ -46,7 +79,8 @@ def families(side, geometry, limit):
             remainder=((-intercept[:,j]//g)*inv)%period
             cases=((remainder+shift,intercept) for shift in range(0,maxside+1,period))
         for sides,offsets in cases:
-            keep=(sides>=2)&(sides<=maxside)&(sides%2==0)
+            keep=(sides>=2)&(sides<=maxside)
+            if not extra_height:keep &= sides%2==0
             intercepts=offsets[keep]
             sizes=sides[keep]
             if not len(sizes):continue
@@ -57,20 +91,24 @@ def families(side, geometry, limit):
             if not len(sizes):continue
             zeros=np.zeros(len(sizes),dtype=np.int64)
             X=np.column_stack((zeros,values[:,:nx],sizes))
-            Y=np.column_stack((zeros,values[:,nx:],sizes))
-            keep=(np.diff(X)>0).all(axis=1)&(np.diff(Y)>0).all(axis=1)
-            if not keep.any():continue
-            X,Y,sizes=X[keep],Y[keep],sizes[keep]
+            Y=np.column_stack((zeros,values[:,nx:],sizes+extra_height))
             li,ri,di,ui=np.array(ribs).T
             widths=X[:,ri]-X[:,li];heights=Y[:,ui]-Y[:,di]
             labels=np.minimum(widths,heights)
             ordered=np.sort(labels,axis=1)
-            keep=(ordered[:,-1]<=limit)&(np.diff(ordered)>0).all(axis=1)
+            keep=(ordered[:,0]>0)&(ordered[:,-1]<=limit)&(np.diff(ordered)>0).all(axis=1)
+            keep &= (X>=0).all(axis=1)&(X<=sizes[:,None]).all(axis=1)&(Y>=0).all(axis=1)&(Y<=(sizes+extra_height)[:,None]).all(axis=1)
+            keep &= ((widths*heights).sum(axis=1)==sizes*(sizes+extra_height))
+            for left,right in combinations(range(m),2):
+                if not keep.any():break
+                keep &= ((X[:,ri[left]]<=X[:,li[right]]) | (X[:,ri[right]]<=X[:,li[left]]) |
+                         (Y[:,ui[left]]<=Y[:,di[right]]) | (Y[:,ui[right]]<=Y[:,di[left]]))
             for idx in np.where(keep)[0]:
                 size=int(sizes[idx]);invset=tuple(map(int,ordered[idx]))
                 coords=[(int(labels[idx,i]),int(X[idx,l]),int(Y[idx,d]),int(widths[idx,i]),int(heights[idx,i])) for i,(l,r,d,u) in enumerate(ribs)]
                 yield size,invset,coords
 
+from itertools import chain
 import argparse
 import json
 import subprocess
@@ -142,7 +180,7 @@ def run_derived(solver, limit, cap, output, catalog=None):
         verify(side,chosen,base)
         geometries[seed]=(side,base)
         added=0
-        for s,inventory,placement in families(side,base,limit):
+        for s,inventory,placement in chain(*(families(side,base,limit,axis) for axis in (None,0,1))):
             key=sum(1<<(k-1) for k in inventory)
             if key not in rows:
                 verify(s,inventory,placement)
@@ -161,7 +199,7 @@ def run_derived(solver, limit, cap, output, catalog=None):
         labels=[i+1 for i in range(mask.bit_length()) if mask&(1<<i)]
         if origin=='seed':
             s,base=geometries[index]
-            result=next((w,boxes) for w,inv,boxes in families(s,base,limit) if tuple(labels)==inv)
+            result=next((w,boxes) for w,inv,boxes in chain(*(families(s,base,limit,axis) for axis in (None,0,1))) if tuple(labels)==inv)
         else:
             rec=catalog['records'][index];t=parameter
             arr=[]
