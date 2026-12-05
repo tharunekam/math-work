@@ -54,11 +54,15 @@ private theorem signed_directions {n : ℕ} (hn : 2 < n) :
   · intro h
     apply h1
     have e := congrArg (fun x : SL(2,ZMod n) => x.val 0 1) h
-    simpa [rot_val,coe_inv,Matrix.adjugate_fin_two_of] using e.symm
+    change (rotation n).val 0 1 = (rotation n).val.adjugate 0 1 at e
+    rw [rot_val, Matrix.adjugate_fin_two_of] at e
+    simpa using e.symm
   · intro h
     apply h1
     have e := congrArg (fun x : SL(2,ZMod n) => x.val 0 1) h
-    simpa [trans_val,coe_inv,Matrix.adjugate_fin_two_of] using e
+    change (translation n).val 0 1 = (translation n).val.adjugate 0 1 at e
+    rw [trans_val, Matrix.adjugate_fin_two_of] at e
+    simpa using e
 
 /-- At every original modulus greater than two, the two-by-two diagonal
 formed from a square root of minus one has a strict predecessor in each of
