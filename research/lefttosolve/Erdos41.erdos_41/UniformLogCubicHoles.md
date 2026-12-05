@@ -34,4 +34,20 @@ Every bad `i` contributes the `h+1` distinct starts `4hi,4hi+1,…,4hi+h` to `E_
 
 Take `b_0=16^L`, `Q=16·4^L` and repeat at `b_n=b_0 Q^n`. Each contribution lies in `[4h b_n,4h b_(n+1))`, so the contributing sets are disjoint. For fixed `h`, the number of complete blocks up to `T` equals `log T/log Q+O_h(1)`. Dividing by `log T` yields `L/(168K log Q)≥1/(168K log64)`. Partial summation bounds lower logarithmic density by upper ordinary density and gives the stated corollary.
 
-This is a paper proof. The earlier simpler incidence encoding with width-dependent constant is already kernel checked at commit `aaee5e4c7a07817ce93b183a361140ab2b3fd24d`. A formal proof of the absolute logarithmic density estimate requires the widened gap between the comparison bands together with the harmonic summation in this note.
+## Kernel-checked integer estimate and improved density constant
+
+The widened-band incidence theorem `WideCubicDeletion.deletion` is kernel-checked at `f280667970e0654a7e0b4e2c705ccf5f706c3a02`. Its third-coordinate fiber uses at most 244 possible middle indices. `WideEmptyStarts.block_mass`, verified at `a09cabfbd456fd4ae116c0772a38d7ed648b1840`, gives the following stronger integer inequality. Write `b=16^L M`, `U=b4^L`, `T=35hU`, with `M≥1`. Then
+
+```
+L T ≤ 34440 · Σ_(4hb≤k≤T, k∈E_h(A)) floor(T/k).
+```
+
+The proof charges every bad index `i` to `h` distinct starts `k=4hi+e`, `0≤e<h`, with `k≤5hi`. `WideHarmonicTiling.moving_blocks`, verified at `0eca0976adcd9bad0d474258cc0b2a0fe3516087`, concatenates any number `n` of disjoint such blocks. It returns a duplicate-free list of genuine empty starts in `[4hb,4hbQ^n)` with normalized integer harmonic weight at least `nL/34440`, with `Q=16·4^L`. Both receipts contain the exact pinned Lean command and the printed axiom lists.
+
+The ordinary logarithmic formulation follows by division and `floor(T/k)≤T/k`. Discarding the two end blocks of a geometric tiling loses only a bounded amount for each fixed `h`. Hence on every moving interval `[P,R]` with `R≥P≥1`,
+
+```
+Σ_(P≤k≤R, k∈E_h(A)) 1/k ≥ [L/(34440 (L+2) log 4)] log(R/P) − O_h(1).
+```
+
+Indeed `log Q=(L+2) log 4`. As `L=127008h³+4≥127012`, an absolute slope valid simultaneously for every `h` is `127012/(34440·127014·log 4)`. This passage to real logarithms and limiting densities is a paper deduction from the checked finite arithmetic statement.
