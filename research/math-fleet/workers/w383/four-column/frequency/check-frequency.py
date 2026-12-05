@@ -23,7 +23,7 @@ def run(args, filename):
     return output
 
 run(["lake","build","FormalConjectures.Other.Rule30"], "build.log")
-for name in ["FourStrip","frequency/FourFrequency","frequency/RegisteredFourFrequency"]:
+for name in ["FourStrip","frequency/FourFrequency","frequency/FourPareto","frequency/RegisteredFourFrequency"]:
     path = source / (name+".lean")
     local = formal / path.name
     shutil.copyfile(path,local)
