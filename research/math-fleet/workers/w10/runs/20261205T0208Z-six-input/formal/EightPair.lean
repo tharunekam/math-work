@@ -7,15 +7,21 @@ private theorem gap (p u : ℕ) (hu : p ∣ u+1) (hv : p ∣ 8*u+1) : p ∣ 7 :=
   have h' := Nat.dvd_sub h hv
   rwa [show 8*(u+1)-(8*u+1)=7 by omega] at h'
 
-private theorem forces (p u v w j : ℕ) (hp : p.Prime)
+private theorem forces (p u v w j : ℕ) (_hp : p.Prime)
     (hu : u ≠ 0) (hv : v ≠ 0) (hw : w ≠ 0)
     (huo : u.factorization p = 2*j+1) (hnv : ¬ p ∣ v)
     (hs : IsSquare (u*v*w)) : p ∣ w := by
   by_contra hnw
-  obtain ⟨k,hk⟩ := Nat.isSquare_iff_even_factorization.mp hs p hp
-  rw [Nat.factorization_mul (mul_ne_zero hu hv) hw, Nat.factorization_mul hu hv] at hk
+  obtain ⟨k,hk⟩ := hs
+  have hk0 : k ≠ 0 := by
+    rintro rfl
+    simp [hu,hv,hw] at hk
+  have hh := congrArg (fun n : ℕ => n.factorization p) hk
+  change (u*v*w).factorization p = (k*k).factorization p at hh
+  rw [Nat.factorization_mul (mul_ne_zero hu hv) hw, Nat.factorization_mul hu hv,
+    Nat.factorization_mul hk0 hk0] at hh
   simp only [Finsupp.add_apply, Nat.factorization_eq_zero_of_not_dvd hnv,
-    Nat.factorization_eq_zero_of_not_dvd hnw, add_zero, huo] at hk
+    Nat.factorization_eq_zero_of_not_dvd hnw, add_zero, huo] at hh
   omega
 
 /-- Simultaneous marks x and 8x on slopes (1,8,c) force the shared factor to be square. -/
@@ -55,7 +61,7 @@ theorem shared_square (c x : ℕ)
       rwa [eq7 q hq hq7])
   subst s
   have impossible : ∀ i j : ZMod 8, i^2*7 ≠ 8*j+1 := by decide +kernel
-  exact False.elim (impossible b x (by exact_mod_cast heq))
+  exact False.elim (impossible b x (by exact_mod_cast congrArg (fun n : ℕ => (n : ZMod 8)) heq))
 
 /-- The equal-leading-squareclass condition for the x,8x search is incompatible
 with the two square marks, uniformly in the integer coefficient and the input. -/
@@ -66,7 +72,8 @@ theorem no_matched_ratio_eight (c x : ℕ)
   rintro ⟨k,hk⟩
   obtain ⟨b,hb⟩ := shared_square c x h₁ h₈
   have bad : ∀ a b k : ZMod 3, 8*a+1=b*b → 8*(a+1)*(64*a+1)≠k*k := by decide +kernel
-  exact bad x b k (by exact_mod_cast hb) (by exact_mod_cast hk)
+  exact bad x b k (by exact_mod_cast congrArg (fun n : ℕ => (n : ZMod 3)) hb)
+    (by exact_mod_cast congrArg (fun n : ℕ => (n : ZMod 3)) hk)
 
 end MO511399.EightPair
 
