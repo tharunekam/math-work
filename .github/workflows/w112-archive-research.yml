@@ -14,6 +14,7 @@ on:
       - research/math-fleet/workers/w112/RelativeChains.lean
       - research/math-fleet/workers/w112/IntegralBasisLifting.lean
       - research/math-fleet/workers/w112/CoverChains.lean
+      - research/math-fleet/workers/w112/CompletionBasis.lean
 permissions:
   actions: read
   contents: write
@@ -73,7 +74,7 @@ jobs:
               h=lambda b:hashlib.sha256(b).hexdigest()
               digest=h(zfile.read_bytes());assert "sha256:"+digest==a["digest"]
               files={};allowed={"sources.json","lean-version.txt","cache.log","results.json"}
-              for stage in ("canonical","Gluing","VertexExtension","VertexLink","SparseParity","VertexExtension-axioms","VertexLink-axioms","SparseParity-axioms","TwoMissingRidges","TwoMissingRidges-axioms","QuantitativeLower","QuantitativeLower-axioms","OddCofaceCount","OddCofaceCount-axioms","QuantitativeExtension","QuantitativeExtension-axioms","RelativeChains","RelativeChains-axioms","IntegralBasisLifting","IntegralBasisLifting-axioms","CoverChains","CoverChains-axioms"):
+              for stage in ("canonical","Gluing","VertexExtension","VertexLink","SparseParity","VertexExtension-axioms","VertexLink-axioms","SparseParity-axioms","TwoMissingRidges","TwoMissingRidges-axioms","QuantitativeLower","QuantitativeLower-axioms","OddCofaceCount","OddCofaceCount-axioms","QuantitativeExtension","QuantitativeExtension-axioms","RelativeChains","RelativeChains-axioms","IntegralBasisLifting","IntegralBasisLifting-axioms","CoverChains","CoverChains-axioms","CompletionBasis","CompletionBasis-axioms"):
                   allowed.update((stage+".json",stage+".log"))
               forbidden=re.compile(rb"(?:gh[pousr]_[A-Za-z0-9_]{26,}|github_pat_[A-Za-z0-9_]{22,}|-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----|[?&]sig=[A-Za-z0-9%+/]{25,})")
               with zipfile.ZipFile(zfile) as z:
