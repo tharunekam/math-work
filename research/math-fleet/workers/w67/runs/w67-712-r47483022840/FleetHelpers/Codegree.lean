@@ -1,5 +1,5 @@
-import FormalConjectures.ErdosProblems.«712»
-import Mathlib.Tactic
+import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 namespace FleetHelpers.Codegree
 
@@ -69,15 +69,18 @@ theorem edge_codegree_sum_add_three_le [Fintype V] (H : Finset (Finset V))
     by_cases xa : x = a
     · subst x
       have bound := pairHit_le_one H b c a
-      simp [weight, hab, hac] <;> omega
+      simp [weight, hab, hac]
+      omega
     by_cases xb : x = b
     · subst x
       have bound := pairHit_le_one H a c b
-      simp [weight, Ne.symm hab, hbc] <;> omega
+      simp [weight, Ne.symm hab, hbc]
+      omega
     by_cases xc : x = c
     · subst x
       have bound := pairHit_le_one H a b c
-      simp [weight, Ne.symm hac, Ne.symm hbc] <;> omega
+      simp [weight, Ne.symm hac, Ne.symm hbc]
+      omega
     have not_all : ¬ (({a, b, x} : Finset V) ∈ H ∧
         ({a, c, x} : Finset V) ∈ H ∧ ({b, c, x} : Finset V) ∈ H) := by
       rintro ⟨abx, acx, bcx⟩
@@ -90,7 +93,7 @@ theorem edge_codegree_sum_add_three_le [Fintype V] (H : Finset (Finset V))
   calc
     pairCodegree H a b + pairCodegree H a c + pairCodegree H b c + 3 =
         ∑ x : V, weight x := by
-          simp [weight, pairCodegree, Finset.sum_add_distrib] <;> omega
+          simp [weight, pairCodegree, Finset.sum_add_distrib]
     _ ≤ ∑ _x : V, (2 : ℕ) := Finset.sum_le_sum (fun x _ => point x)
     _ = 2 * Fintype.card V := by simp [Nat.mul_comm]
 

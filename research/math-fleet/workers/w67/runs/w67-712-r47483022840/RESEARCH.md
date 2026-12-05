@@ -1,33 +1,26 @@
 # Erdős 712
 
-The registered theorem asks for the limiting density of the largest family of r-element subsets of an n-element set that omits a complete k-vertex hypergraph. It requests an explicit answer for every pair of natural numbers with 2 < r < k.
+The registered value question asks for an explicit Turán density for every pair of natural numbers satisfying (2 < r < k). The order of the arguments to the registered extremal number is (n,r,k). At (k=4,r=3) even the proposed exact answer of (5/9) is an open problem. The upstream convergence variant has already been solved.
 
-The source fixes the arguments in the order n, r, k for the extremal number and k, r for the answer. Setting k = 4 and r = 3 recovers the tetrahedron problem. Its conjectured density is 5/9. A proof of convergence alone leaves this value undetermined. The upstream repository already contains an accepted convergence proof in `proofs/Erdos712.erdos_712.variants.limit_exists.lean`.
+## Kernel-checked results
 
-## Proof work
+The following results were checked with Lean 4.33.1 and the formal-conjectures revision pinned by upstream. Each receipt records its source hashes, commands, exit codes and individual axiom audits.
 
-* `FleetHelpers/Density.lean` gives the exact density predicate, uniqueness, the tetrahedron specialization, and lemmas turning eventual finite extremal inequalities into upper and lower bounds on the limit. These helpers use the registered extremal number and assume convergence where explicitly stated.
-* `FleetHelpers/FiniteClique.lean` is the scope for an exact extremal calculation on k vertices and a finite upper bound. The complete r-graph is forbidden. Removing one edge destroys the sole possible k-clique on k vertices.
-* `FleetHelpers/Tripartite.lean` is the scope for the cyclic three-part construction for the tetrahedron case. Establish clique-freeness for each finite construction, count its edges, then take its asymptotic density.
-* `FleetHelpers/Codegree.lean` is the scope for bounding the total number of pair extensions of a given edge in a tetrahedron-free family. Each external vertex extends at most two of the three pairs.
-* The general explicit value and matching upper and lower bounds remain open. Even matching bounds for (4,3) would settle only one parameter pair. Checking a helper does not qualify the root for submission.
+* [Exact finite values and the limiting interval](verification/finite-orders-and-interval-kernel.json). The tetrahedron-free extremal numbers at orders 6, 7, 8 and 9 are 14, 23, 36 and 54. The registered limiting density exists and lies between 5/9 and 9/14, inclusive. The upper endpoint comes from order 9. Stronger upper bounds are known in the literature.
+* [Order 7 certificate](verification/seven-vertex-registered-kernel.json). This establishes the order 7 upper bound with a finite rational certificate.
+* [Tripartite lower bound](verification/tripartite-five-ninths-kernel.json). Averaging the cyclic three-part construction over all colourings proves `5 * n.choose 3 ≤ 9 * cliqueExtremalNumber n 3 4` for every n.
+* [General lower bounds](verification/general-lower-bounds-kernel.json). Balanced blow-ups and complete multipartite hypergraphs give a limiting lower bound of `r! * (k−1).choose r / (k−1)^r` for admissible pairs.
+* [Finite approximation](verification/density-error-kernel.json). For `2 ≤ r ≤ k` and `r ≤ m`, the difference between the finite density at m and its limit lies between zero and `r.choose 2 / m`.
+* [Vertex deletion and pair-codegree bounds](verification/labeled-deletion-and-codegree-kernel.json). Labeled deletions satisfy an exact edge-count identity for each uniform family. Counting pair extensions in a tetrahedron-free family independently proves an asymptotic upper bound of 2/3.
+* [Finite link certificates](verification/finite-link-certificates-kernel.json). The decision trees certify all 13 rows of the finite link calculation. Interpreting those rows as a theorem about every registered family on ten vertices requires additional lemmas about relabeling.
+
+## Remaining theorem
+
+The registered problem requires matching general bounds or a different proof of an explicit value. The bounds above leave a gap already at (4,3). This run is IN_PROGRESS.
 
 ## Sources
 
 * [Registered statement and definitions](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/712.lean)
-* [Problem listing and prize](https://www.erdosproblems.com/712)
-* [Existing convergence proof](https://github.com/lefttosolve2/open-math-agents/blob/f97ead2fcafe1e6643ad7760676cbe567e7fb1a4/proofs/Erdos712.erdos_712.variants.limit_exists.lean)
-* [A formalized upper bound for the tetrahedron density](https://arxiv.org/abs/2609.27495)
-
-Full submission uses `proofs/Erdos712.erdos_712.lean` and the catalog's value-question interface. No explicit candidate function satisfying the entire contract is currently known to this worker.
-
-## Quantitative checkpoints
-
-The current sources include the candidate estimates below. They await full compilation and an audit of the exported declarations.
-
-* For every possible limit and every admissible parameter pair, the missing-edge and deletion arguments give an upper bound of `1 - 1 / k.choose r`.
-* The finite cyclic three-colour construction supplies the inequality `5 * n.choose 3 ≤ 9 * cliqueExtremalNumber n 3 4`. Averaging over all vertex colourings avoids a divisibility condition on n.
-* In a tetrahedron-free family each external vertex completes at most two pairs of any edge. Summing the three pair-codegrees over the edges and applying Cauchy–Schwarz gives the finite bound `9 * H.card ≤ n.choose 2 * (2*n - 3)`.
-* The balanced blow-up of an r-uniform clique-free family with m vertices and e edges gives at least `e * t^r` edges on `m*t` vertices. Every clique in the blow-up projects injectively onto a clique of the same order. The complete (k−1)-partite construction uses this to bound the density from below by `r! * (k−1).choose r / (k−1)^r`.
-
-The upper bounds in this checkpoint leave a gap even for the tetrahedron. None supplies a full value-question submission.
+* [Problem and prize](https://www.erdosproblems.com/712)
+* [Upstream convergence proof](https://github.com/lefttosolve2/open-math-agents/blob/f97ead2fcafe1e6643ad7760676cbe567e7fb1a4/proofs/Erdos712.erdos_712.variants.limit_exists.lean)
+* [Published formalized upper bound](https://arxiv.org/abs/2609.27495)

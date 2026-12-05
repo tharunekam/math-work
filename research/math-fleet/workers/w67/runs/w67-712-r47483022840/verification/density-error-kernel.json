@@ -1,0 +1,57 @@
+{
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "linux_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "hypergraph_finite_source_blob": "53e331a1c741643fd1517b502d7f6e784fce6d0a",
+  "official_cache": {
+    "verified_modules": 1426,
+    "sorted_module_hash_manifest_sha256": "17528ebaf72db587306923110ff21487766ffb3606cecdffffd9d741ae82559a"
+  },
+  "registered_modules_locally_compiled": [
+    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic",
+    "FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB",
+    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite"
+  ],
+  "scope": "Warnings-as-errors helper compilation and independent axiom audit only. The registered Erdős 712 statement is not proved by this receipt.",
+  "modules": {
+    "Density": {
+      "compile": [
+        "Module Density; 2a08c05d09c145378f0e3f19d3bac10740c77ae4",
+        "lean -j1 -DElab.async=false -DwarningAsError=true --json -o build/FleetHelpers/Density.olean FleetHelpers/Density.lean"
+      ],
+      "compile_exit": 0,
+      "axiom_check": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n2a08c05d09c145378f0e3f19d3bac10740c77ae4\na060b906c666f55e70111a052bd6fb3fd143c65261ceabe3cb08fcbd51f90e74  FleetHelpers/Density.lean\nlean -DwarningAsError=true Density-Axioms.lean\n'FleetHelpers.Erdos712.density_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.Erdos712.tetrahedron_of_answer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.Erdos712.density_le_of_finite_counts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.Erdos712.le_density_of_finite_counts' depends on axioms: [propext, Classical.choice, Quot.sound]\n0\n",
+      "audit_source": "import FleetHelpers.Density\n#print axioms FleetHelpers.Erdos712.density_unique\n#print axioms FleetHelpers.Erdos712.tetrahedron_of_answer\n#print axioms FleetHelpers.Erdos712.density_le_of_finite_counts\n#print axioms FleetHelpers.Erdos712.le_density_of_finite_counts\n"
+    },
+    "MissingDensity": {
+      "compile": [
+        "Module MissingDensity; 63981f8ee6011955ecafdc8852426197a7da1933",
+        "lean -j1 -DElab.async=false -DwarningAsError=true --json -o build/FleetHelpers/MissingDensity.olean FleetHelpers/MissingDensity.lean"
+      ],
+      "compile_exit": 0,
+      "axiom_check": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n63981f8ee6011955ecafdc8852426197a7da1933\n9803a00b7df88d349c4894d539f22ed2b06fb3eb9f610f6b53209cc6617f6e85  FleetHelpers/MissingDensity.lean\nlean -DwarningAsError=true MissingDensity-Axioms.lean\n'FleetHelpers.Erdos712.edgeDensity_succ_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.Erdos712.density_le_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.Erdos712.density_le_one_sub_inv_choose' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.Erdos712.tetrahedron_density_le_three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]\n0\n",
+      "audit_source": "import FleetHelpers.MissingDensity\n#print axioms FleetHelpers.Erdos712.edgeDensity_succ_le\n#print axioms FleetHelpers.Erdos712.density_le_finite\n#print axioms FleetHelpers.Erdos712.density_le_one_sub_inv_choose\n#print axioms FleetHelpers.Erdos712.tetrahedron_density_le_three_quarters\n"
+    },
+    "DensityError": {
+      "compile": [
+        "Module DensityError; 4f52415e2f641ffe064f6693265ce8916f20647e",
+        "lean -j1 -DElab.async=false -DwarningAsError=true --json -o build/FleetHelpers/DensityError.olean FleetHelpers/DensityError.lean"
+      ],
+      "compile_exit": 0,
+      "axiom_check": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n4f52415e2f641ffe064f6693265ce8916f20647e\n9740e7c7a705b7be81d2d190a5a8538294c2bc8f9281493516e586f9170f1b5c  FleetHelpers/DensityError.lean\nlean -DwarningAsError=true DensityError-Axioms.lean\n'FleetHelpers.Erdos712.falling_factorial_collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.Erdos712.extremal_le_choose' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.Erdos712.density_error_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n0\n",
+      "audit_source": "import FleetHelpers.DensityError\n#print axioms FleetHelpers.Erdos712.falling_factorial_collision_bound\n#print axioms FleetHelpers.Erdos712.extremal_le_choose\n#print axioms FleetHelpers.Erdos712.density_error_le\n"
+    },
+    "OneMoreDensity": {
+      "compile": [
+        "Module OneMoreDensity; 77f905a8c3c0a592df7312e81e02cbd323ab6997",
+        "lean -j1 -DElab.async=false -DwarningAsError=true --json -o build/FleetHelpers/OneMoreDensity.olean FleetHelpers/OneMoreDensity.lean"
+      ],
+      "compile_exit": 0,
+      "axiom_check": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n77f905a8c3c0a592df7312e81e02cbd323ab6997\n136dee9ac12e1199e7bbd4be52f958a48728cbf950d7e5eff579a34f10b36cb7  FleetHelpers/OneMoreDensity.lean\nlean -DwarningAsError=true OneMoreDensity-Axioms.lean\n'FleetHelpers.Erdos712.density_le_one_more' depends on axioms: [propext, Classical.choice, Quot.sound]\n0\n",
+      "audit_source": "import FleetHelpers.OneMoreDensity\n#print axioms FleetHelpers.Erdos712.density_le_one_more\n"
+    }
+  },
+  "lake_numeric_path_probe": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n$ lake build NumericProbe/712.lean\ninfo: NumericProbe: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [2/2] Built NumericProbe.«712» (546ms)\nBuild completed successfully (2 jobs).\nexit=0\n.lake/build/ir/NumericProbe/712.c\n.lake/build/ir/NumericProbe/712.c.hash\n.lake/build/ir/NumericProbe/712.setup.json\n.lake/build/lib/lean/NumericProbe/712.ilean\n.lake/build/lib/lean/NumericProbe/712.ilean.hash\n.lake/build/lib/lean/NumericProbe/712.olean\n.lake/build/lib/lean/NumericProbe/712.olean.hash\n.lake/build/lib/lean/NumericProbe/712.trace\n"
+}

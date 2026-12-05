@@ -1,6 +1,11 @@
 import FleetHelpers.Codegree
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Filter.AtTopBot.Archimedean
+import Mathlib.Topology.Algebra.Ring.Real
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Tauto
 
 namespace FleetHelpers.Codegree
 
@@ -18,7 +23,8 @@ theorem sum_columnDegree_sq (edges : Finset E) (pairs : Finset P) (I : E → P �
     _ = ∑ p ∈ pairs, ∑ e ∈ edges, I e p * columnDegree edges I p := by
       apply Finset.sum_congr rfl
       intro p _
-      rw [← Finset.sum_mul, pow_two] <;> rfl
+      rw [← Finset.sum_mul, pow_two]
+      rfl
     _ = _ := Finset.sum_comm
 
 /-- Three incidences per edge and an upper bound for their total column degrees
@@ -96,12 +102,13 @@ theorem columnDegree_pair [Fintype V] (H : Finset (Finset V)) (hu : H.IsUniform 
       have heq : e = ({a, b, x} : Finset V) := by
         calc
           e = ({a, b} : Finset V) ∪ (e \ {a, b}) := (Finset.union_sdiff_of_subset hp).symm
-          _ = _ := by rw [hx]; ext y; simp [or_assoc]
+          _ = _ := by rw [hx]; ext y; simp
       refine Finset.mem_image.mpr ⟨x, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, heq.symm⟩
       exact ⟨hxnot.1, hxnot.2, heq ▸ heH⟩
   have inj : Set.InjOn (fun x => ({a,b,x} : Finset V)) (↑T : Set V) := by
     intro x hx y _ hxy
     have hh := (Finset.mem_filter.mp hx).2
+    change ({a, b, x} : Finset V) = {a, b, y} at hxy
     have hm : x ∈ ({a,b,y} : Finset V) := by rw [← hxy]; simp
     simpa [hh.1, hh.2.1] using hm
   rw [col, deg, ← image_eq]
@@ -142,26 +149,26 @@ theorem pair_sum_triple {a b c : V} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠
       all_goals
         simp [Finset.filter_insert, Finset.filter_singleton, ha, hb, hc] at eqf
         rw [eqf] at hcard ⊢
-        simp_all [Finset.card_insert_of_notMem, hab, hac, hbc]
+        simp_all [Finset.card_insert_of_notMem]
     · intro hp
       simp only [Finset.mem_insert, Finset.mem_singleton] at hp
       rcases hp with rfl | rfl | rfl <;>
         apply Finset.mem_powersetCard.mpr <;> constructor
       all_goals first
-        | (intro y hy; simp only [Finset.mem_insert, Finset.mem_singleton] at hy ⊢ <;> tauto)
+        | (intro y hy; simp only [Finset.mem_insert, Finset.mem_singleton] at hy ⊢; tauto)
         | simp [hab, hac, hbc, Finset.card_insert_of_notMem]
   have h1 : ({a,b} : Finset V) ≠ {a,c} := by
     intro h
     have hm : b ∈ ({a,c} : Finset V) := by rw [← h]; simp
-    simpa [Ne.symm hab, hbc] using hm
+    simp [Ne.symm hab, hbc] at hm
   have h2 : ({a,b} : Finset V) ≠ {b,c} := by
     intro h
     have hm : a ∈ ({b,c} : Finset V) := by rw [← h]; simp
-    simpa [hab, hac] using hm
+    simp [hab, hac] at hm
   have h3 : ({a,c} : Finset V) ≠ {b,c} := by
     intro h
     have hm : a ∈ ({b,c} : Finset V) := by rw [← h]; simp
-    simpa [hab, hac] using hm
+    simp [hab, hac] at hm
   rw [faces]
   simp [Finset.sum_insert, h1, h2, h3, Nat.add_assoc]
 
@@ -238,10 +245,10 @@ theorem normalized_extremal_le (n : ℕ) (hn : 3 ≤ n) :
       apply (div_le_div_iff₀ cn d0).2
       nlinarith [scaled]
     _ = 2 / 3 + 1 / (3*((n : ℝ)-2)) := by
-      field_simp [ne_of_gt n2] <;> ring
+      field_simp [ne_of_gt n2]
+      ring
     _ ≤ 2 / 3 + 1 / (n : ℝ) := by
-      apply add_le_add_left
-      exact (div_le_div_iff₀ d0 n0).2 (by linarith)
+      exact add_le_add le_rfl ((div_le_div_iff₀ d0 n0).2 (by linarith))
 
 open Filter
 open scoped Topology
@@ -252,7 +259,9 @@ theorem limiting_density_le_two_thirds {L : ℝ}
       atTop (𝓝 L)) : L ≤ 2 / 3 := by
   have upper : Tendsto (fun n : ℕ => (2/3 : ℝ) + 1/(n : ℝ)) atTop (𝓝 (2/3)) := by
     have constant : Tendsto (fun _ : ℕ => (2/3 : ℝ)) atTop (𝓝 (2/3 : ℝ)) := tendsto_const_nhds
-    simpa using constant.add (tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ))
+    have reciprocal : Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹) atTop (𝓝 0) :=
+      tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
+    simpa [one_div] using constant.add reciprocal
   exact le_of_tendsto_of_tendsto h upper
     ((eventually_ge_atTop (3 : ℕ)).mono fun n hn => normalized_extremal_le n hn)
 
