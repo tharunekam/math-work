@@ -8,6 +8,7 @@ variable {p : ℕ} [Fact p.Prime]
 def DeeperOdd (p : ℕ) (r b : ℚ) : Prop :=
   padicValRat p r < padicValRat p b ∧ Odd (padicValRat p b-padicValRat p r)
 
+omit [Fact p.Prime] in
 theorem prime_not_dvd_two (hp : 2 < p) : ¬ p ∣ 2 := by
   intro h
   exact (not_le_of_gt hp) (Nat.le_of_dvd (by decide) h)
@@ -18,7 +19,7 @@ theorem four_unit_value (hp : 2 < p) : padicValRat p (4 : ℚ)=0 := by
     intro h
     exact ((Fact.out : p.Prime).dvd_mul.mp h).elim (prime_not_dvd_two hp) (prime_not_dvd_two hp)
   have nv := padicValNat.eq_zero_of_not_dvd nd
-  simpa only [←padicValRat.of_nat, Nat.cast_ofNat] using congrArg (fun n : ℕ => (n : ℤ)) nv
+  simpa only [←padicValRat.of_nat, Nat.cast_ofNat, Nat.cast_zero] using congrArg (fun n : ℕ => (n : ℤ)) nv
 
 theorem odd_of_nonzero_square_class {g d t : ℚ} (ng : g ≠ 0) (nd : d ≠ 0)
     (repr : d = g*t^2) (odd : Odd (padicValRat p g)) : Odd (padicValRat p d) := by
