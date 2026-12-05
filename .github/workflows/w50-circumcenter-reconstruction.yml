@@ -1,4 +1,4 @@
-name: Reconstruct erased planar sites from triples of circle witnesses
+name: Reconstruct the exact coordinate field from retained planar sites
 on:
   push:
     branches: [research/math-fleet/w50]
@@ -14,6 +14,10 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PopularCenterBudget.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedIncidences.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PopularCircumcenters.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CircumcenterFieldLinear.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircumcenterField.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_circumcenter_field.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CircumcenterPeeling.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircumcenterReconstruction.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_popular_circumcenters.py
@@ -83,6 +87,7 @@ jobs:
           for source in evidence upstream formal; do git -C "$source" rev-parse HEAD; done | tee results/commits.txt
           sha256sum upstream/statements/erdos-132.lean | tee results/canonical-sha256.txt
           node "$packet/checks/replay_circumcenter_reconstruction.mjs" | tee results/exhaustive-witness-systems.json
+          node "$packet/checks/replay_circumcenter_field.mjs" | tee results/exact-circumcenters.json
           cd formal
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
           lean --version | tee ../results/lean-version.txt
