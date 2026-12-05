@@ -21,7 +21,7 @@ theorem exchange_injection (E : V → V → Prop) {S I : Finset V}
   let family : ↥(I \ S) → Finset V := fun x => S.filter (fun v => E (x : V) v)
   have hall : ∀ A : Finset ↥(I \ S), A.card ≤ (A.biUnion family).card := by
     intro A
-    let T : Finset V := A.image (fun x => (x : V))
+    let T : Finset V := A.image (fun x : ↥(I \ S) => (x : V))
     let P : Finset V := A.biUnion family
     have hT : T ⊆ I \ S := by
       intro x hx
@@ -84,7 +84,7 @@ def NearActive (E : V → V → Prop) (S : Finset V) (r : ℕ) (u x : V) : Prop 
   ∃ I : Finset V, Independent E I ∧ S.card ≤ I.card + r ∧
     ∃ f : ↥(I \ S) → V, Function.Injective f ∧
       (∀ y, f y ∈ S \ I ∧ E (y : V) (f y)) ∧
-      ∃ y, (y : V) = x ∧ f y = u
+      ∃ y : ↥(I \ S), (y : V) = x ∧ f y = u
 
 /-- A set closed under active exchange edges and containing more than r vertices
 of S intersects every independent set of size at least |S|-r. In particular,
@@ -106,7 +106,8 @@ theorem near_independent_meets_closed (E : V → V → Prop) {S I C : Finset V} 
     exact (hmap x).1
   have hMcard : M.card = (I \ S).card := by
     dsimp [M]
-    rw [Finset.card_image_of_injective _ hf, Finset.card_univ, Fintype.card_coe]
+    rw [Finset.card_image_of_injective _ hf]
+    exact Finset.card_attach _
   have hT : S ∩ C ⊆ S \ I := by
     intro u hu
     obtain ⟨hus, huc⟩ := Finset.mem_inter.mp hu
