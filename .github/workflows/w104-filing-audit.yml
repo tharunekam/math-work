@@ -1,0 +1,95 @@
+name: W104 verify fork artifact and publisher receipts
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths: ['.github/workflows/w104-filing-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Download and authenticate the exact fork-head checker archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/tharunekam/math-work/actions/artifacts/15923505813/zip > verified.zip
+          echo "a18df636ef8aa4c13609e74a028206916f4adfb7fbf63903a551f0f078e18857  verified.zip" | sha256sum --check
+      - name: Read the checker verdict and independently reconcile the public filing ledger
+        run: |
+          cat > read_receipts.py <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          import base64
+          import hashlib
+          import io
+          import json
+          import subprocess
+          import urllib.parse
+          import urllib.request
+          import zipfile
+          
+          ZIP_SHA = "a18df636ef8aa4c13609e74a028206916f4adfb7fbf63903a551f0f078e18857"
+          rows = [
+              "proofs/Erdos1013.erdos_1013.parts.ii.R2.H1.lean",
+              "proofs/mo-264127.R1.H1.lean", "proofs/oeis-a101406.R1.H1.lean",
+              "proofs/oeis-a276825.R1.H1.lean", "reductions/mo-364725.R1.lean",
+              "reductions/mo-364725.R2.lean", "statements/mo-485909.lean",
+              "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3.lean",
+              "proofs/mo-485909.lean", "proofs/oeis-a113917.R1.H2.R1.H1.lean",
+              "reductions/oeis-a261176.R1.H2.R1.lean",
+          ]
+          watched = ["reductions/oeis-a401119.R1.lean", "proofs/Erdos1052.erdos_1052.R49.H2.R1.H3.lean"]
+          def emit(k,raw): print("EVIDENCE_"+k+"="+base64.b64encode(raw).decode(), flush=True)
+          def record(k,x): emit(k,json.dumps(x,separators=(",",":")).encode())
+          def fetch(url):
+              req=urllib.request.Request(url, headers={"User-Agent":"math-work-archive-check/1"})
+              with urllib.request.urlopen(req,timeout=35) as r: return r.read()
+          def get(u): return json.loads(fetch(u))
+          with open("verified.zip","rb") as f: raw=f.read()
+          assert hashlib.sha256(raw).hexdigest()==ZIP_SHA
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              members=[k for k in z.namelist() if k.endswith("/fork-verdict.json") or k=="fork-verdict.json"]
+              assert len(members)==1, z.namelist()
+              verdict=z.read(members[0])
+          v=json.loads(verdict)
+          assert v["file"]==watched[0] and v["verdict"]=="accepted" and v["ok"] and v["target"]=="type_of% @OMA.S_oeis_a401119.main"
+          emit("CHECKED_ZIP",raw)
+          emit("RAW_VERDICT",verdict)
+          record("ZIP_MEMBERS",z.namelist())
+          site="https://lefttosolve.com"
+          batch=get(site+"/api/submissions/ee0d993dcf6b58b090e22c1d")
+          record("SIGNER_FIELDS",list(batch))
+          record("SIGNER_ROWS",batch.get("receipts",batch.get("files",[])) if not isinstance(batch.get("files"),dict) else list(batch["files"]))
+          ledger=site+"/api/receipts?"
+          head=get(ledger+"after=0&limit=1")["head"]["seq"]
+          def page(i): return get(ledger+urllib.parse.urlencode({"after":i,"limit":1000}))["receipts"]
+          chain="0"*64
+          seq=0
+          matches=[]
+          last_owner=None
+          count=0
+          with ThreadPoolExecutor(max_workers=4) as ex:
+              for page_rows in ex.map(page,range(0,head,1000)):
+                  for row in page_rows:
+                      if row["seq"]>head: break
+                      parts=row["line"].split(" ")
+                      seq+=1
+                      assert seq==row["seq"] and int(parts[1])==seq and parts[-1]==chain
+                      chain=hashlib.sha256(row["line"].encode()).hexdigest()
+                      assert chain==row["entryHash"]
+                      if parts[3].lower()=="tharunekam":
+                          last_owner=[seq,parts[2],parts[7]]
+                          count+=1
+                      if parts[4] in rows+watched or parts[7]=="ee0d993dcf6b58b090e22c1d":
+                          matches.append(dict(seq=seq,received=parts[2],author=parts[3],path=parts[4],blob=parts[5],sha256=parts[6],submission=parts[7]))
+          assert seq==head
+          record("LEDGER",dict(seq=seq,hash=chain,owner_files=count,last_owner=last_owner,matches=matches))
+          for service in ("pending","queue"):
+              params={"view":"earliest","paths":",".join(watched)}
+              if service=="pending": params["by"]="tharunekam"
+              record(service.upper(),get(site+"/api/"+service+"?"+urllib.parse.urlencode(params)))
+          PY
+          python -I read_receipts.py
