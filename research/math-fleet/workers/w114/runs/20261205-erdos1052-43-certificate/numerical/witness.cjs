@@ -210,16 +210,56 @@ function check(st, w) {
   if(!strictBudget(st,K,w.z,w.H,w.e,total,w.scale))return false;
   return JSON.stringify(w.children)===JSON.stringify(successors(st,rows.filter(t=>t.j<=st.c),w.z));
 }
-function search(st, maxZ=262144) {
-  const K=getK(st);
-  if(2n*K<=BigInt(st.D))return st.level>0?{terminal:true,children:[]}:null;
-  const gap=Number(2n*K-BigInt(st.D))/Number(2n*K);
-  const Hcap=Math.min(2**48,Math.max(2**20,Math.ceil(48*(st.c+st.X.length+1)/gap)));
-  for(const bound of [...new Set([Math.max(st.b+1,256),Math.max(1024,2*st.b),Math.max(8192,4*st.b),
-       Math.max(65536,8*st.b),maxZ].map(b=>Math.min(b,maxZ)))]){
-    if(bound<st.b+1||bound>2**47)continue;
-    const r=witness(st,bound,Hcap);
-    if(r){if(!check(st,r))throw Error("Invalid generated witness: "+JSON.stringify(st));return r;}
+function search(st,maxZ=2**45) {
+  if(st.level<=0)return null;
+  const K=getK(st),diff=2n*K-BigInt(st.D);
+  if(diff<=0n)return {terminal:true,children:[]};
+  const bits=(2n*K).toString(2).length;
+  const shift=BigInt(Math.max(0,bits-900));
+  const gap=Number(diff>>shift)/Number((2n*K)>>shift);
+  const n=st.X.length+st.c+1;
+  const hardCap=2**47;
+  if(st.b>=maxZ || !Number.isFinite(gap) || gap<=0)return null;
+  const smallH=Math.max(512,Math.min(hardCap,2**Math.ceil(Math.log2(Math.max(2*(st.b+1),32*n/gap)))));
+  for(const factor of [1,8,64,512]){
+    const proposedH=Math.min(hardCap,smallH*factor);
+    const zLimit=Math.min(proposedH,maxZ);
+    // A prime in the forbidden residue class applies independently of the cutoff once z>b.
+    let H=proposedH;
+    for(const sub of subsetsUnder(st.X,Math.floor((proposedH+1)/6))){
+      for(let j=1,v=6*sub.v;j<=st.c+1&&v<=proposedH+1;++j,v*=3){
+        const q=v-1;
+        if(q>st.b&&q%2097152===1&&isPrime(q))H=Math.min(H,q-1);
+      }
+    }
+    if(H<st.b+1)continue;
+    const top=Math.min(zLimit,H);
+    if(top<st.b+1)continue;
+    const rows=enumerate(st,H,st.c);
+    const events=[...new Set([st.b+1,...rows.filter(t=>t.q>st.b && t.q<=top && !excluded.has(t.q)).map(t=>t.q),top])].sort((a,b)=>a-b);
+    function attempt(z,cut){
+      const e=legalExponent(z);
+      if(!e || cut<2)return null;
+      const prices=priceWitness(st,K,z,cut,e,rows);
+      if(!prices)return null;
+      return {z,H:cut,e,scale:SCALE,rate:prices[0],costs:prices.slice(1),children:successors(st,rows,z)};
+    }
+    let best=attempt(top,H);
+    if(!best)continue;
+    let lo=-1,hi=events.length-1;
+    while(hi-lo>1){
+      const mid=Math.floor((lo+hi)/2);
+      const w=attempt(events[mid],H);
+      if(w){hi=mid;best=w;}else lo=mid;
+    }
+    // Keep the minimal child set and reduce H when the same charges can be found cheaply.
+    for(const candidate of [Math.max(2,best.z-1),2*best.z,4*best.z,8*best.z,16*best.z]){
+      if(candidate>=H)break;
+      const w=attempt(best.z,candidate);
+      if(w){best=w;break;}
+    }
+    if(!check(st,best))throw Error("Invalid generated witness: "+JSON.stringify(st));
+    return best;
   }
   return null;
 }
