@@ -155,7 +155,7 @@ jobs:
                   tasks={k:pool.submit(f) for k,f in (("vertex",vertex),("two_missing_ridges",ridges),("relative_chains",relative))}
                   return {k:t.result() for k,t in tasks.items()}
           def parity():
-              return compile_module("SparseParity") and audit("SparseParity",["W112.sparseParityUnitMinor","W112.degreeTwoUnitMinor"])
+              return compile_module("SparseParity") and audit("SparseParity",["W112.sparseParityUnitMinor","W112.degreeTwoUnitMinor","W112.StellarDescent.determinant_singleton","W112.StellarDescent.unit_after_mergeDrop"])
           Path(".lake/build/lib/lean").mkdir(exist_ok=True,parents=True)
           with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
               geo=pool.submit(geometry)

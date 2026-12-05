@@ -144,4 +144,39 @@ theorem degreeTwoUnitMinor {R C : Type*} [DecidableEq C]
   obtain ⟨hxT, hnz⟩ := Finset.mem_filter.mp hx
   exact Finset.mem_filter.mpr ⟨hTS hxT, hnz⟩
 
+namespace StellarDescent
+
+/-- Laplace expansion on an actual selected column with a single occupied row. -/
+theorem determinant_singleton {n : ℕ} (M : Matrix (Fin (n+1)) (Fin (n+1)) ℤ)
+    (r j : Fin (n+1)) (off : ∀ i, i ≠ r → M i j = 0) :
+    M.det = (-1) ^ ((r : ℕ) + (j : ℕ)) * M r j *
+      (M.submatrix r.succAbove j.succAbove).det := by
+  rw [Matrix.det_succ_column M j]
+  apply Finset.sum_eq_single r
+  · intro i _ hi
+    rw [off i hi, mul_zero, zero_mul]
+  · simp
+
+/-- After deleting the singleton's row and column, move that entire old group
+into the surviving group k. Only entries on retained physical rows matter. -/
+def mergeDrop {n : ℕ} (M : Matrix (Fin (n+1)) (Fin (n+1)) ℤ)
+    (r j k : Fin (n+1)) : Matrix (Fin n) (Fin n) ℤ :=
+  fun a b => M (r.succAbove a) (j.succAbove b) +
+    if j.succAbove b = k then M (r.succAbove a) j else 0
+
+/-- Any integral unit determinant still gives a unit after a singleton group
+is expanded and merged, for any choice of surviving destination column. -/
+theorem unit_after_mergeDrop {n : ℕ} (M : Matrix (Fin (n+1)) (Fin (n+1)) ℤ)
+    (r j k : Fin (n+1)) (off : ∀ i, i ≠ r → M i j = 0) (unit : IsUnit M.det) :
+    IsUnit (mergeDrop M r j k).det := by
+  have eq : mergeDrop M r j k = M.submatrix r.succAbove j.succAbove := by
+    ext a b
+    have hz := off (r.succAbove a) (Fin.succAbove_ne r a)
+    simp [mergeDrop, Matrix.submatrix_apply, hz]
+  rw [eq]
+  rw [determinant_singleton M r j off] at unit
+  exact (isUnit_mul_iff.mp unit).2
+
+end StellarDescent
+
 end W112
