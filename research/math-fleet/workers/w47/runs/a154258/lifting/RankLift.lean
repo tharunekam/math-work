@@ -255,3 +255,59 @@ end A154258.Lifting
 #print axioms A154258.Lifting.state_period_even
 #print axioms A154258.Lifting.reflection_at_period
 #print axioms A154258.Lifting.odd_reflection_at_period
+
+namespace A154258.Lifting
+
+/-- In an odd-index slice of a full state period, two equal Fibonacci values
+can only occur at identical indices or at reflected indices. The assumption
+on the state map is exactly the minimal-period distinctness property. -/
+theorem odd_collision_only_reflection {R : Type*} [CommRing R] [IsDomain R]
+    (T a b : ℕ) (ha : a < T) (hb : b < T)
+    (haodd : a % 2 = 1) (hbodd : b % 2 = 1)
+    (h0 : (Nat.fib T : R) = 0)
+    (h1 : (Nat.fib (T+1) : R) = 1)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T))
+    (he : (Nat.fib a : R) = (Nat.fib b : R)) :
+    a = b ∨ a+b = T := by
+  let c := T-a-1
+  have hc : a+(c+1) = T := by dsimp [c]; omega
+  have hc1 : a+(c+1)+1 = T+1 := by omega
+  have hzero : (Nat.fib (a+(c+1)) : R) = 0 := by rw [hc]; exact h0
+  have hone : (Nat.fib (a+(c+1)+1) : R) = 1 := by rw [hc1]; exact h1
+  obtain ⟨hf, hs⟩ := odd_reflection_at_period a c haodd hzero hone
+  rcases successor_alternatives (R := R) a b (haodd.trans hbodd.symm) he with h | h
+  · exact Or.inl (hinj ha hb (Prod.ext he h))
+  · have hcs : c+1 < T := by omega
+    have hfb : (Nat.fib b : R) = (Nat.fib (c+1) : R) := he.symm.trans hf
+    have hnext : (Nat.fib (b+1) : R) = (Nat.fib (c+2) : R) := by
+      linear_combination h - hs + hf
+    have hbc : b = c+1 := hinj hb hcs (Prod.ext hfb hnext)
+    exact Or.inr (by omega)
+
+/-- An odd-index coset which does not contain its reflected residue has
+injective Fibonacci first coordinate, hence its forbidden-pair fiber bound
+improves from twice the second-coordinate cardinality to that cardinality. -/
+theorem odd_coset_collision_escape {R : Type*} [CommRing R] [IsDomain R]
+    (T g a b : ℕ) (ha : a < T) (hb : b < T)
+    (haodd : a % 2 = 1) (hbodd : b % 2 = 1)
+    (h0 : (Nat.fib T : R) = 0)
+    (h1 : (Nat.fib (T+1) : R) = 1)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T))
+    (hcoset : a % g = b % g) (hno : (2*a)%g ≠ T%g)
+    (he : (Nat.fib a : R) = (Nat.fib b : R)) :
+    a = b := by
+  rcases odd_collision_only_reflection T a b ha hb haodd hbodd h0 h1 hinj he with h | h
+  · exact h
+  · exfalso
+    apply hno
+    calc
+      (2*a)%g = (a+a)%g := by rw [two_mul]
+      _ = (a%g+a%g)%g := Nat.add_mod a a g
+      _ = (a%g+b%g)%g := by rw [hcoset]
+      _ = (a+b)%g := (Nat.add_mod a b g).symm
+      _ = T%g := by rw [h]
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.odd_collision_only_reflection
+#print axioms A154258.Lifting.odd_coset_collision_escape
