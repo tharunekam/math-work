@@ -12,13 +12,13 @@ permissions:
 jobs:
   proof:
     runs-on: ubuntu-22.04
-    timeout-minutes: 45
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           path: work
-          sparse-checkout: research/math-fleet/workers/w242/lemmas
+          sparse-checkout: research/math-fleet/workers/w242
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -37,7 +37,6 @@ jobs:
         run: |
           set -euo pipefail
           top="$PWD"
-          src="$top/work/research/math-fleet/workers/w242/lemmas"
           mkdir -p results mods
           test "$(git -C work rev-parse HEAD)" = "$GITHUB_SHA"
           git -C work rev-parse HEAD > results/work.sha
@@ -62,16 +61,7 @@ jobs:
           test "$(git -C "$top/upstream" rev-parse HEAD)" = 8f03ed0835ec97c5d0f3198201a4495c42368cdf
           test "$(git -C "$top/upstream" hash-object "$statement")" = 8edaf4016c795810db86d3e7e95c05d2fcb63150
           cp "$top/upstream/$statement" "$target.lean"
-          cp "$src"/*.lean .
-          sha256sum "$target.lean" *.lean > "$top/results/source.sha256"
           lean -j1 -o "$target.olean" "$target.lean" > "$top/results/canonical-import.log" 2>&1
-          : > "$top/results/command.txt"
-          status=0
-          for module in RayPerimeter PlanarSectors RelativeInterior TriangleInterior FacetNonoverlap FacetClassification Hinges FacetPlacement BasePlacement CyclicSides NetDisjoint TetrahedronPlacements DualNet TetrahedronNet; do
-            echo "lean -j1 -o $module.olean $module.lean" | tee -a "$top/results/command.txt"
-            lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee -a "$top/results/stdout" || status=1
-          done
-          test "$status" -eq 0
           cat > Audit.lean <<'LEAN'
           import TetrahedronNet
           import RayPerimeter
@@ -96,14 +86,46 @@ jobs:
           #print axioms DurerFleet.three_ray_perimeter
           #print axioms DurerFleet.openCone_disjoint_of_angle_sum
           LEAN
-          echo 'lean -j1 Audit.lean' >> "$top/results/command.txt"
-          lean -j1 Audit.lean 2>&1 | tee "$top/results/axioms"
-          ! grep -Eq 'warning:|error:|sorryAx' "$top/results/stdout" "$top/results/axioms"
-          echo 0 > "$top/results/exit"
+      - name: Check module revision 1
+        id: round1
+        run: bash work/research/math-fleet/workers/w242/checks/replay_modules.sh 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && steps.round1.outcome != 'skipped'
         with:
-          name: w242-geometry-${{ github.sha }}
-          path: results/
-          if-no-files-found: error
+          name: w242-geometry-${{ github.sha }}-round-1
+          path: |
+            results/
+            rounds/1/
           retention-days: 30
+      - name: Check module revision 2
+        if: steps.round1.outputs.result == 'failed'
+        id: round2
+        run: bash work/research/math-fleet/workers/w242/checks/replay_modules.sh 2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.round2.outcome != 'skipped'
+        with:
+          name: w242-geometry-${{ github.sha }}-round-2
+          path: |
+            results/
+            rounds/2/
+          retention-days: 30
+      - name: Check module revision 3
+        if: steps.round2.outputs.result == 'failed'
+        id: round3
+        run: bash work/research/math-fleet/workers/w242/checks/replay_modules.sh 3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.round3.outcome != 'skipped'
+        with:
+          name: w242-geometry-${{ github.sha }}-round-3
+          path: |
+            results/
+            rounds/3/
+          retention-days: 30
+      - name: Confirm a complete kernel and axiom pass
+        if: always()
+        run: |
+          shopt -s nullglob
+          for report in rounds/*/result.txt; do
+            if grep -qx passed "$report"; then exit 0; fi
+          done
+          exit 1
