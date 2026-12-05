@@ -40,14 +40,14 @@ theorem cover_lower (A : Nat → Prop) (valid : ListTripleBridge.Unique A) (bad 
   change (family (List.range L) ys).length≤2*(budget h*X)+1 at shared
   rw [family_total] at shared
   have losses (j : Nat) (lt : j<L) : X≤(ys j).length+K*weight L M j := by
-    have a := deletion A bad hp (positive mp j) (r j)
+    have a := deletion A bad hp (positive (L:=L) mp j) (r j)
     change m j*m j*r j≤(ys j).length+K*weight L M j at a
     rwa [count L M j lt] at a
   have raw := combine (fun j => (ys j).length) (weight L M) L X K losses
   have up := Nat.mul_le_mul_left K (geometric_sum L M)
   have reorder : K*(2*weight L M 0)=2*(K*weight L M 0) := by ac_rfl
   rw [reorder] at up
-  change (2*budget h+3)*X≤total (fun j => (ys j).length) L+K*total (weight L M) L at raw
+  change (2*budget h+3)*X≤CrossingWeightedSum.total (fun j => (ys j).length) L+K*CrossingWeightedSum.total (weight L M) L at raw
   rw [Nat.add_mul,Nat.mul_assoc] at raw
   have posX : 0<X := volume_pos mp
   have scaled : X≤K*weight L M 0 := by omega
@@ -66,7 +66,10 @@ noncomputable def starts (A : Nat → Prop) (h M : Nat) : List Nat :=
 theorem starts_mem {A : Nat → Prop} {h M k : Nat} :
     k∈starts A h M ↔ M≤k ∧ k≤factor h*M ∧ empty A h k := by
   rw [starts,pick_mem,List.mem_range]
-  omega
+  change (k<factor h*M+1 ∧ M≤k ∧ empty A h k) ↔ _
+  constructor
+  · rintro ⟨top,lo,mem⟩; exact ⟨lo,by omega,mem⟩
+  · rintro ⟨lo,top,mem⟩; exact ⟨by omega,lo,mem⟩
 
 theorem scale (A : Nat → Prop) (valid : ListTripleBridge.Unique A) {h M : Nat} (hp : 0<h) (mp : 0<M) :
     M≤cost h*(starts A h M).length := by
