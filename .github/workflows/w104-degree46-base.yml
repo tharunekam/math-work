@@ -1,0 +1,51 @@
+name: W104 degree-46 proper-subfield classification
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree46-base.yml'
+      - 'research/math-fleet/workers/w104/runs/degree46/combine-base.py'
+permissions:
+  contents: read
+env:
+  ROOT: research/math-fleet/workers/w104/runs
+jobs:
+  subfield:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs
+      - name: Search the assigned degree-23 exponent orbits
+        run: |
+          c++ -O3 -std=c++17 -Wall -Wextra -Werror "$ROOT/quadratic-census/subfield_sieve.cpp" -o "$RUNNER_TEMP/sieve"
+          "$RUNNER_TEMP/sieve" 23 0x21 ${{ matrix.shard }} 12 > "$RUNNER_TEMP/table.csv"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: degree23-part-${{ matrix.shard }}
+          path: ${{ runner.temp }}/table.csv
+  verify:
+    needs: subfield
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: ${{ runner.temp }}/inputs
+          pattern: degree23-part-*
+      - run: python3 "$ROOT/degree46/combine-base.py" "$RUNNER_TEMP/inputs" "$RUNNER_TEMP/merged"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: degree23-replayed-census
+          path: ${{ runner.temp }}/merged/*.csv

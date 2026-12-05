@@ -12,7 +12,13 @@
 // Accepted rows give the full maximum. Every rejected row contains an actual
 // derivative output and three distinct even inputs; their odd partners follow.
 int main(int argc, char **argv) {
-    if (argc != 3) throw std::runtime_error("usage: sieve degree polynomial_low_bits");
+    if (argc != 3 && argc != 5)
+        throw std::runtime_error("usage: sieve degree polynomial_low_bits [shard_index shard_count]");
+    const int shard = argc == 5 ? std::stoi(argv[3]) : 0;
+    const int shards = argc == 5 ? std::stoi(argv[4]) : 1;
+    if (shards < 1 || shard < 0 || shard >= shards)
+        throw std::runtime_error("invalid shard index or count");
+    uint32_t ordinal = 0;
     const int n = std::stoi(argv[1]);
     if (n < 2 || n > 25) throw std::runtime_error("unsupported field size");
     const uint32_t q = uint32_t(1) << n;
@@ -50,6 +56,7 @@ int main(int argc, char **argv) {
             ++length;
             index = ((index << 1) & order) | (index >> (n - 1));
         } while (index != d);
+        if (ordinal++ % uint32_t(shards) != uint32_t(shard)) continue;
         ++orbit_count;
         covered_units += length;
 
