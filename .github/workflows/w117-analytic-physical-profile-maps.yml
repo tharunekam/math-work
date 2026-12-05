@@ -1,0 +1,76 @@
+name: Check both original parity orientations for all 7258 local profiles
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/start-profile-map.json']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/Embed12Rules.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/Catalogue26.lean
+      - name: Set up Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check every signed inclusion against the complete source tables
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd work
+          export LEAN_PATH="$PWD"
+          cp "$code"/{SelectRaw,SelectMeaning,SelectRegistry,AllProfileMaps}.lean .
+          cp "$code"/../{Embed12Rules,Catalogue26}.lean .
+          cp "$code"/profile-pages/*.lean .
+          python3 -I - "$code" <<'PY'
+          import pathlib,json,sys,hashlib
+          p=pathlib.Path(sys.argv[1])
+          records=sum((json.loads(f.read_text()) for f in sorted((p/'groups').glob('part-*.json'))),[])
+          compact=json.dumps(records,separators=(',',':'))+'\n'
+          assert hashlib.sha256(compact.encode()).hexdigest()=='54868b2251b52d174c7ff36078eb5dc346c37a9702d44b4790a56ddde5a1d604'
+          selections=json.loads((p/'select-batches.json').read_text())
+          for q in selections:
+              n=q['batch']
+              data=records[q['lo']:q['hi']]
+              s='import SelectRaw\nnamespace Green17Projected.Batch'+str(n)+'\ndef cubes : List (List Int) := [\n  '
+              s+=',\n  '.join('['+','.join(map(str,x['clause']))+']' for x in data)+'\n]\nend Green17Projected.Batch'+str(n)+'\n'
+              pathlib.Path(f'SelectSet{n}.lean').write_text(s)
+          PY
+          function compile() {
+            local m="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log"; return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then return 1;fi
+            sha256sum "$m.lean" "$m.olean" > "$root/results/$m.sha256"
+          }
+          export root
+          export -f compile
+          for m in Embed12Rules Catalogue26 SelectRaw SelectMeaning;do compile "$m";done
+          seq 0 42 | xargs -P 2 -I '{}' bash -c 'compile "SelectSet$1"' _ '{}'
+          compile SelectRegistry
+          seq -w 0 75 | xargs -P 2 -I '{}' bash -c 'compile "PhysicalMap0$1"' _ '{}'
+          compile AllProfileMaps
+          grep -F "'Green17Projected.Registry.every_shape' depends on axioms:" "$root/results/AllProfileMaps.log"
+          tar -c -I 'xz -3 -T2' -f "$root/results/all-physical-profile-maps.tar.xz" *.lean *.olean
+          sha256sum "$root/results/all-physical-profile-maps.tar.xz" | tee "$root/results/archive-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-14516-original-profile-inclusions
+          path: results
