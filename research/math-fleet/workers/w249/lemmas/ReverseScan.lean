@@ -15,10 +15,9 @@ theorem hcReverseState_initial {μ : YoungDiagram} {k : ℕ} (T : HCTableau μ k
   · intro a ha b hb edge
     have bm : b ∈ μ := hcColumnOrder_mem.mp hb
     rcases edge with rfl | rfl
-    · have h := T.rows (Nat.lt_succ_self a.2) bm
-      change T.entry a.1 a.2 - (a.1:ℤ) ≤ T.entry a.1 (a.2+1) - (a.1:ℤ)
-      omega
-    · have h := T.cols (Nat.lt_succ_self a.1) bm
+    · have h : T.entry a.1 a.2 ≤ T.entry a.1 (a.2+1) := T.rows (Nat.lt_succ_self a.2) bm
+      exact sub_le_sub_right h (a.1:ℤ)
+    · have h : T.entry a.1 a.2 < T.entry (a.1+1) a.2 := T.cols (Nat.lt_succ_self a.1) bm
       change T.entry a.1 a.2 - (a.1:ℤ) ≤ T.entry (a.1+1) a.2 - ((a.1+1:ℕ):ℤ)
       omega
   · intro c h
