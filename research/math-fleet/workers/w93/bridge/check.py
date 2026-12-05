@@ -5,6 +5,20 @@ import re
 import shutil
 import subprocess
 import sys
+import traceback
+
+
+def annotate(message):
+    safe = str(message).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    print("::error::" + safe, flush=True)
+
+
+def uncaught(what, cause, trace):
+    annotate("".join(traceback.format_exception(what, cause, trace))[-3000:])
+    sys.__excepthook__(what, cause, trace)
+
+
+sys.excepthook = uncaught
 
 formal, canonical, evidence, results = map(lambda p: Path(p).resolve(), sys.argv[1:5])
 bridge = evidence / "research/math-fleet/workers/w93/bridge/SemanticToH3.lean"
@@ -20,7 +34,9 @@ def command(args, log):
         completed = subprocess.run(args, cwd=formal, stdout=out, stderr=subprocess.STDOUT)
     print(log, completed.returncode, flush=True)
     if completed.returncode:
-        print((results / log).read_text(errors="replace")[-15000:], flush=True)
+        msg = (results / log).read_text(errors="replace")[-15000:]
+        print(msg, flush=True)
+        annotate(log + ": " + msg[-3500:])
         raise SystemExit(completed.returncode)
 
 def module(name):
