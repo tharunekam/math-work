@@ -1,0 +1,5 @@
+# Ten of eleven remaining terminal-order comparisons
+
+The phase-by-phase verifier in fixed-gap-layers.js now also exhausted (J,k,short ordinary?,minimum exponent)=(866,5,true,1), (1090,8,false,1) and (1657,9,true,2). Starting from the original common minimum, these three independent full traversals used 28,683, 43,845 and 84,357 block nodes. They ended with no admissible frontier at exponents 2161, 2215 and 2378. Their complete 54-bit phase counts are in layered-extra.json.
+
+Combined with layered-closures.json, only (J,k,short ordinary?,minimum exponent)=(869,5,true,2) remains from TwentyOrders.md. Its smaller terminal factorial order is 144379862274703906761269951. Thus every odd pair −18≤s−t≤22 with min(s,t+2)≤144379862274703906761269950 is now excluded for unbounded ordinary and exceptional exponents. Each even terminal gap up to twenty except ten is fully excluded through 2^100. The separate terminal-gap-two theorem already covers that range. The remaining case has an explicit retained finite frontier and is open at this checkpoint.
