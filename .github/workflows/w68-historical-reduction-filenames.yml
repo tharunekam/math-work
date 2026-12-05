@@ -1,0 +1,47 @@
+name: W68 historical reduction filenames
+on:
+  push:
+    branches: [research/math-fleet/w68]
+    paths:
+      - .github/workflows/w68-historical-reduction-filenames.yml
+      - research/math-fleet/workers/w68/eligibility/historical-filenames/*.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [1, 2, 3]
+    env:
+      SOURCE: research/math-fleet/workers/w68/eligibility/historical-filenames
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.SOURCE }}
+      - name: Restore and verify the immutable reduction-directory manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15926228509/zip" -o "$RUNNER_TEMP/baseline.zip"
+          python -B "$SOURCE/prepare.py" "$RUNNER_TEMP/baseline.zip" "$RUNNER_TEMP/objects.txt"
+          python -B "$SOURCE/test_paths.py"
+      - name: Verify native Git tree hashes and exact filenames
+        run: |
+          python -B "$SOURCE/inspect_reductions.py" --objects "$RUNNER_TEMP/objects.txt" --out "results" \
+            --shard "$SHARD" --shards 4 --workers 3 --batch 70
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w68-native-reduction-filenames-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: results/
+          if-no-files-found: warn
