@@ -5,7 +5,7 @@ set_option maxHeartbeats 3000000
 set_option maxRecDepth 20000
 namespace W247.Exterior2
 
-def section : List Nat := [1, 17, 26, 27, 28, 35, 40, 46, 48, 52, 54, 56, 59]
+def sectionDirections : List Nat := [1, 17, 26, 27, 28, 35, 40, 46, 48, 52, 54, 56, 59]
 def secants : List (List Nat) := [
   [1, 2, 15, 28, 41, 54],
   [1, 4, 17, 30, 43, 56],
@@ -73,18 +73,18 @@ def goodRow (r : List Nat) : Bool := r.length == 6 && decide r.Nodup && r.all (f
 
 def degree (r : List (List Nat)) (x : Nat) : Nat := (r.filter (fun v => v.contains x)).length
 
-theorem directionBounds : section.length = 13 ∧ section.Nodup ∧ secants.length = 26 ∧ exterior.length = 26 ∧
+theorem directionBounds : sectionDirections.length = 13 ∧ sectionDirections.Nodup ∧ secants.length = 26 ∧ exterior.length = 26 ∧
     (secants ++ exterior).all goodRow = true := by decide +kernel
 
 theorem pairUniqueness : pairCheck ((secants ++ exterior).map mask) = true := by decide +kernel
 
 theorem sectionCoverage :
-    secants.all (fun b => (b.filter (fun x => section.contains x)).length == 3) = true ∧
-    exterior.all (fun b => b.all (fun x => !(section.contains x))) = true ∧
-    section.all (fun a => section.all (fun b => a == b || secants.any (fun r => r.contains a && r.contains b))) = true := by decide +kernel
+    secants.all (fun b => (b.filter (fun x => sectionDirections.contains x)).length == 3) = true ∧
+    exterior.all (fun b => b.all (fun x => !(sectionDirections.contains x))) = true ∧
+    sectionDirections.all (fun a => sectionDirections.all (fun b => a == b || secants.any (fun r => r.contains a && r.contains b))) = true := by decide +kernel
 
 theorem exteriorDegrees :
-    (List.range 67).all (fun x => x == 0 || section.contains x || degree exterior x == 2 * degree secants x) = true := by decide +kernel
+    (List.range 67).all (fun x => x == 0 || sectionDirections.contains x || degree exterior x == 2 * degree secants x) = true := by decide +kernel
 
 #print axioms directionBounds
 #print axioms pairUniqueness
