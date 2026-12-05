@@ -58,19 +58,35 @@ jobs:
           dep=json.loads(Path("evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/physical-census-input.json").read_text())
           assert dep["verdict"]=="PASS" and dep["artifact_name"]=="w50-word-frequency-census"
           assert re.fullmatch(r"sha256:[a-f0-9]{64}",dep["artifact_digest"])
-          for key in ("run_id","artifact_id"):
-              assert type(dep[key]) is int and dep[key]>0
-              with open(os.environ["GITHUB_OUTPUT"],"a") as stream:
+          with open(os.environ["GITHUB_OUTPUT"],"a") as stream:
+              for key in ("run_id","artifact_id"):
+                  assert type(dep[key]) is int and dep[key]>0
                   print(key+"="+str(dep[key]),file=stream)
+              print("digest="+dep["artifact_digest"],file=stream)
           PY
-      - name: Fetch the previously verified 10099-word kernel objects
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ steps.census.outputs.artifact_id }}
-          path: enumeration
-          repository: tharunekam/math-work
-          run-id: ${{ steps.census.outputs.run_id }}
-          github-token: ${{ github.token }}
+      - name: Verify and unpack the immutable 10099-word artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.census.outputs.artifact_id }}
+          CENSUS_RUN: ${{ steps.census.outputs.run_id }}
+          EXPECTED_DIGEST: ${{ steps.census.outputs.digest }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"
+          gh api "$endpoint" > "$RUNNER_TEMP/census-artifact.json"
+          jq -e --arg run "$CENSUS_RUN" --arg digest "$EXPECTED_DIGEST" --arg id "$ARTIFACT_ID" '
+            .name == "w50-word-frequency-census" and (.id|tostring) == $id and
+            (.workflow_run.id|tostring) == $run and .digest == $digest and .expired == false
+          ' "$RUNNER_TEMP/census-artifact.json"
+          archive="$RUNNER_TEMP/verified-word-census.zip"
+          curl --fail --silent --show-error --retry 3 --location \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/$endpoint/zip" --output "$archive"
+          printf '%s  %s\n' "${EXPECTED_DIGEST#sha256:}" "$archive" | sha256sum --check
+          mkdir enumeration
+          unzip -q "$archive" -d enumeration
       - name: Install the exact Lean toolchain and Mathlib
         shell: bash
         run: |
