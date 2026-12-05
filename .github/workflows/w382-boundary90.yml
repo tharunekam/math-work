@@ -1,0 +1,124 @@
+name: Prove the sharp 90-site bound on the two boundary classes of the 40-point witness
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-boundary90.yml'
+      - 'research/math-fleet/workers/w382/boundary90/check_regions.py'
+      - 'research/math-fleet/workers/w382/wide/WideBase.lean.in'
+      - 'research/math-fleet/workers/w382/wide/generate.py'
+      - 'research/math-fleet/workers/w382/boundary90/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w382-boundary90-kernel
+  cancel-in-progress: false
+env:
+  SOURCE: current/research/math-fleet/workers/w382/boundary90/check_regions.py
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - &checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary90
+            research/math-fleet/workers/w382/affine
+            research/math-fleet/workers/w382/wide
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/span
+            research/lefttosolve/oeis-a271648/checker
+      - &compiler
+        uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: adjacent-base
+          run-id: 47539218474
+          github-token: ${{ github.token }}
+      - name: Verify the small-interval bounds and reconstruct both exact dense-half families for the 90-site witness
+        run: |
+          printf '%s  %s\n' b528043a918fabe178ecba93f395b82407e0d922fc5eeaf8587e8dd6f7f2b1a5 adjacent-base.tar.gz | sha256sum -c -
+          mkdir build
+          tar -xzf adjacent-base.tar.gz -C build
+          python3 -m venv deps
+          deps/bin/python -m pip install '--only-binary=:all:' numpy==2.2.6 scipy==1.15.3
+          deps/bin/python "$SOURCE" prepare build --prior prior/research/math-fleet/workers/w128
+          tar --exclude='AdjacentPackedGroup*.lean' -czf regions-base.tar.gz -C build .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regions-base
+          path: regions-base.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+      - &diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regions-diagnostics-${{ github.job }}-${{ strategy.job-index || 0 }}
+          path: |
+            build/*.command
+            build/*.log
+            build/*.jsonl
+          retention-days: 10
+  cases:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - *checkout
+      - *compiler
+      - &base
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: regions-base
+      - &unpack
+        run: mkdir build && tar -xzf regions-base.tar.gz -C build
+      - run: python3 "$SOURCE" lane build --index "${{ matrix.lane }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regions-shard-${{ matrix.lane }}
+          path: regions-lane-*.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+      - *diagnostics
+  join:
+    needs: cases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - *checkout
+      - *compiler
+      - *base
+      - *unpack
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: regions-shard-*
+          merge-multiple: true
+      - name: Join both density classes and audit the sharp conditional 90-site theorem
+        run: |
+          for proof in regions-lane-*.tar.gz; do tar -xzf "$proof" -C build; done
+          python3 "$SOURCE" join build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: two-sided-90-bound-${{ github.sha }}
+          path: |
+            build/R90Boundary.*
+            build/R90AComplete.*
+            build/R90BComplete.*
+            build/PrefixRegion.*
+            build/AuditR90Boundary.*
+            build/regions-*.json
+            build/cases*/width-90.json
+          if-no-files-found: error
+          retention-days: 30
+      - *diagnostics
