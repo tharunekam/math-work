@@ -94,7 +94,7 @@ theorem acyclic_of_matching_dual {Y : Family m} (h : Matches X (insert ∅ Y))
   intro q
   by_cases many : m≤q
   · exact W112.ComplementGrades.exact_above X many
-  by_cases room : q+2≤m
+  by_cases room : q + 2 ≤ m
   · let l := m-(q+2)
     have d : q+(l+2)=m := by dsimp [l];omega
     exact (exact_interior h d).mpr
