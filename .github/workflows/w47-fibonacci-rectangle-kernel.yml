@@ -18,23 +18,25 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: b797c8bfb81c919fa7d27b8b3a60be390f78b02a
+          ref: 9150beaabeb14cd7da07e600abd61abfd19938e0
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w47/runs/a154258/index-obstructions/translated-gaps
             research/math-fleet/workers/w47/runs/a154258/weighted-cover/pointwise36
+            research/math-fleet/workers/w47/runs/a154258/pairwise-residuals/peak
       - name: Stage exact committed sources
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = b797c8bfb81c919fa7d27b8b3a60be390f78b02a
+          test "$(git -C research-checkout rev-parse HEAD)" = 9150beaabeb14cd7da07e600abd61abfd19938e0
           mkdir -p packet results
           base=research-checkout/research/math-fleet/workers/w47/runs/a154258
-          for module in index-obstructions/translated-gaps/ZeroRank index-obstructions/translated-gaps/PhaseWindow index-obstructions/translated-gaps/ModulusConstants index-obstructions/translated-gaps/CassiniFibers index-obstructions/translated-gaps/CenteredOrigin index-obstructions/translated-gaps/FibonacciReflection index-obstructions/translated-gaps/ExponentialGap index-obstructions/translated-gaps/TernaryProduct index-obstructions/translated-gaps/CongruenceGap index-obstructions/translated-gaps/OrbitLayers index-obstructions/translated-gaps/FibonacciLayers index-obstructions/translated-gaps/FibonacciRectangle index-obstructions/translated-gaps/AdmissibleRectangle weighted-cover/pointwise36/ThreeHitGCD; do
+          for module in index-obstructions/translated-gaps/ZeroRank index-obstructions/translated-gaps/PhaseWindow index-obstructions/translated-gaps/ModulusConstants index-obstructions/translated-gaps/CassiniFibers index-obstructions/translated-gaps/CenteredOrigin index-obstructions/translated-gaps/FibonacciReflection index-obstructions/translated-gaps/OddCenteredFibonacci index-obstructions/translated-gaps/ExponentialGap index-obstructions/translated-gaps/TernaryProduct index-obstructions/translated-gaps/CongruenceGap index-obstructions/translated-gaps/OrbitLayers index-obstructions/translated-gaps/FibonacciLayers index-obstructions/translated-gaps/FibonacciRectangle index-obstructions/translated-gaps/AdmissibleRectangle weighted-cover/pointwise36/ThreeHitGCD; do
             cp "$base/$module.lean" packet/
           done
           python3 "$base/index-obstructions/translated-gaps/rare-modulus-constants.py" | tee results/rare-unweighted.json
           python3 "$base/index-obstructions/translated-gaps/rare-modulus-weighted.py" | tee results/rare-weighted.json
+          python3 "$base/pairwise-residuals/peak/check_peak.py" | tee results/peak-full-valutions.txt
           sha256sum packet/*.lean > results/source-sha256
           git -C research-checkout rev-parse HEAD > results/source-commit
       - name: Install the pinned toolchain and compiled dependencies
@@ -64,7 +66,7 @@ jobs:
             cd ../packet
             export LEAN_PATH="$PWD:$abs_paths"
             result=0
-            for name in ZeroRank PhaseWindow ModulusConstants CassiniFibers CenteredOrigin FibonacciReflection ExponentialGap TernaryProduct CongruenceGap OrbitLayers FibonacciLayers FibonacciRectangle AdmissibleRectangle ThreeHitGCD; do
+            for name in ZeroRank PhaseWindow ModulusConstants CassiniFibers CenteredOrigin FibonacciReflection OddCenteredFibonacci ExponentialGap TernaryProduct CongruenceGap OrbitLayers FibonacciLayers FibonacciRectangle AdmissibleRectangle ThreeHitGCD; do
               printf "lean -j2 --root=. -DautoImplicit=false -o %s.olean %s.lean\n" "$name" "$name" | tee -a ../results/commands
               if lean -j2 --root=. -DautoImplicit=false -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log" && test -s "$name.olean" && ! grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then
                 echo 0 > "../results/$name.exit"
