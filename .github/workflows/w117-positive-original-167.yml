@@ -1,0 +1,72 @@
+name: W117 verify early eight-red and strongest six-red original-model exclusions
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-positive-original-167.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prove:
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        shape: [EightRed, SixRed]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 79a0307472fce0d2b22a72ef5843e0af527ae0f8
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/ap-only-eight
+            research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Check original-model Lean cuts and preserve each 24-module checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHAPE: ${{ matrix.shape }}
+        run: |
+          set -euo pipefail
+          packet="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/edge-order/positive-167"
+          old="$PWD/source/research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original"
+          output="$PWD/verification"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          cd formal
+          lake env python3 "$packet/check_strengthening.py" "$packet" "$old" "$output" "$SHAPE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-new-positive-original-${{ matrix.shape }}
+          path: |
+            verification/checkpoints/
+            verification/modules/source-manifest.json
+            verification/modules/*.json
+            verification/modules/*.log
+            verification/engine/*.json
+            verification/engine/*.log
+            verification/result.json
