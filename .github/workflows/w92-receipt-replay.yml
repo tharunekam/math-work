@@ -1,0 +1,108 @@
+name: W92 receipt replay
+on:
+  push:
+    branches: [research/math-fleet/w92]
+    paths: [.github/workflows/w92-receipt-replay.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w92'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [47484903372, 47485576722, 47486890410, 47487592101]
+    steps:
+      - name: Replay exact Lean receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ matrix.rid }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, re, time, zipfile
+          from pathlib import PurePosixPath
+          from urllib.request import Request, urlopen
+          def get(path):
+              q = Request("https://api.github.com/repos/tharunekam/math-work/"+path, headers={"Accept":"application/vnd.github+json","User-Agent":"W92-receipt"})
+              q.add_unredirected_header("Authorization","Bearer "+os.environ["GH_TOKEN"])
+              with urlopen(q, timeout=75) as r: return r.read()
+          def emit(k,v): print(k+" "+json.dumps(v,separators=(",",":")),flush=True)
+          def sha(x): return hashlib.sha256(x).hexdigest()
+          rid = int(os.environ["RID"])
+          head = {47484903372:"e5d4a532082ed38030ae9d3669d530d4241fafc4",47485576722:"ef73485f77b5a1149d997273f6fab459d566fec1",47486890410:"8d14ebecde86d78534c15dcbc222830d28f751bc",47487592101:"e117a964ab564ead93998bcdbd8fe26fc29d9be1"}[rid]
+          known = {47484903372:"e56b7e32b1be725d9c539f62f3e58777bdbe73cb18840eea98f63f640cc5c52c",47485576722:"b0639563da8e91778afa4e839092b1f9622a739e8dc84b4709f4677e3a03fb37"}
+          reqpath = "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/request.json"
+          expected = base64.b64decode(json.loads(get("contents/"+reqpath+"?ref="+head))["content"])
+          for step in range(55):
+              run = json.loads(get(f"actions/runs/{rid}"))
+              assert run["head_sha"] == head and run["head_branch"] == "research/math-fleet/w92"
+              if run["status"] == "completed": break
+              time.sleep(15)
+          assert run["status"] == "completed"
+          [art] = json.loads(get(f"actions/runs/{rid}/artifacts"))["artifacts"]
+          aid = art["id"]
+          raw = get(f"actions/artifacts/{aid}/zip")
+          digest = sha(raw)
+          assert "sha256:"+digest == art["digest"] and digest == known.get(rid,digest)
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              paths = [i.filename for i in z.infolist() if not i.is_dir()]
+              assert len(paths) == len(set(paths)) and all(not PurePosixPath(p).is_absolute() and ".." not in PurePosixPath(p).parts for p in paths)
+              sums = z.read("SHA256SUMS").decode()
+              hashes = {p:h for h,p in (l.split("  ",1) for l in sums.splitlines())}
+              assert set(paths) == set(hashes)|{"SHA256SUMS"}
+              assert all(sha(z.read(p)) == h for p,h in hashes.items())
+              assert z.read("request.json") == expected and z.read("runtime-before.json") == z.read("runtime-after.json")
+              req, res = json.loads(expected), json.loads(z.read("result.json"))
+              assert res["github_sha"] == res["evidence_commit"] == head and res["github_run_id"] == str(rid) and res["mode"] == "explore" and not res["official_checked"]
+              audits, errs, invocations = [], [], []
+              reports = res["axiom_audits"]
+              assert reports == json.loads(z.read("research-axiom-audits.json"))
+              for i,s in enumerate(req["sources"]):
+                  src = z.read(s["path"])
+                  assert sha(src) == s["sha256"]
+                  name = f"FleetExplore_{i}.lean"
+                  inv = json.loads(z.read(f"explore-{i}.invocation.json"))
+                  invocations.append(inv)
+                  code = inv["exit_code"]
+                  assert inv["argv"] == ["lake","env","lean","--json",name] and code == res["compile_exit_codes"][i]
+                  msgs = []
+                  for l in z.read(f"explore-{i}.stdout.log").decode().splitlines():
+                      try: obj=json.loads(l)
+                      except ValueError: continue
+                      if isinstance(obj,dict): msgs.append(obj)
+                  ee = [dict(source=s["path"],pos=m["pos"],message=m["data"]) for m in msgs if m.get("severity")=="error"]
+                  errs.extend(ee)
+                  if code: continue
+                  assert not ee
+                  prefix = src.decode().rstrip()+"\n"
+                  whole = z.read("audited-"+name).decode()
+                  assert whole.startswith(prefix)
+                  lines = whole.splitlines()
+                  assert len(lines) == prefix.count("\n")+2*len(s["axiom_targets"])
+                  for j,d in enumerate(s["axiom_targets"]):
+                      pos = prefix.count("\n")+2*j+1
+                      nonce = re.fullmatch(r'#print "(FLEET_AUDIT_[0-9a-f]{32})"',lines[pos-1]).group(1)
+                      assert lines[pos] == "#print axioms _root_."+d
+                      def at(n):
+                          [m]=[m for m in msgs if m.get("fileName")==name and m.get("severity")=="information" and not m.get("caption") and m.get("pos",{}).get("line")==n and m.get("pos",{}).get("column")==0]
+                          return m["data"]
+                      assert at(pos)==nonce
+                      [r]=[r for r in reports if r["file"]==name and r["declaration"]==d]
+                      report=at(pos+1).rstrip()
+                      assert report==r["report"]
+                      m=re.fullmatch(re.escape("'"+d+"'")+r" (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",report,re.S)
+                      assert m
+                      ax={a.strip() for a in (m.group(1) or "").split(",") if a.strip()}
+                      assert ax==set(r["axioms"]) and ax<={"propext","Classical.choice","Quot.sound"}
+                      audits.append(dict(file=name,declaration=d,nonce=nonce,marker_line=pos,report_line=pos+1,column=0,axioms=sorted(ax)))
+              assert len(reports)==len(audits)==len({a["nonce"] for a in audits})
+              summary=dict(replay="PASS",run_id=rid,artifact_id=aid,head_sha=head,zip_sha256=digest,request_sha256=sha(expected),raw_manifest=sums,verified_raw_checksums=len(hashes),request_text=expected.decode(),result=res,invocations=invocations,location_audits=audits)
+          emit("W92_REPLAY",summary)
+          emit("W92_ERRORS",dict(run_id=rid,errors=errs))
+          enc=base64.b64encode(raw).decode()
+          parts=[enc[i:i+5000] for i in range(0,len(enc),5000)]
+          for i,v in enumerate(parts): emit("W92_ZIP_CHUNK",dict(run_id=rid,index=i,parts=len(parts),data=v))
+          PY
