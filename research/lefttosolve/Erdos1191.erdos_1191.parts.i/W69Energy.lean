@@ -5,12 +5,11 @@ open Finset
 
 namespace W69Energy
 
-/-- A nonnegative decreasing profile minimizes quadratic energy among profiles
-with at least as much mass in every initial segment. Only its final value
-needs an explicit sign assumption. -/
-theorem prefix_square_energy (b v : ℕ → ℝ) (n : ℕ)
-    (hfinal : 0 ≤ v n) (hdec : ∀ j < n, v (j + 1) ≤ v j)
-    (hprefix : ∀ k ≤ n, 0 ≤ ∑ i ∈ range k, (b i - v i)) :
+/-- The energy bound depends on prefix counts only where the weight changes.
+A flat initial weight allows arbitrary deficits inside that initial segment. -/
+theorem prefix_square_energy_at_drops (b v : ℕ → ℝ) (n : ℕ)
+    (hfinal : 0 ≤ v n * ∑ i ∈ range n, (b i - v i))
+    (hdrop : ∀ j < n, 0 ≤ (v j - v (j + 1)) * ∑ i ∈ range (j + 1), (b i - v i)) :
     (∑ i ∈ range n, (v i) ^ 2) ≤ ∑ i ∈ range n, (b i) ^ 2 := by
   have weighted : ∀ k ≤ n,
       v k * (∑ i ∈ range k, (b i - v i)) ≤
@@ -24,14 +23,14 @@ theorem prefix_square_energy (b v : ℕ → ℝ) (n : ℕ)
       calc
         v (k + 1) * (∑ i ∈ range (k + 1), (b i - v i)) ≤
             v k * (∑ i ∈ range (k + 1), (b i - v i)) :=
-          mul_le_mul_of_nonneg_right (hdec k hk) (hprefix (k + 1) hkn)
+          sub_nonneg.mp (by simpa only [sub_mul] using hdrop k hk)
         _ = v k * (∑ i ∈ range k, (b i - v i)) + v k * (b k - v k) := by
           rw [sum_range_succ, mul_add]
         _ ≤ ∑ i ∈ range (k + 1), v i * (b i - v i) := by
           rw [sum_range_succ]
           exact add_le_add (ih hk.le) le_rfl
   have he : 0 ≤ ∑ i ∈ range n, v i * (b i - v i) :=
-    (mul_nonneg hfinal (hprefix n le_rfl)).trans (weighted n le_rfl)
+    hfinal.trans (weighted n le_rfl)
   calc
     (∑ i ∈ range n, (v i) ^ 2) ≤
         (∑ i ∈ range n, (v i) ^ 2) + 2 * ∑ i ∈ range n, v i * (b i - v i) := by
@@ -42,5 +41,14 @@ theorem prefix_square_energy (b v : ℕ → ℝ) (n : ℕ)
       apply sum_le_sum
       intro i _
       nlinarith [sq_nonneg (b i - v i)]
+
+/-- A nonnegative decreasing profile minimizes quadratic energy among profiles
+with at least as much mass in every initial segment. -/
+theorem prefix_square_energy (b v : ℕ → ℝ) (n : ℕ)
+    (hfinal : 0 ≤ v n) (hdec : ∀ j < n, v (j + 1) ≤ v j)
+    (hprefix : ∀ k ≤ n, 0 ≤ ∑ i ∈ range k, (b i - v i)) :
+    (∑ i ∈ range n, (v i) ^ 2) ≤ ∑ i ∈ range n, (b i) ^ 2 :=
+  prefix_square_energy_at_drops b v n (mul_nonneg hfinal (hprefix n le_rfl))
+    fun j hj => mul_nonneg (sub_nonneg.mpr (hdec j hj)) (hprefix (j + 1) hj)
 
 end W69Energy
