@@ -1,4 +1,4 @@
-name: Check the complete W402 order-fourteen proof in bounded kernel processes
+name: Check the complete W402 order-fifteen proof in bounded kernel processes
 on:
   push:
     branches: [research/math-fleet/w402]
@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   kernel:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - name: Read the exact worker source and pinned installer
@@ -46,8 +46,8 @@ jobs:
           source=evidence/research/math-fleet/workers/w402/lean
           search=original/research/math-fleet/workers/w402/search
           c++ -std=c++20 -O3 -fPIC -shared -Wall -Wextra -Wpedantic "$search/marked_embedding.cpp" -o "$search/marked_embedding.so"
-          python "$search/compact_rows.py" 14 --embeddings --json rows-fourteen.json
-          printf '%s  %s\n' ab4cfd960fcb73bc9a48311848e734bf9cdd5b9f996c3b90fb653be39371c168 rows-fourteen.json | sha256sum -c
+          python "$search/compact_rows.py" 15 --embeddings --fast --json rows-fifteen.json
+          printf '%s  %s\n' f0d262f4729aa604dd5cabd57d6904926a10e1e6ca8771bc15f83505bcd0dd96 rows-fifteen.json | sha256sum -c
           modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
@@ -62,7 +62,7 @@ jobs:
             if ! lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean"; then errors=1; fi
           done
           test "$errors" = 0
-          python ../evidence/research/math-fleet/workers/w402/search/shard_replay.py 14 ../rows-fourteen.json . ../receipts --lanes 1
+          python ../evidence/research/math-fleet/workers/w402/search/shard_replay.py 15 ../rows-fifteen.json . ../receipts --lanes 2
           cat > AuditW402.lean <<'LEAN'
           import RootAndDefects
           import CycleWitness
@@ -79,13 +79,13 @@ jobs:
           #print axioms W402.placement_copy
           #print axioms W402.checkedCopy_sound
           #print axioms W402.row_sound
-          #print axioms W402.Shard14.complete
+          #print axioms W402.Shard15.complete
           LEAN
           lake env lean -j1 AuditW402.lean | tee ../receipts/axioms.log
       - name: Preserve all compiler commands, source digests and diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w402-sharded-fourteen-${{ github.sha }}
+          name: w402-sharded-fifteen-${{ github.sha }}
           path: receipts/
           retention-days: 30
