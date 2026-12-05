@@ -1,6 +1,6 @@
 # Ten consecutive binary positions in every even dimension
 
-Let n≥12 be even, let M=2ⁿ−1 and let d be a unit exponent modulo M. If the one-bits of the n-bit word for d lie in ten consecutive cyclic positions, then differential uniformity four forces its Frobenius orbit to be one of the named inverse, Gold, Kasami or Bracken–Leander orbits, including compositional inverses. The same implication holds if the condition is satisfied by the word for d⁻¹. If the zero-bits of either word lie in eight consecutive positions, the conclusion follows from the [negative classification](NEGATIVE.md).
+Let n≥12 be even, let M=2ⁿ−1 and let d be a unit exponent modulo M. If the one-bits of the n-bit word for d lie in ten consecutive cyclic positions, then differential uniformity four forces its Frobenius orbit to be one of the named inverse, Gold, Kasami or Bracken–Leander orbits, including compositional inverses. The same implication holds if the condition is satisfied by the word for d⁻¹. If the zero-bits of either word lie in ten consecutive positions, the conclusion follows from the [negative ten-bit classification](NEGATIVE-TEN-BIT.md).
 
 Indeed Frobenius rotates this word, and a suitable rotation of a ten-position support is an integer between 1 and 1023. A rotation, any further removal of powers of two, and inversion of a permutation preserve differential uniformity. The zero-bit assertion uses −d modulo the all-ones modulus to turn zeros into ones.
 
