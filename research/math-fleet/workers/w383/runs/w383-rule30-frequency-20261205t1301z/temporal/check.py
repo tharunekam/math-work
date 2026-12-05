@@ -11,7 +11,7 @@ root = Path.cwd()
 formal = root / "formal"
 evidence = root / "evidence" / os.environ["BRIDGE"]
 results = root / "results"
-sources = ["TemporalWindows.lean", "ActualTemporal.lean"]
+sources = ["TemporalWindows.lean", "ActualTemporal.lean", "LagWindows.lean"]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 runs = []
 def run(args, name, cwd=formal):
@@ -35,8 +35,8 @@ shutil.copy2(canonical,indir/"R_Rule30_centerColumn_frequency_half_R1.lean")
 run(["lake","env","lean","-j1","-o",str(outdir/"R_Rule30_centerColumn_frequency_half_R1.olean"),"OMAReductions/R_Rule30_centerColumn_frequency_half_R1.lean"],"canonical-reduction.log")
 for name in sources:
     opts = ["-j1", "-DwarningAsError=true"]
-    if name == "TemporalWindows.lean":
-        opts += ["-o", ".lake/build/lib/lean/TemporalWindows.olean"]
+    if name != sources[-1]:
+        opts += ["-o", ".lake/build/lib/lean/"+Path(name).stem+".olean"]
     args = ["lake", "env", "lean", *opts, name]
     out = run(args, name + ".log")
     print(out, flush=True)
@@ -48,4 +48,4 @@ for name in sources:
         assert all(set(match.split(", ")) <= allowed for match in axioms), line
     assert "error:" not in out and "warning:" not in out
     runs.append({"file":name,"sha256":hashlib.sha256((formal/name).read_bytes()).hexdigest(),"args":args,"exit":0,"stdout":out})
-(results / "receipt.json").write_text(json.dumps({"scope":"Finite temporal window identities and a sufficient two-time correlation estimate for the exact registered single-seed H2; full density problem open","commit":os.environ["GITHUB_SHA"],"canonical":os.environ["CANONICAL"],"fc":os.environ["FORMAL"],"lean":(results/"lean-version.txt").read_text().strip(),"checks":runs},indent=2)+"\n")
+(results / "receipt.json").write_text(json.dumps({"scope":"Sufficient positive-lag autocorrelation criterion for the exact registered H2; full density problem open","commit":os.environ["GITHUB_SHA"],"canonical":os.environ["CANONICAL"],"fc":os.environ["FORMAL"],"lean":(results/"lean-version.txt").read_text().strip(),"checks":runs},indent=2)+"\n")
