@@ -1,5 +1,5 @@
 // All comparisons use exact quadratic integers x+y*phi. Points are stored times 5.
-function spectrum(N = 40, numer = 101, denom = 100) {
+function spectrum(N = 40, numer = 101, denom = 100, extended = false) {
     const add = (x,y) => [x[0]+y[0],x[1]+y[1]];
     const sub = (x,y) => [x[0]-y[0],x[1]-y[1]];
     const mul = ([a,b],[c,d]) => [a*c+b*d,a*d+b*c+b*d];
@@ -15,15 +15,15 @@ function spectrum(N = 40, numer = 101, denom = 100) {
     const phi=n=>{let r=[1n,0n], q=n<0?[-1n,1n]:[0n,1n]; for(let i=0;i<Math.abs(n);++i) r=mul(r,q);return r;};
     const F=a=>scl(phi(a),5), S=b=>mul(phi(2*b),[-1n,2n]);
     const zero=[0n,0n],one=F(0),top=F(6);
-    const linear=[null,...Array.from({length:N+7},(_,i)=>i-N)];
-    const squared=[null,...Array.from({length:N+4},(_,i)=>i-N)];
+    const linear=[null,...Array.from({length:N+(extended?11:7)},(_,i)=>i-N)];
+    const squared=[null,...Array.from({length:N+(extended?8:4)},(_,i)=>i-N)];
     const key=x=>x.join(','), distinct=new Map, railsA=[],railsB=[];
     for(const a of linear) for(const b of squared) {
         if(a!==null && b!==null && a%3===0 && b%3===0) continue;
         const z=add(a===null?zero:F(a),b===null?zero:S(b));
         if(a===null) railsB.push(z);
         if(b===null) railsA.push(z);
-        if(cmp(z,one)<0||cmp(z,top)>0) continue;
+        if(!extended && (cmp(z,one)<0||cmp(z,top)>0)) continue;
         if(!distinct.has(key(z)))distinct.set(key(z),{z,expressions:[]});
         distinct.get(key(z)).expressions.push([a,b]);
     }
@@ -39,6 +39,7 @@ function spectrum(N = 40, numer = 101, denom = 100) {
         const g=gcd(gcd(u,v),d);
         return [u/g,v/g,d/g];
     };
+    if(extended) return {points,railsA,railsB,tailA,tailB,one,top,cmp,sub,add,scl};
     const records=[];
     for(let i=1;i<points.length;++i){
         const a=points[i-1],b=points[i];
