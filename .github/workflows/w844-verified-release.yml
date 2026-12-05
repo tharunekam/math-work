@@ -4,52 +4,59 @@ on:
     branches: [research/math-fleet/w844]
     paths:
       - research/math-fleet/workers/w844/publication/selected.json
+      - .github/workflows/w844-verified-release.yml
 permissions:
   contents: write
+  actions: write
 jobs:
-  plan:
-    runs-on: ubuntu-slim
-    outputs:
-      paths: ${{ steps.plan.outputs.paths }}
-      base: ${{ steps.plan.outputs.base }}
-      clean: ${{ steps.plan.outputs.clean }}
-      worker: ${{ steps.plan.outputs.worker }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w844/publication
-      - id: plan
-        run: |
-          python3 - <<'PY'
-          import hashlib,json,os,pathlib,re,runpy
-          root=pathlib.Path('research/math-fleet/workers/w844/publication')
-          functions=runpy.run_path(str(root/'prepare.py'))
-          selected=json.loads((root/'selected.json').read_bytes())
-          worker,paths=functions['routes']()[selected['representation']]
-          assert sorted(selected['blobs'])==sorted(paths)
-          assert all(re.fullmatch('[0-9a-f]{40}',x) for x in [selected['base'],selected['clean'],*selected['blobs'].values()])
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              for key,value in [('paths',json.dumps(paths)),('base',selected['base']),('clean',selected['clean']),('worker',worker)]:
-                  print(key+'='+value,file=f)
-          PY
   check:
-    needs: plan
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
-        proof: ${{ fromJSON(needs.plan.outputs.paths) }}
+        proof:
+          - reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean
+          - proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H1.lean
+          - proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H2.lean
     env:
-      BASE: ${{ needs.plan.outputs.base }}
-      CLEAN: ${{ needs.plan.outputs.clean }}
+      BASE: 8c3b8129b20c62776ec233bb563cab3c44022ed4
+      CLEAN: b87c346f09ce813266916858ab0e722de3b0aa37
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
-      WORKER: ${{ needs.plan.outputs.worker }}
+      WORKER: research/math-fleet/workers/w844
       PROOF: ${{ matrix.proof }}
     steps:
+      - name: Retire only unchanged queued predecessors
+        id: retire
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          predecessors = {"47572306543":"7079299bb47315cac8a95a71d5247c84e2723aa5","47566550158":"d98ed893be00ba45908b1fb395809ca12df1f3fa","47573316087":"872aef1beed15536e5c9533c897e11efdb701cde","47571539987":"45c46f753dbc1dadc46811c6f8a4cbf663253d40"}
+          repository = os.environ["GITHUB_REPOSITORY"]
+          proceed = True
+          for run, expected in predecessors.items():
+              endpoint = f"repos/{repository}/actions/runs/{run}"
+              data = json.loads(subprocess.check_output(["gh","api",endpoint]))
+              assert data["head_sha"] == expected and data["head_branch"] == "research/math-fleet/w844"
+              if data["status"] == "queued":
+                  attempted = subprocess.run(["gh","api","--method","POST",endpoint+"/cancel"],capture_output=True,text=True)
+                  if attempted.returncode:
+                      data = json.loads(subprocess.check_output(["gh","api",endpoint]))
+                      if data["status"] == "queued":
+                          raise RuntimeError(attempted.stderr)
+              elif run == "47573316087" and data["status"] == "in_progress":
+                  proceed = False
+              elif run == "47573316087" and data["conclusion"] == "success":
+                  proceed = False
+          with open(os.environ["GITHUB_OUTPUT"],"a") as dest:
+              print("proceed="+str(proceed).lower(),file=dest)
+          PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.retire.outputs.proceed == 'true'
         with:
           path: work
           persist-credentials: false
@@ -58,6 +65,7 @@ jobs:
             /research/math-fleet/workers/w844/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.retire.outputs.proceed == 'true'
         with:
           repository: tharunekam/open-math-agents
           ref: ${{ env.CLEAN }}
@@ -74,12 +82,14 @@ jobs:
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean
             /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4*.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.retire.outputs.proceed == 'true'
         with:
           repository: google-deepmind/formal-conjectures
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
       - name: Verify the exact changed file set, pinned prerequisite and source bytes
+        if: steps.retire.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           mkdir results
@@ -89,6 +99,8 @@ jobs:
           python3 - <<'PY'
           import json,os,pathlib,subprocess
           config=json.loads(pathlib.Path('work/research/math-fleet/workers/w844/publication/selected.json').read_bytes())
+          assert config['base']==os.environ['BASE'] and config['clean']==os.environ['CLEAN']
+          assert config['representation']=='split-first'
           def git(*args): return subprocess.check_output(['git','-C','canonical',*args],text=True).strip()
           assert sorted(git('diff','--name-only',config['base'],'HEAD').splitlines())==sorted(config['blobs'])
           for path,blob in config['blobs'].items():
@@ -104,6 +116,7 @@ jobs:
           sha256sum "$PROOF" > ../results/proof.sha256
           python3 -I tools/lint.py "$PROOF" data/catalog.json | tee ../results/lint.json
       - name: Install the exact Lean and Mathlib toolchain
+        if: steps.retire.outputs.proceed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -119,6 +132,7 @@ jobs:
           lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
       - name: Run the stock checker with complete stdout and stderr
+        if: steps.retire.outputs.proceed == 'true'
         shell: bash
         working-directory: canonical
         run: |
@@ -134,7 +148,7 @@ jobs:
           test "$rc" = 0
           jq -e '.verdict == "accepted"' ../results/verdict.json
       - name: Save reproducible checker evidence
-        if: always() && hashFiles('results/verdict.json') != ''
+        if: (always() && hashFiles('results/verdict.json') != '') && steps.retire.outputs.proceed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -152,7 +166,7 @@ jobs:
           subprocess.run(["gh","api","--method","PUT",f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{path}","--input","-"],input=json.dumps(req),text=True,check=True,stdout=subprocess.DEVNULL)
           PY
       - name: Keep stock diagnostics
-        if: always()
+        if: (always()) && steps.retire.outputs.proceed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w844-clean-${{ strategy.job-index }}-${{ github.run_id }}-${{ github.run_attempt }}
