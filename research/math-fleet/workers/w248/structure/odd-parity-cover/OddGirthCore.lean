@@ -34,7 +34,12 @@ theorem integral_recurrence (x : Mat) :
 
 theorem abs_choice (x y z : Int) (h : 119*y = x+z) :
     59*y.natAbs ≤ max x.natAbs z.natAbs := by
-  cases x <;> cases y <;> cases z <;> simp only [Int.natAbs] <;> omega
+  have l := Int.natAbs_add_le x z
+  rw [←h,Int.natAbs_mul] at l
+  change 119*y.natAbs ≤ x.natAbs+z.natAbs at l
+  have hx := Nat.le_max_left x.natAbs z.natAbs
+  have hz := Nat.le_max_right x.natAbs z.natAbs
+  omega
 
 /-- A nonzero middle entry in an integral recurrence forces exponential
 growth somewhere in an interval. The interval has length 2k+1. -/
