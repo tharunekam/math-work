@@ -1,97 +1,24 @@
-name: W116 all-author Git batch path census
+name: Retire duplicate W116 read-only census
 on:
   push:
     branches: [research/math-fleet/w242]
     paths: ['.github/workflows/w242-w116-git-index.yml']
 permissions:
-  contents: read
-  issues: read
-  pull-requests: read
+  actions: write
 jobs:
-  census:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 95
+  retire:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 2
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: f88d6039b83e5efe336e040339df22675bd82eff
-          path: publisher
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /tools/oma_publish.py
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
-          path: packet
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: lefttosolve2/open-math-agents
-          ref: 537ea1a3e423375a3ed295f35fcbedb8759e3049
-          path: upstream
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /tools/batch_lib.sh
-      - name: Run the production all-author Git diff index twice and read exact signed paths
-        working-directory: publisher
+      - name: Cancel only this branch's superseded preflight
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import datetime as dt
-          import json
-          import os
-          import subprocess
-          from pathlib import Path
-          from tools import oma_publish as publisher
-
-          root = Path(os.environ["GITHUB_WORKSPACE"])
-          out = root / "w116-git-result"
-          out.mkdir()
-          temp = root / "index-state"
-          temp.mkdir()
-          canonical = "537ea1a3e423375a3ed295f35fcbedb8759e3049"
-          assert publisher.git_text(root / "upstream", "rev-parse", "HEAD") == canonical
-          packet = json.loads((root/"packet/research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json").read_text())
-          paths = set(packet["exclusion_paths"])
-          assert len(paths) == 13 and len(packet["files"]) == 5
-          assert packet["fork_head"] == "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8"
-          result = dict(status="incomplete", packet="9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589",
-                fork_head=packet["fork_head"], fork_branch=packet["fork_branch"], mandatory_paths=sorted(paths),
-                publisher="f88d6039b83e5efe336e040339df22675bd82eff", upstream_helper=canonical, samples=[])
-          def save():
-              (out/"census.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
-          save()
-          for n in (1,2):
-              # A new reader requests the complete current prefix. It preserves
-              # the stock REST listing fallback if GraphQL is unavailable and
-              # reuses the Git objects already fetched for the preceding pass.
-              sampled = publisher.GitBatchPriority(root/"upstream",canonical,temp).open_paths({})
-              result["samples"].append(dict(time=publisher.timestamp(),distinct_paths=len(sampled),
-                                            overlap=sorted(paths & sampled)))
-              save()
-          branch = packet["fork_branch"]
-          repo = "lefttosolve2/open-math-agents"
-          exact = publisher.gh_json("--method","GET",f"repos/{repo}/pulls","-f","state=all","-f","base=main",
-                                    "-f",f"head=tharunekam:{branch}","-F","per_page=100")
-          assert isinstance(exact,list) and len(exact) < 100
-          fork = publisher.gh_json(f"repos/tharunekam/open-math-agents/git/ref/heads/{branch}")
-          assert fork["object"]["sha"] == packet["fork_head"]
-          pending = publisher.earlier_paths(paths,include_owner=True)
-          signed = publisher.site_earliest(paths)
-          result.update(status="occupied" if any(s["overlap"] for s in result["samples"]) or exact or pending or signed
-                        else "clear", exact_head_prs=[x["number"] for x in exact],
-                        pending=pending, signed=sorted(signed), completed=publisher.timestamp())
-          save()
-          print(json.dumps(result,sort_keys=True))
-          PY
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: w116-all-author-git-index-${{ github.run_id }}
-          path: w116-git-result/
-          if-no-files-found: error
-          retention-days: 14
+          run=47523784352
+          route="repos/tharunekam/math-work/actions/runs/$run"
+          result=$(gh api "$route")
+          jq -e '.head_sha == "0140a0d9a4bfd95f92528ddf60d5da72e32c080e" and .path == ".github/workflows/w242-w116-git-index.yml"' <<<"$result" >/dev/null
+          if jq -e '.status != "completed"' <<<"$result" >/dev/null; then
+            gh api --method POST "$route/cancel"
+          fi
