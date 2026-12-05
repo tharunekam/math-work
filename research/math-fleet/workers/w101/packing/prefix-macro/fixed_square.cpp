@@ -16,6 +16,52 @@ struct Search {
     vector<int> height;
     vector<Move> path;
 
+    int central = -1, margin = 0;
+
+    bool central_possible(int x, int y, int w, int h, unsigned remaining) const {
+        if (x < margin || y < margin || side-x-w < margin || side-y-h < margin) return false;
+        for (int direction=0; direction<2; ++direction) {
+            unsigned choices[4] = {};
+            for (unsigned i=0; i<tiles.size(); ++i) {
+                if (int(i)==central) continue;
+                for (int flip=0; flip<2; ++flip) {
+                    int a = flip ? tiles[i].h : tiles[i].w;
+                    int b = flip ? tiles[i].w : tiles[i].h;
+                    // A larger neighbor covers a whole central side and extends
+                    // strictly past precisely one endpoint. The extensions cycle.
+                    int dx[4] = {direction ? x+w-a : x, x+w,
+                                 direction ? x : x+w-a, x-a};
+                    int dy[4] = {y-b, direction ? y+h-b : y,
+                                 y+h, direction ? y : y+h-b};
+                    for (int face=0; face<4; ++face) {
+                        int cx=dx[face], cy=dy[face];
+                        if (cx<0 || cy<0 || cx+a>side || cy+b>side) continue;
+                        bool valid=false;
+                        if (remaining & (1u<<i)) {
+                            valid=std::all_of(height.begin()+cx,height.begin()+cx+a,
+                                              [cy](int v){return v<=cy;});
+                        } else {
+                            for (Move m:path) {
+                                if (m.label==tiles[i].label && m.x==cx && m.y==cy &&
+                                    m.w==a && m.h==b) { valid=true; break; }
+                            }
+                        }
+                        if (valid) choices[face] |= 1u<<i;
+                    }
+                }
+            }
+            // Hall's condition for four different neighbors.
+            bool possible=true;
+            for (unsigned f=1; f<16 && possible; ++f) {
+                unsigned labels=0;
+                for (int j=0;j<4;++j) if(f&(1u<<j)) labels |= choices[j];
+                if (__builtin_popcount(labels)<__builtin_popcount(f)) possible=false;
+            }
+            if (possible) return true;
+        }
+        return false;
+    }
+
     // 1 = witness, 0 = exhausted, -1 = budget reached.
     int run(unsigned mask) {
         if (++nodes > budget) return -1;
@@ -79,6 +125,20 @@ struct Search {
             vertical += height_demand[span];
             if (std::max(horizontal,vertical)>area_available) return 0;
         }
+        if (central>=0 && (mask & (1u<<central))) {
+            // Every central side has a larger neighbor between it and the board edge.
+            bool interior_fits=false;
+            Tile t=tiles[central];
+            for (int flip=0;flip<2 && !interior_fits;++flip) {
+                int w=flip?t.h:t.w,h=flip?t.w:t.h,span=0;
+                if (2*margin+h>side) continue;
+                for (int col=margin; col<side-margin; ++col) {
+                    if (height[col] <= side-margin-h) ++span; else span=0;
+                    if (span>=w) { interior_fits=true; break; }
+                }
+            }
+            if (!interior_fits) return 0;
+        }
         int x = std::find(height.begin(),height.end(),y)-height.begin();
         int end=x;
         while (end<side && height[end]==y) ++end;
@@ -91,6 +151,7 @@ struct Search {
                 if (flipped && w==h) continue;
                 if (x+w>end || y+h>side) continue;
                 if (path.empty() && w>h) continue; // transpose the whole board
+                if (int(i)==central && !central_possible(x,y,w,h,mask^bit)) continue;
                 path.push_back({t.label,x,y,w,h});
                 std::fill(height.begin()+x,height.begin()+x+w,y+h);
                 int result=run(mask^bit);
@@ -122,6 +183,17 @@ int main() {
         std::sort(s.tiles.begin(),s.tiles.end(),[](Tile a,Tile b){
             return a.w*a.h>b.w*b.h;
         });
+        if (count>=5) {
+            int c=count-1;
+            int smallest_other=side+1;
+            for (int i=0;i<count-1;++i) {
+                smallest_other=std::min(smallest_other,std::min(s.tiles[i].w,s.tiles[i].h));
+            }
+            if (std::max(s.tiles[c].w,s.tiles[c].h)<smallest_other) {
+                s.central=c;
+                s.margin=smallest_other;
+            }
+        }
         int result=s.run((1u<<count)-1);
         std::cout<<id<<" "<<result<<" "<<s.nodes;
         if (result==1) for (Move m:s.path) {
