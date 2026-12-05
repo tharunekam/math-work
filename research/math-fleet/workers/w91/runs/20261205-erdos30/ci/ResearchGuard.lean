@@ -137,6 +137,7 @@ import WeightedDilation
 import PublishedWeightedDilation
 import PrimePowerEnvelope
 import CyclicLagCrop
+import CyclicLagExclusion
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -661,3 +662,8 @@ import CyclicLagCrop
 #print axioms W91.CyclicLagCrop.successor_square
 #print axioms W91.CyclicLagCrop.two_sided_square
 #print axioms W91.CyclicLagCrop.deficit_excludes_order
+#print axioms W91.CyclicLagCrop.endpoint_le_iff
+#print axioms W91.CyclicLagCrop.of_modular_budget
+#print axioms W91.CyclicLagCrop.bose_endpoint_le_iff
+#print axioms W91.CyclicLagCrop.of_prime_power_budget
+#print axioms W91.CyclicLagCrop.excludes_through_floor
