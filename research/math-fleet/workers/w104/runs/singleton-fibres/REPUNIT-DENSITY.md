@@ -24,7 +24,7 @@ If s is odd, eligibility forces k odd, since the terms alternate modulo three. T
 
 ## Removing the dependence on the test field
 
-The multiplicative order of 2 modulo d divides sk. The odd part r of d−1 equals 1+2ˢ+⋯+2^((k−2)s), and divides 2^(s(k−1))−1. Finite critical inputs of (X+1)ᵈ+Xᵈ are 1/(w+1) for w≠1 of order dividing r, by differentiating. For r=1 there are none. Thus the finite critical values lie in GF(2^(s(k−1))). The substitution z=x²+x is étale and surjective over the algebraic closure, so this includes all finite critical values of the folded polynomial. The odd integer m divides k+1 and is coprime to s. It is therefore coprime to sk and to s(k−1). The selected nonbinary output on undoing the Frobenius rotation is unramified and its field degree m is coprime to ord_d(2). The singleton-fibre theorem gives the six inputs and its explicit bound. Here d≥7 automatically for the admissible parameters.
+The multiplicative order of 2 modulo d divides sk. The odd part r of d−1 equals 1+2ˢ+⋯+2^((k−2)s), and divides 2^(s(k−1))−1. Finite critical inputs of (X+1)ᵈ+Xᵈ are 1/(w+1) for w≠1 of order dividing r, by differentiating. For r=1 there are none. Thus the finite critical values lie in GF(2^(s(k−1))). The substitution z=x²+x is étale and surjective over the algebraic closure, so this includes all finite critical values of the folded polynomial. The odd integer m divides k+1 and is coprime to s. It is therefore coprime to sk and to s(k−1). The selected nonbinary output on undoing the Frobenius rotation is unramified and the chosen extension degree m is coprime to ord_d(2). The singleton-fibre theorem gives the six inputs and its explicit bound. Here d≥7 automatically for the admissible parameters.
 
 ## Counting the parameters
 
