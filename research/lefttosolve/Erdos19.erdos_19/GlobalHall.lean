@@ -56,7 +56,8 @@ theorem pair_lists_hall_from_disjoint {n : ℕ} (P H : Finset (Finset (Fin n)))
         have colors : (heavyColors H c x).card ≤ (H.filter fun a => x ∈ a).card := card_image_le
         have cap := heavy_pair_incidence P H pair large linear x
         omega
-      have cap := residual_list (heavyColors H c u) (heavyColors H c v) (budget u) (budget v)
+      have cap := residual_list (dx := 0) (dy := 0) (heavyColors H c u) (heavyColors H c v)
+        (budget u) (budget v)
       change 0 + 0 + 2 ≤ 2 * (pairList H c u v).card at cap
       have inc := card_le_card (included A ha)
       rw [eq, supportList_pair] at inc
