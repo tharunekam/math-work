@@ -22,3 +22,5 @@ c++ -O3 -std=c++17 wide-search.cpp -o /tmp/a087597-wide-search
 ~~~
 
 The compact certificates include the center and actual inclusive discovery interval. [Exact witness records](hits.json) · [Independent integer verifier](verify.py)
+
+The later focused searches extended the repdigit-five center near 333 billion to radius 1.5 billion and tested radius one billion around 1333333333332 and 3333333333332. They found no additional members in those selected windows. Across all 44 disjoint component intervals, 12,500,000,014 indices were tested. The two 23-digit examples above are both larger than Sean A. Irvine's published 23-digit minimum, 11761708997091308611476. The 22-digit example found in the separate W125 contiguous search matches his published 22-digit minimum exactly. [All interval results](coverage.json) · [Authenticated OEIS comparison](OEIS_COMPARISON.md)
