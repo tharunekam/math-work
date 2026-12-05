@@ -163,9 +163,9 @@ def check_helpers(request, source_dir, upstream, formal, out):
     summary = {"mode": "helpers", "verified_exports": names, "compiled_modules": imports,
                "failed_modules": failures}
     (out / "helper-results.json").write_text(json.dumps(summary, indent=2) + "\n")
-    require(not failures, f"{len(failures)} helper modules failed; see helper-results.json and per-module diagnostics")
     if request.get("archive_oleans"):
         archive_oleans(shutil.which("lean"), formal / ".lake/build/lib/lean", imports, out)
+    require(not failures, f"{len(failures)} helper modules failed; see helper-results.json and per-module diagnostics")
     return summary
 
 
