@@ -1,0 +1,26 @@
+name: Index immutable mathematical submission paths
+on:
+  push:
+    branches: [research/math-fleet/w119]
+    paths:
+      - 'research/math-fleet/workers/w119/path-index/**'
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w119/path-index
+          persist-credentials: false
+      - name: Read immutable archives and index actual path and blob pairs
+        run: python research/math-fleet/workers/w119/path-index/build.py
+      - name: Keep the searchable SQLite index and the exact family extracts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: actual-open-head-path-inventory
+          path: results/
+          if-no-files-found: error
+          compression-level: 6
