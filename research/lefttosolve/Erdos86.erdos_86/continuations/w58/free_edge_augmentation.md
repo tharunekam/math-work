@@ -1,43 +1,47 @@
-# How much a face can gain from individually addable edges
+# Sharp simultaneous free-edge augmentation and a restriction bound
 
-For a square-free $H\subseteq Q_n$, call a missing edge free when its addition alone preserves square-freeness. Write $U$ for their set. For $n\ge4$ one can retain every edge of $H$ and add at least $\lceil |U|/n\rceil$ edges from $U$. There are graphs with half the cube edges free for which every such extension adds at most $2|U|/n$. Thus the worst-case order of simultaneous addability is $1/n$ even when a positive fraction of all edges are individually addable.
+Call a missing edge of a square-free cube graph $H$ *free* if adding it alone preserves square-freeness. Let $U$ be the free edges. In every dimension $n\ge1$, one can retain $H$ and add at least $\lceil |U|/n\rceil$ edges from $U$. The fraction $1/n$ is optimal in each dimension. The same fraction of any nonnegative weight on $U$ is attainable.
 
-## A matching meeting every square at most once
+## An $n$-color partition
 
-Two disjoint perfect matchings of $Q_4$, each meeting each square at most once, are listed below. Vertex labels are four-bit integers with bit zero the least significant.
+Consider every square whose missing sides are all in $U$. It has at least two missing sides. Choose any two, and join them in an auxiliary graph with vertex set $U$. Each free edge belongs to at most $n-1$ squares, so the auxiliary graph has maximum degree at most $n-1$ and admits a greedy proper $n$-coloring. All free edges in any one color class can be added together. A square that could become full has a chosen pair in different classes. The heaviest class proves the weighted bound.
 
-| Matching | Edges |
-| --- | --- |
-| $A$ | $(0,1),\ (14,15),\ (5,7),\ (8,10),\ (2,6),\ (9,13),\ (3,11),\ (4,12)$ |
-| $B$ | $(4,5),\ (10,11),\ (0,2),\ (13,15),\ (3,7),\ (8,12),\ (1,9),\ (6,14)$ |
+The coloring may depend on $H$. The classical stronger host coloring with all squares rainbow exists in dimension four and all dimensions above five. Faudree, Gyárfás, Lesniak and Schelp ruled out a rainbow five-coloring of the five-cube. The auxiliary graph only imposes the pairs needed for the given $H$. [Balogh, Delcourt, Lidický and Palmer, introduction and §3](https://kam.mff.cuni.cz/~bernard/pub/rainbowC4.pdf)
 
-Perpendicular edges of a matching cannot share a square. The two edges in each direction in either row have lower endpoints differing in more than one bit, so the parallel case also holds.
+For sharpness fix a vertex $x$. Keep every edge from distance one to distance two from $x$. No square is present, since a square spans two consecutive interfaces between distance levels. Greedily add permissible edges outside the star of $x$ until none remain. All $n$ star edges stay free, since a square containing one would also need another at $x$. Every other missing edge is blocked. Adding any two star edges completes their square with the two initial edges. Thus $|U|=n$ and the largest augmentation has size one, including dimension one with an initially empty interface.
 
-In $Q_n$, use $A$ or $B$ on each four-dimensional layer according to parity of the other $n-4$ bits. The layers are individually matched. A square with one layer direction and one external direction can contain two matching edges only if the two layers selected the same base edge, impossible by disjointness. A square using two external directions contains none. This produces a perfect matching $M$ meeting each square at most once. A uniform cube isometry sends any fixed edge into $M$ with probability $1/n$. For every isometric copy, the free edges it selects can all be added together, since each square gets at most one edge and each proposed addition is individually permitted. Averaging proves the claim, including the same bound $1/n$ on the fraction of total nonnegative weight of free edges that can be added.
+## Restricting the complete detour spectrum
 
-## Exact dimensional restriction bound
-
-Let $P_n$ be the maximum square-free edge density in $Q_n$. For any square-free $H\subseteq Q_n$, let $p(H)$ be its density and $t_s(H)$ the fraction of all cube edges missing with exactly $s$ three-edge detours. For $4\le m\le n$,
+Write $P_n$ for the maximum square-free edge density, $p(H)$ for the density of $H$, and $t_s(H)$ for the fraction of all cube edges missing with exactly $s$ three-edge detours. Then, for $1\le m\le n$,
 $$
- P_m-p(H)\ \ge\ \frac1m \sum_{s=0}^{n-1} t_s(H)
+ P_m-p(H)\ \ge\ \frac1m\sum_{s=0}^{n-1}t_s(H)
  \frac{\binom{n-1-s}{m-1}}{\binom{n-1}{m-1}} .
 $$
-Use the zero convention for binomial coefficients with the lower index larger than the upper. In a uniformly sampled coordinate $m$-face the expected retained density is $p(H)$. Conditional on including a given missing edge, the other $m-1$ free directions form a uniform subset of the other $n-1$ directions. The edge is individually addable on this face precisely when those directions avoid every one of its $s$ detour axes. Apply the matching extension inside each face and take expectations. This also applies to actual maximizers by setting $p(H)=P_n$.
+An out-of-range binomial coefficient is zero. The expected retained density on a uniform coordinate $m$-face is $p(H)$. Conditional on containing a given missing edge, the other $m-1$ free axes form a uniform subset of the other $n-1$ axes. The edge becomes free precisely when this subset avoids all its detour axes. Apply the color-partition bound on each face and average.
 
-## An exact obstruction using alternating Hamming layers
+## Adjacent pairs among missing edges with few detours
 
-Take all cube edges whose lower endpoint has even Hamming weight. For $n\ge2$ this gives exactly $n2^{n-2}$ retained edges, by the binomial theorem on the other $n-1$ bits. Each square has exactly two retained sides, meeting at the lowest or highest corner. Every missing edge is individually addable.
-
-The missing interfaces join levels $k,k+1$ for odd $k<n$. Adding edges preserves square-freeness exactly when the added edges on every such interface form a matching. In fact, two added edges at a common lower or upper endpoint complete the square with the other two sides already retained. Conversely, every potential square uses two added edges on the same interface at a common endpoint. Thus the exact maximum number of added edges is
+Fix any set $T$ of missing edges. For $n\ge2$, let $a(T)$ be the fraction of all two-faces having exactly two absent sides, adjacent to one another and both in $T$. Put $\theta_m(T)$ equal to the expected fraction of all edges of a random $m$-face that belong to $T$ and are free there. It is given by the same binomial transform, with $t_s$ restricted to $T$. Then for $2\le m\le n$,
 $$
- A_n=\sum_{\substack{k<n\\k\ {\rm odd}}}\min\left\{\binom nk,\binom n{k+1}\right\}.
+ P_m-p(H)\ \ge\ \frac12\theta_m(T)-\frac{m-1}{16}a(T).
 $$
-The inclusion graph of two consecutive levels is biregular. Counting edges from any subset of the smaller level gives Hall's condition for a matching saturating that level. Such matchings can be chosen separately on all the disjoint interfaces.
 
-Since the matched vertices are disjoint, $A_n\le2^{n-1}=2|U|/n$. Moreover $A_n=(1-O(n^{-1/2}))2^{n-1}$. Indeed, the paired layers account for all but at most two vertices and the sum of the absolute successive binomial differences is at most twice the central binomial coefficient. In any maximizing extension, every remaining vacancy has exactly one or two three-edge detours. Each incident matching edge on its missing interface gives a distinct detour. At least one exists because its endpoint on the smaller level is matched, and there is at most one at either endpoint. This yields saturated graphs of density $1/2+(1-O(n^{-1/2}))/n$ whose entire missing edge set has bounded detour multiplicity.
+To prove this, work on the randomly chosen face, identified with a cube on $m$ coordinates. In direction $i$, take as candidates the free members of $T$ selected by one parity class of the other $m-1$ bits, with the phase chosen uniformly and independently for each direction. Each candidate is selected with probability $1/2$. On every square the selectors pick exactly one edge from each parallel pair. Thus any new full square has exactly two previously missing sides, adjacent and both selected. On such a square selection of the two missing sides has probability $1/4$ by phase independence. Remove one selected edge per full square. Counting all potential defects and using the ratio $(m-1)/4$ of squares to edges gives the bound. If $a(T)=0$ the correction is zero.
 
-The example rules out a dimension-independent positive augmentation fraction for arbitrary restrictions with many free holes. The result leaves open stronger bounds using the excess density or special restrictions of global maximizers.
+Here is a cofinal consequence for every sequence of square-free $H_n$ with $p(H_n)\to P_*=\lim_nP_n$. Suppose all $e\in T_n$ have at most $\eta_n n$ detours with $\eta_n\to0$ and $|T_n|/(n2^{n-1})\ge c>0$. Then $\liminf_n a(T_n)>0$. Indeed, if $a(T_n)\to0$ along a subsequence, choose $m_n\to\infty$ so slowly that $m_n\eta_n\to0$ and $m_n a(T_n)\to0$. Conditional on a selected marked edge, the probability of keeping one of its witness axes is at most $(m_n-1)\eta_n n/(n-1)$. The right-hand side tends to at least $c/2$ whereas the left-hand side tends to zero.
+
+In particular, in the graph joining two low-detour vacancies whenever they are the adjacent missing sides of a two-edge square, every independent subset has $o(n2^{n-1})$ members. If the low-detour set has positive edge density, its chromatic number diverges. The positive lower bound for $a(T_n)$ also holds for every positive-density subset of that set. This applies to the low-detour alternative in *saturated_signed_squares.md*. It leaves open whether global extremizers above the half threshold can realize these many adjacent conflicts.
+
+## A dense obstruction and exact rank-layer extension
+
+Keep all edges whose lower endpoint has even Hamming weight. For $n\ge2$ there are $n2^{n-2}$ retained edges, by the binomial theorem on the other $n-1$ bits. Each square has exactly two retained sides, meeting at its lowest or highest corner. All missing edges are free. On every odd interface of consecutive levels $k,k+1$, the added edges must form a matching, and these conditions suffice. Two added edges at a common endpoint close their square with the two other sides already retained. Conversely every potential square has precisely such a pair at one interface.
+
+The inclusion graph of consecutive levels is biregular. Counting edges from any subset of its smaller level gives Hall's condition for a matching saturating that level. The odd interfaces are disjoint, so the exact number of edges one can add is
+$$
+ A_n=\sum_{\substack{k<n\\ k\ {\rm odd}}}\min\left\{\binom nk,\binom n{k+1}\right\}.
+$$
+Thus $A_n\le2^{n-1}=2|U|/n$, and $A_n=(1-O(n^{-1/2}))2^{n-1}$. The paired levels account for all but at most two vertices, and the sum of the absolute jumps in the sequence of binomial coefficients is at most twice its maximum. In a maximizing extension every remaining missing edge has one or two detours. Each comes from a matching edge at one endpoint, and the smaller level is saturated. This produces saturated graphs of density $1/2+(1-O(n^{-1/2}))/n$ in which every vacancy has bounded detour multiplicity.
 
 ## Verification
 
-Run `node free_edge_augmentation.js` and compare stdout with `free_edge_augmentation.json`. The replay verifies every vertex and square in the product matchings, constructs the alternating-layer extensions by bipartite matching, counts the detours of every remaining vacancy, and counts conditional free edges directly over coordinate faces. These are graph-theoretic results and finite replays. No unrestricted solution is claimed.
+Run `node free_edge_augmentation.js` and compare stdout with `free_edge_augmentation.json`. The checker constructs the color partition, tests the star example and rank-layer matchings, counts every remaining vacancy's detours, and enumerates coordinate faces to check their free-edge counts. A separate exact test of the parity-selector repair inequality uses every square-free graph and every missing-edge marking through the three-cube. Earlier revisions include the alternative explicit perfect-matching proof in dimensions at least four. The unrestricted root remains open.

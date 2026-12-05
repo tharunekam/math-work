@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## Sharp simultaneous augmentation and marked adjacent conflicts
+
+A greedy coloring proves the sharp 1/n guarantee in all dimensions, attaining equality on a single isolated star. The parity repair strengthens random-face augmentation when adjacent-two conflicts are scarce. On any density-maximizing sequence, every positive-density set of sublinear-detour vacancies must itself have positive density of adjacent conflicts. The finite replay tested 494,944 marked square-free Q3 graphs and 989,888 marked restriction inequalities. See `free_edge_augmentation.md`, `.js`, and `.json`.
+
 ## Free-edge augmentation under random face restrictions
 
 A weighted matching construction gives simultaneous augmentation by at least 1/m of all free edges in Q_m (m≥4). The resulting binomial-transform inequality applies to the complete detour multiplicity distribution of every square-free graph. Alternating Hamming layers show that uniformly improving the order 1/m is impossible, and extend to saturated graphs in which every vacancy has just one or two detours. See `free_edge_augmentation.md` and the computation in `free_edge_augmentation.js` and `.json`.

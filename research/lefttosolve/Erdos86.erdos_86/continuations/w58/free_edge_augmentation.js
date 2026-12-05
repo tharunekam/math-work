@@ -29,19 +29,6 @@ function cube(n) {
   }
   return {n,size,edges,id,faces,incident};
 }
-const A=[[0,1],[14,15],[5,7],[8,10],[2,6],[9,13],[3,11],[4,12]];
-const B=[[4,5],[10,11],[0,2],[13,15],[3,7],[8,12],[1,9],[6,14]];
-function matching(c) {
-  const M=c.edges.map(()=>false), D=new Uint16Array(c.size);
-  for(let w=0;w<c.size/16;++w) for(const [x,y] of pop(w)%2?B:A) {
-    const i=Math.log2(x^y),a=x+16*w,b=y+16*w;
-    verify(Number.isInteger(i),'base cube edge');
-    M[c.id(a,i)]=true; ++D[a]; ++D[b];
-  }
-  verify(D.every(d=>d===1),'perfect product matching');
-  for(const f of c.faces) verify(f.filter(e=>M[e]).length<=1,'two matching sides on a square');
-  return M;
-}
 function detours(c,H,e) {
   return c.incident[e].filter(f=>f.every(j=>j===e||H[j]));
 }
@@ -105,28 +92,81 @@ function greedy(c,phase) {
   for(const e of order.slice(0,Math.floor(order.length*.7))) if(!detours(c,H,e).length)H[e]=true;
   return H;
 }
-function additions(c,H,M) {
-  const U=c.edges.map((_,e)=>!H[e] && !detours(c,H,e).length),G=H.map((yes,e)=>yes || (U[e]&&M[e]));
-  verify(c.faces.every(f=>!f.every(e=>G[e])),'simultaneous additions');
-  return G.filter((v,e)=>v&&!H[e]).length;
+function sharpStar(c){
+  const H=c.edges.map(([x])=>pop(x)===1);
+  for(let e=0;e<H.length;++e)if(!H[e]&&c.edges[e][0]!==0&&!detours(c,H,e).length)H[e]=true;
+  const U=c.edges.map((_,e)=>e).filter(e=>!H[e]&&!detours(c,H,e).length);
+  verify(U.length===c.n&&U.every(e=>c.edges[e][0]===0),'sharp star support');
+  for(let i=0;i<U.length;++i)for(const q of U.slice(i+1)){
+    const p=U[i];
+    verify(c.incident[p].some(f=>f.includes(q)&&f.every(e=>H[e]||e===p||e===q)),'star pair conflict');
+  }
+  return {free:U.length,maximumGain:1};
+}
+
+// Select a pair in each square that could become complete.
+function partition(c,H) {
+  const free=c.edges.map((_,e)=>!H[e]&&!detours(c,H,e).length);
+  const conflict=c.edges.map(()=>new Set()), color=new Int16Array(H.length).fill(-1);
+  for(const f of c.faces) {
+    const holes=f.filter(e=>!H[e]);
+    verify(holes.length>0,'original square');
+    if(!holes.every(e=>free[e]))continue;
+    verify(holes.length>=2,'two free sides required');
+    const [a,b]=holes;conflict[a].add(b);conflict[b].add(a);
+  }
+  let count=0;
+  for(let e=0;e<H.length;++e) if(free[e]) {
+    ++count;
+    verify(conflict[e].size<=c.n-1,'square degree bound');
+    const used=new Set([...conflict[e]].map(q=>color[q]));
+    let i=0;while(used.has(i))++i;verify(i<c.n,'color range');color[e]=i;
+  }
+  for(let i=0;i<c.n;++i)verify(c.faces.every(f=>!f.every(e=>H[e]||color[e]===i)),'joint augmentation');
+  return count;
+}
+function markedSmall(n) {
+  const c=cube(n),N=c.edges.length,all=(1<<N)-1,fc=c.faces.map(f=>f.reduce((s,e)=>s|(1<<e),0));
+  let graphs=0,markings=0,restrictions=0,freeIncidences=0,selectorTrials=0;
+  const phases=Array.from({length:1<<n},(_,s)=>c.edges.reduce((a,[x,y,i],e)=>
+    ((pop(x)%2)===((s>>i)&1))?a|(1<<e):a,0));
+  for(let h=0;h<=all;++h) {
+    if(fc.some(f=>(h&f)===f))continue;
+    ++graphs;const H=c.edges.map((_,e)=>Boolean(h&(1<<e))),U=H.reduce((a,has,e)=>
+      !has&&!detours(c,H,e).length?a|(1<<e):a,0);
+    freeIncidences+=partition(c,H);
+    const ds=c.edges.map((_,e)=>H[e]?0:detours(c,H,e).length),missing=all^h;
+    const pairs=c.faces.map((f,k)=>{
+      const q=f.filter(e=>!H[e]);
+      return q.length===2&&c.edges[q[0]][2]!==c.edges[q[1]][2]?(fc[k]&missing):0;
+    }).filter(Boolean);
+    for(let T=missing;;T=(T-1)&missing) {
+      ++markings;
+      const A=pairs.filter(q=>(T&q)===q).length;
+      let sumKept=0;
+      for(const M of phases) {
+        let add=U&T&M;
+        for(const f of fc)if(((h|add)&f)===f){const old=add&f;add^=old&(-old);}
+        verify(fc.every(f=>((h|add)&f)!==f),'repair phase');
+        sumKept+=pop(add);++selectorTrials;
+      }
+      verify(4*sumKept>=phases.length*(2*pop(U&T)-A),'expected selector lower bound');
+      for(let m=2;m<=n;++m){
+        const ex=m===2?3:9, faceCount=choose(n,m)*(1<<(n-m));
+        const thetaNum=ds.reduce((a,d,e)=>a+((T&(1<<e))?choose(n-1-d,m-1):0),0);
+        verify(4*(faceCount*ex-pop(h)*choose(n-1,m-1))>=2*thetaNum-A*choose(n-2,m-2),'marked restriction inequality');
+        ++restrictions;
+      }
+      if(!T)break;
+    }
+  }
+  return {n,graphs,freeIncidences,markings,selectorTrials,restrictions};
 }
 const report=[];
 for(let n=2;n<=9;++n){
-  const c=cube(n), {H,G,rank}=rankExtension(c);
-  const row={n,rank};
-  if(n>=4){
-    const M=matching(c);
-    row.squareChecks=c.faces.length;
-    row.addedOnSample=Array.from({length:16},(_,t)=>additions(c,greedy(c,197+t),M)).reduce((a,b)=>a+b,0);
-    if(n===4){
-      // The base matching has exactly two of eight edges in each direction.
-      // Its 16 translations witness the exact weighted lower bound individually
-      // for every edge indicator, hence by linearity for all nonnegative weights.
-      const counts=c.edges.map(([u,v,i])=>Array.from({length:16},(_,x)=>M[c.id(u^x,i)]?1:0).reduce((a,b)=>a+b,0));
-      verify(counts.every(a=>a===4),'per-edge inclusion probability');
-    }
-  }
-  if(n<=6)row.conditional=[H,G,greedy(c,831)].map(h=>faceCounts(c,h));
+  const c=cube(n),{H,G,rank}=rankExtension(c),sample=greedy(c,831);
+  const row={n,rank,star:sharpStar(c),partitionFree:[H,G,sample].map(h=>partition(c,h))};
+  if(n<=6)row.conditional=[H,G,sample].map(h=>faceCounts(c,h));
   report.push(row);
 }
-console.log(JSON.stringify(report,null,2));
+console.log(JSON.stringify({dimensions:report,marked:[1,2,3].map(markedSmall),oneDimensionalStar:sharpStar(cube(1))},null,2));
