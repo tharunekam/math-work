@@ -1,0 +1,103 @@
+name: W104 A401119 nested H1 after both reduction landings
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-official-reduction-nested-landed.yml'
+      - 'research/math-fleet/workers/w104/runs/official-reduction-nested-landed/**'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out exact W104 candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/official-reduction-held
+            research/math-fleet/workers/w104/runs/official-reduction-nested-landed
+            research/math-fleet/workers/w104/runs/official-reduction-steps
+            research/math-fleet/workers/w104/runs/h4-minpoly-diagnostic/inputs
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - name: Check out immutable proof source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 939bcd2e67111ece2a87350471a6c3ae4055ab8f
+          path: pinned-nested-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w104/runs/h4-minpoly-diagnostic/inputs/StandalonePositive.lean
+      - name: Check out upstream checker and canonical prerequisite
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a401119.lean
+            /reductions/oeis-a401119.R1.lean
+            /reductions/oeis-a401119.R1.H4.R1.lean
+      - name: Bind the live upstream commit, parent and formal-conjectures pin
+        id: upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd checker
+          current_commit=$(git rev-parse HEAD)
+          parent_blob=$(git rev-parse HEAD:reductions/oeis-a401119.R1.lean)
+          [[ "$parent_blob" == fca9c3e9901d6656f5808efe1e2b0d30591d28d9 ]]
+          nested_blob=$(git rev-parse HEAD:reductions/oeis-a401119.R1.H4.R1.lean)
+          [[ "$nested_blob" == 9edc65d4499eb62e1b88d041ca71959e2ab76223 ]]
+          formal_commit=$(python3 -c 'import json; print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          [[ "$formal_commit" =~ ^[a-f0-9]{40}$ ]]
+          echo "head=$current_commit" >> "$GITHUB_OUTPUT"
+          echo "formal=$formal_commit" >> "$GITHUB_OUTPUT"
+      - name: Check out the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.upstream.outputs.formal }}
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and download Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/bootstrap"
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          df -h . >"$GITHUB_WORKSPACE/bootstrap/disk-before-cache.log"
+          lake exe cache get >"$GITHUB_WORKSPACE/bootstrap/cache.log" 2>&1
+          df -h . >"$GITHUB_WORKSPACE/bootstrap/disk-after-cache.log"
+      - name: Check nested H1 with canonical root and nested reductions
+        shell: bash
+        env:
+          CHECKER_HEAD: ${{ steps.upstream.outputs.head }}
+        run: |
+          set -euo pipefail
+          runs="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs"
+          python3 -I "$runs/official-reduction-nested-landed/verify-landed-children.py" --nested --canonical-commit "$CHECKER_HEAD" --checker checker --formal formal --manifest "$runs/official-reduction-held/after-landing/DEPENDENTS.json" --evidence-root "$GITHUB_WORKSPACE/pinned-nested-source" --results results
+      - name: Preserve exact egress-independent checker receipt and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-official-reduction-nested-landed-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/
+            bootstrap/

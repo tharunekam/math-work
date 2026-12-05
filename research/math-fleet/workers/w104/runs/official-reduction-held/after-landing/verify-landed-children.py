@@ -30,6 +30,7 @@ def main():
     p.add_argument('--manifest', required=True, type=Path)
     p.add_argument('--evidence-root', required=True, type=Path)
     p.add_argument('--results', required=True, type=Path)
+    p.add_argument('--nested', action='store_true', help='verify H4.R1.H1 against both canonical reductions')
     args = p.parse_args()
     checker, formal, results = (path.resolve() for path in (args.checker, args.formal, args.results))
     results.mkdir(parents=True, exist_ok=True)
@@ -43,16 +44,30 @@ def main():
         origin = git(checker, 'remote', 'get-url', 'origin').removesuffix('.git')
         require(origin == 'https://github.com/lefttosolve2/open-math-agents', 'wrong canonical origin')
         held = json.loads(args.manifest.read_bytes())
-        parent = held['prerequisite']
-        require(parent['path'] == 'reductions/oeis-a401119.R1.lean', 'wrong parent')
-        tracked = git(checker, 'ls-tree', 'HEAD', '--', parent['path']).split()
-        require(len(tracked) == 4 and tracked[2] == parent['git_blob'], 'parent absent from upstream or different blob')
-        require(digest(checker / parent['path']) == parent['sha256'], 'canonical parent bytes differ')
-        report.update(canonical_prerequisite_landed=True, parent_blob=parent['git_blob'], parent_sha256=parent['sha256'])
-        children = held['children']
-        expected = {f'proofs/oeis-a401119.R1.H{k}.lean' for k in range(1, 4)}
-        expected.add('reductions/oeis-a401119.R1.H4.R1.lean')
-        require(len(children) == 4 and {row['path'] for row in children} == expected, 'unexpected set of direct dependents')
+        nested = held['separate_prerequisite']
+        parents = nested['canonical_parents'] if args.nested else [held['prerequisite']]
+        parent = parents[-1]
+        expected_parents = ['reductions/oeis-a401119.R1.lean']
+        if args.nested:
+            expected_parents.append('reductions/oeis-a401119.R1.H4.R1.lean')
+        require([entry['path'] for entry in parents] == expected_parents, 'wrong canonical ancestry')
+        ancestors = {}
+        for ancestor in parents:
+            path = ancestor['path']
+            tracked = git(checker, 'ls-tree', 'HEAD', '--', path).split()
+            require(len(tracked) == 4 and tracked[2] == ancestor['git_blob'], 'canonical ancestor absent or different: ' + path)
+            require(digest(checker / path) == ancestor['sha256'], 'canonical ancestor bytes differ: ' + path)
+            ancestors[path] = ancestor['git_blob']
+        report.update(canonical_prerequisite_landed=True, canonical_ancestors=ancestors,
+                      parent_blob=parent['git_blob'], parent_sha256=parent['sha256'])
+        if args.nested:
+            children = [nested]
+            expected = {'proofs/oeis-a401119.R1.H4.R1.H1.lean'}
+        else:
+            children = held['children']
+            expected = {f'proofs/oeis-a401119.R1.H{k}.lean' for k in range(1, 4)}
+            expected.add('reductions/oeis-a401119.R1.H4.R1.lean')
+        require(len(children) == len(expected) and {row['path'] for row in children} == expected, 'unexpected dependent proofs')
         paths = [row['path'] for row in children]
         occupied = {line.partition('\t')[2] for line in git(checker, 'ls-tree', 'HEAD', '--', *paths).splitlines()}
         report['already_occupied'] = sorted(occupied)
@@ -64,6 +79,19 @@ def main():
         report.update(formal=formal_commit, toolchain=(formal / 'lean-toolchain').read_text().strip())
         env = {k: v for k, v in os.environ.items() if not k.startswith(('OMA_', 'GH_', 'GITHUB_', 'ACTIONS_'))}
         env['OMA_FC'] = str(formal)
+        if args.nested:
+            folder = results / 'ancestry'
+            folder.mkdir()
+            for ancestor in parents:
+                path = ancestor['path']
+                prefix = folder / Path(path).stem
+                verdict = folder / (prefix.name + '.json')
+                with (folder / (prefix.name + '.stdout')).open('wb') as out, (folder / (prefix.name + '.stderr')).open('wb') as err:
+                    rc = subprocess.run(['bash', 'tools/check.sh', path, str(verdict)], cwd=checker, env=env,
+                                        stdout=out, stderr=err).returncode
+                raw = json.loads(verdict.read_bytes())
+                require(rc == 0 and raw.get('ok') is True and raw.get('file') == path and raw.get('verdict') == 'accepted',
+                        'canonical ancestor failed the current official checker: ' + path)
         for row in children:
             rel = row['path']
             if rel in occupied:
@@ -89,8 +117,11 @@ def main():
             except (OSError, ValueError):
                 raw, verdict_hash = {}, None
             intact = digest(target) == row['source_sha256']
-            parent_staged = formal / 'OMAReductions/R_oeis_a401119_R1.lean'
-            parent_intact = parent_staged.is_file() and digest(parent_staged) == parent['sha256']
+            parent_intact = True
+            for ancestor in parents:
+                canonical_stem = Path(ancestor['path']).stem.replace('-', '_').replace('.', '_')
+                staged = formal / 'OMAReductions' / ('R_' + canonical_stem + '.lean')
+                parent_intact = parent_intact and staged.is_file() and digest(staged) == ancestor['sha256']
             ok = rc == 0 and intact and parent_intact and all(raw.get(k) == v for k, v in expected_verdict.items())
             report['children'].append({'file': rel, 'source_sha256': digest(target), 'raw_sha256': verdict_hash,
                                        'command': command, 'exit_code': rc, 'accepted': ok,

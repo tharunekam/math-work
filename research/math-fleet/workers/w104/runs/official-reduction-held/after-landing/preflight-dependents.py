@@ -47,10 +47,14 @@ def main():
     p.add_argument('--held', type=Path, required=True)
     p.add_argument('--upstream', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--nested', action='store_true', help='check the later leaf needing both canonical reductions')
     args = p.parse_args()
     held = json.loads(args.held.read_bytes())
-    parent = held['prerequisite']
-    children = [row['path'] for row in held['children']]
+    nested = held['separate_prerequisite']
+    parents = nested['canonical_parents'] if args.nested else [held['prerequisite']]
+    parent = parents[-1]
+    source_rows = [nested] if args.nested else held['children']
+    children = [row['path'] for row in source_rows]
     solved_root = 'proofs/oeis-a401119.lean'
     solved_h4 = 'proofs/oeis-a401119.R1.H4.lean'
     targets = children + [solved_root, solved_h4]
@@ -61,13 +65,17 @@ def main():
     git('fetch','--quiet','--depth','1','--no-tags','--filter=tree:0','origin','refs/heads/main')
     head = git('rev-parse', 'FETCH_HEAD').decode().strip()
     files = {}
-    for line in git('ls-tree', head, '--', parent['path'], *targets).decode().splitlines():
+    for line in git('ls-tree', head, '--', *[p['path'] for p in parents], *targets).decode().splitlines():
         details,path=line.split('\t',1); files[path]=details.split()[2]
-    parent_ok = files.get(parent['path']) == parent['git_blob']
-    if parent_ok:
-        sha=hashlib.sha256(git('show',head+':'+parent['path'])).hexdigest()
-        if sha != parent['sha256']:
-            raise ValueError('canonical parent content differs from expected SHA256')
+    verified_ancestors = {}
+    for ancestor in parents:
+        path = ancestor['path']
+        if files.get(path) == ancestor['git_blob']:
+            sha = hashlib.sha256(git('show', head + ':' + path)).hexdigest()
+            if sha != ancestor['sha256']:
+                raise ValueError('canonical ancestor content differs: ' + path)
+            verified_ancestors[path] = ancestor['git_blob']
+    parent_ok = len(verified_ancestors) == len(parents)
     now = datetime.datetime.now(datetime.timezone.utc)
     query = {'view':'earliest','paths':','.join(targets),'t':str(int(now.timestamp()))}
     with ThreadPoolExecutor(3) as pool:
@@ -87,15 +95,15 @@ def main():
         if path in own:reasons.append({'own_prs':own[path]})
         return reasons
     checked=[]
-    for row in held['children']:
+    for row in source_rows:
         path=row['path'];issues=conflicts(path)
         if files.get(solved_root):issues.append({'root_solved':files[solved_root]})
-        if row['slot']=='H4.R1' and conflicts(solved_h4):issues.append({'direct_H4_proof':conflicts(solved_h4)})
+        if row['slot'] in {'H4.R1', 'H4.R1.H1'} and conflicts(solved_h4):issues.append({'direct_H4_proof':conflicts(solved_h4)})
         checked.append({'slot':row['slot'],'path':path,'issues':issues,'eligible':parent_ok and not issues})
     record={'checked_at':now.isoformat(),'upstream_commit':head,'parent_path':parent['path'],'parent_blob':files.get(parent['path']),
-            'parent_verified':parent_ok,'pending':pending,'signed_queue':queue,'owner_prs_surveyed':bool(own_future),'slots':checked}
+            'parent_verified':parent_ok,'verified_ancestors':verified_ancestors,'pending':pending,'signed_queue':queue,'owner_prs_surveyed':bool(own_future),'slots':checked}
     args.output.write_text(json.dumps(record,indent=2)+'\n')
-    print(json.dumps({'upstream_commit':head,'parent_verified':parent_ok,'slots':checked}))
+    print(json.dumps({'upstream_commit':head,'parent_verified':parent_ok,'verified_ancestors':verified_ancestors,'slots':checked}))
 
 
 if __name__ == '__main__':

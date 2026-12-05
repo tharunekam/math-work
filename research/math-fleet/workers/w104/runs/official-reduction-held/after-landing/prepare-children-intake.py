@@ -34,7 +34,7 @@ def main():
     p.add_argument('--preflight', required=True, type=Path)
     p.add_argument('--output', required=True, type=Path)
     p.add_argument('--run', required=True, type=int)
-    p.add_argument('steps', choices=['H1', 'H2', 'H3', 'H4.R1'], nargs='+', help='slots clear in both queues and main')
+    p.add_argument('steps', choices=['H1', 'H2', 'H3', 'H4.R1', 'H4.R1.H1'], nargs='+', help='slots clear in both queues and main')
     args = p.parse_args()
     held = json.loads(args.held.read_bytes())
     results = json.loads((args.results / 'result.json').read_bytes())
@@ -47,7 +47,12 @@ def main():
     head = results['checker']
     require(re.fullmatch('[a-f0-9]{40}', head), 'expected verified upstream main commit')
     require(re.fullmatch('[a-f0-9]{40}', results['formal']), 'expected verified formal-conjectures commit')
-    parent = held['prerequisite']
+    nested = 'H4.R1.H1' in args.steps
+    require(not nested or args.steps == ['H4.R1.H1'], 'release different generations separately')
+    parents = held['separate_prerequisite']['canonical_parents'] if nested else [held['prerequisite']]
+    parent = parents[-1]
+    if nested:
+        held['children'] = [held['separate_prerequisite']]
     require(parent['path'] == 'reductions/oeis-a401119.R1.lean' and parent['git_blob'] == 'fca9c3e9901d6656f5808efe1e2b0d30591d28d9', 'wrong parent')
     require(results['parent_blob'] == parent['git_blob'] and results['parent_sha256'] == parent['sha256'], 'parent receipt differs')
     require(git(args.upstream, 'rev-parse', 'HEAD').decode().strip() == head, 'checkout does not match official verification')
@@ -57,6 +62,13 @@ def main():
     preflight = json.loads(args.preflight.read_bytes())
     require(preflight.get('parent_verified') is True and preflight.get('owner_prs_surveyed') is True and preflight.get('parent_blob') == parent['git_blob'], 'fresh canonical parent and both filing routes must be verified')
     require(preflight.get('signed_queue', {}).get('live') is True and isinstance(preflight.get('pending', {}).get('earliest'),dict), 'priority queues unavailable')
+    if nested:
+        for ancestor in parents:
+            path = ancestor['path']
+            actual = git(args.upstream, 'show', head + ':' + path)
+            require(blob(actual) == ancestor['git_blob'] and digest(actual) == ancestor['sha256'], 'canonical ancestor differs: ' + path)
+            require(preflight.get('verified_ancestors', {}).get(path) == ancestor['git_blob'], 'ancestor missing from fresh preflight: ' + path)
+            require(results.get('canonical_ancestors', {}).get(path) == ancestor['git_blob'], 'ancestor missing from fresh checker receipt: ' + path)
     eligible = {r['path'] for r in preflight['slots'] if r['eligible'] and not r['issues']}
     pending = {}
     existing = {r['path']: r for r in plan['files']}
