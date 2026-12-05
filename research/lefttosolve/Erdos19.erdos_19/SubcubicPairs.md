@@ -21,3 +21,11 @@ The argument also gives a checkable condition for larger pair degrees. For each 
 The file `PairPalette.lean` contains the incidence-packing inequality, the palette-size bound and its subcubic arithmetic consequence. The even-cycle and graph-ordering arguments above are mathematical proofs. The result is conditional on the heavy support coloring and proves no unrestricted EFL conclusion.
 
 Input revisions are formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Degree-list coloring is classical. This is a direct application to the incidence bounds of the mixed-support subsystem.
+
+The upstream R1 tree already formalizes the subcubic list theorem in
+`reductions/Erdos19.erdos_19.R1.H1.R1.H3.R1.H2.R1.lean` at commit
+`0b319a3eeccd7cad1847713dd73934b8cfca56a4`. The proof contains
+`E19Agent9Subcubic.list_color_connected_rooted`, `list_color_subcubic_edges`,
+and `extend_of_deg2_le_three`. The local incidence calculation can use this
+result; rebuilding its even-cycle argument would duplicate completed work.
+The new direction uses injective heavy colors and permits arbitrary pair degree.
