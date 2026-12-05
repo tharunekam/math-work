@@ -83,9 +83,12 @@ def main():
     p.add_argument("upstream_clone", type=Path)
     p.add_argument("worker_clone", type=Path)
     a = p.parse_args()
-    git(a.upstream_clone, "fetch", "--quiet", "--no-tags", "--depth=1", "--filter=blob:none",
-        UPSTREAM, "refs/heads/main")
-    base = git(a.upstream_clone, "rev-parse", "FETCH_HEAD").decode().strip()
+    refs = git(a.upstream_clone, "ls-remote", "--exit-code", UPSTREAM, "refs/heads/main").splitlines()
+    if len(refs) != 1 or refs[0].split()[1] != b"refs/heads/main":
+        raise ValueError("canonical main was not uniquely identified")
+    base = refs[0].split()[0].decode()
+    git(a.upstream_clone, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--depth=1",
+        "--filter=blob:none", UPSTREAM, base)
     tree = assemble(a.upstream_clone, a.worker_clone, base)
     commit = git(a.upstream_clone, "commit-tree", tree, "-p", base, "-m",
                  "Prove all eight sign cases in the 16-point Erdős 107 H4 reduction").decode().strip()
