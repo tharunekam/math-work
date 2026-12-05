@@ -1,0 +1,28 @@
+name: Verify immutable Erdos 373 and exact-coloring PR heads
+on:
+  push:
+    branches: ['research/math-fleet/w155']
+    paths:
+      - '.github/workflows/w155-frozen-head-census.yml'
+      - 'research/math-fleet/workers/w155/family-audit/frozen_heads.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/math-fleet/workers/w155/evidence/actual-heads.json
+            research/math-fleet/workers/w155/family-audit/frozen_heads.py
+          sparse-checkout-cone-mode: false
+      - name: Read immutable head and directory objects
+        run: python3 research/math-fleet/workers/w155/family-audit/frozen_heads.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-head-census
+          path: frozen-head-census.json
+          if-no-files-found: error
