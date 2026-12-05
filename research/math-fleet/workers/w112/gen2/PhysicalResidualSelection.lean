@@ -36,13 +36,19 @@ def completeSelection (a : Fin m) (Y : Family m) (p : ℕ)
   toFun r := if h : Available a Y p r then cone a Y p ⟨r,h⟩ else (k ⟨r,h⟩).val
   inj' := by
     intro i j eq
+    change (if h : Available a Y p i then cone a Y p ⟨i,h⟩ else (k ⟨i,h⟩).val) =
+      (if h : Available a Y p j then cone a Y p ⟨j,h⟩ else (k ⟨j,h⟩).val) at eq
     by_cases hi : Available a Y p i <;> by_cases hj : Available a Y p j
     · rw [dif_pos hi,dif_pos hj] at eq
       exact congrArg Subtype.val (cone_injective a Y p eq)
     · rw [dif_pos hi,dif_neg hj] at eq
-      exact False.elim ((k ⟨j,hj⟩).property (eq ▸ Finset.mem_insert_self a i.val))
+      have inside : a ∈ (cone a Y p ⟨i,hi⟩).val := Finset.mem_insert_self _ _
+      rw [eq] at inside
+      exact ((k ⟨j,hj⟩).property inside).elim
     · rw [dif_neg hi,dif_pos hj] at eq
-      exact False.elim ((k ⟨i,hi⟩).property (eq.symm ▸ Finset.mem_insert_self a j.val))
+      have inside : a ∈ (cone a Y p ⟨j,hj⟩).val := Finset.mem_insert_self _ _
+      rw [←eq] at inside
+      exact ((k ⟨i,hi⟩).property inside).elim
     · rw [dif_neg hi,dif_neg hj] at eq
       exact congrArg Subtype.val (k.injective (Subtype.ext eq))
 
@@ -60,12 +66,23 @@ theorem residual_unit_extends {n p : ℕ} {X : Family m} (dim : m=n+(p+1)+2)
   apply extension_of_prescribed_apex dim hn a cx dx vx
     (completeSelection a (fullDual X) p k) (Available a (fullDual X) p)
   · intro j
-    simp [completeSelection,j.property,cone]
+    change insert a j.val.val =
+      (if h : Available a (fullDual X) p j.val then cone a (fullDual X) p ⟨j.val,h⟩
+        else (k ⟨j.val,h⟩).val).val
+    exact congrArg Subtype.val (dif_pos j.property).symm
   · have eq (j : Missing a (fullDual X) p) :
         completeSelection a (fullDual X) p k j.val = (k j).val := by
-      simp [completeSelection,j.property]
-    simpa only [eq,residualMatrix,Matrix.submatrix_apply,Matrix.submatrix_submatrix,
-      Function.comp_def,id_eq] using unit
+      change (if h : Available a (fullDual X) p j.val then cone a (fullDual X) p ⟨j.val,h⟩
+        else (k ⟨j.val,h⟩).val) = (k j).val
+      exact dif_neg j.property
+    have matEq : (matrix a (fullDual X) p).submatrix
+        (fun i : Missing a (fullDual X) p => i.val)
+        (fun j : Missing a (fullDual X) p => completeSelection a (fullDual X) p k j.val) =
+        (residualMatrix a (fullDual X) p).submatrix id k := by
+      ext i j
+      exact congrArg (matrix a (fullDual X) p i.val) (eq j)
+    rw [matEq]
+    exact unit
 
 private theorem restricted_sum {C : Type*} [Fintype C] (P : C → Prop) [DecidablePred P]
     (g : C → ℤ) (zero : ∀ i, ¬P i → g i=0) :
@@ -106,11 +123,15 @@ theorem residual_surjective {n p : ℕ} {X : Family m} (dim : m=n+(p+1)+2)
   refine ⟨fun t => z t.val,?_⟩
   funext r
   have prescribed := congrFun hz r.val
-  have val : lift r.val = f r := by simp [lift,r.property]
+  have val : lift r.val = f r := by
+    have hr : ¬Available a Y p r.val := r.property
+    change (if h : ¬Available a Y p r.val then f ⟨r.val,h⟩ else 0) = f r
+    exact dif_pos hr
   calc
     _ = ∑ t : OffApex a Y p,matrix a Y p r.val t.val * z t.val := rfl
     _ = ∑ t : Chamber Y p,matrix a Y p r.val t * z t := by
-      apply restricted_sum (fun t : Chamber Y p => a ∉ t.val)
+      refine restricted_sum (fun t : Chamber Y p => a ∉ t.val)
+        (fun t => matrix a Y p r.val t * z t) ?_
       intro t ht
       rw [through_apex_zero a Y p r t (Classical.byContradiction ht),zero_mul]
     _ = f r := prescribed.trans val
