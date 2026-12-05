@@ -19,7 +19,7 @@ def numerator : Nat → Nat
   | 11 => 4
   | _ => 0
 
-def unordered (x : Nat → Nat) : Nat :=
+noncomputable def unordered (x : Nat → Nat) : Nat :=
   tabulateSum 13 (fun i => tabulateSum 13 (fun j =>
     choose (both (Nat.ble (Nat.succ i) j) (edge i j)) (Nat.mul (x i) (x j))))
 
