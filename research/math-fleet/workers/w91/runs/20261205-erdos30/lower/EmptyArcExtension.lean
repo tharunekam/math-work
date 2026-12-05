@@ -13,6 +13,30 @@ theorem marked_pair_unique {G : Type*} [AddCommGroup G] {S : Set G} (hs : IsSido
 def avoids {M : ℕ} (S : Finset (ZMod M)) (L : ℕ) (t : ZMod M) : Prop :=
   ∀ i : ℕ, i<L → t+(i : ZMod M) ∉ S
 
+private theorem blocked_endpoints {M : ℕ} [NeZero M] (S : Finset (ZMod M))
+    (L : ℕ) (hnone : ¬ ∃ v : ZMod M, avoids S (L+1) v)
+    (w : ZMod M) (hw : avoids S L w) : w-1 ∈ S ∧ w+(L : ZMod M) ∈ S := by
+  constructor
+  · by_contra h
+    apply hnone
+    refine ⟨w-1, ?_⟩
+    intro i hi
+    cases i with
+    | zero => simpa using h
+    | succ j =>
+      have he : w-1+((j+1 : ℕ) : ZMod M) = w+(j : ZMod M) := by push_cast; abel
+      rw [he]
+      exact hw j (by omega)
+  · by_contra h
+    apply hnone
+    refine ⟨w, ?_⟩
+    intro i hi
+    by_cases hi' : i<L
+    · exact hw i hi'
+    · have he : i=L := by omega
+      simpa only [he] using h
+
+
 /-- Two different starting phases with L empty sites force an arc one site longer. -/
 theorem two_phases_extend {M : ℕ} [NeZero M] (S : Finset (ZMod M))
     (hs : IsSidon (S : Set (ZMod M))) (L : ℕ) (hL : L+1 < M)
@@ -20,26 +44,6 @@ theorem two_phases_extend {M : ℕ} [NeZero M] (S : Finset (ZMod M))
     ∃ v : ZMod M, avoids S (L+1) v := by
   classical
   by_contra hnone
-  have edge (w : ZMod M) (hw : avoids S L w) : w-1 ∈ S ∧ w+(L : ZMod M) ∈ S := by
-    constructor
-    · by_contra h
-      apply hnone
-      refine ⟨w-1, ?_⟩
-      intro i hi
-      cases i with
-      | zero => simpa using h
-      | succ j =>
-        have he : w-1+((j+1 : ℕ) : ZMod M) = w+(j : ZMod M) := by push_cast; abel
-        rw [he]
-        exact hw j (by omega)
-    · by_contra h
-      apply hnone
-      refine ⟨w, ?_⟩
-      intro i hi
-      by_cases hi' : i<L
-      · exact hw i hi'
-      · have he : i=L := by omega
-        simpa only [he] using h
   have hd : ((L+1 : ℕ) : ZMod M) ≠ 0 := by
     intro h
     have hval := congrArg ZMod.val h
@@ -48,10 +52,39 @@ theorem two_phases_extend {M : ℕ} [NeZero M] (S : Finset (ZMod M))
   have eqend (w : ZMod M) : w-1+((L+1 : ℕ) : ZMod M) = w+(L : ZMod M) := by
     push_cast
     abel
-  obtain ⟨ht₀,ht₁⟩ := edge t ht
-  obtain ⟨hu₀,hu₁⟩ := edge u hu
+  obtain ⟨ht₀,ht₁⟩ := blocked_endpoints S L hnone t ht
+  obtain ⟨hu₀,hu₁⟩ := blocked_endpoints S L hnone u hu
   have he : t-1=u-1 := marked_pair_unique hs hd ht₀ hu₀
     ((eqend t).symm ▸ ht₁) ((eqend u).symm ▸ hu₁)
   exact htu (by simpa using congrArg (fun z : ZMod M => z+1) he)
+
+/-- An interior mark between the unique marked pair at separation L+1
+prevents an empty L-window from being maximal. -/
+theorem extend_of_interior_mark {M : ℕ} [NeZero M] (S : Finset (ZMod M))
+    (hs : IsSidon (S : Set (ZMod M))) (L j : ℕ) (hL : L+1 < M)
+    (hj : 0 < j) (hjL : j ≤ L) (a t : ZMod M)
+    (ha : a ∈ S) (haend : a+((L+1 : ℕ) : ZMod M) ∈ S)
+    (hmid : a+(j : ZMod M) ∈ S) (ht : avoids S L t) :
+    ∃ v : ZMod M, avoids S (L+1) v := by
+  classical
+  by_contra hnone
+  obtain ⟨hl,hr⟩ := blocked_endpoints S L hnone t ht
+  have hd : ((L+1 : ℕ) : ZMod M) ≠ 0 := by
+    intro he
+    have hv := congrArg ZMod.val he
+    rw [ZMod.val_natCast_of_lt hL, ZMod.val_zero] at hv
+    omega
+  have he : t-1+((L+1 : ℕ) : ZMod M) = t+(L : ZMod M) := by push_cast; abel
+  have hstart : a=t-1 := marked_pair_unique hs hd ha hl haend (he.symm ▸ hr)
+  obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hj)
+  apply ht k (by omega)
+  have he' : a+((k+1 : ℕ) : ZMod M) = t+(k : ZMod M) := by rw [hstart]; push_cast; abel
+  exact he' ▸ hmid
+
+/-- One quartic identity describes both successive collinearity tests, over
+every characteristic. The variables are a generator and its conjugate. -/
+theorem conjugate_secant_identity {F : Type*} [CommRing F] (x y : F) :
+    (y^2-1)*(x*y^2-1) - (x^2-1)*(y*x^2-1) =
+      (y-x)*((x*y)*(x+y)^2-(x*y)^2-x*y-(x+y)) := by ring
 
 end W91.EmptyArcExtension

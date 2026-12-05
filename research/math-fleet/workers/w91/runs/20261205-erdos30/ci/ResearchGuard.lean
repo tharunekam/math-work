@@ -177,3 +177,5 @@ import CyclicBoundary
 #print axioms W38.GridSharpness.ray_parameters
 #print axioms W91.EmptyArcExtension.marked_pair_unique
 #print axioms W91.EmptyArcExtension.two_phases_extend
+#print axioms W91.EmptyArcExtension.extend_of_interior_mark
+#print axioms W91.EmptyArcExtension.conjugate_secant_identity
