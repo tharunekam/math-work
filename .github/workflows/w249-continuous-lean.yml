@@ -10,7 +10,38 @@ concurrency:
 permissions:
   contents: write
 jobs:
+  earlier-receipts:
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+    outputs:
+      remaining: ${{ steps.inspect.outputs.remaining }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w249
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w249/checks/kernel/47523324163
+      - name: Verify the previous pinned run still has outstanding Lean obligations
+        id: inspect
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, os
+          path = pathlib.Path("research/math-fleet/workers/w249/checks/kernel/47523324163")
+          rounds = sorted((json.loads(p.read_text()) for p in path.glob("round-*.json")), key=lambda r:r["round"])
+          assert rounds and all(str(r["run"]) == "47523324163" for r in rounds)
+          previous_pass = any(r["result"] == "passed" for r in rounds)
+          latest = rounds[-1]
+          failed = [k for k,v in latest["modules"].items() if v["result"] == "failed"]
+          if not previous_pass:
+              assert latest["result"] == "failed" and failed
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("remaining=" + ("false" if previous_pass else "true"), file=out)
+          print("Last previous round", latest["round"], "failed modules", failed, "passed", previous_pass)
+          PY
   proof:
+    needs: earlier-receipts
+    if: needs.earlier-receipts.outputs.remaining == 'true'
     runs-on: ubuntu-22.04
     timeout-minutes: 340
     steps:
