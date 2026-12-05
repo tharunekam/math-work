@@ -2,6 +2,8 @@
 
 W121, Erdős 165. All graphs here are finite, simple and undirected. The results below are finite-graph identities, an equality classification, a stability estimate, and a restricted class of examples. The uniform asymptotic Ramsey upper bound remains open.
 
+**Updated status.** The uniform high-minimum-degree ratio is false, as shown in 2026 by Zheng et al. Our [minimum-degree transfer](HubTransfer.md) gives an independent proof and a stronger conclusion for irregular graphs. The susceptibility identity below remains valid. Only estimates restricted to candidate Ramsey-extremal graph sequences can still lead to the root by this route. [Zheng et al., Appendix C.3](https://arxiv.org/pdf/2608.16977).
+
 Davies, Jenssen, Perkins and Roberts give the activity integral of the variance, conjecture that the maximum-to-average independent-set size ratio is at least $2-o_d(1)$ at minimum degree $d$, and show that this conjecture would imply the Ramsey upper coefficient $1/2$. We use their variance route. [Source, Conjecture 2 and Lemma 1, pp. 10–11](https://arxiv.org/pdf/1606.01043).
 
 ## Exact susceptibility remainder
@@ -65,4 +67,4 @@ More generally put $U=\bigcup_{t_i<t_0}V_i$ for a chosen cutoff $t_0\ge1$, $\del
 
 The companion script uses rational arithmetic at activities $1/2,1,2$. It enumerates all 1,099 labeled graphs on one through five vertices, including 439 triangle-free graphs. It checks (1), the equality classification, both versions of the four-corner bound, and the regular-graph small-level estimate. The independent-set enumerations of $K_{t,t}$ and $C_5$ blow-ups for $t=1,2$ independently reproduce the closed means. Higher-size formula checks cover $t=5,16$.
 
-The companion Lean file checks the residual mixed difference, the weighted four-corner inequality and the algebraic regression identity on the existing pinned toolchain. Every printed axiom list consists of standard Lean axioms only. The weighted finite measure, reindexing step, equality classification, differentiation, and the all-graph asymptotic estimate have different statuses. The first four have paper arguments above. The final uniform estimate in (3) remains unproved. No exact root proof or proof submission follows from this checkpoint.
+The companion Lean file checks the residual mixed difference, the weighted four-corner inequality and the algebraic regression identity on the existing pinned toolchain. Every printed axiom list consists of standard Lean axioms only. The weighted finite measure, reindexing step, equality classification, differentiation, and the all-graph asymptotic estimate have different statuses. The first four have paper arguments above. The final uniform high-minimum-degree estimate in (3) is false, as explained in the update above. No exact root proof or proof submission follows from this checkpoint.
