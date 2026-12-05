@@ -2,7 +2,7 @@
 import base64, gzip, json, sys, traceback
 from pathlib import Path
 from prescribed_rank import compute, root
-from segments import rows
+from segments import rows,rank_rows
 from wide_proof import proof
 
 def data_index():
@@ -36,14 +36,18 @@ def make(shard,models,known,proven,begin,end):
     return result
 
 def main(shard,block,start,end,mode):
-    models=data_index();known={tuple(z['abc']):z for z in rows(root/f'wide-ranks-{shard}-of-8.jsonl')};proven={tuple(z['abc']):z for z in rows(root/f'wide-proof-main-{shard}.jsonl') if 'marks' in z}
+    models=data_index();known={tuple(z['abc']):z for z in rank_rows(root,shard)};proven={tuple(z['abc']):z for z in rows(root/f'wide-proof-main-{shard}.jsonl') if 'marks' in z}
     for file in root.glob('wide-recovery-*.jsonl'):
         for z in rows(file):
             if z['uniform_bounds_passed']:known[tuple(z['abc'])]=z
     for begin in range(start,min(end,(len(models)+7-shard)//8),block):
         dst=root/f'wide-block-{shard}-{begin:04d}.json.gz'
-        if mode=='file' and dst.exists():
-            old=json.loads(gzip.decompress(dst.read_bytes()));assert old and old[0][0]==shard+8*begin;continue
+        if dst.exists():
+            compressed=dst.read_bytes();old=json.loads(gzip.decompress(compressed))
+            expected=list(range(shard+8*begin,min(len(models),shard+8*min(begin+block,end)),8))
+            assert [i for i,r,p in old]==expected
+            if mode=='stdout':print(base64.b64encode(compressed).decode(),flush=True)
+            continue
         result=make(shard,models,known,proven,begin,min(begin+block,end));compressed=gzip.compress(json.dumps(result,default=int,separators=(',',':')).encode(),mtime=0)
         if mode=='file':
             tmp=dst.with_suffix('.pending');tmp.write_bytes(compressed);assert gzip.decompress(tmp.read_bytes())==gzip.decompress(compressed);tmp.replace(dst)

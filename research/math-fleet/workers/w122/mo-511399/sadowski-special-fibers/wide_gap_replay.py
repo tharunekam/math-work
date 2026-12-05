@@ -7,6 +7,9 @@ from pathlib import Path
 import json,sys
 from sympy import factorint
 from pell_fibers import records
+from long_norm_check import checked_records
+from long_pell import large_unit
+from flint import fmpz
 from short_units import short_unit
 from exact_log import convergents
 from prescribed_rank import root
@@ -40,10 +43,10 @@ def quotient(a,b):
 def sub(a,b):return a[0]-b[1],a[1]-b[0]
 def combine(a,b):return a[0]+b[0],a[1]+b[1]
 def make(abc,op,limit):
-    bits,D,i,j,period=op;a,b=abc[i],abc[j];h=2*a*b;k=b-a;E,F,order=short_unit(D,limit)
-    assert period==order and E.bit_length()==bits;umax=isqrt(k*k*(E+1)//2)
+    bits,D,i,j,period=op;a,b=abc[i],abc[j];h=2*a*b;k=b-a;E,F,order=(large_unit if bits>40000 else short_unit)(D,limit)
+    assert period==order and E.bit_length()==bits;umax=int(((fmpz(k)**2*(fmpz(E)+1))//2).isqrt())
     seeds={(k,0)};fs=factorint(k)
-    for u,v in records(D,k,fs,umax):
+    for u,v in (checked_records if bits>40000 else records)(D,k,fs,umax):
         assert u*u-D*v*v==k*k and 0<v and u<=umax;seeds.update(((u,-v),(u,v)))
     unit=logquad(E,F,D);lc=lograt(k*k,1)
     ls=[logquad(u,v,D) if v>=0 else sub(lc,logquad(u,-v,D)) for u,v in sorted(seeds)]

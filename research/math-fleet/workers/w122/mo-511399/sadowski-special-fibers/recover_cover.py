@@ -2,17 +2,26 @@
 from fractions import Fraction
 from math import prod,isqrt
 from itertools import combinations
-import json,subprocess,sys
+import base64,gzip,json,subprocess,sys
 import local_rank
 from higher_descent import sampled_local
 from integral_classes import kernel,mask,integer
 from cover_classes import known_classes
 from cover_atlas import build
 from search_atlas import verify
-from segments import rows
+from segments import rank_rows
 from prescribed_rank import root
 from special_fiber_rank import gp
 from stream_wide import data_index
+
+def rank_record(idx,abc):
+    shard=idx%8
+    for r in rank_rows(root,shard):
+        if r['abc']==abc:return r
+    begin=(idx//8)//50*50
+    fn=root/'wide-global'/f'shard-{shard}-from-{begin:04d}.json.gz.b64'
+    records=json.loads(gzip.decompress(base64.b64decode(fn.read_bytes())))
+    return next(r for i,r,p in records if i==idx and r['abc']==abc)
 
 def classes(abc,points):
     a,b,c=abc;e=[-a*b,-a*c,-b*c]
@@ -40,7 +49,7 @@ def charts(abc,pr,ds):
 
 def run(idx,heights):
     abc=data_index()[idx]['abc']
-    r=next(v for v in rows(root/f'wide-ranks-{idx%8}-of-8.jsonl') if v['abc']==abc)
+    r=rank_record(idx,abc)
     sel,S,old,ds=classes(abc,r['reduced']);print('DESCENT',idx,abc,r['upper'],sel['upper'],len(ds),flush=True)
     cs=charts(abc,S[1:],ds);print('CHARTS',idx,len(cs),flush=True)
     for h in heights:

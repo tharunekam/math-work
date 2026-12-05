@@ -27,3 +27,13 @@ def compact(path):
     new=old+gzip.compress(body,mtime=0);temp=Path(str(archive)+'.tmp');temp.write_bytes(new)
     assert gzip.decompress(temp.read_bytes())==(gzip.decompress(old) if old else b'')+body
     temp.replace(archive);path.write_bytes(b'')
+
+
+def rank_rows(root,shard):
+    """Read the initial recorded descent and its optional compressed tail."""
+    import base64
+    path=root/f'wide-ranks-{shard}-of-8.jsonl'
+    yield from rows(path)
+    extra=root/f'wide-rank-extra-{shard}.json.gz.b64'
+    if extra.is_file():
+        yield from json.loads(gzip.decompress(base64.b64decode(extra.read_bytes())))

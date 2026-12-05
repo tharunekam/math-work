@@ -3,7 +3,7 @@ from itertools import combinations
 from math import isqrt
 import json,sys
 from integral_classes import kernel,mask,integer,necessary
-from recover_cover import classes
+from recover_cover import classes,rank_record
 from short_units import short_unit
 from stream_wide import data_index
 from prescribed_rank import root
@@ -11,7 +11,7 @@ from segments import rows
 
 def profile(idx,limit):
     abc=data_index()[idx]['abc'];a,b,c=abc
-    r=next(v for v in rows(root/f'wide-ranks-{idx%8}-of-8.jsonl') if v['abc']==abc)
+    r=rank_record(idx,abc)
     sel,S,_,_=classes(abc,r['reduced']);_,words=kernel(sel);n=len(S)
     candidates=[];units={}
     for v in words:

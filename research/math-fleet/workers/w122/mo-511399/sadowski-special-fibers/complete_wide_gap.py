@@ -12,7 +12,7 @@ import pell_fibers,w10_follow
 from stream_wide import data_index
 from sympy import divisors
 from segments import rows
-from recover_cover import classes
+from recover_cover import classes,rank_record
 from integral_classes import kernel,mask,integer,necessary
 
 def square_case(abc,z,entry):
@@ -34,6 +34,11 @@ def finish(idx):
     needs=lambda z: not any(s[1]==1 for s in z['legs']) and len(z['legs'])<2
     if any(needs(z) for z in rec['classes']) and rec['limit']<110000:
         profile(idx,110000);rec=json.loads(file.read_bytes())
+    for longfile in root.glob(f'wide-long-class-{idx}-*.json'):
+        longdata=json.loads(longfile.read_bytes());j=longdata['class_id'];assert longdata['bound']['squarefree']==rec['classes'][j]['squarefree']
+        rec['classes'][j]['legs']=longdata['options'];rec['limit']=max(rec['limit'],longdata['limit'])
+        (root/f'wide-gap-{idx}-{j}.json').write_text(json.dumps(longdata['bound'],separators=(',',':'))+'\n')
+    file.write_text(json.dumps(rec,separators=(',',':'))+'\n')
     allpoints=set();reports=[]
     for j,z in enumerate(rec['classes']):
         sq=next((op for op in z['legs'] if op[1]==1),None)
@@ -49,7 +54,7 @@ def finish(idx):
     assert w['status']==z['status']=='completed' and z['marks']==w['marks'];allpoints.update(z['marks'])
     assert set(map(tuple,base['marks']))<=allpoints
     # Recompute the full admissible set independently of the Pell-unit selection.
-    row=next(r for r in rows(root/f'wide-ranks-{idx%8}-of-8.jsonl') if r['abc']==abc)
+    row=rank_record(idx,abc)
     sel,S,_,_=classes(abc,row['reduced']);_,vs=kernel(sel);a,b,c=abc;n=len(S);allowed=set()
     for v in vs:
         w,u=divmod(v,1<<n);ds=tuple(integer(x^mask(q,S),S) for x,q in ((w^u,b*c),(w,a*c),(u,a*b)))
