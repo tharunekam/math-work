@@ -15,12 +15,15 @@ statement.parent.mkdir(parents=True)
 shutil.copyfile(base/'checker/statements/oeis-a401119.lean',statement)
 audit=sources/'Audit.lean'
 audit.write_text('''import FleetResearch.W104.A401119.DifferentialResultant
+import FleetResearch.W104.A401119.CanonicalGcd
 import FleetResearch.W104.A401119.OrbitWeights
 import FleetResearch.W104.A401119.MinpolyWeights
 #print axioms A401119.DifferentialResultant.diffUnif_le_four_iff_resultant
 #print axioms A401119.SplitEliminant.resultant_projection_dvd_iff
 #print axioms A401119.OrbitWeights.count_all_orbits
 #print axioms A401119.MinpolyWeights.fibre_card_eq_degree_ratio
+#print axioms A401119.GcdFibres.gcd_degree_eq_fibre_card
+#print axioms A401119.CanonicalGcd.diffUnif_le_iff_binary_gcd
 ''')
 records=[]
 paths=[statement]
