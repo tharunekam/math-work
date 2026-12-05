@@ -1,0 +1,60 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "ThirteenRoot1952": {
+      "source_blob": "fdd7e5678c592898bfd30f9723b927b8d3d82ad1",
+      "source_sha256": "22d07ee860f07bc312bad260d228ee2b1ff8ddd52021ee93cfeff9aa3d7bf59b",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/ThirteenRoot1952.olean",
+        "FleetHelpers/ThirteenRoot1952.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.ThirteenRoot1952.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":46},\"fileName\":\"FleetHelpers/ThirteenRoot1952.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":46},\"severity\":\"information\"}\n",
+      "wall_s": 2.988,
+      "user_cpu_s": 2.368907,
+      "system_cpu_s": 0.218473,
+      "peak_rss_kib": 1058308,
+      "olean_sha256": "f15f6f3912e3252238b6a012db9a7a9ef9e79bce64becb60f24c933a7cebd784"
+    },
+    "ThirteenRoot1952CoreShape": {
+      "source_blob": "602f2eede4a5c978214f9d680d0fae8fe89b52ac",
+      "source_sha256": "44b9f84f0573c505ed4a97196e15fdd4989500e3e7713dbdcd5f5b0cea77d90b",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/ThirteenRoot1952CoreShape.olean",
+        "FleetHelpers/ThirteenRoot1952CoreShape.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.ThirteenRoot1952.actual_core_case' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":29},\"fileName\":\"FleetHelpers/ThirteenRoot1952CoreShape.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":29},\"severity\":\"information\"}\n",
+      "wall_s": 23.01,
+      "user_cpu_s": 13.65005,
+      "system_cpu_s": 0.574701,
+      "peak_rss_kib": 2485856,
+      "olean_sha256": "5e277a5e92e4de9a5564c2dbba01213d4a9a526ddac9e884a86eb09df61fa54d"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-ThirteenRoot1952CoreShape.lean"
+    ],
+    "source": "import FleetHelpers.ThirteenRoot1952\nimport FleetHelpers.ThirteenRoot1952CoreShape\n#print axioms FleetHelpers.ThirteenRoot1952.reject\n#print axioms FleetHelpers.ThirteenRoot1952.classify\n#print axioms FleetHelpers.ThirteenRoot1952.no_link\n#print axioms FleetHelpers.ThirteenRoot1952.core_base_card\n#print axioms FleetHelpers.ThirteenRoot1952.actual_core_case\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.ThirteenRoot1952.reject' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.ThirteenRoot1952.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.ThirteenRoot1952.no_link' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.ThirteenRoot1952.core_base_card' depends on axioms: [propext]\n'FleetHelpers.ThirteenRoot1952.actual_core_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}
