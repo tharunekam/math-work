@@ -46,10 +46,10 @@ theorem step_radius (a : Letter) (x : ℝ) (h : |a.weight| ≤ |x|) :
   rcases a with ⟨w, b⟩
   change |w| ≤ |x| at h
   cases b
-  · change |w + |x|| = |x| + w
+  · change abs (w + |x|) = |x| + w
     rw [abs_of_nonneg (by linarith [neg_abs_le w] : 0 ≤ w + |x|)]
     exact add_comm _ _
-  · change |w - |x|| = |x| + -w
+  · change abs (w - |x|) = |x| + -w
     rw [abs_of_nonpos (by linarith [le_abs_self w] : w - |x| ≤ 0)]
     ring
 

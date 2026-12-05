@@ -33,6 +33,7 @@ theorem separates_symm (e : Cube ι ≃ Cube ι) (h : Separates e) : Separates e
 
 variable [Fintype ι] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 theorem bijective_of_separates {F : Cube ι → Cube ι} (h : Separates F) :
     Function.Bijective F :=
   Finite.injective_iff_bijective.mp (injective_of_separates h)
@@ -47,6 +48,7 @@ def extend (S : Finset ι) (base : Cube ι) (u : Cube S) : Cube ι :=
 def faceOut (F : Cube ι → Cube ι) (S : Finset ι) (base : Cube ι) (u : Cube S) : Cube S :=
   fun i => F (extend S base u) i
 
+omit [Fintype ι] in
 theorem separates_face {F : Cube ι → Cube ι} (h : Separates F) (S : Finset ι)
     (base : Cube ι) : Separates (faceOut F S base) := by
   intro u v huv
@@ -62,6 +64,7 @@ theorem separates_face {F : Cube ι → Cube ι} (h : Separates F) (S : Finset �
   refine ⟨⟨j, hmem⟩, ?_, hF⟩
   simpa only [extend, dif_pos hmem] using hj
 
+omit [Fintype ι] in
 theorem face_unique_target {F : Cube ι → Cube ι} (h : Separates F)
     (S : Finset ι) (base : Cube ι) (target : Cube S) :
     ∃! u, faceOut F S base u = target := by
@@ -70,6 +73,7 @@ theorem face_unique_target {F : Cube ι → Cube ι} (h : Separates F)
   exact ⟨u, hu, fun v hv => hi (hv.trans hu.symm)⟩
 
 /-- A separating outmap gives every face exactly one sink. -/
+omit [Fintype ι] in
 theorem face_unique_sink {F : Cube ι → Cube ι} (h : Separates F)
     (S : Finset ι) (base : Cube ι) :
     ∃! u, faceOut F S base u = fun _ => false :=

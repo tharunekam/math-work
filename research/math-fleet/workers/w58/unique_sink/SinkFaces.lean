@@ -9,7 +9,7 @@ open scoped Classical BigOperators
 
 namespace MathFleet.W58.SinkOutmap
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {ι : Type*} [DecidableEq ι]
 
 /-- On S prescribe exactly the output bits in T. Outside S freeze the input to b. -/
 def Fits (F : Cube ι → Cube ι) (S T : Finset ι) (b x : Cube ι) : Prop :=
@@ -129,6 +129,8 @@ theorem unique_all_patterns {F : Cube ι → Cube ι} (h : UniqueSinkFaces F) (T
     intro x
     rw [split_output F S (insert a T) b x has, rest_insert]
     simp
+
+variable [Fintype ι]
 
 theorem separates_of_uniqueSinkFaces {F : Cube ι → Cube ι} (h : UniqueSinkFaces F) :
     Separates F := by

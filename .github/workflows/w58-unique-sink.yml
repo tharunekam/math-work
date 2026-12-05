@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   check:
@@ -29,6 +30,56 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+
+      - name: Recover the exact prior checker receipt
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, urllib.error, urllib.request, zipfile
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          url = 'https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15957916674/zip'
+          request = urllib.request.Request(url, headers={
+              'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+              'Accept': 'application/vnd.github+json'})
+          opener = urllib.request.build_opener(NoRedirect)
+          try:
+              with opener.open(request, timeout=60) as response:
+                  archive = response.read()
+          except urllib.error.HTTPError as error:
+              if error.code not in (301, 302, 303, 307, 308):
+                  raise
+              location = error.headers['Location']
+              if not location.startswith('https://'):
+                  raise ValueError('artifact redirect must use HTTPS')
+              with urllib.request.urlopen(location, timeout=60) as response:
+                  archive = response.read()
+          digest = hashlib.sha256(archive).hexdigest()
+          assert digest == 'ca8b4d8592254aa0877a1e0bd56077483716f8d9b3105295d75759403810c5e9', digest
+          with zipfile.ZipFile(io.BytesIO(archive)) as source:
+              members = {}
+              for info in source.infolist():
+                  if info.is_dir():
+                      continue
+                  data = source.read(info)
+                  members[info.filename] = {'sha256': hashlib.sha256(data).hexdigest(),
+                                            'utf8': data.decode('utf-8')}
+          receipt = {'run_id': 47556000432, 'artifact_id': 15957916674,
+                     'verification_commit': '5103f2cc061d5b6e5cff908160857daa1782b9fb',
+                     'archive_sha256': digest, 'members': members}
+          encoded = json.dumps(receipt, ensure_ascii=False, sort_keys=True)
+          result_dir = pathlib.Path(os.environ['GITHUB_WORKSPACE']) / 'results'
+          result_dir.mkdir(exist_ok=True)
+          (result_dir / 'prior-run-47556000432.json').write_text(encoded + '\n')
+          print('W58_PRIOR_RECEIPT_BEGIN')
+          print(encoded)
+          print('W58_PRIOR_RECEIPT_END')
+          PY
 
       - name: Install the pinned toolchain
         shell: bash
@@ -118,6 +169,32 @@ jobs:
           (output / "audited-axioms.json").write_text(json.dumps(reports, indent=2) + "\n")
           PY
           exit "$failed"
+
+      - name: Print the complete current checker receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          output = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "results"
+          output.mkdir(exist_ok=True)
+          members = {}
+          for path in sorted(output.iterdir()):
+              if path.is_file() and not path.name.startswith("prior-run-"):
+                  data = path.read_bytes()
+                  members[path.name] = {"sha256": hashlib.sha256(data).hexdigest(),
+                                        "utf8": data.decode("utf-8")}
+          receipt = {"run_id": int(os.environ["GITHUB_RUN_ID"]),
+                     "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                     "verification_commit": os.environ["GITHUB_SHA"],
+                     "members": members}
+          encoded = json.dumps(receipt, ensure_ascii=False, sort_keys=True)
+          (output / "complete-current-receipt.json").write_text(encoded + "\n")
+          print("W58_CURRENT_RECEIPT_BEGIN")
+          print(encoded)
+          print("W58_CURRENT_RECEIPT_END")
+          PY
 
       - name: Archive kernel receipts
         if: always()
