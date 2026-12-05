@@ -42,14 +42,15 @@ private theorem top_embedding {V : Type*} [Fintype V] [DecidableEq V] (G : Simpl
   obtain ⟨S,hit⟩:=critical_top_clique (shade G c) k (by omega) order (other_free red blue c)
   exact ⟨points S hit.card_eq,clique_mono G c hit _ (points_mem S hit.card_eq)⟩
 
-private theorem packed_embedding {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
-    (k : ℕ) (big : 4≤k) (order : SimpleGraph.diagonalRamsey k-1≤Fintype.card V)
-    (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) (c : Bool) :
-    ∃q : Fin (k-1)×Fin (k/2)↪V,∀i,mono (colorOf G) c (fun j=>q (i,j)) :=by
-  obtain ⟨F,hit,apart⟩:=critical_half_packing (shade G c) k big order (other_free red blue c)
-  let p (i : Fin (k-1)):=points (F i) (hit i).card_eq
-  have pm (i) (j) : p i j∈F i :=points_mem _ _ j
-  let q : Fin (k-1)×Fin (k/2)↪V := ⟨fun z=>p z.1 z.2,by
+/-- Convert any disjoint collection of actual one-color cliques into
+one embedding, using block labels as the first coordinate. -/
+theorem pack_as_embedding {V : Type*} (G : SimpleGraph V) (c : Bool) {m r : ℕ}
+    (F : Fin m→Finset V) (hit : ∀i,(shade G c).IsNClique r (F i))
+    (apart : Pairwise (fun i j=>Disjoint (F i) (F j))) :
+    ∃q : Fin m×Fin r↪V,∀i,mono (colorOf G) c (fun j=>q (i,j)) :=by
+  let p (i : Fin m):=points (F i) (hit i).card_eq
+  have pm (i) (j) : p i j∈F i:=points_mem _ _ j
+  let q : Fin m×Fin r↪V:=⟨fun z=>p z.1 z.2,by
     rintro ⟨i,j⟩ ⟨i',j'⟩ eq
     change p i j=p i' j' at eq
     have same : i=i' :=by
@@ -60,6 +61,13 @@ private theorem packed_embedding {V : Type*} [Fintype V] [DecidableEq V] (G : Si
     subst i'
     exact Prod.ext rfl ((p i).injective eq)⟩
   exact ⟨q,fun i=>clique_mono G c (hit i) (p i) (pm i)⟩
+
+private theorem packed_embedding {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    (k : ℕ) (big : 4≤k) (order : SimpleGraph.diagonalRamsey k-1≤Fintype.card V)
+    (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) (c : Bool) :
+    ∃q : Fin (k-1)×Fin (k/2)↪V,∀i,mono (colorOf G) c (fun j=>q (i,j)) :=by
+  obtain ⟨F,hit,apart⟩:=critical_half_packing (shade G c) k big order (other_free red blue c)
+  exact pack_as_embedding G c F hit apart
 
 theorem critical_rules_hit {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
     (G : SimpleGraph V) (H : SimpleGraph W) (k : ℕ) (big : 4≤k)
@@ -138,6 +146,7 @@ theorem critical_grid_rule_clique {V W : Type*} [Fintype V] [DecidableEq V] [Fin
 
 end Erdos77Rules
 
+#print axioms Erdos77Rules.pack_as_embedding
 #print axioms Erdos77Rules.points_mem
 #print axioms Erdos77Rules.critical_rules_hit
 #print axioms Erdos77Rules.gridGraph

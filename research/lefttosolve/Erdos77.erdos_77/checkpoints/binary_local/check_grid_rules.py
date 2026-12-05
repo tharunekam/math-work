@@ -29,7 +29,9 @@ MODULES = {
     "RamseyPivotThreshold": 3,
     "RamseyNativeThreshold": 3,
     "RamseyGridPacking": 6,
-    "ErdosGridRulesNative": 4
+    "ErdosGridRulesNative": 5,
+    "ErdosGridDensePacking": 4,
+    "ErdosGridTilings": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
