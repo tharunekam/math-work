@@ -1,0 +1,53 @@
+name: W112 seventeen-column rank-fifteen physical census
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: ['.github/workflows/w112-seventeen-rank-fifteen-once.yml']
+permissions:
+  contents: read
+jobs:
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm generation-two owner
+        run: |
+          git fetch --depth=1 origin refs/heads/agent-operations
+          git show FETCH_HEAD:research/agent-operations/CONTROL.json > "$RUNNER_TEMP/control.json"
+          python3 - <<'PY'
+          import json,os
+          from datetime import datetime,timezone
+          t=json.load(open(os.environ["RUNNER_TEMP"]+"/control.json"))["tasks"]["lefttosolve:mo-364725"]
+          assert t["phase"]=="work" and t["generation"]==2 and t["run_id"]=="w112-mo364725-nonorientable-20261205t0706z"
+          assert datetime.fromisoformat(t["expires_at"].replace('Z','+00:00'))>datetime.now(timezone.utc)
+          PY
+      - name: Execute both finite geometry programs
+        working-directory: research/lefttosolve/mo-364725/seventeen-column-apex
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 SeventeenThirtyTwoRows.cpp -o "$RUNNER_TEMP/connected"
+          g++ -O3 -std=c++20 SeventeenThirtyTwoMixed.cpp -o "$RUNNER_TEMP/mixed"
+          "$RUNNER_TEMP/connected" < seventeen-thirty-two-input.txt | tee "$RUNNER_TEMP/connected.txt"
+          "$RUNNER_TEMP/mixed" | tee "$RUNNER_TEMP/mixed.txt"
+          python3 - <<'PY'
+          import json,os
+          base=os.environ["RUNNER_TEMP"]
+          targets=[list(map(int,l.split())) for l in open("seventeen-thirty-two-input.txt")]
+          expected={(l[0],n) for l in targets for n in range(l[3],l[4]+1)}
+          lines=[l.split() for l in open(base+"/connected.txt") if l.startswith("id ")]
+          assert {(int(z[1]),int(z[z.index("n")+1])) for z in lines}==expected
+          assert len(lines)==len(expected) and all(z[-2:]==["failed","0"] for z in lines)
+          mixed=[z.split() for z in open(base+"/mixed.txt") if z.startswith("columns ")]
+          assert {int(z[1]) for z in mixed}=={6,12,16}
+          assert all(z[z.index("unresolved_multicomponent")+1]=="0" and z[-2:]==["unresolved","0"] for z in mixed)
+          print(json.dumps({"validated_connected":len(lines),"validated_mixed":len(mixed)}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seventeen-rank-fifteen-receipt
+          path: |
+            ${{runner.temp}}/connected.txt
+            ${{runner.temp}}/mixed.txt
+          retention-days: 30
