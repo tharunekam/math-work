@@ -18,6 +18,10 @@ For a new constructive search, one remaining direction is to vary the normalizat
 
 The [compiled original statement and first helper receipt](checker/check-run-47497532215.zip) was produced by the pinned hosted checker. The branch workflow compiles the helper modules in dependency order. A complete candidate at `proofs/mo-511399.lean` also invokes the upstream checker. Mathematical prose in the Siegel reduction uses the classical integral-point theorem; the cited kernel checks cover the algebraic reductions recorded in the Lean files.
 
+The projective-grid classification covers all 11 published five-input models: every positive integral target that preserves the three coefficient rows and any three marked columns has the original primitive coefficients. The last shape required 4,337,023,918 divisibility tests. The one-anchor construction uses a Lean-verified square-divisor condition to bound the coefficient possibilities at any target anchor without bounding the other rows. [Projective classification](projective-grids/ProjectiveNormalization.md) · [Square-divisor construction](projective-grids/AnchorRatio.md)
+
+On the entire five-input Pell family, all 120 signed cubic interpolants through four known points have been checked at every parameter and input. None supplies a sixth positive input. The eight original sampled Pell fibers also have complete all-height input classifications, including the last fiber with parameter 44389163164. [Uniform cubic classification](signed-cubic-sections/FiveMarkConic.md) · [Final fiber](sadowski-special-fibers/SplitIdealProof.md)
+
 ## Geometry of small marks
 
 - [PositiveDoubles.lean](https://github.com/tharunekam/math-work/blob/14a13fdad47b458d32bdf7e1a29ae16343af1378/research/math-fleet/workers/w122/mo-511399/integral-doubling/PositiveDoubles.lean) proves the cleared integral tangent formula exactly. For positive $u,v$ and ordered $a<b<c$, doubling from $u$ to $v$ is possible precisely when $(a,b,c,u)=(1,4v+4,(4v+3)^2,4v+1)$.
