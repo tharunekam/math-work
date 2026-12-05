@@ -356,7 +356,9 @@ theorem exists_monic_model_over_integer_open (K : Type*) [Field K] [NumberField 
   refine ⟨z,hz,Q,?_,hQ⟩
   apply Polynomial.monic_of_injective (MvPolynomial.map_injective _
     (Spreading.awayToFraction_injective (RingOfIntegers K) K (z : RingOfIntegers K) hz))
-  simpa only [hQ] using hP
+  change (Q.map f).Monic
+  rw [hQ]
+  exact hP
 
 end ProfiniteDomain.ArithmeticSpecialization
 #print axioms ProfiniteDomain.ArithmeticSpecialization.exists_integer_open_containing_coefficients
