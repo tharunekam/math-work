@@ -18,6 +18,7 @@ on:
       - 'research/math-fleet/workers/w402/lean/BoundaryReduction.lean'
       - 'research/math-fleet/workers/w402/lean/Geodesic.lean'
       - 'research/math-fleet/workers/w402/lean/DistanceBound.lean'
+      - 'research/math-fleet/workers/w402/lean/AdjacentLow.lean'
 permissions:
   contents: read
 jobs:
@@ -49,7 +50,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           source=evidence/research/math-fleet/workers/w402/lean
-          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall FastEdges ConnectedReduction BoundaryReduction Geodesic DistanceBound)
+          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall FastEdges ConnectedReduction BoundaryReduction Geodesic DistanceBound AdjacentLow)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
@@ -69,6 +70,7 @@ jobs:
           import FastEdges
           import BoundaryReduction
           import DistanceBound
+          import AdjacentLow
           #print axioms W402.mark_two
           #print axioms W402.missing_neighbor
           #print axioms W402.grow_one
@@ -92,5 +94,7 @@ jobs:
           #print axioms W402.outside_positions
           #print axioms W402.order_of_marked_distance
           #print axioms W402.distance_at_most_thirteen
+          #print axioms W402.loss_at_most_one
+          #print axioms W402.delete_adjacent_pair
           LEAN
           lake env lean -j1 AuditW402.lean

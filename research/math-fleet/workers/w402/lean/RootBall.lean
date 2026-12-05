@@ -16,8 +16,7 @@ theorem good_center {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.
     if G.degree v = 2 then insert v (G.neighborFinset v) else ∅
   have small (v : V) : (region v).card ≤ 3 := by
     by_cases two : G.degree v = 2
-    · have lr := Finset.card_insert_le v (G.neighborFinset v)
-      simpa [region,two] using lr
+    · simp [region,two]
     · simp [region,two]
   let excluded := region a ∪ region b
   have limit : excluded.card ≤ 6 :=

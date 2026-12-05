@@ -19,30 +19,29 @@ theorem connected_reduction
   obtain ⟨r⟩ := Fintype.card_pos_iff.mp (show 0 < Fintype.card V by omega)
   let C := G.connectedComponentMk r
   let H := G.induce C.supp
-  let S : Finset C := Finset.univ.filter fun x => x.val ∈ M
-  have degree (x : C) : H.degree x = G.degree x.val := by
+  let S : Finset C.supp := Finset.univ.filter fun x => x.val ∈ M
+  have degree (x : C.supp) : H.degree x = G.degree x.val := by
     apply SimpleGraph.degree_induce_of_neighborSet_subset
     intro y hy
     exact C.mem_supp_of_adj_mem_supp x.property hy
-  let embed : C ↪ V := ⟨Subtype.val, Subtype.val_injective⟩
+  let embed : C.supp ↪ V := ⟨Subtype.val, Subtype.val_injective⟩
   have marks : S.card ≤ M.card := by
     have incl : S.map embed ⊆ M := by
       intro v hv
       obtain ⟨x,hx,rfl⟩ := Finset.mem_map.mp hv
       exact (Finset.mem_filter.mp hx).2
     simpa only [Finset.card_map] using Finset.card_le_card incl
-  have restrictedFloor (x : C) : 2 ≤ H.degree x := by rw [degree]; exact floor _
-  have restrictedOrdinary (x : C) (notMarked : x ∉ S) : 3 ≤ H.degree x := by
+  have restrictedFloor (x : C.supp) : 2 ≤ H.degree x := by rw [degree]; exact floor _
+  have restrictedOrdinary (x : C.supp) (notMarked : x ∉ S) : 3 ≤ H.degree x := by
     rw [degree]
     apply ordinary
     intro inM
     exact notMarked (Finset.mem_filter.mpr ⟨Finset.mem_univ x, inM⟩)
-  let center : C := ⟨r, G.connectedComponentMk_mem⟩
-  have lower : 3 ≤ Fintype.card C := by
-    have h := (restrictedFloor center).trans_lt (H.degree_lt_card_verts center)
-    omega
+  let center : C.supp := ⟨r, G.connectedComponentMk_mem⟩
+  have lower : 3 ≤ Fintype.card C.supp :=
+    (restrictedFloor center).trans_lt (H.degree_lt_card_verts center)
   have upper := (Fintype.card_le_of_injective embed embed.injective).trans cap
-  obtain ⟨k,hk,cycle⟩ := connectedCase C H S C.connected_toSimpleGraph lower upper
+  obtain ⟨k,hk,cycle⟩ := connectedCase C.supp H S C.connected_toSimpleGraph lower upper
     (marks.trans few) restrictedFloor restrictedOrdinary
   exact ⟨k,hk,cycle.trans ⟨SimpleGraph.Copy.induce G C.supp⟩⟩
 

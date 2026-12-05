@@ -12,7 +12,7 @@ theorem length_of_route {V : Type*} (G : SimpleGraph V) {a b : V}
     (first : route.head hne = a) (last : route.getLast hne = b) :
     G.dist a b + 1 ≤ route.length := by
   have shortest := SimpleGraph.dist_le (G := G) (Walk.ofSupport route hne chain)
-  rw [first,last,Walk.length_ofSupport] at shortest
+  rw [Walk.length_ofSupport,first,last] at shortest
   have pos := List.length_pos_iff.mpr hne
   omega
 
@@ -30,8 +30,8 @@ theorem marked_geodesic {V : Type*} [Fintype V] (G : SimpleGraph V) (conn : G.Co
 theorem geodesic_position {V : Type*} {G : SimpleGraph V} {a b : V}
     (p : G.Walk a b) (geod : p.length = G.dist a b) (i : ℕ) (inside : i ≤ p.length) :
     G.dist a (p.getVert i) = i := by
-  have prefix := SimpleGraph.length_eq_dist_of_subwalk (G := G) geod (p.isSubwalk_take i)
-  simpa only [Walk.take_length, Nat.min_eq_left inside] using prefix.symm
+  have initialSegment := SimpleGraph.length_eq_dist_of_subwalk (G := G) geod (p.isSubwalk_take i)
+  simpa only [Walk.take_length, Nat.min_eq_left inside] using initialSegment.symm
 
 theorem path_position_mem {V : Type*} {G : SimpleGraph V} {a b : V}
     (p : G.Walk a b) (i : ℕ) : p.getVert i ∈ p.support := p.getVert_mem_support i
