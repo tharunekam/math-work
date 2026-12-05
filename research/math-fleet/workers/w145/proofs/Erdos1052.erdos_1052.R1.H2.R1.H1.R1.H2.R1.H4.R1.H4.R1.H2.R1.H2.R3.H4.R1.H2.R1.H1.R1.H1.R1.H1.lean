@@ -5,6 +5,8 @@ A factor 11 in the two-adic valuation gives the prime divisor 397 of `2^22+1`.
 Only 53 may occur twice among the odd prime divisors. Thus 397 occurs once,
 and its unitary divisor factor 398 forces 199 to divide the perfect number.
 This contradicts the restriction on prime divisors congruent to four modulo five.
+The `d = 11` case of @OjusSinghal’s `odd_sieve_extra` in upstream PR #81300
+already proves this exclusion with the same 397 to 199 chain.
 The proof uses `seed_dvd`, `fac_one`, `single_dvd` and `odd_dvd` from the
 ancestor reduction and the two-power divisibility lemma credited to @lettucrisp.
 -/
@@ -19,7 +21,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_
   have hpower : 1 + 2 ^ padicValNat 2 n ∣ n := by
     simpa only [Nat.add_comm] using OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1_H2_R1_H1_R1.two_pow_add_one_dvd hn ha
   have h397 : 397 ∈ n.primeFactors := by
-    apply mem_pf hn.2.ne' (by norm_num)
+    apply mem_pf (p := 397) hn.2.ne' (by norm_num)
     exact (show (397 : ℕ) ∣ 2 ^ (2 * 11) + 1 by decide).trans
       ((seed_dvd ha4 (by decide : 11 % 2 = 1) h11).trans hpower)
   have hfactor := single_dvd hn h397
