@@ -45,27 +45,78 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lake exe cache get
 
-      - name: Compile the weighted outmap and folded-walk modules
+      - name: Compile the graph bridge and weighted extremum
         shell: bash
         working-directory: formal
         run: |
           set -euo pipefail
           results="$GITHUB_WORKSPACE/results"
-          mkdir -p "$results" .lake/build/lib/lean
+          inputs=../evidence/research/math-fleet/workers/w58/verification_inputs
+          mkdir -p "$results" OMAReductions .lake/build/lib/lean/OMAReductions
           git -C ../evidence rev-parse HEAD > "$results/worker-commit.txt"
           git rev-parse HEAD > "$results/formal-conjectures-commit.txt"
           lean --version > "$results/lean-version.txt"
+          reduction=OMAReductions/R_Erdos86_erdos_86_R2.lean
+          cp "$inputs/Erdos86.erdos_86.R2.lean" "$reduction"
+          cp "$inputs/CubeFaceBridge.lean" .
+          test "$(git hash-object "$reduction")" = 209a0b86384547bb6285d239afe6b11b314ab2cb
+          test "$(git hash-object CubeFaceBridge.lean)" = a6d1d1ed5ead2f66f7dc0d11310a0a0c587d3ede
           cp ../evidence/research/math-fleet/workers/w58/unique_sink/*.lean .
-          failed=0
-          for name in SinkOutmap SinkFaces SinkBinomial WeightedSinkProfile FoldedIntegerWalk WeightedFoldedWalk FoldedDrift SignedBlocks FoldedTranscripts; do
-            sha256sum "$name.lean" >> "$results/source-sha256.txt"
-            printf '%s\n' "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/$name.olean $name.lean" > "$results/$name.command.txt"
-            rc=0
-            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$name.olean" "$name.lean" > "$results/$name.stdout.log" 2> "$results/$name.stderr.log" || rc=$?
+          sha256sum "$reduction" CubeFaceBridge.lean FormalConjectures/ErdosProblems/86.lean > "$results/source-sha256.txt"
+          run_check() {
+            local name="$1" rc=0
+            shift
+            printf '%q ' "$@" > "$results/$name.command.txt"
+            printf '\n' >> "$results/$name.command.txt"
+            "$@" > "$results/$name.stdout.log" 2> "$results/$name.stderr.log" || rc=$?
             printf '%s\n' "$rc" > "$results/$name.exit-status.txt"
             cat "$results/$name.stdout.log" "$results/$name.stderr.log"
-            if (( rc != 0 )); then failed=1; fi
-          done
+            return "$rc"
+          }
+          failed=0
+          run_check OfficialStatement lake build 'FormalConjectures.ErdosProblems.«86»' || failed=1
+          run_check UpstreamReduction lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R2.olean "$reduction" || failed=1
+          run_check CubeFaceBridge lake env lean -o .lake/build/lib/lean/CubeFaceBridge.olean CubeFaceBridge.lean || failed=1
+          python3 - <<'PY' > "$results/module-order.txt"
+          import graphlib, pathlib
+          source_dir = pathlib.Path("../evidence/research/math-fleet/workers/w58/unique_sink")
+          sources = {p.stem: p for p in sorted(source_dir.glob("*.lean"))}
+          dependencies = {}
+          for name, path in sources.items():
+              imports = {m for line in path.read_text().splitlines() if line.startswith("import ")
+                           for m in line.split()[1:] if m in sources}
+              dependencies[name] = sorted(imports)
+          for name in graphlib.TopologicalSorter(dependencies).static_order():
+              print(name)
+          PY
+          while IFS= read -r name; do
+            sha256sum "$name.lean" >> "$results/source-sha256.txt"
+            run_check "$name" lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$name.olean" "$name.lean" || failed=1
+          done < "$results/module-order.txt"
+          python3 - "$results" <<'PY'
+          import json, pathlib, re, sys
+          output = pathlib.Path(sys.argv[1])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          reports = {}
+          for source in sorted(pathlib.Path("../evidence/research/math-fleet/workers/w58/unique_sink").glob("*.lean")):
+              name = source.stem
+              command_exit = output / (name + ".exit-status.txt")
+              if not command_exit.exists():
+                  raise ValueError("module omitted from build: " + name)
+              if command_exit.read_text().strip() != "0":
+                  continue
+              stdout = (output / (name + ".stdout.log")).read_text()
+              ax = {}
+              for decl, names in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", stdout):
+                  ax[decl] = [x.strip() for x in names.split(",") if x.strip()]
+              for decl in re.findall(r"'([^']+)' does not depend on any axioms", stdout):
+                  ax[decl] = []
+              expected = len(re.findall(r"(?m)^#print axioms ", source.read_text()))
+              assert expected and len(ax) == expected, (name, expected, ax)
+              assert all(set(v) <= allowed for v in ax.values()), (name, ax)
+              reports[name] = ax
+          (output / "audited-axioms.json").write_text(json.dumps(reports, indent=2) + "\n")
+          PY
           exit "$failed"
 
       - name: Archive kernel receipts
