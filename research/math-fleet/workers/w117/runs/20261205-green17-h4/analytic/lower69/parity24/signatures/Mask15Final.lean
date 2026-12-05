@@ -34,7 +34,9 @@ theorem excludes_original (f : Nat → Bool)
   obtain ⟨o,mo,ho⟩ := od
   obtain ⟨j,mem,bits⟩ := List.any_eq_true.mp (incompatible me mo)
   have bound := List.mem_range.mp mem
-  obtain ⟨a,b⟩ := Bool.and_eq_true.mp bits
+  change ((!e.testBit j) && (!o.testBit j))=true at bits
+  rw [Bool.and_eq_true] at bits
+  obtain ⟨a,b⟩ := bits
   rcases partitions f original ⟨j,bound⟩ with l|r
   · have bad : e.testBit j=true := he ⟨j,bound⟩ l
     simp [bad] at a
