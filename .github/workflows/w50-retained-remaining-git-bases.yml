@@ -1,0 +1,47 @@
+name: W50 remaining retained-root interval kernels
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/retained-two-remaining-git-bases.json'
+permissions:
+  contents: read
+concurrency:
+  group: w50-actual-remaining-git-base-classifications
+  cancel-in-progress: false
+jobs:
+  classifier:
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [5396, 5452]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the remaining root groups against the archived modular base
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/grade_retained_git_window.py' ${{ matrix.first }} verified --resume-packets | tee actual-kernel.log
+          cp actual-kernel.log verified/packet/actual-kernel.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-git-original-remaining-${{ matrix.first }}
+          path: verified/packet/
+          if-no-files-found: error
+          retention-days: 21
+
