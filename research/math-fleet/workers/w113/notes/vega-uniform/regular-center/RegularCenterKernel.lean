@@ -88,7 +88,7 @@ theorem original_open_cell_guards :
     both (baseC capacity) (both (baseU capacity) (lowBoth capacity)) = true := rfl
 
 theorem half_fits :
-    every 13 (fun i => Nat.ble (optimalHalf i) (2*capacity i)) = true := rfl
+    every 13 (fun i => Nat.ble (optimalHalf i) (Nat.mul 2 (capacity i))) = true := rfl
 
 theorem half_mass : tabulateSum 13 optimalHalf = 35 := rfl
 
