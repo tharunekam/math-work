@@ -44,7 +44,7 @@ theorem unit_coefficients (select : J ↪ PhysicalFace m) (r H : PhysicalFace m)
     have square := sgn_square (insert a r) a
     have zero : (sgn (insert a r) a-1)*(sgn (insert a r) a+1)=0 := by nlinarith only [square]
     rcases mul_eq_zero.mp zero with h | h <;> omega
-  rcases sign with h | h <;> rcases bound with hz | hp | hn <;> simp [transfer,ha,h,*]
+  rcases sign with h | h <;> rcases bound with hval | hval | hval <;> simp [transfer,ha,h,hval]
 
 theorem supported_outside_core (select : J ↪ PhysicalFace m) (r H : PhysicalFace m)
     (a : Fin m) (nonzero : transfer select r H a≠0) : a∈H\r := by
@@ -59,17 +59,17 @@ theorem supported_outside_core (select : J ↪ PhysicalFace m) (r H : PhysicalFa
   have second := (bd_unit_support right).1
   exact Finset.mem_sdiff.mpr ⟨second (first (Finset.mem_insert_self _ _)),off⟩
 
-private theorem two_term_small_support (f : Fin m → ℤ) (S : PhysicalFace m) (small : S.card≤3)
+private theorem two_term_small_support {α : Type*} [Fintype α] (f : α → ℤ) (S : Finset α) (small : S.card≤3)
     (contains : ∀ a,f a≠0 → a∈S) (balance : ∑ a,f a=0)
     (vals : ∀ a,f a=0 ∨ f a=1 ∨ f a= -1) : twoTerm f := by
   classical
   let P := Finset.univ.filter (fun a => f a=1)
   let N := Finset.univ.filter (fun a => f a= -1)
-  have positive (a : Fin m) : a∈P ↔ f a=1 := by simp [P]
-  have negative (a : Fin m) : a∈N ↔ f a= -1 := by simp [N]
-  have showF (a : Fin m) : f a=(if a∈P then 1 else 0)-(if a∈N then 1 else 0) := by
+  have positive (a : α) : a∈P ↔ f a=1 := by simp [P]
+  have negative (a : α) : a∈N ↔ f a= -1 := by simp [N]
+  have showF (a : α) : f a=(if a∈P then 1 else 0)-(if a∈N then 1 else 0) := by
     rcases vals a with h|h|h <;> simp [positive,negative,h]
-  have count (t : PhysicalFace m) : (∑ a,if a∈t then (1 : ℤ) else 0)=t.card := by
+  have count (t : Finset α) : (∑ a,if a∈t then (1 : ℤ) else 0)=t.card := by
     rw [←Finset.sum_filter]
     simp
   have counts : (P.card : ℤ)-N.card=0 := calc
@@ -88,8 +88,8 @@ private theorem two_term_small_support (f : Fin m → ℤ) (S : PhysicalFace m) 
     · rw [(negative a).mp hn]; decide
   have bound := (Finset.card_le_card sub).trans small
   rw [Finset.card_union_of_disjoint dis] at bound
-  have point (T : PhysicalFace m) (cap : T.card≤1) :
-      ∃ mark : Option (Fin m),∀ a,mark=some a ↔ a∈T := by
+  have point (T : Finset α) (cap : T.card≤1) :
+      ∃ mark : Option α,∀ a,mark=some a ↔ a∈T := by
     by_cases ne : T.Nonempty
     · obtain ⟨x,hx⟩ := ne
       refine ⟨some x,fun a => ?_⟩
