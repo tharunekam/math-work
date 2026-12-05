@@ -5,7 +5,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
-from urllib.request import urlopen
+import subprocess
 
 def read(path):
     p = Path(path)
@@ -63,9 +63,8 @@ for name, by in [("queue",None),("pending","tharunekam"),("pending","lefttosolve
     args = {"view":"earliest","paths":",".join(p)}
     if by:args["by"] = by
     url = "https://www.lefttosolve.com/api/"+name+"?"+urlencode(args)
-    with urlopen(url,timeout=35) as response:
-        if response.status != 200:raise ValueError("site did not answer")
-        current[name+":"+str(by)] = r = json.load(response)
+    data = subprocess.check_output(["curl","-fsSL","--retry","1","--max-time","35",url],timeout=80)
+    current[name+":"+str(by)] = r = json.loads(data)
     if not isinstance(r.get("earliest"),dict) or not set(r["earliest"])<=set(p):
         raise ValueError("unexpected earliest-path response")
     if name=="queue" and r.get("live") is not True:raise ValueError("signed queue not live")
