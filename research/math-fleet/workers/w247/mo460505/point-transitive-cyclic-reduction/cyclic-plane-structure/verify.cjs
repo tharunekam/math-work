@@ -1,0 +1,6 @@
+'use strict';
+function reciprocal(){const out=[];for(const e of [2,3])for(let t=0;t<7;t++){const L=[],f=Array.from({length:14},()=>Array(14).fill(-1));let clashes=[];for(let i=0;i<7;i++)L.push([i,(i+1)%7,i+7],[i+7,(i+e)%7+7,(i+t)%7]);for(const abc of L)for(const a of abc)for(const b of abc)if(a!==b){const v=abc.find(x=>x!==a&&x!==b);if(f[a][b]>=0&&f[a][b]!==v)clashes.push([a,b,f[a][b],v]);f[a][b]=v}if(clashes.length){out.push({e,t,clash:clashes[0]});continue}let found;outer:for(let i=0;i<14;i++)for(let j=i+1;j<14;j++)for(let k=j+1;k<14;k++){const P=[i,j,k];for(let p=0;p<P.length;p++)for(let q=0;q<p;q++){const v=f[P[p]][P[q]];if(v>=0&&!P.includes(v))P.push(v)}if(P.length>=14||P.filter(x=>x<7).length>=4||P.filter(x=>x>=7).length>=4){found={seed:[i,j,k],closure:P};break outer}}if(!found)throw Error('surviving model');out.push({e,t,...found})}return out}
+const q=Array.from(new Set(Array.from({length:18},(_,i)=>(i+1)**2%19))).sort((a,b)=>a-b);
+const evidence={inverseFrobenius:2**9%19,order19:Array.from({length:18},(_,i)=>2**(i+1)%19).indexOf(1)+1,nontrivialSquares:q.filter(x=>x!==1),reciprocalCases:reciprocal(),normalizedTwoRows:7*7*(q.length-1)};
+if(evidence.order19!==18||evidence.inverseFrobenius!==18||evidence.normalizedTwoRows!==392)throw Error('arithmetic');
+process.stdout.write(JSON.stringify(evidence,null,2)+'\n');
