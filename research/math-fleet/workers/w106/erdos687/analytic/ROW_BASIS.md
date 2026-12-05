@@ -4,6 +4,8 @@ Let S be the finite set of sites surviving the already chosen prime rows. Let p�
 
 **Theorem.** There exists T ⊆ S with |T| ≤ 2ᵏ such that, for every r, the sites in S are all covered by r if and only if the sites in T are all covered by r. In particular, an infeasible S contains an infeasible subset of at most 2ᵏ sites. The statement permits arbitrary site sets and positive moduli, including repeated moduli if their rows are chosen independently.
 
+For k ≥ 2 this is the radius-(k−1), dimension-k case of the intersection-preserving Hamming-ball theorem of Alon, Jin and Sudakov. A site imposes the Hamming ball of vectors differing from its residue pattern in at most k−1 coordinates. Restricting the common alphabet to the allowed range in each residue coordinate preserves the intersection equality. The proof below gives the specialization directly and makes its coefficient matrix explicit. [Alon, Jin and Sudakov, Theorems 1.1 and 1.2](https://web.math.princeton.edu/~nalon/PDFS/hellyball6.pdf)
+
 **Proof.** To each b attach the polynomial
 
     F_b(X₁,…,Xₖ) = ∏ᵢ (Xᵢ − (b mod pᵢ)) ∈ ℚ[X₁,…,Xₖ].
