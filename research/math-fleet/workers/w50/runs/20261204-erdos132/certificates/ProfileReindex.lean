@@ -14,7 +14,7 @@ def profile (g : Fin 9 → Fin 9 → Fin 4) (v : Fin 9) : Profile :=
 def triple (g : Fin 9 → Fin 9 → Fin 4) : Triple :=
   ⟨profile g 6, profile g 7, profile g 8, g 6 7, g 6 8, g 7 8⟩
 
-def full (parent : Nat) (t : Triple) : Fin 9 → Fin 9 → Fin 4 :=
+@[expose] def full (parent : Nat) (t : Triple) : Fin 9 → Fin 9 → Fin 4 :=
   ProfileGraph.graph (t := 3) (by decide) parent id (TriangleOutcomes.incoming t) (TriangleOutcomes.cross t)
 
 set_option maxRecDepth 4096
