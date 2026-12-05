@@ -1,0 +1,82 @@
+name: W383 logarithmic saving below the black-run three-fifths slope
+on:
+  push:
+    branches: [research/math-fleet/w383]
+    paths:
+      - research/math-fleet/workers/w383/black-run/slope/*.lean
+      - research/math-fleet/workers/w383/black-run/slope/check-slope.py
+      - .github/workflows/w383-black-slope.yml
+concurrency:
+  group: w383-black-slope-bound
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CANONICAL: be664f0d06cbf9cc72413267b8baf16e57753784
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      BRIDGE: research/math-fleet/workers/w383
+    steps:
+      - name: Check out bridge and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w383/white-run
+            research/math-fleet/workers/w383/left-edge
+            research/math-fleet/workers/w383/black-run/slope
+      - name: Check out the registered reduction ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          persist-credentials: false
+          path: canonical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Rule30.centerColumn_frequency_half.R1.lean
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the pins and install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C canonical rev-parse HEAD:reductions/Rule30.centerColumn_frequency_half.R1.lean)" = fc80203b4584479a3bae2c3a0ffe8e1a431e193e
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json" | sha256sum --check
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          printf '%s\n' "$GITHUB_SHA" "$CANONICAL" "$FORMAL" > results/pins.txt
+      - name: Build the registered Rule 30 library and audit every research theorem
+        run: python3 -I "evidence/$BRIDGE/black-run/slope/check-slope.py"
+      - name: Retain sources, diagnostics and axiom report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w383-black-slope-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
