@@ -1175,524 +1175,6 @@ end TableauFleet
 
 namespace TableauFleet
 
-/-- A fine entry stays close to the lift of its distinct coarse label. -/
-def InBand (spacing radius rank value : ℤ) : Prop :=
-  spacing * rank - radius ≤ value ∧ value ≤ spacing * rank + radius
-
-theorem inBand_add (spacing radius rank value shift step : ℤ)
-    (h : InBand spacing radius rank value) (hs : -step ≤ shift ∧ shift ≤ step) :
-    InBand spacing (radius + step) rank (value + shift) := by
-  unfold InBand at *
-  omega
-
-theorem inBand_strict_order {spacing radius a b x y : ℤ}
-    (hgap : 2 * radius < spacing) (hD : 0 ≤ radius)
-    (ha : InBand spacing radius a x) (hb : InBand spacing radius b y)
-    (hab : a < b) : x < y := by
-  have hm := mul_le_mul_of_nonneg_left (show a + 1 ≤ b by omega)
-    (show 0 ≤ spacing by omega)
-  rw [mul_add, mul_one] at hm
-  unfold InBand at ha hb
-  omega
-
-/-- The comparison of distinct entries is unchanged even after independent fine adjustments.
-The extra unit permits the tie-breaking offset in the bounded jeu-de-taquin rule. -/
-theorem inBand_compare {spacing radius a b x y : ℤ}
-    (hgap : 2 * radius + 1 < spacing) (hD : 0 ≤ radius)
-    (ha : InBand spacing radius a x) (hb : InBand spacing radius b y)
-    (hne : a ≠ b) :
-    (x < y ↔ a < b) ∧ (x ≤ y ↔ a < b) ∧ (x + 1 < y ↔ a < b) := by
-  rcases lt_or_gt_of_ne hne with h | h
-  · have hm := mul_le_mul_of_nonneg_left (show a + 1 ≤ b by omega)
-      (show 0 ≤ spacing by omega)
-    rw [mul_add, mul_one] at hm
-    unfold InBand at ha hb
-    omega
-  · have hm := mul_le_mul_of_nonneg_left (show b + 1 ≤ a by omega)
-      (show 0 ≤ spacing by omega)
-    rw [mul_add, mul_one] at hm
-    unfold InBand at ha hb
-    omega
-
-/-- Descend an invertible fine map through stable coordinate bands with specified lifts.
-Only the finitely many lifted configurations and their round trips need stability. -/
-def coarseSlideEquiv {A B X Y : Type*} (e : X ≃ Y)
-    (liftA : A → X) (decodeA : X → A) (liftB : B → Y) (decodeB : Y → B)
-    (leftLift : ∀ a, decodeA (liftA a) = a) (rightLift : ∀ b, decodeB (liftB b) = b)
-    (leftStable : ∀ a, decodeA (e.symm (liftB (decodeB (e (liftA a))))) =
-      decodeA (e.symm (e (liftA a))))
-    (rightStable : ∀ b, decodeB (e (liftA (decodeA (e.symm (liftB b))))) =
-      decodeB (e (e.symm (liftB b)))) : A ≃ B where
-  toFun a := decodeB (e (liftA a))
-  invFun b := decodeA (e.symm (liftB b))
-  left_inv a := by
-    change decodeA (e.symm (liftB (decodeB (e (liftA a))))) = a
-    rw [leftStable, e.symm_apply_apply, leftLift]
-  right_inv b := by
-    change decodeB (e (liftA (decodeA (e.symm (liftB b))))) = b
-    rw [rightStable, e.apply_symm_apply, rightLift]
-
-end TableauFleet
-
-namespace TableauFleet
-
-/-- Ordinary jeu de taquin compares the distinct coarse entries. -/
-def npsForwardChoice (a : ℤ) : Option ℤ → Option ℤ → HCDirection
-  | none, none => .stop
-  | some b, none => if a < b then .stop else .right
-  | none, some c => if a < c then .stop else .down
-  | some b, some c =>
-      if a < b ∧ a < c then .stop else if b < c then .right else .down
-
-theorem npsForward_both {M D a b c x y z : ℤ}
-    (hm : 2 * D + 1 < M) (hd : 0 ≤ D)
-    (ha : InBand M D a x) (hb : InBand M D b y) (hc : InBand M D c z)
-    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
-    hcForwardChoice x (some y) (some z) = npsForwardChoice a (some b) (some c) := by
-  simp only [hcForwardChoice, npsForwardChoice, (inBand_compare hm hd ha hb hab).2.1, (inBand_compare hm hd ha hc hac).1,
-    (inBand_compare hm hd hb hc hbc).2.2]
-
-theorem npsForward_horiz {M D a b x y : ℤ} (hm : 2 * D + 1 < M) (hd : 0 ≤ D)
-    (ha : InBand M D a x) (hb : InBand M D b y) (hab : a ≠ b) :
-    hcForwardChoice x (some y) none = npsForwardChoice a (some b) none := by
-  simp only [hcForwardChoice, npsForwardChoice, (inBand_compare hm hd ha hb hab).2.1]
-
-theorem npsForward_vert {M D a b x y : ℤ} (hm : 2 * D + 1 < M) (hd : 0 ≤ D)
-    (ha : InBand M D a x) (hb : InBand M D b y) (hab : a ≠ b) :
-    hcForwardChoice x none (some y) = npsForwardChoice a none (some b) := by
-  simp only [hcForwardChoice, npsForwardChoice, (inBand_compare hm hd ha hb hab).1]
-
-theorem npsBackward_both {M D a b x y : ℤ} (hm : 2 * D + 1 < M) (hd : 0 ≤ D)
-    (ha : InBand M D a x) (hb : InBand M D b y) (hab : a ≠ b) :
-    hcBackwardChoice (some x) (some y) =
-      (if b < a then HCDirection.right else HCDirection.down) := by
-  have hx : x - 1 > y ↔ b < a := by
-    have he := (inBand_compare hm hd hb ha hab.symm).2.2
-    omega
-  simp only [hcBackwardChoice, hx]
-
-def swapEntries {ι : Type*} [DecidableEq ι] (a b : ι) (entry : ι → ℤ) (c : ι) : ℤ :=
-  if c = a then entry b else if c = b then entry a else entry c
-
-theorem hcSlideEdge_bands {ι : Type*} [DecidableEq ι] (a b : ι) (hab : a ≠ b)
-    (coarse fine : ι → ℤ) {M D step : ℤ} (hs : -1 ≤ step ∧ step ≤ 1)
-    (h : ∀ c, InBand M D (coarse c) (fine c)) (c : ι) :
-    InBand M (D + 1) (swapEntries a b coarse c) (hcSlideEdge a b hab step fine c) := by
-  by_cases hca : c = a
-  · subst c
-    simpa [swapEntries, hcSlideEdge, hab] using inBand_add M D (coarse b) (fine b) step 1 (h b) hs
-  by_cases hcb : c = b
-  · subst c
-    simpa [swapEntries, hcSlideEdge, hab.symm] using
-      inBand_add M D (coarse a) (fine a) 0 1 (h a) (by omega)
-  · simpa [swapEntries, hcSlideEdge, hca, hcb] using
-      inBand_add M D (coarse c) (fine c) 0 1 (h c) (by omega)
-
-theorem hcSlideEdge_symm_bands {ι : Type*} [DecidableEq ι] (a b : ι) (hab : a ≠ b)
-    (coarse fine : ι → ℤ) {M D step : ℤ} (hs : -1 ≤ step ∧ step ≤ 1)
-    (h : ∀ c, InBand M D (coarse c) (fine c)) (c : ι) :
-    InBand M (D + 1) (swapEntries a b coarse c) ((hcSlideEdge a b hab step).symm fine c) := by
-  by_cases hca : c = a
-  · subst c
-    simpa [swapEntries, hcSlideEdge, hab] using
-      inBand_add M D (coarse b) (fine b) 0 1 (h b) (by omega)
-  by_cases hcb : c = b
-  · subst c
-    simpa [swapEntries, hcSlideEdge, hab.symm, sub_eq_add_neg] using
-      inBand_add M D (coarse a) (fine a) (-step) 1 (h a) (by omega)
-  · simpa [swapEntries, hcSlideEdge, hca, hcb] using
-      inBand_add M D (coarse c) (fine c) 0 1 (h c) (by omega)
-
-end TableauFleet
-
-namespace TableauFleet
-
-theorem inBand_mono {M D E a x : ℤ} (h : InBand M D a x) (hDE : D ≤ E) :
-    InBand M E a x := by
-  unfold InBand at *
-  omega
-
-theorem swapEntries_injective {ι : Type*} [DecidableEq ι] (a b : ι)
-    {f : ι → ℤ} (hf : Function.Injective f) :
-    Function.Injective (swapEntries a b f) := by
-  have eq (i : ι) : swapEntries a b f i = f (Equiv.swap a b i) := by
-    by_cases hia : i = a
-    · subst i
-      simp [swapEntries]
-    by_cases hib : i = b
-    · subst i
-      simp [swapEntries, hia]
-    · simp [swapEntries, hia, hib, Equiv.swap_apply_of_ne_of_ne hia hib]
-  intro i j hij
-  rw [eq, eq] at hij
-  exact (Equiv.swap a b).injective (hf hij)
-
-theorem hcForwardChoice_coarse (s : Finset Cell) (c : Cell) (rank fine : HCGrid)
-    {M D : ℤ} (hm : 2 * D + 1 < M) (hd : 0 ≤ D) (inj : Function.Injective rank)
-    (h : ∀ i, InBand M D (rank i) (fine i)) :
-    hcForwardChoice (fine c) (hcRead s fine (hcRight c)) (hcRead s fine (hcDown c)) =
-      npsForwardChoice (rank c) (hcRead s rank (hcRight c)) (hcRead s rank (hcDown c)) := by
-  have hrd : hcRight c ≠ hcDown c := by
-    intro he
-    have hr := congrArg Prod.fst he
-    change c.1 = c.1 + 1 at hr
-    omega
-  by_cases hr : hcRight c ∈ s <;> by_cases hd' : hcDown c ∈ s
-  · simpa only [hcRead, if_pos hr, if_pos hd'] using
-      npsForward_both hm hd (h c) (h (hcRight c)) (h (hcDown c))
-        (inj.ne (hc_ne_right c)) (inj.ne (hc_ne_down c)) (inj.ne hrd)
-  · simpa only [hcRead, if_pos hr, if_neg hd'] using
-      npsForward_horiz hm hd (h c) (h (hcRight c)) (inj.ne (hc_ne_right c))
-  · simpa only [hcRead, if_neg hr, if_pos hd'] using
-      npsForward_vert hm hd (h c) (h (hcDown c)) (inj.ne (hc_ne_down c))
-  · simp [hcRead, hr, hd', hcForwardChoice, npsForwardChoice]
-
-def npsForwardWalk (s : Finset Cell) : ℕ → HCGrid → Cell → HCGrid × Cell
-  | 0, rank, c => (rank, c)
-  | fuel+1, rank, c =>
-      match npsForwardChoice (rank c) (hcRead s rank (hcRight c)) (hcRead s rank (hcDown c)) with
-      | .stop => (rank, c)
-      | .right => npsForwardWalk s fuel (swapEntries c (hcRight c) rank) (hcRight c)
-      | .down => npsForwardWalk s fuel (swapEntries c (hcDown c) rank) (hcDown c)
-
-/-- The ordinary and hook-content forward paths end at the same cell. Every
-integer entry stays within one additional unit of its coarse band per edge. -/
-theorem npsForwardWalk_bands (s : Finset Cell) (fuel : ℕ) (c : Cell)
-    (rank fine : HCGrid) {M D : ℤ} (hM : 2 * (D + fuel) + 1 < M) (hD : 0 ≤ D)
-    (hi : Function.Injective rank) (h : ∀ i, InBand M D (rank i) (fine i)) :
-    (hcForwardWalk s fuel fine c).2 = (npsForwardWalk s fuel rank c).2 ∧
-    Function.Injective (npsForwardWalk s fuel rank c).1 ∧
-    ∀ i, InBand M (D + fuel) ((npsForwardWalk s fuel rank c).1 i)
-      ((hcForwardWalk s fuel fine c).1 i) := by
-  induction fuel generalizing c rank fine D with
-  | zero => simpa [hcForwardWalk, npsForwardWalk] using And.intro (rfl : c = c) (And.intro hi h)
-  | succ fuel ih =>
-    have cEq := hcForwardChoice_coarse s c rank fine (by omega : 2 * D + 1 < M) hD hi h
-    have radius : D + ((fuel + 1 : ℕ) : ℤ) = D + 1 + (fuel : ℤ) := by
-      push_cast
-      ring
-    cases hc : npsForwardChoice (rank c) (hcRead s rank (hcRight c)) (hcRead s rank (hcDown c)) with
-    | stop =>
-      simp only [hcForwardWalk,npsForwardWalk,cEq,hc]
-      exact ⟨rfl, hi, fun i => inBand_mono (h i) (by omega)⟩
-    | right =>
-      have Q := ih (hcRight c) (swapEntries c (hcRight c) rank)
-        (hcSlideEdge c (hcRight c) (hc_ne_right c) 1 fine) (D := D+1) (by omega) (by omega)
-        (swapEntries_injective _ _ hi)
-        (hcSlideEdge_bands _ _ (hc_ne_right c) rank fine (by omega) h)
-      simpa only [hcForwardWalk,npsForwardWalk,cEq,hc,radius] using Q
-    | down =>
-      have Q := ih (hcDown c) (swapEntries c (hcDown c) rank)
-        (hcSlideEdge c (hcDown c) (hc_ne_down c) (-1) fine) (D := D+1) (by omega) (by omega)
-        (swapEntries_injective _ _ hi)
-        (hcSlideEdge_bands _ _ (hc_ne_down c) rank fine (by omega) h)
-      simpa only [hcForwardWalk,npsForwardWalk,cEq,hc,radius] using Q
-
-end TableauFleet
-
-namespace TableauFleet
-
-/-- Two integer coordinate systems for the same distinct coarse entries make
-the same backward comparison, including at a boundary with a missing cell. -/
-theorem backwardChoice_bands_agree
-    {ι : Type*} (rank f g : ι → ℤ) (left above : Option ι)
-    {M N D E : ℤ} (hm : 2 * D + 1 < M) (hn : 2 * E + 1 < N)
-    (hd : 0 ≤ D) (he : 0 ≤ E) (inj : Function.Injective rank)
-    (hf : ∀ i, InBand M D (rank i) (f i)) (hg : ∀ i, InBand N E (rank i) (g i)) :
-    hcBackwardChoice (left.map f) (above.map f) =
-      hcBackwardChoice (left.map g) (above.map g) := by
-  cases left with
-  | none => cases above <;> rfl
-  | some l =>
-    cases above with
-    | none => rfl
-    | some a =>
-      by_cases hla : l = a
-      · subst a
-        simp [hcBackwardChoice, show ¬ f l - 1 > f l by omega,
-          show ¬ g l - 1 > g l by omega]
-      · exact (npsBackward_both hm hd (hf l) (hf a) (inj.ne hla)).trans
-          (npsBackward_both hn he (hg l) (hg a) (inj.ne hla)).symm
-
-def backwardPort (s : Finset Cell) (p : Prop) [Decidable p] (c : Cell) : Option Cell :=
-  if p ∧ c ∈ s then some c else none
-
-theorem backwardPort_map (s : Finset Cell) (p : Prop) [Decidable p]
-    (f : HCGrid) (c : Cell) :
-    (backwardPort s p c).map f = if p then hcRead s f c else none := by
-  by_cases hp : p <;> by_cases hc : c ∈ s <;> simp [backwardPort, hcRead, hp, hc]
-
-/-- All candidates trace identical backward paths in the two embeddings.
-The same assertion also covers paths that fail to reach the pivot. -/
-theorem hcBackPath_bands_agree (s : Finset Cell) (pivot : Cell) (rank f g : HCGrid)
-    {M N D E : ℤ} (hm : 2 * D + 1 < M) (hn : 2 * E + 1 < N)
-    (hd : 0 ≤ D) (he : 0 ≤ E) (inj : Function.Injective rank)
-    (hf : ∀ i, InBand M D (rank i) (f i)) (hg : ∀ i, InBand N E (rank i) (g i))
-    (fuel : ℕ) (c : Cell) :
-    hcBackPath s f pivot fuel c = hcBackPath s g pivot fuel c := by
-  have choice (i : Cell) := backwardChoice_bands_agree rank f g
-    (backwardPort s (pivot.2 < i.2) (i.1, i.2 - 1))
-    (backwardPort s (0 < i.1) (i.1 - 1, i.2)) hm hn hd he inj hf hg
-  simp only [backwardPort_map] at choice
-  induction fuel generalizing c with
-  | zero => rfl
-  | succ fuel ih => simp only [hcBackPath, choice c, ih]
-
-/-- The hook offsets determine the candidate list and all paths agree, so the
-algorithm selects exactly the same winning candidate in either embedding. -/
-theorem hcPickPath_bands_agree (s : Finset Cell) (pivot : Cell) (rank f g hook : HCGrid)
-    {M N D E : ℤ} (hm : 2 * D + 1 < M) (hn : 2 * E + 1 < N)
-    (hd : 0 ≤ D) (he : 0 ≤ E) (inj : Function.Injective rank)
-    (hf : ∀ i, InBand M D (rank i) (f i)) (hg : ∀ i, InBand N E (rank i) (g i)) :
-    hcPickPath s f hook pivot = hcPickPath s g hook pivot := by
-  have eqpath := fun c => hcBackPath_bands_agree s pivot rank f g hm hn hd he inj hf hg
-    (s.card + 1) c
-  unfold hcPickPath
-  simp_rw [eqpath]
-
-/-- The corresponding inverse motion on unadjusted, pairwise distinct labels. -/
-def npsUndoPath : List Cell → HCGrid → HCGrid
-  | c :: prev :: rest, rank => npsUndoPath (prev :: rest) (swapEntries prev c rank)
-  | _, rank => rank
-
-theorem inverseEdge_bands (prev c : Cell) (rank fine : HCGrid) {M D step : ℤ}
-    (hs : -1 ≤ step ∧ step ≤ 1) (h : ∀ i, InBand M D (rank i) (fine i)) (i : Cell) :
-    InBand M (D + 1) (swapEntries prev c rank i)
-      (if i = prev then fine c else if i = c then fine prev - step else fine i) := by
-  by_cases hip : i = prev
-  · simp only [swapEntries, if_pos hip]
-    exact inBand_mono (h c) (by omega)
-  by_cases hic : i = c
-  · simp only [swapEntries, if_neg hip, if_pos hic]
-    simpa only [sub_eq_add_neg] using inBand_add M D (rank prev) (fine prev)
-      (-step) 1 (h prev) (by omega)
-  · simp only [swapEntries, if_neg hip, if_neg hic]
-    exact inBand_mono (h i) (by omega)
-
-theorem npsUndoPath_bands (M : ℤ) :
-    ∀ (path : List Cell) (rank fine : HCGrid) (D : ℤ),
-      Function.Injective rank → (∀ i, InBand M D (rank i) (fine i)) →
-      Function.Injective (npsUndoPath path rank) ∧
-      ∀ i, InBand M (D + path.length) (npsUndoPath path rank i) (hcUndoPath path fine i)
-  | [], _, _, _, inj, h => by simpa [npsUndoPath, hcUndoPath] using And.intro inj h
-  | [_], _, _, _, inj, h => by
-      refine ⟨inj, fun i => inBand_mono (h i) ?_⟩
-      simp
-  | c :: b :: tail, rank, fine, D, inj, h => by
-      let δ : ℤ := if b.1 = c.1 then 1 else -1
-      let next : HCGrid := fun i => if i = b then fine c else if i = c then fine b - δ else fine i
-      have hs : -1 ≤ δ ∧ δ ≤ 1 := by unfold δ; split <;> decide
-      have rec := npsUndoPath_bands M (b :: tail) (swapEntries b c rank) next (D + 1)
-        (swapEntries_injective b c inj) (inverseEdge_bands b c rank fine hs h)
-      refine ⟨rec.1, fun i => inBand_mono (rec.2 i) ?_⟩
-      simp only [List.length_cons, Nat.cast_add, Nat.cast_one]
-      omega
-
-end TableauFleet
-
-namespace TableauFleet
-
-/-- Ordinary insertion records the same hook offset when a slide ends at the
-same cell, independently of the values stored in the moving tableau. -/
-def npsInsert (s : Finset Cell) (state : HCGrid × HCGrid) (pivot : Cell) :
-    HCGrid × HCGrid :=
-  let (t, last) := npsForwardWalk s (hcFuel s) state.1 pivot
-  (t, fun c => if c.2 = pivot.2 then
-       hcRecord pivot.1 last.1 ((last.2 : ℤ) - pivot.2) (fun i => state.2 (i, pivot.2)) c.1
-     else state.2 c)
-
-def npsForward (s : Finset Cell) (rank : HCGrid) : HCGrid × HCGrid :=
-  (hcColumnOrder s).reverse.foldl (npsInsert s) (rank, fun _ => 0)
-
-theorem npsInsert_bands (s : Finset Cell) (pivot : Cell)
-    (rankState fineState : HCGrid × HCGrid) {M D : ℤ}
-    (hm : 2 * (D + (hcFuel s : ℕ)) + 1 < M) (hd : 0 ≤ D)
-    (hi : Function.Injective rankState.1) (hh : rankState.2 = fineState.2)
-    (hb : ∀ i, InBand M D (rankState.1 i) (fineState.1 i)) :
-    (npsInsert s rankState pivot).2 = (hcInsert s fineState pivot).2 ∧
-    Function.Injective (npsInsert s rankState pivot).1 ∧
-    ∀ i, InBand M (D + (hcFuel s : ℕ))
-      ((npsInsert s rankState pivot).1 i) ((hcInsert s fineState pivot).1 i) := by
-  have h := npsForwardWalk_bands s (hcFuel s) pivot rankState.1 fineState.1 hm hd hi hb
-  unfold npsInsert hcInsert
-  rcases hp : npsForwardWalk s (hcFuel s) rankState.1 pivot with ⟨r, p⟩
-  rcases hq : hcForwardWalk s (hcFuel s) fineState.1 pivot with ⟨f, q⟩
-  rw [hp, hq] at h
-  obtain ⟨he, hinj, hb'⟩ := h
-  change q = p at he
-  subst q
-  exact ⟨by simp only [hh], hinj, hb'⟩
-
-/-- Run an arbitrary list of insertions. The maximal accumulated disturbance
-is one per edge and at most the walk fuel per insertion. -/
-theorem npsInsert_fold_bands (s : Finset Cell) (pivots : List Cell)
-    (rankState fineState : HCGrid × HCGrid) {M D : ℤ}
-    (hm : 2 * (D + (hcFuel s : ℤ) * (pivots.length : ℤ)) + 1 < M)
-    (hd : 0 ≤ D) (hi : Function.Injective rankState.1) (hh : rankState.2 = fineState.2)
-    (hb : ∀ i, InBand M D (rankState.1 i) (fineState.1 i)) :
-    (pivots.foldl (npsInsert s) rankState).2 = (pivots.foldl (hcInsert s) fineState).2 ∧
-    Function.Injective (pivots.foldl (npsInsert s) rankState).1 ∧
-    ∀ i, InBand M (D + (hcFuel s : ℤ) * (pivots.length : ℤ))
-      ((pivots.foldl (npsInsert s) rankState).1 i) ((pivots.foldl (hcInsert s) fineState).1 i) := by
-  induction pivots generalizing rankState fineState D with
-  | nil => simpa using And.intro hh (And.intro hi hb)
-  | cons p ps ih =>
-    have hstep : 2 * (D + (hcFuel s : ℤ)) + 1 < M := by
-      have hz : 0 ≤ (hcFuel s : ℤ) * (ps.length : ℤ) := by positivity
-      simp only [List.length_cons, Nat.cast_add, Nat.cast_one, mul_add, mul_one] at hm
-      omega
-    obtain ⟨hooks, inj, bands⟩ := npsInsert_bands s p rankState fineState hstep hd hi hh hb
-    have step :
-        D + (hcFuel s : ℤ) * ((p :: ps).length : ℤ) =
-        (D + (hcFuel s : ℤ)) + (hcFuel s : ℤ) * (ps.length : ℤ) := by
-      simp only [List.length_cons, Nat.cast_add, Nat.cast_one, mul_add, mul_one]
-      ring
-    rw [step] at hm ⊢
-    exact ih (npsInsert s rankState p) (hcInsert s fineState p)
-      (D := D + (hcFuel s : ℤ)) hm (by positivity) inj hooks bands
-
-theorem hcColumnOrder_length (s : Finset Cell) : (hcColumnOrder s).length = s.card := by
-  have nd : (hcColumnOrder s).Nodup := (hcColumnOrder_pairwise s).imp (by
-    intro a b h eq
-    subst b
-    exact (hcBefore_asymm h) h)
-  have elems : (hcColumnOrder s).toFinset = s := by
-    ext c
-    simpa only [List.mem_toFinset] using (hcColumnOrder_mem (s := s) (c := c))
-  rw [← List.toFinset_card_of_nodup nd, elems]
-
-/-- The whole bounded forward algorithm produces exactly the ordinary hook
-record and moves every entry by at most the number of cells times the walk fuel. -/
-theorem npsForward_bands (s : Finset Cell) (rank fine : HCGrid) {M D : ℤ}
-    (hm : 2 * (D + (hcFuel s : ℤ) * s.card) + 1 < M) (hd : 0 ≤ D)
-    (hi : Function.Injective rank) (hb : ∀ i, InBand M D (rank i) (fine i)) :
-    (npsForward s rank).2 = (hcForward s fine).2 ∧
-    Function.Injective (npsForward s rank).1 ∧
-    ∀ i, InBand M (D + (hcFuel s : ℤ) * s.card)
-      ((npsForward s rank).1 i) ((hcForward s fine).1 i) := by
-  have hm' :
-      2 * (D + (hcFuel s : ℤ) * ((hcColumnOrder s).reverse.length : ℤ)) + 1 < M := by
-    simpa [hcColumnOrder_length] using hm
-  simpa [npsForward, hcForward, hcColumnOrder_length] using
-    npsInsert_fold_bands s (hcColumnOrder s).reverse (rank, fun _ => 0) (fine, fun _ => 0)
-      hm' hd hi rfl hb
-
-end TableauFleet
-
-namespace TableauFleet
-
-open OMA.S_mo_270482
-
-/-- Positive ranks on the diagram and distinct negative sentinels off it give
-an injective total grid for the coarse comparison theorems. -/
-def paddedRank (s : Finset Cell) (labels : Labeling s) (c : Cell) : ℤ :=
-  if h : c ∈ s then ((labels ⟨c, h⟩).val : ℤ) + 1 else -(Encodable.encode c : ℤ) - 1
-
-theorem paddedRank_injective (s : Finset Cell) (labels : Labeling s) :
-    Function.Injective (paddedRank s labels) := by
-  intro a b hab
-  by_cases ha : a ∈ s <;> by_cases hb : b ∈ s
-  · simp only [paddedRank, dif_pos ha, dif_pos hb] at hab
-    have he : labels ⟨a, ha⟩ = labels ⟨b, hb⟩ := Fin.ext (by omega)
-    exact congrArg Subtype.val (labels.injective he)
-  · simp only [paddedRank, dif_pos ha, dif_neg hb] at hab
-    omega
-  · simp only [paddedRank, dif_neg ha, dif_pos hb] at hab
-    omega
-  · simp only [paddedRank, dif_neg ha, dif_neg hb] at hab
-    exact Encodable.encode_injective (by omega)
-
-theorem paddedRank_inside (s : Finset Cell) (labels : Labeling s) (c : ↥s) :
-    1 ≤ paddedRank s labels c.val ∧ paddedRank s labels c.val ≤ s.card := by
-  have hu := (labels c).isLt
-  simp only [paddedRank, dif_pos c.property]
-  omega
-
-theorem paddedRank_swap (s : Finset Cell) (labels : Labeling s) (a b : ↥s) :
-    paddedRank s ((Equiv.swap a b).trans labels) =
-      swapEntries a.val b.val (paddedRank s labels) := by
-  funext c
-  by_cases hc : c ∈ s
-  · let C : ↥s := ⟨c, hc⟩
-    by_cases hca : C = a
-    · have hval := congrArg Subtype.val hca
-      change c = a.val at hval
-      subst c
-      simp [paddedRank, swapEntries, a.property, b.property]
-    by_cases hcb : C = b
-    · have hval := congrArg Subtype.val hcb
-      change c = b.val at hval
-      subst c
-      have hba : b.val ≠ a.val := fun he => hca (Subtype.ext he)
-      simp [paddedRank, swapEntries, a.property, b.property, hba]
-    · have hca' : c ≠ a.val := fun he => hca (Subtype.ext he)
-      have hcb' : c ≠ b.val := fun he => hcb (Subtype.ext he)
-      simp [paddedRank, swapEntries, hc, hca', hcb', Equiv.swap_apply_of_ne_of_ne hca hcb, C]
-  · have hca : c ≠ a.val := fun he => hc (he ▸ a.property)
-    have hcb : c ≠ b.val := fun he => hc (he ▸ b.property)
-    simp [paddedRank, swapEntries, hc, hca, hcb]
-
-/-- A multiple of every positive rank lies inside the signed content interval
-as soon as the spacing is larger than every occupied row number. -/
-def liftRankContent (s : Finset Cell) (labels : Labeling s) (spacing : ℕ)
-    (rows : ∀ c ∈ s, c.1 < spacing) : HCSignedContent (spacing * (s.card + 1)) s :=
-  fun c => ⟨(spacing : ℤ) * paddedRank s labels c.val, by
-    obtain ⟨hl, hu⟩ := paddedRank_inside s labels c
-    have hrow := rows c.val c.property
-    have hn : 0 ≤ (spacing : ℤ) := by positivity
-    have low := mul_le_mul_of_nonneg_left hl hn
-    have high := mul_le_mul_of_nonneg_left hu hn
-    simp only [mul_one] at low
-    push_cast
-    constructor
-    · omega
-    · rw [mul_add, mul_one]
-      omega⟩
-
-/-- A standard filling lifted with positive spacing is an actual bounded
-semistandard tableau. Its registered off-diagram value is one. -/
-def liftRankTableau (shape : YoungDiagram) (T : StandardTableau shape.cells)
-    (spacing : ℕ) (pos : 0 < spacing) : HCTableau shape (spacing * (shape.card + 1)) where
-  entry i j := if (i,j) ∈ shape.cells then (spacing : ℤ) * paddedRank shape.cells T.val (i,j) else 1
-  positive i j := by
-    by_cases h : (i,j) ∈ shape.cells
-    · simp only [if_pos h]
-      have hl := (paddedRank_inside shape.cells T.val ⟨(i,j),h⟩).1
-      have := mul_le_mul_of_nonneg_left hl (show 0 ≤ (spacing : ℤ) by positivity)
-      simp only [mul_one] at this
-      omega
-    · simp [h]
-  bounded i j h := by
-    have hc : (i,j) ∈ shape.cells := h
-    simp only [if_pos hc]
-    have hu := (paddedRank_inside shape.cells T.val ⟨(i,j),hc⟩).2
-    have hm := mul_le_mul_of_nonneg_left hu (show 0 ≤ (spacing : ℤ) by positivity)
-    change _ ≤ ((spacing * (shape.cells.card + 1) : ℕ) : ℤ)
-    push_cast
-    rw [mul_add, mul_one]
-    omega
-  rows {i j₁ j₂} hj h := by
-    have hr : (i,j₁) ∈ shape.cells := shape.up_left_mem le_rfl hj.le h
-    have hs : (i,j₂) ∈ shape.cells := h
-    simp only [if_pos hr, if_pos hs, paddedRank, dif_pos hr, dif_pos hs]
-    have hh := T.property.1 ⟨(i,j₁),hr⟩ ⟨(i,j₂),hs⟩ rfl hj
-    apply mul_le_mul_of_nonneg_left _ (by positivity)
-    exact_mod_cast (Nat.succ_le_succ (Fin.le_def.mp hh.le))
-  cols {i₁ i₂ j} hi h := by
-    have hr : (i₁,j) ∈ shape.cells := shape.up_left_mem hi.le le_rfl h
-    have hs : (i₂,j) ∈ shape.cells := h
-    simp only [if_pos hr, if_pos hs, paddedRank, dif_pos hr, dif_pos hs]
-    have hh := T.property.2 ⟨(i₁,j),hr⟩ ⟨(i₂,j),hs⟩ rfl hi
-    apply mul_lt_mul_of_pos_left _ (by exact_mod_cast pos)
-    exact_mod_cast (Nat.succ_lt_succ (Fin.lt_def.mp hh))
-  outside i j h := by
-    have hc : (i,j) ∉ shape.cells := h
-    simp [hc]
-
-end TableauFleet
-
-namespace TableauFleet
-
 /-- Change only the off-diagram values of a grid. -/
 def gridPad (s : Finset Cell) (outside t : HCGrid) (c : Cell) : ℤ :=
   if c ∈ s then t c else outside c
@@ -1779,95 +1261,6 @@ theorem hcForward_gridPad (s : Finset Cell) (outside t : HCGrid) :
 
 end TableauFleet
 
-/-! # Support of successful inverse hook–content paths -/
-
-namespace TableauFleet
-
-private theorem hcRead_isSome (s : Finset Cell) (t : HCGrid) (c : Cell) :
-    (hcRead s t c).isSome = true ↔ c ∈ s := by
-  by_cases h : c ∈ s <;> simp [hcRead, h]
-
-private theorem hcBack_leftPresent {left upper : Option ℤ}
-    (ch : hcBackwardChoice left upper = .right) : left.isSome = true := by
-  cases left with
-  | none => cases upper <;> simp [hcBackwardChoice] at ch
-  | some x => rfl
-
-private theorem hcBack_upperPresent {left upper : Option ℤ}
-    (ch : hcBackwardChoice left upper = .down) : upper.isSome = true := by
-  cases upper with
-  | none => cases left <;> simp [hcBackwardChoice] at ch
-  | some y => rfl
-
-private theorem hcCheckedStep_mem {s : Finset Cell} {t : HCGrid} {a : Cell}
-    {allowed : Prop} [Decidable allowed]
-    (h : (if allowed then hcRead s t a else none).isSome = true) : a ∈ s := by
-  by_cases yes : allowed
-  · exact (hcRead_isSome _ _ _).mp (by simpa [yes] using h)
-  · simp [yes] at h
-
-private theorem hcConsMap_mem {s : Finset Cell} {head : Cell} {tail : Option (List Cell)}
-    {path : List Cell} (h : tail.map (head :: ·) = some path) (hh : head ∈ s)
-    (ht : ∀ xs, tail = some xs → ∀ z ∈ xs, z ∈ s) : ∀ z ∈ path, z ∈ s := by
-  cases eq : tail with
-  | none => simp [eq] at h
-  | some xs =>
-    have same : head :: xs = path := by simpa [eq] using h
-    subst path
-    intro z hz
-    rcases List.mem_cons.mp hz with rfl | member
-    · exact hh
-    · exact ht xs eq z member
-
-/-- Every successfully traced candidate path stays in the diagram. This only
-assumes that its first cell is present, independently of any order condition
-or of how the entries are extended outside the diagram. -/
-theorem hcBackPath_mem (s : Finset Cell) (t : HCGrid) (pivot : Cell)
-    (fuel : ℕ) (start : Cell) (path : List Cell) (hs : start ∈ s)
-    (h : hcBackPath s t pivot fuel start = some path) : ∀ z ∈ path, z ∈ s := by
-  induction fuel generalizing start path with
-  | zero =>
-    by_cases hit : start = pivot
-    · have eq : [start] = path := by simpa [hcBackPath, hit] using h
-      subst path
-      simpa using hs
-    · simp [hcBackPath, hit] at h
-  | succ n ih =>
-    by_cases hit : start = pivot
-    · have eq : [start] = path := by simpa [hcBackPath, hit] using h
-      subst path
-      simpa using hs
-    by_cases bad : start.1 < pivot.1 ∨ start.2 < pivot.2
-    · simp [hcBackPath, hit, bad] at h
-    let left : Option ℤ :=
-      if pivot.2 < start.2 then hcRead s t (start.1, start.2-1) else none
-    let upper : Option ℤ :=
-      if 0 < start.1 then hcRead s t (start.1-1,start.2) else none
-    have reduced : (match hcBackwardChoice left upper with
-        | .stop => none
-        | .right => (hcBackPath s t pivot n (start.1,start.2-1)).map (start :: ·)
-        | .down => (hcBackPath s t pivot n (start.1-1,start.2)).map (start :: ·)) = some path := by
-      simpa only [hcBackPath, if_neg hit, if_neg bad] using h
-    cases ch : hcBackwardChoice left upper with
-    | stop =>
-      have impossible : (none : Option (List Cell)) = some path := by
-        simpa only [ch] using reduced
-      contradiction
-    | right =>
-      have memLeft := hcCheckedStep_mem (hcBack_leftPresent ch)
-      apply hcConsMap_mem (head := start) (tail := hcBackPath s t pivot n (start.1,start.2-1))
-        (path := path) _ hs
-      · intro xs eq; exact ih _ _ memLeft eq
-      · simpa only [ch] using reduced
-    | down =>
-      have memUpper := hcCheckedStep_mem (hcBack_upperPresent ch)
-      apply hcConsMap_mem (head := start) (tail := hcBackPath s t pivot n (start.1-1,start.2))
-        (path := path) _ hs
-      · intro xs eq; exact ih _ _ memUpper eq
-      · simpa only [ch] using reduced
-
-end TableauFleet
-
 namespace TableauFleet
 
 /-- The lower-left rectangle supplied by the Young property contains at
@@ -1901,15 +1294,15 @@ theorem hcBackDir_left {s : Finset Cell} {t : HCGrid} {p c : Cell}
     (h : hcBackDir s t p c = .right) : p.2 < c.2 := by
   by_contra hn
   simp only [hcBackDir, if_neg hn] at h
-  cases (if 0 < c.1 then hcRead s t (c.1-1,c.2) else none) <;>
-    simp [hcBackwardChoice] at h
+  cases he : (if 0 < c.1 then hcRead s t (c.1-1,c.2) else none) <;>
+    simp [he, hcBackwardChoice] at h
 
 theorem hcBackDir_up {s : Finset Cell} {t : HCGrid} {p c : Cell}
     (h : hcBackDir s t p c = .down) : 0 < c.1 := by
   by_contra hn
   simp only [hcBackDir, if_neg hn] at h
-  cases (if p.2 < c.2 then hcRead s t (c.1,c.2-1) else none) <;>
-    simp [hcBackwardChoice] at h
+  cases he : (if p.2 < c.2 then hcRead s t (c.1,c.2-1) else none) <;>
+    simp [he, hcBackwardChoice] at h
 
 private theorem hcBackDir_advances {μ : YoungDiagram} {t : HCGrid} {p c : Cell}
     (hc : c ∈ μ) (hj : p.2 ≤ c.2) (hi : p.1 ≤ c.1) (hne : c ≠ p) :
@@ -2793,7 +2186,7 @@ theorem hcDivergenceWitness {last other a b : Cell} {xs ys : List Cell}
         exact disj c (List.mem_cons_of_mem _ hx) (List.mem_cons_of_mem _ hy)
       have different : a' ≠ b' := by
         intro he
-        exact separate a' forward.head_mem (he ▸ backward.head_mem)
+        exact separate a' forward.head_mem (by simpa only [he] using backward.head_mem)
       have strict : b'.2 < a'.2 := by
         by_contra hn
         apply different
@@ -2899,7 +2292,7 @@ theorem hcOrderedWitness {last other root : Cell} {xs ys : List Cell}
           change a.1=a.1+1 at e
           omega
         have dis := hcNoJoin_disjoint shared firstTail secondTail ne
-        have rank : hcRank (hcRight a) = hcRank (hcDown a) := by simp [hcRank,hcRight,hcDown]; omega
+        have rank : hcRank (hcRight a) = hcRank (hcDown a) := by simp [hcRank,hcRight,hcDown] <;> omega
         obtain ⟨z,hz,hy,hr⟩ := hcDivergenceWitness firstTail secondTail rank
           (Nat.lt_succ_self _) dis height.le
         exact ⟨z,List.mem_cons_of_mem _ hz,hy,hr⟩
@@ -3383,6 +2776,95 @@ theorem hcCovered_advance {marked : Set Cell} {f : ℕ → ℕ} {p a : Cell} {xs
   rcases hm with old | ⟨i,j,rfl,edge⟩
   · exact (cover c old).trans_le (le_max_left _ _)
   · exact hcWest_excluded tr edge
+
+end TableauFleet
+
+/-! # Support of successful inverse hook–content paths -/
+
+namespace TableauFleet
+
+private theorem hcRead_isSome (s : Finset Cell) (t : HCGrid) (c : Cell) :
+    (hcRead s t c).isSome = true ↔ c ∈ s := by
+  by_cases h : c ∈ s <;> simp [hcRead, h]
+
+private theorem hcBack_leftPresent {left upper : Option ℤ}
+    (ch : hcBackwardChoice left upper = .right) : left.isSome = true := by
+  cases left with
+  | none => cases upper <;> simp [hcBackwardChoice] at ch
+  | some x => rfl
+
+private theorem hcBack_upperPresent {left upper : Option ℤ}
+    (ch : hcBackwardChoice left upper = .down) : upper.isSome = true := by
+  cases upper with
+  | none => cases left <;> simp [hcBackwardChoice] at ch
+  | some y => rfl
+
+private theorem hcCheckedStep_mem {s : Finset Cell} {t : HCGrid} {a : Cell}
+    {allowed : Prop} [Decidable allowed]
+    (h : (if allowed then hcRead s t a else none).isSome = true) : a ∈ s := by
+  by_cases yes : allowed
+  · exact (hcRead_isSome _ _ _).mp (by simpa [yes] using h)
+  · simp [yes] at h
+
+private theorem hcConsMap_mem {s : Finset Cell} {head : Cell} {tail : Option (List Cell)}
+    {path : List Cell} (h : tail.map (head :: ·) = some path) (hh : head ∈ s)
+    (ht : ∀ xs, tail = some xs → ∀ z ∈ xs, z ∈ s) : ∀ z ∈ path, z ∈ s := by
+  cases eq : tail with
+  | none => simp [eq] at h
+  | some xs =>
+    have same : head :: xs = path := by simpa [eq] using h
+    subst path
+    intro z hz
+    rcases List.mem_cons.mp hz with rfl | member
+    · exact hh
+    · exact ht xs eq z member
+
+/-- Every successfully traced candidate path stays in the diagram. This only
+assumes that its first cell is present, independently of any order condition
+or of how the entries are extended outside the diagram. -/
+theorem hcBackPath_mem (s : Finset Cell) (t : HCGrid) (pivot : Cell)
+    (fuel : ℕ) (start : Cell) (path : List Cell) (hs : start ∈ s)
+    (h : hcBackPath s t pivot fuel start = some path) : ∀ z ∈ path, z ∈ s := by
+  induction fuel generalizing start path with
+  | zero =>
+    by_cases hit : start = pivot
+    · have eq : [start] = path := by simpa [hcBackPath, hit] using h
+      subst path
+      simpa using hs
+    · simp [hcBackPath, hit] at h
+  | succ n ih =>
+    by_cases hit : start = pivot
+    · have eq : [start] = path := by simpa [hcBackPath, hit] using h
+      subst path
+      simpa using hs
+    by_cases bad : start.1 < pivot.1 ∨ start.2 < pivot.2
+    · simp [hcBackPath, hit, bad] at h
+    let left : Option ℤ :=
+      if pivot.2 < start.2 then hcRead s t (start.1, start.2-1) else none
+    let upper : Option ℤ :=
+      if 0 < start.1 then hcRead s t (start.1-1,start.2) else none
+    have reduced : (match hcBackwardChoice left upper with
+        | .stop => none
+        | .right => (hcBackPath s t pivot n (start.1,start.2-1)).map (start :: ·)
+        | .down => (hcBackPath s t pivot n (start.1-1,start.2)).map (start :: ·)) = some path := by
+      simpa only [hcBackPath, if_neg hit, if_neg bad] using h
+    cases ch : hcBackwardChoice left upper with
+    | stop =>
+      have impossible : (none : Option (List Cell)) = some path := by
+        simpa only [ch] using reduced
+      contradiction
+    | right =>
+      have memLeft := hcCheckedStep_mem (hcBack_leftPresent ch)
+      apply hcConsMap_mem (head := start) (tail := hcBackPath s t pivot n (start.1,start.2-1))
+        (path := path) _ hs
+      · intro xs eq; exact ih _ _ memLeft eq
+      · simpa only [ch] using reduced
+    | down =>
+      have memUpper := hcCheckedStep_mem (hcBack_upperPresent ch)
+      apply hcConsMap_mem (head := start) (tail := hcBackPath s t pivot n (start.1-1,start.2))
+        (path := path) _ hs
+      · intro xs eq; exact ih _ _ memUpper eq
+      · simpa only [ch] using reduced
 
 end TableauFleet
 
@@ -3948,6 +3430,333 @@ end TableauFleet
 
 namespace TableauFleet
 
+theorem hcGridEdge_rank {a b : Cell} (h : b = hcRight a ∨ b = hcDown a) :
+    hcRank b = hcRank a + 1 := by
+  rcases h with rfl | rfl <;> simp [hcRank,hcRight,hcDown] <;> omega
+
+/-- A reverse path remembers which direction was actually selected on its
+static input grid at each of its vertices. -/
+inductive HCBackReads (s : Finset Cell) (t : HCGrid) (p : Cell) : Cell → List Cell → Prop
+  | done : HCBackReads s t p p [p]
+  | west {b : Cell} {xs : List Cell} (dir : hcBackDir s t p (hcRight b) = .right)
+      (tail : HCBackReads s t p b xs) : HCBackReads s t p (hcRight b) (hcRight b :: xs)
+  | north {b : Cell} {xs : List Cell} (dir : hcBackDir s t p (hcDown b) = .down)
+      (tail : HCBackReads s t p b xs) : HCBackReads s t p (hcDown b) (hcDown b :: xs)
+
+theorem HCBackReads.trace {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : List Cell}
+    (h : HCBackReads s t p a xs) : HCBackTrace p a xs := by
+  induction h with
+  | done => exact .done
+  | west _ _ ih => exact .step (Or.inl rfl) ih
+  | north _ _ ih => exact .step (Or.inr rfl) ih
+
+theorem HCBackReads.length_rank {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : List Cell}
+    (h : HCBackReads s t p a xs) : xs.length + hcRank p = hcRank a + 1 := by
+  induction h with
+  | done => simp [Nat.add_comm]
+  | @west b ys _ _ ih =>
+    have q := hcGridEdge_rank (a := b) (b := hcRight b) (Or.inl rfl)
+    simp only [List.length_cons]; omega
+  | @north b ys _ _ ih =>
+    have q := hcGridEdge_rank (a := b) (b := hcDown b) (Or.inr rfl)
+    simp only [List.length_cons]; omega
+
+theorem hcBackPath_reads (s : Finset Cell) (t : HCGrid) (p : Cell) (fuel : ℕ)
+    (a : Cell) (xs : List Cell) (h : hcBackPath s t p fuel a = some xs) :
+    HCBackReads s t p a xs := by
+  induction fuel generalizing a xs with
+  | zero =>
+    by_cases hit : a = p
+    · subst a
+      have eq : [p] = xs := by simpa [hcBackPath] using h
+      exact eq ▸ HCBackReads.done
+    · simp [hcBackPath,hit] at h
+  | succ n ih =>
+    by_cases hit : a = p
+    · subst a
+      have eq : [p] = xs := by simpa [hcBackPath] using h
+      exact eq ▸ HCBackReads.done
+    by_cases bad : a.1 < p.1 ∨ a.2 < p.2
+    · simp [hcBackPath,hit,bad] at h
+    cases choice : hcBackDir s t p a with
+    | stop =>
+      unfold hcBackDir at choice
+      simp only [hcBackPath,if_neg hit,if_neg bad,choice] at h
+      contradiction
+    | right =>
+      let b : Cell := (a.1, a.2-1)
+      have col := hcBackDir_left choice
+      have ab : a = hcRight b := Prod.ext rfl (by change a.2 = a.2-1+1; omega)
+      have hh : (hcBackPath s t p n b).map (a :: ·) = some xs := by
+        unfold hcBackDir at choice
+        simpa only [hcBackPath,if_neg hit,if_neg bad,choice] using h
+      cases ht : hcBackPath s t p n b with
+      | none => simp [ht] at hh
+      | some ys =>
+        have out : a :: ys = xs := by simpa [ht] using hh
+        have step := HCBackReads.west (b := b) (ab ▸ choice) (ih b ys ht)
+        simpa only [← ab, out] using step
+    | down =>
+      let b : Cell := (a.1-1, a.2)
+      have row := hcBackDir_up choice
+      have ab : a = hcDown b := Prod.ext (by change a.1 = a.1-1+1; omega) rfl
+      have hh : (hcBackPath s t p n b).map (a :: ·) = some xs := by
+        unfold hcBackDir at choice
+        simpa only [hcBackPath,if_neg hit,if_neg bad,choice] using h
+      cases ht : hcBackPath s t p n b with
+      | none => simp [ht] at hh
+      | some ys =>
+        have out : a :: ys = xs := by simpa [ht] using hh
+        have step := HCBackReads.north (b := b) (ab ▸ choice) (ih b ys ht)
+        simpa only [← ab, out] using step
+
+theorem hcUndoEdge_lower {a b : Cell} (e : a = hcRight b ∨ a = hcDown b) (t : HCGrid) (z : Cell)
+    (hz : hcRank z < hcRank b) : hcUndoEdge a b t z = t z := by
+  have rk := hcGridEdge_rank e
+  have zb : z ≠ b := fun h => by subst z; omega
+  have za : z ≠ a := fun h => by subst z; omega
+  simp [hcUndoEdge,zb,za]
+
+end TableauFleet
+
+namespace TableauFleet
+
+def HCWestWritten (xs : List Cell) (z : Cell) : Prop :=
+  ∃ i j, z = (i,j+1) ∧ HCWestIn i j xs
+
+theorem HCBackTrace.start_mem {p a : Cell} {xs : List Cell} (h : HCBackTrace p a xs) :
+    a ∈ xs := by obtain ⟨rest,rfl⟩ := h.head; simp
+
+theorem HCBackTrace.pivot_le_member {p a z : Cell} {xs : List Cell}
+    (tr : HCBackTrace p a xs) (hz : z ∈ xs) : p.1 ≤ z.1 ∧ p.2 ≤ z.2 := by
+  induction tr with
+  | done =>
+    have he := List.mem_singleton.mp hz
+    subst z
+    exact ⟨le_rfl,le_rfl⟩
+  | @step a b ys e tail ih =>
+    rcases List.mem_cons.mp hz with rfl | ht
+    · exact (HCBackTrace.step e tail).pivot_le
+    · exact ih ht
+
+theorem hcUndo_source_untouched {p a b y z : Cell} {xs : List Cell}
+    (tr : HCBackTrace p b xs) (ab : a = hcRight b ∨ a = hcDown b) (yz : z = hcRight y ∨ z = hcDown y) (hz : z ∈ xs)
+    (t : HCGrid) : hcUndoEdge a b t y = t y := by
+  have bnd := tr.le_start z hz
+  have bz : hcRank z ≤ hcRank b := by unfold hcRank; omega
+  have yr := hcGridEdge_rank yz
+  exact hcUndoEdge_lower ab t y (by omega)
+
+/-- Exact possible origins of an output entry. A nonspecial entry shifts
+only once along a path, horizontally with weight minus one or vertically
+with weight plus one. -/
+theorem hcUndoPath_sources {p a : Cell} {xs : List Cell} (tr : HCBackTrace p a xs)
+    (t : HCGrid) (z : Cell) :
+    (z = p ∧ hcUndoPath xs t z = t a) ∨
+    (z ∉ xs ∧ hcUndoPath xs t z = t z) ∨
+    (∃ b ∈ xs, z = hcRight b ∧ HCWestWritten xs z ∧ hcUndoPath xs t z = t b - 1) ∨
+    (∃ b ∈ xs, z ∈ xs ∧ z = hcDown b ∧ hcUndoPath xs t z = t b + 1) := by
+  induction tr generalizing t with
+  | done => by_cases h : z = p
+            · exact Or.inl ⟨h,by simp [hcUndoPath,h]⟩
+            · exact Or.inr (Or.inl ⟨by simp [h],rfl⟩)
+  | @step a b ys edge tail ih =>
+    have e : a = hcRight b ∨ a = hcDown b := edge
+    have bmem := tail.start_mem
+    let next := hcUndoEdge a b t
+    rw [hcUndoPath_peel tail]
+    rcases ih next with ⟨zp,h⟩ | ⟨free,h⟩ | ⟨c,hc,zc,w,h⟩ | ⟨c,hc,zh,zc,h⟩
+    · exact Or.inl ⟨zp,by simpa [next,hcUndoEdge] using h⟩
+    · by_cases za : z = a
+      · subst z
+        rcases edge with rfl | rfl
+        · right; right; left
+          refine ⟨b,List.mem_cons_of_mem _ bmem,rfl,?_,?_⟩
+          · obtain ⟨rest,rfl⟩ := tail.head
+            exact ⟨b.1,b.2,rfl,HCWestIn.here rest⟩
+          · simpa [next,hcUndoEdge,hcRight] using h
+        · right; right; right
+          exact ⟨b,List.mem_cons_of_mem _ bmem,(by simp),rfl,by simpa [next,hcUndoEdge,hcDown] using h⟩
+      · have zb : z ≠ b := fun he => free (he.symm ▸ bmem)
+        exact Or.inr (Or.inl ⟨by simp [za,free],by simpa [next,hcUndoEdge,za,zb] using h⟩)
+    · have zh : z ∈ ys := by
+        obtain ⟨i,j,hpos,west⟩ := w
+        exact hpos.symm ▸ west.high_mem
+      have same := hcUndo_source_untouched tail e (Or.inl zc) zh t
+      obtain ⟨i,j,hpos,west⟩ := w
+      exact Or.inr (Or.inr (Or.inl ⟨c,List.mem_cons_of_mem _ hc,zc,
+        ⟨i,j,hpos,HCWestIn.later a west⟩,by simpa only [next,same] using h⟩))
+    · have same := hcUndo_source_untouched tail e (Or.inr zc) zh t
+      exact Or.inr (Or.inr (Or.inr ⟨c,List.mem_cons_of_mem _ hc,List.mem_cons_of_mem _ zh,zc,
+        by simpa only [next,same] using h⟩))
+
+theorem HCBackTrace.undo_pivot {p origin : Cell} {path : List Cell}
+    (tr : HCBackTrace p origin path) (t : HCGrid) : hcUndoPath path t p = t origin := by
+  induction tr generalizing t with
+  | done => rfl
+  | @step a b xs edge tail ih =>
+    rw [hcUndoPath_peel tail, ih]
+    simp [hcUndoEdge]
+
+end TableauFleet
+
+namespace TableauFleet
+
+/-- The ordinary numerical bounds during a single column of the reverse
+scan. Only previously written eastern endpoints may be one unit below
+the sharp row bound. -/
+structure HCOCBounds (s : Finset Cell) (k column : ℕ) (marked : Set Cell) (t : HCGrid) : Prop where
+  upper : ∀ z ∈ s, t z ≤ (k : ℤ)
+  weak : ∀ z ∈ s, (z.1 : ℤ) - column ≤ t z
+  sharp : ∀ z ∈ s, z ∉ marked → 1 + (z.1 : ℤ) - column ≤ t z
+
+theorem hcTableau_rowLower {shape : YoungDiagram} {k : ℕ} (T : HCTableau shape k)
+    (i j : ℕ) (hi : (i,j) ∈ shape.cells) : 1 + (i : ℤ) ≤ T.entry i j := by
+  induction i with
+  | zero => simpa using T.positive 0 j
+  | succ i ih =>
+    have hp : (i,j) ∈ shape.cells := shape.up_left_mem (Nat.le_succ i) le_rfl hi
+    have old := ih hp
+    have next := T.cols (Nat.lt_succ_self i) hi
+    omega
+
+theorem hcOC_initial {shape : YoungDiagram} {k : ℕ} (T : HCTableau shape k) :
+    HCOCBounds shape.cells k 0 ∅ (hcTableauGrid T) := by
+  constructor
+  · rintro ⟨i,j⟩ hi
+    exact T.bounded i j hi
+  · rintro ⟨i,j⟩ hi
+    have := hcTableau_rowLower T i j hi
+    change (i : ℤ) - 0 ≤ T.entry i j
+    omega
+  · rintro ⟨i,j⟩ hi _
+    simpa only [Nat.cast_zero, sub_zero] using hcTableau_rowLower T i j hi
+
+theorem hcOC_next_column {s : Finset Cell} {k j j' : ℕ} {marked : Set Cell} {t : HCGrid}
+    (h : HCOCBounds s k j marked t) (hinc : j < j') :
+    HCOCBounds s k j' ∅ t := by
+  refine ⟨h.upper,fun z hz => ?_,fun z hz _ => ?_⟩
+  all_goals have low := h.weak z hz; omega
+
+/-- Advance the numerical OC* invariant by one actual backward path. The
+floor invariant from the path-selection proof supplies precisely avoidance
+of earlier horizontal writes in this pivot column. -/
+theorem hcOC_advance {shape : YoungDiagram} {k : ℕ} {p origin : Cell} {path : List Cell}
+    {marked A : Set Cell} (tr : HCBackTrace p origin path) (t : HCGrid)
+    (inShape : ∀ z ∈ path, z ∈ shape.cells) (inActive : ∀ z ∈ path, z ∈ A)
+    (ord : HCOrdered A (hcNormal t)) (old : HCOCBounds shape.cells k p.2 marked t)
+    (clean : ∀ z ∈ path, z ∉ marked) :
+    HCOCBounds shape.cells k p.2 (marked ∪ {z | HCWestWritten path z}) (hcUndoPath path t) ∧
+      (1 + (p.1 : ℤ) - p.2 ≤ hcUndoPath path t p ∧ hcUndoPath path t p ≤ k) := by
+  have originIn := tr.start_mem
+  have oLower := old.sharp origin (inShape _ originIn) (clean _ originIn)
+  have oUpper := old.upper origin (inShape _ originIn)
+  have po := tr.pivot_le
+  have all (z : Cell) (hz : z ∈ shape.cells) :
+      hcUndoPath path t z ≤ (k : ℤ) ∧
+      (z.1 : ℤ) - p.2 ≤ hcUndoPath path t z ∧
+      (z ∉ marked ∪ {u | HCWestWritten path u} →
+        1 + (z.1 : ℤ) - p.2 ≤ hcUndoPath path t z) := by
+    rcases hcUndoPath_sources tr t z with ⟨rfl,h⟩ | ⟨_,h⟩ | ⟨b,hb,hz',write,h⟩ |
+      ⟨b,hb,hm,hz',h⟩
+    · rw [h]
+      exact ⟨oUpper,by omega,fun _ => by omega⟩
+    · rw [h]
+      exact ⟨old.upper z hz,old.weak z hz,fun hfree => old.sharp z hz
+        (fun hbad => hfree (Or.inl hbad))⟩
+    · have lo := old.sharp b (inShape _ hb) (clean _ hb)
+      have up := old.upper b (inShape _ hb)
+      have row := congrArg Prod.fst hz'
+      change z.1 = b.1 at row
+      rw [h]
+      exact ⟨by omega,by omega,fun hfree => False.elim (hfree (Or.inr write))⟩
+    · have lo := old.sharp b (inShape _ hb) (clean _ hb)
+      have up := old.upper z hz
+      have ordered := ord b (inActive _ hb) z (inActive _ hm) (Or.inr hz')
+      have row := congrArg Prod.fst hz'
+      change z.1 = b.1+1 at row
+      unfold hcNormal at ordered
+      rw [h]
+      exact ⟨by omega,by omega,fun _ => by omega⟩
+  refine ⟨⟨fun z hz => (all z hz).1,fun z hz => (all z hz).2.1,
+    fun z hz => (all z hz).2.2⟩,?_⟩
+  rw [tr.undo_pivot t]
+  exact ⟨by omega,oUpper⟩
+
+theorem hcOC_fixed_before {p origin z : Cell} {path : List Cell} (tr : HCBackTrace p origin path)
+    (t : HCGrid) (before : hcBefore z p) : hcUndoPath path t z = t z := by
+  apply hcUndoPath_off
+  intro hm
+  obtain ⟨row,col⟩ := tr.pivot_le_member hm
+  unfold hcBefore at before
+  omega
+
+/-- Package the resulting bounded grid without a count or enumeration
+argument. Each signed coordinate is the exact output of the inverse scan. -/
+def hcContentOfOutput (shape : YoungDiagram) (k : ℕ) (t : HCGrid)
+    (bounds : ∀ z ∈ shape.cells, 1 + (z.1 : ℤ) - z.2 ≤ t z ∧ t z ≤ k) :
+    HCSignedContent k shape.cells := fun z => ⟨t z.val,bounds z.val z.property⟩
+
+theorem hcContentGrid_output (shape : YoungDiagram) (k : ℕ) (t : HCGrid)
+    (bounds : ∀ z ∈ shape.cells, 1 + (z.1 : ℤ) - z.2 ≤ t z ∧ t z ≤ k)
+    (out : ∀ z ∉ shape.cells, t z = 1) :
+    hcContentGrid (hcContentOfOutput shape k t bounds) = t := by
+  funext c
+  by_cases hc : c ∈ shape.cells
+  · simp [hcContentGrid, hcContentOfOutput, hc]
+  · simp [hcContentGrid, hc, out c hc]
+
+end TableauFleet
+
+namespace TableauFleet
+
+/-- Everything needed from earlier pivots in the current column. Each
+eligible start is the genuine encoded position of its hook offset. -/
+def HCPivotData (μ : YoungDiagram) (k : ℕ) (p : Cell) (t h : HCGrid) : Prop :=
+  ∃ (marked : Set Cell) (f : ℕ → ℕ), HCOCBounds μ.cells k p.2 marked t ∧
+    HCMarksCovered marked f ∧
+    (∀ d path, hcCandidatePath μ.cells t h p d path → HCAboveFloor f path) ∧
+    ∃ path, hcPickPath μ.cells t h p = some path
+
+theorem hcCandidatesAbove_after_pick {μ : YoungDiagram} {t h : HCGrid} {p a : Cell}
+    {xs : List Cell} {f : ℕ → ℕ}
+    (picked : hcPickPath μ.cells t h p = some xs)
+    (hx : hcBackPath μ.cells t p (μ.cells.card+1) a = some xs) (ha : a ∈ μ)
+    (base : HCAboveFloor f xs)
+    (before : ∀ d q, hcCandidatePath μ.cells t h p d q → HCAboveFloor f q)
+    (strict : ∀ i j, HCWestIn i j xs → (i+1,j) ∈ μ → t (i,j) < t (i+1,j))
+    (c : Cell) (q : List Cell)
+    (now : hcCandidatePath μ.cells (hcUndoPath xs t) (hcUnrecordGrid p a h) (hcDown p) c q) :
+    HCAboveFloor (hcAdvanceFloor f p xs) q := by
+  have choose (u : Cell) (eq : hcHookStart (hcUnrecordGrid p a h) (hcDown p) c = u)
+      (res : ∃ z, hcBackPath μ.cells (hcUndoPath xs t) (hcDown p) (μ.cells.card+1) u = some z ∧
+        HCAboveFloor (hcAdvanceFloor f p xs) z) : HCAboveFloor (hcAdvanceFloor f p xs) q := by
+    obtain ⟨z, hz, high⟩ := res
+    have key := now.2.2
+    rw [eq] at key
+    exact (Option.some.inj (hz.symm.trans key)) ▸ high
+  rcases hcEnrolled_after_unrecord now.1 with zero | shifted | same
+  · exact choose c zero.2.2.2 (hcSameColumn_history hx (hcColumnOrder_mem.mp now.1.1)
+      now.1.2.1 now.1.2.2.1 base)
+  · obtain ⟨d,height,enrolled,eq⟩ := shifted
+    obtain ⟨ys,old,order⟩ := (hcPickPath_minimum μ.cells t h p xs picked).2 d enrolled
+    exact choose _ eq (hcShiftedCandidate_history hx old.2.2 order height ha base strict)
+  · obtain ⟨height,enrolled,eq⟩ := same
+    obtain ⟨ys,old,order⟩ := (hcPickPath_minimum μ.cells t h p xs picked).2 c enrolled
+    exact choose _ eq (hcUnshiftedCandidate_history hx old.2.2 order height old.2.1 base
+      (before c ys old) strict)
+
+theorem hcPivotData_first {μ : YoungDiagram} {k j : ℕ} {t h : HCGrid}
+    (cell : (0,j) ∈ μ) (admissible : HCHookAdmissible μ h)
+    (bounds : HCOCBounds μ.cells k j ∅ t) : HCPivotData μ k (0,j) t h := by
+  refine ⟨∅, fun _ => 0, bounds, ?_, ?_, hcPickPath_firstRow t j cell admissible⟩
+  · intro c hc; exact False.elim hc
+  · intro d q _ c _; exact Nat.zero_le _
+
+end TableauFleet
+
+namespace TableauFleet
+
 /-- Rightward replay of an undone left step. The other possible successor
 can only compete through a strict column inequality of the old tableau. -/
 theorem hcForward_after_undo_right {s : Finset Cell} {active : Set Cell}
@@ -4035,8 +3844,8 @@ end TableauFleet
 
 namespace TableauFleet
 
-theorem hcEdge_rank {a b : Cell} (h : hcEdge a b) : hcRank b = hcRank a + 1 := by
-  rcases h with rfl | rfl <;> simp [hcRank,hcRight,hcDown] <;> omega
+theorem hcEdge_rank {a b : Cell} (h : hcEdge a b) : hcRank b = hcRank a + 1 :=
+  hcGridEdge_rank h
 
 theorem hcReverse_order_move {A : Set Cell} {u : HCGrid} {a b : Cell}
     (edge : hcEdge b a) (hb : b ∈ A) (ord : HCOrderedExcept A u a)
@@ -4251,93 +4060,6 @@ end TableauFleet
 
 namespace TableauFleet
 
-/-- A reverse path remembers which direction was actually selected on its
-static input grid at each of its vertices. -/
-inductive HCBackReads (s : Finset Cell) (t : HCGrid) (p : Cell) : Cell → List Cell → Prop
-  | done : HCBackReads s t p p [p]
-  | west {b : Cell} {xs : List Cell} (dir : hcBackDir s t p (hcRight b) = .right)
-      (tail : HCBackReads s t p b xs) : HCBackReads s t p (hcRight b) (hcRight b :: xs)
-  | north {b : Cell} {xs : List Cell} (dir : hcBackDir s t p (hcDown b) = .down)
-      (tail : HCBackReads s t p b xs) : HCBackReads s t p (hcDown b) (hcDown b :: xs)
-
-theorem HCBackReads.trace {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : List Cell}
-    (h : HCBackReads s t p a xs) : HCBackTrace p a xs := by
-  induction h with
-  | done => exact .done
-  | west _ _ ih => exact .step (Or.inl rfl) ih
-  | north _ _ ih => exact .step (Or.inr rfl) ih
-
-theorem HCBackReads.length_rank {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : List Cell}
-    (h : HCBackReads s t p a xs) : xs.length + hcRank p = hcRank a + 1 := by
-  induction h with
-  | done => simp [Nat.add_comm]
-  | @west b ys _ _ ih =>
-    have q := hcEdge_rank (a := b) (b := hcRight b) (Or.inl rfl)
-    simp only [List.length_cons]; omega
-  | @north b ys _ _ ih =>
-    have q := hcEdge_rank (a := b) (b := hcDown b) (Or.inr rfl)
-    simp only [List.length_cons]; omega
-
-theorem hcBackPath_reads (s : Finset Cell) (t : HCGrid) (p : Cell) (fuel : ℕ)
-    (a : Cell) (xs : List Cell) (h : hcBackPath s t p fuel a = some xs) :
-    HCBackReads s t p a xs := by
-  induction fuel generalizing a xs with
-  | zero =>
-    by_cases hit : a = p
-    · subst a
-      have eq : [p] = xs := by simpa [hcBackPath] using h
-      exact eq ▸ HCBackReads.done
-    · simp [hcBackPath,hit] at h
-  | succ n ih =>
-    by_cases hit : a = p
-    · subst a
-      have eq : [p] = xs := by simpa [hcBackPath] using h
-      exact eq ▸ HCBackReads.done
-    by_cases bad : a.1 < p.1 ∨ a.2 < p.2
-    · simp [hcBackPath,hit,bad] at h
-    cases choice : hcBackDir s t p a with
-    | stop =>
-      unfold hcBackDir at choice
-      simp only [hcBackPath,if_neg hit,if_neg bad,choice] at h
-      contradiction
-    | right =>
-      let b : Cell := (a.1, a.2-1)
-      have col := hcBackDir_left choice
-      have ab : a = hcRight b := Prod.ext rfl (by change a.2 = a.2-1+1; omega)
-      have hh : (hcBackPath s t p n b).map (a :: ·) = some xs := by
-        unfold hcBackDir at choice
-        simpa only [hcBackPath,if_neg hit,if_neg bad,choice] using h
-      cases ht : hcBackPath s t p n b with
-      | none => simp [ht] at hh
-      | some ys =>
-        have out : a :: ys = xs := by simpa [ht] using hh
-        have step := HCBackReads.west (b := b) (ab ▸ choice) (ih b ys ht)
-        simpa only [← ab, out] using step
-    | down =>
-      let b : Cell := (a.1-1, a.2)
-      have row := hcBackDir_up choice
-      have ab : a = hcDown b := Prod.ext (by change a.1 = a.1-1+1; omega) rfl
-      have hh : (hcBackPath s t p n b).map (a :: ·) = some xs := by
-        unfold hcBackDir at choice
-        simpa only [hcBackPath,if_neg hit,if_neg bad,choice] using h
-      cases ht : hcBackPath s t p n b with
-      | none => simp [ht] at hh
-      | some ys =>
-        have out : a :: ys = xs := by simpa [ht] using hh
-        have step := HCBackReads.north (b := b) (ab ▸ choice) (ih b ys ht)
-        simpa only [← ab, out] using step
-
-theorem hcUndoEdge_lower {a b : Cell} (e : hcEdge b a) (t : HCGrid) (z : Cell)
-    (hz : hcRank z < hcRank b) : hcUndoEdge a b t z = t z := by
-  have rk := hcEdge_rank e
-  have zb : z ≠ b := fun h => by subst z; omega
-  have za : z ≠ a := fun h => by subst z; omega
-  simp [hcUndoEdge,zb,za]
-
-end TableauFleet
-
-namespace TableauFleet
-
 /-- Undo a directed static path in a moving grid. The forward recursion on
 the resulting array exactly prepends that path to every continuation. -/
 theorem hcUndoPath_forward_replay {shape : YoungDiagram} {A : Set Cell} {p a : Cell}
@@ -4427,243 +4149,6 @@ theorem hcBackPath_forward_reciprocal {shape : YoungDiagram} {A : Set Cell}
   refine ⟨ho, ?_⟩
   rw [len, replay n]
   simp only [hcForwardWalk, stop]
-
-end TableauFleet
-
-namespace TableauFleet
-
-def HCWestWritten (xs : List Cell) (z : Cell) : Prop :=
-  ∃ i j, z = (i,j+1) ∧ HCWestIn i j xs
-
-theorem HCBackTrace.start_mem {p a : Cell} {xs : List Cell} (h : HCBackTrace p a xs) :
-    a ∈ xs := by obtain ⟨rest,rfl⟩ := h.head; simp
-
-theorem HCBackTrace.pivot_le_member {p a z : Cell} {xs : List Cell}
-    (tr : HCBackTrace p a xs) (hz : z ∈ xs) : p.1 ≤ z.1 ∧ p.2 ≤ z.2 := by
-  induction tr with
-  | done =>
-    have he := List.mem_singleton.mp hz
-    subst z
-    exact ⟨le_rfl,le_rfl⟩
-  | @step a b ys e tail ih =>
-    rcases List.mem_cons.mp hz with rfl | ht
-    · exact (HCBackTrace.step e tail).pivot_le
-    · exact ih ht
-
-theorem hcUndo_source_untouched {p a b y z : Cell} {xs : List Cell}
-    (tr : HCBackTrace p b xs) (ab : hcEdge b a) (yz : hcEdge y z) (hz : z ∈ xs)
-    (t : HCGrid) : hcUndoEdge a b t y = t y := by
-  have bnd := tr.le_start z hz
-  have bz : hcRank z ≤ hcRank b := by unfold hcRank; omega
-  have yr := hcEdge_rank yz
-  exact hcUndoEdge_lower ab t y (by omega)
-
-/-- Exact possible origins of an output entry. A nonspecial entry shifts
-only once along a path, horizontally with weight minus one or vertically
-with weight plus one. -/
-theorem hcUndoPath_sources {p a : Cell} {xs : List Cell} (tr : HCBackTrace p a xs)
-    (t : HCGrid) (z : Cell) :
-    (z = p ∧ hcUndoPath xs t z = t a) ∨
-    (z ∉ xs ∧ hcUndoPath xs t z = t z) ∨
-    (∃ b ∈ xs, z = hcRight b ∧ HCWestWritten xs z ∧ hcUndoPath xs t z = t b - 1) ∨
-    (∃ b ∈ xs, z ∈ xs ∧ z = hcDown b ∧ hcUndoPath xs t z = t b + 1) := by
-  induction tr generalizing t with
-  | done => by_cases h : z = p
-            · exact Or.inl ⟨h,by simp [hcUndoPath,h]⟩
-            · exact Or.inr (Or.inl ⟨by simp [h],rfl⟩)
-  | @step a b ys edge tail ih =>
-    have e : hcEdge b a := edge
-    have bmem := tail.start_mem
-    have ba := hcEdge_ne e
-    let next := hcUndoEdge a b t
-    rw [hcUndoPath_peel tail]
-    rcases ih next with ⟨zp,h⟩ | ⟨free,h⟩ | ⟨c,hc,zc,w,h⟩ | ⟨c,hc,zh,zc,h⟩
-    · exact Or.inl ⟨zp,by simpa [next,hcUndoEdge] using h⟩
-    · by_cases za : z = a
-      · subst z
-        rcases edge with rfl | rfl
-        · right; right; left
-          refine ⟨b,List.mem_cons_of_mem _ bmem,rfl,?_,?_⟩
-          · obtain ⟨rest,rfl⟩ := tail.head
-            exact ⟨b.1,b.2,rfl,HCWestIn.here rest⟩
-          · simpa [next,hcUndoEdge,hcRight] using h
-        · right; right; right
-          exact ⟨b,List.mem_cons_of_mem _ bmem,(by simp),rfl,by simpa [next,hcUndoEdge,hcDown] using h⟩
-      · have zb : z ≠ b := fun he => free (he.symm ▸ bmem)
-        exact Or.inr (Or.inl ⟨by simp [za,free],by simpa [next,hcUndoEdge,za,zb] using h⟩)
-    · have zh : z ∈ ys := by
-        obtain ⟨i,j,hpos,west⟩ := w
-        exact hpos.symm ▸ west.high_mem
-      have same := hcUndo_source_untouched tail e (Or.inl zc) zh t
-      obtain ⟨i,j,hpos,west⟩ := w
-      exact Or.inr (Or.inr (Or.inl ⟨c,List.mem_cons_of_mem _ hc,zc,
-        ⟨i,j,hpos,HCWestIn.later a west⟩,by simpa only [next,same] using h⟩))
-    · have same := hcUndo_source_untouched tail e (Or.inr zc) zh t
-      exact Or.inr (Or.inr (Or.inr ⟨c,List.mem_cons_of_mem _ hc,List.mem_cons_of_mem _ zh,zc,
-        by simpa only [next,same] using h⟩))
-
-theorem HCBackTrace.undo_pivot {p origin : Cell} {path : List Cell}
-    (tr : HCBackTrace p origin path) (t : HCGrid) : hcUndoPath path t p = t origin := by
-  induction tr generalizing t with
-  | done => rfl
-  | @step a b xs edge tail ih =>
-    rw [hcUndoPath_peel tail, ih]
-    simp [hcUndoEdge]
-
-end TableauFleet
-
-namespace TableauFleet
-
-/-- The ordinary numerical bounds during a single column of the reverse
-scan. Only previously written eastern endpoints may be one unit below
-the sharp row bound. -/
-structure HCOCBounds (s : Finset Cell) (k column : ℕ) (marked : Set Cell) (t : HCGrid) : Prop where
-  upper : ∀ z ∈ s, t z ≤ (k : ℤ)
-  weak : ∀ z ∈ s, (z.1 : ℤ) - column ≤ t z
-  sharp : ∀ z ∈ s, z ∉ marked → 1 + (z.1 : ℤ) - column ≤ t z
-
-theorem hcTableau_rowLower {shape : YoungDiagram} {k : ℕ} (T : HCTableau shape k)
-    (i j : ℕ) (hi : (i,j) ∈ shape.cells) : 1 + (i : ℤ) ≤ T.entry i j := by
-  induction i with
-  | zero => simpa using T.positive 0 j
-  | succ i ih =>
-    have hp : (i,j) ∈ shape.cells := shape.up_left_mem (Nat.le_succ i) le_rfl hi
-    have old := ih hp
-    have next := T.cols (Nat.lt_succ_self i) hi
-    omega
-
-theorem hcOC_initial {shape : YoungDiagram} {k : ℕ} (T : HCTableau shape k) :
-    HCOCBounds shape.cells k 0 ∅ (hcTableauGrid T) := by
-  constructor
-  · rintro ⟨i,j⟩ hi
-    exact T.bounded i j hi
-  · rintro ⟨i,j⟩ hi
-    have := hcTableau_rowLower T i j hi
-    change (i : ℤ) - 0 ≤ T.entry i j
-    omega
-  · rintro ⟨i,j⟩ hi _
-    simpa only [Nat.cast_zero, sub_zero] using hcTableau_rowLower T i j hi
-
-theorem hcOC_next_column {s : Finset Cell} {k j j' : ℕ} {marked : Set Cell} {t : HCGrid}
-    (h : HCOCBounds s k j marked t) (hinc : j < j') :
-    HCOCBounds s k j' ∅ t := by
-  refine ⟨h.upper,fun z hz => ?_,fun z hz _ => ?_⟩
-  all_goals have low := h.weak z hz; omega
-
-/-- Advance the numerical OC* invariant by one actual backward path. The
-floor invariant from the path-selection proof supplies precisely avoidance
-of earlier horizontal writes in this pivot column. -/
-theorem hcOC_advance {shape : YoungDiagram} {k : ℕ} {p origin : Cell} {path : List Cell}
-    {marked A : Set Cell} (tr : HCBackTrace p origin path) (t : HCGrid)
-    (inShape : ∀ z ∈ path, z ∈ shape.cells) (inActive : ∀ z ∈ path, z ∈ A)
-    (ord : HCOrdered A (hcNormal t)) (old : HCOCBounds shape.cells k p.2 marked t)
-    (clean : ∀ z ∈ path, z ∉ marked) :
-    HCOCBounds shape.cells k p.2 (marked ∪ {z | HCWestWritten path z}) (hcUndoPath path t) ∧
-      (1 + (p.1 : ℤ) - p.2 ≤ hcUndoPath path t p ∧ hcUndoPath path t p ≤ k) := by
-  have originIn := tr.start_mem
-  have oLower := old.sharp origin (inShape _ originIn) (clean _ originIn)
-  have oUpper := old.upper origin (inShape _ originIn)
-  have po := tr.pivot_le
-  have all (z : Cell) (hz : z ∈ shape.cells) :
-      hcUndoPath path t z ≤ (k : ℤ) ∧
-      (z.1 : ℤ) - p.2 ≤ hcUndoPath path t z ∧
-      (z ∉ marked ∪ {u | HCWestWritten path u} →
-        1 + (z.1 : ℤ) - p.2 ≤ hcUndoPath path t z) := by
-    rcases hcUndoPath_sources tr t z with ⟨rfl,h⟩ | ⟨_,h⟩ | ⟨b,hb,hz',write,h⟩ |
-      ⟨b,hb,hm,hz',h⟩
-    · rw [h]
-      exact ⟨oUpper,by omega,fun _ => by omega⟩
-    · rw [h]
-      exact ⟨old.upper z hz,old.weak z hz,fun hfree => old.sharp z hz
-        (fun hbad => hfree (Or.inl hbad))⟩
-    · have lo := old.sharp b (inShape _ hb) (clean _ hb)
-      have up := old.upper b (inShape _ hb)
-      have row := congrArg Prod.fst hz'
-      change z.1 = b.1 at row
-      rw [h]
-      exact ⟨by omega,by omega,fun hfree => False.elim (hfree (Or.inr write))⟩
-    · have lo := old.sharp b (inShape _ hb) (clean _ hb)
-      have up := old.upper z hz
-      have ordered := ord b (inActive _ hb) z (inActive _ hm) (Or.inr hz')
-      have row := congrArg Prod.fst hz'
-      change z.1 = b.1+1 at row
-      unfold hcNormal at ordered
-      rw [h]
-      exact ⟨by omega,by omega,fun _ => by omega⟩
-  refine ⟨⟨fun z hz => (all z hz).1,fun z hz => (all z hz).2.1,
-    fun z hz => (all z hz).2.2⟩,?_⟩
-  rw [tr.undo_pivot t]
-  exact ⟨by omega,oUpper⟩
-
-theorem hcOC_fixed_before {p origin z : Cell} {path : List Cell} (tr : HCBackTrace p origin path)
-    (t : HCGrid) (before : hcBefore z p) : hcUndoPath path t z = t z := by
-  apply hcUndoPath_off
-  intro hm
-  obtain ⟨row,col⟩ := tr.pivot_le_member hm
-  unfold hcBefore at before
-  omega
-
-/-- Package the resulting bounded grid without a count or enumeration
-argument. Each signed coordinate is the exact output of the inverse scan. -/
-def hcContentOfOutput (shape : YoungDiagram) (k : ℕ) (t : HCGrid)
-    (bounds : ∀ z ∈ shape.cells, 1 + (z.1 : ℤ) - z.2 ≤ t z ∧ t z ≤ k) :
-    HCSignedContent k shape.cells := fun z => ⟨t z.val,bounds z.val z.property⟩
-
-theorem hcContentGrid_output (shape : YoungDiagram) (k : ℕ) (t : HCGrid)
-    (bounds : ∀ z ∈ shape.cells, 1 + (z.1 : ℤ) - z.2 ≤ t z ∧ t z ≤ k)
-    (out : ∀ z ∉ shape.cells, t z = 1) :
-    hcContentGrid (hcContentOfOutput shape k t bounds) = t := by
-  funext c
-  by_cases hc : c ∈ shape.cells
-  · simp [hcContentGrid, hcContentOfOutput, hc]
-  · simp [hcContentGrid, hc, out c hc]
-
-end TableauFleet
-
-namespace TableauFleet
-
-/-- Everything needed from earlier pivots in the current column. Each
-eligible start is the genuine encoded position of its hook offset. -/
-def HCPivotData (μ : YoungDiagram) (k : ℕ) (p : Cell) (t h : HCGrid) : Prop :=
-  ∃ (marked : Set Cell) (f : ℕ → ℕ), HCOCBounds μ.cells k p.2 marked t ∧
-    HCMarksCovered marked f ∧
-    (∀ d path, hcCandidatePath μ.cells t h p d path → HCAboveFloor f path) ∧
-    ∃ path, hcPickPath μ.cells t h p = some path
-
-theorem hcCandidatesAbove_after_pick {μ : YoungDiagram} {t h : HCGrid} {p a : Cell}
-    {xs : List Cell} {f : ℕ → ℕ}
-    (picked : hcPickPath μ.cells t h p = some xs)
-    (hx : hcBackPath μ.cells t p (μ.cells.card+1) a = some xs) (ha : a ∈ μ)
-    (base : HCAboveFloor f xs)
-    (before : ∀ d q, hcCandidatePath μ.cells t h p d q → HCAboveFloor f q)
-    (strict : ∀ i j, HCWestIn i j xs → (i+1,j) ∈ μ → t (i,j) < t (i+1,j))
-    (c : Cell) (q : List Cell)
-    (now : hcCandidatePath μ.cells (hcUndoPath xs t) (hcUnrecordGrid p a h) (hcDown p) c q) :
-    HCAboveFloor (hcAdvanceFloor f p xs) q := by
-  have choose (u : Cell) (eq : hcHookStart (hcUnrecordGrid p a h) (hcDown p) c = u)
-      (res : ∃ z, hcBackPath μ.cells (hcUndoPath xs t) (hcDown p) (μ.cells.card+1) u = some z ∧
-        HCAboveFloor (hcAdvanceFloor f p xs) z) : HCAboveFloor (hcAdvanceFloor f p xs) q := by
-    obtain ⟨z, hz, high⟩ := res
-    have key := now.2.2
-    rw [eq] at key
-    exact (Option.some.inj (hz.symm.trans key)) ▸ high
-  rcases hcEnrolled_after_unrecord now.1 with zero | shifted | same
-  · exact choose c zero.2.2.2 (hcSameColumn_history hx (hcColumnOrder_mem.mp now.1.1)
-      now.1.2.1 now.1.2.2.1 base)
-  · obtain ⟨d,height,enrolled,eq⟩ := shifted
-    obtain ⟨ys,old,order⟩ := (hcPickPath_minimum μ.cells t h p xs picked).2 d enrolled
-    exact choose _ eq (hcShiftedCandidate_history hx old.2.2 order height ha base strict)
-  · obtain ⟨height,enrolled,eq⟩ := same
-    obtain ⟨ys,old,order⟩ := (hcPickPath_minimum μ.cells t h p xs picked).2 c enrolled
-    exact choose _ eq (hcUnshiftedCandidate_history hx old.2.2 order height old.2.1 base
-      (before c ys old) strict)
-
-theorem hcPivotData_first {μ : YoungDiagram} {k j : ℕ} {t h : HCGrid}
-    (cell : (0,j) ∈ μ) (admissible : HCHookAdmissible μ h)
-    (bounds : HCOCBounds μ.cells k j ∅ t) : HCPivotData μ k (0,j) t h := by
-  refine ⟨∅, fun _ => 0, bounds, ?_, ?_, hcPickPath_firstRow t j cell admissible⟩
-  · intro c hc; exact False.elim hc
-  · intro d q _ c _; exact Nat.zero_le _
 
 end TableauFleet
 
@@ -5270,6 +4755,124 @@ theorem hcWall_from_forward_right (x upper : ℤ) (column : upper < x) :
 
 end TableauFleet
 
+namespace TableauFleet
+
+theorem hcWestIn_cons_cases {i j : ℕ} {a : Cell} {xs : List Cell}
+    (h : HCWestIn i j (a :: xs)) :
+    (a = (i,j+1) ∧ ∃ rest, xs = (i,j) :: rest) ∨ HCWestIn i j xs := by
+  cases h with
+  | here rest => exact Or.inl ⟨rfl,rest,rfl⟩
+  | later a h => exact Or.inr h
+
+theorem HCBackReads.at_west {s : Finset Cell} {t : HCGrid} {p a : Cell}
+    {xs : List Cell} (tr : HCBackReads s t p a xs) {i j : ℕ} (west : HCWestIn i j xs) :
+    hcBackDir s t p (i,j+1) = .right := by
+  induction tr with
+  | done =>
+    rcases hcWestIn_cons_cases west with ⟨_,ys,hy⟩ | nil
+    · cases hy
+    · cases nil
+  | @west b ys dir tail ih =>
+    rcases hcWestIn_cons_cases west with ⟨he,_⟩ | later
+    · exact he ▸ dir
+    · exact ih later
+  | @north b ys dir tail ih =>
+    rcases hcWestIn_cons_cases west with ⟨he,rest,hy⟩ | later
+    · obtain ⟨us,hu⟩ := tail.trace.head
+      have hb : b = (i,j) := (List.cons.inj (hu.symm.trans hy)).1
+      have bad := congrArg Prod.fst he
+      change b.1+1 = i at bad
+      rw [hb] at bad
+      omega
+    · exact ih later
+
+def hcOwnFloor (p : Cell) (path : List Cell) (j : ℕ) := hcColumnFloor p path j - 1
+
+theorem hcOwnFloor_mono (p : Cell) (path : List Cell) : Monotone (hcOwnFloor p path) :=
+  fun _ _ h => Nat.sub_le_sub_right ((hcColumnFloor_mono p path) h) 1
+
+theorem hcColumnFloor_step_eq {p b : Cell} {ys : List Cell} (tail : HCBackTrace p b ys)
+    (a : Cell) (k : ℕ) :
+    hcColumnFloor p (a :: ys) k = hcColumnFloor p ys k + if b.1 < a.1 ∧ b.2 < k then 1 else 0 := by
+  obtain ⟨rest,rfl⟩ := tail.head
+  rfl
+
+/-- Every vertex of the path is on or below its west-edge floor in the
+same column. The subtraction converts the next-pivot barrier to the
+floor for this path's own pivot. -/
+theorem HCBackTrace.at_ownFloor {p a : Cell} {xs : List Cell} (tr : HCBackTrace p a xs)
+    (z : Cell) (hz : z ∈ xs) : hcOwnFloor p xs z.2 ≤ z.1 := by
+  induction tr generalizing z with
+  | done =>
+    have he := List.mem_singleton.mp hz
+    subst z
+    simp [hcOwnFloor,hcColumnFloor]
+  | @step a b ys edge tail ih =>
+    rcases edge with rfl | rfl
+    · have same (k : ℕ) : hcOwnFloor p (hcRight b :: ys) k = hcOwnFloor p ys k := by
+        simp [hcOwnFloor,hcColumnFloor_step_eq tail,hcRight]
+      rw [same]
+      rcases List.mem_cons.mp hz with rfl | hmem
+      · have last := (hcColumnFloor_cuts tail).2.1 (b.2+1) (Nat.lt_succ_self _)
+        simpa [hcOwnFloor,hcRight,last]
+      · exact ih _ hmem
+    · rcases List.mem_cons.mp hz with rfl | hmem
+      · have bmem : b ∈ ys := by obtain ⟨rest,rfl⟩ := tail.head; simp
+        have hb := ih b bmem
+        simpa [hcOwnFloor,hcColumnFloor_step_eq tail,hcDown] using
+          (show hcOwnFloor p ys b.2 ≤ b.1+1 by omega)
+      · have hzcol := (tail.le_start z hmem).2
+        simpa [hcOwnFloor,hcColumnFloor_step_eq tail,hcDown,Nat.not_lt.mpr hzcol]
+          using ih z hmem
+
+/-- The west edges on a successful path already determine a valid lower
+barrier for every other backward walk in the unchanged tableau. -/
+theorem hcBarrier_of_own_path {shape : YoungDiagram} {t : HCGrid} {p origin : Cell}
+    {path : List Cell} {budget : ℕ}
+    (ok : hcBackPath shape.cells t p budget origin = some path) :
+    HCBackBarrier shape t p origin.2 (hcOwnFloor p path) := by
+  have reads := hcBackPath_reads shape.cells t p budget origin path ok
+  obtain ⟨left,_,cuts⟩ := hcColumnFloor_cuts reads.trace
+  have base : hcOwnFloor p path p.2 = p.1 := by simp [hcOwnFloor,left _ le_rfl]
+  refine ⟨hcOwnFloor_mono p path,base,?_⟩
+  intro c _ lo hi eqrow diff
+  have hcol : p.2 < c.2 := by
+    by_contra hn
+    have hc : c.2 = p.2 := by omega
+    exact diff (Prod.ext (by simpa [hc,base] using eqrow) hc)
+  obtain ⟨i,edge,hfloor⟩ := cuts c.2 hcol hi
+  have row : c.1 = i := by simpa [hcOwnFloor,hfloor] using eqrow
+  have cell : c = (i,(c.2-1)+1) := Prod.ext row (by omega)
+  have old := reads.at_west edge
+  rw [← cell] at old
+  rw [old]
+  decide
+
+theorem hcBackPath_ownFloor {shape : YoungDiagram} {t : HCGrid} {p origin : Cell}
+    {path : List Cell} {budget : ℕ}
+    (ok : hcBackPath shape.cells t p budget origin = some path) (q : Cell)
+    (hq : q ∈ shape.cells) (left : p.2 ≤ q.2) (right : q.2 ≤ origin.2)
+    (below : hcOwnFloor p path q.2 ≤ q.1) :
+    ∃ ys, hcBackPath shape.cells t p (shape.cells.card + 1) q = some ys ∧
+      ∀ c ∈ ys, c ∈ shape ∧ p.2 ≤ c.2 ∧ c.2 ≤ origin.2 ∧ hcOwnFloor p path c.2 ≤ c.1 := by
+  have room := hcRank_succ_le_card (μ := shape) hq
+  exact hcBackPath_in_barrier (hcBarrier_of_own_path ok) _ q hq left right below (by omega)
+
+/-- A comparison candidate below and weakly left of a vertex of the
+original route must reach the same distinguished cell. -/
+theorem hcBackPath_below_vertex {shape : YoungDiagram} {t : HCGrid} {p origin : Cell}
+    {path : List Cell} {budget : ℕ}
+    (ok : hcBackPath shape.cells t p budget origin = some path) {q z : Cell}
+    (hq : q ∈ shape.cells) (left : p.2 ≤ q.2) (hz : z ∈ path)
+    (col : q.2 ≤ z.2) (row : z.1 ≤ q.1) :
+    ∃ ys, hcBackPath shape.cells t p (shape.cells.card + 1) q = some ys := by
+  have tr := (hcBackPath_reads _ _ _ _ _ _ ok).trace
+  have below := ((hcOwnFloor_mono p path col).trans (tr.at_ownFloor z hz)).trans row
+  obtain ⟨ys,hy,_⟩ := hcBackPath_ownFloor ok q hq left (col.trans (tr.le_start z hz).2) below
+  exact ⟨ys,hy⟩
+
+end TableauFleet
+
 /-! # Horizontal comparisons certified by an actual older backward path -/
 
 namespace TableauFleet
@@ -5291,74 +4894,31 @@ theorem HCComparedTrace.trace {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : 
   | west sh _ _ ih => exact .step (Or.inl sh) ih
   | north sh _ _ ih => exact .step (Or.inr sh) ih
 
+theorem HCComparedTrace.reads {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : List Cell}
+    (tr : HCComparedTrace s t p a xs) : HCBackReads s t p a xs := by
+  induction tr with
+  | done => exact .done
+  | west sh dir _ ih =>
+    subst_vars
+    exact .west dir ih
+  | north sh dir _ ih =>
+    subst_vars
+    exact .north dir ih
+
+theorem HCBackReads.compared {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : List Cell}
+    (reads : HCBackReads s t p a xs) : HCComparedTrace s t p a xs := by
+  induction reads with
+  | done => exact .done
+  | west dir _ ih => exact .west rfl dir ih
+  | north dir _ ih => exact .north rfl dir ih
+
 theorem hcBackPath_compared (s : Finset Cell) (t : HCGrid) (p : Cell)
     (fuel : ℕ) (a : Cell) (xs : List Cell) (h : hcBackPath s t p fuel a = some xs) :
-    HCComparedTrace s t p a xs := by
-  induction fuel generalizing a xs with
-  | zero =>
-    by_cases hit : a = p
-    · subst a
-      have eq : [p] = xs := by simpa [hcBackPath] using h
-      exact eq ▸ .done
-    · simp [hcBackPath,hit] at h
-  | succ n ih =>
-    by_cases hit : a = p
-    · subst a
-      have eq : [p] = xs := by simpa [hcBackPath] using h
-      exact eq ▸ .done
-    by_cases bad : a.1 < p.1 ∨ a.2 < p.2
-    · simp [hcBackPath,hit,bad] at h
-    cases dir : hcBackDir s t p a with
-    | stop =>
-      unfold hcBackDir at dir
-      simp only [hcBackPath,if_neg hit,if_neg bad,dir] at h
-      contradiction
-    | right =>
-      let b : Cell := (a.1,a.2-1)
-      have col := hcBackDir_left dir
-      have edge : a = hcRight b := Prod.ext rfl (by change a.2 = a.2-1+1; omega)
-      have eq : (hcBackPath s t p n b).map (a :: ·) = some xs := by
-        unfold hcBackDir at dir
-        simpa only [hcBackPath,if_neg hit,if_neg bad,dir] using h
-      cases rec : hcBackPath s t p n b with
-      | none => simp [rec] at eq
-      | some rest =>
-        have same : a :: rest = xs := by simpa [rec] using eq
-        exact same ▸ .west edge dir (ih _ _ rec)
-    | down =>
-      let b : Cell := (a.1-1,a.2)
-      have row := hcBackDir_up dir
-      have edge : a = hcDown b := Prod.ext (by change a.1 = a.1-1+1; omega) rfl
-      have eq : (hcBackPath s t p n b).map (a :: ·) = some xs := by
-        unfold hcBackDir at dir
-        simpa only [hcBackPath,if_neg hit,if_neg bad,dir] using h
-      cases rec : hcBackPath s t p n b with
-      | none => simp [rec] at eq
-      | some rest =>
-        have same : a :: rest = xs := by simpa [rec] using eq
-        exact same ▸ .north edge dir (ih _ _ rec)
+    HCComparedTrace s t p a xs := (hcBackPath_reads s t p fuel a xs h).compared
 
-/-- A marked horizontal edge in such a path records a genuine west decision. -/
 theorem HCComparedTrace.west_dir {s : Finset Cell} {t : HCGrid} {p a : Cell}
     {xs : List Cell} {i j : ℕ} (tr : HCComparedTrace s t p a xs) (edge : HCWestIn i j xs) :
-    hcBackDir s t p (i,j+1) = .right := by
-  induction edge generalizing a with
-  | here rest =>
-    cases tr with
-    | west sh dir tail => exact dir
-    | north sh dir tail =>
-      obtain ⟨rest',eq⟩ := tail.trace.head
-      have b := (List.cons.inj eq).1
-      have rows := congrArg Prod.fst sh
-      have same := congrArg Prod.fst b
-      change i = _ + 1 at rows
-      change i = _ at same
-      omega
-  | later xs c edge ih =>
-    cases tr with
-    | done => cases edge
-    | west _ _ tail => exact ih tail
-    | north _ _ tail => exact ih tail
+    hcBackDir s t p (i,j+1) = .right := tr.reads.at_west edge
 
 /-- The ceiling at column j is one above the horizontal edge connecting j
 to j+1. After the old endpoint column the bound is vacuous. -/
@@ -5757,123 +5317,6 @@ end TableauFleet
 
 namespace TableauFleet
 
-theorem hcWestIn_cons_cases {i j : ℕ} {a : Cell} {xs : List Cell}
-    (h : HCWestIn i j (a :: xs)) :
-    (a = (i,j+1) ∧ ∃ rest, xs = (i,j) :: rest) ∨ HCWestIn i j xs := by
-  cases h with
-  | here rest => exact Or.inl ⟨rfl,rest,rfl⟩
-  | later a h => exact Or.inr h
-
-theorem HCBackReads.at_west {s : Finset Cell} {t : HCGrid} {p a : Cell}
-    {xs : List Cell} (tr : HCBackReads s t p a xs) {i j : ℕ} (west : HCWestIn i j xs) :
-    hcBackDir s t p (i,j+1) = .right := by
-  induction tr with
-  | done =>
-    rcases hcWestIn_cons_cases west with ⟨_,ys,hy⟩ | nil
-    · cases hy
-    · cases nil
-  | @west b ys dir tail ih =>
-    rcases hcWestIn_cons_cases west with ⟨he,_⟩ | later
-    · exact he ▸ dir
-    · exact ih later
-  | @north b ys dir tail ih =>
-    rcases hcWestIn_cons_cases west with ⟨he,rest,hy⟩ | later
-    · obtain ⟨us,hu⟩ := tail.trace.head
-      have hb : b = (i,j) := (List.cons.inj (hu.symm.trans hy)).1
-      have bad := congrArg Prod.fst he
-      change b.1+1 = i at bad
-      rw [hb] at bad
-      omega
-    · exact ih later
-
-def hcOwnFloor (p : Cell) (path : List Cell) (j : ℕ) := hcColumnFloor p path j - 1
-
-theorem hcOwnFloor_mono (p : Cell) (path : List Cell) : Monotone (hcOwnFloor p path) :=
-  fun _ _ h => Nat.sub_le_sub_right ((hcColumnFloor_mono p path) h) 1
-
-theorem hcColumnFloor_step_eq {p b : Cell} {ys : List Cell} (tail : HCBackTrace p b ys)
-    (a : Cell) (k : ℕ) :
-    hcColumnFloor p (a :: ys) k = hcColumnFloor p ys k + if b.1 < a.1 ∧ b.2 < k then 1 else 0 := by
-  obtain ⟨rest,rfl⟩ := tail.head
-  rfl
-
-/-- Every vertex of the path is on or below its west-edge floor in the
-same column. The subtraction converts the next-pivot barrier to the
-floor for this path's own pivot. -/
-theorem HCBackTrace.at_ownFloor {p a : Cell} {xs : List Cell} (tr : HCBackTrace p a xs)
-    (z : Cell) (hz : z ∈ xs) : hcOwnFloor p xs z.2 ≤ z.1 := by
-  induction tr generalizing z with
-  | done =>
-    have he := List.mem_singleton.mp hz
-    subst z
-    simp [hcOwnFloor,hcColumnFloor]
-  | @step a b ys edge tail ih =>
-    rcases edge with rfl | rfl
-    · have same (k : ℕ) : hcOwnFloor p (hcRight b :: ys) k = hcOwnFloor p ys k := by
-        simp [hcOwnFloor,hcColumnFloor_step_eq tail,hcRight]
-      rw [same]
-      rcases List.mem_cons.mp hz with rfl | hmem
-      · have last := (hcColumnFloor_cuts tail).2.1 (b.2+1) (Nat.lt_succ_self _)
-        simpa [hcOwnFloor,hcRight,last]
-      · exact ih _ hmem
-    · rcases List.mem_cons.mp hz with rfl | hmem
-      · have hb := ih b tail.start_mem
-        simpa [hcOwnFloor,hcColumnFloor_step_eq tail,hcDown] using
-          (show hcOwnFloor p ys b.2 ≤ b.1+1 by omega)
-      · have hzcol := (tail.le_start z hmem).2
-        simpa [hcOwnFloor,hcColumnFloor_step_eq tail,hcDown,Nat.not_lt.mpr hzcol]
-          using ih z hmem
-
-/-- The west edges on a successful path already determine a valid lower
-barrier for every other backward walk in the unchanged tableau. -/
-theorem hcBarrier_of_own_path {shape : YoungDiagram} {t : HCGrid} {p origin : Cell}
-    {path : List Cell} {budget : ℕ}
-    (ok : hcBackPath shape.cells t p budget origin = some path) :
-    HCBackBarrier shape t p origin.2 (hcOwnFloor p path) := by
-  have reads := hcBackPath_reads shape.cells t p budget origin path ok
-  obtain ⟨left,_,cuts⟩ := hcColumnFloor_cuts reads.trace
-  have base : hcOwnFloor p path p.2 = p.1 := by simp [hcOwnFloor,left _ le_rfl]
-  refine ⟨hcOwnFloor_mono p path,base,?_⟩
-  intro c _ lo hi eqrow diff
-  have hcol : p.2 < c.2 := by
-    by_contra hn
-    have hc : c.2 = p.2 := by omega
-    exact diff (Prod.ext (by simpa [hc,base] using eqrow) hc)
-  obtain ⟨i,edge,hfloor⟩ := cuts c.2 hcol hi
-  have row : c.1 = i := by simpa [hcOwnFloor,hfloor] using eqrow
-  have cell : c = (i,(c.2-1)+1) := Prod.ext row (by omega)
-  have old := reads.at_west edge
-  rw [← cell] at old
-  rw [old]
-  decide
-
-theorem hcBackPath_ownFloor {shape : YoungDiagram} {t : HCGrid} {p origin : Cell}
-    {path : List Cell} {budget : ℕ}
-    (ok : hcBackPath shape.cells t p budget origin = some path) (q : Cell)
-    (hq : q ∈ shape.cells) (left : p.2 ≤ q.2) (right : q.2 ≤ origin.2)
-    (below : hcOwnFloor p path q.2 ≤ q.1) :
-    ∃ ys, hcBackPath shape.cells t p (shape.cells.card + 1) q = some ys ∧
-      ∀ c ∈ ys, c ∈ shape ∧ p.2 ≤ c.2 ∧ c.2 ≤ origin.2 ∧ hcOwnFloor p path c.2 ≤ c.1 := by
-  have room := hcRank_succ_le_card (μ := shape) hq
-  exact hcBackPath_in_barrier (hcBarrier_of_own_path ok) _ q hq left right below (by omega)
-
-/-- A comparison candidate below and weakly left of a vertex of the
-original route must reach the same distinguished cell. -/
-theorem hcBackPath_below_vertex {shape : YoungDiagram} {t : HCGrid} {p origin : Cell}
-    {path : List Cell} {budget : ℕ}
-    (ok : hcBackPath shape.cells t p budget origin = some path) {q z : Cell}
-    (hq : q ∈ shape.cells) (left : p.2 ≤ q.2) (hz : z ∈ path)
-    (col : q.2 ≤ z.2) (row : z.1 ≤ q.1) :
-    ∃ ys, hcBackPath shape.cells t p (shape.cells.card + 1) q = some ys := by
-  have tr := (hcBackPath_reads _ _ _ _ _ _ ok).trace
-  have below := ((hcOwnFloor_mono p path col).trans (tr.at_ownFloor z hz)).trans row
-  obtain ⟨ys,hy,_⟩ := hcBackPath_ownFloor ok q hq left (col.trans (tr.le_start z hz).2) below
-  exact ⟨ys,hy⟩
-
-end TableauFleet
-
-namespace TableauFleet
-
 /-- Recover the actual HC minimum-key comparison from geometric
 separation on the two sides of the marked endpoint. -/
 theorem hcPriority_of_sides {s : Finset Cell} {t : HCGrid} {p a b : Cell} {n k : ℕ}
@@ -6083,7 +5526,10 @@ theorem hcForward_candidate_priority (μ : YoungDiagram) (t h : HCGrid) (p : Cel
     have join : ∀ x ∈ μ.cells, p.2 ≤ x.2 → x.2 ≤ e.2 → e.1 ≤ x.1 →
         ∀ n, hcRank x ≤ n → ∃ ys, hcBackPath μ.cells u p n x = some ys := by
       intro x hx lo hi down n room
-      have flo := ((hcOwnFloor_mono p path hi).trans (tr.at_ownFloor e tr.start_mem)).trans down
+      have endpoint : e ∈ path := by
+        obtain ⟨rest,eq⟩ := tr.head
+        simp [eq]
+      have flo := ((hcOwnFloor_mono p path hi).trans (tr.at_ownFloor e endpoint)).trans down
       obtain ⟨ys,hy,_⟩ := hcBackPath_in_barrier (hcBarrier_of_own_path ok) n x hx lo hi flo room
       exact ⟨ys,hy⟩
     have room := hcRank_succ_le_card (μ := μ) bm
@@ -6223,6 +5669,412 @@ theorem hcBackward_forward (μ : YoungDiagram) (t : HCGrid) :
       some (t,fun _ => 0) := by
   have back := (hcForwardSuffix_replay μ t _ (hcColumnOrder_layout μ)).2.2
   simpa only [hcBackward,hcForward,List.foldl_reverse] using back
+
+end TableauFleet
+
+namespace TableauFleet
+
+/-- A fine entry stays close to the lift of its distinct coarse label. -/
+def InBand (spacing radius rank value : ℤ) : Prop :=
+  spacing * rank - radius ≤ value ∧ value ≤ spacing * rank + radius
+
+theorem inBand_add (spacing radius rank value shift step : ℤ)
+    (h : InBand spacing radius rank value) (hs : -step ≤ shift ∧ shift ≤ step) :
+    InBand spacing (radius + step) rank (value + shift) := by
+  unfold InBand at *
+  omega
+
+theorem inBand_strict_order {spacing radius a b x y : ℤ}
+    (hgap : 2 * radius < spacing) (hD : 0 ≤ radius)
+    (ha : InBand spacing radius a x) (hb : InBand spacing radius b y)
+    (hab : a < b) : x < y := by
+  have hm := mul_le_mul_of_nonneg_left (show a + 1 ≤ b by omega)
+    (show 0 ≤ spacing by omega)
+  rw [mul_add, mul_one] at hm
+  unfold InBand at ha hb
+  omega
+
+/-- The comparison of distinct entries is unchanged even after independent fine adjustments.
+The extra unit permits the tie-breaking offset in the bounded jeu-de-taquin rule. -/
+theorem inBand_compare {spacing radius a b x y : ℤ}
+    (hgap : 2 * radius + 1 < spacing) (hD : 0 ≤ radius)
+    (ha : InBand spacing radius a x) (hb : InBand spacing radius b y)
+    (hne : a ≠ b) :
+    (x < y ↔ a < b) ∧ (x ≤ y ↔ a < b) ∧ (x + 1 < y ↔ a < b) := by
+  rcases lt_or_gt_of_ne hne with h | h
+  · have hm := mul_le_mul_of_nonneg_left (show a + 1 ≤ b by omega)
+      (show 0 ≤ spacing by omega)
+    rw [mul_add, mul_one] at hm
+    unfold InBand at ha hb
+    omega
+  · have hm := mul_le_mul_of_nonneg_left (show b + 1 ≤ a by omega)
+      (show 0 ≤ spacing by omega)
+    rw [mul_add, mul_one] at hm
+    unfold InBand at ha hb
+    omega
+
+/-- Descend an invertible fine map through stable coordinate bands with specified lifts.
+Only the finitely many lifted configurations and their round trips need stability. -/
+def coarseSlideEquiv {A B X Y : Type*} (e : X ≃ Y)
+    (liftA : A → X) (decodeA : X → A) (liftB : B → Y) (decodeB : Y → B)
+    (leftLift : ∀ a, decodeA (liftA a) = a) (rightLift : ∀ b, decodeB (liftB b) = b)
+    (leftStable : ∀ a, decodeA (e.symm (liftB (decodeB (e (liftA a))))) =
+      decodeA (e.symm (e (liftA a))))
+    (rightStable : ∀ b, decodeB (e (liftA (decodeA (e.symm (liftB b))))) =
+      decodeB (e (e.symm (liftB b)))) : A ≃ B where
+  toFun a := decodeB (e (liftA a))
+  invFun b := decodeA (e.symm (liftB b))
+  left_inv a := by
+    change decodeA (e.symm (liftB (decodeB (e (liftA a))))) = a
+    rw [leftStable, e.symm_apply_apply, leftLift]
+  right_inv b := by
+    change decodeB (e (liftA (decodeA (e.symm (liftB b))))) = b
+    rw [rightStable, e.apply_symm_apply, rightLift]
+
+end TableauFleet
+
+namespace TableauFleet
+
+/-- Ordinary jeu de taquin compares the distinct coarse entries. -/
+def npsForwardChoice (a : ℤ) : Option ℤ → Option ℤ → HCDirection
+  | none, none => .stop
+  | some b, none => if a < b then .stop else .right
+  | none, some c => if a < c then .stop else .down
+  | some b, some c =>
+      if a < b ∧ a < c then .stop else if b < c then .right else .down
+
+theorem npsForward_both {M D a b c x y z : ℤ}
+    (hm : 2 * D + 1 < M) (hd : 0 ≤ D)
+    (ha : InBand M D a x) (hb : InBand M D b y) (hc : InBand M D c z)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    hcForwardChoice x (some y) (some z) = npsForwardChoice a (some b) (some c) := by
+  simp only [hcForwardChoice, npsForwardChoice, (inBand_compare hm hd ha hb hab).2.1, (inBand_compare hm hd ha hc hac).1,
+    (inBand_compare hm hd hb hc hbc).2.2]
+
+theorem npsForward_horiz {M D a b x y : ℤ} (hm : 2 * D + 1 < M) (hd : 0 ≤ D)
+    (ha : InBand M D a x) (hb : InBand M D b y) (hab : a ≠ b) :
+    hcForwardChoice x (some y) none = npsForwardChoice a (some b) none := by
+  simp only [hcForwardChoice, npsForwardChoice, (inBand_compare hm hd ha hb hab).2.1]
+
+theorem npsForward_vert {M D a b x y : ℤ} (hm : 2 * D + 1 < M) (hd : 0 ≤ D)
+    (ha : InBand M D a x) (hb : InBand M D b y) (hab : a ≠ b) :
+    hcForwardChoice x none (some y) = npsForwardChoice a none (some b) := by
+  simp only [hcForwardChoice, npsForwardChoice, (inBand_compare hm hd ha hb hab).1]
+
+theorem npsBackward_both {M D a b x y : ℤ} (hm : 2 * D + 1 < M) (hd : 0 ≤ D)
+    (ha : InBand M D a x) (hb : InBand M D b y) (hab : a ≠ b) :
+    hcBackwardChoice (some x) (some y) =
+      (if b < a then HCDirection.right else HCDirection.down) := by
+  have hx : x - 1 > y ↔ b < a := by
+    have he := (inBand_compare hm hd hb ha hab.symm).2.2
+    omega
+  simp only [hcBackwardChoice, hx]
+
+def swapEntries {ι : Type*} [DecidableEq ι] (a b : ι) (entry : ι → ℤ) (c : ι) : ℤ :=
+  if c = a then entry b else if c = b then entry a else entry c
+
+theorem hcSlideEdge_bands {ι : Type*} [DecidableEq ι] (a b : ι) (hab : a ≠ b)
+    (coarse fine : ι → ℤ) {M D step : ℤ} (hs : -1 ≤ step ∧ step ≤ 1)
+    (h : ∀ c, InBand M D (coarse c) (fine c)) (c : ι) :
+    InBand M (D + 1) (swapEntries a b coarse c) (hcSlideEdge a b hab step fine c) := by
+  by_cases hca : c = a
+  · subst c
+    simpa [swapEntries, hcSlideEdge, hab] using inBand_add M D (coarse b) (fine b) step 1 (h b) hs
+  by_cases hcb : c = b
+  · subst c
+    simpa [swapEntries, hcSlideEdge, hab.symm] using
+      inBand_add M D (coarse a) (fine a) 0 1 (h a) (by omega)
+  · simpa [swapEntries, hcSlideEdge, hca, hcb] using
+      inBand_add M D (coarse c) (fine c) 0 1 (h c) (by omega)
+
+theorem hcSlideEdge_symm_bands {ι : Type*} [DecidableEq ι] (a b : ι) (hab : a ≠ b)
+    (coarse fine : ι → ℤ) {M D step : ℤ} (hs : -1 ≤ step ∧ step ≤ 1)
+    (h : ∀ c, InBand M D (coarse c) (fine c)) (c : ι) :
+    InBand M (D + 1) (swapEntries a b coarse c) ((hcSlideEdge a b hab step).symm fine c) := by
+  by_cases hca : c = a
+  · subst c
+    simpa [swapEntries, hcSlideEdge, hab] using
+      inBand_add M D (coarse b) (fine b) 0 1 (h b) (by omega)
+  by_cases hcb : c = b
+  · subst c
+    simpa [swapEntries, hcSlideEdge, hab.symm, sub_eq_add_neg] using
+      inBand_add M D (coarse a) (fine a) (-step) 1 (h a) (by omega)
+  · simpa [swapEntries, hcSlideEdge, hca, hcb] using
+      inBand_add M D (coarse c) (fine c) 0 1 (h c) (by omega)
+
+end TableauFleet
+
+namespace TableauFleet
+
+theorem inBand_mono {M D E a x : ℤ} (h : InBand M D a x) (hDE : D ≤ E) :
+    InBand M E a x := by
+  unfold InBand at *
+  omega
+
+theorem swapEntries_injective {ι : Type*} [DecidableEq ι] (a b : ι)
+    {f : ι → ℤ} (hf : Function.Injective f) :
+    Function.Injective (swapEntries a b f) := by
+  have eq (i : ι) : swapEntries a b f i = f (Equiv.swap a b i) := by
+    by_cases hia : i = a
+    · subst i
+      simp [swapEntries]
+    by_cases hib : i = b
+    · subst i
+      simp [swapEntries, hia]
+    · simp [swapEntries, hia, hib, Equiv.swap_apply_of_ne_of_ne hia hib]
+  intro i j hij
+  rw [eq, eq] at hij
+  exact (Equiv.swap a b).injective (hf hij)
+
+theorem hcForwardChoice_coarse (s : Finset Cell) (c : Cell) (rank fine : HCGrid)
+    {M D : ℤ} (hm : 2 * D + 1 < M) (hd : 0 ≤ D) (inj : Function.Injective rank)
+    (h : ∀ i, InBand M D (rank i) (fine i)) :
+    hcForwardChoice (fine c) (hcRead s fine (hcRight c)) (hcRead s fine (hcDown c)) =
+      npsForwardChoice (rank c) (hcRead s rank (hcRight c)) (hcRead s rank (hcDown c)) := by
+  have hrd : hcRight c ≠ hcDown c := by
+    intro he
+    have hr := congrArg Prod.fst he
+    change c.1 = c.1 + 1 at hr
+    omega
+  by_cases hr : hcRight c ∈ s <;> by_cases hd' : hcDown c ∈ s
+  · simpa only [hcRead, if_pos hr, if_pos hd'] using
+      npsForward_both hm hd (h c) (h (hcRight c)) (h (hcDown c))
+        (inj.ne (hc_ne_right c)) (inj.ne (hc_ne_down c)) (inj.ne hrd)
+  · simpa only [hcRead, if_pos hr, if_neg hd'] using
+      npsForward_horiz hm hd (h c) (h (hcRight c)) (inj.ne (hc_ne_right c))
+  · simpa only [hcRead, if_neg hr, if_pos hd'] using
+      npsForward_vert hm hd (h c) (h (hcDown c)) (inj.ne (hc_ne_down c))
+  · simp [hcRead, hr, hd', hcForwardChoice, npsForwardChoice]
+
+def npsForwardWalk (s : Finset Cell) : ℕ → HCGrid → Cell → HCGrid × Cell
+  | 0, rank, c => (rank, c)
+  | fuel+1, rank, c =>
+      match npsForwardChoice (rank c) (hcRead s rank (hcRight c)) (hcRead s rank (hcDown c)) with
+      | .stop => (rank, c)
+      | .right => npsForwardWalk s fuel (swapEntries c (hcRight c) rank) (hcRight c)
+      | .down => npsForwardWalk s fuel (swapEntries c (hcDown c) rank) (hcDown c)
+
+/-- The ordinary and hook-content forward paths end at the same cell. Every
+integer entry stays within one additional unit of its coarse band per edge. -/
+theorem npsForwardWalk_bands (s : Finset Cell) (fuel : ℕ) (c : Cell)
+    (rank fine : HCGrid) {M D : ℤ} (hM : 2 * (D + fuel) + 1 < M) (hD : 0 ≤ D)
+    (hi : Function.Injective rank) (h : ∀ i, InBand M D (rank i) (fine i)) :
+    (hcForwardWalk s fuel fine c).2 = (npsForwardWalk s fuel rank c).2 ∧
+    Function.Injective (npsForwardWalk s fuel rank c).1 ∧
+    ∀ i, InBand M (D + fuel) ((npsForwardWalk s fuel rank c).1 i)
+      ((hcForwardWalk s fuel fine c).1 i) := by
+  induction fuel generalizing c rank fine D with
+  | zero => simpa [hcForwardWalk, npsForwardWalk] using And.intro (rfl : c = c) (And.intro hi h)
+  | succ fuel ih =>
+    have cEq := hcForwardChoice_coarse s c rank fine (by omega : 2 * D + 1 < M) hD hi h
+    have radius : D + ((fuel + 1 : ℕ) : ℤ) = D + 1 + (fuel : ℤ) := by
+      push_cast
+      ring
+    cases hc : npsForwardChoice (rank c) (hcRead s rank (hcRight c)) (hcRead s rank (hcDown c)) with
+    | stop =>
+      simp only [hcForwardWalk,npsForwardWalk,cEq,hc]
+      exact ⟨rfl, hi, fun i => inBand_mono (h i) (by omega)⟩
+    | right =>
+      have Q := ih (hcRight c) (swapEntries c (hcRight c) rank)
+        (hcSlideEdge c (hcRight c) (hc_ne_right c) 1 fine) (D := D+1) (by omega) (by omega)
+        (swapEntries_injective _ _ hi)
+        (hcSlideEdge_bands _ _ (hc_ne_right c) rank fine (by omega) h)
+      simpa only [hcForwardWalk,npsForwardWalk,cEq,hc,radius] using Q
+    | down =>
+      have Q := ih (hcDown c) (swapEntries c (hcDown c) rank)
+        (hcSlideEdge c (hcDown c) (hc_ne_down c) (-1) fine) (D := D+1) (by omega) (by omega)
+        (swapEntries_injective _ _ hi)
+        (hcSlideEdge_bands _ _ (hc_ne_down c) rank fine (by omega) h)
+      simpa only [hcForwardWalk,npsForwardWalk,cEq,hc,radius] using Q
+
+end TableauFleet
+
+namespace TableauFleet
+
+/-- Two integer coordinate systems for the same distinct coarse entries make
+the same backward comparison, including at a boundary with a missing cell. -/
+theorem backwardChoice_bands_agree
+    {ι : Type*} (rank f g : ι → ℤ) (left above : Option ι)
+    {M N D E : ℤ} (hm : 2 * D + 1 < M) (hn : 2 * E + 1 < N)
+    (hd : 0 ≤ D) (he : 0 ≤ E) (inj : Function.Injective rank)
+    (hf : ∀ i, InBand M D (rank i) (f i)) (hg : ∀ i, InBand N E (rank i) (g i)) :
+    hcBackwardChoice (left.map f) (above.map f) =
+      hcBackwardChoice (left.map g) (above.map g) := by
+  cases left with
+  | none => cases above <;> rfl
+  | some l =>
+    cases above with
+    | none => rfl
+    | some a =>
+      by_cases hla : l = a
+      · subst a
+        simp [hcBackwardChoice, show ¬ f l - 1 > f l by omega,
+          show ¬ g l - 1 > g l by omega]
+      · exact (npsBackward_both hm hd (hf l) (hf a) (inj.ne hla)).trans
+          (npsBackward_both hn he (hg l) (hg a) (inj.ne hla)).symm
+
+def backwardPort (s : Finset Cell) (p : Prop) [Decidable p] (c : Cell) : Option Cell :=
+  if p ∧ c ∈ s then some c else none
+
+theorem backwardPort_map (s : Finset Cell) (p : Prop) [Decidable p]
+    (f : HCGrid) (c : Cell) :
+    (backwardPort s p c).map f = if p then hcRead s f c else none := by
+  by_cases hp : p <;> by_cases hc : c ∈ s <;> simp [backwardPort, hcRead, hp, hc]
+
+/-- All candidates trace identical backward paths in the two embeddings.
+The same assertion also covers paths that fail to reach the pivot. -/
+theorem hcBackPath_bands_agree (s : Finset Cell) (pivot : Cell) (rank f g : HCGrid)
+    {M N D E : ℤ} (hm : 2 * D + 1 < M) (hn : 2 * E + 1 < N)
+    (hd : 0 ≤ D) (he : 0 ≤ E) (inj : Function.Injective rank)
+    (hf : ∀ i, InBand M D (rank i) (f i)) (hg : ∀ i, InBand N E (rank i) (g i))
+    (fuel : ℕ) (c : Cell) :
+    hcBackPath s f pivot fuel c = hcBackPath s g pivot fuel c := by
+  have choice (i : Cell) := backwardChoice_bands_agree rank f g
+    (backwardPort s (pivot.2 < i.2) (i.1, i.2 - 1))
+    (backwardPort s (0 < i.1) (i.1 - 1, i.2)) hm hn hd he inj hf hg
+  simp only [backwardPort_map] at choice
+  induction fuel generalizing c with
+  | zero => rfl
+  | succ fuel ih => simp only [hcBackPath, choice c, ih]
+
+/-- The hook offsets determine the candidate list and all paths agree, so the
+algorithm selects exactly the same winning candidate in either embedding. -/
+theorem hcPickPath_bands_agree (s : Finset Cell) (pivot : Cell) (rank f g hook : HCGrid)
+    {M N D E : ℤ} (hm : 2 * D + 1 < M) (hn : 2 * E + 1 < N)
+    (hd : 0 ≤ D) (he : 0 ≤ E) (inj : Function.Injective rank)
+    (hf : ∀ i, InBand M D (rank i) (f i)) (hg : ∀ i, InBand N E (rank i) (g i)) :
+    hcPickPath s f hook pivot = hcPickPath s g hook pivot := by
+  have eqpath := fun c => hcBackPath_bands_agree s pivot rank f g hm hn hd he inj hf hg
+    (s.card + 1) c
+  unfold hcPickPath
+  simp_rw [eqpath]
+
+/-- The corresponding inverse motion on unadjusted, pairwise distinct labels. -/
+def npsUndoPath : List Cell → HCGrid → HCGrid
+  | c :: prev :: rest, rank => npsUndoPath (prev :: rest) (swapEntries prev c rank)
+  | _, rank => rank
+
+theorem inverseEdge_bands (prev c : Cell) (rank fine : HCGrid) {M D step : ℤ}
+    (hs : -1 ≤ step ∧ step ≤ 1) (h : ∀ i, InBand M D (rank i) (fine i)) (i : Cell) :
+    InBand M (D + 1) (swapEntries prev c rank i)
+      (if i = prev then fine c else if i = c then fine prev - step else fine i) := by
+  by_cases hip : i = prev
+  · simp only [swapEntries, if_pos hip]
+    exact inBand_mono (h c) (by omega)
+  by_cases hic : i = c
+  · simp only [swapEntries, if_neg hip, if_pos hic]
+    simpa only [sub_eq_add_neg] using inBand_add M D (rank prev) (fine prev)
+      (-step) 1 (h prev) (by omega)
+  · simp only [swapEntries, if_neg hip, if_neg hic]
+    exact inBand_mono (h i) (by omega)
+
+theorem npsUndoPath_bands (M : ℤ) :
+    ∀ (path : List Cell) (rank fine : HCGrid) (D : ℤ),
+      Function.Injective rank → (∀ i, InBand M D (rank i) (fine i)) →
+      Function.Injective (npsUndoPath path rank) ∧
+      ∀ i, InBand M (D + path.length) (npsUndoPath path rank i) (hcUndoPath path fine i)
+  | [], _, _, _, inj, h => by simpa [npsUndoPath, hcUndoPath] using And.intro inj h
+  | [_], _, _, _, inj, h => by
+      refine ⟨inj, fun i => inBand_mono (h i) ?_⟩
+      simp
+  | c :: b :: tail, rank, fine, D, inj, h => by
+      let δ : ℤ := if b.1 = c.1 then 1 else -1
+      let next : HCGrid := fun i => if i = b then fine c else if i = c then fine b - δ else fine i
+      have hs : -1 ≤ δ ∧ δ ≤ 1 := by unfold δ; split <;> decide
+      have rec := npsUndoPath_bands M (b :: tail) (swapEntries b c rank) next (D + 1)
+        (swapEntries_injective b c inj) (inverseEdge_bands b c rank fine hs h)
+      refine ⟨rec.1, fun i => inBand_mono (rec.2 i) ?_⟩
+      simp only [List.length_cons, Nat.cast_add, Nat.cast_one]
+      omega
+
+end TableauFleet
+
+namespace TableauFleet
+
+/-- Ordinary insertion records the same hook offset when a slide ends at the
+same cell, independently of the values stored in the moving tableau. -/
+def npsInsert (s : Finset Cell) (state : HCGrid × HCGrid) (pivot : Cell) :
+    HCGrid × HCGrid :=
+  let (t, last) := npsForwardWalk s (hcFuel s) state.1 pivot
+  (t, fun c => if c.2 = pivot.2 then
+       hcRecord pivot.1 last.1 ((last.2 : ℤ) - pivot.2) (fun i => state.2 (i, pivot.2)) c.1
+     else state.2 c)
+
+def npsForward (s : Finset Cell) (rank : HCGrid) : HCGrid × HCGrid :=
+  (hcColumnOrder s).reverse.foldl (npsInsert s) (rank, fun _ => 0)
+
+theorem npsInsert_bands (s : Finset Cell) (pivot : Cell)
+    (rankState fineState : HCGrid × HCGrid) {M D : ℤ}
+    (hm : 2 * (D + (hcFuel s : ℕ)) + 1 < M) (hd : 0 ≤ D)
+    (hi : Function.Injective rankState.1) (hh : rankState.2 = fineState.2)
+    (hb : ∀ i, InBand M D (rankState.1 i) (fineState.1 i)) :
+    (npsInsert s rankState pivot).2 = (hcInsert s fineState pivot).2 ∧
+    Function.Injective (npsInsert s rankState pivot).1 ∧
+    ∀ i, InBand M (D + (hcFuel s : ℕ))
+      ((npsInsert s rankState pivot).1 i) ((hcInsert s fineState pivot).1 i) := by
+  have h := npsForwardWalk_bands s (hcFuel s) pivot rankState.1 fineState.1 hm hd hi hb
+  unfold npsInsert hcInsert
+  rcases hp : npsForwardWalk s (hcFuel s) rankState.1 pivot with ⟨r, p⟩
+  rcases hq : hcForwardWalk s (hcFuel s) fineState.1 pivot with ⟨f, q⟩
+  rw [hp, hq] at h
+  obtain ⟨he, hinj, hb'⟩ := h
+  change q = p at he
+  subst q
+  exact ⟨by simp only [hh], hinj, hb'⟩
+
+/-- Run an arbitrary list of insertions. The maximal accumulated disturbance
+is one per edge and at most the walk fuel per insertion. -/
+theorem npsInsert_fold_bands (s : Finset Cell) (pivots : List Cell)
+    (rankState fineState : HCGrid × HCGrid) {M D : ℤ}
+    (hm : 2 * (D + (hcFuel s : ℤ) * (pivots.length : ℤ)) + 1 < M)
+    (hd : 0 ≤ D) (hi : Function.Injective rankState.1) (hh : rankState.2 = fineState.2)
+    (hb : ∀ i, InBand M D (rankState.1 i) (fineState.1 i)) :
+    (pivots.foldl (npsInsert s) rankState).2 = (pivots.foldl (hcInsert s) fineState).2 ∧
+    Function.Injective (pivots.foldl (npsInsert s) rankState).1 ∧
+    ∀ i, InBand M (D + (hcFuel s : ℤ) * (pivots.length : ℤ))
+      ((pivots.foldl (npsInsert s) rankState).1 i) ((pivots.foldl (hcInsert s) fineState).1 i) := by
+  induction pivots generalizing rankState fineState D with
+  | nil => simpa using And.intro hh (And.intro hi hb)
+  | cons p ps ih =>
+    have hstep : 2 * (D + (hcFuel s : ℤ)) + 1 < M := by
+      have hz : 0 ≤ (hcFuel s : ℤ) * (ps.length : ℤ) := by positivity
+      simp only [List.length_cons, Nat.cast_add, Nat.cast_one, mul_add, mul_one] at hm
+      omega
+    obtain ⟨hooks, inj, bands⟩ := npsInsert_bands s p rankState fineState hstep hd hi hh hb
+    have step :
+        D + (hcFuel s : ℤ) * ((p :: ps).length : ℤ) =
+        (D + (hcFuel s : ℤ)) + (hcFuel s : ℤ) * (ps.length : ℤ) := by
+      simp only [List.length_cons, Nat.cast_add, Nat.cast_one, mul_add, mul_one]
+      ring
+    rw [step] at hm ⊢
+    exact ih (npsInsert s rankState p) (hcInsert s fineState p)
+      (D := D + (hcFuel s : ℤ)) hm (by positivity) inj hooks bands
+
+theorem hcColumnOrder_length (s : Finset Cell) : (hcColumnOrder s).length = s.card := by
+  have nd : (hcColumnOrder s).Nodup := (hcColumnOrder_pairwise s).imp (by
+    intro a b h eq
+    subst b
+    exact (hcBefore_asymm h) h)
+  have elems : (hcColumnOrder s).toFinset = s := by
+    ext c
+    simpa only [List.mem_toFinset] using (hcColumnOrder_mem (s := s) (c := c))
+  rw [← List.toFinset_card_of_nodup nd, elems]
+
+/-- The whole bounded forward algorithm produces exactly the ordinary hook
+record and moves every entry by at most the number of cells times the walk fuel. -/
+theorem npsForward_bands (s : Finset Cell) (rank fine : HCGrid) {M D : ℤ}
+    (hm : 2 * (D + (hcFuel s : ℤ) * s.card) + 1 < M) (hd : 0 ≤ D)
+    (hi : Function.Injective rank) (hb : ∀ i, InBand M D (rank i) (fine i)) :
+    (npsForward s rank).2 = (hcForward s fine).2 ∧
+    Function.Injective (npsForward s rank).1 ∧
+    ∀ i, InBand M (D + (hcFuel s : ℤ) * s.card)
+      ((npsForward s rank).1 i) ((hcForward s fine).1 i) := by
+  have hm' :
+      2 * (D + (hcFuel s : ℤ) * ((hcColumnOrder s).reverse.length : ℤ)) + 1 < M := by
+    simpa [hcColumnOrder_length] using hm
+  simpa [npsForward, hcForward, hcColumnOrder_length] using
+    npsInsert_fold_bands s (hcColumnOrder s).reverse (rank, fun _ => 0) (fine, fun _ => 0)
+      hm' hd hi rfl hb
 
 end TableauFleet
 
@@ -6392,6 +6244,118 @@ theorem npsBackward_bands (s : Finset Cell) (rank fine hook : HCGrid) (out : HCG
   simpa [npsBackward, hcColumnOrder_length] using
     npsExtract_fold_bands s (hcColumnOrder s) (s.card + 2)
       (fun f h c p hp => (hcPickPath_supported s f h c p hp).2) rank fine hook out hm' hd hi hb ok
+
+end TableauFleet
+
+namespace TableauFleet
+
+open OMA.S_mo_270482
+
+/-- Positive ranks on the diagram and distinct negative sentinels off it give
+an injective total grid for the coarse comparison theorems. -/
+def paddedRank (s : Finset Cell) (labels : Labeling s) (c : Cell) : ℤ :=
+  if h : c ∈ s then ((labels ⟨c, h⟩).val : ℤ) + 1 else -(Encodable.encode c : ℤ) - 1
+
+theorem paddedRank_injective (s : Finset Cell) (labels : Labeling s) :
+    Function.Injective (paddedRank s labels) := by
+  intro a b hab
+  by_cases ha : a ∈ s <;> by_cases hb : b ∈ s
+  · simp only [paddedRank, dif_pos ha, dif_pos hb] at hab
+    have he : labels ⟨a, ha⟩ = labels ⟨b, hb⟩ := Fin.ext (by omega)
+    exact congrArg Subtype.val (labels.injective he)
+  · simp only [paddedRank, dif_pos ha, dif_neg hb] at hab
+    omega
+  · simp only [paddedRank, dif_neg ha, dif_pos hb] at hab
+    omega
+  · simp only [paddedRank, dif_neg ha, dif_neg hb] at hab
+    exact Encodable.encode_injective (by omega)
+
+theorem paddedRank_inside (s : Finset Cell) (labels : Labeling s) (c : ↥s) :
+    1 ≤ paddedRank s labels c.val ∧ paddedRank s labels c.val ≤ s.card := by
+  have hu := (labels c).isLt
+  simp only [paddedRank, dif_pos c.property]
+  omega
+
+theorem paddedRank_swap (s : Finset Cell) (labels : Labeling s) (a b : ↥s) :
+    paddedRank s ((Equiv.swap a b).trans labels) =
+      swapEntries a.val b.val (paddedRank s labels) := by
+  funext c
+  by_cases hc : c ∈ s
+  · let C : ↥s := ⟨c, hc⟩
+    by_cases hca : C = a
+    · have hval := congrArg Subtype.val hca
+      change c = a.val at hval
+      subst c
+      simp [paddedRank, swapEntries, a.property, b.property]
+    by_cases hcb : C = b
+    · have hval := congrArg Subtype.val hcb
+      change c = b.val at hval
+      subst c
+      have hba : b.val ≠ a.val := fun he => hca (Subtype.ext he)
+      simp [paddedRank, swapEntries, a.property, b.property, hba]
+    · have hca' : c ≠ a.val := fun he => hca (Subtype.ext he)
+      have hcb' : c ≠ b.val := fun he => hcb (Subtype.ext he)
+      simp [paddedRank, swapEntries, hc, hca', hcb', Equiv.swap_apply_of_ne_of_ne hca hcb, C]
+  · have hca : c ≠ a.val := fun he => hc (he ▸ a.property)
+    have hcb : c ≠ b.val := fun he => hc (he ▸ b.property)
+    simp [paddedRank, swapEntries, hc, hca, hcb]
+
+/-- A multiple of every positive rank lies inside the signed content interval
+as soon as the spacing is larger than every occupied row number. -/
+def liftRankContent (s : Finset Cell) (labels : Labeling s) (spacing : ℕ)
+    (rows : ∀ c ∈ s, c.1 < spacing) : HCSignedContent (spacing * (s.card + 1)) s :=
+  fun c => ⟨(spacing : ℤ) * paddedRank s labels c.val, by
+    obtain ⟨hl, hu⟩ := paddedRank_inside s labels c
+    have hrow := rows c.val c.property
+    have hn : 0 ≤ (spacing : ℤ) := by positivity
+    have low := mul_le_mul_of_nonneg_left hl hn
+    have high := mul_le_mul_of_nonneg_left hu hn
+    simp only [mul_one] at low
+    push_cast
+    constructor
+    · omega
+    · rw [mul_add, mul_one]
+      omega⟩
+
+/-- A standard filling lifted with positive spacing is an actual bounded
+semistandard tableau. Its registered off-diagram value is one. -/
+def liftRankTableau (shape : YoungDiagram) (T : StandardTableau shape.cells)
+    (spacing : ℕ) (pos : 0 < spacing) : HCTableau shape (spacing * (shape.card + 1)) where
+  entry i j := if (i,j) ∈ shape.cells then (spacing : ℤ) * paddedRank shape.cells T.val (i,j) else 1
+  positive i j := by
+    by_cases h : (i,j) ∈ shape.cells
+    · simp only [if_pos h]
+      have hl := (paddedRank_inside shape.cells T.val ⟨(i,j),h⟩).1
+      have := mul_le_mul_of_nonneg_left hl (show 0 ≤ (spacing : ℤ) by positivity)
+      simp only [mul_one] at this
+      omega
+    · simp [h]
+  bounded i j h := by
+    have hc : (i,j) ∈ shape.cells := h
+    simp only [if_pos hc]
+    have hu := (paddedRank_inside shape.cells T.val ⟨(i,j),hc⟩).2
+    have hm := mul_le_mul_of_nonneg_left hu (show 0 ≤ (spacing : ℤ) by positivity)
+    change _ ≤ ((spacing * (shape.cells.card + 1) : ℕ) : ℤ)
+    push_cast
+    rw [mul_add, mul_one]
+    omega
+  rows {i j₁ j₂} hj h := by
+    have hr : (i,j₁) ∈ shape.cells := shape.up_left_mem le_rfl hj.le h
+    have hs : (i,j₂) ∈ shape.cells := h
+    simp only [if_pos hr, if_pos hs, paddedRank, dif_pos hr, dif_pos hs]
+    have hh := T.property.1 ⟨(i,j₁),hr⟩ ⟨(i,j₂),hs⟩ rfl hj
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    exact_mod_cast (Nat.succ_le_succ (Fin.le_def.mp hh.le))
+  cols {i₁ i₂ j} hi h := by
+    have hr : (i₁,j) ∈ shape.cells := shape.up_left_mem hi.le le_rfl h
+    have hs : (i₂,j) ∈ shape.cells := h
+    simp only [if_pos hr, if_pos hs, paddedRank, dif_pos hr, dif_pos hs]
+    have hh := T.property.2 ⟨(i₁,j),hr⟩ ⟨(i₂,j),hs⟩ rfl hi
+    apply mul_lt_mul_of_pos_left _ (by exact_mod_cast pos)
+    exact_mod_cast (Nat.succ_lt_succ (Fin.lt_def.mp hh))
+  outside i j h := by
+    have hc : (i,j) ∉ shape.cells := h
+    simp [hc]
 
 end TableauFleet
 
@@ -7547,18 +7511,19 @@ theorem content_count_rows {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells ⊆ 
   apply Finset.card_bij (fun c _ => c.1)
   · rintro ⟨i,j⟩ hc
     obtain ⟨hm,hd⟩ := Finset.mem_filter.mp hc
-    have hi := Finset.mem_range.mp (Finset.mem_product.mp (hs hm)).1
-    have hj := YoungDiagram.mem_iff_lt_rowLen.mp hm
+    have hi : i < m := Finset.mem_range.mp (Finset.mem_product.mp (hs hm)).1
+    have hj : j < μ.rowLen i := YoungDiagram.mem_iff_lt_rowLen.mp hm
     change m+j-i=d at hd
     apply Finset.mem_filter.mpr
     refine ⟨Finset.mem_range.mpr hi,?_,?_⟩
-    · omega
-    · unfold rowPosition
+    · change m-1-i < d
+      omega
+    · change d ≤ μ.rowLen i + (m-1-i)
       omega
   · rintro ⟨i,j⟩ ha ⟨k,l⟩ hb h
     obtain ⟨hma,hda⟩ := Finset.mem_filter.mp ha
     obtain ⟨hmb,hdb⟩ := Finset.mem_filter.mp hb
-    have hi := Finset.mem_range.mp (Finset.mem_product.mp (hs hma)).1
+    have hi : i < m := Finset.mem_range.mp (Finset.mem_product.mp (hs hma)).1
     change i=k at h
     change m+j-i=d at hda
     change m+l-k=d at hdb
@@ -7629,7 +7594,7 @@ theorem count_vertical_ends {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells ⊆
   · intro i hi k hk h
     obtain ⟨hri,hdi⟩ := Finset.mem_filter.mp hi
     obtain ⟨hrk,hdk⟩ := Finset.mem_filter.mp hk
-    apply rowPosition_inj (Finset.mem_range.mp hri) (Finset.mem_range.mp hrk)
+    apply rowPosition_inj (μ := μ) (Finset.mem_range.mp hri) (Finset.mem_range.mp hrk)
     omega
   · intro u hu
     obtain ⟨_,hv⟩ := Finset.mem_filter.mp hu
@@ -7687,7 +7652,7 @@ theorem boundary_of_complement_hook {μ : YoungDiagram} {m n d i j : ℕ}
     (hs : μ.cells ⊆ rectangle m n) (hr : (i,j) ∈ rectangle m n)
     (hc : (i,j) ∉ μ) (hd : hookLength (rotComplement m n μ.cells) (rotateCell m n (i,j)) = d) :
     colPosition μ m j = rowPosition μ m i + d := by
-  have ⟨hi,hj⟩ := (rect_mem_iff m n _).1 hr
+  have ⟨hi,hj⟩ : i < m ∧ j < n := (rect_mem_iff m n _).1 hr
   have he := complement_hook_position hs hi hj hc
   have hl := boundary_missing_lt hi hc
   omega
@@ -7702,12 +7667,12 @@ theorem count_complement_hooks {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells 
   · rintro ⟨i,j⟩ hc
     obtain ⟨hm,hh⟩ := Finset.mem_filter.mp hc
     obtain ⟨hr,hn⟩ := Finset.mem_sdiff.mp hm
-    obtain ⟨hi,hj⟩ := (rect_mem_iff m n _).1 hr
+    obtain ⟨hi,hj⟩ : i < m ∧ j < n := (rect_mem_iff m n _).1 hr
     have he := boundary_of_complement_hook hs hr hn hh
     have hl : colPosition μ m j < m+n := colPosition_lt hj
     have hh' : colPosition μ m j ∈ horizontalPositions μ m n :=
       Finset.mem_image.mpr ⟨j,Finset.mem_range.mpr hj,rfl⟩
-    refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),
+    refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by change rowPosition μ m i < m+n-d; omega),
       Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr hi,rfl⟩,?_⟩
     rw [← he]
     exact (horizontal_iff_not_vertical hs hl).1 hh'
@@ -7716,10 +7681,10 @@ theorem count_complement_hooks {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells 
     obtain ⟨hmb,hdb⟩ := Finset.mem_filter.mp hb
     obtain ⟨hra,hna⟩ := Finset.mem_sdiff.mp hma
     obtain ⟨hrb,hnb⟩ := Finset.mem_sdiff.mp hmb
-    have hi := ((rect_mem_iff m n _).1 hra).1
-    have hk := ((rect_mem_iff m n _).1 hrb).1
+    have hi : i < m := ((rect_mem_iff m n _).1 hra).1
+    have hk : k < m := ((rect_mem_iff m n _).1 hrb).1
     change rowPosition μ m i = rowPosition μ m k at h
-    have eqrow : i=k := rowPosition_inj hi hk h
+    have eqrow : i=k := rowPosition_inj (μ := μ) hi hk h
     have h₁ := boundary_of_complement_hook hs hra hna hda
     have h₂ := boundary_of_complement_hook hs hrb hnb hdb
     have eqcol : j=l := colPosition_inj hs (h₁.trans ((congrArg (· + d) h).trans h₂.symm))
