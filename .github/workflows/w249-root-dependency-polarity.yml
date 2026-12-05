@@ -1,0 +1,87 @@
+name: Verify the polarity of every leaf on the candidate root reductions
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-root-dependency-polarity.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 02554452c026a5260138a37543de67b8a1b8b1ab
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /README.md
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: complete-upstream-reduction-trees
+          path: input
+          github-token: ${{ github.token }}
+          run-id: 47532489525
+      - name: Verify exact canonical declarations and live closure status
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import subprocess
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+          
+          report = json.loads(Path("input/audit.json").read_text())
+          base = report["canonical"]
+          roots = ["Erdos1.erdos_1.variants.least_N_9","Erdos687.erdos_687.variants.fgkmt","Erdos704.erdos_704.variants.davies_lower","mo-249969","mo-94765","riemannZeta.distinct_prop_lt","wp-nagata-s-conjecture-on-curves","wpc-barendregt-geuvers-klop"]
+          def git(*args, data=None):
+              return subprocess.check_output(["git","-C","upstream",*args], input=data)
+          
+          def target_path(tree):
+              if "proof" in tree:
+                  yield "proofs/" + tree["proof"] + ".lean"
+              else:
+                  yield "reductions/" + tree["reduction"] + ".lean"
+                  for child in tree["children"]:
+                      yield from target_path(child)
+          
+          def site(path):
+              request = urllib.request.Request("https://lefttosolve.com" + path, headers={"User-Agent":"math-work-proof-census"})
+              with urllib.request.urlopen(request,timeout=25) as response:
+                  return json.load(response)
+          
+          trees = report["dependency_trees"]
+          wanted = sorted({f for root in roots for f in target_path(trees[root])})
+          ids = {}
+          for line in git("ls-tree","-r",base,"--",*wanted).decode().splitlines():
+              head, path = line.split("\t",1)
+              ids[path] = head.split()[2]
+          assert set(ids)==set(wanted)
+          git("fetch","--quiet","--no-tags","--no-write-fetch-head","origin",*sorted(set(ids.values())))
+          data = {}
+          decl = re.compile(r"(?m)^\s*(?:(?:protected|noncomputable)\s+)*(?:theorem|lemma)\s+(?:OMA\.)?(solution|disproof)\s*(?=:)")
+          for path, oid in ids.items():
+              source=git("cat-file","blob",oid)
+              names=decl.findall(source.decode())
+              data[path]={"blob":oid,"size":len(source),"endpoint":names}
+          records={}
+          for root in roots:
+              paths=list(target_path(trees[root]))
+              files={p:data[p] for p in paths if p.startswith("proofs/")}
+              negative=[p for p,r in files.items() if "disproof" in r["endpoint"]]
+              unresolved=[p for p,r in files.items() if r["endpoint"]!=["solution"] and p not in negative]
+              card=site("/api/problems/"+urllib.parse.quote(root,safe=""))
+              pick={k:card.get(k) for k in ("id","prize","kind","solution","liveAgents","solved","blocked","refuted","proofFile","solvedElsewhere")}
+              row={"root":root,"card":pick,"leaves":len(files),"reducers":len(paths)-len(files),"lean_bytes":sum(data[p]["size"] for p in paths),"negative":negative,"unknown":unresolved}
+              records[root]=dict(row,files={p:data[p] for p in paths})
+              print("POLARITY",json.dumps(row),flush=True)
+          Path("polarity.json").write_text(json.dumps({"source":base,"records":records},indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: canonical-leaf-polarities
+          path: polarity.json
