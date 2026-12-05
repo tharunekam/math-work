@@ -53,7 +53,7 @@ theorem card_le_alphabet_pow_rare {τ ι κ : Type*} [Fintype κ] [Nonempty κ] 
     (label : ℝ → τ) (group : τ → Plane → ι) (bit : τ → Plane → κ)
     (H : ℝ → κ → κ → Prop)
     (triangle : ∀ d, ∀ {a b c}, H d a b → H d b c → H d a c → False)
-    (fits : ∀ d, ∀ x ∈ A, ∀ y ∈ A, dist x y=d → H d (bit (label d) x) (bit (label d) y))
+    (fits : ∀ d, 0 < d → ∀ x ∈ A, ∀ y ∈ A, dist x y=d → H d (bit (label d) x) (bit (label d) y))
     (model : ∀ x ∈ A, ∀ y ∈ A, x≠y → ∀ t,
       label (dist x y)=t ↔ group t x=group t y ∧ bit t x≠bit t y) :
     A.card ≤ (Fintype.card κ)^(rareDistances A).card := by
@@ -97,7 +97,7 @@ theorem card_le_alphabet_pow_rare {τ ι κ : Type*} [Fintype κ] [Nonempty κ] 
       exact (model x hx y hy ne t).mp ((congrArg label heq).trans eq)
     exact ⟨d,mem_filter.mpr ⟨hd,realized,block_bound A (group t) (bit t) (H d) (triangle d) d pos upper internal (by
       intro x hx y hy hd
-      simpa only [eq] using fits d x hx y hy hd)⟩,eq⟩
+      simpa only [eq] using fits d pos x hx y hy hd)⟩,eq⟩
   have sub : J ⊆ (rareDistances A).image label := by
     intro t ht
     obtain ⟨d,hd,eq⟩ := lift t ht
