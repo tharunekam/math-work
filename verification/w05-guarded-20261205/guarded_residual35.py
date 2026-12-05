@@ -1,0 +1,483 @@
+"""One-shot W05 finite research. Only the two named lease records may change.
+All registry bytes are checked against immutable Git objects. No external filing.
+"""
+import base64, datetime as dt, hashlib, importlib.util, json, os, pathlib, subprocess, sys, time, traceback, urllib.request, urllib.error, multiprocessing as mp
+from collections import Counter, deque
+from itertools import combinations
+
+BASE="https://api.github.com/repos/tharunekam/math-work/"
+OP="agent-operations"; FL="math-fleet-control"; WB="research/math-fleet/w05"
+OPP="research/agent-operations/CONTROL.json"; FLP="research/math-fleet/CONTROL.json"
+W="research/math-fleet/workers/w05/"
+R=W+"runs/20261203T2355Z-jsp000899/"
+P=R+"resume_20261205/guarded_256_33/"
+PARENT="194396899e4cde102462e72ed54e6c864dc55044"
+OLD="b39d2799ee069ba4cb43ed364701fef876e4dddb"
+KEY="lefttosolve:JSP-000899"
+RUN="w05-hosted-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]
+OUT=pathlib.Path("w05-evidence"); OUT.mkdir(exist_ok=True)
+START=time.monotonic()
+events=[]
+def log(kind,**kw):
+    a={"kind":kind,"at":now(),**kw};events.append(a)
+    (OUT/"coordination-receipt.json").write_text(json.dumps(events,indent=2)+"\n")
+    print(json.dumps(a),flush=True)
+def now(): return dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00","Z")
+def blob(raw):return hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
+def dump(a):return (json.dumps(a,indent=2,sort_keys=True,ensure_ascii=False)+"\n").encode()
+def api(path,method="GET",data=None):
+    req=urllib.request.Request(BASE+path,data=None if data is None else json.dumps(data).encode(),method=method,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"})
+    with urllib.request.urlopen(req,timeout=35) as res:return json.load(res)
+def head(branch):return api("git/ref/heads/"+branch)["object"]["sha"]
+def file(ref,path,expected=None):
+    o=api("contents/"+path+"?ref="+ref)
+    assert o["type"]=="file" and o["path"]==path
+    if o["encoding"]!="base64":
+        g=api("git/blobs/"+o["sha"]);assert g["encoding"]=="base64" and g["sha"]==o["sha"]
+        b=base64.b64decode(g["content"])
+    else:b=base64.b64decode(o["content"])
+    assert blob(b)==o["sha"]
+    if expected is not None:assert o["sha"]==expected
+    return b,o["sha"]
+def snapshot(branch,path):
+    h=head(branch);b,s=file(h,path);return h,b,s,json.loads(b)
+def alive(exp):return bool(exp) and dt.datetime.fromisoformat(exp.replace("Z","+00:00"))>dt.datetime.now(dt.timezone.utc)
+def load_module(name,ref,path,sha=None):
+    b,s=file(ref,path,sha);p=OUT/(name+".py");p.write_bytes(b)
+    spec=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m)
+    return m
+def create_commit(branch,h,files,message):
+    base=api("git/commits/"+h)["tree"]["sha"];rows=[]
+    for p,b in files.items():
+        s=api("git/blobs","POST",{"content":base64.b64encode(b).decode(),"encoding":"base64"})["sha"]
+        assert s==blob(b);rows.append({"path":p,"mode":"100644","type":"blob","sha":s})
+    t=api("git/trees","POST",{"base_tree":base,"tree":rows})["sha"]
+    c=api("git/commits","POST",{"message":message,"tree":t,"parents":[h]})["sha"]
+    if head(branch)!=h: return None
+    # An ordinary non-force update to a direct child cannot overwrite a concurrent
+    # advance. The exact preflight head and resulting immutable bytes are checked.
+    err=None
+    try: api("git/refs/heads/"+branch,"PATCH",{"sha":c,"force":False})
+    except Exception as e: err=str(e)
+    # Reconcile an ambiguous write before any retry. If a later unrelated commit
+    # advanced the branch, the proposed commit must be its ancestor.
+    for attempt in range(3):
+        try:
+            current=head(branch)
+            landed=current==c or (current!=h and api("compare/"+c+"..."+current)["status"] in ("ahead","identical"))
+            if landed:
+                for p,b in files.items():assert file(c,p,blob(b))[0]==b
+                log("commit_readback",branch=branch,expected_head=h,commit=c,current_head=current,blobs={p:blob(b) for p,b in files.items()},transport_error=err)
+                return c
+            log("cas_not_landed",branch=branch,expected=h,current=current,proposed=c,error=err)
+            return None
+        except Exception:
+            if attempt==2:raise
+            time.sleep(2)
+def ownership():
+    o=snapshot(OP,OPP);f=snapshot(FL,FLP);return o,f
+def active_ours(o,f):
+    a=o[3]["tasks"][KEY];b=f[3]["workers"]["w05"];l=b.get("lease") or {}
+    return a.get("run_id")==RUN and alive(a.get("expires_at")) and l.get("run_id")==RUN and alive(l.get("expires_at"))
+def change(which,op,checkpoint=None):
+    for attempt in range(8):
+        o,f=ownership()
+        a=o[3]["tasks"][KEY];b=f[3]["workers"]["w05"];l=b.get("lease") or {}
+        if which=="operations":
+            if op=="claim":
+                if alive(a.get("expires_at")) or alive(l.get("expires_at")):return False
+            elif a.get("run_id")!=RUN or not alive(a.get("expires_at")):return False
+            action={"op":op,"track":"lefttosolve","task":"JSP-000899","run_id":RUN,"now":now()}
+            if op!="claim":action["generation"]=a["generation"]
+            if checkpoint:action["checkpoint"]=checkpoint
+            h,raw,s,state=o
+            kw={"legacy_raw":f[1],"legacy_head":f[0],"legacy_blob":f[2]}
+            proposal=claims.plan(raw,action,h,s,**kw)
+            assert proposal==claims.plan(raw,action,h,s,**kw)
+            if not proposal["changed"]:log("operations_unchanged",status=proposal["status"]);return False
+            new=proposal["content"].encode();assert blob(new)==proposal["new_blob"]
+            n=json.loads(new);assert n["revision"]==state["revision"]+1
+            assert {k:v for k,v in n["tasks"].items() if k!=KEY}=={k:v for k,v in state["tasks"].items() if k!=KEY}
+            c=create_commit(OP,h,{OPP:new},f"W05 {op} {RUN}")
+            if c:log("ownership_transition",registry=which,action=op,generation=n["tasks"][KEY]["generation"],revision=n["revision"],commit=c);return True
+        else:
+            if op=="acquire":
+                if a.get("run_id")!=RUN or not alive(a.get("expires_at")) or alive(l.get("expires_at")):return False
+            elif l.get("run_id")!=RUN or not alive(l.get("expires_at")):return False
+            action={"op":op,"worker":"w05","run_id":RUN,"now":now()}
+            if op!="acquire":action["worker_generation"]=b["generation"]
+            if op=="finish":action["reason"]="Durable guarded W05 checkpoint or failed-attempt evidence preserved; no external submission."
+            h,raw,s,state=f;assert coord.git_blob_sha(raw.decode())==s
+            proposal=coord.plan(state,action,s,h)
+            assert coord.verify_proposal(proposal,state,s,h)["valid_for_snapshot"]
+            if not proposal["result"]["changed"]:log("fleet_unchanged",outcome=proposal["result"]["outcome"]);return False
+            n=proposal["proposed_state"];new=proposal["proposed_content"].encode()
+            assert blob(new)==proposal["confirmation"]["control_blob_sha"] and n["targets"]==state["targets"]
+            assert {k:v for k,v in n["workers"].items() if k!="w05"}=={k:v for k,v in state["workers"].items() if k!="w05"}
+            c=create_commit(FL,h,{FLP:new},f"W05 {op} {RUN}")
+            if c:log("ownership_transition",registry=which,action=op,generation=n["workers"]["w05"]["generation"],revision=n["revision"],commit=c);return True
+        time.sleep(0.5)
+    return False
+def check_ours():
+    o,f=ownership();assert active_ours(o,f),"ownership lost"
+    return o,f
+def heartbeat():
+    assert change("operations","heartbeat")
+    assert change("fleet","heartbeat")
+    check_ours()
+def path_lengths(J,K,w):
+    """Second construction: direct unique tree path, not rooted coordinates."""
+    N=13;adj=[[] for _ in range(N)]
+    for i in range(N):
+        for j in ([(i+6)%N] if (i-6)%N not in J else [])+([(i+5)%N] if i in J and not (K>>i&1) else []):
+            adj[i].append(j);adj[j].append(i)
+    for i in range(N):adj[i].sort(key=lambda j:(j-i)%N)
+    labs=sorted(set(w)-{"0"});out={}
+    for a,b in combinations(range(N),2):
+        todo=deque([(a,)]);seen={a};p=None
+        while todo:
+            u=todo.popleft()
+            if u[-1]==b:p=u;break
+            for v in adj[u[-1]]:
+                if v not in seen:seen.add(v);todo.append(u+(v,))
+        if p is None:continue
+        h=[0,0];terms=[(0,0)]
+        for i in range(1,len(p)-1):
+            fan=adj[p[i]];j,k=fan.index(p[i-1]),fan.index(p[i+1])
+            for l in range(min(j,k),max(j,k)):h[labs.index(w[fan[l]])]+=1 if k>j else -1
+            terms.append(tuple(h))
+        v=Counter()
+        for i,e in enumerate(terms):
+            for j,f in enumerate(terms):
+                h=tuple(u-v for u,v in zip(e,f));v[min(h,tuple(-u for u in h))]+=(-1)**(i+j)
+        key=(a,b-a) if b-a<=6 else (b,N+a-b)
+        out[key]=tuple(sorted((h,c) for h,c in v.items() if c))
+    return out
+def child(q,J,K,w,r):
+    try:
+        assert path_lengths(J,K,w)==audit.coordinate_lengths(J,K,w)
+        counts,surv=audit.verify(J,K,w,r);q.put({"counts":dict(counts),"survivors":surv,"path_crosscheck":True})
+    except BaseException:q.put({"error":traceback.format_exc()})
+def word(J,K,w,r):
+    ctx=mp.get_context("fork");q=ctx.Queue();p=ctx.Process(target=child,args=(q,J,K,w,r));p.start()
+    try:
+        z=q.get(timeout=65);p.join(5)
+        if p.is_alive():p.terminate();p.join()
+        z["process_exit_code"]=p.exitcode
+        if p.exitcode!=0:z["error"]="word process did not exit cleanly"
+        return z
+    except Exception:
+        p.terminate();p.join();return {"timeout":True,"unresolved":True,"process_exit_code":p.exitcode}
+
+from itertools import product
+from math import prod,lcm,gcd
+from collections import defaultdict
+import sympy as S
+
+def constraints(row,ranks):
+    J,K,w,r=tuple(row["J"]),row["mask"],row["word"],row["ranks"]
+    d=audit.coordinate_lengths(J,K,w);assert path_lengths(J,K,w)==d
+    gs=defaultdict(list)
+    for k,f in d.items():gs[f].append(k)
+    groups=list(gs.items())
+    A=tuple(max(abs(h[i]) for f,_ in groups for h,c in f) for i in range(2))
+    L=[sum((c*audit.num(h,A) for h,c in f),audit.Z) for f,_ in groups]
+    assert len(L)==len(ranks)
+    fix={(i,t):(int(r[2*(6*i+t-1)]),int(r[2*(6*i+t-1)+1])) for i in range(13) for t in range(1,7)}
+    rep={}
+    for (_,ks),p,rank in zip(groups,L,ranks):
+        for k in ks:
+            assert fix[k][0]<=rank<=fix[k][1]
+            fix[k]=(rank,rank)
+        rep.setdefault(rank,p)
+    C=[]
+    for i,p in enumerate(L):
+        for j,q in enumerate(L[:i]):
+            a,b=ranks[i],ranks[j]
+            C.append(("rank",[(p-q if a>=b else q-p,"eq" if a==b else "gt")]))
+    for size in (3,4):
+        for q in combinations(range(13),size):
+            rr=[range(fix[k][0],fix[k][1]+1) for k in (audit.ck(a,b) for a,b in combinations(q,2))]
+            if any(any(a not in rep for a in ra) for ra in rr) or prod(map(len,rr))>24:continue
+            opts=set()
+            for rs in product(*rr):
+                L0=tuple(rep[a] for a in rs)
+                if size==3:
+                    a,b,c=L0;opts.add((2*(a*b+a*c+b*c)-a*a-b*b-c*c,"gt"))
+                else:opts.add((audit.determinant(L0),"eq"))
+            C.append(("triangle" if size==3 else "gram",list(opts)))
+    return C
+
+def transform(p,chart):
+    h=S.Rational(3,5) if chart==0 else S.Rational(1,4)
+    terms=defaultdict(lambda:S.Integer(0))
+    for (i,j),c in p.terms():terms[(i if chart==0 else j,i+j)]+=c*h**(i+j)
+    terms={k:v for k,v in terms.items() if v}
+    if not terms:return ()
+    # Ratio variables t,u strictly positive; common monomial is nonzero.
+    a=min(k[0] for k in terms);b=min(k[1] for k in terms)
+    D=lcm(*(int(c.q) for c in terms.values()))
+    z=tuple(sorted((i-a,j-b,int(c*D)) for (i,j),c in terms.items()))
+    g=gcd(*(abs(c) for i,j,c in z))
+    return tuple((i,j,c//g) for i,j,c in z)
+
+def bound(p,box):
+    # Exact integer enclosure over closed dyadic box, common positive scale.
+    if not p:return 0,0
+    a,b,d=box;m=max(i for i,j,c in p);n=max(j for i,j,c in p)
+    l=[a**i*d**(m-i) for i in range(m+1)];h=[(a+1)**i*d**(m-i) for i in range(m+1)]
+    v=[b**j*d**(n-j) for j in range(n+1)];w=[(b+1)**j*d**(n-j) for j in range(n+1)]
+    lo=hi=0
+    for i,j,c in p:
+        z=c*l[i]*v[j];q=c*h[i]*w[j];lo+=min(z,q);hi+=max(z,q)
+    return lo,hi
+
+def fails(p,mode,box):
+    if not p:return mode=="gt"
+    if mode=="eq" and (all(c>0 for i,j,c in p) or all(c<0 for i,j,c in p)):return True
+    lo,hi=bound(p,box)
+    return hi<=0 if mode=="gt" else lo>0 or hi<0
+
+def screen(C,chart,deadline):
+    # chart0: y=3u/5, x=ty; chart1: x=u/4, y=tx; t=1 included.
+    if chart==0:C=C+[("angle",[(audit.P(S.Rational(1,4)-audit.x),"gt")])]
+    seen=set();conditions=[]
+    for label,options in C:
+        opts=tuple(sorted(set((transform(p,chart),mode) for p,mode in options)))
+        if opts in seen or any(not p and mode=="eq" for p,mode in opts):continue
+        seen.add(opts);conditions.append((label,opts))
+    conditions.sort(key=lambda e:(len(e[1]),sum(len(p) for p,m in e[1]),e[0]))
+    queue=deque([(0,0,1)]);counts=Counter();unresolved=[];tested=0
+    while queue:
+        if time.monotonic()>deadline or tested>=16000:
+            unresolved+=list(queue);break
+        box=queue.popleft();tested+=1
+        for label,opts in conditions:
+            if all(fails(p,m,box) for p,m in opts):
+                counts[label]+=1;break
+        else:
+            a,b,d=box
+            if d>=2**16:unresolved.append(box);continue
+            queue.extend((2*a+i,2*b+j,2*d) for i,j in product(range(2),repeat=2))
+    return {"chart":chart,"tested":tested,"excluded_leaves":dict(counts),"unresolved_count":len(unresolved),"unresolved_boxes":unresolved,"complete":not unresolved}
+
+def residual_child(q,row,ranks):
+    try:
+        C=constraints(row,ranks)
+        charts=[screen(C,i,time.monotonic()+22) for i in range(2)]
+        q.put({"charts":charts,"constraint_count":len(C),"path_crosscheck":True,"excluded":all(z["complete"] for z in charts)})
+    except BaseException:q.put({"error":traceback.format_exc(),"excluded":False})
+
+def residual(row,ranks):
+    ctx=mp.get_context("fork");q=ctx.Queue();p=ctx.Process(target=residual_child,args=(q,row,ranks));p.start()
+    try:
+        z=q.get(timeout=65);p.join(5)
+        if p.is_alive():p.terminate();p.join()
+        z["process_exit_code"]=p.exitcode
+        if p.exitcode!=0:z["excluded"]=False;z["error"]="nonzero child exit"
+        return z
+    except Exception:
+        p.terminate();p.join();return {"timeout":True,"excluded":False,"process_exit_code":p.exitcode}
+
+
+# New necessary triangle constraints even when some palette ranks are missing.
+# Use lower bound for the largest side and upper bounds for the two smaller.
+# Distances are squared and share the same positive denominator.
+def missing_triangle_constraints(row,ranks):
+    J,K,w,r=tuple(row["J"]),row["mask"],row["word"],row["ranks"]
+    d=audit.coordinate_lengths(J,K,w);assert path_lengths(J,K,w)==d
+    gs=defaultdict(list)
+    for k,f in d.items():gs[f].append(k)
+    groups=list(gs.items())
+    A=tuple(max(abs(h[i]) for f,_ in groups for h,c in f) for i in range(2))
+    L=[sum((c*audit.num(h,A) for h,c in f),audit.Z) for f,_ in groups]
+    fix={(i,t):(int(r[2*(6*i+t-1)]),int(r[2*(6*i+t-1)+1])) for i in range(13) for t in range(1,7)}
+    rep={0:audit.Z}
+    for (_,ks),p,rank in zip(groups,L,ranks):
+        rep.setdefault(rank,p)
+        for k in ks:fix[k]=(rank,rank)
+    assert 8 in rep
+    lo={i:rep[max(j for j in rep if j<=i)] for i in range(1,9)}
+    hi={i:rep[min(j for j in rep if j>=i)] for i in range(1,9)}
+    C=[];seen=set()
+    for q in combinations(range(13),3):
+        rr=[range(fix[k][0],fix[k][1]+1) for k in (audit.ck(a,b) for a,b in combinations(q,2))]
+        if all(all(a in rep for a in ra) for ra in rr):continue
+        # Every alternative is included, with duplicate sorted rank triples removed.
+        triples={tuple(sorted(rs,reverse=True)) for rs in product(*rr)}
+        opts=set()
+        for a,b,c in triples:
+            A0,B0,C0=lo[a],hi[b],hi[c]
+            # A genuine strict triangle gives sqrt(A0)<sqrt(B0)+sqrt(C0).
+            # This is equivalent to (B0+C0-A0>0) OR
+            # (4 B0 C0-(A0-B0-C0)^2>0), for positive B0,C0
+            # whenever A0>=B0+C0. The disjunction is necessary in all cases.
+            opts.add((B0+C0-A0,"gt"))
+            opts.add((4*B0*C0-(A0-B0-C0)**2,"gt"))
+        k=frozenset(opts)
+        if k in seen:continue
+        seen.add(k)
+        # Discard automatically satisfied disjunctions only when a positive
+        # orthant sign has actually been certified.
+        if any(p.total_degree()==0 and p.LC()>0 for p,m in opts):continue
+        C.append(("missing_triangle",list(opts)))
+    return C
+
+def bernstein_coeffs(p,a,b,d):
+    # Convert integer power basis on [a/d,(a+1)/d] x [b/d,(b+1)/d]
+    # to exact tensor Bernstein coefficients with a common positive scale.
+    # First translate and scale into the unit square; then multiply by
+    # m! n! to avoid all fractions in the Bernstein conversion.
+    from math import comb,factorial
+    if not p:return (0,0)
+    m=max(i for i,j,c in p);n=max(j for i,j,c in p)
+    q=defaultdict(int)
+    for i,j,c in p:
+        z=c*d**(m+n-i-j)
+        for k in range(i+1):
+            for l in range(j+1):
+                q[k,l]+=z*comb(i,k)*comb(j,l)*a**(i-k)*b**(j-l)
+    f,g=factorial(m),factorial(n)
+    B=[]
+    for i in range(m+1):
+        for j in range(n+1):
+            B.append(sum(v*comb(i,k)*(f//comb(m,k))*comb(j,l)*(g//comb(n,l))
+                         for (k,l),v in q.items() if k<=i and l<=j))
+    return min(B),max(B)
+
+# Retain exact original enclosure, add a stronger Bernstein hull selectively.
+def improved_fails(p,mode,box):
+    if fails(p,mode,box):return True
+    if not p:return False
+    # Use inexpensive Bernstein check only for sparse low-degree conditions.
+    if len(p)>20 or max(i for i,j,c in p)+max(j for i,j,c in p)>12:return False
+    lo,hi=bernstein_coeffs(p,*box)
+    return hi<=0 if mode=="gt" else lo>0 or hi<0
+
+def screen35(C,chart,deadline):
+    if chart==0:C=C+[("angle",[(audit.P(S.Rational(1,4)-audit.x),"gt")])]
+    seen=set();conditions=[]
+    for label,options in C:
+        opts=tuple(sorted(set((transform(p,chart),mode) for p,mode in options)))
+        if opts in seen or any(not p and mode=="eq" for p,mode in opts):continue
+        seen.add(opts);conditions.append((label,opts))
+    conditions.sort(key=lambda e:(len(e[1]),sum(len(p) for p,m in e[1]),e[0]))
+    queue=deque([(0,0,1)]);counts=Counter();unresolved=[];tested=0
+    while queue:
+        if time.monotonic()>deadline or tested>=40000:
+            unresolved+=list(queue);break
+        box=queue.popleft();tested+=1
+        for label,opts in conditions:
+            if all(improved_fails(p,m,box) for p,m in opts):
+                counts[label]+=1;break
+        else:
+            a,b,d=box
+            if d>=2**16:unresolved.append(box);continue
+            queue.extend((2*a+i,2*b+j,2*d) for i,j in product(range(2),repeat=2))
+    # Store full unresolved box set in a compact separate artifact if needed.
+    # The exact ordered list is preserved compressed; no truncation.
+    import gzip
+    raw=json.dumps(unresolved,separators=(",",":")).encode()
+    return {"chart":chart,"tested":tested,"excluded_leaves":dict(counts),
+            "unresolved_count":len(unresolved),"unresolved_sha256":hashlib.sha256(raw).hexdigest(),
+            "unresolved_gzip_base64":base64.b64encode(gzip.compress(raw,mtime=0)).decode(),
+            "complete":not unresolved}
+def residual35_child(q,row,ranks):
+    try:
+        C=constraints(row,ranks); M=missing_triangle_constraints(row,ranks)
+        charts=[screen35(C+M,i,time.monotonic()+35) for i in range(2)]
+        q.put({"charts":charts,"constraint_count":len(C),"new_missing_triangle_count":len(M),
+               "path_crosscheck":True,"excluded":all(z["complete"] for z in charts)})
+    except BaseException:q.put({"error":traceback.format_exc(),"excluded":False})
+def residual35(row,ranks):
+    ctx=mp.get_context("fork");q=ctx.Queue();p=ctx.Process(target=residual35_child,args=(q,row,ranks));p.start()
+    try:
+        z=q.get(timeout=100);p.join(5)
+        if p.is_alive():p.terminate();p.join()
+        z["process_exit_code"]=p.exitcode
+        if p.exitcode!=0:z["excluded"]=False;z["error"]="nonzero child exit"
+        return z
+    except Exception:
+        p.terminate();p.join();return {"timeout":True,"excluded":False,"process_exit_code":p.exitcode}
+
+def research():
+    check_ours()
+    global audit
+    audit=load_module("audit_256",OLD,P+"audit_256.py")
+    # Reconcile the previous ambiguous publication at its immutable actual commit.
+    previous=json.loads(file(PARENT,R+"CHECKPOINT-34.json")[0])
+    raw,sha=file(PARENT,previous["results_path"],"7732664535c461888d6f901dfd7a561eec284063")
+    previous_rows=json.loads(raw)
+    assert len(previous_rows)==10 and sum(z["excluded"] for z in previous_rows)==4
+    assert previous["assignments_unresolved_in_original_ten"]==6
+    # Verify every other file introduced by the previous checkpoint.
+    d0=R+"resume_20261205/w05-hosted-47526125471-1/"
+    paths=[W+"STATE.json",R+"CHECKPOINT-34.json",R+previous["report"],previous["source_path"],d0+"input-checkpoint33-results.json",d0+"coordination-receipt-before-release.json"]
+    blobs={previous["results_path"]:sha}
+    for p in paths:blobs[p]=file(PARENT,p)[1]
+    log("checkpoint34_reconciled",commit=PARENT,blobs=blobs)
+    rows=json.loads(file(previous["parent"],json.loads(file(previous["parent"],R+"CHECKPOINT-33.json")[0])["results_path"])[0])
+    lookup={(tuple(r["J"]),r["mask"],r["word"]):r for r in rows}
+    key=lambda z:(tuple(z["J"]),z["mask"],z["word"])
+    todo=[z for z in previous_rows if not z["excluded"]]
+    assert len(todo)==6
+    assert all(z["ranks"] in lookup[key(z)]["survivors"] for z in todo)
+    results=[];last=time.monotonic()
+    for z in todo:
+        if time.monotonic()-last>120:heartbeat();last=time.monotonic()
+        result={k:z[k] for k in ("J","mask","word","ranks")}
+        result.update(residual35(lookup[key(z)],z["ranks"]))
+        results.append(result)
+        print(json.dumps({k:v for k,v in result.items() if k!="charts"}),flush=True)
+        (OUT/"residual35-results.json").write_bytes(dump(results))
+    check_ours()
+    n=sum(z["excluded"] for z in results)
+    d=R+"resume_20261205/"+RUN+"/"
+    evidence={"checkpoint":35,"parent":PARENT,"run_id":RUN,"target":"JSP-000899","formal_target":"Erdos1082.erdos_1082.parts.i","scope":"n=18 exactly 13 diameter endpoints; checkpoint34 six unresolved ranks; missing-rank triangle and Bernstein screen","checkpoint34_readback_blobs":blobs,"assignments_attempted":len(results),"new_assignments_excluded":n,"assignments_unresolved_in_original_six":6-n,"new_complete_blocks":[],"prior_exclusions_not_recredited":True,"conditional_frontier_if_prior_integrated":81,"baseline_minus_checkpoint32":102,"full_eighteen_site_case_solved":False,"full_target_lean_checked":False,"partial_lean_sources_checked":13,"submitted":False,"whole_problem_solved":False,"results_path":d+"residual35-results.json","source_path":d+"guarded_research.py","report":"TWO-FIVE-SIX-MISSING-RANK-TRIANGLES-35.md"}
+    report=f"""# W05 checkpoint 35: missing-rank triangle and Bernstein screen
+
+Parent {PARENT}; six unresolved assignments from checkpoint 34 only. Previous exclusions not recredited. Prior ambiguous publication reconciled against immutable Git bytes (including the 35 MB results blob).
+
+Attempted {len(results)}, excluded {n}, {6-n} remain. No complete forest exclusion credited. A triangle with squared sides ordered a>=b>=c has sqrt(a)<sqrt(b)+sqrt(c) by no three collinear. For each permitted rank triple take the nearest represented lower rank A for a, and nearest represented upper ranks B,C for b,c, with rank zero represented by zero and rank eight by the diameter. Then sqrt(A)<sqrt(B)+sqrt(C) is necessary. Consequently either B+C-A>0 or 4BC-(A-B-C)^2>0. The disjunction remains necessary even with two unknown ranks and shared denominators. All allowed rank triples are enumerated. Exclusion requires every alternative to fail. Existing exact triangle and Gram constraints remain. Added exact tensor Bernstein coefficient bounds for sparse low-degree polynomials: after translating a dyadic box to the unit square, the Bernstein coefficients are obtained from power coefficients via binomial ratios with a common factorial scale. Their convex hull encloses the polynomial. This is not an independent human review or Lean check. Unresolved boxes are preserved in lossless gzip/base64 with digest and counts. Timeouts/nonzero exit do not count.
+
+The two earlier timed-out words, historical unary integration, other forest partitions, lower endpoint counts, all n and full Lean remain unresolved. No original-solution PR.
+"""
+    (OUT/"CHECKPOINT-35.json").write_bytes(dump(evidence));(OUT/"report.md").write_text(report)
+    state=json.loads(file(PARENT,W+"STATE.json")[0]);state["updated_at"]=now();state["status"]="paused_checkpointed";state["active_run"]=RUN
+    state["evidence"]["checkpoint35"]=evidence
+    state["checkpoint"]=R+evidence["report"]
+    state["research_status"]="Checkpoint 35: missing-rank triangle and Bernstein screening of six checkpoint34 residuals; original target open."
+    state["next_action"]="Read CHECKPOINT-35.json; handle remaining ranks and two timeout words; integrate historical unary certificates before unconditional graph counts."
+    if head(WB)!=PARENT:raise RuntimeError("W05 advanced; preserve artifact")
+    files={R+"CHECKPOINT-35.json":dump(evidence),R+evidence["report"]:report.encode(),W+"STATE.json":dump(state),d+"residual35-results.json":dump(results),d+"guarded_research.py":pathlib.Path(__file__).read_bytes(),d+"coordination-receipt-before-release.json":(OUT/"coordination-receipt.json").read_bytes()}
+    check_ours()
+    c=create_commit(WB,PARENT,files,"W05 checkpoint 35: missing-rank triangle and exact Bernstein screen")
+    if c is None:raise RuntimeError("W05 checkpoint CAS rejected; preserve artifact")
+    log("research_checkpoint",commit=c,assignments_excluded=n)
+    return {"commit":c,"path":R+"CHECKPOINT-35.json"}
+
+claims=load_module("agent_claims","0b8aa0c96d5f069a8ab7199c71a415a95df801fe","tools/agent_claims.py","64238cfd456f6017c3e78dbf0747b44ac0cb435d")
+coord=load_module("coordination","67ae198647636cb96013e3aeea4addfb8be1157d","research/math-fleet/tools/coordination.py","065eb9ba371c29a2939d478e430c22b78ea36a1b")
+checkpoint=None
+try:
+    o,f=ownership()
+    a=o[3]["tasks"][KEY];b=f[3]["workers"]["w05"];l=b.get("lease") or {}
+    log("initial",ops_head=o[0],ops_blob=o[2],operations=a,fleet_head=f[0],fleet_blob=f[2],worker=b,worker_branch=head(WB))
+    if head(WB)!=PARENT or alive(a.get("expires_at")) or alive(l.get("expires_at")):
+        log("deferred",reason="active owner or newer durable checkpoint")
+    elif change("operations","claim") and change("fleet","acquire"):
+        check_ours();checkpoint=research()
+    else:log("deferred",reason="dual acquisition did not pass")
+except BaseException:
+    (OUT/"failed-attempt.txt").write_text(traceback.format_exc());print(traceback.format_exc(),flush=True)
+    raise
+finally:
+    # Always reconcile current ownership first; do not adopt or release another run.
+    try:
+        o,f=ownership()
+        l=f[3]["workers"]["w05"].get("lease") or {}
+        if l.get("run_id")==RUN and alive(l.get("expires_at")):assert change("fleet","finish")
+    finally:
+        o,f=ownership();a=o[3]["tasks"][KEY]
+        if a.get("run_id")==RUN and alive(a.get("expires_at")):assert change("operations","release",checkpoint)
+        o,f=ownership();log("final",operations=o[3]["tasks"][KEY],worker=f[3]["workers"]["w05"],checkpoint=checkpoint)
