@@ -1,0 +1,7 @@
+# Stock Lean proof of the explicit ambient incidence structure
+
+The official Lean 4.33.1 executable accepted all 46 source modules. The final module proves that every ambient line is well formed and that no point-pair occurs twice. It certifies the concrete numbers of lines and pairs, the inclusion of every signed external line, the number and closedness of the external Steiner systems and their disjointness. The seven theorem declarations and their exact axiom reports are in `receipt.json`. Only `propext` and `Quot.sound` occur, as listed separately for each declaration.
+
+The original W124 Python scripts at commit 2db8c94d9a0cf5660590a4fc1a28d9fe4ad6573f reconstructed all 2,726 physical lines byte for byte. Canonical standalone source SHA-256 is 3eef7985014acb9f80571ef05e1c2d5eb30440a9d27efa66dd1349924c39f0e7. The generator checked both full copies of the canonical row sequence in that source for exact equality. The staged Lean modules store each concrete triple as a 24-bit word, check each chunk against the actual incoming and outgoing masks for unordered pairs, and compose using the generic append theorem.
+
+Run `bash verify.sh` with the official Lean v4.33.1 executable on PATH or via the `LEAN` environment variable. Its distribution SHA-256 was 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235. The method's presentation on the sibling 131-block model gives additional context.
