@@ -41,7 +41,7 @@ jobs:
           python3 "$worker/cert/numeric_probes.py" "$worker"/subgraph/proofs/*.lean mathlib
           cd mathlib
           lean --version
-          lake exe cache get Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Range Mathlib.Data.Finset.SDiff Mathlib.Data.List.Chain > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
+          lake exe cache get Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Range Mathlib.Data.Finset.SDiff Mathlib.Data.List.Chain Mathlib.Tactic.FinCases > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
       - name: Check the closed operations one at a time
         run: |
           set -euo pipefail
@@ -51,7 +51,7 @@ jobs:
           timeout -k 5 80 lake env lean -j1 -o .lake/build/lib/lean/W141Numeric.olean W141Numeric.lean
           rc=0
           for f in check*.lean; do
-            case "$f" in check07*|check08*) limit=75 ;; *) limit=35 ;; esac
+            case "$f" in check09*) limit=360 ;; check07*|check08*) limit=75 ;; *) limit=35 ;; esac
             status=0
             timeout -k 4 "$limit" lake env lean -j1 "$f" > ../trace.txt 2>&1 || status=$?
             printf 'W141_NUMERIC_RESULT %s %s\n' "$f" "$status"

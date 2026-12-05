@@ -62,7 +62,15 @@ def main():
     goal('complete_row',f'quotientOK rowRef {idx} = true')
     j=max(range(len(types)),key=lambda i:len(types[i][4]))
     goal('largest_row',f'quotientOK rowRef {j} = true')
-    print(f'{len(row_names)} literal rows, {count} targeted checks')
+    group = ['import W141Numeric','import Mathlib.Tactic.FinCases','open W141Probe','']
+    for i in range(len(row_names)):
+        group.extend(['set_option maxRecDepth 100000 in', 'set_option maxHeartbeats 0 in',
+                      f'private theorem checked{i} : quotientOK rowRef {i} = true := by decide +kernel', ''])
+    group.extend([f'theorem allNumericRows (i : Fin {len(row_names)}) : quotientOK rowRef i = true := by',
+                  '  fin_cases i', *[f'  · exact checked{i}' for i in range(len(row_names))],
+                  '', '#print axioms allNumericRows', ''])
+    (out/'check09_all_rows.lean').write_text(chr(10).join(group))
+    print(f'{len(row_names)} literal rows, {count} targeted checks and one full-database theorem')
 
 
 if __name__=='__main__':

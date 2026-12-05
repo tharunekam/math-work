@@ -122,7 +122,9 @@ theorem exclude_thirteen_fourteen {W : Type*} [Fintype W] (G : SimpleGraph W)
     [DecidableRel G.Adj] (hd : ∀ w, G.degree w = 4) (h4 : ¬ cycleGraph 4 ⊑ G)
     (lo : 13 ≤ Fintype.card W) (hi : Fintype.card W ≤ 14) : False := by
   classical
-  obtain ⟨k, hk⟩ := threeDvdEdgeCountOfUniqueCommonNeighbor G (every_edge_in_triangle G hd h4 hi)
+  obtain ⟨k, hk⟩ := threeDvdEdgeCountOfUniqueCommonNeighbor G (by
+    intro a b hab
+    exact every_edge_in_triangle G hd h4 hi hab)
   have hs := G.sum_degrees_eq_twice_card_edges
   have deg : ∑ v : W, G.degree v = 4 * Fintype.card W := by
     calc ∑ v : W, G.degree v = ∑ _v : W, 4 := Finset.sum_congr rfl (fun v _ => hd v)
