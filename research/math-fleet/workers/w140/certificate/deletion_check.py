@@ -1,13 +1,15 @@
 """Look for a smaller ordered point set which already forces the W140 H4.R1.H1 conclusion."""
-from collections import Counter
+import argparse
 import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 
-work = Path(__file__).resolve().parent
-sys.path.insert(0, str(work.absolute()))
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--solver',type=Path,required=True)
+parser.add_argument('--output',type=Path,required=True)
+args=parser.parse_args()
 from geometric_cnf import instance
 
 variables, rows = instance()
@@ -17,7 +19,7 @@ results = []
 for vertex in range(16):
     clauses = [clause for points, clause in rows_with_points if vertex not in points]
     dimacs = 'p cnf %d %d\n' % (len(variables),len(clauses)) + ''.join(' '.join(map(str,c))+' 0\n' for c in clauses)
-    run = subprocess.run([str(work.parent/'geometry-h4/cadical/build/cadical'), '-q'], input=dimacs, capture_output=True, text=True, timeout=90)
+    run = subprocess.run([str(args.solver), '-q'], input=dimacs, capture_output=True, text=True, timeout=90)
     verdict = {10:'SAT',20:'UNSAT'}.get(run.returncode)
     if not verdict:
         raise RuntimeError((vertex,run.returncode,run.stderr[-300:]))
@@ -31,4 +33,4 @@ for vertex in range(16):
         result['true_variables'] = format(sum(1 << (x-1) for x in model if x>0),'x')
     results.append(result)
     print(vertex,verdict,flush=True)
-(work/'deletion-models.json').write_text(json.dumps(results,indent=2)+'\n')
+args.output.write_text(json.dumps(results,indent=2)+'\n')

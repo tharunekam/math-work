@@ -1,10 +1,14 @@
 """Compare the signed atomic orientation assumptions across the exact Git target, CNF and Lean bridge."""
 import hashlib,itertools,json,sys,re
 from pathlib import Path
-base=Path(__file__).resolve().parents[2]
-worker=base/'w140-h4-r1-h1'; out=worker/'opt'
+import argparse
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--parent',type=Path,required=True)
+parser.add_argument('--geometry',type=Path,required=True,help='Directory containing geometric_cnf.py')
+parser.add_argument('candidates',nargs='+',type=Path)
+args=parser.parse_args()
 pid='Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1'
-canonical=base/'ownership-tools'/('red-'+pid+'.lean')
+canonical=args.parent
 src=canonical.read_bytes()
 oid=hashlib.sha1(b'blob '+str(len(src)).encode()+b'\0'+src).hexdigest()
 if oid!='fed3527ea7c3182327813dc1d80cbc78b6fcfbeb':raise ValueError('wrong canonical Git object')
@@ -14,7 +18,7 @@ units=re.findall(rx,official)
 assert units==[('6','7','8','true'),('7','8','9','false'),('6','7','9','false'),('6','8','9','false'),('4','5','6','true'),('8','10','11','true'),('11','12','13','true')]
 assert '(g 6 7 8 = true ∧ g 7 8 9 = false ∧ g 6 7 9 = false ∧ g 6 8 9 = false ∧ g 4 5 6 = true)' in official
 assert '(g 8 10 11 = true ∧ g 11 12 13 = true)' in official
-sys.path.insert(0,str(worker))
+sys.path.insert(0,str(args.geometry.resolve()))
 from geometric_cnf import instance
 vs,rows=instance()
 col={t:i for i,t in enumerate(itertools.combinations(range(16),3),1)}
@@ -22,8 +26,7 @@ signed=[col[tuple(map(int,t[:3]))]*(1 if t[3]=='true' else -1) for t in units]
 assert [c for _,c in rows[-7:]]==[(v,) for v in signed]
 assert len(vs)==1040 and len(rows)==35751
 cnf=('p cnf %d %d\n'%(len(vs),len(rows))+''.join(' '.join(map(str,c))+' 0\n' for _,c in rows)).encode()
-(out/'source.cnf').write_bytes(cnf)
-candidates=[worker/'seed13-direct.lean',worker/(pid+'.H1.lean')]
+candidates=args.candidates
 checked=[]
 for f in candidates:
  lean=f.read_text()
