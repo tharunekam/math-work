@@ -5,7 +5,7 @@
   "url": "https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture",
   "timestamp": "2026-12-05T09:10:08Z",
   "status": "IN_PROGRESS",
-  "stage": "first_registered_regulator_lemmas_verified",
+  "stage": "verified_finite_galois_descent_and_cocycle_annihilators",
   "scope": "The full strong Birch–Swinnerton-Dyer conjecture over all number fields and all elliptic curves, with the specific WP definitions of period, regulator, Sha, Tamagawa and torsion. Research on the clean WP target also counts the mathematically overlapping number-field strongBSD entry as occupied.",
   "canonical_statement_git_blob": "d777574fd753d6e66a17c66e6fd16fdb36b5276b",
   "canonical_statement": "statements/wp-birch-and-swinnerton-dyer-conjecture.lean",
@@ -19,7 +19,8 @@
     "@pdxred and the contributors to formal-conjectures issue #8549 recorded the separate alias's inherited sorryAx",
     "OpenAI October 7, 2026 preprint on low Selmer corank over the rationals",
     "@carterleffen's #4069 proves absolute convergence above Re(s)=3/2 over all number fields; @joaonevess carried the argument to the current main in #143895.",
-    "@carterleffen's #3742 gives finiteness of the 2-torsion subgroup over arbitrary number fields within a rational-labelled source; @tugayabdulla applied it in #142982. The BSD/ShaTorsion section describes the finite-orbit sum."
+    "@carterleffen's #3742 gives finiteness of the 2-torsion subgroup over arbitrary number fields within a rational-labelled source; @tugayabdulla applied it in #142982. The BSD/ShaTorsion section describes the finite-orbit sum.",
+    "Canonical #171492 already proves finiteness of every prime kernel over K : Type using explicit quotient definitions. Tau Ceti supplies universe-polymorphic finite n-torsion on the cohomological model and the full canonical height quadratic form."
   ],
   "prize": "Left to Solve lists the $1,000,000 Clay Millennium Prize. The WP statement strengthens the official rational rank conjecture. No prize, proof, formal submission or points are claimed.",
   "worker_guide": "FLEET_SETUP.md and AGENTS.md",
@@ -90,6 +91,25 @@
       "source_blob": "715f712207f8cd1885f3aa35b203844f4b73740f",
       "artifact_sha256": "5f21572b2e805ddcd89ff559eeb94a6d288483b9e4b2d59c355a565ff93b2907",
       "record": "https://github.com/tharunekam/math-work/blob/8362ed12c6f3f9e9b4f78e0696addad6b594ecae/research/math-fleet/workers/w147/regulator/dyadic-receipt.json"
+    },
+    "finite_galois_descent": {
+      "declarations": [
+        "'BSDResearch.exists_finiteGalois_zero_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BSDResearch.registered_representative_splits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BSDResearch.registered_representative_finite_descent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "source_commit": "7f7fc338aa6eccb894e16231c4cc7381f2da5f5c",
+      "run": 47505143540,
+      "return_code": 0,
+      "artifact_sha256": "83c399d2fe3c6db91c5e6cb91fa64f4d122d307cf20afd520488271dd77a8ac4",
+      "record": "https://github.com/tharunekam/math-work/blob/05ddd08ef71d0427264cb766bbe6242d2b412c7d/research/math-fleet/workers/w147/descent/verification/47505143540.json"
+    },
+    "finite_orbit_period": {
+      "source_commit": "d5a772b89467daa8cf5ba68da9a8dda3f3b7b5f5",
+      "run": 47504491950,
+      "return_code": 0,
+      "artifact_sha256": "179256a4c528578b0f934ffc340a7fe107341c9efa307e36dc48ac3ebdcf55bd",
+      "record": "https://github.com/tharunekam/math-work/blob/01558e1c33b8c14d2a6b57ff53db24dd3a481ee0/research/math-fleet/workers/w147/sha/verification/orbit-period-47504491950.json"
     }
   },
   "publication": {
@@ -97,9 +117,9 @@
     "pr": null,
     "site_receipt": null
   },
-  "next": "Check finite cocycle periods against the registered quotient, factor representatives over finite Galois extensions, and verify the analytic and regulator lemmas. The root still requires a continuation over every number field, equality of analytic order and rank, finiteness of the entire Sha quotient, and the leading coefficient formula.",
+  "next": "Verify the registered positive-period and finite-kernel statements, the splitting-degree divisibility, and the height and analytic adapters. The finite splitting field depends on the cocycle. Proving finiteness of all registered Sha classes requires further arithmetic control on the periods. The root also requires continuation for all number fields, the exact analytic rank, and the leading coefficient.",
   "research": {
-    "decomposition_commit": "6ede9796847cd3ca7f2b362f7257a2e0bca58b5e",
+    "decomposition_commit": "da329136065e8dfe0c5aefc2095301b73bfb6c1b",
     "finite_cocycle_period_sources": "30c584a542081fb76266b293491fec0e27cd8546",
     "finite_galois_descent_sources": "7f7fc338aa6eccb894e16231c4cc7381f2da5f5c",
     "dyadic_regulator_sources": "715f712207f8cd1885f3aa35b203844f4b73740f",
@@ -115,6 +135,11 @@
       "first_universe": "Type",
       "theorem": "OMA_B6_Core.finite_sha_prime"
     },
-    "integer_kernels_uniform_exponent_and_countability": "f6d31ebf4fc61adb0cc3d8ea83fc7084345a53cb"
+    "integer_kernels_uniform_exponent_and_countability": "f6d31ebf4fc61adb0cc3d8ea83fc7084345a53cb",
+    "continuation_field_obstruction": "b70e591ca9b78c1bce7891a8f89726d3563c3b20",
+    "factorization_and_period_divides_splitting_degree": {
+      "submitted_for_verification": "80630bbc20cf43d17989fa9186338f70b2445bf8",
+      "verifier": "820f599c31c887ec050513a3a83a0677a6dd9b22"
+    }
   }
 }
