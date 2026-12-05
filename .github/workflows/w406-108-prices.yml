@@ -1,0 +1,69 @@
+name: Check 108 shorter original prime-43 cut proofs
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-108-prices.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6ba719d983f27f8cf59ee5643243b21d57713d29
+          sparse-checkout: |
+            research/math-fleet/workers/w406/zero/frontier/retuned
+            research/math-fleet/workers/w406/zero/retuned
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Assemble original arithmetic and install the pinned Lean release
+        run: |
+          set -euo pipefail
+          mkdir -p native/MathFleet/W114 results
+          original=research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ZeroThree.lean
+          directory=research/math-fleet/workers/w406/zero
+          python3 "$directory/retuned/make_shared.py" "$original" native/MathFleet/W114/ZeroThree.lean
+          cp "$directory"/frontier/retuned/*.lean native/
+          git rev-parse HEAD > results/source-commit
+          find native -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > results/source.sha256
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+      - name: Check every explicit price vector and its empty successor list
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          export LEAN_PATH="$PWD/native"
+          lean --version | tee results/lean-version.txt
+          for path in native/MathFleet/W114/ZeroThree.lean native/Childless.lean native/Roots*.lean; do
+            stem=$(basename "$path" .lean)
+            argv=(lean -j1 -M 2800 -DwarningAsError=true --root=native -o "${path%.lean}.olean" "$path")
+            printf '%q ' "${argv[@]}" > "results/$stem.command"
+            set +e
+            "${argv[@]}" > "results/$stem.stdout" 2> "results/$stem.stderr"
+            code=$?
+            set -e
+            echo "$code" > "results/$stem.exit"
+            cat "results/$stem.stdout" "results/$stem.stderr"
+            test "$code" = 0
+            test ! -s "results/$stem.stderr"
+          done
+          python3 - <<'PY'
+          import pathlib, re
+          root=pathlib.Path("results")
+          lines=[l for f in sorted(root.glob("Roots*.stdout")) for l in f.read_text().splitlines()]
+          assert len(lines)==108
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for line in lines:
+              m=re.fullmatch(r"'MathFleet\.W406\.RetunedFrontier\.root\d{4}' (?:does not depend on any axioms|depends on axioms: \[(.*?)\])",line)
+              assert m and (not m[1] or set(m[1].split(", ")) <= allowed), line
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prime43-108-childless
+          path: results/
