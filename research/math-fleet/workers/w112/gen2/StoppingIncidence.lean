@@ -183,7 +183,7 @@ theorem extend_of_local_costs {m n : ℕ} {X : Family m} (hn : 2 ≤ n)
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,dt,fun h => out (grow h)⟩
   obtain ⟨C,ec,closed,admissible⟩ := blocks e (inc current)
   let D := C ∩ missing Y n
-  have keep : Isolated D Y n := by
+  have keep : W112.StoppingComponents.Isolated D Y n := by
     refine ⟨Finset.inter_subset_right,?_⟩
     intro f hf q hq near
     exact Finset.mem_inter.mpr ⟨closed.2 f (Finset.mem_inter.mp hf).1 q (inc hq) near,hq⟩
