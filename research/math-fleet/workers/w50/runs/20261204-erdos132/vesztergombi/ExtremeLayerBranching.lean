@@ -97,7 +97,7 @@ theorem critical_branching_of_few_rare (A : Finset Plane) (size : 5 ≤ A.card)
       A.card < pairMultiplicity A d ∧ 2*(deep A).card+2 ≤
         (branchingSites A (surface A) d 3).card + (branchingSites A (surface A) d 4).card := by
   obtain ⟨d,realized,rank,popular,_⟩ := critical_second_of_few_rare A size few
-  have bound := twice_multiplicity_le_branching (dist_pos_of_mem_image realized) rank.le
+  have bound := twice_multiplicity_le_branching (A:=A) (T:=surface A) (dist_pos_of_mem_image realized) rank.le
     sdiff_subset (surface_support rank.le)
   have part : (surface A).card + (deep A).card = A.card :=
     card_sdiff_add_card_eq_card (peel_iter_subset A 2)
