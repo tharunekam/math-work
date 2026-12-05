@@ -8,6 +8,22 @@ For every $n>2$, the element $x=uD$ is a strict local maximum of distance in $G_
 
 This accounts for every original-group inner automorphism preserving the signed marking. Since $n>2$, the traces $0$ and $2$ distinguish the rotations from the translations. If a matrix $A$ conjugates $T$ to $T^\epsilon$ and $S$ to $S^\delta$ with $\epsilon,\delta\in\{1,-1\}$, the first equation gives $A=\left(\begin{smallmatrix}a&b\\0&\epsilon a\end{smallmatrix}\right)$. The second forces $b=0$ and $\epsilon a=\delta a$. The determinant makes $a$ a unit. Therefore the full set of such conjugating matrices is $aI$ with $a^2=1$ together with $aD$ with $a^2=-1$. The nontrivial mixed scalar members yield the previously established central maxima. The $aD$ members give the noncentral ones.
 
+## The adjacent translation saddle exists for every negative square root
+
+For every $n>2$ and $u^2=-1$, put $x=uD$, $y=uJ$, and let $L$ be the distance of $x$. The relation $yS=x$ and the strict maximum just proved imply that $y$ is at $L-1$. Its other rotation neighbour is $-x=x^{-1}$ at distance $L$. Therefore a shortest spelling of $y$ must end in a translation. Such a spelling also contains a rotation, because the first column of any pure translation is $(1,0)^t$, while that of $y$ is $(0,u)^t$. Conjugating that shortest spelling by $D$ negates its endpoint and reverses its last translation sign. Exchanging an earlier rotation with its inverse then negates the endpoint once more, while leaving that last translation sign fixed. Hence shortest spellings of $y$ end in both $T$ and $T^{-1}$. Both translation neighbours have radius $L-2$. In the projective group the sign correction is unnecessary.
+
+For example, the complete $n=1189$ calculation gives global peak $39$ and diameter $50$. The root $u=360$ yields a saddle at $27$ with diagonal maximum at $28$, while $u=278$ in the very same group yields a saddle at $43$ with diagonal maximum at $44$. The projective and original distances agree for these cells. [Full $1,677,916,800$-element sphere census and every root cell](https://github.com/tharunekam/math-work/blob/4a6d7e3f2a6052a6603d7503a20c1886feb5ef2a/research/math-fleet/workers/w248/enumeration/anti-diagonal-10-109-1189.json)
+
+## A depth estimate for every arithmetic root
+
+For an integral lift $M$ of $x=uD$, the determinant-minus-one matrix $X=MD$ reduces to $uI$. Since its off-diagonal entries and the difference of its diagonal entries are multiples of $n$, its discriminant satisfies
+$
+n^2\mid(\operatorname{tr} X)^2+4.
+$
+The discriminant is a strictly positive integer, giving $|\operatorname{tr}X|\ge\sqrt{n^2-4}$. Its spectral radius is at least $(n+\sqrt{n^2-4})/2$. Twisted cyclic rotation can place the cut at a rotation letter, allowing one rotation per translation run, so the norm bound for a shortest spelling has exponent $L$ rather than $L+1$. Thus every such $x$ has $L\ge\operatorname{arcosh}(n/2)/\log\alpha$.
+
+For odd $n$, the residue of $\operatorname{tr}X$ modulo $n$ is $2u$ and distinguishes the different roots. Write $R$ for their number. If a selected shortest representative for a root has $|\operatorname{tr}X|\le Hn$, the positive integer $((\operatorname{tr}X)^2+4)/n^2$ is at most $H^2+4/n^2$. Each such integer determines at most two possible traces. Hence at most $2\lfloor H^2+4/n^2\rfloor$ roots can have a representative that small. Taking $H$ a fixed small constant times $\sqrt R$ shows that at least $R/2$ original noncentral strict maxima have depth at least $(\log n+\frac12\log R-O(1))/\log\alpha$. Mixed scalar maxima satisfy the analogous count with discriminant $(\operatorname{tr} X)^2-4$; the exceptional traces $\pm2$ are excluded by their mixed scalar residue.
+
 ## An exact adjacent pair
 
 Write $C=T^3J=\left(\begin{smallmatrix}3&1\\1&0\end{smallmatrix}\right)$, $B=C^2$, $\lambda=(3+\sqrt{13})/2$ and $\alpha=\lambda^{1/4}$. Define $F_0=0$, $F_1=1$, $F_{i+1}=3F_i+F_{i-1}$. For odd $k\ge3$ let $n=F_k$ and $u=F_{k-1}\bmod n$. Cayley–Hamilton gives $C^k=F_k C+F_{k-1}I$, so $C^k\equiv uI\bmod n$ and $u^2\equiv-1\bmod n$. In both groups, the exact radii are
