@@ -1,0 +1,141 @@
+{
+  "checked": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+  "current": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+  "old_meta": {
+    "upstream": "https://github.com/google-deepmind/formal-conjectures",
+    "upstreamCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "license": "Apache-2.0 (statements from formal-conjectures)",
+    "counts": {
+      "open": 1952,
+      "known": 1805,
+      "warmup": 168
+    },
+    "total": 3925
+  },
+  "new_meta": {
+    "upstream": "https://github.com/google-deepmind/formal-conjectures",
+    "upstreamCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "license": "Apache-2.0 (statements from formal-conjectures)",
+    "counts": {
+      "open": 1952,
+      "known": 1805,
+      "warmup": 168
+    },
+    "total": 3925
+  },
+  "old_rows": 4,
+  "new_rows": 4,
+  "old_family_sha256": "9b77e6918718c33d5d0a28d410ac197e13f2012c1f15d3c1b68acae50014d3d0",
+  "new_family_sha256": "9b77e6918718c33d5d0a28d410ac197e13f2012c1f15d3c1b68acae50014d3d0",
+  "rows": {
+    "Erdos500.erdos_500": {
+      "id": "Erdos500.erdos_500",
+      "decl": "Erdos500.erdos_500",
+      "title": "Erd\u0151s Problem 500",
+      "source": "Erd\u0151s Problems",
+      "kind": "open",
+      "category": "research open",
+      "fields": [
+        "Combinatorics"
+      ],
+      "tags": [
+        "graph theory",
+        "hypergraphs",
+        "turan number"
+      ],
+      "statement": "What is $\\mathrm{ex}_3(n,K_4^3)$? That is, the largest number of $3$-edges which can placed on $n$\nvertices so that there exists no $K_4^3$, a set of 4 vertices which is covered by all 4 possible\n$3$-edges.\n\nSee also [712](https://www.erdosproblems.com/712) for the general case.",
+      "lean": "theorem erdos_500 :\n    (fun n \u21a6 Hypergraph.cliqueExtremalNumber n 3 4) = erdos_500.answer",
+      "module": "FormalConjectures.ErdosProblems.\u00ab500\u00bb",
+      "file": "FormalConjectures/ErdosProblems/500.lean",
+      "line": 52,
+      "ref": "https://www.erdosproblems.com/500",
+      "prize": "$500",
+      "erdos": 500,
+      "erdosState": "open",
+      "forumPosts": 2,
+      "difficulty": 75
+    },
+    "Erdos500.erdos_500.variants.asymptotic": {
+      "id": "Erdos500.erdos_500.variants.asymptotic",
+      "decl": "Erdos500.erdos_500.variants.asymptotic",
+      "title": "Erd\u0151s Problem 500 \u2014 asymptotic",
+      "source": "Erd\u0151s Problems",
+      "kind": "open",
+      "category": "research open",
+      "fields": [
+        "Combinatorics"
+      ],
+      "tags": [
+        "graph theory",
+        "hypergraphs",
+        "turan number"
+      ],
+      "statement": "The asymptotic form of the question: what is the Tur\u00e1n density\n$$\\pi(K_4^3)=\\lim_{n\\to\\infty}\\frac{\\mathrm{ex}_3(n,K_4^3)}{\\binom{n}{3}}?$$\nBy `erdos_500.variants.lower_bound`, $\\pi(K_4^3)\\geq\\frac{5}{9}$.\nTur\u00e1n's conjecture says that $\\pi(K_4^3)=\\frac{5}{9}$.",
+      "lean": "theorem erdos_500.variants.asymptotic :\n    Tendsto (fun n : \u2115 \u21a6 (Hypergraph.cliqueExtremalNumber n 3 4 : \u211d) / (n.choose 3 : \u211d))\n      atTop (\ud835\udcdd erdos_500.variants.asymptotic.answer)",
+      "module": "FormalConjectures.ErdosProblems.\u00ab500\u00bb",
+      "file": "FormalConjectures/ErdosProblems/500.lean",
+      "line": 112,
+      "ref": "https://www.erdosproblems.com/500",
+      "prize": "$500",
+      "erdos": 500,
+      "erdosState": "open",
+      "forumPosts": 2,
+      "difficulty": 64
+    },
+    "Erdos500.erdos_500.variants.turan_conjecture": {
+      "id": "Erdos500.erdos_500.variants.turan_conjecture",
+      "decl": "Erdos500.erdos_500.variants.turan_conjecture",
+      "title": "Erd\u0151s Problem 500 \u2014 turan conjecture",
+      "source": "Erd\u0151s Problems",
+      "kind": "open",
+      "category": "research open",
+      "fields": [
+        "Combinatorics"
+      ],
+      "tags": [
+        "graph theory",
+        "hypergraphs",
+        "turan number"
+      ],
+      "statement": "Tur\u00e1n observed that dividing the vertices into three equal parts $X_1,X_2,X_3$, and taking the\nedges to be those triples that either have exactly one vertex in each part or two vertices in\n$X_i$ and one vertex in $X_{i+1}$ (where $X_4=X_1$) shows that\n$$\\mathrm{ex}_3(n,K_4^3)\\geq\\left(\\frac{5}{9}+o(1)\\right)\\binom{n}{3}.$$\nThis is probably the truth.",
+      "lean": "theorem erdos_500.variants.turan_conjecture :\n    (fun n \u21a6 (Hypergraph.cliqueExtremalNumber n 3 4 : \u211d)) ~[atTop]\n      fun n \u21a6 5 / 9 * (n.choose 3 : \u211d)",
+      "module": "FormalConjectures.ErdosProblems.\u00ab500\u00bb",
+      "file": "FormalConjectures/ErdosProblems/500.lean",
+      "line": 76,
+      "ref": "https://www.erdosproblems.com/500",
+      "prize": "$500",
+      "erdos": 500,
+      "erdosState": "open",
+      "forumPosts": 2,
+      "difficulty": 63
+    },
+    "Erdos500.erdos_500.variants.lower_bound": {
+      "id": "Erdos500.erdos_500.variants.lower_bound",
+      "decl": "Erdos500.erdos_500.variants.lower_bound",
+      "title": "Erd\u0151s Problem 500 \u2014 lower bound",
+      "source": "Erd\u0151s Problems",
+      "kind": "known",
+      "category": "research solved",
+      "fields": [
+        "Combinatorics"
+      ],
+      "tags": [
+        "graph theory",
+        "hypergraphs",
+        "turan number"
+      ],
+      "statement": "A problem of Tur\u00e1n. Tur\u00e1n observed that dividing the vertices into three equal parts\n$X_1,X_2,X_3$, and taking the edges to be those triples that either have exactly one vertex in\neach part or two vertices in $X_i$ and one vertex in $X_{i+1}$ (where $X_4=X_1$) shows that\n$$\\mathrm{ex}_3(n,K_4^3)\\geq\\left(\\frac{5}{9}+o(1)\\right)\\binom{n}{3}.$$",
+      "lean": "theorem erdos_500.variants.lower_bound (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) :\n    \u2200\u1da0 n : \u2115 in atTop,\n      (5 / 9 - \u03b5) * (n.choose 3 : \u211d) \u2264 Hypergraph.cliqueExtremalNumber n 3 4",
+      "module": "FormalConjectures.ErdosProblems.\u00ab500\u00bb",
+      "file": "FormalConjectures/ErdosProblems/500.lean",
+      "line": 63,
+      "ref": "https://www.erdosproblems.com/500",
+      "prize": "$500",
+      "erdos": 500,
+      "erdosState": "open",
+      "forumPosts": 2,
+      "difficulty": 47
+    }
+  },
+  "differences": {}
+}
