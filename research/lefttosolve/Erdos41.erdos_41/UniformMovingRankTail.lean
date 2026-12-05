@@ -9,23 +9,65 @@ namespace Erdos41.UniformMovingRankTail
 open CrossingHorizon CubicGapCharge CubicGapPartition WideDyadicHarmonic WideCubicScaleMass
 open WideEmptyStarts WideHarmonicTiling SmoothStretchCrossing MovingRankTransfer
 
-/-- Uniform over all starting ranks, upper endpoints and infinite B3
-sequences. Each threshold K has positive absolute logarithmic tail mass
-on every sufficiently wide moving interval. -/
-theorem uniform (K : Nat) :
-    ∃q₀,∀(f : Nat → Nat), Increasing f → ListTripleBridge.Unique (fun x => ∃i,f i=x) →
-      ∀q,q₀≤q → ∀m N,0<m → m*2^q≤N →
-      ∃T,0<T ∧ q*T≤6612480*measure (selected m N K f) (weight f T) := by
+/-- The number of cube scales is polynomial in the requested gap width. -/
+theorem level_polynomial (h : Nat) : levels h=127008*h^3+4 := by
+  dsimp only [levels,budget,WideCubicModel.G]; grind only
+
+theorem width_le_levels (h : Nat) (hp : 0<h) : h≤levels h := by
+  have cube : h≤h^3 := by simpa only [Nat.pow_one] using Nat.pow_le_pow_right hp (by decide : 1≤3)
+  rw [level_polynomial]; omega
+
+/-- The cost of the initial rank height takes only linearly many binary
+exponents in the number of cube scales. -/
+theorem binary_price (h : Nat) (hp : 0<h) : 4608*(lower h 1+1)≤2^(5*levels h+16) := by
+  let L := levels h
+  have hpow := Nat.le_trans (width_le_levels h hp) (Nat.le_of_lt (Nat.lt_pow_self (n:=L) (a:=2) (by decide)))
+  have stretch : lower h 1=4*h*16^L := by simp only [lower,CrossingScaleGeometry.base,Nat.mul_one,L]
+  have cap := Nat.mul_le_mul_right (16^L) (Nat.mul_le_mul_left 4 hpow)
+  have prod : 4*2^L*16^L=2^(5*L+2) := by
+    have eq : 16^L=2^(4*L) := by rw [Nat.pow_mul]
+    rw [eq]
+    change 2^2*2^L*2^(4*L)=2^(5*L+2)
+    rw [←Nat.pow_add,←Nat.pow_add,show 2+L+4*L=5*L+2 by omega]
+  rw [prod,←stretch] at cap
+  have pos : 0<2^(5*L+2) := Nat.pow_pos (by decide)
+  have grow : lower h 1+1≤2*2^(5*L+2) := by omega
+  have final := Nat.mul_le_mul (by decide : 4608≤8192) grow
+  have combine : 8192*(2*2^(5*L+2))=2^(5*L+16) := by
+    rw [←Nat.mul_assoc]
+    change 2^14*2^(5*L+2)=2^(5*L+16)
+    rw [←Nat.pow_add,show 14+(5*L+2)=5*L+16 by omega]
+  rw [combine] at final
+  exact final
+
+def threshold (K : Nat) := 16*(6*levels (54*(4*K)+1)+16)
+
+theorem threshold_polynomial (K : Nat) :
+    threshold K=12192768*(216*K+1)^3+640 := by
+  rw [threshold,level_polynomial]
+  grind only
+
+/-- Simultaneously for all rows and moving rank intervals. Width of
+order K³ suffices to force the absolute tail lower bound at threshold K. -/
+theorem at_width (K : Nat) (f : Nat → Nat) (inc : Increasing f)
+    (valid : ListTripleBridge.Unique (fun x => ∃i,f i=x)) (q : Nat) (late : threshold K≤q)
+    (m N : Nat) (mp : 0<m) (endpoint : m*2^q≤N) :
+    ∃T,0<T ∧ q*T≤6612480*measure (selected m N K f) (weight f T) := by
   let h := 54*(4*K)+1
   let A := lower h 1
   let d := 2*levels h+4
   let C := 4608*(A+1)
-  refine ⟨16*(C+d+K+1),fun f inc valid q late m N mp endpoint => ?_⟩
   let t := q/16
   let R := 512*(t+1)
   let n := m*2^(8*t)
   let g := segment f m
-  have mins : C≤t ∧ d≤t ∧ K≤t ∧ 0<t ∧ q≤32*t ∧ 8*t+1≤q := by dsimp only [t]; omega
+  have history : 6*levels h+16≤t := by change 16*(6*levels h+16)≤q at late; dsimp only [t]; omega
+  have small := width_le_levels h (Nat.succ_pos _)
+  have kbound : K≤h := by dsimp only [h]; omega
+  have price0 : C≤2^t := Nat.le_trans (binary_price h (Nat.succ_pos _))
+    (Nat.pow_le_pow_right (by decide) (by omega))
+  have mins : C≤2^t ∧ d≤t ∧ K≤t ∧ 0<t ∧ q≤32*t ∧ 8*t+1≤q := by
+    refine ⟨price0,?_⟩; dsimp only [d,t] at *; omega
   have rp : 0<R := Nat.mul_pos (by decide) (Nat.succ_pos _)
   have fit := Nat.pow_le_pow_right (by decide : 0<2) mins.2.2.2.2.2
   have envelope := Nat.le_trans (Nat.mul_le_mul_left m fit) endpoint
@@ -43,7 +85,7 @@ theorem uniform (K : Nat) :
       have eq : 9*(R*(A+1))=C*(t+1) := by dsimp only [R,C]; grind only
       rw [eq] at bound
       have lin := Nat.lt_pow_self (n:=t) (a:=2) (by decide)
-      have paid := Nat.mul_le_mul (Nat.le_trans mins.1 (Nat.le_of_lt lin)) lin
+      have paid := Nat.mul_le_mul mins.1 lin
       rw [←Nat.pow_add,show t+t=2*t by omega] at paid
       exact Nat.le_trans bound paid
     have after : 2*(2*t+d)≤8*t := by omega
@@ -71,15 +113,19 @@ theorem uniform (K : Nat) :
     obtain ⟨T,tp,value⟩ := MovingRankSurge.surge f inc K q m N mp (by omega) big
     exact ⟨T,tp,Nat.le_trans value (Nat.le_mul_of_pos_left _ (by decide : 0<6612480))⟩
 
+theorem uniform (K : Nat) :
+    ∃q₀,∀(f : Nat → Nat), Increasing f → ListTripleBridge.Unique (fun x => ∃i,f i=x) →
+      ∀q,q₀≤q → ∀m N,0<m → m*2^q≤N →
+      ∃T,0<T ∧ q*T≤6612480*measure (selected m N K f) (weight f T) :=
+  ⟨threshold K,at_width K⟩
+
 /-- The logarithmic normalized-gap square mean diverges uniformly on
 moving intervals, with every fixed cutoff K. -/
-theorem quadratic (K : Nat) :
-    ∃q₀,∀(f : Nat → Nat), Increasing f → ListTripleBridge.Unique (fun x => ∃i,f i=x) →
-      ∀q,q₀≤q → ∀m N,0<m → m*2^q≤N → ∃T,0<T ∧ K*q*T≤6612480*
+theorem quadratic_at_width (K : Nat) (f : Nat → Nat) (inc : Increasing f)
+    (valid : ListTripleBridge.Unique (fun x => ∃i,f i=x)) (q : Nat) (late : threshold K≤q)
+    (m N : Nat) (mp : 0<m) (edge : m*2^q≤N) : ∃T,0<T ∧ K*q*T≤6612480*
       measure (selected m N K f) (CubicGapMoment.squareWeight f T) := by
-  obtain ⟨q₀,use_⟩ := uniform K
-  refine ⟨q₀,fun f inc valid q late m N mp edge => ?_⟩
-  obtain ⟨T,tp,part⟩ := use_ f inc valid q late m N mp edge
+  obtain ⟨T,tp,part⟩ := at_width K f inc valid q late m N mp edge
   let xs := selected m N K f
   have dom := CubicGapMoment.measure_mul_le xs (weight f T) (CubicGapMoment.squareWeight f T) K
     (fun j hj => CubicGapMoment.square_domination f T j K (Nat.le_of_lt (selected_mem.mp hj).2.2))
@@ -88,6 +134,16 @@ theorem quadratic (K : Nat) :
   rw [←Nat.mul_assoc K q T,force] at grow
   exact ⟨T,tp,Nat.le_trans grow (Nat.mul_le_mul_left 6612480 dom)⟩
 
+theorem quadratic (K : Nat) :
+    ∃q₀,∀(f : Nat → Nat), Increasing f → ListTripleBridge.Unique (fun x => ∃i,f i=x) →
+      ∀q,q₀≤q → ∀m N,0<m → m*2^q≤N → ∃T,0<T ∧ K*q*T≤6612480*
+      measure (selected m N K f) (CubicGapMoment.squareWeight f T) :=
+  ⟨threshold K,quadratic_at_width K⟩
+
 end Erdos41.UniformMovingRankTail
+#print axioms Erdos41.UniformMovingRankTail.binary_price
+#print axioms Erdos41.UniformMovingRankTail.threshold_polynomial
+#print axioms Erdos41.UniformMovingRankTail.at_width
+#print axioms Erdos41.UniformMovingRankTail.quadratic_at_width
 #print axioms Erdos41.UniformMovingRankTail.uniform
 #print axioms Erdos41.UniformMovingRankTail.quadratic
