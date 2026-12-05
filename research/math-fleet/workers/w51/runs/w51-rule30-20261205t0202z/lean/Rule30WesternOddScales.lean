@@ -45,7 +45,9 @@ private theorem eventual_dyadic (R : ℕ) : ∃ d, Prefix d (d+2^R) R := by
     induction k with
     | zero => simp
     | succ k ih =>
-      rw [Nat.succ_mul, ← Nat.add_assoc, west_clock j _ (by omega), ih]
+      have ready : 2^j-1 ≤ 2^R+k*2^j :=
+        (Nat.sub_le _ _).trans (depth.trans (Nat.le_add_right _ _))
+      rw [Nat.succ_mul, ← Nat.add_assoc, west_clock j (2^R+k*2^j) ready, ih]
   have factor : 2^R = 2^(R-j)*2^j := by rw [← pow_add, Nat.sub_add_cancel hj]
   calc
     west j (2^R) = west j (2^R+2^(R-j)*2^j) := (repeat_clock (2^(R-j))).symm

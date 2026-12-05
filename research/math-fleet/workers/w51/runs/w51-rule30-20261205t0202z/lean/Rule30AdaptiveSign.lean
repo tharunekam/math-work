@@ -142,10 +142,12 @@ private theorem certify (p : Plan) (hp : p.bounded)
     (right : ∀ i : Fin 256, p.answer (e i.val) = false) : Correct p :=
   ⟨fun d hd => reduceLeft p hp d hd left, fun d => reduceRight p hp d right⟩
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem query_bounds :
     anyOrder.bounded ∧ chronological.bounded ∧ chronological.fromAge 0 := by
   dsimp only [anyOrder, chronological, q, E, W, Plan.bounded, Plan.fromAge]
-  repeat' apply And.intro <;> decide
+  decide +kernel
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 5000000 in

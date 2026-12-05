@@ -109,7 +109,7 @@ theorem new_reading (R d : ℕ) (past : onset R≤d) :
       change period (R+1)=2*p at doubled
       omega
   · rintro ⟨fixed,late⟩
-    have dvd : period (R+1) ∣ p := by rw [fixed]; exact dvd_rfl
+    have dvd : period (R+1) ∣ p := by rw [fixed]
     have both := (collisions (R+1) d (d+p)).mpr
       (Or.inr ⟨late,by omega,Nat.left_modEq_add_iff.mpr dvd⟩)
     exact both (R+1) (Nat.le_refl _)
