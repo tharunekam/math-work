@@ -16,7 +16,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from datetime import datetime, timezone
-          import json, pathlib, urllib.parse, urllib.request, time
+          import json, pathlib, urllib.error, urllib.parse, urllib.request, time
           paths=["proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H1.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H3.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H4.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.R1.H1.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.R1.H2.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.R1.H3.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.R1.H1.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.R1.H2.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.lean","proofs/Erdos107.erdos_107.lean","proofs/Erdos64.erdos_64.R4.H1.R1.H1.R1.H1.lean","proofs/Erdos64.erdos_64.lean","reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.lean","reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.R1.lean","reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.R1.lean"]
           base='https://www.lefttosolve.com'
           def read(section, pairs):
@@ -25,6 +25,11 @@ jobs:
                   try:
                       with urllib.request.urlopen(url,timeout=40) as response:
                           return json.load(response)
+                  except urllib.error.HTTPError as exc:
+                      if exc.code==400:
+                          return {'status':400,'response':exc.read().decode()[:600]}
+                      if trial==3: raise
+                      time.sleep(2+trial)
                   except Exception:
                       if trial==3: raise
                       time.sleep(2+trial)
