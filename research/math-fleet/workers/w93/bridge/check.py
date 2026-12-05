@@ -54,11 +54,11 @@ parent = "OMAReductions.R_" + target.replace(".", "_")
 command(["lake", "build", parent], "build-canonical-ancestry.log")
 bridge_text = bridge.read_text()
 base_text = base.read_text()
-assert base_text.startswith("import Mathlib")
+assert base_text.splitlines()[0] == "import Std.Sat.CNF.Basic"
 for path in [bridge, base]:
     inputs.append((hashlib.sha256(path.read_bytes()).hexdigest(), path.name))
 out = formal / "W93BridgeAudit.lean"
-out.write_text("import " + parent + "\n" + base_text + "\n" + bridge_text + "\n#print axioms W93Bridge.semanticToH3\n")
+out.write_text("import " + parent + "\nimport Mathlib\n" + base_text + "\n" + bridge_text + "\n#print axioms W93Bridge.semanticToH3\n")
 shutil.copy2(out, results)
 (results / "sources.sha256").write_text("".join(h+"  "+p+"\n" for h,p in inputs))
 command(["lake", "env", "lean", str(out)], "bridge.log")
