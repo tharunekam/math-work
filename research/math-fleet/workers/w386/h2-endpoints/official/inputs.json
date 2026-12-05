@@ -1,0 +1,405 @@
+{
+  "canonical": "3f0feb4485c53c87a1efa01b2f39b57bd358a0db",
+  "canonical_blobs": {
+    "reductions/Erdos107.erdos_107.R1.lean": "450ebf77119b3a46635cdb3ba0c66bdd64a19157",
+    "reductions/Erdos107.erdos_107.R1.H1.R1.lean": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58",
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean": "16c2bcc3ecd538d426874ee92389e00bd2869336",
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean": "252ada231cda13a40f9313f309a64c73cf30280e",
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean": "73aa12fefa3a9f933e135ddfc58cb5572068122e",
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean": "6ee7e934cee53abdc36a93a639a413d5b4a1d15b",
+    "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "data/catalog.json": "9c9b1d20803851094031450fef9edfa7c1ff393a"
+  },
+  "items": {
+    "reduction": {
+      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+      "bytes": 5380,
+      "sha256": "d058a7cb6dd4eb61d53bc56e6092d3eb6a393e7d240a90f9a9d26b2b0ad6e5bf",
+      "official_lint": {
+        "file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1",
+        "hypotheses": [
+          "\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\n    (g a b d = g a c d \u2227 g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\n  (g 6 7 8 = true \u2227 g 7 8 9 = true) \u2192\n  (g 5 6 7 = false \u2227 g 8 9 10 = false \u2227 g 2 3 4 = false \u2227 g 11 12 13 = true) \u2192\n  (g 0 1 2 = false \u2227 g 13 14 15 = false) \u2192\n  joined 4 4 \u2228 joined 5 3",
+          "\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\n    (g a b d = g a c d \u2227 g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\n  (g 6 7 8 = true \u2227 g 7 8 9 = true) \u2192\n  (g 5 6 7 = false \u2227 g 8 9 10 = false \u2227 g 2 3 4 = false \u2227 g 11 12 13 = true) \u2192\n  (g 0 1 2 = false \u2227 g 13 14 15 = true) \u2192\n  joined 4 4 \u2228 joined 5 3",
+          "\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\n    (g a b d = g a c d \u2227 g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\n  (g 6 7 8 = true \u2227 g 7 8 9 = true) \u2192\n  (g 5 6 7 = false \u2227 g 8 9 10 = false \u2227 g 2 3 4 = false \u2227 g 11 12 13 = true) \u2192\n  (g 0 1 2 = true \u2227 g 13 14 15 = false) \u2192\n  joined 4 4 \u2228 joined 5 3",
+          "\u2200 g : Fin 16 \u2192 Fin 16 \u2192 Fin 16 \u2192 Bool,\n  let packet : Prop := \u2200 a b c d, a < b \u2192 b < c \u2192 c < d \u2192\n    (g a b c = g a b d \u2227 g a b d = g a c d) \u2228\n    (g a b c = g a b d \u2227 g a c d = g b c d) \u2228\n    (g a b d = g a c d \u2227 g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := \u2203 S : Finset (Fin 16), S.card = n \u2227\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192 g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    \u2200 a \u2208 S, \u2200 b \u2208 S, \u2200 c \u2208 S, a < b \u2192 b < c \u2192\n      (\u2200 x \u2208 S, a < x \u2192 x < c \u2192 x = b) \u2192 g a b c = t\n  let joined (n m : Nat) : Prop := \u2203 lo hi : Fin 16, \u2203 A B : Finset (Fin 16),\n    lo < hi \u2227 lo \u2208 A \u2227 lo \u2208 B \u2227 hi \u2208 A \u2227 hi \u2208 B \u2227\n    (\u2200 x \u2208 A \u222a B, lo \u2264 x \u2227 x \u2264 hi) \u2227\n    chain A false \u2227 chain B true \u2227 A.card = n \u2227 B.card = m\n  packet \u2192 \u00ac mono true 5 \u2192 mono false 5 \u2192 \u00ac mono false 6 \u2192\n  (g 6 7 8 = true \u2227 g 7 8 9 = true) \u2192\n  (g 5 6 7 = false \u2227 g 8 9 10 = false \u2227 g 2 3 4 = false \u2227 g 11 12 13 = true) \u2192\n  (g 0 1 2 = true \u2227 g 13 14 15 = true) \u2192\n  joined 4 4 \u2228 joined 5 3"
+        ],
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1.main",
+        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1.H2",
+        "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean",
+        "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1"
+      },
+      "arity": 4
+    },
+    "H1": {
+      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.lean",
+      "bytes": 518228,
+      "sha256": "d56556c158e35df86ef876393466d88fba44e1b38a3b997f210beddb684da715",
+      "official_lint": {
+        "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1.H1",
+        "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+        "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1"
+      },
+      "endpoint_signs": [
+        false,
+        false
+      ],
+      "independent_source_replay": {
+        "case": "H2-FF",
+        "source_sha256": "d56556c158e35df86ef876393466d88fba44e1b38a3b997f210beddb684da715",
+        "raw_cnf_sha256": "6719d3ef5f6df98ccd8fe40f6d11ac1ce3af9fc929c5c30f972c533b5a1f6abb",
+        "geometric_rows_reconstructed": 6368,
+        "both_new_units_actually_used": true,
+        "start_literals": 21027,
+        "learned_clauses": 5138,
+        "learned_literals": 42326,
+        "strict_unit_and_terminal_steps": 128446,
+        "max_hints": 120,
+        "hints_sha256": "c687e565263f1b2a9169f9fa473a38f0a96a83c91363a39dbbde8ef6b1c5320c",
+        "final_empty": true,
+        "physical_bytes": 518228
+      },
+      "original_lrat": {
+        "sha256": "bd007449ca0226de734c707ab57306c44ed890fdf4f567971053c3da2d77130d",
+        "gzip_bytes": 290887,
+        "uncompressed_sha256": "510f47abb7a8d8b87aa6ff7185f39573e725da607f373b8b682da0d9484ee395"
+      },
+      "pinned_lean_probe_exits": [
+        [
+          "GroundTable",
+          0,
+          1.84
+        ],
+        [
+          "GroundBase",
+          0,
+          1.493
+        ],
+        [
+          "FlatHints",
+          0,
+          6.56
+        ],
+        [
+          "FlatLearned",
+          0,
+          4.239
+        ],
+        [
+          "FlatBase",
+          0,
+          1.265
+        ],
+        [
+          "GeometrySamples",
+          0,
+          0.603
+        ],
+        [
+          "Numeric6368",
+          0,
+          0.83
+        ],
+        [
+          "Numeric11505",
+          0,
+          0.446
+        ],
+        [
+          "Numeric6517",
+          0,
+          5.816
+        ]
+      ]
+    },
+    "H2": {
+      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.lean",
+      "bytes": 481046,
+      "sha256": "83f41f08b15803f8397270a468344187fdc8e54c8c3ebb368411386c1307e368",
+      "official_lint": {
+        "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.lean",
+        "type": "step",
+        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1.H2",
+        "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+        "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1"
+      },
+      "endpoint_signs": [
+        false,
+        true
+      ],
+      "independent_source_replay": {
+        "case": "H2-FT",
+        "source_sha256": "83f41f08b15803f8397270a468344187fdc8e54c8c3ebb368411386c1307e368",
+        "raw_cnf_sha256": "f22a075bbd68c0e7dbcbf373a8cc1c64f01de2eb8bebf254fd4ebe312783bed8",
+        "geometric_rows_reconstructed": 5503,
+        "both_new_units_actually_used": true,
+        "start_literals": 18244,
+        "learned_clauses": 5001,
+        "learned_literals": 39550,
+        "strict_unit_and_terminal_steps": 120819,
+        "max_hints": 114,
+        "hints_sha256": "cc8347ba98e9b895073a02de34c40591e6441e49e4059fa70c3f8f74a103760e",
+        "final_empty": true,
+        "physical_bytes": 481046
+      },
+      "original_lrat": {
+        "sha256": "4e57a17e88fb8b572397fd3a9743e73b89b13491e364c334813dc17e4584e017",
+        "gzip_bytes": 269657,
+        "uncompressed_sha256": "59e4c4c7599dad03e079cd734ced430c806873a2effe7ae922a3c14e74d1e17d"
+      },
+      "pinned_lean_probe_exits": [
+        [
+          "GroundTable",
+          0,
+          1.345
+        ],
+        [
+          "GroundBase",
+          0,
+          1.247
+        ],
+        [
+          "FlatHints",
+          0,
+          6.325
+        ],
+        [
+          "FlatLearned",
+          0,
+          4.72
+        ],
+        [
+          "FlatBase",
+          0,
+          1.41
+        ],
+        [
+          "GeometrySamples",
+          0,
+          0.795
+        ],
+        [
+          "Numeric5503",
+          0,
+          0.8
+        ],
+        [
+          "Numeric10503",
+          0,
+          1.0
+        ],
+        [
+          "Numeric7147",
+          0,
+          6.458
+        ]
+      ]
+    },
+    "H3": {
+      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H3.lean",
+      "bytes": 460939,
+      "sha256": "6eee57339c2979181447f2596fe0c31f8a368492ed7a8a0924829648d60de0fe",
+      "official_lint": {
+        "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H3.lean",
+        "type": "step",
+        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H3",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1.H3",
+        "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+        "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1"
+      },
+      "endpoint_signs": [
+        true,
+        false
+      ],
+      "independent_source_replay": {
+        "case": "H2-TF",
+        "source_sha256": "6eee57339c2979181447f2596fe0c31f8a368492ed7a8a0924829648d60de0fe",
+        "raw_cnf_sha256": "fc290d8fec53a8bf3ed216276ccbd2a24d05a14984385d5a3fa68006eba722e1",
+        "geometric_rows_reconstructed": 5629,
+        "both_new_units_actually_used": true,
+        "start_literals": 18698,
+        "learned_clauses": 4617,
+        "learned_literals": 39152,
+        "strict_unit_and_terminal_steps": 114961,
+        "max_hints": 125,
+        "hints_sha256": "0b01755056be5164067235884c241c06cc75f0178d7238a895e6607d98083d9f",
+        "final_empty": true,
+        "physical_bytes": 460939
+      },
+      "original_lrat": {
+        "sha256": "d3ffb4f3b623fb1154f3835401bc1d3fedde4903477b52773316ed27c34d69c1",
+        "gzip_bytes": 259250,
+        "uncompressed_sha256": "d30f1196eaa85b9d2e85aeff0576e0e0cdc96e0f2da9c3fde06a6d948b4234ed"
+      },
+      "pinned_lean_probe_exits": [
+        [
+          "GroundTable",
+          0,
+          1.707
+        ],
+        [
+          "GroundBase",
+          0,
+          1.516
+        ],
+        [
+          "FlatHints",
+          0,
+          3.807
+        ],
+        [
+          "FlatLearned",
+          0,
+          2.77
+        ],
+        [
+          "FlatBase",
+          0,
+          0.928
+        ],
+        [
+          "GeometrySamples",
+          0,
+          0.799
+        ],
+        [
+          "Numeric5629",
+          0,
+          0.599
+        ],
+        [
+          "Numeric10245",
+          0,
+          0.593
+        ],
+        [
+          "Numeric6712",
+          0,
+          7.006
+        ]
+      ]
+    },
+    "H4": {
+      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H4.lean",
+      "bytes": 469125,
+      "sha256": "9d4a30ac2369801276fdd76ce095eb24ff31e976a09a4891f22a6f7107c1aaad",
+      "official_lint": {
+        "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H4.lean",
+        "type": "step",
+        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.H4",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1_H2_R1.H4",
+        "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean",
+        "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R1"
+      },
+      "endpoint_signs": [
+        true,
+        true
+      ],
+      "independent_source_replay": {
+        "case": "H2-TT",
+        "source_sha256": "9d4a30ac2369801276fdd76ce095eb24ff31e976a09a4891f22a6f7107c1aaad",
+        "raw_cnf_sha256": "f580320504481a9022e993e451aed24b763a31a447534dfccb1e7623a1870c89",
+        "geometric_rows_reconstructed": 5497,
+        "both_new_units_actually_used": true,
+        "start_literals": 18328,
+        "learned_clauses": 4820,
+        "learned_literals": 41076,
+        "strict_unit_and_terminal_steps": 117047,
+        "max_hints": 126,
+        "hints_sha256": "0eb4cd5c7ca19d9e77659a1a0b810c8d4e6ddd54fa36108d39cd118482525520",
+        "final_empty": true,
+        "physical_bytes": 469125
+      },
+      "original_lrat": {
+        "sha256": "0b4814e0b12e7de50b275d5be63039d8dfafe3114356a58bfd937f158986c571",
+        "gzip_bytes": 267026,
+        "uncompressed_sha256": "8a6df1fe91beed49c6fb902dd849aadf8f10ee55158657a21fb475be355acd15"
+      },
+      "pinned_lean_probe_exits": [
+        [
+          "GroundTable",
+          0,
+          0.983
+        ],
+        [
+          "GroundBase",
+          0,
+          1.348
+        ],
+        [
+          "FlatHints",
+          0,
+          6.084
+        ],
+        [
+          "FlatLearned",
+          0,
+          3.957
+        ],
+        [
+          "FlatBase",
+          0,
+          0.742
+        ],
+        [
+          "GeometrySamples",
+          0,
+          0.904
+        ],
+        [
+          "Numeric5497",
+          0,
+          0.689
+        ],
+        [
+          "Numeric10316",
+          0,
+          0.663
+        ],
+        [
+          "Numeric7399",
+          0,
+          7.536
+        ]
+      ]
+    }
+  },
+  "status": "Independent exact-source replay and local pinned kernel probes passed; hosted official verification requested."
+}
