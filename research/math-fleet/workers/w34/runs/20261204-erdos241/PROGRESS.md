@@ -433,3 +433,7 @@ The unchanged authenticated upstream White source hit its initial 900-second per
 ## 2026-12-05T03:04:49Z algebra development result
 
 Run 47470966670 on 244740687b86b1867516d658754b46fe6b282584 compiled and audited 2 of 2 modules (14 of 14 requested names). Accepted declarations use the standard allowed axioms. Arithmetic or analytic conclusions remain scoped to their accepted statements. The development job recorded 0 direct failures. The other failed modules, if present, are identified individually in the original receipt. 0 accepted modules had nonempty compiler output. The unmodified artifact members, including actual compile and audit invocations, are under checks/run-47470966670/artifact, with provenance beside them. The complete original interval theorem remains IN_PROGRESS with one explicit cubic-density gap.
+
+## 2026-12-05T03:05:06Z algebra verification request
+
+This distinct digit and residue request selects the complete transitive source closure of ResidueUnionCodes, ExplicitResidueCodes, DigitBoxes and SignedResidueWindow. The preceding floating-point/research material is outside the proof request. Its four finite interval endpoints had no receipt from the cancelled historical job. The request contains 12 modules and 91 named audits. SHA256 6a007f421b3a8a928339b2f17b1059a510585243c906370884a1d5860124a464. The preceding run 47470966670 was already terminal before this request. The root remains IN_PROGRESS with its one open cubic-density inequality. The same checkpoint saves experiments/factor_white_certificate.py as research material.

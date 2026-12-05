@@ -3,31 +3,178 @@
   "timeout_seconds": 900,
   "modules": [
     {
-      "module": "W34QuantileCenters",
-      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34QuantileCenters.lean",
-      "sha256": "fd9a358bc6ca7e860c39017d2a39e18453e178d4c6105505bbad3ef8fda56171",
+      "module": "W34Signed",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34Signed.lean",
+      "sha256": "d38f38d787c8eefbb6feb9967b2bfdaa5cd22dd028e641436026e7bfdce08546",
       "declarations": [
-        "W34QuantileCenters.width",
-        "W34QuantileCenters.center",
-        "W34QuantileCenters.mixed_center_bound",
-        "W34QuantileCenters.telescope_centers",
-        "W34QuantileCenters.uniform_center_bound",
-        "W34QuantileCenters.kernel_chord_gain"
+        "W34Signed.signedTriple_unique",
+        "W34Signed.pair_eq_cases",
+        "W34Signed.signedTriple_unique_sorted",
+        "W34Signed.signedTriple_unique_of_outside",
+        "W34Signed.signedTriple_ne_mem"
       ]
     },
     {
-      "module": "W34CubicPencil",
-      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34CubicPencil.lean",
-      "sha256": "90733ea0002d051644899337590f13c0b2503adbd7bb3fddb75c43b1ff3174de",
+      "module": "W34Affine",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34Affine.lean",
+      "sha256": "eee82bfd017f149eb63d2f318285376d1dda46c1a2ea91d3d42bb1b4d2d7234b",
       "declarations": [
-        "W34CubicPencil.mono",
-        "W34CubicPencil.disc",
-        "W34CubicPencil.square_obstruction",
-        "W34CubicPencil.coalesced_disc",
-        "W34CubicPencil.member",
-        "W34CubicPencil.cross_interpolation",
-        "W34CubicPencil.cross_sum",
-        "W34CubicPencil.unique_third"
+        "W34B3.isBh_mono_set",
+        "W34B3.isBh_zero",
+        "W34B3.isBh_succ_down",
+        "W34B3.isBh_three_implies_two",
+        "W34B3.multiset_lift_image",
+        "W34B3.multiset_sum_map_affine",
+        "W34B3.isBh_image_affine",
+        "W34B3.isBh_affine_iff",
+        "W34B3.isBh_translate_iff",
+        "W34B3.isBh_dilate_iff"
+      ]
+    },
+    {
+      "module": "W34SignedCount",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34SignedCount.lean",
+      "sha256": "8b3dd210997d38732548c599697a4a9a4ee5b0d2e01d3ad23d9c33dbb15b2129",
+      "declarations": [
+        "W34Signed.card_sortedPairs",
+        "W34Signed.mem_signedDomain",
+        "W34Signed.card_signedDomain_choose",
+        "W34Signed.twice_choose_two",
+        "W34Signed.mul_choose_two",
+        "W34Signed.card_signedDomain",
+        "W34Signed.signedValue_injOn",
+        "W34Signed.card_signedImage",
+        "W34Signed.signedValue_ne_cast_of_mem",
+        "W34Signed.signedImage_disjoint_cast"
+      ]
+    },
+    {
+      "module": "W34SignedSupport",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34SignedSupport.lean",
+      "sha256": "be829fbb949a45b2da9971657192741a45c1d680ea44bbb6a52b9056b491de2d",
+      "declarations": [
+        "W34SignedSupport.fullSignedImage_eq",
+        "W34SignedSupport.card_castSet",
+        "W34SignedSupport.card_fullSignedImage",
+        "W34SignedSupport.fullSignedImage_subset_interval",
+        "W34SignedSupport.elementary_card_bound"
+      ]
+    },
+    {
+      "module": "W34Maximum",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34Maximum.lean",
+      "sha256": "6aa04381a6e846564a6ccc2a0056ccf9cc24c6667357bdfe747bc98860d8a542",
+      "declarations": [
+        "W34Maximum.isBh_empty",
+        "W34Maximum.mem_candidates",
+        "W34Maximum.candidates_nonempty",
+        "W34Maximum.exists_maximizer",
+        "W34Maximum.card_le_maxCard",
+        "W34Maximum.maxCard_le",
+        "W34Maximum.maxCard_mono_left",
+        "W34Maximum.maxCard_succ_le",
+        "W34Maximum.elementary_maxCard_bound",
+        "W34Maximum.elementary_upstream_expression_bound"
+      ]
+    },
+    {
+      "module": "W34GroupSigned",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34GroupSigned.lean",
+      "sha256": "6a714393441ebadebe6c7a205c4a315a230a45d412ef2733c3b826983dd970fc",
+      "declarations": [
+        "W34GroupSigned.signedTriple_unique",
+        "W34GroupSigned.pair_eq_cases",
+        "W34GroupSigned.mem_tripleFiber",
+        "W34GroupSigned.mem_signedSupport",
+        "W34GroupSigned.mem_doubledImage",
+        "W34GroupSigned.doubledImage_subset",
+        "W34GroupSigned.subset_doubledImage",
+        "W34GroupSigned.tripleFiber_eq_swaps",
+        "W34GroupSigned.pair_sum_unique",
+        "W34GroupSigned.tripleFiber_eq_cancellations",
+        "W34GroupSigned.card_tripleFiber_of_mem",
+        "W34GroupSigned.signed_fiber_indicator_identity",
+        "W34GroupSigned.doubled_sum_eq_coordinates",
+        "W34GroupSigned.doubled_sum_injOn",
+        "W34GroupSigned.doubled_sub_injOn",
+        "W34GroupSigned.card_doubledSumImage",
+        "W34GroupSigned.card_doubledImage"
+      ]
+    },
+    {
+      "module": "W34RegionalMass",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34RegionalMass.lean",
+      "sha256": "794f5b9433f84182f32017d58d74dd7c733ef9f8b5e4c907cdb160564111473c",
+      "declarations": [
+        "W34RegionalMass.sum_indicator_inter",
+        "W34RegionalMass.signed_mass_in_region",
+        "W34RegionalMass.regional_holes_identity",
+        "W34RegionalMass.signed_mass_region_error"
+      ]
+    },
+    {
+      "module": "W34SmallPerfect",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34SmallPerfect.lean",
+      "sha256": "594c48a0177d920d574a0b9020b1ff63d670d1a8f236cc7bbe87b22778a22ccb",
+      "declarations": [
+        "W34SmallPerfect.isB3_of_orderedCheck",
+        "W34SmallPerfect.singleton_perfect",
+        "W34SmallPerfect.pair_perfect",
+        "W34SmallPerfect.triple_perfect"
+      ]
+    },
+    {
+      "module": "W34ResidueUnionCodes",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34ResidueUnionCodes.lean",
+      "sha256": "58b2429e0dc2322947b52d94b3e1c876fa5d52e321ba4597373c0759fb8834f9",
+      "declarations": [
+        "W34ResidueUnionCodes.sum_encode",
+        "W34ResidueUnionCodes.sum_quotient_remainder",
+        "W34ResidueUnionCodes.isBh_image_encode",
+        "W34ResidueUnionCodes.encode_injOn",
+        "W34ResidueUnionCodes.filtered_card_le_maxCard"
+      ]
+    },
+    {
+      "module": "W34ExplicitResidueCodes",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34ExplicitResidueCodes.lean",
+      "sha256": "6344e75e7d670b521fdfddc2384761f625607e5122862d3dc90150b9d23ef88f",
+      "declarations": [
+        "W34ExplicitResidueCodes.separates_of_zmod",
+        "W34ExplicitResidueCodes.filtered_card_le_of_cyclic_code",
+        "W34ExplicitResidueCodes.three_code_verified",
+        "W34ExplicitResidueCodes.four_code_verified",
+        "W34ExplicitResidueCodes.at_most_two_residues",
+        "W34ExplicitResidueCodes.at_most_three_residues",
+        "W34ExplicitResidueCodes.at_most_four_residues"
+      ]
+    },
+    {
+      "module": "W34DigitBoxes",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34DigitBoxes.lean",
+      "sha256": "7b913dfae5c46b1e95eb68fd14a34bd67744969a75b9245af931b8429b4de8be",
+      "declarations": [
+        "W34DigitBoxes.capacity_eq",
+        "W34DigitBoxes.pack_lt_capacity",
+        "W34DigitBoxes.pack_injective_on_labels",
+        "W34DigitBoxes.sum_pack_cons",
+        "W34DigitBoxes.pack_reflects_sum",
+        "W34DigitBoxes.isBh_image_pack",
+        "W34DigitBoxes.selected_card_le_maxCard"
+      ]
+    },
+    {
+      "module": "W34SignedResidueWindow",
+      "source": "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34SignedResidueWindow.lean",
+      "sha256": "609baf71c272315398c94e0b49b4f83997ba6f34461865e71238548009722422",
+      "declarations": [
+        "W34SignedResidueWindow.intLabels",
+        "W34SignedResidueWindow.lift_int_labels",
+        "W34SignedResidueWindow.sum_int_map",
+        "W34SignedResidueWindow.intLabels_B3",
+        "W34SignedResidueWindow.window",
+        "W34SignedResidueWindow.card_window",
+        "W34SignedResidueWindow.signed_class_cap"
       ]
     }
   ]
