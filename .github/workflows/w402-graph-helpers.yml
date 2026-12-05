@@ -6,6 +6,8 @@ on:
       - '.github/workflows/w402-graph-helpers.yml'
       - 'research/math-fleet/workers/w402/lean/DegreeGrowth.lean'
       - 'research/math-fleet/workers/w402/lean/RootAndDefects.lean'
+      - 'research/math-fleet/workers/w402/lean/SquareCounting.lean'
+      - 'research/math-fleet/workers/w402/lean/CycleWitness.lean'
 permissions:
   contents: read
 jobs:
@@ -36,22 +38,30 @@ jobs:
           bash "$installer" -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
-          cp evidence/research/math-fleet/workers/w402/lean/DegreeGrowth.lean mathlib
-          cp evidence/research/math-fleet/workers/w402/lean/RootAndDefects.lean mathlib
+          source=evidence/research/math-fleet/workers/w402/lean
+          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness)
+          for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
-          sha256sum DegreeGrowth.lean
-          mapfile -t modules < <(sed -n 's/^import //p' DegreeGrowth.lean)
-          lake exe cache get "${modules[@]}" > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
+          for module in "${modules[@]}"; do sha256sum "$module.lean"; done
+          mapfile -t dependencies < <(sed -n 's/^import \(Mathlib\..*\)/\1/p' "${modules[@]/%/.lean}" | sort -u)
+          lake exe cache get "${dependencies[@]}" > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
           mkdir -p .lake/build/lib/lean
-          lake env lean -j1 -o .lake/build/lib/lean/DegreeGrowth.olean DegreeGrowth.lean
-          lake env lean -j1 -o .lake/build/lib/lean/RootAndDefects.olean RootAndDefects.lean
+          errors=0
+          for module in "${modules[@]}"; do
+            if ! lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean"; then errors=1; fi
+          done
+          test "$errors" = 0
           cat > AuditW402.lean <<'LEAN'
           import RootAndDefects
+          import CycleWitness
           #print axioms W402.mark_two
           #print axioms W402.missing_neighbor
           #print axioms W402.grow_one
           #print axioms W402.root_star
           #print axioms W402.classify_vertex
+          #print axioms W402.second_step_bound
+          #print axioms W402.weighted_degree_sum
+          #print axioms W402.small_orders_have_square
           LEAN
           lake env lean -j1 AuditW402.lean
