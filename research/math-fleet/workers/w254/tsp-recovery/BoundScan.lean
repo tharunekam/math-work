@@ -87,10 +87,10 @@ private theorem bound_row (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ)
   let t := follow tour (inputWeight n w) o limit finishPCs v
   have hsize := (hv.natReg 0 (by decide) (by decide)).trans size
   have hu := (hv.natReg 2 (by decide) (by decide)).trans unit
-  have lastBranch : v.natReg 0 ≤ v.natReg 8 := by rw [hsize,hv.col]
+  have lastBranch : v.natReg 0 ≤ v.natReg 8 := by simpa only [hsize,hv.col] using Nat.le_refl n
   have finishStep : W254.Exec (program tour) (inputWeight n w) o limit 3 v t :=
     follow_sound tour _ o limit finishPCs v (by decide) (by
-      simp [finishPCs,aligned,advance,Function.update,hv.pc,lastBranch])
+      simp [finishPCs,aligned,advance,hv.pc,lastBranch])
   refine ⟨t,?_,?_⟩
   · have eq : 2+6*n+3=5+6*n := by omega
     exact eq ▸ (beginStep.trans cs).trans finishStep
@@ -143,12 +143,12 @@ theorem bound_scan (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeOr
   let finishPCs : List Nat := [27,37,38]
   let t := follow tour (inputWeight n w) o limit finishPCs v
   have hsize := (hv.natReg 0 (by decide) (by decide)).trans size
-  have lastBranch : v.natReg 0 ≤ v.natReg 7 := by rw [hsize,hv.row]
+  have lastBranch : v.natReg 0 ≤ v.natReg 7 := by simpa only [hsize,hv.row] using Nat.le_refl n
   have h₁ := (hv.realReg 1 (by decide) (by decide) (by decide)).trans one
   have h₃ := (hv.realReg 2 (by decide) (by decide) (by decide)).trans three
   have finishStep : W254.Exec (program tour) (inputWeight n w) o limit 3 v t :=
     follow_sound tour _ o limit finishPCs v (by decide) (by
-      simp [finishPCs,aligned,advance,Function.update,hv.pc,lastBranch])
+      simp [finishPCs,aligned,advance,hv.pc,lastBranch])
   refine ⟨t,?_,⟨?_,?_,?_⟩,?_,?_,?_⟩
   · have eq : 1+n*(5+6*n)+3=n*(5+6*n)+4 := by omega
     exact eq ▸ (beginStep.trans rs).trans finishStep
