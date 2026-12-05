@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "w28-interactive-20261205t1605z",
-  "updated_at": "2026-12-05T23:10:41Z",
+  "updated_at": "2026-12-05T23:54:11Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -58,7 +58,7 @@
       "artifact": 15956242353
     }
   },
-  "next_action": "Run the repaired seven-source native checker, continue the rational short-successor averaged prime estimate, and track existing MO submissions through their original publisher.",
+  "next_action": "Inspect the repaired seven-source native checks, continue the early-prime conditional denominator estimate and averaged rational successor-prime bound, and track the existing MO259626 publisher and MO474969 admission.",
   "claim_policy": "Current explicit user allocation uses next unused wNN branch, with exact target ownership separately fenced. Other workers' branches and active claims remain untouched.",
   "completed_reconciliation": {
     "oeis-a101406.R1.H1": "99153112608ca65fb0fdb48744200525116405f3",
@@ -295,7 +295,8 @@
     "Fixed-support arbitrary rank, growing positive defects: with M=max exponents and B*=product outside two chosen coordinates, actual raw weight 1/[k log²(2N/k)] is summable for B*≤M^γ and 1≤k≤exp(M^κ) when κ+14γ/9<1/3 (or any polynomial k with γ<3/14). Prefix argument explicitly deletes p|k; no squarefreeness assumption. Paper proof pending independent review.",
     "Signed growing defects on fixed support: Q(K) shell cancellation in whole-box packing yields per-k O(J^(5/3) B^(11/9) log^(d−1)J), from B^(14/9). Both signs at 3/4 (or nonsquarefree reduced denominator), convergence for κ+11γ/9<1/3. Paper proof pending independent review.",
     "The complete defect-one family with 5 dividing 4φ(m) and at most three distinct prime factors of 4φ(m) is empty. The exact Euler-product certificate covers all three exponents and all third primes. Independent rational arithmetic and logical review passed.",
-    "All genuine unit-defect solutions with 17 dividing N=4φ(m)=3m+1 require at least four distinct prime factors of N. The residual {2,7,17} case has 0 feasible exponent cells after all 320 rational interval tests. Reproduced independently without discrete logarithms."
+    "All genuine unit-defect solutions with 17 dividing N=4φ(m)=3m+1 require at least four distinct prime factors of N. The residual {2,7,17} case has 0 feasible exponent cells after all 320 rational interval tests. Reproduced independently without discrete logarithms.",
+    "Negative-power successor shells at a rational derivative centre have an exact conditional many-mark mass. Their leading continuum mass agrees, and a weighted discrepancy is confined to finitely-low mark sectors. Simultaneous ordered denominator lower bounds and a conditional early-factor lower mean are derived on paper. A matching upper estimate remains open."
   ],
   "pending_child": null,
   "continuation": {
@@ -504,8 +505,9 @@
       {
         "run": 47541770174,
         "scope": "Independent guard on witnesses, rank-two restrictions and analytic contraction.",
-        "status": "queued",
-        "job": 145772496730
+        "status": "infrastructure_failure",
+        "job": 145772496730,
+        "replacement": 47578720674
       },
       {
         "run": 47551934029,
@@ -516,14 +518,16 @@
       {
         "run": 47554314632,
         "scope": "Guarded rank-gap, companion, localized-limit and Bernoulli prime-odds identity",
-        "status": "queued",
-        "source_commit": "4e0936e5b6213103c2e35761d3a22394b8249367"
+        "status": "source_errors_repaired",
+        "source_commit": "4e0936e5b6213103c2e35761d3a22394b8249367",
+        "replacement": 47578649809
       },
       {
         "run": 47554809218,
         "scope": "Exact sharp minimax over every real centre at k=6 with seven primes",
-        "status": "queued",
-        "source_commit": "036419016acccec75bb137554337c21bbc0c3672"
+        "status": "source_errors_repaired",
+        "source_commit": "036419016acccec75bb137554337c21bbc0c3672",
+        "replacement": 47578720674
       },
       {
         "run": 47559214755,
@@ -663,9 +667,11 @@
       "signed_last_direct_utc": "2026-12-05T19:03:28Z",
       "short_bundle": "runs/20261204T1907Z-mo259626/publication/short-cb151dc4",
       "short_bundle_sha256": "5ef8c580e7e1d525c4b9c1a53e0455f7dd42245f7c1f0d039f4a4c1283882fe7",
-      "short_native_bundle_replay": "pending",
+      "short_native_bundle_replay": "accepted at 2026-12-05T20:53:03Z",
       "short_checker_run": 47556742771,
-      "canonical_original_checker_run": 47555537894
+      "canonical_original_checker_run": 47555537894,
+      "short_checker_status": "success at 2026-12-05T23:07:49Z",
+      "canonical_original_checker_status": "success at 2026-12-05T22:43:25Z"
     },
     "affine_obstruction": {
       "paper": "runs/20261205T1649Z-derivative-gauge/two-prime-affine-obstruction.md",
@@ -869,7 +875,10 @@
       "claim_commit": "81e840672e5624ebea16e11aafd32cf2019e29c5",
       "operations_commit": "a9f356a5309da78f26a827ac5102b316d7915402",
       "status": "IN_PROGRESS",
-      "official_checked": false
+      "official_checked": false,
+      "checkpoint": "0b04752997761f77388349d17e76ebc0e2fc4b1e",
+      "finite_construction_unshifted_through": 119,
+      "full_root_proved": false
     },
     "native_auxiliary_retry": {
       "run": 47578720674,
@@ -911,6 +920,16 @@
       "raw_linux_verdict_recovered": false,
       "native_literal_accepted_verdict": "runs/20261205T2053Z-mo259626-short/verdict.json",
       "upstream_merged": false
+    },
+    "negative_power_successors": {
+      "path": "runs/20261205T1649Z-derivative-gauge/negative-power-successor-shells.md",
+      "sha256": "92639a0b91f7d416d2be49aeb9cf6c0d143e5a58f0ce4327501588403f9f74ec",
+      "kind": "paper",
+      "formal_lean_status": "unformalized",
+      "root_verdict": null,
+      "scope": "Necessary signed successor-shell constants and the matching many-prime continuum. The rational positive-derivative contradiction remains open.",
+      "review": "Root reviewed the finite identities, leading constants, terminal-sector scope and stated remaining small-mark obstruction. The analytic argument depends on the archived paper tangent and smoothing lemmas.",
+      "remaining": "Bound the conditional early-prime denominator sector, or control the aggregated short-interval prime excess."
     }
   }
 }
