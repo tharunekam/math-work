@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 9ee7cb540826961aa1402fcd80f46a0644f80ea9
+          ref: 3a7c3f184f1b42d23b501f5c47b042e734dd6ead
           persist-credentials: false
           path: work
           sparse-checkout-cone-mode: false
@@ -37,7 +37,7 @@ jobs:
           root="$PWD"
           mkdir results
           git -C work rev-parse HEAD | tee results/work.sha
-          test "$(git -C work rev-parse HEAD)" = 9ee7cb540826961aa1402fcd80f46a0644f80ea9
+          test "$(git -C work rev-parse HEAD)" = 3a7c3f184f1b42d23b501f5c47b042e734dd6ead
           test "$(git -C upstream rev-parse HEAD)" = 1a6e8d6854414ca4d7e83180524c68d3c143bbcf
           test "$(git -C upstream rev-parse HEAD:statements/mo-270482.lean)" = 21affd4c5117ef605fa333e630a47c90f37c15d9
           src="$root/work/research/math-fleet/workers/w249/lemmas"
