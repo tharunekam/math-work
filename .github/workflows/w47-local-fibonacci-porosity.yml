@@ -1,0 +1,78 @@
+name: W47 local Fibonacci porosity and parity gaps
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-local-fibonacci-porosity.yml
+      - research/math-fleet/workers/w47/runs/a154258/porous-shifts/*.lean
+      - research/math-fleet/workers/w47/runs/a154258/porous-shifts/check.sh
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/porous-shifts
+      - name: Check four pure arithmetic modules with the pinned Lean kernel
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          d="$GITHUB_WORKSPACE/research/math-fleet/workers/w47/runs/a154258/porous-shifts"
+          echo '#### Pure kernel checker' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~text' >> "$GITHUB_STEP_SUMMARY"
+          result=0
+          bash "$d/check.sh" "$d" core > "$RUNNER_TEMP/porosity-core.log" 2>&1 || result=$?
+          cat "$RUNNER_TEMP/porosity-core.log" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "checker_exit=$result" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          exit "$result"
+  mathlib:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/porous-shifts
+            research/math-fleet/workers/w47/runs/a154258/index-obstructions
+            research/math-fleet/workers/w47/runs/a154258/odd-index-gaps
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Obtain the official Lean and Mathlib revisions
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check both parity-gap files and the exact Nat.fib interval theorem
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          d="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/porous-shifts"
+          code=0
+          for mode in parity exact; do
+            echo "#### $mode checker" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~text' >> "$GITHUB_STEP_SUMMARY"
+            result=0
+            lake env bash "$d/check.sh" "$d" "$mode" > "$RUNNER_TEMP/porosity-$mode.log" 2>&1 || result=$?
+            cat "$RUNNER_TEMP/porosity-$mode.log" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "checker_exit=$result" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+            if [[ $result != 0 ]]; then code=1; fi
+          done
+          exit "$code"
