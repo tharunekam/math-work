@@ -45,20 +45,21 @@ const j=t+2,low=(wanted+first-1n)/first;phi[j]=[low,0n,j<J?phi[j+1]:0n].reduce((
 if(first*phi[j]<wanted)throw Error('invalid dual');}
 phi[1]=phi[2];const tot=w*phi.slice(1).reduce((a,b)=>a+b,0n),K=BigInt(k),dup=K*(K-1n)*(K-2n)/6n*phi[1];
 const gn=2n*(tot+dup),gd=h*h*scale;return {gn,gd,constant:Number(gn*BigInt(radius)*1000000n/gd)/1e6,phi,tot,dup,w,scale};}
-function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100) {
+function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100,alphaNumer=6,alphaDenom=5,tailPower=3,beta=2) {
  const N=BigInt(n),h=BigInt(radius)**3n,H=exactNumber(h),K=BigInt(M),g=BigInt(grid);
  const cap=10n**16n,ranks=[];
+ const P=BigInt(alphaNumer),Q=BigInt(alphaDenom),Z=BigInt(beta),V=BigInt(tailPower)*Q;
  for(let prev=0n;prev<N;){
    let r=(g+1n)*prev/g;
    if(r<=prev)r=prev+1n;if(r>N)r=N;
-   const num=cap**5n*K**6n*(N-r)**15n,den=r**6n*N**15n;
-   const lambda=num>=den*cap**5n?cap:iroot(num/den,5);
+   const num=cap**Q*K**P*(N-r)**V,den=r**P*N**V;
+   const lambda=num>=den*cap**Q?cap:iroot(num/den,alphaDenom);
    let lo=0n,hi=N;
    while(lo<hi){const mid=(lo+hi+1n)/2n;
-     if(100n*lambda*(2n*N*mid-mid**2n)<=BigInt(rowLimit)*cap*N**2n)lo=mid;else hi=mid-1n;
+     if(100n*lambda*(Z*N**(Z-1n)*mid-mid**Z)<=(Z-1n)*BigInt(rowLimit)*cap*N**Z)lo=mid;else hi=mid-1n;
    }
-   ranks.push({c:exactNumber(r-prev),r:exactNumber(r),square:r*r,cube:exactNumber(r**3n),
-               cut:exactNumber(lo),weightedCut:lambda*lo**2n,lambda});prev=r;
+   ranks.push({c:exactNumber(r-prev),r:exactNumber(r),power:r**Z,cube:exactNumber(r**3n),
+               cut:exactNumber(lo),weightedCut:lambda*lo**Z,lambda});prev=r;
  }
  const ends=[h/16n];
  while(ends.at(-1)<2n*N**3n+h)ends.push(((g+1n)*ends.at(-1)+g-1n)/g);
@@ -73,8 +74,8 @@ function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100) {
      if(!Number.isSafeInteger(z))throw Error('unsafe endpoint');
      while(E[l]<=base)l++;while(E[r]<z)r++;
      const mult=BigInt(a.c*b.c*(i===j?1:2));pairs+=mult;
-     const x=b.r<=a.cut?a.lambda:a.weightedCut/b.square;
-     const y=a.r<=b.cut?b.lambda:b.weightedCut/a.square;
+     const x=b.r<=a.cut?a.lambda:a.weightedCut/b.power;
+     const y=a.r<=b.cut?b.lambda:b.weightedCut/a.power;
      const v=numeratorSquareRoot((x+y)/2n),vsq=v*v,mass=mult*v;
      rowEnergy[i]+=BigInt(b.c)*vsq;if(i!==j)rowEnergy[j]+=BigInt(a.c)*vsq;
      modelMass+=mass;
@@ -110,7 +111,7 @@ function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100) {
  const den=h*bound.gapDen;
  const U=2n*total*den+2n*N*total*bound.gapDen+excess*bound.gapNum*h;
  const lhs=lower*den,rhs=h*h*U;
- return {n,M,radius,k,grid,m,extra,rowLimit,oldGapExcess:excess,ranks:ranks.length,buckets:E.length,pools:stack.length,
+ return {n,M,radius,k,grid,m,extra,rowLimit,alphaNumer,alphaDenom,tailPower,beta,oldGapExcess:excess,ranks:ranks.length,buckets:E.length,pools:stack.length,
    pairCount:pairs,vertexCharge:total,assignedMass:sumMass,lowerTimesHSquared:lower,
    gapNumerator:bound.gapNum,gapDenominator:bound.gapDen,
    anchorComparisonNumerator:bound.high,anchorComparisonDenominator:bound.low,
@@ -118,6 +119,7 @@ function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100) {
    upperNumerator:U,upperDenominator:den,strict:lhs>rhs,marginPPM:(lhs-rhs)*1000000n/rhs};
 }
 
-const results=[exact(115000,1900,875,780,500),exact(87500,1125,600,490,850,2048,4,55)];
+const results=[exact(115000,1900,875,780,500),exact(87500,1125,600,490,850,2048,4,55),
+  exact(80000,675,510,414,950,2048,4,40,21,20,4,4)];
 if(!results.every(r=>r.strict))throw Error('no positive separation');
 console.log(JSON.stringify(results,(_key,v)=>typeof v==='bigint'?String(v):v,2));
