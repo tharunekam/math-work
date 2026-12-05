@@ -29,10 +29,11 @@ private theorem differentiable_occupations (s nu n k i r : ℕ) (e : ℂ → ℕ
     (he : ∀ a, DifferentiableAt ℂ (fun z => e z a) 0) :
     DifferentiableAt ℂ (fun z => occupations s nu (price n k i z) (e z) r) 0 := by
   unfold occupations
-  apply differentiable_descend nu (price n k i) e _ _ he
-  · simp only [price, div_eq_mul_inv]
+  have hp : DifferentiableAt ℂ (price n k i) 0 := by
+    change DifferentiableAt ℂ (fun z : ℂ => z / ((n-k+i : ℕ) : ℂ)) 0
+    simp only [div_eq_mul_inv]
     fun_prop
-  · simp [price]
+  exact differentiable_descend nu (price n k i) e hp (by simp [price]) he (s-r) r
 
 theorem differentiable_stages (m n k i r : ℕ) :
     DifferentiableAt ℂ (fun z => stages m n k z i r) 0 := by
@@ -48,10 +49,7 @@ theorem differentiable_stages (m n k i r : ℕ) :
 private theorem differentiable_sum (f : ℕ → ℂ → ℂ)
     (hf : ∀ r, DifferentiableAt ℂ (f r) 0) (n : ℕ) :
     DifferentiableAt ℂ (fun z => ∑ r ∈ Finset.range n, f r z) 0 := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    simpa only [Finset.sum_range_succ] using ih.add (hf n)
+  exact DifferentiableAt.fun_sum (u := Finset.range n) (A := f) (fun r _ => hf r)
 
 /-- Every component of the finite occupation construction is regular at zero, including
 the terminal stage and all indices outside the occupied triangle. -/
