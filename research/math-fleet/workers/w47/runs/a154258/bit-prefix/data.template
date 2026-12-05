@@ -1,0 +1,26 @@
+module
+
+prelude
+public import BitSieveData
+
+@[expose] public section
+
+namespace A154258.Bits.CertLIMIT
+
+def P : Nat := BIT_LITERAL
+def rows : List (Nat × Nat × Nat) := [ROWS]
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+
+theorem checked_factors :
+    (List.range CUTOFF).all (factorTest P LIMIT) = true := by decide +kernel
+
+theorem checked_cover :
+    ((shiftedUnion P (rows.map Prod.fst) ||| (2^5-1)) &&& (2^(LIMIT+1)-1))
+      = 2^(LIMIT+1)-1 := by decide +kernel
+
+end A154258.Bits.CertLIMIT
+
+#print axioms A154258.Bits.CertLIMIT.checked_cover
+#print axioms A154258.Bits.CertLIMIT.checked_factors

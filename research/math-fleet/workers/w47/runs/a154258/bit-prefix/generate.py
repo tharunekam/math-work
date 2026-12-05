@@ -59,12 +59,16 @@ def main():
     args=parser.parse_args()
     assert 10<=args.limit<=2000000
     bits,rows,cutoff=make(args.limit)
+    data=Path(__file__).with_name("data.template").read_text()
     source=Path(__file__).with_name("certificate.template").read_text()
+    data=data.replace("LIMIT",str(args.limit)).replace("CUTOFF",str(cutoff))
     source=source.replace("LIMIT",str(args.limit)).replace("CUTOFF",str(cutoff))
-    source=source.replace("BIT_LITERAL",hex(bits)).replace("ROWS",", ".join(f"({u},{s},{t})" for u,s,t in rows))
+    data=data.replace("BIT_LITERAL",hex(bits)).replace("ROWS",", ".join(f"({u},{s},{t})" for u,s,t in rows))
     args.out.write_text(source)
+    args.out.with_name(f"BitData{args.limit}.lean").write_text(data)
     print(json.dumps(dict(lower=5,upper=args.limit,inputs=args.limit-4,odd_prime_bits=bits.bit_count(),
                           distinct_shifts=len(rows),checked_trial_divisors=cutoff-2,uncovered=0,
+                          data_sha256=hashlib.sha256(data.encode()).hexdigest(),
                           lean_sha256=hashlib.sha256(source.encode()).hexdigest())))
 
 

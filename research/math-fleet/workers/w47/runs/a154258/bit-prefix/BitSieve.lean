@@ -1,19 +1,12 @@
 module
 
-public import ShiftBits
-public import PeriodicMask
+public import BitSieveData
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.Nat.Fib.Basic
 
 @[expose] public section
 
 namespace A154258.Bits
-
-/-- For this divisor, only its own position may belong to both the prime and divisor masks. -/
-def factorTest (P B q : Nat) : Bool :=
-  if q < 2 then true else
-    let k := B.log2 + 1 - q.log2
-    decide (B < q * 2^k ∧ ((P &&& PrimeMask.mask q k) ||| 2^q) = 2^q)
 
 /-- Each marked position is an odd prime given the finite divisor tests. -/
 theorem oddPrime_of_checked {P B qs p : Nat}
