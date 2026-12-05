@@ -6,7 +6,7 @@ For even `a,b≥4`, there is a square-free graph on `Q_n`, `n=a+b`, with degree 
  v=\frac{b(a-4)}{4\binom{n}{2}}.
 \]
 
-At **every** vertex its incident edges maximize cardinality among all square-free replacements of that star. Among equal-cardinality replacements they minimize the number of vacant squares. Every full coordinate direction also maximizes cardinality with the other directions fixed. Taking `a=b→∞` gives edge density `1/2+1/n` and vacancy tending to `1/8`.
+At **every** vertex its incident edges are the unique cardinality maximizer among all square-free replacements of that star. Consequently no nondecreasing sequence of single-star moves can leave this graph. Every full coordinate direction also maximizes cardinality with the other directions fixed. Taking `a=b→∞` gives edge density `1/2+1/n` and vacancy tending to `1/8`.
 
 ## Base rows and one additional perfect matching
 
@@ -26,7 +26,7 @@ Each added `A` edge covers exactly `b/2` original empty squares, one per base-mi
 
 Freeze a star. Two candidate axes conflict if their two opposite sides in their common square are both present. Already in the base graph, the base-missing `A` axes form a clique in this conflict graph: at most one direction per pair is missing, and every other pair flips its two row values. The same holds for the base-missing `B` axes. Every base-present `A` axis conflicts with every base-missing `B` axis by the cross-block derivative rule. Further additions only enlarge the conflict graph.
 
-A feasible star that includes a base-missing `B` axis contains no base-present `A` axis. Its size is at most `b/2+2`, strictly below `n/2+1` since `a≥4`. Every other feasible star contains at most the `n/2` base-present axes plus one base-missing `A` axis. The construction attains that maximum. Any equal-size replacement preserves the base graph at every edge and uses the same number of additions. Each additional `A` edge can cover at most `b/2` of the original vacancies. The constructed matching attains that bound without overlap. Thus even a tie for star cardinality cannot reduce vacancy.
+A feasible star that includes a base-missing `B` axis contains no base-present `A` axis. Its size is at most `b/2+2`, strictly below `n/2+1` since `a≥4`. Every other feasible star contains at most the `n/2` base-present axes plus one base-missing `A` axis. The construction attains that maximum. Any equal-size replacement preserves the base graph at every edge and uses the same number of additions. Each additional `A` edge can cover at most `b/2` of the original vacancies. The constructed matching attains that bound without overlap. Thus even a tie for star cardinality cannot reduce vacancy. In fact a nontrivial tie is impossible. The replacement preserves the base graph, so the bound `n/2+1` applies at every vertex after the move. Each other endpoint of a newly added edge already had degree `n/2+1` and has only one edge in the changed star. An addition would exceed its degree cap.
 
 For a full direction `i`, its sites are the edges with lower endpoint `x_i=0`. Connect two sites across `k≠i` when both parallel `k` edges are present. The selected `i` sites form an independent set. An injection from absent sites to adjacent selected sites defines a matching covering all absent sites, which proves maximum cardinality.
 

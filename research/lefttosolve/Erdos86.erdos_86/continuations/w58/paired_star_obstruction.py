@@ -64,7 +64,8 @@ def star_optimum(n, x, graph):
         vacancies[s]=vacancies[prev]+(vacant[i]&prev).bit_count()
     old=(graph[x].bit_count(),-vacancies[full^graph[x]])
     best=max((s.bit_count(),-vacancies[full^s]) for s in range(1<<n) if feasible[s])
-    return old,best
+    ties = sum(1 for s in range(1<<n) if feasible[s] and s.bit_count()==best[0])
+    return old,best,ties
 
 
 def check(a,b,all_stars):
@@ -78,11 +79,12 @@ def check(a,b,all_stars):
     assert last[0]==(a-4)*b*(1<<(n-4)) and not last[4]
     if all_stars:
         for x in range(1<<n):
-            old,best=star_optimum(n,x,graph)
-            assert old==best
+            old,best,ties=star_optimum(n,x,graph)
+            assert old==best and ties==1
     return {'A':a,'B':b,'base_face_counts':first,'final_face_counts':last,
             'matched_absent_sites_by_axis':check_axes(a,b,base,graph,matches),
-            'direct_lexicographic_star_patterns_checked':(1<<(2*n)) if all_stars else 0}
+            'direct_lexicographic_star_patterns_checked':(1<<(2*n)) if all_stars else 0,
+            'unique_star_maxima_verified':(1<<n) if all_stars else 0}
 
 
 if __name__=='__main__':
