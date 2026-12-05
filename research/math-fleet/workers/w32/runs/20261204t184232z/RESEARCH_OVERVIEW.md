@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-05T00:01:12Z.
+Updated: 2026-12-05T00:03:00Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -218,6 +218,10 @@ Four new Lean declarations under check convert a finite periodic covering of rep
 ## Integrated sieve and upstream classical estimate
 
 The complete direct sublinear sieve candidate now includes the prime-square divisibility predicate, the product of local residue capacities, divergence of reciprocal primes in the class 3 mod 4, and the transfer to F(n)=o(n). Run 26 stopped before the compiler because a documentation comment used a word reserved by the source checker. The revised source describes the same quotient/remainder count and the same checker is being applied to the complete 313-declaration sieve candidate. Upstream already has a stronger classical grid upper bound, credited to Javi Soto, at canonical commit `108b117b9cbc88fc4c76dbcf7fcb56b7370989c3`, file `proofs/Erdos661.erdos_661.variants.grid_upper_bound.lean`. The new positive target applies that counting estimate to highly unequal arithmetic masks and studies how close their sizes can be. The [varying quadratic base argument](audit/varying-quadratic-two-digit-obstruction.md) is recorded as an ordinary proof pending review of its remaining sieve details.
+
+## Positive construction for prescribed unequal sizes
+
+The `research/unequal-modules` directory now contains complete candidate Lean sections for the norm-zero residue count over split primes and their products, growth of the population ratio, and actual disjoint planar tilings with H·T² versus T² points. Their distance count is bounded by the represented numbers up to 2MT². Here H+1 is the number of norm-zero residue pairs modulo M. The analytic counting code is adapted from the credited upstream grid result, with its Apache license and notice. These sections await a combined compiler receipt.
 
 ## Remaining research paths
 
