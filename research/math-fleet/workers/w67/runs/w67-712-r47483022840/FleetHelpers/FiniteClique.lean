@@ -12,7 +12,8 @@ theorem cliqueExtremalNumber_le_choose_sub_one {n r k : ℕ} (hk : k ≤ n) :
   unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
   apply Finset.sup_le
   intro H hH
-  obtain ⟨hH, hfree⟩ := Finset.mem_filter.mp hH
+  simp only [Finset.mem_filter] at hH
+  obtain ⟨hH, hfree⟩ := hH
   have hk' : k ≤ (Finset.univ : Finset (Fin n)).card := by simpa using hk
   obtain ⟨S, hS, hcard⟩ := Finset.exists_subset_card_eq hk'
   have hproper : H ⊂ (Finset.univ : Finset (Fin n)).powersetCard r := by
@@ -45,8 +46,8 @@ theorem cliqueExtremalNumber_on_clique_size (k r : ℕ) :
       _ ≤ Hypergraph.cliqueExtremalNumber k r k := by
         unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
         apply Finset.le_sup
-        exact Finset.mem_filter.mpr
-          ⟨Finset.mem_powerset.mpr (Finset.erase_subset e E), hfree⟩
+        simp only [Finset.mem_filter]
+        exact ⟨Finset.mem_powerset.mpr (Finset.erase_subset e E), hfree⟩
   · simp [Nat.choose_eq_zero_of_lt (show k < r by omega)]
 
 /-- With fewer than `k` vertices, the complete family is admissible. -/
@@ -62,14 +63,16 @@ theorem cliqueExtremalNumber_of_lt {n r k : ℕ} (hn : n < k) :
   · unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
     apply Finset.sup_le
     intro H hH
-    have hsub := Finset.mem_powerset.mp (Finset.mem_filter.mp hH).1
+    simp only [Finset.mem_filter] at hH
+    have hsub := Finset.mem_powerset.mp hH.1
     simpa using Finset.card_le_card hsub
   · calc
       n.choose r = E.card := by simp [E]
       _ ≤ Hypergraph.cliqueExtremalNumber n r k := by
         unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
         apply Finset.le_sup
-        exact Finset.mem_filter.mpr ⟨Finset.mem_powerset_self E, hfree⟩
+        simp only [Finset.mem_filter]
+        exact ⟨Finset.mem_powerset_self E, hfree⟩
 
 /-- A single edge already forms a complete hypergraph of its own uniformity. -/
 theorem cliqueExtremalNumber_uniformity_eq_clique_size (n k : ℕ) :
@@ -79,7 +82,8 @@ theorem cliqueExtremalNumber_uniformity_eq_clique_size (n k : ℕ) :
   unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
   apply Finset.sup_le
   intro H hH
-  obtain ⟨hH, hfree⟩ := Finset.mem_filter.mp hH
+  simp only [Finset.mem_filter] at hH
+  obtain ⟨hH, hfree⟩ := hH
   have hEmpty : H = ∅ := by
     apply Finset.eq_empty_of_forall_notMem
     intro e he
@@ -155,10 +159,11 @@ theorem pow_le_cliqueExtremalNumber_mul {r k : ℕ} (m : ℕ)
     obtain ⟨f, _, rfl⟩ := Finset.mem_map.mp he
     exact edge_color f
   calc
-    m ^ r = H.card := by simp [H, Fintype.card_fun]
+    m ^ r = H.card := by simp [H]
     _ ≤ Hypergraph.cliqueExtremalNumber (r * m) r k := by
       unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
       apply Finset.le_sup
-      exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hsub, hfree⟩
+      simp only [Finset.mem_filter]
+      exact ⟨Finset.mem_powerset.mpr hsub, hfree⟩
 
 end FleetHelpers

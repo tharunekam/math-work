@@ -128,7 +128,9 @@ theorem card_le_extremal_of_equiv {V : Type*} [Fintype V] [DecidableEq V] {n k r
     H.card = G.card := (card_image_of_injective H inj).symm
     _ ≤ Hypergraph.cliqueExtremalNumber n r k := by
       unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
-      exact Finset.le_sup (f := Finset.card) (mem_filter.mpr ⟨mem_powerset.mpr hG, hfree⟩)
+      exact Finset.le_sup (f := Finset.card)
+        ((@Finset.mem_filter _ _ (fun _ ↦ Classical.propDecidable _) _ _).mpr
+          ⟨mem_powerset.mpr hG, hfree⟩)
 
 /-- Every finite admissible family yields a lower bound on every multiple of its order. -/
 theorem balanced_count_le_extremal {m r k : ℕ} (H : Finset (Finset (Fin m)))

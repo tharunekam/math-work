@@ -28,7 +28,8 @@ theorem extremal_le_choose (n r k : ℕ) : Hypergraph.cliqueExtremalNumber n r k
   unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
   apply Finset.sup_le
   intro H hH
-  have hsub := mem_powerset.mp (mem_filter.mp hH).1
+  simp only [mem_filter] at hH
+  have hsub := mem_powerset.mp hH.1
   simpa using card_le_card hsub
 
 /-- A finite upper estimate differs from the Turán density by at most choose(r,2)/m.

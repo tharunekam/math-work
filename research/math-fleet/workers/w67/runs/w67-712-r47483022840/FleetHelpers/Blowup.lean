@@ -13,6 +13,7 @@ noncomputable def liftFamily [Fintype V] (f : V → W) (H : Finset (Finset W)) (
   classical
   exact (univ.powersetCard r).filter fun e => Set.InjOn f (e : Set V) ∧ e.image f ∈ H
 
+omit [DecidableEq W] in
 /-- Every pair in a clique lies in one of its r-edges if 2 ≤ r ≤ k. -/
 theorem injOn_clique_of_injOn_edges {f : V → W} {H : Finset (Finset V)}
     {r : ℕ} {S : Finset V} (hr : 2 ≤ r) (hk : r ≤ S.card)

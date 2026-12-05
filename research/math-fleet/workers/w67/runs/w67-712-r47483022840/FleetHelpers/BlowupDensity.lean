@@ -16,13 +16,13 @@ theorem exists_cliqueExtremalNumber_family (m : ℕ) {r k : ℕ} (hrk : r ≤ k)
   let P := fun H : Finset (Finset (Fin m)) ↦ ¬ H.ContainsCompleteHypergraph r k
   let A := @Finset.filter _ P (fun H ↦ Classical.propDecidable (P H)) E.powerset
   have hempty : (∅ : Finset (Finset (Fin m))) ∈ A := by
-    apply Finset.mem_filter.mpr
+    apply (@Finset.mem_filter _ _ (fun _ ↦ Classical.propDecidable _) _ _).mpr
     refine ⟨Finset.mem_powerset.mpr (Finset.empty_subset _), ?_⟩
     rintro ⟨S, hS, hcover⟩
     obtain ⟨e, he⟩ := Finset.powersetCard_nonempty.mpr (show r ≤ S.card by omega)
     exact Finset.notMem_empty e (hcover he)
   obtain ⟨H, hHA, hmax⟩ := Finset.exists_mem_eq_sup A ⟨∅, hempty⟩ Finset.card
-  obtain ⟨hsub, hfree⟩ := Finset.mem_filter.mp hHA
+  obtain ⟨hsub, hfree⟩ := (@Finset.mem_filter _ _ (fun _ ↦ Classical.propDecidable _) _ _).mp hHA
   refine ⟨H, ?_, hfree, hmax.symm⟩
   intro e he
   exact (Finset.mem_powersetCard.mp ((Finset.mem_powerset.mp hsub) he)).2

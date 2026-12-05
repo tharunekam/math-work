@@ -18,7 +18,7 @@ theorem cliqueExtremalNumber_one_more_le {k r : ℕ} (hr : r ≤ k) :
   unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
   apply Finset.sup_le
   intro H hH
-  obtain ⟨hH, hfree⟩ := Finset.mem_filter.mp hH
+  obtain ⟨hH, hfree⟩ := (@Finset.mem_filter _ _ (fun _ ↦ Classical.propDecidable _) _ _).mp hH
   have hsub : H ⊆ E := Finset.mem_powerset.mp hH
   let M := E \ H
   have hmiss (v : Fin (k + 1)) : ∃ e ∈ M, v ∉ e := by
@@ -113,7 +113,7 @@ theorem cliqueExtremalNumber_one_more {k r : ℕ} (hr : r ≤ k) :
     · exact fun _ hx ↦ (Finset.mem_sdiff.mp hx).1
     · change (U \ D i).card = r
       rw [Finset.card_sdiff_of_subset (Finset.subset_univ (D i)), hD]
-      simp only [U, Finset.card_fin]
+      simp only [Finset.card_fin]
       dsimp [d]
       omega
   let M := Finset.univ.image edge
@@ -128,7 +128,7 @@ theorem cliqueExtremalNumber_one_more {k r : ℕ} (hr : r ≤ k) :
     rintro ⟨S, hS, hall⟩
     have hone : (U \ S).card = 1 := by
       rw [Finset.card_sdiff_of_subset (Finset.subset_univ S), hS]
-      simp [U]
+      simp
     obtain ⟨v, hv⟩ := Finset.card_eq_one.mp hone
     obtain ⟨i, hi⟩ := hcov v
     have hes : edge i ⊆ S := by
@@ -148,7 +148,7 @@ theorem cliqueExtremalNumber_one_more {k r : ℕ} (hr : r ≤ k) :
   have hle : H.card ≤ Hypergraph.cliqueExtremalNumber (k + 1) r k := by
     unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
     apply Finset.le_sup
-    exact Finset.mem_filter.mpr
+    exact (@Finset.mem_filter _ _ (fun _ ↦ Classical.propDecidable _) _ _).mpr
       ⟨Finset.mem_powerset.mpr (fun _ he ↦ (Finset.mem_sdiff.mp he).1), hfree⟩
   change (k + 1).choose r - q ≤ _
   omega
