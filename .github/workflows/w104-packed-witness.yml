@@ -4,9 +4,14 @@ on:
     branches: [research/math-fleet/w104]
     paths:
       - '.github/workflows/w104-packed-witness.yml'
-      - 'research/math-fleet/workers/w104/runs/gold-character/formal/**'
+      - 'research/math-fleet/workers/w104/runs/gold-character/formal/*.lean'
+      - 'research/math-fleet/workers/w104/runs/gold-character/formal/hosted.py'
+      - 'research/math-fleet/workers/w104/runs/gold-character/formal/base11/BaseEleven.lean'
 permissions:
   contents: read
+concurrency:
+  group: w104-packed-canonical
+  cancel-in-progress: false
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
