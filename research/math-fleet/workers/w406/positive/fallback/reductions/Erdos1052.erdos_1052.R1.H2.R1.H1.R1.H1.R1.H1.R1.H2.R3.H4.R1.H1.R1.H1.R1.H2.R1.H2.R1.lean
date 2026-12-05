@@ -218,8 +218,8 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
       · obtain rfl : l=44 := by omega
         exact step127 V
     · exact liftStep A (fun _ _ _ _ _ h => Or.inr (Or.inl h)) _ _ _ _ _ (sa _ _ _ _ _ h)
-    · exact liftStep B (fun _ _ _ _ _ h => Or.inr (Or.inr (Or.inl h))) _ _ _ _ _ _ (sb _ _ _ _ _ h)
-    · exact liftStep C (fun _ _ _ _ _ h => Or.inr (Or.inr (Or.inr (Or.inl h)))) _ _ _ _ _ _ (sc _ _ _ _ _ h)
-    · exact liftStep E (fun _ _ _ _ _ h => Or.inr (Or.inr (Or.inr (Or.inr h)))) _ _ _ _ _ _ (se _ _ _ _ _ h)
+    · exact liftStep B (fun _ _ _ _ _ h => Or.inr (Or.inr (Or.inl h))) _ _ _ _ _ (sb _ _ _ _ _ h)
+    · exact liftStep C (fun _ _ _ _ _ h => Or.inr (Or.inr (Or.inr (Or.inl h)))) _ _ _ _ _ (sc _ _ _ _ _ h)
+    · exact liftStep E (fun _ _ _ _ _ h => Or.inr (Or.inr (Or.inr (Or.inr h)))) _ _ _ _ _ (se _ _ _ _ _ h)
 
 end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1
