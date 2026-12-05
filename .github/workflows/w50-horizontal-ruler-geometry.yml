@@ -7,6 +7,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/UniquePlanarDistances.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/HorizontalPerturbation.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/HorizontalPerturbationBounds.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReciprocalSampling.lean
 permissions:
   contents: read
 jobs:
@@ -67,9 +68,9 @@ jobs:
           set -euo pipefail
           mkdir -p results formal/OMAStatements
           packet=research/math-fleet/workers/w50/runs/20261204-erdos132
-          cp fleet/"$packet"/finite/HorizontalRuler.lean fleet/"$packet"/finite/ReciprocalSampling.lean evidence/"$packet"/incidence/UniquePlanarDistances.lean evidence/"$packet"/incidence/HorizontalPerturbation.lean evidence/"$packet"/incidence/HorizontalPerturbationBounds.lean formal/
+          cp fleet/"$packet"/finite/HorizontalRuler.lean evidence/"$packet"/finite/ReciprocalSampling.lean evidence/"$packet"/incidence/UniquePlanarDistances.lean evidence/"$packet"/incidence/HorizontalPerturbation.lean evidence/"$packet"/incidence/HorizontalPerturbationBounds.lean formal/
           cp upstream/statements/erdos-132.lean formal/OMAStatements/S_erdos_132.lean
-          sha256sum upstream/statements/erdos-132.lean fleet/"$packet"/finite/HorizontalRuler.lean fleet/"$packet"/finite/ReciprocalSampling.lean evidence/"$packet"/incidence/UniquePlanarDistances.lean evidence/"$packet"/incidence/HorizontalPerturbation.lean evidence/"$packet"/incidence/HorizontalPerturbationBounds.lean | tee results/source-hashes.txt
+          sha256sum upstream/statements/erdos-132.lean fleet/"$packet"/finite/HorizontalRuler.lean evidence/"$packet"/finite/ReciprocalSampling.lean evidence/"$packet"/incidence/UniquePlanarDistances.lean evidence/"$packet"/incidence/HorizontalPerturbation.lean evidence/"$packet"/incidence/HorizontalPerturbationBounds.lean | tee results/source-hashes.txt
           for q in fleet upstream evidence formal; do git -C "$q" rev-parse HEAD; done | tee results/commits.txt
           cd formal
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"

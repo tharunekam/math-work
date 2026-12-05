@@ -48,7 +48,6 @@ groups = {
         "ThirteenCutCore",
         "ExtensionCensusGeometry",
         "HorizontalRuler",
-        "ReciprocalSampling",
         "RingPhase",
         "RingCrossCount",
         "RingChordSpectrum",
@@ -90,7 +89,8 @@ groups = {
         "FinitePaletteCensus",
         "SpectrumPacking",
         "EqualityPattern",
-        "ReindexedPattern"
+        "ReindexedPattern",
+        "ReciprocalSampling"
       ]
     ],
     [
