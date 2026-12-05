@@ -6,6 +6,10 @@ on:
       - ".github/workflows/w128-window-check.yml"
       - "research/math-fleet/workers/w128/WindowBound90.lean"
       - "research/math-fleet/workers/w128/verification/window/VerifiedWindow22.lean"
+      - "research/math-fleet/workers/w128/verification/window/CertifiedWindow90.lean"
+      - "research/math-fleet/workers/w128/cert/PackingCheck.lean"
+      - "research/math-fleet/workers/w128/cert/Certified24.lean"
+      - "research/math-fleet/workers/w128/cert/Certified30.lean"
       - "research/math-fleet/workers/w128/Verified18.lean"
       - "research/math-fleet/workers/w128/SpanBounds.lean"
       - "research/math-fleet/workers/w128/IntervalSearch.lean"
@@ -47,8 +51,11 @@ jobs:
           6066b642d33231eb77bc2e019f324bfe55d0a68ef4f9f44e88a8a1c6f47dce9f  IntervalSearch.lean
           f0a76c469740f89d6ea3cb03ddb043b1b86e77ded9164d5994c0f11a96e7b19c  SpanBounds.lean
           66494d0a3dbb95186dd2891e52f3f08561ce4cc9bde04d29c4800c78c6cfb568  Verified18.lean
+          7cad0a8f52f27178ca0091a7691298eaaee6a87d239b634442128810f49f96a9  cert/PackingCheck.lean
+          1fe8cd10b1477837900c44b0b266b81561264fb950c8e817f094756c72362b6b  cert/Certified24.lean
+          6adc054d42ea77628988b220dfdb317cb5214bf2bac0b136054f17a8f28df219  cert/Certified30.lean
           DIGESTS
-          for file in IntervalSearch.lean SpanBounds.lean Verified18.lean WindowBound90.lean verification/window/VerifiedWindow22.lean; do
+          for file in IntervalSearch.lean SpanBounds.lean Verified18.lean WindowBound90.lean cert/PackingCheck.lean cert/Certified24.lean cert/Certified30.lean verification/window/CertifiedWindow90.lean verification/window/VerifiedWindow22.lean; do
             short=$(basename "$file" .lean)
             sha256sum "$file" >> "$results/sources.sha256"
             (cd "$(dirname "$file")" && lean +leanprover/lean4:v4.33.1 -j2 -o "$LEAN_PATH/$short.olean" "$short.lean") 2>&1 | tee "$results/$short.log"
@@ -59,7 +66,9 @@ jobs:
           python3 - <<'PY'
           import json, os, pathlib, re
           folder = pathlib.Path('results')
-          required = {'upper18', 'upper22', 'upper90_le55', 'upper90_le54', 'mask90_le54'}
+          required = {'upper18', 'upper22', 'upper90_le55', 'upper90_le54', 'mask90_le54',
+                      'Certified24.upper24', 'Certified30.upper30',
+                      'upper90_le54_three_blocks', 'upper90_le53', 'mask90_window_bounds'}
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           reports = {}
           for logfile in folder.glob('*.log'):
