@@ -14,6 +14,8 @@ import urllib.parse
 import urllib.request
 import zipfile
 
+import stock_checker as stock
+
 WORKER = 'research/math-fleet/workers/w113'
 REQUESTS = WORKER + '/release/clean-batches/requests/'
 PLAN = '509ee75afc661d35683ea84609a34730c63906fc'
@@ -25,7 +27,6 @@ PATH = re.compile(r'(proofs|reductions)/Erdos128\.erdos_128(?:\.[RH][1-9][0-9]*)
 PART = re.compile(r'part-[0-9]{3}')
 SHA = re.compile(r'[0-9a-f]{40}')
 SHA256 = re.compile(r'[0-9a-f]{64}')
-HASHED_TOOLS = ('tools/check.sh','tools/lint.py','tools/oma_audit.lean','tools/oma_stage.lean','data/catalog.json')
 
 
 def need(value, message):
@@ -120,7 +121,7 @@ def registration(m, batch, files, index_path):
     need(digest(raw)==m['index_sha256'], 'original index digest mismatch')
     idx=json.loads(raw)
     need(idx['registered_plan_commit']==PLAN and idx['batch']==batch, 'index differs from the registered plan')
-    need(idx['formal_conjectures']==FORMAL and SHA.fullmatch(idx['checker_base']), 'unpinned original checker')
+    need(SHA.fullmatch(idx['formal_conjectures']) and SHA.fullmatch(idx['checker_base']), 'unpinned original checker')
     source=idx['source_files']; archives=idx['original_artifacts']; package=idx['packet']
     need(set(source)==set(batch['paths']), 'index claims different targets')
     need(package['sha256']==m['packet_sha256'] and package['archive']==m['part']+'.tar.xz', 'different original packet')
@@ -264,14 +265,10 @@ def verify_fork(m, batch, files, checker_base, repo, live=False):
         need(key==expected,'prerequisite has not landed with registered bytes: '+p)
         parent_blobs[p]=key
         parent_objects[p]=git_blob(src)
-    tools_tree=git(repo,'rev-parse',checker_base+':tools').decode().strip()
-    need(git(repo,'rev-parse',c+':tools').decode().strip()==tools_tree,'upstream checker tools tree changed')
-    tools={}
-    for p in HASHED_TOOLS:
-        pinned=git_object(repo,checker_base,p)
-        need(git_object(repo,parent,p)==pinned and git_object(repo,c,p)==pinned and (Path(repo)/p).read_bytes()==pinned,
-             'published checker differs from the original pinned checker: '+p)
-        tools[p]=digest(pinned)
+    provenance=stock.stock_binding(repo,checker_base,parent,c)
+    active=provenance['active']
+    for p,h in active['file_sha256'].items():
+        need(digest((Path(repo)/p).read_bytes())==h,'modified stock checker working copy: '+p)
     public={}
     if live:
         refs=git(repo,'ls-remote','https://github.com/'+FORK+'.git','refs/heads/'+m['branch']).decode().split()
@@ -280,7 +277,7 @@ def verify_fork(m, batch, files, checker_base, repo, live=False):
         check_upstream_files(repo,public['commit'],parent_objects)
         public['current_prerequisites']=parent_objects
     return {'part':m['part'],'fork':FORK,'branch':m['branch'],'fork_commit':c,'fork_parent':parent,
-            'checker_base':checker_base,'tools_tree':tools_tree,'tools':tools,'published_sources':target_sha,'prerequisites':parent_blobs,
+            'checker_base':checker_base,'tools_tree':active['tools_tree'],'tools':active['file_sha256'],'stock_checker':provenance,'published_sources':target_sha,'prerequisites':parent_blobs,
             'upstream':public,'paths':batch['paths'],'original_index_sha256':m['index_sha256'],
             'original_packet_sha256':m['packet_sha256'],'registration_commit':m['registration_commit'],'plan_commit':PLAN}
 
@@ -296,6 +293,10 @@ def plan(args):
     archive_path=str(Path(m['registration_index']).with_name(idx['packet']['archive']))
     need(git(args.registration,'rev-parse','HEAD:'+archive_path).decode().strip()==idx['packet']['git_blob'],'packet differs from original Git object')
     receipt=verify_fork(m,batch,files,idx['checker_base'],args.checker,live=True)
+    receipt['formal_provenance']=stock.bind_formal(receipt['stock_checker'],args.formal)
+    need(receipt['formal_provenance']['historical']['commit']==idx['formal_conjectures'],
+         'historical catalog and original registered FC pin disagree')
+    output('toolchain',receipt['formal_provenance']['active']['toolchain'])
     receipt['original_artifacts']=idx['original_artifacts']
     receipt['original_verdicts']={p:{k:v for k,v in r.items() if k in ('artifact_id','receipt_member','source_sha256','type')} for p,r in idx['source_files'].items()}
     lanes=[{'lane':i//4,'paths':batch['paths'][i:i+4]} for i in range(0,len(batch['paths']),4)]
@@ -329,6 +330,13 @@ def pinned_base(args):
     output('commit',sha)
 
 
+def formal_pins(args):
+    active=stock.checker_state(args.checker,args.parent)['formal']
+    historical=stock.checker_state(args.checker,args.original)['formal']
+    output('active',active)
+    output('historical',historical)
+
+
 def run_lane(args):
     receipt=Path(args.binding).read_bytes()
     need(digest(receipt)==args.binding_sha256,'modified published binding')
@@ -341,15 +349,19 @@ def run_lane(args):
     need(lane['lane']==args.lane and 1<=len(lane['paths'])<=4,'unregistered lane')
     need(git(repo,'rev-parse','HEAD').decode().strip()==b['fork_commit'],'wrong published fork')
     need(not git(repo,'status','--porcelain=v1','--untracked-files=all'),'dirty checker')
-    need(git(formal,'rev-parse','HEAD').decode().strip()==FORMAL,'wrong Formal Conjectures')
-    need(git(formal/'.lake/packages/mathlib','rev-parse','HEAD').decode().strip()==MATHLIB,'wrong Mathlib')
-    need(git(repo,'rev-parse','HEAD:tools').decode().strip()==b['tools_tree'],'original tools tree differs')
+    active=b['formal_provenance']['active']
+    version=stock.check_environment(formal,active)
+    probe=None
+    if args.lane==0:
+        if active['commit']==b['formal_provenance']['historical']['commit']:
+            probe={'identical_formal_tree':active['tree']}
+        else:
+            probe=stock.declaration_probe(formal,b['stock_checker']['historical']['target'],out/'target-probe')
+    need(git(repo,'rev-parse','HEAD:tools').decode().strip()==b['tools_tree'],'published parent tools tree differs')
     for p,h in b['tools'].items():
         need(digest((repo/p).read_bytes())==h,'unverified checker '+p)
     for p,h in b['prerequisites'].items():
         need(digest((repo/p).read_bytes())==h,'unverified fork prerequisite '+p)
-    version=subprocess.check_output(['lean','--version'],text=True).strip()
-    need('4.33.1' in version,'wrong Lean')
     env=dict(os.environ,OMA_FC=str(formal))
     results={}
     for i,p in enumerate(lane['paths']):
@@ -375,7 +387,7 @@ def run_lane(args):
                     'lint_command':lint,'command':cmd,'lint_exit':lint_rc,'checker_exit':check_rc,
                     'accepted':ok,'directory':folder.name,'raw_file_sha256':members}
         dump(out/'lane.json',{'lane':args.lane,'part':b['part'],'published_commit':b['fork_commit'],
-             'binding_sha256':args.binding_sha256,'lean':version,'formal':FORMAL,'mathlib':MATHLIB,'results':results})
+             'binding_sha256':args.binding_sha256,'lean':version,'formal':active['commit'],'mathlib':active['mathlib'],'target_probe':probe,'results':results})
     need(all(r['accepted'] for r in results.values()),'original checker did not accept every target')
 
 
@@ -388,7 +400,19 @@ def merge(args):
         need(isinstance(i,int) and 0<=i<len(b['lanes']) and i not in lanes,'unknown or duplicate lane')
         lanes.add(i)
         need(doc['binding_sha256']==args.binding_sha256 and doc['published_commit']==b['fork_commit']
-             and doc['part']==b['part'] and doc['formal']==FORMAL and doc['mathlib']==MATHLIB,'lane belongs to another checker')
+             and doc['part']==b['part'] and doc['formal']==b['formal_provenance']['active']['commit'] and doc['mathlib']==b['formal_provenance']['active']['mathlib'],'lane belongs to another checker')
+        changed_formal=b['formal_provenance']['active']['commit']!=b['formal_provenance']['historical']['commit']
+        if i==0 and not changed_formal:
+            need(doc['target_probe']=={'identical_formal_tree':b['formal_provenance']['active']['tree']},
+                 'missing exact formal tree registration')
+        if i==0 and changed_formal:
+            probe=doc['target_probe']; folder=p.parent/'target-probe'
+            expected_source=stock.probe_source(b['stock_checker']['historical']['target']).encode()
+            need(probe['source_sha256']==digest(expected_source) and (folder/'PublishedTarget.lean').read_bytes()==expected_source,
+                 'missing or changed original target declaration probe')
+            expected_outputs={'PublishedTarget.lean','step-0.stdout','step-0.stderr','step-1.stdout','step-1.stderr'}
+            need(set(probe['outputs'])==expected_outputs and all(digest((folder/f).read_bytes())==h for f,h in probe['outputs'].items()),
+                 'changed target probe evidence')
         need(set(doc['results'])==set(b['lanes'][i]['paths']),'incomplete lane')
         for target,r in doc['results'].items():
             need(target not in rows and r['accepted'] and r['lint_exit']==r['checker_exit']==0,'failed or duplicate official file')
@@ -404,13 +428,13 @@ def merge(args):
     need(lanes==set(range(len(b['lanes']))) and set(rows)==set(b['paths']),'incomplete verified batch')
     dump(args.out,{'part':b['part'],'passed':True,'published_commit':b['fork_commit'],'published_parent':b['fork_parent'],
          'fork':b['fork'],'branch':b['branch'],'binding_sha256':args.binding_sha256,'original_index_sha256':b['original_index_sha256'],
-         'tools_tree':b['tools_tree'],'checked_files':len(rows),'results':rows})
+         'tools_tree':b['tools_tree'],'stock_checker':b['stock_checker'],'formal_provenance':b['formal_provenance'],'checked_files':len(rows),'results':rows})
 
 
 def cli():
     ap=argparse.ArgumentParser(description=__doc__);sub=ap.add_subparsers(dest='operation',required=True)
-    commands={discover:('control','before','head'),setup:('request','plan'),pinned_base:('request','registration'),
-              plan:('request','plan','registration','checker','out'),run_lane:('binding','binding_sha256','checker','formal','lane','out'),
+    commands={formal_pins:('checker','parent','original'),discover:('control','before','head'),setup:('request','plan'),pinned_base:('request','registration'),
+              plan:('request','plan','registration','checker','formal','out'),run_lane:('binding','binding_sha256','checker','formal','lane','out'),
               merge:('binding','binding_sha256','results','out')}
     for fn,keys in commands.items():
         item=sub.add_parser(fn.__name__)

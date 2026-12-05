@@ -2,6 +2,9 @@ name: W113 check an authenticated published fork part
 on:
   workflow_call:
     inputs:
+      control_ref:
+        required: false
+        type: string
       request:
         required: true
         type: string
@@ -22,6 +25,8 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.bind.outputs.matrix }}
+      formal: ${{ steps.pins.outputs.active }}
+      toolchain: ${{ steps.bind.outputs.toolchain }}
       sparse: ${{ steps.setup.outputs.sparse }}
       fork: ${{ steps.setup.outputs.fork_commit }}
       binding: ${{ steps.bind.outputs.sha256 }}
@@ -30,6 +35,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: control
+          ref: ${{ inputs.control_ref || github.sha }}
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w113/release/clean-batches
       - name: Check out the registered 654-file plan
@@ -65,15 +71,40 @@ jobs:
       - id: checker
         name: Read the authenticated upstream checker revision
         run: python3 -S "$SCRIPT" pinned_base --request "$REQUEST" --registration registered
-      - id: bind
-        name: Verify the exact one-parent delta and accepted source bytes
+      - id: pins
+        name: Resolve historical and published-parent catalog pins
         env:
           BASE: ${{ steps.checker.outputs.commit }}
+          PARENT: ${{ steps.setup.outputs.fork_parent }}
+        run: |
+          set -euo pipefail
+          git -C checker fetch --no-tags --depth=1 --filter=blob:none https://github.com/lefttosolve2/open-math-agents.git "$BASE"
+          python3 -S "$SCRIPT" formal_pins --checker checker --parent "$PARENT" --original "$BASE"
+      - name: Read the active Formal Conjectures source and dependency lock
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: binding-formal
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.pins.outputs.active }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean-toolchain
+            /lakefile.toml
+            /lake-manifest.json
+            /FormalConjectures/ErdosProblems/128.lean
+      - id: bind
+        name: Verify the one-parent delta and exact source and environment bindings
+        env:
+          ACTIVE: ${{ steps.pins.outputs.active }}
+          HISTORICAL: ${{ steps.pins.outputs.historical }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git -C checker fetch --no-tags --depth=1 https://github.com/lefttosolve2/open-math-agents.git "$BASE"
-          python3 -S "$SCRIPT" plan --request "$REQUEST" --plan plan --registration registered --checker checker --out bound/binding.json
+          if [ "$HISTORICAL" != "$ACTIVE" ]; then
+            git -C binding-formal fetch --no-tags --depth=1 --filter=blob:none origin "$HISTORICAL"
+          fi
+          python3 -S "$SCRIPT" plan --request "$REQUEST" --plan plan --registration registered --checker checker --formal binding-formal --out bound/binding.json
           echo "sha256=$(sha256sum bound/binding.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -94,11 +125,24 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: control
+          ref: ${{ inputs.control_ref || github.sha }}
           persist-credentials: false
           sparse-checkout: |
             .github/actions/w113-modular-lean
             research/math-fleet/workers/w113/release/clean-batches
       - uses: ./control/.github/actions/w113-modular-lean
+        if: needs.authenticate.outputs.toolchain == 'leanprover/lean4:v4.33.1'
+      - name: Install the exact newer toolchain from the active formal project
+        if: needs.authenticate.outputs.toolchain != 'leanprover/lean4:v4.33.1'
+        env:
+          TOOLCHAIN: ${{ needs.authenticate.outputs.toolchain }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install "$TOOLCHAIN"
+          echo "ELAN_TOOLCHAIN=$TOOLCHAIN" >> "$GITHUB_ENV"
+          dirname "$(ELAN_TOOLCHAIN="$TOOLCHAIN" elan which lean)" >> "$GITHUB_PATH"
       - name: Check out the exact published sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -113,7 +157,7 @@ jobs:
         with:
           path: formal
           repository: google-deepmind/formal-conjectures
-          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          ref: ${{ needs.authenticate.outputs.formal }}
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -144,6 +188,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: control
+          ref: ${{ inputs.control_ref || github.sha }}
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w113/release/clean-batches
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093

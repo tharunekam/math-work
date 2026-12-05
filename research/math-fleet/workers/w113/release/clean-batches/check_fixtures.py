@@ -12,7 +12,7 @@ import zipfile
 import clean_batch as c
 
 
-def test(plan, checker, packet, root_registry, out):
+def test(plan, checker, packet, root_registry, out, formal):
     plan,checker,packet,out=map(Path,(plan,checker,packet,out))
     ixp=packet/'part-002-index.json';idx=json.loads(ixp.read_bytes())
     batch=idx['batch'];m={'part':batch['id'],'branch':batch['branch'],'fork':c.FORK,'plan_commit':c.PLAN,
@@ -72,6 +72,7 @@ def test(plan, checker, packet, root_registry, out):
     subprocess.run(['git','-C',str(checker),'checkout','--quiet','--detach',fixture],check=True)
     m.update(fork_commit=fixture,fork_parent=actual,schema=1)
     bound=c.verify_fork(m,batch,files,idx['checker_base'],checker)
+    bound['formal_provenance']=c.stock.bind_formal(bound['stock_checker'],formal)
     bound['original_verdicts']={p:{k:v for k,v in row.items() if k in ('artifact_id','receipt_member','source_sha256','type')} for p,row in idx['source_files'].items()}
     bound['lanes']=[{'lane':i//4,'paths':batch['paths'][i:i+4]} for i in range(0,len(batch['paths']),4)]
     expected_lint={}
@@ -96,7 +97,8 @@ def test(plan, checker, packet, root_registry, out):
                         'prior':bound['original_verdicts'][p],'directory':f.name,'command':command,
                         'raw_file_sha256':{k.name:c.digest(k.read_bytes()) for k in f.iterdir()}}
         c.dump(lane_dir/'lane.json',dict(lane=lane['lane'],part=batch['id'],published_commit=fixture,
-            binding_sha256=binding_sha,formal=c.FORMAL,mathlib=c.MATHLIB,results=results))
+            binding_sha256=binding_sha,formal=c.FORMAL,mathlib=c.MATHLIB,results=results,
+            target_probe={'identical_formal_tree':bound['formal_provenance']['active']['tree']} if lane['lane']==0 else None))
     merge=SimpleNamespace(binding=binding,binding_sha256=binding_sha,results=raw,out=tmp/'fixture-summary.json')
     c.merge(merge)
     failures={}
