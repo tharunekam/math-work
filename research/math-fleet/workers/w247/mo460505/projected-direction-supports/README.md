@@ -1,6 +1,6 @@
 # Every prospective 133-point Steiner plane space needs at least 977 distinct direction supports
 
-Fix a point O. Use the ternary convention of MO-460505: every pair determines a three-point line, every noncollinear triple determines a 13-point Steiner plane, and each such plane is closed under taking the third point on a line. The 66 lines through O are the directions. This note gives necessary conditions independently of any catalog of direction designs.
+Fix a point O. Use the ternary convention of MO-460505: every pair determines a three-point line, every noncollinear triple determines a 13-point Steiner plane, and each such plane is closed under taking the third point on a line. The 66 lines through O are the directions. This note gives necessary conditions independently of any catalog of direction designs. The sibling archive `../projected-support-lower-bounds/` contains the original 977 and 1,188 bounds. This packet independently reproduces those counts and gives the pair and triple weights, support separation, and multi-plane intersection restrictions.
 
 ## Physical counts and projected triples
 
@@ -15,6 +15,16 @@ The multiset of S(P) is a 2-(66,13,48) design. For each direction pair there are
 At most two exterior planes have the same S. For three planes on S, the pigeonhole principle on the two endpoints of each ray gives at least 13 pairwise agreements summed over the three plane pairs. Each pair agrees at most three times, giving at most nine. Thus each support has weight one or two. Also each triple of directions outside every block of D occurs in at least four distinct supports.
 
 Any two different supports S,T have at most nine common directions. Put d = 13 − |S ∩ T|. Call a pair of common directions broken if its third point in the induced STS on S is outside T. The unique direction block through that pair has a third T-point as well. The S-third and the T-third must both lie outside the intersection. The map from broken pairs to ordered pairs in (S ∖ T) × (T ∖ S) is injective: the images determine their common direction block, whose intersection with S already specifies the two common points. Hence there are at most d² broken pairs. On the S-side each removed direction is in six triples and at most d−1 of those triples use another removed point. Each of the remaining triples supplies a distinct broken pair. Thus d(7−d) ≤ d². Since d is positive and integral, d ≥ 4.
+
+## Three exterior planes share at most seven directions
+
+For three rays U of a six-ray root plane, let m(U) denote the number of transverse lines on exactly these rays. Each ray lies on ten transverse lines and each ray pair lies on four. Inclusion-exclusion among the twenty transverse lines gives m(Uᶜ) = 20 − 3·10 + 3·4 − m(U) = 2 − m(U). Thus each projected triple in a root plane admits at most two physical lines.
+
+Take three different exterior planes and suppose that eight directions A occur in all three. Within the STS projected from the first plane, A contains at least four complete triples. Indeed, let a count the triples entirely on the complementary five directions, and b the triples entirely on A. Inclusion-exclusion among the 26 triples, using six triples through each point and one per pair, gives a = 26 − 8·6 + 28 − b = 6 − b. At most two triples fit on five points: three different triples meet pairwise in at most one point and therefore use at least six points. Thus b ≥ 4.
+
+All b triples occur in the other two planes' projections as well: each is the intersection of its root design block with the projected support, and all three directions belong to each support. Each such triple permits at most two distinct physical lines, so at least one pair among the three physical planes shares its line. Each pair of distinct planes shares at most one physical line, and different projected triples require different physical lines. The three plane pairs can account for at most three triples. This contradiction proves the seven-direction bound.
+
+Consequently, a support with two lifts meets every different support in at most seven directions. Every eight-direction subset belongs to at most two exterior planes counted with multiplicity. More generally, any seven-direction set is contained in at most four exterior planes. Indeed, if it occurs at all it contains a projected triple: inclusion-exclusion gives b = 5 − a, where a is the number of lines on the complementary six points. Five triples on six points would cover all fifteen pairs and give each point the nonintegral replication 5/2, so a ≤ 4. For the resulting projected triple there are at most two physical lines; a fourth direction outside it has only two endpoints, and a line plus an endpoint off it spans only one plane. This gives four possibilities.
 
 ## Paired exterior supports and opposite lines in each root plane
 
