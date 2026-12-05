@@ -6,6 +6,7 @@ const cases = [
   { columns: 4, width: 10, coefficient: 12, rate: 19 },
   { columns: 4, width: 16, coefficient: 19, rate: 30 },
   { columns: 4, width: 20, coefficient: 26, rate: 41 },
+  { columns: 4, width: 22, coefficient: 33, rate: 52 },
 ];
 
 function whiteCount(state, columns) {
@@ -64,6 +65,6 @@ function solve({columns, width, coefficient, rate}) {
           iterations, maximum, byteTableSha256: digest};
 }
 
-for (const task of cases.filter(t => t.width <= Number(process.argv[2] || 20))) {
+for (const task of cases.filter(t => t.width <= Number(process.argv[2] || 22))) {
   console.log(JSON.stringify(solve(task)));
 }
