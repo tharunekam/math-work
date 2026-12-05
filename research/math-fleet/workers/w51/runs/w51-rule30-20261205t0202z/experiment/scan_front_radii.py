@@ -58,6 +58,7 @@ def run():
             if not w < e:
                 continue
             k = next(k for k in range(1, w + 1) if center[t+k] != center[u+k])
+            assert k == w
             hits.append(t)
             max_delay = max(max_delay, k)
             digest.update(f"{p},{t},{e},{w},{k}\n".encode("ascii"))
