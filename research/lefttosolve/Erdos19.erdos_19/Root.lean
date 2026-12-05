@@ -13,14 +13,15 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import FiberRemaining
+import StarterRemaining
 
 /-!
 Working proof for the remaining configurations in the Erdős–Faber–Lovász problem.
 -/
 
 theorem OMA.solution : type_of% @Erdos19.erdos_19 := by
-  apply Erdos19Packing.solution_of_remaining_fiber_cases
+  apply Erdos19Packing.solution_of_remaining_starter_cases
   intro V n C outsideDensity outsideRankRange outsideSparseForest outsideCycleDecorations outsideFewPairs outsideMatching
     outsidePairCount outsideTwoTransversals outsideMatchingCover outsidePartnerMaps outsideCyclicFibers
+    outsideCyclicStarters
   sorry
