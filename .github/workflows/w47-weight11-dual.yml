@@ -1,0 +1,67 @@
+name: W47 weighted conductor sectors
+on:
+  push:
+    branches:
+      - research/math-fleet/w47
+    paths:
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/run-weight11-dual.mjs'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/optimize-weighted-groups.mjs'
+      - '.github/workflows/w47-weight11-dual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - p: 0
+            m: 3360
+          - p: 1
+            m: 3360
+          - p: 0
+            m: 4200
+          - p: 1
+            m: 4200
+          - p: 0
+            m: 5040
+          - p: 1
+            m: 5040
+          - p: 0
+            m: 7560
+          - p: 1
+            m: 7560
+          - p: 0
+            m: 10800
+          - p: 0
+            m: 12960
+          - p: 0
+            m: 16200
+          - p: 0
+            m: 19440
+          - p: 1
+            m: 19440
+          - p: 0
+            m: 29160
+          - p: 1
+            m: 29160
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the self-tests and all 105 assignments
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
+        env:
+          PARITY: ${{ matrix.p }}
+          CONDUCTOR: ${{ matrix.m }}
+        run: |
+          set -euo pipefail
+          node optimize-weighted-groups.mjs --self-test
+          node run-weight11-dual.mjs "$CONDUCTOR" "$PARITY" > "$RUNNER_TEMP/weighted-cases.json"
+      - name: Save the complete integer certificates
+        uses: actions/upload-artifact@v4
+        with:
+          name: weighted-${{ matrix.p }}-${{ matrix.m }}
+          path: ${{ runner.temp }}/weighted-cases.json
