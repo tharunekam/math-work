@@ -33,8 +33,10 @@ theorem entries_formula (r : I → I → Prop) (asym : ∀ {i j}, r i j → ¬r 
     entries r i j k = 1-flag (i=j ∧ j=k)-top r i j k-top r j k i-top r k i j := by
   classical
   by_cases hm : i=j ∧ j=k
-  · obtain ⟨rfl,rfl⟩ := hm
-    have h : ¬r k k := fun h => asym h h
+  · obtain ⟨hj,hk⟩ := hm
+    subst j
+    subst k
+    have h : ¬r i i := fun h => asym h h
     simp [entries, allowed, flag, top, h]
   by_cases h₁ : r i j ∧ r i k
   · have h₂ : ¬(r j k ∧ r j i) := fun h => asym h₁.1 h.2
