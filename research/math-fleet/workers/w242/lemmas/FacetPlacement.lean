@@ -83,8 +83,12 @@ theorem exists_facet_placement (a b c : E3) (a' b' z : E2)
   have hdim : Module.finrank ℝ W = 2 := by
     have h := (affineIndependent_iff_not_collinear_set.mpr hn).finrank_vectorSpan
       (n := 2) (by decide)
-    simpa only [W, S, direction_affineSpan, Matrix.range_cons, Matrix.range_empty,
-      Set.singleton_union, Set.insert_empty_eq] using h
+    change Module.finrank ℝ (affineSpan ℝ ({a,b,c} : Set E3)).direction = 2
+    rw [direction_affineSpan]
+    have hrange : Set.range ![a,b,c] = ({a,b,c} : Set E3) := by
+      simp_rw [Matrix.range_cons, Matrix.range_empty, Set.singleton_union, insert_empty_eq]
+    rw [← hrange]
+    exact h
   let e : W ≃ₗᵢ[ℝ] E2 := ((stdOrthonormalBasis ℝ W).reindex (finCongr hdim)).repr
   have hn' : ¬ ∃ r : ℝ, v = r • u := by
     rintro ⟨r, h⟩
@@ -94,10 +98,14 @@ theorem exists_facet_placement (a b c : E3) (a' b' z : E2)
     refine ⟨a, b - a, ?_⟩
     intro x hx
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-    rcases hx with rfl | rfl | rfl
-    · exact ⟨0, by simp⟩
-    · exact ⟨1, by simp⟩
-    · exact ⟨r, by change c = r • (b - a) + a; rw [← h']; abel⟩
+    rcases hx with hxa | hxb | hxc
+    · exact ⟨0, by simp [hxa]⟩
+    · exact ⟨1, by simp [hxb]⟩
+    · refine ⟨r, ?_⟩
+      rw [hxc]
+      change c = r • (b - a) + a
+      rw [← h']
+      abel
   have hnorm : ‖u‖ = ‖b' - a'‖ := by
     change ‖b - a‖ = ‖b' - a'‖
     simpa only [← dist_eq_norm, dist_comm b a, dist_comm b' a'] using hd.symm
