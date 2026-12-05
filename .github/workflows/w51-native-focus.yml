@@ -1,0 +1,59 @@
+name: W51 native stock kernel for black-wave proofs
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - .github/workflows/w51-native-focus.yml
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/native-focus/targets.txt
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      LEAN_RELEASE_SHA256: 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - name: Independently reproduce the exact official heartbeat planner
+        run: |
+          set -euo pipefail
+          work="research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination"
+          mkdir -p spatial-results
+          python3 -I "$work/replay_heartbeat.py" "$work/recovery-replay.json" | tee spatial-results/heartbeat-replay.json
+      - name: Install the exact native release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(uname -m)" = arm64
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          shasum -a 256 "$archive" > spatial-results/release.sha256
+          test "$(cut -d ' ' -f 1 spatial-results/release.sha256)" = "$LEAN_RELEASE_SHA256"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
+      - name: Check declared physical proofs and all prerequisites
+        run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import os, subprocess
+          base=Path(os.environ['FOLDER'])
+          targets=(base/'native-focus/targets.txt').read_text().splitlines()
+          assert targets and all(t.isidentifier() and t.startswith('W51') for t in targets)
+          subprocess.run(['python3',str(base/'gate-language/spatial-check/check.py'),'spatial-results',*targets],check=True)
+          PY
+      - name: Preserve original sources and native compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-native-${{ github.sha }}-${{ github.run_attempt }}
+          path: spatial-results/
+          if-no-files-found: error
+          retention-days: 30

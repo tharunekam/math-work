@@ -14,8 +14,12 @@ out.mkdir(exist_ok=True, parents=True)
 build.mkdir(exist_ok=True)
 version = subprocess.check_output(['lean', '--version'], text=True).strip()
 assert '4.33.1' in version and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
+release = os.environ.get('LEAN_RELEASE_SHA256', '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235')
+platforms = {'890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235':'x86_64-unknown-linux-gnu',
+             '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d':'aarch64-apple-darwin'}
+assert release in platforms and platforms[release] in version
 receipt = {'lean': version, 'source_commit': os.environ['GITHUB_SHA'], 'run': os.environ['GITHUB_RUN_ID'],
-           'release_sha256': '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235',
+           'release_sha256': release,
            'files': {}, 'root_proved': False}
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 seen = set()

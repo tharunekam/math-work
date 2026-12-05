@@ -45,7 +45,7 @@ def later (u : Nat → Nat → Bool) (r : Nat) (t p : Nat) := u (r+t) p
 
 theorem later_step (u : Nat → Nat → Bool) (r : Nat) (hu : Step u) : Step (later u r) := by
   intro t p
-  exact hu (r+t) p
+  simpa only [later,Nat.add_assoc] using hu (r+t) p
 
 /-- Only the counterfactual black diagram at the three listed ages is
 needed. No hypothesis on the actual post-release driver is imposed. -/

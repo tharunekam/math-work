@@ -39,7 +39,9 @@ with zipfile.ZipFile(args.archive) as z:
     assert len(z.namelist())==len(set(z.namelist()))
     r=json.loads(z.read('receipt.json'))
     assert r['source_commit']==args.commit and str(r['run'])==args.run and not r['root_proved']
-    assert r['release_sha256']=='890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'
+    platforms={'890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235':'x86_64-unknown-linux-gnu',
+               '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d':'aarch64-apple-darwin'}
+    assert r['release_sha256'] in platforms and platforms[r['release_sha256']] in r['lean']
     assert '4.33.1' in r['lean'] and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in r['lean']
     results={}
     for name,v in r['files'].items():
