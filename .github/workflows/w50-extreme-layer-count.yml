@@ -1,0 +1,117 @@
+name: W50 rank-one extreme-site and deep-interior kernel check
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-extreme-layer-count.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/WeightedNeighbors.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ExtremeLayerSupport.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ExtremeLayerDeep.lean
+permissions:
+  contents: read
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-22.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    concurrency:
+      group: w50-extreme-layer-count-${{ matrix.runner }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi
+            research/math-fleet/workers/w50/runs/20261204-erdos132/canonical-second/proofs
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 6ffa16ccc18ff4a1c5a7936487edf812ad147c00
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+            reductions
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the exact Lean toolchain and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - name: Assemble the canonical plane geometry and the three new sources
+        id: assemble
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          dir="evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          s=upstream/statements/erdos-132.lean
+          r=upstream/reductions/erdos-132.R2.lean
+          c=upstream/reductions/erdos-132.R2.H1.R1.lean
+          b="$dir/canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean"
+          f="$dir/vesztergombi/WeightedNeighbors.lean"
+          g="$dir/vesztergombi/ExtremeLayerSupport.lean"
+          h="$dir/vesztergombi/ExtremeLayerDeep.lean"
+          test "$(git hash-object "$s")" = dbd51d6176978b2a6a89be618e5deb0843295f57
+          test "$(git hash-object "$r")" = 9a984fca90f74b4d3a5c99afeb3551e62b563722
+          echo "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777  $b" | sha256sum -c
+          sha256sum "$s" "$r" "$c" "$b" "$f" "$g" "$h" | tee results/hashes.txt
+          git -C upstream rev-parse HEAD | tee results/upstream.txt
+          git -C evidence rev-parse HEAD | tee results/worker.txt
+          cp "$f" formal/WeightedNeighbors.lean
+          {
+            cat "$s"
+            for m in "$r" "$c" "$b" "$f" "$g" "$h"; do
+              printf '\n'
+              sed '/^import /d' "$m"
+            done
+          } > formal/ExtremeLayerAll.lean
+          cd formal
+          lake env lean --version | tee ../results/lean-version.txt
+      - name: Check the standalone weighted graph theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          echo 'lake env lean WeightedNeighbors.lean' | tee ../results/graph-command.txt
+          lake env lean WeightedNeighbors.lean 2>&1 | tee ../results/graph-kernel.log
+      - name: Check the extreme-site bound and its two-distance corollary
+        if: ${{ !cancelled() && steps.assemble.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          echo 'lake env lean ExtremeLayerAll.lean' | tee ../results/command.txt
+          lake env lean ExtremeLayerAll.lean 2>&1 | tee ../results/kernel.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log=Path('../results/kernel.log').read_text()
+          reports=re.findall(r"'(Erdos132\.(?:WeightedNeighbors|ExtremeLayerSupport)\.[^']+)' depends on axioms: \[([^\]]*)\]",log)
+          assert len(reports)==9,reports
+          for name,deps in reports:
+              assert {s.strip() for s in deps.split(',')} <= {'propext','Classical.choice','Quot.sound'},(name,deps)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: extreme-layer-${{ matrix.runner }}
+          path: results/
