@@ -1,25 +1,36 @@
 {
-  "status": "IN_PROGRESS",
   "problem_id": "OeisA308734.conjecture",
+  "url": "https://lefttosolve.com/p/OeisA308734.conjecture",
+  "aliases": [
+    "mo-334474",
+    "oeis-a308734"
+  ],
   "worker": "w105",
-  "generation": 13,
+  "status": "IN_PROGRESS",
   "run_id": "sun-four-squares-continuation-20261205",
   "operations_claim": "63720563d9f4dc197c38569c1e19d87f4c1f6526",
-  "prior_w25_checkpoint": "3edfc5fa0fd32a3a91737c693cbc435a32b6f35b",
-  "canonical_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-  "main_proof_verified": false,
+  "generation": 13,
+  "prior_checkpoint": "3edfc5fa0fd32a3a91737c693cbc435a32b6f35b",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1",
+  "root_verified": false,
+  "root_solved": false,
   "upstream_submission": null,
-  "results": [
-    {
-      "source": "primitive/SevenModEight.lean",
-      "sha256": "4a0355e6b722e4ba29cd2220fe7718915789231049f56a8ff4a2db4a2804df6b",
-      "result": "Exact classification of the three possible restricted offsets and the free roots' parities when n is 7 modulo 8."
-    },
-    {
-      "source": "threeadic/ThreeAdic.lean",
-      "sha256": "1a5db5a085b7e10d0d4f86ec014f53505f0b4f8289a0b15483b2593a7c3b3eaf",
-      "result": "If the residual after the 2,5-smooth square has 3-adic valuation 2k+1, the restricted exponent b is at most k."
-    }
-  ],
-  "remaining": "For every n>1, prove that at least one permitted offset leaves a sum of two squares, or give and verify an actual counterexample."
+  "results": {
+    "primitive": "primitive/SevenModEight.lean proves the exact three restricted-offset shapes and the free-root parity for n congruent to 7 modulo 8. The leanchecker receipt is in primitive/kernel-receipt.json.",
+    "threeadic": "threeadic/ThreeAdicValuations.lean gives the exact power of 3 in each free coordinate whenever the residual after the second restricted square has odd 3-adic order. See threeadic/threeadic-valuations-receipt.json.",
+    "finite": "offset/lean/ConcreteOffset.lean proves an explicit 299-digit n has a Sun representation but every representation has restricted offset above 1000000. See offset/lean/concrete-kernel-receipt.json. Independently reproduce the data with offset/generate.py and check it with offset/verify.py.",
+    "offset_height": "offset/large-offsets.md improves the lower bound on necessary offsets along a sequence of represented integers. This is a paper proof with independent mathematical review.",
+    "rotation_height": "rotations/finite-rotations.md, rotations/rotation-height.md and rotations/comparable-coordinates.md analyze limitations of rational rotations starting from particular non-admissible representations of already represented numbers. The finite examples have independent enumeration checks.",
+    "progression": "progression/lean/ProgressionResult.lean establishes the exact six-witness predicate for all 6,905 n in [2^49,2^50) congruent to 20,979,465,583 modulo 81,522,374,472. The Lean 4.33.1 kernel checked the 108 witness groups and the index coverage. progression/lean/lean-receipt.json records the commands, input hashes and the two standard axioms propext and Quot.sound. progression/verify.py independently verifies the complete witness table, the optimized five-prime sieve and the largest minimum restricted offset of 390,626.",
+    "dyadic": "rotations/DyadicRows.lean proves that a dyadic unit row giving an integral coordinate on a four-square shell of odd norm must be a signed coordinate axis. See rotations/dyadic-kernel-receipt.json."
+  },
+  "remaining": "For every n>1, produce an allowed offset leaving a binary norm, or prove a genuine counterexample. The large-offset witness does have a representation, and the rotation obstructions constrain specific construction methods. There is no official root-checker verdict.",
+  "next_research": "In the residue-seven class use the three exact offset families and the 3-adic restrictions to study the lower tail of the number of binary-norm residuals on the full allowable exponent range. Any uniform height truncation or fixed-height rotation argument must respect the recorded obstructions.",
+  "upstream_target_path": "proofs/OeisA308734.conjecture.lean",
+  "verified_source_commits": {
+    "helper_theorems_and_offset_witness": "441c0f068a4487b125f453ff7bc11c4ef8cb3aa5",
+    "progression_witness_plaintext": "1b58645618fbaa2dcc390dba6a83c038f34dc88a",
+    "progression_proof_and_receipt": "9734ef72e23921ba97281c2c8477558925fe489b"
+  }
 }
