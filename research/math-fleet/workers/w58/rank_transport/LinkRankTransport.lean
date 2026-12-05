@@ -28,7 +28,7 @@ theorem degree_eq (G : SimpleGraph (Cube n)) (hG : G ≤ hypercube n) (x : Cube 
     degree G x = G.degree x := (degree_eq_card_flip G hG x).symm
 
 theorem degree_le (G : SimpleGraph (Cube n)) (x : Cube n) : degree G x ≤ n := by
-  simpa only [Fintype.card_fin] using card_le_univ (axes G x)
+  simpa only [degree, Fintype.card_fin] using card_le_univ (axes G x)
 
 /-- An arc j → i uses the two retained root edges and the outer edge at x_i. -/
 def Arc (G : SimpleGraph (Cube n)) (x : Cube n) (j i : Fin n) : Prop :=
@@ -85,6 +85,7 @@ private theorem rank_sum (G : SimpleGraph (Cube n)) (x : Cube n) (r : Fin n ≃ 
       apply Finset.sum_congr rfl
       intro i _
       rw [← mem_axes G x i, hr i]
+      rfl
     _ = _ := Equiv.sum_comp r (fun j : Fin n => if n-degree G x ≤ j.val then φ (j.val+1) else 0)
 
 private theorem grow (φ : ℕ → ℝ) (Λ : ℝ) (hφ : Monotone φ)

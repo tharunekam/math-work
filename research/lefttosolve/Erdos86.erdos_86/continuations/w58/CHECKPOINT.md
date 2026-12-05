@@ -1,3 +1,9 @@
+## Finite rank-transport repair, 2026-12-05T23:53:30Z
+
+Pinned run47558893811 completed with two actual elaboration errors in LinkRankTransport. The degree bound needed its local definition unfolded. The suffix reindexing needed a final reflexive equality closed explicitly. The unchanged LinkRankMinimum then failed because its prerequisite olean was absent. The full 87,267-byte job log and exact error receipt are archived. The failed module's sorryAx outputs are rejected.
+
+The independently reviewed correction is source blob12137094a5acccd05e64335f0045bc9c3761cb37. Both rank modules are queued for a fresh pinned check at 0a8c743ead3dbbbab8c050c6cca6b183174758dc, run47584702082. The corrected workflow recovers the previous checksum-identified artifact and prints complete per-module receipts for the new attempt. The kernel verdict remains pending. The canonical root still has one sorry.
+
 ## No-two obstruction replay, 2026-12-05T23:35:41Z
 
 The frozen no-two replay has been independently executed in full, with all earlier outputs preserved. Its new six-dimensional graph has 64 edges, face histogram (16,176,0,48,0), and 32 vertices each of degree one and three. This provides an exact empty-face example with positive degree at every vertex. A direct tensor proof bounds its signed adjacency on the nonnegative cone by two.

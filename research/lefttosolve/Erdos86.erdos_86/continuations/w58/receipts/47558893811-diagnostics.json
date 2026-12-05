@@ -1,0 +1,63 @@
+{
+  "observed_at": "2026-12-05T23:53:30Z",
+  "problem": "Erdos86.erdos_86",
+  "failed_run": 47558893811,
+  "job": 145795342733,
+  "verification_commit": "ee99be230ac65261d2f3c83ce1977ea5308ed7cc",
+  "conclusion": "failure",
+  "failure_class": "Lean source elaboration errors",
+  "raw_log": {
+    "path": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/47558893811-job.log",
+    "git_blob": "469bee521c2e54bcb98978b589e01e192b50eeb4",
+    "sha256": "0b20812a8ad74f471e341f9da78bbec21019efb8f166e665449e220f4a8be475",
+    "utf8_bytes": 87267
+  },
+  "artifact": {
+    "id": 15959478512,
+    "size_bytes": 10649,
+    "sha256": "68d2394999a0d3545721d6673a8466b57d6a453e1104f70f18b85a0dc3263e9a",
+    "members_read": false,
+    "recovery": "The corrected pinned workflow extracts the immutable archive, checks its SHA256, and prints every member."
+  },
+  "diagnostics": [
+    {
+      "source": "LinkRankTransport.lean",
+      "line": 31,
+      "column": 2,
+      "issue": "card_le_univ leaves axes-card notation while the target uses local degree.",
+      "repair": "Unfold degree in the existing simpa-only list."
+    },
+    {
+      "source": "LinkRankTransport.lean",
+      "line": 84,
+      "column": 80,
+      "issue": "The membership and suffix rewrites leave a reflexive dependent-if equality.",
+      "repair": "Close the remaining equality with rfl."
+    },
+    {
+      "source": "LinkRankMinimum.lean",
+      "line": 1,
+      "column": 0,
+      "issue": "The prerequisite LinkRankTransport.olean was absent after the failed compilation.",
+      "repair": "Recheck unchanged dependent source after the corrected predecessor."
+    }
+  ],
+  "source_before": "86d175ad32bcf679be0ecd996fdb8a55466759a4",
+  "source_after": "12137094a5acccd05e64335f0045bc9c3761cb37",
+  "corrected_source_sha256": "cf922f42ebaeeb46b3c9b98a17f8203602c35cc04ed97f617fa67fa0ec53d871",
+  "repair_review": "/root/review and /root/audit independently inspected the two exact errors against the staged source.",
+  "accepted_declarations_from_failed_module": [],
+  "rejected_output": "transport and edge_bound printed sorryAx after failed elaboration; no result is promoted from that run.",
+  "next_verification": {
+    "stage": "0a8c743ead3dbbbab8c050c6cca6b183174758dc",
+    "run": 47584702082,
+    "status": "queued",
+    "branch": "verify/w58-rank-transport-20261205",
+    "workflow_git_blob": "f5c0b1594249106736a70f25aa4a17fcbfa863c0",
+    "lean": "leanprover/lean4:v4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "root_verified": false,
+  "root_remaining_sorry": 1
+}
