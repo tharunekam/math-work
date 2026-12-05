@@ -40,6 +40,24 @@ $$
 $$
 This follows by bounding each higher-moment ratio by the displayed product. For the [interval prime-insertion comparison](SHAPE-VARIANCE.md), use lengths $p-1$ modulo $N$ and $p$ modulo $pN$. When $p$ is prime, $p\nmid N$, and $N$ has a prime factor below $p$, the means agree and the variance strictly increases. The eventual strict empty-window comparison therefore applies to each of those pairs, including odd primorial insertions. It concerns the extended moduli. The starting pair need not have a strict empty-bin inequality.
 
+## When can a common extension give convex order?
+
+For two equal-mean laws, the following criterion characterizes when the second can dominate the first in convex order after finitely many admissible common primes. Either all the moment differences vanish, or, writing $m$ for the largest index with $\Delta M_m\ne0$, **every one of $\Delta M_2,\ldots,\Delta M_m$ must be strictly positive**. If this condition holds, every admissible sequence with divergent reciprocal sum reaches convex order after finitely many steps. If it fails, no finite set of admissible primes gives convex order in that direction.
+
+For the proof let $D_t(T)=\Delta\mathbb E(K^{(T)}-t)_+$ for integer $t\ge1$. Equal means persist under every extension. On a finite integer support, nonnegative $D_t$ for all $t$ are equivalent to convex order. A convex function on the support is affine plus a nonnegative linear combination of these hinges, by taking its second differences.
+
+For $j\ge2$, expanding the binomial polynomial in this hinge basis gives
+$
+\Delta M_j\,\rho_j(T)=\sum_{t=j-1}^{h-1}\binom{t-1}{j-2}D_t(T).
+$
+Indeed, the second difference of $\binom kj$ at $t$ is $\binom{t-1}{j-2}$, and its affine part vanishes. If $m$ is the highest nonzero moment difference and all hinges are nonnegative, the displayed sum for $j=m$ contains a strictly positive hinge with $t\ge m-1$. This same hinge has a positive coefficient for every $2\le j\le m$. This proves necessity since all $\rho_j(T)>0$.
+
+Conversely, binomial inversion for the hinge function gives
+$
+D_t(T)=\sum_{j=t+1}^{h}(-1)^{j-t-1}\binom{j-2}{t-1}\Delta M_j\,\rho_j(T).
+$
+The coefficient is the $j$th forward difference of $(k-t)_+$ at zero. Equivalently, its generating polynomial coefficients follow from the binomial transform of the series $z^{t+1}/(1-z)^2$, which gives $z^{t+1}/(1+z)^t$. For $1\le t<m$ the first term has positive coefficient 1 and moment difference $\Delta M_{t+1}>0$. All later terms are negligible relative to $\rho_{t+1}$ along any divergent-reciprocal sequence. There are only finitely many thresholds. Those at and above $m$ vanish identically, so a finite prefix gives convex order. If every moment difference vanishes, binomial inversion gives equality of the laws before and after every extension.
+
 ## Five primes cannot reverse the sparse deficit
 
 Use length 10 modulo 21 for experiment 1 and length 11 modulo 231 for experiment 2. For $R=\prod_{q\in T}q$ let $S(T)$ be 231 times $R$ times the difference of empty-window probabilities. Equivalently $S(T)$ is the number of empty starts in the second period minus eleven times the number in the first. Direct counts in the two original periods give the following moment differences.
@@ -48,7 +66,7 @@ Use length 10 modulo 21 for experiment 1 and length 11 modulo 231 for experiment
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | $d_j=231\Delta M_j$ | 0 | 0 | 18 | 94 | 199 | 216 | 124 | 34 | 3 |
 
-All higher entries vanish. The empty-bin formula gives $S(T)=\sum_j(-1)^j d_j\prod_{q\in T}(q-j)$. For $m=0,\ldots,6$ the coefficients $c_m=\sum_j(-1)^j d_j(-j)^m$ are $0,0,0,0,-24,2400,-55560$. In an extension by $n$ primes the coefficient $c_m$ multiplies the elementary symmetric polynomial of degree $n-m$ in the primes, for $0\le m\le n$. This yields:
+All higher entries vanish. The empty-bin formula gives $S(T)=\sum_j(-1)^j d_j\prod_{q\in T}(q-j)$. For $m=0,\ldots,6$ the coefficients $c_m=\sum_j(-1)^j d_j(-j)^m$ are $0,0,0,0,-24,2400,-55560$. In an extension by $n$ primes the coefficient $c_m$ multiplies the elementary symmetric polynomial of degree $n-m$ in the primes, for $0\le m\le n$. The first six extensions have the following exact formulas.
 
 | Number of common primes | Exact scaled difference $S(T)$ |
 | ---: | --- |
