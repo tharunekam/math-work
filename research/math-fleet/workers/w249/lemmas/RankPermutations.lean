@@ -48,8 +48,8 @@ theorem npsInsert_packed (s : Finset Cell) (st : HCGrid × HCGrid) (p : Cell)
     (hp : p ∈ s) (hr : PackedRanks s st.1) : PackedRanks s (npsInsert s st p).1 := by
   have h := npsForwardWalk_packed s (hcFuel s) st.1 p hp hr
   unfold npsInsert
-  cases npsForwardWalk s (hcFuel s) st.1 p at *
-  exact h
+  cases walk : npsForwardWalk s (hcFuel s) st.1 p with
+  | mk grid endpoint => simpa only [walk] using h
 
 theorem npsInsert_fold_packed (s : Finset Cell) (pivots : List Cell) (st : HCGrid × HCGrid)
     (hm : ∀ p ∈ pivots, p ∈ s) (hr : PackedRanks s st.1) :
