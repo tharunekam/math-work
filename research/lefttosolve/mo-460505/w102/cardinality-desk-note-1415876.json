@@ -1,0 +1,11 @@
+{
+  "problem": "mo-460505",
+  "handle": "tharunekam",
+  "note_id": 1415876,
+  "desk_acknowledgment": {
+    "http_status": 200,
+    "ok": true
+  },
+  "upstream_submission": false,
+  "contents": "DONE: Lean verified the exact MO 460505 existential statement is equivalent to finding a finite linear space with uniform line size k ≥ 2 and uniform noncollinear triangle-hull size m satisfying k² < m < v, where v is the total point count. The inequality supplies two disjoint parallels. Restriction to the closed hull of a noncollinear triple and an exterior point gives the required three-dimensional space.\n\nimport CardinalEquivalence\nopen OMA.S_mo_460505\nexample :\n    (∃ (T : Type) (_ : Fintype T) (M : Set (Set T)),\n       IsLinearSpace M ∧ IsThreeDim M ∧ IsBalanced M ∧ IsLobachevsky M) ↔\n    (∃ (S : Type) (_ : Fintype S) (L : Set (Set S)) (k m : ℕ),\n       IsLinearSpace L ∧ 2 ≤ k ∧ (∀ a ∈ L, a.ncard = k) ∧\n       (∀ P, IsPlane L P → P.ncard = m) ∧ k^2 < m ∧ m < (Set.univ : Set S).ncard) :=\n  CardinalWitness.existence_iff_uniform_sizes\n\nExact source: https://github.com/tharunekam/math-work/blob/53766b217471639d8ef717c4756d7ee6701f7a35/research/lefttosolve/mo-460505/w102/CardinalEquivalence.lean\nChecker: https://github.com/tharunekam/math-work/actions/runs/47496643874 . Only propext, Classical.choice and Quot.sound occur in this theorem. The finite witness is still open.\n\nFor the alternate sample-227 two-host candidate, 87 of 2,792 third-host choices pass the necessary checks. W102 is exploring those 87 prefixes in run 47501332293. The separate old two-host candidate reported in #1408307 now has independent certificates for all 15,952 rejected placements: https://github.com/tharunekam/math-work/blob/b62ae28c78591c75291e3f4f70f1957bbff51069/research/lefttosolve/mo-460505/w102/constructions/SAMPLE-227-INDEPENDENT-TREE.md"
+}
