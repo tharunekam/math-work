@@ -1,0 +1,3 @@
+# Checker reconciliation
+
+Exact previously committed aggregate hash verified before changes: e6db8faaf2104450b8799d4ab71257d5012536386ca124f09df6251cb23fa3f7. New digest 677477345571c3de2891a3fa3063f86873297e887e210b880d457f3ba8709173, 438 names. Corrected both negation symmetries by explicit equality symmetry and exposed the difference equation via change. Existing scoped workflow remains unchanged. No local Lean or new accepted verdict.

@@ -7767,7 +7767,7 @@ theorem exists_three_in_image_fiber_of_two_mul_card_lt
         by_cases hcb : c = b
         · simp [hcb]
         exact False.elim (hnone ⟨a, ha, b, hbs, c, (Finset.mem_filter.mp hc).1,
-          hba.symm, hca.symm, hcb.symm, har.trans hbr.symm,
+          hba.symm, (fun he => hca he.symm), (fun he => hcb he.symm), har.trans hbr.symm,
           har.trans (Finset.mem_filter.mp hc).2.symm⟩)
       exact (Finset.card_le_card hsub).trans Finset.card_le_two
     · have hsub : S.filter (fun z => f z = r) ⊆ ({a} : Finset α) := by
@@ -7875,6 +7875,7 @@ theorem crossSub_injOn_of_no_nonzero_common_delta
     Set.InjOn (fun z : G × G => z.1 - z.2)
       (↑(A ×ˢ B) : Set (G × G)) := by
   intro x hx y hy he
+  change x.1 - x.2 = y.1 - y.2 at he
   have hx' := Finset.mem_product.mp (Finset.mem_coe.mp hx)
   have hy' := Finset.mem_product.mp (Finset.mem_coe.mp hy)
   have hd : x.1 - y.1 = x.2 - y.2 := by
@@ -7927,5 +7928,23 @@ theorem palette_second_moment_algebra
     _ = R^2*S^2 := by ring
     _ ≤ R^2*(k*M) := mul_le_mul_of_nonneg_left hCS (sq_nonneg R)
     _ = R^2*k*M := by ring
+
+end Fleet661
+
+namespace Fleet661
+
+/-- The numerical far-pair bound: a selected mass of actual ordered pairs,
+a tag-multiplicity cap and a norm-representation cap bound the palette. -/
+theorem far_pair_palette_algebra
+    (P H R M K : ℝ) (hpos : 0 < H * R * M)
+    (h : P ≤ K * (H * R * M)) :
+    P / (H * R * M) ≤ K := by
+  exact (div_le_iff₀ hpos).2 h
+
+/-- A separated-point packing cap can be clipped to a linear function
+of the squared radius-to-spacing ratio. -/
+theorem far_pair_packing_square_cap (x : ℝ) :
+    (1 + x)^2 ≤ 2 + 2*x^2 := by
+  nlinarith [sq_nonneg (x-1)]
 
 end Fleet661
