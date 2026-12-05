@@ -21,14 +21,14 @@ private theorem floor_slope (p q a b : Nat) (hp : 0<p) (hq : 0<q) (hb : 0<b) :
         (p*(a/b))*b = p*((a/b)*b) := Nat.mul_assoc ..
         _ ≤ p*a := lower
         _ < ((p*a)/(q*b)+1)*(q*b) := u
-        _ = (q*((p*a)/(q*b))+q)*b := by rw [←Nat.mul_succ]; ac_rfl
+        _ = (q*((p*a)/(q*b))+q)*b := by simp only [Nat.add_mul,Nat.one_mul]; ac_rfl
     exact Nat.lt_of_mul_lt_mul_right bound
   · have bound : (q*((p*a)/(q*b)))*b < (p*(a/b)+p)*b := by
       calc
         (q*((p*a)/(q*b)))*b = ((p*a)/(q*b))*(q*b) := by ac_rfl
         _ ≤ p*a := upper
         _ < p*((a/b+1)*b) := Nat.mul_lt_mul_of_pos_left v hp
-        _ = (p*(a/b)+p)*b := by rw [←Nat.mul_succ]; ac_rfl
+        _ = (p*(a/b)+p)*b := by simp only [Nat.add_mul,Nat.mul_add,Nat.one_mul]; ac_rfl
     exact Nat.lt_of_mul_lt_mul_right bound
 
 private theorem next_term (p q n : Nat) : term p q (n+1)=(p*p^n)/(q*q^n) := by

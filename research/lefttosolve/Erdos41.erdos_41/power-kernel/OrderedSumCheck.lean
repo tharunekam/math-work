@@ -24,8 +24,8 @@ private theorem sums_eq (row : List Nat) (h lo : Nat) :
   | zero => rfl
   | succ h ih =>
     simp only [words,sums,List.map_flatMap]
-    apply List.flatMap_congr
-    intro a _
+    congr 1
+    funext a
     rw [←ih a]
     simp [List.map_map,Function.comp_def]
 
@@ -62,13 +62,19 @@ private theorem restricted_injective {α : Type} (f : α → Nat) (xs : List α)
   | nil => simp at ha
   | cons x xs ih =>
     obtain ⟨fresh,nd⟩ := List.nodup_cons.mp ok
-    rcases List.mem_cons.mp ha with rfl|ha
-    · rcases List.mem_cons.mp hb with rfl|hb
+    rcases List.mem_cons.mp ha with rfl|hat
+    · rcases List.mem_cons.mp hb with rfl|hbt
       · rfl
-      · exact False.elim (fresh (eq ▸ List.mem_map.mpr ⟨b,hb,rfl⟩))
-    · rcases List.mem_cons.mp hb with rfl|hb
-      · exact False.elim (fresh (eq ▸ List.mem_map.mpr ⟨a,ha,rfl⟩))
-      · exact ih nd ha hb
+      · exfalso
+        apply fresh
+        rw [eq]
+        exact List.mem_map.mpr ⟨b,hbt,rfl⟩
+    · rcases List.mem_cons.mp hb with rfl|hbt
+      · exfalso
+        apply fresh
+        rw [←eq]
+        exact List.mem_map.mpr ⟨a,hat,rfl⟩
+      · exact ih nd hat hbt
 
 def increasingFrom (v : Nat) : List Nat → Bool
   | [] => true
