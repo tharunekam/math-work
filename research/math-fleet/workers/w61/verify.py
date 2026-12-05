@@ -11,9 +11,10 @@ current, previous, formal, out = map(lambda p: Path(p).resolve(), sys.argv[1:])
 out.mkdir(exist_ok=True)
 source = out / "sources"
 source.mkdir()
-roots = ["W19CommonBlockHits", "W61DiagonalBlockHits", "W61OmegaBlockSelection", "Classification"]
+roots = ["W19CommonBlockHits", "W61DiagonalBlockHits", "W61OmegaBlockSelection", "W61EventualCodegrees", "Classification"]
 audits = {
     "W61OmegaBlockSelection": ["W61OmegaBlockSelection.cofinal_selection", "W61OmegaBlockSelection.independent_copy", "W61OmegaBlockSelection.copy_of_bounded_sections"],
+    "W61EventualCodegrees": ["W61EventualCodegrees.split_omega", "W61EventualCodegrees.simultaneous"],
     "Classification": ["Erdos592Research.assemble"],
     "W19CommonBlockHits": ["W19CommonBlockHits." + n for n in ("mem_hit", "hit_full", "localized", "distinct_witnesses")],
     "W61DiagonalBlockHits": ["W61DiagonalBlockHits." + n for n in ("mem_prune", "bounded_on_full_copy", "eventually_hits_blocks")],
@@ -66,12 +67,21 @@ paths = [str((formal / p).resolve()) for p in lean_path.split(os.pathsep) if p]
 env = {**os.environ,"LEAN_PATH":os.pathsep.join([str(source),*paths])}
 lean = Path(run(["lake","env","lean","--print-prefix"],formal).strip()) / "bin/lean"
 run([lean,"--version"],source,env,"lean-version.txt")
+failures = []
 for name in ordered:
-    run([lean,"-DwarningAsError=true","-o",name+".olean",name+".lean"],source,env,name+".log")
+    try:
+        run([lean,"-DwarningAsError=true","-o",name+".olean",name+".lean"],source,env,name+".log")
+    except subprocess.CalledProcessError:
+        failures.append(name)
 for root, names in audits.items():
+    if root in failures:
+        continue
     (source / "Audit.lean").write_text("import "+root+"\n"+"".join("#print axioms "+n+"\n" for n in names))
     result = run([lean,"-DwarningAsError=true","Audit.lean"],source,env,root+"-axioms.log")
     for name in names:
         m = re.search(r"^'"+re.escape(name)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$",result,re.M)
         if not m or set((m[1] or "").split(", ")) - {"","propext","Quot.sound","Classical.choice"}:
             raise ValueError("Unverified dependency list for "+name)
+
+if failures:
+    raise SystemExit("Modules failed: "+", ".join(failures))
