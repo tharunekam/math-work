@@ -1590,10 +1590,10 @@ def upstream_tree_snapshot(oma, canonical):
             "unavailable_directories": unavailable_dirs}
 
 
-def github_main(repository):
+def github_main_ref(repository):
     query = """query($owner: String!, $name: String!) {
       repository(owner: $owner, name: $name) { nameWithOwner ref(qualifiedName: "refs/heads/main") {
-        name target { oid }
+        id name target { oid }
       } }
     }"""
     owner, name = repository.split("/")
@@ -1601,7 +1601,11 @@ def github_main(repository):
     if (not repo or repo["nameWithOwner"].lower() != repository or not repo["ref"]
             or repo["ref"]["name"] != "main" or not GIT_SHA.fullmatch(repo["ref"]["target"]["oid"] or "")):
         raise Unavailable(f"GitHub did not confirm the main ref for {repository}")
-    return repo["ref"]["target"]["oid"]
+    return repo["ref"]
+
+
+def github_main(repository):
+    return github_main_ref(repository)["target"]["oid"]
 
 
 def signed_checkout(oma, state_dir):
@@ -1704,6 +1708,21 @@ def fork_main_tip(oma):
     return fork_tip(oma, "main")
 
 
+def fast_forward_fork_on_github(before, canonical):
+    try:
+        gh_json("--method", "PATCH", f"repos/{FORK}/git/refs/heads/main", "-f", f"sha={canonical}",
+                "-F", "force=false")
+    except (Unavailable, ValueError):
+        ref = github_main_ref(FORK)
+        # The REST request may have succeeded or another publisher may have
+        # advanced the fork. Retry only from the head we originally observed.
+        if ref["target"]["oid"] == before:
+            mutation = """mutation($ref: ID!, $head: GitObjectID!) {
+              updateRef(input: {refId: $ref, oid: $head, force: false}) { ref { target { oid } } }
+            }"""
+            publisher_graphql(mutation, ref=ref["id"], head=canonical)
+
+
 def sync_fork_main(oma, canonical, dry_run):
     before = fork_main_tip(oma)
     if before == canonical:
@@ -1724,9 +1743,8 @@ def sync_fork_main(oma, canonical, dry_run):
         else:
             # The upstream commit is in GitHub's fork network. Ask GitHub to
             # verify the fast-forward when the full checkout lacks the commit.
-            gh_json("--method", "PATCH", f"repos/{FORK}/git/refs/heads/main", "-f", f"sha={canonical}",
-                    "-F", "force=false")
-    except (Unavailable, ValueError):
+            fast_forward_fork_on_github(before, canonical)
+    except (Unavailable, ValueError, KeyError):
         pass  # Read the actual remote ref after an uncertain response.
     after = fork_main_tip(oma)
     return {"status": "current" if after == canonical else "retry", "head": after, "upstream": canonical}
