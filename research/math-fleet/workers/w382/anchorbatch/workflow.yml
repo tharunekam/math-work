@@ -1,0 +1,95 @@
+name: Reconstruct all 717 parity-support refutations covering the 2,892 dense even masks
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-all-anchor-certificates.yml'
+      - 'research/math-fleet/workers/w382/anchorbatch/**'
+permissions:
+  contents: read
+concurrency:
+  group: w382-all-anchor-certificates
+  cancel-in-progress: false
+env:
+  SCRIPTS: current/research/math-fleet/workers/w382/anchorbatch
+jobs:
+  programs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: arminbiere/cadical
+          ref: 3ff42f04384489916f017acd6d5e7cbfa7257be7
+          path: cadical
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: drat-trim
+          persist-credentials: false
+      - name: Compile the exact solver and independent proof checker
+        run: |
+          set -euo pipefail
+          (cd cadical && ./configure && make -j2)
+          make -C drat-trim lrat-check
+          tar -czf programs.tar.gz cadical/build/cadical drat-trim/lrat-check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-programs
+          path: programs.tar.gz
+          retention-days: 7
+  check:
+    needs: programs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5]
+    steps:
+      - &read
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: research/math-fleet/workers/w382
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-programs
+      - name: Reconstruct and independently check each positive-LRAT proof in this interval
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          tar -xzf programs.tar.gz
+          python3 "$SCRIPTS/replay.py" cadical/build/cadical drat-trim/lrat-check records --lane "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parity-anchor-proofs-${{ matrix.lane }}
+          path: records/
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parity-anchor-receipt-${{ matrix.lane }}
+          path: records/lane-*.json
+          retention-days: 30
+  join:
+    needs: check
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - *read
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: parity-anchor-receipt-*
+          path: receipts
+          merge-multiple: true
+      - run: python3 "$SCRIPTS/join.py" receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: all-717-positive-lrat-receipts
+          path: receipts/
+          retention-days: 30
