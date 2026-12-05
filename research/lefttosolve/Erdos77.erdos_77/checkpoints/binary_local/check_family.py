@@ -22,7 +22,8 @@ MODULES = {
     "BinaryAntipodal": 7, "BinaryAntipodalCaps": 5, "BinaryAntipodalCliques": 6,
     "BinaryTriangleSwitch": 2, "BinarySwitchUniqueness": 2, "RamseyCliqueEnergy": 2, "BinaryAntipodalEnergy": 3,
     "BinaryBalancedHalf": 3, "BinaryAntipodalFour": 5,
-    "RamseyWelch": 3, "RamseyWelchFour": 2, "RamseyWelchCells": 2, "RamseyWelchExterior": 3,
+    "RamseyWelch": 3, "RamseyWelchFour": 2, "RamseyWelchCells": 2, "RamseyWelchExterior": 3, "RamseyWelchCentered": 1,
+    "BinaryArbitraryClique": 3,
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
