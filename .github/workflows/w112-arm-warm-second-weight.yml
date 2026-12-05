@@ -1,4 +1,4 @@
-name: W112 ARM bounded second-weight verifier
+name: W112 ARM bounded stopping-family verifier
 on:
   push:
     branches: [research/math-fleet/w112]
@@ -136,37 +136,9 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          dependencies={
-            "SignedColumnBasis":[],"RelativeChains":[],"OddCofaceCount":[],"ExteriorCut":[],
-            "SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"TwoMissingRidges":[],"QuantitativeLower":["TwoMissingRidges"],"QuadraticLower":["QuantitativeLower"],"MaximalObstruction":["QuantitativeLower","OddCofaceCount"],
-            "MinimalPresentation":["RelativeChains"],"CoverChains":["RelativeChains"],
-            "SharedCoface":["CoverChains"],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],
-            "CoverProjection":["SignedColumnBasis","CoverChains"],"CoverAssembly":["CoverProjection","SelectFacets"],
-            "CommonApex":["CoverProjection","SelectFacets"],"TwoStar":["CommonApex","SharedCoface"],"RidgeTransport":["RelativeChains","ExteriorCut"],
-            "PrivateCover":["CoverAssembly","OddCofaceCount"],"OrderedCover":["CoverAssembly","RidgeTransport"],
-            "SmallCover":["RidgeTransport","PrivateCover"],"LocalCover":["OrderedCover","OddCofaceCount"],
-            "CentralCover":["OrderedCover"],"CoverBound":["SmallCover","CentralCover","CommonApex","MinimalPresentation"],
-            "SecondWeightApplication":["SecondWeightInterface","CoverBound","TwoStar","MaximalObstruction"],
-            "SecondWeightBound":["BinarySecondWeight","SecondWeightApplication"],
-            "ResidualReduction":["SecondWeightBound","QuadraticLower"]}
-          under_gen2={"ResidualReduction","BinarySecondWeight","SecondWeightBound","QuadraticLower","SecondWeightInterface","SecondWeightApplication","MaximalObstruction","TwoStar","SharedCoface","ExteriorCut","RidgeTransport","SmallCover","OrderedCover","LocalCover","CentralCover","CoverBound"}
-          exports={
-            "ResidualReduction":["lower_to_R2","top_to_R2","main"],
-            "BinarySecondWeight":["classification"],"SecondWeightBound":["registered_extension_of_second_weight_bound"],
-            "QuadraticLower":["all_exterior_pairs_bad","extend_lower_of_no_bad_pair_star","extend_lower_of_binomial_bound","missing_ridge_bound_of_bad_pair_star","extend_lower_of_missing_ridge_count"],
-            "SecondWeightApplication":["registered_extension_of_second_weight"],
-            "MaximalObstruction":["odd_singleton_star","extension_or_odd_obstruction","extension_of_no_bad_coboundary"],
-            "TwoStar":["extend_with_shared_old","extend_of_adjacent_stars"],
-            "SharedCoface":["shared_old_ambiguity","relative_coordinate_unique","actual_shared_section"],
-            "MinimalPresentation":["central_presentation"],"ExteriorCut":["cut_bound","joined_of_small","tight_cut","private_vertex_of_not_joined"],
-            "CoverProjection":["eval_projected","choose_avoiding_columns"],"CoverAssembly":["extend_of_cover_sections"],
-            "CommonApex":["extend_of_common_apex","registered_extension_of_common_apex"],
-            "RidgeTransport":["edge_transfer","path_transfer","remove_ridge","fill_avoiding_of_removable","removable_of_small"],
-            "PrivateCover":["diagonal_sections","extend_of_small_cover_filling"],"OrderedCover":["extend_of_pivot_order"],
-            "SmallCover":["extend_of_removable_small_cover","registered_extension_of_small_cover"],
-            "LocalCover":["pivot_order_of_local_bound","registered_extension_of_local_cover"],
-            "CentralCover":["central_order","extend_of_central_presentation"],
-            "CoverBound":["removable_at_equality_of_nonprivate","registered_extension_of_bounded_cover","registered_extension_of_few_bad_cofaces","extend_of_partial_cover","extend_of_full_bad_star"]}
+          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"]}
+          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies"}
+          exports={"BinarySecondWeight":["classification"],"StoppingFamilies":["star_of_small","missing_count_of_maximal","extend_layer_of_few_missing"]}
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
