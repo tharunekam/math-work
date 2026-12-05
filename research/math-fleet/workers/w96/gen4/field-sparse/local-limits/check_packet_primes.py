@@ -4,7 +4,7 @@ from collections import defaultdict
 from hashlib import sha256
 from itertools import combinations
 import json
-from math import gcd, isqrt
+from math import gcd, isqrt, lcm, prod
 from pathlib import Path
 from random import Random
 
@@ -113,12 +113,55 @@ def generate(xs,case):
     return groups
 
 
+
+def remove_prime_support(n,factors):
+    while (common:=gcd(n,factors))>1:
+        n//=common
+    return n
+
+
+def robust_bound(xs,groups,case):
+    """Upper bound on the score of any graph over a different prime, using the same rows."""
+    p,score,*_=CASES[case]
+    rows=[relation([xs[i] for i in row]) for group in groups for row in group]
+    cutoff=len(xs)-len(rows)
+    small=prod(n for n in range(2,cutoff+1) if all(n%i for i in range(2,isqrt(n)+1)))
+    reduced=[]
+    for a,b in rows:
+        scale=gcd(a,b)
+        assert scale>0 and remove_prime_support(scale,small*p)==1
+        reduced.append((a//scale,b//scale))
+    # A successful test of level cap rules out cap later simultaneous rows,
+    # so the earliest row plus all others has cardinality at most cap.
+    cap={"H10":4,"H15":3}[case]
+    comparisons=0
+    for i,row in enumerate(reduced):
+        seen=1
+        levels=[1]*(cap+1)
+        for other in reduced[i+1:]:
+            v=abs(determinant(row,other))
+            assert v
+            while v%p==0:
+                v//=p
+            for k in range(cap,2,-1):
+                levels[k]=lcm(levels[k],gcd(levels[k-1],v))
+            levels[2]=lcm(levels[2],gcd(seen,v))
+            seen*=v
+            comparisons+=1
+        assert remove_prime_support(levels[cap],small)==1
+    upper=len(xs)-len(rows)+cap
+    fixed_runner={"H10":333,"H15":2973}[case]
+    return {"pair_determinants":comparisons,"different_prime_upper":upper,
+            "guaranteed_unique_after_replacements":(score-max(upper,fixed_runner)-1)//2}
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("H10")
     cli.add_argument("H15")
     cli.add_argument("certificate")
     cli.add_argument("--generate",action="store_true")
+    cli.add_argument("--robust",action="store_true",help="also certify global replacement tolerance")
     ns=cli.parse_args()
     packets={name:read_input(getattr(ns,name),name) for name in CASES}
     path=Path(ns.certificate)
@@ -131,4 +174,7 @@ if __name__=="__main__":
         path.write_text(document)
     groups=json.loads(path.read_text())
     for name,xs in packets.items():
-        print(name,json.dumps(verify(xs,groups[name],name),sort_keys=True))
+        receipt=verify(xs,groups[name],name)
+        if ns.robust:
+            receipt.update(robust_bound(xs,groups[name],name))
+        print(name,json.dumps(receipt,sort_keys=True))
