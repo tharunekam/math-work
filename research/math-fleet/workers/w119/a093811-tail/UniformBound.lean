@@ -37,14 +37,23 @@ theorem common_head {L n : ℕ} (hL : 2≤L) (hmin : 10^(L-1)≤n) (hmax : n<10^
   have bound : (∑ q ∈ Icc 1 99, digitP 2 (y/q)) ≤ 352 := by
     have hc := commonHeadCertificate ⟨y-10,by omega⟩
     simpa only [show 10+(y-10)=y by omega] using hc
+  have sub : n.divisors.filter (·<100) ⊆ Icc 1 99 := by
+    intro q hq
+    obtain ⟨hm,hb⟩ := mem_filter.mp hq
+    exact mem_Icc.mpr ⟨Nat.pos_of_mem_divisors hm,by omega⟩
   calc
-    _ ≤ 9^(L-2)*(∑ q∈Icc 1 99, weight (y/q)) := prefixHeadAny n (L-2) 100
-    _ = 9^(L-2)*(∑ q∈Icc 1 99, digitP 2 (y/q)) := by
-      congr 1
-      apply sum_congr rfl
+    _ ≤ ∑ q∈n.divisors.filter (·<100), 9^(L-2)*digitP 2 (y/q) := by
+      apply sum_le_sum
       intro q _
-      have hsize : y/q < 10^2 := (Nat.div_le_self y q).trans_lt (by omega)
-      exact (digitP_weight 2 _ hsize).symm
+      have eq : (n/q)/10^(L-2) = y/q := by
+        dsimp only [y]
+        rw [Nat.div_div_eq_div_mul, Nat.mul_comm, ←Nat.div_div_eq_div_mul]
+      have hsize : y/q < 10^2 := by
+        have := Nat.div_le_self y q
+        omega
+      simpa only [eq, digitP_weight 2 _ hsize] using prefix_weight (L-2) (n/q)
+    _ ≤ ∑ q∈Icc 1 99, 9^(L-2)*digitP 2 (y/q) := sum_le_sum_of_subset sub
+    _ = 9^(L-2)*(∑ q∈Icc 1 99, digitP 2 (y/q)) := (mul_sum ..).symm
     _ ≤ 352*9^(L-2) := by simpa only [Nat.mul_comm 352] using Nat.mul_le_mul_left (9^(L-2)) bound
 
 /-- Every selected divisor lies below B once its cofactor is at least c
@@ -167,14 +176,15 @@ theorem uniform_positive {n : ℕ} (hn : 0<n) :
   have divisor_le {v : ℕ} (hv : v∈n.divisors) : v≤n := Nat.le_of_dvd hn (Nat.dvd_of_mem_divisors hv)
   by_cases two : L=2
   · have head := common_head (by omega : 2≤L) lower window
-    have hz : n<100 := by simpa only [two] using window
+    have hz : n<100 := by simpa only [two, show (10:ℕ)^2=100 by decide] using window
     have eq : n.divisors.filter (·<100)=n.divisors := filter_eq_self.mpr (by
       intro v hv
       exact (divisor_le hv).trans_lt hz)
     have whole : (∑ q∈n.divisors,weight (n/q)) = ∑ v∈n.divisors,weight v := by simp
-    rw [eq,whole,two] at head
+    have cap352 : (∑ v∈n.divisors,weight v) ≤ 352 := by
+      simpa only [eq,whole,two,Nat.sub_self,pow_zero,Nat.mul_one] using head
     rw [two]
-    omega
+    exact cap352.trans_lt (by decide)
   · have one : L=1 := by omega
     have hz : n<10 := by simpa only [one,pow_one] using window
     have cover : n.divisors ⊆ range 10 := fun v hv => mem_range.mpr ((divisor_le hv).trans_lt hz)
@@ -190,7 +200,7 @@ theorem uniform_earlier {K n : ℕ} (hn : n<10^(K-1)) :
     (∑ v∈n.divisors,weight v)<9^K := by
   by_cases z : n=0
   · subst n
-    simpa using (pow_pos (by decide : 0<(9:ℕ)) K)
+    simp
   have hlog := Nat.log_lt_of_lt_pow (b:=10) z hn
   exact (uniform_positive (Nat.pos_of_ne_zero z)).trans_le
     (Nat.pow_le_pow_right (by decide) (by omega))
