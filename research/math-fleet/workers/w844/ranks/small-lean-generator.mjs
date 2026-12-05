@@ -1,5 +1,4 @@
-// Adapts @tushargupta-hy's #188865 segmented kernel evaluator.
-// Inputs: exact donor text, small-input.json row, small-exact.json row.
+// Adaptation of @tushargupta-hy #188865. Parameters: donor source, metadata row, absolute states.
 export function endpoint(source,z,out) {
   const {t,x,y,Y,K,M,re}=z,B=70368744177663;
   const rem=n=>((n%B)+B)%B, signed=n=>n<0?'('+n+' : ℤ)':String(n);
@@ -19,10 +18,10 @@ export function endpoint(source,z,out) {
   sec.push(ci);
   let mid=a[5].slice(0,a[5].indexOf('noncomputable def blockValueL'));
   const sl=+a[1].match(/\(s := (\d+)\)/)[1];
-  mid+=subst(common[5].slice(common[5].indexOf('noncomputable def blockValueL'),common[5].indexOf('def m20480')),{28006150079:x,3036:y,410:re,54:sl,4:46,3:B});
+  mid+=subst(common[5].slice(common[5].indexOf('noncomputable def blockValueL'),common[5].indexOf('def m20480')),{28006150079:x,3036:y,410:re,54:sl,4:46,3:B,10:Math.ceil(Math.log2((y+1)/46))});
   for(const [j,,start,stride,width,n] of z.m){
     const b=rem(out.m[start]),c=rem(out.m[j]-out.m[start]),d=rem(out.m[j]);
-    mid+=`def m${j} : QM ${j} ${d} := advM ${start} ${stride} ${width} ${n} ${b} ${c} ${d} m${start}\n`;}
+    mid+=`def m${j} : QM ${j} ${d} := advM ${start} ${stride} ${Math.max(0,Math.ceil(Math.log2(stride/46)))} ${n} ${b} ${c} ${d} m${start}\n`;}
   mid+=a[5].slice(a[5].indexOf('theorem middle')).replace(/% \d+ = \d+ := by/,`% ${B} = ${rem(out.middle)} := by`).replace(/\(M := \d+\)/,`(M := ${B})`);
   sec.push(mid);
   const sp=rem(out.small+out.middle+out.cat);
