@@ -1,0 +1,73 @@
+name: Index changed paths of open upstream mathematics PRs
+'on':
+  push:
+    branches: ['research/math-fleet/w251']
+    paths:
+      - 'research/math-fleet/workers/w251/open-pr-inventory/**'
+      - '.github/workflows/w251-open-pr-inventory.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w251-open-oma-path-inventory
+  cancel-in-progress: false
+jobs:
+  inventory:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    env:
+      INVENTORY: research/math-fleet/workers/w251/open-pr-inventory
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: lane
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w251/open-pr-inventory
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: auditor
+          persist-credentials: false
+          ref: 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+          sparse-checkout: |
+            tools
+            research/math-fleet/workers/w68/open-batch-index
+      - name: Test complete and incomplete changed-file pages
+        run: |
+          python3 -I "lane/$INVENTORY/check.py"
+      - name: Restore immutable file observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          seed="lane/$INVENTORY/seed.json"
+          id=$(jq -er '.artifact_id | numbers' "$seed")
+          digest=$(jq -er '.sha256 | select(test("^[a-f0-9]{64}$"))' "$seed")
+          gh api "repos/tharunekam/math-work/actions/artifacts/$id/zip" > prior.zip
+          echo "$digest  prior.zip" | sha256sum --check
+          python3 - "$seed" <<'PY'
+          import json, pathlib, shutil, sys, zipfile
+          seed = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          names = ["cache.sqlite"]
+          if seed["resume_roster"]:
+              names.extend(["summary.json", "current-roster.jsonl.gz"])
+          folder = pathlib.Path("output")
+          folder.mkdir()
+          with zipfile.ZipFile("prior.zip") as z:
+              for name in names:
+                  with z.open(name) as src, (folder / name).open("wb") as dst:
+                      shutil.copyfileobj(src, dst)
+          PY
+          rm prior.zip
+      - name: Bind all PR files to their listed Git revisions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I "lane/$INVENTORY/index.py" auditor output --minutes 145
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('output/summary.json') != ''
+        with:
+          name: w251-open-pr-inventory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/
+          retention-days: 30
+          if-no-files-found: error
