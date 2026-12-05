@@ -50,8 +50,8 @@ jobs:
           git rev-parse HEAD > ../receipts/formal-base.txt
           git -C ../evidence rev-parse HEAD > ../receipts/source-commit.txt
           for module in KernelBridge ResidualCases SparseCases; do
-            echo "lake env lean -o ${module}.olean ${module}.lean" | tee -a ../receipts/commands.txt
-            LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)" /usr/bin/time -f 'seconds=%e max_rss_kb=%M exit=%x' -o "../receipts/${module}.time" lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; exec lean -o "$1.olean" "$1.lean"' bash "$module" 2>&1 | tee "../receipts/${module}.log"
+            echo "lake env lean -j1 -o ${module}.olean ${module}.lean" | tee -a ../receipts/commands.txt
+            LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)" /usr/bin/time -f 'seconds=%e max_rss_kb=%M exit=%x' -o "../receipts/${module}.time" lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; exec lean -j1 -o "$1.olean" "$1.lean"' bash "$module" 2>&1 | tee "../receipts/${module}.log"
           done
           grep -F 'Green17Bridge.Sparse.excludes124' ../receipts/SparseCases.log
           if grep -E 'sorryAx|declaration uses .sorry.|warning:|error:' ../receipts/*.log; then exit 1; fi

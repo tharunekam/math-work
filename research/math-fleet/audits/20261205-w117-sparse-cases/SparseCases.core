@@ -77,6 +77,5 @@ theorem exclude (rows : List Origin) (cube : List (Literal Nat))
     obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hm
     exact r.satisfied cube f hs hc (List.all_eq_true.mp provenance r hr)
   have hu := RUP.sound (formula rows) trace checked f
-  rw [hsat] at hu
-  contradiction
+  exact Bool.noConfusion (hsat.symm.trans hu)
 
