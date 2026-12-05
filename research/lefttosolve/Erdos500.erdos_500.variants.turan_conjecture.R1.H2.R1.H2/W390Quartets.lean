@@ -13,14 +13,17 @@ def color (G : Finset (Finset V)) (a b c : V) : Bool := decide (({a,b,c} : Finse
 def weight (G : Finset (Finset V)) (a b c d : V) : ℕ :=
   (color G a b d).toNat + (color G a c d).toNat + (color G b c d).toNat
 
+omit [Fintype V] in
 theorem color_bit (G : Finset (Finset V)) (a b c : V) :
     (color G a b c).toNat = (W390FaceLaw.bit G a b c : ℕ) := by
   by_cases h : ({a,b,c} : Finset V) ∈ G <;> simp [color, W390FaceLaw.bit, h]
 
+omit [Fintype V] in
 theorem weight_le_three (G : Finset (Finset V)) (a b c d : V) : weight G a b c d ≤ 3 := by
   unfold weight
   cases color G a b d <;> cases color G a c d <;> cases color G b c d <;> decide
 
+omit [Fintype V] in
 theorem shared_symmetric (G : Finset (Finset V)) (a b c d : V) :
     (color G a c d).toNat + (color G b c d).toNat =
       (color G a d c).toNat + (color G b d c).toNat := by

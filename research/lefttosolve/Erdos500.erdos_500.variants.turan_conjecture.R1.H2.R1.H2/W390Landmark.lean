@@ -260,6 +260,20 @@ theorem sum_missedHigh_le (w : V → V → ℕ) (r k : ℕ) :
 
 end Residual
 
+/-- Arithmetic for a single primary sample, with the finite sums treated as parameters. -/
+private theorem sample_loss_bound (a u n r f e z loss minority : ℕ)
+    (hz : z ≤ u*f + loss) (hloss : a*loss ≤ (a*2*minority+n)*u)
+    (hminority : minority ≤ 2*r+e) :
+    a*z ≤ a*u*f + (a*4*r+n)*u + a*2*u*e := by
+  calc
+    a*z ≤ a*(u*f + loss) := Nat.mul_le_mul_left a hz
+    _ = a*u*f + a*loss := by ring
+    _ ≤ a*u*f + (a*2*minority+n)*u := Nat.add_le_add_left hloss _
+    _ ≤ a*u*f + (a*2*(2*r+e)+n)*u :=
+      Nat.add_le_add_left (Nat.mul_le_mul_right u
+        (Nat.add_le_add_right (Nat.mul_le_mul_left (a*2) hminority) n)) _
+    _ = _ := by ring
+
 section Prediction
 
 variable [Fintype V] [DecidableEq V]
@@ -421,18 +435,27 @@ theorem landmark_error_count (color : V → Bool) (shared : V → V → ℕ)
     have hm := unresolved_minority color shared hsymm w hdecomp r s
     change min A.card B.card ≤ 2*r + E s at hm
     change (l+1)*errorSum A B dflt l ≤ ((l+1)*2*min A.card B.card+n)*n^l at hf
-    have hscaled := Nat.mul_le_mul_left ((l+1)*2*n^l) hm
-    have hsum := Nat.mul_le_mul_left (l+1) summ
-    nlinarith only [hf, hsum, hscaled]
-  have ha := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin k → V))) (fun s _ => term s)
-  simp only [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
-    Finset.card_univ, Fintype.card_fun, Fintype.card_fin] at ha
+    exact sample_loss_bound _ _ _ _ _ _ _ _ _ summ hf hm
+  have total_const (a : ℕ) : (∑ _s : Fin k → V, a) = a*n^k := by
+    change _ = a * (Fintype.card V)^k
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
+    exact Nat.mul_comm _ _
+  have sum_scaled (a : ℕ) (g : (Fin k → V) → ℕ) :
+      (∑ s, a*g s) = a * ∑ s, g s := (Finset.mul_sum _ _ _).symm
+  have ha : (l+1) * (∑ s : Fin k → V, ∑ t : Fin l → V, (mistakes color w dflt s t).card) ≤
+      (l+1)*n^l*(∑ s : Fin k → V, F s) + ((l+1)*4*r+n)*n^l*n^k +
+        (l+1)*2*n^l*(∑ s : Fin k → V, E s) := by
+    calc
+      _ = ∑ s : Fin k → V, (l+1) * (∑ t : Fin l → V, (mistakes color w dflt s t).card) :=
+        Finset.mul_sum _ _ _
+      _ ≤ ∑ s : Fin k → V, ((l+1)*n^l*F s + ((l+1)*4*r+n)*n^l + (l+1)*2*n^l*E s) :=
+        Finset.sum_le_sum (fun s _ => term s)
+      _ = _ := by
+        rw [Finset.sum_add_distrib, Finset.sum_add_distrib, sum_scaled _ F,
+          total_const (((l+1)*4*r+n)*n^l), sum_scaled _ E]
   have hf := Nat.mul_le_mul_left ((l+1)*n^l) (sum_forcedWrong_le color w hthree k)
   have he := Nat.mul_le_mul_left ((l+1)*2*n^l) (sum_missedHigh_le w r k)
-  change (l+1) * n^l * (∑ s : Fin k → V, F s) ≤ _ at hf
-  change (l+1) * 2 * n^l * (∑ s : Fin k → V, E s) ≤ _ at he
-  dsimp only [n] at *
-  nlinarith only [ha, hf, he]
+  exact ha.trans (Nat.add_le_add (Nat.add_le_add_right hf _) he)
 
 end Prediction
 
