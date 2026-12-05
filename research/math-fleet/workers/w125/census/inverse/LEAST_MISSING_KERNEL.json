@@ -1,0 +1,32 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "imports": {
+    "TerminalDigits.lean": "../../growth/repdigit-indices/TerminalDigits.lean"
+  },
+  "source_sha256": {
+    "TerminalDigits.lean": "df7c4a379a1bb895bb5a241c137bf9cb347e38810e629c9bfa6a9fc9bcb61523",
+    "LeastMissing.lean": "b5bb88023cf2621cbca574ef90ff29612bacef5abe11574ed7c4f11f44616730"
+  },
+  "runs": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o TerminalDigits.olean TerminalDigits.lean",
+      "exit_code": 0,
+      "diagnostics": [
+        "'A087597.W125.TerminalDigits.four_complete' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A087597.W125.TerminalDigits.bad_last_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A087597.W125.TerminalDigits.two_terminal_words' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A087597.W125.TerminalDigits.four_repdigit_families' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o LeastMissing.olean LeastMissing.lean",
+      "exit_code": 0,
+      "diagnostics": [
+        "'A087597.W125.LeastMissing.four_words' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A087597.W125.LeastMissing.missing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A087597.W125.LeastMissing.least_missing' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ],
+  "scope": "Arbitrary-length inverse word classification for 28, absence of T(7) from the image of all triangular inputs, and explicit attainment of each T(j) for j<7."
+}

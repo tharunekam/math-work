@@ -26,3 +26,7 @@ For $k\ge5$ we have $56\cdot2^k+62<5^k$. It holds at $k=5$, and increasing $k$ m
 Directly taking adjacent digit differences of the last column gives the second column. The index 7 is consequently the first failure in the actual image of all triangular inputs.
 
 This is an elementary proof of the first omitted output found in the [W125 all-length inverse census](https://github.com/tharunekam/math-work/tree/dab6b68e21567208944cda8297f3744d02062b60/research/math-fleet/workers/w125/census/inverse). The original census supplied its digit-word families and the verified smaller outputs. The factorization above proves the omission directly for arbitrary input length.
+
+## Lean verification
+
+[LeastMissing.lean](LeastMissing.lean) proves the four-family reduction, the exclusion for every nonnegative input index, and the explicit witnesses for all smaller output indices. It uses the existing W125 decimal function and triangular-number definition from [TerminalDigits.lean](../../growth/repdigit-indices/TerminalDigits.lean). The dependency and the proof were rebuilt in a clean directory using Lean 4.33.1 with warnings treated as errors. Both builds exited zero. All three global theorems use `propext`, `Classical.choice`, and `Quot.sound`. The [compiler receipt](LEAST_MISSING_KERNEL.json) contains the two commands, source digests, and exact axiom output.
