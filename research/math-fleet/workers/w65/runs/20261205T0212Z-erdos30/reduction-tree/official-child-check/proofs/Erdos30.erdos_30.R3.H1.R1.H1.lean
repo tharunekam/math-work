@@ -1,6 +1,6 @@
 import OMAReductions.R_Erdos30_erdos_30_R3_H1_R1
 
-/-
+/-!
 Left to Solve (https://lefttosolve.com)
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 The finite-field component is adapted from upstream reduction R1 as credited below.

@@ -36,6 +36,7 @@ cp "$work/oma/reductions/$child.lean" "$child_mod.lean"
 cp "$work/oma/$target" Evidence.lean
 cat > EvidenceAudit.lean <<'EOF'
 import Evidence
+/-! Type and axiom audit for the exact-doubling reduction hypothesis. -/
 example : ¬ (OMA.R_Erdos30_erdos_30_R3_H1_R1.H1) := OMA.disproof
 #print axioms OMA.disproof
 EOF
