@@ -117,3 +117,28 @@ jobs:
           cp "$PACKET/certificates/integration/EarlyGeometryApplied.lean" .
           check_one EarlyGeometryApplied
           grep -F 'Erdos132.Coverage.EarlyGeometry.six_site_root' EarlyGeometryApplied.log
+      - name: Package the checked early geometry modules for nine-site assembly
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/checked-early"
+          for object in *.olean; do
+            module="${object%.olean}"
+            for file in "$module.lean" "$module.log" "$module".olean* "$module".ir*; do
+              if test -f "$file"; then cp "$file" "$RUNNER_TEMP/checked-early/"; fi
+            done
+          done
+          test -e "$RUNNER_TEMP/checked-early/EarlyGeometryApplied.olean"
+          cd "$RUNNER_TEMP/checked-early"
+          git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD >source-commit.txt
+          lean --version >lean-version.txt
+          sha256sum *.lean *.olean >SHA256SUMS
+          tar -cf - . | zstd -q -T2 -5 -o "$GITHUB_WORKSPACE/early-six.tar.zst"
+      - name: Export the six-site proof and all generated dependencies
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-early-six-objects
+          path: early-six.tar.zst
+          if-no-files-found: error
+          compression-level: 0
