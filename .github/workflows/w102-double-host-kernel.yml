@@ -1,0 +1,96 @@
+name: W102 original-coordinate double host consequences
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/kernel-requests/double-host-consequences-v1.json']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+            research/lefttosolve/mo-460505/w102/kernel-requests
+      - name: Identify all three module blobs at the triggering immutable commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir stage receipts
+          echo "trigger=$(git rev-parse HEAD) run=$GITHUB_RUN_ID" | tee receipts/source.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          import json,re,subprocess
+          req=json.loads(Path('research/lefttosolve/mo-460505/w102/kernel-requests/double-host-consequences-v1.json').read_bytes())
+          expected={'TranslatedPlaneConflict':'c5b138a6ad00e5b9a7531ca38dc7fbd77a3b0438','ConditionalIntersectionLines':'f1f09001e96c9edda597605fde06a44587692912','DoubleHostConsequences':'99edc3b86d929f207a8b265dd2de65a0b9bbd4e1'}
+          assert req['module_blobs']==expected
+          log=Path('receipts/source.txt')
+          for mod,blob in expected.items():
+              key=mod+'.lean'
+              paths=list(Path('research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain').rglob(key))
+              assert len(paths)==1,(mod,paths)
+              actual=subprocess.check_output(['git','rev-parse','HEAD:'+str(paths[0])],text=True).strip()
+              assert actual==blob,(mod,actual)
+              data=subprocess.check_output(['git','cat-file','blob',actual])
+              assert paths[0].read_bytes()==data
+              assert not re.search(r'\b(?:sorry|admit)\b|^\s*(?:private\s+)?axiom\s+',data.decode(),re.M)
+              Path('stage',key).write_bytes(data)
+              with log.open('a') as f:print(mod,actual,sha256(data).hexdigest(),file=f)
+          PY
+          cat receipts/source.txt
+      - name: Install the original released Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y elan zstd; fi
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee receipts/toolchain.txt
+          elan run leanprover/lean4:v4.33.1 lean --githash | tee -a receipts/toolchain.txt
+          test "$(tail -n1 receipts/toolchain.txt)" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      - name: Compile sources and verify all five new transitive axiom audits
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd stage
+          export LEAN_PATH="$PWD"
+          for mod in TranslatedPlaneConflict ConditionalIntersectionLines DoubleHostConsequences; do
+            line=(elan run leanprover/lean4:v4.33.1 lean --json -j2 -R "$PWD" -o "$mod.olean" "$mod.lean")
+            printf '%q ' "${line[@]}" >> ../receipts/commands.txt
+            echo >> ../receipts/commands.txt
+            if "${line[@]}" > "../receipts/$mod.stdout" 2> "../receipts/$mod.stderr"; then rc=0; else rc=$?; fi
+            cat "../receipts/$mod.stdout" "../receipts/$mod.stderr"
+            printf '%s %d\n' "$mod" "$rc" | tee -a ../receipts/exit-status.txt
+            test "$rc" -eq 0
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re
+          goal=set(["PlaneTranslateCertificate.short1271_of_double911","PlaneTranslateCertificate.contradiction_of_double1249","PlaneTranslateCertificate.contradiction_of_double1777","PlaneTranslateCertificate.sum1722_of_doubleRow28","PlaneTranslateCertificate.sum1825_of_doubleRow61"])
+          names={}
+          for line in Path('../receipts/DoubleHostConsequences.stdout').read_text().splitlines():
+              if not line.strip():continue
+              msg=json.loads(line)
+              assert msg['severity']=='information',msg
+              m=re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",msg['data'])
+              assert m,msg
+              names[m[1]]=[k.strip() for k in (m[2] or '').split(',') if k.strip()]
+          assert set(names)==goal and all(set(x)<={'propext','Quot.sound','Classical.choice'} for x in names.values()),names
+          Path('../receipts/axioms.json').write_text(json.dumps(names,indent=2)+'\n')
+          print(names)
+          PY
+          sha256sum *.lean *.olean | tee ../receipts/hashes.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w102-original-coordinate-double-host-kernel
+          path: |
+            receipts/
+            stage/*.lean
+          retention-days: 90
