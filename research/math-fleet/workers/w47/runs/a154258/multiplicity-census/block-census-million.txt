@@ -1,0 +1,8 @@
+The independent blocked exact counter uses an odd-prime byte sieve and direct vector additions of shifts in 8192-input blocks. It computes both ordered and distinct-prime counts in one pass. It matched the exact GMP polynomial-product census at 1,000,000 byte for byte. This avoids the GMP peak allocation encountered in the first attempt at 20,000,000.
+
+g++ -O3 -std=c++17 -Wall -Wextra -Werror block_census.cpp -o block_census
+./block_census 1000000 > block-million.txt
+cmp 1000000.txt block-million.txt
+Exit 0. SHA256:
+1550355e28d2907710d2e6f10b8e65bfe9231a73dd06feac247437a3bd2f0792  block-million.txt
+1550355e28d2907710d2e6f10b8e65bfe9231a73dd06feac247437a3bd2f0792  1000000.txt
