@@ -56,4 +56,48 @@ theorem TrianglePath.closed_cycles {V : Type*} {G : SimpleGraph V}
     (fun _ => by simpa only [finish, List.head_cons] using close)
   rwa [size] at ring
 
+/-- In a graph without four- and eight-cycles an expanded path across two
+through seven triangles cannot be closed by an edge between its endpoints. -/
+theorem TrianglePath.no_short_closure {V : Type*} {G : SimpleGraph V}
+    {n : ℕ} {u w : V} {full : List V} (h : TrianglePath G.Adj n u w full)
+    (hs : full.Nodup) (low : 2 ≤ n) (high : n ≤ 7)
+    (noFour : ¬ cycleGraph 4 ⊑ G) (noEight : ¬ cycleGraph 8 ⊑ G) : ¬ G.Adj w u := by
+  intro edge
+  by_cases small : n ≤ 3
+  · have size : n + (3 - n) + 1 = 4 := by omega
+    have ring := h.closed_cycles hs edge (3 - n) (by omega) (by omega)
+    exact noFour (size ▸ ring)
+  · have size : n + (7 - n) + 1 = 8 := by omega
+    have ring := h.closed_cycles hs edge (7 - n) (by omega) (by omega)
+    exact noEight (size ▸ ring)
+
+/-- Two disjoint triangle paths joined at both ends produce cycles with
+independently selected detours on the two sides. -/
+theorem TrianglePath.two_routes {V : Type*} {G : SimpleGraph V}
+    {n m : ℕ} {u v a b : V} {full₁ full₂ : List V}
+    (p : TrianglePath G.Adj n u v full₁) (q : TrianglePath G.Adj m a b full₂)
+    (distinct : (full₁ ++ full₂).Nodup) (bridge : G.Adj v a) (close : G.Adj b u)
+    (i j : ℕ) (hi : i ≤ n) (hj : j ≤ m) (large : 3 ≤ n + i + (m + j) + 2) :
+    cycleGraph (n + i + (m + j) + 2) ⊑ G := by
+  obtain ⟨xs, sx, cx, lx, nx⟩ := p.route i hi
+  obtain ⟨ys, sy, cy, ly, ny⟩ := q.route j hj
+  obtain ⟨dx, dy, apart⟩ := List.nodup_append.mp distinct
+  have simple : ((u :: xs) ++ (a :: ys)).Nodup := by
+    exact List.nodup_append.mpr ⟨sx.nodup dx, sy.nodup dy,
+      fun x hx y hy => apart x (sx.subset hx) y (sy.subset hy)⟩
+  have path : ((u :: xs) ++ (a :: ys)).IsChain G.Adj := by
+    apply cx.append cy
+    simpa [lx] using bridge
+  have size : ((u :: xs) ++ (a :: ys)).length = n + i + (m + j) + 2 := by
+    simp only [List.length_append, List.length_cons]
+    omega
+  have last : (a :: ys).getLast (by simp) = b := by
+    simpa only [List.getLast?_eq_some_getLast (List.cons_ne_nil a ys),
+      Option.some.injEq] using ly
+  have ring := OMA.R_Erdos64_erdos_64_R4.cycle_of_ring G ((u :: xs) ++ (a :: ys))
+    (by simpa only [size] using large) simple path (fun hn => by
+      rw [List.getLast_append_of_ne_nil hn (List.cons_ne_nil a ys), last]
+      exact close)
+  rwa [size] at ring
+
 end Erdos64C8
