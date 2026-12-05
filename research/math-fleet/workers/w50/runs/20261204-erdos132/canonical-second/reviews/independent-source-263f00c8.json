@@ -2,7 +2,7 @@
   "schema": "w50.independent_source_review.v1",
   "reviewed_at_utc": "2026-12-05T13:14:00Z",
   "reviewer": "Independent W50 nine-site combinatorial coverage agent (/root/fleet_audit). I did not author the second-distance geometry or its submission.",
-  "assessment": "SOURCE_REVIEW_PASSED_KERNEL_VERDICT_PENDING",
+  "assessment": "INDEPENDENTLY_REVIEWED_AND_OFFICIALLY_KERNEL_ACCEPTED",
   "candidate": {
     "repository": "tharunekam/math-work",
     "commit": "8fa3e63f98ed7995e7c934904498bb5b8eba3677",
@@ -62,14 +62,83 @@
     "submission_credit": "The final theorem's doc comment identifies Vesztergombi (1987). W50 supplies the Lean formalization. The reviewer claims no authorship of that geometry."
   },
   "kernel": {
-    "status": "PENDING_FOR_THIS_EXACT_DIGEST",
-    "workflow_run": 47523415371,
-    "job_ids": [
-      145684524433,
-      145684524772
-    ],
-    "previous_run": 47522009313,
-    "previous_verdict": "A different source revision 3a88e88218af7f12eca27c7a0ff41b62b04b0bc7 was rejected. Its lint target/prerequisite matched the canonical definition. The current diff revises the rank-zero cardinal inclusion, removes the unused failing auxiliary declaration, and corrects the five-neighbor endpoint proof. The earlier verdict is not evidence of acceptance or rejection of the reviewed digest."
+    "status": "ACCEPTED_EXACT_REVIEWED_DIGEST",
+    "workflow": 47523415371,
+    "job": 145684524772,
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47523415371/job/145684524772",
+    "source_sha256": "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777",
+    "source_bytes": 75644,
+    "worker_head": "8fa3e63f98ed7995e7c934904498bb5b8eba3677",
+    "upstream_checker_base": "32293c08c8411ad2f141370d018f715b3d90fa89",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "toolchain": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "command": "OMA_FC=/home/runner/work/math-work/math-work/formal bash tools/check.sh proofs/erdos-132.R2.H1.R1.H1.lean /home/runner/work/math-work/math-work/results/verdict.json",
+    "exit_status": 0,
+    "verdict": {
+      "file": "proofs/erdos-132.R2.H1.R1.H1.lean",
+      "type": "step",
+      "problem": "erdos-132.R2.H1.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_erdos_132_R2_H1_R1",
+      "errors": [],
+      "target": "OMA.R_erdos_132_R2_H1_R1.H1",
+      "prerequisite": "reductions/erdos-132.R2.H1.R1.lean",
+      "needsReduction": "erdos-132.R2.H1.R1",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMA_AUDIT_beef1f5995b377820af9c3ebdd0e6c90\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "approved_artifact": {
+      "id": 15934824302,
+      "zip_sha256": "1a2a47b16fc7786754c0542479836c4722fea9f542c59cbfd9640f603fd91444",
+      "entry_manifest": {
+        "check.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "lint.json": {
+          "sha256": "704ab5d18e1d19ab0655c293cf26380988d11ac341bf3388fb5f63c4ab093ea3",
+          "bytes": 372
+        },
+        "command.txt": {
+          "sha256": "1fa1e65294203832144f6aab23203dab200a33e903832f50a9ad3ea74d3c0afd",
+          "bytes": 165
+        },
+        "proofs/erdos-132.R2.H1.R1.H1.lean": {
+          "sha256": "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777",
+          "bytes": 75644
+        },
+        "source.txt": {
+          "sha256": "f331e33fac805c6d850edb5bbf37d48f5c402d229178a3404bd5694d892f8649",
+          "bytes": 286
+        },
+        "status.txt": {
+          "sha256": "35d86d9b4c13912522fadc39d9eef18ce2f29fb34debc1748c5bf4134d92716c",
+          "bytes": 15
+        },
+        "toolchain.txt": {
+          "sha256": "0110641c723d5ff89249b4eea2e67e3ddb9b6fb97d5849563c7a5f60742350cf",
+          "bytes": 107
+        },
+        "verdict.json": {
+          "sha256": "8b55ba6baf0cc26822e77b6d80d8d9285f58f82beb49ff44371583fba7769aef",
+          "bytes": 605
+        }
+      }
+    }
   },
-  "concerns": "No statement weakening, circular target invocation, unproved geometric premise, or source-level integrity issue identified. The raw official accepted verdict and the transitive axiom list on this exact digest remain to be observed."
+  "concerns": "No statement weakening, circular target invocation, unproved geometric premise, or source-level integrity issue identified. The raw official accepted verdict and the transitive axiom list on this exact digest remain to be observed.",
+  "original_source_review_utc": "2026-12-05T13:14:00Z",
+  "verified_at_utc": "2026-12-05 13:47:41 UTC",
+  "publication": {
+    "status": "HOLD_COMPETING_UPSTREAM_SUBMISSION",
+    "upstream_pr": 198111,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/198111",
+    "file": "proofs/erdos-132.R2.H1.R1.H1.lean",
+    "opened": "2026-12-05T12:12:33Z",
+    "scope": "This proof review establishes exact W50 kernel acceptance. The existing overlapping submission holds any W50 publication."
+  }
 }
