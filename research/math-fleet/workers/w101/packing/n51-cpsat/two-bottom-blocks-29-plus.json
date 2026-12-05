@@ -1,0 +1,100 @@
+{
+  "scope": "N51, 126- and 176-squares. One entire edge of the 176-square is covered by two guillotine rectangles using at least 29 distinct original labels between them. The two rectangles each have a full edge on the board boundary.",
+  "generator": "c12b308e9cb308bf10d697a61e5f024c68493d73",
+  "solver": "8b736975fede0f6e4932afd17fff8161653398d1",
+  "lower_bound": "71c1e1d5866e7e48a2211038d1285d2a84c17cf8",
+  "commands": [
+    "node windmill_holes.mjs 55000000 --geometry > geometry.json",
+    "node bottom_block_instances.mjs geometry.json 29 51 > cases.in",
+    "g++ -O3 -std=c++17 -Wall -Wextra -Werror two_bottom_blocks.cpp -o check",
+    "./check < cases.in"
+  ],
+  "result": "All area-compatible anchor geometries were exhausted. No such two-board packing exists. The larger unrestricted problem remains open.",
+  "inspectedGeometries": 12296,
+  "areaCompatible": 11013,
+  "complete": 11013,
+  "nodes": 361456345,
+  "splits": 4932227,
+  "solvedFirst": 0,
+  "small_subgroup": {
+    "remainingLabels": "16..19",
+    "cases": 1208,
+    "nodes": 47146,
+    "splits": 64781,
+    "complete": 1208
+  },
+  "batches": [
+    {
+      "cases": 1646,
+      "first": 1804,
+      "last": 3724,
+      "complete": 1646,
+      "splits": 249028,
+      "nodes": 771921,
+      "firstBoardSolutions": 0,
+      "pending": [],
+      "found": [],
+      "sha256": "d0d5d5f745689335a8a2f8d1a13a97ef4a479a2f47df540610f92a5ce74abe06"
+    },
+    {
+      "cases": 1550,
+      "first": 3725,
+      "last": 5499,
+      "complete": 1550,
+      "splits": 493042,
+      "nodes": 3815672,
+      "firstBoardSolutions": 0,
+      "pending": [],
+      "found": [],
+      "sha256": "a7762fdda5e5044953da50c1797fc3211eb1b7ad231fcf8efda6cc8a980ab647"
+    },
+    {
+      "cases": 1528,
+      "first": 5500,
+      "last": 7044,
+      "complete": 1528,
+      "splits": 522821,
+      "nodes": 13142915,
+      "firstBoardSolutions": 0,
+      "pending": [],
+      "found": [],
+      "sha256": "895d444e562087a5511c5a88e14e4e4bc6e86e247de84d4ee048d1134ac0d95f"
+    },
+    {
+      "cases": 1700,
+      "first": 7045,
+      "last": 8910,
+      "complete": 1700,
+      "splits": 1116579,
+      "nodes": 51151768,
+      "firstBoardSolutions": 0,
+      "pending": [],
+      "found": [],
+      "sha256": "2de8c557a7826a89b802b3875ea35c49af169738397426b5c9d20f16f306fbd7"
+    },
+    {
+      "cases": 1700,
+      "first": 8911,
+      "last": 10610,
+      "complete": 1700,
+      "splits": 1302547,
+      "nodes": 118940648,
+      "firstBoardSolutions": 0,
+      "pending": [],
+      "found": [],
+      "sha256": "a5a279851cec46a8f795818d9fcb6bb4cbe118632b8532a0ea815e2ca874293b"
+    },
+    {
+      "cases": 1681,
+      "first": 10611,
+      "last": 12295,
+      "complete": 1681,
+      "splits": 1183429,
+      "nodes": 173586275,
+      "firstBoardSolutions": 0,
+      "pending": [],
+      "found": [],
+      "sha256": "9a318211703e34410487d3e91ed81799908c1ef0d5b7cecffc33ee000537fe9c"
+    }
+  ]
+}
