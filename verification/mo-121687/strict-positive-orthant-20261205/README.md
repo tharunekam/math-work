@@ -1,0 +1,11 @@
+# Strict coordinate monotonicity for MathOverflow 121687
+
+`MO121687Supplement.strict_coordinate` proves that Ewan Delanoy’s polynomial strictly increases when one coordinate of a positive real input increases and every other coordinate stays fixed. The result holds in every dimension at least three. It settles the strict reading of part (1) on the open positive orthant. [Original problem](https://mathoverflow.net/questions/121687)
+
+W66 developed the strict monotonicity argument in seven Lean modules. The accepted coefficient theorem supplies nonnegative coefficients. W66’s argument also shows that every coordinate occurs in the polynomial. At positive inputs, at least one nonzero monomial therefore increases strictly when that coordinate increases. W68 repaired a reserved identifier, cleaned up a linter warning and independently checked the final theorem’s signature and axioms. [W66 proof source](https://github.com/tharunekam/math-work/tree/0b68b51d77fee8d56de36308f7c756ae15cfa906/recovery/whole-problem-review/mo-121687/lean)
+
+The accepted coefficient proof credits @tharunekam, with the reduction by @UlteriorAI and a desk contribution by @MMexicann. The `upstream` directory preserves the exact published statement and coefficient proof bytes. [Accepted coefficient proof](https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/proofs/mo-121687.lean)
+
+Lean 4.33.1 compiled all eight supplement and review modules with automatic implicit parameters disabled and warnings treated as errors. The final theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. The published statement template emitted its existing placeholder warning, and the coefficient proof emitted existing linter warnings. The exact theorem’s axiom report contains no `sorryAx`. The complete 54-file artifact records every compiler command, standard output, standard error and exit code. [Verification job](https://github.com/tharunekam/math-work/actions/runs/47505303561/job/145628118413)
+
+Run `python3 check_receipt.py` from this directory to verify the archived compiler inputs and outputs against the published artifact digest. `verify.py` and `workflow.yml` preserve the compiler runner and its pinned environment.
