@@ -1,0 +1,26 @@
+name: Audit the canonical Erdős 687 root and ancestor directly through commit history
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths: ['research/math-fleet/workers/w241/next-census/e687_history.py','.github/workflows/w241-e687-history.yml']
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w241/next-census
+      - run: python3 research/math-fleet/workers/w241/next-census/e687_history.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-e687-canonical-history-${{ github.sha }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
