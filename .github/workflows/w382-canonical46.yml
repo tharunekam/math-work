@@ -1,0 +1,110 @@
+name: Certify the one-based 40 to 46 interval bounds from all 96 checked cases
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-canonical46.yml'
+      - 'research/math-fleet/workers/w382/extrema/CanonicalBridge.lean'
+      - 'research/math-fleet/workers/w382/extrema/Bounds90Finset.lean'
+      - 'research/math-fleet/workers/w382/extrema/join_arm.py'
+permissions:
+  contents: read
+  actions: read
+env:
+  ORIGINAL: prior/research/math-fleet/workers/w128
+  SCRIPTS: current/research/math-fleet/workers/w382/extrema
+  FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+jobs:
+  interval:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: exact-extrema-base
+          run-id: 47534411765
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: exact-extrema-group-*
+          run-id: 47534411765
+          github-token: ${{ github.token }}
+          merge-multiple: true
+      - name: Check immutable receipts and assemble the global interval theorem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir build
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47534411765/artifacts?per_page=100" > build/provenance.json
+          tar -xzf base.tar.gz -C build
+          for lane in {0..11}; do tar -xzf "group-$lane.tar.gz" -C build; done
+          python3 "$SCRIPTS/join_arm.py" cubes build build/provenance.json
+          python3 "$SCRIPTS/check.py" join "$ORIGINAL" build | tee build/assembly.stdout
+      - name: Archive the global bound before restoring Mathlib
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: boolean-interval90-le46
+          path: |
+            build/*.receipt.json
+            build/Bound46.*
+            build/VerifiedExact24.*
+            build/CheckFinal.*
+            build/assembly.stdout
+            build/provenance.json
+          retention-days: 30
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the upstream environment and build the canonical progression predicate
+        run: |
+          set -euo pipefail
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          cd formal
+          lake exe cache get > ../build/mathlib-cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../build/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../build/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean | tee ../build/formal-build.log
+      - name: Compile the one-based bounds and audit all six exports
+        run: |
+          set -euo pipefail
+          script="$PWD/$SCRIPTS/join_arm.py"
+          original="$PWD/$ORIGINAL"
+          build="$PWD/build"
+          cd formal
+          lake env python3 -I "$script" canonical "$build" "$original" | tee "$build/canonical.stdout"
+      - name: Archive the kernel transcripts, sources and exact hashes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: canonical-interval90-bounds-${{ github.sha }}
+          path: |
+            build/*.receipt.json
+            build/*.log
+            build/provenance.json
+            build/*.stdout
+            build/*.command
+            build/packages.tsv
+            build/Bounds90Finset.*
+            build/CanonicalAudit.*
+            build/IntervalBridge.lean
+            build/CountTransfer.lean
+            build/SharpWitness90*.lean
+            build/CheckFinal.*
+            build/VerifiedExact24.lean
+            build/Bound46.lean
+          retention-days: 30
