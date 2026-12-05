@@ -1,0 +1,70 @@
+name: W840 construct checked orientation certificates
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['research/math-fleet/workers/w840/replay/produce.py']
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [root, '0120', '0121']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 15
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w840/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7ba6071d69a6367ff63f35097bd51cfe438e01a3
+          path: support
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w138-e107-solver/
+            /research/math-fleet/workers/w93/
+      - name: Install pinned proof-producing solver
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" lean-4.33.1-linux/bin/cadical
+          echo "E107_CADICAL=$RUNNER_TEMP/lean-4.33.1-linux/bin/cadical" >> "$GITHUB_ENV"
+          echo "E107_SUPPORT=$PWD/support" >> "$GITHUB_ENV"
+      - name: Generate a refutation and independently replay its reasons
+        env:
+          ROLE: ${{ matrix.role }}
+        run: python3 -u evidence/research/math-fleet/workers/w840/replay/produce.py "$ROLE"
+      - name: Archive the refutation, exact candidate and replay data
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w840-replayed-${{ matrix.role }}-${{ github.sha }}
+          path: evidence/research/math-fleet/workers/w840/generated/${{ matrix.role }}/
+          if-no-files-found: warn
+      - name: Checkpoint the exact evidence on the claimed worker branch
+        if: success()
+        working-directory: evidence
+        env:
+          ROLE: ${{ matrix.role }}
+        run: |
+          set -euo pipefail
+          git config user.name 'math-work verification'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cd "$GITHUB_WORKSPACE/evidence"
+          git add -- "research/math-fleet/workers/w840/generated/$ROLE"
+          git commit -m "Erdos107 fourth case: preserve $ROLE refutation and exact Lean candidate; 0 candidate sorry"
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --no-tags origin refs/heads/research/math-fleet/w840
+            git rebase FETCH_HEAD
+            if git push origin HEAD:refs/heads/research/math-fleet/w840; then exit 0; fi
+          done
+          exit 1
