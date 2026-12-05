@@ -1,0 +1,36 @@
+/home/runner/work/_temp/w34-lean-zc48ir_9/W34EndpointAnnulus.lean:27:48: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in B..R, F x ∂?m.421 + ∫ (x : ℝ) in B..R, (F ∘ fun a => -a) x ∂?m.421
+in the target expression
+  ∫ (x : ℝ) in B..R, (G x ^ 4 + G (-x) ^ 4) * endpointLoss (x * h) =
+    (∫ (x : ℝ) in B..R, F x) + ∫ (x : ℝ) in B..R, F (-x)
+
+G : ℝ → ℝ
+hG : Continuous G
+hi : Integrable (fun t => G t ^ 4) volume
+B R : ℝ
+hB : 0 ≤ B
+hBR : B ≤ R
+h : ℝ
+F : ℝ → ℝ := fun t => G t ^ 4 * endpointLoss (h * t)
+hFc : Continuous F
+hFi : Integrable F volume
+hFp : ∀ (t : ℝ), 0 ≤ F t
+⊢ ∫ (x : ℝ) in B..R, (G x ^ 4 + G (-x) ^ 4) * endpointLoss (x * h) =
+    (∫ (x : ℝ) in B..R, F x) + ∫ (x : ℝ) in B..R, F (-x)
+/home/runner/work/_temp/w34-lean-zc48ir_9/W34EndpointAnnulus.lean:15:75: error: unsolved goals
+G : ℝ → ℝ
+hG : Continuous G
+hi : Integrable (fun t => G t ^ 4) volume
+B R : ℝ
+hB : 0 ≤ B
+hBR : B ≤ R
+h : ℝ
+F : ℝ → ℝ := fun t => G t ^ 4 * endpointLoss (h * t)
+hFc : Continuous F
+hFi : Integrable F volume
+hFp : ∀ (t : ℝ), 0 ≤ F t
+he :
+  ∫ (x : ℝ) in B..R, (G x ^ 4 + G (-x) ^ 4) * endpointLoss (x * h) = (∫ (x : ℝ) in B..R, F x) + ∫ (t : ℝ) in -R..-B, F t
+hc : 0 ≤ ∫ (x : ℝ) in -B..B, F x
+hfull : ∫ (t : ℝ) in -R..R, F t ≤ loss G h
+⊢ ∫ (x : ℝ) in B..R, (G x ^ 4 + G (-x) ^ 4) * endpointLoss (x * h) ≤ loss G h
