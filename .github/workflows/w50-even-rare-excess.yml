@@ -1,4 +1,4 @@
-name: Verify the sharp even-cardinality rare-distance budget
+name: Verify the even-site bound and explicit rare-distance examples
 on:
   push:
     branches: [research/math-fleet/w50]
@@ -6,6 +6,12 @@ on:
       - .github/workflows/w50-even-rare-excess.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/EvenRareExcess.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TriangularModels.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinTernary.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinTriangleFamily.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinPlanarSites.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LatticeRareExamples.lean
 permissions:
   contents: read
 concurrency:
@@ -74,7 +80,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in lines/CollinearRare finite/EvenRareExcess; do
+          for module in lines/CollinearRare finite/EvenRareExcess finite/PlanarGram finite/TriangularModels incidence/EisensteinTernary incidence/EisensteinTriangleFamily incidence/EisensteinPlanarSites finite/LatticeRareExamples; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
