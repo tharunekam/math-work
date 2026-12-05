@@ -1,0 +1,66 @@
+name: W65 mixed chart witness search
+on:
+  push:
+    branches: [research/math-fleet/w65]
+    paths:
+      - research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/continuation-3/mixed-chart-search/search.cpp
+      - research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/continuation-3/mixed-chart-search/verify.py
+      - research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/continuation-3/mixed-chart-search/run_segment.sh
+      - .github/workflows/w65-mixed-chart-search.yml
+permissions:
+  contents: read
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {field: 32, first: 0, block: 43690}
+          - {field: 128, first: 0, block: 8192}
+          - {field: 128, first: 24576, block: 8192}
+    env:
+      FIELD_ORDER: ${{ matrix.field }}
+      START_TRIAL: ${{ matrix.first }}
+      BLOCK_SIZE: ${{ matrix.block }}
+      SWEEPS: 2048
+      SEARCH_SEED: 650030
+      SOURCE_DIR: research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/continuation-3/mixed-chart-search
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: /research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/continuation-3/mixed-chart-search/
+          sparse-checkout-cone-mode: false
+      - name: Compile constructive witness search
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Werror "$SOURCE_DIR/search.cpp" -o search
+      - name: Construct and independently check segment 0
+        run: bash "$SOURCE_DIR/run_segment.sh" 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w65-mixed-${{ matrix.field }}-${{ matrix.first }}-s0-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/segment-0/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Construct and independently check segment 1
+        run: bash "$SOURCE_DIR/run_segment.sh" 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w65-mixed-${{ matrix.field }}-${{ matrix.first }}-s1-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/segment-1/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Construct and independently check segment 2
+        run: bash "$SOURCE_DIR/run_segment.sh" 2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w65-mixed-${{ matrix.field }}-${{ matrix.first }}-s2-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/segment-2/
+          if-no-files-found: error
+          retention-days: 30
