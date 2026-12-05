@@ -1,0 +1,4 @@
+# Degree 22
+The enumeration finds 21 Frobenius orbits of four-uniform unit powers in GF(2²²). The first stage certifies the differential bounds for every unit orbit on GF(2¹¹). It leaves 31 base orbits. Combining the base and trace-one slices gives six-input witnesses for 20,875 of the 21,142 normalized lifts. Of the remaining 267 orbits, 21 belong to the inverse, Gold and Kasami families or their compositional inverses. A full-field search supplies one six-input certificate for each of the 123 reciprocal pairs left over. The independent carryless-multiplication verifier checks all 246 excluded orbits. The list of 21 canonical exponents serves as the input to the degree-44 restriction.
+    
+Run `bash run.sh OUT` to regenerate all witnesses and the canonical base table, then verify every digest. The computation proves this finite upper bound by exhaustive arithmetic. The general positive result for the named families is available in W23's Lean development.

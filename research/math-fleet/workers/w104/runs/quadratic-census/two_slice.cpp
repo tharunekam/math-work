@@ -15,11 +15,49 @@ void check(bool condition, const char *message) {
     if (!condition) throw std::runtime_error(message);
 }
 
+struct Projection {
+    U order;
+    std::vector<uint8_t> allowed;
+};
+
+Projection load_projection(U degree, const char* path) {
+    check(degree >= 2 && degree <= 25, "unsupported projection degree");
+    const U order = (U(1) << degree) - 1;
+    Projection filter{order, std::vector<uint8_t>(order)};
+    std::ifstream file(path);
+    check(file.is_open(), "missing projection census");
+    std::string line;
+    check(bool(std::getline(file, line)), "empty projection census");
+    while (std::getline(file, line)) {
+        std::istringstream row(line);
+        std::string exponent, length, delta;
+        std::getline(row, exponent, ',');
+        std::getline(row, length, ',');
+        std::getline(row, delta, ',');
+        if (delta != "2" && delta != "4") continue;
+        U d = std::stoul(exponent);
+        check(d > 0 && d < order, "invalid projection exponent");
+        for (U j = 0; j < degree; ++j) {
+            filter.allowed[d] = true;
+            d = (d << 1) % order;
+        }
+    }
+    return filter;
+}
+
 int main(int argc, char **argv) {
-    check(argc == 4, "usage: two_slice degree low_bits subfield.csv");
+    check(argc >= 4 && (argc - 4) % 2 == 0,
+          "usage: two_slice degree low_bits subfield.csv [projection_degree census.csv]...");
     const auto m = std::stoul(argv[1]);
     check(m >= 2 && m <= 24, "degree range");
     const U q = U(1) << m, a = q - 1, h = q + 1;
+    std::vector<Projection> projections;
+    for (int i = 4; i < argc; i += 2) {
+        const U degree = std::stoul(argv[i]);
+        check(degree && (2 * m) % degree == 0, "projection is not a subfield");
+        projections.push_back(load_projection(degree, argv[i + 1]));
+    }
+    V rejected_by_projection = 0;
     const U polynomial = q | U(std::stoul(argv[2], nullptr, 0));
     std::vector<U> exp(2 * a), log(q, q);
     U p = 1;
@@ -89,6 +127,16 @@ int main(int argc, char **argv) {
         for (U j = 1; j <= q / 2; ++j) denom[j] = a - (V(s) * torus_log[j] % a);
         for (U r = 1; r <= q / 2; ++r) {
             if (std::gcd(r, h) != 1) continue;
+            if (!projections.empty()) {
+                const V d = s + V(a) * (V((r + h - s) % h) * (q / 2) % h);
+                check(d % a == s && d % h == r, "CRT exponent reconstruction");
+                if (std::any_of(projections.begin(), projections.end(), [&](const Projection& f) {
+                    return !f.allowed[d % f.order];
+                })) {
+                    ++rejected_by_projection;
+                    continue;
+                }
+            }
             ++processed;
             bool found = false;
             U jr = 0;
@@ -120,6 +168,7 @@ int main(int argc, char **argv) {
             }
         }
     }
+    if (!projections.empty()) std::cerr << "proper-subfield exclusions=" << rejected_by_projection << '\n';
     std::cerr << "normalized candidates=" << processed << " survive=" << survived
               << " trace-one pairs tested=" << tested << '\n';
 }

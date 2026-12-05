@@ -1,0 +1,71 @@
+name: W104 degree-44 exhaustive census
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree44.yml'
+      - 'research/math-fleet/workers/w104/runs/degree44/**'
+permissions:
+  contents: read
+env:
+  RESEARCH: research/math-fleet/workers/w104/runs
+jobs:
+  base:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs
+      - name: Rebuild both proper-subfield censuses
+        run: |
+          bash "$RESEARCH/degree22/run.sh" "$RUNNER_TEMP/base"
+          "$RUNNER_TEMP/base/subfield_sieve" 4 0x3 > "$RUNNER_TEMP/base4.csv"
+          python3 "$RESEARCH/quadratic-census/check_base.py" 4 0x3 "$RUNNER_TEMP/base4.csv"
+          cmp "$RUNNER_TEMP/base4.csv" "$RESEARCH/degree44/base4.csv"
+  sweep:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs
+      - name: Stream every projected class through an independent replay
+        run: python3 "$RESEARCH/degree44/shard.py" "${{ matrix.shard }}" "$RUNNER_TEMP/census"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: degree44-shard-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/census/*.csv
+            ${{ runner.temp }}/census/*.json
+            ${{ runner.temp }}/census/*.log
+  finish:
+    needs: sweep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: ${{ runner.temp }}/shards
+          pattern: degree44-shard-*
+      - name: Combine coverage and check final full-field witnesses
+        run: python3 "$RESEARCH/degree44/collect.py" "$RUNNER_TEMP/shards" "$RUNNER_TEMP/final"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: degree44-final
+          path: |
+            ${{ runner.temp }}/final/*.csv
+            ${{ runner.temp }}/final/*.tsv
