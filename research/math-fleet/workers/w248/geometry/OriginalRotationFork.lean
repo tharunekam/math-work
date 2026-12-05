@@ -63,14 +63,14 @@ private theorem last_two {α : Type} (w : List α) (h : 2 ≤ w.length) :
     ∃ u a b, w = u ++ [a,b] := by
   cases hr : w.reverse with
   | nil =>
-    have hz := congrArg List.length hr
-    simp at hz
+    have hz : w.length = 0 := by
+      simpa only [List.length_reverse, List.length_nil] using congrArg List.length hr
     omega
   | cons b z =>
     cases z with
     | nil =>
-      have hz := congrArg List.length hr
-      simp at hz
+      have hz : w.length = 1 := by
+        simpa only [List.length_reverse, List.length_cons, List.length_nil] using congrArg List.length hr
       omega
     | cons a u =>
       exact ⟨u.reverse,a,b, by simpa using congrArg List.reverse hr⟩
