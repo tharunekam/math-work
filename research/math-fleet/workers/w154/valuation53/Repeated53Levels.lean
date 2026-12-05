@@ -85,85 +85,85 @@ theorem pow53_dvd {e k : ℕ} (h : e % (2 * 2 ^ k) = 2 ^ k) :
   rw [one_pow, ← pow_mul, ← he] at key
   rwa [add_comm 1]
 
-private theorem prime_78137786369 : Nat.Prime 78137786369 :=
+theorem prime_78137786369 : Nat.Prime 78137786369 :=
   prime_of_lucas 78137786369 3 16 [(2, 21), (19, 1), (37, 1), (53, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_815611772929 : Nat.Prime 815611772929 :=
+theorem prime_815611772929 : Nat.Prime 815611772929 :=
   prime_of_lucas 815611772929 13 16 [(2, 22), (3, 1), (53, 1), (1223, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_534639542273 : Nat.Prime 534639542273 :=
+theorem prime_534639542273 : Nat.Prime 534639542273 :=
   prime_of_lucas 534639542273 3 16 [(2, 24), (11, 1), (2897, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_75161927681 : Nat.Prime 75161927681 :=
+theorem prime_75161927681 : Nat.Prime 75161927681 :=
   prime_of_lucas 75161927681 3 16 [(2, 31), (5, 1), (7, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_3221225472001 : Nat.Prime 3221225472001 :=
+theorem prime_3221225472001 : Nat.Prime 3221225472001 :=
   prime_of_lucas 3221225472001 7 16 [(2, 33), (3, 1), (5, 3)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_12232066859009 : Nat.Prime 12232066859009 :=
+theorem prime_12232066859009 : Nat.Prime 12232066859009 :=
   prime_of_lucas 12232066859009 3 16 [(2, 37), (89, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_2754276627578881 : Nat.Prime 2754276627578881 :=
+theorem prime_2754276627578881 : Nat.Prime 2754276627578881 :=
   prime_of_lucas 2754276627578881 14 16 [(2, 40), (3, 1), (5, 1), (167, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_425583017960931329 : Nat.Prime 425583017960931329 :=
+theorem prime_425583017960931329 : Nat.Prime 425583017960931329 :=
   prime_of_lucas 425583017960931329 3 16 [(2, 39), (774131, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_6597069766657 : Nat.Prime 6597069766657 :=
+theorem prime_6597069766657 : Nat.Prime 6597069766657 :=
   prime_of_lucas 6597069766657 5 16 [(2, 41), (3, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_7664123811180052481 : Nat.Prime 7664123811180052481 :=
+theorem prime_7664123811180052481 : Nat.Prime 7664123811180052481 :=
   prime_of_lucas 7664123811180052481 3 16 [(2, 44), (5, 1), (11, 1), (89, 2)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_50524758319562753 : Nat.Prime 50524758319562753 :=
+theorem prime_50524758319562753 : Nat.Prime 50524758319562753 :=
   prime_of_lucas 50524758319562753 3 16 [(2, 47), (359, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_1449033180106457089 : Nat.Prime 1449033180106457089 :=
+theorem prime_1449033180106457089 : Nat.Prime 1449033180106457089 :=
   prime_of_lucas 1449033180106457089 41 16 [(2, 50), (3, 2), (11, 1), (13, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_1610612736001 : Nat.Prime 1610612736001 :=
+theorem prime_1610612736001 : Nat.Prime 1610612736001 :=
   prime_of_lucas 1610612736001 14 16 [(2, 32), (3, 1), (5, 3)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num⟩)
     (by decide +kernel) (by decide +kernel)
 
-private theorem prime_46004029 : Nat.Prime 46004029 :=
+theorem prime_46004029 : Nat.Prime 46004029 :=
   prime_of_lucas 46004029 2 16 [(2, 2), (3, 1), (7, 1), (257, 1), (2131, 1)] (by norm_num) (by norm_num)
     (by decide +kernel)
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩)

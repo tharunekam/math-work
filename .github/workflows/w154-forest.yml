@@ -41,6 +41,8 @@ jobs:
           sparse-checkout: |
             tools
             data
+      - name: Verify all twenty exact square-chain certificates
+        run: python3 "evidence/$PACKET/valuation53/verify_square_chains.py"
       - name: Restore pinned Lean and Mathlib
         working-directory: formal
         run: |
