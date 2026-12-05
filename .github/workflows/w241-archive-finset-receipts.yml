@@ -1,0 +1,21 @@
+name: Archive the two official W241 finite-set checker receipts
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths: ['.github/workflows/w241-archive-finset-receipts.yml', 'research/math-fleet/workers/w241/sharpness/archive_finset_receipts.py']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w241/sharpness
+          filter: blob:none
+      - run: python3 research/math-fleet/workers/w241/sharpness/archive_finset_receipts.py
+        env:
+          GH_TOKEN: ${{ github.token }}
