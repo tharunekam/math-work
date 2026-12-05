@@ -1,0 +1,48 @@
+{
+  "target": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2",
+  "baseline_cnf_sha256": "d52b3de6cf32dc02f811609e834ce59ee5d7edfe7420408066fc5ad246bedc21",
+  "indexed_variables": 1040,
+  "geometric_clauses": 35751,
+  "extra_implications": 3463,
+  "solver": "CaDiCaL rel-2.1.2 @ 3ff42f04384489916f017acd6d5e7cbfa7257be7",
+  "independent_checker": "drat-trim lrat-check @ 2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+  "reproduction": [
+    "python ../geometric_cnf.py > ../cert/H2.cnf",
+    "python probe.py ../cert/H2.cnf out",
+    "python reduce_core.py ../cert/H2.cnf out/augmented.cnf core /path/to/cadical /path/to/lrat-check --implications out/implications.lrat --rounds 9 --seed 41"
+  ],
+  "candidates": [
+    {
+      "seed": 46,
+      "filename": "core/official-seed46.lrat.gz.b64",
+      "lrat_sha256": "40bf0d6069477f114ce473f826d114a2d3c347eea1e03773ca4d2abf38b96c79",
+      "gzip_sha256": "7a206dd20723912200a5b0649286c47859978b3a840349f4d863d0560f9dfdb4",
+      "learned_clauses": 11004,
+      "hints": 290188,
+      "verifier_command": "/workspace/scratch/0e5953ea306e/lrat-check-w130 w134-h2/cert/H2.cnf /workspace/scratch/0e5953ea306e/w134-h2/probing/core/tmp9gosmr16/trimmed.lrat",
+      "exit_status": 0,
+      "checker_stdout": "c parsed a formula with 1040 variables and 35751 clauses\nc VERIFIED\nc allocated 1024 361977 10400\nc Added clauses = 46755.  Deleted clauses = 0.  Max live clauses = 46755\nc verification time = 1.05 secs\n"
+    },
+    {
+      "seed": 47,
+      "filename": "core/best-47-247375.lrat.gz.b64",
+      "lrat_sha256": "5c436ec0f85cbb383fb980612d5ae407cb599fc8ba338fdf3ed49d9607ff17c0",
+      "gzip_sha256": "14092408d7acd31ecf885b90699366f0e6dab3f1be0dded72d11ee5efcdcd5b5",
+      "learned_clauses": 9701,
+      "hints": 247375,
+      "verifier_command": "/workspace/scratch/0e5953ea306e/lrat-check-w130 w134-h2/cert/H2.cnf /workspace/scratch/0e5953ea306e/w134-h2/probing/core/tmp5id6vuyy/trimmed.lrat",
+      "exit_status": 0,
+      "checker_stdout": "c parsed a formula with 1040 variables and 35751 clauses\nc VERIFIED\nc allocated 1024 361977 10400\nc Added clauses = 45452.  Deleted clauses = 0.  Max live clauses = 45452\nc verification time = 0.53 secs\n"
+    }
+  ],
+  "kernel_candidate": {
+    "source_sha256": "7a9c73e8d8fcdc9e002fe74fc0bf27064e30080e2975f191b0a689f0a30898d8",
+    "source_bytes": 440440,
+    "source_commit": "ca6638b06788786f0da60fa131fc1c691cb08333",
+    "seed": 46,
+    "recovered_antecedents": 2000526,
+    "maximal_hint_count": 407,
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47500516069",
+    "status_at_recording": "awaiting canonical kernel verdict"
+  }
+}
