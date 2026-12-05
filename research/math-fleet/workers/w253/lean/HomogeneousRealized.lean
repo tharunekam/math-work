@@ -89,7 +89,7 @@ theorem rendered_mem {A B : Type*} [DecidableEq A] [DecidableEq B]
   constructor
   · intro h
     rcases q with z | (z | (z | (z | z)))
-    · simp only [palette,some_mem_insertNone,inl_mem_disjSum,inr_mem_disjSum,Mode.mem_support] at h
+    · simp only [palette,some_mem_insertNone,inl_mem_disjSum,Mode.mem_support] at h
       obtain ⟨x,hx,he⟩ := h
       exact ⟨.inl (x),by simpa [rawPalette] using hx,by simp [render,he]⟩
     · simp only [palette,some_mem_insertNone,inl_mem_disjSum,inr_mem_disjSum,Mode.mem_support] at h
@@ -101,7 +101,7 @@ theorem rendered_mem {A B : Type*} [DecidableEq A] [DecidableEq B]
     · simp only [palette,some_mem_insertNone,inl_mem_disjSum,inr_mem_disjSum,Mode.mem_support] at h
       obtain ⟨x,hx,he⟩ := h
       exact ⟨.inr (.inr (.inr (.inl (x)))),by simpa [rawPalette] using hx,by simp [render,he]⟩
-    · simp only [palette,some_mem_insertNone,inl_mem_disjSum,inr_mem_disjSum,Mode.mem_support] at h
+    · simp only [palette,some_mem_insertNone,inr_mem_disjSum,Mode.mem_support] at h
       obtain ⟨x,hx,he⟩ := h
       exact ⟨.inr (.inr (.inr (.inr (x)))),by simpa [rawPalette] using hx,by simp [render,he]⟩
   · rintro ⟨w,hw,he⟩
@@ -111,7 +111,7 @@ theorem rendered_mem {A B : Type*} [DecidableEq A] [DecidableEq B]
       | some z =>
         simp only [render,hx,Option.map_some,Option.some.injEq] at he
         subst q
-        simp only [palette,some_mem_insertNone,inl_mem_disjSum,inr_mem_disjSum,Mode.mem_support]
+        simp only [palette,some_mem_insertNone,inl_mem_disjSum,Mode.mem_support]
         exact ⟨x,by simpa [rawPalette] using hw,hx⟩
     · cases hx : g.leftMarks.paint x with
       | none => simp [render,hx] at he
@@ -139,7 +139,7 @@ theorem rendered_mem {A B : Type*} [DecidableEq A] [DecidableEq B]
       | some z =>
         simp only [render,hx,Option.map_some,Option.some.injEq] at he
         subst q
-        simp only [palette,some_mem_insertNone,inl_mem_disjSum,inr_mem_disjSum,Mode.mem_support]
+        simp only [palette,some_mem_insertNone,inr_mem_disjSum,Mode.mem_support]
         exact ⟨x,by simpa [rawPalette] using hw,hx⟩
 
 def edge {A B : Type*} [DecidableEq A] [DecidableEq B]
@@ -151,7 +151,7 @@ theorem edge_symm {A B : Type*} [DecidableEq A] [DecidableEq B]
   by_cases h : u=v
   · subst v
     rfl
-  · simp only [edge,if_neg h,if_neg h.symm]
+  · simp only [edge,if_neg h,if_neg (fun e => h e.symm)]
     rw [pattern_symm u v]
 
 def realized {V C : Type*} [DecidableEq V] [DecidableEq C]
@@ -165,6 +165,7 @@ theorem mem_realized {V C : Type*} [DecidableEq V] [DecidableEq C]
   aesop
 
 theorem exact_palette {A B : Type*} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+    [DecidableEq (Option (Colored A B))]
     (g : Modes) (U : Finset (Vertex A B)) (hu : none ∈ U) :
     realized (edge g) none U = palette g (leftSet U) (rightSet U) := by
   ext q
@@ -184,6 +185,7 @@ theorem exact_palette {A B : Type*} [Fintype A] [Fintype B] [DecidableEq A] [Dec
       exact ⟨u,hu',v,hv,hn,by simpa [edge,hn,h] using e⟩
 
 theorem actual_palette_card {A B : Type*} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+    [DecidableEq (Option (Colored A B))]
     (g : Modes) (U : Finset (Vertex A B)) (hu : none ∈ U) :
     (realized (edge g) none U).card = g.mass (leftSet U).card (rightSet U).card := by
   rw [exact_palette g U hu,palette_card]
