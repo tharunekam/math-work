@@ -72,20 +72,15 @@ theorem exterior_count {r internal exterior cross : ℕ}
     (sparse : internal ≤ 12) : 3 ≤ r ∧ (r = 3 → exterior = 0 ∧ internal = 12) := by
   omega
 
-/-- At equality an exterior neighbor cannot start a two-edge leaf path.
-Consequently every neighbor of a vertex of degree at least two has degree
-three. Such a configuration contradicts the local branching obstruction. -/
-theorem no_propagating_leaf_degrees {V P : Type*} [Fintype V] (G : SimpleGraph V)
+theorem no_local_degree_three {V P : Type*} [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] (group : V → P) (square : ¬cycleGraph 4 ⊑ G)
     (different : ∀ {d e f}, G.Adj d e → G.Adj d f → group e = group f → e = f)
     (paths : ∀ {a b c d e}, G.Adj a b → G.Adj b c → G.Adj c d →
       G.Adj d e → [a,b,c,d,e].Nodup → group a = group e)
-    (propagate : ∀ {x y}, G.Adj x y → 2 ≤ G.degree x → G.degree y = 3)
-    {start : V} (high : 2 ≤ G.degree start) : False := by
+    {d : V} (deg : G.degree d = 3)
+    (first : ∀ c, G.Adj d c → 2 ≤ G.degree c)
+    (second : ∀ c b, G.Adj d c → G.Adj c b → 2 ≤ G.degree b) : False := by
   classical
-  obtain ⟨d, hd⟩ := Finset.card_pos.mp
-    (show 0 < (G.neighborFinset start).card by rw [card_neighborFinset_eq_degree]; omega)
-  have deg := propagate ((G.mem_neighborFinset start d).mp hd) high
   have dsize : (G.neighborFinset d).card = 3 := by rw [card_neighborFinset_eq_degree, deg]
   obtain ⟨x, y, z, xy, xz, yz, parts⟩ := Finset.card_eq_three.mp dsize
   have part (w : V) : G.Adj d w ↔ w = x ∨ w = y ∨ w = z := by
@@ -104,11 +99,31 @@ theorem no_propagating_leaf_degrees {V P : Type*} [Fintype V] (G : SimpleGraph V
     ((part x).mpr (Or.inl rfl)) ((part y).mpr (Or.inr (Or.inl rfl)))
     ((part z).mpr (Or.inr (Or.inr rfl))) xy xz yz (fun w => (part w).mp)
   · intro c dc
+    exact another dc.symm (first c dc)
+  · intro c b dc cb
+    exact another cb.symm (second c b dc cb)
+
+/-- At equality an exterior neighbor cannot start a two-edge leaf path.
+Consequently every neighbor of a vertex of degree at least two has degree
+three. Such a configuration contradicts the local branching obstruction. -/
+theorem no_propagating_leaf_degrees {V P : Type*} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (group : V → P) (square : ¬cycleGraph 4 ⊑ G)
+    (different : ∀ {d e f}, G.Adj d e → G.Adj d f → group e = group f → e = f)
+    (paths : ∀ {a b c d e}, G.Adj a b → G.Adj b c → G.Adj c d →
+      G.Adj d e → [a,b,c,d,e].Nodup → group a = group e)
+    (propagate : ∀ {x y}, G.Adj x y → 2 ≤ G.degree x → G.degree y = 3)
+    {start : V} (high : 2 ≤ G.degree start) : False := by
+  classical
+  obtain ⟨d, hd⟩ := Finset.card_pos.mp
+    (show 0 < (G.neighborFinset start).card by rw [card_neighborFinset_eq_degree]; omega)
+  have deg := propagate ((G.mem_neighborFinset start d).mp hd) high
+  apply no_local_degree_three G group square different paths deg
+  · intro c dc
     have hc := propagate dc (by omega)
-    exact another dc.symm (by omega)
+    omega
   · intro c b dc cb
     have hc := propagate dc (by omega)
     have hb := propagate cb (by omega)
-    exact another cb.symm (by omega)
+    omega
 
 end W141.LeafPaths

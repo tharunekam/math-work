@@ -8,6 +8,10 @@ on:
       - 'research/math-fleet/workers/w141/lean/TriangleDetour.lean'
       - 'research/math-fleet/workers/w141/lean/LeafPaths.lean'
       - 'research/math-fleet/workers/w141/lean/LeafCore.lean'
+      - 'research/math-fleet/workers/w141/lean/SecondLayer.lean'
+      - 'research/math-fleet/workers/w141/lean/LeafCounting.lean'
+      - 'research/math-fleet/workers/w141/lean/LeafSparse.lean'
+      - 'research/math-fleet/workers/w141/lean/ExteriorBalance.lean'
       - 'research/math-fleet/workers/w141/lean/TriangleForestSizes.lean'
 permissions:
   contents: read
@@ -56,7 +60,7 @@ jobs:
           lean --version
           read -r -a modules < w141-modules.txt
           lake exe cache get "${modules[@]}" > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
-      - name: Compile the canonical cycle proof and both analytic modules
+      - name: Compile the canonical cycle proof and analytic modules
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
@@ -64,7 +68,7 @@ jobs:
           mkdir -p .lake/build/lib/lean
           lake env lean -j1 -o .lake/build/lib/lean/W141CanonicalRing.olean W141CanonicalRing.lean
           rc=0
-          for module in TriangleDetour LeafPaths LeafCore TriangleForestSizes; do
+          for module in TriangleDetour LeafPaths LeafCore TriangleForestSizes SecondLayer LeafCounting LeafSparse ExteriorBalance; do
             printf 'W141_ANALYTIC_MODULE %s\n' "$module"
             status=0
             lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean" || status=$?
