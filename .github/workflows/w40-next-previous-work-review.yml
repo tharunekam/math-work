@@ -1,0 +1,24 @@
+name: Check live prize and ownership information for released earlier proof branches
+on:
+  push:
+    branches: [research/math-fleet/w40-continuation-3a5d]
+    paths: ['research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/review_released_candidates.py', '.github/workflows/w40-next-previous-work-review.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/review_released_candidates.py
+            research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/existing-released-work-identifiers.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/review_released_candidates.py research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/existing-released-work-identifiers.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: read-only-released-previous-work-review
+          path: released-existing-work-census.json
