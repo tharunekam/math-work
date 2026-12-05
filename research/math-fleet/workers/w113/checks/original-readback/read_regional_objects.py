@@ -1,0 +1,220 @@
+"""Verify the original regional object archive against its archived Lean sources and kernel receipts."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tarfile
+import tempfile
+from urllib.request import Request, urlopen
+import zipfile
+
+RUNS = {
+    4: (
+        47504628742,
+        "714ab04e4cc7c0cf7dfdd2557211b7bf366a25d4",
+        "22cd9340d733b6b78b0b300a0a528494b0d0c885",
+        152,
+        2000,
+        28872,
+    ),
+    8: (
+        47499932264,
+        "973b72689a4955ae2b7fd67d7f48f8af137a3bb7",
+        "973b72689a4955ae2b7fd67d7f48f8af137a3bb7",
+        283,
+        3134,
+        51287,
+    ),
+}
+BRIDGE = "779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3"
+ARCHIVES = {
+    4: "1572ced4e1d4fa8765d349ba5682f8545f60dee7a79bf7698b3dcd2ca8a4ccdd",
+    8: "d07d44c88983a310c597773e6a7360da12c8d193127b8ef3de365bce7d8fbae4",
+}
+DIGEST = lambda b: hashlib.sha256(b).hexdigest()
+
+
+def hash_file(path):
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+def copy_hash(source, dest):
+    hashed = hashlib.sha256()
+    length = 0
+    while piece := source.read(1024 * 1024):
+        dest.write(piece)
+        hashed.update(piece)
+        length += len(piece)
+    return length, hashed.hexdigest()
+
+
+def sources(path, region):
+    assert hash_file(path) == ARCHIVES[region]
+    names = {}
+    with tarfile.open(path, "r:xz") as tar:
+        members = tar.getmembers()
+        assert len(set(m.name for m in members)) == len(members)
+        manifest = json.load(tar.extractfile("manifest.json"))
+        for member in members:
+            if member.name.endswith(".lean"):
+                assert member.isfile() and Path(member.name).name == member.name
+                names[member.name[:-5]] = hashlib.file_digest(
+                    tar.extractfile(member), "sha256"
+                ).hexdigest()
+    assert names == {key[:-5]: value for key, value in manifest["file_sha256"].items()}
+    assert len(manifest["modules"]) == RUNS[region][3]
+    names["H1Bridge"] = BRIDGE
+    return manifest, names
+
+
+def tar_object_hashes(zstd_path):
+    hashes = {}
+    with subprocess.Popen(
+        ["zstd", "--decompress", "--stdout", "--quiet", str(zstd_path)], stdout=subprocess.PIPE
+    ) as decoder:
+        with tarfile.open(fileobj=decoder.stdout, mode="r|") as tar:
+            for member in tar:
+                assert (
+                    member.isfile()
+                    and Path(member.name).name == member.name
+                    and member.name not in hashes
+                )
+                hashes[member.name] = hashlib.file_digest(
+                    tar.extractfile(member), "sha256"
+                ).hexdigest()
+        while decoder.stdout.read(1024 * 1024):
+            pass
+        assert decoder.wait() == 0
+    return hashes
+
+
+def inspect(region, artifact, original_zip, source_tar, previous_zip=None):
+    run, head, source_head, modules, leaves, policies = RUNS[region]
+    assert artifact["size_in_bytes"] == original_zip.stat().st_size
+    assert "sha256:" + hash_file(original_zip) == artifact["digest"]
+    assert artifact["workflow_run"]["id"] == run and artifact["workflow_run"]["head_sha"] == head
+    assert artifact["workflow_run"]["head_branch"] == "research/math-fleet/w113"
+    assert (
+        artifact["workflow_run"]["repository_id"]
+        == artifact["workflow_run"]["head_repository_id"]
+        == 1481102258
+    )
+    expected_name = (
+        "w113-C04-regional-objects-" + source_head
+        if region == 4
+        else "w113-kernel-verdict-" + source_head
+    )
+    assert artifact["name"] == expected_name
+    manifest, names = sources(source_tar, region)
+    with zipfile.ZipFile(original_zip) as archive:
+        by_name = {Path(i.filename).name: i for i in archive.infolist() if not i.is_dir()}
+        assert len(by_name) == sum(not i.is_dir() for i in archive.infolist())
+
+        def get(base):
+            return archive.read(by_name[base])
+
+        key = f"W113Vega13-C{region:02d}-olean"
+        meta_bytes = get(key + ".json")
+        meta = json.loads(meta_bytes)
+        borrowed = None
+        if region == 4:
+            assert (
+                previous_zip
+                and hash_file(previous_zip)
+                == "90fc280060a4c817f07f85f344c67425a6726340b4d70e714ff1954108ef8305"
+            )
+            prior = json.loads(get("export-origin.json"))
+            assert prior["run_id"] == 47496871673 and prior["source_commit"] == source_head
+            borrowed = zipfile.ZipFile(previous_zip)
+            original = borrowed
+            verdict_bytes = original.read("receipts/verdict.json")
+            assert prior["previous_verdict"] == json.loads(verdict_bytes)
+            export = prior["export"]
+        else:
+            original = archive
+            verdict_bytes = get("verdict.json")
+            export = json.loads(verdict_bytes)["regional_olean_export"]
+        try:
+            verdict = json.loads(verdict_bytes)
+            assert (
+                verdict["verified"] is True
+                and verdict["target"] == f"W113Vega13.C{region:02d}.solved"
+            )
+            assert verdict["type"] == f"W113Vega13.ChildRouter.SolvesCell {region}"
+            assert verdict["axioms"] == ["Classical.choice", "Quot.sound", "propext"]
+            assert verdict["runtime"]["github_sha"] == source_head
+            assert (verdict["leaves"], verdict["policies"], verdict["independent_modules"]) == (
+                leaves,
+                policies,
+                modules,
+            )
+            assert verdict["archive"] == meta["source_archive_sha256"] == ARCHIVES[region]
+            assert verdict["source"] == meta["source_sha256"] == manifest["original_sha256"]
+            assert meta["theorem"] == verdict["target"] and meta["github_sha"] == source_head
+            assert meta["module_sources"] == names and len(names) == modules + 3
+            assert export == {
+                "name": key + ".tar.zst",
+                "bytes": meta["bytes"],
+                "sha256": meta["sha256"],
+                "modules": modules + 3,
+            }
+            by_module = {}
+            for name, expected in names.items():
+                receipt = json.loads(original.read(f"receipts/{name}.json"))
+                assert receipt["exit"] == 0 and receipt["source_sha256"] == expected
+                assert name + ".olean" in receipt["outputs"]
+                assert not by_module.keys() & receipt["outputs"].keys()
+                by_module.update(receipt["outputs"])
+            assert meta["file_sha256"] == by_module
+        finally:
+            if borrowed:
+                borrowed.close()
+        with tempfile.TemporaryDirectory(prefix="w113-regional-") as temp:
+            zstd = Path(temp) / "regional.tar.zst"
+            with archive.open(by_name[key + ".tar.zst"]) as source, zstd.open("wb") as destination:
+                count, hashed = copy_hash(source, destination)
+            assert (count, hashed) == (meta["bytes"], meta["sha256"])
+            assert tar_object_hashes(zstd) == by_module
+    return {
+        "run": run,
+        "worker_commit": head,
+        "original_kernel_commit": source_head,
+        "artifact": {k: artifact[k] for k in ("id", "name", "size_in_bytes", "digest")},
+        "regional_export": export,
+        "verified_olean_files": len(by_module),
+        "checked_module_source_digests": len(names),
+        "source_archive_sha256": ARCHIVES[region],
+        "original_native_verdict_sha256": DIGEST(verdict_bytes),
+        "object_metadata_sha256": DIGEST(meta_bytes),
+        "verified_native_theorem": verdict,
+        "object_sha256": by_module,
+        "module_sources": names,
+    }
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("region", type=int, choices=RUNS)
+    ap.add_argument("artifact", type=Path)
+    ap.add_argument("source_archive", type=Path)
+    ap.add_argument("output", type=Path)
+    ap.add_argument("--previous-zip", type=Path)
+    ap.add_argument("--local-zip", type=Path)
+    args = ap.parse_args()
+    metadata = json.loads(args.artifact.read_bytes())
+    with tempfile.TemporaryDirectory(prefix="w113-regional-zip-") as temp:
+        source = args.local_zip or Path(temp) / "original.zip"
+        if not args.local_zip:
+            url = f'https://nightly.link/tharunekam/math-work/actions/artifacts/{int(metadata["id"])}.zip'
+            with urlopen(
+                Request(url, headers={"User-Agent": "W113 native object archive verifier"}),
+                timeout=65,
+            ) as remote, source.open("wb") as dst:
+                size, hashed = copy_hash(remote, dst)
+            assert (size, "sha256:" + hashed) == (metadata["size_in_bytes"], metadata["digest"])
+        report = inspect(args.region, metadata, source, args.source_archive, args.previous_zip)
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    print(json.dumps({k: report[k] for k in ("run", "verified_olean_files", "regional_export")}))
