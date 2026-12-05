@@ -1,0 +1,75 @@
+name: W47 complete normalized weight eleven
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths: ['research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/WEIGHT11-COMPLETE.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
+jobs:
+  input_and_manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all three disjoint sets and all prime/cofactor models
+        run: |
+          python3 verify-weight11-manifest.py
+          python3 verify-weight11-dual-inputs.py
+  compact_and_extended:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        parity: [0, 1]
+        check: [compact, extended]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the original arithmetic, unit differences, and searches
+        env:
+          PARITY: ${{ matrix.parity }}
+          DOMAIN: ${{ matrix.check }}
+        run: |
+          set -euo pipefail
+          c++ -std=c++17 -O3 verify-unit-pairs.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/check-units"
+          chmod +x sparse-column-cover.mjs grouped-residue-cover.mjs
+          if [ "$DOMAIN" = compact ]; then
+            python3 verify-conductor-partitions.py weight11-residue-partitions.json "$RUNNER_TEMP/check-units" --parity "$PARITY" --covers weight11-basis-covers.json --cover-checker "$PWD/sparse-column-cover.mjs"
+          else
+            python3 verify-weight11-extended.py weight11-extended-covers.json "$RUNNER_TEMP/check-units" "$PWD/sparse-column-cover.mjs" --parity "$PARITY"
+          fi
+  weighted_receipts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {p: 0, m: 3360}
+          - {p: 1, m: 3360}
+          - {p: 0, m: 4200}
+          - {p: 1, m: 4200}
+          - {p: 0, m: 5040}
+          - {p: 1, m: 5040}
+          - {p: 0, m: 7560}
+          - {p: 1, m: 7560}
+          - {p: 0, m: 10800}
+          - {p: 0, m: 12960}
+          - {p: 0, m: 16200}
+          - {p: 0, m: 19440}
+          - {p: 1, m: 19440}
+          - {p: 0, m: 29160}
+          - {p: 1, m: 29160}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the integer leaf weights and verify each exact missed-mass inequality
+        env:
+          PARITY: ${{ matrix.p }}
+          CONDUCTOR: ${{ matrix.m }}
+        run: node verify-weighted-sectors.mjs "$CONDUCTOR" "$PARITY"
