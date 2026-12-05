@@ -1,0 +1,103 @@
+name: W112 accepted support and independent Alexander tasks
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: [.github/workflows/w112-accepted-codim-one-and-dual-support.yml]
+permissions:
+  contents: write
+jobs:
+  apply-once:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Apply sequential official planner transitions with fresh guarded refs
+        shell: python
+        run: |
+          import datetime
+          import json
+          import os
+          import pathlib
+          import subprocess
+          import sys
+          import tempfile
+          
+          def git(*args, data=None, env=None):
+              return subprocess.check_output(["git", *args], input=data, env=env)
+          
+          state_path = "research/agent-operations/CONTROL.json"
+          legacy_path = "research/math-fleet/CONTROL.json"
+          modern_ref = "refs/heads/agent-operations"
+          legacy_ref = "refs/heads/math-fleet-control"
+          actions = json.loads(r'''[{"op":"complete","track":"cleanup","task":"support-9967765e2b1e0b0a730e8437794f6c643f41a75d5a975081cf33088f2ca7399e","generation":1,"run_id":"mo364725-codim-one-20261205t0732z","checkpoint":{"commit":"60612e581665b6b12398016dc434cf1ab981020b","path":"research/math-fleet/support/mo364725-codim-one/RETURN.md"},"url":"https://github.com/tharunekam/math-work/blob/2e98f1290a45cc9ec5bcf66265f52017cf09cb24/research/math-fleet/workers/w112/gen2/CodimOneAcceptance.md"},{"op":"claim","track":"cleanup","task":"support-35e89a5ee5e08e8a08970b562e1ff5a1bf874f6e17beea92286da617776519e1","run_id":"mo364725-alexander-dual-20261205t0924z"},{"op":"offer_support","track":"lefttosolve","task":"mo-364725","run_id":"w112-mo364725-nonorientable-20261205t0706z","generation":2,"scope":"dual-extension-shape-lean","checkpoint":{"commit":"de843324194f78e84d4a30ad0c56c6a404617b3c","path":"research/math-fleet/workers/w112/gen2/DualExtensionShapeIntake.md"},"deliverable":"Formalize the finite Alexander-dual completion shape on Fin m, including downward closure, involution, antitonicity, empty and full endpoints, both directions of containment and skeleton transfer, and exact original dimension. Retain pinned Lean proof sources and raw checker receipts. Return this independent finite geometric support to the parent."}]''')
+          keys = ["cleanup:" + actions[0]["task"], "cleanup:" + actions[1]["task"], "cleanup:support-2af14cf0023513408981eb5904f9a572eb1022a3ea9b22dfc45796c354159be9"]
+          
+          def snapshot():
+              git("fetch", "-q", "--depth=1", "--no-tags", "origin",
+                  "+"+modern_ref+":refs/remotes/origin/agent-operations",
+                  "+"+legacy_ref+":refs/remotes/origin/math-fleet-control")
+              return tuple(git("rev-parse", "refs/remotes/origin/"+ref.split("/")[-1]).decode().strip()
+                           for ref in (modern_ref, legacy_ref))
+          
+          def reached(i, row):
+              a = actions[i]
+              if i == 0:
+                  return row.get("phase") == "complete" and row.get("generation") == 1 and row.get("destination") == a["url"] and row.get("checkpoint") == a["checkpoint"] and row.get("expires_at") is None
+              if i == 1:
+                  return row.get("generation") == 1 and row.get("run_id") == a["run_id"] and row.get("phase") == "work" and row.get("expires_at") is not None
+              return row.get("support", {}).get("input") == a["checkpoint"] and row.get("support", {}).get("scope") == a["scope"]
+          
+          git("config","user.name","github-actions[bot]")
+          git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+          work = pathlib.Path(tempfile.mkdtemp())
+          for i, action in enumerate(actions):
+              for attempt in range(5):
+                  head, old = snapshot()
+                  modern = git("show",head+":"+state_path)
+                  registry = json.loads(modern)["tasks"]
+                  if i and not reached(i-1,registry.get(keys[i-1],{})):
+                      raise RuntimeError("previous guarded support action must be observed")
+                  if reached(i,registry.get(keys[i],{})):
+                      print("already observed",keys[i],head,flush=True)
+                      break
+                  if i == 1 and (registry.get(keys[i],{}).get("generation") != 0 or
+                                registry.get(keys[i],{}).get("run_id") is not None):
+                      raise RuntimeError("offered support was acquired independently")
+                  if i == 2 and keys[i] in registry:
+                      raise RuntimeError("distinct existing offer on this scope")
+                  if "checkpoint" in action:
+                      point=action["checkpoint"]
+                      git("fetch","-q","--depth=1","--no-tags","origin",point["commit"])
+                      assert git("cat-file","-t",point["commit"]+":"+point["path"]).strip()==b"blob"
+                  for name, raw in [("modern",modern),("legacy",git("show",old+":"+legacy_path)),
+                                    ("planner.py",git("show",head+":tools/agent_claims.py"))]:
+                      (work/name).write_bytes(raw)
+                  now=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                  (work/"action").write_text(json.dumps(dict(action,now=now)))
+                  plan=json.loads(subprocess.check_output([sys.executable,"-I",str(work/"planner.py"),
+                      "--state",str(work/"modern"),"--action",str(work/"action"),"--head",head,
+                      "--blob",git("rev-parse",head+":"+state_path).decode().strip(),
+                      "--legacy-state",str(work/"legacy"),"--legacy-head",old,
+                      "--legacy-blob",git("rev-parse",old+":"+legacy_path).decode().strip()]))
+                  if not plan["changed"] or plan["status"] != action["op"] or plan["task"] != keys[i]:
+                      raise RuntimeError("official planner returned "+str(plan["status"]))
+                  raw=plan["content"].encode()
+                  assert reached(i,json.loads(raw)["tasks"][keys[i]])
+                  blob=git("hash-object","-w","--stdin",data=raw).decode().strip()
+                  assert blob==plan["new_blob"]
+                  env=dict(os.environ,GIT_INDEX_FILE=str(work/"index"))
+                  git("read-tree",head,env=env)
+                  git("update-index","--cacheinfo","100644,"+blob+","+state_path,env=env)
+                  tree=git("write-tree",env=env).decode().strip()
+                  commit=git("commit-tree",tree,"-p",head,"-m","MO364725: "+action["op"]+" checked mathematical support "+keys[i]).decode().strip()
+                  live={r:h for h,r in (line.split() for line in git("ls-remote","origin",modern_ref,legacy_ref).decode().splitlines())}
+                  if live.get(modern_ref)!=head or live.get(legacy_ref)!=old:
+                      continue
+                  if subprocess.run(["git","push","-q","origin",commit+":"+modern_ref]).returncode:
+                      continue
+                  head,_=snapshot()
+                  assert reached(i,json.loads(git("show",head+":"+state_path))["tasks"][keys[i]])
+                  print("confirmed",keys[i],commit,head,flush=True)
+                  break
+              else:
+                  raise RuntimeError("registry changed before all five guarded updates")
