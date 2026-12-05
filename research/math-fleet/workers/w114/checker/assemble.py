@@ -96,7 +96,7 @@ def main():
     args = cli.parse_args()
     source, order = assemble(args.directory, args.entry, args.submission)
     if args.submission:
-        signature = re.compile(r"(?m)^theorem solution\s*:\s*(?:_root_\.)?OMA\." +
+        signature = re.compile(r"(?m)^theorem OMA\.solution\s*:\s*(?:_root_\.)?OMA\." +
                                re.escape(REQUIRED.removeprefix("OMAReductions.")) + r"\.H2\s*:=")
         if len(signature.findall(source)) != 1:
             raise ValueError("expected exactly one declaration with the canonical solution type")
