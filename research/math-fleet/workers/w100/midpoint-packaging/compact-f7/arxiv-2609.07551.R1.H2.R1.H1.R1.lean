@@ -739,15 +739,6 @@ variable {d : ℕ} (S : LiftedSection d)
 
 def Maximizes (p : (Space d)) : Prop := ∀ z : (Space d), ‖z‖=1 → ⟪K (S.field p) z z,z⟫_ℝ ≤ S.a p
 
-theorem amplitude_constant (hconn : IsPreconnected S.domain) (hmax : ∀ p ∈ S.domain, S.Maximizes p) :
-    ∃ a : ℝ, ∀ p ∈ S.domain, S.a p=a := by
-  apply S.isOpen.exists_is_const_of_fderiv_eq_zero hconn ((contDiffOn_sectionValue S.smooth S.smoothAxis).differentiableOn (by simp))
-  intro p hp
-  have hm := (show ∀ᶠ q in 𝓝 p, q ∈ S.domain from S.isOpen.mem_nhds hp).mono hmax
-  have h := S.gradient_zero hp hm
-  change fderiv ℝ S.a p=0
-  rw [← toDual_gradient (f := S.a),h,map_zero]
-
 end EuclideanMidpointRigidity.LiftedSection
 
 end
