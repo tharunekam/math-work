@@ -64,7 +64,7 @@ theorem high_switch_breaks_cap (j : Nat) (hj : 1≤j) :
   let a:=4^j
   let m:=9*a-5
   have AP : 4≤a := Nat.pow_le_pow_of_le (a:=4) (by decide) hj
-  intro f deg
+  intro _ _ f deg
   have c1 : cap (12*a-1) (12*a)≤2^(9*a-1)+2 := upper_first_cap j
   have c4 : cap (12*a-4) (12*a)≤2^(9*a-4)+2 := Erdos77Antipodal.upper_fourth_cap j
   have p1 : 9*a-1=m+4 := by dsimp [m]; omega
@@ -87,7 +87,9 @@ theorem high_switch_breaks_cap (j : Nat) (hj : 1≤j) :
   have natbound:=Nat.pow_le_pow_of_le (a:=2) (by decide) high
   have lb : (1024:Int)≤(2:Int)^(m+5) := Int.ofNat_le.mpr natbound
   obtain ⟨w,nw,cl,ex⟩:=switch_forces_internal_four m f 4 (by decide) degrees (by omega)
-  exact ⟨w,nw,cl,by omega⟩
+  refine ⟨w,nw,cl,?_⟩
+  change (cap (12*a-4) (12*a):Int)-1<mass (m+5) (commonBlue m f w)
+  omega
 
 end Erdos77SwitchRigidity
 
