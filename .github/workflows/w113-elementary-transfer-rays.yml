@@ -1,0 +1,50 @@
+name: W113 verify all 156 elementary capacity-transfer segments
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/coordinate-transfers/request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-elementary-transfer-rays
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: control
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/notes/vega-uniform/
+          /research/math-fleet/workers/w113/uniform/cycle-tubes/TubeInterpolation.lean
+          /research/math-fleet/workers/w113/notes/vega-deletions/ThreeColors.lean
+          /research/math-fleet/workers/w113/transport/Transport.lean
+          /research/math-fleet/workers/w113/transport/anchors/AnchorRadius.lean
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+          /research/math-fleet/workers/w113/release/final/integrated.py
+    - uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Check the finite schedule, original graph and continuous tube
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/coordinate-transfers/check.py
+    - if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-elementary-transfer-rays-${{ github.sha }}
+        path: elementary-verdict/
+        if-no-files-found: warn
+        retention-days: 30
