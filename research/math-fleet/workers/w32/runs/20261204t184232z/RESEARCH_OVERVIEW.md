@@ -1,9 +1,7 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-05T00:13:02Z.
-Worker branch:research/math-fleet/w32.
-Target:Erdos661.erdos_661.
-Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
+Last updated 2026-12-05T00:38:00Z.
+Worker `research/math-fleet/w32` holds `Erdos661.erdos_661` with status `IN_PROGRESS` and one remaining hole in the canonical root.
 
 ## Exact unresolved objective
 
@@ -11,7 +9,7 @@ Construct, for every sufficiently large n, two disjoint n-point subsets of the r
 
 ## Kernel-verified work
 
-The authoritative clean receipt covers 313 declarations at source commit `96b82a3958961de2df9b64117d0f4dba1ff3bb76`, source SHA256 `d75941697bd0134ccf0bfbd180f8ce25ec3725d9ff44c43c6d6f7847a8635ed7`. It proves F(n)=o(n) by the periodic sieve, alongside the half-integral-center disk bound and the explicit F(64) and F(100) examples.
+The current clean receipt verifies 361 declarations at commit `d011f2663364b9e1d7e2d780eaaf12b655f57052`, with source SHA-256 `953d3b00e4349cb3f0aa4263de059badac1b75666c11bd7a756e89cef3896029`. For every prescribed smaller size m(n)=o(n), the attained Euclidean two-color minimum is o(n/√log n). The checker also verifies that a fixed positive color proportion with this gain at every accuracy would imply the balanced root. The earlier direct sieve gives F(n)=o(n), and the finite disk constructions give F(64)≤28 and F(100)≤41. [Full checker receipt](checks/run-47454568642/README.md)
 
 - Receipt and complete logs: [run 47452036837](checks/run-47452036837/README.md). Earlier 289-declaration [run 47448823981](checks/run-47448823981/README.md). Earlier 280-declaration [run 47447663792](checks/run-47447663792/README.md). Earlier 273-declaration [run 47444678048](checks/run-47444678048/README.md). Earlier 259-declaration [run 47438727944](checks/run-47438727944/README.md). Previous clean [243-declaration run](checks/run-47437038845/README.md) and [238-declaration run](checks/run-47429591052/README.md) remain archived.
 - Lean4.33.1, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
@@ -233,7 +231,7 @@ The integrated positive candidate is `research/unequal-candidate/Erdos661Helpers
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. The complete positive-modulus product-palette theorem is kernel-verified. Its local algebra gap is closed; applying it to a new construction still requires a valid global actual-distance argument.
-3. The authoritative verified count is 313 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
+3. Seek sparse balanced configurations outside the proved obstructions. A successful fixed-proportion construction must have a complete Euclidean cross-distance bound uniform in the requested accuracy.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
