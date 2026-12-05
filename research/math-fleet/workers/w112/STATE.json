@@ -1,0 +1,83 @@
+{
+  "problem": "mo-364725",
+  "title": "Acyclic extensions of acyclic simplicial complexes",
+  "problem_url": "https://lefttosolve.com/p/mo-364725",
+  "branch": "research/math-fleet/w112",
+  "run_id": "w112-mo364725-20261205",
+  "generation": 1,
+  "status": "IN_PROGRESS",
+  "claim_readback": "65fb8211753d946b158b658ffa401efde4a64968",
+  "last_confirmed_registry_heartbeat_commit_evidence": "961dcf5f54b2f7f9bb8228395dea466b59cb255f",
+  "desk": {
+    "role": "lead",
+    "other_workers_when_taken": 0,
+    "online": true
+  },
+  "checked_at": "2026-12-05T06:28:18Z",
+  "lean_research_receipt": {
+    "run_id": 47488764893,
+    "conclusion": "success",
+    "source_commit": "5e64c2b4f937159af04e910b5ddd66fc8d24da14",
+    "canonical_commit": "cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462",
+    "canonical_statement_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+    "receipt_dir": "research/math-fleet/workers/w112/receipts/47488764893-1",
+    "artifact_sha256": "be26753e6ea099034e76dfe142772d1002e3bb58ad39768ce8914f81eb09a59a",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "proof_holes": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proof_files": [
+      {
+        "file": "research/math-fleet/workers/w112/VertexExtension.lean",
+        "git_blob": "36f853259257b5ae9669c23c1c93504e2a4ddfd7",
+        "sha256": "13f39555c849b040ee395e8610c318f24dde9484c14666b6748bb6495ffd77e3"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/VertexLink.lean",
+        "git_blob": "3b63b8d2c75c18f94b8a30db54f700ab4a00eb1e",
+        "sha256": "beb0da7078589f0cb4ea43a00f8c1e805484813e99c2d7770de4cc18e0044b8b"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/SparseParity.lean",
+        "git_blob": "f9430814915bcf3dbd0356d166e62a874c98b688",
+        "sha256": "e7843f72a17ad842d8b66d223efd4b7d8287db0323a513cca6feb6d6e225706c"
+      },
+      {
+        "file": "research/math-fleet/workers/w112/TwoMissingRidges.lean",
+        "git_blob": "fb6122d96032ad04097bd65b159b350dc05417bd",
+        "sha256": "1fa8cf372e5ecdf19a16445a7b35a38371bb15079b4bcffe0f17e827bce3699a"
+      }
+    ],
+    "primary_theorems": [
+      "W112.LocalCompletion.extend_of_local_two",
+      "W112.Vertex.extend_from_deletion_and_link",
+      "W112.Vertex.link_acyclic_of_deletion",
+      "W112.sparseParityUnitMinor",
+      "W112.degreeTwoUnitMinor"
+    ],
+    "declarations_in_axiom_audit": 11,
+    "scope": "The completion theorem requires at most two missing ridges in every candidate top simplex. The deletion/link, integral gluing and determinant results give further sufficient conditions."
+  },
+  "finite_experiments": {
+    "independently_replayed_c7": {
+      "dimension": 3,
+      "vertices": 9,
+      "actions": "a 7-cycle fixes two vertices; only upper facets are constrained",
+      "top_families_checked": 262144,
+      "extendible_families": 9801,
+      "families_excluded": 252343,
+      "source": "961dcf5f54b2f7f9bb8228395dea466b59cb255f",
+      "path": "research/lefttosolve/mo-364725/nine-vertex-cyclic/PROOF.md"
+    },
+    "additional_work": "See subsequent worker commits for other symmetries and asymmetric obstructions. These are finite computational certificates."
+  },
+  "inherited_credit": "The Lean proofs reuse W01's verified simplicial gluing lemma and canonical R1 and R2. Preserve W01's existing submission rights and credits.",
+  "remaining": "Prove or refute the unrestricted registered statement for an arbitrary integral-acyclic finite simplicial complex. In particular, the local criterion does not settle cofaces with three or more missing ridges. The signed simplicial matrix obstruction remains open.",
+  "upstream": {
+    "root_pr": null,
+    "root_receipt": null
+  }
+}
