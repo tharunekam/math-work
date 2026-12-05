@@ -27,10 +27,14 @@ theorem integral_sq_fourier_sum {ι : Type*} (s : Finset ι) (a : ι → ℤ)
     simpa [F, map_sum, fourierLp, Function.comp_def] using h
   rw [ContinuousMap.inner_toLp] at hinner
   apply Complex.ofReal_injective
-  rw [← integral_ofReal (𝕜 := ℂ) (μ := AddCircle.haarAddCircle)
-    (f := fun x : AddCircle T => ‖∑ i ∈ s, fourier (a i) x‖ ^ 2)]
-  simpa only [F, ContinuousMap.sum_apply, Complex.mul_conj, Complex.normSq_eq_norm_sq,
-    Complex.ofReal_natCast] using hinner
+  calc
+    _ = ∫ x : AddCircle T, ((‖∑ i ∈ s, fourier (a i) x‖ ^ 2 : ℝ) : ℂ)
+        ∂AddCircle.haarAddCircle :=
+      (integral_complex_ofReal (μ := AddCircle.haarAddCircle)
+        (f := fun x : AddCircle T => ‖∑ i ∈ s, fourier (a i) x‖ ^ 2)).symm
+    _ = _ := by
+      simpa only [F, ContinuousMap.sum_apply, Complex.mul_conj, Complex.normSq_eq_norm_sq,
+        Complex.ofReal_natCast] using hinner
 
 /-- On the first `N` marks of any injective integer sequence, every nonzero Weyl mode has
 mean squared modulus `1 / N`. The zero-length average is interpreted using `0⁻¹ = 0`. -/

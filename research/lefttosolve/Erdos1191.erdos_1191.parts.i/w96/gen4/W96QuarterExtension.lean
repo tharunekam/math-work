@@ -51,14 +51,14 @@ private theorem sum_label {F : Finset ℕ} {m n a b : ℕ}
     · right
       rcases ha with ha | ha <;> rcases hb with hb | hb <;> rw [ha, hb]
       · have h : 2*m ∈ newSums F m := Finset.mem_insert_self _ _
-        simpa only [two_mul] using
+        simpa only [pairSums, two_mul] using
           (Finset.mem_insert_of_mem (Finset.mem_union_left (newSums F n) h) :
             2*m ∈ pairSums F m n)
       · exact Finset.mem_insert_self _ _
       · rw [Nat.add_comm]
         exact Finset.mem_insert_self _ _
       · have h : 2*n ∈ newSums F n := Finset.mem_insert_self _ _
-        simpa only [two_mul] using
+        simpa only [pairSums, two_mul] using
           (Finset.mem_insert_of_mem (Finset.mem_union_right (newSums F m) h) :
             2*n ∈ pairSums F m n)
 
