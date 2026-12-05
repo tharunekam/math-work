@@ -12,8 +12,13 @@ private theorem triple_independent : ∀ i : C, ∀ x ∈ tripleSet i,
 
 private theorem triple_mass (f : C → ℝ) (i : C) :
     (∑ j, (if j ∈ tripleSet i then (1:ℝ) else 0)*f j) = tripleMass f i := by
-  rw [core_sum]
-  fin_cases i <;> norm_num [total,tripleSet,tripleMass] <;> ring
+  have distinct : ∀ k : C, k ≠ k+1 ∧ k ≠ k+2 ∧ k+1 ≠ k+2 := by decide +kernel
+  obtain ⟨h01,h02,h12⟩ := distinct i
+  have eqset : Finset.univ.filter (fun j : C => j ∈ tripleSet i) = tripleSet i := by
+    ext j
+    simp
+  simp only [ite_mul, one_mul, zero_mul, ← Finset.sum_filter, eqset]
+  simp [tripleSet, tripleMass, h01, h02, h12] <;> ring
 
 /-- Support homomorphisms use the original independent-set hypothesis directly.
 No conditions on positive capacities within an individual fiber are required. -/
