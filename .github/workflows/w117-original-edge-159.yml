@@ -1,0 +1,50 @@
+name: W117 independently replay original AP certificates on the 159 untouched W02 guards with original-edge lookahead
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-original-edge-159.yml']
+permissions:
+  contents: read
+jobs:
+  original:
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 956379426edaeff5d070bf089fde8c1531d4e961
+          path: source
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions
+      - name: Authenticate original CNF and the exact enumeration of 2191 genuine signed guards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/847b54a4a54febbc231c93c302fc62b76d9af2ba" --jq .content | base64 -d > original.cnf
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/55ec4d35b8e115fd3353a1cdf7dd6318b1e97a7d" --jq .content | base64 -d > roots.json.gz
+          gzip -dc roots.json.gz > roots.json
+          echo "0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729  original.cnf" | sha256sum -c -
+          echo "31ddc2388f82da684bd318eb6a72f0dea6234ed5b0713b3db427735db9c6a612  roots.json" | sha256sum -c -
+      - name: Produce and independently replay every retained signed AP tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          code="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          python3 "$code/edge-order/hosted_new_edges.py" "$code" "$PWD/original.cnf" "$PWD/roots.json" "$PWD/out" "$SHARD" 25
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-original-edge-order-signed-${{ matrix.shard }}
+          path: |
+            out/block-*.zip
+            out/complete.json
