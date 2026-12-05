@@ -36,7 +36,7 @@ function checkTriples(row) {
   return sums.size;
 }
 
-function search(deadlines, special = null) {
+function search(deadlines, special = null, gapMask = 0n) {
   const levels = deadlines.map(() => 0);
   const terminal = [];
   function visit(row, state, depth) {
@@ -48,6 +48,7 @@ function search(deadlines, special = null) {
     for (const a of row) twiceMask |= state[2] >> BigInt(a);
     let blocked = 0n;
     for (const a of row) blocked |= twiceMask >> BigInt(a);
+    if (gapMask) for (const a of row) blocked |= gapMask << BigInt(a);
     let gaps = (~blocked >> BigInt(low)) & ((1n << BigInt(width)) - 1n);
 
     for (let offset = 0; gaps; gaps >>= 32n, offset += 32) {
@@ -69,13 +70,25 @@ function search(deadlines, special = null) {
   return { levels, terminal };
 }
 
-const cases = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : defaultCases;
+const seedGapMode = process.argv.slice(2).includes('--seed-gaps');
+const input = process.argv.slice(2).find(arg => arg !== '--seed-gaps');
+const cases = input ? JSON.parse(readFileSync(input, 'utf8')) : defaultCases;
+const extraGapChecks = new Map([[21, [10357]], [24, [8636]]]);
+const halfDifferences = new Set(root.flatMap(a => root.filter(b => b < a && (a-b)%2 === 0).map(b => (a-b)/2)));
+const seedMask = [...halfDifferences].reduce((mask, d) => mask | (1n << BigInt(d)), 0n);
 for (const item of cases) {
   const { rank, numerator, denominator, tail, special } = item;
   const deadline = (i, strict) => Math.floor((numerator * i**3 - Number(strict)) / denominator);
   const ranks = Array.from({length: rank-root.length}, (_, i) => root.length+i+1);
   const strict = ranks.map(i => deadline(i, true));
   const inclusive = ranks.map(i => deadline(i, false));
+  if (seedGapMode) {
+    const extra = item.gapSpecial ?? extraGapChecks.get(rank) ?? [];
+    const checked = search(strict, new Set(extra), seedMask);
+    if (checked.terminal.length) throw Error('A strict leaf survived the seed-gaps check');
+    console.log(JSON.stringify({rank, halfDifferences: halfDifferences.size, extra, levels: checked.levels}));
+    continue;
+  }
   const exactStrict = search(strict);
   const exactInclusive = search(inclusive);
   const relaxedStrict = special === null ? null : search(strict, new Set());
