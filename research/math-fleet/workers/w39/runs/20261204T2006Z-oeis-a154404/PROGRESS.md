@@ -248,3 +248,6 @@ W08's publication handoff for A354457 has landed. Upstream commit 8126da9271f0e6
 
 
 Two independent exhaustive ternary digit algorithms show that in 1 ≤ k ≤ 2·3²⁰ only k = 1, 2, 5, 8 make the odd Catalan number C_(2^k−1) coprime to 3. The second verifier scans all 86,093,442 low exponent classes and then 10,616,832 surviving lifts. Both reach zero unresolved cases.
+
+
+The least representative of the 17,933-bit progression has a candidate summand at (s,t)=(25170,5). The exact sum and six strong probable-prime bases were checked independently. PARI reached its internal two-gigabyte stack limit before producing a curve. The 6,286-bit chain's 45-bit terminal prime meanwhile passed Lean with standard axioms. Repair evaluator support for the separate elliptic step.

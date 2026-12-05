@@ -7,7 +7,7 @@ backport of the raw affine arithmetic and its reduction theorem:
   leanprover/hex-ecpp, HexECPP/Affine.lean: 2cfdc13f6c5261014028fc9c15d14ea77eddf641
   leanprover/hex-ecpp-theory, HexECPPTheory/Reduction.lean: 041a13d7aad4b99cf677083b9570f2234ba8f3c0
 The original module headers are replaced by one Mathlib import. The new
-self-contained scalar evaluator proposes inverses using ZMod.inv and rechecks
+self-contained scalar evaluator proposes inverses by bounded extended Euclid and rechecks
 them by multiplication. The replay induction adapts the proof of replayBits_rep
 from leanprover/hex-ecpp-theory/HexECPPTheory/Soundness.lean. No inverse
 oracle or assumption about candidate primality is used.
@@ -129,10 +129,10 @@ theorem addWithInverse_spec {n x₁ y₁ x₂ d v : Nat}
       rcases h with ⟨rfl, rfl⟩
       exact ⟨u, rfl, hu.1, hu.2, rfl⟩
     · have hbool : (u < n && d * u % n == 1) = false := by
-        apply Bool.eq_false_of_ne_true
-        intro htrue
-        simp only [Bool.and_eq_true, decide_eq_true_iff, beq_iff_eq] at htrue
-        exact hu htrue
+        by_cases hlt : u < n
+        · have hne : d * u % n ≠ 1 := fun he => hu ⟨hlt, he⟩
+          simp [hlt, hne]
+        · simp [hlt]
       simp [addWithInverse, hbool] at h
 
 end Hex.ECPP
@@ -287,7 +287,7 @@ theorem secant_slope {p n a b x₁ y₁ x₂ y₂ : ℕ} [Fact p.Prime]
     (shortCurve p a b).toAffine.slope x₁ x₂ y₁ y₂ =
       ((modSub n y₂ y₁ : ℕ) : ZMod p) /
         ((modSub n x₂ x₁ : ℕ) : ZMod p) := by
-  rw [WeierstrassCurve.Affine.slope, ite_eq_right hne,
+  rw [WeierstrassCurve.Affine.slope, if_neg hne,
     cast_modSub hp hn, cast_modSub hp hn]
   have hy : (y₁ : ZMod p) - y₂ = -((y₂ : ZMod p) - y₁) := by ring
   have hx : (x₁ : ZMod p) - x₂ = -((x₂ : ZMod p) - x₁) := by ring
@@ -316,7 +316,7 @@ theorem tangent_slope {p n a b x y u : ℕ} [Fact p.Prime]
       nth_rw 1 [hy]
       exact neg_add_cancel _
     simpa only [two_mul] using hsum
-  rw [WeierstrassCurve.Affine.slope, ite_eq_left rfl, ite_eq_right hne,
+  rw [WeierstrassCurve.Affine.slope, if_pos rfl, if_neg hne,
     cast_mod hp, cast_mod hp]
   simp only [WeierstrassCurve.Affine.negY, shortCurve, zero_mul,
     sub_zero, Nat.cast_add, Nat.cast_mul]
@@ -481,11 +481,19 @@ end Hex.ECPP
 
 namespace Hex.ECPP
 
+/-- Extended Euclid on natural residues, structurally recursive on explicit fuel.
+    Any incorrect or exhausted result fails the subsequent modular inverse test. -/
+private def inverseAux (n : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+  | 0, _, _, _, _ => 0
+  | k + 1, r, s, u, v =>
+    if s = 0 then u
+    else inverseAux n k s (r % s) v (modSub n u ((r / s) * v % n))
+
 /-- A denominator candidate; every accepted inverse is tested independently. -/
 private def candidateInverse (n : ℕ) : Point → Point → ℕ
   | .affine x y, .affine u _ =>
       let d := if x == u then 2 * y % n else modSub n u x
-      ((d : ZMod n)⁻¹).val
+      inverseAux n (2 * (n.log2 + 1) + 4) n d 0 1
   | _, _ => 0
 
 def computedAdd (n a b : ℕ) (P Q : Point) : Option Point :=
@@ -525,7 +533,7 @@ theorem computedBits_rep {p n a b q : ℕ} [Fact p.Prime] (hp : p ∣ n) (hn : 0
   | 0, R, S, U, hR, h => by
     have heq : R = S := by simpa [computedBits] using h
     subst S
-    simpa using hR
+    simpa [Nat.mod_one] using hR
   | k + 1, R, S, U, hR, h => by
     cases hD : computedAdd n a b R R with
     | none => simp [computedBits, hD] at h
@@ -579,6 +587,6 @@ theorem reduced_torsion_of_computedBits {n q k a b x y inv : ℕ}
 /-- A directly checkable example on y² = x³+x+4 mod 97.
     (0,2) has order 89. This exercises base, tangent, secant and inverse branches. -/
 theorem demo_scalar : computedBits 97 1 4 89 (.affine 0 2) 7 .infinity = some .infinity := by
-  decide
+  rfl
 
 end Hex.ECPP

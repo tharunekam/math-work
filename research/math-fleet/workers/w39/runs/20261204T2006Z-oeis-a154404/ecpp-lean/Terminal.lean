@@ -91,7 +91,7 @@ set_option maxHeartbeats 2000000 in
 theorem row208_scalar :
     Hex.ECPP.computedBits 672042693148404895903 0 238652532808486653298 26399286116587
       (.affine 184380041945763092625 651451928954649962892) 45 .infinity = some .infinity := by
-  decide
+  rfl
 
 theorem row208_prime : Nat.Prime 672042693148404895903 := by
   apply W39ElementaryECPP.prime_of_reduced_torsion (q := 26399286116587)
