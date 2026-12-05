@@ -879,7 +879,7 @@ theorem integer_generic_krullDimLE_zero (A T : Type) [CommRing A] [CommRing T]
     (hmin.2 (Ideal.comap_isPrime (algebraMap A T) P) (Ideal.comap_mono hPQ))
   let M := Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)
   have he : P = Q := by
-    rw [← IsLocalization.map_under M T P, hc, IsLocalization.map_under]
+    rw [← IsLocalization.map_under M T P, hc, IsLocalization.map_under M T Q]
   exact he ▸ hQ
 
 /-- The characteristic-zero generic algebra is finite-dimensional on every
