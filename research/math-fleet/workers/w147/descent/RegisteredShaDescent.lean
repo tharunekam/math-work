@@ -7,6 +7,7 @@ The earlier accepted proof of `WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H1` 
 @carterleffen constructs a common splitting field for the special case of two-torsion-valued
 representatives. -/
 
+open scoped Classical
 open WeierstrassCurve
 open OMA.S_wp_birch_and_swinnerton_dyer_conjecture
 
@@ -18,7 +19,7 @@ variable {K : Type*} [Field K] [NumberField K] (E : Affine K)
 extension. The subgroup is open and normal, with index the degree of the extension. -/
 theorem registered_representative_splits (c : locallyTrivialCocycles E) :
     ∃ F : IntermediateField K (AlgebraicClosure K), FiniteDimensional K F ∧ IsGalois K F ∧
-      IsOpen (F.fixingSubgroup : Set (Field.absoluteGaloisGroup K)) ∧ F.fixingSubgroup.Normal ∧
+      IsOpen F.fixingSubgroup.carrier ∧ F.fixingSubgroup.Normal ∧
       F.fixingSubgroup.FiniteIndex ∧ F.fixingSubgroup.index = Module.finrank K F ∧
       ∀ σ : Field.absoluteGaloisGroup K, σ ∈ F.fixingSubgroup → c.val σ = 0 :=
   exists_finiteGalois_zero_restriction E c.val c.property.1 c.property.2.1
