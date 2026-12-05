@@ -23,7 +23,7 @@ private theorem transferred_mean {n : Nat} (u x y : Fin n → ℝ) (t : ℝ)
   have inner (i : Fin n) : ∑ j, (x i*y j)*transferAtom u t i j k =
       x i*(u k+t*unitCoord i k-t*y k) := by
     calc
-      _ = ∑ j, (x i*(u k+t*unitCoord i k))*y j - (x i*t)*(y j*unitCoord j k) := by
+      _ = ∑ j, ((x i*(u k+t*unitCoord i k))*y j - (x i*t)*(y j*unitCoord j k)) := by
         apply Finset.sum_congr rfl
         intro j _
         unfold transferAtom
@@ -33,7 +33,7 @@ private theorem transferred_mean {n : Nat} (u x y : Fin n → ℝ) (t : ℝ)
         ring
   calc
     _ = ∑ i, x i*(u k+t*unitCoord i k-t*y k) := by simp_rw [inner]
-    _ = ∑ i, (u k-t*y k)*x i+t*(x i*unitCoord i k) := by
+    _ = ∑ i, ((u k-t*y k)*x i+t*(x i*unitCoord i k)) := by
       apply Finset.sum_congr rfl
       intro i _
       ring
