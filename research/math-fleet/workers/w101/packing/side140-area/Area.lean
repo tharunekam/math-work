@@ -134,14 +134,16 @@ theorem complement_area {N : ℕ} (lo : 48 ≤ N) {A : Finset ℕ} (ha : A ∈ a
   exact ⟨s, hs, area, equation_of_complement_side lo ha area⟩
 
 /-- The scaled elliptic relation in integers avoids truncated subtraction. -/
-theorem elliptic_iff (N s : ℕ) :
+theorem elliptic_iff (N s : Nat) :
     3*(s^2+19600) = N*(N+1)*(N+2) ↔
-      (9 * (s : ℤ))^2 = (3*((N : ℤ)+1))^3 - 9*(3*((N : ℤ)+1)) - 1587600 := by
-  have cast_eq : 3*(s^2+19600) = N*(N+1)*(N+2) ↔
-      (3 : ℤ)*((s : ℤ)^2+19600) = (N : ℤ)*(N+1)*(N+2) := by
-    constructor <;> intro h <;> exact_mod_cast h
-  rw [cast_eq]
-  constructor <;> intro h <;> nlinarith only [h]
+      (9 * (s : Int))^2 = (3*((N : Int)+1))^3 - 9*(3*((N : Int)+1)) - 1587600 := by
+  have ce : 3*(s^2+19600) = N*(N+1)*(N+2) ↔
+      (3 : Int)*((s : Int)^2+19600) = (N : Int)*(N+1)*(N+2) := by
+    calc
+      _ ↔ ((3*(s^2+19600) : Nat) : Int) = ((N*(N+1)*(N+2):Nat):Int) := Int.ofNat_inj.symm
+      _ ↔ _ := by simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_pow] <;> rfl
+  rw [ce]
+  constructor <;> intro h <;> grind
 
 /-- A fixed number of integer Newton steps supplies a candidate lower side.
 The checker certifies the two strict square bounds for each queried prefix. -/
