@@ -233,3 +233,6 @@ The least positive representative of the compressed five-row progression equals 
 
 
 The repaired pinned Lean run accepted all seven modules and reported only the standard axioms across 13 audit entries. The 16,094-bit progression contains arbitrarily large integers represented with F₂₇ + C₆ and an odd prime. Separate bounded jobs now test the 17,933-bit candidate and the elementary criterion for a Lean ECPP checker.
+
+
+The new Lean entrypoint combines the already compiled five-row exclusion and the sixth-row Dirichlet witnesses. Its statement asserts that the least admissible Catalan index is exactly six for arbitrarily large integers. The checker compiles the authenticated sources together and audits the resulting theorem. Normalize all 208 affine checkpoints for a separate formal primality effort.
