@@ -28,12 +28,12 @@ def sumAt (f : Nat → Nat) (w : Triple) : Nat := w.1+f w.2.1+f w.2.2^2
 
 /-- Enough available primes in one dyadic box give a single input admitting
 many different prime summands and two large Fibonacci indices in each witness. -/
-theorem dyadic_witnesses (f : Nat → Nat) (hf : FibonacciLaws f)
+theorem dyadic_witnesses_bounded (f : Nat → Nat) (hf : FibonacciLaws f)
     (B K N : Nat) (hB : B < N) (hN : 200*(K+1) < N)
     (ps : List Nat) (huniq : ps.Nodup) (hpos : 0 < ps.length)
     (hmax : ∀ p ∈ ps, p ≤ 2^(9*N+2))
     (hsize : 2^(9*N+2) ≤ 5*(9*N+2)*ps.length) :
-    ∃ n > B, ∃ ws : List Triple, K < ws.length ∧ (ws.map Prod.fst).Nodup ∧
+    ∃ n > B, n ≤ 3*2^(9*N+2) ∧ ∃ ws : List Triple, K < ws.length ∧ (ws.map Prod.fst).Nodup ∧
       ∀ w ∈ ws, w.1 ∈ ps ∧ B < w.2.1 ∧ B < w.2.2 ∧
         1 < w.2.1 ∧ 1 < w.2.2 ∧ f w.2.1 % 2 = 1 ∧ sumAt f w = n := by
   let m := 9*N+2
@@ -85,7 +85,8 @@ theorem dyadic_witnesses (f : Nat → Nat) (hf : FibonacciLaws f)
   have sundup : S.Nodup := nodup_productFamily huniq
     (nodup_productFamily (List.nodup_range' 3 (by decide)) (List.nodup_range' 1 (by decide)))
   have wundup : W.Nodup := List.Pairwise.filter _ sundup
-  refine ⟨n,by omega,W,heavy,?_,?_⟩
+  have hwupper := (point hws).2.2.2.2.2.2.2
+  refine ⟨n,by omega,hwe ▸ hwupper,W,heavy,?_,?_⟩
   · apply nodup_map_of_injective_on _ wundup
     intro w hw z hz hprime
     obtain ⟨hws,he⟩ := inside hw
@@ -110,6 +111,18 @@ theorem dyadic_witnesses (f : Nat → Nat) (hf : FibonacciLaws f)
     obtain ⟨hp,hs,ht,hs',ht',ho,_⟩ := point hs
     exact ⟨hp,hs,ht,hs',ht',ho,he⟩
 
+theorem dyadic_witnesses (f : Nat → Nat) (hf : FibonacciLaws f)
+    (B K N : Nat) (hB : B < N) (hN : 200*(K+1) < N)
+    (ps : List Nat) (huniq : ps.Nodup) (hpos : 0 < ps.length)
+    (hmax : ∀ p ∈ ps, p ≤ 2^(9*N+2))
+    (hsize : 2^(9*N+2) ≤ 5*(9*N+2)*ps.length) :
+    ∃ n > B, ∃ ws : List Triple, K < ws.length ∧ (ws.map Prod.fst).Nodup ∧
+      ∀ w ∈ ws, w.1 ∈ ps ∧ B < w.2.1 ∧ B < w.2.2 ∧
+        1 < w.2.1 ∧ 1 < w.2.2 ∧ f w.2.1 % 2 = 1 ∧ sumAt f w = n := by
+  obtain ⟨n,hn,_,ws,hs⟩ := dyadic_witnesses_bounded f hf B K N hB hN ps huniq hpos hmax hsize
+  exact ⟨n,hn,ws,hs⟩
+
 end A154258.Multiplicity.Core
 
+#print axioms A154258.Multiplicity.Core.dyadic_witnesses_bounded
 #print axioms A154258.Multiplicity.Core.dyadic_witnesses
