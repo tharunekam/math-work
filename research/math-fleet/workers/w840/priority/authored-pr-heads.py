@@ -38,7 +38,7 @@ def compare_open_prs(up, fk, remote_up, remote_fork, canonical_tree, forkheads, 
         assert not listing["incomplete_results"] and listing["total_count"]<1000
         for issue in listing["items"]:
             n=issue["number"];seen.add(n)
-            query="query($n:Int!){repository(owner:\\\"lefttosolve2\\\",name:\\\"open-math-agents\\\"){pullRequest(number:$n){"+fields+"}}}"
+            query='query($n:Int!){repository(owner:"lefttosolve2",name:"open-math-agents"){pullRequest(number:$n){'+fields+'}}}'
             try:
                 data=api(["graphql","--input","-"],{"query":query,"variables":{"n":n}})
                 row=data["data"]["repository"]["pullRequest"]
