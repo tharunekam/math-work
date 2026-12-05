@@ -40,11 +40,12 @@ theorem multiplicity_of_order (A : Finset Plane) (f : Plane → ℝ)
       obtain ⟨oq,dy,py⟩ := mem_filter.mp hqy
       obtain ⟨hp,hx,_⟩ := mem_offDiag.mp op
       obtain ⟨_,hy,_⟩ := mem_offDiag.mp oq
-      apply Prod.ext rfl
-      by_contra ne
-      rcases lt_or_gt_of_ne (fun h => ne (inj hx hy h)) with lt | gt
-      · exact (strict p hp x hx y hy px lt).ne (dx.trans dy.symm)
-      · exact (strict p hp y hy x hx py gt).ne (dy.trans dx.symm)
+      have xy : x=y := by
+        by_contra ne
+        rcases lt_or_gt_of_ne (fun h => ne (inj hx hy h)) with lt | gt
+        · exact (strict p hp x hx y hy px lt).ne (dx.trans dy.symm)
+        · exact (strict p hp y hy x hx py gt).ne (dy.trans dx.symm)
+      exact congrArg (fun z : Plane => (p,z)) xy
   have total := (card_le_card cover).trans (card_union_le G (G.image Prod.swap))
   have images : (G.image Prod.swap).card ≤ G.card := card_image_le
   rw [card_erase_of_mem ht] at forward
