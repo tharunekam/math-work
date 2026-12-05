@@ -1,0 +1,205 @@
+{
+  "worker": "w51",
+  "worker_branch": "research/math-fleet/w51",
+  "run_id": "w51-rule30-20261205t0202z",
+  "problem_id": "Rule30.centerColumn_not_eventually_periodic",
+  "url": "https://lefttosolve.com/p/Rule30.centerColumn_not_eventually_periodic",
+  "status": "IN_PROGRESS",
+  "timestamp": "2026-12-04T22:18:04Z",
+  "handoff_commit": "c2aa1ae5b1add44683b22d4778ce7c4b352fda50",
+  "ownership": {
+    "expected_head": "3926f5eb39210d198c06bbe4e798a4a030afcf11",
+    "expected_blob": "a9641c1fab14e2fb7af543ce2c4d9ef53b549747",
+    "revision": 1124,
+    "changed": true,
+    "legacy_head": "7e4e89f7cb09e163b7629c3468335ead0e5eba16",
+    "task": "lefttosolve:Rule30.centerColumn_not_eventually_periodic",
+    "generation": 2,
+    "phase": "work",
+    "checkpoint": {
+      "commit": "c2aa1ae5b1add44683b22d4778ce7c4b352fda50",
+      "path": "research/math-fleet/workers/w21/STATE.json"
+    },
+    "run_id": "w51-rule30-20261204t2218z",
+    "expires_at": "2026-12-04T23:48:04Z",
+    "status": "claim",
+    "new_blob": "ad2bce1dd0f54516b24858a1121f7fd4466d632b",
+    "pushed": "7d5f664932f87b04d7dafab6cc2a21335037265b"
+  },
+  "public_desk": {
+    "exact_assignment": true,
+    "others_working": 0,
+    "role": "lead",
+    "initial_check_utc": "2026-12-05T02:02Z"
+  },
+  "priority": {
+    "asOf": "2026-12-04T22:17:20.525Z",
+    "earliest": {},
+    "exact_open_prs": 0
+  },
+  "target": "Rule30.centerColumn_not_eventually_periodic",
+  "official_kernel_verdict": null,
+  "publication_ready": false,
+  "plan": [
+    "Compare the single-seed orbit with the same orbit shifted by a proposed period. Examine which differences can return to the center arbitrarily late.",
+    "Analyze the one-sided forced-west reduction and look for a genuine infinite argument or a counterexample to an intermediate conjecture.",
+    "Use the two true expanding fronts to constrain the hypothetical repeated trace; preserve exact quantifiers, evidence, and the official toolchain."
+  ],
+  "phase": "Rule 30 singleton ancestry and period-shift comparison",
+  "research_scope": "Under a repeated center block, an eastern mismatch two blocks apart forces an effective gate within the two blocks. Also: driven east restart and first inward discrepancy. Neither asserts nonperiodicity.",
+  "proof_holes_in_two_research_files": 0,
+  "root_open": true,
+  "verification": {
+    "python_experiments": {
+      "w21_example": {
+        "onset": 7,
+        "pattern": "01",
+        "actual_first_disagreement_age": 9,
+        "all_128_west_fillings_impossible_at_age": 17,
+        "attained_through_age": 16
+      },
+      "tested_grid": {
+        "onset_inclusive": [
+          0,
+          64
+        ],
+        "period_inclusive": [
+          1,
+          32
+        ],
+        "cases": 2080,
+        "observed_max_extra_depth": 33,
+        "universal_bound_proved": false
+      },
+      "second_suite": {
+        "histories": 8192,
+        "matched_strip_pairs": 80373,
+        "diverged_cases": 17857
+      },
+      "both_receipt_files_reproduced_byte_for_byte": true
+    },
+    "research_lean_run": "https://github.com/tharunekam/math-work/actions/runs/47439814238",
+    "research_lean_requested_sha": "caa2ce10da4e49d40b98038b2ea810ed596aa4ef",
+    "official_root_checker_run": false,
+    "root_solution": false
+  },
+  "accepted_lean_helpers": 35,
+  "research_root_checker": false,
+  "first_verification": {
+    "commit": "d7b97455b1f4626064ef76aa72c7341de3cbac86",
+    "run": 47437606270,
+    "job": 145406667662,
+    "artifact": 15895993465,
+    "zip_sha256": "c846c95a47dfb2c834536dfc1f47441929b23c3ad1eb1fc4d3a7e4a5f1f98fc6",
+    "overall": "failure",
+    "passed": [
+      "ForcedEastCone",
+      "Rule30GateWindow"
+    ],
+    "failed": [
+      "Rule30WestInverse"
+    ],
+    "disposition": "Fixed the two beta-redex rewriting failures using an applied equation for the decoder. New results count only after the next kernel verdict."
+  },
+  "solid_run_scope": "Black-run bound is an independent decoder validation. The sponsor's Rule30CenterRuns and Rule30BlackRunErosion give stronger bounds for the singleton; no discovery or prize credit.",
+  "second_verification": {
+    "commit": "11e230f1cd499868ceef71098364328317b1cf83",
+    "run": 47438688778,
+    "job": 145410429732,
+    "artifact": 15896721160,
+    "digest": "sha256:d6e299e9fa4c3428db362cebbc1db81e661d5b682bcb1a63dbb93c22f0479f10",
+    "modules": {
+      "ForcedEastCone": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 6
+      },
+      "Rule30GateWindow": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 3
+      },
+      "Rule30WestInverse": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 3
+      },
+      "Rule30StripBranch": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 2
+      },
+      "Rule30FiniteDeadline": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 4
+      },
+      "Rule30Age17": {
+        "passed": false,
+        "exit": 1,
+        "errors": [
+          "unexpected token 'prefix'; expected identifier",
+          "unexpected token 'prefix'; expected term",
+          "unexpected identifier; expected ':'",
+          "unexpected token 'prefix'; expected term",
+          "unexpected token; expected ':'"
+        ],
+        "axioms": 6
+      },
+      "Rule30SolidRun": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 3
+      },
+      "Rule30WestSensitivity": {
+        "passed": true,
+        "exit": 0,
+        "errors": [],
+        "axioms": 3
+      }
+    },
+    "overall": "failure",
+    "disposition": "Rename Lean reserved keyword prefix; missing proof-root equivalence and endpoint XOR now on next audit."
+  },
+  "root_obligation": "research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/OBLIGATION.md",
+  "registry_lease": "2026-12-05T00:01:19Z",
+  "active_foreground_work": true,
+  "last_updated": "2026-12-04T22:46:17Z",
+  "latest_verification": {
+    "run": 47439814238,
+    "job": 145414282143,
+    "commit": "caa2ce10da4e49d40b98038b2ea810ed596aa4ef",
+    "overall": "success",
+    "all_module_exits_zero": true,
+    "passed_modules": 10,
+    "passed_named_declarations": 35,
+    "scope": "Canonical pinned Rule30 research helpers, age-17 certificate and equivalence to the exact root type. No full root proof.",
+    "lean": "4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "allowed_axiom_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "artifact": 15897756207,
+    "zip_digest": "sha256:f492180f7f0df0e9778d0507d996c1898f4ffffa0e3d631e6fc093510958f44f",
+    "receipt_sha256": "6df37b6f60f34146e83b102988b9eeef8557454c479ebbaa4d852b39bcc65a33",
+    "receipt_path": "research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z/verification/47439814238/receipt.json"
+  },
+  "unfinished": "For every p>0,N, construct a western depth whose inverse value differs from the actual site at age N. The full root is equivalent to this; the 2,080 finite examples do not prove universal existence.",
+  "continuation": "A quiet substantive continuation is enabled. Re-read agent-operations, legacy claims, latest branch and public desk/actual queue before any work. Claim the released root by fresh run ID and unmodified planner; do not displace a live worker. Root currently unproved and not ready for publication. Use real singleton ancestry to constrain the forced east and known west simultaneously; do not repeat the finite grid or assume compact input makes a masked trace eventually periodic.",
+  "registry_lease_policy": "Release the foreground generation against this immutable evidence for guarded continuation; the live operations registry is authoritative.",
+  "root_pr": null,
+  "updated_at": "2026-12-05T02:02:02Z",
+  "current_run_path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z",
+  "previous_checked_head": "71529c543f5368bb95cd08173128f6b7b6e5033b",
+  "registry_claim": "a7bca8c71ac5c878aa6d8d9ccca1ac6b59f10690",
+  "registry_generation": 3
+}
