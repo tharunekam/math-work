@@ -1,4 +1,4 @@
-name: Check all sharp first-prime shifts and both full Fibonacci period towers
+name: Check first prime shifts, sharp square indices and rectangle estimates
 on:
   push:
     branches: [verification/w47-fibonacci-rectangle-kernel]
@@ -18,20 +18,24 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 3c98b31c13a5397fae075b1aed3107f48c474354
+          ref: ab6d7b6b0db7e8c8be09d38c5009f1a3582f21c0
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows
+            research/math-fleet/workers/w47/runs/a154258/analysis
             research/math-fleet/workers/w47/runs/a154258/index-obstructions/sharp-small-frontiers
             research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods
       - name: Stage the prime shift and Fibonacci state theorems
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 3c98b31c13a5397fae075b1aed3107f48c474354
+          test "$(git -C research-checkout rev-parse HEAD)" = ab6d7b6b0db7e8c8be09d38c5009f1a3582f21c0
           mkdir -p packet results
           base=research-checkout/research/math-fleet/workers/w47/runs/a154258
           cp "$base"/index-obstructions/sharp-small-frontiers/FirstShift*.lean packet/
           cp "$base"/weighted-cover/consecutive-periods/FibonacciStateGCD.lean packet/
+          cp "$base"/index-obstructions/two-ordinary-rows/FirstSquareIndex*.lean packet/
+          cp "$base"/analysis/IndexWindowIdentities.lean packet/
           sha256sum packet/*.lean > results/source-sha256
           git -C research-checkout rev-parse HEAD > results/source-commit
       - name: Install the pinned toolchain and compiled dependencies
@@ -61,7 +65,7 @@ jobs:
             cd ../packet
             export LEAN_PATH="$PWD:$abs_paths"
             result=0
-            for name in FirstShiftTheorem FirstShiftExamples FibonacciStateGCD; do
+            for name in FirstShiftTheorem FirstShiftExamples FirstSquareIndex FirstSquareIndexExamples IndexWindowIdentities FibonacciStateGCD; do
               printf "lean -j2 --root=. -DautoImplicit=false -o %s.olean %s.lean\n" "$name" "$name" | tee -a ../results/commands
               if lean -j2 --root=. -DautoImplicit=false -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log" && test -s "$name.olean" && ! grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then
                 echo 0 > "../results/$name.exit"
@@ -86,9 +90,11 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 3c98b31c13a5397fae075b1aed3107f48c474354
+          ref: ab6d7b6b0db7e8c8be09d38c5009f1a3582f21c0
           persist-credentials: false
           sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows
+            research/math-fleet/workers/w47/runs/a154258/analysis
             research/math-fleet/workers/w47/runs/a154258/index-obstructions/sharp-small-frontiers
             research/math-fleet/workers/w47/runs/a154258/index-obstructions/prime-plus-square
             research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods
@@ -96,8 +102,10 @@ jobs:
         working-directory: research/math-fleet/workers/w47/runs/a154258
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 3c98b31c13a5397fae075b1aed3107f48c474354
+          test "$(git rev-parse HEAD)" = ab6d7b6b0db7e8c8be09d38c5009f1a3582f21c0
           mkdir "$RUNNER_TEMP/w47-arithmetic"
+          node index-obstructions/two-ordinary-rows/verify-nine-prime.mjs | tee "$RUNNER_TEMP/w47-arithmetic/nine-prime.log"
+          python3 index-obstructions/two-ordinary-rows/verify_least_ordinary_density.py | tee "$RUNNER_TEMP/w47-arithmetic/density.log"
           python3 weighted-cover/consecutive-periods/ternary-cover.py | tee "$RUNNER_TEMP/w47-arithmetic/ternary.log"
           python3 index-obstructions/prime-plus-square/check_five_mixed.py | tee "$RUNNER_TEMP/w47-arithmetic/mixed-lucas-ecpp.log"
           node index-obstructions/prime-plus-square/check-five-jacobian.mjs | tee "$RUNNER_TEMP/w47-arithmetic/jacobian.log"

@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 0272ba0bf5fd18ed0177df54745684f369816b7a
+          ref: ab6d7b6b0db7e8c8be09d38c5009f1a3582f21c0
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w47/runs/a154258/index-obstructions/prime-plus-square
       - name: Install PARI for certificate construction
@@ -25,7 +25,7 @@ jobs:
         working-directory: research/math-fleet/workers/w47/runs/a154258/index-obstructions/prime-plus-square
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 0272ba0bf5fd18ed0177df54745684f369816b7a
+          test "$(git rev-parse HEAD)" = ab6d7b6b0db7e8c8be09d38c5009f1a3582f21c0
           mkdir "$RUNNER_TEMP/five-prime-census"
           gp -fq -s 256M five-large-primes.gp | tee "$RUNNER_TEMP/five-prime-census/chains.txt"
           python3 check_five_ecpp.py "$RUNNER_TEMP/five-prime-census/chains.txt" | tee "$RUNNER_TEMP/five-prime-census/independent.log"
