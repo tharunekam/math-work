@@ -1,0 +1,43 @@
+name: A214294 W74 exact first-floor physical predecessor generator
+on:
+  push:
+    branches: [research/math-fleet/w74]
+    paths:
+      - 'research/lefttosolve/oeis-a214294/continuations/w74-20261205/first_floor_paths.py'
+      - '.github/workflows/a214294-first-floor-w74.yml'
+permissions:
+  contents: read
+jobs:
+  physical-path:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/oeis-a214294/continuations/w30-20261204/audit/lower-row-mdd/**
+            /research/lefttosolve/oeis-a214294/continuations/w30-20261204/audit/row-mdd/output/weighted-six-masks.json.zlib
+            /research/lefttosolve/oeis-a214294/continuations/w55-20261205/terminal_audit.py
+            /research/lefttosolve/oeis-a214294/continuations/w74-20261205/first_floor_paths.py
+      - name: Exact native path and independent row-band check
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          base=research/lefttosolve/oeis-a214294/continuations
+          mkdir -p results
+          python3 --version | tee results/python.txt
+          sha256sum "$base/w30-20261204/audit/lower-row-mdd/all-five-bands.py" "$base/w55-20261205/terminal_audit.py" "research/lefttosolve/oeis-a214294/continuations/w74-20261205/first_floor_paths.py" | tee results/input-hashes.txt
+          rc=0
+          /usr/bin/time -v -o results/time.txt timeout -k 10 900 python3 -I "research/lefttosolve/oeis-a214294/continuations/w74-20261205/first_floor_paths.py" "$base/w30-20261204" "$base/w55-20261205/terminal_audit.py" results 2>&1 | tee results/generate.log || rc=$?
+          printf '%s\n' "$rc" | tee results/exit.txt
+          test "$rc" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a214294-first-floor-w74-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
