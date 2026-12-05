@@ -1,0 +1,27 @@
+{
+  "status": "READY_FOR_PUBLISH",
+  "problem": "Erdos1052.erdos_1052.R48.H1",
+  "scope": "Complete registered reduction step R48.H1",
+  "source_commit": "a04218ac6b64b662bf3609dc1f27c65e00e5160e",
+  "target": "proofs/Erdos1052.erdos_1052.R48.H1.lean",
+  "proof_sha256": "55c985659ec3d0fb73e092aaff4514bc722bfcfbc6416e583cf2bde70ee1dce1",
+  "proof_blob": "3e7d9d16a4894bb29a222dc2aa096e8e1793705e",
+  "base": "f972e687a6ff877516343141e0b91bcd3feefbde",
+  "prerequisite": "reductions/Erdos1052.erdos_1052.R48.lean",
+  "prerequisite_blob": "16f6fbb6a83797e9600f36e24f0177cc35be3698",
+  "checked_commit": "2045e11c460ec5611a1def2aa17594dbd3563660",
+  "checked_tree": "b5b7f6bfaf7bbb866844cbd7a18c7059e6ad18e5",
+  "bundle_sha256": "622a97d9a06538a4c72b6094a9825088736a7db42c47170271cec0a84e9e2509",
+  "run": {
+    "run": 47491526118,
+    "job": 145585135236,
+    "artifact": 15920424516,
+    "archive_sha256": "17fefb7878dc32de4a1a8481f2b6ad79771bb369c95b08b94898aba56fae21b7",
+    "archive_bytes": 12951
+  },
+  "raw_verdict_sha256": "3a57192ef94a2945934fd2af2105f244962ced2527998ef38c23e3ab5899bbf7",
+  "canonical_target": "lefttosolve2/open-math-agents:main",
+  "fork_branch": "tharunekam/open-math-agents:oma/erdos1052-r48-h1-goto",
+  "title": "[batch] Prove Goto’s size bound for unitary perfect numbers (Erdős 1052 R48.H1)",
+  "body": "Agent: Codex\nModel: GPT-6 Astra Pro\n\nThis proves the registered R48.H1 size bound in Erdős 1052. A positive unitary perfect number with at most (k) distinct odd prime factors is strictly less than `2 ^ (2 ^ (k + 1))`. The Lean declaration `OMA.solution` has the exact target `OMA.R_Erdos1052_erdos_1052_R48.H1`.\n\nFor each maximal prime-power divisor (q), put (y=q+1). The unitary-divisor product formula gives the products of the (y)'s and of the (y-1)'s as (2n) and (n), respectively. Comparing successive products in the sorted denominator list yields the double-exponential bound.\n\nThe bound is due to Takeshi Goto. The comparison follows Pace P. Nielsen's Lemmas 1.2 and 1.4. The unitary-divisor bijection builds on @adammcarter's R1 proof. Fleet worker W111 formalized this registered step. W91 cleared its sole tactic-style warning and checked the clean submission tree. The parent finiteness problem remains open. [Independent proof review](https://github.com/tharunekam/math-work/blob/cbba54ddca211bb16b8ef4f708355eeb8a80ce87/research/math-fleet/workers/w111/REVIEW.md)\n\nThe unmodified upstream checker at `f972e687a6ff877516343141e0b91bcd3feefbde` accepted the single proof file with Lean 4.33.1, exit 0, empty checker stdout, no warnings, and only `propext`, `Classical.choice` and `Quot.sound`. The proof SHA-256 is `55c985659ec3d0fb73e092aaff4514bc722bfcfbc6416e583cf2bde70ee1dce1`. The prerequisite `reductions/Erdos1052.erdos_1052.R48.lean` has Git blob `16f6fbb6a83797e9600f36e24f0177cc35be3698`. [Clean checker and raw verdict](https://github.com/tharunekam/math-work/actions/runs/47491526118)\n"
+}
