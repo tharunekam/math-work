@@ -48,7 +48,7 @@ theorem hcNext_witness {s : Finset Cell} {t : HCGrid} {p c : Cell} {n : ℕ} {ys
       cases ht : hcBackPath s t p n b with
       | none => simp [hn,ht] at hy
       | some tail =>
-        refine ⟨n,b,tail,hn,ht,?_⟩
+        refine ⟨n,b,tail,rfl,ht,?_⟩
         simpa [hn,ht] using (hy.symm)
 
 theorem hcNext_outside {s : Finset Cell} {t : HCGrid} {p a c : Cell} {xs : List Cell}
@@ -69,7 +69,9 @@ theorem hcNext_outside {s : Finset Cell} {t : HCGrid} {p a c : Cell} {xs : List 
   have new : ¬ (c.1 < (hcDown p).1 ∨ c.2 < (hcDown p).2) := by
     change ¬ (c.1 < p.1+1 ∨ c.2<p.2)
     omega
-  simp only [hcBackNext,if_neg old,if_neg new,hcBackDir,hcRead,hcDown,
+  unfold hcBackNext
+  rw [if_neg new, if_neg old]
+  simp only [hcBackDir,hcRead,hcDown,
     hcUndoPath_off _ _ _ left,hcUndoPath_off _ _ _ up]
 
 /-- Outside the preceding path's last column, the comparison neighbors
