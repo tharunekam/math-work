@@ -118,6 +118,175 @@ leaves at least half of the last lower bound in the high-matching
 set. Hence that set has size $\gg H/(ML)$, as claimed. Since $M$
 lies between $q$ and $2q$, this is also $\gg H/(qL)$.
 
+## Optimal-order matchings with a bounded number of prime divisors
+
+For every fixed $k,A>0$ there are $c,\delta>0$ such that, uniformly for
+$q\le m^A$ with at most $k$ distinct prime divisors, every supported
+$r\bmod q$ contains at least $\delta H/q$ inputs with at least $cm$
+matched witnesses. The constants may depend on $k,A$ and the two
+bands. This includes every power of a prime, even when the prime
+varies with $X$, and all moduli composed of the factors 2 and 5.
+Only the *existence of a reduced residual* must be preserved from pair
+to pair. Its precise residue modulo $q$ may vary among all the edges.
+
+Here is the finite-period counting argument for this assertion. For
+a prime $\ell$, write $P_\ell$ for its Fibonacci-pair period. A given
+value $c\bmod\ell$ occurs at most four times in a full index period.
+For each parity of $s$, Cassini's identity forces $v=F_{s+1}$ to solve
+$v^2-cv-c^2=(-1)^s\bmod\ell$. The polynomial has at most two roots
+in the prime field, and each of the resulting consecutive pairs
+occurs once per period. Along a class of indices modulo $L$, a
+specified forbidden Fibonacci value therefore occurs at most
+$4(N\gcd(L,P_\ell)/P_\ell+1)$ times in $N$ consecutive indices
+of that class.
+
+Let $K=k+1$ account for adjoining 2 to the modulus. Start with $L=12$.
+If some as yet untreated $\ell\mid M$ has $P_\ell\le16KL$, mark it
+treated and replace $L$ by $\operatorname{lcm}(L,P_\ell)$.
+At most $K$ iterations occur; each increases $L$ to at most $16KL^2$.
+Thus the final $L$ is bounded in terms of $k$ alone. Take the index
+classes of an original support witness modulo this $L$. For treated
+primes the reduced-residual condition is automatic for every pair in
+the rectangle. For each fixed squared index and each remaining prime,
+there is a single forbidden value of the ordinary Fibonacci number.
+The final inequality $P_\ell>16KL$ bounds its frequency by
+$N/(4K)+4$. The union over even all $K$ primes excludes at most
+$N/4+4K\le N/2$ once $X$ is large uniformly. Both index bands contain
+$\gg_k m$ indices in their selected class. Consequently $\gg_k m^2$
+pairs have a residual coprime to the full modulus. Powers of a prime
+introduce no extra local losses.
+
+For any separated rectangular family with at least $\alpha m^2$
+admissible pairs, uniform reduced-class prime supply gives
+$\sum_n E_n\gg\alpha Hm/\varphi(M)$. The unrestricted Fibonacci
+pair-weight estimate bounds the total weight for one vertex by
+$O(m^2)$, and the progression sieve above gives
+$B\ll HmM/\varphi(M)^2$. It follows that
+$\sum_n\nu_n\gg\alpha^2 Hm/M$. There are $O(H/M)$ candidate inputs
+and each matching has $O(m)$ edges. Positive $\alpha$ in the supported
+class therefore gives both claimed uniform lower bounds. If the
+ordinary indices range over several classes modulo 12, split each
+degree before squaring and apply Cauchy–Schwarz with factor 12.
+The argument for the bounded-prime-factor family has already selected
+one class on each side.
+
+In particular, for every fixed $A$, all binary–quinary moduli
+$2^a5^b\le(\log X)^A$ and **every** terminal-digit class have this
+positive relative density of optimal-order matchings. Every class is
+supported because modulo $\operatorname{rad}(2^a5^b)$ it suffices
+to arrange a single ordinary Fibonacci value avoiding the residual
+primes and of the needed parity. For instance take $t=2$, so $F_t=1$,
+or $t=3$, so $F_t=2$, choosing $F_t$ of the input parity after a parity
+lift. The targets $r-F_t^2-a$ for odd unit $a$ are odd, and all odd
+values already occur modulo 10. The necessary Fibonacci
+periodicity then preserves coprimality with every power.
+
+## Every supported polylogarithmic modulus
+
+The [translated rectangle theorem](../index-obstructions/translated-gaps/UniformRectangle.md)
+gives an explicit dependence on the number $k$ of **odd** prime factors.
+Suppose the prescribed input parity has any admissible pair escaping
+the classes $r\bmod\ell$ for all odd $\ell\mid q$. Every pair of index
+intervals of length
+$B_k=6\cdot 3^k$
+then contains such an escape of the same input parity. This follows
+from the two ordinary and sign-quotient Cassini fibers per prime,
+the $3^k$-term exponential-polynomial bound in one index coordinate,
+and successive application in both coordinates. The source is pinned
+at commit `0b43ed07093f177549290b7379622b8c8ac66480`, proof blob
+`26002855cebb9054a8a3d743fcde98b8b248171e`.
+
+For the chosen input parity put $M=\operatorname{lcm}(2,q)$ and take
+the compatible class modulo $M$. For odd $q$ the two input parities
+are considered as two separate lifts. For even $q$ the class already
+determines its parity. In the separated positive power bands there
+are at least $c_0 m$ consecutive possible indices on each side.
+Partition each band into disjoint $B_k$-term intervals. As soon as
+$B_k\le c_0m/2$, the two-dimensional grid contains at least
+$c_1m^2/B_k^2$ pairs that satisfy the Sun parity condition and have
+reduced residual modulo $M$. Each pair has its own prime residue,
+and the lower bound in that residue is uniform. Consequently
+$
+\sum_n E_n\gg {Hm\over\varphi(M) B_k^2},\qquad
+\sum_n\sum_v\deg_n(v)^2\ll {HmM\over\varphi(M)^2}.
+$
+For the second inequality enlarge to all admissible edges of the
+two bands, grouping neighbors by index modulo 12 on each side before
+squaring. Fixed $F_s$ and squared $F_t$ values now satisfy the
+factorizations above within every group. A group of mutually
+admissible prime pairs has reduced residuals on both forms, and any
+nonzero odd difference cannot occur between two large odd primes.
+The unrestricted mean of $W$ gives the upper estimate independently
+of $k,q$ and of all escape choices.
+
+The two factors of $\varphi(M)$ cancel after Cauchy–Schwarz, giving
+$\sum_n\nu_n\gg Hm/(M B_k^4)$. At most $2H/M$ integers can contribute,
+and every $\nu_n\le C m$. Choosing the qualifying threshold below
+half the resulting mean gives
+$
+\#\{n:\nu_n\ge c m/B_k^4\}\ \gg\ {H\over M B_k^4}.
+$
+All implied constants are independent of the primes and the target
+residue, for fixed bands and a fixed polylogarithmic exponent $A$.
+
+For any fixed $A$ and **every** $q\le m^A$ we have
+$(k+1)!\le q$ when $k\ge1$, since the product of $k$ distinct primes
+is at least $2\cdot3\cdots(k+1)$. It follows from the last half of
+the factorial that $k=O_A(\log m/\log\log m)$. In particular
+$B_k^4=m^{O_A(1/\log\log m)}$, which also guarantees the box-size
+condition for large $X$. Uniformly for every supported residue and
+parity of every such modulus, one obtains
+$
+\gg {H\over q (\log X)^{o(1)}}\ \text{inputs with}\
+  (\log X)^{1-o(1)}\ \text{pairwise matched prime witnesses each}.
+$
+Here each $o(1)$ may be bounded in absolute value by
+$C_A/\log\log\log X$ for sufficiently large $X$.
+The quantitative $B_k$ form is preferable at fixed $k$.
+
+Finally, when $q$ has at most 35 distinct odd prime factors, the
+[384-case certificate](../weighted-cover/structural35/all384-result.json)
+excludes an entire cover in both input parities for **every** assignment
+of forbidden residues to those primes. Taking those forbidden residues
+to be $r\bmod\ell$ supplies the initial escaping pair automatically.
+Since $B_{35}$ is an absolute constant, every such modulus
+$q\le(\log X)^A$ and every compatible pair of class and parity has
+$\gg H/q$ inputs, each with $\gg\log X$ matched primes. The computational
+input is the exact 192 even and 192 odd branches, all infeasible,
+committed at `dfe281c4333859ddb4b6d28e053fa31eab26d9ed`;
+the complete archive SHA-256 is
+`0e8b770a2aedb64c3ef8cc9302ad7ee4168edb1881e3637bc6653f0990c44a06`.
+
+## Almost all larger moduli, with the exceptional set uniform in H
+
+There is also an absolute $\rho>0$ such that for $2\le Q\le X^\rho$
+all but $O_D(Q/(\log X)^D)$ moduli in $(Q,2Q]$ have the
+short-interval reduced-class prime lower bound uniformly throughout
+the needed shifts and all $X^{0.525}\le H\le X$, for every fixed $D$.
+Consequently every supported modulus of bounded prime-factor count
+outside this exceptional set satisfies the same matching theorem.
+For odd $q$ one can avoid a parity lift in this step: keep the
+Fibonacci parity of the support witness and count primes in the
+chosen class modulo $q$; they are all large and odd. Equivalently one
+can discard $q$ too when $2q$ is exceptional, leaving an exceptional
+set of the same order of magnitude.
+
+Here the reference parameter $x$ in the minorant is chosen from the
+two values $7X/5$ and $11X/5$, so their endpoint ranges $[x/2,x)$
+cover all $y=X+H-d$ for the moving shifts $d=o(X)$. Bin $H$ into
+dyadic intervals with lower endpoint $h_*$. For each $x$ take
+$z=\min(x,\max(2h_*,x^{0.525}))$. Then $H\le z\ll H$ for each
+relevant interval, and $2Q\le zx^{-0.525+\epsilon_0}$ eventually
+if $\rho<\epsilon_0$. In each bin Alweiss–Luo bounds the sum of the
+maximum nonnegative errors over moduli by $O_A(h_*/m^A)$. Excluding
+errors larger than $c h_*/(Qm)$ removes $O_A(Q/m^{A-1})$ moduli.
+Take $c$ smaller than the absolute long-sum constant to guarantee
+primes in every reduced residue; $\varphi(q)\le2Q$. The two reference
+parameters and $O(m)$ bins cost a further $O(m)$ factor. Choosing
+$A>D+2$ gives the stated common exceptional set. If doubled moduli
+are used, take the dyadic range up to $4Q$ as well. Reduce $\rho$
+if necessary to have $\log(H/q)\asymp\log X$ in the progression sieve.
+
 Alweiss and Luo, [Theorem 2.3](https://arxiv.org/pdf/1707.05437#page=8);
 Ford, [*Sieve methods lecture notes*](https://ford126.web.illinois.edu/sieve2023.pdf);
 Freyd's period bound, [proof](https://www.mathpages.com/home/kmath078/kmath078.htm).

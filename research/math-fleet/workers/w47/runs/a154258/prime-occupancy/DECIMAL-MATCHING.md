@@ -176,6 +176,12 @@ one may replace $0.525$ by $0.520$ in the two-orientation theorem.
 [Uniform short-interval prime count](SHORT-INTERVAL-AP-OCCUPANCY.md).
 [Progression sieve and degree estimates](GROWING-MODULUS-MATCHING.md).
 
+For every fixed $A>0$ this uniform-in-the-suffix conclusion extends further
+to all $M\le(\log X)^A$. Coprimality of the residual uses only the
+prime divisors 2 and 5. The bounded-prime-factor theorem maintains
+the same positive proportion of admissible index pairs independently
+of the prime powers. [Growing-modulus matching proof](GROWING-MODULUS-MATCHING.md).
+
 R. C. Baker, G. Harman and J. Pintz, “The difference between consecutive
 primes, II,” *Proceedings of the London Mathematical Society* 83
 (2001), 532–562, final quantitative estimate on p. 562.
