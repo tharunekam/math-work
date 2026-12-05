@@ -1,0 +1,52 @@
+name: W99 restore verified research checkpoint
+on:
+  push:
+    branches: [research/math-fleet/w99]
+    paths: ['.github/workflows/w99-restore-checkpoint.yml']
+permissions:
+  contents: write
+jobs:
+  restore:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w99
+          sparse-checkout: research/math-fleet/workers/w99
+      - name: Apply the exact 38-file research delta
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w99
+          worker=research/math-fleet/workers/w99
+          source="$worker/verification/checkpoint-605e99f0.patch.gz.b64"
+          base64 --decode "$source" > "$RUNNER_TEMP/research.patch.gz"
+          echo "e9428c36d490cbdca386c7067938432f8c6c0f668903e0c50c2f0699d6602606  $RUNNER_TEMP/research.patch.gz" | sha256sum -c
+          gzip -dc "$RUNNER_TEMP/research.patch.gz" > "$RUNNER_TEMP/research.patch"
+          if git apply --index --reverse --check "$RUNNER_TEMP/research.patch" 2>/dev/null; then
+            echo 'The exact research delta is already present.'
+            exit 0
+          fi
+          git apply --index --whitespace=nowarn "$RUNNER_TEMP/research.patch"
+          python3 - <<'CHECK'
+          import hashlib
+          import subprocess
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+          files = sorted(git("diff", "--cached", "--name-only").splitlines())
+          if len(files) != 38 or any(not p.startswith("research/math-fleet/workers/w99/") for p in files):
+              raise SystemExit("Changed path set differs from the reviewed worker checkpoint")
+          manifest = "".join(git("rev-parse", ":" + p) + "\t" + p + "\n" for p in files)
+          if hashlib.sha256(manifest.encode()).hexdigest() != "117f52502f267ac1aab2f45b50cdf3bad56eb6cd3db3f8162f5181438d7e2fe4":
+              raise SystemExit("A staged output differs from its reviewed Git blob")
+          CHECK
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Erdos1052: restore exact prior17 repairs, supply receipts and checked attribution'
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            git fetch --no-tags origin "refs/heads/$branch:refs/remotes/origin/$branch"
+            git rebase "refs/remotes/origin/$branch"
+          done
+          exit 1
