@@ -257,7 +257,9 @@ theorem complete (fourth : Tiles remaining) : type_of% @OMA.S_mo_314229.main := 
     intro k hk
     obtain ⟨A, single⟩ := Finset.card_eq_one.mp (one k hk)
     have rep (C : Finset ℕ) : (C ∈ groups ∧ k ∈ C) ↔ C = A := by
-      rw [← Finset.mem_filter, single, Finset.mem_singleton]
+      calc
+        (C ∈ groups ∧ k ∈ C) ↔ C ∈ groups.filter (fun D => k ∈ D) := Finset.mem_filter.symm
+        _ ↔ C = A := by rw [single, Finset.mem_singleton]
     exact ⟨A, (rep A).2 rfl, fun C hc => (rep C).1 hc⟩
 
 #print axioms Square140.tiles
