@@ -1,0 +1,26 @@
+name: W41 archive original Lean checker receipts
+'on':
+  push:
+    branches: [research/math-fleet/w41]
+    paths:
+      - 'research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/archive-request.json'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  verify-and-stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/archive-request.json
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/archive_receipts.py
+      - name: Validate original ZIPs and stage immutable blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKET: research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159
+        run: python3 "$PACKET/archive_receipts.py"
