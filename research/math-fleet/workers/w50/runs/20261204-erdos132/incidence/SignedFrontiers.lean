@@ -35,7 +35,7 @@ private theorem rank_strict (S : Finset α) (u : α → ℝ) {x y : α} (hx : x 
 
 /-- A noncrossing edge family fits in the sum of the sizes of its two endpoint
 sets, less one. The endpoint sets may overlap in this counting lemma. -/
-theorem edge_card (E : Finset (α × α)) (u : α → ℝ) (hu : Function.Injective u)
+theorem edge_card (E : Finset (α × α)) (u : α → ℝ) (hu₁ : Set.InjOn u ↑(E.image Prod.fst)) (hu₂ : Set.InjOn u ↑(E.image Prod.snd))
     (order : ∀ e ∈ E, ∀ f ∈ E, u e.1 < u f.1 → u e.2 ≤ u f.2) :
     E.card ≤ (E.image Prod.fst).card + (E.image Prod.snd).card - 1 := by
   classical
@@ -56,7 +56,7 @@ theorem edge_card (E : Finset (α × α)) (u : α → ℝ) (hu : Function.Inject
   · intro e he f hf eq
     change rank P u e.1 + rank Q u e.2 = rank P u f.1 + rank Q u f.2 at eq
     have first : e.1 = f.1 := by
-      apply hu
+      apply hu₁ (p e he) (p f hf)
       by_contra hn
       rcases lt_or_gt_of_ne hn with h | h
       · have h₁ := rank_strict P u (p e he) h
@@ -67,7 +67,7 @@ theorem edge_card (E : Finset (α × α)) (u : α → ℝ) (hu : Function.Inject
         omega
     apply Prod.ext first
     rw [first] at eq
-    apply hu
+    apply hu₂ (q e he) (q f hf)
     by_contra hn
     rcases lt_or_gt_of_ne hn with h | h
     · have h₂ := rank_strict Q u (q e he) h
@@ -95,7 +95,7 @@ private theorem bigger_right {x y u v w z : ℝ}
 product has at most n−1 members. The two endpoint sets and their opposite
 vertical orders are consequences of maximality. -/
 theorem positive_pair_bound (A : Finset α) (E : Finset (α × α)) (u v : α → ℝ)
-    (hu : Function.Injective u) (D : ℝ)
+    (hu : Set.InjOn u ↑A) (D : ℝ)
     (upper : ∀ x ∈ A, ∀ y ∈ A, u x < u y → v x < v y →
       area (u x) (v x) (u y) (v y) ≤ D)
     (edge : ∀ e ∈ E, e.1 ∈ A ∧ e.2 ∈ A ∧ u e.1 < u e.2 ∧ v e.1 < v e.2 ∧
@@ -149,7 +149,9 @@ theorem positive_pair_bound (A : Finset α) (E : Finset (α × α)) (u v : α �
       exact (edge e he).2.1
   have enough := card_le_card inside
   rw [card_union_of_disjoint dis] at enough
-  exact (edge_card E u hu ordered).trans (Nat.sub_le_sub_right enough 1)
+  have h₁ : Set.InjOn u ↑(E.image Prod.fst) := hu.mono (fun _ hx => inside (mem_union_left _ hx))
+  have h₂ : Set.InjOn u ↑(E.image Prod.snd) := hu.mono (fun _ hx => inside (mem_union_right _ hx))
+  exact (edge_card E u h₁ h₂ ordered).trans (Nat.sub_le_sub_right enough 1)
 
 end Erdos132.SignedFrontiers
 
