@@ -90,39 +90,33 @@ def pull_scan(owner, state, since=None, delta=False):
     record["complete"]=True;save()
 
 def branches():
+    """Check every advertised head from one shallow, blobless Git pack."""
     owner = "tharunekam"
     remote = "https://github.com/tharunekam/open-math-agents.git"
-    source = subprocess.check_output(["git", "ls-remote", "--heads", remote], text=True)
+    gitdir = Path("fork-census.git")
+    if not gitdir.exists():
+        subprocess.run(["git", "init", "--bare", "--quiet", str(gitdir)], check=True)
+    cmd = ["git", "--git-dir", str(gitdir)]
+    subprocess.run(cmd + ["fetch", "--quiet", "--depth=1", "--filter=blob:none",
+                          "--no-tags", "--prune", remote,
+                          "+refs/heads/*:refs/heads/*"], check=True, timeout=900)
+    source = subprocess.check_output(cmd + ["for-each-ref", "--format=%(objectname) %(refname)",
+                                             "refs/heads"], text=True)
     refs = [(ref.removeprefix("refs/heads/"), oid) for oid, ref in (line.split() for line in source.splitlines())]
     if not refs:
         raise RuntimeError("fork advertised no branches")
-    print("Fork advertised", len(refs), "branches", flush=True)
-    cache_file = OUT / "fork-path-results.json"
-    cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+    matches = {}
     for name, oid in refs:
-        if oid not in cache:
-            url = f"https://raw.githubusercontent.com/{owner}/open-math-agents/{oid}/{ROOT}"
-            for attempt in range(6):
-                try:
-                    req = urllib.request.Request(url, method="GET", headers={"User-Agent":"math-work-proof-census"})
-                    with urllib.request.urlopen(req, timeout=30) as response:
-                        response.read(256)
-                        cache[oid] = response.status == 200
-                    break
-                except urllib.error.HTTPError as exc:
-                    if exc.code == 404:
-                        cache[oid] = False
-                        break
-                    if attempt == 5 or exc.code not in (429, 500, 502, 503, 504):
-                        raise
-                    delay = exc.headers.get("Retry-After", "0")
-                    time.sleep(max(int(delay) if delay.isdigit() else 0, 2**attempt))
-            cache_file.write_text(json.dumps(cache))
-            time.sleep(0.15)
-        if cache[oid]:
+        if oid not in matches:
+            found = subprocess.check_output(cmd + ["ls-tree", "--full-tree", oid, "--", ROOT], text=True)
+            matches[oid] = found.strip().endswith("\t" + ROOT)
+        if matches[oid]:
             observe(owner, name, "branch", ROOT, oid)
-    REPORT["scans"]["fork_branches"]={"count":len(refs),"complete":True}
-    (OUT/"fork-refs.json").write_text(json.dumps(refs));save()
+    (OUT / "fork-refs.json").write_text(json.dumps(refs))
+    (OUT / "fork-path-results.json").write_text(json.dumps(matches))
+    REPORT["scans"]["fork_branches"] = {"count":len(refs), "distinct_commits":len(matches), "complete":True}
+    print("Fork scanned", len(refs), "branches at", len(matches), "distinct commits", flush=True)
+    save()
 
 try:
     branches()
