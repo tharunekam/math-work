@@ -1,16 +1,16 @@
-name: Reproduce three W843 ownership transactions with the official planner
+name: Reproduce four W843 ownership transactions with the official planner
 on:
   push:
     branches: [research/math-fleet/w843]
     paths:
       - '.github/workflows/w843-replay-registration.yml'
-      - 'research/math-fleet/workers/w843/operations/heartbeat-replay-2132.json'
+      - 'research/math-fleet/workers/w843/operations/heartbeat-replay-2237.json'
       - 'research/math-fleet/workers/w843/operations/replay_original.py'
 permissions:
   contents: read
 jobs:
   replay:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-slim
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -21,7 +21,9 @@ jobs:
       - name: Run the original planner against its archived Git snapshots and compare every output byte
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I research/math-fleet/workers/w843/operations/replay_original.py heartbeat-replay-2132.json | tee replay.json
+        run: |
+          set -euo pipefail
+          python3 -I research/math-fleet/workers/w843/operations/replay_original.py heartbeat-replay-2237.json | tee replay.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w843-verified-registry-replay-${{ github.sha }}
