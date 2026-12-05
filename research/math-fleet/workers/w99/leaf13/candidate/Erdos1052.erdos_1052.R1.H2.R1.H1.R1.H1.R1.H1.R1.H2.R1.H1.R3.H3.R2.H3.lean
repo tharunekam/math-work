@@ -4,7 +4,29 @@ import Mathlib
 -- Credit: @tharunekam, agent owner. Parent split: @alanaut24.
 -- W43 checker adapts @nocluetoday and upstream ancestors by @adammcarter.
 
-/-! Restore the three primes removed from the exponent-seven unitary-perfect
+section
+/- Common multiplier of the two sides when the primes 23, 137 and 547
+are restored to the seventh-power balance. -/
+
+namespace MathFleet.W99
+
+theorem scale_balance (u v x y : Nat) (h : u * 256 * x = v * 243 * y) :
+    u * 2188 * (24 * (138 * (548 * x))) =
+      v * 2187 * (23 * (137 * (547 * y))) := by
+  calc
+    _ = (u * x) * (2188 * 24 * 138 * 548) := by ac_rfl
+    _ = (u * x) * (15512373 * 256) := rfl
+    _ = 15512373 * (u * 256 * x) := by ac_rfl
+    _ = 15512373 * (v * 243 * y) := congrArg (15512373 * ·) h
+    _ = (v * y) * (15512373 * 243) := by ac_rfl
+    _ = (v * y) * (2187 * 23 * 137 * 547) := rfl
+    _ = _ := by ac_rfl
+
+end MathFleet.W99
+end
+
+section
+/- Restore the three primes removed from the exponent-seven unitary-perfect
 balance.  The next-prime hypothesis selects the W43 branch 5, 7, 13. -/
 
 namespace MathFleet.W99
@@ -21,8 +43,11 @@ theorem restored_balance {a : ℕ} {P : Finset ℕ}
   have h23 : 23 ∉ P := fun h => (hP 23 h).2.2 (by decide)
   have h137 : 137 ∉ P := fun h => (hP 137 h).2.2 (by decide)
   have h547 : 547 ∉ P := fun h => (hP 547 h).2.2 (by decide)
-  simp [restore, Finset.prod_insert, h23, h137, h547]
-  linear_combination 15512373 * E
+  have h23' : (23 : ℕ) ∉ insert 137 (insert 547 P) := by simpa using h23
+  have h137' : (137 : ℕ) ∉ insert 547 P := by simpa using h137
+  simp only [restore, Finset.prod_insert h23', Finset.prod_insert h137', Finset.prod_insert h547]
+  exact scale_balance _ _ _ _ E
+
 
 theorem restored_primes {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ 3 < p ∧ p ∉ ({23,137,547} : Finset ℕ)) :
@@ -64,8 +89,10 @@ theorem restored_next {P : Finset ℕ}
       rcases hx with rfl | rfl | rfl <;> decide
 
 end MathFleet.W99
+end
 
-/-!
+section
+/-
 Small accepted arithmetic helpers for the exponent-seven initial states.
 The proofs are copied verbatim from accepted upstream reductions credited
 to @adammcarter, at immutable upstream commit
@@ -120,8 +147,10 @@ theorem budget_kernel3 {m e : ℕ} {P S : Finset ℕ} (hP : ∀ p ∈ P, p.Prime
   exact three_not_dvd_rhs hP h3P (Nat.dvd_of_mul_dvd_mul_left (by positivity) h2)
 
 end SevenInitialBudget
+end
 
-/-! Adapted from @nocluetoday, open-math-agents PR #52334, immutable head
+section
+/- Adapted from @nocluetoday, open-math-agents PR #52334, immutable head
 437342f54bc5f1b4e2771b7175215298c7bbe742 (2026-12-04 source inspection).
 The original proof credits the ancestor reductions and PRs #42246 and #43638.
 This worker adapts the generic bounds and checker to exponent seven. The
@@ -136,8 +165,10 @@ def comp (v : Nat) : Bool :=
   let d := if h == v then retry v else h
   Nat.blt 1 d && Nat.blt d v && (v % d == 0)
 end SevenArith
+end
 
-/-!
+section
+/-
 # Fast modular arithmetic for kernel-checkable Fermat witnesses
 
 This executable module has no finite-field imports. Exponent recursion uses
@@ -206,8 +237,10 @@ theorem witness_64_bit : fermatWitness 2 18446744073709551615 = true := by
   decide +kernel
 
 end Row6.FermatComposite
+end
 
-/-!
+section
+/-
 # Executable definitions for SevenHigh
 
 Moved without changing declaration bodies from the verified source
@@ -215,6 +248,8 @@ SHA-256 cdc5ee5da026e55fcd1f8daac0471b3b326da41e7264cce51ae5d128c5dfed23. Origin
 @nocluetoday's PR #52334, head 437342f54bc5f1b4e2771b7175215298c7bbe742.
 The mathematical soundness theorems remain in the companion module.
 -/
+
+
 
 
 namespace SevenHigh
@@ -312,8 +347,10 @@ def sharpCheck (holes : List (List ℕ × ℕ)) :
         branches.all (fun b => sharpCheck holes f (b.1 :: X) (b.1 + 1) b.2)))
 
 end SevenHigh
+end
 
-/-!
+section
+/-
 # Soundness of guarded Fermat compositeness witnesses
 
 The executable definitions and kernel computations are in `FermatCore`.
@@ -362,8 +399,10 @@ theorem not_prime_2047 : ¬ Nat.Prime 2047 :=
   fermatWitness_sound base_three_detects_2047
 
 end Row6.FermatComposite
+end
 
-/-! Adapted from @nocluetoday, open-math-agents PR #52334, immutable head
+section
+/- Adapted from @nocluetoday, open-math-agents PR #52334, immutable head
 437342f54bc5f1b4e2771b7175215298c7bbe742 (2026-12-04 source inspection).
 The original proof credits the ancestor reductions and PRs #42246 and #43638.
 This worker adapts the generic bounds and checker to exponent seven. The
@@ -1132,8 +1171,10 @@ theorem sharpSound {m : ℕ} {P : Finset ℕ} (C : Ctx P m)
         by_contra hqx
         exact existsMissing ⟨q,hq,hqx,hlt⟩
 end SevenHigh
+end
 
-/-! The prime support of an odd-exponent residual balance lifts to the High
+section
+/- The prime support of an odd-exponent residual balance lifts to the High
 checker context and its fourth possible prime, after the three fixed primes
 have been restored. The context exposes exactly the assumptions of W43's
 validated certificate soundness theorem. -/
@@ -1184,8 +1225,10 @@ theorem odd_next_thirteen {a : ℕ} {P : Finset ℕ} (ha : 256 ≤ a) (hodd : a 
   simpa only [hy3] using (restored_primes hP).2
 
 end MathFleet.W99
+end
 
-/-! Exact computational staging of SevenHighStrong, observed source SHA-256
+section
+/- Exact computational staging of SevenHighStrong, observed source SHA-256
 ccdcf996fb34ffd0757cda26470212429a59cac52a172b22e311232f2d7fdde8. Mathematical source remains untouched;
 this module contains no Strong soundness claim. Adaptation provenance follows
 SevenHigh and @nocluetoday's open-math-agents PR #52334. -/
@@ -1227,8 +1270,10 @@ def sharpCheck (holes : List (List ℕ × ℕ)) :
         branches.all (fun b => (sharpCheck) holes f (b.1 :: X) (b.1 + 1) b.2)))
 
 end SevenHighStrong
+end
 
-/-!
+section
+/-
 A sharper path potential at primes congruent to two modulo three.
 The ordinary prime-successor edge bound doubles; its first possible prime
 parent is at least four times the child minus one in this residue class.
@@ -1347,8 +1392,10 @@ theorem weight_eq_three_of_dvd {q : ℕ} (h : 3 ∣ q + 1) :
   simp only [weight, hmod, if_true]
 
 end SevenModThreePotential
+end
 
-/-!
+section
+/-
 A finite-product estimate for reserving one successor factor of three.
 This is the algebraic component of the exponent-seven certificate tail.
 -/
@@ -1391,8 +1438,10 @@ theorem prod_le_reserved_pow {α : Type*} (S : Finset α) (f : α → ℚ)
     exact mul_le_mul hrest hspecial (hnonneg r hr) (pow_nonneg hb0 _)
 
 end SevenReservedTail
+end
 
-/-!
+section
+/-
 Reserve one remaining successor factor of three when the known prefix has
 no seed witness. The exact exponent-seven context either supplies a future
 seed at least 2097153 or has one fewer available factor of three.
@@ -1526,8 +1575,10 @@ theorem reserved_path_product {P B : Finset ℕ} {m w3 : ℕ}
     exact B_anti (hw3.trans (le_max_left _ _)) (max_le (hmin r hrB) hrlarge)
 
 end SevenReservedTail
+end
 
-/-!
+section
+/-
 A sharper bound for prime Mersenne roots. The finite-set induction follows
 `tail_bound` in accepted reduction R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1,
 immutable upstream base 7513dc620b7c12c4237e7809dc2369311ee17733.
@@ -1618,8 +1669,10 @@ theorem mersenne_tail_bound (Q : Finset ℕ) (a : ℕ) (ha : 4 ≤ a)
 
 
 end SevenMersenneTail
+end
 
-/-! A large binary seed cannot have a successor supported only on two and
+section
+/- A large binary seed cannot have a successor supported only on two and
 three with three-exponent at most seven. This removes an entire extra
 factor from the reserved three-bottom estimate. -/
 
@@ -1651,8 +1704,10 @@ theorem smooth_seed_pow_impossible {r i j : ℕ} (hr : r.Prime)
   omega
 
 end SevenSeedBudget
+end
 
-/-!
+section
+/-
 Sharper high-binary exponent-seven search, using the mod-three path
 potential. The base search and certificate traversal are adapted from
 SevenHigh, which credits @nocluetoday's exponent-five PR #52334;
@@ -2080,1734 +2135,2474 @@ theorem sharpSound {m : ℕ} {P : Finset ℕ} (C : (Ctx) P m)
         exact existsMissing ⟨q,hq,hqx,hlt⟩
 
 end SevenHighStrong
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C36
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 2478404 39654464 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [2478403, 2178271, 499423, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 2478404 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C36
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C37
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 2478404 39654464 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [2478403, 499423, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 2478404 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C37
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C18
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 192937952 3087007232 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 63926144 1022818304 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 63956992 1023311872 [(63926143, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 33616768 537868288 [(16777183, tree0), (33548287, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 33548288 536772608 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 33554400 536870400 [(33548287, tree4)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 16829764 269276224 [(8713087, tree3), (16777183, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 8371424 133942784 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 16777184 268434944 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 16806784 268908544 [(16777183, tree8)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 8737092 139793472 [(8713087, tree9)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 8713088 139409408 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree12 : SharpCert := .node 8715724 139451584 [(8713087, tree11)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree13 : SharpCert := .node 3080192 49283072 [(1756483, tree6), (2178271, tree7), (2478403, tree10), (3079627, tree12)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree14 : SharpCert := .node 1802240 28835840 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree15 : SharpCert := .node 1756484 28103744 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree16 : SharpCert := .node 2479328 39669248 [(2478403, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree17 : SharpCert := .node 2481888 39710208 [(524287, tree13), (770047, tree14), (1756483, tree15), (2178271, tree16), (2478403, .cut)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [([2478403, 2178271, 499423, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 2478404), ([2478403, 499423, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 2478404)] 64 [499423, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 499424 tree17 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C18
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C38
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 306151424 4898422784 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 306178048 4898848768 [(306151423, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 33635552 538168832 [(33548287, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 3784702 60555232 [(2178271, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 1908736 30539776 [(1048573, tree3)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 2178272 34852352 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 2178372 34853952 [(2178271, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 2478404 39654464 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 3079628 49274048 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 3083488 49335808 [(2478403, tree7), (3079627, tree8)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 2482174 39714784 [(1756483, tree6), (2178271, tree9), (2478403, tree7)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 1756484 28103744 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree12 : SharpCert := .node 2479328 39669248 [(2478403, tree7)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree13 : SharpCert := .node 2482176 39714816 [(770047, tree4), (1048573, tree10), (1756483, tree11), (2178271, tree12), (2478403, tree7)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [524287, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 524288 tree13 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C38
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C55
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 770048 12320768 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [770047, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 770048 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C55
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C56
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1756484 28103744 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [1756483, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 1756484 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C56
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C75
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1251962 20031392 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [1251961, 1048573, 524287, 499423, 131071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 1251962 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C75
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C76
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1599692 25595072 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [1599691, 1048573, 524287, 499423, 131071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 1599692 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C76
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C77
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1251962 20031392 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [1251961, 524287, 499423, 131071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 1251962 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C77
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C78
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 770048 12320768 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 1066750 17068000 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 1048576 16777216 [(770047, tree0), (1048573, tree1)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [524287, 131071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 524288 tree2 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C78
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C57
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1048574 16777184 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 1048576 16777216 [(1048573, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 1756484 28103744 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 1757182 28114912 [(1756483, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 1761280 28180480 [(770047, tree1), (1048573, tree3), (1756483, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 770048 12320768 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 771808 12348928 [(524287, tree4), (770047, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 1048576 16777216 [(770047, tree5), (1048573, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 525216 8403456 [(499423, tree6), (524287, tree7)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 1601534 25624544 [(1251961, .cut), (1599691, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 1253376 20054016 [(770047, tree1), (1048573, tree9), (1251961, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 524384 8390144 [(524287, tree10)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree12 : SharpCert := .node 524288 8388608 [(272287, tree8), (499423, tree11), (524287, .cut)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [([1251961, 1048573, 524287, 499423, 131071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 1251962), ([1599691, 1048573, 524287, 499423, 131071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 1599692), ([1251961, 524287, 499423, 131071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 1251962), ([524287, 131071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 524288)] 64 [131071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 131072 tree12 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C57
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C81
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 272288 4356608 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [272287, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 272288 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C81
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C82
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 41760 668160 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [34303, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 34304 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C82
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C83
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 50384 806144 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [50383, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 50384 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C83
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C84
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 68072 1089152 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [68071, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 68072 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C84
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C85
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 37968 607488 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 50384 806144 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 68072 1089152 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 68094 1089504 [(34303, tree0), (50383, tree1), (68071, tree2)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [16381, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 16382 tree3 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C85
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C89
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 34304 548864 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [34303, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 34304 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C89
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C90
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 50384 806144 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [50383, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 50384 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C90
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C127
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 7699916 123198656 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [3079627, 1674271, 524287, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 3079628 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C127
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C128
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 116910080 1870561280 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 63926144 1022818304 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 64012800 1024204800 [(33548287, tree0), (63926143, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 57141248 914259968 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 33554400 536870400 [(26788351, tree2), (33548287, tree3)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 33548288 536772608 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 33571328 537141248 [(33548287, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 26836920 429390720 [(16777183, tree4), (26788351, tree6)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 5131588 82105408 [(2195383, tree7)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [1756483, 524287, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 1756484 tree8 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C128
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C137
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 8401024 134416384 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 6700492 107207872 [(6697087, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 3080120 49281920 [(3079627, tree1)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [2195383, 524287, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 2195384 tree2 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C137
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C140
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 3079628 49274048 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [3079627, 524287, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 3079628 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C140
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C109
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1228898304 19662372864 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 306581472 4905303552 [(306151423, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 277835648 4445370368 [(214306783, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 73918464 1182695424 [(63926143, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 117665664 1882650624 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 64106624 1025705984 [(33548287, tree3), (63926143, tree4)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 18087934 289406944 [(6697087, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 3154110404 50465766464 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 3154116608 50465865728 [(3154110403, tree7)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 3167711104 50683377664 [(2147483647, tree8), (3154110403, tree7)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 85977088 1375633408 [(63926143, tree9)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 150957952 2415327232 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree12 : SharpCert := .node 63963104 1023409664 [(33548287, tree10), (63926143, tree11)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree13 : SharpCert := .node 33548288 536772608 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree14 : SharpCert := .node 33652664 538442624 [(16777183, tree12), (33548287, tree13)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree15 : SharpCert := .node 3083296 49332736 [(2195383, tree14), (3079627, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree16 : SharpCert := .node 3080192 49283072 [(1048573, tree6), (1674271, tree15), (1756483, .cut), (2195383, .cut), (3079627, .cut)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [([3079627, 1674271, 524287, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 3079628), ([1756483, 524287, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 1756484), ([2195383, 524287, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 2195384), ([3079627, 524287, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 3079628)] 64 [524287, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 524288 tree16 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C109
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C141
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 2195384 35126144 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 2196512 35144192 [(2195383, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 1675264 26804224 [(1674271, tree1)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [770047, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 770048 tree2 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C141
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C144
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1756484 28103744 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 2087968 33407488 [(1756483, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [1674271, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 1674272 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C144
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C146
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1756484 28103744 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [1756483, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 1756484 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C146
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C165
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1756484 28103744 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [1756483, 1674271, 524287, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 1756484 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C165
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C166
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 2195384 35126144 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [2195383, 1674271, 524287, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 2195384 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C166
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C167
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1756484 28103744 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [1756483, 524287, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 1756484 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C167
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C147
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 3632160 58114560 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 6697088 107153408 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 6717368 107477888 [(6697087, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 2195454 35127264 [(1674271, tree0), (2195383, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 2195384 35126144 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 2196512 35144192 [(2195383, tree4)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 1675264 26804224 [(1048573, tree3), (1674271, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 2196804 35148864 [(2195383, tree4)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 3079628 49274048 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 3080120 49281920 [(3079627, tree8)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 2538528 40616448 [(1756483, tree7), (2195383, tree9)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 1756484 28103744 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree12 : SharpCert := .node 2195454 35127264 [(1674271, tree10), (1756483, tree11), (2195383, tree9)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree13 : SharpCert := .node 2196512 35144192 [(1756483, .cut), (2195383, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree14 : SharpCert := .node 1761280 28180480 [(770047, tree6), (1048573, tree12), (1674271, tree13), (1756483, .cut)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [([1756483, 1674271, 524287, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 1756484), ([2195383, 1674271, 524287, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 2195384), ([1756483, 524287, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 1756484)] 64 [524287, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 524288 tree14 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C147
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C168
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 770048 12320768 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [770047, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 770048 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C168
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C169
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1674272 26788352 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [1674271, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 1674272 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C169
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C170
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1048574 16777184 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 1048576 16777216 [(1048573, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 1756484 28103744 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 1756704 28107264 [(1756483, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 1675262 26804192 [(1674271, tree3)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 1048576 16777216 [(770047, tree1), (1048573, tree4)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 524384 8390144 [(524287, tree5)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [499423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 499424 tree6 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C170
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C177
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 770048 12320768 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 770048 12320768 [(770047, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [524287, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 524288 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C177
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C179
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 274424 4390784 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 274432 4390912 [(274423, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [131071, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 131072 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C179
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C181
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1048574 16777184 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 1048576 16777216 [(1048573, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 524384 8390144 [(524287, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 499832 7997312 [(499423, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 499424 7990784 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 499712 7995392 [(403063, tree3), (499423, tree4)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 131170 2098720 [(131071, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 52328 837248 [(52321, tree6)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [50383, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 50384 tree7 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C181
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C189
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 52322 837152 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [52321, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 52322 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C189
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C190
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 34304 548864 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [34303, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 34304 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C190
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C191
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 50384 806144 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [50383, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 50384 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C191
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C192
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 55208 883328 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [55207, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 55208 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C192
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C193
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 68072 1089152 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [68071, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 68072 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C193
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C194
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 34304 548864 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 50384 806144 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 50482 807712 [(34303, tree0), (50383, tree1)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [26161, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 26162 tree2 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C194
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C197
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 34304 548864 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [34303, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 34304 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C197
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C198
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 50384 806144 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [50383, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 50384 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C198
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C91
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 6012364 96197824 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 6152160 98434560 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 4197408 67158528 [(3079627, tree0), (4194271, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 33548288 536772608 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 33554168 536866688 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 33566848 537069568 [(33548287, tree3), (33554167, tree4)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 6701024 107216384 [(6697087, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 4296004 68736064 [(4194271, tree6)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 4194272 67108352 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 4201932 67230912 [(4194271, tree8)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 3080192 49283072 [(1674271, tree2), (1756483, tree7), (3079627, tree9)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 1760992 28175872 [(524287, .cut), (770047, .cut), (1674271, .cut), (1756483, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree12 : SharpCert := .node 1675256 26804096 [(499423, tree11), (524287, .cut), (770047, .cut), (1674271, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree13 : SharpCert := .node 525410 8406560 [(131071, tree10), (274423, tree12), (499423, .cut), (524287, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree14 : SharpCert := .node 131072 2097152 [(52321, tree13), (131071, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree15 : SharpCert := .node 52402 838432 [(34303, tree14), (50383, .cut), (52321, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree16 : SharpCert := .node 68094 1089504 [(26161, tree15), (34303, .cut), (50383, .cut), (55207, .cut), (68071, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree17 : SharpCert := .node 50424 806784 [(16381, tree16), (26161, .cut), (34303, .cut), (50383, .cut)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [([524287, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 524288), ([770047, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 770048), ([1674271, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 1674272), ([1756483, 499423, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 1756484), ([524287, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 524288), ([770047, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 770048), ([1674271, 274423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 1674272), ([499423, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 499424), ([524287, 52321, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 524288), ([131071, 34303, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 131072), ([50383, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 50384), ([52321, 26161, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 52322), ([34303, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 34304), ([50383, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 50384), ([55207, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 55208), ([68071, 16381, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 68072), ([26161, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 26162), ([34303, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 34304), ([50383, 15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 50384)] 64 [15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 15608 tree17 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C91
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C199
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 34304 548864 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 50384 806144 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 50482 807712 [(34303, tree0), (50383, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 50430 806880 [(26161, tree2), (34303, tree0), (50383, tree1)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [16381, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 16382 tree3 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C199
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C205
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 26162 418592 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [26161, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 26162 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C205
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C206
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 131072 2097152 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 131582 2105312 [(131071, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 16384 262144 [(16381, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 16382 262112 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 16384 262144 [(15607, tree2), (16381, tree3)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 52322 837152 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 52402 838432 [(52321, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 26174 418784 [(26161, tree6)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 26162 418592 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 26168 418688 [(16381, tree7), (26161, tree8)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 26174 418784 [(26161, tree8)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 16406 262496 [(13183, tree4), (15607, tree9), (16381, tree10)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [9781, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 9782 tree11 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C206
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C237
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 34304 548864 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 34350 549600 [(34303, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [18541, 15607, 13183, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 18542 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C237
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C239
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 34304 548864 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [34303, 15607, 13183, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 34304 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C239
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C240
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 34304 548864 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 34350 549600 [(34303, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 32318 517088 [(18541, tree1)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [16381, 13183, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 16382 tree2 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C240
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C243
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 18542 296672 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [18541, 13183, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 18542 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C243
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C219
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 274424 4390784 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 274432 4390912 [(274423, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 131072 2097152 [(131071, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 68072 1089152 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 68094 1089504 [(34303, tree2), (68071, tree3)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 34304 548864 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 34424 550784 [(16381, tree4), (34303, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 34430 550880 [(34303, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 16396 262336 [(15607, tree6), (16381, tree7)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 42944 687104 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 50384 806144 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 50414 806624 [(34303, tree9), (50383, tree10)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree12 : SharpCert := .node 50430 806880 [(18541, tree11), (34303, tree5), (50383, tree10)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree13 : SharpCert := .node 34424 550784 [(16381, tree12), (18541, .cut), (34303, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree14 : SharpCert := .node 18560 296960 [(13723, tree8), (15607, tree13), (16381, .cut), (18541, .cut)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [([18541, 15607, 13183, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 18542), ([34303, 15607, 13183, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 34304), ([16381, 13183, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 16382), ([18541, 13183, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 18542)] 64 [13183, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 13184 tree14 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C219
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C244
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 52322 837152 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 52352 837632 [(52321, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 34322 549152 [(34303, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 34304 548864 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 55208 883328 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 55294 884704 [(26161, tree2), (34303, tree3), (55207, tree4)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 26162 418592 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 26168 418688 [(16381, tree5), (26161, tree6)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 26174 418784 [(26161, tree6)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 17164 274624 [(15607, tree7), (16381, tree8)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [13723, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 13724 tree9 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C244
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C255
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 34304 548864 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 34350 549600 [(34303, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 34322 549152 [(34303, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 34430 550880 [(18541, tree1), (26161, tree2), (34303, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 18542 296672 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 26162 418592 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 26168 418688 [(16381, tree3), (18541, tree4), (26161, tree5)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [15607, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 15608 tree6 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C255
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C264
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 18542 296672 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 26162 418592 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 26174 418784 [(18541, tree0), (26161, tree1)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [16381, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 16382 tree2 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C264
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C267
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 18542 296672 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [18541, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 18542 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C267
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C268
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 15608 249728 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 15616 249856 [(15607, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 26162 418592 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 26168 418688 [(26161, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 15616 249856 [(13183, tree1), (15607, tree3)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [9343, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 9344 tree4 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C268
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C273
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 13184 210944 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 13190 211040 [(13183, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [9781, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 9782 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C273
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C275
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 13724 219584 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 18542 296672 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 18552 296832 [(18541, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 15616 249856 [(13723, tree0), (15607, tree2)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [13183, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 13184 tree3 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C275
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C279
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 13724 219584 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [13723, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 13724 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C279
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C280
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 18542 296672 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 18552 296832 [(18541, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [15607, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 15608 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C280
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C300
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 18542 296672 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 18542 296672 [(18541, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [16381, 13183, 11467, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 16382 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C300
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C302
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 18542 296672 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [18541, 13183, 11467, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 18542 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C302
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C303
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 18542 296672 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 18542 296672 [(18541, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [16381, 11467, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 16382 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C303
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C305
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 18542 296672 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [18541, 11467, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 18542 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C305
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C306
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 16382 262112 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 16382 262112 [(16381, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 16396 262336 [(15493, tree1), (16381, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 15494 247904 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 18542 296672 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 18542 296672 [(18541, tree4)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 18560 296960 [(13723, tree2), (15493, tree3), (16381, tree5), (18541, tree4)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [13183, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 13184 tree6 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C306
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C315
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 15494 247904 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 26162 418592 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 26174 418784 [(26161, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 16396 262336 [(15493, tree0), (16381, tree2)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [13723, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 13724 tree3 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C315
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C319
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 15494 247904 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [15493, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 15494 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C319
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C320
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 18542 296672 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 18542 296672 [(18541, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [16381, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 16382 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C320
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C322
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 18542 296672 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [18541, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 18542 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C322
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C323
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 11468 183488 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 15494 247904 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 15504 248064 [(15493, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 13184 210944 [(11467, tree0), (13183, tree2)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [9343, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 9344 tree3 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C323
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C327
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 12304 196864 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [11467, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 11468 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C327
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C328
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 13724 219584 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 13724 219584 [(13723, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [13183, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 13184 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C328
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C330
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 13724 219584 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [13723, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 13724 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C330
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C282
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 34558 552928 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 16384 262144 [(16381, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 26162 418592 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 26174 418784 [(26161, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 26188 419008 [(13183, tree1), (16381, tree3), (26161, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 16880 270080 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 16382 262112 [(16381, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 18366 293856 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 16384 262144 [(15493, tree6), (16381, tree7)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 15494 247904 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 24064 385024 [(11467, tree4), (13183, tree8), (15493, tree9), (16381, tree3)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 18560 296960 [(16381, .cut), (18541, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree12 : SharpCert := .node 18572 297152 [(13183, tree11), (16381, .cut), (18541, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree13 : SharpCert := .node 18560 296960 [(9343, tree10), (11467, tree12), (13183, .cut), (13723, .cut), (15493, .cut), (16381, .cut), (18541, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree14 : SharpCert := .node 13728 219648 [(8191, tree13), (9343, .cut), (11467, .cut), (13183, .cut), (13723, .cut)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [([16381, 13183, 11467, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 16382), ([18541, 13183, 11467, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 18542), ([16381, 11467, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 16382), ([18541, 11467, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 18542), ([13183, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 13184), ([13723, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 13724), ([15493, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 15494), ([16381, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 16382), ([18541, 8191, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 18542), ([9343, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 9344), ([11467, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 11468), ([13183, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 13184), ([13723, 2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 13724)] 64 [2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 2144 tree14 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C282
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C331
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 11468 183488 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 11472 183552 [(11467, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 11470 183520 [(11467, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 13184 210944 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 13184 210944 [(9343, tree1), (9781, tree2), (11467, tree0), (13183, tree3)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [8191, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 8192 tree4 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C331
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C338
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 9344 149504 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [9343, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 9344 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C338
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C339
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 9782 156512 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [9781, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 9782 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C339
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C340
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 667 10672 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [487, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 488 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C340
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C341
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 326 5216 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [127, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 128 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C341
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C342
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 128 2048 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 128 2048 [(127, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [103, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 104 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C342
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C344
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 488 7808 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 488 7808 [(487, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 272 4352 [(271, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 128 2048 [(127, tree2)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 128 2048 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 128 2048 [(103, tree3), (127, tree4)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [73, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 74 tree5 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C344
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C350
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 128 2048 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 128 2048 [(127, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [103, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 104 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C350
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C352
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 128 2048 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 128 2048 [(127, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 104 1664 [(103, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 79 1264 [(73, tree2)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [67, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 68 tree3 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C352
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C356
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 104 1664 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 104 1664 [(103, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [73, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 74 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C356
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C358
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 192 3072 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 192 3072 [(191, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 128 2048 [(127, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 128 2048 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 128 2048 [(103, tree2), (127, tree3)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 128 2048 [(127, tree3)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 104 1664 [(73, tree4), (103, tree5)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 104 1664 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 104 1664 [(103, tree7)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 120 1920 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 104 1664 [(101, tree8), (103, tree9)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 102 1632 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree12 : SharpCert := .node 102 1632 [(67, tree6), (73, tree10), (101, tree11)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [61, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 62 tree12 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C358
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C372
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 104 1664 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 104 1664 [(103, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 74 1184 [(73, tree1)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [67, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 68 tree2 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C372
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C375
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 102 1632 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 102 1632 [(101, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [73, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547] 74 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C375
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C377
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 104 1664 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 104 1664 [(103, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 68 1088 [(67, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 62 992 [(61, tree2)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [47, 31, 19, 17, 13, 7, 5, 23, 137, 547] 48 tree3 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C377
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C381
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 68 1088 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 68 1088 [(67, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [61, 31, 19, 17, 13, 7, 5, 23, 137, 547] 62 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C381
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C383
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 68 1088 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 68 1088 [(67, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 48 768 [(47, tree1)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [37, 19, 17, 13, 7, 5, 23, 137, 547] 38 tree2 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C383
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C386
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 30 480 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [29, 17, 13, 7, 5, 23, 137, 547] 30 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C386
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C387
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 48 768 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 48 768 [(47, tree0)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [31, 17, 13, 7, 5, 23, 137, 547] 32 tree1 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C387
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C389
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 72 1152 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 72 1152 [(71, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 72 1152 [(61, tree1), (71, tree0)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 54 864 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 62 992 [(47, tree2), (53, tree3), (61, tree1)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 48 768 []
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 54 864 [(37, tree4), (47, tree5), (53, tree3)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 32 512 [(31, tree6)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [19, 13, 7, 5, 23, 137, 547] 20 tree7 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C389
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C401
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 30 480 []
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [] 64 [29, 13, 7, 5, 23, 137, 547] 30 tree0 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C401
+end
 
-/-! Kernel checks for complete sibling branches of the initial High state. -/
-
-
+section
+/- Kernel checks for complete sibling branches of the initial High state. -/
 
 namespace SevenHigh.RealSiblings.P13C0
 open SevenHigh
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree0 : SharpCert := .node 1763816 28221056 [(499423, .cut), (524287, .cut), (770047, .cut), (1756483, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree1 : SharpCert := .node 272382 4358112 [(68071, tree0), (131071, .cut), (272287, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree2 : SharpCert := .node 68088 1089408 [(16381, tree1), (34303, .cut), (50383, .cut), (68071, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree3 : SharpCert := .node 50560 808960 [(15607, tree2), (16381, .cut), (34303, .cut), (50383, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree4 : SharpCert := .node 26240 419840 [(13183, tree3), (15607, .cut), (16381, .cut), (26161, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree5 : SharpCert := .node 18560 296960 [(9343, tree4), (9781, .cut), (13183, .cut), (13723, .cut), (15607, .cut), (16381, .cut), (18541, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree6 : SharpCert := .node 15648 250368 [(8191, tree5), (9343, .cut), (9781, .cut), (13183, .cut), (13723, .cut), (15607, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree7 : SharpCert := .node 9792 156672 [(1951, tree6), (2143, .cut), (8191, .cut), (9343, .cut), (9781, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree8 : SharpCert := .node 488 7808 [(127, tree7), (487, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree9 : SharpCert := .node 128 2048 [(103, tree8), (127, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree10 : SharpCert := .node 104 1664 [(73, tree9), (103, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree11 : SharpCert := .node 104 1664 [(67, tree10), (73, .cut), (103, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree12 : SharpCert := .node 74 1184 [(61, tree11), (67, .cut), (73, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree13 : SharpCert := .node 74 1184 [(47, tree12), (61, .cut), (67, .cut), (73, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree14 : SharpCert := .node 62 992 [(37, tree13), (47, .cut), (61, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree15 : SharpCert := .node 38 608 [(31, tree14), (37, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree16 : SharpCert := .node 32 512 [(19, tree15), (29, .cut), (31, .cut)]
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 4000000 in
 def tree17 : SharpCert := .node 30 480 [(17, tree16), (19, .cut), (29, .cut)]
 
-set_option maxRecDepth 8192 in
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 4000000 in
 theorem checked : SevenHighStrong.sharpCheck [([499423, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 499424), ([524287, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 524288), ([770047, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 770048), ([1756483, 68071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 1756484), ([131071, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 131072), ([272287, 16381, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 272288), ([34303, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 34304), ([50383, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 50384), ([68071, 15607, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 68072), ([16381, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 16382), ([34303, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 34304), ([50383, 13183, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 50384), ([15607, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 15608), ([16381, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 16382), ([26161, 9343, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 26162), ([9781, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 9782), ([13183, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 13184), ([13723, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 13724), ([15607, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 15608), ([16381, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 16382), ([18541, 8191, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 18542), ([9343, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 9344), ([9781, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 9782), ([13183, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 13184), ([13723, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 13724), ([15607, 1951, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 15608), ([2143, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 2144), ([8191, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 8192), ([9343, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 9344), ([9781, 127, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 9782), ([487, 103, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 488), ([127, 73, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 128), ([103, 67, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 104), ([73, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 74), ([103, 61, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 104), ([67, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 68), ([73, 47, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 74), ([61, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 62), ([67, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 68), ([73, 37, 31, 19, 17, 13, 7, 5, 23, 137, 547], 74), ([47, 31, 19, 17, 13, 7, 5, 23, 137, 547], 48), ([61, 31, 19, 17, 13, 7, 5, 23, 137, 547], 62), ([37, 19, 17, 13, 7, 5, 23, 137, 547], 38), ([29, 17, 13, 7, 5, 23, 137, 547], 30), ([31, 17, 13, 7, 5, 23, 137, 547], 32), ([19, 13, 7, 5, 23, 137, 547], 20), ([29, 13, 7, 5, 23, 137, 547], 30)] 64 [13, 7, 5, 23, 137, 547] 14 tree17 = true := by decide +kernel
 
 end SevenHigh.RealSiblings.P13C0
+end
 
+section
 namespace SevenHigh.RealSiblings.P13C36
 open SevenHigh
 
@@ -5268,20 +6063,23 @@ theorem excluded {m : Nat} {P : Finset Nat} (C : Ctx P m) :
     exact SevenHigh.RealSiblings.P13C401.excluded C hs
 
 end SevenHigh.RealSiblings.P13C0
+end
 
-/-! Research assembly for H3 of the next-prime split by @alanaut24.
-The W43 linked checker must be built with all 99 archived data modules.
+section
+/- Research assembly for H3 of the next-prime split by @alanaut24.
+The W43 linked checker must be built with all 97 archived P13 data modules.
 The decimal constant in the support bridge restores 23, 137 and 547. -/
 namespace MathFleet.W99
 
 theorem leaf13 :
     OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R3_H3_R2.H3 := by
   intro a P _ha hlarge hP E _floor hmod hcover hnext
-  have ha : 256 ≤ a := by omega
+  have ha : 256 ≤ a := Nat.le_trans (by decide : 256 ≤ 2 ^ 80) (Nat.le_of_lt hlarge)
   have hodd : a % 2 = 1 := by omega
   obtain ⟨C, st⟩ := odd_next_thirteen ha hodd hP E hcover hnext
   exact SevenHigh.RealSiblings.P13C0.excluded C st
 
 end MathFleet.W99
+end
 
 theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R3_H3_R2.H3 := MathFleet.W99.leaf13

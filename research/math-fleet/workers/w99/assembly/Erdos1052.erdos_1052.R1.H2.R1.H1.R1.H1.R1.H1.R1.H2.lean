@@ -19,7 +19,7 @@ import Mathlib.Tactic.Ring
 
 section
 
-/-!
+/-
 Small accepted arithmetic helpers for the exponent-seven initial states.
 The proofs are copied verbatim from accepted upstream reductions credited
 to @adammcarter, at immutable upstream commit
@@ -78,7 +78,7 @@ end SevenInitialBudget
 end
 
 section
-/-! Adapted from @nocluetoday, open-math-agents PR #52334, immutable head
+/- Adapted from @nocluetoday, open-math-agents PR #52334, immutable head
 437342f54bc5f1b4e2771b7175215298c7bbe742 (2026-12-04 source inspection).
 The original proof credits the ancestor reductions and PRs #42246 and #43638.
 This worker adapts the generic bounds and checker to exponent seven. The
@@ -97,7 +97,7 @@ end
 
 section
 
-/-!
+/-
 # Fast modular arithmetic for kernel-checkable Fermat witnesses
 
 This executable module has no finite-field imports. Exponent recursion uses
@@ -171,7 +171,7 @@ end
 
 section
 
-/-!
+/-
 # Executable definitions for SevenHigh
 
 Moved without changing declaration bodies from the verified source
@@ -283,7 +283,7 @@ end
 
 section
 
-/-!
+/-
 # Soundness of guarded Fermat compositeness witnesses
 
 The executable definitions and kernel computations are in `FermatCore`.
@@ -337,7 +337,7 @@ end
 
 section
 
-/-! Adapted from @nocluetoday, open-math-agents PR #52334, immutable head
+/- Adapted from @nocluetoday, open-math-agents PR #52334, immutable head
 437342f54bc5f1b4e2771b7175215298c7bbe742 (2026-12-04 source inspection).
 The original proof credits the ancestor reductions and PRs #42246 and #43638.
 This worker adapts the generic bounds and checker to exponent seven. The
@@ -1111,7 +1111,7 @@ end
 
 section
 
-/-! Adapted from @nocluetoday PR #52334, immutable head
+/- Adapted from @nocluetoday PR #52334, immutable head
 437342f54bc5f1b4e2771b7175215298c7bbe742. Original credits also name ancestor
 reductions and PRs #42246/#43638. Exponent-seven adaptation by w43.
 This module contains no concrete certificate or final target theorem. -/
@@ -1204,7 +1204,7 @@ end
 
 section
 
-/-!
+/-
 # Executable definitions for SevenFixed
 
 Moved without changing declaration bodies from the verified source
@@ -1307,7 +1307,7 @@ end
 
 section
 
-/-! Adapted from @nocluetoday PR #52334, immutable head
+/- Adapted from @nocluetoday PR #52334, immutable head
 437342f54bc5f1b4e2771b7175215298c7bbe742. Original credits also name ancestor
 reductions and PRs #42246/#43638. Exponent-seven adaptation by w43.
 This module contains no concrete certificate or final target theorem. -/
@@ -2013,7 +2013,7 @@ end
 
 section
 
-/-! Exponent-seven initial configurations adapted from @nocluetoday PR #52334,
+/- Exponent-seven initial configurations adapted from @nocluetoday PR #52334,
 head 437342f54bc5f1b4e2771b7175215298c7bbe742; ancestor proofs credited there.
 No concrete certificate or final target theorem is included. -/
 
@@ -2194,7 +2194,7 @@ end SevenFixed
 end
 
 section
-/-! Arithmetic partition of the exact exponent-seven target hypotheses. -/
+/- Arithmetic partition of the exact exponent-seven target hypotheses. -/
 namespace MathFleet.W43
 theorem binary_partition (a : ℕ)
     (hs : ∀ d, 10 ≤ d → d ≤ 257 → d ∉ ({11, 13} : Finset ℕ) → a % (2*d) ≠ d)
@@ -2283,7 +2283,7 @@ end
 
 section
 
-/-!
+/-
 A sharper path potential at primes congruent to two modulo three.
 The ordinary prime-successor edge bound doubles; its first possible prime
 parent is at least four times the child minus one in this residue class.
@@ -2406,7 +2406,7 @@ end
 
 section
 
-/-!
+/-
 A finite-product estimate for reserving one successor factor of three.
 This is the algebraic component of the exponent-seven certificate tail.
 -/
@@ -2454,7 +2454,7 @@ end
 
 section
 
-/-!
+/-
 Reserve one remaining successor factor of three when the known prefix has
 no seed witness. The exact exponent-seven context either supplies a future
 seed at least 2097153 or has one fewer available factor of three.
@@ -2593,7 +2593,7 @@ end
 
 section
 
-/-!
+/-
 A sharper bound for prime Mersenne roots. The finite-set induction follows
 `tail_bound` in accepted reduction R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1,
 immutable upstream base 7513dc620b7c12c4237e7809dc2369311ee17733.
@@ -2688,7 +2688,7 @@ end
 
 section
 
-/-! A large binary seed cannot have a successor supported only on two and
+/- A large binary seed cannot have a successor supported only on two and
 three with three-exponent at most seven. This removes an entire extra
 factor from the reserved three-bottom estimate. -/
 
@@ -2725,7 +2725,7 @@ end
 
 section
 
-/-!
+/-
 Sharper high-binary exponent-seven search, using the mod-three path
 potential. The base search and certificate traversal are adapted from
 SevenHigh, which credits @nocluetoday's exponent-five PR #52334;
@@ -3190,7 +3190,7 @@ end
 
 section
 
-/-!
+/-
 Sharper fixed-anchor exponent-seven search, using the mod-three path
 potential. The base search and certificate traversal are adapted from
 SevenFixed, which credits @nocluetoday's exponent-five PR #52334;
@@ -3592,7 +3592,7 @@ end
 
 section
 
-/-!
+/-
 Conditional assembly for the exact exponent-seven residual statement.
 The copied statement below retains every hypothesis of the upstream H2.
 This file supplies no full certificates: its four explicit checked-certificate
@@ -3671,7 +3671,7 @@ end
 
 section
 
-/-!
+/-
 Finite-window bounds for the residue-sensitive search. A path weight may
 vary across residue classes, so the finite window must use a maximum rather
 than simply evaluating its first candidate. For pure-two bottoms, all the
@@ -3747,7 +3747,7 @@ end
 
 section
 
-/-!
+/-
 Rational edge lemmas for finite residue-table path potentials. These are
 the coefficient inequalities described in GlobalResiduePotential.md.
 No table, prime-path classification, concrete search certificate, or exact
@@ -3834,7 +3834,7 @@ end
 
 section
 
-/-!
+/-
 Finite integer coefficient certificate for the modulus-1155 path potential.
 Derived from the frozen exact rational table in residue_potentials.json,
 SHA256 6c4380fb1158ba397d7a7fab52eed0f29eadea6b9b19de2fab61b4003b610714.
@@ -4194,7 +4194,7 @@ end
 
 section
 
-/-!
+/-
 Soundness of the modulus-1155 coefficient table for prime path edges.
 The finite certificate is checked in `SevenResidueTableData`; the generic
 positive-denominator step is `SevenResiduePotential.coefficientWeight_step`.
@@ -4367,7 +4367,7 @@ end
 
 section
 
-/-!
+/-
 A parameterized endpoint-weight bound for the high exponent-seven checker.
 The partition into anchor, three, and Mersenne roots is the verified
 SevenHighStrong proof, adapted from the credited PR #52334 path framework.
@@ -4574,7 +4574,7 @@ end
 
 section
 
-/-! Modulus-1155 finite-window endpoint envelope, for the exact High context.
+/- Modulus-1155 finite-window endpoint envelope, for the exact High context.
 The table and local mod-three potential each satisfy the prime edge bound.
 The candidate maximum is necessary because the table is not monotone in the
 prime label. This is a development module for a stronger arithmetic checker. -/
@@ -4805,7 +4805,7 @@ end
 
 section
 
-/-!
+/-
 # Packed certificates with implicit branch candidates
 
 The natural-number varint reader and recursive buffer threading are adapted
@@ -4874,7 +4874,7 @@ end
 
 section
 
-/-! Transparent decoder for bounded high-exponent rank certificates.
+/- Transparent decoder for bounded high-exponent rank certificates.
 The threshold-five code, rounded rough ceiling, and first-omitted candidate
 convention follow the fleet's frozen `rank_cutoff_experiment.py`. A decoded
 tree is ordinary `SevenHigh.SharpCert` and must pass the existing Strong
@@ -4953,7 +4953,7 @@ end
 
 section
 
-/-! Reconstruct a finite search certificate from a starting state and depth.
+/- Reconstruct a finite search certificate from a starting state and depth.
 The final independent Strong checker validates every generated cutoff. The
 bounded search is permitted to fail. The optional holes name states for a
 separate mathematical proof, as in the original checker. -/
@@ -5005,7 +5005,7 @@ end
 
 section
 
-/-!
+/-
 # Packed certificates with implicit branch candidates
 
 The natural-number varint reader and recursive buffer threading are adapted
@@ -5092,19 +5092,6 @@ def boundary (a : Nat) (X : List Nat) (N : Nat) : Nat :=
     let candidates := SevenFixed.Packing.branchPrimes a X low H
     ((candidates.flatMap (fun p => [p,p+1])).find? ok).getD H
 
-def bisect (X : List Nat) (N : Nat) : Nat → Nat → Nat → Nat
-  | 0, low, _ => SevenHigh.RankPacking.roundCeiling N low
-  | f+1, low, high =>
-    if high ≤ low || SevenHigh.RankPacking.roundCeiling N low == SevenHigh.RankPacking.roundCeiling N high then
-      SevenHigh.RankPacking.roundCeiling N low
-    else
-      let mid := (low+high)/2
-      if SevenFixedStrong.sharpOk (anchor := 257) X mid (16*mid)
-      then bisect X N f low mid else bisect X N f (mid+1) high
-
-def fixed257 (X : List Nat) (N : Nat) : Nat :=
-  bisect X N 512 (max 5 N) (ceiling 257 X 512 (max 5 N))
-
 def tree (a : Nat) (choose : List Nat → Nat → Nat) : Nat → List Nat → Nat → SharpCert
   | 0, _, _ => .cut
   | f+1, X,N =>
@@ -5145,17 +5132,17 @@ theorem seventeenChecked : SevenFixedStrong.sharpCheck (anchor := 17) [] 42 [17,
     (Fixed.tree 17 (Fixed.boundary 17) 42 [17,23,137,547] 3) = true := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem anchor257Checked : SevenFixedStrong.sharpCheck (anchor := 257) [] 100 [11,43,257,23,137,547] 3
-    (Fixed.tree 257 Fixed.fixed257 100 [11,43,257,23,137,547] 3) = true := by decide +kernel
+theorem anchor257Checked : SevenFixedStrong.sharpCheck (anchor := 257) [] 42 [11,43,257,23,137,547] 3
+    (Fixed.tree 257 (Fixed.boundary 257) 42 [11,43,257,23,137,547] 3) = true := by decide +kernel
 end W99
 
 theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1.H2 := by
   apply MathFleet.W43.bounded_of_initial_contradictions
   · intro P m C st
-    exact SevenHighGlobal.sharpSound C [] (by simp) _ _ _ _ W99.highChecked st
+    exact SevenHighGlobal.sharpSound C [] (by intro X N hmem; simp at hmem) _ _ _ _ W99.highChecked st
   · intro P m C st
-    exact SevenFixedStrong.sharpSound C [] (by simp) _ _ _ _ W99.fiveChecked st
+    exact SevenFixedStrong.sharpSound C [] (by intro X N hmem; simp at hmem) _ _ _ _ W99.fiveChecked st
   · intro P m C st
-    exact SevenFixedStrong.sharpSound C [] (by simp) _ _ _ _ W99.seventeenChecked st
+    exact SevenFixedStrong.sharpSound C [] (by intro X N hmem; simp at hmem) _ _ _ _ W99.seventeenChecked st
   · intro P m C st
-    exact SevenFixedStrong.sharpSound C [] (by simp) _ _ _ _ W99.anchor257Checked st
+    exact SevenFixedStrong.sharpSound C [] (by intro X N hmem; simp at hmem) _ _ _ _ W99.anchor257Checked st
