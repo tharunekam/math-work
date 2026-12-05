@@ -10,6 +10,9 @@
 #ifndef CHECK_ORDER
 #define CHECK_ORDER 10
 #endif
+#ifndef REPORT_COMMON
+#define REPORT_COMMON 0
+#endif
 constexpr int order = CHECK_ORDER;
 constexpr unsigned all_rows = (1u << order) - 1;
 using Matrix = std::array<std::array<int, order>, order>;
@@ -45,7 +48,7 @@ class Audit {
     std::vector<int> future_high;
     std::array<int, order> selected{};
     std::array<unsigned, order> rows{};
-    std::array<std::uint64_t, 11> histogram{};
+    std::array<std::uint64_t, 32> histogram{};
     std::uint64_t families = 0, sparse_only = 0, exceptions = 0;
 
     void select(int start, int depth, unsigned once, unsigned twice, int high) {
@@ -59,9 +62,9 @@ class Audit {
             const int absolute = determinant(matrix);
             if (absolute >= static_cast<int>(histogram.size())) std::abort();
             ++histogram[absolute];
-            if (absolute >= 5) {
+            if (absolute >= 5 && (!REPORT_COMMON || (absolute % 2 && absolute % 3))) {
                 ++exceptions;
-                if (exceptions <= 20) {
+                if (REPORT_COMMON || exceptions <= 20) {
                     std::cout << "exception " << absolute << " rows";
                     for (unsigned row : rows) std::cout << ' ' << row;
                     std::cout << " columns";
