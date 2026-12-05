@@ -1,0 +1,41 @@
+name: Read back an exact H3 checker artifact
+on:
+  push:
+    branches: [research/math-fleet/w93]
+    paths: [.github/workflows/w93-receipt.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receipt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47490213537
+          name: w93-official-d3cffaf895e56f4a83b7e9acce23544fde6ae18f
+          path: receipt
+      - name: Bind the raw official verdict to its exact source
+        env:
+          SHA256: a54f8f786691aebd4417c28b8680467b42e1a58cc816d94bf9c7769b0926530a
+          TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib
+          root = pathlib.Path("receipt")
+          matches = list(root.rglob("verdict.json"))
+          assert len(matches) == 1, matches
+          data = matches[0].read_bytes()
+          verdict = json.loads(data)
+          assert verdict["verdict"] == "accepted"
+          assert verdict["ok"] and not verdict["errors"] and verdict["theorem"] == "OMA.solution"
+          assert verdict["file"] == "proofs/" + os.environ["TARGET"] + ".lean"
+          digest_files = list(root.rglob("proof.sha256"))
+          assert len(digest_files) == 1
+          assert digest_files[0].read_text().split()[0] == os.environ["SHA256"]
+          print("RAW_VERDICT_B64=" + base64.b64encode(data).decode())
+          print("VERDICT_SHA256=" + hashlib.sha256(data).hexdigest())
+          print("SOURCE_SHA256=" + os.environ["SHA256"])
+          PY
