@@ -1,0 +1,35 @@
+{
+  "status": "KERNEL_CHECKED",
+  "checked_at": "2026-12-05 10:18:16 UTC",
+  "worker": "w101",
+  "source": {
+    "path": "research/math-fleet/workers/w101/packing/prefix-macro/StripFlow.lean",
+    "commit": "f20df40398119dcb700458dc4b8a1e7da356a787",
+    "git_blob": "be20fe4728f6fec3652ddb5580d6f291887063be",
+    "sha256": "68dd8f44eadcfbaa3616555592fb8d993b41a59493a16054af098c92ad050109"
+  },
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "environment": "The source imports unmodified Mathlib modules at the pinned commit, using its lake-manifest.json package revisions and official cache.",
+  "commands": [
+    {
+      "command": "lean -j1 -o StripFlow.olean StripFlow.lean",
+      "exit_code": 0,
+      "stdout_and_stderr": ""
+    },
+    {
+      "command": "lean -j1 FlowAxioms.lean",
+      "test_source": "import StripFlow\n\n#print axioms OblongPacking.strip_cut_telescope\n#print axioms OblongPacking.strip_endpoint_balance\n#print axioms OblongPacking.strip_card_of_rank\n#print axioms OblongPacking.strip_card_of_equal_paths\n",
+      "exit_code": 0,
+      "stdout_and_stderr": "'OblongPacking.strip_cut_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OblongPacking.strip_endpoint_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OblongPacking.strip_card_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OblongPacking.strip_card_of_equal_paths' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "main_declaration": "OblongPacking.strip_card_of_equal_paths",
+  "hypotheses": [
+    "K is a finite set of indexed tiles with endpoints lo i < hi i ≤ H.",
+    "Every integer cut t < H lies in exactly r half-open tile intervals [lo i, hi i).",
+    "Every chain starting at 0 and ending at H, joining tiles at equal consecutive endpoint levels, contains r tiles."
+  ],
+  "conclusion": "K.card = r ^ 2",
+  "argument": "Apply the cut potential identity to each interior point indicator to prove balance. Induction supplies a prefix and suffix for every tile. Compare extended prefixes against the same suffix to obtain a rank increasing by one along every tile. Summing its increments over the cuts counts the tiles."
+}
