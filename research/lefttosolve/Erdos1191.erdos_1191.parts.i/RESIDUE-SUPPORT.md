@@ -60,6 +60,14 @@ Croot, Mao, Pohoata, Sheffer and Yip give a stronger finite result for squares. 
 
 The zero critical liminf for every Sidon subset of the primes also has a Lean proof using only finite bins, dyadic ranks and the divergence of the harmonic series. [Finite proof and checker receipt](DYADIC-SIEVE.md)
 
+## Mixtures of primes and squares
+
+The same modulus can control two different restrictions. Suppose late elements of two sets occupy at most $r$ classes modulo $m$ and $s$ classes modulo $n$, respectively. Modulo $mn$ their union occupies at most $nr+ms$ classes, because every class modulo $m$ has $n$ lifts and every class modulo $n$ has $m$ lifts. If $2Cr<m$ and $2Cs<n$, the fraction occupied by the union is less than $1/C$. The argument allows a different cutoff for each set.
+
+For squares, one can construct the moduli without searching for primes. At $m=15$ there are six square residues. If $(k+2)|S_m|<m$, where $S_m$ denotes the square residues, put $q=2m+1$. Then $m$ and $q$ are coprime, so $|S_{mq}|\le |S_m||S_q|$. Pairing a root modulo $q$ with its negative gives $|S_q|\le m+1$. The inequality $(k+3)(m+1)\le(k+2)(2m+1)$ therefore gives $(k+3)|S_{mq}|<mq$. Iteration gives the required arbitrarily small fractions. [Constructive square moduli](W69SquareModuli.lean)
+
+Consequently the critical liminf in Erdős 1191(i) vanishes for every Sidon set whose sufficiently large elements are each either a prime or a square. Its prime and square elements can occur in any order. The common-modulus argument gives one sequence of low-count cutoffs for the full set. [Mixed-set theorem](W69SparseUnion.lean) · [Kernel outputs and axiom audits](receipts/squares-and-unions-raw-kernel.json)
+
 ## Quantitative bound for a Sidon subset of the primes
 
 For a Sidon set $A$ of primes,
