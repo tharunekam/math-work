@@ -3,6 +3,13 @@ import OMAReductions.R_Erdos99_erdos_99_R2
 import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Data.ZMod.Basic
 
+/-!
+A finite-residue proof of the upper bound already recorded by
+`E99.UpperBound.diam_sq_le_of_isMinOn` in the FP19 development.
+The residue-class competitor also tracks integer lattice differences.
+Prior proof and provenance: https://github.com/factory-ahmet-demirbas/erdos99-reduction/blob/6ac62e9246e8433fd5cec887b956282201c992be/writeup/erdos99.md
+-/
+
 open Set Metric EuclideanGeometry
 open OMA.R_Erdos99_erdos_99_R2
 
