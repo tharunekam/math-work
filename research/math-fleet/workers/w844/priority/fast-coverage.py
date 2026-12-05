@@ -48,7 +48,7 @@ def page(n):
     return [(v['number'],v['node_id'],v['head']['sha'],v['base']['sha'],
              [k for k,r in pats.items() if r.search((v['title'] or '')+' '+(v['body'] or ''))]) for v in vals]
 def check_group(batch):
-    gql='query($ids:[ID!]!){nodes(ids:$ids){... on PullRequest{number state headRefOid files(first:12){totalCount nodes{path changeType} pageInfo{hasNextPage}}}}}'
+    gql='query($ids:[ID!]!){nodes(ids:$ids){... on PullRequest{number state headRefOid changedFiles files(first:12){totalCount nodes{path changeType} pageInfo{hasNextPage}}}}}'
     nodes=helpers['gql'](gql,ids=[v[1] for v in batch]).get('data',{}).get('nodes') or []
     by_num={v['number']:v for v in nodes if v}
     checked=[]; unresolved=[]; hits=[]; empty=[]
@@ -56,6 +56,8 @@ def check_group(batch):
         v=by_num.get(num); fc=(v or {}).get('files')
         if not fc or v['headRefOid']!=head:
             unresolved.append([num,'missing response or moving head']);continue
+        if fc['totalCount'] != v['changedFiles']:
+            unresolved.append([num,'file connection count differs from PR changedFiles']);continue
         fs=fc.get('nodes') or []
         if fc['pageInfo']['hasNextPage'] or fc['totalCount']!=len(fs) or any(t.get('changeType')=='RENAMED' for t in fs):
             rest=[]
@@ -135,7 +137,7 @@ def work():
     post('roster',record)
     with gzip.open('roster.json.gz','wt') as gz: json.dump(list(rows.values()),gz,separators=(',',':'))
     groups=[todo[i:i+65] for i in range(0,len(todo),65)]
-    checked=0; gaps=[]; empty=[]; completed=0
+    checked=0; gaps=[]; empty=[]; completed=0; verified_since_save=[]
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         futures={pool.submit(check_group,g):g for g in groups}
         for f in concurrent.futures.as_completed(futures):
@@ -143,12 +145,16 @@ def work():
             try:
                 good,unknown,found,zero=f.result()
                 checked+=len(good);gaps+=unknown;hits+=found;empty+=zero
+                heads = {row[0]:row[2] for row in group}
+                verified_since_save.extend(str(number)+" "+heads[number] for number in good)
             except Exception as e:
                 gaps+=[[v[0],str(e)[:120]] for v in group]
             completed+=1
             if completed%100==0:
-                post('progress-'+str(completed),{'groups':completed,'count':checked,'missing':len(gaps),'hits':hits})
-    record.update({'fresh_checked':checked,'unresolved':gaps,'empty_file_connections':len(empty),'hits':hits,
+                post('progress-'+str(completed),{'groups':completed,'count':checked,'missing':len(gaps),'hits':hits,
+                     'target_ids':ids,'verified_pr_heads_since_previous_checkpoint':verified_since_save})
+                verified_since_save=[]
+    record.update({'target_ids':ids,'verified_pr_heads_since_previous_checkpoint':verified_since_save,'fresh_checked':checked,'unresolved':gaps,'empty_file_connections':len(empty),'hits':hits,
                    'finished':now(),'complete_for_listed':not gaps and checked+record['cached_matches']==len(rows)})
     with gzip.open('empty.json.gz','wt') as gz: json.dump(empty,gz)
     post('final',record)
