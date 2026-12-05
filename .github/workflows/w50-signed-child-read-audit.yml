@@ -1,0 +1,40 @@
+name: Read exact signed Erdos 132 children and current submission queues
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-signed-child-read-audit.yml
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Read the pinned audit program
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e6404bdac31524f85ef023df5bb428f4c8dcd98f
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_signed_children.py
+          persist-credentials: false
+      - name: Read all signed canonical files in the problem family
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 963113dcd3f23fe5aa4178be8d25e80753225d8d
+          path: canonical
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/erdos-132*.lean
+            /proofs/erdos-132*.lean
+            /tools/step-disproofs-enabled
+          persist-credentials: false
+      - name: Enumerate exact declarations and look up pending paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C canonical rev-parse HEAD
+          python "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_signed_children.py" canonical
