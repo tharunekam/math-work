@@ -12,6 +12,9 @@ on:
       - research/math-fleet/workers/w58/bridges/VacancyPrice.lean
       - research/math-fleet/workers/w58/bridges/RowReplacement.lean
       - research/math-fleet/workers/w58/bridges/RowReplacementEdges.lean
+      - research/math-fleet/workers/w58/bridges/ReplacementEdgePolynomial.lean
+      - research/math-fleet/workers/w58/bridges/ReplacementVacancies.lean
+      - research/math-fleet/workers/w58/bridges/ReplacementBound.lean
       - research/math-fleet/workers/w58/helpers/UniformDirections.lean
       - research/math-fleet/workers/w58/helpers/MultilinearRounding.lean
 
@@ -79,8 +82,8 @@ jobs:
           cp ../evidence/research/math-fleet/workers/w58/helpers/{Transposition,RowContraction,MultilinearRounding,UniformDirections}.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/CanonicalTransposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/EmptySquare.lean .
-          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence,CofinalBalance,RegularPairs,SquarePrices,VacancyPrice,RowReplacement,RowReplacementEdges,PartialCoverage}.lean .
-          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean CofinalBalance.lean RegularPairs.lean SquarePrices.lean RowContraction.lean VacancyPrice.lean RowReplacement.lean RowReplacementEdges.lean MultilinearRounding.lean UniformDirections.lean PartialCoverage.lean > "$results/source-sha256.txt"
+          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence,CofinalBalance,RegularPairs,SquarePrices,VacancyPrice,RowReplacement,RowReplacementEdges,ReplacementEdgePolynomial,ReplacementVacancies,ReplacementBound,PartialCoverage}.lean .
+          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean CofinalBalance.lean RegularPairs.lean SquarePrices.lean RowContraction.lean VacancyPrice.lean RowReplacement.lean RowReplacementEdges.lean ReplacementEdgePolynomial.lean ReplacementVacancies.lean ReplacementBound.lean MultilinearRounding.lean UniformDirections.lean PartialCoverage.lean > "$results/source-sha256.txt"
           check() {
             local name="$1" rc=0
             shift
@@ -95,15 +98,15 @@ jobs:
           check OfficialStatement lake build 'FormalConjectures.ErdosProblems.«86»'
           check UpstreamReduction lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R2.olean "$reduction"
           check EmptySquare lake env lean -DwarningAsError=true -o .lake/build/lib/lean/EmptySquare.olean EmptySquare.lean
-          check MultilinearRounding lake env lean -DwarningAsError=true -o .lake/build/lib/lean/MultilinearRounding.olean MultilinearRounding.lean
-          check UniformDirections lake env lean -DwarningAsError=true -o .lake/build/lib/lean/UniformDirections.olean UniformDirections.lean
-          check RowContraction lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowContraction.olean RowContraction.lean
-          check VacancyPrice lake env lean -DwarningAsError=true -o .lake/build/lib/lean/VacancyPrice.olean VacancyPrice.lean
+          failed=0
+          check MultilinearRounding lake env lean -DwarningAsError=true -o .lake/build/lib/lean/MultilinearRounding.olean MultilinearRounding.lean || failed=1
+          check UniformDirections lake env lean -DwarningAsError=true -o .lake/build/lib/lean/UniformDirections.olean UniformDirections.lean || failed=1
+          check RowContraction lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowContraction.olean RowContraction.lean || failed=1
+          check VacancyPrice lake env lean -DwarningAsError=true -o .lake/build/lib/lean/VacancyPrice.olean VacancyPrice.lean || failed=1
           check Transposition lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Transposition.olean Transposition.lean
           check CanonicalTransposition lake env lean -DwarningAsError=true CanonicalTransposition.lean
           check R1Reduction lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R1.olean "$r1"
           check PreviousCubeFaces lake env lean -o .lake/build/lib/lean/CubeFaceBridge.olean CubeFaceBridge.lean
-          failed=0
           check PartialCoverage lake env lean -DwarningAsError=true PartialCoverage.lean || failed=1
           if check CofinalDimensions lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalDimensions.olean CofinalDimensions.lean; then
             check CofinalSparse lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalSparse.olean CofinalSparse.lean || failed=1
@@ -114,6 +117,9 @@ jobs:
             check SparseEquivalence lake env lean -DwarningAsError=true -o .lake/build/lib/lean/SparseEquivalence.olean SparseEquivalence.lean || failed=1
             check RowReplacement lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowReplacement.olean RowReplacement.lean || failed=1
             check RowReplacementEdges lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowReplacementEdges.olean RowReplacementEdges.lean || failed=1
+            check ReplacementEdgePolynomial lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementEdgePolynomial.olean ReplacementEdgePolynomial.lean || failed=1
+            check ReplacementVacancies lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementVacancies.olean ReplacementVacancies.lean || failed=1
+            check ReplacementBound lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementBound.olean ReplacementBound.lean || failed=1
             check RegularPairs lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RegularPairs.olean RegularPairs.lean || failed=1
             check CofinalBalance lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalBalance.olean CofinalBalance.lean || failed=1
             check SquarePrices lake env lean -DwarningAsError=true SquarePrices.lean || failed=1
