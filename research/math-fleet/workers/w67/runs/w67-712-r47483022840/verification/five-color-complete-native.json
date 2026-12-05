@@ -1,0 +1,82 @@
+{
+  "legal_templates": 10250203,
+  "maximal_ordinary_completions": 375054,
+  "first_certified": 374109,
+  "first_nodes": 577783,
+  "supplement_certified": 945,
+  "supplement_nodes": 12607,
+  "supplement_leaves": 6776,
+  "supplement_max_depth": 24,
+  "all_certified": true,
+  "attained": "5/9",
+  "frontier_sha256": "01b61efb42bbc6a2aad1d651c9c956734f369a6bbe6cfb71bba5d8c492210d25",
+  "certificate_sha256": "a1930b324298a4eb7da3338dce2bdb7d7d8eb58a6003462748307df4760679e8",
+  "commit": "e42f1a8bc09b59f7921531e64cbf17bd37585344",
+  "inputs": {
+    "supplement.json": "a1930b324298a4eb7da3338dce2bdb7d7d8eb58a6003462748307df4760679e8",
+    "verify_supplement.py": "108171261813128c981d4a26a66a9585aabc4f2274c2dedfae36c96b29a8ad53",
+    "verify_cones.cpp": "978f2282e8653ed38644888ef11464b73bf775e46e3887b8b2ad96588a19c405",
+    "verify_corpus.py": "1816f240904ef33e3d6331d23d6c659dc4cbc5f7a5b50bbc816ad12a1159a493",
+    "all-first.json": "01b61efb42bbc6a2aad1d651c9c956734f369a6bbe6cfb71bba5d8c492210d25",
+    "first-certificates.tar.zst": "f1f8b30f0e316576f1d496797427e696a829f63dcbae4c44ac3861096dac6289"
+  },
+  "checks": [
+    {
+      "cmd": [
+        "python",
+        "verify_corpus.py",
+        "--lib",
+        "replay.so",
+        "--out",
+        "replayed-first.json",
+        "part-00000.bin",
+        "part-02000.bin",
+        "part-04000.bin",
+        "part-06000.bin",
+        "part-08000.bin",
+        "part-10000.bin",
+        "part-12000.bin",
+        "part-14000.bin",
+        "part-16000.bin",
+        "part-18000.bin",
+        "part-20000.bin",
+        "part-22000.bin",
+        "part-24000.bin",
+        "part-26000.bin",
+        "part-28000.bin",
+        "part-30000.bin",
+        "part-32000.bin",
+        "part-34000.bin",
+        "part-36000.bin",
+        "part-38000.bin",
+        "part-40000.bin",
+        "part-42000.bin",
+        "part-44000.bin",
+        "part-46000.bin",
+        "part-48000.bin",
+        "part-50000.bin",
+        "part-52000.bin",
+        "part-54000.bin",
+        "part-56000.bin",
+        "part-58000.bin"
+      ],
+      "exit": 0,
+      "stdout": "{'legal': 10250203, 'certified': 374109, 'nodes': 577783, 'maximal': 375054} 945 True\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "python",
+        "verify_supplement.py",
+        "all-first.json",
+        "supplement.json",
+        "complete.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"legal_templates\": 10250203, \"maximal_ordinary_completions\": 375054, \"first_certified\": 374109, \"first_nodes\": 577783, \"supplement_certified\": 945, \"supplement_nodes\": 12607, \"supplement_leaves\": 6776, \"supplement_max_depth\": 24, \"all_certified\": true, \"attained\": \"5/9\", \"frontier_sha256\": \"01b61efb42bbc6a2aad1d651c9c956734f369a6bbe6cfb71bba5d8c492210d25\", \"certificate_sha256\": \"a1930b324298a4eb7da3338dce2bdb7d7d8eb58a6003462748307df4760679e8\"}\n",
+      "stderr": ""
+    }
+  ],
+  "kind": "Exact integer computation for five-color templates",
+  "scope": "Labels and all nonnegative real weights. Arbitrary numbers of colors remain open."
+}
