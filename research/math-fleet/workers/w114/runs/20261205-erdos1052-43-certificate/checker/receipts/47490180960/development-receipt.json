@@ -1,0 +1,113 @@
+{
+  "canonical": "7426aa3819b95b23ad41b2f08ecc3f65b01fc9a8",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/submission",
+      "elapsed_s": 0.001,
+      "exit": 0,
+      "stderr": "canonical-head.stderr",
+      "stdout": "canonical-head.stdout"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_s": 0.001,
+      "exit": 0,
+      "stderr": "formal-head.stderr",
+      "stdout": "formal-head.stdout"
+    },
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_s": 0.03,
+      "exit": 0,
+      "stderr": "lean.stderr",
+      "stdout": "lean.stdout"
+    },
+    {
+      "command": [
+        "lean",
+        "--run",
+        "/home/runner/work/math-work/math-work/submission/tools/oma_stage.lean",
+        "/home/runner/work/math-work/math-work/submission",
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1",
+        "--git"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_s": 25.608,
+      "exit": 0,
+      "stderr": "stage-0-0.stderr",
+      "stdout": "stage-0-0.stdout"
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_s": 576.95,
+      "exit": 0,
+      "stderr": "build-0-0.stderr",
+      "stdout": "build-0-0.stdout"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/LocalRule.olean",
+        "/home/runner/work/math-work/math-work/formal/MathFleet/W114/LocalRule.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_s": 4.706,
+      "exit": 0,
+      "stderr": "module-0.stderr",
+      "stdout": "module-0.stdout"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "/home/runner/work/math-work/math-work/formal/W114Axioms0.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_s": 3.595,
+      "exit": 0,
+      "stderr": "axioms-0.stderr",
+      "stdout": "axioms-0.stdout"
+    }
+  ],
+  "exit": 0,
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mode": "development",
+  "modules": [
+    {
+      "checked_declarations": [
+        "MathFleet.W114.target_iff_hasWitness"
+      ],
+      "name": "MathFleet.W114.LocalRule",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/LocalRule.lean",
+      "sha256": "8c407142c7bd297304f358f15e5c0eb484038a4590035e721908a75ba4507063"
+    }
+  ],
+  "official_verdict": false,
+  "run_id": "47490180960",
+  "worker_commit": "e97d942d31bcd863b7b760c7c9ae1153675df9ff"
+}
