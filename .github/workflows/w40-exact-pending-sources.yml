@@ -1,0 +1,63 @@
+name: W40 read back the three exact pending submission sources
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-exact-pending-sources.yml
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/peer-prefix-global/official-request.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/peer-prefix-global/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/official-request.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/specialized-certificate/official-request.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/specialized-certificate/*.lean.xz
+      - name: Match the exact source and Git blob for each substantial proof variant
+        env:
+          ROOT: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, lzma, os, pathlib, subprocess
+          root=pathlib.Path(os.environ["ROOT"])
+          out=pathlib.Path("sources")
+          specs={"peer-prefix-global":"ef9eb64701b7b7abf77dfc6f42f44285d6cb18875d300fe93569301e983c6655","combined-certificate":"6b0fab7bdc91841539cc22f3f4564be4a537b9fb66824adea6ab962a23373bc7","specialized-certificate":"c242bbbc4254b85e591c7d1d316b39109284c13874bd11f4ffd99f70abe29cfb"}
+          manifest={}
+          for label,pin in specs.items():
+              path=root/label
+              req=json.loads((path/"official-request.json").read_bytes())
+              encoded=(path/req["submission_xz"]).read_bytes()
+              assert hashlib.sha256(encoded).hexdigest()==req["submission_xz_sha256"] and len(encoded)==req["submission_xz_bytes"]
+              raw=lzma.decompress(encoded)
+              assert hashlib.sha256(raw).hexdigest()==pin==req["submission_sha256"] and len(raw)==req["submission_bytes"]
+              raw.decode("utf-8",errors="strict")
+              target=out/label/pathlib.Path(req["submission"]).name
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(raw)
+              git_blob=subprocess.check_output(["git","hash-object",target],text=True).strip()
+              assert git_blob==hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+              manifest[label]={"source_sha256":pin,"source_bytes":len(raw),"git_blob":git_blob,"proof_path":req["submission"],"archive_sha256":req["submission_xz_sha256"],"upstream_base":req["upstream_base"],"prerequisite_blob":req["reduction_git_blob"]}
+              b64=base64.b64encode(raw).decode()
+              for index, start in enumerate(range(0,len(b64),8192)):
+                  print(f"W40_PUBLIC_LEAN_{label}_{index:03}={b64[start:start+8192]}")
+          record={"commit":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sources":manifest}
+          (out/"manifest.json").write_text(json.dumps(record,indent=2)+"\n")
+          print("W40_PUBLIC_SOURCES="+json.dumps(record,separators=(",",":")))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: actual-finite-geometric-H1-sources
+          path: sources
+          if-no-files-found: error
+          retention-days: 30
