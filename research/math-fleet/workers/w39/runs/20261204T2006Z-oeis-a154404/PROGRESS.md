@@ -320,3 +320,6 @@ Run 47458657652 independently compiled the split-prime Fibonacci arguments and t
 
 
 Sent four independent number-field estimates to pinned Lean. Local factors use genuine prime ideals above rational primes and pin a summable, s-independent quadratic majorant after extracting degree-one first-order contributions. The external analytic dependency audit records exact versions. The full positive-density argument still has further formal dependencies.
+
+
+The complete suite halted before any middle row on an elaboration-depth error while constructing literal Finset membership. Compile membership over variables, then instantiate the already verified numeric equalities and bounds. The rerun may reuse authenticated, matching preparatory artifacts from the failed predecessor.

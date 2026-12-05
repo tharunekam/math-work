@@ -6,6 +6,20 @@ def subject : Nat := 0x2eb11224e27e7d3884bfa9233df6f5c18dc96f0b3f91796f3234f1255
 
 def actualTarget : Nat := 0x2eb11224e27e7d3884bfa9233df6f5c18dc96f0b3f91796f3234f12557bbddaf4572ecda140d103729b87eec6fc307e6e5dedf0ef735793318e4063a42be7e10a3f79d1388674bcff24249fcad4e565de18960ba1000095a93cfb116a9b3160cc62190d619418939959de68667c68a35e93e27606f209ef17276c91826a92e76e4c4e6fa413739c8a8ff0170c95843905f944acf4541c97d6ecc7017937f43123b175cc71d8d2fca2f93d5974f07ef63d72adb314d524cc813f8dca2b65003772262b40e22b883d8a0394ef5b2c513b1816ab1b63084a765738a6f6773b12af0b94676d5773db4a3af852b0856c45ece818447904c50922523599fd109f0452795483bd3cfafd175d5b0ea6b7d8ebdb603331edc7a22c13df5aa0c5d1dc5a2805cfb2ff7ad97ce6bcec7e53bae471bb27ce31a8e9f5151d94cded06e60d73e0372b04d32518c7ff62c38f324f4c620c13d1f3cfcd1cddbf1860967153128af6abb3cfdbde120b43bdfe11129666c13fb438042576d87e333fa99b8eaa889eac4e1f0b9236ad471978b1a0ed8ddc1c4ae83b9493aeb1083a9462a456904b25a70ea1a6abe11b4b070fcdb8c140741d9b87ccef4f077442e119a808d9da9c8f663d8dc1c005429ffabf4813ade475e71e30aee4c429b90a0b1c4fbdb7a0a9659b645ed34007f127f358e0316d135fa56f0ed35264d4a24e73cc9ed125a969eebcb6121fe45de397db8113429f6e99f3e3afa7367ae4a98ae51ddfc341e2929c2154479574d4af0c0a0519b89cc1f06f19dd9e4129651df1d4fa887f57430e518005c82279da54824062c7c55f721483d9fc1d1f7139ad5e41c4e34106ed257a50b485eeef9d60233a5c40867d95b354fc49c09a5f8e7a07b6b950c77c8c242d174628bec25bef4927b08be9b3f881498187d425b9ac0ed5d1fd53b0ab1c034e8754eaea123ab2034c5e0a484decadd5aed20787c9599cc4fc1accdbde6ad107257e3cf93ef6f0541a0d2565de2fc4fbd0da512979322ef55726c2d2eaff19fcb3a4867d9c4cc07e80e40de07dd0d1d948b5628512ee7713e4e48b4ed5ac44c2905307cf2e2028b50c9f1f149cd50216ee68d0f
 
+/-- Inside this general lemma the candidate and summands remain variables, so
+    elaborating the symbolic membership cannot enumerate a literal prime range. -/
+private theorem positive_from_witness {n p s t : Nat}
+    (hp : p.Prime) (ho : Odd p) (hpn : p < n + 1)
+    (hs₀ : 2 ≤ s) (hs₁ : s ≤ n + 1) (ht₀ : 1 ≤ t) (ht₁ : t ≤ n)
+    (hd : p + Nat.fib s + catalan t = n) : 0 < OMA.S_oeis_a154404.a n := by
+  classical
+  unfold OMA.S_oeis_a154404.a
+  rw [Finset.card_pos]
+  refine ⟨(p,s,t), Finset.mem_filter.mpr ?_⟩
+  exact ⟨Finset.mem_product.mpr ⟨Finset.mem_range.mpr hpn,
+    Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨hs₀,hs₁⟩, Finset.mem_Icc.mpr ⟨ht₀,ht₁⟩⟩⟩,
+    hp, ho, hd⟩
+
 /-- Exact registered instance, conditional only on the primality of the ECPP root subject. -/
 theorem registered_positive_of_prime (hp : subject.Prime) :
     0 < OMA.S_oeis_a154404.a actualTarget := by
@@ -16,13 +30,8 @@ theorem registered_positive_of_prime (hp : subject.Prime) :
   have hd : subject + Nat.fib 8519 + catalan 7 = actualTarget := by
     rw [hf,hc]
     decide
-  have hpn : subject < actualTarget + 1 := by decide
-  have hs : 8519 ∈ Finset.Icc 2 (actualTarget + 1) := Finset.mem_Icc.mpr ⟨by decide, by decide⟩
-  have ht : 7 ∈ Finset.Icc 1 actualTarget := Finset.mem_Icc.mpr ⟨by decide, by decide⟩
-  unfold OMA.S_oeis_a154404.a
-  rw [Finset.card_pos]
-  exact ⟨(subject,8519,7), Finset.mem_filter.mpr
-    ⟨Finset.mem_product.mpr ⟨Finset.mem_range.mpr hpn, Finset.mem_product.mpr ⟨hs,ht⟩⟩,
-      hp, hp.odd_iff.mpr (by decide), hd⟩⟩
+  have ho : Odd subject := hp.odd_iff.mpr (by decide)
+  exact positive_from_witness (n := actualTarget) (p := subject) (s := 8519) (t := 7)
+    hp ho (by decide) (by decide) (by decide) (by decide) (by decide) hd
 
 end W39Registered
