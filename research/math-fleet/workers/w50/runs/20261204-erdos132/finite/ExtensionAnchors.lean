@@ -79,15 +79,16 @@ theorem equal_radii (p a b c : Plane) (ab : a≠b) (ac : a≠c) (bc : b≠c)
 /-- Every compatible extension point is found by exactly the two finite
 searches used by the published-pattern replay. The allowance is two for
 an ordinary new colour, and may be one for a unique distinguished edge. -/
-theorem enumerate (S : Finset Plane) (p : Plane) (old fresh : Finset ℝ) (allow : ℝ → ℕ)
+theorem enumerate_selected (S : Finset Plane) (p : Plane) (old fresh : Finset ℝ) (allow : ℝ → ℕ)
+    (selected : Plane → Plane → Plane → Prop)
     (labels : ∀ x ∈ S, sqDist p x ∈ old ∨ sqDist p x ∈ fresh)
     (allowance : ∀ t ∈ fresh, (S.filter (fun x => sqDist p x=t)).card≤2 →
       (S.filter (fun x => sqDist p x=t)).card≤allow t)
     (cover : ∀ T ⊆ S, S.card-(∑ t ∈ fresh, allow t)≤T.card →
-      ∃ a ∈ T, ∃ b ∈ T, ∃ c ∈ T, det a b c≠0) :
+      ∃ a ∈ T, ∃ b ∈ T, ∃ c ∈ T, det a b c≠0 ∧ selected a b c) :
     ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, det a b c≠0 ∧
       (p=reconstruct a b c 0 0 0 ∨
-       ∃ r ∈ old, ∃ s ∈ old, ∃ t ∈ old, p=reconstruct a b c r s t) := by
+       selected a b c ∧ ∃ r ∈ old, ∃ s ∈ old, ∃ t ∈ old, p=reconstruct a b c r s t) := by
   classical
   by_cases many : ∃ t ∈ fresh, 2 < (S.filter (fun x => sqDist p x=t)).card
   · obtain ⟨t,_,large⟩ := many
@@ -116,12 +117,30 @@ theorem enumerate (S : Finset Plane) (p : Plane) (old fresh : Finset ℝ) (allow
         obtain ⟨h,e⟩ := mem_filter.mp hx
         exact mem_filter.mpr ⟨(mem_sdiff.mp h).1,e⟩
     have partition := card_sdiff_add_card_eq_card sub
-    obtain ⟨a,ha,b,hb,c,hc,noncol⟩ := cover T sub (by omega)
-    exact ⟨a,sub ha,b,sub hb,c,sub hc,noncol,Or.inr ⟨_,(mem_filter.mp ha).2,
+    obtain ⟨a,ha,b,hb,c,hc,noncol,chosen⟩ := cover T sub (by omega)
+    exact ⟨a,sub ha,b,sub hb,c,sub hc,noncol,Or.inr ⟨chosen,_,(mem_filter.mp ha).2,
       _,(mem_filter.mp hb).2,_,(mem_filter.mp hc).2,reconstruct_actual p a b c noncol⟩⟩
+
+theorem enumerate (S : Finset Plane) (p : Plane) (old fresh : Finset ℝ) (allow : ℝ → ℕ)
+    (labels : ∀ x ∈ S, sqDist p x ∈ old ∨ sqDist p x ∈ fresh)
+    (allowance : ∀ t ∈ fresh, (S.filter (fun x => sqDist p x=t)).card≤2 →
+      (S.filter (fun x => sqDist p x=t)).card≤allow t)
+    (cover : ∀ T ⊆ S, S.card-(∑ t ∈ fresh, allow t)≤T.card →
+      ∃ a ∈ T, ∃ b ∈ T, ∃ c ∈ T, det a b c≠0) :
+    ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, det a b c≠0 ∧
+      (p=reconstruct a b c 0 0 0 ∨
+       ∃ r ∈ old, ∃ s ∈ old, ∃ t ∈ old, p=reconstruct a b c r s t) := by
+  have supply (T : Finset Plane) (sub : T⊆S) (large : S.card-(∑ t ∈ fresh, allow t)≤T.card) :
+      ∃ a ∈ T, ∃ b ∈ T, ∃ c ∈ T, det a b c≠0 ∧ True := by
+    obtain ⟨a,ha,b,hb,c,hc,hn⟩ := cover T sub large
+    exact ⟨a,ha,b,hb,c,hc,hn,trivial⟩
+  obtain ⟨a,ha,b,hb,c,hc,hn,alternatives⟩ :=
+    enumerate_selected S p old fresh allow (fun _ _ _ => True) labels allowance supply
+  exact ⟨a,ha,b,hb,c,hc,hn,alternatives.imp id And.right⟩
 
 end Erdos132.ExtensionAnchors
 #print axioms Erdos132.ExtensionAnchors.heron_eq
 #print axioms Erdos132.ExtensionAnchors.reconstruct_actual
 #print axioms Erdos132.ExtensionAnchors.equal_radii
+#print axioms Erdos132.ExtensionAnchors.enumerate_selected
 #print axioms Erdos132.ExtensionAnchors.enumerate

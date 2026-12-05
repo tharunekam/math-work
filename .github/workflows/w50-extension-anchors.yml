@@ -5,6 +5,9 @@ on:
     paths:
       - .github/workflows/w50-extension-anchors.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExtensionAnchors.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/AnchorCoverCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/AnchorCoverFamilies.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/AnchorCoverGeometry.lean
 permissions:
   contents: read
 concurrency:
@@ -73,7 +76,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/PlanarGram finite/ExtensionAnchors; do
+          for module in finite/AnchorCoverCore finite/AnchorCoverFamilies finite/PlanarGram finite/ExtensionAnchors finite/AnchorCoverGeometry; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
