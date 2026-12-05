@@ -5,12 +5,27 @@ on:
     paths: ['.github/workflows/w117-frontier6-original-wider-1216.yml']
 permissions:
   contents: read
-  actions: read
+  actions: write
 jobs:
   kernel:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
+      - name: Supersede the original queued run with the malformed receipt parser
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=tharunekam/math-work
+          old=47562030932
+          gh api "repos/$repo/actions/runs/$old" > "$RUNNER_TEMP/prior-run.json"
+          python3 - "$RUNNER_TEMP/prior-run.json" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]));assert p['id']==47562030932 and p['head_sha']=='83bbcaa0d27a60bf9b505123c967889baa7887e1' and p['head_branch']=='research/math-fleet/aux-w117-frontier6'
+          PY
+          if jq -e '.status != "completed"' "$RUNNER_TEMP/prior-run.json" >/dev/null; then
+            gh api --method POST "repos/$repo/actions/runs/$old/cancel" || gh api "repos/$repo/actions/runs/$old" --jq '.status'
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence

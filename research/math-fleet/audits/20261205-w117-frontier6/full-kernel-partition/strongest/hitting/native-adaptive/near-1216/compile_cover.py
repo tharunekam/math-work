@@ -48,8 +48,13 @@ for n in mods:
     record=dict(module=n,command=cmd,exit=p.returncode,stdout=log,time=timer.read_text().strip())
     with (out/'steps.jsonl').open('a')as f:f.write(json.dumps(record)+'\n')
     if p.returncode or re.search(r'warning:|error:|sorryAx|ofReduceBool',log):raise RuntimeError((n,p.returncode,log[-3000:]))
-    for name,axioms in re.findall(r"'([^']+)' depends on axioms: \\[([^]]*)\\]",log):
-        assert set(axioms.split(', '))<={'propext','Classical.choice','Quot.sound'};decls[name]=axioms
+    for declaration in log.splitlines():
+        if " depends on axioms: [" in declaration:
+            name,_,axioms=declaration.partition(" depends on axioms: [")
+            assert axioms.endswith(']');axioms=axioms[:-1];name=name.strip().strip("'")
+            assert set(axioms.split(', '))<={'propext','Classical.choice','Quot.sound'};decls[name]=axioms
+        elif declaration.endswith(' does not depend on any axioms'):
+            name=declaration.removesuffix(' does not depend on any axioms').strip().strip("'");decls[name]=''
     for ext in ['lean','olean']:
         file=formal/(n+'.'+ext);objects[file.name]=sha(file.read_bytes())
 expected=['Green17Bridge.Cover1216.original_wider','Green17Bridge.Cover1216.original_canonical','Green17Bridge.Prefix1159To1213.join']+['GreenHitting.CanonicalCase1216Choice'+str(i)+'.signedOriginal' for i in plan['positive_alternatives']]
