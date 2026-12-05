@@ -1,0 +1,17 @@
+# W99 corrected High parent audit
+
+The selected High trace starts at `([23,137,547],3)`. The frozen tree has 889,140 nodes. W43's corrected automatic policy visits 880,494. Its special-case table retains the original arithmetic cutoff on ten states where the uncorrected automatic rule creates additional children. An additional 8,518 smaller automatic child sets require no override.
+
+The partition in `HighParts10000.lean` contains 122 connected components of the frozen tree. The maximal frozen component contains 9,979 nodes, which becomes 9,894 in the reachable parent tree. The smallest changes from 3,010 to 2,981. There are 121 parent-to-child component edges. At most ten explicit child components appear in any component obligation. Every one of the 122 roots is reachable under the corrected policy.
+
+`verify_high_parts.py` validates the dependency archives using the original trace loader. Its sparse mode decodes all 8,528 W43 alternative-cutoff records and recomputes the corresponding guards and child tuples. Its full mode recomputes every original-state guard, every proposed automatic cutoff and corresponding child list, and every resulting component boundary. The published W43 digest for the active corrected sequence is `b7e53da27c53e33cfaf4d5cd2d49c2c0067bd8a6a3ec074a4a143daca0f0a387`.
+
+`test_partition.py` generates the independent proof-composition sanity check `PartitionAudit.lean`, whose source SHA256 is `fe3daa6f6c2df6f5f194af6ca395ef020814e8a175a436b784332ce611be6910`. On Lean 4.33.1 it exited zero and reported only `propext` for `W99.PartitionAudit.assemble`. Its 122 hypotheses state the individual component implications. Its conclusion composes the actual concrete slot obligations to exclude the root for any represented predicate. This receipt verifies the complete shape and discharge wiring. The block arithmetic remains an independent proof requirement.
+
+`HighRootSample.lean` uses the production executable declaration bodies, with the original two children of the initial state as explicit holes. Its dependency hashes are in `high-root-inputs.json`. A second independent transparent computation in `root_arithmetic.py` records the four successive interval mass bounds, for cutoffs 5, 6, 7 and 8, in `high-root-arithmetic.json`. Only the final bound lies below two. The broad rounded ceiling is 40, the selected cutoff is 8, and the children are 5 and 7.
+
+The earlier W43 theorem-level precedent receipts and source equality for the unchanged main `sharpSound` inductive proof are recorded separately in `precedents.json`. Full kernel acceptance of `SevenHighGlobal.sharpSound`, the 122 arithmetic claims and the exact parent H2 require their own successful check.
+
+The four exact integer inequalities from the root mass table were accepted by Lean 4.33.1, exit zero, with no axioms for each result (source SHA256 `635a995bcf36d33e7bfe73d55f661c887096fe2dc85a897b0e2714c2d28f44f6`). A full corrected automatic top replay in `replay_top.py` leaves only `([7,5,23,137,547],8)`. Its other five visited states include the complete two-node branch below `([7,23,137,547],8)`.
+
+`CommonAudit.lean` includes the production common fixed search, a trial single-pass alternative and its transfer proof. Its four-state fixed257 fixture uses the separately verified proper-gcd screen. Lean 4.33.1 accepted the transfer theorem with propext, Classical.choice and Quot.sound, and both numerical cases with no axioms.
