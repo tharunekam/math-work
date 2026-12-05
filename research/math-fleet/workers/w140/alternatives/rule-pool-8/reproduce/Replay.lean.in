@@ -1,0 +1,151 @@
+@@RULES@@
+
+def originalBase (i : Nat) : Nat :=
+  let mask := baseMaskRead (i / 32)
+  let remain := (List.range (i % 32)).foldl (fun m _ => m &&& (m-1)) mask
+  (baseOff.getD (i / 32) 0) + (remain - (remain &&& (remain-1))).log2
+
+def chooseSmall (n k : Nat) := binomials.getD (7*n+k) 0
+/-- Lexicographic unranking, with each selected point in a four-bit field. -/
+def comboWord : Nat → Nat → Nat → Nat → Nat
+  | 0, _, _, _ => 0
+  | rem+1, lo, k, rank =>
+    if k = 0 then 0 else
+    let first := chooseSmall rem (k-1)
+    if rank < first then lo + 16 * comboWord rem (lo+1) (k-1) rank
+    else comboWord rem (lo+1) k (rank-first)
+def vertex (word k : Nat) : Fin 16 := ⟨(word >>> (4*k)) % 16, Nat.mod_lt _ (by decide)⟩
+def pointValue (v : Nat) : Fin 16 := ⟨v % 16, Nat.mod_lt _ (by decide)⟩
+def endpointBlock (q : Nat) : Nat → Nat → Nat → Nat
+  | 0, lo, _ => lo
+  | f+1, lo, hi =>
+    if hi ≤ lo+1 then lo else
+    let m := (lo+hi)/2
+    if pairStarts.getD m 0 ≤ q then endpointBlock q f m hi else endpointBlock q f lo m
+
+def decodeRule (j : Nat) : W40Rules.Rule := Id.run do
+  if j < 14560 then
+    let w := comboWord 16 0 4 (j / 8)
+    return .packet (vertex w 0) (vertex w 1) (vertex w 2) (vertex w 3)
+      ⟨(j / 2) % 4, Nat.mod_lt _ (by decide)⟩ (decide (j % 2 = 1))
+  if j < 18928 then
+    let w := comboWord 16 0 5 (j-14560)
+    return .noTrue5 (vertex w 0) (vertex w 1) (vertex w 2) (vertex w 3) (vertex w 4)
+  if j < 26936 then
+    let w := comboWord 16 0 6 (j-18928)
+    return .noFalse6 (vertex w 0) (vertex w 1) (vertex w 2) (vertex w 3) (vertex w 4) (vertex w 5)
+  if 35744 ≤ j then
+    let u := ruleUnits.getD (j-35744) 0
+    return .unit (vertex u 0) (vertex u 1) (vertex u 2) (decide (4096 ≤ u))
+  let block := endpointBlock j 8 0 120
+  let pair := packedPair.getD block 0
+  let av := pair % 16
+  let bv := pair / 16
+  let a := pointValue av
+  let b := pointValue bv
+  let t := j - pairStarts.getD block 0
+  let n := bv-av-1
+  if t = 0 then return .joined44 a b
+  if t = 1 then return .joined35 a b
+  if t < 2+n then return .end3True a (pointValue (av+1+(t-2))) b
+  let q := t-2-n
+  let cut := 2 * chooseSmall n 2
+  if q < cut then
+    let w := comboWord n (av+1) 2 (q/2)
+    if q % 2 = 0 then return .end4True a (vertex w 0) (vertex w 1) b
+    else return .end4False a (vertex w 0) (vertex w 1) b
+  let w := comboWord n (av+1) 3 (q-cut)
+  return .end5False a (vertex w 0) (vertex w 1) (vertex w 2) b
+
+def originalAtom : W40Atoms.Atom → Nat
+  | .inl (a,b,c) => 560 - chooseSmall (16-a.val) 3 +
+      (chooseSmall (15-a.val) 2 - chooseSmall (16-b.val) 2) + (c.val-b.val-1)
+  | .inr (tag,a,b) => 560+120*(tag.val-1)+(120-chooseSmall (16-a.val) 2)+(b.val-a.val-1)
+def denseAtom (a : W40Atoms.Atom) : Nat :=
+  let k := originalAtom a
+  ((denseGroups.getD (k / 32) 0) >>> (10*(k % 32))) % 1024
+def baseList (i : Nat) : List Nat :=
+  (decodeRule (originalBase i)).clause.map fun l => 2*denseAtom l.1 + (if l.2 then 1 else 0)
+@@LITERALS@@
+
+def literalSplit (tree : Nat) : Nat → Nat → Nat → Nat × Nat
+  | 0, _, x => (0,x)
+  | fuel+1, pos, x =>
+    let v := (tree >>> (8 * pos)) % 256
+    if 128 ≤ v then (v-128,x)
+    else literalSplit tree fuel (pos + 1 + (if x % 2 = 1 then v else 0)) (x >>> 1)
+
+def literalItem (width : Nat) : Nat → Nat → Nat → Nat
+  | 0, x, off =>
+    let y := x >>> width
+    let z := (y-(y &&& (y-1))).log2
+    off + ((((1 <<< z) + (y >>> (z+1)) % (1 <<< z) - 1) <<< width) + x % (1 <<< width))
+  | rank+1, x, off =>
+    let y := x >>> width
+    let z := (y-(y &&& (y-1))).log2
+    let ys := y >>> (z+1)
+    let delta := (((1 <<< z) + ys % (1 <<< z) - 1) <<< width) + x % (1 <<< width)
+    literalItem width rank (ys >>> z) (off+delta+1)
+
+def literalLeaf (depth rank : Nat) : Nat :=
+  let w := litSymbolRead ((literalOffsets.getD depth 0) + rank / 32)
+  literalItem (w % 16) (rank % 32) (w >>> 4) 0
+
+def readLiterals : Nat → Nat → Nat → Nat → Nat → List Nat × Nat
+  | 0, _, _, _, x => ([],x)
+  | fuel+1, depth, code, m, x =>
+    if m = 0 then ([],x)
+    else if literalStarts.getD depth 0 ≤ code ∧ code < literalStops.getD depth 0 then
+      ([literalLeaf depth (code - literalStarts.getD depth 0)],x)
+    else
+      let (n,y) := literalSplit (literalDivides.getD m 0) 9 0 x
+      let (a,z) := readLiterals fuel (depth+1) (2*code) n y
+      let (b,t) := readLiterals fuel (depth+1) (2*code+1) (m-n) z
+      (a ++ b,t)
+
+def learnedList (i : Nat) : List Nat :=
+  let w := litCodeRead i
+  (readLiterals 17 0 0 (w % 64) (w >>> 6)).1
+def litList (i : Nat) : List Nat := if i < 7615 then baseList i else learnedList (i - 7615)
+@@POOLS@@
+def readPool (k : Nat) : Nat → Nat → Nat → List Nat
+  | 0, _, _ => []
+  | n+1, x, off =>
+    if x ≤ 1 then [] else
+    let y := x >>> k
+    let z := (y - (y &&& (y-1))).log2
+    let ys := y >>> (z+1)
+    let d := ((((1 <<< z) + ys % (1 <<< z)) - 1) <<< k) + x % (1 <<< k)
+    let j := off+d
+    j :: readPool k n (ys >>> z) (j+1)
+def poolValues (g : Nat) :=
+  let w := cacheRead g
+  readPool (w % 16) 309 (w >>> 4) 0
+def db (i : Nat) := litList i
+
+def clauseBits (js : List Nat) : Nat := js.foldl W93Rup.mark 0
+def prep (i : Nat) (ids : List Nat) := (ids.filter (· < i)).map fun j => (j, clauseBits (db j))
+
+/-- Try available antecedents. Every returned hint chain is then replayed by W93Rup.run. -/
+def scan (m : Nat) (acc : List Nat) : List (Nat × Nat) → Nat × List Nat × Bool
+  | [] => (m, acc, false)
+  | (j,c) :: rows =>
+    let left := c - (c &&& m)
+    if left = 0 then (m, j :: acc, true)
+    else if left &&& (left - 1) = 0 then
+      let bit := opp left.log2
+      if m.testBit bit then scan m acc rows
+      else scan (W93Rup.mark m bit) (j :: acc) rows
+    else scan m acc rows
+
+def propagate (rows : List (Nat × Nat)) : Nat → Nat → List Nat → List Nat
+  | 0, _, _ => []
+  | n+1, m, acc =>
+    let (m', acc', done) := scan m acc rows
+    if done then acc'.reverse
+    else if m' = m then [] else propagate rows n m' acc'
+
+def hints (i : Nat) : List Nat :=
+  let off := i - 7615
+  let rows := prep i (poolValues (off / 8))
+  propagate rows 80 (clauseBits (db i)) []
