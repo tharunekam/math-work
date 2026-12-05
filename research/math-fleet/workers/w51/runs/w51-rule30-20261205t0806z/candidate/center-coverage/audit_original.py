@@ -1,0 +1,123 @@
+"""Audit the original scoped hosted ZIP against the worker's immutable Git tree."""
+from hashlib import sha1, sha256
+from pathlib import Path
+import argparse
+import json
+import re
+import subprocess
+import tempfile
+import zipfile
+
+p=argparse.ArgumentParser()
+p.add_argument('archive', type=Path)
+p.add_argument('repository', type=Path)
+p.add_argument('commit')
+p.add_argument('digest')
+p.add_argument('run')
+p.add_argument('job')
+p.add_argument('artifact')
+p.add_argument('out',type=Path)
+args=p.parse_args()
+def git(*argv):
+    return subprocess.check_output(['git','-C',str(args.repository),*argv])
+def oid(blob):
+    return sha1(b'blob '+str(len(blob)).encode()+b'\0'+blob).hexdigest()
+assert 'sha256:'+sha256(args.archive.read_bytes()).hexdigest()==args.digest
+git('fetch','--depth=1','--no-write-fetch-head','--filter=blob:none','origin',args.commit)
+scope='research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate'
+objects={}
+for line in git('ls-tree','-r',args.commit,scope).decode().splitlines():
+    header,name=line.split('\t')
+    if name.startswith(tuple(scope+'/'+v+'/' for v in ('gate-language','dense-periods','period11-center','seven-history','western-gap16','center-coverage'))):
+        leaf=Path(name).name
+        if leaf.endswith('.lean'):
+            assert leaf not in objects or objects[leaf][0]==header.split()[2]
+            objects[leaf]=(header.split()[2],name)
+with zipfile.ZipFile(args.archive) as z:
+    assert z.testzip() is None
+    assert len(z.namelist())==len(set(z.namelist()))
+    r=json.loads(z.read('receipt.json'))
+    assert r['source_commit']==args.commit and str(r['run'])==args.run and not r['root_proved']
+    assert r['release_sha256']=='890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'
+    assert '4.33.1' in r['lean'] and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in r['lean']
+    results={}
+    for name,v in r['files'].items():
+        source=z.read(name+'.source.lean')
+        expected,path=objects[name+'.lean']
+        assert oid(source)==expected
+        assert sha256(source).hexdigest()==v['source_sha256']
+        forbidden=re.search(rb'\b(sorry|admit|axiom|sorryAx|native_decide)\b',source)
+        assert forbidden is None
+        audit=z.read('compiled/'+name+'.lean')
+        prefix=source+b'\n'
+        assert audit.startswith(prefix)
+        marks=audit[len(prefix):].decode().splitlines()
+        decls=[l.removeprefix('#print axioms _root_.') for l in marks]
+        assert all(a=='#print axioms _root_.'+b for a,b in zip(marks,decls))
+        assert decls==v['exports'] and len(decls)==len(set(decls)) and decls
+        assert v['command']==['lean','-j1','--json','-o',name+'.olean',name+'.lean']
+        replies={};messages=[];stderr=z.read(name+'.stderr')
+        for row in z.read(name+'.stdout').splitlines():
+            obj=json.loads(row); pos=obj.get('pos',{})
+            if obj.get('severity') in ('error','warning'):messages.append(obj)
+            i=pos.get('line',0)-prefix.count(b'\n')-1
+            if obj.get('severity')!='information' or pos.get('column')!=0 or not 0<=i<len(decls): continue
+            decl=decls[i];data=obj.get('data','')
+            if data==f"'{decl}' does not depend on any axioms":
+                ax=[]
+            else:
+                match=re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]",data,re.S)
+                assert match and match[1]==decl
+                ax=[a.strip() for a in match[2].split(',') if a.strip()]
+            assert decl not in replies
+            replies[decl]=ax
+        assert replies==v['axioms'] and messages==v['diagnostics']
+        blobname='compiled/'+name+'.olean'
+        if blobname in z.namelist():
+            compiled=z.read(blobname)
+            assert compiled and sha256(compiled).hexdigest()==v['olean_sha256']
+        else:
+            assert v['olean_sha256'] is None
+        green=(v['exit']==0 and not stderr and not messages and set(replies)==set(decls)
+               and all(set(ax)<= {'propext','Classical.choice','Quot.sound'} for ax in replies.values())
+               and v['olean_sha256'] is not None)
+        assert green==v['passed']
+        results[name]={'matched_git_source':expected,'path':path,'passed':green,'declarations':len(replies),'exit':v['exit']}
+    assert r['passed']==all(a['passed'] for a in results.values())
+    independent={}
+    tasks=[('center-coverage.json','check_chain.py',[f'W51CoverageData{i}.lean' for i in range(16)]+[f'W51CoverageBlock{i}.lean' for i in range(16)]+['W51CoverageChain.lean'],None),
+           ('minimax.json','check_game.py',['W51DenseOnline.lean','W51DenseSharp.lean'],None),
+           ('reset.json','check_reset.py',['W51DenseReset.lean'],'W51DenseReset.lean'),
+           ('trigger.json','check_trigger.py',['W51DenseReset.lean','W51DenseTrigger.lean'],None),
+           ('seven-history.json','check_history.py',['W51SevenCatalogue.lean'],None),
+           ('sync.json','check_sync.py',['W51NineWitness.lean','W51EasternSynchronization.lean'],None),
+           ('three-data.json','check_witness_data.py',['W51ThreeRows.lean','W51ThreeWitness.lean'],None),
+           ('three-deadline.json','all_columns.py',['W51ThreeWitness.lean'],None),
+           ('three-last-driver.json','check_last_driver.py',[],None),
+           ('black-separated.json','check_separated.py',['W51BlackSeparated.lean','W51BlackBurstWitness.lean'],None)]
+    for filename,script,sources,argument in tasks:
+        if filename not in z.namelist():
+            continue
+        numerical=json.loads(z.read(filename))
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            for name in sources:
+                expected,path=objects[name]
+                raw=git('show',args.commit+':'+path)
+                assert oid(raw)==expected
+                if name[:-5]+'.source.lean' in z.namelist():
+                    assert z.read(name[:-5]+'.source.lean')==raw
+                (folder/name).write_bytes(raw)
+            collection='center-coverage' if script=='check_chain.py' else 'seven-history' if script in ('check_history.py','check_sync.py','check_witness_data.py','all_columns.py','check_last_driver.py') else 'dense-periods'
+            (folder/script).write_bytes(git('show',args.commit+':'+scope+'/'+collection+'/'+script))
+            fresh=json.loads(subprocess.check_output(['python',folder/script,*(['--verify-banks',folder] if script=='all_columns.py' else [] if script=='check_last_driver.py' else ['--verify',folder/argument if argument else folder])]))
+            assert fresh==numerical
+            independent[filename]=fresh
+assert 'center-coverage.json' in independent
+assert 'W51CoverageResult' in results
+record={'run':int(args.run),'job':int(args.job),'artifact':int(args.artifact),'digest':args.digest,'bytes':args.archive.stat().st_size,
+        'source_commit':args.commit,'source_tree':git('rev-parse',args.commit+'^{tree}').decode().strip(),
+        'version':r['lean'],'modules':results,'passed':r['passed'],'root_proved':False,'independent_numerical':independent}
+args.out.write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps({'passed':r['passed'],'clean_modules':sum(a['passed'] for a in results.values()),
+ 'verified_exports':sum(a['declarations'] for a in results.values() if a['passed']),'total':len(results)}))
