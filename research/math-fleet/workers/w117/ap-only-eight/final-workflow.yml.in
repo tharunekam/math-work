@@ -1,0 +1,144 @@
+name: W117 bind the verified AP-only template to 46 original CNF clauses
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-ap-46-final.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  NUMERIC_ID: '@NUMERIC_ID@'
+  NUMERIC_SHA: '@NUMERIC_SHA@'
+  NUMERIC_HEAD: '@NUMERIC_HEAD@'
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      id: ${{ steps.results.outputs.artifact-id }}
+      digest: ${{ steps.results.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/ap-only-eight
+            research/math-fleet/workers/w117/chunk-verification/verified/linked-eight
+            research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2330/lookahead/hitting/eight-proof/ap-only/translated
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: eb59929a717682e790b98f5162093de42a99a7a1
+          path: prior
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/motifs
+      - name: Authenticate the numerical root and reproduce the 1760-clause comparison
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          w117=evidence/research/math-fleet/workers/w117
+          w02=evidence/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2330/lookahead/hitting/eight-proof/ap-only/translated
+          p="$w117/ap-only-eight"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$NUMERIC_ID/zip" > results/numeric-template.zip
+          python3 "$p/restore_numeric.py" results/numeric-template.zip "$NUMERIC_SHA" "$NUMERIC_HEAD" imports > results/verified-numeric.json
+          python3 - <<'PY'
+          import base64, hashlib, io, pathlib, tarfile
+          p=pathlib.Path("prior/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/motifs/unguarded-17-and-semantic124.tgz.b64")
+          raw=base64.b64decode(p.read_bytes())
+          assert hashlib.sha256(raw).hexdigest()=="aecdd2b287e3df8c58a53e5b7b1e6bbdfab093dbdb4917f5283a6ecf616def7b"
+          with tarfile.open(fileobj=io.BytesIO(raw),mode="r:gz") as t:
+              m,=[x for x in t.getmembers() if pathlib.PurePosixPath(x.name).name=="motif-images.json"]
+              pathlib.Path("catalogue.json").write_bytes(t.extractfile(m).read())
+          PY
+          python3 "$p/compare_catalogue.py" "$w02/affine.json" catalogue.json results/placement-comparison.json
+          cmp "$p/placement-comparison.json" results/placement-comparison.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Kernel-check every numeric placement, exact original model binding and 45-clause strengthening
+        run: |
+          set -euo pipefail
+          w117=evidence/research/math-fleet/workers/w117
+          w02=evidence/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2330/lookahead/hitting/eight-proof/ap-only/translated
+          p="$w117/ap-only-eight"
+          src="$w117/chunk-verification/verified/linked-eight"
+          cp "$p/"{APWindow.lean,APTrue.lean,APFromModel.lean,APOnOriginal.lean,APStrengthen.lean,compile_module.py} formal/
+          python3 "$p/placements.py" "$w02/affine.json" formal/APPlacements.lean
+          cp "$src/original/terminal/"{OriginalBridge.olean,KernelBridge.olean} imports/
+          cp "$src/learned/NegativeClause.lean" formal/
+          echo "c1af887febfca8d32cc60ca603e06960e08c4feb303a0950d6fef28f45faa755  $src/original/eight.zip" | sha256sum -c -
+          python3 - "$src/original/eight.zip" <<'PY'
+          import io, pathlib, sys, tarfile, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              name,=[n for n in z.namelist() if n.endswith("/linked-cut-objects.tar.xz")]
+              with tarfile.open(fileobj=io.BytesIO(z.read(name)),mode="r:xz") as t:
+                  pathlib.Path("imports/PureCut.olean").write_bytes(t.extractfile("PureCut.olean").read())
+          PY
+          cd formal
+          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD/../imports:$LEAN_PATH"; python3 compile_module.py APWindow APPlacements APTrue APFromModel NegativeClause APOnOriginal APStrengthen'
+          mkdir -p ../results/checked
+          cp {APWindow,APPlacements,APTrue,APFromModel,NegativeClause,APOnOriginal,APStrengthen}.{lean,olean,log,json} ../results/checked/
+          cp ../derived/lean-version.txt ../results/
+          grep -F "'GreenAPWindow.originalModel_signed_clause' depends on axioms:" APOnOriginal.log
+          grep -F "'GreenAPWindow.original_unsat_of_fresh45' depends on axioms:" APStrengthen.log
+          echo "$GITHUB_SHA" > ../results/binding-head.txt
+          echo "$GITHUB_RUN_ID" > ../results/binding-run.txt
+          (cd ../results && sha256sum numeric-template.zip checked/* > files.sha256)
+      - id: results
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w117-actual-kernel-46-geometric-exclusions
+          path: results/
+  archive:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w117-chunks
+          sparse-checkout: research/math-fleet/workers/w117/ap-only-eight
+      - name: Commit the verified files to W117-chunks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART_ID: ${{ needs.verify.outputs.id }}
+          ART_SHA: ${{ needs.verify.outputs.digest }}
+        run: |
+          set -euo pipefail
+          dest=research/math-fleet/workers/w117/ap-only-eight/verified/final
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ART_ID/zip" > "$RUNNER_TEMP/verified.zip"
+          echo "$ART_SHA  $RUNNER_TEMP/verified.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/verified.zip" -d "$dest"
+          git add -f -- "$dest"
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "W117: archive all 46 AP-only geometric exclusions on the original CNF and the 45-clause model equivalence"
+          for n in 1 2 3; do
+            if git push origin HEAD:refs/heads/research/math-fleet/w117-chunks; then exit 0; fi
+            git fetch origin refs/heads/research/math-fleet/w117-chunks
+            git rebase FETCH_HEAD
+          done
+          exit 1
