@@ -143,19 +143,21 @@ theorem positive_periods_eq_one {A : Side U J} {B : Side V K}
     simp only [xx, yy, rowValue_scale, hpx, hqy]
     ring
   obtain ⟨w, hl, hr'⟩ := (hex _ _).1 hr
+  have bL (h : H) : rowValue A.cut (d h) = 0 ∨ rowValue A.cut (d h) = 1 ∨
+      rowValue A.cut (d h) = -1 := by
+    let g : J ↪ J ⊕ K := ⟨Sum.inl, fun _ _ heq => Sum.inl.inj heq⟩
+    exact side_eval_of_two_term _ g (ht h)
+  have bR (h : H) : rowValue B.cut (e h) = 0 ∨ rowValue B.cut (e h) = 1 ∨
+      rowValue B.cut (e h) = -1 := by
+    let g : K ↪ J ⊕ K := ⟨Sum.inr, fun _ _ heq => Sum.inr.inj heq⟩
+    exact side_eval_of_two_term _ g (ht h)
   constructor
-  · apply period_one_of_combined hp ha (fun h => (generator_relation hex h).1) _ w
-    · rw [hl]
-      simpa only [xx, rowValue_scale, hpx] using (mul_ne_zero hq.ne' hp.ne')
-    · intro h
-      let g : J ↪ J ⊕ K := ⟨Sum.inl, Sum.inl_injective⟩
-      exact side_eval_of_two_term _ g (ht h)
-  · apply period_one_of_combined hq hb (fun h => (generator_relation hex h).2.1) _ w
-    · rw [hr']
-      simpa only [yy, rowValue_scale, hqy] using (mul_ne_zero (neg_ne_zero.mpr hp.ne') hq.ne')
-    · intro h
-      let g : K ↪ J ⊕ K := ⟨Sum.inr, Sum.inr_injective⟩
-      exact side_eval_of_two_term _ g (ht h)
+  · apply period_one_of_combined hp ha (fun h => (generator_relation hex h).1) bL w
+    rw [hl]
+    simpa only [xx, rowValue_scale, hpx] using (mul_ne_zero hq.ne' hp.ne')
+  · apply period_one_of_combined hq hb (fun h => (generator_relation hex h).2.1) bR w
+    rw [hr']
+    simpa only [yy, rowValue_scale, hqy] using (mul_ne_zero (neg_ne_zero.mpr hp.ne') hq.ne')
 
 /-- If the removed side realizes a literal unit on the cut, deleting its
 columns, its private rows, and the cut row retains integral exactness. -/
