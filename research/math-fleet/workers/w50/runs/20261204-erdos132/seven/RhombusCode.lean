@@ -36,7 +36,6 @@ theorem rhombus_chart_metric (o u v w z t : Plane)
       ((sqDist w z-sqDist v z)-(sqDist w t-sqDist v t))^2 = 12*sqDist z t := by
   have hz := (rhombus_chart_moments o u v w z hou hov huv how huw hvw).1
   have ht := (rhombus_chart_moments o u v w t hou hov huv how huw hvw).1
-  dsimp only at hz ht
   have dz : sqDist w z = sqDist o z + sqDist u z + 1 - sqDist v z := by linarith only [hz]
   have dt : sqDist w t = sqDist o t + sqDist u t + 1 - sqDist v t := by linarith only [ht]
   have hp := pair_residual o u v z t
@@ -65,7 +64,13 @@ theorem rhombus_code_table (y a b c d : ℝ) (hy : 3 < y)
       | (exfalso; linarith only [hs,hy])
       | (have h4 : y=4 := by linarith only [hs]
          subst y
-         norm_num at hq ⊢)
+         exfalso
+         norm_num at hq
+         done)
+      | (have h4 : y=4 := by linarith only [hs]
+         subst y
+         norm_num
+         done)
       | (have h6 : y=6 := by linarith only [hs]
          subst y
          norm_num at hq)
@@ -82,7 +87,7 @@ def rhombusNumerator (i j : Fin 6) : ℤ :=
 def rhombusInnerThree (i j : Fin 6) : ℕ :=
   if rhombusNumerator i j = 36 then 1 else 0
 
-/-- Three different extension codes with no edge exceeding squared diameter
+/- Three different extension codes with no edge exceeding squared diameter
 four have exactly five length-three edges outside the anchors. The anchors
 themselves contribute one further edge. Pure finite kernel reduction. -/
 set_option maxRecDepth 10000 in
