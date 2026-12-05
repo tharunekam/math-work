@@ -41,3 +41,5 @@ For an anchor row A∈F, additional information from the graph is retained by co
     μ(F) ≤ min(1,c_R·2⁻ʳ) min(1,c_B·2⁻ᵇ).
 
 This conditional bound can be much smaller than one quarter on graphs with few witnesses at the chosen anchor. Deriving such sparsity at infinitely many actual Ramsey scales is an additional mathematical requirement.
+
+The finite calibration in `check_reflected_bias.mjs` tests every binary family on one through four coordinates and every independent coordinate bias in {1/4,1/2,3/4}. It compares 11,520 eligible nonempty-family/bias pairs using only integer arithmetic. For integer masses P,Q of denominator W=4ⁿ, the square-root bound is checked as W−P−Q≥0 and 4PQ≤(W−P−Q)². For the two-coordinate family containing only the word (1,0), biases (3/4,1/4) give μ=9/16 and ν=1/16. Their square roots sum exactly to one. In this example a bound of one quarter on each individual biased measure would fail.
