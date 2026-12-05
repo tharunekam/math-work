@@ -25,7 +25,7 @@ theorem no_shorter_model {K N L : ℕ} (hK : 0 < K) (hr : IsRecord K N)
   have hp : (0 : ℝ) < (A.card : ℝ)^3 := pow_pos hmc _
   have hl : (L : ℝ) < (N : ℝ) := by exact_mod_cast hL
   have hlt := mul_lt_mul_of_pos_left (add_lt_add_right hl (K : ℝ)) hp
-  exact (not_lt_of_ge hc) hlt
+  exact (not_lt_of_ge hc) (by simpa only [add_comm (K : ℝ)] using hlt)
 
 theorem model_of_preserving {A : Finset ℕ} (f : ℕ → ℕ)
     (keep : ∀ {u v : Multiset ℕ}, TripleIn A u → TripleIn A v →
@@ -110,7 +110,6 @@ theorem markedRigid_of_record {K N : ℕ} (hK : 0 < K) (hr : IsRecord K N)
     constructor
     · by_cases h : x = 1
       · rw [h, h1]
-        omega
       · omega
     · by_cases h : x = N
       · rw [h, hN]
