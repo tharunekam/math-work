@@ -682,17 +682,18 @@ private lemma compositeDivisor {q d : ℕ} (hd : 1 < d) (hlt : d < q)
   rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero hm) with h | h <;> omega
 
 private lemma not_prime_of_w47Residual {q : ℕ} (h : w47Residual q = true) : ¬ q.Prime := by
-  rcases Bool.or_eq_true.mp h with h | h
-  · obtain ⟨h1,hq⟩ := Bool.and_eq_true.mp h
-    have h1' : 1 < w47Gcd q := (nblt_t _ _).mp h1
+  simp only [w47Residual, Bool.or_eq_true, Bool.and_eq_true] at h
+  rcases h with ⟨h1,hq⟩ | ⟨_,h⟩
+  · have h1' : 1 < w47Gcd q := (nblt_t _ _).mp h1
     have hq' : w47Gcd q < q := (nblt_t _ _).mp hq
     intro hprime
     have hd : w47Gcd q ∣ q := Nat.gcd_dvd_left _ _
     rcases (Nat.dvd_prime hprime).mp hd with h | h <;> omega
-  · exact not_prime_of_isCompSlow (Bool.and_eq_true.mp h).2
+  · exact not_prime_of_isCompSlow h
 
 private lemma not_prime_of_isComp {q : ℕ} (h : isComp q = true) : ¬ q.Prime := by
-  rcases Bool.or_eq_true.mp h with hs | hs
+  simp only [isComp, Bool.or_eq_true] at h
+  rcases h with hs | hs
   · simp only [smallComp, Bool.and_eq_true, Bool.or_eq_true, nblt_t, nbeq_t, nmod] at hs
     obtain ⟨hq, h | h | h | h | h⟩ := hs
     · exact compositeDivisor (d := 3) (by decide) (by omega) h
