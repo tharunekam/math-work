@@ -1,0 +1,73 @@
+name: W117 finish final unvisited original shard and test an expanded proof limit
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-last-unvisited-and-cap-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  previous:
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [last-shard-three, expanded-lookahead]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9c13007fb55497dbddeb1ccc9833ff5492b41887
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/hosted_signed_gaps.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/signed_native.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/search.cpp
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/global-primary-1078-and-union-1188.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/global-exact-1745.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/primary1078-pass1/final-cap-controls.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/edge-order/expanded_cap_pilot.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/edge-order/remaining159/complete-source-census.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/edge-order/targets-191.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/edge-order/search.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/edge-order/check.cjs
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/verify_ordinal.py
+      - name: Authenticate the original formula and all 2191 exact historical signed guards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/847b54a4a54febbc231c93c302fc62b76d9af2ba" --jq .content | base64 -d > original.cnf
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/55ec4d35b8e115fd3353a1cdf7dd6318b1e97a7d" --jq .content | base64 -d | gzip -dc > roots.json
+          echo "0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729  original.cnf" | sha256sum -c -
+          echo "31ddc2388f82da684bd318eb6a72f0dea6234ed5b0713b3db427735db9c6a612  roots.json" | sha256sum -c -
+      - name: Check solely the selected current original cases and preserve every complete witness
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ matrix.mode }}
+          PLAN_SHA256: e4911b3b769952d627367d0b09792c1e104f2884437906ea0b4e1cf3eabf996e
+          BASE_SHA256: ae2e6db4a1d54cbfdab16af5d3d65807c266ddca49d067a76a0c2f33366cd727
+          W117_RECOVERY_BASELINE: global-exact-1745.json
+          W117_RECOVERY_BASELINE_SHA256: ae2e6db4a1d54cbfdab16af5d3d65807c266ddca49d067a76a0c2f33366cd727
+          W117_PRIOR_FAILED_JOB: '145748244744'
+          W117_UNVISITED_PLAN: primary1078-pass1/final-cap-controls.json
+          W117_UNVISITED_PLAN_SHA256: e4911b3b769952d627367d0b09792c1e104f2884437906ea0b4e1cf3eabf996e
+        run: |
+          set -euo pipefail
+          code="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          if test "$MODE" = last-shard-three; then
+            python3 "$code/hosted_signed_gaps.py" "$code" "$PWD/original.cnf" "$PWD/roots.json" "$PWD/out" 3 20
+          else
+            python3 "$code/edge-order/expanded_cap_pilot.py" "$code" "$PWD/original.cnf" "$PWD/roots.json" "$PWD/out" 0 38
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-original-${{ matrix.mode }}
+          path: |
+            out/block-*.zip
+            out/complete.json
