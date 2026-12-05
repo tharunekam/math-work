@@ -1,0 +1,64 @@
+name: W128 verify all 90 interval bounds
+on:
+  push:
+    branches: ["research/math-fleet/w128"]
+    paths:
+      - ".github/workflows/w128-exhaustive.yml"
+      - "research/math-fleet/workers/w128/search/upper-v1.cpp"
+      - "research/math-fleet/workers/w128/search/split_search.cpp"
+      - "research/math-fleet/workers/w128/search/join_shards.py"
+      - "research/math-fleet/workers/w128/search/targets.tsv"
+permissions:
+  contents: read
+jobs:
+  enumerate:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w128/search
+          persist-credentials: false
+      - name: Check conditional upper bounds on one disjoint set of right endpoints
+        working-directory: research/math-fleet/workers/w128/search
+        env:
+          SHARD: ${{ matrix.shard }}
+          OMP_NUM_THREADS: 4
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 -fopenmp -march=native split_search.cpp -o search
+          timeout 345m ./search targets.tsv "$SHARD" 8 90 | tee "shard-$SHARD.tsv"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: interval-enumeration-${{ matrix.shard }}
+          path: research/math-fleet/workers/w128/search/shard-*.tsv
+  reconcile:
+    needs: enumerate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w128/search
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: interval-enumeration-*
+          path: inputs
+      - name: Verify complete induction and partition coverage
+        run: |
+          set -euo pipefail
+          d=research/math-fleet/workers/w128/search
+          python "$d/join_shards.py" "$d/targets.tsv" inputs 8 90 > enumeration.json
+          sha256sum "$d"/{upper-v1.cpp,split_search.cpp,targets.tsv,join_shards.py} > source-digests.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: interval-90-complete-enumeration
+          path: |
+            enumeration.json
+            source-digests.txt
