@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Exact two-sided all-N Erdős 30. One root goal remains.",
-  "updated_at": "2026-12-05T10:29:16.233Z",
+  "updated_at": "2026-12-05T10:29:41.121Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -1374,5 +1374,21 @@
       36940,
       36941
     ]
+  },
+  "focused_guard_routing": {
+    "fixture_commit": "0a1f7799be0e1db7e69886a4f466f282ed5c95fe",
+    "commands": "python3 ci/test_scope_routing.py ci/check_research.py .",
+    "cases": 12,
+    "includes": [
+      "aggregate",
+      "dyadic",
+      "published rulers",
+      "finite spectral"
+    ],
+    "injected_faults": [
+      "guard compile failure",
+      "unexpected stdout"
+    ],
+    "lean_compilation": false
   }
 }

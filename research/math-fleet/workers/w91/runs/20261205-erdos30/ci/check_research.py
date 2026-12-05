@@ -228,7 +228,7 @@ if args.guard != 'ResearchGuard':
 ok = True
 save()
 for source, package_root, module in modules:
-    if module == 'ResearchGuard' and not ok:
+    if module == args.guard and not ok:
         continue
     if not compile_source(source, package_root, module):
         ok = False
@@ -251,7 +251,7 @@ def audit_guard(module):
     return set(expected) == found and not unexpected and not extra_output, details
 
 if ok:
-    ok, audit = audit_guard('ResearchGuard')
+    ok, audit = audit_guard(args.guard)
     receipt.update(audit)
 
 for guard_name, receipt_key in [('VerifiedCoreGuard', 'verified_core'), ('VerifiedNextGuard', 'verified_next'), ('VerifiedConstructionGuard', 'verified_construction')]:
