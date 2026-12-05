@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: d6f2179bfcac3d6bcce7345ebf0fd05cec6f227e
+          ref: 894164560801f1988d5c4c0135f5d51a8ea7d967
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
@@ -30,7 +30,7 @@ jobs:
       - name: Stage exact committed sources
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = d6f2179bfcac3d6bcce7345ebf0fd05cec6f227e
+          test "$(git -C research-checkout rev-parse HEAD)" = 894164560801f1988d5c4c0135f5d51a8ea7d967
           mkdir -p packet results
           base=research-checkout/research/math-fleet/workers/w47/runs/a154258
           for module in bit-prefix/ShiftBits bit-prefix/PeriodicMask bit-prefix/BitSieveData bit-prefix/BitData65535 bit-prefix/BitWords1000000 bit-prefix/BitFactors bit-prefix/CorePrefix bit-prefix/CoreMathlib prime-mask/GeometricMask bit-prefix/DivisorBasis bit-prefix/basis/TrialGroup00 bit-prefix/basis/TrialGroup01 bit-prefix/basis/TrialGroup02 bit-prefix/basis/TrialGroup03 bit-prefix/basis/TrialGroup04 bit-prefix/basis/TrialGroup05 bit-prefix/basis/TrialGroup06 bit-prefix/basis/TrialGroup07 bit-prefix/basis/TrialGroup08 bit-prefix/basis/TrialGroup09 bit-prefix/basis/TrialGroup10 bit-prefix/basis/TrialGroup11 bit-prefix/basis/TrialGroup12 bit-prefix/basis/TrialGroup13 bit-prefix/basis/TrialGroup14 bit-prefix/basis/TrialGroup15 bit-prefix/basis/TrialGroup16 bit-prefix/basis/TrialGroup17 bit-prefix/basis/TrialGroup18 bit-prefix/basis/TrialGroup19 bit-prefix/basis/TrialGroup20 bit-prefix/basis/BasisSmall bit-prefix/basis/BasisAggregate bit-prefix/basis/BasisRange00 bit-prefix/basis/BasisRange01 bit-prefix/basis/BasisRange02 bit-prefix/basis/BasisRange03 bit-prefix/basis/BasisRange04 bit-prefix/basis/BasisRange05 bit-prefix/basis/BasisRange06 bit-prefix/basis/BasisRange07 bit-prefix/basis/BasisRange08 bit-prefix/basis/BasisRange09 bit-prefix/basis/BasisRange10 bit-prefix/basis/BasisRange11 bit-prefix/basis/BasisRange12 bit-prefix/basis/BasisRange13 bit-prefix/basis/BasisRange14 bit-prefix/basis/BasisRange15 bit-prefix/basis/BasisRange16 bit-prefix/basis/BasisRange17 bit-prefix/basis/BasisRange18 bit-prefix/basis/BasisRange19 bit-prefix/basis/BasisRange20 bit-prefix/basis/BasisRange21 bit-prefix/basis/BasisRange22 bit-prefix/basis/BasisRange23 bit-prefix/basis/BasisRange24 bit-prefix/basis/BasisRange25 bit-prefix/basis/BasisRange26 bit-prefix/basis/BasisRange27 bit-prefix/basis/BasisRange28 bit-prefix/basis/BasisRange29 bit-prefix/basis/BasisRange30 bit-prefix/basis/BasisRange31 bit-prefix/basis/TrialMillion multiplicity-census/MultiplicityLayers multiplicity-census/MultiplicityPrime multiplicity-census/AscendingShifts multiplicity-census/SixLayers multiplicity-census/Multi65535 multiplicity-census/Multi1000000 multiplicity-census/MultiCore65535 multiplicity-census/MultiCore1000000 multiplicity-census/MultiStandard multiplicity-census/FrontierTest multiplicity-census/FrontierBoxes multiplicity-census/MultiplicityFrontier multiplicity-census/FrontierExceptions multiplicity-census/SharpFrontiers factorial-block/LucasCheck short-intervals/positive-1e14/MaxResidualData short-intervals/positive-1e14/LargestPrimeLucas short-intervals/positive-1e14/SharpPrime short-intervals/FactorialBudget short-intervals/ShortIntervalMatching; do
