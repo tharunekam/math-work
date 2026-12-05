@@ -1,0 +1,105 @@
+name: W29 clean submission branch checker
+on:
+  push:
+    branches: [research/math-fleet/w29]
+    paths:
+      - .github/workflows/w29-clean-submission.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w29'
+    concurrency:
+      group: w29-clean-branch-case-${{ matrix.case }}
+      cancel-in-progress: true
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        case: ["mo-361229.R1.H1","mo-361229.R1"]
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PACKET: research/math-fleet/workers/w29/verification-official-tree
+    steps:
+      - name: Read this exact research source and request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w29/verification-official-tree/
+            /research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate/
+            /research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/engineering/checkout_clean_wave.py
+            /research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/engineering/verify_submission_tree.py
+            /research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/fourteen-file-static-lint.json
+            /research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/clean-submission/wave-1-b85491a4a87d.json
+            /.github/workflows/w29-clean-submission.yml
+      - name: Read the pinned unmodified canonical sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b85491a4a87db3b1ec887ee5b139155145929306
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-361229.lean
+            /proofs/mo-361229*.lean
+            /reductions/mo-361229*.lean
+      - name: Read the pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore and verify the original clean submission branch
+        run: python3 -I evidence/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/engineering/checkout_clean_wave.py evidence/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/clean-submission/wave-1-b85491a4a87d.json checker results/clean-branch.json
+      - name: Install the pinned Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results/bootstrap
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$PACKET/elan-init.sh" | sha256sum --check | tee results/bootstrap/installer-check.log
+          sh "evidence/$PACKET/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee results/bootstrap/installer.log
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee results/bootstrap/toolchain-install.log
+          "$HOME/.elan/bin/elan" --version | tee results/bootstrap/elan-version.log
+      - name: Stage the checksum-pinned selection from this workflow
+        env:
+          SELECTED_MATRIX: '{"checker":"d53b317b0fdf92ca9f3a053f9cd57b4094c57be9","statement_blob":"0ec1853d52ffe5390d61cb3945f2c1a89d3907ef","cases":{"mo-361229.R1.H1":{"target":"proofs/mo-361229.R1.H1.lean","files":{"proofs/mo-361229.R1.H1.lean":{"source":"proofs/mo-361229.R1.H1.lean","sha256":"d7d47f4abcd01836d1a0c0121f23323055198694dc6dc518d5f49f9751760935"},"reductions/mo-361229.R1.lean":{"source":"reductions/mo-361229.R1.lean","sha256":"5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3"}}},"mo-361229.R1":{"target":"reductions/mo-361229.R1.lean","files":{"reductions/mo-361229.R1.lean":{"source":"reductions/mo-361229.R1.lean","sha256":"5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3"}}}}}'
+        run: |
+          active=research/math-fleet/workers/w29/official-check-input
+          mkdir "evidence/$active"
+          cp "evidence/$PACKET/check.py" "evidence/$PACKET/driver.py" "evidence/$active/"
+          printf '%s\n' "$SELECTED_MATRIX" > "evidence/$active/matrix.json"
+          echo "PACKET=$active" >> "$GITHUB_ENV"
+      - name: Run the unmodified upstream checker
+        env:
+          CANDIDATE: ${{ matrix.case }}
+        run: python3 -I "evidence/$PACKET/check.py" "$CANDIDATE"
+      - name: Confirm the checker preserved the clean submission
+        run: |
+          git -C checker diff --exit-code HEAD --
+          git -C checker diff --cached --exit-code HEAD --
+          test -z "$(git -C checker status --porcelain --untracked-files=normal)"
+      - name: Archive original checker result and provenance
+        if: always()
+        run: |
+          cp "evidence/$PACKET/matrix.json" results/matrix.json
+          cp "evidence/$PACKET/check.py" results/candidate-check.py
+          python3 -I "evidence/$PACKET/driver.py" archive --results results --output receipt.zip
+      - name: Save complete receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w29-clean-${{ matrix.case }}-${{ github.sha }}
+          path: receipt.zip
+          if-no-files-found: error
+          retention-days: 30
