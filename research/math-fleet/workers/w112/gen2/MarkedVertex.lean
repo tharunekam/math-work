@@ -121,7 +121,7 @@ theorem three_at_vertex {m p : ℕ} {X : Family m} (v : Fin m) (hp : 2≤p)
 /-- A single absent (n−1)-face at the marked vertex forces at least m−n+1
 missing n-faces there. All counted n-faces are on the original vertex set. -/
 theorem marked_shadow {m n : ℕ} {Y : Family m} {q : Face m} {v : Fin m}
-    (hn : 2≤n) (room : n≤m) (complex : IsComplex Y) (dq : q.card=n-1)
+    (hn : 2≤n) (room : n≤ m) (complex : IsComplex Y) (dq : q.card=n-1)
     (vq : v∈q) (out : q∉Y) : m-n+1≤(missingLink Y n v).card := by
   classical
   let edges := qᶜ.image (fun j => insert j (q.erase v))
@@ -151,7 +151,7 @@ theorem marked_shadow {m n : ℕ} {Y : Family m} {q : Face m} {v : Fin m}
 theorem registered_of_marked_cutoff {m n B : ℕ} {X : Family m} (v : Fin m) (hn : 0<n)
     (hX : IsComplex X) (hd : HasDim X n) (vertices : ∀ j : Fin m,{j}∈X)
     (ha : Acyclic X) (few : (missingLink X n v).card≤B)
-    (range : m≤n+3 ∨ B≤m-n)
+    (range : m≤n+3 ∨ B≤ m-n)
     (obstruction : ∀ Y : Family m,2≤n → Acyclic Y → (∀ r : Face m,r.card=n-1 → r∈Y) →
       Stopping (missing Y n) → (missing Y n).Nonempty → B<(missingLink Y n v).card) :
     ∃ Y : Family m,X⊆Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
@@ -191,7 +191,7 @@ theorem registered_of_marked_cutoff {m n B : ℕ} {X : Family m} (v : Fin m) (hn
         exact ⟨q,hq,vq⟩
     obtain ⟨q,hq,vq⟩ := lift
     obtain ⟨dq,out⟩ := (Finset.mem_filter.mp hq).2
-    have size := marked_shadow (by omega : 2≤n) (by omega : n≤m) hY dq vq out
+    have size := marked_shadow (by omega : 2≤n) (by omega : n≤ m) hY dq vq out
     omega
   refine ⟨Y,grow,hY,dy,ay,?_⟩
   intro e de
