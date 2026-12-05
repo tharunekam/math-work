@@ -1,0 +1,63 @@
+name: W383 controlled four-column upper bound
+on:
+  push:
+    branches: [research/math-fleet/w383]
+    paths:
+      - research/math-fleet/workers/w383/control/*.lean
+      - .github/workflows/w383-rule30-controlled.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w383/control
+      - name: Construct the global 19/48 witness in Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          cp research/math-fleet/workers/w383/control/*.lean receipt/
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fLsS --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          sha256sum "$archive" > receipt/download.sha256
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version | tee receipt/toolchain.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/toolchain.txt
+          git rev-parse HEAD | tee receipt/work-commit.txt
+          for f in HalfLineControl FourUpper; do
+            git rev-parse "HEAD:research/math-fleet/workers/w383/control/$f.lean" | tee "receipt/$f.git-blob"
+            sha256sum "receipt/$f.lean" > "receipt/$f.sha256"
+            echo "cd receipt && LEAN_PATH=. lean -j1 -M 4000 -DwarningAsError=true -o $f.olean $f.lean" > "receipt/$f.command"
+            set +e
+            (cd receipt && LEAN_PATH=. "$lean" -j1 -M 4000 -DwarningAsError=true -o "$f.olean" "$f.lean") > "receipt/$f.log" 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > "receipt/$f.exit"
+            cat "receipt/$f.log"
+            test "$rc" -eq 0
+          done
+          python3 - <<'PY'
+          import pathlib,re
+          for name, count in [('HalfLineControl',2), ('FourUpper',4)]:
+              p=pathlib.Path(f'receipt/{name}.log').read_text()
+              names=re.findall(r"'([^']+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)",p)
+              assert len(names)==count, names
+              assert all(not a or set(a.split(', ')) <= {'Classical.choice','propext','Quot.sound'} for n,a in names), names
+              assert 'error:' not in p and 'warning:' not in p
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w383-four-controlled-${{ github.sha }}
+          path: |
+            receipt/
+            !receipt/*.olean
+          retention-days: 30
