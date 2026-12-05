@@ -5,6 +5,7 @@ name: W51 recurrent spatial observations
     paths:
       - .github/workflows/w51-rule30-spatial.yml
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/dense-periods/*.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/*.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/W51Spatial*.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/W51Phase*.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/W51PhysicalComplexity.lean
@@ -18,11 +19,13 @@ jobs:
     timeout-minutes: 15
     env:
       FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      W51_SCOPED_CHANGES: '1'
       LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 2
           sparse-checkout: ${{ env.FOLDER }}
       - name: Replay both shortest-distance tables and both adversarial certificates
         shell: bash
@@ -32,6 +35,7 @@ jobs:
           python3 "$FOLDER/dense-periods/check_game.py" --verify "$FOLDER/dense-periods" | tee spatial-results/minimax.json
           python3 "$FOLDER/dense-periods/check_reset.py" --verify "$FOLDER/dense-periods/W51DenseReset.lean" | tee spatial-results/reset.json
           python3 "$FOLDER/dense-periods/check_trigger.py" --verify "$FOLDER/dense-periods" | tee spatial-results/trigger.json
+          python3 "$FOLDER/seven-history/check_history.py" --verify "$FOLDER/seven-history" | tee spatial-results/seven-history.json
       - name: Install the pinned Lean release
         shell: bash
         run: |
@@ -44,7 +48,7 @@ jobs:
           rm "$archive"
           echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
       - name: Kernel-check the physical proofs and all prerequisites
-        run: python3 "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/spatial-results" W51DenseResetPhysical W51DensePeriods W51PhaseGrowth
+        run: python3 "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/spatial-results"
       - name: Preserve sources, compiler diagnostics, and receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

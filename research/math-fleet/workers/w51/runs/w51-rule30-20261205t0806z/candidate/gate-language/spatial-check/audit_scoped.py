@@ -28,7 +28,7 @@ scope='research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate'
 objects={}
 for line in git('ls-tree','-r',args.commit,scope).decode().splitlines():
     header,name=line.split('\t')
-    if name.startswith(tuple(scope+'/'+v+'/' for v in ('gate-language','dense-periods','period11-center'))):
+    if name.startswith(tuple(scope+'/'+v+'/' for v in ('gate-language','dense-periods','period11-center','seven-history','western-gap16'))):
         leaf=Path(name).name
         if leaf.endswith('.lean'):
             assert leaf not in objects or objects[leaf][0]==header.split()[2]
@@ -87,7 +87,8 @@ with zipfile.ZipFile(args.archive) as z:
     independent={}
     tasks=[('minimax.json','check_game.py',['W51DenseOnline.lean','W51DenseSharp.lean'],None),
            ('reset.json','check_reset.py',['W51DenseReset.lean'],'W51DenseReset.lean'),
-           ('trigger.json','check_trigger.py',['W51DenseReset.lean','W51DenseTrigger.lean'],None)]
+           ('trigger.json','check_trigger.py',['W51DenseReset.lean','W51DenseTrigger.lean'],None),
+           ('seven-history.json','check_history.py',['W51SevenCatalogue.lean'],None)]
     for filename,script,sources,argument in tasks:
         if filename not in z.namelist():
             continue
@@ -101,7 +102,8 @@ with zipfile.ZipFile(args.archive) as z:
                 if name[:-5]+'.source.lean' in z.namelist():
                     assert z.read(name[:-5]+'.source.lean')==raw
                 (folder/name).write_bytes(raw)
-            (folder/script).write_bytes(git('show',args.commit+':'+scope+'/dense-periods/'+script))
+            collection='seven-history' if script=='check_history.py' else 'dense-periods'
+            (folder/script).write_bytes(git('show',args.commit+':'+scope+'/'+collection+'/'+script))
             fresh=json.loads(subprocess.check_output(['python',folder/script,'--verify',folder/argument if argument else folder]))
             assert fresh==numerical
             independent[filename]=fresh
