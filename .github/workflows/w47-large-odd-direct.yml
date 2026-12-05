@@ -1,0 +1,48 @@
+name: Prove all prime witnesses in the 1,025,000-input four-row progression sweep
+on:
+  push:
+    branches: [verification/w47-fibonacci-rectangle-kernel]
+    paths: ['.github/workflows/w47-large-odd-direct.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [0,205000,410000,615000,820000]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a834169f6c39521518ab60adac83462f6482c560
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep
+      - name: Install the deterministic PARI primality checker
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libpari-dev
+      - name: Check each original witness and save the complete certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = a834169f6c39521518ab60adac83462f6482c560
+          mkdir results
+          dir=research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep
+          node "$dir/verify-least-28.mjs" | tee results/deep-indices.log
+          cc -O3 -Wall -Wextra -Werror "$dir/verify-primes.c" -lpari -o check-primes
+          cc --version > results/compiler
+          dpkg-query -W libpari-dev > results/pari-version
+          node "$dir/search.mjs" ${{ matrix.first }} 205000 results/witnesses.txt | tee results/search.json
+          python3 "$dir/verify-identities.py" ${{ matrix.first }} 205000 results/witnesses.txt | tee results/identities.log
+          ./check-primes results/witnesses.txt 205000 | tee results/primality.log
+          sha256sum results/witnesses.txt > results/witnesses.sha256
+          gzip -9 results/witnesses.txt
+          git rev-parse HEAD > results/source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w47-large-original-odd-${{ matrix.first }}
+          path: results
