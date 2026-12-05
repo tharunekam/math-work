@@ -1,0 +1,50 @@
+name: W128 classify every extremal 26- and 32-position selection
+on:
+  workflow_dispatch:
+  push:
+    branches: ["research/math-fleet/w128"]
+    paths:
+      - ".github/workflows/w128-extrema.yml"
+      - "research/math-fleet/workers/w128/extrema/*.lean"
+      - "research/math-fleet/workers/w128/extrema/generate.py"
+      - "research/math-fleet/workers/w128/extrema/prerequisites.py"
+      - "research/math-fleet/workers/w128/extrema/replay.py"
+permissions:
+  contents: read
+concurrency:
+  group: w128-extremal-classification
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the built-in Lean kernel and every finite classification
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          pin=leanprover/lean4:v4.33.1
+          elan toolchain install "$pin"
+          leanbin="$(ELAN_TOOLCHAIN="$pin" elan which lean)"
+          root="$PWD/research/math-fleet/workers/w128/extrema"
+          export LEAN_PATH="$RUNNER_TEMP/prerequisites"
+          python3 "$root/prerequisites.py" "$LEAN_PATH" --workers 2 --lean "$leanbin"
+          python3 "$root/replay.py" --base --workers 2 --lean "$leanbin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w128-extremal-classification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            research/math-fleet/workers/w128/extrema/check*/receipt.json
+            research/math-fleet/workers/w128/extrema/check*/*.log
+            ${{ runner.temp }}/prerequisites/*.log
