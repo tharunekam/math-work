@@ -1,4 +1,6 @@
 import Mathlib.Analysis.Convex.Hull
+import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+import Mathlib.Data.Real.Basic
 import Mathlib.Combinatorics.SimpleGraph.Star
 
 namespace DurerFleet
