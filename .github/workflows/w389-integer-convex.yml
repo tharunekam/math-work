@@ -1,0 +1,99 @@
+name: Verify the bounded integer model for all convex order types
+on:
+  push:
+    branches: [research/math-fleet/w389]
+    paths: ['research/math-fleet/workers/w389/chains/IntegerConvex.lean', '.github/workflows/w389-integer-convex.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integer:
+    runs-on: macos-15
+    timeout-minutes: 55
+    steps:
+      - name: Read the integer parabolic construction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: patch
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w389/chains
+      - name: Restore Mathlib from the verified four-outcomes environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Authenticate original dependencies and official native compiler
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipt stage
+          test "$(uname -m)" = arm64
+          test "$(git -C patch rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          gh api repos/tharunekam/math-work/actions/artifacts/15957562052/zip > accepted.zip
+          echo '1d446b1fbdec3d0c71938d0cfd2be16c43a0aec076796b0d627e4225cbf610c0  accepted.zip' | shasum -a 256 -c -
+          python3 - <<'PY'
+          import json,hashlib,zipfile,pathlib
+          expected={"E107Geometry":"54adaab5e07afc3148bddf1c5eb27b9e8dbccbad74029028bcd48833f534217d","ChainPoints":"dacd7ffe4ab49831f8857b2bc26b2507256b15d60f44a767656b7724dc41f8cf","JoinedOrientation":"7c96d440a2e1593c5a077f065ef45df96dcf7b4d1b7c14d66761dae4973bd9d6","FourOutcomes":"20fa00d9b182b0f92df7447a8b2c9b6bf230295812cccbebc4224e6d20fda490"}
+          out=pathlib.Path("receipt")
+          with zipfile.ZipFile("accepted.zip") as z:
+              report=json.loads(z.read("results.json"))
+              assert set(report)==set(expected)
+              for name,oid in expected.items():
+                  blob=z.read(name+".olean")
+                  assert report[name]["accepted"] and report[name]["exit"]==0 and not report[name]["diagnostics"]
+                  assert hashlib.sha256(blob).hexdigest()==oid==report[name]["olean_sha256"]
+                  assert hashlib.sha256(z.read(name+".log")).hexdigest()==report[name]["stdout_sha256"]
+                  (out/(name+".olean")).write_bytes(blob)
+          PY
+          cp patch/research/math-fleet/workers/w389/chains/IntegerConvex.lean stage/
+          git -C patch rev-parse HEAD:research/math-fleet/workers/w389/chains/IntegerConvex.lean > receipt/source.git-blob
+          shasum -a 256 stage/IntegerConvex.lean > receipt/source.sha256
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$archive"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 -c -
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee receipt/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/lean-version.txt
+      - name: Check the exact five Lean declarations against the accepted imports
+        run: |
+          set -euo pipefail
+          (cd mathlib && lake exe cache get Mathlib) >receipt/cache.log 2>&1 || { tail -80 receipt/cache.log; exit 1; }
+          export LEAN_PATH="$PWD/receipt:$(cd mathlib && lake env printenv LEAN_PATH)"
+          python3 - <<'PY'
+          import base64,hashlib,json,os,pathlib,re,subprocess
+          root=pathlib.Path.cwd()
+          src=root/"stage/IntegerConvex.lean"
+          obj=root/"receipt/IntegerConvex.olean"
+          cmd=["lean","-j1","-DautoImplicit=false","-DwarningAsError=true","--json","--root="+str(src.parent),"-o",str(obj),str(src)]
+          p=subprocess.run(cmd,cwd=root/"mathlib",capture_output=True,timeout=1000)
+          raw=p.stdout+p.stderr
+          rows=[json.loads(x) for x in raw.splitlines() if x.startswith(b"{")]
+          diags=[r["data"] for r in rows if r.get("severity") in {"error","warning"}]
+          audits={}
+          for r in rows:
+              msg=r.get("data","").strip()
+              m=re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]",msg)
+              if m: audits[m[1]]=[s.strip() for s in m[2].split(",") if s.strip()]
+              m=re.fullmatch(r"'([^']+)' does not depend on any axioms",msg)
+              if m: audits[m[1]]=[]
+          required=re.findall(r"(?m)^#print axioms ([\w.]+)\s*$",src.read_text())
+          accepted=p.returncode==0 and obj.is_file() and not diags and set(audits)==set(required) and len(required)==5 and all(set(v)<={"propext","Classical.choice","Quot.sound"} for v in audits.values())
+          record={"accepted":accepted,"command":cmd,"exit":p.returncode,"source_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"stdout_sha256":hashlib.sha256(raw).hexdigest(),"olean_sha256":hashlib.sha256(obj.read_bytes()).hexdigest() if obj.is_file() else None,"audits":audits,"diagnostics":diags,"source_commit":os.environ["GITHUB_SHA"]}
+          (root/"receipt/IntegerConvex.log").write_bytes(raw)
+          (root/"receipt/integer.json").write_text(json.dumps(record,indent=2)+"\n")
+          print("INTEGER_CONVEX",json.dumps(record),flush=True)
+          print("INTEGER_CONVEX_STDOUT",base64.b64encode(raw).decode(),flush=True)
+          if not accepted:raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-integer-convex-realization-${{ github.run_id }}
+          path: receipt/
+          retention-days: 30
