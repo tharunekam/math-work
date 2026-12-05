@@ -28,8 +28,7 @@ theorem hcInsert_unrecord (s : Finset Cell) (t h : HCGrid) (p : Cell)
     rw [if_pos same,value,recovered]
     change h (c.1,p.2) = h c
     exact congrArg h (Prod.ext rfl same.symm)
-  · change (if c.2 = p.2 then _ else (hcInsert s (t,h) p).2 c) = h c
-    rw [if_neg same]
+  · rw [if_neg same]
     change (if c.2 = p.2 then _ else h c) = h c
     rw [if_neg same]
 
@@ -45,7 +44,7 @@ theorem hcExtract_after_insert (s : Finset Cell) (t h : HCGrid) (p : Cell)
   have head : path.head? = some (hcForwardWalk s (hcFuel s) t p).2 := by
     obtain ⟨tail,eq⟩ := trace.head
     simp [eq]
-  simpa only [hcExtract,pick,head,Option.bind_some,undo,
+  simpa only [hcExtract,pick,head,Option.some_bind,undo,
     hcInsert_unrecord s t h p hp zero]
 
 end TableauFleet
