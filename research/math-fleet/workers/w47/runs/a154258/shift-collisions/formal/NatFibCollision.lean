@@ -13,7 +13,7 @@ theorem fib_eq : ∀ n : Nat, CollisionFacts.fib n=Nat.fib n
   | n+2 => by rw [step, Nat.fib_add_two, fib_eq n, fib_eq (n+1)]
 
 theorem shift_eq (s t : Nat) : shift s t=Nat.fib s + Nat.fib t^2 := by
-  unfold shift sq
+  unfold shift CollisionFacts.sq
   rw [fib_eq, fib_eq, pow_two]
 
 theorem parity_eq (s t : Nat) :
@@ -57,12 +57,12 @@ theorem fixed_prime_at_most_two {p n s t b u c v : Nat} (hs : 2≤s) (ht : 2≤t
 theorem large_a_even {s t : Nat} (hs : s+1=2*t) (ht : 2≤t) :
     (Nat.fib s+Nat.fib t^2)%2=0 ↔ t%3=1 := by
   rw [← shift_eq]
-  exact (CollisionParity.large_a (b := 2*t) (u := t-2) hs rfl (by omega)).2
+  exact (CollisionParity.large_a (b := 2*t) (u := t-2) hs rfl (Nat.sub_add_cancel ht)).2
 
 theorem large_b_even {s t : Nat} (hs : s+3=2*t) (ht : 2≤t) (res : t%3=1) :
     (Nat.fib s+Nat.fib t^2)%2=0 := by
   rw [← shift_eq]
-  exact (CollisionParity.large_b (b := 2*t-1) (u := t-2) hs (by omega) (by omega)).2 res
+  exact (CollisionParity.large_b (b := 2*t-1) (u := t-2) hs (by omega) (Nat.sub_add_cancel ht)).2 res
 
 #print axioms large_a_even
 #print axioms large_b_even

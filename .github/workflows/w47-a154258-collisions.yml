@@ -46,7 +46,9 @@ jobs:
           path: evidence
           persist-credentials: false
           sparse-checkout: |
-            research/math-fleet/workers/w47/runs/a154258/shift-collisions/formal
+            research/math-fleet/workers/w47/runs/a154258/fifty-shifts
+            research/math-fleet/workers/w47/runs/a154258/square-progression
+            research/math-fleet/workers/w47/runs/a154258/shift-collisions
             research/math-fleet/workers/w47/runs/a154258/odd-index-gaps
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -54,7 +56,7 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Check the seven modules with the pinned toolchain
+      - name: Check the classification and both progressions with Mathlib
         working-directory: formal
         run: |
           set -euo pipefail
@@ -62,11 +64,11 @@ jobs:
           sudo apt-get install -y elan
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           elan toolchain install "$(cat lean-toolchain)"
-          lake exe cache get Mathlib.Data.Nat.Fib.Basic
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.Prime.Defs
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           root="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
           result=0
-          lake env bash "$root/shift-collisions/formal/check.sh" "$root" > "$RUNNER_TEMP/check.log" 2>&1 || result=$?
+          lake env bash "$root/shift-collisions/formal/check-progressions.sh" "$root" mathlib > "$RUNNER_TEMP/check.log" 2>&1 || result=$?
           echo '~~~text' >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/check.log" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "checker_exit=$result" | tee -a "$GITHUB_STEP_SUMMARY"

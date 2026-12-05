@@ -12,6 +12,9 @@ sources=(fifty-shifts/FiftyBase square-progression/SquarePeriod shift-collisions
   shift-collisions/formal/CollisionClassification shift-collisions/formal/CollisionBoundary
   shift-collisions/formal/CollisionMultiplicity shift-collisions/formal/CollisionParity
   shift-collisions/formal/CollisionProgressions)
+if [[ ${2:-core} = mathlib ]]; then
+  sources+=(shift-collisions/formal/NatFibCollision shift-collisions/formal/NatFibProgressions)
+fi
 for source in "${sources[@]}"; do
   module=${source##*/}
   cp "$proof_root/$source.lean" "$module.lean"
