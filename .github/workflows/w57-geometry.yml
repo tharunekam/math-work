@@ -22,6 +22,7 @@ jobs:
       UPSTREAM: 08673a086d873c7356819d670227d6bc3c7516d8
       REDUCTION_BLOB: bd10bfd35a73fa84067a2b5a98cc4164dc0570df
       REDUCTION_SHA256: 7d08a62b386703402ddcb543812589ef0195a9272b1764fa71f4b07e07e852bd
+      PRIOR: 6ac62e9246e8433fd5cec887b956282201c992be
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
       LEAN_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
@@ -43,6 +44,15 @@ jobs:
           repository: google-deepmind/formal-conjectures
           ref: ${{ env.FORMAL }}
           path: formal
+          persist-credentials: false
+
+      - name: Check out the attributed prior proof of Stewart's separating cut
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: factory-ahmet-demirbas/erdos99-reduction
+          ref: ${{ env.PRIOR }}
+          path: prior
+          sparse-checkout: SRC/SkeletonChain
           persist-credentials: false
 
       - name: Restore pinned Lean and Mathlib and compile the source statement module
@@ -120,6 +130,18 @@ jobs:
             lean --root=. -o "$reduction.olean" "$reduction.lean"
             leanchecker OMAReductions.R_Erdos99_erdos_99_R2
           ) 2>&1 | tee "$out/canonical-reduction.log"
+          (
+            set -euxo pipefail
+            prior="$GITHUB_WORKSPACE/prior"
+            test "$(git -C "$prior" rev-parse HEAD)" = "$PRIOR"
+            mkdir -p SkeletonChain
+            for module in Interface ContactMinimal StrictStress SkeletonRelease SkeletonEHyp; do
+              cp "$prior/SRC/SkeletonChain/$module.lean" "SkeletonChain/$module.lean"
+              sha256sum "SkeletonChain/$module.lean" >> "$out/prior-sources.sha256"
+              lean --root=. -o "SkeletonChain/$module.olean" "SkeletonChain/$module.lean"
+              leanchecker "SkeletonChain.$module"
+            done
+          ) 2>&1 | tee "$out/prior-release.log"
           cat > AxiomAudit.template <<'LEAN'
           import Lean
           import HELPER_MODULE
@@ -176,7 +198,7 @@ jobs:
               "evidence_commit": os.environ["GITHUB_SHA"], "formal_commit": os.environ["FORMAL"],
               "mathlib_commit": os.environ["MATHLIB"], "lean_version": (out / "lean-version.txt").read_text().strip(),
               "canonical_commit": os.environ["UPSTREAM"], "reduction_blob": os.environ["REDUCTION_BLOB"],
-              "reduction_sha256": os.environ["REDUCTION_SHA256"], "source_sha256": digests, "run_id": os.environ["GITHUB_RUN_ID"],
+              "reduction_sha256": os.environ["REDUCTION_SHA256"], "prior_release_commit": os.environ["PRIOR"], "source_sha256": digests, "run_id": os.environ["GITHUB_RUN_ID"],
               "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
               "axiom_allowlist": ["propext", "Classical.choice", "Quot.sound"],
           }
