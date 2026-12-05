@@ -15,7 +15,16 @@ export function decls(source){
 
 export function direct(sources, parse, options={}) {
  const all=new Map(),byName=new Map();
- for(const s of sources)for(const d of parse(s))if(!all.has(d.key)){all.set(d.key,d);if(!byName.has(d.name))byName.set(d.name,[]);byName.get(d.name).push(d);}
+ for(const source of sources)for(const d of parse(source)){
+  const previous=all.get(d.key);
+  if(previous){
+   if(previous.ctx!==d.ctx||previous.body!==d.body)throw Error('inconsistent donor declaration '+d.key);
+   continue;
+  }
+  all.set(d.key,d);
+  if(!byName.has(d.name))byName.set(d.name,[]);
+  byName.get(d.name).push(d);
+ }
  const retained=new Map(),roots=['W844T4.endpoint','W844T5.endpoint','W844T6.endpoint','W844Large3.endpoint','W844Large4.endpoint','H2SegT.inst_surv','H1P2E.inst_lv'];
  for(const d of all.values())if(d.name.startsWith('inst_')||/^(?:structure|class|inductive)\s/.test(d.body))roots.push(d.key);
  const q=roots.map(k=>all.get(k));function identifierTokens(s){return s.match(/[\p{L}_][\p{L}\p{N}_'!?]*/gu)||[];}
