@@ -1,0 +1,25 @@
+name: Check the signed W241 release and its exact prerequisite on canonical Git
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths: ['.github/workflows/w241-canonical-release.yml', 'research/math-fleet/workers/w241/publication/release/canonical_presence.py']
+permissions:
+  contents: read
+jobs:
+  canonical:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/publication/release
+            research/math-fleet/workers/w241/next-census
+      - run: python3 research/math-fleet/workers/w241/publication/release/canonical_presence.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w241-canonical-release-${{ github.sha }}
+          path: verified/
+          if-no-files-found: error
+          retention-days: 30
