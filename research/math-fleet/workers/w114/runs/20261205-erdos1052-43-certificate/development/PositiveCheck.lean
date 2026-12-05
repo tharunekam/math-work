@@ -21,7 +21,7 @@ abbrev Child := ℕ × ℕ × ℕ × List ℕ
 def childState (t : Child) : State :=
   ⟨t.1, t.2.1, t.2.2.1, t.2.2.2.toFinset⟩
 
-private def lookupNum : List ℕ → List ℕ → ℕ → ℕ
+def lookupNum : List ℕ → List ℕ → ℕ → ℕ
   | x :: xs, n :: ns, f => if x = f then n else lookupNum xs ns f
   | _, _, _ => 0
 
@@ -32,7 +32,7 @@ def rate (p : Prices) : ℚ := (p.rateNum : ℚ) / p.denominator
 
 private abbrev comp := ZeroThree.compositeTest
 
-private def CheckedBounds (b c D : ℕ) (xs : List ℕ) (p : Prices) : Prop :=
+def CheckedBounds (b c D : ℕ) (xs : List ℕ) (p : Prices) : Prop :=
   let X := xs.toFinset
   let z := p.cutoff
   let H := p.horizon
@@ -86,7 +86,7 @@ private theorem seen_sound {y c D : ℕ} {xs : List ℕ} {U : Finset ℕ} {cs : 
   change State.mk t.1 t.2.1 t.2.2.1 t.2.2.2.toFinset = _
   rw [hb, hc, hD, hf]
 
-private def CheckedEdges (b c D : ℕ) (xs : List ℕ) (z : ℕ) (cs : List Child) : Prop :=
+def CheckedEdges (b c D : ℕ) (xs : List ℕ) (z : ℕ) (cs : List Child) : Prop :=
   ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U ∈ smallSubsets (z+1) xs,
     let y := candidate k j U
     1 ≤ k.val → b < y → y < z → y ∉ ({23,137,547}:Finset ℕ) →
