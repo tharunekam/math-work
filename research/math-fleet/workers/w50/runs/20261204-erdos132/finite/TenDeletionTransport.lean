@@ -48,8 +48,8 @@ def splitEdges (m : Colour) (f : Vertex → Colour) (i : Vertex) (r : Colour) :
   invFun
     | .inl ⟨⟨a,b⟩,ab,ha,hb,h⟩ =>
       ⟨(a,b), ab, by simpa only [replaced_label, replaced, if_neg ha, if_neg hb] using h⟩
-    | .inr (.inl ⟨b,hb,h⟩) => ⟨(i,b), hb.symm, by simpa only [replaced_label,replaced,if_pos rfl] using h⟩
-    | .inr (.inr ⟨a,ha,h⟩) => ⟨(a,i), ha, by simpa only [replaced_label,replaced,if_neg ha,if_pos rfl] using h⟩
+    | .inr (.inl ⟨b,hb,h⟩) => ⟨(i,b), hb.symm, by simpa [replaced_label, replaced] using h⟩
+    | .inr (.inr ⟨a,ha,h⟩) => ⟨(a,i), ha, by simpa [replaced_label, replaced, ha] using h⟩
   left_inv := by
     rintro ⟨⟨a,b⟩,ab,h⟩
     by_cases ha : a = i <;> by_cases hb : b = i <;> subst_vars <;> simp_all
