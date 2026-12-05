@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: w160-nine-complete
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -79,11 +79,14 @@ jobs:
           cd formal
           mkdir -p W160
           while IFS='|' read -r module deps; do
+            input="$base/$module.lean"
+            if ! test -f "$input"; then input="$base/../$module.lean"; fi
             {
               printf 'import Mathlib\n'
               for dep in $deps; do printf 'import W160.%s\n' "$dep"; done
-              awk '$1 != "import"' "$base/$module.lean"
+              awk '$1 != "import"' "$input"
               if test "$module" = NineVertex; then printf '\n#print axioms W160NineRouting.nine_vertex_sparse_half\n'; fi
+              if test "$module" = NineFoldTable; then printf '\n#print axioms W160NineFold.Table.sparse_mask_of_table_entry\n'; fi
             } >"W160/$module.lean"
             echo "lake env lean -o W160/$module.olean W160/$module.lean" >>"$output/commands.txt"
             rc=0
@@ -107,8 +110,16 @@ jobs:
           RouterLeaves|RouterContexts RouterDuals
           RouterNodes|RouterLeaves
           NineVertex|RouterNodes
+          W160Mask|
+          RobustHalf|
+          Vega16Band|RobustHalf W160Mask
+          CoreCircle|Vega16Band
+          DefectTransfer|CoreCircle
+          NineFold|DefectTransfer NineVertex
+          NineFoldTable|NineFold
           MODULES
           grep -F "'W160NineRouting.nine_vertex_sparse_half' depends on axioms:" "$output/NineVertex.stdout"
+          grep -F "'W160NineFold.Table.sparse_mask_of_table_entry' depends on axioms:" "$output/NineFoldTable.stdout"
       - name: Upload the exact check and command output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
