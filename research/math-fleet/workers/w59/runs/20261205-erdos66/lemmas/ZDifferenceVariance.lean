@@ -56,7 +56,9 @@ theorem difference_variance_exact (a : G → ℝ) (μ offAverage : ℝ)
   classical
   let s := (univ : Finset G).erase 0
   let v := (Fintype.card G : ℝ)
-  have hv : (1 : ℝ) < v := by exact_mod_cast size
+  have hv : (1 : ℝ) < v := by
+    change (1 : ℝ) < (Fintype.card G : ℝ)
+    exact_mod_cast size
   have hv1 : v-1 ≠ 0 := by linarith
   have hcard : (s.card : ℝ) = v-1 := by
     have hi : insert (0 : G) s = univ := by simp [s]
@@ -65,7 +67,9 @@ theorem difference_variance_exact (a : G → ℝ) (μ offAverage : ℝ)
       calc
         _ = (insert (0 : G) s).card := by simp [h0]
         _ = _ := by rw [hi, Finset.card_univ]
-    have hr : (s.card : ℝ) + 1 = v := by exact_mod_cast hn
+    have hr : (s.card : ℝ) + 1 = v := by
+      change (s.card : ℝ) + 1 = (Fintype.card G : ℝ)
+      exact_mod_cast hn
     linarith
   have split := sum_split_zero (gapWeight a)
   change _ = gapWeight a 0 + ∑ h ∈ s, gapWeight a h at split
@@ -136,6 +140,7 @@ def setWeight (A : Finset G) (x : G) : ℝ := by
   classical
   exact if x ∈ A then 1 else 0
 
+omit [AddCommGroup G] in
 private theorem setWeight_total (A : Finset G) :
     (∑ x : G, setWeight A x) = (A.card : ℝ) := by
   classical
@@ -167,7 +172,9 @@ theorem set_difference_variance (A : Finset G) (size : 1 < Fintype.card G) :
   let k : ℝ := A.card
   let μ := k^2/v
   let offAverage := k*(k-1)/(v-1)
-  have hv : (1 : ℝ) < v := by exact_mod_cast size
+  have hv : (1 : ℝ) < v := by
+    change (1 : ℝ) < (Fintype.card G : ℝ)
+    exact_mod_cast size
   have hv0 : v ≠ 0 := by linarith
   have hv1 : v-1 ≠ 0 := by linarith
   have hm : v*μ = (∑ x : G, setWeight A x)^2 := by
