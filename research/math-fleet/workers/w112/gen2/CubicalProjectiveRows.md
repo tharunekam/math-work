@@ -38,3 +38,43 @@ The six-vertex bound is sharp among genuine simplicial RP² targets when any num
 For a fixed positive number a of integral top chains on an n-vertex triangulation of RP², require combined absolute boundary at most one at every physical edge. For a=1 a common zero is guaranteed at every size. Indeed a nonzero scalar cannot change sign in a unit integer step without becoming zero; its signs would orient the surface. For a=2 a common zero is guaranteed through n=8 by the angular argument, since each physical degree is at most n−1≤7. For a≥3 the guarantee holds at n=6 by the twelve-square lower bound. These cutoffs are exact.
 
 The simultaneous-check source at 577e415e16150599916e53d66a55b8ba7be157b6:research/math-fleet/workers/w112/gen2/SevenVertexJointVariation.py includes both the seven-vertex three-chain witness and a nine-vertex two-chain witness. For the latter take a four-rectangle Möbius band, each rectangle triangulated by one diagonal, on the eight boundary vertices. Cap its boundary polygon with a ninth vertex. In a coherent local strip orientation assign the two triangles of the i-th rectangle, i=0,1,2,3, the successive vectors (1,0), (1,1), (0,1), (−1,1). The Möbius identification reverses the orientation across the seam. On the fan assign the eight values following the corresponding full eight-step antipodal square perimeter, with orientation signs chosen to agree across the band boundary. The explicit independently evaluated oriented-facet table has 16 nonzero vectors. At 12 edges its joint variation is one, and at the other 12 edges it is zero. A stellar subdivision of an arbitrary triangle propagates the old oriented coefficient vector coherently to all three new triangles. Every internal boundary cancels, the old edge coefficients are preserved, and all newly assigned vectors stay nonzero. This gives witnesses on every larger vertex count. Append zero coordinate chains to the seven-vertex one for every a≥3. Hence this classifies the universal joint-zero guarantee in both parameters.
+
+
+## Per-column absolute boundary budgets on the six-vertex target
+
+There is also an exact small-case test using individual total absolute boundary budgets. Replacing each coefficient by its sign, zero included, preserves its support and weakly decreases the norm of its physical boundary. This follows from the odd one-Lipschitz map ℤ→{−1,0,1} at each signed incidence. Consequently the exact minimum cost for each of 1024 facet supports is found by a 3^10 enumeration. In order of support size 0 through 10, the smallest costs are (0,3,4,5,6,5,6,7,6,7,6). The only supports of size five with budget at most five are the six vertex stars. In particular any two chains of boundary costs at most five have a common zero, and up to nine chains each of cost at most three do as well.
+
+For selected odd columns first remove their signed unit layers, as in FrustrationTwo.md. Count the resulting nonzero residual chain budgets a,b,c for limits three, four and five respectively. With no other residuals, the budgets allow a family whose supports cover every triangle exactly when (a,b,c) dominates one of these minimal triples componentwise:
+(0,0,3), (0,1,2), (0,3,1), (0,5,0), (1,2,1), (2,0,2), (2,4,0), (3,1,1), (4,3,0), (5,0,1), (6,2,0), (8,1,0), (10,0,0).
+A chain of cost below three vanishes. A budget of six on even one chain already allows full support. The latter coverage statements characterize what the norm budgets alone force, without asserting that every extremal family comes from an acyclic upper sheet.
+
+A self-contained reproduction uses the increasing orientations on the indicated triangles:
+```python
+from collections import defaultdict
+from itertools import product
+
+tri = ["123","124","135","146","156","236","245","256","345","346"]
+edges = defaultdict(list)
+for i,t in enumerate(tri):
+    for j in range(3):
+        edges[t[:j] + t[j+1:]].append((i, (-1)**j))
+cost = [100]*1024
+for v in product((-1,0,1), repeat=10):
+    mask = sum(1<<i for i,x in enumerate(v) if x)
+    norm = sum(abs(sum(s*v[i] for i,s in incid)) for incid in edges.values())
+    cost[mask] = min(cost[mask], norm)
+profile = [min(cost[m] for m in range(1024) if m.bit_count()==n) for n in range(11)]
+assert profile == [0,3,4,5,6,5,6,7,6,7,6]
+families = [[m for m in range(1024) if cost[m]<=budget] for budget in (3,4,5)]
+minimal = []
+for a,b,c in product(range(11),range(6),range(4)):
+    if any(i<=a and j<=b and k<=c for i,j,k in minimal):
+        continue
+    masks = {0}
+    for count,family in zip((a,b,c),families):
+        for _ in range(count):
+            masks = {u|v for u in masks for v in family}
+    if 1023 in masks:
+        minimal.append((a,b,c))
+print(profile, minimal)
+```
