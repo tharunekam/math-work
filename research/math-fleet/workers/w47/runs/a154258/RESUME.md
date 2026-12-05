@@ -1,5 +1,11 @@
 # A154258 research checkpoint
 
+## December 5, 17:29 UTC
+
+Every integer from 5 through 2,000,000,000,000 now has a numerically verified representation. All ten second-trillion jobs and the independent endpoint preflight passed. The joint receipt e29e360a checks 400 parity records against all 200 consecutive five-billion-input intervals. It binds the solver blob and the first-trillion receipt. The Lean-verified interval remains 5 through 1,000,000. The unrestricted theorem is open. Independently reproduced multiplicity histograms through 100,000,000 are in 09111de6.
+
+Math-work publisher PR #324 merged at c6b34b18 and repairs the W116 inventory HTTP 502 fallback. The five verified files still await official delivery. The publisher's catalog-input comparison has identified 26 unrelated metadata changes, and its narrower comparison is being tested.
+
 ## December 5, 17:10 UTC
 
 W251's twice-verified source was filed in the official signed queue as [receipt 43838](https://www.lefttosolve.com/r/43838), envelope 59eae2e4a402dd374da563a9. The signed source, manifest and ledger verification are bound at ce5553d9. This supersedes the ready-to-post W251 fork bundle; no duplicate GitHub PR is due. The W116 publisher selection and W241's signed prerequisite are being rechecked. The prior A349661 shorter proof and its main tracking PR #336 are merged.
