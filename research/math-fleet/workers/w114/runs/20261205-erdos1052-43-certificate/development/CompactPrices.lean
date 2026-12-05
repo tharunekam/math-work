@@ -64,7 +64,7 @@ private def extremeIndex (largest : Bool) : List ℕ → ℕ → ℕ → Option 
 
 private def increaseAt (amount : ℕ) : ℕ → List ℕ → List ℕ
   | _, [] => []
-  | 0, x::xs => x+amount :: xs
+  | 0, x::xs => (x+amount) :: xs
   | i+1, x::xs => x :: increaseAt amount i xs
 
 private structure Pending where
