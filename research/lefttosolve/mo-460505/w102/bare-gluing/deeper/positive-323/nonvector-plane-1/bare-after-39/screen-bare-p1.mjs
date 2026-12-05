@@ -7,7 +7,7 @@ import {translatedFragmentScreen} from '../conditional-39/native-host-check/mark
 const study='research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323';
 const read=p=>JSON.parse(readFileSync(p));
 const hash=b=>createHash('sha256').update(b).digest('hex');
-export function propagatePoint(optional,mandatory,flags,absolute,initial,glue,A) {
+export function propagatePoint(optional,mandatory,flags,absolute,initial,glue,A,permitPeriod=null) {
   const N=2187, allowed=new Uint8Array(N),inside=new Uint8Array(N),state=new Int16Array(N).fill(-1),long=new Uint8Array(N);
   for(let i=0;i<N;i++)allowed[i]=flags[i]!==2;
   for(const [d,t] of initial){state[d]=t;if(t){long[d]=1;long[A.rep[t]]=1;}}
@@ -51,7 +51,7 @@ export function propagatePoint(optional,mandatory,flags,absolute,initial,glue,A)
    for(const [d,top]of overlaps){
     if(end||top.length<3)continue;
     const [x,y,z]=top,e=A.axis(x,y),t=A.plus(x,A.plus(y,z)),line=top.length===3&&legal(e,t);
-    let periodic=legal(d,0)&&(!period.size||period.has(d));
+    let periodic=(!permitPeriod||permitPeriod(d,points))&&legal(d,0)&&(!period.size||period.has(d));
     const ext=new Set(points);
     if(periodic){for(const p of points){ext.add(A.plus(p,d));ext.add(A.minus(p,d));}periodic=ext.size<=27&&[...ext].every(p=>allowed[p]);}
     if(!line&&!periodic){end=['distinct-translates',d,top];break;}
