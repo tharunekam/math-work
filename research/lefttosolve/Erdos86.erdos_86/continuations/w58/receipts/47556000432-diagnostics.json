@@ -1,0 +1,61 @@
+{
+  "observed_at": "2026-12-05T23:17:00Z",
+  "run_id": 47556000432,
+  "job_id": 145786255385,
+  "verification_commit": "5103f2cc061d5b6e5cff908160857daa1782b9fb",
+  "conclusion": "failure",
+  "failure_class": "Lean source elaboration errors in four prerequisite modules",
+  "raw_log_blob": "882e55d30816b908b727aea3080dedb18cf38ca9",
+  "raw_log_path": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/47556000432-job.log",
+  "artifact": {
+    "id": 15957916674,
+    "size_bytes": 28008,
+    "sha256": "ca8b4d8592254aa0877a1e0bd56077483716f8d9b3105295d75759403810c5e9",
+    "members_read": false
+  },
+  "diagnosed_sources": [
+    {
+      "name": "FoldedDrift",
+      "before": "d7b27d9f7400652a49cf1bf972bb016e44549ef2",
+      "after": "74cbca7f8c47d6e1e95419822e87bf903933ad06",
+      "diagnostic": "Nested absolute-value delimiters lexed as Boolean || at line49.",
+      "repair": "Use explicit outer abs for w+|x| and w−|x|."
+    },
+    {
+      "name": "SinkOutmap",
+      "before": "3a965fbfea9ededa4d307143434bc584f4989d9d",
+      "after": "219961ce86fda056d59a838c582c1b542977f21e",
+      "diagnostic": "Unused section instances at lines36 and50 became errors under warningAsError.",
+      "repair": "Omit DecidableEq for bijective_of_separates and Fintype for separates_face."
+    },
+    {
+      "name": "FoldedIntegerWalk",
+      "before": "35fb043b60bb5c47c4ccc1177094109b6418014a",
+      "diagnostic": "Four unsolved omega branches at line47.",
+      "repair_owner": "/root/review",
+      "status": "active repair"
+    },
+    {
+      "name": "WeightedFoldedWalk",
+      "before": "d486ed6ae90dad4d50d0d5626023c5829b60748c",
+      "diagnostic": "Four linarith branches at line51 and eight at line59.",
+      "repair_owner": "/root/review",
+      "status": "active repair"
+    }
+  ],
+  "downstream_status": "Fifteen importing modules failed from missing prerequisite oleans. They require the corrected pinned recheck.",
+  "axiom_status": "Failed elaborations inserted sorryAx into several reported declarations. Those outputs are rejected and certify no theorem.",
+  "corrected_kernel_status": "pending",
+  "root_verified": false,
+  "root_remaining_sorry": 1,
+  "standalone_run": {
+    "id": 47554160887,
+    "job_id": 145780446142,
+    "verification_commit": "58d2809ac71a52299449eefdff6483f0725945ca",
+    "conclusion": "failure",
+    "last_steps": "compile in_progress, artifact upload pending",
+    "logs": "404 BlobNotFound at23:13:54Z",
+    "artifacts": [],
+    "failure_class": "UNKNOWN; no terminal log available"
+  }
+}

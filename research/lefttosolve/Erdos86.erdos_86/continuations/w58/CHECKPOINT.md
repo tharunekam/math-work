@@ -2,9 +2,13 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
-## Active progress, December 5 at 23:02 UTC
+## Active progress, December 5 at 23:17 UTC
 
-Worker token remains `w58-audit-20261205t2141z-edge-moments`. Official generation-six heartbeat `b1022e43f33a2fcec1b60a3ba5a543b9f2c4cc7d` is live through December 6 at 00:17:20 UTC.
+Worker token remains `w58-audit-20261205t2141z-edge-moments`. Official generation-six heartbeat `e41f93f182a88ff4821822b98d84c556f37cd271` is live through December 6 at 00:33:00 UTC.
+
+Weighted construction run `47556000432` failed in four prerequisite modules. The nested absolute-value syntax in FoldedDrift and the two unused section instances in SinkOutmap are corrected in this checkpoint. Independent repair of FoldedIntegerWalk and WeightedFoldedWalk is active. All affected theorem outputs containing `sorryAx` are rejected. The raw job log and exact diagnosis are archived in `receipts/47556000432-job.log` and `receipts/47556000432-diagnostics.json`.
+
+Standalone-helper run `47554160887` also ended with failure. Its log endpoint returned `404 BlobNotFound`, and its artifact list is empty. The failure class remains unknown pending a terminal log or a safe retry.
 
 Integrated run `47554165774` returned three concrete Lean elaboration failures in RowReplacementEdges, ReplacementVacancies and CanonicalPairPadding. All three fixes are staged at `90b3c7a7b8762269ff74d2409224aa044c9c2627`, with pinned recheck `47578704337` queued. The complete decoded job log and the exact diagnostics are archived in `receipts/47554165774-job.log` and `receipts/47554165774-diagnostics.json`. The artifact archive identity is recorded. Its per-file exit-status members still await checksum-verified extraction by the new dedicated runner.
 
