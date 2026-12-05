@@ -41,6 +41,8 @@ function recoverCoordinates(width, height, schedule) {
   return [found ? placements : null, nodes];
 }
 
+let lastWidthTables = null;
+
 // A two-board search uses a horizontal barrier halfway up the enclosing rectangle.
 // Reflections within the squares make the largest rectangle vertical. Board interchange
 // puts this domino in the first square. Its coordinates remain unrestricted.
@@ -114,8 +116,16 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     return table;
   }
 
-  const widthLow = widthTable(labels.slice(0, half), false);
-  const widthHigh = widthTable(labels.slice(half), true);
+  const tableKey = width + "/" + tileKind + "/" + mask;
+  if (lastWidthTables?.key !== tableKey) {
+    lastWidthTables = {
+      key: tableKey,
+      low: widthTable(labels.slice(0, half), false),
+      high: widthTable(labels.slice(half), true)
+    };
+  }
+  const widthLow = lastWidthTables.low;
+  const widthHigh = lastWidthTables.high;
   function canFillWidth(remaining, gap) {
     const low = remaining & lowerMask;
     const high = Math.floor(remaining / lowerRadix);
