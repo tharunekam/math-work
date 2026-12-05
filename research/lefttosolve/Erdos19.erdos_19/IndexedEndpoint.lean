@@ -21,7 +21,7 @@ theorem strict_leader_bound {n r k : ℕ} (L : Fin k → Finset (Fin n))
   classical
   by_contra! hle
   have keq : k = 2 * r := by omega
-  letI : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩
+  let _ : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩
   let K := univ.image L
   let w (B : Finset (Fin n)) := g (Function.invFun L B)
   have wL (i : Fin k) : w (L i) = g i := congrArg g (Function.leftInverse_invFun inj i)
