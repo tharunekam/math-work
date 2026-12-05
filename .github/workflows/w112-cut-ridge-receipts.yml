@@ -1,0 +1,96 @@
+name: W112 cut-ridge receipt recovery
+on:
+  push:
+    branches: ['research/math-fleet/w112']
+    paths: ['.github/workflows/w112-cut-ridge-receipts.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Preserve digest-verified immutable checker packets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, re, time, urllib.error, urllib.request, zipfile
+          repo = os.environ["REPO"]
+          root = "https://api.github.com/repos/" + repo
+          branch = "research/math-fleet/w112"
+          runs = {47535176995,47536236372}
+          seen = set()
+          def req(path, data=None):
+              url = root + path
+              headers = {"Authorization":"Bearer " + os.environ["GH_TOKEN"],
+                         "Accept":"application/vnd.github+json","User-Agent":"w112-cut-ridge-receipts"}
+              request = urllib.request.Request(url, headers=headers, data=None if data is None else json.dumps(data).encode())
+              if data is not None: request.add_header("Content-Type","application/json")
+              with urllib.request.urlopen(request, timeout=30) as response: return response.read()
+          def api(path, data=None): return json.loads(req(path,data))
+          def put(entries, message):
+              blobs = []
+              for path, raw in entries.items():
+                  sha = api("/git/blobs",{"content":base64.b64encode(raw).decode(),"encoding":"base64"})["sha"]
+                  blobs.append({"path":path,"mode":"100644","type":"blob","sha":sha})
+              for _ in range(12):
+                  head = api("/git/ref/heads/"+branch)["object"]["sha"]
+                  old_tree = api("/git/commits/"+head)["tree"]["sha"]
+                  tree = api("/git/trees",{"base_tree":old_tree,"tree":blobs})["sha"]
+                  if tree == old_tree: return
+                  commit = api("/git/commits",{"message":message,"tree":tree,"parents":[head]})["sha"]
+                  try:
+                      request = urllib.request.Request(root+"/git/refs/heads/"+branch,
+                          data=json.dumps({"sha":commit,"force":False}).encode(),method="PATCH",
+                          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Content-Type":"application/json"})
+                      with urllib.request.urlopen(request,timeout=30) as response: response.read()
+                      return
+                  except urllib.error.HTTPError as error:
+                      if error.code not in (409,422): raise
+              raise RuntimeError("repeated concurrent updates")
+          for poll in range(100):
+              remaining = set()
+              for run in sorted(runs):
+                  meta=api(f"/actions/runs/{run}")
+                  assert meta["head_branch"] == branch
+                  for artifact in api(f"/actions/runs/{run}/artifacts")["artifacts"]:
+                      match=re.fullmatch(r"w112-warm-(\d+)-(\d+)-r(\d+)-([0-9a-f]{40})",artifact["name"])
+                      if not match or artifact["id"] in seen: continue
+                      which,attempt,round_id,source=match.groups()
+                      assert int(which)==run
+                      raw=req(f"/actions/artifacts/{artifact['id']}/zip")
+                      assert 0<len(raw)==artifact["size_in_bytes"]<16000000
+                      assert artifact["digest"]=="sha256:"+hashlib.sha256(raw).hexdigest()
+                      pack=zipfile.ZipFile(io.BytesIO(raw))
+                      receipt=json.loads(pack.read("receipt.json"))
+                      assert receipt["source_commit"]==source and receipt["workflow_commit"]==meta["head_sha"]
+                      assert receipt["run_id"]==which and receipt["round"]==int(round_id)
+                      assert receipt["canonical_commit"]=="cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462"
+                      assert receipt["mathlib_revision"]=="0df444a360eaa60ab8c11dca51a86af692955474"
+                      prefix=f"research/math-fleet/workers/w112/warm-cover-receipts/{run}-{attempt}/r{round_id}-{source}/"
+                      files={prefix+"checker.zip":raw,prefix+"receipt.json":pack.read("receipt.json")}
+                      for module in ["CommonCoreTransfer","TransferTwoMinors","CutRidgeSimplex","CutRidgeExactness"]:
+                          for suffix in [".stdout.log",".stderr.log","-axioms.stdout.log","-axioms.stderr.log"]:
+                              filename=module+suffix
+                              if filename in pack.namelist():
+                                  log=pack.read(filename)
+                                  if log: files[prefix+filename]=log
+                      for item in receipt["sources"].values():
+                          data=pack.read(item["snapshot"])
+                          assert hashlib.sha256(data).hexdigest()==item["sha256"]
+                          assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==item["blob"]
+                      files[prefix+"artifact.json"]=(json.dumps({"id":artifact["id"],"sha256":artifact["digest"],
+                        "size":len(raw),"workflow_commit":meta["head_sha"],"source_commit":source,
+                        "accepted":receipt["accepted"]},indent=2)+"\n").encode()
+                      put(files,f"MO364725: archive exact cut-ridge native packet {run} round {round_id}; 0 source holes added")
+                      print(run,round_id,receipt["checked"],flush=True)
+                      seen.add(artifact["id"])
+                  if meta["status"]!="completed": remaining.add(run)
+              if not remaining: break
+              runs=remaining
+              time.sleep(30)
+          PY
