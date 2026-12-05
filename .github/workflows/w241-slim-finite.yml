@@ -1,0 +1,76 @@
+name: Check the H2 finite-set parity and sharpness bridges on the lightweight Linux runner
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-slim-finite.yml'
+      - 'research/math-fleet/workers/w241/sharpness/FiniteLower.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w241-slim-finite
+  cancel-in-progress: false
+jobs:
+  parity:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      WORKER: research/math-fleet/workers/w241
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/sharpness
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Check the finite-set lower bounds and their exhaustive coloring certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result build
+          uname -sm >result/platform.txt
+          df -h . >result/disk-before.txt
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          installer="evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd mathlib && lean --version) | tee result/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/version.txt
+          (cd mathlib && lake exe cache get Mathlib/Data/Finset/Card.lean Mathlib/Data/Fintype/Card.lean Mathlib/Data/List/Sort.lean Mathlib/Data/List/Basic.lean) >result/cache.log 2>&1
+          lean_bin=$(cd mathlib && elan which lean)
+          math_path=$(cd mathlib && lake env printenv LEAN_PATH)
+          cd mathlib
+          python3 - "$math_path" >../result/math-path.txt <<'PYTHON'
+          import os,sys
+          print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))
+          PYTHON
+          cd ../build
+          export LEAN_PATH="$PWD:$(cat ../result/math-path.txt)"
+          printf '%s\n' "$GITHUB_SHA" "$MATHLIB" >../result/revisions.txt
+          for unit in BoundedRules OrderedRun ConvexUnion SeparatedInteriors ConvexWitness ParityWitness EndpointWitness HexagonLower FiniteLower; do
+            cp "../evidence/$WORKER/sharpness/$unit.lean" .
+            sha256sum "$unit.lean" >>../result/source.sha256
+            printf '%s -o %s.olean %s.lean\n' "$lean_bin" "$unit" "$unit" >>../result/commands.txt
+            "$lean_bin" -o "$unit.olean" "$unit.lean" 2>&1 | tee -a ../result/lean.log
+            sha256sum "$unit.olean" >>../result/compiled.sha256
+          done
+          python3 "../evidence/$WORKER/sharpness/audit_joined.py" ../result/lean.log W241Bounds.OrderedRun.even_set_of_witness W241Bounds.OrderedRun.even_six_of_joined W241Bounds.OrderedRun.list_of_even_set W241Bounds.OrderedRun.fiveThree_finset_lower W241Bounds.OrderedRun.fourFour_finset_lower
+          echo 0 >../result/exit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-slim-finite-${{ github.sha }}
+          path: result/
+          retention-days: 30
