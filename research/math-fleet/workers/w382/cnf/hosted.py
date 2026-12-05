@@ -28,11 +28,12 @@ for filename,key in [("sample.cnf","cnf_sha256"),("sample.lrat","certificate_sha
     assert hashlib.sha256((HERE/filename).read_bytes()).hexdigest()==sample[key]
 targets=[("CatalogueCNF","CatalogueCNF.cover_of_lrat"),("AnnotatedRows","CatalogueCNF.cover_of_rows"),
          ("Resolution","Resolution.contradiction"), ("ResolutionBridge","Resolution.unsat_of_replay"),
-         ("CatalogueSample","CatalogueSample.complete")]
+         ("CatalogueSample","CatalogueSample.complete"), ("CatalogueCounts","CatalogueCNF.equal_mask_of_contains"),
+         ("UniqueTen","CatalogueSample.unique_ten")]
 for name,_ in targets:
-    orig=(HERE if name=="CatalogueSample" else HERE.parent/"lean")/(name+".lean")
+    orig=(HERE if name in ("CatalogueSample","UniqueTen") else HERE.parent/"lean")/(name+".lean")
     shutil.copyfile(orig,build/(name+".lean"))
     kernel(build,name)
-verdict=audit(build,"AuditAnnotatedCatalogue",[(m,"Erdos142Interval90."+n) for m,n in targets])
+verdict=audit(build,"AuditAnnotatedCatalogue",[(m,"Erdos142Interval90."+n) for m,n in targets]+[("UniqueTen","Erdos142Interval90.CatalogueSample.realizes_ten")])
 (build/"checker-result.json").write_text(json.dumps({"compiler":version,"source_commit":os.environ["GITHUB_SHA"],
     "native_sample":sample,"verified":verdict},indent=2)+"\n")
