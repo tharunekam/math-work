@@ -62,7 +62,7 @@ jobs:
           assert git("worker","hash-object",key)==blob
           dest=Path("formal/SignedColumnBasis.lean"); dest.write_bytes(data)
           Path("formal/.lake/build/lib/lean").mkdir(exist_ok=True,parents=True)
-          declarations=["W112.SignedColumnBasis."+n for n in re.findall(r"(?m)^theorem\s+([A-Za-z_][A-Za-z0-9_']*)",data.decode())]
+          declarations=["W112.SignedColumnBasis."+n for n in re.findall(r"(?m)^theorem\s+([A-Za-z_][A-Za-z0-9_'.]*)",data.decode())]
           assert declarations and len(set(declarations))==len(declarations)
           info=dict(source_commit=git("worker","rev-parse","HEAD"),path=key,source_sha256=hashlib.sha256(data).hexdigest(),
               source_git_blob=blob,formal_commit=git("formal","rev-parse","HEAD"),declarations=declarations,commands=[])

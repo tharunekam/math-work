@@ -132,7 +132,7 @@ theorem ColumnBasis.unique_coordinates {A : R → C → ℤ} {S J : Finset C}
   have rel (r : R) : eval A J (fun j => z j - w j) r = 0 := by
     calc
       _ = eval A J z r - eval A J w r := by
-        simpa only [eval,sub_mul,Finset.sum_sub_distrib]
+        simp only [eval,sub_mul,Finset.sum_sub_distrib]
       _ = 0 := by rw [zr,represents,sub_self]
   have eq := indep _ rel
   funext c
