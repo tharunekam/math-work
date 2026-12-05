@@ -41,7 +41,7 @@ jobs:
           grep -F '4.33.1' ../derived/lean-version.txt
           lake exe cache get Mathlib.Tactic
 
-      - name: Restore only checked preconditions and verify the original formula strengthening
+      - name: Check original endpoint pairs and the appended signed rows with an explicit list-to-array equality
         run: |
           set -euo pipefail
           w=evidence/research/math-fleet/workers/w117
@@ -62,7 +62,7 @@ jobs:
           PY
           cp "$p/"{APAppend.lean,APDirectSubsumption.lean,APConditional.lean,compile_module.py} formal/
           cd formal
-          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD/../imports:$LEAN_PATH"; python3 compile_module.py APAppend APDirectSubsumption APConditional'
+          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD/../imports:$LEAN_PATH"; python3 compile_module.py APDirectSubsumption APAppend APConditional'
           grep -F "'GreenAPWindow.original_unsat_of_fresh45_given' depends on axioms:" APConditional.log
           mkdir ../checked
           cp {APAppend,APDirectSubsumption,APConditional}.{lean,olean,json,log} ../checked/
