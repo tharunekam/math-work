@@ -18,7 +18,7 @@ private def data : Vertex → Matrix (Fin 2) (Fin 2) (ZMod 2)
   | .sts => !![1,0;1,1]
 
 private def rep (v : Vertex) : G :=
-  ⟨data v, by cases v <;> simp [data, Matrix.det_fin_two] <;> decide⟩
+  ⟨data v, by cases v <;> simp [data, Matrix.det_fin_two]⟩
 
 private def pick (a b c d : ZMod 2) : Vertex :=
   if a = 0 then (if d = 0 then .s else .st)
@@ -126,7 +126,7 @@ private theorem count_card (d : ℕ) : Nat.card {v : Vertex // label v = d} = co
   by_cases h : d ≤ 3
   · interval_cases d <;> rw [Nat.card_eq_fintype_card] <;> decide
   · have high : 4 ≤ d := by omega
-    letI : IsEmpty {v : Vertex // label v = d} := ⟨by
+    let _ : IsEmpty {v : Vertex // label v = d} := ⟨by
       rintro ⟨v,hv⟩
       cases v <;> simp only [label] at hv <;> omega⟩
     rw [ModTwo.extinct high]
