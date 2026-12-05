@@ -11,10 +11,18 @@ set_option maxHeartbeats 0
 
 /-- Pack the twelve local edge indicators into their lexicographic bit positions. -/
 def encode (b : Fin 12 → Bool) : Fin 4096 :=
-  ⟨(∑ e : Fin 12, if b e then 2^e.val else 0) % 4096, Nat.mod_lt _ (by decide)⟩
+  ⟨(BitVec.ofBoolListLE (List.ofFn b)).toNat, by
+    simpa using (BitVec.ofBoolListLE (List.ofFn b)).isLt⟩
 
-theorem decode : ∀ (b : Fin 12 → Bool) (e : Fin 12),
-    edgeBit (encode b).val e.val = if b e then 1 else 0 := by decide +kernel
+theorem decode (b : Fin 12 → Bool) (e : Fin 12) :
+    edgeBit (encode b).val e.val = if b e then 1 else 0 := by
+  let v := BitVec.ofBoolListLE (List.ofFn b)
+  have hb : v.getLsbD e.val = b e := by
+    simp [v, BitVec.getLsbD_ofBoolListLE, List.getD_eq_getElem?_getD, e.isLt]
+  rw [edgeBit, Nat.and_one_is_mod, Nat.shiftRight_eq_div_pow, ← Nat.toNat_testBit]
+  change (v.getLsbD e.val).toNat = _
+  rw [hb]
+  cases b e <;> rfl
 
 theorem endpoint_pair : ∀ (w : Fin 8) (i : Fin 3),
     let e := edgeId w i
