@@ -803,7 +803,9 @@ def prepare_batch(oma, base, accepted, state_dir):
             blob = git_text(oma, "hash-object", "-w", "--stdin", data=row["source"])
             git(oma, "update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=env)
             files[path] = blob
-        tree_sha = git_text(oma, "write-tree", env=env)
+        # Every new blob was written above. A partial clone may omit blobs
+        # inherited unchanged from the exact canonical base.
+        tree_sha = git_text(oma, "write-tree", "--missing-ok", env=env)
         title = f"[batch] {len(files)} verified math-work Lean files"
         head = git_text(oma, "commit-tree", tree_sha, "-p", base, "-m", title)
     if batch_diff(oma, base, head) != files:
