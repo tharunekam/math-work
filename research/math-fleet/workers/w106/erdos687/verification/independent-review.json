@@ -1,0 +1,21 @@
+{
+  "review_result": "PASS",
+  "scope": "Independent mathematical source review, with two finite replay checks supplemental to the pinned hosted Lean run.",
+  "reviewed_files": {
+    "DeferredCover.lean": "884e0c84a60f18ff216daad30c046fe995ab61920621bcd56ac93064061266a0",
+    "Exact29.lean": "e94e268bfa74d344febc1a3c66328d1902f3c05d240063c415f62101c4553a17"
+  },
+  "verified_claims": [
+    "For any finite set of natural-number sites, distinct natural moduli, and any natural b, Deferred.search returns true iff one residue per modulus can leave at most b sites uncovered. At b=0, search_zero_iff gives normalized residue classes.",
+    "For the registered Erdos687.Y definition, the explicit ten-residue witness covers 1 through 45. For each of the 30 residue profiles of 2, 3, and 5, the weighted sites missed by those three primes have larger total weight than the sum of the seven remaining prime-row capacities. This excludes any cover through 46 and proves Y(29)=45 by the supremum definition."
+  ],
+  "checks": {
+    "general_search": "7872 direct comparisons of an independent search recurrence and full enumeration of attainable row sets; includes empty sets/lists, moduli 0 and 1, reordered moduli, and nonzero budgets.",
+    "Y29": "Independent stdlib verification of every weight, site and cap in Exact29.lean; all 30 profiles and all 45 witness sites passed. The upper numerical table and both lower numerical assertions also passed Lean 4.33.1 with no axioms."
+  },
+  "limitations": [
+    "The numeric value 45 is a finite check, independent of the open asymptotic claim.",
+    "The general equivalence has an explicit distinct-moduli premise. It does not itself certify every run of a separately implemented search program."
+  ],
+  "hosted_run": "https://github.com/tharunekam/math-work/actions/runs/47487149005"
+}
