@@ -104,4 +104,30 @@ theorem mixed_large {W : Finset ι} {F : ι → Finset α} {P : Finset (Finset �
       exact xb)
   exact ⟨da,db,labels,dis,(Finset.eq_of_subset_of_card_le sub (by omega)).symm,costP⟩
 
+
+/-- When all varying labels have two traces, the no-star condition forces a
+third label. The exterior-pair tally is exhausted by the unlike pairs. -/
+theorem small_case {W : Finset ι} {F : ι → Finset α} {P : Finset (Finset ι)}
+    {Q : Finset α} {a b : ι} (ha : a∈W) (hb : b∈W) (diff : F a≠F b)
+    (allTwo : ∀ v∈W,(F v).card=2) (inQ : ∀ v∈W,F v⊆Q) (three : Q.card≤3)
+    (notAll : ∀ t∈Q,¬∀ v∈W,t∈F v) (pairs : ∀ v∈W,∀ w∈W,F v≠F w → {v,w}∈P)
+    (cap : (∑ v∈W,(F v).card)+P.card ≤ 3*W.card) :
+    P=unlike W F P ∧ P.card=W.card := by
+  classical
+  let U := unlike W F P
+  have sub : U⊆P := Finset.filter_subset _ _
+  have rel := Finset.card_le_card sub
+  have same := Finset.card_union_add_card_inter (F a) (F b)
+  have unionCount := (Finset.card_le_card (Finset.union_subset (inQ a ha) (inQ b hb))).trans three
+  rw [allTwo a ha,allTwo b hb] at same
+  obtain ⟨x,hx⟩ := Finset.card_pos.mp (show 0<(F a ∩ F b).card by omega)
+  obtain ⟨xa,xb⟩ := Finset.mem_inter.mp hx
+  have none := notAll x (inQ a ha xa)
+  push_neg at none
+  obtain ⟨c,hc,xc⟩ := none
+  have third := (label_pairs F U (includes pairs) ha hb diff).2
+    ⟨c,hc,fun eq => xc (eq ▸ xa),fun eq => xc (eq ▸ xb)⟩
+  have total := sum_min W F 2 (fun v hv => (allTwo v hv).ge)
+  exact ⟨(Finset.eq_of_subset_of_card_le sub (by omega)).symm,by omega⟩
+
 end W112.TraceBudget
