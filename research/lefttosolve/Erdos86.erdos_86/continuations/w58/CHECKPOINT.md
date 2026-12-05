@@ -1,0 +1,23 @@
+# W58 proof checkpoint for Erdős 86
+
+The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
+
+## The canonical conditional proof
+
+`research/math-fleet/workers/w58/bridges/EmptySquare.lean` proves the original eventual density statement with the additional hypothesis `emptyCount H = 0`, where a geometric coordinate square contributes eight rooted, ordered incidences. Its finite estimate also applies to arbitrary square-free subgraphs. Writing \(N=2^n\), \(d=2e(H)/N\), and \(E_0\) for the rooted, ordered empty-square count, the bound is
+\[
+4N(d-n/2)^2 \le nN+E_0 .
+\]
+Thus an unconditional proof would follow from exhibiting, in each sufficiently large dimension, an extremal graph with \(E_0=o(n^2 2^n)\). It would also follow from another bound forcing \(d/n\le 1/2+o(1)\). The square-count estimate uses the existing R2 reduction of @sanchan. A second canonical bridge proves the one-half bound for graphs invariant under enough coordinate exchanges. The zero-exit full command logs, pins, source hashes and Lean axiom readback are in `receipts/47468534026.json`. The upstream main commit `d7c105dc7228f6f856b40d08f846b2e3b92690e4` still pins formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and its R2 blob is unchanged from the verified base.
+
+## Finite evidence on the remaining structural question
+
+The unrestricted maximum in dimension five is 56 edges. If a specified square is empty the exact maximum is 55. Therefore every dimension-five extremizer meets every square. The two transparent enumeration scripts, explicit witnesses and bounds in dimensions six and seven are documented in `empty_face_optima.md`. The known dimension-six and dimension-seven optima each have examples with zero empty faces. All 180 representatives in the inspected dimension-seven catalogue met every square. Full coverage of the set of dimension-seven optimizers is unknown.
+
+A 51-edge dimension-five example blocks strict single-coordinate descent for eliminating empties, although a neutral move followed by an improving move succeeds. The min-cut criterion and replayable counterexample are in `empty_face_coordinate_obstruction.md`.
+
+## Independent three-cube route
+
+The nine integer tests in `three_cube/` prove a local score bound on all 4,096 labeled masks; 2,902 masks satisfy square-freeness. The proof in `three_cube/q3-soundness.md` gives \(\rho \le 31/50+5943/(5000(n-2))\) and the independent rescaling in `three_cube/rescale_q3.md` improves the constant to \(9939/16052\). The rescaling uses integer enumeration and a written double count. The Lean certificate uses the original coefficients. A proof of the original one-half threshold requires additional ideas at arbitrarily small positive excess.
+
+Other verified components include the symmetric-coordinate rank bound, cut and layer counts, spectral pair energy, transverse edge disjointness and quantitative transposition estimates. Sources are under `research/math-fleet/workers/w58/helpers`. The two-edge-face classification and its finite checks are in `balanced_faces.md`. The Hamming construction in `odd_hamming.md` rules out uniform pointwise cancellation. These statements are research progress on the claimed problem.

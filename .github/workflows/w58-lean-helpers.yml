@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/w58-lean-helpers.yml
       - research/math-fleet/workers/w58/helpers/*.lean
+      - research/math-fleet/workers/w58/three_cube_bridge/*.lean
 
 permissions:
   contents: read
@@ -21,7 +22,7 @@ jobs:
           ref: ${{ github.sha }}
           path: evidence
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w58/helpers
+          sparse-checkout: research/math-fleet/workers/w58
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -59,13 +60,21 @@ jobs:
           git rev-parse HEAD | tee "$results/formal-conjectures-commit.txt"
           lean --version | tee "$results/lean-version.txt"
           shopt -s nullglob
-          sources=(../evidence/research/math-fleet/workers/w58/helpers/*.lean)
+          sources=(../evidence/research/math-fleet/workers/w58/helpers/*.lean
+                   ../evidence/research/math-fleet/workers/w58/three_cube_bridge/*.lean)
           (( ${#sources[@]} > 0 ))
           failed=0
           for source in "${sources[@]}"; do
             name=$(basename "$source" .lean)
             sha256sum "$source" >> "$results/source-sha256.txt"
             args=(lake env lean -DwarningAsError=true "$source")
+            case "$name" in
+              Q3Certificate|Q3SamplingBridge|Q3MaskLayout)
+                cp "$source" "$name.lean"
+                mkdir -p .lake/build/lib/lean
+                args=(lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$name.olean" "$name.lean")
+                ;;
+            esac
             printf '%q ' "${args[@]}" > "$results/$name.command.txt"
             printf '\n' >> "$results/$name.command.txt"
             rc=0
