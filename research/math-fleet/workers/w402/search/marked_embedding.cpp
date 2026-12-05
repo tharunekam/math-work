@@ -56,6 +56,61 @@ struct GraphData {
     }
 };
 
+// A marked subgraph cannot have more high-degree vertices, triangles, or vertices
+// inside any specified collection of marked-radius balls than its host. These
+// necessary conditions reject whole 64-pattern blocks before full embeddings.
+constexpr int featureCount = 27;
+using Features = std::array<unsigned, featureCount>;
+
+Features features(const GraphData& g) {
+    const Word ordinary = (bit(g.n) - 1) & ~Word(3);
+    Features out{};
+    int k = 0;
+    out[k++] = g.n;
+    out[k++] = std::min(g.edges / 2, 64);
+    out[k++] = std::min(g.triangles / 6, capacity);
+    out[k++] = g.degree[0];
+    out[k++] = g.degree[1];
+    out[k++] = std::min(g.localTriangles[0] / 2, capacity);
+    out[k++] = std::min(g.localTriangles[1] / 2, capacity);
+    out[k++] = capacity - g.distance[0][1];
+    for (int d = 1; d <= 5; ++d) out[k++] = g.degreeCount[d];
+    for (int m = 0; m < 2; ++m) {
+        for (int r = 2; r <= 4; ++r)
+            out[k++] = std::popcount(g.ball[m][r] & ordinary);
+        out[k++] = std::popcount(g.ball[m][2] & ordinary & g.atLeast[3]);
+    }
+    for (auto [a, b] : {std::pair{1, 1}, {1, 2}, {2, 1}, {2, 2}, {2, 3}, {3, 2}})
+        out[k++] = std::popcount(g.ball[0][a] & g.ball[1][b] & ordinary);
+    return out;
+}
+
+using Block = std::uint64_t;
+constexpr unsigned blockBits = 64;
+struct FilterIndex {
+    std::array<std::array<std::vector<Block>, 65>, featureCount> thresholds;
+
+    void insert(std::size_t i, const GraphData& graph) {
+        const auto value = features(graph);
+        const auto chunk = i / blockBits;
+        for (int f = 0; f < featureCount; ++f) {
+            const unsigned maximum = f == 1 ? 64 : capacity;
+            for (unsigned t = 0; t <= maximum; ++t) {
+                auto& words = thresholds[f][t];
+                if (words.size() <= chunk) words.resize(chunk + 1);
+                if (value[f] <= t) words[chunk] |= Block(1) << (i % blockBits);
+            }
+        }
+    }
+
+    Block candidates(std::size_t chunk, const Features& host, Block mask) const {
+        for (int f = 0; f < featureCount && mask; ++f)
+            mask &= thresholds[f][host[f]][chunk];
+        return mask;
+    }
+};
+FilterIndex filterIndex;
+
 struct Pattern {
     int id;
     GraphData data;
@@ -139,6 +194,7 @@ std::unordered_map<Key, Lookup, Hash> cache;
 
 extern "C" void register_row(int n, int id, const Word* graph) {
     certified.push_back({id, GraphData(n, graph)});
+    filterIndex.insert(certified.size() - 1, certified.back().data);
 }
 
 extern "C" int find_row(int n, const Word* graph, int* output, int budget) {
@@ -148,12 +204,25 @@ extern "C" int find_row(int n, const Word* graph, int* output, int budget) {
     auto& old = cache[key];
     if (old.until < certified.size()) {
         GraphData host(n, graph);
-        for (std::size_t i = certified.size(); i > old.until; --i) {
-            const auto& pattern = certified[i - 1];
-            if (embeds(pattern.data, host, output, budget)) {
-                old.id = pattern.id;
-                std::copy_n(output, pattern.data.n, old.image.begin());
-                break;
+        const Features hostFeatures = features(host);
+        const auto firstBlock = old.until / blockBits;
+        const auto lastBlock = (certified.size() - 1) / blockBits;
+        bool found = false;
+        for (auto b = lastBlock + 1; b > firstBlock && !found; ) {
+            --b;
+            Block initial = ~Block(0);
+            if (b == firstBlock) initial <<= old.until % blockBits;
+            Block candidates = filterIndex.candidates(b, hostFeatures, initial);
+            while (candidates) {
+                const unsigned index = blockBits - 1 - std::countl_zero(candidates);
+                candidates ^= Block(1) << index;
+                const auto& pattern = certified[b * blockBits + index];
+                if (embeds(pattern.data, host, output, budget)) {
+                    old.id = pattern.id;
+                    std::copy_n(output, pattern.data.n, old.image.begin());
+                    found = true;
+                    break;
+                }
             }
         }
         old.until = certified.size();
@@ -178,4 +247,25 @@ int simple_path(const Word* graph, int target, int depth, Word visited, int* pat
 extern "C" int blocking_path(const Word* graph, int start, int end, int* path) {
     path[0] = start;
     return simple_path(graph, end, 1, bit(start), path);
+}
+
+int search_marked_cycle(const Word* graph, int target, int minimum, int depth, Word visited, int* path) {
+    const int current = path[depth - 1];
+    if (current == target)
+        return depth >= 3 && depth > minimum && (visited & 3) == 3 ? depth : 0;
+    if (depth >= capacity) return 0;
+    for (Word next = graph[current] & ~visited; next; next &= next - 1) {
+        const int v = std::countr_zero(next);
+        path[depth] = v;
+        const int length = search_marked_cycle(graph, target, minimum, depth + 1, visited | bit(v), path);
+        if (length) return length;
+    }
+    return 0;
+}
+
+// The closing edge is the proposed new edge. All old edges of the returned
+// simple cycle are explicit input edges, and the path contains both marks.
+extern "C" int longer_marked_cycle(const Word* graph, int u, int v, int minimum, int* path) {
+    path[0] = u;
+    return search_marked_cycle(graph, v, minimum, 1, bit(u), path);
 }

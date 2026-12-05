@@ -14,6 +14,7 @@ from audit_geodesic import inspect_certificate
 from audit_rows import audit
 from compact_rows import Compiler
 from geodesic_rows import GeodesicCompiler
+from marked_rings import RingCompiler, seed_graph
 from row_certificate import additional
 
 
@@ -170,26 +171,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("order", type=int)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--distance", type=int)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--distance", type=int)
+    mode.add_argument("--ring", type=int)
+    parser.add_argument("--arc", type=int, default=0)
     parser.add_argument("--exact-two", action="store_true")
     parser.add_argument("--fast", action="store_true")
     parser.add_argument("--minutes", type=int, default=20)
     args = parser.parse_args()
     if not 3 <= args.order <= 21 or args.minutes <= 0:
         parser.error("the order must be between 3 and 21, with a positive time slice")
-    if args.exact_two and args.distance is None:
+    if args.ring is not None:
+        args.exact_two = True
+    if args.exact_two and args.distance is None and args.ring is None:
         parser.error("exact-two searches require a geodesic seed")
     if args.distance is not None and not 1 <= args.distance < args.order:
         parser.error("the distance must be positive and below the order bound")
     args.out.mkdir(parents=True, exist_ok=True)
     config = {"order": args.order, "distance": args.distance, "exact_two": args.exact_two, "fast": args.fast}
+    if args.ring is not None:
+        config.update(longest=args.ring, arc=args.arc)
     config_path = args.out / "config.json"
     if config_path.exists():
         if config != json.loads(config_path.read_bytes()):
             parser.error("the checkpoint belongs to a different search")
     else:
         config_path.write_text(json.dumps(config, indent=2) + "\n")
-    if args.distance is None:
+    if args.ring is not None:
+        engine = RingCompiler(args.order, args.ring, args.fast)
+        graph = seed_graph(args.ring, args.arc)
+    elif args.distance is None:
         engine = Compiler(args.order, embeddings=True, fast=args.fast)
         graph = (0, 0)
     else:
@@ -223,7 +234,7 @@ def main():
     if finished:
         result = ReachableRows(rows, engine.needed, root)
         root = result.root
-        if args.distance is None:
+        if args.distance is None and args.ring is None:
             if isinstance(root, dict):
                 assert root["labels"] == [0, 1]
                 root = root["row"]
@@ -231,7 +242,8 @@ def main():
             prefix = None
             status.update(audit(result, args.order))
         else:
-            prefix = {"bound": args.order, "distance": args.distance, "exact_two": args.exact_two, "root": root}
+            scope = {"distance": args.distance} if args.ring is None else {"longest": args.ring, "arc": args.arc}
+            prefix = {"bound": args.order, **scope, "exact_two": args.exact_two, "root": root}
             status.update(inspect_certificate({**prefix, "rows": result}))
         out = args.out / "certificate.json.gz"
         status["sha256"] = emit_archive(out, prefix, result)

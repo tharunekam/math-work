@@ -132,6 +132,13 @@ class Compiler:
             if isinstance(w,tuple):
                 used = used_cycle(w)
                 actions[j]=list(w)
+            elif isinstance(w,dict) and "advance" in w:
+                ring = w["advance"]
+                used = used_cycle(ring)
+                actions[j] = w
+            elif isinstance(w,dict) and "adjacent_marks" in w:
+                used = {edge(0, 1)}
+                actions[j] = w
             elif isinstance(w,dict) and "route" in w:
                 route = w["route"]
                 used = {edge(a, b) for a, b in zip(route, route[1:])}
