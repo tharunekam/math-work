@@ -34,6 +34,18 @@ For the lower bound take all ordered pairs with $x\le X<y\le N$. The differences
 
 The elementary diagonal counterpart with a logarithm in the normalization follows immediately from $\binom{A(N)}2\le|\{d\le N:b_d\le N\}|\le\binom{A(2N)}2$. The square-root weight permits the test above to use natural numbers and a linear scale $N$.
 
+## A pointwise comparison
+
+The number of upper partners of a given lower mark $b$ is exactly $A(N+b)-A(b)$. Marks $b>N$ have zero weight, so
+$$
+ S_A(N)=\sum_{b\in A,\ b\le N}w_N(b)[A(N+b)-A(b)] .
+$$
+For $b\ge1$, the difference of the square bracket from $A(N)$ is bounded in absolute value by $2\sqrt b$. Indeed it is $[A(N+b)-A(N)]-A(b)$ and any interval of span $b$ has at most $2\sqrt b$ marks: its $m(m-1)/2$ distinct positive gaps fit in $[1,b]$. For $b=0$ the absolute error is at most one. Thus replacing the square bracket by $A(N)$ costs at most $2\sqrt N A(N)$ in the integer sum. Replacing $w_N(b)/\sqrt N$ by $(1+b)^{-1/2}$ costs between zero and $A(N)^2/\sqrt N\le2A(N)$ in the other direction. For every $N\ge1$ this gives the fully uniform estimate
+$$
+ -4A(N)\le S_A(N)/\sqrt N-A(N)W(N)\le2A(N).                  \tag{2}
+$$
+In particular, if $W(N)\to\infty$, then $S_A(N)\sim\sqrt N A(N)W(N)$ pointwise. The estimates below for $L$ and $U$ also follow directly from (2) and partial summation.
+
 ## A square-window estimate and partial summation
 
 We use $\int_T^{T^2}A(t)^2t^{-2}\,dt=O(1)$ uniformly for $T\ge2$. This is the ordinary square-window estimate. For example apply the [finite smoothed count energy](CONTINUOUS-WINDOW-MOMENT.md) with window width comparable to $T$, empty distinguished set, and $A(T^2)=O(T)$. A possible mark zero changes only the absolute constant. Balog's presentation of Erdős's bound also gives this directly: his block-count inequalities (2.4)–(2.5) imply $W(T^2)-W(T)=O(\sqrt{\log T})$ by Cauchy–Schwarz. [Balog, *Additive Combinatorics*, Theorem 2.5](https://www.renyi.hu/~balog/ACcourse/LectureNotesNew.pdf). In the canonical formal corpus, the accepted proof of R3.H1 and Connor Anderson's R3.H2.R1 use the same $1/\sqrt{x}$ weight for marks in an interval with squared endpoints. [Accepted dyadic proof](https://github.com/lefttosolve2/open-math-agents/blob/cb151dc4c59778f93d1616d2876f36655f85e5d8/proofs/Erdos1191.erdos_1191.parts.i.R3.H1.lean) · [Published finite block lemmas](https://github.com/lefttosolve2/open-math-agents/blob/cb151dc4c59778f93d1616d2876f36655f85e5d8/reductions/Erdos1191.erdos_1191.parts.i.R3.H2.R1.lean).
@@ -61,4 +73,28 @@ $$
 $$
 Since $A(2N)=O_C(\sqrt{N/\log N})$, this remaining contribution divided by $N$ tends to zero. Let $C\downarrow U$.
 
-Finally, Cilleruelo and Nathanson's Theorem 1.1 allows any prescribed $\omega(x)\to\infty$ and constructs a perfect set whose count at $x$ is at least $A(x/3)-\omega(x)$ for large $x$. Take $\omega(x)=\log(2+x)$. A positive lower critical density survives with at least the factor $1/\sqrt3$. Thus universal testing on perfect rulers suffices. Pre-existing work treats the upper endpoint and density transfer. The additional result here recovers critical density from this single mean of the lower endpoints. The stated equivalence is an ordinary mathematical argument. An independent replay verified (1) in 217,100 cases, covering all 668 Sidon subsets of $[0,12]$ and $0\le X\le N\le24$. The single-transform test and the sharp constants above were independently derived and checked. Individual Lean components are being checked separately. [Cilleruelo and Nathanson, Combinatorica 28 (2008), Theorem 1.1](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf) · [Erdős 1191](https://www.erdosproblems.com/1191) · [Erdős 1194](https://www.erdosproblems.com/1194).
+Finally, Cilleruelo and Nathanson's Theorem 1.1 allows any prescribed $\omega(x)\to\infty$ and constructs a perfect set whose count at $x$ is at least $A(x/3)-\omega(x)$ for large $x$. Take $\omega(x)=\log(2+x)$. A positive lower critical density survives with at least the factor $1/\sqrt3$. Thus universal testing on perfect rulers suffices. Pre-existing work treats the upper endpoint and density transfer. The additional result here recovers critical density from this single mean of the lower endpoints. The stated equivalence is an ordinary mathematical argument. An independent replay verified (1) in 217,100 cases, covering all 668 Sidon subsets of $[0,12]$ and $0\le X\le N\le24$. The single-transform test and the sharp constants above were independently derived and checked. The [finite replay](check_weighted_endpoints.py) also checks all 16,700 partner identities and integer squared error bounds. Individual Lean components are being checked separately. [Cilleruelo and Nathanson, Combinatorica 28 (2008), Theorem 1.1](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf) · [Erdős 1191](https://www.erdosproblems.com/1191) · [Erdős 1194](https://www.erdosproblems.com/1194).
+
+
+## Why the exponent one half occurs
+
+For $p>0$ replace $w_N(b)$ by $\lfloor(N/(1+b))^p\rfloor$ and denote the result by $S_{A,p}(N)$. If $p>1/2$ and $A$ is infinite, then
+$$
+ \lim_{N\to\infty}\frac{S_{A,p}(N)}{N^p A(N)}
+     =\sum_{b\in A}(1+b)^{-p}.
+$$
+The series converges by $A(t)=O(\sqrt t)$. After division by $N^p$, the error from replacing the number of partners by $A(N)$ is $O(\sum_{b\in A, b\le N}(1+b)^{1/2-p})=o(A(N))$, since the per-mark bound tends to zero. The additional floor error is at most $A(N)^2/N^p=o(A(N))$. For $0<p<1/2$, partial summation gives $\sum_{b\le N, b\in A}(1+b)^{-p}=O_p(N^{1/2-p})$, hence $S_{A,p}(N)/N=O_p(A(2N)/\sqrt N)$. Its lower limit vanishes for every Sidon set by the classical Erdős thin-subsequence bound. The exponent $1/2$ is precisely the case where the endpoint transform recovers the disputed logarithmic threshold.
+
+There is an exact limiting identity at the boundary as well. For infinite $A$,
+$$
+ \liminf_{N\to\infty}\frac{S_A(N)}{\sqrt N A(N)}
+    =\sum_{b\in A}(1+b)^{-1/2}
+$$
+with values in $[0,\infty]$. Divergence follows from (2). If the series is finite, then $A(t)/\sqrt t\to0$: first bound the contribution of all but a fixed finite prefix by the series tail. Consequently rounding and the negative term $\sum_{b\in A,b\le N} A(b)/(1+b)^{1/2}$ are both $o(A(N))$ after normalizing the sum by $\sqrt N$. For rounding in the original partner sum use $A(N)A(2N)/\sqrt N$. The remaining term is nonnegative. Infinitely many integers $T$ satisfy $A(4T)\le3A(T)$, since otherwise iteration contradicts $A(t)=O(\sqrt t)$. For $T\le N\le2T$ the mean of the remaining term is at most
+$$
+ \frac{A(4T)}{T+1}\sum_{b\in A,b\le2T}\frac b{\sqrt{1+b}}
+ \le \sqrt{2}A(4T)A(2T)/\sqrt T.
+$$
+Each upper mark belongs to at most $b$ integer windows $(N,N+b]$. Along the indicated $T$ the last display is $o(A(T))$. Some $N$ in each window attains this bound and $A(N)\ge A(T)$.
+
+Finally the same natural statistic gives a companion to Erdős 1191(ii). Existence of a Sidon set with $A(N)\gg\sqrt N/(\log N)^c$ for some $c$ is equivalent to existence of a perfect set and integers $h,J\ge1$ such that $2^k\le k^h S_A(2^k)$ for every $k\ge J$. In one direction the published density transfer preserves any such lower bound, and one fixed lower mark contributes at least its weight times $A(N)-O(1)$. In the other direction monotonicity of $S_A$ gives the same inverse-log-power bound at all horizons up to a constant; (1) and $W(N)=O(\sqrt{\log N})$ give a Sidon lower bound with at most a further half power of the logarithm. This is an equivalence of open existence assertions.
