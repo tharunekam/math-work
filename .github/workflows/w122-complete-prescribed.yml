@@ -17,11 +17,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           sparse-checkout: research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - run: python -m pip install python-flint==0.8.0 sympy==1.14.0
@@ -30,7 +30,7 @@ jobs:
           set -eo pipefail
           cd "$FIBERS"
           python verify_source_100831.py | tee "$RUNNER_TEMP/source-fiber.log"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: source-100831-replay
@@ -41,13 +41,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: research/math-fleet/w122
           sparse-checkout: |
             research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers
             research/math-fleet/workers/w122/mo-511399/prescribed-inputs
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - name: Install arithmetic libraries
@@ -83,7 +83,7 @@ jobs:
           python audit_wide.py "$sha" 16032 --offline wide-global >wide-audit-16032.json
           python audit_prefix.py 16032
           cp wide-audit-16032.json complete-prefix-16032.json "$RUNNER_TEMP/"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: complete-prescribed-census
           path: |
