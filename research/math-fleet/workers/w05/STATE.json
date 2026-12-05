@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "worker_id": "w05",
-  "updated_at": "2026-12-04T09:03:54.191122+00:00",
+  "updated_at": "2026-12-05T00:21:00+00:00",
   "status": "paused_checkpointed",
-  "active_run": "w05-e9b14dc2-20261203-justin-open",
+  "active_run": "w05-20261205t0011z-guarded-resume",
   "active_target": "JSP-000899",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w05",
@@ -31,11 +31,11 @@
     "upstream_merged": false,
     "award_claimed": false,
     "prize_awarded": false,
-    "fleet_claim_commit": "6a4d2bb150bddaf67bc8061006e6ca128ec171d7",
+    "fleet_claim_commit": "0809fe18cb808cf69b6407cc71b6e5fc4e28bae0",
     "aliases": [
       "JSP-000899",
       "Erdos1082.erdos_1082.parts.i",
-      "Erd\u0151s #1082 global distinct distances"
+      "Erdős #1082 global distinct distances"
     ],
     "partial_helpers": [
       {
@@ -362,17 +362,43 @@
       ],
       "prime_polygon_three_hits_verified": true,
       "half_distance_proved_for_all_odd_prime_cores": true,
-      "full_prime_polygon_range": "p\u22655, n\u22643p\u22124",
-      "sparse_example": "n=100,h\u226529,p=47 implies d\u226550",
+      "full_prime_polygon_range": "p≥5, n≤3p−4",
+      "sparse_example": "n=100,h≥29,p=47 implies d≥50",
       "new_lean_declarations": 2,
       "seed337_graphs": 5,
       "seed337_words": 128
+    },
+    "checkpoint29": {
+      "n": 18,
+      "diameter_endpoints": 13,
+      "partition": [
+        2,
+        4,
+        7
+      ],
+      "J": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "masks": [
+        11,
+        13
+      ],
+      "new_ternary_words_excluded": 20,
+      "new_rank_assignments_excluded": 54,
+      "prior_binary_words_per_mask": 8,
+      "complete_graph_exclusions_conditional_on_older_local_certificates": 2,
+      "committed_baseline_graphs": 106,
+      "conditional_local_remaining": 88
     }
   },
-  "next_action": "Reacquire W05 and exact JSP-000899 alias under a fresh run ID and check live status. Continue the 3+3+7 input (five graphs and 128 words) or prove a uniform theorem beyond the prime polygon hypothesis. See frontier28_handoff.md.",
+  "next_action": "Fresh dual acquisition; see research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/resume_20261205/guarded_247_ternary/frontier29_handoff.md",
   "repository": "tharunekam/math-work",
-  "checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/PRIME-POLYGONS-AND-HALF-DISTANCES.md",
-  "worker_generation": 17,
+  "checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/TWO-FOUR-SEVEN-TERNARY-FORESTS.md",
+  "worker_generation": 18,
   "target_generation": 1,
   "historical_seed": {
     "worker_id": "w05",
@@ -398,7 +424,7 @@
     "status": "preserved; not solved; user explicitly requested a new genuine-open Justin Sun problem"
   },
   "latest_research_checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899",
-  "research_status": "All-prime polygon subset half-distance theorem proved and independently reviewed; thirteen scoped Lean helpers; 106 n18 thirteen-endpoint patterns remain. Guarded continuation ready.",
+  "research_status": "Checkpoint 29: exact two new ternary blocks, 54 assignments, alternate implementation; prior binary certificates pending integration; 106 committed baseline and 88 conditional local residual. Full target open.",
   "active_subtasks": [
     {
       "owner": "matching_rigidity",
@@ -415,5 +441,5 @@
   ],
   "continuation_ready": true,
   "original_problem_completed": false,
-  "operations_generation": 2
+  "operations_generation": 3
 }
