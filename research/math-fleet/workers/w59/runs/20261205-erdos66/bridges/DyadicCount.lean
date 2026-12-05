@@ -83,6 +83,30 @@ theorem sumRep_dyadic_split (A : Set ℕ) (H n : ℕ) (hn : n < 2 * H) :
     lcard, rcard]
   omega
 
+/-- In the solver's offset convention, the new bit at `H+j` is counted in
+row `H+s` exactly when its frozen partner at `s-j` is present. -/
+noncomputable def offsetHits (A : Set ℕ) (H s : ℕ) : Finset ℕ := by
+  classical
+  exact (range (s+1)).filter fun j => H+j ∈ A ∧ s-j ∈ A
+
+theorem sumRep_dyadic_offset (A : Set ℕ) (H s : ℕ) (hs : s < H) :
+    sumRep A (H+s) = sumRep (A ∩ Set.Iio H) (H+s) + 2 * (offsetHits A H s).card := by
+  classical
+  have hshift : crossingIndices A H (H+s) = (offsetHits A H s).image (H + ·) := by
+    ext i
+    simp only [crossingIndices, Finset.mem_filter, Finset.mem_range, Finset.mem_image, offsetHits]
+    constructor
+    · rintro ⟨hi, hHi, hiA, hp⟩
+      have hidx : H+(i-H) = i := by omega
+      have hpar : s-(i-H) = H+s-i := by omega
+      exact ⟨i-H, ⟨by omega, hidx.symm ▸ hiA, hpar.symm ▸ hp⟩, hidx⟩
+    · rintro ⟨j, ⟨hj,hjA,hp⟩, rfl⟩
+      have hpar : H+s-(H+j) = s-j := by omega
+      exact ⟨by omega, by omega, hjA, hpar.symm ▸ hp⟩
+  rw [sumRep_dyadic_split A H (H+s) (by omega), hshift]
+  rw [Finset.card_image_of_injective _ (by intro i j h; exact Nat.add_left_cancel h)]
+
 end Erdos66Certificates
 
 #print axioms Erdos66Certificates.sumRep_dyadic_split
+#print axioms Erdos66Certificates.sumRep_dyadic_offset
