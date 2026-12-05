@@ -12,6 +12,7 @@ SOURCE = RUN / "lean"
 # The packets being advanced have historical input, so resolve those inputs by
 # immutable Git blob ID even after replacing their probe.lean files.
 HISTORICAL = {
+    "points": "88faa38e519813dcc67001a8d9fdce5924664dad",
     "curve": "ba3c328018dd0350a3cd67b0191ebea92b1761fe",
     "specialization": "4794a76a56a5056379b9c9e4a21e0034f04ea858",
     "bertini": "b282879bd9949a1d6db85ac6d362943e527b8d71",
@@ -53,7 +54,7 @@ def main():
     packet("hypersurface-relative-threshold",
            [archived("curve"), spreading, fragment("GenericLineSpecialization"),
             fragment("SqrtErrorThreshold"), fragment("HypersurfaceRelativeThreshold"),
-            fragment("HypersurfacePoints"), fragment("MonicIncidenceAssembly")],
+            archived("points"), fragment("MonicIncidenceAssembly")],
            ["PointBounds.exists_monic_quotient_point_threshold_of_good_lines",
             "PointBounds.exists_monic_quotient_point_threshold_of_generic_plane"],
            "Deduce uniform normalized quotient point counts from one generic plane section, "
