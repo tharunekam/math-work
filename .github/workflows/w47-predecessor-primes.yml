@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 0950c797b109b91ce2364b2eaef5bb68171b3e4c
+          ref: 9809de75275d698acfc1fbf5969fe46581d61b5e
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
@@ -26,7 +26,7 @@ jobs:
       - name: Replay the six targets and stage prime isolation theorems
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 0950c797b109b91ce2364b2eaef5bb68171b3e4c
+          test "$(git -C research-checkout rev-parse HEAD)" = 9809de75275d698acfc1fbf5969fe46581d61b5e
           mkdir -p packet results
           base=research-checkout/research/math-fleet/workers/w47/runs/a154258/analysis
           node "$base/predecessor-primes.mjs" | tee results/example.log
