@@ -20,7 +20,7 @@ jobs:
             research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/audit_archived_27_verdicts.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - name: Verify exact source, file, target, verdict, raw archive and SHA-256
+      - name: Verify both upstream archive members, SHA-256, checked source and target
         env:
           GH_TOKEN: ${{ github.token }}
           AUDIT_INPUT: research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/upstream-accepted-27-job-log-bindings.json
