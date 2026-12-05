@@ -112,7 +112,7 @@ theorem bounded_crossing (f : ℕ → ℤ) (N : ℕ) (M : ℤ) (nonneg : 0 ≤ M
   by_contra no
   have outside (i : ℕ) (hi : i ≤ N) : f i < -M ∨ M < f i := by
     by_contra bad
-    push_neg at bad
+    push Not at bad
     exact no ⟨i,hi,by omega,by omega⟩
   have same : ∀ i ≤ N, (M < f i ↔ M < f 0) := by
     intro i
