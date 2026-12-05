@@ -1,0 +1,18 @@
+{
+  "scope": "Finite ordinary arithmetic replay of all prime powers from 7 through 65536",
+  "source_sha256": "0afdf5dea84cee4473b24ce66065c2ca154f22fcb4b981132a522c10e56db130",
+  "certificate_sha256": "b03260849bdf5d96adc93365f5652503e65673084cd99d9d6c10edf7dfe5aec1",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "compile_command": "c++ -std=c++17 -O3 -Wall -Wextra -Werror independent_fifth_replay.cpp -o ./independent_fifth_replay",
+  "compile_exit": 0,
+  "verify_command": "./independent_fifth_replay fifth-phases-65536.txt",
+  "exit_code": 0,
+  "stdout": "{\"prime_powers\":6631,\"primes\":6539,\"proper_powers\":92,\"empty_sites_replayed\":407455947}\n",
+  "stderr": "",
+  "expected_rejections": [
+    "a marked site occurs in the claimed arc",
+    "wrong prime power or row ordering",
+    "unexpected trailing data"
+  ],
+  "implementation": "Companion-matrix exponentiation and distinct-factor order checks in both fields; direct recurrence replay at every index."
+}
