@@ -12,7 +12,7 @@ Indeed the probability that both parallel \(i\)-edges of a uniform \(ij\)-square
  \ \le\ \frac{1}{2t(t-1)}
      \sum_{i\in T}\ \sum_{j\in T\setminus\{i\}} I_j(f_i). \tag{1}
 \]
-Any Boolean functions \(g_i\) may replace \(f_i\) on the right upon adding \(t^{-1}\sum_{i\in T}\Pr[f_i\ne g_i]\). This follows by testing discrepancies at both endpoints of a \(j\)-edge. The approximants may have fully occupied squares. Conditional on the outside bits, their restricted total influence is their ordinary average sensitivity on \(t-1\) bits. This gives the following consequences.
+Any Boolean functions \(g_i\) may replace \(f_i\) on the right upon adding \(t^{-1}\sum_{i\in T}\Pr[f_i\ne g_i]\). This follows by testing discrepancies at both endpoints of a \(j\)-edge. The approximants may have fully occupied squares. Conditioning on the bits outside the \(t-1\) tested directions makes the restricted influence sum their ordinary average sensitivity on \(t-1\) bits. This gives the following consequences.
 
 ## Alternation on increasing chains
 
@@ -23,7 +23,7 @@ Put \(m=t-1\). If \(C_j\) is the number of changing edges between levels \(j\) a
  \frac{\sum_j C_j}{2^{m-1}}
  \ \le\ a_i\,m\,2^{1-m}\binom{m-1}{\lfloor(m-1)/2\rfloor}.
 \]
-The maximum layer cut is attained by a majority threshold. Substituting in (1) bounds the mean row surplus on \(T\) by
+The exact bound for any integer \(a_i\) is the sum of the \(\min(a_i,m)\) largest numbers \((m-j)\binom mj\), divided by \(2^{m-1}\). Indeed every ratio \(C_j/[(m-j)\binom mj]\) lies in \([0,1]\) and the ratios sum to at most \(a_i\). The linear maximum assigns one to the largest layer cuts. A symmetric Boolean function that toggles on exactly those rank boundaries attains the bound. For \(a_i=1\) this is a majority threshold. Substituting in (1) bounds the mean row surplus on \(T\) by
 \[
  \left(\frac1t\sum_{i\in T}a_i\right)
    2^{-m}\binom{m-1}{\lfloor(m-1)/2\rfloor}.
@@ -53,3 +53,5 @@ Using the bound \(8d\sqrt m\) stated in Theorem 1 of the September 2026 preprint
           +\frac{4}{\sqrt{t-1}}\frac1t\sum_{i\in T}d_i. \tag{2}
 \]
 A constant threshold contributes zero influence. For exact threshold rows of degree at most \(d\), the number with \(p_i>1/2+\varepsilon\) is at most \(1+16d^2/\varepsilon^2\). In arbitrary graphs, an approximation with mean error \(a<\delta=p(G)-1/2\) requires mean real threshold degree at least \((\delta-a)\sqrt{n-1}/4\). The finite constant and the growing-degree conclusion in (2) use the cited preprint. [*Average sensitivity of polynomial threshold functions*, Theorem 1, September 25, 2026](https://github.com/openai/math/tree/main/preprints/Average-Sensitivity-of-Polynomial-Threshold-Functions-September-25-2026)
+
+Run `node chain_influence.js` and compare with *chain_influence.json*. The replay checks every square-free graph through dimension three, perturbations of the direction indicators, and every Boolean truth table through four variables under all coordinate reversals. It also checks attainment of the exact rank-layer bound for each admissible alternation count.
