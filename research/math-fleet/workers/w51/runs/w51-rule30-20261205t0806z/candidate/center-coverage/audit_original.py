@@ -114,7 +114,7 @@ with zipfile.ZipFile(args.archive) as z:
             assert fresh==numerical
             independent[filename]=fresh
 assert 'center-coverage.json' in independent
-assert 'W51CoverageResult' in results
+assert 'W51CoverageArithmetic' in results
 record={'run':int(args.run),'job':int(args.job),'artifact':int(args.artifact),'digest':args.digest,'bytes':args.archive.stat().st_size,
         'source_commit':args.commit,'source_tree':git('rev-parse',args.commit+'^{tree}').decode().strip(),
         'version':r['lean'],'modules':results,'passed':r['passed'],'root_proved':False,'independent_numerical':independent}
