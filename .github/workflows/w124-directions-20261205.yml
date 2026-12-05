@@ -6,6 +6,8 @@ on:
       - .github/workflows/w124-directions-20261205.yml
       - research/math-fleet/workers/w124/directions/gluing/Packing114.lean
       - research/math-fleet/workers/w124/directions/gluing/ProjectionCut.lean
+      - research/math-fleet/workers/w124/directions/five-sections/CertifiedEight.lean
+      - research/math-fleet/workers/w124/directions/fourplanes/CertifiedFour122.lean
 permissions:
   contents: read
 jobs:
@@ -35,16 +37,19 @@ jobs:
           python3 - <<'PY'
           import hashlib, json, os, pathlib, re, subprocess
           output = pathlib.Path(os.environ['RUNNER_TEMP'], 'results')
-          src = pathlib.Path(os.environ['WORK'], 'gluing')
+          root = pathlib.Path(os.environ['WORK'])
           version = subprocess.check_output(['lean','--version'],text=True).strip()
           assert '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
           commit = os.environ['GITHUB_SHA']
-          for name in ['ProjectionCut','Packing114']:
+          checks = [('gluing','ProjectionCut','receipts'),('gluing','Packing114','receipts'),
+                    ('five-sections','CertifiedEight',''),('fourplanes','CertifiedFour122','')]
+          for directory,name,receipts in checks:
+              src = root / directory
               f = src / (name+'.lean')
               cmd = ['lean','-DwarningAsError=true',str(f)]
               run = subprocess.run(cmd,text=True,capture_output=True)
               digest = hashlib.sha256(f.read_bytes()).hexdigest()
-              rec = json.loads((src/'receipts'/(name+'-receipt.json')).read_text())
+              rec = json.loads((src/receipts/(name+'-receipt.json')).read_text())
               assert digest == rec['source_sha256']
               assert not re.search(r'\b(sorry|admit|axiom|native_decide)\b', f.read_text())
               assert run.returncode == 0 and not run.stderr and run.stdout == rec['stdout'], (run.stdout,run.stderr)
@@ -61,6 +66,13 @@ jobs:
           python3 -B "$WORK/gluing/lift.py" "$WORK/gluing/model114/directions.txt" --out "$RUNNER_TEMP/lift"
           cmp "$RUNNER_TEMP/lift/lines133.txt" "$WORK/gluing/model114/lines133.txt"
           cmp "$RUNNER_TEMP/lift/lifts.json" "$WORK/gluing/model114/lifts.json"
+
+          c++ -std=c++20 -O3 -Wall -Wextra -Werror "$WORK/five-sections/hulls.cpp" -o "$RUNNER_TEMP/hulls"
+          "$RUNNER_TEMP/hulls" "$WORK/five-sections/model-eight-planes/ambient-lines.txt" > "$RUNNER_TEMP/results/eight-census.json"
+          "$RUNNER_TEMP/hulls" "$WORK/fourplanes/model122/ambient-lines.txt" > "$RUNNER_TEMP/results/four122-census.json"
+          cmp "$RUNNER_TEMP/results/eight-census.json" "$WORK/five-sections/hull-census/eight-sections.json"
+          cmp "$RUNNER_TEMP/results/four122-census.json" "$WORK/five-sections/hull-census/four-sections-122.json"
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
