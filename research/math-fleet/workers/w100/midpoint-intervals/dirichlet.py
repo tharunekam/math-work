@@ -14,6 +14,10 @@ def generate(modules, out):
     out.mkdir(parents=True, exist_ok=True)
     trees = (modules/'JetTrees.lean').read_text()
     original = (modules/'DirichletTables.lean').read_text()
+    for content, digest in [(trees,'989980140f49fcf0d14eb8578cbecb7d330fc59acce707831523a508a17d7363'),
+                            (original,'114669a49a89cc3d3de49ac6a5bb863806cbe56995e54763bce1357749fd02e8')]:
+        if hashlib.sha256(content.encode()).hexdigest() != digest:
+            raise ValueError('Unexpected Dirichlet table or tree arithmetic source')
     definitions = trees[trees.index('inductive Tree where'):trees.index('section Evaluation')]
     data = original[original.index('private def withSign'):original.index('private def paths ')]
     fixture = ['import Init.Data.Rat.Lemmas', 'noncomputable section',

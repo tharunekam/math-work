@@ -16,6 +16,7 @@ jobs:
     env:
       BRIDGE: research/math-fleet/workers/w100/midpoint-bridge
       PACK: research/math-fleet/workers/w100/midpoint-packaging
+      CERTS: research/math-fleet/workers/w100/midpoint-intervals
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -25,6 +26,7 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w100/midpoint-bridge/
             /research/math-fleet/workers/w100/midpoint-packaging/
+            /research/math-fleet/workers/w100/midpoint-intervals/
             /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -53,10 +55,14 @@ jobs:
           mkdir results
           for tree in work jones canonical formal; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
           (cd jones && sha256sum -c "../work/$BRIDGE/port-originals.sha256" && git apply "../work/$BRIDGE/catalog-4.33.1.patch")
+          python "work/$CERTS/build.py" jones/EuclideanMidpointRigidity certified
+          python "work/$CERTS/dirichlet.py" jones/EuclideanMidpointRigidity certified
+          cp certified/SpectralIntervals.lean certified/DirichletTables.lean jones/EuclideanMidpointRigidity/
           python "work/$PACK/flatten.py" jones "work/$BRIDGE" JonesAdapter formal/CatalogAdapter.lean
           python "work/$PACK/source_graph.py" jones "work/$BRIDGE" generated broad
           cp generated/arxiv-2609.07551.lean formal/CatalogSolution.lean
           cp generated/source-reachability.json results/
+          echo "69e80c8b1a7189a7d3be7ab7e1872b0333de5923f9b41ed232526bae5bb54bdb  formal/CatalogSolution.lean" | sha256sum -c -
           sha256sum formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/files.sha256
           wc -c formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/sizes.txt
           (cd formal && mkdir -p OMAStatements && cp ../canonical/statements/arxiv-2609.07551.lean OMAStatements/S_arxiv_2609_07551.lean)

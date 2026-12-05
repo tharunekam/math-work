@@ -16,3 +16,14 @@ python audit.py "$LEAN_EXE" "$OUTPUT" Audit
 ```
 
 The additional Sign audit replays the arithmetic inequalities inside the nine published certificates. The published reconstruction receipt covers the 72 equalities described above. The original MIT notice accompanies the generated sources. [Jones's source](https://github.com/JD-Jones-ASES/EuclideanMidpointRigidity/tree/4929a3c843e8b8c2905581575d9d5644694e0c79)
+
+## Signed Green integrals
+
+The same source representation can evaluate the five signed Taylor path tables directly from the published forcing tables. Jones's zero-endpoint Dirichlet operator integrates twice and fixes both boundary values. On Lean 4.33.1, each of the ten individual comparisons, covering both signs at every degree from two through six, equals the corresponding original ordered list of weighted rooted trees. The five path definitions now invoke that operator and their five integration identities are reflexive. The Dirichlet source decreases from 28,201 to 19,645 bytes.
+
+```bash
+python dirichlet.py "$JONES_CHECKOUT/EuclideanMidpointRigidity" "$OUTPUT"
+python shards.py "$LEAN_EXE" "$OUTPUT" --select 'integral.*'
+```
+
+The standard single-file replay with both reductions now measures 1,280,822 bytes. See the packaging packet's compact-arithmetic.json for the exact canonical lint result and candidate digest. The real-variable verification and original path identities are due to Jones.
