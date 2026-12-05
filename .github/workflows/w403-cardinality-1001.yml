@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: w403-cardinality-1001
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -23,7 +23,7 @@ jobs:
       - name: Generate the bounded-cardinality proof
         run: node fixed_cardinality_301.cjs 1001 --write
       - name: Replay every prefix with full integer arithmetic
-        run: node direct_cardinality.cjs 1001 | tee direct-cardinality-1001.log
+        run: node direct_cardinality.cjs 1001 >direct-cardinality-1001.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
