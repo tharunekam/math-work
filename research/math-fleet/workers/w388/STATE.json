@@ -17,7 +17,7 @@
   "upstream_pr": null,
   "proof_complete": false,
   "phase": "research",
-  "as_of": "2026-12-05T19:51:23Z",
+  "as_of": "2026-12-05T20:06:15Z",
   "research": {
     "translation": "033ec43d",
     "multiplier_and_barriers": "a49879b7",
@@ -383,7 +383,9 @@
       "proof": "Written reduction from Le–Pfender rainbow matching (Corollary 2), reviewed independently, with a deterministic polynomial-time dense-instance constructor",
       "fixed_prime_order": "Some fixed rows exceed some free primes",
       "numerical_replay": "Independent exact JavaScript enumeration of two eight-vertex instances. Python replay gate separate.",
-      "full_asymptotic_root_solved": false
+      "full_asymptotic_root_solved": false,
+      "antecedent": "François Brunel’s earlier manuscript (385b3ab5286eff964816bf4b40c9d9a9abc1ffc2, lines 9969–10017) already has an actual consecutive-terminal-band fractional/integral gap 6g versus 5g. Our strong NP-completeness reduction applies to an explicitly arbitrary set of prescribed rows.",
+      "prior_work_update": "aeae7bba26616963251c028e6bb3d2909c9cce1f"
     },
     "admissible_diameter_increment": {
       "verification_commit": "2a21453da3ecbe22f2b28ff7214304427efa95f0",
@@ -396,7 +398,15 @@
       "integer_checks": "Exact primitive primorial wheels and all admissible diameters through k=9, 17 eligible cutoff pairs, checked internally in JavaScript; separate Python reproduction enrolled in same gate.",
       "paper_inputs": "The standard large-sieve lower bound H(k) ≥ (1/2−o(1))k log k and the prime number theorem give the fixed-lambda difference liminf at least 1/2. This analytic step is outside the Lean module.",
       "attribution": "Classical admissible tuples and reserved-prime patching. Hagedorn, Computation of Jacobsthal's Function, Proposition 1.1 independently gives the classical symmetric predecessor lower bound. See the writeup for literature and the prior Brunel archive. No novelty asserted.",
-      "root_status": "IN_PROGRESS"
+      "root_status": "IN_PROGRESS",
+      "prior_work_commit": "aeae7bba26616963251c028e6bb3d2909c9cce1f",
+      "original_author": "François Brunel",
+      "exact_prior_formalization": "Extension687.growth_from_tuple_diameter (eec8938ca0f51c9578196a45d59e23b059f547c3) yields this finite statement directly when J=H(r+1).",
+      "prior_uniform_bound": "GainDemi687.uniform (09911b65d0be4e997adc541662c212be2b620519) already proves all fixed c<1/2 uniformly in the prime cutoffs and implies both the one-half fixed-scale liminf and syndetic large jumps. Brunel gives a stronger secondary term on paper, manuscript lines 11483–11604.",
+      "scope": "Independent direct kernel formulation and the alternate elementary totient argument. No new asymptotic size bound or upstream filing claimed. A fresh strict kernel replay is pending.",
+      "continuation_commit": "26d06fe5a6cc4954c14547281432d1c34db9a71b",
+      "syndetic_status": "Written derivation, staged source under increment-continuation/PeriodicIncrements.lean and BlockIncrements.lean. Awaiting strict verification of direct prerequisite.",
+      "numerical_qualification": "Brunel's original external Lean source was inspected, not independently recompiled here."
     }
   }
 }

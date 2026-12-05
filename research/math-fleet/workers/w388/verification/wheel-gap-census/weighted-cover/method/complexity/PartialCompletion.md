@@ -43,3 +43,7 @@ All steps, including output of **all** prime rows, use time polynomial in the or
 ## Reproduction
 
 `reduce_rainbow.py` takes a JSON path list and threshold, constructs the full instance, recomputes all survivors from the explicit residue vector, and verifies every free pair class against the input forest. For graphs up to 16 surviving vertices it also exhausts every free choice by coverage masks. Running it without arguments checks the same forest with two thresholds. Independently enumerated integer outputs are in `demo-results.json`. Both examples have span 32,146 and cutoff 131,507. The threshold-2 instance has six free colors and a completion. Threshold 3 uses five and has no completion. These are concrete examples of a complexity reduction; no Lean proof of NP-completeness is claimed.
+
+## Prior work on fractional and integral completion
+
+François Brunel gave a prescribed-stock example with an integrality gap for a full consecutive band of terminal primes in his [earlier manuscript](https://github.com/francoisbrunel/open-math-agents/blob/12a9f5d8f7fd3a39b7e3fafe4c5c168491243bb2/research/erdos687/couverture_par_echelles_687.tex#L9969-L10017). His construction gives `6g` surviving sites and `3g` consecutive free primes with full fractional coverage and integral optimum exactly `5g`. The decision reduction here has a different conclusion and permits fixed primes between and above the free primes. The consecutive-band assertion belongs to Brunel and is not a consequence of this NP-completeness proof.
