@@ -41,6 +41,9 @@ REGIONS={
             w (.inr 3) + w (.inr 5) + w (.inr 7) ≤ 1 / 2 → W113Vega13.SparseHalf w'''),
 }
 
+def proof_revision():
+    return os.environ.get('W113_EVIDENCE_SHA') or os.environ['GITHUB_SHA']
+
 def digest(p):
     h=hashlib.sha256()
     with p.open('rb') as f:
@@ -96,7 +99,7 @@ def setup():
             text=':'.join(path)
         vars[key]=text.replace(str(WS),'@WORK@').replace(os.environ['RUNNER_TEMP'],'@TEMP@')
     write(SH/'runtime.json',{'vars':vars,'formal':FORMAL_PIN,'mathlib':MATHLIB,'upstream':ORIGIN,
-        'lean':run(['lean','--version']),'github_sha':os.environ['GITHUB_SHA'],'archive':digest(archive)})
+        'lean':run(['lean','--version']),'github_sha':proof_revision(),'archive':digest(archive)})
     (FORMAL/'H1Bridge.lean').write_bytes(lzma.decompress(base64.b64decode((bridge/'H1Bridge.lean.xz.b64').read_bytes())))
     assert digest(FORMAL/'H1Bridge.lean')==request['bridge_sha256']
     for p in STAGE.glob('*.lean'):shutil.copyfile(p,FORMAL/p.name)
@@ -169,7 +172,7 @@ def leaf(lane):
     nameset=[]
     for n in names:
         nameset.extend(p.relative_to(WS) for p in outputs(n));nameset.append((RECEIPTS/(n+'.json')).relative_to(WS))
-    write(RECEIPTS/f'lane{lane}.json',{'github_sha':os.environ['GITHUB_SHA'],'lane':lane,'modules':names})
+    write(RECEIPTS/f'lane{lane}.json',{'github_sha':proof_revision(),'lane':lane,'modules':names})
     nameset.append((RECEIPTS/f'lane{lane}.json').relative_to(WS))
     subprocess.run(['tar','-I','zstd -T2 -3','-cf',f'kernel-lane-{lane}.tar.zst',*map(str,nameset)],cwd=WS,check=True)
 def export_region(man,req,verdict):
@@ -204,7 +207,7 @@ def export_region(man,req,verdict):
 def join():
     man=read(STAGE/'manifest.json');req=read(SH/'request.json');allnames=[]
     for lane,names in enumerate(division(man)):
-        p=read(RECEIPTS/f'lane{lane}.json');assert p['modules']==names and p['github_sha']==os.environ['GITHUB_SHA'];allnames+=names
+        p=read(RECEIPTS/f'lane{lane}.json');assert p['modules']==names and p['github_sha']==proof_revision();allnames+=names
     assert len(set(allnames))==len(allnames)==man['leaf_modules'] and set(allnames)==set(man['modules'])
     for n in allnames:
         r=read(RECEIPTS/(n+'.json'));assert r['exit']==0 and r['source_sha256']==man['file_sha256'][n+'.lean']
