@@ -16,7 +16,7 @@ The compact source reconstructs its unit propagation steps and checks them insid
 
 ## Checks and scope
 
-The deletion witnesses in `deletions/` assign truth values satisfying all geometric clauses that survive removal of each individual vertex. The bit sets and Python checker reproduce that calculation for all 16 choices. This rules out obtaining the same contradiction simply by retaining the original clauses on a proper induced subset of the points.
+The deletion witnesses in `deletions/` assign truth values satisfying all geometric clauses that survive removal of each individual vertex. The bit sets and Python checker reproduce that calculation for all 16 choices. The second checker discards the auxiliary variables and tests the geometric conditions directly. Every 15-point orientation satisfies all 1,365 packet conditions and the surviving fixed signs. Each has a negative monochromatic five-set (56 to 145 such sets per witness), no positive monochromatic five-set, no negative monochromatic six-set and neither pair of joined chains. Thus every one-point deletion admits an abstract orientation counterexample to the correspondingly restricted statement.
 
 The large explicit-hint source is a research checkpoint. The immutable static-check and numerical receipts for the two compact candidates are in `receipts/compact-preflight.json`. Consult the relevant official Lean verdict and the upstream proof path for kernel acceptance and landing status.
 
