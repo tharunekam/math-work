@@ -8,6 +8,7 @@ variable {K : Type*} [Field K] [Fintype K] [DecidableEq K]
 variable {m : ℕ} [NeZero m]
 def slope (a : Fin m → K) (u : Kˣ) : K := ∑ i, a i*(u:K)^(2^i.val-1)
 
+omit [Fintype K] [DecidableEq K] [NeZero m] in
 theorem slope_times_tag (a : Fin m → K) (u : Kˣ) :
     slope a u*(u:K)=∑ i, a i*(u:K)^(2^i.val) := by
   unfold slope

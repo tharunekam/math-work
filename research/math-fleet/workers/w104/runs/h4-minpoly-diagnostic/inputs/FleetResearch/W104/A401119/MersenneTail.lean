@@ -7,7 +7,7 @@ namespace A401119.MersenneTail
 open Finset A401119.MersenneSlopeImage
 variable {K : Type*} [Field K] [Fintype K] [DecidableEq K] [CharP K 2] {m : ℕ} [NeZero m]
 
-def tail (r : ℕ) (i : Fin m) : K := if r≤i.val then 1 else 0
+def tail (r : ℕ) (i : Fin m) : K := if r ≤ i.val then 1 else 0
 
 theorem reduce_long (hc : Fintype.card K=2^m) {r : ℕ} (hr : r≤m) (u : Kˣ) :
     A401119.MersenneSlopes.slope (m+r) u = slope (tail (K:=K) (m:=m) r) u := by

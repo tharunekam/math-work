@@ -27,12 +27,12 @@ private theorem eq_rotate_iff {k : ℕ} (i j : Fin (k+1)) :
   rcases j with ⟨j,hj⟩
   by_cases hr : j<k
   · rw [finRotate_of_lt hr, Fin.ext_iff]
-    simp only [Fin.val_mk]
+    change i.val=j+1 ↔ i.val=j+1 ∨ (i.val=0 ∧ j=k)
     omega
   · have he : j=k := by omega
     subst j
     rw [finRotate_last', Fin.ext_iff]
-    simp only [Fin.val_mk]
+    change i.val=0 ↔ i.val=k+1 ∨ (i.val=0 ∧ k=k)
     have := i.isLt
     omega
 
@@ -46,7 +46,7 @@ theorem marked_minor_nonzero {L k b : ℕ}
   apply permutation_minor_nonzero _ (finRotate (k+1))
   intro i j
   change (if _ then (1:R) else 0) = if _ then 1 else 0
-  rw [backward_edge hL hk hb hbL (Nat.le_of_lt_succ i.isLt) (Nat.le_of_lt_succ j.isLt),
+  simp only [backward_edge hL hk hb hbL (Nat.le_of_lt_succ i.isLt) (Nat.le_of_lt_succ j.isLt),
       eq_rotate_iff]
 
 #print axioms permutation_minor_nonzero

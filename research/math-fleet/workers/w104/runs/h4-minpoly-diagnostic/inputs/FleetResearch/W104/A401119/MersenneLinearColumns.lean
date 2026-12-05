@@ -15,6 +15,7 @@ def dickson (a : Fin m → K) : Matrix (Fin m) (Fin m) K :=
   Matrix.of fun i j => (a (j-i))^(2^i.val)
 def linearized (a : Fin m → K) (z : K) : K := ∑ h, a h * column z h
 
+omit [CharP K 2] [NeZero m] in
 theorem frobenius_rotate (hc : ∀ z : K, z^(2^m)=z) (z : K) (h i : Fin m) :
     (column z h)^(2^i.val) = column z (h+i) := by
   unfold column

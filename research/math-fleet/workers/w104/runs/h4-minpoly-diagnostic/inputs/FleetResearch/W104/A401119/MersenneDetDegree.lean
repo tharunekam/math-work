@@ -7,7 +7,7 @@ namespace A401119.MersenneDetDegree
 open A401119.MersennePrincipalMinors Polynomial Finset Matrix
 variable {K : Type*} [Field K] {m : ℕ}
 
-def charPoly (A : Matrix (Fin m) (Fin m) K) : K[X] :=
+noncomputable def charPoly (A : Matrix (Fin m) (Fin m) K) : K[X] :=
   (A.map (Polynomial.C : K →+* K[X])+diagonal (fun i : Fin m => (X : K[X])^(2^i.val))).det
 
 theorem mask_empty (m : ℕ) : mask (∅ : Finset (Fin m))=2^m-1 := by
@@ -24,7 +24,7 @@ theorem mask_le (s : Finset (Fin m)) : mask s≤2^m-1 := by
   unfold mask
   apply Finset.sum_le_sum_of_subset_of_nonneg
   · simp
-  · intros; omega
+  · intros; exact Nat.zero_le _
 
 theorem mask_univ (m : ℕ) : mask (univ : Finset (Fin m))=0 := by simp [mask]
 
@@ -57,6 +57,7 @@ theorem eval_charPoly (A : Matrix (Fin m) (Fin m) K) (y : K) :
     (charPoly A).eval y=(A+diagonal (fun i : Fin m => y^(2^i.val))).det := by
   classical
   change (evalRingHom y) _ = _
+  unfold charPoly
   rw [RingHom.map_det]
   congr 1
   ext i j
@@ -71,7 +72,7 @@ theorem proper_minor_vanishes (A : Matrix (Fin m) (Fin m) K)
   rw [mask_univ] at hmin
   have h : (charPoly A).coeff (mask s) = _ := binary_coefficient A s
   rw [← h, hp, coeff_sub, coeff_X_pow, coeff_one]
-  simp [hmin, hmax, Ne.symm hmax, Ne.symm hmin]
+  simp [hmin, hmax]
 
 #print axioms mask_empty
 #print axioms poly_monic
