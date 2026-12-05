@@ -1,4 +1,6 @@
 namespace W40BoundPairs
+set_option maxRecDepth 131072
+set_option maxHeartbeats 10000000
 open W40PackedBoard W40SharedWorlds W40Joint W40Coloring W40Reflection W40PairData W40FullPairs
 def Passed := ∀ (i : Nat), i < 1899 → ∀ {h : Coloring}, Holds h (cube (left (record i))) →
   Holds (mirror h) (cube (right (record i))) → Target h
@@ -6,6 +8,11 @@ def Passed := ∀ (i : Nat), i < 1899 → ∀ {h : Coloring}, Holds h (cube (lef
 theorem pair_target {i : Nat} (lower : i<1899) (passed : Passed) {h : Coloring}
     (a : Holds h (cube (left (record i)))) (b : Holds (mirror h) (cube (right (record i)))) : Target h :=
   passed i lower a b
+
+private theorem maskBit {width bit : Nat} (inside : bit < width) :
+    ((1 <<< width)-1 : Nat).testBit bit = true := by
+  rw [Nat.shiftLeft_eq, Nat.one_mul]
+  simpa only [Nat.testBit_two_pow_sub_one, decide_eq_true_eq] using inside
 
 theorem solved : Passed := by
   intro i lo h a b pk c1 c2 c3 c4
@@ -42,9 +49,8 @@ theorem solved : Passed := by
   have clear := conflicts_clear next21 1040
   rw [W40BoundarySink.conflicts.down] at clear
   have bound : world < 17329 := by simpa only [Nat.zero_add,W40TrieGlobalInitial.width] using inside
-  have bit : ((1 <<< 17329)-1 : Nat).testBit world = true := by
-    change ((2^17329-1 : Nat)).testBit world = true
-    simpa only [Nat.testBit_two_pow_sub_one,decide_eq_true_eq] using bound
+  have bit := maskBit bound
   simp only [bit] at clear
+  exact Bool.noConfusion clear
 end W40BoundPairs
 #print axioms W40BoundPairs.solved

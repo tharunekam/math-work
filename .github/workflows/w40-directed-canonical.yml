@@ -1,0 +1,105 @@
+name: W40 canonical link of verified directed waves
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-directed-canonical.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/schedules/independent/RootBody.lean.txt
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+jobs:
+  canonical:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: lefttosolve2/open-math-agents
+          ref: 1c323b229d9b2ef8cf00cf0c7da663898c1b7a52
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/Erdos107.erdos_107*
+      - name: Prepare and independently compile original canonical reductions
+        run: |
+          set -euo pipefail
+          installer="evidence/$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          lean --version | grep -F '819816b2'
+          lake exe cache get || lake exe cache get
+          lake build FormalConjecturesUtil
+          cd ..
+          export LEAN_PATH=$(cd formal && lake env python3 -c 'import os,pathlib;print(os.pathsep.join(str(pathlib.Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))')
+          bin="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean"
+          python3 "evidence/$PACKET/resume-g2/hosted/canonical_prerequisites.py" upstream formal "$bin" canonical
+      - name: Verify every original wave and both geometric endpoints at the pinned commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, subprocess, time
+          repo = "repos/tharunekam/math-work"
+          run = repo + "/actions/runs/47466344567"
+          api = lambda path: json.loads(subprocess.check_output(["gh","api",path]))
+          info = api(run)
+          assert info["head_sha"] == "2697583c7da9449684938a8250ddaa0be8777404"
+          assert info["head_branch"] == "research/math-fleet/w40" and info["path"] == ".github/workflows/w40-directed-boundary.yml"
+          expected = {f"certificate ({n})" for n in list(range(22))+["prepare","seed","final"]}
+          for attempt in range(120):
+              jobs = {j["name"]: j for j in api(run+"/jobs?per_page=100")["jobs"] if j["name"] in expected}
+              bad = [j for j in jobs.values() if j["conclusion"] not in (None,"success")]
+              if bad: raise RuntimeError([j["name"] for j in bad])
+              if expected == {n for n,j in jobs.items() if j["conclusion"]=="success"}: break
+              time.sleep(30)
+          else: raise TimeoutError("The original proof certificates are incomplete")
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 47466344567
+          repository: tharunekam/math-work
+          github-token: ${{ github.token }}
+          pattern: w40-directed-boundary-*
+          path: components
+      - name: Recheck the 22,500-pair cover and the canonical original finite H1 root
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin:$PATH"
+          dep_paths=$(cd formal && "$HOME/.elan/bin/lake" env python3 -c 'import os,pathlib;print(os.pathsep.join(str(pathlib.Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))')
+          export LEAN_PATH="$PWD/canonical:$PWD/formal/.lake/build/lib/lean:$dep_paths"
+          package="evidence/$PACKET/resume-g2/world-board"
+          driver="$package/schedules/independent"
+          python3 "$driver/wave.py" "$package" stage root --restore components --emit-objects
+          cp "$driver/WaveCanonical.lean" stage/
+          python3 "evidence/$PACKET/resume-g2/shared-cubes/hosted-47461979201/check_module.py" stage "$(command -v lean)" WaveCanonical
+          cp stage/WaveCanonical.{lean,json,olean} stage/report/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w40-directed-canonical-root-${{ github.sha }}
+          path: |
+            stage/report/
+            stage/WaveRoot.json
+            stage/WaveCanonical.json
+            canonical/prerequisite-receipt.json
+          retention-days: 30
+          if-no-files-found: warn

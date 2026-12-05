@@ -26,13 +26,25 @@ def copy(name,folder):
     shutil.copyfile(folder/(name+".lean"),w/(name+".lean"))
 if a.mode=="root":
     assert a.restore is not None
-    for pack in sorted(a.restore.glob("**/objects.tar.gz")):
+    bundles=sorted(a.restore.glob("**/objects.tar.gz"))
+    expected={str(i) for i in range(22)}|{"prepare","seed","final"}
+    assert {b.parent.name.removeprefix("w40-directed-boundary-") for b in bundles}==expected
+    verified={}
+    for pack in bundles:
+        part=pack.parent.name.removeprefix("w40-directed-boundary-")
+        receipts_in=json.loads((pack.parent/"receipts.json").read_bytes())
         with tarfile.open(pack) as src:
             for m in src:
                 assert m.isfile() and Path(m.name).name==m.name and m.name.endswith((".olean",".json",".lean"))
                 target=w/m.name;data=src.extractfile(m).read()
+                if m.name.endswith((".olean",".lean")):
+                    name=target.stem;rec=receipts_in[name]
+                    assert rec["exit"]==0 and "819816b2" in rec["version"] and rec["stderr"]=="" and all(bad not in rec["stdout"] for bad in ["sorryAx","warning:","error:"])
+                    assert h(data)==rec["source_sha256" if target.suffix==".lean" else "olean_sha256"]
                 if target.exists():assert target.read_bytes()==data or m.name.endswith(".json"),m.name
                 else:target.write_bytes(data)
+        verified[part]=receipts_in
+    (report/"component-receipts.json.xz").write_bytes(lzma.compress(json.dumps(verified,separators=(",",":")).encode()))
 which=list({("seed",0),("final",22)}.intersection({(a.mode,0),(a.mode,22)}))
 if a.mode=="wave":wanted=[a.wave,a.wave+1]
 elif which:wanted=[which[0][1]]

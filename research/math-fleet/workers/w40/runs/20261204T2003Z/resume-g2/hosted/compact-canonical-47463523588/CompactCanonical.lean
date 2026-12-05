@@ -1,0 +1,201 @@
+import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1
+import CompactRoot
+import W40Compactn00015
+import W40Compactn00023
+import W40Compactn00026
+import W40Compactn00035
+import W40Compactn00039
+import W40Compactn00040
+import W40Compactn00041
+import W40Compactn00049
+import W40Compactn00052
+import W40Compactn00055
+import W40Compactn00058
+import W40Compactn00060
+import W40Compactn00061
+import W40Compactn00066
+import W40Compactn00069
+import W40Compactn00084
+import W40Compactn00087
+import W40Compactn00090
+import W40Compactn00096
+import W40Compactn00097
+import W40Compactn00098
+import W40Compactn00100
+import W40Compactn00109
+import W40Compactn00111
+import W40Compactn00126
+import W40Compactn00127
+import W40Compactn00128
+import W40Compactn00130
+import W40Compactn00136
+import W40Compactn00137
+import W40Compactn00138
+import W40Compactn00140
+import W40Compactn00141
+import W40Compactn00142
+import W40Compactn00145
+import W40Compactn00146
+import W40Compactn00150
+import W40Compactn00151
+import W40Compactn00152
+import W40Compactn00153
+import W40Compactn00155
+import W40Compactn00158
+import W40Compactn00159
+import W40Compactn00165
+import W40Compactn00167
+import W40Compactn00168
+import W40Compactn00174
+import W40Compactn00182
+import W40Compactn00183
+import W40Compactn00190
+import W40Compactn00193
+import W40Compactn00200
+import W40Compactn00201
+import W40Compactn00203
+import W40Compactn00205
+import W40Compactn00206
+import W40Compactn00208
+import W40Compactn00212
+import W40Compactn00213
+import W40Compactn00214
+import W40Compactn00217
+import W40Compactn00219
+import W40Compactn00220
+import W40Compactn00221
+import W40Compactn00223
+import W40Compactn00224
+import W40Compactn00225
+import W40Compactn00228
+import W40Compactn00229
+import W40Compactn00234
+import W40Compactn00235
+import W40Compactn00242
+import W40Compactn00243
+import W40Compactn00250
+import W40Compactn00251
+import W40Compactn00255
+import W40Compactn00258
+import W40Compactn00259
+import W40Compactn00260
+import W40Compactn00261
+import W40Compactn00262
+import W40Compactn00263
+import W40Compactn00264
+import W40Compactn00266
+import W40Compactn00267
+import W40Compactn00268
+import W40Compactn00269
+import W40Compactn00272
+import W40Compactn00278
+import W40Compactn00284
+import W40Compactn00285
+import W40Compactn00288
+import W40Compactn00289
+import W40Compactn00292
+import W40Compactn00293
+
+/-! The 95 compact geometric cases and 61 reflected pairs prove the original Erdős 107 reduction target. -/
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 10000000 in
+theorem W40CompactHybrid.solution : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1.H1 :=
+  W40CompactRoot.fromCells
+    (W40CoverInputs.usen00015 W40Scheduled_n00015.outcome)
+    (W40CoverInputs.usen00023 W40Scheduled_n00023.outcome)
+    (W40CoverInputs.usen00026 W40Scheduled_n00026.outcome)
+    (W40CoverInputs.usen00035 W40Scheduled_n00035.outcome)
+    (W40CoverInputs.usen00039 W40Scheduled_n00039.outcome)
+    (W40CoverInputs.usen00040 W40Scheduled_n00040.outcome)
+    (W40CoverInputs.usen00041 W40Scheduled_n00041.outcome)
+    (W40CoverInputs.usen00049 W40Scheduled_n00049.outcome)
+    (W40CoverInputs.usen00052 W40Scheduled_n00052.outcome)
+    (W40CoverInputs.usen00055 W40Scheduled_n00055.outcome)
+    (W40CoverInputs.usen00058 W40Scheduled_n00058.outcome)
+    (W40CoverInputs.usen00060 W40Scheduled_n00060.outcome)
+    (W40CoverInputs.usen00061 W40Scheduled_n00061.outcome)
+    (W40CoverInputs.usen00066 W40Scheduled_n00066.outcome)
+    (W40CoverInputs.usen00069 W40Scheduled_n00069.outcome)
+    (W40CoverInputs.usen00084 W40Scheduled_n00084.outcome)
+    (W40CoverInputs.usen00087 W40Scheduled_n00087.outcome)
+    (W40CoverInputs.usen00090 W40Scheduled_n00090.outcome)
+    (W40CoverInputs.usen00096 W40Scheduled_n00096.outcome)
+    (W40CoverInputs.usen00097 W40Scheduled_n00097.outcome)
+    (W40CoverInputs.usen00098 W40Scheduled_n00098.outcome)
+    (W40CoverInputs.usen00100 W40Scheduled_n00100.outcome)
+    (W40CoverInputs.usen00109 W40Scheduled_n00109.outcome)
+    (W40CoverInputs.usen00111 W40Scheduled_n00111.outcome)
+    (W40CoverInputs.usen00126 W40Scheduled_n00126.outcome)
+    (W40CoverInputs.usen00127 W40Scheduled_n00127.outcome)
+    (W40CoverInputs.usen00128 W40Scheduled_n00128.outcome)
+    (W40CoverInputs.usen00130 W40Scheduled_n00130.outcome)
+    (W40CoverInputs.usen00136 W40Scheduled_n00136.outcome)
+    (W40CoverInputs.usen00137 W40Scheduled_n00137.outcome)
+    (W40CoverInputs.usen00138 W40Scheduled_n00138.outcome)
+    (W40CoverInputs.usen00140 W40Scheduled_n00140.outcome)
+    (W40CoverInputs.usen00141 W40Scheduled_n00141.outcome)
+    (W40CoverInputs.usen00142 W40Scheduled_n00142.outcome)
+    (W40CoverInputs.usen00145 W40Scheduled_n00145.outcome)
+    (W40CoverInputs.usen00146 W40Scheduled_n00146.outcome)
+    (W40CoverInputs.usen00150 W40Scheduled_n00150.outcome)
+    (W40CoverInputs.usen00151 W40Scheduled_n00151.outcome)
+    (W40CoverInputs.usen00152 W40Scheduled_n00152.outcome)
+    (W40CoverInputs.usen00153 W40Scheduled_n00153.outcome)
+    (W40CoverInputs.usen00155 W40Scheduled_n00155.outcome)
+    (W40CoverInputs.usen00158 W40Scheduled_n00158.outcome)
+    (W40CoverInputs.usen00159 W40Scheduled_n00159.outcome)
+    (W40CoverInputs.usen00165 W40Scheduled_n00165.outcome)
+    (W40CoverInputs.usen00167 W40Scheduled_n00167.outcome)
+    (W40CoverInputs.usen00168 W40Scheduled_n00168.outcome)
+    (W40CoverInputs.usen00174 W40Scheduled_n00174.outcome)
+    (W40CoverInputs.usen00182 W40Scheduled_n00182.outcome)
+    (W40CoverInputs.usen00183 W40Scheduled_n00183.outcome)
+    (W40CoverInputs.usen00190 W40Scheduled_n00190.outcome)
+    (W40CoverInputs.usen00193 W40Scheduled_n00193.outcome)
+    (W40CoverInputs.usen00200 W40Scheduled_n00200.outcome)
+    (W40CoverInputs.usen00201 W40Scheduled_n00201.outcome)
+    (W40CoverInputs.usen00203 W40Scheduled_n00203.outcome)
+    (W40CoverInputs.usen00205 W40Scheduled_n00205.outcome)
+    (W40CoverInputs.usen00206 W40Scheduled_n00206.outcome)
+    (W40CoverInputs.usen00208 W40Scheduled_n00208.outcome)
+    (W40CoverInputs.usen00212 W40Scheduled_n00212.outcome)
+    (W40CoverInputs.usen00213 W40Scheduled_n00213.outcome)
+    (W40CoverInputs.usen00214 W40Scheduled_n00214.outcome)
+    (W40CoverInputs.usen00217 W40Scheduled_n00217.outcome)
+    (W40CoverInputs.usen00219 W40Scheduled_n00219.outcome)
+    (W40CoverInputs.usen00220 W40Scheduled_n00220.outcome)
+    (W40CoverInputs.usen00221 W40Scheduled_n00221.outcome)
+    (W40CoverInputs.usen00223 W40Scheduled_n00223.outcome)
+    (W40CoverInputs.usen00224 W40Scheduled_n00224.outcome)
+    (W40CoverInputs.usen00225 W40Scheduled_n00225.outcome)
+    (W40CoverInputs.usen00228 W40Scheduled_n00228.outcome)
+    (W40CoverInputs.usen00229 W40Scheduled_n00229.outcome)
+    (W40CoverInputs.usen00234 W40Scheduled_n00234.outcome)
+    (W40CoverInputs.usen00235 W40Scheduled_n00235.outcome)
+    (W40CoverInputs.usen00242 W40Scheduled_n00242.outcome)
+    (W40CoverInputs.usen00243 W40Scheduled_n00243.outcome)
+    (W40CoverInputs.usen00250 W40Scheduled_n00250.outcome)
+    (W40CoverInputs.usen00251 W40Scheduled_n00251.outcome)
+    (W40CoverInputs.usen00255 W40Scheduled_n00255.outcome)
+    (W40CoverInputs.usen00258 W40Scheduled_n00258.outcome)
+    (W40CoverInputs.usen00259 W40Scheduled_n00259.outcome)
+    (W40CoverInputs.usen00260 W40Scheduled_n00260.outcome)
+    (W40CoverInputs.usen00261 W40Scheduled_n00261.outcome)
+    (W40CoverInputs.usen00262 W40Scheduled_n00262.outcome)
+    (W40CoverInputs.usen00263 W40Scheduled_n00263.outcome)
+    (W40CoverInputs.usen00264 W40Scheduled_n00264.outcome)
+    (W40CoverInputs.usen00266 W40Scheduled_n00266.outcome)
+    (W40CoverInputs.usen00267 W40Scheduled_n00267.outcome)
+    (W40CoverInputs.usen00268 W40Scheduled_n00268.outcome)
+    (W40CoverInputs.usen00269 W40Scheduled_n00269.outcome)
+    (W40CoverInputs.usen00272 W40Scheduled_n00272.outcome)
+    (W40CoverInputs.usen00278 W40Scheduled_n00278.outcome)
+    (W40CoverInputs.usen00284 W40Scheduled_n00284.outcome)
+    (W40CoverInputs.usen00285 W40Scheduled_n00285.outcome)
+    (W40CoverInputs.usen00288 W40Scheduled_n00288.outcome)
+    (W40CoverInputs.usen00289 W40Scheduled_n00289.outcome)
+    (W40CoverInputs.usen00292 W40Scheduled_n00292.outcome)
+    (W40CoverInputs.usen00293 W40Scheduled_n00293.outcome)
+
+#print axioms W40CompactHybrid.solution

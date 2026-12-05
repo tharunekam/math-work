@@ -2,6 +2,10 @@
 
 ## Staged single-file proof and independent wave checks
 
+The warning-free compact linker [47463523588](https://github.com/tharunekam/math-work/actions/runs/47463523588) passed all checks. The compiler imported the canonical H1, verified the unconditional proof in 20.461 seconds, and reported exactly `propext`, `Classical.choice`, and `Quot.sound`. All 95 case archives, 1,313 compiled objects, and the 61 reflected pair checks were authenticated. Find the source, object and receipt in `hosted/compact-canonical-47463523588`.
+
+A subsequent independent scheduling computation reduces the same 74,055 row visits to 52,664 by postponing clauses until more of their required cases are ready. All 17,329 worlds were replayed from the original geometric data. A compact Rice-coded representation and its actual Lean decoder are in `world-board/global-core/retiming/batch96`.
+
 The exact finite H1 remains `IN_PROGRESS` for upstream publication. The modular proofs of the exact original theorem are complete. Latest observed upstream main is `7665f8a124fd4882682304c29038b9806944750d`. The exact proof path was absent and the nearest open PRs addressed other paths. See `world-board/staged-global/publication-readback.json`.
 
 The 503,452-byte standalone submission has SHA-256 `1837fb98288861769159542083ac3e81adcc858b4d6eadcf203fe4bb774dc68c`. Its actual one-file run is [47466344470](https://github.com/tharunekam/math-work/actions/runs/47466344470) at W40 commit `2697583c7da9449684938a8250ddaa0be8777404`. An initial attempt, 47466185440, encountered a stale input directory before the Lean checker started. The corrected workflow passed that step. The prior 381,314-byte and 522,430-byte files exhausted the enforced six-GiB zero-swap cgroup in 211.201 and 1,506.148 seconds. Each has a recorded fault and no proof verdict. See the named official receipts in STATE.json.
