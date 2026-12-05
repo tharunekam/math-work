@@ -21,6 +21,23 @@ theorem admissible_iff (d : Nat → Nat) (depth : Nat) (r : List Nat) (x seed : 
   · rintro ⟨above,cap,good⟩
     exact ⟨⟨cap,above⟩,(FrontierInsertionIff.insert_iff r x seed hseed valid above).mp good⟩
 
+/-- The empty seed admits every singleton below the deadline. -/
+theorem admissible_all_iff (d : Nat → Nat) (depth : Nat) (r : List Nat) (x : Nat)
+    (valid : PrefixTransplant.B3 (fun a => a∈r)) :
+    admissible d depth r x=true ↔ FrontierViability.Eligible d depth r x := by
+  cases r with
+  | cons seed r => exact admissible_iff d depth (seed::r) x seed (by simp) valid
+  | nil =>
+    have test : admissible d depth [] x=decide (x≤d (depth+1)) := by
+      simp [admissible,FrontierExactBitset.twiceMask,FrontierBitset.blocked,FrontierBitset.rightShiftUnion]
+    have singleton : PrefixTransplant.B3 (fun a => a∈[x]) := by
+      intro u v hu hv hl hm _
+      have l : u=List.replicate 3 x := List.eq_replicate_iff.mpr ⟨hl,fun a ha => by simpa using hu a ha⟩
+      have r : v=List.replicate 3 x := List.eq_replicate_iff.mpr ⟨hm,fun a ha => by simpa using hv a ha⟩
+      rw [l,r]
+    rw [test,decide_eq_true_eq]
+    exact ⟨fun cap => ⟨by simp,cap,singleton⟩,fun h => h.2.1⟩
+
 def accepts (d : Nat → Nat) (depth : Nat) (r : List Nat) (horizon x : Nat) : Bool :=
   admissible d depth r x && !(FrontierCandidates.empty d horizon (depth+1) (x::r))
 
@@ -47,21 +64,21 @@ private theorem firstFrom_eq (p : Nat → Bool) (fuel lo v : Nat) (start : lo≤
 
 /-- The computable, finite-horizon least next coordinate eventually stabilizes
 to the actual least child with arbitrarily long continuations. -/
-theorem stabilizes (d : Nat → Nat) (depth : Nat) (r : List Nat) (seed : Nat)
-    (hseed : seed∈r) (ordered : r.Pairwise (· > ·)) (valid : PrefixTransplant.B3 (fun a => a∈r))
+theorem stabilizes_all (d : Nat → Nat) (depth : Nat) (r : List Nat)
+    (ordered : r.Pairwise (· > ·)) (valid : PrefixTransplant.B3 (fun a => a∈r))
     (viable : FrontierViability.Viable d depth r) :
     ∃H, ∀h, H≤h → first d depth r h=FrontierViability.least d depth r ordered valid viable := by
   let v := FrontierViability.least d depth r ordered valid viable
   have spec := FrontierViability.least_spec d depth r ordered valid viable
   have survive (h : Nat) : accepts d depth r h v=true := by
-    have adm := (admissible_iff d depth r v seed hseed valid).mpr spec.1
+    have adm := (admissible_all_iff d depth r v valid).mpr spec.1
     have alive : FrontierCandidates.empty d h (depth+1) (v::r)=false := spec.2.1 h
     simp [accepts,adm,alive]
   have eliminated (x : Nat) (lt : x<v) : ∃H, ∀h, H≤h → accepts d depth r h x=false := by
     cases adm : admissible d depth r x with
     | false => exact ⟨0,fun _ _ => by simp [accepts,adm]⟩
     | true =>
-      have good := (admissible_iff d depth r x seed hseed valid).mp adm
+      have good := (admissible_all_iff d depth r x valid).mp adm
       have notAlive : ¬∀k, FrontierCandidates.empty d k (depth+1) (x::r)=false :=
         fun alive => Nat.not_le_of_lt lt (spec.2.2 x good alive)
       obtain ⟨k,dead⟩ := Classical.not_forall.mp notAlive
@@ -87,5 +104,12 @@ theorem stabilizes (d : Nat → Nat) (depth : Nat) (r : List Nat) (seed : Nat)
   exact firstFrom_eq (accepts d depth r h) (d (depth+1)+1) 0 v (Nat.zero_le _)
     (by omega) (survive h) (fun x _ lt => dead x lt h large)
 
+theorem stabilizes (d : Nat → Nat) (depth : Nat) (r : List Nat) (seed : Nat)
+    (_hseed : seed∈r) (ordered : r.Pairwise (· > ·)) (valid : PrefixTransplant.B3 (fun a => a∈r))
+    (viable : FrontierViability.Viable d depth r) :
+    ∃H, ∀h,H≤h → first d depth r h=FrontierViability.least d depth r ordered valid viable :=
+  stabilizes_all d depth r ordered valid viable
+
 end Erdos41.FrontierApproximation
 #print axioms Erdos41.FrontierApproximation.stabilizes
+#print axioms Erdos41.FrontierApproximation.stabilizes_all
