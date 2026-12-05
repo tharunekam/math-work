@@ -1,0 +1,44 @@
+name: Verify the new frontier-six 256-cell and 257-cell AP roots
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['.github/workflows/w117-frontier6-ap-templates.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        window: [256, 257]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting
+      - name: Install the pinned ordinary Lean compiler
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - name: Replay every native AP ordinal and kernel-check all cut lemmas and the final root
+        env:
+          WINDOW: ${{ matrix.window }}
+        run: |
+          set -euo pipefail
+          root=evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting
+          python3 "$root/hosted_templates.py" "$root" "$WINDOW"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-frontier6-eight-red-AP-${{ matrix.window }}
+          path: receipts
