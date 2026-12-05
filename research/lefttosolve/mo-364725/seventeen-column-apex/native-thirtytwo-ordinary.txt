@@ -1,7 +1,8 @@
 Seventeen-column, 32-row ordinary board enumeration
 Source 863f3e3397027a891e537a35d75f42366b627f68 SeventeenThirtyTwoRows.cpp
 Standard input 8b54c9058fa13f5573dfdcc5a2f07c2523556cd5
-Command: g++ -std=c++20 -O3 SeventeenThirtyTwoRows.cpp -o sweep && ./sweep < OrdinaryInputs.txt
+Portable replay: g++ -std=c++20 -O3 SeventeenThirtyTwoRows.cpp -o sweep && ./sweep < seventeen-thirty-two-input.txt
+Native diskless execution used g++ -std=c++20 -O3 -S -x c++ - -o -, then as --64 -o <object-fd> -, g++ <object-fd> -o <executable-fd>, and the resulting executable with the complete pinned input on stdin.
 Native process exit status 0. Postprocessing matched all 69 (source ID, ground size) pairs against the input and checked every board partition separately.
 Counts {"fills":285801,"dense":265100,"boards":84458140,"dep":53249062,"disc":260269,"units":30948809,"mod3fail":0,"failed":0}
 
