@@ -36,4 +36,14 @@ Work through the incidence forest by removing a leaf component and discarding mi
 
 The single-ridge theorem gives a unit diagonal block on the actual columns of C, using rows that vanish on all later components. Earlier components may also meet these rows. A row selected at an earlier stage vanishes on C and therefore cannot coincide with a row selected now. Ordering the components and the selected rows by this procedure gives a block triangular square submatrix with integral unit diagonal determinants. Its determinant is ±1. This proves the disconnected case without requiring the selected rows of different components to be disjoint in their earlier-column supports.
 
-For an integral-acyclic K this supplies an integral spanning (D−1)-tree through the omitted-ridge criterion. Cycles in the component incidence graph, and ridges of arbitrarily high valence, remain possible in the unrestricted question. This is a mathematical proof. No claim of formal verification is made for the block argument.
+For an integral-acyclic K this supplies an integral spanning (D−1)-tree through the omitted-ridge criterion. Components with many shared ridges and high eligible valence remain possible in the unrestricted question. This is a mathematical proof. No claim of formal verification is made for the block argument.
+
+## A uniform bound depending only on dimension
+
+In fact every family F of at most D−1 forbidden ridges satisfies both structural conditions. A nonzero simplicial (D−1)-cycle over any field needs at least D+1 facets. Start with a ridge of nonzero coefficient. Each of its D distinct codimension-one facets must occur in a second ridge of the cycle. These second ridges are distinct because two different D-vertex ridges share at most one (D−1)-vertex face. Therefore a cycle supported on F must vanish.
+
+For a fixed top simplex σ let t be the number of its facets in F and let N=D+1−t. After discarding those t vertices of the facet clique, each remaining forbidden ridge contains at most one edge label of the clique on the N eligible facets. Thus at most |F|−t≤N−2 edges are removed from a complete graph on N≥2 vertices. It remains connected, since a partition into parts of sizes a and N−a has at least N−1 edges across it. Both conditions follow. The valence bound of three is needed only on eligible rows; forbidden rows make no contribution to the relevant codimension-two coordinates.
+
+The component argument consequently works for any ordering in which each ordinary adjacency component has at most D−1 distinct ridges shared with later components. For a trivalent complex, this permits cycles in the bipartite incidence graph whenever this elimination ordering exists. At each step the eligible restricted graph contains every original internal ordinary edge, and the top-chain injectivity argument still applies. For D=3, two shared ridges are allowed at each step.
+
+The blocked-row lemma, clique argument, and triangular assembly were independently reviewed within W112. The uniform bound and its proof by edge connectivity were identified during that review.
