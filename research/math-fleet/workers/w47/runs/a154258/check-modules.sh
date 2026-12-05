@@ -6,7 +6,7 @@ build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build:${LEAN_PATH:-}"
 rc=0
-for source in periods/CoverBridge periods/PeriodicHoles positive/Positive counting/Counting lifting/RankLift even-search/Orientation criterion/Classification criterion/LocalCriterion finite-certificate/FiniteCertificate finite-prefix/FinitePrefix density/SupportDensity two-prime/Support two-prime/SupportedRep prime-cover-criterion/PrimeCoverCriterion; do
+for source in periods/CoverBridge periods/PeriodicHoles positive/Positive counting/Counting lifting/RankLift even-search/Orientation criterion/Classification criterion/LocalCriterion finite-certificate/FiniteCertificate finite-prefix/FinitePrefix density/SupportDensity two-prime/Support two-prime/SupportedRep prime-cover-criterion/PrimeCoverCriterion sparse-count/QuadraticLower sparse-count/SparseBounds; do
     name=${source##*/}
     cp "$packet/$source.lean" "$build/$name.lean" || exit 1
     sha256sum "$build/$name.lean"
