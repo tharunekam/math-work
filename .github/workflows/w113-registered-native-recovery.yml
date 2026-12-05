@@ -1,0 +1,32 @@
+name: W113 verify the registered C00 certificate and deliver H1
+on:
+  push:
+    branches:
+      - research/math-fleet/w113
+    paths:
+      - .github/workflows/w113-registered-native-recovery.yml
+permissions:
+  contents: read
+concurrency:
+  group: w113-registered-native-recovery
+  cancel-in-progress: false
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work'
+    uses: ./.github/workflows/w113-whole-c00-kernel.yml
+    with:
+      proof_commit: '05bd98fb1aea37d8b88a1d98b19e7c7428d79f2c'
+    permissions:
+      actions: read
+      contents: read
+  release:
+    needs: kernel
+    uses: ./.github/workflows/w113-final-h1-release.yml
+    with:
+      proof_commit: '05bd98fb1aea37d8b88a1d98b19e7c7428d79f2c'
+      verdict_artifact: ${{ needs.kernel.outputs.verdict_artifact }}
+    secrets:
+      publisher_token: ${{ secrets.W113_PUBLISH_TOKEN }}
+    permissions:
+      actions: read
+      contents: write
