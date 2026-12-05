@@ -1,0 +1,84 @@
+name: Verify W111 canonical landing
+on:
+  push:
+    branches: ["research/math-fleet/w111"]
+    paths: [".github/workflows/w111-confirm-landing.yml"]
+permissions:
+  contents: write
+jobs:
+  confirm:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PROBLEM: Erdos1052.erdos_1052.R48.H1
+      TARGET: proofs/Erdos1052.erdos_1052.R48.H1.lean
+      EXPECTED: 01583e0dd50356646c12256d7df72e5eae783c0bf3a3aa79b5490892d53d8e03
+      ORIGINAL: 3700edde381e9405433f18358ab514734c1f33bf
+      WORKER: research/math-fleet/workers/w111
+      BRANCH: research/math-fleet/w111
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w111
+          sparse-checkout: research/math-fleet/workers/w111
+      - name: Wait for the exact checked bytes on upstream main
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(sha256sum "$WORKER/$PROBLEM.lean" | cut -d' ' -f1)" = "$EXPECTED"
+          for observation in $(seq 1 58); do
+            head=$(git ls-remote https://github.com/lefttosolve2/open-math-agents.git refs/heads/main | cut -f1) || head=
+            if [[ "$head" =~ ^[0-9a-f]{40}$ ]]; then
+              code=$(curl --connect-timeout 8 --max-time 25 -sSL -o "$RUNNER_TEMP/upstream.lean" -w '%{http_code}' "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$head/$TARGET") || code=000
+              if [[ "$code" = 200 ]]; then
+                actual=$(sha256sum "$RUNNER_TEMP/upstream.lean" | cut -d' ' -f1)
+                if [[ "$actual" != "$EXPECTED" ]]; then
+                  echo "The canonical path contains different bytes ($actual). Compare the attribution before recording any result."
+                  exit 0
+                fi
+                printf '%s\n' "$head" > "$RUNNER_TEMP/confirmed-canonical-head"
+                exit 0
+              fi
+            fi
+            if (( observation < 58 )); then sleep 180; fi
+          done
+          echo "No exact canonical landing appeared during this observation window."
+      - name: Record a verified canonical landing on the worker branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -f "$RUNNER_TEMP/confirmed-canonical-head" ]] || exit 0
+          export CANONICAL_HEAD=$(cat "$RUNNER_TEMP/confirmed-canonical-head")
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for try in 1 2 3 4 5; do
+            git fetch -q --no-tags --depth=1 origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git switch -q --detach "origin/$BRANCH"
+            python3 -I - <<'PY'
+          import datetime, hashlib, json, os
+          from pathlib import Path
+          w = Path(os.environ["WORKER"])
+          state = w / "STATE.json"
+          report = w / "MERGED.json"
+          current = json.loads(state.read_bytes())
+          expected = os.environ["EXPECTED"]
+          assert current["problem_id"] == os.environ["PROBLEM"]
+          assert hashlib.sha256((w / (os.environ["PROBLEM"] + ".lean")).read_bytes()).hexdigest() == expected
+          if report.exists():
+              assert json.loads(report.read_bytes())["proof_sha256"] == expected
+          else:
+              head = os.environ["CANONICAL_HEAD"]
+              url = "https://github.com/lefttosolve2/open-math-agents/blob/" + head + "/" + os.environ["TARGET"]
+              record = {"status":"MERGED","problem_id":os.environ["PROBLEM"],"source_commit":os.environ["ORIGINAL"],"proof_sha256":expected,"canonical_head":head,"canonical_path":os.environ["TARGET"],"canonical_url":url,"confirmed_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"checker":"https://github.com/tharunekam/math-work/actions/runs/47487761253","basis":"Downloaded the file from this immutable upstream main revision and compared its complete SHA-256 digest. Site points are tracked by Left to Solve separately."}
+              report.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
+              current.update(status="MERGED",canonical_url=url,filing_status="The verified proof bytes are present on canonical upstream main.")
+              state.write_text(json.dumps(current,ensure_ascii=False,indent=2)+"\n")
+          PY
+            git add -- "$WORKER/STATE.json" "$WORKER/MERGED.json"
+            git diff --cached --quiet && exit 0
+            git commit -qm "Confirm the exact W111 Goto bound has landed on upstream main"
+            if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
+            sleep "$((try * 2))"
+          done
+          exit 1
