@@ -5,7 +5,7 @@ packet=$1
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
 export LEAN_PATH="$out:${LEAN_PATH:-}"
-for name in compact-cover/FiniteCharacter compact-cover/PrimeCharacter compact-cover/Progression periods/PeriodicHoles compact-cover/FibonacciCriterion; do
+for name in compact-cover/FiniteCharacter compact-cover/PrimeCharacter compact-cover/Progression periods/PeriodicHoles compact-cover/FibonacciCriterion positive/Positive criterion/LocalCriterion compact-cover/CounterexampleEquivalence; do
   src="$packet/$name.lean"
   short=${name##*/}
   printf 'source %s %s\n' "$name" "$(git hash-object "$src")"
