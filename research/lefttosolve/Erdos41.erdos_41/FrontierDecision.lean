@@ -8,7 +8,8 @@ public import FrontierInsertionIff
 
 namespace Erdos41.FrontierDecision
 
-private theorem all_bits (p : Nat → Bool) (d lo m : Nat) (bound : m<2^(2^d))
+/-- A balanced bit scan succeeds when every occupied index satisfies the predicate. -/
+theorem all_bits (p : Nat → Bool) (d lo m : Nat) (bound : m<2^(2^d))
     (each : ∀ i, i<2^d → m.testBit i=true → p (lo+i)=true) :
     FrontierSearch.allBits p d lo m=true := by
   induction d generalizing lo m with
