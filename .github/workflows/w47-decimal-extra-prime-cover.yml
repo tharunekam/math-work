@@ -1,0 +1,27 @@
+name: W47 local Fibonacci cover for 21-prime short windows
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-decimal-extra-prime-cover.yml
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/decimal_extra_prime_cover.py
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/decimal-extra-prime-expected.txt
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/prime-occupancy
+      - name: Replay every local covering and derivative assertion
+        working-directory: research/math-fleet/workers/w47/runs/a154258/prime-occupancy
+        run: |
+          set -euo pipefail
+          python3 --version
+          git hash-object decimal_extra_prime_cover.py
+          python3 decimal_extra_prime_cover.py | tee "$RUNNER_TEMP/w47-extra-prime-table.txt"
+          diff -u decimal-extra-prime-expected.txt "$RUNNER_TEMP/w47-extra-prime-table.txt"
