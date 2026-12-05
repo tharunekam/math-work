@@ -2,6 +2,7 @@ module
 
 prelude
 public import GeometricPriceGrid
+public import GeometricSeparation
 public import QuarterGeometricScalar
 
 @[expose] public section
@@ -24,11 +25,14 @@ theorem base_pos : 0<grid.K grid.J := by
   rw [endpoints.1]
   exact Nat.pow_pos (by decide)
 
-/-- Exact direct comparison of the geometric signal and noise; the
-independent BigInt checker evaluates these same 16.5-million-bit sides. -/
+/-- The normalized 145965-bit scalar inequality implies the full
+geometric signal separation by symbolic cancellation. -/
 theorem separates : grid.Separates 5 4 := by
   unfold RationalCubicShell.Grid.Separates
-  decide +kernel
+  have normalized := GeometricSeparation.sufficient A B J E 1 QuarterGeometricScalar.Z 5 4
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by simpa only [Nat.one_pow,Nat.one_mul] using QuarterGeometricScalar.quarter)
+  simpa only [Nat.one_pow,Nat.one_mul] using normalized
 
 /-- A cubic price exceeding 5/4 in every positive integral dilation
 of the explicit rank shell. -/

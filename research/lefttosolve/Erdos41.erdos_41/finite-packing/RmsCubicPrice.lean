@@ -2,6 +2,7 @@ module
 
 prelude
 public import ChargedCubicShell
+public import GeometricSeparation
 public import GeometricPriceGrid
 public import ChargedDiagonalLedger
 public import RmsGeometricScalar
@@ -58,11 +59,12 @@ set_option maxHeartbeats 140000000
 theorem endpoints : grid.K grid.J=511^262144 ∧ grid.K 0=512^262144 := by
   decide +kernel
 
-/-- Exact closed-sum comparison. The 33,022,788-bit integer sides are
-also checked by the independent native replay. -/
+/-- The 221581-bit normalized inequality implies the full closed-sum
+comparison by cancellation of the common geometric powers. -/
 theorem separates : grid.Separates 3 2 := by
   unfold ChargedCubicShell.Grid.Separates
-  decide +kernel
+  exact GeometricSeparation.sufficient A B J E D RmsGeometricScalar.Z 3 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) RmsGeometricScalar.three_halves
 
 theorem violation (t : Nat) (positive : 0<t) (a : Nat → Nat)
     (inj : ∀i j,2*t*511^262144<i → i≤2*t*512^262144 → 2*t*511^262144<j →
