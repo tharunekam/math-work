@@ -23,7 +23,7 @@
     "modern_registry_status": "The repaired canonical planner at 280bc224d5304ba92685b9d7d1e6c1c30238a0aa returned finish_existing_work on revision 2234, changed=false, with 53 earlier tasks. This worker retains its separately published atomic branch stake.",
     "distinct_from": "W140 owns sibling H1 with the final orientation true. W245 claims H2 with the final orientation false. W116 and W138 have different orientation hypotheses."
   },
-  "checkpoint_utc": "2026-12-05T12:59:14.853Z",
+  "checkpoint_utc": "2026-12-05T13:11:51.078Z",
   "phase": "OFFICIAL_CHECKS_REQUESTED",
   "exact_parent_check": "Fixed signed variables in lexicographic, one-based order\n[441, -477, -442, -449, 341, 511, -551]",
   "registered_checker": "Lean 4.33.1",
@@ -157,36 +157,17 @@
     "central_planner_receipt": "registry/planner-readback.json.gz"
   },
   "direct": {
-    "source_sha256": "3e1a91d3439fd29743a0d5907f605d9502bc71847f5a6f3fbb524d0b6fc58d58",
-    "bytes": 523746,
-    "learned_rows": 8930,
-    "reconstructed_lrat_sha256": "14ab0d3e196ba3b847479fa975fbca25f659ae3b28cee208bf58b42c74e2b7c8",
-    "standalone_c_checker_exit": 0,
+    "source_sha256": "9f7c8b12adf068843063fab5012e4f684315e71978536597807e090148fa447c",
+    "git_blob": "37b5942c292c98af71d6f81f8682b57949133a2a",
+    "bytes": 520996,
+    "geometry_rows": 6556,
+    "learned_rows": 8867,
+    "reconstructed_lrat_sha256": "c17bb3b395cebb798ab928b3ef3db6a57b67030fef5413c37960d30d05d45134",
+    "derived_hints": 300929,
+    "propagation_checks": 5142783,
     "stock_lint": "pass",
-    "stock_kernel": "rejected",
-    "checker_run": {
-      "id": 47517149538,
-      "job": 145665138127,
-      "source": "2267fa45f129a6caf876a1444d46b177a5190b09"
-    },
-    "first_rejection": {
-      "run": 47517149538,
-      "job": 145665138127,
-      "artifact": 15933705995,
-      "sha256": "9050a49b8da214632b43bb9af28f25b3e0119fd959af585a3a5b58f1010d58ba",
-      "manifest_members_rehashed": 12,
-      "exit": 1,
-      "lint_exit": 0,
-      "verdict": "rejected",
-      "reason": "does not compile",
-      "compiler_log": "",
-      "stdout_bytes": 0,
-      "stderr_bytes": 0,
-      "official_seconds": 229,
-      "attempted_source": "2267fa45f129a6caf876a1444d46b177a5190b09"
-    },
-    "next": "Diagnose the silent exit under upstream stock limits. Four-case route remains in separate official verification.",
-    "diagnostic": "Same source, command, stock checker and six-GiB ceiling. Observer records memory.events/peak and process RSS to diagnose the silent rejection. Replayed wrapper exit 0, 17 and signal 15."
+    "stock_kernel": "awaiting original checker with resource observations",
+    "numeric_source": "alternatives/direct-560/numeric.json"
   },
   "artifact_replay": {
     "script": "verification/verify_receipt.py",
@@ -236,5 +217,37 @@
       "canonical": "85535c25e88c9cfe090b5353a84bb64c3b8ae6ae",
       "unaltered_parent_files": 7
     }
+  },
+  "previous_direct_1040": {
+    "source_sha256": "3e1a91d3439fd29743a0d5907f605d9502bc71847f5a6f3fbb524d0b6fc58d58",
+    "bytes": 523746,
+    "learned_rows": 8930,
+    "reconstructed_lrat_sha256": "14ab0d3e196ba3b847479fa975fbca25f659ae3b28cee208bf58b42c74e2b7c8",
+    "standalone_c_checker_exit": 0,
+    "stock_lint": "pass",
+    "stock_kernel": "rejected",
+    "checker_run": {
+      "id": 47517149538,
+      "job": 145665138127,
+      "source": "2267fa45f129a6caf876a1444d46b177a5190b09"
+    },
+    "first_rejection": {
+      "run": 47517149538,
+      "job": 145665138127,
+      "artifact": 15933705995,
+      "sha256": "9050a49b8da214632b43bb9af28f25b3e0119fd959af585a3a5b58f1010d58ba",
+      "manifest_members_rehashed": 12,
+      "exit": 1,
+      "lint_exit": 0,
+      "verdict": "rejected",
+      "reason": "does not compile",
+      "compiler_log": "",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "official_seconds": 229,
+      "attempted_source": "2267fa45f129a6caf876a1444d46b177a5190b09"
+    },
+    "next": "Diagnose the silent exit under upstream stock limits. Four-case route remains in separate official verification.",
+    "diagnostic": "Same source, command, stock checker and six-GiB ceiling. Observer records memory.events/peak and process RSS to diagnose the silent rejection. Replayed wrapper exit 0, 17 and signal 15."
   }
 }
