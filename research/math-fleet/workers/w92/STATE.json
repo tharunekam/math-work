@@ -56,18 +56,22 @@
     "site_exact_path_present": false
   },
   "verified_helpers": {
-    "unique_declarations": 14,
+    "unique_declarations": 16,
     "source_commits": [
       "ef73485f77b5a1149d997273f6fab459d566fec1",
       "e117a964ab564ead93998bcdbd8fe26fc29d9be1",
       "e29617a010353f68f03f1b093dc5ea87ed187b62",
-      "88bc184cf1a008542c3e6f38defc4fac58fe8b98"
+      "88bc184cf1a008542c3e6f38defc4fac58fe8b98",
+      "aaf6888b14e3da433f42d5f96c9ebcc1b7b3c76b",
+      "b5d5bcae4bb106b341e7b06cebcb46526515ef7f"
     ],
     "runs": [
       "https://github.com/tharunekam/math-work/actions/runs/47485576722",
       "https://github.com/tharunekam/math-work/actions/runs/47487592101",
       "https://github.com/tharunekam/math-work/actions/runs/47489908222",
-      "https://github.com/tharunekam/math-work/actions/runs/47490332160"
+      "https://github.com/tharunekam/math-work/actions/runs/47490332160",
+      "https://github.com/tharunekam/math-work/actions/runs/47490715883",
+      "https://github.com/tharunekam/math-work/actions/runs/47491114770"
     ],
     "receipt": "research/math-fleet/workers/w92/STATE.json#checker_receipts",
     "latest_warnings": 0,
@@ -78,7 +82,9 @@
       "W92.FiniteExclusion.infinite_iff_finite_exclusion",
       "W92.FiniteExclusion.weird_divisor_eq_of_primitive",
       "W92.FloorPrime.infinitude_of_unbounded_primePairs",
+      "W92.FloorPrime.primitiveWeird_iff_prime_floor",
       "W92.FloorPrime.primitiveWeird_of_primePair",
+      "W92.FloorPrime.pseudoperfect_of_composite_floor",
       "W92.Pseudoperfect.composite_cofactor",
       "W92.Pseudoperfect.positive_multiple",
       "W92.Pseudoperfect.twoPow_mul_small_prime",
@@ -93,7 +99,7 @@
   "checker_receipts": {
     "problem_id": "Erdos470.erdos_470.parts.ii",
     "worker": "w92",
-    "scope": "Exploratory Lean compilation of 14 distinct helper declarations. The linked per-run archives preserve the original checker output and axiom reports.",
+    "scope": "Exploratory Lean compilation of 16 distinct helper declarations. The linked per-run archives preserve the original checker output and axiom reports.",
     "command": "lake env lean --json FleetExplore_<source_index>.lean",
     "research_root_sorry_count": 1,
     "root_proved": false,
@@ -986,20 +992,732 @@
         ],
         "join_to_raw_stdout": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47490332160/explore-0.stdout.log",
         "archived_receipt": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47490332160"
+      },
+      {
+        "run": 47490715883,
+        "job": 145582569757,
+        "artifact_id": 15920661643,
+        "artifact_zip_sha256": "9875033375954b857d3ef5c2ccc4861f79e5ee2782914496b78952dc12fe99da",
+        "url": "https://github.com/tharunekam/math-work/actions/runs/47490715883",
+        "checker_result": {
+          "axiom_audits": [
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.FloorPrime.primitiveWeird_of_primePair",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.FloorPrime.primitiveWeird_of_primePair' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.FloorPrime.infinitude_of_unbounded_primePairs",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.FloorPrime.infinitude_of_unbounded_primePairs' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.Pseudoperfect.twoPow_mul_small_prime",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.Pseudoperfect.twoPow_mul_small_prime' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.Pseudoperfect.positive_multiple",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.Pseudoperfect.positive_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.Pseudoperfect.composite_cofactor",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.Pseudoperfect.composite_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.FloorPrime.pseudoperfect_of_composite_floor",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.FloorPrime.pseudoperfect_of_composite_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.FloorPrime.primitiveWeird_iff_prime_floor",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.FloorPrime.primitiveWeird_iff_prime_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "checker_commit": "ab2cc0806bb982e6b8a0704a38fea3a2556dd2dc",
+          "compile_exit_codes": [
+            0
+          ],
+          "evidence_commit": "aaf6888b14e3da433f42d5f96c9ebcc1b7b3c76b",
+          "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+          "github_run_attempt": "1",
+          "github_run_id": "47490715883",
+          "github_sha": "aaf6888b14e3da433f42d5f96c9ebcc1b7b3c76b",
+          "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "mode": "explore",
+          "official_checked": false,
+          "schema_version": 1,
+          "status": "exploratory_compile_passed",
+          "upstream_merged": false
+        },
+        "displayed_lean_diagnostics": [
+          {
+            "caption": "",
+            "data": "This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`",
+            "endPos": {
+              "column": 76,
+              "line": 159
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "linter.style.moduleDocstring",
+            "pos": {
+              "column": 0,
+              "line": 159
+            },
+            "severity": "warning"
+          },
+          {
+            "caption": "",
+            "data": "This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`",
+            "endPos": {
+              "column": 2,
+              "line": 344
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "linter.style.moduleDocstring",
+            "pos": {
+              "column": 0,
+              "line": 339
+            },
+            "severity": "warning"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_bd41e1fbd5a3281b9b2019421e0d2889",
+            "endPos": {
+              "column": 6,
+              "line": 514
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 514
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.FloorPrime.primitiveWeird_of_primePair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 515
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 515
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_0622e9cb2b39a5037cf11e8718a2c4a3",
+            "endPos": {
+              "column": 6,
+              "line": 516
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 516
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.FloorPrime.infinitude_of_unbounded_primePairs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 517
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 517
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_4144931875642a1f7263ce3662eecf33",
+            "endPos": {
+              "column": 6,
+              "line": 518
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 518
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.Pseudoperfect.twoPow_mul_small_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 519
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 519
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_b40765e472d26da8b03d7f210d33e3cc",
+            "endPos": {
+              "column": 6,
+              "line": 520
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 520
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.Pseudoperfect.positive_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 521
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 521
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_462e36bc4bd85122c74e228fadf4e683",
+            "endPos": {
+              "column": 6,
+              "line": 522
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 522
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.Pseudoperfect.composite_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 523
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 523
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_7ab80f962c92d1f0d2dc05a9f228a8fa",
+            "endPos": {
+              "column": 6,
+              "line": 524
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 524
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.FloorPrime.pseudoperfect_of_composite_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 525
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 525
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_8a347a046a364d2fc87d79f69a05af45",
+            "endPos": {
+              "column": 6,
+              "line": 526
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 526
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.FloorPrime.primitiveWeird_iff_prime_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 527
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 527
+            },
+            "severity": "information"
+          }
+        ],
+        "join_to_raw_stdout": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47490715883/explore-0.stdout.log",
+        "archived_receipt": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47490715883"
+      },
+      {
+        "run": 47491114770,
+        "job": 145583817288,
+        "artifact_id": 15920203797,
+        "artifact_zip_sha256": "dec05521965a122f230fc25bd3aa02159c28a332f13eff17ef41649bd2b662c3",
+        "url": "https://github.com/tharunekam/math-work/actions/runs/47491114770",
+        "checker_result": {
+          "axiom_audits": [
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.FloorPrime.primitiveWeird_of_primePair",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.FloorPrime.primitiveWeird_of_primePair' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.FloorPrime.infinitude_of_unbounded_primePairs",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.FloorPrime.infinitude_of_unbounded_primePairs' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.Pseudoperfect.twoPow_mul_small_prime",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.Pseudoperfect.twoPow_mul_small_prime' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.Pseudoperfect.positive_multiple",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.Pseudoperfect.positive_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.Pseudoperfect.composite_cofactor",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.Pseudoperfect.composite_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.FloorPrime.pseudoperfect_of_composite_floor",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.FloorPrime.pseudoperfect_of_composite_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.FloorPrime.primitiveWeird_iff_prime_floor",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.FloorPrime.primitiveWeird_iff_prime_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "checker_commit": "ab2cc0806bb982e6b8a0704a38fea3a2556dd2dc",
+          "compile_exit_codes": [
+            0
+          ],
+          "evidence_commit": "b5d5bcae4bb106b341e7b06cebcb46526515ef7f",
+          "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+          "github_run_attempt": "1",
+          "github_run_id": "47491114770",
+          "github_sha": "b5d5bcae4bb106b341e7b06cebcb46526515ef7f",
+          "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "mode": "explore",
+          "official_checked": false,
+          "schema_version": 1,
+          "status": "exploratory_compile_passed",
+          "upstream_merged": false
+        },
+        "displayed_lean_diagnostics": [
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_74f591126232586ee82f209f0db92947",
+            "endPos": {
+              "column": 6,
+              "line": 514
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 514
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.FloorPrime.primitiveWeird_of_primePair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 515
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 515
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_b7415e3c47d5322f2a01713de3a431a4",
+            "endPos": {
+              "column": 6,
+              "line": 516
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 516
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.FloorPrime.infinitude_of_unbounded_primePairs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 517
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 517
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_4d5a014035dd13f949a4ef412ffbeaba",
+            "endPos": {
+              "column": 6,
+              "line": 518
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 518
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.Pseudoperfect.twoPow_mul_small_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 519
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 519
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_526fc70f8ac8f55deb3697533646860e",
+            "endPos": {
+              "column": 6,
+              "line": 520
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 520
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.Pseudoperfect.positive_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 521
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 521
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_9466375a0ab5f73b86a452b61534bbfe",
+            "endPos": {
+              "column": 6,
+              "line": 522
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 522
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.Pseudoperfect.composite_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 523
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 523
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_eb9c6c9d731c9519a3a89bab47dccf23",
+            "endPos": {
+              "column": 6,
+              "line": 524
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 524
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.FloorPrime.pseudoperfect_of_composite_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 525
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 525
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_9d13993f28d50d45bbab4a38e2afee92",
+            "endPos": {
+              "column": 6,
+              "line": 526
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 526
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.FloorPrime.primitiveWeird_iff_prime_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 527
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 527
+            },
+            "severity": "information"
+          }
+        ],
+        "join_to_raw_stdout": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47491114770/explore-0.stdout.log",
+        "archived_receipt": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47491114770"
       }
     ]
   },
   "raw_checker_receipts": {
     "index": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/original-replay-index.json",
     "replay_run_id": 47489369948,
-    "artifacts": 6,
-    "verified_raw_checksum_rows": 176,
+    "artifacts": 8,
+    "verified_raw_checksum_rows": 234,
     "official_checked": false,
-    "latest_replay_run_id": 47490640492,
+    "latest_replay_run_id": 47491485076,
     "replay_run_ids": [
       47489369948,
       47490360557,
-      47490640492
+      47490640492,
+      47491180028,
+      47491485076
     ]
   }
 }
