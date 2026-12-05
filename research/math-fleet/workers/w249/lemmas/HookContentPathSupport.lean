@@ -60,31 +60,22 @@ theorem hcBackPath_mem (s : Finset Cell) (t : HCGrid) (pivot : Cell)
       simpa using hs
     by_cases bad : start.1 < pivot.1 ∨ start.2 < pivot.2
     · simp [hcBackPath, hit, bad] at h
-    let left : Option ℤ :=
-      if pivot.2 < start.2 then hcRead s t (start.1, start.2-1) else none
-    let upper : Option ℤ :=
-      if 0 < start.1 then hcRead s t (start.1-1,start.2) else none
-    have reduced : (match hcBackwardChoice left upper with
-        | .stop => none
-        | .right => (hcBackPath s t pivot n (start.1,start.2-1)).map (start :: ·)
-        | .down => (hcBackPath s t pivot n (start.1-1,start.2)).map (start :: ·)) = some path := by
-      simpa only [hcBackPath, if_neg hit, if_neg bad] using h
-    cases ch : hcBackwardChoice left upper with
+    cases ch : hcBackwardChoice
+      (if pivot.2 < start.2 then hcRead s t (start.1,start.2-1) else none)
+      (if 0 < start.1 then hcRead s t (start.1-1,start.2) else none) with
     | stop =>
-      have impossible : (none : Option (List Cell)) = some path := by
-        simpa only [ch] using reduced
-      contradiction
+      simp only [hcBackPath, if_neg hit, if_neg bad, ch] at h
     | right =>
       have memLeft := hcCheckedStep_mem (hcBack_leftPresent ch)
       apply hcConsMap_mem (head := start) (tail := hcBackPath s t pivot n (start.1,start.2-1))
         (path := path) _ hs
       · intro xs eq; exact ih _ _ memLeft eq
-      · simpa only [ch] using reduced
+      · simpa only [hcBackPath, if_neg hit, if_neg bad, ch] using h
     | down =>
       have memUpper := hcCheckedStep_mem (hcBack_upperPresent ch)
       apply hcConsMap_mem (head := start) (tail := hcBackPath s t pivot n (start.1-1,start.2))
         (path := path) _ hs
       · intro xs eq; exact ih _ _ memUpper eq
-      · simpa only [ch] using reduced
+      · simpa only [hcBackPath, if_neg hit, if_neg bad, ch] using h
 
 end TableauFleet
