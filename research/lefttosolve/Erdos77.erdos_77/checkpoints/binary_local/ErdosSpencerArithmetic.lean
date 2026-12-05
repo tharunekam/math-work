@@ -83,7 +83,7 @@ theorem spencer_power (n k : ℕ) (big : 3≤k) (nk : k≤n) (fail : ¬criterion
   have hfact : (t:ℝ)^t≤(Real.exp 1)^t*(t.factorial:ℝ) :=by
     have a:=Real.pow_div_factorial_le_exp (t:ℝ) (Nat.cast_nonneg t) t
     have b:=(div_le_iff₀ (by exact_mod_cast Nat.factorial_pos t : (0:ℝ)<t.factorial)).mp a
-    rwa [Real.exp_one_pow]
+    simpa only [show Real.exp (t:ℝ)=(Real.exp 1)^t by simpa only [mul_one] using Real.exp_nat_mul 1 t] using b
   have combined : (t:ℝ)^t*(2:ℝ)^D≤12*(D:ℝ)*(Real.exp 1*(n:ℝ))^t :=by
     calc
       _ ≤ ((Real.exp 1)^t*t.factorial)*2^D :=mul_le_mul_of_nonneg_right hfact (by positivity)

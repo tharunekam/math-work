@@ -26,7 +26,7 @@ private theorem pair_and_diagonal (k : ℕ) : k+2*k.choose 2=k*k := by
 theorem exp_factorial_power (k : ℕ) : (k:ℝ)^k≤(Real.exp 1)^k*(k.factorial:ℝ) := by
   have a:=Real.pow_div_factorial_le_exp (k:ℝ) (Nat.cast_nonneg k) k
   have b := (div_le_iff₀ (by exact_mod_cast Nat.factorial_pos k : (0:ℝ)<k.factorial)).mp a
-  rwa [Real.exp_one_pow]
+  simpa only [show Real.exp (k:ℝ)=(Real.exp 1)^k by simpa only [mul_one] using Real.exp_nat_mul 1 k] using b
 
 theorem sqrt_two_square_index (k : ℕ) :
     ((Real.sqrt 2)^k)^k=(Real.sqrt 2)^k*2^(k.choose 2) := by
