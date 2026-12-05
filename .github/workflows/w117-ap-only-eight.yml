@@ -1,0 +1,149 @@
+name: W117 kernel-check the 201363-step AP-only eight-red template
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-ap-only-eight.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKET: research/math-fleet/workers/w117/ap-only-eight
+  W02: research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4
+jobs:
+  common:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      id: ${{ steps.archive.outputs.artifact-id }}
+      digest: ${{ steps.archive.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/ap-only-eight
+            research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2330/lookahead/hitting/eight-proof/ap-only/translated
+            research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-0030/hitting-formal/modular/checked-through-005
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - name: Rebuild the exact 1463-cut witness and ordinary-kernel-check its basis
+        run: |
+          set -euo pipefail
+          python3 "$PACKET/generate.py" "$W02/progress-2330/lookahead/hitting/eight-proof/ap-only/translated/hitting-certificate.bin" build
+          python3 -c 'import json; p=json.load(open("build/partition.json")); assert (p["chunk_count"],p["true_AP_words"],p["root_cut"])==(1463,201363,1462)'
+          python3 "$PACKET/make_core.py" "$W02/progress-0030/hitting-formal/modular/checked-through-005/PureCut.lean" build/APCore.lean
+          sha256sum build/APCore.lean
+          cp "$PACKET/compile_module.py" build/
+          cd build
+          python3 compile_module.py APCore APStates
+          python3 - <<'PY'
+          import pathlib, re
+          p=pathlib.Path("APShard00.lean").read_text()
+          text=p[p.index("theorem step"):].split("theorem step",1)[1]
+          term=text.split("theorem step",1)[0]
+          assert "by decide +kernel" in term
+          n=re.match(r"(\d+)",term).group(1)
+          pathlib.Path("APPilot.lean").write_text("import APStates\nnamespace GreenAP256\nset_option maxHeartbeats 160000000\nset_option maxRecDepth 200000\ntheorem step"+term+f"end GreenAP256\n#print axioms GreenAP256.step{n}\n")
+          PY
+          python3 compile_module.py APPilot
+      - id: archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ap-only-checked-basis
+          path: build/
+  cuts:
+    runs-on: ubuntu-24.04
+    needs: common
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15']
+    steps:
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - name: Check the assigned independent geometric cut implications
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASIS: ${{ needs.common.outputs.id }}
+          BASIS_SHA: ${{ needs.common.outputs.digest }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$BASIS/zip" > basis.zip
+          echo "$BASIS_SHA  basis.zip" | sha256sum -c -
+          unzip -q basis.zip -d build
+          cd build
+          python3 compile_module.py "APShard$SHARD"
+          mkdir ../checked
+          cp "APShard$SHARD."{lean,olean,log,json} ../checked/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ap-only-cuts-${{ matrix.shard }}
+          path: checked/
+  join:
+    runs-on: ubuntu-24.04
+    needs: [common,cuts]
+    timeout-minutes: 50
+    steps:
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+      - name: Authenticate 16 ordinary Lean shards and assemble the universal 256-cell root
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASIS: ${{ needs.common.outputs.id }}
+          BASIS_SHA: ${{ needs.common.outputs.digest }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$BASIS/zip" > basis.zip
+          echo "$BASIS_SHA  basis.zip" | sha256sum -c -
+          unzip -q basis.zip -d build
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > build/shard-artifacts.json
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          p=pathlib.Path("build");data=json.loads((p/"shard-artifacts.json").read_text())["artifacts"]
+          expected=json.loads((p/"partition.json").read_text())["sha256"]
+          for i in range(16):
+              name=f"APShard{i:02}";a,=[r for r in data if r["name"]==f"ap-only-cuts-{i:02}"]
+              raw=subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{a['id']}/zip"])
+              assert "sha256:"+hashlib.sha256(raw).hexdigest()==a["digest"]
+              import io
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  receipt=json.loads(z.read(name+".json")); assert receipt["exit"]==0 and receipt["source_sha256"]==expected[name+".lean"]
+                  for ext in ["lean","olean","log","json"]:
+                      d=z.read(name+"."+ext)
+                      if ext=="olean":assert hashlib.sha256(d).hexdigest()==receipt["object_sha256"]
+                      (p/(name+"."+ext)).write_bytes(d)
+          PY
+          cd build
+          python3 compile_module.py APJoined
+          grep -F "'GreenAP256.templateEight' depends on axioms:" APJoined.log
+          sha256sum *.lean *.olean > source-object-sha256.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w117-checked-ap256-eight-template
+          path: build/
