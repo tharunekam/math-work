@@ -62,7 +62,7 @@ jobs:
           shopt -s nullglob
           sources=(../evidence/research/math-fleet/workers/w58/helpers/*.lean)
           modules=../evidence/research/math-fleet/workers/w58/three_cube_bridge
-          for module in Q3GramBound Q3MaskLayout Q3MaskGeometry Q3MaskEncode; do
+          for module in Q3GramBound Q3MaskLayout Q3EncodingTable Q3MaskGeometry Q3MaskEncode; do
             sources+=("$modules/$module.lean")
           done
           (( ${#sources[@]} > 0 ))
@@ -72,7 +72,7 @@ jobs:
             sha256sum "$source" >> "$results/source-sha256.txt"
             args=(lake env lean -DwarningAsError=true "$source")
             case "$name" in
-              Q3Certificate|Q3SamplingBridge|Q3GramBound|Q3MaskLayout|Q3MaskGeometry|Q3MaskEncode)
+              Q3Certificate|Q3SamplingBridge|Q3GramBound|Q3MaskLayout|Q3EncodingTable|Q3MaskGeometry|Q3MaskEncode)
                 cp "$source" "$name.lean"
                 mkdir -p .lake/build/lib/lean
                 args=(lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$name.olean" "$name.lean")

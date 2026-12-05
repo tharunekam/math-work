@@ -1,4 +1,5 @@
 import Q3MaskGeometry
+import Q3EncodingTable
 
 open scoped Classical BigOperators
 
@@ -8,30 +9,6 @@ open MathFleet.W58.Q3Certificate MathFleet.W58.Q3Sampling
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
-
-/-- Pack the twelve local edge indicators into their lexicographic bit positions. -/
-def encode (b : Fin 12 → Bool) : Fin 4096 :=
-  ⟨(∑ e : Fin 12, if b e then 2^e.val else 0) % 4096, Nat.mod_lt _ (by decide)⟩
-
-private theorem decode : ∀ (b : Fin 12 → Bool) (e : Fin 12),
-    edgeBit (encode b).val e.val = if b e then 1 else 0 := by decide +kernel
-
-private theorem endpoint_pair : ∀ (w : Fin 8) (i : Fin 3),
-    let e := edgeId w i
-    (w = low e ∧ stepWord w i = stepWord (low e) (axis e)) ∨
-      (w = stepWord (low e) (axis e) ∧ stepWord w i = low e) := by decide +kernel
-
-def squareTest (g : Fin 4096) : Prop :=
-  ∀ (w : Fin 8) (i j : Fin 3), i ≠ j →
-    ¬ (maskBit g.val w i = 1 ∧ maskBit g.val w j = 1 ∧
-       maskBit g.val (stepWord w i) j = 1 ∧ maskBit g.val (stepWord w j) i = 1)
-
-private instance (g : Fin 4096) : Decidable (squareTest g) := by
-  unfold squareTest
-  infer_instance
-
-private theorem faceMask : ∀ g : Fin 4096, noFullFace g.val = true ↔ squareTest g := by
-  decide +kernel
 
 variable {n : ℕ}
 
