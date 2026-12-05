@@ -97,13 +97,15 @@ private theorem upper_smooth_bound (A : Set ℕ) (B3 : NtupleCondition A 3) (d a
     (mul_le_mul_left bd).mp (by nlinarith)
   have cap := mul_le_mul_of_nonneg_left (density_bound A B3 (a*v)) ep
   linarith
-def DriftOn (A : Set ℕ) (g : ℕ→ℕ) (k s : ℕ) :=
-  Tendsto (fun v => density A (s*(k*g v))-density A (k*g v)) atTop (𝓝 0)
+def FamilyDrift (sets : ℕ→Set ℕ) (g : ℕ→ℕ) (k s : ℕ) :=
+  Tendsto (fun v => density (sets v) (s*(k*g v))-density (sets v) (k*g v)) atTop (𝓝 0)
 
-theorem stable_from_smooth_on (A : Set ℕ) (B3 : NtupleCondition A 3)
+abbrev DriftOn (A : Set ℕ) (g : ℕ→ℕ) (k s : ℕ) := FamilyDrift (fun _ => A) g k s
+
+theorem stable_from_smooth_family (sets : ℕ→Set ℕ) (B3 : ∀n,NtupleCondition (sets n) 3)
     (g : ℕ→ℕ) (positive : ∀ᶠ v : ℕ in atTop,0<g v)
-    (smooth : ∀s k : ℕ,Smooth s → 0<k → DriftOn A g k s) (d : ℕ) (dp : 0<d) :
-    Tendsto (fun v => density A (d*g v)-density A (g v)) atTop (𝓝 0) := by
+    (smooth : ∀s k : ℕ,Smooth s → 0<k → FamilyDrift sets g k s) (d : ℕ) (dp : 0<d) :
+    Tendsto (fun v => density (sets v) (d*g v)-density (sets v) (g v)) atTop (𝓝 0) := by
   apply Metric.tendsto_nhds.mpr
   intro ε ep
   let η := min (ε/16) (1/2:ℝ)
@@ -131,23 +133,29 @@ theorem stable_from_smooth_on (A : Set ℕ) (B3 : NtupleCondition A 3)
     exact_mod_cast (show (q:ℝ)*(d:ℝ)≤(p:ℝ) by linarith)
   have rho : (0:ℝ)<ε/8 := by positivity
   have near (s k : ℕ) (hs : Smooth s) (kp : 0<k) :
-      ∀ᶠ v : ℕ in atTop, -(ε/8)<density A (s*(k*g v))-density A (k*g v) ∧
-        density A (s*(k*g v))-density A (k*g v)<ε/8 := by
+      ∀ᶠ v : ℕ in atTop, -(ε/8)<density (sets v) (s*(k*g v))-density (sets v) (k*g v) ∧
+        density (sets v) (s*(k*g v))-density (sets v) (k*g v)<ε/8 := by
     exact (smooth s k hs kp).eventually (Ioo_mem_nhds (neg_lt_zero.mpr rho) rho)
   filter_upwards [near a 1 sa (by decide),near b d sb dp,
     near p 1 sp (by decide),near q d sq dp,positive] with v ha hb hp hq vpos
   simp only [Nat.one_mul] at ha hp
-  have lower_bound := lower_smooth_bound A B3 d a b (g v) dp (smooth_pos sa) (smooth_pos sb)
+  have lower_bound := lower_smooth_bound (sets v) (B3 v) d a b (g v) dp (smooth_pos sa) (smooth_pos sb)
     (by omega) η ηp.le lower left_order
-  have upper_bound := upper_smooth_bound A B3 d p q (g v) dp (smooth_pos sp) (smooth_pos sq)
+  have upper_bound := upper_smooth_bound (sets v) (B3 v) d p q (g v) dp (smooth_pos sp) (smooth_pos sq)
     (by omega) η ηp.le upper right_order
-  change dist (density A (d*g v)-density A (g v)) 0<ε
+  change dist (density (sets v) (d*g v)-density (sets v) (g v)) 0<ε
   rw [Real.dist_eq,sub_zero,abs_lt]
   obtain ⟨al,ah⟩ := ha
   obtain ⟨bl,bh⟩ := hb
   obtain ⟨pl,ph⟩ := hp
   obtain ⟨ql,qh⟩ := hq
   constructor <;> linarith
+
+theorem stable_from_smooth_on (A : Set ℕ) (B3 : NtupleCondition A 3)
+    (g : ℕ→ℕ) (positive : ∀ᶠ v : ℕ in atTop,0<g v)
+    (smooth : ∀s k : ℕ,Smooth s → 0<k → DriftOn A g k s) (d : ℕ) (dp : 0<d) :
+    Tendsto (fun v => density A (d*g v)-density A (g v)) atTop (𝓝 0) :=
+  stable_from_smooth_family (fun _ => A) (fun _ => B3) g positive smooth d dp
 
 /-- Two multiplicatively independent multipliers imply stability at every
 fixed integer dilation of the counting function. -/

@@ -15,14 +15,15 @@ noncomputable def density (A : Set ℕ) (v : ℕ) : ℝ := (count A v:ℝ)/(v:�
 def StableAt (A : Set ℕ) (d : ℕ) :=
   Tendsto (fun v : ℕ => density A (d*v)-density A v) atTop (𝓝 0)
 
-theorem eventually_linear_on {A : Set ℕ} {d : ℕ} (d0 : 0<d) (g : ℕ→ℕ)
+theorem eventually_linear_family {sets : ℕ→Set ℕ} {d : ℕ} (d0 : 0<d) (g : ℕ→ℕ)
     (positive : ∀ᶠ n : ℕ in atTop, 0<g n)
-    (stable : Tendsto (fun n => density A (d*g n)-density A (g n)) atTop (𝓝 0)) :
-    ∀ᶠ n : ℕ in atTop, LinearAt A (g n) d := by
+    (stable : Tendsto (fun n => density (sets n) (d*g n)-density (sets n) (g n)) atTop (𝓝 0)) :
+    ∀ᶠ n : ℕ in atTop, LinearAt (sets n) (g n) d := by
   have dr : 0<(d:ℝ) := by exact_mod_cast d0
   have eps : 0<(1:ℝ)/d := by positivity
   have near := stable.eventually (Ioo_mem_nhds (neg_lt_zero.mpr eps) eps)
   filter_upwards [near,positive] with n between pos
+  let A := sets n
   let v := g n
   have vr : 0<(v:ℝ) := by exact_mod_cast pos
   have scale : 0<(d:ℝ)*v := mul_pos dr vr
@@ -41,6 +42,12 @@ theorem eventually_linear_on {A : Set ℕ} {d : ℕ} (d0 : 0<d) (g : ℕ→ℕ)
   constructor
   · exact_mod_cast (show (count A (d*v):ℝ)≤(d:ℝ)*(count A v:ℝ)+(v:ℝ) by linarith)
   · exact_mod_cast (show (d:ℝ)*(count A v:ℝ)≤(count A (d*v):ℝ)+(v:ℝ) by linarith)
+
+theorem eventually_linear_on {A : Set ℕ} {d : ℕ} (d0 : 0<d) (g : ℕ→ℕ)
+    (positive : ∀ᶠ n : ℕ in atTop, 0<g n)
+    (stable : Tendsto (fun n => density A (d*g n)-density A (g n)) atTop (𝓝 0)) :
+    ∀ᶠ n : ℕ in atTop, LinearAt A (g n) d :=
+  eventually_linear_family (sets:=fun _ => A) d0 g positive stable
 
 private theorem eventually_linear {A : Set ℕ} {d : ℕ} (d0 : 0<d) (stable : StableAt A d) :
     ∀ᶠ v : ℕ in atTop, LinearAt A v d :=
