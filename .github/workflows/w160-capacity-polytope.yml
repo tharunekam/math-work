@@ -1,0 +1,27 @@
+name: Replay all heavy-core Vega16 polytope vertices and exact half minima
+on:
+  push:
+    branches: [research/math-fleet/w160]
+    paths:
+      - 'research/math-fleet/workers/w160/vega16/capacity-polytope/**'
+      - '.github/workflows/w160-capacity-polytope.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w160/vega16
+          persist-credentials: false
+      - name: Recompute 32 exact cuts and compare all 19688 minima for each objective
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w160/vega16/capacity-polytope
+          python3 verify.py | tee replay.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w160-complete-vertex-replay
+          path: research/math-fleet/workers/w160/vega16/capacity-polytope/replay.json
