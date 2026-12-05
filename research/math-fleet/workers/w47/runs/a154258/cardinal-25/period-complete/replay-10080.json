@@ -1,0 +1,51 @@
+{
+  "scope": "For each input parity, all odd primes whose Fibonacci pair period divides 10080 jointly fail to cover every admissible shift; primes outside the factorized sample are included by a cofactor bound.",
+  "toolchain": {
+    "python": "3.12.16",
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "compile": "c++ -std=c++20 -O3 -march=native singleton-cover.cpp -o singleton-cover",
+  "source_blobs": {
+    "singleton.py": "08f6805aa580619eec65e6ffaf5b0c471b7cd6b8",
+    "singleton-cover.cpp": "f4f6abd179acaa91714d989b39e1a76eb19dc89c",
+    "check-singleton.py": "4597881656f70fe61204f35ac4c386c53f245ab3"
+  },
+  "regression": {
+    "seed": 4321,
+    "cases": 640,
+    "positive": 411,
+    "negative": 229
+  },
+  "runs": [
+    {
+      "parity": 0,
+      "receipt": "weighted10080-0.json",
+      "sha256": "01f709d02ce064537fc6940d614f71534216775f64d8facab96ad982310fdbfe",
+      "distinct_shifts": 4323,
+      "pairwise_gcd_checks": 9342003,
+      "explicit_primes": 66,
+      "omitted_prime_count_bound": 94,
+      "nodes": 13579,
+      "weighted_cuts": 11871,
+      "feasible": false,
+      "command": "python3 singleton.py 10080 0 100 1000000 30000 --replay weighted10080-0.json --binary ./singleton-cover",
+      "checker_exit": 0,
+      "byte_comparison_exit": 0
+    },
+    {
+      "parity": 1,
+      "receipt": "weighted10080-1.json",
+      "sha256": "48e40ab96cd60fa68080178be209c7640077f3234934e63488bf36544aa3021e",
+      "distinct_shifts": 4323,
+      "pairwise_gcd_checks": 9342003,
+      "explicit_primes": 67,
+      "omitted_prime_count_bound": 91,
+      "nodes": 11442,
+      "weighted_cuts": 10086,
+      "feasible": false,
+      "command": "python3 singleton.py 10080 1 100 1000000 30000 --replay weighted10080-1.json --binary ./singleton-cover",
+      "checker_exit": 0,
+      "byte_comparison_exit": 0
+    }
+  ]
+}
