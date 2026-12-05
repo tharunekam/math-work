@@ -66,69 +66,7 @@ def accepted(m,region):
     need(set(rows)==set(m["files"]) and all(rows[t]["sha256"]==m["files"][t] for t in rows),"missing accepted official obligation")
     return rows,fresh
 
-def git(cwd,*args,data=None,env=None,check=True):
-    q=subprocess.run(["git","-C",str(cwd),*map(str,args)],input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,timeout=900)
-    if check and q.returncode:raise RuntimeError(f"Git operation {args[0]} failed: "+q.stderr.decode(errors="replace")[-420:])
-    return q
-
-def submit(m,src,title,body,branch):
-    token=os.getenv("W113_PUBLISH_TOKEN") or os.getenv("GH_TOKEN")
-    base=m["upstream"]
-    status={"status":"READY_FOR_PUBLISH","fork":FORK,"upstream":UPSTREAM,"base":base,"branch":branch}
-    if not token:return dict(status,detail="The job has a worker-repository credential only.")
-    env=dict(os.environ,GH_TOKEN=token)
-    def external(path):
-        try:p=subprocess.run(["gh","api","repos/"+path],env=env,capture_output=True,timeout=90)
-        except (OSError,subprocess.TimeoutExpired):return None
-        return json.loads(p.stdout) if p.returncode==0 else None
-    def existing():
-        prs=external(UPSTREAM+"/pulls?state=all&base=main&head=tharunekam%3A"+branch)
-        return next((x for x in (prs or []) if x["head"]["ref"]==branch),None)
-    known=existing()
-    if known:return dict(status,status="MERGED" if known.get("merged_at") else "SUBMITTED" if known["state"]=="open" else "CLOSED",url=known["html_url"])
-    permissions=external(FORK)
-    if not permissions or not permissions.get("permissions",{}).get("push"):return dict(status,detail="The authenticated repository credential cannot write the submission fork.")
-    head=external(UPSTREAM+"/git/ref/heads/main")
-    if not head or head["object"]["sha"]!=base:return dict(status,detail="Upstream advanced after this exact official check; verify the new base before filing.")
-    work=Path(tempfile.mkdtemp());gen=dict(env,GIT_TERMINAL_PROMPT="0",GIT_CONFIG_COUNT="1",GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
-                  GIT_CONFIG_VALUE_0="AUTHORIZATION: basic "+base64.b64encode(("x-access-token:"+token).encode()).decode())
-    try:
-        git(work,"init","--quiet");git(work,"remote","add","origin","https://github.com/"+UPSTREAM+".git");git(work,"remote","add","submission","https://github.com/"+FORK+".git")
-        git(work,"fetch","--quiet","--no-tags","--depth=1","--filter=blob:none","origin",base,env=gen)
-        git(work,"read-tree",base,env=gen)
-        for t,wanted in m["files"].items():
-            f=src/t;need(sha(f)==wanted,"source changed before fork delivery")
-            oid=git(work,"hash-object","-w",f).stdout.decode().strip();git(work,"update-index","--add","--cacheinfo",f"100644,{oid},{t}",env=gen)
-        tree=git(work,"write-tree",env=gen).stdout.decode().strip();changed=git(work,"diff-tree","-r","--no-commit-id","--name-only",base,tree,env=gen).stdout.decode().splitlines()
-        need(set(changed)==set(m["files"])-set(m["preexisting"]),"unexpected fork edits")
-        if not changed:return dict(status,status="ALREADY_UPSTREAM")
-        git(work,"config","user.name","W113 research worker");git(work,"config","user.email","w113@users.noreply.github.com")
-        commit=git(work,"commit-tree",tree,"-p",base,data=(title+"\n").encode(),env=gen).stdout.decode().strip()
-        ref="refs/heads/"+branch;remote=git(work,"ls-remote","submission",ref,env=gen).stdout.decode().split()
-        if remote:
-            git(work,"fetch","--quiet","--no-tags","--depth=1","submission",ref,env=gen)
-            if git(work,"rev-parse","FETCH_HEAD^{tree}").stdout.decode().strip()!=tree:return dict(status,detail="A different fork tree occupies the submission branch.")
-            commit=remote[0]
-        else:
-            result=git(work,"push","--quiet","submission",f"{commit}:{ref}",env=gen,check=False)
-            observed=git(work,"ls-remote","submission",ref,env=gen).stdout.decode().split()
-            if not observed or observed[0]!=commit:return dict(status,detail="The submission fork did not confirm the checked commit.")
-        status["fork_commit"]=commit
-        for attempt in range(2):
-            prior=existing()
-            if prior:return dict(status,status="MERGED" if prior.get("merged_at") else "SUBMITTED" if prior["state"]=="open" else "CLOSED",url=prior["html_url"])
-            try:p=subprocess.run(["gh","pr","create","--repo",UPSTREAM,"--base","main","--head","tharunekam:"+branch,"--title",title,"--body-file",str(body)],env=env,cwd=work,capture_output=True,timeout=120)
-            except (OSError,subprocess.TimeoutExpired):
-                prior=existing()
-                if prior:return dict(status,status="MERGED" if prior.get("merged_at") else "SUBMITTED" if prior["state"]=="open" else "CLOSED",url=prior["html_url"])
-                return dict(status,detail="The fork commit is confirmed; GitHub did not confirm whether it created the pull request.")
-            prior=existing()
-            if prior:return dict(status,status="MERGED" if prior.get("merged_at") else "SUBMITTED" if prior["state"]=="open" else "CLOSED",url=prior["html_url"])
-            if p.returncode==0:return dict(status,status="SUBMITTED",url=p.stdout.decode().strip())
-            if b"502" not in p.stderr and b"timeout" not in p.stderr.lower():break
-            time.sleep(5)
-        return dict(status,detail="The fork commit is confirmed; upstream did not confirm a pull request.")
-    finally:shutil.rmtree(work,ignore_errors=True)
+from publication import git, submit, bind_requirements
 
 def register(files,manifest):
     expected=DEST/"verified-manifest.json";index={}
@@ -163,13 +101,17 @@ def main():
     from batch_plan import make_plan, write_packets
     plan=make_plan(m["files"],m["preexisting"],ROOT)
     write_packets(OUT,plan,ROOT,RUN,m["upstream"],rows)
+    shutil.copyfile(Path(__file__).with_name("resume_batches.py"),OUT/"resume_batches.py")
+    shutil.copyfile(Path(__file__).with_name("publication.py"),OUT/"publication.py")
     results={}
     for part in plan:
         name=part["id"]
+        requirements=bind_requirements(part,m["files"],raw)
+        write(OUT/"batches"/name/"required-blobs.json",requirements)
         if part["after"]:
             results[name]={"status":"WAITING_FOR_PREREQUISITES","requires_batches":part["after"]}
             continue
-        subset=dict(m,files={t:m["files"][t] for t in part["paths"]},preexisting=[])
+        subset=dict(m,files={t:m["files"][t] for t in part["paths"]},preexisting=[],required_blobs=requirements)
         directory=OUT/"batches"/name
         try:
             results[name]=submit(subset,raw,(directory/"PR-title.txt").read_text().strip(),
@@ -182,7 +124,7 @@ def main():
                      "READY_FOR_PUBLISH","fork":FORK,"upstream":UPSTREAM,"base":m["upstream"],"batches":results}
     if status["status"]=="READY_FOR_PUBLISH":
         write(OUT/"READY_FOR_PUBLISH.json",dict(status,source_root="upstream-files",archive="upstream-files.tar.xz",
-              batch_plan="batch-plan.json",batch_packets="batches",raw_receipts="receipt-zips",manifest="verified-manifest.json"))
+              batch_plan="batch-plan.json",batch_packets="batches",resume_command="python3 resume_batches.py .",raw_receipts="receipt-zips",manifest="verified-manifest.json"))
     write(OUT/"publication.json",status);manifest={"status":status["status"],"upstream_base":m["upstream"],"proof_commit":region["proof_commit"],
           "target":ROOT,"full_H1":region,"official_files":m["files"],"source_archive_sha256":m["archive_sha256"],"tested_paths":rows,
           "source_archives":m["physical_archives"],"current_checker_zips":new,"original_checker_zips":m["original_receipt_archives"],
