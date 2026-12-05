@@ -1,0 +1,22 @@
+{
+  "workflow_run": 47567605875,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47567605875",
+  "checked_commit": "f2365b62215eafed64b1e3116d3bc9c2ecf68860",
+  "job": 145822825709,
+  "job_conclusion": "success",
+  "exit": 0,
+  "commands": [
+    "python3 -I \"lane/$INVENTORY/check.py\"",
+    "python3 -I \"lane/$INVENTORY/check_empty_paths.py\" auditor \"lane/$INVENTORY/verify_empty_paths.py\"",
+    "python3 -I \"lane/$INVENTORY/check_fang_paths.py\" auditor \"lane/$INVENTORY/verify_empty_paths.py\" \"lane/$INVENTORY/verify_fang_paths.py\""
+  ],
+  "stdout": [
+    "----------------------------------------------------------------------",
+    "Ran 4 tests in 0.008s",
+    "",
+    "OK",
+    "{\"changed_then_reverted\": \"verified_empty\", \"equal_tips_independent_edits\": \"different_trees\", \"missing_commit\": \"unavailable\", \"multiple_best_bases\": \"unavailable\", \"partition_sha256\": {\"unresolved.jsonl.gz\": \"a71f0d0fc02cf7f3c47a6bed78ea401ee1febcaa8ab81b21e883bb118401e2e2\", \"verified-paths.jsonl.gz\": \"aaf0f172512b4a5bd35ff62ebd40ef7af4cafbfbee1106781941fdef06997169\", \"zero-tree-certificates.jsonl.gz\": \"8291fda72057fb15d0aa9453e9eed0106c67708f38504f8c34c0ce09597b92eb\"}, \"preserved_nonempty\": 1, \"preserved_raw_gap\": 1, \"shallow\": \"unavailable\"}",
+    "{\"complete\": true, \"directories_cached\": 8, \"scenarios\": [\"three_dot_add_and_remove_despite_equal_tips\", \"same_proofs_directory\", \"same_root_tree\", \"executable_mode_change\", \"non_directory_prefix\", \"missing_history\"]}"
+  ],
+  "scope": "Native Git fixtures for the PR path auditor and two-path comparator."
+}
