@@ -323,3 +323,6 @@ Sent four independent number-field estimates to pinned Lean. Local factors use g
 
 
 The complete suite halted before any middle row on an elaboration-depth error while constructing literal Finset membership. Compile membership over variables, then instantiate the already verified numeric equalities and bounds. The rerun may reuse authenticated, matching preparatory artifacts from the failed predecessor.
+
+
+A positive proportion of either parity (and every fixed progression with a surviving zero-shift Fibonacci class) has ≫log X/loglog X registered triples disjoint in all three coordinates. The conflict-graph second moment controls repeated Fibonacci, Catalan, and prime coordinates independently. The mean maximum matching is between that lower bound and O(log X·logloglog X/loglog X). This is an unconditional written deduction on large sets; no full-target proof.
