@@ -10,6 +10,8 @@ import tempfile
 
 PREFIX = "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2"
 CANDIDATES = [PREFIX]
+FAMILY_BYTES=b"Erdos1052"
+FAMILY_PREFIXES=("Erdos1052.erdos_1052",)
 IDS = re.compile(r"Erdos1052\.erdos_1052(?:\.(?:R|H)\d+)*")
 ANCESTORS = set()
 for candidate in CANDIDATES:
@@ -114,7 +116,7 @@ def workers(out):
             if meta.split()[1]!=b"blob":
                 continue
             obj = meta.split()[2].decode()
-            if b"Erdos1052" in bpath:
+            if FAMILY_BYTES in bpath:
                 for t in {i for i in IDS.findall(path) if interesting(i)}:
                     filenames[t][path+" "+obj].add(ref)
             if manifest(path):
@@ -126,7 +128,7 @@ def workers(out):
     required_bytes = 0
     for sha,raw in objects(repo,paths):
         required_bytes += len(raw)
-        if b"Erdos1052" not in raw:
+        if FAMILY_BYTES not in raw:
             continue
         text = raw.decode(errors="replace")
         found = sorted({i for i in IDS.findall(text) if interesting(i)})
@@ -170,7 +172,7 @@ def fork(out):
     for sha,raw in objects(repo,directory_ids):
         files = {}
         for _,name,obj in tree_entries(raw):
-            if not name.startswith("Erdos1052.erdos_1052") or not name.endswith(".lean"):
+            if not name.startswith(FAMILY_PREFIXES) or not name.endswith(".lean"):
                 continue
             id = name[:-5]
             parent = id.rsplit(".R",1)[0] if re.search(r"\.R\d+$",id) else None
