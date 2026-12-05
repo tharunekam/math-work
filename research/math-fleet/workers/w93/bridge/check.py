@@ -26,7 +26,6 @@ base = evidence / "research/math-fleet/workers/w93/bridge/W40SemanticBase.lean"
 target = "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1"
 results.mkdir(exist_ok=True)
 search = {p.stem.replace(".", "_").replace("-", "_"): p for p in (canonical / "reductions").glob("*.lean")}
-done = set()
 inputs = []
 
 def command(args, log):
@@ -39,52 +38,20 @@ def command(args, log):
         annotate(log + ": " + msg[-3500:])
         raise SystemExit(completed.returncode)
 
-def source_dependencies(raw):
-    pattern = r"^[ \t]*(?:(?:public|private|meta)[ \t]+)*import[ \t]+(?:all[ \t]+)?([^\s]+)"
-    return re.findall(pattern, raw.decode(), re.M)
+library = formal / "OMAReductions"
+library.mkdir(exist_ok=True)
+for sanitized, source in search.items():
+    raw = source.read_bytes()
+    (library / ("R_" + sanitized + ".lean")).write_bytes(raw)
+    inputs.append((hashlib.sha256(raw).hexdigest(), source.name))
 
-
-def compile_formal(name):
-    normalized = name.replace("«", "").replace("»", "")
-    rel = Path(*normalized.split("."))
-    source = (formal / rel).with_suffix(".lean")
-    if not source.is_file():
-        if name.startswith("FormalConjectures."):
-            raise ValueError("missing pinned Formal Conjectures source: " + str(source))
-        return
-    obj = (formal / ".lake/build/lib/lean" / rel).with_suffix(".olean")
-    if obj.exists():
-        return
-    print("Compiling", source.relative_to(formal), flush=True)
-    for dep in source_dependencies(source.read_bytes()):
-        module(dep)
-    obj.parent.mkdir(parents=True, exist_ok=True)
-    command(["lake", "env", "lean", "-o", str(obj), str(source)], "formal-" + normalized + ".log")
-
-
-def module(name):
-    if name in done:
-        return
-    done.add(name)
-    prefix = "OMAReductions.R_"
-    if not name.startswith(prefix):
-        compile_formal(name)
-        return
-    source = search[name[len(prefix):]]
-    contents = source.read_bytes()
-    inputs.append((hashlib.sha256(contents).hexdigest(), source.name))
-    for dep in source_dependencies(contents):
-        module(dep)
-    rel = Path(*name.split("."))
-    dest = (formal / rel).with_suffix(".lean")
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(contents)
-    obj = (formal / ".lake/build/lib/lean" / rel).with_suffix(".olean")
-    obj.parent.mkdir(parents=True, exist_ok=True)
-    command(["lake", "env", "lean", "-o", str(obj), str(dest)], "compile-" + name + ".log")
-
+# Same library registration and build mode as the pinned upstream tools/check.sh.
+settings = formal / "lakefile.toml"
+with settings.open("a") as config:
+    config.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n')
+    config.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
 parent = "OMAReductions.R_" + target.replace(".", "_")
-module(parent)
+command(["lake", "build", parent], "build-canonical-ancestry.log")
 bridge_text = bridge.read_text()
 base_text = base.read_text()
 assert base_text.startswith("import Mathlib")
