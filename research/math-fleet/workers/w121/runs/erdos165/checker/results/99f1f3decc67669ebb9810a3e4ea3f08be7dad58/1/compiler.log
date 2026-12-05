@@ -1,0 +1,32 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (624ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (645ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (736ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (922ms)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyDisjointBlockerPools.olean RamseyDisjointBlockerPools.lean
+RamseyDisjointBlockerPools.lean:30:0: warning: automatically included section variable(s) unused in theorem `Erdos165.DisjointBlockerPools.graft_triangleFree`:
+  [DecidableEq V]
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseyDisjointBlockerPools.lean:59:0: warning: automatically included section variable(s) unused in theorem `Erdos165.DisjointBlockerPools.avoid_member`:
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseyDisjointBlockerPools.lean:154:0: warning: automatically included section variable(s) unused in theorem `Erdos165.DisjointBlockerPools.colorJoin_triangleFree`:
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.DisjointBlockerPools.small_bad_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.DisjointBlockerPools.colorJoin_triangleFree' depends on axioms: [propext]
+'Erdos165.DisjointBlockerPools.disjoint_pool_join_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.DisjointBlockerPools.path_pool_bad_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,61 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "99f1f3decc67669ebb9810a3e4ea3f08be7dad58",
+  "source_commit": "c89b49415985e1b812909c7c3fc514e8eda9bf32",
+  "run_id": "47543588698",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyDisjointBlockerPools",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/DisjointBlockerPools.lean",
+      "sha256": "585370dc2f1ebcaaa31497c522b0a4bc87e01052f971db4b3175dfc8bdd90760",
+      "bytes": 9877,
+      "axiom_audit": {
+        "Erdos165.DisjointBlockerPools.small_bad_union": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.DisjointBlockerPools.colorJoin_triangleFree": [
+          "propext"
+        ],
+        "Erdos165.DisjointBlockerPools.disjoint_pool_join_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.DisjointBlockerPools.path_pool_bad_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyDisjointBlockerPools.olean",
+        "RamseyDisjointBlockerPools.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 0,
+  "compiler_log_sha256": "ceb067d67fc62c728e845fb4e7d5de64f6c52a43f5d0f0269639d78fa7bc5262"
+}
