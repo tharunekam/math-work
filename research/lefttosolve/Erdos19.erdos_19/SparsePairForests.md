@@ -38,3 +38,15 @@ obligations beyond the forest result.
 
 The separate ten-point grid example shows why unrestricted proper
 precoloring of large supports cannot replace injectivity here.
+
+The pair-union estimate also applies when a properly list-colored core
+is already present. In particular, if the 2-core has maximum degree at
+most three, color it by the registered subcubic list theorem using the
+original lists. The parts outside the 2-core are trees. At a core vertex
+with k≥1 outgoing tree edges and p≤3 colored core edges, each outgoing
+list has more than p colors: for an outgoing edge uv the incidence bound
+gives 2|L(uv)|≥d(u)+d(v)+2≥p+k+3>2p. Hall assigns its outgoing colors
+simultaneously. Off the core only one parent edge is precolored. This
+argument on paper permits nonbipartite subcubic cores and unbounded
+degrees in the full pair graph. Its Lean bridge needs a 2-core
+decomposition and an extension preserving colors on that core.

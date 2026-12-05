@@ -19,7 +19,8 @@ import NonuniformConfigurations
 import VariableRange
 
 /-!
-The remaining cases of the original Erdős 19 statement after the two coloring criteria.
+The remaining cases of the original Erdős 19 statement after the verified numerical and
+structural coloring criteria.
 -/
 
 namespace Erdos19Packing
@@ -39,7 +40,7 @@ def RankRangeCovered {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n) : Prop :=
     (∀ v ∈ C.sharedSet, r ≤ (cliqueSupport C v).card ∧ (cliqueSupport C v).card ≤ R) ∧
     ∀ t, r ≤ t → t ≤ R → admissibleRank n C.sharedSet.card t
 
-/-- A proof on the cases outside both ranges suffices for the exact upstream
+/-- A proof outside the two numerical ranges and sparse pair forests suffices for the upstream
 statement. This theorem assumes that remaining mathematical obligation. -/
 theorem solution_of_remaining
     (finish : ∀ (V : Type) (n : ℕ) (C : Erdos19.EFLConfig V n),
