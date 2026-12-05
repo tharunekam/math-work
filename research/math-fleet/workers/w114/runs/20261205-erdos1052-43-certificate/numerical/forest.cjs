@@ -3,7 +3,7 @@
 // Run from any directory. The output belongs to exactly one writer.
 const fs = require("node:fs");
 const path = require("node:path");
-const {search, check} = require("./witness.cjs");
+const {search, check} = process.env.W114_SOLVER === "high47" ? require("./high47.cjs") : require("./witness.cjs");
 const starts = {
   47: {level:45,b:47,c:1,D:"268435456",X:[13,19,31,43,47]},
   61: {level:45,b:61,c:2,D:"33554432",X:[13,19,43,61]}
