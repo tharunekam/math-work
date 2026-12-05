@@ -15,7 +15,7 @@ private theorem sixth_le_pow_two (k : Nat) : (64+k)^6 ≤ 2^(64+k) := by
       _ ≤ 2*2^(64+k) := Nat.mul_le_mul_left _ ih
       _ = 2^(64+(k+1)) := by rw [show 64+(k+1)=(64+k)+1 by omega,Nat.pow_succ,Nat.mul_comm]
 
-private theorem pow_two_envelope (j : Nat) (hj : 64≤j) : j^6≤2^j := by
+theorem pow_two_envelope (j : Nat) (hj : 64≤j) : j^6≤2^j := by
   simpa only [show 64+(j-64)=j by omega] using sixth_le_pow_two (j-64)
 
 private theorem exists_step_of_card {L H : Nat} (hc : (badSteps L H).card<H) :

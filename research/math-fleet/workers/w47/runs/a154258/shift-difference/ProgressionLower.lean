@@ -126,6 +126,57 @@ theorem disjoint_spacing_lower (q d L : Nat) (hd : 0<d) (long : 2^(8*q+4)≤L)
     simpa only [Nat.mul_one] using Nat.mul_le_mul_left k (show 1≤d by omega)
   exact good k pos (by omega) ((shares_iff_attained _).mpr att)
 
+/-- Adding the q squared distinct legal shifts to separated offsets gives disjoint
+sets of natural numbers. This bounds the density of any such collection of offsets. -/
+theorem disjoint_offset_packing (q H : Nat) (A : Finset Nat) (bound : ∀ a∈A, a≤H)
+    (sep : ∀ {a b}, a∈A → b∈A → a<b → ¬Attained (b-a)) :
+    A.card*q^2 ≤ H+Nat.fib (4*q+2)^2 := by
+  classical
+  let V := A ×ˢ (Finset.univ : Finset (Grid q))
+  let value (z : Nat × Grid q) := z.1+point z.2
+  have conflict {x y : Nat × Grid q} (hx : x.1∈A) (hy : y.1∈A)
+      (lt : x.1<y.1) (eq : value x=value y) : False := by
+    apply sep hx hy lt
+    refine ⟨lin y.2,sq y.2,lin x.2,sq x.2,point_eligible y.2,point_eligible x.2,Or.inl ?_⟩
+    change point y.2+(y.1-x.1)=point x.2
+    dsimp [value] at eq
+    omega
+  have inj : Set.InjOn value (↑V) := by
+    intro x hx y hy eq
+    have ax := (Finset.mem_product.mp hx).1
+    have ay := (Finset.mem_product.mp hy).1
+    have offsets : x.1=y.1 := by
+      rcases lt_trichotomy x.1 y.1 with h|h|h
+      · exact (conflict ax ay h eq).elim
+      · exact h
+      · exact (conflict ay ax h eq.symm).elim
+    have point_eq : point x.2=point y.2 := by dsimp [value] at eq; omega
+    exact Prod.ext offsets (point_injective q point_eq)
+  have sub : V.image value ⊆ Finset.range (H+Nat.fib (4*q+2)^2) := by
+    intro z hz
+    obtain ⟨w,hw,rfl⟩ := Finset.mem_image.mp hz
+    have a := bound w.1 (Finset.mem_product.mp hw).1
+    have b := point_upper w.2
+    exact Finset.mem_range.mpr (by dsimp [value]; omega)
+  have count := Finset.card_le_card sub
+  rw [Finset.card_image_of_injOn inj,Finset.card_range] at count
+  simpa [V,Grid,pow_two] using count
+
+/-- Taking a power-of-two scale yields an upper bound of order H/(log H)^2
+on the number of mutually separated offsets up to H. -/
+theorem disjoint_offset_density_bound (q H : Nat) (A : Finset Nat)
+    (long : 2^(8*q+4)≤H) (bound : ∀ a∈A, a≤H)
+    (sep : ∀ {a b}, a∈A → b∈A → a<b → ¬Attained (b-a)) :
+    A.card*q^2 ≤ 2*H := by
+  have a := disjoint_offset_packing q H A bound sep
+  have fib := Nat.pow_le_pow_left (fib_le_pow_two (4*q+2)) 2
+  have exponent : (2^(4*q+2))^2=2^(8*q+4) := by rw [←Nat.pow_mul]; congr 1 <;> omega
+  rw [exponent] at fib
+  omega
+
+#print axioms disjoint_offset_packing
+#print axioms disjoint_offset_density_bound
+
 #print axioms short_attained_multiple
 #print axioms disjoint_spacing_lower
 
