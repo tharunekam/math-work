@@ -26,11 +26,11 @@ def H3 : Prop := ∀ (L : Finset (Finset (Fin 10))),
 
 end OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H1_R1
 
-theorem criticalColoringFromCatalog (solve_h2k4 : ∀ (H : Finset (Finset (Fin 10))) (size : ∀ A ∈ H, 2 ≤ A.card)
-    (linear : ∀ A ∈ H, ∀ B ∈ H, A ≠ B → (A ∩ B).card ≤ 1)
-    (A0 : Finset (Fin 10)) (hA0 : A0 ∈ H) (cA0 : A0.card = 4)
-    (rest : ∀ A ∈ H, A ≠ A0 → 3 ≤ A.card → A.card ≤ 3)
-    (first : (∃ A1 ∈ H, A1 ≠ A0 ∧ 3 ≤ A1.card ∧ A1.card ≤ 3) ∨ (∀ A ∈ H, A ≠ A0 → A.card < 3)),
+theorem criticalColoringFromCatalog (solve_h2k4 : ∀ (H : Finset (Finset (Fin 10))) (_size : ∀ A ∈ H, 2 ≤ A.card)
+    (_linear : ∀ A ∈ H, ∀ B ∈ H, A ≠ B → (A ∩ B).card ≤ 1)
+    (A0 : Finset (Fin 10)) (_hA0 : A0 ∈ H) (_cA0 : A0.card = 4)
+    (_rest : ∀ A ∈ H, A ≠ A0 → 3 ≤ A.card → A.card ≤ 3)
+    (_first : (∃ A1 ∈ H, A1 ≠ A0 ∧ 3 ≤ A1.card ∧ A1.card ≤ 3) ∨ (∀ A ∈ H, A ≠ A0 → A.card < 3)),
     ∃ c : H → Fin 10, ∀ A B : H, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B) :
     OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H1_R1.H3 := by
   intro L hsize hlin _hcov _hcore _hcount _hlarge hle h4

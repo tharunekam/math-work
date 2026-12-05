@@ -51,6 +51,8 @@ jobs:
           assert source.read_text().split(token)[-1].strip() == check.split(token)[-1].split("#print axioms")[0].strip()
           close = source.read_text().split("private theorem solve_h2k4 ")[1].split(" :=\n  E19B.solve2")[0]
           binders, result = close.split(" :\n    ∃ c : H")
+          for name in ("size", "linear", "hA0", "cA0", "rest", "first"):
+              binders = binders.replace("(" + name + " :", "(_" + name + " :")
           assert "∀ " + binders + ",\n    ∃ c : H" + result in check
           PY
       - name: Install pinned Lean and the Finset cardinality module
