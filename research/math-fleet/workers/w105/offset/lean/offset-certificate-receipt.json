@@ -1,0 +1,43 @@
+{
+  "scope": "Modular exclusion engine and 36 checked modulus certificates for the 299-digit example",
+  "root_proved": false,
+  "checked_utc": "2026-12-05T05:57:59.291376+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "cwd": "directory containing the three Lean files",
+  "BUILD": "fresh empty temporary directory",
+  "example_json_sha256": "bb4c760297e5edd1ce7b88bb6da5a3303ec861c3bcf5c73a6db316cf21c188d6",
+  "sources": {
+    "OffsetCertificate.lean": {
+      "sha256": "2b2feff46fa484145ce0c9479ff31ff3c7f38b2ca30559016483cc76dbd1fa9f",
+      "git_blob": "6d0ef12463f1249168780e9248190ad1a9d8c0b9"
+    },
+    "OffsetMaskTable.lean": {
+      "sha256": "2cd92fe35222d5fd75009df2ef537c71d3f934e3875bc35f8d5d6a9494a64e92",
+      "git_blob": "81b6e1ea3fbf0549660a049932461293041e028d"
+    },
+    "OffsetCertificateAudit.lean": {
+      "sha256": "be55c6f96508abb1be9fc1a52ae925fe8dd2e68789e243187267b02e6358a644",
+      "git_blob": "fd3211ba235cebda8e0b9238fa9163f5b8b05c37"
+    }
+  },
+  "commands": [
+    {
+      "command": "LEAN_PATH=BUILD lean -o BUILD/OffsetCertificate.olean OffsetCertificate.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=BUILD lean -o BUILD/OffsetMaskTable.olean OffsetMaskTable.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=BUILD lean OffsetCertificateAudit.lean",
+      "exit_code": 0,
+      "stdout": "'A308734Offset.dvd_coords' depends on axioms: [propext, Quot.sound]\n'A308734Offset.excludesNorm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A308734Offset.validMask_of_mem' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
