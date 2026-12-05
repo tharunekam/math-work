@@ -30,7 +30,11 @@ private theorem lower_half_count (A : Set ℕ) (n : ℕ) :
   let a := n/2
   let old := A ∩ Set.Iio (a+1)
   let rows := (Finset.HasAntidiagonal.antidiagonal n).filter fun p => p.1 ∈ old ∧ p.2 ∈ old
-  have hcard : sumRep old n = rows.card := by simp only [sumRep_def, rows]
+  have hcard : sumRep old n = rows.card := by
+    rw [sumRep_def]
+    apply congrArg Finset.card
+    ext p
+    simp only [rows, Finset.mem_filter]
   have hmem (x y : ℕ) : (x,y) ∈ rows ↔ x+y=n ∧ x ∈ old ∧ y ∈ old := by
     simp only [rows, Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal]
   have hshape (x y : ℕ) : (x,y) ∈ rows ↔ x=a ∧ y=a ∧ (n=2*a ∧ a∈A) := by
@@ -103,7 +107,10 @@ theorem card_le_even_formula_exceptions (A : Set ℕ) (f : ℕ → ℕ) (N : ℕ
     have haN := Finset.mem_range.mp hN
     exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),
       double_mem_forces_exception A a (f (2*a)) hA⟩
-  have hinj : Function.Injective (fun a : ℕ => 2*a) := fun _ _ h => by omega
+  have hinj : Function.Injective (fun a : ℕ => 2*a) := by
+    intro a b h
+    change 2*a = 2*b at h
+    omega
   have hc := Finset.card_le_card hsub
   rw [Finset.card_image_of_injective _ hinj] at hc
   exact hc
