@@ -26,10 +26,8 @@ private def successorIndex (n : ℕ) (i : Fin (n/2)) : Fin (count n 0) :=
 theorem internal_strict {n : ℕ} {r : ℝ} (hn : 0 < n) (hr : 0 < r) :
     StrictMono (fun i : Fin (n/2) => sqChord n 0 r r (i.val+1)) := by
   intro i j h
-  apply chord_strict (n := n) (p := 0) (r := r) (s := r) hn (by decide) hr hr
-    (a := successorIndex n i) (b := successorIndex n j)
-  change i.val+1 < j.val+1
-  exact Nat.add_lt_add_right h 1
+  exact chord_strict (n := n) (p := 0) (r := r) (s := r) hn (by decide) hr hr
+    (show successorIndex n i < successorIndex n j from Nat.add_lt_add_right h 1)
 
 theorem cross_sorted {n p : ℕ} {r s : ℝ} (hn : 0 < n) (hp : p ≤ 1) (hr : 0 < r) (hs : 0 < s) :
     (crossList n p r s).Pairwise (· < ·) :=
@@ -97,12 +95,12 @@ theorem internal_list_spectrum {n : ℕ} (hn : 2 ≤ n) (r : ℝ) :
 
 theorem cross_card {n p : ℕ} {r s : ℝ} (hn : 2 ≤ n) (hp : p ≤ 1) (hr : 0 < r) (hs : 0 < s) :
     (crossSpectrum n p r s).card = count n p := by
-  rw [cross_image hn hp,card_image_of_injective _ (chord_strict (by omega) hp hr hs).injective]
+  rw [cross_image hn hp,card_image_of_injective _ (chord_strict (n := n) (by omega) hp hr hs).injective]
   simp
 
 theorem internal_card {n : ℕ} {r : ℝ} (hn : 2 ≤ n) (hr : 0 < r) :
     (internalSpectrum n r).card = n/2 := by
-  rw [internal_image hn,card_image_of_injective _ (internal_strict (by omega) hr).injective]
+  rw [internal_image hn,card_image_of_injective _ (internal_strict (n := n) (by omega) hr).injective]
   simp
 
 end Erdos132.RegularChordOrder

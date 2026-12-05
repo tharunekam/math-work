@@ -12,16 +12,10 @@ noncomputable def phase (n p k : ℕ) : ℂ :=
   Complex.exp ((((2*(k:ℝ)+(p:ℝ))*Real.pi/(n:ℝ) : ℝ) : ℂ) * Complex.I)
 
 theorem phase_re (n p k : ℕ) : (phase n p k).re = Real.cos (angle n p k) := by
-  unfold phase angle
-  rw [Complex.exp_ofReal_mul_I_re]
-  push_cast
-  rfl
+  simp [phase,angle,Complex.exp_ofReal_mul_I_re]
 
 theorem phase_im (n p k : ℕ) : (phase n p k).im = Real.sin (angle n p k) := by
-  unfold phase angle
-  rw [Complex.exp_ofReal_mul_I_im]
-  push_cast
-  rfl
+  simp [phase,angle,Complex.exp_ofReal_mul_I_im]
 
 /-- Law of cosines on the indexed phases, for arbitrary real scales. -/
 theorem coordinate_square (n p k : ℕ) (r s : ℝ) :
@@ -96,7 +90,7 @@ theorem nonidentity_real_parts {α : Type*} [Fintype α] [DecidableEq α] (d : �
     obtain ⟨q,e⟩ := realized
     have qt : q ≠ tag := by
       intro eq
-      have rpart : (d q).re = 1 := by rw [eq,one]; rfl
+      have rpart : (d q).re = 1 := by simp [eq,one]
       rw [e,phase_re] at rpart
       exact (cos_nonzero_index hn (mem_range.mp member) nonzero).ne rpart
     exact mem_image.mpr ⟨q,mem_erase.mpr ⟨qt,mem_univ _⟩,by rw [e,phase_re]⟩
