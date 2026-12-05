@@ -10,8 +10,11 @@ struct Inputs {
     std::vector<U> b_rep;
     V domain, permutation_mask;
     explicit Inputs(const Tower &f):field(f) {
-        for(U b=2;b<f.q;++b)if(!f.canon_shift[b]) b_rep.push_back(b);
-        check(b_rep.size()*f.m==f.q-2,"base degree must be prime");
+        // Full-degree imaginary parts make the chosen inputs disjoint modulo
+        // Frobenius, conjugation and the translation x -> x+1.
+        for(U b=2;b<f.q;++b)
+            if(!f.canon_shift[b] && f.orbit_length[b]==f.m) b_rep.push_back(b);
+        check(!b_rep.empty(),"no full-degree imaginary inputs");
         domain=V(b_rep.size())*(f.q/4);
         permutation_mask=1;
         while(permutation_mask<domain)permutation_mask<<=1;
@@ -47,7 +50,8 @@ int main(int argc,char**argv) {
             dir[v]=f.pack(f.mul(c,U(z)&f.mask),f.mul(c,U(z>>f.m)));
         }
         U examined=0;
-        for(U i=1;examined<limit && V(i)<=sample.permutation_mask;++i) {
+        for(V cursor=1;examined<limit && cursor<=sample.permutation_mask && cursor<=UINT32_MAX;++cursor) {
+            U i=U(cursor);
             V x=sample.input(i);
             if(!x)continue;
             ++examined;

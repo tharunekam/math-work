@@ -96,6 +96,10 @@ def finish(out, inputs):
     solver = build(out, "norm_collision")
     with (out / "final.csv").open("w") as destination:
         run(solver, 21, MODELS[21], out / "residual.tsv", stdout=destination)
+    with (HERE / "cubic-certificate.csv").open() as source, (out / "final.csv").open("a") as dest:
+        reader = csv.DictReader(source)
+        writer = csv.DictWriter(dest, fieldnames=reader.fieldnames, lineterminator="\n")
+        writer.writerows(reader)
     run(sys.executable, SRC / "check_final.py", 21, MODELS[21], out / "residual.tsv", out / "final.csv")
     print((out / "final.csv").read_text(), flush=True)
     result = {"degree": 42, "orbit_count": 25, "proper_subfield_positive_classes": 27,

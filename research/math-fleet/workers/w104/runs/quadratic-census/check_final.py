@@ -1,5 +1,6 @@
 """Replay the remaining full-field witnesses using carryless polynomial multiplication."""
 import csv
+from math import gcd
 import sys
 
 m = int(sys.argv[1])
@@ -60,7 +61,9 @@ with open(sys.argv[4]) as source:
         if row['status'] != '6':
             continue
         s, r, d, b, x, y, z = (int(row[k]) for k in ['s','r','d','output','x0','x1','x2'])
-        assert (s,r) == normalize(d)
+        assert 0 < d < (1 << (2*m))-1 and gcd(d,(1 << (2*m))-1)==1
+        assert (s,r) in candidates and (s,r) == normalize(d)
+        assert all(0 <= value < 1 << (2*m) for value in (b,x,y,z))
         inputs = [x, x^1, y, y^1, z, z^1]
         assert len(set(inputs)) == 6
         assert all((power(t,d) ^ power(t^1,d)) == b for t in inputs)
