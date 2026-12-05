@@ -2,7 +2,7 @@ import W390PackingBridge
 
 namespace W390Packing
 
-variable {U V : Type*} [Fintype U] [Fintype V] [DecidableEq U] [DecidableEq V]
+variable {U V : Type*} [Fintype U] [DecidableEq V]
 
 /-- For every covered host vertex, choose its own slot. Distinct vertices use distinct slots. -/
 theorem exists_slot_lift (f : U → V) (S : Finset V) (h : S ⊆ Finset.univ.image f) :
@@ -35,6 +35,8 @@ theorem ordered_four_lift (f : U → V) (S : Finset V) (hs : S.card = 4)
     refine Finset.mem_image.mpr ⟨z a, Finset.mem_univ _, ?_⟩
     change f (w (z.symm (z a))) = x
     rw [z.symm_apply_apply, hw]
+
+variable [Fintype V] [DecidableEq U]
 
 noncomputable def coveringMaps (U : Type*) [Fintype U] (S : Finset V) : Finset (U → V) := by
   classical

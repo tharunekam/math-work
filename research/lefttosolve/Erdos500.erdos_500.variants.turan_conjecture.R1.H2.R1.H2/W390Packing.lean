@@ -36,7 +36,7 @@ theorem card_collisions {n : ℕ} (q : ℕ) (r s : Finset (Fin n)) :
     ext f
     simp only [collisions, agreements, Finset.mem_filter, Finset.mem_univ, true_and,
       Fintype.mem_piFinset, Finset.ext_iff, mem_trace]
-  rw [he, Fintype.card_piFinset_const, card_agreements]
+  simp only [he, Fintype.card_piFinset_const, card_agreements, Fintype.card_fin]
 
 noncomputable def separatingSamples {m n : ℕ} (rows : Fin m → Finset (Fin n)) (q : ℕ) :
     Finset (Fin q → Fin n) := by
