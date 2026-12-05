@@ -38,13 +38,12 @@ private theorem not_clashes (m : Model) (rs : List Nat) (h : Selected m rs)
     (j : Nat) (jw : j < 102) (jr : m.red j = true) : clashes rs j = false := by
   unfold clashes
   apply List.any_eq_false.mpr
-  intro x hx
-  apply List.any_eq_false.mpr
-  intro y hy
+  intro x hx bad
+  obtain ⟨y,hy,bad⟩ := List.any_eq_true.mp bad
   have ⟨xw,xr⟩ := h x hx
   have ⟨yw,yr⟩ := h y hy
-  rw [not_middle m xr yr jr jw,not_middle m jr xr yr yw,not_middle m xr jr yr yw]
-  rfl
+  rw [not_middle m xr yr jr jw,not_middle m jr xr yr yw,not_middle m xr jr yr yw] at bad
+  contradiction
 
 def row (a d : Nat) : List Nat := (List.range 17).map (fun t => a+t*d)
 
@@ -62,7 +61,7 @@ theorem exists_allowed (seeds rs : List Nat) (a d : Nat) (dp : 0 < d)
   rw [Bool.and_eq_true]
   refine ⟨?_,by simp [not_clashes m rs h j bound r]⟩
   by_cases inside : j < 51
-  · simp [List.contains_iff_mem.mpr (s j inside r)]
+  · exact Bool.or_eq_true.mpr (Or.inr (List.contains_iff_mem.mpr (s j inside r)))
   · simp [show 51 ≤ j by omega]
 
 inductive All (P : Nat → Prop) : List Nat → Prop
