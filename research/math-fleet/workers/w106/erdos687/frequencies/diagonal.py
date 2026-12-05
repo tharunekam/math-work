@@ -2,26 +2,32 @@
 import csv
 import json
 import sys
-from math import prod
+from math import isqrt, prod
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
 rows = {int(k): v for k, v in json.loads((here / 'distribution.json').read_text()).items()}
 for p, table in json.loads((here / 'through59' / 'periods.json').read_text()).items():
     rows.setdefault(int(p), table)
-primes = sorted(set(rows) - {1}) + [61]
 
 # Each occupancy row records a positive bin. A missing zero bin means no empty starts.
 empty = {}
 periods = {}
-with (here / 'occupancy' / 'diagonal-occupancy.csv').open(newline='') as stream:
-    for row in csv.DictReader(stream):
-        x, units, starts = map(int, (row['cutoff'], row['units'], row['starts']))
-        empty.setdefault(x, 0)
-        periods[x] = periods.get(x, 0) + starts
-        if units == 0:
-            empty[x] = starts
-assert set(empty) == set(range(5, 67))
+sources = [('diagonal-occupancy.csv', range(5, 67)),
+           ('through101/diagonal-occupancy.csv', range(67, 102))]
+for name, expected_cutoffs in sources:
+    present = set()
+    with (here / 'occupancy' / name).open(newline='') as stream:
+        for row in csv.DictReader(stream):
+            x, units, starts = map(int, (row['cutoff'], row['units'], row['starts']))
+            present.add(x)
+            empty.setdefault(x, 0)
+            periods[x] = periods.get(x, 0) + starts
+            if units == 0:
+                empty[x] = starts
+    assert present == set(expected_cutoffs)
+primes = [n for n in range(2, max(empty) + 1)
+          if all(n % d for d in range(2, isqrt(n) + 1))]
 for x in range(1, 61):
     table = rows[max(cutoff for cutoff in rows if cutoff <= x)]
     count = sum(max(int(g) - x, 0) * int(n) for g, n in table['gaps'].items())

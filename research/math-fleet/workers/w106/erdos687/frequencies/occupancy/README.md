@@ -2,6 +2,8 @@
 
 Let $P_X=\prod_{q\le X,\ q\text{ prime}}q$ and choose a start $b$ uniformly modulo $P_X$. Let $U_X(b)$ count the sites in $b+1,\dots,b+X$ that are coprime to $P_X$. The table gives the exact number of starts with $U_X=k$ for every integer $5\le X\le66$. It has 666 positive bins. Omitted bins have count zero. In particular the $k=0$ bin is the diagonal empty-window count used in the reduction for Erdős 687(iii). [Occupancy counts](diagonal-occupancy.csv)
 
+The [continuation through 101](through101/README.md) supplies 743 more positive bins at 35 new integer cutoffs. All 152 interior threshold comparisons at the eight next prime insertions are strict. Its span formula evaluates prime-step changes of every binomial moment directly from the residues occupied by a subset of sites.
+
 A consecutive interval minimizes this variance among every finite choice of equally many sites, for every positive modulus. At the 13-primorial, moving one site preserves the exact minimum variance and changes the number of empty starts from 28 to 26. [Window shapes, equality cases and counterexamples](SHAPE-VARIANCE.md)
 
 ## A prime step preserves the mean and increases the variance
@@ -53,7 +55,7 @@ $
 $
 At $p=61$ the old wheel has $S=5{,}054{,}138{,}128{,}714{,}290$ and $G=20{,}890{,}991{,}073{,}088$, so $S-61G=3{,}779{,}787{,}673{,}255{,}922>0$. About 52.08% of the new empty windows come from old singleton windows of length 61.
 
-The [grouped R5 comparisons](../diagonal.csv) now contain 97 rows through $X=66$. The 87 earlier rows agree exactly. Of the ten additional rows, the strict inequality holds at $x=16,\ k=2,\ X=64$. There $P_x E_X(X)=101{,}996{,}806{,}579{,}932{,}023{,}760$ and $P_X=117{,}288{,}381{,}359{,}406{,}970{,}983{,}270$. It fails in the nine other new rows, including $x=32,\ X=64$. The eventual estimate needed for Erdős 687(iii) remains open.
+The [grouped R5 comparisons](../diagonal.csv) contain 97 rows with $X\le66$. The 87 earlier rows agree exactly. Of the ten additional rows, the strict inequality holds at $x=16,\ k=2,\ X=64$. There $P_x E_X(X)=101{,}996{,}806{,}579{,}932{,}023{,}760$ and $P_X=117{,}288{,}381{,}359{,}406{,}970{,}983{,}270$. It fails in the nine other new rows, including $x=32,\ X=64$. The eventual estimate needed for Erdős 687(iii) remains open.
 
 ## Reproducing the distribution
 
