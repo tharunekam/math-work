@@ -1,11 +1,11 @@
-name: W109 A087597 auxiliary proofs and positive witnesses
+name: W109 A087597 additional witnesses and digit bounds
 
 on:
   push:
     branches: [research/math-fleet/w109]
     paths:
       - .github/workflows/w109-a087597-auxiliaries.yml
-      - research/math-fleet/workers/w109/runs/a087597/formal/**
+      - research/math-fleet/workers/w109/runs/a087597/formal-next/**
 
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
-      PACKET: research/math-fleet/workers/w109/runs/a087597/formal
+      PACKET: research/math-fleet/workers/w109/runs/a087597/formal-next
       INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
     steps:
       - name: Create output directory
@@ -33,7 +33,8 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w109/runs/a087597/formal/
+            /research/math-fleet/workers/w109/runs/a087597/formal-next/
+            /research/math-fleet/workers/w109/runs/a087597/formal/S_oeis_a087597.lean
 
       - name: Read the previously verified elan bootstrap
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -79,9 +80,9 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          test "$(sha256sum "evidence/$PACKET/S_oeis_a087597.lean" | cut -d' ' -f1)" = e2243da71d74f9d226d6259c76ccd6c236c9097fdce10708809a3e718b75855c
+          test "$(sha256sum "evidence/$PACKET/../formal/S_oeis_a087597.lean" | cut -d' ' -f1)" = e2243da71d74f9d226d6259c76ccd6c236c9097fdce10708809a3e718b75855c
           mkdir -p formal/OMAStatements formal/.lake/build/lib/lean/OMAStatements
-          cp "evidence/$PACKET/S_oeis_a087597.lean" formal/OMAStatements/S_oeis_a087597.lean
+          cp "evidence/$PACKET/../formal/S_oeis_a087597.lean" formal/OMAStatements/S_oeis_a087597.lean
           (cd formal && lake env lean -o .lake/build/lib/lean/OMAStatements/S_oeis_a087597.olean OMAStatements/S_oeis_a087597.lean) 2>&1 | tee results/canonical-import.log
           python3 -I "evidence/$PACKET/verify.py" "$PWD/formal" "$PWD/results"
 
@@ -89,7 +90,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w109-a087597-auxiliaries-${{ github.sha }}-${{ github.run_attempt }}
+          name: w109-a087597-extended-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
           retention-days: 30
