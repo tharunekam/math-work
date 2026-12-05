@@ -35,8 +35,7 @@ theorem translated_integral (F : ℝ → ℝ) (q s : ℝ)
       ring
     _ = _ := by
       rw [integral_sub h₀ hhalf, integral_const_mul, integral_add h₊ h₋]
-      unfold cosMoment
-      dsimp only [f₀, f₊, f₋]
+      change cosMoment F q - (1/2 : ℝ)*(cosMoment F (q+s)+cosMoment F (q-s)) = _
       ring
 
 theorem boundary_phase (F : ℝ → ℝ) (q s : ℝ)
