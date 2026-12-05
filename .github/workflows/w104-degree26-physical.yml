@@ -1,0 +1,47 @@
+name: W104 degree 26 physical exclusion certificates
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - ".github/workflows/w104-degree26-physical.yml"
+      - "research/math-fleet/workers/w104/runs/degree26-census/find.cpp"
+      - "research/math-fleet/workers/w104/runs/degree26-census/candidates.py"
+      - "research/math-fleet/workers/w104/runs/degree26-census/ground13.json"
+concurrency:
+  group: w104-degree26-physical
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  census:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - name: Check out immutable W104 evidence source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/degree26-census
+      - name: Authenticate ground words and enumerate candidate classes
+        run: python3 -I "research/math-fleet/workers/w104/runs/degree26-census/candidates.py" results
+      - name: Build packed field word verifier
+        run: c++ -std=c++17 -O3 -Wall -Wextra -Werror "research/math-fleet/workers/w104/runs/degree26-census/find.cpp" -o finder
+      - name: Find and independently replay six distinct field inputs per negative class
+        run: ./finder 26 0x4000047 results/negative-keys.txt ${{ matrix.shard }} 8 results/witnesses-${{ matrix.shard }}.csv
+      - name: Preserve field witnesses and coverage records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-degree26-physical-${{ github.sha }}-${{ matrix.shard }}
+          path: |
+            results/witnesses-*.csv
+            results/coverage.json
+          if-no-files-found: error

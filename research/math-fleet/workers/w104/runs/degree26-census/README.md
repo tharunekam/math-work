@@ -1,0 +1,5 @@
+# Degree 26 canonical census in progress
+
+The intended Lean target is OMA.S_oeis_a401119.a 26 = 25. The first stage computes and validates the half-field representatives, enumerates the exact reciprocal negatives, and searches for three distinct derivative pairs in GF(2^26) for each of those 39,573 classes. Each emitted row is verified by a second packed polynomial-basis power implementation. The positive list comprises 25 dyadic exponent orbits and 13 after inversion. A pinned Lean physical, classification and canonical final join remain necessary before reporting this term as formally proved.
+
+The degree-13 and degree-14 feasibility data are independent fresh evaluations of every half-field binary necklace (the generator and irreducible polynomial are specified). Degree 28 would retain 20,386 reciprocal classes after independent GF(16) restriction, versus degree 26's 39,586. Degree 26 has a four-times-smaller ambient field and reuses the degree-22 exact lower-bound and normalization architecture. The degree-28 preliminary count does not supply its canonical theorem.
