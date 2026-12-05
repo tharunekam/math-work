@@ -1,16 +1,39 @@
-name: W48 bounded rational-power order kernel
+name: W48 rational recurrence classification and fourth-order gap kernels
 on:
   push:
     branches: [research/math-fleet/w48]
     paths:
       - '.github/workflows/w48-rational-order-kernel.yml'
+      - 'research/lefttosolve/Erdos41.erdos_41/direct_target_gap.py'
+      - 'research/lefttosolve/Erdos41.erdos_41/generate_target_gap.py'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/ExtremalCounts.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalPowerEndpoints.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalDefectPowers.lean'
       - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalPowerOrder.lean'
-      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalCarryBudget.lean'
       - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalFloorOrder.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalGapEstimate.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalGapWalk.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalTermWalk.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/SignedRationalPowers.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/UniformRationalSeparation.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalPerturbationBounds.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/IndexedBH.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalPowerRelations.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RawRationalOrders.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalPerturbationTails.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalPowerPerturbation.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalPerturbationOrders.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalDefectOrders.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/UnboundedDefectOrders.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapCertificate.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapDominance.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapWalk.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalCarryBudget.lean'
       - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/DefectProgressions.lean'
       - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/OrderedSumCheck.lean'
       - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/WordDecoder.lean'
-      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalPowerPerturbation.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapArithmetic.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapFastEvaluator.lean'
 permissions:
   contents: read
 concurrency:
@@ -19,13 +42,13 @@ concurrency:
 jobs:
   kernel:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           sparse-checkout: |
-            research/lefttosolve/Erdos41.erdos_41/power-kernel
+            research/lefttosolve/Erdos41.erdos_41
             cleanup/issue84-divisor-density-proof-review/checker
       - name: Install the pinned compiler
         id: prepare
@@ -46,27 +69,29 @@ jobs:
           echo "LEAN_BIN=$leanbin" >> "$GITHUB_ENV"
           echo "STAGE=$stage" >> "$GITHUB_ENV"
           echo "LEAN_PATH=$stage" >> "$GITHUB_ENV"
-          cp research/lefttosolve/Erdos41.erdos_41/power-kernel/{RationalPowerOrder,RationalCarryBudget,RationalFloorOrder,DefectProgressions,OrderedSumCheck,WordDecoder,RationalPowerPerturbation}.lean "$stage/"
-      - name: Check the bounded integer defect and signed injectivity lemmas
+          cp research/lefttosolve/Erdos41.erdos_41/power-kernel/*.lean "$stage/"
+      - name: Check the exact rational recurrence classification and prerequisites
         run: |
           set -euo pipefail
           cd "$STAGE"
-          for module in RationalPowerOrder DefectProgressions OrderedSumCheck WordDecoder; do
+          for module in ExtremalCounts RationalPowerEndpoints RationalDefectPowers RationalPowerOrder RationalFloorOrder RationalGapEstimate RationalGapWalk RationalTermWalk SignedRationalPowers UniformRationalSeparation RationalPerturbationBounds IndexedBH RationalPowerRelations RawRationalOrders RationalPerturbationTails RationalPowerPerturbation RationalPerturbationOrders RationalDefectOrders UnboundedDefectOrders TargetGapCertificate TargetGapDominance TargetGapWalk RationalCarryBudget DefectProgressions OrderedSumCheck WordDecoder TargetGapArithmetic TargetGapFastEvaluator; do
             sha256sum "$module.lean"
             echo "lean -j1 -DElab.async=false -o $module.olean $module.lean"
-            "$LEAN_BIN" -j1 -DElab.async=false -o "$module.olean" "$module.lean"
+            "$LEAN_BIN" -j1 -DElab.async=false -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"
+            test -s "$module.olean"
+            grep -q 'axioms' "$module.log"
+            if grep -E 'warning:|error:|sorryAx' "$module.log"; then exit 1; fi
           done
-      - name: Check the integer carry lower bound
-        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+      - name: Check every continuation of the fourth-order signed-gap certificate
         run: |
+          set -euo pipefail
+          python research/lefttosolve/Erdos41.erdos_41/direct_target_gap.py "$STAGE" > "$STAGE/gap-modules.txt"
           cd "$STAGE"
-          sha256sum RationalCarryBudget.lean
-          "$LEAN_BIN" -j1 -DElab.async=false -o RationalCarryBudget.olean RationalCarryBudget.lean
-      - name: Check every rational floor sequence at the forbidden order
-        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
-        run: |
-          cd "$STAGE"
-          sha256sum RationalFloorOrder.lean
-          "$LEAN_BIN" -j1 -DElab.async=false -o RationalFloorOrder.olean RationalFloorOrder.lean
-          sha256sum RationalPowerPerturbation.lean
-          "$LEAN_BIN" -j1 -DElab.async=false -o RationalPowerPerturbation.olean RationalPowerPerturbation.lean
+          while read -r module; do
+            sha256sum "$module.lean"
+            echo "lean -j1 -DElab.async=false -o $module.olean $module.lean"
+            "$LEAN_BIN" -j1 -DElab.async=false -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"
+            test -s "$module.olean"
+            if grep -E 'warning:|error:|sorryAx' "$module.log"; then exit 1; fi
+          done < gap-modules.txt
+          grep -Fq "'Erdos41.TargetGapEightDirect.root' depends on axioms: [propext, Quot.sound]" TargetGapEightDirect.log
