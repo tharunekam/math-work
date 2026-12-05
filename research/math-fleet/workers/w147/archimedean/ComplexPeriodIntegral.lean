@@ -58,7 +58,7 @@ theorem reciprocal_cubic_integrable (a b c : ℂ) (hab : a ≠ b)
     rw [Real.rpow_neg (by positivity)]
     norm_cast
   simp only [norm_inv, norm_mul, hbr, Real.norm_eq_abs, abs_of_nonneg (by positivity :
-    0 ≤ ((1 + ‖z‖) ^ (3 : ℕ))⁻¹)]
+    0 ≤ (1 + ‖z‖) ^ (3 : ℕ))]
   apply ht.trans
   rw [← div_eq_mul_inv, div_le_div_iff₀ (by positivity) (by positivity)]
   have hpow : (1 + ‖z‖) ^ 3 ≤ (2 * ‖z‖) ^ 3 :=
@@ -85,7 +85,7 @@ theorem complex_period_pos (W : WeierstrassCurve ℂ) [W.IsElliptic] :
     filter_upwards [volume.ae_ne a, volume.ae_ne b, volume.ae_ne c] with z ha hb hc
     simp [Function.mem_support, hfac z, sub_ne_zero.mpr ha, sub_ne_zero.mpr hb, sub_ne_zero.mpr hc]
   rw [measure_congr hs]
-  exact measure_univ_pos.mpr (NeZero.ne _)
+  exact Measure.measure_univ_pos.mpr (NeZero.ne _)
 
 end BSDResearch.ComplexPeriod
 
