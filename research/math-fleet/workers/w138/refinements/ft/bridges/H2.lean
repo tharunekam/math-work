@@ -143,7 +143,7 @@ theorem semanticToLeaf
     (solve : ∀ g : Coloring, Packet g →
       g 6 7 8 = true → g 7 8 9 = false → g 6 7 9 = false → g 6 8 9 = false →
       g 4 5 6 = false → g 7 10 11 = false → g 5 7 9 = false →
-      g 2 3 4 = false → g 10 11 12 = true → g 0 1 2 = true → Outcome g) :
+      g 2 3 4 = false → g 10 11 12 = true → g 12 13 14 = true → Outcome g) :
     OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1_H2_R1.H2 := by
   intro g
   dsimp only

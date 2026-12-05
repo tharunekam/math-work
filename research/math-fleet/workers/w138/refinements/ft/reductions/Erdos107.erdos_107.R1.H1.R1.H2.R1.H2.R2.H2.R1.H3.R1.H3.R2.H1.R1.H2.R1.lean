@@ -23,7 +23,7 @@ def H1 : Prop :=
   (g 6 7 8 = true ∧ g 7 8 9 = false ∧ g 6 7 9 = false ∧ g 6 8 9 = false ∧ g 4 5 6 = false) →
   (g 7 10 11 = false ∧ g 5 7 9 = false) →
   (g 2 3 4 = false) → (g 10 11 12 = true) →
-  (g 0 1 2 = false) →
+  (g 12 13 14 = false) →
   joined 4 4 ∨ joined 5 3
 
 def H2 : Prop :=
@@ -45,14 +45,14 @@ def H2 : Prop :=
   (g 6 7 8 = true ∧ g 7 8 9 = false ∧ g 6 7 9 = false ∧ g 6 8 9 = false ∧ g 4 5 6 = false) →
   (g 7 10 11 = false ∧ g 5 7 9 = false) →
   (g 2 3 4 = false) → (g 10 11 12 = true) →
-  (g 0 1 2 = true) →
+  (g 12 13 14 = true) →
   joined 4 4 ∨ joined 5 3
 
 theorem main : H1 → H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1.H2 := by
   intro h1 h2 g
   dsimp only
   intro hp noT5 hasF5 noF6 base branch p0 p1
-  cases p2 : g 0 1 2
+  cases p2 : g 12 13 14
   · exact h1 g hp noT5 hasF5 noF6 base branch p0 p1 p2
   · exact h2 g hp noT5 hasF5 noF6 base branch p0 p1 p2
 
