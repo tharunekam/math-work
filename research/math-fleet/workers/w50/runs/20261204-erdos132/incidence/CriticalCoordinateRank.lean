@@ -35,11 +35,44 @@ theorem many (m h : ℕ) (A : Finset Plane) (rank : A.card ≤ 2*dimension A+2*h
 
 /-- At and above half the number of sites in coordinate transcendence
 degree, 330 sites suffice for the first canonical rare-distance assertion. -/
-theorem two_rare (A : Finset Plane) (rank : A.card ≤ 2*dimension A) (large : 330 ≤ A.card) :
+private theorem two_rare_large (A : Finset Plane) (rank : A.card ≤ 2*dimension A) (large : 330 ≤ A.card) :
     2 ≤ (rareDistances A).card := by
   apply many 2 0 A
   · simpa using rank
   · simpa only [Nat.add_zero] using large
+
+private def quickExcess (n : ℕ) : ℕ := n*(n-1)/2 - n^2/3
+
+private theorem quickExcess_eq (n : ℕ) : compulsoryEdges n = quickExcess n := by
+  simp only [compulsoryEdges,quickExcess,Nat.choose_two_right]
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 2000000 in
+private theorem interval : ∀ i : Fin 154,
+    3*absoluteCap (176+i.val) < quickExcess (176+i.val) := by
+  decide +kernel
+
+/-- Under the half-rank hypothesis, 175 sites already force two rare
+distances. At the odd boundary the integer coordinate rank is at least 88. -/
+theorem two_rare (A : Finset Plane) (rank : A.card ≤ 2*dimension A) (large : 175 ≤ A.card) :
+    2 ≤ (rareDistances A).card := by
+  by_cases high : 330 ≤ A.card
+  · exact two_rare_large A rank high
+  have deficit := IndependentDistanceRank.rare_deficit A (by omega)
+  rw [quickExcess_eq] at deficit
+  by_contra! few
+  by_cases edge : A.card = 175
+  · rw [edge] at rank deficit
+    have facts : absoluteCap 175 = 1676 ∧ quickExcess 175 = 5017 := by decide +kernel
+    rw [facts.1,facts.2] at deficit
+    omega
+  · let i : Fin 154 := ⟨A.card-176,by omega⟩
+    have ei : 176+i.val=A.card := by dsimp [i]; omega
+    have gap := interval i
+    rw [ei] at gap
+    have scaled := Nat.mul_le_mul_left (absoluteCap A.card) rank
+    have small := Nat.mul_le_mul_left (absoluteCap A.card) (show (rareDistances A).card ≤ 1 by omega)
+    nlinarith only [gap,deficit,scaled,small]
 
 theorem divergence (h m : ℕ) :
     ∃ N : ℕ, ∀ A : Finset Plane, N ≤ A.card → A.card ≤ 2*dimension A+2*h →
