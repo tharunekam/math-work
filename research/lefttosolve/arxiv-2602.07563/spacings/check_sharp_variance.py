@@ -65,7 +65,12 @@ for k in range(1,10):
             d=[Q(N*(k-j+1),k*(N-j+1)) for j in range(1,k+1)]
             g=[Q(N*(k-j+1),k*(m-j+1)*(n-j+1)) for j in range(1,k+1)]
             mean,var=moments(m,n,k)
-            bound=sum(v*v for v in d)
+            r=min(m,n)
+            h=[Q(r*(k-j+1),k*(r-j+1)) for j in range(1,k+1)]
+            bound=sum(v*v for v in h)
+            assert all(x<=y for x,y in zip(d,h))
+            assert sum(h)<=mean
+            assert var<=sum(g)**2+sum(v*v for v in g)-sum(h)**2
             assert sum(d)<=mean<=sum(g)
             assert Q((k+1)*(2*k+1),6*k)<=bound<=var
             assert var<=sum(g)**2+sum(v*v for v in g)-sum(d)**2
