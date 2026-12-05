@@ -1,0 +1,104 @@
+name: Rebuild and independently audit the W246 fast single-file certificate
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/math-fleet/w246']
+    paths:
+      - '.github/workflows/w246-rebuild-fast.yml'
+      - 'research/math-fleet/workers/w246/cert/rebuild_fast.py'
+
+permissions:
+  contents: read
+
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/math-fleet/workers/w246/cert
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: arminbiere/cadical
+          ref: 3ff42f04384489916f017acd6d5e7cbfa7257be7
+          path: solver
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: checker
+          persist-credentials: false
+      - name: Build the pinned SAT solver and independent LRAT checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C solver rev-parse HEAD)" = 3ff42f04384489916f017acd6d5e7cbfa7257be7
+          test "$(git -C checker rev-parse HEAD)" = 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          (cd solver && ./configure && make -j2)
+          cc -O2 checker/lrat-check.c -o checker/lrat-check
+      - name: Recompute the exact trace and Lean proof, then replay emitted source
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          CERT=research/math-fleet/workers/w246/cert
+          python3 -m py_compile "$CERT"/{prove,render,compact,fast_scan,audit,rebuild_fast}.py
+          python3 "$CERT/rebuild_fast.py" --cert "$CERT" --scratch "$RUNNER_TEMP/w246" --solver solver/build/cadical --checker checker/lrat-check --output recovered
+          printf '%s  %s\n' a03b746772c0edf22866a40d433bb268233308ffe53bca48025db1c5067e35a7 recovered/proof.lean | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w246-fast-exact-${{ github.run_id }}
+          path: recovered
+          if-no-files-found: error
+          retention-days: 30
+
+  archive:
+    needs: reconstruct
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/math-fleet/w246
+          sparse-checkout: research/math-fleet/workers/w246
+          fetch-depth: 5
+      - uses: actions/download-artifact@v4
+        with:
+          name: w246-fast-exact-${{ github.run_id }}
+          path: recovered
+      - name: Record the verified bytes on the worker branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' a03b746772c0edf22866a40d433bb268233308ffe53bca48025db1c5067e35a7 recovered/proof.lean | sha256sum -c -
+          test "$(wc -c < recovered/proof.lean)" = 518670
+          python3 - <<'PY'
+          import hashlib,json,gzip
+          from pathlib import Path
+          data=json.loads(Path('recovered/reproduction.json').read_text())['audit']
+          assert data['checker_exit']==0 and data['official_lint']['ok'] and not data['official_lint']['errors']
+          assert data['recovered_lrat_sha256']=='0933decea44cb27b2edf4f5433e0961eae80cb8f1558609ac59e7742887f4966'
+          assert hashlib.sha256(gzip.decompress(Path('recovered/seed2-core.lrat.gz').read_bytes())).hexdigest()=='53fbef4cae82d8bab92722e56eb3c8b3519df9ef3a580acdc86bdcada560d0d6'
+          PY
+          scope=research/math-fleet/workers/w246/alternatives/fast-scan
+          target=Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2
+          mkdir -p "$scope/proofs"
+          if test -e "$scope/proofs/$target.lean"; then cmp recovered/proof.lean "$scope/proofs/$target.lean"; exit 0; fi
+          cp recovered/proof.lean "$scope/proofs/$target.lean"
+          cp recovered/{seed2-core.lrat.gz,reproduction.json} "$scope/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$scope"
+          git commit -m 'W246 Erdős 107 H2: archive the reproduced 518670-byte fast RUP proof and independent audit (0 sorry)'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:refs/heads/research/math-fleet/w246; then exit 0; fi
+            git fetch --depth=10 origin refs/heads/research/math-fleet/w246
+            git rebase FETCH_HEAD
+          done
+          exit 1
