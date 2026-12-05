@@ -2,6 +2,7 @@
 #include <bitset>
 #include <cstdint>
 #include <iostream>
+#include <string_view>
 #include <vector>
 using std::vector;
 constexpr int MaxSide = 256;
@@ -15,6 +16,57 @@ struct Search {
     vector<Tile> tiles;
     vector<int> height;
     vector<Move> path;
+
+    // An even square tiled by mixed-parity rectangles has four signed sums
+    // equal to zero. A tile contributes half its even side to just one sum.
+    // For an odd width, that sum is indexed by the parity of its starting row
+    // and signed by its starting column. Transpose this rule for an odd height.
+    bool use_parity = false;
+    int balances[4] = {};
+    int even_weight[31] = {};
+
+    void update_balance(int x, int y, int w, int h, int direction) {
+        if (!use_parity) return;
+        const bool odd_width = w % 2 != 0;
+        const int bucket = odd_width ? y % 2 : 2 + x % 2;
+        const int alternating_origin = odd_width ? x : y;
+        const int weight = (odd_width ? h : w) / 2;
+        balances[bucket] += direction * (alternating_origin % 2 ? -weight : weight);
+    }
+
+    bool parity_possible(unsigned mask) const {
+        if (!use_parity) return true;
+        int total = 0;
+        for (unsigned left = mask; left; left &= left-1)
+            total += even_weight[__builtin_ctz(left)];
+        int demand = 0;
+        for (int v : balances) demand += std::abs(v);
+        if (demand > total || (total-demand) % 2) return false;
+        // Each sign projection of these four sums must itself split the
+        // remaining half-lengths into a plus and a minus subset.
+        if (__builtin_popcount(mask) > 15) return true;
+        constexpr int max_words = (15 * MaxSide / 2) / 64 + 1;
+        uint64_t sums[max_words] = {1};
+        int used = 0;
+        for (unsigned left = mask; left; left &= left-1) {
+            const int value = even_weight[__builtin_ctz(left)];
+            const int words = value / 64, bits = value % 64;
+            for (int j = (used+value)/64; j >= words; --j) {
+                uint64_t add = sums[j-words] << bits;
+                if (bits && j > words) add |= sums[j-words-1] >> (64-bits);
+                sums[j] |= add;
+            }
+            used += value;
+        }
+        for (int pattern = 0; pattern < 8; ++pattern) {
+            int signed_sum = balances[3];
+            for (int i=0; i<3; ++i)
+                signed_sum += ((pattern >> i) & 1) ? balances[i] : -balances[i];
+            const int wanted = (total+signed_sum)/2;
+            if (!(sums[wanted/64] & (uint64_t(1) << (wanted%64)))) return false;
+        }
+        return true;
+    }
 
     int central = -1, margin = 0;
 
@@ -139,6 +191,7 @@ struct Search {
             }
             if (!interior_fits) return 0;
         }
+        if (!parity_possible(mask)) return 0;
         int x = std::find(height.begin(),height.end(),y)-height.begin();
         int end=x;
         while (end<side && height[end]==y) ++end;
@@ -152,12 +205,14 @@ struct Search {
                 if (x+w>end || y+h>side) continue;
                 if (path.empty() && w>h) continue; // transpose the whole board
                 if (int(i)==central && !central_possible(x,y,w,h,mask^bit)) continue;
+                update_balance(x,y,w,h,1);
                 path.push_back({t.label,x,y,w,h});
                 std::fill(height.begin()+x,height.begin()+x+w,y+h);
                 int result=run(mask^bit);
                 if (result==1) return 1;
                 std::fill(height.begin()+x,height.begin()+x+w,y);
                 path.pop_back();
+                update_balance(x,y,w,h,-1);
                 if (result<0) return result;
             }
         }
@@ -165,7 +220,9 @@ struct Search {
     }
 };
 
-int main() {
+int main(int argc, char** argv) {
+    const bool parity = argc == 2 && std::string_view(argv[1]) == "--parity";
+    if (argc != (parity ? 2 : 1)) return 2;
     int id, side, count;
     long long budget;
     while (std::cin>>id>>side>>budget>>count) {
@@ -183,6 +240,12 @@ int main() {
         std::sort(s.tiles.begin(),s.tiles.end(),[](Tile a,Tile b){
             return a.w*a.h>b.w*b.h;
         });
+        s.use_parity = parity && side % 2 == 0;
+        for (int i = 0; i < count; ++i) {
+            const Tile t = s.tiles[i];
+            if (t.w > side || t.h > side || (t.w % 2 == t.h % 2)) s.use_parity = false;
+            s.even_weight[i] = (t.w % 2 ? t.h : t.w) / 2;
+        }
         if (count>=5) {
             int c=count-1;
             int smallest_other=side+1;
