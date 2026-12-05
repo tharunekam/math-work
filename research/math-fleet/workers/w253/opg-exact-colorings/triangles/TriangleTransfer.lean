@@ -1,6 +1,7 @@
 import Mathlib.Data.Finset.Sum
 import Mathlib.Data.Fintype.Prod
 import TrianglePalette
+import OMAReductions.R_opg_exact_colorings_of_graphs_R2_H1_R1
 
 namespace Erickson.TriangleDirections
 open Finset
@@ -39,15 +40,8 @@ theorem pal_eq {p L e d : ℕ} (hd : d≤L) (U : Finset (Vertex p L e)) :
   let T := rightPart U
   let G := ((S ×ˢ T).disjSum (markersSeen hd T)).insertNone
   have left_mem (k : Shade p L e d) : k∈pal hd U ↔
-      k=none ∨ ∃ x∈U, ∃ y∈U, x≠y ∧ edge hd x y=k := by
-    simp only [pal,edge,mem_insert,mem_image,mem_filter,mem_product,Prod.exists]
-    constructor
-    · rintro (z | ⟨a,b,⟨⟨ha,hb⟩,ne⟩,eq⟩)
-      · exact Or.inl z
-      · exact Or.inr ⟨a,ha,b,hb,ne,eq⟩
-    · rintro (z | ⟨a,ha,b,hb,ne,eq⟩)
-      · exact Or.inl z
-      · exact Or.inr ⟨a,b,⟨⟨ha,hb⟩,ne⟩,eq⟩
+      k=none ∨ ∃ x∈U, ∃ y∈U, x≠y ∧ edge hd x y=k :=
+    OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1.pal_mem (edge hd) (edge hd none none) k U
   ext k
   change k∈pal hd U ↔ k∈G
   rw [left_mem]
@@ -86,8 +80,8 @@ theorem side_card (L e : ℕ) : Fintype.card (Side L e)=3*L+e := by
 
 /-- This finite exact coloring avoids m under an entirely arithmetic exclusion test. -/
 theorem triangle_pattern {p L e d m : ℕ} (odd : L%2=1) (hd : d≤L)
-    (few_left : 3*L+e+d+1<m)
-    (few_right : p*(L+e)+d+1<m)
+    (few_left : 3*L+e+d+1 < m)
+    (few_right : p*(L+e)+d+1 < m)
     (reject : ∀ i : ℕ, 2≤i → i≤p → ¬ i ∣ m-1-d) :
     (pal (p:=p) (e:=e) hd univ=univ) ∧
       ∀ U : Finset (Vertex p L e), (pal hd U).card≠m := by

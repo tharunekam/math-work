@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.NumberTheory.Bertrand
+import Cutoffs
 
 namespace OMA.EricksonBoundary
 
@@ -7,6 +8,7 @@ def FourSmallPrimes (p a b c d : Nat) : Prop :=
   a.Prime ∧ b.Prime ∧ c.Prime ∧ d.Prime ∧ 5 ≤ a ∧ a < b ∧ b < c ∧ c < d ∧
   d < p ∧ 48*p^2 ≤ a*b*c*d
 
+set_option maxRecDepth 8192 in
 theorem four_small_primes {p : Nat} (hp : 29 ≤ p) :
     ∃ a b c d, FourSmallPrimes p a b c d := by
   by_cases first : p ≤ 44
@@ -42,17 +44,7 @@ theorem four_small_primes {p : Nat} (hp : 29 ≤ p) :
   obtain ⟨c,hc,hcl,hcu⟩ := Nat.exists_prime_lt_and_le_two_mul (4*n) (by omega)
   obtain ⟨d,hd,hdl,hdu⟩ := Nat.exists_prime_lt_and_le_two_mul (8*n) (by omega)
   refine ⟨a,b,c,d,ha,hb,hc,hd,by omega,by omega,by omega,by omega,by omega,?_⟩
-  have hsq : 768 ≤ n*n := by
-    have h := Nat.mul_le_mul hn hn
-    omega
-  have hfour := Nat.mul_le_mul_right (n*n) hsq
-  have hps := Nat.pow_le_pow_left high 2
-  have hprod : n*(2*n)*(4*n)*(8*n) ≤ a*b*c*d :=
-    Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hal.le hbl.le) hcl.le) hdl.le
-  calc
-    48*p^2 ≤ 48*(32*n)^2 := Nat.mul_le_mul_left _ hps
-    _ ≤ n*(2*n)*(4*n)*(8*n) := by nlinarith only [hfour]
-    _ ≤ _ := hprod
+  exact Erickson.Cutoffs.four_product hn high hal.le hbl.le hcl.le hdl.le
 
 #print axioms four_small_primes
 end OMA.EricksonBoundary

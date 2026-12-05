@@ -14,6 +14,48 @@ odd order and use a short prime sieve to obtain effective bounds and complete
 the remaining finite color palettes in Lean.
 -/
 
+namespace Erickson.Cutoffs
+
+theorem quotient_cut {g p P z : Nat} (bound : 48*p^2 ≤ P) (hz : 0 < z)
+    (split : g=P*z) : 4*p^2*(5*(2*z)+1) ≤ g := by
+  have h1 := Nat.mul_le_mul_right z bound
+  have h2 := Nat.mul_le_mul_left (p^2) (show 1 ≤ z by omega)
+  have lhs : 4*p^2*(5*(2*z)+1) = 40*(p^2*z) + 4*p^2 := by
+    rw [Nat.mul_add, Nat.mul_one]
+    congr 1
+    calc
+      4 * p^2 * (5 * (2*z)) = (4*5*2)*(p^2*z) := by ac_rfl
+      _ = _ := by rfl
+  have rhs : 48 * p^2 * z = 48 * (p^2 * z) := Nat.mul_assoc _ _ _
+  rw [Nat.mul_one] at h2
+  omega
+
+theorem four_product {p n a b c d : Nat} (small : 31 ≤ n) (above : p ≤ 32*n)
+    (ha : n ≤ a) (hb : 2*n ≤ b) (hc : 4*n ≤ c) (hd : 8*n ≤ d) :
+    48*p^2 ≤ a*b*c*d := by
+  have square : 768 ≤ n*n := by
+    have h := Nat.mul_le_mul small small
+    omega
+  have hfour := Nat.mul_le_mul_right (n*n) square
+  have hps := Nat.pow_le_pow_left above 2
+  have hprod := Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul ha hb) hc) hd
+  calc
+    48*p^2 ≤ 48*(32*n)^2 := Nat.mul_le_mul_left _ hps
+    _ = 64*(768*(n*n)) := by
+      rw [Nat.pow_two]
+      calc
+        _ = (48*32*32)*(n*n) := by ac_rfl
+        _ = (64*768)*(n*n) := by rfl
+        _ = _ := Nat.mul_assoc _ _ _
+    _ ≤ 64*((n*n)*(n*n)) := Nat.mul_le_mul_left _ hfour
+    _ = n*(2*n)*(4*n)*(8*n) := by
+      calc
+        _ = (2*4*8)*((n*n)*(n*n)) := by rfl
+        _ = _ := by ac_rfl
+    _ ≤ a*b*c*d := hprod
+
+end Erickson.Cutoffs
+
 namespace OMA.EricksonBoundary
 
 /-- Four disjoint prime residue tests permit a five-point pigeonhole sieve. -/
@@ -21,6 +63,7 @@ def FourSmallPrimes (p a b c d : Nat) : Prop :=
   a.Prime ∧ b.Prime ∧ c.Prime ∧ d.Prime ∧ 5 ≤ a ∧ a < b ∧ b < c ∧ c < d ∧
   d < p ∧ 48*p^2 ≤ a*b*c*d
 
+set_option maxRecDepth 8192 in
 theorem four_small_primes {p : Nat} (hp : 29 ≤ p) :
     ∃ a b c d, FourSmallPrimes p a b c d := by
   by_cases first : p ≤ 44
@@ -56,17 +99,7 @@ theorem four_small_primes {p : Nat} (hp : 29 ≤ p) :
   obtain ⟨c,hc,hcl,hcu⟩ := Nat.exists_prime_lt_and_le_two_mul (4*n) (by omega)
   obtain ⟨d,hd,hdl,hdu⟩ := Nat.exists_prime_lt_and_le_two_mul (8*n) (by omega)
   refine ⟨a,b,c,d,ha,hb,hc,hd,by omega,by omega,by omega,by omega,by omega,?_⟩
-  have hsq : 768 ≤ n*n := by
-    have h := Nat.mul_le_mul hn hn
-    omega
-  have hfour := Nat.mul_le_mul_right (n*n) hsq
-  have hps := Nat.pow_le_pow_left high 2
-  have hprod : n*(2*n)*(4*n)*(8*n) ≤ a*b*c*d :=
-    Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hal.le hbl.le) hcl.le) hdl.le
-  calc
-    48*p^2 ≤ 48*(32*n)^2 := Nat.mul_le_mul_left _ hps
-    _ ≤ n*(2*n)*(4*n)*(8*n) := by nlinarith only [hfour]
-    _ ≤ _ := hprod
+  exact Erickson.Cutoffs.four_product hn high hal.le hbl.le hcl.le hdl.le
 
 end OMA.EricksonBoundary
 
@@ -148,54 +181,52 @@ end OMA.EricksonBoundary
 
 namespace OMA.EricksonBoundary
 
-/-- Four singleton obstructions cannot cover five candidates. -/
+/-- No collection of k singleton obstructions covers k+1 possible indices. -/
 theorem avoid_candidates (k : Nat) (bad : Fin k → Fin (k+1) → Prop)
-    (unique : ∀ q i j, bad q i → bad q j → i = j) :
+    (unique : ∀ q i j, bad q i → bad q j → i=j) :
     ∃ j, ∀ q, ¬bad q j := by
   classical
-  by_contra! all
-  choose assign blocked using all
-  have inj : Function.Injective assign := by
-    intro i j eq
-    apply unique (assign j) i j
-    · simpa only [eq] using blocked i
-    · exact blocked j
-  have h := Fintype.card_le_of_injective assign inj
-  simp at h
+  by_contra not_found
+  have assigned : ∀ j, ∃ q, bad q j := by
+    intro j
+    by_contra no
+    exact not_found ⟨j,fun q h => no ⟨q,h⟩⟩
+  let f : Fin (k+1) → Fin k := fun j => Classical.choose (assigned j)
+  have blocked (j) : bad (f j) j := Classical.choose_spec (assigned j)
+  have inj : Function.Injective f := by
+    intro i j e
+    exact unique (f j) i j (e ▸ blocked i) (blocked j)
+  have count := Fintype.card_le_of_injective f inj
+  simp only [Fintype.card_fin] at count
+  omega
 
-/-- Solve one congruence modulo the common factor. -/
-theorem initial_residue {p M : Nat} (hM : 0 < M) (cop : p.Coprime M) (r m : Nat) :
-    ∃ h < M, Nat.ModEq M (r+p*h+2) m := by
-  letI : NeZero M := ⟨hM.ne'⟩
-  let u := ZMod.unitOfCoprime p cop
-  let x : ZMod M := (↑(u⁻¹) : ZMod M) * ((m : ZMod M)-r-2)
-  refine ⟨x.val, x.val_lt, ?_⟩
-  apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
-  push_cast
-  rw [ZMod.natCast_zmod_val]
-  change (r : ZMod M) + (u : ZMod M) * ((↑(u⁻¹) : ZMod M) * _) + 2 = _
-  rw [← mul_assoc]
-  simp <;> ring
+/-- Invert an affine map on the finite residue set, using the surjectivity of a coprime multiplier. -/
+theorem initial_residue {p M : Nat} (pos : 0<M) (cop : p.Coprime M) (r m : Nat) :
+    ∃ h<M, Nat.ModEq M (r+p*h+2) m := by
+  change ∃ h, h < M ∧ (r+p*h+2)%M = m%M
+  have onto (t : Nat) : ∃ h, h < M ∧ (p*h)%M=t%M :=
+    Nat.exists_mul_mod_eq_of_coprime t cop pos.ne'
+  let t := (r+2)%M
+  have small : t < M := Nat.mod_lt _ pos
+  obtain ⟨h,lt,hm⟩ := onto (m+M-t)
+  refine ⟨h,lt,?_⟩
+  have order : r+p*h+2=(r+2)+(p*h) := by omega
+  have finish : t+(m+M-t)=m+M := by omega
+  rw [order, Nat.add_mod]
+  change (t+(p*h)%M)%M=m%M
+  rw [hm, Nat.add_mod_mod, finish, Nat.add_mod_right]
 
-/-- A prime outside the common modulus can forbid only one of five
-consecutive adjustments. All quantities in the display live in ZMod q. -/
-theorem bad_unique {q p M r m h n : Nat} (prime : Nat.Prime q) (h5 : n ≤ q)
-    (qp : ¬q ∣ p) (qM : ¬q ∣ M) (i j : Fin n)
-    (hi : (r : ZMod q) + p*(h+M*(i.val : ZMod q))+1 = m)
-    (hj : (r : ZMod q) + p*(h+M*(j.val : ZMod q))+1 = m) : i=j := by
-  letI : Fact q.Prime := ⟨prime⟩
-  have pn : (p : ZMod q) ≠ 0 := by
-    simpa only [ne_eq, ZMod.natCast_eq_zero_iff] using qp
-  have mn : (M : ZMod q) ≠ 0 := by
-    simpa only [ne_eq, ZMod.natCast_eq_zero_iff] using qM
-  have eq : (p : ZMod q)*M*(i.val : ZMod q) = (p : ZMod q)*(M : ZMod q)*(j.val : ZMod q) := by
-    linear_combination hi - hj
-  have sm := (ZMod.natCast_eq_natCast_iff i.val j.val q).mp
-    (mul_left_cancel₀ (mul_ne_zero pn mn) eq)
-  apply Fin.ext
-  have li : i.val < q := lt_of_lt_of_le i.isLt h5
-  have lj : j.val < q := lt_of_lt_of_le j.isLt h5
-  simpa only [Nat.ModEq, Nat.mod_eq_of_lt li, Nat.mod_eq_of_lt lj] using sm
+/-- Distinct indices below q give distinct residues modulo the auxiliary prime. -/
+theorem bad_unique {q p M r m h n : Nat} (prime : q.Prime) (size : n≤q)
+    (qp : ¬q∣p) (qM : ¬q∣M) (i j : Fin n)
+    (hi : Nat.ModEq q (r+p*(h+M*i.val)+1) m)
+    (hj : Nat.ModEq q (r+p*(h+M*j.val)+1) m) : i=j := by
+  have both := hi.trans hj.symm
+  have strip₁ := Nat.ModEq.add_left_cancel' r (Nat.ModEq.add_right_cancel' 1 both)
+  have without_p := Nat.ModEq.cancel_left_of_coprime (prime.coprime_iff_not_dvd.mpr qp) strip₁
+  have strip₂ := Nat.ModEq.add_left_cancel' h without_p
+  have residue := Nat.ModEq.cancel_left_of_coprime (prime.coprime_iff_not_dvd.mpr qM) strip₂
+  exact Fin.ext (residue.eq_of_lt_of_lt (lt_of_lt_of_le i.isLt size) (lt_of_lt_of_le j.isLt size))
 
 
 /-- Pick a short arithmetic progression representative. Primes already
@@ -210,10 +241,7 @@ theorem sieve_candidates {p M k : Nat} (pos : 0 < M) (cop : p.Coprime M)
     ¬Q t ∣ M ∧ Nat.ModEq (Q t) (r+p*(h0+M*j.val)+1) m
   have uniq : ∀ t i j, bad t i → bad t j → i=j := by
     intro t i j hi hj
-    have ei := (ZMod.natCast_eq_natCast_iff _ _ _).mpr hi.2
-    have ej := (ZMod.natCast_eq_natCast_iff _ _ _).mpr hj.2
-    push_cast at ei ej
-    exact bad_unique (prime t) (size t) (fresh t) hi.1 i j ei ej
+    exact bad_unique (prime t) (size t) (fresh t) hi.1 i j hi.2 hj.2
   obtain ⟨j,ok⟩ := avoid_candidates k bad uniq
   refine ⟨h0+M*j.val,?_,?_,fun t hM h => ok t ⟨hM,h⟩⟩
   · have le := Nat.mul_le_mul_left M (show j.val ≤ k by omega)
@@ -245,7 +273,7 @@ theorem common_safe {q M d m : Nat} (prime : q.Prime) (div : q ∣ M)
     rw [Nat.mod_eq_of_lt one,Nat.mod_eq_of_lt qlarge] at eq12
     omega
 
-theorem forbidden_difference {q d m : Nat} (hlt : d<m) (dvd : q ∣ m-1-d) :
+theorem forbidden_difference {q d m : Nat} (hlt : d < m) (dvd : q ∣ m-1-d) :
     Nat.ModEq q (d+1) m := by
   have eq : d+1+(m-1-d)=m := by omega
   have r := (Nat.modEq_zero_iff_dvd.mpr dvd).add_left (d+1)
@@ -254,7 +282,7 @@ theorem forbidden_difference {q d m : Nat} (hlt : d<m) (dvd : q ∣ m-1-d) :
 /-- Once every prime below the side size and the side-size prime itself
 have been excluded, a count of i selected small-side vertices cannot work. -/
 theorem no_divisor {g p c d m : Nat} (missing : ¬p ∣ g)
-    (cg : c=m+g) (dm : d<m) (colors : p ∣ c-1-d)
+    (cg : c=m+g) (dm : d < m) (colors : p ∣ c-1-d)
     (below : ∀ q<p, q.Prime → ¬Nat.ModEq q (d+1) m) :
     ∀ i, 2≤i → i≤p → ¬i ∣ m-1-d := by
   intro i il iu hit
@@ -509,6 +537,62 @@ theorem triangle_sizes {c m g p N d b L e : Nat}
     have re : 3*(p*L) = p*(3*L) := by ac_rfl
     omega
   omega
+
+
+/-- Recover the triangle division directly from the quotient and the chosen
+sieve index. This statement contains all natural-number input expected by the
+finite graph transfer apart from the independent divisor exclusions. -/
+theorem realize_sieved_marker {c m g p N h : Nat} (hp : 3 ≤ p)
+    (large : 4*p^2*(N+1) ≤ g) (g_to_c : 2*g ≤ c)
+    (c_to_m : c ≤ 2*m) (g_to_m : g ≤ m) (hN : h < N) :
+    let d := (c-1)%p + p*h
+    ∃ b L e : Nat, 0<L ∧ L%2=1 ∧ e≤5 ∧ d≤L ∧ d < m ∧ p∣c-1-d ∧
+      b=3*L+e ∧ c=p*b+d+1 ∧ b+d+1 < m ∧ p*(L+e)+d+1 < m := by
+  let r := (c-1)%p
+  let d := r+p*h
+  change ∃ b L e : Nat, 0<L ∧ L%2=1 ∧ e≤5 ∧ d≤L ∧ d < m ∧ p∣c-1-d ∧
+    b=3*L+e ∧ c=p*b+d+1 ∧ b+d+1 < m ∧ p*(L+e)+d+1 < m
+  have pos : 0<p := by omega
+  have rlt : r<p := Nat.mod_lt _ pos
+  have step := Nat.mul_le_mul_left p (show h+1 ≤ N by omega)
+  rw [Nat.mul_add, Nat.mul_one] at step
+  have dN : d<p*N := by dsimp [d]; omega
+  have pN := Nat.mul_le_mul_right (p*N) hp
+  have pp := Nat.mul_le_mul_right p hp
+  have room : 4*(p*(p*N))+4*(p*p) ≤ g := by
+    calc
+      _ = 4*p^2*(N+1) := by
+        rw [Nat.mul_add, Nat.mul_one, Nat.pow_two]
+        congr 1
+        ac_rfl
+      _ ≤ g := large
+  have dm : d < m := by omega
+  let a := (c-1)/p
+  have base : r+p*a=c-1 := Nat.mod_add_div _ _
+  have le : h≤a := by
+    apply Nat.le_of_not_lt
+    intro bad
+    have lt := Nat.mul_lt_mul_of_pos_left bad pos
+    have dc : r+p*h<c := by dsimp [d] at dN; omega
+    omega
+  let b := a-h
+  have decomp : a=h+b := by dsimp [b]; omega
+  rw [decomp,Nat.mul_add] at base
+  have palette : c=p*b+d+1 := by dsimp [d]; omega
+  have b3 : 3≤b := by
+    apply Nat.le_of_not_lt
+    intro bad
+    have sm := Nat.mul_le_mul_left p (show b≤2 by omega)
+    rw [Nat.mul_comm p 2] at sm
+    omega
+  let L := 2*((b/3-1)/2)+1
+  let e := b-3*L
+  have odd : L%2=1 := by dsimp [L]; omega
+  have divn : b=3*L+e := by dsimp [e,L]; omega
+  have extra : e≤5 := by dsimp [e,L]; omega
+  obtain ⟨markers,fewL,fewR⟩ := triangle_sizes hp large dN g_to_c c_to_m g_to_m palette divn extra
+  exact ⟨b,L,e,by dsimp [L]; omega,odd,extra,markers,dm,⟨b,by omega⟩,divn,palette,fewL,fewR⟩
+
 
 end OMA.EricksonBoundary
 
@@ -990,7 +1074,7 @@ namespace OMA.EricksonBoundary
 /-- Exactly the arithmetic input of the finite-to-infinite triangle transfer. -/
 def TriangleGoal (c m : Nat) : Prop :=
   ∃ p L e d : Nat, 0<p ∧ L%2=1 ∧ d≤L ∧ c=p*(3*L+e)+d+1 ∧
-    3*L+e+d+1<m ∧ p*(L+e)+d+1<m ∧ ∀ i, 2≤i → i≤p → ¬i ∣ m-1-d
+    3*L+e+d+1 < m ∧ p*(L+e)+d+1 < m ∧ ∀ i, 2≤i → i≤p → ¬i ∣ m-1-d
 
 private theorem factorial_eq (n : Nat) : factorial n=n.factorial := by
   induction n with
@@ -1024,44 +1108,14 @@ theorem triangle_of_sieve {p N m c g : Nat} (least : LeastMissing g p)
   obtain ⟨prime,odd,missing,_⟩ := least
   have p3 : 3≤p := by have := prime.two_le; omega
   let r := (c-1)%p
-  have rlt : r<p := Nat.mod_lt _ (by omega)
   obtain ⟨h,hN,sifted⟩ := sifted_markers cfg r m
   let d := r+p*h
-  have hmul := Nat.mul_le_mul_left p (show h+1≤N by omega)
-  have dh : d < p*N := by dsimp [d]; rw [Nat.mul_add,Nat.mul_one] at hmul; omega
-  have pN := Nat.mul_le_mul_right (p*N) p3
-  have p2 := Nat.mul_le_mul_right p p3
-  have size : 4*(p*(p*N))+4*(p*p) ≤ g := by
-    calc
-      _=4*p^2*(N+1) := by ring
-      _≤g := big
-  have dm : d<m := by omega
-  have dmod : Nat.ModEq p d (c-1) := by
-    have sh : Nat.ModEq p (r+p*h) r := by
-      rw [Nat.add_comm]
-      exact Nat.ModEq.modulus_mul_add
-    exact sh.trans (Nat.mod_modEq _ _)
-  have div : p ∣ c-1-d := (Nat.modEq_iff_dvd' (by omega : d≤c-1)).mp dmod
-  let b := (c-1-d)/p
-  have color : c=p*b+d+1 := by
-    have id := Nat.div_mul_cancel div
-    change b*p=c-1-d at id
-    rw [Nat.mul_comm b p] at id
-    omega
-  have b3 : 3≤b := by
-    by_contra! hb
-    have sm := Nat.mul_le_mul_left p (show b≤2 by omega)
-    rw [Nat.mul_comm p 2] at sm
-    omega
-  let L := 2*((b/3-1)/2)+1
-  let e := b-3*L
-  have Lo : L%2=1 := by dsimp [L]; omega
-  have decomp : b=3*L+e := by dsimp [e,L]; omega
-  have e5 : e≤5 := by dsimp [e,L]; omega
-  obtain ⟨md,left,right⟩ := triangle_sizes p3 big dh twice near gm color decomp e5
-  refine ⟨p,L,e,d,by omega,Lo,md,?_,by omega,right,?_⟩
-  · simpa only [← decomp] using color
-  · exact no_divisor missing cg dm div sifted
+  obtain ⟨b,L,e,_,odd,_,markers,dm,divides,decomp,palette,left,right⟩ :=
+    realize_sieved_marker p3 big twice near gm hN
+  refine ⟨p,L,e,d,by omega,odd,markers,?_,?_,right,?_⟩
+  · simpa only [← decomp] using palette
+  · simpa only [← decomp] using left
+  · exact no_divisor missing cg dm divides sifted
 
 end OMA.EricksonBoundary
 
@@ -1254,15 +1308,8 @@ theorem pal_eq {p L e d : ℕ} (hd : d≤L) (U : Finset (Vertex p L e)) :
   let T := rightPart U
   let G := ((S ×ˢ T).disjSum (markersSeen hd T)).insertNone
   have left_mem (k : Shade p L e d) : k∈pal hd U ↔
-      k=none ∨ ∃ x∈U, ∃ y∈U, x≠y ∧ edge hd x y=k := by
-    simp only [pal,edge,mem_insert,mem_image,mem_filter,mem_product,Prod.exists]
-    constructor
-    · rintro (z | ⟨a,b,⟨⟨ha,hb⟩,ne⟩,eq⟩)
-      · exact Or.inl z
-      · exact Or.inr ⟨a,ha,b,hb,ne,eq⟩
-    · rintro (z | ⟨a,ha,b,hb,ne,eq⟩)
-      · exact Or.inl z
-      · exact Or.inr ⟨a,b,⟨⟨ha,hb⟩,ne⟩,eq⟩
+      k=none ∨ ∃ x∈U, ∃ y∈U, x≠y ∧ edge hd x y=k :=
+    OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1.pal_mem (edge hd) (edge hd none none) k U
   ext k
   change k∈pal hd U ↔ k∈G
   rw [left_mem]
@@ -1301,8 +1348,8 @@ theorem side_card (L e : ℕ) : Fintype.card (Side L e)=3*L+e := by
 
 /-- This finite exact coloring avoids m under an entirely arithmetic exclusion test. -/
 theorem triangle_pattern {p L e d m : ℕ} (odd : L%2=1) (hd : d≤L)
-    (few_left : 3*L+e+d+1<m)
-    (few_right : p*(L+e)+d+1<m)
+    (few_left : 3*L+e+d+1 < m)
+    (few_right : p*(L+e)+d+1 < m)
     (reject : ∀ i : ℕ, 2≤i → i≤p → ¬ i ∣ m-1-d) :
     (pal (p:=p) (e:=e) hd univ=univ) ∧
       ∀ U : Finset (Vertex p L e), (pal hd U).card≠m := by
@@ -1346,8 +1393,8 @@ open OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1
 
 /-- Transfer the finite triangle construction to an exact coloring of the countable complete graph. -/
 theorem avoid_by_triangles {p L e d c m : ℕ} (hp : 0<p) (odd : L%2=1) (hd : d≤L)
-    (hc : c=p*(3*L+e)+d+1) (few_left : 3*L+e+d+1<m)
-    (few_right : p*(L+e)+d+1<m)
+    (hc : c=p*(3*L+e)+d+1) (few_left : 3*L+e+d+1 < m)
+    (few_right : p*(L+e)+d+1 < m)
     (reject : ∀ i : ℕ, 2≤i → i≤p → ¬i ∣ m-1-d) :
     ¬ OMA.S_opg_exact_colorings_of_graphs.P c m := by
   classical
@@ -1510,7 +1557,7 @@ end OMA.EricksonBoundary
 
 namespace OMA.EricksonBoundary
 
-/-- Every entry of the finite exception list is handled by the signed
+/- Every entry of the finite exception list is handled by the signed
 parent's marked construction or one of the explicit two-class palettes. -/
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in

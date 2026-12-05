@@ -1,55 +1,56 @@
-import Mathlib
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Int.GCD
 
 namespace OMA.EricksonBoundary
 
-/-- Four singleton obstructions cannot cover five candidates. -/
+/-- No collection of k singleton obstructions covers k+1 possible indices. -/
 theorem avoid_candidates (k : Nat) (bad : Fin k → Fin (k+1) → Prop)
-    (unique : ∀ q i j, bad q i → bad q j → i = j) :
+    (unique : ∀ q i j, bad q i → bad q j → i=j) :
     ∃ j, ∀ q, ¬bad q j := by
   classical
-  by_contra! all
-  choose assign blocked using all
-  have inj : Function.Injective assign := by
-    intro i j eq
-    apply unique (assign j) i j
-    · simpa only [eq] using blocked i
-    · exact blocked j
-  have h := Fintype.card_le_of_injective assign inj
-  simp at h
+  by_contra not_found
+  have assigned : ∀ j, ∃ q, bad q j := by
+    intro j
+    by_contra no
+    exact not_found ⟨j,fun q h => no ⟨q,h⟩⟩
+  let f : Fin (k+1) → Fin k := fun j => Classical.choose (assigned j)
+  have blocked (j) : bad (f j) j := Classical.choose_spec (assigned j)
+  have inj : Function.Injective f := by
+    intro i j e
+    exact unique (f j) i j (e ▸ blocked i) (blocked j)
+  have count := Fintype.card_le_of_injective f inj
+  simp only [Fintype.card_fin] at count
+  omega
 
-/-- Solve one congruence modulo the common factor. -/
-theorem initial_residue {p M : Nat} (hM : 0 < M) (cop : p.Coprime M) (r m : Nat) :
-    ∃ h < M, Nat.ModEq M (r+p*h+2) m := by
-  letI : NeZero M := ⟨hM.ne'⟩
-  let u := ZMod.unitOfCoprime p cop
-  let x : ZMod M := (↑(u⁻¹) : ZMod M) * ((m : ZMod M)-r-2)
-  refine ⟨x.val, x.val_lt, ?_⟩
-  apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
-  push_cast
-  rw [ZMod.natCast_zmod_val]
-  change (r : ZMod M) + (u : ZMod M) * ((↑(u⁻¹) : ZMod M) * _) + 2 = _
-  rw [← mul_assoc]
-  simp <;> ring
+/-- Invert an affine map on the finite residue set, using the surjectivity of a coprime multiplier. -/
+theorem initial_residue {p M : Nat} (pos : 0<M) (cop : p.Coprime M) (r m : Nat) :
+    ∃ h<M, Nat.ModEq M (r+p*h+2) m := by
+  change ∃ h, h < M ∧ (r+p*h+2)%M = m%M
+  have onto (t : Nat) : ∃ h, h < M ∧ (p*h)%M=t%M :=
+    Nat.exists_mul_mod_eq_of_coprime t cop pos.ne'
+  let t := (r+2)%M
+  have small : t < M := Nat.mod_lt _ pos
+  obtain ⟨h,lt,hm⟩ := onto (m+M-t)
+  refine ⟨h,lt,?_⟩
+  have order : r+p*h+2=(r+2)+(p*h) := by omega
+  have finish : t+(m+M-t)=m+M := by omega
+  rw [order, Nat.add_mod]
+  change (t+(p*h)%M)%M=m%M
+  rw [hm, Nat.add_mod_mod, finish, Nat.add_mod_right]
 
-/-- A prime outside the common modulus can forbid only one of five
-consecutive adjustments. All quantities in the display live in ZMod q. -/
-theorem bad_unique {q p M r m h n : Nat} (prime : Nat.Prime q) (h5 : n ≤ q)
-    (qp : ¬q ∣ p) (qM : ¬q ∣ M) (i j : Fin n)
-    (hi : (r : ZMod q) + p*(h+M*(i.val : ZMod q))+1 = m)
-    (hj : (r : ZMod q) + p*(h+M*(j.val : ZMod q))+1 = m) : i=j := by
-  letI : Fact q.Prime := ⟨prime⟩
-  have pn : (p : ZMod q) ≠ 0 := by
-    simpa only [ne_eq, ZMod.natCast_eq_zero_iff] using qp
-  have mn : (M : ZMod q) ≠ 0 := by
-    simpa only [ne_eq, ZMod.natCast_eq_zero_iff] using qM
-  have eq : (p : ZMod q)*M*(i.val : ZMod q) = (p : ZMod q)*(M : ZMod q)*(j.val : ZMod q) := by
-    linear_combination hi - hj
-  have sm := (ZMod.natCast_eq_natCast_iff i.val j.val q).mp
-    (mul_left_cancel₀ (mul_ne_zero pn mn) eq)
-  apply Fin.ext
-  have li : i.val < q := lt_of_lt_of_le i.isLt h5
-  have lj : j.val < q := lt_of_lt_of_le j.isLt h5
-  simpa only [Nat.ModEq, Nat.mod_eq_of_lt li, Nat.mod_eq_of_lt lj] using sm
+/-- Distinct indices below q give distinct residues modulo the auxiliary prime. -/
+theorem bad_unique {q p M r m h n : Nat} (prime : q.Prime) (size : n≤q)
+    (qp : ¬q∣p) (qM : ¬q∣M) (i j : Fin n)
+    (hi : Nat.ModEq q (r+p*(h+M*i.val)+1) m)
+    (hj : Nat.ModEq q (r+p*(h+M*j.val)+1) m) : i=j := by
+  have both := hi.trans hj.symm
+  have strip₁ := Nat.ModEq.add_left_cancel' r (Nat.ModEq.add_right_cancel' 1 both)
+  have without_p := Nat.ModEq.cancel_left_of_coprime (prime.coprime_iff_not_dvd.mpr qp) strip₁
+  have strip₂ := Nat.ModEq.add_left_cancel' h without_p
+  have residue := Nat.ModEq.cancel_left_of_coprime (prime.coprime_iff_not_dvd.mpr qM) strip₂
+  exact Fin.ext (residue.eq_of_lt_of_lt (lt_of_lt_of_le i.isLt size) (lt_of_lt_of_le j.isLt size))
 
 #print axioms avoid_candidates
 #print axioms initial_residue
@@ -67,10 +68,7 @@ theorem sieve_candidates {p M k : Nat} (pos : 0 < M) (cop : p.Coprime M)
     ¬Q t ∣ M ∧ Nat.ModEq (Q t) (r+p*(h0+M*j.val)+1) m
   have uniq : ∀ t i j, bad t i → bad t j → i=j := by
     intro t i j hi hj
-    have ei := (ZMod.natCast_eq_natCast_iff _ _ _).mpr hi.2
-    have ej := (ZMod.natCast_eq_natCast_iff _ _ _).mpr hj.2
-    push_cast at ei ej
-    exact bad_unique (prime t) (size t) (fresh t) hi.1 i j ei ej
+    exact bad_unique (prime t) (size t) (fresh t) hi.1 i j hi.2 hj.2
   obtain ⟨j,ok⟩ := avoid_candidates k bad uniq
   refine ⟨h0+M*j.val,?_,?_,fun t hM h => ok t ⟨hM,h⟩⟩
   · have le := Nat.mul_le_mul_left M (show j.val ≤ k by omega)

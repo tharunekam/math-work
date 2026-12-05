@@ -8,8 +8,8 @@ open OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1
 
 /-- Transfer the finite triangle construction to an exact coloring of the countable complete graph. -/
 theorem avoid_by_triangles {p L e d c m : ℕ} (hp : 0<p) (odd : L%2=1) (hd : d≤L)
-    (hc : c=p*(3*L+e)+d+1) (few_left : 3*L+e+d+1<m)
-    (few_right : p*(L+e)+d+1<m)
+    (hc : c=p*(3*L+e)+d+1) (few_left : 3*L+e+d+1 < m)
+    (few_right : p*(L+e)+d+1 < m)
     (reject : ∀ i : ℕ, 2≤i → i≤p → ¬i ∣ m-1-d) :
     ¬ OMA.S_opg_exact_colorings_of_graphs.P c m := by
   classical

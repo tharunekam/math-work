@@ -3,7 +3,7 @@ import FinitePalettes
 
 namespace OMA.EricksonBoundary
 
-/-- Every entry of the finite exception list is handled by the signed
+/- Every entry of the finite exception list is handled by the signed
 parent's marked construction or one of the explicit two-class palettes. -/
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in

@@ -23,7 +23,7 @@ the remaining finite color palettes in Lean.
 def assemble(worker: Path, destination: Path, packed: bool = False, tight: bool = False) -> dict:
     files = {}
     for path in worker.rglob('*.lean'):
-        if 'proofs' in path.relative_to(worker).parts:
+        if {'proofs', 'portable'}.intersection(path.relative_to(worker).parts):
             continue
         if path.stem in files:
             raise ValueError(f'duplicate module {path.stem}')

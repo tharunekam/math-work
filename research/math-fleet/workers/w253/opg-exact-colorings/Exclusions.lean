@@ -18,7 +18,7 @@ theorem common_safe {q M d m : Nat} (prime : q.Prime) (div : q ∣ M)
     rw [Nat.mod_eq_of_lt one,Nat.mod_eq_of_lt qlarge] at eq12
     omega
 
-theorem forbidden_difference {q d m : Nat} (hlt : d<m) (dvd : q ∣ m-1-d) :
+theorem forbidden_difference {q d m : Nat} (hlt : d < m) (dvd : q ∣ m-1-d) :
     Nat.ModEq q (d+1) m := by
   have eq : d+1+(m-1-d)=m := by omega
   have r := (Nat.modEq_zero_iff_dvd.mpr dvd).add_left (d+1)
@@ -27,7 +27,7 @@ theorem forbidden_difference {q d m : Nat} (hlt : d<m) (dvd : q ∣ m-1-d) :
 /-- Once every prime below the side size and the side-size prime itself
 have been excluded, a count of i selected small-side vertices cannot work. -/
 theorem no_divisor {g p c d m : Nat} (missing : ¬p ∣ g)
-    (cg : c=m+g) (dm : d<m) (colors : p ∣ c-1-d)
+    (cg : c=m+g) (dm : d < m) (colors : p ∣ c-1-d)
     (below : ∀ q<p, q.Prime → ¬Nat.ModEq q (d+1) m) :
     ∀ i, 2≤i → i≤p → ¬i ∣ m-1-d := by
   intro i il iu hit
