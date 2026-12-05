@@ -66,6 +66,13 @@ def main():
     env = native.restore_runtime(it)
     assert native.sha(FORMAL/'H1Bridge.lean') == request['registered_source_sha256']
     assert native.sha(FORMAL/'H1Bridge.olean') == request['registered_object_sha256']
+    runtime_claim = request['original_runtime']
+    original = json.loads((OUT / 'runtime.json').read_bytes())
+    assert original['zip'] == runtime_claim['artifact_id']
+    assert original['sha256'] == runtime_claim['zip_sha256']
+    assert original['runtime']['lean'].find(runtime_claim['lean_revision']) >= 0
+    provenance = SOURCE / 'notes/vega-uniform/registered-ray-source-bindings.json'
+    assert native.sha(provenance) == request['source_registry_sha256']
     extra = complete_mathlib(env, root_imports)
     passed, errors = {}, {}
     for e in entries:

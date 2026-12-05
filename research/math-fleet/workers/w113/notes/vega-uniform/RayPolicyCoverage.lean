@@ -33,8 +33,7 @@ theorem covers (pivot : Nat) (full : Nat → Bool) (n mask : Nat) (s : Counts)
         simpa [walk,hskip] using h
       cases hf : full n with
       | false => simpa [follow,hskip,hf] using ih mask s (left_true pass)
-      | true => simpa [follow,hskip,hf] using
-          ih (mask+Nat.pow 2 n) (insert s pivot n mask) (right_true pass)
+      | true => simpa [follow,hskip,hf] using ih (mask+Nat.pow 2 n) (insert s pivot n mask) (right_true pass)
 
 theorem every_full_set (pivot : Nat) (full : Nat → Bool) (h : verify pivot = true) :
     leaf (follow pivot full 13 0 empty) pivot = true := covers pivot full 13 0 empty h
