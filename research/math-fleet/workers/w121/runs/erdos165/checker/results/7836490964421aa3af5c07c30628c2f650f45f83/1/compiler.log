@@ -1,0 +1,93 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (764ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (867ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (872ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.1s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyGreedyLayerMatching.olean RamseyGreedyLayerMatching.lean
+RamseyGreedyLayerMatching.lean:15:31: error: Application type mismatch: The argument
+  x
+has type
+  V
+but is expected to have type
+  ↥B
+in the application
+  toFun x
+RamseyGreedyLayerMatching.lean:74:36: error: Application type mismatch: The argument
+  x
+has type
+  V
+but is expected to have type
+  ↥B
+in the application
+  hm x
+RamseyGreedyLayerMatching.lean:79:8: warning: declaration uses `sorry`
+RamseyGreedyLayerMatching.lean:80:5: warning: Variable name `symm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _symm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RamseyGreedyLayerMatching.lean:81:5: warning: Variable name `triangle` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _triangle
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RamseyGreedyLayerMatching.lean:82:5: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RamseyGreedyLayerMatching.lean:82:35: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RamseyGreedyLayerMatching.lean:83:5: warning: Variable name `hiA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hiA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RamseyGreedyLayerMatching.lean:83:29: warning: Variable name `hiB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hiB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RamseyGreedyLayerMatching.lean:83:53: warning: Variable name `hiC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hiC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RamseyGreedyLayerMatching.lean:84:5: warning: Variable name `hmaxA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmaxA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RamseyGreedyLayerMatching.lean:85:5: warning: Variable name `hmaxB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmaxB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RamseyGreedyLayerMatching.lean:117:2: warning: Unused tactic linter: `rw [he'] at h2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RamseyGreedyLayerMatching.lean:118:2: warning: Unused tactic linter: `exact triangle _ _ _ h1 h2 (symm _ _ h3)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RamseyGreedyLayerMatching.lean:118:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Erdos165.GreedyLayerMatching.residual_cover' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos165.GreedyLayerMatching.greedy_triple' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos165.GreedyLayerMatching.common_slots' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyGreedyLayerMatching.olean', 'RamseyGreedyLayerMatching.lean']' returned non-zero exit status 1.

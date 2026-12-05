@@ -1,0 +1,41 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "7836490964421aa3af5c07c30628c2f650f45f83",
+  "source_commit": "2e096642993c50d4df125af685c57617df514300",
+  "run_id": "47521702400",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyGreedyLayerMatching",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/GreedyLayerMatching.lean",
+      "sha256": "01c13dc889a89c7e024ae453b016aa9754c21b08e4097893d3bbaa35ffe5fec1",
+      "bytes": 6507
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyGreedyLayerMatching.olean",
+        "RamseyGreedyLayerMatching.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 1,
+  "compiler_log_sha256": "fae74e23ce7511f2684e317c95daf1d944730fcd1468a832ce1407bbd54c6a9e"
+}
