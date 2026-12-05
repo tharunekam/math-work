@@ -6,6 +6,8 @@ namespace Erdos132.Coverage.ProfileExamples
 open Erdos132.Coverage Erdos132.Coverage.Catalogue
 open Erdos132.Coverage.ProfileMask Erdos132.Coverage.ProfileRules
 open Erdos132.Coverage.ReducedExcluded Erdos132.Coverage.TriangleJoin
+set_option maxRecDepth 12288
+set_option maxHeartbeats 0
 
 abbrev Parent := codes (5359 : Id)
 @[expose] def single : Single := ⟨1026820716702466048,521⟩

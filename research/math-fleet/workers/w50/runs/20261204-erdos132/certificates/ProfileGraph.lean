@@ -37,11 +37,11 @@ share the same indexing. -/
   else if a<6 then row (fresh b) (fixed a)
   else old (cross (fresh a) (fresh b))
 
-theorem agrees {t : Nat} (ht : 0<t) (parent : Nat) (partial : Fin t → Partial)
+theorem agrees {t : Nat} (ht : 0<t) (parent : Nat) (observed : Fin t → Partial)
     (actual : Fin t → Fin 6 → Fin 4) (cross : Fin t → Fin t → Fin 4)
-    (ext : ∀ v a c, partial v a = some c → actual v a = c)
+    (ext : ∀ v a c, observed v a = some c → actual v a = c)
     (i j : Fin (6+t)) (c : Fin 4) :
-    graph ht parent some partial cross i j = some c → graph ht parent id actual cross i j = c := by
+    graph ht parent some observed cross i j = some c → graph ht parent id actual cross i j = c := by
   unfold graph
   dsimp only
   split

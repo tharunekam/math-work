@@ -16,10 +16,10 @@ theorem bitmap_testBit (f : Nat → Bool) (n i : Nat) :
     simp only [bitmap, Nat.testBit_or, ih]
     by_cases h : i = n
     · subst i
-      cases hb : f n <;> simp [hb, Nat.testBit_two_pow]
+      cases f n <;> simp
     · have same : i < n+1 ↔ i < n := by omega
       have ne : n ≠ i := Ne.symm h
-      cases hb : f n <;> simp [hb, Nat.testBit_two_pow, ne, same]
+      cases f n <;> simp [ne, same]
 
 structure Feature where
   site : Fin 6
@@ -91,7 +91,7 @@ theorem pair_covers (rs : List Rectangle) (n positive i : Nat) (c : Fin 4)
     by_cases h : (q.left.testBit i && decide (q.shade = c)) = true
     · obtain ⟨left,shade⟩ := Bool.and_eq_true_iff.mp h
       exact ⟨q,mem,left,of_decide_eq_true shade,by simpa only [atLeft,if_pos h] using hit⟩
-    · simp only [atLeft,if_neg h,Nat.zero_testBit] at hit
+    · simp [atLeft,h] at hit
 
 end Erdos132.Coverage.ProfileMask
 #print axioms Erdos132.Coverage.ProfileMask.support_sound
