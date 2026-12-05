@@ -49,8 +49,12 @@ theorem exists_integer_open_mass_of_common_chart
   have hw : w ≠ 0 := mul_ne_zero hr hs
   let X := Localization.Away (w : A)
   let Y := Localization.Away (w : B)
-  letI : Algebra.FiniteType ℤ X := Algebra.FiniteType.trans (R := ℤ) (S := A) (A := X) inferInstance inferInstance
-  letI : Algebra.FiniteType ℤ Y := Algebra.FiniteType.trans (R := ℤ) (S := B) (A := Y) inferInstance inferInstance
+  have rebase (T : Type) [CommRing T] (α β : Algebra ℤ T) (h : @Algebra.FiniteType ℤ T _ _ α) :
+      @Algebra.FiniteType ℤ T _ _ β := by
+    cases Subsingleton.elim α β
+    exact h
+  have ftX : Algebra.FiniteType ℤ X := Algebra.FiniteType.trans (R := ℤ) (S := A) (A := X) inferInstance inferInstance
+  have ftY : Algebra.FiniteType ℤ Y := Algebra.FiniteType.trans (R := ℤ) (S := B) (A := Y) inferInstance inferInstance
   let a' := algebraMap A X a
   let b' := algebraMap B Y b
   let ex := Spreading.principal_boundary_integer_open A a w
@@ -59,7 +63,7 @@ theorem exists_integer_open_mass_of_common_chart
     (Spreading.principal_open_integer_open B b w).symm
   obtain ⟨_,huz⟩ := hu w (dvd_mul_right r s)
   obtain ⟨hvs,hvz⟩ := hv w (dvd_mul_left s r)
-  refine ⟨w,hw,transfer a' b' eopen D (massA w hw) ?_ ?_ ?_⟩
+  refine ⟨w,hw,@transfer X Y _ _ (rebase X _ _ ftX) (rebase Y _ _ ftY) a' b' eopen D (massA w hw) ?_ ?_ ?_⟩
   · rw [normalizedMass_congr ex D]
     exact huz
   · filter_upwards [hvs] with t ht
