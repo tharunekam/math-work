@@ -27,7 +27,8 @@ invoke = COMMON["invoke"]
 utc = COMMON["utc"]
 
 
-MODULES = ("W29MonicCount", "W29Bertini", "W29AffineChart")
+MODULES = ("W29MonicCount", "W29Bertini", "W29AffineChart", "W29AffinePoints",
+           "W29PeriodicPoints", "W29PrimeComponents")
 
 
 def research_modules(request, packet):
