@@ -1,0 +1,21 @@
+# Every globally closed nine-point four-dimensional carrier with 34 top faces
+
+Let X be integral-acyclic and let its 34 five-vertex facets have no globally free tetrahedral ridge. Some apex has active relative rank at most nine. Consequently there is an actual full apex unit, for arbitrary lower skeleton, by the earlier rank-or-corank-nine theorem.
+
+Write T for the number of occupied tetrahedra and S=170−2T for their total excess over valence two. If all active ranks are ≥10, then 5T≥9(34+10), so T≥80. The binary sum O of all old facet boundaries is nonzero by top independence. Its cardinality is even; every nonempty binary three-cycle is either a five-tetrahedron simplex boundary or has at least eight tetrahedra. Thus S≥8 and T≤81.
+
+When T=81, S=8 and exactly the eight tetrahedra of O have valence three. The eight-tetrahedron cycle lies on six points and is the symmetric difference of the boundaries of adjacent four-simplices. One elementary proof uses a vertex of degree four, if one exists, to reduce it to a single simplex boundary by toggling the cone on its tetrahedral link. If there is no degree-four vertex then all occupied degrees are even and at least six, forcing ≤5 points by the 32 incidences, impossible. On six points complementary edges form the 2-by-4 cut.
+
+At T=80, S=10. If |O|=8 there is precisely a further increment of two at one tetrahedron, possibly one already in O. Its orbit is determined by how many vertices lie in the cut part of size two, the cut part of size four, and the three outside points. There are eleven possible types. If |O|=10 then all excesses are one on O. A binary three-cycle of size ten contains a degree-four vertex; otherwise all degrees are at least six, forcing at most six used points, where nonzero supports are cut sizes 5, 8, or 9. Its tetrahedral link is the boundary of one tetrahedron. Toggling that simplex cone leaves five tetrahedra if the tetrahedron opposite the vertex was present, or seven if absent; seven is impossible. Hence O is two disjoint five-tetrahedron boundaries. The defining five-sets meet in one, two, or three vertices.
+
+For each such prescribed profile assign every nonordinary tetrahedron its exact degree 2+e_r. Any other is either absent or has degree exactly two. Let E_v be the sum of its prescribed excesses through v. Rank failure forces t_v≤T−44, hence d_v≤floor((2(T−44)+E_v)/4). These bounds are at most 20 in all listed profiles: at T=81 a vertex meets at most six of the eight odd tetrahedra; at T=80 the local excess is at most eight, both for the two-simplex case and the extra-even-ridge case. Summing the other vertices' upper bounds and using total degree 170 gives the individual lower bounds applied in the checker.
+
+closed_four_profiles.cpp at f7176802f34860a6a769b6350c497c418f3ad5db enumerates all distinct five-set families subject to those integer constraints. In each branch it chooses a ridge or vertex with a positive unsatisfied lower requirement, then branches on the first available coface included in the solution. At a branch with no unsatisfied constraint it is also allowed to introduce an unoccupied portion. Degree upper bounds and the total number of remaining facets give the stated prunes. Actual integer minors and prime rank tests use four_cycle_units.cpp in the same directory. The prime tests reject only families impossible as the top boundary of an acyclic original.
+
+| Profile | Visits | Complete carriers | Disposition |
+| --- | ---: | ---: | --- |
+| Eight odd, T=81 | 2298646 | 216 | all 216 top-dependent over a checked field |
+| Eight odd plus two at mask 15,71,195,29,77,197,449,60,92,204,452 respectively | 77348, 5138, 223337, 14363, 23840, 12440, 372691, 164558, 29065, 13262, 39994 | 0 each | exhausted |
+| Ten odd, intersection 1,2,3 | 725532, 44312, 90887 | 0 each | exhausted |
+
+Reproduce with a C++20 compiler. Run the executable with arguments 34 8 0, then 34 8 and each of the eleven masks, then 34 p 0 for p=11,12,13. Every completed profile writes one count record to stderr. Every unresolved-family stream was empty. These are the complete globally closed carriers at 34 tops; the nonclosed case requires separate arguments.
