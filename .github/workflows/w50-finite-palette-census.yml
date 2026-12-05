@@ -85,7 +85,7 @@ jobs:
           from pathlib import Path
           import re
           out=Path('../results/kernel.log').read_text()
-          expected={'extend_finite_lengths','finite_palette_encoding','three_rare_of_seven_labels','three_rare_of_bounded_labels','three_rare_of_candidate'}
+          expected={'extend_finite_lengths','finite_palette_encoding_for','three_rare_of_finite_labels','finite_palette_encoding','three_rare_of_seven_labels','three_rare_of_bounded_labels','three_rare_of_candidate'}
           found=dict(re.findall(r"'Erdos132\.ExtensionCensus\.([^']+)' depends on axioms: \[([^\]]*)\]",out))
           assert expected==set(found),found
           assert all({x.strip() for x in v.split(',')} <= {'propext','Classical.choice','Quot.sound'} for v in found.values()),found
