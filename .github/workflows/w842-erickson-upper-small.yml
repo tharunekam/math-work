@@ -1,0 +1,134 @@
+name: Check the ordered-sum reduction of the upper Erickson coloring problem
+on:
+  push:
+    branches: [research/math-fleet/w842]
+    paths:
+      - 'research/math-fleet/workers/w842/upper/verification/request.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    env:
+      TARGET: opg-exact-colorings-of-graphs.R2.H2.R1
+      EXPECTED: OMA.R_opg_exact_colorings_of_graphs_R2.H2
+      CANONICAL: 8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Read the verifier and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w842/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the canonical verifier and graph reductions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the exact sources, imports and package pins
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python3 -I evidence/research/math-fleet/workers/w842/upper/verification/verify_inputs.py
+          jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json >result/package-pins.tsv
+      - name: Verify admission of the full reduction
+        run: |
+          set -euo pipefail
+          (cd canonical && python3 -I tools/lint.py "reductions/$TARGET.lean" data/catalog.json) >result/lint.json
+          jq -e --arg file "reductions/$TARGET.lean" --arg target "$EXPECTED" '.target == $target and .file == $file and .ok and .errors == [] and .type == "reduction"' result/lint.json
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the proof against the canonical theorem in isolation
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w842-rootfs"
+          out="$RUNNER_TEMP/w842-out"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w842-lts-rootfs:local >/dev/null
+          printf '%s\n' "bash /repo/tools/check.sh reductions/$TARGET.lean /out/verdict.json" >result/command.txt
+          rc=0
+          timeout -k 20 6800 docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e OMA_CHECK_GIT_SOURCE=1 -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w842-lts-rootfs:local bash -c '
+              file="$1"
+              status=0
+              bash /repo/tools/check.sh "$file" /out/verdict.json || status=$?
+              if test "$status" -ne 0 && test -s /out/verdict.json; then
+                cd "$OMA_FC"
+                timeout 1200 lake env lean --json -DautoImplicit=false "/repo/$file" \
+                  > /out/full-diagnostics.jsonl 2> /out/full-diagnostics.stderr || true
+              fi
+              exit "$status"
+            ' _ "reductions/$TARGET.lean" \
+            >result/checker.log 2>&1 || rc=$?
+          cat result/checker.log
+          printf '%s\n' "$rc" > result/checker.exit
+          cp -a "$out/." result/
+          test "$rc" = 0
+          jq -e --arg file "reductions/$TARGET.lean" --arg target "$EXPECTED" '.target == $target and .file == $file and .verdict == "accepted" and .ok and .errors == []' result/verdict.json
+          cmp "canonical/reductions/$TARGET.lean" result/sources/Solution.lean
+      - name: Bind final logs to this Action run
+        if: always()
+        run: |
+          mkdir -p result
+          printf '%s\n' "${{ job.status }}" > result/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
+          (cd result && find . -path './objects' -prune -o -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Archive the exact checker outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erickson-upper-small-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result/
+            !result/objects/
+          retention-days: 30
