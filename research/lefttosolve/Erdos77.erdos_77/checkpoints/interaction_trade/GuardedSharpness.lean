@@ -26,7 +26,9 @@ theorem costs_pos (i j : Fin 3) : 0 < W i j := by
 
 theorem strictly_dominant (i : Fin 3) : (∑ j ∈ Finset.univ.erase i, W i j) < W i i := by
   rw [Finset.sum_erase_eq_sub (Finset.mem_univ i), Fin.sum_univ_three]
-  fin_cases i <;> norm_num [W, rowOffset, colOffset, rowFactor, colFactor]
+  have h20 : (2 : Fin 3) ≠ 0 := by decide
+  have h21 : (2 : Fin 3) ≠ 1 := by decide
+  fin_cases i <;> norm_num [W, rowOffset, colOffset, rowFactor, colFactor, *]
 
 /-- The four private guard columns have prices 20, 20, 10, 10 on their owner.
 Their interaction coefficients vanish, so the same row factors work throughout. -/
