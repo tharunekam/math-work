@@ -111,6 +111,28 @@ jobs:
             lean --run "$canonical/tools/oma_stage.lean" "$canonical" "$module" --git >> ../results/prepare.stdout 2>> ../results/prepare.stderr
             lake build "$module" >> ../results/prepare.stdout 2>> ../results/prepare.stderr
           done
+          python3 - <<'PYDIAG'
+          import json
+          from pathlib import Path
+          stages = Path("../staged")
+          results = Path("../results")
+          modules = json.loads((results / "research-suite.json").read_text())["modules"]
+          lines = ["import OMAReductions.R_Erdos1191_erdos_1191_parts_i_R3_H2_R1",
+                   "import OMAReductions.R_Erdos1191_erdos_1191_parts_i_R2_H2_R2_H1_R1",
+                   "import Mathlib", ""]
+          mapping = {}
+          for row in modules:
+              source = row["file"]
+              if source == "W96PeakOfficial.lean":
+                  continue
+              local = (stages / source).read_text().splitlines()
+              mapping[source] = [len(lines)+1, len(lines)+len(local)]
+              lines.extend("" if x.startswith("import ") else x for x in local)
+              lines.append("")
+          Path("W96PeakSourceDiagnostics.lean").write_text("\n".join(lines)+"\n")
+          (results / "combined-line-map.json").write_text(json.dumps(mapping,indent=2)+"\n")
+          PYDIAG
+          timeout 240 lake env lean W96PeakSourceDiagnostics.lean > ../results/combined.log 2>&1 || true
           mkdir -p "$canonical/reductions" "$canonical/proofs"
           git -C "$canonical" show "HEAD:reductions/$parent.lean" > "$canonical/reductions/$parent.lean"
           cp "$packet/candidate/reductions/$proposed.lean" "$canonical/reductions/$proposed.lean"
@@ -160,6 +182,10 @@ jobs:
         if: always()
         run: |
           set -eu
+          if [ -f results/combined.log ]; then
+            cat results/combined-line-map.json
+            cat results/combined.log
+          fi
           for prepared in results/prepare.stderr results/prepare.stdout; do
             if [ -f "$prepared" ]; then tail -n 50 "$prepared"; fi
           done

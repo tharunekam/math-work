@@ -59,7 +59,9 @@ private theorem two_ge (n : ℕ) : n ≤ 2^n := by
     omega
 
 private theorem fourpow (k : ℕ) : (4:ℕ)^k = 2^(2*k) := by
-  rw [pow_mul]; norm_num
+  calc
+    (4:ℕ)^k = ((2:ℕ)^2)^k := rfl
+    _ = 2^(2*k) := (pow_mul (2:ℕ) 2 k).symm
 
 /-- At and above an explicit exponent, a saturated starting prefix forces
 a thin checkpoint by j+4*(j/8). The result applies to arbitrary finite inputs

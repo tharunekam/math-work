@@ -44,8 +44,9 @@ private theorem sixteen_mul_le_pow {n : ℕ} (hn : 8 ≤ n) : 16*n ≤ 2^n := by
     omega
 
 private theorem fourpow (k : ℕ) : (4:ℕ)^k = 2^(2*k) := by
-  rw [pow_mul]
-  norm_num
+  calc
+    (4:ℕ)^k = ((2:ℕ)^2)^k := rfl
+    _ = 2^(2*k) := (pow_mul (2:ℕ) 2 k).symm
 
 private theorem energy_after_peak {T H h d m E M : ℕ}
     (hh : 0<h) (hd : 0<d)

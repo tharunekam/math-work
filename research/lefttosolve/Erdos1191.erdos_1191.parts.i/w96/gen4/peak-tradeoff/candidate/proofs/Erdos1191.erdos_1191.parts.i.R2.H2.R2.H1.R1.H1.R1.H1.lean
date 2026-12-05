@@ -379,8 +379,14 @@ theorem checkpoint_mass {b : ℕ → ℕ} {H C n : ℕ}
     | succ t ih =>
       have prev := ih (by omega)
       have next := lower (n+t+1) (by omega) (by omega)
-      simp only [Nat.add_succ, mass, pow_succ] at next ⊢
-      nlinarith only [prev, next]
+      change (t+1)*H*4^(n+t+1) ≤ C*(4*mass b (n+t)+b (n+t+1)^2)
+      calc
+        _ = 4*(t*H*4^(n+t)) + H*4^(n+t+1) := by
+          rw [pow_succ (4:ℕ) (n+t)]
+          ring
+        _ ≤ 4*(C*mass b (n+t)) + C*b (n+t+1)^2 :=
+          Nat.add_le_add (Nat.mul_le_mul_left 4 prev) next
+        _ = _ := by ring
   simpa only [two_mul] using aux n le_rfl
 
 /-- If all late counts stay above threshold, their increments have positive
@@ -394,13 +400,16 @@ theorem increment_mass {b delta : ℕ → ℕ} {H d n : ℕ} (hn : 0<n)
   have hb : mass b (2*n) ≤ 4*mass delta (2*n) := by omega
   have t := c.trans (Nat.mul_le_mul_left (52*d*n) hb)
   have scaled : n*(H*4^(2*n)) ≤ n*(208*d*mass delta (2*n)) := by
-    convert t using 1 <;> ring
+    calc
+      _ = n*H*4^(2*n) := by ring
+      _ ≤ (52*d*n)*(4*mass delta (2*n)) := t
+      _ = _ := by ring
   exact Nat.le_of_mul_le_mul_left scaled hn
 
 /-- A large baseline count has doubled by all of the selected late
 checkpoints, unless an index already certifies the required thin scale. -/
 theorem late_lower {H m d n j k c : ℕ}
-    (hH : 0 < H) (hd : 0 < d) (hpeak : m^2 ≤ 4*H)
+    (hH : 0 < H) (_hd : 0 < d) (hpeak : m^2 ≤ 4*H)
     (hk : n < k) (hind : j+2*k ≤ 13*n) (hexp : 208*d*n ≤ 4^n)
     (thick : H*4^k < d*c^2*(j+2*k)) :
     H*4^k ≤ (52*d*n)*(c-m)^2 := by
@@ -616,7 +625,9 @@ private theorem two_ge (n : ℕ) : n ≤ 2^n := by
     omega
 
 private theorem fourpow (k : ℕ) : (4:ℕ)^k = 2^(2*k) := by
-  rw [pow_mul]; norm_num
+  calc
+    (4:ℕ)^k = ((2:ℕ)^2)^k := rfl
+    _ = 2^(2*k) := (pow_mul (2:ℕ) 2 k).symm
 
 /-- At and above an explicit exponent, a saturated starting prefix forces
 a thin checkpoint by j+4*(j/8). The result applies to arbitrary finite inputs
