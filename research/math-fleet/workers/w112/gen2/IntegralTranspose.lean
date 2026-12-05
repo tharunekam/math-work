@@ -7,35 +7,35 @@ namespace W112.IntegralTranspose
 
 open LinearMap
 
-variable {A B C D : Type*} [AddCommGroup A] [AddCommGroup B]
-  [AddCommGroup C] [AddCommGroup D] [Module ℤ A] [Module ℤ B] [Module ℤ C] [Module ℤ D]
+variable {R : Type*} [CommRing R] {A B C D : Type*} [AddCommGroup A] [AddCommGroup B]
+  [AddCommGroup C] [AddCommGroup D] [Module R A] [Module R B] [Module R C] [Module R D]
 
 /-- A projective image lets its elements be lifted linearly to representatives. -/
-theorem image_section (g : B →ₗ[ℤ] C) [Module.Projective ℤ (LinearMap.range g)] :
-    ∃ s : LinearMap.range g →ₗ[ℤ] B, ∀ z, g (s z) = z.val := by
+theorem image_section (g : B →ₗ[R] C) [Module.Projective R (LinearMap.range g)] :
+    ∃ s : LinearMap.range g →ₗ[R] B, ∀ z, g (s z) = z.val := by
   have surj : Function.Surjective g.rangeRestrict := by
     intro y
     obtain ⟨x,hx⟩ := y.property
     exact ⟨x,Subtype.ext hx⟩
   obtain ⟨s,hs⟩ := Module.projective_lifting_property g.rangeRestrict
-    (LinearMap.id : LinearMap.range g →ₗ[ℤ] LinearMap.range g) surj
+    (LinearMap.id : LinearMap.range g →ₗ[R] LinearMap.range g) surj
   exact ⟨s, fun z => congrArg Subtype.val (DFunLike.congr_fun hs z)⟩
 
 /-- If two consecutive terms are exact and their outgoing images are
 projective, the reversed segment on integral functionals is exact. -/
-theorem exact_dual_segment (f : A →ₗ[ℤ] B) (g : B →ₗ[ℤ] C) (h : C →ₗ[ℤ] D)
-    [Module.Projective ℤ (LinearMap.range g)] [Module.Projective ℤ (LinearMap.range h)]
+theorem exact_dual_segment (f : A →ₗ[R] B) (g : B →ₗ[R] C) (h : C →ₗ[R] D)
+    [Module.Projective R (LinearMap.range g)] [Module.Projective R (LinearMap.range h)]
     (fg : Function.Exact f g) (gh : Function.Exact g h) :
     Function.Exact g.dualMap f.dualMap := by
   obtain ⟨s,gs⟩ := image_section g
   obtain ⟨t,ht⟩ := image_section h
-  let d : C →ₗ[ℤ] C := LinearMap.id - t.comp h.rangeRestrict
+  let d : C →ₗ[R] C := LinearMap.id - t.comp h.rangeRestrict
   have live (c : C) : d c ∈ LinearMap.range g := by
     apply (gh (d c)).mp
     change h (c - t (h.rangeRestrict c)) = 0
     rw [map_sub,ht]
     exact sub_self _
-  let p : C →ₗ[ℤ] LinearMap.range g := d.codRestrict (LinearMap.range g) live
+  let p : C →ₗ[R] LinearMap.range g := d.codRestrict (LinearMap.range g) live
   have pg (b : B) : (p (g b)).val = g b := by
     change g b - t (h.rangeRestrict (g b)) = g b
     have z : h (g b)=0 := (gh _).mpr ⟨b,rfl⟩
@@ -57,10 +57,10 @@ theorem exact_dual_segment (f : A →ₗ[ℤ] B) (g : B →ₗ[ℤ] C) (h : C �
     change eta (g (f a)) = 0
     rw [(fg _).mpr ⟨a,rfl⟩,map_zero]
 
-/-- The image projectivity assumptions hold automatically over ℤ when the
+/-- The image projectivity assumptions hold over any PID, including ℤ, when the
 last two modules are finite free. The first two modules can be arbitrary. -/
-theorem finite_free_dual_exact (f : A →ₗ[ℤ] B) (g : B →ₗ[ℤ] C) (h : C →ₗ[ℤ] D)
-    [Module.Free ℤ C] [Module.Finite ℤ C] [Module.Free ℤ D] [Module.Finite ℤ D]
+theorem finite_free_dual_exact [IsDomain R] [IsPrincipalIdealRing R] (f : A →ₗ[R] B) (g : B →ₗ[R] C) (h : C →ₗ[R] D)
+    [Module.Free R C] [Module.Finite R C] [Module.Free R D] [Module.Finite R D]
     (fg : Function.Exact f g) (gh : Function.Exact g h) :
     Function.Exact g.dualMap f.dualMap := exact_dual_segment f g h fg gh
 
