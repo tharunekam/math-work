@@ -1,0 +1,30 @@
+name: Audit previously submitted fleet proof branches
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/read_prs.py
+      - .github/workflows/w40-previous-proofs.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prior:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/read_prs.py
+      - name: Read actual mergeability, checks, reviews and the proposed proof blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/read_prs.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prior-submission-status
+          path: prior-submissions.json
+          if-no-files-found: error
