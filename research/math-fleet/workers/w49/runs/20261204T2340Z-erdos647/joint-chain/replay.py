@@ -106,8 +106,11 @@ def check(start,count,directory,cache=None):
             q=n//divisor-1; prime=row['dyadic_extension_'+str(divisor)]
             if prime: assert q in ps
             else: assert proven_composite(q,3) or proven_composite(q,2) or factorization(q)!={q:1}
-        if fail is not None: assert len(tests)==fail
-        else: assert (len(tests)+3)**6>=139**6*n
+        if fail is not None:
+            assert type(fail) is int and 1 <= fail < n
+            assert len(tests) == fail
+        else:
+            assert (len(tests)+3)**6 >= 139**6*n
         for k,test in enumerate(tests,1):
             fs=read_powers(test['factors'])
             assert test['k']==k and product(fs)==n-k and set(fs)<=ps

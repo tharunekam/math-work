@@ -15,7 +15,10 @@ Run these commands from this directory on Linux with Python 3 and GNU coreutils 
 ```sh
 python3 search.py
 python3 replay.py
+python3 check_summary.py .
 ```
+
+Run `python3 make_ten_pass.py --output /tmp/TenPass.lean` to render the exact proof source from the default evidence. Its SHA-256 is `85d813b7bb0f13f7bef30e28b13428eac6dd8a34a744432f916fd317cb79df31`.
 
 The next contiguous index is 636871023. For a fresh shard of length 536870912 the commands are
 

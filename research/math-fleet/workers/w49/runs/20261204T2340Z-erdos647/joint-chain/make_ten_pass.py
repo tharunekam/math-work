@@ -1,4 +1,5 @@
 """Render the Lucas certificates and exact divisor counts for the ten-pass endpoint."""
+import argparse
 import gzip
 import json
 import math
@@ -135,4 +136,6 @@ out += ["", "/-- Shift eleven is the first strict divisor-budget failure at this
         "#print axioms W49.Erdos647TenPass.ten_pass",
         "#print axioms W49.Erdos647TenPass.first_failure_at_eleven",
         "end W49.Erdos647TenPass", ""]
-(directory.parent / "w49-review" / "TenPass.lean").write_text("\n".join(out))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output", type=Path, default=directory / "TenPass.lean")
+parser.parse_args().output.write_text("\n".join(out))

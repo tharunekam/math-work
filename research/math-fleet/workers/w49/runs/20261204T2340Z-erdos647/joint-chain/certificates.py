@@ -15,7 +15,7 @@ def small_primes(limit):
 def factorization(x):
     raw = subprocess.check_output(['factor', str(x)], text=True).split(':', 1)[1].split()
     factors = [int(item) for item in raw]
-    assert math.prod(factors) == x
+    assert all(p >= 2 for p in factors) and math.prod(factors) == x
     return {p: factors.count(p) for p in sorted(set(factors))}
 
 

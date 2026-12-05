@@ -42,7 +42,7 @@ jobs:
           for name in DivisorTail CrossShift PrimeProgression ConditionedTail Bonferroni MarkedPrimes SharpWitnesses SmallExclusion WheelCover WheelCoverFast SizeAwareWheelCover LowerWheelRules LinearWheelTile LinearLowerPilot UpperLinearMask WheelCoverPilot IntervalBridge SevenPass TenPass FiniteDivisorBarrier MiddleFactor ExactMiddle MaxCutoff CutoffWitness ConsecutiveGap WheelCoverFull BoundedExclusion LowerWheelCover FullPrefix; do git -C research show "$GITHUB_SHA:research/math-fleet/workers/w49/runs/20261204T2217Z-erdos647/$name.lean" > "formal/$name.lean"; done
           sha256sum formal/{DivisorTail,CrossShift,PrimeProgression,ConditionedTail,Bonferroni,MarkedPrimes,SharpWitnesses,SmallExclusion,WheelCover,WheelCoverFast,SizeAwareWheelCover,LowerWheelRules,LinearWheelTile,LinearLowerPilot,UpperLinearMask,WheelCoverPilot,IntervalBridge,SevenPass,TenPass,FiniteDivisorBarrier,MiddleFactor,ExactMiddle,MaxCutoff,CutoffWitness,ConsecutiveGap,WheelCoverFull,BoundedExclusion,LowerWheelCover,FullPrefix}.lean formal/lake-manifest.json > results/inputs.sha256
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
-          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
           printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP" && rm "$archive"
           toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
