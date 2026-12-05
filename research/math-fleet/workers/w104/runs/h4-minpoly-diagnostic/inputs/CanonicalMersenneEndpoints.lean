@@ -58,7 +58,7 @@ theorem canonical_coprime_iff_of_rotation_or_inverse {n d r j : ℕ} (hn : 0 < n
 /-- Combine the two endpoint computations, the length-two nonunit test and the
 six-input estimate for the interior lengths. The finite set is exactly the one
 whose Frobenius orbits appear in the registered definition of A401119. -/
-theorem registered_run_cases {n k d j : ℕ} (hn : 4 ≤ n) (he : Even n)
+theorem registered_run_cases {n k d j : ℕ} (hn : 2 ≤ n) (he : Even n)
     (hk : 1 ≤ k) (hkn : k < n) (hd : d ∈ Finset.Icc 1 (2 ^ n - 2)) (hj : j < n)
     (hrot : d = (2 ^ j * (2 ^ k - 1)) % (2 ^ n - 1) ∨
       (d * (2 ^ k - 1)) % (2 ^ n - 1) = 2 ^ j)
@@ -82,8 +82,11 @@ theorem registered_run_cases {n k d j : ℕ} (hn : 4 ≤ n) (he : Even n)
     · subst k
       change diffUnif n 1 = 4 at hu
       rw [diffUnif_linear n (by omega)] at hu
+      have h4 : 4 ≤ n := by
+        obtain ⟨u, hu⟩ := he
+        omega
       have h16 : 16 ≤ 2 ^ n := by
-        simpa using Nat.pow_le_pow_right (by decide : 0 < 2) hn
+        simpa using Nat.pow_le_pow_right (by decide : 0 < 2) h4
       omega
     by_cases h2 : k = 2
     · subst k
