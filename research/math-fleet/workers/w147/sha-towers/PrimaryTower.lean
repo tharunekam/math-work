@@ -19,8 +19,8 @@ theorem power_kernel_stabilizes (p B : ℕ)
   induction n with
   | zero =>
     intro x hx
-    have hx0 : x = 0 := by simpa using hx
-    simp [hx0]
+    have hx0 : x = 0 := by simpa only [pow_zero, one_nsmul] using hx
+    simp only [hx0, nsmul_zero]
   | succ n ih =>
     intro x hx
     apply h x
@@ -37,7 +37,7 @@ theorem exists_compatible_power_tower (p : ℕ)
       ∀ i, p • f (i + 1) = f i := by
   classical
   let L (i : ℕ) := {x : A // p ^ (i + 1) • x = 0 ∧ p ^ i • x ≠ 0}
-  letI (i : ℕ) : Finite (L i) :=
+  let (i : ℕ) : Finite (L i) :=
     ((finite_killed_pow p hp (i + 1)).subset
       (show {x : A | p ^ (i + 1) • x = 0 ∧ p ^ i • x ≠ 0} ⊆ _ from
         fun _ hx => hx.1)).to_subtype
@@ -48,7 +48,7 @@ theorem exists_compatible_power_tower (p : ℕ)
     intro x hx
     by_contra hn
     exact emp ⟨⟨x, hx, hn⟩⟩
-  letI (i : ℕ) : Nonempty (L i) := nonemptyLevel i
+  let (i : ℕ) : Nonempty (L i) := nonemptyLevel i
   let proj {i j : ℕ} (hij : i ≤ j) (x : L j) : L i :=
     ⟨p ^ (j - i) • x.val, by
       rw [← mul_nsmul', ← pow_add, show i + 1 + (j - i) = j + 1 by omega]
@@ -58,7 +58,7 @@ theorem exists_compatible_power_tower (p : ℕ)
   have proj_refl : ∀ ⦃i⦄ (a : L i), proj le_rfl a = a := by
     intro i a
     apply Subtype.ext
-    simp [proj]
+    simp only [proj, Nat.sub_self, pow_zero, one_nsmul]
   have proj_trans : ∀ ⦃i j k⦄ (hij : i ≤ j) (hjk : j ≤ k) (a : L k),
       proj hij (proj hjk a) = proj (hij.trans hjk) a := by
     intro i j k hij hjk a
@@ -92,13 +92,13 @@ theorem finite_primary_iff_no_compatible_power_tower (p : ℕ)
   classical
   constructor
   · intro hfinite
-    letI := hfinite
+    let := hfinite
     rintro ⟨f, hf, _⟩
     have different {i j : ℕ} (hij : i < j) : f i ≠ f j := by
       intro he
       apply (hf j).2
       rw [← he, show j = (j - (i + 1)) + (i + 1) by omega, pow_add, mul_nsmul',
-        (hf i).1, smul_zero]
+        (hf i).1, nsmul_zero]
     let embed (i : ℕ) : {x : A // ∃ n : ℕ, p ^ n • x = 0} :=
       ⟨f i, i + 1, (hf i).1⟩
     have hinj : Function.Injective embed := by
@@ -106,18 +106,18 @@ theorem finite_primary_iff_no_compatible_power_tower (p : ℕ)
       have hval : f i = f j := congrArg Subtype.val he
       exact le_antisymm (le_of_not_gt (fun h => different h hval.symm))
         (le_of_not_gt (fun h => different h hval))
-    letI : Finite ℕ := Finite.of_injective embed hinj
+    let : Finite ℕ := Finite.of_injective embed hinj
     exact not_finite ℕ
   · intro htower
     have bounded : ∃ B : ℕ, ∀ n : ℕ, ∀ x : A, p ^ n • x = 0 → p ^ B • x = 0 := by
       by_contra h
       exact htower (exists_compatible_power_tower p hp h)
     obtain ⟨B, hb⟩ := bounded
-    letI : Finite {x : A // p ^ B • x = 0} := (finite_killed_pow p hp B).to_subtype
+    let : Finite {x : A // p ^ B • x = 0} := (finite_killed_pow p hp B).to_subtype
     apply Finite.of_injective (fun x : {x : A // ∃ n : ℕ, p ^ n • x = 0} =>
       (⟨x.val, hb x.property.choose x.val x.property.choose_spec⟩ : {x : A // p ^ B • x = 0}))
     intro x y he
-    exact Subtype.ext (congrArg Subtype.val he)
+    exact Subtype.ext (congrArg (fun z : {a : A // p ^ B • a = 0} => z.val) he)
 
 end BSDResearch
 
