@@ -1,11 +1,13 @@
-name: Erdős 114 upstream PR path inventory
+name: W67 prize candidate filing checks
 on:
   push:
     branches: [research/math-fleet/w67]
     paths:
-      - 'research/math-fleet/workers/w67/preflight/pr_paths.py'
-      - '.github/workflows/w67-pr-path-preflight.yml'
+      - research/math-fleet/workers/w67/preflight/pr_paths.py
+      - research/math-fleet/workers/w67/preflight/resume-run.txt
+      - .github/workflows/w67-pr-path-preflight.yml
 permissions:
+  actions: read
   contents: read
   pull-requests: read
 concurrency:
@@ -15,22 +17,33 @@ jobs:
   inventory:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
-    timeout-minutes: 95
+    timeout-minutes: 335
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w67/preflight
-      - name: Check exact upstream PR heads
+      - name: Restore prior coverage if resuming
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I research/math-fleet/workers/w67/preflight/pr_paths.py
-      - name: Preserve coverage and any unresolved PRs
+        run: |
+          set -euo pipefail
+          resume=research/math-fleet/workers/w67/preflight/resume-run.txt
+          if test -f "$resume"; then
+            read -r run attempt < "$resume"
+            [[ "$run" =~ ^[0-9]+$ && "$attempt" =~ ^[0-9]+$ ]]
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n "w67-pr-paths-$run-$attempt" -D pr-path-coverage
+          fi
+      - name: Enumerate pull requests and inspect exact Git trees
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w67/preflight/pr_paths.py --minutes 320
+      - name: Preserve coverage and any unresolved pull requests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w67-pr-paths-${{ github.run_id }}-${{ github.run_attempt }}
           path: pr-path-coverage/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30

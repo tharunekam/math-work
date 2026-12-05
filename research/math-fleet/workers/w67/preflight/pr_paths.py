@@ -1,192 +1,339 @@
-"""Inventory the exact proof path on upstream PR heads. Uses only GraphQL queries."""
+"""Read-only PR coverage for prize targets. Run: GH_TOKEN=... python pr_paths_fallback.py.
 
+Keep the pr-path-coverage artifact (especially coverage.sqlite) between retries.
+Git objects are temporary. No refs, files, or credentials are sent to a repository.
+"""
+import argparse
+import datetime as dt
 import json
 import os
-import re
-import sys
-import time
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib import error, request
+import re
+import sqlite3
+import subprocess
+import tempfile
+import time
+from urllib import error, parse, request
 
 REPO = "lefttosolve2/open-math-agents"
-TARGET = "proofs/Erdos114.erdos_114.lean"
-ARTIFACT = Path("pr-path-coverage")
-PAGE = """
-query($state: [PullRequestState!]!, $order: IssueOrderField!, $after: String,
-      $size: Int!, $path: String!) {
-  rateLimit { cost remaining resetAt }
-  repository(owner: "lefttosolve2", name: "open-math-agents") {
-    pullRequests(states: $state, first: $size, after: $after,
-                 orderBy: {field: $order, direction: DESC}) {
-      totalCount pageInfo { endCursor hasNextPage }
-      nodes { number state mergedAt updatedAt headRefOid
-              headRef { target { ... on Commit { oid file(path: $path) { oid } } } } }
-    }
-  }
-}
-"""
+REMOTE = f"https://github.com/{REPO}.git"
+IDS = ["Erdos32.erdos_32", "Erdos78.erdos_78", "Erdos89.erdos_89",
+       "Erdos713.erdos_713.parts.i", "Erdos713.erdos_713.parts.ii", "Erdos1029.erdos_1029"]
+NAMES = {f"{name}.lean".encode() for name in IDS}
+HEX = re.compile(r"[0-9a-f]{40}")
+NULL = "0" * 40
 
 
-def utc():
-    return datetime.now(timezone.utc).replace(microsecond=0)
+def iso(now):
+    return dt.datetime.fromtimestamp(now, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def iso(dt):
-    return dt.isoformat().replace("+00:00", "Z")
+def epoch(stamp):
+    return int(dt.datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp())
 
 
-class Transient(Exception):
-    pass
+def git(args, *, cwd=None, data=None, timeout=200):
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1")
+    cp = subprocess.run(["git", "-c", "http.version=HTTP/1.1", *args], cwd=cwd, input=data,
+                        capture_output=True, timeout=timeout, env=env)
+    if cp.returncode:
+        raise RuntimeError(f"git {args[0]} exited {cp.returncode}: {cp.stderr.decode(errors='replace')[-1200:]}")
+    return cp.stdout
 
 
-class Audit:
-    def __init__(self):
-        self.started = utc()
-        self.deadline = time.monotonic() + 85 * 60
-        self.checked = {}
-        self.remaining = None
-        self.summary = {
-            "repository": REPO, "path": TARGET, "started": iso(self.started),
-            "merge_cutoff": iso(self.started - timedelta(days=7)),
-            "worker_sha": os.getenv("GITHUB_SHA"), "run_id": os.getenv("GITHUB_RUN_ID"),
-            "method": "Exact path at recorded immutable PR head, including inherited files.",
-            "phases": {}, "requests": 0, "rate_limit": None, "coverage_complete": False,
-        }
+class SplitWindow(Exception):
+    """A bounded search repeatedly timed out or returned incomplete results."""
 
-    def query(self, document, variables):
-        if time.monotonic() >= self.deadline:
-            raise RuntimeError("85-minute query budget exhausted")
-        if self.remaining is not None and self.remaining < 15:
-            raise RuntimeError("GitHub GraphQL primary budget below 15 points")
-        body = json.dumps({"query": document, "variables": variables}).encode()
-        req = request.Request("https://api.github.com/graphql", data=body, headers={
-            "Authorization": "Bearer " + os.environ["GH_TOKEN"],
-            "User-Agent": "math-work-w67-path-preflight", "Content-Type": "application/json",
-        })
-        self.summary["requests"] += 1
-        try:
-            with request.urlopen(req, timeout=40) as response:
-                reply = json.load(response)
-        except error.HTTPError as exc:
-            if exc.code in (502, 503, 504):
-                raise Transient(f"HTTP {exc.code}") from exc
-            raise RuntimeError(f"GitHub HTTP {exc.code}; retry-after={exc.headers.get('Retry-After')}") from exc
-        except (OSError, ValueError) as exc:
-            raise Transient(type(exc).__name__) from exc
-        if reply.get("errors"):
-            details = "; ".join(e["message"] for e in reply["errors"])[:500]
-            if any(word in details.lower() for word in ("timeout", "timed out", "resource limit")):
-                raise Transient(details)
-            raise RuntimeError(details)
-        data = reply["data"]
-        self.summary["rate_limit"] = data["rateLimit"]
-        self.remaining = data["rateLimit"]["remaining"]
-        return data["repository"]
 
-    def lookup(self, oids):
-        # A missing source ref (e.g. after merge) is not an absent proof. Resolve
-        # the exact commit independently in the upstream fork network.
-        out = {}
-        for start in range(0, len(oids), 25):
-            group = oids[start:start + 25]
-            if not all(re.fullmatch(r"[0-9a-f]{40}", oid) for oid in group):
-                raise ValueError("Invalid PR head object ID")
-            fields = " ".join(
-                f'h{i}: object(oid: "{oid}") {{ ... on Commit {{ oid file(path: $path) {{ oid }} }} }}'
-                for i, oid in enumerate(group)
-            )
-            doc = ('query($path:String!){rateLimit{cost remaining resetAt} '
-                   'repository(owner:"lefttosolve2",name:"open-math-agents"){' + fields + "}}")
-            found = self.query(doc, {"path": TARGET})
-            for i, oid in enumerate(group):
-                obj = found[f"h{i}"]
-                out[oid] = obj if obj and obj.get("oid") == oid else None
-        return out
+class Auditor:
+    def __init__(self, out, seconds, batch):
+        self.out = out
+        self.out.mkdir(parents=True, exist_ok=True)
+        self.end = time.monotonic() + seconds
+        self.batch = batch
+        self.last_request = 0.0
+        self.db = sqlite3.connect(out / "coverage.sqlite")
+        self.db.executescript("""
+            CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS windows (
+              phase TEXT PRIMARY KEY, predicate TEXT, stop INTEGER, cursor INTEGER,
+              complete INTEGER DEFAULT 0, pages INTEGER DEFAULT 0, span INTEGER DEFAULT 14400);
+            CREATE TABLE IF NOT EXISTS members (
+              phase TEXT, number INTEGER, created INTEGER, PRIMARY KEY(phase,number));
+            CREATE TABLE IF NOT EXISTS heads (number INTEGER PRIMARY KEY, sha TEXT);
+            CREATE TABLE IF NOT EXISTS checked (sha TEXT PRIMARY KEY, root TEXT, proofs TEXT);
+            CREATE TABLE IF NOT EXISTS trees (oid TEXT PRIMARY KEY, hits TEXT);
+        """)
+        with self.db:
+            self.config("schema", "pr-search-tree-v2")
+            self.config("repo", REPO)
+            self.config("names", json.dumps(sorted(n.decode() for n in NAMES)))
+            self.start = int(self.config("start", str(int(time.time())), fixed=False))
+            self.window("open", "is:open", self.start)
+            self.window("merged", f"is:merged merged:{iso(self.start-7*86400)}..{iso(self.start)}", self.start)
 
-    def scan(self, label, state, order, cutoff, journal):
-        stat = {"pages": 0, "observations": 0, "fully_paginated": False}
-        self.summary["phases"][label] = stat
-        cursor, size = None, 100
-        enumerated = set()
-        while True:
+    def config(self, k, value, fixed=True):
+        self.db.execute("INSERT OR IGNORE INTO config VALUES (?,?)", (k, value))
+        prior = self.db.execute("SELECT v FROM config WHERE k=?", (k,)).fetchone()[0]
+        if fixed and prior != value:
+            raise ValueError(f"Checkpoint {k} does not match request")
+        return prior
+
+    def window(self, phase, predicate, stop):
+        self.db.execute("INSERT OR IGNORE INTO windows(phase,predicate,stop,cursor) VALUES(?,?,?,?)",
+                        # This repository was created 2026-11-25T15:20:46Z (GET /repos/<repo>).
+                        (phase, predicate, stop, epoch("2026-11-25T00:00:00Z")))
+
+    def timecheck(self, delay=0):
+        if time.monotonic() + delay + 3 > self.end:
+            raise TimeoutError("Job time budget exhausted; restore coverage.sqlite to resume")
+
+    def search(self, query):
+        params = parse.urlencode({"q": query, "per_page": 100, "sort": "created", "order": "asc",
+                                  "page": 1, "advanced_search": "true"})
+        headers = {"Accept": "application/vnd.github+json", "User-Agent": "math-work-pr-path-preflight",
+                   "X-GitHub-Api-Version": "2022-11-28"}
+        if os.getenv("GH_TOKEN"):
+            headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+        for attempt in range(5):
+            self.timecheck()
+            time.sleep(max(0., 2.1 - (time.monotonic() - self.last_request)))
+            self.last_request = time.monotonic()
+            req = request.Request("https://api.github.com/search/issues?" + params, headers=headers)
             try:
-                repo = self.query(PAGE, {"state": [state], "order": order, "after": cursor,
-                                         "size": size, "path": TARGET})
-            except Transient:
-                if size <= 25:
+                with request.urlopen(req, timeout=55) as resp:
+                    result = json.load(resp)
+                if result.get("incomplete_results") is not False:
+                    raise OSError("incomplete search result")
+                return result
+            except error.HTTPError as exc:
+                if exc.code not in (403, 429, 500, 502, 503, 504):
                     raise
-                size //= 2
-                time.sleep(4)
-                continue
-            prs = repo["pullRequests"]
-            stat.setdefault("first_total", prs["totalCount"])
-            stat.update(last_total=prs["totalCount"], pages=stat["pages"] + 1)
-            rows, missing, boundary = [], set(), False
-            for pr in prs["nodes"]:
-                enumerated.add(pr["number"])
-                if cutoff and pr["updatedAt"] < cutoff:
-                    boundary = True
-                    break
-                if state == "MERGED" and pr["mergedAt"] < self.summary["merge_cutoff"]:
-                    continue
-                oid = pr["headRefOid"]
-                obj = (pr["headRef"] or {}).get("target")
-                if not obj or obj.get("oid") != oid:
-                    obj = None
-                    missing.add(oid)
-                rows.append((pr, obj))
-            recovered = self.lookup(sorted(missing))
-            for pr, obj in rows:
-                oid = pr["headRefOid"]
-                exact = obj or recovered.get(oid)
-                result = "unresolved_head" if exact is None else "absent"
-                entry = exact["file"] if exact is not None else None
-                if entry is not None:
-                    result = "path_present"
-                row = {"phase": label, "pr": pr["number"], "state": pr["state"], "head": oid,
-                       "updated_at": pr["updatedAt"], "merged_at": pr["mergedAt"],
-                       "result": result, "blob": entry["oid"] if entry else None}
-                self.checked[(pr["number"], oid)] = row
-                journal.write(json.dumps(row, separators=(",", ":")) + "\n")
-                stat["observations"] += 1
-            journal.flush()
-            info = prs["pageInfo"]
-            if boundary or not info["hasNextPage"]:
-                stat["distinct_enumerated"] = len(enumerated)
-                if not boundary and len(enumerated) < min(stat["first_total"], stat["last_total"]):
-                    raise RuntimeError(f"{label} connection ended below reported total")
-                stat.update(fully_paginated=True, stopped_at_cutoff=boundary)
+                delay = max(5 * (2 ** attempt), int(exc.headers.get("Retry-After", "0")))
+                if exc.headers.get("X-RateLimit-Remaining") == "0":
+                    delay = max(delay, int(exc.headers.get("X-RateLimit-Reset", "0")) - int(time.time()) + 2)
+                if exc.code == 403 and not exc.headers.get("Retry-After") and exc.headers.get("X-RateLimit-Remaining") != "0":
+                    raise
+                last = f"HTTP {exc.code}"
+                if exc.code>=500 and attempt>=1:
+                    raise SplitWindow(last) from exc
+            except (OSError, ValueError) as exc:
+                delay, last = 5 * (2 ** attempt), str(exc)
+                if attempt>=1:
+                    raise SplitWindow(last) from exc
+            print(f"Search retry {attempt+1}: {last}, wait {delay}s", flush=True)
+            self.timecheck(delay)
+            time.sleep(delay)
+        raise RuntimeError(f"Search unavailable: {last}")
+
+    def enumerate(self, phase):
+        while True:
+            predicate, stop, cursor, complete, pages, span = self.db.execute(
+                "SELECT predicate,stop,cursor,complete,pages,span FROM windows WHERE phase=?", (phase,)).fetchone()
+            if complete:
                 return
-            if not info["endCursor"] or info["endCursor"] == cursor:
-                raise RuntimeError("GitHub returned a nonadvancing cursor")
-            cursor = info["endCursor"]
-            if stat["pages"] % 50 == 0:
-                print(f'{label}: {stat["pages"]} pages, {stat["observations"]} PR observations', flush=True)
+            bound = min(stop, cursor+span-1)
+            q = f"repo:{REPO} is:pr {predicate} created:{iso(cursor)}..{iso(bound)}"
+            try:
+                result = self.search(q)
+            except SplitWindow:
+                if bound<=cursor:
+                    raise
+                smaller = max(1,(bound-cursor+1)//2)
+                with self.db:
+                    self.db.execute("UPDATE windows SET span=? WHERE phase=?", (smaller,phase))
+                print(f"{phase} narrowing creation window to {smaller}s", flush=True)
+                continue
+            items, count = result["items"], result["total_count"]
+            if not isinstance(items, list) or type(count) is not int or len(items) != min(count, 100):
+                raise ValueError("GitHub returned a short or malformed search page")
+            if len({r["number"] for r in items}) != len(items):
+                raise ValueError("Duplicate row on GitHub search page")
+            rows = []
+            for row in items:
+                number, created = row["number"], epoch(row["created_at"])
+                if (row.get("repository_url") != f"https://api.github.com/repos/{REPO}"
+                        or not row.get("pull_request") or type(number) is not int or number < 1
+                        or not cursor <= created <= bound):
+                    raise ValueError("Invalid repository, PR, or creation timestamp")
+                rows.append((phase, number, created))
+            if [r[2] for r in rows] != sorted(r[2] for r in rows):
+                raise ValueError("GitHub did not sort by creation time")
+            window_done = count <= 100
+            finished = window_done and bound==stop
+            following = bound+1 if window_done else rows[-1][2]
+            if not window_done and following <= cursor:
+                raise RuntimeError("Overlapping 100-row page did not advance; unresolved one-second window")
+            with self.db:
+                self.db.executemany("INSERT OR IGNORE INTO members VALUES(?,?,?)", rows)
+                self.db.execute("UPDATE windows SET cursor=?,pages=pages+1,complete=? WHERE phase=?",
+                                (following, int(finished), phase))
+            if pages % 20 == 0 or finished:
+                print(f"{phase} page {pages+1}: {count} left at page start; cursor={iso(following)}", flush=True)
+
+    def refs(self):
+        self.timecheck()
+        advertised = git(["ls-remote", "--refs", REMOTE, "refs/pull/*/head"], timeout=200)
+        by_pr = {}
+        for line in advertised.decode().splitlines():
+            sha, ref = line.split("\t")
+            num = re.fullmatch(r"refs/pull/([1-9][0-9]*)/head", ref)
+            if not num or not HEX.fullmatch(sha):
+                raise ValueError("Unexpected advertised ref")
+            by_pr[int(num[1])] = sha
+        if not by_pr:
+            raise ValueError("No PR heads advertised")
+        rows = [(n, by_pr.get(n)) for (n,) in self.db.execute("SELECT DISTINCT number FROM members")]
+        with self.db:
+            self.db.executemany("INSERT OR REPLACE INTO heads VALUES(?,?)", rows)
+            self.db.execute("INSERT OR REPLACE INTO config VALUES('tip_observed',?)", (iso(time.time()),))
+        print(f"Resolved {sum(s is not None for _,s in rows)} of {len(rows)} heads", flush=True)
+
+    def scan(self):
+        missing = [s for (s,) in self.db.execute(
+            "SELECT DISTINCT h.sha FROM heads h LEFT JOIN checked c ON c.sha=h.sha "
+            "WHERE h.sha IS NOT NULL AND c.sha IS NULL")]
+        if not missing:
+            return
+        with tempfile.TemporaryDirectory() as work:
+            git(["init", "--bare", "-q"], cwd=work)
+            git(["remote", "add", "origin", REMOTE], cwd=work)
+            for offset in range(0, len(missing), self.batch):
+                self.timecheck()
+                group = missing[offset:offset+self.batch]
+                fetch(work, group, "tree:0")
+                with Reader(work) as rd:
+                    roots = {s: commit_root(rd, s) for s in group}
+                fetch(work, sorted(set(roots.values())), "tree:0")
+                with Reader(work) as rd:
+                    directories = {r: tree_entries(rd, r, {b"proofs"}).get(b"proofs", (None,None))
+                                   for r in set(roots.values())}
+                    if any(mode not in (None, b"40000") for mode,_ in directories.values()):
+                        raise ValueError("proofs path is not a directory")
+                need = [oid for oid in sorted({v for _,v in directories.values() if v})
+                        if not self.db.execute("SELECT 1 FROM trees WHERE oid=?", (oid,)).fetchone()]
+                if need:
+                    # Directly requested trees are kept even with tree:0. No Lean blobs or other directories are needed.
+                    fetch(work, need, "tree:0")
+                with self.db, Reader(work) as rd:
+                    for oid in need:
+                        entries = tree_entries(rd, oid, NAMES)
+                        hits = {"proofs/"+n.decode(): {"mode":mode.decode(),"object":value}
+                                for n,(mode,value) in entries.items()}
+                        self.db.execute("INSERT INTO trees VALUES(?,?)", (oid, json.dumps(hits, sort_keys=True)))
+                    self.db.executemany("INSERT OR REPLACE INTO checked VALUES(?,?,?)",
+                                        [(s,r,directories[r][1]) for s,r in roots.items()])
+                print(f"Scanned {offset+len(group)}/{len(missing)} previously unchecked exact tips", flush=True)
+
+    def report(self, failure):
+        phases = [dict(zip(("phase","page_count","complete","next_cursor"), (p,n,bool(c),iso(t))))
+                  for p,n,c,t in self.db.execute("SELECT phase,pages,complete,cursor FROM windows ORDER BY phase")]
+        total = self.db.execute("SELECT COUNT(DISTINCT number) FROM members").fetchone()[0]
+        unresolved = [n for (n,) in self.db.execute(
+            "SELECT DISTINCT m.number FROM members m LEFT JOIN heads h USING(number) "
+            "LEFT JOIN checked c ON c.sha=h.sha WHERE c.sha IS NULL ORDER BY m.number")]
+        matches = [{"pr":n,"sha":s,"paths":json.loads(hits)} for n,s,hits in self.db.execute(
+            "SELECT h.number,h.sha,t.hits FROM heads h JOIN checked c ON h.sha=c.sha "
+            "JOIN trees t ON t.oid=c.proofs WHERE t.hits!='{}' ORDER BY h.number")]
+        done = (not failure and len(phases)==4 and all(p["complete"] for p in phases)
+                and total>0 and not unresolved)
+        target_hits = {f"proofs/{n.decode()}":[m["pr"] for m in matches if "proofs/"+n.decode() in m["paths"]]
+                       for n in sorted(NAMES)}
+        evidence = dict(repository=REPO,observed_from=iso(self.start),run_ended=iso(time.time()),
+                        phase_windows=phases,enumerated=total,unresolved=unresolved,matches=matches,
+                        paths=target_hits,coverage_complete=done,error=failure,
+                        timing=dict(self.db.execute("SELECT k,v FROM config WHERE k IN ('tip_observed','refresh_stop')")),
+                        criterion="Exact path in immutable PR head; inherited paths count conservatively. "
+                                  "Indexed open PRs and seven days of merges, plus bounded refresh for indexed changes. "
+                                  "GitHub's search index can lag live state; recheck at the moment of claim.")
+        (self.out/"summary.json").write_text(json.dumps(evidence,indent=2)+"\n")
+        print(json.dumps({k:evidence[k] for k in ("enumerated","coverage_complete","error","paths")}), flush=True)
+        return done
 
     def run(self):
-        ARTIFACT.mkdir(exist_ok=True)
+        failure = None
         try:
-            with (ARTIFACT / "heads.jsonl").open("w") as journal:
-                self.scan("open", "OPEN", "CREATED_AT", None, journal)
-                self.scan("merged_7d", "MERGED", "UPDATED_AT", self.summary["merge_cutoff"], journal)
-                # Include arrivals, reopenings and updated heads observed during the first scans.
-                self.scan("open_refresh", "OPEN", "UPDATED_AT", iso(self.started), journal)
-                self.scan("merged_refresh", "MERGED", "UPDATED_AT", iso(self.started), journal)
-            self.summary["coverage_complete"] = all(
-                row["result"] != "unresolved_head" for row in self.checked.values()
-            )
+            self.enumerate("open")
+            self.enumerate("merged")
+            self.refs()
+            self.scan()
+            with self.db:
+                until = int(self.config("refresh_stop", str(int(time.time())), fixed=False))
+                self.window("open_refresh", f"is:open updated:{iso(self.start-120)}..{iso(until)}", until)
+                self.window("merged_refresh", f"is:merged merged:{iso(self.start-120)}..{iso(until)}", until)
+            self.enumerate("open_refresh")
+            self.enumerate("merged_refresh")
+            self.refs()
+            self.scan()
         except Exception as exc:
-            self.summary["error"] = f"{type(exc).__name__}: {exc}"
-        self.summary.update(finished=iso(utc()), unique_heads=len(self.checked),
-                            unresolved=[r for r in self.checked.values() if r["result"] == "unresolved_head"],
-                            matches=[r for r in self.checked.values() if r["result"] == "path_present"])
-        summary = json.dumps(self.summary, indent=2) + "\n"
-        (ARTIFACT / "summary.json").write_text(summary)
-        print(json.dumps({k: v for k, v in self.summary.items() if k not in ("matches", "unresolved")}))
-        print(f'{len(self.summary["matches"])} matching PR heads, {len(self.summary["unresolved"])} unresolved')
-        return 0 if self.summary["coverage_complete"] and not self.summary["matches"] else 1
+            failure = f"{type(exc).__name__}: {exc}"
+        complete = self.report(failure)
+        self.db.close()
+        return 0 if complete else 2
 
 
-if __name__ == "__main__":
-    sys.exit(Audit().run())
+def fetch(work, shas, object_filter):
+    if not all(HEX.fullmatch(s) for s in shas):
+        raise ValueError("Invalid Git object name")
+    git(["-c","protocol.version=2","-c","fetch.negotiationAlgorithm=noop","fetch","--quiet","--no-tags",
+         "--no-write-fetch-head","--no-auto-maintenance","--depth=1","--filter="+object_filter,
+         "--stdin","origin"], cwd=work, data=("\n".join(shas)+"\n").encode(), timeout=240)
+
+
+class Reader:
+    def __init__(self, work):
+        self.proc = subprocess.Popen(["git","cat-file","--batch"],cwd=work,stdin=subprocess.PIPE,
+                                     stdout=subprocess.PIPE,env=dict(os.environ,GIT_NO_LAZY_FETCH="1"))
+    def __enter__(self):
+        return self
+    def __exit__(self, *exc):
+        self.proc.stdin.close()
+        self.proc.stdout.close()
+        self.proc.wait()
+    def get(self, sha, expected):
+        self.proc.stdin.write(sha.encode()+b"\n")
+        self.proc.stdin.flush()
+        header = self.proc.stdout.readline().split()
+        if len(header)!=3 or header[0]!=sha.encode() or header[1]!=expected:
+            raise ValueError(f"Missing or unexpected {expected!r} object {sha}")
+        size = int(header[2])
+        raw = self.proc.stdout.read(size)
+        if len(raw)!=size or self.proc.stdout.read(1)!=b"\n":
+            raise ValueError("Truncated Git object")
+        return raw
+
+
+def commit_root(reader, sha):
+    line = reader.get(sha,b"commit").split(b"\n",1)[0]
+    if not re.fullmatch(rb"tree [0-9a-f]{40}",line):
+        raise ValueError("Commit omits valid root tree")
+    return line[5:].decode()
+
+
+def tree_entries(reader, sha, names):
+    tree = reader.get(sha,b"tree")
+    # Absence is conclusive without decoding unrelated names. Parse potential hits at exact entry
+    # boundaries so that a substring inside another filename can never produce a false positive.
+    if not any(b" "+name+b"\0" in tree for name in names):
+        return {}
+    out, off = {}, 0
+    while off<len(tree):
+        split = tree.index(b" ",off)
+        term = tree.index(b"\0",split)
+        name = tree[split+1:term]
+        if term+21>len(tree): raise ValueError("Truncated tree entry")
+        if name in names:
+            out[name] = (tree[off:split],tree[term+1:term+21].hex())
+        off=term+21
+    return out
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--state",type=Path,default=Path("pr-path-coverage"))
+    p.add_argument("--minutes",type=int,default=300)
+    p.add_argument("--chunk",type=int,default=384)
+    args=p.parse_args()
+    if not (1<=args.chunk<=1024 and 1<=args.minutes<=350):
+        p.error("chunk must be 1..1024 and minutes 1..350")
+    raise SystemExit(Auditor(args.state,args.minutes*60,args.chunk).run())
