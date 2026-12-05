@@ -1,0 +1,21 @@
+name: Replay the elementary supplier cutoff
+on:
+  push:
+    branches: [research/math-fleet/w154]
+    paths:
+      - '.github/workflows/w154-supplier-cutoff-replay.yml'
+      - 'research/math-fleet/workers/w154/valuation53/cyclotomic-suppliers/verify_elementary_supplier_factors.py'
+      - 'research/math-fleet/workers/w154/valuation53/cyclotomic-suppliers/elementary-supplier-factors.tsv'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w154/valuation53/cyclotomic-suppliers
+      - name: Verify enumeration, coverage and every proper divisor
+        run: python3 research/math-fleet/workers/w154/valuation53/cyclotomic-suppliers/verify_elementary_supplier_factors.py
