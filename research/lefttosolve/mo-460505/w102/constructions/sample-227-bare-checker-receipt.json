@@ -1,0 +1,26 @@
+{
+  "problem": "mo-460505",
+  "scope": "Computer-checked exclusion of the entire bare rooted sample 227 in the translation-invariant 2187-point family",
+  "source_commit": "6301d413b26483b6dfb7ac6664ce4080d99d6df1",
+  "published_certificate_commit": "60d7fb933c2c03907fb95dd43c9fd3cedd3292a9",
+  "independent_verifier_and_trace_commit": "37a5612f04336b6fd10e2e26dc9eaa74b09a7ea6",
+  "math_note": "ab7926763e682b5cf72fd1c67b35907f426c6fc1",
+  "environment": "Python 3.12.16, standard library",
+  "inputs": {
+    "rigid-bose-screen.json": "5ef40b2fcd50d12856f7ec68df99b7134bb1e2ce",
+    "k10-factorizations.txt": "f9b1dadfe373c8fd647d8b585bf8b5641dfd642f"
+  },
+  "commands": [
+    "python3 verify-sample-227-bare.py > bare.stdout 2> bare.stderr",
+    "cmp bare.stdout bare-published.json",
+    "wc -c bare.stderr",
+    "sha256sum verify-sample-227-bare.py bare.stdout"
+  ],
+  "exit_status": 0,
+  "stderr_bytes": 0,
+  "stdout_archived": "sample-227-bare-obstruction.json",
+  "stdout_sha256": "70db61ac4ba5f6269c031a40dc19480a4de6f8cdf8c316b9d768f1875db432a0",
+  "source_sha256": "2e1141cb083e1261bc6aae30ddf786557dfc30acafb16701b2a0170d2801ec85",
+  "independent_ecmascript_table_and_stdout_equal": true,
+  "unrestricted_root_solved": false
+}
