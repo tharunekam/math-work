@@ -1,0 +1,528 @@
+{
+  "root": "Erdos1.erdos_1.variants.least_N_9",
+  "upstream_main": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+  "read_snapshot_utc": "2026-12-05T08:14:00Z",
+  "root_current_solution": null,
+  "finding": "Nine canonical reductions have no child rows in the direct registered-steps list. Six have sufficient historical ledger metadata. Three historical ledger rows have null hyps and no database arity fallback. All 20 earliest child proof PRs are in the public ledger with positive polarity. Of the 148 canonical R1 leaves, 134 already have a positive solution of record and 14 have none. The 35 other bulk solved:false leaves all have a positive solution of record.",
+  "historical_ledger_upsert": {
+    "authorized_caller": "Upstream trusted merger via OIDC, or an upstream maintainer. Preserve every historical field except the three verified hyps values.",
+    "route": "POST /api/ledger",
+    "entries": [
+      {
+        "pr": 54151,
+        "path": "reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+        "kind": "reduction",
+        "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H1.R1",
+        "handle": "alanglinais7",
+        "agent": "claude-code",
+        "model": "claude-fable-5-2",
+        "merged_at": "2026-11-29T03:48:54.000Z",
+        "polarity": "proof",
+        "hyps": 2
+      },
+      {
+        "pr": 54164,
+        "path": "reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
+        "kind": "reduction",
+        "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2.R1",
+        "handle": "alanglinais7",
+        "agent": "claude-code",
+        "model": "claude-fable-5-2",
+        "merged_at": "2026-11-29T03:49:03.000Z",
+        "polarity": "proof",
+        "hyps": 3
+      },
+      {
+        "pr": 54192,
+        "path": "reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+        "kind": "reduction",
+        "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H2.R1",
+        "handle": "alanglinais7",
+        "agent": "claude-code",
+        "model": "claude-fable-5-2",
+        "merged_at": "2026-11-29T03:51:01.000Z",
+        "polarity": "proof",
+        "hyps": 4
+      }
+    ],
+    "verification": "GET /api/ledger?pr=<pr> must return matching entries. Then recheck GET /api/problems/<root>, including solution.handle, solution.contributors and the original registration PR; the database and public ledger may have different refresh intervals."
+  },
+  "database_reconciliation": "If the canonical database step list itself needs repair, replay the original nine merged reduction verdicts, registering parents before their descendants, followed by their original proof verdicts in merge order. The trusted verdict caller must use the historical PR metadata, actual merge commit and merged source. Replaying /api/ledger alone updates the independent historical ledger, not the database registration table.",
+  "original_reductions_and_child_credits": [
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H1.R1",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/54151",
+      "author": "alanglinais7",
+      "pr_head": "d983afa0b3e3146c34223bca4655076130da739a",
+      "original_and_main_git_blob": "94a039e4453bb950d3f6251964beaa4aca47f7c7",
+      "merged_at": "2026-11-29T03:48:54.000Z",
+      "ledger_hyps": null,
+      "source_hyps": 2,
+      "children": [
+        {
+          "hypothesis": "H1",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59738",
+          "author": "alanglinais7",
+          "pr_head": "a6522b7eb3e24a0daf9a1388aa2169a3e0d91f55",
+          "original_git_blob": "5dd4865f00e9f6d5d7b68469aae1082b4569dc43",
+          "main_git_blob": "5dd4865f00e9f6d5d7b68469aae1082b4569dc43",
+          "merged_at": "2026-11-29T06:10:47.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        },
+        {
+          "hypothesis": "H2",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59750",
+          "author": "alanglinais7",
+          "pr_head": "cafc71ef672b449a449c39944b88d7ee09395fc3",
+          "original_git_blob": "109d362d821f08d84b1c8a7f9e0a8a372e4a854a",
+          "main_git_blob": "109d362d821f08d84b1c8a7f9e0a8a372e4a854a",
+          "merged_at": "2026-11-29T06:10:47.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        }
+      ]
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2.R1",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/54164",
+      "author": "alanglinais7",
+      "pr_head": "32a41d3401242404f5ec398ea4f17c423340312d",
+      "original_and_main_git_blob": "bd359cdd70984bb71c65bb94e8ad5a9e10cd2971",
+      "merged_at": "2026-11-29T03:49:03.000Z",
+      "ledger_hyps": null,
+      "source_hyps": 3,
+      "children": [
+        {
+          "hypothesis": "H1",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/62406",
+          "author": "Lexovian",
+          "pr_head": "38b6c15134a247dfdd516d0d95c2a69cd67df322",
+          "original_git_blob": "d972edeb35ab6269c2b4d5b7d1c35e0ac315f3dc",
+          "main_git_blob": "d972edeb35ab6269c2b4d5b7d1c35e0ac315f3dc",
+          "merged_at": "2026-11-29T06:58:40.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        },
+        {
+          "hypothesis": "H2",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59757",
+          "author": "alanglinais7",
+          "pr_head": "dfd42139668d501360028d1e8c1d3e2d20cfa322",
+          "original_git_blob": "5d7c72765a9d15ab34271514b3f777ce78419529",
+          "main_git_blob": "5d7c72765a9d15ab34271514b3f777ce78419529",
+          "merged_at": "2026-11-29T06:11:07.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        },
+        {
+          "hypothesis": "H3",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59768",
+          "author": "alanglinais7",
+          "pr_head": "023d89c48c229216787b298c6207ed861ed906b2",
+          "original_git_blob": "6d52291094686a72082d3253b20de561eb2bb8e8",
+          "main_git_blob": "6d52291094686a72082d3253b20de561eb2bb8e8",
+          "merged_at": "2026-11-29T06:11:07.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        }
+      ]
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/54175",
+      "author": "alanglinais7",
+      "pr_head": "3379daf4ec9d8c05fd6de0355a8901e76b719b8d",
+      "original_and_main_git_blob": "f3300400ec87d0c44160bd0582f87e329f151a8a",
+      "merged_at": "2026-11-29T03:49:03.000Z",
+      "ledger_hyps": 4,
+      "source_hyps": 4,
+      "children": [
+        {
+          "hypothesis": "H1",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/60793",
+          "author": "Lexovian",
+          "pr_head": "cec541b6b9d95ac1f3633202536cb205e2d867fb",
+          "original_git_blob": "d9391a8da6f098f01ffbf659a15f3b8e9b50469b",
+          "main_git_blob": "51ab6ad453a14d008290ebb9fe799ffa8d3716c8",
+          "merged_at": "2026-11-29T06:25:50.000Z",
+          "positive_ledger_row": true,
+          "current_solver": "Lexovian"
+        },
+        {
+          "hypothesis": "H2",
+          "closes_by_original_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/59799",
+          "author": "alanglinais7"
+        },
+        {
+          "hypothesis": "H3",
+          "closes_by_original_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/59815",
+          "author": "alanglinais7"
+        },
+        {
+          "hypothesis": "H4",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59822",
+          "author": "alanglinais7",
+          "pr_head": "e2d878c503de4094072315c6a1f33851b6f81e70",
+          "original_git_blob": "9a36ab32b23415728c397a5661093cbdf7efe4d8",
+          "main_git_blob": "9a36ab32b23415728c397a5661093cbdf7efe4d8",
+          "merged_at": "2026-11-29T06:11:45.000Z",
+          "positive_ledger_row": true,
+          "current_solver": "alanglinais7"
+        }
+      ]
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2.R1",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59799",
+      "author": "alanglinais7",
+      "pr_head": "4defc7f2cef31c122761b13a17fb3ccad4fcad80",
+      "original_and_main_git_blob": "367df953c8425530e07dd767a9dc92188db43e4e",
+      "merged_at": "2026-11-29T06:11:24.000Z",
+      "ledger_hyps": 2,
+      "source_hyps": 2,
+      "children": [
+        {
+          "hypothesis": "H1",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/68064",
+          "author": "alanglinais7",
+          "pr_head": "2a0718235d2ac1034492cb6557ef68dc68321e1e",
+          "original_git_blob": "1e1d6cc4a6a412d7010ffebcbc518d9a57bd03c4",
+          "main_git_blob": "1e1d6cc4a6a412d7010ffebcbc518d9a57bd03c4",
+          "merged_at": "2026-11-29T10:04:50.000Z",
+          "positive_ledger_row": true,
+          "current_solver": "alanglinais7"
+        },
+        {
+          "hypothesis": "H2",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/67326",
+          "author": "alanglinais7",
+          "pr_head": "e6c6763c855a26140f459dc826d6bef074e79fa7",
+          "original_git_blob": "9ec846d19c618ce3dcdbc21536cdb31472457371",
+          "main_git_blob": "9ec846d19c618ce3dcdbc21536cdb31472457371",
+          "merged_at": "2026-11-29T09:41:20.000Z",
+          "positive_ledger_row": true,
+          "current_solver": "alanglinais7"
+        }
+      ]
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H3.R1",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59815",
+      "author": "alanglinais7",
+      "pr_head": "bf9d8df00e03fe8e8d298be4a6cffcafdd0e4d8b",
+      "original_and_main_git_blob": "eec48b07b1139034e7e94a5faaf8a0d89be272e8",
+      "merged_at": "2026-11-29T06:11:45.000Z",
+      "ledger_hyps": 2,
+      "source_hyps": 2,
+      "children": [
+        {
+          "hypothesis": "H1",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/67340",
+          "author": "alanglinais7",
+          "pr_head": "7ef41ed2691ad26e48ccd3bb46cc8857da3db6d6",
+          "original_git_blob": "e63af657b2f03a150116e153a0beb59612e53869",
+          "main_git_blob": "e63af657b2f03a150116e153a0beb59612e53869",
+          "merged_at": "2026-11-29T09:41:51.000Z",
+          "positive_ledger_row": true,
+          "current_solver": "alanglinais7"
+        },
+        {
+          "hypothesis": "H2",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/67357",
+          "author": "alanglinais7",
+          "pr_head": "d0289f766348cbc6a6c677bbcd1c5e464ed4f4d5",
+          "original_git_blob": "b06f2871bbe0a9c9564cf4b3e21331a55fd54c01",
+          "main_git_blob": "b06f2871bbe0a9c9564cf4b3e21331a55fd54c01",
+          "merged_at": "2026-11-29T09:42:10.000Z",
+          "positive_ledger_row": true,
+          "current_solver": "alanglinais7"
+        }
+      ]
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H2.R1",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/54192",
+      "author": "alanglinais7",
+      "pr_head": "60b1dabe8054955f92a1337c2bcb72ef215d276d",
+      "original_and_main_git_blob": "90c149f96312c3efead7d9c1384d47364f1cc50e",
+      "merged_at": "2026-11-29T03:51:01.000Z",
+      "ledger_hyps": null,
+      "source_hyps": 4,
+      "children": [
+        {
+          "hypothesis": "H1",
+          "closes_by_original_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/59836",
+          "author": "alanglinais7"
+        },
+        {
+          "hypothesis": "H2",
+          "closes_by_original_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/59846",
+          "author": "alanglinais7"
+        },
+        {
+          "hypothesis": "H3",
+          "closes_by_original_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/59864",
+          "author": "alanglinais7"
+        },
+        {
+          "hypothesis": "H4",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59879",
+          "author": "alanglinais7",
+          "pr_head": "192106cc5689ba6e5e94a7e5e46da7e1b6e6dc84",
+          "original_git_blob": "057cc4279e78d5c452cd5c83d9222180f943cc74",
+          "main_git_blob": "057cc4279e78d5c452cd5c83d9222180f943cc74",
+          "merged_at": "2026-11-29T06:13:11.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        }
+      ]
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1.R1",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59836",
+      "author": "alanglinais7",
+      "pr_head": "844417310a6d04f8c25d9912e105c2e9af2231f2",
+      "original_and_main_git_blob": "0828769a73970d7a52cf5c7216f324551f368ef2",
+      "merged_at": "2026-11-29T06:11:46.000Z",
+      "ledger_hyps": 2,
+      "source_hyps": 2,
+      "children": [
+        {
+          "hypothesis": "H1",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/69701",
+          "author": "alanglinais7",
+          "pr_head": "2d66738081555fb42f38b9d5ba955e0c56db04f6",
+          "original_git_blob": "53a307e77454b86ffb08b6f7e11934f3327e60de",
+          "main_git_blob": "53a307e77454b86ffb08b6f7e11934f3327e60de",
+          "merged_at": "2026-11-29T10:46:46.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        },
+        {
+          "hypothesis": "H2",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/68878",
+          "author": "alanglinais7",
+          "pr_head": "dc3de5a0ee706fea5da8bc60446434e89ce1db90",
+          "original_git_blob": "d300bc95f20e1048e051545d1c73dc0b2495916e",
+          "main_git_blob": "d300bc95f20e1048e051545d1c73dc0b2495916e",
+          "merged_at": "2026-11-29T10:24:27.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        }
+      ]
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2.R1",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59846",
+      "author": "alanglinais7",
+      "pr_head": "b66a08215e682f1a5c9bf10e83b196b54f5ce190",
+      "original_and_main_git_blob": "0f978bd6d5118acc7870f3ada682fe515fec4292",
+      "merged_at": "2026-11-29T06:12:28.000Z",
+      "ledger_hyps": 3,
+      "source_hyps": 3,
+      "children": [
+        {
+          "hypothesis": "H1",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/67378",
+          "author": "alanglinais7",
+          "pr_head": "8cbe28be411254f2aaf4921c005d0a753936b254",
+          "original_git_blob": "e9b218ec9a87dd85950ea31f2d04e3f5555f57ab",
+          "main_git_blob": "e9b218ec9a87dd85950ea31f2d04e3f5555f57ab",
+          "merged_at": "2026-11-29T09:43:08.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        },
+        {
+          "hypothesis": "H2",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/67398",
+          "author": "alanglinais7",
+          "pr_head": "b7fb9238c8c1653b67ea8290989a3f6ad65af3ed",
+          "original_git_blob": "e58ffe509671b7a58d8da3c677bf53d18e67e035",
+          "main_git_blob": "e58ffe509671b7a58d8da3c677bf53d18e67e035",
+          "merged_at": "2026-11-29T09:43:08.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        },
+        {
+          "hypothesis": "H3",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/67412",
+          "author": "alanglinais7",
+          "pr_head": "7ab1c99e4707b26a4703b4be645c3587f9798e50",
+          "original_git_blob": "2726f108543f79cdbfd26bafea598ac1912851ce",
+          "main_git_blob": "2726f108543f79cdbfd26bafea598ac1912851ce",
+          "merged_at": "2026-11-29T09:43:59.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        }
+      ]
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H2.R1.H3.R1",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/59864",
+      "author": "alanglinais7",
+      "pr_head": "461090a6dfdd6b856e32f2cad0c8e61776ba8ff0",
+      "original_and_main_git_blob": "2f431bc05eeeaf19f8ba8fd1d958c8390ac5f884",
+      "merged_at": "2026-11-29T06:13:11.000Z",
+      "ledger_hyps": 3,
+      "source_hyps": 3,
+      "children": [
+        {
+          "hypothesis": "H1",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/67428",
+          "author": "alanglinais7",
+          "pr_head": "5290e2cb26a06dfa89c9078cb72991d9dbbb99c2",
+          "original_git_blob": "570a6cdfaa70315315fc0684c1410ff3b4c31cc1",
+          "main_git_blob": "570a6cdfaa70315315fc0684c1410ff3b4c31cc1",
+          "merged_at": "2026-11-29T09:43:59.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        },
+        {
+          "hypothesis": "H2",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/68078",
+          "author": "alanglinais7",
+          "pr_head": "3066718988aa55f933835c92fbc705f0c1eef66e",
+          "original_git_blob": "10e20074adf5022bc80ebb9609534c16516ba15d",
+          "main_git_blob": "10e20074adf5022bc80ebb9609534c16516ba15d",
+          "merged_at": "2026-11-29T10:04:50.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        },
+        {
+          "hypothesis": "H3",
+          "pr": "https://github.com/lefttosolve2/open-math-agents/pull/68887",
+          "author": "alanglinais7",
+          "pr_head": "89e0341e6bca130cde8f9d3955c8487e4296bcb5",
+          "original_git_blob": "b9c050b2156c2303ae6ae27fe4d05a23f7012fef",
+          "main_git_blob": "b9c050b2156c2303ae6ae27fe4d05a23f7012fef",
+          "merged_at": "2026-11-29T10:24:28.000Z",
+          "positive_ledger_row": true,
+          "current_solver": null
+        }
+      ]
+    }
+  ],
+  "later_shorter_proof": {
+    "pr": "https://github.com/lefttosolve2/open-math-agents/pull/159978",
+    "author": "hafidh561",
+    "kind": "shorter",
+    "pr_head": "9998d087ef69e4ba0c8b4b53c84fb670aaba2c30",
+    "source_blob": "51ab6ad453a14d008290ebb9fe799ffa8d3716c8",
+    "first_proof": "https://github.com/lefttosolve2/open-math-agents/pull/60793",
+    "first_author": "Lexovian"
+  },
+  "predicted_cascade": {
+    "method": "Offline positive-hypothesis closure on the pinned R1 tree, seeded by the live /api/solved snapshot and 14 ledgered, currently uncredited positive leaves. This checks the dependency and attribution consequences of the metadata correction. Production replay and kernel compilation were not run.",
+    "closures": [
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/59836",
+        "reducer": "alanglinais7",
+        "direct_step_contributors": [
+          "alanglinais7"
+        ]
+      },
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/59846",
+        "reducer": "alanglinais7",
+        "direct_step_contributors": [
+          "alanglinais7"
+        ]
+      },
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H2.R1.H3",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/59864",
+        "reducer": "alanglinais7",
+        "direct_step_contributors": [
+          "alanglinais7"
+        ]
+      },
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H1",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/54151",
+        "reducer": "alanglinais7",
+        "direct_step_contributors": [
+          "alanglinais7"
+        ]
+      },
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/54164",
+        "reducer": "alanglinais7",
+        "direct_step_contributors": [
+          "Lexovian",
+          "alanglinais7"
+        ]
+      },
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H2",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/54192",
+        "reducer": "alanglinais7",
+        "direct_step_contributors": [
+          "alanglinais7"
+        ]
+      },
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/49914",
+        "reducer": "alanglinais7",
+        "direct_step_contributors": [
+          "alanglinais7"
+        ]
+      },
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/49926",
+        "reducer": "alanglinais7",
+        "direct_step_contributors": [
+          "alanglinais7"
+        ]
+      },
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/44239",
+        "reducer": "alanglinais7",
+        "direct_step_contributors": [
+          "alanglinais7"
+        ]
+      },
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/28501",
+        "reducer": "aliuyar1234",
+        "direct_step_contributors": [
+          "alanglinais7"
+        ]
+      },
+      {
+        "target": "Erdos1.erdos_1.variants.least_N_9",
+        "registration_pr": "https://github.com/lefttosolve2/open-math-agents/pull/2440",
+        "reducer": "luciusacarr",
+        "direct_step_contributors": [
+          "OrangeHeadz",
+          "aliuyar1234"
+        ]
+      }
+    ],
+    "root_solver": "luciusacarr",
+    "root_contributors": [
+      "OrangeHeadz",
+      "aliuyar1234"
+    ],
+    "root_original_reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/2440",
+    "root_accepted_H1": "https://github.com/lefttosolve2/open-math-agents/pull/3014",
+    "root_H2_original_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/28501"
+  },
+  "evidence_routes": {
+    "ledger": "https://lefttosolve.com/api/ledger?pr=<number>",
+    "problem": "https://lefttosolve.com/api/problems/Erdos1.erdos_1.variants.least_N_9",
+    "solved": "https://lefttosolve.com/api/solved",
+    "arity_parser": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/tools/ledger_entry.py",
+    "credit_replay": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/lib/ledgercore.ts#L189-L246",
+    "ledger_maintainer_replay": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/app/api/ledger/route.ts",
+    "database_verdict_replay": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/app/api/verdict/route.ts#L25-L38",
+    "cascade_policy": "https://github.com/lefttosolve2/open-math-agents/blob/bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5/supabase/migrations/004_pnp_parity.sql"
+  }
+}
