@@ -1,0 +1,92 @@
+name: W102 canonical sample 323 parent orbit
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/continuation-control/parent-domains/sample-323-orbit-13.json'
+permissions:
+  contents: write
+concurrency:
+  group: w102-canonical-parent-323-first-host-3
+  cancel-in-progress: false
+jobs:
+  strips_1:
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, '[w102-parent-grid] ')
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - name: Check original canonical placements
+        env:
+          LANE: ${{ matrix.lane }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 research/lefttosolve/mo-460505/w102/bare-gluing/continuation-control/parent-grid.py --lane "$LANE"
+  reconcile_1:
+    needs: strips_1
+    if: always() && !cancelled() && needs.strips_1.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      more: ${{ steps.reconcile.outputs.more }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - id: reconcile
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 research/lefttosolve/mo-460505/w102/bare-gluing/continuation-control/parent-grid.py --reconcile
+  strips_2:
+    needs: reconcile_1
+    if: needs.reconcile_1.outputs.more == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - name: Check original canonical placements
+        env:
+          LANE: ${{ matrix.lane }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 research/lefttosolve/mo-460505/w102/bare-gluing/continuation-control/parent-grid.py --lane "$LANE"
+  reconcile_2:
+    needs: strips_2
+    if: always() && !cancelled() && needs.strips_2.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      more: ${{ steps.reconcile.outputs.more }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - id: reconcile
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 research/lefttosolve/mo-460505/w102/bare-gluing/continuation-control/parent-grid.py --reconcile
