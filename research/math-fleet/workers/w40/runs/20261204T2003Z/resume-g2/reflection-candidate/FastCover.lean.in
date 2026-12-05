@@ -1,0 +1,37 @@
+def direct (n : Nat) := (directMasks[n]?).getD 0
+def reversed (n : Nat) := (reversedMasks[n]?).getD 0
+def token (i : Nat) := W40PairData.label ((symbols[i]?).getD 0)
+def opposite (k : W40Reflection.Label) : W40Reflection.Label := (turn k.1,!k.2)
+
+def genuine (n : Nat) :=
+  decide (reversed n < 2^symbols.size) &&
+    (List.range symbols.size).all fun i =>
+      (!((direct n).testBit i) || (cube n).contains (token i)) &&
+      (!((reversed n).testBit i) || (cube n).contains (opposite (token i)))
+
+def fast (n m : Nat) : Bool := (reversed n &&& direct m) != 0 || matched n m
+
+theorem fast_sound {n m : Nat} (gn : genuine n = true) (gm : genuine m = true)
+    (ok : fast n m = true) : ruled n m = true := by
+  obtain ⟨bn,pn⟩ := Bool.and_eq_true_iff.mp gn
+  obtain ⟨_,pm⟩ := Bool.and_eq_true_iff.mp gm
+  rcases Bool.or_eq_true_iff.mp ok with yes | yes
+  · apply Bool.or_eq_true_iff.mpr (Or.inl ?_)
+    have nz : reversed n &&& direct m ≠ 0 := by simpa using yes
+    obtain ⟨i,hi⟩ := Nat.exists_testBit_of_ne_zero nz
+    rw [Nat.testBit_and] at hi
+    obtain ⟨ha,hb⟩ := Bool.and_eq_true_iff.mp hi
+    have bound := of_decide_eq_true bn
+    have ib : i < symbols.size := by
+      apply Nat.lt_of_not_ge
+      intro le
+      have p := Nat.pow_le_pow_right (by decide : 0 < 2) le
+      have q := Nat.ge_two_pow_of_testBit ha
+      omega
+    have a := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp pn i (List.mem_range.mpr ib))).2
+    have b := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp pm i (List.mem_range.mpr ib))).1
+    simp only [ha,Bool.not_true,Bool.false_or] at a
+    simp only [hb,Bool.not_true,Bool.false_or] at b
+    exact List.any_eq_true.mpr ⟨token i,List.contains_iff_mem.mp b,a⟩
+  · exact Bool.or_eq_true_iff.mpr (Or.inr yes)
+
