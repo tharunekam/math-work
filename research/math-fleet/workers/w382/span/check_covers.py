@@ -43,6 +43,13 @@ def check(width, case):
             "all_pairs": len(profiles)**2, "anchors": len(case["anchors"]), "witnesses": witnesses}
 
 if __name__ == "__main__":
-    data = json.loads(Path(__file__).with_name("crossing-covers.json").read_text())
-    assert data["fringe_start"] == 45 and data["threshold"] == 19
-    print(json.dumps([check(int(d), c) for d, c in data["cases"].items()], indent=2))
+    import gzip
+    primary = Path(__file__).with_name("crossing-covers.json")
+    extra = primary.with_name("crossing-covers-38.json.gz")
+    documents = [json.loads(primary.read_text()), json.loads(gzip.decompress(extra.read_bytes()))]
+    result = []
+    for data in documents:
+        assert data["fringe_start"] == 45 and data["threshold"] == 19
+        result.extend(check(int(d), c) for d, c in data["cases"].items())
+    assert [r["width"] for r in result] == list(range(33, 39))
+    print(json.dumps(result, indent=2))
