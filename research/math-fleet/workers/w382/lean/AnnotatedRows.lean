@@ -21,13 +21,12 @@ def annotation (n k : Nat) (catalogue : List Nat) (tags : Nat → Atom) (r : Mar
 
 def numericFormula (rows : List MarkedRow) : CNF Nat := ⟨(rows.map Prod.snd).toArray⟩
 
-theorem cover_of_rows {s : Nat → Bool} {n k : Nat} {catalogue : List Nat}
+theorem cover_rows_of_unsat {s : Nat → Bool} {n k : Nat} {catalogue : List Nat}
     (rows : List MarkedRow) (tags : Nat → Atom)
     (annotations : rows.all (annotation n k catalogue tags) = true)
-    (proof : Array Std.Tactic.BVDecide.LRAT.IntAction)
-    (checked : Std.Tactic.BVDecide.LRAT.check proof (numericFormula rows) = true)
+    (unsat : (numericFormula rows).Unsat)
     (free : Free s n) (enough : k ≤ count s 0 n) : ∃ m ∈ catalogue, Contains s n m := by
-  apply cover_of_lrat tags _ proof checked free enough
+  apply cover_of_unsat tags _ unsat free enough
   intro c hc
   have inList : c ∈ rows.map Prod.snd := by simpa [numericFormula] using hc
   obtain ⟨⟨o,r⟩, member, eq⟩ := List.mem_map.mp inList
@@ -36,6 +35,14 @@ theorem cover_of_rows {s : Nat → Bool} {n k : Nat} {catalogue : List Nat}
   have row := List.all_eq_true.mp annotations (o,r) member
   simp only [annotation, Bool.and_eq_true, decide_eq_true_eq] at row
   exact ⟨o, of_legal_flag row.1, row.2⟩
+
+theorem cover_of_rows {s : Nat → Bool} {n k : Nat} {catalogue : List Nat}
+    (rows : List MarkedRow) (tags : Nat → Atom)
+    (annotations : rows.all (annotation n k catalogue tags) = true)
+    (proof : Array Std.Tactic.BVDecide.LRAT.IntAction)
+    (checked : Std.Tactic.BVDecide.LRAT.check proof (numericFormula rows) = true)
+    (free : Free s n) (enough : k ≤ count s 0 n) : ∃ m ∈ catalogue, Contains s n m :=
+  cover_rows_of_unsat rows tags annotations (Std.Tactic.BVDecide.LRAT.check_sound proof _ checked) free enough
 
 #print axioms cover_of_rows
 

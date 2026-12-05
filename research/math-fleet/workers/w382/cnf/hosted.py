@@ -27,6 +27,7 @@ for filename,key in [("sample.cnf","cnf_sha256"),("sample.lrat","certificate_sha
                      ("CatalogueSample.lean","lean_sha256")]:
     assert hashlib.sha256((HERE/filename).read_bytes()).hexdigest()==sample[key]
 targets=[("CatalogueCNF","CatalogueCNF.cover_of_lrat"),("AnnotatedRows","CatalogueCNF.cover_of_rows"),
+         ("Resolution","Resolution.contradiction"), ("ResolutionBridge","Resolution.unsat_of_replay"),
          ("CatalogueSample","CatalogueSample.complete")]
 for name,_ in targets:
     orig=(HERE if name=="CatalogueSample" else HERE.parent/"lean")/(name+".lean")

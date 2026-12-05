@@ -69,6 +69,7 @@ def action_text(line):
 
 def sample(n,k,work,solver,checker):
     from dense_catalogue import high_masks
+    from rup_resolution import convert
     import subprocess
     work.mkdir(exist_ok=True,parents=True)
     supports=list(high_masks(n,k))
@@ -79,7 +80,8 @@ def sample(n,k,work,solver,checker):
     assert solve.returncode==20 and b"s UNSATISFIABLE" in solve.stdout
     checked=subprocess.run([checker,f,proof],capture_output=True)
     assert checked.returncode==0 and b"VERIFIED" in checked.stdout
-    data=["import AnnotatedRows","","namespace Erdos142Interval90.CatalogueSample",
+    chains,chain_stats=convert(f,proof)
+    data=["import ResolutionBridge","","namespace Erdos142Interval90.CatalogueSample",
         "open FourTermInterval FourTermInterval.Extrema Erdos142Interval90.CatalogueCNF",
         "set_option maxHeartbeats 0","set_option maxRecDepth 32768","",
         "def wireTable : Array Atom := #["+ ", ".join(map(atom_text,tags))+"]",
@@ -90,18 +92,21 @@ def sample(n,k,work,solver,checker):
         code="["+", ".join(f"({abs(v)-1},{str(v>0).lower()})" for v in clause)+"]"
         formatted.append(f"  ({origin_text(origin)}, {code})")
     data += [",\n".join(formatted)+"]","",
-         "def proof : Array Std.Tactic.BVDecide.LRAT.IntAction := #[",
-         ",\n".join("  "+action_text(l) for l in proof.read_text().splitlines())+"]","",
+         "def chains : Array (List Nat) := #[",
+         ",\n".join("  "+str(row) for row in chains)+"]",
+         "def parents (i : Nat) : List Nat := chains[i]?.getD []",
+         "abbrev f := numericFormula rows","",
          f"private theorem origins_ok : rows.all (annotation {n} {k} supports tags) = true := by decide +kernel",
-         "private theorem refuted : Std.Tactic.BVDecide.LRAT.check proof (numericFormula rows) = true := by decide +kernel","",
+         "open Erdos142Interval90.Resolution",
+         f"private theorem refuted : f.Unsat := unsat_of_replay f parents {len(chains)} {len(rows)+len(chains)-1} (by decide +kernel)","",
          f"theorem complete {{s : Nat → Bool}} (free : Free s {n}) (enough : {k} ≤ count s 0 {n}) :",
          f"    ∃ m ∈ supports, Contains s {n} m :=",
-         "  cover_of_rows rows tags origins_ok proof refuted free enough","","#print axioms complete","",
+         "  cover_rows_of_unsat rows tags origins_ok refuted free enough","","#print axioms complete","",
          "end Erdos142Interval90.CatalogueSample",""]
     result=work/"CatalogueSample.lean";result.write_text("\n".join(data))
     return {"n":n,"threshold":k,"supports":supports,"variables":len(tags),"clauses":len(rows),
             "cnf_sha256":sha256(f.read_bytes()).hexdigest(),"certificate_sha256":sha256(proof.read_bytes()).hexdigest(),
-            "lean_sha256":sha256(result.read_bytes()).hexdigest(),"solver_exit":20,"solver_stdout":solve.stdout.decode(),
+            "lean_sha256":sha256(result.read_bytes()).hexdigest(),"resolution":chain_stats,"solver_exit":20,"solver_stdout":solve.stdout.decode(),
             "lrat_check_exit":0,"lrat_check_stdout":checked.stdout.decode()}
 
 

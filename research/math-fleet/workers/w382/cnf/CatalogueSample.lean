@@ -1,4 +1,4 @@
-import AnnotatedRows
+import ResolutionBridge
 
 namespace Erdos142Interval90.CatalogueSample
 open FourTermInterval FourTermInterval.Extrema Erdos142Interval90.CatalogueCNF
@@ -215,61 +215,46 @@ def rows : List MarkedRow := [
   (.target, [(61,true)]),
   (.excluded 951, [(0,false), (1,false), (2,false), (4,false), (5,false), (7,false), (8,false), (9,false)])]
 
-def proof : Array Std.Tactic.BVDecide.LRAT.IntAction := #[
-  .addRup 205 #[-46] #[139,140,109,110,83,84,62,5],
-  .addRup 206 #[-38] #[109,110,83,84,61,62,44,4],
-  .addRup 207 #[-31] #[83,84,61,62,43,44,30,3],
-  .addRup 208 #[-54] #[205,206,207,170,171,136,137,106,107,6,81,61,62,43,10,30],
-  .addRup 209 #[53] #[208,203,201],
-  .addRup 210 #[10] #[208,203,202],
-  .addRup 211 #[55] #[210,173],
-  .addRup 212 #[-25] #[61,62,43,44,29,30,20,2],
-  .addRup 213 #[-45] #[206,207,212,210,136,137,106,107,80,81,5,11,59,44],
-  .addRup 214 #[44] #[213,209,166],
-  .addRup 215 #[9] #[213,209,167],
-  .addRup 216 #[52] #[214,160],
-  .addRup 217 #[47] #[215,142],
-  .addRup 218 #[60] #[216,191],
-  .addRup 219 #[56] #[217,210,176],
-  .addRup 220 #[-20, -7] #[210,43,44,29,12,19,14],
-  .addRup 221 #[-37] #[207,212,215,106,107,80,81,220,58,59,4,10,41,30],
-  .addRup 222 #[36] #[221,214,132],
-  .addRup 223 #[8] #[221,214,133],
-  .addRup 224 #[-7] #[223,210,215,7],
-  .addRup 225 #[30] #[224,222,103],
-  .addRup 226 #[24] #[225,212,80],
-  .addRup 227 #[6] #[225,212,81],
-  .addRup 228 #[29] #[226,74],
-  .addRup 229 #[26] #[227,64],
-  .addRup 230 #[-4] #[227,223,210,11],
-  .addRup 231 #[35] #[228,96],
-  .addRup 232 #[32] #[229,85],
-  .addRup 233 #[-20] #[230,44],
-  .addRup 234 #[19] #[233,226,58],
-  .addRup 235 #[5] #[233,226,59],
-  .addRup 236 #[23] #[234,52],
-  .addRup 237 #[16] #[234,230,41],
-  .addRup 238 #[21] #[235,46],
-  .addRup 239 #[28] #[236,70],
-  .addRup 240 #[13] #[237,29],
-  .addRup 241 #[3] #[237,30],
-  .addRup 242 #[27] #[238,227,67],
-  .addRup 243 #[34] #[239,92],
-  .addRup 244 #[11] #[240,19],
-  .addRup 245 #[2] #[240,20],
-  .addRup 246 #[15] #[240,24],
-  .addRup 247 #[14] #[241,22],
-  .addRup 248 #[33] #[242,88],
-  .addRup 249 #[1] #[244,14],
-  .addRup 250 #[12] #[244,15],
-  .addEmpty 251 #[249,245,210,235,241,223,215,227,204]]
+def chains : Array (List Nat) := #[
+  [4, 61, 83, 82, 109, 108, 139, 138],
+  [3, 43, 61, 60, 83, 82, 109, 108],
+  [2, 29, 43, 42, 61, 60, 83, 82],
+  [29, 9, 42, 61, 60, 80, 5, 106, 105, 136, 135, 170, 169, 206, 205, 204],
+  [200, 202, 207],
+  [201, 202, 207],
+  [1, 19, 29, 28, 43, 42, 61, 60],
+  [43, 58, 10, 4, 80, 79, 106, 105, 136, 135, 209, 210, 206, 205],
+  [165, 208, 211],
+  [166, 208, 211],
+  [13, 18, 11, 28, 43, 42, 209],
+  [29, 40, 9, 3, 58, 57, 214, 80, 79, 106, 105, 213, 210, 206],
+  [131, 212, 215],
+  [132, 212, 215],
+  [6, 213, 209, 217],
+  [102, 216, 218],
+  [79, 210, 219],
+  [80, 210, 219],
+  [10, 209, 217, 221],
+  [43, 222],
+  [57, 220, 223],
+  [58, 220, 223],
+  [40, 222, 224],
+  [28, 226],
+  [29, 226],
+  [18, 227],
+  [19, 227],
+  [13, 229],
+  [203, 221, 213, 217, 228, 225, 209, 230, 231]]
+def parents (i : Nat) : List Nat := chains[i]?.getD []
+abbrev f := numericFormula rows
 
 private theorem origins_ok : rows.all (annotation 10 8 supports tags) = true := by decide +kernel
-private theorem refuted : Std.Tactic.BVDecide.LRAT.check proof (numericFormula rows) = true := by decide +kernel
+open Erdos142Interval90.Resolution
+private theorem refuted : f.Unsat := unsat_of_replay f parents 29 232 (by decide +kernel)
 
 theorem complete {s : Nat → Bool} (free : Free s 10) (enough : 8 ≤ count s 0 10) :
     ∃ m ∈ supports, Contains s 10 m :=
-  cover_of_rows rows tags origins_ok proof refuted free enough
+  cover_rows_of_unsat rows tags origins_ok refuted free enough
 
 #print axioms complete
 

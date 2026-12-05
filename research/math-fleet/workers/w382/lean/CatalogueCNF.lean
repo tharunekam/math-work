@@ -191,14 +191,12 @@ theorem decode_eval (s : Nat → Bool) (tags : Nat → Atom) (c : CNF.Clause Nat
   | nil => rfl
   | cons lit ls ih => simp only [List.map_cons, CNF.Clause.eval_cons, ih]
 
-/-- A standard-library LRAT refutation of the annotated CNF proves the catalogue
-covers every progression-free selector of the specified density. -/
-theorem cover_of_lrat {n k : Nat} {catalogue : List Nat} {formula : CNF Nat}
+/-- Unsatisfiability of the annotated clauses forces a listed support. -/
+theorem cover_of_unsat {n k : Nat} {catalogue : List Nat} {formula : CNF Nat}
     (tags : Nat → Atom)
     (origins : ∀ c ∈ formula.clauses, ∃ o, legal n catalogue o ∧
       normalize (rowOf n k o) = some (c.map (fun lit => (tags lit.1,lit.2))))
-    (proof : Array Std.Tactic.BVDecide.LRAT.IntAction)
-    (checked : Std.Tactic.BVDecide.LRAT.check proof formula = true)
+    (unsat : formula.Unsat)
     {s : Nat → Bool} (free : Free s n) (enough : k ≤ count s 0 n) :
     ∃ m ∈ catalogue, Contains s n m := by
   apply Classical.byContradiction
@@ -211,9 +209,20 @@ theorem cover_of_lrat {n k : Nat} {catalogue : List Nat} {formula : CNF Nat}
     obtain ⟨o,valid,eq⟩ := origins c (Array.getElem_mem hi)
     rw [decode_eval]
     exact normalize_sound eq (row_holds free enough omitted o valid)
-  have unsat := Std.Tactic.BVDecide.LRAT.check_sound proof formula checked
   have contradiction := unsat (fun j => atomValue s (tags j))
   simp [sat] at contradiction
+
+/-- A standard-library LRAT refutation of the annotated CNF proves the catalogue
+covers every progression-free selector of the specified density. -/
+theorem cover_of_lrat {n k : Nat} {catalogue : List Nat} {formula : CNF Nat}
+    (tags : Nat → Atom)
+    (origins : ∀ c ∈ formula.clauses, ∃ o, legal n catalogue o ∧
+      normalize (rowOf n k o) = some (c.map (fun lit => (tags lit.1,lit.2))))
+    (proof : Array Std.Tactic.BVDecide.LRAT.IntAction)
+    (checked : Std.Tactic.BVDecide.LRAT.check proof formula = true)
+    {s : Nat → Bool} (free : Free s n) (enough : k ≤ count s 0 n) :
+    ∃ m ∈ catalogue, Contains s n m :=
+  cover_of_unsat tags origins (Std.Tactic.BVDecide.LRAT.check_sound proof formula checked) free enough
 
 #print axioms cover_of_lrat
 
