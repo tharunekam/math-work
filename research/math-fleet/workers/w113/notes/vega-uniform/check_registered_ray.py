@@ -150,6 +150,20 @@ def main(target='sharp-ray'):
                     shutil.copyfile(FORMAL / (name + '.olean'), out / (name + '.olean'))
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 errors[name] = {'diagnostic': str(exc)}
+        if target == 'original-minimum' and name == 'C00PrimitiveGuard' and name in passed:
+            item = request['explicit_witness']
+            src = SOURCE / item['source']
+            assert src.name == 'RayExplicitMinimum.lean' and native.sha(src) == item['sha256']
+            shutil.copyfile(src, FORMAL / src.name)
+            shutil.copyfile(src, out / src.name)
+            try:
+                info = native.compile_module(env, 'RayExplicitMinimum', item['theorems'])
+                shutil.copyfile(FORMAL / 'RayExplicitMinimum.olean', out / 'RayExplicitMinimum.olean')
+                native.record('explicit-original-half.json', {'module': info,
+                    'weight_denominator': 82, 'mass_numerator': 41, 'unordered_edge_numerator': 82,
+                    'parameter': '26/41', 'capacity_object_sha256': passed[name]['olean_sha256']})
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+                native.record('explicit-original-half-failure.json', {'diagnostic': str(exc)})
         native.record('modules.json', {'accepted': passed, 'errors': errors})
     if errors:
         raise RuntimeError('native diagnostics for ' + ', '.join(errors))
