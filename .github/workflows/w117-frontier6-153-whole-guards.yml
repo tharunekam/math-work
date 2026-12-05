@@ -1,0 +1,35 @@
+name: Replay direct original AP trees on 153 distinct historical Green17 guards
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['.github/workflows/w117-frontier6-153-whole-guards.yml']
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs
+      - name: Check every successful original signed root with two independent ordinal replays
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          root=research/math-fleet/audits/20261205-w117-frontier6
+          python3 "$root/full-kernel-partition/strongest/hitting/native-adaptive/portfolio-direct/run.py" "$root" "$SHARD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-original-replayed-whole-guards-${{ matrix.shard }}
+          path: proofs
