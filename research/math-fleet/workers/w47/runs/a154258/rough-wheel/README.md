@@ -1,0 +1,9 @@
+# Exact multiplicities of residuals coprime to the odd primorial through 19
+
+For an even input at least 867809064548559200, at least 339 distinct positive odd residuals from the height-10^18 shift catalogue have no prime factor through 19. For an odd input at least 912170351456155000, the corresponding exact lower bound is 357. Thus, for all sufficiently large inputs of the indicated parity, hundreds of distinct residuals simultaneously have least prime factor at least 23. These numbers can include primes or composites.
+
+The constants are optimal for this finite catalogue. They are attained at the explicit inputs 867809064551182500 and 912170351458504800, respectively, and recur with period 9699690. This does not preclude additional rough residuals from admissible shifts outside the catalogue. There are 1610 even-input shifts and 1624 odd-input shifts. Each full admissible shift is enumerated once regardless of duplicate index witnesses.
+
+For each divisor d of the squarefree wheel M = 3·5·7·11·13·17·19, form the histogram of shift residues mod d. For every input class r, inclusion–exclusion says its exact number of surviving residuals is the sum of these histograms at r mod d, with coefficient (−1) to the number of prime divisors of d. Direct array evaluation visits all 4,849,845 classes. The check also verifies the mean using the totient and independently recomputes the answer at each reported minimizing residue and at 128 pseudorandom test classes by direct integer gcd. The parity of the input is imposed by lifting the odd wheel residue modulo twice its period.
+
+The receipts give exact minima, maxima and minimizing class counts at each successive odd prime through 19. Run `python3 exact.py 0` or `python3 exact.py 1`, with NumPy available. [Even inputs](even.json) · [Odd inputs](odd.json)
