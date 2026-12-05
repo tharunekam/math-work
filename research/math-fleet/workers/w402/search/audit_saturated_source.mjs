@@ -52,10 +52,10 @@ function numericWords(source) {
   return Array.from({length:Math.ceil(words.length/32)},(_,k)=>words.slice(32*k,32*k+32));
 }
 
-export function auditLean(source) {
+export function auditLean(source, supplied = {}) {
   const required=(ok,why)=>{ if(!ok) throw Error(why); };
   const alpha="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  const banks=[];
+  const banks=supplied.banks ?? [];
   for (const match of source.matchAll(/private def bank(\d+) : Array String := #\[([^\]]*)\]/g)) {
     required(+match[1]===banks.length,"nonconsecutive data banks");
     const cells=[...match[2].matchAll(/"([A-Za-z0-9+/]+)"/g)].map(x=>x[1]);
@@ -80,11 +80,15 @@ export function auditLean(source) {
   required(conclusion, "missing certificate conclusion");
   const total=+conclusion[1], root=+conclusion[2];
   const rootNames=JSON.parse(source.match(/(?:near|near seed) db witness (\[[,\d]+\])/)[1]);
-  const automatic=source.includes("decodeAutomaticBits 21 i");
-  const rankless=automatic || source.includes("decodeRanklessBits 21 i") || source.includes("decodeRanklessCell 21 i (bases[k]?.getD 0) text");
+  const automatic=supplied.automatic ?? source.includes("decodeAutomaticBits 21 i");
+  const rankless=supplied.rankless || automatic || source.includes("decodeRanklessBits 21 i") || source.includes("decodeRanklessCell 21 i (bases[k]?.getD 0) text");
   required(rankless || source.includes("decodeSaturatedCell 21 i (bases[k]?.getD 0) text"),"unexpected checker call");
   required(banks.length===bases.length&&banks.flat().length===total,"cell count");
-  const rows=[], tally={}; const effort={neighborhood_list_pair_comparisons:0,neighborhood_mask_bit_tests:0,rank_range_candidates:0,rank_neighbor_candidates:0,rank_steps:0};
+  const rows=[], tally={};
+  let checkedPairs = 0, comparisons = 0, measure = null; const effort={neighborhood_list_pair_comparisons:0,neighborhood_mask_bit_tests:0,rank_range_candidates:0,rank_neighbor_candidates:0,rank_steps:0};
+  if (supplied.sharedLayers) Object.assign(effort, {
+    original_reachability_vertex_visits: 0, shared_reachability_vertex_visits: 0, reversed_path_nodes: 0,
+  });
   const add=k=>{tally[k]=(tally[k]||0)+1;};
   const nat=(x,lo,hi)=>Number.isInteger(x)&&lo<=x&&x<hi;
   const sequence=(x,n)=>Array.from({length:n},(_,i)=>i).filter(i=>(x>>i)&1);
@@ -94,7 +98,7 @@ export function auditLean(source) {
     if(identity) required(host.length===target.order,"identity order");
     required(labels.length===target.order&&labels[0]===0&&labels[1]===1,"marked image");
     required(new Set(labels).size===labels.length&&labels.every(v=>nat(v,0,host.length)),"injective image");
-    for(const [u,v] of target.edges) required((host[labels[u]]>>labels[v])&1,"subgraph edge");
+    for(const [u,v] of target.edges){ required((host[labels[u]]>>labels[v])&1,"subgraph edge"); if(measure)measure(labels[v],labels[u]); }
     if (limit === total) add("root_embedding");
     else add(identity ? "identity" : "embedding");
   }
@@ -148,7 +152,34 @@ export function auditLean(source) {
       }
       return [...used,finish];
     }
+    let sharedLayers = null;
+    function closeShared(pivot,last,length) {
+      if(last>=n || n<length || !old[last])return null;
+      effort.original_reachability_vertex_visits += (length-2)*n;
+      if(sharedLayers===null) {
+        const depth=n<16?6:14;
+        sharedLayers=[1<<pivot];
+        for(let k=1;k<=depth;k++){
+          let next=0;
+          for(let u=0;u<n;u++)if(u!==pivot && (old[u]&sharedLayers[k-1])) next|=1<<u;
+          sharedLayers.push(next);
+        }
+        effort.shared_reachability_vertex_visits += depth*n;
+      }
+      const path=[last];
+      function walk(u,left,seen){
+        effort.reversed_path_nodes++;
+        if(left===0)return Boolean((old[u]>>pivot)&1);
+        for(let m=old[u]&sharedLayers[left]&~seen;m;m&=m-1){const bit=m&-m,v=31-Math.clz32(bit);
+          if(v===pivot)continue;path.push(v);if(walk(v,left-1,seen|bit))return true;path.pop();
+        }
+        return false;
+      }
+      if(!walk(last,length-2,1<<last))return null;
+      return [pivot,...path.reverse()];
+    }
     function closeThrough(start,finish,length){
+      if(supplied.sharedLayers) return closeShared(start,finish,length);
       if (finish>=n || n<length || !old[finish]) return null;
       const layers=[1<<finish];
       for(let d=1;d<=length-2;d++) {
@@ -168,9 +199,12 @@ export function auditLean(source) {
       if (!find(start,length-2,1<<start)) return null;
       return [...path,finish];
     }
-    const validWalk=(host,path)=>path.every(x=>nat(x,0,host.length))&&path.slice(1).every((v,k)=>(host[path[k]]>>v)&1);
+    const index = supplied.countEdgeComparisons ? Array.from({length:n},()=>Array(n).fill(0)) : null;
+    if (index) edges.forEach(([u,v],k)=>{index[v][u]=k+1;});
+    const validWalk=(host,path)=>path.every(x=>nat(x,0,host.length))&&path.slice(1).every((v,k)=>{if(measure)measure(path[k],v);return (host[path[k]]>>v)&1;});
     for(let j=0;j<n+(n<21?1:0);j++) {
       if(j===p||seen.includes(j))continue;
+      if(index) measure=(u,v)=>{const len=edges.length+1,forward=index[u]?.[v]??0,reverse=index[v]?.[u]??0;let count;if(u===p&&v===j)count=1;else if(forward)count=1+forward;else if(v===p&&u===j)count=len+1;else if(reverse)count=len+1+reverse;else throw Error("absent measured edge");checkedPairs++;comparisons+=count;};
       const host=old.slice();
       if(j===n) host.push(0);
       host[p]|=1<<j;host[j]|=1<<p;
@@ -178,13 +212,13 @@ export function auditLean(source) {
       let forced=false;
       for(const [center,neighbors] of [[p,np],[j,nj]]) if(center<2&&neighbors.length>=3) {
         required(neighbors.slice(0,3).every(v=>(host[center]>>v)&1),"mark crowd");
-        add("degree_overflow");forced=true;break;
+        if(measure)neighbors.slice(0,3).forEach(v=>measure(center,v));add("degree_overflow");forced=true;break;
       }
       if(forced)continue;
       for(const [center,neighbors] of [[p,np],[j,nj]]) if(neighbors.length>=4&&neighbors[0]<2) {
         required((host[neighbors[0]]>>center)&1,"cubic center");
         required(neighbors.slice(0,4).every((v,k,a)=>(k===0||a[k-1]<v)&&((host[center]>>v)&1)),"cubic overflow");
-        add("full_neighbor");forced=true;break;
+        if(measure){measure(neighbors[0],center);neighbors.slice(0,4).forEach(v=>measure(center,v));}add("full_neighbor");forced=true;break;
       }
       if(forced)continue;
       let ring=null;
@@ -232,8 +266,8 @@ export function auditLean(source) {
     let label=d;
     for(let i=0;i<=d;i++){if(i===0||!(ear&(1<<(i-1)))){label++;start.push(0);}connect(path[i],label);}
   }
-  verifyCopy(start,rootNames,root,total,false);
-  return {distance:d,ear_mask:ear,rows:total,root,effort,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
+  measure=null;verifyCopy(start,rootNames,root,total,false);
+  return {distance:d,ear_mask:ear,rows:total,root,...(supplied.countEdgeComparisons?{checkedPairs,comparisons}:{}),effort,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
