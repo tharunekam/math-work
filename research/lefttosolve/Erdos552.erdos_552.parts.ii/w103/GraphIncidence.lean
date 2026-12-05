@@ -18,10 +18,10 @@ def incidence : Gadget V (Port G) (Dummy spare) where
   atPort := fun p => p.val.1
   atDummy := Sigma.fst
   opposite := fun p => ⟨(p.val.2,p.val.1),p.property.symm⟩
-  involution := fun p => Subtype.ext (Prod.ext rfl rfl)
+  involution := fun _ => Subtype.ext (Prod.ext rfl rfl)
   external := fun p => p.property.ne'
 
-def represents : Represents (incidence G spare) G.Adj where
+theorem represents : Represents (incidence G spare) G.Adj where
   actual := fun p => p.property
   unique := fun _ _ e₁ e₂ => Subtype.ext (Prod.ext e₁ e₂)
 
@@ -38,7 +38,7 @@ for arbitrary complete enumerations. -/
 theorem count_subtype {A : Type} [Finite A] (xs : Enumeration A) (p : A → Prop) :
     num xs.elems p = Nat.card {x // p x} := by
   classical
-  letI := Fintype.ofFinite {x // p x}
+  let := Fintype.ofFinite {x // p x}
   let part := subtypeEnum xs p
   calc
     _ = part.elems.length := (selectLength xs.elems p).symm
@@ -63,7 +63,7 @@ def portFibre (v : V) : {p : Port G // p.val.1=v} ≃ G.neighborSet v where
     exact Prod.ext p.property.symm rfl
   right_inv _ := rfl
 
-def dummyFibre (v : V) : {q : Dummy spare // q.val.1=v} ≃ Fin (spare v) where
+def dummyFibre (v : V) : {q : Dummy spare // q.1=v} ≃ Fin (spare v) where
   toFun q := cast (congrArg (fun w=>Fin (spare w)) q.property) q.val.2
   invFun k := ⟨⟨v,k⟩,rfl⟩
   left_inv := by

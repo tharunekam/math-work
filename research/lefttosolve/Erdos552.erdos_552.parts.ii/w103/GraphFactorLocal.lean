@@ -49,7 +49,7 @@ theorem small_cut (G : SimpleGraph V) [DecidableRel G.Adj]
         simp only [Finset.card_empty,zero_add] at small
         omega
       obtain ⟨v,rfl⟩ := Finset.card_eq_one.mp card
-      simp only [Finset.sum_empty, Finset.sum_singleton, sdiff_bot, zero_add, G.card_neighborFinset_eq_degree]
+      simp only [Finset.sum_empty, Finset.sum_singleton, Finset.sdiff_empty, zero_add, G.card_neighborFinset_eq_degree]
       have := fu v
       have := lower v
       omega
