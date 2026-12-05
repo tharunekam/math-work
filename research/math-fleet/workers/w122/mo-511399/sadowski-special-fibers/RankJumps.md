@@ -1,0 +1,11 @@
+# Rank five on Sadowski's five-input family
+
+Take b = 12t + 7, c = 12t² + 19t + 8 and s² = 33t² + 46t + 17. At t = 9932 and s = 57059 the elliptic curve y² = (1+x)(1+bx)(1+cx) has rational Mordell–Weil rank exactly five. The generic rank on the conic base is three.
+
+Set A = bc, X = Ax and Y = Ay. The monic model is Y² = (X+b)(X+c)(X+A). The five rational points in rank-five-certificate.json lie on this equation. Together with the two indicated points of order two they have independent images modulo doubling. At the good primes 13, 23, 31 and 37 the square characters of the first two root differences give seven independent binary rows. The checker enumerates each finite group, verifies the common kernel is its doubling subgroup and checks additivity. This gives rank at least five. Full split two-descent bounds the rank above by five, using the real place, support of the three root differences and explicit local images at the recorded primes. Omitting any larger prime only enlarges the upper bound. The global images of the seven points span all 128 resulting classes.
+
+The five known positive inputs are 9932, 18704, 39729, 189881 and 222743219182025507229956. Signed generator combinations of total absolute coefficient at most 16, with all four torsion translates and identification under negation, gave the five inputs in 670275 finite evaluations. An independent generalized-Pell projection gives exactly these five throughout 1 ≤ x ≤ 10^1000, regardless of generator coefficients.
+
+The other ledgers give exact ranks or intervals on nearby Pell specializations from PARI/GP, the known rational representatives and necessary local integrality tests. At t = 9932 those tests leave 32 of the 64 positive classes. At t = 4 they leave four, each with a known integral representative. Local admissibility alone does not prove existence of an integral point.
+
+With Python 3 and SymPy, run python certify_jump.py for the upper and lower bounds and python project_fiber.py 9932 1000 for the finite projection. The point search and lattice reduction use PARI/GP 2.17 via PARI_GP or gp. Each fiber-SEED-INDEX-EFFORT JSON file records both the PARI rank interval and the explicit points returned. The original problem asks for six distinct positive inputs on one positive primitive triple and remains open in this packet.
