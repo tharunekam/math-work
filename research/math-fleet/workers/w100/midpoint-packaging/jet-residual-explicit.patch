@@ -1,0 +1,59 @@
+--- a/EuclideanMidpointRigidity/JetAlgebra.lean
++++ b/EuclideanMidpointRigidity/JetAlgebra.lean
+@@ -256,9 +256,53 @@
+ @[fun_prop] theorem continuous_approxResidualTail (c : Coeff) (J : E →L[ℝ] Coeff)
+     (H : Hessian) (h : E) :
+     Continuous (fun p : ℝ × ℝ ↦ approxResidualTail c J H h p.1 p.2) := by
+-  unfold approxResidualTail forceTail coefficientTail secondJet thirdJet fourthJet
+-    fourthDirichlet secondJetVelocity thirdJetVelocity fourthJetVelocity
+-  fun_prop
++  let D₁ (p : ℝ × ℝ) : E := (p.2 - 1 / 2) • h
++  let D₂ (p : ℝ × ℝ) : E := secondJet c h p.2
++  let D₃ (p : ℝ × ℝ) : E := thirdJet c J h p.2
++  let D₄ (p : ℝ × ℝ) : E := fourthJet c J H h p.2
++  have hD₁ : Continuous D₁ := by unfold D₁; fun_prop
++  have hD₂ : Continuous D₂ := by unfold D₂ secondJet; fun_prop
++  have hD₃ : Continuous D₃ := by unfold D₃ thirdJet; fun_prop
++  have hD₄ : Continuous D₄ := by unfold D₄ fourthJet fourthDirichlet; fun_prop
++  let V₂ (p : ℝ × ℝ) : E := secondJetVelocity c h p.2
++  let V₃ (p : ℝ × ℝ) : E := thirdJetVelocity c J h p.2
++  let V₄ (p : ℝ × ℝ) : E := fourthJetVelocity c J H h p.2
++  have hV₂ : Continuous V₂ := by unfold V₂ secondJetVelocity; fun_prop
++  have hV₃ : Continuous V₃ := by unfold V₃ thirdJetVelocity; fun_prop
++  have hV₄ : Continuous V₄ := by unfold V₄ fourthJetVelocity; fun_prop
++  have hε : Continuous (fun p : ℝ × ℝ ↦ p.1) := continuous_fst
++  have hH {f g : ℝ × ℝ → E} (hf : Continuous f) (hg : Continuous g) :
++      Continuous (fun p ↦ H (f p) (g p)) := (H.continuous.comp hf).clm_apply hg
++  let D (p : ℝ × ℝ) : E := D₂ p + p.1 • D₃ p + p.1 ^ 2 • D₄ p
++  have hD : Continuous D := (hD₂.add (hε.smul hD₃)).add ((hε.pow 2).smul hD₄)
++  let C₁ (p : ℝ × ℝ) : Coeff := J (D₁ p)
++  let C₂ (p : ℝ × ℝ) : Coeff := J (D₂ p) + (1 / 2 : ℝ) • H (D₁ p) (D₁ p)
++  let C₃ (p : ℝ × ℝ) : Coeff := coefficientTail J H (D₁ p) (D₂ p) (D₃ p) (D₄ p) p.1
++  have hC₁ : Continuous C₁ := J.continuous.comp hD₁
++  have hC₂ : Continuous C₂ :=
++    (J.continuous.comp hD₂).add ((hH hD₁ hD₁).const_smul (1 / 2 : ℝ))
++  have hhalf : Continuous (fun p : ℝ × ℝ ↦ p.1 / 2) := by fun_prop
++  have hC₃ : Continuous C₃ :=
++    ((J.continuous.comp (hD₃.add (hε.smul hD₄))).add
++      (((hH hD₁ hD).add (hH hD hD₁)).const_smul (1 / 2 : ℝ))).add
++      (hhalf.smul (hH hD hD))
++  let W₃ (p : ℝ × ℝ) : E := V₃ p + p.1 • V₄ p
++  let W₂ (p : ℝ × ℝ) : E := V₂ p + p.1 • W₃ p
++  let U (p : ℝ × ℝ) : E := h + p.1 • W₂ p
++  have hW₃ : Continuous W₃ := hV₃.add (hε.smul hV₄)
++  have hW₂ : Continuous W₂ := hV₂.add (hε.smul hW₃)
++  have hh : Continuous (fun _ : ℝ × ℝ ↦ h) := continuous_const
++  have hc : Continuous (fun _ : ℝ × ℝ ↦ c) := continuous_const
++  have hU : Continuous U := hh.add (hε.smul hW₂)
++  have a₁ := (continuous_K_family hc hh hV₄).const_smul (2 : ℕ)
++  have a₂ := (continuous_K_family hc hV₂ hW₃).const_smul (2 : ℕ)
++  have a₃ := hε.smul (continuous_K_family hc hW₃ hW₃)
++  have a₄ := (continuous_K_family hC₁ hh hW₃).const_smul (2 : ℕ)
++  have a₅ := continuous_K_family hC₁ hW₂ hW₂
++  have a₆ := (continuous_K_family hC₂ hh hW₂).const_smul (2 : ℕ)
++  have a₇ := hε.smul (continuous_K_family hC₂ hW₂ hW₂)
++  have a₈ := continuous_K_family hC₃ hU hU
++  exact ((((((a₁.add a₂).add a₃).add a₄).add a₅).add a₆).add a₇).add a₈
+ 
+ /-- Uniform estimates on the compact parameter rectangle. The displacement and
+ velocity bounds include their explicit first-order small parameter. -/
