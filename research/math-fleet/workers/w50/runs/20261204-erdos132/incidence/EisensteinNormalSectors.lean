@@ -197,7 +197,50 @@ theorem projection_agrees (p q : Site) (hp : regular p) (hq : regular q)
       rw [jj,projection_period,projection_period]
       omega
 
+instance (p : Site) : Decidable (regular p) := by
+  unfold regular
+  infer_instance
+
+theorem normals_regular (i : Nat) (hi : i<12) : regular (normal i) := by
+  have all : (List.range 12).all (fun j => decide (regular (normal j)))=true := by decide
+  exact of_decide_eq_true ((List.all_eq_true.mp all) i (List.mem_range.mpr hi))
+
+theorem strict_sign_preserved (p : Site) (j : Nat) (ne : digitProjection p j≠0) :
+    0<digitProjection p j ↔ 0<digitProjection (perturb p) j := by
+  induction j using Nat.strongRecOn with
+  | ind j ih =>
+    by_cases small : j<6
+    · have nz : form j p≠0 := by
+        intro eq
+        apply ne
+        simp [projection_form p j small,eq]
+      have signs := agrees_with_regular_perturb p j small nz
+      rw [projection_form p j small,projection_form (perturb p) j small]
+      rcases six_cases small with h|h|h|h|h|h <;> subst j <;> simp [weight] <;> omega
+    · have jj : j=(j-6)+6 := by omega
+      have old_ne : digitProjection p (j-6)≠0 := by
+        intro z
+        apply ne
+        rw [jj,projection_period,z]
+        rfl
+      have old := ih (j-6) (by omega) old_ne
+      have regularized := digit_nonzero_of_regular (perturb p) (perturb_regular p) (j-6)
+      rw [jj,projection_period,projection_period]
+      omega
+
+/-- A single explicit sector normal preserves every nonzero digit projection,
+even when the original normal is on one of the six walls. -/
+theorem representative (p : Site) :
+    ∃ i : Nat, i<12 ∧ ∀ j : Nat, digitProjection p j≠0 →
+      (0<digitProjection p j ↔ 0<digitProjection (normal i) j) := by
+  obtain ⟨i,hi,sg⟩ := exhausts (perturb p) (perturb_regular p)
+  refine ⟨i,hi,?_⟩
+  intro j nz
+  exact (strict_sign_preserved p j nz).trans
+    (projection_agrees _ _ (perturb_regular p) (normals_regular i hi) sg j)
+
 end Erdos132.EisensteinNormalSectors
 
 #print axioms Erdos132.EisensteinNormalSectors.exhausts
 #print axioms Erdos132.EisensteinNormalSectors.projection_agrees
+#print axioms Erdos132.EisensteinNormalSectors.representative
