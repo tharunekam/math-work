@@ -43,6 +43,8 @@ BATCH_REF = re.compile(r"oma/batch-[A-Za-z0-9-]{1,80}")
 LABEL = "com.tharunekam.math-work-publisher"
 INTERVAL = 1800
 CHECKS_PER_RUN = 6
+CATALOG_STATUS_READERS = {"tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+                          "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61"}
 SOURCE_DIRECTORIES = ("proofs", "reductions", "statements")
 SITE_CONSENT = ("I publish these files under the Apache License 2.0, as when opening a pull request to "
                 "lefttosolve2/open-math-agents (consent v1)")
@@ -843,6 +845,20 @@ def prepare_batch(oma, base, accepted, state_dir):
                                for path, row in accepted.items() if row["worker"]}}
 
 
+def catalog_with_checked_statuses(oma, revision, checked_ids):
+    catalog = repo_json(oma, revision, "data/catalog.json")
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("problems"), list):
+        raise ValueError("invalid upstream problem catalog")
+    for row in catalog["problems"]:
+        if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+            raise ValueError("invalid upstream catalog row")
+        status = row.get("erdosState")
+        if row["id"] not in checked_ids and isinstance(status, str) and status in {
+                "open (Lean)", "proved (Lean)", "disproved (Lean)", "solved (Lean)"}:
+            row["erdosState"] = status.removesuffix(" (Lean)")
+    return json.dumps(catalog, sort_keys=True, separators=(",", ":"))
+
+
 def check_batch_inputs(oma, upstream, batch):
     # Preserve the checked definitions and tool inputs while retrying a batch.
     proof_inputs = {"tools/check.sh", "tools/lint.py", "tools/oma_stage.lean",
@@ -855,7 +871,18 @@ def check_batch_inputs(oma, upstream, batch):
         root = re.split(r"\.R[0-9]+(?=\.|$)", target, maxsplit=1)[0]
         proof_inputs.add(f"statements/{root}.lean")
     changed = git_text(oma, "diff", "--name-only", batch["base"], upstream, "--", *sorted(proof_inputs))
-    return not changed
+    if changed != "data/catalog.json" or not batch.get("verified_fork"):
+        return not changed
+    # These stock readers use the formal-conjectures pin and classify the target
+    # by the leading status word. Keep the original full-blob check for other versions.
+    if tree(oma, upstream, sorted(CATALOG_STATUS_READERS)) != CATALOG_STATUS_READERS:
+        return False
+    checked_ids = set()
+    for path in batch["files"]:
+        parts = Path(path).stem.split(".")
+        checked_ids.update(".".join(parts[:end]) for end in range(1, len(parts) + 1))
+    return (catalog_with_checked_statuses(oma, batch["base"], checked_ids)
+            == catalog_with_checked_statuses(oma, upstream, checked_ids))
 
 
 def create_pr(batch):
