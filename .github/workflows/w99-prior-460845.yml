@@ -1,0 +1,105 @@
+name: W99 prior theorem at next-37 cut 460845
+on:
+  push:
+    branches: [research/math-fleet/w99]
+    paths:
+      - '.github/workflows/w99-prior-460845.yml'
+      - 'research/math-fleet/workers/w99/prior-transition-460845/EarlyComplete.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w99/prior-transition-460845
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: d78bcb588ac3eb4057842895bf2e347c967c414e
+          path: merged
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Stage the three merged reductions and their compiled dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          mkdir -p "$results" OMAReductions
+          lean --version | tee "$results/lean-version.txt"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$results/lean-version.txt"
+          git rev-parse HEAD > "$results/formal-pin.txt"
+          git -C ../merged rev-parse HEAD > "$results/merged-pin.txt"
+          for name in Erdos1052.erdos_1052.R1 Erdos1052.erdos_1052.R1.H2.R1 Erdos1052.erdos_1052.R1.H2.R1.H1.R1; do
+            cp "../merged/reductions/$name.lean" "OMAReductions/R_${name//./_}.lean"
+          done
+          sha256sum OMAReductions/*.lean | tee "$results/reduction-sha256.txt"
+          cat >> lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          lake exe cache get
+          lake build OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 2>&1 | tee "$results/dependencies.log"
+      - name: Check historical certificate followed by canonical frontier discharge
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w99/prior-transition-460845/EarlyComplete.lean"
+          cp "$src" "$results/CompleteWithParity.lean"
+          cat >> "$results/CompleteWithParity.lean" <<'LEAN'
+          namespace W99.Prior460845
+          
+          /-- The parity hypothesis in the canonical next-11 statement is given modulo two. -/
+          theorem close_of_mod {m : ℕ} {P : Finset ℕ} {Y : List ℕ} (C : SevenHigh.Ctx P m)
+              (hodd : m % 2 = 1) (s : SevenHigh.St P cutX Y 62) : False :=
+            close C (Nat.odd_iff.mpr hodd) s
+          
+          #print axioms close_of_mod
+          end W99.Prior460845
+          LEAN
+          sha256sum "$src" "$results/CompleteWithParity.lean" > "$results/source-sha256.txt"
+          set +e
+          timeout 2700 lake env lean -j1 "$results/CompleteWithParity.lean" > "$results/stdout.txt" 2> "$results/stderr.txt"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$results/exit.txt"
+          cat "$results/stdout.txt" "$results/stderr.txt"
+          test "$rc" -eq 0
+          grep -F "'W99.Prior460845.close' depends on axioms:" "$results/stdout.txt"
+          grep -F "'W99.Prior460845.close_of_mod' depends on axioms:" "$results/stdout.txt"
+          if grep -F 'sorryAx' "$results/stdout.txt"; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w99-prior-460845
+          path: results/
+          if-no-files-found: warn
