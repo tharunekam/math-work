@@ -1,44 +1,51 @@
-import Std
-
-/-! A four-block certificate for five red points in every valid 73-cell interval. -/
+import Flat73Part0
+import Flat73Part1
+import Flat73Part2
+import Flat73Part3
+import Flat73Part4
+import Flat73Part5
+import Flat73Part6
+import Flat73Part7
+import Flat73Part8
+import Flat73Part9
+import Flat73Part10
+import Flat73Part11
+import Flat73Part12
+import Flat73Part13
+import Flat73Part14
+import Flat73Part15
+import Flat73Part16
 
 namespace Green17FourBlocks
+open Green17Packed
 
-def rows : List (Nat × Nat) :=
-  [(8, 4), (6, 4), (39, 2), (5, 2), (23, 3), (24, 3), (22, 3), (17, 2), (18, 2), (40, 2), (28, 1), (11, 1), (1, 4), (3, 4), (45, 1), (56, 1), (15, 1), (32, 1)]
+private theorem lookup (x : Fin 17) : all17 (fun b => all17 (eqAt x.val b)) = true :=
+  enumerate (p := fun k => all17 (fun b => all17 (eqAt k b)) = true)
+    coords0 coords1 coords2 coords3 coords4 coords5 coords6 coords7 coords8 coords9 coords10 coords11 coords12 coords13 coords14 coords15 coords16 x
 
-def misses (a d x : Nat) : Bool :=
-  decide (x < a ∨ a + 16*d < x ∨ x % d ≠ a % d)
+private theorem imp {p q : Bool} (h : ((!p) || q) = true) (hp : p = true) : q = true := by
+  subst p; exact h
 
-def hasTriple (x y z w : Nat) : Bool :=
-  decide (x+z = 2*y ∨ x+w = 2*y ∨ x+w = 2*z ∨ y+w = 2*z)
+theorem certified (x y z w : Fin 17) : good x.val y.val z.val w.val = true := by
+  have cert := all17_spec _ (all17_spec _ (lookup x) y) z
+  unfold good
+  rw [Bool.or_eq_true]
+  rcases alternatives boxes x y z w (of_decide_eq_true cert) with tri | row
+  · exact Or.inl (decide_eq_true (triple_sound x y z w tri))
+  · right
+    obtain ⟨t, ht, hx, hy, hz, hw⟩ := row
+    change t ∈ entries.map Prod.fst at ht
+    obtain ⟨v,hv,eqn⟩ := List.mem_map.mp ht
+    subst t
+    obtain ⟨member, ok⟩ := entries_checked v hv
+    have goodAt (j : Fin 17) := all17_spec _ ok j
+    simp only [Bool.and_eq_true] at goodAt
+    apply List.any_eq_true.mpr
+    refine ⟨v.2, member, ?_⟩
+    simp only [Bool.and_eq_true]
+    exact ⟨⟨⟨imp (goodAt x).1.1.1 hx, imp (goodAt y).1.1.2 hy⟩,
+      imp (goodAt z).1.2 hz⟩, imp (goodAt w).2 hw⟩
 
-def good (x b c e : Nat) : Bool :=
-  let y := 17 + b
-  let z := 34 + c
-  let w := 51 + e
-  hasTriple x y z w ||
-    rows.any (fun h => misses h.1 h.2 x && misses h.1 h.2 y &&
-      misses h.1 h.2 z && misses h.1 h.2 w)
-
-private def all17 (f : Nat → Bool) : Bool := (List.range 17).all f
-
-private theorem all17_spec (f : Nat → Bool) (h : all17 f = true)
-    (i : Fin 17) : f i.val = true :=
-  (List.all_eq_true.mp h) i.val (List.mem_range.mpr i.isLt)
-
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-
-private theorem table_ok :
-    all17 (fun x => all17 (fun y => all17 (fun z => all17 (good x y z)))) = true := by
-  decide +kernel
-
-theorem certified (x y z w : Fin 17) : good x.val y.val z.val w.val = true :=
-  all17_spec _ (all17_spec _ (all17_spec _ (all17_spec _ table_ok x) y) z) w
-
-theorem rows_valid : ∀ q ∈ rows, 0 < q.2 ∧ q.1 + 16*q.2 < 73 := by
-  decide +kernel
-
+theorem rows_valid : ∀ q ∈ rows, 0 < q.2 ∧ q.1 + 16*q.2 < 73 := by decide +kernel
 #print axioms certified
 end Green17FourBlocks

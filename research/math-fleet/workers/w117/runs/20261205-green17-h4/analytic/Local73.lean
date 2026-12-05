@@ -10,13 +10,13 @@ open Green17Dyadic
 def localRed (r : Fin 278 → Bool) (s n : Nat) :=
   (redPoints r).filter (fun i => s ≤ i.val ∧ i.val < s+n)
 
-private theorem hits (r : Fin 278 → Bool) (hb : BlueFree r) (a d : Nat)
+theorem hits (r : Fin 278 → Bool) (hb : BlueFree r) (a d : Nat)
     (pos : 0 < d) (lim : a + 16*d < 278) :
     ∃ j : Fin 17, r (Fin.ofNat 278 (a+j.val*d)) = true := by
   by_contra! hn
   exact hb ⟨a, by omega⟩ ⟨d, by omega⟩ pos lim hn
 
-private theorem noTriple (r : Fin 278 → Bool) (hr : RedFree r) (s x y z : Nat)
+theorem noTriple (r : Fin 278 → Bool) (hr : RedFree r) (s x y z : Nat)
     (hxy : x < y) (lim : s+z < 278)
     (hx : r (Fin.ofNat 278 (s+x)) = true) (hy : r (Fin.ofNat 278 (s+y)) = true)
     (hz : r (Fin.ofNat 278 (s+z)) = true) :
@@ -32,7 +32,7 @@ private theorem noTriple (r : Fin 278 → Bool) (hr : RedFree r) (s x y z : Nat)
   · change r (Fin.ofNat 278 (s+x+2*(y-x))) = true
     rwa [both]
 
-private theorem misses_ne (a d x : Nat) (h : misses a d x = true)
+theorem misses_ne (a d x : Nat) (h : misses a d x = true)
     (j : Fin 17) : a+j.val*d ≠ x := by
   intro eqn
   subst x
@@ -64,7 +64,8 @@ theorem five_in_73 (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree r)
   change (hasTriple x.val y z w || rows.any (fun q =>
     misses q.1 q.2 x.val && misses q.1 q.2 y && misses q.1 q.2 z &&
       misses q.1 q.2 w)) = true at check
-  rcases Bool.or_eq_true.mp check with hp | hit
+  rw [Bool.or_eq_true] at check
+  rcases check with hp | hit
   · simp only [hasTriple, decide_eq_true_eq] at hp
     have no := noTriple r hr s
     exact False.elim (hp.elim (no x.val y z hxy (by omega) hx hy hz)
@@ -114,7 +115,7 @@ theorem five_in_73 (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree r)
       omega)
   simpa using card
 
-private theorem append_card (r : Fin 278 → Bool) (s m n : Nat) :
+theorem append_card (r : Fin 278 → Bool) (s m n : Nat) :
     (localRed r s m).card + (localRed r (s+m) n).card ≤ (localRed r s (m+n)).card := by
   have dis : Disjoint (localRed r s m) (localRed r (s+m) n) := by
     apply Finset.disjoint_left.mpr
@@ -127,7 +128,7 @@ private theorem append_card (r : Fin 278 → Bool) (s m n : Nat) :
   simp only [Finset.mem_union, localRed, Finset.mem_filter] at hi ⊢
   rcases hi with ⟨red,h⟩ | ⟨red,h⟩ <;> exact ⟨red, by omega, by omega⟩
 
-private theorem one_in_17 (r : Fin 278 → Bool) (hb : BlueFree r) (s : Nat)
+theorem one_in_17 (r : Fin 278 → Bool) (hb : BlueFree r) (s : Nat)
     (lim : s+17 ≤ 278) : 1 ≤ (localRed r s 17).card := by
   obtain ⟨j,hj⟩ := hits r hb s 1 (by decide) (by omega)
   apply Finset.card_pos.mpr

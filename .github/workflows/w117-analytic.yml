@@ -77,20 +77,32 @@ jobs:
           lean -o OMAReductions/R_Green14_W_3_17_R1_H1_R1.olean OMAReductions/R_Green14_W_3_17_R1_H1_R1.lean
           /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -o H4Density.olean H4Density.lean 2>&1 | tee "$basedir/results/bridge.log"
           sha256sum Dyadic.lean Dyadic.olean H4Density.lean H4Density.olean | tee "$basedir/results/hashes.txt"
-      - name: Verify the 73-cell local red-count certificate
+      - name: Check both finite progression certificates and their red counts
         if: ${{ !cancelled() }}
         shell: bash
         run: |
-          set -eu -o pipefail
+          set -euo pipefail
           basedir="$PWD"
+          code="$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic"
           cd formal
           export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH):$PWD"
-          cp "$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/FourBlocks.lean" .
-          cp "$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/Local73.lean" .
-          python3 -I "$basedir/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/check_rows.py" | tee "$basedir/results/cover-enumeration.txt"
-          /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -o FourBlocks.olean FourBlocks.lean 2>&1 | tee "$basedir/results/four-blocks.log"
-          /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -o Local73.olean Local73.lean 2>&1 | tee "$basedir/results/local-73.log"
-          sha256sum FourBlocks.lean FourBlocks.olean Local73.lean Local73.olean | tee -a "$basedir/results/hashes.txt"
+          cp "$code"/{PackedCover,Flat73Base,FourBlocks,Flat85Base,TwoRows,Local73,Local85}.lean .
+          python3 -I "$code/generate_coords.py"
+          python3 -I "$code/check_rows.py" | tee "$basedir/results/cover-73.txt"
+          python3 -I "$code/check_two_rows.py" | tee "$basedir/results/cover-85.txt"
+          check() {
+            label="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$label.olean" "$label.lean" 2>&1 | tee "$basedir/results/$label.log"
+            sha256sum "$label.lean" "$label.olean" >> "$basedir/results/certificate-hashes.txt"
+          }
+          check PackedCover
+          for size in 73 85; do
+            check "Flat${size}Base"
+            for first in $(seq 0 16); do check "Flat${size}Part${first}"; done
+            if [[ "$size" == 73 ]]; then check FourBlocks; else check TwoRows; fi
+          done
+          check Local73
+          check Local85
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
