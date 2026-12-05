@@ -1,6 +1,7 @@
 prelude
 import Init.Data.Bool
 import Init.Data.BitVec
+import Init.Data.List
 
 namespace W163.RectangleFlatness
 
@@ -27,17 +28,24 @@ theorem commute_steps (a b c d : Bool) (h : quad a b c d = false) :
 
 /-- Explicit witness that globally flat directions need not be span-closed. -/
 def edge (x y : BitVec 3) : Bool :=
-  (x ^^^ y == 3) && (x.toNat >= 4) && (y.toNat >= 4)
+  (x ^^^ y == 3) && decide (4 ≤ x.toNat) && decide (4 ≤ y.toNat)
 
 def rect (x u v : BitVec 3) : Bool :=
   quad (edge x (x ^^^ u)) (edge (x ^^^ u) (x ^^^ u ^^^ v))
     (edge (x ^^^ u ^^^ v) (x ^^^ v)) (edge (x ^^^ v) x)
+
+def flatCheck (u : BitVec 3) : Bool :=
+  (List.range 8).all fun x =>
+    (List.range 8).all fun v => !(rect (BitVec.ofNat 3 x) u (BitVec.ofNat 3 v))
+
+theorem first_two_flat : flatCheck 1 = true ∧ flatCheck 2 = true := by decide
 
 theorem nonclosure_witness : rect 0 3 4 = true := by decide
 
 #print axioms switch_quad
 #print axioms normalized_rect
 #print axioms commute_steps
+#print axioms first_two_flat
 #print axioms nonclosure_witness
 
 end W163.RectangleFlatness
