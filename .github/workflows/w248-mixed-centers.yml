@@ -1,0 +1,58 @@
+name: W248 mixed central maxima inside full Cayley layers
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths: ['.github/workflows/w248-mixed-centers.yml']
+permissions: {contents: read}
+jobs:
+  survey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        moduli: ['280 552 744 840', '984 1176 1320', '1365 1512 1560']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fb1fc18c602d84f7bff16e2734eb296fda975161
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w248/enumeration
+      - name: Measure exact central distances and original spheres
+        shell: bash
+        env:
+          MODULI: ${{ matrix.moduli }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          src=research/math-fleet/workers/w248/enumeration/mixed_central_scalars.cpp
+          g++ -std=c++17 -O3 -Werror -Wall -Wextra "$src" -o "$RUNNER_TEMP/scalars"
+          git rev-parse HEAD | tee results/source-commit
+          sha256sum "$src" | tee results/source.sha256
+          g++ --version | head -1 | tee results/compiler
+          for n in $MODULI; do
+            rc=0
+            "$RUNNER_TEMP/scalars" "$n" > "results/$n.json" || rc=$?
+            if test "$rc" -ne 0 && test "$rc" -ne 2; then exit "$rc"; fi
+            python - "$n" <<'PY'
+          import hashlib,json,pathlib,sys
+          n=int(sys.argv[1]); path=pathlib.Path('results')/(str(n)+'.json');d=json.loads(path.read_bytes())
+          assert sum(d['layers'])==2*sum(d['quotient_layers'])==d['size']
+          roots={u for u in range(2,(n+1)//2) if u*u%n==1}
+          actual={x['u'] for x in d['mixed_scalars']}
+          assert roots==actual
+          for row in d['mixed_scalars']:
+              u=row['u'];m=n*n;r=(u+pow(u,-1,m))%m
+              assert row['trace_residue_mod_n_squared']==r and row['min_absolute_trace']==min(r,m-r)
+              assert 0<row['quotient_distance']<len(d['quotient_layers'])
+          print('W248_MIXED_CENTRAL_ROW',n,hashlib.sha256(path.read_bytes()).hexdigest(),json.dumps(d,separators=(',',':')))
+          PY
+            if test "$rc" -eq 2; then echo "COUNTEREXAMPLE CANDIDATE $n"; exit 2; fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-mixed-${{ strategy.job-index }}-${{ github.sha }}
+          path: results/
+          retention-days: 30
