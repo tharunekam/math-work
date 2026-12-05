@@ -1,0 +1,31 @@
+# Exact half-size nongap intersections at the finite cubic scale
+
+For every odd m not divisible by 3, let q=2^m. There is a set A of q positive ordinary integers contained in an interval of length O(q³) with an absolute constant, such that A is B₃, 1∉A−A, and the number r(1) of pairs of labels in 2A exactly one apart is q/2−1. Every such pair has its lower label equal to 2a for one original vertex a and its upper label equal to the sum of two distinct vertices. Consequently exactly q(q/2−1) pairs of labels in 3A one apart share a vertex, by SharpUncoloredTripleShift.md. This meets the leading constant 1/2 at the critical finite cubic diameter, at an actual integer shift fixed across all examples. The unrestricted finite diameter leading bound 2/3 is larger.
+
+## The binary Bose records
+
+Fix θ∈F₈ with θ³+θ²+1=0; it has multiplicative order seven. For F=F_q and E=F_(q³) its polynomial stays irreducible since 3 does not divide m. Choose a generator of E* and let e_x∈Z/Q, Q=q³−1, be the discrete logarithm of θ+x for x∈F. This is a cyclic B₃ set: equality of products of three linear factors at θ subtracts two monic degree-three polynomials, giving a polynomial of degree ≤2 vanishing at θ. The factors and multiplicities match.
+
+For negative pair {a,d}, multiplication by θ sends (θ+a)(θ+d) to θ² times the leading coefficient 1+a+d, plus lower terms, by the minimal polynomial. To be a monic quadratic at θ it must have a=d. At that double, the resulting positive pair factors
+
+    θ(θ+a)² = θ²+a²θ+1.
+
+For a=0 the output is the repeated root b=c=1. For each nonzero a it splits in F precisely when Tr_(F/F₂)(1/a⁴)=Tr(1/a)=0. There are q/2−1 such nonzero a, each giving distinct nonzero roots b,c with bc=1 and b+c=a². Conversely every b≠0,1 is a child in exactly one such pair, with c=1/b and parent f(b)=sqrt(b+1/b). No child equals its parent: θ cannot equal (θ+x)/(θ+y), as this would yield a nonzero monic quadratic vanishing at θ.
+
+## Why the actual parent graph has bounded depth
+
+Extend f to the projective line by f(0)=f(∞)=∞. Every vertex enters a cycle after at most two steps when m is odd. A short proof uses the ordinary elliptic curve C: y²+xy=x³+1 over F₂, writing the point at infinity with x=∞. For x≠0 the doubling formula gives x(2P)=(x+1/x)². Indeed the tangent slope λ=x+y/x has doubled abscissa λ²+λ=x²+1/x² using the curve equation. The x=0 point is the unique nonidentity point of order two. Order-four points have x=1 by the same doubling formula. An order-eight point must have x²+x+1=0, so cannot have x in an odd-degree extension of F₂.
+
+Every x∈F lifts to a point P over F_(q²). Frobenius to the q-th power fixes or negates P because it fixes x and the two points over x are opposites. The abscissa of every integer multiple of P also belongs to F. If the order of P were divisible by eight, an order-eight multiple would contradict the preceding paragraph. Four times P thus has odd order. On the odd-order subgroup of C(F_(q²)), doubling and the inverse absolute Frobenius automorphism are commuting permutations. The map on abscissas induced by inverse Frobenius squared followed by doubling is f, including the special points. Hence f²(x), as the abscissa of an odd-order point, is periodic.
+
+In the graph of the q/2−1 distinct-child records, orient edges parent→child. Each child has at most one parent. To pass from the projective graph to this graph, remove ∞ and the edges of the chain 1→0→∞ in the child-to-parent orientation. Neither 0 nor 1 is periodic in the full graph. Every remaining component is a rooted tree or is a cycle with outward trees, and all vertices in those trees are at distance at most two from their root or cycle. Every cycle parent has exactly one cycle child, because a cycle child already has a unique parent, and the other child belongs to an outward tree.
+
+## Integer lifts preserving every distinct-child record
+
+Use the following elementary lift twice. Suppose residues v_x modulo M obey v_b+v_c−2v_a=s modulo M for every retained parent a with children b,c, where s∈{0,1}. Choose canonical representatives [0,M) for cycle vertices and for each root. At a cycle parent the unique off-cycle child is forced to be 2v_a+s minus the chosen representative of the cycle child. Its absolute value is ≤2M+1. In each outward tree, once a parent is lifted, choose a representative of one child within M/2 of the parent; define the other as 2v_a+s minus the first. Both have the required residues. The depth bound gives lifts with absolute values ≤4(M+1) everywhere. All row equations now hold literally over the integers.
+
+Set n=Q/7 and write the logarithm of θ as nk modulo Q for a unit k modulo seven. First take the residues e_x modulo n and use s=0 to obtain lifts L_x with |L_x|≤4(n+1). For each x, the residue t_x=k^(−1)(e_x−L_x)/n modulo 7 is well-defined. Because every retained row now has exactly zero L-difference, the t residues have row difference 1 modulo 7. Apply the lift with M=7 and s=1 to get integer T_x with |T_x|≤32. This method needs no coprimality of 7 and n.
+
+Use X_x=T_x+256 L_x, then a common translation to make all sites positive. If two sums of three sites are equal, the T-sum difference of absolute value ≤192 is a multiple of 256 and must be zero. The L-sums agree too. Since e_x≡L_x+nk T_x modulo Q, cyclic B₃ recovers the same vertices. An ordinary one-unit pair-sum difference similarly forces T-difference 1 and L-difference 0. It must be a cyclic record at θ. All q/2−1 retained rows occur, while the unique double-to-double residue record can never give an odd ordinary difference. A one-unit single-site gap would express θ as a ratio of two distinct Bose vertices, already excluded. The diameter is ≤64+2048(n+1)=O(q³).
+
+The validator constructs the fields and ordinary integer lifts from scratch for q=2,32,128. It checks every triple, the absence of single gap 1, and the exact one-shift count; for q=128 it checks 357,760 triple labels, graph depth 2, and all 63 one-shift records. A related finite-field functional graph was studied by [Ugolini](https://arxiv.org/abs/1107.4565). The bounded-depth proof above is included for the Frobenius-twisted parent map used here. These are finite examples with a common count exponent; the construction does not provide compatible infinite prefixes or prove the Erdős theorem.
