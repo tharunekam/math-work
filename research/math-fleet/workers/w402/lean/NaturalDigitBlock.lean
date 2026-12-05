@@ -1,4 +1,4 @@
-import Init
+import Mathlib.Data.Nat.Basic
 
 namespace W402
 

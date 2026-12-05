@@ -20,6 +20,17 @@ on:
       - 'research/math-fleet/workers/w402/lean/LocalDegree.lean'
       - 'research/math-fleet/workers/w402/lean/BypassRing.lean'
       - 'research/math-fleet/workers/w402/lean/CompactLocal.lean'
+      - 'research/math-fleet/workers/w402/lean/NamedRingPlacement.lean'
+      - 'research/math-fleet/workers/w402/lean/NeighborLocal.lean'
+      - 'research/math-fleet/workers/w402/lean/RanklessLocal.lean'
+      - 'research/math-fleet/workers/w402/lean/AutomaticLocalActions.lean'
+      - 'research/math-fleet/workers/w402/lean/NaturalDigitBlock.lean'
+      - 'research/math-fleet/workers/w402/lean/SubsetRowFields.lean'
+      - 'research/math-fleet/workers/w402/lean/SubsetLocal.lean'
+      - 'research/math-fleet/workers/w402/lean/MaskAdjacency.lean'
+      - 'research/math-fleet/workers/w402/lean/SubsetColex.lean'
+      - 'research/math-fleet/workers/w402/lean/SharedClosingLayers.lean'
+      - 'research/math-fleet/workers/w402/lean/MaskPrevious.lean'
 permissions:
   contents: read
 jobs:
@@ -51,7 +62,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           source=evidence/research/math-fleet/workers/w402/lean
-          modules=(DegreeGrowth NamedSearch MarkedCopy SquareCounting CycleWitness RowCertificate ConnectedReduction DisconnectedReduction AdjacentLow BoundaryReduction PendantTriangle LowClassification SingleDefect NoDefects NearDefect MinimalTwo Geodesic DistanceBound GeodesicSeed Shortcuts GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 LongDistance EightDistances PathEars ExactGuards LocalDegree EarSeed EarCases2 MarkedRing PackedRows PackedRing PackedLocal CompactLocal NamedRingPlacement BridgeReduction CutSeparation BypassRing SaturatedLocal ReverseEars OrientedEars2 OrientedEars3 OrientedEars4 OrientedEars5 Ring5Arc2)
+          modules=(DegreeGrowth NamedSearch MarkedCopy SquareCounting CycleWitness RowCertificate ConnectedReduction DisconnectedReduction AdjacentLow BoundaryReduction PendantTriangle LowClassification SingleDefect NoDefects NearDefect MinimalTwo Geodesic DistanceBound GeodesicSeed Shortcuts GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 LongDistance EightDistances PathEars ExactGuards LocalDegree EarSeed EarCases2 MarkedRing PackedRows PackedRing PackedLocal CompactLocal NamedRingPlacement BridgeReduction CutSeparation BypassRing SaturatedLocal ReverseEars OrientedEars2 OrientedEars3 OrientedEars4 OrientedEars5 Ring5Arc2 NeighborLocal RanklessLocal AutomaticLocalActions NaturalDigitBlock SubsetRowFields SubsetLocal MaskAdjacency SubsetColex SharedClosingLayers MaskPrevious)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
@@ -110,6 +121,9 @@ jobs:
           audit CutSeparation separated_marks_reduce
           audit NamedRingPlacement named_ring_placement cycle_of_successors dyadic_or_named_ring
           audit BypassRing bypass_common_neighbor common_neighbor_dyadic_or_ring
+          audit MaskAdjacency mem_unpacked_edges edgeBit_unpacked augmentedMask_edges rowWith_mask
+          audit SubsetColex subsetWeight_eq_choose unrankGraph_eq_subsetAtRank
+          audit MaskPrevious edge_index_injective edge_subset_in_extension previous_valid_of_masks
           test "$errors" = 0
       - name: Preserve each command, source, and kernel result
         if: always()
