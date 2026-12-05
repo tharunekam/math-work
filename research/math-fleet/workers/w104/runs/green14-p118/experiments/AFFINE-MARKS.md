@@ -1,0 +1,5 @@
+# Constant-operation red-pair propagation
+
+Keep four integer bitmaps for each known red point a. Its bit indices are 218−a, 2a, and floor(a/2) in one of the even and odd maps. Inserting a red pivot p forces any third point of an arithmetic progression through a and p blue. A shifted mirror gives 2p−a. Shifting the doubled map gives 2a−p. Shifting the parity-matched compressed map by floor(p/2)+(p mod 2) gives (a+p)/2 exactly when a and p have matching parity. Clip to the 218-board and clear the pivot itself. Taking unions covers all previously marked red positions simultaneously.
+
+Both independent point-pair implementations checked all 47,524 ordered inputs. The Python replay then refuted every node in original residuals 1146 and 351 from the original pin sequence. The two full source traces are deterministically reconstructed by graph_trace.py. The standalone published JavaScript exports verifyPairs and verifyTrace. This is native search evidence. The earlier ExplicitWitness-kernel.json receipt proves a different, related row-checker theorem.
