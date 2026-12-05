@@ -1,0 +1,34 @@
+name: Read all actual files of related Erdős 687 PRs and validate canonical history coverage
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths: ['research/math-fleet/workers/w241/next-census/e687_related_pull_files.py','.github/workflows/w241-e687-related.yml']
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  paths:
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w241/next-census
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-open-nodes-1-41a74a5ce5816ba67f6e8d0a151e334d8da58f90
+          run-id: 47548478126
+          github-token: ${{ github.token }}
+          path: seed
+      - run: python3 research/math-fleet/workers/w241/next-census/e687_related_pull_files.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-e687-related-actual-${{ github.sha }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
