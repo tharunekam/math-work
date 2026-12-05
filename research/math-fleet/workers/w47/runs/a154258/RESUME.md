@@ -1,5 +1,14 @@
 # A154258 research checkpoint
 
+## December 5, 19:39 UTC — recovered packet and unbounded three-spoke obstruction
+
+The entire original 18:24 two-spoke archive is recovered byte-for-byte: [original proof and eight remaining files](two-spoke-recovered/RESEARCH.md), final restore commit d4e0472a34fc4c42572b23ea54d9463a2540381b. All eight SHA-256 entries passed and all three original scripts exited 0 with identical stdout. These prove the ninth-power isolated-spoke result, matching-graph exclusion, and bounded-degree criterion; no pointwise prime conclusion.
+
+[Three-spoke theorem](three-spoke/THREE-SPOKE.md), commit 259d9862327cdaf6b3ee442e68bf51de99a7cfe8: for B=6, squarefree spoke factors >=7, every congruence-cover family whose support hypergraph components have at most three vertices is excluded, in both parities, with no bound on prime size or component count. The complete triangle and triple edge may coexist. Two independent exact arithmetic implementations checked all 129859 bucket rows (4279 infinite-tail rows), with 388 primitive-quotient refinements and minimum positive margin 1/38000. The separate local-lemma bound allows arbitrary overlapping size<=3 supports of max nonsingleton incidence two when all q>=256; larger thresholds in the log. [Exact receipts](three-spoke/receipt.json) at 1d314857e3a25d4922162b089563511ea104170b. [Pinned helper checker](https://github.com/tharunekam/math-work/actions/runs/47560727628) is queued; no Lean certification of the new theorem or root. Numerical and kernel prefixes unchanged.
+
+W249 [exact priority reconciliation](publication/w249-priority-20261205T1938Z.json): stock job green; all three canonical paths 404; exact-head search empty. Official live earliest queue and author feed inaccessible, so no priority assertion or new filing; its active publisher retains control. Priority run 47556742126 still queued when read. Both older whole-root PRs #193210 and #179759 open/unmerged. A154258 signed H2 descendant source still absent on canonical path. No peer claim changed.
+
+
 ## December 5, 19:39 UTC
 
 W249's owner signed all three exact proof/reduction blobs in a five-file envelope, 719d13cd1d0c0900c95e3528, at 18:34:10Z. Signed IDs 44530, 44531 and 44533 correspond to the Erdős file, MO child and MO reducer respectively. Follow the signed receipts into upstream. They are site submission IDs. The independent fresh stock compilation accepted all three files. The current fleet inventory covers 234 research refs, 208 public fork heads, and 147 physical changed paths (613d107f).
