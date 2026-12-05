@@ -19,7 +19,7 @@ theorem backward_edge {L k b i j : Nat} (hL : 0<L) (hk : 0<k) (hb : 0<b)
     (0<backwardDistance (k*L+b) (i*L) (j*L) ∧
        backwardDistance (k*L+b) (i*L) (j*L)≤L) ↔
       i=j+1 ∨ (i=0 ∧ j=k) := by
-  by_cases hji : j≤i
+  by_cases hji : j ≤ i
   · have hmul := Nat.mul_le_mul_right L hji
     simp only [backwardDistance, if_pos hmul]
     constructor
@@ -27,13 +27,13 @@ theorem backward_edge {L k b i j : Nat} (hL : 0<L) (hk : 0<k) (hb : 0<b)
       left
       apply Classical.byContradiction
       intro hn
-      have hij : j<i := by
+      have hij : j < i := by
         apply Classical.byContradiction
         intro h
         have : i=j := by omega
         subst i
         omega
-      have hle : j+2≤i := by omega
+      have hle : j+2 ≤ i := by omega
       have hm := Nat.mul_le_mul_right L hle
       rw [Nat.add_mul, Nat.two_mul] at hm
       omega
@@ -50,7 +50,7 @@ theorem backward_edge {L k b i j : Nat} (hL : 0<L) (hk : 0<k) (hb : 0<b)
       have hi0 : i=0 := by
         apply Classical.byContradiction
         intro hn
-        have hm' := Nat.mul_le_mul_right L (show 1≤i by omega)
+        have hm' := Nat.mul_le_mul_right L (show 1 ≤ i by omega)
         rw [Nat.one_mul] at hm'
         omega
       refine ⟨hi0, ?_⟩
@@ -75,7 +75,7 @@ theorem skips_one {L k b : Nat} (hL : 2≤L) (hk : 0<k) (hb : 0<b) :
   · intro i
     by_cases hi : i=0
     · simp [hi]
-    · have h' := Nat.mul_le_mul_right L (show 1≤i by omega)
+    · have h' := Nat.mul_le_mul_right L (show 1 ≤ i by omega)
       rw [Nat.one_mul] at h'
       omega
 
