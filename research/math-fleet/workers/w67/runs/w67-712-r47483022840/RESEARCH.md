@@ -6,13 +6,18 @@ The registered value question asks for an explicit Turán density for every pair
 
 The following results were checked with Lean 4.33.1 and the formal-conjectures revision pinned by upstream. Each receipt records its source hashes, commands, exit codes and individual axiom audits.
 
-* [Exact finite values and the limiting interval](verification/finite-orders-and-interval-kernel.json). The tetrahedron-free extremal numbers at orders 6, 7, 8 and 9 are 14, 23, 36 and 54. The registered limiting density exists and lies between 5/9 and 9/14, inclusive. The upper endpoint comes from order 9. Stronger upper bounds are known in the literature.
+* [Exact finite values and the limiting interval](verification/finite-orders-and-interval-kernel.json). The tetrahedron-free extremal numbers at orders 6, 7, 8 and 9 are 14, 23, 36 and 54. The registered limiting density exists and lies between 5/9 and 9/14, inclusive. Orders 8 and 9 both give that upper endpoint. Stronger upper bounds are known in the literature.
 * [Order 7 certificate](verification/seven-vertex-registered-kernel.json). This establishes the order 7 upper bound with a finite rational certificate.
 * [Tripartite lower bound](verification/tripartite-five-ninths-kernel.json). Averaging the cyclic three-part construction over all colourings proves `5 * n.choose 3 ≤ 9 * cliqueExtremalNumber n 3 4` for every n.
 * [General lower bounds](verification/general-lower-bounds-kernel.json). Balanced blow-ups and complete multipartite hypergraphs give a limiting lower bound of `r! * (k−1).choose r / (k−1)^r` for admissible pairs.
 * [Finite approximation](verification/density-error-kernel.json). For `2 ≤ r ≤ k` and `r ≤ m`, the difference between the finite density at m and its limit lies between zero and `r.choose 2 / m`.
 * [Vertex deletion and pair-codegree bounds](verification/labeled-deletion-and-codegree-kernel.json). Labeled deletions satisfy an exact edge-count identity for each uniform family. Counting pair extensions in a tetrahedron-free family independently proves an asymptotic upper bound of 2/3.
 * [Finite link certificates](verification/finite-link-certificates-kernel.json). The decision trees certify all 13 rows of the finite link calculation. Interpreting those rows as a theorem about every registered family on ten vertices requires additional lemmas about relabeling.
+
+* [Rounded integer deletion](verification/rounded-and-structural-kernel.json). Starting from the exact nine-vertex answer, the integral deletion inequality gives the sharper limiting interval [5/9, 233/372]. If order 10 has at most 75 edges, the same theorem gives an upper bound of 2133/3472.
+* [Effective approximation](verification/computable-approximation-kernel.json). For any admissible pair and requested number of binary digits, a finite search gives rational bounds proved to contain the unique density, with width at most the requested tolerance.
+* [Six-vertex extremizers](verification/registered-six-and-cyclic-kernel.json). Every 14-edge tetrahedron-free family on six vertices is a relabeling of the same registered family. The receipt also verifies the exact size of the cyclic construction for three arbitrary class sizes.
+* [Order 10 lower bound](verification/ten-construction-kernel.json). A partition into classes of sizes 4, 3, and 3 gives 75 edges. The separate upper-bound calculation on arbitrary families is still being checked.
 
 ## Remaining theorem
 
