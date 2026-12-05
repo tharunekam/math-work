@@ -100,7 +100,7 @@ def main():
     (dest/(num+'.lean')).write_text('\n'.join(numerical)+'\n')
     full=f'ProjectionLightDischarge{r}'
     lines=['module',f'public import {num}']+[f'public import ProjectionPage{p}' for p in sorted({homes[g] for g in used})]
-    lines += ['public section',f'namespace {lns}',f'def verified : Cert :=',
+    lines += ['public section',f'namespace {lns}',f'theorem verified : Cert :=',
               '  ⟨'+', '.join(f'Erdos132.Coverage.ProjectionPages.P{homes[g]}.good{g}' for g in used)+'⟩',
               f'end {lns}',f'#print axioms {lns}.verified']
     (dest/(full+'.lean')).write_text('\n'.join(lines)+'\n')
