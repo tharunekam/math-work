@@ -42,19 +42,15 @@ function inlineCutGroups(source, stride=24){
 function formatCompactCuts(source, stride=4){
   let q=inlineCutGroups(simplifyCutSources(source),stride);
   let s=q.source.replace(/\bverifiedZero\b/g,"zeroCut").replace(/\bverifiedMixed\b/g,"mixedCut");
-  // Assign the same local recursion and heartbeat options once for each generated
-  // section; they had been repeated before each individual numeric decision.
-  for(const ns of ["MathFleet.W114.ZeroThree.Branch61Compact","MathFleet.W114.SmallForest"]){
-    const start=s.indexOf("namespace "+ns+"\n"),end=s.indexOf("\nend "+ns,start);
-    if(start<0||end<0)throw Error("missing numeric section "+ns);
-    let part=s.slice(start,end),depth=part.match(/^set_option maxRecDepth 32768 in$/gm)?.length??0;
-    let beats=part.match(/^set_option maxHeartbeats 10000000 in$/gm)?.length??0;
-    if(!depth)continue;
-    part=part.replace(/^set_option maxRecDepth 32768 in\n/gm,"").replace(/^set_option maxHeartbeats 10000000 in\n/gm,"");
-    const opts="set_option maxRecDepth 32768\n"+(beats?"set_option maxHeartbeats 10000000\n":"");
-    part=part.replace("namespace "+ns+"\n","namespace "+ns+"\n\n"+opts);
-    s=s.slice(0,start)+part+s.slice(end);
-  }
+  // Keep every donor decision's declaration-local numeric options. The complete
+  // first-cut block delegates its 52 decisions to a single scoped auto parameter.
+  const globalPair="set_option maxRecDepth 32768\nset_option maxHeartbeats 4000000\n";
+  if(s.split(globalPair).length!==2)throw Error("unrecognized first-cut options");
+  s=s.replace(globalPair,"");
+  const goal="(ok : (runZero root children packet prior start).1 = true := by decide +kernel)";
+  const scoped="(ok : (runZero root children packet prior start).1 = true := by\n      set_option maxRecDepth 32768 in\n        set_option maxHeartbeats 4000000 in decide +kernel)";
+  if(!s.includes(goal))throw Error("missing first-cut decision");
+  s=s.replace(goal,scoped).replace("theorem firstCut_valid :", "set_option maxRecDepth 32768 in\ntheorem firstCut_valid :");
   let powers=0;s=s.replace(/(^private def cut\d+ := checkedCut \(\d+, \d+, )(\d+)(, \[)/gm,(whole,head,d,tail)=>{
     const n=BigInt(d);if(n<1048576n||(n&(n-1n)))return whole;powers++;return head+"2^"+(n.toString(2).length-1)+tail;});
   // Wrap the generated forest at term boundaries while preserving Lean's layout.

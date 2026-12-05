@@ -24,7 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          previous=47566593000
+          previous=47567002127
           status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous")
           if jq -e '.head_sha=="8574163fb5c4aa786aac898bb9ec0903b9580c6c" and .head_branch=="research/math-fleet/w406" and .path==".github/workflows/w406-compact-under-cap.yml" and .status=="queued"' <<< "$status" >/dev/null; then
             gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$previous/cancel"
@@ -94,7 +94,7 @@ jobs:
           test "$(git hash-object canonical/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean)" = bd7372a47655ec889d6718a5e4da5d66dc341ad2
           test -z "$(git -C canonical ls-tree HEAD "$PROOF")"
           source_blob=$(git -C work hash-object "$WORKER/$PROOF")
-          test "$source_blob" = f0e1f6027feeedb064f8ce5d76940cdb123f3910
+          test "$source_blob" = e82e4cbd3d384c2cba68f7240865852dc1f4aed5
           cp "work/$WORKER/$PROOF" "canonical/$PROOF"
           cd canonical
           git config user.name "github-actions[bot]"
