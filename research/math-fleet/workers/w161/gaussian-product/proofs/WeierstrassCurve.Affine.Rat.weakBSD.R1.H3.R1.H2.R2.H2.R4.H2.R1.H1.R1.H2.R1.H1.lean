@@ -178,7 +178,7 @@ private theorem positive_equiv {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : a.Cop
       apply Subtype.ext
       exact (product (z,u)).symm.trans ((congrArg (fun p : Fiber a × Fiber b => p.1.val * p.2.val) h).trans (product (w,v)))
     subst w
-    apply Prod.ext rfl
+    refine congrArg (fun k : GaussianIntˣ => (z, k)) ?_
     apply Units.ext
     apply mul_left_cancel₀ (nz (rep z).1)
     exact congrArg (fun p : Fiber a × Fiber b => p.1.val) h
@@ -216,7 +216,6 @@ theorem all_equiv (a b : ℕ) (hc : a.Coprime b) :
   rcases Nat.eq_zero_or_pos a with rfl | ha
   · have hb : b=1 := by simpa using hc
     subst b
-    simp only [Nat.zero_mul]
     refine ⟨Equiv.prodCongr (Equiv.refl _) fiberOne, ?_⟩
     intro p
     change p.1.val = p.1.val * p.2.val
@@ -225,7 +224,6 @@ theorem all_equiv (a b : ℕ) (hc : a.Coprime b) :
   · rcases Nat.eq_zero_or_pos b with rfl | hb
     · have h : a=1 := by simpa using hc
       subst a
-      simp only [Nat.mul_zero]
       refine ⟨(Equiv.prodComm _ _).trans (Equiv.prodCongr (Equiv.refl _) fiberOne), ?_⟩
       intro p
       change p.2.val = p.1.val * p.2.val
