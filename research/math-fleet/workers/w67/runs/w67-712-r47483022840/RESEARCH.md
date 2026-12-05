@@ -23,6 +23,12 @@ The following results were checked with Lean 4.33.1 and the formal-conjectures r
 * [Iterated Schönheim bound](verification/schonheim-next-orders-kernel.json). Repeated integer ceilings give a lower bound for coverings at every order and an upper bound on the registered extremal number. The same receipt checks the finite lower bounds of 102 and 136 tetrahedron-free triples at orders 11 and 12. The corresponding upper bounds in this receipt assume the order-10 upper bound.
 * [Steiner designs and the Fano plane](verification/steiner-fano-kernel.json). A Steiner system attains the covering lower bound and determines the complementary extremal number. The seven lines of the Fano plane give `cliqueExtremalNumber 7 4 5 = 28`.
 
+* [Quantitative bounds for all admissible parameters](verification/deficit-scale-and-eleven-orbit-kernel.json). For the registered density d and any 2 ≤ r ≤ k, the kernel checks `r! / 2^r ≤ k^(r−1) (1−d) ≤ (2r)^(r−1)`. For fixed r these bounds give the exponent of decay as k grows. The lower estimate on d comes from a partition into colour classes. The upper estimate selects one vertex from each missing edge.
+* [Affine finite instances](verification/affine-three-kernel.json). For n = 3^(s+1), complementing affine lines over the three-element field gives `cliqueExtremalNumber n (n−3) (n−2) = n.choose (n−3) − n.choose 2 / 3`. Both r and k vary with n in this finite identity.
+* [Improved finite cyclic count](verification/cyclic-gain-and-stage-extension-kernel.json). The cyclic partition gives `15 * n.choose 3 + 3*n^2 ≤ 27 * cliqueExtremalNumber n 3 4 + 8*n` at every order.
+
+The order-eleven search found twenty isomorphism classes of 75-edge ten-vertex systems and no 28-edge extension within those cases. Both the hitting-set enumerator and an independent degree-graph enumerator agree. Individual proof cases have passed Lean. The complete registered upper bounds at ten and eleven still depend on remaining finite checks. The order-eleven case workflow records the exact Lean version, individual source hashes, standard-axiom audits and compiled modules.
+
 ## Remaining theorem
 
 The registered problem requires matching general bounds or a different proof of an explicit value. The bounds above leave a gap already at (4,3). This run is IN_PROGRESS.

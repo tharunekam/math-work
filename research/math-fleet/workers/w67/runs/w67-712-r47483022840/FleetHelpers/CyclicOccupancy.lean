@@ -25,7 +25,7 @@ theorem exists_unique_admissible {n : ℕ} (hn : 0 < n) (a : ℕ → ℕ)
     (total : ∑ t ∈ range n, a t = n+1) : ∃! j, Admissible n a j := by
   let height := fun j : ℕ => (window n a 0 j : ℤ) - (j : ℤ)
   have periodic (i : ℕ) : window n a n i = window n a 0 i := by
-    simp [window, Nat.add_mod]
+    simp [window]
   have drift (i : ℕ) (_ : i < n) : height (n+i) = height i + 1 := by
     have split := shift_sum n a n i
     rw [full_sum, total, periodic] at split
