@@ -53,3 +53,17 @@ Only finitely many distinct pairs of points in A have gap at most 2D₀/(λ₁�
 Every point of every listed orbit is attained because the maps are defined on the entire tail. If s is the dimension over the rationals of the span of log λ₁,…,log λ_r, the count is O((1+log X)^s). To see this, choose a rational basis of this span and clear denominators in all the finitely many generators. The coefficient vectors then lie in a fixed rank-s lattice. Positivity of all log λ_i bounds each exponent by O(log X) for a product of size O(X), hence there are O((1+log X)^s) possible lattice vectors.
 
 This argument restricts a specified mechanism for generating a whole integer set. It does not assert that an arbitrary Sidon or B₃ set has such maps, nor does it give the unrestricted Erdős 41 theorem.
+
+## Square-root error threshold for a B₃ set
+
+For a B₃ set with positive lower cubic density the preceding conclusion about external seeds holds in the larger range **D(X)=o(√X)**. In fact there is a positive constant κ, depending on the density bounds and the chosen finite family of slopes, such that it holds whenever D(X)≤κ√X for all sufficiently large X.
+
+Let E_A(H) be the number of endpoints of distinct positive gaps at most the positive integer H in the entire infinite set. Write A(H)=|A∩[0,H]|. When A(H)>0 the finite inequality is
+
+    E_A(H) ≤ A(2H) + 2(2H+1)/A(H).
+
+Indeed pairs a<b with b−a≤H and a≤H have both endpoints at most 2H. For every remaining pair H<a<b, and every x∈A∩[0,H], the value x+a−b belongs to [−H,H] and determines the entire ordered triple (x,a,b). To see injectivity, equality of two signed values gives equality of the multisets {x,a,b'} and {x',a',b} by B₃. The negative summand b is strictly larger than both x and a and therefore equals b'. Cancelling it and ordering x<a and x'<a' gives x=x' and a=a'. Thus the number of high pairs times A(H) is at most 2H+1. Each contributes at most two endpoints, proving the bound. The same computation applies to every finite collection of pairs and hence to the full set.
+
+At positive lower cubic density the right side is O(H^(2/3)). Consequently the commutator seed set satisfies V(X)=O((1+D(LX))^(2/3)). Insert this bound in the sorted-word inequality above. For o(√X) error the exceptional seed contribution is o(X^(1/3)), giving the result. At D(X)≤κ√X the normalized bound is O(κ^(2/3)), uniformly after taking a limit; the finite preliminary range contributes o(X^(1/3)). Choose K first so that the tail of the sorted-word series contributes at most cX^(1/3)/4, then choose κ sufficiently small that the first K+1 commutator terms contribute at most cX^(1/3)/4. The remaining terms force U(X)≥c'X^(1/3).
+
+More generally, if A(X) is bounded above and below by positive multiples of X^s for 0<s≤1/3, the endpoint bound is O(H^(1−s)). The same positive external seed conclusion then holds for D(X)=o(X^(s/(1−s))). This refinement uses the full three-sum uniqueness and all the low anchors, whereas the preceding Sidon-set result used only the uniqueness of each individual positive gap.
