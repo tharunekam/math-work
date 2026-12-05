@@ -6,6 +6,8 @@ on:
       - '.github/workflows/w147-sha-torsion.yml'
       - 'research/math-fleet/workers/w147/sha/*.lean'
       - 'research/math-fleet/workers/w147/sha-layers/*.lean'
+      - 'research/math-fleet/workers/w147/sha-bounds/*.lean'
+      - 'research/math-fleet/workers/w147/sha-towers/*.lean'
 permissions:
   contents: read
 concurrency:
@@ -22,6 +24,8 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w147/sha
             research/math-fleet/workers/w147/sha-layers
+            research/math-fleet/workers/w147/sha-bounds
+            research/math-fleet/workers/w147/sha-towers
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -44,7 +48,7 @@ jobs:
           mkdir -p results kernel/OMAStatements kernel/BSDResearch
           cp registry/statements/wp-birch-and-swinnerton-dyer-conjecture.lean kernel/OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean
           test "$(git hash-object kernel/OMAStatements/*.lean)" = d777574fd753d6e66a17c66e6fd16fdb36b5276b
-          cp worker/research/math-fleet/workers/w147/{sha,sha-layers}/*.lean kernel/BSDResearch/
+          cp worker/research/math-fleet/workers/w147/{sha,sha-layers,sha-bounds,sha-towers}/*.lean kernel/BSDResearch/
           git -C worker rev-parse HEAD > results/worker-commit
           git -C registry rev-parse HEAD > results/registry-commit
           sha256sum kernel/OMAStatements/*.lean kernel/BSDResearch/*.lean > results/source-sha256
@@ -62,18 +66,47 @@ jobs:
           cd ../kernel
           lean -o OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.olean OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean 2>&1 | tee ../results/statement.log
           cp OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.olean ../results/
-          lean -o BSDResearch/FiniteTorsionLayers.olean BSDResearch/FiniteTorsionLayers.lean 2>&1 | tee ../results/layers.log
-          lean -o BSDResearch/FinitePrimeKernels.olean BSDResearch/FinitePrimeKernels.lean 2>&1 | tee ../results/finite-primes.log
-          lean -o BSDResearch/FiniteCocycleOrbit.olean BSDResearch/FiniteCocycleOrbit.lean 2>&1 | tee ../results/orbit.log
-          lean -o BSDResearch/RegisteredShaTorsion.olean BSDResearch/RegisteredShaTorsion.lean 2>&1 | tee ../results/sha.log
-          lean -o BSDResearch/OrbitPeriod.olean BSDResearch/OrbitPeriod.lean 2>&1 | tee ../results/period.log
-          lean -o BSDResearch/RegisteredPeriod.olean BSDResearch/RegisteredPeriod.lean 2>&1 | tee ../results/registered-period.log
-          lean BSDResearch/RegisteredUniform.lean 2>&1 | tee ../results/registered-uniform.log
+          run_lean() {
+            set +e
+            lean -j1 -o "BSDResearch/$1.olean" "BSDResearch/$1.lean" 2>&1 | tee "../results/$2.log"
+            local code=${PIPESTATUS[0]}
+            set -e
+            echo "$code" > "../results/$2.exit"
+            return "$code"
+          }
+          status=0
+          if run_lean FiniteCocycleOrbit orbit; then
+            run_lean RegisteredShaTorsion sha || status=1
+            run_lean OrbitPeriod period || status=1
+            if test -e BSDResearch/RegisteredShaTorsion.olean && test -e BSDResearch/OrbitPeriod.olean; then
+              run_lean RegisteredPeriod registered-period || status=1
+            fi
+          else
+            status=1
+          fi
+          if run_lean FiniteTorsionLayers layers; then
+            run_lean FinitePrimeKernels finite-primes || status=1
+            run_lean PrimaryTower primary-tower || status=1
+          else
+            status=1
+          fi
+          if test -e BSDResearch/RegisteredPeriod.olean && test -e BSDResearch/FinitePrimeKernels.olean; then
+            if run_lean RegisteredUniform registered-uniform; then
+              run_lean RegisteredBounds registered-bounds || status=1
+              if test -e BSDResearch/PrimaryTower.olean; then
+                run_lean RegisteredPrimaryTower registered-primary || status=1
+              fi
+            else
+              status=1
+            fi
+          fi
+          test "$status" = 0
           python3 - <<'PY'
           import re
           from pathlib import Path
           checks = {'sha.log': ['sha_class_has_positive_annihilator'], 'period.log': ['period_dvd_equivalent_image', 'principal_of_coprime_annihilators'], 'registered-period.log': ['shaPeriod_dvd_iff', 'shaPeriod_pos', 'shaPeriod_dvd_representative_image', 'shaPeriod_eq_one_iff']}
-          checks.update({'layers.log': ['finite_killed_mul', 'finite_killed_pow'], 'finite-primes.log': ['finite_killed_of_prime_kernels', 'finite_iff_uniform_annihilator'], 'registered-uniform.log': ['finite_registered_integer_kernel', 'finite_registered_sha_iff_uniform']})
+          checks.update({'layers.log': ['finite_killed_mul', 'finite_killed_pow'], 'finite-primes.log': ['finite_killed_of_prime_kernels', 'finite_iff_uniform_annihilator'], 'registered-uniform.log': ['finite_registered_integer_kernel', 'countable_registered_sha_of_finite_prime_kernels', 'finite_registered_sha_iff_uniform']})
+          checks.update({'registered-bounds.log': ['finite_registered_sha_iff_bounded_periods', 'finite_registered_sha_of_bounded_representatives'], 'primary-tower.log': ['power_kernel_stabilizes', 'exists_compatible_power_tower', 'unbounded_iff_compatible_power_tower', 'finite_primary_iff_no_compatible_power_tower'], 'registered-primary.log': ['finite_registered_primary_iff_no_tower']})
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for file, decls in checks.items():
               raw = (Path('../results') / file).read_text()
