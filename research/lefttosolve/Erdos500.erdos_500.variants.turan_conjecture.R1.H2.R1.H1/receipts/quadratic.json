@@ -1,0 +1,47 @@
+{
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47521638354",
+  "job_id": 145679089249,
+  "job_conclusion": "success",
+  "commit": "09e46e9b59c074aa766948102142311a0e404ccd",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "W251Quadratic.lean": {
+      "sha256": "8df82909cf23fcbdd966ee28b651326788025a6028ec19225b057f4976934567",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W251Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean -o \"$1\" \"$2\"",
+          "check",
+          "W251Objects/W251Quadratic.olean",
+          "W251Quadratic.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W251Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean W251Audit.lean"
+        ],
+        "exit": 0,
+        "output": "'W251Quadratic.firstForm_eq_squares' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W251Quadratic.firstForm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W251Quadratic.secondForm_eq_squares' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W251Quadratic.secondForm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W251Quadratic.secondWithSign_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "passed": true
+    }
+  }
+}

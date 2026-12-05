@@ -50,7 +50,7 @@ theorem induced_card_sum {G : Finset (Finset V)}
 theorem four_vertex_card_sum {G : Finset (Finset V)}
     (hG : G ⊆ Finset.univ.powersetCard 3) (S : Finset V) (hS : S.card = 4) :
     ((complement G).hypergraphInduce S).card + (G.hypergraphInduce S).card = 4 := by
-  simpa only [hS] using induced_card_sum hG S
+  simpa only [hS, show (4 : ℕ).choose 3 = 4 by decide] using induced_card_sum hG S
 
 theorem complement_induced_zero_iff (G : Finset (Finset V)) (S : Finset V) :
     ((complement G).hypergraphInduce S).card = 0 ↔ S.powersetCard 3 ⊆ G := by
