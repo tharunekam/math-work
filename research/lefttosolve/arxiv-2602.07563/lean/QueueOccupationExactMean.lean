@@ -74,7 +74,8 @@ theorem endpoint_hasDerivAt {m n k i : ℕ} (hk : 0 < k) (hm : k ≤ m)
       (differentiable_F m n k (i + 1) 1).hasDerivAt
     have hSum := hPrev.add hProduct
     apply (differentiable_F m n k (i + 1) 0).hasDerivAt.congr_deriv
-    rw [hLocal.deriv_eq, hSum.deriv]
+    rw [hLocal.deriv_eq]
+    refine hSum.deriv.trans ?_
     have hFirst := (occupation_zero_values hk hm hn hi).2
     simp only [hFirst, zero_div, zero_mul, add_zero, costMean, Complex.ofReal_add,
       Complex.ofReal_div, Complex.ofReal_natCast, D]
