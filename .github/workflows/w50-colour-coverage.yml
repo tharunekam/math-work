@@ -10,6 +10,8 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_level.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/check_witnesses.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cylinder_cover.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/check_cubes.py
 permissions:
   contents: read
 concurrency:
@@ -47,6 +49,8 @@ jobs:
               Path(name+'.bin').write_bytes(raw)
           PYTHON
           python check_witnesses.py models.tsv witnesses- 4 5 6 7 8 9 10
+          python cylinder_cover.py 5 6 7 8 9 10
+          python check_cubes.py 5 6 7 8 9 10
       - name: Compile the four-site base and five-site witness sample with the pinned kernel
         shell: bash
         run: |
@@ -59,7 +63,7 @@ jobs:
           export LEAN_PATH="$PWD"
           lean --version
           git rev-parse HEAD
-          for module in CoverageCore CoverageRows CoverageCatalogue CoverageRooted CoverageExamples CoverageFiveFirst CoverageBase; do
+          for module in CoverageCore CoverageRows CoverageCatalogue CoverageRooted CoverageExamples CoverageCubes CoverageCubePilot CoverageFiveFirst CoverageBase; do
             sha256sum "$module.lean"
             echo "+ lean -o $module.olean $module.lean"
             lean -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"

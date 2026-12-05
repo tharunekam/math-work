@@ -69,7 +69,9 @@ theorem grade_iff (k : ℕ) (x y : Site) (hne : normSq x y≠0) :
     by_cases eq : bit x=bit y
     · have q := norm_shift eq
       have nz : normSq (shift x) (shift y) ≠ 0 := fun h => hne (by simp [q,h])
-      have g := padicValInt_mul_eq_succ (p := 2) (normSq (shift x) (shift y)) nz
+      have g : padicValInt 2 (normSq (shift x) (shift y)*2)=
+          padicValInt 2 (normSq (shift x) (shift y))+1 :=
+        padicValInt_mul_eq_succ (p := 2) (normSq (shift x) (shift y)) nz
       rw [q]
       simpa [address,bitAt,eq] using (show ¬padicValInt 2 (normSq (shift x) (shift y)*2)=0 by omega)
     · simp [address,bitAt,eq,grade_zero eq]
@@ -77,7 +79,9 @@ theorem grade_iff (k : ℕ) (x y : Site) (hne : normSq x y≠0) :
     by_cases eq : bit x=bit y
     · have q := norm_shift eq
       have nz : normSq (shift x) (shift y) ≠ 0 := fun h => hne (by simp [q,h])
-      have g := padicValInt_mul_eq_succ (p := 2) (normSq (shift x) (shift y)) nz
+      have g : padicValInt 2 (normSq (shift x) (shift y)*2)=
+          padicValInt 2 (normSq (shift x) (shift y))+1 :=
+        padicValInt_mul_eq_succ (p := 2) (normSq (shift x) (shift y)) nz
       simpa [address,bitAt,eq,q,g] using ih (shift x) (shift y) nz
     · simp [address,bitAt,eq,grade_zero eq]
 
