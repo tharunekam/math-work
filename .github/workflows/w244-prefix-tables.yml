@@ -1,0 +1,39 @@
+name: Check the W244 decimal prefix tables
+on:
+  push:
+    branches: [verification/w244-first-sixty]
+    paths: [.github/workflows/w244-prefix-tables.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6c2c40794e5df368f673ab879dba130b04af351f
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w244/small-cofactor-head
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Compile with stock Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          elan="$HOME/.elan/bin/elan"
+          "$elan" toolchain install leanprover/lean4:v4.33.1
+          file=research/math-fleet/workers/w244/small-cofactor-head/PrefixCertificates.lean
+          mkdir evidence
+          sha256sum "$file" > evidence/source.sha256
+          "$elan" run leanprover/lean4:v4.33.1 lean --version | tee evidence/compiler.txt
+          "$elan" run leanprover/lean4:v4.33.1 lean -DwarningAsError=true "$file" | tee evidence/kernel.log
+          test "$(grep -cF 'does not depend on any axioms' evidence/kernel.log)" = 2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w244-prefix-tables
+          path: evidence/
