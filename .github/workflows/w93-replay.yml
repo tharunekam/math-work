@@ -29,12 +29,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p work/receipts
+          exec > >(tee work/receipts/toolchain-setup.log) 2>&1
           installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
           bash "$installer" -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
-          target_bin=$(dirname "$(elan which --toolchain leanprover/lean4:v4.33.1 lean)")
+          target_bin=$(lean +leanprover/lean4:v4.33.1 --print-prefix)/bin
           "$target_bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
           echo "$target_bin" >> "$GITHUB_PATH"
       - name: Check out the previously verified geometric rules
@@ -76,12 +78,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p work/receipts
+          exec > >(tee work/receipts/toolchain-setup.log) 2>&1
           installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
           bash "$installer" -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
-          target_bin=$(dirname "$(elan which --toolchain leanprover/lean4:v4.33.1 lean)")
+          target_bin=$(lean +leanprover/lean4:v4.33.1 --print-prefix)/bin
           "$target_bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
           echo "$target_bin" >> "$GITHUB_PATH"
       - uses: actions/download-artifact@v4
@@ -113,12 +117,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p work/receipts
+          exec > >(tee work/receipts/toolchain-setup.log) 2>&1
           installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
           bash "$installer" -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
-          target_bin=$(dirname "$(elan which --toolchain leanprover/lean4:v4.33.1 lean)")
+          target_bin=$(lean +leanprover/lean4:v4.33.1 --print-prefix)/bin
           "$target_bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
           echo "$target_bin" >> "$GITHUB_PATH"
       - uses: actions/download-artifact@v4
