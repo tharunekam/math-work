@@ -1,0 +1,103 @@
+{
+  "run_id": 47581005087,
+  "job_id": 145865188064,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47581005087/job/145865188064",
+  "source_checkout": "f8b7f754cb557b2d8905b01b1292a73d8eb1b164",
+  "platform": "windows-2022; x86_64-w64-windows-gnu",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "accepted_modules": 3,
+  "overall_verdict": "PARTIAL",
+  "modules": {
+    "TriangularModels": {
+      "verdict": "PASS",
+      "source_sha256": "8d7e36371ce9c5e493c43213f30042419755574b0035fb82c358ccf51f0ca1e1",
+      "command": "lean -j1 -o TriangularModels.olean TriangularModels.lean",
+      "exit_code": 0,
+      "axioms": {
+        "Erdos132.TriangularModels.triangular_counts": [],
+        "Erdos132.TriangularModels.triangular_deletions": [],
+        "Erdos132.TriangularModels.hexagram_counts": []
+      },
+      "diagnostics": []
+    },
+    "ThirteenCutCore": {
+      "verdict": "PASS",
+      "source_sha256": "47fc64257fa7d6b4b272492ee8f42b7ce64cd3e5d38ebad3adfec03aadef1d10",
+      "command": "lean -j1 -o ThirteenCutCore.olean ThirteenCutCore.lean",
+      "exit_code": 0,
+      "axioms": {
+        "Erdos132.ThirteenCuts.of_member": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "diagnostics": []
+    },
+    "HexagramRigidity": {
+      "verdict": "PASS",
+      "source_sha256": "f659d192acd14afe759ff0148cba9ea18bb9506056375a74ed1ae2a4125cae30",
+      "command": "lean -j1 -o HexagramRigidity.olean HexagramRigidity.lean",
+      "exit_code": 0,
+      "axioms": {
+        "Erdos132.HexagramRigidity.opposite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.HexagramRigidity.anchored": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.HexagramRigidity.exact_metric": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.HexagramRigidity.coordinate_list": []
+      },
+      "diagnostics": []
+    },
+    "HexagramRepresentative": {
+      "verdict": "FAIL",
+      "source_sha256": "5857f46618e206897e6c9439c5ac619d00c91147b9cc4e07896712de2fb62923",
+      "command": "lean -j1 -o HexagramRepresentative.olean HexagramRepresentative.lean",
+      "exit_code": 1,
+      "axioms": {
+        "Erdos132.HexagramRepresentative.index_injective": [
+          "propext"
+        ],
+        "Erdos132.HexagramRepresentative.all_edge_labels": [
+          "propext"
+        ],
+        "Erdos132.HexagramRepresentative.forced_lengths": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.HexagramRepresentative.forced_palette": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "diagnostics": [
+        "HexagramRepresentative.lean:38:5: error: Application type mismatch: The argument",
+        "HexagramRepresentative.lean:39:5: error: Application type mismatch: The argument",
+        "HexagramRepresentative.lean:38:14: error: Function expected at",
+        "HexagramRepresentative.lean:39:14: error: Function expected at"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15958792664,
+      "name": "native-geometry-hexagram",
+      "digest": "sha256:1e31b547271bd560849757fc938f2363ecc979e6efb72431cb84f19fa46c9c67",
+      "size_in_bytes": 2859
+    }
+  ]
+}
