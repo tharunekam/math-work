@@ -1,4 +1,5 @@
 import ApexSystem
+import ApexOrders
 import MarkedWithinClass
 import InfinityAmbient
 import PrimePartialCoordinates
@@ -94,8 +95,9 @@ theorem projective_order {p k : Nat} (odd : p%2=1) (two : 2≤k) (even : k%2=0) 
     exact Prod.ext (Subsingleton.elim _ _)
       (Fin.ext (congrArg (fun u : Vertex p p=>u.1.val) (Sum.inl.inj e)))
   have consecutive (i j : Fin k) (eq : i.val+1=j.val) : successor (pick i)=pick j := by
-    have lt : i.val+1<p := by have := j.isLt;omega
-    apply Fin.ext;simp [pick,successor,lt,eq]
+    have lt : j.val<p := Nat.lt_trans j.isLt room
+    apply Fin.ext
+    simp [pick,successor,eq,lt]
   have fresh (a) : ¬G.adj (Q a) (Q (M a)) := by
     intro edge
     change G.adj (.inl (point odd (pick a.2))) (.inl (point odd (pick (PrimePartialCoordinates.flip even a.2)))) at edge
@@ -122,5 +124,17 @@ theorem projective_order {p k : Nat} (odd : p%2=1) (two : 2≤k) (even : k%2=0) 
   exact ApexDegree.degree G P Q M reg pinj qinj (fun a=>spokes _) fresh
     (by intro a b e;cases e) H (fun _ _=>Iff.rfl)
 
+/-- Every order from the first admissible full class block to projective order
+supports an even-regular quadrilateral-free graph. -/
+theorem consecutive_orders {p n k : Nat} (prime : TruncatedOrders.Prime p) (odd : p%2=1)
+    (two : 2≤k) (even : k%2=0) (room : k<p)
+    (low : (k+1)*p≤n) (high : n≤p*p+p+1) : ExistsAt k n := by
+  by_cases before : n≤p*p+p
+  · exact ApexOrders.consecutive_orders prime odd two even room low before
+  · have last : n=p*p+p+1 := by omega
+    rw [last]
+    exact projective_order odd two even room (PrimeCheck.divisor (by omega) prime.2)
+
 #print axioms projective_order
+#print axioms consecutive_orders
 end Ramsey552.InfinityOrders

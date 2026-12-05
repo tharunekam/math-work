@@ -15,6 +15,9 @@ apex = packet / "factor-h2/apex"
 mapping = {p.stem: p for folder in (spectral, apex) for p in folder.glob("*.lean")}
 for name, relative in json.loads((packet/"factor-h2/turan/modules.json").read_bytes()).items():
     mapping.setdefault(name,evidence/relative)
+for directory in (packet/"factor-h2/turan", packet/"factor-h2/orders"):
+    for src in directory.glob("*.lean"):
+        mapping.setdefault(src.stem, src)
 modules = []
 imports = set()
 visiting = set()
@@ -31,6 +34,10 @@ def visit(name):
     for imp in re.findall(r"^import ([\w.]+)$", src, re.M):
         if imp.startswith("Mathlib."):
             imports.add(imp.replace(".", "/")+".lean")
+        elif imp == "Archive.Wiedijk100Theorems.FriendshipGraphs":
+            archive = Path(*imp.split(".")).with_suffix(".lean")
+            for dependency in re.findall(r"^(?:public )?import (Mathlib\.[\w.]+)$", archive.read_text(), re.M):
+                imports.add(dependency.replace(".", "/")+".lean")
         elif imp.split(".")[0] not in {"Std","Lean","Init"}:
             dependencies[name].append(imp)
             visit(imp)
@@ -39,9 +46,11 @@ def visit(name):
 
 targets = {
     "LeaveEquitable": ["quotient_from_graph"],
-    "InfinityOrders": ["projective_order"],
+    "InfinityOrders": ["projective_order", "consecutive_orders"],
     "ApexExtremal": ["maximum_degree", "exact_directed"],
     "EndpointUpperMathlib": ["exclude"],
+    "EndpointFriendship": ["exclude", "maximum_degree", "exact_directed"],
+    "MatchingOdd": ["excluded_mod_six"],
     "Graph59": ["impossible"],
 }
 for target in targets:

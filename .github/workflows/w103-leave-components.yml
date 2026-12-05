@@ -56,6 +56,7 @@ jobs:
           mapfile -t roots < "$RESULT/cache-roots.txt"
           test "${#roots[@]}" -gt 0
           lake exe cache get "${roots[@]}"
+          lake build Archive.Wiedijk100Theorems.FriendshipGraphs
           lean --version | tee "$RESULT/lean-version.txt"
           lake env python3 -I "$driver"
       - name: Preserve the complete compiler output

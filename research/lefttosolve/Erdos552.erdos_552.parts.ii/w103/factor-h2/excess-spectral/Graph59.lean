@@ -1,9 +1,9 @@
 import LeaveComponents
 import Charted59
 
-/-! Order 59 is impossible at degree eight. The mathematical nonexistence
-at these parameters also has a public cyclotomic proof. This development
-instead uses the actual leave cycles and their quotient rows. -/
+/-! Order 59 is impossible at degree eight. Tripodo proved the stronger nonexistence
+of a symmetric configuration with these parameters. Here the leave cycles
+and quotient rows come from the given simple graph. -/
 namespace Ramsey552.Graph59
 open EdgePentagons RegularOrders CycleCharts
 

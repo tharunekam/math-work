@@ -45,25 +45,33 @@ theorem maximum_degree {n p : Nat} (prime : TruncatedOrders.Prime p) (podd : p%2
   · rintro d ⟨g,reg⟩
     exact degree_upper podd nodd high g reg
 
-/-- The corresponding exact directed edge count equals twice the ordinary
-regular extremal number. -/
-theorem exact_directed {n p : Nat} (prime : TruncatedOrders.Prime p) (podd : p%2=1)
-    (nodd : n%2=1) (low : p*p≤n) (high : n≤p*p+p) :
-    rexDirected n=(n:Int)*(p-1 : Nat) := by
-  obtain ⟨⟨H,Hreg⟩,maximal⟩ := maximum_degree prime podd nodd low high
+/-- An attained maximum regular degree determines twice the regular extremal
+edge count. -/
+theorem directed_of_maximum {n k : Nat} (witness : ExistsAt k n)
+    (maximal : ∀ d, ExistsAt d n → d≤k) : rexDirected n=(n:Int)*k := by
+  obtain ⟨H,Hreg⟩ := witness
   have lower := rex_dominates H Hreg
   rw [regular_count H Hreg] at lower
   have regular : IsRegular (regularExtremalGraph n) := by
-    have witness : ∃ G : Graph (Fin n), IsRegular G := ⟨H,p-1,Hreg⟩
-    exact (Classical.choose_spec (extremizer IsRegular witness)).1
+    have some_regular : ∃ G : Graph (Fin n), IsRegular G := ⟨H,k,Hreg⟩
+    exact (Classical.choose_spec (extremizer IsRegular some_regular)).1
   obtain ⟨d,reg⟩ := regular
   have cap := maximal d ⟨_,reg⟩
-  have bound := Int.mul_le_mul_of_nonneg_left (show (d:Int)≤(p-1:Nat) by omega)
+  have bound := Int.mul_le_mul_of_nonneg_left (show (d:Int)≤k by omega)
     (show 0≤(n:Int) by omega)
   apply Int.le_antisymm _ lower
   unfold rexDirected
   rw [regular_count _ reg]
   exact bound
+
+/-- The corresponding exact directed edge count equals twice the ordinary
+regular extremal number. -/
+theorem exact_directed {n p : Nat} (prime : TruncatedOrders.Prime p) (podd : p%2=1)
+    (nodd : n%2=1) (low : p*p≤n) (high : n≤p*p+p) :
+    rexDirected n=(n:Int)*(p-1 : Nat) :=
+  (maximum_degree prime podd nodd low high).elim directed_of_maximum
+
+#print axioms directed_of_maximum
 
 #print axioms even_degree
 #print axioms degree_upper

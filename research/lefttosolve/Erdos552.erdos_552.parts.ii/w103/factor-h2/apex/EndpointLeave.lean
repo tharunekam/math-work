@@ -23,8 +23,8 @@ theorem no_leave {p n : Nat} (size : n=p*p+p+1) (G : Graph (Fin n))
   classical
   have mass := LeaveDegree.leave_total G reg i
   have ns : (n:Int)=(p:Int)*p+p+1 := by
-    have h := congrArg Int.ofNat size
-    simpa only [Int.natCast_add,Int.natCast_mul] using h
+    rw [size,Int.natCast_add,Int.natCast_add,Int.natCast_mul]
+    rfl
   have ds : ((p+1:Nat):Int)=(p:Int)+1 := by omega
   rw [ns,ds] at mass
   have zero : sumF (entry G i)=0 := by
@@ -37,6 +37,7 @@ theorem no_leave {p n : Nat} (size : n=p*p+p+1) (G : Graph (Fin n))
     by_cases same : v=j
     · subst v;simp
     · simp only [if_neg same]; exact nonneg v
+  have lowerZero := nonneg j
   omega
 
 #print axioms no_leave
