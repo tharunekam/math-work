@@ -1,5 +1,7 @@
 import FormalConjectures.ErdosProblems.«30»
 
+/-! Exact target of the Sidon diameter error investigation. -/
+
 namespace W65.Erdos30
 
 /-- The exact catalog proposition under investigation. -/
