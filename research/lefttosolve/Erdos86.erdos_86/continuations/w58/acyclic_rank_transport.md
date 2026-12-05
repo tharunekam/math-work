@@ -51,3 +51,17 @@ For arbitrary square-free \(H\), one can fix two independent total orders, one o
 The ranks here depend only on the chosen order of the target shore. The largest-\(D\)-weights inequality remains valid even when the retained neighbors do not occupy those ranks. Hence excess above \(2-\sqrt2\) uniformly bounded away from zero forces a positive normalized number of defective pairs for every two orders. Acyclic parity orientations give zero defects using the forward order on odd vertices and the reverse order on even vertices.
 
 This research lemma concerns Erdős 86 and has a proper additional hypothesis in its exact version. A complementary finite primal and dual give the exact best bound obtainable from the displayed finite rank inequalities.
+
+## Alternating cycles in arbitrary square-free cubes
+
+For every square-free \(H\), order all vertices in any one order and let \(\rho\) be the fraction of cube edges pointing backward in the canonical orientation. Use this order on the odd shore and its reverse on the even shore. Each defective corner from the preceding section belongs to a square with a backward edge: on the odd shore there is a two-step directed path from the opposite corner to the corner in question, and on the even shore the reversed path has that property. In a square there are at most two retained two-edge corners, since the graph omits at least one of its four edges. Each backward edge belongs to \(n-1\) squares, and hence
+\[
+ \mathbb E B(v)\le 2(n-1)\frac{\rho n2^{n-1}}{2^n}=n(n-1)\rho .
+\]
+This yields \(p\le 2-\sqrt2+1/n+2L(1-1/n)\rho\) for every order, in particular the one minimizing the number of backward edges. The derivative of the dual on \([a,b]\) is at most \(4+2\sqrt2\): the numerator \(1/2-x^2\) decreases there, and \(x^2(1-x)\) increases up to \(2/3\). On \([2/3,b]\) the ratio is at most \((1/2-4/9)/((4/9)(1-b))<1\), while direct substitution at \(a\) gives \(4+2\sqrt2\). Thus \(L=4+2\sqrt2\) suffices.
+
+There is also a dimension-local conclusion. Fix \(2\le m\le n\) and let \(B_m\) be the finite acyclic density bound in the companion note. Let \(\gamma_m\) be the fraction of uniform coordinate \(m\)-faces containing a directed cycle in the canonical orientation. Restricting to a face agrees with its own parity orientation up to globally reversing every arc. The average density on the faces equals \(p\), and square-freeness gives density at most \(3/4\) in every face by counting its two-dimensional subfaces. Whenever \(B_m<3/4\),
+\[
+ p\le B_m+(3/4-B_m)\gamma_m .
+\]
+In particular a sequence with limiting density exceeding \(2-\sqrt2\) has a positive fraction of fixed-dimensional faces containing alternating directed cycles. The dimension and fraction can be chosen from the density gap alone. This is a necessary condition on arbitrary square-free graphs.
