@@ -1,8 +1,7 @@
 import LowerEndpoint
 
 namespace CapDP.LowerEndpoint
-open CapDP.LowerBand
-private def tiny : Table := #[#[],#[],#[0,0,0,32],#[0,32,0,0],#[0,0,32,0],#[0,35,0,0]]
+private def tiny : Access := fromTable #[#[],#[],#[0,0,0,32],#[0,32,0,0],#[0,0,32,0],#[0,35,0,0]]
 
 /- Same physical cells cannot be claimed twice unless exactly inherited. -/
 theorem collision_control : rootExcluded tiny [0] 64 64 8=true := by decide
