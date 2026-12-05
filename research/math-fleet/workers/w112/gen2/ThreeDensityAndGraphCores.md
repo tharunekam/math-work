@@ -30,4 +30,8 @@ For a complex with complete (p−1)-layer, each nonempty subfamily of missing p-
 
 [Localized incidence theorem and extension](StoppingIncidence.lean)
 
-The new sources above were committed without proof placeholders. Their independent strict compiler results are pending in the [H1 checker](https://github.com/tharunekam/math-work/actions/runs/47516943760) and [graph-core checker](https://github.com/tharunekam/math-work/actions/runs/47516395842).
+The [localized-incidence checker](https://github.com/tharunekam/math-work/actions/runs/47515891005) passed on source `9145d1de8cd3bcc17a2533c88c8fa50c116b20b6`. All four named incidence theorems and the exact integral Johnson-component equivalence use only `propext`, `Classical.choice` and `Quot.sound`. Artifact 15931534439 has SHA-256 `25adb3ad4a28b1e7202bf78f3d33d9114eb752020b686f074760ff3a33405be2`.
+
+The [graph-core checker](https://github.com/tharunekam/math-work/actions/runs/47516122640) and the [complete layer-descent checker](https://github.com/tharunekam/math-work/actions/runs/47516395842) both passed at `3e649e3c25982fd78a1a59abadc8d523e4a90e85`. The integral cut detection, arbitrary-size component exclusion, graph-component extension, structural descent and original-mesh target-layer extension all use the three standard axioms. The full descent artifact 15932334184 has SHA-256 `cac0be14ff2dbd71b3b5785db4eb4fbe0ac74f4a1714f220c8e7ac96de03905c`. The independent graph-only artifact 15932638234 has SHA-256 `ab463058d3142ec4bee188f47122e73df5649ae91d6e7400e1d3aa1a521ac100`.
+
+The stronger numerical [H1 checker](https://github.com/tharunekam/math-work/actions/runs/47516943760) and [unconditional inclusive three-density parent checker](https://github.com/tharunekam/math-work/actions/runs/47518722874) are pending.
