@@ -326,4 +326,44 @@ theorem top_saturated {X : Family m} (v : Fin m) (hX : IsComplex X) (ac : Acycli
 #print axioms W112.InitialTopRelations.top_injective
 #print axioms W112.InitialTopRelations.top_saturated
 
+/-- Every common divisor of the available boundary coordinates already
+divides every original top coefficient. In particular support independence
+over every prime follows on the literal original deletion chart. -/
+theorem top_coordinate_divisibility {X : Family m} (v : Fin m) (hX : IsComplex X)
+    (dimX : HasDim X (p+1)) (ac : Acyclic X) {d : Face m → ℤ}
+    (hd : IsChain X (p+1) d) (old : ∀ H,v∈H → d H=0) (k : ℤ) (nz : k≠0) :
+    (∀ T∈available X v p,k∣bd d T) ↔ ∀ H,k∣d H := by
+  classical
+  constructor
+  · intro divides
+    have values (t : Face m) : ∃ q : ℤ,t∈available X v p → k*q=bd d t := by
+      by_cases hit : t∈available X v p
+      · obtain ⟨q,hq⟩ := divides t hit
+        exact ⟨q,fun _ => hq.symm⟩
+      · exact ⟨0,fun h => (hit h).elim⟩
+    choose a ha using values
+    obtain ⟨w,⟨hw,off⟩,fill⟩ := top_saturated v hX ac hd old k nz a ha
+    let e : Face m → ℤ := fun t => d t+(-k)*w t
+    have he : IsChain X (p+1) e := by
+      intro t ne
+      by_cases empty : d t=0
+      · exact hw t (fun no => ne (by simp [e,empty,no]))
+      · exact hd t empty
+    have eo (t : Face m) (mark : v∈t) : e t=0 := by simp [e,old _ mark,off _ mark]
+    have allZero (t : Face m) (hit : t∈available X v p) : bd e t=0 := by
+      change bd (fun s => d s+(-k)*w s) t=0
+      rw [bd_add_mul,fill t hit,←ha t hit]
+      ring
+    intro H
+    refine ⟨w H,?_⟩
+    have q := top_injective v hX dimX ac he eo allZero H
+    change d H+(-k)*w H=0 at q
+    linear_combination q
+  · intro divides t _
+    apply Finset.dvd_sum
+    intro j _
+    exact dvd_mul_of_dvd_right (divides _) _
+
+#print axioms W112.InitialTopRelations.top_coordinate_divisibility
+
 end W112.InitialTopRelations
