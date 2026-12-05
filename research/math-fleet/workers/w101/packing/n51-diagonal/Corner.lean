@@ -13,7 +13,7 @@ open OMA.S_mo_314229
 
 private theorem oblong_extent_bounds (k : ℕ) (r : Bool) :
     k ≤ wd k r ∧ wd k r ≤ k + 1 ∧ k ≤ ht k r ∧ ht k r ≤ k + 1 := by
-  cases r <;> simp [wd, ht] <;> omega
+  cases r <;> simp [wd, ht]
 
 theorem corner_neighbor_extent {N g : ℕ} {A : Finset ℕ} {row : ℕ → Entry g}
     (sep : Separated N A row) (a b c : Fin (N + 1)) (ha : 0 < (a : ℕ))
