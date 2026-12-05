@@ -23,15 +23,15 @@ private theorem incidence_count {α β : Type*} (S : Finset α) (D : Finset β)
 those witnesses that miss the initial hole X gives a quadratic lower bound on
 the size of the family. The common neighborhood is closed, so it includes X
 itself, which is absent from the coloring. -/
-theorem weighted_mobile_density_bound {n r k : ℕ} (K S : Finset (Finset (Fin n)))
+theorem bounded_mobile_density_bound {n r R k : ℕ} (K S : Finset (Finset (Fin n)))
     {X : Finset (Fin n)} (hX : X ∈ K) (hr : 2 ≤ r)
     (size : ∀ A ∈ K, r ≤ A.card) (xrank : X.card = r)
-    (mobileRank : ∀ Y ∈ S, Y.card = r)
+    (mobileRank : ∀ Y ∈ S, Y.card ≤ R)
     (linear : ∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1)
     (mobile : ∀ Y ∈ S, Y ∈ K.erase X ∧ (X ∩ Y).Nonempty)
     (c : Finset (Fin n) → Fin k)
     (blocked : ∀ Y ∈ S, ∀ i, ∃ A ∈ K.erase X, (Y ∩ A).Nonempty ∧ c A = i) :
-    S.card * (k + 1 - ((n - 1) / (r - 1) + (r - 1) * (r - 1))) ≤
+    S.card * (k + 1 - ((n - 1) / (r - 1) + (r - 1) * (R - 1))) ≤
       ∑ A ∈ (K.erase X).filter (fun A => ¬ (X ∩ A).Nonempty), r * A.card := by
   classical
   let hits (Y A : Finset (Fin n)) := (Y ∩ A).Nonempty
@@ -58,7 +58,11 @@ theorem weighted_mobile_density_bound {n r k : ℕ} (K S : Finset (Finset (Fin n
       (fun A hA B hB => linear A (mem_filter.mp hA).1 B (mem_filter.mp hB).1)
       xW yW (mem_erase.mp hYE).1.symm (mem_inter.mp hv).1 (mem_inter.mp hv).2
       (fun C hC => (mem_filter.mp hC).2.1) (fun C hC => (mem_filter.mp hC).2.2)
-    rw [xrank, mobileRank Y hYS] at bound
+    rw [xrank] at bound
+    have reduced : Y.card - 1 ≤ R - 1 := by
+      have rankCap := mobileRank Y hYS
+      omega
+    have offCap := Nat.mul_le_mul_left (r - 1) reduced
     have withX : insert X (N.filter (hits X)) ⊆ W := by
       intro A hA
       rcases mem_insert.mp hA with rfl | hA
@@ -69,7 +73,7 @@ theorem weighted_mobile_density_bound {n r k : ℕ} (K S : Finset (Finset (Fin n
     have fresh : X ∉ N.filter (hits X) := by
       intro h
       exact notMem_erase X _ (mem_filter.mp (mem_filter.mp h).1).1
-    have cap := (card_le_card withX).trans bound
+    have cap := ((card_le_card withX).trans bound).trans (Nat.add_le_add_left offCap _)
     rw [card_insert_of_notMem fresh] at cap
     have outside : N.filter (fun A => ¬ hits X A) = D.filter (hits Y) := by
       ext A
@@ -91,6 +95,21 @@ theorem weighted_mobile_density_bound {n r k : ℕ} (K S : Finset (Finset (Fin n
       (fun Y hY => (mobile Y (mem_filter.mp hY).1).2)
       (fun Y hY => by simpa only [hits, inter_comm A Y] using (mem_filter.mp hY).2)
     simpa only [xrank] using bound
+
+/-- Distinguished lines of the exact minimum rank give the square off-pencil
+cost, with no upper rank assumption on the remaining lines. -/
+theorem weighted_mobile_density_bound {n r k : ℕ} (K S : Finset (Finset (Fin n)))
+    {X : Finset (Fin n)} (hX : X ∈ K) (hr : 2 ≤ r)
+    (size : ∀ A ∈ K, r ≤ A.card) (xrank : X.card = r)
+    (mobileRank : ∀ Y ∈ S, Y.card = r)
+    (linear : ∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1)
+    (mobile : ∀ Y ∈ S, Y ∈ K.erase X ∧ (X ∩ Y).Nonempty)
+    (c : Finset (Fin n) → Fin k)
+    (blocked : ∀ Y ∈ S, ∀ i, ∃ A ∈ K.erase X, (Y ∩ A).Nonempty ∧ c A = i) :
+    S.card * (k + 1 - ((n - 1) / (r - 1) + (r - 1) * (r - 1))) ≤
+      ∑ A ∈ (K.erase X).filter (fun A => ¬ (X ∩ A).Nonempty), r * A.card :=
+  bounded_mobile_density_bound K S hX hr size xrank
+    (fun Y hY => (mobileRank Y hY).le) linear mobile c blocked
 
 /-- The weighted obstruction specialized to uniform rank. -/
 theorem mobile_density_bound {n r k : ℕ} (K S : Finset (Finset (Fin n)))
