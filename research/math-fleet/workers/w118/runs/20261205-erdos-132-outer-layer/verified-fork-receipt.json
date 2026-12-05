@@ -1,0 +1,62 @@
+{
+  "problem": "erdos-132.R2.H2.R1.H1",
+  "kernel_result": "VERIFIED",
+  "submission_status": "SUBMITTED",
+  "submitted_issue": "https://github.com/lefttosolve2/open-math-agents/issues/196887",
+  "upstream": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+  "fork_commit": "4fa152e947ed7008233b448a16f78083fd7b856d",
+  "fork_file": "https://github.com/tharunekam/open-math-agents/blob/4fa152e947ed7008233b448a16f78083fd7b856d/proofs/erdos-132.R2.H2.R1.H1.lean",
+  "worker_workflow_commit": "88c2af8ba1ab3f456c449f7acbca0cee97dc73b9",
+  "job": "https://github.com/tharunekam/math-work/actions/runs/47496853032/job/145601807395",
+  "job_conclusion": "success",
+  "kernel_exit": 0,
+  "official_submission_checker_exit": 1,
+  "official_submission_result": {
+    "file": "proofs/erdos-132.R2.H2.R1.H1.lean",
+    "type": "step",
+    "problem": "erdos-132.R2.H2.R1.H1",
+    "ok": false,
+    "kind": "open",
+    "polarity": "disproof",
+    "theorem": "OMA.disproof",
+    "imports": "OMAReductions.R_erdos_132_R2_H2_R1",
+    "errors": [
+      "step disproof submissions are not enabled yet; file a false-step review report"
+    ],
+    "target": "OMA.R_erdos_132_R2_H2_R1.H1",
+    "prerequisite": "reductions/erdos-132.R2.H2.R1.lean",
+    "needsReduction": "erdos-132.R2.H2.R1",
+    "verdict": "rejected",
+    "reason": "lint: step disproof submissions are not enabled yet; file a false-step review report",
+    "log": ""
+  },
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "2f7edc35adc88abfce5d2fc8ede1db8c3e67babce6a1f1daed86f3f7d7ec0652",
+  "target": "¬ (OMA.R_erdos_132_R2_H2_R1.H1)",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checks": [
+    "Checked out both exact revisions and verified the sole changed file against its parent",
+    "Verified the bytes are identical to the original worker disproof",
+    "Checked the exact negated upstream declaration and its kernel axiom closure"
+  ],
+  "checker_output": [
+    "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+    "88c2af8ba1ab3f456c449f7acbca0cee97dc73b9",
+    "+ lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean",
+    "OMAStatements/S_erdos_132.lean:55:8: warning: declaration uses `sorry`",
+    "+ lean -o OMAReductions/R_erdos_132_R2.olean OMAReductions/R_erdos_132_R2.lean",
+    "+ lean -o OMAReductions/R_erdos_132_R2_H2_R1.olean OMAReductions/R_erdos_132_R2_H2_R1.lean",
+    "2f7edc35adc88abfce5d2fc8ede1db8c3e67babce6a1f1daed86f3f7d7ec0652 Counterexample.lean",
+    "+ lean -o Counterexample.olean Counterexample.lean",
+    "+ lean ExactAudit.lean",
+    "'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "Exact declaration and permitted kernel axioms verified. Exit status 0.",
+    "Official checker exit 1",
+    "Official route at this upstream revision: false-step review report."
+  ],
+  "canonical_stub": "The supplied upstream root statement contains its original placeholder at line 55. OMA.disproof has the exact three allowed axioms and does not depend on that placeholder."
+}
