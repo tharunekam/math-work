@@ -1,0 +1,668 @@
+﻿2026-12-05T19:24:29.9582724Z Current runner version: '2.338.2'
+2026-12-05T19:24:29.9605617Z ##[group]Runner Image Provisioner
+2026-12-05T19:24:29.9606351Z Hosted Compute Agent
+2026-12-05T19:24:29.9606864Z Version: 20261111.635
+2026-12-05T19:24:29.9607360Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T19:24:29.9608000Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T19:24:29.9608554Z Worker ID: {bc0109a5-bf5e-4772-aa0f-432161b4675f}
+2026-12-05T19:24:29.9609138Z Region: eastus2
+2026-12-05T19:24:29.9609628Z Cloud: Azure
+2026-12-05T19:24:29.9610077Z ##[endgroup]
+2026-12-05T19:24:29.9611309Z ##[group]Operating System
+2026-12-05T19:24:29.9612032Z Ubuntu
+2026-12-05T19:24:29.9612527Z 26.04.1
+2026-12-05T19:24:29.9612990Z LTS
+2026-12-05T19:24:29.9613428Z ##[endgroup]
+2026-12-05T19:24:29.9613991Z ##[group]Runner Image
+2026-12-05T19:24:29.9614637Z Image: ubuntu-26.04
+2026-12-05T19:24:29.9615087Z Version: 20261129.15.1
+2026-12-05T19:24:29.9616282Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T19:24:29.9617600Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T19:24:29.9618382Z ##[endgroup]
+2026-12-05T19:24:29.9619580Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T19:24:29.9621332Z Actions: write
+2026-12-05T19:24:29.9622186Z Contents: write
+2026-12-05T19:24:29.9622677Z Issues: write
+2026-12-05T19:24:29.9623129Z Metadata: read
+2026-12-05T19:24:29.9623657Z PullRequests: write
+2026-12-05T19:24:29.9624128Z ##[endgroup]
+2026-12-05T19:24:29.9625798Z Secret source: Actions
+2026-12-05T19:24:29.9626726Z Cache mode: write
+2026-12-05T19:24:29.9627306Z Prepare workflow directory
+2026-12-05T19:24:29.9931131Z Prepare all required actions
+2026-12-05T19:24:29.9985972Z Getting action download info
+2026-12-05T19:24:30.1471317Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T19:24:30.2492872Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-05T19:24:30.4394026Z Complete job name: batch (5)
+2026-12-05T19:24:30.5413960Z ##[group]Run actions/checkout@v4
+2026-12-05T19:24:30.5414624Z with:
+2026-12-05T19:24:30.5414964Z   ref: main
+2026-12-05T19:24:30.5415303Z   fetch-depth: 1
+2026-12-05T19:24:30.5415685Z   persist-credentials: false
+2026-12-05T19:24:30.5416134Z   sparse-checkout: tools
+data
+.github
+
+2026-12-05T19:24:30.5416620Z   repository: lefttosolve2/open-math-agents
+2026-12-05T19:24:30.5419592Z   token: ***
+2026-12-05T19:24:30.5419960Z   ssh-strict: true
+2026-12-05T19:24:30.5420372Z   ssh-user: git
+2026-12-05T19:24:30.5420726Z   clean: true
+2026-12-05T19:24:30.5421099Z   sparse-checkout-cone-mode: true
+2026-12-05T19:24:30.5421521Z   fetch-tags: false
+2026-12-05T19:24:30.5422042Z   show-progress: true
+2026-12-05T19:24:30.5422411Z   lfs: false
+2026-12-05T19:24:30.5422761Z   submodules: false
+2026-12-05T19:24:30.5423134Z   set-safe-directory: true
+2026-12-05T19:24:30.5423556Z   allow-unsafe-pr-checkout: false
+2026-12-05T19:24:30.5424172Z env:
+2026-12-05T19:24:30.5424521Z   ELAN_HOME: /mnt/oma/elan
+2026-12-05T19:24:30.5424939Z   OMA_FC: /mnt/oma/fc
+2026-12-05T19:24:30.5425306Z   BC: /mnt/oma/batch
+2026-12-05T19:24:30.5425667Z   WS: /mnt/oma/ws
+2026-12-05T19:24:30.5426014Z   CHECK_MEM: 6G
+2026-12-05T19:24:30.5426353Z   LANES: 3
+2026-12-05T19:24:30.5426696Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-05T19:24:30.5427113Z ##[endgroup]
+2026-12-05T19:24:30.8164811Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-05T19:24:30.8166668Z ##[group]Getting Git version info
+2026-12-05T19:24:30.8167709Z Working directory is '/home/runner/work/open-math-agents/open-math-agents'
+2026-12-05T19:24:30.8168727Z [command]/usr/bin/git version
+2026-12-05T19:24:30.8169207Z git version 2.56.1
+2026-12-05T19:24:30.8182154Z ##[endgroup]
+2026-12-05T19:24:30.8193377Z Temporarily overriding HOME='/home/runner/work/_temp/6d88b2f2-ec10-426d-a67c-19e8ab22ca88' before making global git config changes
+2026-12-05T19:24:30.8194720Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T19:24:30.8198326Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-12-05T19:24:30.8391823Z Deleting the contents of '/home/runner/work/open-math-agents/open-math-agents'
+2026-12-05T19:24:30.8394757Z ##[group]Initializing the repository
+2026-12-05T19:24:30.8398645Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents
+2026-12-05T19:24:30.8522992Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T19:24:30.8524245Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T19:24:30.8525317Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T19:24:30.8526591Z hint: call:
+2026-12-05T19:24:30.8527503Z hint:
+2026-12-05T19:24:30.8528357Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T19:24:30.8528918Z hint:
+2026-12-05T19:24:30.8529434Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T19:24:30.8530349Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T19:24:30.8531014Z hint:
+2026-12-05T19:24:30.8531382Z hint: 	git branch -m <name>
+2026-12-05T19:24:30.8531988Z hint:
+2026-12-05T19:24:30.8532549Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T19:24:30.8535777Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/.git/
+2026-12-05T19:24:30.8546291Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-05T19:24:30.8597991Z ##[endgroup]
+2026-12-05T19:24:30.8601155Z ##[group]Disabling automatic garbage collection
+2026-12-05T19:24:30.8602197Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T19:24:30.8633073Z ##[endgroup]
+2026-12-05T19:24:30.8634073Z ##[group]Setting up auth
+2026-12-05T19:24:30.8639390Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T19:24:30.8675298Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T19:24:30.9770501Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T19:24:30.9802747Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T19:24:31.0058128Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T19:24:31.0091426Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T19:24:31.0344700Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T19:24:31.0382056Z ##[endgroup]
+2026-12-05T19:24:31.0389304Z ##[group]Fetching the repository
+2026-12-05T19:24:31.0390904Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-12-05T19:25:28.9654495Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-05T19:25:28.9655224Z  * [new branch]      main       -> origin/main
+2026-12-05T19:25:28.9658625Z ##[endgroup]
+2026-12-05T19:25:28.9659160Z ##[group]Determining the checkout info
+2026-12-05T19:25:28.9666339Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-05T19:25:28.9693938Z   origin/main
+2026-12-05T19:25:28.9697711Z ##[endgroup]
+2026-12-05T19:25:28.9698356Z ##[group]Setting up sparse checkout
+2026-12-05T19:25:28.9702693Z [command]/usr/bin/git sparse-checkout set tools data .github
+2026-12-05T19:25:28.9757037Z ##[endgroup]
+2026-12-05T19:25:28.9757460Z ##[group]Checking out the ref
+2026-12-05T19:25:28.9761007Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-05T19:25:39.2613307Z Updating files:   0% (1/180)
+2026-12-05T19:25:39.2613809Z Updating files:   1% (2/180)
+2026-12-05T19:25:39.2614140Z Updating files:   2% (4/180)
+2026-12-05T19:25:39.2633759Z Updating files:   3% (6/180)
+2026-12-05T19:25:39.2634176Z Updating files:   4% (8/180)
+2026-12-05T19:25:39.2634508Z Updating files:   5% (9/180)
+2026-12-05T19:25:39.2634829Z Updating files:   6% (11/180)
+2026-12-05T19:25:39.2635138Z Updating files:   7% (13/180)
+2026-12-05T19:25:39.2635446Z Updating files:   8% (15/180)
+2026-12-05T19:25:39.2635757Z Updating files:   9% (17/180)
+2026-12-05T19:25:39.2636067Z Updating files:  10% (18/180)
+2026-12-05T19:25:39.2636414Z Updating files:  11% (20/180)
+2026-12-05T19:25:39.2636713Z Updating files:  12% (22/180)
+2026-12-05T19:25:39.2637033Z Updating files:  13% (24/180)
+2026-12-05T19:25:39.2637340Z Updating files:  14% (26/180)
+2026-12-05T19:25:39.2637674Z Updating files:  15% (27/180)
+2026-12-05T19:25:39.2637987Z Updating files:  16% (29/180)
+2026-12-05T19:25:39.2638320Z Updating files:  17% (31/180)
+2026-12-05T19:25:39.2638697Z Updating files:  18% (33/180)
+2026-12-05T19:25:39.2638996Z Updating files:  19% (35/180)
+2026-12-05T19:25:39.2639299Z Updating files:  20% (36/180)
+2026-12-05T19:25:39.2639590Z Updating files:  21% (38/180)
+2026-12-05T19:25:39.2639889Z Updating files:  22% (40/180)
+2026-12-05T19:25:39.2640249Z Updating files:  23% (42/180)
+2026-12-05T19:25:39.2640550Z Updating files:  24% (44/180)
+2026-12-05T19:25:39.2640855Z Updating files:  25% (45/180)
+2026-12-05T19:25:39.2641145Z Updating files:  26% (47/180)
+2026-12-05T19:25:39.2641441Z Updating files:  27% (49/180)
+2026-12-05T19:25:39.2662610Z Updating files:  28% (51/180)
+2026-12-05T19:25:39.2663226Z Updating files:  29% (53/180)
+2026-12-05T19:25:39.2663557Z Updating files:  30% (54/180)
+2026-12-05T19:25:39.2663851Z Updating files:  31% (56/180)
+2026-12-05T19:25:39.2664140Z Updating files:  32% (58/180)
+2026-12-05T19:25:39.2664620Z Updating files:  33% (60/180)
+2026-12-05T19:25:39.2664821Z Updating files:  34% (62/180)
+2026-12-05T19:25:39.2665012Z Updating files:  35% (63/180)
+2026-12-05T19:25:39.2665204Z Updating files:  36% (65/180)
+2026-12-05T19:25:39.2665388Z Updating files:  37% (67/180)
+2026-12-05T19:25:39.2665579Z Updating files:  38% (69/180)
+2026-12-05T19:25:39.2759615Z Updating files:  39% (71/180)
+2026-12-05T19:25:39.2769061Z Updating files:  40% (72/180)
+2026-12-05T19:25:39.3359256Z Updating files:  41% (74/180)
+2026-12-05T19:25:39.3380017Z Updating files:  42% (76/180)
+2026-12-05T19:25:39.3390242Z Updating files:  43% (78/180)
+2026-12-05T19:25:39.3402356Z Updating files:  44% (80/180)
+2026-12-05T19:25:39.3412103Z Updating files:  45% (81/180)
+2026-12-05T19:25:39.3414626Z Updating files:  46% (83/180)
+2026-12-05T19:25:39.3418569Z Updating files:  47% (85/180)
+2026-12-05T19:25:39.3452068Z Updating files:  48% (87/180)
+2026-12-05T19:25:39.3459126Z Updating files:  49% (89/180)
+2026-12-05T19:25:39.3558052Z Updating files:  50% (90/180)
+2026-12-05T19:25:39.3561608Z Updating files:  51% (92/180)
+2026-12-05T19:25:39.3565678Z Updating files:  52% (94/180)
+2026-12-05T19:25:39.3576628Z Updating files:  53% (96/180)
+2026-12-05T19:25:39.3576996Z Updating files:  54% (98/180)
+2026-12-05T19:25:39.3580809Z Updating files:  55% (99/180)
+2026-12-05T19:25:39.3582869Z Updating files:  56% (101/180)
+2026-12-05T19:25:39.3585018Z Updating files:  57% (103/180)
+2026-12-05T19:25:39.3587902Z Updating files:  58% (105/180)
+2026-12-05T19:25:39.3588861Z Updating files:  59% (107/180)
+2026-12-05T19:25:39.3592099Z Updating files:  60% (108/180)
+2026-12-05T19:25:39.3594010Z Updating files:  61% (110/180)
+2026-12-05T19:25:39.3596155Z Updating files:  62% (112/180)
+2026-12-05T19:25:39.3597286Z Updating files:  63% (114/180)
+2026-12-05T19:25:39.3678474Z Updating files:  64% (116/180)
+2026-12-05T19:25:39.3679658Z Updating files:  65% (117/180)
+2026-12-05T19:25:39.3680193Z Updating files:  66% (119/180)
+2026-12-05T19:25:39.3681015Z Updating files:  67% (121/180)
+2026-12-05T19:25:39.3681432Z Updating files:  68% (123/180)
+2026-12-05T19:25:39.3682037Z Updating files:  69% (125/180)
+2026-12-05T19:25:39.3682242Z Updating files:  70% (126/180)
+2026-12-05T19:25:39.3682455Z Updating files:  71% (128/180)
+2026-12-05T19:25:39.3682656Z Updating files:  72% (130/180)
+2026-12-05T19:25:39.3682851Z Updating files:  73% (132/180)
+2026-12-05T19:25:39.3683060Z Updating files:  74% (134/180)
+2026-12-05T19:25:39.3683256Z Updating files:  75% (135/180)
+2026-12-05T19:25:39.3683451Z Updating files:  76% (137/180)
+2026-12-05T19:25:39.3683651Z Updating files:  77% (139/180)
+2026-12-05T19:25:39.3683845Z Updating files:  78% (141/180)
+2026-12-05T19:25:39.3684057Z Updating files:  79% (143/180)
+2026-12-05T19:25:39.3684267Z Updating files:  80% (144/180)
+2026-12-05T19:25:39.3684462Z Updating files:  81% (146/180)
+2026-12-05T19:25:39.3684650Z Updating files:  82% (148/180)
+2026-12-05T19:25:39.3684839Z Updating files:  83% (150/180)
+2026-12-05T19:25:39.3685042Z Updating files:  84% (152/180)
+2026-12-05T19:25:39.3685235Z Updating files:  85% (153/180)
+2026-12-05T19:25:39.3685422Z Updating files:  86% (155/180)
+2026-12-05T19:25:39.3685623Z Updating files:  87% (157/180)
+2026-12-05T19:25:39.3685819Z Updating files:  88% (159/180)
+2026-12-05T19:25:39.3686012Z Updating files:  89% (161/180)
+2026-12-05T19:25:39.3686203Z Updating files:  90% (162/180)
+2026-12-05T19:25:39.3686392Z Updating files:  91% (164/180)
+2026-12-05T19:25:39.3686579Z Updating files:  92% (166/180)
+2026-12-05T19:25:39.3686765Z Updating files:  93% (168/180)
+2026-12-05T19:25:39.3686952Z Updating files:  94% (170/180)
+2026-12-05T19:25:39.3687145Z Updating files:  95% (171/180)
+2026-12-05T19:25:39.3687336Z Updating files:  96% (173/180)
+2026-12-05T19:25:39.3687532Z Updating files:  97% (175/180)
+2026-12-05T19:25:39.3687719Z Updating files:  98% (177/180)
+2026-12-05T19:25:39.3687906Z Updating files:  99% (179/180)
+2026-12-05T19:25:39.3688094Z Updating files: 100% (180/180)
+2026-12-05T19:25:39.3688308Z Updating files: 100% (180/180), done.
+2026-12-05T19:25:39.4235532Z Switched to a new branch 'main'
+2026-12-05T19:25:39.4266873Z branch 'main' set up to track 'origin/main'.
+2026-12-05T19:25:39.4292531Z ##[endgroup]
+2026-12-05T19:25:39.4345717Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T19:25:39.4369704Z 6df707e7e05db3a4a0287251f5c07803ea12af2b
+2026-12-05T19:25:39.4378959Z ##[group]Removing auth
+2026-12-05T19:25:39.4383071Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T19:25:39.4411252Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T19:25:39.4768050Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T19:25:39.4796103Z http.https://github.com/.extraheader
+2026-12-05T19:25:39.4803835Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T19:25:39.4834511Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T19:25:39.5184954Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T19:25:39.5218647Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T19:25:39.5564238Z ##[endgroup]
+2026-12-05T19:25:39.5751191Z ##[group]Run date +%s > "$RUNNER_TEMP/job-start"   # for the restart's time budget (Start the next loop)
+2026-12-05T19:25:39.5752117Z [36;1mdate +%s > "$RUNNER_TEMP/job-start"   # for the restart's time budget (Start the next loop)[0m
+2026-12-05T19:25:39.5752614Z [36;1msudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma[0m
+2026-12-05T19:25:39.5753119Z [36;1mcommand -v bwrap > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap > /dev/null; }[0m
+2026-12-05T19:25:39.5753866Z [36;1m# Ubuntu 24.04 confines unprivileged user namespaces with AppArmor; bubblewrap needs them[0m
+2026-12-05T19:25:39.5754327Z [36;1msudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true[0m
+2026-12-05T19:25:39.5754831Z [36;1mbwrap --unshare-all --die-with-parent --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \[0m
+2026-12-05T19:25:39.5755388Z [36;1m  --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp /usr/bin/true[0m
+2026-12-05T19:25:39.5755821Z [36;1mmkdir -p "$BC"[0m
+2026-12-05T19:25:39.5789060Z shell: /usr/bin/bash -e {0}
+2026-12-05T19:25:39.5789286Z env:
+2026-12-05T19:25:39.5789468Z   ELAN_HOME: /mnt/oma/elan
+2026-12-05T19:25:39.5789665Z   OMA_FC: /mnt/oma/fc
+2026-12-05T19:25:39.5789838Z   BC: /mnt/oma/batch
+2026-12-05T19:25:39.5790009Z   WS: /mnt/oma/ws
+2026-12-05T19:25:39.5790181Z   CHECK_MEM: 6G
+2026-12-05T19:25:39.5790367Z   LANES: 3
+2026-12-05T19:25:39.5790534Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-05T19:25:39.5790741Z ##[endgroup]
+2026-12-05T19:25:39.6460834Z ##[group]Run C=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+2026-12-05T19:25:39.6461491Z [36;1mC=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')[0m
+2026-12-05T19:25:39.6462145Z [36;1mecho "commit=$C" >> "$GITHUB_OUTPUT"[0m
+2026-12-05T19:25:39.6462401Z [36;1mgit init -q "$OMA_FC" && cd "$OMA_FC"[0m
+2026-12-05T19:25:39.6462755Z [36;1mgit remote add origin https://github.com/google-deepmind/formal-conjectures[0m
+2026-12-05T19:25:39.6463153Z [36;1mgit fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD[0m
+2026-12-05T19:25:39.6493436Z shell: /usr/bin/bash -e {0}
+2026-12-05T19:25:39.6493656Z env:
+2026-12-05T19:25:39.6493834Z   ELAN_HOME: /mnt/oma/elan
+2026-12-05T19:25:39.6494037Z   OMA_FC: /mnt/oma/fc
+2026-12-05T19:25:39.6494210Z   BC: /mnt/oma/batch
+2026-12-05T19:25:39.6494405Z   WS: /mnt/oma/ws
+2026-12-05T19:25:39.6494573Z   CHECK_MEM: 6G
+2026-12-05T19:25:39.6494772Z   LANES: 3
+2026-12-05T19:25:39.6494941Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-05T19:25:39.6495151Z ##[endgroup]
+2026-12-05T19:25:40.1018026Z ##[group]Run actions/cache/restore@v4
+2026-12-05T19:25:40.1018264Z with:
+2026-12-05T19:25:40.1018449Z   path: /mnt/oma/elan
+/mnt/oma/fc/.lake
+
+2026-12-05T19:25:40.1018732Z   key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T19:25:40.1019002Z   fail-on-cache-miss: true
+2026-12-05T19:25:40.1019199Z   enableCrossOsArchive: false
+2026-12-05T19:25:40.1019399Z   lookup-only: false
+2026-12-05T19:25:40.1019575Z env:
+2026-12-05T19:25:40.1019729Z   ELAN_HOME: /mnt/oma/elan
+2026-12-05T19:25:40.1019910Z   OMA_FC: /mnt/oma/fc
+2026-12-05T19:25:40.1020080Z   BC: /mnt/oma/batch
+2026-12-05T19:25:40.1020249Z   WS: /mnt/oma/ws
+2026-12-05T19:25:40.1020415Z   CHECK_MEM: 6G
+2026-12-05T19:25:40.1020574Z   LANES: 3
+2026-12-05T19:25:40.1020734Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-05T19:25:40.1020950Z ##[endgroup]
+2026-12-05T19:25:40.1933834Z (node:2332) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T19:25:40.1934632Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T19:25:40.2736226Z Cache hit for: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T19:25:40.2814748Z (node:2332) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T19:25:41.3532740Z Received 268435456 of 3317829842 (8.1%), 250.7 MBs/sec
+2026-12-05T19:25:42.3517633Z Received 532676608 of 3317829842 (16.1%), 251.4 MBs/sec
+2026-12-05T19:25:43.3603254Z Received 780140544 of 3317829842 (23.5%), 245.7 MBs/sec
+2026-12-05T19:25:44.3587880Z Received 994050048 of 3317829842 (30.0%), 235.4 MBs/sec
+2026-12-05T19:25:45.3659004Z Received 1291845632 of 3317829842 (38.9%), 244.7 MBs/sec
+2026-12-05T19:25:46.3653971Z Received 1593835520 of 3317829842 (48.0%), 251.9 MBs/sec
+2026-12-05T19:25:47.3941952Z Received 1879048192 of 3317829842 (56.6%), 253.7 MBs/sec
+2026-12-05T19:25:48.4040160Z Received 2155872256 of 3317829842 (65.0%), 254.7 MBs/sec
+2026-12-05T19:25:49.4042913Z Received 2474639360 of 3317829842 (74.6%), 260.1 MBs/sec
+2026-12-05T19:25:50.4080564Z Received 2701131776 of 3317829842 (81.4%), 255.7 MBs/sec
+2026-12-05T19:25:51.4074250Z Received 3032481792 of 3317829842 (91.4%), 261.1 MBs/sec
+2026-12-05T19:25:52.4078571Z Received 3279945728 of 3317829842 (98.9%), 259.0 MBs/sec
+2026-12-05T19:25:52.5066450Z Received 3317829842 of 3317829842 (100.0%), 259.9 MBs/sec
+2026-12-05T19:25:52.5068526Z Cache Size: ~3164 MB (3317829842 B)
+2026-12-05T19:25:52.5123924Z [command]/usr/bin/tar -xf /home/runner/work/_temp/63bcb6df-d073-42c0-960b-e2ce56674007/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-12-05T19:26:52.5418680Z Cache restored successfully
+2026-12-05T19:26:52.7902987Z Cache restored from key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T19:26:53.2756015Z ##[group]Run actions/cache/restore@v4
+2026-12-05T19:26:53.2756404Z with:
+2026-12-05T19:26:53.2756688Z   path: /mnt/oma/fc-pinned-build
+2026-12-05T19:26:53.2757510Z   key: lean-pinned-v1-X64-9097e2f90e66d2f6244209cb1c07f7120d17ec53-e702821a04047d5455e248de7f09c94be30a6bd718db946c09aae70287937d10
+2026-12-05T19:26:53.2758324Z   enableCrossOsArchive: false
+2026-12-05T19:26:53.2758645Z   fail-on-cache-miss: false
+2026-12-05T19:26:53.2758950Z   lookup-only: false
+2026-12-05T19:26:53.2759200Z env:
+2026-12-05T19:26:53.2759366Z   ELAN_HOME: /mnt/oma/elan
+2026-12-05T19:26:53.2759556Z   OMA_FC: /mnt/oma/fc
+2026-12-05T19:26:53.2759737Z   BC: /mnt/oma/batch
+2026-12-05T19:26:53.2759917Z   WS: /mnt/oma/ws
+2026-12-05T19:26:53.2760082Z   CHECK_MEM: 6G
+2026-12-05T19:26:53.2760246Z   LANES: 3
+2026-12-05T19:26:53.2760433Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-05T19:26:53.2760650Z ##[endgroup]
+2026-12-05T19:26:53.4454808Z (node:2376) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T19:26:53.4455628Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T19:26:53.5241142Z Cache hit for: lean-pinned-v1-X64-9097e2f90e66d2f6244209cb1c07f7120d17ec53-e702821a04047d5455e248de7f09c94be30a6bd718db946c09aae70287937d10
+2026-12-05T19:26:53.5329435Z (node:2376) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T19:26:53.6436445Z Received 991290 of 991290 (100.0%), 14.1 MBs/sec
+2026-12-05T19:26:53.6962850Z Cache Size: ~1 MB (991290 B)
+2026-12-05T19:26:53.6963945Z [command]/usr/bin/tar -xf /home/runner/work/_temp/59ce4025-7096-4a74-abce-25f75d406e1c/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-12-05T19:26:53.7582943Z Cache restored successfully
+2026-12-05T19:26:53.7644220Z Cache restored from key: lean-pinned-v1-X64-9097e2f90e66d2f6244209cb1c07f7120d17ec53-e702821a04047d5455e248de7f09c94be30a6bd718db946c09aae70287937d10
+2026-12-05T19:26:53.8205089Z ##[group]Run cp -a /mnt/oma/fc-pinned-build/. "$OMA_FC/.lake/build/"
+2026-12-05T19:26:53.8205479Z [36;1mcp -a /mnt/oma/fc-pinned-build/. "$OMA_FC/.lake/build/"[0m
+2026-12-05T19:26:53.8494546Z shell: /usr/bin/bash -e {0}
+2026-12-05T19:26:53.8494791Z env:
+2026-12-05T19:26:53.8494973Z   ELAN_HOME: /mnt/oma/elan
+2026-12-05T19:26:53.8495192Z   OMA_FC: /mnt/oma/fc
+2026-12-05T19:26:53.8495378Z   BC: /mnt/oma/batch
+2026-12-05T19:26:53.8495558Z   WS: /mnt/oma/ws
+2026-12-05T19:26:53.8495741Z   CHECK_MEM: 6G
+2026-12-05T19:26:53.8495908Z   LANES: 3
+2026-12-05T19:26:53.8496086Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-05T19:26:53.8496306Z ##[endgroup]
+2026-12-05T19:26:53.9384416Z ##[group]Run git clone -q --filter=blob:none --no-checkout "https://github.com/lefttosolve2/open-math-agents" "$WS"
+2026-12-05T19:26:53.9385080Z [36;1mgit clone -q --filter=blob:none --no-checkout "https://github.com/lefttosolve2/open-math-agents" "$WS"[0m
+2026-12-05T19:26:53.9385575Z [36;1mgit -C "$WS" sparse-checkout set tools data reductions statements[0m
+2026-12-05T19:26:53.9385893Z [36;1mgit -C "$WS" checkout -q main[0m
+2026-12-05T19:26:53.9416262Z shell: /usr/bin/bash -e {0}
+2026-12-05T19:26:53.9416480Z env:
+2026-12-05T19:26:53.9416663Z   ELAN_HOME: /mnt/oma/elan
+2026-12-05T19:26:53.9416866Z   OMA_FC: /mnt/oma/fc
+2026-12-05T19:26:53.9417059Z   BC: /mnt/oma/batch
+2026-12-05T19:26:53.9417238Z   WS: /mnt/oma/ws
+2026-12-05T19:26:53.9417410Z   CHECK_MEM: 6G
+2026-12-05T19:26:53.9417580Z   LANES: 3
+2026-12-05T19:26:53.9417753Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-05T19:26:53.9417973Z ##[endgroup]
+2026-12-05T19:34:37.8077131Z ##[group]Run set -o pipefail
+2026-12-05T19:34:37.8077394Z [36;1mset -o pipefail[0m
+2026-12-05T19:34:37.8077749Z [36;1mdate +%s > "$RUNNER_TEMP/work-start"[0m
+2026-12-05T19:34:37.8078009Z [36;1mif [[ -n $SITE_RELEASE ]]; then[0m
+2026-12-05T19:34:37.8078442Z [36;1m  bash tools/site_batch.sh --release "$SITE_RELEASE" 2>&1 | tee batch-report.txt   # a maintainer's release, alone[0m
+2026-12-05T19:34:37.8078856Z [36;1melif [[ -n $PR ]]; then[0m
+2026-12-05T19:34:37.8079130Z [36;1m  bash tools/batch_pr.sh "$PR" 2>&1 | tee batch-report.txt[0m
+2026-12-05T19:34:37.8079420Z [36;1melif [[ $DRY_RUN == 1 ]]; then[0m
+2026-12-05T19:34:37.8079822Z [36;1m  bash tools/batch_pr.sh --queue 2>&1 | tee batch-report.txt    # check and report every open batch, once[0m
+2026-12-05T19:34:37.8080231Z [36;1melif [[ $CREDIT_ONLY == 1 ]]; then[0m
+2026-12-05T19:34:37.8080607Z [36;1m  bash tools/batch_pr.sh --sweep 2>&1 | tee batch-report.txt    # held credit that became due, once[0m
+2026-12-05T19:34:37.8081027Z [36;1melif [[ $SHARD == site-* ]]; then[0m
+2026-12-05T19:34:37.8081451Z [36;1m  SITE_LANE_MINUTES=200 bash tools/site_lane.sh 2>&1 | tee batch-report.txt   # the site's queue only, claim after claim[0m
+2026-12-05T19:34:37.8082599Z [36;1melse[0m
+2026-12-05T19:34:37.8082838Z [36;1m  BATCH_LOOP_MINUTES=200 BATCH_SHARDS=6 BATCH_SHARD=5 \[0m
+2026-12-05T19:34:37.8083247Z [36;1m    bash tools/batch_pr.sh --loop 2>&1 | tee batch-report.txt   # shard 0 also sweeps[0m
+2026-12-05T19:34:37.8083569Z [36;1mfi[0m
+2026-12-05T19:34:37.8112346Z shell: /usr/bin/bash -e {0}
+2026-12-05T19:34:37.8112564Z env:
+2026-12-05T19:34:37.8112731Z   ELAN_HOME: /mnt/oma/elan
+2026-12-05T19:34:37.8112923Z   OMA_FC: /mnt/oma/fc
+2026-12-05T19:34:37.8113111Z   BC: /mnt/oma/batch
+2026-12-05T19:34:37.8113290Z   WS: /mnt/oma/ws
+2026-12-05T19:34:37.8113459Z   CHECK_MEM: 6G
+2026-12-05T19:34:37.8113636Z   LANES: 3
+2026-12-05T19:34:37.8113811Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-05T19:34:37.8115830Z   GH_TOKEN: ***
+2026-12-05T19:34:37.8116051Z   REPO: lefttosolve2/open-math-agents
+2026-12-05T19:34:37.8116287Z   PR: 
+2026-12-05T19:34:37.8116456Z   DRY_RUN: 0
+2026-12-05T19:34:37.8116622Z   CREDIT_ONLY: 0
+2026-12-05T19:34:37.8116802Z   SITE_RELEASE: 
+2026-12-05T19:34:37.8116971Z   SHARD: 5
+2026-12-05T19:34:37.8117136Z ##[endgroup]
+2026-12-05T19:52:51.9252422Z open batches with a head not in the map this pass (not fetched in time): 5831
+2026-12-05T19:52:51.9282856Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T19:59:15.2036023Z 19:53:01 claim c20261205195253235027742: 100 files (receipts 15261..17461)
+2026-12-05T19:59:15.2036569Z 19:54:17 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T19:59:15.2037063Z open batches with a head not in the map this pass (not fetched in time): 5831
+2026-12-05T19:59:15.2037561Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T19:59:15.2038217Z 19:59:15 claim c20261205195253235027742: 100 files, 0 landed
+2026-12-05T20:03:43.6424633Z 19:59:24 claim c202612051959151540126322: 100 files (receipts 19922..20624)
+2026-12-05T20:03:43.6425272Z 19:59:28 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T20:03:43.6425753Z open batches with a head not in the map this pass (not fetched in time): 5831
+2026-12-05T20:03:43.6426420Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T20:03:43.6427020Z 20:03:43 claim c202612051959151540126322: 100 files, 0 landed
+2026-12-05T20:07:56.7510064Z 20:03:54 claim c20261205200344359618916: 86 files (receipts 23440..24051)
+2026-12-05T20:07:56.7510806Z 20:03:58 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T20:07:56.7512252Z open batches with a head not in the map this pass (not fetched in time): 5831
+2026-12-05T20:07:56.7512824Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T20:07:56.7513268Z 20:07:56 claim c20261205200344359618916: 86 files, 0 landed
+2026-12-05T20:12:17.6292576Z 20:08:10 claim c202612052007572965213953: 95 files (receipts 25964..26643)
+2026-12-05T20:12:17.6293324Z 20:08:15 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T20:12:17.6294031Z open batches with a head not in the map this pass (not fetched in time): 5831
+2026-12-05T20:12:17.6294819Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T20:12:17.6295452Z 20:12:17 claim c202612052007572965213953: 95 files, 0 landed
+2026-12-05T20:16:37.7673957Z 20:12:36 claim c20261205201220217469310: 89 files (receipts 8147..27941)
+2026-12-05T20:16:37.7676364Z 20:12:41 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T20:16:37.7677078Z open batches with a head not in the map this pass (not fetched in time): 5831
+2026-12-05T20:16:37.7677740Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T20:16:37.7678295Z 20:16:37 claim c20261205201220217469310: 89 files, 0 landed
+2026-12-05T20:21:31.4265229Z 20:16:50 claim c202612052016392771113722: 82 files (receipts 17345..18253)
+2026-12-05T20:21:31.4265924Z 20:16:55 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T20:21:31.4266528Z open batches with a head not in the map this pass (not fetched in time): 5831
+2026-12-05T20:21:31.4267242Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T20:21:31.4267888Z 20:21:31 claim c202612052016392771113722: 82 files, 0 landed
+2026-12-05T20:21:32.1593660Z fatal: couldn't find remote ref refs/pull/171293/head
+2026-12-05T20:21:32.1648278Z 20:21:32 cannot fetch main and the pull request's head
+2026-12-05T20:21:40.2148204Z fatal: couldn't find remote ref refs/pull/172139/head
+2026-12-05T20:21:40.2202767Z 20:21:40 cannot fetch main and the pull request's head
+2026-12-05T20:21:41.4839450Z fatal: couldn't find remote ref refs/pull/172409/head
+2026-12-05T20:21:41.4889289Z 20:21:41 cannot fetch main and the pull request's head
+2026-12-05T20:25:33.4454406Z 20:25:33 proofs: 1 files on 40648b4df51f12c3daad861935060c0625b443c4
+2026-12-05T20:30:15.7795712Z 20:30:15 proofs/oeis-a336344.R1.H1.R1.H2.lean: again, alone
+2026-12-05T20:34:12.7757169Z 20:34:12 proofs/oeis-a336344.R1.H1.R1.H2.lean: fault checker produced no verdict (exit 124) 
+2026-12-05T20:34:12.7876315Z **Batch #172703**: 1 files, none merged.
+2026-12-05T20:34:12.7876618Z 
+2026-12-05T20:34:12.7876743Z | File | Verdict | Reason |
+2026-12-05T20:34:12.7877058Z |---|---|---|
+2026-12-05T20:34:12.7877397Z | `proofs/oeis-a336344.R1.H1.R1.H2.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-05T20:34:35.5566966Z 20:34:35 proofs: 1 files on 21a2eb0765705688d80c98eb00d0fb0aaf3021f5
+2026-12-05T20:36:50.0328185Z 20:36:50 proofs/Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2.lean: again, alone
+2026-12-05T20:38:36.3354702Z 20:38:36 proofs/Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2.lean: fault checker produced no verdict (exit 124) 
+2026-12-05T20:38:36.3471298Z **Batch #173987**: 1 files, none merged.
+2026-12-05T20:38:36.3471574Z 
+2026-12-05T20:38:36.3471838Z | File | Verdict | Reason |
+2026-12-05T20:38:36.3472149Z |---|---|---|
+2026-12-05T20:38:36.3472678Z | `proofs/Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-05T20:38:52.2693947Z 20:38:52 proofs: 1 files on 3555d12a46c7e7f20057c7667a386016f4b37244
+2026-12-05T20:40:03.5974344Z 20:40:03 proofs/oeis-a300001.lean: again, alone
+2026-12-05T20:41:09.0053737Z 20:41:09 proofs/oeis-a300001.lean: fault checker produced no verdict (exit 124) 
+2026-12-05T20:41:09.0175789Z **Batch #177443**: 1 files, none merged.
+2026-12-05T20:41:09.0176143Z 
+2026-12-05T20:41:09.0176266Z | File | Verdict | Reason |
+2026-12-05T20:41:09.0176576Z |---|---|---|
+2026-12-05T20:41:09.0177013Z | `proofs/oeis-a300001.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-05T20:41:54.0350470Z 20:41:54 the pull request's head moved while it was read
+2026-12-05T20:45:15.5381971Z 20:45:15 statements: 3 files on 8d7fa5c4c9b4de9b24b0270a8f0efafa41da6bef
+2026-12-05T20:45:29.2223180Z 20:45:29 statements/mo-313509.lean: accepted the statement compiles; it now needs a human review of the translation 
+2026-12-05T20:45:29.2324306Z 20:45:29 statements/mo-375881.lean: accepted the statement compiles; it now needs a human review of the translation 
+2026-12-05T20:45:29.2412131Z 20:45:29 statements/mo-400787.lean: accepted the statement compiles; it now needs a human review of the translation 
+2026-12-05T20:45:29.8658058Z 20:45:29 proofs: 3 files on c00aff2edd7d2d6d141a2511dd24a7566f4f98d7
+2026-12-05T20:45:49.4586905Z 20:45:49 proofs/mo-313509.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+2026-12-05T20:45:49.4675279Z 20:45:49 proofs/mo-375881.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+2026-12-05T20:45:49.4763336Z 20:45:49 proofs/mo-400787.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+2026-12-05T20:45:49.9001409Z 20:45:49 #179033 checked: it lands with the loop's next group
+2026-12-05T20:49:12.9713544Z 20:49:12 proofs: 1 files on 781d3bddfa788b71ec1b119b58aa3ba9d45edf71
+2026-12-05T20:49:56.3399151Z 20:49:56 proofs/CongruentNumber.Tunnell_even_converse.R1.H2.R2.H1.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+2026-12-05T20:49:56.5736118Z 20:49:56 #179063 checked: it lands with the loop's next group
+2026-12-05T20:53:41.8481036Z 20:53:41 proofs: 1 files on 2af154808214017a554464939dae415a4f52ceec
+2026-12-05T20:55:44.3491211Z 20:55:44 proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.lean: again, alone
+2026-12-05T20:57:39.9986657Z 20:57:39 proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.lean: fault checker produced no verdict (exit 124) 
+2026-12-05T20:57:40.0104909Z **Batch #179081**: 1 files, none merged.
+2026-12-05T20:57:40.0105153Z 
+2026-12-05T20:57:40.0105249Z | File | Verdict | Reason |
+2026-12-05T20:57:40.0105539Z |---|---|---|
+2026-12-05T20:57:40.0106124Z | `proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-05T20:57:58.1663006Z 20:57:58 group of 2: 2 landed in one push (merged=1)
+2026-12-05T20:58:24.0724966Z **Batch #179033**: 6 files, 6 merged in 71af3f6f6d7afce06360e79833901aef635c4467, 0 not merged.
+2026-12-05T20:58:24.0725336Z 
+2026-12-05T20:58:24.0725424Z | File | Verdict | Reason |
+2026-12-05T20:58:24.0725642Z |---|---|---|
+2026-12-05T20:58:24.0726171Z | `proofs/mo-313509.lean` | merged, credit held until 2026-12-07T20:57Z | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+2026-12-05T20:58:24.0727654Z | `proofs/mo-375881.lean` | merged, credit held until 2026-12-07T20:57Z | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+2026-12-05T20:58:24.0729035Z | `proofs/mo-400787.lean` | merged, credit held until 2026-12-07T20:57Z | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+2026-12-05T20:58:24.0730155Z | `statements/mo-313509.lean` | merged | the statement compiles; it now needs a human review of the translation  |
+2026-12-05T20:58:24.0730724Z | `statements/mo-375881.lean` | merged | the statement compiles; it now needs a human review of the translation  |
+2026-12-05T20:58:24.0731254Z | `statements/mo-400787.lean` | merged | the statement compiles; it now needs a human review of the translation  |
+2026-12-05T20:58:24.0731574Z 
+2026-12-05T20:58:24.0732530Z A proof or reduction of a statement that reached main less than 48 hours earlier (in this batch or otherwise) is credited once the statement is 48 hours old, if it has not been flagged in review meanwhile (sent automatically).
+2026-12-05T20:58:51.2804339Z **Batch #179063**: 1 files, 1 merged in c1a8a42f80b4378c5f829c46a9c54918cf75e920, 0 not merged.
+2026-12-05T20:58:51.2804672Z 
+2026-12-05T20:58:51.2804767Z | File | Verdict | Reason |
+2026-12-05T20:58:51.2804972Z |---|---|---|
+2026-12-05T20:58:51.2805439Z | `proofs/CongruentNumber.Tunnell_even_converse.R1.H2.R2.H1.lean` | merged | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+2026-12-05T20:59:16.5759857Z 20:59:16 proofs: 1 files on 88894af0bf41552080378ced3bdf2035894c0296
+2026-12-05T21:00:03.8854092Z 21:00:03 proofs/wp-hadwiger-conjecture.R1.H1.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+2026-12-05T21:00:04.1785285Z 21:00:04 #179273 checked: it lands with the loop's next group
+2026-12-05T21:02:59.5459462Z **Batch #179279**: 1 files, none merged.
+2026-12-05T21:02:59.5459787Z 
+2026-12-05T21:02:59.5459947Z | File | Verdict | Reason |
+2026-12-05T21:02:59.5460255Z |---|---|---|
+2026-12-05T21:02:59.5460791Z | `proofs/mo-300238.lean` | rejected | an earlier open batch from another author (#178310) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-05T21:05:26.8117599Z 21:05:26 statements: 1 files on 01127d7182411bd357dc4bb2c80c4a195ea7030d
+2026-12-05T21:05:36.0050554Z 21:05:36 statements/mo-173225.lean: accepted the statement compiles; it now needs a human review of the translation 
+2026-12-05T21:05:36.2797893Z 21:05:36 #179405 checked: it lands with the loop's next group
+2026-12-05T21:05:37.8522773Z 21:05:37 push gap: the group lands in 17s
+2026-12-05T21:06:11.3642801Z 21:06:11 group push 1 refused:  ! [remote rejected]       010891f333334dec0657b6c1017e2de00206f339 -> main (cannot lock ref 'refs/heads/main': is at 73b4413cfb87559366276d23440d698c5e8b2aa4 but expected 8fbf73028e53c899fa0d5252b4dd
+2026-12-05T21:06:31.6068894Z 21:06:31 group of 2: 2 landed in one push (merged=1)
+2026-12-05T21:06:56.4391453Z **Batch #179273**: 1 files, 1 merged in 1e69ecfd30ecf79a5ec9230f82c47d75a4f814c1, 0 not merged.
+2026-12-05T21:06:56.4392008Z 
+2026-12-05T21:06:56.4392100Z | File | Verdict | Reason |
+2026-12-05T21:06:56.4392316Z |---|---|---|
+2026-12-05T21:06:56.4392804Z | `proofs/wp-hadwiger-conjecture.R1.H1.lean` | merged | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+2026-12-05T21:07:23.5798408Z **Batch #179405**: 1 files, 1 merged in 3fe7c1e2c5fbe7340658eef7e6721f9ef0e484e2, 0 not merged.
+2026-12-05T21:07:23.5798745Z 
+2026-12-05T21:07:23.5798837Z | File | Verdict | Reason |
+2026-12-05T21:07:23.5799057Z |---|---|---|
+2026-12-05T21:07:23.5799418Z | `statements/mo-173225.lean` | merged | the statement compiles; it now needs a human review of the translation  |
+2026-12-05T21:07:24.3816262Z 21:07:24 pass ended after 2753s: the open batches are read again
+2026-12-05T21:11:44.7181588Z 21:07:33 claim c20261205210724688019846: 100 files (receipts 18814..19168)
+2026-12-05T21:11:44.7182563Z 21:07:37 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T21:11:44.7183636Z open batches with a head not in the map this pass (not fetched in time): 5812
+2026-12-05T21:11:44.7184133Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T21:11:44.7184565Z 21:11:44 claim c20261205210724688019846: 100 files, 0 landed
+2026-12-05T21:17:16.4452266Z 21:12:06 claim c20261205211153873326712: 100 files (receipts 20801..21658)
+2026-12-05T21:17:16.4452809Z 21:12:11 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T21:17:16.4453311Z open batches with a head not in the map this pass (not fetched in time): 5811
+2026-12-05T21:17:16.4453783Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T21:17:16.4454496Z 21:17:16 claim c20261205211153873326712: 100 files, 0 landed
+2026-12-05T21:23:39.1082543Z 21:17:47 claim c20261205211732155756813: 100 files (receipts 17591..24117)
+2026-12-05T21:23:39.1083169Z 21:17:52 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T21:23:39.1083739Z open batches with a head not in the map this pass (not fetched in time): 5809
+2026-12-05T21:23:39.1084432Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T21:23:39.1085062Z 21:23:38 claim c20261205211732155756813: 100 files, 0 landed
+2026-12-05T21:31:31.0724355Z 21:24:11 claim c2026120521235537792314: 100 files (receipts 16338..18988)
+2026-12-05T21:31:31.0724946Z 21:24:18 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T21:31:31.0725491Z open batches with a head not in the map this pass (not fetched in time): 5809
+2026-12-05T21:31:31.0726263Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T21:31:31.0726901Z 21:31:30 claim c2026120521235537792314: 100 files, 0 landed
+2026-12-05T21:38:32.0322870Z 21:31:58 claim c202612052131462914930980: 100 files (receipts 19200..21750)
+2026-12-05T21:38:32.0323400Z 21:32:04 the open batches: the loop's list from 19:34:37 (6307 batches; 0 receipts received since wait for the next)
+2026-12-05T21:38:32.0323888Z open batches with a head not in the map this pass (not fetched in time): 5809
+2026-12-05T21:38:32.0324499Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 425
+2026-12-05T21:38:32.0325119Z 21:38:31 claim c202612052131462914930980: 100 files, 0 landed
+2026-12-05T21:50:09.2677629Z 21:38:44 claim c2026120521383369953292: 100 files (receipts 6611..23752)
+2026-12-05T21:50:09.2678310Z open batches with a head not in the map this pass (not fetched in time): 5837
+2026-12-05T21:50:09.2679108Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 427
+2026-12-05T21:50:09.2679639Z 21:50:09 claim c2026120521383369953292: 100 files, 0 landed
+2026-12-05T22:03:39.4580355Z open batches with a head not in the map this pass (not fetched in time): 5746
+2026-12-05T22:03:39.4609218Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 427
+2026-12-05T22:03:54.0049355Z fatal: couldn't find remote ref refs/pull/171293/head
+2026-12-05T22:03:54.0101462Z 22:03:54 cannot fetch main and the pull request's head
+2026-12-05T22:03:54.6077512Z fatal: couldn't find remote ref refs/pull/172139/head
+2026-12-05T22:03:54.6132273Z 22:03:54 cannot fetch main and the pull request's head
+2026-12-05T22:03:55.1835828Z fatal: couldn't find remote ref refs/pull/172409/head
+2026-12-05T22:03:55.1886920Z 22:03:55 cannot fetch main and the pull request's head
+2026-12-05T22:06:46.7479234Z 22:06:46 proofs: 1 files on a901de61ee9844eb4ffa6de6d7860c9f72e91b6e
+2026-12-05T22:10:49.8374738Z 22:10:49 proofs/oeis-a336344.R1.H1.R1.H2.lean: again, alone
+2026-12-05T22:14:49.4200690Z 22:14:49 proofs/oeis-a336344.R1.H1.R1.H2.lean: fault checker produced no verdict (exit 124) 
+2026-12-05T22:14:49.4333112Z **Batch #172703**: 1 files, none merged.
+2026-12-05T22:14:49.4496759Z 
+2026-12-05T22:14:49.4497037Z | File | Verdict | Reason |
+2026-12-05T22:14:49.4499947Z |---|---|---|
+2026-12-05T22:14:49.4502654Z | `proofs/oeis-a336344.R1.H1.R1.H2.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-05T22:15:14.8413276Z 22:15:14 proofs: 1 files on 319ed46d81eb7c0c09979e89e6d77c2a9ecd99a4
+2026-12-05T22:17:04.6307659Z 22:17:04 proofs/Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2.lean: again, alone
+2026-12-05T22:18:51.9053716Z 22:18:51 proofs/Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2.lean: fault checker produced no verdict (exit 124) 
+2026-12-05T22:18:51.9177792Z **Batch #173987**: 1 files, none merged.
+2026-12-05T22:18:51.9178127Z 
+2026-12-05T22:18:51.9181085Z | File | Verdict | Reason |
+2026-12-05T22:18:51.9193494Z |---|---|---|
+2026-12-05T22:18:51.9195562Z | `proofs/Erdos1160.erdos_1160.R1.H1.R1.H3.R1.H2.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-05T22:19:09.8334793Z 22:19:09 proofs: 1 files on 91e2a241b700c06e861d770edba4f2e368b01e48
+2026-12-05T22:20:39.0864655Z 22:20:39 proofs/oeis-a300001.lean: again, alone
+2026-12-05T22:21:44.3543858Z 22:21:44 proofs/oeis-a300001.lean: fault checker produced no verdict (exit 124) 
+2026-12-05T22:21:44.3666172Z **Batch #177443**: 1 files, none merged.
+2026-12-05T22:21:44.3666517Z 
+2026-12-05T22:21:44.3668281Z | File | Verdict | Reason |
+2026-12-05T22:21:44.3670629Z |---|---|---|
+2026-12-05T22:21:44.3671371Z | `proofs/oeis-a300001.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-05T22:21:47.6442680Z 22:21:47 the pull request's head moved while it was read
+2026-12-05T22:22:09.0934269Z 22:22:09 proofs: 1 files on c95c666ec28a7a9e30afd90c1f40801d83fb6df3
+2026-12-05T22:25:00.9746055Z 22:25:00 proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.lean: again, alone
+2026-12-05T22:27:00.7857537Z 22:27:00 proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.lean: fault checker produced no verdict (exit 124) 
+2026-12-05T22:27:00.7976716Z **Batch #179081**: 1 files, none merged.
+2026-12-05T22:27:00.7976956Z 
+2026-12-05T22:27:00.7977066Z | File | Verdict | Reason |
+2026-12-05T22:27:00.7977366Z |---|---|---|
+2026-12-05T22:27:00.7977923Z | `proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H2.lean` | fault | checker produced no verdict (exit 124)  |
+2026-12-05T22:31:04.5884588Z 22:31:04 proofs: 1 files on d532bbf386d68a889cfaddcffcd340a144b8cfe7
+2026-12-05T22:31:33.8063052Z 22:31:33 proofs/Erdos396.erdos_396.R34.H1.lean: rejected already proved: proofs/Erdos396.erdos_396.R34.H1.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 1687, current: 1673); otherwise take another problem 
+2026-12-05T22:31:33.8175917Z **Batch #179231**: 1 files, none merged.
+2026-12-05T22:31:33.8176244Z 
+2026-12-05T22:31:33.8178462Z | File | Verdict | Reason |
+2026-12-05T22:31:33.8180866Z |---|---|---|
+2026-12-05T22:31:33.8182021Z | `proofs/Erdos396.erdos_396.R34.H1.lean` | rejected | already proved: proofs/Erdos396.erdos_396.R34.H1.lean is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: 1687, current: 1673); otherwise take another problem  |
+2026-12-05T22:37:32.3096641Z **Batch #179345**: 1 files, none merged.
+2026-12-05T22:37:32.3099224Z 
+2026-12-05T22:37:32.3099443Z | File | Verdict | Reason |
+2026-12-05T22:37:32.3099818Z |---|---|---|
+2026-12-05T22:37:32.3102784Z | `proofs/arxiv-2307.02560.lean` | rejected | an earlier open batch from another author (#176004) has this file: it goes first. Send this file again if that one does not merge it |
+2026-12-05T22:38:57.5712904Z 22:38:57 pass ended after 2928s: the open batches are read again
+2026-12-05T22:45:07.0408727Z 22:39:05 claim c2026120522385966914726: 97 files (receipts 18814..19914)
+2026-12-05T22:45:07.0409543Z 22:39:09 the open batches: the loop's list from 21:50:09 (6427 batches; 0 receipts received since wait for the next)
+2026-12-05T22:45:07.0410495Z open batches with a head not in the map this pass (not fetched in time): 5742
+2026-12-05T22:45:07.0410979Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 427
+2026-12-05T22:45:07.0411388Z 22:45:06 claim c2026120522385966914726: 97 files, 0 landed
+2026-12-05T22:50:43.9032147Z 22:45:22 claim c20261205224507150827634: 95 files (receipts 8148..16258)
+2026-12-05T22:50:43.9032680Z 22:45:28 the open batches: the loop's list from 21:50:09 (6427 batches; 0 receipts received since wait for the next)
+2026-12-05T22:50:43.9033169Z open batches with a head not in the map this pass (not fetched in time): 5742
+2026-12-05T22:50:43.9033677Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 427
+2026-12-05T22:50:43.9034631Z 22:50:43 claim c20261205224507150827634: 95 files, 0 landed
+2026-12-05T22:56:59.3285181Z 22:51:14 claim c202612052251003039322519: 99 files (receipts 21070..21734)
+2026-12-05T22:56:59.3285756Z 22:51:20 the open batches: the loop's list from 21:50:09 (6427 batches; 0 receipts received since wait for the next)
+2026-12-05T22:56:59.3286237Z open batches with a head not in the map this pass (not fetched in time): 5739
+2026-12-05T22:56:59.3286942Z open batches with no head on GitHub, or a head sharing no history with main (cannot land, not mapped): 427
+2026-12-05T22:56:59.3287552Z 22:56:59 claim c202612052251003039322519: 99 files, 0 landed
+2026-12-05T22:56:59.3773404Z ##[group]Run start=$(cat "$RUNNER_TEMP/work-start" 2>/dev/null || echo 0)
+2026-12-05T22:56:59.3773852Z [36;1mstart=$(cat "$RUNNER_TEMP/work-start" 2>/dev/null || echo 0)[0m
+2026-12-05T22:56:59.3774197Z [36;1mif [[ -z $PR ]] && (( $(date +%s) - start < 1800 )); then[0m
+2026-12-05T22:56:59.3774617Z [36;1m  echo "the loop ended within 30 minutes: not restarted (the schedule starts the next)"; exit 0[0m
+2026-12-05T22:56:59.3774984Z [36;1mfi[0m
+2026-12-05T22:56:59.3775307Z [36;1m# until 293 minutes after the job started (its limit is 300); each call is cut off after 60 seconds[0m
+2026-12-05T22:56:59.3775795Z [36;1mjs=$(cat "$RUNNER_TEMP/job-start" 2>/dev/null) && [[ $js =~ ^[0-9]+$ ]] || js=$(( start - 600 ))[0m
+2026-12-05T22:56:59.3776139Z [36;1mdeadline=$(( js + 293 * 60 )); t=0[0m
+2026-12-05T22:56:59.3776377Z [36;1mwhile :; do[0m
+2026-12-05T22:56:59.3776557Z [36;1m  t=$(( t + 1 ))[0m
+2026-12-05T22:56:59.3778157Z [36;1m  if others=$(timeout 60 gh run list -R "lefttosolve2/open-math-agents" -w batch-pr.yml -L 20 --json databaseId,status --jq \[0m
+2026-12-05T22:56:59.3778793Z [36;1m    '[.[] | select(.databaseId != 47557093197 and .status != "completed")] | length') && [[ $others =~ ^[0-9]+$ ]]; then[0m
+2026-12-05T22:56:59.3779358Z [36;1m    if (( others > 0 )); then echo "another batch-pr run is queued or running: not starting one"; exit 0; fi[0m
+2026-12-05T22:56:59.3780017Z [36;1m    if timeout 60 gh workflow run batch-pr.yml -R "lefttosolve2/open-math-agents" --ref main; then echo "started the next loop (try $t)"; exit 0; fi[0m
+2026-12-05T22:56:59.3780501Z [36;1m  else[0m
+2026-12-05T22:56:59.3780748Z [36;1m    echo "could not list the runs of batch-pr (try $t)" >&2[0m
+2026-12-05T22:56:59.3781021Z [36;1m  fi[0m
+2026-12-05T22:56:59.3781332Z [36;1m  (( $(date +%s) + 240 < deadline )) || break   # the next try: up to 120 s of sleep and 2 x 60 s of calls[0m
+2026-12-05T22:56:59.3781894Z [36;1m  sleep $(( t < 6 ? 20 * t : 120 ))[0m
+2026-12-05T22:56:59.3782181Z [36;1mdone[0m
+2026-12-05T22:56:59.3782460Z [36;1mecho "could not start the next loop in $t tries; the schedule starts it" >&2[0m
+2026-12-05T22:56:59.4134122Z shell: /usr/bin/bash -e {0}
+2026-12-05T22:56:59.4134409Z env:
+2026-12-05T22:56:59.4134588Z   ELAN_HOME: /mnt/oma/elan
+2026-12-05T22:56:59.4134791Z   OMA_FC: /mnt/oma/fc
+2026-12-05T22:56:59.4134982Z   BC: /mnt/oma/batch
+2026-12-05T22:56:59.4135154Z   WS: /mnt/oma/ws
+2026-12-05T22:56:59.4135511Z   CHECK_MEM: 6G
+2026-12-05T22:56:59.4135681Z   LANES: 3
+2026-12-05T22:56:59.4135853Z   SITE_ORDER_RETRY_SECONDS: 21600
+2026-12-05T22:56:59.4140354Z   GH_TOKEN: ***
+2026-12-05T22:56:59.4140560Z   PR: 
+2026-12-05T22:56:59.4140733Z ##[endgroup]
+2026-12-05T22:57:00.2015089Z another batch-pr run is queued or running: not starting one
+2026-12-05T22:57:00.2276766Z Post job cleanup.
+2026-12-05T22:57:00.3017918Z [command]/usr/bin/git version
+2026-12-05T22:57:00.3055702Z git version 2.56.1
+2026-12-05T22:57:00.3086718Z Temporarily overriding HOME='/home/runner/work/_temp/ce593449-ce1b-45bb-9911-7ed8dd954569' before making global git config changes
+2026-12-05T22:57:00.3087731Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:57:00.3091269Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-12-05T22:57:00.3129224Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:57:00.3160457Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:57:00.3676074Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:57:00.3733898Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:57:00.4094801Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:57:00.4128441Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:57:00.4663890Z Cleaning up orphan processes
+2026-12-05T22:57:00.5319660Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
