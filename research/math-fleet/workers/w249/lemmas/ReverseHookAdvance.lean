@@ -40,7 +40,7 @@ theorem hcHookAdmissible_after_pick {μ : YoungDiagram} {t h : HCGrid} {p a : Ce
     by_cases hin : p.1 ≤ i ∧ i ≤ a.1
     · by_cases start : i = p.1
       · have reset : hcUnrecordGrid p a h (i,p.2) = 0 := by
-          simp only [hcUnrecordGrid,if_pos rfl,hcUnrecord,if_pos hin,if_pos start]
+          rw [hcUnrecordGrid_on_col, if_pos hin, if_pos start]
         rw [reset]
         omega
       · by_cases nonpos : hcUnrecordGrid p a h (i,p.2) ≤ 0
@@ -52,7 +52,8 @@ theorem hcHookAdmissible_after_pick {μ : YoungDiagram} {t h : HCGrid} {p a : Ce
           rw [hcArm_rowLen]
           omega
         · omega
-    · simpa [hcUnrecordGrid,hcUnrecord,hin] using (old (i,p.2) member).1
+    · rw [hcUnrecordGrid_on_col, if_neg hin]
+      exact (old (i,p.2) member).1
   · simpa [hcUnrecordGrid,same] using (old (i,j) member).1
 
 /-- A whole HC* induction step down a column. The endpoint is supplied
