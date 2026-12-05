@@ -2,9 +2,9 @@
 
 Let A be a positive integer B₃ set, C(x)=#(A∩[1,x]), u(x)=C(x)/x^(1/3). There is an absolute constant K such that for every 1≤U<V,
 
-    ∫_U^V u(x)³ dx/x ≤ [3/(1+(1−2^(−1/3))³)] log(V/U)+K.
+    ∫_U^V u(x)³ dx/x ≤ [4/(5(1−(3/5)^(2/3)))] log(V/U)+K.
 
-The coefficient is strictly below 3. The bound is uniform even when U is much larger than V/U, and it does not require any lower density hypothesis. It also bounds the third moment of every value occupation law in [LogOccupationLaws.md](LogOccupationLaws.md). For a positive-liminf candidate it therefore bounds the third moment of each corresponding rank law of n/f(n)^(1/3). In particular the lower cubic counting density of an infinite B₃ set is at most the cube root of the displayed coefficient. This does not imply that this density vanishes.
+The coefficient is less than 2.772. The bound is uniform even when U is much larger than V/U, and it does not require any lower density hypothesis. It also bounds the third moment of every value occupation law in [LogOccupationLaws.md](LogOccupationLaws.md). For a positive-liminf candidate it therefore bounds the third moment of each corresponding rank law of n/f(n)^(1/3). In particular the lower cubic counting density of an infinite B₃ set is at most the cube root of the displayed coefficient. This does not imply that this density vanishes.
 
 ## Charging positive signed integers
 
@@ -35,13 +35,13 @@ The quadratic and linear corrections in the binomial have bounded integrals, sin
 
     ∫_U^V [u(x)³+(u(x)−s u(x/2))³] dx/x ≤ 3 log(V/U)+O(1),   s=2^(−1/3).
 
-Here the second cubed expression is nonnegative. Denote the first integral by I and the second by J. Translation in the log coordinate and the uniform bound on u show that ||u(x/2)||₃³=I+O(1) on the same band. Minkowski gives J^(1/3)≥I^(1/3)−s(I+O(1))^(1/3). For I≥1, the elementary concavity bound (I+C)^(1/3)≤I^(1/3)+C/(3I^(2/3)) shows J≥(1−s)³ I−O(1) (when the lower bound before cubing is negative, I is bounded in terms of the absolute constants). Bounded I is immediate as well. Substitution proves the strict coefficient stated above.
+Here the second cubed expression is nonnegative. Denote the first integral by I and the second by J. Translation in the log coordinate and the uniform bound on u show that ||u(x/2)||₃³=I+O(1) on the same band. Minkowski gives J^(1/3)≥I^(1/3)−s(I+O(1))^(1/3). For I≥1, the elementary concavity bound (I+C)^(1/3)≤I^(1/3)+C/(3I^(2/3)) shows J≥(1−s)³ I−O(1) (when the lower bound before cubing is negative, I is bounded in terms of the absolute constants). Bounded I is immediate as well. Substitution gives the intermediate coefficient 3/(1+(1−2^(−1/3))³).
 
 The reciprocal comparison and the finite transfer can be checked without limits. No estimate here requires that the occupation law be ergodic or the counting quotient converge.
 
 ## Layering the middle point improves the coefficient below 2.84
 
-The coefficient in the introductory bound can be replaced by
+Layering the same harmonic charges gives the intermediate coefficient
 
     300000000/105648831 < 71/25 = 2.84.
 
@@ -68,3 +68,23 @@ All summands are nonnegative rationals. Flooring each separately after multiplic
 ## Relation to finite signed counting
 
 Erazo, López and Trujillo study the positive and negative orientations of sorted triples in finite B₃ sets, including the loss from signed values outside the ambient interval. The argument above uses capped reciprocal weights and sums across logarithmic bands. Its bound concerns an occupation moment of a single increasing set, whereas a finite extremal bound controls the size at each individual endpoint. [Erazo, López and Trujillo, *A combinatorial problem*, 2019, Section 1](https://revistas.unal.edu.co/index.php/recolma/article/download/85538/74109).
+
+## A single exact square gives the stronger coefficient in the statement
+
+The reciprocal-pair gain and the third orientation jointly supply at least
+
+    (5/(2c))·max(1−3c/(5b),0)
+
+above the base 2/c for every a<b<c with c≥2U. Set v=b/c. When v≤3/5 the bound is zero. When v>3/5 and a+b>c, its third positive orientation costs at least 1/c, while (5v−3)/(2v)≤1. Otherwise b−a≥2b−c>0 and the unclipped gain above the base is at least (2v−1)²/[2v(1−v)c]. This dominates the required (5v−3)/(2vc), since
+
+    (2v−1)²−(5v−3)(1−v)=(3v−2)²≥0.
+
+If the lower orientation is clipped, its weight alone is 2/U≥4/c, sufficient as before.
+
+Set t=3/5. For each triple the integral over real x with c≤x<b/t is exactly max(1−tc/b,0)/c. Hence integrating the two-larger-points count from 4U to V now gives a lower bound for the sum of *the hinges themselves*. There is no loss through the coarser estimate of this integral by (1−t)/c. The polynomial count and Hölder argument above therefore give
+
+    log(V/U)+O(1)
+      ≥ I/3 + (5/12) I [1−3(3/5)^(2/3)+6/5]
+      = (5/4) [1−(3/5)^(2/3)] I.
+
+Rearranging yields 4/[5(1−(3/5)^(2/3))], approximately 2.771798, uniformly for all bands. This proof is independent of the numerical layer certificate above.
