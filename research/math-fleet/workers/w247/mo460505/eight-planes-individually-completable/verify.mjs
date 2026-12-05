@@ -59,20 +59,23 @@ function ambientExtensionCheck(lines){
 }
 
 const read=(p)=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
-const A=read('ambient-lines.txt').trim().split(/\n/).map(s=>s.trim().split(/\s+/).map(Number));
-const P=JSON.parse(read('planes.json'));
+const extended=process.argv[2]==='extended';
+const folder=extended?'extended/':'';
+const expectedLines=extended?478:406, expectedRooted=extended?13:9;
+const A=read(folder+'ambient-lines.txt').trim().split(/\n/).map(s=>s.trim().split(/\s+/).map(Number));
+const P=JSON.parse(read(folder+'planes.json'));
 const models=Object.fromEntries(Object.entries(JSON.parse(read('../fifteen-line-decoding/systems.json'))).map(([k,v])=>[k,v.lines]));
 const lineKey=r=>r.slice().sort((a,b)=>a-b).join(',');
 const lineSet=new Set(A.map(lineKey)),used=new Set();
-assert.equal(P.points,133);assert.equal(P.root,0);assert.equal(A.length,406);assert.equal(lineSet.size,A.length);
+assert.equal(P.points,133);assert.equal(P.root,0);assert.equal(A.length,expectedLines);assert.equal(lineSet.size,A.length);
 for(const r of A){assert.equal(r.length,3);assert.equal(new Set(r).size,3);assert(r.every(x=>Number.isInteger(x)&&x>=0&&x<133));for(let j=1;j<3;j++)for(let i=0;i<j;i++){const k=lineKey([r[i],r[j]]);assert(!used.has(k));used.add(k);}}
-assert.equal(used.size,1218);
+assert.equal(used.size,3*expectedLines);
 for(let i=1;i<=66;i++)assert(lineSet.has(lineKey([0,2*i-1,2*i])));
-assert.equal(P.rooted.length,9);assert.equal(P.external.length,8);
-const prescribed=[...P.rooted,...P.external];assert.equal(new Set(prescribed.map(lineKey)).size,17);
+assert.equal(P.rooted.length,expectedRooted);assert.equal(P.external.length,8);
+const prescribed=[...P.rooted,...P.external];assert.equal(new Set(prescribed.map(lineKey)).size,expectedRooted+8);
 for(const S of prescribed){assert.equal(S.length,13);assert.equal(new Set(S).size,13);const rs=A.filter(r=>r.every(x=>S.includes(x)));assert.equal(rs.length,26);}
 for(let i=0;i<P.external.length;i++){const E=P.external[i]; assert(!E.includes(0));for(let j=0;j<3;j++)assert(E.includes(2*j+1+((i>>(2-j))&1)));}
 const checked=localEmbeddingScan(A,models);assert.equal(checked.status,'clean');
 const ext=ambientExtensionCheck(A);assert.equal(ext.ok,true);assert.deepEqual(ext.counts,checked.counts);
-assert.equal(ext.counts.reduce((a,b)=>a+b,0),383306);assert.equal(ext.counts[14],0);assert.equal(ext.counts[13],17*260);assert.equal(checked.distinct[13],17);assert.equal(ext.knownLines,406);
+assert.equal(ext.counts.reduce((a,b)=>a+b,0),383306);assert.equal(ext.counts[14],0);assert.equal(ext.counts[13],(expectedRooted+8)*260);assert.equal(checked.distinct[13],expectedRooted+8);assert.equal(ext.knownLines,expectedLines);
 console.log(JSON.stringify({lines:A.length,coveredPairs:used.size,closedPlanes:prescribed.length,allTriples:383306,alreadyLines:ext.knownLines,separatelyCompletableTriples:383306-ext.knownLines,closureCounts:ext.counts,distinctHullsSizeFourThroughThirteen:checked.distinct.slice(4,14),abstractPatternCount:checked.patterns,pointReserve:ext.pointReserve,directionReserve:ext.directionReserve},null,2));
