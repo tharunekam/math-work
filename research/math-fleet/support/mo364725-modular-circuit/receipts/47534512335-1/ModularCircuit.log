@@ -1,0 +1,132 @@
+ModularCircuit.lean:17:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ModularCircuit.lean:97:58: error: unsolved goals
+case inl
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = 2
+h₂ : ¬2 = 0
+h₃ : ¬2 = 0
+⊢ False
+
+case inr.inl
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = -2
+h₂ : ¬2 = 0
+h₃ : ¬2 = 0
+⊢ False
+
+case inr.inr.inl
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = 3
+h₂ : ¬3 = 0
+h₃ : ¬3 = 0
+⊢ False
+
+case inr.inr.inr.inl
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = -3
+h₂ : ¬3 = 0
+h₃ : ¬3 = 0
+⊢ False
+
+case inr.inr.inr.inr.inl
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = 4
+h₂ : ¬4 = 0
+h₃ : ¬4 = 0
+⊢ False
+
+case inr.inr.inr.inr.inr
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = -4
+h₂ : ¬4 = 0
+h₃ : ¬4 = 0
+⊢ False
+ModularCircuit.lean:134:12: error(lean.unknownIdentifier): Unknown constant `Submodule.mem_bot.mp`
+ModularCircuit.lean:156:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  ∑ j, A i ↑j * a ↑j = 0
+
+K : Type u_1
+R : Type u_2
+C : Type u_3
+inst✝³ : Field K
+inst✝² : DecidableEq K
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+A : Matrix R C K
+a : C → K
+hn : a ≠ 0
+hz : A *ᵥ a = 0
+s : Finset C := {j | a j ≠ 0}
+v : ↥s → K := fun j => a ↑j
+hv : v ≠ 0
+i : R
+⊢ ∑ j, A i ↑j * a ↑j = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    A i
+ModularCircuit.lean:172:15: error(lean.unknownIdentifier): Unknown constant `Matrix.map_mulVec`
+ModularCircuit.lean:170:74: error: unsolved goals
+R : Type u_1
+C : Type u_2
+inst✝ : Fintype C
+p : ℕ
+A : Matrix R C ℤ
+a : C → ℤ
+h : A *ᵥ a = 0
+i : R
+⊢ ((A.map fun x => ↑x) *ᵥ fun j => ↑(a j)) i = 0 i
+ModularCircuit.lean:204:26: error: No goals to be solved
+ModularCircuit.lean:205:26: error: No goals to be solved
