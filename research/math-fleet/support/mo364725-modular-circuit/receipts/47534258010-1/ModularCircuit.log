@@ -1,0 +1,131 @@
+ModularCircuit.lean:17:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ModularCircuit.lean:51:36: error: Application type mismatch: The argument
+  B
+has type
+  Matrix C C ℤ
+of sort `Type u_2` but is expected to have type
+  ?m.149 ≠ ?m.150
+of sort `Prop` in the application
+  det_zero_of_row_eq B
+ModularCircuit.lean:52:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  C
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.108} {β : α → Sort ?u.107} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+R : Type u_1
+C : Type u_2
+inst✝³ : Fintype R
+inst✝² : Fintype C
+inst✝¹ : DecidableEq C
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+A : Matrix R C ℤ
+hq : (A.map fun x => ↑x).rank = Fintype.card C
+hp : (A.map fun x => ↑x).rank < Fintype.card C
+f : C → R
+hf : ((A.map fun x => ↑x).submatrix f id).det ≠ 0
+B : Matrix C C ℤ := ⋯
+nz : B.det ≠ 0
+i j : C
+hij : f i = f j
+hne : ¬i = j
+⊢ C
+ModularCircuit.lean:81:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ModularCircuit.lean:96:58: error: unsolved goals
+case inl
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = 2
+h₂ : ¬2 = 0
+h₃ : ¬2 = 0
+⊢ False
+
+case inr.inl
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = -2
+h₂ : ¬2 = 0
+h₃ : ¬2 = 0
+⊢ False
+
+case inr.inr.inl
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = 3
+h₂ : ¬3 = 0
+h₃ : ¬3 = 0
+⊢ False
+
+case inr.inr.inr.inl
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = -3
+h₂ : ¬3 = 0
+h₃ : ¬3 = 0
+⊢ False
+
+case inr.inr.inr.inr.inl
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = 4
+h₂ : ¬4 = 0
+h₃ : ¬4 = 0
+⊢ False
+
+case inr.inr.inr.inr.inr
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a : C → ℤ
+ha : ∀ (i : C), a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4
+i : C
+h2 : i ∈ {i | ↑(a i) ≠ 0}
+h3 : i ∈ {i | ↑(a i) ≠ 0}
+h : a i = -4
+h₂ : ¬4 = 0
+h₃ : ¬4 = 0
+⊢ False
