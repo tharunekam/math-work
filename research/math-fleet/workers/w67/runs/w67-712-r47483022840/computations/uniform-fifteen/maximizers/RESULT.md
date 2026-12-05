@@ -9,3 +9,5 @@ Merge identical incoming-and-outgoing rows into twin classes, retaining their mu
 For a fifteen-colour maximizer the exact fourteen-colour bound forces E=275 by the deletion argument in ../RESULT.md. Consequently these sixteen classes exhaust all uniform fifteen-colour maximizers, with the ordinary census assumptions recorded there.
 
 The fourteen-colour premise in the equality reduction has a complete native predecessor proof. Compare ../RESULT.md and ../../uniform-fourteen/ordinary220-generation/final.
+
+The ordinary fifteen-vertex input is now also internally exhaustive: ../ordinary275-generation generates all permitted extensions from 286 complete fourteen-vertex bases and audits all twenty isomorphisms to the eight ordinary inputs. Thus the full equality classification uses native ordinary input coverage through fifteen.

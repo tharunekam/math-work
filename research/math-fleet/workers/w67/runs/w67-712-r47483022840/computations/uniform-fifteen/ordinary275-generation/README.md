@@ -1,0 +1,7 @@
+# Fifteen-vertex ordinary extremizers
+
+Run `node check.cjs` with Node's standard library. The checker exhausts all 286 ordinary fourteen-vertex 220-triple classes using exact triangle cover and degree constraints. A maximum deletion in a fifteen-vertex family with E triples retains at least ceil(12E/15). At E = 275 or 274, that lower bound is 220, already the exact fourteen-vertex extremum. The cover search chooses each possible set of omitted link pairs, forces one omission in each remaining old triple, and checks that the chosen old graph is a maximum deletion. Every emitted child is matched through a recorded permutation on all 455 possible triples. The output lists one representative per isomorphism class. Each arc optimum is verified by a directed assignment plus a fresh upper-bound search over all row-independent out-neighbour sets.
+
+For E = 275, the 20 labelled completions from 20 parents reproduce precisely the eight independently recorded ordinary designs. Every type supports exactly 75 compatible directed arcs. Deletion averaging gives the matching upper bound E ≤ 275 for all fifteen-vertex families. The 14-vertex maximal parent catalogue is independently derived in Git tree cd2e3863dbaaadd968f67032225cb932be7b015f. Historical raw masks are attributed to the published covering-design census and used for comparison.
+
+This is a native finite certificate. The Lean kernel has not checked this enumeration.

@@ -25,3 +25,7 @@ The ordinary upper bound E≤275 follows from twelve-fold incidence of each fift
 The global conclusions use the explicit ordinary input coverage assumptions recorded in ../uniform-fourteen/RESULT.md, including the 4,974-parent generation of all 13,577 size-173 classes.
 
 The upper bound B≤625 and the equality implication E=275,A=75 now also follow using only the independently generated fourteen-vertex classes. The classification into sixteen orientations uses the separate eight-family fifteen-vertex roster.
+
+## Complete native ordinary equality input
+
+Every one-vertex deletion of a 275-edge family on fifteen vertices has exactly 220 ordinary edges, since the fifteen deletion sizes sum to 12·275=15·220 and none exceeds 220. The independent ordinary275-generation checker enumerates all extensions of all 286 independently obtained ordinary fourteen-vertex maxima. Its 302,340 search calls yield twenty labelled links over twenty parents. Applying the twenty explicit vertex permutations and comparing all 455 triples maps their outputs to exactly eight distinct ordinary fifteen-vertex families. Each has compatible arc maximum 75 and an explicit attaining assignment. Consequently the coverage of the eight ordinary families, and hence the sixteen isomorphism classes of uniform maximizers, is independent of historical enumeration completeness. The native receipt and source are in tree `25e7cd4913893b3858d072c2c0aebe2640206d1c`. Run `node check.cjs` in ordinary275-generation for an independent replay.
