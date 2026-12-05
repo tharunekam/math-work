@@ -5,7 +5,8 @@ from pathlib import Path
 import gzip
 import json
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'squarepair'))
+base=Path(__file__).resolve().parent.parent
+sys.path.insert(0,str(next(d for d in [base/'square-ratio',base/'squarepair'] if d.exists())))
 from project import project
 
 def main():
