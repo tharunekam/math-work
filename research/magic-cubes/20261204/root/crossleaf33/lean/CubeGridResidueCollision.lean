@@ -38,7 +38,12 @@ private theorem small_set {q : Nat} [NeZero q] (s : Finset (ZMod q))
     a = b ∨ a = c ∨ b = c := by
   by_contra! h'
   have hsub : ({a, b, c} : Finset _) ⊆ s := by
-    simpa using And.intro ha (And.intro hb hc)
+    intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl
+    · exact ha
+    · exact hb
+    · exact hc
   have hs := Finset.card_le_card hsub
   simp [h'.1, h'.2.1, h'.2.2] at hs
   omega
