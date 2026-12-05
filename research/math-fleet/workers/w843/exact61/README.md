@@ -1,0 +1,11 @@
+# The cutoff 61
+
+For the eighteen primes from 2 through 61, the explicit residue assignment in `IntegerWitness61.lean` covers every integer from 1 through 131. The returned residues and their bounds appear in `search-result.json`.
+
+An independent integer decision procedure tried every initial residue profile modulo 2, 3, and 5 and ruled out a full cover of length 132 in 227,410 search nodes. For each remaining prime it branches on each residue hitting at least two uncovered sites. The last branch reserves the prime for one arbitrary site. A node closes when the sum of the largest remaining row sizes is smaller than the number of uncovered sites. When the number of remaining primes is at least the number of uncovered sites, inject the sites into the primes and choose their residues individually. Run `node search.mjs` to reproduce the original search.
+
+The upper and lower integer results give the candidate identity `Erdos687.Y 61 = 131`. The canonical lower-bound source and the planned weighted exclusion certificate require their own Lean checks. This extends W106’s finite-cutoff calculation through 59. The registered root's eventual near-linear estimate remains open.
+
+The upper certificate in `certificate.json` splits 15 normalized profiles into 233 weighted exclusions. Its 26 internal nodes include every residue of the chosen prime. Each leaf assigns positive integer weights to uncovered sites and sums the maximum residue-row weight for each remaining prime. That sum is strictly less than the total site weight. Reflection of the 132 positions interchanges the parity classes. `export_lean.py` generates the 59 proof modules for these leaves and the joining theorem from the certificate. The weighted-row proof and reflection use the W106 canonical 59-cutoff method, now instantiated with 18 primes and a 132-site window. The finite value agrees with the eighteenth entry of [OEIS A048670](https://oeis.org/A048670) after subtracting one for the upstream covering convention.
+
+The concrete CRT translate begins at 102569189200186718459719 modulo 117288381359406970983270. Both endpoints separated by 132 are units, and all 131 intermediate integers have a nontrivial gcd with that period. The canonical final declaration covers every cutoff from 61 through 66, which have the same prime set.
