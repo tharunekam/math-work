@@ -53,4 +53,42 @@ theorem strip_card_of_rank {ι : Type*} (K : Finset ι) (lo hi : ι → ℕ) (H 
     simpa [Finset.sum_congr rfl unit, hzero, htop, pow_two] using ht
   exact_mod_cast h
 
+/-- A bottom-to-top chain joins tiles when the upper level of one equals
+the lower level of the next. The last index records its number of tiles. -/
+inductive StripPath {ι : Type*} (K : Finset ι) (lo hi : ι → ℕ) : ℕ → ℕ → ℕ → Prop
+  | stop (v : ℕ) : StripPath K lo hi v v 0
+  | step {i : ι} {v m : ℕ} (hiK : i ∈ K) (tail : StripPath K lo hi (hi i) v m) :
+      StripPath K lo hi (lo i) v (m + 1)
+
+namespace StripPath
+
+theorem single {ι : Type*} {K : Finset ι} {lo hi : ι → ℕ} {i : ι} (hiK : i ∈ K) :
+    StripPath K lo hi (lo i) (hi i) 1 :=
+  .step hiK (.stop _)
+
+theorem append {ι : Type*} {K : Finset ι} {lo hi : ι → ℕ} {a b c m n : ℕ}
+    (p : StripPath K lo hi a b m) (q : StripPath K lo hi b c n) :
+    StripPath K lo hi a c (m + n) := by
+  induction p with
+  | stop => simpa using q
+  | step hiK _ ih => simpa [Nat.succ_add] using StripPath.step hiK (ih q)
+
+end StripPath
+
+/-- At an interior level the number of terminating intervals equals the
+number beginning there. This is the cut formula for a point indicator. -/
+theorem strip_endpoint_balance {ι : Type*} (K : Finset ι) (lo hi : ι → ℕ) (H r : ℕ)
+    (hbounds : ∀ i ∈ K, lo i < hi i ∧ hi i ≤ H)
+    (hcut : ∀ t < H, (K.filter fun i => lo i ≤ t ∧ t < hi i).card = r)
+    (v : ℕ) (hv : 0 < v) (hvH : v < H) :
+    (K.filter fun i => hi i = v).card = (K.filter fun i => lo i = v).card := by
+  have indicator (f : ι → ℕ) : (∑ i ∈ K, if f i = v then (1 : ℤ) else 0) =
+      ((K.filter fun i => f i = v).card : ℤ) := by
+    rw [← Finset.sum_filter (fun i => f i = v) (fun _ => (1 : ℤ))]
+    simp
+  have ht := strip_cut_telescope K lo hi H r hbounds hcut (fun u => if u = v then 1 else 0)
+  simp only [Finset.sum_sub_distrib, indicator, if_neg hvH.ne', if_neg hv.ne,
+    sub_self, mul_zero] at ht
+  omega
+
 end OblongPacking
