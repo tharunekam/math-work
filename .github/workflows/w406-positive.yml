@@ -13,6 +13,7 @@ on:
       - research/math-fleet/workers/w406/positive/PositiveReflection.lean
       - research/math-fleet/workers/w406/positive/PositiveReflectionRows.lean
       - research/math-fleet/workers/w406/positive/render_outer.py
+      - research/math-fleet/workers/w406/positive/build_forest_facts.py
 permissions:
   contents: read
 jobs:
@@ -20,7 +21,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ contains(github.event.head_commit.message, '[reflection]') && 'reflection' || 'onestep' }}
       cancel-in-progress: true
-    if: "!contains(github.event.head_commit.message, '[catalogue]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "!contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -270,3 +271,84 @@ jobs:
             native/combined-kernel-complete.json
           if-no-files-found: warn
           retention-days: 30
+  forest:
+    if: contains(github.event.head_commit.message, '[forest]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-forest-package
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: continuation
+          sparse-checkout: research/math-fleet/workers/w406/positive
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 65636a5254d440b7e5af90fe02a3531c0cb5b653
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w114
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 529b1226143edebb9519ae4192e35a5803e28f88
+          path: archived
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w406/positive
+      - name: Install the pinned native Lean compiler and standard library
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst'
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify all 252 generated sources, then build and audit importable historical row oleans
+        run: |
+          set -euo pipefail
+          python3 continuation/research/math-fleet/workers/w406/positive/build_forest_facts.py archived evidence modules results
+      - name: Package complete sources, importable oleans and native output for canonical assembly
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          if test -d modules; then tar -czf "$RUNNER_TEMP/w406-forest.tar.gz" -C "$GITHUB_WORKSPACE" modules results; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: forest_archive
+        if: always() && hashFiles('results/generated.json') != ''
+        with:
+          name: w406-forest-facts-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w406-forest.tar.gz
+          if-no-files-found: error
+      - name: Preserve the exact native receipt on the worker branch
+        if: success() && steps.forest_archive.outputs.artifact-id != ''
+        working-directory: continuation
+        env:
+          ARTIFACT: ${{ steps.forest_archive.outputs.artifact-id }}
+          DIGEST: ${{ steps.forest_archive.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/results/native-package.json"
+          python3 - "$src" "$RUNNER_TEMP/package-receipt.json" <<'PY'
+          import json, os, pathlib, sys
+          receipt = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          receipt["artifact_id"] = int(os.environ["ARTIFACT"])
+          receipt["artifact_sha256"] = os.environ["DIGEST"]
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          PY
+          dest="research/math-fleet/workers/w406/positive/receipts/forest-facts-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          git config user.name 'math-fleet Lean checker'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w406
+            git checkout --quiet --detach FETCH_HEAD
+            if test -f "$dest"; then cmp "$RUNNER_TEMP/package-receipt.json" "$dest"; exit 0; fi
+            cp "$RUNNER_TEMP/package-receipt.json" "$dest"
+            git add -- "$dest"
+            git commit -m "Erdos1052-43: preserve the 3973 importable positive facts and complete module audit"
+            if git push origin HEAD:refs/heads/research/math-fleet/w406; then exit 0; fi
+          done
+          exit 1
