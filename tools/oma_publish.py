@@ -505,7 +505,7 @@ def verified_fork_inputs_current(math_work, oma, entry, upstream):
             and not earlier_paths(paths, include_owner=True) and not site_earliest(paths))
 
 
-def verified_fork_current(math_work, oma, entry, upstream, state, state_dir=None):
+def verified_fork_current(math_work, oma, entry, upstream, state, state_dir=None, allow_tree_snapshot=False):
     if not verified_fork_inputs_current(math_work, oma, entry, upstream):
         return False
     paths = set(entry["exclusions"])
@@ -521,7 +521,7 @@ def verified_fork_current(math_work, oma, entry, upstream, state, state_dir=None
     # A first native fetch can take minutes. Recheck custody, fork, upstream inputs,
     # and the signed/PR priority indices before allowing the already-checked batch.
     return (paths.isdisjoint(competing)
-            and verified_fork_inputs_current(math_work, oma, entry, fetch_upstream(oma, True)))
+            and verified_fork_inputs_current(math_work, oma, entry, fetch_upstream(oma, allow_tree_snapshot)))
 
 
 def record_status(batch, upstream_files, pr):
@@ -913,7 +913,7 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
         return False
     pinned = entry.get("verified_fork")
     state_dir = Path(state_file).parent if pinned and state_file is not None else None
-    if pinned and not verified_fork_current(math_work, oma, entry, upstream, state, state_dir):
+    if pinned and not verified_fork_current(math_work, oma, entry, upstream, state, state_dir, site is not None):
         entry["status"] = "verified_fork_hold"
         return False
     if open_paths and set(entry.get("exclusions", entry["files"])).intersection(open_paths):
@@ -951,7 +951,7 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
             before_post = site.get("before_post")
             if pinned:
                 def before_post():
-                    return verified_fork_current(math_work, oma, entry, fetch_upstream(oma, True), state, state_dir)
+                    return verified_fork_current(math_work, oma, entry, fetch_upstream(oma, True), state, state_dir, True)
             record = submit_site_batch(oma, entry, site["directory"], site["key"], site["limits"],
                                        before_post=before_post)
         except (Unavailable, ValueError, KeyError) as error:
@@ -1269,8 +1269,15 @@ def verified_git_batch_paths(oma, canonical, state_dir, state):
                 git(index.repo, "fetch", "--no-tags", "--no-write-fetch-head", "--filter=tree:0", "origin",
                     *refs, timeout=600)
             for n, (base, head) in group:
-                common = git_text(index.repo, "merge-base", "--all", base, head,
-                                  env=dict(os.environ, GIT_SHALLOW_FILE=os.devnull)).splitlines()
+                env = dict(os.environ, GIT_SHALLOW_FILE=os.devnull, GIT_NO_LAZY_FETCH="1")
+                try:
+                    common = git_text(index.repo, "merge-base", "--all", base, head, env=env).splitlines()
+                except Unavailable:
+                    # Tips in the signed checkout's shallow alternate can hide missing parents.
+                    # Fetch their complete commit graph without negotiating from the incomplete tips.
+                    git(index.repo, "fetch", "--refetch", "--filter=tree:0", "--no-tags",
+                        "--no-write-fetch-head", "origin", base, head, timeout=600)
+                    common = git_text(index.repo, "merge-base", "--all", base, head, env=env).splitlines()
                 if len(common) != 1 or not GIT_SHA.fullmatch(common[0]):
                     raise Unavailable(f"no unique merge base for open PR {n}")
                 names = git(index.repo, "diff", "--name-only", "--no-renames", "-z", common[0], head)
