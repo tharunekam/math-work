@@ -26,7 +26,10 @@ assert sha(baseline_path.read_bytes()) == source["baseline_sha256"]
 baseline=json.loads(baseline_path.read_bytes())
 known=set(baseline["ids"])
 assert len(known) == baseline["count"] == source["baseline_count"]
-rows=source["selected"];ids=list(range(shard,len(rows),nshards))
+rows=source["selected"]
+reserved=int(os.environ["W117_LOCAL_RESERVED_PREFIX"])
+assert 0 <= reserved < len(rows)
+ids=list(range(reserved+shard,len(rows),nshards))
 assert len(rows) == source["distinct_original_positive_sets"]
 frozen=set()
 for row in rows:
@@ -55,12 +58,14 @@ for start in range(0,len(ids),6):
         if detail["result"]["status"]=="original-satisfying-model":sat.append(detail)
     doc.update(run=os.environ["GITHUB_RUN_ID"],code=os.environ["GITHUB_SHA"],shard=shard,proposals_sha256=sha(proposal.read_bytes()),initial_coverage=source["baseline_count"],assigned_batch=selected,cap=limit)
     if sat:doc["verified_satisfying_models"]=sat
-    milestone=publish(prefix,"s"+str(shard)+"/"+tag,{"index.json":(json.dumps(doc,indent=2)+"\n").encode(),"certificates.zip":archive},
+    milestone=None
+    if doc["covered"] or sat:
+        milestone=publish(prefix,"s"+str(shard)+"/"+tag,{"index.json":(json.dumps(doc,indent=2)+"\n").encode(),"certificates.zip":archive},
        "W117: source geometric batch "+str(shard)+"/"+tag+" certifies "+str(len(doc["covered"]))+" previously open W02 guard(s) under weaker red assumptions")
     commits.append([tag,milestone]);outcomes.extend(doc["entries"])
     print(tag,milestone,len(doc["covered"]),flush=True)
     if sat:break
-summary={"run":os.environ["GITHUB_RUN_ID"],"source":os.environ["GITHUB_SHA"],"shard":shard,"assigned":ids,"completed_batches":commits,
+summary={"run":os.environ["GITHUB_RUN_ID"],"source":os.environ["GITHUB_SHA"],"shard":shard,"reserved_local_prefix":reserved,"assigned":ids,"completed_batches":commits,
          "certified_cases":[r["index"] for r in outcomes if r["status"]=="original-only-exclusion"],
          "certified_original_guards":sorted({j for r in outcomes for j in r.get("covered",[])}),
          "bounded_cases":[r["index"] for r in outcomes if r["status"]=="bounded"]}

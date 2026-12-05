@@ -1,0 +1,61 @@
+name: W117 original positive red sets in the remaining 620 prior W02 cases
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-remaining-positive-cohorts.yml']
+permissions:
+  contents: read
+jobs:
+  proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 220
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/hosted_remaining.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/remaining-positives.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/native_cohort.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/package_cohorts.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/verify_ordinal.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/hit_original.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/exact87/github_checkpoint.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/global-exact-1375.json
+      - name: Authenticate the original formula and compressed historical signed roster
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/847b54a4a54febbc231c93c302fc62b76d9af2ba" --jq .content | base64 -d > original.cnf
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/55ec4d35b8e115fd3353a1cdf7dd6318b1e97a7d" --jq .content | base64 -d | gzip -dc > roots.json
+          echo "0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729  original.cnf" | sha256sum -c -
+          echo "31ddc2388f82da684bd318eb6a72f0dea6234ed5b0713b3db427735db9c6a612  roots.json" | sha256sum -c -
+      - name: Search original-only red assumptions and verify every complete tape and original unit transfer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+          W117_LOCAL_RESERVED_PREFIX: '32'
+          W117_POSITIVE_INPUT_SHA: 2257a1d42bd80f09284ec6e01445adac738566fc8688a191dc7d4c668776ecc9
+        run: |
+          set -euo pipefail
+          packet="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts"
+          test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 "$packet/hosted_remaining.py" "$packet" "$PWD/original.cnf" "$PWD/roots.json" "$packet/remaining-positives.json" "$PWD/out" "$SHARD" 8 2000000
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-original-positive-remaining-${{ matrix.shard }}
+          path: |
+            out/b*.json
+            out/b*.zip
+            out/summary.json
