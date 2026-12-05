@@ -17,6 +17,10 @@ on:
       - research/lefttosolve/Erdos592.erdos_592/w97/W19CubicRowRankGap.lean
       - research/lefttosolve/Erdos592.erdos_592/w97/W19PairRamsey.lean
       - research/lefttosolve/Erdos592.erdos_592/w97/W19CubicRankOrientation.lean
+      - research/lefttosolve/Erdos592.erdos_592/w97/W19AdaptiveRows.lean
+      - research/lefttosolve/Erdos592.erdos_592/w97/W19AdaptiveCuts.lean
+      - research/lefttosolve/Erdos592.erdos_592/w97/W19AdaptiveCubic.lean
+      - research/lefttosolve/Erdos592.erdos_592/w97/W19AdaptiveOrientation.lean
 
 permissions:
   contents: read
@@ -101,6 +105,32 @@ jobs:
           stage_source W19RankSparsify W19RankSparsify
           stage_source W19PairRamsey W19PairRamsey
           stage_source W19CubicRankOrientation W19CubicRankOrientation
+          stage_source W19AdaptiveRows W19AdaptiveRows
+          cat > "$packet/drafts/W19AdaptiveRowsAudit.lean" <<'LEAN'
+          import W19AdaptiveRows
+          #print axioms W97AdaptiveRows.independent_selection
+          LEAN
+          git -C evidence add --sparse -- "$RUN_DIR/drafts/W19AdaptiveRowsAudit.lean"
+          stage_source W19AdaptiveCuts W19AdaptiveCuts
+          cat > "$packet/drafts/W19AdaptiveCutsAudit.lean" <<'LEAN'
+          import W19AdaptiveCuts
+          #print axioms W97AdaptiveCuts.rules
+          LEAN
+          git -C evidence add --sparse -- "$RUN_DIR/drafts/W19AdaptiveCutsAudit.lean"
+          stage_source W19AdaptiveCubic W19AdaptiveCubic
+          cat > "$packet/drafts/W19AdaptiveCubicAudit.lean" <<'LEAN'
+          import W19AdaptiveCubic
+          #print axioms W97AdaptiveCubic.independent_of_small_high_centers
+          #print axioms W97AdaptiveCubic.triangle_free_independent_of_small_high_centers
+          LEAN
+          git -C evidence add --sparse -- "$RUN_DIR/drafts/W19AdaptiveCubicAudit.lean"
+          stage_source W19AdaptiveOrientation W19AdaptiveOrientation
+          cat > "$packet/drafts/W19AdaptiveOrientationAudit.lean" <<'LEAN'
+          import W19AdaptiveOrientation
+          #print axioms W97AdaptiveOrientation.homogeneous_on_infinite
+          #print axioms W97AdaptiveOrientation.physical_homogeneous_high_centers
+          LEAN
+          git -C evidence add --sparse -- "$RUN_DIR/drafts/W19AdaptiveOrientationAudit.lean"
           cat > "$packet/drafts/W19CubicRankOrientationAudit.lean" <<'LEAN'
           import W19CubicRankOrientation
           #print axioms W97PairRamsey.homogeneous_pairs
@@ -159,7 +189,7 @@ jobs:
           git -C evidence add --sparse -- "$RUN_DIR/drafts/W19ProfileDiscrepanciesAudit.lean"
           git -C evidence -c user.name="Lean verification" -c user.email="ci@localhost" commit -m "Bind the exact candidates and audits to pinned W19 inputs"
           cat > request.json <<'JSON'
-          {"roots": ["W19RankSparsify", "W19CubicRowRankGap", "W19CubicRankOrientation"], "draft_modules": ["W19CofinalSparseRows", "W19CubicFiniteDegrees", "W19CubicLocalProfiles", "W19ProfileDiscrepancies", "W19CubicForwardProfiles", "W19ForwardProfiles", "W19CubicCofinalSlices", "W19CubicSubsequence", "W19RankSparsify", "W19CubicRowRankGap", "W19PairRamsey", "W19CubicRankOrientation"]}
+          {"roots": ["W19RankSparsify", "W19CubicRowRankGap", "W19CubicRankOrientation", "W19AdaptiveRows", "W19AdaptiveCuts", "W19AdaptiveCubic", "W19AdaptiveOrientation"], "draft_modules": ["W19CofinalSparseRows", "W19CubicFiniteDegrees", "W19CubicLocalProfiles", "W19ProfileDiscrepancies", "W19CubicForwardProfiles", "W19ForwardProfiles", "W19CubicCofinalSlices", "W19CubicSubsequence", "W19RankSparsify", "W19CubicRowRankGap", "W19PairRamsey", "W19CubicRankOrientation", "W19AdaptiveRows", "W19AdaptiveCuts", "W19AdaptiveCubic", "W19AdaptiveOrientation"]}
           JSON
           python3 -I "$packet/remote-check/check.py" \
             --run-dir "$packet" --formal "$GITHUB_WORKSPACE/formal" \
