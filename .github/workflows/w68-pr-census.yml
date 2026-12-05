@@ -1,31 +1,47 @@
-name: W68 read-only exact proof path census
+name: W68 read-only Git proof path census
 on:
   push:
-    branches:
-      - research/math-fleet/w68
+    branches: [research/math-fleet/w68]
     paths:
-      - research/math-fleet/workers/w68/preflight.py
+      - research/math-fleet/workers/w68/census_git.py
       - .github/workflows/w68-pr-census.yml
+      - research/math-fleet/workers/w68/preflight.py
 permissions:
   contents: read
   pull-requests: read
+  actions: read
 jobs:
   census:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 235
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w68
-      - name: Read proof paths on GitHub
+      - name: Identify previous attempt
+        id: previous
+        run: echo "number=$((GITHUB_RUN_ATTEMPT - 1))" >> "$GITHUB_OUTPUT"
+      - name: Restore immutable-object cache on retry
+        if: github.run_attempt > 1
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: w68-git-census-${{ github.run_id }}-${{ steps.previous.outputs.number }}
+          path: previous-census
+      - name: Read current branches, pull request heads, and proof trees
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 research/math-fleet/workers/w68/preflight.py
-      - name: Preserve census receipt and observations
+        run: |
+          mkdir -p census-receipt
+          if test -s previous-census/cache.sqlite; then
+            cp previous-census/cache.sqlite census-receipt/
+          fi
+          python3 research/math-fleet/workers/w68/census_git.py
+      - name: Preserve complete or partial census and reusable object cache
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w68-path-census-${{ github.run_id }}-${{ github.run_attempt }}
-          path: census-receipt/
+          name: w68-git-census-${{ github.run_id }}-${{ github.run_attempt }}
+          path: census-receipt
           if-no-files-found: error
