@@ -67,3 +67,21 @@ Indeed pairs a<b with b−a≤H and a≤H have both endpoints at most 2H. For ev
 At positive lower cubic density the right side is O(H^(2/3)). Consequently the commutator seed set satisfies V(X)=O((1+D(LX))^(2/3)). Insert this bound in the sorted-word inequality above. For o(√X) error the exceptional seed contribution is o(X^(1/3)), giving the result. At D(X)≤κ√X the normalized bound is O(κ^(2/3)), uniformly after taking a limit; the finite preliminary range contributes o(X^(1/3)). Choose K first so that the tail of the sorted-word series contributes at most cX^(1/3)/4, then choose κ sufficiently small that the first K+1 commutator terms contribute at most cX^(1/3)/4. The remaining terms force U(X)≥c'X^(1/3).
 
 More generally, if A(X) is bounded above and below by positive multiples of X^s for 0<s≤1/3, the endpoint bound is O(H^(1−s)). The same positive external seed conclusion then holds for D(X)=o(X^(s/(1−s))). This refinement uses the full three-sum uniqueness and all the low anchors, whereas the preceding Sidon-set result used only the uniqueness of each individual positive gap.
+
+## A growth-exponent tradeoff and the general h-sum bound
+
+In the B₃ case suppose D(X)=O(X^β) with 0<β<1 and U(X)=X^o(1), allowing also bounded U(X). Write d₋ and d₊ for the lower and upper limits of log(max(2,A(X)))/log X. Then
+
+    d₊ ≤ min(1/3, β(1−d₋)),   and hence   d₋ ≤ β/(1+β).
+
+Indeed d₋≤1/3 by distinct positive triple counts. For each ε>0 and large H we have A(H)≥H^(d₋−ε) if A is nonempty, after an immaterial constant for d₋=0. The endpoint bound and A(2H)=O(1+H^(1/3)) then give E_A(H)=O(1+H^(1−d₋+ε)). Applying the sorted-word bound at H=O(1+X^β) gives d₊≤β(1−d₋+ε), and ε can decrease to zero. In particular, whenever β<1/2 there is an actual polynomial loss in the lower growth exponent, without a regular variation or positive lower-density hypothesis.
+
+The square-root scale also has a general finite h-sum explanation. For an integer B_h set with h≥2 put k=h−2. Select k low anchors, as an unordered multiset with repetitions, from A∩[0,H]. With every high pair H<a<b, b−a≤H, form the signed integer
+
+    (sum of the k anchors) + a − b.
+
+All these integers lie in [−H,kH]. Equality of two values yields equality of two h-term multisets by moving the negative entries to opposite sides. The largest own endpoint b cannot equal its own positive terms and therefore must equal the other negative endpoint. After canceling b, the remaining high endpoint is distinguished from every low anchor by the cutoff H. Thus the high pair and the full anchor multiset are determined. For A(H)>0 this gives
+
+    E_A(H) ≤ A(2H) + 2((k+1)H+1)/binomial(A(H)+k−1,k).
+
+For k=0 the denominator is one and the signed integer is a−b. With two-sided critical growth A(H) comparable to H^(1/h), the bound is O(H^(2/h)). The entire sorted-word argument applies unchanged to B_h sets, since pair uniqueness follows from h-sum uniqueness by padding. With D(X)=o(√X), the commutation seed cost is o(X^(1/h)), and the external seeds have positive lower h-root density. This explains why the square-root error threshold is independent of h under critical size normalization.
