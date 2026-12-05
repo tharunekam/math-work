@@ -1,0 +1,100 @@
+{
+  "run": 47511316886,
+  "job": 145646993542,
+  "artifact": 15929459505,
+  "archive_sha256": "4b3c1473d876898b14a0b0f0ddee595a24e9ca1a08ca6066396a75ea39b24bba",
+  "worker": "ffe4f46fdd976bfe9aff1daff518608524844b58",
+  "files": {
+    "PrimeOrderRigidity.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ReviewPrimeOrder.lean": "e9d77b9d29cf9324b4c15c88a7404fb7975d990b9c3a143c42e895f0d3065848",
+    "PrimeOrderRigidity.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checker.json": "ec2214937cb768b849dc61cf838fcf56666a0d44ef3759ac50b866ea085df786",
+    "formal.commit": "31d861ac0546d4b0c8cea53e88586dab28a48f466d6b658741e95822f5757b16",
+    "lean.version": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+    "review.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mathlib.commit": "7cf32a824e26133738b30903ed97bc24def8e93db8039483d6bdf7fce7a0efee",
+    "review.stdout": "02ad1a083b1d9a56a3909ffeeca81ae99deeaa5b3f3f8463cdbda969d0d617c3",
+    "setup.log": "f03d8348182277aedce076af80a4acf7cd0c423b455974ce268a68ffb8c49f0d",
+    "upstream.commit": "ad26a9457ee77f5b0ef79ac400dadec27bb958bc3bd90ecd40d31ddac470737d",
+    "version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "version.stdout": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+    "worker.commit": "c5bf16b14d271279bc5c0c967fccc6ad50e95a6824e898d0621f6f3393201df2"
+  },
+  "checker": {
+    "accepted": true,
+    "worker": "ffe4f46fdd976bfe9aff1daff518608524844b58",
+    "run": "47511316886",
+    "attempt": "1",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "upstream": "c1440a4e5b08a375d595e89f5d9a70391b4fb175",
+    "sources": {
+      "PrimeOrderRigidity": {
+        "git_blob": "2badc31c2312dda0bc659a2cd7d4220708fac8a6",
+        "sha256": "0497b0c20ee7b651c20d3948882658a072196cec19413201387d47cc57c8e115"
+      }
+    },
+    "commands": [
+      {
+        "label": "version",
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "argv": [
+          "lean",
+          "--version"
+        ],
+        "exit": 0,
+        "stdout": "version.stdout",
+        "stderr": "version.stderr"
+      },
+      {
+        "label": "PrimeOrderRigidity",
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/PrimeOrderRigidity.olean",
+          "PrimeOrderRigidity.lean"
+        ],
+        "exit": 0,
+        "stdout": "PrimeOrderRigidity.stdout",
+        "stderr": "PrimeOrderRigidity.stderr"
+      },
+      {
+        "label": "review",
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-DautoImplicit=false",
+          "-DwarningAsError=true",
+          "ReviewPrimeOrder.lean"
+        ],
+        "exit": 0,
+        "stdout": "review.stdout",
+        "stderr": "review.stderr"
+      }
+    ],
+    "axioms": {
+      "W68PrimeOrder.nilpotent_unit_intertwiner": [
+        "propext"
+      ],
+      "W68PrimeOrder.squareRootUnique": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W68PrimeOrder.matrixSquareRootUnique": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  }
+}
