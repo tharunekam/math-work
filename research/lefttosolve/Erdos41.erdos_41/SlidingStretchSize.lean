@@ -23,12 +23,15 @@ theorem anchor_bounds {d P m : Nat} (dp : 0<d) (pp : 0<P) (large : 4096*d*P≤m)
   have qm := Nat.mod_add_div m z
   change m%z+z*e=m at qm
   have small := Nat.mod_lt m zp
-  have pos : 0<e := by by_cases zero : e=0 <;> simp_all <;> omega
+  have pos : 0<e := by
+    by_cases zero : e=0
+    · rw [zero,Nat.mul_zero] at qm; omega
+    · omega
   have ze := Nat.le_mul_of_pos_right z pos
   change 0<e ∧ z*e≤m ∧ 2*z*e≥m
-  rw [Nat.mul_assoc]; omega
+  rw [Nat.mul_assoc 2 z e]; omega
 
-theorem double_anchor (d P m : Nat) (dp : 0<d) (pp : 0<P) :
+theorem double_anchor (d P m : Nat) :
     2*anchor d P m≤anchor d P (2*m) := by
   exact Nat.mul_div_le_mul_div_assoc 2 m (2048*d*P)
 

@@ -31,7 +31,7 @@ theorem constant_charge (f : Nat → Nat) (inc : Increasing f) (valid : ListTrip
     | nil => simp [WideDyadicHarmonic.measure]
     | cons x xs ih => change X+measure xs (fun _ => X)=X*(xs.length+1); rw [ih,Nat.mul_succ,Nat.add_comm]
   rw [count,measure_mul] at each
-  have packed := packing f inc valid dp pp cap origin ws nd separate size
+  have packed := packing (K:=K) f inc valid dp pp cap origin ws nd separate size
   change measure (family ws (fun w => useful f K P w.1 (origin w))) W≤K*X+1 at packed
   rw [StretchSums.fibers] at packed
   have capX : K*X+1≤(K+1)*X := by rw [Nat.succ_mul K X]; omega
