@@ -1,10 +1,12 @@
 name: W128 canonical interval and sharpness lemmas
 on:
+  workflow_dispatch:
   push:
     branches: ["research/math-fleet/w128"]
     paths:
-      - ".github/workflows/w128-finset-check.yml"
       - "research/math-fleet/workers/w128/IntervalBridge.lean"
+      - "research/math-fleet/workers/w128/CountTransfer.lean"
+      - "research/math-fleet/workers/w128/IntervalSearch.lean"
       - "research/math-fleet/workers/w128/SharpWitness90Finset.lean"
       - "research/math-fleet/workers/w128/SharpWitness90.lean"
 permissions:
@@ -43,7 +45,7 @@ jobs:
           mkdir results
           test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C catalogue rev-parse HEAD)" = "$BASE"
-          sha256sum worker/research/math-fleet/workers/w128/{SharpWitness90,SharpWitness90Finset,IntervalBridge}.lean | tee results/sources.sha256
+          sha256sum worker/research/math-fleet/workers/w128/{SharpWitness90,SharpWitness90Finset,IntervalBridge,IntervalSearch,CountTransfer}.lean | tee results/sources.sha256
           cd catalogue
           python3 -I - <<'PY'
           import json, os, pathlib, runpy, subprocess
@@ -113,10 +115,11 @@ jobs:
         working-directory: formal
         run: |
           set -euo pipefail
-          name=IntervalBridge
-          cp "../worker/research/math-fleet/workers/w128/$name.lean" "$name.lean"
-          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o ".lake/build/lib/lean/$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log"
-          printf '%s\n' 'import IntervalBridge' '#print axioms FourAP90.position_gap' '#print axioms FourAP90.select_positions' > AuditInterval.lean
+          for name in IntervalSearch IntervalBridge CountTransfer; do
+            cp "../worker/research/math-fleet/workers/w128/$name.lean" "$name.lean"
+            lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o ".lake/build/lib/lean/$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log"
+          done
+          printf '%s\n' 'import CountTransfer' '#print axioms FourAP90.position_gap' '#print axioms FourAP90.select_positions' '#print axioms FourAP90.intervalBound_of_count' > AuditInterval.lean
           lake env lean AuditInterval.lean | tee ../results/interval-axioms.txt
       - name: Verify axiom receipts
         shell: bash
@@ -124,7 +127,7 @@ jobs:
           set -euo pipefail
           python3 -I - <<'PY' | tee results/kernel-audit.json
           import json, pathlib, re
-          names = {'FourAP90.sharp_example','FourAP90.position_gap','FourAP90.select_positions'}
+          names = {'FourAP90.sharp_example','FourAP90.position_gap','FourAP90.select_positions','FourAP90.intervalBound_of_count'}
           allowed = {'propext','Quot.sound','Classical.choice'}
           verdict = {}
           for name in ['witness','interval']:
