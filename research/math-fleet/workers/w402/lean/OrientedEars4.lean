@@ -372,10 +372,10 @@ theorem suffice
           (Or.inl (shape2 e h0 h1 h3))
     · by_cases h2 : e.ear 2 = e.ear 3
       · exact unoriented_seed s2 V G a b distance cap floor ordinary atA atB near
-          (Or.inr (shape2 e.reverse (fun eq => (e.across_two 2 (by decide)) (h2.trans eq.symm)) h2.symm h0.symm))
+          (Or.inr (shape2 e.reverse (fun eq => (e.across_two 2 (by decide)) (h2.trans eq.symm)) h2.symm (Ne.symm h0)))
       · by_cases h3 : e.ear 3 = e.ear 4
         · exact unoriented_seed s1 V G a b distance cap floor ordinary atA atB near
-            (Or.inr (shape1 e.reverse h3.symm h1.symm h0.symm))
+            (Or.inr (shape1 e.reverse h3.symm (Ne.symm h1) (Ne.symm h0)))
         · exact unoriented_seed s0 V G a b distance cap floor ordinary atA atB near
             (Or.inl (shape0 e h0 h1 h2 h3))
 

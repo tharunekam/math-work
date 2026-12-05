@@ -42,7 +42,7 @@ def render(d):
             j=d-i-1
             if j in actual:
                 assert actual[j]==positive
-                args.append(f"h{j}.symm")
+                args.append(f"h{j}.symm" if positive else f"(Ne.symm h{j})")
             else:
                 assert not positive and j>0 and actual[j-1]
                 args.append(f"(fun eq => (e.across_two {j-1} (by decide)) (h{j-1}.trans eq.symm))")

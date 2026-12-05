@@ -56,9 +56,9 @@ theorem one_bridge_side {V : Type} [Fintype V] [DecidableEq V]
       (fun X _ J _ S lo lt few min rest => smaller X J S lo (lt.trans fewer) few min rest)
     exact ⟨k,hk,cycle.trans ⟨SimpleGraph.Copy.induce G s⟩⟩
 
+set_option maxHeartbeats 1500000 in
 /-- One side of a vertex separation reduces whether the separating vertex
 has one internal neighbor or several. -/
-set_option maxHeartbeats 1500000 in
 theorem cut_side_reduce {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset V)
     (s : Set V) [DecidablePred (· ∈ s)] (v other : V) (outside : v ∉ s)
@@ -73,7 +73,7 @@ theorem cut_side_reduce {V : Type} [Fintype V] [DecidableEq V]
   classical
   let side : Set V := insert v s
   -- Use the same subtype enumeration as the abstract separation lemma.
-  letI : Fintype side := Subtype.fintype (· ∈ side)
+  let : Fintype side := Subtype.fintype (· ∈ side)
   let H := G.induce side
   let cut : side := ⟨v,Set.mem_insert _ _⟩
   have smallerSide : Fintype.card side < Fintype.card V :=
@@ -104,6 +104,7 @@ theorem cut_side_reduce {V : Type} [Fintype V] [DecidableEq V]
     have second : embed z ∈ H.neighborFinset cut :=
       (H.mem_neighborFinset _ _).mpr zedge
     have same := Finset.card_le_one.mp card (embed x) first (embed z) second
-    exact ⟨Subtype.ext (congrArg Subtype.val same),rfl⟩
+    have values : x.val = z.val := congrArg (fun t : side => t.val) same
+    exact ⟨Subtype.ext values,rfl⟩
 
 end W402

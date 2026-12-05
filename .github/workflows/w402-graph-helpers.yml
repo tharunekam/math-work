@@ -31,6 +31,9 @@ on:
       - 'research/math-fleet/workers/w402/lean/SubsetColex.lean'
       - 'research/math-fleet/workers/w402/lean/SharedClosingLayers.lean'
       - 'research/math-fleet/workers/w402/lean/MaskPrevious.lean'
+      - 'research/math-fleet/workers/w402/lean/SparseCopies.lean'
+      - 'research/math-fleet/workers/w402/lean/MaskRowCheck.lean'
+      - 'research/math-fleet/workers/w402/lean/PairedRows.lean'
 permissions:
   contents: read
 jobs:
@@ -62,7 +65,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           source=evidence/research/math-fleet/workers/w402/lean
-          modules=(DegreeGrowth NamedSearch MarkedCopy SquareCounting CycleWitness RowCertificate ConnectedReduction DisconnectedReduction AdjacentLow BoundaryReduction PendantTriangle LowClassification SingleDefect NoDefects NearDefect MinimalTwo Geodesic DistanceBound GeodesicSeed Shortcuts GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 LongDistance EightDistances PathEars ExactGuards LocalDegree EarSeed EarCases2 MarkedRing PackedRows PackedRing PackedLocal CompactLocal NamedRingPlacement BridgeReduction CutSeparation BypassRing SaturatedLocal ReverseEars OrientedEars2 OrientedEars3 OrientedEars4 OrientedEars5 Ring5Arc2 NeighborLocal RanklessLocal AutomaticLocalActions NaturalDigitBlock SubsetRowFields SubsetLocal MaskAdjacency SubsetColex SharedClosingLayers MaskPrevious)
+          modules=(DegreeGrowth NamedSearch MarkedCopy SquareCounting CycleWitness RowCertificate ConnectedReduction DisconnectedReduction AdjacentLow BoundaryReduction PendantTriangle LowClassification SingleDefect NoDefects NearDefect MinimalTwo Geodesic DistanceBound GeodesicSeed Shortcuts GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 LongDistance EightDistances PathEars ExactGuards LocalDegree EarSeed EarCases2 MarkedRing PackedRows PackedRing PackedLocal CompactLocal NamedRingPlacement BridgeReduction CutSeparation BypassRing SaturatedLocal ReverseEars OrientedEars2 OrientedEars3 OrientedEars4 OrientedEars5 Ring5Arc2 NeighborLocal RanklessLocal AutomaticLocalActions NaturalDigitBlock SubsetRowFields SubsetLocal MaskAdjacency SubsetColex SharedClosingLayers MaskPrevious SparseCopies MaskRowCheck PairedRows)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
@@ -124,6 +127,9 @@ jobs:
           audit MaskAdjacency mem_unpacked_edges edgeBit_unpacked augmentedMask_edges rowWith_mask
           audit SubsetColex subsetWeight_eq_choose unrankGraph_eq_subsetAtRank
           audit MaskPrevious edge_index_injective edge_subset_in_extension previous_valid_of_masks
+          audit SparseCopies allSelected_sound coordinates_at_index sparseCopy_sound
+          audit MaskRowCheck maskedAction_sound rowSatisfied_mono maskedRow_sound
+          audit PairedRows indexedAll_get pairedRow_sound
           test "$errors" = 0
       - name: Preserve each command, source, and kernel result
         if: always()
