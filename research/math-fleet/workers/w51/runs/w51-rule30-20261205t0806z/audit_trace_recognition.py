@@ -30,7 +30,7 @@ for site in range(-limit, limit+1):
     assert mismatch == expected, (site, expected, mismatch)
     assert all(record) == (site == 0)
 
-source = Path(__file__).with_name('Rule30TraceRecognition.lean')
+source = Path(__file__).resolve().parent.parent / 'w51-rule30-20261205t0202z' / 'lean' / 'Rule30TraceRecognition.lean'
 print(json.dumps({'source_sha256': sha256(source.read_bytes()).hexdigest(),
                   'signed_sites': 2*limit+1, 'min_site': -limit, 'max_site': limit,
                   'cell_comparisons': comparisons, 'kernel_checked': False}, indent=2))

@@ -10,7 +10,7 @@
   "root_pr": null,
   "publication_ready": false,
   "current_run_path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z",
-  "as_of": "2026-12-05 10:28:47 UTC",
+  "as_of": "2026-12-05 10:36:19 UTC",
   "ownership": {
     "registry": "agent-operations",
     "generation": 5,
@@ -56,26 +56,27 @@
     "root_proved": false
   },
   "latest_compilation": {
-    "run": 47504509154,
-    "job": 145625674026,
-    "source_commit": "6c2dcaf9eec7fbb728f9010fe6804fb076cc093a",
-    "artifact": 15927323603,
-    "digest": "sha256:1df55a1a7ea58c88638b6614d4ef0b17614596206c9f9e40b753a9139048ac7b",
+    "run": 47504766154,
+    "job": 145626439568,
+    "source_commit": "310acdba0ee7f658daac49f931841fbe985dc62b",
+    "artifact": 15928840714,
+    "digest": "sha256:0c52df6a0f06a43dfde5a9b1ebd36e959670f76c8eb0e6254dd6f02455232da2",
     "passed": false,
     "verified_modules": 57,
     "declarations": 205,
-    "independently_matched_source_blobs": 59,
+    "independently_matched_source_blobs": 60,
     "errors": [
       "Rule30FixedWestAnchors",
-      "Rule30FrozenCorrection"
+      "Rule30FrozenCorrection",
+      "Rule30FourErasures"
     ],
     "warnings": {
       "Rule30FrozenCorrection": 1
     },
-    "original_artifact": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47504509154/original.zip",
+    "original_artifact": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47504766154/original.zip",
     "receipt_member": "receipt.json",
     "root_proved": false,
-    "scope": "All 57 other modules passed, including CommonHorizon and WestEdgeReadout. FixedWestAnchors needed to unfold its predecessor. FrozenCorrection needed an explicit natural subtraction bound and a one-goal linter cleanup."
+    "scope": "Both prerequisite diagnostics match the earlier kernel run and were corrected in c8893946349c9133ce85b4752872ab088d8e1515. The dependent FourErasures attempt could not import FrozenCorrection. It emitted no independent mathematical diagnostic."
   },
   "open_obligation": "Given every onset N and period p>0, prove the existence of a nonzero reconstructed initial bit at some positive depth d≥N. Tested finite windows and a reduction to that condition do not discharge the universal goal.",
   "original_lane": "research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z",
@@ -125,25 +126,26 @@
     "job": 145625674026
   },
   "previous_compilation": {
-    "run": 47500274967,
-    "source_commit": "3c2963f0dd5e8b6fb32b009998ada0534970659b",
-    "artifact": 15925457787,
-    "digest": "sha256:e3ae185b1ab01b2d3a7dc3f82a2bff5a35a67c4cc90655e8b144593bba441b9d",
-    "verified_modules": 56,
-    "declarations": 195,
+    "run": 47504509154,
+    "job": 145625674026,
+    "source_commit": "6c2dcaf9eec7fbb728f9010fe6804fb076cc093a",
+    "artifact": 15927323603,
+    "digest": "sha256:1df55a1a7ea58c88638b6614d4ef0b17614596206c9f9e40b753a9139048ac7b",
+    "passed": false,
+    "verified_modules": 57,
+    "declarations": 205,
+    "independently_matched_source_blobs": 59,
     "errors": [
-      "Rule30CommonHorizon"
+      "Rule30FixedWestAnchors",
+      "Rule30FrozenCorrection"
     ],
     "warnings": {
-      "Rule30CommonHorizon": 2
+      "Rule30FrozenCorrection": 1
     },
-    "passed": false,
+    "original_artifact": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47504509154/original.zip",
+    "receipt_member": "receipt.json",
     "root_proved": false,
-    "independently_matched_source_blobs": 57,
-    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47500274967/receipt.json",
-    "compiler_streams": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47500274967/compiler-streams.json",
-    "job": 145612510706,
-    "scope": "56 complete modules and all eight same-order west-edge exports. The isolated growth induction and two module comments in CommonHorizon were subsequently corrected in 6c2dcaf9eec7fbb728f9010fe6804fb076cc093a."
+    "scope": "All 57 other modules passed, including CommonHorizon and WestEdgeReadout. FixedWestAnchors needed to unfold its predecessor. FrozenCorrection needed an explicit natural subtraction bound and a one-goal linter cleanup."
   },
   "new_verification_scope": {
     "kernel_verified": false,
@@ -159,27 +161,15 @@
     "new_public_declarations": 17,
     "western_classification_scope": "Includes all western displacements and the factorial-scale reduction.",
     "eastern_classification_scope": "Canonical finite vertical records and their strictly ordered 2-adic first-disagreement ages; related sponsor results credited in both modules.",
-    "source_commit": "c8893946349c9133ce85b4752872ab088d8e1515",
-    "run": 47508876544,
-    "job": 145639311077
-  },
-  "staged_candidate": {
-    "module": "Rule30TraceRecognition",
-    "source": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/Rule30TraceRecognition.lean",
-    "source_sha256": "1186d8bbd029d5e9b0b29ef10d244f31da3c9e76e842600658c67f8f46f28727",
-    "dependencies": [
-      "Rule30EasternFirstArrival",
-      "Rule30FirstDiscrepancy"
+    "previous_source_commit": "c8893946349c9133ce85b4752872ab088d8e1515",
+    "previous_run": 47508876544,
+    "previous_job": 145639311077,
+    "additional_modules": [
+      "Rule30TraceRecognition",
+      "Rule30MirrorFirst"
     ],
-    "exports": [
-      "W51.TraceRecognition.firstArrival",
-      "W51.TraceRecognition.deadline",
-      "W51.TraceRecognition.firstDifference",
-      "W51.TraceRecognition.agrees_before_first",
-      "W51.TraceRecognition.origin_iff_window",
-      "W51.TraceRecognition.origin_iff_trace"
-    ],
-    "status": "KERNEL_PENDING"
+    "additional_public_declarations": 10,
+    "sponsor_precedent": "Rule30ColumnSeparation proves the upper bound of 18; the exact mirror ages and infinite family attaining 18 are the new statement being checked."
   },
   "public_sponsor_snapshot": {
     "observed_at": "2026-12-05T10:17:29Z",

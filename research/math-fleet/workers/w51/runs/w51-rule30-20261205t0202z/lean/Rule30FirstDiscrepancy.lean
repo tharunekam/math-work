@@ -8,6 +8,11 @@ first occupied time onward. For h ≥ 5, its first eighteen bits agree with the
 origin trace. The nineteenth bit differs. Only the first nineteen west
 diagonals are needed, and their joint word repeats after four steps from
 time 20. All finite computations below reduce in the kernel.
+
+Rule30PrizeKit's `Rule30ColumnSeparation` at revision `b388c9f` proves the
+period-four return for the larger width-20 western window and uses it to
+separate mirror columns. The calculation below compares western first-arrival
+records with the initial center record, identifying the first mismatch itself.
 -/
 
 namespace W51.FirstDiscrepancy

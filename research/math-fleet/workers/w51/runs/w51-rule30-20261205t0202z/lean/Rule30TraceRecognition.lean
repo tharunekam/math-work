@@ -2,7 +2,11 @@ import Rule30EasternFirstArrival
 import Rule30FirstDiscrepancy
 
 /-! Recognizing the singleton origin by a finite vertical record, starting
-when the first black cell reaches the observation site. -/
+when the first black cell reaches the observation site. Rule30PrizeKit's
+`Rule30ColumnSeparation` (revision `b388c9f`) proves finite separation for
+columns observed from common global time zero, including opposite sites at
+the same distance. Here each site's observation clock starts at its arrival.
+-/
 
 namespace W51.TraceRecognition
 
