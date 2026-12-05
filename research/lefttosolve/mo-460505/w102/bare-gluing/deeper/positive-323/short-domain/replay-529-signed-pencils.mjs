@@ -50,7 +50,12 @@ for(let i=0;i<rows.length;i++){
  const witness=proofs.get(i)||bounded.get(i);assert(witness);
  if(verifySearch)assert.deepEqual(JSON.stringify(testTwoHosts(arg)),JSON.stringify(witness));
  if(proofs.has(i)){steps+=verifyTwoHostPencil({...arg,witness});continue;}
- assert.equal(witness.reason,'bounded');assert.equal(witness.examined_pencils,51);
+ assert.equal(witness.reason,'bounded');
+ const signed=Int16Array.from(native);
+ for(const[d,t]of [...arg.primary,...arg.secondary,...arg.extra])signed[d]=signed[opp[d]]=t;
+ const types=new Set();
+ for(let d=1;d<N;d++)if(rep[d]===d&&signed[d]>=0){const t=signed[d],a=t?Math.min(d,rep[add(d,t)],rep[sub(d,t)]):d;types.add(a*N+t);}
+ assert.equal(witness.examined_pencils,types.size);
  open++;p.hole.add(m.t850);for(const[d,t]of m.table)if(t)p.remaining.add(d*N+t);
 }
 assert.equal(open,233);assert.equal(steps,4045);
