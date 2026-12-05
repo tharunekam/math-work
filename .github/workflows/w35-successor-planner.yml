@@ -1,20 +1,26 @@
-name: W35 exact recovery lease release
+name: W35 exact recovery receipt archive
 on:
   push:
     branches: [research/math-fleet/w35-successor-planner]
     paths: [.github/workflows/w35-successor-planner.yml]
 permissions:
   contents: write
+  actions: read
+concurrency:
+  group: w35-successor-planner
+  cancel-in-progress: false
 jobs:
-  release:
+  archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 1
           persist-credentials: true
-      - name: Official planner and non-force Git CAS to release the exact recovered lease
+      - name: Recover and archive exact accepted checker receipt under a fenced lease
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -23,7 +29,7 @@ jobs:
           git config user.email "87104995+tharunekam@users.noreply.github.com"
           python3 - <<'PY'
           import datetime as dt
-          import json, os, pathlib, subprocess, tempfile
+          import hashlib, io, json, os, pathlib, subprocess, tempfile, zipfile, urllib.request, urllib.parse
           def git(*args, **kw):
               return subprocess.check_output(["git", *args], **kw)
           def now():
@@ -31,7 +37,7 @@ jobs:
           root = pathlib.Path("tools/agent_claims.py")
           assert git("hash-object", str(root)).decode().strip() == "64238cfd456f6017c3e78dbf0747b44ac0cb435d"
           target = "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1"
-          run_id = "w35-20261205t0131z-reconcile"
+          run_id = "w35-20261205t0219z-receipt-archive"
           paths = {"agent-operations": "research/agent-operations/CONTROL.json", "math-fleet-control": "research/math-fleet/CONTROL.json"}
           worker_ref = "research/math-fleet/w35"
           expected_worker = "b5a39d467ee0dab84c9116493423f2683ad67375"
@@ -51,63 +57,134 @@ jobs:
               raw = git("show", head + ":" + path)
               pathlib.Path(dest).write_bytes(raw)
               return blob, json.loads(raw)
-          for attempt in range(3):
-              heads = fetch()
-              if heads[worker_ref] != expected_worker:
-                  print("W35_NO_WRITE worker advanced")
-                  break
-              ob, state = snapshot(heads["agent-operations"], paths["agent-operations"], "ops.json")
-              lb, _ = snapshot(heads["math-fleet-control"], paths["math-fleet-control"], "legacy.json")
-              prior = state["tasks"]["lefttosolve:" + target]
-              if prior["run_id"] != run_id or prior["generation"] != 3 or prior["expires_at"] is None:
-                  print("W35_NO_WRITE previous owner/generation changed")
-                  break
-              action = {"op":"release","track":"lefttosolve","task":target,"run_id":run_id,"generation":3,"checkpoint":checkpoint,
-                        "now":now().isoformat().replace("+00:00","Z")}
-              pathlib.Path("action.json").write_text(json.dumps(action))
-              p = json.loads(subprocess.check_output(["python3", str(root), "--state", "ops.json",
-                    "--action","action.json","--head",heads["agent-operations"],"--blob",ob,
-                    "--legacy-state","legacy.json","--legacy-head",heads["math-fleet-control"],"--legacy-blob",lb]))
-              if not p["changed"]:
-                  print("W35_NO_WRITE", p["status"])
-                  break
-              assert p["status"] == "release" and p["generation"] == 3 and p["run_id"] == run_id
-              assert p["expected_head"] == heads["agent-operations"] and p["legacy_head"] == heads["math-fleet-control"]
-              updated = json.loads(p["content"])
-              old = state["tasks"]["lefttosolve:" + target]
-              old.update(checkpoint=checkpoint,expires_at=None)
-              state["revision"] += 1
-              assert state == updated, "unexpected registry modification"
-              if live() != heads:
-                  print("W35_CAS_REPLAN refs advanced before staging")
-                  continue
-              blob = git("hash-object","-w","--stdin",input=p["content"].encode()).decode().strip()
-              assert blob == p["new_blob"]
+          def transition(op, checkpoint, expected_worker):
+              for attempt in range(3):
+                  heads = fetch()
+                  if heads[worker_ref] != expected_worker:
+                      print("W35_NO_WRITE worker advanced", flush=True)
+                      return None
+                  ob, state = snapshot(heads["agent-operations"], paths["agent-operations"], "ops.json")
+                  lb, _ = snapshot(heads["math-fleet-control"], paths["math-fleet-control"], "legacy.json")
+                  prior = state["tasks"]["lefttosolve:" + target]
+                  if op == "claim":
+                      if prior["run_id"] != "w35-20261205t0131z-reconcile" or prior["generation"] != 3 or prior["expires_at"] is not None:
+                          print("W35_NO_WRITE previous owner/generation changed", flush=True)
+                          return None
+                      action = {"op":"claim","track":"lefttosolve","task":target,"run_id":run_id}
+                  else:
+                      if prior["run_id"] != run_id or prior["generation"] != 4 or prior["expires_at"] is None:
+                          print("W35_NO_WRITE lease fence changed", flush=True)
+                          return None
+                      action = {"op":"release","track":"lefttosolve","task":target,"run_id":run_id,"generation":4,"checkpoint":checkpoint}
+                  action["now"] = now().isoformat().replace("+00:00","Z")
+                  pathlib.Path("action.json").write_text(json.dumps(action))
+                  p = json.loads(subprocess.check_output(["python3",str(root),"--state","ops.json","--action","action.json","--head",heads["agent-operations"],"--blob",ob,"--legacy-state","legacy.json","--legacy-head",heads["math-fleet-control"],"--legacy-blob",lb]))
+                  if not p["changed"]:
+                      print("W35_NO_WRITE",p["status"],flush=True)
+                      return None
+                  assert p["status"] == op and p["generation"] == 4 and p["run_id"] == run_id
+                  assert p["expected_head"] == heads["agent-operations"] and p["legacy_head"] == heads["math-fleet-control"]
+                  updated = json.loads(p["content"])
+                  if op == "claim": prior.update(run_id=run_id,generation=4,expires_at=p["expires_at"])
+                  else: prior.update(checkpoint=checkpoint,expires_at=None)
+                  state["revision"] += 1
+                  assert state == updated
+                  if live() != heads: continue
+                  blob = git("hash-object","-w","--stdin",input=p["content"].encode()).decode().strip()
+                  assert blob == p["new_blob"]
+                  with tempfile.TemporaryDirectory() as tmp:
+                      env = dict(os.environ,GIT_INDEX_FILE=tmp+"/index")
+                      git("read-tree",heads["agent-operations"],env=env)
+                      git("update-index","--cacheinfo","100644,"+blob+","+paths["agent-operations"],env=env)
+                      tree = git("write-tree",env=env).decode().strip()
+                  commit = git("commit-tree",tree,"-p",heads["agent-operations"],"-m",op.capitalize()+" exact W35 H1 generation 4").decode().strip()
+                  if live() != heads or (now()-dt.datetime.fromisoformat(action["now"])).total_seconds()>60: continue
+                  result = subprocess.run(["git","push","origin",commit+":refs/heads/agent-operations"],timeout=40)
+                  observed = fetch()
+                  read_blob, read_state = snapshot(observed["agent-operations"],paths["agent-operations"],"readback.json")
+                  record = read_state["tasks"]["lefttosolve:"+target]
+                  if record["run_id"]==run_id and record["generation"]==4 and record["expires_at"]==p["expires_at"] and (op=="claim" or record["checkpoint"]==checkpoint):
+                      assert observed[worker_ref]==expected_worker
+                      print("W35_"+op.upper()+"_READBACK",json.dumps({"commit":commit,"head":observed["agent-operations"],"blob":read_blob,"record":record},sort_keys=True),flush=True)
+                      return commit
+                  if result.returncode==0: raise RuntimeError("push without exact readback")
+              return None
+          
+          claim_commit = transition("claim",checkpoint,expected_worker)
+          if claim_commit is None: raise SystemExit(0)
+          worker_head = expected_worker
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          try:
+              oldcp = json.loads(git("show",expected_worker+":"+checkpoint["path"]))
+              info = oldcp["official_result"]
+              source = info["candidate_source"]
+              proof = git("show",expected_worker+":"+source)
+              assert sha(proof)==info["proof"]["sha256"] and len(proof)==175153
+              # Archive the actual immutable checker artifact, not a reserialized log.
+              raw = subprocess.check_output(["gh","api","repos/tharunekam/math-work/actions/artifacts/15905722289/zip"],timeout=60)
+              assert sha(raw)=="28e65c40aa7f1bc70ab9d16a29d8a4fb7ba40506d1f51780a054f4ac74ec3587"
+              z = zipfile.ZipFile(io.BytesIO(raw))
+              verdict=z.read("verdict.json"); result_raw=z.read("result.json"); lint=z.read("lint.stdout.log")
+              assert sha(verdict)=="55dc67e7885ddaf3353641ff483d1c8ca130ec51282e74e67752d91fbba69716"
+              v=json.loads(verdict); rr=json.loads(result_raw); li=json.loads(lint)
+              assert v["verdict"]=="accepted" and v["problem"]==target and v["theorem"]=="OMA.solution" and v["errors"]==[]
+              assert rr["official_checked"] and rr["official_checker_exit_code"]==0 and rr["static_zero_holes"] and rr["proof"]==info["proof"]
+              assert set(rr["axioms"])=={"Classical.choice","Quot.sound","propext"} and rr["verdict_sha256"]==sha(verdict)
+              assert z.read("candidate.lean")==proof and li["ok"] is True
+              # Reconcile current canonical tree by Git, not upstream contents loops.
+              canon={"status":"not_checked"}
+              try:
+                  with tempfile.TemporaryDirectory() as tmp:
+                      subprocess.run(["git","init","--bare",tmp],check=True,stdout=subprocess.DEVNULL,timeout=10)
+                      subprocess.run(["git","-C",tmp,"fetch","--no-tags","--depth=1","--filter=blob:none","https://github.com/lefttosolve2/open-math-agents.git","refs/heads/main"],check=True,timeout=45)
+                      def cg(*a): return subprocess.check_output(["git","-C",tmp,*a],timeout=15).decode().strip()
+                      head=cg("rev-parse","FETCH_HEAD")
+                      def entry(p): return cg("ls-tree",head,"--",p)
+                      current=[{"path":x["path"],"expected_blob":x["git_blob"],"tree_entry":entry(x["path"])} for x in info["restored_ancestors"]+info["trusted"]]
+                      changes=[x for x in current if not x["tree_entry"].startswith("100644 blob "+x["expected_blob"]+"\t")]
+                      canon={"status":"checked","head":head,"exact_proof_entry":entry(info["proof"]["path"]),"exact_reduction_entry":entry("reductions/"+target+".lean"),"input_entries":current,"changed_inputs":changes}
+              except Exception as e: canon={"status":"unavailable","error":str(e)}
+              pending={"status":"not_checked"}
+              try:
+                  url="https://lefttosolve.com/api/pending?"+urllib.parse.urlencode({"view":"earliest","paths":info["proof"]["path"],"by":"tharunekam"})
+                  with urllib.request.urlopen(url,timeout=15) as res: pending={"status":"checked","response":json.load(res)}
+              except Exception as e: pending={"status":"unavailable","error":str(e)}
+              print("W35_CANONICAL_RECONCILIATION",json.dumps(canon,sort_keys=True),flush=True)
+              print("W35_SITE_FILING",json.dumps(pending,sort_keys=True),flush=True)
+              # Before updating the worker, check the exact live lease and both heads.
+              heads=fetch()
+              _, st=snapshot(heads["agent-operations"],paths["agent-operations"],"ops.json")
+              rec=st["tasks"]["lefttosolve:"+target]
+              assert heads[worker_ref]==expected_worker and rec["run_id"]==run_id and rec["generation"]==4 and dt.datetime.fromisoformat(rec["expires_at"])>now()
+              base=source.split("/proofs/")[0]+"/official-receipt"
+              cp_path="research/math-fleet/workers/w35/runs/"+run_id+"/research/CHECKPOINT-28.json"
+              claim_path="research/math-fleet/workers/w35/CLAIM.json"
+              newcp={"problem_id":target,"run_id":run_id,"generation":4,"claim_commit":claim_commit,"prior_checkpoint":checkpoint,"status":"OFFICIAL_CHECKED_PUBLICATION_PENDING","raw_verdict_sha256":sha(verdict),"artifact_sha256":sha(raw),"receipt_path":base+"/verdict.json","source":source,"proof_sha256":sha(proof),"canonical":canon,"site_filing":pending,"pr_reconciliation":{"checked_no_exact":[186452,186156,181125,189071],"unresolved":[187327,188048,192171,192197,192177,181009,195050,185987,195045]},"remaining":["independent nonauthor V4 review","resolve all earlier filings","recheck changed trusted inputs if any"],"no_submission":True}
+              cl=json.loads(git("show",expected_worker+":"+claim_path))
+              cl.update(previous_run_id=cl["run_id"],run_id=run_id,operations_generation=4,operations_claim_commit=claim_commit,timestamp=now().isoformat())
+              cl["progress"]["latest_notes"]=cp_path
+              cl["progress"]["publication"]["raw_verdict_path"]=base+"/verdict.json"
+              cl["progress"]["publication"]["raw_verdict_sha256"]=sha(verdict)
+              cl["progress"]["publication"]["canonical_reconciliation"]=canon
+              cl["progress"]["publication"]["blockers"]=["independent nonauthor V4 review pending","earlier PR and signed site filing reconciliation incomplete"] + ([] if canon.get("status")=="checked" and not canon.get("changed_inputs") else ["current canonical input validation or fresh official check required"])
+              files={base+"/verdict.json":verdict,base+"/result.json":result_raw,base+"/lint.json":lint,base+"/artifact.zip":raw,cp_path:(json.dumps(newcp,indent=2)+"\n").encode(),claim_path:(json.dumps(cl,indent=2)+"\n").encode()}
               with tempfile.TemporaryDirectory() as tmp:
-                  env = dict(os.environ, GIT_INDEX_FILE=tmp+"/index")
-                  git("read-tree",heads["agent-operations"],env=env)
-                  git("update-index","--cacheinfo","100644,"+blob+","+paths["agent-operations"],env=env)
-                  tree = git("write-tree",env=env).decode().strip()
-              commit = git("commit-tree",tree,"-p",heads["agent-operations"],"-m","Release recovered W35 H1 generation 3 with checkpoint 27").decode().strip()
-              if live() != heads:
-                  print("W35_CAS_REPLAN refs advanced before push")
-                  continue
-              if (now() - dt.datetime.fromisoformat(action["now"])).total_seconds() > 60:
-                  print("W35_CAS_REPLAN proposal too old")
-                  continue
-              result = subprocess.run(["git","push","origin",commit+":refs/heads/agent-operations"])
-              observed = fetch()
-              read_blob, read_state = snapshot(observed["agent-operations"],paths["agent-operations"],"readback.json")
-              record = read_state["tasks"]["lefttosolve:" + target]
-              if (record["run_id"] == run_id and record["generation"] == 3 and
-                  record["expires_at"] is None and record["checkpoint"] == checkpoint):
-                  assert result.returncode == 0 or observed["agent-operations"] == commit
-                  assert observed[worker_ref] == expected_worker
-                  print("W35_RELEASE_READBACK",json.dumps({"commit":commit,"head":observed["agent-operations"],"blob":read_blob,"planned_blob":blob,"record":record},sort_keys=True))
-                  break
-              if result.returncode == 0:
-                  raise RuntimeError("successful push without exact release readback")
-              print("W35_CAS_REPLAN push rejected, reconciled current owner")
-          else:
-              raise RuntimeError("three guarded CAS attempts did not release; no forced updates")
-          PY
+                  env=dict(os.environ,GIT_INDEX_FILE=tmp+"/index")
+                  git("read-tree",expected_worker,env=env)
+                  for p,data in files.items():
+                      blob=git("hash-object","-w","--stdin",input=data).decode().strip()
+                      git("update-index","--cacheinfo","100644,"+blob+","+p,env=env)
+                  tree=git("write-tree",env=env).decode().strip()
+              commit=git("commit-tree",tree,"-p",expected_worker,"-m","Archive exact V4 official verdict and reconcile canonical input identities").decode().strip()
+              assert live()==heads
+              push=subprocess.run(["git","push","origin",commit+":refs/heads/"+worker_ref],timeout=45)
+              current=fetch()
+              if current[worker_ref]!=commit: raise RuntimeError("worker archival not confirmed")
+              worker_head=commit
+              checkpoint={"commit":commit,"path":cp_path}
+              assert git("show",commit+":"+base+"/verdict.json")==verdict
+              print("W35_ARCHIVE_READBACK",json.dumps({"commit":commit,"checkpoint":checkpoint,"verdict":base+"/verdict.json","canonical":canon},sort_keys=True),flush=True)
+          finally:
+              if transition("release",checkpoint,worker_head) is None:
+                  raise RuntimeError("lease release not confirmed; reconcile live state")
+                    PY
