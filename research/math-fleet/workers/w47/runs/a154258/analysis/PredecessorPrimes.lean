@@ -1,6 +1,10 @@
 import Mathlib.Data.Nat.Fib.Basic
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum.Prime
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
 
 namespace A154258.PredecessorPrimes
 
@@ -18,7 +22,7 @@ theorem prime_offset_mem {n H : Nat} (allowed : List Nat)
 /-- Exact prime interval shared by all six explicitly represented targets. -/
 theorem interval_11528 (p : Nat) (lo : 11503 ≤ p) (hi : p ≤ 11541) :
     p.Prime ↔ p = 11503 ∨ p = 11519 ∨ p = 11527 := by
-  interval_cases p <;> decide +kernel
+  interval_cases p <;> norm_num
 
 theorem simultaneous_11528 (s : Nat) :
     (11527 : Nat) + Nat.fib s + Nat.fib 2 ^ 2 = 11528 + Nat.fib s ∧
