@@ -1,6 +1,8 @@
 """Rewrite the seed19 H3 submission with kernel-evaluable natural-number data.
 
-Usage: python3 pack_seed19.py ORIGINAL.lean PACKED.lean
+Usage: python3 pack_seed19.py ORIGINAL.lean PACKED.lean [--bridge SemanticToH3.lean]
+Pass the corrected bridge at d028eeb2e2ae04cbd373754fe6e01abef5331328 to
+reproduce the archived Seed19Packed.lean with its corrected finite-set adapter.
 The input is the fully assembled candidate at math-work commit
 afa62ea03b0556ffa517d73315a04252790f3ea3. The output uses the same semantic
 bridge and RUP checker. Each row is replayed before and after hint reordering.
@@ -188,7 +190,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--bridge", type=Path,
+                        help="replace the original W93Bridge block before packing")
     args = parser.parse_args()
-    data = transform(args.source.read_text())
+    source = args.source.read_text()
+    if args.bridge is not None:
+        opening, closing = "namespace W93Bridge", "end W93Bridge"
+        replacement = args.bridge.read_text()
+        for text in (source, replacement):
+            require(text.count(opening) == text.count(closing) == 1, "unexpected bridge boundaries")
+        lo, hi = source.index(opening), source.index(closing) + len(closing)
+        start, stop = replacement.index(opening), replacement.index(closing) + len(closing)
+        source = source[:lo] + replacement[start:stop] + source[hi:]
+    data = transform(source)
     args.output.write_bytes(data)
     print(f"{len(data)} UTF-8 bytes; SHA-256 {sha256(data).hexdigest()}")
