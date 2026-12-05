@@ -1,0 +1,20 @@
+def opp (l : Nat) : Nat := if l % 2 = 0 then l + 1 else l - 1
+def rowOK (i : Nat) : Bool := W93Rup.run db opp i ((db i).foldl W93Rup.mark 0) (hints i)
+def rangeOK (start len : Nat) := (List.range len).all fun t => rowOK (start + t)
+def Slice (start stop : Nat) := ∀ i, start ≤ i → i < stop → rowOK i = true
+theorem sliceOfCheck {start n : Nat} (h : rangeOK start n = true) : Slice start (start+n) := by
+  intro i hlo hhi
+  have hx : i - start ∈ List.range n := List.mem_range.mpr (by omega)
+  have hy := List.all_eq_true.mp h (i-start) hx
+  have he : start + (i - start) = i := by omega
+  simpa only [he] using hy
+theorem joinSlices {a b c : Nat} (p : Slice a b) (q : Slice b c) : Slice a c := by
+  intro i ha hc; by_cases hb : i < b
+  · exact p i ha hb
+  · exact q i (Nat.le_of_not_lt hb) hc
+def certify (a n : Nat) (check : rangeOK a n = true := by decide +kernel) :
+    PLift (Slice a (a+n)) := ⟨sliceOfCheck check⟩
+
+def merge {a b c : Nat} (l : PLift (Slice a b)) (r : PLift (Slice b c)) : PLift (Slice a c) :=
+  ⟨joinSlices l.down r.down⟩
+

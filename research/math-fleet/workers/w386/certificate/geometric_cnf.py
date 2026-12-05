@@ -7,7 +7,7 @@ FIXED = ((6, 7, 8, True), (7, 8, 9, False), (6, 7, 9, False),
 VERTICES = tuple(range(16))
 
 
-def instance():
+def instance(fixed=None):
     # Variable IDs are one-based. The clause key is a Lean constructor and arguments.
     variables = [("color", *v) for v in combinations(VERTICES, 3)]
     variables.extend(("auxiliary", tag, a, b) for tag in range(1, 5)
@@ -46,7 +46,7 @@ def instance():
             add("end4False", (a,x,y,b), (col(a,x,y), col(x,y,b), aux(2,a,b)))
         for x,y,z in combinations(interior, 3):
             add("end5False", (a,x,y,z,b), (col(a,x,y), col(x,y,z), col(y,z,b), aux(4,a,b)))
-    for a,b,c,bit in FIXED:
+    for a,b,c,bit in (FIXED if fixed is None else fixed):
         add("unit", (a,b,c,bit), (col(a,b,c) if bit else -col(a,b,c),))
     return variables, rows
 

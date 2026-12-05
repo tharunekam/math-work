@@ -29,9 +29,9 @@ def exact_source(blob):
 
 def formula(blob,number):
     block=exact_source(blob).split('def H'+str(number)+' : Prop :=',1)[1].split('joined 4 4 ∨ joined 5 3',1)[0]
-    units=tuple((int(a),int(b),int(c),v=='true') for a,b,c,v in re.findall(r'g (\d+) (\d+) (\d+) = (true|false)',block)); geometric_cnf.FIXED=units
+    units=tuple((int(a),int(b),int(c),v=='true') for a,b,c,v in re.findall(r'g (\d+) (\d+) (\d+) = (true|false)',block))
     assert len(units)==(2 if blob==PARENT else 6) and units[:2]==((6,7,8,True),(7,8,9,True))
-    vs,rows=geometric_cnf.instance()
+    vs,rows=geometric_cnf.instance(units)
     data=('p cnf %d %d\n'%(len(vs),len(rows))+''.join(' '.join(str(x) for x in c)+' 0\n' for _,c in rows)).encode()
     return units,vs,rows,data
 
