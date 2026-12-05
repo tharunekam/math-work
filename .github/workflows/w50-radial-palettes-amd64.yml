@@ -1,0 +1,74 @@
+name: Verify rotation projections, overlapping radial palettes and sharp rays on AMD64
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-radial-palettes-amd64.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-radial-palettes-amd64
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a7d89874ef432405152a16f8cfc47cfba64b9f61
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Compile the rotation identities and finite-exception certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          failed=0
+          check_module() {
+            local name="$1"
+            echo "::group::$name"
+            sha256sum "$name.lean"
+            echo "+ lean -o $name.olean $name.lean"
+            set +e
+            lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
+            local status=("${PIPESTATUS[@]}")
+            set -e
+            echo "Lean exit ${status[0]}"
+            if (( status[0] != 0 || status[1] != 0 )); then failed=1; fi
+            python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
+            echo "::endgroup::"
+          }
+          for name in RotationExceptions RotationCoincidence GenericRotationSpectrum RotationRadialPalettes RadialPaletteOverlap RadialRaySharpness; do
+            cp "$packet/incidence/$name.lean" "$name.lean"
+            check_module "$name"
+          done
+          node "$packet/checks/replay_radial_palettes.mjs" > ray-replay.json
+          diff -u "$packet/checks/radial-palettes-sharpness.json" ray-replay.json
+          exit "$failed"
