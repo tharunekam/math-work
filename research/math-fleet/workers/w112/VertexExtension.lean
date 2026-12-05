@@ -132,4 +132,68 @@ theorem extend_from_deletion_and_link {X D L : Family m} (a : Fin m)
         omega
     · exact Finset.mem_union_left _ (fullD _ ha hsize)
 
+/-- Attach a finite set of complexes along their intersections with a fixed base. -/
+def blockUnion (D : Family m) (S : Finset (Family m)) : Family m :=
+  D ∪ S.biUnion id
+
+/-- The base and all pieces are integral-acyclic. Pairwise overlaps lie in the
+base, so the attaching intersection for a piece stays constant at every step. -/
+theorem acyclic_blockUnion {D : Family m} (hD : IsComplex D) (aD : Acyclic D)
+    (S : Finset (Family m))
+    (pieces : ∀ K ∈ S, IsComplex K ∧ Acyclic K ∧ Acyclic (D ∩ K) ∧
+      ∃ b : Fin m, ({b} : Face m) ∈ D ∧ ({b} : Face m) ∈ K)
+    (overlap : ∀ K ∈ S, ∀ L ∈ S, K ≠ L → K ∩ L ⊆ D) :
+    IsComplex (blockUnion D S) ∧ Acyclic (blockUnion D S) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simpa [blockUnion] using And.intro hD aD
+  | @insert L S hL ih =>
+    have sub : S ⊆ insert L S := Finset.subset_insert _ _
+    have prior := ih (fun K hK => pieces K (sub hK))
+      (fun K hK T hT hne => overlap K (sub hK) T (sub hT) hne)
+    obtain ⟨cL, aL, aI, b, hbD, hbL⟩ := pieces L (Finset.mem_insert_self _ _)
+    have inter : blockUnion D S ∩ L = D ∩ L := by
+      ext t
+      constructor
+      · intro h
+        obtain ⟨hp, ht⟩ := Finset.mem_inter.mp h
+        refine Finset.mem_inter.mpr ⟨?_, ht⟩
+        rcases Finset.mem_union.mp hp with hd | hu
+        · exact hd
+        · obtain ⟨K, hK, htk⟩ := Finset.mem_biUnion.mp hu
+          have ne : K ≠ L := fun e => hL (e ▸ hK)
+          exact overlap K (sub hK) L (Finset.mem_insert_self _ _) ne
+            (Finset.mem_inter.mpr ⟨htk, ht⟩)
+      · intro h
+        obtain ⟨hd, ht⟩ := Finset.mem_inter.mp h
+        exact Finset.mem_inter.mpr ⟨Finset.mem_union_left _ hd, ht⟩
+    have union_eq : blockUnion D (insert L S) = blockUnion D S ∪ L := by
+      simp [blockUnion, Finset.union_assoc, Finset.union_left_comm, Finset.union_comm]
+    rw [union_eq]
+    exact ⟨isComplex_union prior.1 cL, acyclic_union_of_inter prior.1 cL b
+      (Finset.mem_union_left _ hbD) hbL prior.2 aL (by simpa only [inter] using aI)⟩
+
+/-- A fixed-vertex gluing certificate implies the entire registered conclusion.
+The face bounds, coverage and ridge inclusions are checked in the finite
+families. The old dimension supplies a top simplex in the resulting union. -/
+theorem extend_by_acyclic_blocks {X D : Family m} (dimX : HasDim X n)
+    (hD : IsComplex D) (aD : Acyclic D) (S : Finset (Family m))
+    (pieces : ∀ K ∈ S, IsComplex K ∧ Acyclic K ∧ Acyclic (D ∩ K) ∧
+      ∃ b : Fin m, ({b} : Face m) ∈ D ∧ ({b} : Face m) ∈ K)
+    (overlap : ∀ K ∈ S, ∀ L ∈ S, K ≠ L → K ∩ L ⊆ D)
+    (capD : ∀ t ∈ D, t.card ≤ n+1)
+    (capK : ∀ K ∈ S, ∀ t ∈ K, t.card ≤ n+1)
+    (old : X ⊆ blockUnion D S)
+    (ridges : ∀ t : Face m, t.card = n → t ∈ blockUnion D S) :
+    ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ t : Face m, t.card = n → t ∈ Y := by
+  obtain ⟨top, ht, hd⟩ := dimX.1
+  obtain ⟨cx, ax⟩ := acyclic_blockUnion hD aD S pieces overlap
+  refine ⟨blockUnion D S, old, cx, ⟨⟨top, old ht, hd⟩, ?_⟩, ax, ridges⟩
+  intro t h
+  rcases Finset.mem_union.mp h with hd | hu
+  · exact capD t hd
+  · obtain ⟨K, hK, ht⟩ := Finset.mem_biUnion.mp hu
+    exact capK K hK t ht
+
 end W112.Vertex
