@@ -4,6 +4,9 @@ The registered root asks whether infinitely many triangular numbers have triangu
 
 ## Exact sequence evidence
 
+* [Complete 150-billion census](census/FULL_150_BILLION.md) proves that the 22-digit member 2,240,209,770,490,429,892,560 is unique at that length. It gives both A087599(22) and A087600(22).
+* [Two additional 23-digit members](growth/repdigit-neighborhoods/README.md) and [12,500,000,014 tested indices in 44 disjoint search ranges](growth/repdigit-neighborhoods/coverage.json) raise the verified arithmetic lower bound to 140 distinct members. The two larger ordinals require further coverage. [Cumulative canonical Lean source](census/Census150.lean).
+
 * [Term 138](census/TERM_138.md) gives both triangular indices, the decimal calculation, independent exhaustive search receipts and the exact canonical Lean certificate. Counting zero first, term 138 is 2,240,209,770,490,429,892,560. The prior 137 were established in W109.
 * [Independent search implementation and control](census/scan.py) replays the two preceding C++ implementations from fixed Git objects, compares all indices, and verifies every result by an independent exact decimal and integer-square calculation. [Hosted range receipts](https://github.com/tharunekam/math-work/actions/runs/47499889371).
 
@@ -20,6 +23,8 @@ The registered root asks whether infinitely many triangular numbers have triangu
 | [Cubic construction search](polynomial/cubic-families/README.md) | An effective uniform stabilization argument and two independent calculations exclude infinitely many hits on any one of 3,994,002 specified cubic families on those three exceptional leading rays. |
 | [All fixed coprime-to-ten moduli](distribution/DISTRIBUTION.md) | D(T(n)) is uniformly distributed modulo each such modulus, including on each fixed index progression, with a power saving. The exact solution indices have density zero. [Modulus-dependent exponent](distribution/MODULUS_EXPONENT.md) and [kernel-checked digital arithmetic](distribution/DigitalCancellation.lean). |
 
+The [secondary-leading-coefficient theorem](polynomial/secondary-leading/README.md) excludes 598,750 of 600,000 parameter pairs for arbitrary degrees and all lower coefficients. The [quantitative counting proof](polynomial/secondary-leading/DENSITY.md) gives O_q(B^0.556) possible fixed-denominator numerators among |t|≤B. The general [near-product obstruction](growth/RationalCenters.lean) was accepted by Lean 4.33.1 with its [axiom receipt](growth/RATIONAL_CENTERS_KERNEL.json).
+
 ## The registered two-block construction
 
 * [Identity criterion for word templates](polynomial/WORD_TEMPLATES.md) shows why an infinite two-pump triangular construction requires equal widths. The registered existential witness is still missing.
@@ -27,6 +32,6 @@ The registered root asks whether infinitely many triangular numbers have triangu
 * [Cross-block congruences](h2-joint/CROSS_BLOCK.md) show that the upper and lower primitive periods agree. [The leading-period transfer](polynomial/PERIOD_OBSTRUCTION.md) relates the obstruction to polynomial-index searches.
 * [Centered index lines](centered/CENTERED_REVERSE.md), the [714 exact line exclusions](runs/a087597/denominators-five/), and the [cyclic rise/fall obstruction](runs/a087597/cyclic-turns/) give further restrictions with reproducible checks.
 
-Only exact registered proofs are eligible for an upstream proof submission. The written theorems, finite certificates, standard-axiom Lean lemmas, a sequence witness, and an accepted root are different milestones. This research branch has no A087597 root PR.
+Only exact registered proofs are eligible for an upstream proof submission. The written theorems, finite certificates, standard-axiom Lean lemmas, finite sequence membership, and an accepted root are different milestones. This research branch has no A087597 root PR.
 
 [Canonical problem](https://lefttosolve.com/p/oeis-a087597) · [Prior W109 packet and attribution](https://github.com/tharunekam/math-work/blob/6409cbd5198da6b55915efc5a964dddcf1741651/research/math-fleet/workers/w109/runs/a087597/RESULTS.md).
