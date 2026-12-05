@@ -1,0 +1,28 @@
+{
+  "toolchain": "Lean 4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "previous_receipt": "lean-receipt.json",
+  "cwd": "directory containing Residual.lean, OneStep.lean and MomentBudget.lean",
+  "environment": "LEAN_PATH includes pinned compiled Mathlib library directories and the current directory",
+  "steps": [
+    {
+      "command": "lean -o Residual.olean Residual.lean",
+      "exit_status": 0,
+      "source_commit": "26c34b52505d6475b1333ec91c03f93df1d61e19"
+    },
+    {
+      "command": "lean OneStep.lean",
+      "exit_status": 0,
+      "source_commit": "92a4d8a74588f823281a08602513c41f176f8351",
+      "sha256": "7fd69492f31b287f3b95fb16e9d0e77bca09b2b7a72eb5450e370d622d6082fc",
+      "stdout": "'Erdos165.Residual.extension_partition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos165.Residual.total_extension_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": "lean MomentBudget.lean",
+      "exit_status": 0,
+      "source_commit": "6448cee2186b7f94ae4555017a94918f0af2ced6",
+      "sha256": "848cbf2b0f4b5b7b82243f1339855c19f223187bcd008c4fe1a296ce12d8c8be",
+      "stdout": "'Erdos165.Residual.variance_degree_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos165.Residual.moment_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}
