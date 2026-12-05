@@ -281,3 +281,5 @@ The [independent sign-cube review](audit/multiquadratic-sign-cube-independent-re
 ## Uniform quantitative theorem for prescribed unequal sizes
 
 [Run 47457039329](checks/run-47457039329/README.md) verified 373 declarations with zero errors and zero warnings. For some C>0 and N, every pair of integers r≥1 and n≥N with 2^{20r²}≤n has disjoint real plane masks of exact sizes n and floor(n/2^{10r²}) and at most (C/2^r)n/√log n cross distances. The constant and threshold are independent of r. The same run checked the accuracy-dependent ε/H criterion for the balanced root. The [independent mathematical review](audit/log-collision-and-radical-localization-independent-review.md) confirms the stated scope of the Gaussian and radical-family restrictions. The successor holds generation 2 and has begun an actual two-block Euclidean search.
+
+Check the exact quantitative gain for arbitrary prescribed unequal sizes The new aggregate contains 374 audited declaration names and awaits its pinned result.
