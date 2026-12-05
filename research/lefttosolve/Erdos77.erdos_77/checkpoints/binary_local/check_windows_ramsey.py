@@ -15,7 +15,7 @@ from hashlib import sha256
 RESEARCH = "research/lefttosolve/Erdos77.erdos_77"
 BASE = RESEARCH + "/checkpoints/binary_local"
 PIVOT = {"BinaryFibers", "RamseyTripleEnergy", "BinaryGraphCaps", "BinaryBent", "BinaryTripleException"}
-CHECKERS = {"modules": "check_module_replacement.py", "inverse": "check_inverse.py", "first-moment": "check_first_moment.py",
+CHECKERS = {"ball": "check_row_ball.py", "modules": "check_module_replacement.py", "inverse": "check_inverse.py", "first-moment": "check_first_moment.py",
             "cell": "check_cell_grid.py", "width": "check_modular_arity.py", "twin-all": "check_twin_all.py"}
 LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
