@@ -55,7 +55,7 @@ theorem matching_factor_chromaticNumber {V : Type*} {n : ℕ} (C : Erdos19.EFLCo
     C.graph.chromaticNumber = n := by
   classical
   apply configuration_of_support_family C
-  intro ranks linear
+  intro _ ranks linear
   apply color_of_internal_partners _ mate linear
   intro A hA
   by_cases h : 3 ≤ A.card
