@@ -102,4 +102,80 @@ theorem antipodal_score_unit (gate : I → G) (inj : Function.Injective gate) (w
     change -f n = 1 at one
     exact ⟨n,hn,Or.inr (show f n = -1 by omega)⟩
 
+
+/-- On an antipodal integer walk with jumps bounded by twice M, some observed
+value has absolute value at most M. -/
+theorem bounded_crossing (f : ℕ → ℤ) (N : ℕ) (M : ℤ) (nonneg : 0 ≤ M)
+    (ends : f N = -f 0)
+    (jumps : ∀ i < N, -(2*M) ≤ f (i+1)-f i ∧ f (i+1)-f i ≤ 2*M) :
+    ∃ i ≤ N, -M ≤ f i ∧ f i ≤ M := by
+  by_contra no
+  have outside (i : ℕ) (hi : i ≤ N) : f i < -M ∨ M < f i := by
+    by_contra bad
+    push_neg at bad
+    exact no ⟨i,hi,by omega,by omega⟩
+  have same : ∀ i ≤ N, (M < f i ↔ M < f 0) := by
+    intro i
+    induction i with
+    | zero => intro _; exact Iff.rfl
+    | succ i ih =>
+      intro hi
+      have old := ih (by omega)
+      have prev := outside i (by omega)
+      have curr := outside (i+1) hi
+      have bound := jumps i (by omega)
+      omega
+  have last := same N (by omega)
+  have initial := outside 0 (by omega)
+  omega
+
+private theorem score_parity [Fintype G] (c : G → ℤ) (x : G → ℤ)
+    (hx : ∀ g, x g = 1 ∨ x g = -1) :
+    ∃ z : ℤ, score id c x = (∑ g, c g) + 2*z := by
+  classical
+  refine ⟨∑ g, if x g = -1 then -c g else 0,?_⟩
+  have h (g : G) : c g * x g = c g + 2*(if x g = -1 then -c g else 0) := by
+    rcases hx g with a | a <;> rw [a] <;> norm_num <;> ring
+  unfold score
+  simp only [id_eq,h,Finset.sum_add_distrib,Finset.mul_sum]
+
+private theorem aggregate_change [Fintype G] (c : G → ℤ) (M : ℤ)
+    (hc : ∀ g, -M ≤ c g ∧ c g ≤ M) (x y : G → ℤ)
+    (hx : ∀ g, x g = 1 ∨ x g = -1) (hy : ∀ g, y g = 1 ∨ y g = -1)
+    (g : G) (agree : ∀ v, v ≠ g → y v = x v) :
+    -(2*M) ≤ score id c y - score id c x ∧ score id c y - score id c x ≤ 2*M := by
+  classical
+  unfold score
+  simp only [id_eq,←Finset.sum_sub_distrib]
+  have eq : (∑ i, (c i * y i - c i * x i)) = c g * y g - c g * x g := by
+    apply Finset.sum_eq_single g
+    · intro j _ hj
+      rw [agree j hj,sub_self]
+    · simp
+  rw [eq]
+  have bound := hc g
+  rcases hx g with a | a <;> rcases hy g with b | b <;>
+    simp only [a,b,mul_one,mul_neg,sub_neg_eq_add] <;> omega
+
+/-- Gates may now carry any aggregate integer coefficient of absolute value
+at most two. An odd aggregate row still has an actual unit evaluation. -/
+theorem two_per_gate_unit [Fintype G] (c : G → ℤ) (hc : ∀ g, -2 ≤ c g ∧ c g ≤ 2)
+    (odd : ∃ z : ℤ, (∑ g, c g) = 2*z+1) (walk : ℕ → G → ℤ) (N : ℕ)
+    (signs : ∀ n ≤ N, ∀ g, walk n g = 1 ∨ walk n g = -1)
+    (moves : ∀ n < N, ∃ g, ∀ v, v ≠ g → walk (n+1) v = walk n v)
+    (ends : ∀ g, walk N g = -walk 0 g) :
+    ∃ n ≤ N, score id c (walk n) = 1 ∨ score id c (walk n) = -1 := by
+  let f (n : ℕ) := score id c (walk n)
+  have opp : f N = -f 0 := by simp [f,score,ends,mul_neg,Finset.sum_neg_distrib]
+  have changeBound (i : ℕ) (hi : i < N) :
+      -(2*(2:ℤ)) ≤ f (i+1)-f i ∧ f (i+1)-f i ≤ 2*2 := by
+    obtain ⟨g,agree⟩ := moves i hi
+    exact aggregate_change c 2 hc _ _ (signs i (by omega)) (signs (i+1) (by omega)) g agree
+  obtain ⟨n,hn,lower,upper⟩ := bounded_crossing f N 2 (by norm_num) opp changeBound
+  obtain ⟨a,ha⟩ := odd
+  obtain ⟨z,hz⟩ := score_parity c (walk n) (signs n hn)
+  change -2 ≤ score id c (walk n) at lower
+  change score id c (walk n) ≤ 2 at upper
+  exact ⟨n,hn,by omega⟩
+
 end W112.SignedGateWalk
