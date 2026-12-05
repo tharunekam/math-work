@@ -1,0 +1,56 @@
+name: W112 eighteen-column rank-seventeen bounded census
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: ['.github/workflows/w112-eighteen-rank-seventeen-once.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm the live claim
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin refs/heads/agent-operations
+          git show FETCH_HEAD:research/agent-operations/CONTROL.json > "$RUNNER_TEMP/control.json"
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          t=json.load(open(os.environ["RUNNER_TEMP"]+"/control.json"))["tasks"]["lefttosolve:mo-364725"]
+          assert t["phase"]=="work" and t["generation"]==2 and t["run_id"]=="w112-mo364725-nonorientable-20261205t0706z"
+          assert datetime.fromisoformat(t["expires_at"].replace("Z","+00:00"))>datetime.now(timezone.utc)
+          PY
+      - name: Check the eighteen-column boards
+        working-directory: research/lefttosolve/mo-364725/eighteen-column-apex
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O3 EighteenThirtyFiveRows.cpp -o "$RUNNER_TEMP/ordinary"
+          g++ -std=c++20 -O3 EighteenThirtyFiveMixed.cpp -o "$RUNNER_TEMP/mixed"
+          "$RUNNER_TEMP/ordinary" < eighteen-thirty-five-input.txt | tee "$RUNNER_TEMP/ordinary.txt"
+          "$RUNNER_TEMP/mixed" | tee "$RUNNER_TEMP/mixed.txt"
+          node FourteenCycleFreePoint.cjs | tee "$RUNNER_TEMP/fourteen.txt"
+          python3 - <<'PY'
+          import os
+          tmp=os.environ["RUNNER_TEMP"]
+          targets=[list(map(int,l.split())) for l in open("eighteen-thirty-five-input.txt")]
+          exp={(l[0],n) for l in targets for n in range(l[3],l[4]+1)}
+          lines=[l.split() for l in open(tmp+"/ordinary.txt") if l.startswith("id ")]
+          value=lambda z,k:int(z[z.index(k)+1])
+          assert len(lines)==len(exp) and {(int(z[1]),value(z,"n")) for z in lines}==exp
+          assert all(value(z,"failed")==0 and value(z,"boards")==sum(value(z,k) for k in ("dep","disc","units","mod3fail")) for z in lines)
+          mixed=[l.split() for l in open(tmp+"/mixed.txt") if l.startswith("columns ")]
+          assert len(mixed)==3 and {int(z[1]) for z in mixed}=={7,13,17}
+          assert all(value(z,"unresolved_multicomponent")==value(z,"unresolved")==0 and value(z,"boards")==value(z,"signed_tree_units")+value(z,"binary_rank_failure") for z in mixed)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eighteen-rank-seventeen-physical
+          path: |
+            ${{ runner.temp }}/ordinary.txt
+            ${{ runner.temp }}/mixed.txt
+            ${{ runner.temp }}/fourteen.txt
+          retention-days: 30
