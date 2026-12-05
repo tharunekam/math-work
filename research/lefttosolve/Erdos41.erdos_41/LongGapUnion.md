@@ -33,6 +33,18 @@ In particular, if q≤R and R is small compared with (T/H)^(2/3), a genuine maxi
 
 More geometrically, choose one point x_s of a length-g empty run within each W_s and form the normalized measure ν_k=T^(−2/3) sum_{s∈G} δ_(x_s/T). Its total mass on [1,3B] is bounded below and above by positive constants. For every fixed interval I of normalized length h≤1, the corresponding centers lie within H of the unscaled interval of length hT. The same prefix argument gives ν_k(I)≤C_B(h+(2H+2)/T)^(2/3), uniformly in I. Along any subsequence of typical growing-band scales there is a weakly converging further subsequence. Its limit is a nonzero measure satisfying ν(I)≤C_B |I|^(2/3), by using open intervals and then shrinking their endpoints. Thus the accumulation set of the normalized positions of actual long gaps has Hausdorff dimension at least 2/3 by the elementary mass-distribution principle. This also allows gaps that are themselves macroscopic.
 
+## Sparse neighborhoods of shifted centers from three actual vertices
+
+Take the same band of shells, with a common R satisfying R+H<min_k T_k, and choose P_R=A∩[0,R]. The good centers can also be taken from
+
+    x+y−p,       x≤y in Q_k, p in P_R.
+
+All these centers are distinct by the B₃ property: in x+y+p'=x'+y'+p the unique prefix member on each side identifies p=p', and the positive pair then agrees. If a point z of A is within H of one of these centers, then z>y because x>R+H. For each fixed p, all associated signed triples have x+y−z∈[p−H,p+H], and that signed value is globally injective in the ordered ranks across all shells. Thus the total number of incidences between all shifted centers and the A-points in their H-windows, summed over shells and p, is at most |P_R|(2H+1).
+
+Sampling a shell and then a uniform pair and prefix point therefore gives exactly the same expected normalized occupancy bound O(1/L) on the growing band, since the factor |P_R| cancels. For at least half of the shells, a positive fixed fraction of their ≫T^(2/3)|P_R| centers have at most O(H/(L T^(2/3))) A-points in their radius-H windows. The fractions can be made arbitrarily close to one by increasing the constant in the occupancy bound. In particular one may arrange that, on the indicated shells, a positive fraction of the unordered outer pairs have a positive fraction of *all* prefix points producing sparse translated neighborhoods.
+
+For each such shell, the union of empty runs of length ≥cLT^(2/3) **inside those shifted radius-H neighborhoods** has cardinality at least c T^(2/3)|P_R|. Indeed each good window contributes at least H integers in its long runs, and each integer lies within H of at most 2H+1 distinct integral centers. Greedy selection also gives at least c T^(2/3)|P_R|/H pairwise disjoint sparse radius-H neighborhoods. Taking R to be a fixed fraction of the smallest shell gives |P_R|≫R^(1/3), even when R/H grows exponentially. Enlarging the original pair neighborhoods to radius R could yield large total gap length without this localization; the present result places the runs in the smaller H-windows around actual pair-minus-prefix values.
+
 ## A tail bound that occupies a macroscopic fraction of most shells
 
 Fix K≥1 and 0<η≤1/2. There is J=O_(c,C,B)((K+1)/η²) such that in every sufficiently late band L<k≤L+J, at least (1−η)J scales obey the following property: at least c₄ B^(−J/3) T integers in [T,3BT] belong to empty runs of length at least K T^(2/3). Thus for every fixed K a positive fraction of the shell's length is covered, with a quantitative dependence on K, and the specified lower frequency holds in every sufficiently late band.
