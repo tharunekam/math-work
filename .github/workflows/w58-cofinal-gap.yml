@@ -62,7 +62,7 @@ jobs:
           failed=0
           for source in "${sources[@]}"; do
             name=$(basename "$source" .lean)
-            sha256sum "$source" >> "$results/source-sha256.txt"
+            sha256sum "$source" | tee -a "$results/source-sha256.txt"
             args=(lake env lean -DwarningAsError=true "$source")
             case "$name" in
               Q3Certificate|Q3SamplingBridge|Q3GramBound|Q3MaskLayout|Q3EncodingTable|Q3MaskGeometry|Q3MaskEncode)
@@ -75,7 +75,7 @@ jobs:
             printf '\n' >> "$results/$name.command.txt"
             rc=0
             "${args[@]}" > "$results/$name.stdout.log" 2> "$results/$name.stderr.log" || rc=$?
-            printf '%s\n' "$rc" > "$results/$name.exit-status.txt"
+            printf '%s\n' "$rc" | tee "$results/$name.exit-status.txt"
             cat "$results/$name.stdout.log"
             cat "$results/$name.stderr.log" >&2
             if (( rc != 0 )); then failed=1; fi

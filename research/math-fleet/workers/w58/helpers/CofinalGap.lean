@@ -14,7 +14,7 @@ open Filter
 namespace MathFleet.W58.CofinalGap
 
 theorem cofinal_short_gap (a : ℕ → ℝ) (L : ℝ)
-    (ha : Tendsto a atTop (𝓝 L)) (k : ℕ) (hk : 0 < k)
+    (ha : Tendsto a atTop (nhds L)) (k : ℕ) (hk : 0 < k)
     (ε : ℝ) (he : 0 < ε) (N : ℕ) :
     ∃ n : ℕ, N ≤ n ∧ k ≤ n ∧ (n : ℝ) * (a (n-k) - a n) < ε := by
   have hkR : 0 < (k : ℝ) := by exact_mod_cast hk
