@@ -41,7 +41,7 @@ theorem lower_to_checked (h : Lower) : W112.ResidualReduction.LowerResidual := b
 /-- The top residual requires both the binary obstruction and a large
 connected group of absent ridges on the original vertices. -/
 def Top : Prop :=
-  ∀ (n m : ℕ) (X : Family m), 3≤n → n+4≤m →
+  ∀ (n m : ℕ) (X : Family m), 3≤n → n+4≤ m →
     3*(m-n)≤(missingRidges X n).card →
     2*(m-n)-1≤(W112.Quantitative.badCofaces X n).card → HasOddObstruction X n →
     ¬ W112.StoppingComponents.SmallComponents X n →

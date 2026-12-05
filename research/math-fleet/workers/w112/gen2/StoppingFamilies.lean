@@ -84,7 +84,7 @@ private theorem mixed_pair {m d : ℕ} (S : Family m) (deg : ∀ s ∈ S, s.card
     · exact ⟨hit,hiout⟩
     · exact ⟨hjt,hjout⟩
 
-private theorem initial_pair {m d : ℕ} (room : d+2≤m) (S : Family m)
+private theorem initial_pair {m d : ℕ} (room : d+2≤ m) (S : Family m)
     (deg : ∀ s ∈ S, s.card=d+1) (stop : Stopping S) {t : Face m} (ht : t ∈ S) :
     ∃ r : Face m, r.card=d ∧ r⊆t ∧ 2 ≤ (marked S r).card := by
   classical
@@ -163,7 +163,7 @@ private theorem pair_count {m d : ℕ} (S : Family m) (deg : ∀ s ∈ S, s.card
   exact Finset.card_le_card sub
 
 private theorem whole_star_at {m d : ℕ} (S : Family m)
-    (deg : ∀ s ∈ S, s.card=d+1) (stop : Stopping S) (room : d+2≤m)
+    (deg : ∀ s ∈ S, s.card=d+1) (stop : Stopping S) (room : d+2≤ m)
     (few : S.card < 2*(m-(d+1))) {t : Face m} (ht : t ∈ S) :
     ∃ r : Face m, r.card=d ∧ r⊆t ∧ star d r ⊆ S := by
   classical
@@ -200,7 +200,7 @@ private theorem whole_star_at {m d : ℕ} (S : Family m)
 /-- A nonempty uniform stopping family of cardinality below the second
 stopping weight is precisely one complete physical star. -/
 theorem star_of_small {m d : ℕ} (S : Family m) (deg : ∀ s ∈ S, s.card=d+1)
-    (stop : Stopping S) (room : d+2≤m) (hn : S.Nonempty)
+    (stop : Stopping S) (room : d+2≤ m) (hn : S.Nonempty)
     (few : S.card<2*(m-(d+1))) : ∃ r : Face m, r.card=d ∧ S=star d r := by
   classical
   obtain ⟨t,ht⟩ := hn

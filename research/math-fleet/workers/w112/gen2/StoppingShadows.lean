@@ -14,7 +14,7 @@ def upper {m : ℕ} (S : Family m) (p : ℕ) : Family m :=
   Finset.univ.filter (fun t : Face m => t.card=p ∧ ∃ e∈S, e⊆t)
 
 theorem upper_bound {m d i : ℕ} (S : Family m) (degrees : (S : Set (Face m)).Sized d)
-    (many : 2*(m-d)≤S.card) (room : m-d+2≤m) (positive : 1≤i) (stage : i≤m-d) :
+    (many : 2*(m-d)≤S.card) (room : m-d+2≤ m) (positive : 1≤i) (stage : i≤ m-d) :
     (m-d+1).choose (i+1)+(m-d).choose (i+1) ≤ (upper S (d+i)).card := by
   classical
   have complement : (Sᶜˢ : Set (Face m)).Sized (m-d) := by simpa using degrees.compls
@@ -28,7 +28,7 @@ theorem upper_bound {m d i : ℕ} (S : Family m) (degrees : (S : Set (Face m)).S
     have usz := complement hu
     rw [Finset.card_sdiff_of_subset qu] at diff
     have leq := Finset.card_le_card qu
-    have lum : u.card≤m := by simpa using Finset.card_le_univ u
+    have lum : u.card≤ m := by simpa using Finset.card_le_univ u
     rw [Finset.card_compl,Fintype.card_fin] at sz
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_,uᶜ,orig,?_⟩
     · rw [Finset.card_compl,Fintype.card_fin];omega
@@ -56,7 +56,7 @@ theorem maximal_lower_counts {m n : ℕ} {Y : Family m} (hn : 3≤n) (hY : IsCom
     (m-n+2).choose 3 + (m-n+1).choose 3 ≤ (badCofaces Y n).card := by
   classical
   obtain ⟨top,_,htop⟩ := hd.1
-  have fit : n+1≤m := by simpa [htop] using Finset.card_le_univ top
+  have fit : n+1≤ m := by simpa [htop] using Finset.card_le_univ top
   have shift : n-2+1=n-1 := by omega
   have many := missing_count_of_maximal (d:=n-2) hY hd ha (by omega) (by omega) maximal (shift ▸ hole)
   rw [shift] at many

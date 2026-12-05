@@ -54,7 +54,7 @@ theorem isolated_count_of_maximal {m n d : ℕ} {Y C : Family m} (hY : IsComplex
     (isolated : Isolated C Y (d+1)) (occupied : C.Nonempty) : 2*(m-(d+1)) ≤ C.card := by
   classical
   obtain ⟨top,_,htop⟩ := hd.1
-  have dim : n+1≤m := by simpa [htop] using Finset.card_le_univ top
+  have dim : n+1≤ m := by simpa [htop] using Finset.card_le_univ top
   obtain ⟨members,neighbors⟩ := isolated
   have degrees (e : Face m) (he : e∈C) : e.card=d+1 := (Finset.mem_filter.mp (members he)).2.1
   have stop : Stopping C := by

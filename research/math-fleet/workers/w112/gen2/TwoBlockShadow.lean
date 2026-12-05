@@ -26,7 +26,7 @@ private theorem union_card {m r p : ℕ} {P U V : Face m}
 at least as large as the two-block initial segment. -/
 theorem shadow_bound {m r i : ℕ} (S : Family m)
     (uniform : (S : Set (Face m)).Sized r) (multiple : 2*r≤S.card)
-    (room : r+2≤m) (hp : 1≤i) (hi : i≤r) :
+    (room : r+2≤ m) (hp : 1≤i) (hi : i≤r) :
     (r+1).choose (i+1) + r.choose (i+1) ≤ ((Finset.shadow^[i]) S).card := by
   classical
   let a : Fin m := ⟨r,by omega⟩
