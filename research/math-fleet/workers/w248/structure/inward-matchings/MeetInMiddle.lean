@@ -70,8 +70,8 @@ theorem exclude (nbr : V → List V) (symm : ∀ {v w}, w ∈ nbr v → v ∈ nb
   have left := ball_mono nbr a x (mem_ball nbr front) (Nat.min_le_right _ _)
   have right := ball_mono nbr b x (mem_ball nbr (reverse symm back)) (show d - min d r ≤ t by omega)
   have no := List.all_eq_true.mp test x left
-  have yes := List.contains_iff_mem.mpr right
-  simp [yes] at no
+  simp at no
+  exact no right
 
 #print axioms split_at
 #print axioms exclude
