@@ -1,0 +1,69 @@
+name: W138 assemble finite kernel proof
+on:
+  push:
+    branches: [verification/w138-e107-solver-20261205]
+    paths:
+      - '.github/workflows/w138-e107-assemble.yml'
+      - 'verification/w138-e107-solver/assemble.py'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out solver and the accepted W93 library
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            verification/w138-e107-solver
+            research/math-fleet/workers/w93
+      - name: Check out the exact seven-pin semantic adapter
+        uses: actions/checkout@v4
+        with:
+          ref: 4e15b4c7c40f533d8d08d0068b87cf18a14ca321
+          sparse-checkout: research/math-fleet/workers/w138/bridge
+          path: semantic
+      - name: Wait for the named source-run certificate artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 100); do
+            count=$(gh api repos/tharunekam/math-work/actions/runs/47500776245/artifacts --jq '[.artifacts[] | select(.name == "w138-checked-boolean-certificates")] | length')
+            if test "$count" -ge 1; then exit 0; fi
+            outcome=$(gh api repos/tharunekam/math-work/actions/runs/47500776245 --jq '.conclusion // ""')
+            if test -n "$outcome"; then exit 1; fi
+            sleep 12
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: w138-checked-boolean-certificates
+          run-id: 47500776245
+          github-token: ${{ github.token }}
+          path: checked
+      - name: Pack each independently verified seed and retain smallest
+        run: |
+          ls -lh checked
+          if ! compgen -G 'checked/seed-*.lrat.gz' >/dev/null; then
+            cat checked/SAT_RECEIPT.json
+            exit 1
+          fi
+          python3 verification/w138-e107-solver/assemble.py semantic/research/math-fleet/workers/w138/bridge/SemanticToH1.lean verification/w138-e107-solver/portable checked/seed-*.lrat.gz
+      - name: Audit result and checkpoint the exact candidate
+        run: |
+          cd verification/w138-e107-solver/portable
+          cat ASSEMBLY.json
+          sha256sum *.lean
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add ASSEMBLY.json *.lean
+          git diff --cached --quiet && exit 0
+          git commit -m 'Erdős 107 H1: archive exact seven-pin proof candidate and finite certificate assembly receipts'
+          git pull --rebase origin verification/w138-e107-solver-20261205
+          git push origin HEAD:refs/heads/verification/w138-e107-solver-20261205
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w138-portable-lean-certificate
+          path: verification/w138-e107-solver/portable
