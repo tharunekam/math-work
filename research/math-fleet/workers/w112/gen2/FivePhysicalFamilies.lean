@@ -259,4 +259,78 @@ theorem all_physical_replacements (p : Pattern) (t : Finset (Fin 9)) (h : t.card
   classification_of_scaled_inverse _ _ 5 (by decide) (scaled p) (determinant_five p) _
     (checked p t h)
 
+
+/-- A signed coordinate column created by a chamber containing a new vertex. -/
+def coordinate (r : Index) (s : ℤ) : Index → ℤ := fun i => if i = r then s else 0
+
+private theorem neighbor_from_coordinate (B N : Square)
+    (scaledB : N * B = (5 : ℤ) • (1 : Square))
+    (detB : B.det = 5 ∨ B.det = -5) (b : Index → ℤ)
+    (test : ∃ j, (N.mulVec b) j = 1 ∨ (N.mulVec b) j = -1) :
+    ∃ j, (B.updateCol j b).det = 1 ∨ (B.updateCol j b).det = -1 := by
+  obtain ⟨j, test⟩ := test
+  refine ⟨j, ?_⟩
+  have h := scaled_replacement B N 5 scaledB b j
+  rcases detB with hp | hp <;> rcases test with hv | hv <;> rw [hp, hv] at h <;> omega
+
+private theorem scaled_transpose (p : Pattern) :
+    (numerator p).transpose * (physical p).transpose = (5 : ℤ) • (1 : Square) := by
+  rw [true_entries]
+  apply Matrix.ext
+  exact (by decide : ∀ (q : Pattern) i j,
+    ((numerator q).transpose * (table q).transpose) i j =
+      ((5 : ℤ) • (1 : Square)) i j) p
+
+private theorem det_transpose_five (p : Pattern) :
+    (physical p).transpose.det = 5 ∨ (physical p).transpose.det = -5 := by
+  simpa only [Matrix.det_transpose] using determinant_five p
+
+/-- Every signed singleton at every original ridge gives a unit exchange. -/
+theorem coordinate_column_unit (p : Pattern) (r : Index) (s : ℤ) (hs : s = 1 ∨ s = -1) :
+    ∃ j, ((physical p).updateCol j (coordinate r s)).det = 1 ∨
+      ((physical p).updateCol j (coordinate r s)).det = -1 := by
+  apply neighbor_from_coordinate _ (numerator p) (scaled p) (determinant_five p)
+  rcases hs with rfl | rfl
+  · exact (by decide : ∀ (q : Pattern) (i : Index), ∃ j,
+      ((numerator q).mulVec (coordinate i 1)) j = 1 ∨
+      ((numerator q).mulVec (coordinate i 1)) j = -1) p r
+  · exact (by decide : ∀ (q : Pattern) (i : Index), ∃ j,
+      ((numerator q).mulVec (coordinate i (-1))) j = 1 ∨
+      ((numerator q).mulVec (coordinate i (-1))) j = -1) p r
+
+/-- The analogous singleton exchange holds on the transposed physical block. -/
+theorem coordinate_row_unit (p : Pattern) (r : Index) (s : ℤ) (hs : s = 1 ∨ s = -1) :
+    ∃ j, ((physical p).transpose.updateCol j (coordinate r s)).det = 1 ∨
+      ((physical p).transpose.updateCol j (coordinate r s)).det = -1 := by
+  apply neighbor_from_coordinate _ (numerator p).transpose (scaled_transpose p) (det_transpose_five p)
+  rcases hs with rfl | rfl
+  · exact (by decide : ∀ (q : Pattern) (i : Index), ∃ j,
+      ((numerator q).transpose.mulVec (coordinate i 1)) j = 1 ∨
+      ((numerator q).transpose.mulVec (coordinate i 1)) j = -1) p r
+  · exact (by decide : ∀ (q : Pattern) (i : Index), ∃ j,
+      ((numerator q).transpose.mulVec (coordinate i (-1))) j = 1 ∨
+      ((numerator q).transpose.mulVec (coordinate i (-1))) j = -1) p r
+
+/-- A literal row of simplex boundary coefficients on the eleven old chambers. -/
+def ridgeVector (p : Pattern) (r : Finset (Fin 9)) : Index → ℤ :=
+  fun j => bd (fun s => if s = chambers p j then 1 else 0) r
+
+private def AllRidges (p : Pattern) : Prop :=
+  ∀ r : Finset (Fin 9), r.card = 4 →
+    Classified ((numerator p).transpose.mulVec (ridgeVector p r))
+
+private theorem checkedRidges (p : Pattern) : AllRidges p := by
+  fin_cases p
+  all_goals
+    unfold AllRidges Classified
+    decide
+
+/-- All actual nine-point rows satisfy the signed five-or-unit alternative. -/
+theorem all_physical_row_replacements (p : Pattern) (r : Finset (Fin 9)) (hr : r.card = 4) :
+    (∀ j, (5 : ℤ) ∣ ((physical p).transpose.updateCol j (ridgeVector p r)).det) ∨
+      ∃ j, ((physical p).transpose.updateCol j (ridgeVector p r)).det = 1 ∨
+        ((physical p).transpose.updateCol j (ridgeVector p r)).det = -1 :=
+  classification_of_scaled_inverse _ _ 5 (by decide) (scaled_transpose p)
+    (det_transpose_five p) _ (checkedRidges p r hr)
+
 end W112.FivePhysicalFamilies
