@@ -82,14 +82,50 @@ theorem two_rare_of_outer_le_deep (A : Finset Plane)
     2 = Top.card := (topK_card D hD).symm
     _ ≤ (rareDistances A).card := card_le_card contained
 
-theorem two_rare_from_five (A : Finset Plane) (size : 5 ≤ A.card)
-    (hull : (extremeSites A).card ≤ (deep A).card) : 2 ≤ (rareDistances A).card := by
-  apply two_rare_of_outer_le_deep A ?_ hull
+private theorem two_lengths_of_five (A : Finset Plane) (size : 5 ≤ A.card) :
+    2 ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card := by
   have hsq := card_sub_two_le_two_mul_sq A (by omega)
   by_contra! small
   have one : (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ 1 := by omega
   have oneSq : (A.offDiag.image (fun p => dist p.1 p.2)).card^2 ≤ 1 := by nlinarith
   omega
+
+theorem two_rare_from_five (A : Finset Plane) (size : 5 ≤ A.card)
+    (hull : (extremeSites A).card ≤ (deep A).card) : 2 ≤ (rareDistances A).card :=
+  two_rare_of_outer_le_deep A (two_lengths_of_five A size) hull
+
+/-- A counterexample with at least five sites must have a popular
+second-largest realized length whose repeated extreme sites outnumber
+all sites remaining after two convex peels. -/
+theorem critical_second_of_few_rare (A : Finset Plane) (size : 5 ≤ A.card)
+    (few : (rareDistances A).card ≤ 1) :
+    ∃ d ∈ A.offDiag.image (fun p => dist p.1 p.2), (upper A d).card=1 ∧
+      A.card < pairMultiplicity A d ∧ (deep A).card <
+        (((surface A).filter (fun x => 2 ≤ (neighbors A d x).card)) ∩ extremeSites A).card := by
+  classical
+  let D := A.offDiag.image (fun p => dist p.1 p.2)
+  let Top := D.filter (fun d => (D.filter (fun r => d<r)).card<2)
+  have count : Top.card=2 := topK_card D (two_lengths_of_five A size)
+  have missing : ∃ d ∈ Top, d ∉ rareDistances A := by
+    by_contra! sub
+    have wrong := card_le_card (show Top ⊆ rareDistances A from fun d hd => sub d hd)
+    omega
+  obtain ⟨d,dt,nr⟩ := missing
+  obtain ⟨realized,r⟩ := mem_filter.mp dt
+  have pos := dist_pos_of_mem_image realized
+  have rank : (upper A d).card ≤ 1 := by
+    change (D.filter (fun e => d<e)).card ≤ 1
+    omega
+  have popular : A.card < pairMultiplicity A d := by
+    by_contra! small
+    exact nr (mem_filter.mpr ⟨realized,multiplicity_pos realized,small⟩)
+  have exactRank : (upper A d).card=1 := by
+    by_contra ne
+    have zero : (upper A d).card ≤ 0 := by omega
+    have dia := OMA.R_erdos_132_R2.pairMultiplicity_le_of_upper_rank A pos zero
+    have small : pairMultiplicity A d ≤ A.card := by simpa using dia
+    omega
+  exact ⟨d,realized,exactRank,popular,deep_lt_marked_of_popular pos rank popular⟩
 
 end Erdos132.ExtremeLayerSupport
 #print axioms Erdos132.ExtremeLayerSupport.surface_support
@@ -97,3 +133,4 @@ end Erdos132.ExtremeLayerSupport
 #print axioms Erdos132.ExtremeLayerSupport.deep_lt_marked_of_popular
 #print axioms Erdos132.ExtremeLayerSupport.rank_one_rare
 #print axioms Erdos132.ExtremeLayerSupport.two_rare_from_five
+#print axioms Erdos132.ExtremeLayerSupport.critical_second_of_few_rare

@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 90
     concurrency:
       group: w50-extreme-layer-count-${{ matrix.runner }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -106,7 +106,7 @@ jobs:
           import re
           log=Path('../results/kernel.log').read_text()
           reports=re.findall(r"'(Erdos132\.(?:WeightedNeighbors|ExtremeLayerSupport)\.[^']+)' depends on axioms: \[([^\]]*)\]",log)
-          assert len(reports)==9,reports
+          assert len(reports)==10,reports
           for name,deps in reports:
               assert {s.strip() for s in deps.split(',')} <= {'propext','Classical.choice','Quot.sound'},(name,deps)
           PY
