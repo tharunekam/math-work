@@ -1,0 +1,139 @@
+name: W72 modular Sidon repair
+on:
+  push:
+    branches: [research/math-fleet/w72]
+    paths:
+      - 'research/math-fleet/workers/w72/reductions/*.lean'
+      - 'research/math-fleet/workers/w72/proofs/*.lean'
+      - 'research/math-fleet/workers/w72/fork-replay.json'
+      - '.github/workflows/w72-modular-repair.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      LANE: research/math-fleet/workers/w72
+      RED: reductions/Erdos30.erdos_30.R3.H2.R1.H2.R2.lean
+      PROOF: proofs/Erdos30.erdos_30.R3.H2.R1.H2.R2.H1.lean
+      FC_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      ML_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w72/
+      - name: Select immutable source
+        id: pins
+        run: |
+          set -euo pipefail
+          if test -f "work/$LANE/fork-replay.json"; then
+            echo "source=$(jq -er .sha "work/$LANE/fork-replay.json")" >> "$GITHUB_OUTPUT"
+            echo "base=$(jq -er .base "work/$LANE/fork-replay.json")" >> "$GITHUB_OUTPUT"
+          else
+            echo 'source=' >> "$GITHUB_OUTPUT"
+            echo 'base=3bf18c2d22a8ab118badefe93d435c9c5a10e749' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.pins.outputs.source != ''
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.pins.outputs.source }}
+          path: submission
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos30.erdos_30.R3.H2.R1.H2.R2.lean
+            /proofs/Erdos30.erdos_30.R3.H2.R1.H2.R2.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.pins.outputs.base }}
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos30.erdos_30.R3.lean
+            /reductions/Erdos30.erdos_30.R3.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC_PIN }}
+          path: formal
+          persist-credentials: false
+      - name: Identify and lint both inputs against official targets
+        env:
+          BASE: ${{ steps.pins.outputs.base }}
+          SUBMISSION: ${{ steps.pins.outputs.source }}
+        run: |
+          set -euo pipefail
+          mkdir -p results upstream/proofs
+          test "$(git -C work rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C upstream rev-parse HEAD)" = "$BASE"
+          test "$(git -C formal rev-parse HEAD)" = "$FC_PIN"
+          test "$(jq -r .meta.upstreamCommit upstream/data/catalog.json)" = "$FC_PIN"
+          test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = "$ML_PIN"
+          src="work/$LANE"
+          if test -n "$SUBMISSION"; then
+            test "$(git -C submission rev-parse HEAD)" = "$SUBMISSION"
+            test "$(git -C submission rev-parse HEAD^)" = "$BASE"
+            diff <(printf '%s\n' "$PROOF" "$RED" | sort) <(git -C submission diff --name-only HEAD^ HEAD | sort)
+            cmp "$src/$RED" "submission/$RED"
+            cmp "$src/$PROOF" "submission/$PROOF"
+            src=submission
+          fi
+          printf 'work=%s\nbase=%s\nfork=%s\nformal=%s\nmathlib=%s\n' "$GITHUB_SHA" "$BASE" "$SUBMISSION" "$FC_PIN" "$ML_PIN" > results/revisions.txt
+          for f in "$RED" "$PROOF"; do
+            test -f "$src/$f" || { test "$f" = "$PROOF" && test -z "$SUBMISSION"; continue; }
+            cp "$src/$f" "upstream/$f"
+            ! rg -nw 'sorry|admit|axiom|unsafe' "upstream/$f"
+            (cd upstream; sha256sum "$f") >> results/source.sha256
+            (cd upstream; python3 -I tools/lint.py "$f" data/catalog.json) | tee "results/$(dirname "$f").lint.json"
+          done
+      - name: Install and authenticate pinned Lean, Mathlib and FormalConjectures
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[]|[.name,.rev]|@tsv' lake-manifest.json)
+      - name: Run the unmodified kernel and exact-signature checker, reduction then child
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          export OMA_FC="$PWD/formal"
+          cd upstream
+          for f in "$RED" "$PROOF"; do
+            test -f "$f" || continue
+            name=$(dirname "$f")
+            out="../results/$name"
+            printf 'OMA_FC=%s bash tools/check.sh %s %s.json\n' "$OMA_FC" "$f" "$out" | tee "$out.command"
+            rc=0
+            bash tools/check.sh "$f" "$out.json" > "$out.stdout" 2> "$out.stderr" || rc=$?
+            printf '%s\n' "$rc" | tee "$out.exit"
+            cat "$out.stdout" "$out.stderr" "$out.json"
+            test "$rc" = 0
+            jq -e '.ok and .verdict=="accepted" and (.reason|contains("axioms within")) and ((.log|test("warning:|declaration uses .sorry.|declaration uses .admit."))|not)' "$out.json"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w72-official-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
