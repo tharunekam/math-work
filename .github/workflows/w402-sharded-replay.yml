@@ -1,0 +1,84 @@
+name: Check the complete W402 order-fourteen proof in bounded kernel processes
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-sharded-replay.yml'
+      - 'research/math-fleet/workers/w402/search/shard_replay.py'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-slim
+    timeout-minutes: 90
+    steps:
+      - name: Read the exact worker source and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/lean
+            research/math-fleet/workers/w402/search
+            research/lefttosolve/oeis-a271648/checker
+      - name: Obtain the upstream checker Mathlib pin
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Check the helper proofs and their axioms
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          source=evidence/research/math-fleet/workers/w402/lean
+          search=evidence/research/math-fleet/workers/w402/search
+          c++ -std=c++20 -O3 -fPIC -shared -Wall -Wextra -Wpedantic "$search/marked_embedding.cpp" -o "$search/marked_embedding.so"
+          python "$search/compact_rows.py" 14 --embeddings --json rows-fourteen.json
+          printf '%s  %s\n' ab4cfd960fcb73bc9a48311848e734bf9cdd5b9f996c3b90fb653be39371c168 rows-fourteen.json | sha256sum -c
+          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate)
+          for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
+          cd mathlib
+          lean --version
+          for module in "${modules[@]}"; do sha256sum "$module.lean"; done
+          mapfile -t dependencies < <(sed -n 's/^import \(Mathlib\..*\)/\1/p' "${modules[@]/%/.lean}" | sort -u)
+          lake exe cache get "${dependencies[@]}" > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
+          mkdir -p .lake/build/lib/lean
+          errors=0
+          for module in "${modules[@]}"; do
+            date -u "+Compiling $module at %FT%TZ"
+            if ! lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean"; then errors=1; fi
+          done
+          test "$errors" = 0
+          python ../evidence/research/math-fleet/workers/w402/search/shard_replay.py 14 ../rows-fourteen.json . ../receipts --lanes 1
+          cat > AuditW402.lean <<'LEAN'
+          import RootAndDefects
+          import CycleWitness
+          import W402ShardFinal
+          #print axioms W402.mark_two
+          #print axioms W402.missing_neighbor
+          #print axioms W402.grow_one
+          #print axioms W402.root_star
+          #print axioms W402.classify_vertex
+          #print axioms W402.second_step_bound
+          #print axioms W402.weighted_degree_sum
+          #print axioms W402.small_orders_have_square
+          #print axioms W402.resolve_row
+          #print axioms W402.placement_copy
+          #print axioms W402.checkedCopy_sound
+          #print axioms W402.row_sound
+          #print axioms W402.Shard14.complete
+          LEAN
+          lake env lean -j1 AuditW402.lean | tee ../receipts/axioms.log
+      - name: Preserve all compiler commands, source digests and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-sharded-fourteen-${{ github.sha }}
+          path: receipts/
+          retention-days: 30
