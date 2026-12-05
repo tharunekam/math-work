@@ -1,0 +1,58 @@
+{
+  "status": "held_pending_both_canonical_parents",
+  "research_repository": "tharunekam/math-work",
+  "source_commit": "939bcd2e67111ece2a87350471a6c3ae4055ab8f",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "checker_commit": "154458a988e0dbc4c27c0f28eb020da0e9624429",
+  "checker_command": "bash tools/check.sh <canonical path> <verdict.json>",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "run": 47505669072,
+  "job": 145629257107,
+  "archive_id": 15927944895,
+  "archive_sha256": "8d8f82da5bd5a29873e5a91cc22764647f013886b5d52b6c9f2ab5c942411212",
+  "proof": {
+    "path": "proofs/oeis-a401119.R1.H4.R1.H1.lean",
+    "bytes": 32834,
+    "sha256": "8277442c77e1281c323bd73cd4500f373e4f3fc0736c99d814cdd76d84f8da04",
+    "proof_source": "research/math-fleet/workers/w104/runs/h4-minpoly-diagnostic/inputs/StandalonePositive.lean",
+    "verdict_file": "oeis-a401119.R1.H4.R1.H1.json",
+    "verdict_sha256": "f775edb3497d849ad825ff220465d8d75aca0cc57217bb260b480fc21892eecb",
+    "target": "OMA.R_oeis_a401119_R1_H4_R1.H1",
+    "theorem": "OMA.solution",
+    "prerequisite": "reductions/oeis-a401119.R1.H4.R1.lean"
+  },
+  "canonical_parents": [
+    {
+      "path": "reductions/oeis-a401119.R1.lean",
+      "bytes": 7391,
+      "sha256": "405b0151a390727901c247dbf08014196b687dc3f042a2bd788bd80d2261bd17",
+      "proof_source": "research/math-fleet/workers/w104/runs/h4-minpoly-diagnostic/inputs/OMAReductions/R_oeis_a401119_R1.lean",
+      "verdict_file": "oeis-a401119.R1.json",
+      "verdict_sha256": "8ce4ae09f799780f6ac8b871d0739128967d367664a1f8f67a140aeb34f72336",
+      "target": "type_of% @OMA.S_oeis_a401119.main",
+      "theorem": "OMA.R_oeis_a401119_R1.main",
+      "prerequisite": "statements/oeis-a401119.lean"
+    },
+    {
+      "path": "reductions/oeis-a401119.R1.H4.R1.lean",
+      "bytes": 2434,
+      "sha256": "73997dc3db32a5649aaf4e1e8ce5400d477398e57bfd64b4564ed2879a528c88",
+      "proof_source": "research/math-fleet/workers/w104/runs/h4-minpoly-diagnostic/inputs/OMAReductions/R_oeis_a401119_R1_H4_R1.lean",
+      "verdict_file": "oeis-a401119.R1.H4.R1.json",
+      "verdict_sha256": "c9265c53240c8bb098430f42550b4ed514a1b7ff911c23f07ca27beed8160373",
+      "target": "OMA.R_oeis_a401119_R1.H4",
+      "theorem": "OMA.R_oeis_a401119_R1_H4_R1.main",
+      "prerequisite": "reductions/oeis-a401119.R1.lean"
+    }
+  ],
+  "staging_mode": "Exact three-file replay in private checker checkout; no public submission is recorded by this check.",
+  "release_checks": [
+    "Fetch fresh upstream main and hash both canonical parent files listed above. Both must exist and match these exact bytes before publication eligibility. An open or approved PR alone does not meet this condition.",
+    "Read the latest main for the canonical proof path and inspect the upstream accepted problem and reduction records. If the step has already landed, record its actual canonical outcome instead of opening a duplicate.",
+    "Check both the upstream and submission-fork open PRs by exact problem label, theorem target and changed file paths, and check coordinated fleet/publisher ownership. Reuse a matching owned PR and defer to an already active independent submission.",
+    "Recheck that the pinned affirmative proof source matches the recorded byte count and SHA-256; replay tools/check.sh with the then-current upstream tooling and exact canonical parents.",
+    "Keep the original R1 batch H1/H2/H3 and nested H4.R1 independently eligible after the original R1 lands. The nested H4.R1.H1 proof follows after both reductions have landed."
+  ]
+}
