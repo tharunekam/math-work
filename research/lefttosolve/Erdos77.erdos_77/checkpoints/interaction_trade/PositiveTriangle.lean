@@ -38,6 +38,39 @@ theorem impossible_differences (ua ub vx vy vz fa fb gx gy gz : ℝ)
     have center := mul_nonneg hfb hy
     linarith only [h₂, hx', hua, hvy, center]
 
+def realCost (ua ub vx vy vz fa fb gx gy gz : ℝ) (T : Six) : ℝ :=
+  (if T.ax then one ua vx fa gx else 0) + (if T.ay then one ua vy fa gy else 0) +
+  (if T.az then one ua vz fa gz else 0) + (if T.bx then one ub vx fb gx else 0) +
+  (if T.by_ then one ub vy fb gy else 0) + (if T.bz then one ub vz fb gz else 0)
+
+/-- No good red hitter beats every bad red hitter under a single nonnegative
+interaction, regardless of the choice of offsets and factors. -/
+theorem no_one_positive (ua ub vx vy vz fa fb gx gy gz : ℝ)
+    (hua : 0 ≤ ua) (hub : 0 ≤ ub) (hvy : 0 ≤ vy)
+    (hfa : 0 ≤ fa) (hfb : 0 ≤ fb) (hx : 0 ≤ gx) (hy : 0 ≤ gy) (hz : 0 ≤ gz) :
+    ¬ ∃ T : Six, (hitRed23 T && safeBlue23 T) = true ∧
+      ∀ B : Six, (hitRed23 B = true ∧ safeBlue23 B = false) →
+        realCost ua ub vx vy vz fa fb gx gy gz T <
+          realCost ua ub vx vy vz fa fb gx gy gz B := by
+  rintro ⟨T, hgood, beats⟩
+  have hA := beats badA ⟨bad_competitors.1, bad_competitors.2.1⟩
+  have hB := beats badB bad_competitors.2.2
+  rcases only_good_red T hgood with h | h
+  · subst T
+    dsimp [realCost, red23, badA] at hA
+    dsimp [realCost, red23, badB] at hB
+    apply impossible_differences ua ub vx vy vz fa fb gx gy gz hua hub hvy hfa hfb hx hy hz
+    constructor
+    · linarith only [hA]
+    · linarith only [hB]
+  · subst T
+    dsimp [realCost, otherRed, badA] at hA
+    dsimp [realCost, otherRed, badB] at hB
+    apply impossible_differences ua ub vz vy vx fa fb gz gy gx hua hub hvy hfa hfb hz hy hx
+    constructor
+    · linarith only [hA]
+    · linarith only [hB]
+
 /-- Two positive interactions with unit endpoint offsets. Their row factors
 are (1,4) and (4,1), and their column factors are (4,1,1) and (1,1,4). -/
 def twoCost (T : Six) : Nat :=
@@ -57,6 +90,7 @@ theorem two_positive_common (T : Six) :
 #print axioms only_good_red
 #print axioms bad_competitors
 #print axioms impossible_differences
+#print axioms no_one_positive
 #print axioms two_prices
 #print axioms two_positive_common
 

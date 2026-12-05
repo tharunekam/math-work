@@ -10,8 +10,8 @@ namespace Erdos77CrossingBlocks
 values on every repeated downward crossing. The endpoint inequality controls
 the relative length of the block without any bound on upward jumps. -/
 theorem recurring_blocks (F : ℕ → ℝ) (inc : Monotone F) (lo hi : ℝ)
-    (oftenHigh : ∀ N, ∃ n ≥ N, hi * (n : ℝ) ≤ F n)
-    (oftenLow : ∀ N, ∃ n ≥ N, F n ≤ lo * (n : ℝ)) (N : ℕ) :
+    (oftenHigh : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ hi * (n : ℝ) ≤ F n)
+    (oftenLow : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ F n ≤ lo * (n : ℝ)) (N : ℕ) :
     ∃ j m : ℕ, N ≤ j ∧ j < m ∧ hi * (j : ℝ) ≤ lo * (m : ℝ) ∧
       ∀ n : ℕ, j < n → n < m → lo * (n : ℝ) < F n ∧ F n < hi * (n : ℝ) := by
   classical
@@ -41,8 +41,8 @@ theorem recurring_blocks (F : ℕ → ℝ) (inc : Monotone F) (lo hi : ℝ)
 stronger than the existence of one convergent subsequence. The additive
 one comes from the endpoint of the open interval. -/
 theorem frequent_occupancy (F : ℕ → ℝ) (inc : Monotone F) (lo hi : ℝ) (hhi : 0 < hi)
-    (oftenHigh : ∀ N, ∃ n ≥ N, hi * (n : ℝ) ≤ F n)
-    (oftenLow : ∀ N, ∃ n ≥ N, F n ≤ lo * (n : ℝ)) (N : ℕ) :
+    (oftenHigh : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ hi * (n : ℝ) ≤ F n)
+    (oftenLow : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ F n ≤ lo * (n : ℝ)) (N : ℕ) :
     ∃ m : ℕ, N < m ∧
       (hi - lo) * (m : ℝ) ≤ hi * ((((Finset.range m).filter
         (fun n => lo * (n : ℝ) < F n ∧ F n < hi * (n : ℝ))).card : ℝ) + 1) := by

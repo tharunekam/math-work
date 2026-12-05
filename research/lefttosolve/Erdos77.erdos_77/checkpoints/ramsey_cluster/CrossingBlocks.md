@@ -9,3 +9,5 @@ $$
 The intervening block occupies at least $m(1-\alpha/\beta)-1$ indices among $0,\ldots,m-1$. Since these $m$ are unbounded, the set of intermediate indices has upper natural density at least $1-\alpha/\beta$. The recurrence assumptions hold whenever both thresholds lie strictly between the lower and upper subsequential logarithmic rates.
 
 The Lean file proves the two finite quantified statements for an arbitrary monotone real numerator, including the endpoint correction in the count. In the Ramsey specialization the positive-index numerator is $F(n)=\log R(n,n)$. Setting $F(0)=0$ preserves monotonicity, since the logarithms at positive indices are nonnegative. A nondegenerate interval of cluster points is compatible with the bound.
+
+The RamseyOccupancy.lean module instantiates the count with the pinned diagonal Ramsey numbers and the liminf/limsup hypotheses. RamseyMesh.lean tests convergence on samples whose adjacent index ratios tend to one, including the square indices.
