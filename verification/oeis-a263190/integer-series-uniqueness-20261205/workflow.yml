@@ -1,0 +1,95 @@
+name: W68 OEIS A263190 integer series uniqueness
+on:
+  push:
+    branches: [research/math-fleet/w68]
+    paths:
+      - .github/workflows/w68-a263190-uniqueness.yml
+      - research/math-fleet/workers/w68/verification/oeis-a263190-uniqueness/*.lean
+      - research/math-fleet/workers/w68/verification/oeis-a263190-uniqueness/check_receipt.py
+permissions:
+  contents: read
+concurrency:
+  group: w68-a263190-unique-series
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      UPSTREAM: f710970f6b93e0d1013cbd3e8e2ffae745911105
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      PACKET: research/math-fleet/workers/w68/verification/oeis-a263190-uniqueness
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: ${{ env.PACKET }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: official
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /tools/
+            /proofs/oeis-a263190.R1.H1.lean
+            /reductions/oeis-a263190.R1.lean
+            /statements/oeis-a263190.lean
+          persist-credentials: false
+      - name: Verify and restore the toolchain
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          mkdir -p "$out"
+          exec > >(tee "$out/setup.log") 2>&1
+          echo "$GITHUB_SHA" > "$out/worker.commit"
+          git -C ../official rev-parse HEAD | tee "$out/upstream.commit"
+          git rev-parse HEAD | tee "$out/formal.commit"
+          test "$(cat "$out/upstream.commit")" = "$UPSTREAM"
+          test "$(cat "$out/formal.commit")" = "$FORMAL"
+          test "$(jq -r '.meta.upstreamCommit' ../official/data/catalog.json)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = "$MATHLIB"
+          # Release unused SDKs on the disposable runner for the verified Lean and Mathlib archives.
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h .
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee "$out/lean.version"
+          grep -F "$LEAN_COMMIT" "$out/lean.version"
+          lake exe cache get
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$out/mathlib.commit"
+          test "$(cat "$out/mathlib.commit")" = "$MATHLIB"
+
+      - name: Check the registered existence child and the unique series theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          python3 -I "$GITHUB_WORKSPACE/evidence/$PACKET/check_receipt.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w68-a263190-uniqueness-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
