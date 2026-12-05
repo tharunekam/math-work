@@ -1,0 +1,143 @@
+name: W117 verify 87 previously uncovered signed W02 original-model theorems
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-original-novel87.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    outputs:
+      artifact_id: ${{ steps.engine.outputs.artifact-id }}
+      artifact_digest: ${{ steps.engine.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4a595e66483e5a755c223deb5b17c64b05afb94e
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/ap-only-eight
+            research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Compile the genuine signed calculus, its original-CNF bridge and the complete pilot guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          p="$PWD/source/research/math-fleet/workers/w117/ap-only-eight"
+          old="$PWD/source/research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original"
+          w="$PWD/verified"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          cd formal
+          lake env python3 "$p/spectrum/reductions/lean/exact87/check_cases.py" pilot 0 "$p" "$old" "$w"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: engine
+        with:
+          name: w117-novel87-verified-pilot-engine
+          path: verified/checked-engine.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-novel87-pilot-evidence
+          path: |
+            verified/case-bundles/
+            verified/job-summary.json
+            verified/engine/*.log
+            verified/engine/*.json
+            verified/source-cases/*/*.log
+            verified/source-cases/*/*.json
+  cases:
+    needs: pilot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    permissions:
+      actions: read
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4a595e66483e5a755c223deb5b17c64b05afb94e
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/ap-only-eight
+            research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Verify the pilot engine artifact and compile the assigned signed case proofs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.pilot.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.pilot.outputs.artifact_digest }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > pilot.zip
+          echo "$ARTIFACT_DIGEST  pilot.zip" | sha256sum -c -
+          unzip -qo pilot.zip -d authenticated
+          ENGINE="$PWD/authenticated/checked-engine.zip"
+          set -euo pipefail
+          p="$PWD/source/research/math-fleet/workers/w117/ap-only-eight"
+          old="$PWD/source/research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original"
+          w="$PWD/verified"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          cd formal
+          lake env python3 "$p/spectrum/reductions/lean/exact87/check_cases.py" batch "$SHARD" "$p" "$old" "$w" --archive-engine "$ENGINE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-novel87-shard-${{ matrix.shard }}
+          path: |
+            verified/case-bundles/
+            verified/job-summary.json
+            verified/source-cases/*/*.log
+            verified/source-cases/*/*.json
