@@ -1,0 +1,110 @@
+name: W383 kernel replay of all 262144 width-18 input states
+on:
+  push:
+    branches: [research/math-fleet/w383]
+    paths:
+      - .github/workflows/w383-width18.yml
+      - research/math-fleet/workers/w383/control/width18/**
+permissions:
+  contents: read
+env:
+  DIR: research/math-fleet/workers/w383/control/width18
+jobs:
+  table:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w383/control/width18
+      - name: Verify exact Lean 4.33.1 archive
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Generate exact finite predicate and compile core plus all pages
+        run: |
+          set -euo pipefail
+          cd "$DIR"
+          lean --version | tee lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 lean-version.txt
+          node make_table.mjs | tee transition-audit.jsonl
+          grep -F 4fd3b8e0d523a3c99d359ad89552e652d01ebbc6c46ba31a31545e752c885a46 transition-audit.jsonl
+          python3 generate_kernel.py 
+          python3 generate_sections.py
+          LEAN_PATH=. python3 replay.py setup
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: width18-environment
+          path: ${{ env.DIR }}/
+          retention-days: 20
+  sections:
+    needs: table
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: width18-environment
+          path: work
+      - name: Verify and unpack the pinned Lean release
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check a disjoint quarter of the state space
+        working-directory: work
+        run: LEAN_PATH=. python3 replay.py part ${{ matrix.shard }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: width18-section-${{ matrix.shard }}
+          path: |
+            work/Four18Section*.olean
+            work/Four18Section*.receipt.json
+          retention-days: 20
+  join:
+    needs: sections
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: width18-environment
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: width18-section-*
+          path: work
+          merge-multiple: true
+      - name: Verify and unpack the pinned Lean release
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify joined statement and all component receipts
+        working-directory: work
+        run: |
+          test "$(find . -name 'Four18Section*.receipt.json' | wc -l)" -eq 64
+          LEAN_PATH=. python3 replay.py join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: width18-complete-kernel-replay
+          path: work/
+          retention-days: 20
