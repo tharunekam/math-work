@@ -72,13 +72,13 @@ theorem multiplicity_bound (A : Finset Plane) (d : ℝ) (m : ℕ)
 
 /-- A pin in an open half-plane contributes at most one endpoint per
 unoriented axis and length. -/
-theorem pin_bound (A S : Finset Plane) (p w : Plane) (B : ℕ) (hp : p ∈ A)
+theorem pin_bound_in (A S : Finset Plane) (p w : Plane) (D : Finset ℝ) (B : ℕ) (hp : p ∈ A)
     (inside : S ⊆ A) (forward : ∀ x ∈ S, 0 < ⟪w,x-p⟫_ℝ)
-    (rare : ∀ x ∈ S, dist x p ∈ rareDistances A)
-    (directions : ∀ d : ℝ, (axes A d).card ≤ B) : S.card ≤ (rareDistances A).card*B := by
+    (rare : ∀ x ∈ S, dist x p ∈ D)
+    (directions : ∀ d ∈ D, (axes A d).card ≤ B) : S.card ≤ D.card*B := by
   classical
-  have each (d : ℝ) : (S.filter fun x => dist x p=d).card ≤ B := by
-    apply le_trans _ (directions d)
+  have each (d : ℝ) (hd' : d ∈ D) : (S.filter fun x => dist x p=d).card ≤ B := by
+    apply le_trans _ (directions d hd')
     apply card_le_card_of_injOn (fun x => axis (x-p))
     · intro x hx
       obtain ⟨hx,hd⟩ := mem_filter.mp hx
@@ -94,10 +94,16 @@ theorem pin_bound (A S : Finset Plane) (p w : Plane) (B : ℕ) (hp : p ∈ A)
         rw [opp,inner_neg_right] at px
         linarith
   calc
-    S.card = ∑ d ∈ rareDistances A, (S.filter fun x => dist x p=d).card :=
+    S.card = ∑ d ∈ D, (S.filter fun x => dist x p=d).card :=
       card_eq_sum_card_fiberwise rare
-    _ ≤ ∑ _ ∈ rareDistances A, B := sum_le_sum (fun d _ => each d)
+    _ ≤ ∑ _ ∈ D, B := sum_le_sum (fun d hd => each d hd)
     _ = _ := by simp
+
+theorem pin_bound (A S : Finset Plane) (p w : Plane) (B : ℕ) (hp : p ∈ A)
+    (inside : S ⊆ A) (forward : ∀ x ∈ S, 0 < ⟪w,x-p⟫_ℝ)
+    (rare : ∀ x ∈ S, dist x p ∈ rareDistances A)
+    (directions : ∀ d : ℝ, (axes A d).card ≤ B) : S.card ≤ (rareDistances A).card*B :=
+  pin_bound_in A S p w (rareDistances A) B hp inside forward rare (fun d _ => directions d)
 
 end Erdos132.AngularCount
 

@@ -29,35 +29,25 @@ private theorem growth (p x w : Plane) (ne : x ≠ p) (least : ⟪w,p⟫_ℝ ≤
   · rw [rearrange,inner_add_right]
     exact add_pos_of_pos_of_nonneg (real_inner_self_pos.mpr nonzero) gap
 
-/-- Given at most B unoriented axes per individual length, selecting a
-longest displacement with more than m translates produces m rare pin
-endpoints whenever m*B≤n. -/
-theorem rare_of_bounded_directions (A : Finset Plane) (m B : ℕ) (size : m < A.card)
-    (capacity : m*B ≤ A.card) (directions : ∀ d : ℝ, (axes A d).card ≤ B) :
-    m ≤ (rareDistances A).card*B := by
+/-- There is a pin and a common open half-plane containing at least m
+selected endpoints. Every displacement of any of their radii occurs as
+an oriented translation at most m times in the entire configuration. -/
+theorem translation_witness (A : Finset Plane) (m : ℕ) (size : m < A.card) :
+    ∃ p ∈ A, ∃ w : Plane, ∃ S : Finset Plane, m ≤ S.card ∧ S ⊆ A ∧
+      (∀ x ∈ S, 0 < ⟪w,x-p⟫_ℝ) ∧
+      (∀ x ∈ S, ∀ v ∈ vectors A, ‖v‖=dist x p → (bases A v).card ≤ m) := by
   classical
   let popular := (vectors A).filter (fun v => m < (bases A v).card)
-  have rare_of_small (d : ℝ) (hd : d ∈ A.offDiag.image (fun e => dist e.1 e.2))
-      (small : ∀ v ∈ vectors A, ‖v‖=d → (bases A v).card ≤ m) : d ∈ rareDistances A := by
-    apply mem_filter.mpr
-    refine ⟨hd,realized_pos hd,(multiplicity_bound A d m small).trans ?_⟩
-    exact (Nat.mul_le_mul_right m (directions d)).trans (by simpa only [Nat.mul_comm] using capacity)
   rcases popular.eq_empty_or_nonempty with empty | active
   · obtain ⟨p,hp,maximum⟩ := A.exists_max_image (fun x : Plane => ‖x‖)
       (card_pos.mp (show 0 < A.card by omega))
-    let S := A.erase p
-    have n : m ≤ S.card := by
-      change m ≤ (A.erase p).card
-      rw [card_erase_of_mem hp]
+    refine ⟨p,hp,-p,A.erase p,?_,erase_subset _ _,?_,?_⟩
+    · rw [card_erase_of_mem hp]
       omega
-    apply n.trans (pin_bound A S p (-p) B hp (erase_subset _ _) ?_ ?_ directions)
     · intro x hx
       obtain ⟨ne,hx⟩ := mem_erase.mp hx
       exact forward_from_extreme A p x hx maximum ne
-    · intro x hx
-      obtain ⟨ne,hx⟩ := mem_erase.mp hx
-      apply rare_of_small _ (mem_image.mpr ⟨(x,p),mem_offDiag.mpr ⟨hx,hp,ne⟩,rfl⟩)
-      intro v hv _
+    · intro _ _ v hv _
       by_contra! h
       have yes : v ∈ popular := mem_filter.mpr ⟨hv,h⟩
       simpa [empty] using yes
@@ -78,19 +68,31 @@ theorem rare_of_bounded_directions (A : Finset Plane) (m B : ℕ) (size : m < A.
       obtain ⟨x,hx,rfl⟩ := mem_image.mp hy
       obtain ⟨ne,hx⟩ := mem_erase.mp hx
       exact ⟨(mem_filter.mp hx).2,growth p x w ne (minimum _ hx) nz⟩
-    have pA := (mem_filter.mp hp).1
-    apply n.trans (pin_bound A S p w B pA (fun _ h => (info h).1) (fun _ h => (info h).2.2) ?_ directions)
-    intro y hy
-    obtain ⟨ya,larger,forward⟩ := info hy
-    have yp : y ≠ p := by
-      intro eq
-      simpa [eq] using forward
-    apply rare_of_small _ (mem_image.mpr ⟨(y,p),mem_offDiag.mpr ⟨ya,pA,yp⟩,rfl⟩)
-    intro v hv eq
+    refine ⟨p,(mem_filter.mp hp).1,w,S,n,fun _ h => (info h).1,fun _ h => (info h).2.2,?_⟩
+    intro y hy v hv eq
     by_contra! h
     have on := longest v (mem_filter.mpr ⟨hv,h⟩)
     rw [eq] at on
-    exact (not_lt_of_ge on) larger
+    exact (not_lt_of_ge on) (info hy).2.1
+
+/-- Given at most B unoriented axes per individual length, selecting a
+longest displacement with more than m translates produces m rare pin
+endpoints whenever m*B≤n. -/
+theorem rare_of_bounded_directions (A : Finset Plane) (m B : ℕ) (size : m < A.card)
+    (capacity : m*B ≤ A.card) (directions : ∀ d : ℝ, (axes A d).card ≤ B) :
+    m ≤ (rareDistances A).card*B := by
+  classical
+  obtain ⟨p,hp,w,S,n,inside,forward,small⟩ := translation_witness A m size
+  apply n.trans (pin_bound A S p w B hp inside forward ?_ directions)
+  intro x hx
+  have ne : x ≠ p := by
+    intro eq
+    simpa [eq] using forward x hx
+  have hd : dist x p ∈ A.offDiag.image (fun e => dist e.1 e.2) :=
+    mem_image.mpr ⟨(x,p),mem_offDiag.mpr ⟨inside hx,hp,ne⟩,rfl⟩
+  apply mem_filter.mpr
+  refine ⟨hd,realized_pos hd,(multiplicity_bound A _ m (small x hx)).trans ?_⟩
+  exact (Nat.mul_le_mul_right m (directions _)).trans (by simpa only [Nat.mul_comm] using capacity)
 
 /-- A division-free form makes the growth consequence immediate. -/
 theorem card_le_angular (A : Finset Plane) (B : ℕ) (pos : 0 < B)
