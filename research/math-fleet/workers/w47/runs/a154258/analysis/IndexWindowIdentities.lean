@@ -1,5 +1,6 @@
 import Mathlib.Data.Int.Fib.Lemmas
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -27,9 +28,9 @@ theorem linear_difference (u v : ℤ) (hv : Even v) :
   have hn : Int.fib (-v) = -Int.fib v := by rw [Int.fib_neg, if_pos hv]
   have hn' : Int.fib (-v+1) = Int.fib (v-1) := by
     rw [show -v+1 = -(v-1) by ring, Int.fib_neg, if_neg pred]
-  have rec (n : ℤ) : Int.fib (n+1) = Int.fib (n-1) + Int.fib n := by
+  have fib_step (n : ℤ) : Int.fib (n+1) = Int.fib (n-1) + Int.fib n := by
     simpa only [show n-1+2=n+1 by ring, show n-1+1=n by ring] using Int.fib_add_two (n-1)
-  rw [Int.fib_add u v, sub_eq_add_neg u v, Int.fib_add u (-v), hn, hn', rec u, rec v]
+  rw [Int.fib_add u v, sub_eq_add_neg u v, Int.fib_add u (-v), hn, hn', fib_step u, fib_step v]
   ring
 
 theorem residue_cross_bound {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
