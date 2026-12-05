@@ -24,7 +24,10 @@ def generate(dest):
     data=json.loads(gzip.decompress(archive))
     masks=[m for m,_ in data]
     assert masks==sorted(set(masks)) and len(masks)==2892
-    assert set(masks)==set(map(int,(SEARCH/"masks23.txt").read_text().split()))
+    reference={int(line.split()[0]) for line in (SEARCH/"odd-maxima23.tsv").read_text().splitlines()}
+    assert set(masks)==reference
+    decimal="".join(str(m)+"\n" for m in masks).encode()
+    assert sha256(decimal).hexdigest()==meta["sorted_decimal_mask_sha256"]=="78f1cfb7953301e3667618667eb33e0af6221daaa8cdcd004743e09820026bfe"
     columns=[sum(1<<i for i,m in enumerate(masks) if (m>>j)&1) for j in range(45)]
     coldef="def values : Array Nat := #[\n"+",\n".join(hex(v) for v in columns)+"]\ndef col (j : Nat) := values[j]?.getD 0\n"
     (dest/"CrossValues.lean").write_text(file_text(["CrossTable"],coldef))
