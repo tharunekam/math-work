@@ -1,0 +1,90 @@
+name: W388 actual donor upper bound and explicit reference transfer
+on:
+  push:
+    branches: [verification/w388-wheel-residue-gaps-20261205]
+    paths:
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper/donor/*.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper/donor/check.py'
+      - '.github/workflows/w388-quantitative-donor.yml'
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    env:
+      DONOR_COMMIT: 448df91424da4b0908348bfaa4b92a6275d7cfb0
+      MATHLIB_COMMIT: 065356127b1dc0016f66b7283ce0ce2c4055aa55
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper/donor
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: anotb/erdos-687-palomar
+          ref: 448df91424da4b0908348bfaa4b92a6275d7cfb0
+          path: donor
+          persist-credentials: false
+      - name: Bind the original donor theorem, exact sources, and toolchain
+        run: |
+          set -euo pipefail
+          mkdir receipt
+          git -C work rev-parse HEAD | tee receipt/source-commit.txt
+          test "$(cat receipt/source-commit.txt)" = "$GITHUB_SHA"
+          git -C donor rev-parse HEAD | tee receipt/donor-commit.txt
+          test "$(cat receipt/donor-commit.txt)" = "$DONOR_COMMIT"
+          cp work/research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper/donor/{DonorUpper.lean,check.py} receipt/
+          cp donor/{lean-toolchain,lake-manifest.json} receipt/
+          test "$(cat receipt/lean-toolchain)" = "leanprover/lean4:v4.35.0-rc2"
+          (cd receipt && sha256sum DonorUpper.lean check.py lean-toolchain lake-manifest.json) >receipt/input.sha256
+          cp receipt/DonorUpper.lean donor/
+          archive="$RUNNER_TEMP/lean-4.35.0-rc2-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.35.0-rc2/lean-4.35.0-rc2-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' b67d0e0ba959fc74e186f1b44aebca32d6ecb6a28f8e9a029fc4e9f73398a049 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.35.0-rc2-linux/bin" >>"$GITHUB_PATH"
+      - name: Restore Mathlib and compile the exact donor closure
+        run: |
+          set -euo pipefail
+          cd donor
+          lean --version | tee ../receipt/lean-version.txt
+          grep -F '4.35.0-rc2' ../receipt/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if lake exe cache get >> ../receipt/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          jq -r '.packages[] | select(.type == "git") | [.name,.rev] | @tsv' lake-manifest.json >../receipt/package-pins.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done <../receipt/package-pins.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_COMMIT"
+          echo 'lake build +Solution:olean' > ../receipt/prerequisite.command
+          rc=0
+          lake build +Solution:olean >../receipt/prerequisite.log 2>&1 || rc=$?
+          echo "$rc" >../receipt/prerequisite.exit
+          if [[ "$rc" != 0 ]]; then tail -n 90 ../receipt/prerequisite.log; exit "$rc"; fi
+      - name: Check the two new exact declarations and all axioms
+        run: |
+          set -euo pipefail
+          cd donor
+          echo 'lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o DonorUpper.olean DonorUpper.lean' >../receipt/DonorUpper.command
+          rc=0
+          lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o DonorUpper.olean DonorUpper.lean >../receipt/DonorUpper.log 2>&1 || rc=$?
+          echo "$rc" >../receipt/DonorUpper.exit
+          cat ../receipt/DonorUpper.log
+          test "$rc" = 0
+          sha256sum DonorUpper.olean >../receipt/output.sha256
+          python3 ../receipt/check.py ../receipt
+      - name: Archive the source, flags, pins, full logs, and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w388-quantitative-donor-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
