@@ -112,7 +112,7 @@ private theorem point_guard {v g m k h : ℝ} (hv : 0≤v)
       nlinarith only [mul_le_mul_of_nonneg_left large (sq_nonneg v)]
     _ ≤ (8*(g^2+((k+h)*(k+h+1))*m^2))/((k+h)*(k+h+1)) :=
       div_le_div_of_nonneg_right num den.le
-    _ = _ := by field_simp [ne_of_gt den] <;> ring
+    _ = _ := by field_simp [ne_of_gt den]
 
 /-- An exact ordinary-count bound sufficient to force vanishing of the
 weighted moment on every intermediate power window when |S| / √Y → 1.
