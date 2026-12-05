@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory(prefix='global-edge-') as tmp:
   for mod in re.findall(rb'^import\s+(\S+)\s*$',raw,re.M):
    target=mod.decode()
    if target in sources:build(target)
-   else:assert target in {'Std','Init','Lean'},target
+   else:assert target.split('.',1)[0] in {'Std','Init','Lean'},target
   src=dest/(name+'.lean');src.write_bytes(raw)
   obj=src.with_suffix('.olean')
   r=subprocess.run([lean,'-j1','-M1400','-o',obj.name,src.name],cwd=dest,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
