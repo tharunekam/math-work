@@ -1,5 +1,5 @@
 {
-  "scope": "Both complete geometrical workflows have passed. The corrected ARM checker includes triangle-free bounds, three-step signed-displacement geometry and code, separated digits, and the finite obstruction. The independent x64 triangle-free workflow also passed.",
+  "scope": "The complete triangle-free and signed three-step checkers have passed. The signed-grade geometry and coding results were compiled independently on x64 and ARM64. The earlier superseded diagnostic is retained for reproducibility.",
   "triangle_free_status": "PASS",
   "source_commit": "ca976e37bf2b8bc5085f740df0d6c12601891de9",
   "upstream_commit": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
@@ -540,6 +540,67 @@
         "axiom_report": {},
         "approved_axioms_only": true,
         "kernel_stdout": "'Erdos132.RamifiedFiveCounterexample.seven_at_signed_grade_maximum' does not depend on any axioms"
+      }
+    }
+  },
+  "signed_walk_x64_confirmation": {
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47532414049/job/145712320986",
+    "conclusion": "success",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "worker_commits": [
+      "c58ba27c5c53d8fccfc6a982751e682e8d2344ff",
+      "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
+      "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "c58ba27c5c53d8fccfc6a982751e682e8d2344ff"
+    ],
+    "module_count": 17,
+    "modules": {
+      "TripleWalkDiameter": {
+        "hash": "6e02f77245e13890ba0b5f6e2e2567adff0d275cd8029a2c06d50805cc0fb907  TripleWalkDiameter.lean",
+        "command": "lean -o TripleWalkDiameter.olean TripleWalkDiameter.lean",
+        "exit_status": 0,
+        "axiom_report": {
+          "Erdos132.TripleWalkDiameter.walk3_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Erdos132.TripleWalkDiameter.signed_grade_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "approved_axioms_only": true,
+        "kernel_stdout": "'Erdos132.TripleWalkDiameter.walk3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TripleWalkDiameter.signed_grade_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "TripleWalkCode": {
+        "hash": "71ed20b834d1a1d07edfd8009e89ace88c31b50d6921c6009633f67b82dbb205  TripleWalkCode.lean",
+        "command": "lean -o TripleWalkCode.olean TripleWalkCode.lean",
+        "exit_status": 0,
+        "axiom_report": {
+          "Erdos132.TripleWalkCode.card_le_colors_pow_rare": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "approved_axioms_only": true,
+        "kernel_stdout": "'Erdos132.TripleWalkCode.card_le_colors_pow_rare' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "SeparatedDigits": {
+        "hash": "81f6f980ccc27babdff7c8f82357fa59739f2208fa623d634ba0a939c6855633  SeparatedDigits.lean",
+        "command": "lean -o SeparatedDigits.olean SeparatedDigits.lean",
+        "exit_status": 0,
+        "axiom_report": {
+          "Erdos132.SeparatedDigits.card_le_alphabet_pow_rare": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "approved_axioms_only": true,
+        "kernel_stdout": "'Erdos132.SeparatedDigits.card_le_alphabet_pow_rare' depends on axioms: [propext, Classical.choice, Quot.sound]"
       }
     }
   }
