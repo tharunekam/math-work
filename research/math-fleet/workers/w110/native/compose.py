@@ -67,27 +67,39 @@ def compile_all(ws,records):
         cmd=["lean","-j1","-DautoImplicit=false","-o",str(out.relative_to(formal)),name+".lean"]
         outputs[name]=out
         now=time.monotonic();log=receipt/(Path(name).name+".log")
-        with log.open("w") as out:q=subprocess.run(cmd,cwd=formal,env=env_for(ws),stdout=out,stderr=subprocess.STDOUT)
+        with log.open("w") as stream:
+            q=subprocess.run(cmd,cwd=formal,env=env_for(ws),stdout=stream,stderr=subprocess.STDOUT)
         record=records.setdefault(name,{})
         record.update(command=cmd,exit=q.returncode,source_sha256=digest((formal/(name+".lean")).read_bytes()),
                       seconds=round(time.monotonic()-now,2))
         (receipt/"compilation.json").write_text(json.dumps(records,indent=2)+"\n")
         if q.returncode: raise RuntimeError(name+" failed: "+log.read_text()[-2000:])
         if not out.is_file():raise RuntimeError("missing checked Lean object")
+        record["olean_sha256"]=digest(out.read_bytes())
+        (receipt/"compilation.json").write_text(json.dumps(records,indent=2)+"\n")
     log=(receipt/"W110Whole.log").read_text()
     ax={}
     for target in ("W110Vega13.pentagonHeavy","W110Vega13.parent_of_pentagonLight"):
         m=re.search(re.escape(target)+r"'? depends on axioms:\s*\[([^\]]*)\]",log,re.S)
-        if not m:raise RuntimeError("missing axiom trace for "+target)
-        ax[target]=[a.strip() for a in m[1].split(",")]
+        if m:ax[target]=[a.strip() for a in m[1].split(",") if a.strip()]
+        elif re.search(re.escape(target)+r"'? does not depend on any axioms",log):ax[target]=[]
+        else:raise RuntimeError("missing axiom trace for "+target)
         if not set(ax[target])<=ALLOWED:raise RuntimeError("unapproved axioms")
     shutil.copyfile(formal/"W110Whole.lean",receipt/"W110Whole.lean")
     (receipt/"positive.json").write_text(json.dumps({"fork":FORK,"reduction_sha256":RED_SHA,
        "heavy_type":PARENT+".H2","parent_conditional_on":PARENT+".H1","axioms":ax,
        "version":subprocess.check_output(["lean","--version"],text=True).strip()},indent=2)+"\n")
-    objects=[str(p.relative_to(ws)) for name,out in outputs.items() for p in out.parent.glob(out.stem+".*")
-             if p.suffix!=".lean" and p.is_file()]
-    subprocess.run(["tar","-I","zstd -T2 -3","-cf",str(receipt/"heavy-objects.tar.zst"),*objects],cwd=ws,check=True)
+    objects={}
+    for module,object_path in outputs.items():
+        for p in sorted(object_path.parent.glob(object_path.stem+".*")):
+            if p.is_file() and (p.name.startswith(object_path.name) or p.suffix in (".ir",".ilean")):
+                objects[str(p.relative_to(ws))]=digest(p.read_bytes())
+    archive=receipt/"heavy-objects.tar.zst"
+    subprocess.run(["tar","--sort=name","--mtime=@0","--owner=0","--group=0","-I","zstd -T2 -3",
+                    "-cf",str(archive),*sorted(objects)],cwd=ws,check=True)
+    (receipt/"heavy-object-manifest.json").write_text(json.dumps({"fork":FORK,"original_children":HASHES,
+        "original_reduction":RED_SHA,"source_sha256":{n:r["source_sha256"] for n,r in records.items()},
+        "files":objects,"archive":archive.name,"archive_sha256":digest(archive.read_bytes())},indent=2)+"\n")
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("fork",type=Path)
