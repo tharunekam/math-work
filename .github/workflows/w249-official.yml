@@ -1,0 +1,158 @@
+name: MO 270482 canonical tableaux proof check
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths:
+      - .github/workflows/w249-official.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 105
+    env:
+      UPSTREAM_BASE: 5039eb147221c184484a57ee1435554f3447e9bf
+      EVIDENCE: ca25c75c61a7b467d22e60447c7df83606eb185e
+      PROOF: proofs/mo-270482.lean
+      PROOF_BLOB: 20fbcd20da113817dadbac9ae7432a762235c254
+      WORKER: research/math-fleet/workers/w249
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EVIDENCE }}
+          path: work
+          sparse-checkout: research/math-fleet/workers/w249
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM_BASE }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-270482.lean
+
+            /proofs/mo-270482.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the input objects and assemble a one-file canonical commit
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C checker rev-parse HEAD)" = "$UPSTREAM_BASE"
+          test "$(git -C work rev-parse HEAD)" = "$EVIDENCE"
+          test "$(git -C checker hash-object statements/mo-270482.lean)" = 21affd4c5117ef605fa333e630a47c90f37c15d9
+
+          ! git -C checker cat-file -e "$UPSTREAM_BASE:$PROOF" 2>/dev/null
+          python3 "work/$WORKER/checks/assemble.py" --check --lines | tee results/module-lines.txt
+          mkdir -p checker/proofs
+          cp "work/$WORKER/$PROOF" "checker/$PROOF"
+          cd checker
+          test "$(git hash-object "$PROOF")" = "$PROOF_BLOB"
+          git add --sparse -- "$PROOF"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          GIT_AUTHOR_DATE="$(git -C ../work show -s --format=%cI "$EVIDENCE")"; export GIT_AUTHOR_DATE
+          GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"; export GIT_COMMITTER_DATE
+          git commit -m 'Give the fixed-shape tableaux bijection for MO 270482'
+          test "$(git rev-parse HEAD^)" = "$UPSTREAM_BASE"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$PROOF"
+          git diff --check HEAD^ HEAD
+          git cat-file commit HEAD > ../results/clean.commit
+          git diff --binary HEAD^ HEAD > ../results/submission.patch
+          {
+            echo "Upstream base $UPSTREAM_BASE"
+            echo "Worker evidence $EVIDENCE"
+            echo "Clean commit $(git rev-parse HEAD)"
+            echo "Submission tree $(git rev-parse HEAD^{tree})"
+            echo "Proof blob $PROOF_BLOB"
+            sha256sum "$PROOF"
+          } | tee ../results/receipt.txt
+      - name: Restore the exact toolchain and precompile canonical statement dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee -a ../results/receipt.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mkdir -p OMAStatements
+          cp ../checker/statements/mo-270482.lean OMAStatements/S_mo_270482.lean
+
+          for lib in OMAStatements; do
+            printf '\n[[lean_lib]]\nname = "%s"\nglobs = ["%s.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' "$lib" "$lib" >> lakefile.toml
+          done
+          lake build OMAStatements.S_mo_270482 2>&1 | tee ../results/prerequisite.log
+      - name: Run the unmodified stock kernel, signature, and axiom checker
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          echo "bash tools/check.sh $PROOF ../results/verdict.json" | tee -a ../results/receipt.txt
+          set +e
+          bash tools/check.sh "$PROOF" ../results/verdict.json > ../results/check.stdout 2> ../results/check.stderr
+          code=$?
+          set -e
+          echo "Exit status $code" | tee -a ../results/receipt.txt
+          cat ../results/check.stdout ../results/check.stderr
+          cat ../results/verdict.json
+          test "$code" = 0
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          v=json.loads(Path("../results/verdict.json").read_bytes())
+          assert v["ok"] and v["verdict"] == "accepted",v
+          assert v["target"] == "type_of% @OMA.S_mo_270482.main",v
+          PY
+      - name: Preserve complete one-file Lean diagnostics for a rejected candidate
+        if: failure() && hashFiles('results/verdict.json') != ''
+        working-directory: formal
+        shell: bash
+        run: |
+          set -uo pipefail
+          cp "../checker/$PROOF" OMAFullCandidate.lean
+          set +e
+          timeout 1800 lake env lean OMAFullCandidate.lean > ../results/full-lean.log 2>&1
+          code=$?
+          echo "$code" > ../results/full-lean.exit
+          python3 - <<'PY'
+          from pathlib import Path
+          import bisect
+          import re
+          path = Path("../results")
+          bounds, names = [], []
+          for line in (path / "module-lines.txt").read_text().splitlines():
+              fields = line.split()
+              if len(fields) == 2 and fields[0].isdigit():
+                  bounds.append(int(fields[0]))
+                  names.append(fields[1])
+          emitted = set()
+          for line in (path / "full-lean.log").read_text().splitlines():
+              m = re.search(r"OMAFullCandidate\.lean:(\d+):\d+: error:", line)
+              if m:
+                  index = bisect.bisect_right(bounds, int(m[1])) - 1
+                  name = names[index] if index >= 0 else "Header"
+                  if name not in emitted:
+                      print(name, line, flush=True)
+                      emitted.add(name)
+          print("Modules with reported errors",len(emitted))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w249-stock-${{ github.sha }}
+          path: results/
+          retention-days: 30
