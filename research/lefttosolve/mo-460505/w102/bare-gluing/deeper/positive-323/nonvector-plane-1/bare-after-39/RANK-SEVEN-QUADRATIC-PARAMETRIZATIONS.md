@@ -1,0 +1,21 @@
+# Rank-seven quadratic parametrizations of the marked plane
+
+Suppose a parametrization F₃³ → F₃⁷ of total degree at most two has 27 distinct values and its image spans the ambient seven-space. Shift the parameter origin to the preimage of the physical anchor 0. The map then factors through the nine-coordinate quadratic Veronese map v(x,y,z)=(x,y,z,x²,xy,xz,y²,yz,z²) followed by a rank-seven linear map. Its kernel K has dimension two. The 27 vectors v(x) span the nine-dimensional coordinate space by evaluating on 0, ±eᵢ and eᵢ+eⱼ.
+
+The marked P1 has trivial translation stabilizer, as proved in the independent physical stabilizer study. For every nonzero shift d, P1 and P1+d are distinct planes. Their intersection has size 0, 1 or 3, and an intersection of size 3 is a geometric line. Thus each nonzero difference in the image may occur 0, 1 or 3 times among ordered pairs. If the Veronese secants r,r+k are in one quotient coset, with k in K, they require a third secant in that coset. The kernel sieve uses this fact for early rejections, then computes all differences of the 27 quotient points for every other kernel.
+
+The RREF sweep covers 8,069,620 two-dimensional subspaces. Of these, 1,095,237 identify vertices, 6,952,662 have an explicit unrepaired pair of secants, and 817 more fail the full multiplicity test. The 20,904 admissible kernels split according to the rank of their projections to the first three monomial coordinates. Rank zero gives 10,842 kernels, rank one gives 10,062, and rank two gives none. Rank zero makes the given parametrization a quadratic graph over the original input projection. Its exclusion is proved in ALL-AMBIENT-QUADRATIC-GRAPHS.md.
+
+For rank one, affine changes of the three input parameters act on kernels through their induced invertible linear change of monomial differences. Swaps of adjacent axes, a sign change, an elementary shear and translation by one basis vector generate this action. Exact orbits have sizes 936, 8,424 and 702, with representatives encoded as the row pairs (85,837), (982,513), (982,6831). The invariant admissible list and the generator action are verified by the classifier. The corresponding stabilizers have orders 324, 36 and 432, obtained a second way by testing all 303,264 affine input maps.
+
+The nine required physical anchors fall into three disjoint triples with equal sums. In their natural order B, the parts are (B₀,B₃,B₄), (B₂,B₆,B₇), (B₁,B₅,B₈). Every possible placement of the anchors among the quotient-image points must use such a partition. The fitter enumerates all disjoint equal-sum triple partitions, all six part orders, all six orders of each part and takes representatives under the verified parameter stabilizer. For each surviving anchor placement, affine rank must equal six. Required signed lines from the intersection condition and the supplied original joins can be checked in quotient coordinates. Extending an affine rank-six anchor map to an isomorphism of seven-spaces amounts to choosing the image of one further basis point outside the marked hyperplane, with 1,458 options. All these images are checked using the 109 original signed directions.
+
+| Mixed kernel | Anchor maps modulo symmetries | Incompatible required lines | Dependent anchors | Compatible rank-six placements | Ambient presentations | Pass anchor joins but fail another join |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| (85,837) | 7,188 | 5,988 | 696 | 504 | 734,832 | 30 |
+| (982,513) | 55,728 | 41,004 | 6,318 | 8,406 | 12,255,948 | 176 |
+| (982,6831) | 3,852 | 2,268 | 720 | 864 | 1,259,712 | 0 |
+
+All 14,250,492 listed ambient presentations fail a mandatory signed join. No exterior point test is needed. Consequently the 27-point nonvector plane of bare sample 323 has **no rank-seven polynomial parametrization of total degree at most two**, including parametrizations that are not graphs over the given parameter space.
+
+To reproduce, run `node STUDY/classify-aperiodic-rank-seven-quadratic-images.mjs kernels.json`. Run `node STUDY/fit-all-three-mixed-quadratic-shapes.mjs I 0 N result.json` with (I,N)=(0,7188),(1,55728),(2,3852). The complete ledgers are `aperiodic-rank-seven-quadratic-kernels.json` and `mixed-rank-seven-quadratic-shape-I.json`. STUDY denotes the directory of this note.
