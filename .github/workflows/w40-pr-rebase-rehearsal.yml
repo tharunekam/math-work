@@ -1,0 +1,131 @@
+name: Rehearse four existing kernel-accepted PRs on canonical main
+on:
+  push:
+    branches: [research/w40-pr-rebase-rehearsal-20261205]
+    paths: [.github/workflows/w40-pr-rebase-rehearsal.yml]
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/existing-five-original-sources-manifest.json
+          sparse-checkout-cone-mode: false
+      - name: Authenticate existing PR bytes and rehearse one-file integration without remote writes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, urllib.request, urllib.parse
+          from datetime import datetime, timezone
+          wd=pathlib.Path.cwd()
+          out=wd/'results'
+          manifest=json.loads((wd/'research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/existing-five-original-sources-manifest.json').read_text())
+          repo=wd/'canonical'
+          remote='https://github.com/lefttosolve2/open-math-agents.git'
+          def cmd(*args, check=True):
+              return subprocess.run(args, cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=check)
+          def git(*args):
+              return cmd('git',*args).stdout
+          def sha(b):
+              return hashlib.sha256(b).hexdigest()
+          def blob(b):
+              return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def read(ref,path):
+              p=cmd('git','show',ref+':'+path,check=False)
+              return p.stdout if p.returncode==0 else None
+          def api(url):
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'math-work-readonly-rehearsal','Accept':'application/json'})
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      raw=r.read()
+                      return {'http':r.status,'sha256':sha(raw),'data':json.loads(raw)}
+              except Exception as e:
+                  return {'error':str(e)}
+          subprocess.run(['git','clone','--depth=1','--filter=blob:none','--no-checkout','--single-branch','--branch','main',remote,str(repo)],check=True)
+          base=git('rev-parse','HEAD').decode().strip()
+          git('config','user.name','math-work local rehearsal')
+          git('config','user.email','rehearsal@invalid.example')
+          # Local checkout only; no remote mutation or publication.
+          git('checkout','--detach',base)
+          result={'base':base,'source_work_commit':os.environ['GITHUB_SHA'],'time':datetime.now(timezone.utc).isoformat(),'scope':'Existing PR source integration rehearsal only; no new official Lean verdict, ownership change, submission or upstream write.','records':[]}
+          for m in manifest['records']:
+              n=m['pr']
+              if n not in {177886,179310,179759,193210}: continue
+              row={'pr':n,'target':m['target'],'expected_head':m['head'],'original_verdict':m['original_verdict'],'polarity':m['polarity']}
+              result['records'].append(row)
+              try:
+                  headref='refs/rehearsal/pr-'+str(n)
+                  git('fetch','--depth=1','--filter=blob:none','origin','refs/pull/'+str(n)+'/head:'+headref)
+                  head=git('rev-parse',headref).decode().strip()
+                  row['observed_head']=head
+                  if head!=m['head']: raise ValueError('PR head changed; original receipt no longer binds the whole head')
+                  path=m['source_path']
+                  source=read(head,path)
+                  if source is None or len(source)!=m['source_bytes'] or sha(source)!=m['source_sha256'] or blob(source)!=m['source_blob']:
+                      raise ValueError('Original receipt source identity mismatch')
+                  row['authenticated_source_sha256']=sha(source)
+                  pre=read(base,m['prerequisite'])
+                  if pre is None or sha(pre)!=m['prerequisite_sha256']:
+                      raise ValueError('Canonical prerequisite has changed')
+                  if read(head,m['prerequisite'])!=pre: raise ValueError('PR prerequisite differs')
+                  row['prerequisite_sha256']=sha(pre)
+                  # Inspect all existing immediate reductions, not just a bounded R1..R5 list.
+                  allpaths=git('ls-tree','-r','--name-only',base,'proofs','reductions').decode().splitlines()
+                  reductions=[p for p in allpaths if re.fullmatch(r'reductions/'+re.escape(m['target'])+r'\.R\d+\.lean',p)]
+                  row['canonical_immediate_reductions']=reductions
+                  if path in allpaths:
+                      row['status']='canonical_path_present'
+                      row['canonical_source_sha256']=sha(read(base,path))
+                      continue
+                  if reductions:
+                      row['status']='hold_for_positive_reduction_closure_review'
+                      continue
+                  paths=[path]+['reductions/'+m['target']+'.R'+str(i)+'.lean' for i in range(1,21)]
+                  params=urllib.parse.urlencode({'view':'earliest','paths':','.join(paths),'by':'tharunekam'})
+                  row['pending']=api('https://www.lefttosolve.com/api/pending?'+params)
+                  row['signed']=api('https://www.lefttosolve.com/api/queue?'+urllib.parse.urlencode({'view':'earliest','paths':','.join(paths)}))
+                  row['site']=api('https://www.lefttosolve.com/api/problems/'+urllib.parse.quote(m['target']))
+                  # These results do not authorize filing; always retain originals and a local bundle.
+                  for f in ['tools/check.sh','tools/lint.py','tools/batch_check.sh','lean-toolchain','lake-manifest.json']:
+                      a,b=read(base,f),read(head,f)
+                      row.setdefault('trusted_inputs',{})[f]={'base':sha(a) if a is not None else None,'head':sha(b) if b is not None else None,'unchanged':a==b}
+                  name='rehearsal/pr-'+str(n)
+                  git('switch','-c',name,base)
+                  dst=repo/path
+                  dst.parent.mkdir(parents=True,exist_ok=True)
+                  dst.write_bytes(source)
+                  lint=cmd('python3','tools/lint.py',path,'data/catalog.json',check=False)
+                  (out/('pr-'+str(n)+'-lint.log')).write_bytes(lint.stdout+lint.stderr)
+                  row['lint_exit']=lint.returncode
+                  if lint.returncode!=0: raise ValueError('Current canonical lint rejected')
+                  git('add','--',path)
+                  git('commit','-m','Local rehearsal of existing PR #'+str(n))
+                  tip=git('rev-parse','HEAD').decode().strip()
+                  changed=git('diff','--name-status',base,tip).decode().splitlines()
+                  if changed!=['A\t'+path]: raise ValueError('Unexpected staged diff: '+repr(changed))
+                  if read(tip,path)!=source: raise ValueError('Staged bytes changed')
+                  bundle=out/('pr-'+str(n)+'.bundle')
+                  git('bundle','create',str(bundle),base+'..refs/heads/'+name)
+                  verify=cmd('git','bundle','verify',str(bundle))
+                  (out/('pr-'+str(n)+'-bundle-verify.log')).write_bytes(verify.stdout+verify.stderr)
+                  (out/('pr-'+str(n)+'.lean')).write_bytes(source)
+                  row.update({'status':'local_one_file_bundle_verified','local_tip':tip,'changed':changed,'bundle_sha256':sha(bundle.read_bytes()),'bundle_bytes':bundle.stat().st_size})
+              except Exception as e:
+                  row.update({'status':'blocked','reason':str(e)})
+              finally:
+                  git('checkout','--detach',base)
+                  (out/'rehearsal.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps({'base':base,'records':[{k:v for k,v in r.items() if k not in ('pending','signed','site')} for r in result['records']]},indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: existing-four-pr-rehearsal
+          path: results/
