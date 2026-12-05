@@ -1,0 +1,3 @@
+# Green17 red spacing
+
+A red chain with gaps at most 17 has consecutive two-block spans at most 33, four-block spans at most 65, eight-block spans at most 129, and sixteen-block spans at most 257. In each doubling, equality of neighboring maximal spans would give three reds in arithmetic progression. The first red is at most 16. After fifteen gaps (8+4+2+1), the next 17-cell window fits because its preceding red lies at most 260. The first seventeen chosen reds therefore lie at or before 273. In particular, a red at 274 or 275 gives at least eighteen reds. The proof uses exactly the registered progression hypotheses. This checkpoint is awaiting kernel verification. H4 remains open.
