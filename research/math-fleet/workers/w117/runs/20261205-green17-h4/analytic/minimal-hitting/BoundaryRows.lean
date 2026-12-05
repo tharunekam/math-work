@@ -1,14 +1,9 @@
+import RayShape
 import FirstRedRay
 import PrivateOriginal
 
 /-! Both outermost red sites in a minimal original coloring select a canonical arithmetic progression. -/
 namespace Green17Private
-
-def HasBoundaryRow (r : Nat → Bool) (p d : Nat) : Prop :=
-  p<17 ∧ 0<d ∧ d≤17 ∧ p%d+16*d<278 ∧ r p=true ∧
-    (∀ i : Nat, i<p → r i=false) ∧
-    (∃ k : Nat, k<17 ∧ p%d+k*d=p) ∧
-    ∀ j : Nat, j<17 → p%d+j*d≠p → r (p%d+j*d)=false
 
 theorem boundary_row (r : Nat → Bool) (hits : Hits r)
     (priv : ∀ i : Nat, i<278 → r i=true → PrivateRow r i) :

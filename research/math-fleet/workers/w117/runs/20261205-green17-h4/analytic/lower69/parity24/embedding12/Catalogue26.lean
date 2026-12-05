@@ -70,7 +70,7 @@ theorem thirteen_and_twenty_six (patterns : List (List Nat)) (cover : Covers pat
     apply (exclude p member).2 (reflect f) (reflect_model f m)
     apply mirror_pinned
     intro i room
-    simpa only [mirror_mem p i room] using shape i room
+    simpa only [mirror_mem p i room,half] using shape i room
   refine ⟨⟨ev,od⟩,?_⟩
   have counts := pair_count f 139
   change population f 278=population (half f 0) 139+population (half f 1) 139 at counts
