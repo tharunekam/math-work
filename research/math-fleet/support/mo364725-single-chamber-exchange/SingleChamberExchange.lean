@@ -29,7 +29,7 @@ theorem outside_column [Fintype R] [DecidableEq R] [Fintype C]
     (nonunit : ¬IsUnit B.det) : ∃ t : C, ¬∃ x, B.mulVec x=fun i => A i t := by
   classical
   by_contra none
-  push_neg at none
+  push Not at none
   choose col hcol using none
   let D : Matrix R C ℤ := fun i t => col t i
   have factor : B*D=A := by
@@ -50,8 +50,8 @@ theorem replacement_matrix [DecidableEq R] (A : Matrix R C ℤ)
   ext i l
   by_cases h : l=j
   · subst l
-    simp [Matrix.updateCol_apply]
-  · simp [Matrix.updateCol_apply,Function.update,h]
+    simp
+  · simp [Function.update,h]
 
 theorem injective_of_selected_unit [Fintype R] [DecidableEq R] (A : Matrix R C ℤ)
     (f : R → C) (unit : IsUnit (A.submatrix id f).det) : Function.Injective f := by
