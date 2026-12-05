@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "w28-auto-20261205t0124z-rank3",
-  "updated_at": "2026-12-05T01:31:00Z",
+  "updated_at": "2026-12-05T01:36:00Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -38,8 +38,8 @@
     "source_commit": "c32e39b85f00c3eed98f87dcbf876082c6b9728d",
     "official_checked": false,
     "merged": false,
-    "last_observed_utc": "2026-12-05T00:56:00Z",
-    "last_observed_status": "Open, unmerged, exact unchanged head 2ea73a535e788be127010bbda053f92f0182dd10; 0 review submissions observed."
+    "last_observed_utc": "2026-12-05T01:32:00Z",
+    "last_observed_status": "PR189032 open and unmerged, unchanged exact head 2ea73a535e788be127010bbda053f92f0182dd10; no new approvals or duplicate filing."
   },
   "next_action": "Follow the existing publisher and exact PR193436 without refiling. If an own earlier signed receipt exists, track it. If the third-party proof lands first, verify its actual canonical blob and let the ordinary shorter-proof comparator/recheck decide whether the preserved full proof is eligible. Record only an actual canonical landing of our exact bytes as our MERGED result. Continue the separately owned Erdős50 research; scouts have not admitted a fresh nonoverlapping root.",
   "claim_policy": "Current explicit user allocation uses next unused wNN branch, with exact target ownership separately fenced. Other workers' branches and active claims remain untouched.",
@@ -210,7 +210,8 @@
     "Thin third-exponent box at defect one: quotient-order fibre restriction and three-dimensional packing give O_{ℓ,r}(J^(5/3) C^(4/3) log²(2J)) for 1≤C≤J^(2/5); genuine weight is summable through c≤max(T,b)^(1/4−ε). Self-reviewed paper proof, independent review pending.",
     "Shortest modular relation first moment: ∑ log p/λ_p≪ W^(2/3) for any candidate set of mass W. This improves the thin-box count to O(J^(5/3) C^(11/9) log²(2J)) for C≤J^(6/13), and true-weight summability through third exponent 3/11−ε. Self-reviewed paper proof, independent review pending.",
     "Permutation corollary for fixed distinct primes 2,ℓ,r: the 3/11−ε summable thin sector may be any of the three positive exponents, using the other two in the modular-relation argument.",
-    "Uniform growing-support thin-box count at defect one: min(ℓ,r)≤2^36; uniform O(Λ³ J^(5/3) C^(11/9) log²J). With R=max(ℓ,r), u=min(T,b,c), M=max(T,b,c), true weight converges when R u^(11/9)≤M^(1/3−ε). Also R≤A M^β and gcd(T,b,c)≥M^δ with 3δ>1+β gives summability by the checked exponent-radical lemma. Paper proof, separate review pending."
+    "Uniform growing-support thin-box count at defect one: min(ℓ,r)≤2^36; uniform O(Λ³ J^(5/3) C^(11/9) log²J). With R=max(ℓ,r), u=min(T,b,c), M=max(T,b,c), true weight converges when R u^(11/9)≤M^(1/3−ε). Also R≤A M^β and gcd(T,b,c)≥M^δ with 3δ>1+β gives summability by the checked exponent-radical lemma. Paper proof, separate review pending.",
+    "Fixed-support arbitrary rank, growing positive defects: with M=max exponents and B*=product outside two chosen coordinates, actual raw weight 1/[k log²(2N/k)] is summable for B*≤M^γ and 1≤k≤exp(M^κ) when κ+14γ/9<1/3 (or any polynomial k with γ<3/14). Prefix argument explicitly deletes p|k; no squarefreeness assumption. Paper proof pending independent review."
   ],
   "pending_child": null,
   "continuation": {
@@ -220,7 +221,7 @@
     "separate_from_publisher": true,
     "no_foreground_overlap": true
   },
-  "latest_mathematical_frontier": "Defect one rank-three support: new absolute min-odd-base bound, uniform thin-box count and growing-support summability, plus complementary large-gcd sector. Balanced small-gcd triples and unrestricted growing support, other defects and all-real derivative remain open.",
+  "latest_mathematical_frontier": "Defect one rank-three support: new absolute min-odd-base bound, uniform thin-box count and growing-support summability, plus complementary large-gcd sector. Balanced small-gcd triples and unrestricted growing support, other defects and all-real derivative remain open. General fixed positive defects and fixed support of arbitrary rank now have thin-product weighted summability even for stretched-exponentially growing k under the stated κ+14γ/9<1/3 condition.",
   "parallel_targets": {
     "mo-259626": {
       "run_id": "w28-mo259626-20261204t1905z",
@@ -261,13 +262,13 @@
       "publication_stage": "priority_reconciliation",
       "third_party_root_pr": "https://github.com/lefttosolve2/open-math-agents/pull/193436",
       "last_observation": {
-        "at": "2026-12-05T00:56:00Z",
-        "canonical_commit": "b83c04dbd7b03b4f133eb3b1020e121088809ff2",
-        "full_root_read": "HTTP404",
+        "at": "2026-12-05T01:32:00Z",
+        "canonical_commit": "0f8d88b163324be5b3cb71f29c37ae8c4335047d",
+        "full_root_read": "HTTP429; provider restriction respected, no retry",
         "exact_worker_bytes_observed": false,
-        "foreign_pr193436": "open",
+        "foreign_pr193436": "open; unchanged head a53e50e32e45a0132ef6d2d822d536f65d0b6b08",
         "own_signed_receipt_verified": false,
-        "path": "research/math-fleet/workers/w28/runs/20261205T0055Z-quotient-incidence/publication-observation.json"
+        "path": "research/math-fleet/workers/w28/runs/20261205T0124Z-rank3/publication-observation.json"
       }
     }
   },
@@ -308,11 +309,15 @@
   "pending_quotient_exponent_count": null,
   "research_handoff": null,
   "pending_two_odd_base_obstruction": {
-    "status": "request_submitted_unchecked",
+    "status": "running",
     "declaration": "MathFleet.W28.two_odd_base_obstruction",
     "source_sha256": "050d05719e65d0b9fa1c506cb4f49f00bd74b64edeb98ecd4d8f59a147571d89",
     "goal_sha256": "f41995f73a96bb1b36d85ed662b76ffee2f63da60aed052177b3325a5a4c3d89",
     "path": "research/math-fleet/workers/w28/runs/20261205T0124Z-rank3/TwoOddBaseObstruction.lean",
-    "scope": "finite Euler-product loss and numerical bound from explicit hypotheses only"
+    "scope": "finite Euler-product loss and numerical bound from explicit hypotheses only",
+    "run_id": 47461930525,
+    "job_id": 145489312609,
+    "source_commit": "2d46ec6150dc11f1b1a2f6778c36d86af1940bb2",
+    "last_observed": "Pinned compiler, immutable source/goal readback and isolation preflight passed; Mathlib restore/build in progress, no Lean verdict yet."
   }
 }
