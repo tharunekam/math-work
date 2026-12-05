@@ -36,7 +36,8 @@ def load_archives(work):
             url = f"https://api.github.com/repos/tharunekam/math-work/actions/artifacts/{identifier}/zip"
             auth = os.environ.get("GITHUB_TOKEN")
             if auth:
-                request = urllib.request.Request(url, headers={"Authorization": "Bearer " + auth})
+                request = urllib.request.Request(url)
+                request.add_unredirected_header("Authorization", "Bearer " + auth)
             else:
                 url = f"https://nightly.link/tharunekam/math-work/actions/artifacts/{identifier}.zip"
                 request = urllib.request.Request(url, headers={"User-Agent": "math-fleet-audit"})
@@ -191,7 +192,7 @@ def main():
                     differences.append([root, "baseline_proofs_missing", baseline[root]])
                 continue
             mode, child = dirs[kind]
-            if mode != "40000":
+            if int(mode, 8) != 0o40000:
                 non_directories.append([root, kind, mode, child])
                 continue
             if kind == "proofs" and baseline[root] != child:
