@@ -152,6 +152,7 @@ theorem boundary_coordinates {K : Family m} (hK : IsComplex K) (q : ℕ)
   have hm : (t.val.erase v)ᶜ ∉ augmented K := by
     rw [compl_erase]
     exact fun h => t.property.2 (aug_down hK h (Finset.subset_insert _ _))
+  rw [compl_erase] at hc hm
   simp [mirror,extendGrade,extendDual,hc,hm,signedRestriction]
 
 /-- Differential on the actual module quotient. The representative formula
