@@ -5,7 +5,7 @@ namespace FleetHelpers.LargeCliqueLimit
 open Filter FleetHelpers.Erdos712 FleetHelpers.DeficitLimit
 open scoped Topology
 
-def sidorenkoValue (r k : ℕ) : ℝ :=
+noncomputable def sidorenkoValue (r k : ℕ) : ℝ :=
   1-(((r-1 : ℕ) : ℝ)/((k-1 : ℕ) : ℝ))^(r-1)
 
 def scaleTop (r : ℕ) : ℝ := ((r-1 : ℕ) : ℝ)^(r-1)
@@ -25,7 +25,10 @@ theorem scale_le_top {r k : ℕ} (hr : 2 ≤ r) (hk : r ≤ k) :
 
 theorem constant_le_point {r k : ℕ} (hr : 2 ≤ r) (hk : r ≤ k) :
     normalizedConstant r (density r) ≤ normalizedDeficit r (density r) k := by
-  apply csInf_le _ ⟨k,max_le (hr.trans hk) hk,rfl⟩
+  let S := (normalizedDeficit r (density r)) '' Set.Ici (max 2 r)
+  change sInf S ≤ normalizedDeficit r (density r) k
+  have point : normalizedDeficit r (density r) k ∈ S := ⟨k,max_le (hr.trans hk) hk,rfl⟩
+  apply csInf_le _ point
   refine ⟨0,?_⟩
   rintro x ⟨j,hj,rfl⟩
   have hj' : r ≤ j := (le_max_right 2 r).trans hj
@@ -47,7 +50,10 @@ theorem constant_eq_top_iff (r : ℕ) (hr : 2 ≤ r) :
     linarith
   · intro h
     apply le_antisymm (constant_le_point hr (le_refl r) |>.trans (scale_le_top hr (le_refl r)))
-    apply le_csInf ⟨_,⟨r,max_le hr le_rfl,rfl⟩⟩
+    let S := (normalizedDeficit r (density r)) '' Set.Ici (max 2 r)
+    change scaleTop r ≤ sInf S
+    have point : normalizedDeficit r (density r) r ∈ S := ⟨r,max_le hr le_rfl,rfl⟩
+    apply le_csInf (show S.Nonempty from ⟨_,point⟩)
     rintro x ⟨k,hk,rfl⟩
     have hkr := (le_max_right 2 r).trans hk
     change scaleTop r ≤ _*(1-density r k)

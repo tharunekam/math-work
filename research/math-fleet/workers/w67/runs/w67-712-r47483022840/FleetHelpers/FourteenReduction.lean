@@ -51,9 +51,6 @@ theorem nine_maximizing_deletions (h13 : Hypergraph.cliqueExtremalNumber 13 3 4 
   have bits : (univ.filter (fun v : Fin 14 => ¬d v = 174)).card =
       ∑ v : Fin 14, (if d v ≠ 174 then 1 else 0) := by
     rw [card_filter]
-    apply sum_congr rfl
-    intro i _
-    by_cases h : d i = 174 <;> simp [h]
   rw [bits] at split
   simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at all
   simp only [card_univ,Fintype.card_fin] at split

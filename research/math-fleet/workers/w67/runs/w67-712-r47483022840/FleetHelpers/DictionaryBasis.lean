@@ -31,7 +31,8 @@ theorem triple_card (n : Nat) {t : List Nat} (ht : t ∈ triples n) : (asEdge n 
     ext v
     simp [asEdge,x,y,z,Fin.ext_iff]
   have xy : x ≠ y := Fin.ne_of_lt qab
-  have xz : x ≠ z := Fin.ne_of_lt (lt_trans qab qbc)
+  have qac : a < c := Nat.lt_trans qab qbc
+  have xz : x ≠ z := Fin.ne_of_lt qac
   have yz : y ≠ z := Fin.ne_of_lt qbc
   simp [e,xy,xz,yz]
 
