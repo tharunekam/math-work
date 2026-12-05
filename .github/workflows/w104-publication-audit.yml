@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w104-publication-audit.yml'
       - 'research/math-fleet/workers/w104/runs/publication-audit/fresh.py'
       - 'research/math-fleet/workers/w104/runs/publication-audit/scope.json'
+      - 'research/math-fleet/workers/w104/runs/publication-audit/read_ledger.py'
 permissions:
   contents: read
   pull-requests: read
@@ -19,8 +20,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python research/math-fleet/workers/w104/runs/publication-audit/fresh.py "$RUNNER_TEMP/fresh.json"
+      - name: Verify signed public receipt chain for all destinations
+        if: ${{ !cancelled() }}
+        run: python research/math-fleet/workers/w104/runs/publication-audit/read_ledger.py "$RUNNER_TEMP/ledger.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
         with:
           name: w104-publication-priority-snapshot
-          path: ${{ runner.temp }}/fresh.json
+          path: |
+            ${{ runner.temp }}/fresh.json
+            ${{ runner.temp }}/ledger.json
           if-no-files-found: error

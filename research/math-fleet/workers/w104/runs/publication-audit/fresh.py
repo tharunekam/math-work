@@ -98,7 +98,7 @@ def main(output):
                 hit = hits.get(target) or hits.get(Path(target).stem) or hits.get(Path(target).stem.lower())
                 if hit:
                     priority_by_path[target][service] = hit
-        numbers = set(cfg["known_prs"].values())
+        numbers = set(cfg["known_prs"].values()) | set(cfg.get("extra_prs", []))
         prior = dict(pool.map(checked_pr, sorted(numbers)))
     for row in records:
         p = row["path"]
