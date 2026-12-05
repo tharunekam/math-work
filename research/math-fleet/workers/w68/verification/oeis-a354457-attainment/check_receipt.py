@@ -93,8 +93,14 @@ def main():
 
     text = (out / "Review.stdout").read_text()
     allowed = {"Classical.choice", "Quot.sound", "propext"}
-    declarations = ["A354457Attainment.factorial_square_witness", "W68.A354457.commonMinimum_attained",
-                    "W68.A354457.squareMinimum_attained", "A354457Attainment.source_minima"]
+    declarations = [
+        "A354457Attainment.factorial_square_witness",
+        "W68.A354457.commonMinimum_attained",
+        "W68.A354457.squareMinimum_attained",
+        "A354457Attainment.source_minima",
+        "A354457Attainment.least_square_product",
+        "A354457Attainment.original_sqrt_formula",
+    ]
     reports = {}
     for declaration in declarations:
         prefix = re.escape("'" + declaration + "'")
