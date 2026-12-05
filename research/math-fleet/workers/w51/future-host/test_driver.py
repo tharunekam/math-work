@@ -20,7 +20,10 @@ spec.loader.exec_module(d)
 source = Path(sys.argv[1]).read_bytes()
 assert d.git_blob(source) == d.PLANNER
 assert d.LEGACY == ("math-fleet-control", "research/math-fleet/CONTROL.json")
-assert hashlib.sha256((base / "driver.py").read_bytes()).hexdigest() in (base / "w51-successor-proposal.yml").read_text()
+workflow = base / "w51-successor-proposal.yml"
+if not workflow.is_file():
+    workflow = base.parents[4] / ".github/workflows/w51-successor-proposal.yml"
+assert hashlib.sha256((base / "driver.py").read_bytes()).hexdigest() in workflow.read_text()
 now = dt.datetime(2026, 12, 4, 22, 2, 11, tzinfo=dt.UTC)
 run = "w51-rule30-20261204t220000z"
 past = "2026-12-04T21:59:59Z"

@@ -41,7 +41,7 @@ jobs:
           raw = base64.b64decode("".join(item["content"].splitlines()), validate=True)
           if item["path"] != path or item["type"] != "file" or item["encoding"] != "base64" or item["size"] != len(raw):
               raise ValueError("unexpected driver file")
-          if hashlib.sha256(raw).hexdigest() != "f68275a3e5af2ed8b97900c8fe6a40101fc3ecd9c495e052df011d558c0af33d":
+          if hashlib.sha256(raw).hexdigest() != "8c8468336ddc37f851242e2d3bcc16fc4f06922e9982fc84cdf6cf3e3a293f5f":
               raise ValueError("unreviewed driver bytes")
           local = pathlib.Path(os.environ["RUNNER_TEMP"]) / "future-host-driver.py"
           local.write_bytes(raw)

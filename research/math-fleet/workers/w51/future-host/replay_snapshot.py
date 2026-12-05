@@ -14,7 +14,7 @@ import driver
 
 HERE = Path(__file__).resolve().parent
 PINNED = {
-    'main': ('34bba808fbd0fd4567ea5ea0ce0eb52ee41f2a03', 'agent_claims.py', driver.PLANNER),
+    'main': ('772588e6bb6f4273ec01d0a078da31c474e5f66a', 'agent_claims.py', driver.PLANNER),
     'agent-operations': ('ec2e2f0d8d6db0b4d63d2cccae4795b2f1a227bb', 'operations.json',
                          '225373793ba373666aef2e07bf49fcd242babf6e'),
     'math-fleet-control': ('4d3fa7f9c897584c3ac9f2881cc9dbce1e34584b', 'legacy.json',

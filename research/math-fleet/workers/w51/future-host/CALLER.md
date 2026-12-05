@@ -4,7 +4,7 @@ This host produces original-planner claim, heartbeat and release proposals for `
 
 ## Install on the worker branch
 
-On `tharunekam/math-work:research/math-fleet/w51`, install the workflow at `.github/workflows/w51-successor-proposal.yml` and install `driver.py`, `decode-log.js` and this file under `research/math-fleet/workers/w51/future-host/`. The workflow pins the driver by SHA-256. The original planner at `main:tools/agent_claims.py` must match Git blob `64238cfd456f6017c3e78dbf0747b44ac0cb435d` and SHA-256 `9afc5a4da293ce4d7ab1b859d05991da5ae164ac2262a898f2a2242767d0d03c`. It runs with an empty environment.
+On `tharunekam/math-work:research/math-fleet/w51`, install the workflow at `.github/workflows/w51-successor-proposal.yml` and install `driver.py`, `decode-log.js` and this file under `research/math-fleet/workers/w51/future-host/`. The workflow pins the driver by SHA-256. The original planner at `main:tools/agent_claims.py` must match Git blob `03eace2012e8420453fafd4702a0f93d5927b545` and SHA-256 `80065edcec4a1d7be984cb153f95ee74e5788d82ae2aa03cc7b5abdf0519df3f`. It runs with an empty environment.
 
 ## Request a proposal
 
@@ -53,4 +53,4 @@ Read back the committed control and exact task, owner, generation, expiry and ch
 
 ## Validation
 
-The local preflight passed 66 cases. The independent snapshot replay recovered 120,033 bytes across 79 frames for an original historical W51 heartbeat and rejected four damaged frames. No replay was applied. `offline-preflight.json` and `snapshot-replay.json` record the tests. For reproduction, save the exact original planner and registry files at the immutable refs and filenames specified in `replay_snapshot.py`. Run `python test_driver.py <planner-file>` and `python replay_snapshot.py <snapshot-directory>`. Record the real hosted request commit, Actions run and job, receipt and readback when the caller invokes the host.
+The local preflight passed 66 cases. The independent snapshot replay recovered 120,072 bytes across 79 frames for an original historical W51 heartbeat and rejected four damaged frames. No replay was applied. `offline-preflight.json` and `snapshot-replay.json` record the tests. For reproduction, save the exact original planner and registry files at the immutable refs and filenames specified in `replay_snapshot.py`. Run `python test_driver.py <planner-file>` and `python replay_snapshot.py <snapshot-directory>`. Record the real hosted request commit, Actions run and job, receipt and readback when the caller invokes the host.
