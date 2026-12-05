@@ -87,7 +87,7 @@ def main():
         record = {"sha256": hashes[file], "compile": cmp, "passed": False}
         if cmp["exit"] == 0:
             audit_path = audits / (module + "Audit.lean")
-            audit_path.write_text(f"import {module}\n\nset_option pp.width 1000\n\n/-! # Axiom audit -/\n\n" +
+            audit_path.write_text(f"import {module}\n\n/-! # Axiom audit -/\n\n" +
                                   "".join(f"#print axioms _root_.{n}\n" for n in manifest[file]))
             audit = command(env_cmd + [str(audit_path)])
             record.update(audit=audit, passed=not cmp["output"].strip() and clean_audit(manifest[file], audit))
