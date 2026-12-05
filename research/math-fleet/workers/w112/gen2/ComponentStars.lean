@@ -1,4 +1,4 @@
-import StoppingComponents
+import StoppingIncidence
 
 /-! Quantitative localization when lower faces of a deficient component are absent. -/
 namespace W112.ComponentStars
@@ -81,5 +81,86 @@ theorem cost_of_absent_lower {m n p : ℕ} {Y C : Family m}
     (fun eq => ur (eq ▸ ua)) (fun eq => vr (eq ▸ vb)) ab oldStar
     (starSub a _ da ax (oldStar (Finset.mem_image.mpr ⟨u,hu,rfl⟩)) asub)
     (starSub b _ db bx (oldStar (Finset.mem_image.mpr ⟨v,hv,rfl⟩)) bsub)
+
+
+/-- Every nonempty isolated deficient component of a maximal extension has
+at least 3(m-p) members, with no completeness requirement below p. -/
+theorem cost_of_isolated {m n p : ℕ} {Y C : Family m}
+    (hp : 2≤p) (pn : p≤n) (room : 2≤m-p) (hY : IsComplex Y)
+    (hd : HasDim Y n) (ha : Acyclic Y) (vertices : ∀ v : Fin m,{v}∈Y)
+    (maximal : ∀ Z : Family m,Y ⊂ Z → IsComplex Z → HasDim Z n → Acyclic Z → False)
+    (isol : W112.StoppingComponents.Isolated C Y p) (occupied : C.Nonempty) :
+    3*(m-p) ≤ C.card := by
+  classical
+  by_cases localBoundary : ∀ e∈C, ∀ s : Face m, s ⊆ e → s.card=p-1 → s∈Y
+  · obtain ⟨e,he⟩ := occupied
+    obtain ⟨T,dt,odd⟩ := W112.StoppingIncidence.odd_at_face hp ha (localBoundary e he) isol.1 he
+    have degrees (s : Face m) (hs : s∈C) : s.card=p := (Finset.mem_filter.mp (isol.1 hs)).2.1
+    have shift : p-1+1=p := by omega
+    have allstop : Stopping (missing Y p) := by
+      have st := missing_stops (d:=p-1) hY hd ha (by omega) maximal
+      rwa [shift] at st
+    have stop : Stopping C := by
+      intro t ht j off
+      obtain ⟨q,hq,jq,qs⟩ := allstop t (isol.1 ht) j off
+      have cap := Finset.card_le_card (Finset.union_subset (Finset.subset_insert j t) qs)
+      rw [Finset.card_insert_of_notMem off,degrees t ht] at cap
+      exact ⟨q,isol.2 t ht q hq cap,jq,qs⟩
+    have noStar (r : Face m) (dr : r.card=p-1) :
+        ∃ v : Fin m,v∉r ∧ insert v r∉C := by
+      by_contra! full
+      have outside : 0<rᶜ.card := by rw [Finset.card_compl,Fintype.card_fin,dr];omega
+      obtain ⟨u,hu⟩ := Finset.card_pos.mp outside
+      have ur := Finset.mem_compl.mp hu
+      have facets := localBoundary (insert u r) (full u ur)
+      obtain ⟨v,vr,old⟩ := W112.StoppingComponents.local_filler (d:=p-1) (by omega)
+        ha dr ur facets
+      exact (Finset.mem_filter.mp (isol.1 (full v vr))).2.2 old
+    exact (W112.StoppingIncidence.cost_without_star hp room degrees noStar stop dt odd).1
+  · push_neg at localBoundary
+    obtain ⟨e,he,r,re,dr,absent⟩ := localBoundary
+    have p3 : 3≤p := by
+      by_contra! small
+      obtain ⟨v,eq⟩ := Finset.card_eq_one.mp (show r.card=1 by omega)
+      exact absent (eq ▸ vertices v)
+    exact cost_of_absent_lower p3 pn room hY hd ha maximal isol he re dr absent
+
+/-- On the initial mesh one may have arbitrarily many missing faces. It is
+enough that each target-layer component separately has fewer than 3(m-p)
+members. This applies to either hard reduction and the registered root. -/
+theorem extend_layer_of_three_density_components {m n p : ℕ} {X : Family m}
+    (hp : 2≤p) (pn : p≤n) (room : 2≤m-p) (hX : IsComplex X) (hd : HasDim X n)
+    (ha : Acyclic X) (vertices : ∀ v : Fin m,{v}∈X)
+    (small : ∀e∈missing X p, ∃C : Family m, e∈C ∧ W112.StoppingComponents.Isolated C X p ∧
+      C.card<3*(m-p)) :
+    ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ e : Face m, e.card=p → e∈Y := by
+  classical
+  let F := Finset.univ.filter (fun Y : Family m => X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y)
+  have start : X∈F := Finset.mem_filter.mpr ⟨Finset.mem_univ _,Finset.Subset.rfl,hX,hd,ha⟩
+  obtain ⟨Y,hy,best⟩ := Finset.exists_max_image F Finset.card ⟨X,start⟩
+  obtain ⟨grow,hY,dy,ay⟩ := (Finset.mem_filter.mp hy).2
+  have maximal (Z : Family m) (strict : Y ⊂ Z) (cz : IsComplex Z) (dz : HasDim Z n) (az : Acyclic Z) : False := by
+    have hz : Z∈F := Finset.mem_filter.mpr ⟨Finset.mem_univ _,grow.trans (Finset.ssubset_iff_subset_ne.mp strict).1,cz,dz,az⟩
+    exact (not_le_of_gt (Finset.card_lt_card strict)) (best Z hz)
+  refine ⟨Y,grow,hY,dy,ay,?_⟩
+  intro e de
+  by_contra miss
+  have current : e∈missing Y p := Finset.mem_filter.mpr ⟨Finset.mem_univ _,de,miss⟩
+  have inc : missing Y p ⊆ missing X p := by
+    intro t ht
+    obtain ⟨dt,out⟩ := (Finset.mem_filter.mp ht).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,dt,fun h => out (grow h)⟩
+  obtain ⟨C,ec,closed,few⟩ := small e (inc current)
+  let D := C ∩ missing Y p
+  have keep : W112.StoppingComponents.Isolated D Y p := by
+    refine ⟨Finset.inter_subset_right,?_⟩
+    intro f hf q hq near
+    exact Finset.mem_inter.mpr ⟨closed.2 f (Finset.mem_inter.mp hf).1 q (inc hq) near,hq⟩
+  have bound := cost_of_isolated hp pn room hY dy ay (fun v => grow (vertices v)) maximal keep
+    ⟨e,Finset.mem_inter.mpr ⟨ec,current⟩⟩
+  have cap : D.card≤C.card := Finset.card_le_card Finset.inter_subset_left
+  omega
+
 
 end W112.ComponentStars
