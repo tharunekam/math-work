@@ -1,0 +1,98 @@
+name: W10 MO511399 auxiliary proofs
+
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - .github/workflows/w10-mo511399-dec05.yml
+      - research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/formal/Witness.lean
+      - research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/formal/Shape.lean
+      - research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/formal/S_mo_511399.lean
+      - research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/formal/verify.py
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      PACKET: research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/formal
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Create output directory
+        run: |
+          mkdir results
+          echo "$GITHUB_SHA" > results/research-commit.txt
+          date -u +%FT%TZ > results/start-utc.txt
+
+      - name: Check out the triggering research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/formal/
+
+      - name: Read the previously verified elan bootstrap
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9d5189ed44b9f253aad8357b15bcaef7de1d9dfe
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+
+      - name: Check out the canonical catalogue's FormalConjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Bind the compiler and every dependency revision
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          sha256sum --check <<EOF
+          a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  runtime/$INSTALLER
+          c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json
+          EOF
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          sh "runtime/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          while read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+
+      - name: Compile the canonical definitions and check the auxiliary proofs
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(sha256sum "evidence/$PACKET/S_mo_511399.lean" | cut -d' ' -f1)" = d2bb588fb8efda4ca7580b994e5b442f138c1f00d8a5ce138fbb93ba2cea3b09
+          mkdir -p formal/OMAStatements formal/.lake/build/lib/lean/OMAStatements
+          cp "evidence/$PACKET/S_mo_511399.lean" formal/OMAStatements/S_mo_511399.lean
+          (cd formal && lake env lean -o .lake/build/lib/lean/OMAStatements/S_mo_511399.olean OMAStatements/S_mo_511399.lean) 2>&1 | tee results/canonical-import.log
+          python3 -I "evidence/$PACKET/verify.py" "$PWD/formal" "$PWD/results"
+
+      - name: Retain compiler output and run binding
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w10-mo511399-aux-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

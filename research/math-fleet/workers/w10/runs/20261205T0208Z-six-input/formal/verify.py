@@ -1,0 +1,41 @@
+"""Compile each source at the pinned catalogue toolchain and audit its printed axioms."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ALLOWED = {'propext', 'Quot.sound', 'Classical.choice'}
+DECLS = {'Witness.lean': 'MO511399.Witness.six', 'Shape.lean': 'MO511399.Shape.noThreeSquares'}
+
+def main():
+    project, out = map(Path, sys.argv[1:])
+    results = []
+    for filename, decl in DECLS.items():
+        src = Path(__file__).with_name(filename).read_bytes()
+        dest = project / filename
+        dest.write_bytes(src)
+        cmd = ['lake', 'env', 'lean', str(dest)]
+        ran = subprocess.run(cmd, cwd=project, capture_output=True, timeout=900)
+        log = ran.stdout + ran.stderr
+        (out / (filename + '.log')).write_bytes(log)
+        print(log.decode(), flush=True)
+        pat = r"^'" + re.escape(decl) + r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])\s*$"
+        matches = re.findall(pat, log.decode(), re.M)
+        axes = [a.strip() for a in matches[0].split(',') if a.strip()] if len(matches) == 1 else None
+        passed = ran.returncode == 0 and axes is not None and set(axes) <= ALLOWED
+        results.append({'source': filename, 'source_sha256': hashlib.sha256(src).hexdigest(),
+                        'command': cmd, 'exit_code': ran.returncode, 'axioms': axes,
+                        'stdout_stderr_sha256': hashlib.sha256(log).hexdigest(), 'passed': passed})
+    receipt = dict(research_commit=os.environ['GITHUB_SHA'], run=os.environ['GITHUB_RUN_ID'],
+                   lean=(out/'lean-version.txt').read_text().strip(),
+                   scope='MO511399 finite shape exclusion and six-witness sufficiency; root open',
+                   files=results, passed=all(r['passed'] for r in results))
+    (out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
+    print('MO511399_AUX_RECEIPT', json.dumps(receipt), flush=True)
+    return 0 if receipt['passed'] else 1
+
+if __name__ == '__main__':
+    raise SystemExit(main())
