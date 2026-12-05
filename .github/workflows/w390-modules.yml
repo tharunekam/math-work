@@ -65,6 +65,8 @@ jobs:
             test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
           done < ../results/packages.tsv
       - name: Compile the registered research modules and inspect their axioms
+        id: original
+        continue-on-error: true
         working-directory: formal
         run: |
           set -euo pipefail
@@ -81,3 +83,60 @@ jobs:
             results/packages.tsv
           if-no-files-found: error
           retention-days: 14
+      - name: Recheck a changed proof revision on the pinned runner
+        id: repair1
+        if: steps.original.outcome == 'failure' && hashFiles('results/check/helper-receipt.json') != ''
+        working-directory: formal
+        env:
+          PREVIOUS_REVISION: ${{ github.sha }}
+        run: python3 -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-1
+      - name: Upload the revision-specific kernel report
+        if: steps.repair1.outputs.checked == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-repair-${{ steps.repair1.outputs.revision }}-1-${{ github.run_attempt }}
+          path: |
+            results/repair-1/helper-receipt.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Recheck a changed proof revision on the pinned runner
+        id: repair2
+        if: steps.repair1.outputs.passed == 'false'
+        working-directory: formal
+        env:
+          PREVIOUS_REVISION: ${{ steps.repair1.outputs.revision }}
+        run: python3 -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-2
+      - name: Upload the revision-specific kernel report
+        if: steps.repair2.outputs.checked == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-repair-${{ steps.repair2.outputs.revision }}-2-${{ github.run_attempt }}
+          path: |
+            results/repair-2/helper-receipt.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Recheck a changed proof revision on the pinned runner
+        id: repair3
+        if: steps.repair2.outputs.passed == 'false'
+        working-directory: formal
+        env:
+          PREVIOUS_REVISION: ${{ steps.repair2.outputs.revision }}
+        run: python3 -I "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-3
+      - name: Upload the revision-specific kernel report
+        if: steps.repair3.outputs.checked == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-repair-${{ steps.repair3.outputs.revision }}-3-${{ github.run_attempt }}
+          path: |
+            results/repair-3/helper-receipt.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve the result for the triggering revision
+        if: always() && steps.original.outcome == 'failure'
+        run: exit 1
