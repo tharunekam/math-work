@@ -1,6 +1,6 @@
 # Strict positivity of every cumulant for every rectangular three-matching
 
-Let C be the minimum total cost of three independent-edge matches in an m-by-n bipartite graph. Each of its mn edge costs is independent and rate-one exponential, and m,n≥3. Every cumulant of C is strictly positive, at every integer order. It suffices to prove this for Y=(mn/3)C, since ordinary rescaling by a positive constant preserves cumulant signs.
+Let C be the minimum total cost of three pairwise vertex-disjoint edges in the complete bipartite graph with sides of sizes m and n. Each of its mn edge costs is independent and rate-one exponential, and m,n≥3. Every cumulant of C is strictly positive, at every integer order. It suffices to prove this for Y=(mn/3)C, since ordinary rescaling by a positive constant preserves cumulant signs.
 
 The proof sharpens Wästlund’s comparison with Janson’s cubic when m,n≥4, then uses the exact unit poles when a side equals three. Wästlund’s Conjecture 10 asks for positivity at all ranks. His Proposition 15 established rank-three zero-freeness. The result here establishes the rank-three cumulant assertion. [Original article, §4.2–4.3](https://arxiv.org/html/2602.07563v1)
 
