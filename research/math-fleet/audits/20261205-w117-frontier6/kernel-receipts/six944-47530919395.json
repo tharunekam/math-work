@@ -1,0 +1,34 @@
+{
+  "run": 47530919395,
+  "job": 145707683626,
+  "source": "b48e598232fd229d7ea292c27e1d6bbc89405c09",
+  "artifact": {
+    "id": 15939867773,
+    "name": "W117-original-six-red-and-historical-944",
+    "size_in_bytes": 1822,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15939867773",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15939867773/zip",
+    "expired": false,
+    "created_at": "2026-12-05T15:47:41Z",
+    "expires_at": "2027-03-05T14:30:35Z",
+    "updated_at": "2026-12-05T15:47:41Z",
+    "digest": "sha256:da557866b721cf079c88c04a08595139c5c691c09e52c3b3a7325d6a90aaac27",
+    "workflow_run": {
+      "id": 47530919395,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/aux-w117-frontier6",
+      "head_sha": "b48e598232fd229d7ea292c27e1d6bbc89405c09"
+    }
+  },
+  "exact_log": [
+    "2026-12-05T15:46:32.6322720Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-05T15:46:32.6366297Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-05T15:47:39.1989285Z Lean PureCut",
+    "2026-12-05T15:47:40.7161400Z Traceback (most recent call last):",
+    "2026-12-05T15:47:40.7165895Z RuntimeError: ('PureCut', 0, 'PureCut.lean:194:22: warning: exponent 276 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\\n')",
+    "2026-12-05T15:47:40.7303991Z ##[error]Process completed with exit code 1."
+  ],
+  "diagnosis": "PureCut source elaborated with exit zero and reported a large-Nat reduction threshold warning at 276. The wrapper then rejected the warning and did not reach the case source.",
+  "change": "Use the pinned Lean CLI semantic option -Dexponentiation.threshold=512, preserving source blobs and strict warning/error/axiom detection."
+}

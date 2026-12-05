@@ -105,7 +105,7 @@ assert formal_rev=='9097e2f90e66d2f6244209cb1c07f7120d17ec53' and mathlib_rev=='
 
 observed={};results=[]
 for n in mods:
- c=['lean','-j1','-s','65536','-o',n+'.olean',n+'.lean'];print('Ordinary Lean',n,flush=True)
+ c=['lean','-Dexponentiation.threshold=512','-j1','-s','65536','-o',n+'.olean',n+'.lean'];print('Ordinary Lean',n,flush=True)
  timing=out/(n+'.time');proc=subprocess.run(['/usr/bin/time','-f','%e %M %x','-o',str(timing),*c],cwd=formal,env=env,capture_output=True,text=True)
  log=proc.stdout+proc.stderr;(out/(n+'.log')).write_text(log)
  rec=dict(module=n,command=c,exit=proc.returncode,time=timing.read_text().strip(),stdout=log)

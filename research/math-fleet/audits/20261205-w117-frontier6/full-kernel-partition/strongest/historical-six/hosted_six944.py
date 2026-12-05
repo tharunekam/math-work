@@ -28,7 +28,7 @@ mathlib_rev=subprocess.check_output(['git','rev-parse','HEAD'],cwd=formal/'.lake
 assert formal_rev=='9097e2f90e66d2f6244209cb1c07f7120d17ec53' and mathlib_rev=='0df444a360eaa60ab8c11dca51a86af692955474'
 observed={};results=[]
 for n in mods:
- command=['lean','-j1','-o',n+'.olean',n+'.lean'];print('Lean '+n,flush=True)
+ command=['lean','-Dexponentiation.threshold=512','-j1','-o',n+'.olean',n+'.lean'];print('Lean '+n,flush=True)
  t=out/(n+'.time');p=subprocess.run(['/usr/bin/time','-f','%e %M %x','-o',str(t),*command],cwd=formal,env=env,capture_output=True,text=True)
  text=p.stdout+p.stderr;(out/(n+'.log')).write_text(text)
  rec=dict(module=n,command=command,exit=p.returncode,time=t.read_text().strip(),stdout=text)

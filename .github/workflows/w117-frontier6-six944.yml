@@ -38,7 +38,7 @@ jobs:
           lean --version | tee ../lean-version.txt
           grep -F '4.33.1' ../lean-version.txt
           lake exe cache get Mathlib.Tactic
-      - name: Check 2479 six-red cuts, the exact source-CNF theorem and the historical terminal
+      - name: Check 2479 six-red cuts with the exact 278-cell numeral threshold, the exact source-CNF theorem and the historical terminal
         run: |
           set -euo pipefail
           root=evidence/research/math-fleet/audits/20261205-w117-frontier6
