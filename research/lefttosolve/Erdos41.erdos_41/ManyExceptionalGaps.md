@@ -48,4 +48,4 @@ Choosing `p` fixed also gives `O_(d,K,p)(log(2+V))` exceptional exponents throug
 
 ## Verification status
 
-This note contains a finite paper proof. Earlier kernel-checked lemmas establish triple-counting lower bounds and sorted signed-value injectivity. The local long-stretch construction, the simultaneous packing over all stretches, and the inverse-count conclusion are being formalized separately. The conclusion is a necessary condition under the cubic cap.
+The complete pinned-kernel theorem `Erdos41.ManyExceptionalGaps.count` and the ceiling-rounded inverse-sum theorem `Erdos41.StretchDyadic.inverse_window` passed at `ae5cd542cccc141840c98b6997b4a2a631c4ea95`. The latter includes the exact denial of cheap long smooth stretches on either exponent piece. The terminal `#print axioms` audits list only `propext`, `Classical.choice`, and `Quot.sound`. The proof source uses `badCount` applied to the decidable test `K(j+1)²<a_(j+1)−a_j` on the consecutive indices of each dyadic block. The limiting density statements in this note follow from the checked finite count.
