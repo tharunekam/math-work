@@ -29,7 +29,7 @@ theorem plus_sound (original : Nat → Nat) (base : Nat) {x y z : Atom}
     (h : plusAtom x y = some z) :
     val original base x + val original base y = val original base z := by
   cases x <;> cases y <;> simp [plusAtom] at h <;>
-    subst z <;> simp [val,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
+    subst z <;> simp [val,Nat.add_comm,Nat.add_left_comm]
 
 inductive Op where
   | set (dst : Fin 32) (value : Nat)
@@ -122,7 +122,7 @@ theorem compile_sound {ops : List Op} {bank out : Bank}
     | none => simp [compile,r] at ok
     | some v =>
       simp only [compile,r,Option.bind_some] at ok
-      have align : s'.pc = start+1 := by cases op <;> simpa [s',Op.code,advance] using congrArg (·+1) pc
+      have align : s'.pc = start+1 := by cases op <;> change s.pc+1=start+1 <;> rw [pc]
       have tailFits : W254.FitsAt prog (start+1) (ops.map Op.code) :=
         W254.FitsAt.right (a:=[op.code]) (b:=ops.map Op.code) fits
       obtain ⟨t,trace,halt,model⟩ := ih tailFits align (advance_models op large agree r w o limit) ok
@@ -253,6 +253,7 @@ theorem copy_low (tour : Bool) (s : Registers) (w : Nat → Nat → ℝ) (o : Ed
     by_cases h : i=5
     · subst i
       simp [initial,val]
+      rfl
     · by_cases h' : i=1
       · subst i
         simpa [initial,val] using zero
