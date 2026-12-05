@@ -23,7 +23,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Exact two-sided all-N Erdős 30. One root goal remains.",
-  "updated_at": "2026-12-05T08:50:56.566Z",
+  "updated_at": "2026-12-05T08:52:45.337Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -757,12 +757,15 @@
     "remote_checkpoint": "43acddd6116fe55de7d5982687e01971d03b25dc"
   },
   "prime_row_stress": {
-    "run": 47497003478,
-    "job": 145602243936,
-    "status": "failed",
+    "run": 47498869154,
+    "job": 145608114462,
+    "status": "VERIFIED",
     "diagnostics": "Kernel recursion depth on both high-order rows. decide failed on the two sorted-ruler examples. Guard depends on the two rows. Corrections in progress.",
     "repairs": "Each prime divisor has an explicit kernel norm_num proof. The ground integer cases use a structurally recursive bitmap. The stress guard now audits 14 declarations; awaiting checker.",
-    "repair_commit": "f86cb9670080f45945c7c11f97b22720e422a0c0"
+    "repair_commit": "f86cb9670080f45945c7c11f97b22720e422a0c0",
+    "previous_failed_run": 47497003478,
+    "successful_source_commit": "f86cb9670080f45945c7c11f97b22720e422a0c0",
+    "repair_result": "Six clean compiler commands and fourteen audited declarations. Verified both prime rows and both integer examples."
   },
   "one_block_fifth_criterion": {
     "source": "lower/quartic-fifth-one-block.md",
@@ -875,5 +878,38 @@
     "dilations": 1583,
     "independently_replayed": true,
     "source": "lower/all-integer-range/integer-crops-gain-two.md"
+  },
+  "verified_kernel_state": {
+    "aggregate": {
+      "commit": "b22d205677a7d37d00e7560a5da43ccce6fbcaab",
+      "run": 47497661405,
+      "job": 145609569193,
+      "artifact": 15924841860,
+      "commands": 71,
+      "declarations": 254,
+      "axiom_free": 2,
+      "raw_receipt_sha256": "ea18bc44d50133e70d53dc1ac37b79c9824b359e0790428f4c1bb0f4bab7df09"
+    },
+    "prime_and_integer_stress": {
+      "commit": "f86cb9670080f45945c7c11f97b22720e422a0c0",
+      "run": 47498869154,
+      "job": 145608114462,
+      "artifact": 15924995857,
+      "commands": 6,
+      "declarations": 14,
+      "raw_receipt_sha256": "33a167dec97e82bde45950888e7c50e7c187d3a5457b72d059f52e460aa4b6ba"
+    },
+    "disjoint_guarded_declarations": 268,
+    "all_source_and_binary_pins_replayed": true,
+    "unconditional_bounds": [
+      {
+        "N": 899280140,
+        "c": 29989
+      },
+      {
+        "N": 99595785740,
+        "c": 315589
+      }
+    ]
   }
 }
