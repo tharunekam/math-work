@@ -10,7 +10,7 @@ def search(basefile,out,seed,attempts,prior=None):
     frag=json.loads(basefile.read_text());label=lambda v:sum(x*3**i for i,x in enumerate(reversed(v)));neg=lambda v:tuple(-x%3 for x in v)
     orient=[(label(v),label(neg(v)))for v in pg];rng=random.Random(seed)
     lib=C.CDLL('/tmp/check-partial-hulls-enhanced.so');lib.check_partial.argtypes=[C.POINTER(C.c_short),C.POINTER(C.c_int)];w=(C.c_int*4)();lib.check_host_forcing.argtypes=[C.POINTER(C.c_short),C.POINTER(C.c_int),C.POINTER(C.c_int)]
-    planes=C.CDLL('/tmp/check-plane-classes.so');planes.saturate_plane_classes.argtypes=[C.POINTER(C.c_short),C.POINTER(C.c_int),C.POINTER(C.c_longlong)]
+    planes=C.CDLL('/tmp/check-plane-classes.so');planes.possible_vector_hosts.argtypes=[C.POINTER(C.c_short),C.POINTER(C.c_int),C.POINTER(C.c_longlong),C.POINTER(C.c_int)]
     pw=(C.c_int*7)();stats=(C.c_longlong*3)()
     D=(C.c_short*2187)(*([-1]*2187));D[1]=D[2]=0
     for tri in frag['long_orbit_seeds']:
@@ -19,7 +19,7 @@ def search(basefile,out,seed,attempts,prior=None):
             for b in tri:
                 if a!=b:D[label(tuple((x-y)%3 for x,y in zip(a,b)))]=f
     assert lib.check_partial(D,w)==0 and lib.check_host_forcing(D,w,C.byref(C.c_int()))==0
-    assert planes.saturate_plane_classes(D,pw,stats)==0
+    assert planes.possible_vector_hosts(D,pw,stats,C.byref(C.c_int()))==0
     selected=[];used=base_ns;native=1<<idx((0,)*6+(1,));forbidden=0;remaining=set(range(36));total=0
     def live(i):return [t for t in options[i]if not (t[0]&(used|native) or t[1]&(used|forbidden)or t[2]&native)]
     def trial(i,t,signs):
@@ -31,7 +31,7 @@ def search(basefile,out,seed,attempts,prior=None):
                     if D[k]==-1:new.append(k);D[k]=value
                     else:assert D[k]==value
         ok=lib.check_partial(D,w)==0 and lib.check_host_forcing(D,w,C.byref(C.c_int()))==0
-        if ok:ok=planes.saturate_plane_classes(D,pw,stats)==0
+        if ok:ok=planes.possible_vector_hosts(D,pw,stats,C.byref(C.c_int()))==0
         if not ok:
             for k in new:D[k]=-1
         return ok
@@ -43,7 +43,7 @@ def search(basefile,out,seed,attempts,prior=None):
         used|=ns;native|=sh;forbidden|=fs
         selected.append({'orbit':i,'vertex_v':pg[v],'vertex_a':pg[a],'signs':signs});remaining.remove(i)
         out.write_text(json.dumps({'base':basefile.name,'seed':seed,'hosts':selected,'total_trials':total,'short_cap_size':native.bit_count(),
-            'assigned_directions':sum(x>=0 for x in D)//2,'mandatory_hull_check':'all translation classes of rooted unordered triples pass','forced_vector_hosts':'all support coset constraints pass','plane_class_saturation':'fixed point of known joins and shared known noncollinear triples reached'},indent=2)+'\n')
+            'assigned_directions':sum(x>=0 for x in D)//2,'mandatory_hull_check':'all translation classes of rooted unordered triples pass','forced_vector_hosts':'all support coset constraints pass','plane_class_saturation':'all triple and quadruple intersections, forced-short joins and known host requirements pass'},indent=2)+'\n')
     if prior:
         for h in json.loads(prior.read_text())['hosts']:
             i=h['orbit'];t=next(t for t in live(i) if pg[t[-2]]==tuple(h['vertex_v'])and pg[t[-1]]==tuple(h['vertex_a'])); assert trial(i,t,h['signs']); record(i,t,h['signs'])

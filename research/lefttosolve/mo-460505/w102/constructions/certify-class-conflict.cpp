@@ -4,7 +4,7 @@
 #include <set>
 struct Embedding {int index, off;};
 int main(int argc,char**argv){
- int a=29,b=162;if(argc==3){a=stoi(argv[1]);b=stoi(argv[2]);}
+ int a=29,b=162,shortGoal=0;if(argc==3){if(string(argv[1])=="--short")shortGoal=stoi(argv[2]);else{a=stoi(argv[1]);b=stoi(argv[2]);}}
  init();short D[n];fill(D,D+n,-1);int h,k;while(cin>>h>>k)D[h]=k;
  vector<int> avail;for(int i=1;i<n;++i)if(D[i]>=0)avail.push_back(i);
  vector<vector<int>> hulls;unordered_map<int,vector<Embedding>> rev;
@@ -23,24 +23,32 @@ int main(int argc,char**argv){
     if(!add[add[X[i]][X[j]]][X[k]])for(int v:{X[i],X[j],X[k]})if(v!=anchor)rev[q].push_back({ix,v});
   }
  }
+ auto success=[&](const vector<int>&P){
+  if(!shortGoal)return P.size()>=28;
+  bool full=false;for(int x:P)if(marks[add[x][shortGoal]]==stamp&&marks[sub[x][shortGoal]]==stamp){full=true;break;}
+  return full&&HostRequirements::span(P).size()>27;
+ };
  auto solve=[&](int a,int b){
   vector<int>P={0,a,b};++stamp;marks[0]=marks[a]=marks[b]=stamp;vector<array<int,6>> proof;
-  for(size_t i=0;i<P.size()&&P.size()<28;++i)for(size_t j=0;j<i&&P.size()<28;++j)for(size_t k=0;k<j&&P.size()<28;++k){
+  for(size_t i=0;i<P.size()&&!success(P);++i)for(size_t j=0;j<i&&!success(P);++j)for(size_t k=0;k<j&&!success(P);++k){
    int x=P[k],y=P[j],z=P[i];if(!nonlinear(D,x,y,z))continue;
    auto [q,anchor]=normal(x,y,z);auto it=rev.find(q);if(it==rev.end())continue;
    for(auto [ix,off]:it->second){
     int t=sub[anchor][off];auto& X=hulls[ix];size_t prev=P.size();
     for(int p:X){int v=add[p][t];if(marks[v]!=stamp){marks[v]=stamp;P.push_back(v);}}
     if(P.size()>prev)proof.push_back({x,y,z,t,add[t][X[1]],add[t][X[2]]});
-    if(P.size()>=28)break;
+    if(success(P))break;
    }
   }
-  if(P.size()<28)return false;
-  cout<<"{\"seed\":[0,"<<a<<','<<b<<"],\"steps\":[";
+  if(!success(P))return false;
+  cout<<"{\"short_goal\":"<<shortGoal<<",\"seed\":[0,"<<a<<','<<b<<"],\"steps\":[";
   bool first=true;for(auto row:proof){if(!first)cout<<',';first=false;cout<<'[';
    for(int k=0;k<6;++k){if(k)cout<<',';cout<<row[k];}cout<<']';}
   cout<<"],\"mandatory_size\":"<<P.size()<<"}\n";return true;
  };
+ if(shortGoal){
+  for(const auto& X:hulls){++stamp;for(int x:X)marks[x]=stamp;if(success(X)&&solve(X[1],X[2]))return 0;}
+ }
  if(solve(a,b))return 0;
  for(int x:avail)for(int y:avail)if(x<y&&nonlinear(D,0,x,y)&&solve(x,y))return 0;
  return 1;

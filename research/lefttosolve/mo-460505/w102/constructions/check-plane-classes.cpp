@@ -116,6 +116,7 @@ int classes(const short*D,int*witness,long long*stats,bool saturate,bool fours=f
 extern "C" int check_plane_classes(const short*D,int*w,long long*s){return classes(D,w,s,false);}
 extern "C" int saturate_plane_classes(const short*D,int*w,long long*s){return classes(D,w,s,true);}
 extern "C" int intersect_plane_classes(const short*D,int*w,long long*s){return classes(D,w,s,true,true);}
+extern "C" int one_short_pass(const short*D,short*table,int*w,long long*s){copy(D,D+n,table);return classes(D,w,s,true,true,table);}
 // Repeat class closure after every batch of certified native line directions.
 int force_shorts(const short*D,int*w,long long*s,int* count,bool hosts){
  array<short,n> table;copy(D,D+n,table.begin());init();*count=0;
