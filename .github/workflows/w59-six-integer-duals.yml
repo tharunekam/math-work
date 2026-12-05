@@ -1,0 +1,88 @@
+name: W59 six-deletion integer duals
+on:
+  push:
+    branches: [research/math-fleet/w59]
+    paths:
+      - .github/workflows/w59-six-integer-duals.yml
+      - undefined/search/derive_six_duals.py
+      - undefined/search/check_six_duals.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      RUN_PATH: undefined
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the 1530-input survivor table
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUN_PATH/search"
+          c++ -O3 -std=c++20 -Wall -Wextra -Werror screen_six_deletions.cc -o "$RUNNER_TEMP/screen"
+          c++ -O3 -std=c++20 -Wall -Wextra -Werror verify_seed_extensions.cc -o "$RUNNER_TEMP/terminal"
+          python3 - <<'PY' > "$RUNNER_TEMP/donor.in"
+          import json
+          with open("intermediate/horizon-4382.json") as source:
+              witness = json.load(source)
+          print(witness["horizon"], len(witness["elements"]))
+          print(*witness["elements"])
+          PY
+          "$RUNNER_TEMP/screen" 0 77520 < "$RUNNER_TEMP/donor.in" > "$RUNNER_TEMP/presentations.tsv"
+          "$RUNNER_TEMP/terminal" "$RUNNER_TEMP/presentations.tsv" "$RUNNER_TEMP/survivors.tsv" "$RUNNER_TEMP/witnesses.tsv" --patterns < "$RUNNER_TEMP/donor.in"
+          test ! -s "$RUNNER_TEMP/witnesses.tsv"
+          echo "a6e67abb13026d5279ee1ede1dd2f2cdfea88d217d11dae59f90859737b7198b  $RUNNER_TEMP/survivors.tsv" | sha256sum -c -
+      - name: Discover sparse row multipliers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/dual-env"
+          "$RUNNER_TEMP/dual-env/bin/pip" install numpy==2.2.6 scipy==1.15.3
+          cd "$RUN_PATH/search"
+          "$RUNNER_TEMP/dual-env/bin/python" derive_six_duals.py intermediate/horizon-4382.json "$RUNNER_TEMP/survivors.tsv" "$RUNNER_TEMP/six-survivor-duals.json.gz"
+      - name: Check all integer certificates without solver dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUN_PATH/search"
+          {
+            echo "Source commit $GITHUB_SHA"
+            python3 --version
+            echo "python3 -I check_six_duals.py intermediate/horizon-4382.json survivors.tsv six-survivor-duals.json.gz"
+            python3 -I check_six_duals.py intermediate/horizon-4382.json "$RUNNER_TEMP/survivors.tsv" "$RUNNER_TEMP/six-survivor-duals.json.gz"
+            echo "Exit status 0"
+          } | tee "$RUNNER_TEMP/six-integer-duals.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: six-integer-duals
+          path: |
+            ${{ runner.temp }}/survivors.tsv
+            ${{ runner.temp }}/six-survivor-duals.json.gz
+            ${{ runner.temp }}/six-integer-duals.txt
+      - name: Record the verified certificates on the worker branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="research/math-fleet/w59"
+          cert="$RUN_PATH/search/six-survivor-duals.json.gz"
+          receipt="$RUN_PATH/receipts/six-integer-duals.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$branch"
+            tip=$(git rev-parse FETCH_HEAD)
+            git checkout --detach --quiet "$tip"
+            git diff --quiet "$GITHUB_SHA" "$tip" -- "$RUN_PATH/search/check_six_duals.py" "$RUN_PATH/search/derive_six_duals.py" "$RUN_PATH/search/intermediate/horizon-4382.json" "$RUN_PATH/search/screen_six_deletions.cc" "$RUN_PATH/search/verify_seed_extensions.cc"
+            cp "$RUNNER_TEMP/six-survivor-duals.json.gz" "$cert"
+            cp "$RUNNER_TEMP/six-integer-duals.txt" "$receipt"
+            git add -- "$cert" "$receipt"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Erdos66: record independently verified integer exclusions for 1530 six-deletion survivors (one root goal)"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+          done
+          exit 1
