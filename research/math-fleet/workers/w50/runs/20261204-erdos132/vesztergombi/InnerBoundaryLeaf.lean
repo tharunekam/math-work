@@ -71,8 +71,8 @@ theorem subset_has_leaf {S T : Finset Plane} {d : ℝ} (hd : 0<d)
   have bv := blue b bt
   have cv := blue c ct
   have zero : Y v b b=0 := by unfold Y; ring
-  have ane : a≠b := fun h => lt_irrefl 0 (by simpa only [h,zero] using neg)
-  have bne : b≠c := fun h => lt_irrefl 0 (by simpa only [←h,zero] using pos)
+  have ane : a≠b := fun h => lt_irrefl (0:ℝ) (by simpa only [h,zero] using neg)
+  have bne : b≠c := fun h => lt_irrefl (0:ℝ) (by simpa only [←h,zero] using pos)
   have cne : c≠a := fun h => (not_lt_of_ge pos.le) (h.symm ▸ neg)
   by_cases ab : d<dist a b
   · by_cases bc : d<dist b c
