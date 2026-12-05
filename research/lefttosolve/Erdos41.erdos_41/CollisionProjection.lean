@@ -1,5 +1,7 @@
 import CollisionResidual
 
+/-! Reconstruction bounds for colored records in an integer B₃ set. -/
+
 namespace Erdos41.ColoredCollision
 open Finset
 
@@ -53,7 +55,7 @@ theorem reconstruct {α : Type*} [Fintype α] {A : Set ℕ} (hA : Erdos41.Ntuple
     intro n hn
     obtain ⟨j, _, rfl⟩ := Multiset.mem_map.mp hn
     exact hR j
-  have hm := short_multisets hA (hL i) hml hmr (by simp) (by simpa [D] using hshort) hd
+  have hm := short_multisets hA (hL i) hml hmr (by simp) (by simpa only [Multiset.card_map] using (show D.card ≤ 3 from hshort)) hd
   have hmem : L i ∈ D.val.map R := hm ▸ Multiset.mem_map.mpr ⟨i, hi, rfl⟩
   obtain ⟨j, _, he⟩ := Multiset.mem_map.mp hmem
   have hij := hsep i j he.symm
