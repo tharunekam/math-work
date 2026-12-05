@@ -14,7 +14,9 @@ theorem primorial_split_height_le_two_pow (r : ℕ) (hr : 0 < r) :
   have ht : 0 < t := Nat.mul_pos (by positivity) hr
   have hbase : 2*(t^2+1) ≤ (2*t)^2 := by
     have hts : 0 < t^2 := by positivity
-    nlinarith only [hts]
+    calc
+      2*(t^2+1) ≤ 2*(t^2+t^2) := Nat.mul_le_mul_left 2 (Nat.add_le_add_left hts (t^2))
+      _ = (2*t)^2 := by ring
   have hsize : 2*t ≤ (2:ℕ)^(5*r) := by
     calc
       2*t = 4^(2*r)*(2*r) := by dsimp [t]; ring

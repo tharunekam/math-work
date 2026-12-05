@@ -1,0 +1,5 @@
+# Pinned Lean research receipt
+
+[Run 47454568642](https://github.com/tharunekam/math-work/actions/runs/47454568642) and job 145464643391 verified every one of the 361 declarations in the exact manifest. Lean emitted 722 information messages, zero errors and zero warnings. Its stderr was empty. Both the compiler and research checker exited 0. Only propext, Classical.choice and Quot.sound occurred in the transitive axiom reports.
+
+Source commit `d011f2663364b9e1d7e2d780eaaf12b655f57052`. Source SHA256 `953d3b00e4349cb3f0aa4263de059badac1b75666c11bd7a756e89cef3896029`. Actions artifact 15903483359 has digest sha256:7d8ec4625036cf83985067c8b113a8fe8b50751015875db071ba6d5924fced12. The receipt records the exact command, Lean version and dependency pins. The job log and entire emitted Lean stdout are archived here. The original artifact includes the complete separate dependency cache and canonical statement-build logs. This run audited research declarations. The unrestricted root has a separate pending file.
