@@ -3,6 +3,7 @@ module
 public import OffDiagonal
 public import Counting
 public import Mathlib.Data.Finset.Prod
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 public section
 
@@ -53,8 +54,7 @@ theorem excess_linear (A : Finset (ℕ × ℕ × ℕ)) (P K : ℕ)
       apply Finset.mem_union_right
       apply Finset.mem_image.mpr
       refine ⟨(p,t,s+9-2*t),?_,?_⟩
-      · change (p,t,s+9-2*t) ∈ W
-        have hp' : p < P+1 := by omega
+      · have hp' : p < P+1 := by omega
         have hi : s+9-2*t < 19 := by omega
         simpa [W] using And.intro hp' (And.intro ht hi)
       · change (p,2*t+(s+9-2*t)-9,t) = (p,s,t)
@@ -98,15 +98,13 @@ theorem multiple_outputs_at_dyadic_cutoff (A : Finset (ℕ × ℕ × ℕ)) (P b 
     _ = ∑ n ∈ S, (1 + if 1 < c n then 1 else 0) := by
       rw [Finset.sum_filter, Finset.sum_add_distrib]
     _ ≤ ∑ n ∈ S, c n := by
-      apply Finset.sum_le_sum
-      intro n hn
+      refine Finset.sum_le_sum (fun n hn => ?_)
       obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hn
       have hpos : 0 < c (total x) := Finset.card_pos.mpr ⟨x, Finset.mem_filter.mpr ⟨hx,rfl⟩⟩
       split <;> omega
     _ = A.card := (Finset.card_eq_sum_card_image total A).symm
-  have h := excess_at_dyadic_cutoff A P b hA
-  change S.card + _ ≤ _ at hsum
-  change A.card ≤ S.card + _ at h
+  have h : A.card ≤ S.card + (P + 1) * (2*b+2) * (16*P+29) :=
+    excess_at_dyadic_cutoff A P b hA
   change (S.filter (fun n => 1 < c n)).card ≤ _
   omega
 
