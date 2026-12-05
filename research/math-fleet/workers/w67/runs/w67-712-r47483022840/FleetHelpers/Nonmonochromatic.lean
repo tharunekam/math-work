@@ -28,8 +28,11 @@ theorem free {q m r k : ℕ} (cutoff : q*(r-1) < k) :
   rintro ⟨S,size,full⟩
   have large : ∃ a : Fin q, r ≤ (S.filter fun x => x.1 = a).card := by
     by_contra! small
+    have one (a : Fin q) : (S.filter fun x => x.1 = a).card ≤ r-1 := by
+      have ha := small a
+      omega
     have h : (∑ a : Fin q, (S.filter fun x => x.1 = a).card) ≤ ∑ _a : Fin q, r-1 :=
-      sum_le_sum (fun a _ => by have := small a; omega)
+      Finset.sum_le_sum (fun a _ => one a)
     rw [sum_class_sizes,size] at h
     exact (not_lt_of_ge (by simpa using h : k ≤ q*(r-1))) cutoff
   obtain ⟨a,ha⟩ := large
@@ -82,7 +85,9 @@ theorem finite_density {q m r k : ℕ} (hq : 0 < q) (hr : 2 ≤ r) (hm : r ≤ q
   have hsm := mul_le_mul_of_nonneg_left hsr (Nat.cast_nonneg q)
   change 1 - (q : ℝ) / (q : ℝ)^r ≤ _ / _
   apply (le_div_iff₀ bin).mpr
-  apply (mul_le_mul_left qp).mp
+  by_contra! hfail
+  have lt := mul_lt_mul_of_pos_left hfail qp
+  apply (not_lt_of_ge ?_) lt
   calc
     (q : ℝ)^r * ((1 - (q : ℝ)/(q : ℝ)^r)*((q*m).choose r : ℝ)) =
       (q : ℝ)^r*((q*m).choose r : ℝ) - (q : ℝ)*((q*m).choose r : ℝ) := by field_simp; ring
@@ -96,7 +101,7 @@ theorem limit_lower {q r k : ℕ} {d : ℝ} (hq : 0 < q) (hr : 2 ≤ r)
     apply tendsto_atTop_atTop.mpr
     intro b
     exact ⟨b,fun m hm => hm.trans (by simpa using Nat.mul_le_mul_right m hq)⟩
-  apply le_of_tendsto (hd.comp cofinal)
+  apply ge_of_tendsto (hd.comp cofinal)
   filter_upwards [eventually_ge_atTop r] with m hm
   exact finite_density hq hr (hm.trans (by simpa using Nat.mul_le_mul_right m hq)) cutoff
 
