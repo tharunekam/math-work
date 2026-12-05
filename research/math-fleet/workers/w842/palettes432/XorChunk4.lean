@@ -1,0 +1,27 @@
+import XorDataCore
+
+namespace EricksonXorArithmetic
+
+def bp32 : PosBlock := ⟨768,#[296,1128,132137,232,1064,18537,168,131177,18473,104,131113,73897,40,17513,73833,67625,17449,73769,16553,10345,66665,16489,10281,66601],by decide +kernel⟩
+
+def bp33 : PosBlock := ⟨792,#[16425,65705,8489,9321,65641,8425,9257,65577,8361,2153,425,8297,2089,361,8233,75882,297,1129,75818,233,1065,131242,169,74858],by decide +kernel⟩
+
+def bp34 : PosBlock := ⟨816,#[131178,105,74794,131114,41,67690,17514,73834,67626,17450,73770,16554,10346,66666,16490,10282,66602,16426,65706,8490,9322,65642,8426,9258],by decide +kernel⟩
+
+def bp35 : PosBlock := ⟨840,#[65578,8362,2154,426,8298,2090,362,8234,82091,298,1130,82027,234,1066,81963,170,18539,74859,106,18475,74795,42,73899,67691],by decide +kernel⟩
+
+def bp36 : PosBlock := ⟨864,#[17515,73835,67627,17451,73771,16555,10347,66667,16491,10283,66603,16427,65707,8491,9323,65643,8427,9259,65579,8363,2155,427,8299,2091],by decide +kernel⟩
+
+def bp37 : PosBlock := ⟨888,#[363,8235,139308,299,1131,132204,235,1067,132140,171,131244,18540,107,131180,18476,43],by decide +kernel⟩
+
+theorem xneg20 : ineligible 20 = true := by decide +kernel
+
+theorem xneg21 : ineligible 21 = true := by decide +kernel
+
+theorem xneg22 : ineligible 22 = true := by decide +kernel
+
+theorem xneg23 : ineligible 23 = true := by decide +kernel
+
+theorem xneg24 : ineligible 24 = true := by decide +kernel
+
+end EricksonXorArithmetic

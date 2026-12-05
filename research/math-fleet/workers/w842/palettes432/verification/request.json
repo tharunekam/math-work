@@ -1,0 +1,1206 @@
+{
+  "canonical": "8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2",
+  "tools_tree": "ef608cd11eed195056e0f417c4a5b84f58598d6d",
+  "catalog": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+  "ancestors": {
+    "statements/opg-exact-colorings-of-graphs.lean": "9eaebb11215b51e094fb28ad5d06538766b06780",
+    "reductions/opg-exact-colorings-of-graphs.R2.lean": "1bf66b78285f78b885bfdd463d060cb6af5470ea",
+    "reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean": "32cb1c706f3a56bff32507b37aed4762defc0199"
+  },
+  "theorem": "EricksonFamily.avoid_four_six_targets",
+  "scope": "private complete graph theorem for each of 432 palette sizes and every greater finite palette",
+  "audit_sha256": "fa0c9804733fe65209921d176fea89ca1a357c91978a4b9e68070d8bb709a30e",
+  "modules": [
+    {
+      "name": "XorArithmetic",
+      "dependencies": [],
+      "bytes": 2762,
+      "sha256": "23d7121c0dd356b248e84f26d3cd91cad989f653496516e273e5bc479ab099da",
+      "blob": "c81c79fd9ba776f47f65f7d1cf85a8652ce467c7"
+    },
+    {
+      "name": "SevenFiniteCore",
+      "dependencies": [
+        "XorArithmetic"
+      ],
+      "bytes": 2356,
+      "sha256": "f30974cc9463bc52fe7bc260edd9ceb2002a8755c3ae335bc10ceeb238105e91",
+      "blob": "77fc7e692beb7f5537826a628b80368e61748351"
+    },
+    {
+      "name": "FamilySpec",
+      "dependencies": [],
+      "bytes": 1377,
+      "sha256": "05b14ffd368a468f3ad9def2019629c7f579b3f4124c5afc427279b84cf58249",
+      "blob": "e1833efdfca07fddc24eb4794729b5fe668c73cb"
+    },
+    {
+      "name": "FourSixTail",
+      "dependencies": [
+        "FamilySpec"
+      ],
+      "bytes": 1920,
+      "sha256": "7bc820e0a736399cb4041207eedce404342f1ba9c79cb2dcaab20bfb63a05aec",
+      "blob": "647bdce3faf755fe47ca2580cc41ffb837105819"
+    },
+    {
+      "name": "FourSixDecider",
+      "dependencies": [
+        "FourSixTail"
+      ],
+      "bytes": 1208,
+      "sha256": "39a9a42a13a155a665bf463a356cd5299266a28882603085664c04dede8ff89f",
+      "blob": "3b5ead8dedb7939220fdc1336f93d1442cc8aa54"
+    },
+    {
+      "name": "FourSixData",
+      "dependencies": [
+        "FourSixDecider"
+      ],
+      "bytes": 3843,
+      "sha256": "b6fa7d164641b927f742ae8c1009217c460b4e989d00041b615ba4bc77c445e7",
+      "blob": "006af7c3b0430c0b6b3807ee57627cbb855cbb48"
+    },
+    {
+      "name": "Palette432Masks",
+      "dependencies": [
+        "SevenFiniteCore",
+        "FourSixData"
+      ],
+      "bytes": 3585,
+      "sha256": "c017f5884021486206d77c28789e5da4cd6098443b5a7f75140e7b6a9cc7854c",
+      "blob": "251334854d665872328ad0e15abb365ac15bff79"
+    },
+    {
+      "name": "Palette432Part00",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 32885,
+      "sha256": "22a5e00b63c2b0bc4e1eaad7d77d2366df34ecf9cb96a7e83368d6abda4eab9b",
+      "blob": "1ca1a4a0c396eab0e6bbad6921670499b9776c9f"
+    },
+    {
+      "name": "Palette432Part01",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 18107,
+      "sha256": "365e1278d2761a9e538f7a413eb0959e1c990b5debd39c53559fa0cd3182d223",
+      "blob": "747c207eb6209e925aeb858c13927a998f8de2e3"
+    },
+    {
+      "name": "Palette432Part02",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 15623,
+      "sha256": "01ba965b34039d696f6dc2c57bda09519f05e5f580dea3dd9ac9180380b8f87e",
+      "blob": "7063ecad2940bb272f02a6483c9bdba22ea60d14"
+    },
+    {
+      "name": "Palette432Part03",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 13994,
+      "sha256": "b779aed746e6ffac2d09367845ac95de1f38ea26b70482908bf24717b770e8b3",
+      "blob": "dfd296acf454acbbe6ee67ad9a7ff3d7e8e879d5"
+    },
+    {
+      "name": "Palette432Part04",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 12162,
+      "sha256": "ed4386d5fda2f022482e310c7956a651487e03ce4913c505edc7e6d3335abea4",
+      "blob": "5b6fad83a284e502fc2587809a137ff101c33745"
+    },
+    {
+      "name": "Palette432Part05",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 11717,
+      "sha256": "8b400e8ca01271a77d36c8da62f02e57960bba30146ffcaf623933e96561a6db",
+      "blob": "9b0b182f81086dda3d0450ab3ffe4aad3e2b80bd"
+    },
+    {
+      "name": "Palette432Part06",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 11315,
+      "sha256": "1befe2a975692e7f1486deed49f5c4b55289383bea8b4c78a0326ecf3b3c866a",
+      "blob": "421d1460cd71c146cf0f6fb570b7c4a5c6e1344a"
+    },
+    {
+      "name": "Palette432Part07",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 8904,
+      "sha256": "430d909bb78d32f6cea36462a82500f81ee603b771052e8d6f5ee3b66e2bae6c",
+      "blob": "52cbdfbf34ea0010f86179b4f2da9e209f2970bf"
+    },
+    {
+      "name": "Palette432Part08",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 9827,
+      "sha256": "cefb570af7e8d4a5e18f068ce05e6e8ee5d7df92698b519c02d29dd1d1c67a42",
+      "blob": "d0b6feb48af558dfd110f03aa431d20a13f09eda"
+    },
+    {
+      "name": "Palette432Part09",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 8884,
+      "sha256": "0259133a14836d1b73e9e9b086be5bb43e63125162e4e9a7e7df0e6dc2889667",
+      "blob": "b6b32b0b297595e89f9c4e4082796e5a26f8744e"
+    },
+    {
+      "name": "Palette432Part10",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 7913,
+      "sha256": "8e444571cf13a869882636c9605fd9983a32036a171f94a340cca953bad791da",
+      "blob": "eaa4b6fb00e3fbc0ae8fa47483100d821d2fd0ac"
+    },
+    {
+      "name": "Palette432Part11",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 8249,
+      "sha256": "2abf19d85a5aa320524735f9c60df4fa0a79b4e907e1127d5265848244db11a5",
+      "blob": "9d691807ecef495a9988a1054e39ee454ddffd21"
+    },
+    {
+      "name": "Palette432Part12",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 6747,
+      "sha256": "01884e2205900e83a794e0ff5708b16c6d368f72425005a02d000597781f3bd1",
+      "blob": "cb2fca1820b9f2a2dde8653477680a1b48d813d3"
+    },
+    {
+      "name": "Palette432Part13",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 6712,
+      "sha256": "6d97d57c1ae34c8854c79d9b27fda2ff3c5f7a9f10764b44b21580c1068553ee",
+      "blob": "cf6ffe1bfbc496c1dfbf44dec73eff891146091f"
+    },
+    {
+      "name": "Palette432Part14",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 7878,
+      "sha256": "5aff9084a0fdef74398189b2aacd24ed47c0f032b19b94823377626cbc452416",
+      "blob": "a22922c4b3eb53b77dc49f464a7ce84c211132b9"
+    },
+    {
+      "name": "Palette432Part15",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 6413,
+      "sha256": "1856a2241c4896324dd1e145b3dc954670ec35d84046f62a8cf80c1de4def616",
+      "blob": "5f85cc552781b82d94361b53d6f19309e5cfe944"
+    },
+    {
+      "name": "Palette432Part16",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 5937,
+      "sha256": "4925012f9d05ef44240eb3820a50b297f83d89fcb7a33ed7ac53ce35d03bb3b4",
+      "blob": "af0571672eefdf7a3a3dec4693ee3d2d18f14844"
+    },
+    {
+      "name": "Palette432Part17",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 7052,
+      "sha256": "2e5d7a3e36a435904e0d65d50af3ce2fe1396e16209d976f4695347e3face640",
+      "blob": "8dd090c6897dc6d3cbb62eebf3a0bacd810c5ff3"
+    },
+    {
+      "name": "Palette432Part18",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 6664,
+      "sha256": "627a4c0255ea066bba1cf50d8592943060f516cb15aa0bfff0ffc56d91e6b792",
+      "blob": "d9c6f07a3d59fffefcbfbed45e72ee653f42b721"
+    },
+    {
+      "name": "Palette432Part19",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 5831,
+      "sha256": "70055ccb161890c1559a9b1c5d52f8bbf972eccc3121e53c8acdf08035142814",
+      "blob": "19d6683bb3b30fc01b40f2d692831febdab4bd78"
+    },
+    {
+      "name": "Palette432Part20",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 8275,
+      "sha256": "6e47c369fbd7d2ce58fd966a3523494ef8a2923402a0f387dfc8808d1082e049",
+      "blob": "795e03a16de7f278487fbc9a0f3cd058f335a807"
+    },
+    {
+      "name": "Palette432Part21",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 8142,
+      "sha256": "8811a376257de92d392cd7462acc514727ca99a2936f45b36e9021e4616450b5",
+      "blob": "791b9daa20919291d7d20430cf9bf936ca008e8e"
+    },
+    {
+      "name": "Palette432Part22",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3489,
+      "sha256": "6b7cda49b88416d2986da0df03d18b11e4ff053f6a70ef924e0419f288ac54c0",
+      "blob": "d0f20d11d31d4f2d20180b7251f9fb961049b381"
+    },
+    {
+      "name": "Palette432Part23",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4999,
+      "sha256": "46a9ac5dfb0aaa84b635e5113cf95739ffd57a9ff3aa9c2c5031886ee50a9f51",
+      "blob": "87dfb8b1623e29e88a65161fbc3df9bfe9bc36bb"
+    },
+    {
+      "name": "Palette432Part24",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 6736,
+      "sha256": "9a4458f422faee654ff76b42d5bc60a6da703912de2a292bfd63e6bb696e6281",
+      "blob": "8fa8198f81b3dfd9ea832d1b4047cf62889b72a2"
+    },
+    {
+      "name": "Palette432Part25",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3901,
+      "sha256": "e5de9e488f7d73b49c2b6a069e1ed02dcfb4e818a210956d6feb96b3381fa7dc",
+      "blob": "0c91dd019c41884ed9fc2ebab90f4f2d63fd23ba"
+    },
+    {
+      "name": "Palette432Part26",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 5360,
+      "sha256": "ab53915a569f536cf3875b601545427d5e5f3c80aaf91d5e7ad8fb8e3f742447",
+      "blob": "3c375ca2f1d12da7b52880b04197de515405edb9"
+    },
+    {
+      "name": "Palette432Part27",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 9326,
+      "sha256": "a31e0a870b3360ba46a46bcc9e039566b320dfe9729108dc293bcbf0f4df7bcc",
+      "blob": "8bc230418f61e07e364c2b40d49dca10bd053502"
+    },
+    {
+      "name": "Palette432Part28",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 5381,
+      "sha256": "317d9fc3e4a5f230012738b4d6039817caf46654ac76abb0a822f068615caa3a",
+      "blob": "8caa47bbcba1b09ccdd51ff81a96094565215a6d"
+    },
+    {
+      "name": "Palette432Part29",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 5819,
+      "sha256": "7507ec77cc0a7433e6fafa31366b36e4fcb39124a4efcf476221e846e3cbe4a8",
+      "blob": "bac3caa387af59ff09885f01661f5b2f85221fe1"
+    },
+    {
+      "name": "Palette432Part30",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 5987,
+      "sha256": "f106d1546eea759eb3d8f1f8f50c55582caeb45a86ebd5674edbede1e452921b",
+      "blob": "3825e7d2d6cf5f045833a84701cf930f67abe484"
+    },
+    {
+      "name": "Palette432Part31",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3705,
+      "sha256": "bcdf855b710c2591f7261711f67ab653660e785429e0271c96271ef4c85ecdae",
+      "blob": "e3c51d6cdc688266ec2050b20b5e0323affd0155"
+    },
+    {
+      "name": "Palette432Part32",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3957,
+      "sha256": "a921ce2a7c81d406c9ee10dc74c9a64b5f58f78ce3b4be9c09f48c39e95313d0",
+      "blob": "39119f673c0b8bcdf8a4345f9e3935b553103e7e"
+    },
+    {
+      "name": "Palette432Part33",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4021,
+      "sha256": "7b90764a344f3a4beeb658b49f28883d0acab0d747a7fa09fcb0bcfebb0c1a5e",
+      "blob": "4914d3e4d540e5e9c0f4b297b7f5a9c9cf50862c"
+    },
+    {
+      "name": "Palette432Part34",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2045,
+      "sha256": "f0bf35bf74aab26df1864213e7d414cc9e2a227d128704f0863c4802cd80a5a9",
+      "blob": "b513e466e63bea4a52f58c026b4143f5970ac732"
+    },
+    {
+      "name": "Palette432Part35",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2712,
+      "sha256": "769d99a64d98c169d864515728f74ee5e3a940391bdae4586a6c60399885605a",
+      "blob": "c0666b18df33b8a3ae69b76916a00573f9b6de80"
+    },
+    {
+      "name": "Palette432Part36",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2594,
+      "sha256": "dff1234a25037f5fae44e66fe92add5ca2ebebcb2cdfd68ecf7727a9f11ee808",
+      "blob": "f15f8320d00bff47325e73960cbfcda2e32ec192"
+    },
+    {
+      "name": "Palette432Part37",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2528,
+      "sha256": "d5e1df7211776769ea9e994f4138452716fd0ca68afdc397f6aadf21c4147be2",
+      "blob": "b67bd0889b7ae502f515d10878e6c4e62546cab9"
+    },
+    {
+      "name": "Palette432Part38",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2653,
+      "sha256": "c2883917edc2ce7b04119254218419f78a0c0add7cf6231d929e0b8a96d658de",
+      "blob": "3139c0a9dc4c195afb1de6b058e5269d09e31568"
+    },
+    {
+      "name": "Palette432Part39",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4294,
+      "sha256": "36b790bcfa8a5d8da0711e8563c16d2fa3e6afe78ab2c2e7004a2e0eb45c1d2d",
+      "blob": "ce6055a9ad657949fa59ac830fe4e604c44395c2"
+    },
+    {
+      "name": "Palette432Part40",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3966,
+      "sha256": "f8bc79c203133f1996f54b589c8317bba2c431f2260b7f75611642c4bad4c4d9",
+      "blob": "5b5e24317a182ed65c698e17cbdf31acbbe08182"
+    },
+    {
+      "name": "Palette432Part41",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4824,
+      "sha256": "41eb2e81849194fb951194ffa15e26eca806c25213d632a019a5583ce34bb72c",
+      "blob": "a43558f9276d9d4bb164eab62c296e2e0fe0718f"
+    },
+    {
+      "name": "Palette432Part42",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4911,
+      "sha256": "341349cb0b2522cd588b4004c9387f0ed22777cce95a6697284c213c0c0db119",
+      "blob": "790060e7f967715227ad428927197a24c633397f"
+    },
+    {
+      "name": "Palette432Part43",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4672,
+      "sha256": "57489910d626a96006a41b4508101fa7f6254ae31e7e849c86d9c10504d00837",
+      "blob": "291267c4e0c76a59b47d3d79b696ba51f0f3ab6d"
+    },
+    {
+      "name": "Palette432Part44",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4968,
+      "sha256": "5a0f2754ccf12ad39351a1337026e2b52eca642e9de166b0eb49b762a9c8cc95",
+      "blob": "7fef1b0599c480f126d883d38727592f408f7f06"
+    },
+    {
+      "name": "Palette432Part45",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4471,
+      "sha256": "56a47d878a11c342a52957a40d9235d9918a96c98670ca1c10a8fb6e4ca0b7e5",
+      "blob": "f84b4682da052bf60aa5d313ec92cab16f022b8b"
+    },
+    {
+      "name": "Palette432Part46",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2623,
+      "sha256": "38b87e802d938b3754e823af800564d83851c17884b1857a40a21c45ecf98a67",
+      "blob": "59fff13924382c975bc465f10c763dc0a5c30634"
+    },
+    {
+      "name": "Palette432Part47",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2544,
+      "sha256": "181663941da4296f3ef69cd85772bb4c5bb595b1acef069c5bf3bf73cf07c2d2",
+      "blob": "dcdc74b06ebf821cb1b73f72baa5e1d0381a4ffd"
+    },
+    {
+      "name": "Palette432Part48",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2991,
+      "sha256": "4ebfacb8873731980e358ed91e723f1b553eae8171092d472222afd31ecc4a5b",
+      "blob": "1de3d07e74e2cc1a96b253ec961af6888c0223b4"
+    },
+    {
+      "name": "Palette432Part49",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3000,
+      "sha256": "f76050a63b952069c0102a1bc5107edca98515e308650b365892ebae86f37d0d",
+      "blob": "0d103523124ed9c5e095309af61c60c59c014659"
+    },
+    {
+      "name": "Palette432Part50",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2490,
+      "sha256": "c6994de876fce6f32a02eb890834ec2c31b9f63fe92d21ff4f383b6a479359c1",
+      "blob": "b277c3fae7b88fea511342b2de457fdd34839c5b"
+    },
+    {
+      "name": "Palette432Part51",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2616,
+      "sha256": "289ad10da17e2939b4d94ddf849ba429c79b034e20b988f1c5be937c35992aa8",
+      "blob": "5dcc7c52c40680bfc7928aac7324404154805d1b"
+    },
+    {
+      "name": "Palette432Part52",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2697,
+      "sha256": "16238a694ed0f075a6e956f1de3d1f8f47bb752eb9e7bbf87393c54198f88404",
+      "blob": "5225b9c63cd23db0728620a441f2579289960b22"
+    },
+    {
+      "name": "Palette432Part53",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2692,
+      "sha256": "0cfe72bd0cb3769bfaa5ce4ab1e72a021dc4ac81405cdd4b452d7a7d6556b081",
+      "blob": "53535f6cf3251836e61a993c4232d574485b3eeb"
+    },
+    {
+      "name": "Palette432Part54",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2983,
+      "sha256": "e218f86c0ff6232490fd985897660213167e62b78b3be4fbf8286c4a10c5f9f6",
+      "blob": "9415d15faacb56b4e4b67f08db1942101208c5af"
+    },
+    {
+      "name": "Palette432Part55",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3822,
+      "sha256": "c9157689b4171b02e8dd9469e3d851d9572f7b6c21b9ef25031e62297d2ab0da",
+      "blob": "a48e6127b503edf2484af133d16f973141a9c1e3"
+    },
+    {
+      "name": "Palette432Part56",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3543,
+      "sha256": "4d1b96a70301a8d22f58dfb306afc5069aaa18c1f42e544e17b194e97ab30799",
+      "blob": "60e03049c1add67eef0f1259702216275d87f741"
+    },
+    {
+      "name": "Palette432Part57",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3669,
+      "sha256": "ff9a5debcf9426728c930a4ad88e8fca6cfc93c0a1b03917bf048f907d9a6a0f",
+      "blob": "ed63d43129605a338df794cf7c380c4adee91ebb"
+    },
+    {
+      "name": "Palette432Rows",
+      "dependencies": [
+        "Palette432Masks",
+        "Palette432Part00",
+        "Palette432Part01",
+        "Palette432Part02",
+        "Palette432Part03",
+        "Palette432Part04",
+        "Palette432Part05",
+        "Palette432Part06",
+        "Palette432Part07",
+        "Palette432Part08",
+        "Palette432Part09",
+        "Palette432Part10",
+        "Palette432Part11",
+        "Palette432Part12",
+        "Palette432Part13",
+        "Palette432Part14",
+        "Palette432Part15",
+        "Palette432Part16",
+        "Palette432Part17",
+        "Palette432Part18",
+        "Palette432Part19",
+        "Palette432Part20",
+        "Palette432Part21",
+        "Palette432Part22",
+        "Palette432Part23",
+        "Palette432Part24",
+        "Palette432Part25",
+        "Palette432Part26",
+        "Palette432Part27",
+        "Palette432Part28",
+        "Palette432Part29",
+        "Palette432Part30",
+        "Palette432Part31",
+        "Palette432Part32",
+        "Palette432Part33",
+        "Palette432Part34",
+        "Palette432Part35",
+        "Palette432Part36",
+        "Palette432Part37",
+        "Palette432Part38",
+        "Palette432Part39",
+        "Palette432Part40",
+        "Palette432Part41",
+        "Palette432Part42",
+        "Palette432Part43",
+        "Palette432Part44",
+        "Palette432Part45",
+        "Palette432Part46",
+        "Palette432Part47",
+        "Palette432Part48",
+        "Palette432Part49",
+        "Palette432Part50",
+        "Palette432Part51",
+        "Palette432Part52",
+        "Palette432Part53",
+        "Palette432Part54",
+        "Palette432Part55",
+        "Palette432Part56",
+        "Palette432Part57"
+      ],
+      "bytes": 12234,
+      "sha256": "a74f8110c780881fff42a8d0b77c1e5ddbad22e9cadc04d6eb044e11612b4d2f",
+      "blob": "7cbe01af43208a7111002d536c3a46024e54185e"
+    },
+    {
+      "name": "FourSixChunk0",
+      "dependencies": [
+        "FourSixData"
+      ],
+      "bytes": 1836,
+      "sha256": "824d59934be1306c335646af610828e345f9bc21db84acd7f1a02a48451a394e",
+      "blob": "a615c778619e4a926e1e85ffdabd9f7b313de7eb"
+    },
+    {
+      "name": "FourSixChunk1",
+      "dependencies": [
+        "FourSixData"
+      ],
+      "bytes": 1860,
+      "sha256": "6dc855ab9970d151bf2dac598cf481c4bd12b5ac75ebc55dc757c5ea5aa38026",
+      "blob": "870b886b5ef3045c9b3ef38a9ad34530b956ba80"
+    },
+    {
+      "name": "FourSixChunk2",
+      "dependencies": [
+        "FourSixData"
+      ],
+      "bytes": 1870,
+      "sha256": "caa5a5f3a38b32ade13b8a4f37562127687536812f98059dacb8ba1978b25257",
+      "blob": "705274f3f4bff839d17c85af727c42872c5dc9a4"
+    },
+    {
+      "name": "FourSixChunk3",
+      "dependencies": [
+        "FourSixData"
+      ],
+      "bytes": 1874,
+      "sha256": "b37f3142990ad62874e25d16eef4b1c26695b45c3d85f1f1ae5515f11ae5d9ee",
+      "blob": "dd0275a557c49c27ecbee3117ea98fd7494757f9"
+    },
+    {
+      "name": "FourSixChunk4",
+      "dependencies": [
+        "FourSixData"
+      ],
+      "bytes": 1874,
+      "sha256": "67e4faacb5f688413476b8beaad6eb050bbd04202686e4296cdb95f8609b4911",
+      "blob": "a8843f73eb11c9037afcaee56f1a2e8ef9d7a3f3"
+    },
+    {
+      "name": "FourSixChunk5",
+      "dependencies": [
+        "FourSixData"
+      ],
+      "bytes": 1874,
+      "sha256": "aaf393b112f80504ca5c09f8d3307cd84677fd148af6de0e50781119128ad567",
+      "blob": "2d6da6cdda57d24ae66efec0799ba454e79c52f7"
+    },
+    {
+      "name": "FourSixChunk6",
+      "dependencies": [
+        "FourSixData"
+      ],
+      "bytes": 1874,
+      "sha256": "ef922a7d0883f2eff2c4757e5c1ac648e126319d9d48eaeca1229dff03d739a8",
+      "blob": "317a8de113f4c2e3a8a45bc81c2ac2641b4b9d0d"
+    },
+    {
+      "name": "FourSixChunk7",
+      "dependencies": [
+        "FourSixData"
+      ],
+      "bytes": 1222,
+      "sha256": "1a2f5fbc189c6467417aec2438e335204500733ed435cf224c65ce3cee038fb7",
+      "blob": "80f1bdfa7b711b9e49e0ad0761f9febbcfe4ffde"
+    },
+    {
+      "name": "FourSixClassification",
+      "dependencies": [
+        "FourSixChunk0",
+        "FourSixChunk1",
+        "FourSixChunk2",
+        "FourSixChunk3",
+        "FourSixChunk4",
+        "FourSixChunk5",
+        "FourSixChunk6",
+        "FourSixChunk7"
+      ],
+      "bytes": 15897,
+      "sha256": "bd958b3da267e432b5af82e1c8ab45d2d0819bfa6f264802ead358eed2b314ff",
+      "blob": "4ab45add768675da11b2774fd0ab6e2912bdf418"
+    },
+    {
+      "name": "Palette432Dispatch",
+      "dependencies": [
+        "Palette432Rows",
+        "FourSixClassification"
+      ],
+      "bytes": 2814,
+      "sha256": "5b2bf38962e4b935c2d49238fba63ef73936a8f9afdbb9267437a5a0fd6d12d9",
+      "blob": "50c172a68e7f1479213f56b36b9353e85febdeb9"
+    },
+    {
+      "name": "ThreeFourSix",
+      "dependencies": [
+        "FamilySpec"
+      ],
+      "bytes": 834,
+      "sha256": "95a9c06170a7a5c9b09f677fa5636cbd98cea2baeb023c2aa87e6db2e3d5bad9",
+      "blob": "703699ba13b1fa56bf1a5149403bc0d1683a5c45"
+    },
+    {
+      "name": "Pattern",
+      "dependencies": [
+        "FamilySpec"
+      ],
+      "bytes": 559,
+      "sha256": "1822bbc43466e1e60af5b392ef94b8f15bc759d0b3b4126f7cbe0552f27a143f",
+      "blob": "58fa03cf6ac2bf6acfb1da47a34d0a2aa29b6f4b"
+    },
+    {
+      "name": "IndexedModel",
+      "dependencies": [
+        "Pattern"
+      ],
+      "bytes": 909,
+      "sha256": "148e8c54c3eb0e5a0f5830707066f92eed9c6114a1c72d924274aca1920e937d",
+      "blob": "1e9f9d96433a4115ed166d2c66b8778557dc1d27"
+    },
+    {
+      "name": "IndexedJoin",
+      "dependencies": [
+        "IndexedModel"
+      ],
+      "bytes": 4763,
+      "sha256": "420db9bc0180e7adbc6c5cb8b4d294b8d671398d56bdf1df5da3021a9aa25beb",
+      "blob": "f4308acf6372e29f1ea68b93cb0dd6fc5de76f60"
+    },
+    {
+      "name": "AnchorStock",
+      "dependencies": [],
+      "bytes": 5647,
+      "sha256": "fc6b2544315b9960065d0d8cb940a460c04a7de5a908ab3e91511414e2e954c6",
+      "blob": "d6ab1b45e61cff69417380342a511ace2b7e847b"
+    },
+    {
+      "name": "IndexedTransport",
+      "dependencies": [
+        "IndexedModel",
+        "AnchorStock"
+      ],
+      "bytes": 2247,
+      "sha256": "94b8a914a9a092f94a088549e34d93792ecd650e7d9e5c1a749effbec2abc6cf",
+      "blob": "de7adf0af60c58f077e14f0919029921c18e45ab"
+    },
+    {
+      "name": "IndexedRealized",
+      "dependencies": [
+        "IndexedJoin",
+        "IndexedTransport"
+      ],
+      "bytes": 1948,
+      "sha256": "f7727efc98ae6bc2c2f4c1eaa9c19b118c3d245f54d5cf6e7b218bc9808387f2",
+      "blob": "83dba84c89b8823e02023a8f03f1d62b84c1fdef"
+    },
+    {
+      "name": "CubeBlocks",
+      "dependencies": [
+        "Pattern"
+      ],
+      "bytes": 10932,
+      "sha256": "816ee80984b06415ae17c7a689f57bbdc0b1bd75d4243c12b6cacd97db4d3064",
+      "blob": "02641def5dba94c43ad8c7a0d92df3ee087cd01c"
+    },
+    {
+      "name": "Compose",
+      "dependencies": [
+        "FamilySpec"
+      ],
+      "bytes": 2338,
+      "sha256": "12ad5a1de89bba67e8afb953ba407181cf7bbdbbb0e52dbcde4b7f0911ce07ae",
+      "blob": "91b4d1e5ee6fcc3e61d73395603ad9a4e720c7b5"
+    },
+    {
+      "name": "LayoutCompose",
+      "dependencies": [
+        "Compose"
+      ],
+      "bytes": 1437,
+      "sha256": "8bc6ba36a3c4f0dfa9ef155f58906e2bd3b6fa5940d5a856d073f2bbf1eeb216",
+      "blob": "bc59b05ec63ae8374c651608bd1269437bd789ef"
+    },
+    {
+      "name": "FourSixGraph",
+      "dependencies": [
+        "FourSixClassification",
+        "IndexedRealized",
+        "CubeBlocks",
+        "LayoutCompose"
+      ],
+      "bytes": 2723,
+      "sha256": "731d3f9680f980cc8f09480f1edd2e7bd3699c7d86516c310f61b83d14eda2be",
+      "blob": "5fe3d0764c273edb0984f4d595b507c931a4b0af"
+    },
+    {
+      "name": "ThreeFourSixGraph",
+      "dependencies": [
+        "ThreeFourSix",
+        "FourSixGraph"
+      ],
+      "bytes": 3467,
+      "sha256": "a6d10ad9d1c211beaeef7b4beb8d7f27a72c7f7faed171145f80975d79479e65",
+      "blob": "84ebd99206a04c9ba359088833d4b62dc9421e70"
+    },
+    {
+      "name": "ThreeFourSixTail",
+      "dependencies": [
+        "ThreeFourSix"
+      ],
+      "bytes": 7179,
+      "sha256": "5f47fd90d0dcd338af3d5278c23bf4d3e9b6f2dac03062a286ab172032b8503c",
+      "blob": "9c79705b1d964c4819b0b33671fd13d1c65b718f"
+    },
+    {
+      "name": "ThreeFourSixFive",
+      "dependencies": [
+        "ThreeFourSixTail",
+        "SevenFiniteCore"
+      ],
+      "bytes": 2686,
+      "sha256": "a879b0652c2c8d844b2322a07c36b0b853161028d70183df7f8c43f0c83555ed",
+      "blob": "06825ae43340d70b75fa74060227dc42eeb09e4e"
+    },
+    {
+      "name": "ThreeStandalone",
+      "dependencies": [],
+      "bytes": 23044,
+      "sha256": "6e20a9c1df2a7f3e4d26a6787fdd4d46a83355f151e727128e9f74c2bbf08100",
+      "blob": "b842aa7640f84d368527b92920d3128fcb11c489"
+    },
+    {
+      "name": "SevenFiniteChunk0",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2143,
+      "sha256": "cf13ee249e312730fa4148c22d8e3675b06ea313e2755cbd2abe13f87a904d8b",
+      "blob": "9bb3443a168b52c2b5ffcdc3fd9951ec8725b49e"
+    },
+    {
+      "name": "SevenFiniteChunk1",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2585,
+      "sha256": "8da9bf0ea02d665899fcec8b6e45854986f38a6e8c763841e7d0fb37601faf0f",
+      "blob": "66af0cafdb499f0a1881a11079616f9ce2db060e"
+    },
+    {
+      "name": "SevenFiniteChunk2",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3297,
+      "sha256": "5a52d03aaa71cc6ec689e24d46776bbb966d577df6dc144e7553af5360a55312",
+      "blob": "a7d51b9ac661656ec4e6fc6ac6cbb53e4c536f60"
+    },
+    {
+      "name": "SevenFiniteChunk3",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 2926,
+      "sha256": "e458160f683d4fd2f5ade5c92dc7a953e865857eadb762899face2b74f27a101",
+      "blob": "2dcb84b954cea5fcaae3aa6a71460ea80d3c7440"
+    },
+    {
+      "name": "SevenFiniteChunk4",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3584,
+      "sha256": "dbea5dd1b5e7289d7dc516451413d5540d9a2a27aa710552c916ce34097fcf5b",
+      "blob": "611dd3b78104f73ca47f8fc610aa6b8f85acc713"
+    },
+    {
+      "name": "SevenFiniteChunk5",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 3677,
+      "sha256": "735615b29868979b47d7076f4bef0379a94fd1de2d42b6291279c00ea8a88a8f",
+      "blob": "55cef5648f9181a737c40509ea1b60b63cc4b172"
+    },
+    {
+      "name": "SevenFiniteChunk6",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4878,
+      "sha256": "b1c3433908e578df8b486d4d1bab88ae4cfc301628e5a540d6dc8ffe7dc0317c",
+      "blob": "1cb7b3832b8b6faeec9a0d0e8529dce8d22bfd17"
+    },
+    {
+      "name": "SevenFiniteChunk7",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4585,
+      "sha256": "04d8724764986d51c28a87ca846387b03d7d2661030ff709fce679e3e0fbc783",
+      "blob": "610b182449522893a8f1061146192963e34226f6"
+    },
+    {
+      "name": "SevenFiniteChunk8",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 4787,
+      "sha256": "6fcffa482ff95b1f0a3f127fcfc3720f23012c9066d4f806e96cead56421c5e2",
+      "blob": "46666c4ee60ecce1e9b849a3ee3ea171abb5970b"
+    },
+    {
+      "name": "SevenFiniteChunk9",
+      "dependencies": [
+        "SevenFiniteCore"
+      ],
+      "bytes": 1743,
+      "sha256": "4f4ee8db67d5527051e7387f039fc6b764b82875f0e6370e5baf5582db430870",
+      "blob": "4fa37a83ce918f658190b358f83c6cb572dc42ce"
+    },
+    {
+      "name": "SevenFiniteRows",
+      "dependencies": [
+        "SevenFiniteChunk0",
+        "SevenFiniteChunk1",
+        "SevenFiniteChunk2",
+        "SevenFiniteChunk3",
+        "SevenFiniteChunk4",
+        "SevenFiniteChunk5",
+        "SevenFiniteChunk6",
+        "SevenFiniteChunk7",
+        "SevenFiniteChunk8",
+        "SevenFiniteChunk9"
+      ],
+      "bytes": 6743,
+      "sha256": "5ae0f0b88f5b10f7c5bbffeb1f84ec3eeacc584a0ea4e339c4962fc1067fa372",
+      "blob": "5c98cee33ab8ff7c27653f7e2f74af0ff0427a0f"
+    },
+    {
+      "name": "SevenFiniteFinish",
+      "dependencies": [
+        "SevenFiniteRows"
+      ],
+      "bytes": 1325,
+      "sha256": "a767ea240f48252d57a9fefe242367507af6b772eebdfa43dfcfe32c14ba7686",
+      "blob": "73e6c43c12f5451e1c4a19fed62d58d45db34041"
+    },
+    {
+      "name": "SevenFiniteStock",
+      "dependencies": [
+        "ThreeStandalone",
+        "SevenFiniteFinish"
+      ],
+      "bytes": 1742,
+      "sha256": "e946fde642c0cd29262943b380c0e702f7c925971fc6580c4298d20663aa112b",
+      "blob": "875a64275d2a390f35a436c1ac42dffe45ab3f38"
+    },
+    {
+      "name": "ThreeFourSixAvoid",
+      "dependencies": [
+        "ThreeFourSixGraph",
+        "ThreeFourSixFive",
+        "SevenFiniteStock"
+      ],
+      "bytes": 583,
+      "sha256": "8cbefc6d7379094222513dfb607bd6ed877401135d12c7c7158ae05c659c0ff4",
+      "blob": "84394eff6bf5e44f229627c23446e9be91685dd4"
+    },
+    {
+      "name": "XorDataCore",
+      "dependencies": [
+        "XorArithmetic"
+      ],
+      "bytes": 1213,
+      "sha256": "73a19b672d9e25e1e660d532e44fa4eecb2385efec9190f7e0381cf9027dd181",
+      "blob": "3dc1d35b55f950972872a7628570f3713e3cd9d6"
+    },
+    {
+      "name": "XorChunk0",
+      "dependencies": [
+        "XorDataCore"
+      ],
+      "bytes": 1554,
+      "sha256": "b936dccfb84994987711c4145625b6ee6b20aca7b703fe21b049f86d6e13df26",
+      "blob": "9263085db7a4b10f0429ac96eac8f0b4e418392b"
+    },
+    {
+      "name": "XorChunk1",
+      "dependencies": [
+        "XorDataCore"
+      ],
+      "bytes": 1752,
+      "sha256": "bb8ebb581ae49cf00a5e761eb266176f3521fad9c8aa768d0445058590ead192",
+      "blob": "f01d61a182f444422b07b78e341aedad0c6fadcb"
+    },
+    {
+      "name": "XorChunk2",
+      "dependencies": [
+        "XorDataCore"
+      ],
+      "bytes": 1810,
+      "sha256": "4d13c31c1f6f0c0e28ee8753bb3ebaf72cad82dad45cbc4cdf0dcb7abee5369d",
+      "blob": "52f0075bca27df71e324b7ace0896d93483a50a4"
+    },
+    {
+      "name": "XorChunk3",
+      "dependencies": [
+        "XorDataCore"
+      ],
+      "bytes": 1841,
+      "sha256": "d2dda4977ebda7a21c1f256e387808e92e7c8fa0c941a1c5970bc460c54ae239",
+      "blob": "2a4c60069f4f37411e08f23a08a09e17dcbf9526"
+    },
+    {
+      "name": "XorChunk4",
+      "dependencies": [
+        "XorDataCore"
+      ],
+      "bytes": 1445,
+      "sha256": "f383d8cfa0ac611a24a296f1f90d1c52cee57c2ac3bf559561f522c849c68417",
+      "blob": "e4595492ddc21999ab68b987b1db5a7c773f2c5c"
+    },
+    {
+      "name": "XorClassification",
+      "dependencies": [
+        "XorChunk0",
+        "XorChunk1",
+        "XorChunk2",
+        "XorChunk3",
+        "XorChunk4"
+      ],
+      "bytes": 15620,
+      "sha256": "4d099af8867360c3baff832446a5116ab01bf49491a489d84a254e090a85c135",
+      "blob": "ad1f618a285fa9ef521666761e8396e99f46ebaa"
+    },
+    {
+      "name": "FamilyClassification",
+      "dependencies": [
+        "XorClassification",
+        "FamilySpec"
+      ],
+      "bytes": 1632,
+      "sha256": "9da64af49dea836068403a075b898dbde0c866e937f9d4f5e474d108a25f34e5",
+      "blob": "3f41fa906b461059b7e2d563d2027993fae4ab5c"
+    },
+    {
+      "name": "FamilyFixed",
+      "dependencies": [
+        "FamilyClassification"
+      ],
+      "bytes": 611,
+      "sha256": "9facfed60939752c6461a5c7f204aeb2c89b01a0ca3877b416672892096e0aaf",
+      "blob": "19613dbb0f3a48c4f309d2ef6d00db69ede490fa"
+    },
+    {
+      "name": "SevenFiniteClassification",
+      "dependencies": [
+        "SevenFiniteFinish",
+        "FamilyFixed"
+      ],
+      "bytes": 3440,
+      "sha256": "f5a7851d74b6dc10aa0f91c21d1a1baf0e18421aadcc97ed78ba0321c7ddc42f",
+      "blob": "40e60d3693bb2e49534c9712cbcf05f3b9c009cf"
+    },
+    {
+      "name": "PatternJoin",
+      "dependencies": [
+        "Pattern"
+      ],
+      "bytes": 4637,
+      "sha256": "7796917716de9706bfdeb5433a16532d391492930b3524720c354983a2abcefc",
+      "blob": "b20eb914ee55b3646322369a7abd66a0ea897787"
+    },
+    {
+      "name": "Realized",
+      "dependencies": [
+        "PatternJoin",
+        "Compose",
+        "CubeBlocks"
+      ],
+      "bytes": 1715,
+      "sha256": "1e275759cfaa0dbfd7cd6397c7d44d0628824773b39a9a2fe345cd2041968c8b",
+      "blob": "1ffbd25918e288d9324194db5d6b4dd9b007ce0a"
+    },
+    {
+      "name": "Size",
+      "dependencies": [
+        "FamilySpec"
+      ],
+      "bytes": 478,
+      "sha256": "b8adb3ff04a5bd54fa74ff76e9730004b2d5195801493ae520b37243a008bae0",
+      "blob": "aaf3b95d29cb52cae1461df5d40ef30229513e11"
+    },
+    {
+      "name": "Transport",
+      "dependencies": [
+        "Realized",
+        "AnchorStock",
+        "Size"
+      ],
+      "bytes": 2538,
+      "sha256": "dc414d601e38b245d3b05fff69acbacf50c6fb151e3ca1ebe1adc7e5de8d57b4",
+      "blob": "2de74fe3e94364a1a5c19c788a4342485c21a33d"
+    },
+    {
+      "name": "Shift",
+      "dependencies": [
+        "Transport",
+        "XorClassification"
+      ],
+      "bytes": 1021,
+      "sha256": "3f660063e5a34819ae08f3daac774ee73a2714af047fb63fa6c876e38191117d",
+      "blob": "f0e9675eb0c5ec8d952e32904aaf2a0f4fd48b76"
+    },
+    {
+      "name": "SevenFiniteAll",
+      "dependencies": [
+        "SevenFiniteClassification",
+        "SevenFiniteStock",
+        "Shift"
+      ],
+      "bytes": 590,
+      "sha256": "ea44369e238d7a25d06229d92e0cd51acb75ea9e42b390419ee2bc2a62afabb8",
+      "blob": "104c1b5cdc3cc2d1fd63c4f4b27fff78f2d52a7a"
+    },
+    {
+      "name": "FourSixAll",
+      "dependencies": [
+        "Palette432Dispatch",
+        "ThreeFourSixAvoid",
+        "SevenFiniteAll"
+      ],
+      "bytes": 570,
+      "sha256": "568c886a11426339ab6a8d00f5bd3e18f858471a773481ebb03ba189d1982704",
+      "blob": "2f129d1264addc4c7f63580494eab88c83d364b2"
+    }
+  ]
+}
