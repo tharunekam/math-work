@@ -23,7 +23,7 @@ def verify(t,j):
         arg=[row['bits'],row['D'],*row['pair'],row['period']]
         v=make(rec['abc'],arg,row['period'],stream_unit,indexed_records,log_enclosure)
         assert len(v[1])==row['seeds'];legs.append(v)
-    na,nb,dg=check_gap(*legs,rec['gap'])
+    na,nb,dg=check_gap(*legs,rec['gap'],rec.get('exponent_bound',10**201))
     out=dict(t=t,class_id=j,representatives=[na,nb],pairs=na*nb,digest=dg,maximum_denominator=rec['gap']['max_q'])
     (root/f'paired-source-replay-{t}-{j}.json').write_text(json.dumps(out,separators=(',',':'))+'\n'); print('REPLAY',t,j,na*nb,flush=True)
 if __name__=='__main__':

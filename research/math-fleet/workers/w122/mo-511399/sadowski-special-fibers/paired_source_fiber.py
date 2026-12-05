@@ -16,7 +16,7 @@ from special_fiber_rank import gp
 root=Path(__file__).resolve().parent
 def run(t,j):
     A=[1,12*t+7,12*t*t+19*t+8];st=next(r for r in json.loads((root/'integral-classes.json').read_bytes()) if r['t']==t);ds=st['classes'][j]['squarefree']
-    R=[A[0]*A[1],A[0]*A[2],A[1]*A[2]];B=sum(R);C=sum(a*b for a,b in combinations(R,2));dd=9**6*prod((a-b)**2 for a,b in combinations(R,2));shortA=81*C-27*B*B;log=lambda z:3*len(str(z));c1=11*(isqrt(dd)+1)*(8+log(dd))**4;c2=10**4*max(16*shortA**2,256*dd);HH=5*10**64*c1*log(c1)*(c1+log(c2));assert HH<10**200
+    R=[A[0]*A[1],A[0]*A[2],A[1]*A[2]];B=sum(R);C=sum(a*b for a,b in combinations(R,2));dd=9**6*prod((a-b)**2 for a,b in combinations(R,2));shortA=81*C-27*B*B;log=lambda z:3*len(str(z));c1=11*(isqrt(dd)+1)*(8+log(dd))**4;c2=10**4*max(16*shortA**2,256*dd);HH=5*10**64*c1*log(c1)*(c1+log(c2));exponent_bound=10**max(201,len(str(HH))+1)
     options=[];catalog=root/f'fiber-regulator-{t}.json'
     cached={row[1]:row[0] for row in json.loads(catalog.read_bytes())['legs'][j]} if catalog.exists() else {}
     for l,m in combinations(range(3),2):
@@ -37,8 +37,8 @@ def run(t,j):
         legs.append(dict(D=D,E=E,F=F,k=k,h=2*a*b,g=a+b,seeds=sorted(seeds)))
         summary.append(dict(D=D,estimate=est,pair=[l,m],period=period,bits=E.bit_length(),seeds=len(seeds),unit_sha256=sha256(fmpz(E).str().encode()).hexdigest()))
     assert len(legs)==2
-    gap=paircheck(*legs);assert 8000*int(gap['max_q'])<10**285
-    _,_,D,l,m,ns=options[0];a,b=A[l],A[m];k=b-a;bound=10**285;fs=factorint(k);end=2*a*b*bound+a+b
+    gap=paircheck(*legs,exponent_bound=exponent_bound);finite_exponent=max(285,len(gap['max_q'])+5);assert 8000*int(gap['max_q'])<10**finite_exponent
+    _,_,D,l,m,ns=options[0];a,b=A[l],A[m];k=b-a;bound=10**finite_exponent;fs=factorint(k);end=2*a*b*bound+a+b
     def finite(solver):
         seen=set();num=0
         for u,v in solver(D,k,fs,end):
@@ -49,6 +49,6 @@ def run(t,j):
             y=isqrt(prod(factors));assert y*y==prod(factors);seen.add((x,y))
         return sorted(seen),num
     first=finite(fast_records);assert first==finite(records)
-    z=dict(t=t,abc=A,squarefree=ds,class_id=j,height_start=HH,legs=summary,gap=gap,finite_exponent=285,marks=first[0],norms=first[1])
+    z=dict(t=t,abc=A,squarefree=ds,class_id=j,height_start=HH,legs=summary,gap=gap,finite_exponent=finite_exponent,exponent_bound=exponent_bound,marks=first[0],norms=first[1])
     (root/f'paired-source-{t}-{j}.json').write_text(json.dumps(z,separators=(',',':'))+'\n');print('GLOBAL',t,j,ds,first,gap['pairs'],flush=True)
 if __name__=='__main__':run(*map(int,sys.argv[1:]))

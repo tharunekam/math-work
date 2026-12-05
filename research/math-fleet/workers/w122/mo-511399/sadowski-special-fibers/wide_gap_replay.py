@@ -52,21 +52,22 @@ def make(abc,op,limit,unit_solver=None,norm_solver=None,log_solver=logquad):
     ls=[log_solver(u,v,D) if v>=0 else sub(lc,log_solver(u,-v,D)) for u,v in sorted(seeds)]
     return unit,ls,h
 
-def check_gap(first,second,gap):
+def check_gap(first,second,gap,exponent_bound=H):
     E,A,h=first;F,B,hh=second;tau=quotient(E,F)
     options=[]
+    low=max(212,len(str(exponent_bound))+10);high_limit=max(280,low+68)
     for p,q in convergents(sum(tau)/2):
-        if q>10**280:break
-        if q<10**212:continue
+        if q>10**high_limit:break
+        if q<10**low:continue
         high=max(abs(q*v-p) for v in tau);high=ceil(high.numerator*K,high.denominator)
-        if H*high<K//1000:options.append((p,q,high))
+        if exponent_bound*high<K//1000:options.append((p,q,high))
     offset=lograt(hh,h);d=sha256();mx=0
     for x in A:
         for y in B:
             l,u=quotient(sub(combine(offset,x),y),F);l=l.numerator*K//l.denominator;u=ceil(u.numerator*K,u.denominator)
             for p,q,high in options:
                 k=(q*(l+u)+K)//(2*K);ll=q*l-k*K;uu=q*u-k*K
-                if ll*uu>0 and 2*max(abs(ll),abs(uu))<=K and min(abs(ll),abs(uu))-H*high>K//1000:
+                if ll*uu>0 and 2*max(abs(ll),abs(uu))<=K and min(abs(ll),abs(uu))-exponent_bound*high>K//1000:
                     d.update(f'{p},{q},{k}\n'.encode());mx=max(mx,q);break
             else:raise ArithmeticError('inconclusive gap')
     assert d.hexdigest()==gap['gap_digest'] and mx==int(gap['max_q']) and len(A)*len(B)==gap['pairs']

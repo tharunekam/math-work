@@ -39,16 +39,17 @@ def seedlogs(leg):
         ans.append(L if y>=0 else 2*arb(k).log()-L)
     return ans
 
-def paircheck(first,second):
+def paircheck(first,second,exponent_bound=M):
     a,b=first,second
     assert a['D']!=b['D'] and a['h']*b['k']!=b['h']*a['k']
     E=(arb(a['E'])+a['F']*arb(a['D']).sqrt()).log();F=(arb(b['E'])+b['F']*arb(b['D']).sqrt()).log();assert E>1 and F>1
     T=interval(E/F);qs=[]
+    low=max(212,len(str(exponent_bound))+10);high=max(280,low+68)
     for p,q in convergents(Fraction(sum(T),2*K)):
-        if q>10**280:break
-        if q<10**212:continue
+        if q>10**high:break
+        if q<10**low:continue
         upper=max(abs(q*t-p*K) for t in T)
-        if M*upper<K//1000:qs.append((p,q,upper))
+        if exponent_bound*upper<K//1000:qs.append((p,q,upper))
     assert qs
     left=seedlogs(a);right=seedlogs(b);constant=(arb(b['h'])/a['h']).log();digest=sha256();largest=0;count=0
     for x in left:
@@ -57,7 +58,7 @@ def paircheck(first,second):
             for p,q,upper in qs:
                 k=(q*(lo+hi)+K)//(2*K);d=q*lo-k*K;f=q*hi-k*K
                 if d*f<=0 or 2*max(abs(d),abs(f))>K:continue
-                if min(abs(d),abs(f))-M*upper<=K//1000:continue
+                if min(abs(d),abs(f))-exponent_bound*upper<=K//1000:continue
                 largest=max(q,largest);count+=1;digest.update(f'{p},{q},{k}\n'.encode());break
             else:raise ValueError('unresolved gap for a pair of representatives')
     assert count==len(left)*len(right)
