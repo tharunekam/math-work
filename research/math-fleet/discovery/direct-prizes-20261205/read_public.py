@@ -26,8 +26,7 @@ git(up,"fetch","--depth=1","--no-tags","--filter=blob:none","origin","refs/heads
 uh=git(up,"rev-parse","refs/snapshot/main").strip()
 paths=set(git(up,"ls-tree","-r","--name-only",uh,"proofs","disproofs","reductions","refutations").splitlines())
 catalog=json.loads(git(up,"show",uh+":data/catalog.json"))
-rows=[p for p in catalog["problems"] if p["kind"]=="open" and p["prize"] and ".variants." not in p["id"]
-      and p["erdosState"] in ["open","falsifiable","verifiable","open (Lean)"]]
+rows=[p for p in catalog["problems"] if p["kind"]=="open" and p["prize"]]
 git(fleet,"fetch","--depth=1","--no-tags","--filter=blob:none","origin",
     "+refs/heads/research/math-fleet/w*:refs/snapshot/workers/w*",
     "+refs/heads/agent-operations:refs/snapshot/operations",
@@ -127,10 +126,10 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
     candidate=list(ex.map(inspect,candidate))
 for c in candidate:
     i=c["id"]
-    if c["fork_matching_count"]==0 and len(c["reductions"])<=2:
+    if c["id"] in {"Erdos711.erdos_711.parts.i","Erdos32.erdos_32.variants.log_bound","Erdos500.erdos_500.variants.turan_conjecture","Erdos604.erdos_604.variants.sqrt_log","Erdos138.erdos_138.variants.quotient","Erdos165.erdos_165.variants.conjecture","Erdos595.erdos_595","Erdos601.erdos_601"}:
         proof="proofs/"+i+".lean"
         c["signed"]=get("queue",{"view":"earliest","paths":proof})
-        c["pending"]=get("pending",{"view":"earliest","paths":proof})
+        c["pending_source_requires_author"]=True
         c["pending_fork"]=get("pending",{"view":"earliest","paths":proof,"by":"tharunekam"})
         c["root_first_five_signed"]=get("queue",{"view":"earliest","paths":",".join(p.format(i=i) for p in template)})
 
