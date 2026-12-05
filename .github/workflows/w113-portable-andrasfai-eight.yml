@@ -1,0 +1,66 @@
+name: W113 verify the strict eight-class F3 inequality and the 27 original graph maps
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/F3-native-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-f3-portable-kernel
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 80
+    steps:
+      - name: Preserve upstream worktree paths and Git blob line endings
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Recover the authenticated original graph and primary native diagnostics
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I -u "evidence/research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/check_f3_native.py" originals
+      - name: Install pinned Lean for Windows
+        working-directory: formal
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"
+          $stage = Join-Path $env:RUNNER_TEMP "elan-win"
+          Invoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle
+          if ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }
+          Expand-Archive $bundle -DestinationPath $stage
+          & "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $leanBin = Join-Path $env:USERPROFILE ".elan/bin"
+          $leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $version = (Get-Content lean-toolchain -Raw).Trim()
+          if ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }
+          & "$leanBin/elan.exe" toolchain install $version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Recover pinned Mathlib imports
+        working-directory: formal
+        run: python -I -u "../evidence/research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/check_f3_native.py" cache
+      - name: Check original F3 real policies and all 27 source-bound maps
+        working-directory: formal
+        run: lake env python -I -u "../evidence/research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/check_f3_native.py" kernel
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w113-f3-strict-originals-${{ github.run_id }}
+          path: ${{ runner.temp }}/w113-F3/
+          if-no-files-found: warn
+          retention-days: 30
