@@ -75,7 +75,7 @@ theorem exactMiddle : mid 28006150079 3036 410 = (-1337967998 : ℤ) := by
   have h := finish (x := 28006150079) (y := 3036) (Re := 410) (s := 54) (d := 15) (A := 4620288) (M := 0)
     (by decide) (by decide) (by decide) (fun n hn => by nlinarith) (by decide) (by decide)
   have h' : mid 28006150079 3036 410 = state 28006150079 3036 410 54 4620288 := by
-    simpa only [Int.ModEq, Int.emod_zero] using h
+    exact Int.modEq_zero_iff.mp h
   exact h'.trans at4620288
 end W844MiddleBenchmark
 end

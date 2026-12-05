@@ -1202,6 +1202,37 @@ end H2EasyI
 end
 
 section
+open H2TargetOrd
+namespace W844Order
+noncomputable def incFrom (l : List ℕ) : ℕ → Bool :=
+  List.rec (motive := fun _ => ℕ → Bool) (fun _ => true)
+    (fun p _ ih a => Bool.rec false (ih p) (Nat.blt a p)) l
+theorem incFrom_spec : ∀ (l : List ℕ) (a : ℕ), incFrom l a = true →
+    (∀ q ∈ l, a < q) ∧ l.Pairwise (· < ·) := by
+  intro l
+  induction l with
+  | nil => intro _ _; simp
+  | cons p t ih =>
+    intro a h
+    have h' : Bool.rec (motive := fun _ => Bool) false (incFrom t p) (Nat.blt a p) = true := h
+    cases hb : Nat.blt a p with
+    | false => rw [hb] at h'; exact absurd h' (by simp)
+    | true =>
+      rw [hb] at h'
+      have hap := Nat.blt_eq.mp hb
+      obtain ⟨h1, h2⟩ := ih p h'
+      refine ⟨fun q hq => ?_, List.pairwise_cons.mpr ⟨h1, h2⟩⟩
+      rcases List.mem_cons.mp hq with rfl | hq
+      · exact hap
+      · exact lt_trans hap (h1 q hq)
+set_option maxRecDepth 200000 in
+def sortedB31110 : incFrom (primes 31110) 0 = true := by decide +kernel
+theorem sorted31110 : (primes 31110).Pairwise (· < ·) := (incFrom_spec _ _ sortedB31110).2
+end W844Order
+end
+
+section
+open W844Order
 open Finset
 open H2Glue H2EasyI
 namespace H2Cursor
@@ -1364,6 +1395,7 @@ end H2Cursor
 end
 
 section
+open W844Order
 open Finset
 namespace H2Rank
 theorem pi_sub_one {y p : ℕ} (hp : y + 1 ≤ p) :
@@ -1379,6 +1411,7 @@ end H2Rank
 end
 
 section
+open W844Order
 open Finset H2TargetOrd H2SegT H2Primes H2Masks H2Phi
 namespace H2TargetRank
 theorem primeCount_list {y : ℕ} {l : List ℕ} (h : PrimeList y l) :
@@ -1402,6 +1435,7 @@ end H2TargetRank
 end
 
 section
+open W844Order
 open H2P2 H2Glue H2Demo
 open H2Primes H2Enum H2Masks
 namespace H2WheelF
@@ -1433,6 +1467,7 @@ end H2WheelF
 end
 
 section
+open W844Order
 open H2WheelF H2Masks H2TargetOrd
 namespace H2FL
 set_option maxRecDepth 100000 in
@@ -1448,6 +1483,7 @@ end H2FL
 end
 
 section
+open W844Order
 open Finset
 namespace H2EasyI
 theorem QI_conv {x y Re ke D D' M j j' : ℕ} {v : ℕ × ℕ} (hD : 0 < D) (hD' : 0 < D')
@@ -1463,6 +1499,7 @@ end H2EasyI
 end
 
 section
+open W844Order
 open Finset
 open H2EasyI H2Phi H2SegT H2Lmo
 namespace H2EasyIFinal
@@ -1558,6 +1595,7 @@ end H2EasyIFinal
 end
 
 section
+open W844Order
 open H2EasyI H2Cursor H2TargetOrd H2WheelF H2FL
 namespace H2EI2
 abbrev C := QI 30110134441897 31110 2343 2400 (2^10) 0
@@ -1754,6 +1792,7 @@ end H2EI2
 end
 
 section
+open W844Order
 open Finset H2EasyI H2EasyIFinal H2TargetOrd H2TargetRank H2Lmo H2SegT
 namespace H2CatI2
 theorem sq_sum (m : ℕ) (a b : ℤ) :
@@ -1801,6 +1840,7 @@ end H2CatI2
 end
 
 section
+open W844Order
 open Finset H2Phi H2Seg H2Count H2Demo H2Glue H2Enum H2Masks H2Primes H2SegT H2P2
 namespace H1P2E
 def Lv (e : ℕ × ℕ × ℕ × ℕ) : Prop :=
