@@ -5,10 +5,10 @@
   "problem_id": "oeis-a087597",
   "root": "OMA.S_oeis_a087597.main",
   "goal": "a087597Set.Infinite",
-  "status": "IN_PROGRESS",
+  "status": "CHECKPOINTED_FOR_CONTINUATION",
   "root_proved": false,
   "root_submitted": false,
-  "updated_at_utc": "2026-12-05 11:28:53 UTC",
+  "updated_at_utc": "2026-12-05 11:42:53 UTC",
   "claim_file": "CLAIM.json",
   "results": "RESULTS.md",
   "complete_input_prefix": {
@@ -41,7 +41,12 @@
     "canonical_147": {
       "source_commit": "7a4d101173e61cdce0f4cb9c6813b743913f86b4",
       "run": 47510553162,
-      "status": "queued"
+      "status": "passed",
+      "job": 145644588845,
+      "receipt": "census/CENSUS447_HOSTED.json",
+      "receipt_commit": "06eb24525b934de3946c7bff533dbd62d7896f1e",
+      "artifact_id": 15930880469,
+      "artifact_sha256": "3256bae09bf9fd6c2125d3a4753a8794b11a1f952ea7ae21d33b19498322bb6e"
     },
     "axiom_free_147_rows": "census/CHECKED_WORDS_147_KERNEL.json",
     "canonical_H2": {
@@ -56,13 +61,26 @@
       "run": 47509147090,
       "job": 145640155456,
       "receipt_commit": "a0df40b66a5cb23bc2e0600085bc7ca15532f660"
+    },
+    "registered_seven": {
+      "status": "passed",
+      "run": 47509147086,
+      "job": 145640155473,
+      "receipt_commit": "32d2e042a5a910c5337896b38fe1216b9375f95f",
+      "receipt": "runs/a087597/receipts/hosted-registered-seven-23a97446.json"
+    },
+    "recurrent_51": {
+      "status": "passed",
+      "receipt": "distribution/output-indices/consecutive/RECURRENT_KERNEL.json",
+      "commit": "15ac414713cc0337aedf568f01ad71fe433e37f2"
     }
   },
   "work_in_progress": {
     "constructive_route": "Constructive lower coefficients, fourth-prime obstruction, and quartic and quintic exclusions are documented in RESULTS.md.",
     "registered_two_block": "An actual compatible nonconstant upper/lower word is still missing. Primitive widths through 376 are excluded; a positive candidate requires a further base-ten Wieferich prime. See h2-no-lift/FOURTH_WIEFERICH.md.",
     "local_density": "distribution/five-adic/README.md",
-    "archive": "The complete 23-digit archive and corrected provenance replay are green. Cumulative canonical 147 checking is recorded separately."
+    "archive": "All 23-digit archive replays, 147 canonical memberships, seven registered repdigit families, the H2 nonconstant-upper equivalence, the recurring 51-term lower construction, the six-suffix obstruction, the first missing output index and the 24-digit boundary check have clean receipts.",
+    "next_mathematical_obligation": "Produce an unbounded family of triangular inputs with triangular output, or a different infinitude proof. The sufficient registered two-block certificate still lacks compatible nonconstant words. Additional uniform-edge restrictions are in runs/a087597/uniform-edges/RESULT.md."
   },
   "fleet_publication": {
     "reconciled_upstream_step": {
@@ -100,6 +118,10 @@
       {
         "pr": 181096,
         "landed": "46a8ec253e07c0e5272ef27311b2b7180b4480b3"
+      },
+      {
+        "pr": 181544,
+        "landed": "4f4b489f109773cc9bf511ab8d75ae8b1d8086b6"
       }
     ],
     "individual_site_credits": {
@@ -131,6 +153,21 @@
       "reduction_steps": 95,
       "source": "https://lefttosolve.com/a/tharunekam",
       "public_profile_sha256": "dce1d3ddae780064d60753c573066678e575f5959e511de4b1c88963be20a419"
+    },
+    "audit": {
+      "six_canonical_landings_through": "2026-12-05T11:35:03Z",
+      "primary_record": "https://github.com/tharunekam/math-work/blob/6f358609714f775a9cc49fa387e3ba079e6b3c97/verification/oma-publication/reconciliation/2026-12-05/account-window-0753-1135.json",
+      "later_step_credit": "https://github.com/tharunekam/math-work/blob/86970395ade1bac107b6b5cdfb0fe04f33d80cdd/verification/oma-publication/reconciliation/2026-12-05/canonical-pr-landing-181544.json",
+      "previously_merged_whole_submission": {
+        "id": "arxiv-2402.00648",
+        "receipt": 11273,
+        "merged_at": "2026-12-04T06:07:41Z",
+        "points_posted_at": "2026-12-05T08:52:54.318741Z",
+        "points": 59,
+        "awarded_first_solution": false,
+        "review": "pending",
+        "record": "https://github.com/tharunekam/math-work/blob/2149ae639262e35310fcaec6daa061d142bf8d14/verification/oma-publication/multiview-credit-20261205/README.md"
+      }
     }
   },
   "files_are_research_work": true,
@@ -263,6 +300,22 @@
     ],
     "certificates_commit": "ecf14fe7b79be6b4e99c102edba5e2ff4183248b",
     "proof": "census/inverse/README.md",
-    "positive_witness_membership": "All 59 listed inputs occur in the independently Lean-verified 147-word certificate."
+    "positive_witness_membership": "All 59 listed inputs occur in the independently Lean-verified 147-word certificate.",
+    "least_missing_lean_commit": "5533efc798e78d0b9a9a173cb2732909f8188a73"
+  },
+  "infinite_output_obstructions": {
+    "index_modulus": 2000,
+    "number_of_index_residue_classes": 24,
+    "impossible_suffixes": [
+      916,
+      920,
+      925,
+      970,
+      975,
+      986
+    ],
+    "all_lengths_kernel_commit": "efe6c6020ec1846d4bddfec1dfdc731dfe916d53",
+    "physical_families_commit": "15ac414713cc0337aedf568f01ad71fe433e37f2",
+    "notes": "Each class contains exp(c sqrt(log X)) explicitly constructed physically attainable triangular outputs through X, all without a triangular preimage."
   }
 }
