@@ -82,23 +82,24 @@ def expected(n,old,maps):
                 aggregate[goal,int(j)].append(int(bits[::-1],2))
     return {key:sorted(xs) for key,xs in aggregate.items()}
 
-def replay(n,old,required,dirs):
+def replay(n,old,required,dirs,partial=False):
     roots={};total_nodes=0;total_leaves=0;positive=0
     cap={6:None,7:None,8:None,9:23,10:36,11:54,12:75}[n]
     for folder in dirs:
-        for p in sorted(folder.rglob(f'CensusN{n}E*P*.json.gz')):
+        for p in sorted(x for x in folder.rglob(f'CensusN{n}E*P*.json*') if x.name.endswith(('.json','.json.gz'))):
             tag=p.name.split('.')[0]
             goal,index=map(int,tag.split('E')[1].split('P'))
             require((goal,index) in required and tag not in roots,'unexpected or repeated root')
-            blob=json.loads(gzip.decompress(p.read_bytes()));c=blob['certificate']
+            raw=p.read_bytes(); blob=json.loads(gzip.decompress(raw) if p.suffix=='.gz' else raw);c=blob['certificate']
             require(int(c['base'])==old[index],'wrong original parent mask')
             links=required[goal,index];require(len(links)==len(set(links)),'duplicate positive link')
             nodes,leaves=verify_nodes(c,n-1,old[index],goal,links,cap)
             roots[tag]=hashlib.sha256(p.read_bytes()).hexdigest()
             total_nodes+=nodes;total_leaves+=leaves;positive+=len(links)
-    require(len(roots)==len(required),'missing certificate roots')
-    return {'order':n,'cases':len(roots),'nodes':total_nodes,'leaves':total_leaves,'positive_links':positive,'input_cap':cap,'archive_sha256':roots}
+    missing=[f'CensusN{n}E{goal}P{index}' for goal,index in sorted(required) if f'CensusN{n}E{goal}P{index}' not in roots]
+    if not partial: require(not missing,'missing certificate roots')
+    return {'order':n,'cases':len(roots),'nodes':total_nodes,'leaves':total_leaves,'positive_links':positive,'required_cases':len(required),'missing_cases':missing,'input_cap':cap,'archive_sha256':roots}
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('order',type=int);ap.add_argument('parents',type=Path);ap.add_argument('--maps',nargs='+',type=Path,required=True);ap.add_argument('--directories',nargs='+',type=Path,required=True)
-    a=ap.parse_args();base=parents(a.order,a.parents); print(json.dumps(replay(a.order,base,expected(a.order,base,a.maps),a.directories),sort_keys=True))
+    ap.add_argument('--allow-partial',action='store_true',help='Permit an incomplete checkpoint and report each missing case.'); a=ap.parse_args();base=parents(a.order,a.parents); print(json.dumps(replay(a.order,base,expected(a.order,base,a.maps),a.directories,a.allow_partial),sort_keys=True))
