@@ -11,10 +11,10 @@ theorem paddedRank_inj (s : Finset Cell) : Function.Injective (paddedRank s) := 
   intro L K he
   apply Equiv.ext
   intro c
-  have eq := congrFun he c.val
-  simp only [paddedRank, dif_pos c.property] at eq
-  apply Fin.ext
-  omega
+  have ranks : ((L c).val : ℤ) + 1 = ((K c).val : ℤ) + 1 := by
+    simpa only [paddedRank, dif_pos c.property] using congrFun he c.val
+  have same : ((L c).val : ℤ) = ((K c).val : ℤ) := add_right_cancel ranks
+  exact Fin.ext (by exact_mod_cast same)
 
 theorem packed_swap {s : Finset Cell} {rank : HCGrid} (hr : PackedRanks s rank)
     (a b : Cell) (ha : a ∈ s) (hb : b ∈ s) :
