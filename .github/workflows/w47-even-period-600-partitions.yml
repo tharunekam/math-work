@@ -1,0 +1,54 @@
+name: Verify every fixed-class case of the even period-600 obstruction
+on:
+  push:
+    branches: [verification/w47-even-period-600-partitions]
+    paths: ['.github/workflows/w47-even-period-600-partitions.yml']
+permissions:
+  contents: read
+jobs:
+  case:
+    strategy:
+      fail-fast: false
+      matrix:
+        a: [0, 1, 2]
+        b: [0, 1, 2, 3, 4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 541a5b00706fd4408bc3ac687d24b5b36987cce2
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/period-upper
+      - name: Reconstruct and check the selected partition
+        shell: bash
+        env:
+          LABEL3: ${{ matrix.a }}
+          LABEL5: ${{ matrix.b }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 541a5b00706fd4408bc3ac687d24b5b36987cce2
+          mkdir results
+          git rev-parse HEAD > results/source-commit
+          python3 -m venv "$RUNNER_TEMP/w47-py"
+          "$RUNNER_TEMP/w47-py/bin/pip" --quiet install numpy==2.2.6
+          py="$RUNNER_TEMP/w47-py/bin/python"
+          cd 'research/math-fleet/workers/w47/runs/a154258/period-upper'
+          sha256sum pack-core.py split-600-even.py verify-core.py check-packed.cpp 600-0-restricted.json > "$GITHUB_WORKSPACE/results/source-sha256"
+          "$py" pack-core.py 600-0-restricted.json "$RUNNER_TEMP/full.pack"
+          "$py" split-600-even.py "$RUNNER_TEMP/full.pack" "$RUNNER_TEMP/case.pack" "$LABEL3" "$LABEL5" | tee "$GITHUB_WORKSPACE/results/case.json"
+          g++ --version > "$GITHUB_WORKSPACE/results/compiler"
+          g++ -std=c++17 -O3 -Wall -Wextra check-packed.cpp -o "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check" "$RUNNER_TEMP/case.pack" | tee "$GITHUB_WORKSPACE/results/result.json"
+          "$py" - <<'PY'
+          import json, os, pathlib
+          directory=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'results'
+          row=json.loads((directory/'result.json').read_text())
+          case=json.loads((directory/'case.json').read_text())
+          assert row['feasible'] is False and row['core']==102 and row['samples']==case['surviving_points']
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: even600-${{ matrix.a }}-${{ matrix.b }}
+          path: results/
