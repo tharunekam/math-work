@@ -69,7 +69,7 @@ theorem linear (A : Set ℕ) (B3 : NtupleCondition A 3) (d W l h v : ℕ)
   have base := count_identity A W v wp vp
   have predicted := congrArg (fun x : ℝ => (d:ℝ)*x) base
   unfold LinearAt
-  rw [←Nat.mul_assoc]
+  rw [←Nat.mul_assoc d W v]
   constructor
   · exact_mod_cast (show (count A ((d*W)*v):ℝ)≤(d:ℝ)*count A (W*v)+(W:ℝ)*v by
       dsimp only at predicted; nlinarith only [RU,id,predicted])

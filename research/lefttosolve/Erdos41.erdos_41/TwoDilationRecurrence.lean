@@ -35,7 +35,7 @@ private theorem smooth (A : ℕ→Set ℕ) (g : ℕ→ℕ)
     (powers A g 2 (by decide) two i _ (Nat.mul_pos (Nat.pow_pos (by decide)) kp))
     (powers A g 3 (by decide) three j k kp)
 
-private theorem reciprocal_bound (f : ℕ→ℝ) (B : ℕ)
+theorem reciprocal_bound (f : ℕ→ℝ) (B : ℕ)
     (bound : ∀n,B≤n → |f n|<1/((n+1:ℕ):ℝ)) : Tendsto f atTop (𝓝 0) := by
   apply Metric.tendsto_nhds.mpr
   intro ε ep
