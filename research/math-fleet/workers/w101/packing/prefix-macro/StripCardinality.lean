@@ -90,4 +90,29 @@ theorem strip_card_le_two (K : Finset ℕ) (r S : ℕ)
   have positive : 0 < (K.card : ℤ) * ((K.card : ℤ) - 2) := mul_pos (by omega) (by omega)
   nlinarith
 
+/-- With integral side parameters even a singleton is excluded: its odd
+perimeter contribution cannot equal twice an integer. -/
+theorem strip_labels_empty (K : Finset ℕ) (r S : ℕ)
+    (count : K.card = r ^ 2)
+    (perimeter : (∑ k ∈ K, (2 * k + 1)) = 2 * r * S)
+    (area : (∑ k ∈ K, k * (k + 1)) = S ^ 2) :
+    K = ∅ := by
+  have small := strip_card_le_two K r S count perimeter area
+  have hr : r ≤ 1 := by
+    by_contra! h
+    have four : 4 ≤ K.card := by
+      calc
+        4 = 2 * 2 := rfl
+        _ ≤ r * r := Nat.mul_le_mul h h
+        _ = r ^ 2 := (pow_two r).symm
+        _ = K.card := count.symm
+    omega
+  apply Finset.card_eq_zero.mp
+  rcases (show r = 0 ∨ r = 1 by omega) with hr | hr
+  · simpa [hr] using count
+  · have one : K.card = 1 := by simpa [hr] using count
+    obtain ⟨k, rfl⟩ := Finset.card_eq_one.mp one
+    have parity : 2 * k + 1 = 2 * S := by simpa [hr] using perimeter
+    omega
+
 end OblongPacking
