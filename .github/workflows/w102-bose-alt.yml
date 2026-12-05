@@ -1,0 +1,55 @@
+name: W102 alternate Bose host search
+on:
+  push:
+    branches: [research/math-fleet/w102]
+permissions:
+  contents: read
+jobs:
+  sweep:
+    if: >-
+      github.repository == 'tharunekam/math-work' &&
+      github.ref == 'refs/heads/research/math-fleet/w102' &&
+      startsWith(github.event.head_commit.message, '[w102-bose-alt] ')
+    concurrency:
+      group: w102-sample-227-alternate-two-host
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      INPUT_BASE: b64214ec2bc8459016e98b38bdd3a4be5cb333ce
+      WORKER: research/lefttosolve/mo-460505/w102
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Check out the triggering research code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - name: Restore immutable inputs and durable output
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin "$INPUT_BASE"
+          test "$(git rev-parse FETCH_HEAD)" = "$INPUT_BASE"
+          mkdir -p "$RUNNER_TEMP/w102-inputs" "$RUNNER_TEMP/w102-output"
+          git archive "$INPUT_BASE" "$WORKER/constructions" | tar -x -C "$RUNNER_TEMP/w102-inputs"
+          git fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          latest=$(git rev-parse FETCH_HEAD)
+          for guard in "$WORKER/hosted-search/sweep.py" "$WORKER/hosted-search/publish.py" ".github/workflows/w102-bose-alt.yml"; do
+            test "$(git rev-parse "$latest:$guard")" = "$(git rev-parse "$GITHUB_SHA:$guard")"
+          done
+          results="$WORKER/hosted-search/results"
+          if git cat-file -e "$latest:$results" 2>/dev/null; then
+            git archive "$latest:$results" | tar -x -C "$RUNNER_TEMP/w102-output"
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Check signed placements and publish each complete interval
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$WORKER/hosted-search/sweep.py" \
+            --inputs "$RUNNER_TEMP/w102-inputs/$WORKER/constructions" \
+            --out "$RUNNER_TEMP/w102-output" --publish
