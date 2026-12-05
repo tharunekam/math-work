@@ -1,0 +1,24 @@
+{
+  "scope": "Exactly six of the 28 placed oblongs in the fixed N52 198-square board may be repositioned, with four missing labels 10,13,19,35 inserted; the 102-square and label partition are fixed. Combined with previous radius 0..5 exhaustive results, at least seven of those 28 rectangles must move. Not a global N52 impossibility result.",
+  "source_commit": "ca4dd8b263bd0bdc2e83bc4069ff4365956289b8",
+  "source_blob": "977389ad7c7f93b671347cc3afd19d468a292868",
+  "source_sha256": "efcd5a140ee5092c1e2fa71840b9e3e316c5c43a65cc3fa92842516dbfff17eb",
+  "source_bytes": 5743,
+  "seed_commit": "aae9f75a77ae3318123842433413e204ed9d7cc9",
+  "prior_radius5_commit": "7079b0e5682b49439c7a4f2d50b3f206dd6acb4e",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "command": "g++ -O3 -std=c++17 radius6.cpp -o radius6 && ./radius6 > radius6.log",
+  "exit": 0,
+  "stdout_lines": 200,
+  "stdout_sha256": "5fefa7e8e6ef43e2651507f557b22b64147684d57bf0fcc7f5456a6d31135bf2",
+  "stdout_final": "all=376740 hit=25278 area=2833 nofit=0 uncovered=2634 exact=199 nodes=28238 success=0",
+  "combined_subsets": 499178,
+  "proof_of_completeness": [
+    "All 28 choose 6 deletion sets are enumerated exactly once. Every unchanged rectangle is an obstacle. Original gaps are 4-connected and none has area equal to any subset of missing labels; hence every gap must touch a deleted rectangle.",
+    "The graph of connected regions (original gaps and deleted rectangles) represents exactly the 4-connected components after deletion. Any new rectangle lies in a single component. Enumerate every subset of ten available labels and require a disjoint area allocation to these components.",
+    "For each orientation and integer-coordinate start, a summed-area table tests that the entire rectangle fits within the vacant cells. A two-dimensional difference array records the union of all such placements. A free cell not covered by any placement excludes a tiling.",
+    "In every completion, the first free cell in row-major order is the upper-left cell of its covering rectangle; otherwise an earlier cell would be free. Branch over every unused label and both orientations, requiring exact disjoint vacant-cell coverage. The recursion terminates by removing one label per step."
+  ],
+  "status": "complete computational exhaustion of radius 6; no Lean verification; no new canonical theorem or publication",
+  "ownership": "Independent support on existing cleanup branch, not a worker claim or edit to W101 branch. Preserve W101 and active owners."
+}
