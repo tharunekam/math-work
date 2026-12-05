@@ -1,0 +1,197 @@
+name: W113 wait for signed root 38154 and prepare part-002
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [.github/workflows/w113-part002-handoff.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-part002-clean-handoff
+  cancel-in-progress: false
+jobs:
+  root1:
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: root
+      window: 1
+  root2:
+    needs: root1
+    if: needs.root1.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: root
+      window: 2
+  root3:
+    needs: root2
+    if: needs.root2.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: root
+      window: 3
+  root4:
+    needs: root3
+    if: needs.root3.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: root
+      window: 4
+  root5:
+    needs: root4
+    if: needs.root4.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: root
+      window: 5
+  root6:
+    needs: root5
+    if: needs.root5.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: root
+      window: 6
+  root7:
+    needs: root6
+    if: needs.root6.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: root
+      window: 7
+  root8:
+    needs: root7
+    if: needs.root7.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: root
+      window: 8
+  prepare:
+    needs: [root1, root2, root3, root4, root5, root6, root7, root8]
+    if: ${{ !cancelled() && contains(needs.*.outputs.state, 'ready') }}
+    permissions:
+      contents: write
+      pull-requests: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      locator: ${{ steps.bind.outputs.locator }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/release/early-dependency/handoff/handoff.py
+          /research/math-fleet/workers/w113/release/clean-batches/clean_batch.py
+          /research/math-fleet/workers/w113/release/clean-batches/stock_checker.py
+          /research/math-fleet/workers/w113/release/early-dependency/site/
+          /research/math-fleet/workers/w113/release/early-dependency/upstream-files/
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        ref: 509ee75afc661d35683ea84609a34730c63906fc
+        path: plan
+        sparse-checkout: research/math-fleet/workers/w113/release/final/full-plan
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        ref: ff7880f0e8bb40f0382e01675fa9de77b3ecf2b9
+        path: registration
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/release/early-dependency/part-002-index.json
+          /research/math-fleet/workers/w113/release/early-dependency/part-002.tar.xz
+    - id: bind
+      name: Verify all 16 sources, live filing priority, current dependencies and portable clean commit
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -S research/math-fleet/workers/w113/release/early-dependency/handoff/handoff.py prepare --plan plan --registration registration
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: w113-part002-preparation-${{ github.run_id }}-${{ github.run_attempt }}
+        path: watch.json
+        if-no-files-found: warn
+        retention-days: 30
+  fork1:
+    needs: prepare
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: fork
+      window: 1
+      package: ${{ needs.prepare.outputs.locator }}
+  fork2:
+    needs: [prepare, fork1]
+    if: needs.fork1.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: fork
+      window: 2
+      package: ${{ needs.prepare.outputs.locator }}
+  fork3:
+    needs: [prepare, fork2]
+    if: needs.fork2.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: fork
+      window: 3
+      package: ${{ needs.prepare.outputs.locator }}
+  fork4:
+    needs: [prepare, fork3]
+    if: needs.fork3.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-part002-observer-window.yml
+    with:
+      phase: fork
+      window: 4
+      package: ${{ needs.prepare.outputs.locator }}
+  authorize:
+    needs: [prepare, fork1, fork2, fork3, fork4]
+    if: ${{ !cancelled() && contains(needs.*.outputs.state, 'ready') }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      start: ${{ steps.issue.outputs.start }}
+      control_ref: ${{ steps.issue.outputs.control_ref }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/release/early-dependency/handoff/handoff.py
+          /research/math-fleet/workers/w113/release/clean-batches/clean_batch.py
+          /research/math-fleet/workers/w113/release/clean-batches/stock_checker.py
+          /research/math-fleet/workers/w113/release/early-dependency/site/
+          /research/math-fleet/workers/w113/release/early-dependency/upstream-files/
+    - id: issue
+      name: Bind the real fork head and append the existing clean-checker marker once
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PACKAGE: ${{ needs.prepare.outputs.locator }}
+      run: python3 -S research/math-fleet/workers/w113/release/early-dependency/handoff/handoff.py authorize --package "$PACKAGE"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: w113-part002-authorization-${{ github.run_id }}-${{ github.run_attempt }}
+        path: watch.json
+        retention-days: 30
+  verify:
+    needs: authorize
+    if: ${{ !cancelled() && needs.authorize.outputs.start == 'true' }}
+    uses: ./.github/workflows/w113-check-published-fork-part.yml
+    with:
+      part: part-002
+      request: research/math-fleet/workers/w113/release/clean-batches/requests/part-002.json
+      control_ref: ${{ needs.authorize.outputs.control_ref }}
+    permissions:
+      actions: read
+      contents: read
+  timeout:
+    needs: [root8, fork4]
+    if: ${{ !cancelled() && contains(needs.*.outputs.state, 'waiting') }}
+    runs-on: ubuntu-24.04
+    steps:
+    - run: |
+        echo 'The bounded observation ended. Inspect the last root or fork receipt and rerun this workflow to resume. Any completed clean bundle remains on the W113 branch.' >> "$GITHUB_STEP_SUMMARY"
+        exit 1
