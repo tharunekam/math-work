@@ -1,0 +1,30 @@
+{
+  "worker": "w401",
+  "task": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H2.R2",
+  "artifact": "reductions/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H2.R2.lean",
+  "phase": "work",
+  "generation": 1,
+  "run_id": "tm2-uniform-dyadic-r2-dec05",
+  "control_commit": "d79c86c6543974fb5b335cd5c7f4e8c145d74d01",
+  "revision": 2421,
+  "desk": {
+    "problem": {
+      "id": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H2",
+      "kind": "step",
+      "title": "Step H2 of Refuting random 3SAT-instances on $O(n)$ clauses (weak form)",
+      "parent": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form",
+      "reduction": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2",
+      "statement": "Hypothesis H2 of reduction opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2 (https://github.com/lefttosolve2/open-math-agents/pull/172084#reductions/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.lean). Proving every hypothesis closes opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.",
+      "lean": "def H2 : Prop := ∀ d : ℕ, 3 ≤ d →\n    ¬ ∃ g : List Bool → Bool,\n      Nonempty (Turing.TM2ComputableInPolyTime (id : List Bool → List Bool) (fun b : Bool => [b]) g) ∧\n      (∀ (n : ℕ) (I : Fin (d*n) → Fin 3 → Fin n × Bool),\n        (∃ a : Fin n → Bool, (1-1/(d:ℚ)^2)*(d*n:ℕ) ≤ (numSat I a:ℚ)) → g (encInst I) = false) ∧\n      (∀ᶠ n : ℕ in Filter.atTop, (1/2:ℚ)*(Fintype.card (Fin (d*n) → Fin 3 → Fin n × Bool):ℚ)\n        ≤ ((Finset.univ.filter (fun I : Fin (d*n) → Fin 3 → Fin n × Bool =>\n          g (encInst I) = true)).card:ℚ))",
+      "module": "OMAReductions.R_opg_refuting_random_3sat_instances_on_o_n_clauses_weak_form_R2",
+      "page": "https://lefttosolve.com/p/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H2"
+    },
+    "file": "proofs/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H2.lean",
+    "points": 49,
+    "othersWorking": 0,
+    "degraded": null
+  },
+  "worker_refs": 213,
+  "immutable_worker_lookups": 639,
+  "unrelated_prior_reduction_pr": 187689
+}
