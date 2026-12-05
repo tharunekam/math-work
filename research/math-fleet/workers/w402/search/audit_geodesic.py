@@ -10,6 +10,7 @@ def inspect_certificate(data):
     bound, distance = data["bound"], data["distance"]
     rows = data["rows"]
     counts = Counter()
+    metadata = getattr(rows, "metadata", lambda i: rows[i][:2])
 
     def edge(a, b):
         return min(a, b), max(a, b)
@@ -36,7 +37,7 @@ def inspect_certificate(data):
             return
         child = action if isinstance(action, int) else action["row"]
         assert 0 <= child < limit
-        child_order, child_edges = rows[child][:2]
+        child_order, child_edges = metadata(child)
         if isinstance(action, int):
             labels = list(range(child_order))
             assert child_order == order

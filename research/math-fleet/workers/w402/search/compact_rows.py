@@ -50,7 +50,7 @@ class Compiler:
             labels=(ctypes.c_int * n)()
             idx=self.lib.find_row(n,self.array(n,edges),labels,150)
             if idx<0:return None
-            k=self.rows[idx][0]
+            k=self.row_order(idx)
             names=list(labels[:k])
             if k==n and names==list(range(n)):return idx
             return {"row":idx,"labels":names}
@@ -58,6 +58,9 @@ class Compiler:
             if self.needed[idx] <= edges:
                 return idx
         return None
+
+    def row_order(self, index):
+        return self.rows[index][0]
 
     def guards(self, graph):
         """Optionally certify additional forbidden children of this state."""
@@ -152,10 +155,12 @@ class Compiler:
         idx=len(self.rows)
         self.rows.append((n,sorted(keep),i,seen,actions))
         self.needed.append(frozenset(keep))
-        if self.lib:self.lib.register_row(n,idx,self.array(n,keep))
+        if self.lib:
+            self.lib.register_row(n,idx,self.array(n,keep))
+        else:
+            self.database[n]=[v for v in self.database[n] if not keep <= self.needed[v]]
+            self.database[n].append(idx)
         self.memo[graph]=idx
-        self.database[n]=[v for v in self.database[n] if not keep <= self.needed[v]]
-        self.database[n].append(idx)
         self.stats["removed"] += len(current)-len(keep)
         return idx
 

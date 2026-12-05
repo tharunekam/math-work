@@ -12,6 +12,7 @@ def edge(a, b):
 
 def audit(rows, bound):
     totals = Counter()
+    metadata = getattr(rows, "metadata", lambda i: rows[i][:2])
     for idx, (order, edges, pivot, seen, actions) in enumerate(rows):
         assert 2 <= order <= bound and 0 <= pivot < order
         assert all(0 <= a < order and 0 <= b < order and a != b for a, b in edges)
@@ -33,7 +34,7 @@ def audit(rows, bound):
             else:
                 number = outcome if isinstance(outcome, int) else outcome['row']
                 assert 0 <= number < idx
-                target_order, target_edges = rows[number][:2]
+                target_order, target_edges = metadata(number)
                 if isinstance(outcome, int):
                     assert target_order == placed
                     names = list(range(placed))
