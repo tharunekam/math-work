@@ -17,11 +17,7 @@ private theorem positive_distance_balance {μ : YoungDiagram} {m n d : ℕ}
   have h := boundaryDistanceCount (m+n) d (verticalPositions μ m)
   omega
 
-private def noCells : YoungDiagram where
-  cells := ∅
-  isLowerSet := by
-    intro a b h hc
-    exact (Finset.notMem_empty _ hc).elim
+private abbrev noCells : YoungDiagram := ⊥
 
 private theorem noCells_transpose : noCells.transpose.cells = ∅ := by
   apply Finset.eq_empty_iff_forall_notMem.mpr
@@ -55,7 +51,7 @@ theorem rectangleHookIdentity {μ : YoungDiagram} {m n : ℕ} (hs : μ.cells ⊆
     hookMultiset μ.cells + hookMultiset (rectangle m n) =
       (contentMultiset m μ.cells + contentMultiset n μ.transpose.cells) +
         hookMultiset (rotComplement m n μ.cells) := by
-  apply Multiset.ext
+  apply Multiset.ext.mpr
   intro d
   simp only [Multiset.count_add]
   rcases Nat.eq_zero_or_pos d with rfl | hd
