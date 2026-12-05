@@ -118,16 +118,18 @@ theorem singleton_dyadic_ray (A : ℤ) (N t h : ℕ) (positive : 0<h) :
 any ray erasure contained in that collar persists at every
 nonnegative multiple of the common period. -/
 theorem parity_periodic (x : Rows) (B P s m : ℕ) (late : B ≤ s)
-    (per : ∀ t, B≤t → ∀ j, j≤2*m → x (t+P) j=x t j) :
+    (per : ∀ t, B ≤ t → ∀ j, j ≤ 2*m → x (t+P) j=x t j) :
     ∀ k, whiteParity x (s+P*k) m = whiteParity x s m := by
-  have once (a : ℕ) (ha : B≤a) : ∀ h, h≤m →
+  have once (a : ℕ) (ha : B ≤ a) : ∀ h : ℕ, h ≤ m →
       whiteParity x (a+P) h = whiteParity x a h := by
     intro h
     induction h with
     | zero => intro _; rfl
     | succ h ih =>
       intro hh
-      rw [whiteParity, whiteParity, ih (by omega),
+      change xor (whiteParity x (a+P) h) (!(x (a+P+h) (2*h+2))) =
+        xor (whiteParity x a h) (!(x (a+h) (2*h+2)))
+      rw [ih (by omega),
         show a+P+h = a+h+P by omega,
         per (a+h) (by omega) (2*h+2) (by omega)]
   intro k
@@ -140,8 +142,8 @@ theorem parity_periodic (x : Rows) (B P s m : ℕ) (late : B ≤ s)
 all arithmetic returns of the true moving-west collar, in absolute
 right-diagonal coordinates. -/
 theorem singleton_cofinal_dyadic (A : ℤ) (B P T Q h : ℕ)
-    (positive : 0<h) (late : B≤T)
-    (per : ∀ t, B≤t → ∀ j, j≤2*2^h →
+    (positive : 0<h) (late : B ≤ T)
+    (per : ∀ t, B ≤ t → ∀ j, j ≤ 2*2^h →
       singleton A 0 (t+P) j = singleton A 0 t j)
     (erase : whiteParity (singleton A 0) T (2^h) = false)
     (eraseShift : whiteParity (singleton A 0) (T+Q) (2^h) = false) :
@@ -154,6 +156,8 @@ theorem singleton_cofinal_dyadic (A : ℤ) (B P T Q h : ℕ)
   rw [erase] at first
   rw [eraseShift] at second
   rw [singleton_dyadic_ray A 0 _ h positive] at first second
-  simpa using And.intro first second
+  have aligned (z : ℕ) : ((0 : ℕ) : ℤ)-A+2*(z : ℤ)-2 = 2*(z : ℤ)-A-2 := by omega
+  rw [aligned] at first second
+  simpa only [Nat.zero_add] using And.intro first second
 
 end W51.EvenClockPair

@@ -46,7 +46,7 @@ theorem pairedRay_endpoints (t m : ℕ) : pairedRay t m =
   simp only [rightTrace, sub_self, Rule30.centerColumn]
 
 /-- A dyadic return beyond the sampled depth removes the terminal cell. -/
-theorem pairedRay_dyadic (t k : ℕ) (positive : 0<t) (depth : t≤k) :
+theorem pairedRay_dyadic (t k : ℕ) (positive : 0 < t) (depth : t ≤ k) :
     pairedRay t (2^k-t) = Rule30.centerColumn t := by
   have grows : k ≤ 2^k := by
     induction k with
@@ -61,7 +61,7 @@ theorem pairedRay_dyadic (t k : ℕ) (positive : 0<t) (depth : t≤k) :
   cases Rule30.centerColumn t <;> rfl
 
 /-- One dyadic horizon compares two ages without comparing their terminal bits. -/
-theorem common_horizon_mismatch (t p k : ℕ) (positive : 0<t) (depth : t+p≤k) :
+theorem common_horizon_mismatch (t p k : ℕ) (positive : 0 < t) (depth : t+p ≤ k) :
     (pairedRay t (2^k-t) ≠ pairedRay (t+p) (2^k-(t+p))) ↔
       Rule30.centerColumn t ≠ Rule30.centerColumn (t+p) := by
   rw [pairedRay_dyadic t k positive (by omega), pairedRay_dyadic (t+p) k (by omega) depth]
@@ -102,7 +102,7 @@ theorem flat_iff_white (t n : ℕ) (d : ℤ) :
   | succ n ih =>
     constructor
     · intro flat
-      have neighbor (i : ℕ) (hi : i≤n) :
+      have neighbor (i : ℕ) (hi : i ≤ n) :
           rightTrace (d-1) (t+i) = false ∧ rightTrace (d-2) (t+i) = false := by
         have h := (flat (i+1) (by omega)).trans (flat i (by omega)).symm
         rw [show t+(i+1)=(t+i)+1 by omega, tick] at h
@@ -132,19 +132,20 @@ theorem flat_iff_white (t n : ℕ) (d : ℤ) :
 /-- The first change occurs exactly after half the distance to the next
 black bit, rounded up. The intervening white sites and one black bit in
 the initial row suffice, regardless of more distant cells. -/
-theorem first_change (t g : ℕ) (d : ℤ) (hg : 0<g)
+theorem first_change (t g : ℕ) (d : ℤ) (hg : 0 < g)
     (black : rightTrace (d-(g : ℤ)) t = true)
-    (white : ∀ j : ℤ, d-(g : ℤ)<j → j<d → rightTrace j t = false) :
+    (white : ∀ j : ℤ, d-(g : ℤ) < j → j < d → rightTrace j t = false) :
     (∀ i < (g+1)/2, rightTrace d (t+i) = rightTrace d t) ∧
       rightTrace d (t+(g+1)/2) ≠ rightTrace d t := by
   let L := (g+1)/2
-  have hL : 0<L := by dsimp [L]; omega
-  have before (i : ℕ) (hi : i<L) : rightTrace d (t+i) = rightTrace d t := by
-    apply (flat_iff_white t (L-1) d).mpr _ i (by omega)
-    intro j lo up
-    apply white j _ up
-    dsimp [L] at lo
-    omega
+  have hL : 0 < L := by dsimp [L]; omega
+  have before (i : ℕ) (hi : i < L) : rightTrace d (t+i) = rightTrace d t := by
+    have interval : ∀ j : ℤ, d-2*((L-1 : ℕ) : ℤ) ≤ j → j < d → rightTrace j t = false := by
+      intro j lo up
+      apply white j _ up
+      dsimp [L] at lo
+      omega
+    exact (flat_iff_white t (L-1) d).mpr interval i (by omega)
   refine ⟨before, ?_⟩
   intro last
   have full : ∀ i ≤ L, rightTrace d (t+i) = rightTrace d t := by
@@ -160,17 +161,22 @@ theorem first_change (t g : ℕ) (d : ℤ) (hg : 0<g)
 
 /-- An initial eastward search from the physical center locates its first
 disagreement with its moving-right characteristic at future ages. -/
-theorem center_first_change (t g : ℕ) (hg : 0<g) (black : Rule30.state t (g : ℤ) = true)
-    (empty : ∀ x : ℤ, 0<x → x<(g : ℤ) → Rule30.state t x = false) :
+theorem center_first_change (t g : ℕ) (hg : 0 < g) (black : Rule30.state t (g : ℤ) = true)
+    (empty : ∀ x : ℤ, 0 < x → x < (g : ℤ) → Rule30.state t x = false) :
     (∀ i < (g+1)/2, Rule30.state (t+i) (i : ℤ) = Rule30.centerColumn t) ∧
       Rule30.state (t+(g+1)/2) (((g+1)/2 : ℕ) : ℤ) ≠ Rule30.centerColumn t := by
   have hit : rightTrace ((t : ℤ)-(g : ℤ)) t = true := by
     change Rule30.state t ((t : ℤ)-((t : ℤ)-(g : ℤ))) = true
     rwa [show (t : ℤ)-((t : ℤ)-(g : ℤ)) = (g : ℤ) by omega]
-  have blanks (j : ℤ) (lo : (t : ℤ)-(g : ℤ)<j) (up : j<(t : ℤ)) :
+  have blanks (j : ℤ) (lo : (t : ℤ)-(g : ℤ) < j) (up : j < (t : ℤ)) :
       rightTrace j t = false := empty ((t : ℤ)-j) (by omega) (by omega)
   have h := first_change t g (t : ℤ) hg hit blanks
-  simpa [rightTrace, Rule30.centerColumn] using h
+  have canonical (i : ℕ) : rightTrace (t : ℤ) (t+i) = Rule30.state (t+i) (i : ℤ) := by
+    unfold rightTrace
+    rw [show ((t+i : ℕ) : ℤ)-(t : ℤ) = (i : ℤ) by omega]
+  have center : rightTrace (t : ℤ) t = Rule30.centerColumn t := by
+    simp only [rightTrace, sub_self, Rule30.centerColumn]
+  simpa only [canonical, center] using h
 
 end W51.EastGap
 
