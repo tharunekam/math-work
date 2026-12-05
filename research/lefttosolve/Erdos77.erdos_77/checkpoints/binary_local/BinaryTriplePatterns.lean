@@ -55,6 +55,25 @@ private theorem delete_one (n : Nat) (P : Cube n → Prop) (a : Cube n) :
   change mass n P ≤ mass n (fun x => P x ∧ x≠a) + mass n (fun x => x=a) at q
   simpa only [point_mass] using q
 
+/-- Excluding four specified vertices removes at most four members from a binary cube family. -/
+theorem mass_puncture_four (n : Nat) (P Q : Cube n → Prop) (a b c d : Cube n)
+    (inc : ∀ x, P x → x≠a → x≠b → x≠c → x≠d → Q x) :
+    mass n P ≤ mass n Q + 4 := by
+  let P1 (x : Cube n) := P x ∧ x≠a
+  let P2 (x : Cube n) := P1 x ∧ x≠b
+  let P3 (x : Cube n) := P2 x ∧ x≠c
+  let P4 (x : Cube n) := P3 x ∧ x≠d
+  have h1 : mass n P ≤ mass n P1+1 := delete_one n P a
+  have h2 : mass n P1 ≤ mass n P2+1 := delete_one n P1 b
+  have h3 : mass n P2 ≤ mass n P3+1 := delete_one n P2 c
+  have h4 : mass n P3 ≤ mass n P4+1 := delete_one n P3 d
+  have h5 : mass n P4 ≤ mass n Q := by
+    apply mass_le
+    intro x h
+    rcases h with ⟨⟨⟨⟨hx,ha⟩,hb⟩,hc⟩,hd⟩
+    exact inc x hx ha hb hc hd
+  omega
+
 private theorem measured_pair (n : Nat) (u v : Cube n) (hu : u≠origin n) (hv : v≠origin n)
     (hne : u≠v) (a b : Bool) :
     4*mass n (fun x => dot n u x=a ∧ dot n v x=b) = (2:Int)^n := by
@@ -119,3 +138,4 @@ end Erdos77Binary
 
 #print axioms Erdos77Binary.additive_triple_lower
 #print axioms Erdos77Binary.overload_iff_additive_pattern
+#print axioms Erdos77Binary.mass_puncture_four
