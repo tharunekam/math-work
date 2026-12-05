@@ -8,15 +8,11 @@ namespace Erdos77WeightedCells
 
 open Erdos77Rules Erdos77CellRules
 
-theorem order_forces_weighted_grid (N q k t s A B : ℕ) (qp : 0 < q) (Bp : 0 < B)
-    (ht : t + 1 ≤ A) (rowR : SimpleGraph.classicalRamsey (t + 1) k ≤ A)
-    (colR : SimpleGraph.classicalRamsey s k ≤ B)
-    (size : (4*q)^(t+1) * (A.choose (t+1)) * (B+t*s+A+2*(t+1)) ≤ N)
-    (G H : SimpleGraph (Fin N)) (gr : G.CliqueFree k) (gb : Gᶜ.CliqueFree k)
-    (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
-    (lab : Fin N × Fin N → Fin q) (f : Fin q → Fin q → Bool → Bool → Bool) :
-    ∃ c, ∃ e : Fin (t+1) × Fin s ↪ Fin N × Fin N,
-      mono (cellRule (colorOf G) (colorOf H) lab f) c e := by
+theorem weighted_size_supplies (N q t s A B : ℕ) (qp : 0 < q) (Bp : 0 < B)
+    (ht : t+1 ≤ A)
+    (size : (4*q)^(t+1) * (A.choose (t+1)) * (B+t*s+A+2*(t+1)) ≤ N) :
+    ∃ L : ℕ, 0 < N ∧ 2*q*L ≤ N ∧ A ≤ L ∧ B+((t+1)-1)*s ≤ L ∧
+      2*q*((B-1)*(N.choose (t+1))*(A.choose (t+1)))*(t+1) < (N*N)*L.choose t := by
   let P := A.choose (t+1)
   let K := (4*q)^t * P
   let D := B + t*s + A + 2*(t+1)
@@ -71,11 +67,39 @@ theorem order_forces_weighted_grid (N q k t s A B : ℕ) (qp : 0 < q) (Bp : 0 < 
       _ = (2*q*(B-1)*K)*(N*L.choose t) := by dsimp only [K]; ring
       _ < N*(N*L.choose t) := Nat.mul_lt_mul_of_pos_right headroom (Nat.mul_pos pos positive)
       _ = _ := by ring
-  apply arbitrary_cell_grid_weighted N q k t s A B L pos qp small ht _ rowR colR _ margin
-    G H gr gb hr hb lab f
+  refine ⟨L, pos, small, ?_, ?_, margin⟩
   · dsimp only [D] at room; omega
-  · dsimp only [D] at room; simp only [Nat.add_sub_cancel]; omega
+  · dsimp only [D] at room; omega
+
+theorem order_forces_weighted_grid (N q k t s A B : ℕ) (qp : 0 < q) (Bp : 0 < B)
+    (ht : t + 1 ≤ A) (rowR : SimpleGraph.classicalRamsey (t + 1) k ≤ A)
+    (colR : SimpleGraph.classicalRamsey s k ≤ B)
+    (size : (4*q)^(t+1) * (A.choose (t+1)) * (B+t*s+A+2*(t+1)) ≤ N)
+    (G H : SimpleGraph (Fin N)) (gr : G.CliqueFree k) (gb : Gᶜ.CliqueFree k)
+    (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
+    (lab : Fin N × Fin N → Fin q) (f : Fin q → Fin q → Bool → Bool → Bool) :
+    ∃ c, ∃ e : Fin (t+1) × Fin s ↪ Fin N × Fin N,
+      mono (cellRule (colorOf G) (colorOf H) lab f) c e := by
+  obtain ⟨L, pos, small, hA, disjoint, mass⟩ := weighted_size_supplies N q t s A B qp Bp ht size
+  exact arbitrary_cell_grid_weighted N q k t s A B L pos qp small ht hA rowR colR disjoint mass
+    G H gr gb hr hb lab f
+
+theorem order_forces_weighted_atom {Label : Type*} [DecidableEq Label] (N q k t s A B : ℕ) (qp : 0 < q) (Bp : 0 < B)
+    (ht : t + 1 ≤ A) (rowR : SimpleGraph.classicalRamsey (t + 1) k ≤ A)
+    (colR : SimpleGraph.classicalRamsey s k ≤ B)
+    (size : (4*q)^(t+1) * (A.choose (t+1)) * (B+t*s+A+2*(t+1)) ≤ N)
+    (G H : SimpleGraph (Fin N)) (gr : G.CliqueFree k) (gb : Gᶜ.CliqueFree k)
+    (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
+    (lab : Fin N × Fin N → Label) (f : Label → Label → Bool → Bool → Bool) (a : Label)
+    (density : N*N ≤ q*(∑ w : Fin N, (Finset.univ.filter (fun v : Fin N => lab (v,w)=a)).card)) :
+    ∃ c, ∃ e : Fin (t+1) × Fin s ↪ Fin N × Fin N,
+      mono (cellRule (colorOf G) (colorOf H) lab f) c e := by
+  obtain ⟨L, pos, small, hA, disjoint, mass⟩ := weighted_size_supplies N q t s A B qp Bp ht size
+  exact arbitrary_cell_atom_weighted N q k t s A B L pos qp small ht hA rowR colR disjoint mass
+    G H gr gb hr hb lab f a density
 
 end Erdos77WeightedCells
 
 #print axioms Erdos77WeightedCells.order_forces_weighted_grid
+#print axioms Erdos77WeightedCells.weighted_size_supplies
+#print axioms Erdos77WeightedCells.order_forces_weighted_atom
