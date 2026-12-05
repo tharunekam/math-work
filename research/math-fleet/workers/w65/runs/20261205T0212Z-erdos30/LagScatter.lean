@@ -98,7 +98,7 @@ theorem finset_scatter (S : Finset ℕ) (c : ℝ) :
   have hsum : (∑ i : Fin S.card, ((f i : ℝ) - c) ^ 2) = ∑ x ∈ S, ((x : ℝ) - c) ^ 2 := by
     calc
       _ = ∑ x ∈ Finset.univ.map f.toEmbedding, ((x : ℝ) - c) ^ 2 := by
-        simp only [Finset.sum_map]
+        simp only [Finset.sum_map, RelEmbedding.coe_toEmbedding]
       _ = _ := by rw [show Finset.univ.map f.toEmbedding = S from S.map_orderEmbOfFin_univ rfl]
   rw [← hsum]
   exact ordered_scatter f c

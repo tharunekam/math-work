@@ -131,7 +131,7 @@ private theorem reach_level (k : ℕ) : ∃ N, k ≤ h N := by
   have bound : A.card ≤ h (A.max' hn) := by
     unfold Erdos30.h Finset.maxSidonSubsetCard
     exact Finset.le_sup (f := Finset.card) (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr sub, hs⟩)
-  exact ⟨_, by omega⟩
+  exact ⟨A.max' hn, by omega⟩
 
 /-- The least interval length with a Sidon ruler of at least k marks. -/
 noncomputable def first (k : ℕ) : ℕ := by
