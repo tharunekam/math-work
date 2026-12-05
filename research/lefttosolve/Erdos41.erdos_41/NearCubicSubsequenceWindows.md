@@ -1,6 +1,6 @@
 # Near-cubic windows inside a single infinite integer B₃ enumeration
 
-Fix any 0<θ<1. For every sufficiently large fixed leading coefficient α>0 (depending only on θ), there is one strictly increasing sequence f(1),f(2),... of positive integers with B₃ range and an unbounded sequence N_j for which
+Fix any 0<θ<1. For every fixed leading coefficient α>0 satisfying αθ²≥10⁶, there is one strictly increasing sequence f(1),f(2),... of positive integers with B₃ range and an unbounded sequence N_j for which
 
     sup_{ceil(θ N_j)≤n≤N_j} |f(n)−α n³| ≤ C(α) N_j².
 
@@ -29,3 +29,32 @@ For fixed λ and p sufficiently large, p≤2N/λ, proving the required uniform O
 ## Dependencies and scope
 
 The construction uses only the elementary moment-curve certificate, the ordered positional encoding, and the two product estimates above. Helm's global regular obstruction is already formalized in [upstream pull request 20770](https://github.com/lefttosolve2/open-math-agents/pull/20770). For complementary fine-scale lower bounds on error on a single multiplicative window see [EllipticCubicMultiplicity.md](EllipticCubicMultiplicity.md).
+
+## Completing the construction with αθ² bounded below by an absolute constant
+
+The preceding one-period proof assumed θ²>(16)(18/α)^(1/3). Allowing the top digit to pass through several residue periods improves this to αθ²≥10⁶. The quadratic error rate, prescribed prefix, and single infinite B₃ conclusion all persist.
+
+Pick a large prime p>2M and N=floor(p/16), set R=6p, and define a real function y on [0,N] by
+
+    y(s) = (α/(4R²)) (θN)² s                for s≤θN,
+    y(s) = (α/(4R²)) s³                    for s≥θN.
+
+This is increasing and convex. For sufficiently large p its smallest slope is greater than 8, since that slope tends to αθ²/(144·16²). Let g be the derivative of its inverse on [0,y(N)] extended by zero to [y(N),∞). Values at the finitely many discontinuities may be chosen by one-sided limits. It is nonnegative, nonincreasing, bounded by 1/8 and has integral N. The number of residue periods met by [0,y(N)] is bounded by some K=K(α) independent of p, because y(N)/p≤α/(144·16³).
+
+For every interval I⊂[0,p) of length h the number of integers n∈[1,N] with y(n) modulo p in I is at most
+
+    h (1/8+N/p) + K + 1.
+
+Indeed every translate I+jp contributes at most one plus the integral of g on its intersection with the range. For each u∈[0,p), monotonicity gives sum_{j≥0}g(u+jp) ≤ g(0)+p^(−1) integral g: terms with j≥1 are bounded by integrals over the preceding length-p intervals divided by p. Consequently the integral contributions satisfy the claimed bound.
+
+Partition [0,p) into intervals with integer endpoints of lengths between H and 2H, where H≥4(K+2) is a fixed integer. This is possible for large p by adjoining a final short remainder to the preceding interval. Each interval contains fewer requests than integer residues. In each interval assign distinct available integer residues to all its requests in order of their original rank. If y(n)=j_np+u_n, let z_n=j_np plus the assigned residue. Then |z_n−y(n)|≤2H, the residues z_n modulo p are distinct, and the z_n are strictly increasing: ordering is respected separately within each period and bin, and distinct bins or periods are already ordered.
+
+For n>m₀ append
+
+    w_n=(4z_n+1)R² + [z_n²]_p R + [z_n³]_p.
+
+The top coefficient can exceed R because it is the most significant digit. The two lower digits still do not carry in a three-sum. The top coefficient modulo four determines its number of outer summands, and after subtracting that number and dividing by four equality implies equality of the first field moments of the parameters z_n. The middle and bottom digits supply the other two field moments in the all-outer case, or the first two field moments in the two-outer case. The injective parameter residues identify the actual distinct outer values. In the one-outer case top-coefficient equality already identifies the sole z_n. This proves B₃ for the union with the entire fixed prefix. Every w_n exceeds M and w_n increases with n. For θN≤n≤N,
+
+    |w_n−αn³| ≤ (8H+1)R²+(p−1)(R+1) = O_α(N²).
+
+The original iteration now proves the conclusion under the improved coefficient condition.
