@@ -52,7 +52,8 @@ theorem single_seed_separated (x : Nat → Int → Bool)
     have e (z : Int) : read (packed t) z=x t (z-(t:Int)) := by
       have h := orbit_correct x seed step t (z-(t:Int))
       rwa [show z-(t:Int)+(t:Int)=z by omega] at h
-    exact Prod.ext (e _) (e _)
+    unfold pairAt orbitPair
+    rw [e,e]
   obtain ⟨k,hk,hne⟩ := packed_separated j i lt r s
   exact ⟨k,hk,by rwa [← bridge,← bridge]⟩
 

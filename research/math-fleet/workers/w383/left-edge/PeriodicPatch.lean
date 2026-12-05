@@ -63,7 +63,8 @@ theorem no_periodic_patch (x y : Nat → Int → Bool)
       rw [show a+(k+q)=a+q+k by omega] at r
       rw [zi]
       exact l.trans ((period k z).symm.trans r.symm)
-    exact Prod.ext (positions 2 (Or.inr rfl)) (positions 1 (Or.inl rfl))
+    unfold orbitPair
+    rw [positions 2 (Or.inr rfl),positions 1 (Or.inl rfl)]
   have fi (n : Nat) : orbitPair x i (a+(n+p))=orbitPair x i (a+n) := by
     rw [← Nat.add_assoc]
     exact clock i il n

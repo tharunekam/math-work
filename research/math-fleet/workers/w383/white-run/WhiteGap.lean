@@ -148,6 +148,7 @@ theorem single_seed_bound (x : Nat → Int → Bool) (u : correct x) (h : single
       have eq : (a:Int)-2=((a-2:Nat):Int) := by omega
       rw [eq] at black
       have white := fs.1 (a-2) (by omega)
+      change x a ((a-2:Nat):Int)=false at white
       simp [odd] at black
       exact False.elim (by rw [black] at white; contradiction)
   · have force := forced_initial x u hdpos fs zeros m (by omega)
