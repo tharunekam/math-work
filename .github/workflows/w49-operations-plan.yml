@@ -28,6 +28,7 @@ jobs:
           python3 -c 'import json,datetime; print(json.dumps(dict(op="claim",track="lefttosolve",task="Erdos647.erdos_647",run_id="w49-auto-20261205t0027z-g4",now=datetime.datetime.now(datetime.timezone.utc).isoformat())))' > plan/action.json
           python3 tools/agent_claims.py --state plan/CONTROL.json --action plan/action.json --head "$head" --blob "$blob" --legacy-state plan/legacy.json --legacy-head "$legacy" --legacy-blob "$legacyblob" > plan/proposal.json
           python3 -c 'import json; p=json.load(open("plan/proposal.json")); print({k:v for k,v in p.items() if k!="content"})'
+          cp tools/agent_claims.py plan/agent_claims.py
           sha256sum tools/agent_claims.py plan/*.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
