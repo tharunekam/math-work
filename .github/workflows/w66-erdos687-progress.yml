@@ -1,0 +1,93 @@
+name: W66 Erdős 687 part iii helper check
+on:
+  push:
+    branches: [research/math-fleet/w66]
+    paths:
+      - .github/workflows/w66-erdos687-progress.yml
+      - research/lefttosolve/Erdos687.erdos_687.parts.iii/Progress.lean
+      - research/lefttosolve/Erdos687.erdos_687.parts.iii/check_helpers.py
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w66'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PACKET: research/lefttosolve/Erdos687.erdos_687.parts.iii
+      INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos687.erdos_687.parts.iii/
+            /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean and Mathlib environment
+        run: |
+          set -euo pipefail
+          mkdir results
+          git -C evidence rev-parse HEAD | tee results/evidence-commit.txt
+          test "$(cat results/evidence-commit.txt)" = "$GITHUB_SHA"
+          git -C formal rev-parse HEAD | tee results/formal-commit.txt
+          test "$(cat results/formal-commit.txt)" = "$FC"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../results/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjectures.ErdosProblems.687 > ../results/import-build.log 2>&1
+      - name: Compile the research source offline and validate its axiom reports
+        run: |
+          set -euo pipefail
+          cp "evidence/$PACKET/Progress.lean" formal/Progress.lean
+          cp formal/Progress.lean results/
+          sha256sum results/Progress.lean | tee results/progress.sha256
+          python3 -I "evidence/$PACKET/check_helpers.py" preflight results
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean_bin=$(cd formal && elan which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w66-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp}
+          for name in bin sbin lib lib64; do ln -s "usr/$name" "$base/$name"; done
+          tar -C "$base" -cf - . | docker import - w66-helper:local > results/image-id.txt
+          cmd=(lake env lean --json -DwarningAsError=true Progress.lean)
+          printf '%s\n' "${cmd[*]}" > results/command.txt
+          rc=0
+          timeout -k 20 2400 docker run --rm --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/formal:$PWD/formal:ro" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -w "$PWD/formal" \
+            w66-helper:local "${cmd[@]}" > results/stdout.jsonl 2> results/stderr.log || rc=$?
+          printf '%s\n' "$rc" > results/lean.exit
+          cat results/stdout.jsonl
+          cat results/stderr.log >&2
+          python3 -I "evidence/$PACKET/check_helpers.py" verify results
+      - name: Archive the source, compiler output, and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w66-helpers-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
