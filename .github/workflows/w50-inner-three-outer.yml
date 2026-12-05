@@ -59,14 +59,15 @@ jobs:
           red="$dir/InnerRedCap.lean"
           bridge="$dir/InnerTwoRed.lean"
           equi="$dir/InnerEquilateral.lean"
+          cases="$dir/InnerBoundaryLeaf.lean"
           test "$(git hash-object "$s")" = dbd51d6176978b2a6a89be618e5deb0843295f57
           test "$(git hash-object "$p")" = 9a984fca90f74b4d3a5c99afeb3551e62b563722
-          sha256sum "$s" "$p" "$c" "$a" "$f" "$red" "$bridge" "$equi" | tee results/source-hashes.txt
+          sha256sum "$s" "$p" "$c" "$a" "$f" "$red" "$bridge" "$equi" "$cases" | tee results/source-hashes.txt
           git -C evidence rev-parse HEAD | tee results/worker.txt
           git -C upstream rev-parse HEAD | tee results/upstream.txt
           cp "$a" formal/InnerArcAlgebra.lean
           cp "$red" formal/InnerRedCap.lean
-          { echo "import InnerArcAlgebra"; echo "import InnerRedCap"; cat "$s"; echo; tail -n +2 "$p"; echo; cat "$c"; echo; cat "$f"; echo; cat "$bridge"; echo; cat "$equi"; } > formal/RankOneInner.lean
+          { echo "import InnerArcAlgebra"; echo "import InnerRedCap"; cat "$s"; echo; tail -n +2 "$p"; echo; cat "$c"; echo; cat "$f"; echo; cat "$bridge"; echo; cat "$equi"; echo; cat "$cases"; } > formal/RankOneInner.lean
           cd formal
           lean --version | tee ../results/lean-version.txt
           echo "lake env lean RankOneInner.lean" | tee ../results/command.txt
@@ -84,6 +85,8 @@ jobs:
           assert len(reports)==4,reports
           reports+=re.findall(r"'(Erdos132\.InnerEquilateral\.[^']+)' depends on axioms: \[([^\]]*)\]",s)
           assert len(reports)==7,reports
+          reports+=re.findall(r"'(Erdos132\.InnerBoundaryLeaf\.[^']+)' depends on axioms: \[([^\]]*)\]",s)
+          assert len(reports)==10,reports
           allowed={'propext','Classical.choice','Quot.sound'}
           for name, ax in reports:
               assert set(x.strip() for x in ax.split(',') if x.strip()) <= allowed,(name,ax)
