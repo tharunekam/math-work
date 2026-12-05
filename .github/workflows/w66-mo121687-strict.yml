@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      SOURCE: recovery/whole-problem-review/mo-121687/lean
+      SOURCE: recovery/whole-problem-review/mo-121687
       UPSTREAM: bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
       FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
     steps:
@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /recovery/whole-problem-review/mo-121687/lean/
+            /recovery/whole-problem-review/mo-121687/
             /research/lefttosolve/oeis-a353709/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -46,43 +46,20 @@ jobs:
           lean --version
           lake exe cache get > ../cache.log 2>&1 || { tail -60 ../cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Compile supplement modules
-        run: |
-          set -eu
-          cd formal
-          export LEAN_PATH="$PWD"
-          cp "../evidence/$SOURCE/"*.lean .
-          failed=0
-          for mod in Scalar Prefix Order Polar Other First; do
-            if [ -f "$mod.lean" ]; then
-              echo "lake env lean -o $mod.olean $mod.lean"
-              lake env lean -o "$mod.olean" "$mod.lean" || failed=1
-            fi
-          done
-          exit "$failed"
-      - name: Verify full result against the previously accepted proof
-        if: hashFiles('evidence/recovery/whole-problem-review/mo-121687/lean/Full.lean') != ''
+      - name: Compile pinned dependencies and all eight verified modules
         run: |
           set -euo pipefail
           cd formal
           export LEAN_PATH="$PWD"
           mkdir -p OMAStatements
-          base="https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$UPSTREAM"
-          curl -fsSL --retry 3 "$base/statements/mo-121687.lean" -o OMAStatements/S_mo_121687.lean
-          curl -fsSL --retry 3 "$base/proofs/mo-121687.lean" -o Accepted.lean
-          test "$(git hash-object OMAStatements/S_mo_121687.lean)" = 02d87847b946ca29d76e209a5e2dbc47a0b9c3a7
-          test "$(git hash-object Accepted.lean)" = 6bb7af4318c4aa56e67250c4e80486bcceb6f5c4
-          set -x
-          lake env lean -o OMAStatements/S_mo_121687.olean OMAStatements/S_mo_121687.lean
-          lake env lean -o Accepted.olean Accepted.lean
-          lake env lean -DwarningAsError=true -o Full.olean Full.lean
-          printf '%s\n' 'import Full' '#print axioms MO121687Supplement.strict_coordinate' > Audit.lean
-          lake env lean Audit.lean | tee ../axioms.log
-          set +x
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          report = Path('../axioms.log').read_text()
-          match = re.search(r"'MO121687Supplement.strict_coordinate' depends on axioms:\s*\[([^\]]*)\]", report)
-          assert match and set(re.findall(r'[\w.]+', match[1])) <= {'propext', 'Classical.choice', 'Quot.sound'}, report
-          PY
+          cp "../evidence/$SOURCE/upstream/statements/mo-121687.lean" OMAStatements/S_mo_121687.lean
+          cp "../evidence/$SOURCE/upstream/proofs/mo-121687.lean" Accepted.lean
+          python3 -I "../evidence/$SOURCE/verify.py"
+      - name: Preserve raw compiler and axiom evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w66-mo121687-strict-${{ github.run_id }}-${{ github.run_attempt }}
+          path: strict-results/
+          if-no-files-found: warn
+          retention-days: 30
