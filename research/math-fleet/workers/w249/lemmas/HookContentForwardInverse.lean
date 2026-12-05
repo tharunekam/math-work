@@ -88,7 +88,12 @@ theorem hcForwardSuffix_replay (μ : YoungDiagram) (initial : HCGrid) (cells : L
     · intro q he
       have eq : p = q := Option.some.inj he
       exact eq ▸ all
-    · simpa only [List.foldr_cons,List.foldlM_cons,step,Option.bind_some] using back
+    · have step' : hcExtract μ.cells (hcInsert μ.cells prev p) p = some prev := step
+      change (do
+        let st ← hcExtract μ.cells (hcInsert μ.cells prev p) p
+        tail.foldlM (hcExtract μ.cells) st) = some (initial,fun _ => 0)
+      rw [step']
+      exact back
 
 /-- HC* is a left inverse of HC on all integer grids, including padded
 content tabloids and the empty shape. -/
