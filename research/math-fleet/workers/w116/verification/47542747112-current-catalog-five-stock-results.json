@@ -1,0 +1,323 @@
+{
+  "status": "ACCEPTED",
+  "claimed_problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2",
+  "original_submission": {
+    "branch": "batch/w116-erdos107-two-positive-signs",
+    "head": "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8",
+    "base": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5"
+  },
+  "checked_patch": {
+    "checker_base": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
+    "head": "259ad9fd3cd641f7cd8d1708b015948ef563b97a",
+    "tree": "f4b52e9480216c758f3440c54d2db8bb5a6ccd78",
+    "exact_file_count": 5,
+    "native_bundle_sha256": "4c0819cc87d86289246f428cc98709a0cd58c9d14e06c32164fb6f465822cffe"
+  },
+  "verification": {
+    "run": 47542747112,
+    "workflow_commit": "212c1f67ef0d19e1a73f489022b3f5512ff724ca",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47542747112",
+    "completed_at": "2026-12-05T18:39:18Z",
+    "verified_checks": "Each official matrix job succeeded. Its printed receipt matched the five-file native clean tree, original blob size and SHA-256, exact target, dependency pins, allowed axiom set, and exit status zero. Each ZIP digest and ID matched the upload logs and Actions inventory."
+  },
+  "files": [
+    {
+      "file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.lean",
+      "source_git_blob": "c5cb63611a578fe00f97e37df8aedde35a94e67b",
+      "job_id": 145744460613,
+      "job_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112/job/145744460613",
+      "finished_at": "2026-12-05T18:37:31Z",
+      "artifact_id": 15946699706,
+      "artifact_name": "erdos107-w116-current-reduction-f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a-attempt-1",
+      "artifact_zip_sha256": "adb22cdbfd5165596dddf5a44aede7dd50c0d77c257b174e7d2e2bc45a679fc0",
+      "artifact_bytes": 434035,
+      "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112/artifacts/15946699706",
+      "audited_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stock_receipt": {
+        "command": [
+          "bash",
+          "tools/check.sh",
+          "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.lean",
+          "/home/runner/work/math-work/math-work/results/verdict.json"
+        ],
+        "working_directory": "checker",
+        "verdict_destination": "$GITHUB_WORKSPACE/results/verdict.json",
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "worker_commit": "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8",
+        "verification_workflow_commit": "212c1f67ef0d19e1a73f489022b3f5512ff724ca",
+        "revalidated_submission_commit": "259ad9fd3cd641f7cd8d1708b015948ef563b97a",
+        "revalidated_submission_tree": "f4b52e9480216c758f3440c54d2db8bb5a6ccd78",
+        "original_fork_parent": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+        "checker_commit": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "proof_sha256": "fca929fa59ac5fe171647129c731f47b9820cfcac1b75ac6a27f9b220fbb66b3",
+        "proof_bytes": 5839,
+        "job_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112",
+        "exit_code": 0,
+        "verdict": {
+          "file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.lean",
+          "type": "reduction",
+          "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1",
+          "hypotheses": [
+            "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 6 7 9 = true ∧ g 6 8 9 = false ∧ g 7 8 9 = false) →\n  (g 4 5 6 = false ∧ g 9 10 11 = false) →\n  (g 5 6 8 = true ∧ g 8 10 11 = true) →\n  (g 10 11 12 = false ∧ g 13 14 15 = false) →\n  joined 4 4 ∨ joined 5 3",
+            "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 6 7 9 = true ∧ g 6 8 9 = false ∧ g 7 8 9 = false) →\n  (g 4 5 6 = false ∧ g 9 10 11 = false) →\n  (g 5 6 8 = true ∧ g 8 10 11 = true) →\n  (g 10 11 12 = false ∧ g 13 14 15 = true) →\n  joined 4 4 ∨ joined 5 3",
+            "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 6 7 9 = true ∧ g 6 8 9 = false ∧ g 7 8 9 = false) →\n  (g 4 5 6 = false ∧ g 9 10 11 = false) →\n  (g 5 6 8 = true ∧ g 8 10 11 = true) →\n  (g 10 11 12 = true ∧ g 13 14 15 = false) →\n  joined 4 4 ∨ joined 5 3",
+            "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 6 7 9 = true ∧ g 6 8 9 = false ∧ g 7 8 9 = false) →\n  (g 4 5 6 = false ∧ g 9 10 11 = false) →\n  (g 5 6 8 = true ∧ g 8 10 11 = true) →\n  (g 10 11 12 = true ∧ g 13 14 15 = true) →\n  joined 4 4 ∨ joined 5 3"
+          ],
+          "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1.main",
+          "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1",
+          "errors": [],
+          "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1.H2",
+          "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.lean",
+          "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1",
+          "verdict": "accepted",
+          "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+          "log": "OMA_AUDIT_c1f9156814925ccd755bd25091fe9f1a\n'OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      }
+    },
+    {
+      "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H3.lean",
+      "source_git_blob": "52264fb816aaf8802e9b1446166920da2af53c86",
+      "job_id": 145744460712,
+      "job_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112/job/145744460712",
+      "finished_at": "2026-12-05T18:31:14Z",
+      "artifact_id": 15946533154,
+      "artifact_name": "erdos107-w116-current-H3-f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a-attempt-1",
+      "artifact_zip_sha256": "19d76ceebe876742567189e3c343b7d25bc05f798b8717722669f67f7ca6731a",
+      "artifact_bytes": 532629,
+      "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112/artifacts/15946533154",
+      "audited_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stock_receipt": {
+        "command": [
+          "bash",
+          "tools/check.sh",
+          "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H3.lean",
+          "/home/runner/work/math-work/math-work/results/verdict.json"
+        ],
+        "working_directory": "checker",
+        "verdict_destination": "$GITHUB_WORKSPACE/results/verdict.json",
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "worker_commit": "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8",
+        "verification_workflow_commit": "212c1f67ef0d19e1a73f489022b3f5512ff724ca",
+        "revalidated_submission_commit": "259ad9fd3cd641f7cd8d1708b015948ef563b97a",
+        "revalidated_submission_tree": "f4b52e9480216c758f3440c54d2db8bb5a6ccd78",
+        "original_fork_parent": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+        "checker_commit": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "proof_sha256": "9edef5a7464d9ff2cd321d40f4f32ddc6ad8f4c7c33484a322f1b7365b29347e",
+        "proof_bytes": 267408,
+        "job_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112",
+        "exit_code": 0,
+        "verdict": {
+          "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H3.lean",
+          "type": "step",
+          "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H3",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1",
+          "errors": [],
+          "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1.H3",
+          "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.lean",
+          "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1",
+          "verdict": "accepted",
+          "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+          "log": "OMA_AUDIT_2e5bce01e5488c25ca0d79304c79ffc8\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        }
+      }
+    },
+    {
+      "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H4.lean",
+      "source_git_blob": "d927e9461b3713332b78ff68ab8f863d9a1d8298",
+      "job_id": 145744460740,
+      "job_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112/job/145744460740",
+      "finished_at": "2026-12-05T18:39:17Z",
+      "artifact_id": 15947571128,
+      "artifact_name": "erdos107-w116-current-H4-f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a-attempt-1",
+      "artifact_zip_sha256": "c017fd879001d9ebab6af623033a93168ac6866eecf2a1db0c0dfe256dcdafa0",
+      "artifact_bytes": 543642,
+      "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112/artifacts/15947571128",
+      "audited_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stock_receipt": {
+        "command": [
+          "bash",
+          "tools/check.sh",
+          "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H4.lean",
+          "/home/runner/work/math-work/math-work/results/verdict.json"
+        ],
+        "working_directory": "checker",
+        "verdict_destination": "$GITHUB_WORKSPACE/results/verdict.json",
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "worker_commit": "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8",
+        "verification_workflow_commit": "212c1f67ef0d19e1a73f489022b3f5512ff724ca",
+        "revalidated_submission_commit": "259ad9fd3cd641f7cd8d1708b015948ef563b97a",
+        "revalidated_submission_tree": "f4b52e9480216c758f3440c54d2db8bb5a6ccd78",
+        "original_fork_parent": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+        "checker_commit": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "proof_sha256": "e3a8fef191a08e84273c65b6d0a823b04baa7f6c5b10b71e24f6a8d7406663a1",
+        "proof_bytes": 295214,
+        "job_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112",
+        "exit_code": 0,
+        "verdict": {
+          "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H4.lean",
+          "type": "step",
+          "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H4",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1",
+          "errors": [],
+          "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1.H4",
+          "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.lean",
+          "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1",
+          "verdict": "accepted",
+          "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+          "log": "OMA_AUDIT_28c9dd3873eb5398e5405a2734477e20\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        }
+      }
+    },
+    {
+      "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H1.lean",
+      "source_git_blob": "8a5dbefec373d2737c1ac7ff9d176ea7b791f45d",
+      "job_id": 145744460757,
+      "job_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112/job/145744460757",
+      "finished_at": "2026-12-05T18:36:57Z",
+      "artifact_id": 15946574997,
+      "artifact_name": "erdos107-w116-current-H1-f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a-attempt-1",
+      "artifact_zip_sha256": "9fd49dcd42a98ed6dddef4b4583039037392c7124028cfea93acfaa93da74eb5",
+      "artifact_bytes": 535280,
+      "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112/artifacts/15946574997",
+      "audited_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stock_receipt": {
+        "command": [
+          "bash",
+          "tools/check.sh",
+          "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H1.lean",
+          "/home/runner/work/math-work/math-work/results/verdict.json"
+        ],
+        "working_directory": "checker",
+        "verdict_destination": "$GITHUB_WORKSPACE/results/verdict.json",
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "worker_commit": "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8",
+        "verification_workflow_commit": "212c1f67ef0d19e1a73f489022b3f5512ff724ca",
+        "revalidated_submission_commit": "259ad9fd3cd641f7cd8d1708b015948ef563b97a",
+        "revalidated_submission_tree": "f4b52e9480216c758f3440c54d2db8bb5a6ccd78",
+        "original_fork_parent": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+        "checker_commit": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "proof_sha256": "de4c810f4f08604e3592199005535da714b78c717ee3853d95ff869872338a59",
+        "proof_bytes": 272578,
+        "job_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112",
+        "exit_code": 0,
+        "verdict": {
+          "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H1.lean",
+          "type": "step",
+          "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H1",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1",
+          "errors": [],
+          "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1.H1",
+          "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.lean",
+          "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1",
+          "verdict": "accepted",
+          "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+          "log": "OMA_AUDIT_d3530ca4195042884134e42cdad6bf3f\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        }
+      }
+    },
+    {
+      "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H2.lean",
+      "source_git_blob": "ddc4b2a6a089a004c7b2d3cadfdfb1b80f363dbc",
+      "job_id": 145744460788,
+      "job_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112/job/145744460788",
+      "finished_at": "2026-12-05T18:38:53Z",
+      "artifact_id": 15946269845,
+      "artifact_name": "erdos107-w116-current-H2-f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a-attempt-1",
+      "artifact_zip_sha256": "fe4699065616742dccdd92188ef3a735da6ab0c9c41b79740cc190fdbe402069",
+      "artifact_bytes": 533341,
+      "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112/artifacts/15946269845",
+      "audited_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "stock_receipt": {
+        "command": [
+          "bash",
+          "tools/check.sh",
+          "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H2.lean",
+          "/home/runner/work/math-work/math-work/results/verdict.json"
+        ],
+        "working_directory": "checker",
+        "verdict_destination": "$GITHUB_WORKSPACE/results/verdict.json",
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "worker_commit": "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8",
+        "verification_workflow_commit": "212c1f67ef0d19e1a73f489022b3f5512ff724ca",
+        "revalidated_submission_commit": "259ad9fd3cd641f7cd8d1708b015948ef563b97a",
+        "revalidated_submission_tree": "f4b52e9480216c758f3440c54d2db8bb5a6ccd78",
+        "original_fork_parent": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+        "checker_commit": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "proof_sha256": "f9247a71a420c8d9444335094e1700c0ec778fac29a0943d6a41b54cc0307197",
+        "proof_bytes": 268760,
+        "job_url": "https://github.com/tharunekam/math-work/actions/runs/47542747112",
+        "exit_code": 0,
+        "verdict": {
+          "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H2.lean",
+          "type": "step",
+          "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H2",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1",
+          "errors": [],
+          "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1_H2_R1.H2",
+          "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.lean",
+          "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1",
+          "verdict": "accepted",
+          "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+          "log": "OMA_AUDIT_4480b45669a46299bd3238da08aee926\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        }
+      }
+    }
+  ],
+  "publication": {
+    "release_task": "cleanup:publish-w116-erdos107-five-file-batch",
+    "status": "READY_FOR_PUBLISH",
+    "canonical_merge": null,
+    "current_receipt_is_not_upstream_PR": true
+  }
+}
