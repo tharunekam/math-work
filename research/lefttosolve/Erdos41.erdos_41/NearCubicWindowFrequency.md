@@ -46,6 +46,12 @@ therefore has overlap at most 36864D. The same integrals finish the two conclusi
 
 Indeed [4δN³,aN³/4] is contained in the allowable interval for all sufficiently large N. Its length in coordinates log H is log(a/(16δ)). Use the unweighted overlap integral and divide by the total number of dyadic windows up to X.
 
+The fixed-δ bound holds for **upper Banach density in the dyadic exponent**, not only upper asymptotic density. Indeed for N=2^j with J≤j<J+K, all intervals [4δN³,aN³/4] in log H lie in a common interval of length at most 3K log 2+log(a/(16δ)). Therefore their number is at most
+
+    36864D · (1 + 3K log 2 / log(a/(16δ)))
+
+uniformly in every sufficiently large starting exponent J. Taking K large and then δ small proves zero upper Banach density whenever E_N=o(N³) along the selected windows. The power-saving version also gives uniform local lacunarity: for every 1<c<3/σ and large Y, at most 36864D good dyadic ranks belong to [Y,Y^c], because all their H-intervals contain a common point once B Y^(cσ)≤aY³/4.
+
 In particular this applies to a putative counterexample to Erdős 41. Its one-based enumeration f satisfies an eventual upper bound f(n)≤D₀n³, and has an eventual lower bound f(n)≥n³/20 by packing the binomial(n+2,3) distinct triple sums from its first n entries into [3f(1),3f(n)]. Hence any coefficient achieving even relative accuracy δN³ at all but N/4096 ranks is bounded above and below on all sufficiently large windows for sufficiently small absolute δ: evaluate at any nonexceptional n∈[N/2,N] and use N³/n³≤8. For instance [1/40,D₀+1] works if δ≤1/320. The theorem now applies to the best freely selected coefficient on each window. Fixing δ so that the last displayed upper density bound is less than 1/2 shows that a positive lower density of dyadic scales have **more than N/4096 macroscopic deviations from every local cubic coefficient**. The sign of each deviation may differ; no monotonicity of the normalized enumeration is assumed. This leaves sequences with rough behavior on such windows available to H2.
 
 ## Quadratic-error construction giving the matching order
