@@ -1,0 +1,54 @@
+name: Verify W50 profile table transfer from Lean source
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - .github/workflows/w50-evidence-profile-table-bridge.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProfileReindex.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProfileTableBridge.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionDescent.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-profile-reconstruction-and-descent
+  cancel-in-progress: false
+env:
+  CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+jobs:
+  bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - name: Rebuild the reconstruction, exact geometric interface, and root descent
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          archive="$CERTIFICATES/archives/root524-lean-source.tar.xz"
+          echo "98185c8d5b4af7a0b4f21122c9328df9775aae13dc4f828eeba9b02c7fbc4327  $archive" | sha256sum -c
+          mkdir source
+          tar -xJf "$archive" -C source
+          (cd source && sha256sum -c sha256sums.txt)
+          cp "$CERTIFICATES"/{ProfileReindex,ProfileTableBridge,ProjectionDescent}.lean source/lean/
+          git rev-parse HEAD
+          python source/recheck_projection_source_tree.py source objects --targets ProfileTableBridge ProjectionDescent
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-profile-table-bridge-audit
+          path: |
+            objects/*.log
+            objects/source-sha256sums.txt
+            objects/order.txt
+          retention-days: 21
+          if-no-files-found: error
