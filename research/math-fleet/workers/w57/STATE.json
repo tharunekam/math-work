@@ -9,15 +9,15 @@
   "registry_claim": "0302b4b5fc208120f7774acebd317da7c426ca3f",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
-    "commit": "5f3e38ef681001ad01cc43647a2c281fbed53520",
-    "path": "research/math-fleet/workers/w57/erdos99/receipts/row-021791d/row-receipt.json"
+    "commit": "50e1aaeaf9234e70a5e69e33da9d4047786c3600",
+    "path": "research/math-fleet/workers/w57/erdos99/receipts/b848e42/helper-receipt.json"
   },
   "prior_support": {
     "commit": "7197ab94dd1cebbbb666b47c5ecf4cecb95382de",
     "path": "research/math-fleet/workers/w57/erdos41/HANDOFF.json"
   },
   "verified_helpers": {
-    "source": "7c0cbb9cd8e16255cea34d02272d9f5ff167dce2",
+    "source": "b848e42ab36d097afe0f3ea5557b769d15ab51ed",
     "modules": [
       "W57Active.lean",
       "W57Centers.lean",
@@ -45,13 +45,13 @@
       "W57SectorThreshold.lean"
     ],
     "all_modules_replayed": true,
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47475469517",
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47476166015",
     "exit_code": 0,
     "receipt": {
-      "commit": "cf918661d2fb6b50d578e093b836101b13690d71",
-      "path": "research/math-fleet/workers/w57/erdos99/receipts/7c0cbb9/helper-receipt.json"
+      "commit": "50e1aaeaf9234e70a5e69e33da9d4047786c3600",
+      "path": "research/math-fleet/workers/w57/erdos99/receipts/b848e42/helper-receipt.json"
     },
-    "scope": "The n≥68 theorem for all minimizers supported on one isometric unit triangular lattice; triangular-lattice intersection bound for arbitrary triangle-free configurations; existence and uniqueness of the diameter-spanning component of any minimizer; earlier replacement and discrete lattice bounds. The unrestricted unit-triangle theorem remains open. Also verifies the hereditary active-pair selection and that an oriented diameter displacement has unique endpoints."
+    "scope": "The n≥68 single-lattice unit triangle theorem, unique diameter-spanning unit component, labeled active-pair descent, and exact cardinality and unit separation of the oriented diameter displacements. Further packing and comparison helpers are recorded in the receipt."
   },
   "checked_mathematical_obstruction": {
     "commit": "f05ed170488080f5b2c05812e1b87ea3ca356070",
@@ -108,7 +108,7 @@
       "status": "The hereditary row-count theorem for every triangle-free minimizer is kernel-checked. The deduction k≥D, the small nonzero determinant, the uniform width lower bound and the 1242-site diameter-vector lattice case are written; the exterior-walk estimate and the circle calculations await full kernel integration.",
       "scope": "Any original triangle-free optimizer has k≥D internal diameter chords. Three oriented chords have positive determinant at most π³/D. If all internal oriented diameter vectors lie in a coset of a unit-separated lattice, D≤35 and n≤1241. The packing's sites may otherwise lie anywhere. A separate elementary proof gives k≥D/2 without the second-order stress chain.",
       "source": {
-        "commit": "24d465add5413ff79f0f47ee1d16a8834c47bfcc",
+        "commit": "bb991e45798a947cd3cb6f5b744ca61cb1a18e6d",
         "path": "research/math-fleet/workers/w57/erdos99/DIAMETER-COUNT.md"
       },
       "next": "Verify the hereditary row-count specialization and planar outer-walk estimate, then the determinant bound. General ring configurations can have the necessary small determinant.",
@@ -126,6 +126,20 @@
         "source": "069ed43f124049527ba0ef0a7a59656612c06575",
         "path": "research/math-fleet/workers/w57/erdos99/lean/W57OuterDiameter.lean",
         "scope": "Separate exterior edge credits and a finite projection-cover bound. The geometric proof still has to construct these credits at generic vertical slices of the drawing."
+      },
+      "full_formal_candidate": {
+        "commit": "bb991e45798a947cd3cb6f5b744ca61cb1a18e6d",
+        "file": "research/math-fleet/workers/w57/erdos99/outer/W57ChordCount.lean",
+        "run": "https://github.com/tharunekam/math-work/actions/runs/47477766101",
+        "status": "checking",
+        "theorem": "W57.ChordCount.exists_connected_core_with_many_diameters",
+        "source_credits": "Eppstein (2018), Theorem 2, already gives the stronger graph-distance edge bound. The new work transfers the estimate to original minimizing configurations via hereditary active-pair selection."
+      },
+      "degree_core": {
+        "commit": "bb991e45798a947cd3cb6f5b744ca61cb1a18e6d",
+        "file": "research/math-fleet/workers/w57/erdos99/row/W57DegreeCore.lean",
+        "run": "https://github.com/tharunekam/math-work/actions/runs/47477766217",
+        "status": "checking"
       }
     }
   },
