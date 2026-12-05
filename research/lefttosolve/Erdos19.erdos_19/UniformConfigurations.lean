@@ -105,7 +105,7 @@ theorem bounded_configuration_of_families {V : Type*} {n r R : ℕ}
     C.graph.chromaticNumber = n := by
   classical
   apply configuration_of_support_family C
-  intro _ linear
+  intro _ _ linear
   apply families (sharedSupports C) _ linear card_image_le
   intro A ha
   obtain ⟨v, hv, rfl⟩ := mem_image.mp ha

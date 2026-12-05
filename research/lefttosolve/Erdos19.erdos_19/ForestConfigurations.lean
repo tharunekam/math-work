@@ -40,7 +40,7 @@ theorem sparse_forest_chromaticNumber {V : Type*} {n : ℕ} (C : Erdos19.EFLConf
     (covered : SparseForestCovered C) : C.graph.chromaticNumber = n := by
   classical
   apply configuration_of_support_family C
-  intro ranks linear
+  intro _ ranks linear
   let K := sharedSupports C
   let P := K.filter (fun A => A.card = 2)
   let H := K.filter (fun A => 3 ≤ A.card)
