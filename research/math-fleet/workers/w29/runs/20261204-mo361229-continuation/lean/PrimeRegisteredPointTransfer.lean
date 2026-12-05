@@ -46,7 +46,12 @@ theorem domain_of_prime_periodic_estimate
   letI : Algebra.FiniteType (ZMod p) R := finiteType_prime_subfield p R
   letI : Algebra.FiniteType (ZMod p) S := finiteType_prime_subfield p S
   letI : IsReduced S := Reducedness.reduced_of_completion_equiv_charP p e
-  obtain ⟨d, _, hd, _⟩ := PointBounds.intrinsic_point_bound (ZMod p) R
+  obtain ⟨m, hm⟩ := Ideal.exists_maximal (α := R)
+  letI : m.IsMaximal := hm
+  obtain ⟨d, height⟩ := Components.exists_uniform_maxHeight_of_finiteType_field (ZMod p) R
+  have hd : ringKrullDim R = (d : WithBot ℕ∞) := by
+    rw [← Components.localDimension_eq_global_of_finiteType_field (ZMod p) R m,
+      IsLocalization.AtPrime.ringKrullDim_eq_height m, height m hm] <;> rfl
   apply domain_of_equal_periodic_points (ZMod p) R S d hd (fun P => (components_same_dimension p e P).trans hd)
   · intro F _ _ _
     exact (Nat.card_congr (primeFieldPointsEquiv p R F)).symm.trans
