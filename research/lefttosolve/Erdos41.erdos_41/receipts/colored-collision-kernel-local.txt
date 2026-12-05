@@ -1,0 +1,27 @@
+Erdos41.erdos_41 research helpers: colored collision reconstruction
+Verified source commit: 4c367307e274daf7c5264466ddf381ab0deee90b
+Prerequisite source commit: afaa57e607cd00ff0ae4059ba06c49c405149111
+Source files fetched back from GitHub at 4c367307 and compared byte-for-byte with the checked files.
+
+SHA-256
+3f5b962de204d1e489cf2e22b993f81c477ba4178ec60969b4c158694078ce77  CollisionResidualKernel.lean
+0c2c088bfd574015f0ada9fdc3f0a17f8cc90c1f97dd63165c8e6f9bc77dc93a  CollisionCodeKernel.lean
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Working directory: /workspace/scratch/2f9ad24c3535/verify-w48
+
+Command 1
+LD_LIBRARY_PATH=/tmp/w48-kernel-core /workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean -j1 -o CollisionResidualKernel.olean CollisionResidualKernel.lean
+Exit status: 0
+Complete output:
+'Erdos41.CollisionResidualKernel.residual_three' does not depend on any axioms
+'Erdos41.CollisionResidualKernel.positive_endpoint' depends on axioms: [propext]
+
+Command 2
+LD_LIBRARY_PATH=/tmp/w48-kernel-core LEAN_PATH=. /workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean -j1 -o CollisionCodeKernel.olean CollisionCodeKernel.lean
+Exit status: 0
+Complete output:
+'Erdos41.CollisionResidualKernel.reconstruct' depends on axioms: [propext, Quot.sound]
+'Erdos41.CollisionResidualKernel.collision_distance' depends on axioms: [propext, Quot.sound]
+
+Scope: The finite-list theorem takes the first-vertex matching consequence of three-term multiset uniqueness as an explicit hypothesis. It handles arbitrary slot lists and any common signed imbalance. For the positive and negative positions of four colors, the theorem recovers the three unobserved slots from each of the 56 possible five-slot projections. The upstream root theorem remains open.
