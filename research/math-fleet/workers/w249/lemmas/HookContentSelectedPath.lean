@@ -32,20 +32,25 @@ theorem hcBackPath_length (s : Finset Cell) (t : HCGrid) (pivot : Cell)
       if pivot.2 < start.2 then hcRead s t (start.1,start.2-1) else none
     let upper : Option ℤ :=
       if 0 < start.1 then hcRead s t (start.1-1,start.2) else none
+    have reduced : (match hcBackwardChoice left upper with
+        | .stop => none
+        | .right => (hcBackPath s t pivot n (start.1,start.2-1)).map (start :: ·)
+        | .down => (hcBackPath s t pivot n (start.1-1,start.2)).map (start :: ·)) = some path := by
+      simpa only [hcBackPath, if_neg hit, if_neg bad] using h
     cases ch : hcBackwardChoice left upper with
     | stop =>
       have impossible : (none : Option (List Cell)) = some path := by
-        simpa only [hcBackPath, if_neg hit, if_neg bad, ch] using h
+        simpa only [ch] using reduced
       contradiction
     | right =>
       apply hcConsMap_length (tail := hcBackPath s t pivot n (start.1,start.2-1))
         (head := start)
-      · simpa only [hcBackPath, if_neg hit, if_neg bad, ch] using h
+      · simpa only [ch] using reduced
       · exact ih _
     | down =>
       apply hcConsMap_length (tail := hcBackPath s t pivot n (start.1-1,start.2))
         (head := start)
-      · simpa only [hcBackPath, if_neg hit, if_neg bad, ch] using h
+      · simpa only [ch] using reduced
       · exact ih _
 
 private theorem hcOptionMapM_all {α β : Type*} (f : α → Option β) (P : β → Prop)
