@@ -37,7 +37,7 @@ theorem proportional_difference (F : ℝ → ℝ) (d a b : ℝ) (hd : 0 < d)
   have heq : (b-a)*x/(2*d) = b*x/d-a*x/d-(e*(a*x/d)+e*(b*x/d)) := by
     dsimp [e]
     field_simp [hd.ne', (add_pos hb ha).ne']
-    <;> ring
+    ring
   rw [heq]
   linarith [(abs_le.mp hA).2,(abs_le.mp hB).1]
 

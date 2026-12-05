@@ -82,6 +82,7 @@ jobs:
           out=$(mktemp -d)
           printf 'source=%s\npnt=%s\nmathlib=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD)" "$(git -C .lake/packages/mathlib rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
           lake env lean --version | tee -a "$GITHUB_STEP_SUMMARY"
+          failed=0
           for name in APSource ResidueData StrongSeeds OccupancyWeights PrimeAPWindow SeedWindow ExactSeedOccupancy StrongSeedOccupancy; do
             cp "$d/$name.lean" "$out/$name.lean"
             printf 'module=%s git_blob=%s\n' "$name" "$(git hash-object "$out/$name.lean")" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -90,9 +91,7 @@ jobs:
             lake env bash -c 'export LEAN_PATH="$1:${LEAN_PATH:-}"; lean --root="$1" -j1 -DautoImplicit=false -o "$1/$2.olean" "$1/$2.lean"' bash "$out" "$name" > "$out/$name.log" 2>&1 || code=$?
             cat "$out/$name.log" | tee -a "$GITHUB_STEP_SUMMARY"
             echo "module_exit=$code" | tee -a "$GITHUB_STEP_SUMMARY"
-            test "$code" = 0
-            test -s "$out/$name.olean"
-            python3 - "$out/$name.log" <<'PY'
+            if [[ "$code" != 0 || ! -s "$out/$name.olean" ]] || ! python3 - "$out/$name.log" <<'PY'
           import pathlib, re, sys
           text = pathlib.Path(sys.argv[1]).read_text()
           assert not re.search(r'sorryAx|error(?:\([^)]*\))?:|warning:', text), text
@@ -100,5 +99,7 @@ jobs:
           assert reports or 'does not depend on any axioms' in text, text
           assert all(set(s.split(', ')) <= {'propext', 'Classical.choice', 'Quot.sound'} for s in reports), text
           PY
+            then failed=1; fi
           done
-          echo 'checker_exit=0' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "checker_exit=$failed" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$failed"
