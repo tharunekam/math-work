@@ -1,0 +1,88 @@
+{
+  "run": 47526889798,
+  "attempt": 1,
+  "artifact": 15938935783,
+  "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47526889798/artifacts/15938935783",
+  "artifact_sha256": "e6a93176b8cfbc384ba1f20ac02be8c420fd88a3844cf76b0d34ae22fec69026",
+  "artifact_size": 12660,
+  "independent_sha256_match": true,
+  "worker_commit": "f61402bf12c56095af66ac3fe29b74eb44ad8b60",
+  "upstream": "f97ead2fcafe1e6643ad7760676cbe567e7fb1a4",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "build_exit": 0,
+  "helper_command_template": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "--json",
+    "-o",
+    "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/<name>.olean",
+    "FleetHelpers/<name>.lean"
+  ],
+  "compile": [
+    {
+      "module": "FleetHelpers.SixVertex",
+      "source_sha256": "6fdbf8796d58e28e0df90c08027fe009b3506600bf80d43a0640d5a6db7dc8e1",
+      "exit": 0,
+      "stdout_file": "helper-0.stdout",
+      "stderr": ""
+    },
+    {
+      "module": "FleetHelpers.Deletion",
+      "source_sha256": "c1f54b90bce6306114526923847270a925fc3f3b76401b6bd0dae81c621585ae",
+      "exit": 0,
+      "stdout_file": "helper-1.stdout",
+      "stderr": ""
+    },
+    {
+      "module": "FleetHelpers.SevenFiveCover",
+      "source_sha256": "784e7a10212d7450ed0248f447c2c7e6932eb5e8df0917a608f2797196518147",
+      "exit": 0,
+      "stdout_file": "helper-2.stdout",
+      "stderr": ""
+    },
+    {
+      "module": "FleetHelpers.SevenFiveRegistered",
+      "source_sha256": "a354a55c8b5ae370b6b33e6557bc06d8e0dc443bc4359830e64faf2d0453aad8",
+      "exit": 1,
+      "stdout_file": "helper-3.stdout",
+      "stderr": ""
+    },
+    {
+      "module": "FleetHelpers.TwoMorePairCover",
+      "source_sha256": "e421cb4d6197629dd5fba309d6a2dd5fda4f24274173b0b218e9cfea187362b1",
+      "exit": 1,
+      "stdout_file": "helper-4.stdout",
+      "stderr": ""
+    }
+  ],
+  "audit_command": [
+    "lake",
+    "env",
+    "lean",
+    "--json",
+    "W67HelperAudit.lean"
+  ],
+  "audit_exit": 0,
+  "audit_stdout_data": [
+    "'FleetHelpers.SixVertex.canCover_complete' depends on axioms: [propext, Quot.sound]",
+    "'FleetHelpers.Deletion.deletion_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FleetHelpers.SevenFiveCover.encoding_correct' depends on axioms: [propext]",
+    "'FleetHelpers.SevenFiveCover.no_four_cover' depends on axioms: [propext]",
+    "'FleetHelpers.SevenFiveCover.minimum_cover_lower' depends on axioms: [propext, Quot.sound]",
+    "'FleetHelpers.SevenFiveCover.every_quint_contains_triple_needs_five' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'FleetHelpers.SevenFiveCover.five_witness_covers_every_quint' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "failed_stdout_data": [
+    "failed to synthesize instance of type class\n  DecidablePred fun H => ¬H.ContainsCompleteHypergraph 3 5\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+    "synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized\n  fun a => instDecidableNot\ninferred\n  fun a => Classical.propDecidable ((fun H => ¬H.ContainsCompleteHypergraph r k) a)",
+    "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  j ≤ -1\n  i ≥ 0\n  h ≥ 0\n  g ≥ 0\n  g - h ≥ 0\n  f ≥ 0\n  f - i ≤ 0\n  e ≥ 1\n  c ≥ 0\n  b ≥ 0\n  b - c ≥ 0\n  b - f ≥ 0\n  a ≥ 0\n  a + e ≥ 1\nwhere\n a := ↑r\n b := ↑D.card * ↑d\n c := ↑(Fintype.card (Fin (k + 2))) * ↑((Fintype.card (Fin (k + 2)) - 2) / (d - 1) + 1)\n e := ↑(k + 1 - r)\n f := ↑(k + 2) * ↑q\n g := ↑M.card\n h := ↑D.card\n i := ↑M.card * ↑d\n j := ↑k / ↑(k + 1 - r)",
+    "This simp argument is unused:\n  U\n\nHint: Omit it from the simp argument list.\n\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+  ],
+  "scope": "Original kernel audit confirms only the successful finite seven-vertex missing-triple certificate and prerequisites. Registered extremum and two-more pair cover failed and are not verified by this run. Original archive contains all unmodified raw JSON diagnostics, commands and exits; the arrays above reproduce their diagnostic data fields."
+}
