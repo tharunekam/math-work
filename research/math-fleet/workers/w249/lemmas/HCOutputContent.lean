@@ -79,19 +79,9 @@ theorem hcOC_advance {shape : YoungDiagram} {k : ℕ} {p origin : Cell} {path : 
       unfold hcNormal at ordered
       rw [h]
       exact ⟨by omega,by omega,fun _ => by omega⟩
-  have hp : p ∈ path := by
-    induction tr with
-    | done => simp
-    | step _ _ ih => exact List.mem_cons_of_mem _ ih
-  have entry : hcUndoPath path t p = t origin := by
-    induction tr generalizing t with
-    | done => rfl
-    | @step a b xs edge tail ih =>
-      rw [hcUndoPath_peel tail, ih]
-      simp [hcUndoEdge]
   refine ⟨⟨fun z hz => (all z hz).1,fun z hz => (all z hz).2.1,
     fun z hz => (all z hz).2.2⟩,?_⟩
-  rw [entry]
+  rw [tr.undo_pivot t]
   exact ⟨by omega,oUpper⟩
 
 theorem hcOC_fixed_before {p origin z : Cell} {path : List Cell} (tr : HCBackTrace p origin path)
