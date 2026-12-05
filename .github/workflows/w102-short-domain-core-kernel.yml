@@ -66,6 +66,18 @@ jobs:
           data=(pathlib.Path("frozen")/path).read_bytes()
           assert blob==q["git_blob"] and hashlib.sha256(data).hexdigest()==q["sha256"]
           assert not re.search(r"\b(sorry|admit)\b|^\s*(?:private\s+)?axiom\s+",data.decode(),re.M)
+          deps=q.get("dependencies",[])
+          assert len(deps)<=8 and len({d["module"] for d in deps})==len(deps)
+          assert all(re.fullmatch(r"[A-Z][A-Za-z0-9_]*",d["module"]) and d["module"]!=mod for d in deps)
+          for d in deps:
+              name=d["module"]
+              dpath=os.environ["LANE"]+"/bare-gluing/deeper/positive-323/"+sub+"/"+name+".lean"
+              current=subprocess.check_output(["git","-C","frozen","rev-parse","HEAD:"+dpath],text=True).strip()
+              source=(pathlib.Path("frozen")/dpath).read_bytes()
+              assert current==d["git_blob"] and hashlib.sha256(source).hexdigest()==d["sha256"]
+              assert not re.search(r"\b(sorry|admit)\b|^\s*(?:private\s+)?axiom\s+",source.decode(),re.M)
+              pathlib.Path("stage",name+".lean").write_bytes(source)
+          pathlib.Path("receipts/dependencies").write_text("".join(d["module"]+"\n" for d in deps))
           pathlib.Path("stage",mod+".lean").write_bytes(data)
           pathlib.Path("stage/Audit.lean").write_text("import "+mod+"\n"+"".join("#print axioms "+s+"\n" for s in q["declarations"]))
           pathlib.Path("receipts/module").write_text(mod)
@@ -96,6 +108,9 @@ jobs:
             printf '%s %d\n' "$name" "$rc" | tee -a ../receipts/exit-status.txt
             return "$rc"
           }
+          while IFS= read -r dependency; do
+            record "$dependency" elan run "$toolchain" lean -j2 -R "$PWD" -o "$dependency.olean" "$dependency.lean"
+          done < ../receipts/dependencies
           record "$module" elan run "$toolchain" lean -j2 -R "$PWD" -o "$module.olean" "$module.lean"
           record audit elan run "$toolchain" lean -j2 -R "$PWD" Audit.lean
           sha256sum *.olean | tee ../receipts/olean-sha256.txt
