@@ -1,0 +1,19 @@
+{
+  "component": "Five divisor-sum partition theorems and the decadeTail definition used for OEIS A093811 steps H2 and H3",
+  "source": "Partitions.txt",
+  "source_git_blob": "297c3c1f3114cbcb8719d514a58b5a584aa08ddf",
+  "source_sha256": "b792a55b2b54193afdd1c8b0340858759deccdd48e00a57293d2a64e5a3ffa43",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "probe_header": "import Mathlib.NumberTheory.Divisors\nimport Mathlib.Data.Nat.Digits.Lemmas\nimport Mathlib.Tactic.SplitIfs\nnamespace OMA.A093811Tail\nopen Finset\ndef weight (v : ℕ) : ℕ := (Nat.digits 10 v).prod\ndef cofactorGroup (n d l u : ℕ) : Finset ℕ :=\n  n.divisors.filter fun v => l*10^(d-1) ≤ n/v ∧ n/v < u*10^(d-1)\nend OMA.A093811Tail\n",
+  "header_sha256": "0c523b666090d0df75adde1140a39e14bf250b69b09aad2647f19c8fd20063db",
+  "probe_sha256": "352a001f05cc313d048833197a3185af7d1f2c2c2de96655cae32ea4040af855",
+  "reproduce": "Concatenate probe_header and Partitions.txt into Partitions.lean. In the pinned Formal Conjectures environment, run lake env lean -j1 Partitions.lean.",
+  "observed_invocation": "lean -j1 Partitions.lean with LEAN_PATH set to the Formal Conjectures build library and all its pinned package build libraries",
+  "exit_code": 0,
+  "compiler_diagnostics": [],
+  "wall_seconds": 30.9213,
+  "peak_kib": 1297848
+}
