@@ -166,4 +166,122 @@ theorem registered_of_component_columns {X : Family m} (label : Face m → Fin b
 
 #print axioms W112.ComponentColumnBasis.registered_of_component_columns
 
+/-- Integral basis of the image of the actual present unmarked columns on
+the originally missing marked coordinates in one Johnson component. -/
+def LocalLatticeBasis (X J : Family m) (label : Face m → Fin b) (i : Fin b) (v : Fin m)
+    (p : ℕ) : Prop :=
+  (∀ c : Face m → ℤ,IsChain X p c → (∀ T,v∈T → c T=0) →
+    ∃ d : Face m → ℤ,IsChain J p d ∧ ∀ r,v∉r → r.card=p →
+      insert v r∉X → label (insert v r)=i → bd d r=bd c r) ∧
+  (∀ d : Face m → ℤ,IsChain J p d → (∀ r,v∉r → r.card=p →
+    insert v r∉X → label (insert v r)=i → bd d r=0) → ∀ T,d T=0)
+
+private theorem coface_of_nonzero {c : Face m → ℤ} {r : Face m} (ne : bd c r≠0) :
+    ∃ a : Fin m,a∉r ∧ c (insert a r)≠0 := by
+  classical
+  by_contra none
+  apply ne
+  apply Finset.sum_eq_zero
+  intro a ha
+  have off := (Finset.mem_sdiff.mp ha).2
+  have zero : c (insert a r)=0 := by by_contra nz; exact none ⟨a,off,nz⟩
+  rw [zero,mul_zero]
+
+private theorem bd_off_grade {X : Family m} {d : Face m → ℤ} {r : Face m}
+    (hd : IsChain X p d) (wrong : r.card≠p) : bd d r=0 := by
+  by_contra ne
+  obtain ⟨j,jr,nz⟩ := coface_of_nonzero ne
+  have eq := (hd _ nz).2
+  rw [Finset.card_insert_of_notMem jr] at eq
+  omega
+
+private theorem chart_of_local {X J : Family m} {label : Face m → Fin b} {i : Fin b}
+    {v : Fin m} (sep : Separated X label p) (basis : LocalLatticeBasis X J label i v p) :
+    ChartBasis (patch X label i p) J v p := by
+  classical
+  constructor
+  · intro c hc offC
+    let f : Face m → ℤ := fun T => if T∈X then c T else 0
+    have hf : IsChain X p f := by
+      intro T nz
+      have yes : T∈X := by by_contra out; exact nz (by simp [f,out])
+      exact ⟨yes,(hc T (fun zero => nz (by simp [f,yes,zero]))).2⟩
+    have unmarked (T : Face m) (vt : v∈T) : f T=0 := by simp [f,offC T vt]
+    obtain ⟨d,hd,hit⟩ := basis.1 f hf unmarked
+    refine ⟨d,hd,?_⟩
+    intro r off miss
+    by_cases deg : r.card=p
+    · let e := insert v r
+      have size : e.card=p+1 := by simp [e,Finset.card_insert_of_notMem off,deg]
+      have ex : e∉X := fun yes => miss (Finset.mem_union_left _ yes)
+      have tag : label e=i := by
+        by_contra diff
+        exact miss (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,size,diff⟩))
+      rw [hit r off deg ex tag]
+      apply Finset.sum_congr rfl
+      intro a _
+      by_cases tx : insert a r∈X
+      · simp [f,tx]
+      · have empty : c (insert a r)=0 := by
+          by_contra nz
+          obtain ⟨hp,dt⟩ := hc _ nz
+          have foreign : label (insert a r)≠i := by
+            rcases Finset.mem_union.mp hp with original | other
+            · exact (tx original).elim
+            · exact (Finset.mem_filter.mp other).2.2
+          apply foreign
+          apply (sep (insert a r) e dt tx size ex _).trans tag
+          have sub : insert a r∪e⊆insert a e := Finset.union_subset
+            (Finset.insert_subset_insert _ (Finset.subset_insert _ _)) (Finset.subset_insert _ _)
+          exact (Finset.card_le_card sub).trans ((Finset.card_insert_le _ _).trans (by omega))
+        simp [f,tx,empty]
+    · rw [bd_off_grade hd deg,bd_off_grade hc deg]
+  · intro d hd zero
+    apply basis.2 d hd
+    intro r off _ miss tag
+    apply zero r off
+    simp [patch,miss,tag]
+
+private theorem original_witness {X J : Family m} {label : Face m → Fin b} {i : Fin b}
+    {v : Fin m} (basis : LocalLatticeBasis X J label i v p)
+    {T : Face m} (jt : T∈J) (size : T.card=p+1) :
+    ∃ e : Face m,e.card=p+1 ∧ e∉X ∧ label e=i ∧ e⊆insert v T := by
+  classical
+  by_contra none
+  let d : Face m → ℤ := fun t => if t=T then 1 else 0
+  have hd : IsChain J p d := by
+    intro t hit
+    have eq : t=T := by by_contra ne; exact hit (by simp [d,ne])
+    subst t
+    exact ⟨jt,size⟩
+  have closed (r : Face m) (off : v∉r) (rd : r.card=p) (out : insert v r∉X)
+      (tag : label (insert v r)=i) : bd d r=0 := by
+    by_contra nz
+    obtain ⟨a,_,val⟩ := coface_of_nonzero nz
+    have eq : insert a r=T := by by_contra ne; exact val (by simp [d,ne])
+    have sub : r⊆T := eq ▸ Finset.subset_insert a r
+    exact none ⟨insert v r,by rw [Finset.card_insert_of_notMem off,rd],out,tag,
+      Finset.insert_subset_insert _ sub⟩
+  have z := basis.2 d hd closed T
+  simp [d] at z
+
+/-- Independent actual column-lattice bases for all initial Johnson
+components suffice for the full registered extension on the original board. -/
+theorem registered_of_component_lattice_bases {X : Family m} (label : Face m → Fin b)
+    (v : Fin b → Fin m) (J : Fin b → Family m)
+    (hX : IsComplex X) (dimX : HasDim X (p+1)) (acX : Acyclic X)
+    (sep : Separated X label p) (hj : ∀ i T,T∈J i → T∈X ∧ v i∉T ∧ T.card=p+1)
+    (basis : ∀ i,LocalLatticeBasis X (J i) label i (v i) p) :
+    ∃ Y : Family m,X⊆Y ∧ IsComplex Y ∧ HasDim Y (p+1) ∧ Acyclic Y ∧
+      ∀ s : Face m,s.card=p+1 → s∈Y := by
+  have own (i : Fin b) (T : Face m) (jT : T∈J i) := original_witness (basis i) jT (hj i T jT).2.2
+  apply registered_of_component_columns label v J hX dimX acX sep _ own (fun i => chart_of_local sep (basis i))
+  intro i T jT
+  obtain ⟨old,off,size⟩ := hj i T jT
+  refine ⟨old,off,size,?_⟩
+  obtain ⟨e,deg,miss,_,sub⟩ := own i T jT
+  exact fun yes => miss (hX.2 _ yes _ (Finset.card_pos.mp (by omega)) sub)
+
+#print axioms W112.ComponentColumnBasis.registered_of_component_lattice_bases
+
 end W112.ComponentColumnBasis
