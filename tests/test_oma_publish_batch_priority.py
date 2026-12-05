@@ -102,7 +102,9 @@ class BatchPriority(TestCase):
                 patch("checkout_commit", return_value=cached)
                 patch("git_text", return_value=old_tree)
                 patch("tree", return_value={LATIN: "3" * 40})
-                patch("gh_json", return_value={"sha": canonical, "tree": {"sha": root_id}})
+                patch("publisher_graphql", return_value={"repository": {"object": {
+                    "oid": canonical, "tree": {"oid": root_id},
+                }}})
                 lookup = patch("github_tree", side_effect=[root, {Path(A354457).name: new_proof}])
                 snapshot = publisher.upstream_tree_snapshot(None, canonical)
                 self.assertEqual(snapshot["head"], cached)
@@ -126,6 +128,7 @@ class BatchPriority(TestCase):
             patch("write_json")
             patch("site_request", return_value=(200, {"mode": "live", "enabled": True, "limits": {},
                                                      "receipts": {"open": True}}))
+            patch("signed_checkout", return_value=None)
             patch("fetch_context", return_value=("main", {"targets": {}}, upstream))
             patch("load_starter_batches")
             sync = patch("sync_fork_main")
@@ -144,6 +147,17 @@ class BatchPriority(TestCase):
         self.assertFalse(consider.call_args.args[6])
         self.assertEqual(check.call_args.args[4], [])
         self.assertEqual(state["handoff_status"]["awaiting_git_checkout"], 1)
+
+    def test_canonical_tree_rejects_an_incomplete_graphql_result(self):
+        blob = "a" * 40
+        payload = b"100644 proof.lean\0" + bytes.fromhex(blob)
+        oid = hashlib.sha1(f"tree {len(payload)}\0".encode() + payload).hexdigest()
+        obj = {"oid": oid, "entries": [{"name": "proof.lean", "type": "blob", "mode": 33188, "oid": blob}]}
+        with mock.patch.object(publisher, "publisher_graphql", return_value={"repository": {"object": obj}}):
+            self.assertEqual(publisher.github_tree(oid)["proof.lean"]["sha"], blob)
+            obj["entries"] = []
+            with self.assertRaisesRegex(publisher.Unavailable, "canonical object"):
+                publisher.github_tree(oid)
 
     def test_unavailable_current_proof_tree_does_not_look_like_an_empty_tree(self):
         entry = {"branch": "oma/batch-test", "files": {A354457: "b" * 40}, "status": "ready"}
