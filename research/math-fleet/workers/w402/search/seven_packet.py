@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 
+from natural_seven import naturalize
 from numerical_core import declarations
 from rankless_direct import helper_source, numerical_source
 
@@ -141,7 +142,8 @@ def reproduce(worker, output):
                             f"theorem OMA.solution : {namespace(case)}.H{n} := by", text, count=1, flags=re.M)
         if (imports, end) != (1, 1):
             raise ValueError("the original direct leaf changed")
-        parts[f"distance {d}"] = text
+        parts[f"distance {d}"] = naturalize(worker, text, [d])
+    parts["distance six or greater"] = naturalize(worker, parts["distance six or greater"], range(6, 10))
     for item in seven["cases"]:
         raw = parts[item["role"]].encode()
         if len(raw) != item["bytes"] or hashlib.sha256(raw).hexdigest() != item["sha256"]:

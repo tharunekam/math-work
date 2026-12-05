@@ -72,7 +72,25 @@ def consume_legacy(fields,tag):
         fields.variable()
 
 
-def encode_saturated(index,row,summary,*,omit_cycle_ranks=False):
+def admits_closing_cycle(old, pivot, last, length):
+    """Decide whether the added edge closes a simple cycle of the given order."""
+    if last >= len(old) - 1 or len(old) - 1 < length or not old[last]:
+        return False
+    layers = [{last}]
+    for _ in range(length - 2):
+        previous = layers[-1]
+        layers.append({v for v in range(len(old) - 1) if v != last and old[v] & previous})
+
+    def visit(vertex, left, seen):
+        if left == 0:
+            return last in old[vertex]
+        possible = (old[vertex] & layers[left]) - seen - {last}
+        return any(visit(v, left - 1, seen | {v}) for v in possible)
+
+    return visit(pivot, length - 2, {pivot})
+
+
+def encode_saturated(index,row,summary,*,omit_cycle_ranks=False,automatic_cycles=False):
     n,edges,pivot,seen,actions=row
     original=value(encode_row(index,row,local=True))
     length=12+5*len(seen)+n*(n-1)//2
@@ -94,7 +112,14 @@ def encode_saturated(index,row,summary,*,omit_cycle_ranks=False):
         if known is None:
             if tag not in codes:
                 raise ValueError(f"missing forced action at row {index}, branch {j}")
-            code,ncode=codes[tag]
+            if automatic_cycles:
+                if tag in (1, 2) or (tag == 6 and any(
+                        admits_closing_cycle(old, pivot, j, length) for length in (8, 16))):
+                    summary["implicit_closing_cycle"] += 1
+                    continue
+                code,ncode={3:(0,1), 4:(1,2), 6:(3,2)}[tag]
+            else:
+                code,ncode=codes[tag]
             bits.put(code,ncode)
             if not (omit_cycle_ranks and tag in (1,2)):
                 bits.put(payload % (1 << width),width)
