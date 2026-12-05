@@ -7,23 +7,17 @@ import Mathlib.Data.Nat.Nth
 
 namespace Erdos1191Research
 
-/-- If the tail of an increasing Sidon sequence can be confined to an arbitrarily
-small fraction of the classes modulo one fixed modulus at a time, its dyadic
-ranks escape every critical cap. -/
-theorem rank_escape_of_sparse_residues (a : ℕ → ℕ) (ha : StrictMono a)
-    (hs : IsSidon (Set.range a))
-    (thin : ∀ C : ℕ, ∃ m > 0, ∃ R : Finset ℕ, C * R.card < m ∧
-      ∃ L : ℕ, ∀ i ≥ L, a i % m ∈ R) :
-    ∀ d N : ℕ, 0 < d → ∃ k ≥ N, d*k*(2^k)^2 < a (2^k) := by
+/-- A small occupied fraction forces an explicit violation of the critical rank
+cap in the finite window `[p,2p]`. The tail hypothesis need only be used for
+indices less than `4^p`. -/
+theorem rank_escape_in_sieved_window (a : ℕ → ℕ) (ha : StrictMono a)
+    (hs : IsSidon (Set.range a)) (m d L p : ℕ) (R : Finset ℕ)
+    (hm : 0 < m) (hsmall : (96*d)*R.card < m)
+    (hres : ∀ i ≥ L, i < (2^p)^2 → a i % m ∈ R)
+    (hL : 2*L ≤ p) (hlarge : 24*R.card < p) :
+    ∃ k, p ≤ k ∧ k ≤ 2*p ∧ d*k*(2^k)^2 < a (2^k) := by
   classical
-  intro d N _
   by_contra! cap
-  obtain ⟨m,hm,R,hsmall,L,hres⟩ := thin (96*d)
-  let p := max N (max (2*L) (24*R.card+1))
-  have hN : N ≤ p := le_max_left _ _
-  have hL : 2*L ≤ p := (le_max_left _ _).trans (le_max_right _ _)
-  have hlarge : 24*R.card < p := (Nat.lt_succ_self _).trans_le
-    ((le_max_right _ _).trans (le_max_right _ _))
   let u := 2^p
   let t := d*(2*p)*u^2+1
   let F := (Finset.Ico L (u^2)).image a
@@ -44,7 +38,7 @@ theorem rank_escape_of_sparse_residues (a : ℕ → ℕ) (ha : StrictMono a)
     intro x hx
     obtain ⟨_,hb,rfl⟩ := Finset.mem_image.mp hx
     obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hb
-    exact hres i (Finset.mem_Ico.mp hi).1
+    exact hres i (Finset.mem_Ico.mp hi).1 (Finset.mem_Ico.mp hi).2
   have hprefix (k : ℕ) (hk : k ≤ p) :
       u*2^k ≤ 2*(∑ j ∈ Finset.range (4^k), b j) := by
     let r := 2^(p+k)
@@ -58,7 +52,7 @@ theorem rank_escape_of_sparse_residues (a : ℕ → ℕ) (ha : StrictMono a)
     have h4k : (4:ℕ)^k = (2^k)^2 := by
       rw [show 4 = 2^2 by decide, ← pow_mul, ← pow_mul, Nat.mul_comm 2 k]
     have har : a r < (4^k)*t := by
-      have hc := cap (p+k) (hN.trans (Nat.le_add_right p k))
+      have hc := cap (p+k) (Nat.le_add_right p k) (by omega)
       change a r ≤ d*(p+k)*r^2 at hc
       have hmajor := Nat.mul_le_mul_right (r^2) (Nat.mul_le_mul_left d (show p+k ≤ 2*p by omega))
       have he : d*(2*p)*r^2 = (4^k)*(d*(2*p)*u^2) := by rw [hr,h4k]; ring
@@ -102,6 +96,25 @@ theorem rank_escape_of_sparse_residues (a : ℕ → ℕ) (ha : StrictMono a)
   have h₁ := Nat.mul_lt_mul_of_pos_right hlarge hm
   have h₂ := Nat.mul_le_mul_right p hsmall.le
   nlinarith only [cancel, h₁, h₂, hm]
+
+/-- If the tail of an increasing Sidon sequence can be confined to an arbitrarily
+small fraction of the classes modulo one fixed modulus at a time, its dyadic
+ranks escape every critical cap. -/
+theorem rank_escape_of_sparse_residues (a : ℕ → ℕ) (ha : StrictMono a)
+    (hs : IsSidon (Set.range a))
+    (thin : ∀ C : ℕ, ∃ m > 0, ∃ R : Finset ℕ, C * R.card < m ∧
+      ∃ L : ℕ, ∀ i ≥ L, a i % m ∈ R) :
+    ∀ d N : ℕ, 0 < d → ∃ k ≥ N, d*k*(2^k)^2 < a (2^k) := by
+  intro d N _
+  obtain ⟨m,hm,R,hsmall,L,hres⟩ := thin (96*d)
+  let p := max N (max (2*L) (24*R.card+1))
+  have hN : N ≤ p := le_max_left _ _
+  have hL : 2*L ≤ p := (le_max_left _ _).trans (le_max_right _ _)
+  have hlarge : 24*R.card < p := (Nat.lt_succ_self _).trans_le
+    ((le_max_right _ _).trans (le_max_right _ _))
+  obtain ⟨k,hk,_,he⟩ := rank_escape_in_sieved_window a ha hs m d L p R hm hsmall
+    (fun i hi _ => hres i hi) hL hlarge
+  exact ⟨k,hN.trans hk,he⟩
 
 /-- The exact critical liminf vanishes whenever the occupied residue fractions
 of the tails of an infinite Sidon set have infimum zero. -/
