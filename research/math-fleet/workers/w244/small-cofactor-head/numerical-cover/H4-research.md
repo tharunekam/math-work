@@ -32,3 +32,19 @@ Compile and run the two integer calculations through `replay_full_cover.py`. Pas
 ## Public filing scope
 
 The independently verified SSH signature binds 25 files to @IbnouT. The signature namespace is `lefttosolve-submit`. The H4 part consists of direct reduction 38225, nested reductions 38224 and 38223 and descendant proofs 38213 through 38218. At the public readback recorded here all nine H4 rows were queued. Their paths are consistent with two successive binary subdivisions and a final four-child subdivision. The registered parent card was still open and the proposed children did not yet have public statement cards. The signed manifest records the Git and SHA-256 digests of the files. No upstream W244 filing was made. The research claim, source and PR are retained for attribution.
+
+## Reproduce the archived PR input
+
+Run the following commands from `small-cofactor-head`. The decoder verifies both the compressed run-length encoding and the SHA-256 of the expanded integers. The replay rebuilds both C++ programs and writes the passing witnesses into a fresh directory.
+
+```bash
+set -o pipefail
+replay_dir=$(mktemp -d)
+python3 decode_exceptions.py | gzip -nc > "$replay_dir/all-prefixes.txt.gz"
+python3 numerical-cover/replay_full_cover.py "$replay_dir/all-prefixes.txt.gz" "$replay_dir/output"
+sha256sum "$replay_dir/output/replay.json"
+```
+
+The clean replay used the six exact source and data blobs in PR #300 at `0f86c5baea2d4b8b6ee1dfaecea286d658154c8d`. It expanded 59,261 runs into 212,669 initial exceptions and returned residual counts of 539, 55, 20, 3, 1 and 0. The final `replay.json` had SHA-256 `8c1ce250aa5be7c5937885fc66ea92ea760d0d9dd6dcbbc0237293a37b493247`. The final 10 passing witnesses had SHA-256 `1eb85479eeb1404d1324d7a02814fb1962e1ca9e564b965345ee73536983897d`.
+
+The independent coverage review and the separate leading-nines computation are archived in the [independent audit](../independent-audit/). Its three source and output files match [the original review commit](https://github.com/tharunekam/math-work/commit/c4abf00bf42eb3590212a5688a7aa095e7f99e29).
