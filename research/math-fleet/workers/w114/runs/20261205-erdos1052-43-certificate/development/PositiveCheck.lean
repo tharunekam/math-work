@@ -1,0 +1,123 @@
+import MathFleet.W114.SmallSubsets
+import MathFleet.W114.ZeroThree
+
+/-! Executable positive-three rows, using the canonical rational price and edge
+obligations. A supplied child list is checked independently of its generation. -/
+
+open Finset
+
+namespace MathFleet.W114.PositiveCheck
+
+structure Prices where
+  cutoff : ℕ
+  horizon : ℕ
+  exponent : ℕ
+  denominator : ℕ
+  rateNum : ℕ
+  numerators : List ℕ
+
+abbrev Child := ℕ × ℕ × ℕ × List ℕ
+
+def childState (t : Child) : State :=
+  ⟨t.1, t.2.1, t.2.2.1, t.2.2.2.toFinset⟩
+
+private def lookupNum : List ℕ → List ℕ → ℕ → ℕ
+  | x :: xs, n :: ns, f => if x = f then n else lookupNum xs ns f
+  | _, _, _ => 0
+
+def cost (xs : List ℕ) (p : Prices) (f : ℕ) : ℚ :=
+  (lookupNum xs p.numerators f : ℚ) / p.denominator
+
+def rate (p : Prices) : ℚ := (p.rateNum : ℚ) / p.denominator
+
+private abbrev comp := ZeroThree.compositeTest
+
+private def CheckedBounds (b c D : ℕ) (xs : List ℕ) (p : Prices) : Prop :=
+  let X := xs.toFinset
+  let z := p.cutoff
+  let H := p.horizon
+  let e := p.exponent
+  let K := 3^(c+1)*(∏ f ∈ X, f)
+  (∀ x ∈ xs, 0 < x) ∧
+  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate p ∧
+  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost xs p f) ∧
+  (∀ k : Fin e, let q := 2^k.val-1; q < z ∨ q ∈ ({23,137,547}:Finset ℕ) ∨ comp q = true) ∧
+  (∀ j : Fin (c+2), ∀ U ∈ smallSubsets (max (z-1) H + 1) xs, let q := candidate 1 j U
+   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → comp q = true) ∧
+  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U ∈ smallSubsets (H+1) xs,
+   let q := candidate k j U
+   1 ≤ k.val → z ≤ q → q ≤ H → (j.val ≠ 0 ∨ U.Nonempty) →
+   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate p+∑f∈U,cost xs p f ∨ comp q = true) ∧
+  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+
+   ((c:ℚ)*rate p+∑f∈X,cost xs p f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100
+
+private instance (b c D : ℕ) (xs : List ℕ) (p : Prices) :
+    Decidable (CheckedBounds b c D xs p) := by
+  unfold CheckedBounds
+  infer_instance
+
+private def CheckedEdges (b c D : ℕ) (xs : List ℕ) (z : ℕ) (cs : List Child) : Prop :=
+  let rows := (cs.map childState).toFinset
+  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U ∈ smallSubsets (z+1) xs,
+    let y := candidate k j U
+    1 ≤ k.val → b < y → y < z → y ∉ ({23,137,547}:Finset ℕ) →
+    State.mk y (c-j.val) (D*2^k.val) (insert y (xs.toFinset \ U)) ∈ rows ∨ comp y = true
+
+private instance (b c D : ℕ) (xs : List ℕ) (z : ℕ) (cs : List Child) :
+    Decidable (CheckedEdges b c D xs z cs) := by
+  unfold CheckedEdges
+  infer_instance
+
+def rowCheck (b c D : ℕ) (xs : List ℕ) (p : Prices) (cs : List Child) : Bool :=
+  decide (CheckedBounds b c D xs p ∧ CheckedEdges b c D xs p.cutoff cs)
+
+theorem derive_of_checked {l b c D : ℕ} {xs : List ℕ} {p : Prices} {cs : List Child}
+    (ok : rowCheck b c D xs p cs = true)
+    (sub : ∀ t ∈ cs, Derives l t.1 t.2.1 t.2.2.1 t.2.2.2.toFinset) :
+    Derives (l+1) b c D xs.toFinset := by
+  have hok : CheckedBounds b c D xs p ∧ CheckedEdges b c D xs p.cutoff cs :=
+    of_decide_eq_true ok
+  obtain ⟨⟨pos, he, hH, hD, hr, hcost, hm, hx, hq, hbudget⟩, hedges⟩ := hok
+  apply derive_row (z := p.cutoff) (H := p.horizon) (e := p.exponent)
+    (cost := cost xs p) (rate := rate p) (rows := (cs.map childState).toFinset)
+  · refine ⟨he,hH,hD,hr,hcost,?_,?_,?_,hbudget⟩
+    · intro k
+      rcases hm k with h | h | h
+      · exact Or.inl h
+      · exact Or.inr (Or.inr h)
+      · exact Or.inr (Or.inl (ZeroThree.compositeTest_sound h))
+    · intro j U hU hj hlo hhi hmod
+      exact ZeroThree.compositeTest_sound
+        (hx j U (subset_of_candidate_le pos hU hhi) hj hlo hhi hmod)
+    · intro k j U hU hk hlo hhi hp hlabel
+      exact (hq k j U (subset_of_candidate_le pos hU hhi) hk hlo hhi hlabel).resolve_right
+        (fun h => ZeroThree.compositeTest_sound h hp)
+  · intro k j U hU hk hlo hhi hp hne
+    exact (hedges k j U (subset_of_candidate_le pos hU hhi.le) hk hlo hhi hne).resolve_right
+      (fun h => ZeroThree.compositeTest_sound h hp)
+  · intro state hs
+    obtain ⟨t, ht, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hs)
+    exact sub t ht
+
+/-- A subset product together with the unused factors, in their original order. -/
+private def choices (cap : ℕ) : List ℕ → List (ℕ × List ℕ)
+  | [] => [(1, [])]
+  | x :: xs =>
+    let rest := choices cap xs
+    rest.map (fun a => (a.1, x :: a.2)) ++
+      rest.filterMap (fun a => if x*a.1 ≤ cap then some (x*a.1, a.2) else none)
+
+/-- Enumerate possible prime successors in the same ascending order as the
+certificate stream. Primality of an extra successor is unnecessary for soundness. -/
+def children (b c D : ℕ) (xs : List ℕ) (z : ℕ) : List Child :=
+  let pairs := choices (z+1) xs
+  let out := (List.range ((z+1).log2+1)).flatMap fun k =>
+    if k = 0 then [] else (List.range (c+1)).flatMap fun j =>
+      pairs.filterMap fun a =>
+        let y := 2^k * 3^j * a.1 - 1
+        if b < y ∧ y < z ∧ y ≠ 23 ∧ y ≠ 137 ∧ y ≠ 547 ∧ comp y = false then
+          some (y, c-j, D*2^k, (y :: a.2).mergeSort Nat.ble)
+        else none
+  out.mergeSort (fun u v => Nat.ble u.1 v.1)
+
+end MathFleet.W114.PositiveCheck
