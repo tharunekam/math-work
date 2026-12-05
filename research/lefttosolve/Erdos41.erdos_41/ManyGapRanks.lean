@@ -14,7 +14,7 @@ def hits (test : Nat → Bool) : Nat → Nat → List Nat
 theorem hits_mem (test : Nat → Bool) (n b j : Nat) :
     j∈hits test b n ↔ b≤j ∧ j<b+n ∧ test j=true := by
   induction n generalizing b with
-  | zero => simp [hits]
+  | zero => simp [hits]; intro low high; omega
   | succ n ih =>
     by_cases h : test b=true
     · rw [hits,if_pos h,List.mem_cons,ih]
