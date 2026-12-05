@@ -41,9 +41,7 @@ set_option maxHeartbeats 12000000 in
 /-- Each coefficient used in the exact ten-point test bounds its square root above. -/
 theorem ten_magnitude_checks :
     checksRoots [427,378,312,238,165,102,53,20,4,0] tenMagnitudes = true := by
-  first
-  | norm_num [tenMagnitudes, checksRoots]
-  | decide +kernel
+  norm_num [tenMagnitudes, checksRoots]
 
 theorem rational_sqrt_three_lower : (433/250:ℚ)^2<3 := by norm_num
 
@@ -53,10 +51,7 @@ set_option maxHeartbeats 12000000 in
 theorem nine_upper_negative :
     (9:ℚ) - 144/(3*(22/7)) +
         6*(22/7)*totalError (1/14000) (7/12) [15,13,11,9,7,5,3,1] < -1/10 := by
-  first
-  | decide +kernel
-  | norm_num [totalError, totalErrorAt, tenMagnitudes, weighted, transportAt,
-      max_def, List.range_succ, List.sum_cons]
+  decide +kernel
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 12000000 in
@@ -64,10 +59,7 @@ set_option maxHeartbeats 12000000 in
 theorem ten_upper_negative :
     (446:ℚ) - 2*(427+378+312+238+165+102+53+20+4)*(433/250)/(176/21) +
         2*(176/21)*totalError (1/10000) (7/12) tenMagnitudes < -6 := by
-  first
-  | decide +kernel
-  | norm_num [totalError, totalErrorAt, tenMagnitudes, weighted, transportAt,
-      max_def, List.range_succ, List.sum_cons]
+  decide +kernel
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 12000000 in
@@ -75,9 +67,6 @@ set_option maxHeartbeats 12000000 in
 theorem ten_effective_upper_negative :
     (446:ℚ) - 2*(427+378+312+238+165+102+53+20+4)*(433/250)/(176/21) +
         2*(176/21)*totalErrorAt (1/500000) (1/10000) (7/12) tenMagnitudes < -(12129/10000) := by
-  first
-  | decide +kernel
-  | norm_num [totalError, totalErrorAt, tenMagnitudes, weighted, transportAt,
-      max_def, List.range_succ, List.sum_cons]
+  decide +kernel
 
 end W91.SingerLagExact

@@ -60,7 +60,8 @@ def replay(args):
         require(len(steps) == len(d['steps']), 'duplicate compiler step')
         guard = args.guard or d.get('audited_guard', 'ResearchGuard')
         auxiliary = {'VerifiedCoreGuard': 'verified_core', 'VerifiedNextGuard': 'verified_next',
-                     'VerifiedConstructionGuard': 'verified_construction'}
+                     'VerifiedConstructionGuard': 'verified_construction', 'VerifiedTransportGuard': 'verified_transport',
+                     'VerifiedDoublingGuard': 'verified_doubling', 'VerifiedCountGuard': 'verified_count'}
         if guard in auxiliary:
             steps[guard] = d[auxiliary[guard]]['step']
         else:

@@ -42,7 +42,23 @@ env = os.environ.copy()
 env['LEAN_PATH'] = ':'.join([str(out), str(fc / '.lake/build/lib/lean')] + [str(p / '.lake/build/lib/lean')
     for p in sorted((fc / '.lake/packages').iterdir()) if p.is_dir()])
 env['LEAN_NUM_THREADS'] = '1'
+def host_memory_mib():
+    mib = 1024 ** 2
+    limits = [os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') // mib]
+    for path in ['/sys/fs/cgroup/memory.max', '/sys/fs/cgroup/memory/memory.limit_in_bytes']:
+        candidate = Path(path)
+        if candidate.is_file():
+            value = candidate.read_text().strip()
+            if value.isdecimal():
+                limits.append(int(value) // mib)
+    return min(limits)
+
+available_memory = host_memory_mib()
+lindstrom_memory = min(12288, max(256, available_memory - max(1024, available_memory // 6)))
+
 receipt = {
+    'host_or_cgroup_limit_MiB': available_memory,
+    'lindstrom_limit_MiB': lindstrom_memory,
     'scope': 'Finite Sidon constructions, cyclic interval and character bounds, and polynomial moment identities. Each declaration in ResearchGuard is audited on a successful run. The asymptotic Erdős 30 theorem remains open.',
     'audited_guard': args.guard,
     'official_oma_verdict': None,
@@ -67,12 +83,13 @@ def save():
 def compile_source(source, package_root, module):
     dest = out.joinpath(*module.split('.')).with_suffix('.olean')
     dest.parent.mkdir(parents=True, exist_ok=True)
-    command = [str(lean), '-j1', '-M6144', '--root=' + str(package_root),
+    memory_mib = lindstrom_memory if 'Lindstrom' in module else 6144
+    command = [str(lean), '-j1', '-M' + str(memory_mib), '--root=' + str(package_root),
                '-o', str(dest), str(source)]
     started = time.monotonic()
     try:
         p = subprocess.run(command, cwd=package_root, env=env, text=True,
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900 if module.startswith('RokickiDogon') else 240)
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900 if module.startswith('RokickiDogon') or module == 'DyadicPrimeNumerals' else 240)
         text, code = p.stdout, p.returncode
     except subprocess.TimeoutExpired as e:
         text = (e.stdout or b'')
@@ -154,7 +171,8 @@ if ok:
     ok, audit = audit_guard(args.guard)
     receipt.update(audit)
 
-for guard_name, receipt_key in [('VerifiedCoreGuard', 'verified_core'), ('VerifiedNextGuard', 'verified_next'), ('VerifiedConstructionGuard', 'verified_construction'), ('VerifiedTransportGuard', 'verified_transport')]:
+for guard_name, receipt_key in [('VerifiedCoreGuard', 'verified_core'), ('VerifiedNextGuard', 'verified_next'), ('VerifiedConstructionGuard', 'verified_construction'), ('VerifiedTransportGuard', 'verified_transport'),
+                               ('VerifiedDoublingGuard', 'verified_doubling'), ('VerifiedCountGuard', 'verified_count')]:
     source = root / 'ci' / (guard_name + '.lean')
     imports = set(re.findall(r'^import (\w+)$', source.read_text(), re.M))
     passed = {Path(step['source']).stem for step in receipt['steps'] if step['exit_code'] == 0 and step.get('clean_source_output', True)}

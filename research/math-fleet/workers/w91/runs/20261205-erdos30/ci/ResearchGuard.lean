@@ -15,6 +15,7 @@ import CanonicalLindstrom
 import ExactDoublingObstruction
 import SmallDyadicDrop
 import DyadicDropCount
+import DyadicPrimeNumerals
 import SingerStationaryLags
 import SingerCyclicDeficit
 import SingerOneGap

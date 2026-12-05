@@ -57,7 +57,7 @@ private theorem no_six {B : Finset ℕ} (hB : B.card = 6)
 theorem h_sixteen_eq_five : (Icc 1 16 : Finset ℕ).maxSidonSubsetCard = 5 := by
   apply le_antisymm
   · unfold Finset.maxSidonSubsetCard
-    apply sup_le
+    apply Finset.sup_le
     intro A hA
     obtain ⟨hsub, hS⟩ := mem_filter.mp hA
     by_contra! hgt

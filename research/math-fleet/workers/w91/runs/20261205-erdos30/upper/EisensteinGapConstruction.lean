@@ -50,7 +50,7 @@ theorem odd_inert_factor {n : ℕ} (hn : n % 3 = 2) :
 theorem coprime_block_exclusion (n d : ℕ) (hn : n % 3 = 2) (u v : ℤ) :
     eisenstein u v ≠ ((n * (1+n*d) : ℕ) : ℤ) := by
   obtain ⟨p, a, c, hp, h₂, hc, hnc⟩ := odd_inert_factor hn
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   let b := 1+n*d
   have hpn : p ∣ n := ⟨p^(2*a)*c, by rw [hnc, pow_succ]; ring⟩
   have hb : ¬p ∣ b := by
@@ -101,7 +101,9 @@ theorem norm_free_intervals (L : ℕ) :
     decide
   have hmod : P % 3 = 1 := by
     have hval := congrArg (fun z : ZMod 3 => z.val) hP
-    simpa [ZMod.val_natCast] using hval
+    calc
+      P % 3 = (1 : ZMod 3).val := by simpa only [ZMod.val_natCast] using hval
+      _ = 1 := by decide
   refine ⟨P/3, gap_of_common_multiple L P hmod ?_⟩
   intro i hi
   exact Finset.dvd_prod_of_mem (fun j => (3*j+2)^2) (Finset.mem_range.mpr hi)
