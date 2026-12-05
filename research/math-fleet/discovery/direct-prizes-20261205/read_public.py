@@ -62,26 +62,32 @@ for ref,sha in refs:
     wid=m[1];directory=f"research/math-fleet/workers/{wid}"
     names=git(fleet,"ls-tree","--name-only",ref+":"+directory,check=False)
     files=[n for n in (names or "").splitlines() if re.fullmatch(r"(?:STATE|CLAIM|ASSIGNMENT|ACTIVE|CURRENT)(?:\.json)",n,re.I)]
-    targets=set();states=[]
+    targets=set();states=[];mentioned=set()
     for fn in files:
         raw=git(fleet,"show",ref+":"+directory+"/"+fn,check=False)
+        for candidate in rows:
+            if candidate["id"] in (raw or ""):mentioned.add(candidate["id"])
         try:row=json.loads(raw);targets.update(candidate_ids(row));states.append(row.get("status") or row.get("phase"))
         except (ValueError,TypeError):pass
-    worker.append(dict(branch=slug,head=sha,files=files,targets=sorted(targets),statuses=states))
+    worker.append(dict(branch=slug,head=sha,files=files,targets=sorted(targets),statuses=states,all_text_mentions=sorted(mentioned)))
 forkrefs=git(up,"ls-remote","--heads",hub+"/tharunekam/open-math-agents.git")
 fork=[line.split("\t")[1].removeprefix("refs/heads/") for line in forkrefs.splitlines()]
 def slug(x):return re.sub("[^a-z0-9]","",x.lower())
 candidate=[]
+exclusions=[]
 for p in rows:
     i=p["id"]
-    if i in protected:continue
+    if i in protected:
+        exclusions.append(dict(id=i,reason="registry",keys=sorted(k for k in keys if k==i or k.startswith(i+".R"))));continue
     main_paths=[x for x in paths if x in {"proofs/"+i+".lean","disproofs/"+i+".lean","refutations/"+i+".lean"}]
     reductions=sorted(x for x in paths if re.fullmatch("reductions/"+re.escape(i)+r"\.R\d+\.lean",x))
     branches=[w for w in worker if any(n==i or n.startswith(i+".R") for n in w["targets"])]
     related=[k for k in fork if slug(i) in slug(k)]
+    if main_paths or branches:
+        exclusions.append(dict(id=i,reason="prior proof or owned branch",paths=main_paths,workers=[w["branch"] for w in branches]))
     if not main_paths and not branches:
         candidate.append({"id":i,"prize":p["prize"],"catalog_status":p["erdosState"],"target":p["lean"],
-                          "reductions":reductions,"fork_branches":related[:10],"fork_matching_count":len(related),
+                          "state_text_mentions":[w["branch"] for w in worker if i in w["all_text_mentions"]],"reductions":reductions,"fork_branches":related[:10],"fork_matching_count":len(related),
                           "answer":".answer" in p["lean"],"statement":p["statement"][:360]})
 def get(path,args=None):
     base="https://www.lefttosolve.com/api/"
@@ -92,17 +98,18 @@ def get(path,args=None):
                 raw=f.read(5_000_000)
                 return json.loads(raw)
         except HTTPError as e:
+            msg=e.read(1200).decode(errors="replace")
             if e.code==429:
                 delay=int(e.headers.get("Retry-After","10")) if e.headers.get("Retry-After","10").isdigit() else 10
                 if delay>45:return {"http_error":429,"retry_after":delay}
                 time.sleep(delay)
             elif e.code>=500:time.sleep(2+n)
-            else:return {"http_error":e.code}
+            else:return {"http_error":e.code,"details":msg}
         except Exception as e:
             if n==2:return {"error":repr(e)}
             time.sleep(2)
     return {"error":"network retries exhausted"}
-template=["proofs/{i}.lean","disproofs/{i}.lean"]+["reductions/{i}.R"+str(k)+".lean" for k in range(1,6)]
+template=["proofs/{i}.lean"]+["reductions/{i}.R"+str(k)+".lean" for k in range(1,6)]
 def inspect(c):
     i=c["id"]
     detail=get("problems/"+quote(i,safe=""))
@@ -121,14 +128,17 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
 for c in candidate:
     i=c["id"]
     if c["fork_matching_count"]==0 and len(c["reductions"])<=2:
-        ps=",".join(p.format(i=i) for p in template)
-        response=get("queue",{"view":"earliest","paths":ps})
-        c["signed"]={k:v for k,v in response.items() if k in ["items","rows","files","earliest","entries","matches","results","http_error","error","count","paths","byPath"]}
-        c["queue_fields"]=sorted(response)
+        proof="proofs/"+i+".lean"
+        c["signed"]=get("queue",{"view":"earliest","paths":proof})
+        c["pending"]=get("pending",{"view":"earliest","paths":proof})
+        c["pending_fork"]=get("pending",{"view":"earliest","paths":proof,"by":"tharunekam"})
+        c["root_first_five_signed"]=get("queue",{"view":"earliest","paths":",".join(p.format(i=i) for p in template)})
+
 report=dict(checked=datetime.now(timezone.utc).isoformat(),upstream_head=uh,pinned_formal=catalog["meta"]["upstreamCommit"],registries=pins,
-            principal_worker_scan=worker,submission_branches_count=len(fork),candidate_count=len(candidate),candidates=candidate)
+            principal_worker_scan=worker,exclusions=exclusions,submission_branches_count=len(fork),candidate_count=len(candidate),candidates=candidate)
 fp=Path("prize-review.json");fp.write_text(json.dumps(report,indent=2)+"\n")
 for row in candidate:
     print("W40_PRIZE_ROW "+json.dumps(row,separators=(",",":")),flush=True)
+print("W40_PRIZE_EXCLUSIONS "+json.dumps(exclusions,separators=(",",":")),flush=True)
 print("W40_PRIZE_WORKERS "+json.dumps(worker,separators=(",",":")),flush=True)
-print("W40_PRIZE_HEADERS "+json.dumps({k:v for k,v in report.items() if k not in ["principal_worker_scan","candidates"]},separators=(",",":")),flush=True)
+print("W40_PRIZE_HEADERS "+json.dumps({k:v for k,v in report.items() if k not in ["principal_worker_scan","candidates","exclusions"]},separators=(",",":")),flush=True)
