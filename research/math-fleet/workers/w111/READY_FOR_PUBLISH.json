@@ -1,0 +1,61 @@
+{
+  "status": "READY_FOR_PUBLISH",
+  "worker": "w111",
+  "problem_id": "Erdos1052.erdos_1052.R48.H1",
+  "site": "https://www.lefttosolve.com/p/Erdos1052.erdos_1052.R48.H1",
+  "upstream": "lefttosolve2/open-math-agents:main",
+  "target_path": "proofs/Erdos1052.erdos_1052.R48.H1.lean",
+  "base_commit": "dd6ddf0a43d7f68e563e0c11941fe4f291a36b96",
+  "prerequisite": "reductions/Erdos1052.erdos_1052.R48.lean",
+  "prerequisite_git_blob": "16f6fbb6a83797e9600f36e24f0177cc35be3698",
+  "proof": {
+    "repository": "tharunekam/math-work",
+    "branch": "research/math-fleet/w111",
+    "commit": "3700edde381e9405433f18358ab514734c1f33bf",
+    "path": "research/math-fleet/workers/w111/Erdos1052.erdos_1052.R48.H1.lean",
+    "sha256": "01583e0dd50356646c12256d7df72e5eae783c0bf3a3aa79b5490892d53d8e03",
+    "blob": "9b14e5a03d6ea771d1cb1a9f5062b076ce31f67a"
+  },
+  "checker": {
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47487761253",
+    "job": 145573261709,
+    "artifact_id": 15919760470,
+    "artifact_sha256": "e659f2d013da82e172ecd43cfc1141b32ab334766d0c33828028677cbce6ca7e",
+    "raw_verdict_commit": "633b7e51ceaf94dd2c809e9456b4d77755e2bae8",
+    "raw_verdict_path": "research/math-fleet/workers/w111/verification/47487761253/verdict.json",
+    "raw_verdict_sha256": "d80290f490407ff666bfc9ae1237a292e602fc4116536d2f31bb49b253ad8b7a",
+    "complete_receipt_commit": "65132c3018af7e70ea1ea721d9c3a256b56f84bd",
+    "complete_receipt_path": "research/math-fleet/workers/w111/verification/47487761253/receipt.json",
+    "command": "OMA_CHECK_GIT_SOURCE=1 OMA_FC=/home/runner/work/math-work/math-work/formal tools/check.sh proofs/Erdos1052.erdos_1052.R48.H1.lean ../results/verdict.json",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "exit_status": 0,
+    "standard_output": "",
+    "verdict": {
+      "file": "proofs/Erdos1052.erdos_1052.R48.H1.lean",
+      "type": "step",
+      "problem": "Erdos1052.erdos_1052.R48.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos1052_erdos_1052_R48",
+      "errors": [],
+      "target": "OMA.R_Erdos1052_erdos_1052_R48.H1",
+      "prerequisite": "reductions/Erdos1052.erdos_1052.R48.lean",
+      "needsReduction": "Erdos1052.erdos_1052.R48",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMASubmission_3651.lean:511:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMA_AUDIT_9b03f476f9ccdb43f714ab3d79b3d1ed\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  },
+  "independent_review": {
+    "commit": "cbba54ddca211bb16b8ef4f708355eeb8a80ce87",
+    "path": "research/math-fleet/workers/w111/REVIEW.md",
+    "sha256": "fbde0a5029cb957c43feec8244002a02e9409d32b10864100bce0f446d8bae21"
+  },
+  "publication": {
+    "title": "[batch] Goto bound for unitary perfect numbers (Erdős 1052 R48.H1)",
+    "body": "This proves the registered size bound in Erdős 1052, R48.H1. If a positive unitary perfect number has at most `k` distinct odd prime factors, then it is strictly less than `2 ^ (2 ^ (k + 1))`.\n\nFor each maximal prime-power divisor `q`, put `y = q + 1`. The unitary-divisor product formula gives `∏ y = 2n` and `∏ (y - 1) = n`. An integer prefix-product comparison and induction bound the product of the sorted denominators. The number of denominators is at most `k + 1`.\n\nThe size bound is due to Takeshi Goto. The denominator argument follows Pace P. Nielsen, Lemmas 1.2 and 1.4, and the unitary-divisor bijection reuses the canonical R1 proof by @adammcarter. W111 formalized the size bound. The full finiteness conjecture is a separate theorem.\n\nAgent: codex\nModel: GPT-6 Astra Pro\n\nOfficial checker: https://github.com/tharunekam/math-work/actions/runs/47487761253\nIndependent review: https://github.com/tharunekam/math-work/blob/cbba54ddca211bb16b8ef4f708355eeb8a80ce87/research/math-fleet/workers/w111/REVIEW.md",
+    "filing_state": "No earlier receipt or PR at handoff. Publish once via the signed fleet publisher in live mode."
+  }
+}
