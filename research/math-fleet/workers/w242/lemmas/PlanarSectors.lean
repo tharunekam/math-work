@@ -22,13 +22,13 @@ private lemma det_left_mix (s t : ℝ) (u v w : Plane) :
   unfold det
   ring
 
-private lemma det_right_mix (s t : ℝ) (u v w : Plane) :
+lemma det_right_mix (s t : ℝ) (u v w : Plane) :
     det u (s • v + t • w) = s * det u v + t * det u w := by
   change u 0 * (s * v 1 + t * w 1) - u 1 * (s * v 0 + t * w 0) = _
   unfold det
   ring
 
-private lemma det_self (u : Plane) : det u u = 0 := by unfold det; ring
+lemma det_self (u : Plane) : det u u = 0 := by unfold det; ring
 
 private lemma angle_split {u x v : Plane} (hx : x ≠ 0) (h : x ∈ OpenCone u v) :
     angle u v = angle u x + angle x v := by
