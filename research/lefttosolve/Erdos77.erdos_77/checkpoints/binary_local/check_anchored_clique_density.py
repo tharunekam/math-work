@@ -30,7 +30,11 @@ MODULES = {
     "RamseyJointCensus": 1,
     "RamseyAnchoredCliques": 2,
     "RamseySlicedDensity": 3,
-    "RamseySlicedCensus": 1
+    "RamseySlicedCensus": 1,
+    "RamseyIndependentBlocks": 1,
+    "RamseyParameterDescent": 4,
+    "RamseyCrossingLoss": 3,
+    "RamseyCrossingCensus": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
