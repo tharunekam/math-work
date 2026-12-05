@@ -74,7 +74,11 @@ disjoint pairs to share a color. [EqualPairs.md](EqualPairs.md) proves the n-pai
 extension on paper; in the two-blocker case the only tight crossing subfamily
 is a complete rectangle, whose exceptional four-cycle has two available colors
 per edge. For the formal status of each implication use the newest receipt and
-the current checker run. The general sparse problem beyond these cases and the
+the current checker run. The [n−1 checker receipt](receipts/47476242764/receipt.json) verifies 81 modules
+and 617 declarations, including the exact graph theorem for arbitrary pair structure
+when n≥8, there are at most n−1 pairs, and at most n heavy supports. The same
+build verifies the degree-two core with arbitrary forest decorations.
+The general sparse problem beyond these cases and the
 dense high-rank residuals are still open in this branch.
 
 On 2026-12-05 the canonical main commit
