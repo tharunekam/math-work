@@ -11,7 +11,7 @@ current, previous, formal, out = map(lambda p: Path(p).resolve(), sys.argv[1:])
 out.mkdir(exist_ok=True)
 source = out / "sources"
 source.mkdir()
-roots = ["W19CommonBlockHits", "W61DiagonalBlockHits", "W61OmegaBlockSelection", "W61EventualCodegrees", "W61ChromaticWitness", "W61MeasureLimsup", "W61OrdinalProbability", "W61FractionalCompact", "W61FractionalRamsey", "W61FractionalWeights", "W61ColorableMarginals", "W61FractionalClassification", "W61ShiftCut", "W61FractionalSuborders", "Classification"]
+roots = ["W19CommonBlockHits", "W61DiagonalBlockHits", "W61OmegaBlockSelection", "W61EventualCodegrees", "W61ChromaticWitness", "W61MeasureLimsup", "W61OrdinalProbability", "W61FractionalCompact", "W61FractionalRamsey", "W61FractionalWeights", "W61ColorableMarginals", "W61FractionalClassification", "W61ShiftCut", "W61FractionalSuborders", "W61SecondNeighborhoods", "Classification"]
 audits = {
     "W61OmegaBlockSelection": ["W61OmegaBlockSelection.cofinal_selection", "W61OmegaBlockSelection.independent_copy", "W61OmegaBlockSelection.copy_of_bounded_sections"],
     "W61EventualCodegrees": ["W61EventualCodegrees.split_omega", "W61EventualCodegrees.simultaneous"],
@@ -23,6 +23,7 @@ audits = {
     "W61FractionalWeights": ["W61FractionalCompact.finiteMarginals_iff_normalizedCover"],
     "W61ColorableMarginals": ["W61FractionalCompact.finiteMarginals_of_colorable"],
     "W61FractionalClassification": ["W61FractionalClassification.classification"],
+    "W61SecondNeighborhoods": ["W61SecondNeighborhoods.full_spheres", "W61SecondNeighborhoods.independent_of_sphere_marginals"],
     "W61FractionalSuborders": ["W61FractionalSuborders.hereditary_iff"],
     "W61ShiftCut": ["W61ShiftCut.finiteMarginals"],
     "Classification": ["Erdos592Research.assemble"],

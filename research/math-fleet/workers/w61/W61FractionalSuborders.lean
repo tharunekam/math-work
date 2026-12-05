@@ -37,7 +37,7 @@ theorem hereditary_iff {V : Type u} [LinearOrder V] [WellFoundedLT V] [Countable
       intro x y adj
       have edge : G.Adj x.val y.val := adj
       exact (independent x.property y.property edge.ne edge).elim
-    exact unbounded I full ((1 : ℝ≥0∞)⁻¹) (by norm_num)
+    exact unbounded I full ((↑(1 : ℕ) : ℝ≥0∞)⁻¹) (by norm_num)
       (finiteMarginals_of_colorable (G.induce I) colorable)
 
 end W61FractionalSuborders
