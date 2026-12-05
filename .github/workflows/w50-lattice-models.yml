@@ -7,24 +7,21 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinTernary.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/GaussianDyadic.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IrrationalAspect.lean
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DiameterArc.lean
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HullDiameterIncidence.lean
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DiameterChart.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/BichromaticFiber.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/BichromaticDiameter.lean
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/RefinedFiber.lean
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/DiameterCountBase.lean
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/EndpointChart.lean
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/DiameterCount.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CongruenceDiameter.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DyadicRare.lean
-      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/GaussianLatticeRare.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RationalLatticeRare.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RationalRange.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineGramTransfer.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineLatticeRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineShapeRare.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinRange.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticDyadic.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticLatticeRare.lean
 permissions:
   contents: read
 concurrency:
@@ -85,7 +82,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in incidence/EisensteinTernary incidence/GaussianDyadic incidence/IrrationalAspect finite/DiameterArc finite/HullDiameterIncidence finite/DiameterChart incidence/BichromaticFiber incidence/BichromaticDiameter diameter/RefinedFiber diameter/DiameterCountBase diameter/EndpointChart diameter/DiameterCount lines/CollinearRare incidence/CongruenceDiameter incidence/DyadicRare finite/PlanarGram incidence/GaussianLatticeRare incidence/RationalLatticeRare incidence/RationalRange incidence/AffineLatticeRare incidence/EisensteinRare; do
+          for module in incidence/EisensteinTernary incidence/GaussianDyadic incidence/IrrationalAspect finite/PlanarGram incidence/BichromaticFiber incidence/BichromaticDiameter lines/CollinearRare incidence/DyadicRare incidence/GaussianLatticeRare incidence/RationalLatticeRare incidence/RationalRange incidence/AffineGramTransfer incidence/AffineLatticeRare incidence/AffineShapeRare incidence/EisensteinRare incidence/EisensteinRange incidence/QuadraticDyadic incidence/QuadraticLatticeRare; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"

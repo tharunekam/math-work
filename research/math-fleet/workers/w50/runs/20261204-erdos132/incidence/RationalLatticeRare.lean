@@ -2,7 +2,7 @@ import GaussianLatticeRare
 
 namespace Erdos132.GaussianLatticeRare
 
-open Finset Erdos132.DiameterArc
+open Finset Erdos132.PlanarGram
 open OMA.S_erdos_132 (rareDistances)
 open scoped Classical
 

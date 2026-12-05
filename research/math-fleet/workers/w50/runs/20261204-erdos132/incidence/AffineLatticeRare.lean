@@ -3,7 +3,7 @@ import IrrationalAspect
 
 namespace Erdos132.AffineLatticeRare
 
-open Finset Erdos132.DiameterArc Erdos132.GaussianDyadic
+open Finset Erdos132.PlanarGram Erdos132.GaussianDyadic
 open OMA.S_erdos_132 (rareDistances)
 
 /-- Only implications between distance equalities and injectivity on sites are

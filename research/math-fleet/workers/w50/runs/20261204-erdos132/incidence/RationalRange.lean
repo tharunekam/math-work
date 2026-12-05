@@ -1,7 +1,7 @@
 import RationalLatticeRare
 
 namespace Erdos132.GaussianLatticeRare
-open Erdos132.DiameterArc
+open Erdos132.PlanarGram
 open OMA.S_erdos_132 (rareDistances)
 
 /-- An explicit uniform threshold for the asymptotic assertion on rational sites. -/

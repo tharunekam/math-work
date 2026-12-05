@@ -6,7 +6,7 @@ public section
 
 namespace Erdos132.BichromaticDiameter
 
-open Finset Erdos132.DiameterArc
+open Finset Erdos132.PlanarGram
 open scoped Classical
 
 /-- The number of unordered red-blue diameter pairs is at most the number

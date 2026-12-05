@@ -3,7 +3,7 @@ import DyadicRare
 
 namespace Erdos132.EisensteinRare
 
-open Finset Erdos132.DiameterArc Erdos132.EisensteinTernary
+open Finset Erdos132.PlanarGram Erdos132.EisensteinTernary
 open OMA.S_erdos_132 (rareDistances)
 open scoped Classical
 

@@ -4,7 +4,7 @@ import PlanarGram
 
 namespace Erdos132.GaussianLatticeRare
 
-open Finset Erdos132.DiameterArc Erdos132.GaussianDyadic
+open Finset Erdos132.PlanarGram Erdos132.GaussianDyadic
 open OMA.S_erdos_132 (rareDistances)
 
 /-- A Gaussian-integer model preserving the equality pattern of distances

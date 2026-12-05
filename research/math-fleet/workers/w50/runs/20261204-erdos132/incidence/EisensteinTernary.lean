@@ -7,40 +7,40 @@ public section
 
 namespace Erdos132.EisensteinTernary
 
-abbrev Site := ℤ × ℤ
+abbrev Site := Int × Int
 
 /-- The norm in the basis 1, ω, with ω²+ω+1=0. -/
-def normSq (x y : Site) : ℤ :=
+def normSq (x y : Site) : Int :=
   (x.1-y.1)^2 - (x.1-y.1)*(x.2-y.2) + (x.2-y.2)^2
 
-def digit (x : Site) : ℤ := (x.1+x.2)%3
+def digit (x : Site) : Int := (x.1+x.2)%3
 
 /-- Remove the least significant residue and divide by 1−ω. -/
 def shift (x : Site) : Site :=
   let q := (x.1+x.2-digit x)/3
   (x.1-digit x-q,q)
 
-def address : ℕ → Site → List ℤ
+def address : Nat → Site → List Int
   | 0, _ => []
   | k+1, x => digit x :: address k (shift x)
 
-def tritAt : ℕ → Site → ℤ
+def tritAt : Nat → Site → Int
   | 0, x => digit x
   | k+1, x => tritAt k (shift x)
 
-theorem trit_range (k : ℕ) (x : Site) : 0 ≤ tritAt k x ∧ tritAt k x < 3 := by
+theorem trit_range (k : Nat) (x : Site) : 0 ≤ tritAt k x ∧ tritAt k x < 3 := by
   induction k generalizing x with
   | zero => dsimp [tritAt,digit]; omega
   | succ k ih => exact ih (shift x)
 
-def order (n : ℕ) : ℕ :=
+def order (n : Nat) : Nat :=
   if n>0 ∧ n%3=0 then order (n/3)+1 else 0
 termination_by n
 decreasing_by omega
 
-def grade (z : ℤ) := order z.toNat
+def grade (z : Int) := order z.toNat
 
-private theorem grade_mul_three (z : ℤ) (pos : 0<z) : grade (z*3)=grade z+1 := by
+private theorem grade_mul_three (z : Int) (pos : 0<z) : grade (z*3)=grade z+1 := by
   unfold grade
   rw [order]
   have hm : (z*3).toNat>0 ∧ (z*3).toNat%3=0 := by omega
@@ -65,7 +65,7 @@ private theorem norm_shift (x y : Site) (same : digit x=digit y) :
   rw [h1,h2]
   grind
 
-private theorem sq_mod_three (z : ℤ) (nz : z%3 ≠ 0) : z^2%3=1 := by
+private theorem sq_mod_three (z : Int) (nz : z%3 ≠ 0) : z^2%3=1 := by
   have hs : z%3=1 ∨ z%3=2 := by omega
   rcases hs with h | h
   · have d : z=3*(z/3)+1 := by omega
@@ -89,7 +89,7 @@ private theorem grade_zero (x y : Site) (diff : digit x≠digit y) : grade (norm
 
 /-- The exponent of 3 in an Eisenstein squared distance is the first position
 at which the two sites have distinct base-(1−ω) digits. -/
-theorem grade_iff (k : ℕ) (x y : Site) (hne : normSq x y≠0) :
+theorem grade_iff (k : Nat) (x y : Site) (hne : normSq x y≠0) :
     grade (normSq x y)=k ↔ address k x=address k y ∧ tritAt k x≠tritAt k y := by
   induction k generalizing x y with
   | zero =>

@@ -1,9 +1,9 @@
 import BichromaticDiameter
-import CongruenceDiameter
+import CollinearRare
 
 namespace Erdos132.DyadicRare
 
-open Finset Erdos132.DiameterArc
+open Finset Erdos132.PlanarGram
 open OMA.S_erdos_132 (pairMultiplicity rareDistances)
 open scoped Classical
 

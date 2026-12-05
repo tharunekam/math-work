@@ -1,14 +1,19 @@
 module
-public import DiameterChart
+public import PlanarGram
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Data.Finset.Max
 public section
 
 namespace Erdos132.BichromaticFiber
 
-open Erdos132.DiameterArc Finset
+open Erdos132.PlanarGram Finset
 open scoped Classical
 
 set_option maxHeartbeats 1600000
+
+private theorem dist_sq_coords (x y : Plane) :
+    dist x y^2=(x 0-y 0)^2+(x 1-y 1)^2 := PlanarGram.sqDist_coords x y
 
 /-- Three distinct points on an open semicircle are ordered by horizontal
 slope. If a disk contains the two end points and its center differs from the
