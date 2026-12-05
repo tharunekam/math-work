@@ -247,3 +247,6 @@ For any solution of 4φ(m)=3m+1 with 5 dividing 4φ(m), that number has at least
 
 
 The first neutral-cofactor check localized its failure to the proper-divisor sum at line 15. The repair gives the sum identity and monotonicity step explicitly. The guarded expected type is byte-identical. The cototient square bound also occurs in the upstream step oeis-a053194.R1.H1 by @ehsanmok. The neutral-core decomposition and its application to rational crossings are the present subject.
+
+
+The exact-rational 5-support certificate now has a Lean candidate in the same folder, with an independently expanded expected statement. The runner serializes this job after the repaired neutral cofactor check. The last step explicitly assumes the Euler comparison for an actual m.
