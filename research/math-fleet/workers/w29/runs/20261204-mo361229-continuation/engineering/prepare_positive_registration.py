@@ -20,6 +20,13 @@ def branch_source(src):
     src = src.replace('@[reducible] noncomputable def dlAlg','noncomputable abbrev dlAlg')
     src = src.replace('private theorem IntermediateField.coe_ringEquivOfMemIff',
                       '@[local simp] private theorem IntermediateField.coe_ringEquivOfMemIff')
+    src = src.replace('= 0 := x.property\n          simp [AlgHom.toRingHom_eq_coe]',
+                      '= 0 := x.property\n          change g (x : P ⊗[Ls] L) = 0\n          exact hx2')
+    # Nested ported scopes restore their own elaboration defaults. These three
+    # typeclass-intensive declarations need their limits on the declaration itself.
+    expensive = ('theorem finite_separableClosure_kernel ',
+                 'private theorem exists_mem_adjoin_of_separable_family',
+                 'theorem exists_common_principal_open_of_hypersurface_model')
     lines = []
     for line in src.splitlines():
         if line.startswith(('import ', '#print ', 'attribute [local simp] IntermediateField.coe_ringEquivOfMemIff')):
@@ -31,6 +38,9 @@ def branch_source(src):
             name=local[1]
             lines.append('noncomputable local instance : type_of% @'+name+' := @'+name)
             continue
+        if line.startswith(expensive):
+            lines.extend(('set_option maxHeartbeats 2000000 in',
+                          'set_option synthInstance.maxHeartbeats 200000 in'))
         lines.append(line)
     # A single enclosing section preserves docstrings, attributes, and declaration headers.
     return '\n'.join(['set_option maxHeartbeats 2000000 in',
