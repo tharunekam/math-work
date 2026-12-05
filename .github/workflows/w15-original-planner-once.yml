@@ -43,8 +43,8 @@ jobs:
           legacy=read('git/ref/heads/math-fleet-control')['object']['sha']
           state,state_blob=blob('research/agent-operations/CONTROL.json',modern)
           old,old_blob=blob('research/math-fleet/CONTROL.json',legacy)
-          source,source_blob=blob('tools/agent_claims.py','d57355a4de55abf8e0fe83315ad4493924349762')
-          assert source_blob=='64238cfd456f6017c3e78dbf0747b44ac0cb435d'
+          source,source_blob=blob('tools/agent_claims.py','31c132d2e05c40e74c1c9e9279242a4b741abbf3')
+          assert source_blob=='542477b7681c3b2c082689038e4fd6d59bc5a66b'
           action['now']=datetime.datetime.now(datetime.timezone.utc).isoformat()
           for name,raw in [('planner.py',source),('modern.json',state),('legacy.json',old),('action.json',json.dumps(action).encode())]:
               pathlib.Path(name).write_bytes(raw)
