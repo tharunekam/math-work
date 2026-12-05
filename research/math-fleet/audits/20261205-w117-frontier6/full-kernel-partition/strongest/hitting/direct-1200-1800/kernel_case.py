@@ -4,7 +4,9 @@ import gzip,hashlib,json,re,subprocess,sys,tempfile
 here=Path(__file__).resolve().parent;record=Path(sys.argv[1]);binary=Path(sys.argv[2]);out=Path(sys.argv[3]).resolve();out.mkdir(exist_ok=True,parents=True)
 r=json.loads(record.read_bytes());i=r['canonical_id'];assert r['source_checked'] and r['source_roster_git']=='858730a9e0d947ca88c10b054d97980925d7640e'
 sha=lambda b:hashlib.sha256(b).hexdigest();b=gzip.decompress(binary.read_bytes());assert sha(b)==r['original_ordinal_sha256'] and sha(binary.read_bytes())==r['compressed_sha256']
-prefix='CanonicalCase'+str(i);ns='GreenHitting.'+prefix
+component=r.get('component','')
+assert component=='' or re.fullmatch(r'Choice[1-9][0-9]*',component)
+prefix='CanonicalCase'+str(i)+component;ns='GreenHitting.'+prefix
 with tempfile.TemporaryDirectory()as loc:
  q=Path(loc);(q/'original.u16').write_bytes(b);d=q/'split'
  subprocess.run([sys.executable,str(here/'emit_signed.py'),str(q/'original.u16'),str(d),'--expected-sha',sha(b),'--guard',str(record.resolve()),'--shards','1','--limit','180'],check=True,stdout=subprocess.DEVNULL)
@@ -30,7 +32,11 @@ with tempfile.TemporaryDirectory()as loc:
  for start in range(0,len(joins),270):
   n=prefix+'Join'+str(start//270).zfill(3);emit(n,imports+header+'\n'.join(joins[start:start+270])+'\nend '+ns+'\n');imports='import '+n+'\n'
  n=prefix+'Numerical';emit(n,'import SignedOfCut\n'+imports+header+s[end:])
- binder=(here/'Canonical.lean.in').read_text().replace('CASEID',str(i)).replace('GUARD','['+','.join('('+str(abs(v)-1)+','+('true'if v>0 else'false')+')'for v in r['guard'])+']')
+ binder_template=(here/'Canonical.lean.in').read_text()
+ if component:
+  before,marker,_=binder_template.partition('private theorem transfer');assert marker
+  binder_template=before+'end GreenHitting.CanonicalCaseCASEID\n#print axioms GreenHitting.CanonicalCaseCASEID.signedOriginal\n'
+ binder=binder_template.replace('CanonicalCaseCASEID',prefix).replace('CASEID',str(i)).replace('GUARD','['+','.join('('+str(abs(v)-1)+','+('true'if v>0 else'false')+')'for v in r['guard'])+']')
  n=prefix+'Original';emit(n,'import '+prefix+'Numerical\nimport OriginalBridge\nimport HistoricalCover\nnamespace '+ns+'\n'+binder)
  result['canonical_id']=i;result['modules']=mods;result['source_sha256']={m:sha((out/(m+'.lean')).read_bytes())for m in mods}
  (out/(prefix+'-sources.json')).write_text(json.dumps(result,indent=2)+'\n')
