@@ -14,6 +14,7 @@ noncomputable def powerClass (u : α → G) (d : ℕ) : Finset α := by
   classical
   exact Finset.univ.filter fun a => ∃ v : G, v^d = u a
 
+omit [DecidableEq α] in
 theorem powerClass_eq_divisibleClass (g : G) (full : ∀ v : G, ∃ k : ℕ, g^k = v)
     (u : α → G) (f : α → ℕ) (hf : ∀ a, g^(f a) = u a) (d : ℕ)
     (hd : d ∣ orderOf g) :

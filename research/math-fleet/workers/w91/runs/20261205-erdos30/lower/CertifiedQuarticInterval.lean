@@ -29,9 +29,9 @@ theorem interval_of_checks {F : Type*} [Field F] [Fintype F]
     exact (Nat.sub_add_cancel (show 0 < (r+1)^2 by positivity)).symm
   have hq : 1 < Fintype.card F := by omega
   obtain ⟨hf,ho⟩ := W91.QuadraticRingCertificate.field_and_order t n m hm hsize hc
-  letI : Field E := hf.toField
+  let : Field E := hf.toField
   let e := QuadraticAlgebra.equivProd (-n) t
-  letI : Fintype E := Fintype.ofEquiv (F × F) e.symm
+  let : Fintype E := Fintype.ofEquiv (F × F) e.symm
   have hE : Fintype.card E = (Fintype.card F)^2 := by
     calc
       Fintype.card E = Fintype.card (F × F) := Fintype.card_congr e

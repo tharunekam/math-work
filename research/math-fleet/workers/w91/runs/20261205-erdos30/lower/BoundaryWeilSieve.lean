@@ -17,7 +17,8 @@ theorem normalized_error (d H R r b B q : ℝ) (hd : 0 < d)
   have eqn : d * (B - q / d) = d * B - q := by
     field_simp [ne_of_gt hd]
   rw [← eqn, abs_mul, abs_of_pos hd] at bound
-  exact (mul_le_mul_left hd).mp bound
+  by_contra! hlt
+  exact (not_lt_of_ge bound) (mul_lt_mul_of_pos_left hlt hd)
 
 /-- A strict margin remains after deleting sixteen exceptional places. -/
 theorem positive_after_sixteen (w K A X : ℝ) (hw : 0 < w) (hK : 2 ≤ K)

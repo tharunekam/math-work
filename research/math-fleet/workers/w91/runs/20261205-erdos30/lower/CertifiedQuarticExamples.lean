@@ -22,7 +22,7 @@ theorem order_certificate_eleven :
 
 theorem interval_eleven :
     11 ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 (96 : ℕ)) := by
-  letI : Fact (Nat.Prime 11) := ⟨by decide⟩
+  let : Fact (Nat.Prime 11) := ⟨by decide⟩
   exact interval_of_prime_row 11 (by decide) 4 2 order_certificate_eleven
     (by decide) (by decide)
 
@@ -39,7 +39,7 @@ theorem order_certificate_thirteen :
 
 theorem interval_thirteen :
     13 ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 (140 : ℕ)) := by
-  letI : Fact (Nat.Prime 13) := ⟨by decide⟩
+  let : Fact (Nat.Prime 13) := ⟨by decide⟩
   exact interval_of_prime_row 13 (by decide) 11 7 order_certificate_thirteen
     (by decide) (by decide)
 

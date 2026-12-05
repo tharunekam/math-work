@@ -1,0 +1,128 @@
+{
+  "scope": "Numerical replay of generated Lean source; no Lean result is claimed",
+  "archive_sha256": "72f8c40943d35de4ef953ddf359a4bc1537956e5f21522383a6c394e6d9090b7",
+  "selected_from": "boundary-residuals.txt degree-one entries (3155 distinct primes)",
+  "generator_git_blob": "5f76a2b9fe7e5b7b6fa3aa3c0e91ffd9f684d6fa",
+  "soundness_module_git_blob": "0052a378db7972d76db51471306d629019899f2a",
+  "commands": [
+    "python generate_prime_row_certificates.py quartic-prime-certificates.json out --primes-from boundary-residuals.txt --offset 2199 --count 1 --with-interval",
+    "python generate_prime_row_certificates.py quartic-prime-certificates.json out --primes-from boundary-residuals.txt --offset 3154 --count 1 --with-interval"
+  ],
+  "independent_replay": "Parsed each checkpoint (bit,a,b) from the emitted Lean source, replayed the prefix matrix using 2x2 modular multiplication, checked complete prime factorization, all endpoint inequalities and the two scalar polynomials",
+  "exit_code": 0,
+  "samples": [
+    {
+      "p": 29989,
+      "t": 14,
+      "n": 29133,
+      "row_index_zero_based": 2199,
+      "m": 899340120,
+      "endpoint": 899280140,
+      "trace_checkpoints": 188,
+      "prime_divisors": [
+        2,
+        3,
+        5,
+        7,
+        17,
+        2999
+      ],
+      "terminal_values": {
+        "299880": [
+          8208,
+          15745
+        ],
+        "52902360": [
+          14010,
+          0
+        ],
+        "128477160": [
+          2647,
+          0
+        ],
+        "179868024": [
+          4424,
+          10410
+        ],
+        "299780040": [
+          23129,
+          0
+        ],
+        "449670060": [
+          29988,
+          0
+        ],
+        "899340120": [
+          1,
+          0
+        ]
+      },
+      "sha256": "e9021e8cb9bb97925552a36431f587b81fd5e105a49d4afcd7f329bb48448e06",
+      "bytes": 8387
+    },
+    {
+      "p": 315589,
+      "t": 3,
+      "n": 72235,
+      "row_index_zero_based": 3154,
+      "m": 99596416920,
+      "endpoint": 99595785740,
+      "trace_checkpoints": 340,
+      "prime_divisors": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        151
+      ],
+      "terminal_values": {
+        "659578920": [
+          207579,
+          261478
+        ],
+        "99596416920": [
+          1,
+          0
+        ],
+        "49798208460": [
+          315588,
+          0
+        ],
+        "33198805640": [
+          105871,
+          0
+        ],
+        "19919283384": [
+          143932,
+          265254
+        ],
+        "14228059560": [
+          281500,
+          0
+        ],
+        "9054219720": [
+          34566,
+          61004
+        ],
+        "7661262840": [
+          107340,
+          0
+        ],
+        "5858612760": [
+          196535,
+          0
+        ],
+        "5241916680": [
+          42927,
+          154808
+        ]
+      },
+      "sha256": "55704516bf54467a55f3627d6c6a4553b04bc9ae519de87fad7baff714e942c7",
+      "bytes": 14316
+    }
+  ]
+}

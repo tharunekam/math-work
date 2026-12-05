@@ -32,7 +32,7 @@ private theorem reciprocal_product (B : Finset ℕ) :
   classical
   induction B using Finset.induction_on with
   | empty => simp
-  | insert p B hp ih => simp [Finset.prod_insert,hp,ih,mul_comm]
+  | insert p B hp _ => simp [Finset.prod_insert,hp,mul_comm]
 
 /-- One error estimate per divisor, with d presented as the product of its
 distinct primes, gives an actual primitive point outside the exceptions. -/
