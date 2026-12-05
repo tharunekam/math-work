@@ -2,6 +2,14 @@
 
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
+## December 5 at 13:13 UTC
+
+Both parities now exclude every full covering made from odd primes whose Fibonacci state periods are at most 384. The complete 343-prime universe reduces to an 83-prime core by 43 deletion layers, and independent gcd/fiber and branch checks certify the result. The exact indexed periodic obstructions in [INDEX-OBSTRUCTIONS.md](index-obstructions/INDEX-OBSTRUCTIONS.md) also produce locally supported progressions of each parity on which every representation requires both indices at least four.
+
+Clusters with a single squared Fibonacci index are proved analytically using Maynard's prime-clustering theorem, with [quantitative dyadic estimates](compact-cover/UNIFORM-CLUSTERS.md) and independently verified [sharp fifty-shift heights](compact-cover/fifty-shifts/FIFTY.md). A pinned nine-module Lean [checker](https://github.com/tharunekam/math-work/actions/runs/47522768444) is queued for the compactness equivalence and the admissible-tuple construction. The separately pinned finite million theorem and 33 large examples remain verified. The next trillion numerical inputs are under [exhaustive verification](https://github.com/tharunekam/math-work/actions/runs/47523646374). The completed numerical coverage still ends at one trillion.
+
+W116's generation-four owner released the exact public head to publishing. Immediate before-post duplicate checks for W116 and W164 are in progress. W126's independent second stock pass is green and filed under signed receipt 38540. The whole coin and MO503885 submissions remain open upstream.
+
 ## December 5 at 12:49 UTC
 
 Pinned Lean verified the original representation on 33 consecutive 40-digit inputs ending at 2156300264836468365913416771195225883200, and proved that shifts 2 through 64 fail on every input in this block. The finite proof and all 349 primality certificates are archived at `85996ad9f89a6103013a4a71f07f2a7a79ea4662`.
