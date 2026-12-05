@@ -1,0 +1,150 @@
+name: Verify both rare distance theorems for all concentric regular polygons
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-regular-polygons-complete.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_polygon_complete.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade_small_polygon_table.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/emit_small_polygon_checks.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/small-ring-witnesses.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingCoordinates.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RingPhase.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RingCrossCount.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingCross.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RingSquaredSpectra.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/PhysicalChordSpectra.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularChordAngles.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularChordRealParts.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/ChordPhaseCoverage.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularRootParameters.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularRootCovers.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularChordPhases.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularChordOrder.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/PhysicalChordLists.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/OrderedChordMismatch.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CyclicChordRecurrence.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularChordCounts.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularOrderedBounds.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RingInternalRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingDifference.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingNormalization.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RingChordSpectrum.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RingRarityBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingRarity.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RegularRingRotation.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingGeneric.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRegularPolygons.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/SmallRingWitnessData.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/SmallRingCatalogue.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/PolygonFiniteReduction.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CyclotomicRadiusWitness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PolygonPolynomial.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/PolygonFieldTable.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PolygonResiduePairs.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/SmallRingGrade.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/SmallRingCertified.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RingDirectionWeights.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/ExactRingPairCount.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/WeightedRingSpectrum.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularRootInjectivity.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/IndexedRingWeights.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularChordFibers.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularFoldWeights.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularChordWeights.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/WeightedChordRows.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/WeightedChordWitness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularCyclotomicCosine.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularChordPolynomial.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularChordExpression.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularSectorValues.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SectorActualBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/CertifiedSectorWitness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/NormalizedDisjointRows.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularFirstCollision.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularOverlapCollision.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoPolygonRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoPolygonComplete.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoPolygonReceipt.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-regular-polygons-complete
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    timeout-minutes: 345
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/rings
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/seven
+            research/math-fleet/workers/w50/runs/20261204-erdos132/eight
+            research/math-fleet/workers/w50/runs/20261204-erdos132/six
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Check 61 source modules, 70 finite strata, the physical theorem and its isolated import
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir -p results formal/OMAStatements
+          for source in evidence upstream formal; do git -C "$source" rev-parse HEAD; done | tee results/commits.txt
+          sha256sum upstream/statements/erdos-132.lean | tee results/canonical-sha256.txt
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean --version | tee ../results/lean-version.txt
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          python "$packet/checks/check_polygon_complete.py" "$packet" ../results | tee ../results/full-kernel.log
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-regular-polygons-complete-kernel
+          path: results/
