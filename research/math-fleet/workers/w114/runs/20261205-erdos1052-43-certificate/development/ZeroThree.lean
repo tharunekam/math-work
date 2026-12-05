@@ -43,7 +43,7 @@ private def powMod (m : ℕ) : ℕ → ℕ → ℕ → ℕ
     cond (Nat.beq e 0) (Nat.mod 1 m)
       (Nat.mod (Nat.mul (Nat.pow (powMod m f b (Nat.div e 256)) 256) (Nat.pow b (Nat.mod e 256))) m)
 
-private def isComp (q : ℕ) : Bool :=
+private def isCompSlow (q : ℕ) : Bool :=
   cond (Nat.blt 1 q)
     (or (and (Nat.blt 499 q) (not (Nat.beq (Nat.gcd q PRIM) 1)))
       (and (Nat.blt q BOUND128)
@@ -51,6 +51,15 @@ private def isComp (q : ℕ) : Bool :=
         (or (and (Nat.blt 2 q) (not (Nat.beq (powMod q 16 2 (Nat.sub q 1)) 1)))
           (and (Nat.blt 3 q) (not (Nat.beq (powMod q 16 3 (Nat.sub q 1)) 1)))))))
     true
+
+private def smallComp (q : ℕ) : Bool :=
+  and (Nat.blt 13 q)
+    (or (Nat.beq (Nat.mod q 3) 0)
+    (or (Nat.beq (Nat.mod q 5) 0)
+    (or (Nat.beq (Nat.mod q 7) 0)
+    (or (Nat.beq (Nat.mod q 11) 0) (Nat.beq (Nat.mod q 13) 0)))))
+
+private def isComp (q : ℕ) : Bool := or (smallComp q) (isCompSlow q)
 
 private def eFor (z : ℕ) : ℕ :=
   cond (Nat.ble z 127) 7
@@ -529,8 +538,8 @@ private lemma bound128_eq : BOUND128 = 256 ^ 16 := by decide +kernel
 private lemma bound128_pow2 : BOUND128 = 2 ^ 128 := by decide +kernel
 private lemma p100_eq : P100 = 2 ^ 100 := by decide +kernel
 
-private lemma not_prime_of_isComp {q : ℕ} (h : isComp q = true) : ¬ q.Prime := by
-  unfold isComp at h
+private lemma not_prime_of_isCompSlow {q : ℕ} (h : isCompSlow q = true) : ¬ q.Prime := by
+  unfold isCompSlow at h
   by_cases h1 : 1 < q
   · rw [(nblt_t 1 q).mpr h1, cond_true] at h
     simp only [Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true',
@@ -546,6 +555,22 @@ private lemma not_prime_of_isComp {q : ℕ} (h : isComp q = true) : ¬ q.Prime :
         exact hne (pow_mod_prime hp h3 (by decide))
   · intro hp
     exact h1 hp.one_lt
+
+private lemma compositeDivisor {q d : ℕ} (hd : 1 < d) (hlt : d < q)
+    (hm : q % d = 0) : ¬ q.Prime := by
+  intro hp
+  rcases (Nat.dvd_prime hp).mp (Nat.dvd_of_mod_eq_zero hm) with h | h <;> omega
+
+private lemma not_prime_of_isComp {q : ℕ} (h : isComp q = true) : ¬ q.Prime := by
+  rcases Bool.or_eq_true.mp h with hs | hs
+  · simp only [smallComp, Bool.and_eq_true, Bool.or_eq_true, nblt_t, nbeq_t, nmod] at hs
+    obtain ⟨hq, h | h | h | h | h⟩ := hs
+    · exact compositeDivisor (d := 3) (by decide) (by omega) h
+    · exact compositeDivisor (d := 5) (by decide) (by omega) h
+    · exact compositeDivisor (d := 7) (by decide) (by omega) h
+    · exact compositeDivisor (d := 11) (by decide) (by omega) h
+    · exact compositeDivisor (d := 13) (by decide) (by omega) h
+  · exact not_prime_of_isCompSlow hs
 
 private def factor (k : ℕ) : ℕ :=
   if k % 2 == 0 then 3 else if k % 3 == 0 then 7 else if k % 5 == 0 then 31
