@@ -1,0 +1,390 @@
+{
+  "problem": "arxiv-2402.00648",
+  "status": "MERGED",
+  "paper": "Timothy Duff and Felix Rydell, Metric Multiview Geometry—a Catalogue in Low Dimensions, arXiv:2402.00648v2, Conjecture 7.6(1), section 7.3",
+  "source": "https://arxiv.org/html/2402.00648v2#S7.SS3",
+  "registered_statement_blob": "d36d19e8f13fdb24a23978bef5002e9f14edfa58",
+  "landing": "8126da9271f0e6aa5089621a7f04cd63d39fe755",
+  "signed_receipt": "https://lefttosolve.com/r/11273",
+  "canonical_path": "proofs/arxiv-2402.00648.lean",
+  "proof_blob": "bb3ea4049facd7c6659425a8c988b35fbefa1496",
+  "proof_bytes": 72182,
+  "proof_sha256": "9356914b8524be58d597ebdbe8bef18d6c97b4b5b2f22c199d8bd82d7f14db39",
+  "fidelity": "Part (1) predicts 3n−8 complex critical points for one-dimensional Möbius alignment at generic real inputs and targets whenever n≥4. The Lean theorem isolates the exceptional set with a nonzero real polynomial and counts normalized invertible complex matrices whose input denominators are nonzero and whose directional first variations vanish. A unique first-nonzero-entry normalization removes the common scalar. The source paper explicitly gives this critical-point interpretation after Conjecture 7.6. Its other five dimension pairs are separate problems.",
+  "proof_readback": "The proof eliminates the intercept and amplitude, counts the roots of 2N′G−NG′ under nonvanishing and squarefreeness hypotheses, verifies the exceptional polynomial is nonzero, and excludes the affine chart by an independent factor. OMA.solution has exactly the registered statement type.",
+  "finite_check": {
+    "checker_commit": "d1118609c2e1a9dcb2bc04ae889b59a6e2f80ee7",
+    "runtime": "Python 3; SymPy 1.14.0; polynomial arithmetic over QQ",
+    "command": "python3 check_mobius_count.py",
+    "exit": 0,
+    "interpretation": "Eleven reproducible specializations for n=4 through 14 yield degrees 4, 7, …, 34 (209 simple roots in total over ℂ). Each critical polynomial is coprime to its derivative, numerator, Gram factor and input-node polynomial, and each affine obstruction is nonzero. This is finite independent arithmetic corroboration of the general registered proof.",
+    "samples": [
+      {
+        "n": 4,
+        "x": [
+          -15,
+          -4,
+          5,
+          9
+        ],
+        "y": [
+          18,
+          3,
+          17,
+          15
+        ],
+        "critical_degree": 4,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": -1590732
+      },
+      {
+        "n": 5,
+        "x": [
+          -6,
+          -4,
+          13,
+          14,
+          16
+        ],
+        "y": [
+          -23,
+          3,
+          6,
+          -15,
+          13
+        ],
+        "critical_degree": 7,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": 319512
+      },
+      {
+        "n": 6,
+        "x": [
+          -17,
+          -5,
+          -2,
+          -1,
+          19,
+          22
+        ],
+        "y": [
+          -24,
+          7,
+          -22,
+          17,
+          -14,
+          -9
+        ],
+        "critical_degree": 10,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": 53684352
+      },
+      {
+        "n": 7,
+        "x": [
+          -23,
+          -10,
+          -8,
+          -7,
+          -4,
+          22,
+          25
+        ],
+        "y": [
+          -39,
+          3,
+          1,
+          -10,
+          18,
+          36,
+          -11
+        ],
+        "critical_degree": 13,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": 252344088
+      },
+      {
+        "n": 8,
+        "x": [
+          -29,
+          -22,
+          -20,
+          -8,
+          -1,
+          5,
+          24,
+          30
+        ],
+        "y": [
+          46,
+          -47,
+          29,
+          -7,
+          -48,
+          -36,
+          -24,
+          -42
+        ],
+        "critical_degree": 16,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": -865321182
+      },
+      {
+        "n": 9,
+        "x": [
+          -29,
+          -12,
+          -7,
+          -6,
+          -4,
+          -2,
+          11,
+          23,
+          31
+        ],
+        "y": [
+          52,
+          -28,
+          27,
+          -21,
+          -54,
+          -22,
+          -50,
+          -40,
+          36
+        ],
+        "critical_degree": 19,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": -2035255440
+      },
+      {
+        "n": 10,
+        "x": [
+          -36,
+          -32,
+          -31,
+          -19,
+          -18,
+          -14,
+          -13,
+          -3,
+          31,
+          33
+        ],
+        "y": [
+          -17,
+          -3,
+          29,
+          44,
+          -57,
+          16,
+          -36,
+          8,
+          -40,
+          -28
+        ],
+        "critical_degree": 22,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": 847338120
+      },
+      {
+        "n": 11,
+        "x": [
+          -25,
+          -21,
+          -4,
+          -3,
+          4,
+          5,
+          9,
+          15,
+          18,
+          21,
+          25
+        ],
+        "y": [
+          16,
+          20,
+          44,
+          -61,
+          14,
+          -47,
+          -18,
+          -66,
+          -16,
+          66,
+          -13
+        ],
+        "critical_degree": 25,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": -952537086
+      },
+      {
+        "n": 12,
+        "x": [
+          -43,
+          -40,
+          -39,
+          -35,
+          -31,
+          -28,
+          -27,
+          -23,
+          -15,
+          19,
+          33,
+          39
+        ],
+        "y": [
+          23,
+          3,
+          18,
+          -41,
+          15,
+          -8,
+          -50,
+          4,
+          -13,
+          46,
+          1,
+          -42
+        ],
+        "critical_degree": 28,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": 849392160
+      },
+      {
+        "n": 13,
+        "x": [
+          -50,
+          -38,
+          -21,
+          -20,
+          -11,
+          -7,
+          -4,
+          -3,
+          3,
+          4,
+          15,
+          20,
+          32
+        ],
+        "y": [
+          73,
+          -25,
+          -11,
+          50,
+          -59,
+          25,
+          11,
+          44,
+          5,
+          -62,
+          -66,
+          -46,
+          -58
+        ],
+        "critical_degree": 31,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": 1787261080
+      },
+      {
+        "n": 14,
+        "x": [
+          -40,
+          -17,
+          -12,
+          -6,
+          13,
+          15,
+          17,
+          26,
+          29,
+          40,
+          42,
+          50,
+          51,
+          56
+        ],
+        "y": [
+          77,
+          -32,
+          -17,
+          -22,
+          -64,
+          -68,
+          -74,
+          65,
+          -78,
+          66,
+          -81,
+          50,
+          -23,
+          31
+        ],
+        "critical_degree": 34,
+        "gcd_degrees": {
+          "derivative": 0,
+          "numerator": 0,
+          "gram": 0,
+          "input_nodes": 0
+        },
+        "affine_obstruction": -56130753636
+      }
+    ],
+    "file_sha256": "764ad64a5d0faa1d2c3928c0abba3d6d88fe161c9f28650c743c03e3ac188ee6",
+    "checker_sha256": "8b0fb2ceac9fd16e98bc82689320c901b630bf5477416020b05ffc61c71a7b36"
+  },
+  "source_review_status": "This author-side record does not certify an independent website review or priority outside the registered result."
+}
