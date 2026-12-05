@@ -65,3 +65,9 @@ The upper bound on E is
     / 100776960000000000000000000000.
 
 The strict relative separation exceeds 424 parts per million. The Lean research module finite-packing/OldGapPairBudget.lean includes the narrower old_gap_row_norm theorem for a single genuine old difference; the full 87500-rank connection to the upstream signature has not been kernel checked.
+
+## Rank 80,000
+
+A third instance uses n=80000, M=675, h=510³, k=414, geometric denominator 950 and the same 2048-bucket adaptive gap test. The charges are floor(10¹⁶min(1,(M/r)^(21/20)(1−r/n)⁴)). To construct its row taper take the largest s≤n with 100λ(4n³s−s⁴)≤120Λn⁴ and use qᵢⱼ=min(λᵢ,floor(λᵢsᵢ⁴/j⁴)). The pointwise charge inequality and the computed maximum row norm give exactly the same proof as for 87,500. No estimate of the taper via an integral is used.
+
+The 5,706 rank blocks account for 6,400,000,000 ordered pairs. There are 17,711 physical buckets and 5,267 pooled buckets. The exact h²E lower bound is 876904740993249927198249206453189926. The E upper numerator and denominator are 1162760614830317060252179228954399253471308800000 and 23341651730904510000000000000. The strict relative gap exceeds 397 parts per million. The checker tests the earlier 115,000 and 87,500 instances as well.
