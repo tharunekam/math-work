@@ -70,7 +70,7 @@ private theorem multiplicity_row_bound (A : Finset Plane) (d : ℝ)
     · intro q hq p hp eq
       exact Prod.ext ((mem_filter.mp hq).2.trans (mem_filter.mp hp).2.symm) eq
   have hsum : E.card ≤ 2*A.card := calc
-    E.card = ∑ x ∈ A, (E.filter (fun e => e.1=x)).card := card_eq_sum_card_fiberwise keeps
+    E.card = ∑ x ∈ A, (E.filter (fun e => e.1=x)).card := card_eq_sum_card_fiberwise (f := Prod.fst) (fun e he => keeps e he)
     _ ≤ ∑ _x ∈ A, 2 := sum_le_sum bound
     _ = 2*A.card := by simp [Nat.mul_comm]
   change E.card/2 ≤ A.card

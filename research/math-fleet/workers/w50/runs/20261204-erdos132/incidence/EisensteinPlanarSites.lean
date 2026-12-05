@@ -52,7 +52,7 @@ noncomputable def sites (m : ℕ) : Finset Plane :=
   univ.image (fun i : Index m => embed (code m i))
 
 theorem sites_card (m : ℕ) : (sites m).card=3*2^m := by
-  unfold sites
+  change ((univ : Finset (Index m)).image (embed ∘ code m)).card = 3*2^m
   rw [card_image_of_injective _ (embed_injective.comp (code_injective m))]
   simp [Index,Nat.mul_comm]
 
