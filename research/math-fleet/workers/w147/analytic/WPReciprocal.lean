@@ -102,11 +102,10 @@ theorem LSeries_mul_inverse (W : WeierstrassCurve K) {s : ℂ} (hs : 3/2 < s.re)
     rw [← intCoe_mul, coefficients_mul_inverse, intCoe_one]
   have hf := BSDResearch.LSeriesSummable_of_three_halves_lt_re W hs
   have hg := inverse_summable W hs
-  calc
-    _ = LSeries ((W.LFunction : ArithmeticFunction ℂ) * (inverseCoefficients W : ArithmeticFunction ℂ)) s :=
-      (ArithmeticFunction.LSeries_mul' (f := (W.LFunction : ArithmeticFunction ℂ))
-        (g := (inverseCoefficients W : ArithmeticFunction ℂ)) hf hg).symm
-    _ = _ := by simp only [hc, ArithmeticFunction.one_eq_delta, LSeries_delta, Pi.one_apply]
+  have hproduct := (ArithmeticFunction.LSeries_mul' (f := (W.LFunction : ArithmeticFunction ℂ))
+    (g := (inverseCoefficients W : ArithmeticFunction ℂ)) hf hg).symm
+  rw [hc] at hproduct
+  exact hproduct.trans (congrFun ((congrArg LSeries ArithmeticFunction.one_eq_delta).trans LSeries_delta) s)
 
 theorem LSeries_ne_zero (W : WeierstrassCurve K) {s : ℂ} (hs : 3/2 < s.re) : W.LSeries s ≠ 0 := by
   intro hz
@@ -115,6 +114,7 @@ theorem LSeries_ne_zero (W : WeierstrassCurve K) {s : ℂ} (hs : 3/2 < s.re) : W
 end WPReciprocal
 
 #print axioms WPReciprocal.euler_mul_inverse
+#print axioms WPReciprocal.coefficients_mul_inverse
 #print axioms WPReciprocal.inverse_summable
 #print axioms WPReciprocal.LSeries_mul_inverse
 #print axioms WPReciprocal.LSeries_ne_zero
