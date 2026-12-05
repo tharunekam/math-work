@@ -7,6 +7,7 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyAnchorCylinder.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyJointCensus.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyAnchoredCliques.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/sliced-drafts/*.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_anchored_clique_density.py'
 permissions:
   contents: read
@@ -27,6 +28,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/*.lean
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/sliced-drafts/*.lean
             /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_anchored_clique_density.py
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -74,6 +76,9 @@ jobs:
           done
           for mod in RamseyAdjacentCount RamseyQuarterDensity RamseyAnchorCylinder RamseyJointCensus RamseyAnchoredCliques; do
             cp "evidence/$PACKET/$mod.lean" build/
+          done
+          for mod in RamseySlicedDensity RamseySlicedCensus; do
+            cp "evidence/$PACKET/sliced-drafts/$mod.lean" build/
           done
           python3 "evidence/$PACKET/check_anchored_clique_density.py" --lean "$lean" --commit "$GITHUB_SHA" --source build --output result
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
