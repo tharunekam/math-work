@@ -50,3 +50,5 @@ function generate(i, dir){
  const lrat=txt.join('\n')+'\n';fs.writeFileSync(path.join(dir,name+'.lrat'),lrat);
  const meta={cell:x,subset:i,originalRows:raw.length+1,steps:pp.retained,positiveHints:pp.hints,conflicts:rr.conflicts,rawLratSHA256:crypto.createHash('sha256').update(lrat).digest('hex'),sourceSHA256:crypto.createHash('sha256').update(lean).digest('hex')};fs.writeFileSync(path.join(dir,name+'.json'),JSON.stringify(meta,null,2)+'\n');console.log(JSON.stringify(meta));}
 if(require.main===module){const i=Number(process.argv[2]);if(!Number.isInteger(i)||i<0||i>=9)throw Error('central index must be 0..8');generate(i,process.argv[3]);}
+
+module.exports={solveCNF,trim,pack};
