@@ -12,4 +12,10 @@ The submission builds on the registered reduction by @paulogeyer and the geometr
 - [Stock checker and full run output](https://github.com/tharunekam/math-work/actions/runs/47519149784)
 - [Independent clean-tree stock checker](https://github.com/tharunekam/math-work/actions/runs/47520018719)
 
-The stock checker accepted the exact registered theorem on Lean 4.33.1, exit 0, with no warnings in the checker verdict. [Official proof artifact](https://github.com/tharunekam/math-work/actions/runs/47519149784/artifacts/15934897670).
+Both stock runs accepted the exact registered type with exit status 0. Lean 4.33.1 audited `OMA.solution` with `propext`, `Classical.choice`, and `Quot.sound`. Both registered linters returned 0. The clean run checked the single added proof on tree `5a169af40fc6e0152703e866aa70d4214f3000c4`.
+
+```sh
+bash /repo/tools/check.sh proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.lean /out/verdict.json
+```
+
+[Source checker receipt](https://github.com/tharunekam/math-work/actions/runs/47519149784/artifacts/15934897670) · [Independent clean-tree receipt](https://github.com/tharunekam/math-work/actions/runs/47520018719/artifacts/15935452129)

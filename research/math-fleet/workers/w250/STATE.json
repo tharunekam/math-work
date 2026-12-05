@@ -5,7 +5,7 @@
   "branch": "research/math-fleet/w250",
   "run_id": "w250-e107-h4-h3-20261205t1209z",
   "claimed_at": "2026-12-05T12:09:07Z",
-  "status": "IN_PROGRESS",
+  "status": "READY_FOR_PUBLISH",
   "target": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.lean",
   "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.lean",
   "prerequisite_git_blob": "fed3527ea7c3182327813dc1d80cbc78b6fcfbeb",
@@ -20,7 +20,7 @@
   "claim_commit": "16ebaec75cbecf9582a76716a16da18c3df25e00",
   "operations_claim": "77249d7b84c256770119536070ceeb20f4e76324",
   "initial_decomposition": "Case split on packet constraints, apply a certified contradiction to a coloring avoiding both joined configurations and all forbidden monochromatic subsets. Encode all used constraints and independently replay each resolution chain. Exact same-parent seven-sign adapter developed in parallel.",
-  "phase": "Official stock source check accepted; independent clean-tree recheck running",
+  "phase": "Both independent stock runs accepted. Submission branch was created at the tested parent; the proof-file write is being reconciled.",
   "development_sorry_count": 0,
   "root_certificate": {
     "receipt": {
@@ -80,7 +80,8 @@
       "seconds": 2.477,
       "variables": 1040,
       "input_rows": 35751,
-      "input_sha256": "3ceaaa3e41a095541d6ac4e632a6bd7f7541d3ed18ee4d7a5a036f637f73083f"
+      "input_sha256": "3ceaaa3e41a095541d6ac4e632a6bd7f7541d3ed18ee4d7a5a036f637f73083f",
+      "lean_checker": "accepted for the submitted minimized certificate"
     },
     "file": "research/math-fleet/workers/w250/certificates/root-seed13.lrat.gz",
     "git_blob": "a45f21ef7b30d6363d1714a5241c14c5f724fa0d",
@@ -108,7 +109,7 @@
     "diff": "A\tproofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.lean",
     "upstream": "lefttosolve2/open-math-agents:main",
     "branch": "submission/w250-e107-h4-h3",
-    "verification": "upstream stock check scheduled, publication pending",
+    "verification": "Clean one-file tree accepted by the unmodified official checker",
     "stock_source_run": 47519149784,
     "exact_local_materialization": true,
     "fork_remote_initial_ref": "3b80c66f41da36eb05ef8ca7f164926edea08519"
@@ -144,8 +145,8 @@
     "hints": 99810,
     "checker": "running",
     "scope": "Alternative Lean proof term for each original propagation step, generated directly from the submitted packed tables.",
-    "completed_initial_prefix": 868,
-    "initial_prefix_note": "31 consecutive modules of 28 explicit learned clauses passed. A subsequent module elicited an unused-hypothesis warning; the replacement marks exactly unused names while preserving every clause type."
+    "completed_initial_prefix": 1876,
+    "initial_prefix_note": "67 consecutive modules of 28 clauses accepted. A subsequent compiler process was killed without a Lean diagnostic."
   },
   "accepted_source_receipt": {
     "verdict": "accepted",
@@ -228,5 +229,43 @@
     },
     "unchanged": true,
     "target_absent": true
+  },
+  "accepted_clean_receipt": {
+    "verdict": "accepted",
+    "checker_exit": 0,
+    "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3",
+    "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.lean",
+    "command": "bash /repo/tools/check.sh proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.lean /out/verdict.json",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_commit": "02c0df2ab385f70d71ca0574729fe61684fd10d2",
+    "source_git_blob": "13fb1f27017fdb0483d4ddc011bd0aaa0f560641",
+    "source_sha256": "055b946d7683df21f39727fd8981c734e7470727df44a8aea4b8cd078373579e",
+    "source_bytes": 521866,
+    "canonical": "3b80c66f41da36eb05ef8ca7f164926edea08519",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "upstream_check_sh_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+    "warning_free_checker_log": true,
+    "registered_lint": true,
+    "job": 145674020075,
+    "run": 47520018719,
+    "attempt": 1,
+    "artifact": 15935452129,
+    "archive_sha256": "595a505e01590d6d814151fb09f40e2592aa35905f8a72dbc558429518141a04",
+    "archive_bytes": 223370,
+    "verified_at": "2026-12-05T13:46:59Z",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47520018719",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47520018719/artifacts/15935452129",
+    "full_archive_git_blob": "7670fa3fca52b37b39dabe00d991de5b734bb1bb",
+    "archive_file": "research/math-fleet/workers/w250/checks/official-clean/stock-47520018719.zip",
+    "actual_axiom_dependencies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checker_stdout_bytes": 0,
+    "checksummed_all_archive_entries": true,
+    "clean_commit": "ec5fc9409372378c48e5bc3bcf98710dcd1b0e3f",
+    "clean_tree": "5a169af40fc6e0152703e866aa70d4214f3000c4"
   }
 }
