@@ -5,6 +5,7 @@ on:
     paths:
       - research/math-fleet/workers/w120/proofs/oeis-a093811.R2.H3.R1.H1.lean
       - research/math-fleet/workers/w120/packed/proofs/oeis-a093811.R2.H3.R1.H1.lean
+      - research/math-fleet/workers/w120/windowed/proofs/oeis-a093811.R2.H3.R1.H1.lean
 permissions:
   contents: read
 jobs:
@@ -84,9 +85,12 @@ jobs:
           trap 'echo "$?" > "$GITHUB_WORKSPACE/results/check.exit"' EXIT
           worker=research/math-fleet/workers/w120
           proof=proofs/oeis-a093811.R2.H3.R1.H1.lean
-          if git -C evidence diff --name-only HEAD^ HEAD -- "$worker/packed/$proof" | grep -Fxq "$worker/packed/$proof"; then
-            worker="$worker/packed"
-          fi
+          for variant in packed windowed; do
+            if git -C evidence diff --name-only HEAD^ HEAD -- "$worker/$variant/$proof" | grep -Fxq "$worker/$variant/$proof"; then
+              worker="$worker/$variant"
+              break
+            fi
+          done
           echo "$worker/$proof" | tee results/candidate-path.txt
           if [[ ! -e "evidence/$worker/$proof" ]]; then
             echo 'Environment preflight only. No proof submitted to checker.' | tee results/preflight.txt
