@@ -1,0 +1,156 @@
+{
+  "schema": "w67-order17-order18-all-extendible-near-extrema-v1",
+  "claim": "Complete catalogues of all K4^3-free 17-vertex 404-edge and 18-vertex 484-edge systems that admit an extra triple. The inputs are the public complete 405-edge 17-vertex roster and the previously enumerated complete 485-edge 18-vertex roster. The published 18-vertex maximum is 486.",
+  "algorithm": "Delete each individual present triple of every input system, independently canonicalize the resulting system, and deduplicate exact canonical masks. Every listed child lifts explicitly to its named input parent. Every extendible system arises by definition. For a given source deletion edge e, the child retains an optimal one-vertex deletion if and only if that vertex lies in e and was a minimum-degree vertex of the source.",
+  "classification": {
+    "order17": {
+      "edges": 404,
+      "sources": 2028,
+      "labelled_removals": 821340,
+      "extendible_classes": 313461,
+      "by_number_of_size335_deletions": {
+        "0": 201334,
+        "1": 91773,
+        "2": 19211,
+        "3": 1143
+      },
+      "old_repeated_class_count": 32468,
+      "both": 20354,
+      "union": 325575,
+      "saturated_in_old_repeated_class": 12114
+    },
+    "order18": {
+      "edges": 484,
+      "sources": 823,
+      "labelled_removals": 399155,
+      "extendible_classes": 89586,
+      "by_number_of_size405_deletions": {
+        "0": 34997,
+        "1": 38718,
+        "2": 15201,
+        "3": 670
+      },
+      "old_repeated_class_count": 21357,
+      "both": 15871,
+      "union": 95072,
+      "saturated_in_old_repeated_class": 5486
+    }
+  },
+  "source": {
+    "canonicalizer_cpp": "29e86fa070ecb7f6b8550f919d3847d85954cb66",
+    "Python_bindings_and_stress_test": "6b1b84f5ed232dd7d23cbfa36184b5c860d6302d",
+    "all_labelled_edge_removals": "bfac79e65bf76b22b98570e587101b2dae05686e",
+    "packing": "49a42dcefcdc7c4768c1fef8161ad4abc616ebaf",
+    "independent_partial_NAUTY_edge_orbits": "13505340d971f07cdba704768538ec17c1180149",
+    "repeated_parent_rosters": "e4be60390d2a215dacdc80b68a7135a370810b98"
+  },
+  "canonicalization": "Degree-initialized isomorphism-invariant vertex color refinement, using pair codegrees and counts of link edges by endpoint colors. At unresolved cells, individualize each vertex of a deterministically selected color class, prune duplicate branches only for verified vertex-transposition automorphisms, and choose the lexicographically smallest resulting actual labelled incidence bytes. This is independent of the earlier Nauty and BLISS catalogues. The kernel is not invoked.",
+  "validation": {
+    "source_test_receipt": "e503d85f100e64d8f4e2bdf062333e926ef515de",
+    "distinct_catalogue_inputs_crosschecked": 149694,
+    "random_relabellings_checked": 1455,
+    "old_32468_all_witnesses_reconstructed": "4225c6104deefe2659485c2cad9036916cd09f6e",
+    "old_21357_all_witnesses_reconstructed": "367eaebb20c481b1553875b9d222bb5a763d95bb",
+    "order17_native_receipt": "2fb9fddc34501dc63a29fc5abd2293aabfe263e6",
+    "order18_native_receipt": "656b320b23346fd3a38b68392070666ab5209731"
+  },
+  "storage": {
+    "handle_encoding": "Little-endian uint16 source index, little-endian uint16 deleted lexicographic triple ordinal, a permutation packed in fixed-width ceil(log2(n))-bit fields for each original vertex (rounded up to bytes), followed by one byte for the number of surviving optimum vertex deletions. The indicated permutation carries the original input parent minus that triple to the exact canonical child. Parts are sorted by unsigned output mask and independently gzipped. Each handle recovers its full canonical output without an isomorphism program.",
+    "catalogues": {
+      "17": {
+        "source": "b504d325515997f23f0e968ac24de0df68562e79",
+        "number_of_isomorphism_classes": 313461,
+        "raw_sorted_child_sha256": "3c86a1fd477a930d94c9e9edb07cee9e857cc313eb33784cb1570e66b28005ad",
+        "handle_width": 16,
+        "parts": [
+          {
+            "first": 0,
+            "past_last": 40000,
+            "gzip_blob": "c821a38229a5746d3ad8fadb7e05a287817dc9b2",
+            "raw_sha256": "74409432d820052a0327b447660cebba75b5af76f1424f25de994d3c4a84aece",
+            "gzip_sha256": "fcb1388e5fcd1b7d403456a9786a1dc96577a52383ab06b8a780a08c7b22a0ad"
+          },
+          {
+            "first": 40000,
+            "past_last": 80000,
+            "gzip_blob": "59541d45aa87adcb5d2e5afce0cbeef137cca48e",
+            "raw_sha256": "c74ddc9626eecd54b6e43471427533ff8b691d65c290fc35ee17a2fa89aacbbf",
+            "gzip_sha256": "a208ec43f820e1ab60c0cc97a5def96de9db630f058a92245aede4db66d729ab"
+          },
+          {
+            "first": 80000,
+            "past_last": 120000,
+            "gzip_blob": "22a0100a33e34e9a4ecb2c24ae3b5b201c3a45ab",
+            "raw_sha256": "8e93194dfae715b30f665968af544b0f5a32864d8ed15b575f0c439806cc0337",
+            "gzip_sha256": "0593efcbd3ccd1d77fb888feec6fa06833a7b36440525a28f080eacabfc5dd57"
+          },
+          {
+            "first": 120000,
+            "past_last": 160000,
+            "gzip_blob": "bf2b83956a0144c5fa5053566c3ca8d3963f2377",
+            "raw_sha256": "668bc880b559b17082657a6321bfcecb7817a0760f7f282a79263764bef4f266",
+            "gzip_sha256": "e1fd9fd866809fae99fdb8f940647970a1b73fcba44c81677994f5785888da78"
+          },
+          {
+            "first": 160000,
+            "past_last": 200000,
+            "gzip_blob": "b98bd6c5edf3a6c4e66fba2ef051b3b22c5b6528",
+            "raw_sha256": "98c71580e711f83fda600d8ecb2519213e59d8ae518d90c25e90909dc12d8e66",
+            "gzip_sha256": "de0936d4e4dad96101710f6ad7cd1d7e1cc6a28880b7caa705b7272315c31ca2"
+          },
+          {
+            "first": 200000,
+            "past_last": 240000,
+            "gzip_blob": "4485a83420677385a1268dc633c571c76b5abd60",
+            "raw_sha256": "9d24eb307867b762189b9df564639cdeb7b805fc8ecf67f0578004bca59c4804",
+            "gzip_sha256": "ab911db1cfa1083129770fc38e3eceda1fe91582855480550887dc858d0ae21d"
+          },
+          {
+            "first": 240000,
+            "past_last": 280000,
+            "gzip_blob": "814ed8636a8e7ae9f55cbd89f19c6671bfda6e24",
+            "raw_sha256": "18f64c2fd7c451403e442047ed0d44502bf18bd43795c6a71302d895f64e5d21",
+            "gzip_sha256": "350e14afbc577c320fcc5eb9f52bdf376a97bec37d5cb520c3727ed22a9b5671"
+          },
+          {
+            "first": 280000,
+            "past_last": 313461,
+            "gzip_blob": "c2a3831bb87de12614fddea050d03cf1045abdc1",
+            "raw_sha256": "eca5c52131b298fb02150f836a6950b3db1f442ce745aabbb75f494bece62a85",
+            "gzip_sha256": "1613ad8a8341b50e02bbd5875110e2a2709d1c16f8f374f1e970403284251cb9"
+          }
+        ]
+      },
+      "18": {
+        "source": "263470ef8d81a4399c1f280f2994a9ce19b49e9b",
+        "number_of_isomorphism_classes": 89586,
+        "raw_sorted_child_sha256": "6aa31a4a36975d541ac18de318424323310380593cf646f337aa9304eb3bd2f7",
+        "handle_width": 17,
+        "parts": [
+          {
+            "first": 0,
+            "past_last": 40000,
+            "gzip_blob": "896452af5b6fd2eff09f1a77f7e026810bfcf947",
+            "raw_sha256": "6d1ead93ddc8a9179c457e4637d57cf497d50d57e765b358d4381ce453a872a6",
+            "gzip_sha256": "232fadb50de8cdaca8644b9088543ae2f4c5681563e7e4783ae6ee9989b24139"
+          },
+          {
+            "first": 40000,
+            "past_last": 80000,
+            "gzip_blob": "c10b52af3df4d90c700eff0c3772a6726c8f8be8",
+            "raw_sha256": "7f3d27955fb03bc371ab8d2aea1f7959f79946ba80c586db031c4938025169f2",
+            "gzip_sha256": "8f755bf94754cbe77f77d3d5d9d751fe96b2706c8dccb9c837686413563a28e9"
+          },
+          {
+            "first": 80000,
+            "past_last": 89586,
+            "gzip_blob": "1dfe94c45b083d23ada6446d2c4323990cf0a5c6",
+            "raw_sha256": "5fcd67192dcf8f853ee80a9a0e18b601e8ccc999e762b30fe3d89df1013fedca",
+            "gzip_sha256": "734da1c4abfce4a359f7a963df129dc8cb19fcb34f6199ce96bd08827801706e"
+          }
+        ]
+      }
+    }
+  },
+  "scope": "After also accounting for both repeated-optimum families, the unenumerated remainder consists of saturated systems with at most one optimal one-vertex deletion. The finite 19-point extremal number remains in [573,574]."
+}

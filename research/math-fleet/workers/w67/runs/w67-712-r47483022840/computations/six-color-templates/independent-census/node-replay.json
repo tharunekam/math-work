@@ -1,0 +1,44 @@
+{
+  "runtime": "v24.22.3",
+  "source_and_output": {
+    "generate-six-alcoves.js": {
+      "oid": "6fabeeb36fc8bede2e28faa3fdc5871d5723b9cb",
+      "sha256": "3aaa7c8b7ab96ed852b1845499184ae74b2c530535d02963ed1a91b514b8d7a9"
+    },
+    "verify-six-alcoves.js": {
+      "oid": "bc3aeaff5ae5b4d30a4149b543552c19e1313e01",
+      "sha256": "62c6d402a1bb9d871b8f92e673742c8f2935803bbfab5325f3c6c73e40599b6e"
+    },
+    "six-alcoves.json": {
+      "oid": "745da7449b0c96d04743f4befe5db12d9b5cfd40",
+      "sha256": "f700a5c3b8e0cf3b39283ec440592bd33d4ac6e2b2e9732a4517bd0c7bc97b35"
+    },
+    "enumerate-six.js": {
+      "oid": "68c9848feb41db1353929354b146cdee2d02e52b",
+      "sha256": "521884bb781f4d030994f204a8122ec43af159e03e59c2ec3e792aaff78cda91"
+    },
+    "verify-six.js": {
+      "oid": "b515d28085b09664c11b8e9c44fe8e6eb845fbe6",
+      "sha256": "ee8c7c1122dedda8261de6cffd5a9383d0ce4987873cc2083140516f5886f121"
+    },
+    "six-colour-maximal-representatives.tsv": {
+      "oid": "838832abd00cb0b1d2e2571441feda70b1d1c8b3",
+      "sha256": "13fc337400495453a09b9f89a95a900b6243f9bce33ed43cd9f1a12a83f17f20"
+    }
+  },
+  "commands": [
+    {
+      "shell": "node generate-six-alcoves.js six-alcoves.json && node verify-six-alcoves.js six-alcoves.json >alcove-native.out && sha256sum six-alcoves.json >alcove-native.sha",
+      "exit": 0,
+      "verifier_stdout": "{\n  \"cells\": 66,\n  \"branch_nodes\": 65,\n  \"depths\": {\n    \"5\": 6,\n    \"6\": 44,\n    \"7\": 16\n  },\n  \"checked_direct_facet_certificates\": 396,\n  \"affine_coordinate_identities\": 2376,\n  \"determinant_sign_counts\": {\n    \"1\": 36,\n    \"-1\": 30\n  },\n  \"normalized_lattice_volume\": 66,\n  \"coordinate_volume\": \"11/20\",\n  \"intrinsic_volume\": \"11*sqrt(6)/20\",\n  \"acyclic_closed_halfspace_tree\": true,\n  \"permutation_order\": \"lexicographic\",\n  \"proof\": \"Each node covers its parent by opposite closed halfspaces; the path inequalities imply all six affine barycentric gaps. At each leaf the exact gap matrix on the six affinely independent rays is the identity. The barycentric gaps therefore reconstruct every point on that branch. Strict separation of relative interiors follows from the checked nontrivial wall inequality on every cell vertex.\"\n}\n",
+      "digest_stdout": "f700a5c3b8e0cf3b39283ec440592bd33d4ac6e2b2e9732a4517bd0c7bc97b35  six-alcoves.json\n"
+    },
+    {
+      "shell": "node enumerate-six.js six-colour-maximal-representatives.tsv >census-native-primary.out && node verify-six.js six-colour-maximal-representatives.tsv >census-native-independent.out && sha256sum six-colour-maximal-representatives.tsv >census-native.sha",
+      "exit": 0,
+      "enumerator_stdout": "{\n  \"orientations\": 14348907,\n  \"orientation_representatives\": 21480,\n  \"representatives\": 41138,\n  \"labelled\": 29099574,\n  \"prechecked\": 650647,\n  \"sha256\": \"13fc337400495453a09b9f89a95a900b6243f9bce33ed43cd9f1a12a83f17f20\"\n}\n",
+      "verifier_stdout": "{\n  \"sha256\": \"13fc337400495453a09b9f89a95a900b6243f9bce33ed43cd9f1a12a83f17f20\",\n  \"ordinaryLabelled\": 477965,\n  \"ordinaryOrbits\": 964,\n  \"arc_maximal_independent_sets_examined\": 3719996,\n  \"labelled\": 29099574,\n  \"representatives\": 41138,\n  \"reconciled_all_permutations\": 41138,\n  \"by_ordinary_edge_count\": {\n    \"0\": 1,\n    \"1\": 5,\n    \"2\": 7,\n    \"3\": 14,\n    \"4\": 27,\n    \"5\": 75,\n    \"6\": 184,\n    \"7\": 303,\n    \"8\": 582,\n    \"9\": 2116,\n    \"10\": 7078,\n    \"11\": 12225,\n    \"12\": 13867,\n    \"13\": 4561,\n    \"14\": 93\n  }\n}\n",
+      "digest_stdout": "13fc337400495453a09b9f89a95a900b6243f9bce33ed43cd9f1a12a83f17f20  six-colour-maximal-representatives.tsv\n"
+    }
+  ]
+}

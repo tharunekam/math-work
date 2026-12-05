@@ -1,0 +1,38 @@
+{
+  "prefix": "research/math-fleet/workers/w67/near-order17-18-extendible",
+  "files": {
+    "native484/receipt.json": "656b320b23346fd3a38b68392070666ab5209731",
+    "native404/receipt.json": "2fb9fddc34501dc63a29fc5abd2293aabfe263e6",
+    "native484/handles.json": "364de97d960d6d068097ae202b0a776e8d8d88c1",
+    "native404/handles.json": "4d456e0d5855cc3cee946f446b87a4ee2ef0878c",
+    "canon-validation.json": "e503d85f100e64d8f4e2bdf062333e926ef515de",
+    "check404.log": "4225c6104deefe2659485c2cad9036916cd09f6e",
+    "check484.log": "367eaebb20c481b1553875b9d222bb5a763d95bb",
+    "native484/handles-000000.gz": "896452af5b6fd2eff09f1a77f7e026810bfcf947",
+    "native484/handles-040000.gz": "c10b52af3df4d90c700eff0c3772a6726c8f8be8",
+    "native484/handles-080000.gz": "1dfe94c45b083d23ada6446d2c4323990cf0a5c6",
+    "native404/handles-000000.gz": "c821a38229a5746d3ad8fadb7e05a287817dc9b2",
+    "native404/handles-040000.gz": "59541d45aa87adcb5d2e5afce0cbeef137cca48e",
+    "native404/handles-080000.gz": "22a0100a33e34e9a4ecb2c24ae3b5b201c3a45ab",
+    "native404/handles-120000.gz": "bf2b83956a0144c5fa5053566c3ca8d3963f2377",
+    "native404/handles-160000.gz": "b98bd6c5edf3a6c4e66fba2ef051b3b22c5b6528",
+    "native404/handles-200000.gz": "4485a83420677385a1268dc633c571c76b5abd60",
+    "native404/handles-240000.gz": "814ed8636a8e7ae9f55cbd89f19c6671bfda6e24",
+    "native404/handles-280000.gz": "c2a3831bb87de12614fddea050d03cf1045abdc1",
+    "manifest.json": "dd2f3dd6f27cad575f148129a1ee7f11dbb04fff",
+    "rebuild_deleted.cpp": "e7025fc31cc31cffbd11883acfb58a965e3d4813",
+    "verify_down.py": "d35d96317376cb67a49e9a08fbd4b100c5faf770",
+    "parents17.gz": "b504d325515997f23f0e968ac24de0df68562e79",
+    "roster823.gz": "263470ef8d81a4399c1f280f2994a9ce19b49e9b",
+    "canon.cpp": "29e86fa070ecb7f6b8550f919d3847d85954cb66",
+    "canon_validate.py": "6b1b84f5ed232dd7d23cbfa36184b5c860d6302d",
+    "native_down.py": "bfac79e65bf76b22b98570e587101b2dae05686e",
+    "pack_down.py": "49a42dcefcdc7c4768c1fef8161ad4abc616ebaf",
+    "edge_down.py": "13505340d971f07cdba704768538ec17c1180149"
+  },
+  "commands": [
+    "g++ -O3 -std=c++17 -fPIC -shared rebuild_deleted.cpp -o rebuild_deleted.so",
+    "python verify_down.py --root native484 --source roster823.gz",
+    "python verify_down.py --root native404 --source parents17.gz"
+  ]
+}

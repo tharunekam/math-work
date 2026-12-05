@@ -77,8 +77,9 @@ theorem triple {p : I → I → I → Bool} (h : FourFree p)
   · subst k
     have reci := reciprocal h s12 s23 i j
     have twice : p i j j = p j j i := (s12 i j j).trans (s23 j i j)
+    rw [twice]
     cases a : p i i j <;> cases b : p j j i <;>
-      simp_all [bit,diag,hole,no_loop h,Ne.symm ij]
+      simp [a,b] at reci <;> simp [bit,diag,hole,no_loop h,ij,Ne.symm ij,a,b]
   have second := no_source h j k i
   rw [s23 j k i,s12 j i k] at second
   have third := no_source h k i j

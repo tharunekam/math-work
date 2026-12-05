@@ -23,7 +23,6 @@ theorem gap (x o u : I → ℝ) (D : ℝ)
       x i^3+3*(x i*o i^2)+3*(x i^2*u i)+(5/9)*x i-
         (2*(x i*o i)+x i^2+x i*u i) := by ring
   have total := congrArg (fun f : I → ℝ => ∑ i, f i) (funext point)
-  dsimp only at total
   simp only [sum_sub_distrib,sum_add_distrib,← mul_sum,mass,mul_one] at total
   linarith only [balance,score,total]
 

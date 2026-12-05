@@ -1,0 +1,107 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "utc": "2026-12-05T17:46:50.293339+00:00",
+  "sources": [
+    {
+      "module": "SimplexStationarity",
+      "source": "7e79782bc4c02ad621655e02606a52eea37b489c",
+      "command": [
+        "/dev/shm/math67/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/dev/shm/math67/build/FleetHelpers/SimplexStationarity.olean",
+        "/dev/shm/math67/FleetHelpers/SimplexStationarity.lean"
+      ],
+      "elapsed": 4.319,
+      "exit": 0,
+      "output": "'FleetHelpers.SimplexStationarity.conditional_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SimplexStationarity.conditional_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "olean_sha256": "b3008d2262c0f82eb3d8b2ddd3534a3a160f632e2c591e1edd33a822a88d042d"
+    },
+    {
+      "module": "TournamentWeights",
+      "source": "84fe9242523d2440c9c21775410d69f0e022987e",
+      "command": [
+        "/dev/shm/math67/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/dev/shm/math67/build/FleetHelpers/TournamentWeights.olean",
+        "/dev/shm/math67/FleetHelpers/TournamentWeights.lean"
+      ],
+      "elapsed": 4.135,
+      "exit": 0,
+      "output": "",
+      "olean_sha256": "c5a354a156d617a8da806d2ed90316e29f149bdff6393f38d53e635916a5bff3"
+    },
+    {
+      "module": "TournamentPattern",
+      "source": "8945ab198723218669a7211aadfe443b9a4e650e",
+      "command": [
+        "/dev/shm/math67/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/dev/shm/math67/build/FleetHelpers/TournamentPattern.olean",
+        "/dev/shm/math67/FleetHelpers/TournamentPattern.lean"
+      ],
+      "elapsed": 3.995,
+      "exit": 0,
+      "output": "",
+      "olean_sha256": "0bbed0f5f3885ad4f36a9a7d9e30cfe4f09da3590722fd6ba6d6a514c34ff50a"
+    },
+    {
+      "module": "TournamentUpper",
+      "source": "1d059adc7e3a05f8cd1136be9c87f91856efbcf5",
+      "command": [
+        "/dev/shm/math67/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/dev/shm/math67/build/FleetHelpers/TournamentUpper.olean",
+        "/dev/shm/math67/FleetHelpers/TournamentUpper.lean"
+      ],
+      "elapsed": 7.411,
+      "exit": 0,
+      "output": "",
+      "olean_sha256": "9c26f42001f03e641b92e483c055dfdfee29a371d2db9e5f8b028b8e3ea38427"
+    },
+    {
+      "module": "TemplateAtomBound",
+      "source": "de9c3a966a2e8469d1587a0db89fd4b904767d35",
+      "command": [
+        "/dev/shm/math67/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/dev/shm/math67/build/FleetHelpers/TemplateAtomBound.olean",
+        "/dev/shm/math67/FleetHelpers/TemplateAtomBound.lean"
+      ],
+      "elapsed": 5.8,
+      "exit": 0,
+      "output": "",
+      "olean_sha256": "582d113183223f62f93c4228e7ae9d3dc989dd43ad347ea033ee6074c429aec3"
+    }
+  ],
+  "audit": {
+    "command": [
+      "/dev/shm/math67/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "AuditTournamentProof.lean"
+    ],
+    "source": "import FleetHelpers.SimplexStationarity\nimport FleetHelpers.TournamentWeights\nimport FleetHelpers.TournamentPattern\nimport FleetHelpers.TournamentUpper\nimport FleetHelpers.TemplateAtomBound\n#print axioms FleetHelpers.SimplexStationarity.linear_nonpos\n#print axioms FleetHelpers.SimplexStationarity.conditional_le\n#print axioms FleetHelpers.SimplexStationarity.conditional_eq\n#print axioms FleetHelpers.TournamentWeights.heavy_bound\n#print axioms FleetHelpers.TournamentWeights.heavy_strict\n#print axioms FleetHelpers.TournamentWeights.square_identity\n#print axioms FleetHelpers.TournamentWeights.diffuse_bound\n#print axioms FleetHelpers.TournamentPattern.flag_and\n#print axioms FleetHelpers.TournamentPattern.entries_formula\n#print axioms FleetHelpers.TournamentPattern.triple_rotate\n#print axioms FleetHelpers.TournamentPattern.score_rotate\n#print axioms FleetHelpers.TournamentPattern.score_one\n#print axioms FleetHelpers.TournamentPattern.score_mono\n#print axioms FleetHelpers.TournamentPattern.score_top\n#print axioms FleetHelpers.TournamentPattern.score_identity\n#print axioms FleetHelpers.TournamentPattern.pair_identity\n#print axioms FleetHelpers.TournamentPattern.entries_le_one\n#print axioms FleetHelpers.TournamentPattern.cap_entry\n#print axioms FleetHelpers.TournamentPattern.pair_product\n#print axioms FleetHelpers.TournamentPattern.slice_le_of_cap\n#print axioms FleetHelpers.TournamentPattern.slice_le\n#print axioms FleetHelpers.TournamentPattern.out_le\n#print axioms FleetHelpers.TournamentPattern.entries_swap12\n#print axioms FleetHelpers.TournamentPattern.entries_swap23\n#print axioms FleetHelpers.TournamentPattern.upper\n#print axioms FleetHelpers.TemplateAtomBound.rpair_asymm\n#print axioms FleetHelpers.TemplateAtomBound.cap\n#print axioms FleetHelpers.TemplateAtomBound.diffuse_of_counterexample\n",
+    "exit": 0,
+    "stdout": "'FleetHelpers.SimplexStationarity.linear_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SimplexStationarity.conditional_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SimplexStationarity.conditional_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentWeights.heavy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentWeights.heavy_strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentWeights.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentWeights.diffuse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.flag_and' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.entries_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.triple_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.score_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.score_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.score_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.score_top' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.score_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.entries_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.cap_entry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.pair_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.slice_le_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.slice_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.out_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.entries_swap12' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.entries_swap23' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TournamentPattern.upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TemplateAtomBound.rpair_asymm' does not depend on any axioms\n'FleetHelpers.TemplateAtomBound.cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.TemplateAtomBound.diffuse_of_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "elapsed": 5.66240752399608
+  }
+}

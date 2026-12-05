@@ -57,8 +57,8 @@ private theorem E_diag (x f : I → ℝ) (i : I) :
       intro j _
       by_cases eq : j=i
       · subst j
-        simp [diag]
-      · simp [diag,eq,Ne.symm eq]
+        simp [IncompletePattern.diag]
+      · simp [IncompletePattern.diag,eq,Ne.symm eq]
     _ = _ := by simp
 
 private theorem E_diag_one (x : I → ℝ) (i : I) :
@@ -133,7 +133,6 @@ theorem balance {p : I → I → I → Bool} (h : FourFree p)
       (bit (p i i j) : ℝ)+(bit (p j j i) : ℝ)+(hole p i j : ℝ)+(diag i j : ℝ) = 1 := by
     exact_mod_cast partition h s12 s23 i j
   have ag := congrArg (fun f : I → I → ℝ => E x (fun i => E x (f i))) (funext fun i => funext (point i))
-  dsimp only at ag
   simp only [E_add,E_one x mass,E_diag_one] at ag
   have swap := E_swap x (fun i j => (bit (p i i j) : ℝ))
   rw [← swap] at ag

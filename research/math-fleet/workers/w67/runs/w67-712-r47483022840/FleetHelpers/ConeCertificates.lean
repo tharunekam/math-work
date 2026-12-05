@@ -22,7 +22,7 @@ theorem quadratic (f : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (r : J → V) (x : V)
   obtain ⟨a,ha,rfl⟩ := hx
   simp only [map_sum,map_smul,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul]
   exact Finset.sum_nonneg (fun i _ => mul_nonneg (ha i)
-    (Finset.sum_nonneg (fun j _ => mul_nonneg (ha j) (h i j))))
+    (Finset.sum_nonneg (fun j _ => mul_nonneg (ha j) (h j i))))
 
 theorem cubic (f : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (r : J → V) (x : V)
     (hx : generated r x) (h : ∀ i j k, 0 ≤ f (r i) (r j) (r k)) : 0 ≤ f x x x := by
@@ -30,7 +30,7 @@ theorem cubic (f : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (r : J → V) 
   simp only [map_sum,map_smul,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul]
   exact Finset.sum_nonneg (fun i _ => mul_nonneg (ha i)
     (Finset.sum_nonneg (fun j _ => mul_nonneg (ha j)
-      (Finset.sum_nonneg (fun k _ => mul_nonneg (ha k) (h i j k))))))
+      (Finset.sum_nonneg (fun k _ => mul_nonneg (ha k) (h k j i))))))
 
 /-- A signed linear combination of equal stationary slices may be used
 provided the sum of its multipliers is strictly positive. -/

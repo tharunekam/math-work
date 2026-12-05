@@ -1,0 +1,40 @@
+const fs=require('node:fs');const zlib=require('node:zlib');const {createHash}=require('node:crypto');
+function near19test(raw,row,cap=484,limit=30000){
+ const n=18,E=574,old=484,want=90,degreeMin=E-cap,all=(1<<n)-1;
+ const pop=z=>{z-=z>>>1&0x55555555;z=(z&0x33333333)+(z>>>2&0x33333333);return ((z+(z>>>4)&0xf0f0f0f)*0x1010101)>>>24;},first=z=>31-Math.clz32(z&-z);
+ const olddeg=new Int16Array(n),tri=new Int32Array(n*n),lower=new Int16Array(n),pairNeed=new Int16Array(n*n),choose=Array.from({length:n+1},()=>new Int32Array(n+1));
+ for(let u=0,j=0;u<n;u++)for(let v=u+1;v<n;v++)for(let w=v+1;w<n;w++,j++)if(raw[102*row+(j>>3)]>>(j&7)&1){
+  olddeg[u]++;olddeg[v]++;olddeg[w]++;for(const [a,b,c] of [[u,v,w],[v,u,w],[u,w,v],[w,u,v],[v,w,u],[w,v,u]])tri[a*n+b]|=1<<c;
+ }
+ for(let i=0;i<n;i++){lower[i]=Math.max(0,degreeMin-olddeg[i]);for(let j=0;j<n;j++)pairNeed[i*n+j]=E-405-olddeg[i]-olddeg[j]+pop(tri[i*n+j]);}
+ for(let i=0;i<=n;i++){choose[i][0]=choose[i][i]=1;for(let j=1;j<i;j++)choose[i][j]=choose[i-1][j-1]+choose[i-1][j];}
+ let nodes=0,rootOptions=0,terminal=0,firstSolution=null,stop=false;
+ function rec(fut,allowed,links,used,depth){
+  if(++nodes>limit){stop=true;return;}
+  let left=want-used;if(!fut){if(left===0){terminal++;firstSolution=Array.from(links);stop=true;}return;}
+  const ub=new Int16Array(n),now=new Int16Array(n),lo=lower.slice();
+  for(let i=0;i<n;i++){now[i]=pop(links[i]);ub[i]=now[i]+((fut>>i)&1?pop(allowed[i]&fut):0);if(ub[i]<lo[i])return;}
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   const selected=(links[i]>>j)&1,op=selected||((fut>>i)&1)&&((fut>>j)&1)&&((allowed[i]>>j)&1);
+   if(ub[i]+ub[j]-op<pairNeed[i*n+j])return;
+   lo[i]=Math.max(lo[i],pairNeed[i*n+j]+selected-ub[j]);lo[j]=Math.max(lo[j],pairNeed[i*n+j]+selected-ub[i]);
+  }
+  let av=0,nmin=0,bad89=0;for(let i=0;i<n;i++){if(cap===485&&olddeg[i]+ub[i]===89&&++bad89>1)return;if(fut>>i&1){const mn=Math.max(0,lo[i]-now[i]),poss=pop(allowed[i]&fut);if(mn>poss)return;av+=poss;nmin+=mn;}}
+  if(nmin>2*left||av<2*left)return;
+  let budget=(av>>1)-left;if(budget>=0&&budget<pop(fut)*(pop(fut)-1)/6){
+   const g=allowed.map(a=>a&fut);for(let m=fut;m;m&=m-1){const i=first(m);for(let js=g[i]&~((1<<(i+1))-1);js;js&=js-1){
+    const j=first(js);if(!(g[i]&(1<<j)))continue;const kset=g[i]&g[j]&tri[i*n+j]&~((1<<(j+1))-1);if(!kset)continue;
+    if(--budget<0)return;const k=first(kset);g[i]&=~((1<<j)|(1<<k));g[j]&=~((1<<i)|(1<<k));g[k]&=~((1<<i)|(1<<j));
+   }}
+  }
+  let best=-1,low=0,high=0,width=Infinity;for(let m=fut;m;m&=m-1){const i=first(m),d=Math.max(0,lo[i]-now[i]),possible=pop(allowed[i]&fut),l=Math.max(d,left-(av/2-possible)),h=Math.min(possible,left,2*left-nmin+d);if(l>h)return;let ways=0;for(let k=l;k<=h;k++)ways+=choose[possible][k];if(ways<width){best=i;low=l;high=h;width=ways;}}
+  const rem=fut&~(1<<best),avail=allowed[best]&rem;
+  for(let opts=avail;;opts=(opts-1)&avail){const k=pop(opts);if(k>=low&&k<=high){if(!depth)rootOptions++;const a=allowed.slice(),l=links.slice();l[best]|=opts;
+    for(let t=opts;t;t&=t-1){const i=first(t);l[i]|=1<<best;a[i]&=~(tri[best*n+i]&opts);}
+    rec(rem,a,l,used+k,depth+1);if(stop)return;
+   }if(!opts)break;}
+ }
+ rec(all,Int32Array.from({length:n},(_,i)=>all^(1<<i)),new Int32Array(n),0,0);
+ return {row,cap,limit,nodes,rootOptions,terminal,complete:!stop,firstSolution};
+}
+const raw=zlib.gunzipSync(fs.readFileSync(process.argv[2]));if(createHash('sha256').update(raw).digest('hex')!=='7b32490132d05356fe58feba0b3b10ca0baffa34466b122c025b96d955b0c09e')throw Error('wrong roster');for(const i of process.argv.slice(3).map(Number))console.log(JSON.stringify(near19test(raw,i,484,500000)));

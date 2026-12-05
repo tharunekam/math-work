@@ -26,6 +26,7 @@ private theorem excess_add {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) :
     · rw [max_eq_left (by linarith only [lt_of_not_ge q] : 0 ≤ t-1)]
       exact le_trans (by linarith only : s-1+(t-1) ≤ s+t-1) (le_max_left _ _)
 
+omit [Fintype I] in
 private theorem excess_sum (s : Finset I) (z : I → ℝ) (nn : ∀ i, 0 ≤ z i) :
     (∑ i ∈ s, excess (z i)) ≤ excess (∑ i ∈ s,z i) := by
   classical
@@ -33,7 +34,7 @@ private theorem excess_sum (s : Finset I) (z : I → ℝ) (nn : ∀ i, 0 ≤ z i
   | empty => simp [excess]
   | @insert i s mem ih =>
     rw [sum_insert mem,sum_insert mem]
-    exact le_trans (add_le_add_left ih _) (excess_add (nn i) (sum_nonneg fun j _ => nn j))
+    exact le_trans (add_le_add_right ih _) (excess_add (nn i) (sum_nonneg fun j _ => nn j))
 
 private theorem incident_excess (b : I → I → Bool) (z : I → ℝ) (nn : ∀ i, 0 ≤ z i)
     (i : I) (eqn : z i+3*neighbours b z i = 4) :
@@ -45,7 +46,7 @@ private theorem incident_excess (b : I → I → Bool) (z : I → ℝ) (nn : ∀
   have bound := excess_sum univ f fn
   simp only [each] at bound
   change neighbours b (fun j => excess (z j)) i ≤ excess (neighbours b z i) at bound
-  unfold excess at bound
+  change neighbours b (fun j => excess (z j)) i ≤ max (neighbours b z i-1) 0 at bound
   unfold deficit
   by_cases small : z i ≤ 1
   · have pos : 0 ≤ neighbours b z i-1 := by linarith only [small,eqn]
@@ -66,7 +67,7 @@ private theorem flow (b : I → I → Bool) (symm : ∀ i j, b i j = b j i) (v z
   apply sum_congr rfl
   intro i _
   rw [← symm i j]
-  cases b i j <;> simp [mul_left_comm,mul_comm,mul_assoc]
+  cases b i j <;> simp [mul_left_comm,mul_comm]
 
 private theorem balance_point (s : ℝ) :
     s*deficit s-s*excess s = s-s^2 := by
@@ -111,7 +112,7 @@ theorem all_one (b : I → I → Bool) (symm : ∀ i j, b i j = b j i) (z : I �
     exact (not_lt_of_ge (le_trans each gap)) (mul_pos (by linarith only [small i]) epos)
   have en (i : I) : 0 ≤ z i*(1-z i) := mul_nonneg (nn i) (sub_nonneg.mpr (cap i))
   have ezero : (∑ i,z i*(1-z i)) = 0 := calc
-    _ = ∑ i,z i-z i^2 := sum_congr rfl fun i _ => by ring
+    _ = ∑ i,(z i-z i^2) := sum_congr rfl fun i _ => by ring
     _ = 0 := by rw [sum_sub_distrib,moments,sub_self]
   intro i
   have each := single_le_sum (f := fun j => z j*(1-z j)) (fun j _ => en j) (mem_univ i)
