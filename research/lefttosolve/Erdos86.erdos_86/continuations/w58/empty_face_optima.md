@@ -8,10 +8,10 @@ For \(n\ge2\), write \(e_n\) for the maximum number of edges in a \(C_4\)-free s
 | 3 | 9 | 9 | 7 |
 | 4 | 24 | 24 | 21 |
 | 5 | 56 | 56 | 55 |
-| 6 | 132 | 132 | 131–132 |
+| 6 | 132 | 132 | 131 |
 | 7 | 304 | 304 | 303–304 |
 
-In particular, **every** edge-maximizing \(Q_5\) graph meets every square; no degree-energy hypothesis is needed. The result in \(Q_6,Q_7\) concerns existence of a maximizing graph meeting every square. The unrestricted optimal values in those two dimensions are published inputs. The supports described here do not give a dimension-independent estimate.
+In particular, **every** edge-maximizing \(Q_5\) graph meets every square; no degree-energy hypothesis is needed. The new exhaustive computation in *q6_dense_proof.md* establishes the same property for every \(Q_6\) maximizer. The result in \(Q_7\) concerns existence of a maximizing graph meeting every square. The unrestricted optimal values in those two dimensions are published inputs. The supports described here do not give a dimension-independent estimate.
 
 ## Exact upper certificates for dimensions two through five
 
@@ -27,7 +27,7 @@ The integral search in empty_face_q5_exact.py covers the \(8^4=4,096\) and \(138
 
 The MILP uses one binary variable per host edge, maximizes their sum, and bounds each square sum above by three. The covering model adds a lower bound of one per square. The forced-empty model fixes the four edge variables of one face to zero. SciPy 1.17.0 with HiGHS 1.8.0 returned optimal status and zero integer primal-dual gap for all twelve models through dimension five. The raw unrestricted \(Q_5\) dual is \(56.000000000000085\). The exact integer replays above supply separate upper certificates. The JSON result file preserves each primal mask, numerical dual bound, search-node count and solver termination.
 
-The \(Q_6\) forced-empty MILP reached its 50-second time limit with a 130-edge feasible solution, numerical upper bound 139, and 10,083 search nodes. Independently, the fixed published 132-edge witness has square-occupancy counts \(0,8,44,188,0\) in order zero through four. Removing its unique edge \(\{21,23\}\) on the face based at 21 in zero-based directions 1 and 3 gives 131 edges and an empty square. Together with the published unrestricted optimal value this improves the rigorous interval for \(z_6\) to 131–132. [132-edge witness used by W33](https://github.com/tharunekam/math-work/blob/cd1f293d01a1c2378429b1c7baa2d34e2f1356a9/research/math-fleet/workers/w33/runs/20261204T1844Z/research/overlap/reference-q6-132.jsonl) · [Known extrema and the exact \(Q_7\) upper bound](https://arxiv.org/abs/2611.27284)
+The \(Q_6\) forced-empty MILP reached its 50-second time limit with a 130-edge feasible solution, numerical upper bound 139, and 10,083 search nodes. Independently, the fixed published 132-edge witness has square-occupancy counts \(0,8,44,188,0\) in order zero through four. Removing its unique edge \(\{21,23\}\) on the face based at 21 in zero-based directions 1 and 3 gives 131 edges and an empty square. This gives the lower bound 131. The independent exhaustive split along a least-populated direction in *q6_dense_proof.md* rules out 132 with an empty square. [132-edge witness used by W33](https://github.com/tharunekam/math-work/blob/cd1f293d01a1c2378429b1c7baa2d34e2f1356a9/research/math-fleet/workers/w33/runs/20261204T1844Z/research/overlap/reference-q6-132.jsonl) · [Known extrema and the exact \(Q_7\) upper bound](https://arxiv.org/abs/2611.27284)
 
 For \(Q_7\), all 180 canonical 304-edge graphs in Minamoto's public orbit catalog were directly tested against all 672 geometric faces. Every one has zero empty and zero complete faces. Six representatives have odd occupancy on every face. The sample has not been proved to contain every extremal graph. Each representative has a one-edge face, so deleting that edge gives a 303-edge example. The extracted canonical masks retain the source commit and Git blob in q7_orbit_masks.json. [Orbit catalog](https://github.com/minamominamoto/c4free-hypercube/blob/b94577fd5e06e62e1c6895b7e4d2b0abeaea411b/q7_orbit_witnesses.json) · [Minamoto's construction](https://arxiv.org/abs/2603.29127)
 
