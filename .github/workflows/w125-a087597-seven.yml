@@ -1,0 +1,76 @@
+name: W125 elementary repdigit index classification
+
+on:
+  push:
+    branches: [research/math-fleet/w125]
+    paths:
+      - .github/workflows/w125-a087597-seven.yml
+      - research/math-fleet/workers/w125/runs/a087597/seven-repdigits/**
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w125'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ARCHIVE: research/math-fleet/workers/w125
+      PACKET: research/math-fleet/workers/w125/runs/a087597/seven-repdigits
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Check out the exact candidate and dependency snapshots
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w125/runs/a087597/seven-repdigits/
+
+      - name: Install the exact catalogue compiler
+        run: |
+          set -euo pipefail
+          mkdir -p results check
+          git show "HEAD:$INSTALLER" > check/install.sh
+          echo 'a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  check/install.sh' | sha256sum -c
+          sh check/install.sh -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          echo leanprover/lean4:v4.33.1 > check/lean-toolchain
+          (cd check && lean --version) | tee results/compiler.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/compiler.txt
+
+      - name: Kernel-check the seven-digit classification
+        run: |
+          set -euo pipefail
+          git show "HEAD:$ARCHIVE/growth/repdigit-indices/TerminalDigits.lean" > check/TerminalDigits.lean
+          git show "HEAD:$ARCHIVE/growth/repdigit-indices/SharpFamily.lean" > check/SharpFamily.lean
+          git show "HEAD:$ARCHIVE/growth/RationalCenters.lean" > check/RationalCenters.lean
+          cp "$PACKET"/{SixNine,Seven}.lean check/
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd check
+          sha256sum *.lean > ../results/sources.sha256
+          if grep -nE '\b(sorry|admit|axiom|unsafe|native_decide)\b' *.lean; then exit 1; fi
+          export LEAN_PATH="$PWD"
+          for source in TerminalDigits RationalCenters SharpFamily SixNine Seven; do
+            lean -DwarningAsError=true -o "$source.olean" "$source.lean" 2>&1 | tee "../results/$source.log"
+          done
+          grep -F "'A087597.W125.TerminalDigits.seven_complete' depends on axioms:" ../results/Seven.log
+          python3 - <<'PY'
+          import glob, re
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for path in glob.glob('../results/*.log'):
+              for group in re.findall(r'depends on axioms: \[([^\]]*)\]', open(path).read()):
+                  assert set(group.split(', ')) <= allowed, (path, group)
+          PY
+          sha256sum *.olean > ../results/objects.sha256
+
+      - name: Preserve compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w125-seven-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
