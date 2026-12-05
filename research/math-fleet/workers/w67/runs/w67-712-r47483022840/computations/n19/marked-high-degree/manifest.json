@@ -1,0 +1,62 @@
+{
+  "schema": "w67-two-verifier-18-degree90-conditional-profile-exclusion-v1",
+  "scope": "A 574-edge tetrahedron-free 19-vertex system, assuming every two degree-90 vertex deletions have at most 404 edges, has at most 17 degree-90 vertices. The global 573 versus 574 extremal question is open in this calculation.",
+  "source": {
+    "proof.md": "92d5648659cb1a608981ebcdd1a77c0006e1caa0",
+    "oracle.cpp": {
+      "oid": "8047ea6904441829ac35bf5ff226e9ca8d9c5c1a",
+      "sha256": "4983e9437c50903946b761b6916b5af013a3c50c56a57b0e5fd4421aee055677"
+    },
+    "inverse.tsv": {
+      "oid": "c2d59d217bebacf77f5a5fbf7686eb1ab2a4192c",
+      "sha256": "c4e0a135814be0f51653bf32c0d408cd53ff9d9f553759fa668c0df59368ef12",
+      "bytes": 4763
+    },
+    "inverse.log": {
+      "oid": "9059627d961b08b8d3a6d52b4079ce83ca99d36d",
+      "sha256": "7fc7c13757fadd670783827958decc933da9d15227540bb44d2c1b25caa40d24",
+      "bytes": 120
+    },
+    "weights4.txt": {
+      "oid": "a144b06dbbf05fc40b7e284e9dc2eadae27745a9",
+      "sha256": "6c2f0331c7b71a800e98f3192b1be264c3987feb75bcc5b1183ebe02e6284784",
+      "bytes": 166
+    },
+    "oracle4.log": {
+      "oid": "3eb99f85301e30317fb24c380980ee6b58712d58",
+      "sha256": "a70f7d154456809c20f877a0f1f0d8a3cc5a7a8a9ab6b3b9f9b29ec486589b28",
+      "bytes": 70
+    },
+    "inverse-oracle.cpp": {
+      "oid": "6fe4dcad5fb0892651bbd43b0f2531677e2d6163"
+    }
+  },
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    "c++ -O3 -std=c++17 oracle.cpp -o oracle",
+    "./oracle <weights4.txt >cut4.tsv 2>oracle4.log",
+    "test ! -s cut4.tsv",
+    "c++ -O3 -std=c++17 inverse-oracle.cpp -o inverse",
+    "./inverse <weights4.txt >inverse.tsv 2>inverse.log"
+  ],
+  "exit": {
+    "primary": 0,
+    "independent": 0
+  },
+  "primary": {
+    "evaluated_pairs": 13051375,
+    "maximum": -4150,
+    "violations": 0
+  },
+  "independent": {
+    "graph_classes": 156,
+    "model_pairs": 31084742,
+    "fully_labelled_pairs": 6328684392,
+    "maximum": -4150,
+    "labelled_maximizers": 6
+  },
+  "audits": {
+    "inverse_source_sha256": "52d4e69ccdca4f64946f53d2df07b18fad37beeaf5a4e70ebc3ae9e535cbcf27",
+    "empty_primary_counterexamples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

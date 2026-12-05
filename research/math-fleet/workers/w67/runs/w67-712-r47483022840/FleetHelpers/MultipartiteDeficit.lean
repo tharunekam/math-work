@@ -18,10 +18,10 @@ theorem split_two (g : B → ℝ) {p q : B} (dif : q≠p) :
 theorem fsmall (z : ℝ) (lo : 0≤z) (hi : z≤1/3) : 0≤f z :=
   mul_nonneg (mul_nonneg lo (sub_nonneg.mpr hi)) (by linarith only [hi] : 0≤2/3-z)
 
-theorem weighted_upper (s : B → ℝ) (sn : ∀ i,0≤s i) (unit : ∑ b,s b = 1)
+theorem variance_gap (s : B → ℝ) (sn : ∀ i,0≤s i) (unit : ∑ b,s b = 1)
     (V D : ℝ) (vn : 0≤V) (gap : 5/9-D=3*V+∑ b,f (s b))
     (penalty : ∀ p q : B,q≠p → 1/3<s p → 1/3<s q →
-      (1/3-(1-s p-s q))^3 ≤ 3*V) : D≤5/9 := by
+      (1/3-(1-s p-s q))^3 ≤ 3*V) : (3/4)*V≤5/9-D := by
   classical
   by_cases allsmall : ∀ b,s b≤1/3
   · have sums := sum_nonneg (s:=(univ : Finset B)) (fun b _=>fsmall _ (sn b) (allsmall b))
@@ -66,10 +66,18 @@ theorem weighted_upper (s : B → ℝ) (sn : ∀ i,0≤s i) (unit : ∑ b,s b = 
     ring
   have pos := mul_nonneg (sub_nonneg.mpr al.le) (sq_nonneg (s p-s q))
   rw [sub] at abc var pos
-  have good : 0≤3*V + f a+f (s p)+f (s q) := by
+  have good : (3/4)*V≤3*V + f a+f (s p)+f (s q) := by
     rw [sub]
     nlinarith only [var,pos,abc,pow_nonneg (by linarith only [hp,hq] : 0≤1/3-(1-s p-s q)) 3]
   linarith only [compact,cost,good,gap]
 
+theorem weighted_upper (s : B → ℝ) (sn : ∀ i,0≤s i) (unit : ∑ b,s b = 1)
+    (V D : ℝ) (vn : 0≤V) (gap : 5/9-D=3*V+∑ b,f (s b))
+    (penalty : ∀ p q : B,q≠p → 1/3<s p → 1/3<s q →
+      (1/3-(1-s p-s q))^3 ≤ 3*V) : D≤5/9  := by
+  have bound := variance_gap s sn unit V D vn gap penalty
+  linarith only [bound,vn]
+
+#print axioms variance_gap
 #print axioms weighted_upper
 end FleetHelpers.MultipartiteDeficit
