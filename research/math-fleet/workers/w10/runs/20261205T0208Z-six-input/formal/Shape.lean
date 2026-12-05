@@ -103,7 +103,8 @@ theorem noTwoSquares (n a b : ℤ) (ha : a^2 = 166635*n + 42876)
   have good := pellResidues (|b| : ℤ).toNat |t| |b| (abs_nonneg _) (abs_nonneg _) rfl hpn
   have hbn : |b|^2 = 10051*n + 2585 := by simpa only [sq_abs] using hb
   have hm : ((|b| : ℤ) : ZMod 23)^2 = (10051 : ZMod 23)*(n : ZMod 23)+2585 := by
-    simpa using congrArg (fun z : ℤ => (z : ZMod 23)) hbn
+    simpa only [Int.cast_pow, Int.cast_add, Int.cast_mul, Int.cast_ofNat] using
+      congrArg (fun z : ℤ => (z : ZMod 23)) hbn
   rw [show (10051 : ZMod 23) = 0 by decide +kernel,
       show (2585 : ZMod 23) = 9 by decide +kernel, zero_mul, zero_add] at hm
   exact excludesNine _ _ good hm
