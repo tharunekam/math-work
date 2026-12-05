@@ -1,0 +1,102 @@
+{
+  "sample": 323,
+  "checker_versions": {
+    "node": "v24.22.3",
+    "gpp": "g++ (Debian 14.2.0-19) 14.2.0",
+    "python": "3.12.16"
+  },
+  "official_problem_status": "IN_PROGRESS; conditional translation-invariant configurations remain",
+  "repo_directory": "research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain",
+  "actual_replays": [
+    {
+      "command": "python verify-model-1996-pencils.py --work <work>",
+      "exit": 0,
+      "receipt": {
+        "merged_classes": 249621,
+        "raw_signed_cells": 489667,
+        "raw_sha256": "627c551419616c577acdea5d409966992afc9d450aab2daef66e674de0e91603"
+      },
+      "pins": [
+        "d7f05629a4afd562fdf7c5318f50748610a14ef4",
+        "85fcf3c00c66b1321499d4b2afa70654a3da1a69",
+        "60189c78a6c65014245677b93a00064e4f1a8c18"
+      ]
+    },
+    {
+      "command": "python verify-rare-conditional-pencils.py --work <work> 33 46 57 65 942 1834",
+      "exit": 0,
+      "per_sum": [
+        {
+          "sum": 33,
+          "common_signed_cells": 196325,
+          "evidence_commit": "1bcc475a66351e3a45dda8ae8eca50ed450bf114",
+          "sha256": "819c6a2296d1a76cf98d98c527b6a6ebfcb1127bd16529608071fcd337aa3827"
+        },
+        {
+          "sum": 46,
+          "common_signed_cells": 200069,
+          "evidence_commit": "b79526b3196ec747ea991e1e89ac272e6de829ef",
+          "sha256": "4dbf0ff0ca847c064faaaf41f1cb9fabf7f6584c0ea0c8ac1b116bc4c6adfd80"
+        },
+        {
+          "sum": 57,
+          "common_signed_cells": 196143,
+          "evidence_commit": "9189fd3d9c54a7b607b23f6b86a56d520fa5fb03",
+          "sha256": "fe921c1a8c530a7a1048a0444344a2ab2621b349ee4d76e11fa85dd81fca1e07"
+        },
+        {
+          "sum": 65,
+          "common_signed_cells": 197466,
+          "evidence_commit": "463d3d25c32b6e6c21efe1b30df226ecf42483d3",
+          "sha256": "78d5f1bc80900eb73dc0e1d43e9c89c8d53a8877a6a52ccfcfcf691f0475ff50"
+        },
+        {
+          "sum": 942,
+          "common_signed_cells": 402919,
+          "evidence_commit": "7c509b17b23c6f074d895708d1d040b6ebf5f4e1",
+          "sha256": "9d9b485679fd35fbca294081783966fb27181d623e288f4d2761fd595b2a483a"
+        },
+        {
+          "sum": 1834,
+          "common_signed_cells": 236124,
+          "evidence_commit": "82fab383bdcaab3436e4825b4af8b9c6728a1054",
+          "sha256": "b1af354804bd11c3e73faf9666cfd9bf11d73a3624b43ee149d3b936781c7110"
+        }
+      ],
+      "tested_models": 12
+    },
+    {
+      "command": "W102_CONDITIONAL_GROUPS_PATH=<work>/conditional-groups.bin <projection-executable> <work>/geometry.bin <work>/labels.bin <work>/flags.bin <work>/raw-mask-baseline.bin <work>",
+      "source": "29c86857f753748aa8bb8e1d1ee7773330b3f2e0",
+      "exit": 0,
+      "canonical_conditional_label_sha256": "307b332ed7b1f452e0ed7b9b485772330c42826eabf2c63b69be1f30013a7b04"
+    },
+    {
+      "command": "g++ -O2 -std=c++17 propagate-1996-conditional-classes.cpp -o <work>/propagate && <work>/propagate <work>",
+      "source": "5ca668303d416d5792b58ba6fe2a60701f4641cf",
+      "exit": 0,
+      "added_exterior": 22269,
+      "added_signed_cells": 56330,
+      "cumulative_signed_cells": 545997,
+      "cumulative_mask_sha256": "0b32b6c42fc1c9ba85ae61d00f5f458f29c9f75b15592e7b113887f81e2d80dd",
+      "event_and_exterior_archive": "60d158dacf72b36bec2d1861d43acf26bdda1f45"
+    },
+    {
+      "command": "python verify-affine-third-short-equivalences.py <work>",
+      "exit": 0,
+      "bare_open_equivalences": 5,
+      "unique_model_open_equivalences": 1,
+      "receipt": "69e05bdf6fc4eb4abb608de58bf314d1f31c703d"
+    },
+    {
+      "command": "g++ -std=c++17 -O2 condition-bare-short-incidences.cpp -o <work>/short-hypotheses && <work>/short-hypotheses <work> <work>/bare-short-obstructions.txt",
+      "source": "f8000bdc39b549038edf8dda48dea2fcb5ba05ce",
+      "exit": 0,
+      "open_short_hypotheses": 838,
+      "new_directly_refuted": 0,
+      "positive_class_activations": 480,
+      "maximum_conditional_classes": 64
+    }
+  ],
+  "interpretation": "Raw conditional masks overlap the ambient-global table. Their counts cannot be added across different signed model hypotheses. The direct unary short census checked sufficient rejection rules and its surviving short directions are not verified completions."
+}
