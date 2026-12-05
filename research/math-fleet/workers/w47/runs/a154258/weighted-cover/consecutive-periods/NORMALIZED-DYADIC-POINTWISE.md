@@ -1,0 +1,23 @@
+# A growing Fibonacci modulus for every input
+
+Let \(\phi=(1+\sqrt5)/2\). Write \(L=\log_\phi H\) and let \(K\) be the largest power of two not exceeding \(L/192\). Uniformly for all sufficiently large real \(H\) and integers \(n\ge2H\), there are \(\gg(\log H)^2\) distinct admissible shifts \(b=F_s+F_t^2<H\) such that \(n-b\) is odd and
+\[
+ \gcd(n-b,F_{3K})=1.
+\]
+Here \(F_{3K}\) lies between fixed positive constant multiples of \(H^{1/128}\) and \(H^{1/64}\). Every prime divisor \(p\) of every one of these residuals satisfies either \(T_p/\gcd(T_p,6)\) has an odd prime factor, or \(T_p/\gcd(T_p,6)>K>\log_\phi H/384\). The implied constant in the number of shifts is absolute.
+
+Indeed \(G_{6K}=\gcd(F_{6K},F_{6K+1}-1)=F_{3K}\) since \(K\) is even for large \(H\). A prime divisor of \(G_{6K}\) has \(T_p\mid6K\), equivalently \(T_p/\gcd(T_p,6)\mid K\). Apply the uniform normalized-dyadic theorem with each odd forbidden residue set equal to \(n\bmod p\), for all odd \(p\mid G_{6K}\). Conditions on the input parity make \(n-b\) odd, so the possible factor 2 is also harmless.
+
+Use the index rectangle \(L/2\le s\le3L/4,\ L/16\le t\le L/8\). Both index-interval lengths exceed \(6K\) by a constant factor for all large \(L\). Each contains complete consecutive blocks of length \(6K\) covering a constant fraction of its indices, uniformly in \(K,H\). Each full block pair has a fixed proportion \(4/36\) of the particular even-index parity-compatible pairs used in the theorem, and a surviving fraction \(>1.25\%\) within those pairs. This gives \(\gg L^2\) surviving pairs. Ordinary values for distinct \(s\) in this window are separated by \(\gg H^{1/2}\) whereas \(F_t^2\ll H^{1/4}\). The sums \(b\) are therefore distinct, positive and \(O(H^{3/4})\). Standard Fibonacci growth and \(L/384<K\le L/192\) give the stated bounds for \(F_{3K}\).
+
+**Large pairwise coprime divisors and multiplicative independence.** Fix \(0<\eta<1\). There is \(c_\eta>0\) such that with \(H=\exp(c_\eta(\log n)^{1/3})\), every sufficiently large \(n\) has \(\gg_\eta(\log n)^{2/3}\) distinct residuals as above that are multiplicatively independent. Each has an explicit divisor at least \(n^{1-\eta}/2\), and these divisors are pairwise coprime. All prime factors of every selected residual satisfy the normalized-period exclusion above.
+
+For a selected set \(B\) of \(m\) distinct shifts define
+\[
+ u_b=\frac{n-b}{\gcd(n-b,\prod_{a\in B,\ a\ne b}(n-a))}.
+\]
+The previously verified pairwise-gcd inequalities at W47 commit `b0ed8461` give pairwise coprimality of the \(u_b\) and \(n-b\le u_b H^{m-1}\). There are at most \(C(\log H)^2\) pairs in the chosen index windows. Choosing \(c_\eta\) small enough therefore gives \(H^{m-1}\le n^\eta\) and \(u_b\ge(n-H)n^{-\eta}\ge n^{1-\eta}/2>1\). Pick for each \(b\) a prime of \(u_b\). Its valuation in \(n-b\) exceeds the sum of its valuations in the other selected residuals. The resulting valuation matrix is strictly diagonally dominant, so the original residuals are multiplicatively independent, by the full-rank argument archived at `1b6e05b1`. This is a statement about composite or prime residuals and does not infer that one is prime.
+
+**Progressions and necessary mixed-period incidence.** The same matching argument as in `DYADIC-MATCHING.md` now applies to every fixed \(a\bmod M\) whose odd prime divisors all have normalized dyadic period. There are absolute positive constants \(c,\eta_0\) giving lower relative density at least \(\eta_0\) of represented inputs with at least \(c\log n\) disjoint witnesses. The asymptotic threshold may depend on \(a,M\). In fact the eight base primes have \(\prod p/(p-1)<2\); the total sum of reciprocals of subsequent primitive primes is at most their per-characteristic maximal incidence budgets, \(<1/3\). For the integer-capped known factors, the maximum of a residue class on a finite sample is always at least \(1/p\) by pigeonhole. For the unknown and tail primes the analytic charges dominate \(1/p\) since \(p\ge H-1\) there. All the later primes exceed 62, so the same argument gives \(M/\varphi(M)<6\), including an optional even factor. The small-modulus Euler-product bound, the surviving pair-density bound, and the Selberg second-moment estimates are uniform.
+
+In any finite full cover the subfamily with normalized periods containing an odd prime must itself satisfy \(\sum 2/d_p>0.0125\), since it must cover the whole positive surviving fraction and a prime hits at most \(2/d_p\) of each fixed parity-compatible phase. The ramified characteristic 5 is treated by the direct period-20 formula in `DYADIC-MATCHING.md`.
