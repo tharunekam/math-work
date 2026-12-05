@@ -1,20 +1,19 @@
 import Mathlib.NumberTheory.Multiplicity
 import Mathlib.Data.Nat.Factorization.PrimePow
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.IntervalCases
 
 namespace OMA.E373Smooth
 
 private theorem prime_le_five {p : ℕ} (hp : p.Prime) (h : p ≤ 5) :
     p = 2 ∨ p = 3 ∨ p = 5 := by
-  interval_cases p <;> norm_num at *
+  have table : ∀ n : Fin 6, n.val.Prime → n.val = 2 ∨ n.val = 3 ∨ n.val = 5 := by decide +kernel
+  exact table ⟨p, by omega⟩ hp
 
 private theorem mod_facts {p q : ℕ} (hp : p = 2 ∨ p = 3 ∨ p = 5)
     (hq : q = 2 ∨ q = 3 ∨ q = 5) (hne : q ≠ p) :
     q ∣ p^4-1 ∧ ¬ q ∣ p^4 ∧ (q = 2 → padicValNat 2 (p^4+1) = 1) := by
   rcases hp with rfl | rfl | rfl <;> rcases hq with rfl | rfl | rfl <;>
-    first | exact (hne rfl).elim | decide
+    first | exact (hne rfl).elim | decide +kernel
 
 private theorem neighbour_dvd_eighth {x m : ℕ} (hx : 1 < x)
     (gap : m+1=x ∨ x+1=m) : m ∣ x^8-1 := by
@@ -23,7 +22,7 @@ private theorem neighbour_dvd_eighth {x m : ℕ} (hx : 1 < x)
     rw [Nat.sub_eq_iff_eq_add hp]
     cases x with
     | zero => omega
-    | succ x => simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel]; ring
+    | succ x => simp only [Nat.add_sub_cancel]; ring
   rw [hf]
   have h : m ∣ (x-1)*(x+1) := by
     rcases gap with h | rfl
@@ -61,7 +60,7 @@ private theorem neighbour_bound {p a m : ℕ} (hp : p.Prime) (hp5 : p ≤ 5) (ha
     rw [hg] at h
     exact hq.not_dvd_one h
   obtain ⟨hsub,hbase,htwo⟩ := mod_facts (prime_le_five hp hp5) (prime_le_five hq (hs q hq hqm)) hne
-  letI : Fact q.Prime := ⟨hq⟩
+  let : Fact q.Prime := ⟨hq⟩
   have hsmall := (padicValNat_dvd_iff_le (p:=q) hdpos.ne').mp (dvd_trans hk hd)
   have hbm : 0 < p^4-1 := by omega
   apply (padicValNat_dvd_iff_le (p:=q) (Nat.mul_pos hbm hz).ne').mpr
