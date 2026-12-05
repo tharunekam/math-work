@@ -19,6 +19,7 @@ jobs:
     env:
       PIN: ${{ matrix.pin }}
       PACKET: research/math-fleet/workers/w100/midpoint-bridge
+      PORT: research/math-fleet/workers/w100/midpoint-packaging
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -27,6 +28,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w100/midpoint-bridge/
+            /research/math-fleet/workers/w100/midpoint-packaging/
             /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -68,6 +70,14 @@ jobs:
             git apply --check "../work/$PACKET/catalog-4.33.1.patch"
             git apply "../work/$PACKET/catalog-4.33.1.patch"
             cp "../work/$PACKET/catalog-4.33.1.patch" ../results/
+            git apply --check "../work/$PORT/catalog-analytic.patch"
+            git apply "../work/$PORT/catalog-analytic.patch"
+            sha256sum -c "../work/$PORT/direct-derivatives-originals.sha256"
+            git apply --check "../work/$PORT/catalog-direct-derivatives.patch"
+            git apply "../work/$PORT/catalog-direct-derivatives.patch"
+            sha256sum -c "../work/$PORT/direct-derivatives-repaired.sha256"
+            python "../work/$PORT/catalog_followup.py" EuclideanMidpointRigidity > ../results/ported-modules.txt
+            cp "../work/$PORT/catalog-direct-derivatives.patch" ../results/
             printf '\n[[lean_lib]]\nname = "EuclideanMidpointRigidity"\n' >> lakefile.toml
             wanted=0df444a360eaa60ab8c11dca51a86af692955474
           else

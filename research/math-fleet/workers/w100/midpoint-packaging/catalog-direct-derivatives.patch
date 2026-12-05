@@ -1,0 +1,132 @@
+--- a/EuclideanMidpointRigidity/AxialForceRates.lean
++++ b/EuclideanMidpointRigidity/AxialForceRates.lean
+@@ -76,8 +76,9 @@
+   have ha := (S.rate_a hp).sub_const (S.a p)
+   have h := (ha.smul hV).fun_add hF
+   simp only [Function.comp_apply,axisLine_zero,sub_self,zero_smul,add_zero,zero_add] at h
+-  convert h using 1
+-  funext t
++  apply h.congr_of_eventuallyEq
++  apply Filter.Eventually.of_forall
++  intro t
+   let q := S.axisLine p t
+   let r := (13:ℝ) • firstProduct S.field q (S.sectionU q) (S.axis q) (S.axis q)
+   let z := (11:ℝ) • firstProduct S.field q (S.axis q) (S.axis q) (S.sectionU q)
+--- a/EuclideanMidpointRigidity/AxialChords.lean
++++ b/EuclideanMidpointRigidity/AxialChords.lean
+@@ -40,7 +40,8 @@
+     have he := (J.slice _ (chordParameter_bounds J.positive.le ht) u).trans J.direction
+     have hd := (hasDerivAt_chordSpeed J.positive.le ht).smul_const u
+     change HasDerivAt (fun s ↦ chordSpeed h s • u) (-σ • K (C (p+chordParameter h t • u)) (chordSpeed h t • u) (chordSpeed h t • u)) t
+-    convert hd using 1
++    apply hd.congr_deriv
++    symm
+     simp only [K_smul_left,K_smul_right,smul_smul]
+     change _=(-(chordSpeed h t)^2) • u
+     conv_rhs => rw [← he]
+--- a/EuclideanMidpointRigidity/MidpointFourthJet.lean
++++ b/EuclideanMidpointRigidity/MidpointFourthJet.lean
+@@ -49,17 +49,30 @@
+ theorem hasDerivAt_fourthDirichlet (B₀ B₂ : E) (t : ℝ) :
+     HasDerivAt (fourthDirichlet B₀ B₂)
+       ((t - 1 / 2) • B₀ + ((t - 1 / 2) ^ 3 / 3) • B₂) t := by
+-  have hs := (hasDerivAt_id t).sub_const (1 / 2 : ℝ)
+-  convert ((((hs.pow 2).sub_const (1 / 4)).div_const 2).smul_const B₀).add
+-    ((((hs.pow 4).sub_const (1 / 16)).div_const 12).smul_const B₂) using 1 <;>
+-      ext <;> simp [fourthDirichlet] <;> ring_nf <;> simp
++  have hs : HasDerivAt (fun s : ℝ ↦ s - 1 / 2) 1 t :=
++    (hasDerivAt_id' t).sub_const (1 / 2 : ℝ)
++  have h₂ : HasDerivAt (fun s : ℝ ↦ ((s - 1 / 2) ^ 2 - 1 / 4) / 2)
++      (t - 1 / 2) t := by
++    apply (((hs.pow 2).sub_const (1 / 4)).div_const 2).congr_deriv
++    norm_num <;> ring
++  have h₄ : HasDerivAt (fun s : ℝ ↦ ((s - 1 / 2) ^ 4 - 1 / 16) / 12)
++      ((t - 1 / 2) ^ 3 / 3) t := by
++    apply (((hs.pow 4).sub_const (1 / 16)).div_const 12).congr_deriv
++    norm_num <;> ring
++  exact (h₂.smul_const B₀).add (h₄.smul_const B₂)
+ 
+ theorem hasDerivAt_fourthDirichlet_velocity (B₀ B₂ : E) (t : ℝ) :
+     HasDerivAt (fun s : ℝ ↦ (s - 1 / 2) • B₀ + ((s - 1 / 2) ^ 3 / 3) • B₂)
+       (B₀ + (t - 1 / 2) ^ 2 • B₂) t := by
+-  have hs := (hasDerivAt_id t).sub_const (1 / 2 : ℝ)
+-  convert (hs.smul_const B₀).add (((hs.pow 3).div_const 3).smul_const B₂) using 1 <;>
+-    ext <;> simp
++  have hs : HasDerivAt (fun s : ℝ ↦ s - 1 / 2) 1 t :=
++    (hasDerivAt_id' t).sub_const (1 / 2 : ℝ)
++  have h₀ : HasDerivAt (fun s : ℝ ↦ (s - 1 / 2) • B₀) B₀ t := by
++    simpa only [one_smul] using hs.smul_const B₀
++  have h₃ : HasDerivAt (fun s : ℝ ↦ (s - 1 / 2) ^ 3 / 3)
++      ((t - 1 / 2) ^ 2) t := by
++    apply ((hs.pow 3).div_const 3).congr_deriv
++    norm_num <;> ring
++  exact h₀.add (h₃.smul_const B₂)
+ 
+ /-- The quartic midpoint coefficient after solving the Dirichlet jet equations.
+ `H` denotes `(D_h²K)` in coefficient coordinates. -/
+--- a/EuclideanMidpointRigidity/AxialResponse.lean
++++ b/EuclideanMidpointRigidity/AxialResponse.lean
+@@ -20,7 +20,9 @@
+     (H : ScalarDirichlet η h f x v) (J : ScalarDirichlet η h g y w) :
+     ScalarDirichlet η h (fun s ↦ f s+g s) (fun s ↦ x s+y s) (fun s ↦ v s+w s) where
+   position s hs := (H.position s hs).fun_add (J.position s hs)
+-  velocity s hs := by convert (H.velocity s hs).fun_add (J.velocity s hs) using 1; ring
++  velocity s hs := by
++    apply ((H.velocity s hs).fun_add (J.velocity s hs)).congr_deriv
++    ring
+   left := by simp [H.left,J.left]
+   right := by simp [H.right,J.right]
+ 
+--- a/EuclideanMidpointRigidity/ResponseLinearity.lean
++++ b/EuclideanMidpointRigidity/ResponseLinearity.lean
+@@ -26,7 +26,7 @@
+   refine ⟨fun s ↦ r*x s,fun s ↦ r*v s,⟨?_,?_,?_,?_⟩,?_⟩
+   · exact fun s hs ↦ (H.position s hs).const_mul r
+   · intro s hs
+-    convert (H.velocity s hs).const_mul r using 1
++    apply ((H.velocity s hs).const_mul r).congr_deriv
+     ring
+   · simp only [H.left,mul_zero]
+   · simp only [H.right,mul_zero]
+--- a/EuclideanMidpointRigidity/DirichletBoundary.lean
++++ b/EuclideanMidpointRigidity/DirichletBoundary.lean
+@@ -22,14 +22,18 @@
+   value s := P.value s+Q.value s
+   slope s := P.slope s+Q.slope s
+   position s := (P.position s).fun_add (Q.position s)
+-  velocity s := by convert (P.velocity s).fun_add (Q.velocity s) using 1; ring
++  velocity s := by
++    apply ((P.velocity s).fun_add (Q.velocity s)).congr_deriv
++    ring
+ 
+ def LinePrimitive.scale {η : ℝ} {f : ℝ → ℝ} (P : LinePrimitive η f) (a : ℝ) :
+     LinePrimitive η (fun s ↦ a*f s) where
+   value s := a*P.value s
+   slope s := a*P.slope s
+   position s := (P.position s).const_mul a
+-  velocity s := by convert (P.velocity s).const_mul a using 1; ring
++  velocity s := by
++    apply ((P.velocity s).const_mul a).congr_deriv
++    ring
+ 
+ def boundaryValue (η h : ℝ) (F : ℝ → ℝ) :=
+   let m := Real.log (Real.cosh h)
+@@ -61,7 +65,7 @@
+   have hc : ∀ s ∈ Icc (-h) h, Real.exp ((-η)*s)*(V s-P.slope s)=c := by
+     apply line_const (F := fun s ↦ Real.exp ((-η)*s)*(V s-P.slope s))
+     intro s hs
+-    convert (exp_line_diff (-η) s).fun_mul ((H.velocity s hs).fun_sub (P.velocity s)) using 1
++    apply ((exp_line_diff (-η) s).fun_mul ((H.velocity s hs).fun_sub (P.velocity s))).congr_deriv
+     ring
+   have hv (s : ℝ) (hs : s ∈ Icc (-h) h) : V s-P.slope s=c*Real.exp (η*s) := by
+     rw [← hc s hs,neg_mul,Real.exp_neg]
+@@ -70,7 +74,8 @@
+   have ha : ∀ s ∈ Icc (-h) h, X s-P.value s-(c/η)*Real.exp (η*s)=a := by
+     apply line_const (F := fun s ↦ X s-P.value s-(c/η)*Real.exp (η*s))
+     intro s hs
+-    convert ((H.position s hs).fun_sub (P.position s)).fun_sub ((exp_line_diff η s).const_mul (c/η)) using 1
++    apply (((H.position s hs).fun_sub (P.position s)).fun_sub
++      ((exp_line_diff η s).const_mul (c/η))).congr_deriv
+     rw [hv s hs]
+     field_simp [hη] <;> ring
+   have hmem := chordParameter_bounds hh.le (show (1/2:ℝ) ∈ Icc 0 1 by norm_num)
