@@ -27,6 +27,8 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/ProjectiveChartTraces.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/WeakMinkowskiGrid.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/SymmetricTripleSpectrum.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/UniversalLogLineDecoder.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/FiveLogLineArithmetic.lean
 permissions:
   contents: write
 concurrency:
@@ -79,6 +81,8 @@ jobs:
               'BoseQuarticReduction': ['BoseDegreeAlgebra'],
               'BoseFourPointIdentity': [],
               'BosePolynomialEvaluation': ['BoseFourPointIdentity'],
+              'UniversalLogLineDecoder': ['BoseDegreeBase','BosePolynomialEvaluation'],
+              'FiveLogLineArithmetic': ['UniversalLogLineDecoder'],
               'BosePowerRemainder': ['BoseQuarticReduction','BosePolynomialEvaluation'],
               'BoseFieldMinors': ['BosePowerRemainder'],
               'BoseFourPointUniversalRoot': ['BoseFourPointIdentity'],
