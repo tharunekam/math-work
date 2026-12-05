@@ -9,6 +9,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ExtremeLayerDeep.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/WeightedNeighborDegrees.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ExtremeLayerBranching.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairStar.lean
 permissions:
   contents: read
 jobs:
@@ -58,7 +59,7 @@ jobs:
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lake exe cache get
-      - name: Assemble the canonical plane geometry and the five weighted and geometric sources
+      - name: Assemble the canonical plane geometry and the six weighted and geometric sources
         id: assemble
         shell: bash
         run: |
@@ -74,17 +75,18 @@ jobs:
           h="$dir/vesztergombi/ExtremeLayerDeep.lean"
           j="$dir/vesztergombi/WeightedNeighborDegrees.lean"
           k="$dir/vesztergombi/ExtremeLayerBranching.lean"
+          t="$dir/vesztergombi/LongerPairStar.lean"
           test "$(git hash-object "$s")" = dbd51d6176978b2a6a89be618e5deb0843295f57
           test "$(git hash-object "$r")" = 9a984fca90f74b4d3a5c99afeb3551e62b563722
           echo "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777  $b" | sha256sum -c
-          sha256sum "$s" "$r" "$c" "$b" "$f" "$g" "$h" "$j" "$k" | tee results/hashes.txt
+          sha256sum "$s" "$r" "$c" "$b" "$f" "$g" "$h" "$j" "$k" "$t" | tee results/hashes.txt
           git -C upstream rev-parse HEAD | tee results/upstream.txt
           git -C evidence rev-parse HEAD | tee results/worker.txt
           cp "$f" formal/WeightedNeighbors.lean
           cp "$j" formal/WeightedNeighborDegrees.lean
           {
             cat "$s"
-            for m in "$r" "$c" "$b" "$f" "$g" "$h" "$j" "$k"; do
+            for m in "$r" "$c" "$b" "$f" "$g" "$h" "$j" "$k" "$t"; do
               printf '\n'
               sed '/^import /d' "$m"
             done
@@ -112,7 +114,7 @@ jobs:
           import re
           log=Path('../results/kernel.log').read_text()
           reports=re.findall(r"'(Erdos132\.(?:WeightedNeighbors|ExtremeLayerSupport)\.[^']+)' depends on axioms: \[([^\]]*)\]",log)
-          assert len(reports)==14,reports
+          assert len(reports)==18,reports
           for name,deps in reports:
               assert {s.strip() for s in deps.split(',')} <= {'propext','Classical.choice','Quot.sound'},(name,deps)
           PY
