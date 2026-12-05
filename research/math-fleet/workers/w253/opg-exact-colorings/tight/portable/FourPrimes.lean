@@ -1,5 +1,5 @@
 import Mathlib.NumberTheory.Bertrand
-import ArithmeticCutoffs
+import Cutoffs
 
 namespace OMA.EricksonBoundary
 

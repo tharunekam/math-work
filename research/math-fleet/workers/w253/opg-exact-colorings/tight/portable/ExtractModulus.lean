@@ -1,5 +1,5 @@
 import Mathlib.Data.Nat.Prime.Basic
-import ArithmeticCutoffs
+import Cutoffs
 
 namespace OMA.EricksonBoundary
 
