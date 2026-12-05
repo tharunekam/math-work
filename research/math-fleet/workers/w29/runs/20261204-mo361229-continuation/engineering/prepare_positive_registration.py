@@ -18,7 +18,8 @@ PINS = {
 
 def branch_source(src):
     src = src.replace('@[reducible] noncomputable def dlAlg','noncomputable abbrev dlAlg')
-    src = src.replace('private theorem coe_ringEquivOfMemIff','@[local simp] private theorem coe_ringEquivOfMemIff')
+    src = src.replace('private theorem IntermediateField.coe_ringEquivOfMemIff',
+                      '@[local simp] private theorem IntermediateField.coe_ringEquivOfMemIff')
     lines = []
     for line in src.splitlines():
         if line.startswith(('import ', '#print ', 'attribute [local simp] IntermediateField.coe_ringEquivOfMemIff')):
