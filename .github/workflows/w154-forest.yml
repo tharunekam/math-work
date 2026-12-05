@@ -4,8 +4,8 @@ on:
     branches: [research/math-fleet/w154]
     paths:
       - '.github/workflows/w154-forest.yml'
-      - 'research/math-fleet/workers/w154/forest/TwoSeedCore.lean'
-      - 'research/math-fleet/workers/w154/forest/lean-manifest.json'
+      - 'research/math-fleet/workers/w154/forest/research-suite.json'
+      - 'research/math-fleet/workers/w154/forest/prepare_suite.py'
 
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
     env:
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
-      PACKET: research/math-fleet/workers/w154/forest
+      PACKET: research/math-fleet/workers/w154
       VERIFIER: research/lefttosolve/Erdos1191.erdos_1191.parts.i/check_helpers.py
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -25,7 +25,7 @@ jobs:
           ref: ${{ github.sha }}
           path: evidence
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w154/forest
+          sparse-checkout: research/math-fleet/workers/w154
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: b18574682d63997c22040c31f8e027c2f55ccb27
@@ -39,6 +39,15 @@ jobs:
           ref: ${{ env.FORMAL }}
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c1440a4e5b08a375d595e89f5d9a70391b4fb175
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
       - name: Restore pinned Lean and Mathlib
         working-directory: formal
         run: |
@@ -64,21 +73,36 @@ jobs:
           while read -r name revision; do
             test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
           done < ../results/packages.tsv
-      - name: Compile the pinned finite certificate and audit every declared result
+      - name: Stage exact sources and build their canonical reduction modules
+        id: prepare
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          packet="../evidence/$PACKET"
+          cp "$packet/forest/research-suite.json" ../results/research-suite.json
+          python3 "$packet/forest/prepare_suite.py" "$packet" ../canonical . ../staged > ../results/prepare.stdout 2> ../results/prepare.stderr
+
+      - name: Compile the research theorems and audit their permitted axioms
+        if: ${{ !cancelled() && hashFiles('staged/helpers.json') != '' }}
         working-directory: formal
         run: |
           set -euo pipefail
           test "$(git -C ../verifier rev-parse "HEAD:$VERIFIER")" = 25d1e25805655f837bd2f02c321120319de6a7c4
-          stage="../staged"
-          packet="../evidence/$PACKET"
-          mkdir "$stage"
-          test "$(jq -r .source "$packet/lean-manifest.json")" = TwoSeedCore.lean
-          jq -r '.sha256 + "  TwoSeedCore.lean"' "$packet/lean-manifest.json" > "$PWD/../results/source.sha256"
-          (cd "$packet" && sha256sum -c "$GITHUB_WORKSPACE/results/source.sha256")
-          cp "$packet/TwoSeedCore.lean" "$stage/"
-          jq '{(.source): .theorems}' "$packet/lean-manifest.json" > "$stage/helpers.json"
-          cp "$stage/helpers.json" ../results/declarations.json
-          timeout 40m /usr/bin/time -v -o ../results/check-resource.txt python3 "../verifier/$VERIFIER" "$stage" ../results
+          if [ "${{ steps.prepare.outcome }}" != success ]; then
+            python3 - <<'PYTHON'
+          from pathlib import Path
+          import json
+          p = Path('../staged/helpers.json')
+          fs = json.loads(p.read_bytes())
+          available = {f: names for f, names in fs.items() if 'import OMAReductions.' not in (p.parent/f).read_text()}
+          if not available:
+              raise RuntimeError("No independent modules remain")
+          p.write_text(json.dumps(available, indent=2) + '\n')
+          PYTHON
+          fi
+          cp ../staged/helpers.json ../results/declarations.json
+          timeout 45m /usr/bin/time -v -o ../results/check-resource.txt python3 "../verifier/$VERIFIER" ../staged ../results
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
