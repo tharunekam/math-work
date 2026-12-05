@@ -1,0 +1,67 @@
+name: W29 later-wave CLI receipt rehearsal
+on:
+  push:
+    branches: [research/math-fleet/w29]
+    paths:
+      - .github/workflows/w29-later-wave-intake-rehearsal.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w29'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      WORKER_SNAPSHOT: 43e283011bd24bad93589e79ce9c96c9568444f3
+      PUBLISHER_SNAPSHOT: 772588e6bb6f4273ec01d0a078da31c474e5f66a
+      UPSTREAM_SNAPSHOT: 276743e1be23ba31db77f5716c123fe6b731cfe4
+      RUN_PATH: research/math-fleet/workers/w29/runs/20261204-mo361229-continuation
+    steps:
+      - name: Read the verified sources and their original stock receipts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: math-work
+          ref: 43e283011bd24bad93589e79ce9c96c9568444f3
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/engineering
+      - name: Read the observed upstream parent tree
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          path: upstream
+          ref: 276743e1be23ba31db77f5716c123fe6b731cfe4
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: Rehearse the standard publisher using private Git indexes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C math-work fetch --quiet --no-write-fetch-head --depth=1 --no-tags --filter=blob:none origin "$PUBLISHER_SNAPSHOT"
+          python3 -I "math-work/$RUN_PATH/engineering/prepare_future_cli_waves.py" rehearse \
+            --repo math-work --worker-revision "$WORKER_SNAPSHOT" --publisher-revision "$PUBLISHER_SNAPSHOT" \
+            --upstream-repo upstream --upstream-revision "$UPSTREAM_SNAPSHOT" --out filing --waves 2 3 4
+          python3 - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          import base64, json, os
+          root = Path("filing")
+          inputs = sorted(root.rglob("wave-*-future-cli-intake.json"))
+          assert len(inputs) == 3
+          for p in inputs:
+              raw = p.read_bytes()
+              packet = json.loads(raw)
+              verify = packet["offline_publisher_verification"]
+              assert verify["actual_archive_candidate_passed"] and not verify["currently_selected"]
+              assert set(verify["selected_with_required_parents"]) == {r["path"] for r in packet["add_to_files"]}
+              assert not packet["enqueued"] and not packet["published"]
+              print("W29_FUTURE_CLI_JOURNAL " + json.dumps({
+                  "path": str(p.relative_to(root)), "bytes": len(raw), "sha256": sha256(raw).hexdigest(),
+                  "content": base64.b64encode(raw).decode()}))
+          PY
+      - name: Preserve the three source- and receipt-bound dockets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w29-later-wave-cli-rehearsal
+          path: filing/
+          if-no-files-found: error
+          retention-days: 30
