@@ -26,17 +26,17 @@ private theorem weight_mono (w : α → ℕ) {S T : Finset α} (sub : S ⊆ T) :
 faces Z, it must change an affordable additional face of every currently illegal
 quartet that is legal in X. -/
 theorem illegal_forces_hit (w : α → ℕ) (limit : ℕ) (G P Z X q : Finset α)
-    (prefix : P ⊆ X) (locked : Disjoint Z X) (cheap : weight w X < limit)
+    (extendsFlips : P ⊆ X) (locked : Disjoint Z X) (cheap : weight w X < limit)
     (bad : ¬ legal G P q) (good : legal G X q) :
     ∃ t ∈ options w limit P Z q, t ∈ X := by
   classical
   by_contra absent
   have agree (t : α) (hq : t ∈ q) : t ∈ X ↔ t ∈ P := by
-    refine ⟨?_, fun h => prefix h⟩
+    refine ⟨?_, fun h => extendsFlips h⟩
     intro hx
     by_contra hp
     have hz : t ∉ Z := fun h => (Finset.disjoint_left.mp locked) h hx
-    have small := (weight_mono w (Finset.insert_subset hx prefix)).trans_lt cheap
+    have small := (weight_mono w (Finset.insert_subset hx extendsFlips)).trans_lt cheap
     have amount : weight w (insert t P) = w t + weight w P := by
       simp only [weight, Finset.sum_insert hp]
     have affordable : weight w P + w t < limit := by omega
@@ -73,10 +73,10 @@ private theorem first_hit (X : Finset α) (xs : List α) (hit : ∃ t ∈ xs, t 
 /-- Splitting on the first changed option allows each later branch to keep
 all of its earlier siblings locked at their original values. -/
 theorem ordered_children_cover (P Z X : Finset α) (xs : List α)
-    (prefix : P ⊆ X) (locked : Disjoint Z X) (hit : ∃ t ∈ xs, t ∈ X) :
+    (extendsFlips : P ⊆ X) (locked : Disjoint Z X) (hit : ∃ t ∈ xs, t ∈ X) :
     ∃ l t r, xs = l ++ t :: r ∧ insert t P ⊆ X ∧ Disjoint (Z ∪ l.toFinset) X := by
   obtain ⟨l, t, r, split, ht, hl⟩ := first_hit X xs hit
-  refine ⟨l, t, r, split, Finset.insert_subset ht prefix, Finset.disjoint_left.mpr ?_⟩
+  refine ⟨l, t, r, split, Finset.insert_subset ht extendsFlips, Finset.disjoint_left.mpr ?_⟩
   intro u hu hx
   rcases Finset.mem_union.mp hu with hz | hl'
   · exact Finset.disjoint_left.mp locked hz hx
@@ -85,7 +85,7 @@ theorem ordered_children_cover (P Z X : Finset α) (xs : List α)
 /-- Each disjoint clause needs a different new face. Any certified lower cost
 for the faces in each clause can therefore be added to the existing cost. -/
 theorem disjoint_clause_bound {ι : Type*} [Fintype ι] (w : α → ℕ) (P X : Finset α)
-    (clauses : ι → Finset α) (lower : ι → ℕ) (prefix : P ⊆ X)
+    (clauses : ι → Finset α) (lower : ι → ℕ) (extendsFlips : P ⊆ X)
     (apart : ∀ i j, i ≠ j → Disjoint (clauses i) (clauses j))
     (floor : ∀ i, ∀ t ∈ clauses i, lower i ≤ w t)
     (hit : ∀ i, ∃ t ∈ clauses i, t ∈ X ∧ t ∉ P) :
@@ -107,7 +107,7 @@ theorem disjoint_clause_bound {ι : Type*} [Fintype ι] (w : α → ℕ) (P X : 
   have sub : P ∪ T ⊆ X := by
     intro t ht
     rcases Finset.mem_union.mp ht with hp | hT
-    · exact prefix hp
+    · exact extendsFlips hp
     · obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hT
       exact (chosen i).2.1
   have total : weight w T = ∑ i, w (f i) := by
@@ -134,12 +134,12 @@ theorem branch_certificate (w : α → ℕ) (limit : ℕ) (G : Finset α) (Q : F
     (children : ∀ (l : List α) (t : α) (r : List α), xs = l ++ t :: r →
       Certified w limit G Q (insert t P) (Z ∪ l.toFinset)) :
     Certified w limit G Q P Z := by
-  intro X prefix locked clean
+  intro X extendsFlips locked clean
   by_contra! cheap
-  obtain ⟨t, ht, hx⟩ := illegal_forces_hit w limit G P Z X q prefix locked cheap bad (clean q hq)
-  obtain ⟨l, u, r, split, prefix', locked'⟩ :=
-    ordered_children_cover P Z X xs prefix locked ⟨t, complete t ht, hx⟩
-  exact (not_le_of_gt cheap) (children l u r split X prefix' locked' clean)
+  obtain ⟨t, ht, hx⟩ := illegal_forces_hit w limit G P Z X q extendsFlips locked cheap bad (clean q hq)
+  obtain ⟨l, u, r, split, extendsFlips', locked'⟩ :=
+    ordered_children_cover P Z X xs extendsFlips locked ⟨t, complete t ht, hx⟩
+  exact (not_le_of_gt cheap) (children l u r split X extendsFlips' locked' clean)
 
 /-- A finite family of pairwise disjoint option sets can close a leaf directly
 when the sum of their lower costs exhausts the remaining budget. -/
@@ -150,13 +150,13 @@ theorem budget_certificate {ι : Type*} [Fintype ι] (w : α → ℕ) (limit : �
       Disjoint (options w limit P Z (q i)) (options w limit P Z (q j)))
     (lower : ι → ℕ) (floor : ∀ i, ∀ t ∈ options w limit P Z (q i), lower i ≤ w t)
     (enough : limit ≤ weight w P + ∑ i, lower i) : Certified w limit G Q P Z := by
-  intro X prefix locked clean
+  intro X extendsFlips locked clean
   by_contra! cheap
   have hit (i : ι) : ∃ t ∈ options w limit P Z (q i), t ∈ X ∧ t ∉ P := by
     obtain ⟨t, ht, hx⟩ :=
-      illegal_forces_hit w limit G P Z X (q i) prefix locked cheap (bad i) (clean _ (member i))
+      illegal_forces_hit w limit G P Z X (q i) extendsFlips locked cheap (bad i) (clean _ (member i))
     exact ⟨t, ht, hx, (Finset.mem_filter.mp ht).2.1⟩
   exact (not_le_of_gt cheap) (enough.trans
-    (disjoint_clause_bound w P X (fun i => options w limit P Z (q i)) lower prefix apart floor hit))
+    (disjoint_clause_bound w P X (fun i => options w limit P Z (q i)) lower extendsFlips apart floor hit))
 
 end W390FlipClauses

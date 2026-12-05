@@ -46,9 +46,9 @@ theorem sound (w : α → ℕ) (limit : ℕ) (G : Finset α) (Q : Finset (Finset
   | empty q =>
     change decide (¬ legal G P (qs q) ∧ options w limit P Z (qs q) = ∅) = true at ok
     obtain ⟨bad, none⟩ := of_decide_eq_true ok
-    intro X prefix locked clean
+    intro X extendsFlips locked clean
     by_contra! cheap
-    obtain ⟨t, ht, _⟩ := illegal_forces_hit w limit G P Z X (qs q) prefix locked cheap bad
+    obtain ⟨t, ht, _⟩ := illegal_forces_hit w limit G P Z X (qs q) extendsFlips locked cheap bad
       (clean _ (member q))
     rw [none] at ht
     exact Finset.notMem_empty t ht
@@ -62,15 +62,15 @@ theorem sound (w : α → ℕ) (limit : ℕ) (G : Finset α) (Q : Finset (Finset
   | split t yes no ihYes ihNo =>
     change (check w limit G qs yes (insert t P) Z && check w limit G qs no P (insert t Z)) = true at ok
     obtain ⟨okYes, okNo⟩ := Bool.and_eq_true_iff.mp ok
-    intro X prefix locked clean
+    intro X extendsFlips locked clean
     by_cases ht : t ∈ X
-    · exact ihYes _ _ okYes X (Finset.insert_subset ht prefix) locked clean
+    · exact ihYes _ _ okYes X (Finset.insert_subset ht extendsFlips) locked clean
     · have locked' : Disjoint (insert t Z) X := by
         apply Finset.disjoint_left.mpr
         intro u hu hx
         rcases Finset.mem_insert.mp hu with rfl | hu
         · exact ht hx
         · exact Finset.disjoint_left.mp locked hu hx
-      exact ihNo _ _ okNo X prefix locked' clean
+      exact ihNo _ _ okNo X extendsFlips locked' clean
 
 end W390CertificateTree

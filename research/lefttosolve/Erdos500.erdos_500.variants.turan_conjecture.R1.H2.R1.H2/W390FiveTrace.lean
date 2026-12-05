@@ -164,9 +164,11 @@ theorem five_columns_forbidden [DecidableEq V] {A : V → V → Bool}
       simpa only [Finset.mem_insert, Finset.mem_singleton, inj.eq_iff] using hx (s k) (mem k)⟩
   have uniform := homogeneous_from_singletons symm hm s singles
   cases bit : A (s 0) (s 1) with
-  | false => exact independent_four_forbids_pair_traces symm hm hs s
+  | false =>
+    exact independent_four_forbids_pair_traces symm hm hs s
       (fun i j hij => (uniform i j hij).trans bit) pairs
-  | true => exact clique_five_forbids_traces symm hm hs s
+  | true =>
+    exact clique_five_forbids_traces symm hm hs s
       (fun i j hij => (uniform i j hij).trans bit) pairs
 
 end W390FiveTrace

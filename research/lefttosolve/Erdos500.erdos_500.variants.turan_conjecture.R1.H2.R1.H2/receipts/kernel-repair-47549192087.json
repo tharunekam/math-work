@@ -1,0 +1,98 @@
+{
+  "previous_registered_sha256": "8aff46d8c0e7852bb176bfb3776e22f45fed773852b7e4b230ec6bf3a8c74a53",
+  "previous_checked_work": "25c26866239313069de351829f92316bc63b094d",
+  "native_run": 47549192087,
+  "native_job": 145764728565,
+  "repair_archive": 15952651635,
+  "repair_archive_sha256": "e1f05ad0b718fc86ef9181a86db27459a39f8393220e98bb33cbdaf59ac2c13f",
+  "registered_sha256": "91053f8e816bbd9ef6a3663fc486402bf9f6c582c7f31cdf5961ff8f9790928b",
+  "registered_bytes": 194644,
+  "modules": 32,
+  "exact_solution_tail_unchanged": true,
+  "module_git_blobs": {
+    "W390Representatives": {
+      "before": "d790d59316e292581a643ca70afac0728aaa6816",
+      "after": "1f4d9851118b40aacf98ce4d382b874bebf24e7b"
+    },
+    "W390Blocks": {
+      "before": "0aeb2913a4fc190429614e2d3367a9fdf951236f",
+      "after": "23ea65892aa4a387ebbeabe9c4171f5a1025e282"
+    },
+    "W390LabelCounts": {
+      "before": "bb4322d169868052a69bd4d47a4a2181afbc0413",
+      "after": "f05402ebbeda6f2afa9d25e83afacfd4789e33a6"
+    },
+    "W390AggregateError": {
+      "before": "22b8d2d4c728a3893d4b66e937903642072e1712",
+      "after": "83cb1490a92d38b4d0f4582607d0edcf02c7020d"
+    },
+    "W390PackingDensity": {
+      "before": "5a162d4898efe6db086d61abe5f18755fd49e519",
+      "after": "a7bc8d8ded0e58113036f676cf1bbc0e1d562047"
+    },
+    "W390FaceLaw": {
+      "before": "95713db91d553baadd351a1d43bdd604b305086a",
+      "after": "fa2691be6e91eb7440662622ba3c9ceae93c767d"
+    },
+    "W390PullClean": {
+      "before": "d990d18c73a345938b846bba0bd4a5e39bd59d57",
+      "after": "45f64ae173bc942ce923514baf72bbfa170c6800"
+    },
+    "W390LocalStructure": {
+      "before": "6a9c5e365d2db5c61b7cf2b1a462de74fbeb2c56",
+      "after": "f94cc04227e289c507e90eca5bd2f771ed0aa81a"
+    },
+    "W390Landmark": {
+      "before": "b3d99a705b74558e2ed4dd99bdc3a7bbd776300a",
+      "after": "18522494a6b123709d07d2b61ce5c85861d23e04"
+    },
+    "W390ApproximateLinks": {
+      "before": "fc6bd320578ae7083aa4783166359ab8dae9e7c0",
+      "after": "b2bd4aaf067194f430699f70a2c2a1429c70b4b5"
+    }
+  },
+  "prohibited_source_tokens": [],
+  "scope": "Two source assembly methods agree on the complete candidate. The new revision requires a new Lean verdict.",
+  "repair_commit": "6b74c1d5a8ff4de21261cab98f393d08f7f7f090",
+  "final_old_assembly_verification_artifact": {
+    "id": 15953665085,
+    "digest": "sha256:08fadd6a3079303469c629d2d43d244cd33bea9e6c72ab05106936ea8f694936",
+    "name": "w390-repair-4b520e2aacda24ace992901df215d560be8e0337-3-1",
+    "size": 13488
+  },
+  "checked_final_old_work": "4b520e2aacda24ace992901df215d560be8e0337",
+  "registered_module_output": {
+    "W390Packing": "passed",
+    "W390PackingDensity": "W390PackingDensity.lean:56:4: error: Tactic `apply` failed: could not unify the conclusion of `Finset.card_le_card_of_injOn fun a => Fin.cons a ?m.113`\n  @Finset.card (?m.111 0) ?m.105 ≤ Finset.card ?m.106\nwith the goal\n  @Finset.card (Fin N) (uncovered rows d C) ≤ (fiber f).card\n\nNote: The full type of `Finset.card_le_card_of_injOn fun a => Fin.cons a ?m.113` is\n  Set.MapsTo (fun a => Fin.cons a ?m.113) ↑?m.105 ↑?m.106 →\n    Set.InjOn (fun a => Fin.cons a ?m.113) ↑?m.105 → Finset.card ?m.105 ≤ Finset.card ?m.106\n\nN n d t L : ℕ\nrows : Fin N → Finset (Fin n)\nhun : ∀ (C : Finset (Fin N)), C.card ≤ t → L ≤ (uncovered rows d C).card\nG : Finset (Fin (t + 1) → Fin N) := ⋯\nfiber : (Fin t → Fin N) → Finset (Fin (t + 1) → Fin N) := ⋯\nf : Fin t → Fin N\nhf : f ∈ rowSamples rows d t\nC : Finset (Fin N) := ⋯\nhC : C.card ≤ t\n⊢ (uncovered rows d C).card ≤ (fiber f).card\nW390PackingDensity.lean:56:60: error: Application type mismatch: The argument\n  f\nhas type\n  Fin t → Fin N\nbut is expected to have type\n  (i : Fin ?m.110) → ?m.111 i.succ\nin the application\n  Fin.cons a f\nW390PackingDensity.lean:95:13: warning: Variable name `f` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _f\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+    "W390PackingParameters": "waiting for W390PackingDensity.lean",
+    "W390SplitLink": "passed",
+    "W390LinkVC": "passed",
+    "W390PullInjective": "passed",
+    "W390PullClean": "W390PullClean.lean:12:8: warning: automatically included section variable(s) unused in theorem `_private.W390PullClean.0.W390Clone.image_erase_subset`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390PullClean.lean:22:8: warning: automatically included section variable(s) unused in theorem `_private.W390PullClean.0.W390Clone.eq_erase_of_missed`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+    "W390FaceLaw": "W390FaceLaw.lean:16:71: warning: This simp argument is unused:\n  or_left_comm\n\nHint: Omit it from the simp argument list.\n  [apply] simp [or_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nW390FaceLaw.lean:53:4: error: unsolved goals\ncase neg\nV : Type u_1\ninst✝ : DecidableEq V\nG : Finset (Finset V)\nf : Fin 4 → V\nA : Finset (Finset (Fin 4)) := W390Clone.pull f G\nhset : A.hypergraphInduce Finset.univ = {x ∈ faces.toFinset | x ∈ A}\ni j k : Fin 4\nhs : {i, j, k}.card = 3\neq : {i, j, k} ∈ A ↔ {f i, f j, f k} ∈ G\nh : {f i, f j, f k} ∉ G\n⊢ {i, j, k} ∉ A\nW390FaceLaw.lean:53:20: warning: This simp argument is unused:\n  fun hm => h (eq.mp hm)\n\nHint: Omit it from the simp argument list.\n  [apply] simp [bit, h]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "W390LocalStructure": "W390LocalStructure.lean:25:0: warning: automatically included section variable(s) unused in theorem `W390Structure.minority_from_charges`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+    "W390CleanFacts": "passed",
+    "W390PackingBridge": "waiting for W390PackingDensity.lean, W390FaceLaw.lean",
+    "W390TupleCover": "waiting for W390PackingBridge.lean",
+    "W390SingleFour": "passed",
+    "W390PivotCount": "waiting for W390PackingParameters.lean, W390TupleCover.lean",
+    "W390Landmark": "W390Landmark.lean:63:10: warning: Local variable 'zero' resembles constructor 'Nat.zero' - write '.zero' (with a dot) or 'Nat.zero' to use the constructor.\n\nNote: This linter can be disabled with `set_option linter.constructorNameAsVariable false`\nW390Landmark.lean:166:2: error: linarith failed to find a contradiction\nV : Type u_1\ninst✝¹ : DecidableEq V\ninst✝ : Fintype V\nA B : Finset V\nhd : Disjoint A B\ndflt : Bool\nl : ℕ\nu : ℕ := (Finset.univ \\ (A ∪ B)).card\nhn : u + (A.card + B.card) = Fintype.card V\nhb : u ^ (l + 1) + (l + 1) * (A.card + B.card) * u ^ l ≤ Fintype.card V ^ l * Fintype.card V\nhc : (l + 1) * errorSum A B dflt l ≤ (l + 1) * (2 * min A.card B.card * Fintype.card V ^ l + (A.card + B.card) * u ^ l)\na✝ : ((l + 1) * 2 * min A.card B.card + Fintype.card V) * Fintype.card V ^ l < (l + 1) * errorSum A B dflt l\n⊢ False\nfailed\nW390Landmark.lean:245:71: error: unsolved goals\nV : Type u_1\ninst✝¹ : Fintype V\ninst✝ : DecidableEq V\nw : V → V → ℕ\nr k : ℕ\nindicator :\n  ∀ {α : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] (T : Finset α), (∑ x, if x ∈ T then 1 else 0) = T.card\nc : V\nlarge : r < (forceSet w c).card\nsamples : Finset (Fin k → V) := Fintype.piFinset fun x => Finset.univ \\ forceSet w c\ns : Fin k → V\n⊢ (∀ (i : Fin k), w c (s i) = 2) → r < {x | ¬w c x = 2}.card\nW390Landmark.lean:248:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ∑ x, if x ∈ ?T then 1 else 0\nin the target expression\n  (∑ x, if x ∈ samples then 1 else 0) ≤ (Fintype.card V - r) ^ k\n\ncase pos\nV : Type u_1\ninst✝¹ : Fintype V\ninst✝ : DecidableEq V\nw : V → V → ℕ\nr k : ℕ\nindicator :\n  ∀ {α : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] (T : Finset α), (∑ x, if x ∈ T then 1 else 0) = T.card\nc : V\nlarge : r < (forceSet w c).card\nsamples : Finset (Fin k → V) := Fintype.piFinset fun x => Finset.univ \\ forceSet w c\nmem : ∀ (s : Fin k → V), c ∈ missedHigh w r s ↔ s ∈ samples\n⊢ (∑ x, if x ∈ samples then 1 else 0) ≤ (Fintype.card V - r) ^ k\nW390Landmark.lean:256:39: error: Type mismatch\n  Eq.symm (indicator (missedHigh ?m.212 r ?m.215))\nhas type\n  Finset.card.{u_2} (missedHigh ?m.212 r ?m.215) = ∑ x, if x ∈ missedHigh ?m.212 r ?m.215 then 1 else 0\nbut is expected to have type\n  Finset.card.{u_1} (missedHigh w r s) = ∑ c, if c ∈ missedHigh w r s then 1 else 0\nW390Landmark.lean:231:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]\nW390Landmark.lean:246:26: warning: This simp argument is unused:\n  large\n\nHint: Omit it from the simp argument list.\n  [apply] simp [missedHigh, samples, Fintype.mem_piFinset, forceSet]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nW390Landmark.lean:343:39: error: Type mismatch\n  Eq.symm (cnt ?m.109)\nhas type\n  Finset.card.{u_3} ?m.109 = ∑ x, if x ∈ ?m.109 then 1 else 0\nbut is expected to have type\n  Finset.card.{u_1} (F i) = ∑ v, if v ∈ F i then 1 else 0\nW390Landmark.lean:336:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3] but expected [u_1, u_2]\nW390Landmark.lean:352:8: error: (kernel) unknown constant '_private.W390Landmark.0.W390Landmark.sum_fiber_card'\nW390Landmark.lean:394:36: error: unsolved goals\ncase false.false\nV : Type u_1\ninst✝¹ : Fintype V\ninst✝ : DecidableEq V\ncolor : V → Bool\nw : V → V → ℕ\ndflt : Bool\nk l : ℕ\ns : Fin k → V\nt : Fin l → V\nb : Bool := fallback color w dflt s t\nc : V\nhc : c ∈ mistakes color w dflt s t\nhwrong : ¬predict color w dflt s t c = color c\nhf : firstForce (w c) (List.ofFn s) = none\nhneq : ¬b = color c\n⊢ False\n\ncase true.true\nV : Type u_1\ninst✝¹ : Fintype V\ninst✝ : DecidableEq V\ncolor : V → Bool\nw : V → V → ℕ\ndflt : Bool\nk l : ℕ\ns : Fin k → V\nt : Fin l → V\nb : Bool := fallback color w dflt s t\nc : V\nhc : c ∈ mistakes color w dflt s t\nhwrong : ¬predict color w dflt s t c = color c\nhf : firstForce (w c) (List.ofFn s) = none\nhneq : ¬b = color c\n⊢ False\nW390Landmark.lean:432:6: error: Type mismatch: After simplification, term\n  point\n has type\n  @LE.le ℕ Nat.instPreorder.toLE (∑ i, (mistakes color w dflt s i).card)\n    (↑(Fintype.card V ^ l) * (forcedWrong color w s).card +\n      ∑ x,\n        loss (unresolved color w s false).card (unresolved color w s true).card\n          (firstColor (unresolved color w s false) (unresolved color w s true) dflt l x))\nbut is expected to have type\n  @LE.le ℕ instLENat (∑ t, (mistakes color w dflt s t).card)\n    (Fintype.card V ^ l * (forcedWrong color w s).card +\n      ∑ x,\n        loss (unresolved color w s false).card (unresolved color w s true).card\n          (firstColor (unresolved color w s false) (unresolved color w s true) dflt l x))\nW390Landmark.lean:409:8: error: (kernel) unknown constant 'W390Landmark.sum_missedHigh_le'",
+    "W390Quartets": "waiting for W390PivotCount.lean, W390Landmark.lean",
+    "W390AnchorBlocks": "waiting for W390Landmark.lean, W390PackingDensity.lean",
+    "W390Approximation": "waiting for W390Quartets.lean, W390AnchorBlocks.lean",
+    "W390ApproximateLinks": "waiting for W390PivotCount.lean",
+    "W390LandmarkParameters": "waiting for W390ApproximateLinks.lean",
+    "W390Bounded": "waiting for W390Approximation.lean, W390LandmarkParameters.lean",
+    "W390Representatives": "W390Representatives.lean:72:8: warning: automatically included section variable(s) unused in theorem `_private.W390Representatives.0.W390Representatives.allowed_one`:\n  [Fintype I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390Representatives.lean:87:8: warning: automatically included section variable(s) unused in theorem `_private.W390Representatives.0.W390Representatives.allowed_all`:\n  [Fintype I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+    "W390RepresentativeCost": "passed",
+    "W390LabelCounts": "W390LabelCounts.lean:32:0: warning: automatically included section variable(s) unused in theorem `W390Representatives.labelCell_card`:\n  [Fintype I]\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390LabelCounts.lean:65:8: warning: automatically included section variable(s) unused in theorem `_private.W390LabelCounts.0.W390Representatives.mem_pairCover`:\n  [Fintype I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390LabelCounts.lean:71:8: warning: automatically included section variable(s) unused in theorem `_private.W390LabelCounts.0.W390Representatives.pairCover_bound`:\n  [Fintype I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+    "W390AggregateError": "W390AggregateError.lean:75:0: warning: automatically included section variable(s) unused in theorem `W390Representatives.sum_over_labelCells`:\n  [Fintype I]\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390AggregateError.lean:115:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ∑ i, ?f ↑i\nin the target expression\n  ∑ t ∈ labelCell c p, |atTriple signal t - atTriple table p| = ∑ t, |atTriple signal ↑t - atTriple table p|\n\nV : Type u_1\nI : Type u_2\ninst✝³ : Fintype V\ninst✝² : Fintype I\ninst✝¹ : DecidableEq V\ninst✝ : DecidableEq I\nc : V → I\nhpos : ∀ (i : I), 0 < Fintype.card (Fiber c i)\nsignal : V → V → V → ℝ\ntable : I → I → I → ℝ\np : LabelTriple I\na✝ : p ∈ distinctCells I\nw : Cell c p.1 p.2.1 p.2.2 → ℝ := fun t => |signal ↑t.1 ↑t.2.1 ↑t.2.2 - atTriple table p|\npos : 0 < cellPopulation c p.1 p.2.1 p.2.2\nhp : ↑(cellPopulation c p.1 p.2.1 p.2.2) ≠ 0\n⊢ ∑ t ∈ labelCell c p, |atTriple signal t - atTriple table p| = ∑ t, |atTriple signal ↑t - atTriple table p|",
+    "W390OrderedEdits": "waiting for W390AggregateError.lean",
+    "W390Selection": "passed",
+    "W390CleanRepair": "waiting for W390OrderedEdits.lean, W390PivotCount.lean",
+    "W390Blocks": "W390Blocks.lean:36:0: warning: automatically included section variable(s) unused in theorem `W390Blocks.remainder_color_lt`:\n  [Fintype I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390Blocks.lean:97:0: warning: automatically included section variable(s) unused in theorem `W390Blocks.fiber_bounds`:\n  [Fintype I]\n  [DecidableEq I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] [DecidableEq I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390Blocks.lean:125:0: warning: automatically included section variable(s) unused in theorem `W390Blocks.original_color`:\n  [Fintype I]\n  [DecidableEq I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] [DecidableEq I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+    "W390RefinedTable": "waiting for W390OrderedEdits.lean, W390Approximation.lean",
+    "W390RemovalProof": "waiting for W390CleanRepair.lean, W390RefinedTable.lean",
+    "W390Canonical": "waiting for W390Bounded.lean, W390RemovalProof.lean"
+  }
+}

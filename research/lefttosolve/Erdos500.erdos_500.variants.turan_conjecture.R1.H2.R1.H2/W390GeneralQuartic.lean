@@ -9,11 +9,11 @@ namespace W390GeneralQuartic
 open Filter Topology
 
 /-- The edit density and forbidden-set density of the obstruction. -/
-def edit (A B C r : ℝ) : ℝ := 6 * A * r / (B + C*r)^3
+noncomputable def edit (A B C r : ℝ) : ℝ := 6 * A * r / (B + C*r)^3
 
-def bad (B C D r : ℝ) : ℝ := 24 * D * r^4 / (B + C*r)^4
+noncomputable def bad (B C D r : ℝ) : ℝ := 24 * D * r^4 / (B + C*r)^4
 
-private def adjacent (A B C D r : ℝ) : ℝ :=
+private noncomputable def adjacent (A B C D r : ℝ) : ℝ :=
   D * (B + (B+C)*r)^12 / (54 * A^4 * (B+C*r)^4 * (1+r)^8)
 
 private theorem adjacent_zero (A B C D : ℝ) (hA : 0 < A) (hB : 0 < B) :
