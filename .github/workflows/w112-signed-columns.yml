@@ -1,0 +1,155 @@
+name: W112 signed column basis
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths:
+      - .github/workflows/w112-signed-columns.yml
+      - research/math-fleet/workers/w112/SignedColumnBasis.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w112/SignedColumnBasis.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c64b6e141e4e73bdbc760ae10020d764f2b39ed6
+          path: bootstrap
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w35/hosted/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned compiler and cached dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          p="bootstrap/research/math-fleet/workers/w35/hosted/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$p" | sha256sum --check
+          sh "$p" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 lake-manifest.json | sha256sum --check
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+      - name: Compile the exact source and audit every exported theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,shutil,subprocess
+          from pathlib import Path
+          key="research/math-fleet/workers/w112/SignedColumnBasis.lean"
+          def git(where,*args):
+              return subprocess.check_output(["git","-C",where,*args],text=True).strip()
+          data=Path("worker",key).read_bytes();blob=git("worker","rev-parse","HEAD:"+key)
+          assert git("worker","hash-object",key)==blob
+          dest=Path("formal/SignedColumnBasis.lean"); dest.write_bytes(data)
+          Path("formal/.lake/build/lib/lean").mkdir(exist_ok=True,parents=True)
+          declarations=["W112.SignedColumnBasis."+n for n in re.findall(r"(?m)^theorem\s+([A-Za-z_][A-Za-z0-9_']*)",data.decode())]
+          assert declarations and len(set(declarations))==len(declarations)
+          info=dict(source_commit=git("worker","rev-parse","HEAD"),path=key,source_sha256=hashlib.sha256(data).hexdigest(),
+              source_git_blob=blob,formal_commit=git("formal","rev-parse","HEAD"),declarations=declarations,commands=[])
+          def call(label,argv):
+              proc=subprocess.run(argv,cwd="formal",capture_output=True)
+              for channel,b in (("stdout",proc.stdout),("stderr",proc.stderr)):
+                  Path("results",label+"."+channel+".log").write_bytes(b)
+                  print(b.decode(errors="replace"),flush=True)
+              info["commands"].append(dict(argv=argv,exit_code=proc.returncode))
+              return proc.returncode
+          try:
+              rc=call("compile",["lake","env","lean","-DwarningAsError=true","-o",".lake/build/lib/lean/SignedColumnBasis.olean","SignedColumnBasis.lean"])
+              if rc:raise SystemExit(rc)
+              Path("formal/Audit.lean").write_text("import SignedColumnBasis\n"+"".join("#print axioms _root_."+n+"\n" for n in declarations))
+              rc=call("axioms",["lake","env","lean","-DwarningAsError=true","Audit.lean"])
+              if rc:raise SystemExit(rc)
+              logs=Path("results/axioms.stdout.log").read_text()
+              for n in declarations:
+                  pattern=r"'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])"
+                  matches=list(re.finditer(pattern,logs))
+                  assert len(matches)==1 and (not matches[0][1] or {s.strip() for s in matches[0][1].split(",")} <= {"propext","Classical.choice","Quot.sound"})
+              info["accepted"]=True
+          finally:
+              Path("results/receipt.json").write_text(json.dumps(info,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w112-signed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: verify
+    if: always() && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w112'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w112
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w112/signed-column-receipts/
+      - name: Verify and retain the exact receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$RUNNER_TEMP/signed-packet"
+          mkdir "$tmp"
+          export PACKET="$tmp"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,re,subprocess,zipfile
+          dest=Path(os.environ["PACKET"]);run=os.environ["GITHUB_RUN_ID"];attempt=os.environ["GITHUB_RUN_ATTEMPT"]
+          base="repos/tharunekam/math-work/actions/"
+          arts=json.loads(subprocess.check_output(["gh","api",base+"runs/"+run+"/artifacts"]))["artifacts"]
+          a,=[x for x in arts if x["name"]==f"w112-signed-{run}-{attempt}"]
+          assert a["workflow_run"]["head_sha"]==os.environ["GITHUB_SHA"] and a["size_in_bytes"]<32_000_000
+          with (dest/"checker.zip").open("wb") as out:subprocess.run(["gh","api",base+f"artifacts/{a['id']}/zip"],stdout=out,check=True)
+          raw=(dest/"checker.zip").read_bytes();hash_=hashlib.sha256(raw).hexdigest()
+          assert len(raw)==a["size_in_bytes"] and "sha256:"+hash_==a["digest"]
+          allowed={"receipt.json","lean-version.txt","cache.log","compile.stdout.log","compile.stderr.log","axioms.stdout.log","axioms.stderr.log"}
+          with zipfile.ZipFile(dest/"checker.zip") as z:
+              assert set(z.namelist())<=allowed and len(z.namelist())==len(set(z.namelist())) and sum(i.file_size for i in z.infolist())<100_000_000
+              for name in z.namelist():
+                  data=z.read(name)
+                  assert not re.search(rb"gh[pousr]_[A-Za-z0-9_]{26,}|github_pat_[A-Za-z0-9_]{22,}|-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----", data)
+                  if name!="cache.log":(dest/name).write_bytes(data)
+          (dest/"artifact.json").write_text(json.dumps(dict(artifact_id=a["id"],sha256=hash_,bytes=len(raw),run_id=run,attempt=attempt,head_sha=os.environ["GITHUB_SHA"]),indent=2)+"\n")
+          PY
+          branch=research/math-fleet/w112
+          dest="research/math-fleet/workers/w112/signed-column-receipts/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in $(seq 1 12); do
+            git fetch --no-tags --depth=1 origin "refs/heads/$branch"
+            git reset --hard FETCH_HEAD
+            if test -d "$dest"; then diff -qr -- "$tmp" "$dest"; exit 0; fi
+            mkdir -p "$(dirname "$dest")"
+            cp -a "$tmp" "$dest"
+            git add -f -- "$dest"
+            git commit -m "MO364725: retain signed-column proof check $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
