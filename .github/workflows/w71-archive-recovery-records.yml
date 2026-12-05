@@ -25,7 +25,7 @@ jobs:
           import hashlib,io,json,pathlib,subprocess,zipfile
           root=pathlib.Path("research/math-fleet/workers/w71/checker/recovery/20261205-w43-audits")
           root.mkdir(parents=True,exist_ok=True)
-          records={"broad":[47485513793,15918504479,"0c604c5ea71b0b122a286c00ab816ce9364de9653c0200850964da07bdefde22"],"historical":[47486952267,15917689954,"f7faa9fb1178794f1798f9bef3e0ebdfff8d3166a6bd9afb848a657fac99bdb9"],"previous":[47486952267,15918985949,"993df6c0b5052bc13e51ec32ff1e3be71f775bc384c6523228b16b3aa2229af1"],"broad-direct":[47486952267,15918787923,"f1d1cf7c3c4e29cf7a41776835490217f9edbf25fd0ed8fda09c30e5571efaa1"],"endpoint-site":[47487308998,15919255278,"fe2ccb261da708c40cb85e75ba056761106fd72875f2c5058791be6a312ae44e"],"endpoint-trees":[47487308998,15919650277,"842c5dc483b3fc46445116ba3129075beee71034d604805cb192dec72fe92457"]}
+          records={"endpoint-prerequisites":[47487465656,15919392131,"3222caa71fefc85840e75cb307d6a6478ab9e3399af467f1089a86b852dd51b6"]}
           manifest={}
           for label,(run,artifact,digest) in records.items():
            folder=root/label;folder.mkdir(exist_ok=True)
@@ -46,8 +46,8 @@ jobs:
             manifest[label]={"run":run,"artifact":artifact,"sha256":digest,"bytes":len(data),"members":files}
            except Exception as exc:
             manifest[label]={"run":run,"artifact":artifact,"error":repr(exc)}
-          (root/"archive.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
-          assert manifest["endpoint-site"].get("members") and manifest["endpoint-trees"].get("members")
+          (root/"prerequisite-archive.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
+          assert manifest["endpoint-prerequisites"].get("members")
           PY
       - name: Save authenticated results under the owning worker
         run: |
@@ -56,5 +56,5 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add -- 'research/math-fleet/workers/w71/checker/recovery/20261205-w43-audits'
           git diff --cached --quiet && exit 0
-          git commit -m 'W43 recovery: archive original signed-filing, fork-tree and historical verdict records'
+          git commit -m 'W43 recovery: preserve the original canonical prerequisites and exact reduction inventory capture'
           git push origin HEAD:refs/heads/research/math-fleet/w71
