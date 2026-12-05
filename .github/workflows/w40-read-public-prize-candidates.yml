@@ -1,0 +1,26 @@
+name: Read public prize candidates against existing fleet ownership
+on:
+  push:
+    branches: [research/math-fleet-aux/w40-live-mask-20261205]
+    paths:
+      - .github/workflows/w40-read-public-prize-candidates.yml
+      - research/math-fleet/discovery/direct-prizes-20261205/read_public.py
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/discovery/direct-prizes-20261205
+      - name: Read public problem status, both ownership tables and git branch states
+        run: python3 evidence/research/math-fleet/discovery/direct-prizes-20261205/read_public.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unclaimed-direct-prize-discovery
+          path: prize-review.json
+          retention-days: 15
