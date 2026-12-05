@@ -96,14 +96,14 @@ jobs:
           tar -xJf "$RUNNER_TEMP/four69.tar.xz"
           cp "$code"/lower138/propositional/Affine138.lean .
           cp "$code"/lower138/overlap/{Orientation139,Parity139}.lean .
-          cp "$code"/lower69/parity24/{Gate24,Known24,ParityBound,Parity24,Canonical24FromEven}.lean .
+          cp "$code"/lower69/parity24/{Gate24,Known24,ParityBound,Parity24,Canonical24FromEven,End37,EndSplit139}.lean .
           numerical="$code/lower69/parity24"
           python3 -I "$numerical/cnf.py" known
           cat "$numerical"/exact-native-tape/part-* | xz -dc > trace.lrat
           python3 -I "$numerical/input_types.py" input.cnf trace.lrat .
           python3 -I "$numerical/source_prefix.py" input.cnf . .
           mkdir -p "$root/results/inputs"
-          for m in Affine138 Orientation139 Parity139 Gate24 Known24 ParityBound Parity24 H4Boundary139 Canonical24FromEven; do
+          for m in Affine138 Orientation139 Parity139 Gate24 Known24 ParityBound Parity24 H4Boundary139 Canonical24FromEven End37 EndSplit139; do
             /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" 2>&1 | tee "$root/results/$m.log"
             if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log"; then exit 1; fi
             sha256sum "$m.lean" "$m.olean" >> "$root/results/module-checksums.txt"
