@@ -1,0 +1,73 @@
+name: W100 compact signed Dirichlet proof
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-midpoint-compact-dirichlet.yml'
+      - 'research/math-fleet/workers/w100/midpoint-packaging/compact-f7/compact_dirichlet.cjs'
+permissions:
+  contents: read
+jobs:
+  compact:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    env:
+      WORKER: research/math-fleet/workers/w100
+      LEAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/
+            /research/math-fleet/workers/w100/midpoint-kernel/signed-dirichlet/FullSignedDirichlet.lean
+            /research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - name: Compile the three signed Dirichlet identities and reimport them
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p check
+          node "$WORKER/midpoint-packaging/compact-f7/compact_dirichlet.cjs" \
+            "$WORKER/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean" check/revised.lean \
+            "$WORKER/midpoint-kernel/signed-dirichlet/FullSignedDirichlet.lean" check/CompactDirichletCheck.lean >check/size.json
+          cat check/size.json
+          installer=research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$LEAN_TOOLCHAIN"
+          cd check
+          export LEAN_PATH="$PWD"
+          lean "+$LEAN_TOOLCHAIN" --version | tee version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 version.txt
+          lean "+$LEAN_TOOLCHAIN" -j1 --json -o CompactDirichletCheck.olean CompactDirichletCheck.lean >compile.jsonl
+          test ! -s compile.jsonl
+          python3 - <<'PY'
+          from pathlib import Path
+          roots = ['positiveBoundary','negativeBoundary','sixthCoefficient']
+          ns = 'EuclideanMidpointRigidity.Jet.DirichletTables.'
+          Path('Audit.lean').write_text('import CompactDirichletCheck\n'+''.join('#print axioms '+ns+n+'\n' for n in roots))
+          PY
+          lean "+$LEAN_TOOLCHAIN" -j1 --json Audit.lean >axioms.jsonl
+          python3 - <<'PY'
+          import json
+          records=[json.loads(x) for x in open('axioms.jsonl') if x.strip()]
+          assert len(records)==3
+          for r in records:
+              data=' '.join(r['data'].split())
+              assert r['severity']=='information' and 'depends on axioms: [' in data
+              assert set(data.rsplit('[',1)[1].rstrip(']').split(', ')) <= {'propext','Classical.choice','Quot.sound'}
+              print(data)
+          PY
+          sha256sum revised.lean CompactDirichletCheck.lean CompactDirichletCheck.olean >fingerprints.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compact-dirichlet-check
+          path: |
+            check/*.json*
+            check/*.txt
+            check/CompactDirichletCheck.lean
