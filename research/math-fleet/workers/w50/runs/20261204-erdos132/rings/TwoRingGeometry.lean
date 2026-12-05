@@ -63,7 +63,7 @@ theorem multiplicity_on_circle (A : Finset Plane) (o : Plane) (R d : ℝ)
     exact (mem_filter.mp (Erdos132.SeparatedCircles.short_rare A d degree seen)).2.2
   · have empty : (A.offDiag.filter (fun p => dist p.1 p.2 = d)).card = 0 := by
       by_contra! pos
-      obtain ⟨p,h⟩ := card_pos.mp pos
+      obtain ⟨p,h⟩ := card_pos.mp (Nat.pos_of_ne_zero pos)
       obtain ⟨off,len⟩ := mem_filter.mp h
       exact seen (mem_image.mpr ⟨p,off,len⟩)
     change (A.offDiag.filter (fun p => dist p.1 p.2 = d)).card/2 ≤ A.card
