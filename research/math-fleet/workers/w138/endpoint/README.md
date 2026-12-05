@@ -8,7 +8,7 @@ Each old true four-chain beginning at (i,j) forces U(i,j) false. Each old false 
 
 Any joined pair involving the missing minimum must start at 0. For a fixed other endpoint h, old signs g(x,y,h)=true and g(u,v,h)=false yield the implication U(x,y) → U(u,v), since otherwise the two four-chains join. When g(u,v,w)=g(v,w,h)=false, every x<h yields U(x,h) → U(u,v), since otherwise a true three-chain and false five-chain join. These implications, the packet implications, and the two kinds of unit constraints encode every new violation. If the positive false-five hypothesis persists in the old model, any extension of these constraints satisfies that positive hypothesis too.
 
-Thus an endpoint sign assignment exists exactly when the forward closure of the forced true pairs misses the forced false pairs. A shortest path gives a concrete impossibility witness. The attached three 455-bit orientations are independently checked by `node check-witnesses.mjs`. They include a left-deletion example needing a packet followed by a joined-four implication, with no packet-only contradiction, and a right-deletion example needing a joined-four implication. No assumptions about distinct interiors enter the check.
+Thus an endpoint sign assignment exists exactly when the forward closure of the forced true pairs misses the forced false pairs. A shortest path gives a concrete impossibility witness. The attached five 455-bit orientations are independently checked by `node check-witnesses.mjs`. They include a left-deletion example needing a packet followed by a joined-four implication, with no packet-only contradiction, and a right-deletion example needing a joined-four implication. No assumptions about distinct interiors enter the check.
 
 ## Numerical bounds and verification status
 
@@ -16,6 +16,26 @@ Enumeration projected old colorings to *only* the pair of forced-true and forced
 
 At least 128 distinct such projections were found for each endpoint after 40.6472 and 43.3541 seconds respectively. These are lower bounds. The first 128 on each side all have a direct unit clash. The attached model series separately exhibits disjoint unit masks. Distinct syntactic constraints may imply the same unsatisfiable Boolean function. This enumeration is no count of equivalence classes of Boolean functions.
 
-A bounded reachability SAT encoding introduced marker levels 0, 1 and 2 and a pair of auxiliary markers at each common upper endpoint h for the joined-four and joined-three/five edges. A valid coloring avoiding the first two levels of conflict would yield a model by labeling each level with its actual reachable pairs. Conversely a choice of marker sets satisfying the forward clauses contains that closure. Both endpoint instances with an old positive false five were UNSAT at depth 2 (7.6754 and 8.1495 seconds). At depth 1 both were SAT and the resulting orientations were independently checked to have shortest path 2. Forbidding every old false five in the other old constraints was itself UNSAT on both sides (0.165 and 0.309 seconds). These upper bound observations are currently recorded as external solver results. The closure upper bound has not been compiled into a Lean proof. Raw traces for independent proof replay are being collected separately.
+A bounded reachability SAT encoding introduced marker levels 0, 1 and 2 and a pair of auxiliary markers at each common upper endpoint h for the joined-four and joined-three/five edges. A valid coloring avoiding the first two levels of conflict would yield a model by labeling each level with its actual reachable pairs. Conversely a choice of marker sets satisfying the forward clauses contains that closure. Both endpoint instances with an old positive false five were UNSAT at depth 2 (7.6754 and 8.1495 seconds). At depth 1 both were SAT and the resulting orientations were independently checked to have shortest path 2. Forbidding every old false five in the other old constraints was itself UNSAT on both sides (0.165 and 0.309 seconds). The unconditional depth-two verification below also proves the existence of an old false five. Without a forced true unit its level-zero marker set could be empty and no conflict would occur. This implication covers the original problem even when its chosen positive witness includes the missing endpoint.
+
+## Independently replayed unconditional upper bound
+
+The compact encoding has 1,355 variables and 38,416 input clauses on each side. It omits the positive-old-five assumption. A true four-arm forces a terminal marker and a false five-arm forces an initial marker. Each packet edge and joined edge propagates reachability to the next layer, with the two types of joined implications factored via markers for each h. A terminal marker is incompatible with the corresponding layer-two marker. Actual reachable sets supply assignments whenever the shortest conflicting path is longer than two, so the one-way clauses suffice.
+
+Both generated CNFs have a positive LRAT derivation of the empty clause. The independent Python verifier starts with the negation of each needed learned clause and follows its ordered references by unit propagation until an actual conflict. It checks literal assignments, presence and ordering of hints, and verifies the transitive dependency cone of the final empty clause. The left derivation uses 10,124 learned clauses and 314,977 hints. The right uses 11,984 and 384,854. Both compressed traces and uncompressed SHA-256 receipts accompany this document. The finite certificates have been replayed externally. The canonical 16-point theorem remains subject to the separate Lean workflow.
+
+Reproduce in this directory with Node, Python and gzip.
+
+```sh
+for endpoint in 0 15
+do
+  node formula.mjs "$endpoint" 2 distance "compact-$endpoint.cnf"
+  gzip -dc "compact-$endpoint.lrat.gz" > "compact-$endpoint.lrat"
+  python3 check_positive_lrat.py "compact-$endpoint"
+done
+node check-witnesses.mjs
+```
+
+Two depth-one SAT witnesses, one at each endpoint, make the bound sharp. The five stored witnesses also exhibit both joined edge types. The compressed proof traces occupy 823,878 and 1,000,319 bytes. Each is larger than the current direct 16-point candidate.
 
 The original direct canonical H1 and all proposed parent/child check statuses are tracked separately. This packet has no effect on upstream claims or submission status.
