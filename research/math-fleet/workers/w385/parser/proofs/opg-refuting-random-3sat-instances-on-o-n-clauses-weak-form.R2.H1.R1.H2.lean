@@ -214,49 +214,87 @@ def cfg (label : Option Label) (xs ys : List Bool) (k : ℕ) : machine.Cfg :=
 
 def remember (emit b : Bool) (ys : List Bool) := if emit then b :: ys else ys
 
+private theorem eq_cfg (a b : machine.Cfg) (l : a.l = b.l) (v : a.var = b.var)
+    (w : a.stk = b.stk) : a = b := by
+  cases a with | mk al av aw =>
+    cases b with | mk bl bv bw =>
+      cases l
+      cases v
+      cases w
+      rfl
+
 theorem perform_step (a : Action) (b : Bool) (s : Option Bool)
     (xs ys : List Bool) (k : ℕ) :
     TM2.stepAux (perform a b) s (stacks xs ys (List.replicate k true)) =
       cfg (some (.reading a.next)) xs (remember a.emit b ys) (nextCount a.count k) := by
-  rcases a with ⟨ph, e, op⟩
+  rcases a with ⟨ph,e,op⟩
   cases e <;> cases op <;> cases k <;>
-    simp [perform, jump, TM2.stepAux, cfg, remember, nextCount, List.replicate_succ]
+    simp [perform, jump, TM2.stepAux, cfg, remember, nextCount, List.replicate_succ] <;> rfl
 
 theorem inspect_step (ph : Phase) (b : Bool) (s : Option Bool) (xs ys : List Bool) (k : ℕ) :
     let a := transition ph (present k) b
     TM2.stepAux (inspectBudget ph b) s (stacks xs ys (List.replicate k true)) =
       cfg (some (.reading a.next)) xs (remember a.emit b ys) (nextCount a.count k) := by
-  have hp : ((List.replicate k true).head?).isSome = present k := by
-    cases k <;> simp [present, List.replicate_succ]
-  cases h : present k <;> simp [inspectBudget, TM2.stepAux, hp, h, perform_step]
+  cases k with
+  | zero => exact perform_step (transition ph false b) b none xs ys 0
+  | succ k => exact perform_step (transition ph true b) b (some true) xs ys (k+1)
 
 theorem reading_step (ph : Phase) (k : ℕ) (b : Bool) (xs ys : List Bool) :
     let a := transition ph (present k) b
     machine.step (cfg (some (.reading ph)) (b::xs) ys k) =
       some (cfg (some (.reading a.next)) xs (remember a.emit b ys) (nextCount a.count k)) := by
-  change some (TM2.stepAux (code (.reading ph)) none (stacks (b::xs) ys (List.replicate k true))) = _
-  cases b <;> simp [code, TM2.stepAux, inspect_step]
+  cases b with
+  | false =>
+      change some (TM2.stepAux (inspectBudget ph false) (some false)
+        (Function.update (stacks (false::xs) ys (List.replicate k true)) .input xs)) = _
+      rw [update_input]
+      exact congrArg some (inspect_step ph false (some false) xs ys k)
+  | true =>
+      change some (TM2.stepAux (inspectBudget ph true) (some true)
+        (Function.update (stacks (true::xs) ys (List.replicate k true)) .input xs)) = _
+      rw [update_input]
+      exact congrArg some (inspect_step ph true (some true) xs ys k)
 
 theorem end_reading (ph : Phase) (ys : List Bool) (k : ℕ) :
     machine.step (cfg (some (.reading ph)) [] ys k) = some (cfg (some .clearing) [] ys k) := by
-  simp [FinTM2.step, TM2.step, cfg, machine, code, TM2.stepAux, jump]
+  apply congrArg some
+  apply eq_cfg
+  · rfl
+  · rfl
+  · funext i; cases i <;> rfl
 
 theorem clear_succ (ys : List Bool) (k : ℕ) :
     machine.step (cfg (some .clearing) [] ys (k+1)) = some (cfg (some .clearing) [] ys k) := by
-  simp [FinTM2.step, TM2.step, cfg, machine, code, TM2.stepAux, jump, List.replicate_succ]
+  apply congrArg some
+  apply eq_cfg
+  · rfl
+  · rfl
+  · funext i; cases i <;> rfl
 
 theorem clear_zero (ys : List Bool) :
     machine.step (cfg (some .clearing) [] ys 0) = some (cfg (some .reversing) [] ys 0) := by
-  simp [FinTM2.step, TM2.step, cfg, machine, code, TM2.stepAux, jump]
+  apply congrArg some
+  apply eq_cfg
+  · rfl
+  · rfl
+  · funext i; cases i <;> rfl
 
 theorem reverse_cons (b : Bool) (xs ys : List Bool) :
     machine.step (cfg (some .reversing) xs (b::ys) 0) =
       some (cfg (some .reversing) (b::xs) ys 0) := by
-  simp [FinTM2.step, TM2.step, cfg, machine, code, TM2.stepAux, jump]
+  apply congrArg some
+  apply eq_cfg
+  · rfl
+  · rfl
+  · funext i; cases i <;> rfl
 
 theorem reverse_empty (xs : List Bool) :
     machine.step (cfg (some .reversing) xs [] 0) = some (cfg none xs [] 0) := by
-  simp [FinTM2.step, TM2.step, cfg, machine, code, TM2.stepAux]
+  apply congrArg some
+  apply eq_cfg
+  · rfl
+  · rfl
+  · funext i; cases i <;> rfl
 
 def run (a b : machine.Cfg) (m : ℕ) : Prop :=
   (fun s : Option machine.Cfg => s.bind machine.step)^[m] (some a) = some b
@@ -318,20 +356,15 @@ theorem reading_run (ph : Phase) (xs ys : List Bool) (k : ℕ) :
       rw [← outs]
       exact step
 
-private theorem cfg_ext {a b : machine.Cfg} (labels : a.l = b.l)
-    (states : a.var = b.var) (tapes : a.stk = b.stk) : a = b := by
-  cases a
-  cases b
-  simp_all
-
 theorem init_as_cfg (xs : List Bool) :
     initList machine xs = cfg (some (.reading .unary)) xs [] 0 := by
-  apply cfg_ext rfl rfl
+  refine eq_cfg (a := initList machine xs)
+    (b := cfg (some (.reading .unary)) xs [] 0) rfl rfl ?_
   funext i
   cases i <;> rfl
 
 theorem halt_as_cfg (xs : List Bool) : haltList machine xs = cfg none xs [] 0 := by
-  apply cfg_ext rfl rfl
+  refine eq_cfg (a := haltList machine xs) (b := cfg none xs [] 0) rfl rfl ?_
   funext i
   cases i <;> rfl
 
@@ -344,13 +377,18 @@ theorem polytime : Nonempty (TM2ComputableInPolyTime (id : List Bool → List Bo
   have hm := execution.choose_spec.1
   have hr := execution.choose_spec.2
   change TM2OutputsInTime machine (xs.map id) (some ((parse xs).map id)) ((3*X+3 : Polynomial ℕ).eval xs.length)
-  rw [List.map_id, List.map_id]
-  refine ⟨⟨m, ?_⟩, ?_⟩
-  · change (fun c : Option machine.Cfg => c.bind machine.step)^[m] (some (initList machine xs)) =
-        some (haltList machine (parse xs))
-    rw [init_as_cfg, halt_as_cfg]
-    simpa [parse, run] using hr
-  · simpa using hm
+  have transport (u v : List Bool) (hu : u = xs) (hv : v = parse xs) :
+      TM2OutputsInTime machine u (some v) ((3*X+3 : Polynomial ℕ).eval xs.length) := by
+    subst u
+    subst v
+    refine ⟨⟨m, ?_⟩, ?_⟩
+    · change (fun c : Option machine.Cfg => c.bind machine.step)^[m] (some (initList machine xs)) =
+          some (haltList machine (parse xs))
+      rw [init_as_cfg, halt_as_cfg]
+      simpa [parse, run] using hr
+    · simpa using hm
+  exact transport (xs.map (id : Bool → Bool)) ((parse xs).map (id : Bool → Bool))
+    (List.map_id _) (List.map_id _)
 
 end ClausePrefix
 
