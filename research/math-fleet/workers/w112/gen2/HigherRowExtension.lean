@@ -14,10 +14,10 @@ theorem from_rows {R C H : Type*} [Fintype R] [Fintype C] [Fintype H]
     [Fintype {t : C // t ∉ Set.range k}]
     (E : Matrix C {t : C // t ∉ Set.range k} ℤ)
     (exactness : ∀ v : C → ℤ, A.mulVec v = 0 ↔ ∃ z, D.mulVec z = v)
-    (section_on : ∀ f : {t : C // t ∉ Set.range k} → ℤ, ∀ i, E.mulVec f i.val = f i)
+    (section_on : ∀ f : {t : C // t ∉ Set.range k} → ℤ, ∀ i : {t : C // t ∉ Set.range k}, E.mulVec f i.val = f i)
     (reconstruct : ∀ z : H → ℤ, E.mulVec (fun i => D.mulVec z i.val) = D.mulVec z)
     (independent : ∀ f : {t : C // t ∉ Set.range k} → ℤ,
-      ∃ d : ℤ, d ≠ 0 ∧ ∃ z : H → ℤ, ∀ i, D.mulVec z i.val = d * f i) :
+      ∃ d : ℤ, d ≠ 0 ∧ ∃ z : H → ℤ, ∀ i : {t : C // t ∉ Set.range k}, D.mulVec z i.val = d * f i) :
     PrescribesOmitted D k := by
   intro f
   obtain ⟨w,hw⟩ := W112.IntegralRowReconstruction.prescribe A D Subtype.val E
@@ -30,11 +30,11 @@ theorem extension_of_row_reconstruction {m n p : ℕ} {X : Family m} (dim : m=n+
     (k : Ridge a p ↪ Chamber (fullDual X) p)
     [Fintype {t : Chamber (fullDual X) p // t ∉ Set.range k}]
     (E : Matrix (Chamber (fullDual X) p) {t // t ∉ Set.range k} ℤ)
-    (section_on : ∀ f : {t // t ∉ Set.range k} → ℤ, ∀ i, E.mulVec f i.val = f i)
+    (section_on : ∀ f : {t // t ∉ Set.range k} → ℤ, ∀ i : {t : Chamber (fullDual X) p // t ∉ Set.range k}, E.mulVec f i.val = f i)
     (reconstruct : ∀ z, E.mulVec (fun i => (nextMatrix (fullDual X) p).mulVec z i.val) =
       (nextMatrix (fullDual X) p).mulVec z)
     (independent : ∀ f : {t // t ∉ Set.range k} → ℤ, ∃ d : ℤ, d ≠ 0 ∧ ∃ z,
-      ∀ i, (nextMatrix (fullDual X) p).mulVec z i.val = d * f i) :
+      ∀ i : {t : Chamber (fullDual X) p // t ∉ Set.range k}, (nextMatrix (fullDual X) p).mulVec z i.val = d * f i) :
     ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
       ∀ s : Face m, s.card=n → s ∈ Y := by
   apply (extension_iff_omitted dim hn a cx dx vx ax).mpr
