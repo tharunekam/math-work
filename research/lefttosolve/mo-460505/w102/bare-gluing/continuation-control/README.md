@@ -23,9 +23,9 @@ Scientific search can run for another bounded four waves. A later request must n
 
 ## Resume the constructive sample-323 prefix
 
-The focused branch fixes first host 3 and second host 1392. The complete third-orbit prefix through case 1177 is pinned at `b5d4bba6c0e30ff8d0e64307594ac2f4262e89a7`. Third-host case 1177 has an exhausted fourth orbit and is excluded. The full 1,964-candidate replay and both additional geometric certificates are available at `ef7dab170a476ed5ec02f0320cb946540b04cdc8`. Earlier third case 135 remains open following a resource-limited geometry check.
+The focused branch fixes first host 3 and second host 1392. The complete third-orbit prefix through case 1177 is pinned at `b5d4bba6c0e30ff8d0e64307594ac2f4262e89a7`. Third-host case 1177 has an exhausted fourth orbit and is excluded. The full 1,964-candidate replay and both additional geometric certificates are available at `ef7dab170a476ed5ec02f0320cb946540b04cdc8`. Third case 135 was subsequently excluded by checking all 2,244 compulsory fourth placements and replaying the oversized triangle of its only canonical survivor. The full fourth-orbit evidence is present at `5b807890c3518d4c7ca3b6a7eeedb54871950c25`.
 
-The first resumed interval covers third cases 1178–1241. Case 1178 is its sole surviving candidate and reaches 972 independently reconstructed plane cosets. Its exact coordinates and all 64 outcomes are pinned at `5e36cf885c7d8d38dbf6079b5393b89c76adbc41`. Every later operation can start from these receipts.
+The first resumed interval covers third cases 1178–1241. Case 1178 was its only candidate to pass the initial screens and reached 972 independently reconstructed plane cosets. Its exact coordinates and all 64 outcomes are pinned at `5e36cf885c7d8d38dbf6079b5393b89c76adbc41`. Its complete 1,964-placement fourth orbit subsequently excluded it. The fully resolved contiguous range 1–1241 is pinned at `2f63e372857b6a421ff9abd78dd395143b0024de`. Later operations can start from saved signed ranges.
 
 ```sh
 w=research/lefttosolve/mo-460505/w102
@@ -34,10 +34,10 @@ front="$w/bare-gluing/deeper/positive-323/case-1392"
 python3 "$control/focus-frontier.py" --checkpoint-directory "$front/third-slices" --reservation-directory "$control/reservations/positive"
 ```
 
-The command identifies the next free inclusive range, any isolated deferred cases, checked third-host survivors and any currently reserved fourth-orbit range. Use the latest W102 head and reserve the exact emitted range before starting. A new worker can add a distinct signed range under `reservations/positive/<owner>.json` without disturbing an existing fourth-orbit worker. For the currently recorded 64-case receipt, the next new interval is 1242–1305. Substitute the actual new endpoints after later receipts.
+The command identifies the next free inclusive range, any isolated deferred cases, checked third-host survivors and any currently reserved fourth-orbit range. Use the latest W102 head and reserve the exact emitted range before starting. A new worker can add a distinct signed range under `reservations/positive/<owner>.json` without disturbing an existing fourth-orbit worker. The first block after that resolved prefix was 1242–1305. Always use the current unreserved endpoints reported by the command.
 
 ```sh
 python3 "$control/focus-slice.py" --canonical "$w/constructions" --geometry "$w/bare-gluing/deeper" --transcript "$front/third-orbit-through-1177.json" --first "$first" --last "$last" --output "$front/third-slices/$(printf 'cases-%05d-%05d.json' "$first" "$last")"
 ```
 
-The focused solver verifies that its source inputs match the pinned hashes and compiles the canonical C++ checker. It refuses an interval overlapping earlier saved work. Run case 135 alone when specifically revisiting its deferred geometry. Commit a new case receipt to W102 and release its reservation with the result. A positive fourth-host candidate still requires continuation and full ambient-model verification.
+The focused solver verifies that its source inputs match the pinned hashes and compiles the canonical C++ checker. It refuses an interval overlapping earlier saved work. Case 135 has complete downstream exclusion evidence and does not require further work. Commit a new case receipt to W102 and release its reservation with the result. A positive fourth-host candidate still requires continuation and full ambient-model verification.
