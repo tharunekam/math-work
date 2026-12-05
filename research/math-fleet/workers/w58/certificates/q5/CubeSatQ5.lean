@@ -1,25 +1,18 @@
 import CubeSatQ4
-import Std.Tactic.BVDecide.LRAT.Parser
+import CubeSatQ5Trace
 
 /-! Exact fixed-empty optimum in the five-cube. `prepare_q5_lrat.py stage`
-expands the checked XZ archive beside this source. The parser is pure. The
-kernel checks the resulting LRAT actions against the cube CNF and its
-satisfying-extension theorem from `CubeSatQ4`. -/
+expands the replayed certificate into the literal action arrays in `CubeSatQ5Trace`.
+The kernel checks those actions against the numerical CNF using the
+RUP soundness theorem in `CubeSatQ4`. -/
 namespace MathFleet.W58.CubeSat
 open Std.Tactic.BVDecide
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-private def q5Trace : String := include_str "q5_empty56.lrat"
-
-private def proofQ5 : Array LRAT.IntAction :=
-  match LRAT.parseLRATProof q5Trace.toUTF8 with
-  | .ok actions => actions
-  | .error _ => #[]
-
 theorem impossible_56 : (cnf 5 56).Unsat :=
-  LRAT.check_sound proofQ5 (cnf 5 56) (by decide +kernel)
+  KernelRup.sound proofQ5 (cnf 5 56) (by decide +kernel)
 
 theorem q5_fixed_empty_upper (missing : Nat → Bool) (hs : SquareFree 5 missing)
     (he : OriginEmpty 5 missing) : 80 - prefixCount missing 80 ≤ 55 := by

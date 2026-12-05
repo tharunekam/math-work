@@ -92,9 +92,46 @@ def verify(payload, clauses):
     return plain, receipt
 
 
+def write_lean_trace(path, plain):
+    """Emit standard-library action literals with a bounded size per declaration."""
+    block_names = []
+    pending = []
+    with path.open('w', encoding='utf-8', newline='\n') as output:
+        output.write('import Std.Tactic.BVDecide.LRAT.Actions\n\n'
+                     'namespace MathFleet.W58.CubeSat\nopen Std.Tactic.BVDecide\n'
+                     'set_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\n')
+
+        def flush():
+            name = f'q5Block{len(block_names)}'
+            block_names.append(name)
+            output.write(f'private def {name} : Array LRAT.IntAction := #[\n  ')
+            output.write(',\n  '.join(pending))
+            output.write(']\n\n')
+            pending.clear()
+
+        for line in BytesIO(plain):
+            words = line.decode('ascii').split()
+            cut = words.index('0')
+            literals, hints = words[1:cut], words[cut+1:-1]
+            hint_array = '#[' + ','.join(hints) + ']'
+            if literals:
+                literal_array = '#[' + ','.join(literals) + ']'
+                action = f'.addRup {words[0]} {literal_array} {hint_array}'
+            else:
+                action = f'.addEmpty {words[0]} {hint_array}'
+            pending.append(action)
+            if len(pending) == 32:
+                flush()
+        if pending:
+            flush()
+        output.write('def proofQ5 : Array LRAT.IntAction := #[' +
+                     ','.join(block_names) + '].flatten\n\nend MathFleet.W58.CubeSat\n')
+
+
 def stage_into(directory, plain):
     directory.mkdir(parents=True, exist_ok=True)
     (directory / PLAIN).write_bytes(plain)
+    write_lean_trace(directory / 'CubeSatQ5Trace.lean', plain)
     for name in ['CubeSatQ4.lean', 'CubeSatQ5.lean']:
         shutil.copyfile(HERE / name, directory / name)
 
@@ -109,7 +146,7 @@ def lean_inside_lake(directory):
     env = os.environ.copy()
     paths = [str(Path(p).resolve()) for p in env.get('LEAN_PATH', '').split(os.pathsep)]
     env['LEAN_PATH'] = os.pathsep.join([str(directory.resolve()), *paths])
-    for name in ['CubeSatQ4', 'CubeSatQ5']:
+    for name in ['CubeSatQ4', 'CubeSatQ5Trace', 'CubeSatQ5']:
         command = [lean, '-DwarningAsError=true', '-o', name+'.olean', name+'.lean']
         print(f'cwd={directory} command={command!r}', flush=True)
         subprocess.run(command, cwd=directory, env=env, check=True)

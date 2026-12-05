@@ -71,11 +71,11 @@ theorem rule_holds (n target : Nat) (missing : Nat → Bool)
       have hm : e ∈ face n 0 1 0 := by simpa [Rule.legalAt] using hr
       simp [Rule.clause, Slot.value, he e hm]
   | newMissing i =>
-      cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h] <;> omega
+      cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h]
   | carry i t =>
       cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h] <;> omega
   | increment i t =>
-      cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h] <;> omega
+      cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h]
   | limit => simp [Rule.clause, Slot.value] <;> omega
 
 /-- The prefix slots of length `i` follow the slots of all smaller lengths. -/
@@ -123,7 +123,8 @@ theorem satisfying_extension (n target : Nat) (missing : Nat → Bool)
     (hok : layoutOK n target = true) : ∃ v, (cnf n target).eval v = true := by
   let v : Nat → Bool := fun i => (((slots n target)[i]?).getD (.edge 0)).value missing
   refine ⟨v, ?_⟩
-  apply Array.all_eq_true_iff_forall_mem.mpr
+  apply (Array.all_eq_true_iff_forall_mem (xs := (cnf n target).clauses)
+    (p := fun c : CNF.Clause Nat => CNF.Clause.eval v c)).mpr
   intro c hc
   obtain ⟨r, hr, rfl⟩ : ∃ r ∈ rules n target, (r.clause n target).map (literal n target) = c :=
     by simpa [cnf] using hc
@@ -146,6 +147,86 @@ theorem retained_lt_of_unsat (n target : Nat) (ht : 0 < target)
   have hfalse := unsat v
   rw [hv] at hfalse
   contradiction
+
+/-! The RUP proof checker uses lists when constructing default clauses.
+This avoids the platform-sized index of the hash table used by the LRAT parser.
+The generic proof checker and its soundness theorem come from Lean's standard library. -/
+namespace KernelRup
+open LRAT.Internal
+
+private def checkedClause (c : CNF.Clause (PosFin n)) : Option (DefaultClause n) :=
+  if h : c.Nodup ∧ (c.all fun l => !(c.contains (l.1, !l.2))) = true then
+    some { clause := c, nodup := h.1, nodupkey := by
+      intro i
+      by_cases hi : (i, true) ∈ c
+      · right
+        have hn := List.all_eq_true.mp h.2 (i, true) hi
+        simpa using hn
+      · exact Or.inl hi }
+  else none
+
+private theorem checkedClause_sat {v : PosFin n → Bool} {c : CNF.Clause (PosFin n)}
+    {d : DefaultClause n} (hc : checkedClause c = some d)
+    (hv : CNF.Clause.eval v c = true) : v ⊨ d := by
+  have hd : d.clause = c := by
+    unfold checkedClause at hc
+    split at hc
+    · cases hc
+      rfl
+    · contradiction
+  change (c.any fun l => v l.1 == l.2) = true at hv
+  obtain ⟨l, hl, he⟩ := List.any_eq_true.mp hv
+  simp only [(· ⊨ ·), Clause.eval, List.any_eq_true, decide_eq_true_eq]
+  refine ⟨l, ?_, ?_⟩
+  · change l ∈ d.clause
+    simpa only [hd] using hl
+  · simpa using he
+
+private def action (n : Nat) : LRAT.IntAction →
+    Option {a : DefaultClauseAction n // WellFormedAction a}
+  | .addEmpty i hs => some ⟨.addEmpty i hs, trivial⟩
+  | .del ids => some ⟨.del ids, trivial⟩
+  | .addRup i ls hs => do
+      let lits ← ls.toList.mapM (intToLiteral (n := n))
+      let c ← checkedClause lits
+      return ⟨.addRup i c hs, trivial⟩
+  | .addRat .. => none
+
+private def initial (f : CNF Nat) :=
+  (CNF.lift f).clauses.toList.map checkedClause
+
+private def proofActions (f : CNF Nat) (ops : Array LRAT.IntAction) :=
+  ops.toList.filterMap (action (f.numLiterals + 1))
+
+def check (ops : Array LRAT.IntAction) (f : CNF Nat) : Result :=
+  lratChecker (DefaultFormula.ofArray (none :: initial f).toArray)
+    ((proofActions f ops).map Subtype.val)
+
+theorem sound (ops : Array LRAT.IntAction) (f : CNF Nat) (h : check ops f = .success) :
+    f.Unsat := by
+  have hw : ∀ a ∈ (proofActions f ops).map Subtype.val, WellFormedAction a := by
+    intro a ha
+    obtain ⟨w, _, rfl⟩ := List.mem_map.mp ha
+    exact w.property
+  have hu := lratCheckerSound (DefaultFormula.ofArray (none :: initial f).toArray)
+    (by apply DefaultFormula.readyForRupAdd_ofArray)
+    (by apply DefaultFormula.readyForRatAdd_ofArray) _ hw h
+  apply CNF.unsat_of_lift_unsat
+  intro v
+  apply eq_false_of_ne_true
+  intro hv
+  apply (unsat_of_cons_none_unsat _ hu) v
+  simp only [Formula.formulaEntails_def, List.all_eq_true, decide_eq_true_eq]
+  intro d hd
+  have hd' : d ∈ (initial f).filterMap id := by
+    simpa [Formula.toList, DefaultFormula.toList, DefaultFormula.ofArray] using hd
+  obtain ⟨o, ho, hod⟩ := List.mem_filterMap.mp hd'
+  obtain ⟨c, hc, rfl⟩ := List.mem_map.mp ho
+  apply checkedClause_sat hod
+  exact (Array.all_eq_true_iff_forall_mem (xs := (CNF.lift f).clauses)
+    (p := fun c => CNF.Clause.eval v c)).mp hv c (by simpa using hc)
+
+end KernelRup
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -827,7 +908,7 @@ private def proofBlock25 : Array LRAT.IntAction := #[
 private def proofQ4 : Array LRAT.IntAction := #[proofBlock0,proofBlock1,proofBlock2,proofBlock3,proofBlock4,proofBlock5,proofBlock6,proofBlock7,proofBlock8,proofBlock9,proofBlock10,proofBlock11,proofBlock12,proofBlock13,proofBlock14,proofBlock15,proofBlock16,proofBlock17,proofBlock18,proofBlock19,proofBlock20,proofBlock21,proofBlock22,proofBlock23,proofBlock24,proofBlock25].flatten
 
 theorem impossible_22 : (cnf 4 22).Unsat :=
-  LRAT.check_sound proofQ4 (cnf 4 22) (by decide +kernel)
+  KernelRup.sound proofQ4 (cnf 4 22) (by decide +kernel)
 
 /-- Any square-free four-cube graph with the origin (0,1)-square empty has
 at most 21 retained edges. -/

@@ -15,7 +15,7 @@ python3 prepare_q5_lrat.py check
 python3 prepare_q5_lrat.py lean /path/to/a/pinned/formal-conjectures-checkout
 ```
 
-The second command uses the existing Lake environment of the supplied checkout. It stages both sources and the expanded proof in a temporary directory, compiles the Q4 import, then compiles Q5 with `-DwarningAsError=true`. `CubeSatQ5.lean` embeds the trace with `include_str`, runs the standard library's pure `parseLRATProof` and applies `LRAT.check_sound` using `decide +kernel`. All three Q5 declarations print their axioms. The working verifier uses `formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`.
+The second command uses the existing Lake environment of the supplied checkout. It stages both sources, the expanded proof and a generated `CubeSatQ5Trace.lean` containing arrays of LRAT actions. It compiles Q4, the generated data and Q5 in that order with `-DwarningAsError=true`. `CubeSatQ5.lean` applies the standard library's generic LRAT soundness theorem through `KernelRup.sound`. The shared converter verifies clause literals by list traversal so the kernel can evaluate the certificate without a platform-dependent hash table. All three Q5 declarations print their axioms. The working verifier uses `formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`.
 
 To recreate the archive in a fresh copy of the helper directory, run the generating command below. Checking an existing archive needs only Python's standard library until the Lean build starts.
 
