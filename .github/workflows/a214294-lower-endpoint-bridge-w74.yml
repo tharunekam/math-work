@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [lower-endpoint-bridge-w70, lower-endpoint-plan-w89]
+        profile: [lower-first-floor-w74]
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:
@@ -113,7 +113,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for n in LowerBand LowerBandControl LowerBandShared LowerBandSharedControl UpperBandCore LowerEndpoint LowerEndpointUnion LowerEndpointUnionControl AuditLowerEndpointUnion BandChart LowerBandChart LowerBandLedger LowerBandNumeric LowerBandBellman LowerEndpointBridge AuditLowerEndpointBridgeW70 LowerEndpointPlan AuditLowerEndpointPlan; do
+          for n in LowerBand LowerBandControl LowerBandShared LowerBandSharedControl UpperBandCore LowerEndpoint LowerEndpointUnion LowerEndpointUnionControl AuditLowerEndpointUnion BandChart LowerBandChart LowerBandLedger LowerBandNumeric LowerBandBellman LowerEndpointBridge AuditLowerEndpointBridgeW70 LowerEndpointPlan AuditLowerEndpointPlan LowerFirstFloorPilot AuditLowerFirstFloorPilot; do
             for e in command.json jsonl stderr time.txt; do
               f="results/$n.$e"
               if test -f "$f"; then echo "$f"; cat "$f"; fi
