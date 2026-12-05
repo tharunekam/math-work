@@ -3,7 +3,6 @@ on:
   push:
     branches: [research/math-fleet/w97]
     paths:
-      - .github/workflows/w97-checkpoint.yml
       - research/math-fleet/workers/w97/STATE.json
 permissions:
   contents: read
@@ -37,9 +36,9 @@ jobs:
           state_path=research/math-fleet/workers/w97/STATE.json
           modern_path=research/agent-operations/CONTROL.json
           legacy_path=research/math-fleet/CONTROL.json
-          planner=051d358d2b6ba2ae5e647b62a0e2ab1b4a71b171
+          planner=b2ea92ac48420814de5e086e06822fba43071ab9
           git fetch --quiet --no-tags --depth=1 origin "$planner"
-          test "$(git rev-parse "$planner:tools/agent_claims.py")" = 64238cfd456f6017c3e78dbf0747b44ac0cb435d
+          test "$(git rev-parse "$planner:tools/agent_claims.py")" = 03eace2012e8420453fafd4702a0f93d5927b545
           git show "$planner:tools/agent_claims.py" > "$run_dir/planner.py"
           for attempt in 1 2 3; do
             git fetch --quiet --no-tags --depth=1 origin \
@@ -55,12 +54,12 @@ jobs:
           directory = pathlib.Path(directory)
           state = json.loads(pathlib.Path(path).read_text())
           operation = state.get("registry_action", "heartbeat")
-          assert operation in {"heartbeat", "release"}
-          assert state["generation"] == 17 and state["run_id"] == "w97-ordinal-20261205"
+          assert operation in {"claim", "heartbeat", "release"}
+          assert state["generation"] == 18 and state["run_id"] == "w97-row-rank-20261205"
           target = "Erdos592.erdos_592"
           assert state["problem_id"] == target
           action = dict(op=operation, task=target, track="lefttosolve", run_id=state["run_id"],
-                        generation=17, now=datetime.datetime.now(datetime.UTC).isoformat(),
+                        generation=18, now=datetime.datetime.now(datetime.UTC).isoformat(),
                         checkpoint=dict(commit=os.environ["GITHUB_SHA"], path=path))
           (directory/"action.json").write_text(json.dumps(action))
           PYTHON
@@ -72,6 +71,8 @@ jobs:
           directory = pathlib.Path(sys.argv[1])
           proposal = json.loads((directory/"proposal.json").read_text())
           assert proposal["changed"] and proposal["task"] == "lefttosolve:Erdos592.erdos_592"
+          row = json.loads(proposal["content"])["tasks"][proposal["task"]]
+          assert row["generation"] == 18 and row["run_id"] == "w97-row-rank-20261205"
           (directory/"new.json").write_bytes(proposal["content"].encode())
           print(proposal["new_blob"])
           PYTHON
