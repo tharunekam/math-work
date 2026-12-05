@@ -41,7 +41,7 @@ In the one-pair column the unique surviving pair is either `{3,9}` or `{6,9}`, e
 
 More generally, suppose the rises and falls both have the same two unequal sizes `a,b`. Label the two rising positions `i,j` by the sizes `a,b`, and label the falling positions `k,l` in the same order. Then **`j−i≡l−k mod w`**. Equivalently, the two labeled falling positions are a single cyclic translate of the two labeled rising positions.
 
-Indeed `s` divides both `a10ⁱ+b10ʲ` and `a10ᵏ+b10ˡ`. With the reduced modulus `t=s/gcd(s,gcd(a,b))` the two reduced coefficients are units. Dividing the two congruences gives `10^(j−i)≡10^(l−k) mod t`, where cyclic exponents may be interpreted in the group of units. Only the prime three can have been removed from `s`. Since ten has order one modulo three and order `w` modulo `s`, its order modulo `t` is still `w`. [Full-order theorem](../cyclic-turns/FULL_ORDER.md)
+Indeed `s` divides both `a10ⁱ+b10ʲ` and `a10ᵏ+b10ˡ`. With the reduced modulus `t=s/gcd(s,gcd(a,b))` the two reduced coefficients are units. Solving both congruences for the same ratio of unit coefficients gives `10^(j−i)≡10^(l−k) mod t`, where cyclic exponents may be interpreted in the group of units. Only the prime three can have been removed from `s`. Since ten has order one modulo three and order `w` modulo `s`, its order modulo `t` is still `w`. [Full-order theorem](../cyclic-turns/FULL_ORDER.md)
 
 In particular, at every width `w≡2 mod 3`, if there are exactly two rises and two falls then both pairs include seven. Their total amplitudes are equal because the signed changes telescope around the cycle, so their other magnitudes coincide as well. The rotation conclusion therefore applies at every such width, a set of density one third.
 
