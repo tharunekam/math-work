@@ -1,0 +1,7 @@
+# Consequences for the full companion divisibility at support three
+
+Suppose φ(n) divides n+1 and n+1 has exactly three distinct prime divisors. The [quotient bound](companion-quotient.md) gives 2φ(n)=n+1, since n=2 has only one successor prime. The [3-free certificate](no-three-rank-three.md) forces 3|n. Writing n=3m gives a bijection onto the solutions of 4φ(m)=3m+1 for which 3m+1 has three supporting primes. The two expressions n+1 and 3m+1 are equal, so their prime divisors and exponents agree.
+
+Consequently the odd primes r<s dividing n+1 satisfy 5≤r<s<3·2^60+1. Neither can be a Fermat prime (including a hypothetical further Fermat prime). When s≤31 the only support is {2,11,29}, and there are exactly two n, namely **83,623,935** and **6,992,962,672,132,095**. Their successors are 2^18·11·29 and 2^36·11²·29². Both witnesses are classical. These constraints exclude whole infinite families without imposing a bound on the number of primes in n. The classification of the other triples beyond s=31 is open in this work.
+
+[Three-prime supports through 31](../20261205T0536Z-fermat-support/ordinary-three-support-classification.md) · [Largest-prime bound](../20261205T0536Z-fermat-support/large-third-prime-independent-review.md) · [General Fermat-prime exclusion](../20261205T0536Z-fermat-support/unknown-fermat-digit-cover.md) · [Earlier classical examples](classical-Lehmer-comparison.md)
