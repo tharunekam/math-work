@@ -29,8 +29,9 @@ theorem whole_update (x : Nat → Nat → Bool)
       change x (t+1) 0 = xor (xor (x (t+1) 0) (x t 0 || x t 1)) (x t 0 || x t 1)
       exact (undo _ _).symm
     | succ j =>
+      have hcast : Int.ofNat (j+1) = Int.ofNat j + 1 := rfl
       rw [show Int.ofNat (j+1)-1 = Int.ofNat j by omega,
-        show Int.ofNat (j+1)+1 = Int.ofNat (j+2) by omega]
+        show Int.ofNat (j+1)+1 = Int.ofNat (j+2) by rfl]
       exact interior t j
   | negSucc j =>
     let p : Nat → Bool := fun t => x t 0
