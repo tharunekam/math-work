@@ -100,6 +100,7 @@ def main():
     parser.add_argument('--last', type=int, default=5524)
     parser.add_argument('--emit-lean', type=Path)
     parser.add_argument('--shared-pages', action='store_true')
+    parser.add_argument('--rank-order', type=Path, help='use this explicit ordering when emitting weighted Lean')
     args = parser.parse_args()
     folder = Path(__file__).resolve().parent
     models = [line.split() for line in (folder/'models.tsv').read_text().splitlines()]
@@ -109,8 +110,16 @@ def main():
     if not eligible:
         raise ValueError('the requested range has no eligible six-site root')
     retained, strict = partitions(args.rerooted, eligible)
-    if args.emit_lean and any(child >= r for r in eligible for _, child, _ in strict[r]):
-        raise ValueError('the natural-order Lean finish requires strictly decreasing numerical IDs')
+    rank = {int(r): int(r) for r, _, _, _ in models}
+    if args.rank_order:
+        entries = [int(s) for s in args.rank_order.read_text().splitlines()]
+        expected = {int(r) for r, _, n, _ in models if int(n) == 6 and int(r) not in exclusions}
+        if len(entries) != len(expected) or set(entries) != expected:
+            raise ValueError('six-site priority order differs from the exact eligible root set')
+        rank = {r: i for i, r in enumerate(entries)}
+    if args.emit_lean and any(child not in rank or rank[child] >= rank[r]
+                              for r in eligible for _, child, _ in strict[r]):
+        raise ValueError('each certificate must strictly decrease the selected six-site rank')
     words = terminal_words(folder, retained) if args.emit_lean else {}
     domains = Domains(folder)
     tables = iter(domains.tables())
@@ -145,6 +154,9 @@ def main():
                 args.emit_lean.mkdir(parents=True, exist_ok=True)
                 prepare(root, domains, rows, retained[root], strict[root], words[root], models[root],
                         args.emit_lean, args.shared_pages)
+                if args.rank_order:
+                    from specialize_ranked_root import specialize
+                    specialize(root, args.emit_lean, args.rank_order, folder/'models.tsv')
     if seen_roots != eligible:
         raise ValueError(('missing root groups', sorted(eligible - seen_roots)))
     print(json.dumps(counts, sort_keys=True))
@@ -152,4 +164,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
