@@ -1,0 +1,26 @@
+name: Archimedean certificate for integral points
+on:
+  push:
+    branches: [research/math-fleet/w122]
+    paths:
+      - .github/workflows/w122-archimedean.yml
+      - research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/check_archimedean_9932.py
+      - research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/archimedean-9932.json
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers
+      - name: Independently check all five real logarithms with FLINT interval arithmetic
+        working-directory: research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/arb"
+          "$RUNNER_TEMP/arb/bin/pip" install --only-binary=:all: python-flint==0.8.0
+          "$RUNNER_TEMP/arb/bin/python" check_archimedean_9932.py
