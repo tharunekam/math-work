@@ -43,6 +43,8 @@ jobs:
           src="$evidence/$MATH_DIR/frontier/historical-cover"
           python3 "$src/verify.py"
           python3 "$src/emit_multipath.py" formal
+          test "$(find formal -maxdepth 1 -name 'HistoricalMulti[0-9][0-9].lean' -type f | wc -l)" -eq 34
+          test -s formal/HistoricalMultipath.lean
           cp "$src/"{HistoricalMultiCore,HistoricalCover}.lean formal/
           cp "$evidence/$MATH_DIR/"{KernelBridge,ResidualCases}.lean formal/
           cp "$evidence/$MATH_DIR/coverage/CaseTree.lean" "$evidence/$MATH_DIR/sparse/SparseCore.lean" formal/
@@ -64,7 +66,9 @@ jobs:
             echo "lake env bash -c 'export LEAN_PATH=\$PWD:\$LEAN_PATH; lean -DwarningAsError=true -o $module.olean $module.lean'" >> "$report"
             lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -DwarningAsError=true -o "$1.olean" "$1.lean"' _ "$module" 2>&1 | tee -a "$report"
             if [[ "$module" == HistoricalMultipath ]]; then
-              python3 "$math/sparse/check_axioms.py" "$report" 'unsat_of_remaining'
+              for theorem in certified_count certified_excludes unsat_of_remaining; do
+                python3 "$math/sparse/check_axioms.py" "$report" "$theorem"
+              done
             else
               python3 "$math/sparse/check_axioms.py" "$report" 'excludes'
             fi
