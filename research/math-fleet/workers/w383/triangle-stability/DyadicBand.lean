@@ -13,6 +13,8 @@ def phaseOf (a b c d e f : Bool) : Nat :=
 private def select7 (a b c d e f g : Bool) : Nat → Bool
   | 0=>a | 1=>b | 2=>c | 3=>d | 4=>e | 5=>f | _=>g
 
+set_option maxRecDepth 5000 in
+set_option maxHeartbeats 1500000 in
 private theorem finite_fit : ∀ a b c d e f g : Bool, bad a b c d e f g=0 →
     let q:=phaseOf a b c d e f
     q<5 ∧ phaseOf b c d e f g=(q+1)%5 ∧
@@ -31,8 +33,8 @@ private theorem fit (f : Nat → Bool) (j : Nat) (h : defect f j=0) :
   refine ⟨e.1,e.2.1,?_⟩
   intro i hi
   have p:=e.2.2 ⟨i,by omega⟩
-  have cases : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 ∨ i=6 := by omega
-  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> exact p
+  have hsplit : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 ∨ i=5 ∨ i=6 := by omega
+  rcases hsplit with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> exact p
 
 theorem band_phase (f : Nat → Bool) (R L : Nat) (h : ∀i, i≤L → defect f (R+i)=0) :
     ∃p : Nat, p<5 ∧ ∀i, i≤L+6 → f (R+i)=ether (p+i) := by
@@ -75,8 +77,8 @@ private theorem phase_unique (p q : Nat) (h : ∀i : Fin 5, ether (p+i.val)=ethe
   simpa only [reduce] using h i
 
 private theorem ether_step (n : Nat) : ether (n+3)=FourStrip.rule (ether n) (ether (n+1)) (ether (n+2)) := by
-  have local : ∀i : Fin 5, ether (i.val+3)=FourStrip.rule (ether (i.val+0)) (ether (i.val+1)) (ether (i.val+2)) := by decide
-  have h:=local ⟨n%5,Nat.mod_lt _ (by decide)⟩
+  have finiteStep : ∀i : Fin 5, ether (i.val+3)=FourStrip.rule (ether (i.val+0)) (ether (i.val+1)) (ether (i.val+2)) := by decide
+  have h:=finiteStep ⟨n%5,Nat.mod_lt _ (by decide)⟩
   simpa only [reduce,Nat.add_zero] using h
 
 theorem moving_patch (u : Nat → Nat → Bool)
