@@ -1,0 +1,100 @@
+{
+  "source_commit": "73fd8e8eb741fb31355e7d7fc3cd02dd17dc9b6d",
+  "accepted": false,
+  "commands": 27,
+  "sources": 27,
+  "declared": 22,
+  "audited": 11,
+  "checked": {
+    "OddCofaceCount": "passed",
+    "SecondWeightInterface": "passed",
+    "BinarySecondWeight": "passed",
+    "StoppingFamilies": "passed",
+    "StoppingComponents": "passed",
+    "StoppingIncidence": "passed",
+    "MissingCoboundary": "passed",
+    "TraceSaturation": "passed",
+    "TraceBudget": "compile-failed",
+    "ThreeEdgeStar": "passed",
+    "TraceExceptional": "dependency-failed",
+    "TraceSmall": "dependency-failed",
+    "TraceConstant": "dependency-failed",
+    "GraphCore": "passed",
+    "ThreeDensityEquality": "dependency-failed",
+    "TwoBlockShadow": "passed",
+    "TwoMissingRidges": "passed",
+    "QuantitativeLower": "passed",
+    "QuadraticLower": "passed",
+    "StoppingShadows": "passed",
+    "ThreeDensityRoot": "dependency-failed",
+    "RelativeChains": "passed",
+    "CompletionBasis": "passed",
+    "SelectFacets": "passed",
+    "ComponentBasis": "passed"
+  },
+  "failed_commands": [
+    {
+      "command": "TraceBudget",
+      "exit_code": 1,
+      "stdout": "TraceBudget.lean:27:0: error: automatically included section variable(s) unused in theorem `W112.TraceBudget.constant_case`:\n  [DecidableEq \u03b9]\n  [DecidableEq \u03b1]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq \u03b9] [DecidableEq \u03b1] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "W112.StoppingIncidence.odd_in_subfamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.cost_of_stopping_subfamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.stopping_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.extend_of_local_costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.MissingCoboundary.second_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.MissingCoboundary.no_missing_coboundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.TraceSaturation.saturated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.TraceSaturation.exchange_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.ThreeEdgeStar.classify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.GraphCore.no_rank_two_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.ComponentBasis.extension_iff_johnson_components": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
