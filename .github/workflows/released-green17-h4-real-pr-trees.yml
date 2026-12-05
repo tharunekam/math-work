@@ -1,0 +1,58 @@
+name: Check exact released Green17 H4 on shared immutable PR trees
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/released-green17-h4-real-pr-trees.yml]
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/audits/20261205T0635Z-released-workers/refresh_pr_roots.py
+            /research/math-fleet/audits/20261205T0530Z-mo-460505/whole-open/whole-open-head-base-trees.tsv.gz
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/audits/20261205T0635Z-released-workers/refresh_pr_roots.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cumulative-released-current-root-bindings
+          path: |
+            released-refreshed-roots.json.gz
+            released-refreshed-summary.json
+  source:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/audits/20261205T0635Z-released-workers/scan_deduplicated_source_trees.py
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cumulative-released-current-root-bindings
+          path: roster
+      - env:
+          EXACT_TARGETS: Green14.W_3_17.R1.H1.R1.H4
+          SHARD: ${{ matrix.shard }}
+        run: python3 research/math-fleet/audits/20261205T0635Z-released-workers/scan_deduplicated_source_trees.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: released-source-trees-${{ matrix.shard }}
+          path: |
+            source-trees-*.json
+            source-summary-*.json
