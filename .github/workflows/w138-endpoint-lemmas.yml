@@ -16,7 +16,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w138/experiments/endpoint
-      - name: Check eight endpoint results in Lean core
+      - name: Check ten endpoint results in Lean core
         shell: bash
         run: |
           set -euo pipefail
@@ -32,7 +32,7 @@ jobs:
           src="$PWD/research/math-fleet/workers/w138/experiments/endpoint"
           sha256sum "$src"/*.lean > evidence/source.sha256
           printf '%s\n' "$GITHUB_SHA" > evidence/commit
-          for name in EndpointReach LeftInsertion; do
+          for name in EndpointReach LeftInsertion ColoringRestriction; do
             code=0
             printf 'lean -j1 -DwarningAsError=true --json --root=%s -o %s/%s.olean %s/%s.lean\n' "$src" "$LEAN_PATH" "$name" "$src" "$name" >> evidence/commands.txt
             lean -j1 -DwarningAsError=true --json --root="$src" -o "evidence/$name.olean" "$src/$name.lean" > "evidence/$name.log" 2> "evidence/$name.stderr" || code=$?
@@ -43,7 +43,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import json,re
-          for name,n in [('EndpointReach',6),('LeftInsertion',2)]:
+          for name,n in [('EndpointReach',6),('LeftInsertion',2),('ColoringRestriction',2)]:
               entries=[json.loads(x) for x in Path('evidence',name+'.log').read_text().splitlines() if x]
               assert not any(x.get('severity') in ('error','warning') for x in entries)
               audit=[x['data'] for x in entries if ('depends on axioms:' in x['data'] or 'does not depend on any axioms' in x['data'])]
