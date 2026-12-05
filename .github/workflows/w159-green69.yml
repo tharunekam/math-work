@@ -55,7 +55,7 @@ jobs:
           lake exe cache get
           mkdir -p OMAReductions
           cp ../checker/reductions/Green69.green_69.R5.lean OMAReductions/R_Green69_green_69_R5.lean
-          printf '\n[[lean_lib]]\nname = "OMAReductions"\n' >> lakefile.toml
+          printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' >> lakefile.toml
           lake build OMAReductions.R_Green69_green_69_R5
       - name: Compile independent helper files
         shell: bash
@@ -73,7 +73,7 @@ jobs:
           for pid in "${pids[@]}"; do wait "$pid" || rc=1; done
           exit "$rc"
       - name: Run the official statement and axiom checker
-        if: hashFiles('evidence/research/math-fleet/workers/w159/proofs/Green69.green_69.R5.H1.lean') != ''
+        if: "!cancelled() && hashFiles('evidence/research/math-fleet/workers/w159/proofs/Green69.green_69.R5.H1.lean') != ''"
         shell: bash
         working-directory: checker
         run: |
