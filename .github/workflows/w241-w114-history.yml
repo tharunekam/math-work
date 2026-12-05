@@ -1,0 +1,29 @@
+name: Audit W114 canonical path history before any claim
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-w114-history.yml'
+      - 'research/math-fleet/workers/w241/next-census/canonical_history.py'
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w241/next-census
+          persist-credentials: false
+      - name: Read the current importer, ancestor proofs and fifty hours of canonical path history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w241/next-census/canonical_history.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-w114-canonical-history-${{ github.sha }}
+          path: history/exact-paths.json
+          if-no-files-found: error
+          retention-days: 30
