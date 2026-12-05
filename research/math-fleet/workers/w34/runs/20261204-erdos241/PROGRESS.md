@@ -283,3 +283,7 @@ The checker accepted the exact proper-residual interval bound, both endpoint sel
 ## Finite transport and order-four character proofs, 2026-12-05T00:19:27Z
 
 The new request checks 528 declarations across 85 modules. It repairs the five direct compiler failures from the previous run and removes the two linter warnings in `W34PairAverages`. The seven new modules derive the finite five-label transport inequalities through their specialization to natural labels and the order-four character obstruction. `RESEARCH_SPARSE_STEP_SIGNED_MARKS.md` records the related written result. The original run and its 445 audited declarations remain identified by their archived source and receipt.
+
+## Finite-group proof sources, 2026-12-05T00:34:55Z
+
+This checkpoint adds 20 research source modules containing 87 candidate declarations for the finite-group classification. They cover prime-power reduction, Fourier vanishing, exact projection fiber sizes, transport to a graph, graph moment identities, odd cardinality, and two labels per source fiber. Their source digests have been checked. The formal request still points to the preceding 85-module source commit `dc512c5ef0d172271af89f13f586db1df91ceab9`, whose checker is running. `RESEARCH_POLYNOMIAL_PHASE_MARKS.md` records a written interval result for quadratic and cubic phases under positive cubic density.
