@@ -90,4 +90,54 @@ theorem no_brauer_in_positiveDifferences {A : Set ℕ} (hA : NtupleCondition A 3
     have hchoice := (difference_add_mem_iff hA ha hv ha hb (by omega) hab).mp hsum
     omega
 
+
+/-- If a four-term shift inside a subset is an ordinary positive difference of
+the whole B₃ set, both endpoints must already belong to the subset. -/
+theorem four_term_difference_forces_endpoints {A P : Set ℕ}
+    (hA : NtupleCondition A 3) (hP : P ⊆ A)
+    {u v x y a b : ℕ} (hu : u ∈ P) (hv : v ∈ P) (hx : x ∈ P) (hy : y ∈ P)
+    (ha : a ∈ A) (hb : b ∈ A) (hab : a < b)
+    (hs : u + v + a = x + y + b) : a ∈ P ∧ b ∈ P := by
+  let I : Multiset ℕ := u ::ₘ v ::ₘ a ::ₘ 0
+  let J : Multiset ℕ := x ::ₘ y ::ₘ b ::ₘ 0
+  have hIJ : I = J := by
+    apply hA I J
+    · simpa [I] using And.intro (hP hu) (And.intro (hP hv) ha)
+    · simpa [J] using And.intro (hP hx) (And.intro (hP hy) hb)
+    · simp [I]
+    · simp [J]
+    · simp [I, J]
+      omega
+  have haJ : a ∈ J := hIJ ▸ (by simp [I] : a ∈ I)
+  have hbI : b ∈ I := hIJ.symm ▸ (by simp [J] : b ∈ J)
+  simp only [I, J, Multiset.mem_cons, Multiset.notMem_zero, or_false] at haJ hbI
+  constructor
+  · rcases haJ with h | h | h
+    · exact h.symm ▸ hx
+    · exact h.symm ▸ hy
+    · exact (hab.ne h).elim
+  · rcases hbI with h | h | h
+    · exact h.symm ▸ hu
+    · exact h.symm ▸ hv
+    · exact (hab.ne h.symm).elim
+
+/-- A common nonzero fourth-correlation shift of two disjoint subsets cannot
+be an ordinary positive difference anywhere in the ambient B₃ set. -/
+theorem common_four_term_shift_notMem_positiveDifferences {A P Q : Set ℕ}
+    (hA : NtupleCondition A 3) (hP : P ⊆ A) (hQ : Q ⊆ A) (hPQ : Disjoint P Q)
+    {u v x y r s t w d : ℕ}
+    (hu : u ∈ P) (hv : v ∈ P) (hx : x ∈ P) (hy : y ∈ P)
+    (hr : r ∈ Q) (hs : s ∈ Q) (ht : t ∈ Q) (hw : w ∈ Q)
+    (hp : u + v = x + y + d) (hq : r + s = t + w + d) :
+    d ∉ positiveDifferences A := by
+  rintro ⟨a,ha,b,hb,hab,hd⟩
+  have hp' := four_term_difference_forces_endpoints hA hP hu hv hx hy ha hb hab
+    (by omega)
+  have hq' := four_term_difference_forces_endpoints hA hQ hr hs ht hw ha hb hab
+    (by omega)
+  exact Set.disjoint_left.mp hPQ hp'.1 hq'.1
+
+#print axioms four_term_difference_forces_endpoints
+#print axioms common_four_term_shift_notMem_positiveDifferences
+
 end Erdos41
