@@ -1,0 +1,80 @@
+name: Verify exact A247824 large quotient blocks
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths: [.github/workflows/w844-large-quotients.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    env:
+      FORMAL_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATH_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      RANK: research/math-fleet/workers/w844/large-rank
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w844/large-rank
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL_PIN }}
+          path: formal
+          persist-credentials: false
+      - name: Reproduce the two exact input tables and install the pinned compiler
+        run: |
+          set -euo pipefail
+          mkdir results
+          cd work/"$RANK"
+          sha256sum -c <<'SHA'
+          8ec84a67384996e0f8bf47f4fe2101c052eb9a7377363a958472d3187df1cece  H3-P2.tsv
+          deaeb85a45c3680d42c0a0281f7237aac560fbc5536981e56b84de028a237ac3  H4-P2.tsv
+          SHA
+          cd "$GITHUB_WORKSPACE"
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATH_PIN"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATH_PIN"
+      - name: Check the recurrence and eight representative exact block transitions
+        run: |
+          set -euo pipefail
+          wd="$GITHUB_WORKSPACE/work/$RANK"
+          out="$GITHUB_WORKSPACE/results"
+          cd formal
+          export LEAN_PATH="$wd:$(lake env printenv LEAN_PATH)"
+          tc=$(elan which lean)
+          python3 "$wd/render_exact_p2.py" 3 "$wd/H3-P2.tsv" "$wd/Pilot3.lean" --sample 0 6 474 948
+          python3 "$wd/render_exact_p2.py" 4 "$wd/H4-P2.tsv" "$wd/Pilot4.lean" --sample 0 10 923 1845
+          cd "$wd"
+          for name in ExactP2Base Pilot3 Pilot4; do
+            printf '%q ' "$tc" -j1 -M 4600 --root=. -o "$name.olean" "$name.lean" > "$out/$name.command"
+            sha256sum "$name.lean" >> "$out/source.sha256"
+            rc=0
+            "$tc" -j1 -M 4600 --root=. -o "$name.olean" "$name.lean" > "$out/$name.stdout" 2> "$out/$name.stderr" || rc=$?
+            echo "$rc" > "$out/$name.exit"
+            cat "$out/$name.stdout" "$out/$name.stderr"
+            test "$rc" = 0
+          done
+          grep -F 'sample948' "$out/Pilot3.stdout"
+          grep -F 'sample1845' "$out/Pilot4.stdout"
+          if grep -F sorryAx "$out"/Pilot*.stdout; then exit 1; fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-large-quotient-samples
+          path: |
+            results/*
+            !results/cache.log

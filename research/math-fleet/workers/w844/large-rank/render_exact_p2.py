@@ -35,7 +35,7 @@ private theorem prime_rank : Nat.primeCounting {Y-1} = {pi_y} :=
 abbrev C := Q {x} {Y} {K} 262144 0
 private theorem cut : ({pi_y}:ℤ) ≡ (Nat.primeCounting ({Y}-1) : ℤ) [ZMOD 0] := by
   change ({pi_y}:ℤ) ≡ (Nat.primeCounting {Y-1} : ℤ) [ZMOD 0]
-  rw [prime_rank]
+  rw [prime_rank] <;> rfl
 theorem advance (a n t : ℕ) (u v : V) (h : C a u)
     (hb : 3 ≤ t ∧ t ≤ {Y} := by decide)
     (ht : t = {Y} ∨ (t ≤ {Y} ∧ {Y} ≤ 2*(a*262144)+1 ∧ 2*((a+n)*262144) < t^2) := by decide)
