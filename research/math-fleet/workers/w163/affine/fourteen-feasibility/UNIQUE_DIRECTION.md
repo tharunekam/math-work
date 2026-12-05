@@ -1,0 +1,9 @@
+# Stronger unique near-direction corollary
+
+The two-outlier lemma in FOURTEEN.md can be strengthened when |A| = 6 mod 8. Under its hypotheses, there cannot be a second direction v with exactly two unmatched vertices at all.
+
+Indeed the two-triple pattern is already excluded by projection to V/<u,v>. In each of the other two patterns, the entire u-matching is exactly the u-matching of the full H-cosets, H=<u,v>. Within each full coset the two u-edge representatives sum to v modulo <u>. There are f=(|A|-2)/4 full cosets; this is odd for |A|=6 mod 8. Summing these representatives modulo <u> therefore gives v+<u>, nonzero. This contradicts the affine dependency. The representative sum modulo <u> is independent of representative choice. Thus any nonzero direction whose full matching is a dependency and which has exactly two unmatched vertices is the unique such near-invariant direction (even without imposing the dependency condition on any other direction).
+
+In particular, at fourteen vertices with trivial stabilizer, six-edge circuits, if any, are unique: each uses the full matching of its direction, and no other direction even has six edges. This is stronger than the shared outlier conclusion needed in the main proof. It explains why the first random fourteen-point audit found zero qualifying pairs even though it contained forty full-matching dependencies. That first audit was a rank check and a check of the single-direction existence count, not a nonvacuous test of rigidity across two distinct directions.
+
+The added structured audit deliberately constructs two-near-direction patterns at sizes 10, 14, 18 and 22. It checks the odd-full-coset exclusion in the 6 mod 8 case and positive instances of the earlier rigidity lemma in the 2 mod 8 case. This extends the analytic near-invariance obstruction, not the Ramsey endpoint.
