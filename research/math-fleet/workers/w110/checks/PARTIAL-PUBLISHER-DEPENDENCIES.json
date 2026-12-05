@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "worker": "w110",
+  "fork_head": "ef410961f6459cfd6e96d432b01d75a29b86fe0a",
+  "upstream_checked": "250d66e12419113a6508098b541634307158d479",
+  "signed_reduction_submission": "ee0d993dcf6b58b090e22c1d",
+  "handle": "tharunekam",
+  "source_checked": "8978adc",
+  "source_script": "tools/oma_publish.py",
+  "remaining": [
+    {
+      "target": "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean",
+      "proof_sha256": "bbe928747c57fe3cf5b59e784559a4e7f093f56230a7de39684a2b0b67a76693",
+      "source": "verification/oma-publication/proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean",
+      "official_verdict": "verification/oma-publication/receipts/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.json",
+      "prerequisite": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean"
+    },
+    {
+      "target": "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean",
+      "proof_sha256": "01022def8c9b2fd94dd94e7982d1789b13b5c47939714845567e216007031b2c",
+      "source": "verification/oma-publication/proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean",
+      "official_verdict": "verification/oma-publication/receipts/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.json",
+      "prerequisite": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean"
+    }
+  ],
+  "eligibility": {
+    "fresh_check_slots_per_invocation": 6,
+    "observed_signed_manifest_file_count": 6,
+    "prerequisite_known_on_checked_upstream": false,
+    "reduction_already_has_signed_receipt": true,
+    "reduction_receipt_seq": 36123,
+    "eligible_after_original_reduction_lands_if_no_intervening_coverage": true
+  },
+  "observations": [
+    "Both missing children are present in the merged ready.json archive. Each official accepted verdict names the same reduction as prerequisite.",
+    "The publisher selects at most six checks per invocation. After the reduction receives its signed filing, its path is covered. check_inputs and waiting_for_prerequisite admit these children when the prerequisite exists upstream or is staged locally in the same batch.",
+    "Do not send a duplicate signed copy of the already-received reduction. Recheck the two child paths and their earliest filed receipts when the prerequisite lands."
+  ]
+}
