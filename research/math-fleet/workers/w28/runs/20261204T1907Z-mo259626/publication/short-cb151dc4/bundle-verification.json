@@ -1,0 +1,32 @@
+{
+  "format": "Git bundle v2, base64 armor",
+  "file": "mo-259626.bundle.b64",
+  "binary_bytes": 17179,
+  "binary_sha256": "5ef8c580e7e1d525c4b9c1a53e0455f7dd42245f7c1f0d039f4a4c1283882fe7",
+  "pack_trailer_sha1": "2e45fe94598e41fc56194003f8d33ff6e2153efc",
+  "armor_git_blob": "fa547fcfc197fc6a43f64d53a4fae48dd82fa405",
+  "replay_script_git_blob": "962a2ec692cf07f3bbf2da36fc8d74be0de1db37",
+  "advertised_ref": "refs/heads/mo-259626-short",
+  "prerequisite": "cb151dc4c59778f93d1616d2876f36655f85e5d8",
+  "base_root_tree": "86b45ec44ec999af5c134bc806ac3e894df4d8fd",
+  "base_proofs_tree": "7f7ca126d339c9be42550628cc4c468923cfd59a",
+  "proof_path": "proofs/mo-259626.lean",
+  "proof_git_blob": "725d46fe1bda6bf9685d0ac3b6c2dad078c4a71a",
+  "proof_sha256": "1e2deabe7aa9172d46c3d840e82176682355a14fb470879282c6768664243820",
+  "proof_bytes": 15324,
+  "proofs_tree": "acd238b166641b2285566bb4a7f89cfe9405af72",
+  "root_tree": "bc7255541b71005fbdae2fe2a1382578c8f398b1",
+  "commit": "f740e8db9a159c5febde2be65a992f77be6a1707",
+  "inputs": {
+    "candidate_manifest_blob": "6be235e42125a8c1fea41177765c658c42b9ae04",
+    "candidate_source_blob": "725d46fe1bda6bf9685d0ac3b6c2dad078c4a71a",
+    "prior_accepted_source_bundle_blob": "0615bd1bbabe050eb8d14a601ac9534583b7262d",
+    "prior_bundle_sha256": "f46edc9a8fe15e20bb44f579384d926b43d8018016421602831b5abadeab6435"
+  },
+  "verification": {
+    "offline": "Verified the packed data and zlib checksums in memory. Recovered the two baseline trees from the independently archived original packet and verified both Git object IDs. Expanded the stored delta against the baseline proofs tree. Independently replaced the old proof entry in the archived accepted proofs tree and compared the resulting tree. Verified the candidate blob, proofs tree, root tree and commit IDs against the preexisting canonical manifest. Retrieved both new text blobs and checked the exact archived bytes and the decoded bundle SHA-256.",
+    "previous_native_git": "The candidate manifest had already been calculated in the shell against the pinned canonical Git repository using git hash-object -t for all four semantic object IDs. The stock lint and proof-length comparison were recorded separately.",
+    "native_bundle_replay": "Pending. The workspace shell returned HTTP 502 before starting git. replay.py uses git bundle verify, git bundle unbundle, git hash-object, git mktree, git commit-tree and git diff-tree in a disposable repository. It checks every expected ID and exactly one added path.",
+    "command": "python3 replay.py /path/to/canonical/repository"
+  }
+}
