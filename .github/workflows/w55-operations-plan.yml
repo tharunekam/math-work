@@ -42,8 +42,8 @@ jobs:
           read("research/agent-claims-host-w55/request.json",os.environ["REQUEST_COMMIT"],"request.json")
           request=json.loads(pathlib.Path("request.json").read_bytes())
           assert request["run_id"]==run and request["track"]=="lefttosolve" and request["task"]=="oeis-a214294"
-          assert request["op"] == "claim"
-          if request["op"]=="release":
+          assert request["op"] in ("heartbeat", "release") and request["generation"] == 3
+          if request["op"] in ("heartbeat", "release"):
               cp=request["checkpoint"]
               read(cp["path"],cp["commit"],"checkpoint.txt")
           env=dict(os.environ)
@@ -70,7 +70,7 @@ jobs:
                   print("Already released at exact requested checkpoint; no write")
                   break
               now=dt.datetime.now(dt.UTC)
-              if not dt.datetime.fromisoformat('2026-12-05T00:08:53+00:00') <= now <= dt.datetime.fromisoformat('2026-12-05T00:25:00+00:00'):
+              if not dt.datetime.fromisoformat('2026-12-05T00:20:00+00:00') <= now <= dt.datetime.fromisoformat('2026-12-05T00:45:00+00:00'):
                   raise SystemExit('Request freshness window elapsed; no mutation')
               worker=json.loads((root/"legacy.json").read_bytes())["workers"].get("w55",{}).get("lease")
               if worker and worker.get("expires_at") and dt.datetime.fromisoformat(worker["expires_at"])>now:
@@ -92,7 +92,7 @@ jobs:
               if request["op"]=="claim":
                   assert new["generation"]==old["generation"]+1 and new["phase"]==old["phase"]=="work" and new["checkpoint"]==old["checkpoint"]
               else:
-                  assert new["generation"]==request["generation"] and new["checkpoint"]==request["checkpoint"] and new["expires_at"] is None and new["phase"]=="work"
+                  assert new["generation"]==request["generation"] and new["checkpoint"]==request["checkpoint"] and ((new["expires_at"] is None) == (request["op"]=="release")) and new["phase"]=="work"
               before.pop("revision");after.pop("revision")
               before["tasks"].pop(key);after["tasks"].pop(key)
               assert before==after
