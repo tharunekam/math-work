@@ -46,8 +46,13 @@ def main(lean, directory, cases):
         for part in [head, *parts]:
             compile_module(lean, directory, part, env)
         message = compile_module(lean, directory, conclusion, env)
-        if not message.endswith(f'depends on axioms: {AXIOMS}'):
-            raise RuntimeError(f'Unexpected axiom output for {conclusion.name}: {message}')
+        term = f'SpectralAudit.Case{case}.compact_verified'
+        probe = subprocess.run([lean, '-j1', '--stdin'], cwd=directory, env=env, text=True,
+                               input=f'import {conclusion.stem}\n#print axioms {term}\n',
+                               capture_output=True)
+        readback = ' '.join((probe.stdout + probe.stderr).split())
+        if probe.returncode or message != readback or not readback.endswith(f'depends on axioms: {AXIOMS}'):
+            raise RuntimeError(f'Unexpected axiom readback for {conclusion.name}: {readback}')
         checks.append({'case':case, 'source_sha256':hashlib.sha256(conclusion.read_bytes()).hexdigest(),
                        'conclusion':message})
         print(message, flush=True)

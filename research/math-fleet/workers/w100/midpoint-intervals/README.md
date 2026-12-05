@@ -41,3 +41,5 @@ python replay_compact.py "$LEAN_EXE" "$OBJECTS"
 ```
 
 The generator also emits `SpectralIntervalsLiteralRows.lean`, a 60,984-byte alternative that keeps the published row lists and recovers only the sign polynomials. With the Green integral reduction its flattened source measures 1,325,649 bytes. The 1,280,822-byte candidate remains the smaller representation. The complete geometric theorem still requires a successful pinned replay and the catalog's large-proof process.
+
+All nine conclusions `SpectralAudit.CaseN.compact_verified` now pass the catalog kernel. Each of their 216 arithmetic prerequisites was independently re-imported, and each final proof object was imported in a fresh Lean process for its axiom report. Every report contains precisely `propext`, `Classical.choice`, and `Quot.sound`. A fresh run of the three source generators reproduced all 235 compiled source modules byte for byte. Their SHA-256 digests are in `compact-source-manifest.sha256`; the nine conclusion digests and complete kernel readbacks are in `compact-verifier-receipt.json`.

@@ -55,7 +55,7 @@ def generate(directory, output):
     poly=[Fraction(n) for n in ast.literal_eval(matches[-1][5])]
     prelude=text[:text.index('theorem sign_check0')]
     (output/'Sign9Split.lean').write_text(block(prelude,'case9',poly,'ninth_determinant')+'end SpectralAudit\n')
-    shared='import W100Data9\nnamespace SpectralAudit.Case9\nopen SpectralAudit.IntervalPolynomial\nnoncomputable section\nset_option maxRecDepth 120000\nset_option maxHeartbeats 100000000\n'
+    shared='import W100Data9\nnoncomputable section\nnamespace SpectralAudit.Case9\nopen SpectralAudit.IntervalPolynomial\nset_option maxRecDepth 120000\nset_option maxHeartbeats 100000000\n'
     (output/'W100Proof9_verified_9.lean').write_text(block(shared,'published',poly,'verified_9')+'end SpectralAudit.Case9\n')
 
 
