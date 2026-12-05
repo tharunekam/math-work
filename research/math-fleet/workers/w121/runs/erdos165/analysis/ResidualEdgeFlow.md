@@ -1,5 +1,7 @@
 # Residual edge flow and a limit of square estimates
 
+The all-graphs high-minimum-degree ratio has a published counterexample. The [minimum-degree transfer](HubTransfer.md) records references and a separate irregular construction. These covariance identities can still test restricted graph families.
+
 This extends the finite-graph analysis in [HardCoreVariance.md](HardCoreVariance.md). Use its notation for the hard-core measure at activity $x$, the size $K$, the available set $R$, mean $m$, size variance $v$, residual-edge count $e$, and regression error $H$. Throughout $p=x/(1+x)$. Write $c$ for the maximum common-neighbor count of a nonedge, with $c=0$ when there are no nonedges.
 
 ## Localizing the four-corner estimate
