@@ -89,4 +89,82 @@ theorem constant_shape {m p : ℕ} {M : Family m} {T : Face m} {w : Fin m}
     · intro xq
       exact Finset.notMem_erase x T (inside xq)
 
+
+/-- The common-star shape has a nonzero binary cut supported on its actual
+missing p-ridges. The sole potential exception in either full star is the
+same p-face T.erase x and cancels from their symmetric difference. -/
+theorem exclude_constant {m p : ℕ} {Y M : Family m} {T : Face m} {w : Fin m}
+    (hp : 2≤p) (dt : T.card=p+1) (degrees : ∀s∈M,s.card=p) (stop : Stopping M)
+    (outer : w∉T) (three : (M.filter (· ⊆ T)).card=3)
+    (triple : (traces M p T w).card=3) (apart : Disjoint (traces M p T w) (eligible M p T))
+    (constant : ∀v∈Tᶜ,traces M p T v=traces M p T w)
+    (ha : OMA.S_mo_364725.Acyclic Y) (lower : ∀ f : Face m,f.card=p-1 → f∈Y)
+    (absent : M⊆missing Y p) : False := by
+  classical
+  obtain ⟨x,xOut,shape⟩ := constant_shape hp dt degrees stop outer three triple apart
+  let A := marked M T
+  let L := traces M p T w
+  have a3 : A.card=3 := (marked_count degrees dt).symm.trans three
+  obtain ⟨a,am,b,bm,ab⟩ := Finset.one_lt_card.mp (show 1<A.card by omega)
+  have get (y : Fin m) (ym : y∈A) : ∃r∈L,T \ r={y,x} := by
+    apply Finset.mem_image.mp
+    rw [shape]
+    exact Finset.mem_image.mpr ⟨y,ym,rfl⟩
+  obtain ⟨r,hr,er⟩ := get a am
+  obtain ⟨q,hq,eq⟩ := get b bm
+  have layer (f : Face m) (hf : f∈L) : f⊆T ∧ f.card=p-1 :=
+    Finset.mem_powersetCard.mp (Finset.mem_filter.mp hf).1
+  have rq : r≠q := by
+    intro same
+    have pairs : ({a,x} : Face m)={b,x} := er.symm.trans (same ▸ eq)
+    have ax : a≠x := fun e => xOut (e ▸ am)
+    have ain : a∈({b,x} : Face m) := pairs ▸ Finset.mem_insert_self _ _
+    exact (Finset.mem_insert.mp ain).elim ab (fun h => ax (Finset.mem_singleton.mp h))
+  have uniqueOld (y : Fin m) (ym : y∈A) (f : Face m) (hf : f∈L) (edge : T \ f={y,x}) :
+      T.erase x∈star (p-1) f ∧ ∀s∈star (p-1) f,s∉M → s=T.erase x := by
+    obtain ⟨ft,df⟩ := layer f hf
+    have xin : x∈T \ f := by rw [edge];simp
+    obtain ⟨xt,xf⟩ := Finset.mem_sdiff.mp xin
+    refine ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_,?_⟩,?_⟩
+    · rw [Finset.card_erase_of_mem xt,dt];omega
+    · exact fun z hz => Finset.mem_erase.mpr ⟨fun e => xf (e ▸ hz),ft hz⟩
+    · intro s hs no
+      obtain ⟨ds,fs⟩ := (Finset.mem_filter.mp hs).2
+      have ps : s.card=p := by omega
+      by_cases st : s⊆T
+      · obtain ⟨v,vt,vs,form⟩ := erase_form dt ps st
+        have ve : v∈T \ f := Finset.mem_sdiff.mpr ⟨vt,fun h => vs (fs h)⟩
+        rw [edge] at ve
+        rcases Finset.mem_insert.mp ve with vy|vx
+        · subst v
+          exact False.elim (no (form ▸ (Finset.mem_filter.mp ym).2))
+        · exact Finset.mem_singleton.mp vx ▸ form
+      · obtain ⟨v,vs,vt⟩ := Finset.not_subset.mp st
+        have vf : v∉f := fun h => vt (ft h)
+        have form : insert v f=s := Finset.eq_of_subset_of_card_le (Finset.insert_subset vs fs)
+          (by rw [Finset.card_insert_of_notMem vf,df,ps];omega)
+        have other : f∈traces M p T v := by rw [constant v (Finset.mem_compl.mpr vt)];exact hf
+        exact False.elim (no (form ▸ (Finset.mem_filter.mp other).2))
+  obtain ⟨rEx,rOld⟩ := uniqueOld a am r hr er
+  obtain ⟨qEx,qOld⟩ := uniqueOld b bm q hq eq
+  have wr : w∉r := fun h => outer ((layer r hr).1 h)
+  have member : insert w r∈star (p-1) r := Finset.mem_filter.mpr
+    ⟨Finset.mem_univ _,by rw [Finset.card_insert_of_notMem wr,(layer r hr).2],Finset.subset_insert _ _⟩
+  have notOther : insert w r∉star (p-1) q := by
+    intro h
+    have qs := (Finset.mem_filter.mp h).2.2
+    have qr : q⊆r := fun z hz => (Finset.mem_insert.mp (qs hz)).resolve_left
+      (fun e => outer (e ▸ (layer q hq).1 hz))
+    exact rq (Finset.eq_of_subset_of_card_le qr (by rw [(layer r hr).2,(layer q hq).2])).symm
+  apply W112.MissingCoboundary.no_xor_stars hp ha lower (layer r hr).2 (layer q hq).2
+    ⟨insert w r,Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨member,notOther⟩)⟩
+  intro s hs
+  apply absent
+  by_contra no
+  rcases Finset.mem_union.mp hs with left|right
+  · obtain ⟨sr,nq⟩ := Finset.mem_sdiff.mp left
+    exact nq (rOld s sr no ▸ qEx)
+  · obtain ⟨sq,nr⟩ := Finset.mem_sdiff.mp right
+    exact nr (qOld s sq no ▸ rEx)
+
 end W112.TraceConstant
