@@ -11,7 +11,9 @@
 
 For x between 0 and 1, put y=−log x. Take the random finite Euler product over primes up to h^(−30/43), with independent inclusion probabilities 1/p, and write Y for minus its logarithm. The full CDF has derivative d at x exactly when both Pr(y−h≤Y<y)/h and Pr(y≤Y≤y+h)/h tend to xd. The first count alone characterizes the right derivative. The proof derives boundedness of the full density and uses an explicit contraction for the discarded prime range. The existence of a finite positive common limit remains open. [Main derivation](runs/20261205T0610Z-fixed-power-prefix/fixed-power-prefix-derivative.md) · [Endpoint and half-window proof](runs/20261205T0610Z-fixed-power-prefix/fixed-power-half-window.md)
 
-## All solutions with at most six prime factors in m
+## Reproducing the classical totient classifications
+
+Putting n=3m recovers the multiples of 3 satisfying 2φ(n)=n+1. Lehmer and Wong had classified this factor-count range, and Bhattacharjee’s Theorem 1.7 and Table 9 give the extension graph. [Classical sources and precise scope](runs/20261205T1626Z-classical-support/classical-Lehmer-comparison.md)
 
 The solutions of 4φ(m)=3m+1 having at most six prime factors in m are exactly 1, 5, 85, 21845, 27874645, 1431655765 and 2330987557377365. No six-prime solution exists. The exhaustive check treated 38,328 possible four-prime prefixes and found a proper divisor for each of the ten remaining integral pairs. The same seven values form the entire set reachable from 1 by repeatedly adjoining one or two new primes. [Classification](runs/20261205T1620Z-factor-count/six-factors-of-m.md) · [Exact checker](runs/20261205T1620Z-factor-count/six-factors-of-m.py) · [Transcript](runs/20261205T1620Z-factor-count/six-factors-of-m-stdout.txt) · [Extension graph](runs/20261205T1620Z-factor-count/prime-extension-closure.md)
 

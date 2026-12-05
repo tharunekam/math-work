@@ -1,5 +1,7 @@
 # The negative defect at an attained rational totient ratio
 
+For composite n, the bound n−φ(n)≥√n is classical. MathWorld, Totient Function, equation (19), credits Sierpiński and Schinzel, and Mitrinović and Sándor. The existing Lean proof is credited below. [References](../20261205T1626Z-classical-support/classical-Lehmer-comparison.md)
+
 Let ρ(m)=φ(m)/m. Fix positive integers a,b with 0<a/b<1. For a positive integer m write k=bφ(m)−am. Suppose a/b is attained and let D be the squarefree kernel of any integer attaining it.
 
 ## A classification without a restriction on the prime support

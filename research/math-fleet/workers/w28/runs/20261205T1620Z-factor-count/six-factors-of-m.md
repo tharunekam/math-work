@@ -1,5 +1,7 @@
 # Complete classification through six prime factors of m
 
+Under n=3m this range is the part divisible by 3 of the classical equation 2φ(n)=n+1 with at most seven primes in n. Lehmer and Wong classified that range. These computations independently reproduce it. [References](../20261205T1626Z-classical-support/classical-Lehmer-comparison.md)
+
 The positive integers $m$ satisfying $4\varphi(m)=3m+1$ and having at most six distinct prime factors are exactly
 
 $$

@@ -1,5 +1,7 @@
 # All solutions with at most five primes in m
 
+Lehmer’s classification through six primes in n covers this range under n=3m. These computations independently reproduce it. [References](../20261205T1626Z-classical-support/classical-Lehmer-comparison.md)
+
 The complete list of positive integers m with 4φ(m)=3m+1 and at most five distinct prime factors is
 
     1, 5, 85, 21845, 27874645, 1431655765, 2330987557377365.

@@ -1,5 +1,7 @@
 # The complete one- and two-prime extension graph from 1
 
+Under n=3m this is the component beginning at 3 of Bhattacharjee’s Theorem 1.7 and Table 9. The certificate below independently reproduces those edges. [References](../20261205T1626Z-classical-support/classical-Lehmer-comparison.md)
+
 Call a positive integer $m$ a solution when $4\varphi(m)=3m+1$. An extension multiplies a solution by one or two distinct primes, each coprime to the parent, and gives another solution. Starting at 1 and allowing arbitrarily many extensions gives **exactly seven solutions and nine directed edges**. The two terminal vertices are 1,431,655,765 and 2,330,987,557,377,365.
 
 | Parent $m$ | Primes for each one-prime extension | Primes for each two-prime extension |

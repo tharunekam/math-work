@@ -1,5 +1,7 @@
 # Complete classification for three-prime supports with both odd bases at most 31
 
+Both numerical witnesses correspond under n=3m to classical examples in A050474. The restriction for the exhaustive calculation below is on the prime factors of n+1. [References](../20261205T1626Z-classical-support/classical-Lehmer-comparison.md)
+
 Let N=4φ(m)=3m+1 have exactly three distinct prime divisors, written 2, r, s with r<s≤31. Then r=11, s=29 and the complete list is
 
 | m | prime factorization of m | N |
