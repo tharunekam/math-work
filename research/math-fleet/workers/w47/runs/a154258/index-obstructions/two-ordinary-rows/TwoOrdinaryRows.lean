@@ -7,7 +7,7 @@ set_option maxHeartbeats 0
 
 namespace A154258.TwoOrdinaryRows
 
-private def state (m n : Nat) := (Nat.fib n % m, Nat.fib (n+1) % m)
+def state (m n : Nat) := (Nat.fib n % m, Nat.fib (n+1) % m)
 private def step (m : Nat) (v : Nat × Nat) := (v.2,(v.1+v.2)%m)
 
 private theorem state_step (m n : Nat) : state m (n+1) = step m (state m n) := by
@@ -35,26 +35,26 @@ private theorem reduce_state (m T : Nat) (cycle : state m T = state m 0) (n : Na
     | succ k ih => rw [Nat.mul_succ,← Nat.add_assoc,period,ih]
   simpa only [Nat.mod_add_div] using it (n%T) (n/T)
 
-private def checked (m a v : Nat) (columns : List Nat) : Bool :=
-  (List.range 240).all fun i =>
+def checked (m a v T : Nat) (columns : List Nat) : Bool :=
+  (List.range T).all fun i =>
     let h := v + Nat.fastFib i ^ 2
     columns.any fun q => decide (1 < q ∧ q ∣ m ∧ a % q = h % q ∧ (q + h) % m ≠ a)
 
-private theorem omitted {m a v : Nat} (ha : a < m) (columns : List Nat)
-    (cycle : state m 240 = state m 0) (bound : checked m a v columns = true)
+theorem omitted {m a v T : Nat} (ha : a < m) (hT : 0 < T) (columns : List Nat)
+    (cycle : state m T = state m 0) (bound : checked m a v T columns = true)
     (p t : Nat) (hp : p.Prime) : (p + v + Nat.fib t ^ 2) % m ≠ a := by
   intro reaches
-  let h := v + Nat.fastFib (t % 240) ^ 2
-  have fibmod : Nat.fib t ≡ Nat.fastFib (t % 240) [MOD m] := by
+  let h := v + Nat.fastFib (t % T) ^ 2
+  have fibmod : Nat.fib t ≡ Nat.fastFib (t % T) [MOD m] := by
     rw [Nat.fastFib_eq]
-    exact congrArg Prod.fst (reduce_state m 240 cycle t)
+    exact congrArg Prod.fst (reduce_state m T cycle t)
   have shiftmod : v + Nat.fib t ^ 2 ≡ h [MOD m] := (fibmod.pow 2).add_left v
   have exactmod : p + (v + Nat.fib t ^ 2) ≡ a [MOD m] := by
     change (p + (v + Nat.fib t ^ 2)) % m = a % m
     rw [← Nat.add_assoc, reaches, Nat.mod_eq_of_lt ha]
   have reduced : p + h ≡ a [MOD m] := (shiftmod.add_left p).symm.trans exactmod
-  have ix : t % 240 ∈ List.range 240 := List.mem_range.mpr (Nat.mod_lt _ (by decide))
-  have cell := List.all_eq_true.mp bound (t % 240) ix
+  have ix : t % T ∈ List.range T := List.mem_range.mpr (Nat.mod_lt _ hT)
+  have cell := List.all_eq_true.mp bound (t % T) ix
   obtain ⟨q, _, hit⟩ := List.any_eq_true.mp cell
   have cert : 1 < q ∧ q ∣ m ∧ a % q = h % q ∧ (q + h) % m ≠ a := of_decide_eq_true hit
   obtain ⟨positive, factor, same, unequal⟩ := cert
@@ -81,18 +81,18 @@ theorem even_rows_impossible (p t : Nat) (hp : p.Prime) :
     (p + Nat.fib 2 + Nat.fib t ^ 2) % 1647030 ≠ 1230386 ∧
     (p + Nat.fib 3 + Nat.fib t ^ 2) % 1647030 ≠ 1230386 := by
   constructor
-  · exact omitted (v := 1) (by decide) [2,3,5,7,11,23,31] cycle1647030
+  · exact omitted (v := 1) (by decide) (by decide) [2,3,5,7,11,23,31] cycle1647030
       (by decide +kernel) p t hp
-  · exact omitted (v := 2) (by decide) [2,3,5,7,11,23,31] cycle1647030
+  · exact omitted (v := 2) (by decide) (by decide) [2,3,5,7,11,23,31] cycle1647030
       (by decide +kernel) p t hp
 
 theorem odd_rows_impossible (p t : Nat) (hp : p.Prime) :
     (p + Nat.fib 2 + Nat.fib t ^ 2) % 67528230 ≠ 27922217 ∧
     (p + Nat.fib 4 + Nat.fib t ^ 2) % 67528230 ≠ 27922217 := by
   constructor
-  · exact omitted (v := 1) (by decide) [2,3,5,7,11,23,31,41] cycle67528230
+  · exact omitted (v := 1) (by decide) (by decide) [2,3,5,7,11,23,31,41] cycle67528230
       (by decide +kernel) p t hp
-  · exact omitted (v := 3) (by decide) [2,3,5,7,11,23,31,41] cycle67528230
+  · exact omitted (v := 3) (by decide) (by decide) [2,3,5,7,11,23,31,41] cycle67528230
       (by decide +kernel) p t hp
 
 end A154258.TwoOrdinaryRows
