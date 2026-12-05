@@ -563,3 +563,104 @@ end A154258.Lifting
 #print axioms A154258.Lifting.negative_successor_alternatives
 #print axioms A154258.Lifting.negative_complementary_state_sum
 #print axioms A154258.Lifting.negative_state_difference
+
+namespace A154258.Lifting
+
+/-- The residue of any positive-state return is zero in a minimal period. -/
+theorem positive_state_mod_zero {R : Type*} [CommRing R] (T c : ℕ)
+    (hT : 0 < T)
+    (h0 : (Nat.fib T : R) = 0) (h1 : (Nat.fib (T+1) : R) = 1)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T))
+    (hz : (Nat.fib c : R) = 0) (ho : (Nat.fib (c+1) : R) = 1) :
+    c%T = 0 := by
+  obtain ⟨m0,m1⟩ := state_period_mod T c h0 h1
+  apply hinj (Nat.mod_lt _ hT) hT
+  exact Prod.ext (by simpa using m0.trans hz) (by simpa using m1.trans ho)
+
+/-- The residue of any negative-state return is exactly the half-period. -/
+theorem negative_state_mod_half {R : Type*} [CommRing R] (T c : ℕ)
+    (hT : 0 < T) (hchar : (1 : R) ≠ -1)
+    (h0 : (Nat.fib T : R) = 0) (h1 : (Nat.fib (T+1) : R) = 1)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T))
+    (hz : (Nat.fib c : R) = 0) (hn : (Nat.fib (c+1) : R) = -1) :
+    c%T = T/2 ∧ (Nat.fib (T/2) : R) = 0 ∧ (Nat.fib (T/2+1) : R) = -1 := by
+  obtain ⟨m0,m1⟩ := state_period_mod T c h0 h1
+  have z := m0.trans hz
+  have n := m1.trans hn
+  have hc := negative_state_is_half T (c%T) (Nat.mod_lt _ hT) hchar h0 h1 hinj z n
+  have hi : c%T = T/2 := by omega
+  exact ⟨hi, by simpa only [hi] using z, by simpa only [hi] using n⟩
+
+/-- Opposite full states at increasing indices force their difference to
+be exactly the half-period, with a negative initial state there. -/
+theorem negative_full_state_half_shift {R : Type*} [CommRing R] [IsDomain R]
+    (T a b : ℕ) (hle : a ≤ b) (hb : b < T)
+    (hchar : (1 : R) ≠ -1)
+    (h0 : (Nat.fib T : R) = 0) (h1 : (Nat.fib (T+1) : R) = 1)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T))
+    (hx : (Nat.fib a : R) = -(Nat.fib b : R))
+    (hy : (Nat.fib (a+1) : R) = -(Nat.fib (b+1) : R)) :
+    a+T/2 = b ∧ (Nat.fib (T/2) : R) = 0 ∧ (Nat.fib (T/2+1) : R) = -1 := by
+  let d := b-a
+  have hd : a+d = b := by dsimp [d]; omega
+  have e0 : (Nat.fib (a+d) : R) = -(Nat.fib a : R) := by
+    rw [hd]
+    linear_combination hx
+  have e1 : (Nat.fib (a+d+1) : R) = -(Nat.fib (a+1) : R) := by
+    rw [hd]
+    linear_combination hy
+  obtain ⟨z,n⟩ := negative_state_difference a d e0 e1
+  have hlt : d < T := by dsimp [d]; omega
+  have hc := negative_state_is_half T d hlt hchar h0 h1 hinj z n
+  have hi : d = T/2 := by omega
+  exact ⟨by omega, by simpa only [hi] using z, by simpa only [hi] using n⟩
+
+/-- Exact necessary dihedral condition for a fixed-parity square-coordinate
+collision. Only reflection and (when present) negative half-translation
+can generate a collision. -/
+theorem square_collision_only_dihedral {R : Type*} [CommRing R] [IsDomain R]
+    (T a b : ℕ) (ha : a < T) (hb : b < T)
+    (hpar : a % 2 = b % 2) (hchar : (1 : R) ≠ -1)
+    (h0 : (Nat.fib T : R) = 0) (h1 : (Nat.fib (T+1) : R) = 1)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T))
+    (he : (Nat.fib a : R)^2 = (Nat.fib b : R)^2) :
+    a = b ∨ (a+b)%T = 0 ∨
+      ((a+T/2 = b ∨ b+T/2 = a ∨ (a+b)%T = T/2) ∧
+        (Nat.fib (T/2) : R) = 0 ∧ (Nat.fib (T/2+1) : R) = -1) := by
+  have hT : 0 < T := by omega
+  have hp : ((Nat.fib a : R)-(Nat.fib b : R)) *
+      ((Nat.fib a : R)+(Nat.fib b : R)) = 0 := by linear_combination he
+  rcases mul_eq_zero.mp hp with h | h
+  · have e := sub_eq_zero.mp h
+    by_cases ho : a%2 = 1
+    · rcases odd_collision_only_reflection T a b ha hb ho (hpar.symm.trans ho) h0 h1 hinj e with h | h
+      · exact Or.inl h
+      · exact Or.inr (Or.inl (by rw [h]; simp))
+    · have haeven : a%2 = 0 := by omega
+      rcases even_collision_only_half_reflection T a b ha hb haeven (hpar.symm.trans haeven)
+        hchar h0 h1 hinj e with h | ⟨hi,z,n⟩
+      · exact Or.inl h
+      · exact Or.inr (Or.inr ⟨Or.inr (Or.inr hi),z,n⟩)
+  · have e : (Nat.fib a : R) = -(Nat.fib b : R) := by linear_combination h
+    rcases negative_successor_alternatives a b hpar e with hs | hs
+    · by_cases hl : a ≤ b
+      · obtain ⟨hi,z,n⟩ := negative_full_state_half_shift T a b hl hb hchar h0 h1 hinj e hs
+        exact Or.inr (Or.inr ⟨Or.inl hi,z,n⟩)
+      · have e' : (Nat.fib b : R) = -(Nat.fib a : R) := by linear_combination e
+        have hs' : (Nat.fib (b+1) : R) = -(Nat.fib (a+1) : R) := by linear_combination hs
+        obtain ⟨hi,z,n⟩ := negative_full_state_half_shift T b a (by omega) ha hchar h0 h1 hinj e' hs'
+        exact Or.inr (Or.inr ⟨Or.inr (Or.inl hi),z,n⟩)
+    · obtain ⟨z,n⟩ := negative_complementary_state_sum a b e hs
+      by_cases ho : a%2 = 1
+      · rw [neg_one_pow_eq_pow_mod_two, show (a+1)%2 = 0 by omega, pow_zero] at n
+        obtain ⟨hi,z',n'⟩ := negative_state_mod_half T (a+b) hT hchar h0 h1 hinj z n
+        exact Or.inr (Or.inr ⟨Or.inr (Or.inr hi),z',n'⟩)
+      · rw [neg_one_pow_eq_pow_mod_two, show (a+1)%2 = 1 by omega, pow_one, neg_neg] at n
+        exact Or.inr (Or.inl (positive_state_mod_zero T (a+b) hT h0 h1 hinj z n))
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.positive_state_mod_zero
+#print axioms A154258.Lifting.negative_state_mod_half
+#print axioms A154258.Lifting.negative_full_state_half_shift
+#print axioms A154258.Lifting.square_collision_only_dihedral
