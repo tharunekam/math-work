@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 import DensityConfigurations
-import ForestConfigurations
+import AcyclicConfigurations
 import NonuniformConfigurations
 import VariableRange
 
@@ -44,7 +44,7 @@ def RankRangeCovered {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n) : Prop :=
 statement. This theorem assumes that remaining mathematical obligation. -/
 theorem solution_of_remaining
     (finish : ∀ (V : Type) (n : ℕ) (C : Erdos19.EFLConfig V n),
-      ¬ DensityCovered C → ¬ RankRangeCovered C → ¬ SparseForestCovered C →
+      ¬ DensityCovered C → ¬ RankRangeCovered C → ¬ SparseAcyclicCovered C →
         C.graph.chromaticNumber = n) :
     type_of% @Erdos19.erdos_19 := by
   classical
@@ -59,8 +59,8 @@ theorem solution_of_remaining
   by_cases bounded : RankRangeCovered C
   · obtain ⟨r, R, hr, ranks, limit⟩ := bounded
     exact rankwise_density_chromaticNumber C hr ranks limit
-  by_cases forest : SparseForestCovered C
-  · exact sparse_forest_chromaticNumber C forest
+  by_cases forest : SparseAcyclicCovered C
+  · exact sparse_acyclic_chromaticNumber C forest
   exact finish V n C dense bounded forest
 
 end Erdos19Packing
