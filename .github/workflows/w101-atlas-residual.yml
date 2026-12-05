@@ -1,0 +1,58 @@
+name: W101 atlas residual coordinates
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-atlas-residual.yml'
+      - 'research/math-fleet/workers/w101/packing/r121/atlas_residual.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  residual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { low: 39, high: 44 }
+          - { low: 46, high: 52 }
+          - { low: 54, high: 58 }
+          - { low: 59, high: 64 }
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      LANE: research/math-fleet/workers/w101/packing/r121
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w101/packing/r121
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47491211169
+          pattern: w101-source-*-0c408f42e723ca08274af8a11eaa22b0f1ad45b4
+          path: atlas
+          merge-multiple: true
+      - name: Test the smallest new residual inventories
+        env:
+          LOW: ${{ matrix.low }}
+          HIGH: ${{ matrix.high }}
+        run: |
+          set -euo pipefail
+          test "$(find atlas -name 'net*.jsonl.gz' | wc -l)" -eq 4
+          python -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'sympy==1.13.3'
+          g++ -std=c++17 -O3 "$LANE/pack.cpp" -o "$RUNNER_TEMP/pack"
+          mkdir results
+          python -u "$LANE/atlas_residual.py" --atlas atlas --solver "$RUNNER_TEMP/pack" --lo "$LOW" --hi "$HIGH" --replacements 1 --max-tiles 24 --depth 5 --budget 600000 --cases 400 --workers 2 --out results | tee results/run.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-residual-${{ matrix.low }}-${{ matrix.high }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
