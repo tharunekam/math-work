@@ -1,0 +1,73 @@
+name: W40 compact 95-case canonical proof
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/compact-run-47452725007/verified-complete.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  link:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: lefttosolve2/open-math-agents
+          ref: f29c9f5d6c9a47b6d440eb78150d0b1fcf526ecd
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/Erdos107.erdos_107*
+      - name: Restore the pinned Lean and Mathlib runtime
+        run: |
+          set -euo pipefail
+          script="evidence/$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum -c
+          sh "$script" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          "$HOME/.elan/bin/lean" --version | grep -F '819816b2'
+          "$HOME/.elan/bin/lake" exe cache get || "$HOME/.elan/bin/lake" exe cache get
+          "$HOME/.elan/bin/lake" build FormalConjecturesUtil
+      - name: Verify every case, object, aggregate index, and canonical prerequisite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! command -v mksquashfs >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -y squashfs-tools
+          fi
+          python3 "evidence/$PACKET/resume-g2/hosted/compact_link.py" restore stage
+      - name: Link 95 compact proofs and 61 reflected pairs to the original upstream H1
+        run: python3 "evidence/$PACKET/resume-g2/hosted/compact_link.py" link stage --formal formal --upstream upstream
+      - name: Archive proof terms, input hashes, original theorem and kernel receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-compact-canonical-${{ github.sha }}
+          path: |
+            stage/report/
+            stage/canonical/prerequisite-receipt.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Release the proof object filesystem
+        if: always()
+        run: if mountpoint -q stage/objects; then sudo umount stage/objects; fi
