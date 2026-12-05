@@ -1,0 +1,31 @@
+name: W40 authenticated authored upstream PR audit
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/w40-authored-pr-readback.yml]
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+  statuses: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/audit_authored_prs.py
+      - name: Inspect PRs and exact Git blobs without modifying upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/audit_authored_prs.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-authored-pr-readback-${{ github.sha }}
+          path: author-pr-audit.json
+          retention-days: 30
+          if-no-files-found: error
