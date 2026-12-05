@@ -1,0 +1,49 @@
+{
+  "scope": "Standalone finite prefix-energy lemma",
+  "run_id": 47468567663,
+  "job_id": 145511318468,
+  "workflow_conclusion": "failure",
+  "workflow_note": "The prefix-energy compile and axiom audit both passed. Other modules generated documentation warnings in the audit wrapper. The combined run is being rechecked.",
+  "commit": "f67868e52a2a5d8b4a0f73f2d008a10cfd81f2d4",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "W69Energy.lean": {
+      "sha256": "da4891f7e0f125325d0c4fba34bd5e99e900553702de4c0dde0f27d82aa742fb",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean -o \"$1\" \"$2\"",
+          "check",
+          "W69Objects/W69Energy.olean",
+          "W69Energy.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean W69Audit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Energy.prefix_square_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "passed": true
+    }
+  }
+}
