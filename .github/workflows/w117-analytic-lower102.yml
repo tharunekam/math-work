@@ -33,10 +33,12 @@ jobs:
           export LEAN_PATH="$PWD"
           python3 -I certify_halves.py | tee "$root/lower-results/coverage.txt"
           python3 -I -c 'import sys; sys.path.insert(0,"."); import gen_class'
-          for name in LowerRules LowerPack LowerClass LowerLocal $(printf 'HalfCase%02d ' {0..37}) $(printf 'ClassPart%02d ' {0..16}) NoSparse EightLocal; do
-            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$name.olean" "$name.lean" 2>&1 | tee "$root/lower-results/$name.log"
-            sha256sum "$name.lean" "$name.olean" | tee -a "$root/lower-results/hashes.txt"
-          done
+          python3 -I audit_tables.py | tee "$root/lower-results/native-physical-validation.txt"
+          python3 -I assemble_core.py all
+          cp all-source-lines.json native-physical-sources.json "$root/lower-results/"
+          /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o allLocal102.olean allLocal102.lean 2>&1 | tee "$root/lower-results/ordinary-kernel.log"
+          sha256sum allLocal102.lean allLocal102.olean generated-lower102.tar.xz | tee "$root/lower-results/hashes.txt"
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
