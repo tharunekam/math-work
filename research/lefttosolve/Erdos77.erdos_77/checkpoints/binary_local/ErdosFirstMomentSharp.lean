@@ -17,7 +17,6 @@ private theorem pair_and_diagonal (k : ℕ) : k+2*k.choose 2=k*k := by
   induction k with
   | zero => decide
   | succ k ih =>
-    change k+1+2*((k+1).choose 2)=(k+1)*(k+1)
     have step : (k+1).choose 2=k+k.choose 2:=by
       simpa only [Nat.choose_one_right] using Nat.choose_succ_succ k 1
     rw [step]
