@@ -1,0 +1,55 @@
+{
+  "classification": "failed",
+  "mode": "compact-first",
+  "case": 124,
+  "claim": "Green14.W_3_17.R1.H1.R1.H4",
+  "worker_commit_with_original_formula_bridges": "496b66ac5b0f423fab2ac076b34214cae8e2f134",
+  "verification_commit": "beba9c97604d5fa38f7857c89d9a058fc60e0124",
+  "github_workflow_run": 47495525259,
+  "github_artifact": {
+    "id": 15922289132,
+    "name": "W117-sparse-case124-kernel",
+    "digest": "sha256:1599ba8a3c597c170955e39d87ed26f2b0668bcdc65ed0baf3592bc71a01ec9e",
+    "size": 2291
+  },
+  "source_file": "research/math-fleet/audits/20261205-w117-sparse-cases/SparseCases.lean",
+  "source_sha256": "0039e6103da27f408b973ec20322c3f2e8c18b2c0105b53b59d72a49d69b7a5a",
+  "original_restricted_database_size": 21648,
+  "retained_clause_count": 178,
+  "cube_literals": 46,
+  "signed_hints": 286,
+  "RUP_steps": 5,
+  "final_theorem": "Green17Bridge.Sparse.excludes124",
+  "statement": "\u2200 f : Nat \u2192 Bool, counterexampleCNF.eval f = true \u2192 MatchesCube f cube124 \u2192 False",
+  "axioms": null,
+  "resource_results": {
+    "KernelBridge": {
+      "seconds": 6.63,
+      "peak_kib": 3524600,
+      "exit_code": 0
+    },
+    "ResidualCases": {
+      "seconds": 2.77,
+      "peak_kib": 3498640,
+      "exit_code": 0
+    },
+    "SparseCases": {
+      "seconds": 8.98,
+      "peak_kib": 4701776,
+      "exit_code": 1
+    }
+  },
+  "raw_archive_members": {
+    "KernelBridge.log": "",
+    "KernelBridge.time": "seconds=6.63 max_rss_kb=3524600 exit=0\n",
+    "ResidualCases.log": "'Green17Bridge.exclude_verified_cube' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Green17Bridge.unsat_of_residual_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "ResidualCases.time": "seconds=2.77 max_rss_kb=3498640 exit=0\n",
+    "SparseCases.log": "SparseCases.lean:81:2: error: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n'Green17Bridge.Sparse.excludes124' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+    "SparseCases.time": "Command exited with non-zero status 1\nseconds=8.98 max_rss_kb=4701776 exit=1\n",
+    "commands.txt": "lake env lean -o KernelBridge.olean KernelBridge.lean\nlake env lean -o ResidualCases.olean ResidualCases.lean\nlake env lean -o SparseCases.olean SparseCases.lean\n",
+    "formal-base.txt": "9097e2f90e66d2f6244209cb1c07f7120d17ec53\n",
+    "lean-version.txt": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "source-commit.txt": "beba9c97604d5fa38f7857c89d9a058fc60e0124\n",
+    "sources.sha256": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a  KernelBridge.lean\n97a6a3211f56031deaa55a34779c4d1467408a8359aa3bee74bde182fc4be564  ResidualCases.lean\n0039e6103da27f408b973ec20322c3f2e8c18b2c0105b53b59d72a49d69b7a5a  SparseCases.lean\n"
+  }
+}

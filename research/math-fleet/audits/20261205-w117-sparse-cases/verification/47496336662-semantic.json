@@ -1,0 +1,77 @@
+{
+  "classification": "accepted",
+  "mode": "semantic",
+  "case": 124,
+  "claim": "Green14.W_3_17.R1.H1.R1.H4",
+  "worker_commit_with_original_formula_bridges": "496b66ac5b0f423fab2ac076b34214cae8e2f134",
+  "verification_commit": "b46be866ce35bc7e00ff426aac63572fb42bd4ba",
+  "github_workflow_run": 47496336662,
+  "github_artifact": {
+    "id": 15923770761,
+    "name": "W117-sparse-case124-kernel",
+    "digest": "sha256:8a4023549bc838273c39e15f9e8f5de3989380d7333deb8482142ef4fcf793fc",
+    "size": 2439
+  },
+  "source_file": "research/math-fleet/audits/20261205-w117-sparse-cases/SparseCases.lean",
+  "source_sha256": "07d82d7525f7f90e07f75fedaac11b2b513bf50e0ae78be1f5f17b066ce7be94",
+  "original_restricted_database_size": 21648,
+  "retained_clause_count": 178,
+  "cube_literals": 46,
+  "signed_hints": 286,
+  "RUP_steps": 5,
+  "final_theorem": "Green17Bridge.Sparse.excludes124",
+  "statement": "\u2200 f : Nat \u2192 Bool, counterexampleCNF.eval f = true \u2192 MatchesCube f cube124 \u2192 False",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "resource_results": {
+    "KernelBridge": {
+      "seconds": 6.42,
+      "peak_kib": 3511696,
+      "exit_code": 0
+    },
+    "ResidualCases": {
+      "seconds": 2.59,
+      "peak_kib": 3489380,
+      "exit_code": 0
+    },
+    "SparseCases": {
+      "seconds": 8.51,
+      "peak_kib": 3738208,
+      "exit_code": 0
+    }
+  },
+  "raw_archive_members": {
+    "KernelBridge.log": "",
+    "ResidualCases.log": "'Green17Bridge.exclude_verified_cube' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Green17Bridge.unsat_of_residual_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "KernelBridge.time": "seconds=6.42 max_rss_kb=3511696 exit=0\n",
+    "ResidualCases.time": "seconds=2.59 max_rss_kb=3489380 exit=0\n",
+    "SparseCases.log": "'Green17Bridge.Sparse.excludes124' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "SparseCases.time": "seconds=8.51 max_rss_kb=3738208 exit=0\n",
+    "commands.txt": "lake env lean -j1 -o KernelBridge.olean KernelBridge.lean\nlake env lean -j1 -o ResidualCases.olean ResidualCases.lean\nlake env lean -j1 -o SparseCases.olean SparseCases.lean\n",
+    "formal-base.txt": "9097e2f90e66d2f6244209cb1c07f7120d17ec53\n",
+    "lean-version.txt": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "oleans.sha256": "1818330f7b47f09acad552fdeab9356fe8306fb8b86b42e1fae7add6e8f5555a  KernelBridge.olean\n7e304592916f8c19c96f3dd2da29758605be1f7df360d2a8b03c0d1b9e7afb2f  ResidualCases.olean\n01dfc3a8f23d1f5b3dc753b5a393d28a75a3e08033656b8a5068fea795abca29  SparseCases.olean\n",
+    "source-commit.txt": "b46be866ce35bc7e00ff426aac63572fb42bd4ba\n",
+    "sources.sha256": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a  KernelBridge.lean\n97a6a3211f56031deaa55a34779c4d1467408a8359aa3bee74bde182fc4be564  ResidualCases.lean\n07d82d7525f7f90e07f75fedaac11b2b513bf50e0ae78be1f5f17b066ce7be94  SparseCases.lean\n"
+  },
+  "git_source_blob": "f3f8cbcf26ae3e289c7c8b6c285b2c0f10621022",
+  "provenance_row_counts": {
+    "red_ap_3": 116,
+    "blue_ap_17": 20,
+    "terminal_pairs": 8,
+    "assumed_cube_units": 34
+  },
+  "machine_commands_and_environment": {
+    "workflow": "https://github.com/tharunekam/math-work/blob/b46be866ce35bc7e00ff426aac63572fb42bd4ba/.github/workflows/w117-aux-sparse-cases.yml",
+    "run_job_url": "https://github.com/tharunekam/math-work/actions/runs/47496336662/job/145600190571",
+    "command": "LEAN_PATH=\"$PWD:$(lake env printenv LEAN_PATH)\" /usr/bin/time -f 'seconds=%e max_rss_kb=%M exit=%x' -o \"../receipts/${module}.time\" lake env bash -c 'export LEAN_PATH=\"$PWD:$LEAN_PATH\"; exec lean -j1 -o \"$1.olean\" \"$1.lean\"' bash \"$module\"",
+    "modules": [
+      "KernelBridge",
+      "ResidualCases",
+      "SparseCases"
+    ]
+  }
+}
