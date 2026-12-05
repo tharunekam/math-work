@@ -1,0 +1,71 @@
+name: W100 exact quartic support determinants
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-quartic-diagonal-certificates.yml'
+      - 'research/math-fleet/workers/w100/quartic-rigidity/**'
+permissions:
+  contents: read
+jobs:
+  diagonal:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/quartic-rigidity/
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the two binary tensor calculations
+        run: |
+          set -euo pipefail
+          python3 -m venv quartic-venv
+          quartic-venv/bin/python -m pip --disable-pip-version-check install sympy==1.14.0
+          quartic-venv/bin/python work/research/math-fleet/workers/w100/quartic-rigidity/verify_planar.py
+          quartic-venv/bin/python work/research/math-fleet/workers/w100/quartic-rigidity/verify_support_plane.py
+      - name: Reconstruct the integer minors
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 work/research/math-fleet/workers/w100/quartic-rigidity/verify_diagonal.py | tee results/minors.log
+          cp work/research/math-fleet/workers/w100/quartic-rigidity/DiagonalBlocks.lean formal/DiagonalBlocks.lean
+      - name: Install the catalog Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check the ten real kernel implications and reimport them
+        run: |
+          set -euo pipefail
+          cd formal
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o .lake/build/lib/lean/DiagonalBlocks.olean DiagonalBlocks.lean
+          echo 'import DiagonalBlocks' > VerifyDiagonal.lean
+          for support in 1 2 3 4; do
+            for active in $(seq 1 "$support"); do
+              echo "#print axioms MidpointQuartic.Diagonal.block_${support}_${active}" >> VerifyDiagonal.lean
+            done
+          done
+          lake env lean VerifyDiagonal.lean | tee ../results/kernel.log
+          test "$(grep -c 'depends on axioms' ../results/kernel.log)" -eq 10
+          if grep -E 'sorryAx|admitAx' ../results/kernel.log; then exit 1; fi
