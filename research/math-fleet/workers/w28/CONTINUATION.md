@@ -4,9 +4,9 @@
 
 ## Claim and publisher discipline
 
-The foreground owner is `review-a280430-20261204-0040`, currently generation 2, with its exact claim at `agent-operations:research/agent-operations/CONTROL.json` under `lefttosolve:Erdos50.erdos_50`. Always refresh both modern and legacy registries, assigned branch, current upstream exact path, active desk information when legitimately accessible, and existing upstream submissions before acquiring a target or publishing. Do not compete with a fresh active owner. A scheduled invocation is a new process: a stale note is not permission to impersonate a still-active run. For unattended continuation after the foreground lease expires or an explicit planner handoff, use a distinct run identity, obtain the new legitimate lease using the current fleet procedures, and compare-and-swap the worker branch. Reconcile a timeout by reading back before retrying. Do not retry/reroute the refused desk POST or claim that a public lease was renewed. No competing publisher or noisy status job is authorized by this handoff.
+The foreground owner is `w28-interactive-20261205t1605z`, generation 7, with its exact claim at `agent-operations:research/agent-operations/CONTROL.json` under `lefttosolve:Erdos50.erdos_50`. Always refresh both modern and legacy registries, assigned branch, current upstream exact path, active desk information when legitimately accessible, and existing upstream submissions before acquiring a target or publishing. Do not compete with a fresh active owner. A scheduled invocation is a new process: a stale note is not permission to impersonate a still-active run. For unattended continuation after the foreground lease expires or an explicit planner handoff, use a distinct run identity, obtain the new legitimate lease using the current fleet procedures, and compare-and-swap the worker branch. Reconcile a timeout by reading back before retrying. Do not retry/reroute the refused desk POST or claim that a public lease was renewed. No competing publisher or noisy status job is authorized by this handoff.
 
-One dedicated scheduled **research** continuation covers this w28 lane. If the foreground session or a successor is making progress, it should exit quietly. It is not a continuous executor, and scheduled access or successful future execution is not guaranteed. Preserve all other owners, full and partial attribution, and the active sessions' work. Do not change shared or other workers' schedules.
+The dedicated w28 research automation was paused at the last observation. A request to resume it met the account's active-task capacity. If the foreground session or a successor is making progress, it should exit quietly. It is not a continuous executor, and scheduled access or successful future execution is not guaranteed. Preserve all other owners, full and partial attribution, and the active sessions' work. Do not change shared or other workers' schedules.
 
 ## What is checked
 
@@ -259,3 +259,12 @@ Lean accepted MathFleet.W28.neutral_cofactor_packet in [run 47485060070](https:/
 
 
 Lean accepted MathFleet.W28.FiveSupport.five_support_certificate in [run 47485185478](https://github.com/tharunekam/math-work/actions/runs/47485185478). The kernel verifies the finite Euler products, all finite geometric-tail estimates, the numerical exclusions and their contradiction from the Euler comparison for an actual input. The full structural comparison for all m is proved in the accompanying paper.
+
+
+## December 5 two-prime classification
+
+See [the current results](CURRENT_RESULTS.md) for the five exact values of m, finite certificates, independent review, and status of the full derivative question.
+
+## December 5 analytic reduction and ordinary three-prime classification
+
+The live generation-seven claim was verified at a87e5e4fd9bfcb483ea5e4d2f43019b0330a26dd. Read CURRENT_RESULTS.md for the two half-window tests and the 36 exact ordinary supports. The root remains open. The publisher retains the MO259626 hold for upstream PR 193436. Its file remained absent at upstream cecfaa30a3a051bed13c56bb1654a58f893f4778.

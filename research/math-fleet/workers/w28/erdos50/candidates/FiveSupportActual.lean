@@ -307,7 +307,7 @@ theorem ratio_from_cover (r : ℕ) (s : Finset ℕ) (a b : List ℕ)
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 (prodL_nonneg _)) hm
     _ ≤ (prodL (candidates (core r)) * prodL a) * prodL b :=
       mul_le_mul_of_nonneg_left h2 (mul_nonneg (prodL_nonneg _) (prodL_nonneg _))
-    _ ≤ _ := by simpa [prodL, List.map_append, List.prod_append] using hi
+    _ ≤ _ := by simpa [prodL, List.map_append, List.prod_append, mul_assoc] using hi
 
 theorem equation_from_cover (r m N v : ℕ) (s : Finset ℕ) (a b : List ℕ)
     (hr : r = 1 ∨ third r) (hNv : N = 4*v) (hNm : N = 3*m+1)
@@ -368,7 +368,23 @@ theorem block_cost (r a e f A E F : ℕ) (hr : 0 < r) :
       apply Finset.sum_le_sum
       intro k hk
       exact slot_cost _ _ _ _ hr
-    _ = _ := by simp only [strip, segment, Finset.sum_mul, Finset.mul_sum, mul_assoc]
+    _ = _ := by
+      let x := fun i : ℕ => (1/2:ℚ)^(a+i)
+      let y := fun j : ℕ => (1/5:ℚ)^(e+j)
+      let z := fun k : ℕ => (zbase r)^(f+k)
+      change (∑ i ∈ Finset.range A, ∑ j ∈ Finset.range E, ∑ k ∈ Finset.range F,
+        x i * y j * z k) = ((∑ i ∈ Finset.range A, x i) * (∑ j ∈ Finset.range E, y j)) *
+          (∑ k ∈ Finset.range F, z k)
+      have hxy : (∑ i ∈ Finset.range A, ∑ j ∈ Finset.range E, x i * y j) =
+          (∑ i ∈ Finset.range A, x i) * (∑ j ∈ Finset.range E, y j) := by
+        rw [Finset.sum_mul]
+        simp only [Finset.mul_sum]
+      calc
+        _ = (∑ i ∈ Finset.range A, ∑ j ∈ Finset.range E, x i * y j) *
+              (∑ k ∈ Finset.range F, z k) := by
+          simp only [Finset.sum_mul]
+          simp only [Finset.mul_sum]
+        _ = _ := by rw [hxy]
 
 theorem overflow_cost (r B : ℕ) (hr : r=1 ∨ 2≤r) :
     lossL (overflow r B) ≤ tail r := by
@@ -569,7 +585,12 @@ theorem nat_euler (m : ℕ) :
     | simpa [mul_comm] using Nat.totient_mul_prod_primeFactors m
     | exact?
   have hq : (m.totient:ℚ) * (∏ p ∈ m.primeFactors, (p:ℚ)) =
-      (m:ℚ) * (∏ p ∈ m.primeFactors, ((p-1:ℕ):ℚ)) := by exact_mod_cast hnat
+      (m:ℚ) * (∏ p ∈ m.primeFactors, ((p-1:ℕ):ℚ)) := by
+    first
+    | simpa only [map_mul, map_prod, Nat.castRingHom_apply] using
+        congrArg (Nat.castRingHom ℚ) hnat
+    | simpa only [Nat.cast_mul, Nat.cast_prod] using
+        congrArg (fun t : ℕ => (t : ℚ)) hnat
   have hpos : 0 < ∏ p ∈ m.primeFactors, (p:ℚ) := by
     apply Finset.prod_pos
     intro p hp
@@ -675,8 +696,8 @@ theorem five_support_actual (r T b c m : ℕ)
       change (271:ℚ)/360 < lower 1
       exact lt_trans (by norm_num : (271:ℚ)/360 < 813/1000) pure_bound
     · exact third_bound r h
-  have hmpos : 0<m := by omega
-  have hmposQ : (0:ℚ)<(m:ℚ) := by exact_mod_cast hmpos
+  have hmpos : 0 < m := by omega
+  have hmposQ : (0:ℚ) < (m:ℚ) := by exact_mod_cast hmpos
   have hh := mul_lt_mul_of_pos_right (hlow.trans_le hg) hmposQ
   rw [nat_euler m] at hh
   have hm90 : m<90 := by

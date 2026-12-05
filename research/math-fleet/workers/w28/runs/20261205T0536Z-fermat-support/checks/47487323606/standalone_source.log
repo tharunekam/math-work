@@ -1,0 +1,100 @@
+W28Candidate.lean:310:16: error: Type mismatch: After simplification, term
+  hi
+ has type
+  (List.map factor (candidates (core r))).prod * ((List.map factor a).prod * (List.map factor b).prod) ≤
+    ∏ p ∈ s, factor p
+but is expected to have type
+  (List.map factor (candidates (core r))).prod * (List.map factor a).prod * (List.map factor b).prod ≤ ∏ p ∈ s, factor p
+W28Candidate.lean:336:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+W28Candidate.lean:345:19: warning: This simp argument is unused:
+  h.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slot, h, h.2, lossL, zbase]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W28Candidate.lean:345:24: warning: This simp argument is unused:
+  h.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slot, h, h.1, lossL, zbase]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W28Candidate.lean:355:40: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_eq_mul_inv, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W28Candidate.lean:371:13: error: unsolved goals
+r a e f A E F : ℕ
+hr : 0 < r
+⊢ ∑ x ∈ Finset.range A,
+      ∑ x_1 ∈ Finset.range E, ∑ x_2 ∈ Finset.range F, (1 / 2) ^ (a + x) * ((1 / 5) ^ (e + x_1) * zbase r ^ (f + x_2)) =
+    ∑ x ∈ Finset.range F,
+      ∑ x_1 ∈ Finset.range E, ∑ x_2 ∈ Finset.range A, (1 / 2) ^ (a + x_2) * ((1 / 5) ^ (e + x_1) * zbase r ^ (f + x))
+W28Candidate.lean:572:56: error: mod_cast has type
+  m.totient * ∏ p ∈ m.primeFactors, p = m * ∏ p ∈ m.primeFactors, (p - 1)
+but is expected to have type
+  ↑m.totient * ∏ p ∈ m.primeFactors, ↑p = ↑(m * ∏ i ∈ m.primeFactors, (i - 1))
+W28Candidate.lean:586:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+W28Candidate.lean:586:6: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+W28Candidate.lean:678:18: error: unexpected token ':='; expected term
+W28Candidate.lean:678:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Matroid ?m.1317) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Matroid ?m.1317
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+W28Candidate.lean:611:50: error: unsolved goals
+case hmpos
+r T b c m : ℕ
+hr : r = 1 ∨ Nat.Prime r
+hr2 : r ≠ 2
+hr5 : r ≠ 5
+hb : 0 < b
+hc : r = 1 ∨ 0 < c
+heq : 4 * m.totient = 3 * m + 1
+hshape : 4 * m.totient = 2 ^ T * 5 ^ b * r ^ c
+hFive : 5 ∣ 4 * m.totient
+hr3 : r ≠ 3
+hcases : r = 1 ∨ third r
+hrOdd : ¬2 ∣ r
+hrat : 4 * ↑m.totient = 3 * ↑m + 1
+hpinfo : ∀ p ∈ m.primeFactors, Nat.Prime p ∧ p ≠ 3 ∧ p ≠ 5
+hrep :
+  ∀ p ∈ m.primeFactors,
+    ∃ a e f, p = shifted r a e f ∧ 1 ≤ a ∧ (a < T + b + c + 1 ∧ e < T + b + c + 1 ∧ f < T + b + c + 1) ∧ (r = 1 → f = 0)
+hg : ratioBound r ≤ ∏ p ∈ m.primeFactors, factor p
+hlow : 271 / 360 < ratioBound r
+⊢ sorry <m sorry
+
+r T b c m : ℕ
+hr : r = 1 ∨ Nat.Prime r
+hr2 : r ≠ 2
+hr5 : r ≠ 5
+hb : 0 < b
+hc : r = 1 ∨ 0 < c
+heq : 4 * m.totient = 3 * m + 1
+hshape : 4 * m.totient = 2 ^ T * 5 ^ b * r ^ c
+hFive : 5 ∣ 4 * m.totient
+hr3 : r ≠ 3
+hcases : r = 1 ∨ third r
+hrOdd : ¬2 ∣ r
+hrat : 4 * ↑m.totient = 3 * ↑m + 1
+hpinfo : ∀ p ∈ m.primeFactors, Nat.Prime p ∧ p ≠ 3 ∧ p ≠ 5
+hrep :
+  ∀ p ∈ m.primeFactors,
+    ∃ a e f, p = shifted r a e f ∧ 1 ≤ a ∧ (a < T + b + c + 1 ∧ e < T + b + c + 1 ∧ f < T + b + c + 1) ∧ (r = 1 → f = 0)
+hg : ratioBound r ≤ ∏ p ∈ m.primeFactors, factor p
+hlow : 271 / 360 < ratioBound r
+hmpos : sorry <m sorry
+⊢ False
