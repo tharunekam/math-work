@@ -24,8 +24,8 @@ theorem jump_clock_run (x : Nat → Int → Bool) (seed : Rule30WhiteGap.single 
       (bad : ¬EventuallyPeriodic (v (s+1)) (clock v s)) : Mark x a (s-2) := by
     obtain ⟨T,off,on⟩ := jump_marks base chain s bad
     exact actual_mark x a s (by omega)
-      (constant_from_cycle ppos (pref s (by omega)) off a (by omega))
-      (constant_from_cycle ppos (pref (s+2) (by omega)) on a (by omega))
+      (constant_from_cycle ppos (pref s (by omega)) off a (Nat.le_trans mul outer))
+      (constant_from_cycle ppos (pref (s+2) (by omega)) on a (Nat.le_trans mul outer))
   have first := both i ki (by omega) bi
   have second := both j (by omega) (Nat.le_refl _) bj
   cases b with
