@@ -1,3 +1,5 @@
+import CyclicCoverSieve
+import PrimitiveExceptionalTraces
 import SquarefreeDivisorSieve
 import FiniteSieveMoment
 import PrimitivePointSieve
@@ -322,3 +324,8 @@ import CyclicBoundary
 #print axioms W91.PrimitivePointSieve.exists_point_of_order
 #print axioms W91.SquarefreeDivisorSieve.intersection_eq_product
 #print axioms W91.SquarefreeDivisorSieve.exists_of_divisor_counts
+#print axioms W91.CyclicCoverSieve.powerClass_eq_divisibleClass
+#print axioms W91.CyclicCoverSieve.primitive_from_cover_counts
+#print axioms W91.PrimitiveExceptionalTraces.trace_ne_zero_and_two
+#print axioms W91.PrimitiveExceptionalTraces.norm_eq_one_of_two_eq_zero
+#print axioms W91.PrimitiveExceptionalTraces.residual_quartic

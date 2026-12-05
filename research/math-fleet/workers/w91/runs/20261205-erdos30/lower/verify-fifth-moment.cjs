@@ -6,7 +6,7 @@ const {gcd, quadraticField, longestEmpty} = require("./verify-projection.cjs");
 function analyze(p) {
   const f=quadraticField(p), {powers,order,add,sub,multiply:mul,divide:div}=f;
   const L=2*(p-1);
-  const row={p,primitive_quartic:0,actual_fifth_site:0,rank_two_certificate:0,rank_mixed_certificate:0};
+  const row={p,primitive_quartic:0,actual_fifth_site:0,rank_two_certificate:0,rank_mixed_certificate:0,rank_cubic_certificate:0,cubic_tested:0,rank_quartic_certificate:0,quartic_tested:0};
   function rank(vectors) {
     const a=vectors.map(v=>v.slice());
     if(a.length===0)return 0;
@@ -32,8 +32,8 @@ function analyze(p) {
     row.primitive_quartic++;
     const trace=z=>2*(z%p)%p, bar=z=>z%p+p*((p-Math.floor(z/p))%p);
     const weight=z=>(1-trace(z)+p)%p;
-    const features=z=>[1,z,mul(z,z),mul(z,bar(z))];
-    const vector=()=>[0,0,0,0];
+    const features=z=>[1,z,mul(z,z),mul(z,bar(z)),mul(mul(z,z),z),mul(mul(z,z),mul(z,z))];
+    const vector=()=>[0,0,0,0,0,0];
     const addRow=(v,s,z)=>features(z).forEach((a,i)=>{v[i]=add(v[i],mul(s,a))});
     // P(s) may be supported on at most two candidate blocks under the short-gap hypothesis.
     const templates=[];
@@ -62,37 +62,76 @@ function analyze(p) {
     }
     // Two omissions away from the four tails contribute only if they are one double direction.
     const Q=p+1, tails=[Q-4,Q-3,Q-2,Q-1], W=i=>X((p-1)*i);
-    const oneOmit=tails.map(i=>[i]), twoOmit=[];
-    for(const i of tails){
-      for(let j=0;j<L;j++)if(i!==j && (!tails.includes(j)||i<j))twoOmit.push([i,j]);
+    const sites=Array.from({length:L},(_,i)=>i);
+    function* choose(values,count,start=0,prefix=[]){
+      if(count===0){yield prefix;return}
+      for(let i=start;i<=values.length-count;i++)
+        yield* choose(values,count-1,i+1,[...prefix,values[i]]);
     }
-    for(let j=0;j<Q-4;j++)twoOmit.push([j,j+Q]);
-    function hermiteMoment(a,b){
-      const omissions=[[[]],oneOmit,twoOmit][a+b];
-      let scalar=0;
-      for(const O of omissions){
-        const nodes=[...tails,...O].map(W);
-        let dd=0;
-        for(const r of new Set(nodes)){
-          if(nodes.filter(v=>v===r).length!==2)continue;
-          const den=nodes.filter(v=>v!==r).reduce((z,v)=>mul(z,sub(r,v)),1);
-          const num=a===0?1:a===1?r:mul(r,r);
-          dd=add(dd,div(num,den));
-        }
-        scalar=add(scalar,mul(X(-O.reduce((s,i)=>s+i,0)),dd));
+    function* omissions(size){
+      if(size===0){yield [];return}
+      // Degree four is needed only at q=19, where direct enumeration is inexpensive.
+      if(size===4){yield* choose(sites,size);return}
+      // Partition by the first omitted singleton in the four tails.
+      for(const h of tails){
+        const others=sites.filter(i=>!tails.includes(i)||i>h);
+        for(const rest of choose(others,size-1))yield [h,...rest];
       }
-      const t=mul(X(L*(L-1)/2),scalar);
-      return sub(a+b===0?sub(0,1):0,a%2?sub(0,t):t);
+      // Without a singleton omission, a double node requires a complete paired direction.
+      if(size>=2){
+        for(let r=0;r<Q-4;r++){
+          const others=sites.filter(i=>i!==r&&i!==r+Q&&!tails.includes(i));
+          for(const rest of choose(others,size-2))yield [r,r+Q,...rest];
+        }
+      }
     }
-    const hermite=[[0,0],[1,0],[2,0],[1,1]].map(([a,b])=>hermiteMoment(a,b));
-    if(m.some((v,i)=>v!==hermite[i]))throw Error("Divided-difference moment disagrees with the phase sum");
-    // The short-gap hypothesis forces the global moment vector into the template row space.
-    const ref=[...templates,hermite];
+    function hermiteMoment(a,b){
+      let scalar=0;
+      for(const omitted of omissions(a+b)){
+        const nodes=[...tails,...omitted].map(W);
+        let coefficient=0;
+        for(const r of new Set(nodes)){
+          if(nodes.filter(z=>z===r).length!==2)continue;
+          const denominator=nodes.filter(z=>z!==r).reduce((acc,z)=>mul(acc,sub(r,z)),1);
+          let numerator=1;
+          for(let i=0;i<a;i++)numerator=mul(numerator,r);
+          coefficient=add(coefficient,div(numerator,denominator));
+        }
+        const exponent=omitted.reduce((sum,j)=>sum+j,0);
+        scalar=add(scalar,mul(X(-exponent),coefficient));
+      }
+      const term=mul(X(L*(L-1)/2),scalar);
+      const result=sub(a+b===0?sub(0,1):0,a%2?sub(0,term):term);
+      return result;
+    }
+    const hermite=[];
+    function verifyMoment(a,b,index){
+      const value=hermiteMoment(a,b);
+      if(value!==m[index])throw Error("Divided-difference moment disagrees with the phase sum");
+      hermite[index]=value;
+    }
+    verifyMoment(0,0,0);verifyMoment(1,0,1);verifyMoment(2,0,2);verifyMoment(1,1,3);
     function separates(cols){
       const cut=r=>cols.map(i=>r[i]);
-      return rank(ref.map(cut))>rank(templates.map(cut));
+      return rank([...templates,hermite].map(cut))>rank(templates.map(cut));
     }
-    const e=separates([0,1,2]), h=separates([0,1,2,3]),actual=longestEmpty(f,u)>=L+5;
+    const e=separates([0,1,2]),h=separates([0,1,2,3]);
+    const actual=longestEmpty(f,u)>=L+5;
+    let cubic=h;
+    if(!cubic){
+      row.cubic_tested++;
+      verifyMoment(3,0,4);
+      cubic=separates([0,1,2,4]);
+    }
+    let quartic=cubic;
+    if(!quartic && 4<p-1){
+      row.quartic_tested++;
+      verifyMoment(4,0,5);
+      quartic=separates([0,1,2,4,5]);
+    }
+    if(quartic&&!actual)throw Error("False fifth-site certificate");
+    if(cubic)row.rank_cubic_certificate++;
+    if(quartic)row.rank_quartic_certificate++;
     if(e)row.rank_two_certificate++;
     if(h)row.rank_mixed_certificate++;
     if(actual)row.actual_fifth_site++;
@@ -104,4 +143,4 @@ function analyze(p) {
 const rows=[];
 for(let p=5;p<=199;p+=2)if(!Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).some(d=>p%d===0))rows.push(analyze(p));
 const total=key=>rows.reduce((n,r)=>n+r[key],0);
-console.log(JSON.stringify({field_count:rows.length,generator_count:total("primitive_quartic"),actual_fifth_site:total("actual_fifth_site"),rank_two_certificate:total("rank_two_certificate"),rank_mixed_certificate:total("rank_mixed_certificate"),false_positives:0,fields:rows},null,2));
+console.log(JSON.stringify({field_count:rows.length,generator_count:total("primitive_quartic"),actual_fifth_site:total("actual_fifth_site"),rank_two_certificate:total("rank_two_certificate"),rank_mixed_certificate:total("rank_mixed_certificate"),rank_cubic_certificate:total("rank_cubic_certificate"),cubic_tested:total("cubic_tested"),rank_quartic_certificate:total("rank_quartic_certificate"),quartic_tested:total("quartic_tested"),false_positives:0,fields:rows},null,2));

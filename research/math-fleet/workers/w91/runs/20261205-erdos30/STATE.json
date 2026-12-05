@@ -23,7 +23,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Exact two-sided all-N Erdős 30. One root goal remains.",
-  "updated_at": "2026-12-05T07:44:13.595Z",
+  "updated_at": "2026-12-05T07:47:33.518Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -366,7 +366,7 @@
       "independent_full_zip_receipt": "research/math-fleet/workers/w91/runs/20261205-erdos30/ci/run-47486164040/ROOT_VERIFIED_RECEIPT.json"
     },
     "submitted_aggregate": {
-      "guard_declarations": 243,
+      "guard_declarations": 248,
       "independent_guard_declarations": 226,
       "scope": "Original research components plus chosen generator, certified examples, sharper two integer rulers and the five-mark obstruction."
     },
@@ -599,17 +599,29 @@
     "sieve_kernel_sources": [
       "FiniteSieveMoment",
       "PrimitivePointSieve",
-      "SquarefreeDivisorSieve"
+      "SquarefreeDivisorSieve",
+      "CyclicCoverSieve"
     ],
     "residuals_independently_matched_to_archived_certificates": true,
-    "interface": "Assumes only squarefree divisor count errors, a finite exceptional set, and a numerical margin. Returns a point with full multiplicative order."
+    "interface": "Assumes only squarefree divisor count errors, a finite exceptional set, and a numerical margin. Returns a point with full multiplicative order.",
+    "exceptional_primitive_places": {
+      "at_most": 8,
+      "none_when": "characteristic two or exponent of q over the prime field at least five",
+      "proof": "lower/primitive-exceptional-traces.md"
+    }
   },
   "fifth_site_rank_test": {
     "proof": "lower/quartic-fifth-second-moment.md",
     "tested": 1130,
-    "certified": 1118,
+    "certified": 1128,
     "actual_positive": 1128,
-    "scope": "44 odd prime fields from 5 through 199; no uniform new gap claim."
+    "scope": "44 odd prime fields from 5 through 199; no uniform new gap claim.",
+    "first_separating_degrees": {
+      "two": 1118,
+      "three": 1126,
+      "four": 1128
+    },
+    "native_stdout_sha256": "404708b24e0d71ad565c5211893bcd36256b0a24db8c249a2caecc19bdf78129"
   },
   "active_site_desk": {
     "confirmed_utc": "2026-12-05T07:37Z",
