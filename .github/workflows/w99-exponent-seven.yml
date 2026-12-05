@@ -66,7 +66,11 @@ jobs:
           test "$(cat results/canonical-commit)" = "$CANONICAL"
           test "$(cat results/formal-commit)" = "$FORMAL"
           test "$(jq -r .meta.upstreamCommit canonical/data/catalog.json)" = "$FORMAL"
-          (cd canonical && python3 -I tools/proof_checkout.py "proofs/$ID.lean" && python3 -I tools/lint.py "proofs/$ID.lean" data/catalog.json) > results/lint.json
+          (
+            cd canonical
+            python3 -I -c 'import runpy, sys; m = runpy.run_path("tools/proof_checkout.py"); m["restore"](m["lint_prerequisites"](sys.argv[1]), sys.argv[2])' "proofs/$ID.lean" "$CANONICAL"
+            python3 -I tools/lint.py "proofs/$ID.lean" data/catalog.json
+          ) > results/lint.json
           installer=evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
           bash "$installer" -y --no-modify-path --default-toolchain none
