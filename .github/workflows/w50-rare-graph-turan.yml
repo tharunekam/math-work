@@ -6,6 +6,7 @@ on:
       - .github/workflows/w50-rare-graph-turan.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RareGraphTuran.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PaletteGraph.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RareTriangle.lean
 permissions:
   contents: read
 concurrency:
@@ -74,7 +75,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/RareGraphTuran finite/ScarceColourCover finite/PaletteGraph; do
+          for module in lines/CollinearRare finite/FrequencyBudget finite/OddRareMass finite/ScarceColourCover finite/OddScarceCore finite/RareGraphTuran finite/PaletteGraph finite/RareTriangle; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
