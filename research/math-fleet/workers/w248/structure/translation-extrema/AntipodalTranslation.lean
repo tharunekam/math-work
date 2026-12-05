@@ -49,7 +49,7 @@ theorem rotation_fixed (a b c d : Int) :
 /-- The real numerator of 1/((d+ci)(e+fi)) is de−cf. -/
 theorem reciprocal_real_bound (c d e f : Int) :
     (d*e-c*f)*(d*e-c*f) ≤ (c*c+d*d)*(e*e+f*f) := by
-  have sq (x : Int) : 0 ≤ x*x := by cases x <;> exact Int.ofNat_zero_le _
+  have sq (x : Int) : 0 ≤ x*x := by cases x <;> exact Int.natCast_nonneg _
   have hs := sq (c*e+d*f)
   have he : (c*c+d*d)*(e*e+f*f) =
       (d*e-c*f)*(d*e-c*f)+(c*e+d*f)*(c*e+d*f) := by grind
