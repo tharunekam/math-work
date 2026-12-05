@@ -1,0 +1,83 @@
+name: W147 complex period change of model
+on:
+  push:
+    branches: [research/math-fleet/w147]
+    paths:
+      - '.github/workflows/w147-complex-period-scaling.yml'
+      - 'research/math-fleet/workers/w147/archimedean-scaling/*.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w147-complex-archimedean-scaling
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w147/archimedean-scaling
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Check change of variables for the complex place
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p kernel/BSDResearch results
+          cp worker/research/math-fleet/workers/w147/archimedean-scaling/*.lean kernel/BSDResearch/
+          cp kernel/BSDResearch/*.lean results/
+          git -C worker rev-parse HEAD > results/worker-commit
+          git -C formal rev-parse HEAD > results/formal-commit
+          sha256sum kernel/BSDResearch/*.lean > results/source-sha256
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version
+          mapfile -t needed < <(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' ../kernel/BSDResearch/*.lean | sort -u)
+          lake exe cache get "${needed[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env printenv LEAN_PATH > ../results/lake-path
+          export LEAN_PATH="$(realpath ../kernel):$(python3 -c 'import os;print(":".join(os.path.abspath(p) for p in open("../results/lake-path").read().strip().split(":")))')"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          cd ../kernel
+          for name in ComplexPeriodScaling; do
+            set +e
+            lean -j2 -o "BSDResearch/$name.olean" "BSDResearch/$name.lean" > "../results/$name.log" 2>&1
+            code=$?
+            set -e
+            echo "$code" > "../results/$name.exit"
+            cat "../results/$name.log"
+            test "$code" -eq 0
+          done
+          python3 - <<'PY'
+          import json, pathlib, re
+          expected = {
+              'ComplexPeriodScaling': ['integral_mul_complex', 'complex_period_variableChange'],
+          }
+          results = pathlib.Path('../results')
+          axioms = {}
+          for module, names in expected.items():
+              lines = (results / (module + '.log')).read_text()
+              for name in names:
+                  full = 'BSDResearch.ComplexPeriod.' + name
+                  match = re.search("'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", lines, re.S)
+                  assert match, (full, lines[-5000:])
+                  used = [axiom.strip() for axiom in match[1].split(',') if axiom.strip()]
+                  assert set(used) <= {'propext', 'Classical.choice', 'Quot.sound'}, (full, used)
+                  axioms[full] = used
+          (results / 'axioms.json').write_text(json.dumps(axioms,indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w147-complex-scaling-${{ github.run_id }}
+          path: results/
