@@ -1,0 +1,53 @@
+name: W47 Lucas certificates for 33 large Fibonacci inputs
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-a154258-lucas.yml
+      - research/math-fleet/workers/w47/runs/a154258/factorial-block/LucasCheck.lean
+      - research/math-fleet/workers/w47/runs/a154258/factorial-block/emit-lucas.py
+      - research/math-fleet/workers/w47/runs/a154258/factorial-block/check-lucas.sh
+      - research/math-fleet/workers/w47/runs/a154258/factorial-block/64-32.json
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and fetch required mathlib modules
+        working-directory: formal
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          lake exe cache get Mathlib.NumberTheory.LucasPrimality Mathlib.Data.Nat.Bits Mathlib.Data.Nat.Fib.Basic
+      - name: Check each lemma file and its axiom report
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          echo '#### Pinned Lean checker output' >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "source=$GITHUB_SHA"
+            echo 'command=lake env bash "$packet/factorial-block/check-lucas.sh" "$packet/factorial-block"'
+            lake env lean --version
+            code=0
+            lake env bash "$packet/factorial-block/check-lucas.sh" "$packet/factorial-block" || code=$?
+            echo "checker_exit=$code"
+            exit "$code"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

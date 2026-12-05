@@ -1,0 +1,96 @@
+{
+  "utc": "2026-12-05 11:54:37 UTC",
+  "owner_release": "9a42e1907a387e35819d8bbeb636690f193aab17",
+  "worker_state_updated": "2026-12-05T11:30:23.752Z",
+  "status": "READY_FOR_PUBLISH",
+  "problem": "mo-361229",
+  "full": {
+    "files": 14,
+    "reductions": 5,
+    "leaves": 9,
+    "waves": [
+      2,
+      6,
+      3,
+      3
+    ],
+    "stock_checker_accepted": true,
+    "validation": "engineering/verify_registered_family.py --require-complete",
+    "validation_exit": 0,
+    "aggregate": "61ec80871818b1a7c4881cc6485f5bacdb552ec9"
+  },
+  "wave_one": {
+    "paths": [
+      {
+        "path": "reductions/mo-361229.R1.lean",
+        "sha256": "5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3",
+        "source_blob": "1076c1f64ae39fd3b80a5a03865465e818357253",
+        "receipt_sha256": "d1ac7fefe714461db9281ddf94d1547aff137f6b0e862a3869468c8aa0e901db"
+      },
+      {
+        "path": "proofs/mo-361229.R1.H1.lean",
+        "sha256": "d7d47f4abcd01836d1a0c0121f23323055198694dc6dc518d5f49f9751760935",
+        "source_blob": "07a0bb11bfc8b422d0c4af6fc813245718b260ab",
+        "receipt_sha256": "a5de45d16f10c340174e306af60c8a9ac34f7f2e056698177bc8442420b39b9f"
+      }
+    ],
+    "source_parent": "b85491a4a87db3b1ec887ee5b139155145929306",
+    "expected_root": "db06abbfc6c42c8e93020fdd845f133b3c530fe9",
+    "source_head": "d53b317b0fdf92ca9f3a053f9cd57b4094c57be9",
+    "bundle_length": 19405,
+    "bundle_sha256": "51f784372c27801ee597e2dacfc340d1152535a50eb2628f1ddeec9fc2e95769",
+    "verified_locally": "git bundle verify; fetched the owner's release ref; git show -s --format=%H,%P,%T; git diff-tree --name-status; git ls-tree for two expected files",
+    "official_pinned_checker": "https://github.com/tharunekam/math-work/actions/runs/47503398091",
+    "stock_verdicts": [
+      "accepted",
+      "accepted"
+    ],
+    "official_checker_imports": [
+      "OMAStatements.S_mo_361229",
+      "OMAReductions.R_mo_361229_R1"
+    ],
+    "style_warnings": "Nonfatal linter suggestions are present in the original checker logs.",
+    "public_intake_merge": "bd1d26affe8f8ca4ae8669669934dce357c705e1",
+    "intake_pr": "https://github.com/tharunekam/math-work/pull/296",
+    "intake_queue": "verification/oma-publication/ready.json entries 70 and 71, paired_submissions[7] (zero-based)",
+    "owner_title": "[batch] mo-361229: reduce domain transfer to reducedness and component counts",
+    "upstream_main_checked": "9f6d8123b4a849b643b886cff809626170c1f9e1",
+    "canonical_statement_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef",
+    "canonical_output_paths_present": [],
+    "checker_linter_workflow_changed_from_release_base": false,
+    "existing_upstream_statement_pr": "https://github.com/lefttosolve2/open-math-agents/pull/117604",
+    "solution_pr_found": null,
+    "exact_head_search": [],
+    "site_earliest": {
+      "enabled": true,
+      "live": true,
+      "earliest": {}
+    },
+    "account_pending_as_of": "2026-12-05T11:30:29.623Z",
+    "account_pending_matched": [],
+    "fork_release_ref": "batch/mo-361229-w29-wave-1-b85491a4a87d",
+    "observed_fork_head": "b85491a4a87db3b1ec887ee5b139155145929306",
+    "original_clean_fork_commit_observed": false,
+    "normal_git_push": {
+      "exit": 128,
+      "message": "could not read Username for https://github.com; terminal prompts disabled"
+    },
+    "authenticated_writes": [
+      "Git blob API: 429 secondary rate limit or read timeout",
+      "Full two-path Git tree: read timeout; expected tree and both source blobs independently returned 404 afterwards",
+      "Per-directory inline-content Git tree writes: MCP internal error; subsequent read also returned internal error",
+      "UTF-8 single-blob retry: GitHub secondary HTTP 429"
+    ],
+    "local_brave": "Originating browser context unavailable. The installed browser-control skill requires verifying the specified Brave family.",
+    "helper": {
+      "branch": "ops/import-w29-wave1-d53b317b",
+      "ref_created": true,
+      "ref_verified_at": "b85491a4a87db3b1ec887ee5b139155145929306",
+      "path": ".github/workflows/import-w29-wave1.yml",
+      "workflow_put": "ReadTimeout",
+      "subsequent_native_ref": "b85491a4a87db3b1ec887ee5b139155145929306",
+      "existing_fork_automation": "The batch PR workflow consumes existing PRs or site receipts. No audited enabled release job accepts an arbitrary clean Git bundle for an exact named fork branch."
+    },
+    "note": "A timeout on a write is not proof it failed. Check both branches, explicit Git objects, current upstream files, and live signed filings before retrying. No PR was created against an empty/scratch head."
+  }
+}

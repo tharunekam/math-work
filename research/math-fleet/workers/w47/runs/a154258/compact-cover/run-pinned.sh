@@ -10,7 +10,7 @@ for name in compact-cover/FiniteCharacter compact-cover/PrimeCharacter compact-c
   short=${name##*/}
   printf 'source %s %s\n' "$name" "$(git hash-object "$src")"
   if grep -Ew 'sorry|admit|axiom|native_decide' "$src"; then exit 1; fi
-  lean -j1 -DautoImplicit=false -o "$out/$short.olean" "$src" 2>&1 | tee "$out/$short.log"
+  lean --root="$(dirname "$src")" -j1 -DautoImplicit=false -o "$out/$short.olean" "$src" 2>&1 | tee "$out/$short.log"
   test -s "$out/$short.olean"
   if grep -E 'sorryAx|warning:|error:' "$out/$short.log"; then exit 1; fi
 done
