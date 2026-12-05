@@ -4,25 +4,37 @@
 #include <cstdint>
 #include <iostream>
 #include <limits>
+#include <string_view>
+#include <string>
 #include <vector>
 
 using Mask = std::uint32_t;
 using std::vector;
+
+struct RowChoice { Mask used, flipped; };
 
 struct Solver {
     int side, n;
     long long limit, visits = 0, complete_axis = 0, coordinate_visits = 0;
     bool reached_limit = false;
     vector<int> width, height, y, x, occupied_to, freed;
-    vector<vector<Mask>> by_width;
+    vector<int> base_width, base_height, minimum_height;
+    vector<vector<RowChoice>> by_width;
+    bool rotate = false;
+    int anchor = -1;
+    int shard = 0, shard_count = 1;
+    long long first_rows = 0, first_rows_completed = 0;
     vector<vector<int>> starts;
     Mask full;
 
-    void subsets(int next, int sum, Mask chosen) {
-        if (chosen) by_width[sum].push_back(chosen);
+    void subsets(int next, int sum, Mask chosen, Mask flipped) {
+        if (chosen) by_width[sum].push_back({chosen,flipped});
         for (int i = next; i < n; ++i) {
-            int new_sum = sum + width[i];
-            if (new_sum <= side) subsets(i+1,new_sum,chosen | (Mask(1)<<i));
+            Mask bit=Mask(1)<<i;
+            if (sum+base_width[i]<=side)
+                subsets(i+1,sum+base_width[i],chosen|bit,flipped);
+            if (rotate && i!=anchor && base_height[i]!=base_width[i] && sum+base_height[i]<=side)
+                subsets(i+1,sum+base_height[i],chosen|bit,flipped|bit);
         }
     }
 
@@ -58,11 +70,20 @@ struct Solver {
             return place_columns(full);
         }
         int need=freed[row];
-        for (Mask chosen : by_width[need]) {
+        const auto& candidates=by_width[need];
+        size_t start = row==0 ? static_cast<size_t>(shard) : 0;
+        size_t increment = row==0 ? static_cast<size_t>(shard_count) : 1;
+        for (size_t candidate=start; candidate<candidates.size(); candidate+=increment) {
+            RowChoice choice=candidates[candidate];
+            Mask chosen=choice.used;
             if ((chosen&unused)!=chosen) continue;
+            if (row==0) ++first_rows;
             bool fits=true;
             for (Mask v=chosen;v;v&=v-1) {
                 int i=std::countr_zero(v);
+                bool turn=(choice.flipped & (Mask(1)<<i))!=0;
+                width[i]=turn ? base_height[i] : base_width[i];
+                height[i]=turn ? base_width[i] : base_height[i];
                 if(row+height[i]>side) { fits=false; break; }
             }
             if (!fits) continue;
@@ -76,7 +97,7 @@ struct Solver {
             bool can_continue = next!=side || ((unused^chosen)==0 && freed[side]==side);
             // Every remaining tile must fit vertically somewhere after this event.
             if (can_continue) for(Mask v=unused^chosen;v;v&=v-1) {
-                if(next+height[std::countr_zero(v)]>side) { can_continue=false; break; }
+                if(next+minimum_height[std::countr_zero(v)]>side) { can_continue=false; break; }
             }
             if (can_continue && sweep(next,unused^chosen)) return true;
             for (Mask v=chosen;v;v&=v-1) {
@@ -84,25 +105,38 @@ struct Solver {
                 freed[row+height[i]]-=width[i];
             }
             if (reached_limit) return false;
+            if (row==0) ++first_rows_completed;
         }
         return false;
     }
 
     bool run() {
         full=(Mask(1)<<n)-1;
-        by_width.resize(side+1); subsets(0,0,0);
+        base_width=width; base_height=height; minimum_height=height;
+        for (int i=0;i<n;++i) {
+            if (anchor==-1 || width[i]*height[i]>width[anchor]*height[anchor]) anchor=i;
+        }
+        if (rotate) for(int i=0;i<n;++i) {
+            if (i!=anchor) minimum_height[i]=std::min(width[i],height[i]);
+        }
+        by_width.resize(side+1); subsets(0,0,0,0);
         y.assign(n,0); x.assign(n,0); occupied_to.assign(side,0);
         freed.assign(side+1,0); freed[0]=side;
         return sweep(0,full);
     }
 };
 
-int main() {
+int main(int argc, char** argv) {
+    bool rotate = argc>=2 && std::string_view(argv[1])=="--rotate";
+    if (argc!=1 && !(rotate && (argc==2 || argc==4))) return 2;
+    int shard=argc==4 ? std::stoi(argv[2]) : 0;
+    int nshard=argc==4 ? std::stoi(argv[3]) : 1;
+    if (shard<0 || shard>=nshard) return 2;
     int side,n;
     long long limit;
     while(std::cin>>side>>n>>limit) {
         if(side<=0 || n<=0 || n>=31 || limit<=0) return 2;
-        Solver s{}; s.side=side; s.n=n; s.limit=limit;
+        Solver s{}; s.side=side; s.n=n; s.limit=limit; s.rotate=rotate; s.shard=shard; s.shard_count=nshard;
         int area=0;
         for(int i=0;i<n;++i) {
             int w,h;
@@ -114,6 +148,11 @@ int main() {
         std::cout<<(found?"witness":s.reached_limit?"partial":"excluded")<<" "<<s.visits
                  <<" "<<s.complete_axis<<" "<<s.coordinate_visits;
         if(found) for(int i=0;i<n;++i) std::cout<<" "<<s.x[i]<<" "<<s.y[i];
+        if (rotate) {
+            if (found) for(int i=0;i<n;++i) std::cout<<" "<<s.width[i]<<" "<<s.height[i];
+            std::cout<<" first_rows "<<s.first_rows_completed<<"/"<<s.first_rows
+                     <<" available "<<s.by_width[side].size();
+        }
         std::cout<<std::endl;
     }
 }
