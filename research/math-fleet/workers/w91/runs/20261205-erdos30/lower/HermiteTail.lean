@@ -20,7 +20,7 @@ private theorem unique_tail_index (w : K) (r : ℕ) (hr : 2 ≤ r) (ho : orderOf
     have he' : w^(i-(r+2))=w^j := by
       calc
         _ = w^(i-(r+2))*w^(r+2) := by rw [hw,mul_one]
-        _ = w^i := by rw [← pow_add,Nat.sub_add_cancel (by omega : r+2≤i)]
+        _ = w^i := by rw [← pow_add,Nat.sub_add_cancel (show r + 2 ≤ i by omega)]
         _ = w^j := he
     have hbad := inj (u := i-(r+2)) (v := j) (by omega) hj' he'
     omega
