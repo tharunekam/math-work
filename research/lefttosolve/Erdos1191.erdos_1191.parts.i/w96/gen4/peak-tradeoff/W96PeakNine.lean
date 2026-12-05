@@ -38,7 +38,9 @@ theorem harmonic_with_exceptions (f : ℕ → ℕ) (I : Finset ℕ) {H j u d : �
     let v := 204+k/u
     have unit : a k*v≤1000000 := Nat.div_mul_le_self _ _
     by_cases member : k∈I
-    · have av := Nat.mul_le_mul_left (a k) (show 200≤v by dsimp [v]; omega)
+    · have least : 200 ≤ v :=
+        (show (200 : ℕ) ≤ 204 by decide).trans (Nat.le_add_right 204 (k/u))
+      have av := Nat.mul_le_mul_left (a k) least
       have b : a k≤5000 := by omega
       simpa only [if_pos member] using
         (Nat.mul_le_mul_right L b).trans (Nat.le_add_left (5000*L) (R*W (u+k)))
@@ -144,8 +146,9 @@ theorem nine_d_thin_card {S : Finset ℕ} (sid : IsSidon (S:Set ℕ)) (pos : 0�
       rw [←pow_mul,←pow_add,←pow_mul]
       exact Nat.pow_le_pow_right (by decide) (by omega)
     apply (Nat.mul_le_mul_right M size).trans
+    change t*M ≤ 2*h
     by_contra! hi
-    have sq := Nat.pow_le_pow_left (show 2*h+1≤t*M by omega) 2
+    have sq := Nat.pow_le_pow_left (Nat.succ_le_of_lt hi) 2
     nlinarith only [sq,powers,Nat.mul_le_mul_left (t^2) bound,Nat.zero_le h]
   have budget : 1000*d*E≤649*T*H := near_energy hd hh peak capH capM
     (cumulative_rational sid pos j K h hh)
