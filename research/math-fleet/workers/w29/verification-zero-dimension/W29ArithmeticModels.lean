@@ -1,5 +1,19 @@
 import W29ArithmeticMass
 
+namespace ProfiniteDomain.Spreading
+
+noncomputable def integerOpenCongr {A B : Type} [CommRing A] [CommRing B]
+    (e : A ≃+* B) (w : ℤ) : Localization.Away (w : A) ≃+* Localization.Away (w : B) :=
+  IsLocalization.ringEquivOfRingEquiv (M := Submonoid.powers (w : A))
+    (T := Submonoid.powers (w : B)) _ _ e (by
+      calc
+        _ = Submonoid.powers (e.toMonoidHom (w : A)) :=
+          Submonoid.map_powers e.toMonoidHom (w : A)
+        _ = _ := congrArg Submonoid.powers
+          ((show e.toMonoidHom (w : A) = e (w : A) from rfl).trans (map_intCast e w)))
+
+end ProfiniteDomain.Spreading
+
 namespace ProfiniteDomain.PointBounds
 
 open Polynomial
