@@ -1,0 +1,184 @@
+{
+  "schema": "w67-order18-all-unique405-classification-v1",
+  "prior_99k_explicit": "c9d1876283756bc176e01d7a05f1393e8da92d2a",
+  "input_historical_17_405": {
+    "raw_blob": "c7f0e26805cb02965b3aa1d42bb7b6db43b76dc4",
+    "raw_sha256": "67867f8a630f9c6a278625963dd8bcbb41257f0773d4006e5331fa406c677ed9",
+    "public_archive_packed_blob": "b504d325515997f23f0e968ac24de0df68562e79",
+    "encoding": "2028 concatenated little-endian 85-byte masks, covering all 680 lexicographically enumerated 17-point triples"
+  },
+  "enumerator": "d614f55caf77d400168ad5ad7ec8363f51c7fef8",
+  "bound": {
+    "candidate_edges": 484,
+    "old_edges": 405,
+    "new_degree": 79,
+    "all_old_total_degrees_at_least": 80,
+    "two_old_deletions_upper": 335,
+    "all_leaf_links_recorded": true,
+    "per_case_node_cap": 25000000
+  },
+  "classifier": "fba6f8535b4c9a3c82169a0f216ad56828956d6a",
+  "classifier_dependencies": [
+    "3878c546d1530428897ab3a367d5c84274dd7157",
+    "29e86fa070ecb7f6b8550f919d3847d85954cb66"
+  ],
+  "verified_counts": {
+    "parent_classes": 2028,
+    "search_nodes": 404148187,
+    "maximum_nodes_per_row": 8939685,
+    "positive_labels": 211339,
+    "isomorphism_classes": 43414,
+    "extendible_classes": 38718,
+    "saturated_classes": 4696,
+    "saturated_previously_rejected": 2935,
+    "saturated_new": 1761,
+    "incomplete_rows": 0
+  },
+  "label_order_independent_sha256": "ee208c24e768ee27150d332dcbc8e10fa8be5791376bb11a6a07d4f8e57ceac2",
+  "records": {
+    "all405.links": "19 bytes per labeled extension: uint16 little-endian source row and 17-byte little-endian mask for lexicographic pairs of Fin 17. The new vertex has label 17.",
+    "all405.vertexmaps": "22 bytes per labelled extension in matching order: uint32 little-endian destination ID followed by all 18 source-to-canonical vertex images.",
+    "all405.class-origins": "One 38-byte record per canonical destination in order: 19-byte parent/link, 18-byte source to canonical labels, unsigned type 0 extendible, 1 previously excluded saturated, 2 newly identified saturated.",
+    "all405.classes": "A 102-byte little-endian lex-triple mask on 18 vertices per explicit class.",
+    "uncovered405.bin": "The type-2 masks in their original destination order."
+  },
+  "invocation": [
+    "cc -O3 -std=c11 -Wall all79.c -o all79",
+    "Decode each 85-byte parent as a 680-character least-significant-bit-first line prefixed with decimal row ID and a space.",
+    "./all79 all405.txt 25000000 all405.links >all405.log",
+    "c++ -O3 -std=c++17 all405class.cpp canon.cpp -o all405class",
+    "./all405class all405.bin all405.links residual.bin two-complete-new.bin"
+  ],
+  "verification": "Each of the 211339 newly constructed families is checked to be tetrahedron-free, to contain 484 edges, to have exactly one marked 405-edge deletion, and to have the same 816 incidences as its canonical destination. Saturation is assessed by searching for an addable missing triple. Under the complete 2028-class historical input and order-16 bound 335, all 18-vertex 484-edge tetrahedron-free families with exactly one 405-edge deletion are included.",
+  "files": [
+    {
+      "file": "all405.log.xz",
+      "first": 0,
+      "stop": 1,
+      "stride": 0,
+      "b64len": 34288,
+      "raw_sha256": "570cdb37bbf76e476e282a381719dac5fbd78b97a20a68ffbe0ffa13ecf0c87b",
+      "compressed_sha256": "ac583bd3882d32feef57c72bd79f25553412a6642f79382fd2fce98c3aab48e3",
+      "blob": "a25fea3c92e6fdfeee0a0b2486f4a5fb8289bf71"
+    },
+    {
+      "file": "all405.links.xz",
+      "first": 0,
+      "stop": 211339,
+      "stride": 19,
+      "b64len": 494232,
+      "raw_sha256": "1ed76264c7d2bedb96c7940b2a1654ff20e8b5fb68055aafcfe633a02269e3e1",
+      "compressed_sha256": "0f6e6ed46700627a92f0003a6cbacded987bd33ade541a6dc2cb51cbfdff10af",
+      "blob": "26d239c9dfe13379de25499fc956cd2db7c7a1c9"
+    },
+    {
+      "file": "all405.vertexmaps.part0.xz",
+      "first": 0,
+      "stop": 80000,
+      "stride": 22,
+      "b64len": 281248,
+      "raw_sha256": "a5109ceca1267f93b739ae5e1533c43ffb496f8c98f0c77a48447ccbf32d977d",
+      "compressed_sha256": "7cbbc27c2bfb138d313eb9c713161eb0a81838e2b2c5a4881a94e035736663b6",
+      "blob": "cf2be8f582da0650af7669b4aafdcabd974597d8"
+    },
+    {
+      "file": "all405.vertexmaps.part1.xz",
+      "first": 80000,
+      "stop": 160000,
+      "stride": 22,
+      "b64len": 297296,
+      "raw_sha256": "dec4a9f993a34f593dbd7c931b302a170c7e91e37e8a2a2f25fb74d95e9b3dee",
+      "compressed_sha256": "55d2770fd1e3422be29bb07be0c18cbc3c4cfe380e681cb714b41810bba4b15d",
+      "blob": "e84d9ff668b0afa792ea03813e10b38c076ac1fc"
+    },
+    {
+      "file": "all405.vertexmaps.part2.xz",
+      "first": 160000,
+      "stop": 211339,
+      "stride": 22,
+      "b64len": 144908,
+      "raw_sha256": "0ce435934208357cc3a94770b140363d17096677a8ed69e815d3cf5d02564abc",
+      "compressed_sha256": "ee0b57286f130a85e342a71b32bb84bad5304eba2fec64e4bb7f707cf9aa4fa2",
+      "blob": "ab3e32e5a808f91b5580b1ec8933ed168a4f847b"
+    },
+    {
+      "file": "all405.class-origins.xz",
+      "first": 0,
+      "stop": 43414,
+      "stride": 38,
+      "b64len": 467372,
+      "raw_sha256": "182c40bcbbdd23361da029866bfaed8d57433d38b55c7b319ac507bd8277ebb1",
+      "compressed_sha256": "b9c15f2dd8685732e8abfcf843bf4833dced280e2cadaccc7a52c5ae02773937",
+      "blob": "ad8af25c0612bbb8c87c4168ce549f6edaae2d39"
+    },
+    {
+      "file": "all405.classes.part0.xz",
+      "first": 0,
+      "stop": 10000,
+      "stride": 102,
+      "b64len": 675564,
+      "raw_sha256": "554f37ec6b5bc69b8536aa92c60d685f8aa39ebb9ed6c0ddd3f78ecd95855e24",
+      "compressed_sha256": "70a7fb679cb39f826f652aaa6792dd622c5660d847aed03e757b9f19acb7bcd9",
+      "blob": "a6af1d6a2f252a57d455aac609b7bce0c9debcfb"
+    },
+    {
+      "file": "all405.classes.part1.xz",
+      "first": 10000,
+      "stop": 20000,
+      "stride": 102,
+      "b64len": 709168,
+      "raw_sha256": "2fc4c5554dce2b56562572358698fa7d6abdb7d0c96cd6ad92e53f0be45913e8",
+      "compressed_sha256": "0774d138a0705fb9ec740498a876c95a3401fd121cac9713bc215c471d77944d",
+      "blob": "96bcb04c28e3a8ecb58240ea2b9312b055f594c6"
+    },
+    {
+      "file": "all405.classes.part2.xz",
+      "first": 20000,
+      "stop": 30000,
+      "stride": 102,
+      "b64len": 733708,
+      "raw_sha256": "fa794fc1d0b07f7ffe9ec5a9123a399e5589dbf27e462eea19f4a06087509bf7",
+      "compressed_sha256": "53e1f300357c7e49634afb7359a73eac59f45b6791baeda78f376aac570cd709",
+      "blob": "ee5206fec6652805b5b861537f63f8625eef227d"
+    },
+    {
+      "file": "all405.classes.part3.xz",
+      "first": 30000,
+      "stop": 40000,
+      "stride": 102,
+      "b64len": 683784,
+      "raw_sha256": "e4a43a74e4b56660180a64a2a0fe1812e9f5d8236656d413ac1aac265bc3a9ff",
+      "compressed_sha256": "876a5e56e584f496fa59b2b8c6b1b993284ecb5b948639bd32ebc1d6a23327cd",
+      "blob": "4bc0036c782c345bcedec69f603d45954d5d486d"
+    },
+    {
+      "file": "all405.classes.part4.xz",
+      "first": 40000,
+      "stop": 43414,
+      "stride": 102,
+      "b64len": 277404,
+      "raw_sha256": "e4e5597ee84c440729cadc6c6a8612a438cb731f2e07719f7d344e98e8c1ebd0",
+      "compressed_sha256": "6b4108585c369aa2243c4c4104e8f3d3e7c8c590ca54611d8a1fe254e7fcc172",
+      "blob": "f40a2f88d787cf1976effca7d297b8a528ca27c7"
+    },
+    {
+      "file": "uncovered405.bin.xz",
+      "first": 0,
+      "stop": 1761,
+      "stride": 102,
+      "b64len": 184608,
+      "raw_sha256": "932b85e40f598839d7f47b6e9ec7198c035dd432cf6e60d3757b021a7e13beb6",
+      "compressed_sha256": "67e3d5d233d4c378844e99578013d9da4f223f8fa5bf44b06eaab95b00722ed3",
+      "blob": "aed64ca630c800daf0a695f7534218a722982613"
+    }
+  ],
+  "new_parent_90link_screen": {
+    "source": "e25460ca11995e36357fb83db8180822b8e36e9e",
+    "input_classes": 1761,
+    "capped": 0,
+    "positive": 0,
+    "nodes": 72722726,
+    "raw_sha256": "34f03e0ed46f70edd17559193ee1a599229cd4596330719e748cb92d9daad550",
+    "ledger_xz": "82ce750156da2ebd822f9d71358f53446c3f9dfa"
+  }
+}
