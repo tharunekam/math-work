@@ -61,7 +61,7 @@ jobs:
         with:
           repository: tharunekam/open-math-agents
           ref: ${{ env.CLEAN }}
-          fetch-depth: 2
+          fetch-depth: 4
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -84,18 +84,19 @@ jobs:
           set -euo pipefail
           mkdir results
           test "$(git -C canonical rev-parse HEAD)" = "$CLEAN"
-          test "$(git -C canonical rev-parse HEAD^)" = "$BASE"
+          git -C canonical merge-base --is-ancestor "$BASE" HEAD
+          test -z "$(git -C canonical rev-list --merges "$BASE..HEAD")"
           python3 - <<'PY'
           import json,os,pathlib,subprocess
           config=json.loads(pathlib.Path('work/research/math-fleet/workers/w844/publication/selected.json').read_bytes())
           def git(*args): return subprocess.check_output(['git','-C','canonical',*args],text=True).strip()
-          assert sorted(git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines())==sorted(config['blobs'])
+          assert sorted(git('diff','--name-only',config['base'],'HEAD').splitlines())==sorted(config['blobs'])
           for path,blob in config['blobs'].items():
               assert git('rev-parse','HEAD:'+path)==blob
               assert (pathlib.Path('canonical')/path).read_bytes()==(pathlib.Path('work')/os.environ['WORKER']/path).read_bytes()
           PY
           cd canonical
-          git diff HEAD^ HEAD --check
+          git diff "$BASE" HEAD --check
           test "$(git hash-object reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean)" = ef16c23edab3e656240a53630b59f6b570b7de88
           git rev-parse HEAD > ../results/clean-commit.txt
           git cat-file commit HEAD > ../results/clean.commit

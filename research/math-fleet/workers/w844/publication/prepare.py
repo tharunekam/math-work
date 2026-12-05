@@ -100,7 +100,12 @@ def main():
     if not all((args.intake_repo, args.raw_archive_commit, args.fork_repo, args.clean_commit)):
         parser.error("intake requires the fresh intake checkout, archived raw commit and checked clean fork")
     clean = args.clean_commit
-    changes = git(args.fork_repo, "diff-tree", "--no-commit-id", "--name-only", "-r", clean).decode().splitlines()
+    bases = {item["record"]["base"] for item in records.values()}
+    assert len(bases) == 1
+    base = bases.pop()
+    git(args.fork_repo, "merge-base", "--is-ancestor", base, clean)
+    assert not git(args.fork_repo, "rev-list", "--merges", base + ".." + clean).strip()
+    changes = git(args.fork_repo, "diff", "--name-only", base, clean).decode().splitlines()
     assert set(changes) == set(paths)
     assert git(args.fork_repo, "rev-parse", f"{clean}:{PARENT}").decode().strip() == PARENT_BLOB
     intake = args.intake_repo
@@ -118,7 +123,7 @@ def main():
         prereq_blob = PARENT_BLOB if prereq == PARENT else records[prereq]["blob"]
         assert git(args.fork_repo, "rev-parse", clean + ":" + prereq).decode().strip() == prereq_blob
         assert row["checked"] == clean
-        assert row["record"]["base"] == git(args.fork_repo, "rev-parse", clean + "^").decode().strip()
+        assert row["record"]["base"] == base
         source = ROOT + "/" + path
         receipt = ROOT + "/receipts/" + Path(path).stem + ".json"
         write_exact(intake / source, row["source"])
