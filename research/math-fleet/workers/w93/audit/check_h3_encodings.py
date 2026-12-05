@@ -113,6 +113,7 @@ def exhaustive_six():
                 chain = mono_mask(points, sign, consecutive)
                 check(legal & (literal ^ chain) == 0, f"chain extension {points} {sign}")
 
+    some_joined = 0
     for left_size, right_size in ((4, 4), (5, 3)):
         all_pairs = disjoint_pairs = 0
         for left in combinations(vertices, left_size):
@@ -123,9 +124,76 @@ def exhaustive_six():
                 all_pairs |= pair
                 if set(left[1:-1]).isdisjoint(right[1:-1]):
                     disjoint_pairs |= pair
+        some_joined |= all_pairs
         check(legal & (all_pairs ^ disjoint_pairs) == 0,
               f"disjoint interiors {left_size}, {right_size}")
+    def some_mono(n, sign):
+        return reduce(int.__or__, (mono_mask(s, sign, lambda p: combinations(p, 3))
+                                   for s in combinations(vertices, n)), 0)
+
+    reference = legal & ~(some_mono(5, True) | some_mono(6, False) | some_joined)
+    original = (counterexample.VERTICES, counterexample.FIXED,
+                geometric_cnf.VERTICES, geometric_cnf.FIXED)
+    try:
+        counterexample.VERTICES = geometric_cnf.VERTICES = vertices
+        counterexample.FIXED = {}
+        geometric_cnf.FIXED = ()
+        values = {i: colors[t] for i, t in enumerate(triples, 1)}
+        for require_false_five in (True, False):
+            nvars, rows = counterexample.counterexample(require_false_five)
+            expected = reference & some_mono(5, False) if require_false_five else reference
+            check(project_cnf(nvars, rows, values, full) == expected,
+                  f"six-point direct encoder, witness={require_false_five}")
+        names, keyed = geometric_cnf.instance()
+        check(project_cnf(len(names), [row for _, row in keyed], values, full) == reference,
+              "six-point geometric encoder")
+    finally:
+        (counterexample.VERTICES, counterexample.FIXED,
+         geometric_cnf.VERTICES, geometric_cnf.FIXED) = original
     return size, legal.bit_count()
+
+
+def project_cnf(nvars, rows, colors, full):
+    """Eliminate each encoder's auxiliaries simultaneously for every color assignment.
+
+    A mixed clause forces its single auxiliary when all color literals are false.
+    Witnesses in the positive existence clause may all take their maximum values.
+    Endpoints in negative exclusion clauses may all take their minimum values.
+    Variables from those two families must never share a pure clause across signs.
+    """
+    first_aux = len(colors) + 1
+    low = dict.fromkeys(range(first_aux, nvars + 1), 0)
+    forbidden = low.copy()
+    maximize, minimize = set(), set()
+
+    def truth(lit, assignment):
+        bits = assignment[abs(lit)]
+        return bits if lit > 0 else full ^ bits
+
+    for row in rows:
+        aux = [lit for lit in row if abs(lit) >= first_aux]
+        colored = [lit for lit in row if abs(lit) < first_aux]
+        if aux and colored:
+            check(len(aux) == 1, "unexpected mixed clause")
+            color_union = reduce(int.__or__, (truth(lit, colors) for lit in colored), 0)
+            forced = full ^ color_union
+            lit = aux[0]
+            (low if lit > 0 else forbidden)[abs(lit)] |= forced
+        elif aux:
+            if all(lit > 0 for lit in aux):
+                maximize.update(aux)
+            else:
+                check(all(lit < 0 for lit in aux), "mixed polarity in auxiliary clause")
+                minimize.update(-lit for lit in aux)
+    check(maximize.isdisjoint(minimize), "overlapping auxiliary families")
+
+    augmented = dict(colors)
+    for var in low:
+        augmented[var] = full ^ forbidden[var] if var in maximize else low[var]
+    valid = full
+    for row in rows:
+        valid &= reduce(int.__or__, (truth(lit, augmented) for lit in row), 0)
+    return valid
 
 
 def check_source_model(colors, fixed):
