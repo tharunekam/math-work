@@ -84,7 +84,9 @@ theorem extend_of_cover_sections {X R U : Family m} (hX : IsComplex X)
       · exact ⟨Finset.mem_union_right _ hu,(tops t hu).1⟩
       · have hj : t ∈ J := by
           by_contra no
-          exact nz (by rw [sh t hu,sw t no,add_zero])
+          exact nz (by
+            change h t + w t = 0
+            rw [sh t hu,sw t no,add_zero])
         exact ⟨Finset.mem_union_left _ hj,(kinds hj).1⟩
     · intro s hs
       rw [bd_sum,rep s hs,fill]

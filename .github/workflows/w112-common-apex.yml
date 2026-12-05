@@ -7,6 +7,7 @@ on:
       - research/math-fleet/workers/w112/SignedColumnBasis.lean
       - research/math-fleet/workers/w112/CoverProjection.lean
       - research/math-fleet/workers/w112/CommonApex.lean
+      - research/math-fleet/workers/w112/CoverAssembly.lean
 permissions:
   contents: read
 jobs:
@@ -91,16 +92,16 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          modules=["SignedColumnBasis","RelativeChains","CoverChains","CompletionBasis","SelectFacets","CoverProjection","CommonApex"]
+          modules=["SignedColumnBasis","RelativeChains","CoverChains","CompletionBasis","SelectFacets","CoverProjection","CommonApex","CoverAssembly"]
           for m in modules:stage("worker","research/math-fleet/workers/w112/"+m+".lean",m)
           exports=["W112.CoverProjection.eval_projected","W112.CoverProjection.choose_avoiding_columns",
-            "W112.CommonApex.extend_of_common_apex","W112.CommonApex.registered_extension_of_common_apex"]
+            "W112.CommonApex.extend_of_common_apex","W112.CommonApex.registered_extension_of_common_apex","W112.CoverAssembly.extend_of_cover_sections"]
           info["declarations"]=exports
           try:
               if call("canonical",["lake","build","OMAReductions.R_mo_364725_R2"]):raise SystemExit(1)
               for m in modules:
                   if call(m,["lake","env","lean","-DwarningAsError=true","-o",".lake/build/lib/lean/"+m+".olean",m+".lean"]):raise SystemExit(1)
-              Path("formal/Audit.lean").write_text("import CommonApex\n"+"".join("#print axioms _root_."+n+"\n" for n in exports))
+              Path("formal/Audit.lean").write_text("import CommonApex\nimport CoverAssembly\n"+"".join("#print axioms _root_."+n+"\n" for n in exports))
               if call("axioms",["lake","env","lean","-DwarningAsError=true","Audit.lean"]):raise SystemExit(1)
               logs=Path("results/axioms.stdout.log").read_text()
               for n in exports:
@@ -151,7 +152,7 @@ jobs:
           with (dest/"checker.zip").open("wb") as out:subprocess.run(["gh","api",base+f"artifacts/{a['id']}/zip"],stdout=out,check=True)
           raw=(dest/"checker.zip").read_bytes();hash_=hashlib.sha256(raw).hexdigest()
           assert len(raw)==a["size_in_bytes"] and "sha256:"+hash_==a["digest"]
-          allowed={"receipt.json","lean-version.txt","cache.log"} | {m+"."+c+".log" for m in ["canonical","SignedColumnBasis","RelativeChains","CoverChains","CompletionBasis","SelectFacets","CoverProjection","CommonApex","axioms"] for c in ["stdout","stderr"]}
+          allowed={"receipt.json","lean-version.txt","cache.log"} | {m+"."+c+".log" for m in ["canonical","SignedColumnBasis","RelativeChains","CoverChains","CompletionBasis","SelectFacets","CoverProjection","CommonApex","CoverAssembly","axioms"] for c in ["stdout","stderr"]}
           with zipfile.ZipFile(dest/"checker.zip") as z:
               assert set(z.namelist())<=allowed and len(z.namelist())==len(set(z.namelist())) and sum(i.file_size for i in z.infolist())<100_000_000
               for name in z.namelist():
