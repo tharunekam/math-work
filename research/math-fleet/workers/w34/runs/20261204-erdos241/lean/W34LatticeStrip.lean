@@ -54,7 +54,8 @@ theorem rectangle_count (T : Finset ℤ) {q b t₀ z₀ g K : ℤ} (z : ℤ → 
     exact_mod_cast hn
   rw [Int.card_Icc_of_le (a := -K) (b := K) (by omega),
     Int.card_Icc_of_le (a := 0) (b := g) (by omega)] at hz
-  convert hz using 1 <;> ring
+  convert hz using 1
+  ring
 
 theorem interpolation_bound {s Q u v w d : ℝ} (hs : 0 ≤ s) (hQ : s ≤ Q)
     (hu : |u| ≤ d) (hv : |v| ≤ d) (hw : |w| ≤ d) :

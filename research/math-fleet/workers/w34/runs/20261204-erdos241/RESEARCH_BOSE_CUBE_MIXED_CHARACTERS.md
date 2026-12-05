@@ -1,6 +1,6 @@
 # Mixed coordinates in the compressed cubic Bose family
 
-Worker w34, Erdos 241. This written result concerns the compressed Bose--Chowla family over odd finite fields, as defined in RESEARCH_OPPOSITE_BOSE_PRODUCTS.md (underlying opposite-product manuscript blob ecd3364c8de53cc81694fd6218d91d298d6df954). It proves an additional correlation estimate for projected logarithms of two response labels, with three arbitrary input-label weights and one arbitrary response-label weight. It does not give a coefficient-one upper bound for arbitrary integer B3 sets.
+Worker w34, Erdos 241. This written result concerns the compressed Bose--Chowla family over odd finite fields, as defined in RESEARCH_BOSE_CHOWLA_SIGN_QUOTIENT.md (underlying opposite-product manuscript blob ecd3364c8de53cc81694fd6218d91d298d6df954). It proves an additional correlation estimate for projected logarithms of two response labels, with three arbitrary input-label weights and one arbitrary response-label weight. It does not give a coefficient-one upper bound for arbitrary integer B3 sets.
 
 Let m be any monic irreducible cubic over k=F_q, theta a root in E=F_(q^3), and let T be the ordered configurations in k^6 satisfying
 
@@ -74,4 +74,19 @@ In the modular B3 thinning setting let alpha=|U|/q, delta=1-alpha. Let i,j count
 
     [16, 0, 0, -7]; [0, -4, 0, 0]; [0, 0, 0, -1]; [-7, 0, -1, 0].
 
-Hence its value is at most 16 times the indicator i=j=0. Taking expectations gives P(i=j=0)>=alpha(33alpha^3-37alpha^2+15alpha-3)/8+o(1). A modular B3 thinning forbids such a surviving opposite-product collision. The cubic is strictly increasing (its derivative quadratic has negative discriminant) and has one root alpha_0 in (0,1), approximately 0.6278671. Thus limsup alpha<=alpha_0. This assertion concerns the modular construction. Application of the joint height estimate to actual integer carries requires a separate real-variable argument.
+Hence its value is at most 16 times the indicator i=j=0. Taking expectations gives P(i=j=0)>=alpha(33alpha^3-37alpha^2+15alpha-3)/8+o(1). A modular B3 thinning forbids such a surviving opposite-product collision. The cubic is strictly increasing (its derivative quadratic has negative discriminant) and has one root alpha_0 in (0,1), approximately 0.627867081548143. Thus limsup alpha<=alpha_0. This assertion concerns the modular construction. Application of the joint height estimate to actual integer carries requires a separate real-variable argument.
+
+## Other base-field scalars and indices three and four
+
+All the cube and mixed-character estimates above extend to f(theta)=zeta g(theta) for each fixed zeta in k^times other than 1, still in odd characteristic. The polynomial relation is f-zeta g=(1-zeta)m. With b=y_1, use
+
+    C=(1-zeta)m(b),  K=(1-zeta)(3b+[X^2]m),  L=(1-zeta)m'(b),
+    S=r+s+z,   P=rs+rz+sz,   rsz=C.
+
+The remaining monic quadratic of g in Y=X-b has coefficients (S-K)/zeta and (P-L)/zeta. Multiplying its discriminant by the square zeta^2 gives D=(S-K)^2-4zeta(P-L). With B=C/r and t=s+B/s this is
+
+    t^2+2[(1-2zeta)r-K]t+(r-K)^2-4zeta(B-L),
+
+whose discriminant in t equals 16 zeta(1-zeta)m(b-r)/r. Its two roots cannot both be branch values of s+B/s identically in r since that would imply (r-K)^2-4zeta(B-L)+4B=0, which has a nonvanishing r^2 term. Each fixed coordinate still gives a nonzero quadratic leading term in the free parameter. At any conjugate theta' one now has g(theta')=f(theta')/zeta, preserving simple zeros and all private-sheet arguments. The divisor degree and excluded sets are bounded independently of zeta. For the untwisted main term the same multiplicative relation rsz=C applies. Equations (1)-(2) therefore hold for this relation, with uniform constants.
+
+For a multiplicative subgroup of index in the logarithm denominator described as folding by a subgroup K of order d, the projected period is M=(q^3-1)/d. Whenever K contains such a base-field zeta, any surviving configuration of this relation violates the modular B3 condition, and every fixed nonzero projected height frequency still defines a nontrivial character of the extension field for large q and fixed d. In particular for d=4 take zeta=-1; for d=3, if 3 divides q^3-1 then 3 divides q-1, so K has a nontrivial base-field element. Thus the same conditional height independence holds for both. The half-index full-interval coefficient 2 alpha_0^3 is approximately 0.495031845101443. The corresponding values 3 alpha_0^3 and 4 alpha_0^3 are approximately 0.742547767652165 and 0.990063690202886. To use these values for actual integer B3 sets, as opposed to modular thinnings, one additionally needs the localized physical-carry transfer. The general relation above supplies the character estimates for that separate argument.

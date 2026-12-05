@@ -445,3 +445,7 @@ Run 47470641200 on 1d47a4876e723bb3b21192efedeafc9496dcc4b8 compiled and audited
 The complete finite abelian group signed-support classification is verified in this receipt. For every B3 subset A with at least four elements there exists a group element outside A+A−A. This finite result does not supply the coefficient-one upper bound in the original interval problem.
 
 Additional accepted statements: W34VerifiedLowerBridge.root_iff_density_limits, W34RootLimsup.root_iff_upperLimit_one, W34SpreadReduction.root_iff_spreadUpper, W34FourierPeak.captured_arc, W34FiniteRecords.root_iff_recordUpper.
+
+## 2026-12-05T03:13:10Z core verification request
+
+This request recompiles the complete transitive source closures of the finite-group classification and separated Fourier reduction. It includes the ArcInverse cast repair and the three diagnosed style cleanups. The request contains 69 modules and 326 named audits. SHA256 0a17057a52ad661dded8194e7befbf42f9a90856857e8877eb95e79d651c0c93. The preceding run 47470641200 was already terminal before this request. The root remains IN_PROGRESS with its one open cubic-density inequality. The same checkpoint saves experiments/replay_bose_mixed_cube.py, experiments/bose_mixed_cube_receipt.json, experiments/factor_white_certificate.txt, RESEARCH_BOSE_LOCAL_CARRY_TRANSFER.md, RESEARCH_BOSE_CUBE_MIXED_CHARACTERS.md, RESEARCH_BOSE_ALL_FIXED_QUOTIENTS.md, RESEARCH_MODULAR_SQUARE_ROOT_LOG_RATE.md as research material.

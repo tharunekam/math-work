@@ -30,8 +30,8 @@ theorem signedSupport_ne_univ_of_twice_odd {A : Finset G} (hB3 : IsB3 A)
       rw [hd']
       nlinarith only [h]
     exact_mod_cast he
-  letI : Fintype (torsion G b) := Fintype.ofFinite _
-  letI : Fintype (torsion G v) := Fintype.ofFinite _
+  let _ : Fintype (torsion G b) := Fintype.ofFinite _
+  let _ : Fintype (torsion G v) := Fintype.ofFinite _
   have hsize : Fintype.card (torsion G b)=b := by
     simpa only [Nat.card_eq_fintype_card] using (factor_cards G hc hord).1
   obtain ⟨x,y,hxy,_,hB,hP⟩ := W34HallPairGraph.pair_graph_form_of_coprime_order hB3 hS

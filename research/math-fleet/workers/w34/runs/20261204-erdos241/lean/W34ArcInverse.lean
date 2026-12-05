@@ -10,7 +10,9 @@ open W34StripCollinearity W34OccupiedArc
 theorem primitive_direction {x y : ℤ} (hx : 0 < x) :
     ∃ q b g : ℤ, 0 < q ∧ 0 < g ∧ IsCoprime q b ∧ x=q*g ∧ y=b*g := by
   let g : ℤ := Int.gcd x y
-  have hg : 0 < g := by exact_mod_cast Int.gcd_pos_of_ne_zero_left y (ne_of_gt hx)
+  have hg : 0 < g := by
+    dsimp [g]
+    exact_mod_cast Int.gcd_pos_of_ne_zero_left y (ne_of_gt hx)
   obtain ⟨q,hq⟩ := Int.gcd_dvd_left x y
   obtain ⟨b,hb⟩ := Int.gcd_dvd_right x y
   change x=g*q at hq

@@ -26,7 +26,7 @@ theorem half_interval_dichotomy {A : Finset ℕ} {N : ℕ}
   · exact Or.inl hh
   right
   unfold Spread at hh
-  push_neg at hh
+  push Not at hh
   obtain ⟨q,hq,D,hsub,hcon,hbig⟩ := hh
   have h := card_le_short_f (isBh_mono_set hb hsub) (hsub.trans hs) (by omega : 0<q) hcon
   have hle : Erdos241.f (N/q+1) 3 ≤ Erdos241.f (N/2+1) 3 := by
