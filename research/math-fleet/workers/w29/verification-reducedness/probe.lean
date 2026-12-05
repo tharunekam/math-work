@@ -108,7 +108,10 @@ open NumberField Polynomial Filter Topology
 /-- An integral arithmetic domain of positive relative dimension and constant closed
 height has a birational monic model over a localized number ring. Its finite-field
 specializations satisfy the square-root point estimate away from finitely many primes. -/
-def H1 : Prop := ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
+def H1 : Prop :=
+  let commonChart (X Y : Type) [CommRing X] [CommRing Y] : Prop :=
+    ∃ (x : X) (y : Y), x ≠ 0 ∧ y ≠ 0 ∧ Nonempty (Localization.Away x ≃+* Localization.Away y)
+  ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
     (k : ℕ), ringKrullDim A = ((k+1)+1 : ℕ) →
     (∀ m : MaximalSpectrum A, ringKrullDim (Localization.AtPrime m.asIdeal) = ((k+1)+1 : ℕ)) →
     ∃ (K : Type) (_ : Field K) (_ : NumberField K) (s : ℤ), s ≠ 0 ∧
@@ -117,7 +120,7 @@ def H1 : Prop := ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.
       let B := AdjoinRoot Q
       Q.Monic ∧ IsDomain B ∧ @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) ∧
       ringKrullDim B = ((k+1)+1 : ℕ) ∧
-      (∃ (a : A) (b : B), a ≠ 0 ∧ b ≠ 0 ∧ Nonempty (Localization.Away a ≃+* Localization.Away b)) ∧
+      commonChart A B ∧
       ∃ z : ℤ, z ≠ 0 ∧ ∃ C : ℝ, 0 ≤ C ∧
         ∀ (F : Type) [Field F] [Fintype F] [Algebra O F], (z : F) ≠ 0 →
         let Q' := Q.map (MvPolynomial.map (algebraMap O F))
@@ -172,8 +175,13 @@ end OMA.R_mo_361229_R1_H3_R1_H1_R1
 
 namespace OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1
 
+set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- A common arithmetic chart with an absolutely irreducible generic plane section. -/
-def H1 : Prop := ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A]
+def H1 : Prop :=
+  let commonChart (X Y : Type) [CommRing X] [CommRing Y] : Prop :=
+    ∃ (x : X) (y : Y), x ≠ 0 ∧ y ≠ 0 ∧ Nonempty (Localization.Away x ≃+* Localization.Away y)
+  ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A]
     [Algebra.FiniteType ℤ A] (d : ℕ)
     (hd : ringKrullDim A = ((d+1)+1 : ℕ))
     (hu : ∀ m : MaximalSpectrum A, ringKrullDim (Localization.AtPrime m.asIdeal) = ((d+1)+1 : ℕ)),
@@ -183,7 +191,7 @@ def H1 : Prop := ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A]
       let B := AdjoinRoot Q
       Q.Monic ∧ IsDomain B ∧ @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) ∧
       ringKrullDim B = ((d+1)+1 : ℕ) ∧
-      (∃ (a : A) (b : B), a ≠ 0 ∧ b ≠ 0 ∧ Nonempty (Localization.Away a ≃+* Localization.Away b)) ∧
+      commonChart A B ∧
       ∃ (_ : Algebra L k), IsScalarTower (NumberField.RingOfIntegers k) L k ∧ IsFractionRing L k ∧
       ∃ (E : Type) (_ : Field E) (_ : Algebra k E) (p : Fin d → Fin 3 → E),
         AlgebraicIndependent k (fun q : Fin d × Fin 3 => p q.1 q.2) ∧
@@ -194,6 +202,8 @@ def H1 : Prop := ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A]
               Polynomial.C (p i 2 / p i 0) + Polynomial.C (p i 1 / p i 0) * Polynomial.X)).toRingHom)).map
           (algebraMap E (AlgebraicClosure E)))
 
+set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- A generic plane section over the field of fractions yields a uniform square-root
 point estimate on the reductions of the integral model. -/
 def H2 : Prop := ∀ (k : Type) [Field k] [NumberField k] (s : ℤ), s ≠ 0 →
@@ -6460,7 +6470,8 @@ theorem OMA.solution : OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.H2 := by
   intro k _ _ s hs d Q hQ _ frac E _ _ p hi hg ha
   let O := NumberField.RingOfIntegers k
   let L := Localization.Away (s : O)
-  letI : IsDomain L := IsLocalization.Away.isDomain _ (Int.cast_ne_zero.mpr hs)
+  have hsO : (s : O) ≠ 0 := Int.cast_ne_zero.mpr hs
+  letI : IsDomain L := Localization.Away.isDomain hsO
   exact ProfiniteDomain.PointBounds.sqrt_bound_of_integral_primitive_bertini_data L k E
     (fun B hB => ProfiniteDomain.ArithmeticSpecialization.preserve_nonzero_localized_polynomial k (s : O) B hB)
     Q hQ p hi hg ha
