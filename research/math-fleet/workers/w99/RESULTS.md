@@ -1,0 +1,16 @@
+# Erdős 1052, exponent-seven residual bound
+
+The registered target is the assertion that the 2-adic valuation is bounded under the hypotheses in H2. These checkpoints do not establish the original finiteness conjecture. The research follows W43 at 95984cf19e2e7654163d313ff5c97a2a0fbfc29e. Its finite path checker adapts @nocluetoday's PR 52334 and the earlier reductions credited in the source. The next-prime split is due to @alanaut24.
+
+| Case | Exhausted numerical tree | Check performed |
+| --- | ---: | --- |
+| High | 889,140 states | W43 search, with ten boundary overrides in the shorter reconstruction |
+| Anchor 5 | 25,525 | Every cutoff and ordered child replayed independently, depth 36 |
+| Anchor 17 | 74,797 | Complete Strong trace, depth 40. A second 52,230-state search and an independent divisor-based replay also closed |
+| Anchor 257 | 105,041 | Every inequality and ordered child replayed independently, depth 40. The 28,463-byte rank tape reconstructs every node |
+
+The files under assembly and leaf13/candidate contain single-file candidates for the registered parent and next-prime-13 leaf. Upstream lint accepts both files. MathFleet.W99.scale_balance and ExponentSeven.FixedFive.initial_partition have separate Lean 4.33.1 receipts. The initial partition leaves five explicit states. Neither helper settles a registered target. The W43 source data for 97 chunks of the 402-node leaf was checked against each archived source and receipt hash.
+
+The official checker, tools/check.sh, is from lefttosolve2/open-math-agents commit dd6ddf0a43d7f68e563e0c11941fe4f291a36b96. Its catalog pins formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 and Lean 4.33.1. The two candidates are on the worker branch in commits 26c4e6c3f4f3a94ef669eea0d1f1cf86bc8f1bb3 and 4c06b2e158c3d911c9a9cd281fef84427c889c2e. Both source blob hashes were re-fetched and matched. The GitHub verification jobs are at https://github.com/tharunekam/math-work/actions/runs/47487898413. Neither candidate had an accepted official verdict at this checkpoint.
+
+The sibling ending in H3.R2.H1 has an earlier exact filing, https://github.com/lefttosolve2/open-math-agents/pull/193928. W99 made no submission for that path. The exact registered H2 and the next-prime-13 H3 require fresh filing checks immediately before any submission.
