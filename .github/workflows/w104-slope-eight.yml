@@ -1,0 +1,59 @@
+name: W104 slope eight finite obstruction
+on:
+  push:
+    branches: ['research/math-fleet/w104']
+    paths:
+      - '.github/workflows/w104-slope-eight.yml'
+      - 'research/math-fleet/workers/w104/runs/high-weight/slope-eight/search.cpp'
+      - 'research/math-fleet/workers/w104/runs/high-weight/slope-eight/resultant_terms.hpp'
+      - 'research/math-fleet/workers/w104/runs/high-weight/slope-eight/verify.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {part: 1, degrees: '5 7 9 11 13 17 19 23 29 31 37'}
+          - {part: 2, degrees: '41 43 47 53 59 61 67 71'}
+          - {part: 3, degrees: '73 79 83 89 97 101'}
+          - {part: 4, degrees: '103 107 109 113 127'}
+          - {part: 5, degrees: '131 137 139 149'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y libntl-dev
+      - name: Search finite fields
+        working-directory: research/math-fleet/workers/w104/runs/high-weight/slope-eight
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror search.cpp -lntl -lgmp -o search
+          for m in ${{ matrix.degrees }}; do ./search "$m"; done | tee "$RUNNER_TEMP/part-${{ matrix.part }}.csv"
+          python3 verify.py "$RUNNER_TEMP/part-${{ matrix.part }}.csv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slope-eight-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/part-${{ matrix.part }}.csv
+  verify:
+    needs: search
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: slope-eight-part-*
+          path: rows
+          merge-multiple: true
+      - run: |
+          cat rows/part-*.csv > witnesses.csv
+          python3 research/math-fleet/workers/w104/runs/high-weight/slope-eight/verify.py witnesses.csv all
+          sha256sum witnesses.csv
+          cat witnesses.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w104-slope-eight-complete
+          path: witnesses.csv
+          retention-days: 30
