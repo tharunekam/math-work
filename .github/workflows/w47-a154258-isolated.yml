@@ -31,7 +31,7 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lake env lean --version
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
-          lake exe cache get Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Fib.Basic
+          lake exe cache get Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.GCD.BigOperators Mathlib.Order.Interval.Finset.Nat Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
       - name: Check each lemma file and its axiom report
         working-directory: formal
         run: |

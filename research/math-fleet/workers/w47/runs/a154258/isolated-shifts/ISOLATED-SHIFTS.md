@@ -12,4 +12,10 @@ For `1 ≤ j ≤ D`, the divisor `j+1` of `M` divides `p+j` because `p ≡ 1 mod
 
 If `p+d=q+c` with `q` prime and both offsets at most `D`, then `q` belongs to this interval. Consequently `q=p` and `c=d`. Conversely any admissible Fibonacci shift `d` gives a representation using that same odd prime. Applying the conclusion with `D=d` proves the exact least-shift assertion.
 
+## Prescribing the arithmetic progression
+
+The isolated primes can also be required to lie in any fixed reduced residue class `a mod m`. Choose a first prime `b ≡ a mod m` larger than `m+D+3`. Form the product `T` of all integers in `[b−D,b+D]` except `b`. Every factor lies strictly between zero and `2b`, and the sole multiple of the prime `b` in that interval has been omitted. Hence `b` is coprime to `mT`. A second use of Dirichlet gives arbitrarily large primes `p ≡ b mod mT`. Every translated neighbor `p−b+x`, for a factor `x` of the indicated product, has the proper divisor `x`. This proves two-sided isolation while preserving the original residue.
+
+Consequently, if an admissible pair with shift `d` has `a+d ≡ r mod m`, this very pair attains the least prime shift for arbitrarily large represented inputs in the specified class `r mod m`. The converse holds as well. Any common divisor of `a` and `m` must divide every candidate prime in that residue class. Once a candidate prime exceeds `m`, that common divisor must be one.
+
 The canonical H2 statement comes from `lefttosolve2/open-math-agents`, file `reductions/oeis-a154258.R1.lean`, Git blob `c6ed467828846eb4c11b545727d906cee9c581f5`. It asks for every integer greater than 300. These theorems quantify over arbitrarily large represented integers and prescribed Fibonacci pairs.

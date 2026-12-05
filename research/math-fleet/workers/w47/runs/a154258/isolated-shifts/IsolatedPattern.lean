@@ -1,16 +1,12 @@
 module
 
+public import IsolationCore
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Data.Nat.Fib.Basic
 
 public section
 namespace A154258.Isolated
-
-private theorem not_prime_of_divisor {u v : ℕ} (hd : u ∣ v) (h2 : 2 ≤ u) (hlt : u < v) :
-    ¬ v.Prime := by
-  intro hp
-  rcases (Nat.dvd_prime hp).mp hd with h | h <;> omega
 
 /-- For any fixed radius there are arbitrarily large primes with no other prime
 in their entire symmetric neighborhood of that radius. -/
@@ -47,31 +43,9 @@ theorem isolated_primes (D B : ℕ) :
   have ds (j : ℕ) (hj : 0 < j) (hD : j ≤ D+1) : j ∣ p-1 :=
     (Nat.dvd_factorial hj (by omega : j ≤ D+3)).trans ((dvd_mul_left K 2).trans d1)
   refine ⟨p,by omega,hp,hp.odd_of_ne_two (by omega),?_⟩
-  intro q hq hupper hlower
-  rcases lt_trichotomy q p with hleft | hequal | hright
-  · let j := p-q
-    have hj : 0 < j := by dsimp [j]; omega
-    have hjD : j ≤ D := by dsimp [j]; omega
-    have hqj : q = p-j := by dsimp [j]; omega
-    by_cases h1 : j=1
-    · have hd : 2 ∣ q := by rw [hqj,h1]; exact hm2.trans d1
-      exact (not_prime_of_divisor hd (by decide) (by omega) hq).elim
-    by_cases h2 : j=2
-    · have hd : M-1 ∣ q := by simpa only [hqj,h2] using d2
-      exact (not_prime_of_divisor hd (by omega) (by omega) hq).elim
-    have hd : j-1 ∣ q := by
-      rw [show q=(p-1)-(j-1) by omega]
-      exact Nat.dvd_sub (ds (j-1) (by omega) (by omega)) (dvd_refl _)
-    exact (not_prime_of_divisor hd (by omega) (by omega) hq).elim
-  · exact hequal
-  · let j := q-p
-    have hj : 0 < j := by dsimp [j]; omega
-    have hjD : j ≤ D := by dsimp [j]; omega
-    have heq : q = (p-1)+(j+1) := by dsimp [j]; omega
-    have hd : j+1 ∣ q := by
-      rw [heq]
-      exact Nat.dvd_add (ds (j+1) (by omega) (by omega)) (dvd_refl _)
-    exact (not_prime_of_divisor hd (by omega) (by omega) hq).elim
+  intro q hq
+  exact Core.neighborhood (D := D) (M := M) (by omega) hm hm2 d1 d2 ds q
+    (fun u hu => (Nat.dvd_prime hq).mp hu)
 
 def Admissible (d : ℕ) : Prop := ∃ s t : ℕ, 1 < s ∧ 1 < t ∧
   (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ Nat.fib s + Nat.fib t ^ 2 = d
