@@ -1,0 +1,202 @@
+name: Verify the planar hexagon from a positive apex and three prescribed signs
+on:
+  push:
+    branches: [research/math-fleet/w389]
+    paths:
+      - '.github/workflows/w389-planar-hexagon.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w389-planar-hexagon-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    name: Connect all four verified case branches to an actual six-gon in the Euclidean plane
+    runs-on: macos-15
+    timeout-minutes: 300
+    env:
+      CANONICAL: d4a32ad7bb257325a0cd3a0fb9d3ccec65cbf6cf
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Recover both original compiler streams from the verified transport artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p result/transport
+          gh api repos/tharunekam/math-work/actions/artifacts/15951456231/zip > "$RUNNER_TEMP/geometry.zip"
+          echo "d74e084075b3ac4fd4c6b29d818ca8106dba8aef441ff0bec0a09d746834ef6a  $RUNNER_TEMP/geometry.zip" | shasum -a 256 -c -
+          python3 - "$RUNNER_TEMP/geometry.zip" <<'PY'
+          from base64 import b64encode
+          from hashlib import sha256
+          from pathlib import Path
+          import json,sys,zipfile
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              verdict=json.loads(archive.read("results.json"))
+              for mod,n in (("E107Geometry",5),("OrderedTripleSymmetry",16)):
+                  row=verdict[mod]
+                  raw=archive.read(mod+".log")
+                  assert row["accepted"] and row["exit"]==0 and len(row["audits"])==n and not row["diagnostics"]
+                  assert sha256(raw).hexdigest()==row["stdout_sha256"]
+                  Path("result/transport",mod+".log").write_bytes(raw)
+                  print("W389_SOURCE_LOG_BASE64",mod,b64encode(raw).decode())
+          PY
+      - name: Check out the exact submitted source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d08dc3775a276c8a12f137c4dcd04ba663e53c65
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w389/joint-parent/
+      - name: Read the five exact extensions and the native staging helper
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: extension
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w389/chains/
+      - name: Read immutable W140 proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f9bf164a43dabba61db7db5a9f5be865c141c442
+          path: inputs/w140
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w140/alternatives/forced-orientations/
+      - name: Read immutable W245 proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: eddcb31247b3e5cbead2fefa00d6293883eda866
+          path: inputs/w245
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w245/partition/
+      - name: Read immutable W250 proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 02c0df2ab385f70d71ca0574729fe61684fd10d2
+          path: inputs/w250
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w250/fast/
+      - name: Read immutable W389 proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3b7f1f240dc1376dab0fb8d0c332bcf8b8d712f3
+          path: inputs/w389
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w389/packet/
+      - name: Obtain the canonical checker, catalogue and exact seven ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107*.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind thirteen exact submission files to their four immutable source commits
+        run: |
+          set -euo pipefail
+          mkdir -p result stage
+          test "$(git -C evidence rev-parse HEAD)" = d08dc3775a276c8a12f137c4dcd04ba663e53c65
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          packet="evidence/research/math-fleet/workers/w389"
+          python3 -I "$packet/joint-parent/aggregate_cases.py" stage canonical inputs "$packet/joint-parent" stage result
+          cp "$packet/joint-parent/aggregate_cases.py" stage/
+          test "$(git -C extension rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I extension/research/math-fleet/workers/w389/chains/extend_joint.py stage extension/research/math-fleet/workers/w389/chains/ result
+          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > result/package-pins.tsv
+          printf '%s\n' "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" d08dc3775a276c8a12f137c4dcd04ba663e53c65 > result/revisions.txt
+          cat stage/Complete.lean
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$archive"
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c
+          test "$(uname -m)" = arm64
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$PATH"
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Build the pinned Formal Conjectures imports
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$PATH"
+          mkdir -p formal/OMAReductions
+          cp stage/OMAReductions/R_Erdos107_erdos_107_R1.lean formal/OMAReductions/
+          if ! grep -Eq '^name[[:space:]]*=[[:space:]]*"OMAReductions"' formal/lakefile.toml; then
+            printf '\n[[lean_lib]]\nname = "OMAReductions"\n' >> formal/lakefile.toml
+          fi
+          (cd formal && lake build OMAReductions.R_Erdos107_erdos_107_R1) > result/import-build.log 2>&1
+          if ! (cd formal && lake env printenv LEAN_PATH) > result/lean-path.txt; then exit 1; fi
+      - name: Compile the 28 modules through the concrete planar conclusion
+        run: |
+          set -euo pipefail
+          toolchain="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64"
+          lean_path=$(cat result/lean-path.txt)
+          out="$RUNNER_TEMP/w389-native-output"
+          mkdir -p "$out"
+          stage="$PWD/stage"
+          rc=0
+          (cd formal && LEAN_PATH="$out:$lean_path" python3 -I -u "$stage/aggregate_cases.py" check "$stage" "$out" "$toolchain/bin/lean") 2>&1 | tee result/compile-console.log || rc=${PIPESTATUS[0]}
+          tar -C "$out" -cf - . | zstd -q -3 -o result/native-output.tar.zst
+          find "$out" -maxdepth 1 \( -name '*.log' -o -name '*.json' \) -exec cp {} result/ \;
+          printf '%s\n' "$rc" > result/compiler.exit
+          shasum -a 256 result/native-output.tar.zst
+          test "$rc" = 0
+          jq -e '.all_accepted and (.modules | length == 28) and ([.modules[].accepted]|all)' result/integrated-receipt.json
+          cp stage/Complete.lean stage/E107Geometry.lean stage/ThreeSigns.lean evidence/research/math-fleet/workers/w389/joint-parent/sources.json result/
+          cp stage/ChainPoints.lean stage/JoinedOrientation.lean stage/FourOutcomes.lean stage/Apex.lean stage/PlanarHexagon.lean result/
+          shasum -a 256 "$out/Complete.olean" "$out/ThreeSigns.olean" "$out/Apex.olean" "$out/PlanarHexagon.olean" > result/final-olean.sha256
+      - name: Bind final logs to this Action run
+        if: always()
+        run: |
+          mkdir -p result
+          printf '%s\n' "${{ job.status }}" > result/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          root=Path("result")
+          lines=[sha256(p.read_bytes()).hexdigest()+"  "+p.relative_to(root).as_posix() for p in sorted(root.rglob("*")) if p.is_file() and p.name!="SHA256SUMS"]
+          (root/"SHA256SUMS").write_text("\n".join(lines)+"\n")
+          PY
+      - name: Archive the exact checker outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w389-planar-hexagon-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
