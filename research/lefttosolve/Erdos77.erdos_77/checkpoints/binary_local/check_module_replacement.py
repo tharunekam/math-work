@@ -13,6 +13,7 @@ MODULES = {
     "RamseyModuleInduced": 1,
     "RamseyModuleScale": 3,
     "RamseyModuleDistinguish": 1,
+    "RamseyModuleAnchors": 1,
     "RamseyCriticalRows": 3,
     "BinaryFibers": 4,
     "RamseyCubeWalk": 2,
