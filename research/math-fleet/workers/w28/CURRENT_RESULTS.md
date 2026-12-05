@@ -55,3 +55,6 @@ For any solution of 4φ(m)=3m+1 with 5 dividing 4φ(m), that number has at least
 ## All three-prime supports containing 17 excluded
 
 For every solution at unit defect whose N is divisible by 17, N has at least four distinct prime divisors. The [last remaining case](runs/20261205T0536Z-fermat-support/seventeen-residual.md) eliminates the entire {2,7,17} family with exact residue and Euler-product bounds. The [independent review](runs/20261205T0536Z-fermat-support/seventeen-independent-review.md) reproduced all 320 exclusions with direct modular powers. A [separate Fermat-prime estimate](runs/20261205T0536Z-fermat-support/fermat-third-prime-bound.md) bounds any companion prime r<2F+7 for F≥17, with r<F+5 when r≡1 modulo 3. The fixed exponent restriction is absent from these statements.
+
+
+Lean accepted MathFleet.W28.neutral_cofactor_packet in [run 47485060070](https://github.com/tharunekam/math-work/actions/runs/47485060070). This certifies the cototient square bound, the exact coprime neutral-multiple identity and its prime-and-size equivalence for every positive pair of coefficients under the stated hypotheses.
