@@ -2,6 +2,7 @@ import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Data.Real.Basic
 
 namespace Erdos132.CircumcenterTranscendence
 

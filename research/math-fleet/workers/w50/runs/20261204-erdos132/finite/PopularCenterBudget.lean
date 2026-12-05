@@ -39,7 +39,7 @@ theorem popular {α β : Type*} [DecidableEq α] (U E : Finset α) (P : Finset �
     _ = ∑ _d ∈ P, 2*(E.card+1) := by simp [Nat.mul_comm]
     _ ≤ ∑ d ∈ P, ∑ x ∈ E, deg x d := sum_le_sum per
     _ = ∑ x ∈ E, ∑ d ∈ P, deg x d := sum_comm
-    _ ≤ ∑ _x ∈ E, U.card-1 := sum_le_sum mass
+    _ ≤ ∑ _x ∈ E, (U.card - 1) := sum_le_sum mass
     _ = _ := by simp
 
 /-- With one pin of degree at most two at every colour, bounded rarity forces

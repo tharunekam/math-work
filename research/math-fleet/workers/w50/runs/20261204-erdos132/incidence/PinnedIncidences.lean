@@ -32,7 +32,7 @@ theorem column (A : Finset Plane) (d : ℝ) :
   rw [card_eq_sum_card_fiberwise (f:=Prod.fst) ends]
   apply sum_congr rfl
   intro x hx
-  symmetric
+  symm
   apply card_bij (fun p _ => p.2)
   · rintro ⟨a,b⟩ h
     obtain ⟨hE,eq⟩ := mem_filter.mp h
