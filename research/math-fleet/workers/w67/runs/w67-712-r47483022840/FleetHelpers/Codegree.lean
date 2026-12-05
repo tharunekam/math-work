@@ -28,7 +28,7 @@ theorem complete_of_four_triples {H : Finset (Finset V)} {a b c d : V}
   by_cases ha : a ∈ E <;> by_cases hb : b ∈ E <;>
     by_cases hc : c ∈ E <;> by_cases hd : d ∈ E
   all_goals
-    simp [Finset.filter_insert, ha, hb, hc, hd] at hfilter
+    simp [Finset.filter_insert, Finset.filter_singleton, ha, hb, hc, hd] at hfilter
     rw [hfilter] at hcard ⊢
     first
     | assumption

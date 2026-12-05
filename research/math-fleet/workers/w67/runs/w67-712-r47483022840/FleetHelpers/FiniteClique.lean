@@ -1,3 +1,5 @@
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Logic.Equiv.Fin.Basic
 import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
 
 namespace FleetHelpers
@@ -87,5 +89,76 @@ theorem cliqueExtremalNumber_uniformity_eq_clique_size (n k : ℕ) :
     rw [← hcard, Finset.powersetCard_self]
     exact Finset.singleton_subset_iff.mpr he
   simp [hEmpty]
+
+/-- If every edge has distinct colors from a palette of size `r`, then a
+clique with more than `r` vertices cannot occur when `2 ≤ r`. -/
+theorem not_containsCompleteHypergraph_of_color_injective
+    {V : Type*} [DecidableEq V] {H : Finset (Finset V)} {r k : ℕ}
+    (c : V → Fin r) (hH : ∀ e ∈ H, Set.InjOn c (e : Set V))
+    (hr : 2 ≤ r) (hk : r < k) : ¬ H.ContainsCompleteHypergraph r k := by
+  classical
+  rintro ⟨S, hcard, hcomplete⟩
+  have hinj : Set.InjOn c (S : Set V) := by
+    intro x hx y hy hxy
+    have hpair : ({x, y} : Finset V) ⊆ S := Finset.insert_subset hx (Finset.singleton_subset_iff.mpr hy)
+    obtain ⟨U, hpairU, hUS, hcU⟩ := Finset.exists_subsuperset_card_eq
+      hpair (Finset.card_le_two.trans hr) (show r ≤ S.card by omega)
+    have hU : U ∈ H := hcomplete (Finset.mem_powersetCard.mpr ⟨hUS, hcU⟩)
+    exact hH U hU (hpairU (by simp)) (hpairU (by simp)) hxy
+  have hle : S.card ≤ r := calc
+    S.card = (S.image c).card := (Finset.card_image_of_injOn hinj).symm
+    _ ≤ r := by simpa using (S.image c).card_le_univ
+  omega
+
+/-- On `r * m` vertices, divide the ground set into `r` classes of size
+`m` and take every transversal. There are `m ^ r` such edges. -/
+theorem pow_le_cliqueExtremalNumber_mul {r k : ℕ} (m : ℕ)
+    (hr : 2 ≤ r) (hk : r < k) :
+    m ^ r ≤ Hypergraph.cliqueExtremalNumber (r * m) r k := by
+  classical
+  let v : Fin r × Fin m ≃ Fin (r * m) := finProdFinEquiv
+  let color (x : Fin (r * m)) : Fin r := (v.symm x).1
+  let vertex (f : Fin r → Fin m) : Fin r ↪ Fin (r * m) :=
+    ⟨fun i ↦ v (i, f i), fun i j hij ↦ congrArg Prod.fst (v.injective hij)⟩
+  let edge (f : Fin r → Fin m) := Finset.univ.map (vertex f)
+  have edge_injective : Function.Injective edge := by
+    intro f g hfg
+    funext i
+    have hmem : vertex f i ∈ edge f :=
+      Finset.mem_map.mpr ⟨i, Finset.mem_univ i, rfl⟩
+    rw [hfg] at hmem
+    obtain ⟨j, _, hji⟩ := Finset.mem_map.mp hmem
+    have hpair : (j, g j) = (i, f i) := v.injective hji
+    have hidx : j = i := congrArg Prod.fst hpair
+    subst j
+    exact (congrArg Prod.snd hpair).symm
+  have edge_color (f : Fin r → Fin m) :
+      Set.InjOn color (edge f : Set (Fin (r * m))) := by
+    intro x hx y hy hxy
+    obtain ⟨i, _, rfl⟩ := Finset.mem_map.mp hx
+    obtain ⟨j, _, rfl⟩ := Finset.mem_map.mp hy
+    change (v.symm (v (i, f i))).1 = (v.symm (v (j, f j))).1 at hxy
+    simp only [Equiv.symm_apply_apply] at hxy
+    subst j
+    rfl
+  let collection : (Fin r → Fin m) ↪ Finset (Fin (r * m)) := ⟨edge, edge_injective⟩
+  let H := Finset.univ.map collection
+  have hsub : H ⊆ (Finset.univ : Finset (Fin (r * m))).powersetCard r := by
+    intro e he
+    obtain ⟨f, _, rfl⟩ := Finset.mem_map.mp he
+    refine Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, ?_⟩
+    change (edge f).card = r
+    simp [edge]
+  have hfree : ¬ H.ContainsCompleteHypergraph r k := by
+    refine not_containsCompleteHypergraph_of_color_injective color ?_ hr hk
+    intro e he
+    obtain ⟨f, _, rfl⟩ := Finset.mem_map.mp he
+    exact edge_color f
+  calc
+    m ^ r = H.card := by simp [H, Fintype.card_fun]
+    _ ≤ Hypergraph.cliqueExtremalNumber (r * m) r k := by
+      unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
+      apply Finset.le_sup
+      exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hsub, hfree⟩
 
 end FleetHelpers
