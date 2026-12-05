@@ -7636,7 +7636,7 @@ theorem shiftedTwelveSquare_actual_count :
   rw [integer_crossDistanceSet_card, shiftedTwelveSquare_certificate.2.2.2]
   decide
 
-def eisensteinPlanePoint (p : ℤ × ℤ) : EuclideanSpace ℝ (Fin 2) :=
+noncomputable def eisensteinPlanePoint (p : ℤ × ℤ) : EuclideanSpace ℝ (Fin 2) :=
   WithLp.toLp 2 ![(p.1 : ℝ)+(p.2 : ℝ)/2, Real.sqrt 3*(p.2 : ℝ)/2]
 
 theorem eisensteinPlanePoint_injective : Function.Injective eisensteinPlanePoint := by

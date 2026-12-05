@@ -329,3 +329,8 @@ The anchored shell equivalence, translation lemma and finite witness are staged 
 ## Generation 9: independent relative origins and sparse mixed-radius masks
 
 [Joint metric and relative-translation proof](research/continuations/lts-w32-20261205t095126z/RELATIVE-TRANSLATION.md) gives rational replacement preserving every collision of fixed integer masks, and a rank-four rigidity theorem: fewer than n/2 distances forces the five translation/Gram parameters projectively rational of primitive integral height ≤6144 L^7. The proof uses a genuine ellipse and a degree-four circle parametrization. For fixed Gram, the finite complete relative-origin optimizer tested 36 scopes, 2,106,513 admissible candidates. Three independent raw BigInt bisector enumerations confirmed the minima. Six new mixed-radius configurations built from separated split Gaussian primes have minima 26,22,27,27,26,22 on all 36 cross pairs each; the mixed pairs prevent a useful gain. The previous affine/Eisenstein candidate and elementary polynomial identities, exact shifted witness, and Euclidean triangular metric transfer are integrated in the new 426-declaration source, awaiting pinned research check. No full rank-four Lean formalization or root acceptance is claimed.
+
+
+## Generation 10: repair of rejected 426-declaration candidate
+
+[Run 47507138781](checks/run-47507138781/README.md) failed on one definition requiring `noncomputable` (`eisensteinPlanePoint`). The pinned checker receipt and diagnostics are archived; the source now marks this definition noncomputable. A fresh check is required. The 403-declaration verified baseline remains authoritative.
