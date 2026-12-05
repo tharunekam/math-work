@@ -708,314 +708,48 @@ theorem joinSlices {a b c : Nat} (p : Slice a b) (q : Slice b c) : Slice a c := 
   intro i ha hc; by_cases hb : i < b
   · exact p i ha hb
   · exact q i (Nat.le_of_not_lt hb) hc
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
 def checkNums (a n : Nat) (h : rangeOK a n = true) : PLift (Slice a (a+n)) := ⟨sliceOfCheck h⟩
-def sc8964 := checkNums 8964 64 (by decide +kernel)
-def sc9028 := checkNums 9028 64 (by decide +kernel)
-def sc9092 := checkNums 9092 64 (by decide +kernel)
-def sc9156 := checkNums 9156 64 (by decide +kernel)
-def sc9220 := checkNums 9220 64 (by decide +kernel)
-def sc9284 := checkNums 9284 64 (by decide +kernel)
-def sc9348 := checkNums 9348 64 (by decide +kernel)
-def sc9412 := checkNums 9412 64 (by decide +kernel)
-def sc9476 := checkNums 9476 64 (by decide +kernel)
-def sc9540 := checkNums 9540 64 (by decide +kernel)
-def sc9604 := checkNums 9604 64 (by decide +kernel)
-def sc9668 := checkNums 9668 64 (by decide +kernel)
-def sc9732 := checkNums 9732 64 (by decide +kernel)
-def sc9796 := checkNums 9796 64 (by decide +kernel)
-def sc9860 := checkNums 9860 64 (by decide +kernel)
-def sc9924 := checkNums 9924 64 (by decide +kernel)
-def sc9988 := checkNums 9988 64 (by decide +kernel)
-def sc10052 := checkNums 10052 64 (by decide +kernel)
-def sc10116 := checkNums 10116 64 (by decide +kernel)
-def sc10180 := checkNums 10180 64 (by decide +kernel)
-def sc10244 := checkNums 10244 64 (by decide +kernel)
-def sc10308 := checkNums 10308 64 (by decide +kernel)
-def sc10372 := checkNums 10372 64 (by decide +kernel)
-def sc10436 := checkNums 10436 64 (by decide +kernel)
-def sc10500 := checkNums 10500 64 (by decide +kernel)
-def sc10564 := checkNums 10564 64 (by decide +kernel)
-def sc10628 := checkNums 10628 64 (by decide +kernel)
-def sc10692 := checkNums 10692 64 (by decide +kernel)
-def sc10756 := checkNums 10756 64 (by decide +kernel)
-def sc10820 := checkNums 10820 64 (by decide +kernel)
-def sc10884 := checkNums 10884 64 (by decide +kernel)
-def sc10948 := checkNums 10948 64 (by decide +kernel)
-def sc11012 := checkNums 11012 64 (by decide +kernel)
-def sc11076 := checkNums 11076 64 (by decide +kernel)
-def sc11140 := checkNums 11140 64 (by decide +kernel)
-def sc11204 := checkNums 11204 64 (by decide +kernel)
-def sc11268 := checkNums 11268 64 (by decide +kernel)
-def sc11332 := checkNums 11332 64 (by decide +kernel)
-def sc11396 := checkNums 11396 64 (by decide +kernel)
-def sc11460 := checkNums 11460 64 (by decide +kernel)
-def sc11524 := checkNums 11524 64 (by decide +kernel)
-def sc11588 := checkNums 11588 64 (by decide +kernel)
-def sc11652 := checkNums 11652 64 (by decide +kernel)
-def sc11716 := checkNums 11716 64 (by decide +kernel)
-def sc11780 := checkNums 11780 64 (by decide +kernel)
-def sc11844 := checkNums 11844 64 (by decide +kernel)
-def sc11908 := checkNums 11908 64 (by decide +kernel)
-def sc11972 := checkNums 11972 64 (by decide +kernel)
-def sc12036 := checkNums 12036 64 (by decide +kernel)
-def sc12100 := checkNums 12100 64 (by decide +kernel)
-def sc12164 := checkNums 12164 64 (by decide +kernel)
-def sc12228 := checkNums 12228 64 (by decide +kernel)
-def sc12292 := checkNums 12292 64 (by decide +kernel)
-def sc12356 := checkNums 12356 64 (by decide +kernel)
-def sc12420 := checkNums 12420 64 (by decide +kernel)
-def sc12484 := checkNums 12484 64 (by decide +kernel)
-def sc12548 := checkNums 12548 64 (by decide +kernel)
-def sc12612 := checkNums 12612 64 (by decide +kernel)
-def sc12676 := checkNums 12676 64 (by decide +kernel)
-def sc12740 := checkNums 12740 64 (by decide +kernel)
-def sc12804 := checkNums 12804 64 (by decide +kernel)
-def sc12868 := checkNums 12868 64 (by decide +kernel)
-def sc12932 := checkNums 12932 64 (by decide +kernel)
-def sc12996 := checkNums 12996 64 (by decide +kernel)
-def sc13060 := checkNums 13060 64 (by decide +kernel)
-def sc13124 := checkNums 13124 64 (by decide +kernel)
-def sc13188 := checkNums 13188 64 (by decide +kernel)
-def sc13252 := checkNums 13252 64 (by decide +kernel)
-def sc13316 := checkNums 13316 64 (by decide +kernel)
-def sc13380 := checkNums 13380 64 (by decide +kernel)
-def sc13444 := checkNums 13444 64 (by decide +kernel)
-def sc13508 := checkNums 13508 64 (by decide +kernel)
-def sc13572 := checkNums 13572 64 (by decide +kernel)
-def sc13636 := checkNums 13636 64 (by decide +kernel)
-def sc13700 := checkNums 13700 64 (by decide +kernel)
-def sc13764 := checkNums 13764 64 (by decide +kernel)
-def sc13828 := checkNums 13828 64 (by decide +kernel)
-def sc13892 := checkNums 13892 64 (by decide +kernel)
-def sc13956 := checkNums 13956 64 (by decide +kernel)
-def sc14020 := checkNums 14020 64 (by decide +kernel)
-def sc14084 := checkNums 14084 64 (by decide +kernel)
-def sc14148 := checkNums 14148 64 (by decide +kernel)
-def sc14212 := checkNums 14212 64 (by decide +kernel)
-def sc14276 := checkNums 14276 64 (by decide +kernel)
-def sc14340 := checkNums 14340 64 (by decide +kernel)
-def sc14404 := checkNums 14404 64 (by decide +kernel)
-def sc14468 := checkNums 14468 64 (by decide +kernel)
-def sc14532 := checkNums 14532 64 (by decide +kernel)
-def sc14596 := checkNums 14596 64 (by decide +kernel)
-def sc14660 := checkNums 14660 64 (by decide +kernel)
-def sc14724 := checkNums 14724 64 (by decide +kernel)
-def sc14788 := checkNums 14788 64 (by decide +kernel)
-def sc14852 := checkNums 14852 64 (by decide +kernel)
-def sc14916 := checkNums 14916 64 (by decide +kernel)
-def sc14980 := checkNums 14980 64 (by decide +kernel)
-def sc15044 := checkNums 15044 64 (by decide +kernel)
-def sc15108 := checkNums 15108 64 (by decide +kernel)
-def sc15172 := checkNums 15172 64 (by decide +kernel)
-def sc15236 := checkNums 15236 64 (by decide +kernel)
-def sc15300 := checkNums 15300 64 (by decide +kernel)
-def sc15364 := checkNums 15364 64 (by decide +kernel)
-def sc15428 := checkNums 15428 64 (by decide +kernel)
-def sc15492 := checkNums 15492 64 (by decide +kernel)
-def sc15556 := checkNums 15556 64 (by decide +kernel)
-def sc15620 := checkNums 15620 64 (by decide +kernel)
-def sc15684 := checkNums 15684 64 (by decide +kernel)
-def sc15748 := checkNums 15748 64 (by decide +kernel)
-def sc15812 := checkNums 15812 64 (by decide +kernel)
-def sc15876 := checkNums 15876 64 (by decide +kernel)
-def sc15940 := checkNums 15940 64 (by decide +kernel)
-def sc16004 := checkNums 16004 64 (by decide +kernel)
-def sc16068 := checkNums 16068 64 (by decide +kernel)
-def sc16132 := checkNums 16132 64 (by decide +kernel)
-def sc16196 := checkNums 16196 64 (by decide +kernel)
-def sc16260 := checkNums 16260 64 (by decide +kernel)
-def sc16324 := checkNums 16324 64 (by decide +kernel)
-def sc16388 := checkNums 16388 64 (by decide +kernel)
-def sc16452 := checkNums 16452 64 (by decide +kernel)
-def sc16516 := checkNums 16516 64 (by decide +kernel)
-def sc16580 := checkNums 16580 64 (by decide +kernel)
-def sc16644 := checkNums 16644 64 (by decide +kernel)
-def sc16708 := checkNums 16708 64 (by decide +kernel)
-def sc16772 := checkNums 16772 64 (by decide +kernel)
-def sc16836 := checkNums 16836 64 (by decide +kernel)
-def sc16900 := checkNums 16900 64 (by decide +kernel)
-def sc16964 := checkNums 16964 64 (by decide +kernel)
-def sc17028 := checkNums 17028 64 (by decide +kernel)
-def sc17092 := checkNums 17092 64 (by decide +kernel)
-def sc17156 := checkNums 17156 64 (by decide +kernel)
-def sc17220 := checkNums 17220 64 (by decide +kernel)
-def sc17284 := checkNums 17284 64 (by decide +kernel)
-def sc17348 := checkNums 17348 64 (by decide +kernel)
-def sc17412 := checkNums 17412 64 (by decide +kernel)
-def sc17476 := checkNums 17476 64 (by decide +kernel)
-def sc17540 := checkNums 17540 64 (by decide +kernel)
-def sc17604 := checkNums 17604 64 (by decide +kernel)
-def sc17668 := checkNums 17668 64 (by decide +kernel)
-def sc17732 := checkNums 17732 64 (by decide +kernel)
-def sc17796 := checkNums 17796 64 (by decide +kernel)
-def sc17860 := checkNums 17860 64 (by decide +kernel)
-def sc17924 := checkNums 17924 64 (by decide +kernel)
-def sc17988 := checkNums 17988 64 (by decide +kernel)
-def sc18052 := checkNums 18052 64 (by decide +kernel)
-def sc18116 := checkNums 18116 64 (by decide +kernel)
-def sc18180 := checkNums 18180 64 (by decide +kernel)
-def sc18244 := checkNums 18244 64 (by decide +kernel)
-def sc18308 := checkNums 18308 64 (by decide +kernel)
-def sc18372 := checkNums 18372 64 (by decide +kernel)
-def sc18436 := checkNums 18436 64 (by decide +kernel)
-def sc18500 := checkNums 18500 64 (by decide +kernel)
-def sc18564 := checkNums 18564 64 (by decide +kernel)
-def sc18628 := checkNums 18628 64 (by decide +kernel)
-def sc18692 := checkNums 18692 35 (by decide +kernel)
-theorem j0 : Slice 8964 9092 := joinSlices sc8964.down sc9028.down
-theorem j1 : Slice 9092 9220 := joinSlices sc9092.down sc9156.down
-theorem j2 : Slice 9220 9348 := joinSlices sc9220.down sc9284.down
-theorem j3 : Slice 9348 9476 := joinSlices sc9348.down sc9412.down
-theorem j4 : Slice 9476 9604 := joinSlices sc9476.down sc9540.down
-theorem j5 : Slice 9604 9732 := joinSlices sc9604.down sc9668.down
-theorem j6 : Slice 9732 9860 := joinSlices sc9732.down sc9796.down
-theorem j7 : Slice 9860 9988 := joinSlices sc9860.down sc9924.down
-theorem j8 : Slice 9988 10116 := joinSlices sc9988.down sc10052.down
-theorem j9 : Slice 10116 10244 := joinSlices sc10116.down sc10180.down
-theorem j10 : Slice 10244 10372 := joinSlices sc10244.down sc10308.down
-theorem j11 : Slice 10372 10500 := joinSlices sc10372.down sc10436.down
-theorem j12 : Slice 10500 10628 := joinSlices sc10500.down sc10564.down
-theorem j13 : Slice 10628 10756 := joinSlices sc10628.down sc10692.down
-theorem j14 : Slice 10756 10884 := joinSlices sc10756.down sc10820.down
-theorem j15 : Slice 10884 11012 := joinSlices sc10884.down sc10948.down
-theorem j16 : Slice 11012 11140 := joinSlices sc11012.down sc11076.down
-theorem j17 : Slice 11140 11268 := joinSlices sc11140.down sc11204.down
-theorem j18 : Slice 11268 11396 := joinSlices sc11268.down sc11332.down
-theorem j19 : Slice 11396 11524 := joinSlices sc11396.down sc11460.down
-theorem j20 : Slice 11524 11652 := joinSlices sc11524.down sc11588.down
-theorem j21 : Slice 11652 11780 := joinSlices sc11652.down sc11716.down
-theorem j22 : Slice 11780 11908 := joinSlices sc11780.down sc11844.down
-theorem j23 : Slice 11908 12036 := joinSlices sc11908.down sc11972.down
-theorem j24 : Slice 12036 12164 := joinSlices sc12036.down sc12100.down
-theorem j25 : Slice 12164 12292 := joinSlices sc12164.down sc12228.down
-theorem j26 : Slice 12292 12420 := joinSlices sc12292.down sc12356.down
-theorem j27 : Slice 12420 12548 := joinSlices sc12420.down sc12484.down
-theorem j28 : Slice 12548 12676 := joinSlices sc12548.down sc12612.down
-theorem j29 : Slice 12676 12804 := joinSlices sc12676.down sc12740.down
-theorem j30 : Slice 12804 12932 := joinSlices sc12804.down sc12868.down
-theorem j31 : Slice 12932 13060 := joinSlices sc12932.down sc12996.down
-theorem j32 : Slice 13060 13188 := joinSlices sc13060.down sc13124.down
-theorem j33 : Slice 13188 13316 := joinSlices sc13188.down sc13252.down
-theorem j34 : Slice 13316 13444 := joinSlices sc13316.down sc13380.down
-theorem j35 : Slice 13444 13572 := joinSlices sc13444.down sc13508.down
-theorem j36 : Slice 13572 13700 := joinSlices sc13572.down sc13636.down
-theorem j37 : Slice 13700 13828 := joinSlices sc13700.down sc13764.down
-theorem j38 : Slice 13828 13956 := joinSlices sc13828.down sc13892.down
-theorem j39 : Slice 13956 14084 := joinSlices sc13956.down sc14020.down
-theorem j40 : Slice 14084 14212 := joinSlices sc14084.down sc14148.down
-theorem j41 : Slice 14212 14340 := joinSlices sc14212.down sc14276.down
-theorem j42 : Slice 14340 14468 := joinSlices sc14340.down sc14404.down
-theorem j43 : Slice 14468 14596 := joinSlices sc14468.down sc14532.down
-theorem j44 : Slice 14596 14724 := joinSlices sc14596.down sc14660.down
-theorem j45 : Slice 14724 14852 := joinSlices sc14724.down sc14788.down
-theorem j46 : Slice 14852 14980 := joinSlices sc14852.down sc14916.down
-theorem j47 : Slice 14980 15108 := joinSlices sc14980.down sc15044.down
-theorem j48 : Slice 15108 15236 := joinSlices sc15108.down sc15172.down
-theorem j49 : Slice 15236 15364 := joinSlices sc15236.down sc15300.down
-theorem j50 : Slice 15364 15492 := joinSlices sc15364.down sc15428.down
-theorem j51 : Slice 15492 15620 := joinSlices sc15492.down sc15556.down
-theorem j52 : Slice 15620 15748 := joinSlices sc15620.down sc15684.down
-theorem j53 : Slice 15748 15876 := joinSlices sc15748.down sc15812.down
-theorem j54 : Slice 15876 16004 := joinSlices sc15876.down sc15940.down
-theorem j55 : Slice 16004 16132 := joinSlices sc16004.down sc16068.down
-theorem j56 : Slice 16132 16260 := joinSlices sc16132.down sc16196.down
-theorem j57 : Slice 16260 16388 := joinSlices sc16260.down sc16324.down
-theorem j58 : Slice 16388 16516 := joinSlices sc16388.down sc16452.down
-theorem j59 : Slice 16516 16644 := joinSlices sc16516.down sc16580.down
-theorem j60 : Slice 16644 16772 := joinSlices sc16644.down sc16708.down
-theorem j61 : Slice 16772 16900 := joinSlices sc16772.down sc16836.down
-theorem j62 : Slice 16900 17028 := joinSlices sc16900.down sc16964.down
-theorem j63 : Slice 17028 17156 := joinSlices sc17028.down sc17092.down
-theorem j64 : Slice 17156 17284 := joinSlices sc17156.down sc17220.down
-theorem j65 : Slice 17284 17412 := joinSlices sc17284.down sc17348.down
-theorem j66 : Slice 17412 17540 := joinSlices sc17412.down sc17476.down
-theorem j67 : Slice 17540 17668 := joinSlices sc17540.down sc17604.down
-theorem j68 : Slice 17668 17796 := joinSlices sc17668.down sc17732.down
-theorem j69 : Slice 17796 17924 := joinSlices sc17796.down sc17860.down
-theorem j70 : Slice 17924 18052 := joinSlices sc17924.down sc17988.down
-theorem j71 : Slice 18052 18180 := joinSlices sc18052.down sc18116.down
-theorem j72 : Slice 18180 18308 := joinSlices sc18180.down sc18244.down
-theorem j73 : Slice 18308 18436 := joinSlices sc18308.down sc18372.down
-theorem j74 : Slice 18436 18564 := joinSlices sc18436.down sc18500.down
-theorem j75 : Slice 18564 18692 := joinSlices sc18564.down sc18628.down
-theorem j76 : Slice 8964 9220 := joinSlices j0 j1
-theorem j77 : Slice 9220 9476 := joinSlices j2 j3
-theorem j78 : Slice 9476 9732 := joinSlices j4 j5
-theorem j79 : Slice 9732 9988 := joinSlices j6 j7
-theorem j80 : Slice 9988 10244 := joinSlices j8 j9
-theorem j81 : Slice 10244 10500 := joinSlices j10 j11
-theorem j82 : Slice 10500 10756 := joinSlices j12 j13
-theorem j83 : Slice 10756 11012 := joinSlices j14 j15
-theorem j84 : Slice 11012 11268 := joinSlices j16 j17
-theorem j85 : Slice 11268 11524 := joinSlices j18 j19
-theorem j86 : Slice 11524 11780 := joinSlices j20 j21
-theorem j87 : Slice 11780 12036 := joinSlices j22 j23
-theorem j88 : Slice 12036 12292 := joinSlices j24 j25
-theorem j89 : Slice 12292 12548 := joinSlices j26 j27
-theorem j90 : Slice 12548 12804 := joinSlices j28 j29
-theorem j91 : Slice 12804 13060 := joinSlices j30 j31
-theorem j92 : Slice 13060 13316 := joinSlices j32 j33
-theorem j93 : Slice 13316 13572 := joinSlices j34 j35
-theorem j94 : Slice 13572 13828 := joinSlices j36 j37
-theorem j95 : Slice 13828 14084 := joinSlices j38 j39
-theorem j96 : Slice 14084 14340 := joinSlices j40 j41
-theorem j97 : Slice 14340 14596 := joinSlices j42 j43
-theorem j98 : Slice 14596 14852 := joinSlices j44 j45
-theorem j99 : Slice 14852 15108 := joinSlices j46 j47
-theorem j100 : Slice 15108 15364 := joinSlices j48 j49
-theorem j101 : Slice 15364 15620 := joinSlices j50 j51
-theorem j102 : Slice 15620 15876 := joinSlices j52 j53
-theorem j103 : Slice 15876 16132 := joinSlices j54 j55
-theorem j104 : Slice 16132 16388 := joinSlices j56 j57
-theorem j105 : Slice 16388 16644 := joinSlices j58 j59
-theorem j106 : Slice 16644 16900 := joinSlices j60 j61
-theorem j107 : Slice 16900 17156 := joinSlices j62 j63
-theorem j108 : Slice 17156 17412 := joinSlices j64 j65
-theorem j109 : Slice 17412 17668 := joinSlices j66 j67
-theorem j110 : Slice 17668 17924 := joinSlices j68 j69
-theorem j111 : Slice 17924 18180 := joinSlices j70 j71
-theorem j112 : Slice 18180 18436 := joinSlices j72 j73
-theorem j113 : Slice 18436 18692 := joinSlices j74 j75
-theorem j114 : Slice 8964 9476 := joinSlices j76 j77
-theorem j115 : Slice 9476 9988 := joinSlices j78 j79
-theorem j116 : Slice 9988 10500 := joinSlices j80 j81
-theorem j117 : Slice 10500 11012 := joinSlices j82 j83
-theorem j118 : Slice 11012 11524 := joinSlices j84 j85
-theorem j119 : Slice 11524 12036 := joinSlices j86 j87
-theorem j120 : Slice 12036 12548 := joinSlices j88 j89
-theorem j121 : Slice 12548 13060 := joinSlices j90 j91
-theorem j122 : Slice 13060 13572 := joinSlices j92 j93
-theorem j123 : Slice 13572 14084 := joinSlices j94 j95
-theorem j124 : Slice 14084 14596 := joinSlices j96 j97
-theorem j125 : Slice 14596 15108 := joinSlices j98 j99
-theorem j126 : Slice 15108 15620 := joinSlices j100 j101
-theorem j127 : Slice 15620 16132 := joinSlices j102 j103
-theorem j128 : Slice 16132 16644 := joinSlices j104 j105
-theorem j129 : Slice 16644 17156 := joinSlices j106 j107
-theorem j130 : Slice 17156 17668 := joinSlices j108 j109
-theorem j131 : Slice 17668 18180 := joinSlices j110 j111
-theorem j132 : Slice 18180 18692 := joinSlices j112 j113
-theorem j133 : Slice 8964 9988 := joinSlices j114 j115
-theorem j134 : Slice 9988 11012 := joinSlices j116 j117
-theorem j135 : Slice 11012 12036 := joinSlices j118 j119
-theorem j136 : Slice 12036 13060 := joinSlices j120 j121
-theorem j137 : Slice 13060 14084 := joinSlices j122 j123
-theorem j138 : Slice 14084 15108 := joinSlices j124 j125
-theorem j139 : Slice 15108 16132 := joinSlices j126 j127
-theorem j140 : Slice 16132 17156 := joinSlices j128 j129
-theorem j141 : Slice 17156 18180 := joinSlices j130 j131
-theorem j142 : Slice 18180 18727 := joinSlices j132 sc18692.down
-theorem j143 : Slice 8964 11012 := joinSlices j133 j134
-theorem j144 : Slice 11012 13060 := joinSlices j135 j136
-theorem j145 : Slice 13060 15108 := joinSlices j137 j138
-theorem j146 : Slice 15108 17156 := joinSlices j139 j140
-theorem j147 : Slice 17156 18727 := joinSlices j141 j142
-theorem j148 : Slice 8964 13060 := joinSlices j143 j144
-theorem j149 : Slice 13060 17156 := joinSlices j145 j146
-theorem j150 : Slice 8964 17156 := joinSlices j148 j149
-theorem j151 : Slice 8964 18727 := joinSlices j150 j147
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numBlock0 : Slice 8964 9988 :=
+  (joinSlices (joinSlices (joinSlices (joinSlices (checkNums 8964 64 (by decide +kernel)).down (checkNums 9028 64 (by decide +kernel)).down) (joinSlices (checkNums 9092 64 (by decide +kernel)).down (checkNums 9156 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 9220 64 (by decide +kernel)).down (checkNums 9284 64 (by decide +kernel)).down) (joinSlices (checkNums 9348 64 (by decide +kernel)).down (checkNums 9412 64 (by decide +kernel)).down))) (joinSlices (joinSlices (joinSlices (checkNums 9476 64 (by decide +kernel)).down (checkNums 9540 64 (by decide +kernel)).down) (joinSlices (checkNums 9604 64 (by decide +kernel)).down (checkNums 9668 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 9732 64 (by decide +kernel)).down (checkNums 9796 64 (by decide +kernel)).down) (joinSlices (checkNums 9860 64 (by decide +kernel)).down (checkNums 9924 64 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numBlock16 : Slice 9988 11012 :=
+  (joinSlices (joinSlices (joinSlices (joinSlices (checkNums 9988 64 (by decide +kernel)).down (checkNums 10052 64 (by decide +kernel)).down) (joinSlices (checkNums 10116 64 (by decide +kernel)).down (checkNums 10180 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 10244 64 (by decide +kernel)).down (checkNums 10308 64 (by decide +kernel)).down) (joinSlices (checkNums 10372 64 (by decide +kernel)).down (checkNums 10436 64 (by decide +kernel)).down))) (joinSlices (joinSlices (joinSlices (checkNums 10500 64 (by decide +kernel)).down (checkNums 10564 64 (by decide +kernel)).down) (joinSlices (checkNums 10628 64 (by decide +kernel)).down (checkNums 10692 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 10756 64 (by decide +kernel)).down (checkNums 10820 64 (by decide +kernel)).down) (joinSlices (checkNums 10884 64 (by decide +kernel)).down (checkNums 10948 64 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numBlock32 : Slice 11012 12036 :=
+  (joinSlices (joinSlices (joinSlices (joinSlices (checkNums 11012 64 (by decide +kernel)).down (checkNums 11076 64 (by decide +kernel)).down) (joinSlices (checkNums 11140 64 (by decide +kernel)).down (checkNums 11204 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 11268 64 (by decide +kernel)).down (checkNums 11332 64 (by decide +kernel)).down) (joinSlices (checkNums 11396 64 (by decide +kernel)).down (checkNums 11460 64 (by decide +kernel)).down))) (joinSlices (joinSlices (joinSlices (checkNums 11524 64 (by decide +kernel)).down (checkNums 11588 64 (by decide +kernel)).down) (joinSlices (checkNums 11652 64 (by decide +kernel)).down (checkNums 11716 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 11780 64 (by decide +kernel)).down (checkNums 11844 64 (by decide +kernel)).down) (joinSlices (checkNums 11908 64 (by decide +kernel)).down (checkNums 11972 64 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numBlock48 : Slice 12036 13060 :=
+  (joinSlices (joinSlices (joinSlices (joinSlices (checkNums 12036 64 (by decide +kernel)).down (checkNums 12100 64 (by decide +kernel)).down) (joinSlices (checkNums 12164 64 (by decide +kernel)).down (checkNums 12228 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 12292 64 (by decide +kernel)).down (checkNums 12356 64 (by decide +kernel)).down) (joinSlices (checkNums 12420 64 (by decide +kernel)).down (checkNums 12484 64 (by decide +kernel)).down))) (joinSlices (joinSlices (joinSlices (checkNums 12548 64 (by decide +kernel)).down (checkNums 12612 64 (by decide +kernel)).down) (joinSlices (checkNums 12676 64 (by decide +kernel)).down (checkNums 12740 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 12804 64 (by decide +kernel)).down (checkNums 12868 64 (by decide +kernel)).down) (joinSlices (checkNums 12932 64 (by decide +kernel)).down (checkNums 12996 64 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numBlock64 : Slice 13060 14084 :=
+  (joinSlices (joinSlices (joinSlices (joinSlices (checkNums 13060 64 (by decide +kernel)).down (checkNums 13124 64 (by decide +kernel)).down) (joinSlices (checkNums 13188 64 (by decide +kernel)).down (checkNums 13252 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 13316 64 (by decide +kernel)).down (checkNums 13380 64 (by decide +kernel)).down) (joinSlices (checkNums 13444 64 (by decide +kernel)).down (checkNums 13508 64 (by decide +kernel)).down))) (joinSlices (joinSlices (joinSlices (checkNums 13572 64 (by decide +kernel)).down (checkNums 13636 64 (by decide +kernel)).down) (joinSlices (checkNums 13700 64 (by decide +kernel)).down (checkNums 13764 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 13828 64 (by decide +kernel)).down (checkNums 13892 64 (by decide +kernel)).down) (joinSlices (checkNums 13956 64 (by decide +kernel)).down (checkNums 14020 64 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numBlock80 : Slice 14084 15108 :=
+  (joinSlices (joinSlices (joinSlices (joinSlices (checkNums 14084 64 (by decide +kernel)).down (checkNums 14148 64 (by decide +kernel)).down) (joinSlices (checkNums 14212 64 (by decide +kernel)).down (checkNums 14276 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 14340 64 (by decide +kernel)).down (checkNums 14404 64 (by decide +kernel)).down) (joinSlices (checkNums 14468 64 (by decide +kernel)).down (checkNums 14532 64 (by decide +kernel)).down))) (joinSlices (joinSlices (joinSlices (checkNums 14596 64 (by decide +kernel)).down (checkNums 14660 64 (by decide +kernel)).down) (joinSlices (checkNums 14724 64 (by decide +kernel)).down (checkNums 14788 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 14852 64 (by decide +kernel)).down (checkNums 14916 64 (by decide +kernel)).down) (joinSlices (checkNums 14980 64 (by decide +kernel)).down (checkNums 15044 64 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numBlock96 : Slice 15108 16132 :=
+  (joinSlices (joinSlices (joinSlices (joinSlices (checkNums 15108 64 (by decide +kernel)).down (checkNums 15172 64 (by decide +kernel)).down) (joinSlices (checkNums 15236 64 (by decide +kernel)).down (checkNums 15300 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 15364 64 (by decide +kernel)).down (checkNums 15428 64 (by decide +kernel)).down) (joinSlices (checkNums 15492 64 (by decide +kernel)).down (checkNums 15556 64 (by decide +kernel)).down))) (joinSlices (joinSlices (joinSlices (checkNums 15620 64 (by decide +kernel)).down (checkNums 15684 64 (by decide +kernel)).down) (joinSlices (checkNums 15748 64 (by decide +kernel)).down (checkNums 15812 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 15876 64 (by decide +kernel)).down (checkNums 15940 64 (by decide +kernel)).down) (joinSlices (checkNums 16004 64 (by decide +kernel)).down (checkNums 16068 64 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numBlock112 : Slice 16132 17156 :=
+  (joinSlices (joinSlices (joinSlices (joinSlices (checkNums 16132 64 (by decide +kernel)).down (checkNums 16196 64 (by decide +kernel)).down) (joinSlices (checkNums 16260 64 (by decide +kernel)).down (checkNums 16324 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 16388 64 (by decide +kernel)).down (checkNums 16452 64 (by decide +kernel)).down) (joinSlices (checkNums 16516 64 (by decide +kernel)).down (checkNums 16580 64 (by decide +kernel)).down))) (joinSlices (joinSlices (joinSlices (checkNums 16644 64 (by decide +kernel)).down (checkNums 16708 64 (by decide +kernel)).down) (joinSlices (checkNums 16772 64 (by decide +kernel)).down (checkNums 16836 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 16900 64 (by decide +kernel)).down (checkNums 16964 64 (by decide +kernel)).down) (joinSlices (checkNums 17028 64 (by decide +kernel)).down (checkNums 17092 64 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numBlock128 : Slice 17156 18180 :=
+  (joinSlices (joinSlices (joinSlices (joinSlices (checkNums 17156 64 (by decide +kernel)).down (checkNums 17220 64 (by decide +kernel)).down) (joinSlices (checkNums 17284 64 (by decide +kernel)).down (checkNums 17348 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 17412 64 (by decide +kernel)).down (checkNums 17476 64 (by decide +kernel)).down) (joinSlices (checkNums 17540 64 (by decide +kernel)).down (checkNums 17604 64 (by decide +kernel)).down))) (joinSlices (joinSlices (joinSlices (checkNums 17668 64 (by decide +kernel)).down (checkNums 17732 64 (by decide +kernel)).down) (joinSlices (checkNums 17796 64 (by decide +kernel)).down (checkNums 17860 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 17924 64 (by decide +kernel)).down (checkNums 17988 64 (by decide +kernel)).down) (joinSlices (checkNums 18052 64 (by decide +kernel)).down (checkNums 18116 64 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numBlock144 : Slice 18180 18727 :=
+  (joinSlices (joinSlices (joinSlices (checkNums 18180 64 (by decide +kernel)).down (checkNums 18244 64 (by decide +kernel)).down) (joinSlices (checkNums 18308 64 (by decide +kernel)).down (checkNums 18372 64 (by decide +kernel)).down)) (joinSlices (joinSlices (checkNums 18436 64 (by decide +kernel)).down (checkNums 18500 64 (by decide +kernel)).down) (joinSlices (checkNums 18564 64 (by decide +kernel)).down (joinSlices (checkNums 18628 64 (by decide +kernel)).down (checkNums 18692 35 (by decide +kernel)).down))))
+theorem j151 : Slice 8964 18727 := (joinSlices (joinSlices (joinSlices numBlock0 numBlock16) (joinSlices numBlock32 (joinSlices numBlock48 numBlock64))) (joinSlices (joinSlices numBlock80 numBlock96) (joinSlices numBlock112 (joinSlices numBlock128 numBlock144))))
 theorem unsat (p : Nat → Prop) (hop : ∀ l, p l → ¬ p (opp l)) (inputs : ∀ j, j < 8964 → W93Rup.Satisfied p (db j)) : False := by
   have hx := W93Rup.replay (last := 18726) hop inputs (fun i lo hi => j151 i lo (by omega)) 18726 (by decide)
   have he : db 18726 = [] := by decide +kernel
@@ -1105,196 +839,32 @@ theorem sourceJoin {a b c : Nat} (l : SourceSlice a b) (r : SourceSlice b c) : S
 end W93Geom
 
 namespace W93Geom
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
 def checkRows (a n : Nat) (h : ((List.range n).all fun k => sourceOK (a+k)) = true) : PLift (SourceSlice a (a+n)) := ⟨sourceChecked h⟩
-def ck0 := checkRows 0 96 (by decide +kernel)
-def ck96 := checkRows 96 96 (by decide +kernel)
-def ck192 := checkRows 192 96 (by decide +kernel)
-def ck288 := checkRows 288 96 (by decide +kernel)
-def ck384 := checkRows 384 96 (by decide +kernel)
-def ck480 := checkRows 480 96 (by decide +kernel)
-def ck576 := checkRows 576 96 (by decide +kernel)
-def ck672 := checkRows 672 96 (by decide +kernel)
-def ck768 := checkRows 768 96 (by decide +kernel)
-def ck864 := checkRows 864 96 (by decide +kernel)
-def ck960 := checkRows 960 96 (by decide +kernel)
-def ck1056 := checkRows 1056 96 (by decide +kernel)
-def ck1152 := checkRows 1152 96 (by decide +kernel)
-def ck1248 := checkRows 1248 96 (by decide +kernel)
-def ck1344 := checkRows 1344 96 (by decide +kernel)
-def ck1440 := checkRows 1440 96 (by decide +kernel)
-def ck1536 := checkRows 1536 96 (by decide +kernel)
-def ck1632 := checkRows 1632 96 (by decide +kernel)
-def ck1728 := checkRows 1728 96 (by decide +kernel)
-def ck1824 := checkRows 1824 96 (by decide +kernel)
-def ck1920 := checkRows 1920 96 (by decide +kernel)
-def ck2016 := checkRows 2016 96 (by decide +kernel)
-def ck2112 := checkRows 2112 96 (by decide +kernel)
-def ck2208 := checkRows 2208 96 (by decide +kernel)
-def ck2304 := checkRows 2304 96 (by decide +kernel)
-def ck2400 := checkRows 2400 96 (by decide +kernel)
-def ck2496 := checkRows 2496 96 (by decide +kernel)
-def ck2592 := checkRows 2592 96 (by decide +kernel)
-def ck2688 := checkRows 2688 96 (by decide +kernel)
-def ck2784 := checkRows 2784 96 (by decide +kernel)
-def ck2880 := checkRows 2880 96 (by decide +kernel)
-def ck2976 := checkRows 2976 96 (by decide +kernel)
-def ck3072 := checkRows 3072 96 (by decide +kernel)
-def ck3168 := checkRows 3168 96 (by decide +kernel)
-def ck3264 := checkRows 3264 96 (by decide +kernel)
-def ck3360 := checkRows 3360 96 (by decide +kernel)
-def ck3456 := checkRows 3456 96 (by decide +kernel)
-def ck3552 := checkRows 3552 96 (by decide +kernel)
-def ck3648 := checkRows 3648 96 (by decide +kernel)
-def ck3744 := checkRows 3744 96 (by decide +kernel)
-def ck3840 := checkRows 3840 96 (by decide +kernel)
-def ck3936 := checkRows 3936 96 (by decide +kernel)
-def ck4032 := checkRows 4032 96 (by decide +kernel)
-def ck4128 := checkRows 4128 96 (by decide +kernel)
-def ck4224 := checkRows 4224 96 (by decide +kernel)
-def ck4320 := checkRows 4320 96 (by decide +kernel)
-def ck4416 := checkRows 4416 96 (by decide +kernel)
-def ck4512 := checkRows 4512 96 (by decide +kernel)
-def ck4608 := checkRows 4608 96 (by decide +kernel)
-def ck4704 := checkRows 4704 96 (by decide +kernel)
-def ck4800 := checkRows 4800 96 (by decide +kernel)
-def ck4896 := checkRows 4896 96 (by decide +kernel)
-def ck4992 := checkRows 4992 96 (by decide +kernel)
-def ck5088 := checkRows 5088 96 (by decide +kernel)
-def ck5184 := checkRows 5184 96 (by decide +kernel)
-def ck5280 := checkRows 5280 96 (by decide +kernel)
-def ck5376 := checkRows 5376 96 (by decide +kernel)
-def ck5472 := checkRows 5472 96 (by decide +kernel)
-def ck5568 := checkRows 5568 96 (by decide +kernel)
-def ck5664 := checkRows 5664 96 (by decide +kernel)
-def ck5760 := checkRows 5760 96 (by decide +kernel)
-def ck5856 := checkRows 5856 96 (by decide +kernel)
-def ck5952 := checkRows 5952 96 (by decide +kernel)
-def ck6048 := checkRows 6048 96 (by decide +kernel)
-def ck6144 := checkRows 6144 96 (by decide +kernel)
-def ck6240 := checkRows 6240 96 (by decide +kernel)
-def ck6336 := checkRows 6336 96 (by decide +kernel)
-def ck6432 := checkRows 6432 96 (by decide +kernel)
-def ck6528 := checkRows 6528 96 (by decide +kernel)
-def ck6624 := checkRows 6624 96 (by decide +kernel)
-def ck6720 := checkRows 6720 96 (by decide +kernel)
-def ck6816 := checkRows 6816 96 (by decide +kernel)
-def ck6912 := checkRows 6912 96 (by decide +kernel)
-def ck7008 := checkRows 7008 96 (by decide +kernel)
-def ck7104 := checkRows 7104 96 (by decide +kernel)
-def ck7200 := checkRows 7200 96 (by decide +kernel)
-def ck7296 := checkRows 7296 96 (by decide +kernel)
-def ck7392 := checkRows 7392 96 (by decide +kernel)
-def ck7488 := checkRows 7488 96 (by decide +kernel)
-def ck7584 := checkRows 7584 96 (by decide +kernel)
-def ck7680 := checkRows 7680 96 (by decide +kernel)
-def ck7776 := checkRows 7776 96 (by decide +kernel)
-def ck7872 := checkRows 7872 96 (by decide +kernel)
-def ck7968 := checkRows 7968 96 (by decide +kernel)
-def ck8064 := checkRows 8064 96 (by decide +kernel)
-def ck8160 := checkRows 8160 96 (by decide +kernel)
-def ck8256 := checkRows 8256 96 (by decide +kernel)
-def ck8352 := checkRows 8352 96 (by decide +kernel)
-def ck8448 := checkRows 8448 96 (by decide +kernel)
-def ck8544 := checkRows 8544 96 (by decide +kernel)
-def ck8640 := checkRows 8640 96 (by decide +kernel)
-def ck8736 := checkRows 8736 96 (by decide +kernel)
-def ck8832 := checkRows 8832 96 (by decide +kernel)
-def ck8928 := checkRows 8928 36 (by decide +kernel)
-theorem j152 : SourceSlice 0 192 := sourceJoin ck0.down ck96.down
-theorem j153 : SourceSlice 192 384 := sourceJoin ck192.down ck288.down
-theorem j154 : SourceSlice 384 576 := sourceJoin ck384.down ck480.down
-theorem j155 : SourceSlice 576 768 := sourceJoin ck576.down ck672.down
-theorem j156 : SourceSlice 768 960 := sourceJoin ck768.down ck864.down
-theorem j157 : SourceSlice 960 1152 := sourceJoin ck960.down ck1056.down
-theorem j158 : SourceSlice 1152 1344 := sourceJoin ck1152.down ck1248.down
-theorem j159 : SourceSlice 1344 1536 := sourceJoin ck1344.down ck1440.down
-theorem j160 : SourceSlice 1536 1728 := sourceJoin ck1536.down ck1632.down
-theorem j161 : SourceSlice 1728 1920 := sourceJoin ck1728.down ck1824.down
-theorem j162 : SourceSlice 1920 2112 := sourceJoin ck1920.down ck2016.down
-theorem j163 : SourceSlice 2112 2304 := sourceJoin ck2112.down ck2208.down
-theorem j164 : SourceSlice 2304 2496 := sourceJoin ck2304.down ck2400.down
-theorem j165 : SourceSlice 2496 2688 := sourceJoin ck2496.down ck2592.down
-theorem j166 : SourceSlice 2688 2880 := sourceJoin ck2688.down ck2784.down
-theorem j167 : SourceSlice 2880 3072 := sourceJoin ck2880.down ck2976.down
-theorem j168 : SourceSlice 3072 3264 := sourceJoin ck3072.down ck3168.down
-theorem j169 : SourceSlice 3264 3456 := sourceJoin ck3264.down ck3360.down
-theorem j170 : SourceSlice 3456 3648 := sourceJoin ck3456.down ck3552.down
-theorem j171 : SourceSlice 3648 3840 := sourceJoin ck3648.down ck3744.down
-theorem j172 : SourceSlice 3840 4032 := sourceJoin ck3840.down ck3936.down
-theorem j173 : SourceSlice 4032 4224 := sourceJoin ck4032.down ck4128.down
-theorem j174 : SourceSlice 4224 4416 := sourceJoin ck4224.down ck4320.down
-theorem j175 : SourceSlice 4416 4608 := sourceJoin ck4416.down ck4512.down
-theorem j176 : SourceSlice 4608 4800 := sourceJoin ck4608.down ck4704.down
-theorem j177 : SourceSlice 4800 4992 := sourceJoin ck4800.down ck4896.down
-theorem j178 : SourceSlice 4992 5184 := sourceJoin ck4992.down ck5088.down
-theorem j179 : SourceSlice 5184 5376 := sourceJoin ck5184.down ck5280.down
-theorem j180 : SourceSlice 5376 5568 := sourceJoin ck5376.down ck5472.down
-theorem j181 : SourceSlice 5568 5760 := sourceJoin ck5568.down ck5664.down
-theorem j182 : SourceSlice 5760 5952 := sourceJoin ck5760.down ck5856.down
-theorem j183 : SourceSlice 5952 6144 := sourceJoin ck5952.down ck6048.down
-theorem j184 : SourceSlice 6144 6336 := sourceJoin ck6144.down ck6240.down
-theorem j185 : SourceSlice 6336 6528 := sourceJoin ck6336.down ck6432.down
-theorem j186 : SourceSlice 6528 6720 := sourceJoin ck6528.down ck6624.down
-theorem j187 : SourceSlice 6720 6912 := sourceJoin ck6720.down ck6816.down
-theorem j188 : SourceSlice 6912 7104 := sourceJoin ck6912.down ck7008.down
-theorem j189 : SourceSlice 7104 7296 := sourceJoin ck7104.down ck7200.down
-theorem j190 : SourceSlice 7296 7488 := sourceJoin ck7296.down ck7392.down
-theorem j191 : SourceSlice 7488 7680 := sourceJoin ck7488.down ck7584.down
-theorem j192 : SourceSlice 7680 7872 := sourceJoin ck7680.down ck7776.down
-theorem j193 : SourceSlice 7872 8064 := sourceJoin ck7872.down ck7968.down
-theorem j194 : SourceSlice 8064 8256 := sourceJoin ck8064.down ck8160.down
-theorem j195 : SourceSlice 8256 8448 := sourceJoin ck8256.down ck8352.down
-theorem j196 : SourceSlice 8448 8640 := sourceJoin ck8448.down ck8544.down
-theorem j197 : SourceSlice 8640 8832 := sourceJoin ck8640.down ck8736.down
-theorem j198 : SourceSlice 8832 8964 := sourceJoin ck8832.down ck8928.down
-theorem j199 : SourceSlice 0 384 := sourceJoin j152 j153
-theorem j200 : SourceSlice 384 768 := sourceJoin j154 j155
-theorem j201 : SourceSlice 768 1152 := sourceJoin j156 j157
-theorem j202 : SourceSlice 1152 1536 := sourceJoin j158 j159
-theorem j203 : SourceSlice 1536 1920 := sourceJoin j160 j161
-theorem j204 : SourceSlice 1920 2304 := sourceJoin j162 j163
-theorem j205 : SourceSlice 2304 2688 := sourceJoin j164 j165
-theorem j206 : SourceSlice 2688 3072 := sourceJoin j166 j167
-theorem j207 : SourceSlice 3072 3456 := sourceJoin j168 j169
-theorem j208 : SourceSlice 3456 3840 := sourceJoin j170 j171
-theorem j209 : SourceSlice 3840 4224 := sourceJoin j172 j173
-theorem j210 : SourceSlice 4224 4608 := sourceJoin j174 j175
-theorem j211 : SourceSlice 4608 4992 := sourceJoin j176 j177
-theorem j212 : SourceSlice 4992 5376 := sourceJoin j178 j179
-theorem j213 : SourceSlice 5376 5760 := sourceJoin j180 j181
-theorem j214 : SourceSlice 5760 6144 := sourceJoin j182 j183
-theorem j215 : SourceSlice 6144 6528 := sourceJoin j184 j185
-theorem j216 : SourceSlice 6528 6912 := sourceJoin j186 j187
-theorem j217 : SourceSlice 6912 7296 := sourceJoin j188 j189
-theorem j218 : SourceSlice 7296 7680 := sourceJoin j190 j191
-theorem j219 : SourceSlice 7680 8064 := sourceJoin j192 j193
-theorem j220 : SourceSlice 8064 8448 := sourceJoin j194 j195
-theorem j221 : SourceSlice 8448 8832 := sourceJoin j196 j197
-theorem j222 : SourceSlice 0 768 := sourceJoin j199 j200
-theorem j223 : SourceSlice 768 1536 := sourceJoin j201 j202
-theorem j224 : SourceSlice 1536 2304 := sourceJoin j203 j204
-theorem j225 : SourceSlice 2304 3072 := sourceJoin j205 j206
-theorem j226 : SourceSlice 3072 3840 := sourceJoin j207 j208
-theorem j227 : SourceSlice 3840 4608 := sourceJoin j209 j210
-theorem j228 : SourceSlice 4608 5376 := sourceJoin j211 j212
-theorem j229 : SourceSlice 5376 6144 := sourceJoin j213 j214
-theorem j230 : SourceSlice 6144 6912 := sourceJoin j215 j216
-theorem j231 : SourceSlice 6912 7680 := sourceJoin j217 j218
-theorem j232 : SourceSlice 7680 8448 := sourceJoin j219 j220
-theorem j233 : SourceSlice 8448 8964 := sourceJoin j221 j198
-theorem j234 : SourceSlice 0 1536 := sourceJoin j222 j223
-theorem j235 : SourceSlice 1536 3072 := sourceJoin j224 j225
-theorem j236 : SourceSlice 3072 4608 := sourceJoin j226 j227
-theorem j237 : SourceSlice 4608 6144 := sourceJoin j228 j229
-theorem j238 : SourceSlice 6144 7680 := sourceJoin j230 j231
-theorem j239 : SourceSlice 7680 8964 := sourceJoin j232 j233
-theorem j240 : SourceSlice 0 3072 := sourceJoin j234 j235
-theorem j241 : SourceSlice 3072 6144 := sourceJoin j236 j237
-theorem j242 : SourceSlice 6144 8964 := sourceJoin j238 j239
-theorem j243 : SourceSlice 0 6144 := sourceJoin j240 j241
-theorem j244 : SourceSlice 0 8964 := sourceJoin j243 j242
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem geomBlock0 : SourceSlice 0 1536 :=
+  (sourceJoin (sourceJoin (sourceJoin (sourceJoin (checkRows 0 96 (by decide +kernel)).down (checkRows 96 96 (by decide +kernel)).down) (sourceJoin (checkRows 192 96 (by decide +kernel)).down (checkRows 288 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 384 96 (by decide +kernel)).down (checkRows 480 96 (by decide +kernel)).down) (sourceJoin (checkRows 576 96 (by decide +kernel)).down (checkRows 672 96 (by decide +kernel)).down))) (sourceJoin (sourceJoin (sourceJoin (checkRows 768 96 (by decide +kernel)).down (checkRows 864 96 (by decide +kernel)).down) (sourceJoin (checkRows 960 96 (by decide +kernel)).down (checkRows 1056 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 1152 96 (by decide +kernel)).down (checkRows 1248 96 (by decide +kernel)).down) (sourceJoin (checkRows 1344 96 (by decide +kernel)).down (checkRows 1440 96 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem geomBlock16 : SourceSlice 1536 3072 :=
+  (sourceJoin (sourceJoin (sourceJoin (sourceJoin (checkRows 1536 96 (by decide +kernel)).down (checkRows 1632 96 (by decide +kernel)).down) (sourceJoin (checkRows 1728 96 (by decide +kernel)).down (checkRows 1824 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 1920 96 (by decide +kernel)).down (checkRows 2016 96 (by decide +kernel)).down) (sourceJoin (checkRows 2112 96 (by decide +kernel)).down (checkRows 2208 96 (by decide +kernel)).down))) (sourceJoin (sourceJoin (sourceJoin (checkRows 2304 96 (by decide +kernel)).down (checkRows 2400 96 (by decide +kernel)).down) (sourceJoin (checkRows 2496 96 (by decide +kernel)).down (checkRows 2592 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 2688 96 (by decide +kernel)).down (checkRows 2784 96 (by decide +kernel)).down) (sourceJoin (checkRows 2880 96 (by decide +kernel)).down (checkRows 2976 96 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem geomBlock32 : SourceSlice 3072 4608 :=
+  (sourceJoin (sourceJoin (sourceJoin (sourceJoin (checkRows 3072 96 (by decide +kernel)).down (checkRows 3168 96 (by decide +kernel)).down) (sourceJoin (checkRows 3264 96 (by decide +kernel)).down (checkRows 3360 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 3456 96 (by decide +kernel)).down (checkRows 3552 96 (by decide +kernel)).down) (sourceJoin (checkRows 3648 96 (by decide +kernel)).down (checkRows 3744 96 (by decide +kernel)).down))) (sourceJoin (sourceJoin (sourceJoin (checkRows 3840 96 (by decide +kernel)).down (checkRows 3936 96 (by decide +kernel)).down) (sourceJoin (checkRows 4032 96 (by decide +kernel)).down (checkRows 4128 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 4224 96 (by decide +kernel)).down (checkRows 4320 96 (by decide +kernel)).down) (sourceJoin (checkRows 4416 96 (by decide +kernel)).down (checkRows 4512 96 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem geomBlock48 : SourceSlice 4608 6144 :=
+  (sourceJoin (sourceJoin (sourceJoin (sourceJoin (checkRows 4608 96 (by decide +kernel)).down (checkRows 4704 96 (by decide +kernel)).down) (sourceJoin (checkRows 4800 96 (by decide +kernel)).down (checkRows 4896 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 4992 96 (by decide +kernel)).down (checkRows 5088 96 (by decide +kernel)).down) (sourceJoin (checkRows 5184 96 (by decide +kernel)).down (checkRows 5280 96 (by decide +kernel)).down))) (sourceJoin (sourceJoin (sourceJoin (checkRows 5376 96 (by decide +kernel)).down (checkRows 5472 96 (by decide +kernel)).down) (sourceJoin (checkRows 5568 96 (by decide +kernel)).down (checkRows 5664 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 5760 96 (by decide +kernel)).down (checkRows 5856 96 (by decide +kernel)).down) (sourceJoin (checkRows 5952 96 (by decide +kernel)).down (checkRows 6048 96 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem geomBlock64 : SourceSlice 6144 7680 :=
+  (sourceJoin (sourceJoin (sourceJoin (sourceJoin (checkRows 6144 96 (by decide +kernel)).down (checkRows 6240 96 (by decide +kernel)).down) (sourceJoin (checkRows 6336 96 (by decide +kernel)).down (checkRows 6432 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 6528 96 (by decide +kernel)).down (checkRows 6624 96 (by decide +kernel)).down) (sourceJoin (checkRows 6720 96 (by decide +kernel)).down (checkRows 6816 96 (by decide +kernel)).down))) (sourceJoin (sourceJoin (sourceJoin (checkRows 6912 96 (by decide +kernel)).down (checkRows 7008 96 (by decide +kernel)).down) (sourceJoin (checkRows 7104 96 (by decide +kernel)).down (checkRows 7200 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 7296 96 (by decide +kernel)).down (checkRows 7392 96 (by decide +kernel)).down) (sourceJoin (checkRows 7488 96 (by decide +kernel)).down (checkRows 7584 96 (by decide +kernel)).down))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem geomBlock80 : SourceSlice 7680 8964 :=
+  (sourceJoin (sourceJoin (sourceJoin (checkRows 7680 96 (by decide +kernel)).down (sourceJoin (checkRows 7776 96 (by decide +kernel)).down (checkRows 7872 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 7968 96 (by decide +kernel)).down (checkRows 8064 96 (by decide +kernel)).down) (sourceJoin (checkRows 8160 96 (by decide +kernel)).down (checkRows 8256 96 (by decide +kernel)).down))) (sourceJoin (sourceJoin (checkRows 8352 96 (by decide +kernel)).down (sourceJoin (checkRows 8448 96 (by decide +kernel)).down (checkRows 8544 96 (by decide +kernel)).down)) (sourceJoin (sourceJoin (checkRows 8640 96 (by decide +kernel)).down (checkRows 8736 96 (by decide +kernel)).down) (sourceJoin (checkRows 8832 96 (by decide +kernel)).down (checkRows 8928 36 (by decide +kernel)).down))))
+theorem j244 : SourceSlice 0 8964 := (sourceJoin (sourceJoin geomBlock0 (sourceJoin geomBlock16 geomBlock32)) (sourceJoin geomBlock48 (sourceJoin geomBlock64 geomBlock80)))
 theorem finiteOutcome (h : W40Coloring.Coloring) (hp : W40Coloring.Packet h) (hu : W40Rules.UnitsHold h units) : W40Coloring.Outcome h := by
   apply Classical.byContradiction
   intro hn
