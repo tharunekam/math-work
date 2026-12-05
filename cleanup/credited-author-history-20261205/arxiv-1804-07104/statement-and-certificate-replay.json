@@ -1,0 +1,52 @@
+{
+  "problem": "arxiv-1804.07104",
+  "status": "MERGED",
+  "original_sources": [
+    {
+      "source": "https://doi.org/10.1007/s00373-020-02241-1",
+      "credit": "The published Chen–Fu–Guo paper attributes the prime-circle conjecture to Filz (1982)."
+    },
+    {
+      "source": "https://arxiv.org/abs/1804.07104",
+      "credit": "Hong-Bin Chen, Hung-Lin Fu and Jun-Yi Guo pose the prime-circle problem as Conjecture 1 and prove infinitely many orders."
+    },
+    {
+      "source": "https://arxiv.org/abs/2609.19114",
+      "credit": "Yue-Feng She, 2026, Theorem 1.1 proves existence for all sufficiently large n, without giving a finite threshold in that theorem."
+    }
+  ],
+  "registered_statement_blob": "ec1c06ce3f56984dbe8399cf1cdf4a58f8af0cb3",
+  "registered_statement_credit": "@pyaf",
+  "scope": "For every n≥2 the registered permutation of Fin(2n), with 1 added to each value, is a cyclic permutation of 1,…,2n. finRotate includes the final-to-first edge, and every adjacent sum is prime. This is the Hamilton cycle formulation for order at least four.",
+  "landing": {
+    "pr": "https://github.com/lefttosolve2/open-math-agents/pull/140472",
+    "commit": "3ca42d75aabcfd5f10cc83b1a664b30f1876dbfc",
+    "path": "proofs/arxiv-1804.07104.lean",
+    "blob": "6a24fe84c34a1e433256e6156f8ed5db9e25ab0b",
+    "sha256": "563bd5b208ba1e1a1049d408560148c0f90fe927d6e95e1b5e87584d6ec45b7d",
+    "bytes": 420808
+  },
+  "proof_readback": "OMA.solution applies the registered reduction to the two proved children. PrimeCircle.allEven proves the full order claim in the second child, independently of the lack-of-stride assumption. solveBoundary starts from an empty boundary, uses strong descent through its finite cover up to 90953418231753380142, then uses matching transfers with the prime-interval bound for larger orders. The descent invokes the archived primality graph and ordinary-shell budget in their appropriate ranges.",
+  "replay": {
+    "checker_commit": "68ab1fe9f0d4a8ce9c887c45e736e10441648e18",
+    "checker_blob": "c96b0c0f2d1426872bf7f5721e2b38944c2ea99c",
+    "checker_sha256": "415389d8daf3ff224cb26e2ee57d4845d0e4a28ac929002fad5694dac886e77a",
+    "command": "Save the exact landed proof as proof.lean beside replay_prime_certificates.py, then run python3 replay_prime_certificates.py.",
+    "exit": 0,
+    "stdout_sha256": "3cfbe00b40af73c56c1fbc6aeb67ae6fc84ca0fdb3c1bd10ab38e8b1276eef74",
+    "primality": {
+      "rows": 4722,
+      "largest_prime": "164871446575239817487",
+      "distinct_factor_tests": 17485
+    },
+    "ordinary_shells": {
+      "rows": 125000,
+      "checked_intermediate_sums": 25,
+      "exact_budget": 12368280909,
+      "bound": 12400000000,
+      "slack": 31719091
+    },
+    "method": "Built-in integer modular exponentiation checks every dependency and order witness in the Pratt graph. A divisor sieve reconstructs the 900-coefficient floor sum independently of the Lean packing, recomputes every shell credit, and matches 25 intermediate totals."
+  },
+  "review_scope": "Historical accepted proof. This author-side arithmetic and statement audit does not supply independent website confirmation."
+}
