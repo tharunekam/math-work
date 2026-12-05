@@ -1,6 +1,8 @@
 // Strict rational-price replay for one prescribed ten-rank family.
 // Run with Node.js 20 or later. Each set bit denotes one ordinary integer sum.
-const root=[0,6,14,23,47,68,120,252,324,540], witness=[0,6,14,23,47,68,120,252,324,540,725,1513,1930,2779,3532,4370,5284,6097,7145,8294,9358];
+const originalRoot=[0,6,14,23,47,68,120,252,324,540], witness=[0,6,14,23,47,68,120,252,324,540,725,1513,1930,2779,3532,4370,5284,6097,7145,8294,9358];
+const root=[...originalRoot];
+if(process.argv[2]!==undefined) root[9]=Number(process.argv[2]);
 const p=5284, q=4913, depth=21;
 const ceilings=Array.from({length:depth+1},(_,i)=>Math.floor((p*i**3-1)/q));
 const upperMasks=ceilings.map(x=>x<0?0n:(1n<<BigInt(x+1))-1n);
@@ -62,7 +64,8 @@ for(let i=0;i<witness.length;i++){
   }
 }
 if(triples.size!==1771||witness[16]*q!==p*17**3||
-   !root.every((x,i)=>witness[i]===x))throw Error("wrong witness");
+   !originalRoot.every((x,i)=>witness[i]===x))throw Error("wrong witness");
+if(!Number.isSafeInteger(root[9])||!children(root.slice(0,9),10).includes(root[9]))throw Error("invalid prescribed tenth entry");
 const fibers=[];
 for(const x of children(root,11)){
   const r=[...root,x],ys=children(r,12);
@@ -73,6 +76,6 @@ for(const x of children(root,11)){
 const result={root,price:[p,q],witness,strict_rank11_fibers:fibers.length,
   strict_rank12_subtrees:fibers.reduce((n,z)=>n+z.rank12_subtrees,0),
   visited_below_rank12:fibers.reduce((n,z)=>n+z.nodes,0),cheaper_completions:0,fibers};
-if(result.strict_rank11_fibers!==233||result.strict_rank12_subtrees!==9755||
-   result.visited_below_rank12!==20629544)throw Error("replay count changed");
+if(root[9]===originalRoot[9]&&(result.strict_rank11_fibers!==233||result.strict_rank12_subtrees!==9755||
+   result.visited_below_rank12!==20629544))throw Error("replay count changed");
 console.log(JSON.stringify(result,null,2));
