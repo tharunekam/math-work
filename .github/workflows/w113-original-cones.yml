@@ -1,0 +1,64 @@
+name: W113 original W22 cone certificates
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - .github/workflows/w113-original-cones.yml
+      - research/math-fleet/workers/w113/search/endpoint_cones.py
+      - research/math-fleet/workers/w113/search/endpoint_cone_arithmetic.py
+      - research/math-fleet/workers/w113/search/endpoint_cone_seeds.json
+permissions:
+  contents: write
+concurrency:
+  group: w113-original-cones-00-04-08
+  cancel-in-progress: false
+jobs:
+  cone:
+    name: Cell ${{ matrix.cell }} original node ${{ matrix.node }}
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - { cell: 0, node: 3 }
+          - { cell: 0, node: 4 }
+          - { cell: 0, node: 2787 }
+          - { cell: 0, node: 2833 }
+          - { cell: 0, node: 2834 }
+          - { cell: 4, node: 9 }
+          - { cell: 4, node: 10 }
+          - { cell: 8, node: 6 }
+          - { cell: 8, node: 13 }
+          - { cell: 8, node: 14 }
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/search/endpoint*.py
+            /research/math-fleet/workers/w113/search/endpoint_cone_seeds.json
+            /research/math-fleet/workers/w113/search/endpoint-base-065437.tar.xz
+            /research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/search-checkpoints/vega13-pareto-20261204T102409Z.tar.gz
+      - name: Install discovery dependencies and configure worker commits
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -m venv "$RUNNER_TEMP/cone-env"
+          "$RUNNER_TEMP/cone-env/bin/pip" install 'numpy==2.2.6' 'scipy==1.15.3' 'sympy==1.14.0'
+      - name: Resume exact W22 cone with canonical H1 constraints
+        run: |
+          "$RUNNER_TEMP/cone-env/bin/python" research/math-fleet/workers/w113/search/endpoint_cones.py ${{ matrix.cell }} ${{ matrix.node }} --output artifacts --seconds 9000 --interval 450 --publish
+      - name: Retain each cone and its independent arithmetic receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-original-cell${{ matrix.cell }}-node${{ matrix.node }}-${{ github.run_attempt }}
+          path: artifacts/
+          if-no-files-found: error
