@@ -1,4 +1,4 @@
-name: W388 comparison of canonical covering height and first missing gap
+name: W388 comparison of canonical covering height, first missing gap and distinct gap count
 on:
   push:
     branches: [verification/w388-wheel-residue-gaps-20261205]
@@ -39,8 +39,8 @@ jobs:
           jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json >result/package-pins.tsv
           cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/gap-comparison/*.lean formal/
           cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/gap-comparison/check_kernel_audits.py result/
-          cp formal/CanonicalGapComparison.lean result/
-          (cd formal && sha256sum CanonicalGapComparison.lean FormalConjectures/ErdosProblems/{235,687,854}.lean) >result/sources.sha256
+          cp formal/CanonicalGapComparison.lean formal/DistinctGapValues.lean result/
+          (cd formal && sha256sum CanonicalGapComparison.lean DistinctGapValues.lean FormalConjectures/ErdosProblems/{235,687,854}.lean) >result/sources.sha256
       - name: Restore the exact Lean and Mathlib dependencies
         run: |
           set -euo pipefail
@@ -70,7 +70,7 @@ jobs:
           lake build 'FormalConjectures.ErdosProblems.«687»' 'FormalConjectures.ErdosProblems.«854»' >../result/prerequisite-build.log 2>&1
           lib="$PWD/.lake/build/lib/lean"
           status=0
-          for m in CanonicalGapComparison; do
+          for m in CanonicalGapComparison DistinctGapValues; do
             echo "lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o $lib/$m.olean $m.lean" >"../result/$m.command"
             rc=0
             lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o "$lib/$m.olean" "$m.lean" >"../result/$m.log" 2>&1 || rc=$?

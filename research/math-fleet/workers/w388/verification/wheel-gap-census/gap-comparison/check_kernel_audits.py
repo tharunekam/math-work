@@ -6,6 +6,7 @@ import re
 import sys
 
 EXPECTED = {
+    "DistinctGapValues": ("WheelDistinctLengths", ["total_multiplicity", "canonical_count_bound"]),
     "CanonicalGapComparison": ("WheelGapComparison", ["primorial_index", "gap_width_le", "canonical_max_gap_le", "canonical_first_missing_le"]),
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
