@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-seed-conflict-20261205t1238z",
-  "generation": 6,
+  "run_id": "w121-erdos165-layer-transversal-20261205t1539z",
+  "generation": 8,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Read GreedyLayerMatching.md, the two pinned module checks 47521699029 (NearExchange repair plus SupportConnectivity) and 47521702400 (GreedyLayerMatching), and their compiler logs. The finite ReferenceSeparator module compiled with only the permitted axioms. The new greedy-layer theorem produces simultaneous pairwise covering matchings, cyclic path/cycle covers with exact path count, and large edge-disjoint collision/noncollision matchings among two outside layers in every hypothetical deletion-critical counterexample. Attack interactions from the actual unselected H-edges between many near-maximum layers or another independent obstruction. No root solution.",
-  "checkpointed_at": "2026-12-05T12:50:50Z",
+  "next_action": "The exact Ramsey root remains open. Read RankExtremalGrafting.md (recovered generation-7 note) and UnionBlockerGrafting.md. Rank-extremal witnesses have exact independent avoidance; new exact union-capacity theorem yields simultaneous strongest-blocker avoidance and a mixed puncture rank constraint, plus an overlap-sensitive two-blocker inequality. Inspect standalone pinned compile 47538314331 and strict axiom replay 47538539692; the latter also includes precise repairs of greedy-layer and rank-extremal modules. Use full union deficits, not merely occupancy or the single-blocker profile, to look for a genuine sharp upper-bound obstruction. No root solution.",
+  "checkpointed_at": "2026-12-05T15:50:51Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -70,7 +70,7 @@
       "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/NearExchange.lean",
       "lean_sha256": "5c8b1f100d638eaf1691d9d9a01e2e5a7cb361ec0607328c5de3716988444172",
       "checker_request_commit": "993a883164fa01df5ed744062825cdeae201a682",
-      "lean_status": "Pinned run 47511208752 failed: NearExchange.lean:110 applies implicit Finset.card_attach to an argument; the third theorem carried sorryAx due to this error. Precisely repaired at 5ad676ce1854710dae055f750747a2e55f3df2c8; recheck 47521699029 queued. No SupportConnectivity compiler acceptance yet.",
+      "lean_status": "Repaired pinned run 47521699029 compile job completed successfully. All printed NearExchange and SupportConnectivity declarations use only the permitted three axioms; archival job queued at last check. Research module only.",
       "finite_audit": "research/math-fleet/workers/w121/runs/erdos165/residual/exchange_components.json",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/exchange_components.py",
       "audit_source_sha256": "494e6a78f3b66265263b2b09a3c0437ec34a264a325108762e83363a190b32ca",
@@ -79,7 +79,13 @@
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47501179930",
       "repair_request": "bd338845c81d372744614fa62c53dbf89045eecc",
       "repair_run": "https://github.com/tharunekam/math-work/actions/runs/47521699029",
-      "repair_sha256": "06189155f17148722cc7c73660b3394fae70e38c008508e9663eb2836446cace"
+      "repair_sha256": "06189155f17148722cc7c73660b3394fae70e38c008508e9663eb2836446cace",
+      "repair_job": 145679277189,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     "critical_cut_expansion": {
       "source_commit": "a54e64f3d11d329f58b2a4dabc059f2485cb1728",
@@ -149,7 +155,7 @@
       "repaired_near_exchange_sha256": "21fd6d233aafe2f75a2bfa2f10764e759c7fe324edd44f4dd114d7d35d0f29a4",
       "checker_request_commit": "d713697c3b8132ae9e7bbb5c83b7090c4771eff4",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47511208752",
-      "lean_status": "Pinned run 47511208752 failed: NearExchange.lean:110 applies implicit Finset.card_attach to an argument; the third theorem carried sorryAx due to this error. Precisely repaired at 5ad676ce1854710dae055f750747a2e55f3df2c8; recheck 47521699029 queued. No SupportConnectivity compiler acceptance yet.",
+      "lean_status": "Repaired pinned run 47521699029 compile job completed successfully. All printed NearExchange and SupportConnectivity declarations use only the permitted three axioms; archival job queued at last check. Research module only.",
       "finite_audit": "research/math-fleet/workers/w121/runs/erdos165/residual/activation-audit.json",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/activation-audit.js",
       "audit_source_sha256": "da3587095bc21819ef5aceb8c2319cbeec48509feb9e6a1f8cd96382bfb131a1",
@@ -192,7 +198,14 @@
         "resilienceComparisons": 257016,
         "passed": true
       },
-      "independence": "Two independent algorithms produced byte-identical output: JS rank DP and explicit injections; Python independent-subset enumeration and Hall's criterion. Finite audit only."
+      "independence": "Two independent algorithms produced byte-identical output: JS rank DP and explicit injections; Python independent-subset enumeration and Hall's criterion. Finite audit only.",
+      "repair_run": "https://github.com/tharunekam/math-work/actions/runs/47521699029",
+      "repair_job": 145679277189,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     "live_followup": {
       "observed_at": "2026-12-05T11:48:00Z",
@@ -314,7 +327,7 @@
       "lean_sha256": "01c13dc889a89c7e024ae453b016aa9754c21b08e4097893d3bbaa35ffe5fec1",
       "checker_request_commit": "7836490964421aa3af5c07c30628c2f650f45f83",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47521702400",
-      "lean_status": "Queued research module. Not yet compiled; no OMA.solution or root acceptance.",
+      "lean_status": "Original run 47521702400 failed at lines 15 and 74: implicit binder x inferred V rather than subtype ↥B. Explicit subtype binders added; strict pinned replay queued. No acceptance claimed.",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/greedy-layer-audit.js",
       "audit_source_sha256": "00ddf7562c199617a6ba0b57f90bddec2935015c38e95508015418212ce2f1cf",
       "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/greedy-layer-audit.json",
@@ -330,7 +343,12 @@
         "shortPathChecks": 559028,
         "passed": true
       },
-      "independence": "Two algorithms independently calculate ranks (deletion DP vs explicit subsets), covering injections (augmenting paths vs backtracking), and components (stack traversal vs path-endpoint traversal). Counts agree exactly; finite regression only."
+      "independence": "Two algorithms independently calculate ranks (deletion DP vs explicit subsets), covering injections (augmenting paths vs backtracking), and components (stack traversal vs path-endpoint traversal). Counts agree exactly; finite regression only.",
+      "failed_job": 145679287414,
+      "repair_commit": "c86f8053b14cfdd7e30189aafa101578084d636f",
+      "repair_sha256": "81f3c4876732a2d4e54e136d9908d08b1a99ad3a57dcbed398fff35b606234a8",
+      "repair_request": "40b24ef41293529c4947a30c5efb34c12fdbe520",
+      "repair_run": "https://github.com/tharunekam/math-work/actions/runs/47538539692"
     },
     "publication_readback_20261205t1250z": {
       "observed_at": "2026-12-05T12:50:50Z",
@@ -362,11 +380,111 @@
       "canonical_merge_confirmed": false,
       "no_duplicate_filing": true,
       "root_status": "Live Left to Solve Erdos165 card open, zero active site agents at read."
+    },
+    "rank_extremal_grafting": {
+      "recovered_generation": 7,
+      "source_commit": "6737a83718d72a4b92e620fea9b629cca693168e",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/RankExtremalGrafting.md",
+      "scope": "Rank-extremal witness reduction, exact independent avoidance, general single-witness graft and disjoint-blocker inequality. Generation-7 source retained although its STATE checkpoint was stale; no novelty or root claim.",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/RankExtremalGrafting.lean",
+      "old_sha256": "d513754393656337344c0df67459c4c4d7ba1ded0dfe2cb96eb75f26eaba9098",
+      "checker_request": "c01c74dab737cc034ce6aaff9664d2b46b0e0755",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47527376627",
+      "failed_job": 145696815167,
+      "lean_status": "First compile failed at bipartite_profile lines 173 and 181 (no goals to be solved); first four printed declarations used permitted axioms but two_blocker_graft had sorryAx from failed proof. Explicit emptiness proof repair committed, strict replay queued. No full module acceptance claimed.",
+      "repair_commit": "74f89ec91541c257c81f34ebe813d0c38676e4e6",
+      "repair_sha256": "c19202ca0af52c91b7f98f9762b3403bc3fcef98c66710c4e937a51f0b9a2a45",
+      "repair_run": "https://github.com/tharunekam/math-work/actions/runs/47538539692",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/rank-extremal-graft-audit.js",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/rank-extremal-graft-audit.json",
+      "audit_pin": "8a49228bc64109be9a7da9143bf7408b2767ca3d",
+      "audit": {
+        "graphs": 6229,
+        "pairGrafts": 787614,
+        "overlapGrafts": 353652,
+        "extremalChecks": 10723,
+        "exactAvoidanceChecks": 136,
+        "edgeGapChecks": 481,
+        "genericGrafts": 149496,
+        "genericProfileChecks": 872060,
+        "passed": true
+      }
+    },
+    "union_blocker_grafting": {
+      "source_commit": "e898b8bcdeb2de33df0ef5638aeed703dcf91ddd",
+      "proof_note_commit": "09dc6cb16746a499552af71d414f3fd3bd265272",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/UnionBlockerGrafting.md",
+      "proof_note_sha256": "06f084d9789de51d70d431d18679c6cf3e440b994ec7b29b8fc1e5a1b67493e8",
+      "scope": "Exact union capacity of independent clones: min(d(A)+d(B), d(A∪B)) ≤ z+M(a)-n, including overlapping blockers. In a rank-extremal graph with puncture z, any nonempty family of at most z+1 full-deficit blockers has joint residual rank a-z; a mixed puncture extension gives avoidance in H of rank ≥a-q+1. General oversized graft witness. Auxiliary deterministic mathematics, no prize root or literature novelty claim.",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/UnionBlockerGrafting.lean",
+      "lean_source_commit": "33d1f108211a0e0710f49e0053257f07d0b30f1a",
+      "lean_sha256": "1307190b7694839acb1c78b547974e770ae93ce61128e0d292a359f4ac1d5905",
+      "checker_request": "79174068cddd85bca0fe70688d75243bc4ea1066",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47538314331",
+      "lean_status": "Standalone pinned research compile queued, strict replay also queued; no Lean acceptance or OMA.solution.",
+      "strict_checker_driver_commit": "a2cf4b466f24ad6b83c52645bf4bf85ccb4f1380",
+      "strict_checker_request": "40b24ef41293529c4947a30c5efb34c12fdbe520",
+      "strict_replay": "https://github.com/tharunekam/math-work/actions/runs/47538539692",
+      "strict_axiom_policy": "Reject sorryAx/declaration uses sorry and any printed dependency outside the three allowed axioms; require each #print axioms declaration's output. The strict driver has not yet been executed.",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/union-blocker-graft-audit.js",
+      "audit_source_commit": "e2a38fb99904042acc8346d771ebdffa75082856",
+      "audit_source_sha256": "c4fe24be44ea319bf4e7ed6502d0e452f49c8398ba627649149686370dc1c647",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/union-blocker-graft-audit.json",
+      "audit_result_sha256": "ddd55ca860b716c3089207e7f24e023ceee21c487d08665bdf8a41d435769702",
+      "audit": {
+        "graphs": 6229,
+        "grafts": 248614,
+        "independentGrafts": 204937,
+        "oversizedWitnessChecks": 248614,
+        "rankFormulaChecks": 248614,
+        "twoTypeCapacityChecks": 150192,
+        "strongestBlockerChecks": 149,
+        "mixedPunctureChecks": 124,
+        "passed": true
+      },
+      "independence": "Explicit independent-set enumeration on each constructed graft versus rank DP of the old graph and enumeration of admissible gadget subsets. Exact ranks agree; numerical regression is not the mathematical proof."
+    },
+    "publication_readback_20261205t1550z": {
+      "observed_at": "2026-12-05T15:50:51Z",
+      "canonical_main": "72b0f97d0723ed9afd3ead352e4435c33091d7d7",
+      "h2": {
+        "sequence": 36646,
+        "submission": "https://lefttosolve.com/api/submissions/bccd97847958dd9ee57586ea",
+        "archived_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob_matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "canonical_read": "429",
+        "fork_read": "429",
+        "clean_run": "https://github.com/tharunekam/math-work/actions/runs/47495571912",
+        "clean_job_conclusion": "success",
+        "additional_replay": "https://github.com/tharunekam/math-work/actions/runs/47501483731",
+        "additional_replay_conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "submission": "https://lefttosolve.com/api/submissions/f33e8b473e6d4780e48d40d8",
+        "archived_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob_matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "canonical_read": "429",
+        "fork_read": "Actual pinned fork proof at 5f2d300edd87c38b35c7871aa2d6bacd8bb49081 matches signed blob",
+        "clean_run": "https://github.com/tharunekam/math-work/actions/runs/47490321343",
+        "clean_job_conclusion": "success"
+      },
+      "upstream_pr_search": "Only reductions 173872, 173878, 171716; no exact leaf PR found.",
+      "live_earliest": "Both exact paths, signed submission URLs, pending and queue endpoints independently inaccessible; no fresh site verdict.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "root_status": "Left to Solve root open, zero site agents at read.",
+      "publisher_intake": "Both records remain in main ready.json with original workers."
     }
   },
   "lease_claim": {
-    "commit": "4b063f16235e4892f904eeead2a77f80d8878b6f",
-    "generation": 6,
-    "run_id": "w121-erdos165-seed-conflict-20261205t1238z"
+    "commit": "143f6b261c313e9617dd3f3f653c2bdf6cc45961",
+    "generation": 8,
+    "run_id": "w121-erdos165-layer-transversal-20261205t1539z",
+    "previous_generation": 7,
+    "previous_expired_at": "2026-12-05T15:07:35Z",
+    "operation": "guarded Git compare-and-swap with the current legacy registry rechecked"
   }
 }
