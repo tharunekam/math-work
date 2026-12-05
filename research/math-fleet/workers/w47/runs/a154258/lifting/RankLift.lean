@@ -150,3 +150,42 @@ end A154258.Lifting
 
 #print axioms A154258.Lifting.fiber_card_le_two
 #print axioms A154258.Lifting.simultaneous_escape
+
+namespace A154258.Lifting
+
+/-- A two-coordinate fixed-parity product orbit has at most twice the
+second-coordinate cardinality in any forbidden sum fiber. This uses only
+distinct first-coordinate Fibonacci states, not assumptions about the
+second-coordinate values. -/
+theorem pair_fiber_card_le_two_mul
+    {R ι κ : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
+    (S : Finset ι) (T : Finset κ) (s : ι → ℕ) (v : κ → R) (bad : R)
+    (hpar : ∀ i ∈ S, ∀ j ∈ S, s i % 2 = s j % 2)
+    (hinj : Set.InjOn (fun i => ((Nat.fib (s i) : R), (Nat.fib (s i+1) : R))) S) :
+    ((S.product T).filter (fun z => (Nat.fib (s z.1) : R) + v z.2 = bad)).card
+      ≤ 2 * T.card := by
+  classical
+  let A := (S.product T).filter (fun z => (Nat.fib (s z.1) : R) + v z.2 = bad)
+  let B : κ → Finset (ι × κ) := fun j =>
+    (S.filter (fun i => (Nat.fib (s i) : R) = bad - v j)).image (fun i => (i,j))
+  change A.card ≤ 2 * T.card
+  have hsubset : A ⊆ T.biUnion B := by
+    intro z hz
+    have h := Finset.mem_filter.mp hz
+    have hst := Finset.mem_product.mp h.1
+    apply Finset.mem_biUnion.mpr
+    refine ⟨z.2, hst.2, Finset.mem_image.mpr ⟨z.1, Finset.mem_filter.mpr ⟨hst.1, ?_⟩, ?_⟩⟩
+    · exact eq_sub_iff_add_eq.mpr h.2
+    · exact Prod.eta z
+  calc
+    A.card ≤ (T.biUnion B).card := Finset.card_le_card hsubset
+    _ ≤ ∑ j ∈ T, (B j).card := Finset.card_biUnion_le
+    _ ≤ ∑ j ∈ T, 2 := by
+      apply Finset.sum_le_sum
+      intro j _
+      exact Finset.card_image_le.trans (fiber_card_le_two S s (bad - v j) hpar hinj)
+    _ = 2 * T.card := by simp [Nat.mul_comm]
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.pair_fiber_card_le_two_mul
