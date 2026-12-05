@@ -107,6 +107,8 @@ def main():
 import Cases{cutoff}
 import {witness}
 
+/-! The exact maximum covered interval for prime cutoff {cutoff}. -/
+
 namespace {ns}
 
 theorem cover_lower : Green46.IsCoveredByResidues {cutoff} {previous} := by
