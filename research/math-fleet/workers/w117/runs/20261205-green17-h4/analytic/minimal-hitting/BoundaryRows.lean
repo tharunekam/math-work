@@ -14,16 +14,16 @@ theorem boundary_row (r : Nat → Bool) (hits : Hits r)
     (priv : ∀ i : Nat, i<278 → r i=true → PrivateRow r i) :
     ∃ p d : Nat, HasBoundaryRow r p d := by
   classical
-  have some : ∃ n : Nat, n<17 ∧ r n=true := by
+  have existsRed : ∃ n : Nat, n<17 ∧ r n=true := by
     obtain ⟨k,lim,yes⟩ := hits 0 1 (by decide) (by decide)
     exact ⟨k,lim,by simpa only [Nat.zero_add,Nat.mul_one] using yes⟩
-  let p := Nat.find some
-  obtain ⟨small,red⟩ := Nat.find_spec some
+  let p := Nat.find existsRed
+  obtain ⟨small,red⟩ := Nat.find_spec existsRed
   have earlier : ∀ i : Nat, i<p → r i=false := by
     intro i hi
     cases e : r i with
     | false => rfl
-    | true => exact (Nat.find_min some hi ⟨by omega,e⟩).elim
+    | true => exact (Nat.find_min existsRed hi ⟨by omega,e⟩).elim
   have pp : PrivateRow r p := priv p (by dsimp [p]; omega) red
   obtain ⟨d,dp,bd,room,member,blues⟩ := first_red_row r p (by dsimp [p]; omega) earlier pp
   exact ⟨p,d,small,dp,bd,room,red,earlier,member,blues⟩
@@ -48,7 +48,7 @@ theorem reverse_hits (r : Nat → Bool) (hits : Hits r) : Hits (reverse278 r) :=
 
 theorem reverse_private (r : Nat → Bool) (i : Nat) (lim : i<278)
     (priv : PrivateRow r (277-i)) : PrivateRow (reverse278 r) i := by
-  obtain ⟨a,d,dp,room,⟨j,lj,atp⟩,only⟩ := priv
+  obtain ⟨a,d,dp,room,⟨j,lj,atp⟩,uniqueRed⟩ := priv
   let b := 277-(a+16*d)
   have ends : b+16*d<278 := by dsimp [b]; omega
   have base : 277-(b+16*d)=a := by dsimp [b]; omega
@@ -62,7 +62,7 @@ theorem reverse_private (r : Nat → Bool) (i : Nat) (lim : i<278)
   · intro k lk red
     change r (277-(b+k*d))=true at red
     rw [back k (by omega)] at red
-    have eqn := only (16-k) (by omega) red
+    have eqn := uniqueRed (16-k) (by omega) red
     have e := back k (by omega)
     have right := Nat.mul_le_mul_right d (show k≤16 by omega)
     omega

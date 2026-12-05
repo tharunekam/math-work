@@ -16,8 +16,8 @@ def erase (r : Nat → Bool) (i j : Nat) : Bool := if j=i then false else r j
 
 theorem private_subcolor {s r : Nat → Bool} (sub : Subcolor s r) {i : Nat}
     (priv : PrivateRow r i) : PrivateRow s i := by
-  obtain ⟨a,d,pos,room,contains,only⟩ := priv
-  exact ⟨a,d,pos,room,contains,fun k hk red => only k hk (sub _ red)⟩
+  obtain ⟨a,d,pos,room,contains,uniqueRed⟩ := priv
+  exact ⟨a,d,pos,room,contains,fun k hk red => uniqueRed k hk (sub _ red)⟩
 
 theorem private_of_no_erase (r : Nat → Bool) (hits : Hits r) (i : Nat)
     (blocked : ¬ Hits (erase r i)) : PrivateRow r i := by
@@ -31,12 +31,12 @@ theorem private_of_no_erase (r : Nat → Bool) (hits : Hits r) (i : Nat)
   · apply False.elim
     apply no
     obtain ⟨j,hj,red⟩ := hits a d pos room
-    have only : ∀ k : Nat, k<17 → r (a+k*d)=true → a+k*d=i := by
+    have uniqueRed : ∀ k : Nat, k<17 → r (a+k*d)=true → a+k*d=i := by
       intro k hk rk
       apply Classical.byContradiction
       intro ne
       exact other ⟨k,hk,ne,rk⟩
-    exact ⟨a,d,pos,room,⟨j,hj,only j hj red⟩,only⟩
+    exact ⟨a,d,pos,room,⟨j,hj,uniqueRed j hj red⟩,uniqueRed⟩
 
 theorem thin (todo : List Nat) (r : Nat → Bool) (hits : Hits r) :
     ∃ s : Nat → Bool, Subcolor s r ∧ Hits s ∧
@@ -78,11 +78,11 @@ theorem thin (todo : List Nat) (r : Nat → Bool) (hits : Hits r) :
           exact private_subcolor below (private_of_no_erase r hits i cut)
         · exact essential j inside red
 
-theorem original_with_pins (r : Nat → Bool) (m : Green17Embed12.Coloring r) (protected : Nat → Bool) :
+theorem original_with_pins (r : Nat → Bool) (m : Green17Embed12.Coloring r) (pinnedSite : Nat → Bool) :
     ∃ s : Nat → Bool, Subcolor s r ∧ Green17Embed12.Coloring s ∧
-      (∀ j : Nat, protected j=true → s j=r j) ∧
-      (∀ j : Nat, j<278 → protected j=false → s j=true → PrivateRow s j) := by
-  let todo := (List.range 278).filter (fun j => !(protected j))
+      (∀ j : Nat, pinnedSite j=true → s j=r j) ∧
+      (∀ j : Nat, j<278 → pinnedSite j=false → s j=true → PrivateRow s j) := by
+  let todo := (List.range 278).filter (fun j => !(pinnedSite j))
   obtain ⟨s,sub,blue,unchanged,chosen⟩ := thin todo r m.hit
   have geometry : Green17Embed12.Coloring s :=
     ⟨fun a d pos room x y z => m.free a d pos room (sub _ x) (sub _ y) (sub _ z),blue⟩

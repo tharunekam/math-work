@@ -33,13 +33,13 @@ theorem original139 (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree r) :
     | true => exact (miss ⟨t.val,t.isLt,b⟩).elim
 
 theorem thin_finite (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree r)
-    (protected : Nat → Bool) :
+    (pinnedSite : Nat → Bool) :
     ∃ q : Fin 278 → Bool, (∀ i, q i=true → r i=true) ∧ RedFree q ∧ BlueFree q ∧
-      (∀ i : Fin 278, protected i.val=true → q i=r i) ∧
-      (∀ i : Fin 278, protected i.val=false → q i=true → PrivateRow (extend139 q) i.val) := by
+      (∀ i : Fin 278, pinnedSite i.val=true → q i=r i) ∧
+      (∀ i : Fin 278, pinnedSite i.val=false → q i=true → PrivateRow (extend139 q) i.val) := by
   have orig := original139 r hr hb
   obtain ⟨s,sub,model,pins,privateRows⟩ :=
-    original_with_pins (extend139 r) ⟨orig.free,orig.hit⟩ protected
+    original_with_pins (extend139 r) ⟨orig.free,orig.hit⟩ pinnedSite
   let q : Fin 278 → Bool := fun i => s i.val
   have val (n : Nat) (lim : n<278) : extend139 q n=s n := by
     change s (n%278)=s n
@@ -64,12 +64,12 @@ theorem thin_finite (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree r)
     change s i.val=r (Fin.ofNat 278 i.val) at h
     simpa only [same] using h
   · intro i allow red
-    obtain ⟨a,d,pos,room,member,only⟩ := privateRows i.val i.isLt allow red
+    obtain ⟨a,d,pos,room,member,uniqueRed⟩ := privateRows i.val i.isLt allow red
     refine ⟨a,d,pos,room,member,?_⟩
     intro j hj selected
     have bound := Nat.mul_le_mul_right d (show j≤16 by omega)
     rw [val _ (by omega)] at selected
-    exact only j hj selected
+    exact uniqueRed j hj selected
 
 theorem tail_for_private (q : Fin 278 → Bool) (hr : RedFree q) (hb : BlueFree q)
     (last : q (Fin.ofNat 278 277)=false) (penult : q (Fin.ofNat 278 276)=false) :
@@ -81,21 +81,21 @@ theorem tail_for_private (q : Fin 278 → Bool) (hr : RedFree q) (hb : BlueFree 
   have e1 : 261+j≠277 := by intro eqn; rw [eqn,last] at red; contradiction
   exact ⟨261+j,by omega,by omega,red⟩
 
-def H4Private (protected : Nat → Bool) : Prop :=
+def H4Private (pinnedSite : Nat → Bool) : Prop :=
   ∀ r : Fin 278 → Bool, RedFree r → BlueFree r →
     16≤(redPoints r).card → (redPoints r).card≤140 →
     r (Fin.ofNat 278 277)=false → r (Fin.ofNat 278 276)=false →
     (∃ k : Nat, 261≤k ∧ k≤275 ∧ r (Fin.ofNat 278 k)=true) →
-    (∀ i : Fin 278, protected i.val=false → r i=true → PrivateRow (extend139 r) i.val) →
+    (∀ i : Fin 278, pinnedSite i.val=false → r i=true → PrivateRow (extend139 r) i.val) →
     Conclusion r
 
-theorem h4_iff_private_progressions (protected : Nat → Bool) :
-    OMA.R_Green14_W_3_17_R1_H1_R1.H4 ↔ H4Private protected := by
+theorem h4_iff_private_progressions (pinnedSite : Nat → Bool) :
+    OMA.R_Green14_W_3_17_R1_H1_R1.H4 ↔ H4Private pinnedSite := by
   constructor
   · intro h r hr hb lo hi last penult tail _
     exact h r hr hb lo hi last penult tail
   · intro h r hr hb _ high last penult _
-    obtain ⟨q,sub,qred,qblue,_,privateRows⟩ := thin_finite r hr hb protected
+    obtain ⟨q,sub,qred,qblue,_,privateRows⟩ := thin_finite r hr hb pinnedSite
     have blue_stays (i : Fin 278) (old : r i=false) : q i=false := by
       cases value : q i with
       | false => rfl

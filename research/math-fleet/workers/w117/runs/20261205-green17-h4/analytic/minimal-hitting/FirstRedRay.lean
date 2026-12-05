@@ -5,7 +5,7 @@ namespace Green17Private
 
 theorem forward_ray (r : Nat → Bool) (p : Nat) (priv : PrivateRow r p) :
     ∃ d : Nat, 0<d ∧ d≤17 ∧ p%d+16*d<278 ∧ ∀ h : Nat, 0<h → h+p/d≤16 → r (p+h*d)=false := by
-  obtain ⟨a,d,dp,room,⟨j,hj,atp⟩,only⟩ := priv
+  obtain ⟨a,d,dp,room,⟨j,hj,atp⟩,uniqueRed⟩ := priv
   have jd : j≤p/d := (Nat.le_div_iff_mul_le dp).mpr (by omega)
   have divmod : p%d+(p/d)*d=p := by simpa only [Nat.mul_comm d (p/d)] using Nat.mod_add_div p d
   have product := Nat.mul_le_mul_right d jd
@@ -17,7 +17,7 @@ theorem forward_ray (r : Nat → Bool) (p : Nat) (priv : PrivateRow r p) :
   cases bit : r (p+h*d) with
   | false => rfl
   | true =>
-    have forced := only (j+h) fit (by rwa [step])
+    have forced := uniqueRed (j+h) fit (by rwa [step])
     have delta := Nat.mul_pos positive dp
     omega
 
