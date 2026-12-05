@@ -634,228 +634,253 @@ end ProfiniteDomain.Decomposition
 
 
 
-namespace ProfiniteDomain.PointBounds
-
-open scoped nonZeroDivisors
-
-/-- A finite-type subalgebra of the fraction field of R agrees with R on a
-nonempty principal open. The field embedding is part of the actual algebra tower. -/
-theorem exists_away_isLocalization_of_fraction_embedding
-    (R T K : Type*) [CommRing R] [IsDomain R] [CommRing T] [Field K]
-    [Algebra R T] [Algebra R K] [Algebra T K] [IsScalarTower R T K]
-    [IsFractionRing R K] [Algebra.FiniteType R T]
-    (hTK : Function.Injective (algebraMap T K)) :
-    ∃ f : R, f ≠ 0 ∧
-      IsLocalization.Away f (Localization.Away (algebraMap R T f)) := by
-  classical
-  have hRT : Function.Injective (algebraMap R T) := by
-    intro a b hab
-    apply IsFractionRing.injective R K
-    simpa only [IsScalarTower.algebraMap_apply R T K] using
-      congrArg (algebraMap T K) hab
-  have : IsDomain T := hTK.isDomain (algebraMap T K)
-  obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := R) (A := T)
-  obtain ⟨f, hf⟩ :=
-    IsLocalization.exist_integer_multiples (nonZeroDivisors R) s (algebraMap T K)
-  have hf0 : (f : R) ≠ 0 := nonZeroDivisors.ne_zero f.property
-  have hfT : algebraMap R T (f : R) ≠ 0 := by
-    intro h
-    exact hf0 (hRT (h.trans (map_zero _).symm))
-  have hden : ∀ x ∈ Algebra.adjoin R (s : Set T),
-      ∃ (m : ℕ) (a : R), algebraMap R T (f : R) ^ m * x = algebraMap R T a := by
-    intro x hx
-    induction hx using Algebra.adjoin_induction with
-    | mem x hx =>
-      obtain ⟨a, ha⟩ := hf x hx
-      refine ⟨1, a, ?_⟩
-      apply hTK
-      simpa only [pow_one, map_mul, ← IsScalarTower.algebraMap_apply R T K,
-        Algebra.smul_def] using ha.symm
-    | algebraMap a =>
-      exact ⟨0, a, by simp⟩
-    | add x y _ _ hx hy =>
-      obtain ⟨m, a, ha⟩ := hx
-      obtain ⟨n, b, hb⟩ := hy
-      refine ⟨m + n, a * (f : R) ^ n + b * (f : R) ^ m, ?_⟩
-      simp only [map_add, map_mul, map_pow, ← ha, ← hb]
-      ring
-    | mul x y _ _ hx hy =>
-      obtain ⟨m, a, ha⟩ := hx
-      obtain ⟨n, b, hb⟩ := hy
-      refine ⟨m + n, a * b, ?_⟩
-      rw [map_mul, ← ha, ← hb]
-      ring
-  have hall : ∀ x : T,
-      ∃ (m : ℕ) (a : R), algebraMap R T (f : R) ^ m * x = algebraMap R T a :=
-    fun x => hden x (by rw [hs]; trivial)
-  let U := Localization.Away (algebraMap R T (f : R))
-  have hTU : Function.Injective (algebraMap T U) :=
-    IsLocalization.injective U (powers_le_nonZeroDivisors_of_noZeroDivisors hfT)
-  have hRU : Function.Injective (algebraMap R U) := by
-    intro a b hab
-    apply hRT
-    apply hTU
-    simpa only [← IsScalarTower.algebraMap_apply R T U] using hab
-  refine ⟨f, hf0, ?_⟩
-  apply IsLocalization.Away.mk
-  · rw [IsScalarTower.algebraMap_apply R T U]
-    exact IsLocalization.Away.algebraMap_isUnit (algebraMap R T (f : R))
-  · intro z
-    let x := (IsLocalization.Away.sec (algebraMap R T (f : R)) z).1
-    let n := (IsLocalization.Away.sec (algebraMap R T (f : R)) z).2
-    have hx : z * algebraMap T U (algebraMap R T (f : R)) ^ n = algebraMap T U x := by
-      simpa only [map_pow] using
-        IsLocalization.Away.sec_spec (S := U) (algebraMap R T (f : R)) z
-    obtain ⟨m, a, ha⟩ := hall x
-    refine ⟨n + m, a, ?_⟩
-    rw [IsScalarTower.algebraMap_apply R T U, pow_add, ← mul_assoc, hx]
-    calc
-      _ = algebraMap T U (algebraMap R T (f : R) ^ m * x) := by
-        simp only [map_mul, map_pow, mul_comm]
-      _ = algebraMap T U (algebraMap R T a) := congrArg (algebraMap T U) ha
-      _ = algebraMap R U a := (IsScalarTower.algebraMap_apply R T U a).symm
-  · intro a b hab
-    exact ⟨0, by simpa using hRU hab⟩
-
-theorem exists_away_equiv_of_fraction_embedding
-    (R T K : Type*) [CommRing R] [IsDomain R] [CommRing T] [Field K]
-    [Algebra R T] [Algebra R K] [Algebra T K] [IsScalarTower R T K]
-    [IsFractionRing R K] [Algebra.FiniteType R T]
-    (hTK : Function.Injective (algebraMap T K)) :
-    ∃ f : R, f ≠ 0 ∧
-      Nonempty (Localization.Away f ≃ₐ[R] Localization.Away (algebraMap R T f)) := by
-  obtain ⟨f, hf, hloc⟩ := exists_away_isLocalization_of_fraction_embedding R T K hTK
-  letI := hloc
-  exact ⟨f, hf, ⟨IsLocalization.algEquiv (Submonoid.powers f) _ _⟩⟩
-
-end ProfiniteDomain.PointBounds
-
-
-
-
-
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 namespace ProfiniteDomain.Spreading
 
-open scoped nonZeroDivisors
+variable (A Q : Type*) [CommRing A] [CommRing Q] [Algebra A Q]
+variable [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) Q]
 
-section CanonicalMap
+/-- Nonzero integer scalars become units in the generic localization. -/
+theorem integer_generic_image_isUnit (z : ℤ) (hz : z ≠ 0) :
+    IsUnit (algebraMap A Q (z : A)) :=
+  IsLocalization.map_units Q
+    (⟨(z : A), ⟨z, mem_nonZeroDivisors_of_ne_zero hz, rfl⟩⟩ :
+      Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ))
 
-variable (A K : Type*) [CommRing A] [IsDomain A] [Field K]
-variable [Algebra A K] [IsFractionRing A K]
-
-/-- The canonical embedding of a nonempty principal open into the fraction field. -/
-noncomputable def awayToFraction (f : A) (hf : f ≠ 0) :
-    Localization.Away f →ₐ[A] K :=
-  Localization.mapToFractionRing K (Submonoid.powers f) (Localization.Away f)
-    (powers_le_nonZeroDivisors_of_noZeroDivisors hf)
+/-- The canonical map from one integer open to the generic localization,
+viewed as an integer-algebra map. -/
+noncomputable def integerOpenToGeneric (z : ℤ) (hz : z ≠ 0) :
+    Localization.Away (z : A) →ₐ[ℤ] Q := by
+  let L := Localization.Away (z : A)
+  let f : L →+* Q := IsLocalization.Away.lift (S := L)
+    (g := algebraMap A Q) (z : A) (integer_generic_image_isUnit A Q z hz)
+  exact { f with
+    commutes' := fun n => DFunLike.congr_fun
+      (Subsingleton.elim (f.comp (algebraMap ℤ L)) (algebraMap ℤ Q)) n }
 
 @[simp]
-theorem awayToFraction_algebraMap (f : A) (hf : f ≠ 0) (a : A) :
-    awayToFraction A K f hf (algebraMap A (Localization.Away f) a) =
-      algebraMap A K a :=
-  (awayToFraction A K f hf).commutes a
+theorem integerOpenToGeneric_algebraMap (z : ℤ) (hz : z ≠ 0) (a : A) :
+    integerOpenToGeneric A Q z hz (algebraMap A (Localization.Away (z : A)) a) =
+      algebraMap A Q a :=
+  IsLocalization.Away.lift_eq (S := Localization.Away (z : A))
+    (g := algebraMap A Q) (z : A) (integer_generic_image_isUnit A Q z hz) a
 
-theorem awayToFraction_injective (f : A) (hf : f ≠ 0) :
-    Function.Injective (awayToFraction A K f hf) := by
-  let L := Localization.Away f
+/-- In a characteristic-zero domain the canonical integer-open map is injective. -/
+theorem integerOpenToGeneric_injective [IsDomain A] [CharZero A]
+    (z : ℤ) (hz : z ≠ 0) : Function.Injective (integerOpenToGeneric A Q z hz) := by
+  let M := Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)
+  have hM : M ≤ nonZeroDivisors A := by
+    rintro r ⟨n, hn, rfl⟩
+    exact mem_nonZeroDivisors_of_ne_zero
+      (Int.cast_ne_zero.mpr (mem_nonZeroDivisors_iff_ne_zero.mp hn))
+  have hA : Function.Injective (algebraMap A Q) := IsLocalization.injective Q hM
+  let L := Localization.Away (z : A)
+  have hzA : (z : A) ≠ 0 := Int.cast_ne_zero.mpr hz
   have hL : Function.Injective (algebraMap A L) :=
-    IsLocalization.injective L (powers_le_nonZeroDivisors_of_noZeroDivisors hf)
+    IsLocalization.injective L (powers_le_nonZeroDivisors_of_noZeroDivisors hzA)
   apply (IsLocalization.injective_iff_map_algebraMap_eq
-    (Submonoid.powers f) (awayToFraction A K f hf).toRingHom).mpr
+    (Submonoid.powers (z : A)) (integerOpenToGeneric A Q z hz).toRingHom).mpr
   intro x y
   change algebraMap A L x = algebraMap A L y ↔
-    awayToFraction A K f hf (algebraMap A L x) =
-      awayToFraction A K f hf (algebraMap A L y)
-  rw [awayToFraction_algebraMap, awayToFraction_algebraMap]
-  exact hL.eq_iff.trans (IsFractionRing.injective A K).eq_iff.symm
+    integerOpenToGeneric A Q z hz (algebraMap A L x) =
+      integerOpenToGeneric A Q z hz (algebraMap A L y)
+  rw [integerOpenToGeneric_algebraMap, integerOpenToGeneric_algebraMap]
+  exact hL.eq_iff.trans hA.eq_iff.symm
 
-end CanonicalMap
-
-section FiniteTypeLift
-
-variable (k A C K : Type*) [CommRing k] [CommRing A] [IsDomain A]
-variable [CommRing C] [Field K] [Algebra k A] [Algebra k C] [Algebra k K]
-variable [Algebra A K] [IsScalarTower k A K] [IsFractionRing A K]
-variable [Algebra.FiniteType k C]
-
-/-- Any finite-type algebra mapped to the fraction field descends into one nonempty
-principal open of the original domain. The map commutes with the actual ambient embedding. -/
-theorem exists_away_lift_of_finiteType (φ : C →ₐ[k] K) :
-    ∃ (f : A) (hf : f ≠ 0), ∃ g : C →ₐ[k] Localization.Away f,
-      ((awayToFraction A K f hf).restrictScalars k).comp g = φ := by
+/-- Every finitely generated integer subalgebra of the generic localization
+is contained in the image of one principal integer open. One common integer
+clears all generators, and the algebraic range then contains their whole algebra. -/
+theorem exists_integer_open_contains_fg_subalgebra (B : Subalgebra ℤ Q) (hB : B.FG) :
+    ∃ (z : ℤ) (hz : z ≠ 0), B ≤ (integerOpenToGeneric A Q z hz).range := by
   classical
-  obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := k) (A := C)
-  let T : Subalgebra A K := Algebra.adjoin A (φ '' (s : Set C))
-  let : Algebra.FiniteType A T :=
-    Algebra.FiniteType.adjoin_of_finite (s.finite_toSet.image φ)
-  have htop : (⊤ : Subalgebra k C) ≤ (T.restrictScalars k).comap φ := by
-    rw [← hs]
-    apply Algebra.adjoin_le
-    intro c hc
-    change φ c ∈ T
-    exact Algebra.subset_adjoin ⟨c, hc, rfl⟩
-  let i : C →ₐ[k] T := φ.codRestrict (T.restrictScalars k)
-    (fun c => htop (show c ∈ (⊤ : Subalgebra k C) from trivial))
-  have hTK : Function.Injective (algebraMap T K) := Subtype.val_injective
-  obtain ⟨f, hf, ⟨e⟩⟩ :=
-    PointBounds.exists_away_equiv_of_fraction_embedding A T K hTK
-  let U := Localization.Away (algebraMap A T f)
-  have hu : IsUnit (T.val (algebraMap A T f)) := by
-    change IsUnit (algebraMap A K f)
-    apply isUnit_iff_ne_zero.mpr
-    intro h
-    apply hf
-    apply IsFractionRing.injective A K
-    simpa only [map_zero] using h
-  let uK : U →ₐ[A] K :=
-    IsLocalization.Away.liftAlgHom (A := A) (R := T) (S := U) (P := K)
-      (f := T.val) (algebraMap A T f) hu
-  have huK (t : T) : uK (algebraMap T U t) = (t : K) :=
-    IsLocalization.Away.lift_eq (S := U) (g := T.val.toRingHom)
-      (algebraMap A T f) hu t
-  have he : uK.comp e.toAlgHom = awayToFraction A K f hf :=
-    (IsLocalization.algHom_subsingleton (Submonoid.powers f)).elim _ _
-  let g : C →ₐ[k] Localization.Away f :=
-    (e.symm.toAlgHom.restrictScalars k).comp ((IsScalarTower.toAlgHom k T U).comp i)
-  refine ⟨f, hf, g, ?_⟩
+  obtain ⟨s, hs⟩ := hB
+  let M := Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)
+  obtain ⟨c, hc⟩ := IsLocalization.exist_integer_multiples_of_finset
+    (R := A) (S := Q) M s
+  obtain ⟨z, hz, hzc⟩ := c.property
+  have hz0 : z ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp hz
+  have hcZ : (c : A) = (z : A) := hzc.symm
+  let L := Localization.Away (z : A)
+  let f := integerOpenToGeneric A Q z hz0
+  have hfmap (a : A) : f (algebraMap A L a) = algebraMap A Q a :=
+    integerOpenToGeneric_algebraMap A Q z hz0 a
+  refine ⟨z, hz0, ?_⟩
+  rw [← hs]
+  apply Algebra.adjoin_le
+  intro x hx
+  obtain ⟨a, ha⟩ := hc x hx
+  have hnum : algebraMap A Q a = algebraMap A Q (z : A) * x := by
+    simpa only [Algebra.smul_def, hcZ] using ha
+  let d : Submonoid.powers (z : A) := ⟨(z : A), Submonoid.mem_powers _⟩
+  refine ⟨IsLocalization.mk' L a d, ?_⟩
+  apply (integer_generic_image_isUnit A Q z hz0).mul_left_injective
+  change f (IsLocalization.mk' L a d) * algebraMap A Q (z : A) =
+    x * algebraMap A Q (z : A)
+  calc
+    f (IsLocalization.mk' L a d) * algebraMap A Q (z : A) =
+        f (IsLocalization.mk' L a d * algebraMap A L (z : A)) := by
+      rw [map_mul, hfmap]
+    _ = f (algebraMap A L a) := congrArg f (IsLocalization.mk'_spec L a d)
+    _ = algebraMap A Q a := hfmap a
+    _ = x * algebraMap A Q (z : A) := hnum.trans (mul_comm _ _)
+
+/-- A finitely generated integer subalgebra of the generic localization
+actually embeds into one integer open, with the inclusion into the generic
+ring recovered by composing with the canonical localization map. -/
+theorem exists_integer_open_lift_fg_subalgebra [IsDomain A] [CharZero A]
+    (B : Subalgebra ℤ Q) (hB : B.FG) :
+    ∃ (z : ℤ) (hz : z ≠ 0),
+      ∃ g : B →ₐ[ℤ] Localization.Away (z : A),
+        Function.Injective g ∧ (integerOpenToGeneric A Q z hz).comp g = B.val := by
+  obtain ⟨z, hz, hBimage⟩ := exists_integer_open_contains_fg_subalgebra A Q B hB
+  let f := integerOpenToGeneric A Q z hz
+  have hfi : Function.Injective f := integerOpenToGeneric_injective A Q z hz
+  let e := AlgEquiv.ofInjective f hfi
+  let g : B →ₐ[ℤ] Localization.Away (z : A) :=
+    e.symm.toAlgHom.comp (Subalgebra.inclusion hBimage)
+  refine ⟨z, hz, g, e.symm.injective.comp (Subalgebra.inclusion_injective hBimage), ?_⟩
   apply AlgHom.ext
-  intro c
-  change awayToFraction A K f hf (e.symm (algebraMap T U (i c))) = φ c
-  rw [← he]
-  change uK (e (e.symm (algebraMap T U (i c)))) = φ c
-  rw [e.apply_symm_apply]
-  exact huK (i c)
-
-/-- An injective ambient map gives an injective map into the same principal open. -/
-theorem exists_away_lift_of_finiteType_injective (φ : C →ₐ[k] K)
-    (hφ : Function.Injective φ) :
-    ∃ (f : A) (hf : f ≠ 0), ∃ g : C →ₐ[k] Localization.Away f,
-      Function.Injective g ∧ ((awayToFraction A K f hf).restrictScalars k).comp g = φ := by
-  obtain ⟨f, hf, g, hg⟩ := exists_away_lift_of_finiteType k A C K φ
-  refine ⟨f, hf, g, ?_, hg⟩
-  intro c d h
-  apply hφ
-  rw [← DFunLike.congr_fun hg c, ← DFunLike.congr_fun hg d]
-  exact congrArg (awayToFraction A K f hf) h
-
-end FiniteTypeLift
+  intro b
+  change f (e.symm (Subalgebra.inclusion hBimage b)) = (b : Q)
+  exact congrArg (fun v : f.range => (v : Q)) (e.apply_symm_apply _)
 
 end ProfiniteDomain.Spreading
 
 
-#print axioms ProfiniteDomain.PointBounds.exists_away_isLocalization_of_fraction_embedding
+namespace ProfiniteDomain.Spreading
 
-#print axioms ProfiniteDomain.PointBounds.exists_away_equiv_of_fraction_embedding
+variable (A T : Type*) [CommRing A] [CommRing T] [Algebra A T]
+  [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) T]
 
-#print axioms ProfiniteDomain.Spreading.awayToFraction
+/-- A principal integer open embeds in the common generic algebra whenever the
+original model does. This allows products of fields in the generic algebra. -/
+theorem integerOpen_injective_of_model_injective (hA : Function.Injective (algebraMap A T))
+    (z : ℤ) (hz : z ≠ 0) : Function.Injective (integerOpenToGeneric A T z hz) := by
+  let L := Localization.Away (z : A)
+  let f := integerOpenToGeneric A T z hz
+  apply (IsLocalization.injective_iff_map_algebraMap_eq (Submonoid.powers (z : A)) f.toRingHom).mpr
+  intro x y
+  change algebraMap A L x = algebraMap A L y ↔ f (algebraMap A L x) = f (algebraMap A L y)
+  constructor
+  · exact congrArg f
+  · intro h
+    apply congrArg (algebraMap A L)
+    apply hA
+    simpa only [f, L, integerOpenToGeneric_algebraMap] using h
 
-#print axioms ProfiniteDomain.Spreading.awayToFraction_algebraMap
+/-- A subalgebra containing a model and the inverse of z contains its full integer open. -/
+theorem integerOpen_range_le (z : ℤ) (hz : z ≠ 0) (U : Subalgebra ℤ T)
+    (hm : ∀ x : A, algebraMap A T x ∈ U) (hu : IsUnit (z : U)) :
+    (integerOpenToGeneric A T z hz).range ≤ U := by
+  let L := Localization.Away (z : A)
+  let f : A →+* U := (algebraMap A T).codRestrict U.toSubring hm
+  have hunit : IsUnit (f (z : A)) := by simpa only [map_intCast] using hu
+  let g : L →+* U := IsLocalization.Away.lift (z : A) hunit
+  have hg (x : A) : g (algebraMap A L x) = f x := IsLocalization.Away.lift_eq _ _ x
+  have he : U.val.toRingHom.comp g = (integerOpenToGeneric A T z hz).toRingHom := by
+    apply IsLocalization.ringHom_ext (Submonoid.powers (z : A))
+    apply RingHom.ext
+    intro x
+    change U.val (g (algebraMap A L x)) = integerOpenToGeneric A T z hz (algebraMap A L x)
+    rw [hg, integerOpenToGeneric_algebraMap]
+    rfl
+  rintro _ ⟨x, rfl⟩
+  exact (RingHom.congr_fun he x) ▸ (g x).property
 
-#print axioms ProfiniteDomain.Spreading.awayToFraction_injective
+/-- Divisors of a principal integer open's denominator are units in its image. -/
+theorem integerOpen_range_unit_of_dvd {z w : ℤ} (hw : w ≠ 0) (hd : z ∣ w) :
+    IsUnit (z : (integerOpenToGeneric A T w hw).range) := by
+  let L := Localization.Away (w : A)
+  have h : IsUnit (algebraMap A L (z : A)) :=
+    IsLocalization.Away.isUnit_of_dvd (w : A) (map_dvd (Int.castRingHom A) hd)
+  have hh := h.map (integerOpenToGeneric A T w hw).rangeRestrict
+  simpa only [map_intCast] using hh
 
-#print axioms ProfiniteDomain.Spreading.exists_away_lift_of_finiteType
+theorem integerOpen_range_mono {z w : ℤ} (hz : z ≠ 0) (hw : w ≠ 0) (hd : z ∣ w) :
+    (integerOpenToGeneric A T z hz).range ≤ (integerOpenToGeneric A T w hw).range :=
+  integerOpen_range_le A T z hz _
+    (fun x => ⟨algebraMap A _ x, integerOpenToGeneric_algebraMap A T w hw x⟩)
+    (integerOpen_range_unit_of_dvd A T hw hd)
 
-#print axioms ProfiniteDomain.Spreading.exists_away_lift_of_finiteType_injective
+/-- Two finite-type integer models of the same generic algebra, both embedded in it,
+agree after inverting one nonzero integer. The conclusion identifies the entire models
+on the open, including all generic components at once. -/
+theorem exists_common_integer_open (B : Type*) [CommRing B] [Algebra B T]
+    [IsLocalization (Algebra.algebraMapSubmonoid B (nonZeroDivisors ℤ)) T]
+    [Algebra.FiniteType ℤ A] [Algebra.FiniteType ℤ B]
+    (hA : Function.Injective (algebraMap A T)) (hB : Function.Injective (algebraMap B T)) :
+    ∃ z : ℤ, z ≠ 0 ∧ Nonempty (Localization.Away (z : A) ≃+* Localization.Away (z : B)) := by
+  let f := (algebraMap A T).toIntAlgHom
+  let g := (algebraMap B T).toIntAlgHom
+  have fgA : f.range.FG := by
+    simpa using (Subalgebra.FG.map f (Algebra.FiniteType.out : (⊤ : Subalgebra ℤ A).FG))
+  have fgB : g.range.FG := by
+    simpa using (Subalgebra.FG.map g (Algebra.FiniteType.out : (⊤ : Subalgebra ℤ B).FG))
+  obtain ⟨u, hu, hBu⟩ := exists_integer_open_contains_fg_subalgebra A T g.range fgB
+  obtain ⟨v, hv, hAv⟩ := exists_integer_open_contains_fg_subalgebra B T f.range fgA
+  let z := u * v
+  have hz : z ≠ 0 := mul_ne_zero hu hv
+  have huz : u ∣ z := dvd_mul_right _ _
+  have hvz : v ∣ z := dvd_mul_left _ _
+  let F := integerOpenToGeneric A T z hz
+  let G := integerOpenToGeneric B T z hz
+  have he : F.range = G.range := le_antisymm
+    (integerOpen_range_le A T z hz G.range (fun a =>
+      integerOpen_range_mono B T hv hz hvz (hAv ⟨a, rfl⟩))
+      (integerOpen_range_unit_of_dvd B T hz dvd_rfl))
+    (integerOpen_range_le B T z hz F.range (fun b =>
+      integerOpen_range_mono A T hu hz huz (hBu ⟨b, rfl⟩))
+      (integerOpen_range_unit_of_dvd A T hz dvd_rfl))
+  let eA := AlgEquiv.ofInjective F (integerOpen_injective_of_model_injective A T hA z hz)
+  let eB := AlgEquiv.ofInjective G (integerOpen_injective_of_model_injective B T hB z hz)
+  exact ⟨z, hz, ⟨(eA.trans ((Subalgebra.equivOfEq _ _ he).trans eB.symm)).toRingEquiv⟩⟩
+
+end ProfiniteDomain.Spreading
+
+
+namespace ProfiniteDomain.Spreading
+
+/-- In a subring whose fraction field is a number field, inverting the nonzero
+integers already gives the entire fraction field. -/
+theorem numberField_fraction_isIntegerGeneric (A K : Type*) [CommRing A] [IsDomain A]
+    [Field K] [NumberField K] [Algebra A K] [IsFractionRing A K] :
+    IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) K := by
+  letI : Algebra.IsAlgebraic ℤ ℚ := IsLocalization.isAlgebraic (nonZeroDivisors ℤ)
+  letI : Algebra.IsAlgebraic ℤ K := ⟨fun x =>
+    (Algebra.IsAlgebraic.isAlgebraic (R := ℚ) x).restrictScalars ℤ⟩
+  letI : Algebra.IsAlgebraic ℤ A := Algebra.IsAlgebraic.of_injective
+    (algebraMap A K).toIntAlgHom (IsFractionRing.injective A K)
+  apply isLocalization_iff.mpr
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨_, n, hn, rfl⟩
+    change IsUnit (algebraMap A K (n : A))
+    rw [map_intCast, isUnit_iff_ne_zero]
+    exact Int.cast_ne_zero.mpr (mem_nonZeroDivisors_iff_ne_zero.mp hn)
+  · intro x
+    obtain ⟨⟨a, b⟩, hb⟩ := IsLocalization.surj (nonZeroDivisors A) x
+    obtain ⟨n, hn, c, hc⟩ := (Algebra.IsAlgebraic.isAlgebraic (R := ℤ) (b : A)).exists_nonzero_dvd b.property
+    let d : Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ) :=
+      ⟨algebraMap ℤ A n, ⟨n, mem_nonZeroDivisors_of_ne_zero hn, rfl⟩⟩
+    refine ⟨⟨a * c, d⟩, ?_⟩
+    change x * algebraMap A K (algebraMap ℤ A n) = algebraMap A K (a * c)
+    rw [hc, map_mul, ← mul_assoc, hb, map_mul]
+  · intro a b h
+    obtain rfl := (IsFractionRing.injective A K) h
+    exact ⟨1, rfl⟩
+
+/-- A finite-type subring of a number field with that fraction field agrees with its
+ring of integers after a single nonzero rational integer is inverted. -/
+theorem exists_numberRing_integer_open (A K : Type*) [CommRing A] [IsDomain A]
+    [Algebra.FiniteType ℤ A] [Field K] [NumberField K] [Algebra A K] [IsFractionRing A K] :
+    ∃ n : ℤ, n ≠ 0 ∧ Nonempty (Localization.Away (n : A) ≃+*
+      Localization.Away (n : NumberField.RingOfIntegers K)) := by
+  letI := numberField_fraction_isIntegerGeneric A K
+  exact exists_common_integer_open A K (NumberField.RingOfIntegers K)
+    (IsFractionRing.injective A K) (IsFractionRing.injective (NumberField.RingOfIntegers K) K)
+
+end ProfiniteDomain.Spreading
+
+#print axioms ProfiniteDomain.Spreading.numberField_fraction_isIntegerGeneric
+#print axioms ProfiniteDomain.Spreading.exists_numberRing_integer_open
