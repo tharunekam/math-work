@@ -1,0 +1,13 @@
+# Erdős 1052, the exceptional prime 65537
+
+The target is `OMA.R_Erdos1052_erdos_1052_R49_H2_R1.H2`. It excludes a unitary perfect number whose unique repeated odd prime is 65537 and whose 2-adic exponent has 2-adic valuation 4. Mason Hargrave's Theorem 5.7 and numerical search supply the mathematical starting point. [Original result](https://zenodo.org/records/24713536) · [Registered reduction](https://github.com/lefttosolve2/open-math-agents/pull/173872)
+
+Write `a` and `e` for the exponents of 2 and 65537 in the number. The remaining odd primes form a squarefree product with exact ratio N/D. The unitary-perfect equation gives (2^a+1)(65537^e+1)N = 2^(a+1)65537^e D. A prime selected from the squarefree product has a unique parent, and a different ordinary prime cannot divide its successor twice.
+
+* Reduce the exponent e to multiples of 16. Odd e forces a factor 9. For e twice an odd number, the forced primes 5 and 8681 both have 3 dividing their successors. Four times an odd number forces 17, with 9 dividing its successor. Eight times an odd number forces 257 and 311537, both with 3 dividing their successors.
+* The valuation implies a is 16 modulo 32. The case a=48 forces 193, then 97, whose successor is divisible by 49. The remaining cases are a=16 and a≥80. Each has an explicit window for the full product N/D.
+* For a sorted prime prefix the next prime y satisfies y+1=2^b 65537^j d, where d is a squarefree product of currently available prefix primes. At every cutoff M with 2M≤65537^(t+2), the unknown product can be bounded by M divided by M−(2r+4t+12), where r counts available prefix primes. The local Lean kernel has checked the geometric estimate for every t.
+* The independently replayed numerical search closes 10,351 large-case prefixes and 183 small-case prefixes with a valuation cap (713 without the cap). Its 4,367 distinct large-case composite candidates all have proper-divisor witnesses. [Certificates and independent replay](https://github.com/tharunekam/math-work/commit/fb037ae8c312327cfb3d040ba993551f8a9625ba)
+* The structural model, Lean interpretation of the numerical search, binding to the registered theorem, and clean upstream checker verification are the remaining integration work. The archived arithmetic search alone is a research result. The H2 proof has not been submitted.
+
+[Locally checked valuation and window lemmas](https://github.com/tharunekam/math-work/commit/cacb31f57ab0b4cd55a0e94a298190be88944e35) · [Factorization and closure](https://github.com/tharunekam/math-work/commit/3dc66c568c5bcfa397341c184e1a774b08b6fab0) · [General geometric tail](https://github.com/tharunekam/math-work/commit/3c7843023961712c5fbf087b46fb72d250da1925)
