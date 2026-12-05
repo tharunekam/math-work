@@ -61,3 +61,10 @@ Unbounded subsequences cannot lower the liminf. In particular, any actual family
 For a probabilistic relaxation with affine expected marks, each residual difference instead has zero mean. The expected cross term vanishes identically. If V is the average expected squared residual difference over the selected edges, the necessary condition strengthens to 12V ≥ r²−1−λ²(h²−1). The same choice of h implies liminf V/K^(5/2) ≥ 8C³/81. Thus arbitrarily dependent, centered perturbations bounded by O(K) also fail the growing-lag test.
 
 This derivation uses elementary integer-spacing and variance inequalities. I have not established literature priority for this consequence.
+
+For a general diameter gap δ=K−λ with δ→∞ and δ=o(K), take h nearest (4/3)δ. The same calculation, retaining the nonnegative λ²−1 in
+r²−1−λ²(h²−1)=(r−λh)(r+λh)+λ²−1, gives the uniform consequence
+
+    liminf σ/(√K δ^(3/2)) ≥ (√11−1)/(9√5).
+
+Indeed divide (1) by rKδ³ and use r−λh=h(δ−(h+1)/2). This improves the coefficient √2/27 in the separately derived W65 multi-lag-variance.md RMS inequality. For the simple choice h nearest δ, the coefficient from (1) is slightly larger, (√21−1)/(8√15). I verified the telescoped scatter expansion, finite cross-term bound and deterministic variance inequalities exactly in 1,481 examples of a Sidon ruler in [0,13] and a lag cutoff.
