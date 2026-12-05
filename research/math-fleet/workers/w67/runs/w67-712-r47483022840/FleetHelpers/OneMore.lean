@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Choose
 import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
 
 namespace FleetHelpers

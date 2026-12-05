@@ -19,7 +19,7 @@ theorem injOn_clique_of_injOn_edges {f : V → W} {H : Finset (Finset V)}
     (hcl : S.powersetCard r ⊆ H) (hf : ∀ e ∈ H, Set.InjOn f (e : Set V)) :
     Set.InjOn f (S : Set V) := by
   intro x hx y hy hxy
-  have hp : ({x, y} : Finset V) ⊆ S := by simpa using And.intro hx hy
+  have hp : ({x, y} : Finset V) ⊆ S := Finset.insert_subset hx (Finset.singleton_subset_iff.mpr hy)
   obtain ⟨U, hpair, hsub, hcard⟩ := exists_subsuperset_card_eq hp (card_le_two.trans hr) hk
   exact hf U (hcl (mem_powersetCard.mpr ⟨hsub, hcard⟩))
     (hpair (by simp)) (hpair (by simp)) hxy

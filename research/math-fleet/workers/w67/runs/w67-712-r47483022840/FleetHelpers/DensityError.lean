@@ -62,6 +62,7 @@ theorem density_error_le {m r k : ℕ} {d : ℝ} (hr : 2 ≤ r) (hrk : r ≤ k) 
   have herr : 1 - P/M ≤ (r.choose 2 : ℝ)/(m : ℝ) := by
     have hrewrite : 1 - P/M = (M-P)/M := by rw [sub_div, div_self hM.ne']
     rw [hrewrite, div_le_div_iff₀ hM hm]
+    rw [sub_mul, mul_comm M (m : ℝ), mul_comm P (m : ℝ)]
     linarith only [hcoll]
   refine ⟨sub_nonneg.mpr (density_le_finite hrm hd), ?_⟩
   calc
