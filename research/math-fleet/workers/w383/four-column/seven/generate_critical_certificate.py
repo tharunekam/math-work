@@ -40,8 +40,11 @@ def white (r : Nat) (i : Nat) := if r.testBit i then 0 else 1
 def mass (r : Nat) := white r 0 + white r 1 + white r 2 + white r 3
 
 '''
-for name,arr in [('potential',phi),('rank',height),('phase',phase),('rowCode',cycle)]:
-    s+='def '+name+' (i : Nat) : Nat := ('+array(arr)+' : Array Nat).getD i 0\n'
+for name,arr,bits in [('potential',phi,4),('rank',height,5),('phase',phase,3),('rowCode',cycle,4)]:
+    assert max(arr) < (1 << bits)
+    packed=sum(value << (bits*i) for i,value in enumerate(arr))
+    assert all(((packed >> (bits*i)) % (1 << bits)) == value for i,value in enumerate(arr))
+    s+='def '+name+' (i : Nat) : Nat := (0x'+format(packed,'x')+' >>> ('+str(bits)+'*i))%'+str(1 << bits)+'\n'
 s+='''
 def valid (s : Nat) (l r : Bool) : Prop :=
   let v := next s l r
