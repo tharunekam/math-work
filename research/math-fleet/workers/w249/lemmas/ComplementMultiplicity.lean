@@ -30,8 +30,10 @@ theorem boundary_of_complement_hook {μ : YoungDiagram} {m n d i j : ℕ}
     (hc : (i,j) ∉ μ) (hd : hookLength (rotComplement m n μ.cells) (rotateCell m n (i,j)) = d) :
     colPosition μ m j = rowPosition μ m i + d := by
   have ⟨hi,hj⟩ : i < m ∧ j < n := (rect_mem_iff m n _).1 hr
-  have he := complement_hook_position hs hi hj hc
-  have hl := boundary_missing_lt hi hc
+  have diff : colPosition μ m j - rowPosition μ m i = d :=
+    (complement_hook_position (i := i) (j := j) hs hi hj hc).symm.trans hd
+  have ordered : rowPosition μ m i < colPosition μ m j :=
+    boundary_missing_lt (i := i) (j := j) hi hc
   omega
 
 theorem count_complement_hooks {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells ⊆ rectangle m n)
