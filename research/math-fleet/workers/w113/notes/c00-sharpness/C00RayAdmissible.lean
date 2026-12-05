@@ -10,7 +10,7 @@ namespace VegaPhysicalRay
 def cycle : Finset Vertex := {p 0, t 0, t 1, t 2, t 3}
 def cN (z : Vertex) : ℕ := if z ∈ cycle then 1 else 0
 def unitN (_ : Vertex) : ℕ := 1
-def ray (e : ℝ) (z : Vertex) : ℝ := ((1-e)/5) * (cN z : ℝ) + e/13
+noncomputable def ray (e : ℝ) (z : Vertex) : ℝ := ((1-e)/5) * (cN z : ℝ) + e/13
 
 private theorem card_le_five (I : Finset Vertex)
     (ind : ∀ x ∈ I, ∀ y ∈ I, ¬ Adj x y) : I.card ≤ 5 := by
