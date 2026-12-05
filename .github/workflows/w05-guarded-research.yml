@@ -1,4 +1,4 @@
-name: W05 one-shot guarded finite continuation
+name: W05 one-shot guarded residual interval continuation
 on:
   push:
     branches: [verification/w05-planner-snapshot-20261205]
@@ -8,7 +8,7 @@ permissions:
 jobs:
   continue-w05:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 22
     steps:
       - name: Checkout exact executor
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -21,7 +21,7 @@ jobs:
       - name: Guarded exact research and lease release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: /tmp/w05-exact/bin/python -B verification/w05-guarded-20261205/guarded_research.py
+        run: /tmp/w05-exact/bin/python -B verification/w05-guarded-20261205/guarded_residual34.py
       - name: Preserve actual execution receipts including failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
