@@ -57,7 +57,12 @@ MODULES = {
     "RamseyCloneGrowth": 3,
     "RamseyTwinTree": 4,
     "RamseyTwinRefine": 4,
-    "RamseyTwinForest": 4
+    "RamseyTwinForest": 4,
+    "RamseyTwinBudget": 2,
+    "RamseyTwinFive": 4,
+    "RamseyWidthMoment": 2,
+    "RamseyWidthPieces": 4,
+    "RamseyWidthGraph": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
