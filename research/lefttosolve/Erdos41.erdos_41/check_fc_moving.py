@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile the Erdős 41 upstream adapters inside a pinned FormalConjectures Lake environment."""
+"""Compile Erdős 41 research modules in pinned Lean or its FormalConjectures environment."""
 
 import argparse
 import hashlib
@@ -62,16 +62,18 @@ def check(root, args, out):
     version = subprocess.check_output([tool, "--version"], text=True).strip()
     if PIN not in version or "4.33.1" not in version:
         raise ValueError("unexpected Lean version: " + version)
-    fc = args.formal_conjectures.resolve()
-    package = fc / ".lake" / "packages" / "mathlib"
-    base = dict(lean_version=version, worker_commit=revision(folder),
-                formal_conjectures_commit=revision(fc), mathlib_commit=revision(package))
-    if args.expected_fc and args.expected_fc != base["formal_conjectures_commit"]:
-        raise ValueError("FormalConjectures checkout does not match the specified commit")
-    inherited = os.environ.get("LEAN_PATH", "")
-    if not inherited:
-        raise ValueError("run this script with lake env in the pinned FormalConjectures checkout")
-    entries = [str(Path(entry).resolve()) for entry in inherited.split(os.pathsep) if entry]
+    base = dict(lean_version=version, worker_commit=revision(folder), core_only=args.core_only)
+    entries = []
+    if not args.core_only:
+        fc = args.formal_conjectures.resolve()
+        package = fc / ".lake" / "packages" / "mathlib"
+        base.update(formal_conjectures_commit=revision(fc), mathlib_commit=revision(package))
+        if args.expected_fc and args.expected_fc != base["formal_conjectures_commit"]:
+            raise ValueError("FormalConjectures checkout does not match the specified commit")
+        inherited = os.environ.get("LEAN_PATH", "")
+        if not inherited:
+            raise ValueError("run this script with lake env in the pinned FormalConjectures checkout")
+        entries = [str(Path(entry).resolve()) for entry in inherited.split(os.pathsep) if entry]
     search = os.pathsep.join([str(out), *entries])
     env = dict(os.environ, LEAN_PATH=search)
     for name, path, data in items:
@@ -110,6 +112,8 @@ def main():
     parser.add_argument("modules", nargs="*", default=DEFAULT_ROOTS)
     parser.add_argument("--formal-conjectures", type=Path, default=Path.cwd())
     parser.add_argument("--expected-fc", help="expected full FormalConjectures commit SHA")
+    parser.add_argument("--core-only", action="store_true",
+                        help="use only local modules and the official Lean sysroot")
     parser.add_argument("--list", action="store_true", help="print the local modules in dependency order")
     parser.add_argument("--lean", default="lean")
     parser.add_argument("--memory", type=int, default=4200)
@@ -119,6 +123,8 @@ def main():
         for name, _, _ in source_order(folder, args.modules):
             print(name)
         return
+    if args.core_only and args.expected_fc:
+        parser.error("--expected-fc requires the FormalConjectures environment")
     if args.memory <= 0:
         parser.error("memory must be positive")
     with tempfile.TemporaryDirectory(prefix="erdos41-fc-moving-") as temp:
