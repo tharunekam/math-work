@@ -1,0 +1,59 @@
+name: W843 sharp admissible tuple diameters
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - 'research/math-fleet/workers/w843/late-primes/admissible-components/kernel/**'
+      - '.github/workflows/w843-admissible-diameters.yml'
+permissions:
+  contents: read
+jobs:
+  calculus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check the soundness calculus and four small classifications
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then
+            curl --fail --location --retry 4 --silent --show-error https://raw.githubusercontent.com/leanprover/elan/v4.2.1/elan-init.sh -o "$RUNNER_TEMP/w843-elan-init.sh"
+            sh "$RUNNER_TEMP/w843-elan-init.sh" -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          bash research/math-fleet/workers/w843/late-primes/admissible-components/kernel/check.sh 1 2 3 4
+      - name: Preserve exact source and kernel receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w843-admissible-calculus
+          path: ${{ runner.temp }}/w843-components-*/*
+          retention-days: 30
+  classifications:
+    needs: calculus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        gap: [5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check exact sharp diameter
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then
+            curl --fail --location --retry 4 --silent --show-error https://raw.githubusercontent.com/leanprover/elan/v4.2.1/elan-init.sh -o "$RUNNER_TEMP/w843-elan-init.sh"
+            sh "$RUNNER_TEMP/w843-elan-init.sh" -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          bash research/math-fleet/workers/w843/late-primes/admissible-components/kernel/check.sh ${{ matrix.gap }}
+      - name: Preserve exact source and kernel receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w843-admissible-gap-${{ matrix.gap }}
+          path: ${{ runner.temp }}/w843-components-*/*
+          retention-days: 30
