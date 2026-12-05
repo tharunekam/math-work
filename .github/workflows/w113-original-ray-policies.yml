@@ -1,0 +1,45 @@
+name: W113 kernel-check every original cycle-481 full set and pivot
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/original-policy-request.json
+permissions:
+  contents: read
+concurrency:
+  group: w113-original-ray-policy-kernel
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: control
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/notes/vega-uniform/*.py
+          /research/math-fleet/workers/w113/notes/vega-uniform/*.lean
+          /research/math-fleet/workers/w113/notes/vega-uniform/original-policy-request.json
+          /research/math-fleet/workers/w113/notes/vega-uniform/policy-kernel-native/
+          /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/original-ray/
+          /research/math-fleet/workers/w113/notes/c00-sharpness/C00PrimitiveGuard.*
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: /.github/actions/w113-modular-lean/
+    - uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Verify the complete original 53,248-policy finite domain
+      run: python3 -B control/research/math-fleet/workers/w113/notes/vega-uniform/run_original_ray_policies.py
+    - if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-cycle-481-original-policies-${{ github.sha }}
+        path: policy-verdict/
+        if-no-files-found: warn
+        retention-days: 30
