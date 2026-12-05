@@ -1,0 +1,38 @@
+name: W47 residual rank Lean check
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-residual-rank-check.yml
+      - research/math-fleet/workers/w47/runs/a154258/residual-rank/Dominance.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check exact helper against pinned Lean
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+          source="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/residual-rank/Dominance.lean"
+          sha256sum "$source"
+          echo "source=$GITHUB_SHA"
+          lake env lean --root="$(dirname "$source")" -DautoImplicit=false "$source" 2>&1 | tee "$RUNNER_TEMP/w47-residual-rank.log"
+          if grep -wq sorryAx "$RUNNER_TEMP/w47-residual-rank.log"; then exit 1; fi
+          echo 'lean_exit=0'
