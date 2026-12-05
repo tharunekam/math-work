@@ -42,7 +42,7 @@ theorem recurrence_defect (p q n : Nat) (hq : 0<q) (hp : q<p) :
   change _ ∧ q*((p*p^n)/(q*q^n))≤p*(p^n/q^n)+p
   omega
 
-private theorem linear_growth (p q : Nat) (hp : q<p) (n : Nat) :
+theorem linear_growth (p q : Nat) (hp : q<p) (n : Nat) :
     (q+n)*q^n≤q*p^n := by
   induction n with
   | zero => simp
