@@ -60,6 +60,12 @@ jobs:
           set -euo pipefail
           cd "$GITHUB_WORKSPACE/formal"
           lake env python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/h4-minpoly-diagnostic/check.py"
+      - name: Replay upstream guard, axioms and lint for the complete nested reduction and child
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/h4-minpoly-diagnostic/official.py"
       - name: Preserve per-module Lean diagnostics and axiom outputs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

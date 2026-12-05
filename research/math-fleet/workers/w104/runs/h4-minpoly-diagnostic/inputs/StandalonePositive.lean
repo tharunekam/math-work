@@ -550,8 +550,9 @@ theorem gcd_degree_eq_fibre_card (P : F[X]) (b : L) :
     rw [hVR, FiniteField.X_pow_card_sub_X_natDegree_eq L hq]
     rfl
   have hd : g.map c ∣ (X^q-X : L[X]) := by
-    simpa using Polynomial.map_dvd c
-      (EuclideanDomain.gcd_dvd_left (X^q-X : F[X]) ((minpoly F b).comp P))
+    have hd0 : g ∣ (X^q-X : F[X]) :=
+      EuclideanDomain.gcd_dvd_left (X^q-X : F[X]) ((minpoly F b).comp P)
+    simpa [c] using Polynomial.map_dvd (algebraMap F L) hd0
   have h0 : g.map c ≠ 0 := by
     intro hz
     rw [hz, zero_dvd_iff] at hd
@@ -648,7 +649,7 @@ theorem diffUnif_le_iff_binary_gcd (n d B : ℕ) (hn : n ≠ 0) :
     congr 1
     ext x
     simp [fullFibre, normalizedPolynomial]
-  rw [← hq, ← fibre_bound_iff_arithmetic (L:=K)]
+  rw [← hq, ← fibre_bound_iff_arithmetic (ZMod 2) (L:=K) (normalizedPolynomial d) B]
   constructor
   · intro h b
     rw [hc]
@@ -777,11 +778,13 @@ theorem OMA.solution : OMA.R_oeis_a401119_R1_H4_R1.H1 := by
   intro n d hn
   classical
   letI : Fintype (GaloisField 2 n) := Fintype.ofFinite _
-  let bd := fun B : ℕ => arithmeticBound (ZMod 2) (2^n) (normalizedPolynomial d) B
-  change ((∀ a : GaloisField 2 n, a ≠ 0 → (let m : GaloisField 2 n → ℤ := fun b => (Set.ncard {x : GaloisField 2 n | (x+a)^d+x^d=b} : ℤ);
-        (∑ b, (m b)^3) + 8*(∑ b, m b) = 6*(∑ b, (m b)^2))) ↔ bd 4) ∧ ((∃ a : GaloisField 2 n, a ≠ 0 ∧ ∃ b : GaloisField 2 n,
-      4 ≤ Set.ncard {x : GaloisField 2 n | (x+a)^d+x^d=b}) ↔ ¬ bd 3)
-  have bridge (B : ℕ) : diffUnif n d ≤ B ↔ bd B := diffUnif_le_iff_binary_gcd n d B hn
+  let V : Polynomial (ZMod 2) := Polynomial.X^(2^n)-Polynomial.X
+  let bd := fun (d B : ℕ) => ∀ h : Polynomial (ZMod 2), h.Monic → Irreducible h → h ∣ V →
+    (EuclideanDomain.gcd V (h.comp ((Polynomial.X+1)^d+Polynomial.X^d))).natDegree ≤ h.natDegree*B
+  change (_ ↔ bd d 4) ∧ (_ ↔ ¬ bd d 3)
+  have bridge (B : ℕ) : diffUnif n d ≤ B ↔ bd d B := by
+    simpa only [bd, V, arithmeticBound, obstructionPoly, normalizedPolynomial] using
+      diffUnif_le_iff_binary_gcd n d B hn
   rw [← bridge 4, ← bridge 3]
   constructor
   · constructor

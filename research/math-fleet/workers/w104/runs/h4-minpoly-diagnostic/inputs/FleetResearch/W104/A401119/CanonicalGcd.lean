@@ -29,7 +29,7 @@ theorem diffUnif_le_iff_binary_gcd (n d B : ℕ) (hn : n ≠ 0) :
     congr 1
     ext x
     simp [fullFibre, normalizedPolynomial]
-  rw [← hq, ← fibre_bound_iff_arithmetic (L:=K)]
+  rw [← hq, ← fibre_bound_iff_arithmetic (ZMod 2) (L:=K) (normalizedPolynomial d) B]
   constructor
   · intro h b
     rw [hc]

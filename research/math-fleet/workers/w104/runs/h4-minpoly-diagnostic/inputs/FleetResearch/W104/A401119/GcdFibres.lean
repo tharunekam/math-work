@@ -71,8 +71,9 @@ theorem gcd_degree_eq_fibre_card (P : F[X]) (b : L) :
     rw [hVR, FiniteField.X_pow_card_sub_X_natDegree_eq L hq]
     rfl
   have hd : g.map c ∣ (X^q-X : L[X]) := by
-    simpa using Polynomial.map_dvd c
-      (EuclideanDomain.gcd_dvd_left (X^q-X : F[X]) ((minpoly F b).comp P))
+    have hd0 : g ∣ (X^q-X : F[X]) :=
+      EuclideanDomain.gcd_dvd_left (X^q-X : F[X]) ((minpoly F b).comp P)
+    simpa [c] using Polynomial.map_dvd (algebraMap F L) hd0
   have h0 : g.map c ≠ 0 := by
     intro hz
     rw [hz, zero_dvd_iff] at hd
