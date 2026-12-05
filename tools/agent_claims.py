@@ -76,8 +76,9 @@ def legacy_status(legacy, target, now):
 
 
 def assignment(key, entry):
-    fields = ("generation", "phase", "checkpoint", "run_id", "expires_at", "opened_at")
-    result = {"task": key, **{field: entry[field] for field in fields}}
+    result = {"task": key, "generation": entry["generation"], "phase": entry["phase"],
+              "checkpoint": entry.get("checkpoint"), "run_id": entry["run_id"],
+              "expires_at": entry["expires_at"], "opened_at": entry["opened_at"]}
     if "support" in entry:
         result["support"] = entry["support"]
     return result
@@ -144,7 +145,7 @@ def offer_support(state, result, owner, action, now):
     support_id = hashlib.sha256(f"{parent}\0{scope}".encode()).hexdigest()
     key = f"cleanup:support-{support_id}"
     existing = state["tasks"].get(key)
-    source = existing["support"]["input"] if existing else owner["checkpoint"]
+    source = existing["support"]["input"] if existing else owner.get("checkpoint")
     pinned = checkpoint_ref(action.get("checkpoint", source))
     support = {"parent": parent, "scope": scope, "deliverable": deliverable.strip(), "input": pinned}
     if existing:
@@ -267,7 +268,7 @@ def record_progress(record, action, track):
         record["checkpoint"] = checkpoint_ref(action["checkpoint"])
     if operation in {"heartbeat", "release"}:
         return
-    if record["checkpoint"] is None:
+    if record.get("checkpoint") is None:
         raise ValueError("record an immutable checkpoint with the outcome")
     if operation in {"block", "rework"}:
         reason = action.get("reason", "").strip()
