@@ -175,7 +175,17 @@ theorem unit_after_mergeDrop {n : ℕ} (M : Matrix (Fin (n+1)) (Fin (n+1)) ℤ)
     simp [mergeDrop, Matrix.submatrix_apply, hz]
   rw [eq]
   rw [determinant_singleton M r j off] at unit
-  exact (isUnit_mul_iff.mp unit).2
+  obtain ⟨u, hu⟩ := unit
+  let inv : ℤ := (-1) ^ ((r : ℕ) + (j : ℕ)) * M r j * (↑(u⁻¹) : ℤ)
+  have prod : (M.submatrix r.succAbove j.succAbove).det * inv = 1 := by
+    calc
+      _ = ((-1) ^ ((r : ℕ) + (j : ℕ)) * M r j *
+          (M.submatrix r.succAbove j.succAbove).det) * (↑(u⁻¹) : ℤ) := by
+            dsimp [inv]
+            ring
+      _ = (u : ℤ) * (↑(u⁻¹) : ℤ) := by rw [hu]
+      _ = 1 := u.mul_inv
+  exact ⟨⟨_, inv, prod, (mul_comm _ _).trans prod⟩, rfl⟩
 
 end StellarDescent
 
