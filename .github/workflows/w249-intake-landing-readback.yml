@@ -5,11 +5,21 @@ on:
     paths: [.github/workflows/w249-intake-landing-readback.yml]
 permissions:
   contents: write
+  actions: write
 jobs:
   readback:
-    runs-on: macos-15
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
+      - name: Retire the earlier waiting instance after this runner starts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          state=$(gh api repos/${{ github.repository }}/actions/runs/47568141974 --jq '.status')
+          if [ "$state" = queued ]; then
+            gh api --method POST repos/${{ github.repository }}/actions/runs/47568141974/cancel >/dev/null || true
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 4471e73bcf5c4454e49475b4a6a491b02d50f7ac
