@@ -85,13 +85,13 @@ private theorem charge (ha : RectangleFree A) (i : Fin n) (t y : Nat)
     rw [hu] at hy
     rcases hy with h | h
     · by_cases hp : C.pivot l < y
-      · exact C.charge A ha l t y (fun z hz => ht _ ((hu z).mpr (.inl hz))) h hp
+      · exact charge ha l t y (fun z hz => ht _ ((hu z).mpr (.inl hz))) h hp
       · have hlp := C.pivot_le l y h
         refine ⟨i, by simp [IsJoin, he], ?_⟩
         simp only [label, he, hc]
         omega
     · by_cases hp : C.pivot r < y
-      · exact C.charge A ha r t y (fun z hz => ht _ ((hu z).mpr (.inr hz))) h hp
+      · exact charge ha r t y (fun z hz => ht _ ((hu z).mpr (.inr hz))) h hp
       · have hrp := C.pivot_le r y h
         refine ⟨i, by simp [IsJoin, he], ?_⟩
         simp only [label, he, hc]
@@ -107,14 +107,14 @@ private theorem charge (ha : RectangleFree A) (i : Fin n) (t y : Nat)
         have heq : t + v + z = t + (z + v) := by omega
         rw [heq]
         exact H
-      obtain ⟨g,hg,hx⟩ := C.charge A ha l (t+v) u hh hU hp
+      obtain ⟨g,hg,hx⟩ := charge ha l (t+v) u hh hU hp
       exact ⟨g,hg,by omega⟩
     · have hq : C.pivot r < v := by omega
       have hh : C.Fits A r (t + u) := by
         intro z hz
         have H := ht (u + z) ((hu _).mpr ⟨u,hU,z,hz,rfl⟩)
         simpa [Nat.add_assoc] using H
-      obtain ⟨g,hg,hx⟩ := C.charge A ha r (t+u) v hh hV hq
+      obtain ⟨g,hg,hx⟩ := charge ha r (t+u) v hh hV hq
       exact ⟨g,hg,by omega⟩
 termination_by i.val
 decreasing_by all_goals omega
@@ -141,7 +141,7 @@ theorem union_gate_bound (out : Fin n) (ha : RectangleFree (fun z => z ∈ C.val
       apply List.mem_filter.mpr
       refine ⟨by simp, ?_⟩
       cases hop : C.op g with
-      | join l r => simp [hop]
+      | join l r => rfl
       | atom => simp [Circuit.IsJoin, hop] at hg
       | add l r => simp [Circuit.IsJoin, hop] at hg
   simpa using (C.distinct out).length_le_of_subset H

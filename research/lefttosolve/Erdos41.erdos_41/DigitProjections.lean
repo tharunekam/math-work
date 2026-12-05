@@ -97,4 +97,6 @@ theorem reconstruct (l r : List Point) (hr : r.length ≤ 3)
       exact ((h d).trans (hp'.map (project d))).cons_inv
     exact ((ih _ hr' hk).cons p).trans hp'.symm
 
+#print axioms reconstruct
+
 end Erdos41.DigitProjections
