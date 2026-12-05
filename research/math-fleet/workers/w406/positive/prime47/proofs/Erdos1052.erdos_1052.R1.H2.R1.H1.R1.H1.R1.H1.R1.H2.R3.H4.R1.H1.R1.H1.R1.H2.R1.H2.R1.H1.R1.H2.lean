@@ -2426,7 +2426,7 @@ theorem derive {l b c D : ℕ} {xs : List ℕ} {p : PositiveNat.Prices}
 end MathFleet.W406.PositiveReflection
 
 /- W43/W36 supplied the original trace. W114 encoded its rational witnesses.
-W406 checks this exact fifteen-state tail using its reflected positive rule,
+W406 checks the selected tail witnesses using its reflected positive rule,
 including the zero-three rows. Julian Ibarz's generic zero-three checker is
 credited in the imported original checker source. -/
 namespace MathFleet.W406.Prime47Siblings
