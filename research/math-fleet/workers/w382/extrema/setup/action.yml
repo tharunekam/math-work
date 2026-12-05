@@ -1,0 +1,22 @@
+name: Restore the original interval certificates and Lean kernel
+description: Read the immutable W128 source and verify the exact Lean 4.33.1 compiler.
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: ea256c557a19175ef7970286c71faa34f7479641
+        persist-credentials: false
+        path: prior
+        sparse-checkout: |
+          research/math-fleet/workers/w128
+    - shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+        test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+        installer=current/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+        printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+        bash "$installer" -y --no-modify-path --default-toolchain none
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+        "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1

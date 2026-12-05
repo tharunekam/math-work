@@ -1,0 +1,110 @@
+name: Classify the 24-point interval extremizers and prove the 90-position bound of 46
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-exact-extrema.yml'
+      - 'research/math-fleet/workers/w382/extrema/check.py'
+      - 'research/math-fleet/workers/w382/extrema/Bound46.lean'
+      - 'research/math-fleet/workers/w382/extrema/setup/action.yml'
+permissions:
+  contents: read
+env:
+  ORIGINAL: prior/research/math-fleet/workers/w128
+  SCRIPTS: current/research/math-fleet/workers/w382/extrema
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - &read
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - &setup
+        uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Recheck every integer certificate and compile the common mathematics
+        run: |
+          python3 "$SCRIPTS/check.py" base "$ORIGINAL" build
+          tar -czf base.tar.gz -C build .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-extrema-base
+          path: base.tar.gz
+          retention-days: 10
+      - &diagnostics
+        name: Preserve compiler diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diagnostics-${{ github.job }}-${{ strategy.job-index || 0 }}
+          path: |
+            build/*.log
+            build/*.jsonl
+            build/*.command
+          retention-days: 10
+  groups:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - *read
+      - *setup
+      - &base-download
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: exact-extrema-base
+      - &unpack
+        name: Restore common checked modules
+        run: mkdir build && tar -xzf base.tar.gz -C build
+      - name: Compile every leaf and audit all completed cube statements
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          python3 "$SCRIPTS/check.py" group "$ORIGINAL" build --lane "$LANE"
+          cd build
+          tar -czf "../group-$LANE.tar.gz" ExactCube* CheckGroup* group*.receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-extrema-group-${{ matrix.lane }}
+          path: group-${{ matrix.lane }}.tar.gz
+          retention-days: 10
+      - *diagnostics
+  join:
+    needs: groups
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - *read
+      - *setup
+      - *base-download
+      - *unpack
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: exact-extrema-group-*
+          merge-multiple: true
+      - name: Assemble the two extremizers and certify the unconditional interval bound
+        run: |
+          set -euo pipefail
+          for lane in {0..11}; do tar -xzf "group-$lane.tar.gz" -C build; done
+          python3 "$SCRIPTS/check.py" join "$ORIGINAL" build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: interval90-unconditional46-${{ github.sha }}
+          path: |
+            build/*.receipt.json
+            build/VerifiedExact24.*
+            build/Bound46.*
+            build/CheckFinal.*
+            build/CheckGroup*.jsonl
+          retention-days: 30
+      - *diagnostics
