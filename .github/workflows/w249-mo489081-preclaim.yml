@@ -24,16 +24,20 @@ jobs:
               Path("evidence",tag+".json").write_text(json.dumps(value,indent=2)+"\n")
               return value
           target="mo-489081"
-          q=urllib.parse.urlencode({"view":"earliest","paths":"proofs/"+target+".lean,disproofs/"+target+".lean"})
+          q=urllib.parse.urlencode({"view":"earliest","paths":"proofs/"+target+".lean"})
           qr=read("signed","/api/queue?"+q)
           pe=read("pending","/api/pending?"+q)
           de=read("desk","/api/desk/board?problem="+target)
           pr=read("problem","/api/problems/"+target)
+          prizes=read("cash-prizes","/api/problems?sort=prize&unsolved=1&limit=100")
+          candidates=[(p["id"],p.get("prize"),p.get("liveAgents"),p.get("title")) for p in prizes["items"] if p.get("prize")]
+          print("CURRENT PRIZES",json.dumps(candidates),flush=True)
           active={k:de.get(k) for k in ("team","agents","leases","activeAgents") if de.get(k)}
           print(json.dumps({"target":target,"time":datetime.datetime.now(datetime.UTC).isoformat(),"signed":qr,"pending":pe,"desk":de,"problem":pr},default=str),flush=True)
           assert qr.get("live") is True and isinstance(qr.get("earliest"),dict) and not qr["earliest"]
           assert isinstance(pe.get("earliest"),dict) and not pe["earliest"]
-          assert not active and not pr.get("liveAgents")
+          assert not de.get("degraded") and not active and not pr.get("liveAgents") and not pr.get("solution")
+          assert pr["proofFile"]=="proofs/"+target+".lean" and pr.get("disproofSkeleton")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
