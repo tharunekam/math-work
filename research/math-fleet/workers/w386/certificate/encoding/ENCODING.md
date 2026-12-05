@@ -1,0 +1,7 @@
+# Compact source clauses for the reflection cases
+
+The H3-c48 and H1-f16 files store the ordinary geometric premises used by two independently replayed resolution certificates. The source table uses one descriptor per selected geometric rule. Descriptors are sorted, then packed in blocks using a shared initial coordinate and fixed-width offsets. The decoder recovers each clause in the original one-based CNF variable order, represented in Lean by the literal code `2*(variable-1)+polarity`. Reflection-specific premises are handled by separate lemmas.
+
+The verification program compares every decoded literal against the independently generated primitive CNF. It feeds complete batches of equalities to the pinned Lean 4.33.1 kernel and checks each reported dependency on a fresh import. To reproduce a receipt from this directory, run `python source_descriptors.py H3-c48 /absolute/path/to/lean`, or choose `H1-f16`. The worker’s certificate and geometry directories supply the exact inputs. Each JSON record binds the source, resolution trace, compiler, verification text and raw output by SHA-256.
+
+`PhysicalAtoms.lean` maps the 1,040 primitive variables to their actual triple colors and chain endpoint predicates. `GeometrySound.lean` proves satisfaction of a decoded clause from a valid geometric rule, the six sign conditions, the packet hypothesis, and the absence of a finite outcome. The concrete table receipts here attest literal equality. The assembly with all rule-validity checks and the final resolution check has its own verification.
