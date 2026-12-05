@@ -1,0 +1,103 @@
+name: W165 qudit Weyl moment verification
+on:
+  push:
+    branches: [research/math-fleet/w165]
+    paths:
+      - '.github/workflows/w165-weyl-moments.yml'
+      - 'research/math-fleet/workers/w165/weyl-moments/*.lean'
+      - 'research/math-fleet/workers/w165/weyl-moments/proofs/*.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      PACKET: research/math-fleet/workers/w165/weyl-moments
+    steps:
+      - name: Read the exact worker commit and the existing pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w165/weyl-moments
+            research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          sparse-checkout-cone-mode: false
+      - name: Read current upstream statement and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OpenQuantumProblem35.ame_8_6_open.R1.lean
+      - id: pin
+        name: Capture the actual source and checker pins
+        run: |
+          set -euo pipefail
+          mkdir results
+          git -C canonical rev-parse HEAD > results/checker-commit.txt
+          git -C work rev-parse HEAD > results/work-commit.txt
+          sha256sum canonical/reductions/OpenQuantumProblem35.ame_8_6_open.R1.lean > results/reduction.sha256
+          echo "fc=$(jq -er '.meta.upstreamCommit' canonical/data/catalog.json)" >> "$GITHUB_OUTPUT"
+      - name: Check out the catalog's pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.pin.outputs.fc }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean environment
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(git rev-parse HEAD)" = '${{ steps.pin.outputs.fc }}'
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/mathlib-cache.log 2>&1
+          git -C .lake/packages/mathlib rev-parse HEAD > ../results/mathlib-commit.txt
+      - name: Compile the independent inversion and normalization lemmas
+        if: hashFiles('work/research/math-fleet/workers/w165/weyl-moments/proofs/*.lean') == ''
+        run: |
+          set -euo pipefail
+          root=$PWD
+          cd formal
+          lake build 'FormalConjectures.OpenQuantumProblems.«35»'
+          lake env lean "$root/work/$PACKET/Support.lean" 2>&1 | tee "$root/results/check.log"
+      - name: Run the unmodified canonical checker on the exact proof
+        if: hashFiles('work/research/math-fleet/workers/w165/weyl-moments/proofs/*.lean') != ''
+        run: |
+          set -euo pipefail
+          root=$PWD
+          file='proofs/OpenQuantumProblem35.ame_8_6_open.R1.H2.lean'
+          mkdir -p canonical/proofs
+          cp "work/$PACKET/$file" "canonical/$file"
+          (cd canonical && sha256sum "$file") > results/source.sha256
+          status=0
+          (cd canonical && OMA_CHECK_GIT_SOURCE=1 OMA_FC="$root/formal" bash tools/check.sh "$file" "$root/results/verdict.json") 2>&1 | tee results/check.log || status=$?
+          cat results/verdict.json
+          test "$status" -eq 0
+          jq -e '.verdict == "accepted"' results/verdict.json
+      - name: Preserve canonical receipt and compiler pins
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w165-weyl-receipt
+          path: |
+            results/*.txt
+            results/*.sha256
+            results/*.json
+            results/check.log
+          if-no-files-found: warn
