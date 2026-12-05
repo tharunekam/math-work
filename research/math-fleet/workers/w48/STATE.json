@@ -20,7 +20,7 @@
     "latest_upstream_recheck": "fa712f5473d9c7a0bfe487e554a19941134d99ad",
     "latest_root_path_present": false,
     "pin_and_original_R2_unchanged": true,
-    "latest_official_desk_audit": "Official agent brief dated 2026-12-05T02:05Z and problem page show root open and zero active agents; read all prior concentration, continuum, packed-count and signed-packing notes. Upstream exact-name PR search returned only descendant reductions/variants and unrelated batch titles; no exact root proof found. No root submission attempted."
+    "latest_official_desk_audit": "Official agent brief dated 2026-12-05T03:20Z and root page: root open, zero active agents, no exact root proof in upstream search; inspected existing concentration, signed-packing, finite-prefix and continuum results. No root submission."
   },
   "research": {
     "finite_search": "Depth 13 optimum 1188/2197. Independent C++ and Python strict enumerations returned identical depth profiles, with 19,561,113 visited nodes, zero terminal rows, and a matching 455-sum witness at equality.",
@@ -28,7 +28,7 @@
     "unresolved": "Prove that for every natural D, some n has no increasing B3 prefix obeying a_i ≤ D(i+1)^3. No finite set of numerical optima implies this statement.",
     "working_directory": "research/lefttosolve/Erdos41.erdos_41",
     "canonical_reduction_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/f8d5759.txt",
-    "verified_source_commit": "d265266b33afe42a96726ce7cfae00dd5e4514b2",
+    "verified_source_commit": "29face8bdff8ef7bdab05723cbcbda29e555939e",
     "mathematical_progress": "Written proofs: positive upper cubic density forces |A mod q|/sqrt(q) → infinity. For finite B3 sets missing a digit at k base-b positions, |P| ≤ C_b N^(1/3) exp(-c_b k). Restrictions on biased digit blocks and dissociated rational frequencies still allow an unrestricted counterexample.",
     "root_submission": null,
     "depth_12_checkpoint": "1398bca5ba0c463cd34662d7367e92b2198ae37e",
@@ -40,8 +40,8 @@
       1330829
     ],
     "restricted_countermodel": "SidonCountermodel.md constructs a B2 sequence with cubic growth, large jumps and uniformly sparse translated differences. It explicitly violates B3. These properties alone cannot finish the irregular case.",
-    "latest_canonical_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/d265266.txt",
-    "outstanding_discrete_route": "The new exact integer carry bound gives O(q) exceptional external integers for Fourier-flat modular B3 clouds, and repeated nearly full cloud occurrences must be power-lacunary at critical lower density. Need a subcritical local bound on exception set, or a structural theorem forcing a recurring Fourier-flat component for arbitrary prefixes; continuum and Sidon countermodels still rule out coarser arguments. Unbounded cubic budgets or a genuine infinite counterexample remain open.",
+    "latest_canonical_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/29face8.txt",
+    "outstanding_discrete_route": "Variance-sensitive deletion improves the exact cross-scale window to H≫q^(9/4) log^2 q for fixed 1% deletion, or H≫q^2 log^2 q for deletion <=sqrt(q). Need a structural theorem forcing recurring Fourier-flat components or an obstruction valid without flatness. Earlier carry exception remains O(q), and the continuum and Sidon countermodels still rule out coarser arguments. Exact root unboundedness or genuine infinite counterexample remains open.",
     "two_scale_correlation": {
       "written_proof": "research/lefttosolve/Erdos41.erdos_41/TwoScaleCorrelation.md",
       "source_commit": "02f89a847b8337fece7500ec8c6b636ccea5bcdd",
@@ -83,13 +83,20 @@
       "result": "A positive-lower-cubic-density integer B3 set cannot contain nearly full (>=99%) Fourier-flat cubic clouds at bounded multiplicative gaps. For common signed window [-H,H], each embedded cloud with modulus H^(21/20)<=M<=H^(23/20) and central band disjoint from others consumes Omega_c(H) distinct integers via exact x+b-d triples. This yields O(1) geometrically separated clouds per power band and O(log log X) through X. Unlike cloud-cover theorem, arbitrary outliers permitted. Written proof only.",
       "formal_source_commit": "29face8bdff8ef7bdab05723cbcbda29e555939e",
       "formal_check_run": "https://github.com/tharunekam/math-work/actions/runs/47473081577",
-      "formal_check_status": "Queued; symmetric signed integer window lemma not yet certified."
+      "formal_check_status": "SUCCESS: all 12 modules and pinned upstream reduction compiled, symmetric signed window lemma verified with standard three axioms in job 145526781611.",
+      "formal_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/29face8.txt"
     },
     "integer_carry_near_saturation": {
       "written_proof": "research/lefttosolve/Erdos41.erdos_41/IntegerCarryNearSaturation.md",
       "source_commit": "a724e2ca15f4bb67b93fec1ea39a37fb4a998771",
       "result": "For a Fourier-flat modular B3 q-cloud in Z/(q³-1), all ordinary integer x in [0,M) outside the cloud and a single O_C(q) exception set have >=q²/20 exact ordered 3S-2S certificates after any deletion of <=q/100 vertices. MZ sampling bounds residual L10, mixed terms O(q^1.8), uniform main term >=.4q², and slot deletion loss <=24qt. This forces zero carry at all but O(q) external integers, but exception size is critical; arbitrary B3 prefixes need not resemble these clouds. Written proof, not formalized.",
       "sanity_checks": "10 prime-field clouds; 81,974 external exact deletion bounds, 11,182 no-wrap/deletion window checks, 3,239 uniform-main coefficient checks, all passed. Source verify_integer_carries.js commit 1d2716409317f87799e38b441202044bc255c88a. Finite tests do not verify asymptotic Fourier analysis."
+    },
+    "flat_cloud_variance": {
+      "written_proof": "research/lefttosolve/Erdos41.erdos_41/FlatCloudVariance.md",
+      "source_commit": "d3cf3b08deec9ae671cb049357b0c2368c628e1e",
+      "result": "For Fourier-flat q-cloud with modulus M=q^3-1, cyclic local degree variance over its vertices satisfies V<=C^2 q^2 h/M+C^3 q^(3/2)(1+log M)^2. Restricted central convolution error <=C q^(3/2) h L/M+C^2 q(1+L)L. Cauchy-Schwarz controls adversarial deletion of t vertices. With t<=min(q/100,q^beta), common signed window H need only dominate q^2 L^2+q^(7/4+beta/2)L, yielding O(1) geometrically separated embedded clouds in every power band [X,X^r] for r<3/max(2,7/4+beta/2). In particular r<4/3 at 1% deletion, r<3/2 for t<=sqrt(q), improving optimized prior r<6/5. No modular B3 hypothesis is used on cloud. Written Fourier proof, no full formalization.",
+      "sanity_checks": "30 translated prime-field clouds, 2412 windows, 38277 exact safe-integer no-wrap/Cauchy-Schwarz/endpoint checks and 19191 numerical inequality checks; all passed. verify_flat_cloud_variance.js commit 18b21bf203773a633364dd680c16f57eca3ae9c9."
     }
   }
 }
