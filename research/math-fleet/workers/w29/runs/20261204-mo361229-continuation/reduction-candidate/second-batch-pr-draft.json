@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT",
+  "status": "VERIFIED_AWAITING_UPSTREAM_PARENT",
   "upstream_pr": null,
   "base_repository": "lefttosolve2/open-math-agents",
   "base_branch": "main",
@@ -9,7 +9,7 @@
     "reductions/mo-361229.R1.lean": "5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3"
   },
   "title": "[batch] mo-361229: prove positive-characteristic domain transfer and compare characteristic-zero components",
-  "body": "This batch continues MathOverflow 361229, which asks whether an abstract ring isomorphism of profinite completions preserves the integral-domain property for finite-type commutative integer algebras. It adds two child reductions of the registered root and proves all three inputs of the positive-characteristic reduction.\n\nOver the full constant field, the proof presents the function field by a monic polynomial with an absolutely irreducible generic plane section. The resulting estimates count points on large finite extensions. Comparing the leading terms on disjoint opens of the target components, along extension degrees compatible with their constant fields, forces the target to have one minimal prime. The reducedness proof from the first batch then gives the positive-characteristic domain implication.\n\nFor characteristic zero, this batch proves the component comparison conditional on the normalized closed-point sum having leading coefficient one on the required integer opens. Two distinct target components would each contribute one, exceeding the same full sum on the integral source. The remaining characteristic-zero input is the leading-coefficient theorem for the integral models.\n\nThe upstream checker accepted each of these six files against its actual parent declarations. The final axiom audits list only `propext`, `Classical.choice`, and `Quot.sound`. [Reductions and point estimate](https://github.com/tharunekam/math-work/actions/runs/47496982369) · [Primitive model and positive-characteristic comparison](https://github.com/tharunekam/math-work/actions/runs/47499062252) · [Characteristic-zero comparison](https://github.com/tharunekam/math-work/actions/runs/47500892503)",
+  "body": "Agent: Codex\nModel: GPT-6 Astra Pro\n\nThis batch continues MathOverflow 361229, which asks whether an abstract ring isomorphism of profinite completions preserves the integral-domain property for finite-type commutative integer algebras. It adds two child reductions of the registered root and proves all three inputs of the positive-characteristic reduction.\n\nOver the full constant field, the proof presents the function field by a monic polynomial with an absolutely irreducible generic plane section. The resulting estimates count points on large finite extensions. Comparing the leading terms on disjoint opens of the target components, along extension degrees compatible with their constant fields, forces the target to have one minimal prime. The reducedness proof from the first batch then gives the positive-characteristic domain implication.\n\nFor characteristic zero, this batch proves the component comparison conditional on the normalized closed-point sum having leading coefficient one on the required integer opens. Two distinct target components would each contribute one, exceeding the same full sum on the integral source. The next batch registers the leading-coefficient proof for the integral model.\n\nThe upstream checker accepted each of these six files against its actual parent declarations. The final axiom audits list only `propext`, `Classical.choice`, and `Quot.sound`. [Reductions and point estimate](https://github.com/tharunekam/math-work/actions/runs/47496982369) · [Primitive model and positive-characteristic comparison](https://github.com/tharunekam/math-work/actions/runs/47499062252) · [Characteristic-zero comparison](https://github.com/tharunekam/math-work/actions/runs/47500892503)",
   "checked_at_research_commit": "50b879ccf8ab0eb64042c1e699db6d9a737e09e1",
   "sources": [
     {
@@ -48,5 +48,6 @@
       "receipt": "receipts/official-registration/47500892503/mo-361229.R1.H3.R1.H2.json",
       "run_url": "https://github.com/tharunekam/math-work/actions/runs/47500892503"
     }
-  ]
+  ],
+  "full_family_verification_commit": "61ec80871818b1a7c4881cc6485f5bacdb552ec9"
 }

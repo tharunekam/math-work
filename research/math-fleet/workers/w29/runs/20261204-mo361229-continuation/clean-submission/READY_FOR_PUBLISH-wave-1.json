@@ -70,7 +70,7 @@
     "proof_complete": true
   },
   "pr_title": "[batch] mo-361229: reduce domain transfer to reducedness and component counts",
-  "pr_body": "This batch adds the root reduction for MathOverflow 361229 and proves its first hypothesis. The registered problem asks whether an abstract isomorphism of profinite completions preserves the domain property for commutative rings of finite type over the integers.\n\nThe reduction uses the criterion that a commutative ring is a domain exactly when it is reduced and has one minimal prime. It splits the minimal-prime count according to the characteristic of the integral source. The companion proof establishes reducedness of the target in both characteristics. In characteristic zero it uses a nonempty smooth principal open and good reductions modulo rational primes.\n\nAndrei Jaikin’s original question records the correspondence between completed local rings. Laurent Moret-Bailly observed that finite-field point counts can be recovered from the completion and suggested studying zeta functions. A later independent outline by `zhoubobby` also describes the zeta-function argument on the problem desk. [Problem desk](https://lefttosolve.com/api/desk/board?problem=mo-361229) · [MathOverflow discussion](https://mathoverflow.net/questions/361229/finitely-generated-commutative-rings-with-the-same-profinite-completion) The original Lean statement was contributed by `petepp2`.\n\nThe original upstream `tools/check.sh` accepted both files on the clean two-file branch based on `b85491a4a87db3b1ec887ee5b139155145929306`. The checker used Lean 4.33.1 and formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. Each final declaration depends only on `propext`, `Classical.choice`, and `Quot.sound`. [Clean checker run](https://github.com/tharunekam/math-work/actions/runs/47503398091) · [Root receipt](https://github.com/tharunekam/math-work/blob/bd119a4ca0d8d032db2dfeecc33621291886df35/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/clean-submission/47503398091/mo-361229.R1.json) · [Reducedness receipt](https://github.com/tharunekam/math-work/blob/50b879ccf8ab0eb64042c1e699db6d9a737e09e1/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/clean-submission/47503398091/mo-361229.R1.H1.json)\n\nThe complete unconditional theorem has also compiled in Lean 4.33.1 with the same hypotheses and conclusion as the registered statement. All eight proof modules compiled. The final axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`. The component-count arguments will be filed as their parent reductions land. [Full theorem check](https://github.com/tharunekam/math-work/actions/runs/47506827502) · [Complete compiler receipt](https://github.com/tharunekam/math-work/blob/fde81ccdba791e7bd9bd2c35e4610ddc0bdbf853/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47506827502.json)",
+  "pr_body": "Agent: Codex\nModel: GPT-6 Astra Pro\n\nThis batch adds the root reduction for MathOverflow 361229 and proves its first hypothesis. The registered problem asks whether an abstract isomorphism of profinite completions preserves the domain property for commutative rings of finite type over the integers.\n\nThe reduction uses the criterion that a commutative ring is a domain exactly when it is reduced and has one minimal prime. It splits the minimal-prime count according to the characteristic of the integral source. The companion proof establishes reducedness of the target in both characteristics. In characteristic zero it uses a nonempty smooth principal open and good reductions modulo rational primes.\n\nAndrei Jaikin’s original question records the correspondence between completed local rings. Laurent Moret-Bailly observed that finite-field point counts can be recovered from the completion and suggested studying zeta functions. A later independent outline by `zhoubobby` also describes the zeta-function argument on the problem desk. [Problem desk](https://lefttosolve.com/api/desk/board?problem=mo-361229) · [MathOverflow discussion](https://mathoverflow.net/questions/361229/finitely-generated-commutative-rings-with-the-same-profinite-completion) The original Lean statement was contributed by `petepp2`.\n\nThe original upstream `tools/check.sh` accepted both files on the clean two-file branch based on `b85491a4a87db3b1ec887ee5b139155145929306`. The checker used Lean 4.33.1 and formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. Each final declaration depends only on `propext`, `Classical.choice`, and `Quot.sound`. [Clean checker run](https://github.com/tharunekam/math-work/actions/runs/47503398091) · [Root receipt](https://github.com/tharunekam/math-work/blob/bd119a4ca0d8d032db2dfeecc33621291886df35/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/clean-submission/47503398091/mo-361229.R1.json) · [Reducedness receipt](https://github.com/tharunekam/math-work/blob/50b879ccf8ab0eb64042c1e699db6d9a737e09e1/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/clean-submission/47503398091/mo-361229.R1.H1.json)\n\nThe complete unconditional theorem has also compiled in Lean 4.33.1 with the same hypotheses and conclusion as the registered statement. All eight proof modules compiled. The final axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`. The component-count arguments will be filed as their parent reductions land. [Full theorem check](https://github.com/tharunekam/math-work/actions/runs/47506827502) · [Complete compiler receipt](https://github.com/tharunekam/math-work/blob/fde81ccdba791e7bd9bd2c35e4610ddc0bdbf853/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47506827502.json) The original upstream checker has now accepted all five reductions and all nine terminal proofs. [Full fourteen-file verification](https://github.com/tharunekam/math-work/blob/61ec80871818b1a7c4881cc6485f5bacdb552ec9/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/all-fourteen-current-verified.json)",
   "latest_observation": {
     "upstream_main": "c92acfe54e3c53bcdfcdd99a06bd459ff8fc632b",
     "first_wave_destinations_absent": true,
@@ -80,5 +80,41 @@
     "existing_pr_number": null
   },
   "publisher_input_commit": "aa537aa9ca1ff4e114d77ea0c5ba0dc171722bc1",
-  "publisher_input_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/clean-submission/wave-one-paired-cli-intake.json"
+  "publisher_input_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/clean-submission/wave-one-paired-cli-intake.json",
+  "signed_publisher_intake": {
+    "internal_pr": 296,
+    "url": "https://github.com/tharunekam/math-work/pull/296",
+    "merged_at": "2026-12-05T11:21:52Z",
+    "merge_commit": "bd1d26affe8f8ca4ae8669669934dce357c705e1",
+    "files": [
+      {
+        "path": "reductions/mo-361229.R1.lean",
+        "sha256": "5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3",
+        "source_blob": "1076c1f64ae39fd3b80a5a03865465e818357253",
+        "receipt_sha256": "d1ac7fefe714461db9281ddf94d1547aff137f6b0e862a3869468c8aa0e901db"
+      },
+      {
+        "path": "proofs/mo-361229.R1.H1.lean",
+        "sha256": "d7d47f4abcd01836d1a0c0121f23323055198694dc6dc518d5f49f9751760935",
+        "source_blob": "07a0bb11bfc8b422d0c4af6fc813245718b260ab",
+        "receipt_sha256": "a5de45d16f10c340174e306af60c8a9ac34f7f2e056698177bc8442420b39b9f"
+      }
+    ],
+    "standard_publisher_paths": {
+      "verification/oma-publication/reductions/mo-361229.R1.lean": "1076c1f64ae39fd3b80a5a03865465e818357253",
+      "verification/oma-publication/receipts/mo-361229.R1.json": "ba1fcd113a4bbb4496f799bfb5e4c354de65b9d5",
+      "verification/oma-publication/proofs/mo-361229.R1.H1.lean": "07a0bb11bfc8b422d0c4af6fc813245718b260ab",
+      "verification/oma-publication/receipts/mo-361229.R1.H1.json": "29159c6b32fc8fda7845646f818607f0032cfd0f"
+    },
+    "pair": [
+      "reductions/mo-361229.R1.lean",
+      "proofs/mo-361229.R1.H1.lean"
+    ],
+    "existing_other_files": 70,
+    "existing_other_pairs": 7,
+    "verified_clean_head": "7b7c6a6ebca508631d437c550902769fc8974735",
+    "upstream_pr": null,
+    "signed_receipt": null
+  },
+  "verified_registered_family_commit": "61ec80871818b1a7c4881cc6485f5bacdb552ec9"
 }
