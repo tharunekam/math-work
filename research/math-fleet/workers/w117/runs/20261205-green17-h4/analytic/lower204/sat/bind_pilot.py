@@ -38,8 +38,8 @@ def sourceAt (i : Nat) : CheckedClause := source[i]?.getD (zeroClause 0)
 theorem consistent : (List.range '''+str(len(ids))+''').all (fun i => lookup i == (sourceAt i).clause) = true := by decide +kernel
 
 theorem from_original (f : Nat → Bool) (model : LocalModel f) :
-    ∀ i, i<'''+str(len(ids)+64)+''' → (lookup i).eval f = true := by
-  apply derived f
+    ∀ i, i<'''+str(len(ids)+64)+''' → (lookup i).eval (assignment f) = true := by
+  apply derived (assignment f)
   intro i hi
   have eqn := List.all_eq_true.mp consistent i (List.mem_range.mpr hi)
   have same : lookup i = (sourceAt i).clause := beq_iff_eq.mp eqn
