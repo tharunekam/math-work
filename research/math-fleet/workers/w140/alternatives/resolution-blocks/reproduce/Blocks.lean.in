@@ -1,0 +1,72 @@
+namespace W126Blocks
+open W134Resolution
+
+def entry (a : Array Clause) (j : Nat) : Clause :=
+  if h : j < a.size then a[j] else taut
+
+theorem entry_sat {v : Valuation} {a : Array Clause} (h : Good v a) (j : Nat) :
+    Sat v (entry a j) := by
+  unfold entry
+  split
+  · exact h _ (Array.getElem_mem _)
+  · exact taut_sat _
+
+def PrefixGood (v : Valuation) (expected : Nat → Clause) (stop : Nat) :=
+  ∀ j, j < stop → Sat v (expected j)
+
+def readPrior (start : Nat) (expected : Nat → Clause) (localRows : Array Clause) (j : Nat) :=
+  if j < start then expected j else entry localRows (j-start)
+
+theorem readPrior_sat {v : Valuation} {start : Nat} {expected : Nat → Clause}
+    {localRows : Array Clause} (hp : PrefixGood v expected start) (hl : Good v localRows) (j : Nat) :
+    Sat v (readPrior start expected localRows j) := by
+  unfold readPrior
+  split
+  · exact hp _ ‹_›
+  · exact entry_sat hl _
+
+def runBlock (start : Nat) (expected : Nat → Clause) (parents : Nat → List Nat) :
+    Nat → Array Clause
+  | 0 => #[]
+  | k+1 =>
+    let a := runBlock start expected parents k
+    a.push (derive (readPrior start expected a) (parents (start+k)).reverse)
+
+theorem block_good {v : Valuation} {start : Nat} {expected : Nat → Clause}
+    (parents : Nat → List Nat) (hp : PrefixGood v expected start) (n : Nat) :
+    Good v (runBlock start expected parents n) := by
+  induction n with
+  | zero => simp [Good, runBlock]
+  | succ k ih =>
+    intro c hc
+    rw [runBlock] at hc
+    rcases Array.mem_push.mp hc with h | rfl
+    · exact ih _ h
+    · exact derive_sat (readPrior_sat hp ih) _
+
+def checked (start n : Nat) (expected : Nat → Clause) (parents : Nat → List Nat) : Bool :=
+  let a := runBlock start expected parents n
+  (List.range n).all fun k =>
+    let want := expected (start+k)
+    decide (want = taut ∨ entry a k = want)
+
+theorem extend {v : Valuation} {start n : Nat} {expected : Nat → Clause}
+    {parents : Nat → List Nat} (hp : PrefixGood v expected start)
+    (ok : checked start n expected parents = true) : PrefixGood v expected (start+n) := by
+  intro j hj
+  by_cases h : j < start
+  · exact hp j h
+  have hm : j-start ∈ List.range n := List.mem_range.mpr (by omega)
+  have hz := List.all_eq_true.mp ok (j-start) hm
+  have e : expected (start+(j-start)) = taut ∨
+      entry (runBlock start expected parents n) (j-start) = expected (start+(j-start)) :=
+    of_decide_eq_true hz
+  have hj' : start+(j-start) = j := by omega
+  rw [hj'] at e
+  rcases e with ht | he
+  · rw [ht]
+    exact taut_sat _
+  · rw [← he]
+    exact entry_sat (block_good parents hp n) _
+
+end W126Blocks
