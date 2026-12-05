@@ -113,4 +113,48 @@ theorem oddCofaceCount {n m : ℕ} (M : Finset (Finset (Fin m)))
   have hpos := Finset.card_pos.mpr ⟨t, ht⟩
   omega
 
+/-- A nonempty odd support outside a prescribed ridge star retains at least
+`m - n - 1` top faces. At most one external vertex is lost when coning an
+initial odd face to witnesses that avoid the ridge. -/
+theorem oddCofaceCountAvoidingRidge {n m : ℕ} (M : Finset (Finset (Fin m)))
+    (hM : ∀ s ∈ M, s.card = n) (r : Finset (Fin m))
+    (hne : ((oddCofaces n M).filter (fun t => ¬ r ⊆ t)).Nonempty) :
+    m - n - 1 ≤ ((oddCofaces n M).filter (fun t => ¬ r ⊆ t)).card := by
+  classical
+  let good := (oddCofaces n M).filter (fun t => ¬ r ⊆ t)
+  obtain ⟨t, ht⟩ := hne
+  obtain ⟨htO, hrt⟩ := Finset.mem_filter.mp ht
+  obtain ⟨v, hvr, hvt⟩ := Finset.not_subset.mp hrt
+  have htc := (Finset.mem_filter.mp htO).2.1
+  let f (w : Fin m) := if h : w ∉ t then (oddNeighbor M hM htO w h).choose else t
+  have hf (w : Fin m) (hw : w ∉ t) :
+      f w ∈ oddCofaces n M ∧ w ∈ f w ∧ f w ⊆ insert w t := by
+    simpa only [f, dif_pos hw] using (oddNeighbor M hM htO w hw).choose_spec
+  let outside := (Finset.univ : Finset (Fin m)) \ t
+  have hvout : v ∈ outside := Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hvt⟩
+  have hcard : (outside.erase v).card ≤ (good.erase t).card := by
+    apply Finset.card_le_card_of_injOn f
+    · intro w hw
+      obtain ⟨hwv, hwout⟩ := Finset.mem_erase.mp hw
+      have hwt := (Finset.mem_sdiff.mp hwout).2
+      obtain ⟨h1, h2, h3⟩ := hf w hwt
+      apply Finset.mem_erase.mpr
+      refine ⟨fun h => hwt (h ▸ h2), Finset.mem_filter.mpr ⟨h1, ?_⟩⟩
+      intro hsub
+      exact hwv ((Finset.mem_insert.mp (h3 (hsub hvr))).resolve_right hvt).symm
+    · intro w hw x hx h
+      have hwt := (Finset.mem_sdiff.mp (Finset.mem_erase.mp hw).2).2
+      have hxt := (Finset.mem_sdiff.mp (Finset.mem_erase.mp hx).2).2
+      have hmem : w ∈ f x := h ▸ (hf w hwt).2.1
+      exact (Finset.mem_insert.mp ((hf x hxt).2.2 hmem)).resolve_right hwt
+  have hoc : outside.card = m - (n + 1) := by
+    change ((Finset.univ : Finset (Fin m)) \ t).card = _
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ,
+      Fintype.card_fin, htc]
+  have hgood : t ∈ good := ht
+  have hpos := Finset.card_pos.mpr ⟨t, hgood⟩
+  rw [Finset.card_erase_of_mem hvout, hoc, Finset.card_erase_of_mem hgood] at hcard
+  change m - n - 1 ≤ good.card
+  omega
+
 end W112
