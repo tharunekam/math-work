@@ -1,0 +1,106 @@
+{
+  "credited_prior_work": {
+    "author": "Mason Hargrave",
+    "title": "Unitary perfect numbers with nearly squarefree odd part",
+    "snapshot": 6,
+    "doi": "10.5281/zenodo.24734755",
+    "places": [
+      "paper \u00a72.2, definition of a configuration and Gap(K,g)",
+      "paper Theorem 8.3, proof of the case z=3, e=7, a>90",
+      "STATEMENT.md Theorem P7"
+    ],
+    "statement_sha256": "20c03cc2d179253a8928017a3ef4b8ef93940530fae56e672bbfdd6d7eb8cd05",
+    "paper_sha256": "00bd7380e869ecb12d4fb2d0842d71a3e7d56d2bd571bc550dbc490f74e7c870",
+    "prior_result": "Every finite configuration with repeated part 3^7 and abundancy below 2 has deficiency at least 2^-90. This is an independently reimplemented computer-assisted result. The classification alone would quantify only over unitary perfect numbers."
+  },
+  "assessed": "2026-12-05T10:16:00Z",
+  "status": "WITHHELD_PRIOR_WORK",
+  "worker": "w99",
+  "case": "six43with61",
+  "upstream_pr": null,
+  "central_intake_pr": null,
+  "submission_fork_branch": null,
+  "first_receipt": {
+    "run": 47496638836,
+    "job": 145604100580,
+    "artifact": 15926051048,
+    "zip_sha256": "d7e3cc76ab2313b8163815327282534e1278995edb5b11b82c1a5560cd33be43",
+    "worker_archive_commit": "6b9d77f1e2b0c7bce9cf5116e6c654d19f7783f0"
+  },
+  "clean_receipt": {
+    "run": 47501977292,
+    "job": 145629517501,
+    "condition": "Archive the actual result on completion; a successful independent verification does not change filing eligibility."
+  },
+  "corrected_prior_audit": "Supersedes the provisional filing-priority assessment for H1-H4; an exact-path priority check did not identify this earlier external result.",
+  "source_commit": "88547f5d88152f9dc20687aed1e3ab4b2f9a7799",
+  "prerequisite_blob": "98aad3e8f62e1a528f81897eb5a3d73e3f1cc451",
+  "shared_fixed_primes": [
+    5,
+    7,
+    11,
+    13,
+    19,
+    23,
+    31,
+    37,
+    43,
+    137,
+    547
+  ],
+  "sibling_constants": [
+    {
+      "child": "H1",
+      "extra_fixed": [
+        47
+      ],
+      "k": 28,
+      "K": 90405393,
+      "h": 3063771229365,
+      "numerator": 1644849654068548730880,
+      "denominator": 830944326158507896335
+    },
+    {
+      "child": "H2",
+      "extra_fixed": [
+        61
+      ],
+      "k": 25,
+      "K": 11354967,
+      "h": 31658969370105,
+      "numerator": 2124597469838542110720,
+      "denominator": 1078459657354659184605
+    },
+    {
+      "child": "H3",
+      "extra_fixed": [
+        103
+      ],
+      "k": 27,
+      "K": 45720567,
+      "h": 13276341993915,
+      "numerator": 3563840917148522250240,
+      "denominator": 1821005650943113049415
+    },
+    {
+      "child": "H4",
+      "extra_fixed": [],
+      "k": 24,
+      "K": 5770557,
+      "h": 1021257076455,
+      "numerator": 34267701126428098560,
+      "denominator": 17679666514010806305
+    }
+  ],
+  "derivation": [
+    "Write P=product q and S=product (q+1) over the residual Finset Q. The source exclusions and prime floor make the indicated fixed set F disjoint from Q. Thus F union Q consists of distinct odd primes coprime to 3.",
+    "For fixed C=2188 product_{p in F}(p+1) and N=2187 product_{p in F}p, the exact integer checks in sibling_constants give C=2^(k+1)*h, N=3*K*h.",
+    "The residual ledger S divides 2^a*K*P. Multiplying by C shows CS divides 2^(a+k+1)*N*P. Every odd prime demanded outside 3 occurs at most once and belongs to F union Q, and the demand on 3 is at most seven. This establishes the precise \u00a72.2 configuration without assuming the unitary perfect equation.",
+    "Its abundancy is rho=CS/(NP)=2*(2^k*S)/(3*K*P). The leaf inequalities imply 0 < 2-rho <= 2/(2^256+1) < 2^-90, contradicting the published general gap bound. All four exact relaxed child statements follow."
+  ],
+  "h1_only": {
+    "existing_receipt": 36645,
+    "submission_id": "bccd97847958dd9ee57586ea",
+    "order": "Track existing five-file signed submission. Preserve other files, including W72. Do not submit a duplicate. The public submission detail endpoint is GET-only. Queue outcomes are controlled by the upstream batch workflow. A desk SOLVED ELSEWHERE note is a separate prior-art report."
+  }
+}
