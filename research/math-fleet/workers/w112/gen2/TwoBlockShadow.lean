@@ -60,7 +60,8 @@ theorem shadow_bound {m r i : ℕ} (S : Family m)
         intro x hx
         rcases Finset.mem_insert.mp (contain hx) with eq | low
         · simpa only [eq] using bound
-        · have lt : x.val<a.val := Finset.mem_Iio.mp low
+        · have lt : x<a := Finset.mem_Iio.mp low
+          change x.val<a.val at lt
           omega
       rcases Finset.mem_union.mp h with h|h
       · obtain ⟨c,z⟩ := Finset.mem_powersetCard.mp h
@@ -168,7 +169,7 @@ theorem shadow_bound {m r i : ℕ} (S : Family m)
     have e : r-i=r+1-(i+1) := by omega
     rw [e,Nat.choose_symm (by omega)]
   rw [v₁,Nat.choose_symm hi] at formula
-  have pascal := Nat.choose_succ_succ r i
-  omega
+  have arithmetic (L H P Q : ℕ) (eq : L+P=2*H) (pascal : H=P+Q) : H+Q=L := by omega
+  exact (arithmetic _ _ _ _ formula (Nat.choose_succ_succ r i)).le.trans cap
 
 end W112.TwoBlockShadow
