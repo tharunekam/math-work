@@ -14,7 +14,8 @@ injective. This is the empty simplex endpoint of the cochain complex. -/
 theorem initial_dual_injective {X : Family m} (a : Fin m) (ha : {a}∈X) :
     Function.Injective (boundary (insert ∅ X) 0).dualMap := by
   intro l k eq
-  ext y
+  apply LinearMap.ext
+  intro y
   obtain ⟨c,rfl⟩ := augmentation_surjective a ha y
   exact DFunLike.congr_fun eq c
 
