@@ -77,7 +77,7 @@ def main():
         if mode=='Reference':
             ty='W40PackedBoard.Board'
             old='W40DisjointInitial.normalized' if first else mode+'Step'+str(step)+'.obj.val'
-            expr=f'W40TrieFastSweep.sweepFast {rv} W40PacketBoard.universe {old}'
+            expr=f'W40TrieFastSweep.sweepFast {rv} W40PacketBoard.activeMask {old}'
         else:
             power=int(mode[1:])
             ty='W40MaskTrie.Trie'

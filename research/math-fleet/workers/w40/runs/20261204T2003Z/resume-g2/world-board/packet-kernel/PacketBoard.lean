@@ -1,13 +1,14 @@
 import PhysicalFast
 
 namespace W40PacketBoard
-open W40MaskTrie W40PackedBoard
+open W40PackedBoard
+abbrev Trie := W40MaskTrie.Trie
 
 def room : Nat := 17329
-def universe : Nat := (1 <<< room)-1
+def activeMask : Nat := (1 <<< room)-1
 
 def physicalColumn (low : Nat) (power : Nat) (t : Trie) (k : Nat) : Nat :=
-  (W40MaskTrie.get t (k >>> power) >>> (room * (k &&& low))) &&& universe
+  (W40MaskTrie.get t (k >>> power) >>> (room * (k &&& low))) &&& activeMask
 
 def incoming (low power : Nat) (t : Trie) (l : Lit) (bits : Nat) : Trie :=
   if bits = 0 then t else
@@ -32,7 +33,7 @@ def row (power low : Nat) (t : Trie) (c : List Lit) : Trie :=
   let col := fun l => physicalColumn low power t (key (neg l))
   let put := incoming low power
   match c with
-  | [x] => put t x universe
+  | [x] => put t x activeMask
   | [x,y] => put (put t x (col y)) y (col x)
   | [x,y,z] =>
     let f := col x
