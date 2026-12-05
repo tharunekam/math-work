@@ -74,6 +74,8 @@ function negativeBand(maxF=16,deficitLimit=-1){
  return [...total.values()];
 }
 
+module.exports={bandTable,negativeBand};
+if(require.main===module){
 const counts=[8,4,32,10,126,42,544,152,2302,674];
 const all=new Map;
 const ordinary=bandTable(25,true);
@@ -101,4 +103,5 @@ for(const [n,k] of [[16,6],[17,6],[18,6],[19,6],[16,8],[17,8],[24,1]]){
   }
   if(compatible)throw Error('partial superlevel inverse');
   console.log(JSON.stringify({major:n,minor:k,candidates:sets.length,missedSubsets:missed,compatible}));
+}
 }
