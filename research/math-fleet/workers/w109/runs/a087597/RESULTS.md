@@ -33,9 +33,13 @@ The set of triangular output indices j≤J achievable by D(m) for an arbitrary d
 
 [Output-index counting proof](digit-language/OUTPUT_INDICES.md) · [Kernel-checked cover of all physical words at every length](digit-language/Enumerate.lean) · [Cover proof receipt](digit-language/physical-cover-receipt.json) · [Prescribed digits](prescribed-digits/RESULT.md) · [Multiplicity](prescribed-digits/MULTIPLICITY.md)
 
-For independently varying exponents, the targets T(2(10ʳ+10ˢ)) allow only finitely many exponent pairs 0<r<s≤Kr for each fixed K. For each fixed lower exponent r, only finitely many s can occur at all. Thus an infinite sequence of distinct exact exponent pairs would require both r→∞ and s/r→∞. The argument combines two applications of the p-adic Subspace Theorem with arithmetic exclusions on the resulting affine lines. The finiteness result is ineffective.
+For independently varying exponents, the targets T(2(10ʳ+10ˢ)) allow only finitely many exponent pairs 0<r<s≤Kr for each fixed K. For each fixed lower exponent r, only finitely many s can occur at all. Thus an infinite sequence of distinct exact exponent pairs would require both r→∞ and s/r→∞. The argument combines two applications of the p-adic Subspace Theorem with arithmetic exclusions on the resulting affine lines. If L is the input length, its excess w=L−2s must also tend to infinity, with w/s tending to zero. These asymptotic results are ineffective.
 
-[Finite two-spike ranges](independent/TWO_SPIKE_FINITE.md) · [Subspace argument](independent/TWO_SPIKE_SLOPES.md) · [Rational-offset analysis](independent/TWO_SPIKE_OFFSETS.md)
+[Finite two-spike ranges](independent/TWO_SPIKE_FINITE.md) · [Subspace argument](independent/TWO_SPIKE_SLOPES.md) · [Rational-offset analysis](independent/TWO_SPIKE_OFFSETS.md) · [Input-length restriction](independent/TWO_SPIKE_LENGTH.md) · [Independent review](peer-review/TWO_SPIKE_PROOF_REVIEW.md)
+
+The remaining two-spike regime was also tested directly. For r≥2, s>2r and w=L−2s≥2, the 42 physical signed digit paths eliminate 5,776,368 of the 5,832,000 residue triples (r,s,w) modulo 180. The conclusion covers unbounded exponents. Across 45,162 distinct targets in the explicit box 2≤r≤40, 2r<s≤1200 and 2≤w≤64, none of 119,498,652 path/length choices gave a triangular input. There were 123,164 exact arbitrary-precision square tests after necessary congruence filters.
+
+[Digit-path search and commands](two-spike-search/SEARCH.md) · [Exact search output](two-spike-search/exact-receipt.json) · [Residue-screen output](two-spike-search/periodic-receipt.json) · [Independent C++ bit-for-bit verification](two-spike-search/independent-period-receipt.json)
 
 ## The registered two-block reduction
 
@@ -43,10 +47,10 @@ Of the 3,043 reduced positive increment ratios smaller than one with denominator
 
 [Locally admissible cases and independent replay](discrepancy/LOCAL_ENDPOINTS.md) · [Repeated-block modular exclusions](discrepancy/RECURRENT_ENDPOINTS.md) · [Three-sample search](independent/WIDE.md)
 
-A second classification applies directly to the full equation D(T(n))=T(j). On a centered line v(2j+1)=u(2n+1), the decimal digits must form an accepted word of a finite graph. Across 1,003 reduced odd ratios 0<u/v<1 with v≤100, 993 complete line classifications gave 18 positive pairs in total. The line u/v=1/41 was subsequently excluded modulo 3, giving 994 classified lines with the same total. These bounds hold at all input sizes on the indicated lines. This classification and the H2 increment classification concern different equations.
+A second classification applies directly to the full equation D(T(n))=T(j). On a centered line v(2j+1)=u(2n+1), the decimal digits must form an accepted word of a finite graph. Across 1,003 reduced odd ratios 0<u/v<1 with v≤100, 993 complete line classifications gave 18 positive pairs in total. The line u/v=1/41 was subsequently excluded modulo 3, giving 994 classified lines with the same total. These bounds hold at all input sizes on the indicated lines. Conversely each of the nine remaining lines admits arbitrarily large physical words passing both triangular congruences for each fixed modulus. The candidate word may depend on the modulus. This classification and the H2 increment classification concern different equations.
 
-[Centered index lines](discrepancy/CENTERED_CYCLES.md) · [The additional 1/41 exclusion](discrepancy/CENTERED_MODULAR.md)
+[Centered index lines](discrepancy/CENTERED_CYCLES.md) · [The additional 1/41 exclusion](discrepancy/CENTERED_MODULAR.md) · [All-moduli witnesses](discrepancy/CENTERED_ALL_MODULI.md)
 
 ## Next mathematical obligation
 
-An actual unbounded collection of complete matches, or a valid full seed for the accepted reduction, is required for an upstream proof. Candidate constructions must satisfy the input square condition, both output and input decimal identities, and the middle digits simultaneously. The 63 locally admissible slopes and targets with varying exponent patterns remain viable directions. The proofs above allow a successor to skip the excluded classes and distinguish elementary or kernel-checked results from those using the Subspace Theorem.
+An actual unbounded collection of complete matches, or a valid full seed for the accepted reduction, is required for an upstream proof. Candidate constructions must satisfy the input square condition, both output and input decimal identities, and the middle digits simultaneously. The 63 locally admissible H2 slopes remain candidates. For the two-spike target, the unresolved range has r→∞, s/r→∞ and w→∞ with w/s→0. The displayed modular masks provide exact reproducible filters in this range. The proofs above allow a successor to skip the excluded classes and distinguish elementary or kernel-checked results from those using the Subspace Theorem.
