@@ -22,7 +22,10 @@ theorem dominance_of_repair_comparison (W : Matrix (Fin n) (Fin n) ℝ)
     (guard : Fin n → Bool → Bool → Bool → Bool → ℝ) (i : Fin n)
     (h : realRowCost W guard i (keep (Off i)) < realRowCost W guard i (repair (Off i))) :
     (∑ j ∈ Finset.univ.erase i, W i j) < W i i := by
-  simpa [realRowCost, keep, repair, Off, Finset.sum_coe_sort] using h
+  change guard i false false true true + (0 + ∑ j : Off i, W i j) <
+    guard i false false true true + (W i i + ∑ _ : Off i, (0 : ℝ)) at h
+  simp only [Finset.sum_const_zero, zero_add, add_zero, add_lt_add_iff_left] at h
+  exact (Finset.sum_coe_sort (Finset.univ.erase i) (W i)) ▸ h
 
 /-- Strict global isolation of the all-keep hitter implies row dominance in
 every row: repairing just that row supplies a feasible unsafe competitor. -/

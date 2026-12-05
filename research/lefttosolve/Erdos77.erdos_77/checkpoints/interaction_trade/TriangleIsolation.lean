@@ -34,6 +34,7 @@ theorem isolate_safe_minimum
   have positive (i : Fin old) (j : Fin new) : 0 < w i j := by
     have h : 0 < cost (i, j) := by
       by_cases mem : (i, j) ∈ H <;> simp [cost, mem]
+    change (0 : ℝ) < (cost (i, j) : ℝ)
     exact_mod_cast h
   refine ⟨H, w, sub, hitsH, ?_, positive,
     Erdos77TwoRow.complete_paint_represents_costs old new kept color triangleFree w positive, ?_⟩
