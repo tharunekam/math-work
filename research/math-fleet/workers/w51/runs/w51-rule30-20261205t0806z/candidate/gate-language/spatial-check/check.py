@@ -94,6 +94,8 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     targets=[]
     if 'seven-history' in groups:
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
+        if seven & {'W51DriverExtension','W51CommonDriverWitness'}:
+            targets.append('W51CommonDriverWitness')
         if seven & {'W51ShieldWitnessPhysical','W51FiniteWaveWitness'}:
             targets.append('W51FiniteWaveWitness')
         if 'W51ShieldArithmetic' in seven:
@@ -122,7 +124,7 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
                 targets.append('W51ThreeResult' if (base.parent/'seven-history'/'W51ThreeResult.lean').is_file() else 'W51ThreeCalibration')
         elif seven & {'W51EasternSynchronization','W51NineWitness'}:
             targets.append('W51NineWitness')
-        elif any(n not in {'W51CausalLift','W51CausalDiamond','W51BlackTripleObservation','W51BlackWave','W51WaveHorizon','W51WavePeriod','W51WaveSharp','W51WaveSharpResult','W51FiniteWaveWitness'} and not n.startswith(('W51Coverage','W51Memory','W51Diamond','W51Shield')) for n in seven):
+        elif any(n not in {'W51CausalLift','W51CausalDiamond','W51BlackTripleObservation','W51BlackWave','W51WaveHorizon','W51WavePeriod','W51WaveSharp','W51WaveSharpResult','W51FiniteWaveWitness','W51DriverExtension','W51CommonDriverWitness'} and not n.startswith(('W51Coverage','W51Memory','W51Diamond','W51Shield')) for n in seven):
             targets.append('W51SevenCatalogue')
     if 'dense-periods' in groups:
         dense={Path(p).stem for p in changed if '/candidate/dense-periods/' in p and p.endswith('.lean')}
@@ -234,4 +236,12 @@ if 'W51WavePeriod' in seen:
         print(replay.stderr.decode(),file=sys.stderr)
         raise SystemExit(replay.returncode)
     (out/'black-wave.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
+if 'W51CommonDriverWitness' in seen:
+    location=base.parent/'seven-history'
+    replay=subprocess.run([sys.executable,location/'check_driver.py','--verify',location],capture_output=True)
+    (out/'common-driver.stderr').write_bytes(replay.stderr)
+    if replay.returncode:
+        print(replay.stderr.decode(),file=sys.stderr)
+        raise SystemExit(replay.returncode)
+    (out/'common-driver.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
 raise SystemExit(0 if receipt['passed'] else 1)
