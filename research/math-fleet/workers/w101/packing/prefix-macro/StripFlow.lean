@@ -138,4 +138,48 @@ private theorem strip_suffixes {ι : Type*} (K : Finset ι) (lo hi : ι → ℕ)
     obtain ⟨m, p⟩ := ih (H - hi j) (by omega) (hi j) rfl ⟨j, hjK, rfl⟩
     exact ⟨m + 1, by simpa only [hlo] using StripPath.step hjK p⟩
 
+/-- If every horizontal cut meets `r` tiles and every bottom-to-top chain
+contains `r` tiles, the strip contains exactly `r ^ 2` tiles. Distinct
+indices may have the same endpoints. -/
+theorem strip_card_of_equal_paths {ι : Type*} (K : Finset ι) (lo hi : ι → ℕ) (H r : ℕ)
+    (hbounds : ∀ i ∈ K, lo i < hi i ∧ hi i ≤ H)
+    (hcut : ∀ t < H, (K.filter fun i => lo i ≤ t ∧ t < hi i).card = r)
+    (hchain : ∀ m, StripPath K lo hi 0 H m → m = r) : K.card = r ^ 2 := by
+  classical
+  by_cases hz : H = 0
+  · subst H
+    have hempty : K = ∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro i hiK
+      obtain ⟨hlt, hle⟩ := hbounds i hiK
+      omega
+    have hr := hchain 0 (.stop 0)
+    simp [hempty, ← hr]
+  have balance (v : ℕ) (hv : 0 < v) (hvH : v < H) :
+      (∃ i ∈ K, hi i = v) ↔ (∃ i ∈ K, lo i = v) :=
+    endpoint_exists_iff K lo hi v (strip_endpoint_balance K lo hi H r hbounds hcut v hv hvH)
+  let rank (v : ℕ) : ℕ :=
+    if v = H then r else if v = 0 then 0
+    else if h : ∃ m, StripPath K lo hi 0 v m then h.choose else 0
+  have rank_path (v : ℕ) (reach : ∃ m, StripPath K lo hi 0 v m) :
+      StripPath K lo hi 0 v (rank v) := by
+    by_cases htop : v = H
+    · subst v
+      obtain ⟨m, p⟩ := reach
+      have hm := hchain m p
+      simpa only [rank, if_pos rfl, ← hm] using p
+    by_cases hzero : v = 0
+    · subst v
+      simpa [rank, Ne.symm hz] using (StripPath.stop (K := K) (lo := lo) (hi := hi) 0)
+    · simpa [rank, htop, hzero, reach] using reach.choose_spec
+  apply strip_card_of_rank K lo hi H r hbounds hcut rank (by simp [rank, Ne.symm hz]) (by simp [rank])
+  intro i hiK
+  obtain ⟨m, p⟩ := strip_prefixes K lo hi H hbounds balance (lo i) ⟨i, hiK, rfl⟩
+  obtain ⟨n, q⟩ := strip_suffixes K lo hi H hbounds balance (hi i) ⟨i, hiK, rfl⟩
+  have extend := (rank_path (lo i) ⟨m, p⟩).append (StripPath.single hiK)
+  have chosen := rank_path (hi i) ⟨_, extend⟩
+  have h₁ := hchain _ (extend.append q)
+  have h₂ := hchain _ (chosen.append q)
+  exact Nat.add_right_cancel (h₂.trans h₁.symm)
+
 end OblongPacking
