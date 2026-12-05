@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-second-distance-core.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/RankOneCrossing.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SecondDistanceCharge.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SecondDistanceCore.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SecondDistanceReduction.lean
@@ -75,7 +76,7 @@ jobs:
           lean -o OMAReductions/R_erdos_132_R2_H1_R1.olean OMAReductions/R_erdos_132_R2_H1_R1.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in incidence/SecondDistanceCharge incidence/SecondDistanceCore incidence/SecondDistanceReduction; do
+          for module in vesztergombi/RankOneCrossing incidence/SecondDistanceCharge incidence/SecondDistanceCore incidence/SecondDistanceReduction; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
