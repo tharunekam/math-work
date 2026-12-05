@@ -1,0 +1,35 @@
+{
+  "description": "Independent exhaustion of the unrestricted 137-column base, without the q=3 or q=5 fiber deletions of the primary 505-prime proof. The existing 51 global and conditioned q=11 deletions apply as verified by verify-505.py. All 24,576 deterministic parity-admissible sample points per parity were used. Both reconstructed matrices agree byte for byte with the original native inputs.",
+  "exact_invocations": [
+    "python direct-505.py --parity 0 --output /tmp/a154258-505-direct",
+    "python direct-505.py --parity 1 --output /tmp/a154258-505-direct"
+  ],
+  "results": [
+    {
+      "parity": 0,
+      "matrix_sha256": "f545080fe416a429cf7ef51518417120f169f2e3fd2144183fa4e0ea5b9efc8c",
+      "checker_stdout": {
+        "samples": 24576,
+        "core": 137,
+        "feasible": false,
+        "nodes": 11807,
+        "cuts": 10562,
+        "max_depth": 6
+      },
+      "exit_code": 0
+    },
+    {
+      "parity": 1,
+      "matrix_sha256": "0d4566489623fdb50dc3a330907b0c02de718010d24d0060b4d712742ef92860",
+      "checker_stdout": {
+        "samples": 24576,
+        "core": 137,
+        "feasible": false,
+        "nodes": 11322,
+        "cuts": 10082,
+        "max_depth": 5
+      },
+      "exit_code": 0
+    }
+  ]
+}
