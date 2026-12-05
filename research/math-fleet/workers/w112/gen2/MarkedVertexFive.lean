@@ -40,6 +40,8 @@ theorem five_at_vertex {m p : ℕ} {X : Family m} (v : Fin m) (hp : 2≤p)
   have triple : C.card=3 := by omega
   have rest : (L\C).card≤1 := by
     rw [Finset.card_sdiff_of_subset (Finset.filter_subset _ _ : C⊆L)]
+    change L.card-C.card≤1
+    rw [triple]
     omega
   have alternative (i : Face m) (ic : i∈C) :
       ∃ U : Face m,U.card=p ∧ i⊆U ∧ ∃ d∈L\C,d⊆U := by
