@@ -26,7 +26,10 @@ MODULES = [
     "finite/IndependentPaletteDeficit",
     "finite/PopularCenterBudget",
     "incidence/PopularCircumcenters",
-    "incidence/PopularSpecialization"
+    "incidence/PopularSpecialization",
+    "finite/PrimitiveGramGaps",
+    "finite/FiveGramSpecialization",
+    "incidence/FrequentDistanceWitness"
 ]
 
 

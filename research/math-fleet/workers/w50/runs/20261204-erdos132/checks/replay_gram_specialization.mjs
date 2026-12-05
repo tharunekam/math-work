@@ -42,12 +42,38 @@ function quadruples(points,triangular) {
   }
   return {quadruples:count,primitive_difference_gcd:divisors,residue_checks:checks,uniform_residue_occurrences:residueClasses};
 }
+function fiveMinor([a,b,c,d,ab,ac,ad,bc,bd,cd]) {
+  const u=a+b-ab, v=a+d-ad, w=b+d-bd, x=c+a-ac, y=c+b-bc, z=c+d-cd;
+  return 2*a*(2*b*z-w*y)-u*(u*z-w*x)+v*(u*y-2*b*x);
+}
+function quintuples(triangular) {
+  const points=Array.from({length:25},(_,i)=>[i%5,Math.floor(i/5)]);
+  let count=0,moduli=0,uniform=0;
+  for(let i=0;i<25;i++) for(let j=i+1;j<25;j++) for(let k=j+1;k<25;k++)
+  for(let l=k+1;l<25;l++) for(let m=l+1;m<25;m++) {
+    const ds=lengths([points[i],points[j],points[k],points[l],points[m]],triangular);
+    assert.equal(fiveMinor(ds),0);
+    const divisor=ds.reduce(gcd);
+    const primitive=ds.map(x=>x/divisor);
+    assert.equal(primitive.map(x=>x-primitive[0]).reduce(gcd),1);
+    for(let mod=2;mod<=24;mod++) {
+      const a=ds[0]%mod;
+      if(ds.every(d=>d%mod===a)) {
+        uniform++;
+        assert.equal(a**3%mod,0);
+      }
+      moduli++;
+    }
+    count++;
+  }
+  return {quintuples:count,checks:moduli,uniform_residues:uniform};
+}
 function subsets(triangular) {
   const points=Array.from({length:16},(_,i)=>[i%4,Math.floor(i/4)]);
   const edges=[];
   for(let i=0;i<16;i++) for(let j=i+1;j<16;j++)
     edges.push([2**i+2**j,lengths([points[i],points[j]],triangular)[0]]);
-  let applicable=0,nonempty=0,twoPopular=0,subsets=0;
+  let applicable=0,nonempty=0,twoPopular=0,subsets=0,oddApplicable=0,oddNonempty=0,oddMixedModFour=0;
   for(let mask=1;mask<65536;mask++) {
     const n=mask.toString(2).split('1').length-1;
     const freq=new Map();
@@ -56,6 +82,13 @@ function subsets(triangular) {
     const rare=freq.size-popular.length;
     const common=popular.length?popular.reduce(gcd):1;
     const primitive=popular.map(d=>d/common);
+    if(primitive.every(d=>d%2===1)){
+      oddApplicable++;
+      if(popular.length) oddNonempty++;
+      if(primitive.some(d=>d%4!==primitive[0]%4)) oddMixedModFour++;
+      assert(n<=8*rare+4);
+      assert(8*(n*(n-1)/2-n*rare)<=3*n*n);
+    }
     if(primitive.length===0 || primitive.every(d=>d%4===primitive[0]%4 && d%2===1)) {
       applicable++;
       if(popular.length) nonempty++;
@@ -65,7 +98,7 @@ function subsets(triangular) {
     }
     subsets++;
   }
-  return {nonempty_subsets:subsets,applicable,nonempty_popular:nonempty,at_least_two_popular:twoPopular};
+  return {nonempty_subsets:subsets,oddApplicable,oddNonempty,oddMixedModFour,applicable,nonempty_popular:nonempty,at_least_two_popular:twoPopular};
 }
 const grid=Array.from({length:49},(_,i)=>[i%7,Math.floor(i/7)]);
 const sharp=lengths([[0,0],[1,0],[-1,1],[0,-1]],true);
@@ -78,4 +111,5 @@ for(const base of [1,3]) for(let mask=0;mask<64;mask++) {
 }
 console.log(JSON.stringify({odd_residue_patterns:oddTests,sharp_mod_two_counterexample:sharp,
   square_lattice:quadruples(grid,false),triangular_lattice:quadruples(grid,true),
+  square_quintuples:quintuples(false),triangular_quintuples:quintuples(true),
   square_subsets:subsets(false),triangular_subsets:subsets(true)},null,2));
