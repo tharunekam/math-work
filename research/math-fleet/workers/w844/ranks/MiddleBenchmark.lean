@@ -49,7 +49,7 @@ theorem advance (A S n : ℕ) (before delta after : ℤ) (h : At A before)
     (by decide) (by decide) sorted (by decide) hS n A
   have eqStep : state 28006150079 3036 410 54 (A+n*S) =
       state 28006150079 3036 410 54 A + W844MiddleExact.runExact 28006150079 3036 410 54 S n A := by
-    simpa only [Int.ModEq, Int.emod_zero] using hstep
+    exact Int.modEq_zero_iff.mp hstep
   exact eqStep.trans (by rw [← runL_eq, he, h, hadd])
 theorem at20480 : At 20480 (-131151913) := advance 0 4096 5 0 (-131151913) (-131151913) beginState
 theorem at28672 : At 28672 (-175119363) := advance 20480 4096 2 (-131151913) (-43967450) (-175119363) at20480

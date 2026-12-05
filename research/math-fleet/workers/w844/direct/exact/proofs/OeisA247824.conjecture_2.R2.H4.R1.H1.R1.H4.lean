@@ -4892,7 +4892,7 @@ theorem midAdvance {A : ℕ} (S n : ℕ) {before after : ℤ} (delta : ℤ) (h :
     (by decide) (by decide) sorted31110 (by decide) hS n A
   have eqStep : state 30110134441897 31110 2343 175 (A+n*S) =
       state 30110134441897 31110 2343 175 A + W844MiddleExact.runExact 30110134441897 31110 2343 175 S n A := by
-    simpa only [Int.ModEq, Int.emod_zero] using hstep
+    exact Int.modEq_zero_iff.mp hstep
   exact eqStep.trans (by rw [← runL_eq, he, h, hadd])
 theorem m65536 : At 65536 (-13215863660) := midAdvance 32768 2 (-13215863660) beginState
 theorem m131072 : At 131072 (-25340457513) := midAdvance 32768 2 (-12124593853) m65536
@@ -5020,11 +5020,10 @@ theorem exactMiddle : H2Finish.mid 30110134441897 31110 2343 = (-1412023782326 :
   have h := finish (x := 30110134441897) (y := 31110) (Re := 2343) (s := 175) (d := 15) (A := 483917824) (M := 0)
     (by decide) (by decide) (by decide) (fun n hn => by nlinarith) (by decide) (by decide)
   have h' : H2Finish.mid 30110134441897 31110 2343 = state 30110134441897 31110 2343 175 483917824 := by
-    simpa only [Int.ModEq, Int.emod_zero] using h
+    exact Int.modEq_zero_iff.mp h
   exact h'.trans m483917824
 theorem middle : H2Finish.mid 30110134441897 31110 2343 % 70368744177663 = 68956720395337 := by
-  rw [exactMiddle]
-  decide
+  rw [exactMiddle] <;> decide
 end W844Large4
 end
 section
@@ -5639,7 +5638,7 @@ theorem midAdvance {A : ℕ} (S n : ℕ) {before after : ℤ} (delta : ℤ) (h :
     (by decide) (by decide) sorted22301 (by decide) hS n A
   have eqStep : state 11092009835083 22301 1825 148 (A+n*S) =
       state 11092009835083 22301 1825 148 A + W844MiddleExact.runExact 11092009835083 22301 1825 148 S n A := by
-    simpa only [Int.ModEq, Int.emod_zero] using hstep
+    exact Int.modEq_zero_iff.mp hstep
   exact eqStep.trans (by rw [← runL_eq, he, h, hadd])
 theorem m16384 : At 16384 (-2176737851) := midAdvance 16384 1 (-2176737851) beginState
 theorem m32768 : At 32768 (-4174316295) := midAdvance 16384 1 (-1997578444) m16384
@@ -6001,11 +6000,10 @@ theorem exactMiddle : H2Finish.mid 11092009835083 22301 1825 = (-528492510809 : 
   have h := finish (x := 11092009835083) (y := 22301) (Re := 1825) (s := 148) (d := 15) (A := 248774656) (M := 0)
     (by decide) (by decide) (by decide) (fun n hn => by nlinarith) (by decide) (by decide)
   have h' : H2Finish.mid 11092009835083 22301 1825 = state 11092009835083 22301 1825 148 248774656 := by
-    simpa only [Int.ModEq, Int.emod_zero] using h
+    exact Int.modEq_zero_iff.mp h
   exact h'.trans m248774656
 theorem middle : H2Finish.mid 11092009835083 22301 1825 % 70368744177663 = 69840251666854 := by
-  rw [exactMiddle]
-  decide
+  rw [exactMiddle] <;> decide
 end W844Large3
 end
 section
@@ -6337,7 +6335,7 @@ theorem midAdvance {A : ℕ} (S n : ℕ) {before after : ℤ} (delta : ℤ) (h :
     (by decide) (by decide) sorted (by decide) hS n A
   have eqStep : state 28006150079 3036 410 54 (A+n*S) =
       state 28006150079 3036 410 54 A + W844MiddleExact.runExact 28006150079 3036 410 54 S n A := by
-    simpa only [Int.ModEq, Int.emod_zero] using hstep
+    exact Int.modEq_zero_iff.mp hstep
   exact eqStep.trans (by rw [← runL_eq, he, h, hadd])
 theorem m20480 : At 20480 (-131151913) := midAdvance 4096 5 (-131151913) beginState
 theorem m28672 : At 28672 (-175119363) := midAdvance 4096 2 (-43967450) m20480
@@ -6363,11 +6361,10 @@ theorem exactMiddle : mid 28006150079 3036 410 = (-1337967998 : ℤ) := by
   have h := finish (x := 28006150079) (y := 3036) (Re := 410) (s := 54) (d := 15) (A := 4620288) (M := 0)
     (by decide) (by decide) (by decide) (fun n hn => by nlinarith) (by decide) (by decide)
   have h' : mid 28006150079 3036 410 = state 28006150079 3036 410 54 4620288 := by
-    simpa only [Int.ModEq, Int.emod_zero] using h
+    exact Int.modEq_zero_iff.mp h
   exact h'.trans m4620288
 theorem middle : mid 28006150079 3036 410 % 70368744177663 = 70367406209665 := by
-  rw [exactMiddle]
-  decide
+  rw [exactMiddle] <;> decide
 theorem spec_res : Spec (3036+1) 3036 28006150079 % 70368744177663 = 70366735794581 := by
   have hs := (((((inner_2.add inner_3).add inner_5).add inner_7).add inner_11).add inner_13)
   have hsm : (∑ r ∈ (range 17).filter Nat.Prime, H2Lmo.Inner r (3036+1) 3036 28006150079) ≡ (-559251081 : ℤ) [ZMOD 70368744177663] :=
@@ -6624,7 +6621,7 @@ theorem midAdvance {A : ℕ} (S n : ℕ) {before after : ℤ} (delta : ℤ) (h :
     (by decide) (by decide) sorted (by decide) hS n A
   have eqStep : state 204778727327 5894 673 75 (A+n*S) =
       state 204778727327 5894 673 75 A + W844MiddleExact.runExact 204778727327 5894 673 75 S n A := by
-    simpa only [Int.ModEq, Int.emod_zero] using hstep
+    exact Int.modEq_zero_iff.mp hstep
   exact eqStep.trans (by rw [← runL_eq, he, h, hadd])
 theorem m36864 : At 36864 (-626993595) := midAdvance 4096 9 (-626993595) beginState
 theorem m40960 : At 40960 (-690267531) := midAdvance 4096 1 (-63273936) m36864
@@ -6674,11 +6671,10 @@ theorem exactMiddle : mid 204778727327 5894 673 = (-10007207743 : ℤ) := by
   have h := finish (x := 204778727327) (y := 5894) (Re := 673) (s := 75) (d := 15) (A := 17432576) (M := 0)
     (by decide) (by decide) (by decide) (fun n hn => by nlinarith) (by decide) (by decide)
   have h' : mid 204778727327 5894 673 = state 204778727327 5894 673 75 17432576 := by
-    simpa only [Int.ModEq, Int.emod_zero] using h
+    exact Int.modEq_zero_iff.mp h
   exact h'.trans m17432576
 theorem middle : mid 204778727327 5894 673 % 70368744177663 = 70358736969920 := by
-  rw [exactMiddle]
-  decide
+  rw [exactMiddle] <;> decide
 theorem spec_res : Spec (5894+1) 5894 204778727327 % 70368744177663 = 70355250131674 := by
   have hs := (((((inner_2.add inner_3).add inner_5).add inner_7).add inner_11).add inner_13)
   have hsm : (∑ r ∈ (range 17).filter Nat.Prime, H2Lmo.Inner r (5894+1) 5894 204778727327) ≡ (-2719108823 : ℤ) [ZMOD 70368744177663] :=
@@ -6972,7 +6968,7 @@ theorem midAdvance {A : ℕ} (S n : ℕ) {before after : ℤ} (delta : ℤ) (h :
     (by decide) (by decide) sorted (by decide) hS n A
   have eqStep : state 555157672301 8218 864 89 (A+n*S) =
       state 555157672301 8218 864 89 A + W844MiddleExact.runExact 555157672301 8218 864 89 S n A := by
-    simpa only [Int.ModEq, Int.emod_zero] using hstep
+    exact Int.modEq_zero_iff.mp hstep
   exact eqStep.trans (by rw [← runL_eq, he, h, hadd])
 theorem m49152 : At 49152 (-1352486412) := midAdvance 4096 12 (-1352486412) beginState
 theorem m53248 : At 53248 (-1457302476) := midAdvance 4096 1 (-104816064) m49152
@@ -7043,11 +7039,10 @@ theorem exactMiddle : mid 555157672301 8218 864 = (-27012575589 : ℤ) := by
   have h := finish (x := 555157672301) (y := 8218) (Re := 864) (s := 89) (d := 15) (A := 33816576) (M := 0)
     (by decide) (by decide) (by decide) (fun n hn => by nlinarith) (by decide) (by decide)
   have h' : mid 555157672301 8218 864 = state 555157672301 8218 864 89 33816576 := by
-    simpa only [Int.ModEq, Int.emod_zero] using h
+    exact Int.modEq_zero_iff.mp h
   exact h'.trans m33816576
 theorem middle : mid 555157672301 8218 864 % 70368744177663 = 70341731602074 := by
-  rw [exactMiddle]
-  decide
+  rw [exactMiddle] <;> decide
 theorem spec_res : Spec (8218+1) 8218 555157672301 % 70368744177663 = 70335463136974 := by
   have hs := (((((inner_2.add inner_3).add inner_5).add inner_7).add inner_11).add inner_13)
   have hsm : (∑ r ∈ (range 17).filter Nat.Prime, H2Lmo.Inner r (8218+1) 8218 555157672301) ≡ (-4275681655 : ℤ) [ZMOD 70368744177663] :=

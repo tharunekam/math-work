@@ -26,12 +26,11 @@ function exactAlternative(source,generic,benchmark) {
   have h := finish (x := ${x}) (y := ${y}) (Re := ${re}) (s := ${sl}) (d := 15) (A := ${last}) (M := 0)
     (by decide) (by decide) (by decide) (fun n hn => by nlinarith) (by decide) (by decide)
   have h' : ${name} ${x} ${y} ${re} = state ${x} ${y} ${re} ${sl} ${last} := by
-    simpa only [Int.ModEq, Int.emod_zero] using h
+    exact Int.modEq_zero_iff.mp h
   exact h'.trans m${last}
 
 theorem middle : ${name} ${x} ${y} ${re} % ${B} = ${(end%B+B)%B} := by
-  rw [exactMiddle]
-  decide
+  rw [exactMiddle] <;> decide
 `;
     return 'namespace '+ns+'\n'+masks+v;
   });return result;
