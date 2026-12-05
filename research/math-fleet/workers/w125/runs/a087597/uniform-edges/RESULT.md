@@ -56,6 +56,10 @@ Since \(9\mid d\), \(d_j=(d/3)R\) is divisible by 3. In fact \(v_3(d_j)=1+v_3(w)
 
 For jump 4 each component of the possible-digit graph has at most three vertices. The only three-vertex components are \(0,4,8\) and \(1,5,9\). A strict walk must visit at least two digits, and the two-digit case has already been excluded. This proves the alphabet assertion.
 
+## Lean verification
+
+[UniformResidues.lean](UniformResidues.lean) proves the directed table from the two cleared integer endpoint equations, the even-width assertion, two-periodicity for jumps at least five, and the jump-four alphabet classification. [AlternatingDenominator.lean](AlternatingDenominator.lean) proves that any integers satisfying \(99u=(s+10t)v^2\) for distinct decimal digits \(s,t\) have both \(11\mid u\) and \(11\mid v\). Both modules passed Lean 4.33.1 with warnings treated as errors. The [native receipt](native-verification.json) records source and object hashes, commands, exit status, and the complete axiom output for all six public lemmas. The word-reading and rational endpoint specialization above is a mathematical proof.
+
 ## Finite replay
 
 Run `node replay.mjs` in this directory. The [independent regression](replay.mjs) uses exact integer arithmetic for 32,865 reduced-rational endpoint cases, checks every one of the 18 unit-slope and seed classes modulo 9, and enumerates all 15,318 pointed constant-jump decimal walks of widths 1 through 12 with their cyclic closing edge. The proof above covers every width.
