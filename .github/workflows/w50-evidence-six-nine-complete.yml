@@ -19,6 +19,7 @@ jobs:
     outputs:
       geometry: ${{ steps.inputs.outputs.geometry }}
       joins: ${{ steps.inputs.outputs.joins }}
+      numeric: ${{ steps.inputs.outputs.numeric }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -44,14 +45,22 @@ jobs:
           python - "$CERTIFICATES/projection-matrix-release.json" <<'PYRUN'
           import json,os,subprocess,sys
           release=json.load(open(sys.argv[1]))
-          for name in ('geometry','joins','canary'):
+          for name in ['geometry','joins','canary']+(['numeric'] if 'numeric' in release else []):
               row=release[name]
               meta=json.loads(subprocess.check_output(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{row['run']}"]))
               assert meta['head_sha']==row['head'] and meta['conclusion']=='success' and meta['event']=='push'
               assert meta['workflow_id']==row['workflow_id'] and meta['head_branch']==release['branch']
               with open(os.environ['GITHUB_OUTPUT'],'a') as f:print(f"{name}={row['run']}",file=f)
           PYRUN
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: steps.inputs.outputs.numeric != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.inputs.outputs.numeric }}
+          name: w50-arithmetic-support
+          path: support
       - name: Build the checked common kernel objects and reconstruct the row selection certificate
+        if: steps.inputs.outputs.numeric == ''
         shell: bash
         run: |
           set -euo pipefail
@@ -120,15 +129,27 @@ jobs:
         with:
           name: w50-projection-support
           path: support
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.support.outputs.numeric != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.support.outputs.numeric }}
+          name: w50-arithmetic-range-${{ matrix.index }}
+          path: numbers
       - name: Certify every root in the assigned weighted range
         shell: bash
         env:
           INDEX: ${{ matrix.index }}
+          NUMERIC: ${{ needs.support.outputs.numeric }}
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           git rev-parse HEAD
-          python "$CERTIFICATES/run_projected_root.py" range --prepared support --cover support/root-projected-sets.tsv.xz --range-index "$INDEX" --shards 96
+          if [[ -n "$NUMERIC" ]]; then
+            python "$CERTIFICATES/run_numeric_projection.py" bind range --support support --packet numbers --cover support/root-projected-sets.tsv.xz --range-index "$INDEX" --shards 96
+          else
+            python "$CERTIFICATES/run_projected_root.py" range --prepared support --cover support/root-projected-sets.tsv.xz --range-index "$INDEX" --shards 96
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-projection-range-${{ matrix.index }}

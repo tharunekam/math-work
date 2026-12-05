@@ -43,6 +43,7 @@ def explicit_first(rows, slots, groups):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('root',type=int);p.add_argument('input',type=Path);p.add_argument('output',type=Path)
+    p.add_argument('--shared-pages',action='store_true',help='reuse common canonical group data across all numerical roots')
     args=p.parse_args();r=args.root;stem=f'ProjectionR{r}'
     dest=args.output;dest.mkdir(parents=True,exist_ok=True)
     src=args.input
@@ -57,8 +58,14 @@ def main():
     lines=['module','public import ProjectionGroup','public section',f'namespace {lns}',
            'open Erdos132.Coverage.ProjectionCell Erdos132.Coverage.ProjectionGroup',
            'set_option maxRecDepth 16384','set_option exponentiation.threshold 4096']
-    for g in used:
-        lines.extend(s for s in emit_group(*groups[g],g) if s.startswith('@[expose] def'))
+    if args.shared_pages:
+        dependencies = [f'public import ProjectionDataPage{p}' for p in sorted({homes[g] for g in used})]
+        lines[1:1] = dependencies
+        for g in used:
+            lines.append(f'abbrev g{g} := Erdos132.Coverage.ProjectionData.P{homes[g]}.g{g}')
+    else:
+        for g in used:
+            lines.extend(s for s in emit_group(*groups[g],g) if s.startswith('@[expose] def'))
     lines+=['class Cert : Prop where']+[f'  good{g} : good g{g}=true' for g in used]+[f'end {lns}']
     (dest/(mod+'.lean')).write_text('\n'.join(lines)+'\n')
     slots = {}
@@ -76,19 +83,34 @@ def main():
         if 'Rows' in name:
             body = explicit_first(body, slots, groups)
         (dest/(name+'.lean')).write_text(body)
+    parent_match = re.search(r'Slot (?:true|false) (\d+)', '\n'.join((dest/(m+'.lean')).read_text() for m in names if 'Masks' in m))
+    if parent_match is None:
+        raise ValueError('missing concrete six-site parent')
+    parent = parent_match.group(1)
+    num = f'ProjectionNumeric{r}'
+    nns = f'Erdos132.Coverage.ProjectionNumeric.R{r}'
+    numerical = ['module', f'public import {stem}Data', f'import {stem}', 'public section', f'namespace {nns}',
+            f'open {lns}', 'open Erdos132.Coverage.ProjectionCovered Erdos132.Coverage.ProjectionCell Erdos132.Coverage.TriangleJoin',
+            'variable [hc : Cert]', 'include hc',
+            f'theorem singles (y : Profile) : y∈{rootns}.profiles ∨ Forbidden (graph (extensions false {parent} 0 y.val 0)) :=',
+            f'  {rootns}.singles y',
+            f'theorem pairs (x y : Profile) (c : Fin 4) (hx : x∈{rootns}.profiles) (hy : y∈{rootns}.profiles) :',
+            f'    ⟨y,c⟩∈{rootns}.adjacency x ∨ Forbidden (graph (extensions true {parent} x.val y.val c)) :=',
+            f'  {rootns}.pairs x y c hx hy', f'end {nns}', f'#print axioms {nns}.singles', f'#print axioms {nns}.pairs']
+    (dest/(num+'.lean')).write_text('\n'.join(numerical)+'\n')
     full=f'ProjectionLightDischarge{r}'
-    lines=['module',f'public import {stem}']+[f'public import ProjectionPage{p}' for p in sorted({homes[g] for g in used})]
+    lines=['module',f'public import {num}']+[f'public import ProjectionPage{p}' for p in sorted({homes[g] for g in used})]
     lines += ['public section',f'namespace {lns}',f'def verified : Cert :=',
               '  ⟨'+', '.join(f'Erdos132.Coverage.ProjectionPages.P{homes[g]}.good{g}' for g in used)+'⟩',
               f'end {lns}',f'#print axioms {lns}.verified']
     (dest/(full+'.lean')).write_text('\n'.join(lines)+'\n')
-    (dest/(stem+'.order')).write_text('\n'.join([mod]+names)+'\n')
+    (dest/(stem+'.order')).write_text('\n'.join([mod]+names+[num])+'\n')
     canonical = src / f'ProjectionComplete{r}.lean'
     if canonical.is_file():
-        bound = canonical.read_text().replace(f'import {stem}', f'public import {mod}\nimport {full}')
+        bound = canonical.read_text().replace(f'import {stem}', f'import {full}')
         bound = bound.replace(f'Erdos132.Coverage.ProjectionComplete.R{r}',f'Erdos132.Coverage.ProjectionAudited{r}')
-        bound = bound.replace('set_option maxHeartbeats 0',
-                              f'set_option maxHeartbeats 0\nlocal instance : ProjectionLight.R{r}.Cert := ProjectionLight.R{r}.verified')
+        bound = bound.replace(f'ProjectionRoot.R{r}.singles',f'ProjectionNumeric.R{r}.singles').replace(f'ProjectionRoot.R{r}.pairs',f'ProjectionNumeric.R{r}.pairs')
+        bound = bound.replace(' := by\n  constructor', f' := by\n  letI : ProjectionLight.R{r}.Cert := ProjectionLight.R{r}.verified\n  constructor', 1)
         (dest/f'ProjectionAudited{r}.lean').write_text(bound)
         conditional = canonical.read_text().replace(f'import {stem}', f'public import {mod}\nimport {stem}')
         conditional = conditional.replace(f'Erdos132.Coverage.ProjectionComplete.R{r}',

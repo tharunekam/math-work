@@ -1,0 +1,97 @@
+name: Certify the independent arithmetic for every six-site profile
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/projection-numerical-release.json
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w50-independent-six-nine-arithmetic
+  cancel-in-progress: true
+env:
+  CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+jobs:
+  support:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - name: Build common core and canonical data without geometric prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_numeric_projection.py" prepare support
+          python "$CERTIFICATES/run_numeric_projection.py" check canary524 --support support --cover support/root-projected-sets.tsv.xz --first 524 --last 524
+          python "$CERTIFICATES/run_numeric_projection.py" check canary5375 --support support --cover support/root-projected-sets.tsv.xz --first 5375 --last 5375
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-arithmetic-support
+          path: |
+            support/*.olean*
+            support/root-projected-sets.tsv.xz
+          retention-days: 21
+          if-no-files-found: error
+  range:
+    needs: support
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w50-arithmetic-support
+          path: support
+      - name: Verify and seal the assigned numerical root records
+        shell: bash
+        env:
+          INDEX: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_numeric_projection.py" check arithmetic --support support --cover support/root-projected-sets.tsv.xz --range-index "$INDEX" --shards 96
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-arithmetic-range-${{ matrix.index }}
+          path: |
+            arithmetic/ProjectionLight*.olean*
+            arithmetic/ProjectionR*Data.olean*
+            arithmetic/ProjectionNumeric*.olean*
+            arithmetic/ProjectionNumeric*.log
+          retention-days: 21
+          if-no-files-found: error
