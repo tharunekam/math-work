@@ -26,7 +26,9 @@ jobs:
               with urllib.request.urlopen(req,timeout=18) as response:
                   return json.load(response)
           for endpoint in ('queue','pending'):
-              url='https://lefttosolve.com/api/'+endpoint+'?'+urllib.parse.urlencode({'view':'earliest','paths':','.join(group)})
+              params={'view':'earliest','paths':','.join(group)}
+              if endpoint=='pending':params['by']='tharunekam'
+              url='https://lefttosolve.com/api/'+endpoint+'?'+urllib.parse.urlencode(params)
               try:
                   data=get(url)
                   emit(endpoint,{k:v for k,v in data.items() if k in ('enabled','live','at','listedFrom','earliest','mode')})
@@ -41,14 +43,16 @@ jobs:
           for key,repo,ref in [('upstream_main',api,'refs/heads/main'),('fork_head',fork,fork_ref),('foreign_batch',api,pr_ref)]:
               try:refs[key]=git('ls-remote',repo,ref).strip().split()[0]
               except Exception as exc:emit(key,{'unverified':str(exc)})
+          foreign='https://github.com/AlexZander-666/open-math-agents.git'
+          refs['foreign_batch']='136d42dfde7740ceb8b0efd62a52647a309a9ac5'
           emit('refs',refs)
           for key,sha in refs.items():
               with tempfile.TemporaryDirectory() as tmp:
                   try:
                       git('-C',tmp,'init','-q','--bare')
-                      src=fork if key=='fork_head' else api
+                      src=foreign if key=='foreign_batch' else fork if key=='fork_head' else api
                       git('-C',tmp,'fetch','-q','--no-write-fetch-head','--depth=1','--filter=blob:none','--no-tags',src,sha)
-                      emit(key,{'commit':sha,'target_and_prerequisite_tree_entries':git('-C',tmp,'ls-tree','-r',sha,'--',p,q).splitlines()})
+                      emit(key,{'commit':sha,'target_and_prerequisite_tree_entries':git('-C',tmp,'ls-tree','-r',sha,'--',p,q,'proofs/erdos-132.R1.H1.R1.H3.R2.H1.lean').splitlines()})
                   except Exception as exc:emit(key,{'unverified':str(exc)})
           args=['gh','api','--method','GET','repos/lefttosolve2/open-math-agents/pulls','-f','state=all','-f','head=tharunekam:w50-erdos-132-seven-point-proof','-f','per_page=25','--jq','map({number,state,merged_at,head:.head.sha,base:.base.ref})']
           result=subprocess.run(args,text=True,capture_output=True,timeout=45)
