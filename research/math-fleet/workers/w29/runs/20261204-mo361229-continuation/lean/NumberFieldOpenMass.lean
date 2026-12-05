@@ -16,7 +16,11 @@ theorem finite_closed_points_of_dimension_one (A : Type) [CommRing A] [IsNoether
     [Ring.DimensionLEOne A] (a : A) (ha : a ≠ 0) :
     {m : MaximalSpectrum A | a ∈ m.asIdeal}.Finite := by
   let I : Ideal A := Ideal.span {a}
-  have hI : I ≠ ⊥ := by simpa only [I, Ideal.span_singleton_eq_bot] using ha
+  have hI : I ≠ ⊥ := by
+    intro hzero
+    have hx : a ∈ I := Ideal.subset_span (by simp)
+    rw [hzero] at hx
+    exact ha (Ideal.mem_bot.mp hx)
   let f := fun m : MaximalSpectrum A => m.asIdeal
   have hi : Function.Injective f := fun _ _ h => MaximalSpectrum.ext h
   have hfin : (f ⁻¹' I.minimalPrimes).Finite :=
