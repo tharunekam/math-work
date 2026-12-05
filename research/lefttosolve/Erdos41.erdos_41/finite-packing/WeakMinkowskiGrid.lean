@@ -71,3 +71,7 @@ theorem no_five_by_three {A B C : Nat → Prop} (weak : Weak A)
   omega
 
 end Erdos41.WeakMinkowski
+
+#print axioms Erdos41.WeakMinkowski.gap_shape
+#print axioms Erdos41.WeakMinkowski.middle_blocked
+#print axioms Erdos41.WeakMinkowski.no_five_by_three
