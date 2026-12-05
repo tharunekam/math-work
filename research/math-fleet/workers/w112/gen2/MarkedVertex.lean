@@ -2,7 +2,7 @@ import MissingCoboundary
 
 /-! Physical binary projections at an individual original vertex. -/
 namespace W112.MarkedVertex
-open W112.StoppingFamilies OMA.S_mo_364725 OMA.R_mo_364725_R2
+open W112.StoppingFamilies W112.SecondWeight OMA.S_mo_364725 OMA.R_mo_364725_R2
 
 def missingLink {m : ℕ} (X : Family m) (p : ℕ) (v : Fin m) : Family m :=
   Finset.univ.filter fun r => r.card=p-1 ∧ v∉r ∧ insert v r∉X
