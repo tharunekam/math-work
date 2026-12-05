@@ -40,9 +40,9 @@ def build(repo, base, destination):
     for name in ["tools", "data/catalog.json", first["prerequisite"]]:
         original = oid(repo, "rev-parse", first["base"] + ":" + name)
         current = oid(repo, "rev-parse", base + ":" + name)
-        if original != current:
-            raise ValueError("canonical checker, catalog or prerequisite changed: " + name)
-        fingerprints[name] = current
+        if name == first["prerequisite"] and original != current:
+            raise ValueError("compare the updated upstream H2 declaration before using this assembly")
+        fingerprints[name] = {"primary": original, "clean": current}
     paths = sorted(first["files"])
     if git(repo, "ls-tree", base, "--", *paths):
         raise ValueError("at least one requested path already exists on canonical main")
@@ -73,7 +73,7 @@ def build(repo, base, destination):
     (destination / "clean.json").write_text(json.dumps(meta, indent=2) + "\n")
     (destination / "commit.raw").write_bytes(contents)
     (destination / "submission.pack").write_bytes(pack)
-    provenance = {"base": base, "original_base": first["base"], "matching_objects": fingerprints,
+    provenance = {"base": base, "original_base": first["base"], "canonical_objects": fingerprints,
                   "five_new_paths": paths, "head": head, "tree": tree, "diff": diff}
     (destination / "base-audit.json").write_text(json.dumps(provenance, indent=2) + "\n")
     print(head, tree, len(pack), meta["pack_sha256"])

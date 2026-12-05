@@ -1,7 +1,7 @@
 from itertools import combinations
 from pathlib import Path
 import json
-p=Path("w241/sixpoint")
+p=Path(__file__).resolve().parent
 ix={t:i for i,t in enumerate(combinations(range(6),3))}
 def ls(vals):return "["+", ".join(vals)+"]"
 def pair(x):return "("+", ".join(map(str,x))+")"
