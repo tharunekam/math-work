@@ -8,9 +8,10 @@ on:
       - research/math-fleet/workers/w844/components-exact/proofs/**
 permissions:
   contents: write
+  actions: write
 jobs:
   check:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04
     timeout-minutes: 100
     strategy:
       fail-fast: false
@@ -25,7 +26,35 @@ jobs:
       WORKER: research/math-fleet/workers/w844/components-exact
       PROOF: ${{ matrix.proof }}
     steps:
+      - name: Retire the queued ARM version of this exact proof pair
+        id: predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          path="repos/tharunekam/math-work/actions/runs/47577374005"
+          previous=json.loads(subprocess.check_output(["gh","api",path]))
+          assert previous["head_sha"]=="75f281e37fd9a0411f67d33e644316b5b11e8cc0"
+          assert previous["head_branch"]=="research/math-fleet/w844"
+          proceed=False
+          if previous["status"]=="queued":
+              cancelled=subprocess.run(["gh","api","--method","POST",path+"/cancel"],capture_output=True,text=True)
+              if cancelled.returncode==0:
+                  proceed=True
+              else:
+                  previous=json.loads(subprocess.check_output(["gh","api",path]))
+                  proceed=previous["status"]=="completed" and previous["conclusion"] in ("failure","cancelled")
+          elif previous["status"]=="completed" and previous["conclusion"] in ("failure","cancelled"):
+              proceed=True
+          print(json.dumps({"original_run":47577374005,"status":previous["status"],
+                            "conclusion":previous["conclusion"],"proceed":proceed}))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as output:
+              print("proceed="+str(proceed).lower(),file=output)
+          PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.predecessor.outputs.proceed == 'true'
         with:
           path: work
           ref: ${{ github.sha }}
@@ -35,6 +64,7 @@ jobs:
             /research/math-fleet/workers/w844/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.predecessor.outputs.proceed == 'true'
         with:
           repository: lefttosolve2/open-math-agents
           ref: ${{ env.BASE }}
@@ -48,12 +78,14 @@ jobs:
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.lean
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.predecessor.outputs.proceed == 'true'
         with:
           repository: google-deepmind/formal-conjectures
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
       - name: Reproduce clean upstream sources and lint
+        if: steps.predecessor.outputs.proceed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -76,6 +108,7 @@ jobs:
           sha256sum "$PROOF" > ../results/proof.sha256
           python3 -I tools/lint.py "$PROOF" data/catalog.json | tee ../results/lint.json
       - name: Install the exact Lean and Mathlib toolchain
+        if: steps.predecessor.outputs.proceed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -91,6 +124,7 @@ jobs:
           lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
       - name: Run the stock checker with complete stdout and stderr
+        if: steps.predecessor.outputs.proceed == 'true'
         shell: bash
         working-directory: canonical
         run: |
@@ -106,7 +140,7 @@ jobs:
           test "$rc" = 0
           jq -e '.verdict == "accepted"' ../results/verdict.json
       - name: Save reproducible checker evidence
-        if: always() && hashFiles('results/verdict.json') != ''
+        if: (always() && hashFiles('results/verdict.json') != '') && steps.predecessor.outputs.proceed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -124,7 +158,7 @@ jobs:
           subprocess.run(["gh","api","--method","PUT",f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{path}","--input","-"],input=json.dumps(req),text=True,check=True,stdout=subprocess.DEVNULL)
           PY
       - name: Keep stock diagnostics
-        if: always()
+        if: (always()) && steps.predecessor.outputs.proceed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w844-exact-middle-${{ strategy.job-index }}-${{ github.run_id }}-${{ github.run_attempt }}
