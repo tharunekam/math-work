@@ -62,7 +62,7 @@ theorem choices_complete {xs s : List Nat} (h : s.Sublist xs) :
   induction h with
   | slnil => simp [choices]
   | cons a _ ih => exact skip a ih
-  | cons₂ a _ ih =>
+  | cons_cons a _ ih =>
     simp only [List.length_cons, choices, List.mem_append]
     exact Or.inl (List.mem_map.mpr ⟨_, ih, rfl⟩)
 
