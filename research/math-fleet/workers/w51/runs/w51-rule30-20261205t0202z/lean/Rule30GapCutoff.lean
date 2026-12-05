@@ -47,7 +47,10 @@ private theorem cycle_cuts (g : ℕ → ℕ) (d p : ℕ) (hd : 0<d) (endcut : cu
     change (cut (fun b => g (b%d)) k + (6 + g r))%p = cut g (r+1)%p at next
     rw [next, ←advance]
     by_cases wrap : r+1 = d
-    · simp [wrap, endcut, cut]
+    · have folded : cut g (r+1) = p := (congrArg (cut g) wrap).trans endcut
+      have reset : (r+1)%d = 0 := by rw [wrap, Nat.mod_self]
+      rw [reset, folded]
+      simp [cut]
     · rw [Nat.mod_eq_of_lt (by omega : r+1 < d)]
 
 private theorem core_starts_at_cut (T B p : ℕ) (g : ℕ → ℕ) (hB : 0 < B)

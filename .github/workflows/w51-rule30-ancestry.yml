@@ -153,13 +153,13 @@ jobs:
               rows = (folder / (name + '.lean')).read_text().splitlines()
               imported = {word for line in rows if line.startswith('import ') for word in line.split()[1:]}
               imports[name] = imported.intersection(files)
-          critical = {'Rule30GapInstances'} & set(files)
+          critical = {'Rule30GapCutoff', 'Rule30WestClockPivots'} & set(files)
           while True:
               expanded = critical.union(*(imports[name] for name in critical))
               if expanded == critical:
                   break
               critical = expanded
-          priority = sorted(files, key=lambda name: (name not in critical, name != 'Rule30DyadicAncestors'))
+          priority = sorted(files, key=lambda name: (name not in critical, name not in {'Rule30WestClockPivots', 'Rule30DyadicAncestors'}))
           pending = set(files)
           completed = {}
           with ThreadPoolExecutor(max_workers=2) as pool:

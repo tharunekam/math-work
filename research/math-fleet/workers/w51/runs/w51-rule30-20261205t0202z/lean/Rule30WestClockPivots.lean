@@ -121,6 +121,7 @@ theorem even_boundary_parity {x y : Rows} (hx : Follows x) (hy : Follows y)
         edge.2 _ (by omega) (by omega)
       rw [show t+(k+1)=(t+k)+1 by omega, show 2*(k+1)=2*k+2 by omega,
         hx (t+k) (2*k), hy (t+k) (2*k), ← eq, changed_or _ _ _ ne, ih (by omega)]
+      rfl
   exact all m (Nat.le_refl _)
 
 private def interior8 (u j : ℕ) : Bool :=
