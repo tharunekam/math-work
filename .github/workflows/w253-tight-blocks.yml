@@ -1,10 +1,13 @@
-name: Check all 1,484 low-gap boundary cases in small kernel blocks
+name: Check each of the 1,484 finite witnesses in prime and range modules
 on:
   push:
     branches: [verification/w253-boundary-certificates]
     paths: [.github/workflows/w253-tight-blocks.yml]
 permissions:
   contents: read
+concurrency:
+  group: w253-small-kernel-blocks
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -12,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 6bcc13b45c5dacae96062ab74ce081bc2b2a10f0
+          ref: e0b325679eb1f8cbb43176335c1514f075ccec2b
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w253/opg-exact-colorings
@@ -28,16 +31,15 @@ jobs:
           "$elan" toolchain install leanprover/lean4:v4.33.1
           mkdir evidence
           "$elan" run leanprover/lean4:v4.33.1 lean --version | tee evidence/compiler.txt
-          for name in TightFiniteTriangle CoreTriangleSizing; do
-            file=research/math-fleet/workers/w253/opg-exact-colorings/tight/$name.lean
-            sha256sum "$file" >> evidence/source.sha256
-            "$elan" run leanprover/lean4:v4.33.1 lean -DwarningAsError=true "$file" 2>&1 | tee "evidence/$name.log"
-          done
-          test "$(grep -hF 'OMA.EricksonBoundary.small_prime_' evidence/*.log | wc -l)" = 8
-          grep -hF 'OMA.EricksonBoundary.triangle_sizes' evidence/*.log
-          if grep -hF sorryAx evidence/*.log; then exit 1; fi
+          work=research/math-fleet/workers/w253/opg-exact-colorings/tight
+          leanbin=$("$elan" run leanprover/lean4:v4.33.1 sh -c 'command -v lean')
+          python "$work/check_modules.py" --source "$work/TightFiniteTriangle.lean" --output "$RUNNER_TEMP/w253-modules" --receipt evidence/modular-receipt.json --lean "$leanbin" | tee evidence/modules.log
+          "$leanbin" -j1 -DwarningAsError=true "$work/CoreTriangleSizing.lean" | tee evidence/sizing.log
+          test "$(jq -r .last evidence/modular-receipt.json)" = W253All
+          jq -e 'all(.modules[]; .exit==0)' evidence/modular-receipt.json
+          grep -hF 'OMA.EricksonBoundary.triangle_sizes' evidence/sizing.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w253-1484-kernel-blocks
+          name: w253-1484-complete-module-verification
           path: evidence/
