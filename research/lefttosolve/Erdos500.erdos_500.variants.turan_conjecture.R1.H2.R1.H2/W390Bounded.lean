@@ -52,7 +52,7 @@ theorem choose_good_samples {n k l : ℕ} (hn : 0 < n) (B : Finset (Fin n))
 
 private theorem color_swap {n : ℕ} (G : Finset (Finset (Fin n))) (a b c : Fin n) :
     W390Quartets.color G a b c = W390Quartets.color G a c b := by
-  have eq : ({a,b,c} : Finset (Fin n)) = {a,c,b} := by ext x; simp [or_comm, or_left_comm]
+  have eq : ({a,b,c} : Finset (Fin n)) = {a,c,b} := by ext x; simp [or_comm]
   simp only [W390Quartets.color, eq]
 
 private theorem row_color {n : ℕ} (G : Finset (Finset (Fin n))) (p a b : Fin n) :
