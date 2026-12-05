@@ -102,12 +102,24 @@ def main():
     unit=[1]*13
     s2=product(unit,unit)
     reports={}
-    for label in re.findall(r'^namespace W113Vega13\.(C\d\d)\nopen QuadraticCertificate FlatCases$',source,re.M):
-        code=int(label[1:]); ns='W113Vega13.'+label
+    for label in re.findall(r'^namespace W113Vega13\.(C\d\d(?:Subtree\d+)?)\nopen QuadraticCertificate FlatCases$',source,re.M):
+        code=int(label[1:3]); ns='W113Vega13.'+label
         root=re.search(r'^namespace '+ns+r'\n(.*?)^end '+ns+r'$',source,re.M|re.S)[1]
         bits=[bool(code>>j&1) for j in range(4,-1,-1)]
         contexts={0:base+[high[i] if bits[i] else low[i] for i in range(5)]+[[-v for v in low[i]] for i in range(5) if bits[i]]}
         splits,childset={},set();stricty={0:strict+[False]*(len(contexts[0])-38)}
+        if 'Subtree' in label:
+            assert re.search(r'^def domain0 := roots '+str(code)+r' true$',root,re.M)
+            stages={int(i):literal(v) for i,v in re.findall(r'^def stage(\d+) : Linear 13 := ('+VEC+r')$',root,re.M)}
+            prior=0
+            for z,sg,parent,sz in re.findall(r'^def domain(\d+) := AffineClosure\.(positive|negative) domain(\d+) stage(\d+)$',root,re.M):
+                j,p,k=map(int,[z,parent,sz]);assert j==k==prior+1 and p==prior
+                v=[(1 if sg=='positive' else -1)*x for x in stages[k]]
+                R=contexts[0]
+                if v in R[38:]:stricty[0][38+R[38:].index(v)] |= sg=='negative'
+                else:contexts[0]=R+[v];stricty[0]=stricty[0]+[sg=='negative']
+                prior=j
+            assert prior==len(stages)>0 and re.search(r'^def t0 := domain'+str(prior)+r'$',root,re.M)
         for line in root.splitlines():
             if m:=re.fullmatch(r'def l(\d+) : Linear 13 := ('+VEC+')',line):
                 splits[int(m[1])]=literal(m[2])
@@ -156,7 +168,7 @@ def main():
             nodes+=1;pols+=len(ps);rows+=13*len(ps);least.append(min(residual))
         assert nodes==len(contexts)-len(splits) and 1+2*len(splits)==len(contexts)
         reports[label]={'tree_nodes':len(contexts),'leaves':nodes,'policies':pols,'verified_rows':rows,'quadratic_coefficients':(nodes-closed)*91,'minimum_residual':min(least,default=None),**({'contradictions':closed} if closed else {})}
-    assert reports, 'no whole-cell source blocks found'
+    assert reports, 'no supported source blocks found'
     out={'lean_sha256':hashlib.sha256(source.encode()).hexdigest(),'checked':reports}
     print(json.dumps(out,indent=2),flush=True)
 if __name__=='__main__':main()

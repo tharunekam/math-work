@@ -1,0 +1,83 @@
+name: W113 reproduce closed original C00 strata
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/search/reproduce-original-c00.json
+permissions:
+  contents: write
+jobs:
+  replay:
+    name: Independently reproduce original C00 stratum ${{ matrix.stratum }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        stratum: [2, 4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/bridge/H1Bridge.lean.xz.b64
+            /research/math-fleet/workers/w113/bridge/H1Cell00SevenVertices.lean
+            /research/math-fleet/workers/w113/bridge/verify_emitted.py
+            /research/math-fleet/workers/w113/search/*.py
+            /research/math-fleet/workers/w113/search/c00-original-prior.json
+            /research/math-fleet/workers/w113/search/reproduce-original-c00.json
+            /research/math-fleet/workers/w113/search/endpoint-cone-results/C00/node4.json.xz
+            /research/math-fleet/workers/w113/search/endpoint-cone-results/C00/node2787.json.xz
+            /research/math-fleet/workers/w113/search/endpoint-cone-results/C00/node2833.json.xz
+            /research/math-fleet/workers/w113/search/endpoint-cone-results/C00/node2834.json.xz
+      - name: Verify Git inputs and replay signed contextual identities
+        env:
+          CASE: ${{ matrix.stratum }}
+        run: |
+          set -euo pipefail
+          b=research/math-fleet/workers/w113
+          spec="$b/search/reproduce-original-c00.json"
+          jq -r '.source_blobs | to_entries[] | [.key,.value] | @tsv' "$spec" | while IFS=$'\t' read -r name blob; do
+            test "$(git rev-parse "HEAD:$b/search/endpoint-cone-results/C00/node$name.json.xz")" = "$blob"
+          done
+          test "$(sha256sum "$b/bridge/H1Cell00SevenVertices.lean" | cut -d' ' -f1)" = 26d411d17fb978bfa5ee606123fe230786b9f6acc3f1317e04bed19c21da26ac
+          python3 -S "$b/search/original_c00_stratum.py" "$CASE" "$RUNNER_TEMP/proof"
+      - name: Retain verified original sources independently
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-original-C00-stratum-${{ matrix.stratum }}-${{ github.sha }}
+          path: ${{ runner.temp }}/proof/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish the verified archive and arithmetic receipt
+        env:
+          CASE: ${{ matrix.stratum }}
+        run: |
+          set -euo pipefail
+          b=research/math-fleet/workers/w113
+          case "$CASE" in
+            2) source=H1C00OriginalNegative; out=negative; receipt=C00-original-negative-regeneration.json ;;
+            4) source=H1C00OriginalFourth; out=fourth; receipt=C00-original-fourth-lowering.json ;;
+            *) exit 2 ;;
+          esac
+          f="$b/bridge/H1C00-original-$out-modules.tar.xz"
+          r="$b/checks/$receipt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in {1..12}; do
+            git fetch --no-tags --depth=1 origin "refs/heads/$GITHUB_REF_NAME"
+            git switch --detach -f FETCH_HEAD
+            mkdir -p "$(dirname "$f")" "$(dirname "$r")"
+            if git cat-file -e "HEAD:$f" 2>/dev/null; then
+              test "$(git rev-parse "HEAD:$f")" = "$(git hash-object "$RUNNER_TEMP/proof/$source-modules.tar.xz")"
+            fi
+            cp "$RUNNER_TEMP/proof/$source-modules.tar.xz" "$f"
+            cp "$RUNNER_TEMP/proof/$source-receipt.json" "$r"
+            git add --sparse -- "$f" "$r"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "W113 reproduce original C00 stratum $CASE with authenticated endpoint and Lean literals"
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
+            sleep "$((attempt + 2))"
+          done
+          exit 1
