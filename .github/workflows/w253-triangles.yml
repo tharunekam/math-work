@@ -61,6 +61,7 @@ jobs:
           sha256sum Triangle*.lean | tee "$results/input.sha256"
           lean -DwarningAsError=true -o TriangleDirections.olean TriangleDirections.lean 2>&1 | tee "$results/directions.log"
           lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -DwarningAsError=true -o TrianglePalette.olean TrianglePalette.lean' 2>&1 | tee "$results/palette.log"
+          lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -DwarningAsError=true -o TriangleTransfer.olean TriangleTransfer.lean' 2>&1 | tee "$results/transfer.log"
       - name: Archive exact source hashes and kernel logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
