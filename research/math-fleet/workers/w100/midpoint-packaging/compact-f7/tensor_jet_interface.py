@@ -78,16 +78,13 @@ theorem listForm_eq_symmetricJet (F : Space d → Cubic d) (p : Space d) (dirs :
     listForm (fieldDerivatives F p) dirs = MidpointCatalogJets.symmetricJet F p dirs :=
   symmetricPart_apply (iteratedFDeriv ℝ dirs.length F p) dirs.get
 
-theorem sixth_value_as_catalog_tensor
+set_option maxHeartbeats 1600000 in
+theorem native_catalog_node_eq
     (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
     (evaluate : ∀ c u v, L c u v = K c u v)
-    (F : Space d → Cubic d) (p h : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
-    value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
-      value higherSixth (Tree.realize (fieldDerivatives F p) h) 0 =
-        MidpointCatalogJets.sixthTensor (L ∘ F) p h := by
-  rw [sixth_value_as_tensor_table]
-  unfold MidpointCatalogJets.sixthTensor
-  apply congrArg (fun node ↦ MidpointCatalogJets.sixthValue node h)
+    (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
+    (fun (ds : List (Space d)) (u v : Space d) ↦ K (listForm (fieldDerivatives F p) ds) u v) =
+      (fun ds u v ↦ MidpointCatalogJets.symmetricJet (L ∘ F) p ds u v) := by
   funext ds u v
   let J := MidpointCatalogJets.symmetricJet F p ds
   have hm :
@@ -101,6 +98,18 @@ theorem sixth_value_as_catalog_tensor
     _ = L J u v := (evaluate J u v).symm
     _ = MidpointCatalogJets.symmetricJet (L ∘ F) p ds u v :=
       congrArg (fun c : OMA.S_arxiv_2609_07551.ConnectionTensor d ↦ c u v) hm.symm
+
+set_option maxHeartbeats 1600000 in
+theorem sixth_value_as_catalog_tensor
+    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (evaluate : ∀ c u v, L c u v = K c u v)
+    (F : Space d → Cubic d) (p h : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
+    value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
+      value higherSixth (Tree.realize (fieldDerivatives F p) h) 0 =
+        MidpointCatalogJets.sixthTensor (L ∘ F) p h :=
+  (sixth_value_as_tensor_table (fieldDerivatives F p) h).trans
+    (congrArg (fun node : List (Space d) → Space d → Space d → Space d ↦
+      MidpointCatalogJets.sixthValue node h) (native_catalog_node_eq L evaluate F p smooth))
 
 #print axioms sixth_value_as_catalog_tensor
 end EuclideanMidpointRigidity.Jet
