@@ -18,17 +18,10 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/DepthSeventeenCatalogUpper.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/ContextFreeTripleSwitch.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/ContextFreePlaneSwitches.lean
-      - research/lefttosolve/Erdos41.erdos_41/finite-packing/PrimitiveQuadDegree.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/SumIncidencePaths.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/PairWindowBudget.lean
       - research/lefttosolve/Erdos41.erdos_41/ListTripleBridge.lean
       - research/lefttosolve/Erdos41.erdos_41/CubicWindowPacking.lean
-      - research/lefttosolve/Erdos41.erdos_41/IntegerHistogram.lean
-      - research/lefttosolve/Erdos41.erdos_41/PrimitiveQuarticMass.lean
-      - research/lefttosolve/Erdos41.erdos_41/UnitCubicSeparation.lean
-      - research/lefttosolve/Erdos41.erdos_41/UnitGeometricScalar.lean
-      - research/lefttosolve/Erdos41.erdos_41/finite-packing/PrimitiveQuadFibres.lean
-      - research/lefttosolve/Erdos41.erdos_41/finite-packing/PairKernelSeries.lean
 permissions:
   contents: write
 concurrency:
@@ -63,7 +56,7 @@ jobs:
           root=Path.cwd()
           folder=root/'finite-packing'
           receipt={'source_commit':os.environ['GITHUB_SHA'],'lean_version':Path('/tmp/lean-version').read_text().strip(),'modules':[]}
-          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper','ListTripleBridge','CubicWindowPacking','IntegerHistogram','PrimitiveQuarticMass','UnitCubicSeparation','UnitGeometricScalar'):
+          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper','ListTripleBridge','CubicWindowPacking'):
               shutil.copyfile(root/(source+'.lean'),folder/(source+'.lean'))
           dependencies={
               'PrefixTransplant': [], 'SortedTripleMask': ['PrefixTransplant'],
@@ -72,10 +65,7 @@ jobs:
               'FourDigitB3': ['PrefixTransplant','FourDigitLanguage'],
               'ListTripleBridge': [], 'CubicWindowPacking': ['ListTripleBridge'],
               'PairWindowBudget': ['CubicWindowPacking'],
-              'PrimitiveQuadDegree': ['PairWindowBudget'], 'SumIncidencePaths': ['PairWindowBudget'],
-              'IntegerHistogram': [], 'PrimitiveQuarticMass': ['IntegerHistogram'],
-              'PrimitiveQuadFibres': ['PrimitiveQuadDegree','PrimitiveQuarticMass'],
-              'UnitCubicSeparation': [], 'UnitGeometricScalar': [], 'PairKernelSeries': [],
+              'SumIncidencePaths': ['PairWindowBudget'],
               'ContextFreeTripleSwitch': [], 'ContextFreePlaneSwitches': [],
               'DigitProgramWidth': [], 'BoseDegreeBase': [],
               'BoseDegreeAlgebra': ['BoseDegreeBase'],
