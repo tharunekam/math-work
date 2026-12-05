@@ -10,3 +10,7 @@ The completed first extension has 68 vectors of sizes 7 through 10 and 272 disti
 python3 scan.py 7 10
 python3 verify.py shell-7-10.jsonl
 ```
+
+The second extension completed all 162 vectors at sizes 11 through 16. It produced 648 distinct nonpolynomial abscissas. The direct Pell enumeration and the separate group-addition replay agreed on all 11,393 exceptional chart-parameter cases: none has a pole or an integral value. Since the proper-fraction bound covers all larger t, each exclusion on positive Pell parameters holds at every height.
+
+Run 47471176480 takes the next four pure sizes 17,18,19,20 separately at immutable research commit ab3b3d7eb706e3574881d8c983ae25bb4322b87a. Each job uses the same exact enumeration and independent numeric group addition. An individual result may be credited only after its coverage, exceptions, exact output, source revision and artifact digest have been checked.
