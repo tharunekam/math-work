@@ -16,7 +16,7 @@ for p in range(1,257):
             odd//=2
         assert phase%(p//odd)==0 and phase%odd==1%odd
         count+=1
-src=Path(__file__).with_name('Rule30FactorialScales.lean')
+src=Path(__file__).resolve().parent.parent / 'w51-rule30-20261205t0202z' / 'lean' / 'Rule30FactorialScales.lean'
 print(json.dumps({'proof_source_sha256':sha256(src.read_bytes()).hexdigest(),
                   'moduli':256,'residue_comparisons':count,
                   'lean_kernel_checked':False},indent=2))
