@@ -2,9 +2,7 @@
 // Each compatibility input is a high-order lift receipt whose first column is
 // the hexadecimal label mask and whose second column starts with the order.
 import {readFileSync} from "node:fs";
-import {gunzipSync} from "node:zlib";
-import {createHash} from "node:crypto";
-import {allLifts} from "./signed_squared_square_lifts.mjs";
+import {knownSquareInventories} from "./known_square_inventories.mjs";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 const data = path => JSON.parse(read(path));
@@ -17,33 +15,7 @@ function add(hex, order = 0) {
   byMask.set(hex, {hex, order, mask, maximum: mask.toString(2).length});
 }
 
-const finite = data("../r121/finite-square-inventory-masks.json");
-const gzip = Buffer.from(finite.gzip_base64, "base64");
-if (createHash("sha256").update(gzip).digest("hex") !== finite.compressed_sha256)
-  throw new Error("finite atlas SHA-256 mismatch");
-let mask = 0n, delta = 0n, shift = 0n;
-for (const byte of gunzipSync(gzip)) {
-  delta |= BigInt(byte & 127) << shift;
-  if (byte & 128) {
-    shift += 7n;
-    continue;
-  }
-  mask += delta;
-  add(mask.toString(16));
-  delta = 0n;
-  shift = 0n;
-}
-if (shift !== 0n || byMask.size !== finite.mask_count)
-  throw new Error("incomplete finite atlas");
-
-const perfect = read("./perfect-square-seeds-21-24.jsonl").trim().split(/\r?\n/).map(JSON.parse);
-const imperfect = data("./imperfect-squared-layouts-13-20.json").seeds.map(({side,squares}) =>
-  [side, squares.map(([s,x,y]) => [s,x,y,s,s])]);
-for (const [side, cells] of [...perfect, ...imperfect]) {
-  for (const hex of allLifts(side, cells, cap).out?.keys() ?? []) add(hex);
-}
-for (const hex of Object.keys(data("./rectangular-donor-prefix-covers.json").recipes)) add(hex);
-if (byMask.size !== 93132) throw new Error("baseline reconstruction mismatch");
+for (const mask of knownSquareInventories()) add(mask);
 for (const {mask} of anchorRows) add(mask);
 const inputs = process.argv.slice(2);
 for (const filename of inputs) {
