@@ -88,4 +88,5 @@ if __name__=='__main__':
     print('single local factors:',dict(a))
     print('after six tests:',ten)
     b,residual=classify(SINGLE+LINKED)
+    assert not residual and sum(b.values()) == 252
     print('after additionally applying specified linked tests:',dict(b),residual)
