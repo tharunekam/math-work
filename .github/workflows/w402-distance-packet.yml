@@ -1,0 +1,118 @@
+name: Stock Lean checks for W402 distance reduction and long-distance certificate
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-distance-packet.yml'
+      - 'research/math-fleet/workers/w402/packet/reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean'
+      - 'research/math-fleet/workers/w402/packet/proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w402-distance-packet
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      TARGET: Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1
+      CANONICAL: 8988873ef82ac3eb5cd29276bf6ab8f761e609c8
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Check out the exact submitted source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/packet
+            research/lefttosolve/oeis-a271648/checker
+      - name: Obtain the canonical checker, catalogue and Erdős 64 ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the exact files and run the canonical linter
+        run: |
+          set -euo pipefail
+          mkdir -p result canonical/proofs
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s\n' "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" > result/revisions.txt
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 86418813a1ec40ac6f59c89920c7201c5788af1a
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean)" = 7c55faf79af5b591424c4fc75a9463b59bb2ccfa
+          for file in "reductions/$TARGET.lean" "proofs/$TARGET.H4.lean"; do
+            test ! -e "canonical/$file"
+            cp "evidence/research/math-fleet/workers/w402/packet/$file" "canonical/$file"
+            sha256sum "canonical/$file" >> result/source-sha256.txt
+            (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) | tee "result/$(basename "$file" .lean)-lint.json"
+          done
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the proof against the canonical theorem in isolation
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w402-rootfs"
+          out="$RUNNER_TEMP/w402-out"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w402-lts-rootfs:local >/dev/null
+          for file in "reductions/$TARGET.lean" "proofs/$TARGET.H4.lean"; do
+            tag=$(basename "$file" .lean)
+            rm -f "$out/verdict.json"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" >"result/$tag-command.txt"
+            rc=0
+            timeout -k 20 6800 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+              -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w402-lts-rootfs:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              >"result/$tag-checker.log" 2>&1 || rc=$?
+            cat "result/$tag-checker.log"
+            printf '%s\n' "$rc" > "result/$tag-checker.exit"
+            if test -f "$out/verdict.json"; then cp "$out/verdict.json" "result/$tag-verdict.json"; fi
+            if [ -f "result/$tag-verdict.json" ]; then cat "result/$tag-verdict.json"; fi
+            test "$rc" = 0
+            jq -e --arg file "$file" '.file == $file and .verdict == "accepted"' "result/$tag-verdict.json"
+          done
+      - name: Archive the exact checker outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-distance-packet-${{ github.run_id }}
+          path: result/
+          retention-days: 30
