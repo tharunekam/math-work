@@ -1,5 +1,6 @@
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Nat.Fib.Basic
+import Mathlib.Data.Nat.ModEq
 import Mathlib.Tactic.NormNum.Prime
 
 namespace A154258.PolynomialCurve
@@ -31,8 +32,7 @@ theorem joint_period_hole {p period : Nat} (pos : 0 < period) (small : period < 
     ∃ r < p, ∀ i, (Nat.fib (s i) + Nat.fib (t i)^2) % p ≠ r := by
   apply missing_residue pos small (fun i => Nat.fib (s i) + Nat.fib (t i)^2)
   intro i
-  simp only [Nat.add_mod, Nat.pow_mod]
-  rw [hs i, ht i]
+  exact Nat.ModEq.add (hs i) (Nat.ModEq.pow 2 (ht i))
 
 def parabolaShift (j : Nat) : Nat := Nat.fib j + Nat.fib (j^2+1)^2
 
