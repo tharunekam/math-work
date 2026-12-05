@@ -1,5 +1,6 @@
 import SquareRamseyWitness
-import ApexPlatformRamsey
+import PlatformRamsey
+import SimpleEdgeCount
 import EndpointFriendship
 
 /-! Parsons's exact square Ramsey number, in the prime case, for the platform definition. -/
@@ -59,14 +60,6 @@ theorem square {p : Nat} (prime : TruncatedOrders.Prime p) :
   rw [PlatformRamsey.threshold_eq] at lower
   exact Nat.le_antisymm (upper prime.1) lower
 
-/-- Parsons's universal upper bound, using the integer square root. -/
-theorem parsons {m : Nat} (large : 2≤m) :
-    graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 1) (Fin m))≤m+(m-1).sqrt+2 :=
-  SquareRamseyWitness.universal_from_squares
-    (fun n => graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 1) (Fin n)))
-    (fun h => ApexPlatformRamsey.upper h) (fun h => upper h) large
-
-#print axioms parsons
 #print axioms upper
 #print axioms square
 end Ramsey552.SquarePlatformRamsey

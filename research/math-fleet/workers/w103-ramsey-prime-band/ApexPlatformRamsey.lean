@@ -40,8 +40,9 @@ theorem upper {m p : Nat} (below : m<p*p) :
     rw [Fintype.card_fin] at bound
     omega
   have total : (m+p+1)*(p+1)≤ ∑ v : Fin (m+p+1), G.degree v := by
-    simpa using Finset.sum_le_sum (s:=Finset.univ) (f:=fun _ : Fin (m+p+1) => p+1)
-      (g:=G.degree) (fun v _ => high v)
+    calc
+      (m+p+1)*(p+1) = ∑ _v : Fin (m+p+1), (p+1) := by simp
+      _ ≤ ∑ v : Fin (m+p+1), G.degree v := Finset.sum_le_sum (fun v _ => high v)
   rw [G.sum_degrees_eq_twice_card_edges] at total
   let free := literal_of_free G red
   apply ApexMinimum.forces_low_degree below (ofSimple G free)

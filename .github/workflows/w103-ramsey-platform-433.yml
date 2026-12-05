@@ -58,6 +58,7 @@ jobs:
           set -euo pipefail
           python3 -I research/research/math-fleet/workers/w103-ramsey-prime-band/check.py "$PWD/research" "$PWD/formal" "$PWD/mathlib" "$PWD/receipt"
       - name: Check the additional prime-square and universal Ramsey bounds
+        if: always() && !cancelled()
         run: |
           set -euo pipefail
           packet="$PWD/research/research/math-fleet/workers/w103-ramsey-prime-band"
