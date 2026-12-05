@@ -1,0 +1,24 @@
+name: W129 evidence and ownership
+on:
+  push:
+    branches: [research/math-fleet/w129]
+    paths: [research/math-fleet/workers/w129/publication/host-request.json]
+permissions: {}
+jobs:
+  process:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w129' && github.run_attempt == '1' && !github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/math-fleet/workers/w129/publication
+      - name: Record the exact worker request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w129/publication/record_host_evidence.py
