@@ -17,9 +17,9 @@ def tuple_digest(rows):
     return hashlib.sha256(compact).hexdigest()
 
 
-def complete_region(region, repository, cache):
+def complete_region(region, repository, cache, metadata=None):
     file_count, lane_count = EXPECTED[region]
-    data = collect(repository, cache, [region])
+    data = collect(repository, cache, [region], metadata)
     receipts = data["receipts"]
     assert data["decisions"] == {"accepted": file_count}
     assert data["accepted_proofs"] + data["accepted_reductions"] == file_count
@@ -69,9 +69,14 @@ if __name__ == "__main__":
     parser.add_argument("region", type=int, choices=EXPECTED)
     for key in ("repository", "scratch_repository", "cache", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--recorded-metadata", type=Path, help="An authenticated original Actions artifact list for this region’s producer.")
     a = parser.parse_args()
     repository = transient_repository(a.repository, a.scratch_repository)
-    data = complete_region(a.region, repository, a.cache)
+    metadata = None
+    if a.recorded_metadata:
+        run = early.RUN if a.region == 0 else regional.RUN
+        metadata = {run: json.loads(a.recorded_metadata.read_bytes())}
+    data = complete_region(a.region, repository, a.cache, metadata)
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
     print(data["accepted_original_obligations"], data["source_path_sha256_original_verdict_sha256_lint_sha256_tuple_digest"])

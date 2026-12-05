@@ -11,6 +11,14 @@ from urllib.request import Request, urlopen
 import zipfile
 
 RUNS = {
+    0: (
+        47513623053,
+        "4557631c7c6fbfc186defb9ea86e2956fcac00be",
+        "05bd98fb1aea37d8b88a1d98b19e7c7428d79f2c",
+        694,
+        9428,
+        138923,
+    ),
     4: (
         47504628742,
         "714ab04e4cc7c0cf7dfdd2557211b7bf366a25d4",
@@ -30,6 +38,7 @@ RUNS = {
 }
 BRIDGE = "779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3"
 ARCHIVES = {
+    0: "514ce4a1474f50ae4ebd9855f4bb379842c7929c7afeba386043e4a57d4d5e94",
     4: "1572ced4e1d4fa8765d349ba5682f8545f60dee7a79bf7698b3dcd2ca8a4ccdd",
     8: "d07d44c88983a310c597773e6a7360da12c8d193127b8ef3de365bce7d8fbae4",
 }
@@ -109,16 +118,22 @@ def download_exact(metadata, destination, chunk_size=8 * 1024 * 1024):
 def sources(path, region):
     assert hash_file(path) == ARCHIVES[region]
     names = {}
-    with tarfile.open(path, "r:xz") as tar:
-        members = tar.getmembers()
-        assert len(set(m.name for m in members)) == len(members)
-        manifest = json.load(tar.extractfile("manifest.json"))
-        for member in members:
-            if member.name.endswith(".lean"):
+    members = set()
+    manifest = None
+    with tarfile.open(path, "r|xz") as tar:
+        for member in tar:
+            if member.name in members:
+                raise ValueError("Duplicate member in the original native source archive")
+            members.add(member.name)
+            if member.name == "manifest.json":
+                assert member.isfile()
+                manifest = json.load(tar.extractfile(member))
+            elif member.name.endswith(".lean"):
                 assert member.isfile() and Path(member.name).name == member.name
                 names[member.name[:-5]] = hashlib.file_digest(
                     tar.extractfile(member), "sha256"
                 ).hexdigest()
+    assert manifest is not None
     assert names == {key[:-5]: value for key, value in manifest["file_sha256"].items()}
     assert len(manifest["modules"]) == RUNS[region][3]
     names["H1Bridge"] = BRIDGE

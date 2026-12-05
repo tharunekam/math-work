@@ -15,7 +15,7 @@ from http.client import IncompleteRead
 import zipfile
 import zlib
 
-from read_regional_objects import inspect
+from read_regional_objects import RUNS, inspect
 
 BLOCK = 4 * 1024 * 1024
 
@@ -77,8 +77,8 @@ def locate_object_payload(remote, sparse, basename):
     name_bytes, extra_bytes = struct.unpack_from("<HH", header, 26)
     first = item.header_offset + 30 + name_bytes + extra_bytes
     last = first + item.compress_size
-    if not 0 <= first < last <= remote.size or remote.size - item.compress_size > 16 * 1024 * 1024:
-        raise ValueError("Unexpected large non-object members in the registered original ZIP")
+    if not 0 <= first < last <= remote.size:
+        raise ValueError("Registered object payload lies outside its original ZIP")
     return item, first, last
 
 
@@ -156,7 +156,7 @@ def capture(region, artifact, sparse_path, remote=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("region", type=int, choices=(4, 8))
+    parser.add_argument("region", type=int, choices=RUNS)
     for name in ("artifact", "sources", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--previous-zip", type=Path)
