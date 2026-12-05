@@ -2,8 +2,8 @@
 // Usage: node order10_row_families.cjs ROW_SIZE GROUND ORDER > families.txt
 "use strict";
 const [size, ground, order] = process.argv.slice(2).map(Number);
-if (!(size >= 2 && size <= 4 && ground >= size && ground <= 14 && order >= 2 && order <= 10)) {
-    throw Error("Expected row size 2–4, at most 14 vertices and order 2–10");
+if (!(size >= 2 && size <= 4 && ground >= size && ground <= 14 && order >= 2 && order <= 12)) {
+    throw Error("Expected row size 2–4, at most 14 vertices and order 2–12");
 }
 function bits(mask) {
     const indices = [];
