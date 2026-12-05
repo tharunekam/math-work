@@ -1,0 +1,82 @@
+[
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w138/refinements/refine.py",
+      "--parent-dir",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w138/fallback/measured",
+      "--leaf",
+      "H2",
+      "--out",
+      "/home/runner/work/math-work/math-work/regenerated",
+      "--pin",
+      "12,13,14"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work",
+    "exit": 0,
+    "stdout": "regenerate.stdout",
+    "stderr": "regenerate.stderr"
+  },
+  {
+    "command": [
+      "bash",
+      "tools/check.sh",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.lean",
+      "/home/runner/work/math-work/math-work/results/four-way.verdict.json"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/canonical",
+    "exit": 0,
+    "stdout": "four-way.stdout",
+    "stderr": "four-way.stderr"
+  },
+  {
+    "command": [
+      "bash",
+      "tools/check.sh",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.H2.R1.lean",
+      "/home/runner/work/math-work/math-work/results/reducer.verdict.json"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/canonical",
+    "exit": 0,
+    "stdout": "reducer.stdout",
+    "stderr": "reducer.stderr"
+  },
+  {
+    "command": [
+      "lake",
+      "build",
+      "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1_H2_R1"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "exit": 0,
+    "stdout": "build-measured-reduction.stdout",
+    "stderr": "build-measured-reduction.stderr"
+  },
+  {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "/home/runner/work/math-work/math-work/formal/VerifyH1.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "exit": 0,
+    "stdout": "H1.stdout",
+    "stderr": "H1.stderr"
+  },
+  {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "/home/runner/work/math-work/math-work/formal/VerifyH2.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "exit": 0,
+    "stdout": "H2.stdout",
+    "stderr": "H2.stderr"
+  }
+]
