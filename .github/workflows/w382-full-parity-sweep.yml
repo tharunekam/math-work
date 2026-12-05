@@ -1,0 +1,76 @@
+name: Complete the independent 90-position parity enumeration
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-full-parity-sweep.yml'
+      - 'research/math-fleet/workers/w382/search/hosted_parity.py'
+permissions:
+  contents: read
+env:
+  SCRIPT: current/research/math-fleet/workers/w382/search/hosted_parity.py
+jobs:
+  partition:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 110
+    steps:
+      - &current
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/search
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          path: prior
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128/adaptive/beyond48
+      - run: python3 "$SCRIPT" partition prior/research/math-fleet/workers/w128 partition
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parity-enumeration
+          path: |
+            partition/part-*.txt
+            partition/enumeration.json
+          retention-days: 7
+  fiber:
+    needs: partition
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3,4,5,6,7]
+    steps:
+      - *current
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: parity-enumeration
+          path: partition
+      - run: python3 "$SCRIPT" fiber "${{ matrix.group }}" partition results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: parity-fiber-${{ matrix.group }}
+          path: results/*.json
+          retention-days: 30
+  complete:
+    needs: fiber
+    runs-on: ubuntu-slim
+    steps:
+      - *current
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: parity-enumeration
+          path: partition
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: parity-fiber-*
+          path: receipts
+          merge-multiple: true
+      - run: python3 "$SCRIPT" finish partition receipts result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-parity-sweep
+          path: result/*.json
+          retention-days: 60
