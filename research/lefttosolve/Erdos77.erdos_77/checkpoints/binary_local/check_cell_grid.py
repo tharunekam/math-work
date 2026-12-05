@@ -33,7 +33,10 @@ MODULES = {
     "RamseyCellDensity": 3,
     "RamseyCellGraph": 3,
     "RamseyCellBooks": 2,
-    "RamseyCellGrid": 2
+    "RamseyCellGrid": 2,
+    "RamseyGridBinomial": 3,
+    "RamseyCellSufficient": 2,
+    "RamseyCellFortyTwo": 3
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

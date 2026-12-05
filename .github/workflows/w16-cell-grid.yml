@@ -9,6 +9,9 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellGraph.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellBooks.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellGrid.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyGridBinomial.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellSufficient.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellFortyTwo.lean'
 permissions:
   contents: read
 concurrency:
@@ -70,7 +73,7 @@ jobs:
           for mod in BinaryFibers RamseyTripleEnergy BinaryGraphCaps BinaryBent BinaryTripleException; do
             cp "prerequisite/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
-          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyCriticalNative RamseySpliceTools RamseyPivotSplice RamseyNativeThreshold RamseyGridRules RamseyGridPacking ErdosGridRulesNative RamseyCellDensity RamseyCellGraph RamseyCellBooks RamseyCellGrid; do
+          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyCriticalNative RamseySpliceTools RamseyPivotSplice RamseyNativeThreshold RamseyGridRules RamseyGridPacking ErdosGridRulesNative RamseyCellDensity RamseyCellGraph RamseyCellBooks RamseyCellGrid RamseyGridBinomial RamseyCellSufficient RamseyCellFortyTwo; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
           cp "evidence/$RESEARCH/checkpoints/binary_local/pivot-drafts/RamseyPivotThreshold.lean" stage/
