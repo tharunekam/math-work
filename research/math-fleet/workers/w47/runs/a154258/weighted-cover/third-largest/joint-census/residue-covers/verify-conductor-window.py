@@ -54,11 +54,20 @@ def main():
         assert names==all_cells
     else:
         assert receipt["status"]=="PARTIAL"
+    refined={}
+    if "quota_certificate" in receipt:
+        quota=load("window_period_quotas","verify-period-quotas.py")
+        file=args.receipt.parent/receipt["quota_certificate"]
+        refined_receipt=json.loads(file.read_text())
+        assert refined_receipt["weight"]==rank
+        refined=quota.verify(refined_receipt,cases,base)
     grouped=defaultdict(list)
     for row in rows:
         assert row["feasible"] is False
         case=cases[str(row["M"])]
-        assert row["wildcards"]==case["quota"] and row["primes"]==len(case["ps"])
+        assert 0<=row["wildcards"]<=case["quota"] and row["primes"]==len(case["ps"])
+        if row["wildcards"]<case["quota"]:
+            assert row["M"] in refined and refined[row["M"]]<=row["wildcards"]
         scope=row["scope"]
         assert scope in ("global","individual")
         grouped[(row["grid"],row["parity"],row["M"] if scope=="individual" else 0)].append(row)
