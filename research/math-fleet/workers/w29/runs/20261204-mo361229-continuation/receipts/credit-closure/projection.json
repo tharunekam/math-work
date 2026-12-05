@@ -1,0 +1,183 @@
+{
+  "status": "hypothetical_all_merged_ledger_replay",
+  "upstream_main": "6ffa16ccc18ff4a1c5a7936487edf812ad147c00",
+  "upstream_blobs": {
+    "ledgercore.ts": "1663c2c67158fea063c01de179cc4e4a3a4c4d79",
+    "steps.ts": "b35779216d21c3c049518c6b3c4a2934df33a026",
+    "points.ts": "ca942a0aaef846925364a04eb28acde493834683",
+    "utility.json": "b06e68d1ccf96eb5be69250d3f2254a0f41e007c"
+  },
+  "assumptions": "The five reductions are registered before their proofs, all nine terminal steps land as proofs, no competing first solve exists, all fourteen records have a single hypothetical author, and the ledger starts with no DB step overrides. Local synthetic timestamps and row numbers do not represent upstream events.",
+  "runtime": "v24.22.3",
+  "official_problem_at_readback": {
+    "id": "mo-361229",
+    "kind": "open",
+    "points": 47,
+    "difficulty": 55,
+    "fame": 35,
+    "formalizedHere": true,
+    "solution": null
+  },
+  "observed_public_solved_list": {
+    "fetched": "Sat, 05 Dec 2026 11:37:07 GMT",
+    "records_examined": 38528,
+    "matching_root": [],
+    "matching_steps": 0
+  },
+  "reductions": [
+    {
+      "path": "reductions/mo-361229.R1.lean",
+      "id": "mo-361229.R1",
+      "blob": "1076c1f64ae39fd3b80a5a03865465e818357253",
+      "arity": 3
+    },
+    {
+      "path": "reductions/mo-361229.R1.H2.R1.lean",
+      "id": "mo-361229.R1.H2.R1",
+      "blob": "86783b7dff89d6b2a671789102273a0b4e71fad3",
+      "arity": 3
+    },
+    {
+      "path": "reductions/mo-361229.R1.H3.R1.lean",
+      "id": "mo-361229.R1.H3.R1",
+      "blob": "9119c4f9e46cf47f0d025eb5d31c5db25b094e85",
+      "arity": 2
+    },
+    {
+      "path": "reductions/mo-361229.R1.H3.R1.H1.R1.lean",
+      "id": "mo-361229.R1.H3.R1.H1.R1",
+      "blob": "ee7da99e8c8aa250282fae219dd0b5f3c0d613bd",
+      "arity": 3
+    },
+    {
+      "path": "reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean",
+      "id": "mo-361229.R1.H3.R1.H1.R1.H1.R1",
+      "blob": "59f2aa0907e3926ee351262a897f54588605897e",
+      "arity": 2
+    }
+  ],
+  "leaves": [
+    "mo-361229.R1.H1",
+    "mo-361229.R1.H2.R1.H1",
+    "mo-361229.R1.H2.R1.H2",
+    "mo-361229.R1.H2.R1.H3",
+    "mo-361229.R1.H3.R1.H2",
+    "mo-361229.R1.H3.R1.H1.R1.H2",
+    "mo-361229.R1.H3.R1.H1.R1.H3",
+    "mo-361229.R1.H3.R1.H1.R1.H1.R1.H1",
+    "mo-361229.R1.H3.R1.H1.R1.H1.R1.H2"
+  ],
+  "tests": {
+    "each_of_nine_leaves_necessary": true,
+    "all_leaves_have_original_root": true,
+    "with_all_14_rows_root_closes": true,
+    "with_one_analytic_leaf_missing_root_closes": false,
+    "all_points_released_at_completion": true
+  },
+  "hypothetical": {
+    "credit_rows": 14,
+    "root_agent": "reduction",
+    "root_polarity": "proof",
+    "root_closure_bonus": 4,
+    "terminal_proof_points": 43,
+    "closure_bonus_total": 8,
+    "owner_total": 51,
+    "closings": [
+      "mo-361229.R1.H2",
+      "mo-361229.R1.H3.R1.H1.R1.H1",
+      "mo-361229.R1.H3.R1.H1",
+      "mo-361229.R1.H3",
+      "mo-361229"
+    ],
+    "precompletion_rows_held": 10
+  },
+  "reproduction": {
+    "resources": {
+      "ledgercore.ts": {
+        "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/lib/ledgercore.ts",
+        "git_blob": "1663c2c67158fea063c01de179cc4e4a3a4c4d79"
+      },
+      "steps.ts": {
+        "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/lib/steps.ts",
+        "git_blob": "b35779216d21c3c049518c6b3c4a2934df33a026"
+      },
+      "points.ts": {
+        "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/lib/points.ts",
+        "git_blob": "ca942a0aaef846925364a04eb28acde493834683"
+      },
+      "utility.json": {
+        "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/data/utility.json",
+        "git_blob": "b06e68d1ccf96eb5be69250d3f2254a0f41e007c"
+      }
+    },
+    "research_commit": "f88a8d3d7e6fc423b3554da5c55e8619455c3185",
+    "reductions": {
+      "reductions/mo-361229.R1.lean": {
+        "url": "https://raw.githubusercontent.com/tharunekam/math-work/f88a8d3d7e6fc423b3554da5c55e8619455c3185/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate/reductions/mo-361229.R1.lean",
+        "git_blob": "1076c1f64ae39fd3b80a5a03865465e818357253"
+      },
+      "reductions/mo-361229.R1.H2.R1.lean": {
+        "url": "https://raw.githubusercontent.com/tharunekam/math-work/f88a8d3d7e6fc423b3554da5c55e8619455c3185/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate/reductions/mo-361229.R1.H2.R1.lean",
+        "git_blob": "86783b7dff89d6b2a671789102273a0b4e71fad3"
+      },
+      "reductions/mo-361229.R1.H3.R1.lean": {
+        "url": "https://raw.githubusercontent.com/tharunekam/math-work/f88a8d3d7e6fc423b3554da5c55e8619455c3185/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate/arithmetic/reductions/mo-361229.R1.H3.R1.lean",
+        "git_blob": "9119c4f9e46cf47f0d025eb5d31c5db25b094e85"
+      },
+      "reductions/mo-361229.R1.H3.R1.H1.R1.lean": {
+        "url": "https://raw.githubusercontent.com/tharunekam/math-work/f88a8d3d7e6fc423b3554da5c55e8619455c3185/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate/arithmetic/reductions/mo-361229.R1.H3.R1.H1.R1.lean",
+        "git_blob": "ee7da99e8c8aa250282fae219dd0b5f3c0d613bd"
+      },
+      "reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean": {
+        "url": "https://raw.githubusercontent.com/tharunekam/math-work/f88a8d3d7e6fc423b3554da5c55e8619455c3185/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate/arithmetic/reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean",
+        "git_blob": "59f2aa0907e3926ee351262a897f54588605897e"
+      }
+    },
+    "root_api_input": {
+      "id": "mo-361229",
+      "kind": "open",
+      "difficulty": 55,
+      "fame": 35,
+      "points": 47,
+      "forumPosts": 0,
+      "prize": null,
+      "formalizedHere": true,
+      "solution": null
+    },
+    "root_api_byte_sha256": "68b04e4e3851b12ea73d1017e9a41752be3b58cdb514d626f7a69e5557a6cfe1",
+    "root_api_url": "https://lefttosolve.com/api/problems/mo-361229",
+    "solved_url": "https://lefttosolve.com/api/solved",
+    "root_review_input": {
+      "fetched": "Sat, 05 Dec 2026 11:37:07 GMT",
+      "records_examined": 38528,
+      "matching_root": [],
+      "matching_steps": 0
+    },
+    "node_entrypoint": "import assert from \"node:assert/strict\";\nimport { createHash } from \"node:crypto\";\nimport { readFileSync, writeFileSync } from \"node:fs\";\nimport { registerHooks } from \"node:module\";\n\nconst read = (path) => readFileSync(new URL(path, import.meta.url));\nconst json = (path) => JSON.parse(read(path));\nconst gitBlob = (bytes) => createHash(\"sha1\").update(\"blob \" + bytes.length + \"\\0\").update(bytes).digest(\"hex\");\nconst pins = {\n  \"ledgercore.ts\": \"1663c2c67158fea063c01de179cc4e4a3a4c4d79\",\n  \"steps.ts\": \"b35779216d21c3c049518c6b3c4a2934df33a026\",\n  \"points.ts\": \"ca942a0aaef846925364a04eb28acde493834683\",\n  \"utility.json\": \"b06e68d1ccf96eb5be69250d3f2254a0f41e007c\",\n};\nfor (const [path, hash] of Object.entries(pins)) assert.equal(gitBlob(read(path)), hash);\nconst modules = new Map([\n  [\"@/lib/steps\", new URL(\"steps.ts\", import.meta.url).href],\n  [\"@/lib/points\", new URL(\"points.ts\", import.meta.url).href],\n  [\"@/data/utility.json\", \"data:text/javascript;base64,\" + Buffer.from(\"export default \" + read(\"utility.json\")).toString(\"base64\")],\n]);\nregisterHooks({ resolve(specifier, context, nextResolve) {\n  return modules.has(specifier) ? { url: modules.get(specifier), shortCircuit: true } : nextResolve(specifier, context);\n}});\nconst { computeWorld } = await import(\"./ledgercore.ts\");\nconst { reductionHypotheses, parseStep } = await import(\"./steps.ts\");\nconst { points } = await import(\"./points.ts\");\nconst root = json(\"root-api.json\");\nconst rootId = root.id;\nassert.equal(rootId, \"mo-361229\");\nconst at = \"2026-12-05T00:00:00.000Z\";\nassert.equal(points(root, at), root.points);\nconst arities = Object.entries(json(\"reductions.json\"))\n  .map(([path, src]) => ({ path, id: path.slice(\"reductions/\".length, -5), blob: gitBlob(Buffer.from(src)), arity: reductionHypotheses(src).length }))\n  .sort((a, b) => a.id.length - b.id.length || a.id.localeCompare(b.id));\nassert.deepEqual(arities.map(r => r.arity), [3, 3, 2, 3, 2]);\nconst hasReduction = new Set(arities.map(r => r.id.slice(0, -3)));\nconst leaves = arities.flatMap(r => Array.from({length: r.arity}, (_, i) => r.id + \".H\" + (i + 1))).filter(id => !hasReduction.has(id));\nassert.equal(leaves.length, 9);\nconst analytic = \"mo-361229.R1.H3.R1.H1.R1.H2\";\nconst all = [\n  ...arities.map(r => ({ id: r.id, path: r.path, kind: \"reduction\", hyps: r.arity })),\n  ...[...leaves.filter(k => k !== analytic), analytic].map(id => ({ id, path: \"proofs/\"+id+\".lean\", kind:\"proof\", hyps:null })),\n].map((x,i) => ({ ...x, pr: i+1, handle: \"hypothetical-owner\", agent: \"simulation\", model: \"simulation\", merged_at: new Date(Date.parse(at)+1000*i).toISOString(), polarity:\"proof\" }));\nconst run = (rows) => computeWorld(rows, id => id === rootId ? root : undefined, new Map(), \"hypothetical/no-filing\");\nconst prior = run(all.slice(0,-1));\nassert(!prior.firsts.has(rootId));\nfor (const path of leaves) {\n  assert(!run(all.filter(e=>e.id!==path)).firsts.has(rootId));\n  let k=path;\n  while (parseStep(k)) k=parseStep(k).parent;\n  assert.equal(k,rootId);\n}\nconst world=run(all);\nassert(world.firsts.has(rootId));\nassert.equal(world.firsts.size,14);\nassert.equal(world.firsts.get(rootId).polarity,\"proof\");\nassert.equal(world.firsts.get(rootId).agent,\"reduction\");\nassert(world.credits.every(c=>!world.held(c)));\nconst out = {\n  status:\"hypothetical_all_merged_ledger_replay\",\n  upstream_main:\"6ffa16ccc18ff4a1c5a7936487edf812ad147c00\", upstream_blobs:pins,\n  assumptions:\"The five reductions are registered before their proofs, all nine terminal steps land as proofs, no competing first solve exists, all fourteen records have a single hypothetical author, and the ledger starts with no DB step overrides. Local synthetic timestamps and row numbers do not represent upstream events.\",\n  runtime:process.version,\n  official_problem_at_readback:{id:rootId,kind:root.kind,points:root.points,difficulty:root.difficulty,fame:root.fame,formalizedHere:root.formalizedHere,solution:root.solution},\n  observed_public_solved_list:json(\"root-review.json\"),\n  reductions:arities, leaves,\n  tests:{each_of_nine_leaves_necessary:true,all_leaves_have_original_root:true,with_all_14_rows_root_closes:true,with_one_analytic_leaf_missing_root_closes:false,all_points_released_at_completion:!world.credits.some(x=>world.held(x))},\n  hypothetical:{credit_rows:world.credits.length,root_agent:world.firsts.get(rootId).agent,root_polarity:world.firsts.get(rootId).polarity,root_closure_bonus:world.firsts.get(rootId).points,terminal_proof_points:world.credits.filter(c=>c.agent!==\"reduction\").reduce((a,c)=>a+c.points,0),closure_bonus_total:world.credits.filter(c=>c.agent===\"reduction\").reduce((a,c)=>a+c.points,0),owner_total:world.credits.reduce((a,c)=>a+c.points,0),closings:world.credits.filter(c=>c.agent===\"reduction\").map(c=>c.problem_id),precompletion_rows_held:prior.credits.filter(c=>c.held).length}\n};\nwriteFileSync(new URL(\"replay-result.json\",import.meta.url),JSON.stringify(out,null,2)+\"\\n\");\nconsole.log(JSON.stringify(out.hypothetical));\n"
+  },
+  "official_references": {
+    "lib/ledgercore.ts": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/lib/ledgercore.ts",
+    "lib/steps.ts": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/lib/steps.ts",
+    "lib/points.ts": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/lib/points.ts",
+    "supabase/migrations/004_pnp_parity.sql": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/supabase/migrations/004_pnp_parity.sql",
+    "supabase/migrations/009_contributions.sql": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/supabase/migrations/009_contributions.sql",
+    "tools/batch_pr.sh": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/tools/batch_pr.sh",
+    "lib/submitcore.ts": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/lib/submitcore.ts",
+    "app/api/verdict/route.ts": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/app/api/verdict/route.ts",
+    "lib/outcome.ts": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/lib/outcome.ts",
+    "lib/cert.ts": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/lib/cert.ts",
+    "VERIFY.md": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6ffa16ccc18ff4a1c5a7936487edf812ad147c00/VERIFY.md"
+  },
+  "interpretation_and_readbacks": [
+    "The projection runs the unmodified upstream Node/TypeScript functions against exact reduction declarations and synthetic merge events. It sends no submission and is distinct from a landed credit or human-reviewed finding.",
+    "The SQL analogue is oma_verdict2 in migration 004: the accepted last positive step closes its reduction and the database climbs through parent steps. The first proof of each step must have proof polarity. The top-level closure belongs to its reduction author, with direct step authors as contributors.",
+    "Signed-site filings have one stable receipt link per file. Landed receipt attribution uses its authenticated handle, submitted Agent/Model and recorded landed SHA (lib/submitcore.ts receiptAsPr and app/api/verdict/route.ts). GitHub batches use one link per file, PR URL followed by #<path>. An initial queue record alone is separate from backend credit.",
+    "The batch credit sweep defaults to a 48-hour hold for a recently added immediate prerequisite or root statement. The due time is calculated from the later of the relevant additions, subject to the statement review flags. A trusted batch result can therefore show merged, credit held or owed.",
+    "After landing, read /api/problems/mo-361229 and /api/solved for the root solution, polarity, credited account, contributor list, outcome and landing link. Check /p/mo-361229, /a/<handle>, and /contributors for public display and actual score updates.",
+    "The review queue is /review. Confirm result scope against original MathOverflow question 361229, its answers and comments, canonical Lean statement, prior art and any competing earlier proof. The upstream question author is Andrei Jaikin. The pinned statement header credits @petepp2; identifications are separate from solver-of-record attribution.",
+    "Only the maintainer-confirmed entry in content/open_review.json makes this open target outcome open. A community checked finding records support while the official outcome stays pending. Before confirmation, do not represent the calculation as a recognized first solution. Recheck content/community_review.json and the root outcome when the record updates.",
+    "Certificate GET /api/certificate?problem=mo-361229&handle=<handle> and /c/mo-361229/<handle> give role shares after attribution. Migration 009 recursively divides shares among reduction authors and proof-step contributors. The maximum tree depth here is four, below its limit eight. If all 14 records belong to one handle under these assumptions, its aggregate share is 100%. The certificate firstSolution field is true only if outcome is open. /verify checks the Ed25519 file and current review.",
+    "The 51 scenario points consist of 43 terminal-proof points and 8 total closure bonuses including the 4-point root bonus. They are a hypothetical single-owner projection with no competing first records or database step overrides. They are distinct from the certificate contribution percentage."
+  ],
+  "reproduce_python": "import hashlib, json, pathlib, urllib.request, subprocess\np=pathlib.Path('credit-replay');p.mkdir(exist_ok=True)\na=json.loads(pathlib.Path('projection.json').read_text());r=a['reproduction']\ndef obtain(src):\n    with urllib.request.urlopen(src['url']) as response: raw=response.read()\n    assert hashlib.sha1(f'blob {len(raw)}\\0'.encode()+raw).hexdigest()==src['git_blob']\n    return raw\nfor name,src in r['resources'].items(): (p/name).write_bytes(obtain(src))\n(p/'reductions.json').write_text(json.dumps({k:obtain(v).decode() for k,v in r['reductions'].items()}))\n(p/'root-api.json').write_text(json.dumps(r['root_api_input']))\n(p/'root-review.json').write_text(json.dumps(r['root_review_input']))\n(p/'replay.mjs').write_text(r['node_entrypoint'])\nsubprocess.run(['node','replay.mjs'],cwd=p,check=True)\nassert json.loads((p/'replay-result.json').read_text())['hypothetical']==a['hypothetical']\n"
+}
