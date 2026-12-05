@@ -1,0 +1,76 @@
+name: W10 MO511399 five-million coefficient frontier
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - .github/workflows/w10-mo511399-five-million.yml
+      - research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/five-row-next/jobs.json
+permissions:
+  contents: read
+env:
+  PACKET: research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/five-row-next
+jobs:
+  plan:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.make.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/five-row-next/
+      - id: make
+        run: |
+          set -euo pipefail
+          matrix="$(python3 -B "$PACKET/plan_frontier.py" "$PACKET/jobs.json")"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+  certify:
+    needs: plan
+    runs-on: ubuntu-24.04
+    name: Search fifth-mark row ${{ matrix.row }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      ROW: ${{ matrix.row }}
+      FIRST: ${{ matrix.start }}
+      LAST: ${{ matrix.stop }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/five-row-next/
+      - name: Verify and compile exact frozen sources
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p receipt
+          printf "%s\n" "$GITHUB_SHA" > receipt/source.txt
+          c++ --version > receipt/compiler.txt
+          (cd "$PACKET" && sha256sum -c SOURCE.sha256)
+          c++ -std=c++20 -O3 -o "$RUNNER_TEMP/five-row" "$PACKET/frontier.cpp"
+      - name: Search the disjoint coefficient interval and save ordinary roots
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 25m python3 -B "$PACKET/worker.py" --binary "$RUNNER_TEMP/five-row" --row "$ROW" --start "$FIRST" --stop "$LAST" --out "$GITHUB_WORKSPACE/receipt/results"
+      - name: Bind each completed checkpoint or candidate to the artifact
+        if: always()
+        run: |
+          set -euo pipefail
+          test -d receipt
+          cd receipt
+          find . -type f ! -name SHA256SUMS ! -name '*.partial' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - name: Retain the exact searched interval and candidate records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo511399-five-million-${{ matrix.row }}-${{ github.sha }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 21
