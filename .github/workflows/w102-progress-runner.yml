@@ -1,0 +1,47 @@
+name: W102 bounded scientific wave
+on:
+  workflow_call:
+    inputs:
+      kind:
+        required: true
+        type: string
+    outputs:
+      more:
+        description: Another wave has unfinished work after a durable mathematical checkpoint
+        value: ${{ jobs.work.outputs.more }}
+permissions:
+  contents: read
+jobs:
+  work:
+    if: >-
+      github.repository == 'tharunekam/math-work' &&
+      github.ref == 'refs/heads/research/math-fleet/w102' &&
+      (inputs.kind == 'census' || inputs.kind == 'positive')
+    concurrency:
+      group: ${{ inputs.kind == 'census' && 'w102-11-deeper-rooted-samples' || 'w102-positive-323-case-3' }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    permissions:
+      contents: write
+    outputs:
+      more: ${{ steps.wave.outputs.more }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - id: wave
+        name: Advance and checkpoint real work
+        env:
+          KIND: ${{ inputs.kind }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          dir=research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323
+          if [[ "$KIND" == census ]]; then
+            python3 "$dir/resume-census.py"
+          else
+            python3 "$dir/extend.py"
+          fi
