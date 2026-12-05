@@ -1,0 +1,139 @@
+{
+  "status": "VERIFIED_COVER_THEOREMS_AND_PARTIAL_LAYER_EVIDENCE",
+  "scope": "The six arbitrary-rank cover declarations have a complete successful kernel run. The separate convex-layer family is tracked here with its first verified components and its initial failing diagnostics.",
+  "canonical_geometry": {
+    "upstream": "lefttosolve2/open-math-agents",
+    "kind": "Canonical geometry prerequisite",
+    "official_verdict": {
+      "file": "proofs/erdos-132.R2.H1.R1.H1.lean",
+      "type": "step",
+      "problem": "erdos-132.R2.H1.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_erdos_132_R2_H1_R1",
+      "errors": [],
+      "target": "OMA.R_erdos_132_R2_H1_R1.H1",
+      "prerequisite": "reductions/erdos-132.R2.H1.R1.lean",
+      "needsReduction": "erdos-132.R2.H1.R1",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMA_AUDIT_beef1f5995b377820af9c3ebdd0e6c90\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "source_sha256": "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777  checker/proofs/erdos-132.R2.H1.R1.H1.lean",
+    "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "command": "OMA_FC=/home/runner/work/math-work/math-work/formal bash tools/check.sh proofs/erdos-132.R2.H1.R1.H1.lean /home/runner/work/math-work/math-work/results/verdict.json",
+    "workflow": "https://github.com/tharunekam/math-work/actions/runs/47523415371",
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47523415371/job/145684524772",
+    "archive_sha256": "1a2a47b16fc7786754c0542479836c4722fea9f542c59cbfd9640f603fd91444",
+    "artifact_id": 15934824302,
+    "exit_code": 0
+  },
+  "first_geometry_run": {
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47525344915/job/145690578542",
+    "source_commit": "cb24183d2cc64dc2c0795396c0ab6b9cdbbea7b8",
+    "command": "lake env lean ExtremeLayerAll.lean",
+    "exit_code": 1,
+    "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": [
+      "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2  upstream/statements/erdos-132.lean",
+      "80f98b45d418c36fd18b2a82686a8db7e952c98cda8e37be8d115894336e9477  upstream/reductions/erdos-132.R2.lean",
+      "1922f40110ba8a48674dfeeb78c38243242756bc2a26a1e1186694d9bd85e110  upstream/reductions/erdos-132.R2.H1.R1.lean",
+      "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",
+      "276e9dc7f5751791734e3ad5d91acabb243c6f87c5285761f26567e17787905c  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/WeightedNeighbors.lean",
+      "663959d1a41b8e2e90485efd877b89e6ac9086ff577efec961866154cfb45e99  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ExtremeLayerSupport.lean",
+      "74fe77c079181f715868605522360a74eb5ab30d301a1c7cba9fa9374bff076e  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ExtremeLayerDeep.lean"
+    ],
+    "kernel_stdout": "ExtremeLayerAll.lean:55:8: warning: declaration uses `sorry`\n'Erdos132.WeightedNeighbors.card_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]\nExtremeLayerAll.lean:3047:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  e ≥ 0\n  0 ≤ e - 2*f ≤ 1\n  c ≥ 0\n  b ≥ 0\n  b - f + g ≤ -1\n  b + c ≥ 0\n  2*b + 2*c - e ≥ 0\n  0 ≤ a ≤ 1\nwhere\n a := ↑(#(upper S d))\n b := ↑(#T)\n c := ↑(#({x ∈ T | 2 ≤ #(N x)} ∩ O))\n e := ↑(#E)\n f := ↑(#E) / 2\n g := ↑(#({x ∈ T | 2 ≤ #(N x)} ∩ O))\n'Erdos132.ExtremeLayerSupport.outer_nonleaf_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_support_extreme' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_extreme' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\nExtremeLayerAll.lean:3197:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 ≤ f ≤ 1\n  0 ≤ e ≤ 1\n  d ≥ 3\n  c ≥ 0\n  2*c - d ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\nwhere\n a := ↑(#(deep A))\n b := ↑(#(extremeSites A))\n c := ↑(#(image (fun p => dist p.1 p.2) A.offDiag) ^ 2)\n d := ↑(#A - 2)\n e := ↑(#(image (fun p => dist p.1 p.2) A.offDiag))\n f := ↑(#(image (fun p => dist p.1 p.2) A.offDiag) ^ 2)\n'Erdos132.ExtremeLayerSupport.surface_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_surface_extreme' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.deep_lt_marked_of_popular' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.rank_one_rare' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.two_rare_from_five' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n##[error]Process completed with exit code 1."
+  },
+  "unchecked_or_rechecking": [
+    "The full rank-one convex-layer and branches aggregate, including the projected deep-layer consequences.",
+    "The equality characterization in the seven-declaration cover replay."
+  ],
+  "standalone_graph_import_fix": "2666c7a0be584728afcef2aae5c1a8ec8452ebec",
+  "candidate_source_check": {
+    "result": "no source declarations containing sorry, admit, axiom, or unsafe",
+    "upstream_statement_exception": "The upstream problem statement's own root theorem contains sorry at statements/erdos-132.lean line 58. Each individual theorem report is checked against propext, Classical.choice, and Quot.sound."
+  },
+  "verified_cover_suite": {
+    "verdict": "PASS",
+    "scope": "Five geometric/counting lemmas and the support form of the arbitrary-k longer-pair-cover theorem; all six approved by the independent rank-free replay.",
+    "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47527360824",
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47527360824/job/145696765384",
+    "runner": "cover",
+    "exit_code": 0,
+    "command": "lake env lean CoverFocused.lean",
+    "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": [
+      "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2  upstream/statements/erdos-132.lean",
+      "80f98b45d418c36fd18b2a82686a8db7e952c98cda8e37be8d115894336e9477  upstream/reductions/erdos-132.R2.lean",
+      "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",
+      "663959d1a41b8e2e90485efd877b89e6ac9086ff577efec961866154cfb45e99  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ExtremeLayerSupport.lean",
+      "73bbea020f65f6b74c8886ac34a76279c8eeb316189fba6c2c7e6505c22573b3  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairStar.lean",
+      "33cecde048402a0b81ea27be7363ac5869013064917f471d846de23b7ef3f79e  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairCover.lean",
+      "9d76c548430587936c1088ad3bb635140b24ad8be4ea2f690d4776b51dca2e68  formal/CoverFocused.lean"
+    ],
+    "exact_repository_commits": [
+      "ead70a711f2f83dd8a1e274fbf498fc51369db38",
+      "6ffa16ccc18ff4a1c5a7936487edf812ad147c00",
+      "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    ],
+    "checked_axioms": {
+      "Erdos132.ExtremeLayerSupport.shielded_nonleaf_neighbors": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_one_of_longer_star": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.support_le_add_one_of_longer_star": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.contacts_nonisolates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.multiplicity_le_cover_square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.support_le_cover_square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "kernel_stdout": "CoverFocused.lean:55:8: warning: declaration uses `sorry`\n'Erdos132.ExtremeLayerSupport.shielded_nonleaf_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nCoverFocused.lean:1412:15: warning: This simp argument is unused:\n  Nat.succ_eq_add_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos132.ExtremeLayerSupport.contacts_nonisolates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_cover_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_cover_square' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "previously_verified_components": {
+    "Erdos132.WeightedNeighbors.card_arcs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos132.ExtremeLayerSupport.outer_nonleaf_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos132.ExtremeLayerSupport.surface_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "pinned_inputs": {
+    "upstream_repo": "lefttosolve2/open-math-agents",
+    "upstream_commit": "6ffa16ccc18ff4a1c5a7936487edf812ad147c00",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "verified_cover_source": "ead70a711f2f83dd8a1e274fbf498fc51369db38"
+  }
+}
