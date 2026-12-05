@@ -83,8 +83,7 @@ theorem certify {A B : Finset Plane} {t : ℝ} (good : t∉bad A B)
     UniqueCrossLengths A (translated t B) := by
   classical
   have card : (crossSpectrum A (translated t B)).card=A.card*(translated t B).card := by
-    rw [cross_card good,offset_image,card_image_of_injOn inj,card_product]
-    simp [translated]
+    rw [cross_card good,offset_image,card_image_of_injOn inj,card_product] <;> simp [translated]
   have unique : Set.InjOn (fun e : Plane×Plane => dist e.1 e.2)
       (↑(A×ˢtranslated t B) : Set (Plane×Plane)) := by
     apply injOn_of_card_image_eq
