@@ -460,7 +460,7 @@ theorem landmark_error_count (color : V → Bool) (shared : V → V → ℕ)
     exact sample_loss_bound _ _ _ _ _ _ _ _ _ summ hf hm
   have total_const (a : ℕ) : (∑ _s : Fin k → V, a) = a*n^k := by
     change _ = a * (Fintype.card V)^k
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul, Nat.cast_id]
     exact Nat.mul_comm _ _
   have sum_scaled (a : ℕ) (g : (Fin k → V) → ℕ) :
       (∑ s, a*g s) = a * ∑ s, g s := (Finset.mul_sum _ _ _).symm

@@ -184,11 +184,11 @@ theorem triple_triangle [Fintype V] (F G H : V → V → V → Bool) :
 
 private theorem sum_ab [Fintype V] (f : V → V → ℕ) :
     (∑ a : V, ∑ b : V, ∑ _c : V, f a b) = Fintype.card V * (∑ a, ∑ b, f a b) := by
-  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.cast_id, ← Finset.mul_sum]
 
 private theorem sum_ac [Fintype V] (f : V → V → ℕ) :
     (∑ a : V, ∑ _b : V, ∑ c : V, f a c) = Fintype.card V * (∑ a, ∑ b, f a b) := by
-  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.cast_id, ← Finset.mul_sum]
 
 private theorem sum_bc [Fintype V] (f : V → V → ℕ) :
     (∑ _a : V, ∑ b : V, ∑ c : V, f b c) = Fintype.card V * (∑ a, ∑ b, f a b) := by simp
@@ -270,7 +270,7 @@ theorem bounded_vertex_predictor {n k l m d L : ℕ} (dflt : Bool)
     (fun j a b => readRow (ql j a) (ql j b)) u
   have hsp := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin k))) (fun i _ => hp i)
   have hsq := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin l))) (fun j _ => hq j)
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsp hsq
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_id] at hsp hsq
   rw [Fintype.card_fin] at core
   apply core.trans
   have h := Nat.mul_le_mul_left n (Nat.add_le_add (Nat.mul_le_mul_left 3 hsp) hsq)
@@ -345,7 +345,7 @@ theorem expected_graphPredict_error [Fintype V] [DecidableEq V]
   simp only [← Finset.mul_sum]
   apply hagg.trans_eq
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
-    nsmul_eq_mul, pow_two, badOrdered, D, n, offset]
+    nsmul_eq_mul, Nat.cast_id, pow_two, badOrdered, D, n, offset]
   ring
 
 end W390AnchorBlocks
