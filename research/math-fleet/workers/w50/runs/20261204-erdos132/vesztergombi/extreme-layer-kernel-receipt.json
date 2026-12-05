@@ -1,6 +1,6 @@
 {
   "status": "VERIFIED_INNER_COVER_AND_REFINED_BRANCHING_BOUNDS_WITH_DEEP_COROLLARY_REPLAY_PENDING",
-  "scope": "All seventeen inner-neighbor declarations and six arbitrary-rank cover declarations have complete successful kernel runs. Both standalone graph modules pass. The refined rank-one inequality and extremity of its branching sites have clean individual kernel reports in the separate full aggregate; the final deep-layer corollaries are under corrective replay.",
+  "scope": "All seventeen inner-neighbor declarations and all seven arbitrary-rank cover and one-outlier equality declarations have complete successful kernel runs. Both standalone finite graph modules pass. The refined rank-one inequality and extremity of its branching sites have clean individual kernel reports. The final convex-layer corollaries remain under corrective replay.",
   "canonical_geometry": {
     "upstream": "lefttosolve2/open-math-agents",
     "kind": "Canonical geometry prerequisite",
@@ -49,8 +49,7 @@
   },
   "unchecked_or_rechecking": [
     "The first rank-one convex-layer bounds and small-distance cardinality estimate, with direct fixes at 3cf98dbb1461d1ca25915811dc0f3e190d199d5a.",
-    "The final deep-interior branching and longer-star implications, with the support explicitly unified at 9c8e3280993ffafec3afdf049c766195f17e6330.",
-    "The seven-declaration cover and equality replay."
+    "The final deep-interior branching and longer-star implications, with the support explicitly unified at 9c8e3280993ffafec3afdf049c766195f17e6330."
   ],
   "standalone_graph_import_fix": "2666c7a0be584728afcef2aae5c1a8ec8452ebec",
   "candidate_source_check": {
@@ -338,5 +337,81 @@
       }
     ],
     "kernel_stdout": "ExtremeLayerAll.lean:55:8: warning: declaration uses `sorry`\n'Erdos132.WeightedNeighbors.card_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]\nExtremeLayerAll.lean:3047:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  e ≥ 0\n  0 ≤ e - 2*f ≤ 1\n  c ≥ 0\n  b ≥ 0\n  b - f + g ≤ -1\n  b + c ≥ 0\n  2*b + 2*c - e ≥ 0\n  0 ≤ a ≤ 1\nwhere\n a := ↑(#(upper S d))\n b := ↑(#T)\n c := ↑(#({x ∈ T | 2 ≤ #(N x)} ∩ O))\n e := ↑(#E)\n f := ↑(#E) / 2\n g := ↑(#({x ∈ T | 2 ≤ #(N x)} ∩ O))\n'Erdos132.ExtremeLayerSupport.outer_nonleaf_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_support_extreme' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_extreme' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\nExtremeLayerAll.lean:3196:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 ≤ d ≤ 1\n  0 ≤ c ≤ 1\n  b ≥ 3\n  a ≥ 0\n  2*a - b ≥ 0\nwhere\n a := ↑(#(image (fun p => dist p.1 p.2) A.offDiag) ^ 2)\n b := ↑(#A - 2)\n c := ↑(#(image (fun p => dist p.1 p.2) A.offDiag))\n d := ↑(#(image (fun p => dist p.1 p.2) A.offDiag) ^ 2)\n'Erdos132.ExtremeLayerSupport.surface_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_surface_extreme' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.deep_lt_marked_of_popular' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.rank_one_rare' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.two_rare_from_five' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.critical_second_of_few_rare' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Erdos132.WeightedNeighbors.card_arcs_refined' depends on axioms: [propext, Classical.choice, Quot.sound]\nExtremeLayerAll.lean:3421:36: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  k ≥ 0\n  j ≥ 0\n  i ≥ 0\n  h ≥ 0\n  g ≥ 0\n  f ≥ 0\n  e ≥ 0\n  e + i ≥ 5\n  2*e - j - k ≥ -1\n  c ≥ 0\n  c - e ≥ 1\n  b ≥ 0\n  b - e - i ≥ 1\n  2*b - 2*f - g - h ≤ 0\n  0 ≤ a ≤ 1\nwhere\n a := ↑(#(rareDistances A))\n b := ↑(pairMultiplicity A d)\n c := ↑(#({x ∈ surface A | 2 ≤ #(neighbors A d x)} ∩ extremeSites A))\n e := ↑(#(deep A))\n f := ↑(#(A \\ deep A))\n g := ↑(#(branchingSites A (A \\ deep A) d 3))\n h := ↑(#(branchingSites A (A \\ deep A) d 4))\n i := ↑(#(surface A))\n j := ↑(#(branchingSites A (surface A) d 3))\n k := ↑(#(branchingSites A (surface A) d 4))\n'Erdos132.ExtremeLayerSupport.branching_sites_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.twice_multiplicity_le_branching' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.critical_branching_of_few_rare' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\nExtremeLayerAll.lean:3571:28: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  h ≥ 0\n  g ≥ 0\n  f ≥ 1\n  f + h ≥ 5\n  e ≥ 0\n  e - f ≥ 1\n  c ≥ 0\n  c - f - h ≥ 1\n  c - g ≤ 1\n  0 ≤ b ≤ 1\nwhere\n b := ↑(#(rareDistances A))\n c := ↑(pairMultiplicity A d)\n e := ↑(#({x ∈ surface A | 2 ≤ #(neighbors A d x)} ∩ extremeSites A))\n f := ↑(#(deep A))\n g := ↑(#(A \\ deep A))\n h := ↑(#(surface A))\n'Erdos132.ExtremeLayerSupport.shielded_nonleaf_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.no_deep_of_diameter_star' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n##[error]Process completed with exit code 1."
+  },
+  "verified_cover_and_equality_suite": {
+    "verdict": "PASS",
+    "scope": "The arbitrary-k cover theorem, sharp one-outlier bound, and full equality characterization.",
+    "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47527771136",
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47527771136/job/145698038001",
+    "runner": "cover",
+    "exit_code": 0,
+    "command": "lake env lean CoverFocused.lean",
+    "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": [
+      "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2  upstream/statements/erdos-132.lean",
+      "80f98b45d418c36fd18b2a82686a8db7e952c98cda8e37be8d115894336e9477  upstream/reductions/erdos-132.R2.lean",
+      "263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",
+      "663959d1a41b8e2e90485efd877b89e6ac9086ff577efec961866154cfb45e99  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ExtremeLayerSupport.lean",
+      "73bbea020f65f6b74c8886ac34a76279c8eeb316189fba6c2c7e6505c22573b3  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairStar.lean",
+      "33cecde048402a0b81ea27be7363ac5869013064917f471d846de23b7ef3f79e  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairCover.lean",
+      "98378c34ffa9fd4472f8d152a8c32fd0a4d5a51a7ac0105a5005ec8ed33792dc  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairStarEquality.lean",
+      "2c1b8d5acaa47a67fadafea03c62a4a8a0321f89a25189a2fe9ef960a38cd04f  formal/CoverFocused.lean"
+    ],
+    "exact_repository_commits": [
+      "6aa1980c18b17775406442948929e5533c2ff2d8",
+      "6ffa16ccc18ff4a1c5a7936487edf812ad147c00",
+      "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    ],
+    "checked_axioms": {
+      "Erdos132.ExtremeLayerSupport.shielded_nonleaf_neighbors": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_one_of_longer_star": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.support_le_add_one_of_longer_star": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.contacts_nonisolates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.multiplicity_le_cover_square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.support_le_cover_square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.ExtremeLayerSupport.equality_of_popular_one_outlier": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "kernel_stdout": "CoverFocused.lean:55:8: warning: declaration uses `sorry`\n'Erdos132.ExtremeLayerSupport.shielded_nonleaf_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nCoverFocused.lean:1412:15: warning: This simp argument is unused:\n  Nat.succ_eq_add_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos132.ExtremeLayerSupport.contacts_nonisolates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_cover_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_cover_square' depends on axioms: [propext, Classical.choice, Quot.sound]\nCoverFocused.lean:1534:54: warning: This simp argument is unused:\n  or_comm\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCoverFocused.lean:1541:71: warning: This simp argument is unused:\n  hd.ne'\n\nHint: Omit it from the simp argument list.\n  [apply] simp [incidences, hd.ne]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos132.ExtremeLayerSupport.equality_of_popular_one_outlier' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "artifacts": [
+      {
+        "id": 15940925355,
+        "name": "longer-pair-covers",
+        "digest": "sha256:4e5d47edd3e2b83c75adc172337a8a19c9cd660da5d778ca691d82064771af3e"
+      }
+    ]
+  },
+  "related_signed_walk_certificate": {
+    "branch": "evidence/erdos-132-w50-rotation-field",
+    "commit": "41f59aabc283a7beba0a164e927e540b684d1d60",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/hosted-triangle-free-and-signed-walk-components.json",
+    "workflow": "https://github.com/tharunekam/math-work/actions/runs/47532414149/job/145715574253"
   }
 }
