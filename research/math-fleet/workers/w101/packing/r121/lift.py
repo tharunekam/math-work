@@ -27,7 +27,7 @@ def axis_segments(side, geometry, axis, split_cross):
     order={group:i for i,group in enumerate(classes)}
     return [order[root(i)] for i in range(len(e))],len(classes)
 
-def families(side, geometry, limit, split_axis=None, extra_height=0, distinct_labels=True):
+def families(side, geometry, limit, split_axis=None, extra_height=0, distinct_labels=True, height_multiple=1):
     original_width=max(x+w for _,x,y,w,h in geometry)
     original_height=max(y+h for _,x,y,w,h in geometry)
     if split_axis is None:
@@ -48,8 +48,9 @@ def families(side, geometry, limit, split_axis=None, extra_height=0, distinct_la
     for i,(l,r,d,u) in enumerate(ribs):
         if u==y_length-1:constant[i]-=extra_height
         if d==y_length-1:constant[i]+=extra_height
-        for j,v,n,start in [(l,-1,x_length,0),(r,1,x_length,0),(d,1,y_length,nx),(u,-1,y_length,nx)]:
-            if j==n-1:b[i]+=v
+        for j,v,n,start,multiple in [(l,-1,x_length,0,1),(r,1,x_length,0,1),
+                                     (d,1,y_length,nx,height_multiple),(u,-1,y_length,nx,height_multiple)]:
+            if j==n-1:b[i]+=v*multiple
             elif j>0:A[i,start+j-1]+=v
     piv=list(sp.Matrix(A.T).rref()[1])
     if len(piv)!=dim:return
@@ -61,7 +62,7 @@ def families(side, geometry, limit, split_axis=None, extra_height=0, distinct_la
     g,j=min((gcd(int(w),den),j) for j,w in enumerate(slope))
     period=den//g
     inv=pow(int(slope[j])//g,-1,period) if period>1 else 0
-    maxside=isqrt(m*limit*(limit+1))
+    maxside=isqrt(m*limit*(limit+1)//height_multiple)
     orientation=np.arange(m,dtype=np.int64)
     for start in range(0,1<<m,2048):
         signs=1-2*((np.arange(start,min(1<<m,start+2048))[:,None]>>orientation)&1)
@@ -82,7 +83,7 @@ def families(side, geometry, limit, split_axis=None, extra_height=0, distinct_la
             cases=((remainder+shift,intercept) for shift in range(0,maxside+1,period))
         for sides,offsets in cases:
             keep=(sides>=2)&(sides<=maxside)
-            if not extra_height:keep &= sides%2==0
+            keep &= (sides*(height_multiple*sides+extra_height))%2==0
             intercepts=offsets[keep]
             sizes=sides[keep]
             if not len(sizes):continue
@@ -93,15 +94,15 @@ def families(side, geometry, limit, split_axis=None, extra_height=0, distinct_la
             if not len(sizes):continue
             zeros=np.zeros(len(sizes),dtype=np.int64)
             X=np.column_stack((zeros,values[:,:nx],sizes))
-            Y=np.column_stack((zeros,values[:,nx:],sizes+extra_height))
+            Y=np.column_stack((zeros,values[:,nx:],height_multiple*sizes+extra_height))
             li,ri,di,ui=np.array(ribs).T
             widths=X[:,ri]-X[:,li];heights=Y[:,ui]-Y[:,di]
             labels=np.minimum(widths,heights)
             ordered=np.sort(labels,axis=1)
             keep=(ordered[:,0]>0)&(ordered[:,-1]<=limit)
             if distinct_labels:keep &= (np.diff(ordered)>0).all(axis=1)
-            keep &= (X>=0).all(axis=1)&(X<=sizes[:,None]).all(axis=1)&(Y>=0).all(axis=1)&(Y<=(sizes+extra_height)[:,None]).all(axis=1)
-            keep &= ((widths*heights).sum(axis=1)==sizes*(sizes+extra_height))
+            keep &= (X>=0).all(axis=1)&(X<=sizes[:,None]).all(axis=1)&(Y>=0).all(axis=1)&(Y<=(height_multiple*sizes+extra_height)[:,None]).all(axis=1)
+            keep &= ((widths*heights).sum(axis=1)==sizes*(height_multiple*sizes+extra_height))
             for left,right in combinations(range(m),2):
                 if not keep.any():break
                 keep &= ((X[:,ri[left]]<=X[:,li[right]]) | (X[:,ri[right]]<=X[:,li[left]]) |
