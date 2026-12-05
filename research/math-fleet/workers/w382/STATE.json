@@ -5,7 +5,7 @@
   "worker_branch": "research/math-fleet/w382",
   "run_id": "w382-erdos142-interval90",
   "status": "IN_PROGRESS",
-  "timestamp": "2026-12-05T22:02:33Z",
+  "timestamp": "2026-12-05T22:34:52Z",
   "scope": "∀ T : Finset ℕ, T ⊆ Icc 1 90 →\n    (T : Set ℕ).IsAPOfLengthFree 4 → T.card ≤ 40",
   "target_path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
   "prerequisite_path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
@@ -31,9 +31,9 @@
     ]
   },
   "protected_claim": {
-    "commit": "28b171b5cc73c7abc1d7ea0917dbd1d28c511bec",
+    "commit": "4ad4ffa945753f3f99e3fdbba4612a10e17e73b9",
     "generation": 2,
-    "expires_at": "2026-12-05T22:36:23Z"
+    "expires_at": "2026-12-05T23:58:13Z"
   },
   "desk": {
     "catalogue_solved": false,
@@ -48,8 +48,8 @@
     "lease_received": false
   },
   "research_checkpoint": {
-    "timestamp": "2026-12-05T18:36:00Z",
-    "scope": "All 4,600 erasure profiles independently checked. Integer certificate search calibrated across 1,011 of 8,281,508 exact 21-point masks. The universal 90-site theorem is open."
+    "timestamp": "2026-12-05T22:34:52Z",
+    "scope": "All 8,281,508 population-21 and 265,779 population-22 physical certificates are independently replayed. A separately generated full catalogue matches both digests. All 2,892 population-23 dual proofs and both population-24 bounds complete the integer argument. Ordinary Lean verification of the two largest populations remains open."
   },
   "verified_parity_core": {
     "compiler": "4.33.1",
@@ -95,14 +95,15 @@
     "report": "search/parity-sweep-local.json",
     "certified_as": "native exhaustive integer search",
     "finished": {
+      "21": 8281508,
       "22": 265779,
       "23": 2892,
-      "24": 2
+      "24": 2,
+      "25": 0
     },
-    "pending": [
-      21,
-      25
-    ]
+    "pending": [],
+    "complete_replay": "census/independent-whole-interval.json",
+    "method": "second capped-search enumerator of the same 45-position four-term progression problem"
   },
   "width45_positive_refutation": {
     "formula_sha256": "c34b00639a2e90c6dffaf41cb919505e853220b15970b2b32ea17da98246d133",
@@ -110,7 +111,18 @@
     "positive_hints": 6940641,
     "resolution_steps": 5525286,
     "standard_kernel_bridge": "checker/positive-resolution-local.json",
-    "full_ground_refutation_kernel_checked": false
+    "full_ground_refutation_kernel_checked": false,
+    "ordinary_interval_jobs": {
+      "run": 47539933452,
+      "source": "94590ed649c6422c851c0c0df73d239cf5d10e14",
+      "succeeded": 26,
+      "total": 28,
+      "remaining": [
+        10,
+        27
+      ],
+      "checked_at": "2026-12-05T22:34:52Z"
+    }
   },
   "native_support_matrix": {
     "cases": 8363664,
@@ -154,7 +166,7 @@
       18,
       24
     ],
-    "full_kernel_run_complete": false,
+    "full_kernel_run_complete": true,
     "predecessor": "ea256c557a19175ef7970286c71faa34f7479641"
   },
   "width45_extension_check": {
@@ -168,7 +180,10 @@
     ],
     "kernel_verified": "general classification soundness and three sample groups",
     "evidence": "checker/extension-witness-fixtures.json",
-    "all_records_kernel_result": "pending"
+    "all_records_kernel_result": "Original hosted job145774474455 succeeded; full receipt inside original artifact15955246713 awaits direct readback.",
+    "original_run": 47552284889,
+    "original_source": "1dcc899bf0702400ea4c823309c5cd8d18857076",
+    "receipt": "checker/extension-closure-original.json"
   },
   "exact_population_reduction": {
     "global_goal": 40,
@@ -207,13 +222,13 @@
     "kernel_result": "pending"
   },
   "protected_checkpoint": {
-    "commit": "28b171b5cc73c7abc1d7ea0917dbd1d28c511bec",
+    "commit": "4ad4ffa945753f3f99e3fdbba4612a10e17e73b9",
     "generation": 2,
-    "expires_at": "2026-12-05T22:36:23Z",
+    "expires_at": "2026-12-05T23:58:13Z",
     "path": "research/math-fleet/workers/w382/STATE.json",
-    "checkpoint_commit": "1353edec658d8d71dd9829a5e63f6303b7b1e1b7",
-    "result_blob": "d9e9d2f3b5accb36a4725e4dc0b623fb9d2d3f35",
-    "original_python_replay": "queued; prior stock planner byte comparison archived"
+    "checkpoint_commit": "3a8c5cb7581fa499b21c3d0f7f654911fe4ae9f4",
+    "result_blob": "378a3bb64a0096f6da7d3ad88256a349b29fc95f",
+    "original_python_replay": "queued; faithful heartbeat port matched to prior exact original-planner output"
   },
   "contiguous_prefixes_verified": {
     "mask_count": 2892,
@@ -339,7 +354,7 @@
     "nodes": 4030873,
     "leaves": 2148326,
     "largest_tree": 1015,
-    "source_catalogue_sha256": "cf25d3078d127dd9d089da067b4fa8ea7e65aacd9eed8bb18eb77117f230101f0",
+    "source_catalogue_sha256": "cf25d3078d127dd9d089da067b4fa8ea7e65aacd9eed8bb18eb7717f230101f0",
     "receipt": "erasures/complete-22-local.json",
     "global_target_open": true,
     "second_replay_commit": "08652239",
@@ -362,9 +377,9 @@
     "scope": "Original geometric column obstructions conditional on membership in the physical rows."
   },
   "contiguous_21": {
-    "verified_prefix_count": 4194304,
+    "verified_prefix_count": 8281508,
     "full_census": 8281508,
-    "leaf_count": 43786218,
+    "leaf_count": 70738203,
     "manifest_commit": "7ce490155bd5cf345b5bab505d0a4d5c6c4b76fb",
     "suffix_bound": 19,
     "verification": "independent integer replay; complete Lean certification pending",
@@ -376,7 +391,11 @@
     "hosted_receipts": "erasures/progress21/all-35-hosted.json",
     "proof_archive_commit": "aa3cc88eb74ef7ffb65578133c7f0464324bb914",
     "formal_replay": false,
-    "hosted_nodes": 133194898
+    "hosted_nodes": 133194898,
+    "original_local_prefixes": {
+      "profiles": 4194304,
+      "leaves": 43786218
+    }
   },
   "all_width45_cubes": {
     "cubes": 96,
@@ -517,10 +536,11 @@
     }
   },
   "current_upstream_check": {
-    "head": "b64d0e8c86179c427ea59ba207233b303adc5c7e",
+    "head": "bc7e0593defdae113570927a6e237acb3cce98d9",
     "parent_introduced": "fda5e55fffa0c7d8902b9bc3db7b4f51eaa52be6",
     "canonical_target_commits": 0,
-    "exact_open_prs": 0
+    "exact_open_prs": 0,
+    "checked_at": "2026-12-05T22:34:52Z"
   },
   "independent_complete_native_proof": {
     "source": "9bd8355bc9c68d4f957da533658ad211f16e1467",
@@ -547,5 +567,16 @@
     "stock_run": 47573003959,
     "macos_run": 47573804304,
     "kernel_verified": false
+  },
+  "contiguous_44_assembly": {
+    "source": "3c8aee44c07242e61d7ce8d075bfe8d955c97281",
+    "run": 47577136737,
+    "status": "queued",
+    "ordinary_kernel_verified": false,
+    "exact_final_upper40": false,
+    "remaining_populations": [
+      21,
+      22
+    ]
   }
 }
