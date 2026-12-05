@@ -6,7 +6,7 @@ import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0,str(Path(__file__).resolve().parent.parent/"resume-family"))
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent/"slope-five"))
 from slope5 import Field
 
 

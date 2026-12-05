@@ -28,9 +28,9 @@ A separate congruence argument determines all three-bit solutions at degree 4s f
 
 ## High-weight inverse restrictions
 
-Write Q=2^m with m odd. Five explicit torus slopes now have written all-degree exclusions using a non-real output with at least six inputs. Slope two, represented by the rotated exponent Q−3, is excluded for every odd m≥7; exhaustive evaluation at m=5 gives four. Slopes five, seven, eleven and thirteen are excluded at every odd m≥5 wherever their powers are permutations. The geometry uses triple-input curves, finite constant-field descent and point counts. The three numerical replay programs verify 19, 42 and 46 direct six-input certificates respectively. Eight Lean lemmas verify selected derivative calculations for slopes five and seven.
+Write Q=2^m. For each slope in {2,5,7,11,13}, a derivative fibre contains at least six inputs for every m≥6 for which the exponent is a permutation. In odd half-degree, slope two, represented by the rotated exponent Q−3, first satisfies this at m=7. Direct evaluation gives four at m=5. The other four slopes are excluded for odd m≥5. For even m, slope two is excluded for all m≥2, slopes five and eleven for m≥4, and slopes seven and thirteen for m≥2. The odd-degree arguments use triple-input curves, finite constant-field descent and point counts, with independent replay of 19, 42 and 46 six-input certificates. The even-degree calculation uses 32 six-input certificates and an exact formula for the number of inputs whose derivative is in the base field. Eleven Lean lemmas about the derivatives of slopes two, five and seven passed the pinned checker. [Lean verification](https://github.com/tharunekam/math-work/actions/runs/47495270680)
 
-[Slopes two and seven](runs/high-weight/slopes-two-seven/README.md) · [Slope five](runs/high-weight/slope-five/SLOPE-FIVE-ALL-ODD.md) · [Slopes eleven and thirteen](runs/high-weight/fixed-slopes/FIXED-SLOPES-11-13.md) · [Fixed-slope theorem](runs/high-weight/fixed-slopes/GENERAL-SMOOTH-DESCENT.md)
+[Slopes two and seven](runs/high-weight/slopes-two-seven/README.md) · [Slope five](runs/high-weight/slope-five/SLOPE-FIVE-ALL-ODD.md) · [Slopes eleven and thirteen](runs/high-weight/fixed-slopes/FIXED-SLOPES-11-13.md) · [Fixed-slope theorem](runs/high-weight/fixed-slopes/GENERAL-SMOOTH-DESCENT.md) · [Even half-degrees](runs/high-weight/even-slopes/EVEN-FIXED-SLOPES.md) · [Exact mass of real derivative outputs](runs/high-weight/even-slopes/REAL-OUTPUT-MASS.md)
 
 ## Remaining mathematical obstacle
 
@@ -38,7 +38,7 @@ For n=2p with p≥5 an odd prime and Q=2^p, restricting an exponent to the inver
 
 [All odd half-degrees for slope five](runs/high-weight/slope-five/SLOPE-FIVE-ALL-ODD.md) · [Independent replay](runs/high-weight/slope-five/replay.txt) · [Lean derivative identities](runs/high-weight/PrimeHalfDerivative.lean) · [Lean receipt](runs/high-weight/PrimeHalfDerivative-receipt.json)
 
- A uniform exclusion across the arbitrary torus residues and the remaining base exponents is still missing.
+A uniform exclusion across the arbitrary torus residues and the remaining base exponents is still missing.
 
 [Prime-half-degree obstruction](runs/quadratic-census/PRIME-HALF-DEGREE-OBSTACLE.md) · [Exact finite-field derivative moment criterion](runs/derivative-moments/DerivativeMoments.lean)
 

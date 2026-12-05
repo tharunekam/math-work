@@ -15,7 +15,7 @@ An integer with low p bits equal to A and high p bits equal to T denotes A+Tω, 
 python3 verify-fixed.py
 ```
 
-The optional search script specializes the trace resultants in resultants.jsonl. Its Field helper is shared with the separate slope-five packet at ../resume-family/slope5.py. The first six symbolic resultants can be regenerated with SymPy. Finite search trials in fixed-witnesses.csv may denote a prescribed-output trial or a direct random input index; the witness validation only uses the explicit inputs, output, field polynomial, parameter a and half-degree.
+The optional search script specializes the trace resultants in resultants.jsonl. Its Field helper is shared with the separate slope-five packet at ../../slope-five/slope5.py. The first six symbolic resultants can be regenerated with SymPy. Finite search trials in fixed-witnesses.csv may denote a prescribed-output trial or a direct random input index; the witness validation only uses the explicit inputs, output, field polynomial, parameter a and half-degree.
 
 ```sh
 python3 eliminate.py 1 2 3 4 5 6 > resultants.jsonl
