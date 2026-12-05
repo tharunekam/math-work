@@ -7,7 +7,7 @@
 #include <set>
 #include <vector>
 
-using Columns = std::array<unsigned char,10>;
+using Columns = std::vector<unsigned char>;
 using Signature = std::array<int,8>;
 
 Columns canonical(const Columns& columns) {
@@ -31,12 +31,12 @@ Columns canonical(const Columns& columns) {
         if(j-i>1) groups.emplace_back(i,j);
         i=j;
     }
-    Columns best;best.fill(255);
+    Columns best(columns.size(),255);
     for (;;) {
         std::array<int,8> relabel{};
         for(int i=0;i<8;++i)relabel[ordered[i]]=1<<i;
-        Columns moved{};
-        for(int j=0;j<10;++j){
+        Columns moved(columns.size());
+        for(int j=0;j<static_cast<int>(columns.size());++j){
             unsigned bits=columns[j];
             while(bits){int v=__builtin_ctz(bits);bits&=bits-1;moved[j]|=relabel[v];}
         }
@@ -50,13 +50,16 @@ Columns canonical(const Columns& columns) {
     return best;
 }
 
-int main(){
+int main(int argc,char** argv){
+    if(argc>2) return 2;
+    int n=argc==1 ? 10 : std::stoi(argv[1]);
+    if(n<1 || n>14) return 2;
     std::set<Columns> seen;
     std::uint64_t raw=0;
     int first;
     while(std::cin>>first){
-        Columns cols{};cols[0]=first;
-        for(int i=1;i<10;++i){int v;if(!(std::cin>>v))return 2;cols[i]=v;}
+        Columns cols(n);cols[0]=first;
+        for(int i=1;i<n;++i){int v;if(!(std::cin>>v))return 2;cols[i]=v;}
         ++raw;
         auto key=canonical(cols);
         if(seen.insert(key).second){

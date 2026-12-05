@@ -16,8 +16,8 @@ struct Blocked {
 };
 
 class Families {
-    static constexpr int vertices = 8, facets = 10;
-    const int exposed_limit;
+    static constexpr int vertices = 8;
+    const int facets, exposed_limit, exposed_floor;
     std::vector<int> tops, triangles, active;
     std::array<std::vector<int>,56> cofaces{};
     std::array<Bits,70> boundary{};
@@ -42,7 +42,7 @@ class Families {
         int left = facets - static_cast<int>(active.size());
         if (__builtin_popcountll(once) > exposed_limit + 4*left) return;
         if (!left) {
-            if (__builtin_popcountll(once) <= exposed_limit && independent(once)) {
+            if (__builtin_popcountll(once) >= exposed_floor && __builtin_popcountll(once) <= exposed_limit && independent(once)) {
                 ++emitted;
                 for (int t : active) std::cout << tops[t] << ' ';
                 std::cout << '\n';
@@ -100,7 +100,7 @@ class Families {
         }
     }
 public:
-    explicit Families(int limit) : exposed_limit(limit) {
+    Families(int count, int limit, int floor) : facets(count), exposed_limit(limit), exposed_floor(floor) {
         for (int mask=0; mask<(1<<vertices); ++mask) {
             if (__builtin_popcount(static_cast<unsigned>(mask)) == 4) tops.push_back(mask);
             if (__builtin_popcount(static_cast<unsigned>(mask)) == 3) triangles.push_back(mask);
@@ -122,8 +122,10 @@ public:
 };
 
 int main(int argc, char** argv) {
-    if (argc != 2) return 2;
-    int exposed_limit = std::atoi(argv[1]);
-    if (exposed_limit < 0 || exposed_limit > 40) return 2;
-    Families(exposed_limit).run();
+    if (argc < 2 || argc > 4) return 2;
+    int count = argc==2 ? 10 : std::atoi(argv[1]);
+    int exposed_limit = std::atoi(argv[argc==2 ? 1 : 2]);
+    int floor = argc==4 ? std::atoi(argv[3]) : 0;
+    if (count<1 || count>14 || exposed_limit<0 || exposed_limit>4*count || floor>exposed_limit) return 2;
+    Families(count,exposed_limit,floor).run();
 }
