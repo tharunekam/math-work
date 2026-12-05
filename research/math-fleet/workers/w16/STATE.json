@@ -884,15 +884,27 @@
   },
   "binary_local_barrier": {
     "branch": "verification/w16-erdos77-binary-local-20261205",
-    "commit": "ceaafc19efa2a7d82970437acc91325fe7140510",
+    "commit": "7d70441eb2da11994072726d9bd6d465837a83cd",
     "directory": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/",
     "components": [
       "BinaryFibers",
       "BinaryGraphCaps",
       "BinaryIsotropic",
-      "BinaryScales"
+      "BinaryScales",
+      "BinaryCapacity",
+      "BinaryScaleBarrier",
+      "BinaryTriple",
+      "BinaryThirdScale",
+      "BinaryTripleException"
     ],
-    "audits": 22,
-    "scope": "Pinned Lean verifies binary graphs of order 2^m-1, degree and two-vertex codegree bounds, a duplicated-coordinate monochromatic clique, and an integer exponent alternating between two rates on interlaced geometric scales. The ambient graphs need not avoid large cliques. The Ramsey root limit remains open."
+    "audits": 44,
+    "scope": "The verified binary graphs and symmetric monotone cap array obey the first- and second-order bounds and the Erdos–Szekeres recursion yet oscillate on interlaced geometric scales. A genuine blue triangle violates the third-order cap on every high subsequence. Overfull triple fibers require a linearly dependent third vertex; for fixed distinct vertices at most one third vertex is exceptional."
+  },
+  "triple_energy": {
+    "verified": true,
+    "source": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTripleEnergy.lean",
+    "receipt": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTripleEnergy.receipt.json",
+    "axiom_audits": 3,
+    "scope": "Exact Parseval formula for square matrices with orthogonal columns of squared norm n. For two balanced sign rows some distinct third row has squared triple correlation at least n. The matrix assumptions are explicit."
   }
 }
