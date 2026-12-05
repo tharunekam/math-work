@@ -30,7 +30,9 @@ theorem hcForwardWalk_history_visits {s : Finset Cell} {active : Set Cell}
       refine ⟨ys,by simpa only [hcForwardWalk,ch] using hy,fun z hz => ?_⟩
       rcases visits z hz with old | ⟨m,hm,eq⟩
       · rcases List.mem_cons.mp old with he | prior
-        · exact Or.inr ⟨1,by omega,by simp [hcForwardWalk,ch,he]⟩
+        · have first : (hcForwardWalk s 1 t a).2 = hcRight a := by
+            rw [hcForwardWalk,ch]
+          exact Or.inr ⟨1, by omega, first.trans he.symm⟩
         · exact Or.inl prior
       · exact Or.inr ⟨m+1,by omega,by simpa only [hcForwardWalk,ch] using eq⟩
     | down =>
@@ -44,7 +46,9 @@ theorem hcForwardWalk_history_visits {s : Finset Cell} {active : Set Cell}
       refine ⟨ys,by simpa only [hcForwardWalk,ch] using hy,fun z hz => ?_⟩
       rcases visits z hz with old | ⟨m,hm,eq⟩
       · rcases List.mem_cons.mp old with he | prior
-        · exact Or.inr ⟨1,by omega,by simp [hcForwardWalk,ch,he]⟩
+        · have first : (hcForwardWalk s 1 t a).2 = hcDown a := by
+            rw [hcForwardWalk,ch]
+          exact Or.inr ⟨1, by omega, first.trans he.symm⟩
         · exact Or.inl prior
       · exact Or.inr ⟨m+1,by omega,by simpa only [hcForwardWalk,ch] using eq⟩
 

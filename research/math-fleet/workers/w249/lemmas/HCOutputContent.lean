@@ -18,9 +18,12 @@ theorem hcTableau_rowLower {shape : YoungDiagram} {k : ℕ} (T : HCTableau shape
   | zero => simpa using T.positive 0 j
   | succ i ih =>
     have hp : (i,j) ∈ shape.cells := shape.up_left_mem (Nat.le_succ i) le_rfl hi
-    have old := ih hp
-    have next := T.cols (Nat.lt_succ_self i) hi
-    omega
+    have old : 1 + (i : ℤ) ≤ T.entry i j := ih hp
+    have next : T.entry i j < T.entry (i+1) j := T.cols (Nat.lt_succ_self i) hi
+    calc
+      1 + ((i+1 : ℕ) : ℤ) = (1 + (i : ℤ)) + 1 := by push_cast; omega
+      _ ≤ T.entry i j + 1 := by omega
+      _ ≤ T.entry (i+1) j := by omega
 
 theorem hcOC_initial {shape : YoungDiagram} {k : ℕ} (T : HCTableau shape k) :
     HCOCBounds shape.cells k 0 ∅ (hcTableauGrid T) := by
