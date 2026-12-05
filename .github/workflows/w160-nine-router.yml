@@ -7,11 +7,13 @@ on:
       - research/math-fleet/workers/w160/vega16/nine/Midpoint.lean
       - research/math-fleet/workers/w160/vega16/nine/Router.lean
       - research/math-fleet/workers/w160/vega16/nine/NumericalMeaning.lean
+      - research/math-fleet/workers/w160/vega16/nine/CellCover.lean
+      - research/math-fleet/workers/w160/vega16/nine/LinearMeaning.lean
       - .github/workflows/w160-nine-router.yml
 
 concurrency:
   group: w160-nine-router
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -74,9 +76,9 @@ jobs:
             awk '$1 != "import"' "evidence/$PROOFS/nine/Midpoint.lean" "evidence/$PROOFS/nine/Router.lean" "evidence/$PROOFS/nine/Interpolation.lean"
             awk '/^set_option / {exit} $1 != "import"' "evidence/$PROOFS/nine/NumericCertificates.lean"
             printf 'end W160NinePacket\n'
-            awk '$1 != "import"' "evidence/$PROOFS/nine/NumericalMeaning.lean"
+            awk '$1 != "import"' "evidence/$PROOFS/nine/NumericalMeaning.lean" "evidence/$PROOFS/nine/CellCover.lean" "evidence/$PROOFS/nine/LinearMeaning.lean"
           } >formal/NineRouterCheck.lean
-          printf '\n#print axioms W160Subdivision.midpoint_covers\n#print axioms W160Router.farkas\n#print axioms W160Router.reconstruct\n#print axioms W160NineMeaning.decoded_leaf\n' >>formal/NineRouterCheck.lean
+          printf '\n#print axioms W160Subdivision.midpoint_covers\n#print axioms W160Router.farkas\n#print axioms W160Router.reconstruct\n#print axioms W160NineMeaning.decoded_leaf\n#print axioms W160CellCover.glue\n#print axioms W160LinearMeaning.reconstruct\n#print axioms W160LinearMeaning.implication\n' >>formal/NineRouterCheck.lean
           sha256sum formal/NineRouterCheck.lean >>result/source.sha256
           printf '%s\n' 'lake env lean NineRouterCheck.lean' >result/command.txt
           rc=0
