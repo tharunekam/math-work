@@ -1,0 +1,57 @@
+name: Refresh concurrent filings for released Green17 H4
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/released-green17-h4-concurrent-filing-refresh.yml]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/audits/20261205T0635Z-released-workers/refresh_pr_roots.py
+            /research/math-fleet/audits/20261205T0635Z-released-workers/scan_deduplicated_source_trees.py
+            /research/math-fleet/audits/20261205T0530Z-mo-460505/whole-open/whole-open-head-base-trees.tsv.gz
+          persist-credentials: false
+      - name: Reuse prior immutable bindings for the concurrent change window
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path("research/math-fleet/audits/20261205T0635Z-released-workers/refresh_pr_roots.py")
+          s=p.read_text()
+          marker="assert len(rows)==47244"
+          assert s.count(marker)==1 and s.count('2026-12-05T04:40:00Z')==1
+          s=s.replace(marker,marker+"\nrows.clear()  # Inspect only incoming changes, preserving established immutable commit bindings.")
+          exec(compile(s.replace("2026-12-05T04:40:00Z","2026-12-05T06:48:00Z"),str(p),"exec"))
+          PY
+      - name: Compare all distinct new head, base, merged and current fork trees
+        env:
+          EXACT_TARGETS: Green14.W_3_17.R1.H1.R1.H4
+          SHARD: 16
+        run: |
+          mkdir -p roster
+          cp released-refreshed-roots.json.gz roster/
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path("research/math-fleet/audits/20261205T0635Z-released-workers/scan_deduplicated_source_trees.py")
+          s=p.read_text()
+          marker="roots=sorted(t for t in allroots if int(t[0],16)==shard)"
+          assert s.count(marker)==1
+          exec(compile(s.replace(marker,"roots=sorted(allroots)"),str(p),"exec"))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: concurrent-update-source-and-retained-fork
+          path: |
+            released-refreshed-roots.json.gz
+            released-refreshed-summary.json
+            source-trees-16.json
+            source-summary-16.json
