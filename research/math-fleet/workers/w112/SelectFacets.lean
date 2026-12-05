@@ -19,7 +19,7 @@ def selectedComplex (X J : Family m) (n : ℕ) : Family m :=
 
 @[simp] theorem mem_selectedComplex {X J : Family m} {s : Face m} :
     s ∈ selectedComplex X J n ↔ s ∈ X ∨ s ∈ J ∨ (s.Nonempty ∧ s.card ≤ n) := by
-  simp [selectedComplex, or_assoc]
+  simp [selectedComplex]
 
 def BasisOnNew (X J : Family m) (p : ℕ) : Prop :=
   ∀ z : Face m → ℤ, Grade (p+1) z → (∀ s, bd z s = 0) →
