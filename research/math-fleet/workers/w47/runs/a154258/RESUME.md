@@ -1,5 +1,13 @@
 # A154258 research checkpoint
 
+## December 5, 17:10 UTC
+
+W251's twice-verified source was filed in the official signed queue as [receipt 43838](https://www.lefttosolve.com/r/43838), envelope 59eae2e4a402dd374da563a9. The signed source, manifest and ledger verification are bound at ce5553d9. This supersedes the ready-to-post W251 fork bundle; no duplicate GitHub PR is due. The W116 publisher selection and W241's signed prerequisite are being rechecked. The prior A349661 shorter proof and its main tracking PR #336 are merged.
+
+For both input parities, seven is exactly the minimum number of distinct odd modulus factors needed to make each representing prime have unique ordered Fibonacci indices throughout a progression. With at most six such primes, there is a positive lower density of inputs with a repeated prime and the repetition count is unbounded. The sharp even progression is 98400744 mod 179096610, the sharp odd example 65570944797 mod 91092620514. The finite lower and upper certificates were independently replayed at 6ec14dc7; the complete analytic proof is f8302854. Both concrete seven-factor profiles passed Lean at 7cb16869. The original two injective progressions are now verified in actual Nat.fib, Nat.Prime and Odd via 91a86b4f. The complete residue-wise repeated-prime frequency alternatives are in c56ad337.
+
+The pinned kernel verified the full Mathlib least-modulus-966 theorem and its exact five classes in 5a9ded60, as well as the standard Fibonacci family applications in 6ec14dc7. The unconditional all-prefix near-prime multiplicity proofs with real Nat.fib/primes passed in edda22b2. The difference-set result and its exact small-gap computation are in cfdd3dd5, and its Lean verification is under active development. Additional second-trillion shards 4, 7 and 8 passed with audited rows. The contiguous computation is 1.2 trillion until the gap after shard 2 is filled. Six of the ten full-size shards have passed. The unrestricted A154258 root remains open.
+
 ## December 5, 16:43 UTC
 
 The second-trillion checker has three independently audited 100-billion-input shards (0f622bcc). Shards 1 and 2 extend the continuous deterministic computation through 1,200,000,000,000. Shard 6 covers 1,500,000,000,001 through 1,600,000,000,000. Each of 120 parity rows reconciles to its expected population with zero missing inputs. The full two-trillion result awaits the other seven shards. The Lean-verified prefix remains one million.
