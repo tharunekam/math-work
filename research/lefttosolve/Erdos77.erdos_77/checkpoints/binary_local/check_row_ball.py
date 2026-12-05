@@ -11,6 +11,7 @@ MODULES = {
     "Support": 4,
     "ErdosFirstMomentExternal": 0,
     "ErdosCellFirstMoment": 3,
+    "RamseyGridBinomial": 3,
     "RamseyRowBallArithmetic": 3,
     "RamseyRowBallCounting": 2,
     "RamseyRowBallNative": 1,
@@ -18,7 +19,9 @@ MODULES = {
     "RamseyRowBallPacking": 4,
     "RamseyRowBallCritical": 2,
     "RamseyRowBallSharp": 3,
-    "RamseyRowBallDegree": 4
+    "RamseyRowBallDegree": 4,
+    "RamseyRowBallScale": 4,
+    "RamseyRowBallEveryLevel": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

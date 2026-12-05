@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-05T23:42:10Z",
+  "updated_at": "2026-12-05T23:48:14Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -2502,5 +2502,66 @@
       }
     },
     "classification": "New near-row clique packing and residual off-diagonal degree inequality with sharpness examples; finite census passed, native kernel gate pending."
+  },
+  "canonical_sqrt_two_liminf_native_20261205": {
+    "run": 47580816366,
+    "job": 145864603427,
+    "suite": "first-moment",
+    "commit": "de0af63442d3a07b1ffba1b42aa47dd0570662b7",
+    "git_blob": "651f3365d0e26e2e7e78986724c05b370ea40367",
+    "sha256": "b114e2f5261ef28b1007e0d14b30d0146d21200fd574aa8146205ba7b57f2543",
+    "bytes": 11101,
+    "receipt_sha256": "a5e07994982c131a80e991a4ee04f7e96b18fbac099a317db244c64b32d224e8",
+    "modules": 14,
+    "verified_axiom_audits": 30,
+    "accepted_modules": [
+      "ErdosFirstMomentExternal",
+      "RamseyBounds",
+      "ErdosFirstMomentFinite",
+      "ErdosFirstMomentAnalytic",
+      "ErdosFirstMomentLinear",
+      "ErdosFirstMomentCluster",
+      "ErdosRamseyModel",
+      "ProbMethodCombinatorics.Ramsey",
+      "ProbMethodCombinatorics.PropertyB",
+      "ProbMethodCombinatorics.LocalLemma"
+    ],
+    "failed": [
+      {
+        "name": "ErdosFirstMomentSharp",
+        "diagnostics": [
+          "Unused tactic linter: `change k + 1 + 2 * ((k + 1).choose 2) = (k + 1) * (k + 1)` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ]
+      },
+      {
+        "name": "ErdosAlteration",
+        "blocked": [
+          "ErdosFirstMomentSharp"
+        ]
+      },
+      {
+        "name": "ErdosSpencerArithmetic",
+        "diagnostics": [
+          "Unknown constant `Real.exp_one_pow`"
+        ]
+      },
+      {
+        "name": "ErdosSpencerChoir",
+        "blocked": [
+          "ErdosSpencerArithmetic"
+        ]
+      }
+    ],
+    "exit": 1,
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47580816366/job/145864603427",
+    "archive_format": "Original deterministic proof-and-stdout ZIP embedded in native workflow output, also carried in the original Actions artifact.",
+    "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/windows-canonical-liminf-47580816366.zip",
+    "classification": "Native strict acceptance of the actual canonical sqrt(2) ≤ liminf proof, by the classical Erdős first-moment lower bound. Ten accepted modules, 30 audited declarations. The larger sharp-constant and Spencer extensions had their own diagnostics in this archive; the parent root limit remains open."
+  },
+  "majority_profile_all_levels_source_20261205": {
+    "source_commit": "14d7b32592cb210492239a7f6afeec11b287ee91",
+    "source": "RamseyRowBallEveryLevel.lean",
+    "finite_level": 331,
+    "classification": "For arbitrary ambient Ramsey-critical graphs, the majority color near-neighbor coefficient improves by floor((k-1)/10) at every level k≥331 and explicit radii. Source with combinatorial and exact integer-entropy proof, independent native verification queued."
   }
 }
