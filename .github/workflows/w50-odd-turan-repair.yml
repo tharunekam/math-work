@@ -1,0 +1,91 @@
+name: Recheck the repaired odd Turán boundary and its geometric consumers
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RareGraphTuran.lean'
+      - '.github/workflows/w50-odd-turan-repair.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-odd-turan-repair-evidence
+  cancel-in-progress: true
+jobs:
+  algebra:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: cea403deed00b417dd9492fbf4b0b23c4f6adad1
+          path: prior
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean and Mathlib toolchain
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - name: Check the repaired graph theorem and both dependent geometric modules
+        run: |
+          set -euo pipefail
+          cd formal
+          git -C ../evidence rev-parse HEAD
+          lake env lean --version
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          mkdir -p OMAStatements ../checked
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          source_root="$GITHUB_WORKSPACE/prior/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          evidence_root="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          for module in finite/RareGraphTuran lines/CollinearRare finite/FrequencyBudget finite/OddRareMass finite/ScarceColourCover finite/OddScarceCore finite/PaletteGraph finite/RareTriangle; do
+            name="${module##*/}"
+            root="$source_root"
+            if [[ "$name" == RareGraphTuran ]]; then root="$evidence_root"; fi
+            cp "$root/$module.lean" "$name.lean"
+            sha256sum "$name.lean"
+            echo "+ lean -j1 -o $name.olean $name.lean"
+            lean -j1 -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
+            python "$evidence_root/checks/audit_lean_log.py" "$name.lean" "$name.log"
+            cp "$name.lean" "$name.log" "$name".olean* ../checked/
+          done
+          cd ../checked
+          sha256sum *.lean *.log *.olean* > SHA256SUMS
+          echo 'Odd-order rare graph boundary and both physical consumers passed; exit status 0'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-odd-turan-repair
+          path: checked/
+          if-no-files-found: error
+          retention-days: 21
