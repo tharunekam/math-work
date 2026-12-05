@@ -34,7 +34,7 @@ theorem all_rows_iff_finite_prefixes (P : ℕ → ℕ → Prop) :
       apply row_local
       intro i hi
       have hm : i ∈ range (H+1) := Finset.mem_range.mpr (by omega)
-      simp [S, hm]
+      exact ⟨fun h => (Finset.mem_filter.mp h).2, fun h => Finset.mem_filter.mpr ⟨hm, h⟩⟩
     rw [hr]
     exact hA n
   · intro cert
@@ -84,7 +84,8 @@ theorem of_sublog_finite_certificates (c : ℝ) (hc : c ≠ 0) (e : ℕ → ℝ)
       ((sumRep A n : ℝ) - c * Real.log n) / Real.log n := by
     field_simp [ne_of_gt hlog]
   rw [Real.dist_eq, hid, abs_div, abs_of_pos hlog]
-  have habs : |e n / Real.log n| < ε := by simpa [Real.dist_eq] using hn
+  have habs : |e n / Real.log n| < ε := by
+    simpa only [Real.dist_eq, sub_zero] using hn
   exact (div_le_div_of_nonneg_right (hA n) hlog.le).trans_lt
     ((le_abs_self _).trans_lt habs)
 
