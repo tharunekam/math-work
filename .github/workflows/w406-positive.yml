@@ -442,7 +442,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [quick, sweep]
+        mode: ${{ fromJSON(contains(github.event.head_commit.message, '[descendants]') && '["descendants"]' || '["quick","sweep"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -455,7 +455,11 @@ jobs:
         run: |
           set -euo pipefail
           src=research/math-fleet/workers/w406/positive
-          python3 "$src/audit_submission_priority.py" "$MODE" "$RUNNER_TEMP/priority/$MODE.json"
+          if [[ "$MODE" == descendants ]]; then
+            python3 "$src/audit_registered_children.py" "$RUNNER_TEMP/priority/$MODE.json"
+          else
+            python3 "$src/audit_submission_priority.py" "$MODE" "$RUNNER_TEMP/priority/$MODE.json"
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w406-filing-priority-${{ matrix.mode }}-${{ github.run_attempt }}
