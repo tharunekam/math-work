@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import Path
 import subprocess
+import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
@@ -74,13 +75,16 @@ def verify(args):
     base = args.central
     trees = json.loads(git(repo, "show", f"{CASE_REF}:{WORKER}/case-replay/index.json"))
     book = json.loads(git(repo, "show", f"{CASE_REF}:{WORKER}/checks/stock-chain/StockProofTree.json"))
-    original = (args.official / "StockProofTree.zip").read_bytes()
+    original = git(repo, "show", f"{CASE_REF}:{ORIGINAL_ARCHIVE}")
     assert git(repo, "rev-parse", f"{CASE_REF}:{ORIGINAL_ARCHIVE}").decode().strip() == oid(original)
-    nested = (args.official / "ft-reduction/checker.zip").read_bytes()
+    nested = git(repo, "show", f"{NESTED_REF}:{NESTED_ARCHIVE}")
     assert git(repo, "rev-parse", f"{NESTED_REF}:{NESTED_ARCHIVE}").decode().strip() == oid(nested)
-    publisher = (ROOT / "inputs/oma_publish.py").read_bytes()
+    publisher = git(repo, "show", f"{base}:tools/oma_publish.py")
     assert git(repo, "rev-parse", f"{base}:tools/oma_publish.py").decode().strip() == oid(publisher)
-    pub = module(ROOT / "inputs/oma_publish.py")
+    with tempfile.TemporaryDirectory() as scratch:
+        source_file = Path(scratch) / "oma_publish.py"
+        source_file.write_bytes(publisher)
+        pub = module(source_file)
     ready = json.loads(git(repo, "show", f"{base}:{PUBLISH}/ready.json"))
     existing = {r["path"] for r in ready["files"]}
     assert set(CASE_LABELS.values()).isdisjoint(existing)
@@ -178,5 +182,4 @@ if __name__ == "__main__":
     parser.add_argument("--central",required=True)
     parser.add_argument("--upstream",required=True)
     parser.add_argument("--out",type=Path,default=ROOT/"followup")
-    parser.add_argument("--official",type=Path,default=ROOT.parent/"w138-split/official-current")
     verify(parser.parse_args())
