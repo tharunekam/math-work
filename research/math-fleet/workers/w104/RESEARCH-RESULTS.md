@@ -6,11 +6,18 @@ The exact registered theorem asks for the number of Frobenius orbits in every ev
 |---|---:|---|
 | 20 | 3 | Four Lean modules passed at the pinned toolchain, including the theorem about the canonical sequence. The axiom guard checked 214 declarations. |
 | 22 | 21 | All 21,142 normalized lifts were checked. Full-field witnesses cover the last 246 nonstandard orbits in 123 reciprocal pairs. [Degree-22 verification](runs/degree22/README.md) |
+| 26 | 25 | Independent rebuild of W23. A total of 177 six-input certificates cover the final 354 nonstandard orbits. [Evidence](runs/degree26/README.md) |
+| 28 | 3 | Independent rebuild of W23, including all 16 residual exclusions. [Evidence](runs/degree28/README.md) |
+| 30 | 17 | The degree-60 project rebuilt the complete degree-30 base and verified its last 110 negative orbits. [Evidence](runs/degree60/README.md) |
+| 32 | 1 | Independent rebuild of W23. The relative-trace-one and base witnesses exclude 32,767 of the 32,768 projected candidates. [Evidence](runs/degree32/README.md) |
 | 34 | 33 | Exhaustive arithmetic classification of 336,849,900 unit-exponent orbits. Independent programs replayed the exclusions. |
 | 36 | 3 | Exhaustive classification of 725,594,112 unit orbits. The final 18 nonstandard orbits were eliminated by nine explicit reciprocal-pair certificates. [Degree-36 result and replay](runs/degree36/README.md) |
 | 38 | 37 | Exhaustive arithmetic classification of 4,822,382,628 unit-exponent orbits, with 372 reciprocal pairs in the final witness set. |
 | 40 | 1 | Exhaustive arithmetic classification of 11,842,560,000 unit-exponent orbits. Only the inverse orbit survived. |
+| 42 | 25 | Exhaustive classification of 57,802,864,896 orbits, with ten full-field certificates for the final 20 nonstandard classes. [Evidence](runs/degree42/README.md) |
+| 44 | 3 | All seven hosted shards passed. Fourteen independently verified certificates cover the final 28 nonstandard classes among 200,778,006,528 orbits. [Evidence](runs/degree44/README.md) |
 | 48 | 1 | The degree-16 and degree-24 restrictions leave 64,512 normalized candidates. Witnesses exclude 64,509 on the first two slices and both remaining noninverse powers in the full field. [Certificates and replay](runs/degree48/DEGREE48.md) |
+| 60 | 3 | 396,000 projected classes, 395,997 nonstandard. The 27-file evidence packet includes the original witnesses and independent replay. [Evidence](runs/degree60/README.md) |
 
 [Degree-20 proof and receipt](runs/degree20/README.md) · [Finite-field counts, verification status and certificate digests](runs/quadratic-census/FINITE-REPLAY.json)
 
@@ -55,3 +62,9 @@ The clean submission branch now carries exactly the verified reduction as a sing
 For the quadratic extension, each unordered collision of two distinct trace-one norm parameters gives exactly two disjoint groups of four inputs, with explicit real derivative outputs. This yields an exact histogram, and the necessary inequality `3C+U ≤ Q−1−|B|` for all real fibers to have size at most four, where C counts unordered parameter collisions, U counts singleton bins outside the base derivative image B. In the inverse-base case this improves the general mass-only exclusion threshold from Q/4 to approximately Q/6. The replay tests every unit torus residue in half-degrees 2–10 and compares 100 complete direct real histograms against the reconstruction. At half-degree 8 it excludes 254 of 256 residues; at half-degree 10 it excludes 790 of 800. This is a written mathematical result with arithmetic replay, not a Lean proof of H4 or an upstream submission. [Proof, full data and replay](runs/high-weight/real-fiber-profile/README.md).
 
 W23 previously proved slope four for m≥6, slope two for m≥6, slope seven in even half-degrees and a large-half-degree bound for every fixed dyadic slope. The W104 slope-four argument additionally covers m=4,5. Its 35 certificates, independent descent and four verified Lean identities are archived with the source comparisons. [Slope four](runs/high-weight/slope-four/README.md) · [Slopes two and seven](runs/high-weight/slopes-two-seven/README.md).
+
+## Simultaneous subfield restrictions
+
+The exact counts now yield a common inverse restriction on seven subfields in every dimension divisible by 10,080. In degree 96 every possible noninverse four-uniform unit exponent has binary weight from 47 through 78. The connected-subfield argument and a binary carry proof give the excluded weights. [Proof and numeric verification](runs/torus-subfields/CONNECTED-SUBFIELDS.md)
+
+The three accepted R1 children now have a research-side publication packet with the exact official verdicts, parent digest and draft batch. [Held packet](runs/official-reduction-steps/publication/HELD.json)
