@@ -1,12 +1,10 @@
+import PlanarSectors
 import OMAStatements.S_wp_shephard_s_problem_a_k_a_durer_s_conjecture
 
 namespace DurerFleet
 
 open OMA.S_wp_shephard_s_problem_a_k_a_durer_s_conjecture
 open scoped RealInnerProductSpace
-
-/-- Signed area of the parallelogram with the specified ordered sides. -/
-def det (u v : E2) : ℝ := u 0 * v 1 - u 1 * v 0
 
 private theorem parallel_of_det_zero {u v : E2} (hu : u ≠ 0) (h : det u v = 0) :
     ∃ r : ℝ, v = r • u := by
@@ -46,7 +44,7 @@ private theorem orient_edge_map {W : Type*} [NormedAddCommGroup W] [InnerProduct
     (e : W ≃ₗᵢ[ℝ] E2) (u v : W) (u' z : E2) (hu : ‖u‖ = ‖u'‖)
     (hn : ¬ ∃ r : ℝ, v = r • u) (hz : det u' z ≠ 0) :
     ∃ g : W ≃ₗᵢ[ℝ] E2, g u = u' ∧ det u' (g v) * det u' z < 0 := by
-  let g := e.trans ((ℝ ∙ (e u - u'))ᗮ.reflection)
+  let g := e.trans (((ℝ ∙ (e u - u'))ᗮ).reflection)
   have hgu : g u = u' := Submodule.reflection_sub ((e.norm_map u).trans hu)
   have hu0 : u' ≠ 0 := by
     intro h
