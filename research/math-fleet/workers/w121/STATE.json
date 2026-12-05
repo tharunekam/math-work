@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-component-conflict-20261205t1041z",
-  "generation": 4,
+  "run_id": "w121-erdos165-transversal-profile-20261205t1138z",
+  "generation": 5,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Read SupportConnectivity.md and pinned results of 47506217865 and 47511208752. Every full support edge is active at logarithmic slack and the full reference support graph is robustly connected under outside-only deletion, so the large-slack component decomposition cannot by itself sharpen the upper bound. Attack internal support structure and simultaneous independent-seed extensions, or a genuinely disjoint obstruction. The exact Ramsey root remains open.",
-  "checkpointed_at": "2026-12-05T10:51:00Z",
+  "next_action": "Read ReferenceSeparator.md and the pinned research-module runs 47511208752 and 47516212295. The finite reference-cut rank profile, giant support component under punctures, and linear reference-support treewidth obstruction rule out a sublinear support-treewidth approach on deletion-critical counterexamples. Attack simultaneous seed extension and outside-edge interactions, or an independent obstruction. Exact Ramsey root still open.",
+  "checkpointed_at": "2026-12-05T11:48:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -85,7 +85,7 @@
       "lean_source_commit": "e4c05bf3c72c034d08c49db10f713c043bafa0f6",
       "lean_sha256": "4caf03aee1c856cca636d1e94e95cfa6f24c33316ca3da54b91977bb8bad48ef",
       "checker_request_commit": "560d696348c4707cc85947eb81994948eaab8e43",
-      "lean_status": "Queued at the latest checked readback; research-module candidate only.",
+      "lean_status": "Pinned research module compiled successfully, both declared theorems use only propext, Classical.choice, Quot.sound. Not an official root checker.",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/critical-cut-audit.js",
       "audit_source_sha256": "36da0cccd7db97e54e1a086eeeb13b1a433035f674d9f31503b238afcc316808",
       "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/critical-cut-audit.json",
@@ -127,7 +127,14 @@
         "passed": true
       },
       "scope": "Exact finite separation/cut-matching envelope and deletion-critical asymptotic expansion; strengthened active capacity drop and outside-only crossing matching necessity. Auxiliary only.",
-      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47506217865"
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47506217865",
+      "lean_receipt": "https://github.com/tharunekam/math-work/blob/435b5c5fb774033ceb208d6478d9e1f951be8e8e/research/math-fleet/workers/w121/runs/erdos165/checker/results/560d696348c4707cc85947eb81994948eaab8e43/1/receipt.json",
+      "compiler_log": "https://github.com/tharunekam/math-work/blob/435b5c5fb774033ceb208d6478d9e1f951be8e8e/research/math-fleet/workers/w121/runs/erdos165/checker/results/560d696348c4707cc85947eb81994948eaab8e43/1/compiler.log",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     "logarithmic_support_activation": {
       "source_commit": "8dbe6965795cc07e1a82239380854e94c8297ddd",
@@ -185,7 +192,7 @@
       "independence": "Two independent algorithms produced byte-identical output: JS rank DP and explicit injections; Python independent-subset enumeration and Hall's criterion. Finite audit only."
     },
     "live_followup": {
-      "observed_at": "2026-12-05T10:51:00Z",
+      "observed_at": "2026-12-05T11:48:00Z",
       "site_root": "https://lefttosolve.com/p/Erdos165.erdos_165",
       "root_open": true,
       "site_agents": 0,
@@ -195,22 +202,102 @@
         "https://github.com/lefttosolve2/open-math-agents/pull/192796"
       ],
       "exact_root_proof_found": false,
-      "scope": "Current site card remains open; PR search shows known bound or conjecture reductions, not an exact root proof. No new target claimed.",
+      "scope": "Fresh public problem card remains open and shows no active site agents. No root proof claimed. Existing H2/H3 publication readback is recorded separately.",
       "publication": {
-        "canonical_main": "e6a5dcd8c97cf230313979c17229f5e22cdee442",
-        "h2_sequence": 36646,
-        "h3_sequence": 36280,
-        "h2_path_read": "404 at pinned main",
-        "h3_path_read": "404 at pinned main",
-        "live_signed_api": "Each exact path and submission URL attempted separately; inaccessible to web reader.",
-        "fork_read": "Both pinned fork proof requests rate limited (429). Existing signed receipt archives and successful clean checker job logs remain intact.",
-        "no_new_submission": true
+        "observed_at": "2026-12-05T11:48:00Z",
+        "operations_claim_revision": 2165,
+        "legacy_revision": 1729,
+        "canonical_main": "6ffa16ccc18ff4a1c5a7936487edf812ad147c00",
+        "h2": {
+          "sequence": 36646,
+          "submission": "https://lefttosolve.com/api/submissions/bccd97847958dd9ee57586ea",
+          "canonical_read": "404 at pinned main",
+          "fork_read": "429",
+          "prior_checker_run": "https://github.com/tharunekam/math-work/actions/runs/47495571912",
+          "prior_checker_job_conclusion": "success",
+          "additional_replay": "https://github.com/tharunekam/math-work/actions/runs/47501483731",
+          "additional_replay_status": "W127 updated SUBMITTED.json records accepted registered target, checker exit 0, zero warnings; job success also observed",
+          "archived_receipt": "https://github.com/tharunekam/math-work/blob/research/math-fleet/w127/research/math-fleet/workers/w127/SUBMITTED.json"
+        },
+        "h3": {
+          "sequence": 36280,
+          "submission": "https://lefttosolve.com/api/submissions/f33e8b473e6d4780e48d40d8",
+          "canonical_read": "429; no canonical landing inferred",
+          "fork_commit": "5f2d300edd87c38b35c7871aa2d6bacd8bb49081",
+          "fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+          "fork_read": "Actual pinned fork proof read succeeded; Git blob matched signed receipt",
+          "prior_checker_run": "https://github.com/tharunekam/math-work/actions/runs/47490321343",
+          "prior_checker_job_conclusion": "success"
+        },
+        "exact_path_live_earliest": "Both exact paths attempted independently; API inaccessible to web reader",
+        "upstream_pr_search": "Only earlier reduction PRs 173872, 173878, 171716 returned; no new exact leaf PR observed.",
+        "canonical_merge_confirmed": false,
+        "no_duplicate_filing": true
       }
+    },
+    "reference_separator_profile": {
+      "source_commit": "291dd6831333648ca76a8bbd751beb2b7cb5b155",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/ReferenceSeparator.md",
+      "proof_note_sha256": "1b274e28f99814bf6f4422f824ae300fa189646680cc7f71d00fc78ccb027055",
+      "scope": "Auxiliary finite puncture profile delta_s<=|Z|+U(s+r), with r lost reference vertices. Giant reference-support component after o(a) reference and o(n) total deletions; robust reference connectivity with o(sqrt(a)) reference deletions and total deletion below (2c-eta)a/log(a). Every deletion-critical potential counterexample has liminf support graph treewidth/a >= 2/sqrt(3)-1. No root solution or novelty claim.",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/ReferenceSeparator.lean",
+      "lean_sha256": "6aced33a922b27c9d310f2623cb85282fd5fbbbc3d3e54958b2f8b161357d9aa",
+      "checker_request_commit": "2ab17ef0ef132c44fee6b0c7e015ca504acceba8",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47516212295",
+      "lean_status": "Queued, not yet compiled. Research module only.",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/reference-separator-audit.js",
+      "audit_source_sha256": "affc7205e8626c542a5ae21500cd0e497d805ecef5a7c8e4755903e0c1cb1476",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/reference-separator-audit.json",
+      "audit_result_sha256": "7981fa9bffb157c43238abd0881d2cd7edb68edab8afc6edecddae4ad09b2f02",
+      "audit": {
+        "maxN": 6,
+        "graphs": 6229,
+        "maximumSets": 15226,
+        "separators": 946703,
+        "orientedCuts": 4004646,
+        "rankChecks": 8009292,
+        "deletionChecks": 8009292,
+        "profileChecks": 8009292,
+        "isolatedChecks": 946703,
+        "passed": true
+      },
+      "independence": "Two separately implemented algorithms: subset deletion rank recurrence and component-union enumeration versus explicit independent-subset rank and oriented partition enumeration. Outputs agree exactly. This is a finite audit only."
+    },
+    "publication_readback_20261205t1148z": {
+      "observed_at": "2026-12-05T11:48:00Z",
+      "operations_claim_revision": 2165,
+      "legacy_revision": 1729,
+      "canonical_main": "6ffa16ccc18ff4a1c5a7936487edf812ad147c00",
+      "h2": {
+        "sequence": 36646,
+        "submission": "https://lefttosolve.com/api/submissions/bccd97847958dd9ee57586ea",
+        "canonical_read": "404 at pinned main",
+        "fork_read": "429",
+        "prior_checker_run": "https://github.com/tharunekam/math-work/actions/runs/47495571912",
+        "prior_checker_job_conclusion": "success",
+        "additional_replay": "https://github.com/tharunekam/math-work/actions/runs/47501483731",
+        "additional_replay_status": "W127 updated SUBMITTED.json records accepted registered target, checker exit 0, zero warnings; job success also observed",
+        "archived_receipt": "https://github.com/tharunekam/math-work/blob/research/math-fleet/w127/research/math-fleet/workers/w127/SUBMITTED.json"
+      },
+      "h3": {
+        "sequence": 36280,
+        "submission": "https://lefttosolve.com/api/submissions/f33e8b473e6d4780e48d40d8",
+        "canonical_read": "429; no canonical landing inferred",
+        "fork_commit": "5f2d300edd87c38b35c7871aa2d6bacd8bb49081",
+        "fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "fork_read": "Actual pinned fork proof read succeeded; Git blob matched signed receipt",
+        "prior_checker_run": "https://github.com/tharunekam/math-work/actions/runs/47490321343",
+        "prior_checker_job_conclusion": "success"
+      },
+      "exact_path_live_earliest": "Both exact paths attempted independently; API inaccessible to web reader",
+      "upstream_pr_search": "Only earlier reduction PRs 173872, 173878, 171716 returned; no new exact leaf PR observed.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true
     }
   },
   "lease_claim": {
-    "commit": "064b3c2204dd02b20670df01ed4a55529f0a2716",
-    "generation": 4,
-    "run_id": "w121-erdos165-component-conflict-20261205t1041z"
+    "commit": "98fb9a21484b58b513f473194d03765a9af05296",
+    "generation": 5,
+    "run_id": "w121-erdos165-transversal-profile-20261205t1138z"
   }
 }
