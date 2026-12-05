@@ -43,6 +43,7 @@ theorem survivors_eq_ends_iff (phase left right : α) (inside : List α) :
     simpa [survivors, List.filter_append, hleft, hright] using
       congrArg (fun w : List α => left :: (w ++ [right])) hempty
 
+omit [DecidableEq α] in
 /-- Once the first internal old residue is fixed, only its phase can be deleted. -/
 theorem joined_phase_iff (phase left right first : α) (rest : List α) :
     IsNewGap phase left right (first :: rest) ↔
@@ -71,16 +72,16 @@ theorem unjoined_conservation (left right : α) (phases : List α) :
     | nil => simp [unjoinedCount, occurrences]
     | cons c cs ih =>
       by_cases hc : left = c <;>
-        simp [unjoinedCount, occurrences, List.countP_cons, hc] at * <;> omega
+        simp [unjoinedCount, occurrences, hc] at * <;> omega
   · induction phases with
     | nil => simp [unjoinedCount, occurrences]
     | cons c cs ih =>
       by_cases hl : left = c
       · subst c
         have hr := Ne.symm same
-        simp [unjoinedCount, occurrences, List.countP_cons, same, hr] at * <;> omega
+        simp [unjoinedCount, occurrences, same, hr] at * <;> omega
       · by_cases hr : right = c <;>
-          simp [unjoinedCount, occurrences, List.countP_cons, same, hl, hr] at * <;> omega
+          simp [unjoinedCount, occurrences, same, hl, hr] at * <;> omega
 
 /-- A complete phase traversal emits q−1 or q−2 unchanged copies. -/
 theorem unjoined_full_traversal (left right : α) (phases : List α)
@@ -111,7 +112,8 @@ theorem joined_count (left right first : α) (rest phases : List α) :
   · have hp (c : α) : decide (IsNewGap c left right (first :: rest)) = false := by
       rw [propext (joined_phase_iff c left right first rest)]
       simp [good]
-    simp [joinedCount, mt test.mpr good, hp]
+    rw [if_neg (mt test.mpr good)]
+    simp [joinedCount, hp]
 
 #print axioms survivors_eq_ends_iff
 #print axioms joined_phase_iff
