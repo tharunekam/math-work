@@ -92,16 +92,21 @@
       }
     },
     "RamseyAdjacentCount": {
-      "commit": "ab2e7b410bf5b09743cde7441cb8498dc79c9116",
-      "source_sha256": "bc70fdc4555d20e62ececf1da9e0525c3eb4a7d887c92e7bae11432e9ac9af8c",
-      "log_sha256": "6fef3d94bdfb92bf12495b3aa0eb2dfad1b6e492ef350794f2b1c9374e035e61",
-      "receipt_sha256": "9282a4ff9aeb46c1e6c07886141abf27cb9d92ba5c44c19d9e0c934a8fe55080",
+      "commit": "60021d913f3677cdf02b00a956ee7382096d62f3",
+      "source_sha256": "dcd42cbc682b0483293a5c8602eb6b2fb955acdeb76d2eb5811688d456016c65",
+      "log_sha256": "935a20d999bc49051ee1eb95d5815901ca619a11346feeb290d71b0643265a55",
+      "receipt_sha256": "a36bbd672bf133a191416be735f43a3a252e830c441fc0a01b76bf438b33d8ef",
       "axioms": {
         "Erdos77ExtensionRows.avoid_old_of_extend": [
           "propext",
           "Quot.sound"
         ],
         "Erdos77ExtensionRows.adjacent_avoider_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos77ExtensionRows.adjacent_count_of_row_bound": [
           "propext",
           "Classical.choice",
           "Quot.sound"
@@ -144,17 +149,100 @@
           "Quot.sound"
         ]
       }
+    },
+    "RamseyQuarterDensity": {
+      "commit": "6ddd51d66a05573a8b694074a646ab6a88ce75b5",
+      "source_sha256": "d9ac4bac1d9b6872eb97ab3f99f28febe65bebfe560dd3b6b311a58e00298606",
+      "log_sha256": "bfb5514b6f229ef81b2cb71534cb273c5f4bbadf1b83afcd8a6d41fbc642aea2",
+      "receipt_sha256": "0f7063c4215297eca674932f955ff4a4abda336948eca2035a3d95440fddfa85",
+      "axioms": {
+        "Erdos77ExtensionRows.critical_product_density": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos77ExtensionRows.critical_quarter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos77ExtensionRows.adjacent_quarter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos77ExtensionRows.adjacent_product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "RamseyAnchorCylinder": {
+      "commit": "4461b8227a3a46fe2fdb0dabf44b119385a9dfb4",
+      "source_sha256": "4ae2db3365600a32c7a16901666102c5157beeb17664639c9f74a59fa09b2275",
+      "log_sha256": "0e0e4046a9cedbbfea278b2d8a9805646a8fa435ec8cdb0722ed2378005283d3",
+      "receipt_sha256": "eff23ea833fee08892855e19ff11ec82474e03b1f85e3c0bc8ca4df2cb8e16f5",
+      "axioms": {
+        "Erdos77Anchor.cylinder_of": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Erdos77Anchor.cylinder_bound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Erdos77Anchor.sum_exchange": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Erdos77Anchor.sum_at_le": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    "RamseyJointCensus": {
+      "commit": "a024d5c34493327ac2b007ecac2dfa0c4156b998",
+      "source_sha256": "3509c663bb7ecb9d9f09436600efd0565c97462163780613fae7784ecffc58b4",
+      "log_sha256": "002c29d748a0a8145834f8a1a82e0e0949ddde403d3ca6962f5514c0260927fc",
+      "receipt_sha256": "5c36a2bc7a42d578bfb5b7bf04d4f9480e7260837c7fc5218a60deeb03642b8c",
+      "axioms": {
+        "Erdos77Anchor.joint_census": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    "RamseyAnchoredCliques": {
+      "commit": "97aa0aea0456b24fc93c5d7b424162671ccb48b2",
+      "source_sha256": "bed2f9e9c740222daabfa5fe582981e7440d32040d797954d74649727eb3d051",
+      "log_sha256": "8b367a6b5aebbb2afac0cfda2acc06076145c5ca09bd08b6741bae1fc6406651",
+      "receipt_sha256": "25e4d44ee78a165677d8ba176f23a3b94a6e1222309870b5d4066ad10cbaa2f2",
+      "axioms": {
+        "Erdos77Anchor.anchored_clique_product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos77Anchor.unique_cliques_density": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
     }
   },
-  "verified_individual_audits": 16,
+  "verified_individual_audits": 28,
   "completed_dependency_replay": {
-    "commit": "1d714b462a45a4319f641c4e35a72d7cfb5b8ac5",
-    "modules": 15,
-    "axiom_audits": 45,
-    "archive_path": "receipts/cbc1b6533987-critical-15modules-45audits.zip",
-    "archive_sha256": "8f93f0c48fa28cbb48907d57f0c6f4537644194512fbcd2a02ee6863568fcd3a",
-    "receipt_sha256": "1be834ca8070be2bd6ee5e1ca1aaea029fc90f1be90695099ff12f921b4805ba",
-    "scope": "seven new critical-neighborhood modules including the concrete (3,4) witness; eight dependency modules. Validated three fresh outputs before resuming after a signal-9 interruption at module four."
+    "commit": "fcca6f7ec855569f63f0dfe35c2efeb0236876b7",
+    "source_commit": "6ddd51d66a05573a8b694074a646ab6a88ce75b5",
+    "modules": 18,
+    "axiom_audits": 52,
+    "archive_path": "receipts/6ddd51d66a05-quarter-18modules-52audits.zip",
+    "archive_sha256": "1b68e88f382f41ac30cb0bb4fff776c36779d329110a3765f1045e944fcd56f5",
+    "receipt_sha256": "8051caa4a640dfefa186348a8e3711cf13dfd00fad6e5fc4fb694a6aa2bf5e0a",
+    "scope": "Complete clean replay through the two-color quarter bound and adjacent labeled graph count. The three anchor modules have individual strict receipts."
   },
   "pending_hosted": [
     {
@@ -184,5 +272,14 @@
       "source_commit": "edc8fa4cf667497fa13fcde4d18cd46fd1bc7b3d",
       "family_bias_cases": 11520
     }
-  ]
+  ],
+  "previous_dependency_replay": {
+    "commit": "1d714b462a45a4319f641c4e35a72d7cfb5b8ac5",
+    "modules": 15,
+    "axiom_audits": 45,
+    "archive_path": "receipts/cbc1b6533987-critical-15modules-45audits.zip",
+    "archive_sha256": "8f93f0c48fa28cbb48907d57f0c6f4537644194512fbcd2a02ee6863568fcd3a",
+    "receipt_sha256": "1be834ca8070be2bd6ee5e1ca1aaea029fc90f1be90695099ff12f921b4805ba",
+    "scope": "seven new critical-neighborhood modules including the concrete (3,4) witness; eight dependency modules. Validated three fresh outputs before resuming after a signal-9 interruption at module four."
+  }
 }
