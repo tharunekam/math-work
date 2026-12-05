@@ -89,21 +89,17 @@ private theorem order_lt_of_avoids {V : Type*} [Fintype V] (G : SimpleGraph V) {
   · exact red S hit
   · exact blue S hit
 
-/-- Every homogeneous module in a true Ramsey-critical graph is itself of
-maximum order for its own two local clique numbers, including off-diagonal
-parameters and both possible empty parts. -/
-theorem module_is_critical {V W : Type*} [Fintype V] [Fintype W]
-    (G : SimpleGraph V) (H : SimpleGraph W) (touch : V→Prop) {k l : ℕ}
-    (critical : SimpleGraph.classicalRamsey k l≤Fintype.card V+Fintype.card W+1)
+/-- The shortfall of a homogeneous inside graph from its own local Ramsey optimum is
+at most the number of missing ambient vertices. Replacement reuses all uniform outside edges. -/
+theorem module_order_deficit_le {V W : Type*} [Fintype V] [Fintype W]
+    (G : SimpleGraph V) (H : SimpleGraph W) (touch : V→Prop) (lost : ℕ) {k l : ℕ}
+    (critical : SimpleGraph.classicalRamsey k l≤Fintype.card V+Fintype.card W+lost+1)
     (red : (attach G H touch).CliqueFree k) (blue : (attach G H touch)ᶜ.CliqueFree l) :
-    SimpleGraph.classicalRamsey (H.cliqueNum+1) (Hᶜ.cliqueNum+1)=Fintype.card W+1 :=by
+    SimpleGraph.classicalRamsey (H.cliqueNum+1) (Hᶜ.cliqueNum+1)≤Fintype.card W+lost+1 :=by
   classical
-  let N:=Fintype.card W+1
+  let N:=Fintype.card W+lost+1
   let R:=SimpleGraph.classicalRamsey (H.cliqueNum+1) (Hᶜ.cliqueNum+1)
-  have lo : Fintype.card W<R:=order_lt_of_avoids H
-    (free_of_num_lt H (Nat.lt_succ_self _)) (free_of_num_lt Hᶜ (Nat.lt_succ_self _))
-  change R=N
-  apply le_antisymm _ (by dsimp [N];omega)
+  change R≤N
   by_contra! bad
   obtain ⟨K,kr,kb⟩:=exists_ramseyFree_of_lt (n:=N) (k:=H.cliqueNum+1) (l:=Hᶜ.cliqueNum+1) bad
   have rcap : K.cliqueNum≤H.cliqueNum:=Nat.lt_succ_iff.mp (num_lt_of_free K kr)
@@ -119,8 +115,22 @@ theorem module_is_critical {V W : Type*} [Fintype V] [Fintype W]
   dsimp [N] at contradiction
   omega
 
+/-- Every homogeneous module in a true Ramsey-critical graph is itself of
+maximum order for its own two local clique numbers, including off-diagonal
+parameters and both possible empty parts. -/
+theorem module_is_critical {V W : Type*} [Fintype V] [Fintype W]
+    (G : SimpleGraph V) (H : SimpleGraph W) (touch : V→Prop) {k l : ℕ}
+    (critical : SimpleGraph.classicalRamsey k l≤Fintype.card V+Fintype.card W+1)
+    (red : (attach G H touch).CliqueFree k) (blue : (attach G H touch)ᶜ.CliqueFree l) :
+    SimpleGraph.classicalRamsey (H.cliqueNum+1) (Hᶜ.cliqueNum+1)=Fintype.card W+1 :=by
+  have left:=order_lt_of_avoids H
+    (free_of_num_lt H (Nat.lt_succ_self _)) (free_of_num_lt Hᶜ (Nat.lt_succ_self _))
+  have upper:=module_order_deficit_le G H touch 0 (by simpa only [Nat.add_zero] using critical) red blue
+  omega
+
 end Erdos77Modules
 
 #print axioms Erdos77Modules.compl_attach
 #print axioms Erdos77Modules.cliqueNum_replace_le
+#print axioms Erdos77Modules.module_order_deficit_le
 #print axioms Erdos77Modules.module_is_critical

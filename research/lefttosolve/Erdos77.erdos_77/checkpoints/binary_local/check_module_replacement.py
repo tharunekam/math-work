@@ -9,9 +9,10 @@ import subprocess
 
 MODULES = {
     "Support": 4,
-    "RamseyModuleReplacement": 3,
+    "RamseyModuleReplacement": 4,
     "RamseyModuleInduced": 1,
-    "RamseyModuleScale": 2,
+    "RamseyModuleScale": 3,
+    "RamseyModuleDistinguish": 1,
     "RamseyCriticalRows": 3,
     "BinaryFibers": 4,
     "RamseyCubeWalk": 2,
