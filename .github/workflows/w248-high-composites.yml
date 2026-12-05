@@ -1,0 +1,67 @@
+name: W248 selected high-composite levels
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths: ['.github/workflows/w248-high-composites.yml']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: ['1155 1365 1540 1680 1785', '1260 1386 1638 1848 1980 2040']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f500e5579a59c74da76df7c645ab6822394b37a4
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w248/enumeration
+      - name: Enumerate all original spheres at the selected levels
+        shell: bash
+        env:
+          MODULI: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w248/enumeration/extended_quotient_layers.cpp
+          mkdir -p results
+          git rev-parse HEAD > results/source.commit
+          sha256sum "$src" > results/source.sha256
+          g++ --version > results/compiler.txt
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror "$src" -o "$RUNNER_TEMP/extended-quotient"
+          python3 - <<'PY'
+          import base64,hashlib,json,os,pathlib,subprocess
+          binary=str(pathlib.Path(os.environ['RUNNER_TEMP'])/'extended-quotient')
+          flagged=[]
+          for n in map(int,os.environ['MODULI'].split()):
+              proc=subprocess.run([binary,str(n)],capture_output=True)
+              if proc.returncode not in (0,2):
+                  raise RuntimeError((n,proc.returncode,proc.stderr[-500:]))
+              row=json.loads(proc.stdout)
+              h,q=row['layers'],row['quotient_layers']
+              size=n**3
+              left=n
+              for p in range(2,n+1):
+                  if left%p: continue
+                  size=size//(p*p)*(p*p-1)
+                  while left%p==0: left//=p
+              assert row['n']==n and sum(h)==row['size']==size==2*sum(q)
+              bad=next(((i,j) for i in range(len(h)-1) for j in range(i+1,len(h)-1)
+                        if h[i+1]<h[i] and h[j+1]>h[j]),None)
+              assert bool(bad)==(row['violation'] is not None)==(proc.returncode==2)
+              pathlib.Path('results',str(n)+'.json').write_bytes(proc.stdout)
+              print('W248_HIGH_ROW',n,len(proc.stdout),hashlib.sha256(proc.stdout).hexdigest(),
+                    base64.b64encode(proc.stdout).decode(),flush=True)
+              if bad: flagged.append((n,bad))
+          print('counterexample_candidates',flagged,flush=True)
+          if flagged: raise SystemExit(2)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-high-composites-${{ strategy.job-index }}
+          path: results/
+          retention-days: 30
