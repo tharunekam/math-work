@@ -20,7 +20,8 @@ theorem canonical_constant_upper_descent (h : ℕ)
     have digit : a040115 (a+10*x) = Int.natAbs ((a:ℤ) - ↑(x%10)) + 10*a040115 x := by
       unfold a040115
       rw [Nat.digits_add 10 (by decide) a x ha (Or.inr (by omega))]
-      rw [Nat.digits_of_two_le_of_pos (n := x) (by decide : 2 ≤ 10) hx] <;> rfl
+      rw [Nat.digits_of_two_le_of_pos (n := x) (by decide : 2 ≤ 10) hx]
+      rfl
     have hn' : a+10*x=n := by dsimp [a,x]; omega
     rw [hn'] at digit
     rw [digit]
@@ -81,7 +82,7 @@ theorem no_constant_upper_coefficients (H t d di dj : ℕ) (hd : 0 < d) (hj : 0 
   have strip : ∀ k, SquarePair (10^k*X) (10^k*Y) → SquarePair X Y := by
     intro k
     induction k with
-    | zero => simpa
+    | zero => simp
     | succ k ih =>
       intro hyp
       apply ih
