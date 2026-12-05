@@ -7,7 +7,7 @@ polynomial Euclid over prime supports, without factoring large resultants.
 import argparse
 import json
 from functools import cache
-from math import gcd, lcm, prod
+from math import gcd, isqrt, lcm, prod
 from sympy import Poly, Symbol, primerange
 
 T = Symbol("T")
@@ -157,22 +157,26 @@ def remaining_field():
     return lines
 
 
-def witness():
-    p,g,s,anchor=137,67,16,1
-    v,rotation=16593,10471
+def witness(p, g, s, anchor, exceptions, horizon):
+    """Greedily select distinct lifts, then check the completed witness from scratch."""
     period=p*(p-1)
-    assert all(p%i for i in range(2,12))
+    v=1+(p-1)*((1-s)%p)
+    rotation=(p-1)*(-pow(v,-1,p)%p)-anchor
+    assert p>=2 and all(p%i for i in range(2,isqrt(p)+1))
     assert len({pow(g,i,p) for i in range(p-1)})==p-1
     assert gcd(v,period)==1
-    least=sorted(anchor+i+(p-1)*((i-(pow(g,i,p)-1)*pow(s,-1,p))%p) for i in range(p-1))
-    marks, sums, used=[0],{0},set()
-    for k in range(8):
+    inv=pow(s,-1,p)
+    least=sorted(anchor+i+(p-1)*((i-(pow(g,i,p)-1)*inv)%p) for i in range(p-1))
+    marks=list(exceptions)
+    sums={a+b for i,a in enumerate(marks) for b in marks[i:]}
+    used=set()
+    for k in range(horizon+1):
         bound=(k+1)*4**k
         options=sorted((x+t*period,x) for x in least if x not in used for t in range(1+(bound-x)//period))
         for y,x in options:
             if len(marks)>=2**k+1:
                 break
-            if x in used:
+            if x in used or y in marks:
                 continue
             new={a+y for a in marks}|{2*y}
             if len(new)!=len(marks)+1 or not sums.isdisjoint(new):
@@ -182,21 +186,24 @@ def witness():
             used.add(x)
         assert len(marks)==2**k+1
     marks.sort()
-    assert marks[0]==0 and (v*rotation)%p!=pow(g,v*rotation,p)
-    assert all(v*(x+rotation)%p==pow(g,v*(x+rotation),p) for x in marks[1:])
-    assert len({v*(x+rotation)%p for x in marks[1:]})==128
-    assert len({a+b for i,a in enumerate(marks) for b in marks[i:]})==129*130//2
-    ranks=[marks[2**k] for k in range(8)]
+    regular=[x for x in marks if x not in exceptions]
+    assert all(v*(x+rotation)%p!=pow(g,v*(x+rotation),p) for x in exceptions)
+    assert all(v*(x+rotation)%p==pow(g,v*(x+rotation),p) for x in regular)
+    assert len({v*(x+rotation)%p for x in regular})==len(regular)
+    sum_count=len(marks)*(len(marks)+1)//2
+    assert len({a+b for i,a in enumerate(marks) for b in marks[i:]})==sum_count
+    ranks=[marks[2**k] for k in range(horizon+1)]
     assert all(x<=(k+1)*4**k for k,x in enumerate(ranks))
     return {"p":p,"G":g,"s":s,"anchor":anchor,"inverse_multiplier":v,"rotation":rotation,
-            "exception":0,"marks":marks,"ranks":ranks,"unordered_sums":129*130//2}
+            "exceptions":exceptions,"marks":marks,"ranks":ranks,"unordered_sums":sum_count}
 
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--witness-only",action="store_true")
     args=cli.parse_args()
-    result={"witness":witness(),"remaining_field":remaining_field()}
+    result={"witness":witness(137,67,16,1,[0],7),
+            "two_exception_witness":witness(269,86,259,3,[0,1],8),"remaining_field":remaining_field()}
     if not args.witness_only:
         result.update(upper_sieve=upper_rows(),sharp_horizon=7)
     print(json.dumps(result,sort_keys=True,indent=2))
