@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-05T09:33:30Z",
+  "updated_at": "2026-12-05T09:47:10Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "1bc0eec4c0c6a6f6218e1c68bdb83f166a466446",
@@ -2331,12 +2331,29 @@
     "pending_integrations": {
       "characteristic_zero": "Number-field/dimension-one source case is verified. Remaining case has positive relative transcendence degree. Integral monic model, uniform closed-stalk dimension, closed boundaries on integer opens and transfer of arithmetic mass are under combined checking.",
       "unrestricted": {
-        "request_commit": "5d8bf9641e5f90cecd9e7b0cbe152a037c7c1347",
+        "request_commit": "c407a9403282615cde437dc01232c092cecf1c46",
         "directory": "research/math-fleet/workers/w29/verification-zero-dimension",
         "target": "ProfiniteDomain.profinite_completion_domain_transfer",
         "standalone_upstream_submission": false,
-        "run": 47500485677,
-        "offline_verifier_commit": "3cc9d31cbf2c1dccdb2fc50341406f77258639c1"
+        "run": 47505884990,
+        "offline_verifier_commit": "3cc9d31cbf2c1dccdb2fc50341406f77258639c1",
+        "previous_complete_module_build": {
+          "run": 47500485677,
+          "archive_commit": "94adf53077603de625c64680768272d3883b5e7c",
+          "kernel_checked_module_outputs": {
+            "W29MonicCount.lean": "82e90624f8280edfc3b92a22fa028f2a9b94205ba564eb64bcaba504b7e8dd25",
+            "W29Bertini.lean": "d96fc331f7e92bb4ffec63450f16c92bbc9d916520333e2c170c764734a79690",
+            "W29AffineChart.lean": "9db1ccd5ba40cc8b9c10f3d6f84e66d966ed63f56ff8c1d7b07360a69948a8a7",
+            "W29AffinePoints.lean": "e5817fe8988c4f8fc708c16c82594b35bfbfc123eb300cee6d290b9759cd063e",
+            "W29PeriodicPoints.lean": "db1c55ca1bd70cdaca24d71d2596cb530426f377b8b7b9ec536fdad28bf9fa12",
+            "W29PrimeComponents.lean": "f87ab6b942e2e47a0f12454735b8c96e5a5c8dac1ac06c40adf706ed6e5868b1",
+            "W29ArithmeticMass.lean": "97b9fbdfdf2298fd6084ac07f0eea126ac250c7bdc6da8cff2f137d4b5f7bcee",
+            "W29ArithmeticModels.lean": "71f99e351e166df1949d5b871d1b18c8f58fbc54b1d88b0d1cf79a560580132d"
+          },
+          "final_command_exit": 1,
+          "final_diagnostic": "At the default 200,000 heartbeats Lean timed out reducing the uniform arithmetic mass declaration. The root then referenced the missing theorem."
+        },
+        "final_source_sha256": "4dd53150cb5ca27de403821395f99b073c1f074b123628d499e8fd4805252ad2"
       }
     },
     "arithmetic_independent_checks": {
@@ -2398,6 +2415,29 @@
           "Classical.choice",
           "Quot.sound"
         ]
+      },
+      "characteristic_zero_component_comparison": {
+        "run": 47500771329,
+        "receipt_commit": "83a8a39516e5256b77ae434a03ec8651bba96c40",
+        "axioms": {
+          "OMA.R_mo_361229_R1_H3_R1.main": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "OMA.solution": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "birational_transfer_compiled": {
+        "run": 47500857910,
+        "receipt_commit": "a3d52f8a6c7d0ee906a093ef0a7b6905b2120c56",
+        "source_sha256": "e402ae9edc54d0c62a0dbf6a15949d6c70a886174f099b5ad8aeaa7f3663fc1a",
+        "olean_sha256": "e5f04058be46e76d44252398f9f66e8f9f47fa68df0e3257fd4d9c073182b50b",
+        "scope": "The separate birational proof compiled. The same run also included a superseded analytic input with diagnostics."
       }
     },
     "registered_proof_layout": {
@@ -2408,7 +2448,7 @@
       "largest_file_bytes": 460639,
       "prepublication_local_ancestor_fixtures": true,
       "upstream_stock_checker_initial_matrix": 47495891691,
-      "unrestricted_research_compiler_run": 47500485677,
+      "unrestricted_research_compiler_run": 47505884990,
       "all_sources_compiled_together": false,
       "proof_specific_stock_verdicts": {
         "reductions/mo-361229.R1.lean": {
@@ -2538,8 +2578,21 @@
         "packet_commit": "d922999cb5e2d5203ad3dd7c6e5222d814da801f",
         "git_bundle_sha256": "51f784372c27801ee597e2dacfc340d1152535a50eb2628f1ddeec9fc2e95769",
         "clean_checker_run": 47503398091
+      },
+      "native_positive_family": {
+        "run": 47498784269,
+        "receipt_commit": "b6ec0aadcca82fd94e7159c03492f2f1f808cc56",
+        "compiled_files": 6,
+        "errors": 0
+      },
+      "full_source_census": {
+        "run": 47496374624,
+        "reconciled_commit": "715264928fbc9a7b217a77b58095bb25107fa619",
+        "checked_distinct_root_trees_across_snapshots": 57699,
+        "matching_proof_or_reduction_paths": 0,
+        "live_registry_observation": "0ad7ea4658e884d60fdf1898f24200cfe54dd405"
       }
     }
   },
-  "next_action": "Collect the entire unrestricted theorem receipt and the seven outstanding official leaf checks. The root, all four additional reductions, reducedness, and positive-characteristic point estimate have passing current stock receipts. Verify the clean first batch against main, confirm the census result, then file the four dependent batches after verification."
+  "next_action": "Inspect the unrestricted final two declarations under their scoped arithmetic elaboration budget. All eight complete imported modules have genuine object identities. Follow the seven remaining stock leaves and the first batch's clean-branch recheck. When the entire unrestricted theorem and the current batch's own clean inputs pass, submit that batch after fresh deconfliction and continue the remaining dependent filings."
 }
