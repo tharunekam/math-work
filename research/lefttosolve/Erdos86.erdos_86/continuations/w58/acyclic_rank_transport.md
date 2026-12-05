@@ -81,3 +81,20 @@ where the right side is zero at \(d=0\). If the \(d\) marked ranks are the large
 The original rank tests apply to every nondecreasing weight by positive combinations of threshold indicators. They therefore give the assertion. In particular even the optimizing finite LP probability laws pass the complete family of these smaller-dimensional scalar tests.
 
 Likewise for a probability law \(X\) on \([0,1]\) satisfying the continuous threshold inequalities, draw \(Y\mid X=x\sim\operatorname{Bin}(m,x)\). The finite test is precisely the continuous test \(f(x)=\Pr(\operatorname{Bin}(m-1,x)\ge s-1)\). Pointing a successful trial gives the first identity above with \(mxf(x)\); integrating the derivative of \(\mathbb E\min\{\operatorname{Bin}(m,x),m-s+1\}\), or conditioning on the rank of a uniform point in \(m\) samples on \([0,1]\), gives \(m\int_{1-x}^1 f(t)\,dt\) for the second. Improving the scalar relaxation requires more information about the graph than these aggregated tests.
+
+## A limitation for the vacancy-price reduction
+
+Acyclicity excludes the square pattern of two opposite retained edges, since that pattern is a directed four-cycle. Writing \(v\) for the empty-square fraction, an actual acyclic square-free graph consequently satisfies
+\[
+ v=\frac{\mathbb E(2D-n)^2-n}{n(n-1)}\qquad(n\ge2).
+\]
+To verify this, average the product of two distinct directional signs (retained \(+1\), absent \(-1\)) at a uniform corner. Its average over the four corners of a square is \(1\) for an empty square and \(0\) for the possible one-edge, adjacent-two-edge, and three-edge patterns. Expanding the square of the sum of the \(n\) signs gives the formula.
+
+Even with this moment identity, the scalar transport inequalities cannot prove any single linear vacancy price \(p\le1/2+\lambda v+o(1)\) uniformly over the acyclic class. The obstruction here is a family of feasible relaxation laws. For \(n=2m\), \(0<h<m\) integral, put \(A=m-h,\ B=m+h,\ q=A/B\), and take \(D=B\) with probability \(q\), otherwise \(D=A\). Below or at threshold \(s=A\) both sides of the rank test are \(\mathbb E D\). For \(A<s\le B\) the left side equals \(qB=A\) and the right side is at least \(A\). Beyond \(B\) the left side is zero. All uniform face restrictions therefore pass as well. The implied values are
+\[
+ p=\frac12+\frac hn-\frac{4h^2}{n(m+h)},\qquad
+ v=\frac{4h^2-n}{n(n-1)}.
+\]
+For \(h/n\to t>0\) with \(t\) small these give \(p-1/2=t-O(t^2)\) and \(v\to4t^2\). Choosing \(t\) sufficiently small for any fixed \(\lambda\) gives a strict limiting violation of the desired linear inference.
+
+The law even admits symmetric fractional retained-edge incidence data with the directional-rank restriction at both ends. In units of incidence count per random center, give \((B,B)\) mass \(qA\), both \((B,A),(A,B)\) mass \(q(B-A)\), and \((A,A)\) mass zero. The \(B\)-row sums to \(qB\), and the \(A\)-row to \((1-q)A\). Each \(B\)-center can put its \(A\) high-degree neighbors at its top \(A\) ranks, and its \(B-A\) other retained neighbors at the next \(B-A\) ranks. Each \(A\)-center can put all its retained neighbors of degree \(B\) at its top \(A\) ranks. Since \(A+B=n\) the target-degree lower bounds on all those ranks hold. This supplies consistent two-end marginals. No cube or ordering realizing the fractional construction is asserted.
