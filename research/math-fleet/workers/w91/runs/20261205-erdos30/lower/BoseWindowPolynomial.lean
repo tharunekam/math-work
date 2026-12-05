@@ -61,7 +61,7 @@ theorem unit_moment [Fintype E] [DecidableEq E] (P : Polynomial E) (M : ℕ) (hM
     simp only [two_multiples M i hM (Finset.mem_range.mp hi)]
     by_cases h0 : i=0
     · subst i
-      simp [Nat.ne_of_gt hM,Ne.symm (Nat.ne_of_gt hM)]
+      simp [Ne.symm (Nat.ne_of_gt hM)]
     by_cases hm : i=M
     · subst i
       simp [h0]

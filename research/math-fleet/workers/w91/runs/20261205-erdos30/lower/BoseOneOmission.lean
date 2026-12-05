@@ -64,7 +64,7 @@ private theorem active_coeff (x y : E) (r : ℕ) (hr : 2≤r) (t : Finset ℕ)
   rw [coeff_mul_X_pow',if_pos hle,coeff_expand hrp]
   by_cases hk' : t.card=2*r
   · have he : r*(r+2)-t.card=r*r := by rw [hk']; exact Nat.sub_eq_of_eq_add (by ring)
-    simp [hk',he,hrp.ne']
+    rw [if_pos hk',he,if_pos (show r ∣ r*r from ⟨r,rfl⟩),Nat.mul_div_cancel_left _ hrp]
   · rw [if_neg hk']
     split_ifs with hdiv
     · apply Polynomial.coeff_eq_zero_of_natDegree_lt
