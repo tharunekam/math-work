@@ -56,7 +56,7 @@ theorem infinite_iff_finite_exclusion :
 
 end W92.FiniteExclusion
 
-/-!
+/-
 A dyadic prime divisor gives a constructive witness of pseudoperfection.
 The number-theoretic fact is classical (Guy, Unsolved Problems in Number Theory,
 1994, p. 47). The multiple-closure argument also appears in the Lean source
@@ -213,7 +213,7 @@ theorem infinitude_of_unbounded_twoPow_dvd_weird
   intro f hf hfn
   have hle : f ≤ k := Finset.single_le_sum (f := id) (fun d _ => Nat.zero_le (id d)) hf
   have hlt : f < 2 ^ (k + 1) :=
-    (hle.trans (Nat.le_succ k)).trans_lt (Nat.lt_two_pow_self (k + 1))
+    (hle.trans (Nat.le_succ k)).trans_lt (show k + 1 < 2 ^ (k + 1) from Nat.lt_two_pow_self)
   exact (Nat.not_lt_of_ge (weird_divisor_lower_bound hn h2 (hF f hf).1 hfn)) hlt
 
 end W92.HighDyadic

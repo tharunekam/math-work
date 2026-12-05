@@ -21,7 +21,7 @@
   ],
   "files": {
     "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/sources/ReductionInterfaces.lean": "b38bbab8cbc99fad7b5036af28b9c6865445bdc52a94122e59a1fe0e1cc60e73",
-    "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/request.json": "409561d51239c5222eba126953295b6a46f9c95beadb6e036eda1eda021dbe13",
+    "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/request.json": "597be42cc647d65de3ac940b918a4b8a30433b5374d874d9f7b07c38997e7a15",
     "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/run_verification.py": "83a5ce08088873735c81e6f30bcb95d572825f9bd00e5b3d7d8b66b750457ef1",
     "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/inputs/runtime/elan-init.sh": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
     ".github/workflows/w92-lean-verification.yml": "51734f2e8c7f3224ca083723a813f89c365338665e432c5ff20cc563eae37867",
@@ -32,7 +32,7 @@
     "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/README.md": "c6cd4ceded8de9833e9aafcfa089ab488f99140f16e59173bd65794ff8598a14",
     "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/sources/FiniteExclusion.lean": "58e133845f2207c941647e2a20ebcc4bf8405c3a49f136e73aeed93abe48c77c",
     "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/sources/R2Arithmetic.lean": "09849a50092cbced06195cea5c1366558ad690f534287855f98923a2c216edf3",
-    "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/sources/HighDyadicCriterion.lean": "894131be59e442f06b69a22c5e7864a332695ffb73facde9d732dea903064572"
+    "research/math-fleet/workers/w92/runs/20261205T0534Z/verification/sources/HighDyadicCriterion.lean": "c1b832092a8d092489c45612f99e8c857a9b92c0f2d4046348826aa83b1db8de"
   },
   "baseline_request_sha256": "04e58573a5d7c8fbbcd08eacbf91dfd5c77310c3e93d0ce98c96dc1ee50a0037",
   "audit_targets": [
@@ -54,6 +54,12 @@
       "sha256": "c6208c226eed526fa6fc5e3797cd61f3e1f85ffe964f512bb718039a9fe3c234"
     },
     "original_root": "Set.Infinite Erdos470.PrimitiveWeird",
-    "conditional_premise": "∀ k : ℕ, ∃ n : ℕ, n.Weird ∧ 2 ^ k ∣ n"
+    "conditional_premise": "∀ k : ℕ, ∃ n : ℕ, n.Weird ∧ 2 ^ k ∣ n",
+    "first_attempt": {
+      "run_id": 47497204913,
+      "source_commit": "0c9e9c7e3156744bf879736558e7032721d330cb",
+      "source_sha256": "894131be59e442f06b69a22c5e7864a332695ffb73facde9d732dea903064572",
+      "diagnostic": "FleetExplore_0.lean:216:42: Nat.lt_two_pow_self takes an implicit exponent. A second module docstring produced one style warning."
+    }
   }
 }
