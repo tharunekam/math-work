@@ -1,0 +1,71 @@
+/home/runner/work/_temp/w34-lean-y72c0scd/W34QuarticMixture.lean:63:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |G t ^ ?m.176 * H t|
+in the target expression
+  |(G ^ 3 * H) t| ≤ ((fun t => G t ^ 4) + fun t => H t ^ 4) t
+
+G H : ℝ → ℝ
+hG : Continuous G
+hH : Continuous H
+hgn : ∀ (t : ℝ), 0 ≤ G t
+hhn : ∀ (t : ℝ), 0 ≤ H t
+hgi : Integrable (fun t => G t ^ 4) volume
+hhi : Integrable (fun t => H t ^ 4) volume
+t : ℝ
+⊢ |(G ^ 3 * H) t| ≤ ((fun t => G t ^ 4) + fun t => H t ^ 4) t
+/home/runner/work/_temp/w34-lean-y72c0scd/W34QuarticMixture.lean:102:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ),
+    ((fun t => G t ^ 4) + fun x => 4 * e * ((fun t => G t ^ 3 * H t) - fun t => G t ^ 4) x) a +
+      6 * e ^ 2 * ((fun t => G t ^ 4) + fun t => H t ^ 4) a
+in the target expression
+  ∫ (x : ℝ), ((1 - e) * G x + e * H x) ^ 4 ≤
+    ∫ (x : ℝ),
+      (((fun t => G t ^ 4) + fun x => 4 * e * ((fun t => G t ^ 3 * H t) - fun t => G t ^ 4) x) + fun x =>
+          6 * e ^ 2 * ((fun t => G t ^ 4) + fun t => H t ^ 4) x)
+        x
+
+G H : ℝ → ℝ
+hG : Continuous G
+hH : Continuous H
+hgn : ∀ (t : ℝ), 0 ≤ G t
+hhn : ∀ (t : ℝ), 0 ≤ H t
+hgi : Integrable (fun t => G t ^ 4) volume
+hhi : Integrable (fun t => H t ^ 4) volume
+hmin : ∀ (e : ℝ), 0 < e → e ≤ 1 → energy G ≤ ∫ (t : ℝ), ((1 - e) * G t + e * H t) ^ 4
+J : ℝ := ∫ (t : ℝ), G t ^ 3 * H t
+K : ℝ := 6 * (energy G + energy H)
+hK : 0 ≤ K
+hmi : Integrable (fun t => G t ^ 3 * H t) volume
+e : ℝ
+he : 0 < e
+he1 : e ≤ 1
+hz : ∀ (t : ℝ), ((1 - e) * G t + e * H t) ^ 4 ≤ G t ^ 4 + H t ^ 4
+hzi : Integrable (fun t => ((1 - e) * G t + e * H t) ^ 4) volume
+hdi : Integrable (fun x => 4 * e * ((fun t => G t ^ 3 * H t) - fun t => G t ^ 4) x) volume
+hsi : Integrable (fun x => 6 * e ^ 2 * ((fun t => G t ^ 4) + fun t => H t ^ 4) x) volume
+hbound :
+  ∫ (x : ℝ), ((1 - e) * G x + e * H x) ^ 4 ≤
+    ∫ (x : ℝ),
+      (((fun t => G t ^ 4) + fun x => 4 * e * ((fun t => G t ^ 3 * H t) - fun t => G t ^ 4) x) + fun x =>
+          6 * e ^ 2 * ((fun t => G t ^ 4) + fun t => H t ^ 4) x)
+        x
+⊢ 0 ≤ 4 * (J - energy G) + e * K
+/home/runner/work/_temp/w34-lean-y72c0scd/W34QuarticMixture.lean:131:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |H t ^ 4|
+in the target expression
+  |(H ^ 4) t| ≤ G ((1 + h)⁻¹ * t) ^ 4
+
+G : ℝ → ℝ
+hG : Continuous G
+hn : ∀ (t : ℝ), 0 ≤ G t
+hi : Integrable (fun t => G t ^ 4) volume
+h : ℝ
+hh : 0 < h
+hmin :
+  ∀ (e : ℝ),
+    0 < e → e ≤ 1 → energy G ≤ ∫ (t : ℝ), ((1 - e) * G t + e * (G ((1 + h)⁻¹ * t) * mask (h * ((1 + h)⁻¹ * t)))) ^ 4
+H : ℝ → ℝ := fun t => G ((1 + h)⁻¹ * t) * mask (h * ((1 + h)⁻¹ * t))
+hH : Continuous H
+hHn : ∀ (t : ℝ), 0 ≤ H t
+hs : 0 < (1 + h)⁻¹
+t : ℝ
+⊢ |(H ^ 4) t| ≤ G ((1 + h)⁻¹ * t) ^ 4
