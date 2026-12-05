@@ -2,6 +2,14 @@
 
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
+## December 5 at 08:41 UTC
+
+The full claim remains open. The pinned kernel verified 26 modules. In particular, if an input residue class admits no coprime prime residual for any allowed Fibonacci shift, its count of distinct represented integers through X has a quadratic polynomial main term in log X with an error of order log X. The leading coefficient comes from the number of admissible triples in one full Fibonacci period. The 26 source files compiled with six linter warnings and only the standard axioms in the written reports. [Proof and coefficient](sparse-count/SHARP-COUNT.md) · [Complete checker output](verification/hosted-8dd14867.log)
+
+Every input from 5 through 107,000,000,000 passed the deterministic prime-sieve check with the required Fibonacci parity. The hosted scan extends from the next integer through one trillion. Read its completed shards before extending the recorded interval. [Contiguous receipt](interval/correct-parity-through-107b.json) · [Hosted scan](https://github.com/tharunekam/math-work/actions/runs/47500278915)
+
+A hypothetical full progression of counterexamples has at least 25 distinct odd prime factors in its step. Their four largest, in descending order, are at least 2309, 503, 157 and 97. The step therefore exceeds or equals 28455839632789508969703412977125049056895. The fourth bound uses eight exact finite searches split by input parity and by the number of exceptional primes with short periods. [Fourth-prime proof and replay](weighted-cover/third-largest/independent/FOURTH-89.md)
+
 ## December 5 progress at 08:01 UTC
 
 The full representation theorem remains open. The current registered state and the run-specific receipts are in [STATE.json](../../STATE.json).

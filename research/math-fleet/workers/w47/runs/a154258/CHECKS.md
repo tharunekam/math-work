@@ -2,6 +2,12 @@
 
 The registered statement is the universal assertion in statements/oeis-a154258.lean. The official upstream submission would go in proofs/oeis-a154258.lean. The root is open.
 
+## Mixed-prime counting and modular exclusions, December 5 at 08:41 UTC
+
+All 25 and then all 26 Lean modules compiled at the pinned toolchain. The archived checker output includes the exact source hash of each module, the individual exits and the printed axioms. The runs had respectively three and six source linter warnings. A subsequent check includes the warning fixes, the proposed prefix through 10180, the exact stride-six classification and the group-escape lemma. [25 modules](verification/hosted-472e4d0b.log) · [26 modules](verification/hosted-8dd14867.log) · [Expanded run](https://github.com/tharunekam/math-work/actions/runs/47500086829)
+
+The eight finite searches for the fourth-largest odd prime, the nested period restrictions, and the recursive primality checks are archived with the independent executable. The complete parity-correct scan has reached 107 billion. [Fourth-prime receipt](weighted-cover/third-largest/independent/fourth-89.json) · [Complete interval receipt](interval/correct-parity-through-107b.json)
+
 ## December 5 receipts
 
 The 19-module run on commit 4b17d5ba07d44afc43fa3874634299db76c7b76c passed with Lean 4.33.1. Every source hash and every reported axiom dependency are in the [full checker output](verification/hosted-4b17d5ba.log). The last module counts collisions below a numerical cutoff and proves the logarithmic bound on distinct outputs having more than one witness triple. The statements in this run are helper theorems for the registered conjecture.
