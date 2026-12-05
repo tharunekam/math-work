@@ -1,6 +1,8 @@
 """Independent row-major cell-board verifier for the relaxed corner patches."""
 
-def grid_families(side, first, maxpieces=None):
+def grid_families(side, first, maxpieces=None, allowed_labels=None):
+    small=range(1,side) if allowed_labels is None else sorted(k for k in allowed_labels if k<side)
+    allow_large=allowed_labels is None or any(k>=side for k in allowed_labels)
     n=side*side
     full=(1<<n)-1
     def rect(x,y,w,h):
@@ -9,7 +11,7 @@ def grid_families(side, first, maxpieces=None):
     table=[]
     for p in range(n):
         x,y=p%side,p//side
-        tiles=[(k,rect(x,y,w,h)) for k in range(1,side) for w,h in ((k+1,k),(k,k+1))
+        tiles=[(k,rect(x,y,w,h)) for k in small for w,h in ((k+1,k),(k,k+1))
                if p or (k==first and w>=h)]
         table.append((rect(x,y,side,side),tiles))
     states=set()
@@ -24,7 +26,7 @@ def grid_families(side, first, maxpieces=None):
         empty=full^cells
         p=(empty & -empty).bit_length()-1
         large,tiles=table[p]
-        if used and not quadrant and not (cells & large):
+        if used and not quadrant and allow_large and not (cells & large):
             fill(cells|large,used,True)
         if maxpieces is not None and used.bit_count()>=maxpieces:
             return
