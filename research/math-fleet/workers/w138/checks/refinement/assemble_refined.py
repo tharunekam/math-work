@@ -16,7 +16,7 @@ work=root/'w138-resumed'
 os.chdir(work)
 source=work/'verification/w138-e107-solver'
 sys.path.insert(0,str(source))
-from assemble import assemble
+import assemble as explicit_writer
 from pooled import compact
 from portable_pool import generate as portable
 from solve import TARGET
@@ -24,7 +24,16 @@ import subprocess
 
 adapter=root/'w138-bridge-audit/verified-bridge/W138BridgeAudit.lean'
 explicit=output/'Explicit.lean'
-base=assemble(trace,adapter,explicit)
+# The intermediate is a legitimate explicit RUP proof with unreordered, uncompressed reasons.
+# Its numeric tables are then replaced in full by the separately replayed pooled representation.
+def identity_grammar(rows):
+    boundary = max(max(row) for row in rows if row) + 1
+    # The shared decoder carries one unused dictionary entry; every emitted symbol is a base token.
+    return rows, boundary, [(0, 0)], 1
+
+explicit_writer.reorder = lambda clause, reasons, database, index: reasons
+explicit_writer.compress = identity_grammar
+base=explicit_writer.assemble(trace,adapter,explicit)
 print('explicit',json.dumps(base),flush=True)
 pooled=output/'Pooled128.lean'
 compact(trace,explicit,source/'Pooled.lean.in',pooled,128,True)
