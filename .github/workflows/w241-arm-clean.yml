@@ -1,0 +1,47 @@
+name: Independent ARM64 stock check of the clean H2 submission
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-arm-clean.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w241-arm-clean-h2
+  cancel-in-progress: true
+jobs:
+  first_leaf:
+    uses: ./.github/workflows/w241-arm-clean-group.yml
+    with:
+      group: 4
+  inspect_original:
+    needs: first_leaf
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      continue: ${{ steps.status.outputs.continue }}
+    steps:
+      - id: status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47521300367/jobs?per_page=100" > original.json
+          jq -e '.jobs | length == 5' original.json >/dev/null
+          if jq -e 'all(.jobs[]; .status == "in_progress" or (.status == "completed" and .conclusion == "success"))' original.json >/dev/null; then
+            echo 'continue=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'continue=true' >> "$GITHUB_OUTPUT"
+          fi
+  remaining:
+    needs: inspect_original
+    if: needs.inspect_original.outputs.continue == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [0, 1, 2, 3]
+    uses: ./.github/workflows/w241-arm-clean-group.yml
+    with:
+      group: ${{ matrix.group }}

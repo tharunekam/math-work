@@ -1,0 +1,257 @@
+name: ARM64 stock check of one exact H2 submission file
+on:
+  workflow_call:
+    inputs:
+      group:
+        type: number
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    env:
+      TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2
+      CANONICAL: f67633102b0cb67f3eddd399075348ff0ff6efe7
+      SOURCE_BASE: 5dbb5723aa7b8526f006d3357afc53ffe3bee51d
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      GROUP: ${{ inputs.group }}
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Check out the exact submitted source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/split/ready
+            research/math-fleet/workers/w241/publication
+            research/lefttosolve/oeis-a271648/checker
+      - name: Obtain the canonical checker, catalogue and H2 ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107*.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H1.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H3.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H4.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Restore and verify the clean five-file submission commit
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p result canonical/proofs
+          uname -m | tee result/runner-architecture.txt
+          grep -Fx aarch64 result/runner-architecture.txt
+          test ! -e "canonical/proofs/$TARGET.lean"
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean)" = f67bebbb89b4de94b4caa68a1aabf0163098b3e3
+          printf '%s\n' "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" > result/revisions.txt
+          python3 - <<'PYTHON'
+          import hashlib, json, os, pathlib, shutil
+          packet=pathlib.Path("evidence/research/math-fleet/workers/w241/split/ready")
+          root=pathlib.Path("canonical")
+          record=json.loads((packet/"manifest.json").read_text())
+          assert record["canonical_base"]==os.environ["SOURCE_BASE"]
+          assert len(record["reductions"])==1 and len(record["proofs"])==4
+          for row in record["reductions"]+record["proofs"]:
+              path=pathlib.Path(row["path"])
+              assert len(path.parts)==2 and path.parts[0] in {"proofs","reductions"}
+              data=(packet/path).read_bytes()
+              assert len(data)==row["bytes"]<=524288
+              assert hashlib.sha256(data).hexdigest()==row["sha256"]
+              if (root/path).exists(): raise RuntimeError("canonical file already present: "+str(path))
+              shutil.copyfile(packet/path,root/path)
+          group=int(os.environ["GROUP"])
+          chosen=record["reductions"] if group==0 else [record["proofs"][group-1]]
+          pathlib.Path("result/selected").write_text("".join(row["path"]+"\n" for row in chosen))
+          PYTHON
+          python3 - <<'PYTHON'
+          import hashlib, json, pathlib, subprocess
+          root=pathlib.Path("canonical")
+          meta=json.loads(pathlib.Path("evidence/research/math-fleet/workers/w241/publication/clean.json").read_text())
+          template=meta.copy()
+          base="f67633102b0cb67f3eddd399075348ff0ff6efe7"
+          paths=sorted(meta["files"])
+          def git(*args,data=None):
+              return subprocess.check_output(["git","-C",root,*args],input=data)
+          for p in paths:
+              row=meta["files"][p]
+              assert hashlib.sha256((root/p).read_bytes()).hexdigest()==row["sha256"]
+              assert git("hash-object",p).decode().strip()==row["blob"]
+          git("add","--sparse","--",*paths)
+          tree=git("write-tree").decode().strip()
+          credit="Math Fleet <math-fleet@users.noreply.github.com> 1796474696 +0000"
+          body=(f"tree {tree}\nparent {base}\nauthor {credit}\ncommitter {credit}\n\n"+"Prove the Erdős 107 H2 signotope case using four verified finite certificates\n").encode()
+          head=git("hash-object","-t","commit","-w","--stdin",data=body).decode().strip()
+          assert git("rev-parse",head+"^").decode().strip()==base and git("rev-parse",head+"^{tree}").decode().strip()==tree
+          assert len([x for x in body.splitlines() if x.startswith(b"parent ")])==1
+          meta.update(base=base,tree=tree,head=head,branch="batch/w241-erdos107-h2-four-cases-"+base[:8])
+          for field in ["pack_bytes","pack_sha256"]:
+              meta.pop(field,None)
+          pathlib.Path("result/clean.json").write_text(json.dumps(meta,indent=2)+"\n")
+          pathlib.Path("result/commit.raw").write_bytes(body)
+          print("W241_RELEASE_META="+json.dumps(meta,separators=(",",":")))
+          git("switch","--detach",head)
+          assert git("rev-parse","HEAD^{tree}").decode().strip()==meta["tree"]
+          assert git("diff","--name-status","--no-renames",meta["base"],head).decode().splitlines()==["A\t"+p for p in paths]
+          assert not git("status","--porcelain").strip()
+          for p in paths:
+              assert hashlib.sha256((root/p).read_bytes()).hexdigest()==meta["files"][p]["sha256"]
+          pathlib.Path("result/clean-head.txt").write_text(head+"\n")
+          pathlib.Path("result/clean-tree.txt").write_text(tree+"\n")
+          pathlib.Path("result/clean-diff.txt").write_bytes(git("diff","--name-status","--no-renames",meta["base"],head))
+          PYTHON
+          if test "$GROUP" = 0; then
+            head=$(cat result/clean-head.txt)
+            printf '%s\n^%s\n' "$head" "$CANONICAL" | git -C canonical pack-objects --quiet --stdout --thin --revs >result/submission.pack
+            sha256sum result/submission.pack >result/pack.sha256
+            python3 - <<'PYTHON'
+          import hashlib, json, pathlib
+          pack=pathlib.Path("result/submission.pack").read_bytes()
+          path=pathlib.Path("result/clean.json");meta=json.loads(path.read_bytes())
+          meta.update(pack_sha256=hashlib.sha256(pack).hexdigest(),pack_bytes=len(pack))
+          path.write_text(json.dumps(meta,indent=2)+"\n")
+          print("W241_RELEASE_PACKET="+json.dumps(meta,separators=(",",":")))
+          PYTHON
+            python3 evidence/research/math-fleet/workers/w241/publication/roundtrip.py canonical result/recovery.json --packet result
+          fi
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          grep -F aarch64 result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the proof against the canonical theorem in isolation
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w241-rootfs"
+          out="$RUNNER_TEMP/w241-out"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w241-lts-rootfs:local >/dev/null
+          failures=0
+          while IFS= read -r file; do
+            tag=$(basename "$file" .lean)
+            dest="result/$tag"
+            mkdir -p "$dest" "$out/$tag"
+            cat >"$out/$tag/profile.sh" <<'PROFILE'
+          set -u
+          snapshot() {
+            for metric in memory.events memory.current memory.peak memory.max pids.events; do
+              if test -r "/sys/fs/cgroup/$metric"; then cp "/sys/fs/cgroup/$metric" "/out/$1.$metric"; fi
+            done
+          }
+          snapshot before
+          rc=0
+          if test -x /usr/bin/time; then
+            /usr/bin/time -v -o /out/checker.time bash /repo/tools/check.sh "$1" /out/verdict.json || rc=$?
+          else
+            bash /repo/tools/check.sh "$1" /out/verdict.json || rc=$?
+          fi
+          snapshot after
+          exit "$rc"
+          PROFILE
+            container="w241-clean-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GROUP"
+            trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" > "$dest/command.txt"
+            sha256sum "canonical/$file" > "$dest/source.sha256"
+            rc=0
+            timeout -k 20 3300 docker run --name "$container" --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out/$tag:/out:rw" \
+              -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w241-lts-rootfs:local bash /out/profile.sh "$file" \
+              > "$dest/checker.log" 2>&1 || rc=$?
+            docker inspect --format '{{json .State}}' "$container" >"$dest/container-state.json" || true
+            cat "$dest/checker.log"
+            printf '%s\n' "$rc" > "$dest/checker.exit"
+            cp -a "$out/$tag/." "$dest/"
+            if test "$rc" = 0 && jq -e '.ok and .verdict == "accepted"' "$dest/verdict.json"; then
+              echo "Accepted $file"
+            else
+              echo "::error::Upstream checker failed for $file"
+              failures=1
+            fi
+          done <result/selected
+          test "$failures" = 0
+      - name: Preserve the two stock receipts with their original outputs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name="w241-sign-cases-$GROUP-8c5f8cabc65cc454675220fb84b64b6ff9eb633c"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47511584673/artifacts?per_page=100" >result/first-archive-list.json
+          read -r artifact expected < <(jq -r --arg name "$name" '.artifacts[] | select(.name==$name) | [.id,.digest] | @tsv' result/first-archive-list.json)
+          test -n "$artifact" && test -n "$expected"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" >result/first-stock.zip
+          printf '%s  %s\n' "${expected#sha256:}" result/first-stock.zip | sha256sum --check
+          python3 - <<'PYTHON'
+          import base64, hashlib, io, json, os, pathlib, zipfile
+          result=pathlib.Path("result")
+          path=(result/"selected").read_text().strip()
+          tag=pathlib.Path(path).stem
+          source=pathlib.Path("canonical")/path
+          digest=hashlib.sha256(source.read_bytes()).hexdigest()
+          with zipfile.ZipFile(result/"first-stock.zip") as z:
+              revisions=z.read("revisions.txt").decode().splitlines()
+              assert revisions==[os.environ["SOURCE_BASE"],os.environ["FORMAL"],os.environ["MATHLIB"],"8c5f8cabc65cc454675220fb84b64b6ff9eb633c"]
+              assert int(z.read(tag+"/checker.exit"))==0
+              verdict=json.loads(z.read(tag+"/verdict.json"))
+              assert verdict["ok"] and verdict["verdict"]=="accepted" and verdict["file"]==path
+              assert z.read(tag+"/source.sha256").decode().split()==[digest,"canonical/"+path]
+              original_check = {"command":z.read(tag+"/command.txt").decode().strip(),"stdout":z.read(tag+"/checker.log").decode(),"exit":int(z.read(tag+"/checker.exit")),"lean_version":z.read("lean-version.txt").decode().strip(),"revisions":revisions}
+              original_check["verdict_sha256"]=hashlib.sha256(z.read(tag+"/verdict.json")).hexdigest()
+              print("W241_FIRST_VERDICT="+base64.b64encode(z.read(tag+"/verdict.json")).decode())
+          clean_verdict=(result/tag/"verdict.json").read_bytes()
+          clean_check={"command":(result/tag/"command.txt").read_text().strip(),"stdout":(result/tag/"checker.log").read_text(),"exit":int((result/tag/"checker.exit").read_text()),"lean_version":(result/"lean-version.txt").read_text().strip(),"revisions":(result/"revisions.txt").read_text().splitlines(),"verdict_sha256":hashlib.sha256(clean_verdict).hexdigest()}
+          print("W241_CLEAN_VERDICT="+base64.b64encode(clean_verdict).decode())
+          print("W241_CHECK_RECORD="+json.dumps({"file":path,"source_sha256":digest,"clean_commit":(result/"clean-head.txt").read_text().strip(),"clean_tree":(result/"clean-tree.txt").read_text().strip(),"first":original_check,"clean":clean_check},separators=(",",":")))
+          print("W241_FIRST_STOCK_ZIP="+base64.b64encode((result/"first-stock.zip").read_bytes()).decode())
+          bundle=io.BytesIO()
+          with zipfile.ZipFile(bundle,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for name in ["selected","clean-head.txt","clean-tree.txt","clean-diff.txt","revisions.txt","lean-version.txt"]:
+                  z.writestr(name,(result/name).read_bytes())
+              for p in sorted((result/tag).iterdir()):
+                  if p.is_file():z.writestr(tag+"/"+p.name,p.read_bytes())
+          print("W241_CLEAN_STOCK_ZIP="+base64.b64encode(bundle.getvalue()).decode())
+          PYTHON
+      - name: Archive the exact checker outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w241-arm-clean-${{ inputs.group }}-${{ github.sha }}
+          path: result/
+          retention-days: 30
