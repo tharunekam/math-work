@@ -1,0 +1,120 @@
+{
+  "scope": "Independent review on separate verification branch; no prize claim transfer, no edits to live W91 source. Candidate edits below are NOT Lean-verified.",
+  "source_commit": "efc9ee8a0ed9a62b872e402a3a81a144dfc70920",
+  "observed_registry": {
+    "revision": 2463,
+    "owner": "w91",
+    "generation": 6,
+    "expiry": "2026-12-05T16:24:06.923000Z"
+  },
+  "archive_method": "Downloaded original Actions ZIPs, matched advertised SHA-256, rehashed every step log and every reported .olean in the five primary receipts; checked exact successful crop guard output. Compared crop step source/log/olean digests to prior run 47522416840 (identical). Not a full Git source-closure replay, since native git fetch unavailable; failed modules reviewed from immutable source using GitHub connector.",
+  "totals": {
+    "primary_step_logs": 191,
+    "reported_oleans": 164
+  },
+  "runs": [
+    {
+      "run": 47524122365,
+      "artifact": 15937511368,
+      "archive_sha256": "433373481986f7d13571da2c0c92cee9568622c2cf9334a117eb9fe9256ba212",
+      "receipt_sha256": "4a13eea582008f77c7d043ec09a519010ab1fbf11bd55fb14835c02ed1d08c94",
+      "steps": 45,
+      "passed": 38,
+      "guard": "VerifiedPhaseRowsGuard",
+      "conclusion": "failure"
+    },
+    {
+      "run": 47524122403,
+      "artifact": 15939621849,
+      "archive_sha256": "416932d97b94f46f4f5291deee1cd15f05ec8165b106c4c483e787213e96d8bd",
+      "receipt_sha256": "a63bb04f07298f2948bdb4bc4c02bbaddad9b89337559f0ddbd238a01d0b4739",
+      "steps": 25,
+      "passed": 23,
+      "guard": "VerifiedDyadicGuard",
+      "conclusion": "failure"
+    },
+    {
+      "run": 47524122401,
+      "artifact": 15938774322,
+      "archive_sha256": "fdf4706fd503857b85df253969d5cb280910e82edf59ad7bc130480ae00f67e9",
+      "receipt_sha256": "11cfe1d99c6c2d1a9901bf08bb885974557f6920f6abb43ea2681a073a30e7fa",
+      "steps": 51,
+      "passed": 51,
+      "guard": "VerifiedPhaseCropsGuard",
+      "conclusion": "success",
+      "reports": [
+        "W91.PhaseArchive.Crops.every_size",
+        "W91.PhaseArchive.Crops.all_sizes",
+        "W91.PhaseArchive.Crops.all_intervals"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "new_declarations": 0,
+      "identical_step_source_log_olean_hashes_to": 47522416840
+    },
+    {
+      "run": 47524122426,
+      "artifact": 15938896891,
+      "archive_sha256": "08192a9cde84ccf3a1495131b205a60438026444069715d5d5c7d43075fff08c",
+      "receipt_sha256": "3cecbe4728dad3f8cba861faa435ad4ddc729c4555f36c8eeff0cfaf06d6d2ac",
+      "steps": 26,
+      "passed": 23,
+      "guard": "VerifiedRulerGuard",
+      "conclusion": "failure"
+    },
+    {
+      "run": 47524122405,
+      "artifact": 15939715568,
+      "archive_sha256": "634edd4ec638018482335d876b5213532725fc70a44b27e354530e73714b6715",
+      "receipt_sha256": "0418d38a0da006a2eccc2f4be639b905bb71b15b2fdef1941f8dd3a39a6baf63",
+      "steps": 44,
+      "passed": 29,
+      "guard": "VerifiedPhaseRectangleGuard",
+      "conclusion": "failure"
+    }
+  ],
+  "diagnoses": [
+    {
+      "module": "CertifiedPhaseBlocks",
+      "source_blob": "0cea274488c6bf88a633c2f3fd2f997a0ba17a32",
+      "line": 47,
+      "root": "state_add result uses state t n s 1, while goal uses step t n s",
+      "fix": "Previously proposed in ce658714. Add `have h_one : state t n s 1 = step t n s := by cases s; rfl` inside shift, and use `simpa only [Nat.one_add, Nat.succ_eq_add_one, h_one] using state_add t n s 1 i`. The explicit cases avoids relying on pair eta reduction."
+    },
+    {
+      "module": "BosePhaseLaps",
+      "source_blob": "9ddf115aa5520dc6153db050e04fe518db701267",
+      "line": 78,
+      "root": "atTime_add result uses atTime t n s 1, while goal uses step t n s",
+      "fix": "Previously proposed in ce658714. Add `have h_one : atTime t n s 1 = step t n s := by cases s; rfl` inside hstep, and use `simpa only [Nat.one_add, Nat.succ_eq_add_one, h_one] using atTime_add t n s 1 i`. No other rectangle root compiler error in this artifact."
+    },
+    {
+      "module": "PrimePowerRayDrops",
+      "source_blob": "2587c2312c7172c73e6be57c5d41815d2679c56f",
+      "line": 29,
+      "root": "omega treats f (0+1) and f 1 as distinct atoms; countermodel h and j. Current zero branch simplifies goal but not the hstep hypothesis.",
+      "fix": "Insert `simp only [Nat.zero_add] at step` immediately after `have step := hstep 0 hj`. Equivalently `change b * f 0 ≤ f 1 + (b - 2) at step`. Then use existing low expansion and omega. Ordinary proof: b f(0)≥b m+2b and b f(0)≤ f(1)+(b−2), hence f(1)≥b(m+1)+2 since b≥2."
+    },
+    {
+      "module": "ShortDyadicExamples",
+      "source_blob": "9a192ce8f394ff12f10fa792685b2aeb6b794a08",
+      "lines": [
+        17,
+        18
+      ],
+      "root": "maximum recursion depth while elaborating exact Or.inl h and Or.inr h. Witness carries literal 2^j*11 and +0; goal has 11,22,44.",
+      "fix": "Use explicit natural arithmetic rewrites before applying the disjunction constructors. For j=0: `have e0 : (2:ℕ)^0*11 = 11 := by decide`; `have e1 : (2:ℕ)*11 = 22 := by decide`; `simp only [e0,e1,Nat.add_zero] at h`; `exact Or.inl h`. For j=1: `have e1 : (2:ℕ)^1*11 = 22 := by decide`; `have e2 : (2:ℕ)*22 = 44 := by decide`; `simp only [e1,e2,Nat.add_zero] at h`; `exact Or.inr h`. These avoid asking defeq to normalize the noncomputable squareSize. If recursion still reaches limit, use a scoped maxRecDepth for this theorem only."
+    },
+    {
+      "module": "RokickiDogon2046",
+      "source_blob": "eeb297d317f343e2c46977920af1bc8ba8b583eb",
+      "root": "Lean memory_exception, exit -6 at 12.762 s under -M6144. 606 and 1312-mark ruler modules passed. No axiom guard conclusion for 2046.",
+      "fix": "Research-only runner already computes a host-bounded 12288 MiB cap but does not apply it to this module. Add an exact module-name exception for RokickiDogon2046, or preferably shard pair/row uniqueness certificates before combining them. This is not a suggestion to relax official upstream proof limits. Do not claim a kernel result until rerun passes."
+    }
+  ],
+  "full_target_proved": false,
+  "official_oma_verdict": null
+}
