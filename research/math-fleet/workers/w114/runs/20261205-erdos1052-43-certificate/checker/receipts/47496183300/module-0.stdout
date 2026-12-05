@@ -1,0 +1,34 @@
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveSelections.lean:119:2: error: unsolved goals
+case refine_2
+comp : ℕ → Bool
+b c D z : ℕ
+xs : List ℕ
+k : Fin ((z + 1).log2 + 1)
+j : Fin (c + 1)
+U : Finset ℕ
+hn : xs.Nodup
+hp : ∀ x ∈ xs, 0 < x
+hs : U ⊆ xs.toFinset
+hk : 1 ≤ ↑k
+y : ℕ := 2 ^ ↑k * 3 ^ ↑j * ∏ f ∈ U, f - 1
+hb : b < y
+hz : y < z
+he : y ∉ {23, 137, 547}
+hc : comp y = false
+hn23 : y ≠ 23
+hn137 : y ≠ 137
+hn547 : y ≠ 547
+hcap : ∏ f ∈ U, f ≤ z + 1
+vs : List ℕ
+hv : (∏ f ∈ U, f, vs) ∈ choices (z + 1) xs
+hs' : vs.toFinset = xs.toFinset \ U
+sorted : List ℕ := (y :: vs).mergeSort Nat.ble
+f : ℕ
+⊢ f = y ∨ f ∈ vs ↔ f = 2 ^ ↑k * 3 ^ ↑j * ∏ f ∈ U, f - 1 ∨ f ∈ xs ∧ f ∉ U
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveSelections.lean:120:18: error: This simp argument is unused:
+  hs'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sorted]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
