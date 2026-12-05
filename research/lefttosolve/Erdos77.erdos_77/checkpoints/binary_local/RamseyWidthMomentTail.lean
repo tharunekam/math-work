@@ -14,7 +14,9 @@ private theorem half_sum {ι : Type} (S : Finset ι) (w : ι→ℕ)
   calc
     q^e*(2*(∑i∈S,w i^e))=2*(∑i∈S,(q*w i)^e) := by simp only [Nat.mul_pow,←Finset.mul_sum];ring
     _ ≤ 2*(∑_i∈S,W^e) := Nat.mul_le_mul_left _ (Finset.sum_le_sum (fun i hi => Nat.pow_le_pow_left (cap i hi) e))
-    _ = (2*S.card)*W^e := by rw [Finset.sum_const,nsmul_eq_mul,Nat.mul_assoc]
+    _ = (2*S.card)*W^e := by
+      rw [Finset.sum_const,nsmul_eq_mul,Nat.mul_assoc]
+      simp
     _ ≤ q^e*W^e := Nat.mul_le_mul_right _ count
 
 /-- A single additional upper-tail quantile improves the exponent of
