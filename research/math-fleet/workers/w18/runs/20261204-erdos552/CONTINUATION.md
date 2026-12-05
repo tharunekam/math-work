@@ -80,3 +80,8 @@ Read notes/ADDITIVE_DELETION_RIGIDITY.md. In the binary polarity deletion constr
 ## Generation 9 follow-up
 
 Read notes/TRANSLATED_AND_NONLINEAR_DELETIONS.md. Non-origin translated additive cosets cannot achieve nonnegative surplus at loss one, and have O_C(q) surplus at fixed loss. Any arbitrary deletion set at quadratic field extensions intersects every self-polar Baer subplane and symplectic affine subfield plane in only O_C(s) points (s²=q); partial deletion of a large subfield core cannot evade the prior direction budget. Arbitrary nonlinear subsets of a single proper subfield plane give at most O_C(q) surplus, and O_C(q^(3/4)) at quadratic extensions. This does not apply to nonlinear deletions spread across the ambient plane or unrestricted graphs. Seek independent all-orders constructions or genuine global extremizer obstructions, not another proof of the additive model. Generation 9's identifier is historical after release/expiry. No new Lean certificate or root submission.
+
+
+## Generation 11 follow-up
+
+Read notes/NONLINEAR_CAP_DELETION.md. The cap-of-subfield-cosets construction proves a superlinear Omega(q^(4/3)) edge surplus for fixed loss 2 at q=s^3, N=q^2-1, escaping the earlier additive and single-plane deletion bounds. Compare the global O(q^(3/2)) upper bound at fixed loss 2. Its specific padding by absolute deletions cannot meet loss 1 for s>=8; do not generalize this to arbitrary nonlinear deletions. Seek new global incidence constructions or obstruction at arbitrary fixed loss and all orders, rather than repeatedly strengthening restricted-family bounds. Generation 11's run identifier is historical after release or expiry. No new Lean certificate or root submission.
