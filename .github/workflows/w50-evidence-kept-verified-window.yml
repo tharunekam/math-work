@@ -1,0 +1,45 @@
+name: Verify a sealed retained-root interval as its original arithmetic becomes available
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/kept-verified-window.json
+permissions:
+  actions: read
+  contents: read
+env:
+  CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+jobs:
+  interval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the pinned Lean 4.33.1 compiler
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Bind the reported arithmetic to geometric obstructions and exact terminal witnesses
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python "$CERTIFICATES/bind_retained_six.py" window "$CERTIFICATES/kept-verified-window.json" packet | tee interval-kernel.log
+          cp interval-kernel.log packet/checked/
+          cp "$CERTIFICATES/kept-verified-window.json" packet/checked/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: retained-interval
+          path: packet/checked/
+          retention-days: 21
+          if-no-files-found: error

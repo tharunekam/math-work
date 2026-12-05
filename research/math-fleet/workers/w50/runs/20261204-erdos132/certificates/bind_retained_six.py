@@ -196,7 +196,7 @@ def archive_dependencies(work, checked, bound, support, numeric, batches, releas
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=['chunk','aggregate','private'])
+    parser.add_argument('mode',choices=['chunk','aggregate','private','window'])
     parser.add_argument('--last',type=int)
     parser.add_argument('--extra-imports',type=Path)
     parser.add_argument('release',type=Path)
@@ -211,7 +211,12 @@ def main():
     covered=[r for a,b in ranges for r in range(a,b+1)]
     full=data.get('support_mode')=='original-pinned-shards'
     required=21 if full else 5
-    if covered!=list(range(5359,5470)) or len(data['support'])!=required:
+    if opt.mode=='window':
+        allowed={(5359,5376),(5377,5395),(5396,5414),(5415,5433),(5434,5451),(5452,5469)}
+        if len(ranges)!=1 or tuple(ranges[0]) not in allowed or len(data['support'])!=21 or not full:
+            raise ValueError('the released numerical window and its complete original support are required')
+        opt.first=ranges[0][0]
+    elif covered!=list(range(5359,5470)) or len(data['support'])!=required:
         raise ValueError('the release does not cover exactly the 111 retained roots and their support')
     work=opt.work.resolve()
     support=work/'support'
