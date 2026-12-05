@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   propose:
-    runs-on: ubuntu-26.04
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -15,4 +15,4 @@ jobs:
       - name: Read-only original planner
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python research/math-fleet/workers/w122/proposal-host/driver.py
+        run: python3 research/math-fleet/workers/w122/proposal-host/driver.py
