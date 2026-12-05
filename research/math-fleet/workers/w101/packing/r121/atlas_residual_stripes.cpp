@@ -13,7 +13,7 @@ class Packing {
     static constexpr int limit = 256;
     using Lengths = std::bitset<limit+1>;
     using Mask = std::uint64_t;
-    int side;
+    int side, forced_corner;
     std::uint64_t budget, nodes = 0;
     std::vector<int> labels;
     std::array<bool,limit+1> paired{};
@@ -136,7 +136,7 @@ class Packing {
                 int w=rot ? long_side(k) : k, h=rot ? k : long_side(k);
                 if (w>bw || by+h>side || !positions[i][rot][bx] || !positions[i][1-rot][by]
                     || !attainable[bw-w]) continue;
-                if (placed.empty() && rot) continue;
+                if (placed.empty() && (rot || (forced_corner && k!=forced_corner))) continue;
                 // Move the largest of the four corner tiles to the initial
                 // corner, then transpose to fix its orientation.
                 if (!placed.empty() && (bx==0 || bx+w==side) && (by==0 || by+h==side)
@@ -154,7 +154,7 @@ class Packing {
         return false;
     }
 public:
-    Packing(int s,std::uint64_t b,std::vector<int> ks):side(s),budget(b),labels(std::move(ks)) {}
+    Packing(int s,std::uint64_t b,std::vector<int> ks,int corner):side(s),forced_corner(corner),budget(b),labels(std::move(ks)) {}
     int run() {
         if (side<1 || side>limit || labels.empty() || labels.size()>63) return 2;
         std::array<bool,limit+1> used{};
@@ -172,9 +172,10 @@ public:
             total+=k*long_side(k);
         }
         if (total!=side*side || std::adjacent_find(labels.begin(),labels.end())!=labels.end()) return 2;
+        if (forced_corner && std::find(labels.begin(),labels.end(),forced_corner)==labels.end()) return 2;
         normal_positions();
         bool found=search((1ULL<<labels.size())-1,total,0,0);
-        std::cout<<(found?"WITNESS":capped?"UNKNOWN":"EXHAUSTED")<<" "<<nodes<<"\n";
+        std::cout<<(found?"WITNESS":capped?"UNKNOWN":forced_corner?"EXHAUSTED_CORNER":"EXHAUSTED")<<" "<<nodes<<"\n";
         if (found) for (auto t:placed) {
             auto put=[](int k,int x,int y,int w,int h) {
                 std::cout<<k<<" "<<x<<" "<<y<<" "<<w<<" "<<h<<"\n";
@@ -195,6 +196,12 @@ public:
 int main(int argc,char** argv) {
     if (argc<4) return 2;
     std::vector<int> labels;
-    for (int i=3;i<argc;++i) labels.push_back(std::atoi(argv[i]));
-    return Packing(std::atoi(argv[1]),std::strtoull(argv[2],nullptr,10),std::move(labels)).run();
+    int start=3,corner=0;
+    if (std::string(argv[3])=="--corner") {
+        if(argc<6)return 2;
+        corner=std::atoi(argv[4]);start=5;
+        if(corner<1)return 2;
+    }
+    for (int i=start;i<argc;++i) labels.push_back(std::atoi(argv[i]));
+    return Packing(std::atoi(argv[1]),std::strtoull(argv[2],nullptr,10),std::move(labels),corner).run();
 }
