@@ -1,6 +1,12 @@
 import FormalConjectures.ErdosProblems.«687»
 import Finite73
 
+/-!
+# A residue cover of the first 189 positive integers
+
+The explicit primorial gap yields a lower bound for the original covering function.
+-/
+
 namespace Wheel73Cover
 
 /-- The 190-gap certificate gives a covering of the first 189 integers
