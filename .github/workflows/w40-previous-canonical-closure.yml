@@ -1,0 +1,39 @@
+name: Find complete canonical reduction trees for previously submitted proof files
+on:
+  push:
+    branches: [research/math-fleet/w40-continuation-3a5d]
+    paths: ['research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/canonical_closure.py', '.github/workflows/w40-previous-canonical-closure.yml']
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/canonical_closure.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2213a5e3d940de7a5015e09231bf3ab5aa54cc94
+          path: prior
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/confirmed-open-authored-47473730104.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c09625feb0da7a97a962b06b5e1a387fe612154e
+          path: upstream
+          sparse-checkout: /README.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Reconstruct positive canonical closure over all prior submitted proof paths
+        run: python3 current/research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/canonical_closure.py prior/research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/confirmed-open-authored-47473730104.json upstream prior-canonical-closures.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-canonical-positive-reduction-trees
+          path: prior-canonical-closures.json
