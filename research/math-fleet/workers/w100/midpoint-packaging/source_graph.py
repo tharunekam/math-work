@@ -1,5 +1,7 @@
 """Conservative source-level reachability for the Jones proof pending kernel replay."""
 import argparse
+import gzip
+import hashlib
 import collections
 from dataclasses import dataclass, field
 import importlib.util
@@ -79,7 +81,7 @@ def command_nodes(unit, text):
         nodes.append(Node(unit, name, short.split('.')[-1], kind, ns, first, end, body, 'private ' in line[:match.end()] if match else False, implicit, tuple((x for level in open_scope for x in level))))
     return (lines, nodes)
 
-def work(source, packet, out, mode):
+def work(source, packet, out, mode, exact_kernel=None):
     out.mkdir(parents=True, exist_ok=True)
     unit_order = []
     imports = {}
@@ -154,9 +156,21 @@ def work(source, packet, out, mode):
     assert rootkey in nodes
     # Preserve implicit proof mechanisms and all declarations they reference
     # whenever a module becomes relevant to the closing theorem.
-    keep = {rootkey}
+    native_names = set()
+    native_stems = set()
+    if exact_kernel is not None:
+        raw = gzip.decompress(Path(exact_kernel).read_bytes())
+        if hashlib.sha256(raw).hexdigest() != '5b5f3e5e53f0bd55bedb33c5e6c5aaf7080a16990309da8f88071a39ef082e0a':
+            raise ValueError('Unexpected exact native kernel dependency graph')
+        native_rows = [json.loads(line) for line in raw.splitlines()]
+        native_names = {row['name'] for row in native_rows}
+        native_stems = {(row['module'], row['name'].rsplit('.', 1)[-1]) for row in native_rows}
+        if len(native_names) != 4593:
+            raise ValueError('Incomplete native kernel dependency graph')
+    native_keys = {key for key, node in nodes.items() if node.name in native_names or (node.unit, node.short) in native_stems}
+    keep = native_keys | {rootkey}
     active_units = set()
-    todo = [rootkey]
+    todo = list(keep)
     while todo:
         k = todo.pop()
         unit = nodes[k].unit
@@ -186,6 +200,12 @@ def work(source, packet, out, mode):
     artifact = out / 'arxiv-2609.07551.lean'
     artifact.write_text(intro + joined + '\n')
     record = {'total_declarations': len(nodes), 'retained': len(keep), 'removed': len(removed), 'unpruned_bytes': len(full.encode()), 'candidate_bytes': artifact.stat().st_size, 'mode': mode, 'active_modules': len(active_units), 'forced_implicit_count': sum((n.implicit for n in nodes.values())), 'unique_source_names': sum((len(ks) == 1 for ks in by_short.values())), 'removed_declarations': removed}
+    removed_names = {row['name'] for row in removed}
+    removed_stems = {(r['module'], r['name'].rsplit('.',1)[-1]) for r in removed}
+    if removed_names & native_names or removed_stems & native_stems:
+        raise ValueError('An exact native kernel dependency would be removed')
+    record['native_root_declarations_kept'] = len(native_keys)
+    record['native_root_declarations_removed'] = len(removed_names & native_names)
     (out / 'source-reachability.json').write_text(json.dumps(record, indent=2) + '\n')
     (out / 'source-graph.json').write_text(json.dumps({k: sorted(v.deps) for k, v in nodes.items()}, ensure_ascii=False) + '\n')
     print({k: v for k, v in record.items() if k != 'removed_declarations'})
@@ -195,5 +215,6 @@ if __name__ == '__main__':
     ap.add_argument('packet', type=Path)
     ap.add_argument('out', type=Path)
     ap.add_argument('mode', choices=['broad', 'unique', 'named'])
+    ap.add_argument('--exact-kernel', type=Path)
     a = ap.parse_args()
-    work(a.source, a.packet, a.out, a.mode)
+    work(a.source, a.packet, a.out, a.mode, a.exact_kernel)

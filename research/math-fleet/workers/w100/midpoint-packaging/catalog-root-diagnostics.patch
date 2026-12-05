@@ -1,0 +1,654 @@
+--- a/EuclideanMidpointRigidity/BoundedSplitEquation.lean
++++ b/EuclideanMidpointRigidity/BoundedSplitEquation.lean
+@@ -34,7 +34,7 @@
+     let A := (m.map (fun r ↦ X-C r)).prod
+     let G := (operator isOpen_univ A) F
+     have hg : ((operator isOpen_univ (X-C r)) G)=0 := by
+-      simpa only [Multiset.map_cons,Multiset.prod_cons,map_mul,mul_apply_eq_comp,A,G] using ha
++      simpa only [Multiset.map_cons,Multiset.prod_cons,map_mul,Module.End.mul_apply,A,G] using ha
+     have hdG (x : ℝ) : HasDerivAt G.val (r*G.val x) x := by
+       have e := congrArg (fun H : B ↦ H.val x) hg
+       rw [map_sub,show operator isOpen_univ X=LineSpace.derivative (V := ℝ) isOpen_univ from aeval_X _,
+@@ -68,7 +68,7 @@
+ theorem SolvesOn.bounded_entire_constant {A : ℝ[X]} {f : ℝ → ℝ} (H : SolvesOn isOpen_univ A f)
+     (hm : A.Monic) (hs : A.Splits) {K : ℝ} (hb : ∀ x, |f x|≤ K) : ∀ x y, f x=f y := by
+   let F := restrict f H.smooth
+-  have hF (x : ℝ) : F.val x=f x := restrict_apply _ (mem_univ x)
++  have hF (x : ℝ) : F.val x=f x := LineSpace.restrict_apply _ (mem_univ x)
+   have ha : (operator isOpen_univ (A.roots.map (fun r ↦ X-C r)).prod) F=0 := by
+     rw [← hs.eq_prod_roots_of_monic hm]; exact H.equation
+   intro x y
+--- a/EuclideanMidpointRigidity/ContinuedEquation.lean
++++ b/EuclideanMidpointRigidity/ContinuedEquation.lean
+@@ -19,7 +19,7 @@
+   apply (solvesOn_iff_sum (L.contDiff.comp_contDiffOn H.smooth) (Nat.lt_succ_self _)).mpr
+   intro x hx
+   have he (i : ℕ) : iteratedDeriv i (L ∘ f) x=L (iteratedDeriv i f x) := by
+-    rw [iteratedDeriv_eq_iteratedFDeriv,L.iteratedFDeriv_comp_left (H.smooth.contDiffAt (hW.mem_nhds hx)) (by simp)]
++    rw [iteratedDeriv_eq_iteratedFDeriv,L.iteratedFDeriv_comp_left (H.smooth.contDiffAt (hW.mem_nhds hx)) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl i)]
+     rfl
+   simpa only [he,map_sum,map_smul,map_zero] using congrArg L ((solvesOn_iff_sum H.smooth (Nat.lt_succ_self _)).mp H x hx)
+ 
+--- a/EuclideanMidpointRigidity/ContinuedRulings.lean
++++ b/EuclideanMidpointRigidity/ContinuedRulings.lean
+@@ -32,7 +32,7 @@
+         ContinuousLinearMap.proj_apply,Pi.smul_apply,Pi.add_apply,Finset.sum_apply,zero_smul,Finset.sum_const_zero,neg_zero,zero_add,neg_apply,zero_apply,smul_neg,Finset.sum_neg_distrib]
+   rw [he]
+   apply contDiff_const.add
+-  exact ContDiff.sum fun i _ ↦ (contDiff_apply ℝ (fun _ : Fin (n+1) ↦ ℝ) i).smul (contDiff_const (c := L i))
++  exact ContDiff.sum fun i _ ↦ (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n+1) ↦ ℝ) i).contDiff.smul (contDiff_const (c := L i))
+ 
+ variable [CompleteSpace V]
+ 
+@@ -57,7 +57,7 @@
+   haveI : FiniteDimensional ℝ (Space d →L[ℝ] Space d) := ContinuousLinearMap.finiteDimensional
+   haveI : FiniteDimensional ℝ (Space d →L[ℝ] Space d →L[ℝ] Space d) := ContinuousLinearMap.finiteDimensional
+   haveI : FiniteDimensional ℝ (Cubic d) := FiniteDimensional.finiteDimensional_submodule (K := ℝ) (V := Space d →L[ℝ] Space d →L[ℝ] Space d) (cubicSubspace d)
+-  exact FiniteDimensional.completeSpace ℝ (Cubic d)
++  exact FiniteDimensional.complete (𝕜 := ℝ) (E := Cubic d)
+ 
+ def continuedField (p : E) (s : ℝ) : Cubic d := companionSolution (n := 2*d+4)
+   (fun j ↦ (S.rulingPolynomial p).coeff j) (lineJet (fun t ↦ S.field (p+t • S.axialDirection p)) 0) s
+--- a/EuclideanMidpointRigidity/DifferenceLimit.lean
++++ b/EuclideanMidpointRigidity/DifferenceLimit.lean
+@@ -17,8 +17,8 @@
+   have hA : ContDiff ℝ ∞ A := by dsimp [A]; fun_prop
+   have hB : ContDiff ℝ ∞ B := by dsimp [B]; fun_prop
+   have he : differenceWeight=(fun s ↦ 1+(A+B) s) := by funext s; simp [A,B,differenceWeight,add_assoc]
+-  rw [he,iteratedDeriv_const_add (by omega) 1,iteratedDeriv_add (hA.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp))
+-    (hB.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp))]
++  rw [he,iteratedDeriv_const_add (by omega) 1,iteratedDeriv_add (hA.contDiffAt.of_le (by simpa only [Nat.cast_add, Nat.cast_one] using ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl (n + 1)))
++    (hB.contDiffAt.of_le (by simpa only [Nat.cast_add, Nat.cast_one] using ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl (n + 1)))]
+   simp only [A,B,iteratedDeriv_exp_const_mul,mul_zero,Real.exp_zero,mul_one,one_pow]
+ 
+ theorem differential_equation_of_difference {W : Set ℝ} {f : ℝ → ℝ} {p : ℝ}
+@@ -36,13 +36,13 @@
+       Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
+       iteratedDeriv_spatial_line hW hf p a 0 (by simpa using hp) n
+   have dA (n : ℕ) : iteratedDeriv n A 0=(3^n-0^n)*iteratedDeriv n f p := by
+-    rw [show A=F 3-F 0 from rfl,iteratedDeriv_sub ((hs _).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) ((hs _).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)),dF,dF]
++    rw [show A=F 3-F 0 from rfl,iteratedDeriv_sub ((hs _).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) ((hs _).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),dF,dF]
+     ring
+   have dB (n : ℕ) : iteratedDeriv n B 0=(2^n-1^n)*iteratedDeriv n f p := by
+-    rw [show B=F 2-F 1 from rfl,iteratedDeriv_sub ((hs _).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) ((hs _).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)),dF,dF]
++    rw [show B=F 2-F 1 from rfl,iteratedDeriv_sub ((hs _).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) ((hs _).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),dF,dF]
+     ring
+-  have hA : ContDiffAt ℝ 3 A 0 := ((hs 3).sub (hs 0)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)
+-  have hB : ContDiffAt ℝ 3 B 0 := ((hs 2).sub (hs 1)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)
++  have hA : ContDiffAt ℝ 3 A 0 := ((hs 3).sub (hs 0)).of_le (by rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top)
++  have hB : ContDiffAt ℝ 3 B 0 := ((hs 2).sub (hs 1)).of_le (by rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top)
+   have hK : ContDiff ℝ ∞ differenceWeight := by change ContDiff ℝ ∞ (fun t : ℝ ↦ 1+Real.exp t+Real.exp (-t)); fun_prop
+   have hfun : (fun t ↦ lineDifference t f p)=A-differenceWeight*B := by
+     funext t
+@@ -51,8 +51,8 @@
+     rw [← hfun]
+     have he : (fun t ↦ lineDifference t f p)=ᶠ[𝓝 (0:ℝ)] (fun _ ↦ (0:ℝ)) := hzero
+     exact (he.iteratedDeriv_eq 3).trans (by simp)
+-  have hKB : ContDiffAt ℝ 3 (differenceWeight*B) 0 := (hK.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)).mul hB
+-  rw [iteratedDeriv_sub hA hKB,iteratedDeriv_mul (hK.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) hB,dA] at h0
++  have hKB : ContDiffAt ℝ 3 (differenceWeight*B) 0 := (hK.contDiffAt.of_le (by rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top)).mul hB
++  rw [iteratedDeriv_sub hA hKB,iteratedDeriv_mul (hK.contDiffAt.of_le (by rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top)) hB,dA] at h0
+   have d₀ : iteratedDeriv 0 differenceWeight 0=3 := by norm_num [differenceWeight]
+   have d₁ := derivative_differenceWeight 0
+   have d₂ := derivative_differenceWeight 1
+--- a/EuclideanMidpointRigidity/ExactScalarJets.lean
++++ b/EuclideanMidpointRigidity/ExactScalarJets.lean
+@@ -60,7 +60,7 @@
+   coeff n := f.coeff n+g.coeff n
+   smooth := f.smooth.add g.smooth
+   correct n := by
+-    rw [iteratedDeriv_fun_add (f.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) (g.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)),f.correct,g.correct]
++    rw [iteratedDeriv_fun_add (f.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) (g.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),f.correct,g.correct]
+     push_cast
+     rfl
+ 
+@@ -75,7 +75,7 @@
+   coeff n := f.coeff n-g.coeff n
+   smooth := f.smooth.sub g.smooth
+   correct n := by
+-    rw [iteratedDeriv_fun_sub (f.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) (g.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)),f.correct,g.correct]
++    rw [iteratedDeriv_fun_sub (f.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) (g.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),f.correct,g.correct]
+     push_cast
+     rfl
+ 
+@@ -84,7 +84,7 @@
+   coeff n := ∑ i ∈ Finset.range (n+1), (n.choose i:ℚ)*f.coeff i*g.coeff (n-i)
+   smooth := f.smooth.mul g.smooth
+   correct n := by
+-    rw [iteratedDeriv_fun_mul (f.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) (g.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp))]
++    rw [iteratedDeriv_fun_mul (f.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) (g.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))]
+     simp only [f.correct,g.correct]
+     push_cast
+     rfl
+@@ -116,8 +116,8 @@
+     (hz : ∀ᶠ h in 𝓝[>] (0:ℝ), a*f.value h+b*g.value h=0) (n : ℕ) :
+     a*(f.coeff n:ℝ)+b*(g.coeff n:ℝ)=0 := by
+   have H := iterated_zero_of_right ((contDiff_const.mul f.smooth).add (contDiff_const.mul g.smooth)) hz n
+-  rwa [iteratedDeriv_fun_add (by exact (contDiff_const.mul f.smooth).contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp))
+-    (by exact (contDiff_const.mul g.smooth).contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)),iteratedDeriv_const_mul_field,
++  rwa [iteratedDeriv_fun_add (by exact (contDiff_const.mul f.smooth).contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))
++    (by exact (contDiff_const.mul g.smooth).contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),iteratedDeriv_const_mul_field,
+     iteratedDeriv_const_mul_field,f.correct,g.correct] at H
+ 
+ theorem independent (f g : RationalJet) (hdet : f.coeff 5*g.coeff 7-f.coeff 7*g.coeff 5≠0) {a b : ℝ}
+--- a/EuclideanMidpointRigidity/FirstTiltCoefficients.lean
++++ b/EuclideanMidpointRigidity/FirstTiltCoefficients.lean
+@@ -41,7 +41,7 @@
+     | zero => change iteratedDeriv 1 (ratePrimitive η f) 0=0; rw [iteratedDeriv_one,dx,rateVelocity_zero]
+     | succ n =>
+       rw [iteratedDeriv_succ',dx,iteratedDeriv_succ',dv,iteratedDeriv_fun_add
+-        ((contDiff_const.mul (rateVelocity_smooth η hf)).contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) (hf.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)),iteratedDeriv_const_mul_field]
++        ((contDiff_const.mul (rateVelocity_smooth η hf)).contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) (hf.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),iteratedDeriv_const_mul_field]
+       rw [iteratedDeriv_succ',dx] at ih
+       rw [ih,ha,solutionCoeff]
+ 
+@@ -59,16 +59,16 @@
+ def one : RealJet := ⟨fun _ ↦ 1,oneCoeff,contDiff_const,fun n ↦ by cases n <;> simp [oneCoeff,iteratedDeriv_const]⟩
+ 
+ def sub (F G : RealJet) : RealJet := ⟨fun x ↦ F.value x-G.value x,fun n ↦ F.coeff n-G.coeff n,
+-  F.smooth.sub G.smooth,fun n ↦ by rw [iteratedDeriv_fun_sub (F.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) (G.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)),F.correct,G.correct]⟩
++  F.smooth.sub G.smooth,fun n ↦ by rw [iteratedDeriv_fun_sub (F.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) (G.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),F.correct,G.correct]⟩
+ 
+ def halfSum (F G : RealJet) : RealJet := ⟨fun x ↦ (F.value x+G.value x)/2,fun n ↦ (F.coeff n+G.coeff n)/2,
+   (F.smooth.add G.smooth).div_const _,fun n ↦ by rw [iteratedDeriv_div_const,iteratedDeriv_fun_add
+-    (F.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) (G.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)),F.correct,G.correct]⟩
++    (F.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) (G.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),F.correct,G.correct]⟩
+ 
+ def productCoeff (a b : ℕ → ℝ) (n : ℕ) := ∑ i ∈ Finset.range (n+1), (n.choose i:ℝ)*a i*b (n-i)
+ 
+ def mul (F G : RealJet) : RealJet := ⟨fun x ↦ F.value x*G.value x,productCoeff F.coeff G.coeff,F.smooth.mul G.smooth,fun n ↦ by
+-  rw [iteratedDeriv_fun_mul (F.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) (G.smooth.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp))]
++  rw [iteratedDeriv_fun_mul (F.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) (G.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))]
+   simp only [productCoeff,F.correct,G.correct]⟩
+ 
+ def atMinus (F : RealJet) : RealJet := ⟨fun x ↦ F.value (-x),fun n ↦ (-1)^n*F.coeff n,F.smooth.comp contDiff_id.neg,fun n ↦ by simp [iteratedDeriv_comp_neg,F.correct]⟩
+--- a/EuclideanMidpointRigidity/FixedAxisKilling.lean
++++ b/EuclideanMidpointRigidity/FixedAxisKilling.lean
+@@ -20,8 +20,14 @@
+     (by intros; simp [entry,K_smul_right,real_inner_smul_left])
+     (by intros; simp [entry,inner_add_right])
+     (by intros; simp [entry,real_inner_smul_right])
+-  map_add' x y := by ext v w; simp only [LinearMap.mk₂_apply,entry,map_add,K_add_coeff,inner_add_left,LinearMap.add_apply]
+-  map_smul' r x := by ext v w; simp only [LinearMap.mk₂_apply,entry,map_smul,K_smul_coeff,real_inner_smul_left,LinearMap.smul_apply,smul_eq_mul,RingHom.id_apply]
++  map_add' x y := by
++    ext v w
++    change entry J u (x+y) v w = entry J u x v w + entry J u y v w
++    simp only [entry,map_add,K_add_coeff,inner_add_left]
++  map_smul' r x := by
++    ext v w
++    change entry J u (r • x) v w = r * entry J u x v w
++    simp only [entry,map_smul,K_smul_coeff,real_inner_smul_left]
+ 
+ structure SliceFrame (c : T) (u : E) where
+   n : ℕ
+--- a/EuclideanMidpointRigidity/ForceRemainder.lean
++++ b/EuclideanMidpointRigidity/ForceRemainder.lean
+@@ -17,6 +17,26 @@
+ local notation "Coeff" => Cubic d
+ 
+ attribute [local irreducible] signedPaths forceIndices
++
++private theorem residual_of_force_sum {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
++    (q : ℝ) {a k full low : V} {R : ℝ} (hf : (-q) • k = full) (hl : low = a)
++    (hb : ‖full - low‖ ≤ R) : ‖a + q • k‖ ≤ R := by
++  rw [← hf, hl, norm_sub_rev, neg_smul, sub_neg_eq_add] at hb
++  exact hb
++
++private theorem residual_of_force_error {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
++    (q : ℝ) {b realForce modelForce : V} {R S : ℝ} (hq : |q| = 1)
++    (hm : ‖b + q • modelForce‖ ≤ R) (he : ‖realForce - modelForce‖ ≤ S) :
++    ‖b + q • realForce‖ ≤ R + S := by
++  have hs : ‖q • (realForce - modelForce)‖ ≤ S := by
++    rw [norm_smul, Real.norm_eq_abs, hq, one_mul]
++    exact he
++  calc
++    ‖b + q • realForce‖ = ‖(b + q • modelForce) + q • (realForce - modelForce)‖ := by
++      apply congrArg (fun x : V ↦ ‖x‖)
++      rw [smul_sub]
++      abel
++    _ ≤ R + S := (norm_add_le _ _).trans (add_le_add hm hs)
+ 
+ set_option maxHeartbeats 2000000 in
+ set_option maxRecDepth 16000 in
+@@ -44,11 +64,7 @@
+       = ((forceIndices 6 4).map fun a ↦ ε^(forceDegree a) • F a t).sum := by
+     dsimp only [displacement,velocity,F,paths]
+     exact full_force_expansion σ D _ _ 6 4 ε
+-  have h := hb ε t hε ht
+-  rw [← hfull,hlow,norm_sub_rev,neg_smul,sub_neg_eq_add] at h
+-  dsimp only [f] at h
+-  rw [show (6:ℕ)+1=7 by decide] at h
+-  exact h
++  exact residual_of_force_sum (σ : ℝ) hfull hlow (hb ε t hε ht)
+ 
+ set_option maxHeartbeats 2000000 in
+ set_option maxRecDepth 16000 in
+@@ -78,7 +94,7 @@
+   let f := Tree.realize D z
+   obtain ⟨ρ,η,hρ,hη,hTaylor⟩ := exists_spatialTaylor_bound hΩ hC hp 4
+   obtain ⟨B,hB,hsize⟩ := trajectory_size σ f
+-  have hBpos : 0< B := by linarith
++  have hBpos : 0< B := by linarith only [hB]
+   obtain ⟨T,hT,hmodel⟩ := model_residual σ D z
+   refine ⟨min 1 (ρ/B),T+8*η*B^7,by positivity,by positivity,?_⟩
+   intro ε t hε hδ ht
+@@ -99,10 +115,9 @@
+     rw [abs_of_nonneg hε] at h
+     exact h
+   change ‖b+(σ:ℝ) • K (C (p+x)) v v‖ ≤ _
+-  rw [show b+(σ:ℝ) • K (C (p+x)) v v =
+-      (b+(σ:ℝ) • K a v v)+(σ:ℝ) • (K (C (p+x)) v v-K a v v) by rw [smul_sub]; abel]
+-  refine (norm_add_le _ _).trans ?_
+-  rw [norm_smul,Real.norm_eq_abs,habs,one_mul,add_mul]
+-  exact add_le_add hlow hdiff
++  calc
++    ‖b+(σ:ℝ) • K (C (p+x)) v v‖ ≤ T*ε^7 + (8*η*B^7)*ε^7 :=
++      residual_of_force_error (σ:ℝ) habs hlow hdiff
++    _ = (T+8*η*B^7)*ε^7 := (add_mul _ _ _).symm
+ 
+ end EuclideanMidpointRigidity.Jet
+--- a/EuclideanMidpointRigidity/LineDifference.lean
++++ b/EuclideanMidpointRigidity/LineDifference.lean
+@@ -35,8 +35,8 @@
+     iteratedDeriv n (lineDifference t f) x=lineDifference t (iteratedDeriv n f) x := by
+   let g := fun a : ℝ ↦ fun y ↦ f (y+a)
+   have hs (a : ℝ) (ha : x+a ∈ W) : ContDiffAt ℝ n (g a) x :=
+-    ((hf.contDiffAt (hW.mem_nhds ha)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)).comp x (contDiffAt_id.add contDiffAt_const)
+-  have h₀ : ContDiffAt ℝ n f x := (hf.contDiffAt (hW.mem_nhds hx.1.1.1)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)
++    ((hf.contDiffAt (hW.mem_nhds ha)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)).comp x (contDiffAt_id.add contDiffAt_const)
++  have h₀ : ContDiffAt ℝ n f x := (hf.contDiffAt (hW.mem_nhds hx.1.1.1)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)
+   have h₁ := hs t hx.1.1.2
+   have h₂ := hs (2*t) hx.1.2
+   have h₃ := hs (3*t) hx.2
+--- a/EuclideanMidpointRigidity/LineOperatorCalculus.lean
++++ b/EuclideanMidpointRigidity/LineOperatorCalculus.lean
+@@ -16,7 +16,7 @@
+ 
+ theorem operator_monomial (hW : IsOpen W) (F : lineSpace W V) (r : ℝ) (n : ℕ) {x : ℝ} (hx : x ∈ W) :
+     ((operator hW (C r*X^n)) F).val x=r • iteratedDeriv n F.val x := by
+-  rw [map_mul,mul_apply_eq_comp]
++  rw [map_mul,Module.End.mul_apply]
+   rw [show operator hW (C r)=(algebraMap ℝ (Module.End ℝ (lineSpace W V))) r from aeval_C _ r]
+   change r • ((operator hW (X^n)) F).val x=_
+   rw [operator_X_pow hW F n hx]
+@@ -33,7 +33,7 @@
+ theorem iteratedDeriv_restrict (hW : IsOpen W) {f : ℝ → V} (hf : ContDiffOn ℝ ∞ f W) {x : ℝ} (hx : x ∈ W) (n : ℕ) :
+     iteratedDeriv n (restrict f hf).val x=iteratedDeriv n f x := by
+   have he : (restrict f hf).val =ᶠ[𝓝 x] f :=
+-    (show ∀ᶠ t in 𝓝 x, t ∈ W from hW.mem_nhds hx).mono fun _ ht ↦ restrict_apply hf ht
++    (show ∀ᶠ t in 𝓝 x, t ∈ W from hW.mem_nhds hx).mono fun _ ht ↦ LineSpace.restrict_apply hf ht
+   exact he.iteratedDeriv_eq n
+ 
+ end LineSpace
+@@ -58,8 +58,8 @@
+ 
+ theorem SolvesOn.congr {hW : IsOpen W} {A : ℝ[X]} {f g : ℝ → V} (H : SolvesOn hW A f) (he : EqOn f g W) :
+     SolvesOn hW A g := by
+-  refine ⟨H.smooth.congr he.symm,?_⟩
+-  have eq : restrict g (H.smooth.congr he.symm)=restrict f H.smooth := ext_on (fun x hx ↦ by simp only [restrict_apply _ hx,he hx])
++  refine ⟨H.smooth.congr (fun _ hx ↦ (he hx).symm),?_⟩
++  have eq : restrict g (H.smooth.congr (fun _ hx ↦ (he hx).symm))=restrict f H.smooth := ext_on (fun x hx ↦ by simp only [LineSpace.restrict_apply _ hx,he hx])
+   rw [eq,H.equation]
+ 
+ theorem SolvesOn.add {hW : IsOpen W} {A : ℝ[X]} {f g : ℝ → V} (H : SolvesOn hW A f) (J : SolvesOn hW A g) :
+@@ -68,7 +68,7 @@
+   have e : restrict (fun x ↦ f x+g x) (H.smooth.add J.smooth)=restrict f H.smooth+restrict g J.smooth := by
+     apply ext_on
+     intro x hx
+-    simp only [Submodule.coe_add,Pi.add_apply,restrict_apply _ hx]
++    simp only [Submodule.coe_add,Pi.add_apply,LineSpace.restrict_apply _ hx]
+   rw [e,map_add,H.equation,J.equation,add_zero]
+ 
+ theorem SolvesOn.smul {hW : IsOpen W} {A : ℝ[X]} {f : ℝ → V} (H : SolvesOn hW A f) (c : ℝ) :
+@@ -77,13 +77,13 @@
+   have e : restrict (fun x ↦ c • f x) (contDiffOn_const.smul H.smooth)=c • restrict f H.smooth := by
+     apply ext_on
+     intro x hx
+-    simp only [Submodule.coe_smul_of_tower,Pi.smul_apply,restrict_apply _ hx]
++    simp only [Submodule.coe_smul_of_tower,Pi.smul_apply,LineSpace.restrict_apply _ hx]
+   rw [e,map_smul,H.equation,smul_zero]
+ 
+ theorem solvesOn_zero (hW : IsOpen W) (A : ℝ[X]) : SolvesOn hW A (fun _ ↦ (0:V)) := by
+   refine ⟨contDiffOn_const,?_⟩
+   have hz : restrict (fun _ ↦ (0:V)) (contDiffOn_const (s := W))=0 :=
+-    ext_on (fun x hx ↦ restrict_apply _ hx)
++    ext_on (fun x hx ↦ LineSpace.restrict_apply _ hx)
+   rw [hz,map_zero]
+ 
+ theorem SolvesOn.integrate {hW : IsOpen W} {A : ℝ[X]} {f : ℝ → V} (hf : ContDiffOn ℝ ∞ f W)
+@@ -91,10 +91,10 @@
+   have he : derivative hW (restrict f hf)=restrict (deriv f) H.smooth := by
+     apply ext_on
+     intro x hx
+-    rw [derivative_apply hW _ hx,restrict_apply _ hx]
++    rw [derivative_apply hW _ hx,LineSpace.restrict_apply _ hx]
+     simpa only [iteratedDeriv_one] using iteratedDeriv_restrict hW hf hx 1
+   refine ⟨hf,?_⟩
+-  rw [map_mul,mul_apply_eq_comp]
++  rw [map_mul,Module.End.mul_apply]
+   rw [show operator hW X=derivative (V := V) hW from aeval_X _,he,H.equation]
+ 
+ end EuclideanMidpointRigidity.Endpoint
+--- a/EuclideanMidpointRigidity/LineOperators.lean
++++ b/EuclideanMidpointRigidity/LineOperators.lean
+@@ -60,7 +60,7 @@
+   induction n generalizing x with
+   | zero => simp
+   | succ n ih =>
+-    rw [pow_succ',mul_apply_eq_comp,derivative_apply hW _ hx,iteratedDeriv_succ]
++    rw [pow_succ',Module.End.mul_apply,derivative_apply hW _ hx,iteratedDeriv_succ]
+     have he : (((derivative hW)^n) F).val =ᶠ[𝓝 x] iteratedDeriv n F.val :=
+       (show ∀ᶠ y in 𝓝 x, y ∈ W from hW.mem_nhds hx).mono fun _ hy ↦ ih hy
+     exact he.deriv_eq
+@@ -82,7 +82,7 @@
+     (H : SolvesOn hW A f) (h : A ∣ B) : SolvesOn hW B f := by
+   obtain ⟨C,rfl⟩ := h
+   refine ⟨H.smooth,?_⟩
+-  rw [mul_comm,map_mul,mul_apply_eq_comp,H.equation,map_zero]
++  rw [mul_comm,map_mul,Module.End.mul_apply,H.equation,map_zero]
+ 
+ end EuclideanMidpointRigidity.Endpoint
+ 
+--- a/EuclideanMidpointRigidity/PrimitiveFlow.lean
++++ b/EuclideanMidpointRigidity/PrimitiveFlow.lean
+@@ -51,8 +51,8 @@
+   velocity s := by
+     have hd := (exp_line_diff η s).fun_mul (lineIntegral_diff (f := fun t ↦ Real.exp ((-η)*t)*f t) (by fun_prop (disch := exact hf.continuous)) s)
+     change HasDerivAt (fun t ↦ Real.exp (η*t)*_) _ s
+-    convert hd using 1
+-    dsimp only [rateVelocity]
++    apply hd.congr_deriv
++    change _ = η * (Real.exp (η*s) * lineIntegral (fun t ↦ Real.exp ((-η)*t)*f t) s) + f s
+     rw [neg_mul,Real.exp_neg]
+     field_simp [(Real.exp_pos (η*s)).ne'] <;> ring
+ 
+@@ -74,7 +74,7 @@
+   have hc : ∀ s ∈ Icc (-h) h, Real.exp ((-η)*s)*(V s-P.slope s)=c := by
+     apply constancy (g := fun s ↦ Real.exp ((-η)*s)*(V s-P.slope s))
+     intro s hs
+-    convert (exp_line_diff (-η) s).fun_mul ((H.velocity s hs).fun_sub (P.velocity s)) using 1
++    apply ((exp_line_diff (-η) s).fun_mul ((H.velocity s hs).fun_sub (P.velocity s))).congr_deriv
+     ring
+   have hv (s : ℝ) (hs : s ∈ Icc (-h) h) : V s-P.slope s=c*Real.exp (η*s) := by
+     rw [← hc s hs,neg_mul,Real.exp_neg]
+@@ -83,7 +83,7 @@
+   have ha : ∀ s ∈ Icc (-h) h, X s-P.value s-c*rateCoordinate η s=a := by
+     apply constancy (g := fun s ↦ X s-P.value s-c*rateCoordinate η s)
+     intro s hs
+-    convert ((H.position s hs).fun_sub (P.position s)).fun_sub ((rateCoordinate_diff η s).const_mul c) using 1
++    apply (((H.position s hs).fun_sub (P.position s)).fun_sub ((rateCoordinate_diff η s).const_mul c)).congr_deriv
+     rw [hv s hs]; ring
+   have hmem := chordParameter_bounds hh.le (show (1/2:ℝ) ∈ Icc 0 1 by norm_num)
+   rw [chordParameter_half] at hmem
+--- a/EuclideanMidpointRigidity/RadialPolynomial.lean
++++ b/EuclideanMidpointRigidity/RadialPolynomial.lean
+@@ -45,12 +45,14 @@
+ 
+ theorem hasDerivAt_evenPenalty (b : ℕ) (z : Fin d → ℝ) (i : Fin d) :
+     HasDerivAt (fun s ↦ evenPenalty b (coordinateStep z i s)) (z i^(2*b+1)) 0 := by
+-  have h (j : Fin d) := (hasDerivAt_coordinateStep z i j).pow (2*b+2)
++  have h (j : Fin d) := (hasDerivAt_coordinateStep z i j).fun_pow (2*b+2)
+   have hd := (HasDerivAt.fun_sum (u := Finset.univ) (fun j _ ↦ h j)).div_const (2*(b:ℝ)+2)
+-  convert hd using 1
+-  · rfl
+-  · simp [coordinateStep_zero,mul_ite,show 2*b+2-1=2*b+1 by omega]
+-    <;> field_simp <;> ring
++  change HasDerivAt (fun s ↦ (∑ j : Fin d, (coordinateStep z i s j)^(2*b+2)) /
++    (2*(b:ℝ)+2)) (z i^(2*b+1)) 0
++  have hden : 2*(b:ℝ)+2 ≠ 0 := by positivity
++  apply hd.congr_deriv
++  simp [coordinateStep_zero, mul_ite, show 2*b+2-1=2*b+1 by omega]
++    <;> field_simp [hden] <;> ring
+ 
+ theorem critical_radial_perturbation {W : Set E} {C : E → Coeff} (hC : ContDiffOn ℝ ∞ C W)
+     (p : E) (b : ℕ) (t : ℝ) {z : E} (hm : ∀ v : E,
+--- a/EuclideanMidpointRigidity/RegularLineBounds.lean
++++ b/EuclideanMidpointRigidity/RegularLineBounds.lean
+@@ -21,8 +21,8 @@
+       (hasDerivAt_const x (f x)).congr_of_eventuallyEq (h x (hr x hx))
+     exact hW.exists_is_const_of_deriv_eq_zero hw (fun x hx ↦ (hd x hx).differentiableAt.differentiableWithinAt)
+       (fun {x} hx ↦ (hd x hx).deriv)
+-  obtain ⟨a,ha⟩ := eventually_atBot.mp (eventually_atBot_not_isRoot hP)
+-  obtain ⟨b,hb⟩ := eventually_atTop.mp (eventually_atTop_not_isRoot hP)
++  obtain ⟨a,ha⟩ := eventually_atBot.mp (eventually_atBot_not_isRoot P hP)
++  obtain ⟨b,hb⟩ := eventually_atTop.mp (eventually_atTop_not_isRoot P hP)
+   obtain ⟨u,hu⟩ := hc (W := Iio a) isOpen_Iio isPreconnected_Iio (fun x hx ↦ ha x hx.le)
+   obtain ⟨v,hv⟩ := hc (W := Ioi b) isOpen_Ioi isPreconnected_Ioi (fun x hx ↦ hb x hx.le)
+   obtain ⟨w,hw⟩ := ((isCompact_Icc (a := a) (b := b)).image hf).bddAbove
+--- a/EuclideanMidpointRigidity/RulingAnnihilator.lean
++++ b/EuclideanMidpointRigidity/RulingAnnihilator.lean
+@@ -44,7 +44,7 @@
+   exact ((monic_X_pow 3).mul h).mul ((S.rateOperator p).toLinearMap.charpoly_monic.comp (monic_X_pow 2) (by simp))
+ 
+ theorem rulingPolynomial_degree (p : Space d) : (S.rulingPolynomial p).natDegree=2*d+5 := by
+-  have ht : (X^2-1 : ℝ[X]).natDegree=2 := by simpa using natDegree_X_pow_sub_C (R := ℝ) (n := 2) (1:ℝ)
++  have ht : (X^2-1 : ℝ[X]).natDegree=2 := by simpa using natDegree_X_pow_sub_C (R := ℝ) (n := 2) (r := 1)
+   have hn : (X^2-1 : ℝ[X])≠0 := fun hz ↦ by simp [hz] at ht
+   have hpoly := (S.rateOperator p).toLinearMap.charpoly_monic.ne_zero
+   have hcomp : ((S.rateOperator p).toLinearMap.charpoly.comp (X^2)).Monic :=
+--- a/EuclideanMidpointRigidity/RulingODE.lean
++++ b/EuclideanMidpointRigidity/RulingODE.lean
+@@ -37,8 +37,8 @@
+       (show p ∈ differenceDomain U t from ⟨⟨⟨hpU,by simpa using h₁⟩,h₂⟩,h₃⟩)
+   have heq := differential_equation_of_difference hW smooth hp he
+   have dV (n : ℕ) : iteratedDeriv n V p=iteratedDeriv (n+3) P p-r*iteratedDeriv (n+1) P p := by
+-    have h₁ : ContDiffAt ℝ n F p := (hF.contDiffAt (hW.mem_nhds hp)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)
+-    have h₂ : ContDiffAt ℝ n (fun y ↦ r*G y) p := contDiffAt_const.mul ((hG.contDiffAt (hW.mem_nhds hp)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp))
++    have h₁ : ContDiffAt ℝ n F p := (hF.contDiffAt (hW.mem_nhds hp)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)
++    have h₂ : ContDiffAt ℝ n (fun y ↦ r*G y) p := contDiffAt_const.mul ((hG.contDiffAt (hW.mem_nhds hp)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))
+     rw [show V=F-(fun y ↦ r*G y) from rfl,iteratedDeriv_sub h₁ h₂,iteratedDeriv_const_mul_field]
+     simp only [F,G,iteratedDeriv_iterated]
+   rw [dV,dV] at heq
+--- a/EuclideanMidpointRigidity/RulingTensorODE.lean
++++ b/EuclideanMidpointRigidity/RulingTensorODE.lean
+@@ -44,7 +44,7 @@
+   intro i
+   have h' := (solvesOn_iff_sum (h i).smooth (Nat.lt_succ_self _)).mp (h i) t ht
+   have he (n : ℕ) : iteratedDeriv n (L i ∘ f) t=L i (iteratedDeriv n f t) := by
+-    rw [iteratedDeriv_eq_iteratedFDeriv,(L i).iteratedFDeriv_comp_left (hf.contDiffAt (hW.mem_nhds ht)) (by simp)]
++    rw [iteratedDeriv_eq_iteratedFDeriv,(L i).iteratedFDeriv_comp_left (hf.contDiffAt (hW.mem_nhds ht)) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)]
+     rfl
+   simpa only [map_sum,map_smul,he] using h'
+ 
+--- a/EuclideanMidpointRigidity/SixthComparison.lean
++++ b/EuclideanMidpointRigidity/SixthComparison.lean
+@@ -18,6 +18,19 @@
+ 
+ attribute [local irreducible] displacement velocity acceleration signedPaths
+ 
++private theorem scale_comparison_force (q : ℝ) (a v : E) (c : Coeff) :
++    (4 : ℝ) • a + K (q • c) ((2 : ℝ) • v) ((2 : ℝ) • v) =
++    (4 : ℝ) • (a + q • K c v v) := by
++  simp only [K_smul_coeff, K_smul_left, K_smul_right, smul_add, smul_smul]
++  ring_nf
++
++private theorem rescale_seventh_bound (L M r T ε : ℝ)
++    (hsmall : 8*L*r^2+16*M*r < 1/2) (hR : 0 ≤ 4*T*ε^7) :
++    (4*T)*ε^7/(1-8*L*r^2-16*M*r) ≤ (8*T)*ε^7 := by
++  have hgap : 0 ≤ (1-8*L*r^2-16*M*r)-(1/2) := by linarith only [hsmall]
++  apply (div_le_iff₀ (by linarith only [hsmall] : 0 < 1-8*L*r^2-16*M*r)).mpr
++  nlinarith only [mul_nonneg hR hgap]
++
+ set_option maxHeartbeats 2000000 in
+ set_option maxRecDepth 16000 in
+ set_option synthInstance.maxHeartbeats 180000 in
+@@ -34,7 +47,7 @@
+   let f := Tree.realize (fieldDerivatives C p) z
+   obtain ⟨δ,T,hδ,hT,herr⟩ := actual_residual hΩ hC hp hσ z
+   obtain ⟨B,hB,hsize⟩ := trajectory_size σ f
+-  have hBpos : 0< B := by linarith
++  have hBpos : 0< B := by linarith only [hB]
+   refine ⟨min δ (min 1 (r/(2*B))),8*T,by positivity,by positivity,?_⟩
+   intro ε hε hεsmall γ v hγ
+   obtain ⟨hεδ,hmin⟩ := lt_min_iff.mp hεsmall
+@@ -74,7 +87,10 @@
+     simpa only [Cs,← smul_sub,norm_smul,Real.norm_eq_abs,habs,one_mul] using hLip x hx y hy
+   have hend := displacement_endpoints hσ f ε
+   have hy0 : γ 0 = y 0 := by
+-    simpa [y,τ,hend.1,f,Tree.realize,sub_eq_add_neg] using hγ.2.1
++    change γ 0 = p + displacement σ f ε (τ 0)
++    rw [show τ 0 = -1 by norm_num [τ], hend.1]
++    change γ 0 = p + -(ε • z)
++    simpa only [sub_eq_add_neg] using hγ.2.1
+   have hy1 : γ 1 = y 1 := by
+     rw [show y 1=p+displacement σ f ε (τ 1) from rfl,show τ 1=1 by norm_num [τ],hend.2]
+     exact hγ.2.2.1
+@@ -83,24 +99,21 @@
+     have he : b t+K (Cs (y t)) (w t) (w t) =
+         (4:ℝ) • (acceleration σ f ε (τ t)+(σ:ℝ) •
+           K (C (y t)) (velocity σ f ε (τ t)) (velocity σ f ε (τ t))) := by
+-      simp only [b,Cs,w,K_smul_coeff,K_smul_left,K_smul_right,smul_add,smul_smul]
+-      ring_nf
++      exact scale_comparison_force (σ : ℝ) (acceleration σ f ε (τ t)) (velocity σ f ε (τ t)) (C (y t))
+     rw [he,norm_smul,Real.norm_ofNat]
+     rw [mul_assoc]
+     apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ)≤4)
+     dsimp only [y,f]
+     exact herr ε (τ t) hε hεδ (hτmem t ht)
+   have hc := geodesic_polynomial_comparison Cs (ball p r) M L r ((4*T)*ε^7)
+-    hM hL hr.le hcM hcL (by linarith) γ v y w b hγ.1.1
++    hM hL hr.le hcM hcL (by linarith only [hsmall]) γ v y w b hγ.1.1
+     (by simpa only [Cs,K_smul_coeff,neg_smul] using hγ.1.2) hy hw hy0 hy1
+     (fun t ht ↦ (hγ.2.2.2 t ht).1) hyS (fun t ht ↦ (hγ.2.2.2 t ht).2.le) hwS hres
+     (1/2) (by norm_num)
+   have hmid : τ (1/2)=0 := by norm_num [τ]
+-  have hden : 0<1-8*L*r^2-16*M*r := by linarith
+   have hR : 0≤4*T*ε^7 := by positivity
+   have hmidBound := hc.1
+   rw [show y (1/2)=p+displacement σ f ε 0 by simp only [y,hmid]] at hmidBound
+-  refine hmidBound.trans ((div_le_iff₀ hden).mpr ?_)
+-  nlinarith [mul_nonneg hR (show 0 ≤ (1-8*L*r^2-16*M*r)-(1/2) by linarith)]
++  exact hmidBound.trans (rescale_seventh_bound L M r T ε hsmall hR)
+ 
+ end EuclideanMidpointRigidity.Jet
+--- a/EuclideanMidpointRigidity/SpatialSlices.lean
++++ b/EuclideanMidpointRigidity/SpatialSlices.lean
+@@ -20,7 +20,7 @@
+   let L := ContinuousLinearMap.inr ℝ ℝ E
+   let M : SpatialForm (ℝ × E) T n →L[ℝ] SpatialForm E T n := ContinuousMultilinearMap.compContinuousLinearMapL (fun _ ↦ L)
+   have hc : ContinuousOn (fun q ↦ M (iteratedFDeriv ℝ n F q)) U :=
+-    M.continuous.comp_continuousOn (ContinuousOn.continuousOn_iteratedFDeriv hF hU (by simp))
++    M.continuous.comp_continuousOn (ContinuousOn.continuousOn_iteratedFDeriv hF hU (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))
+   apply hc.congr
+   intro q hq
+   obtain ⟨g,hg,he⟩ := local_smooth_representative hU hF hq
+@@ -32,7 +32,7 @@
+   have hb (z : E) : b+L z=(q.1,z) := by ext <;> simp [b,L]
+   have heq : (fun z ↦ g (q.1,z))=(fun x ↦ g (b+x)) ∘ L := funext fun z ↦ congrArg g (hb z).symm
+   have hshift : ContDiff ℝ ∞ (fun x ↦ g (b+x)) := hg.comp (contDiff_const.add contDiff_id)
+-  rw [heq,L.iteratedFDeriv_comp_right hshift _ (i := n) (by simp),iteratedFDeriv_comp_add_left,hb]
++  rw [heq,L.iteratedFDeriv_comp_right hshift _ (i := n) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n),iteratedFDeriv_comp_add_left,hb]
+   rfl
+ 
+ theorem continuous_realizations {Y : Type} [TopologicalSpace Y] {W : Set Y} {D : Y → Derivatives d}
+--- a/EuclideanMidpointRigidity/SpatialTaylor.lean
++++ b/EuclideanMidpointRigidity/SpatialTaylor.lean
+@@ -36,9 +36,8 @@
+   let vErr : ℝ → V := fun t ↦ v t - t • a 0
+   have hvErr (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+       HasDerivAt vErr (a t - a 0) t := by
+-    convert! (hv t ht).sub ((hasDerivAt_id t).smul_const (a 0)) using 1
+-    · rfl
+-    · simp
++    simpa only [vErr, one_smul] using
++      (hv t ht).fun_sub ((hasDerivAt_id' t).smul_const (a 0))
+   have hvBound (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+       ‖vErr t - vErr 0‖ ≤ M := by
+     have h := norm_image_sub_le_of_norm_deriv_le_segment'
+@@ -51,11 +50,10 @@
+     have hp : HasDerivAt (fun s : ℝ ↦ s ^ 2 / 2) t t := by
+       apply (((hasDerivAt_id' t).pow 2).div_const 2).congr_deriv
+       norm_num <;> ring
+-    convert! ((hx t ht).sub ((hasDerivAt_id t).smul_const (v 0))).sub
+-      (hp.smul_const (a 0)) using 1
+-    · rfl
+-    · dsimp [vErr]
+-      module
++    apply (((hx t ht).fun_sub ((hasDerivAt_id' t).smul_const (v 0))).fun_sub
++      (hp.smul_const (a 0))).congr_deriv
++    simp only [vErr, one_smul, zero_smul, sub_zero]
++    abel
+   have h := norm_image_sub_le_of_norm_deriv_le_segment_01'
+     (fun s hs ↦ (hxErr s hs).hasDerivWithinAt)
+     (fun s hs ↦ hvBound s (Ico_subset_Icc_self hs))
+@@ -74,19 +72,16 @@
+     (hH : ∀ y ∈ S, ‖H y - H p‖ ≤ η) :
+     ‖f (p + d) - f p - J p d - (1 / 2 : ℝ) • H p d d‖ ≤ η * ‖d‖ ^ 2 := by
+   have hline (t : ℝ) : HasDerivAt (fun s : ℝ ↦ p + s • d) d t := by
+-    convert! (hasDerivAt_const t p).add ((hasDerivAt_id t).smul_const d) using 1
+-    · rfl
+-    · simp
++    simpa only [zero_add, one_smul] using
++      (hasDerivAt_const t p).fun_add ((hasDerivAt_id' t).smul_const d)
+   have hfline (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+       HasDerivAt (fun s : ℝ ↦ f (p + s • d)) (J (p + t • d) d) t :=
+     (hf _ (hseg t ht)).comp_hasDerivAt t (hline t)
+   have hJline (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+       HasDerivAt (fun s : ℝ ↦ J (p + s • d) d) (H (p + t • d) d d) t := by
+-    convert! ((hJ _ (hseg t ht)).comp_hasDerivAt t (hline t)).clm_apply
+-      (hasDerivAt_const t d) using 1
+-    · rfl
+-    · change (H (p + t • d) d) d = (H (p + t • d) d) d + J (p + t • d) 0
+-      rw [map_zero, add_zero]
++    apply (((hJ _ (hseg t ht)).comp_hasDerivAt t (hline t)).clm_apply
++      (hasDerivAt_const t d)).congr_deriv
++    simp only [Function.comp_apply, map_zero, add_zero]
+   have hvar (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+       ‖H (p + t • d) d d - H (p + (0 : ℝ) • d) d d‖ ≤ η * ‖d‖ ^ 2 := by
+     simp only [zero_smul, add_zero]
+--- a/EuclideanMidpointRigidity/SphericalCriticalValues.lean
++++ b/EuclideanMidpointRigidity/SphericalCriticalValues.lean
+@@ -36,14 +36,9 @@
+     real_inner_self_eq_norm_sq,hu,one_pow,sub_self] at h
+   have h₁ : ⟪K c e v,e⟫_ℝ =a*⟪v,e⟫_ℝ := by rw [K_selfAdjoint,hc,real_inner_smul_right]
+   have h₂ : ⟪K c v e,e⟫_ℝ =a*⟪v,e⟫_ℝ := by rw [K_symm,h₁]
+-  convert h using 1
+-  simp only [K] at h₁ h₂
+-  simp only [K,inner_add_left]
+-  change 0 = _
+-  rw [h₁,h₂]
+-  change 0= ⟪K c e e,v⟫_ℝ + _ - _
+-  rw [hc,real_inner_smul_left,real_inner_comm v e]
+-  ring
++  have h₃ : ⟪K c e e,v⟫_ℝ = a*⟪e,v⟫_ℝ := by rw [hc,real_inner_smul_left]
++  apply h.congr_deriv
++  simp only [inner_add_left,h₁,h₂,h₃,real_inner_comm v e] <;> ring
+ 
+ theorem spherical_critical_specialization {W : Set E} {C : E → Coeff} (hC : ContDiffOn ℝ ∞ C W)
+     (p : E) {e : E} {a : ℝ} (hu : ‖e‖=1) (hc : K (C p) e e=a • e) :
+@@ -64,10 +59,9 @@
+     have h := hasDerivAt_eval_coordinate (specialize (sphericalLagrangian hC) p) z i
+     have hline := multiplier_line_stationary hu hc v (if 0=i then (1:ℝ) else 0)
+     apply h.unique
+-    convert hline using 1
+-    funext t
+-    rw [eval_sphericalLagrangian,hz]
+-    rfl
++    apply hline.congr_of_eventuallyEq
++    filter_upwards with t
++    rw [eval_sphericalLagrangian,hz] <;> rfl
+ 
+ theorem spherical_critical_value_gap {W : Set E} {C : E → Coeff} (hW : IsOpen W) (hn : W.Nonempty)
+     (hC : ContDiffOn ℝ ∞ C W) : ∃ p ∈ W, ∀ᶠ q : E × ℝ in 𝓝 (p,amplitude (C p)),
+--- a/EuclideanMidpointRigidity/TiltedOddJet.lean
++++ b/EuclideanMidpointRigidity/TiltedOddJet.lean
+@@ -34,8 +34,8 @@
+   have hG : ContDiff ℝ ∞ G := by dsimp [G]; fun_prop
+   have hsol : ContDiffOn ℝ ∞ (oddTilt κ f p) D := hG.contDiffOn.mul hF
+   have dF (n : ℕ) : iteratedDeriv n F 0=(1-(-1:ℝ)^n)*iteratedDeriv n f p := by
+-    rw [show F=(f ∘ u)-(f ∘ v) from rfl,iteratedDeriv_sub ((h₁.contDiffAt (hD.mem_nhds h₀)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp))
+-      ((h₂.contDiffAt (hD.mem_nhds h₀)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp))]
++    rw [show F=(f ∘ u)-(f ∘ v) from rfl,iteratedDeriv_sub ((h₁.contDiffAt (hD.mem_nhds h₀)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))
++      ((h₂.contDiffAt (hD.mem_nhds h₀)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))]
+     change iteratedDeriv n (fun s ↦ f (p+s)) 0-iteratedDeriv n (fun s ↦ f (p-s)) 0=_
+     simp only [iteratedDeriv_comp_const_add,iteratedDeriv_comp_const_sub,add_zero,sub_zero,smul_eq_mul]
+     ring
+@@ -43,7 +43,7 @@
+   have calcD (n : ℕ) : iteratedDeriv n (oddTilt κ f p) 0=
+       ∑ i ∈ Finset.range (n+1), (n.choose i : ℝ)*κ^i*((1-(-1:ℝ)^(n-i))*iteratedDeriv (n-i) f p) := by
+     change iteratedDeriv n (G*F) 0=_
+-    rw [iteratedDeriv_mul (hG.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) ((hF.contDiffAt (hD.mem_nhds h₀)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp))]
++    rw [iteratedDeriv_mul (hG.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) ((hF.contDiffAt (hD.mem_nhds h₀)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))]
+     simp only [dG,dF]
+   apply hasFourCoefficients_of_derivatives hD hsol h₀
+   · simp [oddTilt]

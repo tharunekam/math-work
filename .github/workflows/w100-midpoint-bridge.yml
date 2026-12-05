@@ -91,6 +91,8 @@ jobs:
             git apply --check "../work/$PORT/catalog-scalar-followup.patch"
             git apply "../work/$PORT/catalog-scalar-followup.patch"
             python "../work/$PORT/repair_jet_derivatives.py" EuclideanMidpointRigidity
+            git apply --check "../work/$PORT/catalog-root-diagnostics.patch"
+            git apply "../work/$PORT/catalog-root-diagnostics.patch"
             sha256sum EuclideanMidpointRigidity/{JetAlgebra,SpatialTaylor,FieldJets,AxialTaylor,DilatedJets,ExponentialPrimitives,DirichletTables}.lean > ../results/repaired-modules.sha256
             cp "../work/$PORT/catalog-direct-derivatives.patch" ../results/
             printf '\n[[lean_lib]]\nname = "EuclideanMidpointRigidity"\n' >> lakefile.toml
