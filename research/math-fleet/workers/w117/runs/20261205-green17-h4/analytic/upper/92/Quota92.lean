@@ -156,8 +156,8 @@ theorem crossing (nine : ShortBound) (a b : Nat) (reject : Rejects a b) :
   have eqR : tally f 46 46=q+tally f 69 23 := join_tally f 46 23 23
   have targets : fits f 0 [p,a-p,q,b-q] := by
     change p≤p ∧ a-p≤tally f 23 23 ∧ q≤q ∧ b-q≤tally f 69 23 ∧ True
-    omega
-  have yes := chain_complete free [p,a-p,q,b-q] 0 0 0 (by decide)
+    exact ⟨Nat.le_refl _, by omega, Nat.le_refl _, by omega, trivial⟩
+  have yes := chain_complete free [p,a-p,q,b-q] 0 0 0 (by change 0+23*4≤92;decide)
     (by intro j h;simp at h) (by intro j _ h;simp at h) targets
   have no := reject p q p9 (by omega) q9 (by omega)
   exact Bool.noConfusion (no.symm.trans yes)
