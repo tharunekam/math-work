@@ -54,7 +54,8 @@ jobs:
           jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
           while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../results/packages.tsv
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          lake build FormalConjectures.ErdosProblems.687 > ../results/import-build.log 2>&1
+          lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../results/import-build.log
+          test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
       - name: Compile the research source offline and validate its axiom reports
         run: |
           set -euo pipefail

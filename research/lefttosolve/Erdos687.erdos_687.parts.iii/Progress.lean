@@ -147,3 +147,34 @@ end Fleet687
 #print axioms Erdos687.Dyadic.root_iff_dyadic
 #print axioms Fleet687.semiprime_trade
 #print axioms Fleet687.semiprime_trades
+
+
+namespace Fleet687
+
+/-- If nonnegative masses have the original moments but give the target zero
+mass, no pointwise minorant in the real span of the moments has positive sum. -/
+theorem minorant_sum_nonpos {ι κ : Type*} (sites : Finset ι) (levels : Finset κ)
+    (observable : κ → ι → ℝ) (mass target : ι → ℝ) (coeff : κ → ℝ)
+    (nonneg : ∀ n ∈ sites, 0 ≤ mass n)
+    (moments : ∀ d ∈ levels, (∑ n ∈ sites, observable d n) =
+      ∑ n ∈ sites, mass n * observable d n)
+    (zero : (∑ n ∈ sites, mass n * target n) = 0)
+    (minorant : ∀ n ∈ sites, (∑ d ∈ levels, coeff d * observable d n) ≤ target n) :
+    (∑ n ∈ sites, ∑ d ∈ levels, coeff d * observable d n) ≤ 0 := by
+  calc
+    _ = ∑ d ∈ levels, ∑ n ∈ sites, coeff d * observable d n := Finset.sum_comm
+    _ = ∑ d ∈ levels, ∑ n ∈ sites, mass n * (coeff d * observable d n) := by
+      apply Finset.sum_congr rfl
+      intro d hd
+      simpa only [Finset.mul_sum, mul_left_comm] using
+        congrArg (fun v : ℝ => coeff d * v) (moments d hd)
+    _ = ∑ n ∈ sites, ∑ d ∈ levels, mass n * (coeff d * observable d n) := Finset.sum_comm
+    _ = ∑ n ∈ sites, mass n * (∑ d ∈ levels, coeff d * observable d n) := by
+      simp only [Finset.mul_sum]
+    _ ≤ ∑ n ∈ sites, mass n * target n :=
+      Finset.sum_le_sum fun n hn => mul_le_mul_of_nonneg_left (minorant n hn) (nonneg n hn)
+    _ = 0 := zero
+
+end Fleet687
+
+#print axioms Fleet687.minorant_sum_nonpos
