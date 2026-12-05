@@ -1,0 +1,75 @@
+name: Enumerate the complete direct OPEN connection and reconcile its exact membership
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-open-nodes.yml'
+      - 'research/math-fleet/workers/w241/next-census/open_nodes.py'
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  part0:
+    uses: ./.github/workflows/w241-open-nodes-part.yml
+    with:
+      slot: 0
+      previous: 0
+      source_run: 47546947044
+      source_commit: c547939a273cbcf15393d7d75809d89ce6354de8
+  part1:
+    needs: part0
+    if: needs.part0.result == 'success' && needs.part0.outputs.complete == 'false' && needs.part0.outputs.progress == 'true'
+    uses: ./.github/workflows/w241-open-nodes-part.yml
+    with:
+      slot: 1
+      previous: 0
+  part2:
+    needs: part1
+    if: needs.part1.result == 'success' && needs.part1.outputs.complete == 'false' && needs.part1.outputs.progress == 'true'
+    uses: ./.github/workflows/w241-open-nodes-part.yml
+    with:
+      slot: 2
+      previous: 1
+  part3:
+    needs: part2
+    if: needs.part2.result == 'success' && needs.part2.outputs.complete == 'false' && needs.part2.outputs.progress == 'true'
+    uses: ./.github/workflows/w241-open-nodes-part.yml
+    with:
+      slot: 3
+      previous: 2
+  part4:
+    needs: part3
+    if: needs.part3.result == 'success' && needs.part3.outputs.complete == 'false' && needs.part3.outputs.progress == 'true'
+    uses: ./.github/workflows/w241-open-nodes-part.yml
+    with:
+      slot: 4
+      previous: 3
+  part5:
+    needs: part4
+    if: needs.part4.result == 'success' && needs.part4.outputs.complete == 'false' && needs.part4.outputs.progress == 'true'
+    uses: ./.github/workflows/w241-open-nodes-part.yml
+    with:
+      slot: 5
+      previous: 4
+  part6:
+    needs: part5
+    if: needs.part5.result == 'success' && needs.part5.outputs.complete == 'false' && needs.part5.outputs.progress == 'true'
+    uses: ./.github/workflows/w241-open-nodes-part.yml
+    with:
+      slot: 6
+      previous: 5
+  part7:
+    needs: part6
+    if: needs.part6.result == 'success' && needs.part6.outputs.complete == 'false' && needs.part6.outputs.progress == 'true'
+    uses: ./.github/workflows/w241-open-nodes-part.yml
+    with:
+      slot: 7
+      previous: 6
+  part8:
+    needs: part7
+    if: needs.part7.result == 'success' && needs.part7.outputs.complete == 'false' && needs.part7.outputs.progress == 'true'
+    uses: ./.github/workflows/w241-open-nodes-part.yml
+    with:
+      slot: 8
+      previous: 7
