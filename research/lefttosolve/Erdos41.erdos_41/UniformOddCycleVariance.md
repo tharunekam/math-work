@@ -48,4 +48,15 @@ Choose η=1/(16h²), take Y=ηM, and choose J₀ large enough that λ≤η+1/J�
 
 The anchor bound x≤Y<T puts each selected anchor strictly below all the shell endpoints. An endpoint pair in bins j and j+d_i gives x<b<c and |x+b−c|<2W. For each allowed lag, the number of ordered endpoint pairs is exactly C_{d_i}. The disjointness between selected tuples implies that a particular ordered triple (x,b,c) is counted at most h times, including repeated anchor slots in one tuple. Therefore each shell contributes at least a_{c,C,k}Y^(1/3)q²/(2h²J) distinct signed triples, at least a fixed positive multiple of W when q≥κM^(1/3). Distinct shells use disjoint endpoint pairs. Signed uniqueness for B₃ sets then puts all the triples from all shells into the same integer interval [−2W,2W], which has just 4W+1 entries. This gives the claimed constant bound.
 
+## Arbitrarily located blocks and half-retained clouds
+
+The same conclusion holds for every T≥0 with threshold δ≤1+γ/2, after increasing J₀. Take θ=(γ/100)². Trim the first r=ceil(θJ) bins, choosing J large so r≤2θJ. Cauchy–Schwarz gives removed mass at most √(rQ)≤q√(2θ(2+γ/2))≤3√θ q. With primes denoting the resulting histogram,
+
+    q'≥(1−3γ/100)q,
+    J'Q'/(q')²≤(2+γ/2)/(1−3γ/100)²≤2+γ.
+
+The final inequality follows from (2+γ)(1−6γ/100)≥2+γ/2 for 0<γ≤1. The trimmed block retains critical size since M'≤M, and the terminally aligned subset still uses the original W. In the core proof replace η by θ/2: only an upper bound on η was required for (2), and the early-anchor construction holds at every sufficiently large Y=ηM'. The trimmed block begins at T+rW≥θM>ηM'. Increasing J₀ handles the corresponding constants. Disjointness is preserved.
+
+In particular, in the spectral-flat cloud application of MesoscopicBins.md the surviving occupancy of a fixed fraction p of a flat cloud has δ≤p⁻¹−1+o(1) in the selected bins. With the same critical-size, common-width and disjoint-block hypotheses, p=1/2 gives δ≤1+o(1) and is covered by this arbitrary-location result. More generally any fixed survival fraction p>1/(2+γ/2) suffices. The constants depend on the critical prefix bounds; this argument does not force an arbitrary critical prefix to contain such clouds.
+
 The argument works for a single finite B₃ prefix whenever the counts of the bulk annulus [eY,Y] and distinguished annulus [eY/12,Y/12] are each comparable to Y^(1/3) with common constants at every shell under consideration. The stated two-sided prefix growth guarantees precisely those counts. A lower bound at just one terminal point of a finite prefix need not supply the two annuli. Even a global positive lower cubic density has not been shown to force a family of critical-size shells with δ≤1+γ. This is a uniform variance obstruction and leaves the unrestricted liminf problem open.
