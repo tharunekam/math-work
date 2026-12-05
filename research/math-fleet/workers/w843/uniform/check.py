@@ -12,9 +12,12 @@ out.mkdir(parents=True,exist_ok=True)
 env=dict(os.environ)
 env["LEAN_PATH"]=os.pathsep.join((str(out),env.get("LEAN_PATH","")))
 targets=[
-    ("uniform/FactorialUniform","Fleet687.Uniform",["factorial_uniform","least_is_admissible"]),
+    ("uniform/FactorialUniform","Fleet687.Uniform",["uniform_of_period","primorial_uniform",
+        "jacobsthal_le_primorial_period","factorial_uniform","least_is_admissible"]),
     ("uniform/UniformTransfer","Fleet687.Uniform",["Y_lt_jacobsthalFunction","part_ii_of_970",
         "cover_lt_uniform","Y_lt_uniform","log_square_saving","little_o_of_uniform"]),
+    ("uniform/ReleaseModel","OAI",[]),
+    ("uniform/ReleaseContract","Fleet687.Uniform",["release_model_iff","canonical_part_ii_of_release"]),
     ("quadratic/QuadraticResidual","Fleet687.Quadratic",["residual_iff_eventual","residual_of_little_o"]),
     ("uniform/ResidualFrom970","Fleet687.Uniform",["registered_residual_of_970"]),
 ]

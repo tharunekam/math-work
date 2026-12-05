@@ -1,21 +1,21 @@
 import FormalConjectures.ErdosProblems.«970»
 import Mathlib.Data.Int.ModEq
 import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.NumberTheory.Primorial
 import Mathlib.Data.Nat.ModEq
 import Mathlib
 
-/-! An explicit admissible factorial bound for the canonical uniform Jacobsthal function. -/
+/-! Admissible short progressions for the canonical uniform Jacobsthal function. -/
 
 namespace Fleet687.Uniform
 
-/-- A uniform elementary bound, included to prove that the set defining
-the natural-valued infimum is nonempty even for negative interval origins. -/
-theorem factorial_uniform (k : ℕ) :
-    Erdos970.IsJacobsthalBound k ((k+1)*(k+1).factorial) := by
+/-- Any positive period containing every prime up to the factor budget works.
+The interval origin is an arbitrary signed integer. -/
+theorem uniform_of_period {k D : ℕ} (Dpos : 0 < D)
+    (includes : ∀ p : ℕ, p.Prime → p ≤ k → p ∣ D) :
+    Erdos970.IsJacobsthalBound k ((k+1)*D) := by
   classical
   intro n hn card a
-  let D := (k+1).factorial
-  have Dpos : 0 < D := Nat.factorial_pos _
   have dpos : (0 : ℤ) < D := by exact_mod_cast Dpos
   let r := (1-a) % (D : ℤ)
   have rn : 0 ≤ r := Int.emod_nonneg _ dpos.ne'
@@ -52,9 +52,9 @@ theorem factorial_uniform (k : ℕ) :
     have eq : site j - (site j - 1) = 1 := by ring
     rw [eq] at one
     exact (hp j).not_dvd_one (Int.natCast_dvd_natCast.mp one)
-  have large (j : Fin (k+1)) : k+1 < prime j := by
+  have large (j : Fin (k+1)) : k < prime j := by
     by_contra! small
-    exact no_small j ((hp j).dvd_factorial.mpr small)
+    exact no_small j (includes _ (hp j) small)
   let owner (j : Fin (k+1)) : n.primeFactors :=
     ⟨prime j, (hp j).mem_primeFactors (divides_n j) hn.ne'⟩
   have injective : Function.Injective owner := by
@@ -72,19 +72,36 @@ theorem factorial_uniform (k : ℕ) :
     have cop := (hp i).coprime_iff_not_dvd.mpr (no_small i)
     have agree := Nat.ModEq.cancel_right_of_coprime cop.gcd_eq_one products
     change i.val % prime i = j.val % prime i at agree
-    rw [Nat.mod_eq_of_lt (i.isLt.trans (large i)),
-        Nat.mod_eq_of_lt (j.isLt.trans (large i))] at agree
+    rw [Nat.mod_eq_of_lt ((Nat.le_of_lt_succ i.isLt).trans_lt (large i)),
+        Nat.mod_eq_of_lt ((Nat.le_of_lt_succ j.isLt).trans_lt (large i))] at agree
     exact Fin.ext agree
   have count := Fintype.card_le_of_injective owner injective
   simp only [Fintype.card_fin, Fintype.card_coe] at count
   omega
 
+theorem primorial_uniform (k : ℕ) : Erdos970.IsJacobsthalBound k ((k+1)*primorial k) :=
+  uniform_of_period (primorial_pos _) fun _ hp small => hp.dvd_primorial_iff.mpr small
+
+/-- This specialization also appears in the OpenAI Jacobsthal release. -/
+theorem factorial_uniform (k : ℕ) :
+    Erdos970.IsJacobsthalBound k ((k+1)*(k+1).factorial) :=
+  uniform_of_period (Nat.factorial_pos _) fun _ hp small =>
+    hp.dvd_factorial.mpr (by omega)
+
+theorem jacobsthal_le_primorial_period (k : ℕ) :
+    Erdos970.jacobsthalFunction k ≤ (k+1)*primorial k := by
+  change sInf {m : ℕ | Erdos970.IsJacobsthalBound k m} ≤ _
+  exact csInf_le (OrderBot.bddBelow _) (primorial_uniform k)
+
 theorem least_is_admissible (k : ℕ) :
     Erdos970.IsJacobsthalBound k (Erdos970.jacobsthalFunction k) := by
   let candidates := {m : ℕ | Erdos970.IsJacobsthalBound k m}
   change sInf candidates ∈ candidates
-  exact csInf_mem ⟨(k+1)*(k+1).factorial, factorial_uniform k⟩
+  exact csInf_mem ⟨(k+1)*primorial k, primorial_uniform k⟩
 
+#print axioms uniform_of_period
+#print axioms primorial_uniform
+#print axioms jacobsthal_le_primorial_period
 #print axioms factorial_uniform
 #print axioms least_is_admissible
 
