@@ -1,0 +1,284 @@
+{
+  "target": "Two 70 by 70 squares tiled by every k by 2k domino with 1 <= k <= 24",
+  "implication": "Scaling both coordinates by 2 and splitting each scaled domino into its adjacent oblong pair gives the original N=48 problem.",
+  "outcome": "Incomplete searches. No first square was found within the stated node limits.",
+  "fixed_anchor_searches": [
+    {
+      "fixed": [
+        [
+          24,
+          0,
+          0,
+          24,
+          48
+        ]
+      ],
+      "solutions": [],
+      "nodes": 3000001,
+      "budget": true,
+      "dead": null,
+      "areaPrunes": 649094,
+      "lengthPrunes": 1092180,
+      "componentPrunes": 0,
+      "elapsed_ms": 588015
+    },
+    {
+      "fixed": [
+        [
+          23,
+          0,
+          0,
+          23,
+          46
+        ]
+      ],
+      "solutions": [],
+      "nodes": 1500001,
+      "budget": true,
+      "dead": null,
+      "areaPrunes": 351258,
+      "lengthPrunes": 476110,
+      "componentPrunes": 0,
+      "elapsed_ms": 109334
+    },
+    {
+      "fixed": [
+        [
+          22,
+          0,
+          0,
+          22,
+          44
+        ]
+      ],
+      "solutions": [],
+      "nodes": 3000001,
+      "budget": true,
+      "dead": null,
+      "areaPrunes": 490154,
+      "lengthPrunes": 1236520,
+      "componentPrunes": 0,
+      "cacheHits": 2941192,
+      "cachedInventories": 58808,
+      "elapsed_ms": 239925
+    }
+  ],
+  "complete_fixed_extension": {
+    "fixed": [
+      [
+        2,
+        0,
+        0,
+        2,
+        4
+      ],
+      [
+        1,
+        0,
+        4,
+        2,
+        1
+      ],
+      [
+        5,
+        2,
+        0,
+        10,
+        5
+      ],
+      [
+        6,
+        0,
+        5,
+        12,
+        6
+      ],
+      [
+        11,
+        12,
+        0,
+        22,
+        11
+      ],
+      [
+        17,
+        0,
+        11,
+        34,
+        17
+      ],
+      [
+        14,
+        34,
+        0,
+        14,
+        28
+      ],
+      [
+        8,
+        0,
+        28,
+        8,
+        16
+      ],
+      [
+        4,
+        0,
+        44,
+        8,
+        4
+      ],
+      [
+        20,
+        8,
+        28,
+        40,
+        20
+      ]
+    ],
+    "side": 70,
+    "available": [
+      3,
+      7,
+      9,
+      10,
+      12,
+      13,
+      15,
+      16,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24
+    ],
+    "solutions": [],
+    "nodes": 130,
+    "budgetExhausted": false,
+    "areaPrunes": 34,
+    "lengthPrunes": 65
+  },
+  "positive_control": {
+    "side": 48,
+    "available": [
+      2,
+      1,
+      5,
+      6,
+      11,
+      17,
+      14,
+      8,
+      4,
+      20
+    ],
+    "solutions": [
+      [
+        [
+          20,
+          0,
+          0,
+          20,
+          40
+        ],
+        [
+          8,
+          0,
+          40,
+          16,
+          8
+        ],
+        [
+          4,
+          16,
+          40,
+          4,
+          8
+        ],
+        [
+          17,
+          20,
+          0,
+          17,
+          34
+        ],
+        [
+          11,
+          37,
+          0,
+          11,
+          22
+        ],
+        [
+          6,
+          37,
+          22,
+          6,
+          12
+        ],
+        [
+          5,
+          43,
+          22,
+          5,
+          10
+        ],
+        [
+          2,
+          43,
+          32,
+          4,
+          2
+        ],
+        [
+          1,
+          47,
+          32,
+          1,
+          2
+        ],
+        [
+          14,
+          20,
+          34,
+          28,
+          14
+        ]
+      ]
+    ],
+    "nodes": 25,
+    "budgetExhausted": false,
+    "areaPrunes": 0,
+    "lengthPrunes": 2
+  },
+  "cache_control": {
+    "a": {
+      "solutions": [],
+      "nodes": 10001,
+      "budget": true,
+      "dead": null,
+      "areaPrunes": 70,
+      "lengthPrunes": 5451,
+      "componentPrunes": 0
+    },
+    "b": {
+      "solutions": [],
+      "nodes": 10001,
+      "budget": true,
+      "dead": null,
+      "areaPrunes": 70,
+      "lengthPrunes": 5451,
+      "componentPrunes": 0,
+      "cacheHits": 9095,
+      "cachedInventories": 905
+    },
+    "checked_prefix_nodes": 10001
+  },
+  "pruning": "Exact integer subset sums of squared scales for the remaining area, and exact subset sums of allowed tile widths for every uncovered row interval. Each inventory is checked once and its necessary conditions are cached by the exact used-scale bitmask.",
+  "commands": [
+    "node research/math-fleet/workers/w101/packing/n51-diagonal/domino-prefix24-pruned.mjs 22 3000000 result-22.json",
+    "node research/math-fleet/workers/w101/packing/n51-diagonal/domino-prefix24-pruned.mjs 23 1500000 result-23.json",
+    "node research/math-fleet/workers/w101/packing/n51-diagonal/domino-prefix24-pruned.mjs 24 3000000 result-24.json"
+  ]
+}
