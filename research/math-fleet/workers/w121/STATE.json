@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-puncture-rank-20261205t1635z",
-  "generation": 9,
+  "run_id": "w121-erdos165-puncture-incidence-20261205t1740z",
+  "generation": 10,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Exact Erdos165 root remains open. DisjointBlockerPools.md proves the complete-join inequality for feasible pools, forbidden high-union-deficit patterns for budgets 2, 3 and 4, and the injective-graft counting bound on abundant low-deficit unions in logarithmic punctures. Look for a proven incompatible lower bound on the joint deficits of disjoint independent layers; no occupancy or random-maximum-set assumption. Inspect the new strict pinned compile 47543588698 and the still-queued generation-8 runs 47538314331, 47538539692. Continue from this checkpoint under an exclusive new generation.",
-  "checkpointed_at": "2026-12-05T16:42:57Z",
+  "next_action": "Exact Erdos165 root remains open. Resume local incidence and reserve-side avoidance in LocalizedPuncturePools.md under a fresh lease. Check strict pinned research runs 47549723137 and 47550032961, and disjoint-pool run 47543588698. Seek a genuine rank-critical contradiction rather than treating finite regressions or necessary constraints as an asymptotic solution.",
+  "checkpointed_at": "2026-12-05T17:49:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -391,7 +391,7 @@
       "checker_request": "c01c74dab737cc034ce6aaff9664d2b46b0e0755",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47527376627",
       "failed_job": 145696815167,
-      "lean_status": "First compile failed at bipartite_profile lines 173 and 181 (no goals to be solved); first four printed declarations used permitted axioms but two_blocker_graft had sorryAx from failed proof. Explicit emptiness proof repair committed, strict replay queued. No full module acceptance claimed.",
+      "lean_status": "Strict repaired replay 47538539692 compile completed successfully; archive queued.",
       "repair_commit": "74f89ec91541c257c81f34ebe813d0c38676e4e6",
       "repair_sha256": "c19202ca0af52c91b7f98f9762b3403bc3fcef98c66710c4e937a51f0b9a2a45",
       "repair_run": "https://github.com/tharunekam/math-work/actions/runs/47538539692",
@@ -421,7 +421,7 @@
       "lean_sha256": "1307190b7694839acb1c78b547974e770ae93ce61128e0d292a359f4ac1d5905",
       "checker_request": "79174068cddd85bca0fe70688d75243bc4ea1066",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47538314331",
-      "lean_status": "Standalone pinned research compile queued, strict replay also queued; no Lean acceptance or OMA.solution.",
+      "lean_status": "Pinned standalone compile 47538314331 and strict replay 47538539692 both completed successfully; archive jobs queued. Research modules, not official root acceptance.",
       "strict_checker_driver_commit": "a2cf4b466f24ad6b83c52645bf4bf85ccb4f1380",
       "strict_checker_request": "40b24ef41293529c4947a30c5efb34c12fdbe520",
       "strict_replay": "https://github.com/tharunekam/math-work/actions/runs/47538539692",
@@ -485,7 +485,7 @@
       "scope": "Mathematical complete join bound for two feasible pools with cross-disjoint neighborhoods; deficit-two pairs form empty graph at budget 2 for q>=3, matching number <=1 at budget 3, and C5-free graph at budget 4. Exact injective-graft averaging yields sum_i i_s(K)*B_s/binom(q,s)>=1, so at z=Theta(log a) a fraction a^{-o(1)} of some s<=O(sqrt(z log z)) unions has deficit<s. No incompatible lower bound, leading coefficient or root solution.",
       "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/DisjointBlockerPools.lean",
       "lean_sha256": "585370dc2f1ebcaaa31497c522b0a4bc87e01052f971db4b3175dfc8bdd90760",
-      "lean_status": "Strict pinned research compile queued; not checked or official root acceptance.",
+      "lean_status": "Strict pinned compile 47543588698 still queued.",
       "checker_request": "99f1f3decc67669ebb9810a3e4ea3f08be7dad58",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47543588698",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/disjoint-blocker-pools-audit.py",
@@ -535,13 +535,39 @@
       "root_status": "Left to Solve root open, zero site agents; related PRs found, no exact root PR in search.",
       "legacy_revision": 1733,
       "operations_revision_observed": 2530
+    },
+    "localized_puncture_pools": {
+      "scope": "Auxiliary deterministic rank-extremal localized Hall incidence, joint avoidance at full local deficit, and quantitative reserve-side avoidance. For independent puncture Z and local C, a feasible pool J supported in C and independent old A disjoint from its labels satisfy |J|+a-alpha(H-(C union A))<=|C|. No new Ramsey coefficient or exact root proof.",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/LocalizedPuncturePools.md",
+      "proof_note_commit": "1ff56df5b8339c2e82fb9ba1fcbd1937275d2a36",
+      "lean_source_commit": "cd3a2d8ebd524b9be06240e97ced9f77a4a79819",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/LocalizedPuncturePools.lean",
+      "lean_sha256": "946c35c95a9b5984e1992654894438b92308e16e530250d81e404f848dbe24d2",
+      "checker_request": "90ee247846aa33f0f9f9a183ba76db900055dfdd",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47550032961",
+      "earlier_localized_replay": "https://github.com/tharunekam/math-work/actions/runs/47549723137",
+      "lean_status": "Both pinned research compiles queued at read; no kernel acceptance claimed.",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/reserve-side-audit.js",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/reserve-side-audit.json",
+      "audit_commit": "0a3ae294633303cea82143b1870d2f09f3f52234",
+      "audit": {
+        "graphs": 440,
+        "feasiblePools": 247908,
+        "compatibleReserves": 550383,
+        "avoidanceChecks": 1310794,
+        "saturatedChecks": 1068,
+        "positiveDeficitChecks": 902974,
+        "independentRankComparisons": 1310794,
+        "maxN": 5,
+        "passed": true
+      },
+      "audit_limit": "Finite regressions not proof; larger 8- and 13-vertex extremal circulant tests found no distinct-label proper-support full-deficit instances; not a general theorem."
     }
   },
   "lease_claim": {
-    "commit": "f8c37afd836e73b7a930254297246a09215cea4b",
-    "generation": 9,
-    "run_id": "w121-erdos165-puncture-rank-20261205t1635z",
-    "previous_generation": 8,
-    "operation": "Guarded Git contents blob CAS after verifying released central task and absent legacy conflict."
+    "generation": 10,
+    "run_id": "w121-erdos165-puncture-incidence-20261205t1740z",
+    "previous_generation": 9,
+    "operation": "Guarded control CAS after release; current registry revision 2588 confirms owner."
   }
 }
