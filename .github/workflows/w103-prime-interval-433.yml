@@ -1,0 +1,84 @@
+name: Regular Turán limit on Lean 4.33.1 with PNT+
+on:
+  push:
+    branches: [research/math-fleet/w103-prime-interval-433]
+    paths:
+      - '.github/workflows/w103-prime-interval-433.yml'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/pnt433/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      PACKET: research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2
+      ELAN_HOME: ${{ github.workspace }}/elan
+      RESULT: ${{ github.workspace }}/result
+      BUILD: ${{ github.workspace }}/graph-build
+    steps:
+      - name: Check out the graph proof, verifier and original sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/pnt433/
+            /research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/verified-47514998350/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check out PrimeNumberTheoremAnd v4.33.1 at its immutable commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AlexKontorovich/PrimeNumberTheoremAnd
+          ref: 55270df807213fc3584523d09e0311d7dc073ff5
+          path: pnt
+          persist-credentials: false
+      - name: Verify the package pins and restore the platform Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RESULT"
+          # The PNT+ project's own build releases the hosted runner's Android SDK
+          # to make room for its platform toolchain and Mathlib compilation cache.
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          sudo rm -rf -- /usr/local/lib/android
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          git -C evidence rev-parse HEAD > "$RESULT/source-commit.txt"
+          cd pnt
+          test "$(git rev-parse HEAD)" = 55270df807213fc3584523d09e0311d7dc073ff5
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name=="mathlib") | .rev' lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cp lake-manifest.json "$RESULT/lake-manifest.json"
+          git rev-parse HEAD > "$RESULT/pnt-commit.txt"
+          lean --version | tee "$RESULT/lean-version.txt"
+          for attempt in 1 2 3; do
+            lake exe cache get && break
+            test "$attempt" -lt 3
+            sleep 15
+          done
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$RESULT/mathlib-commit.txt"
+          test "$(cat "$RESULT/mathlib-commit.txt")" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cmp lake-manifest.json "$RESULT/lake-manifest.json"
+      - name: Build the prime-interval theorem
+        working-directory: pnt
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build PrimeNumberTheoremAnd.Consequences 2>&1 | tee "$RESULT/pnt-build.log"
+      - name: Rebuild all 50 graph modules and reimport both theorems
+        working-directory: pnt
+        run: python3 -I "$GITHUB_WORKSPACE/evidence/$PACKET/pnt433/verify.py"
+      - name: Preserve compiler outputs and source digests
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regular-turan-platform-pnt-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
