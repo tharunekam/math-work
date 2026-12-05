@@ -26,8 +26,9 @@ theorem HCOutPath.until {a e : Cell} {xs : List Cell} (tr : HCOutPath e a xs)
     subst z
     exact ⟨_,HCOutPath.done,fun _ h => h⟩
   | @step u v tail mv child ih =>
-    rcases List.mem_cons.mp hz with rfl | hm
-    · exact ⟨[u],HCOutPath.done,fun _ h => List.mem_cons.mpr (Or.inl (List.mem_singleton.mp h))⟩
+    rcases List.mem_cons.mp hz with he | hm
+    · subst z
+      exact ⟨[u],HCOutPath.done,fun _ h => List.mem_cons.mpr (Or.inl (List.mem_singleton.mp h))⟩
     · obtain ⟨ys,path,sub⟩ := ih hm
       refine ⟨u::ys,HCOutPath.step mv path,?_⟩
       intro c hc
@@ -90,7 +91,7 @@ theorem hcOrdered_beyond {last other root : Cell} {xs ys : List Cell}
         obtain ⟨front,tr,sub⟩ := child'.until hm
         by_contra hn
         have hrow : z.1 ≤ last.1 := by omega
-        have rank : hcRank (hcRight a) = hcRank (hcDown a) := by simp [hcRank,hcRight,hcDown] <;> omega
+        have rank : hcRank (hcRight a) = hcRank (hcDown a) := by simp [hcRank,hcRight,hcDown]; omega
         obtain ⟨w,hw,east,_⟩ := hcDivergenceWitness child tr rank (Nat.lt_succ_self _)
           (fun c hc hcf => dis c hc (sub c hcf)) hrow
         have cap := (child.bounds_at hw).2.2.2
