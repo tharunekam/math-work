@@ -46,6 +46,12 @@ $$
 $$
 Take $k_n=\lfloor n/\sqrt{t_n}\rfloor$ when $t_n\le n^2$, and $k_n=1$ otherwise. Both endpoint bands have vanishing mass. At the remaining levels the absolute eigenvalue is at most $1-2(k_n+1)/n$, whose $t_n$-th power tends to zero since $(k_n+1)t_n/n\to\infty$. Parseval proves the convergence even for odd times.
 
+In particular the iterated limit over a fixed number of randomly chosen axes is uniform:
+$
+ \lim_{t\to\infty}\limsup_{n\to\infty}\|T_n^t(d_n-p(G_n))\|_2=0.
+$
+Indeed, failure would provide $t_j\to\infty$ and strictly increasing $n_j$ with norms bounded away from zero, contradicting the preceding diagonal statement on that subsequence. Equivalently, every weak subsequential limit on $[0,1]$ of the measures $\sum_{A\ne\varnothing}\widehat d_n(A)^2\,\delta_{|A|/n}$ gives zero mass to both $0$ and $1$. To see the latter claim, a positive endpoint atom would yield a diagonal subsequence and bands of width $o(n)$ carrying positive mass. This mixing assertion concerns the normalized degree observable. Other observables and joint laws may behave differently.
+
 ## Single-axis sensitivity at the upper signed endpoint
 
 Suppose in addition the graphs realize the upper signed endpoint of *anisotropic_signed_rigidity.md*. For every fixed $a>0$ and every set $T$ of at least $an$ axes,
@@ -68,4 +74,27 @@ $$
 $$
 The left inequality uses $|d-p|\le1$ and $\mathbb E(d-p)=0$. Choose $m$ with $P_m-p_*+1/(2\sqrt m)<\sigma^2/8$, then $c>0$ with $\sqrt{mc}/2<\sigma^2/8$. The limiting inequality is impossible. This choice of $c$ is independent of $a$. Every qualifying axis changes $d$ by at least $\sqrt{c/2}$ on a fraction at least $c/2$ of vertices.
 
-The accompanying standalone JavaScript replay obtains all finite density caps by enumeration and checks formulas (1) and (2), sampling variance, face projection, and Poincaré on all square-free graphs in dimensions two and three.
+## Degree Fourier mass after an arbitrary macroscopic coordinate projection
+
+At the upper signed endpoint, let $\epsilon=\max_Tz_T^{\mathsf T}Cz_T/n^2$. For each $S\subseteq[n]$ and $B\subseteq S$ define the nonconstant Fourier mass
+$
+ M(S,B)=\sum_{\substack{A\ne\varnothing\\A\cap S=B}}\widehat d(A)^2.
+$
+Write $U=B$, $V=S\setminus B$. The following two finite bounds apply whenever their indicated denominators are positive:
+$
+ \sqrt{M(S,B)}\le\frac{n\sqrt\epsilon}{2|U|}\quad (|U|>0),\qquad
+ \sqrt{M(S,B)}\le\frac{n\sqrt\epsilon}{2|V|}
+     +\sqrt{p_V(P_{|V|}-p_V)}\quad (|V|>0).
+ \tag{3}
+$
+Here $p_V=\mathbb E d_V$. For the first bound, every $A$ under consideration contains $U$. Each summand $f_i$ in $d_U$ ignores its own bit $i\in U$, so $\widehat d_U(A)=0$ on this entire section. Parseval bounds its mass by $\|d-d_U\|_2^2$. For the second bound, all these $A$ avoid $V$. Their mass is at most the variance of the projection of $d$ onto coordinates outside $V$. The corresponding projection of $d_V$ is the density $F_V$ of a face, with variance at most $p_V(P_{|V|}-p_V)$. Centered conditional projection contracts $L^2$, giving $\sqrt{M(S,B)}\le\|d-d_V\|_2+\sqrt{\operatorname{Var}(F_V)}$. Apply the Gram estimate to each of the displayed norms.
+
+For each fixed $a>0$, uniformly over $|S|\ge an$ and $B\subseteq S$, $M(S,B)\to0$. At least one of $|U|,|V|$ is at least $an/2$. The Gram estimate thus tends to zero, and in the second case $p_V\to p_*$ uniformly by direction-mean homogeneity. In particular all nonconstant individual Walsh coefficients tend uniformly to zero. A stronger observation is that, after reading any prescribed $(1-a)n$ root bits and any fixed $k$ further global parity checks, the conditional expected degree still converges in $L^2$ to its global mean, uniformly in these choices. The characters measurable from those observations form the linear span (over $\mathbf F_2$) of their masks. On the $S$ remaining positions these characters occupy at most $2^k$ fixed sections, each carrying $o(1)$ nonconstant Fourier mass. Orthogonal projection onto the observed information retains precisely these characters.
+
+The same Gram estimate describes the actual degree change under any direction mask. Put $Z=2d-1$. Retain $S$, with $q=|S|/n$, and replace each other row by a parity row with any fixed phase. The old-row contribution to the new centered degree $Z'$ differs from $qZ$ by $z_S^{\mathsf T}X/n$. The new-row contribution is $n^{-1}\sum_{i\notin S}\pm\chi_{[n]\setminus\{i\}}$, a sum of distinct orthogonal characters. Hence
+$
+                \|Z'-qZ\|_2\le\sqrt\epsilon+\frac{\sqrt{n-|S|}}{n}.
+$
+Thus on the upper signed endpoint every deterministic mask contracts the whole degree law by its retained fraction under the natural coupling at the same root. The error tends to zero uniformly over masks and parity phases.
+
+The accompanying standalone JavaScript replay obtains all finite density caps by enumeration and checks formulas (1)–(3), sampling variance, face projection, Poincaré, and the degree coupling for every mask and phase on all square-free graphs in dimensions two and three.

@@ -84,6 +84,39 @@ function replay() {
           total*(capN*v*n-total*capD), (v*n)**2*capD
         ], [(n-m)*rootRaw,m*(n-1)*v*n*n]);
       }
+      const delta = labels.map(s => sum(rows.map((row,x) =>
+        (n*pop(row & s)-pop(s)*deg[x])**2)));
+      const maxDelta = Math.max(...delta);
+      for (const s of labels) {
+        const m = pop(s);
+        for (const b of labels) if ((b & s) === b) {
+          const u = pop(b), vMask = s ^ b, vSize = pop(vMask);
+          const section = sum(labels.slice(1).filter(a => (a & s) === b).map(a => w[a]**2));
+          if (u) insist(section*u*u <= v*maxDelta, "section with prescribed ones");
+          if (vSize) {
+            const selected = sum(rows.map(row => pop(row & vMask)));
+            const [capN,capD] = caps[vSize];
+            const den = v*vSize;
+            checkSquareRoots([section,(v*n)**2],
+              [maxDelta,v*n*n*vSize*vSize],
+              [selected*(capN*den-selected*capD),den*den*capD]);
+          }
+        }
+        for (const phase of labels) {
+          let diff = 0, parityNorm = 0;
+          for (const x of labels) {
+            let newSigns = 0;
+            for (const i of axes) if (!(s & (1 << i))) {
+              newSigns += (pop(x & ~(1 << i)) + ((phase >> i) & 1)) % 2 ? -1 : 1;
+            }
+            const oldSigns = 2*pop(rows[x] & s)-m;
+            diff += (n*(oldSigns+newSigns)-m*(2*deg[x]-n))**2;
+            parityNorm += newSigns**2;
+          }
+          insist(parityNorm === v*(n-m), "parity row orthogonality");
+          checkSquareRoots([diff,v*n**4],[4*maxDelta,v*n**4],[n-m,n*n]);
+        }
+      }
       const retained = axes.map(i => sum(rows.map(s => (s>>i) & 1)));
       const rowVariance = sum(retained.map(u => u*(v-u)));
       insist(n*rowVariance <= total*(n*v-total), "mean row variance");
@@ -94,7 +127,8 @@ function replay() {
     }
     return {dimension:n, square_free_graphs:count, cap_raw:caps[n],
       projection_and_low_frequency_tests:count*n, high_frequency_tests:count*n,
-      axis_poincare_identities:count*n, conditional_poincare_bounds:count*(v-1)};
+      axis_poincare_identities:count*n, conditional_poincare_bounds:count*(v-1),
+      nontrivial_fourier_sections:count*(3**n-1), all_mask_phase_couplings:count*v*v};
   }
   return {arithmetic:"integer counts; BigInt for squared radical comparisons", dimensions:[audit(2),audit(3)]};
 }
