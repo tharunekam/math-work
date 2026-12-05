@@ -5,23 +5,17 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "mo-361229",
   "source_input": "probe.lean",
-  "source_sha256": "a6442ae4a38e32fef2da0fef0d8e989c86d6d91be0ea728ade66ac4979e06a68",
+  "source_sha256": "e7269007d8648f67ea50f2eec8df34207a3b688d7e75ae15128e9f1065cfd01e",
   "import_module": "OMAStatements.S_mo_361229",
-  "timeout_seconds": 900,
+  "timeout_seconds": 1800,
   "expected_prerequisite": {
     "path": "statements/mo-361229.lean",
     "git_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef"
   },
-  "purpose": "Check all proofs needed for the registered implication with the integer source, including the finite-field point bijection, nilpotence detection by pure tensors, and integral-completion reducedness.",
+  "purpose": "Verify domain transfer from an arbitrary finite-type integer algebra embedded in the rationals.",
   "inspect_target_inventory": true,
   "requested_helper_axiom_reports": [
-    "ProfiniteDomain.Reducedness.charZero_int_mul_injective",
-    "ProfiniteDomain.ArithmeticInvariants.finiteFieldPoints_equiv",
-    "ProfiniteDomain.IntegerCompletion.reduced_int_completion",
-    "ProfiniteDomain.IntegerCompletion.reduced_of_int_source",
-    "ProfiniteDomain.IntegerCompletion.int_tmul_ne_zero",
-    "ProfiniteDomain.IntegerCompletion.tmul_nilpotent_of_unique_finite_points",
-    "ProfiniteDomain.IntegerCompletion.domain_of_unique_finite_points",
-    "ProfiniteDomain.IntegerCompletion.integer_source_domain_transfer"
+    "ProfiniteDomain.IntegerCompletion.subsingleton_ringHom_of_rat_embedding",
+    "ProfiniteDomain.IntegerCompletion.rational_source_domain_transfer"
   ]
 }
