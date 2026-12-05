@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w101-composite.yml'
       - 'research/math-fleet/workers/w101/packing/r121/joint_networks.py'
       - 'research/math-fleet/workers/w101/packing/r121/prefix_complements.py'
+      - 'research/math-fleet/workers/w101/packing/r121/half_squares.py'
       - 'research/math-fleet/workers/w101/packing/r121/composite_balance.py'
 permissions:
   contents: read
@@ -17,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [pair-networks, fixed-anchors, composite-recipes]
+        task: [pair-networks, fixed-anchors, composite-recipes, half-squares]
     env:
       OPENBLAS_NUM_THREADS: 1
       OMP_NUM_THREADS: 1
@@ -28,7 +29,8 @@ jobs:
           sparse-checkout: research/math-fleet/workers/w101/packing/r121
       - name: Run exact geometry search
         if: >-
-          matrix.task == 'pair-networks' ||
+          (matrix.task == 'pair-networks' && contains(github.event.head_commit.modified, 'research/math-fleet/workers/w101/packing/r121/joint_networks.py')) ||
+          (matrix.task == 'half-squares' && (contains(github.event.head_commit.modified, 'research/math-fleet/workers/w101/packing/r121/half_squares.py') || contains(github.event.head_commit.modified, '.github/workflows/w101-composite.yml'))) ||
           (matrix.task == 'fixed-anchors' && (contains(github.event.head_commit.modified, 'research/math-fleet/workers/w101/packing/r121/prefix_complements.py') || contains(github.event.head_commit.added, 'research/math-fleet/workers/w101/packing/r121/prefix_complements.py'))) ||
           (matrix.task == 'composite-recipes' && (contains(github.event.head_commit.modified, 'research/math-fleet/workers/w101/packing/r121/composite_balance.py') || contains(github.event.head_commit.added, 'research/math-fleet/workers/w101/packing/r121/composite_balance.py')))
         env:
@@ -48,6 +50,7 @@ jobs:
             pair-networks) args=(joint_networks.py --milliseconds 90000 --max-models 16);;
             fixed-anchors) args=(prefix_complements.py "$RUNNER_TEMP/w101-pack" --cap 85 --milliseconds 1000 --max-models 500);;
             composite-recipes) args=(composite_balance.py "$RUNNER_TEMP/w101-pack");;
+            half-squares) args=(half_squares.py "$RUNNER_TEMP/w101-pack" --cap 92 --order 14 --leaves 18);;
           esac
           printf '%q ' python -u "${args[@]}" > "$top/results/command.txt"
           python -u "${args[@]}" | tee "$top/results/output.txt"
