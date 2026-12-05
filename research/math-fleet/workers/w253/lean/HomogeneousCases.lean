@@ -24,12 +24,17 @@ theorem homogeneous {a b c m : Nat} (g : Modes) (hn : a+b ≤ 2*c)
       simp [edge,eq]
     · exact Or.inr ⟨u,mem_univ _,v,mem_univ _,eq,rfl⟩
   let e (u v : W) : ↥K := ⟨edge g u v,belongs u v⟩
-  have e_val (u v : W) : (e u v).val = edge g u v := rfl
   have e_base : (e none none).val = none := by simp [e,edge]
-  have base_zero : edge g (none : W) none = none := by simp [edge]
   have lift_mem (U : Finset W) (q : ↥K) :
       q ∈ realized e (e none none) U ↔ q.val ∈ realized (edge g) none U := by
-    simp only [mem_realized,Subtype.ext_iff,e_base,e_val,base_zero]
+    rw [mem_realized,mem_realized]
+    constructor
+    · rintro (hq | ⟨u,hu,v,hv,ne,col⟩)
+      · exact Or.inl ((congrArg (fun z : ↥K => z.val) hq).trans e_base)
+      · exact Or.inr ⟨u,hu,v,hv,ne,congrArg (fun z : ↥K => z.val) col⟩
+    · rintro (hq | ⟨u,hu,v,hv,ne,col⟩)
+      · exact Or.inl (Subtype.ext (hq.trans e_base.symm))
+      · exact Or.inr ⟨u,hu,v,hv,ne,Subtype.ext col⟩
   have incl (U : Finset W) : realized (edge g) none U ⊆ K := by
     intro q h
     rw [mem_realized] at h

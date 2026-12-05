@@ -151,7 +151,8 @@ theorem edge_symm {A B : Type*} [DecidableEq A] [DecidableEq B]
   by_cases h : u=v
   · subst v
     rfl
-  · simp only [edge,if_neg h,if_neg (fun e => h e.symm)]
+  · have hvu : v ≠ u := Ne.symm h
+    simp only [edge,if_neg h,if_neg hvu]
     rw [pattern_symm u v]
 
 def realized {V C : Type*} [DecidableEq V] [DecidableEq C]
