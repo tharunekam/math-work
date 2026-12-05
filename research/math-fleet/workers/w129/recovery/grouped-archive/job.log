@@ -1,0 +1,349 @@
+﻿2026-12-05T12:58:06.4616431Z Current runner version: '2.338.2'
+2026-12-05T12:58:06.4642077Z ##[group]Runner Image Provisioner
+2026-12-05T12:58:06.4643005Z Hosted Compute Agent
+2026-12-05T12:58:06.4643583Z Version: 20261111.635
+2026-12-05T12:58:06.4644190Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T12:58:06.4644921Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T12:58:06.4645583Z Worker ID: {3fe2aac5-60b2-4fb5-9e75-3b22efece7d8}
+2026-12-05T12:58:06.4646255Z Region: westus3
+2026-12-05T12:58:06.4646806Z Cloud: Azure
+2026-12-05T12:58:06.4647338Z ##[endgroup]
+2026-12-05T12:58:06.4648843Z ##[group]VM Image
+2026-12-05T12:58:06.4649429Z - OS: Linux (x64)
+2026-12-05T12:58:06.4649979Z - Source: Docker
+2026-12-05T12:58:06.4650563Z - Name: ubuntu:24.04
+2026-12-05T12:58:06.4651110Z - Version: 20261129.67.1
+2026-12-05T12:58:06.4652069Z ##[endgroup]
+2026-12-05T12:58:06.4653152Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T12:58:06.4655110Z Contents: read
+2026-12-05T12:58:06.4655710Z Metadata: read
+2026-12-05T12:58:06.4656454Z ##[endgroup]
+2026-12-05T12:58:06.4658636Z Secret source: Actions
+2026-12-05T12:58:06.4659922Z Cache mode: write
+2026-12-05T12:58:06.4660606Z Prepare workflow directory
+2026-12-05T12:58:06.5277278Z Prepare all required actions
+2026-12-05T12:58:06.5354834Z Getting action download info
+2026-12-05T12:58:06.9129945Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T12:58:07.2473490Z Complete job name: check
+2026-12-05T12:58:07.3443467Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T12:58:07.3444512Z with:
+2026-12-05T12:58:07.3444980Z   ref: f88d6039b83e5efe336e040339df22675bd82eff
+2026-12-05T12:58:07.3445571Z   fetch-depth: 2
+2026-12-05T12:58:07.3446040Z   persist-credentials: false
+2026-12-05T12:58:07.3446883Z   sparse-checkout: tools
+tests
+verification/oma-recovery-20261203
+verification/oma-publication
+
+2026-12-05T12:58:07.3447771Z   repository: tharunekam/math-work
+2026-12-05T12:58:07.3452115Z   token: ***
+2026-12-05T12:58:07.3452576Z   ssh-strict: true
+2026-12-05T12:58:07.3453009Z   ssh-user: git
+2026-12-05T12:58:07.3453425Z   clean: true
+2026-12-05T12:58:07.3453863Z   sparse-checkout-cone-mode: true
+2026-12-05T12:58:07.3454384Z   fetch-tags: false
+2026-12-05T12:58:07.3454827Z   show-progress: true
+2026-12-05T12:58:07.3455280Z   lfs: false
+2026-12-05T12:58:07.3455701Z   submodules: false
+2026-12-05T12:58:07.3456153Z   set-safe-directory: true
+2026-12-05T12:58:07.3456683Z   allow-unsafe-pr-checkout: false
+2026-12-05T12:58:07.3457485Z env:
+2026-12-05T12:58:07.3457969Z   CANDIDATE: f88d6039b83e5efe336e040339df22675bd82eff
+2026-12-05T12:58:07.3458623Z   BASE: ce95a6b29a4cb9e811acc4844ef76a9012b7025d
+2026-12-05T12:58:07.3459195Z ##[endgroup]
+2026-12-05T12:58:07.9246428Z Syncing repository: tharunekam/math-work
+2026-12-05T12:58:07.9248240Z ##[group]Getting Git version info
+2026-12-05T12:58:07.9248956Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-05T12:58:07.9249947Z [command]/usr/bin/git version
+2026-12-05T12:58:07.9250495Z git version 2.56.1
+2026-12-05T12:58:07.9252496Z ##[endgroup]
+2026-12-05T12:58:07.9256556Z Temporarily overriding HOME='/home/runner/work/_temp/357b8674-acb1-4055-9ee9-9b1752e85dcd' before making global git config changes
+2026-12-05T12:58:07.9257885Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T12:58:07.9259009Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T12:58:07.9260593Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-05T12:58:07.9261963Z ##[group]Initializing the repository
+2026-12-05T12:58:07.9262649Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-05T12:58:07.9265076Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T12:58:07.9266130Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T12:58:07.9267042Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T12:58:07.9268092Z hint: call:
+2026-12-05T12:58:07.9268484Z hint:
+2026-12-05T12:58:07.9268993Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T12:58:07.9269602Z hint:
+2026-12-05T12:58:07.9270183Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T12:58:07.9271094Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T12:58:07.9272065Z hint:
+2026-12-05T12:58:07.9272482Z hint: 	git branch -m <name>
+2026-12-05T12:58:07.9272957Z hint:
+2026-12-05T12:58:07.9273575Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T12:58:07.9274555Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-05T12:58:07.9276127Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T12:58:07.9277665Z ##[endgroup]
+2026-12-05T12:58:07.9278399Z ##[group]Disabling automatic garbage collection
+2026-12-05T12:58:07.9279052Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T12:58:07.9280414Z ##[endgroup]
+2026-12-05T12:58:07.9281093Z ##[group]Setting up auth
+2026-12-05T12:58:07.9281976Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T12:58:07.9284205Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T12:58:07.9286364Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T12:58:07.9288748Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T12:58:07.9291014Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T12:58:07.9293013Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T12:58:07.9294882Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T12:58:07.9296535Z ##[endgroup]
+2026-12-05T12:58:07.9297228Z ##[group]Fetching the repository
+2026-12-05T12:58:07.9298445Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin f88d6039b83e5efe336e040339df22675bd82eff
+2026-12-05T12:58:08.9082350Z From https://github.com/tharunekam/math-work
+2026-12-05T12:58:08.9106839Z  * branch            f88d6039b83e5efe336e040339df22675bd82eff -> FETCH_HEAD
+2026-12-05T12:58:08.9108503Z ##[endgroup]
+2026-12-05T12:58:08.9109234Z ##[group]Determining the checkout info
+2026-12-05T12:58:08.9110018Z ##[endgroup]
+2026-12-05T12:58:08.9110706Z ##[group]Setting up sparse checkout
+2026-12-05T12:58:08.9112040Z [command]/usr/bin/git sparse-checkout set tools tests verification/oma-recovery-20261203 verification/oma-publication
+2026-12-05T12:58:08.9113872Z ##[endgroup]
+2026-12-05T12:58:08.9114541Z ##[group]Checking out the ref
+2026-12-05T12:58:08.9115314Z [command]/usr/bin/git checkout --progress --force f88d6039b83e5efe336e040339df22675bd82eff
+2026-12-05T12:58:09.7857275Z Updating files:   0% (1/575)
+2026-12-05T12:58:09.7865079Z Updating files:   1% (6/575)
+2026-12-05T12:58:09.7884220Z Updating files:   2% (12/575)
+2026-12-05T12:58:09.7892165Z Updating files:   3% (18/575)
+2026-12-05T12:58:09.7902665Z Updating files:   4% (23/575)
+2026-12-05T12:58:09.7911058Z Updating files:   5% (29/575)
+2026-12-05T12:58:09.7919581Z Updating files:   6% (35/575)
+2026-12-05T12:58:09.7927195Z Updating files:   7% (41/575)
+2026-12-05T12:58:09.7934007Z Updating files:   8% (46/575)
+2026-12-05T12:58:09.7941746Z Updating files:   9% (52/575)
+2026-12-05T12:58:09.7953964Z Updating files:  10% (58/575)
+2026-12-05T12:58:09.7973406Z Updating files:  11% (64/575)
+2026-12-05T12:58:09.7980824Z Updating files:  12% (69/575)
+2026-12-05T12:58:09.7988499Z Updating files:  13% (75/575)
+2026-12-05T12:58:09.7998305Z Updating files:  14% (81/575)
+2026-12-05T12:58:09.8005724Z Updating files:  15% (87/575)
+2026-12-05T12:58:09.8071893Z Updating files:  16% (92/575)
+2026-12-05T12:58:09.8158558Z Updating files:  17% (98/575)
+2026-12-05T12:58:09.8266583Z Updating files:  18% (104/575)
+2026-12-05T12:58:09.8381880Z Updating files:  19% (110/575)
+2026-12-05T12:58:09.8443103Z Updating files:  20% (115/575)
+2026-12-05T12:58:09.8453910Z Updating files:  21% (121/575)
+2026-12-05T12:58:09.8472146Z Updating files:  22% (127/575)
+2026-12-05T12:58:09.8490223Z Updating files:  23% (133/575)
+2026-12-05T12:58:09.8509859Z Updating files:  24% (138/575)
+2026-12-05T12:58:09.8546558Z Updating files:  25% (144/575)
+2026-12-05T12:58:09.8573869Z Updating files:  26% (150/575)
+2026-12-05T12:58:09.8584741Z Updating files:  27% (156/575)
+2026-12-05T12:58:09.8597957Z Updating files:  28% (161/575)
+2026-12-05T12:58:09.8610788Z Updating files:  29% (167/575)
+2026-12-05T12:58:09.8617478Z Updating files:  30% (173/575)
+2026-12-05T12:58:09.8623431Z Updating files:  31% (179/575)
+2026-12-05T12:58:09.8628985Z Updating files:  32% (184/575)
+2026-12-05T12:58:09.8634984Z Updating files:  33% (190/575)
+2026-12-05T12:58:09.8640710Z Updating files:  34% (196/575)
+2026-12-05T12:58:09.8646344Z Updating files:  35% (202/575)
+2026-12-05T12:58:09.8652153Z Updating files:  36% (207/575)
+2026-12-05T12:58:09.8658200Z Updating files:  37% (213/575)
+2026-12-05T12:58:09.8664750Z Updating files:  38% (219/575)
+2026-12-05T12:58:09.8670156Z Updating files:  39% (225/575)
+2026-12-05T12:58:09.8679102Z Updating files:  40% (230/575)
+2026-12-05T12:58:09.8843067Z Updating files:  41% (236/575)
+2026-12-05T12:58:09.8850708Z Updating files:  42% (242/575)
+2026-12-05T12:58:09.8859629Z Updating files:  43% (248/575)
+2026-12-05T12:58:09.8865428Z Updating files:  44% (253/575)
+2026-12-05T12:58:09.8874103Z Updating files:  45% (259/575)
+2026-12-05T12:58:09.8883296Z Updating files:  46% (265/575)
+2026-12-05T12:58:09.8892869Z Updating files:  47% (271/575)
+2026-12-05T12:58:09.8902790Z Updating files:  48% (276/575)
+2026-12-05T12:58:09.8912524Z Updating files:  49% (282/575)
+2026-12-05T12:58:09.8923806Z Updating files:  50% (288/575)
+2026-12-05T12:58:09.8933217Z Updating files:  51% (294/575)
+2026-12-05T12:58:09.8963930Z Updating files:  52% (299/575)
+2026-12-05T12:58:09.8975922Z Updating files:  53% (305/575)
+2026-12-05T12:58:09.9021881Z Updating files:  54% (311/575)
+2026-12-05T12:58:09.9041954Z Updating files:  55% (317/575)
+2026-12-05T12:58:09.9066433Z Updating files:  56% (322/575)
+2026-12-05T12:58:09.9084425Z Updating files:  57% (328/575)
+2026-12-05T12:58:09.9096786Z Updating files:  58% (334/575)
+2026-12-05T12:58:09.9129093Z Updating files:  59% (340/575)
+2026-12-05T12:58:09.9153527Z Updating files:  60% (345/575)
+2026-12-05T12:58:09.9177290Z Updating files:  61% (351/575)
+2026-12-05T12:58:09.9194582Z Updating files:  62% (357/575)
+2026-12-05T12:58:09.9217104Z Updating files:  63% (363/575)
+2026-12-05T12:58:09.9229838Z Updating files:  64% (368/575)
+2026-12-05T12:58:09.9240469Z Updating files:  65% (374/575)
+2026-12-05T12:58:09.9248065Z Updating files:  66% (380/575)
+2026-12-05T12:58:09.9254410Z Updating files:  67% (386/575)
+2026-12-05T12:58:09.9260221Z Updating files:  68% (391/575)
+2026-12-05T12:58:09.9266444Z Updating files:  69% (397/575)
+2026-12-05T12:58:09.9276636Z Updating files:  70% (403/575)
+2026-12-05T12:58:09.9285001Z Updating files:  71% (409/575)
+2026-12-05T12:58:09.9293074Z Updating files:  72% (414/575)
+2026-12-05T12:58:09.9302616Z Updating files:  73% (420/575)
+2026-12-05T12:58:09.9312360Z Updating files:  74% (426/575)
+2026-12-05T12:58:09.9324118Z Updating files:  75% (432/575)
+2026-12-05T12:58:09.9332508Z Updating files:  76% (437/575)
+2026-12-05T12:58:09.9340567Z Updating files:  77% (443/575)
+2026-12-05T12:58:09.9346669Z Updating files:  78% (449/575)
+2026-12-05T12:58:09.9352114Z Updating files:  79% (455/575)
+2026-12-05T12:58:09.9358431Z Updating files:  80% (460/575)
+2026-12-05T12:58:09.9431796Z Updating files:  81% (466/575)
+2026-12-05T12:58:09.9451649Z Updating files:  82% (472/575)
+2026-12-05T12:58:09.9482156Z Updating files:  83% (478/575)
+2026-12-05T12:58:09.9565392Z Updating files:  84% (483/575)
+2026-12-05T12:58:09.9652073Z Updating files:  85% (489/575)
+2026-12-05T12:58:09.9900390Z Updating files:  86% (495/575)
+2026-12-05T12:58:09.9918524Z Updating files:  87% (501/575)
+2026-12-05T12:58:09.9928641Z Updating files:  88% (506/575)
+2026-12-05T12:58:09.9934927Z Updating files:  89% (512/575)
+2026-12-05T12:58:09.9940334Z Updating files:  90% (518/575)
+2026-12-05T12:58:09.9945916Z Updating files:  91% (524/575)
+2026-12-05T12:58:09.9951049Z Updating files:  92% (529/575)
+2026-12-05T12:58:09.9957159Z Updating files:  93% (535/575)
+2026-12-05T12:58:09.9963541Z Updating files:  94% (541/575)
+2026-12-05T12:58:09.9968875Z Updating files:  95% (547/575)
+2026-12-05T12:58:09.9974854Z Updating files:  96% (552/575)
+2026-12-05T12:58:09.9981677Z Updating files:  97% (558/575)
+2026-12-05T12:58:09.9987428Z Updating files:  98% (564/575)
+2026-12-05T12:58:09.9995023Z Updating files:  99% (570/575)
+2026-12-05T12:58:09.9998834Z Updating files: 100% (575/575)
+2026-12-05T12:58:10.0030370Z Updating files: 100% (575/575), done.
+2026-12-05T12:58:10.0097944Z Note: switching to 'f88d6039b83e5efe336e040339df22675bd82eff'.
+2026-12-05T12:58:10.0098711Z 
+2026-12-05T12:58:10.0103272Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T12:58:10.0104382Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T12:58:10.0108481Z state without impacting any branches by switching back to a branch.
+2026-12-05T12:58:10.0109127Z 
+2026-12-05T12:58:10.0165361Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T12:58:10.0166269Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T12:58:10.0166771Z 
+2026-12-05T12:58:10.0166996Z   git switch -c <new-branch-name>
+2026-12-05T12:58:10.0167374Z 
+2026-12-05T12:58:10.0167586Z Or undo this operation with:
+2026-12-05T12:58:10.0167893Z 
+2026-12-05T12:58:10.0168078Z   git switch -
+2026-12-05T12:58:10.0168316Z 
+2026-12-05T12:58:10.0168720Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T12:58:10.0169278Z 
+2026-12-05T12:58:10.0169797Z HEAD is now at f88d603 Keep a checked reduction and its sibling leaves together in the publisher archive
+2026-12-05T12:58:10.0171992Z ##[endgroup]
+2026-12-05T12:58:10.0218784Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T12:58:10.0242384Z f88d6039b83e5efe336e040339df22675bd82eff
+2026-12-05T12:58:10.0262002Z ##[group]Removing auth
+2026-12-05T12:58:10.0265618Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T12:58:10.0294534Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T12:58:10.0500170Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T12:58:10.0522110Z http.https://github.com/.extraheader
+2026-12-05T12:58:10.0536045Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T12:58:10.0576481Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T12:58:10.0929756Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T12:58:10.0987009Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T12:58:10.1173756Z ##[endgroup]
+2026-12-05T12:58:10.2992640Z ##[group]Run set -euo pipefail
+2026-12-05T12:58:10.2993312Z [36;1mset -euo pipefail[0m
+2026-12-05T12:58:10.2993898Z [36;1mtest "$(git rev-parse HEAD)" = "$CANDIDATE"[0m
+2026-12-05T12:58:10.2994776Z [36;1mtest "$(git show -s --format=%P HEAD)" = "$BASE"[0m
+2026-12-05T12:58:10.2995791Z [36;1mprintf '%s\n' tests/test_oma_publish_batch_priority.py tools/oma_publish.py > "$RUNNER_TEMP/expected"[0m
+2026-12-05T12:58:10.2996894Z [36;1mgit diff --name-only "$BASE" HEAD | diff - "$RUNNER_TEMP/expected"[0m
+2026-12-05T12:58:10.2997899Z [36;1mtest "$(git hash-object tools/oma_publish.py)" = 7fc09483008572c4a4628764e93cfaf87868454a[0m
+2026-12-05T12:58:10.2999140Z [36;1mtest "$(git hash-object tests/test_oma_publish_batch_priority.py)" = e621f84e08417ac98899981068a67806b5b6fdab[0m
+2026-12-05T12:58:10.3000153Z [36;1mpython3 -m unittest discover -s tests -v[0m
+2026-12-05T12:58:10.3008135Z shell: /usr/bin/bash -e {0}
+2026-12-05T12:58:10.3008849Z env:
+2026-12-05T12:58:10.3009367Z   CANDIDATE: f88d6039b83e5efe336e040339df22675bd82eff
+2026-12-05T12:58:10.3010034Z   BASE: ce95a6b29a4cb9e811acc4844ef76a9012b7025d
+2026-12-05T12:58:10.3010609Z ##[endgroup]
+2026-12-05T12:58:11.7595694Z test_active_lease_prevents_a_same_name_run_with_wrong_generation (test_agent_claims.AgentClaimsTests.test_active_lease_prevents_a_same_name_run_with_wrong_generation) ... ok
+2026-12-05T12:58:11.7611589Z test_catalog_acceptance_requires_exact_verified_hash_and_canonical_merge (test_agent_claims.AgentClaimsTests.test_catalog_acceptance_requires_exact_verified_hash_and_canonical_merge) ... ok
+2026-12-05T12:58:11.7618996Z test_catalog_handoff_keeps_case_and_respects_legacy_lease (test_agent_claims.AgentClaimsTests.test_catalog_handoff_keeps_case_and_respects_legacy_lease) ... ok
+2026-12-05T12:58:11.7628575Z test_claim_next_ranks_a_support_offer_at_the_age_of_its_parent (test_agent_claims.AgentClaimsTests.test_claim_next_ranks_a_support_offer_at_the_age_of_its_parent) ... ok
+2026-12-05T12:58:11.7635984Z test_claim_next_takes_the_ready_handoff_first (test_agent_claims.AgentClaimsTests.test_claim_next_takes_the_ready_handoff_first) ... ok
+2026-12-05T12:58:11.7643798Z test_cleanup_claim_is_independent_and_catalog_role_is_rejected (test_agent_claims.AgentClaimsTests.test_cleanup_claim_is_independent_and_catalog_role_is_rejected) ... ok
+2026-12-05T12:58:11.7649874Z test_cleanup_redirects_to_older_math_tasks_when_no_scope_is_open (test_agent_claims.AgentClaimsTests.test_cleanup_redirects_to_older_math_tasks_when_no_scope_is_open) ... ok
+2026-12-05T12:58:11.7660185Z test_completed_parent_removes_its_unused_support_from_routing (test_agent_claims.AgentClaimsTests.test_completed_parent_removes_its_unused_support_from_routing) ... ok
+2026-12-05T12:58:11.7674315Z test_completion_requires_evidence_and_prevents_duplicate_claims (test_agent_claims.AgentClaimsTests.test_completion_requires_evidence_and_prevents_duplicate_claims) ... ok
+2026-12-05T12:58:11.7769480Z test_concurrent_helpers_replan_to_distinct_support_and_keep_parent_ownership (test_agent_claims.AgentClaimsTests.test_concurrent_helpers_replan_to_distinct_support_and_keep_parent_ownership) ... ok
+2026-12-05T12:58:11.7779831Z test_existing_work_blocks_starting_another_problem (test_agent_claims.AgentClaimsTests.test_existing_work_blocks_starting_another_problem) ... ok
+2026-12-05T12:58:11.7786840Z test_first_claim_fences_branch_and_blob (test_agent_claims.AgentClaimsTests.test_first_claim_fences_branch_and_blob) ... ok
+2026-12-05T12:58:11.7799139Z test_legacy_acceptance_allows_only_followthrough_of_a_submitted_proof (test_agent_claims.AgentClaimsTests.test_legacy_acceptance_allows_only_followthrough_of_a_submitted_proof) ... ok
+2026-12-05T12:58:11.7806189Z test_mutable_checkpoint_reference_is_rejected (test_agent_claims.AgentClaimsTests.test_mutable_checkpoint_reference_is_rejected) ... ok
+2026-12-05T12:58:11.7814301Z test_recorded_blocker_allows_other_work_and_explicit_resume (test_agent_claims.AgentClaimsTests.test_recorded_blocker_allows_other_work_and_explicit_resume) ... ok
+2026-12-05T12:58:11.7846546Z test_registry_binding_rejects_mismatched_snapshot (test_agent_claims.AgentClaimsTests.test_registry_binding_rejects_mismatched_snapshot) ... ok
+2026-12-05T12:58:11.7855054Z test_release_allows_immediate_resume (test_agent_claims.AgentClaimsTests.test_release_allows_immediate_resume) ... ok
+2026-12-05T12:58:11.7863600Z test_repeat_claim_is_idempotent_and_other_chat_is_busy (test_agent_claims.AgentClaimsTests.test_repeat_claim_is_idempotent_and_other_chat_is_busy) ... ok
+2026-12-05T12:58:11.7871693Z test_successor_preserves_checkpoint_and_invalidates_previous_owner (test_agent_claims.AgentClaimsTests.test_successor_preserves_checkpoint_and_invalidates_previous_owner) ... ok
+2026-12-05T12:58:11.7883957Z test_support_offer_is_fenced_to_the_parent_owner_and_exact_input (test_agent_claims.AgentClaimsTests.test_support_offer_is_fenced_to_the_parent_owner_and_exact_input) ... ok
+2026-12-05T12:58:11.7894210Z test_uncheckpointed_imported_claim_remains_owned_and_accepts_first_checkpoint (test_agent_claims.AgentClaimsTests.test_uncheckpointed_imported_claim_remains_owned_and_accepts_first_checkpoint) ... ok
+2026-12-05T12:58:11.7909823Z test_archive_keeps_four_leaves_with_their_reduction (test_oma_publish_batch_priority.BatchPriority.test_archive_keeps_four_leaves_with_their_reduction) ... ok
+2026-12-05T12:58:11.7948799Z test_archive_rejects_oversized_missing_duplicate_and_overlapping_groups (test_oma_publish_batch_priority.BatchPriority.test_archive_rejects_oversized_missing_duplicate_and_overlapping_groups) ... ok
+2026-12-05T12:58:11.7966014Z test_cache_revalidated_for_new_head_base_or_update (test_oma_publish_batch_priority.BatchPriority.test_cache_revalidated_for_new_head_base_or_update) ... ok
+2026-12-05T12:58:11.7977961Z test_canonical_tree_rejects_an_incomplete_graphql_result (test_oma_publish_batch_priority.BatchPriority.test_canonical_tree_rejects_an_incomplete_graphql_result) ... ok
+2026-12-05T12:58:11.7987032Z test_check_budget_keeps_a_new_statement_with_its_proof (test_oma_publish_batch_priority.BatchPriority.test_check_budget_keeps_a_new_statement_with_its_proof) ... ok
+2026-12-05T12:58:11.8145057Z test_complete_search_and_large_window_split (test_oma_publish_batch_priority.BatchPriority.test_complete_search_and_large_window_split) ... ok
+2026-12-05T12:58:11.8148409Z test_deletions_and_renames_include_both_sides (test_oma_publish_batch_priority.BatchPriority.test_deletions_and_renames_include_both_sides) ... ok
+2026-12-05T12:58:11.8160726Z test_file_count_and_changed_head_fail_closed (test_oma_publish_batch_priority.BatchPriority.test_file_count_and_changed_head_fail_closed) ... ok
+2026-12-05T12:58:11.8190392Z test_fork_sync_without_local_history_uses_a_server_verified_fast_forward (test_oma_publish_batch_priority.BatchPriority.test_fork_sync_without_local_history_uses_a_server_verified_fast_forward) ... ok
+2026-12-05T12:58:11.8576036Z test_git_index_reads_changed_batches_and_rejects_partial_map (test_oma_publish_batch_priority.BatchPriority.test_git_index_reads_changed_batches_and_rejects_partial_map) ... ok
+2026-12-05T12:58:11.8585882Z test_incomplete_or_malformed_file_payload_defers (test_oma_publish_batch_priority.BatchPriority.test_incomplete_or_malformed_file_payload_defers) ... ok
+2026-12-05T12:58:11.8602290Z test_incomplete_pagination_fails_closed (test_oma_publish_batch_priority.BatchPriority.test_incomplete_pagination_fails_closed) ... ok
+2026-12-05T12:58:11.8634049Z test_known_batch_hold_clears_after_pr_closure (test_oma_publish_batch_priority.BatchPriority.test_known_batch_hold_clears_after_pr_closure) ... ok
+2026-12-05T12:58:11.8662768Z test_late_competitor_after_fork_push_prevents_pr (test_oma_publish_batch_priority.BatchPriority.test_late_competitor_after_fork_push_prevents_pr) ... ok
+2026-12-05T12:58:11.8846120Z test_legacy_missing_prerequisite_verdict_does_not_delay_a_landed_parent (test_oma_publish_batch_priority.BatchPriority.test_legacy_missing_prerequisite_verdict_does_not_delay_a_landed_parent) ... ok
+2026-12-05T12:58:11.8873593Z test_live_receipt_keeps_proof_out_of_the_pr_queue (test_oma_publish_batch_priority.BatchPriority.test_live_receipt_keeps_proof_out_of_the_pr_queue) ... ok
+2026-12-05T12:58:11.8888414Z test_live_receipt_priority_includes_another_session_on_this_account (test_oma_publish_batch_priority.BatchPriority.test_live_receipt_priority_includes_another_session_on_this_account) ... ok
+2026-12-05T12:58:11.8918748Z test_live_submission_uses_the_signed_route (test_oma_publish_batch_priority.BatchPriority.test_live_submission_uses_the_signed_route) ... ok
+2026-12-05T12:58:11.8948256Z test_metadata_snapshot_reconciles_current_proofs_and_changed_inputs (test_oma_publish_batch_priority.BatchPriority.test_metadata_snapshot_reconciles_current_proofs_and_changed_inputs) ... ok
+2026-12-05T12:58:11.8963414Z test_missing_reduction_waits_for_canonical_or_a_staged_prerequisite (test_oma_publish_batch_priority.BatchPriority.test_missing_reduction_waits_for_canonical_or_a_staged_prerequisite) ... ok
+2026-12-05T12:58:11.8976454Z test_opaque_titles_both_batches_and_cache (test_oma_publish_batch_priority.BatchPriority.test_opaque_titles_both_batches_and_cache) ... ok
+2026-12-05T12:58:11.8992070Z test_other_batch_by_same_owner_still_reserves_the_path (test_oma_publish_batch_priority.BatchPriority.test_other_batch_by_same_owner_still_reserves_the_path) ... ok
+2026-12-05T12:58:11.9537098Z test_prepared_batch_starts_ready (test_oma_publish_batch_priority.BatchPriority.test_prepared_batch_starts_ready) ... ok
+2026-12-05T12:58:11.9570718Z test_rechecked_candidates_from_conflicting_starter_exclude_both_paths (test_oma_publish_batch_priority.BatchPriority.test_rechecked_candidates_from_conflicting_starter_exclude_both_paths) ... ok
+2026-12-05T12:58:11.9624791Z test_stale_checker_waits_even_when_live_handoff_has_no_earlier_filing (test_oma_publish_batch_priority.BatchPriority.test_stale_checker_waits_even_when_live_handoff_has_no_earlier_filing) ... ok
+2026-12-05T12:58:11.9655003Z test_submission_gate_even_when_earliest_is_empty (test_oma_publish_batch_priority.BatchPriority.test_submission_gate_even_when_earliest_is_empty) ... ok
+2026-12-05T12:58:11.9665540Z test_unavailable_current_proof_tree_does_not_look_like_an_empty_tree (test_oma_publish_batch_priority.BatchPriority.test_unavailable_current_proof_tree_does_not_look_like_an_empty_tree) ... ok
+2026-12-05T12:58:11.9781000Z test_a_checker_failure_or_late_competitor_prevents_signing (test_oma_publish_dependency_recovery.DependencyRecovery.test_a_checker_failure_or_late_competitor_prevents_signing) ... ok
+2026-12-05T12:58:11.9852508Z test_a_newer_attempt_or_an_active_path_prevents_another_check_and_send (test_oma_publish_dependency_recovery.DependencyRecovery.test_a_newer_attempt_or_an_active_path_prevents_another_check_and_send) ... ok
+2026-12-05T12:58:11.9863211Z test_child_waits_for_the_exact_parent_and_current_trusted_inputs (test_oma_publish_dependency_recovery.DependencyRecovery.test_child_waits_for_the_exact_parent_and_current_trusted_inputs) ... ok
+2026-12-05T12:58:11.9962218Z test_covered_recovery_is_held_at_each_canonical_refresh_without_spending_a_retry (test_oma_publish_dependency_recovery.DependencyRecovery.test_covered_recovery_is_held_at_each_canonical_refresh_without_spending_a_retry) ... ok
+2026-12-05T12:58:11.9974959Z test_covering_proofs_follow_complete_hypothesis_components_only (test_oma_publish_dependency_recovery.DependencyRecovery.test_covering_proofs_follow_complete_hypothesis_components_only) ... ok
+2026-12-05T12:58:12.0018269Z test_each_green14_case_covers_only_its_own_archived_subtree (test_oma_publish_dependency_recovery.DependencyRecovery.test_each_green14_case_covers_only_its_own_archived_subtree) ... ok
+2026-12-05T12:58:12.0038351Z test_intake_error_without_a_receipt_does_not_spend_the_retry (test_oma_publish_dependency_recovery.DependencyRecovery.test_intake_error_without_a_receipt_does_not_spend_the_retry) ... ok
+2026-12-05T12:58:12.0149101Z test_mixed_batches_recheck_only_unprotected_bytes_and_preserve_open_prs (test_oma_publish_dependency_recovery.DependencyRecovery.test_mixed_batches_recheck_only_unprotected_bytes_and_preserve_open_prs) ... ok
+2026-12-05T12:58:12.0162534Z test_only_the_bound_terminal_receipt_qualifies (test_oma_publish_dependency_recovery.DependencyRecovery.test_only_the_bound_terminal_receipt_qualifies) ... ok
+2026-12-05T12:58:12.0245079Z test_original_batch_and_sibling_never_enter_the_unsigned_queue (test_oma_publish_dependency_recovery.DependencyRecovery.test_original_batch_and_sibling_never_enter_the_unsigned_queue) ... ok
+2026-12-05T12:58:12.0469111Z test_publish_restart_consumes_either_new_receipt_or_confirmed_duplicate (test_oma_publish_dependency_recovery.DependencyRecovery.test_publish_restart_consumes_either_new_receipt_or_confirmed_duplicate) ... ok
+2026-12-05T12:58:12.0505558Z test_restart_remembers_the_sender_of_each_matching_blob (test_oma_publish_dependency_recovery.DependencyRecovery.test_restart_remembers_the_sender_of_each_matching_blob) ... ok
+2026-12-05T12:58:12.6906271Z test_reviewed_manifest_loads_all_exact_archived_sources_and_verdicts (test_oma_publish_dependency_recovery.DependencyRecovery.test_reviewed_manifest_loads_all_exact_archived_sources_and_verdicts) ... ok
+2026-12-05T12:58:12.6950447Z test_signed_wave_checks_the_child_then_refreshes_canonical_inputs (test_oma_publish_dependency_recovery.DependencyRecovery.test_signed_wave_checks_the_child_then_refreshes_canonical_inputs) ... ok
+2026-12-05T12:58:12.7014973Z test_unavailable_original_receipt_does_not_block_unrelated_ready_work (test_oma_publish_dependency_recovery.DependencyRecovery.test_unavailable_original_receipt_does_not_block_unrelated_ready_work) ... ok
+2026-12-05T12:58:12.7035158Z test_veto_after_signing_leaves_no_post_or_send_journal (test_oma_publish_dependency_recovery.DependencyRecovery.test_veto_after_signing_leaves_no_post_or_send_journal) ... ok
+2026-12-05T12:58:12.8220052Z test_missing_inherited_blobs_do_not_stop_the_checked_batch (test_oma_publish_materialization.MaterializePartialClone.test_missing_inherited_blobs_do_not_stop_the_checked_batch) ... ok
+2026-12-05T12:58:12.8238301Z test_different_cached_head_on_same_branch_is_preserved (test_oma_publish_starter_retirement.StarterRetirementTests.test_different_cached_head_on_same_branch_is_preserved) ... ok
+2026-12-05T12:58:13.0621491Z test_retirement_precedes_submission_and_recheck_and_preserves_handoffs (test_oma_publish_starter_retirement.StarterRetirementTests.test_retirement_precedes_submission_and_recheck_and_preserves_handoffs) ... ok
+2026-12-05T12:58:13.0637456Z test_v1_preserves_both_starters (test_oma_publish_starter_retirement.StarterRetirementTests.test_v1_preserves_both_starters) ... ok
+2026-12-05T12:58:13.0649204Z test_v2_manifest_has_no_active_legacy_key (test_oma_publish_starter_retirement.StarterRetirementTests.test_v2_manifest_has_no_active_legacy_key) ... ok
+2026-12-05T12:58:13.0679427Z test_ancestor_occupancy_and_all_author_priority_guard_the_group (test_oma_publish_verified_fork.VerifiedForkTests.test_ancestor_occupancy_and_all_author_priority_guard_the_group) ... ok
+2026-12-05T12:58:13.0697658Z test_first_read_failure_reserves_the_entire_group (test_oma_publish_verified_fork.VerifiedForkTests.test_first_read_failure_reserves_the_entire_group) ... ok
+2026-12-05T12:58:13.0849977Z test_immutable_packet_enrolls_every_file_once_and_preserves_attribution (test_oma_publish_verified_fork.VerifiedForkTests.test_immutable_packet_enrolls_every_file_once_and_preserves_attribution) ... ok
+2026-12-05T12:58:13.0873815Z test_incomplete_diff_or_unaccepted_receipt_suspends_the_whole_release (test_oma_publish_verified_fork.VerifiedForkTests.test_incomplete_diff_or_unaccepted_receipt_suspends_the_whole_release) ... ok
+2026-12-05T12:58:13.0899450Z test_released_fork_fetch_limits_depth_only_in_the_signed_checkout (test_oma_publish_verified_fork.VerifiedForkTests.test_released_fork_fetch_limits_depth_only_in_the_signed_checkout) ... ok
+2026-12-05T12:58:13.0925637Z test_signed_sender_rechecks_after_signing_and_never_emits_a_subset (test_oma_publish_verified_fork.VerifiedForkTests.test_signed_sender_rechecks_after_signing_and_never_emits_a_subset) ... ok
+2026-12-05T12:58:13.0944006Z test_withdrawn_or_reclaimed_release_is_held (test_oma_publish_verified_fork.VerifiedForkTests.test_withdrawn_or_reclaimed_release_is_held) ... ok
+2026-12-05T12:58:13.0952053Z test_canonical_worker_names (test_oma_publish_worker_handoffs.WorkerHandoffs.test_canonical_worker_names) ... ok
+2026-12-05T12:58:13.0975771Z test_checked_high_numbered_worker_reaches_intake_only_with_handoff (test_oma_publish_worker_handoffs.WorkerHandoffs.test_checked_high_numbered_worker_reaches_intake_only_with_handoff) ... ok
+2026-12-05T12:58:13.0981490Z 
+2026-12-05T12:58:13.0984347Z ----------------------------------------------------------------------
+2026-12-05T12:58:13.0988052Z Ran 78 tests in 1.339s
+2026-12-05T12:58:13.0991054Z 
+2026-12-05T12:58:13.0994081Z OK
+2026-12-05T12:58:13.1487522Z Post job cleanup.
+2026-12-05T12:58:13.2630789Z [command]/usr/bin/git version
+2026-12-05T12:58:13.2849349Z git version 2.56.1
+2026-12-05T12:58:13.2909393Z Temporarily overriding HOME='/home/runner/work/_temp/232048ab-bb9c-4f47-9fd9-7777e5727d27' before making global git config changes
+2026-12-05T12:58:13.2915546Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T12:58:13.2927292Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T12:58:13.2974884Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T12:58:13.3018392Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T12:58:13.3228523Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T12:58:13.3269975Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T12:58:13.3474351Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T12:58:13.3506547Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T12:58:13.4003611Z Cleaning up orphan processes
+2026-12-05T12:58:13.4136197Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
