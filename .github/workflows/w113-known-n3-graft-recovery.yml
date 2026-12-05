@@ -1,0 +1,68 @@
+name: W113 recover three verified N3 grafts
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: ['research/math-fleet/workers/w113/search/recover_known_n3_grafts.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: w113-three-known-n3-grafts
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      WORKER: research/math-fleet/workers/w113
+      ROOT_REF: research/math-fleet/w113
+      FROZEN: 4310b16085d3bf24f42a7070b99a09ca88f50c7b
+      CONTROL: d39c5dd8e373489e6b38a818a2fb452cfc035fb7
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct three measured cones from the frozen Git objects
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "$FROZEN" "$CONTROL"
+          python -m pip install --quiet numpy scipy
+          python "$WORKER/search/recover_known_n3_grafts.py" "$RUNNER_TEMP/n3-grafts"
+      - name: Verify untouched original nodes and newly covered descendants
+        run: |
+          set -euo pipefail
+          git show "$CONTROL:$WORKER/search/endpoint-cone-results/C00/node3.json.xz" > "$RUNNER_TEMP/source.json.xz"
+          python -S "$WORKER/search/apply_n3_grafts.py" --source "$RUNNER_TEMP/source.json.xz" --registry "$RUNNER_TEMP/n3-grafts/n3-graft-registry.json" --output "$RUNNER_TEMP/augmented.json.xz" --receipt "$RUNNER_TEMP/n3-grafts/n3-graft-control.json"
+          python -c 'import json,os,pathlib; c=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"n3-grafts/n3-graft-control.json").read_text()); assert c["covered_open_descendants"]>=3 and c["source_open"]-c["output_open"]==c["covered_open_descendants"]'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: known-original-N3-grafts
+          path: ${{ runner.temp }}/n3-grafts
+          retention-days: 30
+      - name: Register only if an equivalent prefix registry has not already landed
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          target="$WORKER/search/n3-graft-bundles"
+          for attempt in $(seq 1 12); do
+            git fetch --no-tags --depth=1 origin "refs/heads/$ROOT_REF"
+            git checkout --quiet --detach FETCH_HEAD
+            if test -f "$target/n3-graft-registry.json"; then
+              python - "$target" <<'PY'
+          import hashlib,json,pathlib,sys
+          target=pathlib.Path(sys.argv[1]);m=json.loads((target/"n3-graft-registry.json").read_bytes())
+          prefixes={p for b in m["bundles"] for p in b["members"]}
+          assert {"110111011100011","110111011100010","110111010001111"}<=prefixes
+          assert all(hashlib.sha256((target/b["path"]).read_bytes()).hexdigest()==b["sha256"] for b in m["bundles"])
+          PY
+              exit 0
+            fi
+            mkdir -p "$target"
+            cp "$RUNNER_TEMP"/n3-grafts/* "$target"
+            git add "$target"
+            git commit -m 'W113 register three independently recovered original N3 grafts'
+            if git push origin "HEAD:refs/heads/$ROOT_REF"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
