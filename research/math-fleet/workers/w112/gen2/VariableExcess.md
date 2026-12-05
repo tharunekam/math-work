@@ -2,11 +2,11 @@
 
 Let \(k=m-n\), and let \(t\ge3\). If
 \[
-k\ \ge\ \binom{2t}{t}+2t+3,
+k\ \ge\ \max\!\left\{3t+5,\binom{t}{\lfloor t/2\rfloor}+2t+3\right\},
 \]
-then any family of at most \(k+t\) unused \(n\)-ridges covering all bad \((n+1)\)-sets suffices for integral-acyclic completion under the W112 complete-lower-skeleton reduction of MO-364725. For instance \(t=3\) is permitted for every \(k\ge29\). For \(t=2\) the [stronger bound in all codimensions](TwoExtraMarks.md) is already available. This mathematical result leaves the unrestricted problem open.
+then any family of at most \(k+t\) unused \(n\)-ridges covering all bad \((n+1)\)-sets suffices for integral-acyclic completion under the W112 complete-lower-skeleton reduction of MO-364725. For instance \(t=3\) is permitted for every \(k\ge14\). For \(t=2\) the [stronger bound in all codimensions](TwoExtraMarks.md) is already available. This mathematical result leaves the unrestricted problem open.
 
-The argument extends the shared W112 one-facet cochain restriction criterion, the earlier sparse-column completion criterion, and the \(t=1,2\) nerve arguments. Its new ingredient is a bound on the number of vertices supporting a nonzero class inside a suitable full link. We use reduced, integral simplicial homology and cohomology throughout, with ambient label sets retained even when some labels are not vertices. Naturalities used below come from the signed complement description of [combinatorial Alexander duality](https://arxiv.org/abs/0710.1172) and the nerve theorem for covers by simplices.
+The carrier, relative duality, and prism argument received independent W112 review. The argument extends the shared W112 one-facet cochain restriction criterion, the earlier sparse-column completion criterion, and the \(t=1,2\) nerve arguments. Its new ingredient is a bound on the number of vertices supporting a nonzero class inside a suitable full link. We use reduced, integral simplicial homology and cohomology throughout, with ambient label sets retained even when some labels are not vertices. Naturalities used below come from the signed complement description of [combinatorial Alexander duality](https://arxiv.org/abs/0710.1172) and the nerve theorem for covers by simplices.
 
 ## The physical statement and induction
 
@@ -71,11 +71,17 @@ There are \(b=s-r-L\ge k-t\) labels outside \(T\cup C\). The complex \((\operato
 
 Each exterior index \(v\) has a distinct witness \(W_v=\{v\}\cup P_v\), \(P_v\subseteq T\cup C\), which is a minimal nonface of \(D\). Otherwise \(v\) would cone the chosen cycle in \(\operatorname{link}_T D\). More precisely, take a cycle simplex \(\sigma\) or the empty face for which \(T\cup\{v\}\cup\sigma\) is forbidden, and select a minimal forbidden subset; it must contain \(v\) since \(T\cup\sigma\) is a face. This selects at least \(b+L-(t-r)=s-t=k\) distinct minimal nonfaces including the core lifts. Each exterior index belongs to just its own selected witness and therefore omits at least \(k-1\) selected faces. It can omit at most one other minimal nonface.
 
-Any two additional minimal nonfaces together contain all \(b\) exterior labels. Since the bound on \(k\) implies \(b>2(t+2)\) for \(t\ge3\), at most one additional minimal nonface has size at most \(t+2\). Remove its exterior labels from consideration if it exists. More than \(\binom{2t}{t}\) exterior indices remain, since
+Any two additional minimal nonfaces together contain all \(b\) exterior labels. Since \(k\ge3t+5\) gives \(b\ge k-t>2(t+2)\), at most one additional minimal nonface has size at most \(t+2\). Call all exterior indices outside this extra face clean; if there is no such face, all are clean.
+
+The clean obstruction types are subsets of one set of size at most \(t\). To see this let \(Z\) be the simplicial support of the small nonzero cycle in \(\operatorname{link}_T D\), including its subfaces, of dimension \(d=t-r-1\). Suppose each maximal face can be extended in this link by some clean exterior vertex. The same holds for every nonempty face \(\sigma\) of \(Z\); choose such an extension \(v_\sigma\). On the barycentric subdivision of \(Z\), the usual simplicial approximation to the original map takes each vertex \(\sigma\) to an old vertex \(p(\sigma)\in\sigma\). The map sending this vertex instead to \(v_\sigma\) has the same induced map on degree-\(d\) homology. In the usual prism triangulation for a flag \(\sigma_0\subsetneq\cdots\subsetneq\sigma_h\), the mixed simplex has old entries \(p(\sigma_0),\ldots,p(\sigma_j)\) and clean entries \(v_{\sigma_j},\ldots,v_{\sigma_h}\). All old entries lie in \(\sigma_j\), and each clean entry was chosen to extend a face \(\sigma_l\supseteq\sigma_j\). A forbidden subset of this mixed simplex together with \(T\) would have to meet a clean entry. Its size is at most \(r+h+2\le t+1\), so it could only be that entry's own selected \(W\). But that would forbid the chosen extension of \(\sigma_l\). This gives the prism in the full link, including the case \(d=0\).
+
+The resulting exterior cycle bounds by coning to one fixed assigned clean exterior vertex. Each simplex needed in this cone, together with \(T\), still has at most \(t+1\) vertices. Any used exterior was individually compatible with \(T\), so its own obstruction requires an old core vertex outside \(T\). No other minimal nonface of the required size can obstruct the cone. This argument needs only the indicated truncated skeleton of the exterior vertex set. As the original class was nonzero, there must instead be a face \(\sigma\) which is blocked by every clean exterior. Its failure to extend by \(v\) forces \(P_v\subseteq T\cup\sigma\), of size at most \(r+d+1=t\).
+
+There are more than \(\binom{t}{\lfloor t/2\rfloor}\) clean indices, since
 \[
-b-(t+2)\ge k-2t-2>\binom{2t}{t}.
+b-(t+2)\ge k-2t-2>\binom{t}{\lfloor t/2\rfloor}.
 \]
-Their obstruction types \(P_v\) lie in the Boolean lattice on \(r+L\le2t\) elements. By Sperner's theorem there exist distinct clean \(i,j\) with \(P_i\subseteq P_j\), with equality allowed.
+Applying Sperner's theorem to the Boolean lattice on \(T\cup\sigma\) gives distinct clean \(i,j\) with \(P_i\subseteq P_j\), with equality allowed.
 
 In \(\operatorname{link}_iD\) adjoining \(j\) to any face \(\sigma\) of dimension at most \(t-1\) stays in the link. Otherwise a minimal nonface inside \(\{i,j\}\cup\sigma\) must contain \(j\); it has size at most \(t+2\), so must be \(W_j\). But then \(P_i\subseteq P_j\subseteq\sigma\), and \(W_i\) already forbids \(\{i\}\cup\sigma\), a contradiction. This includes the empty face. The cone on the oriented simplices in any integral \((t-1)\)-cycle is consequently a filling and \(\widetilde H_{t-1}(\operatorname{link}_iD)=0\). The one-facet induction proves \(P(t)\) and the stated completion bound.
 
