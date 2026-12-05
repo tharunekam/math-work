@@ -21,7 +21,7 @@ while(stack.length){const [st,par,native]=stack.pop(),[bit,at,idx,next]=r.positi
 const head="import MathFleet.W114.CompactPrices\nimport MathFleet.W114.DegreeCutoff\n\n"+
 "namespace MathFleet.W114.ProposalBench\nopen MathFleet.W114.ZeroThree MathFleet.W114.Stream47\n\n"+
 "structure ActualRow where\n  b : ℕ\n  z : ℕ\n  H : ℕ\n  scale : ℕ\n  degree : ℕ\n  mode : ℕ\n  price : Bool\n  xs : List ℕ\n  costs : List ℕ\n\n"+
-"def inputs : Array ActualRow := #[\n";
+"set_option maxRecDepth 32768 in\nset_option maxHeartbeats 4000000 in\ndef inputs : List ActualRow := [\n";
 const tail="]\n\ndef check (classify : ℕ → Bool) (leap : Bool) (r : ActualRow) : Bool :=\n  (!r.price || recoverPricesUsing classify leap r.xs r.z r.H r.scale r.mode == r.costs) &&\n  (r.degree==0 || cutoffAfterUsing classify leap r.b 0 r.H r.degree r.xs == r.z)\n\ndef audit (classify : ℕ → Bool) (leap : Bool) : Bool := inputs.all (check classify leap)\n\nend MathFleet.W114.ProposalBench\n";
 fs.writeFileSync(output,head+cases.join(",\n")+tail);
 console.log(JSON.stringify({zero_nonterminals:zero,cases:cases.length,price_calls:activePrice,degree_calls:activeDegree,seed:131,stride:263}));
