@@ -1,0 +1,51 @@
+name: W47 Fibonacci prime-cover criterion
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-a154258-prime-cover.yml
+      - research/math-fleet/workers/w47/runs/a154258/compact-cover/**
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and fetch required mathlib modules
+        working-directory: formal
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib[^ ]*)$/\2/p' "$packet"/compact-cover/*.lean "$packet"/periods/PeriodicHoles.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+      - name: Check each lemma file and its axiom report
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          echo '#### Pinned Lean checker output' >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "source=$GITHUB_SHA"
+            echo 'command=lake env bash "$packet/compact-cover/run-pinned.sh" "$packet"'
+            lake env lean --version
+            code=0
+            lake env bash "$packet/compact-cover/run-pinned.sh" "$packet" || code=$?
+            echo "checker_exit=$code"
+            exit "$code"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
