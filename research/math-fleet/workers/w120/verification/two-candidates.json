@@ -1,0 +1,58 @@
+{
+  "worker": "w120",
+  "problem": "oeis-a093811.R2.H3.R1.H1",
+  "as_of": "2026-12-05T08:00:00Z",
+  "status": "CHECKING_FULL_CANDIDATES",
+  "upstream_pr": null,
+  "full_candidates": [
+    {
+      "method": "Prime factorizations and explicit finite interval comparisons",
+      "commit": "97ef13144b7d1863bc9905c45ab0f4cb76a90c03",
+      "file": "research/math-fleet/workers/w120/proofs/oeis-a093811.R2.H3.R1.H1.lean",
+      "sha256": "a94058b4ee9916d72c990d80746bc1f930fc71519bcc08ca890cf21d9f1dd22e",
+      "checker": "https://github.com/tharunekam/math-work/actions/runs/47495346072",
+      "official_verdict": null
+    },
+    {
+      "method": "Packed base-2^40 generating function, Dirichlet hyperbola split at 316, threshold mask for all 99,997 predecessors",
+      "commit": "5ad345cab575c779f4c4a84421f3f2ea5d26c90b",
+      "file": "research/math-fleet/workers/w120/packed/proofs/oeis-a093811.R2.H3.R1.H1.lean",
+      "git_blob": "77db20a8ae83b1750aabfcd65cfae753d8f24ae8",
+      "sha256": "35077f04307cde26d4fbb037d5843c8e4700616f193a983d41f570d9f5f81047",
+      "checker": "https://github.com/tharunekam/math-work/actions/runs/47496845227",
+      "official_verdict": null
+    }
+  ],
+  "verified_components": {
+    "bounded_primality": {
+      "source_commit": "b987fbe05c08db83e4d203ed315096c3cc580e4d",
+      "source_sha256": "25ace15f1781d889833a38e325d0981ac39169c05e3d2aa67d4eba2f113fab9c",
+      "command": "lake env lean -DwarningAsError=true PrimeFlag.lean",
+      "return_code": 0,
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47495746379/job/145598340762",
+      "artifact": "https://github.com/tharunekam/math-work/actions/runs/47495746379/artifacts/15921989650",
+      "artifact_sha256": "7b0b641a1678c494c7a09d3de72d095a2a0668d87ab85000603abdea9d6122bd",
+      "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "packed_lanes": {
+      "source": "https://github.com/tharunekam/math-work/blob/e6cc8b7811923e82cdb13d487dd5daf6497c1388/research/math-fleet/workers/w120/lemmas/LaneArithmetic.lean",
+      "return_code": 0,
+      "theorems": [
+        "lanePack_add",
+        "lanePack_smul",
+        "lanePack_testBit",
+        "allBelow_fromMask"
+      ]
+    },
+    "numerical_checks": {
+      "sieve_and_divisor_pairs": "fe0a3c53c80a4d7f0906133d1a740a2fd7fc5a32",
+      "third_method": "ded26e450dbec00dd34c7bd57802031977adef3f",
+      "third_method_blocks": 632,
+      "identical_positive_score_array_sha256": "c9b41906581f543f707b182f08b7621381a9788e22456a50b3c1df1d4d4c6d9d",
+      "peak": 78735,
+      "prior_max": 72038
+    }
+  }
+}
