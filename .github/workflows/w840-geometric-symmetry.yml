@@ -1,0 +1,138 @@
+name: W840 checked theorem and ordered-coloring symmetries
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths:
+      - 'research/math-fleet/workers/w840/corollaries/**'
+      - '.github/workflows/w840-geometric-symmetry.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w840-symmetry-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    name: Verify the registered composition, its stronger case and the symmetry laws
+    runs-on: ubuntu-22.04
+    timeout-minutes: 195
+    env:
+      CANONICAL: aea43bd210544914c18d683be6f5a83ca2930849
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Check out the exact submitted source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w840/packet/
+            /research/math-fleet/workers/w840/corollaries/
+      - name: Obtain the canonical checker, catalogue and exact seven ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107*.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the original source blobs and stage the generalized result
+        run: |
+          set -euo pipefail
+          mkdir -p result stage
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          packet="evidence/research/math-fleet/workers/w840"
+          python3 -I "$packet/corollaries/aggregate_cases.py" stage canonical "$packet" stage result
+          cp "$packet/corollaries/aggregate_cases.py" stage/
+          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > result/package-pins.tsv
+          printf '%s\n' "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" > result/revisions.txt
+          cat stage/Complete.lean
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Build the pinned Formal Conjectures imports
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          mkdir -p formal/OMAReductions
+          cp stage/OMAReductions/R_Erdos107_erdos_107_R1.lean formal/OMAReductions/
+          if ! grep -Eq '^name[[:space:]]*=[[:space:]]*"OMAReductions"' formal/lakefile.toml; then
+            printf '\n[[lean_lib]]\nname = "OMAReductions"\n' >> formal/lakefile.toml
+          fi
+          (cd formal && lake build OMAReductions.R_Erdos107_erdos_107_R1) > result/import-build.log 2>&1
+          if ! (cd formal && lake env printenv LEAN_PATH) > result/lean-path.txt; then exit 1; fi
+      - name: Compile both cases and audit all transport and composition theorems offline
+        run: |
+          set -euo pipefail
+          toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
+          lean_path=$(cat result/lean-path.txt)
+          base="$RUNNER_TEMP/w840-symmetries-fs"
+          out="$RUNNER_TEMP/w840-symmetries-out"
+          mkdir -p "$base"/{usr,etc,tmp,src,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w840-symmetries:local >/dev/null
+          rc=0
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --pids-limit 512 --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/formal:$PWD/formal:ro" \
+            -v "$PWD/stage:/src:ro" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e LEAN_PATH="/out:$lean_path" \
+            -w "$PWD/formal" w840-symmetries:local \
+            /usr/bin/python3 -I /src/aggregate_cases.py check /src /out "$toolchain/bin/lean" > result/compile-console.log 2>&1 || rc=$?
+          find "$out" -maxdepth 1 \( -name '*.log' -o -name '*.json' \) -exec cp {} result/ \;
+          printf '%s\n' "$rc" > result/compiler.exit
+          cat result/compile-console.log
+          test "$rc" = 0
+          jq -e '.all_accepted and (.modules | length == 12) and ([.modules[].accepted]|all)' result/integrated-receipt.json
+          cp stage/Complete.lean stage/OrderedTripleSymmetry.lean result/
+          sha256sum "$out/Complete.olean" > result/final-olean.sha256
+      - name: Bind final logs to this Action run
+        if: always()
+        run: |
+          mkdir -p result
+          printf '%s\n' "${{ job.status }}" > result/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
+          (cd result && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Archive the exact checker outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w840-order-color-symmetries-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
