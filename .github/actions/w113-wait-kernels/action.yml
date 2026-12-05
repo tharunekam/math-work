@@ -1,0 +1,57 @@
+name: Wait for pinned W113 kernels
+description: Verify native Actions conclusions for the exact regional proof commits
+inputs:
+  family:
+    description: Source proof family, either c04 or pair
+    required: true
+outputs:
+  ready:
+    description: All required proof runs concluded successfully
+    value: ${{ steps.check.outputs.ready }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        FAMILY: ${{ inputs.family }}
+      run: |
+        set -euo pipefail
+        test "$GITHUB_REPOSITORY" = tharunekam/math-work
+        test "$GITHUB_REF" = refs/heads/research/math-fleet/w113
+        base=research/math-fleet/workers/w113/bridge/kernel
+        case "$FAMILY" in
+          c04) jq -er '[.run_id,.source_commit] | @tsv' "$base/export-c04.json" ;;
+          pair) jq -er '.negative,.fourth | [.run,.commit] | @tsv' "$base/pair-c00-request.json" ;;
+          *) exit 2 ;;
+        esac > "$RUNNER_TEMP/w113-required-kernels.tsv"
+        n=$(wc -l < "$RUNNER_TEMP/w113-required-kernels.tsv")
+        test "$n" -ge 1
+        last=''
+        while (( SECONDS < 14400 )); do
+          good=0
+          state=''
+          while IFS=$'\t' read -r id expected; do
+            [[ "$id" =~ ^[1-9][0-9]*$ ]]
+            [[ "$expected" =~ ^[0-9a-f]{40}$ ]]
+            if ! gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" > "$RUNNER_TEMP/w113-kernel.json"; then
+              state="$state $id:temporary-read-failure"
+              continue
+            fi
+            jq -e --argjson id "$id" --arg sha "$expected" '.id==$id and .head_sha==$sha and .head_branch=="research/math-fleet/w113" and .head_repository.full_name=="tharunekam/math-work" and .path==".github/workflows/w113-modular-kernel.yml"' "$RUNNER_TEMP/w113-kernel.json" > /dev/null
+            status=$(jq -r .status "$RUNNER_TEMP/w113-kernel.json")
+            conclusion=$(jq -r '.conclusion // "pending"' "$RUNNER_TEMP/w113-kernel.json")
+            state="$state $id:$status:$conclusion"
+            if [[ "$status" = completed ]]; then
+              if [[ "$conclusion" != success ]]; then
+                echo "Required regional kernel $id concluded $conclusion"
+                exit 1
+              fi
+              good=$((good+1))
+            fi
+          done < "$RUNNER_TEMP/w113-required-kernels.tsv"
+          if [[ "$state" != "$last" ]]; then echo "$state"; last=$state; fi
+          if (( good == n )); then echo 'ready=true' >> "$GITHUB_OUTPUT"; exit 0; fi
+          sleep 90
+        done
+        echo 'ready=false' >> "$GITHUB_OUTPUT"

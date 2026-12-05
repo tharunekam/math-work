@@ -7,8 +7,16 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: w113-c04-unique-retained-export
+  cancel-in-progress: false
 jobs:
+  required_kernels:
+    uses: ./.github/workflows/w113-await-exact-kernels.yml
+    with:
+      family: c04
   export:
+    needs: required_kernels
     name: Authenticate completed C04 modules and retain their importable objects
     runs-on: ubuntu-24.04
     timeout-minutes: 45

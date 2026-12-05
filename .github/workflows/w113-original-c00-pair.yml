@@ -7,8 +7,16 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: w113-c00-unique-paired-object-check
+  cancel-in-progress: false
 jobs:
+  required_kernels:
+    uses: ./.github/workflows/w113-await-exact-kernels.yml
+    with:
+      family: pair
   combine:
+    needs: required_kernels
     name: Compose the checked seven-weight regions and isolate the strict-heavy remainder
     runs-on: ubuntu-24.04
     timeout-minutes: 75

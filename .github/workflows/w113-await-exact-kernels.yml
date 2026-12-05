@@ -1,0 +1,85 @@
+name: W113 await exact regional kernel conclusions
+on:
+  workflow_call:
+    inputs:
+      family:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  first:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 247
+    outputs:
+      ready: ${{ steps.verify.outputs.ready }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-wait-kernels/
+            /research/math-fleet/workers/w113/bridge/kernel/export-c04.json
+            /research/math-fleet/workers/w113/bridge/kernel/pair-c00-request.json
+      - id: verify
+        uses: ./.github/actions/w113-wait-kernels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          family: ${{ inputs.family }}
+  second:
+    needs: first
+    if: needs.first.outputs.ready == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 247
+    outputs:
+      ready: ${{ steps.verify.outputs.ready }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-wait-kernels/
+            /research/math-fleet/workers/w113/bridge/kernel/export-c04.json
+            /research/math-fleet/workers/w113/bridge/kernel/pair-c00-request.json
+      - id: verify
+        uses: ./.github/actions/w113-wait-kernels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          family: ${{ inputs.family }}
+  third:
+    needs: second
+    if: needs.second.outputs.ready == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 247
+    outputs:
+      ready: ${{ steps.verify.outputs.ready }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-wait-kernels/
+            /research/math-fleet/workers/w113/bridge/kernel/export-c04.json
+            /research/math-fleet/workers/w113/bridge/kernel/pair-c00-request.json
+      - id: verify
+        uses: ./.github/actions/w113-wait-kernels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          family: ${{ inputs.family }}
+  ready:
+    needs: [first, second, third]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require an authenticated green verdict for every input
+        env:
+          PASSED: ${{ needs.first.outputs.ready == 'true' || needs.second.outputs.ready == 'true' || needs.third.outputs.ready == 'true' }}
+        run: test "$PASSED" = true
