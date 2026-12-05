@@ -98,7 +98,8 @@ theorem difference_variance_exact (a : G → ℝ) (μ offAverage : ℝ)
       (gapWeight a 0-μ)^2 + (v-1)*(offAverage-μ)^2 =
         v/(v-1)*(gapWeight a 0-μ)^2 := by
     rw [hz]
-    field_simp [hv1] <;> ring
+    field_simp [hv1]
+    ring
   rw [centered_sum_energy_eq_gap_energy, sum_split_zero]
   change (gapWeight a 0 - μ)^2 + (∑ h ∈ s, (gapWeight a h - μ)^2) =
     v/(v-1)*(gapWeight a 0 - μ)^2 + ∑ h ∈ s, (gapWeight a h - offAverage)^2
@@ -184,7 +185,7 @@ theorem set_difference_variance (A : Finset G) (size : 1 < Fintype.card G) :
   have hl : (v-1)*offAverage = (∑ x : G, setWeight A x)^2 - gapWeight (setWeight A) 0 := by
     rw [setWeight_total, setWeight_zero_gap]
     change (v-1)*(k*(k-1)/(v-1)) = k^2-k
-    field_simp [hv1] <;> ring
+    field_simp [hv1]
   have he := difference_variance_exact (setWeight A) μ offAverage size hm hl
   rw [setWeight_zero_gap] at he
   exact he
