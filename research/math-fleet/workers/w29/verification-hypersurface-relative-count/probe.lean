@@ -5846,7 +5846,7 @@ theorem sqrt_error_uniform {q C D : ℝ} (hq : 2 ≤ q) (hD : 0 ≤ D) :
     have hm := mul_le_mul_of_nonneg_left (show Real.sqrt q ≤ 2*(q-1) by linarith) hD
     linarith [show (2*D)*(q-1) = D*(2*(q-1)) by ring]
   rw [Real.rpow_neg hq0.le, ← Real.sqrt_eq_rpow, ← div_eq_mul_inv, add_div]
-  exact add_le_add_left hdiv _
+  exact add_le_add le_rfl hdiv
 
 /-- One square-root bound covers every finite residue characteristic and every
 monic polynomial family with the given degree and exceptional-locus bounds.
@@ -5871,8 +5871,8 @@ theorem uniform_monic_incidence_sqrt_error (d : ℕ) (H : ℝ) (hH : 0 ≤ H) :
     exact_mod_cast (Fintype.one_lt_card (α := F))
   have main := monic_hypersurface_relative_error_of_scaled_lines (F := F) P hP B hB L hL
     (fun c a b hg => curve F F n P c a b (good c a b hg).1 (good c a b hg).2)
-  exact main.trans ((add_le_add_left
-    (div_le_div_of_nonneg_right complexity (by linarith : 0 ≤ (Nat.card F : ℝ) - 1)) _).trans
+  exact main.trans ((add_le_add le_rfl
+    (div_le_div_of_nonneg_right complexity (by linarith : 0 ≤ (Nat.card F : ℝ) - 1))).trans
     (sqrt_error_uniform q2 hH))
 
 end ProfiniteDomain.PointBounds
