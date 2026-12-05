@@ -70,7 +70,7 @@ private theorem advance {S : Set ℕ} {last front used x : ℕ}
     have hz : (fresh &&& used) = 0 := clear
     have bit := congrArg (fun m : ℕ => m.testBit (b-a)) hz
     change (fresh &&& used).testBit (b-a) = (0 : ℕ).testBit (b-a) at bit
-    simpa [Nat.testBit_and, hnew, hold] using bit
+    simp [Nat.testBit_and, hnew, hold] at bit
   have old_lower (a b : ℕ) (ha : a ∈ insert x S) (hb : b ∈ insert x S)
       (hab : a < b) : a ∈ S := by
     rcases ha with rfl | ha
@@ -87,7 +87,7 @@ private theorem advance {S : Set ℕ} {last front used x : ℕ}
   · intro a ha
     change (fresh ||| 1).testBit (x-a) = true
     rcases ha with rfl | ha
-    · simp [Nat.testBit_or]
+    · simp
     · simp [Nat.testBit_or, generated a ha]
   · intro a ha b hb hab
     have haS := old_lower a b ha hb hab
@@ -121,7 +121,7 @@ private theorem scan_sound (xs : List ℕ) :
         have hs : {a : ℕ | a ∈ S ∨ a ∈ x :: xs} =
             {a : ℕ | a ∈ insert x S ∨ a ∈ xs} := by
           ext a
-          simp only [Set.mem_setOf_eq, Set.mem_insert_iff, List.mem_cons]
+          simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, List.mem_cons]
           tauto
         rw [hs]
         exact ih _ _ _ _ (advance h inc clear) tail

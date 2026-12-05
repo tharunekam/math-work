@@ -1,5 +1,7 @@
 import FormalConjecturesUtil
 
+/-! Residue conditions for adjoining marks to a Sidon prefix. -/
+
 namespace W96ResidueGluing
 
 /-- A finite prefix supported in `[0,S]` can be joined to a Sidon set in

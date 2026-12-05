@@ -66,4 +66,24 @@ Put $H_i-H_{i-1}\ge0$ new marks in cell $i$. Even in the first half-cell, the po
 
 One may realize every such $P$ as a subsequential profile of the same Sidon set. Take a countable uniformly dense family of nondecreasing polygonal profiles with rational vertices and repeat each member infinitely often. At stage $j$, choose a mesh fine enough that the selected profile varies by at most $1/j$ on each cell, then take $p$ sufficiently large as above. Approximate any specified $P$ by members of the family and take the corresponding increasing subsequence of stages. This universal profile assertion concerns normalized uniform errors. The one-mark window bound above was for a fixed $c$.
 
+## Cost of distinguishing mixed pairs by residues
+
+Suppose one tries to continue across consecutive dyadic ranks using a modulus $M$. Let $P$ be the set of residues used by the old marks, with $p=|P|>0$, and let the $n>0$ new marks lie in an integer interval of diameter $W$. Suppose they occupy $r$ residue classes. Assume that a sum residue has at most $b$ representations as an ordered old–new pair in $P\times Q$, where $Q$ is the set of the $r$ new residues. Counting all such pairs gives $pr\le bM$.
+
+If the new marks are Sidon and their residue classes have populations $n_i$, then
+
+$$
+\sum_i {n_i\choose 2}\le \lfloor W/M\rfloor.
+$$
+
+Each pair in the sum uses a different positive multiple of $M$ of size at most $W$. As $\sum_i n_i^2\ge n^2/r$, this gives
+
+$$
+n-r\le\frac{2rW}{nM}\le\frac{2bW}{np}.
+$$
+
+For example, when there are $n$ old marks in distinct residues, mixed sum residues identify their pair of residue classes uniquely, and $W\le Cn^2\log n$, one needs at least $n-2C\log n$ new residue classes to add $n$ new marks. If the old classes have multiplicity at most $K$, the permitted deficit $n-r$ is at most $2bCK\log n$. A construction concentrating all its new marks in a single class, as in the window proof, therefore cannot iterate such rank doublings at critical width. This bound assumes the stated decoding rule for mixed pairs. Constructions can also use actual integer differences to distinguish pairs with the same residue.
+
+For the inherited 513-mark coefficient-one prefix the last mark is 2,238,756. Horizon ten needs 512 additional marks through 11,534,336. When every old mark has a distinct residue and mixed residue sums decode uniquely, the new interval has diameter at most 9,295,579. The bound gives $512-r\le 2(9{,}295{,}579)/(512\cdot513)<71$, so at least 442 new residue classes are necessary.
+
 The Erdős–Turán formula is classical. All ruler, congruence, and counting estimates used here are given above. The all-scale compatibility required for Erdős 1191$i$ remains open.
