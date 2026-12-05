@@ -1,0 +1,101 @@
+name: Verify the uniform Vega16 region and the sharp-neighborhood inequalities
+on:
+  push:
+    branches: [research/math-fleet/w160]
+    paths:
+      - 'research/math-fleet/workers/w160/vega16/uniform-interpolation/**'
+      - 'research/math-fleet/workers/w160/vega16/capacity-polytope/SharpNeighborhood.lean'
+      - '.github/workflows/w160-uniform-interpolation.yml'
+permissions:
+  contents: read
+jobs:
+  integer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w160/vega16
+          persist-credentials: false
+      - name: Verify mixed energy on the complete vertex-pair table
+        run: |
+          set -euo pipefail
+          python3 research/math-fleet/workers/w160/vega16/uniform-interpolation/verify.py | tee uniform-result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: uniform-vega16-integer-replay
+          path: uniform-result.json
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      PROOFS: research/math-fleet/workers/w160/vega16
+    steps:
+      - name: Read the verified installer and regional sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w160/vega16
+            research/lefttosolve/oeis-a271648/checker
+      - name: Record source provenance
+        run: |
+          set -euo pipefail
+          mkdir result
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s\n' "$GITHUB_SHA" > result/worker.txt
+          sha256sum "evidence/$PROOFS/uniform-interpolation/UniformInterpolation.lean" "evidence/$PROOFS/capacity-polytope/SharpNeighborhood.lean" >result/source.sha256
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install pinned Lean and restore upstream Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F "$LEAN_COMMIT" result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Check the real interpolation and mixture lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          { printf 'import Mathlib\n'
+            awk '$1 != "import"' "evidence/$PROOFS/uniform-interpolation/UniformInterpolation.lean" "evidence/$PROOFS/capacity-polytope/SharpNeighborhood.lean"
+            printf '\n#print axioms W160UniformInterpolation.interpolate_interval\n#print axioms W160UniformInterpolation.convex_pair_bound\n#print axioms W160SharpNeighborhood.interpolate_all_directions\n'
+          } > formal/Interpolation.lean
+          printf 'lake env lean Interpolation.lean\n' >result/command.txt
+          rc=0
+          (cd formal && lake env lean Interpolation.lean) >result/lean.stdout 2>result/lean.stderr || rc=$?
+          printf '%s\n' "$rc" >result/lean.exit
+          cat result/lean.stdout result/lean.stderr
+          test "$rc" -eq 0
+          for lemma in W160UniformInterpolation.interpolate_interval W160UniformInterpolation.convex_pair_bound W160SharpNeighborhood.interpolate_all_directions; do
+            grep -F "'$lemma' depends on axioms:" result/lean.stdout
+          done
+          if grep -Ei 'sorryAx|declaration uses .sorry.|error:' result/lean.stdout result/lean.stderr; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vega16-real-interpolation-kernel
+          path: |
+            result
+            formal/Interpolation.lean
