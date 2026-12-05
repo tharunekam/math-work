@@ -233,4 +233,5 @@ int main(int argc,char**argv){
  Search s(side,k,ord,std::stoull(argv[4]));Tile first{k,0,0,k+1,k};s.place(first,1);s.fixed.push_back(first);s.dfs(mask^(M{1}<<(k-1)));
  std::cout<<"status="<<(s.found?"witness":s.partial?"partial":"exhausted")<<"\nnodes="<<s.nodes<<"\nline_cuts="<<s.lineCuts<<"\nmandatory_cuts="<<s.mandatoryCuts<<"\ncorner_cuts="<<s.cornerCuts<<"\n";
  if(s.found)for(auto t:s.proof)std::cout<<"tile "<<t.k<<" "<<t.x<<" "<<t.y<<" "<<t.w<<" "<<t.h<<"\n";
+ return 0;
 }
