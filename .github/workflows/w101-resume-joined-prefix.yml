@@ -1,0 +1,125 @@
+name: W101 recover the million-square catalogue prefix search
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-resume-joined-prefix.yml'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  resume:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5ba50c00f39d59e5dbb01038559dff8757c4c929
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal/indexed_catalogue_cover.cpp
+            /research/math-fleet/workers/w101/packing/n51-diagonal/test_indexed_catalogue_cover.py
+            /research/math-fleet/workers/w101/packing/n51-diagonal/square-inventories-661564.delta
+            /research/math-fleet/workers/w101/packing/n51-diagonal/fresh_square_complements.cpp
+            /research/math-fleet/workers/w101/packing/n51-diagonal/axis_sweep.cpp
+      - name: Recover the exact prior mask stream and partial receipts
+        run: |
+          set -euo pipefail
+          mkdir results previous
+          gh api repos/tharunekam/math-work/actions/artifacts/15948888498/zip > previous.zip
+          printf '%s  %s\n' 3fadb5c8b60e39ebf5cd564655c89a7390e1e447dd071c72002be2462b334418 previous.zip | sha256sum --check
+          unzip -q previous.zip -d previous
+          test -f previous/combined.json
+          gzip -dc previous/combined.delta.gz > combined.delta
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          r=json.loads(Path("previous/combined.json").read_text())
+          print(r)
+          b=Path("combined.delta").read_bytes()
+          assert len(b)==r["bytes"] and hashlib.sha256(b).hexdigest()==r["sha256"] and r["count"]==1047721
+          PY
+          cat previous/prefix-cover.log | tee results/previous-prefixes.txt
+      - name: Preserve the recovered data on the worker branch
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          path=research/math-fleet/workers/w101/packing/n51-diagonal-results/47542798706/joined-catalogue.zip
+          blob=$(git hash-object previous.zip)
+          existing=$(gh api "repos/tharunekam/math-work/contents/$path?ref=research%2Fmath-fleet%2Fw101" --jq .sha 2>/dev/null || true)
+          if [ -n "$existing" ]; then test "$existing" = "$blob"; exit 0; fi
+          python - <<'PY'
+          from pathlib import Path
+          import base64,json
+          r={"message":"mo-314229: preserve 1,047,721 square inventories and replay streams on W101","branch":"research/math-fleet/w101","content":base64.b64encode(Path("previous.zip").read_bytes()).decode()}
+          Path("preserve.json").write_text(json.dumps(r))
+          PY
+          gh api --method PUT "repos/tharunekam/math-work/contents/$path" --input preserve.json --jq '.commit.sha,.content.sha' | tee results/branch-archive.txt
+          test "$(tail -1 results/branch-archive.txt)" = "$blob"
+      - name: Check sparse and dense controls, then resume every remaining prefix
+        run: |
+          set -euo pipefail
+          d=research/math-fleet/workers/w101/packing/n51-diagonal
+          c++ -std=c++20 -O3 -march=native "$d/indexed_catalogue_cover.cpp" -o indexed
+          python "$d/test_indexed_catalogue_cover.py" "$PWD/indexed" | tee results/control.txt
+          ./indexed combined.delta 39 126 12 previous/prefix-cover.log | tee results/new-prefixes.txt
+      - name: Search small complementary inventories across distinct new boards
+        run: |
+          set -euo pipefail
+          d=research/math-fleet/workers/w101/packing/n51-diagonal
+          c++ -std=c++20 -O3 -march=native "$d/fresh_square_complements.cpp" -o near
+          c++ -std=c++20 -O3 -march=native "$d/axis_sweep.cpp" -o axis
+          set +e
+          timeout 260 ./near "$d/square-inventories-661564.delta" combined.delta 39 82 24 > results/candidates.txt
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee results/near-exit.txt
+          test "$rc" = 0 || test "$rc" = 124
+          python - <<'PY'
+          from pathlib import Path
+          import json,subprocess,time
+          rows=[]
+          for line in Path("results/candidates.txt").read_text().splitlines():
+              f=line.split()
+              if len(f)!=7:continue
+              n,m,s,c,a,b,state=f
+              if state=="WITNESS":print("CATALOGUE PREFIX WITNESS",line,flush=True)
+              if int(s)<=250:rows.append((int(c),int(n),int(s),int(m,16),a,b))
+          started=time.monotonic();count=0
+          with Path("results/geometry.jsonl").open("w") as out:
+              for c,n,s,m,a,b in sorted(rows):
+                  if time.monotonic()-started>190:break
+                  ks=[k for k in range(n,0,-1) if m>>(k-1)&1]
+                  assert len(ks)==c and sum(k*(k+1) for k in ks)==s*s
+                  cap=1000000 if c<=20 else 120000
+                  args=f"{s} {c} {cap} "+" ".join(f"{k} {k+1}" for k in ks)+"\n"
+                  try:
+                      res=subprocess.run(["./axis","--compact"],input=args,capture_output=True,text=True,check=True,timeout=4)
+                      t=res.stdout.split();record={"N":n,"mask":hex(m),"anchors":[a,b],"labels":ks,"side":s,"stdout":res.stdout}
+                  except subprocess.TimeoutExpired:
+                      t=[];record={"N":n,"mask":hex(m),"side":s,"limitSeconds":4,"status":"time"}
+                  if t and t[0]=="witness":
+                      xy=list(map(int,t[4:4+2*c]));wh=list(map(int,t[4+2*c:4+4*c]))
+                      grid=bytearray(s*s);tiles=[]
+                      for i,k in enumerate(ks):
+                          x,y=xy[2*i:2*i+2];w,h=wh[2*i:2*i+2]
+                          assert (w,h) in [(k,k+1),(k+1,k)] and x>=0 and y>=0 and x+w<=s and y+h<=s
+                          for yy in range(y,y+h):
+                              q=yy*s+x;assert not any(grid[q:q+w]);grid[q:q+w]=bytes([1])*w
+                          tiles.append([k,x,y,w,h])
+                      assert all(grid)
+                      record["coordinates"]=tiles
+                      print("GEOMETRIC PREFIX WITNESS",json.dumps(record),flush=True)
+                  print(json.dumps(record),file=out,flush=True);count+=1
+                  if t and t[0]=="witness":break
+          print("Small inventory candidates",len(rows),"tested",count,"seconds",time.monotonic()-started,flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-resumed-prefix-1047721
+          path: results
+          retention-days: 30
