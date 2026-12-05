@@ -4,6 +4,9 @@ on:
     branches: [research/math-fleet/w243]
     paths:
       - research/math-fleet/workers/w243/research/single-vertex-16/SingleVertex16.lean
+      - research/math-fleet/workers/w243/research/single-vertex-16/assemble_general.py
+      - research/math-fleet/workers/w243/research/single-vertex-16/Rows.lean.inc
+      - research/math-fleet/workers/w243/research/single-vertex-16/build.cjs
       - .github/workflows/w243-singleton.yml
 concurrency:
   group: w243-singleton
@@ -27,7 +30,8 @@ jobs:
           mkdir result
           src="$PWD/worker/research/math-fleet/workers/w243"
           cd "$src/research/single-vertex-16"
-          python assemble_general.py "$src/proofs/Erdos64.erdos_64.R2.H2.R1.H2.R1.H1.lean" Rows.lean.inc "$RUNNER_TEMP/assembled.lean"
+          sha256sum "$src/proofs/Erdos64.erdos_64.R2.H2.R1.H2.R1.H1.lean" Rows.lean.inc assemble_general.py SingleVertex16.lean > "$GITHUB_WORKSPACE/result/assembly-inputs.sha256"
+          python assemble_general.py "$src/proofs/Erdos64.erdos_64.R2.H2.R1.H2.R1.H1.lean" Rows.lean.inc "$RUNNER_TEMP/assembled.lean" 2>&1 | tee "$GITHUB_WORKSPACE/result/assembly.log"
           cmp SingleVertex16.lean "$RUNNER_TEMP/assembled.lean"
           node build.cjs --read-lean SingleVertex16.lean | tee "$GITHUB_WORKSPACE/result/replay.log"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -61,7 +65,7 @@ jobs:
           assert "4.33.1" in version and "819816b" in version, version
           source = formal/"SingleVertex16.lean"
           digest = hashlib.sha256(source.read_bytes()).hexdigest()
-          assert digest == "1c14b8411a98da165145e40b2621c43a97e4c6be4845aa05eec73eb931f3f4c0"
+          assert digest == "7cdb1f43f8ce2440d65bfd7aa98a48b9a98fd11456c817f6024a6819020429cf"
           theorem = "W243Singleton.degree_three_small_order_has_eight_cycle"
           audit = formal/"SingletonAudit.lean"
           audit.write_text("import SingleVertex16\n\n/-! Audit the finished graph theorem. -/\n#print axioms " + theorem + "\n")
