@@ -1,0 +1,60 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "WordRelabel": {
+      "source_blob": "c8728f5e434124b7f9023c51f680fc6f5ed66502",
+      "source_sha256": "db28b91c4a0d415e57890dad7eb47d26191d39b0afa9018d08a46987590143af",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/WordRelabel.olean",
+        "FleetHelpers/WordRelabel.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 2.446,
+      "user_cpu_s": 0.48527099999999995,
+      "system_cpu_s": 0.18278899999999998,
+      "peak_rss_kib": 782040,
+      "olean_sha256": "5d4bd7ff5e3c3f324f22714b87c9afb92e24bb8517a2cb0d788557cc0d4dc6c9"
+    },
+    "NativeRelabelRow": {
+      "source_blob": "0a6f15b646d79622c99ed8ee0fda56db46900c2f",
+      "source_sha256": "eb5e157a4aa303cd73dcd6dbd02c8ddf40d0887bbeba76921207dc365db3b130",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/NativeRelabelRow.olean",
+        "FleetHelpers/NativeRelabelRow.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.NativeRelabelRow.relabels' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":23},\"fileName\":\"FleetHelpers/NativeRelabelRow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":23},\"severity\":\"information\"}\n",
+      "wall_s": 2.552,
+      "user_cpu_s": 0.773874,
+      "system_cpu_s": 0.215056,
+      "peak_rss_kib": 829716,
+      "olean_sha256": "8b4f875a70a80498ec7840df9ea832c4a3be1cc5e7ef3ba8fbf2a78593ec8ec3"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-NativeRelabelRow.lean"
+    ],
+    "source": "import FleetHelpers.WordRelabel\nimport FleetHelpers.NativeRelabelRow\n#print axioms FleetHelpers.WordRelabel.mem_active\n#print axioms FleetHelpers.WordRelabel.matched_edge\n#print axioms FleetHelpers.WordRelabel.signature_ext\n#print axioms FleetHelpers.WordRelabel.reflects\n#print axioms FleetHelpers.NativeRelabelRow.checked\n#print axioms FleetHelpers.NativeRelabelRow.relabels\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.WordRelabel.mem_active' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordRelabel.matched_edge' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordRelabel.signature_ext' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.WordRelabel.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NativeRelabelRow.checked' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.NativeRelabelRow.relabels' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

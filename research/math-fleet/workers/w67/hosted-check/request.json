@@ -12,16 +12,246 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Disjoint W67 (5,3) witness only: check explicit 100-edge ten-vertex family. Foreground run 47534803723 already checks seven/nine-vertex registration and pair cover; no duplicate check of those modules or tetrahedron cases.",
+  "purpose": "Check all sixteen matched masks via arbitrary bijective vertex numberings, double counting, and third-vertex incidence injection through to the original hypergraph bound. The stated finite historical catalogue hypotheses remain explicit.",
   "helpers": [
     {
-      "module": "FleetHelpers.TenFiveWitness",
-      "git_blob": "eb9b6c248183cdcd5ce561f8e937897831a27c91",
+      "module": "FleetHelpers.Deletion",
+      "git_blob": "ab9bb36c717fb172791070ff68fbed3b2e702849",
       "exports": [
-        "FleetHelpers.TenFiveWitness.missing_card",
-        "FleetHelpers.TenFiveWitness.family_card",
-        "FleetHelpers.TenFiveWitness.family_free",
-        "FleetHelpers.TenFiveWitness.ten_lower"
+        "FleetHelpers.Deletion.deletion_count"
+      ]
+    },
+    {
+      "module": "FleetHelpers.VertexDeletion",
+      "git_blob": "177f54b462361f3e8521103bb523e1af5e0dc976",
+      "exports": [
+        "FleetHelpers.VertexDeletion.absent_from_map"
+      ]
+    },
+    {
+      "module": "FleetHelpers.VertexLinks",
+      "git_blob": "07040812db068159279a1e4aaad65a2dd244ad99",
+      "exports": [
+        "FleetHelpers.VertexLinks.link_uniform"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MaximumDeletion",
+      "git_blob": "7a89459a1f6b19fc9dedba409bae1c29b5170a1c",
+      "exports": [
+        "FleetHelpers.MaximumDeletion.card_link_eq_degree"
+      ]
+    },
+    {
+      "module": "FleetHelpers.Blowup",
+      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "exports": [
+        "FleetHelpers.Blowup.injOn_clique_of_injOn_edges"
+      ]
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "exports": [
+        "FleetHelpers.Blowup.mem_sectionEdge"
+      ]
+    },
+    {
+      "module": "FleetHelpers.BlowupDensity",
+      "git_blob": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
+      "exports": [
+        "FleetHelpers.exists_cliqueExtremalNumber_family"
+      ]
+    },
+    {
+      "module": "FleetHelpers.CensusInduction",
+      "git_blob": "7caa65e623a6ca4003d432f2f07ad1b68a23a64a",
+      "exports": [
+        "FleetHelpers.CensusInduction.upper_of_excluded_size"
+      ]
+    },
+    {
+      "module": "FleetHelpers.Tripartite",
+      "git_blob": "7336f048293d9be8e7786934a4618765f4a83375",
+      "exports": [
+        "FleetHelpers.Tripartite.four_colors"
+      ]
+    },
+    {
+      "module": "FleetHelpers.CyclicBlocks",
+      "git_blob": "26244b22f02b2c90e4b32b89ccebb3077b78495d",
+      "exports": [
+        "FleetHelpers.CyclicBlocks.layer_card"
+      ]
+    },
+    {
+      "module": "FleetHelpers.PairDeletionCuts",
+      "git_blob": "e7ff916b3b287ed243955f978b8f2c491e167217",
+      "exports": [
+        "FleetHelpers.PairDeletionCuts.inclusion_exclusion"
+      ]
+    },
+    {
+      "module": "FleetHelpers.InducedSubsetCuts",
+      "git_blob": "a97a26ffa28106597b4bb8f173d4d6ce866c062c",
+      "exports": [
+        "FleetHelpers.InducedSubsetCuts.induced_card_le"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenReduction",
+      "git_blob": "8b4d08c3f99bb182da90561183b0b336da9aa38f",
+      "exports": [
+        "FleetHelpers.NineteenReduction.lower_nineteen",
+        "FleetHelpers.NineteenReduction.regular_486",
+        "FleetHelpers.NineteenReduction.upper_575_of_catalog",
+        "FleetHelpers.NineteenReduction.upper_574_of_two_frontiers",
+        "FleetHelpers.NineteenReduction.predecessor_485"
+      ]
+    },
+    {
+      "module": "FleetHelpers.HeavyMatchings",
+      "git_blob": "c910dcab9608e578bad5420d6e7cc44ab16eb64a",
+      "exports": [
+        "FleetHelpers.HeavyMatchings.sum_cuts"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenMatchingGeometry",
+      "git_blob": "ee1feae60498b37edde50961214d2af39884ffc5",
+      "exports": [
+        "FleetHelpers.NineteenMatchingGeometry.legalMatching_sound"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenLabels",
+      "git_blob": "8faf416d277b178fa2910dc35dc4a4ea4e0a9a81",
+      "exports": [
+        "FleetHelpers.NineteenLabels.bare_distinct",
+        "FleetHelpers.NineteenLabels.link_count",
+        "FleetHelpers.NineteenLabels.total_degree",
+        "FleetHelpers.NineteenLabels.heavy_joint",
+        "FleetHelpers.NineteenLabels.blocks_of_mask"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed00",
+      "git_blob": "098ca93646840dd9b2780b08ec530d81a85d4152",
+      "exports": [
+        "FleetHelpers.NineteenSeed00.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed01",
+      "git_blob": "2a49cd6b09abc719f6e0e8efefc76e771efb21fb",
+      "exports": [
+        "FleetHelpers.NineteenSeed01.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed02",
+      "git_blob": "31de6d1a65534884fd361a539d5fe43267a8a189",
+      "exports": [
+        "FleetHelpers.NineteenSeed02.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed03",
+      "git_blob": "72fa2bd76a4eb495fa1083877c3f413575f6b84f",
+      "exports": [
+        "FleetHelpers.NineteenSeed03.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed04",
+      "git_blob": "23d3e4a7a39f7f77c19c4c1f430a1c8ac0709b5a",
+      "exports": [
+        "FleetHelpers.NineteenSeed04.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed05",
+      "git_blob": "5e17d3fb765e4801146cbd2f1be70a4ae49a60bb",
+      "exports": [
+        "FleetHelpers.NineteenSeed05.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed06",
+      "git_blob": "b34ad18bfe21254d5faec56f1dffe4341a6c6b9f",
+      "exports": [
+        "FleetHelpers.NineteenSeed06.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed07",
+      "git_blob": "50381b22246b2c29a004c40a52d27b7c73c49d4c",
+      "exports": [
+        "FleetHelpers.NineteenSeed07.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed08",
+      "git_blob": "ea72b4e11dd481c66768493c5fd8ef3a2cdaf818",
+      "exports": [
+        "FleetHelpers.NineteenSeed08.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed09",
+      "git_blob": "63982ec8283e33637d9dcb724734adcab4854cb0",
+      "exports": [
+        "FleetHelpers.NineteenSeed09.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed10",
+      "git_blob": "1fd9b3b97a55c85ef993ff53b20b36e52e89a748",
+      "exports": [
+        "FleetHelpers.NineteenSeed10.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed11",
+      "git_blob": "e4c81652144284a198ca6d6726fde35a5724b3e4",
+      "exports": [
+        "FleetHelpers.NineteenSeed11.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed12",
+      "git_blob": "dabcb648ef712bbf6ecadba355420bfeb5cd2194",
+      "exports": [
+        "FleetHelpers.NineteenSeed12.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed13",
+      "git_blob": "40104fdba76df317d0be121161fc3d135b47d565",
+      "exports": [
+        "FleetHelpers.NineteenSeed13.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed14",
+      "git_blob": "11e865aff1addea188d7da0f571091e12e1f6a35",
+      "exports": [
+        "FleetHelpers.NineteenSeed14.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed15",
+      "git_blob": "99cc0dafddd47f7c992be30a144d66851c3a3c40",
+      "exports": [
+        "FleetHelpers.NineteenSeed15.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenCatalogue",
+      "git_blob": "ab25782abf876a4555fc7112dfb3d46aa5432ffe",
+      "exports": [
+        "FleetHelpers.NineteenCatalogue.numeric",
+        "FleetHelpers.NineteenCatalogue.nineteen_bounds"
       ]
     }
   ]
