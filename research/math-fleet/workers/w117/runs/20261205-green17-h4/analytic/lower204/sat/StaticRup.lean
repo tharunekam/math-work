@@ -41,7 +41,7 @@ private theorem impossible (f : Nat → Bool) (ls : List Clause)
         rcases List.mem_cons.mp hy with rfl | old
         · exact opposition _ _ val
         · exact false_args _ old
-      | cons y ys => simp [conflict,result] at run
+      | cons y ys => simp only [conflict,result,Bool.false_eq_true] at run
 
 theorem justified (f : Nat → Bool) (c : Clause) (ls : List Clause)
     (sat : ∀ v∈ls, v.eval f=true) (checked : conflict c ls = true) : c.eval f=true := by
