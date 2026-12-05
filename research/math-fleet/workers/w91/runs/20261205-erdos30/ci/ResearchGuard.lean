@@ -127,6 +127,7 @@ import SingerAllOrders
 import BoseFiniteMargin
 import BoseShortCoverage
 import BoseAllOrders
+import EmptyArcSpacing
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -607,3 +608,6 @@ import BoseAllOrders
 #print axioms W91.BoseShortCoverage.prime_power_ruler
 #print axioms W91.BoseShortCoverage.ordered_rep
 #print axioms W91.BoseAllOrders.prime_power_gap
+#print axioms W91.EmptyArcSpacing.gap_of_empty
+#print axioms W91.EmptyArcSpacing.empty_iff_gap
+#print axioms W91.EmptyArcSpacing.quadratic_gap
