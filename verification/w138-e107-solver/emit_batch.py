@@ -26,7 +26,7 @@ theorem groupSlice (a n g : Nat)
   intro i ha hi p hop prev
   have hk : i-a < n := by omega
   have he : a+(i-a) = i := by omega
-  simpa only [he] using (W138Parallel.consequence (p := p) (db := db) (opp := opp) (a := a) (k := i-a) (n := n) (pool := pool g) (nvars := 2048) (fuel := 32) hk hop
+  simpa only [W138Parallel.Satisfied, W93Rup.Satisfied, he] using (W138Parallel.consequence (p := p) (db := db) (opp := opp) (a := a) (k := i-a) (n := n) (pool := pool g) (nvars := 2048) (fuel := 32) hk hop
     (fun j hj => prev j (by simpa only [he] using hj)) h)
 """
     nodes=[]
