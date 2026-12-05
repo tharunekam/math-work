@@ -73,8 +73,9 @@ def main():
             restore(meta['numeric'],out,work)
             for piece in meta['fixed']:
                 restore(piece,out,work)
-            module='ProjectionDirectRange';leaf=src/(module+'.lean')
-            compile_files(shutil.which('lean'),src,[out],out,{leaf.name:hashlib.sha256(leaf.read_bytes()).hexdigest()},[module])
+            fixed={'JoinRootSupport.lean':'6a79156959617ace7f3a8dd9af58abfa616c682d033a0b3ba17f95e0a3f15dae',
+                   'ProjectionDirectRange.lean':'f672be8628abd1e0a12beb52b3a4793e98b78e167e7b7d967ecfb093055cc6ba'}
+            compile_files(shutil.which('lean'),src,[out],out,fixed,['JoinRootSupport','ProjectionDirectRange'])
             return
         if a.index is None:
             p.error('fallback requires --index')
