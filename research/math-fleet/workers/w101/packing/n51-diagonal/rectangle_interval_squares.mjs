@@ -44,7 +44,14 @@ function recoverCoordinates(width, height, schedule) {
 // A two-board search uses a horizontal barrier halfway up the enclosing rectangle.
 // Reflections within the squares make the largest rectangle vertical. Board interchange
 // puts this domino in the first square. Its coordinates remain unrestricted.
-export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind = "domino") {
+export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind = "domino",
+    firstRowStart = 0, firstRowCount = Infinity) {
+  if (!Number.isSafeInteger(firstRowStart) || firstRowStart < 0 ||
+      (firstRowCount !== Infinity && (!Number.isSafeInteger(firstRowCount) || firstRowCount < 0)) ||
+      (firstRowCount !== Infinity && !Number.isSafeInteger(firstRowStart + firstRowCount))) {
+    throw new Error("Expected a nonnegative, safely indexed first-row range");
+  }
+  const firstRowLimit = firstRowStart + firstRowCount;
   if (!Number.isSafeInteger(width) || width < 2 || width % 2 ||
       (height !== width && height !== 2 * width)) {
     throw new Error("Expected one or two equal even-sided squares");
@@ -81,6 +88,11 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   let firstBoardFeasible = 0;
   let visits = 0;
   let firstRows = 0;
+  let firstRowsTested = 0;
+  let rootsExhausted = 0;
+  let currentFirstRow = null;
+  let rangeFinished = false;
+  let budgetStopped = false;
   let stopped = false;
   let pruned = 0;
   let maximumPlaced = 0;
@@ -141,8 +153,20 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   function fill(y, gap, remaining, start) {
     if (twoBoards && y < width && !canLeaveSecondBoard(remaining)) return false;
     if (!gap) {
-      if (!y) firstRows++;
-      return nextEvent(y, remaining);
+      if (y !== 0) return nextEvent(y, remaining);
+      const ordinal = firstRows++;
+      if (!Number.isSafeInteger(firstRows)) throw new Error("First-row ordinal exceeds exact indexing");
+      if (ordinal < firstRowStart) return false;
+      if (ordinal >= firstRowLimit) {
+        rangeFinished = true;
+        stopped = true;
+        return false;
+      }
+      currentFirstRow = ordinal;
+      firstRowsTested++;
+      const found = nextEvent(y, remaining);
+      if (!found && !stopped) rootsExhausted++;
+      return found;
     }
     const allowed = remaining - remaining % 2 ** start;
     if (start >= count || !canFillWidth(allowed, gap)) return false;
@@ -184,6 +208,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   function nextEvent(y, remaining) {
     visits++;
     if (visits > cap) {
+      budgetStopped = true;
       stopped = true;
       return false;
     }
@@ -248,17 +273,28 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   }
 
   const found = fill(0, width, all, 0);
+  const rootEnumerationComplete = !found && !stopped;
+  const completeRootCoverage = rootEnumerationComplete && firstRowStart === 0;
+  const status = found ? "witness" : budgetStopped ? "partial"
+    : completeRootCoverage ? "excluded" : "range_excluded";
   return {
     method: twoBoards ? "two equal squares with a hard middle barrier" : "descending-scale interval search",
     tileKind, wideFirst, cacheHits, firstBoardTests, firstBoardFeasible, geometricTests: geometryTests,
-    width, height, mask, status: found ? "witness" : stopped ? "partial" : "excluded",
+    width, height, mask, status,
+    firstRowStart, firstRowCount: firstRowCount === Infinity ? null : firstRowCount,
+    firstRowsTested, rootsExhausted,
+    lastExhaustedFirstRow: rootsExhausted ? firstRowStart + rootsExhausted - 1 : null,
+    nextFirstRow: firstRowStart + rootsExhausted,
+    partialFirstRow: budgetStopped ? currentFirstRow : null,
+    rangeFinished, rootEnumerationComplete, completeRootCoverage,
     visits, roots: firstRows, pruned, maxTilesInSomeSchedule: maximumPlaced,
     complete, geoNodes: geometryNodes, solution
   };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [side, boardCount, mask, budget, orientation, tileKind] = process.argv.slice(2);
+  const [side, boardCount, mask, budget, orientation, tileKind, first, count] = process.argv.slice(2);
   console.log(JSON.stringify(eventsFrom(Number(side), Number(side) * Number(boardCount),
-    mask, Number(budget), orientation === "wide", tileKind ?? "domino")));
+    mask, Number(budget), orientation === "wide", tileKind ?? "domino",
+    first === undefined ? 0 : Number(first), count === undefined ? Infinity : Number(count))));
 }
