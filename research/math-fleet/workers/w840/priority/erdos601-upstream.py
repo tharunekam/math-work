@@ -101,7 +101,10 @@ def read_group(kind,ids,repo):
                 found[ident]={name.decode():[mode.decode(),oid] for mode,name,oid in entries(data) if name in (b"proofs",b"reductions",b"statements")}
             else:
                 tag=TARGET.encode()+b"."
-                found[ident]=[[name.decode(),mode.decode(),oid] for mode,name,oid in entries(data) if name.startswith(tag) and name.endswith(b".lean")] if b" "+tag in data else []
+                direct={tag+b"lean",tag+b"disproof.lean"}
+                needle=tag+b"R"
+                present=b" "+needle in data or any(b" "+n+b"\0" in data for n in direct)
+                found[ident]=[[name.decode(),mode.decode(),oid] for mode,name,oid in entries(data) if name in direct or name.startswith(needle) and name.endswith(b".lean")] if present else []
         p.stdin.close()
     return found
 def scan(kind,objects,width=240):

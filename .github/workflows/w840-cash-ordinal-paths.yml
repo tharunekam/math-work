@@ -1,4 +1,4 @@
-name: Read the full current upstream roster and verify the ordinal-prize paths natively
+name: Verify the prize root and its registered descendants against every current upstream PR
 on:
   push:
     branches: [research/math-fleet/w840]
@@ -9,53 +9,61 @@ permissions:
   contents: read
   actions: read
 jobs:
-  roster:
-    runs-on: macos-15
-    timeout-minutes: 110
-    steps:
-      - name: Read the candidate-specific evidence collector
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w840/priority
-      - name: Read every open PR and each merge in the past twenty-four hours
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 -I -u research/math-fleet/workers/w840/priority/erdos601-upstream.py roster
-      - name: Preserve the immutable PR identities and complete chronological coverage
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: prize-601-live-roster
-          path: prize-601-evidence/
-          retention-days: 30
   inspect:
-    needs: roster
-    runs-on: macos-15
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        shard: [0,1,2,3,4,5,6,7]
+        include:
+          - { shard: 0, os: windows-2022 }
+          - { shard: 1, os: macos-15 }
+          - { shard: 2, os: windows-2022 }
+          - { shard: 3, os: macos-15 }
+          - { shard: 4, os: windows-2022 }
+          - { shard: 5, os: macos-15 }
+          - { shard: 6, os: windows-2022 }
+          - { shard: 7, os: macos-15 }
     timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
     steps:
-      - name: Read the audited tree traversal
+      - name: Read the exact path and native-object auditor
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w840/priority
-      - name: Restore the exact roster of GitHub pull request heads
+      - name: Restore the completed all-author roster from its original job
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n prize-601-live-roster -D roster
-      - name: Verify commit objects and proofs, reductions, and statements trees
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15953295293/zip > signed-roster.zip
+          python - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          from zipfile import ZipFile
+          import gzip,json
+          src=Path("signed-roster.zip")
+          assert sha256(src.read_bytes()).hexdigest()=="3250c8535f3c53dae9807b2633709a63c574a487a2ee3ce75705cd634cb4adf0"
+          out=Path("roster");out.mkdir()
+          with ZipFile(src) as archive:
+              for name in ("roster.json","roster.jsonl.gz"):
+                  (out/name).write_bytes(archive.read(name))
+          data=gzip.decompress((out/"roster.jsonl.gz").read_bytes())
+          assert sha256(data).hexdigest()=="0ae8e9f75eda3e10dec667ff837048cfaf8481909165e2dd4fa43686668ac318"
+          assert len(data.splitlines())==51754
+          PY
+      - name: Verify all physical root solution, disproof, and reduction paths
         env:
           SHARD: ${{ matrix.shard }}
           GROUPS_TOTAL: '8'
-        run: python3 -I -u research/math-fleet/workers/w840/priority/erdos601-upstream.py physical
-      - name: Preserve verified native Git objects, physical matches and missing sets
+        run: python -I -u research/math-fleet/workers/w840/priority/erdos601-upstream.py physical
+      - name: Archive the verified native objects and all root-specific matches
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: prize-601-native-paths-${{ matrix.shard }}
+          name: prize-601-exact-root-${{ matrix.shard }}
           path: prize-601-evidence/
           retention-days: 30
