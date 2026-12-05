@@ -90,6 +90,7 @@ theorem seven_join_range (q : Fin 4 → Plane) (p : Fin 3 → Plane) (z : Plane)
     · exact ⟨Fin.castAdd 3 i,by rwa [Fin.append_left]⟩
     · exact ⟨Fin.natAdd 4 i,by rwa [Fin.append_right]⟩
 
+set_option maxHeartbeats 1400000 in
 /-- Complete seven-site composition.  The only four-anchor ratios are the
 square, the two ratio-three shapes, and the two irrational ratios. -/
 theorem two_rare_of_card_seven (A : Finset Plane) (hn : A.card=7) :
@@ -142,7 +143,7 @@ theorem two_rare_of_card_seven (A : Finset Plane) (hn : A.card=7) :
       sqDist u v=s ∨ sqDist u v=s*x ∨ sqDist u v=s*y := by
     rw [sb,sd]
     rcases lengths u hu v hv ne with h|h|h
-    · exact Or.inl (by rw [sqDist,h]; rfl)
+    · exact Or.inl (by rw [sqDist,h])
     · exact Or.inr (Or.inl (by rw [sqDist,h]))
     · exact Or.inr (Or.inr (by rw [sqDist,h]))
   have cross (i : Fin 3) (k : Fin 4) :=
@@ -207,8 +208,12 @@ theorem two_rare_of_card_seven (A : Finset Plane) (hn : A.card=7) :
           simp only [mem_insert,mem_union,mem_singleton,pr]
           constructor
           · rintro (⟨i,hi⟩|h)
-            · fin_cases i <;> aesop
-            · aesop
+            · fin_cases i
+              · exact Or.inl hi.symm
+              · exact Or.inr (Or.inl (Or.inl hi.symm))
+              · exact Or.inr (Or.inl (Or.inr (Or.inl hi.symm)))
+              · exact Or.inr (Or.inl (Or.inr (Or.inr hi.symm)))
+            · exact Or.inr (Or.inr h)
           · rintro (h|((h|h|h)|h))
             · exact Or.inl ⟨0,h.symm⟩
             · exact Or.inl ⟨1,h.symm⟩
