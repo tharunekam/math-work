@@ -1,0 +1,58 @@
+name: W112 nonorientable successor claim
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: [.github/workflows/w112-claim-gen2.yml]
+permissions:
+  contents: write
+jobs:
+  claim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w112/
+      - name: Claim the signed 6,465-vertex finite construction after gen1 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=mo-364725
+          run=w112-mo364725-nonorientable-20261205T0706Z
+          key=lefttosolve:$target
+          state=research/agent-operations/CONTROL.json
+          oldstate=research/math-fleet/CONTROL.json
+          work=$(mktemp -d)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q --no-tags --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            base=$(git rev-parse origin/agent-operations)
+            old=$(git rev-parse origin/math-fleet-control)
+            git show "$base:$state" > "$work/modern"
+            git show "$old:$oldstate" > "$work/legacy"
+            git show "$base:tools/agent_claims.py" > "$work/planner.py"
+            jq -e --arg k "$key" '.tasks[$k] | select(.generation==1 and .expires_at==null and .checkpoint.commit=="274ecb904a8ea6c0b8a2597c4ad21c6715110756")' "$work/modern" >/dev/null
+            jq -n --arg task "$target" --arg run "$run" --arg now "$(date -u +%FT%TZ)" '{op:"claim",track:"lefttosolve",task:$task,run_id:$run,now:$now}' > "$work/action"
+            python3 -I "$work/planner.py" --state "$work/modern" --action "$work/action" --head "$base" --blob "$(git rev-parse "$base:$state")" --legacy-state "$work/legacy" --legacy-head "$old" --legacy-blob "$(git rev-parse "$old:$oldstate")" > "$work/plan"
+            jq 'del(.content,.earlier_tasks)' "$work/plan"
+            if ! jq -e .changed "$work/plan" >/dev/null; then
+              jq -e --arg k "$key" --arg r "$run" '.tasks[$k] | select(.run_id==$r and .expires_at!=null)' "$work/modern" && exit 0
+              exit 1
+            fi
+            jq -e --arg r "$run" '.status=="claim" and .run_id==$r and .generation==2' "$work/plan" >/dev/null
+            blob=$(jq -j .content "$work/plan" | git hash-object -w --stdin)
+            test "$blob" = "$(jq -r .new_blob "$work/plan")"
+            export GIT_INDEX_FILE="$work/index"
+            git read-tree "$base"
+            git update-index --cacheinfo "100644,$blob,$state"
+            commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "MO 364725: claim nonorientable cylinder on W112 generation 2")
+            test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$old" || continue
+            if git push -q origin "$commit:refs/heads/agent-operations"; then
+              git fetch -q --no-tags origin refs/heads/agent-operations
+              git show "FETCH_HEAD:$state" | jq -e --arg k "$key" --arg r "$run" '.tasks[$k] | select(.run_id==$r and .generation==2 and .expires_at!=null and .checkpoint.commit=="274ecb904a8ea6c0b8a2597c4ad21c6715110756")'
+              echo "registry_commit=$commit"
+              exit 0
+            fi
+          done
+          exit 1
