@@ -1,0 +1,64 @@
+name: W113 certify the original 6197 coefficient bounds on their real intervals
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/sound-retry/request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-real-coefficient-repair-15950227580
+  cancel-in-progress: false
+jobs:
+  prove:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: control
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/sound-retry/
+          /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/CycleControlSound.lean
+          /research/math-fleet/workers/w113/checks/original-uniform-cycle-readback/15950227580-original.zip
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: original
+        ref: 1008bd33d20f5525d20694022cf0d94774689b55
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/notes/vega-uniform/cycle-ball-request.json
+          /research/math-fleet/workers/w113/notes/vega-uniform/check_registered_ray.py
+          /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/Cycle*.lean
+          /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/all-controls.txt
+          /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/native/complete-controls/
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+          /research/math-fleet/workers/w113/release/final/integrated.py
+    - uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Interpret the original numerical coefficients over the reals
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        script=control/research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/sound-retry/check_repaired_control.py
+        python3 -m py_compile "$script"
+        python3 -S "$script"
+    - if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-original-real-coefficient-repair-${{ github.sha }}
+        path: cycle-control-verdict/
+        if-no-files-found: error
+        retention-days: 30
