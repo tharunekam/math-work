@@ -85,6 +85,7 @@ jobs:
                       visit(m.group(1))
               print(files[0].relative_to(root).with_suffix(""))
           visit("TriangleFreeDiameter")
+          visit("TriangleFreeNorm")
           PY
           order_status=$?
           (( order_status == 0 )) || exit "$order_status"
