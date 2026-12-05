@@ -51,7 +51,9 @@ theorem domain_of_equal_periodic_points
   letI : Finite F := finF
   have hlarge : N ≤ Nat.card F := by
     rw [hsize]
-    exact hn.trans (Nat.lt_pow_self (Nat.one_lt_card (α := k))).le
+    letI := Fintype.ofFinite k
+    have hcard : 1 < Nat.card k := by simpa only [Nat.card_eq_fintype_card] using (Fintype.one_lt_card (α := k))
+    exact hn.trans (Nat.lt_pow_self hcard).le
   have hu := hU F (((le_max_left U _).trans (le_max_right 1 _)).trans hlarge)
   have hv := hV F ((((le_max_left V W).trans (le_max_right U _)).trans (le_max_right 1 _)).trans hlarge)
   have hw := hW F ((((le_max_right V W).trans (le_max_right U _)).trans (le_max_right 1 _)).trans hlarge)
