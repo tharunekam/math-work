@@ -55,6 +55,7 @@ jobs:
           cp "evidence/$PACKET/prospective/pr-125812/$prerequisite" "checker/$prerequisite"
           test "$(git -C checker hash-object "$prerequisite")" = 9fa7134d520efa0f2dc8eb6d0b5be9271ddb2690
           python3 "evidence/$PACKET/checks/pack_range.py" "evidence/$PACKET" "checker/$PROOF"
+          cmp "checker/$PROOF" "evidence/$PACKET/prospective/pr-125812/$PROOF"
           cp "checker/$PROOF" "results/$PROOF"
           {
             echo "worker: $(git -C evidence rev-parse HEAD)"

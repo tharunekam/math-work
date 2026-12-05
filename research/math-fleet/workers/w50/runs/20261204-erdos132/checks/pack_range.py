@@ -37,6 +37,9 @@ def pack(packet, output):
                 visit(dep)
             elif dep == "Mathlib" or dep.startswith("Mathlib."):
                 mathlib.add(dep)
+            elif dep in {"Init", "Init.Data.List.MinMax", "Init.Data.List.Pairwise", "Std"}:
+                # The pinned Mathlib umbrella reexports these Lean core modules.
+                mathlib.add("Mathlib")
             elif dep != "OMAStatements.S_erdos_132":
                 raise ValueError(f"Unhandled prerequisite {dep} in {name}")
         bodies.append(single_file_body(name, source))
@@ -55,3 +58,4 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     pack(args.packet, args.output)
+
