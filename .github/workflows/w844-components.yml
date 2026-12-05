@@ -1,0 +1,139 @@
+name: Verify the four arithmetic contributions to the largest W844 endpoint
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - .github/workflows/w844-components.yml
+      - research/math-fleet/workers/w844/components/reductions/**
+      - research/math-fleet/workers/w844/components/proofs/**
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        proof:
+          - reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean
+          - reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.lean
+          - proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H1.lean
+          - proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H2.lean
+          - proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.lean
+          - proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H4.lean
+    env:
+      BASE: 9e59f3e49fd3bb7f11978a29a46051afc4966217
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      WORKER: research/math-fleet/workers/w844/components
+      PROOF: ${{ matrix.proof }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w844/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Reproduce clean upstream sources and lint
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git hash-object canonical/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean)" = ef16c23edab3e656240a53630b59f6b570b7de88
+          cp work/research/math-fleet/workers/w844/reductions/*.lean canonical/reductions/
+          cp work/"$WORKER"/reductions/*.lean canonical/reductions/
+          if [[ "$PROOF" == "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean" ]]; then
+            cp work/research/math-fleet/workers/w844/"$PROOF" canonical/"$PROOF"
+          else
+            cp work/"$WORKER"/"$PROOF" canonical/"$PROOF"
+          fi
+          cd canonical
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- reductions/ "$PROOF"
+          git diff --cached --check
+          git commit -qm 'Verify A247824 absolute prime-count bounds on their registered prerequisite'
+          git rev-parse HEAD > ../results/clean-commit.txt
+          git cat-file commit HEAD > ../results/clean.commit
+          git hash-object "$PROOF" > ../results/proof-blob.txt
+          sha256sum "$PROOF" > ../results/proof.sha256
+          python3 -I tools/lint.py "$PROOF" data/catalog.json | tee ../results/lint.json
+      - name: Install the exact Lean and Mathlib toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Run the stock checker with complete stdout and stderr
+        shell: bash
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$PROOF" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check-command.txt
+          rc=0
+          bash tools/check.sh "$PROOF" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check.stdout 2> ../results/check.stderr || rc=$?
+          echo "$rc" > ../results/check.exit
+          cat ../results/check.stdout
+          cat ../results/check.stderr >&2
+          cat ../results/verdict.json
+          test "$rc" = 0
+          jq -e '.verdict == "accepted"' ../results/verdict.json
+      - name: Save reproducible checker evidence
+        if: always() && hashFiles('results/verdict.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          from datetime import datetime, timezone
+          result = pathlib.Path("results")
+          data = {p.name:p.read_text() for p in result.iterdir() if p.is_file() and p.name != "cache.log"}
+          record = {"at":datetime.now(timezone.utc).isoformat(),"worker":os.environ["GITHUB_SHA"],"base":os.environ["BASE"],"formal_conjectures":os.environ["FCPIN"],"mathlib":os.environ["MATHPIN"],"target":os.environ["PROOF"],"workflow_run":os.environ["GITHUB_RUN_ID"],"files":data}
+          name = pathlib.Path(os.environ["PROOF"]).stem
+          path = f"{os.environ['WORKER']}/verification/{name}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}.json"
+          req = {"branch":"research/math-fleet/w844","message":f"A247824: preserve {name} stock verdict {json.loads(data['verdict.json'])['verdict']} and output","content":base64.b64encode((json.dumps(record,indent=2)+"\n").encode()).decode()}
+          subprocess.run(["gh","api","--method","PUT",f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{path}","--input","-"],input=json.dumps(req),text=True,check=True,stdout=subprocess.DEVNULL)
+          PY
+      - name: Keep stock diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w844-components-${{ strategy.job-index }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn

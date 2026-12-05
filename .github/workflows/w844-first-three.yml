@@ -1,0 +1,21 @@
+name: Verify filing priority of the first three W844 release files
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - research/math-fleet/workers/w844/priority/first-three.py
+permissions:
+  contents: write
+jobs:
+  lookup:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w844/priority
+          persist-credentials: false
+      - name: Read the original filing and signed records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u research/math-fleet/workers/w844/priority/first-three.py
