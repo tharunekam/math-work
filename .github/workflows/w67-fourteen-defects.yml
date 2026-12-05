@@ -1,0 +1,37 @@
+name: W67 verify the fourteen-colour exception counts
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: ['research/math-fleet/workers/w67/fourteen-defects/request.json']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen
+            research/math-fleet/workers/w67/fourteen-defects
+      - name: Recompute the three, five, and six exception cases
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/receipts"
+          cd research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen
+          git rev-parse HEAD > "$GITHUB_WORKSPACE/receipts/commit.txt"
+          node --version > "$GITHUB_WORKSPACE/receipts/node.txt"
+          node three-exceptions/check.cjs > "$GITHUB_WORKSPACE/receipts/three.json"
+          node blank-cycle-cover/orientation-audit.cjs > "$GITHUB_WORKSPACE/receipts/graph-criterion.json"
+          node remaining-defects/cubic-catalogue.cjs 14 > "$GITHUB_WORKSPACE/receipts/cubic.json"
+          node remaining-defects/screen.cjs > "$GITHUB_WORKSPACE/receipts/shapes.json"
+          node blank-cycle-cover/cover.cjs > "$GITHUB_WORKSPACE/receipts/cycle-cover.json"
+          node regular-case/full-orientation/check.cjs > "$GITHUB_WORKSPACE/receipts/six.json"
+          python "$GITHUB_WORKSPACE/research/math-fleet/workers/w67/fourteen-defects/compare.py" "$GITHUB_WORKSPACE/receipts"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fourteen-defects-receipt
+          path: receipts/
+          if-no-files-found: error
