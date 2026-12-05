@@ -181,6 +181,7 @@ def unresolved (color : V → Bool) (w : V → V → ℕ) {k : ℕ} (s : Fin k �
 def missedHigh (w : V → V → ℕ) (r : ℕ) {k : ℕ} (s : Fin k → V) : Finset V :=
   Finset.univ.filter (fun c => r < (forceSet w c).card ∧ ∀ i, w c (s i) = 2)
 
+omit [DecidableEq V] in
 theorem unresolved_disjoint (color : V → Bool) (w : V → V → ℕ) {k : ℕ} (s : Fin k → V) :
     Disjoint (unresolved color w s false) (unresolved color w s true) := by
   apply Finset.disjoint_left.mpr
@@ -188,6 +189,7 @@ theorem unresolved_disjoint (color : V → Bool) (w : V → V → ℕ) {k : ℕ}
   have h := (Finset.mem_filter.mp hc0).2.1.symm.trans (Finset.mem_filter.mp hc1).2.1
   contradiction
 
+omit [Fintype V] in
 private theorem card_le_eraseFamily (A E : Finset V) : A.card ≤ (A \ E).card + E.card := by
   have h : A ⊆ (A \ E) ∪ E := by
     intro x hx

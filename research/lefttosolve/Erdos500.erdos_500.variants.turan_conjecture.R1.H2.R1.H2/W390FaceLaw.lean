@@ -11,6 +11,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 def bit (G : Finset (Finset V)) (a b c : V) : Fin 2 :=
   if ({a,b,c} : Finset V) ∈ G then 1 else 0
 
+omit [Fintype V] in
 theorem bit_swap (G : Finset (Finset V)) (a b c : V) : bit G a b c = bit G a c b := by
   have eq : ({a,b,c} : Finset V) = {a,c,b} := by ext x; simp [or_comm, or_left_comm]
   simp only [bit, eq]
@@ -29,6 +30,7 @@ private theorem count_list {α : Type*} [DecidableEq α] (A : Finset α)
 private def faces : List (Finset (Fin 4)) :=
   [{0,1,2}, {0,1,3}, {0,2,3}, {1,2,3}]
 
+omit [Fintype V] in
 /-- The four evaluations count induced edges, even when the four host slots repeat. -/
 theorem pull_four_count (G : Finset (Finset V)) (f : Fin 4 → V) :
     ((W390Clone.pull f G).hypergraphInduce Finset.univ).card =
