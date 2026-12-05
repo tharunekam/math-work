@@ -39,7 +39,8 @@ private theorem total_triple (f : Nat → Int)
     change (f c + total f n (c+1)) + (f (c+1) + total f n (c+2)) +
       (f (c+2) + total f n (c+3)) = 0
     have a := triple c
-    have b := ih (c+1)
+    have b : total f n (c+1) + total f n (c+2) + total f n (c+3) = 0 := by
+      simpa only [Nat.add_assoc] using ih (c+1)
     omega
 
 private theorem total_cycle (f : Nat → Int) (period : ∀ c, f (c+3) = f c)
