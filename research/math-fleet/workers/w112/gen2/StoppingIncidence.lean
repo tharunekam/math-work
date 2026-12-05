@@ -19,12 +19,11 @@ private theorem complement_layer {m p : ℕ} (C : Family m)
 
 /-- On the original simplex, projection to any nonempty subfamily of missing
 ridges has an odd physical column when all faces in the lower layer are present. -/
-theorem odd_in_subfamily {m p : ℕ} {X C : Family m} (hp : 2 ≤ p)
-    (ac : Acyclic X) (lower : ∀ s : Face m, s.card = p-1 → s∈X)
-    (sub : C ⊆ missing X p) (nonempty : C.Nonempty) :
+theorem odd_at_face {m p : ℕ} {X C : Family m} {e : Face m} (hp : 2 ≤ p)
+    (ac : Acyclic X) (lower : ∀ s : Face m, s ⊆ e → s.card = p-1 → s∈X)
+    (sub : C ⊆ missing X p) (he : e∈C) :
     ∃ T : Face m, T.card=p+1 ∧ Odd (occupancy C T) := by
   classical
-  obtain ⟨e,he⟩ := nonempty
   have degrees (s : Face m) (hs : s∈C) : s.card=p := (Finset.mem_filter.mp (sub hs)).2.1
   have size := degrees e he
   by_contra hno
@@ -35,8 +34,8 @@ theorem odd_in_subfamily {m p : ℕ} {X C : Family m} (hp : 2 ≤ p)
   let b : Face m → ℤ := fun s => if e=s then 1 else 0
   have chain : IsChain X (p-2) (bd b) := by
     intro t ht
-    have dt := (bd_unit_support ht).2
-    exact ⟨lower t (by omega),by omega⟩
+    obtain ⟨inside,dt⟩ := bd_unit_support ht
+    exact ⟨lower t inside (by omega),by omega⟩
   obtain ⟨d,hd,same⟩ := ac (p-2) (bd b) chain (bd_bd b)
   obtain ⟨a,_⟩ := Finset.card_pos.mp (show 0<e.card by omega)
   have dc (s : Face m) (h : d s≠0) : s.card=p := by
@@ -71,11 +70,18 @@ theorem odd_in_subfamily {m p : ℕ} {X C : Family m} (hp : 2 ≤ p)
   exact zero_ne_one pair
 
 
+theorem odd_in_subfamily {m p : ℕ} {X C : Family m} (hp : 2 ≤ p)
+    (ac : Acyclic X) (lower : ∀ s : Face m, s.card = p-1 → s∈X)
+    (sub : C ⊆ missing X p) (nonempty : C.Nonempty) :
+    ∃ T : Face m, T.card=p+1 ∧ Odd (occupancy C T) := by
+  obtain ⟨e,he⟩ := nonempty
+  exact odd_at_face hp ac (fun s _ ds => lower s ds) sub he
+
 /-- The canonical three-density argument localizes to any stopping subfamily
 of missing ridges. An odd coface of higher occupancy costs two further ridges. -/
-theorem cost_of_stopping_subfamily {m n : ℕ} {Y M : Family m} {T : Face m}
-    (hn : 2 ≤ n) (hu : 2 ≤ m-n) (ha : Acyclic Y)
-    (hl : ∀ s : Face m, s.card=n-1 → s∈Y) (sub : M ⊆ missing Y n)
+theorem cost_without_star {m n : ℕ} {M : Family m} {T : Face m}
+    (hn : 2 ≤ n) (hu : 2 ≤ m-n) (degrees : ∀ s ∈ M, s.card=n)
+    (noStar : ∀ r : Face m, r.card=n-1 → ∃ v : Fin m, v∉r ∧ insert v r∉M)
     (stop : Stopping M) (hT : T.card=n+1) (ho : Odd (occupancy M T)) :
     3*(m-n) ≤ M.card ∧ (occupancy M T=3 ∨ 3*(m-n)+2 ≤ M.card) := by
   classical
@@ -87,7 +93,7 @@ theorem cost_of_stopping_subfamily {m n : ℕ} {Y M : Family m} {T : Face m}
   let F := fun vertex : Fin m => (T.powersetCard (n-1)).filter (fun trace => insert vertex trace ∈ M)
   let P := ((M.filter (fun face => (face \ T).card = 2)).image (fun face => face \ T))
   let W := Tᶜ
-  have hcard (s : Face m) (hs : s ∈ M) : s.card=n := (Finset.mem_filter.mp (sub hs)).2.1
+  have hcard (s : Face m) (hs : s ∈ M) : s.card=n := degrees s hs
   have hwc : W.card = m-(n+1) := by simp [W,Finset.card_compl,hT]
   have hwne : W.Nonempty := Finset.card_pos.mp (by omega)
   have htally : A.card + (∑ w ∈ W, (F w).card) + P.card ≤ M.card := layer_tally hn hT hcard
@@ -117,16 +123,16 @@ theorem cost_of_stopping_subfamily {m n : ℕ} {Y M : Family m} {T : Face m}
       intro hall
       obtain ⟨hpow,hpar⟩ := Finset.mem_filter.mp hr
       obtain ⟨hrt,hrc⟩ := Finset.mem_powersetCard.mp hpow
-      obtain ⟨v,hvr,hyes⟩ := no_missing_star hn ha hl hrc (by omega)
+      obtain ⟨v,hvr,hyes⟩ := noStar r hrc
       by_cases hvt : v ∈ T
       · have hp : insert v r ∈ ((T.powersetCard n).filter (r ⊆ ·)) := Finset.mem_filter.mpr
           ⟨Finset.mem_powersetCard.mpr ⟨Finset.insert_subset hvt hrt,
             by rw [Finset.card_insert_of_notMem hvr,hrc]; omega⟩, Finset.subset_insert _ _⟩
         have hmiss : insert v r ∈ M := (Finset.mem_filter.mp (hpar hp)).1
-        exact (Finset.mem_filter.mp (sub hmiss)).2.2 hyes
+        exact hyes hmiss
       · have hchild := hall v (Finset.mem_compl.mpr hvt)
         have hmiss : insert v r ∈ M := (Finset.mem_filter.mp hchild).2
-        exact (Finset.mem_filter.mp (sub hmiss)).2.2 hyes
+        exact hyes hmiss
     have hpair (v : Fin m) (hv : v ∈ W) (w : Fin m) (hw : w ∈ W) (hne : F v ≠ F w) : {v,w} ∈ P :=
       unlike_forces_pair hn hT hcard hstop (Finset.mem_compl.mp hv) (Finset.mem_compl.mp hw) hne
     have hcost := pattern_cost W F Q P hwne hQ hmin hsmall hnot hpair
@@ -137,6 +143,16 @@ theorem cost_of_stopping_subfamily {m n : ℕ} {Y M : Family m} {T : Face m}
     have hsum : 3*W.card ≤ ∑ w ∈ W, (F w).card := by
       simpa [Nat.nsmul_eq_mul,Nat.mul_comm] using Finset.sum_le_sum hlarge
     exact ⟨by omega,Or.inr (by omega)⟩
+
+theorem cost_of_stopping_subfamily {m n : ℕ} {Y M : Family m} {T : Face m}
+    (hn : 2 ≤ n) (hu : 2 ≤ m-n) (ha : Acyclic Y)
+    (hl : ∀ s : Face m, s.card=n-1 → s∈Y) (sub : M ⊆ missing Y n)
+    (stop : Stopping M) (hT : T.card=n+1) (ho : Odd (occupancy M T)) :
+    3*(m-n) ≤ M.card ∧ (occupancy M T=3 ∨ 3*(m-n)+2 ≤ M.card) := by
+  apply cost_without_star hn hu (fun _ hs => (Finset.mem_filter.mp (sub hs)).2.1) _ stop hT ho
+  intro r dr
+  obtain ⟨v,vr,yes⟩ := no_missing_star hn ha hl dr (by omega)
+  exact ⟨v,vr,fun h => (Finset.mem_filter.mp (sub h)).2.2 yes⟩
 
 /-- Every nonempty stopping subfamily in a complex with complete lower
 layer requires at least three times the codimension, independently of all
