@@ -1,0 +1,163 @@
+name: Register later W113 parts from the complete native delivery
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - .github/workflows/w113-register-complete-delivery.yml
+      - research/math-fleet/workers/w113/delivery/verified-manifest.json
+      - research/math-fleet/workers/w113/delivery/verified-manifest.json.parts.json
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w113-full-delivery-registration
+  cancel-in-progress: false
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/release/clean-batches/*.py
+          /research/math-fleet/workers/w113/release/final/batch_plan.py
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        path: fixture
+        ref: ff7880f0e8bb40f0382e01675fa9de77b3ecf2b9
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/release/early-dependency/part-002-index.json
+          /research/math-fleet/workers/w113/release/early-dependency/part-002.tar.xz
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        path: plan
+        ref: 509ee75afc661d35683ea84609a34730c63906fc
+        sparse-checkout: research/math-fleet/workers/w113/release/final/full-plan
+    - name: Reproduce the original sixteen-file packet and reject substituted originals
+      env:
+        PYTHONPATH: research/math-fleet/workers/w113/release/final
+      run: python3 -S research/math-fleet/workers/w113/release/clean-batches/test_register_delivery.py fixture/research/math-fleet/workers/w113/release/early-dependency plan/research/math-fleet/workers/w113/release/final/full-plan fixture-receipt.json
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-final-registration-controls-${{ github.run_id }}-${{ github.run_attempt }}
+        path: fixture-receipt.json
+        retention-days: 30
+  window1:
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 1
+  window2:
+    needs: window1
+    if: needs.window1.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 2
+  window3:
+    needs: window2
+    if: needs.window2.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 3
+  window4:
+    needs: window3
+    if: needs.window3.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 4
+  window5:
+    needs: window4
+    if: needs.window4.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 5
+  window6:
+    needs: window5
+    if: needs.window5.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 6
+  window7:
+    needs: window6
+    if: needs.window6.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 7
+  window8:
+    needs: window7
+    if: needs.window7.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 8
+  window9:
+    needs: window8
+    if: needs.window8.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 9
+  window10:
+    needs: window9
+    if: needs.window9.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 10
+  window11:
+    needs: window10
+    if: needs.window10.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 11
+  window12:
+    needs: window11
+    if: needs.window11.outputs.state == 'waiting'
+    uses: ./.github/workflows/w113-later-registration-window.yml
+    with:
+      window: 12
+  register:
+    needs: [controls, window1, window2, window3, window4, window5, window6, window7, window8, window9, window10, window11, window12]
+    if: ${{ !cancelled() && needs.controls.result == 'success' && contains(needs.*.outputs.state, 'ready') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: research/math-fleet/workers/w113/release/final
+      DELIVERY: ${{ needs.window1.outputs.delivery || needs.window2.outputs.delivery || needs.window3.outputs.delivery || needs.window4.outputs.delivery || needs.window5.outputs.delivery || needs.window6.outputs.delivery || needs.window7.outputs.delivery || needs.window8.outputs.delivery || needs.window9.outputs.delivery || needs.window10.outputs.delivery || needs.window11.outputs.delivery || needs.window12.outputs.delivery }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: true
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/release/clean-batches/register_delivery.py
+          /research/math-fleet/workers/w113/release/clean-batches/clean_batch.py
+          /research/math-fleet/workers/w113/release/clean-batches/stock_checker.py
+          /research/math-fleet/workers/w113/release/final/batch_plan.py
+    - name: Reconstruct multipart sources and authenticate the full native and original official evidence
+      run: python3 -S research/math-fleet/workers/w113/release/clean-batches/register_delivery.py build . "$DELIVERY" later-registrations
+    - name: Commit the nine complete original registrations on W113
+      run: python3 -S research/math-fleet/workers/w113/release/clean-batches/register_delivery.py publish . "$DELIVERY" later-registrations
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: w113-original-batch-registrations-${{ env.DELIVERY }}-${{ github.run_attempt }}
+        path: |
+          registration-commit.json
+          later-registrations/
+        if-no-files-found: warn
+        retention-days: 30
+  timeout:
+    needs: window12
+    if: needs.window12.outputs.state == 'waiting'
+    runs-on: ubuntu-24.04
+    steps:
+    - run: |
+        echo 'The observer exhausted 24 hours before the pinned positive delivery appeared. Rerun this workflow or trigger it through the registered delivery path. No registration was issued.' >> "$GITHUB_STEP_SUMMARY"
+        exit 1
