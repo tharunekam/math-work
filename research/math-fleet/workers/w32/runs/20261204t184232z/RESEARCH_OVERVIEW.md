@@ -321,3 +321,7 @@ The anchored shell equivalence, translation lemma and finite witness are staged 
 ## Generation 8: exact affine optimization and non-square sparse masks
 
 [Affine Gram optimization](research/continuations/lts-w32-20261205t085353z/AFFINE.md) gives a finite complete list of positive definite Gram matrices for optimizing any prescribed integer mask pair over every real invertible affine transformation. If fewer than n/2 actual distances occur, two independent integer collision normals force a primitive integral Gram representative of height at most 8L^4, where L bounds cross-difference coordinates. The 52 original square-mask tests show no improvement; the separate Eisenstein 12-point mask has six distances under its optimal triangular metric. [Eisenstein experiments](research/continuations/lts-w32-20261205t085353z/HEX.md) use two exhaustive methods over 2497 finite prescribed spectra, with no balanced size 2k+1 at k=2,…,6. These are restricted finite experiments, not an unrestricted root solution. The standalone affine/Eisenstein Lean candidate is uncompiled. The existing 403-declaration checker was observed queued; the preceding 396-declaration clean receipt remains authoritative.
+
+## Clean 403-declaration anchored-shell receipt
+
+[Run 47497133612](checks/run-47497133612/README.md) verified all 403 declarations on pinned Lean, zero errors and warnings, allowed axioms only. The complete printed receipt and diagnostics are archived. The affine/Eisenstein extension remains uncompiled. No official root acceptance.
