@@ -20,7 +20,7 @@ theorem folded_coefficient {n p k : ℕ} (hn : 2 ≤ n) (hp : p ≤ 1) (hk : k<n
     atRoot n (coefficient n (foldExponent n p k)) =
       ((2*Real.cos (angle n p k) : ℝ):ℂ) := by
   have b := folded_exponent_le hp hk
-  rw [Erdos132.RegularCyclotomicCosine.evaluate_coefficient (by omega) (by omega),
+  rw [Erdos132.RegularCyclotomicCosine.evaluate_coefficient (n := n) (e := foldExponent n p k) (by omega) (by omega),
     folded_exponent_eq hp hk]
   change ((2*Real.cos (angle n p (min k (n-(k+p)))) : ℝ):ℂ) = _
   rw [(Erdos132.RegularChordOrder.folded_cosine hn hp hk).2]
@@ -38,7 +38,7 @@ theorem homogeneous_square {n p k : ℕ} (hn : 2 ≤ n) (hp : p ≤ 1) (hk : k<n
 /-- A unit-ring squared chord is 2 minus the same root coefficient. -/
 theorem normalized_internal {n k : ℕ} (hn : 2 ≤ n) (hk : k<n) :
     ((sqChord n 0 1 1 k : ℝ):ℂ) = 2-atRoot n (coefficient n (foldExponent n 0 k)) := by
-  rw [homogeneous_square hn (by decide) hk]
+  rw [homogeneous_square (p := 0) hn (by decide) hk]
   push_cast
   ring
 

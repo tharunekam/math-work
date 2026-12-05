@@ -56,7 +56,7 @@ theorem divisor_coefficient {m n p k : ℕ} (hm : 2 ≤ m) (hn : 0 < n) (hmn : m
     calc
       _ ≤ (n/m)*m := Nat.mul_le_mul_left _ (folded_exponent_le hp hk)
       _ = n := Nat.div_mul_cancel hmn
-  rw [expression_at_root,evaluate_coefficient hn (by omega),
+  rw [expression_at_root,evaluate_coefficient (n := n) (e := (n/m)*foldExponent m p k) hn (by omega),
     ←theta_divisor (by omega : 0<m) hn hmn,folded_exponent_eq hp hk]
   change ((2*Real.cos (angle m p (min k (m-(k+p)))) : ℝ):ℂ) = _
   rw [(Erdos132.RegularChordOrder.folded_cosine hm hp hk).2]
@@ -66,7 +66,7 @@ theorem inner_term_at_outer_root {m n k : ℕ} (hm : 2 ≤ m) (hn : 0 < n) (hmn 
     ((sqChord m 0 1 1 k : ℝ):ℂ) =
       (internalTerm n ((n/m)*foldExponent m 0 k)).value (zeta n) := by
   change _ = (2:ℂ)-(doubledCosine n ((n/m)*foldExponent m 0 k)).value (zeta n)
-  rw [divisor_coefficient hm hn hmn (by decide) hk]
+  rw [divisor_coefficient (p := 0) hm hn hmn (by decide) hk]
   unfold sqChord
   push_cast
   ring
