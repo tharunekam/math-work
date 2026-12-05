@@ -1,0 +1,7 @@
+# Single-vertex search through order 16
+
+This research certificate treats every nonempty finite simple graph with at most 16 vertices and minimum degree at least three. Such a graph contains a cycle of length four or eight. The search starts with a single named vertex, with no triangle or connectedness hypothesis. Daniel Garcia proved the stronger mathematical bound through order 23 with SAT and DRAT in [arXiv:2609.04686](https://arxiv.org/abs/2609.04686). The [published archive](https://doi.org/10.5281/zenodo.22180583) contains Garcia's computational evidence.
+
+The independently generated search has 10,758 configurations. Identifying isomorphic configurations leaves 879, and earlier forbidden-subgraph embeddings suffice to retain 444. The independent reader also decodes the emitted Lean numeral declarations, enumerates every candidate set of at most three neighbors, and verifies each forbidden path, closing cycle and embedding. The research result still needs a checked semantic theorem connecting the one-vertex root to the graph hypothesis. W243's registered Lean candidate continues to use the smaller 98-row triangle proof.
+
+Run `node build.cjs rebuilt` to reproduce the packet, the Lean row declarations and the replay report. The proof numbers have been independently generated and rechecked with Node's standard library. SHA-256 readback values for the uncompressed tree, quotient and final packet are in `replay.json`.
