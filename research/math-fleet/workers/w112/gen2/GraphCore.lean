@@ -1,4 +1,4 @@
-import StoppingFamilies
+import StoppingComponents
 
 /-! A nonempty stopping subfamily of missing ridges with a common codimension-two
 face would contain a graph cut. Such a cut contradicts the actual integral
@@ -186,5 +186,52 @@ theorem no_rank_two_core {m p : ℕ} {X C : Family m} {F : Face m}
         exact cross v u vf uf vp up
       · simp [up,vp] at hit
   exact (Finset.mem_filter.mp (sub markedOld)).2.2 old
+
+
+/-- An arbitrary number of arbitrarily large deficient components can be filled
+if each initially shares a codimension-two core. The core can vary by component. -/
+theorem extend_of_graph_components {m n : ℕ} {X : Family m} (hn : 2 ≤ n)
+    (hX : IsComplex X) (hd : HasDim X n) (ha : Acyclic X)
+    (lower : ∀ s : Face m, s.card=n-1 → s∈X)
+    (blocks : ∀ e∈missing X n, ∃ C : Family m, e∈C ∧
+      W112.StoppingComponents.Isolated C X n ∧ ∃ F : Face m, F.card+2=n ∧ ∀ s∈C, F⊆s) :
+    ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ e : Face m, e.card=n → e∈Y := by
+  classical
+  let F := Finset.univ.filter (fun Y : Family m => X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y)
+  have start : X∈F := Finset.mem_filter.mpr ⟨Finset.mem_univ _,Finset.Subset.rfl,hX,hd,ha⟩
+  obtain ⟨Y,hy,best⟩ := Finset.exists_max_image F Finset.card ⟨X,start⟩
+  obtain ⟨grow,hY,dy,ay⟩ := (Finset.mem_filter.mp hy).2
+  have maximal (Z : Family m) (strict : Y ⊂ Z) (cz : IsComplex Z) (dz : HasDim Z n) (az : Acyclic Z) : False := by
+    have hz : Z∈F := Finset.mem_filter.mpr ⟨Finset.mem_univ _,grow.trans (Finset.ssubset_iff_subset_ne.mp strict).1,cz,dz,az⟩
+    exact (not_le_of_gt (Finset.card_lt_card strict)) (best Z hz)
+  refine ⟨Y,grow,hY,dy,ay,?_⟩
+  intro e de
+  by_contra miss
+  have current : e∈missing Y n := Finset.mem_filter.mpr ⟨Finset.mem_univ _,de,miss⟩
+  have inc : missing Y n ⊆ missing X n := by
+    intro t ht
+    obtain ⟨dt,out⟩ := (Finset.mem_filter.mp ht).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,dt,fun h => out (grow h)⟩
+  obtain ⟨C,ec,closed,Fcore,dcore,core⟩ := blocks e (inc current)
+  let D := C ∩ missing Y n
+  have keep : W112.StoppingComponents.Isolated D Y n := by
+    refine ⟨Finset.inter_subset_right,?_⟩
+    intro f hf q hq near
+    exact Finset.mem_inter.mpr ⟨closed.2 f (Finset.mem_inter.mp hf).1 q (inc hq) near,hq⟩
+  have shift : n-1+1=n := by omega
+  have allstop : Stopping (missing Y n) := by
+    have result := W112.StoppingFamilies.missing_stops (d:=n-1) hY dy ay (by omega) maximal
+    rwa [shift] at result
+  have stop : Stopping D := by
+    intro t ht j off
+    obtain ⟨q,hq,jq,sub⟩ := allstop t (keep.1 ht) j off
+    have cap := Finset.card_le_card (Finset.union_subset (Finset.subset_insert j t) sub)
+    rw [Finset.card_insert_of_notMem off,(Finset.mem_filter.mp (keep.1 ht)).2.1] at cap
+    exact ⟨q,keep.2 t ht q hq cap,jq,sub⟩
+  have ne : D.Nonempty := ⟨e,Finset.mem_inter.mpr ⟨ec,current⟩⟩
+  have complete (s : Face m) (ds : s.card=n-1) := grow (lower s ds)
+  exact no_rank_two_core hn ay complete keep.1 stop ne dcore
+    (fun s hs => core s (Finset.mem_inter.mp hs).1)
 
 end W112.GraphCore
