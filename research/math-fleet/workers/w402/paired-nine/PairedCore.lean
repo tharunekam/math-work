@@ -1250,7 +1250,7 @@ theorem pairedRow_sound (db : ℕ → SearchRow) (masks : ℕ → ℕ)
       have branch := indexedAll_get _ _ _ verified atIndex
       have equalities := components atIndex
       right
-      simpa only [Nat.zero_add,if_neg (Nat.lt_irrefl _),if_pos rfl,pairedBranch,
+      simpa only [Nat.zero_add,if_neg (Nat.lt_irrefl _),if_pos rfl,if_pos True.intro,pairedBranch,
         equalities.1,equalities.2,Bool.or_eq_true] using branch
 
 end Erdos64BoundedCycles

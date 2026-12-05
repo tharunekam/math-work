@@ -41,8 +41,7 @@ def run_command(command, directory, log, timeout, environment=None):
 
 def archive_original_receipts(receipts):
     archives = (
-        (15957332682,"3bd2b0db3d038a0a020c7180aa492ddd391c55a3685bd9d117ebb7034c4947db"),
-        (15955552768,"4d87f65e5fd68148dd41df7aae99739c2a0a929b18c3c10e2d44a659f8606eff"),
+        (15958292298,"61396564f0f80b3ab93ac615830b7e406db878e57643b71a8f73e568d9efb8e9"),
     )
     for artifact, expected in archives:
         target = receipts / ("original-" + str(artifact) + ".zip")
@@ -105,6 +104,26 @@ def observe_w141(receipts):
     print("W141_OBSERVATION " + json.dumps(evidence,sort_keys=True),flush=True)
 
 
+
+def observe_w129(receipts):
+    evidence = {"observed_at_utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())}
+    for name, url in (
+        ("submission","https://www.lefttosolve.com/api/submissions/bc99e72730dad4652fd1141d"),
+        ("receipt","https://www.lefttosolve.com/r/38153"),
+    ):
+        try:
+            with urllib.request.urlopen(url,timeout=30) as response:
+                raw = response.read()
+            (receipts / ("w129-" + name + ".raw")).write_bytes(raw)
+            evidence[name + "_sha256"] = hashlib.sha256(raw).hexdigest()
+            if name == "submission" and len(raw) <= 32768:
+                print("W129_SUBMISSION_PUBLIC " + raw.decode("utf-8"),flush=True)
+        except Exception as error:
+            evidence[name + "_error"] = str(error)
+    write_json(receipts / "w129-observation.json",evidence)
+    print("W129_OBSERVATION " + json.dumps(evidence,sort_keys=True),flush=True)
+
+
 def main(worker, replay, mathlib, lean_bin):
     replay.mkdir(parents=True,exist_ok=True)
     receipts = replay / "receipts"
@@ -123,6 +142,7 @@ def main(worker, replay, mathlib, lean_bin):
     if len(source_names) != 2:
         raise ValueError("incomplete fixed-source inputs")
     observe_w141(receipts)
+    observe_w129(receipts)
     regenerated = replay / "regenerated"
     regeneration = run_command([sys.executable,worker / "search/paired_nine.py",worker,regenerated],
         replay,receipts / "regeneration.log",300)

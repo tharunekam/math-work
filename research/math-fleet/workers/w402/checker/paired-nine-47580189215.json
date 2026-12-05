@@ -1,0 +1,60 @@
+{
+  "run_id": 47580189215,
+  "job_id": 145862619419,
+  "source_commit": "9719bfced2e5ecea7368422d0d8d6781480724f2",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_regeneration": {
+    "exit": 0,
+    "complete_files": 7,
+    "fixed_pilot_sources_match": true
+  },
+  "kernel": {
+    "module": "PairedCore",
+    "exit": 1,
+    "source_sha256": "20ea240d196020f70f26a83379fc45ee1e56588b575e93cc81fc6bcfe8e3a566",
+    "diagnostic": "PairedCore.lean:1253:6: error: Type mismatch: After simplification, term\r\n2026-12-05T23:12:02.8308105Z   branch\r\n2026-12-05T23:12:02.8308394Z  has type\r\n2026-12-05T23:12:02.8308671Z   (if True then\r\n2026-12-05T23:12:02.8309288Z       localWith distance ((db idx).order + 1) (augmentedMask (db idx).order (masks idx) (db idx).pivot (db idx).order)\r\n2026-12-05T23:12:02.8310013Z           entries[(db idx).order].2 ||\r\n2026-12-05T23:12:02.8310629Z         maskedAction db masks idx (db idx).order ((db idx).order + 1) (masks idx) (db idx).pivot (db idx).order\r\n2026-12-05T23:12:02.8311258Z           entries[(db idx).order].1\r\n2026-12-05T23:12:02.8311612Z     else true) =\r\n2026-12-05T23:12:02.8311906Z     true\r\n2026-12-05T23:12:02.8312194Z but is expected to have type\r\n2026-12-05T23:12:02.8312824Z   localWith distance ((db idx).order + 1) (augmentedMask (db idx).order (masks idx) (db idx).pivot (db idx).order)\r\n2026-12-05T23:12:02.8313500Z         entries[(db idx).order].2 =\r\n2026-12-05T23:12:02.8314066Z       true ∨\r\n2026-12-05T23:12:02.8314645Z     maskedAction db masks idx (db idx).order ((db idx).order + 1) (masks idx) (db idx).pivot (db idx).order\r\n2026-12-05T23:12:02.8315261Z         entries[(db idx).order].1 =\r\n2026-12-05T23:12:02.8315603Z       true\r\n2026-12-05T23:12:02.8315741Z \r\n2026-12-05T23:12:02.8769070Z "
+  },
+  "repair": "Include the explicitly true conditional in the final simplification of the fresh-neighbor branch",
+  "artifact": {
+    "id": 15958292298,
+    "name": "w402-paired-nine-windows-47580189215",
+    "size_in_bytes": 22828,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15958292298",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15958292298/zip",
+    "expired": false,
+    "created_at": "2026-12-05T23:12:04Z",
+    "expires_at": "2027-01-04T23:12:03Z",
+    "updated_at": "2026-12-05T23:12:04Z",
+    "digest": "sha256:61396564f0f80b3ab93ac615830b7e406db878e57643b71a8f73e568d9efb8e9",
+    "workflow_run": {
+      "id": 47580189215,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w402",
+      "head_sha": "9719bfced2e5ecea7368422d0d8d6781480724f2"
+    }
+  },
+  "decoded_job_log": "checker/paired-nine-47580189215.log",
+  "decoded_job_log_sha256": "bc838fe5f250b1d28154af80e423a2a22f29547f517b6c7df1510ca16ef42e35",
+  "original_archives_recovered": [
+    {
+      "artifact": 15957332682,
+      "path": "checker/paired-nine-47577850506.zip",
+      "sha256": "3bd2b0db3d038a0a020c7180aa492ddd391c55a3685bd9d117ebb7034c4947db"
+    },
+    {
+      "artifact": 15955552768,
+      "path": "checker/semantic-47558118815.zip",
+      "sha256": "4d87f65e5fd68148dd41df7aae99739c2a0a929b18c3c10e2d44a659f8606eff"
+    }
+  ],
+  "raw_zip_in_worker": false,
+  "whole_distance_nine_kernel_checked": false,
+  "w141_observation": {
+    "canonical": "21e2228b191b5b2fbe6331b511bbb37051cda5f2",
+    "canonical_http_status": 404,
+    "observed_at_utc": "2026-12-05T23:10:55Z",
+    "submission_error": "HTTP Error 403: Forbidden"
+  }
+}
