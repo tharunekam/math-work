@@ -1,0 +1,86 @@
+name: Verify W116 open-batch priority against the merged publisher
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths: ['.github/workflows/w47-w116-postmerge-census.yml']
+permissions:
+  contents: read
+jobs:
+  census:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c6b34b18681559e2f4a6d87cd5fcfaaa8c2a7262
+          sparse-checkout: |
+            /tools/oma_publish.py
+            /verification/oma-publication/verified-fork.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Audit the immutable five-file packet against every open batch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export PYTHONUNBUFFERED=1
+          python - <<'PY'
+          import gzip, json, os
+          from pathlib import Path
+          from tools import oma_publish as pub
+
+          root = Path.cwd()
+          release = json.loads((root / pub.VERIFIED_FORK).read_bytes())
+          assert release["head"] == "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8"
+          assert pub.git_text(root, "hash-object", "tools/oma_publish.py") == "633e7521ecf0ee13716a34a1adc7514afb6b119a"
+          revision, path = pub.receipt_location(release["packet"])
+          url = "https://github.com/" + pub.MATH_WORK + ".git"
+          pub.git(root, "fetch", "--depth=1", "--filter=blob:none", url, revision, timeout=90)
+          packet = pub.repo_json(root, revision, path)
+          paths = set(packet["exclusion_paths"])
+          assert len(paths) == 13 and len(packet["files"]) == release["file_count"] == 5
+
+          state_dir = Path(os.environ["RUNNER_TEMP"]) / "w116-native-priority"
+          state_dir.mkdir()
+          oma = state_dir / "signed-checkout.git"
+          pub.run("git", "init", "--quiet", "--bare", str(oma))
+          pub.git(oma, "remote", "add", "origin", "https://github.com/" + pub.FORK + ".git")
+          pub.git(oma, "remote", "add", "upstream", "https://github.com/" + pub.UPSTREAM + ".git")
+          pub.git(oma, "config", "remote.upstream.promisor", "true")
+          pub.git(oma, "config", "remote.upstream.partialclonefilter", "blob:none")
+          pub.git(oma, "fetch", "--depth=1", "--filter=blob:none", "upstream", "refs/heads/main", timeout=120)
+          canonical = pub.checkout_commit(oma, "FETCH_HEAD")
+          report = {"source": release, "canonical_at_start": canonical, "utc": pub.timestamp()}
+          state = {}
+          try:
+              print("Reading immutable revisions of all open batches from", canonical, flush=True)
+              competing = pub.verified_git_batch_paths(oma, canonical, state_dir, state)
+              report["total_distinct_paths"] = len(competing)
+              report["intersections"] = sorted(competing & paths)
+              report["canonical_at_end"] = pub.git_text(oma, "ls-remote", "upstream", "refs/heads/main").split()[0]
+              report["signed_priority"] = pub.site_earliest(paths)
+              report["pr_priority"] = pub.earlier_paths(paths, include_owner=True)
+              report["complete_inventory"] = True
+              if report["intersections"] or report["signed_priority"] or report["pr_priority"]:
+                  raise RuntimeError("The packet intersects an existing filing")
+          except Exception as error:
+              report["error"] = str(error)
+              raise
+          finally:
+              report["cached_revision_count"] = len(state.get("verified_git_batch_files", {}))
+              report["finished_at"] = pub.timestamp()
+              with gzip.open("w116-priority-state.json.gz", "wt", encoding="utf-8") as stream:
+                  json.dump(state, stream, sort_keys=True)
+              Path("w116-postmerge-priority.json").write_text(json.dumps(report, indent=2) + "\n")
+              print(json.dumps({k:v for k,v in report.items() if k != "source"}, indent=2))
+          PY
+      - name: Save the complete or partial immutable revision census
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w116-postmerge-priority-${{ github.run_id }}
+          path: |
+            w116-postmerge-priority.json
+            w116-priority-state.json.gz
+          if-no-files-found: warn
