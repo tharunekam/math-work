@@ -1,0 +1,65 @@
+{
+  "corrected_sources_commit": "1dc91659fbecab72cd23a9c8f97d0b4c390823b5",
+  "source_revisions": {
+    "AP": "55270df807213fc3584523d09e0311d7dc073ff5",
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "runs": [
+    {
+      "id": 47540734351,
+      "job": 145738186142,
+      "head": "9dc494815f4ade73469ed2b75df3fc0c6cf863b6",
+      "exit": 1,
+      "verified_modules": 15,
+      "total_modules": 16,
+      "failed": [
+        "UnboundedMultiplicity"
+      ],
+      "diagnostic": "Three elaboration recursion depth errors and a True goal produced by simp."
+    },
+    {
+      "id": 47543009053,
+      "job": 145745276206,
+      "head": "66c3f6f8db37fc7090fbf592a6bb5781ddc1c834",
+      "exit": 1,
+      "verified": [
+        "APSource",
+        "ResidueData",
+        "StrongSeeds",
+        "OccupancyWeights",
+        "SeedWindow"
+      ],
+      "failed": [
+        "PrimeAPWindow"
+      ],
+      "blocked_on_failed_module": [
+        "ExactSeedOccupancy",
+        "StrongSeedOccupancy"
+      ],
+      "diagnostic": "The expected partially applied thetaAP function was not expanded by simplification. The corrected source rewrites by a locally proved function equality."
+    },
+    {
+      "id": 47551324339,
+      "job": 145771456452,
+      "head": "4419f8e0e65b0446bf30685d9e529e68ff218030",
+      "exit": 1,
+      "verified": [],
+      "diagnostic": "Prerequisite installation failed before the proof phase. The distribution toolchain manager reports: binary package was not provided for 'linux'. The replacement workflow pins elan 4.2.3 and its Linux installer SHA256."
+    }
+  ],
+  "corrected_workflows": [
+    {
+      "path": ".github/workflows/w47-a154258-multiplicity.yml",
+      "run": 47554538915
+    },
+    {
+      "path": ".github/workflows/w47-proportional-prime-occupancy.yml",
+      "run": 47554538951
+    },
+    {
+      "path": ".github/workflows/w47-periodic-incidence.yml",
+      "run": 47554538957
+    }
+  ]
+}
