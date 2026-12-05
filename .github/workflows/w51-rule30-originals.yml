@@ -11,8 +11,8 @@ env:
 jobs:
   audit:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: ubuntu-slim
-    timeout-minutes: 15
+    runs-on: macos-15
+    timeout-minutes: 35
     permissions:
       actions: read
       contents: read
@@ -34,8 +34,8 @@ jobs:
   objects:
     if: always() && needs.audit.result != 'cancelled' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
     needs: audit
-    runs-on: ubuntu-slim
-    timeout-minutes: 15
+    runs-on: macos-15
+    timeout-minutes: 35
     permissions:
       actions: read
       contents: write
