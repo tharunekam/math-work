@@ -1,0 +1,40 @@
+name: Independently replay the 4096-bit terminal prime bound
+on:
+  push:
+    branches: [research/math-fleet/w154]
+    paths:
+      - '.github/workflows/w154-terminal-replay.yml'
+      - 'research/math-fleet/workers/w154/valuation53/terminal-capacity/rebuild_terminal_4096.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    defaults:
+      run:
+        working-directory: research/math-fleet/workers/w154/valuation53/terminal-capacity
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w154/valuation53/terminal-capacity
+      - name: Verify every Fermat test in a separate big-integer implementation
+        run: python3 rebuild_terminal_4096.py result
+      - name: Check both trial-divisor sieves through the high-exponent endpoint
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -Wall -Werror hybrid_from_certified_range.cpp -lgmpxx -lgmp -o hybrid
+          g++ -std=c++20 -O3 -Wall -Werror replay_hybrid_from_range.cpp -o independent
+          ./hybrid result/terminal-4096-pairs.txt 4699 1000000 4096 2478 | tee result/hybrid.txt
+          ./independent result/terminal-4096-pairs.txt 4698 1000000 4096 2478 | tee result/independent.txt
+          grep -Fx 'last 4698 16759795' result/hybrid.txt
+          grep -Fx '4698 37512 16759795' result/independent.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w154-terminal-4096-replay
+          path: research/math-fleet/workers/w154/valuation53/terminal-capacity/result
+          if-no-files-found: warn
