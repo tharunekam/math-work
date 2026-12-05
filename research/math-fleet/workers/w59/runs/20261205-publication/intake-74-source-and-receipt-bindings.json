@@ -1,0 +1,237 @@
+{
+  "changes_against_intake": "3d4a3c19e8b7060119676e629bf508620d4e42b2",
+  "intake": "ea51ab545c44539ac784e03017fd23d9c463aa67",
+  "old_count": 68,
+  "new_count": 74,
+  "retired": [
+    "proofs/oeis-a093811.R2.H3.R1.H1.lean"
+  ],
+  "added": [
+    {
+      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.lean",
+      "matches": true,
+      "bytes": 5522,
+      "blob": "93037afbd6ba1cc74bfe7ab82ed2269b5133abd1",
+      "proof_sha256": "41b3d9c0c40867bdfe010b9cec76152743eb6f06ec635ba970b64200fb4cda39",
+      "receipt_sha256": "11671d53aecd31e4c77242bda8727eaa9cb61107aad4f4c494935712fd04d17f",
+      "origin": "ca31c7733f8886b1c5c0b011fd42086a99e12ca8",
+      "verdict": {
+        "file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1",
+        "hypotheses": [
+          "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 7 8 9 = false ∧ g 6 7 9 = false ∧ g 6 8 9 = false ∧ g 4 5 6 = false) →\n  (g 7 10 11 = false ∧ g 5 7 9 = false) →\n  (g 2 3 4 = false) → (g 10 11 12 = false) →\n  joined 4 4 ∨ joined 5 3",
+          "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 7 8 9 = false ∧ g 6 7 9 = false ∧ g 6 8 9 = false ∧ g 4 5 6 = false) →\n  (g 7 10 11 = false ∧ g 5 7 9 = false) →\n  (g 2 3 4 = false) → (g 10 11 12 = true) →\n  joined 4 4 ∨ joined 5 3",
+          "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 7 8 9 = false ∧ g 6 7 9 = false ∧ g 6 8 9 = false ∧ g 4 5 6 = false) →\n  (g 7 10 11 = false ∧ g 5 7 9 = false) →\n  (g 2 3 4 = true) → (g 10 11 12 = false) →\n  joined 4 4 ∨ joined 5 3",
+          "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 7 8 9 = false ∧ g 6 7 9 = false ∧ g 6 8 9 = false ∧ g 4 5 6 = false) →\n  (g 7 10 11 = false ∧ g 5 7 9 = false) →\n  (g 2 3 4 = true) → (g 10 11 12 = true) →\n  joined 4 4 ∨ joined 5 3"
+        ],
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1.main",
+        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2",
+        "errors": [],
+        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2.H1",
+        "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.lean",
+        "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_8cecf7bc0ad077051ddc4c02c47c6f1d\n'OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.H3.lean",
+      "matches": true,
+      "bytes": 211064,
+      "blob": "949eb940fb7425b3d0ae38d5492bc46b78e524b3",
+      "proof_sha256": "365b9f20c7535abb7bdd598e9430cc06e4be235bb1a3b5f623a90b2de6e9cd62",
+      "receipt_sha256": "41142247039d5d68658ab79adcc6cab67919c9be1208a378c623b6c05bc870fa",
+      "origin": "ca31c7733f8886b1c5c0b011fd42086a99e12ca8",
+      "verdict": {
+        "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.H3.lean",
+        "type": "step",
+        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.H3",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2_H1_R1.H3",
+        "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.lean",
+        "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_f425577a05158312563000e34a2e83a5\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1.H3.lean",
+      "matches": true,
+      "bytes": 1935,
+      "blob": "92939bdf6a7e4a53d836e61a54438bf6341fbc23",
+      "proof_sha256": "455bdb68573a610cf0dcbca53df9d902c40e7d0eacc7559217b1f8141588f165",
+      "receipt_sha256": "1aabd269ed3e82182a65beff8ac82bb34b768d2f718dd4d3aeb2afc07255174e",
+      "origin": "10d74c7754e87a20b180aea31b33dc67b28ec7eb",
+      "verdict": {
+        "file": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1.H3.lean",
+        "type": "step",
+        "problem": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1.H3",
+        "ok": true,
+        "kind": "step",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R1_H3_R1_H2_R2_H2_R4_H2_R1_H1_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1_H3_R1_H2_R2_H2_R4_H2_R1_H1_R1_H2_R1.H3",
+        "prerequisite": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1.lean",
+        "needsReduction": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_9e1ae10487526f8a3f9bbabe10eb0c7b\nOMASubmission_3090.lean:47:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "path": "reductions/mo-361229.R1.lean",
+      "matches": true,
+      "bytes": 2475,
+      "blob": "1076c1f64ae39fd3b80a5a03865465e818357253",
+      "proof_sha256": "5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3",
+      "receipt_sha256": "d1ac7fefe714461db9281ddf94d1547aff137f6b0e862a3869468c8aa0e901db",
+      "origin": "eee18e360297b473d52218566cd874c1c021dd0e",
+      "verdict": {
+        "file": "reductions/mo-361229.R1.lean",
+        "type": "reduction",
+        "problem": "mo-361229.R1",
+        "hypotheses": [
+          "∀ (R S : Type) [CommRing R] [CommRing S]\n    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsDomain R],\n    (profCompl R ≃+* profCompl S) → IsReduced S",
+          "∀ (p : ℕ) [Fact p.Prime] (R S : Type) [CommRing R] [CommRing S]\n    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsDomain R] [CharP R p],\n    (profCompl R ≃+* profCompl S) → Nat.card (minimalPrimes S) = 1",
+          "∀ (R S : Type) [CommRing R] [CommRing S]\n    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsDomain R] [CharZero R],\n    (profCompl R ≃+* profCompl S) → Nat.card (minimalPrimes S) = 1"
+        ],
+        "module": "OMAReductions.R_mo_361229_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_mo_361229_R1.main",
+        "imports": "OMAStatements.S_mo_361229",
+        "errors": [],
+        "target": "type_of% @OMA.S_mo_361229.main",
+        "decl": "OMA.S_mo_361229.main",
+        "prerequisite": "statements/mo-361229.lean",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_1.lean:45:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:46:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:47:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:51:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:53:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:54:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMA_AUDIT_681061f282f3afc9b76554d5104a539d\n'OMA.R_mo_361229_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "path": "proofs/mo-361229.R1.H1.lean",
+      "matches": true,
+      "bytes": 71648,
+      "blob": "07a0bb11bfc8b422d0c4af6fc813245718b260ab",
+      "proof_sha256": "d7d47f4abcd01836d1a0c0121f23323055198694dc6dc518d5f49f9751760935",
+      "receipt_sha256": "a5de45d16f10c340174e306af60c8a9ac34f7f2e056698177bc8442420b39b9f",
+      "origin": "eee18e360297b473d52218566cd874c1c021dd0e",
+      "verdict": {
+        "file": "proofs/mo-361229.R1.H1.lean",
+        "type": "step",
+        "problem": "mo-361229.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_361229_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1.H1",
+        "prerequisite": "reductions/mo-361229.R1.lean",
+        "needsReduction": "mo-361229.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1203:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1204:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1211:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1212:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1223:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1257:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1258:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1389:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1456:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1476:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1535:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1539:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1544:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1560:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1562:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1565:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1.lean:1566:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMA_AUDIT_0fbe61a9a1b7513a9679607b40f7b5d2\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.lean",
+      "matches": true,
+      "bytes": 3007,
+      "blob": "49e5000ce9d571a00068c6073c4ee970487dea8c",
+      "proof_sha256": "0621afd043fd6f8ac3e813e2d4addb671aade1eda1cc4060d814240ff0a3ec64",
+      "receipt_sha256": "072b6694f5398602502fcbc9fc55a13a83c55e061f80bac58d59cd2638635510",
+      "origin": "3853caa01d8f5cfdee2718dd4302b3919ca1aeb7",
+      "verdict": {
+        "file": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1",
+        "hypotheses": [
+          "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 7 8 9 = false ∧ g 6 7 9 = true ∧ g 6 8 9 = true ∧ g 3 4 5 = false) →\n  (g 10 11 12 = false ∧ g 7 9 10 = false) →\n  g 1 2 3 = false →\n  joined 4 4 ∨ joined 5 3",
+          "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 7 8 9 = false ∧ g 6 7 9 = true ∧ g 6 8 9 = true ∧ g 3 4 5 = false) →\n  (g 10 11 12 = false ∧ g 7 9 10 = false) →\n  g 1 2 3 = true →\n  joined 4 4 ∨ joined 5 3"
+        ],
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1.main",
+        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.H4",
+        "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean",
+        "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_ac7c602294d4cb2b21a97b42638aa250\n'OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1_H4_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "path": "proofs/oeis-a093811.R1.H3.R1.H2.lean",
+      "matches": true,
+      "bytes": 38506,
+      "blob": "1d23906728c5990f74c92bc67f9640a287fb754a",
+      "proof_sha256": "adbf2c2493541e210de2984f0b17cabbcb0bb6f2344def677df8a73b7cb4ba26",
+      "receipt_sha256": "4f7d583a248d36d6e7f687dc16edb392a4f6d5aecfe05ba7b08c17da3e256ab6",
+      "origin": "572b549c0a9196f364cc95a871b02bf658d4363c",
+      "verdict": {
+        "file": "proofs/oeis-a093811.R1.H3.R1.H2.lean",
+        "type": "step",
+        "problem": "oeis-a093811.R1.H3.R1.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_oeis_a093811_R1_H3_R1",
+        "errors": [],
+        "target": "OMA.R_oeis_a093811_R1_H3_R1.H2",
+        "prerequisite": "reductions/oeis-a093811.R1.H3.R1.lean",
+        "needsReduction": "oeis-a093811.R1.H3.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_3184.lean:126:6: warning: Unused tactic linter: `change w (low * 10 ^ places + (i * 10 ^ places + j)) = _` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nOMA_AUDIT_ea8b1989c2d9e4266c4f67ed5000df94\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    }
+  ],
+  "ordered_pairs": [
+    [
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.lean",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.H3.lean"
+    ],
+    [
+      "reductions/mo-361229.R1.lean",
+      "proofs/mo-361229.R1.H1.lean"
+    ]
+  ],
+  "priority_and_main_targets": [
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.lean",
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.R1.H3.lean",
+    "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1.H3.lean",
+    "reductions/mo-361229.R1.lean",
+    "proofs/mo-361229.R1.H1.lean",
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.lean",
+    "proofs/oeis-a093811.R1.H3.R1.H2.lean",
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H4.lean",
+    "proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean",
+    "reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean",
+    "proofs/Erdos1052.erdos_1052.R49.H2.R1.H3.lean",
+    "proofs/Erdos1052.erdos_1052.R49.H2.R1.H2.lean",
+    "proofs/Erdos28.erdos_28.R1.H1.R3.H1.lean",
+    "proofs/Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H2.R1.H3.R1.H2.R1.H2.lean"
+  ]
+}
