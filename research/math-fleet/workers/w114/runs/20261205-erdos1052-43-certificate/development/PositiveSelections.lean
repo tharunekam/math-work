@@ -116,7 +116,9 @@ theorem children_cover {comp : ℕ → Bool} {b c D z : ℕ} {xs : List ℕ}
     change (if b < y ∧ y < z ∧ y ≠ 23 ∧ y ≠ 137 ∧ y ≠ 547 ∧ comp y = false then
       some (y, c-j.val, D*2^k.val, sorted) else none) = _
     rw [if_pos ⟨hb,hz,hn23,hn137,hn547,hc⟩]
-  · ext f
-    simp [sorted, hs']
+  · change sorted.toFinset = insert y (xs.toFinset \ U)
+    rw [← hs']
+    ext f
+    simp [sorted]
 
 end MathFleet.W114.PositiveSelections
