@@ -24,6 +24,36 @@ open Finset
 
 namespace Erdos19Packing
 
+/-- Split the shared supports into pairs and heavy supports. -/
+theorem pair_heavy_union {n : ℕ} (K : Finset (Finset (Fin n)))
+    (ranks : ∀ A ∈ K, 2 ≤ A.card) :
+    K.filter (fun A => A.card = 2) ∪ K.filter (fun A => 3 ≤ A.card) = K := by
+  classical
+  ext A
+  simp only [mem_union, mem_filter]
+  constructor
+  · rintro (h | h) <;> exact h.1
+  · intro h
+    have hr := ranks A h
+    by_cases two : A.card = 2
+    · exact Or.inl ⟨h,two⟩
+    · exact Or.inr ⟨h,by omega⟩
+
+/-- Label a sparse family injectively with the shared palette. -/
+theorem exists_heavy_injection {n : ℕ} (H : Finset (Finset (Fin n))) (cap : H.card ≤ n)
+    (fallback : Fin n) : ∃ c : Finset (Fin n) → Fin n, Set.InjOn c (H : Set (Finset (Fin n))) := by
+  classical
+  let c (A : Finset (Fin n)) : Fin n := if h : A ∈ H
+    then Fin.castLE cap (H.equivFin ⟨A,h⟩) else fallback
+  have inj : Set.InjOn c (H : Set (Finset (Fin n))) := by
+    intro A hA B hB eqn
+    change A ∈ H at hA
+    change B ∈ H at hB
+    have labels : Fin.castLE cap (H.equivFin ⟨A,hA⟩) = Fin.castLE cap (H.equivFin ⟨B,hB⟩) := by
+      simpa only [c, dif_pos hA, dif_pos hB] using eqn
+    exact congrArg Subtype.val (H.equivFin.injective (Fin.castLE_injective cap labels))
+  exact ⟨c,inj⟩
+
 /-- An orientation certificate for the forest of two-element shared supports;
 there are at most n remaining heavy supports to be colored injectively. -/
 def SparseForestCovered {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n) : Prop :=
@@ -45,25 +75,8 @@ theorem sparse_forest_chromaticNumber {V : Type*} {n : ℕ} (C : Erdos19.EFLConf
   let P := K.filter (fun A => A.card = 2)
   let H := K.filter (fun A => 3 ≤ A.card)
   obtain ⟨cap, tail, head, level, shape, growth, childUnique⟩ := covered
-  have union : P ∪ H = K := by
-    ext A
-    simp only [P, H, mem_union, mem_filter]
-    constructor
-    · rintro (h | h) <;> exact h.1
-    · intro h
-      have hr := ranks A h
-      by_cases two : A.card = 2
-      · exact Or.inl ⟨h,two⟩
-      · exact Or.inr ⟨h,by omega⟩
-  let c (A : Finset (Fin n)) : Fin n := if h : A ∈ H
-    then Fin.castLE cap (H.equivFin ⟨A,h⟩) else tail ∅
-  have inj : Set.InjOn c (H : Set (Finset (Fin n))) := by
-    intro A hA B hB eqn
-    change A ∈ H at hA
-    change B ∈ H at hB
-    have labels : Fin.castLE cap (H.equivFin ⟨A,hA⟩) = Fin.castLE cap (H.equivFin ⟨B,hB⟩) := by
-      simpa only [c, dif_pos hA, dif_pos hB] using eqn
-    exact congrArg Subtype.val (H.equivFin.injective (Fin.castLE_injective cap labels))
+  have union : P ∪ H = K := pair_heavy_union K ranks
+  obtain ⟨c,inj⟩ := exists_heavy_injection H cap (tail ∅)
   have l : ∀ A ∈ P ∪ H, ∀ B ∈ P ∪ H, A ≠ B → (A ∩ B).card ≤ 1 := by
     rw [union]
     exact linear
