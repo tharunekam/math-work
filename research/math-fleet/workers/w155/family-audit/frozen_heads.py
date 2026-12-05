@@ -50,19 +50,16 @@ def scan():
     heads["canonical"] = CANONICAL
     with tempfile.TemporaryDirectory() as tmp:
         roots = Path(tmp) / "roots.git"
-        leaves = Path(tmp) / "leaves.git"
         subprocess.run(["git", "init", "-q", "--bare", str(roots)], check=True)
-        subprocess.run(["git", "init", "-q", "--bare", str(leaves)], check=True)
-        fetch(roots, sorted(set(heads.values())), "tree:1")
+        fetch(roots, sorted(set(heads.values())), "blob:none")
         tables = {}
         for pr, commit in heads.items():
             top = entries(roots, commit)
             tables[pr] = {name: top[name] for name in ("proofs", "reductions") if name in top}
         nodes = sorted(set().union(*(set(x.values()) for x in tables.values())))
-        fetch(leaves, nodes, "tree:0")
         matches = {}
         for sha in nodes:
-            matches[sha] = {n: b for n, b in entries(leaves, sha).items() if n.startswith(FAMILIES)}
+            matches[sha] = {n: b for n, b in entries(roots, sha).items() if n.startswith(FAMILIES)}
         def family_entries(pr):
             return {d + "/" + name: blob for d, sha in tables[pr].items()
                     for name, blob in matches[sha].items()}
