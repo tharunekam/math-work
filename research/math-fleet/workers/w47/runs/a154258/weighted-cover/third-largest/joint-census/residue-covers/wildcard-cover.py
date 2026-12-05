@@ -29,7 +29,11 @@ def selftest(binary):
         quota = rng.randrange(n+1)
         widths = [rng.randint(1,min(n,5)) for _ in range(k)]
         cols = [[rng.randrange(w) for _ in range(n)] for w in widths]
-        actual = run(binary,n,quota,cols)["feasible"]
+        receipt = run(binary,n,quota,cols)
+        actual = receipt["feasible"]
+        if actual and "choices" in receipt:
+            assert len(receipt["choices"])==k
+            assert sum(all(col[r]!=v for col,v in zip(cols,receipt["choices"])) for r in range(n))<=quota
         expected = any(sum(all(col[r]!=v for col,v in zip(cols,choice)) for r in range(n))<=quota
                        for choice in itertools.product(*[range(w) for w in widths]))
         assert actual==expected,(i,n,quota,cols,expected,actual)

@@ -13,6 +13,7 @@ struct Column {
 struct Census {
     std::vector<Column> columns;
     unsigned wildcards = 0;
+    Rows chosen;
     uint64_t nodes = 0, cuts = 0;
     bool cover(const Rows& rows, const Rows& ids) {
         ++nodes;
@@ -94,7 +95,10 @@ struct Census {
         for (unsigned choice : options) {
             Rows rest;
             for (size_t r = 0; r < n; ++r) if (mapped[pivot][r] != choice) rest.push_back(rows[r]);
-            if (cover(rest,nextIds)) return true;
+            if (cover(rest,nextIds)) {
+                chosen[ids[pivot]]=choice;
+                return true;
+            }
         }
         return false;
     }
@@ -104,6 +108,7 @@ int main() {
     if (!(std::cin >> n >> k >> w) || !n || n>30000 || k>300 || w>n) return 2;
     Census search;
     search.wildcards=w;
+    search.chosen.assign(k,0);
     for (unsigned j=0;j<k;++j) {
         unsigned width;
         if (!(std::cin>>width) || !width || width>n) return 2;
@@ -115,5 +120,14 @@ int main() {
     std::iota(rows.begin(),rows.end(),0);
     std::iota(ids.begin(),ids.end(),0);
     const bool possible=search.cover(rows,ids);
-    std::cout<<"{\"feasible\":"<<(possible?"true":"false")<<",\"nodes\":"<<search.nodes<<",\"cuts\":"<<search.cuts<<"}\n";
+    std::cout<<"{\"feasible\":"<<(possible?"true":"false")<<",\"nodes\":"<<search.nodes<<",\"cuts\":"<<search.cuts;
+    if (possible) {
+        std::cout<<",\"choices\":[";
+        for (size_t i=0;i<search.chosen.size();++i) {
+            if (i) std::cout<<",";
+            std::cout<<search.chosen[i];
+        }
+        std::cout<<"]";
+    }
+    std::cout<<"}\n";
 }
