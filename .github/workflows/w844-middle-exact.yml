@@ -1,0 +1,106 @@
+name: Check an absolute A247824 middle-leaf evaluator
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - .github/workflows/w844-middle-exact.yml
+      - research/math-fleet/workers/w844/ranks/MiddleExact.lean
+      - research/math-fleet/workers/w844/ranks/MiddleBenchmark.lean
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  middle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      RANKS: research/math-fleet/workers/w844/ranks
+      BLOB: d5ea475988c77c992c738e53540978fbff041bb9
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w844/ranks/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          persist-credentials: false
+          path: formal
+      - name: Reconstruct the exact middle evaluator from its immutable dependency prefix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir results
+          gh api "repos/lefttosolve2/open-math-agents/git/blobs/$BLOB" --jq '.content' | base64 -d > donor.lean
+          test "$(git hash-object donor.lean)" = "$BLOB"
+          python3 - <<'PY'
+          import os,pathlib
+          source=pathlib.Path('donor.lean').read_text()
+          end=source.rindex('\nsection\n',0,source.index('\nnamespace H1Par\n'))
+          prefix=source[:end].split('\n',1)[1]
+          rank=pathlib.Path('work')/os.environ['RANKS']
+          pathlib.Path('formal/ExactMiddle.lean').write_text('import Mathlib\n'+prefix+'\n'+(rank/'MiddleExact.lean').read_text()+'\n'+(rank/'MiddleBenchmark.lean').read_text())
+          PY
+          sha256sum formal/ExactMiddle.lean > results/source.sha256
+      - name: Reproduce the upstream toolchain
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Elaborate the exact special-leaf sum and audit axiom closure
+        working-directory: formal
+        run: |
+          set -uo pipefail
+          echo 'lake env lean ExactMiddle.lean' > ../results/command.txt
+          lake env lean ExactMiddle.lean > ../results/check.stdout 2> ../results/check.stderr
+          rc=$?
+          echo "$rc" > ../results/check.exit
+          cat ../results/check.stdout
+          cat ../results/check.stderr >&2
+          test "$rc" = 0 || exit "$rc"
+          python3 - <<'PY'
+          import pathlib,re
+          text = pathlib.Path('../results/check.stdout').read_text()
+          m = re.search(r"'W844MiddleBenchmark\.exactMiddle' depends on axioms:\s*\[([^]]*)\]",text)
+          assert m and {s.strip() for s in m[1].split(',')} <= {'propext','Classical.choice','Quot.sound'}
+          PY
+      - name: Save complete independent lemma verdict
+        if: always() && hashFiles('results/check.exit') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,json,os,pathlib,subprocess
+          data={p.name:p.read_text() for p in pathlib.Path('results').glob('*') if p.name!='cache.log'}
+          record={k:os.environ[k] for k in ('BLOB','FCPIN','MATHPIN','GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT')}
+          record['files']=data
+          branch='research/math-fleet/w844'
+          file=f"research/math-fleet/workers/w844/verification/middle-exact-{record['GITHUB_RUN_ID']}-{record['GITHUB_RUN_ATTEMPT']}.json"
+          req={'branch':branch,'message':"W844: preserve absolute middle-sum kernel receipt",'content':base64.b64encode((json.dumps(record,indent=2)+'\n').encode()).decode()}
+          subprocess.run(['gh','api','--method','PUT',f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{file}",'--input','-'],input=json.dumps(req),text=True,check=True,stdout=subprocess.DEVNULL)
+          PY
+      - name: Preserve source and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w844-middle-exact-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            formal/ExactMiddle.lean
+            results/
