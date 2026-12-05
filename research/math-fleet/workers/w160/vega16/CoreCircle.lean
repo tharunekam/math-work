@@ -9,6 +9,128 @@ open W160VegaRounding
 
 abbrev C := Fin 8
 
+/- Closed arithmetic in Fin 8 under real-valued functions is normalized by
+the following finite table before invoking real polynomial tactics. -/
+private theorem addFin11 : (1 : C) + 1 = 2 := rfl
+private theorem addFin12 : (1 : C) + 2 = 3 := rfl
+private theorem addFin13 : (1 : C) + 3 = 4 := rfl
+private theorem addFin14 : (1 : C) + 4 = 5 := rfl
+private theorem addFin15 : (1 : C) + 5 = 6 := rfl
+private theorem addFin16 : (1 : C) + 6 = 7 := rfl
+private theorem addFin17 : (1 : C) + 7 = 0 := rfl
+private theorem addFin21 : (2 : C) + 1 = 3 := rfl
+private theorem addFin22 : (2 : C) + 2 = 4 := rfl
+private theorem addFin23 : (2 : C) + 3 = 5 := rfl
+private theorem addFin24 : (2 : C) + 4 = 6 := rfl
+private theorem addFin25 : (2 : C) + 5 = 7 := rfl
+private theorem addFin26 : (2 : C) + 6 = 0 := rfl
+private theorem addFin27 : (2 : C) + 7 = 1 := rfl
+private theorem addFin31 : (3 : C) + 1 = 4 := rfl
+private theorem addFin32 : (3 : C) + 2 = 5 := rfl
+private theorem addFin33 : (3 : C) + 3 = 6 := rfl
+private theorem addFin34 : (3 : C) + 4 = 7 := rfl
+private theorem addFin35 : (3 : C) + 5 = 0 := rfl
+private theorem addFin36 : (3 : C) + 6 = 1 := rfl
+private theorem addFin37 : (3 : C) + 7 = 2 := rfl
+private theorem addFin41 : (4 : C) + 1 = 5 := rfl
+private theorem addFin42 : (4 : C) + 2 = 6 := rfl
+private theorem addFin43 : (4 : C) + 3 = 7 := rfl
+private theorem addFin44 : (4 : C) + 4 = 0 := rfl
+private theorem addFin45 : (4 : C) + 5 = 1 := rfl
+private theorem addFin46 : (4 : C) + 6 = 2 := rfl
+private theorem addFin47 : (4 : C) + 7 = 3 := rfl
+private theorem addFin51 : (5 : C) + 1 = 6 := rfl
+private theorem addFin52 : (5 : C) + 2 = 7 := rfl
+private theorem addFin53 : (5 : C) + 3 = 0 := rfl
+private theorem addFin54 : (5 : C) + 4 = 1 := rfl
+private theorem addFin55 : (5 : C) + 5 = 2 := rfl
+private theorem addFin56 : (5 : C) + 6 = 3 := rfl
+private theorem addFin57 : (5 : C) + 7 = 4 := rfl
+private theorem addFin61 : (6 : C) + 1 = 7 := rfl
+private theorem addFin62 : (6 : C) + 2 = 0 := rfl
+private theorem addFin63 : (6 : C) + 3 = 1 := rfl
+private theorem addFin64 : (6 : C) + 4 = 2 := rfl
+private theorem addFin65 : (6 : C) + 5 = 3 := rfl
+private theorem addFin66 : (6 : C) + 6 = 4 := rfl
+private theorem addFin67 : (6 : C) + 7 = 5 := rfl
+private theorem addFin71 : (7 : C) + 1 = 0 := rfl
+private theorem addFin72 : (7 : C) + 2 = 1 := rfl
+private theorem addFin73 : (7 : C) + 3 = 2 := rfl
+private theorem addFin74 : (7 : C) + 4 = 3 := rfl
+private theorem addFin75 : (7 : C) + 5 = 4 := rfl
+private theorem addFin76 : (7 : C) + 6 = 5 := rfl
+private theorem addFin77 : (7 : C) + 7 = 6 := rfl
+private theorem neFin01 : (0 : C) ≠ 1 := by decide
+private theorem neFin02 : (0 : C) ≠ 2 := by decide
+private theorem neFin03 : (0 : C) ≠ 3 := by decide
+private theorem neFin04 : (0 : C) ≠ 4 := by decide
+private theorem neFin05 : (0 : C) ≠ 5 := by decide
+private theorem neFin06 : (0 : C) ≠ 6 := by decide
+private theorem neFin07 : (0 : C) ≠ 7 := by decide
+private theorem neFin10 : (1 : C) ≠ 0 := by decide
+private theorem neFin12 : (1 : C) ≠ 2 := by decide
+private theorem neFin13 : (1 : C) ≠ 3 := by decide
+private theorem neFin14 : (1 : C) ≠ 4 := by decide
+private theorem neFin15 : (1 : C) ≠ 5 := by decide
+private theorem neFin16 : (1 : C) ≠ 6 := by decide
+private theorem neFin17 : (1 : C) ≠ 7 := by decide
+private theorem neFin20 : (2 : C) ≠ 0 := by decide
+private theorem neFin21 : (2 : C) ≠ 1 := by decide
+private theorem neFin23 : (2 : C) ≠ 3 := by decide
+private theorem neFin24 : (2 : C) ≠ 4 := by decide
+private theorem neFin25 : (2 : C) ≠ 5 := by decide
+private theorem neFin26 : (2 : C) ≠ 6 := by decide
+private theorem neFin27 : (2 : C) ≠ 7 := by decide
+private theorem neFin30 : (3 : C) ≠ 0 := by decide
+private theorem neFin31 : (3 : C) ≠ 1 := by decide
+private theorem neFin32 : (3 : C) ≠ 2 := by decide
+private theorem neFin34 : (3 : C) ≠ 4 := by decide
+private theorem neFin35 : (3 : C) ≠ 5 := by decide
+private theorem neFin36 : (3 : C) ≠ 6 := by decide
+private theorem neFin37 : (3 : C) ≠ 7 := by decide
+private theorem neFin40 : (4 : C) ≠ 0 := by decide
+private theorem neFin41 : (4 : C) ≠ 1 := by decide
+private theorem neFin42 : (4 : C) ≠ 2 := by decide
+private theorem neFin43 : (4 : C) ≠ 3 := by decide
+private theorem neFin45 : (4 : C) ≠ 5 := by decide
+private theorem neFin46 : (4 : C) ≠ 6 := by decide
+private theorem neFin47 : (4 : C) ≠ 7 := by decide
+private theorem neFin50 : (5 : C) ≠ 0 := by decide
+private theorem neFin51 : (5 : C) ≠ 1 := by decide
+private theorem neFin52 : (5 : C) ≠ 2 := by decide
+private theorem neFin53 : (5 : C) ≠ 3 := by decide
+private theorem neFin54 : (5 : C) ≠ 4 := by decide
+private theorem neFin56 : (5 : C) ≠ 6 := by decide
+private theorem neFin57 : (5 : C) ≠ 7 := by decide
+private theorem neFin60 : (6 : C) ≠ 0 := by decide
+private theorem neFin61 : (6 : C) ≠ 1 := by decide
+private theorem neFin62 : (6 : C) ≠ 2 := by decide
+private theorem neFin63 : (6 : C) ≠ 3 := by decide
+private theorem neFin64 : (6 : C) ≠ 4 := by decide
+private theorem neFin65 : (6 : C) ≠ 5 := by decide
+private theorem neFin67 : (6 : C) ≠ 7 := by decide
+private theorem neFin70 : (7 : C) ≠ 0 := by decide
+private theorem neFin71 : (7 : C) ≠ 1 := by decide
+private theorem neFin72 : (7 : C) ≠ 2 := by decide
+private theorem neFin73 : (7 : C) ≠ 3 := by decide
+private theorem neFin74 : (7 : C) ≠ 4 := by decide
+private theorem neFin75 : (7 : C) ≠ 5 := by decide
+private theorem neFin76 : (7 : C) ≠ 6 := by decide
+attribute [local simp] addFin11 addFin12 addFin13 addFin14 addFin15 addFin16 addFin17 addFin21
+attribute [local simp] addFin22 addFin23 addFin24 addFin25 addFin26 addFin27 addFin31 addFin32
+attribute [local simp] addFin33 addFin34 addFin35 addFin36 addFin37 addFin41 addFin42 addFin43
+attribute [local simp] addFin44 addFin45 addFin46 addFin47 addFin51 addFin52 addFin53 addFin54
+attribute [local simp] addFin55 addFin56 addFin57 addFin61 addFin62 addFin63 addFin64 addFin65
+attribute [local simp] addFin66 addFin67 addFin71 addFin72 addFin73 addFin74 addFin75 addFin76
+attribute [local simp] addFin77 neFin01 neFin02 neFin03 neFin04 neFin05 neFin06 neFin07
+attribute [local simp] neFin10 neFin12 neFin13 neFin14 neFin15 neFin16 neFin17 neFin20
+attribute [local simp] neFin21 neFin23 neFin24 neFin25 neFin26 neFin27 neFin30 neFin31
+attribute [local simp] neFin32 neFin34 neFin35 neFin36 neFin37 neFin40 neFin41 neFin42
+attribute [local simp] neFin43 neFin45 neFin46 neFin47 neFin50 neFin51 neFin52 neFin53
+attribute [local simp] neFin54 neFin56 neFin57 neFin60 neFin61 neFin62 neFin63 neFin64
+attribute [local simp] neFin65 neFin67 neFin70 neFin71 neFin72 neFin73 neFin74 neFin75
+attribute [local simp] neFin76
+
 def total (a : C → ℝ) : ℝ :=
   a 0 + a 1 + a 2 + a 3 + a 4 + a 5 + a 6 + a 7
 
@@ -69,8 +191,8 @@ theorem selected_le {a : C → ℝ} (ha : ∀ i, 0 ≤ a i) (i : C) (r : Bool)
       change 0 ≤ (total a + 2*a (i+1))/10 ∧ (total a + 2*a (i+1))/10 ≤ cap a i/10
       have ht' : cap a (i+1) + cap a (i+2) + cap a (i+3) +
           (total a + 2*a (i+1)) = 5*total a := by
-        have h2 : i+1+1 = i+2 := by ring
-        have h3 : i+1+2 = i+3 := by ring
+        have h2 : i+1+1 = i+2 := by fin_cases i <;> decide
+        have h3 : i+1+2 = i+3 := by fin_cases i <;> decide
         simpa only [h2, h3] using triple a (i+1)
       unfold block at h
       constructor
