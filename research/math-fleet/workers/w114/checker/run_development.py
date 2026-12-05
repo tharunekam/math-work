@@ -14,6 +14,31 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 PIN = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*")
 
+def annotate_lean_failure(label, outputs):
+    if not re.fullmatch(r"module-[0-9]+", label):
+        return
+    header = re.compile(
+        r"^([^\r\n]*?\.lean):([0-9]+):([0-9]+):[ \t]+"
+        r"(error(?:\([^\r\n)]*\))?|warning(?:\([^\r\n)]*\))?):([^\r\n]*)",
+        re.MULTILINE,
+    )
+    emitted = 0
+    for output in outputs:
+        data = output.read_text(errors="replace")
+        messages = list(header.finditer(data))
+        for index, match in enumerate(messages):
+            if not match[4].startswith("error"):
+                continue
+            end = messages[index+1].start() if index+1 < len(messages) else len(data)
+            details = data[match.end():end].strip("\r\n").splitlines()[:16]
+            first = f"{Path(match[1]).name}:{match[2]}:{match[3]}: {match[4]}:{match[5]}"
+            message = "\n".join([first, *details])[:1900]
+            escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::error title=Lean compiler {label}::{escaped}", flush=True)
+            emitted += 1
+            if emitted == 4:
+                return
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("phase", choices=["resolve", "check"])
@@ -47,6 +72,7 @@ def main():
             receipt["exit"]=completed.returncode
             receipt["failed_command"]=label
             save()
+            annotate_lean_failure(label, (stdout,stderr))
             raise RuntimeError(label+" failed: "+(stderr.read_text(errors="replace")+stdout.read_text(errors="replace"))[-1700:])
         return stdout.read_text()
     save()
