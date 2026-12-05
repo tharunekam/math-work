@@ -1,0 +1,126 @@
+# Near-prime Fibonacci matchings with prescribed final decimal digits
+
+Fix $M=2^a5^b$ with $a,b\ge0$, a class $r\bmod M$, and
+$0<\eta<u<1$. For sufficiently large $X$ and every $X^{0.525}\le H\le X$,
+at least $\delta H$ integers $n\in(X,X+H]$ with $n\equiv r\bmod M$
+have at least $c\log X$ representations
+$$n=p+F_s+F_t^2.$$
+The primes, the ordinary indices and the squared indices are each pairwise
+distinct. All primes are odd, $s,t>1$, $F_s$ is odd, the two sets of
+indices are disjoint, and every representation counted satisfies
+$$X^\eta<F_t^2\le n-p<X^u.$$
+The positive constants $c,\delta$ and the threshold can depend on the
+fixed modulus and exponents. This includes every fixed string of terminal
+decimal digits. The proof uses the published Baker–Harman–Pintz lower
+bound for ordinary primes. It also applies to any fixed binary or
+hexadecimal suffix.
+
+## Odd Fibonacci values modulo powers of two and five
+
+Act on $(F_n,F_{n+1})^T$ by the matrix $Q$ with rows $(0,1)$ and $(1,1)$.
+Thus $Q^j$ has rows $(F_{j-1},F_j)$ and $(F_j,F_{j+1})$ for $j\ge1$.
+
+Modulo 8, $Q^6=5I$. Squaring and inducting gives
+$$Q^{3\cdot2^{k-1}}\equiv (1+2^k)I\pmod{2^{k+1}}\qquad(k\ge2).$$
+Indeed, the square of a matrix congruent to $(1+2^k)I$ modulo $2^{k+1}$
+is congruent to $(1+2^{k+1})I$ modulo $2^{k+2}$. For odd $F_n$ the
+index shift $3\cdot2^{k-1}$ therefore interchanges its two lifts from
+modulo $2^k$ to modulo $2^{k+1}$. Modulo 4, $F_2=1$ and $F_4=3$.
+Induction realizes every odd residue modulo every $2^k$. The matrix
+period divides $3\cdot 2^{k-1}$ for $k\ge2$.
+
+Modulo 25, $Q^{20}=I+5B$ with $B$ having rows $(1,3)$ and $(3,4)$
+modulo 5. The binomial theorem gives
+$$Q^{20\cdot5^{j-1}}\equiv I+5^jB\pmod{5^{j+1}}\qquad(j\ge1).$$
+Through $0\le n<20$ the derivative $F_n+3F_{n+1}$ is nonzero modulo 5.
+Moreover, for each of the four classes of $n$ modulo 4, the five
+indices of that class in $[0,20)$ give all five residues of $F_n$ modulo 5.
+The finite checks are recorded in [DecimalSeedBases.lean](DecimalSeedBases.lean).
+The derivative remains a unit after translating $n$ by a multiple of 20.
+If $n$ realizes the desired residue modulo $5^j$, let $n$ vary by
+$d\cdot20\cdot5^{j-1}$ for $d=0,1,2,3,4$. Modulo $5^{j+1}$ the changes
+in $F_n$ are $d\cdot5^j(F_n+3F_{n+1})$. This gives all five lifts while
+preserving $n\bmod 4$. The matrix period divides $20\cdot5^{j-1}$.
+
+Enlarge the binary factor to at least 4 and the quinary factor to at
+least 5 if necessary. For any odd target $z\bmod 2^k5^j$, first choose
+a binary index $n_2$. Then choose a quinary index $n_5\equiv n_2\bmod 4$
+giving the target value modulo $5^j$. The gcd of the two stated matrix
+periods divides 4. The generalized Chinese remainder theorem on the
+indices gives $F_s\equiv z\bmod 2^k5^j$. Every such target occurs on
+an entire arithmetic progression of indices. If $M$ is odd, fix one
+lift of the input residue to modulo $2M$ and work there.
+
+## Counting the witnesses
+
+Choose exponents $0<v_1<v_2<\min(0.525,\eta/2)$ and
+$\eta<w_1<w_2<u$. Use ordinary indices with $X^{v_1}<F_s<X^{v_2}$
+and squared indices with $X^{w_1}<F_t^2<X^{w_2}$. Choose $t$ in a
+single class modulo 12 where $F_t$ has the parity of $r$.
+Every fixed periodic class of indices contributes order $\log X$ indices
+in the corresponding band by exponential Fibonacci growth.
+The two index ranges are disjoint. The distance between consecutive
+distinct squared values in the latter band is $\gg X^{w_1}$, so every
+pair $(s,t)$ has a distinct shift $F_s+F_t^2$.
+
+For **each fixed** $t$ use all primes in
+$$(X-F_t^2,\ X+H-F_t^2-X^{v_2}].$$
+The Baker–Harman–Pintz quantitative lower bound gives $\gg H/\log X$
+primes before the upper-end truncation. In detail, start at $y=X-F_t^2$
+and pack consecutive forward blocks of length $y^{0.525}$, updating
+$y$ at each block. If $H\le2(2X)^{0.525}$, the first block already
+supplies the claimed order and fits because $X-F_t^2<X$. Otherwise the
+uncovered remainder is at most $(2X)^{0.525}\le H/2$. Each starting
+point is comparable to $X$. Deleting a terminal piece of length
+$X^{v_2}$ loses at most $X^{v_2}+1=o(H/\log X)$ primes. This argument
+allows $F_t^2$ to exceed $H$ because it translates the interval
+separately for each $t$.
+
+For every remaining prime $p$, the class $r-p-F_t^2$ is odd.
+It occurs as $F_s$ along a fixed progression of indices, hence for
+$\gg_M\log X$ available ordinary indices. Each resulting $n$ lies in
+$(X,X+H]$ and belongs to the prescribed input class. Summing over the
+$\gg\log X$ choices of $t$ gives $\gg_M H\log X$ edges of the
+bipartite representation graphs $G_n$. The deficit inequalities follow
+from $\eta<w_1<w_2<u$ and $v_2<w_1$.
+
+For clarity, let $W(d)=\prod_{\ell\mid d}(1+1/\ell)$, with prime factors
+$\ell$. The short-interval Selberg upper sieve bounds prime pairs with
+a fixed nonzero even difference $d$ by $O(HW(d)/\log^2 H)$ uniformly
+in the initial point here. Its one-prime bound is $O(H/\log H)$.
+The Fibonacci rank-of-apparition mean estimate gives
+$\sum_{j\le L}W(F_j)=O(L)$. These are precisely the two upper bounds
+used in the matching moment argument.
+
+For two ordinary indices sharing a squared index, separate their
+classes modulo 12 first. The square of the total degree is bounded by
+12 times the sum of the squared degrees within these classes.
+For $s>v$ in one class write $b=(s-v)/2$. Then
+$F_s-F_v=F_b L_{(s+v)/2}$, where $L_j$ is the Lucas number, so its
+weight is at most $W(F_b)W(F_{s+v})$. The map $(s,v)\mapsto(b,s+v)$
+is injective. For two squared indices in the chosen class,
+$F_t^2-F_l^2=F_{t+l}F_{t-l}$ for $t>l$, and $(t,l)\mapsto(t+l,t-l)$
+is injective. All coordinates are $O(\log X)$, so each sum of pair
+weights is $O(\log^2 X)$ by the mean estimate. Including the diagonal
+and summing over the $O(\log X)$ vertices gives
+$\sum_n\sum_{v\in G_n}\deg_n(v)^2=O(H\log X)$.
+
+Take a maximal matching of cardinality $m_n$ in each graph. Every edge
+meets a matched endpoint. Cauchy–Schwarz gives
+$(\sum_n E_n)^2\le 2(\sum_n m_n)(\sum_n\sum_v\deg_n(v)^2)$, hence
+$\sum_n m_n\gg_M H\log X$. Since each $m_n=O(\log X)$ and the interval
+has at most $H+1$ integers, a positive proportion has
+$m_n\ge c\log X$. Distinct shifts give distinct primes for a fixed $n$.
+
+If one instead requires the **ordinary** Fibonacci term to dominate
+with an independently prescribed lower exponent, a common prime bulk
+for the whole family only gives this argument when that term is
+$o(H/\log X)$. The proof above deliberately leaves the ordinary terms
+small and allows arbitrarily large sublinear exponents on the squares.
+
+R. C. Baker, G. Harman and J. Pintz, “The difference between consecutive
+primes, II,” *Proceedings of the London Mathematical Society* 83
+(2001), 532–562, final quantitative estimate on p. 562.
+[Paper](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf).
+The finite base checks use the Lean kernel. The infinite lift,
+analytic prime estimates and matching deduction above are mathematical proofs in prose.
