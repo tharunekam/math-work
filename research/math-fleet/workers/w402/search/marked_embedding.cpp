@@ -4,23 +4,25 @@
 #include <array>
 #include <bit>
 #include <cstdint>
+#include <cstdlib>
+#include <deque>
 #include <unordered_map>
 #include <vector>
 
 using Word = std::uint32_t;
 constexpr int capacity = 21;
 using Graph = std::array<Word, capacity>;
-using Degrees = std::array<int, capacity>;
-using Map = std::array<int, capacity>;
+using Positions = std::array<std::uint8_t, capacity>;
 constexpr Word bit(int i) { return Word(1) << i; }
 
 struct GraphData {
     int n, edges = 0, triangles = 0;
     Graph adj{};
-    Degrees degree{}, localTriangles{};
+    Positions degree{};
+    std::array<std::uint16_t, capacity> localTriangles{};
     std::array<Word, capacity + 1> atLeast{};
-    std::array<int, capacity + 1> degreeCount{};
-    std::array<Degrees, 2> distance{};
+    std::array<std::uint8_t, capacity + 1> degreeCount{};
+    std::array<Positions, 2> distance{};
     std::array<std::array<Word, capacity + 1>, 2> ball{};
 
     GraphData(int n, const Word* rows) : n(n) {
@@ -115,7 +117,7 @@ struct Pattern {
     int id;
     GraphData data;
 };
-std::vector<Pattern> certified;
+std::deque<Pattern> certified;
 
 bool extend(const GraphData& pattern, const GraphData& host, Word rest, Word free,
             Graph domains, int* output, int& budget) {
@@ -174,7 +176,7 @@ bool embeds(const GraphData& p, const GraphData& h, int* output, int budget) {
 struct Lookup {
     std::size_t until = 0;
     int id = -1;
-    Map image{};
+    Positions image{};
 };
 
 struct Key {
@@ -192,6 +194,20 @@ struct Hash {
 };
 std::unordered_map<Key, Lookup, Hash> cache;
 
+// The lookup cache does not affect the decreasing-order pattern scan. A
+// smaller cap preserves the selected injection on memory-limited runners.
+std::size_t cache_limit() {
+    static const std::size_t value = []() -> std::size_t {
+        if (const char* text = std::getenv("W402_LOOKUP_CACHE_LIMIT")) {
+            char* end = nullptr;
+            const auto n = std::strtoul(text, &end, 10);
+            if (end != text && *end == 0 && n >= 1 && n <= 150000) return n;
+        }
+        return 150000;
+    }();
+    return value;
+}
+
 extern "C" void register_row(int n, int id, const Word* graph) {
     certified.push_back({id, GraphData(n, graph)});
     filterIndex.insert(certified.size() - 1, certified.back().data);
@@ -200,7 +216,7 @@ extern "C" void register_row(int n, int id, const Word* graph) {
 extern "C" int find_row(int n, const Word* graph, int* output, int budget) {
     Key key{{}, n};
     std::copy_n(graph, n, key.adj.begin());
-    if (cache.size() > 150000) cache.clear();
+    if (cache.size() > cache_limit()) cache.clear();
     auto& old = cache[key];
     if (old.until < certified.size()) {
         GraphData host(n, graph);

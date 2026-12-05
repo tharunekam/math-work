@@ -7,6 +7,7 @@ from pathlib import Path
 from audit_geodesic import inspect_certificate
 from compact_advice import Bits, edge, expand_path, path_number
 from render_blocks import JOIN, lean_list
+from stream_certificate import CheckedRows, Reader, verify_archive
 
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
@@ -19,7 +20,7 @@ def digits(value):
     return "".join(reversed(result)) or "A"
 
 
-def encode_row(idx, row):
+def encode_row(idx, row, local=False):
     n, links, pivot, seen, actions = row
     graph = {edge(u, v) for u, v in links}
     f = Bits()
@@ -62,6 +63,25 @@ def encode_row(idx, row):
         elif "crowd" in a:
             f.put(5, 3)
             f.put(a["crowd"][0], 1)
+        elif "full_neighbor" in a:
+            assert local
+            f.put(7, 3)
+            f.put(a["full_neighbor"][1], 5)
+        elif "route" in a:
+            assert local
+            host = graph | {edge(pivot, j)}
+            path = []
+            for v in a["route"]:
+                if v in path:
+                    path = path[:path.index(v)+1]
+                else:
+                    path.append(v)
+            assert path[0] == 0 and path[-1] == 1 and len(path) >= 2
+            rank = path_number(host, path)
+            assert expand_path(host, 0, 1, max(n,j+1), len(path), rank) == path
+            f.put(6, 3)
+            f.put(len(path), 5)
+            f.variable(rank)
         elif "advance" in a:
             f.put(6, 3)
             f.put(len(a["advance"]), 5)
@@ -73,7 +93,7 @@ def encode_row(idx, row):
     return digits(f.value)
 
 
-def decode_row(idx, text, bound):
+def decode_row(idx, text, bound, local=False):
     word = 0
     for c in text:
         word = 64 * word + ALPHABET.index(c)
@@ -114,6 +134,15 @@ def decode_row(idx, text, bound):
             host = graph | {edge(pivot, j)}
             neighbors = [v for v in range(max(n, j+1)) if edge(mark, v) in host][:3]
             act = {"crowd": [mark, *neighbors]}
+        elif tag == 6 and local:
+            host = graph | {edge(pivot,j)}
+            act = {"route": expand_path(host, 0, 1, max(n,j+1), read(5), variable())}
+        elif tag == 7 and local:
+            host = graph | {edge(pivot,j)}
+            center = read(5)
+            mark = 0 if edge(0,center) in host else 1
+            chosen = [v for v in range(max(n,j+1)) if edge(center,v) in host][:4]
+            act = {"full_neighbor":[mark,center,*chosen]}
         elif tag == 6:
             length = read(5)
             act = {"advance": expand_path(graph, pivot, j, n, length, variable())}
@@ -125,12 +154,40 @@ def decode_row(idx, text, bound):
     return [n, sorted(graph), pivot, seen, acts]
 
 
+def read_payload(path, local=False):
+    """Recheck every decoded row without retaining the nested witness lists."""
+    original = verify_archive(path)
+    original.pop("sha256")
+    payload = []
+    with gzip.open(path,"rt",encoding="ascii") as source:
+        reader = Reader(source)
+        def decoded():
+            for i, row in enumerate(reader):
+                text = encode_row(i,row,local)
+                payload.append(text)
+                yield decode_row(i,text,reader.header["bound"],local)
+        rows = CheckedRows(decoded())
+        try:
+            reopened = inspect_certificate({**reader.header,"rows":rows})
+        finally:
+            rows.metadata.cache_clear()
+    if reopened != original:
+        raise ValueError("the decoded proof has a different scope or witness inventory")
+    return reader.header,payload
+
+
 def render(data):
     original = inspect_certificate(data)
     n, arc, bound, rows = data["longest"], data["arc"], data["bound"], data["rows"]
     payload = [encode_row(i, r) for i, r in enumerate(rows)]
     reopened = [decode_row(i, text, bound) for i, text in enumerate(payload)]
     assert inspect_certificate({**data,"rows":reopened}) == original
+    return render_payload(data,payload)
+
+
+def render_payload(data,payload):
+    n, arc, bound = data["longest"], data["arc"], data["bound"]
+    rows = payload
     namespace = f"Ring{n}Arc{arc}"
     out = ["import PackedRing", "", f"namespace W402.{namespace}", "", "open SimpleGraph", ""]
     width = 32
@@ -201,8 +258,13 @@ if __name__ == "__main__":
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    raw = args.input.read_bytes()
-    data = json.loads(gzip.decompress(raw) if args.input.suffix == ".gz" else raw)
-    source, chars = render(data)
+    if args.input.suffix == ".gz":
+        data,payload = read_payload(args.input)
+        source,chars = render_payload(data,payload)
+        count = len(payload)
+    else:
+        data = json.loads(args.input.read_bytes())
+        source,chars = render(data)
+        count = len(data["rows"])
     args.output.write_text(source)
-    print(json.dumps({"rows":len(data["rows"]), "payload_chars":chars, "source_bytes":len(source.encode())}))
+    print(json.dumps({"rows":count, "payload_chars":chars, "source_bytes":len(source.encode())}))

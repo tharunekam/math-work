@@ -15,6 +15,7 @@ from audit_rows import audit
 from compact_rows import Compiler
 from geodesic_rows import GeodesicCompiler
 from marked_rings import RingCompiler, seed_graph
+from local_geodesic import LocalCompiler
 from row_certificate import additional
 
 
@@ -175,13 +176,16 @@ def main():
     mode.add_argument("--distance", type=int)
     mode.add_argument("--ring", type=int)
     parser.add_argument("--arc", type=int, default=0)
+    parser.add_argument("--near-cubic", action="store_true")
     parser.add_argument("--exact-two", action="store_true")
     parser.add_argument("--fast", action="store_true")
     parser.add_argument("--minutes", type=int, default=20)
     args = parser.parse_args()
     if not 3 <= args.order <= 21 or args.minutes <= 0:
         parser.error("the order must be between 3 and 21, with a positive time slice")
-    if args.ring is not None:
+    if args.near_cubic and args.distance is None:
+        parser.error("known cubic neighbors require a geodesic seed")
+    if args.ring is not None or args.near_cubic:
         args.exact_two = True
     if args.exact_two and args.distance is None and args.ring is None:
         parser.error("exact-two searches require a geodesic seed")
@@ -191,6 +195,8 @@ def main():
     config = {"order": args.order, "distance": args.distance, "exact_two": args.exact_two, "fast": args.fast}
     if args.ring is not None:
         config.update(longest=args.ring, arc=args.arc)
+    if args.near_cubic:
+        config["near_cubic"] = True
     config_path = args.out / "config.json"
     if config_path.exists():
         if config != json.loads(config_path.read_bytes()):
@@ -204,7 +210,10 @@ def main():
         engine = Compiler(args.order, embeddings=True, fast=args.fast)
         graph = (0, 0)
     else:
-        engine = GeodesicCompiler(args.order, args.distance, args.exact_two, args.fast)
+        if args.near_cubic:
+            engine = LocalCompiler(args.order, args.distance, args.fast)
+        else:
+            engine = GeodesicCompiler(args.order, args.distance, args.exact_two, args.fast)
         path = [0, *range(2, args.distance + 1), 1]
         graph = (0,) * len(path)
         for u, v in zip(path, path[1:]):
@@ -243,6 +252,8 @@ def main():
             status.update(audit(result, args.order))
         else:
             scope = {"distance": args.distance} if args.ring is None else {"longest": args.ring, "arc": args.arc}
+            if args.near_cubic:
+                scope["near_cubic"] = True
             prefix = {"bound": args.order, **scope, "exact_two": args.exact_two, "root": root}
             status.update(inspect_certificate({**prefix, "rows": result}))
         out = args.out / "certificate.json.gz"

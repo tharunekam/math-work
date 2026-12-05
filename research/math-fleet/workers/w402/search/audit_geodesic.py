@@ -52,6 +52,14 @@ def inspect_certificate(data):
             assert all(edge(u, v) in edges for u, v in zip(route, route[1:]))
             counts["shorter_walk"] += 1
             return
+        if isinstance(action, dict) and "full_neighbor" in action:
+            mark, center, *neighbors = action["full_neighbor"]
+            assert data.get("near_cubic") and mark in (0, 1) and 0 <= center < order
+            assert len(neighbors) == 4 and neighbors == sorted(set(neighbors))
+            assert edge(mark, center) in edges
+            assert all(0 <= v < order and edge(center, v) in edges for v in neighbors)
+            counts["full_neighbor"] += 1
+            return
         if isinstance(action, dict) and "crowd" in action:
             mark, *neighbors = action["crowd"]
             assert data["exact_two"] and mark in (0, 1) and len(neighbors) == len(set(neighbors)) == 3

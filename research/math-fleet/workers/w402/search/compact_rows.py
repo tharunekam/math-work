@@ -143,6 +143,10 @@ class Compiler:
                 route = w["route"]
                 used = {edge(a, b) for a, b in zip(route, route[1:])}
                 actions[j] = w
+            elif isinstance(w,dict) and "full_neighbor" in w:
+                mark, center, *neighbors = w["full_neighbor"]
+                used = {edge(mark, center), *(edge(center, v) for v in neighbors)}
+                actions[j] = w
             elif isinstance(w,dict) and "crowd" in w:
                 pivot, *neighbors = w["crowd"]
                 used = {edge(pivot, v) for v in neighbors}

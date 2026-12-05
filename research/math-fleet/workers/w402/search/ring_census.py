@@ -1,8 +1,6 @@
 """Complete and independently audit all admissible marked-ring cases at order 21."""
 from concurrent.futures import ThreadPoolExecutor
 import argparse
-import gzip
-import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -10,7 +8,7 @@ import subprocess
 import sys
 import time
 
-from audit_geodesic import inspect_certificate
+from stream_certificate import verify_archive
 
 
 def validated(folder, length, arc):
@@ -21,10 +19,9 @@ def validated(folder, length, arc):
     row = json.loads(status.read_bytes())
     if not row["complete"]:
         return None
-    raw = gzip.decompress(archive.read_bytes())
-    if hashlib.sha256(raw).hexdigest() != row["sha256"]:
+    result = verify_archive(archive)
+    if result["sha256"] != row["sha256"]:
         raise ValueError(f"certificate digest at {folder}")
-    result = inspect_certificate(json.loads(raw))
     if result["longest"] != length or result["arc"] != arc or result["rows"] != row["rows"]:
         raise ValueError(f"certificate scope at {folder}")
     if result["witnesses"] != row["witnesses"]:
