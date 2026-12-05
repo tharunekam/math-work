@@ -7,7 +7,21 @@ set_option maxHeartbeats 1000000
 order; the common inherited occupation is counted once, not forbidden.
 All edge charges and all vacant physical cells are charged in Nat. -/
 namespace CapDP.LowerEndpoint
-open CapDP.LowerBand CapDP.LowerTransfer
+open CapDP.LowerTransfer
+
+/-- The accessor permits a compact random-access physical table, avoiding
+kernel materialization of the complete decoded array at each lookup. -/
+abbrev Access := Nat → Nat → Nat
+
+def edge (t : Access) (n d : Nat) : Nat :=
+  if n=0 then 0 else t n d
+
+def fromTable (t : CapDP.LowerBand.Table) : Access := CapDP.LowerBand.edge t
+
+theorem edge_fromTable (t : CapDP.LowerBand.Table) (n d : Nat) :
+    edge (fromTable t) n d = CapDP.LowerBand.edge t n d := by
+  by_cases h : n=0 <;> simp [edge,fromTable,CapDP.LowerBand.edge,h]
+
 
 abbrev D := Fin 4
 
@@ -30,26 +44,26 @@ inductive Pairs : List D → List D → List D → Nat → Prop
       (fit : Fits f l r) (tail : Pairs fs ls rs c) :
       Pairs (f::fs) (l::ls) (r::rs) (charge l r+c)
 
-def read (t : Table) : List D → Nat → Nat × Nat
+def read (t : Access) : List D → Nat → Nat × Nat
   | [], n => (n,0)
   | d::ds, n =>
     let x := edge t n d.val
     let rest := read t ds (x/32)
     (rest.1,x%32+rest.2)
 
-theorem read_dead (t : Table) (ds : List D) : (read t ds 0).1=0 := by
+theorem read_dead (t : Access) (ds : List D) : (read t ds 0).1=0 := by
   induction ds with
   | nil => rfl
   | cons d ds ih => simpa [read,edge] using ih
 
-def value (t : Table) (ds : List D) (root : Nat) : Nat × Nat :=
+def value (t : Access) (ds : List D) (root : Nat) : Nat × Nat :=
   let p := read t ds (root/32)
   (p.1,root%32+p.2)
 
-def stepCost (t : Table) (a b : Nat) (l r : D) : Nat :=
+def stepCost (t : Access) (a b : Nat) (l r : D) : Nat :=
   edge t a l.val%32 + edge t b r.val%32 + charge l r
 
-def excluded (t : Table) : List D → Nat → Nat → Nat → Bool
+def excluded (t : Access) : List D → Nat → Nat → Nat → Bool
   | [], a,b,_ => decide (a≠1 ∨ b≠1)
   | f::fs,a,b,budget =>
     if a=0 ∨ b=0 then true else
@@ -60,7 +74,7 @@ def excluded (t : Table) : List D → Nat → Nat → Nat → Bool
               (budget-stepCost t a b l r)
           else true
 
-theorem excluded_sound (t : Table) {fs ls rs : List D} {c : Nat}
+theorem excluded_sound (t : Access) {fs ls rs : List D} {c : Nat}
     (path : Pairs fs ls rs c) {a b budget : Nat}
     (west : (read t ls a).1=1) (east : (read t rs b).1=1)
     (cost : (read t ls a).2+(read t rs b).2+c≤budget)
@@ -96,11 +110,11 @@ theorem excluded_sound (t : Table) {fs ls rs : List D} {c : Nat}
     simp only [if_pos (And.intro fit room)] at pair
     exact ih west east remain pair
 
-def rootExcluded (t : Table) (fs : List D) (a b budget : Nat) : Bool :=
+def rootExcluded (t : Access) (fs : List D) (a b budget : Nat) : Bool :=
   if budget<a%32+b%32 then true else
     excluded t fs (a/32) (b/32) (budget-(a%32+b%32))
 
-theorem root_sound (t : Table) {fs ls rs : List D} {c : Nat}
+theorem root_sound (t : Access) {fs ls rs : List D} {c : Nat}
     (path : Pairs fs ls rs c) {a b budget : Nat}
     (west : (value t ls a).1=1) (east : (value t rs b).1=1)
     (cost : (value t ls a).2+(value t rs b).2+c≤budget)
@@ -185,7 +199,7 @@ theorem holes_exact (l r : Seam) (n : Nat) :
 /-- A capped chart must describe every physical endpoint below its cap,
 with a certified lower cost. No claim about the construction of a chart
 is made by this definition. -/
-def Chart (t : Table) (root cap : Nat) (ds : List D) (actual : Nat) : Prop :=
+def Chart (t : Access) (root cap : Nat) (ds : List D) (actual : Nat) : Prop :=
   actual≤cap → (value t ds root).1=1 ∧ (value t ds root).2≤actual
 
 def floor (root cap : Nat) : Nat :=
@@ -209,7 +223,7 @@ theorem floor_sound {t : Table} {root cap actual : Nat} {ds : List D}
       · exact min_le_right _ _
     omega
 
-theorem physical_exclusion (t : Table) (n budget a b : Nat) (base l r : Seam)
+theorem physical_exclusion (t : Access) (n budget a b : Nat) (base l r : Seam)
     (join : Joinable base l r) (lc rc : Nat)
     (west : (value t (word l n 0) a).1=1)
     (east : (value t (word r n 0) b).1=1)
@@ -233,7 +247,7 @@ structure ClassRoots where
 def leftBudget (q : ClassRoots) (cap : Nat) : Nat := cap-floor q.firstR (cap/2)
 def rightBudget (q : ClassRoots) (cap : Nat) : Nat := cap-floor q.refL (leftBudget q cap)
 
-def classCheck (t : Table) (q : ClassRoots) (fs : List D) (cap : Nat) : Bool :=
+def classCheck (t : Access) (q : ClassRoots) (fs : List D) (cap : Nat) : Bool :=
   if cap<floor q.firstL (cap/2)+floor q.firstR (cap/2) then true
   else if cap<floor q.refL (leftBudget q cap)+floor q.firstR (cap/2) then true
   else if cap<floor q.refL (leftBudget q cap)+floor q.refR (rightBudget q cap) then true
@@ -242,7 +256,7 @@ def classCheck (t : Table) (q : ClassRoots) (fs : List D) (cap : Nat) : Bool :=
 /-- Soundly consume a complete class of lower endpoint charts. The theorem
 requires physical coverage of all four capped charts, not equality with a
 native enumeration or an assertion about the table's provenance. -/
-theorem class_exclusion (t : Table) (q : ClassRoots) (n cap : Nat)
+theorem class_exclusion (t : Access) (q : ClassRoots) (n cap : Nat)
     (base l r : Seam) (lc rc : Nat) (join : Joinable base l r)
     (hcost : joinedCost (Finset.range n) l r lc rc≤cap)
     (firstL : Chart t q.firstL (cap/2) (word l n 0) lc)
