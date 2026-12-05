@@ -1,0 +1,62 @@
+name: W114 frozen numerical subtree replay
+on:
+  push:
+    branches: [research/math-fleet/w114]
+    paths:
+      - research/math-fleet/workers/w114/checker/replay_high.py
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w114
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 95984cf19e2e7654163d313ff5c97a2a0fbfc29e
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/generator/complete_high_tree.manifest.json
+            research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/generator/production_v9/deltas/delta_558951_610164.tar.gz
+            research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/generator/production_v9/deltas/delta_610164_657883.tar.gz
+            research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/generator/production_v9/deltas/delta_657883_724135.tar.gz
+            research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/generator/production_v9/deltas/delta_724135_818901.tar.gz
+            research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/generator/production_v9/deltas/delta_818901_886554.tar.gz
+      - name: Reconstruct and independently decode the complete W43 subtree
+        run: python3 worker/research/math-fleet/workers/w114/checker/replay_high.py original worker/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/TRACE-SOURCES.json replay
+      - name: Archive exact replay evidence on the owning worker
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          git config user.name 'math-fleet structural replay'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          destination=research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/structural-replay
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w114
+            git checkout --quiet --detach FETCH_HEAD
+            mkdir -p "$destination"
+            if test -f "$destination/receipt.json"; then
+              cmp "$destination/receipt.json" ../replay/receipt.json
+              cmp "$destination/high-subtree.uleb128.gz" ../replay/high-subtree.uleb128.gz
+              exit 0
+            fi
+            cp ../replay/receipt.json ../replay/high-subtree.uleb128.gz "$destination/"
+            git add -- "$destination"
+            git commit -m 'W114: independently replay all 295966 historical High tree states and checkpoint the complete compact encoding; 1 target sorry'
+            if git push origin HEAD:refs/heads/research/math-fleet/w114; then exit 0; fi
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w114-structural-replay-${{ github.sha }}
+          path: replay/
+          if-no-files-found: error
+          retention-days: 30
