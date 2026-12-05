@@ -1,0 +1,119 @@
+name: Certify W50 normalized projection masks
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - .github/workflows/w50-evidence-projection-cells.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionCell.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionGroup.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_projection_cells.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/run_projection_cells.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/canonical-projection-cells.tsv.xz
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-evidence-256-normalized-masks
+  cancel-in-progress: false
+env:
+  CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+jobs:
+  canary:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - name: Verify the common transfer and first page before scheduling the matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_projection_cells.py" projection-replay --page 0
+  shard:
+    needs: canary
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - name: Verify geometric words, mask signatures and bitmap coverage
+        shell: bash
+        env:
+          SHARD: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_projection_cells.py" projection-replay --shard "$SHARD" --shards 8
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-mask-shard-${{ matrix.index }}
+          path: |
+            projection-replay/ProjectionPage*.olean*
+            projection-replay/ProjectionShard*.olean*
+          retention-days: 7
+          if-no-files-found: error
+  aggregate:
+    needs: shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w50-mask-shard-*
+          path: projection-replay
+          merge-multiple: true
+      - name: Verify every normalized geometric cell and both aggregate counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_projection_cells.py" projection-replay --shards 8
