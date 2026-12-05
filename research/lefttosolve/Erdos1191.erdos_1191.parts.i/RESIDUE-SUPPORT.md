@@ -76,6 +76,19 @@ c^2\frac{\sum_jv_j^2}{t}
 $$
 The derivative estimate gives $\sum_jv_j^2/t\ge(\log 2)/4-o(1)$. We have $\log(y+1)\sim\log\log X$ and $u\le c+y/F(t)$, with $y\sqrt{\log\log X}/F(t)\to0$. At a minimizing integer $n=jt$ we also have $n\to\infty$ and $\log\log n\sim\log\log X$, proving the bound.
 
+One can retain the constant in the prime product. Write $\gamma_E$ for the Euler–Mascheroni constant. Mertens' third theorem gives
+$
+  \frac{\varphi(m)}{m}\log(y+1)\longrightarrow e^{-\gamma_E}.
+$
+At the same minimizing $n=jt$, multiply the finite bin inequality by $\log(y+1)$. Since $mN/t=o(1)$, it gives $\limsup_{X\to\infty}c^2\log(y+1)\le 8 e^{-\gamma_E}/\log 2$. The discarded contribution satisfies $(y/F(t))\sqrt{\log\log X}\to0$, and $\log(y+1)\sim\log\log n$. Therefore
+$
+\liminf_{n\to\infty} A(n)\sqrt{\frac{\log n\,\log\log n}{n}}
+\le \sqrt{\frac{8e^{-\gamma_E}}{\log 2}}.
+$
+[Mertens' third theorem, Theorem 26](https://terrytao.wordpress.com/2014/11/23/254a-notes-1-elementary-multiplicative-number-theory/)
+
+The finite inequality used here is formalized as `Erdos1191Research.residue_support_bin_energy`. Replace each positive mark $a$ by $a-1$. Then $a\in((j-1)t,jt]$ exactly when $\lfloor(a-1)/t\rfloor=j-1$, as required by the Lean bin convention. This translation preserves all positive differences and permutes residue classes. The passage to the limit above is a written proof. [Lean source](W69ResidueEnergy.lean) · [Checker receipt](receipts/digit-and-residue-kernel-pass1.json)
+
 ## A sparse Sidon set with full residue support
 
 There is a single infinite Sidon set $B\subseteq\mathbb N$ with $B(X)=O(X^{1/3}/\log X)$ such that, for every fixed $0\le\beta<1/3$ and $\gamma<1$, all sufficiently large $X$ satisfy
