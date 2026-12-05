@@ -1,0 +1,30 @@
+name: Recover original 1242 binary subtrees from the inherited W02 solver
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['.github/workflows/w117-frontier6-taw-1242.yml']
+permissions:
+  contents: read
+jobs:
+  binary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242-taw
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs
+      - name: Search seven disjoint original continuations and certify exact completed subtrees
+        run: python3 research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242-taw/replay_taw.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-1242-original-binary-part-${{ matrix.part }}
+          path: receipts
