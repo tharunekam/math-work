@@ -22,4 +22,14 @@ theorem root_iff_finite_certificates :
   · rintro cert ⟨a, ha, hs, D, cap⟩
     exact (obstruction D).mpr (cert D) ⟨a, ha, hs, cap⟩
 
+/-- The zero coefficient already fails at horizon zero: two increasing marks
+would both have to be zero. -/
+theorem zero_coefficient_obstruction :
+    ¬ W69Compact.Prefix (fun k => 2 ^ k)
+      (fun k => 0 * (k + 1) * (2 ^ k) ^ 2) 0 := by
+  rintro ⟨p, increasing, _, _⟩
+  have h := increasing 0 1 (by decide)
+  have he : p 0 = p 1 := Subsingleton.elim _ _
+  exact h.ne (congrArg Fin.val he)
+
 end W69Certificates

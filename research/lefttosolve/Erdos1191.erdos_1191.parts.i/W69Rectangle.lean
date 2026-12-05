@@ -20,7 +20,7 @@ private theorem collision {A : Set ℕ} (hA : IsSidon A) {x y t u : ℕ}
   have e := Finset.IsSidon.eq_of_tsub hF
     (a₁ := x + u) (b₁ := x + t) (a₂ := y + u) (b₂ := y + t)
     (by simp [F]) (by simp [F]) (by simp [F]) (by simp [F])
-    (by omega) (by omega) (by simp)
+    (by omega) (by omega) (by omega)
   exact Nat.add_right_cancel e.1
 
 /-- A set containing two distinct elements has at most one translation into

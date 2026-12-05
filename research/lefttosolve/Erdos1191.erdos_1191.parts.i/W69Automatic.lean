@@ -4,7 +4,7 @@ import FormalConjecturesUtil
 
 namespace Erdos1191Research
 
-/-- If two distinct prefixes both admit the suffix values `x` and `y`, the
+/-- If two distinct prefixes both accept the suffix values `x` and `y`, the
 corresponding four concatenations cannot all belong to a Sidon set unless
 the two suffix values coincide. Here `b^t` shifts a prefix by `t` digits. -/
 theorem sidon_prefix_suffix_collision {A : Set ℕ} (hA : IsSidon A)
