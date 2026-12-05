@@ -46,7 +46,9 @@ private theorem attach_good {X : Family} {e : Face} {u : Fin 8}
       rcases Finset.mem_insert.mp hs with eq | rest
       · exact subclosed ht (eq ▸ sub)
       rcases Finset.mem_insert.mp rest with eq | old
-      · exact subclosed ht (Finset.Subset.trans (eq ▸ sub) (Finset.subset_insert _ _))
+      · change s = e at eq
+        rw [eq] at sub
+        exact subclosed ht (Finset.Subset.trans sub (Finset.subset_insert _ _))
       · exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (cx.2 s old t ht sub))
   · apply acyclic_free_pair cx ax ne absent fresh
     intro s sub card different
@@ -62,7 +64,7 @@ theorem replay_preserves {X : Family} {ss : List Step} (cx : IsComplex X)
   | nil => exact ⟨cx, ax⟩
   | cons s tail ih =>
     obtain ⟨e,u⟩ := s
-    obtain ⟨good, next⟩ := Bool.and_eq_true.mp h
+    obtain ⟨good, next⟩ := Bool.and_eq_true_iff.mp h
     obtain ⟨c,a⟩ := attach_good cx ax (of_decide_eq_true good)
     exact ih c a next
 
