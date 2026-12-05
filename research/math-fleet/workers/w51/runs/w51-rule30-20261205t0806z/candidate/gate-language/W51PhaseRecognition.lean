@@ -70,10 +70,10 @@ private theorem smaller_period (b : Nat → Bool) (N p r q : Nat)
 by the first p-1 readings, including the reading at the phase itself. -/
 theorem least_clock (b : Nat → Bool) (N p : Nat) (hp : 2≤p) (clock : Repeats b N p)
     (least : ∀ q, 0<q → q<p → ¬ Repeats b N q) : Distinguishes b N p (p-2) := by
-  intro r q prefix
+  intro r q observations
   let m := p-1
   have len : m+1=p := by dsimp [m]; omega
-  have head := weight_ext b (N+r.val) (N+q.val) m (fun j hj => prefix j (by dsimp [m] at hj; omega))
+  have head := weight_ext b (N+r.val) (N+q.val) m (fun j hj => observations j (by dsimp [m] at hj; omega))
   have total : weight b (N+r.val) (m+1)=weight b (N+q.val) (m+1) := by
     rw [len]
     exact (same_weight b N p clock r.val).trans (same_weight b N p clock q.val).symm
@@ -86,7 +86,7 @@ theorem least_clock (b : Nat → Bool) (N p : Nat) (hp : 2≤p) (clock : Repeats
     intro i hi
     by_cases e : i=m
     · simpa only [e] using last
-    · exact prefix i (by dsimp [m] at e; omega)
+    · exact observations i (by dsimp [m] at e; omega)
   apply Fin.ext
   by_cases equal : r.val=q.val
   · exact equal

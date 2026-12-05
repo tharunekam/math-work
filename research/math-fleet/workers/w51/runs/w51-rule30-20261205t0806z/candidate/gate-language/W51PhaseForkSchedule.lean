@@ -116,7 +116,7 @@ theorem unique_schedule (F : Nat → Nat → Prop) (p N : Nat) (hp : 0<p)
     by_cases h : eligible n
     · simpa only [label,dif_pos h] using (Classical.choose_spec h).1
     · simpa only [label,dif_neg h] using hp
-  have matches (n : Nat) (late : N≤n) (r : Nat) (hr : r<p) (e : F r n) : label n=r := by
+  have label_matches (n : Nat) (late : N≤n) (r : Nat) (hr : r<p) (e : F r n) : label n=r := by
     have available : eligible n := ⟨r,hr,e⟩
     rw [show label n=Classical.choose available by simp [label,available]]
     exact unique n late _ r (Classical.choose_spec available).1 hr (Classical.choose_spec available).2 e
@@ -124,7 +124,7 @@ theorem unique_schedule (F : Nat → Nat → Prop) (p N : Nat) (hp : 0<p)
       ∃ j, j<p ∧ label (d+j)=r ∧ F r (d+j) := by
     obtain ⟨n,l,h,e⟩ := cover r hr d late
     have ix : d+(n-d)=n := by omega
-    exact ⟨n-d,by omega,by simpa only [ix] using matches n (by omega) r hr e,by simpa only [ix] using e⟩
+    exact ⟨n-d,by omega,by simpa only [ix] using label_matches n (by omega) r hr e,by simpa only [ix] using e⟩
   have distinct (d : Nat) (late : N≤d) (a b : Nat) (ha : a<p) (hb : b<p)
       (e : label (d+a)=label (d+b)) : a=b := by
     apply no_duplicate p (fun j => label (d+j)) (fun j _ => small (d+j)) _ a b ha hb e
@@ -144,7 +144,7 @@ theorem unique_schedule (F : Nat → Nat → Prop) (p N : Nat) (hp : 0<p)
     · simpa only [show n+1+j=n+p by omega] using at_
   · intro n late r hr
     constructor
-    · exact matches n late r hr
+    · exact label_matches n late r hr
     · intro e; exact e ▸ occupied n late
 
 /-- Under a center clock, either two different phases fork together at
