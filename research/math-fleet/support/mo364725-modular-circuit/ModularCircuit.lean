@@ -48,7 +48,7 @@ theorem rank_loss_minor {R C : Type*} [Fintype R] [Fintype C] [DecidableEq C]
     intro i j hij
     by_contra hne
     apply nz
-    apply Matrix.det_zero_of_row_eq B hne
+    apply Matrix.det_zero_of_row_eq hne
     funext k
     change A (f i) k = A (f j) k
     rw [hij]
@@ -74,12 +74,13 @@ theorem rank_loss_minimum_size {R C : Type*} [Fintype R] [Fintype C] [DecidableE
   exact bound f hn hd
 
 theorem displayed_rank_le_intrinsic {R C L : Type*} [Fintype C] [Fintype L]
-    (p : ℕ) (P : Matrix R L ℤ) (B : Matrix L C ℤ) :
+    (p : ℕ) [Fact p.Prime] (P : Matrix R L ℤ) (B : Matrix L C ℤ) :
     ((P * B).map fun x => (x : ZMod p)).rank ≤
       (B.map fun x => (x : ZMod p)).rank := by
   classical
-  change ((Int.castRingHom (ZMod p)).mapMatrix (P * B)).rank ≤ _
-  rw [map_mul]
+  change ((P * B).map (Int.castRingHom (ZMod p))).rank ≤
+    (B.map (Int.castRingHom (ZMod p))).rank
+  rw [Matrix.map_mul]
   exact Matrix.rank_mul_le_right _ _
 
 theorem disjoint_support_bound {C : Type*} [Fintype C] [DecidableEq C]
@@ -119,6 +120,61 @@ theorem no_small_disjoint_modular_circuit {R C : Type*}
   have h := disjoint_support_bound s t hd h2 h3
   omega
 
+/-- A nonzero vector in the kernel gives a strict loss of displayed column rank. -/
+theorem rank_loss_of_kernel {K R C : Type*} [Field K] [Fintype C]
+    (A : Matrix R C K) (a : C → K) (hn : a ≠ 0) (hz : A.mulVec a = 0) :
+    A.rank < Fintype.card C := by
+  have h := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
+  rw [← Matrix.rank, Module.finrank_pi] at h
+  by_contra hlt
+  have hdim : Module.finrank K (LinearMap.ker A.mulVecLin) = 0 := by omega
+  have hk : a ∈ LinearMap.ker A.mulVecLin := by
+    simpa only [LinearMap.mem_ker, Matrix.mulVecLin_apply] using hz
+  rw [Submodule.finrank_eq_zero.mp hdim] at hk
+  exact hn (Submodule.mem_bot.mp hk)
+
+/-- Restrict a nonzero modular relation to its exact nonzero support. -/
+theorem support_rank_loss {K R C : Type*} [Field K] [DecidableEq K]
+    [Fintype C] [DecidableEq C] (A : Matrix R C K) (a : C → K)
+    (hn : a ≠ 0) (hz : A.mulVec a = 0) :
+    let s := Finset.univ.filter (fun j => a j ≠ 0)
+    (A.submatrix id (Subtype.val : s → C)).rank < Fintype.card s := by
+  dsimp only
+  let s := Finset.univ.filter (fun j => a j ≠ 0)
+  let v : s → K := fun j => a j
+  have hv : v ≠ 0 := by
+    intro eq
+    apply hn
+    funext j
+    by_cases hj : a j = 0
+    · exact hj
+    · have hm : j ∈ s := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩
+      exact congrFun eq ⟨j, hm⟩
+  apply rank_loss_of_kernel (A.submatrix id (Subtype.val : s → C)) v hv
+  funext i
+  change (∑ j : s, A i j * a j) = 0
+  rw [Finset.sum_coe_sort]
+  calc
+    ∑ j ∈ s, A i j * a j = ∑ j : C, A i j * a j := by
+      apply Finset.sum_subset (Finset.subset_univ s)
+      intro j _ hj
+      have h0 : a j = 0 := by
+        by_contra h0
+        exact hj (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h0⟩)
+      rw [h0, mul_zero]
+    _ = 0 := congrFun hz i
+
+/-- Reduce a genuine integral relation entrywise, with no change of coordinates. -/
+theorem reduce_relation {R C : Type*} [Fintype C]
+    (p : ℕ) (A : Matrix R C ℤ) (a : C → ℤ) (h : A.mulVec a = 0) :
+    (A.map fun x => (x : ZMod p)).mulVec (fun j => (a j : ZMod p)) = 0 := by
+  funext i
+  have hmap := Matrix.map_mulVec (Int.castRingHom (ZMod p)) A a i
+  change ((A.mulVec a i : ℤ) : ZMod p) =
+    (A.map fun x => (x : ZMod p)).mulVec (fun j => (a j : ZMod p)) i at hmap
+  rw [h, Pi.zero_apply, Int.cast_zero] at hmap
+  exact hmap.symm
+
 /-- Rank-cut arithmetic with intrinsic ranks. The supplied lower bounds are exactly
 the conclusions of a nonzero physical minor witness of order k+1. -/
 theorem no_failed_two_prime_cut (r bU bV tU tV qU qV : ℕ)
@@ -138,12 +194,15 @@ The second factor is the index of the projected full lattice. -/
 theorem common_basis_index_one (t u D : ℤ) (ht : 0 < t) (hu : 0 < u)
     (factor : D = t * u) (small : D ≤ 4)
     (h2 : ¬ (2 : ℤ) ∣ t) (h3 : ¬ (3 : ℤ) ∣ t) : t = 1 := by
-  have hle : t ≤ D := by nlinarith
+  have hu1 : 1 ≤ u := by omega
+  have hle : t ≤ D := by
+    rw [factor]
+    nlinarith [mul_nonneg (le_of_lt ht) (sub_nonneg.mpr hu1)]
   have hcases : t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 := by omega
   rcases hcases with h|h|h|h
   · exact h
-  · exact (h2 (h ▸ by norm_num)).elim
-  · exact (h3 (h ▸ by norm_num)).elim
-  · exact (h2 (h ▸ by norm_num)).elim
+  · exact (h2 (by rw [h]; norm_num)).elim
+  · exact (h3 (by rw [h]; norm_num)).elim
+  · exact (h2 (by rw [h]; norm_num)).elim
 
 end W112.ModularCircuit
