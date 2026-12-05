@@ -1,0 +1,25 @@
+name: W243 public signed filing readback with W241 and W22 controls
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-w243-filing.yml
+      - research/math-fleet/workers/w47/publication/w243_filing_readback.py
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/publication
+      - name: Read official signed and pending indexes
+        run: python3 -I -u research/math-fleet/workers/w47/publication/w243_filing_readback.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w243-public-filing-readback
+          path: w243-filing-readback.json
