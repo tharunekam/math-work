@@ -67,7 +67,8 @@ theorem fill_columns (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (l
   have upper := inv.column_bound
   have first := matrix_col_begin tour w o limit z inv.pc (by omega)
   let u := {z with pc:=49}
-  have correct := cell_value_eq w (s:=u) (start:=start) inv.frame large row (z.natReg 8) inv.value rfl
+  have toU : MatrixFrame start u := ⟨inv.frame.nat,inv.frame.real⟩
+  have correct := cell_value_eq w (s:=u) (start:=start) toU large row (z.natReg 8) inv.value rfl
   obtain ⟨p,hp,t,trace,atpc,inc,write,preserve,rr⟩ :=
     matrix_cell tour w o limit u rfl (show 32≤z.natReg 4 by omega)
   change t.natReg 8=z.natReg 8+z.natReg 2 at inc
