@@ -126,7 +126,10 @@ theorem of_unitary {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
   have core : ({3,5,7,13,127,211,421} : Finset ℕ) ⊆ simplePrimes n := by
     intro p hp
     apply (mem_simple hn.2.ne').mpr
-    have good : ∀ q ∈ ([3,5,7,13,127,211,421] : List ℕ), Nat.Prime q ∧ q ≠ 2 ∧ q ≠ 53 := by decide
+    have good : ∀ q ∈ ([3,5,7,13,127,211,421] : List ℕ), Nat.Prime q ∧ q ≠ 2 ∧ q ≠ 53 := by
+      intro q hq
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+      rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
     have hm : p ∈ ([3,5,7,13,127,211,421] : List ℕ) := by
       simpa only [List.mem_cons, List.not_mem_nil, or_false, Finset.mem_insert, Finset.mem_singleton] using hp
     obtain ⟨pr, nt, nz⟩ := good p hm

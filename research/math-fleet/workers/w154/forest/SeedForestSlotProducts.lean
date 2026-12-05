@@ -172,16 +172,38 @@ theorem component_factors (P : Finset ℕ) (a e : ℕ) (primes : ∀ p ∈ P, Na
     simp only [Nat.factorization_eq_zero_of_not_dvd h2, Nat.factorization_eq_zero_of_not_dvd h53,
       pow_zero, one_mul] at h
     refine h.trans (Finset.prod_congr ?_ (fun _ _ => rfl))
-    ext q
+    apply Finset.ext
+    intro q
     have fiber := Finset.ext_iff.mp (restrict_fiber P supplier c colors (Sum.inl b)) q
-    simpa only [Finset.mem_filter, slotColor, parent] using fiber
+    constructor
+    · intro hq
+      have src := fiber.mp (Finset.mem_filter.mpr (Finset.mem_filter.mp hq))
+      obtain ⟨inside, parent_eq⟩ := Finset.mem_filter.mp src
+      obtain ⟨mem, color_eq⟩ := Finset.mem_filter.mp inside
+      exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨mem, color_eq⟩, parent_eq⟩
+    · intro hq
+      obtain ⟨inside, parent_eq⟩ := Finset.mem_filter.mp hq
+      obtain ⟨mem, color_eq⟩ := Finset.mem_filter.mp inside
+      have src := fiber.mpr (Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨mem, color_eq⟩, parent_eq⟩)
+      exact Finset.mem_filter.mpr (Finset.mem_filter.mp src)
   · intro p hp
     have hs : Sum.inr p ∈ slots P := by simp [slots, Finset.mem_image, hp]
     have h := slot_factorization P a e primes awayTwo away53 balance supplier spec hs
     refine h.trans (congrArg (fun x : ℕ => 2^(p+1).factorization 2 * 53^(p+1).factorization 53 * x)
       (Finset.prod_congr ?_ (fun _ _ => rfl)))
-    ext q
+    apply Finset.ext
+    intro q
     have fiber := Finset.ext_iff.mp (restrict_fiber P supplier c colors (Sum.inr p)) q
-    simpa only [Finset.mem_filter, slotColor, parent] using fiber
+    constructor
+    · intro hq
+      have src := fiber.mp (Finset.mem_filter.mpr (Finset.mem_filter.mp hq))
+      obtain ⟨inside, parent_eq⟩ := Finset.mem_filter.mp src
+      obtain ⟨mem, color_eq⟩ := Finset.mem_filter.mp inside
+      exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨mem, color_eq⟩, parent_eq⟩
+    · intro hq
+      obtain ⟨inside, parent_eq⟩ := Finset.mem_filter.mp hq
+      obtain ⟨mem, color_eq⟩ := Finset.mem_filter.mp inside
+      have src := fiber.mpr (Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨mem, color_eq⟩, parent_eq⟩)
+      exact Finset.mem_filter.mpr (Finset.mem_filter.mp src)
 
 end SeedForestSlotProducts

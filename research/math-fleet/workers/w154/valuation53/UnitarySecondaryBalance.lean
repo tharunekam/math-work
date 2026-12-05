@@ -11,6 +11,13 @@ open scoped BigOperators
 
 local notation "q₀" => (970157363036161 : ℕ)
 
+private theorem multiplicity_one {p x : ℕ} (prime : p.Prime) (nonzero : x ≠ 0)
+    (divides : p ∣ x) (square_free_at_p : ¬p^2 ∣ x) : x.factorization p = 1 := by
+  have one := (prime.dvd_iff_one_le_factorization nonzero).mp divides
+  have small : ¬2 ≤ x.factorization p :=
+    fun ht => square_free_at_p ((prime.pow_dvd_iff_le_factorization nonzero).mpr ht)
+  omega
+
 private theorem seed_once : (53^8388608 + 1).factorization q₀ = 1 := by
   have prime := Unitary53Level23.seed_prime
   have div : q₀ ∣ 53^8388608 + 1 :=
@@ -22,10 +29,8 @@ private theorem seed_once : (53^8388608 + 1).factorization q₀ = 1 := by
   have notSquare : ¬q₀^2 ∣ 53^8388608 + 1 := by
     rw [Nat.dvd_iff_mod_eq_zero, Nat.add_mod, residue]
     decide +kernel
-  have one := (prime.dvd_iff_one_le_factorization (Nat.succ_ne_zero _)).mp div
-  have small : ¬ 2 ≤ (53^8388608 + 1).factorization q₀ :=
-    fun ht => notSquare ((prime.pow_dvd_iff_le_factorization (Nat.succ_ne_zero _)).mpr ht)
-  omega
+  exact multiplicity_one (x := 53^8388608 + 1) prime (Nat.succ_ne_zero (53^8388608))
+    div notSquare
 
 /-- The secondary prime divides the primary component to precisely one plus its
 multiplicity in the odd part of the primary exponent. -/
@@ -127,7 +132,9 @@ theorem odd_components_coprime {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     simpa only [sq, Nat.add_comm 1] using mul_dvd_mul (dl.trans left) (dr.trans right)
   have forced := (((Nat.coprime_primes prime Nat.prime_two).mpr p2).pow_left 2).dvd_of_dvd_mul_left total
   rcases cover p prime p2 forced with eq | eq
-  · exact avoids_own_component h bp primary (eq ▸ dl.trans left)
-  · exact avoids_own_component h qp secondary (eq ▸ dr.trans right)
+  · subst p
+    exact avoids_own_component (b := 53) h bp primary (dl.trans left)
+  · subst p
+    exact avoids_own_component (b := q₀) h qp secondary (dr.trans right)
 
 end UnitarySecondaryBalance
