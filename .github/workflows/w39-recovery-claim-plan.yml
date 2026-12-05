@@ -1,7 +1,7 @@
 name: W39 read-only recovery claim planner
 on:
   push:
-    branches: [research/w39-recovery-claim-plan-20261205t0653z]
+    branches: [research/w39-recovery-claim-plan-20261205t0930z]
     paths: [.github/workflows/w39-recovery-claim-plan.yml]
 permissions:
   contents: read
@@ -18,19 +18,19 @@ jobs:
           git init -q planning
           cd planning
           git remote add origin https://github.com/tharunekam/math-work.git
-          git fetch -q --no-tags --depth=1 origin refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control refs/heads/research/math-fleet/w39:refs/remotes/origin/w39 17c4c9496f6429470c40f2a172460496da0a8a90
+          git fetch -q --no-tags --depth=1 origin refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control refs/heads/research/math-fleet/w39:refs/remotes/origin/w39 238d5e5ff00602226ff86ad9e831b13dfe705840
           head=$(git rev-parse refs/remotes/origin/agent-operations)
           legacy=$(git rev-parse refs/remotes/origin/math-fleet-control)
           worker=$(git rev-parse refs/remotes/origin/w39)
           test "$worker" = 017cf353a99e432d1e423070d9b0c46962afcdcd
           git show "$head:research/agent-operations/CONTROL.json" > state.json
           git show "$legacy:research/math-fleet/CONTROL.json" > legacy.json
-          git show 17c4c9496f6429470c40f2a172460496da0a8a90:tools/agent_claims.py > agent_claims.py
-          test "$(git hash-object agent_claims.py)" = 64238cfd456f6017c3e78dbf0747b44ac0cb435d
+          git show 238d5e5ff00602226ff86ad9e831b13dfe705840:tools/agent_claims.py > agent_claims.py
+          test "$(git hash-object agent_claims.py)" = 03eace2012e8420453fafd4702a0f93d5927b545
           python3 - <<'PY'
           import datetime, json
           from pathlib import Path
-          action = {"op":"heartbeat","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261205t0653z","generation":3,"checkpoint":{"commit":"017cf353a99e432d1e423070d9b0c46962afcdcd","path":"research/math-fleet/workers/w39/STATE.json"},"now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261205t0930z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           Path("action.json").write_text(json.dumps(action)+"\n")
           PY
           python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
