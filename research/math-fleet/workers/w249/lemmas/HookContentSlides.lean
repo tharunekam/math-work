@@ -40,16 +40,16 @@ def hcSlideEdge {ι : Type*} [DecidableEq ι] (a b : ι) (hab : a ≠ b) (d : �
   left_inv f := by
     funext c
     by_cases ha : c = a
-    · subst c; simp [hab, Ne.symm hab]
+    · subst c; simp [Ne.symm hab]
     by_cases hb : c = b
-    · subst c; simp [hab, Ne.symm hab]
+    · subst c; simp [Ne.symm hab]
     · simp [ha, hb]
   right_inv f := by
     funext c
     by_cases ha : c = a
-    · subst c; simp [hab, Ne.symm hab]
+    · subst c; simp [Ne.symm hab]
     by_cases hb : c = b
-    · subst c; simp [hab, Ne.symm hab]
+    · subst c; simp [Ne.symm hab]
     · simp [ha, hb]
 
 /-- Roll the hook offsets in the start column towards the top and install the
