@@ -169,18 +169,16 @@ theorem bipartite_profile (r s : ℕ) (J : Finset (Fin r ⊕ Fin s))
   obtain ⟨p, hp⟩ := hn
   rcases p with p | p
   · have he : J.toRight = ∅ := by
-      ext q
-      simp only [Finset.mem_empty, iff_false]
-      intro hq
+      apply Finset.eq_empty_of_forall_not_mem
+      intro q hq
       exact hi (Sum.inl p) hp (Sum.inr q) (Finset.mem_toRight.mp hq) True.intro
     have hL : J.toLeft.card ≤ r := by
       simpa using Finset.card_le_card (Finset.subset_univ J.toLeft)
     rw [he, Finset.card_empty] at hsum
     exact ⟨Sum.inl p, hp, by change J.card ≤ r; omega⟩
   · have he : J.toLeft = ∅ := by
-      ext q
-      simp only [Finset.mem_empty, iff_false]
-      intro hq
+      apply Finset.eq_empty_of_forall_not_mem
+      intro q hq
       exact hi (Sum.inr p) hp (Sum.inl q) (Finset.mem_toLeft.mp hq) True.intro
     have hR : J.toRight.card ≤ s := by
       simpa using Finset.card_le_card (Finset.subset_univ J.toRight)
