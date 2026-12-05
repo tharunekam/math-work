@@ -59,14 +59,38 @@ void verify(const Graph&g,int expected) {
 }
 int main(int argc,char**argv) {
     try {
-        if(argc!=3 && argc!=4) throw std::runtime_error("usage: q8_stars initial-hex maximum-states [closed-component-output]");
-        std::string mask=argv[1];std::size_t budget=std::stoull(argv[2]);
-        if(mask.size()!=256 || !budget) throw std::runtime_error("invalid input");
-        Graph seed{};
-        for(int j=0;j<16;++j) seed[j]=std::stoull(mask.substr(16*(15-j),16),nullptr,16);
-        geometry();verify(seed,682);
-        std::unordered_set<Graph,Hash> seen{seed};
-        std::vector<Graph> queue{seed};
+        if(argc<3 || argc>6) throw std::runtime_error("usage: q8_stars initial-hex maximum-states [closed-component-output | --gains output [cap] | --trace next-size-target]");
+        bool collect=argc>=5 && std::string(argv[3])=="--gains";
+        bool trace=argc==5 && std::string(argv[3])=="--trace";
+        if(argc>=5 && !collect && !trace) throw std::runtime_error("unknown option");
+        std::string input=argv[1]; std::size_t budget=std::stoull(argv[2]);
+        if(!budget) throw std::runtime_error("zero budget");
+        std::vector<std::string> encoded;
+        if(input.size()==256 && input.find_first_not_of("0123456789abcdefABCDEF")==std::string::npos)
+            encoded.push_back(input);
+        else {
+            std::ifstream file(input);
+            if(!file) throw std::runtime_error("could not open input masks");
+            std::string line;
+            while(file>>line) encoded.push_back(line);
+        }
+        if(encoded.empty()) throw std::runtime_error("empty seeds");
+        geometry();
+        std::unordered_set<Graph,Hash> seen;
+        std::vector<Graph> queue;
+        int initial=-1;
+        for(const auto& mask:encoded) {
+            if(mask.size()!=256 || mask.find_first_not_of("0123456789abcdefABCDEF")!=std::string::npos)
+                throw std::runtime_error("invalid hexadecimal seed");
+            Graph g{};
+            for(int j=0;j<16;++j) g[j]=std::stoull(mask.substr(16*(15-j),16),nullptr,16);
+            if(initial<0) { initial=0; for(auto w:g) initial+=std::popcount(w); }
+            verify(g,initial);
+            if(seen.insert(g).second) queue.push_back(g);
+        }
+        std::vector<std::size_t> predecessor;
+        if(trace) predecessor.assign(queue.size(),std::size_t(-1));
+        std::unordered_set<Graph,Hash> gains;
         unsigned long long neutral=0;
         std::size_t done=0;
         for(;done<queue.size() && done<budget;++done) {
@@ -80,23 +104,49 @@ int main(int argc,char**argv) {
                 int degree=std::popcount(unsigned(old));
                 if(degree<8) for(int p:levels[degree+1]) if(!(internal[p]&conflicts)) {
                     Graph h=update(g,x,old^p);
-                    verify(h,683);
-                    std::cout<<"FOUND 683 at state "<<done<<", vertex "<<x<<"\n"<<encode(h)<<"\n";
+                    if(collect) { gains.insert(h); continue; }
+                    if(trace && encode(h)!=argv[4]) continue;
+                    verify(h,initial+1);
+                    if(trace) {
+                        std::vector<Graph> path{h};
+                        for(auto u=done;u!=std::size_t(-1);u=predecessor.at(u)) path.push_back(queue.at(u));
+                        std::reverse(path.begin(),path.end());
+                        for(const auto& step:path) std::cout<<encode(step)<<'\n';
+                        return 0;
+                    }
+                    std::cout<<"FOUND "<<initial+1<<" at state "<<done<<", vertex "<<x<<"\n"<<encode(h)<<"\n";
                     return 0;
                 }
                 for(int p:levels[degree]) if(p!=old && !(internal[p]&conflicts)) {
                     ++neutral;
                     Graph h=update(g,x,old^p);
-                    if(seen.insert(h).second) queue.push_back(h);
+                    if(seen.insert(h).second) {
+                        queue.push_back(h);
+                        if(trace) predecessor.push_back(done);
+                    }
                 }
             }
         }
+        if(trace) throw std::runtime_error("target not reached within search bound");
+        if(collect) {
+            std::vector<std::string> ordered;
+            for(const auto& g:gains) { verify(g,initial+1); ordered.push_back(encode(g)); }
+            std::sort(ordered.begin(),ordered.end());
+            std::size_t available=ordered.size();
+            if(argc==6) ordered.resize(std::min<std::size_t>(ordered.size(),std::stoull(argv[5])));
+            std::ofstream out(argv[4]);
+            for(const auto& g:ordered) out<<g<<'\n';
+            out.close();
+            if(!out) throw std::runtime_error("writing gains");
+            std::cout<<"distinct improved graphs "<<available<<", saved "<<ordered.size()<<'\n';
+        }
         if(argc==4 && done==queue.size()) {
             std::vector<std::string> masks;
-            for(const auto& g:queue) { verify(g,682); masks.push_back(encode(g)); }
+            for(const auto& g:queue) { verify(g,initial); masks.push_back(encode(g)); }
             std::sort(masks.begin(),masks.end());
             std::ofstream out(argv[3]);
             for(const auto& s:masks) out<<s<<'\n';
+            out.close();
             if(!out) throw std::runtime_error("writing closed component");
         }
         std::cout<<"processed "<<done<<", discovered "<<queue.size()<<", neutral labelled moves "<<neutral
