@@ -22,6 +22,7 @@ private theorem parent_cap {m p : ℕ} {R T : Face m} {S : Family m} (hp : 2≤p
       omega
   have inj : Set.InjOn (fun e : Face m => e \ R) (↑S : Set (Face m)) := by
     intro e he f hf eq
+    change e \ R = f \ R at eq
     ext x
     by_cases xr : x∈R
     · exact ⟨fun _ => (bounds f hf).1 xr,fun _ => (bounds e he).1 xr⟩
