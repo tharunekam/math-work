@@ -179,13 +179,15 @@ private theorem tight_factor {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
       · right
         omega
 
-/-- With at most two fewer blockers than exterior vertices, all surviving vertices are joined. -/
-theorem joined_of_small {n : ℕ} {P : Finset (Finset (Fin m))} {r : Finset (Fin m)}
-    (hr : r.card = n) (fresh : r ∉ P) (degrees : ∀ s ∈ P, s.card = n)
-    (budget : P.card + 2 ≤ m-n) : Joined P r := by
+private theorem split_at {P : Finset (Finset (Fin m))} {r : Finset (Fin m)} {v w : Fin m}
+    (vok : Allowed P r v) (wok : Allowed P r w)
+    (no : ¬ Relation.ReflTransGen (GoodEdge P r) v w) :
+    ∃ D A B : Finset (Fin m),
+      (∀ d ∈ D, d ∉ r ∧ ¬ Allowed P r d) ∧
+      (∀ a ∈ A, Allowed P r a) ∧ (∀ b ∈ B, Allowed P r b) ∧ Disjoint A B ∧
+      (∀ a ∈ A, ∀ b ∈ B, ¬ GoodEdge P r a b) ∧ A.Nonempty ∧ B.Nonempty ∧
+      D.card+A.card+B.card=m-r.card := by
   classical
-  intro v w vok wok
-  by_contra no
   let V := (Finset.univ : Finset (Fin m)) \ r
   let U := V.filter (Allowed P r)
   let A := U.filter (fun u => Relation.ReflTransGen (GoodEdge P r) v u)
@@ -202,21 +204,32 @@ theorem joined_of_small {n : ℕ} {P : Finset (Finset (Fin m))} {r : Finset (Fin
   have sep : Disjoint A B := Finset.disjoint_left.mpr (fun _ ha hb => (Finset.mem_sdiff.mp hb).2 ha)
   have va : v ∈ A := Finset.mem_filter.mpr ⟨(memU v).mpr vok, Relation.ReflTransGen.refl⟩
   have wb : w ∈ B := Finset.mem_sdiff.mpr ⟨(memU w).mpr wok, fun h => no (Finset.mem_filter.mp h).2⟩
-  have hc := cut_bound (D := D) (A := A) (B := B) hr fresh degrees
-    (fun d hd => ⟨(Finset.mem_sdiff.mp (Finset.mem_sdiff.mp hd).1).2,
-      fun h => (Finset.mem_sdiff.mp hd).2 ((memU d).mpr h)⟩)
-    (fun a ha => (memU a).mp (sa ha)) (fun b hb => (memU b).mp (Finset.mem_sdiff.mp hb).1)
-    sep (fun _ ha _ hb edge => (Finset.mem_sdiff.mp hb).2 (Finset.mem_filter.mpr
-      ⟨(Finset.mem_sdiff.mp hb).1, (Finset.mem_filter.mp ha).2.tail edge⟩))
-  have ha : 0 < A.card := Finset.card_pos.mpr ⟨v,va⟩
-  have hb : 0 < B.card := Finset.card_pos.mpr ⟨w,wb⟩
-  have ab := product_bound ha hb
-  have cv : V.card = m-n := by
-    simp [V, Finset.card_sdiff_of_subset (Finset.subset_univ r), hr]
-  have cd : D.card = V.card-U.card := Finset.card_sdiff_of_subset su
-  have cb : B.card = U.card-A.card := Finset.card_sdiff_of_subset sa
-  have au := Finset.card_le_card sa
-  have uv := Finset.card_le_card su
+  refine ⟨D,A,B,?_,fun a ha => (memU a).mp (sa ha),
+    fun b hb => (memU b).mp (Finset.mem_sdiff.mp hb).1,sep,?_,⟨v,va⟩,⟨w,wb⟩,?_⟩
+  · intro d hd
+    exact ⟨(Finset.mem_sdiff.mp (Finset.mem_sdiff.mp hd).1).2,
+      fun h => (Finset.mem_sdiff.mp hd).2 ((memU d).mpr h)⟩
+  · intro a ha b hb edge
+    exact (Finset.mem_sdiff.mp hb).2 (Finset.mem_filter.mpr
+      ⟨(Finset.mem_sdiff.mp hb).1, (Finset.mem_filter.mp ha).2.tail edge⟩)
+  · have cv : V.card = m-r.card := by
+      simp [V, Finset.card_sdiff_of_subset (Finset.subset_univ r)]
+    have cd : D.card = V.card-U.card := Finset.card_sdiff_of_subset su
+    have cb : B.card = U.card-A.card := Finset.card_sdiff_of_subset sa
+    have au := Finset.card_le_card sa
+    have uv := Finset.card_le_card su
+    omega
+
+/-- With at most two fewer blockers than exterior vertices, all surviving vertices are joined. -/
+theorem joined_of_small {n : ℕ} {P : Finset (Finset (Fin m))} {r : Finset (Fin m)}
+    (hr : r.card = n) (fresh : r ∉ P) (degrees : ∀ s ∈ P, s.card = n)
+    (budget : P.card + 2 ≤ m-n) : Joined P r := by
+  classical
+  intro v w vok wok
+  by_contra no
+  obtain ⟨D,A,B,bad,left,right,sep,cut,ha,hb,total⟩ := split_at vok wok no
+  have lower := cut_bound hr fresh degrees bad left right sep cut
+  have bound := product_bound (Finset.card_pos.mpr ha) (Finset.card_pos.mpr hb)
   omega
 
 /-- Equality in the cut bound isolates one vertex on one side, and every
@@ -249,5 +262,72 @@ theorem tight_cut {n : ℕ} {P : Finset (Finset (Fin m))} {r D A B : Finset (Fin
   rcases x with d | ⟨a,b⟩
   · exact Or.inl ⟨d, d.property, hx.symm⟩
   · exact Or.inr ⟨a, a.property, b, b.property, hx.symm⟩
+
+
+private theorem unique_support_of_center {P : Finset (Finset (Fin m))} {r D A B : Finset (Fin m)}
+    (bad : ∀ d ∈ D, d ∉ r ∧ ¬ Allowed P r d) (left : ∀ a ∈ A, Allowed P r a)
+    (right : ∀ b ∈ B, Allowed P r b) (sep : Disjoint A B) (one : A.card=1)
+    (forms : ∀ s ∈ P, (∃ d ∈ D, s \ r = {d}) ∨ ∃ a ∈ A, ∃ b ∈ B, s \ r = {a,b})
+    (inj : Set.InjOn (fun s : Finset (Fin m) => s \ r) (↑P)) :
+    ∀ s ∈ P, ∃ v ∈ s, v ∉ r ∧ ∀ t ∈ P, v ∈ t → t=s := by
+  classical
+  obtain ⟨center,hcenter⟩ := Finset.card_eq_one.mp one
+  have ac {a : Fin m} (ha : a ∈ A) : a = center := Finset.mem_singleton.mp (hcenter ▸ ha)
+  intro s hs
+  rcases forms s hs with ⟨d,hd,es⟩ | ⟨a,ha,b,hb,es⟩
+  · have dm : d ∈ s \ r := es.symm ▸ Finset.mem_singleton_self d
+    refine ⟨d,(Finset.mem_sdiff.mp dm).1,(Finset.mem_sdiff.mp dm).2,?_⟩
+    intro t ht dt
+    have dt' : d ∈ t \ r := Finset.mem_sdiff.mpr ⟨dt,(bad d hd).1⟩
+    rcases forms t ht with ⟨e,_,et⟩ | ⟨c,hc,f,hf,et⟩
+    · have de : d=e := Finset.mem_singleton.mp (et ▸ dt')
+      exact inj ht hs (by change t \ r = s \ r; rw [et,es,de])
+    · have hmem : d ∈ ({c,f} : Finset (Fin m)) := et ▸ dt'
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+      rcases hmem with h | h
+      · exact ((bad d hd).2 (h.symm ▸ left c hc)).elim
+      · exact ((bad d hd).2 (h.symm ▸ right f hf)).elim
+  · have bm : b ∈ s \ r :=
+      es.symm ▸ Finset.mem_insert_of_mem (Finset.mem_singleton_self b)
+    refine ⟨b,(Finset.mem_sdiff.mp bm).1,(Finset.mem_sdiff.mp bm).2,?_⟩
+    intro t ht bt
+    have bt' : b ∈ t \ r := Finset.mem_sdiff.mpr ⟨bt,(right b hb).1⟩
+    rcases forms t ht with ⟨d,hd,et⟩ | ⟨c,hc,f,_,et⟩
+    · have bd : b=d := Finset.mem_singleton.mp (et ▸ bt')
+      exact ((bad d hd).2 (bd ▸ right b hb)).elim
+    · have hmem : b ∈ ({c,f} : Finset (Fin m)) := et ▸ bt'
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+      have bf := hmem.resolve_left (fun eq => Finset.disjoint_left.mp sep hc (eq ▸ hb))
+      exact inj ht hs (by change t \ r = s \ r; rw [et,es,ac ha,ac hc,bf])
+
+/-- At the first possible connectivity failure, every forbidden ridge has
+an exterior vertex belonging to no other forbidden ridge. -/
+theorem private_vertex_of_not_joined {n : ℕ} {P : Finset (Finset (Fin m))} {r : Finset (Fin m)}
+    (hr : r.card=n) (fresh : r∉P) (degrees : ∀ s∈P, s.card=n)
+    (budget : P.card+1=m-n) (failure : ¬Joined P r) :
+    ∀ s∈P, ∃ v∈s, v∉r ∧ ∀ t∈P, v∈t → t=s := by
+  classical
+  by_contra no
+  apply failure
+  intro v w vok wok
+  by_contra notReach
+  obtain ⟨D,A,B,bad,left,right,sep,cut,ha,hb,total⟩ := split_at vok wok notReach
+  have tight : P.card+1=D.card+A.card+B.card := by omega
+  obtain ⟨either,forms⟩ := tight_cut hr fresh degrees bad left right sep cut ha hb tight
+  have sub := cutShapes_subset hr fresh degrees bad left right sep cut
+  have shapeLower := Finset.card_le_card sub
+  rw [cutShapes_card D A B sep] at shapeLower
+  have upper : (shapes P r).card ≤ P.card := Finset.card_image_le
+  have bound := product_bound (Finset.card_pos.mpr ha) (Finset.card_pos.mpr hb)
+  have inj : Set.InjOn (fun s : Finset (Fin m) => s \ r) (↑P) :=
+    Finset.injOn_of_card_image_eq (show (shapes P r).card = P.card by omega)
+  apply no
+  rcases either with one | one
+  · exact unique_support_of_center bad left right sep one forms inj
+  · apply unique_support_of_center bad right left sep.symm one _ inj
+    intro s hs
+    rcases forms s hs with single | ⟨a,ha,b,hb,eq⟩
+    · exact Or.inl single
+    · exact Or.inr ⟨b,hb,a,ha,eq.trans (Finset.pair_comm a b)⟩
 
 end W112.ExteriorCut
