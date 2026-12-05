@@ -1,0 +1,22 @@
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveSmoke.lean:19:2: error: Tactic `decide` failed for proposition
+  children 47 1 268435456 rootFactors 128 = expectedChildren
+because its `Decidable` instance
+  instDecidableEqList (children 47 1 268435456 rootFactors 128) expectedChildren
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match children 47 1 268435456 rootFactors 128 with
+  | [] =>
+    match expectedChildren with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match expectedChildren with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | isTrue hab =>
+        match as.hasDecEq bs with
+        | isTrue habs => isTrue ⋯
+        | isFalse nabs => isFalse ⋯
+      | isFalse nab => isFalse ⋯
