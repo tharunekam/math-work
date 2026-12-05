@@ -18,3 +18,4 @@ import DyadicDropCount
 #print axioms W91.DyadicDropCount.starts_le_drops
 #print axioms W91.DyadicDropCount.prime_count_le_drops
 #print axioms W91.DyadicDropCount.at_least_464_strict_drops
+#print axioms W91.DyadicDropCount.count_from_one_surplus

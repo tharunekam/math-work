@@ -91,7 +91,7 @@ theorem starts_le_drops (a c : ℕ) (ha : 1 ≤ a) :
     · calc
         Y ≤ m := hr.1
         _ = 1*m := by simp
-        _ ≤ _ := Nat.mul_le_mul_right _ (by positivity)
+        _ ≤ _ := Nat.mul_le_mul_right _ (Nat.succ_le_of_lt (show 0 < (2:ℕ)^(idx m) by positivity))
     · have hp : (2:ℕ)^(idx m) ≤ 2^(a+1) := Nat.pow_le_pow_right (by decide) (by omega)
       have hY : 0 < 2*Y := by dsimp [Y]; positivity
       calc
@@ -102,6 +102,32 @@ theorem starts_le_drops (a c : ℕ) (ha : 1 ≤ a) :
   · intro m hm n hn he
     exact orbits_separate (Finset.mem_Ico.mp (Finset.mem_filter.mp hm).1)
       (Finset.mem_Ico.mp (Finset.mem_filter.mp hn).1) he
+
+private theorem squareSize_mono {u v : ℕ} (huv : u ≤ v) : squareSize u ≤ squareSize v := by
+  unfold squareSize Finset.maxSidonSubsetCard
+  apply Finset.sup_le
+  intro A hA
+  obtain ⟨hsub,hs⟩ := Finset.mem_filter.mp hA
+  apply Finset.le_sup (f := Finset.card)
+  refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr ((Finset.mem_powerset.mp hsub).trans ?_), hs⟩
+  intro x hx
+  obtain ⟨hmin,hmax⟩ := Finset.mem_Icc.mp hx
+  exact Finset.mem_Icc.mpr ⟨hmin, hmax.trans (Nat.pow_le_pow_left huv 2)⟩
+
+/-- A single ruler giving surplus r+c yields r distinct drops of magnitude
+at least c+1 when the interval of r starting roots fits in a dyadic shell. -/
+theorem count_from_one_surplus (a t r c : ℕ) (ha : 1 ≤ a)
+    (hlo : 2^a ≤ t) (hhi : t+r ≤ 2*2^a) (hcard : t+r+c ≤ squareSize t) :
+    r ≤ (drops (2^a) c).card := by
+  have inside : Finset.Ico t (t+r) ⊆ starts (2^a) c := by
+    intro m hm
+    obtain ⟨hl,hh⟩ := Finset.mem_Ico.mp hm
+    have h := hcard.trans (squareSize_mono hl)
+    exact Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨hlo.trans hl, lt_of_lt_of_le hh hhi⟩, by omega⟩
+  have hsize := Finset.card_le_card inside
+  have hcount : (Finset.Ico t (t+r)).card = r := by simp [Nat.card_Ico]
+  rw [hcount] at hsize
+  exact hsize.trans (starts_le_drops a c ha)
 
 /-- In particular the count of failures dominates every prime in (Y, 2Y]
 for the dyadic Y = 2^a. All witnesses are below 4Y². -/

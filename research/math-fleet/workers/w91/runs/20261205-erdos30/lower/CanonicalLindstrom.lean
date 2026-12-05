@@ -1,5 +1,5 @@
 import FormalConjecturesForMathlib.Combinatorics.Basic
-import Mathlib.Tactic
+import Mathlib
 
 /-! The general bound and its two auxiliary lemmas are adapted from the canonical
 `proofs/Erdos30.erdos_30.variants.lindstrom.lean` at open-math-agents commit

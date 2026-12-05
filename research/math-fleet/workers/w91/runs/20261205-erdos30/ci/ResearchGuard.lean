@@ -453,3 +453,5 @@ import CyclicBoundary
 #print axioms W91.SingerCyclicDeficit.cell_lower_with_cost
 #print axioms W91.SingerCyclicDeficit.raw_cost_le_deficit
 #print axioms W91.SingerCyclicDeficit.mean_total_cost_le
+#print axioms W91.DyadicDropCount.count_from_one_surplus
+#print axioms W91.SingerCyclicDeficit.short_lag_integrals

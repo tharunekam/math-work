@@ -130,4 +130,104 @@ theorem mean_total_cost_le (p : ZMod k → ZMod M) (j : ℕ) :
     _ = (j:ℝ)*((1/(k:ℝ))*(∑ i : ZMod k, gapCost p i)) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (raw_cost_le_deficit p) (by positivity)
 
+private theorem lag_test_le (p : ZMod k → ZMod M) (j : ℕ) (g : ℝ → ℝ) (B : ZMod k → ℝ)
+    (hi : ∀ i, IntegrableOn g (cell ((k:ℝ)/M) (distance p i j)))
+    (hb : ∀ i x, x ∈ cell ((k:ℝ)/M) (distance p i j) → g x ≤ B i) :
+    (∫ x, g x*lagDensity p j x) ≤ (1/(k:ℝ))*∑ i : ZMod k, B i := by
+  let s : ℝ := (k:ℝ)/M
+  let w : ℝ := (M:ℝ)/(k:ℝ)^2
+  have hs : 0 ≤ s := by dsimp [s]; positivity
+  have hw : 0 ≤ w := by dsimp [w]; positivity
+  have hk : (k:ℝ)≠0 := by exact_mod_cast (NeZero.ne k)
+  have hM : (M:ℝ)≠0 := by exact_mod_cast (NeZero.ne M)
+  have hnorm : w*s=1/(k:ℝ) := by dsimp [s,w]; field [hk,hM]
+  have each (i : ZMod k) :
+      (∫ u in -(s/2)..s/2, g (s*(distance p i j:ℝ)+u)) ≤ s*B i := by
+    let n : ℝ := (distance p i j:ℝ)
+    have he : s*(n-1/2) ≤ s*(n+1/2) := mul_le_mul_of_nonneg_left (by linarith) hs
+    change (∫ u in -(s/2)..s/2, g (s*n+u)) ≤ s*B i
+    rw [intervalIntegral.integral_comp_add_left g (s*n),
+      show s*n+ -(s/2)=s*(n-1/2) by ring,show s*n+s/2=s*(n+1/2) by ring]
+    have hconst : IntegrableOn (fun _ : ℝ => B i) (cell s (distance p i j)) :=
+      continuous_const.continuousOn.integrableOn_Icc.mono_set Ioc_subset_Icc_self
+    calc
+      _ = ∫ x in cell s (distance p i j), g x := intervalIntegral.integral_of_le he
+      _ ≤ ∫ _ in cell s (distance p i j), B i :=
+        setIntegral_mono_on (hi i) hconst measurableSet_Ioc (hb i)
+      _ = s*B i := by
+        change (∫ _ in Ioc (s*(n-1/2)) (s*(n+1/2)), B i)=s*B i
+        rw [← intervalIntegral.integral_of_le he,intervalIntegral.integral_const,smul_eq_mul]
+        ring
+  change (∫ x, g x*density (fun i => distance p i j) s w x) ≤ _
+  rw [density_test (fun i => distance p i j) g s w hs hi]
+  calc
+    _ ≤ w*∑ i : ZMod k, s*B i := mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun i _ => each i)) hw
+    _ = _ := by rw [← Finset.mul_sum,← mul_assoc,hnorm]
+
+/-- The two bounds concern the actual smoothed density.  The tail includes
+its endpoint c.  Only the uniform choice of anchor is used in the cost budget. -/
+theorem short_lag_integrals {p : ZMod k → ZMod M} (hp : ordered p) (j : ℕ)
+    (hj₀ : 0 < j) (hj : j < k) {H c : ℝ} (hH : ((k:ℝ)/M)/2 ≤ H)
+    (hc : 0 ≤ c) (hcA : c < (j:ℝ)/2-H) :
+    (∫ x in Iic c, lagDensity p j x) ≤ ((j:ℝ)*oneGapDeficit p)/((j:ℝ)/2-H-c) ∧
+      (∫ x, max (c-x) 0*lagDensity p j x) ≤ (c/((j:ℝ)/2-H))*((j:ℝ)*oneGapDeficit p) := by
+  let A : ℝ := (j:ℝ)/2-H
+  let s : ℝ := (k:ℝ)/M
+  let C (i : ZMod k) : ℝ := totalCost p i j
+  have hs : 0 ≤ s := by dsimp [s]; positivity
+  have hA : 0 < A := hc.trans_lt hcA
+  have hden : 0 < A-c := sub_pos.mpr hcA
+  have hC (i : ZMod k) : 0 ≤ C i :=
+    Finset.sum_nonneg (fun _ _ => le_max_right _ _)
+  have hmean : (1/(k:ℝ))*(∑ i : ZMod k, C i) ≤ (j:ℝ)*oneGapDeficit p := mean_total_cost_le p j
+  have hlow (i : ZMod k) (x : ℝ) (hx : x ∈ cell s (distance p i j)) : A ≤ x+C i :=
+    cell_lower_with_cost hp i j hj hH hx
+  constructor
+  · let g : ℝ → ℝ := (Iic c).indicator (fun _ => 1)
+    have hi (i : ZMod k) : IntegrableOn g (cell s (distance p i j)) := by
+      have hu : IntegrableOn (fun _ : ℝ => (1:ℝ)) (cell s (distance p i j)) :=
+        continuous_const.continuousOn.integrableOn_Icc.mono_set Ioc_subset_Icc_self
+      exact hu.indicator measurableSet_Iic
+    have hb (i : ZMod k) (x : ℝ) (hx : x ∈ cell s (distance p i j)) :
+        g x ≤ (1/(A-c))*C i := by
+      by_cases h : x ∈ Iic c
+      · have hx' : x ≤ c := h
+        rw [show g x=1 from Set.indicator_of_mem h _,show (1/(A-c))*C i=C i/(A-c) by ring]
+        apply (le_div_iff₀ hden).mpr
+        linarith [hlow i x hx]
+      · rw [show g x=0 from Set.indicator_of_notMem h _]
+        exact mul_nonneg (one_div_nonneg.mpr hden.le) (hC i)
+    calc
+      _ = ∫ x, (Iic c).indicator (lagDensity p j) x := (integral_indicator measurableSet_Iic).symm
+      _ = ∫ x, g x*lagDensity p j x := by
+        apply integral_congr_ae
+        exact Filter.Eventually.of_forall (fun x => by
+          by_cases h : x ∈ Iic c <;> simp [g,h])
+      _ ≤ (1/(k:ℝ))*(∑ i : ZMod k, (1/(A-c))*C i) := lag_test_le p j g _ hi hb
+      _ = ((1/(k:ℝ))*(∑ i : ZMod k, C i))/(A-c) := by rw [← Finset.mul_sum]; ring
+      _ ≤ _ := div_le_div_of_nonneg_right hmean hden.le
+  · let g : ℝ → ℝ := fun x => max (c-x) 0
+    have hg : Continuous g := by dsimp [g]; fun_prop
+    have hi (i : ZMod k) : IntegrableOn g (cell s (distance p i j)) :=
+      hg.continuousOn.integrableOn_Icc.mono_set Ioc_subset_Icc_self
+    have hb (i : ZMod k) (x : ℝ) (hx : x ∈ cell s (distance p i j)) :
+        g x ≤ (c/A)*C i := by
+      have hn : 1 ≤ distance p i j := (distance_bounds hp i hj₀ hj).1
+      have hn' : (1:ℝ) ≤ (distance p i j:ℝ) := by exact_mod_cast hn
+      have hstart : 0 ≤ s*((distance p i j:ℝ)-1/2) := mul_nonneg hs (by linarith)
+      have hx₀ : 0 ≤ x := hstart.trans hx.1.le
+      have hC₀ := hC i
+      calc
+        g x ≤ (c*C i)/A := by
+          apply max_le
+          · apply (le_div_iff₀ hA).mpr
+            nlinarith [mul_nonneg (sub_nonneg.mpr hcA.le) hx₀,
+              mul_le_mul_of_nonneg_left (hlow i x hx) hc]
+          · exact div_nonneg (mul_nonneg hc hC₀) hA.le
+        _ = _ := by ring
+    calc
+      _ ≤ (1/(k:ℝ))*(∑ i : ZMod k, (c/A)*C i) := lag_test_le p j g _ hi hb
+      _ = (c/A)*((1/(k:ℝ))*(∑ i : ZMod k, C i)) := by rw [← Finset.mul_sum]; ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left hmean (div_nonneg hc hA.le)
+
 end W91.SingerCyclicDeficit
