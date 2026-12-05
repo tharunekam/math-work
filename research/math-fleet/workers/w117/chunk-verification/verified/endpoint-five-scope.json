@@ -1,0 +1,120 @@
+{
+  "target": "Green14.W_3_17.R1.H1.R1.H4",
+  "source_commit": "45189b33ef86e3cff307f2d750d328e6d536655b",
+  "original_checkpoint": "9cfa3f4cbc42e8423093957b7e927deb4cb5cafb",
+  "theorem": "Green17Endpoint.endpoint_five",
+  "source_sha256": "1091d81b8d66e6026bf97747a5fea121669a1236a1bd5414b872ce643f15bd4b",
+  "exact_lean_statement": "theorem endpoint_five (r : Fin 278 → Bool)\n    (hr : ∀ a d : Fin 278, 0 < d.val → a.val+2*d.val < 278 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 278 (a.val+t.val*d.val)) = true)\n    (hb : ∀ a d : Fin 278, 0 < d.val → a.val+16*d.val < 278 →\n      ¬ ∀ t : Fin 17, r (Fin.ofNat 278 (a.val+t.val*d.val)) = false)\n    (hn : ¬ ∃ d : Fin 140, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 278 (278-(2-t.val)*d.val)) = true)\n    (h : ℕ) (hh : 0 < h) (hh4 : h ≤ 4) :\n    ¬ ∀ q ∈ ([0,3,8,11,20] : List ℕ),\n      r (Fin.ofNat 278 (278-(39-q)*h)) = true",
+  "checked_positions_0based": [
+    [
+      239,
+      242,
+      247,
+      250,
+      259
+    ],
+    [
+      200,
+      206,
+      216,
+      222,
+      240
+    ],
+    [
+      161,
+      170,
+      185,
+      194,
+      221
+    ],
+    [
+      122,
+      134,
+      154,
+      166,
+      202
+    ]
+  ],
+  "checked_clauses_dimacs": [
+    [
+      -240,
+      -243,
+      -248,
+      -251,
+      -260
+    ],
+    [
+      -201,
+      -207,
+      -217,
+      -223,
+      -241
+    ],
+    [
+      -162,
+      -171,
+      -186,
+      -195,
+      -222
+    ],
+    [
+      -123,
+      -135,
+      -155,
+      -167,
+      -203
+    ]
+  ],
+  "external_first_frontier_prefix_dimacs": [
+    262,
+    249,
+    230,
+    166,
+    191
+  ],
+  "corresponding_zero_based": [
+    261,
+    248,
+    229,
+    165,
+    190
+  ],
+  "each_checked_set_contained_in_five": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "conclusion": "The original endpoint_five excludes the four displayed all-red sets under its stated AP hypotheses and no endpoint pair. None is contained in the proposed five-red prefix. This receipt supplies no justification for pruning its seven first-blue branches.",
+  "trust": {
+    "kind": "lightweight_lean_kernel_check",
+    "target_status": "conditional_lemma_only",
+    "full_H4_proved": false,
+    "official_checker_run": false,
+    "command": [
+      "bash",
+      "resume/green/formal/check-light.sh",
+      "/workspace/scratch/05e0b90a0d8e/resume/green/root-motif-new/EndpointFiveAudit.lean"
+    ],
+    "started_at": "2026-12-03T23:37:25.532459+00:00",
+    "elapsed_seconds": 35.42143803399995,
+    "exit_code": 0,
+    "maximum_child_rss_kib": 2511768,
+    "source": "EndpointFive.lean",
+    "source_sha256": "1091d81b8d66e6026bf97747a5fea121669a1236a1bd5414b872ce643f15bd4b",
+    "audit_source": "EndpointFiveAudit.lean",
+    "audit_source_sha256": "6bab6bf3c6a93470af392e4c03d8c1c698b9c26116b63dc4797e2d3c77b2f466",
+    "log": "audit.log",
+    "log_sha256": "4a64b0b6696366314a4e4209ec0099ad583cd058e1c6890c3670da3deda8a115"
+  },
+  "input_blobs": {
+    "progress-2354/root-motif-new/EndpointFive.lean": "3f22bc57e0c0fb5a032c35e32c982866e640d69f",
+    "progress-2354/root-motif-new/EndpointFiveAudit.lean": "825fcf217175c71cc2ab7f798d6bf78f2c7c0d6b",
+    "progress-2354/root-motif-new/README.md": "739c1fa31a576b057a637b9ef9e556930fe322bf",
+    "progress-2354/root-motif-new/audit.log": "9e8149396712a42f8cfa2446b3095c5c049b959e",
+    "progress-2354/root-motif-new/check.py": "7a330a8ff323763fc9e5b81efc44856295c733dd",
+    "progress-2354/root-motif-new/checker-receipt.json": "411165445083ccc795491391b36c0a677e1e7993",
+    "progress-2354/root-motif-new/placements.json": "e7874c25394e5366e8ed1e784d6f572de920e41e",
+    "progress-2354/root-motif-new/root-review.json": "694d45e5adf9c4949e094240c8978b44dc0a80ef"
+  }
+}
