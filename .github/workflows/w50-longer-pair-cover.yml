@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-longer-pair-cover.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairCover.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairStarEquality.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairStar.lean
 permissions:
   contents: read
@@ -61,18 +62,18 @@ jobs:
           import hashlib
           root=Path("evidence/research/math-fleet/workers/w50/runs/20261204-erdos132")
           folder=root/"vesztergombi"
-          sources=[Path("upstream/statements/erdos-132.lean"),Path("upstream/reductions/erdos-132.R2.lean"),root/"canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",folder/"ExtremeLayerSupport.lean",folder/"LongerPairStar.lean",folder/"LongerPairCover.lean"]
+          sources=[Path("upstream/statements/erdos-132.lean"),Path("upstream/reductions/erdos-132.R2.lean"),root/"canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",folder/"ExtremeLayerSupport.lean",folder/"LongerPairStar.lean",folder/"LongerPairCover.lean",folder/"LongerPairStarEquality.lean"]
           raw=[p.read_bytes() for p in sources]
           hashes=[hashlib.sha256(x).hexdigest() for x in raw]
           assert hashes[2]=="263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777"
           def strip_imports(s): return "\n".join(l for l in s.splitlines() if not l.startswith("import "))
           def between(s,a,b): return s[s.index(a):s.index(b,s.index(a)+len(a))]
-          stmt,r2,canon,support,star,cover=[b.decode() for b in raw]
+          stmt,r2,canon,support,star,cover,equality=[b.decode() for b in raw]
           core=between(canon,"namespace Erdos132.SecondDistanceCore","theorem neighbor_erase")+"\nend Erdos132.SecondDistanceCore\n"
           plane=between(canon,"-- RankOneInner\n","-- RankOneMiddle\n")
           support_defs="namespace Erdos132.ExtremeLayerSupport\nopen Finset Erdos132.RankOneInner\nopen OMA.S_erdos_132 (pairMultiplicity)\nopen scoped Classical\n"+between(support,"def Supports","private theorem top_two_count")+between(support,"private theorem support_multiplicity_le","/-- The rank-zero")+"\nend Erdos132.ExtremeLayerSupport\n"
           star_core=star.split("/-- If the diameter edges share")[0]+"\nend Erdos132.ExtremeLayerSupport\n"+"\n".join(l for l in star.splitlines() if l.startswith("#print axioms") and "no_deep" not in l)
-          source="\n\n".join([stmt,strip_imports(r2),core,plane,support_defs,star_core,cover])+"\n"
+          source="\n\n".join([stmt,strip_imports(r2),core,plane,support_defs,star_core,cover,equality])+"\n"
           generated=Path("formal/CoverFocused.lean")
           generated.write_text(source)
           Path("results/hashes.txt").write_text("\n".join(h+"  "+str(p) for h,p in zip(hashes,sources))+"\n"+hashlib.sha256(generated.read_bytes()).hexdigest()+"  "+str(generated)+"\n")
@@ -93,7 +94,7 @@ jobs:
           from pathlib import Path
           out=Path("../results/kernel.log").read_text()
           reports=re.findall(r"'(Erdos132\.ExtremeLayerSupport\.[^']+)' depends on axioms: \[([^\]]*)\]",out)
-          assert len(reports)==6,reports
+          assert len(reports)==7,reports
           assert all({a.strip() for a in deps.split(",")}<={"propext","Classical.choice","Quot.sound"} for _,deps in reports)
           PY
       - if: always()

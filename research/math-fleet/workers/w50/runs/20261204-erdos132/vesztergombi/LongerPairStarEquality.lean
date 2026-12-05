@@ -47,7 +47,7 @@ theorem equality_of_popular_one_outlier {X : Finset Plane} {a : Plane} {d : ℝ}
     exact absent ((mem_singleton.mp hx) ▸ xs)
   have block := incidences_block dis d
   rw [unionHub,incidences_self _ hd,incidences_self X hd] at block
-  have hubZero : incidences {a} {a} d = 0 := by simp [incidences,hd.ne']
+  have hubZero : incidences {a} {a} d = 0 := by simp [incidences,hd.ne,hd.ne']
   rw [hubZero,Nat.add_zero] at block
   have splitX := incidences_union {a} d (show Disjoint P I from disjoint_sdiff)
   rw [part,incidences_swap X {a},incidences_swap P {a},incidences_swap I {a}] at splitX
@@ -70,7 +70,7 @@ theorem equality_of_popular_one_outlier {X : Finset Plane} {a : Plane} {d : ℝ}
   refine ⟨exactTotal,exactCore,exactContacts,?_⟩
   intro x hx
   have xi : x ∈ I := hx
-  have edge : dist x a=d := (mem_filter.mp (show x ∈ I.filter (fun y => dist y a=d) from eqI ▸ xi)).2
+  have edge : dist x a=d := (mem_filter.mp (show x ∈ I.filter (fun y => dist y a=d) from by rwa [eqI])).2
   have isolated : ¬ (neighbors X d x).Nonempty := by
     intro nonempty
     exact (mem_sdiff.mp xi).2 (mem_filter.mpr ⟨(mem_sdiff.mp xi).1,nonempty⟩)
