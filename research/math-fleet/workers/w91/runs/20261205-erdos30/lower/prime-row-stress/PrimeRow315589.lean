@@ -1,5 +1,6 @@
 import CheckpointPowerCertificate
 import QuadraticRingCertificate
+import Mathlib.Tactic.NormNum.Prime
 import CertifiedQuarticInterval
 
 namespace W91.PrimeRow315589
@@ -410,12 +411,17 @@ private theorem power659578920 : x^659578920 = point 207579 261478 :=
   power_of_trace x trace659578920 659578920 (point 207579 261478)
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 16000 in
 theorem order_certificate :
     W91.FiniteRingCertificate.checks
       (QuadraticAlgebra.omega : QuadraticAlgebra (ZMod 315589) (-72235) 3) 99596416920 := by
   let S : Finset ℕ := {2,3,5,7,11,13,17,19,151}
   let e (d : ℕ) : ℕ := if d = 2 then 3 else if d = 17 then 2 else 1
-  apply checks_of_factor_powers x 99596416920 S e (by decide) (by decide)
+  apply checks_of_factor_powers x 99596416920 S e (by decide)
+  · intro d hd
+    change d ∈ ({2,3,5,7,11,13,17,19,151} : Finset ℕ) at hd
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hd
+    rcases hd with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num
   · exact power99596416920.trans (by decide)
   · intro d hd
     change d ∈ ({2,3,5,7,11,13,17,19,151} : Finset ℕ) at hd
@@ -454,9 +460,10 @@ theorem scalar_conditions :
     let n : ZMod 315589 := 72235
     n*t^2-n^2-n-t = 0 ∧ t^3-5*n*t+n^2+n ≠ 0 := by decide
 
+set_option maxRecDepth 16000 in
 theorem interval_bound :
     315589 ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 (99595785740 : ℕ)) := by
-  letI : Fact (Nat.Prime 315589) := ⟨by decide⟩
+  let _ : Fact (Nat.Prime 315589) := ⟨by norm_num⟩
   exact W91.CertifiedQuarticInterval.interval_of_prime_row 315589 (by decide)
     3 72235 order_certificate scalar_conditions.1 scalar_conditions.2
 
