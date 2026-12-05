@@ -88,3 +88,5 @@ if(typeof module!=="undefined"&&require.main===module){
   }
  }
 }
+
+if (typeof module !== "undefined") module.exports = { faces, closedLinks };
