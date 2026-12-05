@@ -119,7 +119,7 @@ the same one-gap expectation. -/
 theorem mean_total_cost_le (p : ZMod k → ZMod M) (j : ℕ) :
     (1/(k:ℝ))*(∑ i : ZMod k, totalCost p i j) ≤ (j:ℝ)*oneGapDeficit p := by
   have hrot (h : ℕ) : (∑ i : ZMod k, gapCost p (i+(h:ZMod k)))=∑ i : ZMod k, gapCost p i :=
-    (Equiv.addRight (h:ZMod k)).sum_comp (gapCost p)
+    Equiv.sum_comp (Equiv.addRight (h:ZMod k)) (gapCost p)
   have hsum : (∑ i : ZMod k, totalCost p i j)=(j:ℝ)*∑ i : ZMod k, gapCost p i := by
     unfold totalCost
     rw [Finset.sum_comm]

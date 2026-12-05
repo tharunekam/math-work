@@ -52,7 +52,7 @@ theorem shell_witness (a m c : ℕ) (ha : 1 ≤ a)
   change t*(m+1)+c ≤ squareSize n at hit
   omega
 
-private theorem orbits_separate {Y m n j k : ℕ} (hm : Y ≤ m ∧ m < 2*Y)
+theorem orbits_separate {Y m n j k : ℕ} (hm : Y ≤ m ∧ m < 2*Y)
     (hn : Y ≤ n ∧ n < 2*Y) (he : 2^j*m = 2^k*n) : m = n := by
   have strict (u v x y : ℕ) (hxy : x < 2*y) (huv : u < v) :
       2^u*x < 2^v*y := by

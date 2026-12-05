@@ -107,6 +107,8 @@ import SidonProduct
 import PrimePowerDropCount
 import PartialCostasRuler
 import Singer707Interval
+import LindstromProductEndpoint
+import ShortDyadicShell
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -526,3 +528,10 @@ import Singer707Interval
 #print axioms W91.PrimePowerDropCount.covered_le_drops
 #print axioms W91.PrimePowerDropCount.at_least_eighteen
 #print axioms W91.PartialCostasRuler.consecutive_floor_error
+#print axioms W91.CanonicalLindstrom.lag_bound
+#print axioms W91.LindstromProductEndpoint.product_endpoint
+#print axioms W91.DyadicDropCount.orbits_separate
+#print axioms W91.PrimePowerDropCount.covered_subset_starts
+#print axioms W91.ShortDyadicShell.short_witness
+#print axioms W91.ShortDyadicShell.starts_le_short
+#print axioms W91.ShortDyadicShell.covered_le_short

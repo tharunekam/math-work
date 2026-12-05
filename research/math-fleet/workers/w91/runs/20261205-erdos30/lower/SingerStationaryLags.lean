@@ -49,7 +49,7 @@ private theorem stationary_ge {p : ZMod k → ZMod M} (hp : ordered p) (t : ℝ)
   simp_rw [fun i => angle_sub hp t i hle hb]
   rw [← Finset.mul_sum]
   exact congrArg (fun z : ℝ => (1/(k:ℝ))*z)
-    (((Equiv.addRight (a:ZMod k)).sum_comp (fun i => Real.cos (angle p t i (b-a)))).symm)
+    ((Equiv.sum_comp (Equiv.addRight (a:ZMod k)) (fun i => Real.cos (angle p t i (b-a)))).symm)
 
 /-- Finite stationarity comes from translating the uniformly chosen start mark.
 The reverse orientation has the same cosine by evenness. -/

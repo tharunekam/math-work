@@ -24,17 +24,12 @@ theorem sum_ge_tri (D : Finset ℕ) (hD : ∀ x ∈ D, 1 ≤ x) :
     rw [← add_sum_erase _ _ hM]
     nlinarith
 
-private lemma sidon_lindstrom (N : ℕ) (A : Finset ℕ) (hA : A ⊆ Icc 1 N) (hS : IsSidon (A : Set ℕ)) :
-    (A.card : ℝ) ≤ (N : ℝ).sqrt + (N : ℝ) ^ (4⁻¹ : ℝ) + 1 := by
-  by_cases hN0 : N = 0
-  · subst hN0; simp [subset_empty.mp (by simpa using hA)]
-  have hNreal : (0 : ℝ) < N := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hN0)
-  set k := A.card; set u : ℝ := (N : ℝ) ^ (4⁻¹ : ℝ); set r : ℕ := ⌊u⌋₊ + 1
-  have hu_nn : 0 ≤ u := by positivity
-  have hr_gt : u < r := by exact_mod_cast Nat.lt_floor_add_one u
-  have hr_le : (r : ℝ) ≤ u + 1 := by have := Nat.floor_le hu_nn; push_cast [r]; linarith
-  by_cases hkr : k ≤ r
-  · have : (k : ℝ) ≤ r := Nat.cast_le.mpr hkr; linarith [Real.sqrt_nonneg N]
+/-- The exact Lindström inequality for any chosen number of index lags. -/
+theorem lag_bound (N r : ℕ) (A : Finset ℕ) (hA : A ⊆ Icc 1 N)
+    (hS : IsSidon (A : Set ℕ)) (hr : r < A.card) :
+    ((r:ℝ)*A.card-r*(r+1)/2)^2 ≤ r*(r+1)*N := by
+  set k := A.card
+  have hkr : ¬ k ≤ r := Nat.not_le.mpr hr
   let e := A.orderIsoOfFin rfl
   let a (i : ℕ) : ℕ := if h : i < k then (e ⟨i, h⟩ : ℕ) else 0
   have ha_mono {i j} (hij : i < j) (hj : j < k) : a i < a j := by
@@ -104,13 +99,28 @@ private lemma sidon_lindstrom (N : ℕ) (A : Finset ℕ) (hA : A ⊆ Icc 1 N) (h
   have hP_real : (P.card : ℝ) = r * (k : ℝ) - r * (r + 1) / 2 := by
     have hle : r * (r + 1) / 2 ≤ r * k := Nat.div_le_of_le_mul (by nlinarith)
     rw [hP_card, Nat.cast_sub hle, Nat.cast_div heven (by norm_num)]; push_cast; ring
+  rwa [hP_real] at hineq
+
+private lemma sidon_lindstrom (N : ℕ) (A : Finset ℕ) (hA : A ⊆ Icc 1 N) (hS : IsSidon (A : Set ℕ)) :
+    (A.card : ℝ) ≤ (N : ℝ).sqrt + (N : ℝ) ^ (4⁻¹ : ℝ) + 1 := by
+  by_cases hN0 : N = 0
+  · subst hN0; simp [subset_empty.mp (by simpa using hA)]
+  have hNreal : (0 : ℝ) < N := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hN0)
+  set k := A.card; set u : ℝ := (N : ℝ) ^ (4⁻¹ : ℝ); set r : ℕ := ⌊u⌋₊ + 1
+  have hu_nn : 0 ≤ u := by positivity
+  have hr_gt : u < r := by exact_mod_cast Nat.lt_floor_add_one u
+  have hr_le : (r : ℝ) ≤ u + 1 := by have := Nat.floor_le hu_nn; push_cast [r]; linarith
+  by_cases hkr : k ≤ r
+  · have : (k : ℝ) ≤ r := Nat.cast_le.mpr hkr; linarith [Real.sqrt_nonneg N]
+  have hineq := lag_bound N r A hA hS (by omega)
+  change ((r:ℝ)*k-r*(r+1)/2)^2 ≤ _ at hineq
   by_contra! hgt
   have hu2 : u ^ 2 = (N : ℝ).sqrt := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast u 2, ← Real.rpow_mul hNreal.le]; norm_num
   have hsqN : (N : ℝ).sqrt ^ 2 = N := Real.sq_sqrt hNreal.le
   have hr_pos : (0 : ℝ) < r := Nat.cast_pos.mpr (by omega)
-  have hP_gt : (r : ℝ) * ((N : ℝ).sqrt + u / 2) < P.card := by rw [hP_real]; nlinarith
-  have h1 : ((r : ℝ) * ((N : ℝ).sqrt + u / 2)) ^ 2 < (P.card : ℝ) ^ 2 := by
+  have hP_gt : (r : ℝ) * ((N : ℝ).sqrt + u / 2) < (r:ℝ)*k-r*(r+1)/2 := by nlinarith
+  have h1 : ((r : ℝ) * ((N : ℝ).sqrt + u / 2)) ^ 2 < ((r:ℝ)*k-r*(r+1)/2) ^ 2 := by
     nlinarith [show 0 ≤ (r : ℝ) * ((N : ℝ).sqrt + u / 2) by positivity]
   have hru : (N : ℝ) < r * u * (N : ℝ).sqrt := by
     have : (N : ℝ) = u * u * (N : ℝ).sqrt := by linear_combination -hsqN + (N : ℝ).sqrt * hu2.symm

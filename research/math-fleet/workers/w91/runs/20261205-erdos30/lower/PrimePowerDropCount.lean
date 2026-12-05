@@ -37,25 +37,27 @@ This includes both endpoint powers of two, and counts each common start once. -/
 def covered (Y : ℕ) : Finset ℕ :=
   (Finset.Ico Y (2*Y)).filter fun m => IsPrimePow m ∨ IsPrimePow (m+1)
 
-theorem covered_le_drops (a : ℕ) (ha : 1 ≤ a) :
-    (covered (2^a)).card ≤ (drops (2^a)).card := by
+theorem covered_subset_starts (a : ℕ) (ha : 1 ≤ a) :
+    covered (2^a) ⊆ starts (2^a) 0 := by
   have hY : 2 ≤ 2^a :=
     show (2:ℕ)^1 ≤ 2^a from Nat.pow_le_pow_right (by decide) ha
-  have hS : covered (2^a) ⊆ starts (2^a) 0 := by
-    intro m hm
-    obtain ⟨hr,hpow⟩ := Finset.mem_filter.mp hm
-    have hlow := (Finset.mem_Ico.mp hr).1
-    refine Finset.mem_filter.mpr ⟨hr,?_⟩
-    change m+1+0 ≤ squareSize m
-    rw [Nat.add_zero]
-    rcases hpow with hleft | hright
-    · obtain ⟨p,e,hp,he,rfl⟩ := (isPrimePow_nat_iff m).mp hleft
-      exact W38.BoseChowlaField.primePower_square_lower p e hp he.ne'
-    · obtain ⟨p,e,hp,he,heq⟩ := (isPrimePow_nat_iff (m+1)).mp hright
-      have h := W38.PrimePowerEmptyArc.prime_power_square_predecessor p e hp he.ne' (by omega)
-      rw [heq, Nat.add_sub_cancel] at h
-      exact h
-  exact (Finset.card_le_card hS).trans (starts_le_drops a 0 ha)
+  intro m hm
+  obtain ⟨hr,hpow⟩ := Finset.mem_filter.mp hm
+  have hlow := (Finset.mem_Ico.mp hr).1
+  refine Finset.mem_filter.mpr ⟨hr,?_⟩
+  change m+1+0 ≤ squareSize m
+  rw [Nat.add_zero]
+  rcases hpow with hleft | hright
+  · obtain ⟨p,e,hp,he,rfl⟩ := (isPrimePow_nat_iff m).mp hleft
+    exact W38.BoseChowlaField.primePower_square_lower p e hp he.ne'
+  · obtain ⟨p,e,hp,he,heq⟩ := (isPrimePow_nat_iff (m+1)).mp hright
+    have h := W38.PrimePowerEmptyArc.prime_power_square_predecessor p e hp he.ne' (by omega)
+    rw [heq, Nat.add_sub_cancel] at h
+    exact h
+
+theorem covered_le_drops (a : ℕ) (ha : 1 ≤ a) :
+    (covered (2^a)).card ≤ (drops (2^a)).card :=
+  (Finset.card_le_card (covered_subset_starts a ha)).trans (starts_le_drops a 0 ha)
 
 /-- At Y=32 both endpoints add a start. The seven primes and the prime square 49
 supply sixteen more. -/

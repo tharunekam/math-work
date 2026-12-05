@@ -4,6 +4,8 @@ import SmallDyadicDrop
 import DyadicDropCount
 import DoublePrimeDropCount
 import PrimePowerDropCount
+import LindstromProductEndpoint
+import ShortDyadicShell
 
 #print axioms W91.CanonicalLindstrom.sum_ge_tri
 #print axioms W91.CanonicalLindstrom.upper
@@ -27,3 +29,10 @@ import PrimePowerDropCount
 #print axioms W91.PrimePowerDropCount.at_least_fourteen
 #print axioms W91.PrimePowerDropCount.covered_le_drops
 #print axioms W91.PrimePowerDropCount.at_least_eighteen
+#print axioms W91.CanonicalLindstrom.lag_bound
+#print axioms W91.LindstromProductEndpoint.product_endpoint
+#print axioms W91.DyadicDropCount.orbits_separate
+#print axioms W91.PrimePowerDropCount.covered_subset_starts
+#print axioms W91.ShortDyadicShell.short_witness
+#print axioms W91.ShortDyadicShell.starts_le_short
+#print axioms W91.ShortDyadicShell.covered_le_short
