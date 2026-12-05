@@ -1,0 +1,54 @@
+name: W93 signotope proof
+on:
+  push:
+    branches: [research/math-fleet/w93]
+    paths:
+      - 'research/math-fleet/workers/w93/*.lean'
+      - 'research/math-fleet/workers/w93/*.py'
+      - '.github/workflows/w93-signotope.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w93-signotope-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out the research commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w93
+            research/lefttosolve/oeis-a271648/checker
+      - name: Reproduce the two SAT computations
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          git rev-parse HEAD > result/commit.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libz3-4
+          cd research/math-fleet/workers/w93
+          python3 counterexample.py --z3 | tee "$GITHUB_WORKSPACE/result/exact.txt"
+          python3 counterexample.py --omit-false-five --z3 | tee "$GITHUB_WORKSPACE/result/stronger.txt"
+      - name: Compile the packet lemmas with the pinned Lean compiler
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean +leanprover/lean4:v4.33.1 --version | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          lean +leanprover/lean4:v4.33.1 research/math-fleet/workers/w93/Packet.lean | tee result/packet.txt
+      - name: Archive research checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w93-research-${{ github.sha }}
+          path: result/
+          retention-days: 30
