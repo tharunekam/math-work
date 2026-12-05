@@ -1,3 +1,6 @@
+import EisensteinGapConstruction
+import EisensteinUnboundedDefect
+import SingerLagGram
 import EisensteinCarryGap
 import EisensteinCyclicGap
 import EisensteinInertPrime
@@ -350,3 +353,8 @@ import CyclicBoundary
 #print axioms W91.EisensteinCarry.cyclic_natural_modulus
 #print axioms W91.EisensteinCarry.rank86_cyclic
 #print axioms W91.EisensteinCarry.odd_inert_valuation_excludes
+#print axioms W91.EisensteinCarry.unbounded_cyclic_defect
+#print axioms W91.SingerLagGram.cosine_gram_nonnegative
+#print axioms W91.SingerLagGram.stationary_gram
+#print axioms W91.SingerLagGram.nine_stationary_lags
+#print axioms W91.SingerLagGram.nine_damped
