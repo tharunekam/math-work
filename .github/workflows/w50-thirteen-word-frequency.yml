@@ -1,0 +1,93 @@
+name: Kernel-check the 10,099 thirteen-site ten-core distance words
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-thirteen-word-frequency.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_thirteen_word_bounds.sh
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/emit_thirteen_word_bounds.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ChunkFrequency.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExtensionCensusCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/thirteen-ten-core-words/**
+permissions:
+  contents: read
+concurrency:
+  group: w50-thirteen-word-frequency
+  cancel-in-progress: true
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/thirteen-ten-core-words
+            cleanup/issue84-divisor-density-proof-review/checker
+      - run: bash evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_thirteen_word_bounds.sh foundation
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-word-frequency-foundation
+          path: stage
+          if-no-files-found: error
+  shard:
+    needs: foundation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/thirteen-ten-core-words
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w50-word-frequency-foundation
+          path: stage
+      - run: bash evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_thirteen_word_bounds.sh shard ${{ matrix.part }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-word-frequency-shard-${{ matrix.part }}
+          path: shard
+          if-no-files-found: error
+  assembly:
+    needs: shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/thirteen-ten-core-words
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w50-word-frequency-foundation
+          path: stage
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w50-word-frequency-shard-*
+          path: stage
+          merge-multiple: true
+      - run: bash evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_thirteen_word_bounds.sh assemble
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-word-frequency-census
+          path: stage
+          if-no-files-found: error

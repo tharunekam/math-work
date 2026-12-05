@@ -81,7 +81,39 @@ theorem fast_rare_eq (w : Nat) : fastRare13 w=rareCount 13 7 w := by
   have lim : c<8 := by have := List.mem_range.mp member; omega
   rw [fast_correct ⟨c,lim⟩ 26 w]
 
+/-- A named strictly increasing triple avoids evaluating unused colour classes. -/
+def small (c w : Nat) : Bool :=
+  let n := fast c 26 w
+  decide (0<n ∧ n≤13)
+
+def three (w a b c : Nat) : Bool :=
+  decide (a<b ∧ b<c ∧ c<7) && small a w && small b w && small c w
+
+private theorem length_three (xs : List Nat) {a b c : Nat} (ab : a<b) (bc : b<c)
+    (ha : a∈xs) (hb : b∈xs) (hc : c∈xs) : 3 ≤ xs.length := by
+  match xs with
+  | [] => simp at ha
+  | [u] => simp only [List.mem_singleton] at ha hb hc; omega
+  | [u,v] =>
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at ha hb hc
+    omega
+  | _ :: _ :: _ :: rest =>
+    change 3 ≤ rest.length+1+1+1
+    omega
+
+theorem three_sound {w a b c : Nat} (ok : three w a b c=true) : 3≤rareCount 13 7 w := by
+  have all : (a<b ∧ b<c ∧ c<7) ∧ small a w=true ∧ small b w=true ∧ small c w=true := by
+    simpa [three,Bool.and_eq_true,and_assoc] using ok
+  obtain ⟨⟨ab,bc,ck⟩,ha,hb,hc⟩ := all
+  let ids := (List.range 7).filter fun j => small j w
+  have mem {x : Nat} (under : x<7) (h : small x w=true) : x∈ids :=
+    List.mem_filter.mpr ⟨List.mem_range.mpr under,h⟩
+  have bound := length_three ids ab bc (mem (by omega) ha) (mem (by omega) hb) (mem ck hc)
+  rw [← fast_rare_eq]
+  exact bound
+
 end Erdos132.ChunkFrequency
 #print axioms Erdos132.ChunkFrequency.lookup_correct
 #print axioms Erdos132.ChunkFrequency.fast_correct
 #print axioms Erdos132.ChunkFrequency.fast_rare_eq
+#print axioms Erdos132.ChunkFrequency.three_sound
