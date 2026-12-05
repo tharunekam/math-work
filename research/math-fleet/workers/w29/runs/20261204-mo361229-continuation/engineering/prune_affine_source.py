@@ -224,6 +224,9 @@ def main():
         records[m] = dict(source_bytes=len(sources[m].encode()), pruned_body_bytes=len(body.encode()),
                           range_groups=groups, removed_groups=dropped, retained_whole_because_unlocated=unmapped)
     text = "\n".join(pieces)
+    # Removal of a scoped private lemma can strand this binder mode on the following lemma.
+    text = text.replace("variable {R} in\nlemma nilradical_eq_sInf_minimalPrimes",
+                        "lemma nilradical_eq_sInf_minimalPrimes")
     if args.compact_layout:
         compact = []
         for line in text.splitlines():
