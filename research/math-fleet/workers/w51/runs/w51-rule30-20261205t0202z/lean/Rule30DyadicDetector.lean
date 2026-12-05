@@ -61,7 +61,7 @@ theorem singleton_dyadic_white (d : ℕ) (hd : 0 < d) :
     (show rightBit (d : ℤ) (0+2^d) = false from
       h.trans (by simp [rightBit, Rule30.state, hd.ne', hn]))
 
-private theorem equal_interior (w v a : ℕ → Bool) (s : ℕ)
+theorem equal_interior (w v a : ℕ → Bool) (s : ℕ)
     (h : ∀ u < s, w u = v u) : ∀ j, east w a s (j+1) = east v a s (j+1) := by
   induction s with
   | zero => intro j; rfl
