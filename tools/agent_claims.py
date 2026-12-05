@@ -84,7 +84,7 @@ def older_work(state, track, legacy, now):
         status = legacy_status(legacy, key.removeprefix(prefix), now)
         if status == "legacy_accepted":
             continue
-        pending.append({"task": key, "phase": entry["phase"], "checkpoint": entry["checkpoint"],
+        pending.append({"task": key, "phase": entry["phase"], "checkpoint": entry.get("checkpoint"),
                         "owned": status == "legacy_owned" or live(entry["expires_at"], now),
                         "opened_at": entry["opened_at"]})
     return sorted(pending, key=lambda row: (row["phase"] != "ready", row["owned"], row["opened_at"], row["task"]))
