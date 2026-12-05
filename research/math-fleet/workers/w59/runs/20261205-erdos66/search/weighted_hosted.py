@@ -9,6 +9,13 @@ import experiment
 
 def main():
     plan = json.loads((experiment.search / 'weighted-run.json').read_text())
+    if plan.get('strategy') == 'lookahead':
+        command = [sys.executable, '-u', str(experiment.search / 'hosted_lookahead.py'),
+                   'run', '--budget', str(plan['seconds']), '--target', str(plan['target']),
+                   '--trial-seconds', str(plan['trial_seconds']), '--jobs', str(plan['jobs']),
+                   '--refresh-seconds', str(plan['refresh_seconds']), '--seed', str(plan['seed'])]
+        subprocess.run(command, check=True)
+        return
     deadline = time.monotonic() + plan['seconds']
     binary = experiment.work / 'weighted-frontier'
     subprocess.run(['g++', '-std=c++17', '-O3', '-Wall', '-Wextra', '-Werror',
