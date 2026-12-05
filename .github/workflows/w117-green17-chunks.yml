@@ -1,0 +1,40 @@
+name: W117 Green17 conditional chunk kernel checks
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths:
+      - '.github/workflows/w117-green17-chunks.yml'
+      - 'research/math-fleet/workers/w117/chunk-verification/verify_chunks.py'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        chunks: ["6 11 12", "7 9 13", "8 10 14"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          prefix=$("$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean --print-prefix)
+          echo "LEAN_EXE=$prefix/bin/lean" >> "$GITHUB_ENV"
+      - name: Restore exact states and check original subtrees
+        run: python3 research/math-fleet/workers/w117/chunk-verification/verify_chunks.py --out evidence --chunks ${{ matrix.chunks }}
+      - name: Archive retained source, compiler stdout and individual receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: green17-kernel-${{ strategy.job-index }}
+          path: |
+            evidence/*.lean
+            evidence/*.log
+            evidence/*.json
+          if-no-files-found: error
