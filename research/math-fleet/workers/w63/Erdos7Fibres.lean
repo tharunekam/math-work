@@ -119,13 +119,12 @@ def HasOddDistinctCoverAt (L : ℕ) : Prop :=
     (∀ m ∈ s, 1 < m ∧ Odd m ∧ m ∣ L) ∧
     ∀ x : ℤ, ∃ m ∈ s, Int.ModEq (m : ℤ) x (a m)
 
-/-- At a least possible positive period, at least p-1 different prime-free
-moduli d occur together with d*p. If the pure modulus p is absent, at least p
-such pairs are required. -/
-theorem minimal_period_prime_pair_count
+/-- If the quotient period L/p cannot support an odd distinct cover,
+the p-fibres force distinct active collision pairs in the cover at L. -/
+theorem prime_pair_count_of_no_quotient_cover
     (s : Finset ℕ) (a : ℕ → ℤ) (p L : ℕ)
     (hp : p.Prime) (hpL : p ∣ L) (hL : 0 < L)
-    (hmin : ∀ K < L, ¬ HasOddDistinctCoverAt K)
+    (hquot : ¬ HasOddDistinctCoverAt (L / p))
     (hmod : ∀ m ∈ s, 1 < m ∧ Odd m ∧ m ∣ L)
     (hcover : ∀ x : ℤ, ∃ m ∈ s, Int.ModEq (m : ℤ) x (a m)) :
     p - 1 ≤ (s.filter (fun d => (¬ p ∣ d) ∧ d*p ∈ s)).card ∧
@@ -140,8 +139,7 @@ theorem minimal_period_prime_pair_count
     rcases good_fibre_pair_or_smaller_cover s a p L (i.val : ℤ)
         hp hpL hmod hcover hg with ⟨d, hd, hm, hdm, _, hhit⟩ | hsmall
     · exact ⟨d, Finset.mem_filter.mpr ⟨hm, hd, hdm⟩, hhit⟩
-    · exact (hmin (L / p) (Nat.div_lt_self hL hp.one_lt)
-        ⟨Nat.div_pos (Nat.le_of_dvd hL hpL) hp.pos, hsmall⟩).elim
+    · exact (hquot ⟨Nat.div_pos (Nat.le_of_dvd hL hpL) hp.pos, hsmall⟩).elim
   let chosen (i : Fin p) : ℕ :=
     if hi : i ∈ good then (witness i hi).choose else 0
   have chosen_spec (i : Fin p) (hi : i ∈ good) :
@@ -185,6 +183,49 @@ theorem minimal_period_prime_pair_count
     simp [good, habs]
   simpa only [hg, Finset.card_univ, Fintype.card_fin] using hinj
 
+/-- At a least possible positive period, at least p-1 different prime-free
+moduli d occur together with d*p. If the pure modulus p is absent, at least p
+such pairs are required. -/
+theorem minimal_period_prime_pair_count
+    (s : Finset ℕ) (a : ℕ → ℤ) (p L : ℕ)
+    (hp : p.Prime) (hpL : p ∣ L) (hL : 0 < L)
+    (hmin : ∀ K < L, ¬ HasOddDistinctCoverAt K)
+    (hmod : ∀ m ∈ s, 1 < m ∧ Odd m ∧ m ∣ L)
+    (hcover : ∀ x : ℤ, ∃ m ∈ s, Int.ModEq (m : ℤ) x (a m)) :
+    p - 1 ≤ (s.filter (fun d => (¬ p ∣ d) ∧ d*p ∈ s)).card ∧
+    (p ∉ s → p ≤ (s.filter (fun d => (¬ p ∣ d) ∧ d*p ∈ s)).card) :=
+  prime_pair_count_of_no_quotient_cover s a p L hp hpL hL
+    (hmin (L / p) (Nat.div_lt_self hL hp.one_lt)) hmod hcover
+
+/-- Every positive covered period has a least covered divisor. A single cover
+with that period satisfies the active-pair counts simultaneously for every
+prime divisor. -/
+theorem covered_period_has_pair_rich_divisor (B : ℕ) (hB : HasOddDistinctCoverAt B) :
+    ∃ L : ℕ, L ∣ B ∧ 0 < L ∧
+      (∀ K : ℕ, K ∣ B → HasOddDistinctCoverAt K → L ≤ K) ∧
+      ∃ (s : Finset ℕ) (a : ℕ → ℤ),
+        (∀ m ∈ s, 1 < m ∧ Odd m ∧ m ∣ L) ∧
+        (∀ x : ℤ, ∃ m ∈ s, Int.ModEq (m : ℤ) x (a m)) ∧
+        ∀ p : ℕ, p.Prime → p ∣ L →
+          p - 1 ≤ (s.filter (fun d => (¬ p ∣ d) ∧ d*p ∈ s)).card ∧
+          (p ∉ s → p ≤ (s.filter (fun d => (¬ p ∣ d) ∧ d*p ∈ s)).card) := by
+  classical
+  have hex : ∃ K : ℕ, K ∣ B ∧ HasOddDistinctCoverAt K := ⟨B, dvd_refl B, hB⟩
+  let L := Nat.find hex
+  have hfound : L ∣ B ∧ HasOddDistinctCoverAt L := Nat.find_spec hex
+  obtain ⟨hLB, hL, s, a, hmod, hcover⟩ := hfound
+  have least (K : ℕ) (hd : K ∣ B) (hc : HasOddDistinctCoverAt K) : L ≤ K :=
+    Nat.find_min' hex ⟨hd, hc⟩
+  refine ⟨L, hLB, hL, least, s, a, hmod, hcover, ?_⟩
+  intro p hp hpL
+  refine prime_pair_count_of_no_quotient_cover s a p L hp hpL hL ?_ hmod hcover
+  intro hq
+  have hd : L / p ∣ L := ⟨p, (Nat.div_mul_cancel hpL).symm⟩
+  exact (Nat.not_le_of_lt (Nat.div_lt_self hL hp.one_lt))
+    (least (L / p) (hd.trans hLB) hq)
+
+#print axioms prime_pair_count_of_no_quotient_cover
 #print axioms minimal_period_prime_pair_count
+#print axioms covered_period_has_pair_rich_divisor
 
 end Erdos7Research

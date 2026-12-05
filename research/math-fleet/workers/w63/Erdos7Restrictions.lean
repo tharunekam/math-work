@@ -206,3 +206,138 @@ theorem strict_odd_cover_has_39_mixed_moduli (C : StrictCoveringSystem ℤ)
 #print axioms Erdos7Research.strict_odd_cover_has_39_mixed_moduli
 
 end Erdos7Research
+
+namespace Erdos7Research
+
+open scoped Pointwise
+
+/-- The registered ideal-valued target is equivalent to the ordinary finite
+system of congruences on the integers with distinct odd moduli greater than one. -/
+theorem root_iff_finite_odd_congruences :
+    (type_of% @Erdos7.erdos_7) ↔
+      ∃ rows : Finset ℕ, ∃ r : ℕ → ℤ,
+        (∀ n ∈ rows, 2 ≤ n ∧ n % 2 = 1) ∧
+        ∀ z : ℤ, ∃ n ∈ rows, (n : ℤ) ∣ z - r n := by
+  classical
+  constructor
+  · rintro ⟨C, hC⟩
+    obtain ⟨rows, r, hnums, hcov⟩ := odd_congruence_data C (fun i => (hC i).1)
+    exact ⟨rows, r, fun n hn => ⟨(hnums n hn).1, (hnums n hn).2.1⟩, hcov⟩
+  · rintro ⟨rows, r, hnums, hcov⟩
+    let I (i : ↥rows) : Ideal ℤ := Ideal.span {((i : ℕ) : ℤ)}
+    have hgen (i : ↥rows) : ((i : ℕ) : ℤ) ∈ I i := Ideal.mem_span_singleton.mpr dvd_rfl
+    have hbot (i : ↥rows) : I i ≠ ⊥ := by
+      intro h
+      have hi := hgen i
+      rw [h] at hi
+      have hz : ((i : ℕ) : ℤ) = 0 := by simpa using hi
+      have hn := (hnums i i.property).1
+      omega
+    have htop (i : ↥rows) : I i ≠ ⊤ := by
+      intro h
+      have h1 : (1 : ℤ) ∈ I i := by simp [h]
+      have hd : ((i : ℕ) : ℤ) ∣ (1 : ℤ) := Ideal.mem_span_singleton.mp h1
+      have hdn : (i : ℕ) ∣ 1 := by exact_mod_cast hd
+      have hle := Nat.le_of_dvd (by decide : 0 < 1) hdn
+      have hn := (hnums i i.property).1
+      omega
+    have hinj : Function.Injective I := by
+      intro i j h
+      have hij : ((i : ℕ) : ℤ) ∣ ((j : ℕ) : ℤ) :=
+        Ideal.mem_span_singleton.mp (show ((j : ℕ) : ℤ) ∈ I i by rw [h]; exact hgen j)
+      have hji : ((j : ℕ) : ℤ) ∣ ((i : ℕ) : ℤ) :=
+        Ideal.mem_span_singleton.mp (show ((i : ℕ) : ℤ) ∈ I j by rw [← h]; exact hgen i)
+      exact Subtype.ext (Nat.dvd_antisymm (Int.natCast_dvd_natCast.mp hij)
+        (Int.natCast_dvd_natCast.mp hji))
+    have hu : (⋃ i : ↥rows, ({r i.val} : Set ℤ) + (I i : Set ℤ)) = Set.univ := by
+      apply Set.eq_univ_of_forall
+      intro z
+      obtain ⟨n, hn, hd⟩ := hcov z
+      refine Set.mem_iUnion.mpr ⟨⟨n, hn⟩, ?_⟩
+      exact ⟨r n, rfl, z - r n, Ideal.mem_span_singleton.mpr hd, by abel⟩
+    let C : StrictCoveringSystem ℤ := {
+      ι := ↥rows
+      fintypeIndex := inferInstance
+      residue := fun i => r i.val
+      moduli := I
+      unionCovers := hu
+      ne_bot := hbot
+      ne_top := htop
+      injective_moduli := hinj }
+    refine ⟨C, fun i => ⟨?_, htop i⟩⟩
+    intro he
+    have hd : (2 : ℤ) ∣ ((i : ℕ) : ℤ) := Ideal.mem_span_singleton.mp (he (hgen i))
+    have hdn : 2 ∣ (i : ℕ) := by exact_mod_cast hd
+    have ho := (hnums i i.property).2
+    omega
+
+#print axioms Erdos7Research.root_iff_finite_odd_congruences
+
+end Erdos7Research
+
+namespace Erdos7Research
+
+/-- A Boolean certificate for a proposed odd cover over one positive period.
+The residue function is inspected only on the given finite set of moduli. -/
+def checkOddPeriod (L : ℕ) (S : Finset ℕ) (r : ℕ → ℤ) : Bool :=
+  decide (0 < L ∧ (∀ n ∈ S, 2 ≤ n ∧ n % 2 = 1 ∧ n ∣ L) ∧
+    ∀ k : Fin L, ∃ n ∈ S, Int.ModEq (n : ℤ) (r n) (k.val : ℤ))
+
+/-- Testing one complete positive period suffices for every signed integer. -/
+theorem checkOddPeriod_iff (L : ℕ) (S : Finset ℕ) (r : ℕ → ℤ) :
+    checkOddPeriod L S r = true ↔
+      0 < L ∧ (∀ n ∈ S, 2 ≤ n ∧ n % 2 = 1 ∧ n ∣ L) ∧
+      ∀ z : ℤ, ∃ n ∈ S, (n : ℤ) ∣ z - r n := by
+  unfold checkOddPeriod
+  rw [decide_eq_true_eq]
+  constructor
+  · rintro ⟨hL, hS, hfinite⟩
+    refine ⟨hL, hS, fun z => ?_⟩
+    have hLz : (0 : ℤ) < L := by exact_mod_cast hL
+    have hrep : ((z % (L : ℤ)).toNat : ℤ) = z % (L : ℤ) :=
+      Int.toNat_of_nonneg (Int.emod_nonneg _ hLz.ne')
+    have hlt : (z % (L : ℤ)).toNat < L := by
+      have h : (((z % (L : ℤ)).toNat : ℕ) : ℤ) < (L : ℤ) := by
+        rw [hrep]
+        exact Int.emod_lt_of_pos _ hLz
+      exact_mod_cast h
+    obtain ⟨n, hn, hit⟩ := hfinite ⟨_, hlt⟩
+    change Int.ModEq (n : ℤ) (r n) ((z % (L : ℤ)).toNat : ℤ) at hit
+    rw [hrep] at hit
+    have hd : (n : ℤ) ∣ (L : ℤ) := Int.natCast_dvd_natCast.mpr (hS n hn).2.2
+    exact ⟨n, hn, Int.modEq_iff_dvd.mp (hit.trans ((Int.mod_modEq z (L : ℤ)).of_dvd hd))⟩
+  · rintro ⟨hL, hS, hcover⟩
+    refine ⟨hL, hS, fun k => ?_⟩
+    obtain ⟨n, hn, hit⟩ := hcover (k.val : ℤ)
+    exact ⟨n, hn, Int.modEq_iff_dvd.mpr hit⟩
+
+#print axioms checkOddPeriod_iff
+
+end Erdos7Research
+
+namespace Erdos7Research
+
+/-- The registered existence question has an affirmative answer precisely when
+an explicit choice of moduli and residues passes the finite period test. -/
+theorem root_iff_accepted_period :
+    (type_of% @Erdos7.erdos_7) ↔
+      ∃ (L : ℕ) (S : Finset ℕ) (r : ℕ → ℤ), checkOddPeriod L S r = true := by
+  rw [root_iff_finite_odd_congruences]
+  constructor
+  · rintro ⟨S, r, hn, hc⟩
+    refine ⟨S.prod id, S, r, (checkOddPeriod_iff _ _ _).mpr ⟨?_, ?_, hc⟩⟩
+    · apply Finset.prod_pos
+      intro n h
+      change 0 < n
+      have := (hn n h).1
+      omega
+    · intro n h
+      refine ⟨(hn n h).1, (hn n h).2, ?_⟩
+      exact Finset.dvd_prod_of_mem id h
+  · rintro ⟨L, S, r, ha⟩
+    obtain ⟨_, hn, hc⟩ := (checkOddPeriod_iff _ _ _).mp ha
+    exact ⟨S, r, fun n h => ⟨(hn n h).1, (hn n h).2.1⟩, hc⟩
+
+#print axioms root_iff_accepted_period
+
+end Erdos7Research
