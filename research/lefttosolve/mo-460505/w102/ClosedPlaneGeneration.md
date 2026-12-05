@@ -7,7 +7,7 @@ In a finite linear space whose lines have size k and whose noncollinear triangle
 | 133 | 3 | 13 | 6 | 13 | 63 | 27 |
 | 2,187 | 3 | 27 | 13 | 91 | 315 | 183 |
 
-Here a closed set contains each source line determined by any two of its points. Equal plane sizes imply that a plane containing a noncollinear triple equals the hull of that triple. Two distinct planes can therefore meet in at most one line. A line and a point off it determine a unique plane. At any point of a plane exactly s lines partition the other points of that plane into sets of size k−1. The planes on any line partition the m−k exterior points they each contribute, giving exactly t planes through the line.
+Here a closed set contains each source line determined by any two of its points. Equal plane sizes imply that a plane containing a noncollinear triple equals the hull of that triple. Two distinct planes can therefore meet in at most one line. A line and a point off it determine a unique plane. At any point of a plane exactly s lines partition the other points of that plane into sets of size k−1. The planes on any line partition the points outside the line, with m−k points in each part. There are exactly t such planes.
 
 **Upper bound.** Let F be a nonempty proper closed set. Choose x in F and O outside F. Join each line d of F through x to O. The resulting planes all contain xO, and distinct d give distinct planes. Otherwise one plane through O would contain two distinct lines of F through x. The point x and one further point on each line give a noncollinear triple in F whose hull is that plane, forcing O into F. The number of such lines of F is at most t. Partitioning F away from x gives |F|≤1+(k−1)t.
 

@@ -8,21 +8,21 @@ The directions at O are the lines through O. Two different directions determine 
 
 The m points of P project injectively to directions at O. Each line in P gives a distinct plane through O meeting P in that entire three-point line. There are ms/3 such planes. At a point X of P, the direction OX belongs to t planes. Of these, s are exactly the planes arising from lines of P through X. The remaining t−s meet P at X alone. Indeed a second point of P would give a shared source line. Thus exactly m(t−s) planes through O meet P at a single point. This proves
 
-[
+$$
 E=\frac{t(1+nt)}{n+1}-\frac{(2n+3)(n+1)}{3}-(2n+3)(t-n-1).
-]
+$$
 
 Clearing the denominators yields
 
-[
+$$
 3(n+1)E=3nt^2-3(2n^2+5n+2)t+2(2n+3)(n+1)^2.
-]
+$$
 
 Set u=n−5 and z=6nt−3(2n²+5n+2). Completing the square gives the exact identity
 
-[
+$$
 36n(n+1)(E-2)=z^2+12u^4+228u^3+1443u^2+3150u+639.
-]
+$$
 
 Every term on the right is nonnegative, and the constant term is positive. Since n≥5, this implies E>2. Integrality gives E≥3.
 

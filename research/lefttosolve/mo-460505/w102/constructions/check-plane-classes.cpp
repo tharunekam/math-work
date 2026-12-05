@@ -33,7 +33,8 @@ pair<int,int> normal(int x,int y,int z){int key=n*n,anchor=0;
  return {key,anchor};}
 bool nonlinear(const short* D,int x,int y,int z){int pts[3]={x,y,z};for(int i=0;i<3;++i){int a=pts[i],b=pts[(i+1)%3],t=pts[(i+2)%3],d=D[sub[a][b]];if(d>=0)return sub[d][add[a][b]]!=t;}return false;}
 }
-int classes(const short*D,int*witness,long long*stats,bool saturate,bool fours=false,short* shorts=nullptr){
+#include "vector-host-availability.hpp"
+int classes(const short*D,int*witness,long long*stats,bool saturate,bool fours=false,short* shorts=nullptr,bool hosts=false){
  init();DSU S;vector<int> avail;for(int a=1;a<n;++a)if(D[a]>=0)avail.push_back(a);
  array<int,n> marks{};array<int,28> X{};int stamp=0;unordered_map<int,bool> processed;
  for(size_t i=0;i<avail.size()&&!S.fail;++i)for(size_t j=i+1;j<avail.size()&&!S.fail;++j){
@@ -106,13 +107,17 @@ int classes(const short*D,int*witness,long long*stats,bool saturate,bool fours=f
     shorts[d]=shorts[neg[d]]=0;}
   }
  }
+ if(hosts&&!S.fail){HostRequirements req;
+  for(int r=0;r<(int)S.v.size();++r)if(S.v[r].parent==r)req.observe(D,S.v[r].pts);
+  S.fail=req.check(D,witness);
+ }
  stats[0]=S.v.size();stats[1]=S.edges;stats[2]=S.checked;return S.fail;
 }
 extern "C" int check_plane_classes(const short*D,int*w,long long*s){return classes(D,w,s,false);}
 extern "C" int saturate_plane_classes(const short*D,int*w,long long*s){return classes(D,w,s,true);}
 extern "C" int intersect_plane_classes(const short*D,int*w,long long*s){return classes(D,w,s,true,true);}
 // Repeat class closure after every batch of certified native line directions.
-extern "C" int force_plane_shorts(const short*D,int*w,long long*s,int* count){
+int force_shorts(const short*D,int*w,long long*s,int* count,bool hosts){
  array<short,n> table;copy(D,D+n,table.begin());init();*count=0;
  array<bool,n> holes{};for(int d:table)if(d>0)holes[d]=holes[neg[d]]=true;
  for(;;){array<short,n> before=table;int r=classes(before.data(),w,s,true,true,table.data());if(r)return r;
@@ -121,9 +126,11 @@ extern "C" int force_plane_shorts(const short*D,int*w,long long*s,int* count){
    for(int e:sh)if(table[add[d][e]]==0||table[sub[d][e]]==0){w[0]=d;w[1]=e;return 6;}
    sh.push_back(d);if(before[d]<0)++*count;
   }
-  if(table==before)return 0;
+  if(table==before)return hosts?classes(table.data(),w,s,true,true,nullptr,true):0;
  }
 }
+extern "C" int force_plane_shorts(const short*D,int*w,long long*s,int*c){return force_shorts(D,w,s,c,false);}
+extern "C" int possible_vector_hosts(const short*D,int*w,long long*s,int*c){return force_shorts(D,w,s,c,true);}
 #ifdef CHECK_PLANE_CLASSES_MAIN
 int main(){short D[n];fill(D,D+n,-1);int a,b;while(cin>>a>>b)D[a]=b;int w[7]{};long long st[3]{};int r=check_plane_classes(D,w,st);
  cout<<"status="<<r<<" nodes="<<st[0]<<" unions="<<st[1]<<" seeds="<<st[2]<<" witness";for(int a:w)cout<<' '<<a;cout<<'\n';}
