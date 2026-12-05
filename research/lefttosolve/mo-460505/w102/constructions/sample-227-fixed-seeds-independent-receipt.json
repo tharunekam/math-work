@@ -1,0 +1,32 @@
+{
+  "input_commit": "f4e3e6538fadc6ac3438c3393574b6c25dcd404d",
+  "js_verifier_commit": "9496a8b3b46ccbfc5238ab57e8d3ef162a6c40ee",
+  "python_verifier_commit": "18dc971a3f8cbc537ffa2a45476955a9335738c7",
+  "source_blobs": {
+    "rigid-bose-screen.json": "5ef40b2fcd50d12856f7ec68df99b7134bb1e2ce",
+    "k10-factorizations.txt": "f9b1dadfe373c8fd647d8b585bf8b5641dfd642f",
+    "sample-227-first-host-template.json": "807db18528cd34bf4f7932f52bae53a730db3e91",
+    "sample-227-one-host-obstruction.json": "990be89aa57d842b93ce43fc360fa2263f3aa2a9"
+  },
+  "scope": "sample 227, orbit 0, all signed placements in the published first-host ordering; dynamic saturation of just the two pinned noncollinear seed triples; remaining cases are unclassified, not survivors of all tests",
+  "commands": [
+    "node replay-first-host-fixed-seeds.mjs > /tmp/seed-pair-traces.json",
+    "python3 replay-first-host-fixed-seeds-independent.py > /tmp/seed-pair-ids.json"
+  ],
+  "execution": "JS executed independently of existing Python/C++ search; second implementation executed under local Python with frozen source inputs; both counts matched; Python used synchronous set closure rather than incremental pair queue",
+  "placements": 4212,
+  "distinct_placements": 4212,
+  "order_sha256": "eed64137710d7f2c9c59de6d0c5daca6fe7ff98bbcb856ad5f3ea74cbb6a285e",
+  "excluded": 3067,
+  "previous_six_replayed": true,
+  "new_exclusions": 3061,
+  "unclassified": 1145,
+  "counts": {
+    "forced-nonnative-line-with-native-hole": 3013,
+    "first-seed-oversized": 54
+  },
+  "excluded_ids_sha256": "c8013807240ef7b098a55d881462340e22e7cbd3e2feb6a29ac15cbaf7a6d5e7",
+  "digest_convention": "SHA-256 of compact JSON array of ascending one-based case IDs",
+  "full_trace": "Generate using the JS verifier; the large expanded trace was not stored because the contents write failed. The compact receipt plus source is reproducible.",
+  "proof_status": "necessary obstruction only, no ambient witness, not a Lean checker receipt"
+}
