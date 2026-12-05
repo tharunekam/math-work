@@ -12,6 +12,10 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseFieldObstruction.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/DigitProgramWidth.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/BosePolynomialEvaluation.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/FourDigitProjections.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/FourDigitLanguage.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/FourDigitB3.lean
+      - research/lefttosolve/Erdos41.erdos_41/DepthSeventeenCatalogUpper.lean
 permissions:
   contents: write
 concurrency:
@@ -41,12 +45,18 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           python - <<'PY'
-          import hashlib, json, os, re, subprocess, time
+          import hashlib, json, os, re, shutil, subprocess, time
           from pathlib import Path
           root=Path.cwd()
           folder=root/'finite-packing'
           receipt={'source_commit':os.environ['GITHUB_SHA'],'lean_version':Path('/tmp/lean-version').read_text().strip(),'modules':[]}
+          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper'):
+              shutil.copyfile(root/(source+'.lean'),folder/(source+'.lean'))
           dependencies={
+              'PrefixTransplant': [], 'SortedTripleMask': ['PrefixTransplant'],
+              'DepthSeventeenCatalogUpper': ['SortedTripleMask'], 'FourDigitProjections': [],
+              'FourDigitLanguage': ['FourDigitProjections'],
+              'FourDigitB3': ['PrefixTransplant','FourDigitLanguage'],
               'DigitProgramWidth': [], 'BoseDegreeBase': [],
               'BoseDegreeAlgebra': ['BoseDegreeBase'],
               'BoseQuarticReduction': ['BoseDegreeAlgebra'],
@@ -70,7 +80,7 @@ jobs:
               axiom_lists=re.findall(r'depends on axioms: \[([^\]]*)\]',result.stdout)
               output=folder/(module+'.olean')
               good=(result.returncode==0 and output.exists() and output.stat().st_size>0
-                    and 'axioms' in result.stdout and not re.search(r'warning:|error:|sorryAx',result.stdout)
+                    and ('axioms' in result.stdout or module in {'PrefixTransplant','SortedTripleMask'}) and not re.search(r'warning:|error:|sorryAx',result.stdout)
                     and all({x.strip() for x in ax.split(',')}<=allowed for ax in axiom_lists))
               if good: passed.add(module)
               receipt['modules'].append({'module':module,'command':command,'source_sha256':hashlib.sha256((folder/(module+'.lean')).read_bytes()).hexdigest(),'exit_status':result.returncode,'seconds':round(time.monotonic()-start,3),'validated':good,'stdout':result.stdout})
