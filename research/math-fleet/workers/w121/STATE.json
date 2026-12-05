@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g13-weighted-capacity-20261205t2044z",
-  "generation": 13,
+  "run_id": "w121-erdos165-g14-parity-cover-20261205t2140z",
+  "generation": 14,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Exact Erdős 165 root remains open. Resume signed partial splitting: seek X,Y and a signing that excludes all size-a+1 projected candidates, or bound the parity-affine cover using deletion-critical rank gaps. Inspect strict compilation 47567934861 and pending 47562032003, 47556062345, 47550032961; archive earlier localized 47549723137. Preserve signed H2 and H3 receipts, no duplicate.",
-  "checkpointed_at": "2026-12-05T20:54:00Z",
+  "next_action": "Exact Erdős 165 root remains open. Resume compressed signed Hall demands: seek a reference split X and deletion Y satisfying oversized condition and bipartite quota-pair selector, or exploit necessary odd cycles / capacitated Hall deficiencies in deletion-critical graphs. Inspect pinned compile runs 47573705870 (three modules), 47573215277 (two modules), 47567934861, 47562032003, 47556062345; archive successful localized replay 47550032961. Preserve H2 36646 and H3 36280 signed receipts; no duplicate.",
+  "checkpointed_at": "2026-12-05T21:54:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -552,7 +552,7 @@
       "checker_request": "90ee247846aa33f0f9f9a183ba76db900055dfdd",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47550032961",
       "earlier_localized_replay": "https://github.com/tharunekam/math-work/actions/runs/47549723137",
-      "lean_status": "Earlier localized replay 47549723137 compile succeeded; three printed declarations localized_bad_union, localized_pool_bound, localized_full_deficit use only propext, Classical.choice, Quot.sound. Three unused-section-variable warnings. Archive queued. Later source replay 47550032961 in progress; no acceptance inferred for that source.",
+      "lean_status": "Later strict pinned replay 47550032961 compile completed successfully. Read actual compiler log: localized_bad_union, localized_pool_bound, localized_full_deficit, reserve_side_avoidance all use only propext, Classical.choice, Quot.sound. Unused-section-variable warnings. Archive job queued; not root acceptance.",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/reserve-side-audit.js",
       "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/reserve-side-audit.json",
       "audit_commit": "0a3ae294633303cea82143b1870d2f09f3f52234",
@@ -568,7 +568,8 @@
         "passed": true
       },
       "audit_limit": "Finite regressions not proof; larger 8- and 13-vertex extremal circulant tests found no distinct-label proper-support full-deficit instances; not a general theorem.",
-      "earlier_compiler_job": 145766388311
+      "earlier_compiler_job": 145766388311,
+      "later_compiler_job": 145767368040
     },
     "augmented_puncture": {
       "scope": "For independent old A and an independent puncture Z, let C be its incidence support and D the graph on C of disjoint old neighborhoods. For every triangle-free spanning subgraph L of D, d(A)<=M(a)-n+alpha(L). In particular matching number <=|C|+M(a)-n-d(A). Full local deficit forces pairwise intersection and near-full deficit forces all but twice the slack to intersect pairwise. The general augmentation witness also avoids the union of chosen labels. Auxiliary only.",
@@ -744,15 +745,96 @@
       "root_status": "Public Left to Solve root card open, no active site agents at read; no exact solution observed.",
       "operations_revision": 2727,
       "legacy_revision": 1737
+    },
+    "signed_hall_capacity": {
+      "scope": "Auxiliary exact signed rank profile on an independent reference set S: alpha(F_t)=a+max_U(d(U)-|B_t(U)|), with d(U)=|U|-|A(U)|. Integral capacitated assignment of each positive-demand U to d(U) distinct split fibers x with trace size >=h_x and total per-fiber capacity 2^(h_x-1) gives rank-preserving signing. Thus oversized rank-extremal split forces a strict generalized Hall violation. Exact dominance compression and bipartite quota-pair characterization: every selector in an oversized split has an odd cycle somewhere. No new asymptotic coefficient or root proof.",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SplitHallCapacity.md",
+      "proof_note_commit": "7e3daeb07793778505424509e1880651706d5e74",
+      "proof_note_sha256": "791c44a1be9a6d7b05f245741b573e5d4ec30fcd33b565d8c4e9943be7d01875",
+      "lean_modules": [
+        {
+          "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SplitHallCapacity.lean",
+          "commit": "f45b0e1526c6230006add4547dd16b2316d167f1",
+          "sha256": "09e14d5ea16041ab23d5dc680ec90f3b9c97c95ae92665fb36e9dfc7671ff097"
+        },
+        {
+          "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SplitHallAttainment.lean",
+          "commit": "50c595beaa683638ce5b6c2cf60ee73c79f0e9a3",
+          "sha256": "d4d5e7c9fc7fdba262d7d17f68b1dff8969438a34ae4214bea249fe3ba5b8108"
+        }
+      ],
+      "lean_status": "Both new Lean candidates and dependency await pinned compilation. The exact rank characterization is implemented in the candidates; the capacity, compression and pair-selector arguments are mathematical proofs only. No local Lean toolchain/network in execution environment; no kernel acceptance claimed.",
+      "checker_request": "e3bb83849862d9563292dbdcd3e230321f987a9d",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47573705870",
+      "earlier_upper_replay": "https://github.com/tharunekam/math-work/actions/runs/47573215277",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/split-hall-capacity-audit.js",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/split-hall-capacity-audit.json",
+      "audit_source_commit": "776b671c241b1fd5cb033489406d7c49dfed3783",
+      "audit_result_commit": "af1dc04bb206e9e8991414dbf484cff148e8f38c",
+      "audit_source_sha256": "200927690798c168a39a8ab744ab95bf9341da77a5efa8edcc71a3e3eba13312",
+      "audit_result_sha256": "79888fb6342bb06d3b6edfd572c7eb4d0d9e1bd79c3c3104753748eace70ad22",
+      "audit": {
+        "maxN": 5,
+        "graphs": 440,
+        "maximumSets": 814,
+        "splitPunctures": 21085,
+        "rankComparisons": 54087,
+        "flowCutComparisons": 42170,
+        "positiveDemandInstances": 16160,
+        "feasiblePositiveDemand": 282,
+        "locallyEligibleInfeasible": 0,
+        "extremalOversize": 724,
+        "capacityWitnessChecks": 15878,
+        "passed": true
+      },
+      "targeted_audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/split-hall-targeted-audit.js",
+      "targeted_audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/split-hall-targeted-audit.json",
+      "targeted_audit_source_commit": "3aa059134ac23a31981319f99c16b4ad4f18d31b",
+      "targeted_audit_result_commit": "01de92bde26c5c7d9b5a8256d2429c618ddb3eb8",
+      "targeted_audit_source_sha256": "eabc9f078c07a3336e6a3907b0772ff8887c856c38f1bafcb048e51352b1161a",
+      "targeted_audit_result_sha256": "80ef5b7dcc41a5b2c0d0132380a712168278fddc0eaf85a88c782c8e7c2ba95e",
+      "audit_limit": "Exact finite regression: independent actual split-graph vertex-deletion rank vs old independent-subset Hall profile; augmenting-path max flow vs cut enumeration. Small exhaustive range had no genuine local-pass joint Hall failure; two explicitly archived 10-vertex nonextremal examples exercise compressed local-pass joint failure, one with 2 safe signings and the other with none, 32 additional rank comparisons. No asymptotic proof."
+    },
+    "publication_readback_20261205t2154z": {
+      "observed_at": "2026-12-05T21:54:00Z",
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404 at main",
+        "fork_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three allowed axioms",
+        "clean_run": 47495571912,
+        "clean_job": 145597802428,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "404 at main",
+        "fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three allowed axioms",
+        "clean_run": 47490321343,
+        "clean_job": 145581326891,
+        "conclusion": "success"
+      },
+      "signed_manifest_review": "Read immutable W127 three-checked-signed-submissions.json at 78ee86ef83c9cbd42a373b850abd737ee5668fdc; both exact entries previously SSHSIG verified and blob identities match actual retrieved source.",
+      "live_earliest": "Both exact site path pages, receipt pages, submission APIs and earliest pending queries independently inaccessible; no live status inferred.",
+      "upstream_pr_search": "No exact H2/H3 PR returned in upstream or fork; related Erdős165 PRs only, no exact root solution found.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "root_status": "Public Left to Solve card open and zero site agents, no exact root proof observed.",
+      "operations_revision": 2758,
+      "legacy_revision": 1737
     }
   },
   "lease_claim": {
-    "generation": 13,
-    "run_id": "w121-erdos165-g13-weighted-capacity-20261205t2044z",
-    "previous_generation": 12,
-    "operation": "Guarded exact control blob CAS after release; both registries checked, claim readback confirmed, lease renewed.",
-    "claim_commit": "e8a8d715d2300431fc2fdcebb6d55187221a0420",
-    "renewal_commit": "8e0c0905fb9063d84157499a985dc2eeca19a52d",
-    "latest_revision_observed": 2727
+    "generation": 14,
+    "run_id": "w121-erdos165-g14-parity-cover-20261205t2140z",
+    "previous_generation": 13,
+    "operation": "Exact control blob compare-and-swap claim after generation-13 release; both registries checked, legacy snapshot unchanged, claim independently read back.",
+    "claim_commit": "3e48745b94c7c63cd6765ca5c2b55825302c355b",
+    "latest_revision_observed": 2758
   }
 }
