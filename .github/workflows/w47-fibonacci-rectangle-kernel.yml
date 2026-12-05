@@ -1,0 +1,84 @@
+name: Verify the full translated Fibonacci rectangle and modulus-density constants
+on:
+  push:
+    branches: [verification/w47-fibonacci-rectangle-kernel]
+    paths: ['.github/workflows/w47-fibonacci-rectangle-kernel.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b797c8bfb81c919fa7d27b8b3a60be390f78b02a
+          path: research-checkout
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/index-obstructions/translated-gaps
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/pointwise36
+      - name: Stage exact committed sources
+        run: |
+          set -euo pipefail
+          test "$(git -C research-checkout rev-parse HEAD)" = b797c8bfb81c919fa7d27b8b3a60be390f78b02a
+          mkdir -p packet results
+          base=research-checkout/research/math-fleet/workers/w47/runs/a154258
+          for module in index-obstructions/translated-gaps/ZeroRank index-obstructions/translated-gaps/PhaseWindow index-obstructions/translated-gaps/ModulusConstants index-obstructions/translated-gaps/CassiniFibers index-obstructions/translated-gaps/CenteredOrigin index-obstructions/translated-gaps/FibonacciReflection index-obstructions/translated-gaps/ExponentialGap index-obstructions/translated-gaps/TernaryProduct index-obstructions/translated-gaps/CongruenceGap index-obstructions/translated-gaps/OrbitLayers index-obstructions/translated-gaps/FibonacciLayers index-obstructions/translated-gaps/FibonacciRectangle index-obstructions/translated-gaps/AdmissibleRectangle weighted-cover/pointwise36/ThreeHitGCD; do
+            cp "$base/$module.lean" packet/
+          done
+          python3 "$base/index-obstructions/translated-gaps/rare-modulus-constants.py" | tee results/rare-unweighted.json
+          python3 "$base/index-obstructions/translated-gaps/rare-modulus-weighted.py" | tee results/rare-weighted.json
+          sha256sum packet/*.lean > results/source-sha256
+          git -C research-checkout rev-parse HEAD > results/source-commit
+      - name: Install the pinned toolchain and compiled dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib[^ ]*)$/\2/p' ../packet/*.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+      - name: Check all sources and archive each kernel result
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake env bash -c '
+            set -euo pipefail
+            abs_paths=$(python3 -c "import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ[\"LEAN_PATH\"].split(os.pathsep) if p))")
+            cd ../packet
+            export LEAN_PATH="$PWD:$abs_paths"
+            result=0
+            for name in ZeroRank PhaseWindow ModulusConstants CassiniFibers CenteredOrigin FibonacciReflection ExponentialGap TernaryProduct CongruenceGap OrbitLayers FibonacciLayers FibonacciRectangle AdmissibleRectangle ThreeHitGCD; do
+              printf "lean -j2 --root=. -DautoImplicit=false -o %s.olean %s.lean\n" "$name" "$name" | tee -a ../results/commands
+              if lean -j2 --root=. -DautoImplicit=false -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log" && test -s "$name.olean" && ! grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then
+                echo 0 > "../results/$name.exit"
+              else
+                echo 1 > "../results/$name.exit"
+                result=1
+              fi
+            done
+            echo "$result" > ../results/check.exit
+            exit "$result"
+          '
+      - name: Archive compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-fibonacci-rectangle-kernel
+          path: results/
