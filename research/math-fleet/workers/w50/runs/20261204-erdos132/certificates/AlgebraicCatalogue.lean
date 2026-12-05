@@ -17,7 +17,7 @@ theorem of_table {n k : Nat} (small : k ≤ 4) (code : Nat) (table : Fin n → F
   rintro ⟨p, x, pinj, xinj, edge⟩
   have cast_inj : Function.Injective (Fin.castLE small) := by
     intro a b h
-    exact Fin.ext (congrArg Fin.val h)
+    exact Fin.ext (congrArg (fun z : Fin 4 => z.val) h)
   apply impossible p pinj (x ∘ Fin.castLE small) (xinj.comp cast_inj)
   intro i j ij
   simpa only [Function.comp_apply, agrees i j ij] using edge i j ij

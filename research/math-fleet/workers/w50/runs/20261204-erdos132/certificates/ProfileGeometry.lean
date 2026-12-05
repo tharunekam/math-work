@@ -20,7 +20,7 @@ theorem first_label (d : Colouring 9 4) (a b : Fin 6) :
     simp only [label, firstSix, min_eq_right rev, max_eq_left rev, min_eq_right rev', max_eq_left rev']
 
 def takeSix (d : Colouring 9 4) : Embedding (firstSix d) d where
-  site := ⟨old, fun _ _ h => Fin.ext (congrArg Fin.val h)⟩
+  site := ⟨old, fun _ _ h => Fin.ext (congrArg (fun z : Fin 9 => z.val) h)⟩
   colour := Function.Embedding.refl _
   edges i j _ := (first_label d i j).symm
 
