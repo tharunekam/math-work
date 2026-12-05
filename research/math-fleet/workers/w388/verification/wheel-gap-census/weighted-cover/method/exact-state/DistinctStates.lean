@@ -29,15 +29,18 @@ private theorem count_layer {A B : Finset (Finset α)} {m j : ℕ}
       (fun v => insert v s) ?_ ?_)
     · intro v hv
       obtain ⟨outside,mem⟩ := ok v hv
-      apply Finset.mem_bipartiteAbove.mpr
+      apply (Finset.mem_bipartiteAbove parentOf).mpr
       refine ⟨mem, Finset.mem_image.mpr ⟨v,Finset.mem_insert_self _ _,?_⟩⟩
       exact Finset.erase_insert outside
     · intro a ha b _ eq
-      have h : a ∈ insert b s := eq ▸ Finset.mem_insert_self a s
+      change insert a s = insert b s at eq
+      have h : a ∈ insert b s := by
+        rw [← eq]
+        exact Finset.mem_insert_self _ _
       exact (Finset.mem_insert.mp h).resolve_right (ok a ha).1
   · intro t ht
     have sub : A.bipartiteBelow parentOf t ⊆ t.image (fun v => t.erase v) :=
-      fun _ h => (Finset.mem_bipartiteBelow.mp h).2
+      fun _ h => ((Finset.mem_bipartiteBelow parentOf).mp h).2
     calc
       _ ≤ (t.image (fun v => t.erase v)).card := Finset.card_le_card sub
       _ ≤ t.card := Finset.card_image_le
@@ -71,7 +74,16 @@ theorem graph32_layer_four (F : ℕ → Finset (Finset α))
       ∀ v ∈ g, v ∉ s ∧ insert v s ∈ F (i+1)) :
     9381251 ≤ (F 4).card := by
   have h := binomial_layer (n := 124) F root size extend
-  have eq : Nat.choose 124 4 = 9381251 := by decide
+  have eq : Nat.choose 124 4 = 9381251 := by
+    have h1 : (Nat.choose 124 1)*1 = 1*124 := by
+      simpa only [Nat.choose_zero_right, Nat.sub_zero] using Nat.choose_succ_right_eq 124 0
+    have h2 : (Nat.choose 124 2)*2 = (Nat.choose 124 1)*123 :=
+      Nat.choose_succ_right_eq 124 1
+    have h3 : (Nat.choose 124 3)*3 = (Nat.choose 124 2)*122 :=
+      Nat.choose_succ_right_eq 124 2
+    have h4 : (Nat.choose 124 4)*4 = (Nat.choose 124 3)*121 :=
+      Nat.choose_succ_right_eq 124 3
+    omega
   simpa only [eq] using h
 
 #print axioms binomial_layer
