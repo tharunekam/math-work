@@ -1,0 +1,25 @@
+name: A087597 sharp-family Lean check
+on:
+  push:
+    branches: [verification/w125-a087597-sharp-family]
+    paths:
+      - '.github/workflows/w125-sharp-family.yml'
+      - 'research/math-fleet/workers/w125/runs/a087597/sharp-family/**'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.33.1 and compile the theorem
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean --version
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean -DwarningAsError=true research/math-fleet/workers/w125/runs/a087597/sharp-family/SharpFamily.lean
