@@ -70,7 +70,7 @@ theorem hot_eq_of_alignment (j : Nat) (alignment : aligned j = true) : hot j = r
     rw [found]
     change (b.data[j%128]?).getD [] = read j
     rw [← b.certified]
-    simp [materialize,Array.getElem?_ofFn,pair.2,pair.1]
+    simp [materialize,pair.2,pair.1]
 end W40RowCache
 #print axioms W40RowCache.hot_eq_of_alignment
 """
