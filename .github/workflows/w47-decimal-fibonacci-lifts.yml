@@ -94,6 +94,6 @@ jobs:
           log = pathlib.Path(sys.argv[1]).read_text()
           assert not re.search(r'warning:|sorryAx|error(?:\([^)]*\))?:', log), log
           reports = re.findall(r'depends on axioms: \[([^\]]*)\]', log)
-          assert len(reports) + log.count('does not depend on any axioms') == 3, log
+          assert len(reports) + log.count('does not depend on any axioms') == 5, log
           assert all({a.strip() for a in s.split(',')} <= {'propext','Classical.choice','Quot.sound'} for s in reports), log
           PY

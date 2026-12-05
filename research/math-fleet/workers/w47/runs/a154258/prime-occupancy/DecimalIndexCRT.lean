@@ -111,6 +111,58 @@ theorem binary_quinary_residues (a b v w : Nat) (hv : v%2=1) :
     exact (index_congruence (fun x => (fibPair x).1) (5*5^b) (20*5^b)
       (first_quinary_period b) n t congr).trans ht
 
+private theorem representative_in_interval (L target start : Nat) (hL : 0<L) :
+    ∃ n, start≤n ∧ n<start+L ∧ n%L=target%L := by
+  have ht := Nat.mod_lt target hL
+  have hs := Nat.mod_lt start hL
+  have hd := Nat.mod_add_div start L
+  by_cases h : start%L≤target%L
+  · refine ⟨target%L+L*(start/L),by omega,by omega,?_⟩
+    simp only [Nat.add_mul_mod_self_left,Nat.mod_mod]
+  · refine ⟨target%L+L*(start/L+1),?_,?_,?_⟩
+    · rw [Nat.mul_succ]
+      omega
+    · rw [Nat.mul_succ]
+      omega
+    · simp only [Nat.add_mul_mod_self_left,Nat.mod_mod]
+
+theorem binary_residue_in_window (a v start : Nat) (hv : v%2=1) :
+    ∃ n, start≤n ∧ n<start+6*2^a ∧ (fibPair n).1%(4*2^a)=v%(4*2^a) := by
+  obtain ⟨i,hi⟩ := every_odd_binary_residue a v hv
+  have hp : 0<6*2^a := Nat.mul_pos (by decide) (Nat.pow_pos (by decide))
+  obtain ⟨n,lo,up,hn⟩ := representative_in_interval _ i start hp
+  exact ⟨n,lo,up,(index_congruence (fun x => (fibPair x).1) _ _ (first_binary_period a) n i hn).trans hi⟩
+
+theorem quinary_residue_in_window (b w start : Nat) :
+    ∃ n, start≤n ∧ n<start+20*5^b ∧ (fibPair n).1%(5*5^b)=w%(5*5^b) := by
+  obtain ⟨i,_,hi⟩ := every_quinary_residue_with_index b w 0
+  have hp : 0<20*5^b := Nat.mul_pos (by decide) (Nat.pow_pos (by decide))
+  obtain ⟨n,lo,up,hn⟩ := representative_in_interval _ i start hp
+  exact ⟨n,lo,up,(index_congruence (fun x => (fibPair x).1) _ _ (first_quinary_period b) n i hn).trans hi⟩
+
+/-- The independent residues recur in every complete common-period block,
+including blocks with an arbitrary left endpoint. -/
+theorem binary_quinary_residues_in_window (a b v w start : Nat) (hv : v%2=1) :
+    ∃ n, start≤n ∧ n<start+60*2^a*5^b ∧
+      (fibPair n).1%(4*2^a)=v%(4*2^a) ∧ (fibPair n).1%(5*5^b)=w%(5*5^b) := by
+  let L := 60*2^a*5^b
+  have hL : 0<L := Nat.mul_pos (Nat.mul_pos (by decide) (Nat.pow_pos (by decide)))
+    (Nat.pow_pos (by decide))
+  obtain ⟨i,hi,ht⟩ := binary_quinary_residues a b v w hv
+  obtain ⟨n,lo,up,hn⟩ := representative_in_interval L i start hL
+  have hb (x : Nat) : (fibPair (x+L)).1%(4*2^a)=(fibPair x).1%(4*2^a) := by
+    have he : L=(10*5^b)*(6*2^a) := by dsimp [L]; grind
+    rw [he]
+    exact repeat_period (fun x => (fibPair x).1) _ _ (first_binary_period a) x (10*5^b)
+  have hq (x : Nat) : (fibPair (x+L)).1%(5*5^b)=(fibPair x).1%(5*5^b) := by
+    have he : L=(3*2^a)*(20*5^b) := by dsimp [L]; grind
+    rw [he]
+    exact repeat_period (fun x => (fibPair x).1) _ _ (first_quinary_period b) x (3*2^a)
+  exact ⟨n,lo,up,(index_congruence (fun x => (fibPair x).1) _ _ hb n i hn).trans hi,
+    (index_congruence (fun x => (fibPair x).1) _ _ hq n i hn).trans ht⟩
+
 end A154258.Decimal
 
 #print axioms A154258.Decimal.binary_quinary_residues
+
+#print axioms A154258.Decimal.binary_quinary_residues_in_window
