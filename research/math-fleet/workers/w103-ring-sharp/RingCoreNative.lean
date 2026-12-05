@@ -1,4 +1,5 @@
 import UniversalRingBound
+import RingColors
 import Mathlib.Algebra.Field.IsField
 import Mathlib.Algebra.Ring.GrindInstances
 import Mathlib.Data.Fintype.EquivFin
@@ -10,13 +11,11 @@ noncomputable def numbering : PrincipalColors.Numbering R (Fintype.card R) :=
   let e:=Fintype.equivFin R
   ⟨e.symm,e,e.apply_symm_apply,e.symm_apply_apply⟩
 
-private theorem nonunit [Nontrivial R] (bad:¬IsField R) : UniversalRingBound.Nonfield R := by
-  classical
-  by_contra none
-  apply bad
-  refine ⟨⟨0,1,zero_ne_one⟩,mul_comm,?_⟩
-  intro a ha
-  exact Classical.byContradiction (fun noinv=>none ⟨a,ha,fun b h=>noinv ⟨b,h⟩⟩)
+theorem nonunit [Nontrivial R] (bad : ¬IsField R) : UniversalRingBound.Nonfield R := by
+  obtain ⟨a, nonzero, nonunit⟩ := RingColors.nonunit_of_not_isField bad
+  refine ⟨a, nonzero, ?_⟩
+  intro b inverse
+  exact nonunit (isUnit_of_dvd_one ⟨b, inverse.symm⟩)
 
 theorem upper (bad:¬IsField R) :
     (∀ k,UniversalRingBound.Feasible R (Fintype.card R) k →

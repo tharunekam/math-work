@@ -1,4 +1,5 @@
 import NineExactLift
+import RingCoreNative
 import Mathlib.Algebra.Field.IsField
 import Mathlib.Algebra.Ring.GrindInstances
 import Mathlib.Data.Fintype.EquivFin
@@ -19,13 +20,7 @@ theorem lower (size:Fintype.card R=9) : NineExactLift.Feasible R 6 :=
 theorem maximum (size:Fintype.card R=9) (nf:¬IsField R) :
     NineExactLift.Feasible R 6 ∧ ∀ k,NineExactLift.Feasible R k→k≤6 := by
   letI : Nontrivial R := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
-  apply NineExactLift.maximum (numbering size)
-  classical
-  by_contra none
-  apply nf
-  refine ⟨⟨0,1,zero_ne_one⟩,mul_comm,?_⟩
-  intro a ha
-  exact Classical.byContradiction (fun noinv=>none ⟨a,ha,fun b h=>noinv ⟨b,h⟩⟩)
+  exact NineExactLift.maximum (numbering size) (RingCoreNative.nonunit nf)
 
 #print axioms lower
 #print axioms maximum

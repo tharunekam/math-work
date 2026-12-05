@@ -1,0 +1,437 @@
+Ramsey552.FieldWindowCore.coprime_split {u v : ℕ} (hu : 2 ≤ u) (hv : 2 ≤ v) (coprime : u.gcd v = 1) {p e : ℕ}
+  (prime : Ramsey552.FieldWindowCore.Prime p) : u * v ≠ p ^ e
+'Ramsey552.FieldWindowCore.coprime_split' depends on axioms: [propext, Quot.sound]
+Ramsey552.FieldWindowCore.example_138 {n q : ℕ} (lo : 19881 ≤ n) (hi : n ≤ 20448) (start : 139 * q ≤ n)
+  (stop : n ≤ q ^ 2) {p e : ℕ} (prime : Ramsey552.FieldWindowCore.Prime p) : q ≠ p ^ e
+'Ramsey552.FieldWindowCore.example_138' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.FieldWindowCore.field_range {n k c q : ℕ} (large : (c + 2) ^ 2 ≤ k + 1) (lo : (k + c + 1) ^ 2 ≤ n)
+  (hi : n < (k + c + 3) ^ 2) (start : (k + 1) * q ≤ n) (stop : n ≤ q ^ 2) : k + c + 1 ≤ q ∧ q ≤ k + 2 * c + 5
+'Ramsey552.FieldWindowCore.field_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.FieldWindowCore.not_prime_power {u t : ℕ} (hu : 2 ≤ u) (ht : 0 < t) {p e : ℕ}
+  (prime : Ramsey552.FieldWindowCore.Prime p) : u * (u * t + 1) ≠ p ^ e
+'Ramsey552.FieldWindowCore.not_prime_power' depends on axioms: [propext, Quot.sound]
+Ramsey552.FieldWindowCore.infinitely_many_uncovered_bands (c K : ℕ) :
+  ∃ k,
+    K ≤ k ∧
+      2 ≤ k ∧
+        k % 2 = 0 ∧
+          ∀ (n q : ℕ),
+            (k + c + 1) ^ 2 ≤ n →
+              n < (k + c + 3) ^ 2 →
+                (k + 1) * q ≤ n → n ≤ q ^ 2 → ∀ (p e : ℕ), Ramsey552.FieldWindowCore.Prime p → q ≠ p ^ e
+'Ramsey552.FieldWindowCore.infinitely_many_uncovered_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.ProjectiveFieldBarrier.prime_power_gap (width K : ℕ) :
+  ∃ j,
+    K ≤ j ∧
+      2 ≤ j ∧
+        j % 2 = 0 ∧
+          ∀ (q : ℕ),
+            j + width + 1 ≤ q → q ≤ j + 2 * width + 1 → ∀ (p e : ℕ), Ramsey552.FieldWindowCore.Prime p → q ≠ p ^ e
+'Ramsey552.ProjectiveFieldBarrier.prime_power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.ProjectiveFieldBarrier.field_range {a b c k n q : ℕ} (ak : a ≤ k) (large : (a + c + 2) ^ 2 ≤ k + 1 - a)
+  (lo : (k + c + 1) ^ 2 ≤ n) (hi : n < (k + c + 3) ^ 2) (start : (k + 1 - a) * q ≤ n) (stop : n ≤ (q + b) ^ 2) :
+  k + c + 1 ≤ q + b ∧ q ≤ k + a + 2 * c + 5
+'Ramsey552.ProjectiveFieldBarrier.field_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.ProjectiveFieldBarrier.uncovered (a b c K : ℕ) :
+  ∃ k,
+    K ≤ k ∧
+      2 ≤ k ∧
+        k % 2 = 0 ∧
+          ∀ (n q : ℕ),
+            (k + c + 1) ^ 2 ≤ n →
+              n < (k + c + 3) ^ 2 →
+                (k + 1 - a) * q ≤ n → n ≤ (q + b) ^ 2 → ∀ (p e : ℕ), Ramsey552.FieldWindowCore.Prime p → q ≠ p ^ e
+'Ramsey552.ProjectiveFieldBarrier.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.ProjectiveFieldBarrier.projective_uncovered (c K : ℕ) :
+  ∃ k,
+    K ≤ k ∧
+      2 ≤ k ∧
+        k % 2 = 0 ∧
+          ∀ (n q : ℕ),
+            (k + c + 1) ^ 2 ≤ n →
+              n < (k + c + 3) ^ 2 →
+                (k + 1) * q ≤ n → n ≤ q ^ 2 + q + 1 → ∀ (p e : ℕ), Ramsey552.FieldWindowCore.Prime p → q ≠ p ^ e
+'Ramsey552.ProjectiveFieldBarrier.projective_uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.ProjectiveFieldBarrier.projective_intersection {k c q : ℕ} (two : 2 ≤ k) :
+  (∃ n, (k + c + 1) ^ 2 ≤ n ∧ n < (k + c + 3) ^ 2 ∧ (k + 1) * q ≤ n ∧ n ≤ q ^ 2 + q + 1) ↔
+    ∃ m, (k + c + 1) ^ 2 ≤ m ∧ m < (k + c + 3) ^ 2 ∧ (k + 1) * q ≤ m ∧ m ≤ q ^ 2
+'Ramsey552.ProjectiveFieldBarrier.projective_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.DenseTable.lift.{u} {t : ℕ} {R : Type u} (zero : R) (add sub : R → R → R) (left : ∀ (x : R), add zero x = x)
+  (restore : ∀ (x y : R), add (sub x y) y = x) (table : Fin t → Fin t → R) (E : Fin t → Fin t → Prop) {i j u v : Fin t}
+  (ij : i ≠ j) (uv : u ≠ v) (iu : E i u) (ju : E j u) (iv : E i v) (jv : E j v)
+  (eq : sub (table j u) (table i u) = sub (table j v) (table i v)) :
+  ∃ x y z w,
+    x ≠ y ∧
+      z ≠ w ∧
+        Ramsey552.DenseTable.Adj add table E x z ∧
+          Ramsey552.DenseTable.Adj add table E y z ∧
+            Ramsey552.DenseTable.Adj add table E x w ∧ Ramsey552.DenseTable.Adj add table E y w
+'Ramsey552.DenseTable.lift' does not depend on any axioms
+Ramsey552.DenseTable.witness.{u} {t r s k : ℕ} {R : Type u} (zero : R) (add sub : R → R → R)
+  (left : ∀ (x : R), add zero x = x) (restore : ∀ (x y : R), add (sub x y) y = x) (table : Fin t → Fin t → R)
+  (E : Fin t → Fin t → Prop) [DecidableRel E] (row : Fin t → Fin r) (col : Fin t → Fin s)
+  (rect :
+    ∀ (i j u v : Fin t), row i = row j → col u = col v → sub (table j u) (table i u) = sub (table j v) (table i v))
+  (many : r < t) (dense : t + s < 2 * k)
+  (degree : ∀ (i : Fin t), k ≤ List.countP (fun j => decide (E i j)) (List.finRange t)) :
+  ∃ x y z w,
+    x ≠ y ∧
+      z ≠ w ∧
+        Ramsey552.DenseTable.Adj add table E x z ∧
+          Ramsey552.DenseTable.Adj add table E y z ∧
+            Ramsey552.DenseTable.Adj add table E x w ∧ Ramsey552.DenseTable.Adj add table E y w
+'Ramsey552.DenseTable.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.FactorOrientation.orient {q r s t k : ℕ} (size : r * s = q) (r2 : 2 ≤ r) (s2 : 2 ≤ s) (rows : q < 2 * t)
+  (columns : t + q.sqrt < 2 * k) : r < t ∧ t + s < 2 * k ∨ s < t ∧ t + r < 2 * k
+'Ramsey552.FactorOrientation.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.FactorOrientation.witness.{u} {R : Type u} {q r s t k : ℕ} (size : r * s = q) (r2 : 2 ≤ r) (s2 : 2 ≤ s)
+  (rows : q < 2 * t) (columns : t + q.sqrt < 2 * k) (zero : R) (add sub : R → R → R) (left : ∀ (x : R), add zero x = x)
+  (restore : ∀ (x y : R), add (sub x y) y = x) (table : Fin t → Fin t → R) (E : Fin t → Fin t → Prop) [DecidableRel E]
+  (A : Fin t → Fin r) (B : Fin t → Fin s)
+  (forward : ∀ (i j u v : Fin t), A i = A j → B u = B v → sub (table j u) (table i u) = sub (table j v) (table i v))
+  (backward : ∀ (i j u v : Fin t), B i = B j → A u = A v → sub (table j u) (table i u) = sub (table j v) (table i v))
+  (degree : ∀ (i : Fin t), k ≤ List.countP (fun j => decide (E i j)) (List.finRange t)) :
+  ∃ x y z w,
+    x ≠ y ∧
+      z ≠ w ∧
+        Ramsey552.DenseTable.Adj add table E x z ∧
+          Ramsey552.DenseTable.Adj add table E y z ∧
+            Ramsey552.DenseTable.Adj add table E x w ∧ Ramsey552.DenseTable.Adj add table E y w
+'Ramsey552.FactorOrientation.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.ColoredTriple.rectangle {t r s k : ℕ} (E : Fin t → Fin t → Prop) [DecidableRel E] (row : Fin t → Fin r)
+  (col : Fin t → Fin s) (many : 2 * r < t) (dense : t + 3 * s < 3 * k)
+  (degree : ∀ (i : Fin t), k ≤ List.countP (fun j => decide (E i j)) (List.finRange t)) :
+  Ramsey552.ColoredTriple.Rectangle E row col
+'Ramsey552.ColoredTriple.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.FullTableHalf.witness.{u} {R : Type u} {q r s k : ℕ} (size : r * s = q) (hr : 2 ≤ r) (hs : 2 ≤ s)
+  (order : 18 ≤ q) (density : q + 2 < 2 * k) (zero : R) (add sub : R → R → R) (left : ∀ (x : R), add zero x = x)
+  (restore : ∀ (x y : R), add (sub x y) y = x) (table : Fin q → Fin q → R) (E : Fin q → Fin q → Prop) [DecidableRel E]
+  (A : Fin q → Fin r) (B : Fin q → Fin s)
+  (forward : ∀ (i j u v : Fin q), A i = A j → B u = B v → sub (table j u) (table i u) = sub (table j v) (table i v))
+  (backward : ∀ (i j u v : Fin q), B i = B j → A u = A v → sub (table j u) (table i u) = sub (table j v) (table i v))
+  (degree : ∀ (i : Fin q), k ≤ List.countP (fun j => decide (E i j)) (List.finRange q)) :
+  ∃ x y z w,
+    x ≠ y ∧
+      z ≠ w ∧
+        Ramsey552.DenseTable.Adj add table E x z ∧
+          Ramsey552.DenseTable.Adj add table E y z ∧
+            Ramsey552.DenseTable.Adj add table E x w ∧ Ramsey552.DenseTable.Adj add table E y w
+'Ramsey552.FullTableHalf.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.FullTableExceptNine.witness.{u} {R : Type u} {q r s k : ℕ} (size : r * s = q) (hr : 2 ≤ r) (hs : 2 ≤ s)
+  (exception : q ≠ 9) (density : q + 2 < 2 * k) (zero : R) (add sub : R → R → R) (left : ∀ (x : R), add zero x = x)
+  (restore : ∀ (x y : R), add (sub x y) y = x) (table : Fin q → Fin q → R) (E : Fin q → Fin q → Prop) [DecidableRel E]
+  (A : Fin q → Fin r) (B : Fin q → Fin s)
+  (forward : ∀ (i j u v : Fin q), A i = A j → B u = B v → sub (table j u) (table i u) = sub (table j v) (table i v))
+  (backward : ∀ (i j u v : Fin q), B i = B j → A u = A v → sub (table j u) (table i u) = sub (table j v) (table i v))
+  (degree : ∀ (i : Fin q), k ≤ List.countP (fun j => decide (E i j)) (List.finRange q)) :
+  ∃ x y z w,
+    x ≠ y ∧
+      z ≠ w ∧
+        Ramsey552.DenseTable.Adj add table E x z ∧
+          Ramsey552.DenseTable.Adj add table E y z ∧
+            Ramsey552.DenseTable.Adj add table E x w ∧ Ramsey552.DenseTable.Adj add table E y w
+'Ramsey552.FullTableExceptNine.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.TranslationBlocks.index_distinct {i j : Fin 9}
+  (same : Ramsey552.TranslationBlocks.part i = Ramsey552.TranslationBlocks.part j)
+  (equal : Ramsey552.TranslationBlocks.digit i = Ramsey552.TranslationBlocks.digit j) : i = j
+'Ramsey552.TranslationBlocks.index_distinct' depends on axioms: [propext, Quot.sound]
+Ramsey552.TranslationBlocks.degree (i : Fin 9) :
+  List.countP (fun j => decide (Ramsey552.TranslationBlocks.Edge i j)) (List.finRange 9) = 6
+'Ramsey552.TranslationBlocks.degree' depends on axioms: [propext, Quot.sound]
+Ramsey552.TranslationBlocks.common_part {i j u v : Fin 9} (a : Ramsey552.TranslationBlocks.Edge i u)
+  (b : Ramsey552.TranslationBlocks.Edge j u) (c : Ramsey552.TranslationBlocks.Edge i v)
+  (d : Ramsey552.TranslationBlocks.Edge j v) :
+  Ramsey552.TranslationBlocks.part i = Ramsey552.TranslationBlocks.part j ∨
+    Ramsey552.TranslationBlocks.part u = Ramsey552.TranslationBlocks.part v
+'Ramsey552.TranslationBlocks.common_part' depends on axioms: [propext, Quot.sound]
+Ramsey552.TranslationBlocks.common_unique.{u} {R : Type u} (add : R → R → R) (table : Fin 9 → Fin 9 → R)
+  (left : ∀ (x y z : R), add x z = add y z → x = y) (right : ∀ (x y z : R), add x y = add x z → y = z)
+  (separate :
+    ∀ (i j u v : Fin 9) (x y z w : R),
+      i ≠ j →
+        u ≠ v →
+          Ramsey552.TranslationBlocks.part i = Ramsey552.TranslationBlocks.part j ∨
+              Ramsey552.TranslationBlocks.part u = Ramsey552.TranslationBlocks.part v →
+            add x z = table i u → add y z = table j u → add x w = table i v → add y w = table j v → False)
+  {x y z w : Ramsey552.DenseTable.Vertex 9 R} (xy : x ≠ y)
+  (xz : Ramsey552.DenseTable.Adj add table Ramsey552.TranslationBlocks.Edge x z)
+  (yz : Ramsey552.DenseTable.Adj add table Ramsey552.TranslationBlocks.Edge y z)
+  (xw : Ramsey552.DenseTable.Adj add table Ramsey552.TranslationBlocks.Edge x w)
+  (yw : Ramsey552.DenseTable.Adj add table Ramsey552.TranslationBlocks.Edge y w) : z = w
+'Ramsey552.TranslationBlocks.common_unique' depends on axioms: [propext, Quot.sound]
+Ramsey552.TranslationCycles.period_three (f : Fin 9 → Fin 9) (period : ∀ (x : Fin 9), f (f (f x)) = x)
+  (nofix : ∀ (x : Fin 9), f x ≠ x) :
+  ∃ base,
+    ∀ (i j : Fin 9),
+      Ramsey552.TranslationCycles.move f (Ramsey552.TranslationBlocks.digit i)
+            (base (Ramsey552.TranslationBlocks.part i)) =
+          Ramsey552.TranslationCycles.move f (Ramsey552.TranslationBlocks.digit j)
+            (base (Ramsey552.TranslationBlocks.part j)) →
+        i = j
+'Ramsey552.TranslationCycles.period_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.TranslationCycles.period_nine.{u} {A : Type u} (f : A → A) (seq : Fin 9 → A)
+  (inj : ∀ (i j : Fin 9), seq i = seq j → i = j) (next : ∀ (i j : Fin 9), ↑j = ↑i + 1 → f (seq i) = seq j) :
+  ∃ base,
+    ∀ (i j : Fin 9),
+      Ramsey552.TranslationCycles.move f (Ramsey552.TranslationBlocks.digit i)
+            (base (Ramsey552.TranslationBlocks.part i)) =
+          Ramsey552.TranslationCycles.move f (Ramsey552.TranslationBlocks.digit j)
+            (base (Ramsey552.TranslationBlocks.part j)) →
+        i = j
+'Ramsey552.TranslationCycles.period_nine' depends on axioms: [propext, Quot.sound]
+Ramsey552.NineRingLaws.nine_zero.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R) :
+  9 = 0
+'Ramsey552.NineRingLaws.nine_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.NineRingLaws.partition.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R) :
+  ∃ base,
+    ∀ (i j : Fin 9),
+      base (Ramsey552.TranslationBlocks.part i) + Ramsey552.NineRingLaws.nval ↑(Ramsey552.TranslationBlocks.digit i) =
+          base (Ramsey552.TranslationBlocks.part j) +
+            Ramsey552.NineRingLaws.nval ↑(Ramsey552.TranslationBlocks.digit j) →
+        i = j
+'Ramsey552.NineRingLaws.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.NineRegularLift.attained.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R) :
+  ∃ L,
+    (∀ (i j : Fin 9), L i = L j → i = j) ∧
+      (∀ (x : R), ∃ i, L i = x) ∧
+        (∀ (x y : Ramsey552.DenseTable.Vertex 9 R),
+            Ramsey552.NineRegularLift.Adj L x y → Ramsey552.NineRegularLift.Adj L y x) ∧
+          (∀ (x : Ramsey552.DenseTable.Vertex 9 R), ¬Ramsey552.NineRegularLift.Adj L x x) ∧
+            (∀ (x y z w : Ramsey552.DenseTable.Vertex 9 R),
+                x ≠ y →
+                  Ramsey552.NineRegularLift.Adj L x z →
+                    Ramsey552.NineRegularLift.Adj L y z →
+                      Ramsey552.NineRegularLift.Adj L x w → Ramsey552.NineRegularLift.Adj L y w → z = w) ∧
+              ∀ (x : Ramsey552.DenseTable.Vertex 9 R),
+                ∃ f,
+                  (∀ (a b : Fin 6), f a = f b → a = b) ∧
+                    ∀ (y : Ramsey552.DenseTable.Vertex 9 R), Ramsey552.NineRegularLift.Adj L x y ↔ ∃ a, f a = y
+'Ramsey552.NineRegularLift.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.NineExactLift.obstruction.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R)
+  (nf : Ramsey552.NineExactLift.Nonfield R) {k : ℕ} (large : 6 < k) (L : Fin 9 → R) (E : Fin 9 → Fin 9 → Prop)
+  [DecidableRel E] (degree : ∀ (i : Fin 9), k ≤ List.countP (fun j => decide (E i j)) (List.finRange 9)) :
+  ∃ x y z w,
+    x ≠ y ∧
+      z ≠ w ∧
+        Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E x z ∧
+          Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E y z ∧
+            Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E x w ∧
+              Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun i j => L i * L j) E y w
+'Ramsey552.NineExactLift.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.NineExactLift.lower.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R) :
+  Ramsey552.NineExactLift.Feasible R 6
+'Ramsey552.NineExactLift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.NineExactLift.maximum.{u} {R : Type u} [Lean.Grind.CommRing R] (N : Ramsey552.NineRingLaws.Numbering R)
+  (nf : Ramsey552.NineExactLift.Nonfield R) :
+  Ramsey552.NineExactLift.Feasible R 6 ∧ ∀ (k : ℕ), Ramsey552.NineExactLift.Feasible R k → k ≤ 6
+'Ramsey552.NineExactLift.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.PrincipalColors.factors.{u} {R : Type u} [Lean.Grind.CommRing R] {q : ℕ}
+  (N : Ramsey552.PrincipalColors.Numbering R q) (a : R) (nz : a ≠ 0) (nonunit : ∀ (v : R), a * v ≠ 1) :
+  ∃ r s row col, r * s = q ∧ 2 ≤ r ∧ 2 ≤ s ∧ ∀ (x y u v : R), row x = row y → col u = col v → (y - x) * (v - u) = 0
+'Ramsey552.PrincipalColors.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.UniversalRingBound.three_quarters.{u} {R : Type u} [Lean.Grind.CommRing R] {q t k : ℕ}
+  (N : Ramsey552.PrincipalColors.Numbering R q) (nf : Ramsey552.UniversalRingBound.Nonfield R) (rows : k ≤ t)
+  (classes : t ≤ q) (dense : 3 * q < 4 * k) (L : Fin t → R) (E : Fin t → Fin t → Prop) [DecidableRel E]
+  (degree : ∀ (i : Fin t), k ≤ List.countP (fun j => decide (E i j)) (List.finRange t)) :
+  Ramsey552.UniversalRingBound.Repeated L E
+'Ramsey552.UniversalRingBound.three_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.UniversalRingBound.partial_bound.{u} {R : Type u} [Lean.Grind.CommRing R] {q t k : ℕ}
+  (N : Ramsey552.PrincipalColors.Numbering R q) (nf : Ramsey552.UniversalRingBound.Nonfield R) (rows : q < 2 * t)
+  (overlap : t + q.sqrt < 2 * k) (L : Fin t → R) (E : Fin t → Fin t → Prop) [DecidableRel E]
+  (degree : ∀ (i : Fin t), k ≤ List.countP (fun j => decide (E i j)) (List.finRange t)) :
+  Ramsey552.UniversalRingBound.Repeated L E
+'Ramsey552.UniversalRingBound.partial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.UniversalRingBound.full_obstruction.{u} {R : Type u} [Lean.Grind.CommRing R] {q k : ℕ}
+  (N : Ramsey552.PrincipalColors.Numbering R q) (nf : Ramsey552.UniversalRingBound.Nonfield R) (except : q ≠ 9)
+  (dense : q + 2 < 2 * k) (L : Fin q → R) (E : Fin q → Fin q → Prop) [DecidableRel E]
+  (degree : ∀ (i : Fin q), k ≤ List.countP (fun j => decide (E i j)) (List.finRange q)) :
+  Ramsey552.UniversalRingBound.Repeated L E
+'Ramsey552.UniversalRingBound.full_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.UniversalRingBound.upper.{u} {R : Type u} [Lean.Grind.CommRing R] {q k : ℕ}
+  (N : Ramsey552.PrincipalColors.Numbering R q) (nf : Ramsey552.UniversalRingBound.Nonfield R) (except : q ≠ 9)
+  (realized : Ramsey552.UniversalRingBound.Feasible R q k) : k ≤ q / 2 + 1
+'Ramsey552.UniversalRingBound.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.UniversalRingBound.classification.{u} {R : Type u} [Lean.Grind.CommRing R] {q : ℕ}
+  (N : Ramsey552.PrincipalColors.Numbering R q) (nf : Ramsey552.UniversalRingBound.Nonfield R) :
+  (∀ (k : ℕ), Ramsey552.UniversalRingBound.Feasible R q k → k ≤ if q = 9 then 6 else q / 2 + 1) ∧
+    (q = 9 → Ramsey552.UniversalRingBound.Feasible R q 6)
+'Ramsey552.UniversalRingBound.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.UniversalRingBound.all_nonfields.{u} {R : Type u} [Lean.Grind.CommRing R] {q : ℕ}
+  (N : Ramsey552.PrincipalColors.Numbering R q) (nf : 1 = 0 ∨ Ramsey552.UniversalRingBound.Nonfield R) :
+  (∀ (k : ℕ), Ramsey552.UniversalRingBound.Feasible R q k → k ≤ if q = 9 then 6 else q / 2 + 1) ∧
+    (q = 9 → Ramsey552.UniversalRingBound.Feasible R q 6)
+'Ramsey552.UniversalRingBound.all_nonfields' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingColors.collision.{u_1} {R : Type u_1} [CommRing R] (a x y u v : R)
+  (row : (Ideal.Quotient.mk (Ideal.span {a})) x = (Ideal.Quotient.mk (Ideal.span {a})) y) (col : a * u = a * v) :
+  (y - x) * (v - u) = 0
+'Ramsey552.RingColors.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingColors.of_nonunit.{u_1} {R : Type u_1} [CommRing R] [Fintype R] (a : R) (nz : a ≠ 0) (nu : ¬IsUnit a) :
+  Ramsey552.RingColors.HasColors R
+'Ramsey552.RingColors.of_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingColors.nonunit_of_not_isField.{u_1} {R : Type u_1} [CommRing R] [Nontrivial R] (h : ¬IsField R) :
+  ∃ a, a ≠ 0 ∧ ¬IsUnit a
+'Ramsey552.RingColors.nonunit_of_not_isField' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingColors.of_not_isField.{u_1} {R : Type u_1} [CommRing R] [Nontrivial R] [Fintype R] (h : ¬IsField R) :
+  Ramsey552.RingColors.HasColors R
+'Ramsey552.RingColors.of_not_isField' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingColorsExamples.residues_four : Ramsey552.RingColors.HasColors (ZMod 4)
+'Ramsey552.RingColorsExamples.residues_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingColorsExamples.product_two_two : Ramsey552.RingColors.HasColors (ZMod 2 × ZMod 2)
+'Ramsey552.RingColorsExamples.product_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingColorsExamples.product_two_three : Ramsey552.RingColors.HasColors (ZMod 2 × ZMod 3)
+'Ramsey552.RingColorsExamples.product_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingTableObstruction.nonfield.{u} {R : Type u} [CommRing R] [Fintype R] [Nontrivial R] (nf : ¬IsField R)
+  {t k : ℕ} (kt : k ≤ t) (tm : t ≤ Fintype.card R) (density : 3 * Fintype.card R < 4 * k) (L : Fin t → R)
+  (E : Fin t → Fin t → Prop) [DecidableRel E]
+  (deg : ∀ (i : Fin t), k ≤ List.countP (fun j => decide (E i j)) (List.finRange t)) :
+  ∃ x y z w,
+    x ≠ y ∧
+      z ≠ w ∧
+        Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E x z ∧
+          Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E y z ∧
+            Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E x w ∧
+              Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E y w
+'Ramsey552.RingTableObstruction.nonfield' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingTableObstruction.uncovered.{u} (a b c K : ℕ) :
+  ∃ k,
+    K ≤ k ∧
+      2 ≤ k ∧
+        k % 2 = 0 ∧
+          ∀ (n : ℕ) (R : Type u) [inst : CommRing R] [inst_1 : Fintype R] [Nontrivial R] (t : ℕ),
+            (k + c + 1) ^ 2 ≤ n →
+              n < (k + c + 3) ^ 2 →
+                (k + 1 - a) * Fintype.card R ≤ n →
+                  n ≤ (Fintype.card R + b) ^ 2 →
+                    k ≤ t →
+                      t ≤ Fintype.card R →
+                        ∀ (L : Fin t → R) (E : Fin t → Fin t → Prop) [inst_3 : DecidableRel E],
+                          (∀ (i : Fin t), k ≤ List.countP (fun j => decide (E i j)) (List.finRange t)) →
+                            ∃ x y z w,
+                              x ≠ y ∧
+                                z ≠ w ∧
+                                  Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun v h => L v * L h) E x z ∧
+                                    Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun v h => L v * L h) E y z ∧
+                                      Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun v h => L v * L h) E x w ∧
+                                        Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun v h => L v * L h) E y w
+'Ramsey552.RingTableObstruction.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingSharp.factor_colors.{u} {R : Type u} [CommRing R] [Fintype R] (a : R) (nz : a ≠ 0) (nu : ¬IsUnit a) :
+  ∃ r s A B, r * s = Fintype.card R ∧ 2 ≤ r ∧ 2 ≤ s ∧ ∀ (x y u v : R), A x = A y → B u = B v → (y - x) * (v - u) = 0
+'Ramsey552.RingSharp.factor_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingSharp.nonfield.{u} {R : Type u} [CommRing R] [Fintype R] [Nontrivial R] (nf : ¬IsField R) {t k : ℕ}
+  (rows : Fintype.card R < 2 * t) (columns : t + (Fintype.card R).sqrt < 2 * k) (L : Fin t → R)
+  (E : Fin t → Fin t → Prop) [DecidableRel E]
+  (degree : ∀ (i : Fin t), k ≤ List.countP (fun j => decide (E i j)) (List.finRange t)) :
+  ∃ x y z w,
+    x ≠ y ∧
+      z ≠ w ∧
+        Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E x z ∧
+          Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E y z ∧
+            Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E x w ∧
+              Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E y w
+'Ramsey552.RingSharp.nonfield' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.RingFullHalf.nonfield.{u} {R : Type u} [CommRing R] [Fintype R] [Nontrivial R] (nf : ¬IsField R) {k : ℕ}
+  (order : 18 ≤ Fintype.card R) (density : Fintype.card R + 2 < 2 * k) (L : Fin (Fintype.card R) → R)
+  (E : Fin (Fintype.card R) → Fin (Fintype.card R) → Prop) [DecidableRel E]
+  (degree : ∀ (i : Fin (Fintype.card R)), k ≤ List.countP (fun j => decide (E i j)) (List.finRange (Fintype.card R))) :
+  ∃ x y z w,
+    x ≠ y ∧
+      z ≠ w ∧
+        Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E x z ∧
+          Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E y z ∧
+            Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E x w ∧
+              Ramsey552.DenseTable.Adj (fun x1 x2 => x1 + x2) (fun a b => L a * L b) E y w
+'Ramsey552.RingFullHalf.nonfield' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryClasses.symmetric.{u_1} {F : Type u_1} (f : F → F) (x y : Ramsey552.BoundaryClasses.Class F)
+  (h : Ramsey552.BoundaryClasses.Edge f x y) : Ramsey552.BoundaryClasses.Edge f y x
+'Ramsey552.BoundaryClasses.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryClasses.loopless.{u_1} {F : Type u_1} (f : F → F) (x : Ramsey552.BoundaryClasses.Class F) :
+  ¬Ramsey552.BoundaryClasses.Edge f x x
+'Ramsey552.BoundaryClasses.loopless' depends on axioms: [propext]
+Ramsey552.BoundaryClasses.corners.{u_1} {F : Type u_1} (f : F → F) (inj : ∀ (i j : F), f i = f j → i = j)
+  {i j u v : Ramsey552.BoundaryClasses.Class F} (ij : i ≠ j) (uv : u ≠ v) (iu : Ramsey552.BoundaryClasses.Edge f i u)
+  (ju : Ramsey552.BoundaryClasses.Edge f j u) (iv : Ramsey552.BoundaryClasses.Edge f i v)
+  (jv : Ramsey552.BoundaryClasses.Edge f j v) : i.1 ≠ j.1 ∧ u.1 ≠ v.1 ∨ i.2 ≠ j.2 ∧ u.2 ≠ v.2
+'Ramsey552.BoundaryClasses.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryClasses.neighbor_injective.{u_1} {F : Type u_1} (f g : F → F) (fg : ∀ (i : F), f (g i) = i)
+  (free : ∀ (i : F), f i ≠ i) (side : Bool) (i : F) (a b : { j // j ≠ i } ⊕ Bool) :
+  Ramsey552.BoundaryClasses.neighbor f g side i a = Ramsey552.BoundaryClasses.neighbor f g side i b → a = b
+'Ramsey552.BoundaryClasses.neighbor_injective' depends on axioms: [propext]
+Ramsey552.BoundaryClasses.neighbor_image.{u_1} {F : Type u_1} (f g : F → F) (fg : ∀ (i : F), f (g i) = i)
+  (gf : ∀ (i : F), g (f i) = i) (side : Bool) (i : F) (y : Ramsey552.BoundaryClasses.Class F) :
+  Ramsey552.BoundaryClasses.Edge f (side, i) y ↔ ∃ a, Ramsey552.BoundaryClasses.neighbor f g side i a = y
+'Ramsey552.BoundaryClasses.neighbor_image' depends on axioms: [propext]
+Ramsey552.BoundaryLift.symmetric.{u_1, u_2, u_3} {X : Type u_1} {F : Type u_2} {Y : Type u_3}
+  (A : Ramsey552.BoundaryLift.Coordinate Bool X) (B : Ramsey552.BoundaryLift.Coordinate F Y) (f : F → F)
+  {x y : Ramsey552.BoundaryLift.Vertex F X Y} (h : Ramsey552.BoundaryLift.Adj A B f x y) :
+  Ramsey552.BoundaryLift.Adj A B f y x
+'Ramsey552.BoundaryLift.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryLift.loopless.{u_1, u_2, u_3} {X : Type u_1} {F : Type u_2} {Y : Type u_3}
+  (A : Ramsey552.BoundaryLift.Coordinate Bool X) (B : Ramsey552.BoundaryLift.Coordinate F Y) (f : F → F)
+  (x : Ramsey552.BoundaryLift.Vertex F X Y) : ¬Ramsey552.BoundaryLift.Adj A B f x x
+'Ramsey552.BoundaryLift.loopless' depends on axioms: [propext]
+Ramsey552.BoundaryLift.common_unique.{u_1, u_2, u_3} {X : Type u_1} {F : Type u_2} {Y : Type u_3}
+  (A : Ramsey552.BoundaryLift.Coordinate Bool X) (B : Ramsey552.BoundaryLift.Coordinate F Y) (f : F → F)
+  (inj : ∀ (i j : F), f i = f j → i = j) {x y z w : Ramsey552.BoundaryLift.Vertex F X Y} (xy : x ≠ y)
+  (xz : Ramsey552.BoundaryLift.Adj A B f x z) (yz : Ramsey552.BoundaryLift.Adj A B f y z)
+  (xw : Ramsey552.BoundaryLift.Adj A B f x w) (yw : Ramsey552.BoundaryLift.Adj A B f y w) : z = w
+'Ramsey552.BoundaryLift.common_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryLift.slots.{u_1, u_2, u_3} {X : Type u_1} {F : Type u_2} {Y : Type u_3}
+  (A : Ramsey552.BoundaryLift.Coordinate Bool X) (B : Ramsey552.BoundaryLift.Coordinate F Y) (f g : F → F)
+  (fg : ∀ (i : F), f (g i) = i) (gf : ∀ (i : F), g (f i) = i) (free : ∀ (i : F), f i ≠ i)
+  (x : Ramsey552.BoundaryLift.Vertex F X Y) :
+  ∃ code,
+    (∀ (a b : { j // j ≠ x.1.2 } ⊕ Bool), code a = code b → a = b) ∧
+      ∀ (y : Ramsey552.BoundaryLift.Vertex F X Y), Ramsey552.BoundaryLift.Adj A B f x y ↔ ∃ a, code a = y
+'Ramsey552.BoundaryLift.slots' depends on axioms: [propext]
+Ramsey552.PrimeBoundary.symmetric {p : ℕ} (big : 1 < p) (prime : Ramsey552.PrimeBoundary.PrimeProduct p)
+  {x y : Ramsey552.PrimeBoundary.Vertex p} (h : Ramsey552.PrimeBoundary.Adj big prime x y) :
+  Ramsey552.PrimeBoundary.Adj big prime y x
+'Ramsey552.PrimeBoundary.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.PrimeBoundary.loopless {p : ℕ} (big : 1 < p) (prime : Ramsey552.PrimeBoundary.PrimeProduct p)
+  (x : Ramsey552.PrimeBoundary.Vertex p) : ¬Ramsey552.PrimeBoundary.Adj big prime x x
+'Ramsey552.PrimeBoundary.loopless' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.PrimeBoundary.common_unique {p : ℕ} (big : 1 < p) (prime : Ramsey552.PrimeBoundary.PrimeProduct p)
+  {x y z w : Ramsey552.PrimeBoundary.Vertex p} (xy : x ≠ y) (xz : Ramsey552.PrimeBoundary.Adj big prime x z)
+  (yz : Ramsey552.PrimeBoundary.Adj big prime y z) (xw : Ramsey552.PrimeBoundary.Adj big prime x w)
+  (yw : Ramsey552.PrimeBoundary.Adj big prime y w) : z = w
+'Ramsey552.PrimeBoundary.common_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.PrimeBoundary.slots {p : ℕ} (big : 1 < p) (prime : Ramsey552.PrimeBoundary.PrimeProduct p)
+  (x : Ramsey552.PrimeBoundary.Vertex p) :
+  ∃ code,
+    (∀ (a b : { j // j ≠ x.1.2 } ⊕ Bool), code a = code b → a = b) ∧
+      ∀ (y : Ramsey552.PrimeBoundary.Vertex p), Ramsey552.PrimeBoundary.Adj big prime x y ↔ ∃ a, code a = y
+'Ramsey552.PrimeBoundary.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryOrder.degree {p : ℕ} (big : 1 < p) (prime : Ramsey552.PrimeBoundary.PrimeProduct p)
+  (x : Ramsey552.PrimeBoundary.Vertex p) :
+  ∃ code,
+    (∀ (a b : Fin (p + 1)), code a = code b → a = b) ∧
+      ∀ (y : Ramsey552.PrimeBoundary.Vertex p), Ramsey552.PrimeBoundary.Adj big prime x y ↔ ∃ a, code a = y
+'Ramsey552.BoundaryOrder.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryOrder.decode_index {p : ℕ} (pos : 0 < p) (x : Ramsey552.PrimeBoundary.Vertex p) :
+  Ramsey552.BoundaryOrder.decode pos (Ramsey552.BoundaryOrder.index x) = x
+'Ramsey552.BoundaryOrder.decode_index' depends on axioms: [propext, Quot.sound]
+Ramsey552.BoundaryOrder.index_decode {p : ℕ} (pos : 0 < p) (z : Fin ((2 * p) ^ 2)) :
+  Ramsey552.BoundaryOrder.index (Ramsey552.BoundaryOrder.decode pos z) = z
+'Ramsey552.BoundaryOrder.index_decode' depends on axioms: [propext, Quot.sound]
+Ramsey552.BoundaryOrder.attained {p : ℕ} (big : 1 < p) (prime : Ramsey552.PrimeBoundary.PrimeProduct p) :
+  ∃ E,
+    (∀ (x y : Fin ((2 * p) ^ 2)), E x y → E y x) ∧
+      (∀ (x : Fin ((2 * p) ^ 2)), ¬E x x) ∧
+        (∀ (x y z w : Fin ((2 * p) ^ 2)), x ≠ y → E x z → E y z → E x w → E y w → z = w) ∧
+          ∀ (x : Fin ((2 * p) ^ 2)),
+            ∃ code,
+              (∀ (a b : Fin (p + 1)), code a = code b → a = b) ∧ ∀ (y : Fin ((2 * p) ^ 2)), E x y ↔ ∃ a, code a = y
+'Ramsey552.BoundaryOrder.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryInfinite.large_prime (K : ℕ) : ∃ p, K < p ∧ Ramsey552.BoundaryInfinite.NaturalPrime p
+'Ramsey552.BoundaryInfinite.large_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryInfinite.product_of_natural {p : ℕ} (hp : Ramsey552.BoundaryInfinite.NaturalPrime p) :
+  Ramsey552.PrimeBoundary.PrimeProduct p
+'Ramsey552.BoundaryInfinite.product_of_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryInfinite.infinitely_many (K : ℕ) :
+  ∃ p,
+    K < p ∧
+      18 ≤ 2 * p ∧
+        Ramsey552.BoundaryInfinite.NaturalPrime p ∧ Ramsey552.BoundaryInfinite.RegularC4Free (p + 1) ((2 * p) ^ 2)
+'Ramsey552.BoundaryInfinite.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundaryInfinite.example_484 : Ramsey552.BoundaryInfinite.RegularC4Free 12 484
+'Ramsey552.BoundaryInfinite.example_484' depends on axioms: [propext, Classical.choice, Quot.sound]

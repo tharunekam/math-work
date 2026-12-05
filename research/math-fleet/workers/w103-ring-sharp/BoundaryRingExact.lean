@@ -1,6 +1,6 @@
 import BoundaryLift
 import RingFullHalf
-import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Finset.Card
@@ -64,8 +64,15 @@ private noncomputable instance : DecidableRel (edges F) := Classical.decRel _
 private def move (x : DenseTable.Vertex (Fintype.card (ProductRing F)) (ProductRing F)) :
     BoundaryLift.Vertex F (ZMod 2) F := (numbering F x.1,x.2)
 
-private theorem move_inj : Function.Injective (move F) := fun _ _ h=>
-  Prod.ext ((numbering F).injective (congrArg Prod.fst h)) (congrArg Prod.snd h)
+private theorem move_inj : Function.Injective (move F) := by
+  intro x y h
+  have first : numbering F x.1 = numbering F y.1 :=
+    congrArg (fun z : BoundaryLift.Vertex F (ZMod 2) F => z.1) h
+  have second : x.2 = y.2 :=
+    congrArg (fun z : BoundaryLift.Vertex F (ZMod 2) F => z.2) h
+  exact Prod.ext ((numbering F).injective first) second
+
+local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 private theorem matching {x y : DenseTable.Vertex (Fintype.card (ProductRing F)) (ProductRing F)}
     (edge : DenseTable.Adj (·+·) (fun i j=>label F i*label F j) (edges F) x y) :
@@ -133,7 +140,7 @@ theorem lower : Feasible (ProductRing F) (Fintype.card F+1) := by
   refine ⟨label F,edges F,inferInstance,fun i=>(class_degree F i).ge,?_⟩
   intro x y z w xy xz yz xw yw
   apply move_inj F
-  exact BoundaryLift.common_unique _ _ (shift F) (fun i j=>shift_inj F)
+  exact BoundaryLift.common_unique _ _ (shift F) (fun _ _ equal => shift_inj F equal)
     (fun e=>xy (move_inj F e)) (matching F xz) (matching F yz) (matching F xw) (matching F yw)
 
 private theorem nonfield : ¬IsField (ProductRing F) := by
