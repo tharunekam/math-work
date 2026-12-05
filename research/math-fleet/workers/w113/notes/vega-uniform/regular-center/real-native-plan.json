@@ -1,0 +1,296 @@
+{
+  "format": 1,
+  "worker_branch": "research/math-fleet/w113",
+  "research_sources": {
+    "regular": "0a630a231011651cbe0963ecf86124c1d4ea15a7",
+    "cyclic": "dc9643f8aaebcc1557968fb9e5cc464a97544b40"
+  },
+  "producer": {
+    "id": 47558382022,
+    "name": "W113 check the exact regular Vega13 weighted cuts",
+    "head": "82beeab57bbaf7c2ec5260b9a564ba28973f7e8b",
+    "path": ".github/workflows/w113-regular-center-exact-cuts.yml",
+    "branch": "research/math-fleet/w113",
+    "artifact_name": "w113-regular-center-exact-cuts-82beeab57bbaf7c2ec5260b9a564ba28973f7e8b",
+    "source_registry_sha256": "8f96c36eb4becc975d9e94f3917b41f10de1bf838184373e6adda3527e42f088",
+    "source_hash_index_sha256": "e59cd6941e8eb3515565c158d626a2667983dfe7a1262c64843424a82b4dd2b3",
+    "generated_module_count": 34,
+    "native_module_count": 36
+  },
+  "runtime": {
+    "artifact_id": 15926585423,
+    "zip_sha256": "a8185a81ed322a4a8caa49a85d3d61da4bcc42261ca11f7107141d2f328b1105",
+    "lean_revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "registered_bridge_source_sha256": "779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3",
+    "registered_bridge_object_sha256": "096b1d21e5e7c0601d6cfd7fba5edbc6f1dbf21c96bf431143051a6938cde9e5"
+  },
+  "restored": {
+    "C00PrimitiveGuard": {
+      "source": "notes/c00-sharpness/C00PrimitiveGuard.lean",
+      "prefix": "notes/c00-sharpness/C00PrimitiveGuard",
+      "receipt_sha256": "f78f7ea658e43cd58d254188fc60fcfc22b2ef85a69ef55707c663e2b400920c"
+    },
+    "RayMaskBits": {
+      "source": "notes/vega-uniform/RayMaskBits.lean",
+      "prefix": "notes/vega-uniform/native/RayMaskBits",
+      "receipt_sha256": "ee4f5ebfd4650313c8f339ab34092db1b1fb02889d9fd4bfaa34a0dd3f192ecf"
+    },
+    "C5Polynomial": {
+      "source": "notes/vega-uniform/native-interval-helpers/C5Polynomial.lean",
+      "prefix": "notes/vega-uniform/native-interval-helpers/C5Polynomial",
+      "receipt_sha256": "df3f587fcbcd573d8fcc0a4a60e60a4a5c7bf08bda4c7d56f6652100f628f008"
+    },
+    "Transport": {
+      "source": "transport/Transport.lean",
+      "archive": "checks/original-cycle-tubes/47540895114-original.zip",
+      "archive_sha256": "418d49857bb48b6fb73ca1de1682b0b02a7196835396c0f44f299986314ca98f",
+      "source_sha256": "c551647ca899e6d2e89911b2c1fd73301c70fc53ef974f6f18830dcb1e585a63",
+      "object_sha256": "25f0864c7944dd1a4e5654fa16cc130762e27e359257dd2dadf8bc8204af15fd"
+    }
+  },
+  "optional_box": {
+    "run": 47545933837,
+    "head": "cfd1d1090335bebf8d912cffa04c62f58c99aeb6",
+    "name": "W113 prove the exact Vega13 minimum on the original cycle-481 ray",
+    "path": ".github/workflows/w113-original-ray-minimum.yml",
+    "artifact_name": "w113-original-ray-minimum-cfd1d1090335bebf8d912cffa04c62f58c99aeb6"
+  },
+  "modules": [
+    {
+      "group": "regular",
+      "name": "BoxEndpoint",
+      "source": "transport/box/BoxEndpoint.lean",
+      "sha256": "affe49c3263c4866e7852b81318d511d6169e61e51e19208f501b99280df2be0",
+      "imports": [
+        "OMAReductions.R_Erdos128_erdos_128_R2_H2_R2_H2_R1"
+      ],
+      "theorems": [
+        "VegaBox.exists_endpoint",
+        "VegaBox.lower_bound_of_endpoints"
+      ]
+    },
+    {
+      "group": "regular",
+      "name": "BoxPolicy",
+      "source": "transport/box/BoxPolicy.lean",
+      "sha256": "e9891ca2c6ed5d60f1a8dd32946dcc4d4a46ce569d5e69b0390f918d3e65762c",
+      "imports": [
+        "BoxEndpoint"
+      ],
+      "theorems": [
+        "VegaBox.endpoint_realization",
+        "VegaBox.exists_policy_no_larger"
+      ]
+    },
+    {
+      "group": "regular",
+      "name": "RegularEdgeBound",
+      "source": "notes/vega-uniform/regular-center/RegularEdgeBound.lean",
+      "sha256": "0a911e3310b5d1a9fc80e271e75590526488220eee36995bdf9971b078ce584c",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "theorems": [
+        "VegaRegularPacking.balanced_edge_bound",
+        "VegaRegularPacking.energy_of_balanced_cut",
+        "VegaRegularPacking.normalized_regular_lower"
+      ]
+    },
+    {
+      "group": "regular",
+      "name": "RegularPolicyData",
+      "source": "notes/vega-uniform/regular-center/RegularPolicyData.lean",
+      "sha256": "a690323dfac95d3b972d5f1f06304153730533f697c3e468cad86ad1dbb3df73",
+      "imports": [
+        "RegularCutComplete",
+        "RayMaskBits",
+        "Transport",
+        "H1Bridge",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "theorems": [
+        "VegaRegularPacking.Physical.cut_cases"
+      ]
+    },
+    {
+      "group": "regular",
+      "name": "RegularPolicyCut",
+      "source": "notes/vega-uniform/regular-center/RegularPolicyCut.lean",
+      "sha256": "d1e34d63a35e5d0c0245a01bbbb510084e1e149cafb474f2f74dee311760200a",
+      "imports": [
+        "RegularPolicyData",
+        "RegularEdgeBound",
+        "BoxPolicy"
+      ],
+      "theorems": [
+        "VegaRegularPacking.Physical.chord",
+        "VegaRegularPacking.Physical.continuous_cut",
+        "VegaRegularPacking.Physical.flat_units_lower"
+      ]
+    },
+    {
+      "group": "regular",
+      "name": "RegularOriginalMinimum",
+      "source": "notes/vega-uniform/regular-center/RegularOriginalMinimum.lean",
+      "sha256": "558760c9423b4fe6d3af0da230c79fc97f69f46a21f9dba44f6cfb279d5f6b9e",
+      "imports": [
+        "RegularPolicyCut"
+      ],
+      "theorems": [
+        "VegaRegularPacking.Physical.original_lower",
+        "VegaRegularPacking.Physical.witness_energy",
+        "VegaRegularPacking.Physical.original_regular_minimum"
+      ]
+    },
+    {
+      "group": "cyclic",
+      "name": "CyclicFibreKernel",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/CyclicFibreKernel.lean",
+      "sha256": "beabfe4edc67e15ac8acede985c9599280dece883443fb9c610fc25c9468d8e7",
+      "imports": [
+        "C00PrimitiveGuard",
+        "Init.Data.List.Lemmas",
+        "Init.Data.Nat.Lemmas"
+      ],
+      "theorems": [
+        "VegaCyclicFibres.all_verified",
+        "VegaCyclicFibres.edge_agreement"
+      ]
+    },
+    {
+      "group": "cyclic",
+      "name": "BalancedFiveCollapse",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/BalancedFiveCollapse.lean",
+      "sha256": "b86a09f95311a7a3d9c214fb2bb9ef07e9b60fd6a5f28eef4723c80dc22e1884",
+      "imports": [
+        "Transport",
+        "C5Polynomial",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "theorems": [
+        "VegaBalancedCollapse.form_fiber",
+        "VegaBalancedCollapse.half_lower",
+        "VegaBalancedCollapse.lift_half",
+        "VegaBalancedCollapse.half_attained",
+        "VegaBalancedCollapse.minimum_unordered"
+      ]
+    },
+    {
+      "group": "cyclic",
+      "name": "CyclicFibrePhysical",
+      "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/CyclicFibrePhysical.lean",
+      "sha256": "27fac4292b688c51b211b5262286fc88bd3d523cbf65eae58bf7866b1d720f4e",
+      "imports": [
+        "CyclicFibreKernel",
+        "BalancedFiveCollapse",
+        "H1Bridge",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ],
+      "theorems": [
+        "VegaCyclicFibres.Physical.original_balanced_minimum"
+      ]
+    }
+  ],
+  "targets": {
+    "regular": "VegaRegularPacking.Physical.original_regular_minimum",
+    "cyclic": "VegaCyclicFibres.Physical.original_balanced_minimum"
+  },
+  "numeric_program": "notes/vega-uniform/regular-center/verify_regular_policy_bridge.mjs",
+  "numeric_program_sha256": "c205a5cab3955a7c9fcd64dde4636cfb394c4d1388fa46dfb803e201d69fb651",
+  "numeric": {
+    "source_regular_center_sha256": "189965acfd574fb90f0bdd76f8888ff0e68e7e311e40a535b671927edb0ff1be",
+    "source_primitive_graph_sha256": "680f3e5fcf2698f80a6c54912f2a59456f084c0c6ee78410326302b82b34324b",
+    "original_capacity_numerators": [
+      1,
+      3,
+      3,
+      1,
+      3,
+      4,
+      4,
+      3,
+      4,
+      4,
+      3,
+      1,
+      1
+    ],
+    "original_capacity_denominator": 35,
+    "row_masks": [
+      300,
+      312,
+      593,
+      579,
+      1158,
+      3139,
+      4268,
+      2384,
+      4739,
+      3340,
+      4656,
+      4768,
+      3392
+    ],
+    "weighted_degrees": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "binary_cuts": 8192,
+    "exceptional_cut_masks": [
+      1452,
+      1731,
+      3398,
+      3417,
+      4774,
+      4793,
+      6460,
+      6739
+    ],
+    "all_absent_pivot_insertions": 53248,
+    "feasible_endpoint_policies": 10722,
+    "feasible_endpoints_adjacent_to_exceptional_cuts": 48,
+    "minimizers": 16,
+    "minimum_ordered_in_doubled_units": 176,
+    "optimal_half_numerators": [
+      0,
+      5,
+      6,
+      0,
+      0,
+      0,
+      8,
+      0,
+      8,
+      0,
+      6,
+      2,
+      0
+    ],
+    "optimal_half_denominator": 70,
+    "minimum_unordered_original": "22/1225"
+  },
+  "control": {
+    "validated_source_tree": "dc9643f8aaebcc1557968fb9e5cc464a97544b40",
+    "checker_sha256": "ea1675be25c4fec1bd355e0bc88800da08db09ec5c767c2f0c1c2cf5cee40af1",
+    "workflow_sha256": "7790ae0ca8658e4376a497000390c696f76a81ff8cda75d05631a95856baac58",
+    "cache_helper_sha256": "16d019b2de583f880ab789b0ce88dbfbd08832ebe1671a311e2c236e537fed95"
+  }
+}

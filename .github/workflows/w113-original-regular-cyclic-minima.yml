@@ -1,0 +1,84 @@
+name: W113 check the regular Vega13 and balanced cyclic original half minima
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/regular-center/real-native-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-regular-cyclic-original-half-minima
+  cancel-in-progress: false
+jobs:
+  physical:
+    name: Check the two physical real minima on the registered Vega13 graph
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: trigger
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/notes/vega-uniform/regular-center/real-native-request.json
+      - name: Require the completed original cut kernel and its immutable archive
+        id: input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          file=Path('trigger/research/math-fleet/workers/w113/notes/vega-uniform/regular-center/real-native-request.json')
+          q=json.loads(file.read_bytes())
+          assert re.fullmatch('[a-f0-9]{40}',q['recipe_commit']) and re.fullmatch('[a-f0-9]{64}',q['plan_sha256'])
+          assert q['producer_run']==47558382022 and q['producer_head']=='82beeab57bbaf7c2ec5260b9a564ba28973f7e8b'
+          def get(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/tharunekam/math-work/actions/'+path]))
+          run=get('runs/'+str(q['producer_run']))
+          assert (run['head_sha'],run['status'],run['conclusion'],run['head_branch'])==(q['producer_head'],'completed','success','research/math-fleet/w113')
+          art=get('artifacts/'+str(int(q['artifact_id'])))
+          assert not art['expired'] and art['workflow_run']['id']==q['producer_run'] and art['workflow_run']['head_sha']==q['producer_head']
+          assert (art['name'],art['digest'],art['size_in_bytes'])==('w113-regular-center-exact-cuts-'+q['producer_head'],'sha256:'+q['artifact_sha256'],q['artifact_bytes'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('recipe='+q['recipe_commit'],file=f)
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          ref: ${{ steps.input.outputs.recipe }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/regular-center/
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/
+            /research/math-fleet/workers/w113/notes/vega-uniform/native/RayMaskBits*
+            /research/math-fleet/workers/w113/notes/vega-uniform/native-interval-helpers/C5Polynomial*
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayMaskBits.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/check_registered_ray.py
+            /research/math-fleet/workers/w113/notes/c00-sharpness/C00PrimitiveGuard*
+            /research/math-fleet/workers/w113/transport/box/
+            /research/math-fleet/workers/w113/transport/Transport.lean
+            /research/math-fleet/workers/w113/checks/original-cycle-tubes/47540895114-original.zip
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+            /research/math-fleet/workers/w113/release/final/integrated.py
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - name: Restore the original objects and check the independent theorem families
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/regular-center/check_real_minima.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-original-regular-and-cyclic-minima-${{ github.sha }}
+          path: original-minima-verdict/
+          if-no-files-found: warn
+          retention-days: 30
