@@ -70,10 +70,12 @@ theorem initialize_array (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle
   obtain ⟨t,first,full⟩ := rounds m (Nat.le_refl _)
   have hm : t.natReg 6=m := (full.controls 6 (by omega) (by decide) (by decide)).trans sizeReg
   have hit : (program tour)[t.pc]?=some (.branchN 6 7 26 21) := by rw [full.pc]; rfl
-  have step := W254.Steps.single (step:=fun c s => advance c s w o limit) hit
+  have step := W254.Steps.single (prog:=program tour) (pc:=Registers.pc) (s:=t)
+    (step:=fun c s => advance c s w o limit) hit
   have move : advance (.branchN 6 7 26 21) t w o limit={t with pc:=26} := by
     simp [advance,hm,full.counter]
-  exact ⟨t,first.trans (move ▸ step),full⟩
+  rw [move] at step
+  exact ⟨t,first.trans step,full⟩
 
 #print axioms initialize_array
 end OMA.TspRecovery
