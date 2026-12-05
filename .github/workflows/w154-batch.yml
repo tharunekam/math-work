@@ -47,6 +47,10 @@ jobs:
             tools
             data
 
+      - name: Restore the exact clean submission branch from its verified Git bundle
+        if: steps.request.outputs.restore_bundle == 'true'
+        run: python3 "$DRIVER" restore-bundle
+
       - name: Verify each archived proof against the pinned upstream base
         id: prepare
         run: python3 "$DRIVER" prepare

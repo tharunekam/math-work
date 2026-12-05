@@ -13,6 +13,8 @@ CHECKER = Path("checker")
 FORMAL = Path("formal")
 RESULTS = Path("results")
 REQUEST = "research/math-fleet/workers/w154/batch/current.json"
+BUNDLE = EVIDENCE / Path(REQUEST).parent / "clean-submission.bundle"
+BUNDLE_REF = "refs/heads/batch/erdos1052-valuation-83-11-dec05"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 SCRIPTS = ("tools/proof_checkout.py", "tools/lint.py", "tools/check.sh", "tools/oma_stage.lean")
 STEP = re.compile(r"([A-Za-z0-9][A-Za-z0-9_.'-]*\.R[0-9]{1,2})\.(H[1-4])")
@@ -64,6 +66,9 @@ def request():
     require(SHA.fullmatch(req["upstream_base"]), "Invalid upstream base")
     if "submission_commit" in req:
         require(SHA.fullmatch(req["submission_commit"]), "Invalid submission commit")
+    if "bundle_sha256" in req:
+        require("submission_commit" in req and re.fullmatch(r"[0-9a-f]{64}", req["bundle_sha256"]),
+                "The portable clean branch must specify its commit and archive hash")
     entries = req["entries"]
     require(isinstance(entries, list) and entries, "A nonempty list of entries is required")
     require(len({e["id"] for e in entries}) == len(entries), "Duplicate catalog ID")
@@ -86,6 +91,19 @@ def source_data(entry):
     require(digest(data) == entry["sha256"], f"Source digest mismatch: {name}")
     require(data == (EVIDENCE / name).read_bytes(), f"Source checkout differs: {name}")
     return data, tree[2]
+
+
+def restore_bundle(req):
+    require(git(CHECKER, "rev-parse", "HEAD") == req["upstream_base"], "Wrong canonical bundle base")
+    data = BUNDLE.read_bytes()
+    require(digest(data) == req["bundle_sha256"], "Wrong clean branch archive")
+    path = BUNDLE.resolve()
+    git(CHECKER, "bundle", "verify", path)
+    require(git(CHECKER, "bundle", "list-heads", path) == req["submission_commit"] + " " + BUNDLE_REF,
+            "Wrong branch advertised by bundle")
+    git(CHECKER, "fetch", "--no-tags", path, BUNDLE_REF)
+    require(git(CHECKER, "rev-parse", "FETCH_HEAD") == req["submission_commit"], "Fetched commit differs")
+    git(CHECKER, "switch", "--detach", req["submission_commit"])
 
 
 def prepare(req):
@@ -228,9 +246,13 @@ if __name__ == "__main__":
     if stage == "request":
         RESULTS.mkdir(exist_ok=True)
         (RESULTS / "request.json").write_bytes((EVIDENCE / REQUEST).read_bytes())
-        output("submission_repository", ("tharunekam" if req.get("submission_commit") else "lefttosolve2") +
-               "/open-math-agents")
-        output("checkout_commit", req.get("submission_commit") or req["upstream_base"])
+        portable = "bundle_sha256" in req
+        remote_fork = bool(req.get("submission_commit")) and not portable
+        output("restore_bundle", "true" if portable else "false")
+        output("submission_repository", ("tharunekam" if remote_fork else "lefttosolve2") + "/open-math-agents")
+        output("checkout_commit", req["submission_commit"] if remote_fork else req["upstream_base"])
+    elif stage == "restore-bundle":
+        restore_bundle(req)
     elif stage == "prepare":
         prepare(req)
     elif stage == "verify":
