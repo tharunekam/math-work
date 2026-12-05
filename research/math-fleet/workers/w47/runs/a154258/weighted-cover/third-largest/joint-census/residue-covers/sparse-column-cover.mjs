@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import {readFileSync} from "node:fs";
+import {resolve} from "node:path";
+import {fileURLToPath} from "node:url";
 
 // This is a sound exclusion test. A positive answer can include the sparse-column relaxation.
 function coverColumns(N,columns,wildcardBudget,opts={}) {
@@ -89,6 +91,9 @@ function coverColumns(N,columns,wildcardBudget,opts={}) {
   return {feasible,nodes,cuts,injective,individual};
 }
 
+export {coverColumns};
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const tokens=readFileSync(0,"utf8").trim().split(/\s+/);
 let at=0;
 function next() {
@@ -139,3 +144,5 @@ if(args.length===1 && args[0]==="--split-two"){
   result=coverColumns(rowCount,columns,wildcards,{rounds,smallcap:cap,pivot:"peak"});
 }
 process.stdout.write(JSON.stringify(result)+"\n");
+
+}
