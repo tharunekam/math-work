@@ -240,6 +240,53 @@ theorem pair_four_decimal (k a : Nat) (h : 4*a<10^(k+2)) :
 
 #print axioms pair_four_decimal
 
+private theorem offset22_arithmetic (p v : Nat) (h : p+1=5*v) :
+    v*10*10*10-22=200*p+178 := by omega
+
+private theorem offset4_arithmetic (p v : Nat) (h : p+1=5*v) :
+    v*10*10-4=20*p+16 := by omega
+
+include w0 step in
+/-- The coefficient 88 is attained at the index twenty-two before each power
+of ten of width at least three. -/
+theorem equality_at_minus22 (k : Nat) :
+    let n := 10^(k+3)-22
+    w n + w (n/2) = 88*9^(k+1) := by
+  dsimp only
+  obtain ⟨a,_,c⟩ := peak_weights w w0 step k
+  have pow : 10^(k+3) = (10 : Nat)^k*10*10*10 := by
+    rw [Nat.pow_succ, Nat.pow_succ, Nat.pow_succ]
+  have eq := offset22_arithmetic _ _ (peak_value k)
+  rw [pow, eq, show (200*peak k+178)/2=100*peak k+89 by omega,
+    show 200*peak k+178 = 10*(10*(2*peak k+1)+7)+8 by omega,
+    show 100*peak k+89 = 10*(10*peak k+8)+9 by omega]
+  rw [append_eq w step _ 8 (by decide) (Or.inr (by decide)),
+    append_eq w step _ 7 (by decide) (Or.inr (by decide)),
+    append_eq w step _ 9 (by decide) (Or.inr (by decide)),
+    append_eq w step _ 8 (by decide) (Or.inr (by decide)), c, a, Nat.pow_succ]
+  omega
+
+include w0 step in
+/-- The coefficient 86 is attained immediately before the excluded record
+endpoint, at the multiple of four 10^(k+2)−4. -/
+theorem equality_at_minus4 (k : Nat) :
+    let n := 10^(k+2)-4
+    w n + w (n/2) = 86*9^k := by
+  dsimp only
+  obtain ⟨a,_,c⟩ := peak_weights w w0 step k
+  have pow : 10^(k+2) = (10 : Nat)^k*10*10 := by
+    rw [Nat.pow_succ, Nat.pow_succ]
+  have eq := offset4_arithmetic _ _ (peak_value k)
+  rw [pow, eq, show (20*peak k+16)/2=10*peak k+8 by omega,
+    show 20*peak k+16 = 10*(2*peak k+1)+6 by omega]
+  rw [append_eq w step _ 6 (by decide) (Or.inr (by decide)),
+    append_eq w step _ 8 (by decide) (Or.inr (by decide)), c, a]
+  omega
+
+#print axioms equality_at_minus22
+#print axioms equality_at_minus4
+
+
 
 
 end DominantPair
