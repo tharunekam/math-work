@@ -30,7 +30,7 @@ function project(g,{K,flags,positive,hosts,extra,classFlags=false,only=null}) {
  }
  const states=new Uint8Array(V);if(classFlags){for(let i=0;i<V;i++)if(flags[i])states[root(i)]|=flags[i];}else{for(let i=0;i<V;i++)if(flags[i])states[root(K[i])]|=flags[i];}
  const bad=states.indexOf(3);if(bad!==-1)return{failure:'status',class:bad};const phys=new Uint8Array(V),labels=new Uint32Array(V);for(let i=0;i<V;i++){const c=root(K[i]);labels[i]=c;if((i/N|0)!==2)phys[i]=states[c];}return {K:labels,flags:phys,pencils:observed.size};}
-const [geom,prepared,kString,recordPath,flagPath]=process.argv.slice(2),k=Number(kString);
+const [geom,prepared,kString,recordPath,flagPath,groupsPath]=process.argv.slice(2),k=Number(kString);
 if(!flagPath||![1857,1861].includes(k))throw Error('Usage: node saturate-primary-native.mjs GEOMETRY45 PREPARED PRIMARY_TEMPLATE RECEIPT FLAGS_OUT');
 const input=readFileSync(geom),groupFile=readFileSync(join(prepared,'classes-'+k+'.bin')),flags=readFileSync(join(prepared,'flags-'+k+'.bin'));
 const expectedGroups={1857:'04e4d157454b681a33b3f459e0d7e6a76da3b72e008f75b0f9b9257a86fc7075',1861:'644c029b43900b3a9696866f2eb6fee0221c4fc3f1fc4deef1ec1bc083abef9f'};
@@ -49,4 +49,4 @@ for(const [i,expected]of history.entries()){
  const stable=current.every((x,j)=>x===last[j]);if(stable!==(i===history.length-1))throw Error('incorrect fixed point');
  last=current;
 }
-writeFileSync(flagPath,state.flags);console.log(JSON.stringify({primary:k,fixedPoint:last,rounds:history.length}));
+writeFileSync(flagPath,state.flags);if(groupsPath)writeFileSync(groupsPath,new Uint8Array(state.K.buffer));console.log(JSON.stringify({primary:k,fixedPoint:last,rounds:history.length}));
