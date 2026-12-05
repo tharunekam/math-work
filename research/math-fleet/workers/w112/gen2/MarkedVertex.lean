@@ -147,16 +147,19 @@ theorem marked_shadow {m n : ℕ} {Y : Family m} {q : Face m} {v : Fin m}
       exact fun h => out (complex.2 _ h _ ⟨v,vq⟩ (Finset.subset_insert _ _))
   exact count ▸ Finset.card_le_card sub
 
-/-- The registered extension follows when any one original vertex belongs
-to at most two missing n-element faces. -/
-theorem registered_at_two_missing {m n : ℕ} {X : Family m} (v : Fin m) (hn : 0<n)
+/-- A lower bound at the marked vertex implies the registered extension when the previous-layer shadow exceeds the allowed input defect. -/
+theorem registered_of_marked_cutoff {m n B : ℕ} {X : Family m} (v : Fin m) (hn : 0<n)
     (hX : IsComplex X) (hd : HasDim X n) (vertices : ∀ j : Fin m,{j}∈X)
-    (ha : Acyclic X) (few : (missingLink X n v).card≤2) :
+    (ha : Acyclic X) (few : (missingLink X n v).card≤B)
+    (range : m≤n+3 ∨ B≤m-n)
+    (obstruction : ∀ Y : Family m,2≤n → Acyclic Y → (∀ r : Face m,r.card=n-1 → r∈Y) →
+      Stopping (missing Y n) → (missing Y n).Nonempty → B<(missingLink Y n v).card) :
     ∃ Y : Family m,X⊆Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
       ∀ s : Face m,s.card=n → s∈Y := by
   classical
   by_cases small : m≤n+3
   · exact small_codimension_extension small hn hX hd ha
+  have local_bound := range.resolve_left small
   by_cases one : n=1
   · subst n
     exact dimension_one X hX hd vertices ha
@@ -197,10 +200,22 @@ theorem registered_at_two_missing {m n : ℕ} {X : Family m} (v : Fin m) (hn : 0
   have last : Stopping (missing Y n) := by
     have stop := missing_stops (d:=n-1) hY dy ay (by omega) maximal
     rwa [show n-1+1=n by omega] at stop
-  have size := three_at_vertex v (by omega : 2≤n) ay lower last nonempty
+  have size := obstruction Y (by omega) ay lower last nonempty
   omega
 
+/-- The registered extension follows when any one original vertex belongs
+to at most two missing n-element faces. -/
+theorem registered_at_two_missing {m n : ℕ} {X : Family m} (v : Fin m) (hn : 0<n)
+    (hX : IsComplex X) (hd : HasDim X n) (vertices : ∀ j : Fin m,{j}∈X)
+    (ha : Acyclic X) (few : (missingLink X n v).card≤2) :
+    ∃ Y : Family m,X⊆Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ s : Face m,s.card=n → s∈Y := by
+  apply registered_of_marked_cutoff v hn hX hd vertices ha few (by omega)
+  intro _ hp ac lower stop occ
+  exact three_at_vertex v hp ac lower stop occ
+
 #print axioms W112.MarkedVertex.marked_shadow
+#print axioms W112.MarkedVertex.registered_of_marked_cutoff
 #print axioms W112.MarkedVertex.registered_at_two_missing
 
 end W112.MarkedVertex

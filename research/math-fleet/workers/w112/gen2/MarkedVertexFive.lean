@@ -124,6 +124,18 @@ theorem five_at_vertex {m p : ℕ} {X : Family m} (v : Fin m) (hp : 2≤p)
   have last := Finset.card_le_card inc
   omega
 
+/-- An original vertex with at most four missing n-element faces certifies
+the registered full-layer extension in every dimension and codimension. -/
+theorem registered_at_four_missing {m n : ℕ} {X : Family m} (v : Fin m) (hn : 0<n)
+    (hX : IsComplex X) (hd : HasDim X n) (vertices : ∀ j : Fin m,{j}∈X)
+    (ha : Acyclic X) (few : (missingLink X n v).card≤4) :
+    ∃ Y : Family m,X⊆Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ s : Face m,s.card=n → s∈Y := by
+  apply registered_of_marked_cutoff v hn hX hd vertices ha few (by omega)
+  intro _ hp ac lower stop occ
+  exact five_at_vertex v hp ac lower stop occ
+
 #print axioms W112.MarkedVertexFive.five_at_vertex
+#print axioms W112.MarkedVertexFive.registered_at_four_missing
 
 end W112.MarkedVertexFive
