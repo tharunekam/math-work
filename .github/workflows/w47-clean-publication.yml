@@ -1,0 +1,157 @@
+name: W47 official clean publication checks
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - '.github/workflows/w47-clean-publication.yml'
+      - 'research/math-fleet/workers/w47/publication/w132-w22-check.json'
+      - 'research/math-fleet/workers/w47/publication/w132-w22-ready.bundle'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    name: Official checker for ${{ matrix.worker }}
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: [w132, w22]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 185
+    env:
+      BUNDLE: research/math-fleet/workers/w47/publication/w132-w22-ready.bundle
+      SPEC: research/math-fleet/workers/w47/publication/w132-w22-check.json
+      WORKER: ${{ matrix.worker }}
+      CANONICAL: e29f40168e7fea65f40cefbd0d75e7d03fef7f55
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      ELAN_HOME: ${{ github.workspace }}/runtime/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      OMA_CHECK_GIT_SOURCE: '1'
+    steps:
+      - name: Fetch the W47 clean Git bundle
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/publication/w132-w22-ready.bundle
+            /research/math-fleet/workers/w47/publication/w132-w22-check.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Fetch the exact upstream base, checker and catalog
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          fetch-depth: 1
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.*
+            /reductions/Erdos128.*
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H4.lean
+            /proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean
+            /proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean
+      - name: Verify the bundle, complete diff, prerequisites and submitted bytes
+        shell: bash
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          bundle="$GITHUB_WORKSPACE/evidence/$BUNDLE"
+          spec="$GITHUB_WORKSPACE/evidence/$SPEC"
+          jq -e --arg base "$CANONICAL" '.base == $base' "$spec"
+          printf '%s  %s\n' "$(jq -r .bundle_sha256 "$spec")" "$bundle" | sha256sum -c -
+          git bundle verify "$bundle" 2>&1 | tee ../results/bundle-verify.log
+          jq -e --arg w "$WORKER" '.workers[$w]' "$spec" > ../results/worker.json
+          head=$(jq -r .head ../results/worker.json)
+          ref="refs/heads/$WORKER-isolated"
+          test "$(git bundle list-heads "$bundle" "$ref")" = "$head $ref"
+          git fetch --no-tags "$bundle" "$ref"
+          test "$(git rev-parse FETCH_HEAD)" = "$head"
+          git checkout --detach "$head"
+          test "$(git show -s --format=%P HEAD)" = "$CANONICAL"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$(jq -r .tree ../results/worker.json)"
+          test "$(git rev-parse HEAD:proofs)" = "$(jq -r .proof_tree ../results/worker.json)"
+          test "$(git rev-parse HEAD:reductions)" = "$(jq -r .reductions_tree ../results/worker.json)"
+          test "$(git rev-parse HEAD:tools)" = "$(git rev-parse "$CANONICAL:tools")"
+          test "$(git rev-parse HEAD:data)" = "$(git rev-parse "$CANONICAL:data")"
+          test "$(jq -r '.meta.upstreamCommit' data/catalog.json)" = "$FORMAL"
+          prerequisite=$(jq -r .prerequisite.path ../results/worker.json)
+          test "$(git rev-parse "$CANONICAL:$prerequisite")" = "$(jq -r .prerequisite.blob ../results/worker.json)"
+          jq -r '.files[] | ["A",.path] | @tsv' ../results/worker.json | LC_ALL=C sort > ../results/expected-diff.tsv
+          git diff --name-status "$CANONICAL" HEAD | LC_ALL=C sort > ../results/actual-diff.tsv
+          diff -u ../results/expected-diff.tsv ../results/actual-diff.tsv
+          jq -r '.files[] | [.path,.blob] | @tsv' ../results/worker.json > ../results/targets.tsv
+          while IFS=$'\t' read -r path blob; do
+            test "$(git rev-parse "HEAD:$path")" = "$blob"
+            test "$(git hash-object "$path")" = "$blob"
+            sha256sum "$path" >> ../results/source-sha256.txt
+            python3 -I tools/lint.py "$path" data/catalog.json >> ../results/lints.jsonl
+          done < ../results/targets.tsv
+          git rev-parse HEAD HEAD^ 'HEAD^{tree}' > ../results/git-inputs.txt
+      - name: Fetch the catalog's Formal Conjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned runtime and obtain the Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee results/bootstrap.stdout) 2> >(tee results/bootstrap.stderr >&2)
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd formal
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          lean --version | tee ../results/lean-version.txt
+          sha256sum "$(elan which lean)" > ../results/lean-executable.sha256
+          cp lean-toolchain lake-manifest.json ../results/
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/package-pins.tsv
+          while read -r name rev; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < ../results/package-pins.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Run the official kernel and axiom audit for every registered file
+        shell: bash
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          while IFS=$'\t' read -r path blob; do
+            part=$(basename "$path" .lean)
+            verdict="$GITHUB_WORKSPACE/results/$part-verdict.json"
+            printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%s bash tools/check.sh %s %s\n' "$OMA_FC" "$path" "$verdict" | tee -a ../results/commands.txt
+            status=0
+            bash tools/check.sh "$path" "$verdict" > "../results/$part-check.log" 2>&1 || status=$?
+            cat "../results/$part-check.log"
+            printf '%s\t%s\n' "$path" "$status" >> ../results/exits.tsv
+            test "$status" = 0
+            jq -e --arg p "$path" '.file == $p and .verdict == "accepted"' "$verdict"
+            test "$(git hash-object "$path")" = "$blob"
+            cat "$verdict" >> "$GITHUB_STEP_SUMMARY"
+          done < ../results/targets.tsv
+      - name: Preserve official checker receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-clean-${{ matrix.worker }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
