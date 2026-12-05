@@ -1,0 +1,65 @@
+name: Record W111 Goto proof checkpoint
+on:
+  push:
+    branches: ["research/math-fleet/w111"]
+    paths: [".github/workflows/w111-register.yml"]
+permissions:
+  contents: write
+jobs:
+  claim:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: agent-operations
+          sparse-checkout: research/agent-operations
+      - name: Register the exact existing worker checkpoint with a fast-forward update
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch -q --no-tags --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            git switch -q --detach origin/agent-operations
+            python3 -I - <<'PY'
+          import datetime as dt, json, pathlib, subprocess
+          ctl = pathlib.Path("research/agent-operations/CONTROL.json")
+          state = json.loads(ctl.read_bytes())
+          legacy = json.loads(subprocess.check_output(["git","show","origin/math-fleet-control:research/math-fleet/CONTROL.json"]))
+          target = "Erdos1052.erdos_1052.R48.H1"
+          run = "w111-goto-unitary-bound-20261205"
+          key = "lefttosolve:" + target
+          assert state["schema_version"] == 1
+          assert target not in legacy["targets"], "An exact legacy claim appeared; stop to reconcile"
+          now = dt.datetime.now(dt.timezone.utc)
+          stamp = lambda d: d.isoformat().replace("+00:00","Z")
+          tasks = state["tasks"]
+          old = tasks.get(key)
+          if old is not None:
+              assert old["run_id"] == run and old["phase"] == "work", "Another run or stage owns the target"
+              assert old["checkpoint"] == {"commit":"2a33636119e49099c10442aa5678e9acd95d423a","path":"research/math-fleet/workers/w111/Erdos1052.erdos_1052.R48.H1.lean"}
+              print("Checkpoint already recorded")
+          else:
+              assert not any(v.get("run_id") == run and v.get("expires_at") and v["expires_at"] > stamp(now) for v in tasks.values())
+              assert "lefttosolve:Erdos1052.erdos_1052" in tasks
+              tasks[key] = {
+                  "branch": "research/math-fleet/w111",
+                  "checkpoint": {"commit":"2a33636119e49099c10442aa5678e9acd95d423a","path":"research/math-fleet/workers/w111/Erdos1052.erdos_1052.R48.H1.lean"},
+                  "expires_at": stamp(now + dt.timedelta(minutes=90)),
+                  "generation": 1, "opened_at": "2026-12-05T05:56:37Z", "phase": "work", "run_id": run,
+                  "scope": "Exact R48.H1 Goto bound for positive unitary perfect numbers. W36 owns the root conjecture.",
+                  "reason": "Record the existing independently claimed step of the older Erdős 1052 problem. W111's atomic worker claim and subsequent proof checkpoint preserve its exact scope. The full upstream checker is running."
+              }
+              state["revision"] += 1
+              ctl.write_text(json.dumps(state,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
+          PY
+            git diff --quiet && exit 0
+            git add research/agent-operations/CONTROL.json
+            git commit -qm "Register W111's exact R48.H1 Goto proof checkpoint"
+            if git push origin HEAD:refs/heads/agent-operations; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
