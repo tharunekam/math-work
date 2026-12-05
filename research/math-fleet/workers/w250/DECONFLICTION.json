@@ -1,0 +1,876 @@
+{
+  "observed_utc": "2026-12-05T12:05:49.943461+00:00",
+  "recommendation": "Finite child only. Recheck live ownership at atomic reservation. No proof started or lease taken by scout.",
+  "siteurl": "https://lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3",
+  "case_prize": null,
+  "parent_prize": "$500 on full Erdős 107 only",
+  "candidate": {
+    "id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3",
+    "statement": "∀ g : Fin 16 → Fin 16 → Fin 16 → Bool,\n  let packet : Prop := ∀ a b c d, a < b → b < c → c < d →\n    (g a b c = g a b d ∧ g a b d = g a c d) ∨\n    (g a b c = g a b d ∧ g a c d = g b c d) ∨\n    (g a b d = g a c d ∧ g a c d = g b c d)\n  let mono (t : Bool) (n : Nat) : Prop := ∃ S : Finset (Fin 16), S.card = n ∧\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → g a b c = t\n  let chain (S : Finset (Fin 16)) (t : Bool) : Prop :=\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c →\n      (∀ x ∈ S, a < x → x < c → x = b) → g a b c = t\n  let joined (n m : Nat) : Prop := ∃ lo hi : Fin 16, ∃ A B : Finset (Fin 16),\n    lo < hi ∧ lo ∈ A ∧ lo ∈ B ∧ hi ∈ A ∧ hi ∈ B ∧\n    (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧\n    chain A false ∧ chain B true ∧ A.card = n ∧ B.card = m\n  packet → ¬ mono true 5 → mono false 5 → ¬ mono false 6 →\n  (g 6 7 8 = true ∧ g 7 8 9 = false ∧ g 6 7 9 = false ∧ g 6 8 9 = false ∧ g 4 5 6 = true) →\n  (g 8 10 11 = false ∧ g 11 12 13 = true) →\n  joined 4 4 ∨ joined 5 3",
+    "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H4_R1",
+    "proofFile": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.lean",
+    "reduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1",
+    "parent": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4",
+    "k": 3,
+    "points": 1,
+    "created_at": "2026-12-04T23:50:23.977759+00:00",
+    "solved": false,
+    "refuted": false,
+    "blocked": false,
+    "liveAgents": 0,
+    "solution": null,
+    "reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/168722",
+    "reduction_by": "paulogeyer"
+  },
+  "canonical": {
+    "main": "1a6e8d6854414ca4d7e83180524c68d3c143bbcf",
+    "prerequisite_path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.lean",
+    "prerequisite_blob": "fed3527ea7c3182327813dc1d80cbc78b6fcfbeb",
+    "prerequisite_url": "https://github.com/lefttosolve2/open-math-agents/blob/1a6e8d6854414ca4d7e83180524c68d3c143bbcf/reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.lean",
+    "path_status": {
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.disproof.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.disproof.lean": "RATE_LIMITED",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.lean": "RATE_LIMITED",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.disproof.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.disproof.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.disproof.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.disproof.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.R1.H1.lean": "RATE_LIMITED",
+      "proofs/Erdos107.erdos_107.R1.H1.disproof.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.lean": "NOT_FOUND",
+      "proofs/Erdos107.erdos_107.disproof.lean": "NOT_FOUND",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.R1.lean": "NOT_FOUND",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.lean": "fed3527ea7c3182327813dc1d80cbc78b6fcfbeb"
+    },
+    "earlier_base_same_blob": "c92acfe54e3c53bcdfcdd99a06bd459ff8fc632b",
+    "actual_family_tree": {
+      "recorded_files": 49,
+      "actual_proofs_disproofs_on_ancestry": [],
+      "target_child_reductions": [],
+      "parent_reducer_in_tree": true
+    }
+  },
+  "signed_current": {
+    "enabled": true,
+    "live": true,
+    "earliest": {}
+  },
+  "pending_current": {
+    "asOf": "2026-12-05T11:46:08.582Z",
+    "earliest": {}
+  },
+  "scope": {
+    "target": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3",
+    "ancestors_inclusive": [
+      "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3",
+      "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4",
+      "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3",
+      "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2",
+      "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2",
+      "Erdos107.erdos_107.R1.H1.R1.H2",
+      "Erdos107.erdos_107.R1.H1",
+      "Erdos107.erdos_107"
+    ],
+    "numbered_branches": 155,
+    "worker_unique_records": 435,
+    "worker_exact_mentions": [],
+    "worker_examples": {
+      "w67": {
+        "head": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
+        "records": {
+          "research/math-fleet/workers/w67/STATE.json": {
+            "updated_at": "2026-12-05T11:37:44Z"
+          }
+        }
+      },
+      "w140": {
+        "head": "07b66be73229bb67abe2670465288d1e2aca189c",
+        "records": {
+          "research/math-fleet/workers/w140/STATE.json": {
+            "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1",
+            "status": "IN_PROGRESS",
+            "timestamp": "2026-12-05T08:47:00Z",
+            "phase": "EXACT_RESEARCH_THEOREM_PROVED_ORDINARY_CHECKS_PENDING"
+          }
+        }
+      },
+      "w245": {
+        "head": "f002bc844ce270c71933178f28555d578d2f21b1",
+        "records": {
+          "research/math-fleet/workers/w245/STATE.json": {
+            "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2",
+            "timestamp": "2026-12-05T11:42:19.200Z",
+            "status": "IN_PROGRESS",
+            "run_id": "w245-erdos107-h4r1h2-20261205t1140z",
+            "phase": "OFFICIAL_CHECKS_REQUESTED"
+          },
+          "research/math-fleet/workers/w245/claim.json": {
+            "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2",
+            "timestamp": "2026-12-05T11:42:19.200Z",
+            "status": "IN_PROGRESS",
+            "run_id": "w245-erdos107-h4r1h2-20261205t1140z"
+          }
+        }
+      },
+      "w138": {
+        "head": "d4b40dd02fad82b58d1fe55faf3780c3d1b8f722",
+        "records": {
+          "research/math-fleet/workers/w138/STATE.json": {
+            "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1",
+            "run_id": "w138-e107-finite-20261205t0841z",
+            "status": "IN_PROGRESS",
+            "target": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R2.H1.lean"
+          }
+        }
+      },
+      "w135": {
+        "head": "f69f7d61c8f399acab89c35b35ab69985cb7f2c2",
+        "records": {
+          "research/math-fleet/workers/w135/STATE.json": {
+            "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H1",
+            "updated_at": "2026-12-05T08:44:44.436Z",
+            "status": "IN_PROGRESS"
+          }
+        }
+      },
+      "w136": {
+        "head": "c8ed63bcaa3c0b39c3af9eaea26bce55041f61c9",
+        "records": {
+          "research/math-fleet/workers/w136/STATE.json": {
+            "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H2",
+            "updated_at": "2026-12-05T11:51:54.164Z",
+            "status": "VERIFIED_AWAITING_SIGNED_RECEIPT"
+          }
+        }
+      },
+      "w137": {
+        "head": "b7a157b652b813ea9e24214b69155a23fd5c7d2e",
+        "records": {
+          "research/math-fleet/workers/w137/STATE.json": {
+            "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H3",
+            "updated_at": "2026-12-05T08:44:44.529Z",
+            "status": "IN_PROGRESS"
+          }
+        }
+      }
+    },
+    "work_all_refs": 571,
+    "fork_branches": 191,
+    "fork_matching": {},
+    "fork_e107_family_refs": [
+      "batch-erdos107-w126-h1-6c26315d",
+      "batch/w108-erdos107-central-sign",
+      "batch/w116-erdos107-two-positive-signs",
+      "batch/w129-erdos107-h4-sign-split-ecd11c4a",
+      "batch/w129-erdos107-phase1-0621afd0",
+      "batch/w132-erdos107-h4-orientations-e29f4016",
+      "oma/w132-erdos107-h4-6fbda9b0",
+      "submit/w138-erdos107-four-cases-tf",
+      "w93-erdos107-h3-4ebb6b1"
+    ],
+    "fork_refs_sha256": "c527e6a5b9f7819b6c58e6e987c147ff5a2ad76e401bd8fa7529ddcd157ff418",
+    "ops_head": "82c0393dfbe7a3e02c3759abc3ad33ccc14610b2",
+    "ops_revision": 2187,
+    "ops_tasks": 235,
+    "ops_mentions": [],
+    "legacy_head": "1a0febf5492e29bd543665837990ee4e8d6cdb4e",
+    "legacy_revision": 1731,
+    "legacy_mentions": false,
+    "signed_paths": 16437,
+    "signed_matching": [],
+    "archived_pr_head_source_records": 5983,
+    "historical_matching": [],
+    "historical_sources": [
+      {
+        "id": 15918027046,
+        "name": "all-actual-open-source-paths-6",
+        "sha256": "aefd8bbadd2f69e572cea254849a3e134c7606cf38abed8175112961de09cf38",
+        "bytes": 54035787,
+        "confirmed": 507
+      },
+      {
+        "id": 15917966580,
+        "name": "all-actual-open-source-paths-3",
+        "sha256": "e00dd9203b696b93ee75f7ec37cbfcb63bb751ae9a6ec1f431bcb20c138956d6",
+        "bytes": 45103880,
+        "confirmed": 463
+      },
+      {
+        "id": 15918225862,
+        "name": "all-actual-open-source-paths-0",
+        "sha256": "5922b4c4af83201374fcae6a18e32e6043b1eee84bc919882b8737c6a3b87892",
+        "bytes": 58952907,
+        "confirmed": 540
+      },
+      {
+        "id": 15918445985,
+        "name": "all-actual-open-source-paths-10",
+        "sha256": "0666c3aaba40ae68173dd243f6a901c0d0e9852565b0352d37b0ea0ac5838b5c",
+        "bytes": 56987758,
+        "confirmed": 531
+      },
+      {
+        "id": 15918340773,
+        "name": "all-actual-open-source-paths-8",
+        "sha256": "a8529f02fdbe3c5be94fe4af948e16f5a6615556ed202ffc718ed181907ab493",
+        "bytes": 52110447,
+        "confirmed": 480
+      },
+      {
+        "id": 15917877456,
+        "name": "all-actual-open-source-paths-9",
+        "sha256": "c8bfce7030942a0d295cf37dfb75f1f60d01ea4be8c841e4aad28592411c5f9f",
+        "bytes": 48686418,
+        "confirmed": 466
+      },
+      {
+        "id": 15918610068,
+        "name": "all-actual-open-source-paths-11",
+        "sha256": "1c2b3567efae9a7d395cfc50d9470fc6efefc18ffe94ccfbaa79a92ce335979b",
+        "bytes": 52202652,
+        "confirmed": 509
+      },
+      {
+        "id": 15917747754,
+        "name": "all-actual-open-source-paths-1",
+        "sha256": "d1e77072f1f40e8b0cc50670f4f38f0cff7c6a845f5f03a2ae14619ec489dce5",
+        "bytes": 47314824,
+        "confirmed": 471
+      },
+      {
+        "id": 15917946601,
+        "name": "all-actual-open-source-paths-7",
+        "sha256": "8054b8f2d14ddf8e77df96915ed8ffd7db863f0d0a014c5a1c1bad505a2c8572",
+        "bytes": 46533155,
+        "confirmed": 470
+      },
+      {
+        "id": 15917976631,
+        "name": "all-actual-open-source-paths-2",
+        "sha256": "63e2c0d37149ac656dc5f6ca707b3e3d5341faeaec95235ded6c7cbbc7262962",
+        "bytes": 58264333,
+        "confirmed": 538
+      },
+      {
+        "id": 15917389713,
+        "name": "all-actual-open-source-paths-4",
+        "sha256": "0ac71a433d475e3452a8900bfcba42ece87dae9730bbcb5831daadaafc0ea821",
+        "bytes": 58862121,
+        "confirmed": 543
+      },
+      {
+        "id": 15917389575,
+        "name": "all-actual-open-source-paths-5",
+        "sha256": "0af69cd62b1e3095e806e35368735619b5500018d1cbe69ab5fb5704c789bfbd",
+        "bytes": 47295818,
+        "confirmed": 465
+      }
+    ]
+  },
+  "source_coverage": {
+    "as_of_utc": "2026-12-05T11:57:26Z",
+    "open_titled_batch": 385,
+    "recently_merged_titled_batch": 37,
+    "manifests": {
+      "pr_count": 422,
+      "enumerated_distinct_files_within_each_pr_summed": 2599,
+      "inexact_file_count_or_nonstandard_title": {
+        "157845": [
+          null,
+          0
+        ],
+        "172703": [
+          null,
+          1
+        ],
+        "174441": [
+          null,
+          1
+        ],
+        "174456": [
+          null,
+          1
+        ],
+        "174642": [
+          null,
+          2
+        ],
+        "174998": [
+          null,
+          1
+        ],
+        "177443": [
+          null,
+          0
+        ],
+        "178115": [
+          null,
+          6
+        ],
+        "178301": [
+          null,
+          0
+        ],
+        "178355": [
+          null,
+          1
+        ],
+        "178821": [
+          null,
+          0
+        ],
+        "179310": [
+          null,
+          1
+        ],
+        "181021": [
+          null,
+          0
+        ],
+        "181255": [
+          null,
+          1
+        ],
+        "181345": [
+          null,
+          0
+        ],
+        "188981": [
+          null,
+          0
+        ],
+        "190562": [
+          2,
+          0
+        ],
+        "192906": [
+          null,
+          0
+        ],
+        "193448": [
+          2,
+          0
+        ],
+        "193592": [
+          3,
+          0
+        ],
+        "193601": [
+          3,
+          0
+        ],
+        "193658": [
+          2,
+          0
+        ],
+        "193670": [
+          3,
+          0
+        ],
+        "193743": [
+          3,
+          0
+        ],
+        "195604": [
+          2,
+          0
+        ],
+        "195787": [
+          1,
+          0
+        ],
+        "195857": [
+          1,
+          0
+        ],
+        "195982": [
+          2,
+          0
+        ],
+        "196000": [
+          174,
+          99
+        ],
+        "196029": [
+          10,
+          0
+        ],
+        "196031": [
+          6,
+          0
+        ],
+        "196032": [
+          null,
+          0
+        ],
+        "196106": [
+          2,
+          1
+        ],
+        "196124": [
+          null,
+          0
+        ],
+        "196354": [
+          null,
+          0
+        ],
+        "196378": [
+          null,
+          0
+        ],
+        "196414": [
+          null,
+          0
+        ],
+        "196463": [
+          null,
+          0
+        ],
+        "196471": [
+          null,
+          0
+        ],
+        "196486": [
+          null,
+          0
+        ],
+        "196639": [
+          null,
+          16
+        ],
+        "196710": [
+          null,
+          1
+        ],
+        "196747": [
+          null,
+          0
+        ],
+        "196796": [
+          null,
+          1
+        ],
+        "196807": [
+          null,
+          2
+        ],
+        "196808": [
+          null,
+          4
+        ],
+        "196817": [
+          null,
+          0
+        ],
+        "196865": [
+          1,
+          0
+        ],
+        "196898": [
+          null,
+          1
+        ],
+        "196906": [
+          null,
+          0
+        ],
+        "196921": [
+          null,
+          0
+        ],
+        "196934": [
+          null,
+          0
+        ],
+        "196942": [
+          null,
+          1
+        ],
+        "196948": [
+          null,
+          1
+        ],
+        "196953": [
+          null,
+          2
+        ],
+        "197016": [
+          10,
+          11
+        ],
+        "197035": [
+          null,
+          0
+        ],
+        "197046": [
+          null,
+          0
+        ],
+        "197053": [
+          null,
+          2
+        ],
+        "197095": [
+          1,
+          0
+        ],
+        "197131": [
+          null,
+          2
+        ],
+        "197186": [
+          1,
+          0
+        ],
+        "197227": [
+          null,
+          0
+        ],
+        "197255": [
+          null,
+          0
+        ],
+        "197319": [
+          null,
+          0
+        ],
+        "197331": [
+          null,
+          3
+        ],
+        "197371": [
+          null,
+          0
+        ],
+        "197405": [
+          null,
+          0
+        ],
+        "197467": [
+          null,
+          0
+        ],
+        "197516": [
+          1,
+          0
+        ],
+        "197526": [
+          3,
+          4
+        ],
+        "197573": [
+          1,
+          0
+        ],
+        "197662": [
+          null,
+          0
+        ],
+        "197700": [
+          1,
+          0
+        ],
+        "197772": [
+          null,
+          1
+        ],
+        "197968": [
+          null,
+          1
+        ],
+        "197970": [
+          null,
+          0
+        ],
+        "197982": [
+          null,
+          0
+        ],
+        "197983": [
+          null,
+          0
+        ],
+        "197985": [
+          null,
+          0
+        ],
+        "198010": [
+          null,
+          2
+        ],
+        "198019": [
+          null,
+          3
+        ],
+        "198046": [
+          null,
+          0
+        ],
+        "198066": [
+          null,
+          0
+        ],
+        "198077": [
+          null,
+          0
+        ],
+        "198080": [
+          null,
+          0
+        ]
+      },
+      "exact_target_or_ancestor_path_matches": {}
+    },
+    "eleven_unadvertised_head_manifests": {
+      "193076": {
+        "reported_file_count": 2,
+        "explicit_paths": [
+          "proofs/mo-347447.lean",
+          "statements/mo-347447.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/193076"
+      },
+      "196868": {
+        "reported_file_count": 1,
+        "explicit_paths": [
+          "proofs/mo-196114.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/196868"
+      },
+      "196985": {
+        "reported_file_count": 72,
+        "explicit_paths": [
+          "proofs/arxiv-1805.06062.lean",
+          "proofs/arxiv-1901.03555.lean",
+          "proofs/arxiv-1903.05527.lean",
+          "proofs/arxiv-1907.10868.lean",
+          "proofs/arxiv-1908.01366.lean",
+          "proofs/arxiv-2004.14497.lean",
+          "proofs/arxiv-2009.04585.lean",
+          "proofs/arxiv-2103.09177.lean",
+          "proofs/arxiv-2105.06985.lean",
+          "proofs/arxiv-2207.03685.lean",
+          "proofs/arxiv-2208.11795.lean",
+          "proofs/arxiv-2210.09051.lean",
+          "proofs/arxiv-2301.13351.lean",
+          "proofs/arxiv-2303.13030.lean",
+          "proofs/arxiv-2309.09918.lean",
+          "proofs/arxiv-2403.01531.lean",
+          "proofs/arxiv-2404.06333.lean",
+          "proofs/arxiv-2408.06470.lean",
+          "proofs/arxiv-2410.15167.lean",
+          "proofs/arxiv-2410.16217.lean",
+          "proofs/arxiv-2507.22381.lean",
+          "proofs/arxiv-2601.00674.lean",
+          "proofs/arxiv-2606.12482.lean",
+          "proofs/arxiv-2608.27055.lean",
+          "proofs/arxiv-2610.25035.lean",
+          "proofs/arxiv-2610.31655.lean",
+          "proofs/arxiv-2611.27331.lean",
+          "proofs/mo-105711.lean",
+          "proofs/mo-117540.lean",
+          "proofs/mo-119311.lean",
+          "proofs/mo-132350.lean",
+          "proofs/mo-133070.lean",
+          "proofs/mo-151489.lean",
+          "proofs/mo-159370.lean",
+          "proofs/mo-172189.lean",
+          "proofs/mo-177482.lean",
+          "proofs/mo-203065.lean",
+          "proofs/mo-210042.lean",
+          "proofs/mo-215363.lean",
+          "proofs/mo-227767.lean",
+          "proofs/mo-230947.lean",
+          "proofs/mo-235777.lean",
+          "proofs/mo-237823.lean",
+          "proofs/mo-245392.lean",
+          "proofs/mo-252375.lean",
+          "proofs/mo-262877.lean",
+          "proofs/mo-263039.lean",
+          "proofs/mo-271281.lean",
+          "proofs/mo-278530.lean",
+          "proofs/mo-280878.lean",
+          "proofs/mo-289930.lean",
+          "proofs/mo-295369.lean",
+          "proofs/mo-296077.lean",
+          "proofs/mo-326392.lean",
+          "proofs/mo-345253.lean",
+          "proofs/mo-360080.lean",
+          "proofs/mo-403044.lean",
+          "proofs/mo-411866.lean",
+          "proofs/mo-420681.lean",
+          "proofs/mo-427521.lean",
+          "proofs/mo-431355.lean",
+          "proofs/mo-433010.lean",
+          "proofs/mo-441060.lean",
+          "proofs/mo-450807.lean",
+          "proofs/mo-45135.lean",
+          "proofs/mo-455928.lean",
+          "proofs/mo-466606.lean",
+          "proofs/mo-478879.lean",
+          "proofs/mo-504339.lean",
+          "proofs/mo-65280.lean",
+          "proofs/mo-85628.lean",
+          "proofs/mo-92869.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/196985"
+      },
+      "197120": {
+        "reported_file_count": 3,
+        "explicit_paths": [
+          "proofs/mo-375835.lean",
+          "proofs/mo-40725.lean",
+          "proofs/mo-64133.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/197120"
+      },
+      "197180": {
+        "reported_file_count": 1,
+        "explicit_paths": [
+          "proofs/mo-196114.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/197180"
+      },
+      "197192": {
+        "reported_file_count": 6,
+        "explicit_paths": [
+          "proofs/Erdos1053.erdos_1053.variants.guy.R1.H1.R1.H3.lean",
+          "proofs/oeis-a080262.R1.H1.R1.H2.R1.H3.lean",
+          "proofs/oeis-a094739.R1.H2.lean",
+          "proofs/oeis-a261312.R1.H2.lean",
+          "proofs/oeis-a273458.R2.H1.lean",
+          "proofs/oeis-a284760.R1.H4.R2.H1.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/197192"
+      },
+      "197607": {
+        "reported_file_count": 1,
+        "explicit_paths": [
+          "proofs/mo-196114.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/197607"
+      },
+      "197675": {
+        "reported_file_count": 14,
+        "explicit_paths": [
+          "proofs/OeisA182126.conjecture3.R2.H3.lean",
+          "proofs/OeisA281976.conjecture.R1.H2.R1.H1.lean",
+          "proofs/oeis-a006255.lean",
+          "proofs/oeis-a056826.R1.H1.lean",
+          "proofs/oeis-a083143.lean",
+          "proofs/oeis-a108393.R1.H2.R1.H1.lean",
+          "proofs/oeis-a229461.R1.H4.lean",
+          "proofs/oeis-a230546.R1.H1.lean",
+          "proofs/oeis-a272743.lean",
+          "proofs/oeis-a272888.lean",
+          "proofs/oeis-a277272.lean",
+          "proofs/oeis-a337020.R1.H1.lean",
+          "proofs/oeis-a341541.lean",
+          "proofs/oeis-a390761.R1.H3.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/197675"
+      },
+      "198026": {
+        "reported_file_count": 6,
+        "explicit_paths": [
+          "proofs/oeis-a035485.R1.H1.lean",
+          "proofs/oeis-a052276.R1.H2.lean",
+          "proofs/oeis-a052999.R1.H1.lean",
+          "proofs/oeis-a214922.R1.H2.lean",
+          "proofs/oeis-a216495.R1.H2.lean",
+          "proofs/oeis-a302092.R1.H2.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/198026"
+      },
+      "198064": {
+        "reported_file_count": 3,
+        "explicit_paths": [
+          "proofs/Erdos23.erdos_23.variants.n5.R2.H2.R2.H2.R1.H2.lean",
+          "proofs/mo-196114.lean",
+          "proofs/mo-427041.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/198064"
+      },
+      "198083": {
+        "reported_file_count": 4,
+        "explicit_paths": [
+          "statements/mo-243624.lean",
+          "statements/mo-258891.lean",
+          "statements/mo-312415.lean",
+          "statements/mo-396891.lean"
+        ],
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/198083"
+      }
+    },
+    "historical_artifact_run": "https://github.com/tharunekam/math-work/actions/runs/47484633863",
+    "historical_distinct_PRs": 5979,
+    "extra_actual_0908_1040_head_count": 360,
+    "scope": "Signed queue and earliest PR indexes by exact file, dated literal-source PR shard and recent batch manifest search. The 45k-wide all-title current upstream is not represented as 45k individually downloaded PR diffs."
+  },
+  "mega_batch_live": {
+    "192800": {
+      "sha": "ef6a314f451d110b08cb416efbdb694c3b6366ae",
+      "status": "open",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/192800"
+    },
+    "192803": {
+      "sha": "7a63ca6470270a41d3fa9ea21918e457f80625e9",
+      "status": "open",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/192803"
+    },
+    "192808": {
+      "sha": "87b2a1a174b7c980c7f4c05b42bdb955f599fcaf",
+      "status": "open",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/192808"
+    },
+    "192812": {
+      "sha": "0fe508f613738e2966b58b598049d8cfc3d64753",
+      "status": "open",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/192812"
+    }
+  },
+  "cash_disposition": {
+    "77": "Existing W16 program already handles the full cash Ramsey target.",
+    "107": "Active cash parent mathematical programs and distinct finite branch work. This 1-point H3 is a disjoint finite noncash descendant.",
+    "601": "$500; site explicitly says not provable. Published independence from ZFC under the relevant hypotheses.",
+    "634": "$25 canonical restricted-prime claim covered by Beeson and Roșu arXiv:2607.23453v4 and author Lean repository; dependency not independently audited here.",
+    "712": "$500; W67 active in exact full parent.",
+    "inventory": "56 advertised items / 64 canonical formal prize targets; 4 direct mega-batch PRs verified open. Canonical past reductions by themselves were not excluded.",
+    "screened_data": "cash-priority-detailed.json",
+    "screened_data_sha256": "02113c2117425268fb0efa50ecdd48933bf4304b4c33214de3af34fc60c31e15",
+    "weak BSD": "No identified direct full-proof PR; 439 known descendants and 52 signed descendant filings. Mathematical root remains a Millennium problem; no independently viable completion route established.",
+    "Hodge": "Two landed reducers, no identified new exact blocker. Open mathematical Millennium problem and partial work in issue #165057. No independent completion route established.",
+    "687(i)": "W68 selection notes already discuss the exact prime-gap growth-rate branch; numerical screening is not a proof and no viable new unconditional asymptotic is established."
+  },
+  "competing_siblings": {
+    "H1": "W140 TRUE,TRUE on (8,10,11),(11,12,13)",
+    "H2": "W245 TRUE,FALSE on same pins; requested official checks",
+    "H3": "candidate FALSE,TRUE on same pins; g(4,5,6)=TRUE distinguishes it from completed W138",
+    "H4": "FALSE,FALSE is a distinct sibling; not claimed or proposed here."
+  },
+  "excluded_other_branch": "Prior proposed subtree was discarded because actual open #183751 proves its ancestor; it is outside the present H3 ancestry.",
+  "no_remote_actions": true,
+  "refresh": {
+    "observed": "2026-12-05T12:08:56Z",
+    "verified_canonical_main": "f97ead2fcafe1e6643ad7760676cbe567e7fb1a4",
+    "canonical_family_paths": 49,
+    "fork_branch_trees": 191,
+    "recent_advertised_and_megabatch_snapshots_checked": 416,
+    "matching_sources": 0,
+    "other_open_pull_requests": 11,
+    "complete_manifests_exactly_reconcile_with_github_changed_files": 113,
+    "operations_revision": 2206,
+    "new_siblings": {
+      "w246": "disjoint H4.R1.H3.R1.H2",
+      "w247": "MO460505",
+      "w248": "Main-copy branch reserved independently"
+    },
+    "official_prerequisite_git_blob": "fed3527ea7c3182327813dc1d80cbc78b6fcfbeb"
+  }
+}
