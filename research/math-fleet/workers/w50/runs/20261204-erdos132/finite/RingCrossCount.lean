@@ -16,8 +16,7 @@ theorem unit_direction {n m : ℕ} [NeZero n] [NeZero m] {t : ℂ} (ht : ‖t‖
   have a := Complex.norm_eq_one_of_mem_rootsOfUnity p.1.property
   have b := Complex.norm_eq_one_of_mem_rootsOfUnity p.2.property
   have h : ‖direction t p‖=1 := by
-    change ‖t*(((p.1.val : ℂˣ) : ℂ)/((p.2.val : ℂˣ) : ℂ))‖=1
-    simp [norm_div,norm_mul,ht,a,b]
+    simp [direction,angle,Units.val_div_eq_div_val,norm_div,norm_mul,ht,a,b]
   have q := Complex.normSq_eq_norm_sq (direction t p)
   rw [h,Complex.normSq_apply] at q
   nlinarith only [q]

@@ -7,6 +7,11 @@ namespace Erdos132.RingChordSpectrum
 open Finset
 open scoped Classical
 
+private noncomputable def rootFintype (m : ℕ) [NeZero m] : Fintype (rootsOfUnity m ℂ) :=
+  Fintype.ofFinite _
+
+attribute [local instance] rootFintype
+
 /-- The nonidentity angular offsets of a complete regular polygon. -/
 noncomputable def offsets (m : ℕ) [NeZero m] : Finset (rootsOfUnity m ℂ) :=
   Finset.univ.erase 1

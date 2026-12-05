@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-ring-cross-count.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RingCrossCount.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RegularRingRotation.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RingPhase.lean
 permissions:
   contents: read
@@ -74,7 +75,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/RingPhase finite/RingCrossCount;; do
+          for module in finite/RingPhase finite/RingCrossCount finite/RegularRingRotation; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
