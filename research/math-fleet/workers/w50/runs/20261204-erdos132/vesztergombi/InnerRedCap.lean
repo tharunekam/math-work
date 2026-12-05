@@ -21,7 +21,7 @@ theorem two_red_cap {u s x y : ℝ}
   have capid : (x-u^2)^2+(y-u*s)^2 =
       x^2+y^2-2*u*(u*x+s*y)+u^2 := by
     linear_combination u^2*unit
-  have cap : (x-u^2)^2+(y-u*s)^2≤s^2 := by
+  have cap : (x-u^2)^2+(y-u*s)^2≤ s^2 := by
     nlinarith only [capid, disk, unit,
       mul_nonneg (show 0≤ -u by linarith) (sub_nonneg.mpr proj)]
   have pin : (1-u^2)^2+(u*s)^2=s^2 := by
