@@ -1,0 +1,63 @@
+name: Continue unresolved W02 terminals outside the frozen ledger at depths nine and twelve
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-historical-terminal-search.yml']
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    env:
+      SHARD: ${{ matrix.shard }}
+      MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/frontier/historical-cover
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - name: Resume source-verified cases and publish each new milestone
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline="$RUNNER_TEMP/baseline"
+          out="$RUNNER_TEMP/certificates"
+          mkdir -p "$baseline" "$out"
+          restore() {
+            base64 -d "$MATH_DIR/$1" > "$RUNNER_TEMP/previous.tgz"
+            echo "$2  $RUNNER_TEMP/previous.tgz" | sha256sum -c -
+            tar -xzf "$RUNNER_TEMP/previous.tgz" -C "$baseline"
+          }
+          restore depth-three-original-certificates.tgz.b64 0e535cbf310847a1bcf9cd47aadf855c4a9d6490c0b303ca487f7bfca087f0a7
+          restore depth-six-additional-certificates.tgz.b64 e3d60ae51a385e04358bb7e949e8c6e326e00ca8e930b4b92184249e3040cff8
+          cp "$baseline"/*.json.gz "$out"
+          if compgen -G "$MATH_DIR/terminal-certificates/*.json.gz" > /dev/null; then
+            cp "$MATH_DIR"/terminal-certificates/*.json.gz "$out"
+          fi
+          for DEPTH in 9 12; do
+            export DEPTH
+            if [[ -f "$out/shard-$SHARD.json" ]]; then mv "$out/shard-$SHARD.json" "$RUNNER_TEMP/previous-stage-$SHARD.json"; fi
+            python3 -u "$MATH_DIR/search_remaining.py" "$out" --shard "$SHARD" --depth "$DEPTH" > "$RUNNER_TEMP/search-$DEPTH.log" 2>&1 &
+            pid=$!
+            while kill -0 "$pid" 2>/dev/null; do
+              sleep 20
+              bash "$MATH_DIR/save_search.sh" "$out" "$baseline"
+            done
+            status=0
+            wait "$pid" || status=$?
+            cat "$RUNNER_TEMP/search-$DEPTH.log"
+            bash "$MATH_DIR/save_search.sh" "$out" "$baseline"
+            if [[ "$status" != 0 ]]; then exit "$status"; fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-historical-terminals-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/certificates/
+            ${{ runner.temp }}/search-*.log
+          retention-days: 30
