@@ -1,0 +1,44 @@
+name: W113 verify the enlarged 4-over-105 original N3 neighborhoods
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/transport/anchors/envelopes/expanded-request.json
+concurrency:
+  group: w113-expanded-n3-neighborhoods
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: worker
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/transport/Transport.lean
+          /research/math-fleet/workers/w113/transport/anchors/
+    - uses: ./worker/.github/actions/w113-modular-lean
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: w113-kernel-shared
+        path: common
+        run-id: 47496871673
+        github-token: ${{ github.token }}
+    - name: Restore the checked Vega13 bridge and its original pinned imports
+      run: tar --zstd -xf common/kernel-shared.tar.zst
+    - name: Check the real clipping theorem and all enlarged original-graph neighborhoods
+      run: python3 -S worker/research/math-fleet/workers/w113/transport/anchors/envelopes/check_enlarged.py
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: w113-n3-enlarged-${{ github.sha }}
+        path: envelope-verdict/
+        if-no-files-found: error
+        retention-days: 30
