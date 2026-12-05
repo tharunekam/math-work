@@ -1,28 +1,7 @@
 import ErdosFirstMomentNativeWidth
-import Mathlib.Algebra.BigOperators.Fin
+import RamseyWidthFinset
 
 namespace Erdos77Modular
-
-open Erdos77AdaptiveTwins (sumN)
-
-private theorem sum_agree (n : ℕ) (f g : ℕ→ℕ) (eq : ∀i,i<n → f i=g i) :
-    sumN n f=sumN n g := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [sumN,sumN,ih (fun i hi => eq i (by omega)),eq n (by omega)]
-
-private theorem fnSum_univ (n : ℕ) (f : Fin n→ℕ) : fnSum n f=∑i,f i := by
-  induction n with
-  | zero => simp [fnSum,sumN]
-  | succ n ih =>
-    rw [Fin.sum_univ_castSucc,←ih (fun i => f i.castSucc)]
-    unfold fnSum
-    rw [sumN]
-    congr 1
-    · apply sum_agree
-      intro i hi
-      simp [hi,Nat.lt_succ_of_lt hi]
-    · simp [Fin.last]
 
 private theorem tally {α : Type} (A : Finset α) (p : α→Bool) :
     (∑x∈A,if p x then (1:ℕ) else 0)=(A.filter (fun x => p x=true)).card := by
@@ -52,7 +31,7 @@ theorem present_singletons {n d : ℕ} (H : SimpleGraph (Fin n)) (width : n≤2^
   · intro s
     change fnSum n (fun i => if s ⟨i,()⟩ then 1 else 0) =
       (Finset.univ.filter (fun i : Fin n => s ⟨i,()⟩=true)).card
-    rw [fnSum_univ]
+    rw [fnSum_eq_univ]
     exact tally Finset.univ (fun i => s ⟨i,()⟩)
   · rintro ⟨i,u⟩ ⟨j,v⟩ ne
     cases u
