@@ -19,7 +19,7 @@ jobs:
         with:
           path: evidence
           fetch-depth: 2
-          ref: 9dcd55c65cdf4bf29c1cb92afd9910ee2e23b950
+          ref: 86e97afaa815bc502342499c8cc9bf9d2a58eb74
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w253
@@ -64,7 +64,7 @@ jobs:
           exec > >(tee results/setup.log) 2>&1
           trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
           for repo in evidence canonical formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
-          test "$(git -C evidence rev-parse HEAD)" = 9dcd55c65cdf4bf29c1cb92afd9910ee2e23b950
+          test "$(git -C evidence rev-parse HEAD)" = 86e97afaa815bc502342499c8cc9bf9d2a58eb74
           test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$(git -C formal rev-parse HEAD)"
           installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
@@ -91,12 +91,17 @@ jobs:
           cp "evidence/$worker/tight/$proof" "canonical/$proof"
           test "$(git -C evidence rev-parse "HEAD:$worker/tight/$proof")" = "$(git -C canonical hash-object "$proof")"
           (cd canonical && sha256sum "$proof") | tee results/proof.sha256
-          test "$(git -C canonical hash-object "$proof")" = 78a56feb2c02870c9223a71f01108dc8806850e1
+          test "$(git -C canonical hash-object "$proof")" = f74fe9fba8da160a36365e1f44cc776c4fba6350
           cd canonical
           status=0
           OMA_FC="$GITHUB_WORKSPACE/formal" bash tools/check.sh "$proof" "$GITHUB_WORKSPACE/results/verdict.json" > "$GITHUB_WORKSPACE/results/check.log" 2>&1 || status=$?
           cat "$GITHUB_WORKSPACE/results/check.log"
           cat "$GITHUB_WORKSPACE/results/verdict.json"
+          if [[ "$status" != 0 ]]; then
+            cd "$GITHUB_WORKSPACE/formal"
+            timeout 1500 lake env lean --json -DautoImplicit=false "$GITHUB_WORKSPACE/canonical/$proof" > "$GITHUB_WORKSPACE/results/full-diagnostics.jsonl" 2> "$GITHUB_WORKSPACE/results/full-diagnostics.stderr" || true
+            python -c 'import json,sys; items=(json.loads(row) for row in open(sys.argv[1]) if row.startswith("{")); [print("Lean line",m.get("pos"),m.get("severity"),m.get("data","")[:2400]) for m in items if m.get("severity")=="error"]' "$GITHUB_WORKSPACE/results/full-diagnostics.jsonl"
+          fi
           test "$status" = 0
           jq -e '.verdict == "accepted"' "$GITHUB_WORKSPACE/results/verdict.json"
       - name: Preserve source hashes, diagnostics and verdict
