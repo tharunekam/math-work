@@ -137,7 +137,7 @@ theorem six_linear (s c u v : Nat) :
     6*(c*rows (s+1) + (u+v)*offsetMass (s+1)) =
       3*c*((s+1)*(s+2)) + (u+v)*(s*(s+1)*(s+2)) := by
   rw [Nat.mul_add]
-  apply congrArg₂ Nat.add
+  congr 1
   · calc
       _ = (3*c)*(2*rows (s+1)) := by
         change (3*2)*(c*rows (s+1)) = _
