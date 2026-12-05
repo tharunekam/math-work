@@ -1,0 +1,80 @@
+{
+  "kind": "native-gmp-six-product-sidon-check",
+  "source_witness_sha256": "64f70b6bb4098bdf3a95280dc1d994b92ba0ee7f04168d90ff0b0ff86a118d93",
+  "gmp_version": "6.3.0",
+  "compiler": "g++ 14.2.0",
+  "platform": "x86_64 Linux",
+  "compile_command": "g++ -O2 -std=c++17 -Wall -Wextra -pedantic check.cpp -lgmpxx -lgmp -o check",
+  "process_limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_soft_s": 118,
+    "cpu_hard_s": 120,
+    "wall_timeout_s": 120,
+    "core_dump_bytes": 0
+  },
+  "tiny_exhaustive": {
+    "subsets": 4096,
+    "sidon_subsets": 463,
+    "digits_compared": 49152
+  },
+  "runs": {
+    "pilot": {
+      "command": "python3 run.py /path/to/D2-H11.json pilot",
+      "marks": 967,
+      "marks_stream_sha256": "81615d9600b924f4e3df06f8bdca4326f7c4f51b8a672435ac1e1fb1b438c540",
+      "block_width": 4194304,
+      "radix": 4096,
+      "products": 6,
+      "exit": 0,
+      "passed": true,
+      "first_duplicate": null,
+      "multiplicity": null,
+      "wall_s": 6.99631,
+      "user_cpu_s": 1.851273,
+      "sys_cpu_s": 0.198123,
+      "max_rss_kib": 94040
+    },
+    "full": {
+      "command": "python3 run.py /path/to/D2-H11.json full",
+      "marks": 2049,
+      "marks_stream_sha256": "9aa6787611f7ea068e32cd42309c3fe8533703903ff3320c5a78620586095581",
+      "block_width": 33554432,
+      "radix": 4096,
+      "products": 6,
+      "exit": 0,
+      "passed": true,
+      "first_duplicate": null,
+      "multiplicity": null,
+      "wall_s": 59.414101,
+      "user_cpu_s": 20.331363,
+      "sys_cpu_s": 3.240404,
+      "max_rss_kib": 641164
+    },
+    "corrupt": {
+      "command": "python3 run.py /path/to/D2-H11.json corrupt",
+      "marks": 2049,
+      "marks_stream_sha256": "37ceed7f618fa22a0fcf2a1d1b9da00b20fd6ba09f1591e88dbb27417c6cc526",
+      "block_width": 33554432,
+      "radix": 4096,
+      "products": 6,
+      "exit": 1,
+      "passed": false,
+      "first_duplicate": 1,
+      "multiplicity": 2,
+      "wall_s": 64.638216,
+      "user_cpu_s": 19.839797,
+      "sys_cpu_s": 2.331062,
+      "max_rss_kib": 641160
+    }
+  },
+  "sha256": {
+    "check.cpp": "bf4e28f96de08d71f8e6a012039213d01a6db804a92bd6b928fa6a7a805f21be",
+    "run.py": "50138ced61bb85ddb50e216cbb96251214d982df91bc7beab454fd7b3760466d",
+    "small_oracle.py": "3c61c0216022dca547b5919660cba0f6acc505199b6bd10eaa7f3aab40506421",
+    "PROOF.md": "0ae0f18e99199ab268c6b11f4e63c0d40325643107302b24a4983037740cab79",
+    "full.log": "56131c78f66116814e217a10025af5b48a26f4a6fe7120002f674e7a5f997454",
+    "pilot.log": "4567477118117141f1ee1b522a8d5d4abbf2d09d0131c78ab71d579e961dafe9",
+    "corrupt.log": "3da3c2ca09c7494410e04780aca5549cbfb815e9093a0dd74a7be409049aceaa",
+    "small.log": "daf7b2f2b71bdee7fdfcc7d420bf1acaa0b447e22720cb38b90869844661be49"
+  }
+}
