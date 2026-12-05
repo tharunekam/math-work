@@ -3,6 +3,7 @@ import base64, concurrent.futures as cf, datetime as dt, gzip, hashlib, json, os
 def iso():return dt.datetime.now(dt.timezone.utc).isoformat()
 def sha(v):return hashlib.sha256(v).hexdigest()
 roots=["Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1","Erdos1191.erdos_1191.parts.i","Erdos592.erdos_592"]
+roots.extend(["Erdos64.erdos_64","Erdos128.erdos_128","Erdos18.erdos_18b","Erdos18.erdos_18a","Erdos18.erdos_18c","Erdos470.erdos_470.parts.i","Erdos713.erdos_713.parts.i","Erdos710.erdos_710","Erdos687.erdos_687.parts.i","Erdos712.erdos_712"])
 pat=re.compile(b"(?:100644|100755|120000) ("+b"(?:"+b"|".join(re.escape(t.encode()) for t in roots)+rb")(?:\.[RH]\d+)*\.lean)\x00(.{20})",re.S)
 items=json.loads(pathlib.Path(__file__).with_name("missing-batch-source-heads.json").read_text())
 shard=int(os.environ["SHARD"]);M=12
