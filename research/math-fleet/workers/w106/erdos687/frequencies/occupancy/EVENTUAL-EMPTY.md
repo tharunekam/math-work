@@ -12,6 +12,8 @@ $$
 $$
 To see this, fix an old shift and any $j$ of its surviving sites. At a new prime $q$ they occupy $j$ distinct residue classes, since their offsets have diameter at most $h-1<q$. Exactly $q-j$ of the $q$ lifts preserve all of them. The Chinese remainder theorem makes the choices independent over the new primes. Sum over the $j$-subsets and average over old shifts. This argument includes $j=0$ and the empty set of primes.
 
+The [Lean proof for integer windows](LatePrimeMoments.lean) gives the one-prime identity at each old start and after summing over its whole period. It allows every natural moment order, including orders above the window width. Dividing the integer identity by the new period gives the normalized factor $1-j/q$ for $j\le h<q$.
+
 Consequently, for every bin $0\le \ell\le h$,
 $$
 \Pr(K^{(T)}=\ell)=\sum_{j=\ell}^{h}(-1)^{j-\ell}\binom j\ell M_j\rho_j(T).

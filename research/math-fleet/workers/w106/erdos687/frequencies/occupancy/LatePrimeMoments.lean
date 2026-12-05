@@ -2,6 +2,7 @@ module
 
 public import LatePrimeCRT
 public import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 
 @[expose] public section
 
