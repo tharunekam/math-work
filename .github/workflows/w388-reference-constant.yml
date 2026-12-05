@@ -1,0 +1,44 @@
+name: W388 directed arithmetic for the primorial covering upper exponent
+on:
+  push:
+    branches: [verification/w388-wheel-residue-gaps-20261205]
+    paths:
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper/certify_reference.py'
+      - '.github/workflows/w388-reference-constant.yml'
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper
+      - name: Certify the signed integral, invariant mass, and rational exponent
+        run: |
+          set -euo pipefail
+          mkdir receipt
+          git rev-parse HEAD > receipt/source-commit.txt
+          test "$(cat receipt/source-commit.txt)" = "$GITHUB_SHA"
+          cp research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper/{UpperSaving.md,certify_reference.py} receipt/
+          cd receipt
+          sha256sum UpperSaving.md certify_reference.py > inputs.sha256
+          python3 --version > python-version.txt
+          echo 'python3 certify_reference.py' > command.txt
+          rc=0
+          python3 certify_reference.py > stdout.json 2> stderr.txt || rc=$?
+          echo "$rc" > exit.txt
+          cat stdout.json
+          cat stderr.txt >&2
+          test "$rc" = 0
+          python3 -c 'import json; from pathlib import Path; r=json.loads(Path("stdout.json").read_text()); assert r["certified_log_exponent_gain"] == "1843/12500" and r["status"]=="verified rational endpoints" and not Path("stderr.txt").read_bytes()'
+          sha256sum stdout.json > stdout.sha256
+      - name: Archive exact arithmetic and reproducer
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w388-reference-constant-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
