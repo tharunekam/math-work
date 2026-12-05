@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T01:52:00Z",
+  "updated_at": "2026-12-05T02:54:11.159Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -186,8 +186,8 @@
   ],
   "remaining_gap": "The pair-sum coverage/direction restrictions have not been established for arbitrary planar configurations. The unrestricted geometric sparsity statement remains unproved.",
   "active_work": [
-    "Pursue unrestricted density-to-geometry extraction, controlled metric scale, and singular/degenerate limiting configurations; smooth-cubic step exception no longer needed at full-grid level.",
-    "Formalize/review the arbitrary-grid local closure, stress, and coarse-grid transfer while preserving exact root."
+    "Treat the two residual nodal normal forms; investigate unrestricted density-to-geometry and controlled scale.",
+    "Review/formalize the local chain; exact original root remains open."
   ],
   "prose_results": [
     {
@@ -306,6 +306,12 @@
       "result": "All elliptic steps in every smooth real cubic under the prior full-grid nondegeneracy assumptions admit fixed-metric local rigidity for m>=743207045785205, by selecting a good multiple outside the bounded finite witness-exception set and transferring the coarse local coincidence via homothety.",
       "status": "Ordinary mathematics conditional on earlier lemmas; independent review and Lean formalization pending.",
       "scope": "Restricted smooth-cubic full grids, no density extraction or uniform neighborhood."
+    },
+    {
+      "file": "singular-cubic-interior-parity.md",
+      "result": "Interior odd-isotropic-divisor radical independence extends large-grid fixed-metric local rigidity to singular integral cubics. Classifies failures of interior parity as two residual nodal families.",
+      "status": "Ordinary mathematics, review and formalization pending.",
+      "scope": "Restricted nondegenerate group-law grids; no density/scale bridge."
     }
   ],
   "hosted_verification": {
@@ -337,8 +343,8 @@
     "archive_independently_unpacked": false,
     "artifact_id": 15860395221
   },
-  "local_runtime_note": "Unchanged original planner run 47463714051 succeeded and fenced generation 11 acquired/read back by CAS; local Lean and Brave unavailable. Exact integer threshold checked in Python. No new Lean source or official target check.",
-  "next_research_note": "smooth-cubic-all-steps-by-dilation.md",
+  "local_runtime_note": "Unchanged planner run 47469944461 succeeded; fenced generation 12 acquired and read back. Local Lean and browser unavailable; no new Lean source or official target check.",
+  "next_research_note": "singular-cubic-interior-parity.md",
   "site_coordination": "site-prior-work-update-1210502.json",
   "metric_exceptional_locus": {
     "note": "grid-metric-exceptional-locus.md",
@@ -425,5 +431,13 @@
     "maximum_dilation": 11368861,
     "status": "ordinary mathematical deduction, independent review pending",
     "scope": "No parameter or step exceptions in full smooth-cubic grid local conclusion; nondegeneracy and size required; no unrestricted claim."
+  },
+  "singular_cubic_interior_parity": {
+    "note": "singular-cubic-interior-parity.md",
+    "minimum_m": 65372165,
+    "polynomial_degree": 2179072,
+    "fiber_pole_bound": 65372160,
+    "status": "Ordinary mathematical deduction from prior local lemmas; independent review and formalization pending.",
+    "scope": "All nondegenerate singular geometrically integral cubic group-law grids with nonempty interior odd divisor; two residual nodal normal forms classified; no unrestricted claim."
   }
 }
