@@ -1,0 +1,100 @@
+name: W110 Vega13 clean submission replay
+on:
+  push:
+    branches: [research/math-fleet/w110]
+    paths:
+      - .github/workflows/w110-vega13-replay.yml
+      - research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/ci/**
+permissions:
+  contents: read
+concurrency:
+  group: w110-vega13-replay
+  cancel-in-progress: false
+jobs:
+  check:
+    name: Official checker (${{ matrix.part }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        part: [parent, '1', '2', '3', '4']
+    env:
+      EVIDENCE_PATH: research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2
+      PART: ${{ matrix.part }}
+    steps:
+      - name: Get the frozen sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/ci/
+            /research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/search-checkpoints/four-stratum-linted-*.tar.xz
+      - name: Get the unmodified upstream checker and prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cf897bde0934deb069a1b2205766a03c07f71a5c
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos128.erdos_128.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+      - name: Get the exact Formal Conjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify input and install checked Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$EVIDENCE_PATH/ci/prepare_inputs.py" evidence checker results "$PART"
+          url=$(python3 -c "import json; print(json.load(open('results/input.json'))['toolchain_url'])")
+          checksum=$(python3 -c "import json; print(json.load(open('results/input.json'))['toolchain_sha256'])")
+          curl --fail --location --retry 3 "$url" --output "$RUNNER_TEMP/lean.tar.zst"
+          echo "$checksum  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore official Mathlib artifacts for the pinned revision
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run original lint and Lean checker
+        working-directory: checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          target=$(cat ../results/target.txt)
+          test "$(git rev-parse HEAD)" = cf897bde0934deb069a1b2205766a03c07f71a5c
+          { git rev-parse HEAD; git -C "$OMA_FC" rev-parse HEAD; lean --version; sha256sum "$target" tools/check.sh tools/lint.py; } > ../results/versions.txt
+          python3 -I tools/lint.py "$target" data/catalog.json | tee ../results/lint.json
+          printf '%s\n' "bash tools/check.sh $target $GITHUB_WORKSPACE/results/verdict.json" > ../results/command.txt
+          set +e
+          bash tools/check.sh "$target" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check.stdout 2> ../results/check.stderr
+          rc=$?
+          set -e
+          echo "$rc" > ../results/exit-code.txt
+          cat ../results/check.stdout ../results/check.stderr
+          exit "$rc"
+      - name: Retain exact checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w110-vega13-${{ matrix.part }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
