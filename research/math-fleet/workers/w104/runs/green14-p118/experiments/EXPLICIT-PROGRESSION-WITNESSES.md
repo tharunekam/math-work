@@ -1,0 +1,5 @@
+# Explicit arithmetic-progression witnesses
+
+A Lean 4.33.1 soundness theorem now verifies refutation trees built directly from marked states. Each terminal row and forced-red row has fifteen entries. An entry certifies an explicit blue assumption or identifies a red pair that forms a three-term progression with that cell. Branch nodes try both colors. The generic proof needs only the listed red and blue pins and the two original coloring constraints. Its checked axioms are propext and Quot.sound.
+
+The integer packs one geometric witness per cell, with one byte for the progression start and one for its positive difference. A pure Python generator reconstructs witnesses from original literal paths and unassisted geometric propagation. For original residual 1146 it found 3,456 red-pair explanations across 96 empty rows, 277 forced-red rows, and 95 binary branches. For original residual 351 it found 30,420 across 912 empty rows, 1,931 forced-red rows, and 911 binary branches. The latter generated source occupies 391,360 bytes. These counts describe generated certificates. A full-board official verdict is still pending.
