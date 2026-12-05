@@ -15,6 +15,8 @@ variable {G A : Type*} [Group G] [AddCommGroup A]
     (a : G → A →+ A) (inj : ∀ g, Function.Injective (a g))
     (c : G → A) (law : ∀ g h, c (g * h) = c g + a g (c h))
 
+include a inj law
+
 private theorem zero_inv_mul_iff (g h : G) : c (g⁻¹ * h) = 0 ↔ c g = c h := by
   have hz : c h = c g + a g (c (g⁻¹ * h)) := by simpa [← mul_assoc] using law g (g⁻¹ * h)
   constructor
@@ -59,7 +61,7 @@ theorem cocycleZeroSubgroup_index :
 theorem cocycle_range_card_dvd_subgroup_index (H : Subgroup G) (hzero : ∀ g ∈ H, c g = 0) :
     Nat.card (Set.range c) ∣ H.index := by
   rw [← cocycleZeroSubgroup_index a inj c law]
-  exact Subgroup.index_dvd_of_le (show H ≤ cocycleZeroSubgroup a inj c law from fun hg => hzero _ hg)
+  exact Subgroup.index_dvd_of_le (show H ≤ cocycleZeroSubgroup a inj c law from fun g hg => hzero g hg)
 
 end BSDResearch
 
