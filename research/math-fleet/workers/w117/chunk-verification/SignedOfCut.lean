@@ -23,7 +23,8 @@ private theorem manyBlueOK {f : Nat → Bool} (xs : List Nat) (s : State) (hs : 
 theorem signedOfCut {f : Nat → Bool} (hn : NoTriple f) (hi : initial.OK f) (s : State)
     (reds blues : List Nat) (hstate : same (blues.foldl blue (assumeRed reds)) s = true)
     (hbad : ¬s.OK f) (hr : ∀ x ∈ reds, f x = true) : ∃ y ∈ blues, f y = true := by
-  by_contra h
+  apply Classical.byContradiction
+  intro h
   have hb : ∀ x ∈ blues, f x = false := fun x hx =>
     Bool.eq_false_iff.mpr (fun hxr => h ⟨x, hx, hxr⟩)
   exact hbad ((same_eq hstate) ▸ manyBlueOK blues _ (assume_ok hn hi reds hr) hb)
