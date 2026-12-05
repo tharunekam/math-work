@@ -1,0 +1,16 @@
+open W40ExactCodec
+private def word (b : ByteArray) (v : Nat) :=
+  (b.push v.toUInt8).push (v >>> 8).toUInt8
+private def writeTree : Tree → ByteArray → ByteArray
+  | .leaf,b => word b 0
+  | .fork p a c,b => writeTree c (writeTree a (word b p))
+def main (args : List String) : IO Unit := do
+  let mut b := ByteArray.empty
+  for i in [:1899] do
+    let k := key i
+    let ids := core i
+    let some p := plan i | throw (IO.userError ("invalid tree " ++ toString i))
+    b := word (word (word b (k % 512)) (k / 512)) ids.length
+    b := ids.foldl word b
+    b := writeTree p b
+  IO.FS.writeBinFile (args[0]!) b
