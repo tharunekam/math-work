@@ -388,3 +388,86 @@ end A154258.Lifting
 #print axioms A154258.Lifting.complementary_state_sum
 #print axioms A154258.Lifting.state_period_shift
 #print axioms A154258.Lifting.even_collision_negative_state
+
+namespace A154258.Lifting
+
+/-- Reduce both Fibonacci coordinates modulo any positive state period. -/
+theorem state_period_mod {R : Type*} [CommRing R] (T a : ℕ)
+    (h0 : (Nat.fib T : R) = 0)
+    (h1 : (Nat.fib (T+1) : R) = 1) :
+    (Nat.fib (a%T) : R) = (Nat.fib a : R) ∧
+      (Nat.fib (a%T+1) : R) = (Nat.fib (a+1) : R) := by
+  have aux : ∀ k : ℕ,
+      (Nat.fib (a%T+k*T) : R) = (Nat.fib (a%T) : R) ∧
+      (Nat.fib (a%T+k*T+1) : R) = (Nat.fib (a%T+1) : R) := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [show a%T+(k+1)*T = (a%T+k*T)+T by rw [Nat.add_mul, one_mul]; omega]
+      obtain ⟨e1,e2⟩ := state_period_shift T (a%T+k*T) h0 h1
+      exact ⟨e1.trans ih.1, e2.trans ih.2⟩
+  have h := aux (a/T)
+  rw [Nat.mul_comm (a/T) T, Nat.mod_add_div] at h
+  exact ⟨h.1.symm,h.2.symm⟩
+
+/-- In a minimal period the negative initial state, if present, lies
+precisely at its halfway index. -/
+theorem negative_state_is_half {R : Type*} [CommRing R] (T c : ℕ)
+    (hc : c < T) (hchar : (1 : R) ≠ -1)
+    (h0 : (Nat.fib T : R) = 0) (h1 : (Nat.fib (T+1) : R) = 1)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T))
+    (hz : (Nat.fib c : R) = 0) (hn : (Nat.fib (c+1) : R) = -1) :
+    c+c = T := by
+  have hT : 0 < T := by omega
+  have hc0 : c ≠ 0 := by
+    intro he
+    subst c
+    apply hchar
+    simpa using hn
+  have e0 := state_add_first (R := R) c c
+  have e1 := addition (R := R) c c
+  change f (R := R) c = 0 at hz
+  change f (R := R) (c+1) = -1 at hn
+  change f (R := R) (c+c) = (f (c+1)-f c)*f c + f c*f (c+1) at e0
+  rw [show c+(c+1) = c+c+1 by omega] at e1
+  rw [hz,hn] at e0 e1
+  have z : (Nat.fib (c+c) : R) = 0 := by simpa using e0
+  have o : (Nat.fib (c+c+1) : R) = 1 := by simpa using e1
+  obtain ⟨m0,m1⟩ := state_period_mod T (c+c) h0 h1
+  have hm : (c+c)%T = 0 := by
+    apply hinj (Nat.mod_lt _ hT) hT
+    exact Prod.ext (by simpa using m0.trans z) (by simpa using m1.trans o)
+  by_cases ht : c+c < T
+  · rw [Nat.mod_eq_of_lt ht] at hm
+    omega
+  · have hs : c+c-T < T := by omega
+    rw [Nat.mod_eq_sub_mod (by omega : T ≤ c+c), Nat.mod_eq_of_lt hs] at hm
+    omega
+
+/-- Exact necessary reflection condition for a distinct even-index
+collision, including the exceptional absence of half-negation. -/
+theorem even_collision_only_half_reflection {R : Type*} [CommRing R] [IsDomain R]
+    (T a b : ℕ) (ha : a < T) (hb : b < T)
+    (haeven : a % 2 = 0) (hbeven : b % 2 = 0)
+    (hchar : (1 : R) ≠ -1)
+    (h0 : (Nat.fib T : R) = 0) (h1 : (Nat.fib (T+1) : R) = 1)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T))
+    (he : (Nat.fib a : R) = (Nat.fib b : R)) :
+    a = b ∨ ((a+b)%T = T/2 ∧
+      (Nat.fib (T/2) : R) = 0 ∧ (Nat.fib (T/2+1) : R) = -1) := by
+  rcases even_collision_negative_state T a b ha hb haeven hbeven hinj he with h | ⟨hz,hn⟩
+  · exact Or.inl h
+  · have hT : 0 < T := by omega
+    obtain ⟨m0,m1⟩ := state_period_mod T (a+b) h0 h1
+    have z := m0.trans hz
+    have n := m1.trans hn
+    have hc := negative_state_is_half T ((a+b)%T) (Nat.mod_lt _ hT) hchar h0 h1 hinj z n
+    have hidx : (a+b)%T = T/2 := by omega
+    exact Or.inr ⟨hidx, by simpa only [hidx] using z, by simpa only [hidx] using n⟩
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.state_period_mod
+#print axioms A154258.Lifting.negative_state_is_half
+#print axioms A154258.Lifting.even_collision_only_half_reflection
