@@ -54,3 +54,9 @@ Related earlier work by @Mpouralntinio, Left to Solve note 1015405 (2 December 2
 Basu, Pollack and Roy, 2nd ed., §13.1, pp. 513–514: https://www.cs.umd.edu/~gasarch/COURSES/752/S26/slides/AlgorithmsInRealAlgGeom.pdf#page=519
 
 Green and Ruzsa, Theorem 1.1: https://arxiv.org/abs/math/0505198
+
+## Stronger conclusion for the original chord graph
+
+The specialization also controls the set of displacement vectors in the **original** embedding. Include every rich triple in the sign system, which uses at most n³ witnesses, and include each nonzero squared norm |(x_i−x_j)−(x_k−x_l)|² distinguishing two originally unequal site displacements. This adds at most n⁴ bounded-degree polynomials of the same bit size. Each distinct original displacement occurring as a chord of a rich circle then survives as a distinct displacement on a rich circle of the specialized set. Applying the two norm equations shows that the total number of these oriented vectors in the original configuration is n^o(1), regardless of their original coordinates. This also bounds the number of permitted neighbors at every original pin. In particular even the total number of unordered labelled triples on circles of the specified radius is n^(1+o(1)) as an upper bound, by choosing the first vertex in n ways and its two neighbors in n^o(1) ways. This simultaneously allows many triangles on a single rich circle.
+
+A related prior result is Currier and Solymosi, “Many unit distances requires many directions,” Corollary 2.10, https://arxiv.org/abs/2504.04208 . That corollary bounds the intersection size of one circle with a progression. The two norm equations here additionally bound the allowed displacements across all circles with at least three contacts.

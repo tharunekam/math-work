@@ -233,6 +233,16 @@ DECLARATIONS["GridCubicPropagation.lean"] = [
 ]
 
 
+DECLARATIONS["IntegralGramShell.lean"] = [
+    "IntegralGramShell.gramDeterminant",
+    "IntegralGramShell.equalRadiusChord",
+    "IntegralGramShell.centerShell",
+    "IntegralGramShell.normalizedShell",
+    "IntegralGramShell.discriminantShell",
+    "IntegralGramShell.displacementNorm"
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
