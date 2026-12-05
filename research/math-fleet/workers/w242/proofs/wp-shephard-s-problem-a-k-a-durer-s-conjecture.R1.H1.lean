@@ -52,7 +52,7 @@ private lemma angle_split {u x v : Plane} (hx : x ≠ 0) (h : x ∈ OpenCone u v
   obtain ⟨s, t, hs, ht, h⟩ := h
   apply angle_eq_angle_add_add_angle_add_of_mem_span hx
   rw [Submodule.mem_span_pair]
-  exact ⟨⟨s, hs.le⟩, ⟨t, ht.le⟩, by simpa only [NNReal.smul_def] using h.symm⟩
+  exact ⟨⟨s, hs.le⟩, ⟨t, ht.le⟩, by change s • u + t • v = x; exact h.symm⟩
 
 private lemma opposite_mem {x a b : Plane} (hab : 0 < det a b)
     (hbx : 0 < det b x) (hxa : 0 < det x a) : -x ∈ OpenCone a b := by
@@ -60,7 +60,8 @@ private lemma opposite_mem {x a b : Plane} (hab : 0 < det a b)
   ext i
   change -x i = det b x / det a b * a i + det x a / det a b * b i
   field_simp [ne_of_gt hab]
-  fin_cases i <;> unfold det <;> ring
+  have hi : i = 0 ∨ i = 1 := by fin_cases i <;> decide
+  rcases hi with rfl | rfl <;> unfold det <;> ring
 
 private lemma angle_pos_of_det_pos {u v : Plane} (h : 0 < det u v) : 0 < angle u v := by
   apply lt_of_le_of_ne (angle_nonneg u v)
@@ -91,7 +92,7 @@ theorem openCone_disjoint_of_angle_sum (l a b r : Plane)
   have hx : x ≠ 0 := by
     intro h
     rw [h] at hlx
-    simpa [det] using hlx
+    simp [det] at hlx
   have h₁ := angle_split hx (show x ∈ OpenCone l a from ⟨s, t, hs, ht, heq⟩)
   have h₂ := angle_split (neg_ne_zero.mpr hx) (opposite_mem hab hbx hxa)
   have h₃ := angle_split hx (show x ∈ OpenCone b r from ⟨p, q, hp, hq, hfr⟩)
@@ -112,7 +113,7 @@ theorem pos_on_intrinsicInterior {V : Type*} [NormedAddCommGroup V] [NormedSpace
     {p x : V} (hp : p ∈ F) (hpos : 0 < g p) (hx : x ∈ intrinsicInterior ℝ F) :
     0 < g x := by
   obtain ⟨y, hy, rfl⟩ := mem_intrinsicInterior.mp hx
-  have hxy : (y : V) ∈ F := interior_subset hy
+  have hxy : y ∈ (Subtype.val ⁻¹' F : Set (affineSpan ℝ F)) := interior_subset hy
   by_contra! h
   have hz := le_antisymm h (hF y hxy)
   let ray (t : ℝ) : affineSpan ℝ F :=
@@ -129,7 +130,8 @@ theorem pos_on_intrinsicInterior {V : Type*} [NormedAddCommGroup V] [NormedSpace
     exact mem_interior_iff_mem_nhds.mp hy
   obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.mp hn
   have ht : -(r / 2) ∈ Metric.ball (0 : ℝ) r := by
-    simpa [Metric.mem_ball, Real.dist_eq, abs_of_pos (half_pos hr)] using half_lt_self hr
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_neg, abs_of_pos (half_pos hr)]
+    exact half_lt_self hr
   have hm : AffineMap.lineMap (y : V) p (-(r / 2)) ∈ F := hb ht
   have hbad := hF _ hm
   rw [g.apply_lineMap, AffineMap.lineMap_apply_ring', hz, sub_zero, add_zero] at hbad
@@ -157,7 +159,7 @@ namespace DurerFleet
 open Set
 
 /-- First coordinate in the ordered basis of two independent planar edge directions. -/
-private def edgeCoord (u v : Plane) : Plane →ₗ[ℝ] ℝ where
+private noncomputable def edgeCoord (u v : Plane) : Plane →ₗ[ℝ] ℝ where
   toFun w := det w v / det u v
   map_add' x y := by
     change ((x 0 + y 0) * v 1 - (x 1 + y 1) * v 0) / det u v = _
@@ -183,7 +185,8 @@ private lemma edgeCoord_expansion (u v w : Plane) (huv : det u v ≠ 0) :
   ext i
   change w i = det w v / det u v * u i + det w u / det v u * v i
   field_simp [huv, hvu]
-  fin_cases i <;> unfold det <;> ring
+  have hi : i = 0 ∨ i = 1 := by fin_cases i <;> decide
+  rcases hi with rfl | rfl <;> unfold det <;> ring
 
 /-- In any affine planar realization of a facet with noncollinear images, the
 relative interior lies strictly between its two hinge rays at each vertex. -/
@@ -267,7 +270,8 @@ theorem side_facet_interiors_disjoint {V : Type*} [NormedAddCommGroup V] [Normed
   apply Set.disjoint_left.mpr
   rintro z ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
   apply Set.disjoint_left.mp hsec (facet_interior_mem_openCone f o p q x h₁.ne' hx)
-  convert facet_interior_mem_openCone g o s t y h₃.ne' hy using 1 <;> rw [hxy, ho]
+  convert facet_interior_mem_openCone g o s t y h₃.ne' hy using 1
+  rw [hxy, ho]
 
 end DurerFleet
 
@@ -300,7 +304,8 @@ noncomputable def basisOfHullInterior [FiniteDimensional ℝ E] {n : ℕ}
   have hv : vectorSpan ℝ (range p) = ⊤ := by
     rw [← direction_affineSpan, hs, AffineSubspace.direction_top]
   refine ⟨p, (affineIndependent_iff_finrank_vectorSpan_eq ℝ p (Fintype.card_fin _)).2 ?_, hs⟩
-  simpa [hv] using hdim
+  rw [hv, finrank_top]
+  exact hdim
 
 /-- The hull of an indexed set of vertices. -/
 def vertexHull {ι : Type*} (p : ι → E) (t : Finset ι) : Set E :=
@@ -335,7 +340,8 @@ theorem finrank_vertexHull {ι : Type*} {p : ι → E} (hp : AffineIndependent �
   classical
   unfold vertexHull
   rw [← direction_affineSpan, affineSpan_convexHull, direction_affineSpan]
-  simpa only [Finset.coe_image] using hp.finrank_vectorSpan_image_finset hc
+  rw [← Finset.coe_image]
+  exact hp.finrank_vectorSpan_image_finset hc
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
@@ -353,6 +359,7 @@ theorem exposed_vertexHull [FiniteDimensional ℝ E] (b : AffineBasis ι ℝ E)
     simp only [L, _root_.sum_apply]
     apply Finset.sum_congr rfl
     intro i hi
+    rw [LinearMap.coe_toContinuousLinearMap']
     simpa only [vsub_eq_sub, sub_zero] using (b.coord i).linearMap_vsub x (0 : E)
   have hv (j : ι) : (∑ i ∈ t, b.coord i (b j)) = if j ∈ t then 1 else 0 := by
     simp [AffineBasis.coord_apply]
@@ -392,7 +399,7 @@ theorem inter_vertexHull (b : AffineBasis ι ℝ E) (s t : Finset ι) :
   classical
   let S := Finset.univ.image b
   have hS : (S : Set E) = range b := by simp [S]
-  have hi : AffineIndependent ℝ ((↑) : (S : Set E) → E) := by
+  have hi : AffineIndependent ℝ (fun x : (S : Set E) => x.val) := by
     rw [hS]
     exact b.ind.range
   have hs : s.image b ⊆ S := Finset.image_subset_image (Finset.subset_univ s)
@@ -400,6 +407,7 @@ theorem inter_vertexHull (b : AffineBasis ι ℝ E) (s t : Finset ι) :
   simpa only [vertexHull, Finset.coe_inter, Finset.coe_image, Set.image_inter b.ind.injective]
     using (hi.convexHull_inter hs ht).symm
 
+omit [DecidableEq ι] in
 /-- Nonempty exposed faces of dimension k are spanned by exactly k+1 basis vertices. -/
 theorem face_vertices_card (b : AffineBasis ι ℝ E) (F : Set E) {k : ℕ}
     (hF : IsExposed ℝ (convexHull ℝ (range b)) F) (hne : F.Nonempty)
@@ -410,7 +418,7 @@ theorem face_vertices_card (b : AffineBasis ι ℝ E) (F : Set E) {k : ℕ}
     by_contra h
     have he := Finset.not_nonempty_iff_eq_empty.mp h
     rw [hFt, he] at hne
-    simpa [vertexHull] using hne
+    simp [vertexHull] at hne
   obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt (Finset.card_pos.mpr ht))
   have hdim := finrank_vertexHull b.ind (show t.card = m + 1 from hm)
   rw [← hFt, hd] at hdim
@@ -436,6 +444,7 @@ theorem tetraFacet_injective [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) 
   rw [← hij] at hm
   exact (mem_tetraFacet_vertex b i i).1 hm rfl
 
+omit [Fintype ι] [DecidableEq ι] in
 private lemma indexed_hull_nonempty (p : ι → E) {t : Finset ι} (ht : t.Nonempty) :
     (vertexHull p t).Nonempty := by
   obtain ⟨i, hi⟩ := ht
@@ -660,8 +669,12 @@ theorem exists_facet_placement (a b c : E3) (a' b' z : E2)
   have hdim : Module.finrank ℝ W = 2 := by
     have h := (affineIndependent_iff_not_collinear_set.mpr hn).finrank_vectorSpan
       (n := 2) (by decide)
-    simpa only [W, S, direction_affineSpan, Matrix.range_cons, Matrix.range_empty,
-      Set.singleton_union, Set.insert_empty_eq] using h
+    change Module.finrank ℝ (affineSpan ℝ ({a,b,c} : Set E3)).direction = 2
+    rw [direction_affineSpan]
+    have hrange : Set.range ![a,b,c] = ({a,b,c} : Set E3) := by
+      simp_rw [Matrix.range_cons, Matrix.range_empty, Set.singleton_union, insert_empty_eq]
+    rw [← hrange]
+    exact h
   let e : W ≃ₗᵢ[ℝ] E2 := ((stdOrthonormalBasis ℝ W).reindex (finCongr hdim)).repr
   have hn' : ¬ ∃ r : ℝ, v = r • u := by
     rintro ⟨r, h⟩
@@ -671,10 +684,14 @@ theorem exists_facet_placement (a b c : E3) (a' b' z : E2)
     refine ⟨a, b - a, ?_⟩
     intro x hx
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-    rcases hx with rfl | rfl | rfl
-    · exact ⟨0, by simp⟩
-    · exact ⟨1, by simp⟩
-    · exact ⟨r, by change c = r • (b - a) + a; rw [← h']; abel⟩
+    rcases hx with hxa | hxb | hxc
+    · exact ⟨0, by simp [hxa]⟩
+    · exact ⟨1, by simp [hxb]⟩
+    · refine ⟨r, ?_⟩
+      rw [hxc]
+      change c = r • (b - a) + a
+      rw [← h']
+      abel
   have hnorm : ‖u‖ = ‖b' - a'‖ := by
     change ‖b - a‖ = ‖b' - a'‖
     simpa only [← dist_eq_norm, dist_comm b a, dist_comm b' a'] using hd.symm
@@ -731,7 +748,7 @@ theorem exists_base_placement (a b c : E3) (hn : ¬ Collinear ℝ ({a,b,c} : Set
   have he : dist (0 : E2) edge = dist a b := by
     simp [edge, Real.norm_eq_abs, abs_of_nonneg dist_nonneg]
   have hdet : det (edge - 0) (below - 0) = -dist a b := by
-    simp [edge, below, det, PiLp.single_apply]
+    simp [edge, below, det]
   have hz : det (edge - 0) (below - 0) ≠ 0 := by rw [hdet]; linarith
   obtain ⟨f, ha, hb, hf, horient⟩ :=
     exists_facet_placement a b c 0 edge below hn he hz
@@ -840,22 +857,39 @@ def netMap (bc ca ab base : E3 →ᵃ[ℝ] E2) : Fin 4 → E3 →ᵃ[ℝ] E2 := 
 lemma tetraFacet_zero (b : AffineBasis (Fin 4) ℝ E3) :
     tetraFacet b 0 = convexHull ℝ ({b 1, b 2, b 3} : Set E3) := by
   have h : (Finset.univ.erase (0 : Fin 4)) = {1,2,3} := by decide
-  simp [tetraFacet, vertexHull, h]
+  simp [tetraFacet, vertexHull, h, Set.image_insert_eq]
 
 lemma tetraFacet_one (b : AffineBasis (Fin 4) ℝ E3) :
     tetraFacet b 1 = convexHull ℝ ({b 2, b 0, b 3} : Set E3) := by
   have h : (Finset.univ.erase (1 : Fin 4)) = {2,0,3} := by decide
-  simp [tetraFacet, vertexHull, h]
+  simp [tetraFacet, vertexHull, h, Set.image_insert_eq]
 
 lemma tetraFacet_two (b : AffineBasis (Fin 4) ℝ E3) :
     tetraFacet b 2 = convexHull ℝ ({b 0, b 1, b 3} : Set E3) := by
   have h : (Finset.univ.erase (2 : Fin 4)) = {0,1,3} := by decide
-  simp [tetraFacet, vertexHull, h]
+  simp [tetraFacet, vertexHull, h, Set.image_insert_eq]
 
 lemma tetraFacet_three (b : AffineBasis (Fin 4) ℝ E3) :
     tetraFacet b 3 = convexHull ℝ ({b 0, b 1, b 2} : Set E3) := by
   have h : (Finset.univ.erase (3 : Fin 4)) = {0,1,2} := by decide
-  simp [tetraFacet, vertexHull, h]
+  simp [tetraFacet, vertexHull, h, Set.image_insert_eq]
+
+private lemma rotate_three_set {α : Type*} (a b c : α) :
+    ({b, c, a} : Set α) = {a, b, c} := by
+  ext x
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+  tauto
+
+private theorem disjoint_four (I : Fin 4 → Set E2)
+    (h₃₀ : Disjoint (I 3) (I 0)) (h₃₁ : Disjoint (I 3) (I 1))
+    (h₃₂ : Disjoint (I 3) (I 2)) (h₂₁ : Disjoint (I 2) (I 1))
+    (h₀₂ : Disjoint (I 0) (I 2)) (h₁₀ : Disjoint (I 1) (I 0)) :
+    ∀ i j, i ≠ j → Disjoint (I i) (I j) := by
+  intro i j hij
+  fin_cases i <;> fin_cases j <;> first
+    | exact (hij rfl).elim
+    | assumption
+    | apply Disjoint.symm; assumption
 
 /-- All six unordered pairs of unfolded tetrahedral facets have disjoint relative interiors. -/
 theorem netMap_disjoint (b : AffineBasis (Fin 4) ℝ E3) (base : E3 →ᵃ[ℝ] E2)
@@ -872,34 +906,57 @@ theorem netMap_disjoint (b : AffineBasis (Fin 4) ℝ E3) (base : E3 →ᵃ[ℝ] 
     rw [area_rotate]; exact harea
   have harea'' : 0 < area (base (b 2)) (base (b 0)) (base (b 1)) := by
     rw [area_rotate]; exact harea'
+  have h120 : ({b 1,b 2,b 0} : Set E3) = {b 0,b 1,b 2} :=
+    rotate_three_set (b 0) (b 1) (b 2)
+  have h201 : ({b 2,b 0,b 1} : Set E3) = {b 0,b 1,b 2} :=
+    (rotate_three_set (b 2) (b 0) (b 1)).symm
+  have h031 : ({b 0,b 3,b 1} : Set E3) = {b 0,b 1,b 3} :=
+    congrArg (insert (b 0)) (Set.pair_comm (b 3) (b 1))
+  have h023 : ({b 0,b 2,b 3} : Set E3) = {b 2,b 0,b 3} :=
+    Set.insert_comm _ _ _
+  have h132 : ({b 1,b 3,b 2} : Set E3) = {b 1,b 2,b 3} :=
+    congrArg (insert (b 1)) (Set.pair_comm (b 3) (b 2))
+  have h103 : ({b 1,b 0,b 3} : Set E3) = {b 0,b 1,b 3} :=
+    Set.insert_comm _ _ _
+  have h230 : ({b 2,b 3,b 0} : Set E3) = {b 2,b 0,b 3} :=
+    congrArg (insert (b 2)) (Set.pair_comm (b 3) (b 0))
+  have h213 : ({b 2,b 1,b 3} : Set E3) = {b 1,b 2,b 3} :=
+    Set.insert_comm _ _ _
   have hbase' : FacetIsometry base (b 1) (b 2) (b 0) := by
-    simpa only [FacetIsometry, Set.insert_comm, Set.pair_comm] using hbase
+    simpa only [FacetIsometry, h120] using hbase
   have hbase'' : FacetIsometry base (b 2) (b 0) (b 1) := by
-    simpa only [FacetIsometry, Set.insert_comm, Set.pair_comm] using hbase
+    simpa only [FacetIsometry, h201] using hbase
+  have image0 : I 0 = bc.map '' intrinsicInterior ℝ (convexHull ℝ ({b 1,b 2,b 3} : Set E3)) := by
+    change bc.map '' intrinsicInterior ℝ (tetraFacet b 0) = _
+    rw [tetraFacet_zero]
+  have image1 : I 1 = ca.map '' intrinsicInterior ℝ (convexHull ℝ ({b 2,b 0,b 3} : Set E3)) := by
+    change ca.map '' intrinsicInterior ℝ (tetraFacet b 1) = _
+    rw [tetraFacet_one]
+  have image2 : I 2 = ab.map '' intrinsicInterior ℝ (convexHull ℝ ({b 0,b 1,b 3} : Set E3)) := by
+    change ab.map '' intrinsicInterior ℝ (tetraFacet b 2) = _
+    rw [tetraFacet_two]
+  have image3 : I 3 = base '' intrinsicInterior ℝ (convexHull ℝ ({b 0,b 1,b 2} : Set E3)) := by
+    change base '' intrinsicInterior ℝ (tetraFacet b 3) = _
+    rw [tetraFacet_three]
   have h₃₀ : Disjoint (I 3) (I 0) := by
-    simpa [I, netMap, tetraFacet_zero, tetraFacet_three, Set.insert_comm, Set.pair_comm]
-      using bc.disjoint_base harea'
+    rw [image3, image0]
+    simpa only [h120] using bc.disjoint_base harea'
   have h₃₁ : Disjoint (I 3) (I 1) := by
-    simpa [I, netMap, tetraFacet_one, tetraFacet_three, Set.insert_comm, Set.pair_comm]
-      using ca.disjoint_base harea''
+    rw [image3, image1]
+    simpa only [h201] using ca.disjoint_base harea''
   have h₃₂ : Disjoint (I 3) (I 2) := by
-    simpa [I, netMap, tetraFacet_two, tetraFacet_three, Set.insert_comm, Set.pair_comm]
-      using ab.disjoint_base harea
+    rw [image3, image2]
+    exact ab.disjoint_base harea
   have h₂₁ : Disjoint (I 2) (I 1) := by
-    simpa [I, netMap, tetraFacet_two, tetraFacet_one, Set.insert_comm, Set.pair_comm]
-      using ab.disjoint_at_vertex ca hbase harea
+    rw [image2, image1]
+    simpa only [h031, h023] using ab.disjoint_at_vertex ca hbase harea
   have h₀₂ : Disjoint (I 0) (I 2) := by
-    simpa [I, netMap, tetraFacet_zero, tetraFacet_two, Set.insert_comm, Set.pair_comm]
-      using bc.disjoint_at_vertex ab hbase' harea'
+    rw [image0, image2]
+    simpa only [h132, h103] using bc.disjoint_at_vertex ab hbase' harea'
   have h₁₀ : Disjoint (I 1) (I 0) := by
-    simpa [I, netMap, tetraFacet_one, tetraFacet_zero, Set.insert_comm, Set.pair_comm]
-      using ca.disjoint_at_vertex bc hbase'' harea''
-  intro i j hij
-  change Disjoint (I i) (I j)
-  fin_cases i <;> fin_cases j <;> first
-    | exact (hij rfl).elim
-    | assumption
-    | apply Disjoint.symm; assumption
+    rw [image1, image0]
+    simpa only [h230, h213] using ca.disjoint_at_vertex bc hbase'' harea''
+  exact disjoint_four I h₃₀ h₃₁ h₃₂ h₂₁ h₀₂ h₁₀
 
 end DurerFleet
 
@@ -955,7 +1012,7 @@ theorem dual_hinges_tree (b : AffineBasis (Fin 4) ℝ E3) :
   let e := (tetraFacetEquiv b).symm
   apply isTree_of_base_facet _ e
   intro F G
-  rw [SimpleGraph.fromRel_adj]
+  change (F ≠ G ∧ ((F : Set E3) ∩ G ∈ baseHinges b ∨ (G : Set E3) ∩ F ∈ baseHinges b)) ↔ _
   constructor
   · rintro ⟨hne, h | h⟩
     · refine ⟨hne, (facet_inter_mem_baseHinges_iff b (e.injective.ne hne)).1 ?_⟩
@@ -978,7 +1035,7 @@ theorem side_agrees_on_hinge (b : AffineBasis (Fin 4) ℝ E3) (f : Fin 4 → E3 
   apply Set.EqOn.mono (convexHull_subset_affineSpan _)
   apply AffineMap.eqOn_affineSpan
   rintro x ⟨k, hk, rfl⟩
-  have h : k ≠ i ∧ k ≠ 3 := by simpa [t] using hk
+  have h : k ≠ i ∧ k ≠ 3 := by simpa [t, and_comm] using hk
   exact hv i hi k h.1 h.2
 
 /-- Four compatible indexed placements give the exact edge unfolding in the registered statement. -/
@@ -1002,6 +1059,7 @@ theorem unfolding_of_indexed_placements (b : AffineBasis (Fin 4) ℝ E3)
   · intro F hF G hG hFG
     by_cases heq : idx F = idx G
     · intro x _
+      change f (idx F) x = f (idx G) x
       rw [heq]
     have hm : tetraFacet b (idx F) ∩ tetraFacet b (idx G) ∈ baseHinges b := by
       simpa only [repr F hF, repr G hG] using hFG
@@ -1009,6 +1067,7 @@ theorem unfolding_of_indexed_placements (b : AffineBasis (Fin 4) ℝ E3)
     · have hn : idx G ≠ 3 := by simpa only [hf] using Ne.symm heq
       have hh := (side_agrees_on_hinge b f hglue hn).symm
       intro x hx
+      change f (idx F) x = f (idx G) x
       rw [hf]
       apply hh
       rw [repr G hG, ← hf, repr F hF, Set.inter_comm]
@@ -1016,6 +1075,7 @@ theorem unfolding_of_indexed_placements (b : AffineBasis (Fin 4) ℝ E3)
     · have hn : idx F ≠ 3 := by simpa only [hg] using heq
       have hh := side_agrees_on_hinge b f hglue hn
       intro x hx
+      change f (idx F) x = f (idx G) x
       rw [hg]
       apply hh
       rw [repr F hF, ← hg, repr G hG]
@@ -1079,11 +1139,16 @@ theorem affine_basis_has_unfolding (b : AffineBasis (Fin 4) ℝ E3) :
   obtain ⟨t⟩ := exists_outward_tetrahedron_placements (b 0) (b 1) (b 2) (b 3) h012 h013 h123 h203
   apply unfolding_of_indexed_placements b (netMap t.bc.map t.ca.map t.ab.map t.base)
   · intro i
-    fin_cases i
-    · simpa only [tetraFacet_zero] using metric_on_triangle t.bc.isometric
-    · simpa only [tetraFacet_one] using metric_on_triangle t.ca.isometric
-    · simpa only [tetraFacet_two] using metric_on_triangle t.ab.isometric
-    · simpa only [tetraFacet_three] using metric_on_triangle t.metric
+    have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by fin_cases i <;> decide
+    rcases hi with rfl | rfl | rfl | rfl
+    · change ∀ x ∈ tetraFacet b 0, ∀ y ∈ tetraFacet b 0, dist (t.bc.map x) (t.bc.map y) = dist x y
+      simpa only [tetraFacet_zero] using metric_on_triangle t.bc.isometric
+    · change ∀ x ∈ tetraFacet b 1, ∀ y ∈ tetraFacet b 1, dist (t.ca.map x) (t.ca.map y) = dist x y
+      simpa only [tetraFacet_one] using metric_on_triangle t.ca.isometric
+    · change ∀ x ∈ tetraFacet b 2, ∀ y ∈ tetraFacet b 2, dist (t.ab.map x) (t.ab.map y) = dist x y
+      simpa only [tetraFacet_two] using metric_on_triangle t.ab.isometric
+    · change ∀ x ∈ tetraFacet b 3, ∀ y ∈ tetraFacet b 3, dist (t.base x) (t.base y) = dist x y
+      simpa only [tetraFacet_three] using metric_on_triangle t.metric
   · intro i hi k hki hk
     fin_cases i <;> fin_cases k <;> first
       | exact (hi rfl).elim
