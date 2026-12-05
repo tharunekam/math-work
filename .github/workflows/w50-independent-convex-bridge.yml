@@ -23,6 +23,14 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w50
             cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the three pinned membership and geometry repairs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9b99ab23f1220ceed67eb87d1acbee655ee5c92d
+          path: repairs
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry
       - name: Read the canonical statement
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -67,6 +75,7 @@ jobs:
           mkdir -p OMAStatements OMAReductions
           cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          patched="$GITHUB_WORKSPACE/repairs/research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry"
           failed=0
           check_module() {
             local name="$1"
@@ -84,14 +93,17 @@ jobs:
           }
           for module in finite/PlanarGram lines/CollinearRare finite/FrequencyBudget finite/SaturatedEven symmetry/AntipodalRadii symmetry/AntipodalGeometry incidence/CentralAntipodalParity symmetry/CentralSaturation incidence/RareIsometry symmetry/CentralAbout symmetry/EvenNonAntipodal; do
             name="${module##*/}"
-            cp "$packet/$module.lean" "$name.lean"
+            case "$name" in
+              AntipodalGeometry|CentralSaturation) cp "$patched/$name.lean" "$name.lean" ;;
+              *) cp "$packet/$module.lean" "$name.lean" ;;
+            esac
             check_module "$name"
           done
           cp ../upstream/reductions/erdos-132.R1.lean OMAReductions/R_erdos_132_R1.lean
           cp ../upstream/reductions/erdos-132.R1.H1.R1.lean OMAReductions/R_erdos_132_R1_H1_R1.lean
           lean -o OMAReductions/R_erdos_132_R1.olean OMAReductions/R_erdos_132_R1.lean
           lean -o OMAReductions/R_erdos_132_R1_H1_R1.olean OMAReductions/R_erdos_132_R1_H1_R1.lean
-          cp "$packet/symmetry/TwoOutside.lean" TwoOutside.lean
+          cp "$patched/TwoOutside.lean" TwoOutside.lean
           check_module TwoOutside
           python - "$packet" <<'PY'
           from pathlib import Path
@@ -108,4 +120,24 @@ jobs:
           PY
           check_module CentralTwoOutsideConditional
           check_module OutlierRareConditional
+          python - <<'PY' || exit 1
+          from pathlib import Path
+          import subprocess
+          data = [
+            ("erdos-132.R1.H1.R1.H1", "99247001612d66bd9b5ffd66090f1f4e8cea38e8", "CanonicalAltman", "canonicalAltman"),
+            ("erdos-132.R1.H1.R1.H3", "f8098743077b7d29be36e7c1849d5346c70a351a", "CanonicalRigidity", "canonicalRigidity"),
+          ]
+          for problem, blob, module, name in data:
+              raw = Path("../upstream/proofs", problem+".lean").read_bytes()
+              assert subprocess.check_output(["git","hash-object","--stdin"], input=raw).decode().strip() == blob
+              assert raw.count(b"theorem OMA.solution :") == 1
+              adapted = raw.replace(b"theorem OMA.solution :", ("theorem OMA."+name+" :").encode())
+              Path(module+".lean").write_bytes(adapted+b"\n#print axioms OMA."+name.encode()+b"\n")
+          PY
+          check_module CanonicalAltman
+          check_module CanonicalRigidity
+          for name in CentralTwoOutside OutlierRare; do
+            cp "$packet/symmetry/$name.lean" "$name.lean"
+            check_module "$name"
+          done
           exit "$failed"
