@@ -342,3 +342,8 @@ The anchored shell equivalence, translation lemma and finite witness are staged 
 ## Generation 11: edge-labelled multiscale sparse Gaussian clusters
 
 [Construction, proof and complete finite experiment](research/continuations/lts-w32-20261205t114711z/EDGE-CLUSTERS.md) uses four distinct Gaussian split primes as individual edges of a 2-by-2 cluster graph. All 480 actual complete cross-palette counts agree between independently implemented Python and JavaScript enumerations, across six prime tuples and five balanced sizes through 128. All 30 winners have gcd-one spectra, but none has a useful saving. Every mixed pair is included; no scalar divisor envelope is counted as an actual distance set. The exact edge packing inequality lower-bounds the actual block palette by the product of its color sizes divided by the common-ideal difference multiplicity and a sum-of-two-squares representation maximum. At polynomial height a macroscopic block with subpolynomial difference multiplicity forces n^(2-o(1)) distinct distances. The elementary injectivity Lean lemma is staged, not compiled. Run 47512059468 remains queued at readback, 403 declarations remain the last verified baseline. No root proof or submission, no independent human review.
+
+
+## Clean 426-declaration receipt
+
+[Run 47512059468](checks/run-47512059468/README.md) passed all 426 research declarations with zero Lean errors/warnings, including the canonical Euclidean F(12) <= 6 witness. The full raw receipt and log are archived. This is not a root verdict.
