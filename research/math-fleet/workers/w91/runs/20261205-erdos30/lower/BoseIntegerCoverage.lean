@@ -40,7 +40,9 @@ theorem crop_short_distances {M L : ℕ} [NeZero M] (S : Finset (ZMod M))
     have he' : j x=j y := Nat.add_right_cancel he
     have hcast := congrArg (fun n : ℕ => (n:ZMod M)) he'
     rw [hcoord x hx,hcoord y hy] at hcast
-    exact sub_right_cancel (sub_right_cancel hcast)
+    have hxt : x-t=y-t := by
+      simpa only [sub_add_cancel] using congrArg (fun z : ZMod M => z+(L:ZMod M)) hcast
+    simpa only [sub_add_cancel] using congrArg (fun z : ZMod M => z+t) hxt
   have hB : IsSidon (B : Set ℕ) := by
     intro a ha c hc b hb d hd he
     obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp ha
@@ -198,7 +200,7 @@ theorem prime_power_interval {q : ℕ} (hprime : IsPrimePow q) (hq : 2<q) :
   have hq' : 2<Fintype.card K := by rwa [hK]
   obtain ⟨e,θ,hθ⟩ := quadratic_parameters (F := K) (E := L) hq' hL hM
   obtain ⟨B,hB,hcard,hsub,hspec⟩ := fixed_interval hq' hL hM e θ hθ
-  rw [hK] at hcard hsub hspec
+  simp only [hK] at hcard hsub hspec
   refine ⟨B,hB,hcard,hsub,?_,hspec⟩
   intro b hb hb'
   have hu : ∃! z : ℕ, z∈B ∧ z+(q+1)∈B :=
