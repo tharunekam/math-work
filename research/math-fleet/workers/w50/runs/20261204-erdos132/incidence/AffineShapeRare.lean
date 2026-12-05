@@ -44,7 +44,7 @@ theorem card_le_two_pow_rare (A : Finset Plane) (site : Plane → Site)
       have eq := metric x hx y hy
       have at_origin : quad a b c (0,0) = 0 := by simp [quad]
       rw [norm_zero _ _ zero, at_origin] at eq
-      exact (mul_pos positive (sq_pos_of_pos (dist_pos.mpr ne))).ne' eq.symm
+      exact (mul_pos positive (sq_pos_of_pos (dist_pos.mpr ne))).ne' eq
     · intro x hx y hy u hu v hv hdist
       by_cases zero : dist x y=0
       · have xy := dist_eq_zero.mp zero
