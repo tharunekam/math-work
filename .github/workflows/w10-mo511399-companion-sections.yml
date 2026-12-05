@@ -1,0 +1,78 @@
+name: W10 MO511399 companion sections
+
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - .github/workflows/w10-mo511399-companion-sections.yml
+      - research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/companion-next/launch.json
+
+permissions:
+  contents: read
+
+env:
+  PACKET: research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/companion-next
+
+jobs:
+  plan:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.read.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/companion-next/
+      - id: read
+        run: |
+          set -euo pipefail
+          matrix="$(python3 "$PACKET/plan_jobs.py" "$PACKET/launch.json")"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+  search:
+    needs: plan
+    name: Search shell ${{ matrix.level }} partition ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 47
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      LEVEL: ${{ matrix.level }}
+      PART: ${{ matrix.part }}
+      ONLY: ${{ matrix.only }}
+      VECTOR_SECONDS: ${{ matrix.vector_seconds }}
+      SHARD_SECONDS: ${{ matrix.shard_seconds }}
+    steps:
+      - name: Check out the triggering mathematical sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/companion-next/
+      - name: Verify sources and set up exact symbolic arithmetic
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p receipt
+          echo "$GITHUB_SHA" > receipt/source.txt
+          (cd "$PACKET" && sha256sum -c SOURCE.sha256)
+          python3 -m pip install --disable-pip-version-check sympy==1.14.0 mpmath==1.3.0
+          python3 -m pip freeze > receipt/packages.txt
+      - name: Find numerical witnesses and classify all selected rational sections
+        run: |
+          set -euo pipefail
+          args=(--level "$LEVEL" --parts 12 --part "$PART" --vector-seconds "$VECTOR_SECONDS" --shard-seconds "$SHARD_SECONDS" --out "$GITHUB_WORKSPACE/receipt/math")
+          if [[ -n "$ONLY" ]]; then args+=(--only "$ONLY"); fi
+          python3 -B "$PACKET/driver.py" "${args[@]}"
+      - name: Preserve raw certificates, provisional witnesses and any exact retry list
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo511399-companion-${{ matrix.level }}-${{ matrix.part }}-${{ github.sha }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 21
