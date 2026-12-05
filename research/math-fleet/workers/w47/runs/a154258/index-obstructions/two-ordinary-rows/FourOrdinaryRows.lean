@@ -57,9 +57,13 @@ theorem odd_next_ordinary_row (B : Nat) : ∃ p > B, p.Prime ∧ Odd p ∧
 theorem even_four_rows_sharp_112 : A154258.FirstSquareIndex.Occurs [2,3,4,5] 0 112 := by
   apply A154258.FirstSquareIndex.certify (M := 531990690) (r := 412011973) (h := 13009524150526903293374455885852406643805823963) (s := 3) <;> decide +kernel
 
+theorem odd_four_rows_sharp_77 : A154258.FirstSquareIndex.Occurs [2,4,5,7] 1 77 := by
+  apply A154258.FirstSquareIndex.certify (M := 1077179893295622270) (r := 824768867999955533) (h := 30558117336617856691088594949054) (s := 5) <;> decide +kernel
+
 end A154258.TwoOrdinaryRows
 #print axioms A154258.TwoOrdinaryRows.even_four_rows_impossible
 #print axioms A154258.TwoOrdinaryRows.even_next_ordinary_row
 #print axioms A154258.TwoOrdinaryRows.odd_four_rows_impossible
 #print axioms A154258.TwoOrdinaryRows.odd_next_ordinary_row
 #print axioms A154258.TwoOrdinaryRows.even_four_rows_sharp_112
+#print axioms A154258.TwoOrdinaryRows.odd_four_rows_sharp_77
