@@ -80,6 +80,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import hashlib, json, os, re, subprocess
+          from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
           from pathlib import Path
           env = os.environ
           root = Path(env['GITHUB_WORKSPACE'])
@@ -107,7 +108,8 @@ jobs:
                      'evidence_commit': env['GITHUB_SHA'], 'formal_commit': env['FORMAL_COMMIT'],
                      'mathlib_commit': env['MATHLIB_COMMIT'], 'lean_version': (out/'lean-version.txt').read_text().strip(),
                      'scope': 'research helper declarations', 'root_proved': False, 'files': {}}
-          for name, declarations in files.items():
+          def compile_one(name):
+              declarations = files[name]
               folder = new if name in manifest else root / 'evidence' / env['SOURCES']
               source = (folder / (name + '.lean')).read_bytes()
               (out / (name + '.lean')).write_bytes(source)
@@ -138,10 +140,43 @@ jobs:
                   else: continue
                   reports[decl] = ax
               passed = run.returncode == 0 and not errors and set(reports) == set(declarations) and all(set(ax) <= allowed for ax in reports.values())
-              receipt['files'][name] = {'source_sha256':hashlib.sha256(source).hexdigest(), 'argv':command,
+              result = {'source_sha256':hashlib.sha256(source).hexdigest(), 'argv':command,
                                         'exit':run.returncode,'axioms':reports,'errors':errors,'warnings':warnings,'passed':passed}
               print(name, 'exit', run.returncode, 'passed', passed, flush=True)
               if not passed: print(run.stdout.decode(errors='replace'), run.stderr.decode(errors='replace'), flush=True)
+              return result
+
+          # Start expensive dependent certificates early while independent lemmas compile.
+          imports = {}
+          for name in files:
+              folder = new if name in manifest else root / 'evidence' / env['SOURCES']
+              rows = (folder / (name + '.lean')).read_text().splitlines()
+              imported = {word for line in rows if line.startswith('import ') for word in line.split()[1:]}
+              imports[name] = imported.intersection(files)
+          critical = {'Rule30GapInstances'} & set(files)
+          while True:
+              expanded = critical.union(*(imports[name] for name in critical))
+              if expanded == critical:
+                  break
+              critical = expanded
+          priority = sorted(files, key=lambda name: (name not in critical, name != 'Rule30DyadicAncestors'))
+          pending = set(files)
+          completed = {}
+          with ThreadPoolExecutor(max_workers=2) as pool:
+              active = {}
+              while pending or active:
+                  for name in priority:
+                      if len(active) == 2:
+                          break
+                      if name in pending and imports[name] <= completed.keys():
+                          pending.remove(name)
+                          active[pool.submit(compile_one, name)] = name
+                  if not active:
+                      raise RuntimeError('Cyclic module imports: ' + ', '.join(sorted(pending)))
+                  done, _ = wait(active, return_when=FIRST_COMPLETED)
+                  for future in done:
+                      completed[active.pop(future)] = future.result()
+          receipt['files'] = {name: completed[name] for name in files}
           receipt['passed'] = all(d['passed'] for d in receipt['files'].values())
           (out / 'receipt.json').write_text(json.dumps(receipt,indent=2) + '\n')
           print(json.dumps(receipt,indent=2), flush=True)
