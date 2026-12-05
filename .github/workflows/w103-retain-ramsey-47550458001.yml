@@ -1,0 +1,25 @@
+name: Retain W103 native Ramsey evidence for run 47550458001
+on:
+  push:
+    branches: [verification/w103-prime-square-ramsey-evidence]
+    paths: ['.github/workflows/w103-retain-ramsey-47550458001.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: w103-retain-ramsey-47550458001
+  cancel-in-progress: false
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out the immutable audit inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/receipt-tools/w103-ramsey-47550458001
+      - name: Check and record the original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/receipt-tools/w103-ramsey-47550458001/audit.py --archive
