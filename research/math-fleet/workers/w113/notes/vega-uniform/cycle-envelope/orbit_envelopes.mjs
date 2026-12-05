@@ -1,4 +1,7 @@
-function orbitEnvelope(support) {
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+
+export function orbitEnvelope(support, observe = null) {
   const rows=[300,312,593,579,1158,3139,4268,2384,4739,3340,4656,4768,3392];
   const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t}return a};
   function rational(p,q=1n){p=BigInt(p);q=BigInt(q);if(q===0n)throw Error("zero denominator");if(q<0n){p=-p;q=-q}const g=gcd(p,q);p/=g;q/=g;return {p,q,key:q===1n?String(p):p+"/"+q}}
@@ -27,14 +30,14 @@ function orbitEnvelope(support) {
     segments.push({l,h,co:best.co,m:best.m,pivot:best.pivot})}
   for(let i=1;i<cuts.length;i++){let l=cuts[i-1],h=cuts[i];split(l,h,cs.filter(z=>cmp(z.I[0],l)<=0&&cmp(h,z.I[1])<=0))}
   let pieces=[],witnesses=[];for(const row of segments){for (const [target,witness] of [[pieces,false],[witnesses,true]]){const prev=target.at(-1);if(prev&&prev.co.join()===row.co.join()&&(!witness||prev.m===row.m&&prev.pivot===row.pivot))prev.h=row.h;else target.push({...row})}}
-  for(const x of cs)for(const p of pieces){const l=max(x.I[0],p.l),h=min(x.I[1],p.h);if(cmp(l,h)<=0){comparison++;if(!nonneg(delta(x.co,p.co),l,h))throw Error("incorrect lower envelope")}}
+  for(const x of cs)for(const p of pieces){const l=max(x.I[0],p.l),h=min(x.I[1],p.h);if(cmp(l,h)<=0){comparison++;if(!nonneg(delta(x.co,p.co),l,h))throw Error("incorrect lower envelope");if(observe)observe(x.co,p.co,l,h,support)}}
   for(const p of witnesses){const a=cs.find(x=>x.m===p.m&&x.pivot===p.pivot&&x.co.join()===p.co.join()&&cmp(x.I[0],p.l)<=0&&cmp(p.h,x.I[1])<=0);if(!a)throw Error("uncertified witness")}
   for(let i=1;i<pieces.length;i++){const a=pieces[i-1],b=pieces[i];if(cmp(a.h,b.l)||signAt(delta(a.co,b.co),b.l)!==0)throw Error("discontinuous")}
   if(signAt(delta(pieces[0].co,[338,0,0]),ZERO)||signAt(delta(pieces.at(-1).co,[300,0,0]),ONE))throw Error("wrong endpoints");
   return {support,policies:all,feasible:feasibleCount,classes:cs.length,closed_comparisons:comparison,proposal_comparisons:proposed,extra_splits:extra,denominator:16900,pieces:pieces.map(z=>[z.l.key,z.h.key,z.co]),attaining:witnesses.map(z=>[z.l.key,z.h.key,z.co,z.m,z.pivot])}
 }
 
-function cycleMasks() {
+export function cycleMasks() {
   const rows=[300,312,593,579,1158,3139,4268,2384,4739,3340,4656,4768,3392];
   const bitCount=x=>{let n=0;while(x){x&=x-1;n++}return n};
   const cycles=[];
@@ -45,10 +48,13 @@ function cycleMasks() {
   return cycles;
 }
 
-const args=process.argv.slice(2).map(Number);
-const cycles=cycleMasks();
-if(cycles.length!==66)throw Error('incorrect induced-cycle census');
-const selected=args.length?args:cycles;
-if(!selected.every(m=>cycles.includes(m)))throw Error('input must be an induced five-cycle mask');
-const result=selected.map(orbitEnvelope);
-process.stdout.write(JSON.stringify(result,null,2)+'\n');
+
+if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+  const args=process.argv.slice(2).map(Number);
+  const cycles=cycleMasks();
+  if(cycles.length!==66)throw Error('incorrect induced-cycle census');
+  const selected=args.length?args:cycles;
+  if(!selected.every(m=>cycles.includes(m)))throw Error('input must be an induced five-cycle mask');
+  const result=selected.map(orbitEnvelope);
+  process.stdout.write(JSON.stringify(result,null,2)+'\n');
+}

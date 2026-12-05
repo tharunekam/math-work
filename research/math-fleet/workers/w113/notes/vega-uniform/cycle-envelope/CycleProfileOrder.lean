@@ -1,3 +1,5 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
