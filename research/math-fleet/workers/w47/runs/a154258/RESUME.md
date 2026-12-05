@@ -2,6 +2,12 @@
 
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
+## December 5 at 10:20 UTC
+
+The correct-parity exhaustive prefix now reaches **600,000,000,000**, with zero uncovered among 599,999,999,996 integers. Seven completed hosted shards cover (200 billion, 600 billion] and (700 billion, one trillion]. Each 5-billion subinterval was checked independently for odd and even inputs. The earlier receipt overlaps the lower hosted shard. [Joined prefix](interval/correct-parity-through-600b.json) · [Original stdout](interval/hosted-trillion)
+
+A full progression of counterexamples requires a prime divisor of its step with Fibonacci state period **greater than 360**. A complete table of 315 odd primes was verified by prime certificates and Fibonacci gcds. For each parity, 41 valid group deletions reduced 315 primes to 78, and two independent finite solvers excluded every possible residue assignment on 24,576 admissible points. Python rechecked 237 rational fiber maxima in each parity. [Raw certificates and independent replay programs](period-upper) · [Consequences for residue classes](analysis/DENSITY-CONSEQUENCES.md)
+
 ## December 5 at 10:11 UTC
 
 The corrected 31-module suite passed on the pinned compiler with matching SHA-256 values for every source, zero warnings, and only the standard axioms. It includes the stride-six prime classification, individual-input factor bridge and group escape lemma. The kernel-verified prefix is 5 through 10,180. The separate exhaustive numerical prefix is 5 through 300,000,000,000. Shards also verify 500,000,000,001 through 600,000,000,000 and 700,000,000,001 through one trillion, including every integer and both Fibonacci parity requirements. [Clean Lean stdout](verification/hosted-54ce813d.log) · [Contiguous prefix](interval/correct-parity-through-300b.json) · [Exact parity logs and range joiner](interval/hosted-trillion)
