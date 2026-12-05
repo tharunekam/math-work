@@ -1,0 +1,26 @@
+{
+  "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1.H1.lean",
+  "source_commit": "6784cacf4fd5b9ba80244fe4373fa5f918b4d7e2",
+  "source_blob": "933e2c301a6ddee12d53cc4b1a613109ef89efb8",
+  "source_bytes": 10636,
+  "source_sha256": "99864e51d5a22c2fc7b15b1d781b48708933b2f57b5421568517f89de154c2a9",
+  "prerequisite": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1.lean",
+  "canonical_prerequisite_blob": "00c89bc858be811f334353c4c4a95680d352f633",
+  "source_readback": "Immutable remote worker source matched the local 10,636 bytes; inspected against canonical H1 and the pinned Gaussian norm and divisibility declarations.",
+  "review": [
+    "The chosen factorization from the decomposition-monoid lemma has exactly the product and divisibility orientations used. The nonnegative Gaussian norms then divide a\u00b2 and b\u00b2 and multiply to ab. The positive coprime natural arithmetic forces the two norms separately.",
+    "For two representations of the same product, cross coprimality gives mutual divisibility of first coordinates; their unit multiplier is unique when the first norm is positive. The second factor transforms by its inverse. The constructed send map recovers its input product and cancellation identifies its unit. Its inverse composed with the four-unit equivalence has exactly the required first projection.",
+    "Both zero boundaries are present, (0,1) and (1,0). The norm-zero factor vanishes, norm-one elements are exactly the four units, and the second case uses product commutation with the correct first projection. The proof also permits empty positive fibers.",
+    "Four possible integral coordinates of norm one have been independently verified in Lean 4.33.1. Positive norm separation was independently kernel-checked over Nat. The assembly proof is free of sorry, admit, unsafe, native_decide and extra axioms."
+  ],
+  "finite_oracle": {
+    "bound_on_each_coefficient": 64,
+    "coprime_pairs": 2521,
+    "nonempty_product_fibers": 527,
+    "individual_products": 6094,
+    "empty_product_fibers": 1994,
+    "zero_coefficient_pairs": 2
+  },
+  "finite_oracle_scope": "For every coprime ordered pair of coefficients in [0,64]\u00b2, exact integer enumeration tested that each product has exactly four representations forming exactly the unit/inverse-unit orbit.",
+  "disposition": "Mathematical and source review passed. Complete-file Lean elaboration and its official axiom audit are pending the hosted checker."
+}
