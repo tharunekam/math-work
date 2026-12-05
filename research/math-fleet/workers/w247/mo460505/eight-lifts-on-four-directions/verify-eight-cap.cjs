@@ -66,17 +66,21 @@ function makeManyPhysicalWitness(blocks,sections,signs){
  if(!eachExternalInRoot)throw Error('external line missing from its root plane');
  return {physical,stats:{rootBlocks:blocks.length,directionPairs:directionOwner.size,directions:allDirections.size,physicalPlanes:physical.length,physicalLines:globalLines.size,physicalPairs:pairOwners.size,projectedIntersection:supports[0].filter(v=>supports.every(set=>set.includes(v))).length,physicalIntersection:ext[0].points.filter(v=>ext.every(P=>P.points.includes(v))).length}};
 }
-const d=JSON.parse(fs.readFileSync(path.join(__dirname,"eight-cap-witness.json"),"utf8"));
-const r=makeManyPhysicalWitness(d.rootBlocks,d.sections,d.negativeDirections);
-const E=r.physical.slice(-8).map(S=>new Set(S.flat())), D=d.sections.map(S=>new Set(S.flat()));
-const physicalPairs={}, projectionPairs={};
-for(let j=1;j<8;j++)for(let i=0;i<j;i++){
-  const n=[...E[i]].filter(v=>E[j].has(v)).length;
-  const k=[...D[i]].filter(v=>D[j].has(v)).length;
-  physicalPairs[n]=(physicalPairs[n]??0)+1;projectionPairs[k]=(projectionPairs[k]??0)+1;
+module.exports = { makeManyPhysicalWitness };
+
+if (require.main === module) {
+  const d=JSON.parse(fs.readFileSync(path.join(__dirname,"eight-cap-witness.json"),"utf8"));
+  const r=makeManyPhysicalWitness(d.rootBlocks,d.sections,d.negativeDirections);
+  const E=r.physical.slice(-8).map(S=>new Set(S.flat())), D=d.sections.map(S=>new Set(S.flat()));
+  const physicalPairs={}, projectionPairs={};
+  for(let j=1;j<8;j++)for(let i=0;i<j;i++){
+    const n=[...E[i]].filter(v=>E[j].has(v)).length;
+    const k=[...D[i]].filter(v=>D[j].has(v)).length;
+    physicalPairs[n]=(physicalPairs[n]??0)+1;projectionPairs[k]=(projectionPairs[k]??0)+1;
+  }
+  if(physicalPairs[0]!==4||physicalPairs[3]!==24||projectionPairs[4]!==4||projectionPairs[5]!==24)throw Error("external incidence mismatch");
+  const parity=d.negativeDirections.map(L=>L.filter(v=>v<4).reduce((w,i)=>w|(1<<i),0));
+  if(String(parity)!=="0,3,5,6,9,10,12,15")throw Error("unexpected four-direction endpoint words");
+  console.log(JSON.stringify({...r.stats,physicalPairsOfPlanes:physicalPairs,projectedPairsOfPlanes:projectionPairs,parity},null,2));
+  if(process.argv[2]==="--all-lines")console.log(JSON.stringify(r.physical));
 }
-if(physicalPairs[0]!==4||physicalPairs[3]!==24||projectionPairs[4]!==4||projectionPairs[5]!==24)throw Error("external incidence mismatch");
-const parity=d.negativeDirections.map(L=>L.filter(v=>v<4).reduce((w,i)=>w|(1<<i),0));
-if(String(parity)!=="0,3,5,6,9,10,12,15")throw Error("unexpected four-direction endpoint words");
-console.log(JSON.stringify({...r.stats,physicalPairsOfPlanes:physicalPairs,projectedPairsOfPlanes:projectionPairs,parity},null,2));
-if(process.argv[2]==="--all-lines")console.log(JSON.stringify(r.physical));
