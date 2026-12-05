@@ -1,6 +1,9 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1_H1_R1_H2_R1_H2_R1
 
 /-!
+@OjusSinghal previously excluded 83 in `odd_sieve_extra` using 997 and 499
+(upstream PR #81300). This specialization uses a different prime certificate.
+
 The parent reduction excludes prime factors in residue class four modulo five.
 For `83 ∣ a`, `3 ∣ a` and `a ≡ 2 (mod 4)`, the odd multiple of 498 in the
 exponent forces the forbidden prime 218166829 to divide `2 ^ a + 1`.
