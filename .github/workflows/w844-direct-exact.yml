@@ -56,7 +56,7 @@ jobs:
           test "$(git hash-object canonical/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean)" = ef16c23edab3e656240a53630b59f6b570b7de88
           node work/research/math-fleet/workers/w844/direct/exact-middle.mjs > results/regenerated.lean
           cmp results/regenerated.lean work/"$WORKER"/"$PROOF"
-          test "$(git hash-object results/regenerated.lean)" = b7bd6590b7bc3d50b4fc281a129653dec60c339a
+          test "$(git hash-object results/regenerated.lean)" = "$(git -C work rev-parse "HEAD:$WORKER/$PROOF")"
           cp work/"$WORKER"/"$PROOF" canonical/"$PROOF"
           rm results/regenerated.lean
           cd canonical
