@@ -66,10 +66,10 @@ theorem high_mask_of_extension (q : State) (K R a b A B bw qw : Nat)
     rw [pK] at hs
     grind
   have hi := congrArg Int.ofNat hh
-  simp only [Int.ofNat_add,Int.ofNat_mul] at hi
+  simp only [Int.natCast_add,Int.natCast_mul] at hi
   have hi' : (3+(L:Int)*bw)+(1+(L:Int)*qw)*localMask bs =
       (L:Int)*((B:Int)*(2^b:Nat)-(2^a*u+v:Nat)) := by
-    simp only [Int.ofNat_add,Int.ofNat_mul] at *
+    simp only [Int.natCast_add,Int.natCast_mul] at *
     grind
   have z := DyadicForcedBlock.mask_of_linear_equation (L:Int) bw qw (localMask bs)
     ((B:Int)*(2^b:Nat)-(2^a*u+v:Nat)) (by omega) (by omega) (by omega) hi'

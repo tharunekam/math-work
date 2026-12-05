@@ -19,7 +19,7 @@ theorem exponentSum_ge_count (bs : List Bool) (k : Nat) :
 
 theorem rising_pos (d n : Nat) (hd : 0<d) : 0<rising d n := by
   induction n with
-  | zero => decide
+  | zero => exact Nat.zero_lt_one
   | succ n ih => exact Nat.mul_pos ih (by omega)
 
 theorem mono_chain (q : State) (mono : ∀d,q d≤q (d+1)) (d n : Nat) :
@@ -49,7 +49,8 @@ theorem affine_growth_exponent (A B K j D : Nat) (hA : 0<A) (hD : 0<D)
   have gt : A<2^D*A := by
     have t := Nat.mul_le_mul_right A big
     omega
-  by_contra hj
+  by_cases hj : K+D<j
+  · exact hj
   have le := Nat.pow_le_pow_right (by decide : 0<2) (show j≤K+D by omega)
   have ble := Nat.mul_le_mul_left B le
   rw [Nat.pow_add] at ble
