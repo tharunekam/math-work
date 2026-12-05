@@ -49,15 +49,17 @@ jobs:
           cd formal
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
-          cp "$packet/symmetry/AntipodalHull.lean" AntipodalHull.lean
-          echo "::group::AntipodalHull"
-          sha256sum AntipodalHull.lean
-          echo "+ lean -o AntipodalHull.olean AntipodalHull.lean"
+          for name in AntipodalHull AntipodalVertex; do
+          cp "$packet/symmetry/$name.lean" "$name.lean"
+          echo "::group::$name"
+          sha256sum "$name.lean"
+          echo "+ lean -o $name.olean $name.lean"
           set +e
-          lean -o AntipodalHull.olean AntipodalHull.lean 2>&1 | tee AntipodalHull.log
+          lean -o $name.olean $name.lean 2>&1 | tee "$name.log"
           status=("${PIPESTATUS[@]}")
           set -e
           echo "Lean exit ${status[0]}"
           test "${status[0]}" = 0 && test "${status[1]}" = 0
-          python "$packet/checks/audit_lean_log.py" AntipodalHull.lean AntipodalHull.log
+          python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log"
           echo "::endgroup::"
+          done
