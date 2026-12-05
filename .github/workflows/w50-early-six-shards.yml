@@ -1,0 +1,193 @@
+name: Check 275456 six-site extension rows in eight durable shards
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/early_six_shards.sh
+      - .github/workflows/w50-early-six-shards.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MixedGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternSoundness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternRestriction.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageRows.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCatalogue.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageRooted.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageBase.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/EarlyCoverage.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ReducedExcluded.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/EarlyPolicy.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageBaseEncode.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageEmbedding.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageExtension.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCubes.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CubeEmbedding.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageInduction.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageBaseGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/RootedEmbedding.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/RootedRangeInduction.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/EarlyGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/AlgebraicCatalogue.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_actual_exclusions.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/emit_pattern_certificate.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/four_colour_kernel.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/four-colour-small.jsonl
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/four-6.jsonl.gz
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/relaxed-nine-selected.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_early.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_level.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/witness-manifest.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/witnesses-5.xz
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/witnesses-6.xz
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/EarlyGeometryApplied.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-early-six-shards
+  cancel-in-progress: false
+jobs:
+  foundation:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    steps:
+      - name: Read certificate sources and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Check foundation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          export LEAN_PATH="$(python -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))')"
+          bash "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/early_six_shards.sh" foundation
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-early-six-foundation
+          path: early-six-foundation.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+  parents:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - name: Read certificate sources and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Load the exact Lean core compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check parents
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          bash "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/early_six_shards.sh" parents
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-early-six-parents-${{ matrix.shard }}
+          path: early-six-parents-*.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+  assemble:
+    needs: [foundation, parents]
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    steps:
+      - name: Read certificate sources and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w50-early-six-*
+          path: inputs
+          merge-multiple: true
+      - name: Check assemble
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          export LEAN_PATH="$(python -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))')"
+          bash "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/early_six_shards.sh" assemble
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-early-six-objects
+          path: early-six.tar.zst
+          if-no-files-found: error
+          compression-level: 0

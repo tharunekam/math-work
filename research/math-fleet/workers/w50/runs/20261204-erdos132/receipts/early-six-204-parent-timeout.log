@@ -1,0 +1,1051 @@
+﻿2026-12-05T09:48:30.2184124Z Current runner version: '2.338.2'
+2026-12-05T09:48:30.2208366Z ##[group]Runner Image Provisioner
+2026-12-05T09:48:30.2209284Z Hosted Compute Agent
+2026-12-05T09:48:30.2210212Z Version: 20261111.635
+2026-12-05T09:48:30.2210937Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T09:48:30.2211692Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T09:48:30.2212497Z Worker ID: {11094ac5-4765-4938-874b-9619d77b712c}
+2026-12-05T09:48:30.2213250Z Region: westus2
+2026-12-05T09:48:30.2213865Z Cloud: Azure
+2026-12-05T09:48:30.2214475Z ##[endgroup]
+2026-12-05T09:48:30.2215973Z ##[group]Operating System
+2026-12-05T09:48:30.2216763Z Ubuntu
+2026-12-05T09:48:30.2217320Z 22.04.5
+2026-12-05T09:48:30.2217903Z LTS
+2026-12-05T09:48:30.2218491Z ##[endgroup]
+2026-12-05T09:48:30.2219075Z ##[group]Runner Image
+2026-12-05T09:48:30.2219781Z Image: ubuntu-22.04
+2026-12-05T09:48:30.2220552Z Version: 20261129.378.1
+2026-12-05T09:48:30.2221951Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261129.378/images/ubuntu/Ubuntu2204-Readme.md
+2026-12-05T09:48:30.2223548Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261129.378
+2026-12-05T09:48:30.2225055Z ##[endgroup]
+2026-12-05T09:48:30.2226213Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T09:48:30.2228219Z Contents: read
+2026-12-05T09:48:30.2228878Z Metadata: read
+2026-12-05T09:48:30.2229541Z ##[endgroup]
+2026-12-05T09:48:30.2232201Z Secret source: Actions
+2026-12-05T09:48:30.2233275Z Cache mode: write
+2026-12-05T09:48:30.2234228Z Prepare workflow directory
+2026-12-05T09:48:30.2786245Z Prepare all required actions
+2026-12-05T09:48:30.2857708Z Getting action download info
+2026-12-05T09:48:30.5923120Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T09:48:30.8073038Z Complete job name: kernel (6)
+2026-12-05T09:48:30.8988476Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T09:48:30.8989555Z with:
+2026-12-05T09:48:30.8990220Z   persist-credentials: false
+2026-12-05T09:48:30.8991743Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+cleanup/issue84-divisor-density-proof-review/checker
+
+2026-12-05T09:48:30.8993282Z   repository: tharunekam/math-work
+2026-12-05T09:48:30.8997050Z   token: ***
+2026-12-05T09:48:30.8997497Z   ssh-strict: true
+2026-12-05T09:48:30.8997951Z   ssh-user: git
+2026-12-05T09:48:30.8998386Z   clean: true
+2026-12-05T09:48:30.8998846Z   sparse-checkout-cone-mode: true
+2026-12-05T09:48:30.8999387Z   fetch-depth: 1
+2026-12-05T09:48:30.8999831Z   fetch-tags: false
+2026-12-05T09:48:30.9000404Z   show-progress: true
+2026-12-05T09:48:30.9000868Z   lfs: false
+2026-12-05T09:48:30.9001299Z   submodules: false
+2026-12-05T09:48:30.9001776Z   set-safe-directory: true
+2026-12-05T09:48:30.9002327Z   allow-unsafe-pr-checkout: false
+2026-12-05T09:48:30.9003112Z env:
+2026-12-05T09:48:30.9003518Z   SITES: 6
+2026-12-05T09:48:30.9003940Z ##[endgroup]
+2026-12-05T09:48:31.1259396Z Syncing repository: tharunekam/math-work
+2026-12-05T09:48:31.1262493Z ##[group]Getting Git version info
+2026-12-05T09:48:31.1263828Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-05T09:48:31.1265782Z [command]/usr/bin/git version
+2026-12-05T09:48:31.1331597Z git version 2.56.1
+2026-12-05T09:48:31.1353059Z ##[endgroup]
+2026-12-05T09:48:31.1366564Z Temporarily overriding HOME='/home/runner/work/_temp/77e4efe2-307b-458d-b06e-201c641ac408' before making global git config changes
+2026-12-05T09:48:31.1369128Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T09:48:31.1371489Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T09:48:31.1415199Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-05T09:48:31.1419138Z ##[group]Initializing the repository
+2026-12-05T09:48:31.1423323Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-05T09:48:31.1519726Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T09:48:31.1521484Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T09:48:31.1522536Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T09:48:31.1523356Z hint: call:
+2026-12-05T09:48:31.1523796Z hint:
+2026-12-05T09:48:31.1524350Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T09:48:31.1525065Z hint:
+2026-12-05T09:48:31.1525704Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T09:48:31.1526734Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T09:48:31.1527565Z hint:
+2026-12-05T09:48:31.1528011Z hint: 	git branch -m <name>
+2026-12-05T09:48:31.1528550Z hint:
+2026-12-05T09:48:31.1529240Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T09:48:31.1535499Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-05T09:48:31.1545883Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T09:48:31.1584571Z ##[endgroup]
+2026-12-05T09:48:31.1585380Z ##[group]Disabling automatic garbage collection
+2026-12-05T09:48:31.1588324Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T09:48:31.1622333Z ##[endgroup]
+2026-12-05T09:48:31.1623076Z ##[group]Setting up auth
+2026-12-05T09:48:31.1628803Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T09:48:31.1662542Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T09:48:31.2032931Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T09:48:31.2066370Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T09:48:31.2317996Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T09:48:31.2354074Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T09:48:31.2604797Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T09:48:31.2645677Z ##[endgroup]
+2026-12-05T09:48:31.2646696Z ##[group]Fetching the repository
+2026-12-05T09:48:31.2655394Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +893bc93a87c15848d9778df72f2447190196444e:refs/remotes/origin/research/math-fleet/w50
+2026-12-05T09:48:31.6005848Z From https://github.com/tharunekam/math-work
+2026-12-05T09:48:31.6007175Z  * [new ref]         893bc93a87c15848d9778df72f2447190196444e -> origin/research/math-fleet/w50
+2026-12-05T09:48:31.6014860Z ##[endgroup]
+2026-12-05T09:48:31.6016300Z ##[group]Determining the checkout info
+2026-12-05T09:48:31.6018009Z ##[endgroup]
+2026-12-05T09:48:31.6019357Z ##[group]Setting up sparse checkout
+2026-12-05T09:48:31.6026565Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/certificates research/math-fleet/workers/w50/runs/20261204-erdos132/checks cleanup/issue84-divisor-density-proof-review/checker
+2026-12-05T09:48:31.6067465Z ##[endgroup]
+2026-12-05T09:48:31.6068787Z ##[group]Checking out the ref
+2026-12-05T09:48:31.6073596Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w50 refs/remotes/origin/research/math-fleet/w50
+2026-12-05T09:48:31.9422767Z Switched to a new branch 'research/math-fleet/w50'
+2026-12-05T09:48:31.9430939Z branch 'research/math-fleet/w50' set up to track 'origin/research/math-fleet/w50'.
+2026-12-05T09:48:31.9435052Z ##[endgroup]
+2026-12-05T09:48:31.9481327Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T09:48:31.9509337Z 893bc93a87c15848d9778df72f2447190196444e
+2026-12-05T09:48:31.9519057Z ##[group]Removing auth
+2026-12-05T09:48:31.9523082Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T09:48:31.9559384Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T09:48:31.9842749Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T09:48:31.9867676Z http.https://github.com/.extraheader
+2026-12-05T09:48:31.9875982Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T09:48:31.9911995Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T09:48:32.0168852Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T09:48:32.0201325Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T09:48:32.0457595Z ##[endgroup]
+2026-12-05T09:48:32.0711179Z ##[group]Run set -euo pipefail
+2026-12-05T09:48:32.0712579Z [36;1mset -euo pipefail[0m
+2026-12-05T09:48:32.0714428Z [36;1minstaller=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-05T09:48:32.0717328Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-05T09:48:32.0720485Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1[0m
+2026-12-05T09:48:32.0722540Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-05T09:48:32.0724357Z [36;1mcd research/math-fleet/workers/w50/runs/20261204-erdos132/certificates[0m
+2026-12-05T09:48:32.0726176Z [36;1mexport LEAN_PATH="$PWD"[0m
+2026-12-05T09:48:32.0727400Z [36;1mlean --version[0m
+2026-12-05T09:48:32.0728512Z [36;1mgit rev-parse HEAD[0m
+2026-12-05T09:48:32.0730409Z [36;1msha256sum "witnesses-$SITES.xz" models.tsv emit_early.py emit_level.py[0m
+2026-12-05T09:48:32.0732521Z [36;1mpython emit_early.py "$SITES" "$RUNNER_TEMP/early"[0m
+2026-12-05T09:48:32.0734097Z [36;1mcp "$RUNNER_TEMP/early/"*.lean .[0m
+2026-12-05T09:48:32.0735416Z [36;1mcheck_one() {[0m
+2026-12-05T09:48:32.0736555Z [36;1m  local module="$1"[0m
+2026-12-05T09:48:32.0737770Z [36;1m  sha256sum "$module.lean"[0m
+2026-12-05T09:48:32.0739182Z [36;1m  echo "+ lean -j1 -o $module.olean $module.lean"[0m
+2026-12-05T09:48:32.0741441Z [36;1m  lean -j1 -o "$module.olean" "$module.lean" > "$module.log" 2>&1 || { cat "$module.log"; return 1; }[0m
+2026-12-05T09:48:32.0743497Z [36;1m  cat "$module.log"[0m
+2026-12-05T09:48:32.0745199Z [36;1m  python ../checks/audit_lean_log.py "$module.lean" "$module.log" || return 1[0m
+2026-12-05T09:48:32.0747016Z [36;1m}[0m
+2026-12-05T09:48:32.0748797Z [36;1mfor module in CoverageCore CoverageRows CoverageCatalogue CoverageRooted EarlyCoverage; do[0m
+2026-12-05T09:48:32.0750991Z [36;1m  check_one "$module"[0m
+2026-12-05T09:48:32.0752151Z [36;1mdone[0m
+2026-12-05T09:48:32.0753191Z [36;1mexport -f check_one[0m
+2026-12-05T09:48:32.0754807Z [36;1mxargs -P 4 -n 1 bash -ec 'check_one "$1"' _ < "$RUNNER_TEMP/early/roots.txt"[0m
+2026-12-05T09:48:32.0756609Z [36;1mcheck_one "AllEarly$SITES"[0m
+2026-12-05T09:48:32.0758392Z [36;1mgrep -F "Erdos132.Coverage.Early.Level$SITES.all_kept" "AllEarly$SITES.log"[0m
+2026-12-05T09:48:32.0983836Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T09:48:32.0985543Z env:
+2026-12-05T09:48:32.0986600Z   SITES: 6
+2026-12-05T09:48:32.0987661Z ##[endgroup]
+2026-12-05T09:48:32.1122505Z cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-05T09:48:32.1265074Z info: downloading installer
+2026-12-05T09:48:32.4788953Z info: default toolchain set to 'leanprover/lean4:v4.33.1'
+2026-12-05T09:48:32.4881819Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4882857Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4883885Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4884838Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4885767Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4886702Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4887663Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4888584Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4889485Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4890668Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4891585Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4892495Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.4893747Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T09:48:32.7841155Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-05T09:48:35.9067387Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-05T09:48:43.1482405Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T09:48:43.1529888Z 893bc93a87c15848d9778df72f2447190196444e
+2026-12-05T09:48:43.1562493Z 222350796c5601a66f6a02158f6a2a7eb4a1f7770146292a3b479c988c58ce35  witnesses-6.xz
+2026-12-05T09:48:43.1571745Z 896a69a6ea5656afd626777fe93ea8d0ee627d71abfeddba020c6e11465fce4e  models.tsv
+2026-12-05T09:48:43.1572844Z c0240c8cf05409787c2cc66e43e842e0bc0171fc97abc786ec97ca9ff72a15c2  emit_early.py
+2026-12-05T09:48:43.1573692Z e19a7430baf313ebeed85408968770f55f293174bb0c7d0430a3132c7bbb7a7b  emit_level.py
+2026-12-05T09:48:43.5581780Z 269 parents, 1024 rows per parent, 275456 checked witness inputs
+2026-12-05T09:48:43.5909659Z 0a834fbd7e32cd6a3ecaf89351473f19240539641bc312ec34f5dbc4fa02a780  CoverageCore.lean
+2026-12-05T09:48:43.5911338Z + lean -j1 -o CoverageCore.olean CoverageCore.lean
+2026-12-05T09:48:43.8978718Z Axiom audit passed for CoverageCore.lean
+2026-12-05T09:48:43.9018128Z 0bcf59ec5400ec52bb744b7322282a7910f31292cd7bbd134d454e69503f1cd1  CoverageRows.lean
+2026-12-05T09:48:43.9019521Z + lean -j1 -o CoverageRows.olean CoverageRows.lean
+2026-12-05T09:48:44.2141974Z 'Erdos132.Coverage.encodeRow_lt' depends on axioms: [propext]
+2026-12-05T09:48:44.2142647Z 'Erdos132.Coverage.digit_encodeRow' depends on axioms: [propext]
+2026-12-05T09:48:44.2428231Z Axiom audit passed for CoverageRows.lean
+2026-12-05T09:48:44.2482800Z 3b7db34bc2f0de9eeaa663fb0b202d9f6d0b1d40b27d6bf55601e6dab7958379  CoverageCatalogue.lean
+2026-12-05T09:48:44.2484408Z + lean -j1 -o CoverageCatalogue.olean CoverageCatalogue.lean
+2026-12-05T09:48:51.7474163Z 'Erdos132.Coverage.Catalogue.eligible_iff' depends on axioms: [propext, Quot.sound]
+2026-12-05T09:48:51.7475308Z 'Erdos132.Coverage.Catalogue.retained_nine_entries' depends on axioms: [propext]
+2026-12-05T09:48:51.7707522Z Axiom audit passed for CoverageCatalogue.lean
+2026-12-05T09:48:51.7746922Z b7b3e82578ae078e046f80dc4e66d68dbc28c88af0b6674078d28d49cfb7b60e  CoverageRooted.lean
+2026-12-05T09:48:51.7748626Z + lean -j1 -o CoverageRooted.olean CoverageRooted.lean
+2026-12-05T09:48:52.0785590Z 'Erdos132.Coverage.Batch.sound' depends on axioms: [propext, Quot.sound]
+2026-12-05T09:48:52.0786502Z 'Erdos132.Coverage.Batch.join' depends on axioms: [propext, Quot.sound]
+2026-12-05T09:48:52.0986808Z Axiom audit passed for CoverageRooted.lean
+2026-12-05T09:48:52.1026181Z da2e831ec423822f4aa2e0259a192030af503a8c128c7ddc75610c81a154d740  EarlyCoverage.lean
+2026-12-05T09:48:52.1028261Z + lean -j1 -o EarlyCoverage.olean EarlyCoverage.lean
+2026-12-05T09:48:52.3847529Z 'Erdos132.Coverage.Early.single' depends on axioms: [propext, Quot.sound]
+2026-12-05T09:48:52.3848532Z 'Erdos132.Coverage.Early.split' does not depend on any axioms
+2026-12-05T09:48:52.3849558Z 'Erdos132.Coverage.Early.block' depends on axioms: [propext, Quot.sound]
+2026-12-05T09:48:52.4046540Z Axiom audit passed for EarlyCoverage.lean
+2026-12-05T09:48:52.4133125Z 2470ee8726938b141c4d5e4676651dbeeb116d10ee8d6f512e928d980eef9c0f  Early6Parent255.lean
+2026-12-05T09:48:52.4161584Z 3221cd22fb8c0233e828b6619d91898c1508490993d59f16174221f296210119  Early6Parent256.lean
+2026-12-05T09:48:52.4190605Z + lean -j1 -o Early6Parent255.olean Early6Parent255.lean
+2026-12-05T09:48:52.4191382Z + lean -j1 -o Early6Parent256.olean Early6Parent256.lean
+2026-12-05T09:48:52.4220828Z 19c71d85950f402df36b79b975a3de6472ee22b6c6f8fdd84382476142c82d3b  Early6Parent257.lean
+2026-12-05T09:48:52.4250679Z + lean -j1 -o Early6Parent257.olean Early6Parent257.lean
+2026-12-05T09:48:52.4270937Z 1eb3d92e5d3cf8e9a16f8f7fedb4f988bad5afe0ebe5ddca9d454ecb9e4b410d  Early6Parent258.lean
+2026-12-05T09:48:52.4280740Z + lean -j1 -o Early6Parent258.olean Early6Parent258.lean
+2026-12-05T09:55:12.5291638Z 'Erdos132.Coverage.ShardN6P256R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T09:55:12.5680824Z Axiom audit passed for Early6Parent256.lean
+2026-12-05T09:55:12.5740864Z c4f79519e04f221824b8a25ac2059641c41445e544b2a47c8f4bf666b0d3cc0a  Early6Parent259.lean
+2026-12-05T09:55:12.5770713Z + lean -j1 -o Early6Parent259.olean Early6Parent259.lean
+2026-12-05T09:55:20.1764465Z 'Erdos132.Coverage.ShardN6P255R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T09:55:20.2090697Z Axiom audit passed for Early6Parent255.lean
+2026-12-05T09:55:20.2150843Z 4b314a4953d3820db33a703e3e8629a3d0bdef13a41734df20377b5f75e2948e  Early6Parent260.lean
+2026-12-05T09:55:20.2180677Z + lean -j1 -o Early6Parent260.olean Early6Parent260.lean
+2026-12-05T09:55:32.3021676Z 'Erdos132.Coverage.ShardN6P258R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T09:55:32.3361196Z Axiom audit passed for Early6Parent258.lean
+2026-12-05T09:55:32.3431990Z 3724951504dc1849acbc8c325b3e144a93022532049ca5b5ca79b674966cd826  Early6Parent261.lean
+2026-12-05T09:55:32.3432926Z + lean -j1 -o Early6Parent261.olean Early6Parent261.lean
+2026-12-05T09:55:32.4771544Z 'Erdos132.Coverage.ShardN6P257R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T09:55:32.5070912Z Axiom audit passed for Early6Parent257.lean
+2026-12-05T09:55:32.5160951Z 63a0c099bd58f82fee492145091b39d1d6475c0974aaa3f9a1512bc7a01881e4  Early6Parent262.lean
+2026-12-05T09:55:32.5161971Z + lean -j1 -o Early6Parent262.olean Early6Parent262.lean
+2026-12-05T10:01:25.6911450Z 'Erdos132.Coverage.ShardN6P262R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:01:25.7230864Z Axiom audit passed for Early6Parent262.lean
+2026-12-05T10:01:25.7301010Z b4995f9f15afa72896576fc75bf19cb3a3712ba8fa79fd10367d5bc07bac50e1  Early6Parent263.lean
+2026-12-05T10:01:25.7330624Z + lean -j1 -o Early6Parent263.olean Early6Parent263.lean
+2026-12-05T10:01:50.9251454Z 'Erdos132.Coverage.ShardN6P260R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:01:50.9574626Z Axiom audit passed for Early6Parent260.lean
+2026-12-05T10:01:50.9670891Z 9b1b24d49e1295b432da16e98dd0acac9da36d26f9b7916a1b21a565beafc4ba  Early6Parent264.lean
+2026-12-05T10:01:50.9700611Z + lean -j1 -o Early6Parent264.olean Early6Parent264.lean
+2026-12-05T10:01:55.1981619Z 'Erdos132.Coverage.ShardN6P261R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:01:55.2270913Z Axiom audit passed for Early6Parent261.lean
+2026-12-05T10:01:55.2340851Z 8b5490a2ccd6a7970da0db85c7aafbcca37ac0427d78002ab01aaedca8de15e7  Early6Parent265.lean
+2026-12-05T10:01:55.2390544Z + lean -j1 -o Early6Parent265.olean Early6Parent265.lean
+2026-12-05T10:01:59.1749756Z 'Erdos132.Coverage.ShardN6P259R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:01:59.2080665Z Axiom audit passed for Early6Parent259.lean
+2026-12-05T10:01:59.2170972Z 34c380b308797a03be0223ef7c3cb7ec45029831b3ebb94fdae9c3b06878751f  Early6Parent266.lean
+2026-12-05T10:01:59.2190690Z + lean -j1 -o Early6Parent266.olean Early6Parent266.lean
+2026-12-05T10:07:46.7251236Z 'Erdos132.Coverage.ShardN6P263R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:07:46.7540830Z Axiom audit passed for Early6Parent263.lean
+2026-12-05T10:07:46.7630914Z 912fb2c887c537791f45271be96d8aa7ce1461b14e36af7b1d66aa70ce0413ff  Early6Parent267.lean
+2026-12-05T10:07:46.7632426Z + lean -j1 -o Early6Parent267.olean Early6Parent267.lean
+2026-12-05T10:07:54.9381170Z 'Erdos132.Coverage.ShardN6P266R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:07:54.9681117Z Axiom audit passed for Early6Parent266.lean
+2026-12-05T10:07:54.9751113Z 2470d6d837a589ef36da368d14739388a1d965e9d74e348ed0772fc4cd53cab1  Early6Parent268.lean
+2026-12-05T10:07:54.9780737Z + lean -j1 -o Early6Parent268.olean Early6Parent268.lean
+2026-12-05T10:07:55.3665222Z 'Erdos132.Coverage.ShardN6P264R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:07:55.4004598Z Axiom audit passed for Early6Parent264.lean
+2026-12-05T10:07:55.4101462Z a799190d586d9ab80cdc853e72b06d34ebbd420fb2091576985c5e5754e4e4e3  Early6Parent269.lean
+2026-12-05T10:07:55.4102704Z + lean -j1 -o Early6Parent269.olean Early6Parent269.lean
+2026-12-05T10:08:21.4791432Z 'Erdos132.Coverage.ShardN6P265R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:08:21.5040686Z Axiom audit passed for Early6Parent265.lean
+2026-12-05T10:08:21.5136873Z 75b25f90b2550c1bdcfab243f6bfc651ec08103c1e80cd9ce6b417cc48d8f8d4  Early6Parent270.lean
+2026-12-05T10:08:21.5141005Z + lean -j1 -o Early6Parent270.olean Early6Parent270.lean
+2026-12-05T10:14:21.6006081Z 'Erdos132.Coverage.ShardN6P267R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:14:21.6331133Z Axiom audit passed for Early6Parent267.lean
+2026-12-05T10:14:21.6395000Z 71cbd653bdb90bc2bb6b1c8d7b6a3ef064b0b4de9db58820d9750f42e91948f5  Early6Parent271.lean
+2026-12-05T10:14:21.6399505Z + lean -j1 -o Early6Parent271.olean Early6Parent271.lean
+2026-12-05T10:14:28.6201386Z 'Erdos132.Coverage.ShardN6P269R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:14:28.6500715Z Axiom audit passed for Early6Parent269.lean
+2026-12-05T10:14:28.6600848Z e15dad6b83f9e68adae2c7ff11e52990edd9ad4b699b5ecbd3a086d2e2459266  Early6Parent272.lean
+2026-12-05T10:14:28.6621597Z + lean -j1 -o Early6Parent272.olean Early6Parent272.lean
+2026-12-05T10:14:35.0161299Z 'Erdos132.Coverage.ShardN6P268R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:14:35.0511361Z Axiom audit passed for Early6Parent268.lean
+2026-12-05T10:14:35.0671169Z 9f22e04abedc1c085c3f11a6597ccb9a3cfc7144b148540c4ff3367baf864a23  Early6Parent273.lean
+2026-12-05T10:14:35.0700667Z + lean -j1 -o Early6Parent273.olean Early6Parent273.lean
+2026-12-05T10:15:01.8991474Z 'Erdos132.Coverage.ShardN6P270R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:15:01.9330672Z Axiom audit passed for Early6Parent270.lean
+2026-12-05T10:15:01.9421431Z f305907dfa3dea7d0fd511efd92637f12290374239ae794132a6bcf80ec74812  Early6Parent274.lean
+2026-12-05T10:15:01.9422890Z + lean -j1 -o Early6Parent274.olean Early6Parent274.lean
+2026-12-05T10:21:02.6761307Z 'Erdos132.Coverage.ShardN6P273R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:21:02.7090860Z Axiom audit passed for Early6Parent273.lean
+2026-12-05T10:21:02.7150785Z d0e2024c3a145c55c265d632b69dd2d1868b1621d3c0cc4154ed3785fd1f72d8  Early6Parent275.lean
+2026-12-05T10:21:02.7180556Z + lean -j1 -o Early6Parent275.olean Early6Parent275.lean
+2026-12-05T10:21:06.3651420Z 'Erdos132.Coverage.ShardN6P271R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:21:06.3950687Z Axiom audit passed for Early6Parent271.lean
+2026-12-05T10:21:06.4010808Z 69d785118bbefbde97dbbc47da297e7861d764e59cbfb4e81e85938a552f8f6a  Early6Parent276.lean
+2026-12-05T10:21:06.4074041Z + lean -j1 -o Early6Parent276.olean Early6Parent276.lean
+2026-12-05T10:21:19.4471209Z 'Erdos132.Coverage.ShardN6P272R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:21:19.4800750Z Axiom audit passed for Early6Parent272.lean
+2026-12-05T10:21:19.4890834Z d0ba32aa8c616a55a26192a7cb09713c917db0e1b4f536aef8e46375a581c100  Early6Parent277.lean
+2026-12-05T10:21:19.4920532Z + lean -j1 -o Early6Parent277.olean Early6Parent277.lean
+2026-12-05T10:21:41.7411561Z 'Erdos132.Coverage.ShardN6P274R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:21:41.7693732Z Axiom audit passed for Early6Parent274.lean
+2026-12-05T10:21:41.7815189Z 4f29ebb2a674701cd162aa13499b3a2c527f8e244d8e9155298e10e7946030b1  Early6Parent278.lean
+2026-12-05T10:21:41.7830731Z + lean -j1 -o Early6Parent278.olean Early6Parent278.lean
+2026-12-05T10:27:48.1911107Z 'Erdos132.Coverage.ShardN6P276R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:27:48.2210693Z Axiom audit passed for Early6Parent276.lean
+2026-12-05T10:27:48.2298440Z 25ffae7309bf8bb09abf7e5f707667982828206347d9165be906ef2742d52791  Early6Parent279.lean
+2026-12-05T10:27:48.2304102Z + lean -j1 -o Early6Parent279.olean Early6Parent279.lean
+2026-12-05T10:27:48.7436328Z 'Erdos132.Coverage.ShardN6P275R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:27:48.7800827Z Axiom audit passed for Early6Parent275.lean
+2026-12-05T10:27:48.7890896Z bc197f9e092d4b524c513aa1d1f762f74a7e49abff3c379adaf9d1cdf1753937  Early6Parent280.lean
+2026-12-05T10:27:48.7920956Z + lean -j1 -o Early6Parent280.olean Early6Parent280.lean
+2026-12-05T10:28:04.0751358Z 'Erdos132.Coverage.ShardN6P277R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:28:04.1070747Z Axiom audit passed for Early6Parent277.lean
+2026-12-05T10:28:04.1150726Z 4619d46b63549975733b97ca000f603f15866d40d7df242a9837bf26c352abab  Early6Parent281.lean
+2026-12-05T10:28:04.1170736Z + lean -j1 -o Early6Parent281.olean Early6Parent281.lean
+2026-12-05T10:28:31.6957677Z 'Erdos132.Coverage.ShardN6P278R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:28:31.7270769Z Axiom audit passed for Early6Parent278.lean
+2026-12-05T10:28:31.7350357Z c55ef2eb2fee104b759d72b7ba23b3e554ad0b9056eaa80f2084be2191f6e789  Early6Parent282.lean
+2026-12-05T10:28:31.7352120Z + lean -j1 -o Early6Parent282.olean Early6Parent282.lean
+2026-12-05T10:34:01.9871366Z 'Erdos132.Coverage.ShardN6P281R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:34:02.0140706Z Axiom audit passed for Early6Parent281.lean
+2026-12-05T10:34:02.0200833Z 28b635291ec6c02f52c5aa90e32731980ac627be699f17686f459893ba103faa  Early6Parent283.lean
+2026-12-05T10:34:02.0230704Z + lean -j1 -o Early6Parent283.olean Early6Parent283.lean
+2026-12-05T10:34:22.3313310Z 'Erdos132.Coverage.ShardN6P280R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:34:22.3720860Z Axiom audit passed for Early6Parent280.lean
+2026-12-05T10:34:22.3816059Z 119db4ae1e63ca399a5573dc9b4347255547e42ade35b80c6e5b32cb565a1058  Early6Parent284.lean
+2026-12-05T10:34:22.3820678Z + lean -j1 -o Early6Parent284.olean Early6Parent284.lean
+2026-12-05T10:34:31.8811389Z 'Erdos132.Coverage.ShardN6P279R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:34:31.9110659Z Axiom audit passed for Early6Parent279.lean
+2026-12-05T10:34:31.9200841Z 49145fe0cdd636b521d04bb0df31ea48754af982a04014d1377d01360047d8fe  Early6Parent285.lean
+2026-12-05T10:34:31.9230610Z + lean -j1 -o Early6Parent285.olean Early6Parent285.lean
+2026-12-05T10:35:20.8672250Z 'Erdos132.Coverage.ShardN6P282R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:35:20.8970844Z Axiom audit passed for Early6Parent282.lean
+2026-12-05T10:35:20.9026227Z fbd0d610eefcca261f6c60c15046cb2ef5cd48386913ee27bcd710cddd845cdd  Early6Parent286.lean
+2026-12-05T10:35:20.9032109Z + lean -j1 -o Early6Parent286.olean Early6Parent286.lean
+2026-12-05T10:40:37.3772191Z 'Erdos132.Coverage.ShardN6P283R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:40:37.4066973Z Axiom audit passed for Early6Parent283.lean
+2026-12-05T10:40:37.4161163Z 51bb9e4690e6a685348a179d7130c7b606f7704165d8a55faa217902919cfa0c  Early6Parent287.lean
+2026-12-05T10:40:37.4163974Z + lean -j1 -o Early6Parent287.olean Early6Parent287.lean
+2026-12-05T10:40:52.2326009Z 'Erdos132.Coverage.ShardN6P284R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:40:52.2630830Z Axiom audit passed for Early6Parent284.lean
+2026-12-05T10:40:52.2720811Z 3f5dcc0eb22788a6dae585235a630c2bd22f5ce35ec68e502e4b4221e2fb6b9c  Early6Parent288.lean
+2026-12-05T10:40:52.2750486Z + lean -j1 -o Early6Parent288.olean Early6Parent288.lean
+2026-12-05T10:41:16.2371315Z 'Erdos132.Coverage.ShardN6P285R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:41:16.2670789Z Axiom audit passed for Early6Parent285.lean
+2026-12-05T10:41:16.2748042Z 5ad52d2a54568cabb072708b66a6171d6b31b8e14747cee6d0e1ec5ab6202cd9  Early6Parent289.lean
+2026-12-05T10:41:16.2752956Z + lean -j1 -o Early6Parent289.olean Early6Parent289.lean
+2026-12-05T10:41:45.9861580Z 'Erdos132.Coverage.ShardN6P286R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:41:46.0160790Z Axiom audit passed for Early6Parent286.lean
+2026-12-05T10:41:46.0220778Z 78ec9ea8a42fb79bf75af408aee89f7d1de3db9a5d09cc70f2d3c667c356717a  Early6Parent290.lean
+2026-12-05T10:41:46.0260685Z + lean -j1 -o Early6Parent290.olean Early6Parent290.lean
+2026-12-05T10:47:03.3891376Z 'Erdos132.Coverage.ShardN6P287R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:47:03.4190790Z Axiom audit passed for Early6Parent287.lean
+2026-12-05T10:47:03.4261219Z 766d48f74d92758b9ba3e92dfef87ed5c96660a6178304fcf7dfcf5091d31760  Early6Parent291.lean
+2026-12-05T10:47:03.4262466Z + lean -j1 -o Early6Parent291.olean Early6Parent291.lean
+2026-12-05T10:47:20.1771986Z 'Erdos132.Coverage.ShardN6P289R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:47:20.2060692Z Axiom audit passed for Early6Parent289.lean
+2026-12-05T10:47:20.2141534Z 546db1e851b163be9994f6e417c37c2643484f4e346ca54573a1266f70866f5e  Early6Parent292.lean
+2026-12-05T10:47:20.2142878Z + lean -j1 -o Early6Parent292.olean Early6Parent292.lean
+2026-12-05T10:47:28.2815302Z 'Erdos132.Coverage.ShardN6P288R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:47:28.3130622Z Axiom audit passed for Early6Parent288.lean
+2026-12-05T10:47:28.3219070Z 2e51d776f0a6ef83b4f086eaf0581f680fceb6b72a26b1f1e9c0eef5b06e983e  Early6Parent293.lean
+2026-12-05T10:47:28.3221212Z + lean -j1 -o Early6Parent293.olean Early6Parent293.lean
+2026-12-05T10:48:33.8925798Z 'Erdos132.Coverage.ShardN6P290R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:48:33.9260808Z Axiom audit passed for Early6Parent290.lean
+2026-12-05T10:48:33.9340889Z ebb40c34c6d246e1ac8a8c388b49d1b29abe8f09aa24e69c889b09d70018cda8  Early6Parent294.lean
+2026-12-05T10:48:33.9370551Z + lean -j1 -o Early6Parent294.olean Early6Parent294.lean
+2026-12-05T10:53:37.6001513Z 'Erdos132.Coverage.ShardN6P291R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:53:37.6300898Z Axiom audit passed for Early6Parent291.lean
+2026-12-05T10:53:37.6360791Z dbbaa754a7440dee406cd743113e7300eb09a715d338bef638648f8d27600953  Early6Parent295.lean
+2026-12-05T10:53:37.6362037Z + lean -j1 -o Early6Parent295.olean Early6Parent295.lean
+2026-12-05T10:54:03.5445315Z 'Erdos132.Coverage.ShardN6P293R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:54:03.5780829Z Axiom audit passed for Early6Parent293.lean
+2026-12-05T10:54:03.5858335Z 3ff933626fd5be0a65996b985860bf8070cc9d6d6b800bc361d1be442c5db135  Early6Parent296.lean
+2026-12-05T10:54:03.5862617Z + lean -j1 -o Early6Parent296.olean Early6Parent296.lean
+2026-12-05T10:54:03.6596498Z 'Erdos132.Coverage.ShardN6P292R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:54:03.6940799Z Axiom audit passed for Early6Parent292.lean
+2026-12-05T10:54:03.7011020Z c4577eace9ee2176881f1f1b56bba1ef1eaf1bb0d9dc4e98ab03bfe185638825  Early6Parent297.lean
+2026-12-05T10:54:03.7040736Z + lean -j1 -o Early6Parent297.olean Early6Parent297.lean
+2026-12-05T10:55:24.9789574Z 'Erdos132.Coverage.ShardN6P294R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:55:25.0110833Z Axiom audit passed for Early6Parent294.lean
+2026-12-05T10:55:25.0191098Z 19e17c577325b8ffc7bd8f4491b1f27fd05e90484c6472ebff31e4e3efa2e5df  Early6Parent298.lean
+2026-12-05T10:55:25.0200554Z + lean -j1 -o Early6Parent298.olean Early6Parent298.lean
+2026-12-05T11:00:13.5802452Z 'Erdos132.Coverage.ShardN6P295R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:00:13.6101114Z Axiom audit passed for Early6Parent295.lean
+2026-12-05T11:00:13.6151598Z 4fbb079a7ca19cb52e5373bc1860c552bd4b459d0775c5d00de0ae5c95383672  Early6Parent299.lean
+2026-12-05T11:00:13.6155773Z + lean -j1 -o Early6Parent299.olean Early6Parent299.lean
+2026-12-05T11:00:34.1181259Z 'Erdos132.Coverage.ShardN6P296R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:00:34.1481247Z Axiom audit passed for Early6Parent296.lean
+2026-12-05T11:00:34.1570803Z df2de7bfeec896b654dc59230226a8407d9964c074838e549910b1c159956d28  Early6Parent300.lean
+2026-12-05T11:00:34.1600546Z + lean -j1 -o Early6Parent300.olean Early6Parent300.lean
+2026-12-05T11:00:49.0814854Z 'Erdos132.Coverage.ShardN6P297R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:00:49.1143863Z Axiom audit passed for Early6Parent297.lean
+2026-12-05T11:00:49.1236426Z 1a98b35e77eb745c863f54bfb4235fd3d34a8c43f1a5ab4a8f20bff095de7f7e  Early6Parent301.lean
+2026-12-05T11:00:49.1237738Z + lean -j1 -o Early6Parent301.olean Early6Parent301.lean
+2026-12-05T11:01:46.1812342Z 'Erdos132.Coverage.ShardN6P298R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:01:46.2139675Z Axiom audit passed for Early6Parent298.lean
+2026-12-05T11:01:46.2229206Z ea5b3062213de653f6ceb77028b51649468a6e6db4a8bcd33161c04253fe5805  Early6Parent302.lean
+2026-12-05T11:01:46.2234252Z + lean -j1 -o Early6Parent302.olean Early6Parent302.lean
+2026-12-05T11:06:50.7381432Z 'Erdos132.Coverage.ShardN6P299R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:06:50.7680767Z Axiom audit passed for Early6Parent299.lean
+2026-12-05T11:06:50.7755627Z 2b8003be292e8fc6aed1f497ce8c529f163f7ca74d266f3c3a6d57872a57bfac  Early6Parent303.lean
+2026-12-05T11:06:50.7756931Z + lean -j1 -o Early6Parent303.olean Early6Parent303.lean
+2026-12-05T11:07:13.5801376Z 'Erdos132.Coverage.ShardN6P300R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:07:13.6110712Z Axiom audit passed for Early6Parent300.lean
+2026-12-05T11:07:13.6177137Z e04db6dd9066a45dce5cab154bff61be93817f4f2ea14fd778d0b4c352ecc907  Early6Parent304.lean
+2026-12-05T11:07:13.6190683Z + lean -j1 -o Early6Parent304.olean Early6Parent304.lean
+2026-12-05T11:07:19.3221554Z 'Erdos132.Coverage.ShardN6P301R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:07:19.3550594Z Axiom audit passed for Early6Parent301.lean
+2026-12-05T11:07:19.3610773Z b68201e3f6a5fdc75656f8b2b4723a7b96b046fa61258d4c6266e4b6f4122515  Early6Parent305.lean
+2026-12-05T11:07:19.3640543Z + lean -j1 -o Early6Parent305.olean Early6Parent305.lean
+2026-12-05T11:08:10.9436701Z 'Erdos132.Coverage.ShardN6P302R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:08:10.9760799Z Axiom audit passed for Early6Parent302.lean
+2026-12-05T11:08:10.9850983Z 0287eba7774b59f1e6cc961acc6bdb0af511e13d42f9eb748cd0ec1e36e703c3  Early6Parent306.lean
+2026-12-05T11:08:10.9880915Z + lean -j1 -o Early6Parent306.olean Early6Parent306.lean
+2026-12-05T11:13:15.6488958Z 'Erdos132.Coverage.ShardN6P303R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:13:15.6820764Z Axiom audit passed for Early6Parent303.lean
+2026-12-05T11:13:15.6890984Z c4afc7a9dd74ddfeb0006f8105cbaf9cd42de51a98819f5bb0e2c80fce1fb972  Early6Parent307.lean
+2026-12-05T11:13:15.6891970Z + lean -j1 -o Early6Parent307.olean Early6Parent307.lean
+2026-12-05T11:13:33.6516707Z 'Erdos132.Coverage.ShardN6P304R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:13:33.6860830Z Axiom audit passed for Early6Parent304.lean
+2026-12-05T11:13:33.6940774Z e10935d3ee5b8a69c12d47cdace66052f28a68d2a2f90917c8e59a4ae14efeac  Early6Parent308.lean
+2026-12-05T11:13:33.6970484Z + lean -j1 -o Early6Parent308.olean Early6Parent308.lean
+2026-12-05T11:13:56.0241358Z 'Erdos132.Coverage.ShardN6P305R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:13:56.0540924Z Axiom audit passed for Early6Parent305.lean
+2026-12-05T11:13:56.0626231Z 4c51c07862801e3bede827bf28d2c69eae2aebb663b09ea9ebab107c36c7e36f  Early6Parent309.lean
+2026-12-05T11:13:56.0627726Z + lean -j1 -o Early6Parent309.olean Early6Parent309.lean
+2026-12-05T11:14:42.6531332Z 'Erdos132.Coverage.ShardN6P306R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:14:42.6830674Z Axiom audit passed for Early6Parent306.lean
+2026-12-05T11:14:42.6911522Z 3ce60789e8302cce244d6a6707ed509ee3d94ece721f8f96cffcd2de342e7796  Early6Parent310.lean
+2026-12-05T11:14:42.6912482Z + lean -j1 -o Early6Parent310.olean Early6Parent310.lean
+2026-12-05T11:19:45.0631224Z 'Erdos132.Coverage.ShardN6P307R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:19:45.0932493Z Axiom audit passed for Early6Parent307.lean
+2026-12-05T11:19:45.0973131Z 833870f23c2e2bf67defad9542b7cb5d1fcd5c61b993e375cea30fdcf15e6ece  Early6Parent311.lean
+2026-12-05T11:19:45.0974408Z + lean -j1 -o Early6Parent311.olean Early6Parent311.lean
+2026-12-05T11:20:09.2011082Z 'Erdos132.Coverage.ShardN6P308R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:20:09.2310742Z Axiom audit passed for Early6Parent308.lean
+2026-12-05T11:20:09.2400877Z 519aba8456371e64eda99255442bff61397266d9b3f4cd427bd30a2ca1fd5a20  Early6Parent312.lean
+2026-12-05T11:20:09.2430570Z + lean -j1 -o Early6Parent312.olean Early6Parent312.lean
+2026-12-05T11:20:28.8965801Z 'Erdos132.Coverage.ShardN6P309R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:20:28.9290704Z Axiom audit passed for Early6Parent309.lean
+2026-12-05T11:20:28.9381081Z c0429b12919cef22338ff1f8de25d87c106c02ab773070c4a4e4dbf00f918495  Early6Parent313.lean
+2026-12-05T11:20:28.9382429Z + lean -j1 -o Early6Parent313.olean Early6Parent313.lean
+2026-12-05T11:21:15.1600677Z 'Erdos132.Coverage.ShardN6P310R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:21:15.1930792Z Axiom audit passed for Early6Parent310.lean
+2026-12-05T11:21:15.1997898Z 965c9684a62e3fe6d90f346c64a35de0b425e938895418b694fe7c523b89f334  Early6Parent314.lean
+2026-12-05T11:21:15.2004090Z + lean -j1 -o Early6Parent314.olean Early6Parent314.lean
+2026-12-05T11:26:18.0321289Z 'Erdos132.Coverage.ShardN6P311R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:26:18.0620824Z Axiom audit passed for Early6Parent311.lean
+2026-12-05T11:26:18.0675433Z c1b062ecc6fec0178737d57fccb51d336b1cd4ef33211c6d99767a31ccdaf8a7  Early6Parent315.lean
+2026-12-05T11:26:18.0681488Z + lean -j1 -o Early6Parent315.olean Early6Parent315.lean
+2026-12-05T11:26:40.6891451Z 'Erdos132.Coverage.ShardN6P313R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:26:40.7180554Z Axiom audit passed for Early6Parent313.lean
+2026-12-05T11:26:40.7256478Z dc9e1ec4e6decf062482895634f13c43f4db5e9cf42a2afa399551e46fc2d196  Early6Parent316.lean
+2026-12-05T11:26:40.7257810Z + lean -j1 -o Early6Parent316.olean Early6Parent316.lean
+2026-12-05T11:26:44.2031349Z 'Erdos132.Coverage.ShardN6P312R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:26:44.2360866Z Axiom audit passed for Early6Parent312.lean
+2026-12-05T11:26:44.2440780Z bff823a4d32892851f86e3e2cc8cf59896b2a3a1d90df38884cc9cb31a765d7b  Early6Parent317.lean
+2026-12-05T11:26:44.2470545Z + lean -j1 -o Early6Parent317.olean Early6Parent317.lean
+2026-12-05T11:27:34.4156257Z 'Erdos132.Coverage.ShardN6P314R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:27:34.4470687Z Axiom audit passed for Early6Parent314.lean
+2026-12-05T11:27:34.4557899Z d13baa9b30978fb9c3b93d3708b14c3f7bda5e18f27ff147a0803da12436d845  Early6Parent318.lean
+2026-12-05T11:27:34.4559067Z + lean -j1 -o Early6Parent318.olean Early6Parent318.lean
+2026-12-05T11:32:29.8202514Z 'Erdos132.Coverage.ShardN6P317R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:32:29.8510814Z Axiom audit passed for Early6Parent317.lean
+2026-12-05T11:32:29.8600816Z 68beea67fa87887f6586dd4dfb339731840d822305ac1b977ea0deae1e0fd625  Early6Parent319.lean
+2026-12-05T11:32:29.8630563Z + lean -j1 -o Early6Parent319.olean Early6Parent319.lean
+2026-12-05T11:32:46.6261269Z 'Erdos132.Coverage.ShardN6P315R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:32:46.6590794Z Axiom audit passed for Early6Parent315.lean
+2026-12-05T11:32:46.6680927Z ffc0563a98914f8996ae4868628daaa9ed289997dfd06e5dd58dd7cde98f3538  Early6Parent320.lean
+2026-12-05T11:32:46.6740777Z + lean -j1 -o Early6Parent320.olean Early6Parent320.lean
+2026-12-05T11:33:10.2971003Z 'Erdos132.Coverage.ShardN6P316R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:33:10.3310744Z Axiom audit passed for Early6Parent316.lean
+2026-12-05T11:33:10.3370738Z 2b35e0f473448bd94163dc35b3edde70badbd215d1519a4975a78cbaf184eef8  Early6Parent321.lean
+2026-12-05T11:33:10.3430521Z + lean -j1 -o Early6Parent321.olean Early6Parent321.lean
+2026-12-05T11:33:55.9725611Z 'Erdos132.Coverage.ShardN6P318R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:33:56.0030661Z Axiom audit passed for Early6Parent318.lean
+2026-12-05T11:33:56.0141099Z 4c8497cceebeafe6ac3b18932fee653a31fe9962bbb3e7cd137f2adf3985709a  Early6Parent322.lean
+2026-12-05T11:33:56.0151018Z + lean -j1 -o Early6Parent322.olean Early6Parent322.lean
+2026-12-05T11:38:45.4848461Z 'Erdos132.Coverage.ShardN6P319R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:38:45.5160695Z Axiom audit passed for Early6Parent319.lean
+2026-12-05T11:38:45.5226571Z dcde7bd6bace533cd06a203bc217aacee5272a0351c87d85c5dafa6fbd2e85f1  Early6Parent323.lean
+2026-12-05T11:38:45.5230877Z + lean -j1 -o Early6Parent323.olean Early6Parent323.lean
+2026-12-05T11:38:48.6121202Z 'Erdos132.Coverage.ShardN6P320R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:38:48.6420509Z Axiom audit passed for Early6Parent320.lean
+2026-12-05T11:38:48.6506724Z 84ba9427c2fd0a5890e96296dfdb7ea926f636e8455353c0b829b62fa8b4585a  Early6Parent324.lean
+2026-12-05T11:38:48.6511105Z + lean -j1 -o Early6Parent324.olean Early6Parent324.lean
+2026-12-05T11:39:40.3021386Z 'Erdos132.Coverage.ShardN6P321R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:39:40.3333641Z Axiom audit passed for Early6Parent321.lean
+2026-12-05T11:39:40.3432317Z b184a7b86ba6f2489ac44e67b47348f6e1cbd3d774ff68de03762782c63943d0  Early6Parent325.lean
+2026-12-05T11:39:40.3440705Z + lean -j1 -o Early6Parent325.olean Early6Parent325.lean
+2026-12-05T11:40:22.8421448Z 'Erdos132.Coverage.ShardN6P322R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:40:22.8740809Z Axiom audit passed for Early6Parent322.lean
+2026-12-05T11:40:22.8810891Z a7804fd1b43be1b728903f474acb927b838c7ecc744b7d6b4e60febf010ecac6  Early6Parent326.lean
+2026-12-05T11:40:22.8850576Z + lean -j1 -o Early6Parent326.olean Early6Parent326.lean
+2026-12-05T11:44:56.5051187Z 'Erdos132.Coverage.ShardN6P323R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:44:56.5369724Z Axiom audit passed for Early6Parent323.lean
+2026-12-05T11:44:56.5541010Z ceda230e017280ad60e8ce4f9f376db4a2fe4173413c52556c6e3ecb02da4a03  Early6Parent327.lean
+2026-12-05T11:44:56.5571029Z + lean -j1 -o Early6Parent327.olean Early6Parent327.lean
+2026-12-05T11:45:30.6586669Z 'Erdos132.Coverage.ShardN6P324R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:45:30.6870804Z Axiom audit passed for Early6Parent324.lean
+2026-12-05T11:45:30.6948177Z 43290e87c6cfb5702379902681c47dc6b3d941fd4ac791d740c54890a60d0c02  Early6Parent328.lean
+2026-12-05T11:45:30.6952584Z + lean -j1 -o Early6Parent328.olean Early6Parent328.lean
+2026-12-05T11:45:54.5453304Z 'Erdos132.Coverage.ShardN6P325R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:45:54.5780799Z Axiom audit passed for Early6Parent325.lean
+2026-12-05T11:45:54.5846296Z d582339009ba56cc97b0410ccf80cdb025360aa380505035843138f5529c18ed  Early6Parent329.lean
+2026-12-05T11:45:54.5862008Z + lean -j1 -o Early6Parent329.olean Early6Parent329.lean
+2026-12-05T11:46:57.6861397Z 'Erdos132.Coverage.ShardN6P326R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:46:57.7160707Z Axiom audit passed for Early6Parent326.lean
+2026-12-05T11:46:57.7250847Z 20d51fee93a30c56e0bdd147c5b2f305a2ddbe303eecd27a96bb0fe5aa25ba6b  Early6Parent330.lean
+2026-12-05T11:46:57.7270648Z + lean -j1 -o Early6Parent330.olean Early6Parent330.lean
+2026-12-05T11:51:40.7018496Z 'Erdos132.Coverage.ShardN6P327R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:51:40.7351505Z Axiom audit passed for Early6Parent327.lean
+2026-12-05T11:51:40.7411084Z c9eec9def5f5bad895c15a67eb4e192d039cb6e44c6a322f54b86f34d795fab2  Early6Parent331.lean
+2026-12-05T11:51:40.7412545Z + lean -j1 -o Early6Parent331.olean Early6Parent331.lean
+2026-12-05T11:52:09.9711483Z 'Erdos132.Coverage.ShardN6P328R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:52:10.0007538Z Axiom audit passed for Early6Parent328.lean
+2026-12-05T11:52:10.0110969Z 3259db62974cf4a64a0cbf27b8e5bb2fa8dced677ac08b7798a171e1fc20f1e1  Early6Parent332.lean
+2026-12-05T11:52:10.0140549Z + lean -j1 -o Early6Parent332.olean Early6Parent332.lean
+2026-12-05T11:52:34.2213121Z 'Erdos132.Coverage.ShardN6P329R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:52:34.2533453Z Axiom audit passed for Early6Parent329.lean
+2026-12-05T11:52:34.2620380Z 80edab68392781a815abc857547c1fbefc0cbc1050d7ea45130057957b2b85ad  Early6Parent333.lean
+2026-12-05T11:52:34.2626421Z + lean -j1 -o Early6Parent333.olean Early6Parent333.lean
+2026-12-05T11:53:29.1189558Z 'Erdos132.Coverage.ShardN6P330R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:53:29.1521002Z Axiom audit passed for Early6Parent330.lean
+2026-12-05T11:53:29.1611018Z 9851ee82a31d417c72375180265255ea569549da5b5507f46b800f509b81295c  Early6Parent334.lean
+2026-12-05T11:53:29.1612329Z + lean -j1 -o Early6Parent334.olean Early6Parent334.lean
+2026-12-05T11:58:09.0751345Z 'Erdos132.Coverage.ShardN6P331R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:58:09.1050916Z Axiom audit passed for Early6Parent331.lean
+2026-12-05T11:58:09.1140924Z 696c826d187fdcc212c84178951d500ace08f8fe827175848caeae4a04bbb031  Early6Parent335.lean
+2026-12-05T11:58:09.1170618Z + lean -j1 -o Early6Parent335.olean Early6Parent335.lean
+2026-12-05T11:58:49.1599675Z 'Erdos132.Coverage.ShardN6P332R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:58:49.1920990Z Axiom audit passed for Early6Parent332.lean
+2026-12-05T11:58:49.1980759Z 98447c6719516f078b4c783661e269447b0857b0b4ee238e2372665d4eaa60bd  Early6Parent336.lean
+2026-12-05T11:58:49.2030566Z + lean -j1 -o Early6Parent336.olean Early6Parent336.lean
+2026-12-05T11:59:02.8241995Z 'Erdos132.Coverage.ShardN6P333R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:59:02.8860762Z Axiom audit passed for Early6Parent333.lean
+2026-12-05T11:59:02.8945238Z b5f1d6fa9746e24b133f859576a705f47890844aadfccee44a00b1ffcbf69d08  Early6Parent337.lean
+2026-12-05T11:59:02.8946277Z + lean -j1 -o Early6Parent337.olean Early6Parent337.lean
+2026-12-05T11:59:58.8171390Z 'Erdos132.Coverage.ShardN6P334R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T11:59:58.8466506Z Axiom audit passed for Early6Parent334.lean
+2026-12-05T11:59:58.8571032Z 16edfc8f7dad3487b69dfbbb374bffdcf0adf36df2d2b7db7b33d3defab202bb  Early6Parent338.lean
+2026-12-05T11:59:58.8620637Z + lean -j1 -o Early6Parent338.olean Early6Parent338.lean
+2026-12-05T12:04:30.4011451Z 'Erdos132.Coverage.ShardN6P335R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:04:30.4310798Z Axiom audit passed for Early6Parent335.lean
+2026-12-05T12:04:30.4370969Z 5bcc17c1a526a3ab94cf7a43bd07e96ec71f833e342b17ee75f04af9b77df74f  Early6Parent339.lean
+2026-12-05T12:04:30.4400602Z + lean -j1 -o Early6Parent339.olean Early6Parent339.lean
+2026-12-05T12:05:10.8919730Z 'Erdos132.Coverage.ShardN6P336R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:05:10.9170772Z Axiom audit passed for Early6Parent336.lean
+2026-12-05T12:05:10.9247790Z 60105512a02d37e86a5f658da34c99f0930dfc66114242a3f357c22b00faa156  Early6Parent340.lean
+2026-12-05T12:05:10.9270638Z + lean -j1 -o Early6Parent340.olean Early6Parent340.lean
+2026-12-05T12:05:23.4381446Z 'Erdos132.Coverage.ShardN6P337R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:05:23.4670731Z Axiom audit passed for Early6Parent337.lean
+2026-12-05T12:05:23.4761357Z 803476add332c1daf75dee2b38af333367f09d31a976e7c55dc926d798b27fa4  Early6Parent341.lean
+2026-12-05T12:05:23.4762944Z + lean -j1 -o Early6Parent341.olean Early6Parent341.lean
+2026-12-05T12:06:17.3760437Z 'Erdos132.Coverage.ShardN6P338R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:06:17.4050696Z Axiom audit passed for Early6Parent338.lean
+2026-12-05T12:06:17.4126219Z b7c252736906a89e66be203a1fdc5ff22186f6453d70cb3155b70f58ff6eb7be  Early6Parent342.lean
+2026-12-05T12:06:17.4133820Z + lean -j1 -o Early6Parent342.olean Early6Parent342.lean
+2026-12-05T12:10:50.2092395Z 'Erdos132.Coverage.ShardN6P339R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:10:50.2401100Z Axiom audit passed for Early6Parent339.lean
+2026-12-05T12:10:50.2490805Z 9ea5cc24d5d713bb9f1cdbaa7d72c8e3895bf54af42d7d5d6f09dda96b1de1ca  Early6Parent343.lean
+2026-12-05T12:10:50.2520459Z + lean -j1 -o Early6Parent343.olean Early6Parent343.lean
+2026-12-05T12:11:09.3391384Z 'Erdos132.Coverage.ShardN6P340R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:11:09.3680703Z Axiom audit passed for Early6Parent340.lean
+2026-12-05T12:11:09.3766154Z 48452d7dfac74597e81d63b08176aee38aa3b4edf5887bb5a23e68f8c44b1648  Early6Parent344.lean
+2026-12-05T12:11:09.3767466Z + lean -j1 -o Early6Parent344.olean Early6Parent344.lean
+2026-12-05T12:11:38.6841312Z 'Erdos132.Coverage.ShardN6P341R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:11:38.7140801Z Axiom audit passed for Early6Parent341.lean
+2026-12-05T12:11:38.7229013Z 1b17bd1430ee0710d16ac5780c2e77abfab25d2cfde898481af2f3d182b5e663  Early6Parent345.lean
+2026-12-05T12:11:38.7230525Z + lean -j1 -o Early6Parent345.olean Early6Parent345.lean
+2026-12-05T12:12:21.3463156Z 'Erdos132.Coverage.ShardN6P342R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:12:21.3800676Z Axiom audit passed for Early6Parent342.lean
+2026-12-05T12:12:21.3860806Z 75736bb442cd4b5b3e5412d779a54c40b50287c883f59bc33830524cabf57491  Early6Parent346.lean
+2026-12-05T12:12:21.3920663Z + lean -j1 -o Early6Parent346.olean Early6Parent346.lean
+2026-12-05T12:16:52.7121318Z 'Erdos132.Coverage.ShardN6P344R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:16:52.7420930Z Axiom audit passed for Early6Parent344.lean
+2026-12-05T12:16:52.7489864Z cc36dcef6b5ee1a54758ae331c0c669807e628bcc8d459ace020e55d116ecfee  Early6Parent347.lean
+2026-12-05T12:16:52.7491239Z + lean -j1 -o Early6Parent347.olean Early6Parent347.lean
+2026-12-05T12:17:07.3231566Z 'Erdos132.Coverage.ShardN6P343R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:17:07.3530629Z Axiom audit passed for Early6Parent343.lean
+2026-12-05T12:17:07.3600828Z 5c73c82f66cbdda208bccb3639dbad754fac4276038223a5e52a191b0ac9eb19  Early6Parent348.lean
+2026-12-05T12:17:07.3604840Z + lean -j1 -o Early6Parent348.olean Early6Parent348.lean
+2026-12-05T12:18:04.7281166Z 'Erdos132.Coverage.ShardN6P345R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:18:04.7951004Z Axiom audit passed for Early6Parent345.lean
+2026-12-05T12:18:04.8060893Z 823c8186c738a7ec7969f61e7979c7de9a6ea44af5a85bb6bfdad5ee0d4eae43  Early6Parent349.lean
+2026-12-05T12:18:04.8070887Z + lean -j1 -o Early6Parent349.olean Early6Parent349.lean
+2026-12-05T12:18:19.7901356Z 'Erdos132.Coverage.ShardN6P346R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:18:19.8200621Z Axiom audit passed for Early6Parent346.lean
+2026-12-05T12:18:19.8275504Z 8abfa38da8d8dd1f5d4126b54df10a09f7f146bab46bae89df5211c6d80cc354  Early6Parent350.lean
+2026-12-05T12:18:19.8281837Z + lean -j1 -o Early6Parent350.olean Early6Parent350.lean
+2026-12-05T12:23:09.0359725Z 'Erdos132.Coverage.ShardN6P348R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:23:09.0624855Z Axiom audit passed for Early6Parent348.lean
+2026-12-05T12:23:09.0717055Z 309f1a486269f288c4c166385a54fe811a484cb5acd4d98dfe905d0d9980680e  Early6Parent351.lean
+2026-12-05T12:23:09.0724925Z + lean -j1 -o Early6Parent351.olean Early6Parent351.lean
+2026-12-05T12:23:14.0313138Z 'Erdos132.Coverage.ShardN6P347R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:23:14.0641018Z Axiom audit passed for Early6Parent347.lean
+2026-12-05T12:23:14.0751039Z c83735d8412cedec73afac5f13ae98b20cc9fb898f0781df7e349fa3b468acb6  Early6Parent352.lean
+2026-12-05T12:23:14.0810667Z + lean -j1 -o Early6Parent352.olean Early6Parent352.lean
+2026-12-05T12:24:24.4651299Z 'Erdos132.Coverage.ShardN6P350R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:24:24.4980794Z Axiom audit passed for Early6Parent350.lean
+2026-12-05T12:24:24.5050829Z 0400e5d565a0c05e0b90fdf96404154bc6c34f5bfda18da518b4828b97de958f  Early6Parent353.lean
+2026-12-05T12:24:24.5082609Z + lean -j1 -o Early6Parent353.olean Early6Parent353.lean
+2026-12-05T12:24:44.2991205Z 'Erdos132.Coverage.ShardN6P349R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:24:44.3310679Z Axiom audit passed for Early6Parent349.lean
+2026-12-05T12:24:44.3380786Z 6c3ccd32f02c09250296fc62bfe650b18153ed53d6523e80839baf0af96a1657  Early6Parent354.lean
+2026-12-05T12:24:44.3391224Z + lean -j1 -o Early6Parent354.olean Early6Parent354.lean
+2026-12-05T12:29:26.7831291Z 'Erdos132.Coverage.ShardN6P352R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:29:26.8130729Z Axiom audit passed for Early6Parent352.lean
+2026-12-05T12:29:26.8200909Z 77ce1d1b07483e2c9908be718a84d91863bdd919c92fb780ec50507c9c46129c  Early6Parent355.lean
+2026-12-05T12:29:26.8260724Z + lean -j1 -o Early6Parent355.olean Early6Parent355.lean
+2026-12-05T12:29:30.0621609Z 'Erdos132.Coverage.ShardN6P351R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:29:30.0920751Z Axiom audit passed for Early6Parent351.lean
+2026-12-05T12:29:30.1011008Z 70acd0aa6be92f993c7d81eb7a98c4794168acbdd29ae781e03a1e8eb6853ca4  Early6Parent356.lean
+2026-12-05T12:29:30.1020640Z + lean -j1 -o Early6Parent356.olean Early6Parent356.lean
+2026-12-05T12:30:51.7869418Z 'Erdos132.Coverage.ShardN6P353R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:30:51.8180873Z Axiom audit passed for Early6Parent353.lean
+2026-12-05T12:30:51.8240920Z 690c1bf893c2b6a55e8ffbd2bda8b19898e68a72caaa1f50a7d8699cd7903ba8  Early6Parent357.lean
+2026-12-05T12:30:51.8270654Z + lean -j1 -o Early6Parent357.olean Early6Parent357.lean
+2026-12-05T12:30:54.6584271Z 'Erdos132.Coverage.ShardN6P354R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:30:54.7021182Z Axiom audit passed for Early6Parent354.lean
+2026-12-05T12:30:54.7085695Z 711cc881fb9e2038ec3af14da3ba8071aa12c001f04e35fb4d3eeb27cc720789  Early6Parent358.lean
+2026-12-05T12:30:54.7087300Z + lean -j1 -o Early6Parent358.olean Early6Parent358.lean
+2026-12-05T12:35:27.8921234Z 'Erdos132.Coverage.ShardN6P356R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:35:27.9190844Z Axiom audit passed for Early6Parent356.lean
+2026-12-05T12:35:27.9250901Z e801066d28f656fb12e5ee0b5385ad6e2321f5dac85537914b83adb64ac4903e  Early6Parent359.lean
+2026-12-05T12:35:27.9251902Z + lean -j1 -o Early6Parent359.olean Early6Parent359.lean
+2026-12-05T12:35:41.2245969Z 'Erdos132.Coverage.ShardN6P355R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:35:41.2570729Z Axiom audit passed for Early6Parent355.lean
+2026-12-05T12:35:41.2660761Z 8920ec1a92152b411559befc359a800f776b543a3183716bb2c903870235faf0  Early6Parent360.lean
+2026-12-05T12:35:41.2690674Z + lean -j1 -o Early6Parent360.olean Early6Parent360.lean
+2026-12-05T12:37:15.4441339Z 'Erdos132.Coverage.ShardN6P358R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:37:15.4740873Z Axiom audit passed for Early6Parent358.lean
+2026-12-05T12:37:15.4830926Z d479d5ae6732a851e070749fc7f63aeeb90b4b40d759db2814141a82aa37ffb8  Early6Parent361.lean
+2026-12-05T12:37:15.4860533Z + lean -j1 -o Early6Parent361.olean Early6Parent361.lean
+2026-12-05T12:37:31.4941332Z 'Erdos132.Coverage.ShardN6P357R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:37:31.5271521Z Axiom audit passed for Early6Parent357.lean
+2026-12-05T12:37:31.5340541Z cf4a41704ca2e4f77a2e5634d845b5445d0be367316f026545c7bb1ddbf89187  Early6Parent362.lean
+2026-12-05T12:37:31.5371382Z + lean -j1 -o Early6Parent362.olean Early6Parent362.lean
+2026-12-05T12:42:25.9688115Z 'Erdos132.Coverage.ShardN6P359R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:42:26.0029221Z Axiom audit passed for Early6Parent359.lean
+2026-12-05T12:42:26.0128272Z 443e82612c9a3b66c5a9453c2fac7f51ad044ffdfc747823e3c12369e5f84cc6  Early6Parent363.lean
+2026-12-05T12:42:26.0130142Z + lean -j1 -o Early6Parent363.olean Early6Parent363.lean
+2026-12-05T12:42:45.9775640Z 'Erdos132.Coverage.ShardN6P360R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:42:46.0121079Z Axiom audit passed for Early6Parent360.lean
+2026-12-05T12:42:46.0208678Z 148d38eff3636ca3428be4498195b3397431c525c0b1194961db8277c3b5ed7f  Early6Parent364.lean
+2026-12-05T12:42:46.0241066Z + lean -j1 -o Early6Parent364.olean Early6Parent364.lean
+2026-12-05T12:43:53.6435404Z 'Erdos132.Coverage.ShardN6P361R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:43:53.6771065Z Axiom audit passed for Early6Parent361.lean
+2026-12-05T12:43:53.6861037Z 2bc60a2afa3d441ce8206c91b076af8a0cdf97ee3d2c86aa0ec378972d4bfa29  Early6Parent365.lean
+2026-12-05T12:43:53.6890931Z + lean -j1 -o Early6Parent365.olean Early6Parent365.lean
+2026-12-05T12:44:19.3701704Z 'Erdos132.Coverage.ShardN6P362R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:44:19.4026185Z Axiom audit passed for Early6Parent362.lean
+2026-12-05T12:44:19.4124448Z 8987df4f2d28463c3802f397df0bf7e7da92af2b9a393e08b95c6d6c27f67429  Early6Parent366.lean
+2026-12-05T12:44:19.4128803Z + lean -j1 -o Early6Parent366.olean Early6Parent366.lean
+2026-12-05T12:48:23.6251373Z 'Erdos132.Coverage.ShardN6P363R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:48:23.6570967Z Axiom audit passed for Early6Parent363.lean
+2026-12-05T12:48:23.6641000Z 7394926e31cba3cdcbcad33bf3bad6da0414388e1b12ad3a6dbd797fda90461f  Early6Parent367.lean
+2026-12-05T12:48:23.6642365Z + lean -j1 -o Early6Parent367.olean Early6Parent367.lean
+2026-12-05T12:49:30.3885942Z 'Erdos132.Coverage.ShardN6P364R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:49:30.4155815Z Axiom audit passed for Early6Parent364.lean
+2026-12-05T12:49:30.4239240Z 79f1fce621c4ce2a95c6a0db121dc5b57991f1fa72d43c711c1b7a1e154182bc  Early6Parent368.lean
+2026-12-05T12:49:30.4240691Z + lean -j1 -o Early6Parent368.olean Early6Parent368.lean
+2026-12-05T12:49:51.2727471Z 'Erdos132.Coverage.ShardN6P365R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:49:51.3030838Z Axiom audit passed for Early6Parent365.lean
+2026-12-05T12:49:51.3131869Z 0b85796e4a6d6f888e25c34b252a416cc7ccf14e6449536822a0023d545522f3  Early6Parent369.lean
+2026-12-05T12:49:51.3161546Z + lean -j1 -o Early6Parent369.olean Early6Parent369.lean
+2026-12-05T12:50:43.3941392Z 'Erdos132.Coverage.ShardN6P366R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:50:43.4240754Z Axiom audit passed for Early6Parent366.lean
+2026-12-05T12:50:43.4330906Z 6f4feac2e6f315f25ccc84e2b8a508444b7fb52b3a04e1a4fa25a9be2792775a  Early6Parent370.lean
+2026-12-05T12:50:43.4331899Z + lean -j1 -o Early6Parent370.olean Early6Parent370.lean
+2026-12-05T12:54:26.6221179Z 'Erdos132.Coverage.ShardN6P367R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:54:26.6540844Z Axiom audit passed for Early6Parent367.lean
+2026-12-05T12:54:26.6610856Z 2c8dfa744a057d9288c94e1116a4b90b77254d08c36b029577bfa5fe9d4d9a98  Early6Parent371.lean
+2026-12-05T12:54:26.6640643Z + lean -j1 -o Early6Parent371.olean Early6Parent371.lean
+2026-12-05T12:55:37.4607939Z 'Erdos132.Coverage.ShardN6P368R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:55:37.4930898Z Axiom audit passed for Early6Parent368.lean
+2026-12-05T12:55:37.5011326Z 1b077f63baac7bf1c506e78c95702478c93398d8a0db4c719e6e4ec1cf6939b2  Early6Parent372.lean
+2026-12-05T12:55:37.5040525Z + lean -j1 -o Early6Parent372.olean Early6Parent372.lean
+2026-12-05T12:55:43.8521321Z 'Erdos132.Coverage.ShardN6P369R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:55:43.8830797Z Axiom audit passed for Early6Parent369.lean
+2026-12-05T12:55:43.8919009Z 51063c6f155347f5db1ff1c7ef859ef43b9745beec9a633922509b7280d7cf74  Early6Parent373.lean
+2026-12-05T12:55:43.8920697Z + lean -j1 -o Early6Parent373.olean Early6Parent373.lean
+2026-12-05T12:56:59.0104889Z 'Erdos132.Coverage.ShardN6P370R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T12:56:59.0411154Z Axiom audit passed for Early6Parent370.lean
+2026-12-05T12:56:59.0521108Z 3a244a10ef05e6b93ad3885335a630d4b858e759a75abfec666074287a57ee69  Early6Parent374.lean
+2026-12-05T12:56:59.0523943Z + lean -j1 -o Early6Parent374.olean Early6Parent374.lean
+2026-12-05T13:00:39.6101353Z 'Erdos132.Coverage.ShardN6P371R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:00:39.6740955Z Axiom audit passed for Early6Parent371.lean
+2026-12-05T13:00:39.6921030Z b52118d6c542ffe11c2c2605833653fa9b2759b703c2ea1fb80e0ab4a6c76dac  Early6Parent375.lean
+2026-12-05T13:00:39.6970630Z + lean -j1 -o Early6Parent375.olean Early6Parent375.lean
+2026-12-05T13:01:52.6271427Z 'Erdos132.Coverage.ShardN6P372R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:01:52.6510765Z Axiom audit passed for Early6Parent372.lean
+2026-12-05T13:01:52.6600912Z 947785bc5a04ac65979c07d069a819ec5149416380938a64391095d9885d71e2  Early6Parent376.lean
+2026-12-05T13:01:52.6630536Z + lean -j1 -o Early6Parent376.olean Early6Parent376.lean
+2026-12-05T13:02:32.6037940Z 'Erdos132.Coverage.ShardN6P373R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:02:32.6360820Z Axiom audit passed for Early6Parent373.lean
+2026-12-05T13:02:32.6439265Z 2487cc5327420bf1ae38d1781d303f989e0a56b3d70bdcafbccdadbb48ad18a9  Early6Parent377.lean
+2026-12-05T13:02:32.6443696Z + lean -j1 -o Early6Parent377.olean Early6Parent377.lean
+2026-12-05T13:03:08.9613489Z 'Erdos132.Coverage.ShardN6P374R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:03:08.9960804Z Axiom audit passed for Early6Parent374.lean
+2026-12-05T13:03:09.0051008Z 747c7d10c524acd9f717655528f0e3eb8ef1f8f18254ae4bf8bb1b6032dde46e  Early6Parent378.lean
+2026-12-05T13:03:09.0080557Z + lean -j1 -o Early6Parent378.olean Early6Parent378.lean
+2026-12-05T13:07:05.5856736Z 'Erdos132.Coverage.ShardN6P375R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:07:05.6162062Z Axiom audit passed for Early6Parent375.lean
+2026-12-05T13:07:05.6248045Z d8e66a245823221ffdc4933b0c8f8c1b022e521dffccb1a17d9ccc4127abc705  Early6Parent379.lean
+2026-12-05T13:07:05.6255986Z + lean -j1 -o Early6Parent379.olean Early6Parent379.lean
+2026-12-05T13:08:26.1241399Z 'Erdos132.Coverage.ShardN6P376R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:08:26.1510818Z Axiom audit passed for Early6Parent376.lean
+2026-12-05T13:08:26.1577491Z 0a942859318095b0b226adff8d5fa2c0ae1fc33677a687941d9f09be178c4a46  Early6Parent380.lean
+2026-12-05T13:08:26.1578606Z + lean -j1 -o Early6Parent380.olean Early6Parent380.lean
+2026-12-05T13:08:58.7197462Z 'Erdos132.Coverage.ShardN6P377R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:08:58.7520719Z Axiom audit passed for Early6Parent377.lean
+2026-12-05T13:08:58.7611007Z 42305b4537b6a45039040bd39807be300aaf1c82d31fcf001a7de6dc7e06aa6c  Early6Parent381.lean
+2026-12-05T13:08:58.7612236Z + lean -j1 -o Early6Parent381.olean Early6Parent381.lean
+2026-12-05T13:09:28.1077124Z 'Erdos132.Coverage.ShardN6P378R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:09:28.1420911Z Axiom audit passed for Early6Parent378.lean
+2026-12-05T13:09:28.1510859Z 1375b26a724f506b15b3e9e2c536aec546eb9ce2a149d19ed121a41a5d2cf490  Early6Parent382.lean
+2026-12-05T13:09:28.1541022Z + lean -j1 -o Early6Parent382.olean Early6Parent382.lean
+2026-12-05T13:13:48.3190689Z 'Erdos132.Coverage.ShardN6P379R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:13:48.3505669Z Axiom audit passed for Early6Parent379.lean
+2026-12-05T13:13:48.3580830Z 1a15c903f9564a830d4ef31cb0c96600a2b5b1fb7b5f4cb6ed8efac4792fc160  Early6Parent383.lean
+2026-12-05T13:13:48.3582003Z + lean -j1 -o Early6Parent383.olean Early6Parent383.lean
+2026-12-05T13:14:43.6931366Z 'Erdos132.Coverage.ShardN6P380R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:14:43.7240753Z Axiom audit passed for Early6Parent380.lean
+2026-12-05T13:14:43.7307615Z 8f45deccf1fb88bc96374bf687f143e7d72ed3e73d3827a3e71c7fac947d7d62  Early6Parent384.lean
+2026-12-05T13:14:43.7311758Z + lean -j1 -o Early6Parent384.olean Early6Parent384.lean
+2026-12-05T13:15:07.7038263Z 'Erdos132.Coverage.ShardN6P381R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:15:07.7344905Z Axiom audit passed for Early6Parent381.lean
+2026-12-05T13:15:07.7428572Z 8e653a4a7687e8a3ecdf674d8c7f4d429787381d5d2e63b7cd838b0ce8932b33  Early6Parent385.lean
+2026-12-05T13:15:07.7460668Z + lean -j1 -o Early6Parent385.olean Early6Parent385.lean
+2026-12-05T13:15:53.7441322Z 'Erdos132.Coverage.ShardN6P382R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:15:53.7770823Z Axiom audit passed for Early6Parent382.lean
+2026-12-05T13:15:53.7830941Z e0dce9c12f7b8996eec1d68816767c98729229755c5acf09e9dbe41b8e156189  Early6Parent386.lean
+2026-12-05T13:15:53.7860801Z + lean -j1 -o Early6Parent386.olean Early6Parent386.lean
+2026-12-05T13:20:07.7697141Z 'Erdos132.Coverage.ShardN6P383R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:20:07.8050913Z Axiom audit passed for Early6Parent383.lean
+2026-12-05T13:20:07.8110554Z 82d9a4fbad1501a8a9ddabaf5f42778025b9e936b5b577ce130c33d4b9901602  Early6Parent387.lean
+2026-12-05T13:20:07.8116478Z + lean -j1 -o Early6Parent387.olean Early6Parent387.lean
+2026-12-05T13:21:20.9279529Z 'Erdos132.Coverage.ShardN6P385R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:21:20.9610664Z Axiom audit passed for Early6Parent385.lean
+2026-12-05T13:21:20.9694713Z 933b572afb7714e47e51af0b31823964037d8d60745e4ac0c0c35bb194c813db  Early6Parent388.lean
+2026-12-05T13:21:20.9696157Z + lean -j1 -o Early6Parent388.olean Early6Parent388.lean
+2026-12-05T13:21:26.8095111Z 'Erdos132.Coverage.ShardN6P384R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:21:26.8430959Z Axiom audit passed for Early6Parent384.lean
+2026-12-05T13:21:26.8511067Z 9f1c511eadbef6c92b9f6e52c28c68fe81dbec35f55e9887ff66315ed4090c8f  Early6Parent389.lean
+2026-12-05T13:21:26.8540661Z + lean -j1 -o Early6Parent389.olean Early6Parent389.lean
+2026-12-05T13:22:11.0021353Z 'Erdos132.Coverage.ShardN6P386R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:22:11.0324297Z Axiom audit passed for Early6Parent386.lean
+2026-12-05T13:22:11.0420923Z 53d30e6bc643985b7e369111d34fbab2405afd5985d723b24f9092a091b13705  Early6Parent390.lean
+2026-12-05T13:22:11.0430813Z + lean -j1 -o Early6Parent390.olean Early6Parent390.lean
+2026-12-05T13:26:42.9276267Z 'Erdos132.Coverage.ShardN6P387R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:26:42.9600796Z Axiom audit passed for Early6Parent387.lean
+2026-12-05T13:26:42.9666337Z c782208edd0187630de8a1758a1281777da5bac66e469babf40d9431d71eca4f  Early6Parent391.lean
+2026-12-05T13:26:42.9670866Z + lean -j1 -o Early6Parent391.olean Early6Parent391.lean
+2026-12-05T13:27:37.5558269Z 'Erdos132.Coverage.ShardN6P389R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:27:37.5850951Z Axiom audit passed for Early6Parent389.lean
+2026-12-05T13:27:37.5925082Z 627a0d6ad8710a45ae3bbb8e553c32b1ce2482451d5f17b4e8a4ad2b882cd13f  Early6Parent392.lean
+2026-12-05T13:27:37.5930539Z + lean -j1 -o Early6Parent392.olean Early6Parent392.lean
+2026-12-05T13:27:54.7551351Z 'Erdos132.Coverage.ShardN6P388R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:27:54.7861140Z Axiom audit passed for Early6Parent388.lean
+2026-12-05T13:27:54.7949755Z 4e26bfeaff644d75af2e7371be5a7cf8fdd1d49561246e99bb830f7ab63d691b  Early6Parent393.lean
+2026-12-05T13:27:54.7954254Z + lean -j1 -o Early6Parent393.olean Early6Parent393.lean
+2026-12-05T13:28:35.0081412Z 'Erdos132.Coverage.ShardN6P390R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:28:35.0390955Z Axiom audit passed for Early6Parent390.lean
+2026-12-05T13:28:35.0459186Z f51ab3596e99183aea648040fa02ac75d1beb2a30fc180a6bd83ece147bec387  Early6Parent394.lean
+2026-12-05T13:28:35.0460649Z + lean -j1 -o Early6Parent394.olean Early6Parent394.lean
+2026-12-05T13:33:25.2351484Z 'Erdos132.Coverage.ShardN6P391R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:33:25.2683894Z Axiom audit passed for Early6Parent391.lean
+2026-12-05T13:33:25.2771575Z 2d23fea2af87f08426bf31829d0a9ea6c8c7734ef5a9ccf1225f7ff4ccd0b45b  Early6Parent395.lean
+2026-12-05T13:33:25.2782227Z + lean -j1 -o Early6Parent395.olean Early6Parent395.lean
+2026-12-05T13:34:05.9481529Z 'Erdos132.Coverage.ShardN6P392R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:34:05.9750759Z Axiom audit passed for Early6Parent392.lean
+2026-12-05T13:34:05.9815893Z 25e9117d553546827d5da44212dfec13982a208dea3e5090ce52122b13cff21b  Early6Parent396.lean
+2026-12-05T13:34:05.9821350Z + lean -j1 -o Early6Parent396.olean Early6Parent396.lean
+2026-12-05T13:34:08.0822234Z 'Erdos132.Coverage.ShardN6P393R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:34:08.1152499Z Axiom audit passed for Early6Parent393.lean
+2026-12-05T13:34:08.1239806Z 26d8712a8b82be26285231d34ae632cf0e61e7e2cc389a5eaa2ed59c2bc0689a  Early6Parent397.lean
+2026-12-05T13:34:08.1246016Z + lean -j1 -o Early6Parent397.olean Early6Parent397.lean
+2026-12-05T13:35:03.6821265Z 'Erdos132.Coverage.ShardN6P394R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:35:03.7120642Z Axiom audit passed for Early6Parent394.lean
+2026-12-05T13:35:03.7210803Z 0101296fa2c45f38bcdff848281ca99a40441b1194996e3174b6f89db3f846c4  Early6Parent398.lean
+2026-12-05T13:35:03.7240560Z + lean -j1 -o Early6Parent398.olean Early6Parent398.lean
+2026-12-05T13:39:37.1510613Z 'Erdos132.Coverage.ShardN6P395R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:39:37.1921368Z Axiom audit passed for Early6Parent395.lean
+2026-12-05T13:39:37.2121277Z a5e25f0d6f191a9412ff85986bcbe96d35aee3927a2ff29e85bf3f91e5f99070  Early6Parent399.lean
+2026-12-05T13:39:37.2143204Z + lean -j1 -o Early6Parent399.olean Early6Parent399.lean
+2026-12-05T13:40:25.7458234Z 'Erdos132.Coverage.ShardN6P397R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:40:25.7790862Z Axiom audit passed for Early6Parent397.lean
+2026-12-05T13:40:25.7853536Z 901f29a28dec4b478edc329b542d12f911755d3259dbc1e586f353c030b8c8f2  Early6Parent400.lean
+2026-12-05T13:40:25.7857970Z + lean -j1 -o Early6Parent400.olean Early6Parent400.lean
+2026-12-05T13:40:28.3512552Z 'Erdos132.Coverage.ShardN6P396R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:40:28.3851070Z Axiom audit passed for Early6Parent396.lean
+2026-12-05T13:40:28.3910892Z 9e739ef4ce88983432b24cfdac5d1fa779cdc6f686022c2ad2a8bcfa31bc6b19  Early6Parent401.lean
+2026-12-05T13:40:28.3940560Z + lean -j1 -o Early6Parent401.olean Early6Parent401.lean
+2026-12-05T13:41:18.9875597Z 'Erdos132.Coverage.ShardN6P398R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:41:19.0177866Z Axiom audit passed for Early6Parent398.lean
+2026-12-05T13:41:19.0281191Z 9aa9f0e381d764c8fd9aa6d0c8961b2444a8164c7339d0b2c0c62d8b5c4601b3  Early6Parent402.lean
+2026-12-05T13:41:19.0290623Z + lean -j1 -o Early6Parent402.olean Early6Parent402.lean
+2026-12-05T13:46:11.9311338Z 'Erdos132.Coverage.ShardN6P399R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:46:11.9610724Z Axiom audit passed for Early6Parent399.lean
+2026-12-05T13:46:11.9671228Z 0cfe3d5f1eee8f3dfbdfd40ae11454e5f1ca8005585dd6a001236f58d28ee303  Early6Parent403.lean
+2026-12-05T13:46:11.9730527Z + lean -j1 -o Early6Parent403.olean Early6Parent403.lean
+2026-12-05T13:46:21.8271335Z 'Erdos132.Coverage.ShardN6P401R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:46:21.8540714Z Axiom audit passed for Early6Parent401.lean
+2026-12-05T13:46:21.8630827Z 5cf8d6b2c6742cb7c4a82a2fab80c29a527b41027a948b6b9f0f76466b34b1dd  Early6Parent404.lean
+2026-12-05T13:46:21.8660665Z + lean -j1 -o Early6Parent404.olean Early6Parent404.lean
+2026-12-05T13:46:48.0151357Z 'Erdos132.Coverage.ShardN6P400R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:46:48.0410879Z Axiom audit passed for Early6Parent400.lean
+2026-12-05T13:46:48.0515470Z 5f8544afdcbd73e836b7164024a6a99dbb0372ff218bb7037fd52d4445b5e5bf  Early6Parent405.lean
+2026-12-05T13:46:48.0521194Z + lean -j1 -o Early6Parent405.olean Early6Parent405.lean
+2026-12-05T13:47:43.6285661Z 'Erdos132.Coverage.ShardN6P402R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:47:43.6612392Z Axiom audit passed for Early6Parent402.lean
+2026-12-05T13:47:43.6706516Z 5687e902dee3f70bb2c43459f160d48c3bb77a199dcbce70217c97abe9032ee8  Early6Parent406.lean
+2026-12-05T13:47:43.6713375Z + lean -j1 -o Early6Parent406.olean Early6Parent406.lean
+2026-12-05T13:52:31.4951414Z 'Erdos132.Coverage.ShardN6P403R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:52:31.5240653Z Axiom audit passed for Early6Parent403.lean
+2026-12-05T13:52:31.5310905Z 1abe36c2f4415d1436ac38b94815a1ca400cfe3a4ce732e489c7f13945967bf8  Early6Parent407.lean
+2026-12-05T13:52:31.5350678Z + lean -j1 -o Early6Parent407.olean Early6Parent407.lean
+2026-12-05T13:52:39.8251361Z 'Erdos132.Coverage.ShardN6P405R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:52:39.8541048Z Axiom audit passed for Early6Parent405.lean
+2026-12-05T13:52:39.8631051Z 12b1c185de39b8f48fe08f53d6619624fb53aff95fea0df7eb12c34cdeed03ab  Early6Parent408.lean
+2026-12-05T13:52:39.8660672Z + lean -j1 -o Early6Parent408.olean Early6Parent408.lean
+2026-12-05T13:52:48.4841483Z 'Erdos132.Coverage.ShardN6P404R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:52:48.5180872Z Axiom audit passed for Early6Parent404.lean
+2026-12-05T13:52:48.5240845Z 8d01c5d2102a65be7f87e43b7c1dd8e625848e22403b02841be253738c14fef0  Early6Parent409.lean
+2026-12-05T13:52:48.5270651Z + lean -j1 -o Early6Parent409.olean Early6Parent409.lean
+2026-12-05T13:53:47.3888246Z 'Erdos132.Coverage.ShardN6P406R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:53:47.4210719Z Axiom audit passed for Early6Parent406.lean
+2026-12-05T13:53:47.4280779Z 234a973400a6e00ff636bf48428c37dcd886494c0e0b7817e89b3f09033ae0f5  Early6Parent410.lean
+2026-12-05T13:53:47.4330651Z + lean -j1 -o Early6Parent410.olean Early6Parent410.lean
+2026-12-05T13:58:49.6161195Z 'Erdos132.Coverage.ShardN6P407R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:58:49.6460716Z Axiom audit passed for Early6Parent407.lean
+2026-12-05T13:58:49.6520921Z c9a483c968ec984e09c27d523964147a1f7c5647caacb9e7027fee7fc8dd7ece  Early6Parent411.lean
+2026-12-05T13:58:49.6580619Z + lean -j1 -o Early6Parent411.olean Early6Parent411.lean
+2026-12-05T13:59:13.0391375Z 'Erdos132.Coverage.ShardN6P408R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:59:13.0701069Z Axiom audit passed for Early6Parent408.lean
+2026-12-05T13:59:13.0760907Z cd0c48ed9fa1d31da5ec789c0d89fa86fb163db140881c503b13bce6de561ef9  Early6Parent412.lean
+2026-12-05T13:59:13.0790586Z + lean -j1 -o Early6Parent412.olean Early6Parent412.lean
+2026-12-05T13:59:13.8727918Z 'Erdos132.Coverage.ShardN6P409R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T13:59:13.9020912Z Axiom audit passed for Early6Parent409.lean
+2026-12-05T13:59:13.9080852Z e2138a1086f0118723c4de820f47b5eb2ca6c00f87593329c995c6e46492ca0e  Early6Parent413.lean
+2026-12-05T13:59:13.9110975Z + lean -j1 -o Early6Parent413.olean Early6Parent413.lean
+2026-12-05T14:00:12.6991067Z 'Erdos132.Coverage.ShardN6P410R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:00:12.7320787Z Axiom audit passed for Early6Parent410.lean
+2026-12-05T14:00:12.7390865Z 2633e4c5e50438e3e3599b7ba27468fda1d60c3f59b57bd79cbec68c1857a635  Early6Parent414.lean
+2026-12-05T14:00:12.7391874Z + lean -j1 -o Early6Parent414.olean Early6Parent414.lean
+2026-12-05T14:04:55.3691403Z 'Erdos132.Coverage.ShardN6P411R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:04:55.3990718Z Axiom audit passed for Early6Parent411.lean
+2026-12-05T14:04:55.4080838Z 41d8ab3d3d316eb439c9f9c57b4fe3e1f6b1c5a3d076b7d0688ff2da1c6bb30f  Early6Parent415.lean
+2026-12-05T14:04:55.4101307Z + lean -j1 -o Early6Parent415.olean Early6Parent415.lean
+2026-12-05T14:05:13.1071333Z 'Erdos132.Coverage.ShardN6P412R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:05:13.1375666Z Axiom audit passed for Early6Parent412.lean
+2026-12-05T14:05:13.1480910Z f6400b184790c5fc1af12c492eb3ca856100a0d504644b96b4bbd55dd19b435d  Early6Parent416.lean
+2026-12-05T14:05:13.1482237Z + lean -j1 -o Early6Parent416.olean Early6Parent416.lean
+2026-12-05T14:05:51.4911193Z 'Erdos132.Coverage.ShardN6P413R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:05:51.5207411Z Axiom audit passed for Early6Parent413.lean
+2026-12-05T14:05:51.5307388Z 9ade39845a5fa3264485ec7824fc2e21936c0c41e65e7d6433508c1df1848d24  Early6Parent417.lean
+2026-12-05T14:05:51.5317453Z + lean -j1 -o Early6Parent417.olean Early6Parent417.lean
+2026-12-05T14:06:56.4421402Z 'Erdos132.Coverage.ShardN6P414R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:06:56.4710941Z Axiom audit passed for Early6Parent414.lean
+2026-12-05T14:06:56.4788656Z 9ac7e83c1b574818c891a220b0e27cba1445c8265c2fd13d1b5c2487c98aa30f  Early6Parent418.lean
+2026-12-05T14:06:56.4789831Z + lean -j1 -o Early6Parent418.olean Early6Parent418.lean
+2026-12-05T14:11:28.4955625Z 'Erdos132.Coverage.ShardN6P415R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:11:28.5300805Z Axiom audit passed for Early6Parent415.lean
+2026-12-05T14:11:28.5360861Z 477dce3eabc74dff6f52223c1bc78b5ebc37147999fd001cbf797b92102835ea  Early6Parent419.lean
+2026-12-05T14:11:28.5390428Z + lean -j1 -o Early6Parent419.olean Early6Parent419.lean
+2026-12-05T14:11:40.7401306Z 'Erdos132.Coverage.ShardN6P416R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:11:40.7730824Z Axiom audit passed for Early6Parent416.lean
+2026-12-05T14:11:40.7811728Z 4bd90ce56c3ee4b79fcf29f489d7b3a7ee72d05c8e0443f73bddca421c7c8382  Early6Parent420.lean
+2026-12-05T14:11:40.7813866Z + lean -j1 -o Early6Parent420.olean Early6Parent420.lean
+2026-12-05T14:12:45.3151352Z 'Erdos132.Coverage.ShardN6P417R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:12:45.3450842Z Axiom audit passed for Early6Parent417.lean
+2026-12-05T14:12:45.3521054Z 522d97e03cea95e7e0bbfa67d4db28da2c85ee9d39fcb4b3fcf69b9c2498ef5e  Early6Parent421.lean
+2026-12-05T14:12:45.3522424Z + lean -j1 -o Early6Parent421.olean Early6Parent421.lean
+2026-12-05T14:13:30.7201303Z 'Erdos132.Coverage.ShardN6P418R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:13:30.7530830Z Axiom audit passed for Early6Parent418.lean
+2026-12-05T14:13:30.7621038Z 10ad60db8cc3235152259ddf4df31e9f7dfd226ed2221e509a6ac89acf7c0e56  Early6Parent422.lean
+2026-12-05T14:13:30.7640564Z + lean -j1 -o Early6Parent422.olean Early6Parent422.lean
+2026-12-05T14:17:50.0341335Z 'Erdos132.Coverage.ShardN6P419R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:17:50.0680948Z Axiom audit passed for Early6Parent419.lean
+2026-12-05T14:17:50.0741949Z 1fe6742c8434f82527fcfe3f39aaa67cac74ef4b6df4118f246a16b5c7158a1d  Early6Parent423.lean
+2026-12-05T14:17:50.0746137Z + lean -j1 -o Early6Parent423.olean Early6Parent423.lean
+2026-12-05T14:18:03.1119027Z 'Erdos132.Coverage.ShardN6P420R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:18:03.1420970Z Axiom audit passed for Early6Parent420.lean
+2026-12-05T14:18:03.1571025Z d0634bda1e2f27b7bbea37b2abb0996f545e7fb7976e3d1051b44d7dec0bdf70  Early6Parent424.lean
+2026-12-05T14:18:03.1600591Z + lean -j1 -o Early6Parent424.olean Early6Parent424.lean
+2026-12-05T14:19:07.9381278Z 'Erdos132.Coverage.ShardN6P421R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:19:07.9680797Z Axiom audit passed for Early6Parent421.lean
+2026-12-05T14:19:07.9768278Z d0aa4feecb029d19e6c277a96fe1b8b1556c0df5a6f916630493981c8ac6c2c7  Early6Parent425.lean
+2026-12-05T14:19:07.9772482Z + lean -j1 -o Early6Parent425.olean Early6Parent425.lean
+2026-12-05T14:19:42.0901373Z 'Erdos132.Coverage.ShardN6P422R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:19:42.1230871Z Axiom audit passed for Early6Parent422.lean
+2026-12-05T14:19:42.1291091Z b2fb182376765aa0f29715f52c6ab8ce47c4237aabdb1f8e104003fa6cf3457c  Early6Parent426.lean
+2026-12-05T14:19:42.1340687Z + lean -j1 -o Early6Parent426.olean Early6Parent426.lean
+2026-12-05T14:23:53.9871259Z 'Erdos132.Coverage.ShardN6P423R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:23:54.0190832Z Axiom audit passed for Early6Parent423.lean
+2026-12-05T14:23:54.0280945Z 6e021ce384556e8a07706f38aadd5003db3ed0c74ac90ec1bbd736380f8aaa81  Early6Parent427.lean
+2026-12-05T14:23:54.0310683Z + lean -j1 -o Early6Parent427.olean Early6Parent427.lean
+2026-12-05T14:24:13.6411383Z 'Erdos132.Coverage.ShardN6P424R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:24:13.6729207Z Axiom audit passed for Early6Parent424.lean
+2026-12-05T14:24:13.6850978Z 3433af8c3725fc9202fd597793cf51500068edf7a7d21a473dfb5736af399137  Early6Parent428.lean
+2026-12-05T14:24:13.6880614Z + lean -j1 -o Early6Parent428.olean Early6Parent428.lean
+2026-12-05T14:25:13.4679632Z 'Erdos132.Coverage.ShardN6P425R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:25:13.4991955Z Axiom audit passed for Early6Parent425.lean
+2026-12-05T14:25:13.5088462Z 30baa3a767558f5f33390185037fd8abba4b1f7d31166851c3a318c815ebb2cf  Early6Parent429.lean
+2026-12-05T14:25:13.5092884Z + lean -j1 -o Early6Parent429.olean Early6Parent429.lean
+2026-12-05T14:25:40.8751226Z 'Erdos132.Coverage.ShardN6P426R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:25:40.9050712Z Axiom audit passed for Early6Parent426.lean
+2026-12-05T14:25:40.9140840Z 6549ee904d87df0dd47b28f63e186b947c409075f94d4f7b40e5950a731a4ec7  Early6Parent430.lean
+2026-12-05T14:25:40.9170557Z + lean -j1 -o Early6Parent430.olean Early6Parent430.lean
+2026-12-05T14:30:23.3743735Z 'Erdos132.Coverage.ShardN6P427R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:30:23.4042470Z Axiom audit passed for Early6Parent427.lean
+2026-12-05T14:30:23.4131182Z 61136ddeadc6be8dd42e05b9e7280f0cdbde8f8ca0d188e341f966758b328a2d  Early6Parent431.lean
+2026-12-05T14:30:23.4132606Z + lean -j1 -o Early6Parent431.olean Early6Parent431.lean
+2026-12-05T14:30:38.5397735Z 'Erdos132.Coverage.ShardN6P428R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:30:38.5740969Z Axiom audit passed for Early6Parent428.lean
+2026-12-05T14:30:38.5800927Z 4438c0a183c12ad041538f55c02bd95fcb08afafb066ddfd1779e9e0586afcdd  Early6Parent432.lean
+2026-12-05T14:30:38.5830392Z + lean -j1 -o Early6Parent432.olean Early6Parent432.lean
+2026-12-05T14:31:18.5278432Z 'Erdos132.Coverage.ShardN6P429R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:31:18.5630820Z Axiom audit passed for Early6Parent429.lean
+2026-12-05T14:31:18.5700767Z 3161e0cdcd2043cbae8ce75351bb2fe2c222b7a95887cd2e7cea30a18b5d0e6c  Early6Parent433.lean
+2026-12-05T14:31:18.5707073Z + lean -j1 -o Early6Parent433.olean Early6Parent433.lean
+2026-12-05T14:32:13.8385970Z 'Erdos132.Coverage.ShardN6P430R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:32:13.8710821Z Axiom audit passed for Early6Parent430.lean
+2026-12-05T14:32:13.8788169Z def7dec949b3376d90bd08f9b66e39209503419f2d681d20bc65873254e0b862  Early6Parent434.lean
+2026-12-05T14:32:13.8810882Z + lean -j1 -o Early6Parent434.olean Early6Parent434.lean
+2026-12-05T14:36:54.3961388Z 'Erdos132.Coverage.ShardN6P432R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:36:54.4241144Z Axiom audit passed for Early6Parent432.lean
+2026-12-05T14:36:54.4331260Z 56c9191fde7317b7cf3138e41ade918407864e74f87095a4cbe216911126b75c  Early6Parent435.lean
+2026-12-05T14:36:54.4332885Z + lean -j1 -o Early6Parent435.olean Early6Parent435.lean
+2026-12-05T14:37:07.3101472Z 'Erdos132.Coverage.ShardN6P431R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:37:07.3400659Z Axiom audit passed for Early6Parent431.lean
+2026-12-05T14:37:07.3490903Z 54d8d2106e9c60a531c05c6f5fed1b29bd4efbef06f59fe0377f27152f6be004  Early6Parent436.lean
+2026-12-05T14:37:07.3510688Z + lean -j1 -o Early6Parent436.olean Early6Parent436.lean
+2026-12-05T14:37:35.5841474Z 'Erdos132.Coverage.ShardN6P433R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:37:35.6171013Z Axiom audit passed for Early6Parent433.lean
+2026-12-05T14:37:35.6239897Z 172dc71b9408476f1c8f21e8d53daf9ab076fc1c338c7f6aafeecdc44718c95e  Early6Parent437.lean
+2026-12-05T14:37:35.6241875Z + lean -j1 -o Early6Parent437.olean Early6Parent437.lean
+2026-12-05T14:38:56.2771368Z 'Erdos132.Coverage.ShardN6P434R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:38:56.3120977Z Axiom audit passed for Early6Parent434.lean
+2026-12-05T14:38:56.3184945Z 9f30c7a37947127aff84275727411b66db9216ef30049f8148058550bb7b7ce7  Early6Parent438.lean
+2026-12-05T14:38:56.3210704Z + lean -j1 -o Early6Parent438.olean Early6Parent438.lean
+2026-12-05T14:43:46.7401331Z 'Erdos132.Coverage.ShardN6P436R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:43:46.7720961Z Axiom audit passed for Early6Parent436.lean
+2026-12-05T14:43:46.7791067Z ff44eda61848d2b392c727c15a099a55603b8c86fc4c49d13db6aefc61613a9b  Early6Parent439.lean
+2026-12-05T14:43:46.7820729Z + lean -j1 -o Early6Parent439.olean Early6Parent439.lean
+2026-12-05T14:44:01.1011341Z 'Erdos132.Coverage.ShardN6P435R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:44:01.1270984Z Axiom audit passed for Early6Parent435.lean
+2026-12-05T14:44:01.1355141Z d3f2859ba861719ef68010b9c2c3dca7b33eb049ceb8a6d2931337b775d5b725  Early6Parent440.lean
+2026-12-05T14:44:01.1360968Z + lean -j1 -o Early6Parent440.olean Early6Parent440.lean
+2026-12-05T14:44:12.5815806Z 'Erdos132.Coverage.ShardN6P437R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:44:12.6130725Z Axiom audit passed for Early6Parent437.lean
+2026-12-05T14:44:12.6220947Z bec6a7ae974341c98dc71f5bbea3b7c343f16b11fc5676a17b096d9826087c47  Early6Parent441.lean
+2026-12-05T14:44:12.6222196Z + lean -j1 -o Early6Parent441.olean Early6Parent441.lean
+2026-12-05T14:45:15.2233577Z 'Erdos132.Coverage.ShardN6P438R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:45:15.2580848Z Axiom audit passed for Early6Parent438.lean
+2026-12-05T14:45:15.2641920Z 1433d5cd3d04502dc8ce0786417c462997bbfdc84dec57567f43d1eb73fe1a1c  Early6Parent442.lean
+2026-12-05T14:45:15.2647748Z + lean -j1 -o Early6Parent442.olean Early6Parent442.lean
+2026-12-05T14:50:14.8061417Z 'Erdos132.Coverage.ShardN6P439R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:50:14.8320866Z Axiom audit passed for Early6Parent439.lean
+2026-12-05T14:50:14.8411018Z f89e535b0078664bb1c47428715ca9f7a5084f5a17c274fc9dbefa620c5808c3  Early6Parent443.lean
+2026-12-05T14:50:14.8420616Z + lean -j1 -o Early6Parent443.olean Early6Parent443.lean
+2026-12-05T14:50:17.5431349Z 'Erdos132.Coverage.ShardN6P440R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:50:17.5730971Z Axiom audit passed for Early6Parent440.lean
+2026-12-05T14:50:17.5821204Z b4e16d3e316def2ba3a56bfca4fb5fb4381df20fda78f0b4f922affb48dbd14e  Early6Parent444.lean
+2026-12-05T14:50:17.5841278Z + lean -j1 -o Early6Parent444.olean Early6Parent444.lean
+2026-12-05T14:50:48.1291761Z 'Erdos132.Coverage.ShardN6P441R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:50:48.1755957Z Axiom audit passed for Early6Parent441.lean
+2026-12-05T14:50:48.1858160Z 3c421fa43a06bbaae374f25023bd3b8e264503e23b85c6d0422df547fdad2146  Early6Parent445.lean
+2026-12-05T14:50:48.1920824Z + lean -j1 -o Early6Parent445.olean Early6Parent445.lean
+2026-12-05T14:51:39.3071513Z 'Erdos132.Coverage.ShardN6P442R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:51:39.3830964Z Axiom audit passed for Early6Parent442.lean
+2026-12-05T14:51:39.3981212Z 5784d0e83d2dfcb1e87591fa1ac29d8d1517fc7ebadb1f17453163598e71ea24  Early6Parent446.lean
+2026-12-05T14:51:39.4041017Z + lean -j1 -o Early6Parent446.olean Early6Parent446.lean
+2026-12-05T14:56:26.8301416Z 'Erdos132.Coverage.ShardN6P443R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:56:26.8550391Z Axiom audit passed for Early6Parent443.lean
+2026-12-05T14:56:26.8631073Z 5fc22eca51b6c2d07a11c1e81097f283ee1089705e29318a316bc126a66d4dfa  Early6Parent447.lean
+2026-12-05T14:56:26.8660709Z + lean -j1 -o Early6Parent447.olean Early6Parent447.lean
+2026-12-05T14:56:47.9951256Z 'Erdos132.Coverage.ShardN6P444R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:56:48.0230854Z Axiom audit passed for Early6Parent444.lean
+2026-12-05T14:56:48.0311150Z 8d48fee1110aed49fb88f8aa5058526e637f253dde4765737d3a44f9e84d89b8  Early6Parent448.lean
+2026-12-05T14:56:48.0312614Z + lean -j1 -o Early6Parent448.olean Early6Parent448.lean
+2026-12-05T14:57:33.4341340Z 'Erdos132.Coverage.ShardN6P445R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:57:33.4671064Z Axiom audit passed for Early6Parent445.lean
+2026-12-05T14:57:33.4759412Z 609ead14fff4ea12bcb62e6a4370e46ede8f638b326642e5043bb798998c0a7b  Early6Parent449.lean
+2026-12-05T14:57:33.4791084Z + lean -j1 -o Early6Parent449.olean Early6Parent449.lean
+2026-12-05T14:58:26.4648605Z 'Erdos132.Coverage.ShardN6P446R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T14:58:26.4991116Z Axiom audit passed for Early6Parent446.lean
+2026-12-05T14:58:26.5071155Z 4bd8c58a828197eefbdec969dc84bb96bc0ddbd0ca966045d268a08df4b3e4fc  Early6Parent450.lean
+2026-12-05T14:58:26.5110779Z + lean -j1 -o Early6Parent450.olean Early6Parent450.lean
+2026-12-05T15:03:13.9944174Z 'Erdos132.Coverage.ShardN6P447R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:03:14.0235127Z Axiom audit passed for Early6Parent447.lean
+2026-12-05T15:03:14.0335951Z 424182c38e1e7a97c3c091aef20af059019c301782c59669b7ade93eefdf6a69  Early6Parent451.lean
+2026-12-05T15:03:14.0342471Z + lean -j1 -o Early6Parent451.olean Early6Parent451.lean
+2026-12-05T15:03:21.9095883Z 'Erdos132.Coverage.ShardN6P448R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:03:21.9390833Z Axiom audit passed for Early6Parent448.lean
+2026-12-05T15:03:21.9480890Z 47e239d68e29ac27d94103badbb1ed8a3a75c0a6eba74857b7c0be40ed1d8d44  Early6Parent452.lean
+2026-12-05T15:03:21.9482070Z + lean -j1 -o Early6Parent452.olean Early6Parent452.lean
+2026-12-05T15:04:19.8451382Z 'Erdos132.Coverage.ShardN6P449R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:04:19.8710818Z Axiom audit passed for Early6Parent449.lean
+2026-12-05T15:04:19.8788192Z eef0347c365db4b470812d6cf7ed27d7468e165c7aaca3b7042fe64b3c4cef13  Early6Parent453.lean
+2026-12-05T15:04:19.8789552Z + lean -j1 -o Early6Parent453.olean Early6Parent453.lean
+2026-12-05T15:05:04.1784569Z 'Erdos132.Coverage.ShardN6P450R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:05:04.2086304Z Axiom audit passed for Early6Parent450.lean
+2026-12-05T15:05:04.2192061Z 76f3d795950f5474f4173a3a86c094ab33703496b7005f2dbcd3af0efe2a0283  Early6Parent454.lean
+2026-12-05T15:05:04.2220962Z + lean -j1 -o Early6Parent454.olean Early6Parent454.lean
+2026-12-05T15:09:43.5157122Z 'Erdos132.Coverage.ShardN6P451R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:09:43.5480720Z Axiom audit passed for Early6Parent451.lean
+2026-12-05T15:09:43.5541699Z c28706ca5a438797997c558109d6c1332d00d903429ca269d1efc8553db21c23  Early6Parent455.lean
+2026-12-05T15:09:43.5542902Z + lean -j1 -o Early6Parent455.olean Early6Parent455.lean
+2026-12-05T15:10:02.4911166Z 'Erdos132.Coverage.ShardN6P452R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:10:02.5235816Z Axiom audit passed for Early6Parent452.lean
+2026-12-05T15:10:02.5321520Z af0423d6b628bca0a6d30421c9fe44b059a234ded43a812c5e5b57f8da101aed  Early6Parent456.lean
+2026-12-05T15:10:02.5331475Z + lean -j1 -o Early6Parent456.olean Early6Parent456.lean
+2026-12-05T15:11:04.9511166Z 'Erdos132.Coverage.ShardN6P453R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:11:04.9810647Z Axiom audit passed for Early6Parent453.lean
+2026-12-05T15:11:04.9899464Z 4b054df8bf0f135df6bee979035eb8ed7f5651aee4144ed0ed7767909e7bae3c  Early6Parent457.lean
+2026-12-05T15:11:04.9901277Z + lean -j1 -o Early6Parent457.olean Early6Parent457.lean
+2026-12-05T15:11:50.8301329Z 'Erdos132.Coverage.ShardN6P454R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:11:50.8570886Z Axiom audit passed for Early6Parent454.lean
+2026-12-05T15:11:50.8648371Z 65475f6c9badfada18f561067ac336e3f2e712acc9279b256ffb3d47e5daa07e  Early6Parent458.lean
+2026-12-05T15:11:50.8654769Z + lean -j1 -o Early6Parent458.olean Early6Parent458.lean
+2026-12-05T15:16:09.1977948Z 'Erdos132.Coverage.ShardN6P455R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:16:09.2270733Z Axiom audit passed for Early6Parent455.lean
+2026-12-05T15:16:09.2431200Z 37a02087c417a0d2cc4ebeb29700d0ad04b3e3d5fd981458ec86bc0ba1971706  Early6Parent459.lean
+2026-12-05T15:16:09.2460775Z + lean -j1 -o Early6Parent459.olean Early6Parent459.lean
+2026-12-05T15:16:09.6761592Z 'Erdos132.Coverage.ShardN6P456R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:16:09.7060954Z Axiom audit passed for Early6Parent456.lean
+2026-12-05T15:16:09.7129164Z 647d6f60c6186652295ba9368f064e4fd39844e7c36f7de08180b1bf280f4151  Early6Parent460.lean
+2026-12-05T15:16:09.7140721Z + lean -j1 -o Early6Parent460.olean Early6Parent460.lean
+2026-12-05T15:17:22.2088411Z 'Erdos132.Coverage.ShardN6P457R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:17:22.2408360Z Axiom audit passed for Early6Parent457.lean
+2026-12-05T15:17:22.2505918Z 87843c91b91103ef3126aeecb5715392b5a5903a990b4e3d464abada5a294e70  Early6Parent461.lean
+2026-12-05T15:17:22.2512442Z + lean -j1 -o Early6Parent461.olean Early6Parent461.lean
+2026-12-05T15:18:19.2701358Z 'Erdos132.Coverage.ShardN6P458R0S1024.block_1024_0' depends on axioms: [propext, Quot.sound]
+2026-12-05T15:18:19.3020723Z Axiom audit passed for Early6Parent458.lean
+2026-12-05T15:18:19.3110766Z cba9b77b1884a22deb2018e24e157ef9f11d2b2870d6b35543478218a899d153  Early6Parent462.lean
+2026-12-05T15:18:19.3111741Z + lean -j1 -o Early6Parent462.olean Early6Parent462.lean
+2026-12-05T15:18:42.0785649Z ##[error]The operation was canceled.
+2026-12-05T15:18:42.1221005Z Post job cleanup.
+2026-12-05T15:18:42.3850457Z [command]/usr/bin/git version
+2026-12-05T15:18:42.3970468Z git version 2.56.1
+2026-12-05T15:18:42.4141054Z Temporarily overriding HOME='/home/runner/work/_temp/542b43be-ccc1-4f3c-bc4e-0ec9c9dc88b0' before making global git config changes
+2026-12-05T15:18:42.4170654Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T15:18:42.4193422Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T15:18:42.4251025Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T15:18:42.4341314Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T15:18:42.5210918Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T15:18:42.5381986Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T15:18:42.6180877Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T15:18:42.6251362Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T15:18:42.7429874Z Cleaning up orphan processes
+2026-12-05T15:18:42.8096993Z Terminate orphan process: pid (2700) (xargs)
+2026-12-05T15:18:42.8463252Z Terminate orphan process: pid (6775) (bash)
+2026-12-05T15:18:42.8529875Z Terminate orphan process: pid (6777) (lean)
+2026-12-05T15:18:42.8696137Z Terminate orphan process: pid (6784) (bash)
+2026-12-05T15:18:42.8742956Z Terminate orphan process: pid (6786) (lean)
+2026-12-05T15:18:42.8797665Z Terminate orphan process: pid (6801) (bash)
+2026-12-05T15:18:42.8915613Z Terminate orphan process: pid (6803) (lean)
+2026-12-05T15:18:42.8950448Z Terminate orphan process: pid (6812) (bash)
+2026-12-05T15:18:42.9007773Z Terminate orphan process: pid (6814) (lean)
+2026-12-05T15:18:42.9130452Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

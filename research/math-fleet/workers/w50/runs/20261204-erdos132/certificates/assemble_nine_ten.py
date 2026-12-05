@@ -126,7 +126,8 @@ def main(path, dest, packet):
         if shared.get(filename) != sha:
             raise ValueError(f"indexed obstruction source mismatch for {filename}")
     env = os.environ.copy()
-    env["LEAN_PATH"] = os.pathsep.join([str(dest), *map(str, imports), env["LEAN_PATH"]])
+    mathlib = [str(Path(p).resolve()) for p in env["LEAN_PATH"].split(os.pathsep) if p]
+    env["LEAN_PATH"] = os.pathsep.join([str(dest), *map(str, imports), *mathlib])
     for name in ("RetainedRootAssembly", "NineTenComplete"):
         source = dest/(name+".lean")
         shutil.copyfile(packet/"certificates/integration"/source.name, source)
