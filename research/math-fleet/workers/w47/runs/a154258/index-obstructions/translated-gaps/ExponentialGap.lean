@@ -6,50 +6,53 @@ public import Mathlib.Algebra.BigOperators.Group.List.Basic
 @[expose] public section
 namespace A154258.Gaps
 
-variable {K : Type*} [Field K]
+variable {K ι : Type*} [Field K]
 
-def expSum (bases : List K) (weight : K → K) (n : Nat) : K :=
-  (bases.map (fun x => weight x * x^n)).sum
+def evalTerms (xs : List ι) (base weight : ι → K) (n : Nat) : K :=
+  (xs.map (fun x => weight x * (base x)^n)).sum
 
-theorem expSum_cons (x : K) (xs : List K) (w : K → K) (n : Nat) :
-    expSum (x::xs) w n = w x * x^n + expSum xs w n := by
-  simp [expSum]
+theorem evalTerms_cons (x : ι) (xs : List ι) (b w : ι → K) (n : Nat) :
+    evalTerms (x::xs) b w n = w x * (b x)^n + evalTerms xs b w n := by
+  simp [evalTerms]
 
-theorem expSum_step (xs : List K) (b : K) (w : K → K) (n : Nat) :
-    expSum xs w (n+1) = b * expSum xs w n + expSum xs (fun x => w x * (x-b)) n := by
+theorem evalTerms_step (xs : List ι) (base w : ι → K) (b : K) (n : Nat) :
+    evalTerms xs base w (n+1) =
+      b * evalTerms xs base w n + evalTerms xs base (fun x => w x * (base x-b)) n := by
   induction xs with
-  | nil => simp [expSum]
+  | nil => simp [evalTerms]
   | cons x xs ih =>
-    simp only [expSum_cons,pow_succ]
+    simp only [evalTerms_cons,pow_succ]
     rw [ih]
     ring
 
-theorem expSum_zeroRank (xs : List K) (nonzero : ∀ x ∈ xs, x ≠ 0) (w : K → K) :
-    ZeroRank xs.length (expSum xs w) := by
+theorem evalTerms_zeroRank (xs : List ι) (base : ι → K)
+    (nonzero : ∀ x ∈ xs, base x ≠ 0) (w : ι → K) :
+    ZeroRank xs.length (evalTerms xs base w) := by
   induction xs generalizing w with
-  | nil => exact ZeroRank.zero (fun _ => by simp [expSum])
+  | nil => exact ZeroRank.zero (fun _ => by simp [evalTerms])
   | cons b xs ih =>
-    have hb : b ≠ 0 := nonzero b (by simp)
-    let v := fun x => w x * (x-b)
-    have rec (n : Nat) :
-        expSum (b::xs) w (n+1) = b * expSum (b::xs) w n + expSum xs v n := by
-      simp only [expSum_cons,pow_succ]
-      rw [expSum_step xs b w n]
+    have hb : base b ≠ 0 := nonzero b (by simp)
+    let v := fun x => w x * (base x-base b)
+    have evolve (n : Nat) : evalTerms (b::xs) base w (n+1) =
+        base b * evalTerms (b::xs) base w n + evalTerms xs base v n := by
+      simp only [evalTerms_cons,pow_succ]
+      rw [evalTerms_step xs base w (base b) n]
       dsimp [v]
       ring
-    apply ZeroRank.step (g := expSum xs v) (ih (fun x hx => nonzero x (by simp [hx])) v)
+    have rest : ∀ x ∈ xs, base x ≠ 0 := fun x hx => nonzero x (List.mem_cons_of_mem _ hx)
+    apply ZeroRank.step (g := evalTerms xs base v) (ih rest v)
     · intro n hn hn'
-      have eqn := rec n
+      have eqn := evolve n
       rw [hn,hn',mul_zero,zero_add] at eqn
       exact eqn.symm
     · intro n h
-      rw [rec n,h,add_zero,mul_eq_zero]
+      rw [evolve n,h,add_zero,mul_eq_zero]
       simp [hb]
 
-theorem exponential_escape {xs : List K} (nz : ∀ x ∈ xs, x ≠ 0) (w : K → K)
-    (seed : ∃ j, expSum xs w j ≠ 0) (a : Nat) :
-    ∃ i < xs.length, expSum xs w (a+i) ≠ 0 :=
-  (expSum_zeroRank xs nz w).escape_in_every_interval seed a
+theorem exponential_escape {xs : List ι} (base w : ι → K) (nz : ∀ x ∈ xs, base x ≠ 0)
+    (seed : ∃ j, evalTerms xs base w j ≠ 0) (a : Nat) :
+    ∃ i < xs.length, evalTerms xs base w (a+i) ≠ 0 :=
+  (evalTerms_zeroRank xs base nz w).escape_in_every_interval seed a
 
 end A154258.Gaps
 #print axioms A154258.Gaps.exponential_escape

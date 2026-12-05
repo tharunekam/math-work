@@ -4,6 +4,8 @@ public import Init
 @[expose] public section
 namespace A154258.Gaps
 
+universe u
+
 /-- The inductive hypothesis needed for an exponential sum: two consecutive
 zeros give a zero of a shorter sequence, whose zeros propagate in both directions. -/
 inductive ZeroRank {α : Type u} [Zero α] : Nat → (Nat → α) → Prop where
