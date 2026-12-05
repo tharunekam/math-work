@@ -1,0 +1,41 @@
+name: W40 compute the pending immutable handoff with the fleet planner
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths: [.github/workflows/w40-generation3-checkpoint.yml]
+permissions:
+  contents: read
+jobs:
+  plan:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Run the canonical three-input registry planner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import base64, datetime, hashlib, json, os, pathlib, runpy, tempfile, urllib.request
+          root="https://api.github.com/repos/tharunekam/math-work/"
+          def request(path):
+              h={"Accept":"application/vnd.github+json","Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"W40-handoff"}
+              with urllib.request.urlopen(urllib.request.Request(root+path,headers=h),timeout=15) as resp: return json.load(resp)
+          def snap(ref,path):
+              head=request("git/ref/heads/"+ref)["object"]["sha"]
+              file=request("contents/"+path+"?ref="+head)
+              data=base64.b64decode(file["content"])
+              assert hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest()==file["sha"]
+              return head,file["sha"],data
+          _,source_sha,source=snap("main","tools/agent_claims.py")
+          assert source_sha=="64238cfd456f6017c3e78dbf0747b44ac0cb435d"
+          head,blob,state=snap("agent-operations","research/agent-operations/CONTROL.json")
+          legacy,old_blob,old=snap("math-fleet-control","research/math-fleet/CONTROL.json")
+          name="Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1"
+          action={"track":"lefttosolve","task":name,"op":"release","run_id":"w40-cont-3a5d-0226","generation":3,"now":datetime.datetime.now(datetime.timezone.utc).isoformat(),"checkpoint":{"commit":"c11ab70c119aba2f0f6d464403e34d4b5d130598","path":"research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/schedules/independent/hosted-47466827513/verified.json"}}
+          with tempfile.TemporaryDirectory() as tmp:
+              program=pathlib.Path(tmp)/"agent_claims.py";program.write_bytes(source)
+              plan=runpy.run_path(str(program))["plan"]
+              answer=plan(state,action,head,blob,legacy_raw=old,legacy_head=legacy,legacy_blob=old_blob)
+          print("W40_VALIDATED_RELEASE="+json.dumps({k:v for k,v in answer.items() if k!="content"},separators=(",",":")))
+          PY
