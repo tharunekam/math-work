@@ -664,3 +664,70 @@ end A154258.Lifting
 #print axioms A154258.Lifting.negative_state_mod_half
 #print axioms A154258.Lifting.negative_full_state_half_shift
 #print axioms A154258.Lifting.square_collision_only_dihedral
+
+namespace A154258.Lifting
+
+/-- Any scalar state with successor square one at the sum of two indices
+implies equality of their squared Fibonacci coordinates. -/
+theorem square_eq_of_scalar_sum {R : Type*} [CommRing R] (a b : ℕ)
+    (hz : (Nat.fib (a+b) : R) = 0)
+    (hs : (Nat.fib (a+b+1) : R)^2 = 1) :
+    (Nat.fib a : R)^2 = (Nat.fib b : R)^2 := by
+  change f (R := R) (a+b) = 0 at hz
+  change (f (R := R) (a+b+1))^2 = 1 at hs
+  have h := wronskian (R := R) a b
+  rw [hz, mul_zero, sub_zero] at h
+  have hn : ((-1 : R)^(a+1))^2 = 1 := by
+    rw [← pow_mul, Nat.mul_comm (a+1) 2, pow_mul]
+    simp
+  have e := congrArg (fun x : R => x^2) h
+  rw [mul_pow, mul_pow, hs, hn, mul_one, one_mul] at e
+  exact e
+
+/-- The reflection and negative-half-translation conditions also suffice
+for a squared-coordinate collision. Together with the necessity theorem,
+this is the exact fixed-parity dihedral classification. -/
+theorem square_collision_of_dihedral {R : Type*} [CommRing R]
+    (T a b : ℕ)
+    (h0 : (Nat.fib T : R) = 0) (h1 : (Nat.fib (T+1) : R) = 1)
+    (hc : a = b ∨ (a+b)%T = 0 ∨
+      ((a+T/2 = b ∨ b+T/2 = a ∨ (a+b)%T = T/2) ∧
+        (Nat.fib (T/2) : R) = 0 ∧ (Nat.fib (T/2+1) : R) = -1)) :
+    (Nat.fib a : R)^2 = (Nat.fib b : R)^2 := by
+  rcases hc with h | h | ⟨h,z,n⟩
+  · rw [h]
+  · obtain ⟨m0,m1⟩ := state_period_mod T (a+b) h0 h1
+    rw [h] at m0 m1
+    have e0 : (Nat.fib (a+b) : R) = 0 := by simpa using m0.symm
+    have e1 : (Nat.fib (a+b+1) : R) = 1 := by simpa using m1.symm
+    exact square_eq_of_scalar_sum a b e0 (by rw [e1]; simp)
+  · rcases h with h | h | h
+    · have e : (Nat.fib b : R) = -(Nat.fib a : R) := by
+        simpa [z,n,h] using state_add_first (R := R) a (T/2)
+      rw [e, neg_sq]
+    · have e : (Nat.fib a : R) = -(Nat.fib b : R) := by
+        simpa [z,n,h] using state_add_first (R := R) b (T/2)
+      rw [e, neg_sq]
+    · obtain ⟨m0,m1⟩ := state_period_mod T (a+b) h0 h1
+      rw [h,z] at m0
+      rw [h,n] at m1
+      exact square_eq_of_scalar_sum a b m0.symm (by rw [← m1]; simp)
+
+/-- Full necessary-and-sufficient squared-coordinate collision criterion. -/
+theorem square_collision_dihedral_iff {R : Type*} [CommRing R] [IsDomain R]
+    (T a b : ℕ) (ha : a < T) (hb : b < T)
+    (hpar : a % 2 = b % 2) (hchar : (1 : R) ≠ -1)
+    (h0 : (Nat.fib T : R) = 0) (h1 : (Nat.fib (T+1) : R) = 1)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T)) :
+    ((Nat.fib a : R)^2 = (Nat.fib b : R)^2) ↔
+      (a = b ∨ (a+b)%T = 0 ∨
+        ((a+T/2 = b ∨ b+T/2 = a ∨ (a+b)%T = T/2) ∧
+          (Nat.fib (T/2) : R) = 0 ∧ (Nat.fib (T/2+1) : R) = -1)) := by
+  exact ⟨square_collision_only_dihedral T a b ha hb hpar hchar h0 h1 hinj,
+    square_collision_of_dihedral T a b h0 h1⟩
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.square_eq_of_scalar_sum
+#print axioms A154258.Lifting.square_collision_of_dihedral
+#print axioms A154258.Lifting.square_collision_dihedral_iff
