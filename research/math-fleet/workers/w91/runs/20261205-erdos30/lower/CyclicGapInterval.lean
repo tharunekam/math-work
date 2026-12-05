@@ -14,18 +14,6 @@ open W91.SingerCyclicLags W91.FiniteSidonSpacing
 
 variable {k M : ℕ} [NeZero k] [NeZero M]
 
-/-- The strict ratio supplies a floor of empty sites, with no extra lost endpoint. -/
-theorem ratio_crop (S : Finset (ZMod M)) (hc : S.card=k) (hs : IsSidon (S : Set (ZMod M)))
-    {p : ZMod k → ZMod M} (hp : ordered p) (he : Set.range p=(S : Set (ZMod M)))
-    (i : ZMod k) (h : 15001*M < 10000*k*distance p i 1) :
-    k ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 (M-15001*M/(10000*k))) := by
-  have hn : 0 < 10000*k := Nat.mul_pos (by decide) (NeZero.pos k)
-  have hfloor : 15001*M/(10000*k) < distance p i 1 :=
-    (Nat.div_lt_iff_lt_mul hn).mpr (by simpa only [Nat.mul_comm (distance p i 1)] using h)
-  have hcrop := crop_at_gap S hs hp he i
-  rw [hc] at hcrop
-  exact hcrop.trans (W38.PrimePowerIntervals.max_interval_mono (by omega))
-
 /-- The upstream Erdős–30 function h is definitionally this maximum on [1,N]. -/
 theorem finite_interval (S : Finset (ZMod M)) (hc : S.card=k) (hs : IsSidon (S : Set (ZMod M)))
     (hk : 9 < k) (hsize : M ≤ k^2) (hmean : 10000000*k ≤ M) :

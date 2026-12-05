@@ -120,6 +120,11 @@ import SidonDerivativeHistogram
 import SidonFiberMultiplicity
 import SidonSignCorrelation
 import SidonTransversalParity
+import SingerGapProfile
+import SingerTriangularBlocks
+import SingerFiniteMargin
+import SingerAllOrders
+import BoseFiniteMargin
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -583,3 +588,14 @@ import SidonTransversalParity
 #print axioms W91.SidonTransversalParity.transversal_sum
 #print axioms W91.SidonTransversalParity.crossing_parity
 #print axioms W91.SidonTransversalParity.overlap_parity
+#print axioms W91.SingerGapProfile.lowMass_eq
+#print axioms W91.SingerGapProfile.cap_with_profile
+#print axioms W91.SingerTriangularBlocks.twice_tri
+#print axioms W91.SingerTriangularBlocks.sum_blocks
+#print axioms W91.SingerTriangularBlocks.decompose
+#print axioms W91.SingerTriangularBlocks.finite_margin
+#print axioms W91.SingerFiniteMargin.represented_margin
+#print axioms W91.SingerFiniteMargin.singer_finite
+#print axioms W91.SingerFiniteMargin.prime_power_interval_finite
+#print axioms W91.SingerAllOrders.prime_power_interval
+#print axioms W91.BoseFiniteMargin.bose_finite

@@ -12,6 +12,11 @@ import CyclicGapInterval
 import Singer707Interval
 import SingerElementaryInterval
 import SingerShortGapPairs
+import SingerGapProfile
+import SingerTriangularBlocks
+import SingerFiniteMargin
+import SingerAllOrders
+import BoseFiniteMargin
 
 #print axioms W91.SingerCyclicLags.exists_ordered_labels
 #print axioms W91.SingerCyclicLags.sum_distance
@@ -84,3 +89,14 @@ import SingerShortGapPairs
 #print axioms W91.SingerShortGapPairs.triangular
 #print axioms W91.SingerShortGapPairs.all_distances
 #print axioms W91.SingerShortGapPairs.complete_triangular
+#print axioms W91.SingerGapProfile.lowMass_eq
+#print axioms W91.SingerGapProfile.cap_with_profile
+#print axioms W91.SingerTriangularBlocks.twice_tri
+#print axioms W91.SingerTriangularBlocks.sum_blocks
+#print axioms W91.SingerTriangularBlocks.decompose
+#print axioms W91.SingerTriangularBlocks.finite_margin
+#print axioms W91.SingerFiniteMargin.represented_margin
+#print axioms W91.SingerFiniteMargin.singer_finite
+#print axioms W91.SingerFiniteMargin.prime_power_interval_finite
+#print axioms W91.SingerAllOrders.prime_power_interval
+#print axioms W91.BoseFiniteMargin.bose_finite
