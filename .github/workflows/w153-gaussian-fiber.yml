@@ -75,7 +75,10 @@ jobs:
           mkdir -p canonical/proofs
           cp "work/$PACKET/$file" "canonical/$file"
           (cd canonical && sha256sum "$file") > results/source.sha256
-          (cd canonical && OMA_CHECK_GIT_SOURCE=1 OMA_FC="$root/formal" bash tools/check.sh "$file" "$root/results/verdict.json") 2>&1 | tee results/check.log
+          status=0
+          (cd canonical && OMA_CHECK_GIT_SOURCE=1 OMA_FC="$root/formal" bash tools/check.sh "$file" "$root/results/verdict.json") 2>&1 | tee results/check.log || status=$?
+          cat results/verdict.json
+          test "$status" -eq 0
           jq -e '.verdict == "accepted"' results/verdict.json
       - name: Preserve canonical receipt and compiler pins
         if: always()

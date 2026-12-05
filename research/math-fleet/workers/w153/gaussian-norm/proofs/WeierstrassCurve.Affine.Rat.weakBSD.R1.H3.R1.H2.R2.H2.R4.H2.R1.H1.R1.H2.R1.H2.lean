@@ -1,8 +1,9 @@
 import OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R1_H3_R1_H2_R2_H2_R4_H2_R1_H1_R1_H2_R1
 import Mathlib
 
+/-! Each Gaussian norm fiber embeds in a finite box of integral coordinates. -/
+
 -- Credit: @tharunekam
--- A norm fiber fits in a finite box in the two integer coordinates.
 theorem OMA.solution :
     OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R1_H3_R1_H2_R2_H2_R4_H2_R1_H1_R1_H2_R1.H2 := by
   classical
@@ -18,8 +19,8 @@ theorem OMA.solution :
       z.1.re ^ 2 + z.1.im ^ 2 = z.1.norm := by rw [Zsqrtd.norm]; ring
       _ = (n : ℤ) := z.2
   let embed (z : F) : (↥B × ↥B) :=
-    (⟨z.1.re, bound _ _ (coords z)⟩,
-     ⟨z.1.im, bound _ _ (by simpa only [add_comm] using coords z)⟩)
+    (⟨z.1.re, bound z.1.re z.1.im (coords z)⟩,
+     ⟨z.1.im, bound z.1.im z.1.re ((add_comm (z.1.im ^ 2) (z.1.re ^ 2)).trans (coords z))⟩)
   apply Finite.of_injective embed
   intro z w h
   apply Subtype.ext
