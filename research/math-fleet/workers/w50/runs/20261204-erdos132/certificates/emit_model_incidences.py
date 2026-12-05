@@ -33,8 +33,8 @@ def emit(data,positive,out):
                 raise ValueError('duplicate or inconsistent incidence decision')
             seed=f'seed{root}';stop=f'no{root}';word=int(word)
             st.extend([f'theorem {seed} : Valid {num} 6 (by decide) {small} (codes ({root} : Id)) {word} := by decide',
-                f'theorem {stop} (w : Nat) : ¬ Valid 6 9 (by decide) (codes ({root} : Id)) (codes ({target} : Id)) w := by',
-                '  intro h',f'  have conflict := possible_of_chain {seed} h','  rw [excluded] at conflict','  cases conflict'])
+                f'theorem {stop} : ¬ Maps 6 9 (codes ({root} : Id)) (codes ({target} : Id)) := by',
+                '  intro h',f'  have conflict := possible_of_seed_maps {seed} h','  rw [excluded] at conflict','  cases conflict'])
             negative[root,target]=(mod,stop);names.append(stop)
         ns='Erdos132.Coverage.'+mod
         st+=['end '+ns,'#print axioms '+ns+'.excluded']+['#print axioms '+ns+'.'+name for name in names]

@@ -22,12 +22,57 @@ for(let root=5359;root<=5469;root++){
  return {source:'models.tsv',covered_pairs:all.length,positive_pairs:incid.size,smallest_sites:minimum,unique_possible_witness_patterns:covers.size,selected:choice};
 }
 
+function auditCover(tsv, plan) {
+  const graphs = new Map(tsv.trim().split('\n').map(line => {
+    const [id, , n, code] = line.trim().split(/\s+/);
+    const g=Array.from({length:+n},()=>Array(+n).fill(-1));
+    let k=0;
+    for(let i=0;i<+n;i++)for(let j=i+1;j<+n;j++)g[i][j]=g[j][i]=+code[k++];
+    return [+id,g];
+  }));
+  for(const p of plan.selected){
+    const n=p.sites, target=graphs.get(p.target), pattern=Array.from({length:n},()=>Array(n).fill(-1));
+    let k=0;
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pattern[i][j]=pattern[j][i]=+p.pattern[k++];
+    for(const [root, model, word] of p.cases){
+      if(model!==p.target)throw Error('wrong target');
+      const w=BigInt(word),sites=Array.from({length:n},(_,a)=>Number((w>>BigInt(16+4*a))%16n)%6);
+      const colours=Array.from({length:4},(_,a)=>Number((w>>BigInt(52+2*a))%4n));
+      if(new Set(sites).size!==n||new Set(colours).size!==4)throw Error('non-injective witness');
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)
+        if(colours[pattern[i][j]]!==graphs.get(root)[sites[i]][sites[j]])throw Error('wrong edge');
+    }
+    let states=0,attempts=0;
+    function search(order,colours){
+      states++;
+      const i=order.length;
+      if(i===n)return true;
+      for(let v=0;v<9;v++){
+        attempts++;
+        if(order.includes(v))continue;
+        const next=colours.slice();
+        let good=true;
+        for(let a=0;a<i;a++){
+          const c=pattern[a][i],d=target[order[a]][v];
+          if((next[c]!==-1&&next[c]!==d)||(next[c]===-1&&next.includes(d))){good=false;break;}
+          next[c]=d;
+        }
+        if(good&&search(order.concat(v),next))return true;
+      }
+      return false;
+    }
+    if(search([],[-1,-1,-1,-1]))throw Error('the selected negative template has an embedding');
+    p.search_states=states;p.tested_assignments=attempts;
+  }
+  return plan;
+}
+
 if (typeof process !== 'undefined' && process.argv[1]) {
   const fs = await import('node:fs/promises');
   const [modelsPath, positivePath, outputPath] = process.argv.slice(2);
   const tsv = await fs.readFile(modelsPath, 'utf8');
   const positive = JSON.parse(await fs.readFile(positivePath, 'utf8'));
-  const result = findCover(tsv, positive.targets_per_root);
+  const result = auditCover(tsv, findCover(tsv, positive.targets_per_root));
   const {createHash} = await import('node:crypto');
   result.catalogue_sha256 = createHash('sha256').update(tsv).digest('hex');
   if (result.catalogue_sha256 !== positive.catalogue_sha256) throw Error('wrong catalogue');

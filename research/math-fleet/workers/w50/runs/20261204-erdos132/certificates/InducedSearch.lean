@@ -99,29 +99,42 @@ theorem possible_of_valid {m n a b word : Nat} {hn : 0 < n} (h : Valid m n hn a 
     exact False.elim (List.not_mem_nil hp)
 
 
+
+/-- An unrestricted injection of vertices and colours that preserves every off-diagonal edge. -/
+@[expose] def Maps (m n a b : Nat) : Prop :=
+  ∃ (v : Fin m → Fin n) (c : Fin 4 → Fin 4),
+    (∀ i j, v i = v j → i = j) ∧ (∀ i j, c i = c j → i = j) ∧
+    (∀ i j, i ≠ j → edges n b (v i) (v j) = c (edges m a i j))
+
+theorem maps_of_valid {m n a b word : Nat} {hn : 0 < n} (h : Valid m n hn a b word) :
+    Maps m n a b := ⟨site hn word, colour word, h.1, h.2.1, h.2.2⟩
+
+theorem possible_of_seed_maps {k m n a b d u : Nat} {hm : 0 < m}
+    (small : Valid k m hm a b u) (large : Maps m n b d) : possible k n a d = true := by
+  obtain ⟨v,c,vi,ci,edge⟩ := large
+  let v₁ : Fin k → Fin m := site hm u
+  let c₁ : Fin 4 → Fin 4 := colour u
+  apply run_of_maps _ _ (fun x => v (v₁ x)) (fun x => c (c₁ x))
+  · intro x y h
+    exact small.1 x y (vi _ _ h)
+  · intro x y h
+    exact small.2.1 x y (ci _ _ h)
+  · intro x y ne
+    have hne : v₁ x ≠ v₁ y := fun h => ne (small.1 _ _ h)
+    exact (edge (v₁ x) (v₁ y) hne).trans (congrArg c (small.2.2 x y ne))
+  · intro p h
+    exact False.elim (List.not_mem_nil h)
+  · intro p h
+    exact False.elim (List.not_mem_nil h)
+
 /-- A smaller obstruction suffices when it embeds in the proposed six-site root. -/
 theorem possible_of_chain {k m n a b d u w : Nat} {hm : 0 < m} {hn : 0 < n}
     (small : Valid k m hm a b u) (large : Valid m n hn b d w) :
-    possible k n a d = true := by
-  let v₁ : Fin k → Fin m := site hm u
-  let v₂ : Fin m → Fin n := site hn w
-  let c₁ : Fin 4 → Fin 4 := colour u
-  let c₂ : Fin 4 → Fin 4 := colour w
-  apply run_of_maps _ _ (fun x => v₂ (v₁ x)) (fun x => c₂ (c₁ x))
-  · intro x y h
-    exact small.1 x y (large.1 _ _ h)
-  · intro x y h
-    exact small.2.1 x y (large.2.1 _ _ h)
-  · intro x y ne
-    have hne : v₁ x ≠ v₁ y := fun h => ne (small.1 _ _ h)
-    exact (large.2.2 (v₁ x) (v₁ y) hne).trans (congrArg c₂ (small.2.2 x y ne))
-  · intro p h
-    exact False.elim (List.not_mem_nil h)
-  · intro p h
-    exact False.elim (List.not_mem_nil h)
+    possible k n a d = true := possible_of_seed_maps small (maps_of_valid large)
 
 end Erdos132.Coverage.InducedSearch
 #print axioms Erdos132.Coverage.InducedSearch.run_of_maps
 #print axioms Erdos132.Coverage.InducedSearch.possible_of_valid
 
 #print axioms Erdos132.Coverage.InducedSearch.possible_of_chain
+#print axioms Erdos132.Coverage.InducedSearch.possible_of_seed_maps
