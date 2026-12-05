@@ -18,7 +18,7 @@ private theorem count_native (m : ℕ) (s : Word m→Bool) :
   induction m with
   | zero =>
     change (if s () then 1 else 0) = ∑x : Unit,if s x then 1 else 0
-    simp
+    exact (Fintype.sum_unique (fun x : Unit => if s x then (1:ℕ) else 0)).symm
   | succ m ih =>
     change sumFive (fun a => wordCount m (fun v => s (a,v))) =
       ∑x : Fin 5 × Word m,if s x then 1 else 0
@@ -33,7 +33,7 @@ private theorem word_symmetric (m : ℕ) (x y : Word m) : wordEdge m x y=wordEdg
     obtain ⟨b,v⟩:=y
     by_cases h:a=b
     · subst b
-      simp only [wordEdge,if_pos rfl]
+      simp only [wordEdge]
       exact ih u v
     · simp only [wordEdge,if_neg h,if_neg (Ne.symm h)]
       unfold fiveEdge
@@ -64,7 +64,7 @@ private theorem native_avoids (m : ℕ) (c : Bool) :
   have bound:=word_clique_cap m c s mc
   have card:wordCount m s=S.card := by
     rw [count_native]
-    simp [s,Finset.sum_boole]
+    simp [s]
   rw [card,hit.card_eq] at bound
   omega
 
