@@ -296,4 +296,110 @@ private theorem initial_pair {m n : ℕ} (hk : 3≤m-n) (W : Family m)
     · exact mj
   exact ⟨r,hrc,by simpa [ne] using Finset.card_le_card sel⟩
 
+private theorem pair_count {m n : ℕ} (W : Family m) (deg : ∀ s ∈ W, s.card=n)
+    (r : Face m) (hr : r.card=n) :
+    let O := W112.oddCofaces n W
+    let A := marked O r
+    let B := rᶜ \ A
+    A.card*B.card ≤ (O \ star n r).card ∧
+      (A.card*B.card = (O \ star n r).card → ∀ t ∈ O \ star n r, (t \ r).card=2) := by
+  classical
+  let O := W112.oddCofaces n W
+  let A := marked O r
+  let B := rᶜ \ A
+  let D := (↑A × ↑B)%type
+  let f (x : D) := (mixed_pair W deg x.1.property x.2.property).choose
+  have spec (x : D) : f x ∈ O ∧ f x \ r = {x.1.val,x.2.val} :=
+    (mixed_pair W deg x.1.property x.2.property).choose_spec
+  have cross (i : ↑A) (j : ↑B) : i.val ≠ j.val := fun eq =>
+    (Finset.mem_sdiff.mp j.property).2 (eq ▸ i.property)
+  have unique : Function.Injective f := by
+    intro x y h
+    have he : ({x.1.val,x.2.val} : Finset (Fin m)) = {y.1.val,y.2.val} := by
+      rw [←(spec x).2,←(spec y).2,h]
+    have h₁ : x.1.val ∈ ({y.1.val,y.2.val} : Finset (Fin m)) := he ▸ Finset.mem_insert_self _ _
+    have h₂ : x.2.val ∈ ({y.1.val,y.2.val} : Finset (Fin m)) := by rw [←he];simp
+    simp only [Finset.mem_insert,Finset.mem_singleton] at h₁ h₂
+    exact Prod.ext (Subtype.ext (h₁.resolve_right (cross x.1 y.2)))
+      (Subtype.ext (h₂.resolve_left (cross y.1 x.2).symm))
+  let T := (Finset.univ : Finset D).image f
+  have cardT : T.card=A.card*B.card := by
+    change (Finset.univ.image f).card = _
+    rw [Finset.card_image_of_injective _ unique]
+    simp [D]
+  have two (x : D) : (f x \ r).card=2 := by rw [(spec x).2];simp [cross x.1 x.2]
+  have sub : T ⊆ O \ star n r := by
+    intro t ht
+    obtain ⟨x,_,rfl⟩ := Finset.mem_image.mp ht
+    refine Finset.mem_sdiff.mpr ⟨(spec x).1,?_⟩
+    intro h
+    obtain ⟨hc,hs⟩ := (Finset.mem_filter.mp h).2
+    have cnt := two x
+    rw [Finset.card_sdiff_of_subset hs,hc,hr] at cnt
+    omega
+  dsimp only
+  refine ⟨by rw [←cardT];exact Finset.card_le_card sub,?_⟩
+  intro same t ht
+  have eq := Finset.eq_of_subset_of_card_le sub (by omega)
+  change t ∈ O \ star n r at ht
+  rw [←eq] at ht
+  obtain ⟨x,_,rfl⟩ := Finset.mem_image.mp ht
+  exact two x
+
+private theorem common_omission {m n : ℕ} (hk : 3≤m-n) (W : Family m)
+    (deg : ∀ s ∈ W, s.card=n) (r : Face m) (hr : r.card=n)
+    (size : (W112.oddCofaces n W \ star n r).card=2*(m-n)-4)
+    (mixed : ∀ t ∈ W112.oddCofaces n W \ star n r, (t \ r).card=2) :
+    ∃ v ∈ r, ∀ t ∈ W112.oddCofaces n W \ star n r, r \ t = {v} := by
+  classical
+  let O := W112.oddCofaces n W
+  let T := O \ star n r
+  change T.card=2*(m-n)-4 at size
+  change ∀ t ∈ T, (t \ r).card=2 at mixed
+  have one (t : Face m) (ht : t ∈ T) : (r \ t).card=1 := by
+    have htc := (Finset.mem_filter.mp (Finset.mem_sdiff.mp ht).1).2.1
+    have a := Finset.card_sdiff_add_card_inter r t
+    have b := Finset.card_sdiff_add_card_inter t r
+    have c := mixed t ht
+    rw [Finset.inter_comm t r] at b
+    omega
+  have hn : 0<T.card := by omega
+  obtain ⟨t₀,ht₀⟩ := Finset.card_pos.mp hn
+  obtain ⟨v,hv⟩ := Finset.card_eq_one.mp (one t₀ ht₀)
+  have hv₀ : v ∈ r \ t₀ := by rw [hv];simp
+  have vr := (Finset.mem_sdiff.mp hv₀).1
+  let E (a : Fin m) := O.filter (fun t => ¬ ({a} : Face m) ⊆ t)
+  have esub (a : Fin m) (ar : a ∈ r) : E a ⊆ T := by
+    intro t h
+    obtain ⟨hto,hnot⟩ := Finset.mem_filter.mp h
+    refine Finset.mem_sdiff.mpr ⟨hto,?_⟩
+    intro hs
+    exact hnot (Finset.singleton_subset_iff.mpr ((Finset.mem_filter.mp hs).2.2 ar))
+  have lower (a : Fin m) (t : Face m) (ht : t ∈ T) (ha : a ∉ t) : m-n-1 ≤ (E a).card := by
+    apply W112.oddCofaceCountAvoidingRidge W deg {a}
+    exact ⟨t,Finset.mem_filter.mpr ⟨(Finset.mem_sdiff.mp ht).1,fun h => ha (h (Finset.mem_singleton_self _))⟩⟩
+  have lv := lower v t₀ ht₀ (Finset.mem_sdiff.mp hv₀).2
+  refine ⟨v,vr,?_⟩
+  intro t ht
+  obtain ⟨w,hw⟩ := Finset.card_eq_one.mp (one t ht)
+  have hw₀ : w ∈ r \ t := by rw [hw];simp
+  obtain ⟨wr,wt⟩ := Finset.mem_sdiff.mp hw₀
+  suffices eq : w=v by rw [hw,eq]
+  by_contra ne
+  have lw := lower w t ht wt
+  have dis : Disjoint (E w) (E v) := by
+    apply Finset.disjoint_left.mpr
+    intro q hqw hqv
+    have hq := one q (esub w wr hqw)
+    obtain ⟨u,hu⟩ := Finset.card_eq_one.mp hq
+    have a : w ∈ r \ q := Finset.mem_sdiff.mpr ⟨wr,fun h =>
+      (Finset.mem_filter.mp hqw).2 (Finset.singleton_subset_iff.mpr h)⟩
+    have b : v ∈ r \ q := Finset.mem_sdiff.mpr ⟨vr,fun h =>
+      (Finset.mem_filter.mp hqv).2 (Finset.singleton_subset_iff.mpr h)⟩
+    rw [hu,Finset.mem_singleton] at a b
+    exact ne (a.trans b.symm)
+  have cap := Finset.card_le_card (Finset.union_subset (esub w wr) (esub v vr))
+  rw [Finset.card_union_of_disjoint dis] at cap
+  omega
+
 end W112.BinarySecondWeight
