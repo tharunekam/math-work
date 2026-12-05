@@ -44,15 +44,15 @@ theorem quotient_card_two (L : AddSubgroup A) (o : A)
   let p : A ⧸ L := QuotientAddGroup.mk o
   have ne : p ≠ z := by
     change (QuotientAddGroup.mk o : A ⧸ L) ≠ 0
-    exact fun h => ho (QuotientAddGroup.eq_zero_iff.mp h)
+    exact fun h => ho ((QuotientAddGroup.eq_zero_iff o).mp h)
   let e : Bool → A ⧸ L := fun b => if b then p else z
   have onto : Function.Surjective e := by
     intro y
     obtain ⟨x,rfl⟩ := QuotientAddGroup.mk_surjective y
     by_cases hx : x ∈ L
-    · exact ⟨false,by simpa [e,z] using (QuotientAddGroup.eq_zero_iff.mpr hx).symm⟩
+    · exact ⟨false,by simpa [e,z] using ((QuotientAddGroup.eq_zero_iff x).mpr hx).symm⟩
     · have h : (QuotientAddGroup.mk (o-x) : A ⧸ L)=0 :=
-        QuotientAddGroup.eq_zero_iff.mpr (pair x hx)
+        (QuotientAddGroup.eq_zero_iff (o-x)).mpr (pair x hx)
       have heq : (QuotientAddGroup.mk o : A ⧸ L)=QuotientAddGroup.mk x := by
         apply sub_eq_zero.mp
         exact h
@@ -60,7 +60,7 @@ theorem quotient_card_two (L : AddSubgroup A) (o : A)
   have inj : Function.Injective e := by
     intro x y h
     cases x <;> cases y <;> simp_all [e]
-  exact (Nat.card_congr (Equiv.ofBijective e ⟨inj,onto⟩)).symm.trans (by decide)
+  exact (Nat.card_congr (Equiv.ofBijective e ⟨inj,onto⟩)).symm.trans (by simp [Nat.card_eq_fintype_card])
 end Group
 
 variable [DecidableEq ι]
