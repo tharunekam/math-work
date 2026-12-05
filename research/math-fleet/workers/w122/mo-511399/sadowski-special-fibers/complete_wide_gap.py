@@ -41,6 +41,13 @@ def finish(idx):
     file.write_text(json.dumps(rec,separators=(',',':'))+'\n')
     allpoints=set();reports=[]
     for j,z in enumerate(rec['classes']):
+        obstruction=root/f'wide-orbit-sieve-{idx}-{j}.json'
+        if obstruction.exists():
+            v=json.loads(obstruction.read_bytes())
+            if not v['surviving']:
+                from verify_orbit_sieve import replay
+                assert v['abc']==abc and v['squarefree']==z['squarefree'] and replay(v)
+                reports.append(dict(squarefree=z['squarefree'],orbit_obstruction=v));continue
         sq=next((op for op in z['legs'] if op[1]==1),None)
         if sq:
             extra=square_case(abc,z,sq);allpoints.update(extra);reports.append(dict(squarefree=z['squarefree'],square_leg=sq,direct_points=extra));continue

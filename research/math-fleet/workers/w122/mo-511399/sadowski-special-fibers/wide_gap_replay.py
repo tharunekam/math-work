@@ -57,6 +57,9 @@ def verify(i):
     for j,(z,gap) in enumerate(zip(scan['classes'],s['class_bounds'],strict=True)):
         assert z['squarefree']==gap['squarefree']
         if 'square_leg' in gap:continue
+        if 'orbit_obstruction' in gap:
+            from verify_orbit_sieve import replay
+            assert replay(gap['orbit_obstruction']);continue
         a,b=z['legs'][:2];E,A,h=make(abc,a,scan['limit']);F,B,hh=make(abc,b,scan['limit']);tau=quotient(E,F)
         options=[]
         for p,q in convergents(sum(tau)/2):
