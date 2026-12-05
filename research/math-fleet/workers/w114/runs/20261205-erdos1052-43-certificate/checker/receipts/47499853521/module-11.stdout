@@ -1,0 +1,1135 @@
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/ZeroCutKernel.lean:21:58: error: Tactic `decide` failed for proposition
+  replay = (true, afterCut)
+because its `Decidable` instance
+  instDecidableEqProd replay (true, afterCut)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    (Decidable.rec
+        (fun h =>
+          (fun x =>
+              (false,
+                {
+                  bit :=
+                    { bit := before.bit, byte := before.byte, index := before.index + 1, next := before.next }.bit + 1 +
+                        1 +
+                      1,
+                  byte :=
+                    { bit := before.bit, byte := before.byte, index := before.index + 1, next := before.next }.byte,
+                  index :=
+                    { bit := before.bit, byte := before.byte, index := before.index + 1, next := before.next }.index,
+                  next :=
+                    { bit := before.bit, byte := before.byte, index := before.index + 1, next := before.next }.next }))
+            h)
+        (fun h =>
+          (fun x =>
+              checkChildren
+                (fun child reader =>
+                  checkPolicyWith true [] (zeroPolicy Branch47Data.packet) (fun x cursor => cursor) 38 child.1 child.2.1
+                    child.2.2
+                    {
+                        cutoff :=
+                          {
+                              cutoff :=
+                                if
+                                    Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                (2 *
+                                                    (2 *
+                                                        (2 * 0 +
+                                                          ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                    ({ bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit /
+                                                                      8)).shiftRight
+                                                                (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1)).land
+                                                            1) +
+                                                      ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                ({ bit := before.bit, byte := before.byte,
+                                                                      index := before.index + 1,
+                                                                      next := before.next }.bit /
+                                                                  8)).shiftRight
+                                                            (8 -
+                                                                  { bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit %
+                                                                    8 -
+                                                                1 -
+                                                              1)).land
+                                                        1) +
+                                                  ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                            ({ bit := before.bit, byte := before.byte,
+                                                                  index := before.index + 1, next := before.next }.bit /
+                                                              8)).shiftRight
+                                                        (8 -
+                                                                { bit := before.bit, byte := before.byte,
+                                                                      index := before.index + 1,
+                                                                      next := before.next }.bit %
+                                                                  8 -
+                                                              1 -
+                                                            1 -
+                                                          1)).land
+                                                    1) -
+                                              2 * (2 * (0 + 0) + 2)]?.getD
+                                        0 =
+                                      0 then
+                                  (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1
+                                else
+                                  if
+                                      Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                  (2 *
+                                                      (2 *
+                                                          (2 * 0 +
+                                                            ((MathFleet.W114.Stream47.packetByte✝
+                                                                      Branch47Data.packet.cut
+                                                                      ({ bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit /
+                                                                        8)).shiftRight
+                                                                  (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1)).land
+                                                              1) +
+                                                        ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                  ({ bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit /
+                                                                    8)).shiftRight
+                                                              (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1 -
+                                                                1)).land
+                                                          1) +
+                                                    ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                              ({ bit := before.bit, byte := before.byte,
+                                                                    index := before.index + 1,
+                                                                    next := before.next }.bit /
+                                                                8)).shiftRight
+                                                          (8 -
+                                                                  { bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit %
+                                                                    8 -
+                                                                1 -
+                                                              1 -
+                                                            1)).land
+                                                      1) -
+                                                2 * (2 * (0 + 0) + 2)]?.getD
+                                          0 =
+                                        1 then
+                                    max 1024
+                                        (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                          (ceilQuot
+                                            (128 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 + 1) *
+                                              (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                            (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                              (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                      if
+                                          MathFleet.W114.Stream47.Extra.horizonCode✝
+                                              { mode := 0, horizonCode := 0, literal := none } =
+                                            0 then
+                                        1
+                                      else
+                                        if
+                                            MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                { mode := 0, horizonCode := 0, literal := none } =
+                                              1 then
+                                          16
+                                        else 256
+                                  else
+                                    if
+                                        Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                    (2 *
+                                                        (2 *
+                                                            (2 * 0 +
+                                                              ((MathFleet.W114.Stream47.packetByte✝
+                                                                        Branch47Data.packet.cut
+                                                                        ({ bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit /
+                                                                          8)).shiftRight
+                                                                    (8 -
+                                                                        { bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit %
+                                                                          8 -
+                                                                      1)).land
+                                                                1) +
+                                                          ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                    ({ bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit /
+                                                                      8)).shiftRight
+                                                                (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1 -
+                                                                  1)).land
+                                                            1) +
+                                                      ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                ({ bit := before.bit, byte := before.byte,
+                                                                      index := before.index + 1,
+                                                                      next := before.next }.bit /
+                                                                  8)).shiftRight
+                                                            (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1 -
+                                                                1 -
+                                                              1)).land
+                                                        1) -
+                                                  2 * (2 * (0 + 0) + 2)]?.getD
+                                            0 =
+                                          2 then
+                                      8192
+                                    else
+                                      cutoffAfter (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 0
+                                        (max 1024
+                                            (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                              (ceilQuot
+                                                (128 *
+                                                    ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 + 1) *
+                                                  (2 * 3 ^ (0 + 1) *
+                                                    (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                                (2 * 3 ^ (0 + 1) *
+                                                    (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                                  (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                          if
+                                              MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                  { mode := 0, horizonCode := 0, literal := none } =
+                                                0 then
+                                            1
+                                          else
+                                            if
+                                                MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                    { mode := 0, horizonCode := 0, literal := none } =
+                                                  1 then
+                                              16
+                                            else 256)
+                                        (Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                    (2 *
+                                                        (2 *
+                                                            (2 * 0 +
+                                                              ((MathFleet.W114.Stream47.packetByte✝
+                                                                        Branch47Data.packet.cut
+                                                                        ({ bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit /
+                                                                          8)).shiftRight
+                                                                    (8 -
+                                                                        { bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit %
+                                                                          8 -
+                                                                      1)).land
+                                                                1) +
+                                                          ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                    ({ bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit /
+                                                                      8)).shiftRight
+                                                                (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1 -
+                                                                  1)).land
+                                                            1) +
+                                                      ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                ({ bit := before.bit, byte := before.byte,
+                                                                      index := before.index + 1,
+                                                                      next := before.next }.bit /
+                                                                  8)).shiftRight
+                                                            (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1 -
+                                                                1 -
+                                                              1)).land
+                                                        1) -
+                                                  2 * (2 * (0 + 0) + 2)]?.getD
+                                            0 -
+                                          2)
+                                        (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2,
+                              horizon :=
+                                max 1024
+                                    (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                      (ceilQuot
+                                        (128 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 + 1) *
+                                          (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                        (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                          (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                  if
+                                      MathFleet.W114.Stream47.Extra.horizonCode✝
+                                          { mode := 0, horizonCode := 0, literal := none } =
+                                        0 then
+                                    1
+                                  else
+                                    if
+                                        MathFleet.W114.Stream47.Extra.horizonCode✝
+                                            { mode := 0, horizonCode := 0, literal := none } =
+                                          1 then
+                                      16
+                                    else 256,
+                              exponent :=
+                                exponent
+                                  (if
+                                      Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                  (2 *
+                                                      (2 *
+                                                          (2 * 0 +
+                                                            ((MathFleet.W114.Stream47.packetByte✝
+                                                                      Branch47Data.packet.cut
+                                                                      ({ bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit /
+                                                                        8)).shiftRight
+                                                                  (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1)).land
+                                                              1) +
+                                                        ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                  ({ bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit /
+                                                                    8)).shiftRight
+                                                              (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1 -
+                                                                1)).land
+                                                          1) +
+                                                    ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                              ({ bit := before.bit, byte := before.byte,
+                                                                    index := before.index + 1,
+                                                                    next := before.next }.bit /
+                                                                8)).shiftRight
+                                                          (8 -
+                                                                  { bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit %
+                                                                    8 -
+                                                                1 -
+                                                              1 -
+                                                            1)).land
+                                                      1) -
+                                                2 * (2 * (0 + 0) + 2)]?.getD
+                                          0 =
+                                        0 then
+                                    (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1
+                                  else
+                                    if
+                                        Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                    (2 *
+                                                        (2 *
+                                                            (2 * 0 +
+                                                              ((MathFleet.W114.Stream47.packetByte✝
+                                                                        Branch47Data.packet.cut
+                                                                        ({ bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit /
+                                                                          8)).shiftRight
+                                                                    (8 -
+                                                                        { bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit %
+                                                                          8 -
+                                                                      1)).land
+                                                                1) +
+                                                          ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                    ({ bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit /
+                                                                      8)).shiftRight
+                                                                (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1 -
+                                                                  1)).land
+                                                            1) +
+                                                      ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                ({ bit := before.bit, byte := before.byte,
+                                                                      index := before.index + 1,
+                                                                      next := before.next }.bit /
+                                                                  8)).shiftRight
+                                                            (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1 -
+                                                                1 -
+                                                              1)).land
+                                                        1) -
+                                                  2 * (2 * (0 + 0) + 2)]?.getD
+                                            0 =
+                                          1 then
+                                      max 1024
+                                          (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                            (ceilQuot
+                                              (128 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 + 1) *
+                                                (2 * 3 ^ (0 + 1) *
+                                                  (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                              (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                                (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                        if
+                                            MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                { mode := 0, horizonCode := 0, literal := none } =
+                                              0 then
+                                          1
+                                        else
+                                          if
+                                              MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                  { mode := 0, horizonCode := 0, literal := none } =
+                                                1 then
+                                            16
+                                          else 256
+                                    else
+                                      if
+                                          Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                      (2 *
+                                                          (2 *
+                                                              (2 * 0 +
+                                                                ((MathFleet.W114.Stream47.packetByte✝
+                                                                          Branch47Data.packet.cut
+                                                                          ({ bit := before.bit, byte := before.byte,
+                                                                                index := before.index + 1,
+                                                                                next := before.next }.bit /
+                                                                            8)).shiftRight
+                                                                      (8 -
+                                                                          { bit := before.bit, byte := before.byte,
+                                                                                index := before.index + 1,
+                                                                                next := before.next }.bit %
+                                                                            8 -
+                                                                        1)).land
+                                                                  1) +
+                                                            ((MathFleet.W114.Stream47.packetByte✝
+                                                                      Branch47Data.packet.cut
+                                                                      ({ bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit /
+                                                                        8)).shiftRight
+                                                                  (8 -
+                                                                        { bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit %
+                                                                          8 -
+                                                                      1 -
+                                                                    1)).land
+                                                              1) +
+                                                        ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                  ({ bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit /
+                                                                    8)).shiftRight
+                                                              (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1 -
+                                                                  1 -
+                                                                1)).land
+                                                          1) -
+                                                    2 * (2 * (0 + 0) + 2)]?.getD
+                                              0 =
+                                            2 then
+                                        8192
+                                      else
+                                        cutoffAfter (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 0
+                                          (max 1024
+                                              (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                                (ceilQuot
+                                                  (128 *
+                                                      ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 +
+                                                        1) *
+                                                    (2 * 3 ^ (0 + 1) *
+                                                      (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                                  (2 * 3 ^ (0 + 1) *
+                                                      (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                                    (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                            if
+                                                MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                    { mode := 0, horizonCode := 0, literal := none } =
+                                                  0 then
+                                              1
+                                            else
+                                              if
+                                                  MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                      { mode := 0, horizonCode := 0, literal := none } =
+                                                    1 then
+                                                16
+                                              else 256)
+                                          (Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                      (2 *
+                                                          (2 *
+                                                              (2 * 0 +
+                                                                ((MathFleet.W114.Stream47.packetByte✝
+                                                                          Branch47Data.packet.cut
+                                                                          ({ bit := before.bit, byte := before.byte,
+                                                                                index := before.index + 1,
+                                                                                next := before.next }.bit /
+                                                                            8)).shiftRight
+                                                                      (8 -
+                                                                          { bit := before.bit, byte := before.byte,
+                                                                                index := before.index + 1,
+                                                                                next := before.next }.bit %
+                                                                            8 -
+                                                                        1)).land
+                                                                  1) +
+                                                            ((MathFleet.W114.Stream47.packetByte✝
+                                                                      Branch47Data.packet.cut
+                                                                      ({ bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit /
+                                                                        8)).shiftRight
+                                                                  (8 -
+                                                                        { bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit %
+                                                                          8 -
+                                                                      1 -
+                                                                    1)).land
+                                                              1) +
+                                                        ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                  ({ bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit /
+                                                                    8)).shiftRight
+                                                              (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1 -
+                                                                  1 -
+                                                                1)).land
+                                                          1) -
+                                                    2 * (2 * (0 + 0) + 2)]?.getD
+                                              0 -
+                                            2)
+                                          (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2),
+                              denominator :=
+                                2 ^
+                                  (24 +
+                                    (ceilQuot (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod)
+                                        (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                          (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1)).log2),
+                              rate :=
+                                ceilQuot
+                                  (2 *
+                                    2 ^
+                                      (24 +
+                                        (ceilQuot
+                                            (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod)
+                                            (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                              (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1)).log2))
+                                  ((max 1024
+                                        (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                          (ceilQuot
+                                            (128 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 + 1) *
+                                              (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                            (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                              (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                      if
+                                          MathFleet.W114.Stream47.Extra.horizonCode✝
+                                              { mode := 0, horizonCode := 0, literal := none } =
+                                            0 then
+                                        1
+                                      else
+                                        if
+                                            MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                { mode := 0, horizonCode := 0, literal := none } =
+                                              1 then
+                                          16
+                                        else 256) -
+                                    1),
+                              numerators :=
+                                recoverPrices (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2
+                                  (if
+                                      Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                  (2 *
+                                                      (2 *
+                                                          (2 * 0 +
+                                                            ((MathFleet.W114.Stream47.packetByte✝
+                                                                      Branch47Data.packet.cut
+                                                                      ({ bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit /
+                                                                        8)).shiftRight
+                                                                  (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1)).land
+                                                              1) +
+                                                        ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                  ({ bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit /
+                                                                    8)).shiftRight
+                                                              (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1 -
+                                                                1)).land
+                                                          1) +
+                                                    ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                              ({ bit := before.bit, byte := before.byte,
+                                                                    index := before.index + 1,
+                                                                    next := before.next }.bit /
+                                                                8)).shiftRight
+                                                          (8 -
+                                                                  { bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit %
+                                                                    8 -
+                                                                1 -
+                                                              1 -
+                                                            1)).land
+                                                      1) -
+                                                2 * (2 * (0 + 0) + 2)]?.getD
+                                          0 =
+                                        0 then
+                                    (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1
+                                  else
+                                    if
+                                        Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                    (2 *
+                                                        (2 *
+                                                            (2 * 0 +
+                                                              ((MathFleet.W114.Stream47.packetByte✝
+                                                                        Branch47Data.packet.cut
+                                                                        ({ bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit /
+                                                                          8)).shiftRight
+                                                                    (8 -
+                                                                        { bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit %
+                                                                          8 -
+                                                                      1)).land
+                                                                1) +
+                                                          ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                    ({ bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit /
+                                                                      8)).shiftRight
+                                                                (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1 -
+                                                                  1)).land
+                                                            1) +
+                                                      ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                ({ bit := before.bit, byte := before.byte,
+                                                                      index := before.index + 1,
+                                                                      next := before.next }.bit /
+                                                                  8)).shiftRight
+                                                            (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1 -
+                                                                1 -
+                                                              1)).land
+                                                        1) -
+                                                  2 * (2 * (0 + 0) + 2)]?.getD
+                                            0 =
+                                          1 then
+                                      max 1024
+                                          (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                            (ceilQuot
+                                              (128 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 + 1) *
+                                                (2 * 3 ^ (0 + 1) *
+                                                  (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                              (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                                (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                        if
+                                            MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                { mode := 0, horizonCode := 0, literal := none } =
+                                              0 then
+                                          1
+                                        else
+                                          if
+                                              MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                  { mode := 0, horizonCode := 0, literal := none } =
+                                                1 then
+                                            16
+                                          else 256
+                                    else
+                                      if
+                                          Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                      (2 *
+                                                          (2 *
+                                                              (2 * 0 +
+                                                                ((MathFleet.W114.Stream47.packetByte✝
+                                                                          Branch47Data.packet.cut
+                                                                          ({ bit := before.bit, byte := before.byte,
+                                                                                index := before.index + 1,
+                                                                                next := before.next }.bit /
+                                                                            8)).shiftRight
+                                                                      (8 -
+                                                                          { bit := before.bit, byte := before.byte,
+                                                                                index := before.index + 1,
+                                                                                next := before.next }.bit %
+                                                                            8 -
+                                                                        1)).land
+                                                                  1) +
+                                                            ((MathFleet.W114.Stream47.packetByte✝
+                                                                      Branch47Data.packet.cut
+                                                                      ({ bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit /
+                                                                        8)).shiftRight
+                                                                  (8 -
+                                                                        { bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit %
+                                                                          8 -
+                                                                      1 -
+                                                                    1)).land
+                                                              1) +
+                                                        ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                  ({ bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit /
+                                                                    8)).shiftRight
+                                                              (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1 -
+                                                                  1 -
+                                                                1)).land
+                                                          1) -
+                                                    2 * (2 * (0 + 0) + 2)]?.getD
+                                              0 =
+                                            2 then
+                                        8192
+                                      else
+                                        cutoffAfter (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 0
+                                          (max 1024
+                                              (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                                (ceilQuot
+                                                  (128 *
+                                                      ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 +
+                                                        1) *
+                                                    (2 * 3 ^ (0 + 1) *
+                                                      (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                                  (2 * 3 ^ (0 + 1) *
+                                                      (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                                    (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                            if
+                                                MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                    { mode := 0, horizonCode := 0, literal := none } =
+                                                  0 then
+                                              1
+                                            else
+                                              if
+                                                  MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                      { mode := 0, horizonCode := 0, literal := none } =
+                                                    1 then
+                                                16
+                                              else 256)
+                                          (Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                      (2 *
+                                                          (2 *
+                                                              (2 * 0 +
+                                                                ((MathFleet.W114.Stream47.packetByte✝
+                                                                          Branch47Data.packet.cut
+                                                                          ({ bit := before.bit, byte := before.byte,
+                                                                                index := before.index + 1,
+                                                                                next := before.next }.bit /
+                                                                            8)).shiftRight
+                                                                      (8 -
+                                                                          { bit := before.bit, byte := before.byte,
+                                                                                index := before.index + 1,
+                                                                                next := before.next }.bit %
+                                                                            8 -
+                                                                        1)).land
+                                                                  1) +
+                                                            ((MathFleet.W114.Stream47.packetByte✝
+                                                                      Branch47Data.packet.cut
+                                                                      ({ bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit /
+                                                                        8)).shiftRight
+                                                                  (8 -
+                                                                        { bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit %
+                                                                          8 -
+                                                                      1 -
+                                                                    1)).land
+                                                              1) +
+                                                        ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                  ({ bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit /
+                                                                    8)).shiftRight
+                                                              (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1 -
+                                                                  1 -
+                                                                1)).land
+                                                          1) -
+                                                    2 * (2 * (0 + 0) + 2)]?.getD
+                                              0 -
+                                            2)
+                                          (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2)
+                                  (max 1024
+                                      (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                        (ceilQuot
+                                          (128 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 + 1) *
+                                            (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                          (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                            (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                    if
+                                        MathFleet.W114.Stream47.Extra.horizonCode✝
+                                            { mode := 0, horizonCode := 0, literal := none } =
+                                          0 then
+                                      1
+                                    else
+                                      if
+                                          MathFleet.W114.Stream47.Extra.horizonCode✝
+                                              { mode := 0, horizonCode := 0, literal := none } =
+                                            1 then
+                                        16
+                                      else 256)
+                                  (2 ^
+                                    (24 +
+                                      (ceilQuot
+                                          (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod)
+                                          (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                            (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1)).log2))
+                                  (if
+                                      MathFleet.W114.Stream47.Extra.mode✝
+                                          { mode := 0, horizonCode := 0, literal := none } =
+                                        0 then
+                                    0
+                                  else
+                                    if
+                                        MathFleet.W114.Stream47.Extra.mode✝
+                                            { mode := 0, horizonCode := 0, literal := none } =
+                                          1 then
+                                      3
+                                    else
+                                      if
+                                          MathFleet.W114.Stream47.Extra.mode✝
+                                              { mode := 0, horizonCode := 0, literal := none } =
+                                            2 then
+                                        2
+                                      else
+                                        MathFleet.W114.Stream47.Extra.mode✝
+                                          { mode := 0, horizonCode := 0, literal := none }) }.cutoff,
+                        horizon :=
+                          {
+                              cutoff :=
+                                if
+                                    Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                (2 *
+                                                    (2 *
+                                                        (2 * 0 +
+                                                          ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                    ({ bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit /
+                                                                      8)).shiftRight
+                                                                (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1)).land
+                                                            1) +
+                                                      ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                ({ bit := before.bit, byte := before.byte,
+                                                                      index := before.index + 1,
+                                                                      next := before.next }.bit /
+                                                                  8)).shiftRight
+                                                            (8 -
+                                                                  { bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit %
+                                                                    8 -
+                                                                1 -
+                                                              1)).land
+                                                        1) +
+                                                  ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                            ({ bit := before.bit, byte := before.byte,
+                                                                  index := before.index + 1, next := before.next }.bit /
+                                                              8)).shiftRight
+                                                        (8 -
+                                                                { bit := before.bit, byte := before.byte,
+                                                                      index := before.index + 1,
+                                                                      next := before.next }.bit %
+                                                                  8 -
+                                                              1 -
+                                                            1 -
+                                                          1)).land
+                                                    1) -
+                                              2 * (2 * (0 + 0) + 2)]?.getD
+                                        0 =
+                                      0 then
+                                  (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1
+                                else
+                                  if
+                                      Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                  (2 *
+                                                      (2 *
+                                                          (2 * 0 +
+                                                            ((MathFleet.W114.Stream47.packetByte✝
+                                                                      Branch47Data.packet.cut
+                                                                      ({ bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit /
+                                                                        8)).shiftRight
+                                                                  (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1)).land
+                                                              1) +
+                                                        ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                  ({ bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit /
+                                                                    8)).shiftRight
+                                                              (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1 -
+                                                                1)).land
+                                                          1) +
+                                                    ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                              ({ bit := before.bit, byte := before.byte,
+                                                                    index := before.index + 1,
+                                                                    next := before.next }.bit /
+                                                                8)).shiftRight
+                                                          (8 -
+                                                                  { bit := before.bit, byte := before.byte,
+                                                                        index := before.index + 1,
+                                                                        next := before.next }.bit %
+                                                                    8 -
+                                                                1 -
+                                                              1 -
+                                                            1)).land
+                                                      1) -
+                                                2 * (2 * (0 + 0) + 2)]?.getD
+                                          0 =
+                                        1 then
+                                    max 1024
+                                        (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                          (ceilQuot
+                                            (128 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 + 1) *
+                                              (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                            (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                              (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                      if
+                                          MathFleet.W114.Stream47.Extra.horizonCode✝
+                                              { mode := 0, horizonCode := 0, literal := none } =
+                                            0 then
+                                        1
+                                      else
+                                        if
+                                            MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                { mode := 0, horizonCode := 0, literal := none } =
+                                              1 then
+                                          16
+                                        else 256
+                                  else
+                                    if
+                                        Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                    (2 *
+                                                        (2 *
+                                                            (2 * 0 +
+                                                              ((MathFleet.W114.Stream47.packetByte✝
+                                                                        Branch47Data.packet.cut
+                                                                        ({ bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit /
+                                                                          8)).shiftRight
+                                                                    (8 -
+                                                                        { bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit %
+                                                                          8 -
+                                                                      1)).land
+                                                                1) +
+                                                          ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                    ({ bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit /
+                                                                      8)).shiftRight
+                                                                (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1 -
+                                                                  1)).land
+                                                            1) +
+                                                      ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                ({ bit := before.bit, byte := before.byte,
+                                                                      index := before.index + 1,
+                                                                      next := before.next }.bit /
+                                                                  8)).shiftRight
+                                                            (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1 -
+                                                                1 -
+                                                              1)).land
+                                                        1) -
+                                                  2 * (2 * (0 + 0) + 2)]?.getD
+                                            0 =
+                                          2 then
+                                      8192
+                                    else
+                                      cutoffAfter (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 0
+                                        (max 1024
+                                            (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                              (ceilQuot
+                                                (128 *
+                                                    ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 + 1) *
+                                                  (2 * 3 ^ (0 + 1) *
+                                                    (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                                (2 * 3 ^ (0 + 1) *
+                                                    (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                                  (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                          if
+                                              MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                  { mode := 0, horizonCode := 0, literal := none } =
+                                                0 then
+                                            1
+                                          else
+                                            if
+                                                MathFleet.W114.Stream47.Extra.horizonCode✝
+                                                    { mode := 0, horizonCode := 0, literal := none } =
+                                                  1 then
+                                              16
+                                            else 256)
+                                        (Branch47Data.packet.tagBook.symbols[0 + 0 + 2 +
+                                                    (2 *
+                                                        (2 *
+                                                            (2 * 0 +
+                                                              ((MathFleet.W114.Stream47.packetByte✝
+                                                                        Branch47Data.packet.cut
+                                                                        ({ bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit /
+                                                                          8)).shiftRight
+                                                                    (8 -
+                                                                        { bit := before.bit, byte := before.byte,
+                                                                              index := before.index + 1,
+                                                                              next := before.next }.bit %
+                                                                          8 -
+                                                                      1)).land
+                                                                1) +
+                                                          ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                    ({ bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit /
+                                                                      8)).shiftRight
+                                                                (8 -
+                                                                      { bit := before.bit, byte := before.byte,
+                                                                            index := before.index + 1,
+                                                                            next := before.next }.bit %
+                                                                        8 -
+                                                                    1 -
+                                                                  1)).land
+                                                            1) +
+                                                      ((MathFleet.W114.Stream47.packetByte✝ Branch47Data.packet.cut
+                                                                ({ bit := before.bit, byte := before.byte,
+                                                                      index := before.index + 1,
+                                                                      next := before.next }.bit /
+                                                                  8)).shiftRight
+                                                            (8 -
+                                                                    { bit := before.bit, byte := before.byte,
+                                                                          index := before.index + 1,
+                                                                          next := before.next }.bit %
+                                                                      8 -
+                                                                  1 -
+                                                                1 -
+                                                              1)).land
+                                                        1) -
+                                                  2 * (2 * (0 + 0) + 2)]?.getD
+                                            0 -
+                                          2)
+                                        (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2,
+                              horizon :=
+                                max 1024
+                                    (max (4 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.1 + 1))
+                                      (ceilQuot
+                                        (128 * ((38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.length + 0 + 1) *
+                                          (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod))
+                                        (2 * 3 ^ (0 + 1) * (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.2.prod -
+                                          (38 + 1, root.2.1, root.2.2.1, root.2.2.2).2.2.1))) *
+                                  if
+                                      MathFleet.W114.Stream47.Extra.horizonCode✝
+                                          { mode := 0, horizonCode := 0, literal := none } =
+                                        0 then
+                                    1
+                                  else
+                                    if
+                                        MathFleet.W114.Stream47.Extra.horizonCode✝
+                                            { mode := 0, horizonCode := 0, literal := none } =
+                                          1 then
+                                      16
+                                    else 256,
+                              exponent :=
+                                exponent
+                                  (if Branch47Data.packet.tagBook.symbols[0 + ⋯ + ⋯ + ⋯ - ⋯]?.getD ⋯ = ⋯ then ⋯ else ⋯),
+                              denominator := ⋯, rate := ⋯, numerators := ⋯ }.horizon,
+                        denominator := ⋯, numerators := ⋯ }.cutoff
+                    ⋯)
+                ⋯ ⋯)
+            ⋯)
+        ⋯).1,
+    ⋯ with
+  | ⋯, ⋯ => ⋯
+  | ⋯, ⋯ => ⋯
+  | ⋯, ⋯ => ⋯
+  | ⋯, ⋯ => ⋯
