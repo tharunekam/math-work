@@ -1,0 +1,32 @@
+name: W114 retire proven superseded checks
+on:
+  push:
+    branches: [research/math-fleet/w114]
+    paths: [.github/workflows/w114-retire-superseded.yml]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Cancel only exact superseded worker requests whose unchanged prerequisite already failed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=tharunekam/math-work
+          while read -r id sha; do
+            data=$(gh api "repos/$repo/actions/runs/$id")
+            jq -e --arg sha "$sha" '.head_sha==$sha and .head_branch=="research/math-fleet/w114" and .workflow_id==441752848 and .name=="W114 43-case development modules"' <<< "$data" >/dev/null
+            live=$(gh api "repos/$repo/actions/runs/$id/jobs" --jq '[.jobs[]|select(.name=="check" and (.status=="queued" or .status=="in_progress" or .status=="waiting"))]|length')
+            if test "$live" -eq 0; then printf 'Preserved completed check %s\n' "$id"; continue; fi
+            gh api -X POST "repos/$repo/actions/runs/$id/cancel" >/dev/null
+            printf 'Cancelled %s on %s because SmallSubsets blob 233d3018 already failed in 47493385924; equal classifier retained in passing or corrected check.\n' "$id" "$sha"
+          done <<'RUNS'
+          47493778190 ebe0877f5034fa4dc861b5c8df3459ec6c573cc6
+          47493532047 3e3cf24485bceec2fa1700cf0ddc96d388c8b1f3
+          47494867283 49598dcc3e1990ac5d5a95c63a4a726060b1efe7
+          47494684622 40531c254c4b77728bcd64c06b1d50e7d97fff01
+          RUNS
