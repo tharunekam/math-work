@@ -75,9 +75,11 @@ theorem complete (price : ℕ → ℕ) {cap : ℕ} {xs : List ℕ} {U : Finset �
         exact List.mem_toFinset.mpr (hmem.resolve_left (Finset.mem_erase.mp hf).1)
       have hprod : (∏ f ∈ U, f) = x * (∏ f ∈ V, f) := (Finset.mul_prod_erase U id h).symm
       have hcap : (∏ f ∈ V, f) ≤ cap := by
-        have hle := Nat.mul_le_mul_right (∏ f ∈ V, f) (hp x (by simp) : 1 ≤ x)
-        rw [one_mul, ← hprod] at hle
-        exact hle.trans hc
+        calc
+          (∏ f ∈ V, f) = 1 * (∏ f ∈ V, f) := (one_mul _).symm
+          _ ≤ x * (∏ f ∈ V, f) := Nat.mul_le_mul_right _ (hp x (by simp))
+          _ = ∏ f ∈ U, f := hprod.symm
+          _ ≤ cap := hc
       obtain ⟨t, ht, pt, qt, _⟩ := ih hxs hp' hV hcap
       have bound : x*t.product ≤ cap := by simpa only [pt, ← hprod] using hc
       refine ⟨⟨x*t.product,price x+t.charge,true⟩, ?_, ?_, ?_, ?_⟩

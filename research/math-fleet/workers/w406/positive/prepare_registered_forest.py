@@ -17,6 +17,7 @@ import tempfile
 
 from audit_graph import ZERO, ZERO_BLOB, records
 from prepare import RUN, prepare
+from prepare_packed import append_request as append_packed_request
 from render_positive_forest import DIRECTORY
 from stage_forest import SOURCE
 
@@ -88,6 +89,7 @@ def configure(workspace, package, published, frontier):
             modules.append(add(name, ["ClassifierAgreement.sameClassifier", W406 + "PositiveNative.checkedCanonical"]))
         else:
             modules.append(m)
+    append_packed_request(evidence, modules)
     modules.append(add(W406 + "PositiveForest", [W406 + "PositiveForest.terminal", W406 + "PositiveForest.step"]))
     modules.append(add(W406 + "Forest47.Cuts"))
     for i in range(manifest["counts"]["assembly_modules"]):

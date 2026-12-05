@@ -53,7 +53,7 @@ jobs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
     runs-on: ubuntu-26.04
-    timeout-minutes: 75
+    timeout-minutes: 240
     env:
       W406_REFLECTION: ${{ matrix.mode == 'reflection' }}
       FORMAL_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -74,7 +74,23 @@ jobs:
           ref: ${{ github.sha }}
           path: continuation
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w406/positive
+          sparse-checkout: |
+            research/math-fleet/workers/w406/positive
+            research/math-fleet/workers/w406/zero/modules
+            research/math-fleet/workers/w406/zero/cuts
+      - name: Assemble the exact compact upstream submission before modifying the development checkout
+        id: compact
+        if: matrix.mode == 'reflection'
+        continue-on-error: true
+        env:
+          PROBLEM: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2
+        run: |
+          set -euo pipefail
+          work="$GITHUB_WORKSPACE/packed-input/research/math-fleet/workers"
+          mkdir -p "$work" results/compact
+          ln -s "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w114" "$work/w114"
+          ln -s "$GITHUB_WORKSPACE/continuation/research/math-fleet/workers/w406" "$work/w406"
+          python3 "$work/w406/positive/assemble_packet.py" "$work" "results/compact/$PROBLEM.lean" | tee results/compact/assembly.json
       - name: Stage the positive arithmetic and exact successor proofs
         run: python3 continuation/research/math-fleet/workers/w406/positive/prepare.py evidence
       - name: Resolve the pinned development project
@@ -132,6 +148,30 @@ jobs:
         id: strict
         shell: bash
         run: python3 evidence/research/math-fleet/workers/w114/checker/run_development.py check "$GITHUB_WORKSPACE"
+      - name: Run the original upstream stock checker on the compact proof
+        if: matrix.mode == 'reflection' && steps.strict.outcome == 'success'
+        env:
+          PROBLEM: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ steps.compact.outcome }}" = success
+          root="$GITHUB_WORKSPACE/results/compact"
+          proof="proofs/$PROBLEM.lean"
+          cd submission
+          mkdir -p proofs
+          cp "$root/$PROBLEM.lean" "$proof"
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$proof" "$root/verdict.json" > "$root/command.txt"
+          git rev-parse HEAD > "$root/upstream-commit.txt"
+          lean --version > "$root/lean-version.txt"
+          rc=0
+          bash tools/check.sh "$proof" "$root/verdict.json" > "$root/stock.stdout" 2> "$root/stock.stderr" || rc=$?
+          echo "$rc" > "$root/stock.exit"
+          cat "$root/stock.stdout"
+          cat "$root/stock.stderr" >&2
+          test "$rc" = 0
+          jq -e '.verdict == "accepted"' "$root/verdict.json"
       - name: Collect downstream diagnostics after a strict failure
         if: failure() && steps.strict.outcome == 'failure' && env.W406_REFLECTION == 'true'
         timeout-minutes: 10

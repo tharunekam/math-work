@@ -72,6 +72,8 @@ def prepare(evidence):
         add("PositiveBudget", w406=True, axioms=("PositiveBudget.canonical",))
         add("PositiveWeights", w406=True, axioms=("PositiveWeights.complete", "PositiveWeights.bounds"))
         add("PositiveReflection", w406=True, axioms=("PositiveReflection.bounds", "PositiveReflection.derive"))
+        from prepare_packed import append_request as append_packed_request
+        append_packed_request(evidence, modules)
         add("PositiveReflectionRows", w406=True,
             axioms=tuple("PositiveReflectionRows." + n for n in
                          ("row43", "row47", "row113", "step43", "step47", "closes113")))
