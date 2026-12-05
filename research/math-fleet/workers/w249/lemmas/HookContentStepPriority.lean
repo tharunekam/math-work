@@ -99,9 +99,9 @@ theorem hcInsert_replay_and_candidates {μ : YoungDiagram} {active : Set Cell}
   let out := hcInsert μ.cells (t,h) p
   have pm := R.subset p hp
   obtain ⟨path,tr,raw,undo⟩ := hcForwardWalk_reciprocal R p covered t hp ord pred
-  have prefix := hcForwardWalk_reciprocal_visits R p covered t hp ord pred path raw
+  have recordedVisits := hcForwardWalk_reciprocal_visits R p covered t hp ord pred path raw
   have priority := hcForward_candidate_priority μ t h p pm prev path raw (fun z hz => by
-    obtain ⟨m,_,hm⟩ := prefix z hz
+    obtain ⟨m,_,hm⟩ := recordedVisits z hz
     exact ⟨m,hm⟩)
   have all : HCAllCandidates μ.cells out.1 out.2 p := by
     intro c hc
