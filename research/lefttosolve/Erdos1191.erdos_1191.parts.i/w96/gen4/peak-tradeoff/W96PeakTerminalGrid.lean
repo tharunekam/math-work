@@ -86,7 +86,7 @@ theorem fourth_root_bracket (D : ℕ) : ∃ k : ℕ, k^4≤D ∧ D<(k+1)^4 := by
     by_cases below : d+1<(k+1)^4
     · exact ⟨k,by omega,below⟩
     · refine ⟨k+1,by omega,?_⟩
-      have jump : (k+1)^4<(k+2)^4 := by
+      have jump : (k+1)^4<(k+1+1)^4 := by
         nlinarith only [Nat.zero_le (k^3),Nat.zero_le (k^2),Nat.zero_le k]
       omega
 
