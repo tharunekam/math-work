@@ -41,7 +41,7 @@ private def CheckedBounds (b c D : ℕ) (xs : List ℕ) (p : Prices) : Prop :=
   (∀ x ∈ xs, 0 < x) ∧
   2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate p ∧
   (∀ f∈X, 2/((H:ℚ)-1) ≤ cost xs p f) ∧
-  (∀ k : Fin e, let q := 2^k.val-1; q < z ∨ q ∈ ({23,137,547}:Finset ℕ) ∨ comp q = true) ∧
+  (44 ≤ z ∧ e = ZeroThree.certExponent z) ∧
   (∀ j : Fin (c+2), ∀ U ∈ smallSubsets (max (z-1) H + 1) xs, let q := candidate 1 j U
    1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → comp q = true) ∧
   (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U ∈ smallSubsets (H+1) xs,
@@ -111,10 +111,10 @@ theorem derive_of_checked {l b c D : ℕ} {xs : List ℕ} {p : Prices} {cs : Lis
     (cost := cost xs p) (rate := rate p) (rows := (cs.map childState).toFinset)
   · refine ⟨he,hH,hD,hr,hcost,?_,?_,?_,hbudget⟩
     · intro k
-      rcases hm k with h | h | h
+      have hk : k.val < ZeroThree.certExponent p.cutoff := k.isLt.trans_le hm.2.le
+      rcases ZeroThree.certExponent_sound hm.1 ⟨k.val, hk⟩ with h | h
       · exact Or.inl h
-      · exact Or.inr (Or.inr h)
-      · exact Or.inr (Or.inl (ZeroThree.compositeTest_sound h))
+      · exact Or.inr (Or.inl h)
     · intro j U hU
       dsimp only
       intro hj hlo hhi hmod

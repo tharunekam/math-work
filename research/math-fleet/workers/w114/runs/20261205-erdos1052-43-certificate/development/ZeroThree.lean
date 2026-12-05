@@ -1349,6 +1349,13 @@ abbrev compositeTest := isComp
 theorem compositeTest_sound {q : ℕ} (h : compositeTest q = true) : ¬ q.Prime :=
   not_prime_of_isComp h
 
+/-- Certified exponent for Mersenne candidates below a streamed cutoff. -/
+abbrev certExponent := eFor
+
+theorem certExponent_sound {z : ℕ} (hz : 44 ≤ z) (k : Fin (certExponent z)) :
+    2^k.val-1 < z ∨ ¬(2^k.val-1).Prime :=
+  eFor_sound hz k
+
 /-- Integer validation of one zero-three charge assignment. -/
 abbrev nodeTest := checkNode
 
