@@ -8,7 +8,7 @@ theorem hcSlideEdge_target {ι : Type*} [DecidableEq ι] (a b : ι) (hne : a ≠
     (d : ℤ) (t : ι → ℤ) : hcSlideEdge a b hne d t b = t a := by
   simp [hcSlideEdge, Ne.symm hne]
 
-private theorem hcRightSupported (s : Finset Cell) (t : HCGrid) (c : Cell)
+theorem hcRightSupported (s : Finset Cell) (t : HCGrid) (c : Cell)
     (h : hcForwardChoice (t c) (hcRead s t (hcRight c)) (hcRead s t (hcDown c)) = .right) :
     hcRight c ∈ s := by
   by_contra bad
@@ -19,7 +19,7 @@ private theorem hcRightSupported (s : Finset Cell) (t : HCGrid) (c : Cell)
   | some y =>
     by_cases csmall : t c < y <;> simp [hy, hcForwardChoice, csmall] at h
 
-private theorem hcDownSupported (s : Finset Cell) (t : HCGrid) (c : Cell)
+theorem hcDownSupported (s : Finset Cell) (t : HCGrid) (c : Cell)
     (h : hcForwardChoice (t c) (hcRead s t (hcRight c)) (hcRead s t (hcDown c)) = .down) :
     hcDown c ∈ s := by
   by_contra bad
