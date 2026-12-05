@@ -17,6 +17,7 @@ theorem diagonal_sets (A : Nat → Nat → Prop) :
   refine ⟨fun j => f j=1,fun k N => ?_⟩
   obtain ⟨t,late,match_⟩ := hf k N
   refine ⟨t,late,fun j hj => ?_⟩
+  change f j=1 ↔ A t j
   rw [match_ j hj]
   by_cases h : A t j <;> simp [g,h]
 
