@@ -57,7 +57,9 @@ jobs:
             if grep -nE '\b(sorry|admit|axiom|native_decide)\b' "$file"; then exit 1; fi
             echo "lake env lean -DwarningAsError=true $file"
             audit="$RUNNER_TEMP/$(basename "$file").log"
-            if lake env lean -DwarningAsError=true "$file" 2>&1 | tee "$audit" && python - "$audit" <<'PY'
+            name="$(basename "$file")"
+            cp "$file" "$name"
+            if lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/${name%.lean}.olean" "$name" 2>&1 | tee "$audit" && python - "$audit" <<'PY'
           import pathlib, re, sys
           output = pathlib.Path(sys.argv[1]).read_text()
           reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms", output)
