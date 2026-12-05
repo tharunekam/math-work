@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g15-split-obstruction-20261205t2239z",
-  "generation": 15,
+  "run_id": "w121-erdos165-g16-side-transversal-20261205t2342z",
+  "generation": 16,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Exact Erdős 165 remains open. Resume minimal signed Hall deficiency cores and robust-core probability certificate: seek a split X and puncture Y with oversized order and coefficient sum below one, or derive constraints on minimal rainbow incidence trees from deletion-critical structure. Small tests do not give asymptotic control. Inspect strict standalone compile 47578562770 and integrated four-module compile 47578863061, plus 47573705870, 47567934861, 47562032003, 47556062345. Preserve H2 36646 and H3 36280 receipts and authorship; no duplicate.",
-  "checkpointed_at": "2026-12-05T22:48:00Z",
+  "next_action": "Exact Erdős 165 remains open. Continue side-selective Hall core characterization and tight-component contraction; seek asymptotic constraints on side choices in deletion-critical extremal splits, or an independent obstruction. Review pinned five-module compile 47584183604 and preceding pending replays; no duplicate H2/H3 filings.",
+  "checkpointed_at": "2026-12-05T23:49:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -960,14 +960,92 @@
         47562032003,
         47556062345
       ]
+    },
+    "side_selective_core": {
+      "scope": "Exact auxiliary minimal signed deficiency core characterization by strict Hall expansion of arbitrary one-side-per-blocker selections; robust rooted transversals and tight unsplit-component contraction; exact refinement of previous robust-core probability filter. No root or asymptotic solution.",
+      "proof_note": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SideSelectiveCore.md",
+        "commit": "a0b7ff69117798971aa9eb86c82cd6218b3e9421"
+      },
+      "lean_candidate": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SideSelectiveCore.lean",
+        "commit": "fcea6e9b13d31dbd2a0db375858cafcfccf29993",
+        "sha256": "cd7f1cfcdb99da275cb778c2770e31aa051ef0aebc5eb58b62ec6a58eb05a723"
+      },
+      "audit": {
+        "source_commit": "175ecf8dc8310e9dd62a6679b9146ff097d75356",
+        "result_commit": "4e7deee94cc52ad44c40472a850415f47568edac",
+        "families": 67175,
+        "properSubsetChecks": 1182211,
+        "sideSelectionChecks": 1895436,
+        "minimal": 1495,
+        "oldFilterFalsePositives": 146,
+        "tightComponentCases": 33839,
+        "contractedChecks": 990452,
+        "contractedMinimal": 1060,
+        "passed": true,
+        "limits": "Abstract active-blocker families exhaustive through four outside vertices, 1000 deterministic samples per size five through seven plus strict example; no asymptotic verification."
+      },
+      "checker_request": "e6953b666a1b2a9d7c821e0a049b5059deb7995a",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47584183604",
+      "lean_status": "Queued; no local Lean executable. Three candidate theorems on disabled-cut and side-cover equivalence; transversal and contraction arguments mathematical only."
+    },
+    "publication_readback_20261205t2349z": {
+      "operations_revision": 2821,
+      "legacy_revision": 1737,
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "429",
+        "fork_read": "429",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145597802428,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "404 on main",
+        "fork_read": "429",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145581326891,
+        "conclusion": "success"
+      },
+      "signed_manifest_review": "Immutable W127 three-checked-signed-submissions.json read; previous SSHSIG verification recorded.",
+      "live_earliest": "Both problem pages, submission API URLs, receipt-chain URLs and receipt pages independently inaccessible; no live disposition inferred.",
+      "upstream_pr_search": "No exact H2/H3 search result upstream or fork; Erdős165 results include existing variants/reductions and generic batches, no exact root proof established.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "root_status": "Left to Solve card open; zero site agents.",
+      "prior_replay": {
+        "run": 47556062345,
+        "job": 145786445008,
+        "conclusion": "success",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "details": "Compiler log shows three printed AugmentedPuncture declarations with allowed axioms only; unused-section-variable warnings, artifact uploaded."
+      },
+      "queued": [
+        47578562770,
+        47578863061,
+        47573705870,
+        47567934861,
+        47562032003,
+        47584183604
+      ]
     }
   },
   "lease_claim": {
-    "generation": 14,
-    "run_id": "w121-erdos165-g14-parity-cover-20261205t2140z",
-    "previous_generation": 13,
-    "operation": "Exact control blob compare-and-swap claim after generation-13 release; both registries checked, legacy snapshot unchanged, claim independently read back.",
-    "claim_commit": "3e48745b94c7c63cd6765ca5c2b55825302c355b",
-    "latest_revision_observed": 2758
+    "generation": 16,
+    "run_id": "w121-erdos165-g16-side-transversal-20261205t2342z",
+    "previous_generation": 15,
+    "operation": "Exact control blob compare-and-swap acquired and independently read back; earlier registry revision 1737 had no matching exact target.",
+    "claim_commit": "e3052dd9944e00a283b1c30bf2da7e663d208a7e",
+    "latest_revision_observed": 2821
   }
 }
