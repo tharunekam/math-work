@@ -53,6 +53,8 @@ lift of the input residue to modulo $2M$ and work there.
 
 ### Exact frequencies of the odd suffixes
 
+Jacobson determined the binary residue frequencies and gave the corresponding distribution modulo $2^a5^b$, including the 3-to-1 distinction for odd residues. The short lifting argument here isolates the part used to count Sun witnesses. [E. T. Jacobson, *Distribution of the Fibonacci Numbers Mod $2^k$*, Fibonacci Quarterly 30 (1992), 211–215, especially p. 215](https://www.fq.math.ca/Scanned/30-3/jacobson.pdf#page=5)
+
 For $a\ge3$, $b\ge1$ and every odd $r\bmod 2^a5^b$, the number of occurrences of $F_n\equiv r$ in one period of length $T=3\cdot2^{a-1}5^b$ is
 \[
  \begin{cases}
