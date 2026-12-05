@@ -4,7 +4,7 @@ from collections import defaultdict
 from pathlib import Path
 
 PREFIX='EuclideanMidpointRigidity.'
-ROOTS=['exists_maximizing_section_on_subpatch','HasMaximizingSection.stationary','stationaryMaximum_of_amplitude_zero','amplitude_eq_zero_iff','amplitude_nonneg']
+ROOTS=['K_neg_coeff','exists_maximizing_section_on_subpatch','HasMaximizingSection.stationary','stationaryMaximum_of_amplitude_zero','amplitude_eq_zero_iff','amplitude_nonneg']
 TARGET='''
 noncomputable section
 open Set

@@ -84,6 +84,8 @@ theorem K_selfAdjoint (c : (Cubic d)) (u v w : (Space d)) :
 @[simp] theorem K_add_coeff (c a : (Cubic d)) (u v : (Space d)) :
     K (c + a) u v = K c u v + K a u v := rfl
 
+@[simp] theorem K_neg_coeff (c : (Cubic d)) (u v : (Space d)) : K (-c) u v = -K c u v := rfl
+
 @[simp] theorem K_smul_coeff (r : ℝ) (c : (Cubic d)) (u v : (Space d)) :
     K (r • c) u v = r • K c u v := rfl
 
@@ -690,6 +692,71 @@ end
 
 section
 
+open Set Filter Metric
+open scoped Topology
+
+namespace EuclideanMidpointRigidity
+
+theorem left_le_right_of_stationary_support {F : ℝ → ℝ} {a b : ℝ}
+    (hab : a ≤ b) (hF : ContinuousOn F (Icc a b))
+    (htouch : ∀ x ∈ Ico a b, ∃ g : ℝ → ℝ, HasDerivAt g 0 x ∧ g x = F x ∧
+      ∀ y ∈ Icc a b, g y ≤ F y) : F a ≤ F b := by
+  have h := image_le_of_liminf_slope_right_le_deriv_boundary
+    (f := fun x ↦ -F x) (B := fun _ ↦ -F a) (B' := fun _ ↦ (0 : ℝ))
+    hF.neg (le_refl _) continuousOn_const
+    (fun x _ ↦ (hasDerivAt_const x _).hasDerivWithinAt) ?_
+    (x := b) ⟨hab, le_refl b⟩
+  · exact neg_le_neg_iff.mp h
+  intro x hx r hr
+  obtain ⟨g, hg, hgf, hle⟩ := htouch x hx
+  have hn : HasDerivWithinAt (fun x ↦ -g x) 0 (Ioi x) x := by
+    convert! hg.neg.hasDerivWithinAt (s := Ioi x) using 1
+    simp
+  apply Filter.Eventually.frequently
+  filter_upwards [hn.limsup_slope_le' (lt_irrefl x) hr,
+    self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hx.2)] with y hsl hxy hyb
+  apply lt_of_le_of_lt _ hsl
+  rw [slope_def_field, slope_def_field]
+  exact div_le_div_of_nonneg_right (by rw [hgf]; linarith [hle y ⟨hx.1.trans hxy.le, hyb.le⟩])
+    (sub_nonneg.mpr hxy.le)
+
+theorem constant_of_stationary_supports {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {F : V → ℝ} {Ω : Set V} (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
+    (hF : ContinuousOn F Ω)
+    (htouch : ∀ x ∈ Ω, ∃ g : V → ℝ, HasFDerivAt g (0 : V →L[ℝ] ℝ) x ∧ g x = F x ∧
+      ∀ y ∈ Ω, g y ≤ F y) : ∃ a : ℝ, ∀ x ∈ Ω, F x = a := by
+  have along {S : Set V} (hS : Convex ℝ S) (hsub : S ⊆ Ω) {p q : V}
+      (hp : p ∈ S) (hq : q ∈ S) : F p ≤ F q := by
+    let z := fun t : ℝ ↦ p + t • (q-p)
+    have hz (t : ℝ) : HasDerivAt z (q-p) t := by
+      simpa [z] using ((hasDerivAt_id t).smul_const (q-p)).const_add p
+    have hmem {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : z t ∈ Ω := by
+      apply hsub
+      rw [show z t = (1-t) • p + t • q by dsimp [z]; module]
+      exact hS hp hq (sub_nonneg.mpr ht.2) ht.1 (sub_add_cancel 1 t)
+    have hcont : ContinuousOn (F ∘ z) (Icc 0 1) :=
+      hF.comp (fun t _ ↦ (hz t).continuousAt.continuousWithinAt) (fun _ ht ↦ hmem ht)
+    have h := left_le_right_of_stationary_support zero_le_one hcont ?_
+    · simpa [z] using h
+    intro t ht
+    obtain ⟨g, hg, heq, hle⟩ := htouch (z t) (hmem ⟨ht.1, ht.2.le⟩)
+    refine ⟨g ∘ z, ?_, heq, fun s hs ↦ hle _ (hmem hs)⟩
+    simpa using hg.comp_hasDerivAt t (hz t)
+  have hder (x : V) (hx : x ∈ Ω) : HasFDerivAt F (0 : V →L[ℝ] ℝ) x := by
+    obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hΩ x hx
+    apply (hasFDerivAt_const (F x) x).congr_of_eventuallyEq
+    filter_upwards [ball_mem_nhds x hr] with y hy
+    exact le_antisymm (along (convex_ball x r) hball hy (mem_ball_self hr))
+      (along (convex_ball x r) hball (mem_ball_self hr) hy)
+  exact hΩ.exists_is_const_of_fderiv_eq_zero hconn
+    (fun x hx ↦ (hder x hx).differentiableAt.differentiableWithinAt)
+    (fun x hx ↦ (hder x hx).fderiv)
+
+end EuclideanMidpointRigidity
+end
+
+section
+
 noncomputable section
 open Set Filter Metric
 open scoped ContDiff InnerProductSpace Topology
@@ -810,6 +877,80 @@ def StationaryMaximum (C : (Space d) → (Cubic d)) (p : (Space d)) : Prop :=
 theorem stationaryMaximum_of_amplitude_zero {C : (Space d) → (Cubic d)} {p : (Space d)} (ha : amplitude (C p)=0) :
     StationaryMaximum C p := by
   refine ⟨0,mem_closedBall_self zero_le_one,?_,?_⟩ <;> simp [ha,directionProfile_apply,K]
+
+private theorem closed_exists_direction {X B I : Type*} [TopologicalSpace X] [TopologicalSpace B]
+    [CompactSpace B] (f g : X × B → ℝ) (w : I → X × B → ℝ)
+    (hf : Continuous f) (hg : Continuous g) (hw : ∀ l, Continuous (w l)) :
+    IsClosed {x : X | ∃ z : B, f (x,z)=g (x,z) ∧ ∀ l, w l (x,z)=0} := by
+  let active := {q : X × B | f q=g q}
+  let still := ⋂ l : I, {q : X × B | w l q=0}
+  have h₀ : IsClosed active := isClosed_eq hf hg
+  have h₁ : IsClosed still := isClosed_iInter fun l ↦ isClosed_eq (hw l) continuous_const
+  have heq : {x : X | ∃ z : B, f (x,z)=g (x,z) ∧ ∀ l, w l (x,z)=0} =
+      Prod.fst '' (active ∩ still) := by
+    ext x
+    constructor
+    · rintro ⟨z,hz,hs⟩
+      exact ⟨(x,z),⟨hz,mem_iInter.mpr hs⟩,rfl⟩
+    · rintro ⟨⟨x,z⟩,⟨hz,hs⟩,rfl⟩
+      change (x,z) ∈ (⋂ l : I, {q : X × B | w l q=0}) at hs
+      simp only [Set.mem_iInter, Set.mem_setOf_eq] at hs
+      exact ⟨z,hz,hs⟩
+  rw [heq]
+  exact isClosedMap_fst_of_compactSpace _ (h₀.inter h₁)
+
+private theorem continuous_applied_profile {X : Type*} [TopologicalSpace X]
+    {F : X → (Cubic d)} {Z : X → (Space d)} (hf : Continuous F) (hz : Continuous Z) :
+    Continuous (fun x ↦ directionProfile (Z x) (F x)) := by
+  let u : (Cubic d) × (Space d) → ℝ := fun p ↦ directionProfile p.2 p.1
+  let v : X → (Cubic d) × (Space d) := fun x ↦ (F x,Z x)
+  have hu : Continuous u := continuous_directionProfile (d := d)
+  have hv : Continuous v := hf.prodMk hz
+  exact Continuous.comp (g := u) (f := v) hu hv
+
+theorem isClosed_stationaryMaximum {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} (hΩ : IsOpen Ω)
+    (hC : ContDiffOn ℝ ∞ C Ω) : IsClosed {p : Ω | StationaryMaximum C p} := by
+  let B := closedBall (0:(Space d)) 1
+  let _ : CompactSpace B := isCompact_iff_compactSpace.mp (isCompact_closedBall (0:(Space d)) 1)
+  let f := fun q : Ω × B ↦ C (q.1 : (Space d))
+  let j := fun q : Ω × B ↦ fderiv ℝ C (q.1 : (Space d))
+  let z := fun q : Ω × B ↦ (q.2 : (Space d))
+  have hf : Continuous f := hC.continuousOn.domRestrict.comp continuous_fst
+  have hz : Continuous z := continuous_subtype_val.comp continuous_snd
+  have hj₀ : ContinuousOn (fderiv ℝ C) Ω := fun p hp ↦
+    ((hC.contDiffAt (hΩ.mem_nhds hp)).fderiv_right (m := 0) (by simp)).continuousAt.continuousWithinAt
+  have hj : Continuous j := hj₀.domRestrict.comp continuous_fst
+  have hw (l : (Space d)) : Continuous (fun q : Ω × B ↦ directionProfile (z q) (j q l)) := by
+    apply continuous_applied_profile (d := d) _ hz
+    exact hj.clm_apply (continuous_const (y := l))
+  have h := closed_exists_direction (fun q ↦ directionProfile (z q) (f q))
+    (fun q ↦ amplitude (f q)) (fun l q ↦ directionProfile (z q) (j q l))
+    (continuous_applied_profile (d := d) hf hz) ((continuous_amplitude (d := d)).comp hf) hw
+  convert h using 1
+  apply Set.ext
+  intro p
+  constructor
+  · rintro ⟨v,hv,hm,hs⟩
+    exact ⟨⟨v,hv⟩,hm,hs⟩
+  · rintro ⟨v,hm,hs⟩
+    exact ⟨v,v.property,hm,hs⟩
+
+theorem amplitude_constant_of_dense_stationaryMaximum {Ω : Set (Space d)} {C : (Space d) → (Cubic d)}
+    (hΩ : IsOpen Ω) (hc : IsPreconnected Ω) (hC : ContDiffOn ℝ ∞ C Ω)
+    (hd : Dense {p : Ω | StationaryMaximum C p}) :
+    ∃ a : ℝ, ∀ p ∈ Ω, amplitude (C p)=a := by
+  have hall := (isClosed_stationaryMaximum hΩ hC).closure_eq.symm.trans hd.closure_eq
+  apply constant_of_stationary_supports hΩ hc (continuous_amplitude.comp_continuousOn hC.continuousOn)
+  intro p hp
+  obtain ⟨z,hz,he,hs⟩ : StationaryMaximum C p := by
+    change (⟨p,hp⟩ : Ω) ∈ {q : Ω | StationaryMaximum C q}
+    rw [hall]
+    trivial
+  refine ⟨fun q ↦ directionProfile z (C q),?_,he,fun q _ ↦ directionProfile_le_amplitude hz (C q)⟩
+  have h := (directionProfile z).hasFDerivAt.comp p
+    ((hC.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
+  have heq : (directionProfile z).comp (fderiv ℝ C p)=0 := ContinuousLinearMap.ext hs
+  rwa [heq] at h
 
 end EuclideanMidpointRigidity
 
@@ -10103,6 +10244,12 @@ theorem dense_stationaryMaximum_of_midpoint_jets {d : ℕ} {Ω : Set (Space d)} 
       exists_maximizing_section_on_subpatch hW (hnU.image _) (hC.mono sub) (jets.mono sub) pos
     exact ⟨p, hp, sectionAt.stationary⟩
 
-#print axioms dense_stationaryMaximum_of_midpoint_jets
+
+theorem scalar_amplitude_of_midpoint_jets {d : ℕ} {Ω : Set (Space d)} {C : Space d → Cubic d}
+    (hΩ : IsOpen Ω) (conn : IsPreconnected Ω) (hC : ContDiffOn ℝ ∞ C Ω)
+    (jets : MidpointJetEquations Ω C) : ∃ a : ℝ, ∀ p ∈ Ω, amplitude (C p) = a :=
+  amplitude_constant_of_dense_stationaryMaximum hΩ conn hC
+    (dense_stationaryMaximum_of_midpoint_jets hΩ hC jets)
+#print axioms scalar_amplitude_of_midpoint_jets
 end EuclideanMidpointRigidity
 end

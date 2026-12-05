@@ -57,7 +57,7 @@ jobs:
           cd formal
           echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  MidpointReduction.lean" | sha256sum -c -
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  OMAStatements/S_arxiv_2609_07551.lean" | sha256sum -c -
-          echo "7537e456adf1765cd71c4a1b44f66243060311e6b9fdf07ad9fb35189a06a7c3  StationaryDensity.lean" | sha256sum -c -
+          echo "551ce613b7a9cadf45d32e82970cc2805a4c34830c43413b99f434f3f37cb69e  StationaryDensity.lean" | sha256sum -c -
           sha256sum StationaryDensity.lean > ../results/source.sha256
       - name: Install the catalog Lean and Mathlib
         run: |
@@ -74,7 +74,7 @@ jobs:
           lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Compile and reimport the density theorem
+      - name: Compile and reimport scalar amplitude and stationary density
         run: |
           set -euo pipefail
           cd formal
@@ -82,7 +82,7 @@ jobs:
           lake env lean -o .lake/build/lib/lean/OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean
           lake env lean -o .lake/build/lib/lean/MidpointReduction.olean MidpointReduction.lean
           lake env lean -o .lake/build/lib/lean/StationaryDensity.olean StationaryDensity.lean |& tee ../results/compile.log
-          printf '%s\n' 'import StationaryDensity' '#check EuclideanMidpointRigidity.dense_stationaryMaximum_of_midpoint_jets' '#print axioms EuclideanMidpointRigidity.dense_stationaryMaximum_of_midpoint_jets' > VerifyDensity.lean
+          printf '%s\n' 'import StationaryDensity' '#check EuclideanMidpointRigidity.dense_stationaryMaximum_of_midpoint_jets' '#print axioms EuclideanMidpointRigidity.dense_stationaryMaximum_of_midpoint_jets' '#check EuclideanMidpointRigidity.scalar_amplitude_of_midpoint_jets' '#print axioms EuclideanMidpointRigidity.scalar_amplitude_of_midpoint_jets' > VerifyDensity.lean
           lake env lean VerifyDensity.lean |& tee ../results/axioms.log
           if grep -E 'sorryAx|admitAx' ../results/axioms.log; then exit 1; fi
       - if: always()
