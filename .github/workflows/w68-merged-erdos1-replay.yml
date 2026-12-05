@@ -1,0 +1,142 @@
+name: W68 replay of two merged Erdős 1 steps
+on:
+  push:
+    branches: [research/w68-merged-erdos1-replay-178102-178103]
+    paths: [.github/workflows/w68-merged-erdos1-replay.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      UPSTREAM: 89f89bf523b696c0acb695a0682ac64e37689236
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: official
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /tools/
+            /proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.H4.lean
+            /proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2.lean
+            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean
+            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.lean
+            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.lean
+            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.lean
+            /statements/Erdos1.erdos_1.variants.least_N_9.lean
+      - name: Verify and restore the toolchain
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          mkdir -p "$out"
+          exec > >(tee "$out/setup.log") 2>&1
+          echo "$GITHUB_SHA" > "$out/worker.commit"
+          git -C ../official rev-parse HEAD | tee "$out/upstream.commit"
+          git rev-parse HEAD | tee "$out/formal.commit"
+          test "$(cat "$out/upstream.commit")" = "$UPSTREAM"
+          test "$(cat "$out/formal.commit")" = "$FORMAL"
+          test "$(jq -r '.meta.upstreamCommit' ../official/data/catalog.json)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json)" = "$MATHLIB"
+          # Release unused SDKs on the disposable runner for the verified Lean and Mathlib archives.
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h .
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee "$out/lean.version"
+          grep -F "$LEAN_COMMIT" "$out/lean.version"
+          lake exe cache get
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$out/mathlib.commit"
+          test "$(cat "$out/mathlib.commit")" = "$MATHLIB"
+
+      - name: Replay the registered steps and preserve both process exits
+        working-directory: official
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          export OMA_CHECK_GIT_SOURCE=1
+          out="$GITHUB_WORKSPACE/results"
+          record() {
+            local stem=$1 status=0
+            shift
+            pwd > "$stem.cwd"
+            printf '%q ' "$@" > "$stem.command"
+            printf '\n' >> "$stem.command"
+            "$@" > "$stem.stdout" 2> "$stem.stderr" || status=$?
+            printf '%s\n' "$status" > "$stem.exit"
+            cat "$stem.stdout"
+            cat "$stem.stderr" >&2
+            return "$status"
+          }
+          failed=0
+          while read -r pr id original_head expected_blob expected_sha256 expected_prerequisite target; do
+            dir="$out/$pr"
+            mkdir -p "$dir"
+            file="proofs/$id.lean"
+            parent=${id%.*}
+            prerequisite="reductions/$parent.lean"
+            module="OMAReductions.R_${parent//./_}"
+            printf '%s\n' "$original_head" > "$dir/original-head.commit"
+            printf '%s\n' "$target" > "$dir/registered-target.txt"
+            git rev-parse "HEAD:$file" > "$dir/proof.git-blob"
+            git rev-parse "HEAD:$prerequisite" > "$dir/prerequisite.git-blob"
+            test "$(cat "$dir/proof.git-blob")" = "$expected_blob"
+            test "$(cat "$dir/prerequisite.git-blob")" = "$expected_prerequisite"
+            printf '%s  %s\n' "$expected_sha256" "$file" | sha256sum --check
+            sha256sum "$file" "$prerequisite" > "$dir/sources.sha256"
+            if ! record "$dir/lint" python3 -I tools/lint.py "$file" data/catalog.json; then
+              failed=1
+              continue
+            fi
+            if ! record "$dir/check" bash tools/check.sh "$file" "$dir/verdict.json"; then
+              failed=1
+              continue
+            fi
+            if ! jq -e --arg file "$file" --arg id "$id" --arg prereq "$prerequisite" \
+              --arg module "$module" --arg target "$target" \
+              '.file==$file and .problem==$id and .prerequisite==$prereq and .imports==$module
+               and .target==$target and .type=="step" and .kind=="known" and .polarity=="proof"
+               and .theorem=="OMA.solution" and .ok==true and .errors==[] and .verdict=="accepted"
+               and (.log | contains("OMA_AUDIT_"))' "$dir/verdict.json"; then
+              failed=1
+            fi
+          done <<'PROOFS'
+          178102 Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.H4 c335e9d43398f2a02c57951a2622b2d391ca9fa1 11318fe1fd191034698ed49a5ce38f841b232c24 2cbd7785a910a31b1272e4b4efe0b79a6b816b390cba7ab417f86a419a0747a6 0b910120e2e1cfbadf0e851ca3e298d0b31721b3 OMA.R_Erdos1_erdos_1_variants_least_N_9_R1_H2_R1_H2_R1_H1_R1.H4
+          178103 Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2 a14fbe5d8be2f31db55feca53c0c8f396f983d20 12c80ea7844716560a0a8b50c023068af7ebcbf3 9148f096ee2792298529f306eff882199f4615018c525e5066df08e1223b4b76 f3300400ec87d0c44160bd0582f87e329f151a8a OMA.R_Erdos1_erdos_1_variants_least_N_9_R1_H2_R1_H1_R1_H4_R1_H1_R1.H2
+          PROOFS
+          exit "$failed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w68-merged-erdos1-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
