@@ -1,0 +1,7 @@
+# Ambient uniqueness and closure on the 131-block construction
+
+The stock Lean 4.33.1 kernel accepted all thirteen modules. The root theorem proves that the explicit 2,686 triples on points 0 through 132 have 8,058 distinct unordered pairs. Each listed triple is strictly increasing and in range. Every line of the two certified Steiner systems belongs to this same ambient table. Both systems are closed and disjoint. The seven named declarations and their kernel axiom reports appear in `receipt.json`; only `propext` and `Quot.sound` occur.
+
+The rows come from `../Certified.lean` with SHA-256 be89abf62b0f555198759051b9d1860403eeec0ef0191277b504c2b691e998e7. Its canonical ambient sequence is the concatenation of its two external line lists followed by the other lines. The stage generator read both copies of that entire sequence and asserted equality before encoding each consecutive triple as a 24-bit word. Each chunk's Lean proof computes the exact incoming and outgoing incidence bit masks. The generic append lemma combines the chunks while preserving line counts, pair counts, line validity and absence of a previously used pair. Each pair code is 134 times its smaller point plus its larger point.
+
+Run `bash verify.sh` with the official Lean v4.33.1 executable on PATH or pass its absolute path via `LEAN`. The source archive was SHA-256 verified and the compiler identified commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. The section-only certificates in the parent directory give separate zero-axiom checks on the two external systems.
