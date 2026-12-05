@@ -51,5 +51,8 @@ function spectrum(N = 40, numer = 101, denom = 100) {
     return {cutoff:N,strictThreshold:[numer,denom],finitePoints:points.length,numberOfGaps:records.length,gaps:records};
 }
 
-const [cutoff=40,numerator=101,denominator=100]=process.argv.slice(2).map(Number);
-console.log(JSON.stringify(spectrum(cutoff,numerator,denominator),null,2));
+module.exports=spectrum;
+if(require.main===module){
+    const [cutoff=40,numerator=101,denominator=100]=process.argv.slice(2).map(Number);
+    console.log(JSON.stringify(spectrum(cutoff,numerator,denominator),null,2));
+}
