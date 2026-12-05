@@ -1,0 +1,39 @@
+name: Project immutable W245 records onto the two proposed Erdős 470 paths
+'on':
+  push:
+    branches: ['research/math-fleet/w251']
+    paths:
+      - 'research/math-fleet/workers/w251/open-pr-inventory/project_fang_archive.py'
+      - '.github/workflows/w251-erdos470-projection.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  project:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w251/open-pr-inventory
+      - name: Read the exact batch inventory from its completed verification run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir results
+          gh api repos/tharunekam/math-work/actions/artifacts/15947588488 > results/source-artifact.json
+          jq -e '.id == 15947588488 and .expired == false and .workflow_run.id == 47542558178 and .digest == "sha256:f229e9a8520717d269584b34d2543485a1736782751efa521d591bece0dc2a28"' results/source-artifact.json
+          gh api repos/tharunekam/math-work/actions/artifacts/15947588488/zip > w245.zip
+          python3 -IB "research/math-fleet/workers/w251/open-pr-inventory/project_fang_archive.py" w245.zip > results/projection.json
+          jq '{heads, all_path_endpoints, scope, cutoff, family_prs: (.family|keys), matches, pending_empty_versions: (.empty_lists_requiring_tree_evidence|length)}' results/projection.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: w251-erdos470-w245-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
