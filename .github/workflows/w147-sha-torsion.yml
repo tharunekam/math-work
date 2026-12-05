@@ -41,8 +41,7 @@ jobs:
           mkdir -p results kernel/OMAStatements kernel/BSDResearch
           cp registry/statements/wp-birch-and-swinnerton-dyer-conjecture.lean kernel/OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean
           test "$(git hash-object kernel/OMAStatements/*.lean)" = d777574fd753d6e66a17c66e6fd16fdb36b5276b
-          cp worker/research/math-fleet/workers/w147/sha/FiniteCocycleOrbit.lean kernel/BSDResearch/
-          cp worker/research/math-fleet/workers/w147/sha/RegisteredShaTorsion.lean kernel/BSDResearch/
+          cp worker/research/math-fleet/workers/w147/sha/*.lean kernel/BSDResearch/
           git -C worker rev-parse HEAD > results/worker-commit
           git -C registry rev-parse HEAD > results/registry-commit
           sha256sum kernel/OMAStatements/*.lean kernel/BSDResearch/*.lean > results/source-sha256
@@ -60,13 +59,19 @@ jobs:
           cd ../kernel
           lean -o OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.olean OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean 2>&1 | tee ../results/statement.log
           lean -o BSDResearch/FiniteCocycleOrbit.olean BSDResearch/FiniteCocycleOrbit.lean 2>&1 | tee ../results/orbit.log
-          lean BSDResearch/RegisteredShaTorsion.lean 2>&1 | tee ../results/sha.log
+          lean -o BSDResearch/RegisteredShaTorsion.olean BSDResearch/RegisteredShaTorsion.lean 2>&1 | tee ../results/sha.log
+          lean -o BSDResearch/OrbitPeriod.olean BSDResearch/OrbitPeriod.lean 2>&1 | tee ../results/period.log
+          lean BSDResearch/RegisteredPeriod.lean 2>&1 | tee ../results/registered-period.log
           python3 - <<'PY'
           import re
           from pathlib import Path
-          raw=Path('../results/sha.log').read_text()
-          m=re.search(r"'BSDResearch.sha_class_has_positive_annihilator' depends on axioms: \[([^\]]*)\]",raw,re.S)
-          assert m and set(s.strip() for s in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'}, raw[-4000:]
+          checks = {'sha.log': ['sha_class_has_positive_annihilator'], 'period.log': ['period_dvd_equivalent_image', 'principal_of_coprime_annihilators'], 'registered-period.log': ['shaPeriod_dvd_iff', 'shaPeriod_pos', 'shaPeriod_dvd_representative_image', 'shaPeriod_eq_one_iff']}
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for file, decls in checks.items():
+              raw = (Path('../results') / file).read_text()
+              for decl in decls:
+                  m = re.search(r"'BSDResearch\." + decl + r"' depends on axioms: \[([^\]]*)\]", raw, re.S)
+                  assert m and {s.strip() for s in m[1].split(',')} <= allowed, (decl, raw[-4000:])
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
