@@ -1,0 +1,104 @@
+{
+  "worker": "w69",
+  "branch": "research/math-fleet/w69",
+  "run_id": "w69-erdos1191-sidon-20261205",
+  "observed_utc": "2026-12-05T03:16:40Z",
+  "status": "IN_PROGRESS",
+  "problem_id": "Erdos1191.erdos_1191.parts.i",
+  "problem_url": "https://www.lefttosolve.com/p/Erdos1191.erdos_1191.parts.i",
+  "upstream_target": "lefttosolve2/open-math-agents:main",
+  "upstream_path": "proofs/Erdos1191.erdos_1191.parts.i.lean",
+  "root_proved": false,
+  "upstream_pr": null,
+  "phase": "work",
+  "root_statement": "Every infinite Sidon subset of the natural numbers has liminf A(x) sqrt(log(x)/x) equal to zero, counting elements from 1 through x.",
+  "equivalent_verified_obligation": "For each D in N, find a finite H for which there is no strictly increasing Sidon tuple a_0,...,a_(2^H) of natural numbers satisfying a_(2^k) <= D*(k+1)*4^k for every k <= H. The arbitrary finite-horizon tuples need not extend one another. The predicate at fixed D,H is decidable.",
+  "verified_base_case": "D=0 has an obstruction already at H=0.",
+  "remaining": "The existence of an obstruction for every positive D is unproved. A refutation of the original conjecture would follow from feasible tuples at every horizon for some single positive D. The 513-mark witness excludes H<=9 as obstruction horizons for every positive D.",
+  "verification": {
+    "module_file": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/W69Certificates.lean",
+    "source_commit": "960d8c67f2286f95591aed5a680ae2ba7d829454",
+    "checker_run": "https://github.com/tharunekam/math-work/actions/runs/47471795524",
+    "receipt": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/receipts/verified-960d8c67f2.json",
+    "checked_files": 14,
+    "audited_declarations": 27,
+    "pinned_upstream_catalog_blob": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "finite_witness": {
+    "path": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/finite/D1-H9.json",
+    "sha256": "d2cb294e88b715d11da39a06f9ca912e393dc565a50e1ba6dece8e1a5e9f2253",
+    "coefficient": 1,
+    "horizon": 9,
+    "marks": 513,
+    "distinct_positive_differences": 131328,
+    "dyadic_bounds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        3,
+        8
+      ],
+      [
+        2,
+        12,
+        48
+      ],
+      [
+        3,
+        65,
+        256
+      ],
+      [
+        4,
+        289,
+        1280
+      ],
+      [
+        5,
+        1571,
+        6144
+      ],
+      [
+        6,
+        8941,
+        28672
+      ],
+      [
+        7,
+        54673,
+        131072
+      ],
+      [
+        8,
+        340900,
+        589824
+      ],
+      [
+        9,
+        2238756,
+        2621440
+      ]
+    ]
+  },
+  "other_work": {
+    "finite_energy": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/W69Finite.lean",
+    "extension_barrier": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/EXTENSION-OBSTRUCTION.md",
+    "parity_search": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/finite/PARITY-EXTENSION.md",
+    "fractional_relaxation": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/FRACTIONAL-DIFFERENCES.md",
+    "digit_languages": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/CONTEXT-FREE.md",
+    "historical_cleanup": "https://github.com/tharunekam/math-work/blob/3e84d0b17353d3b5aa5d7aa4a7401eb97fcd73c4/cleanup/canonical-child-landings-137865-138612/landings.json"
+  },
+  "continuation": {
+    "unattended_task_created": false,
+    "scheduler_result": "too_many_active_automations",
+    "active_tasks": 20,
+    "plan_limit": 20,
+    "ownership": "Consult the live agent-operations registry before continuing this exact W69 assignment. The research checkpoint is resumable after the lease is released."
+  }
+}
