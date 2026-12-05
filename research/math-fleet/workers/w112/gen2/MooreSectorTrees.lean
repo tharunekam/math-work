@@ -105,7 +105,7 @@ private theorem grow_right [Fintype B] [DecidableEq A] [DecidableEq B] (w : A �
       omega
     obtain ⟨b,hb,hbu⟩ := Finset.not_subset.mp h
     obtain ⟨a,ha,ok⟩ := in_neighbors.mp hb
-    exact ⟨insert b u,Grown.add_right grown ha hbu ok,by rw [Finset.card_insert_of_notMem hbu,size] <;> omega⟩
+    exact ⟨insert b u,Grown.add_right grown ha hbu ok,by rw [Finset.card_insert_of_notMem hbu,size]; omega⟩
 
 /-- Terminal counts that satisfy the capacity inequality and connectivity
 lower bound occur together in an actual connected sector tree. -/
