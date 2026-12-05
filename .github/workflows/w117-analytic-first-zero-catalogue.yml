@@ -1,0 +1,78 @@
+name: Replay the seventeen first-red catalogue cases in ordinary Lean
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat/all-seventeen.json']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        second: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+      - name: Set up Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compare every input row and type-check the complete physical certificate
+        env:
+          SECOND: ${{ matrix.second }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat"
+          cd work
+          export LEAN_PATH="$PWD"
+          cp "$code"/{FirstZeroRaw,DumpCatalogue}.lean .
+          lean -j1 -DElab.async=false -o FirstZeroRaw.olean FirstZeroRaw.lean
+          node --max-old-space-size=5500 "$code/search.cjs" "$SECOND" true . 250000
+          m="FirstZeroWS$SECOND"
+          python3 -I - "$code/all-seventeen.json" "$m.json" <<'PY'
+          import json,sys
+          expected=json.load(open(sys.argv[1]))['certificates']
+          actual=json.load(open(sys.argv[2]))
+          assert expected[actual['second']-1]==actual
+          PY
+          lean --run DumpCatalogue.lean "$SECOND" > "$RUNNER_TEMP/observed.cnf"
+          python3 -I - "$m.cnf" "$RUNNER_TEMP/observed.cnf" <<'PY'
+          import sys
+          from itertools import zip_longest
+          with open(sys.argv[1]) as raw,open(sys.argv[2]) as proof:
+              expected=int(next(raw).split()[-1])
+              for n,(x,y) in enumerate(zip_longest(raw,proof),1):
+                  assert x and y and set(map(int,x.split()))==set(map(int,y.split())),n
+              assert n==expected
+              print(n,'matching source rows')
+          PY
+          cp "$m.json" "$root/results/"
+          xz -1 -T2 -c "$m.lrat" > "$root/results/$m.lrat.xz"
+          sha256sum "$m.lrat" "$m.cnf" "$m.lean" FirstZeroRaw.lean FirstZeroRaw.olean > "$root/results/sha256.txt"
+          /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" > "$root/results/kernel.log" 2>&1 || { cat "$root/results/kernel.log"; exit 1; }
+          cat "$root/results/kernel.log"
+          if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/kernel.log";then exit 1;fi
+          grep -F "Green17FirstZero.$m.checked" "$root/results/kernel.log"
+          sha256sum "$m.olean" >> "$root/results/sha256.txt"
+          tar -cJf "$root/results/checked.tar.xz" "$m.lean" "$m.olean" FirstZeroRaw.lean FirstZeroRaw.olean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: first-zero-catalogue-${{ matrix.second }}
+          path: results
