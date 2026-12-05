@@ -61,8 +61,9 @@ private theorem hcOptionMapM_all {α β : Type*} (f : α → Option β) (P : β 
       | some tail =>
         obtain rfl : b :: tail = ys := by simpa [List.mapM_cons, hf, ht] using eq
         intro y hy
-        rcases List.mem_cons.mp hy with rfl | htail
-        · exact each a b hf
+        rcases List.mem_cons.mp hy with hy | htail
+        · rw [hy]
+          exact each a b hf
         · exact ih tail ht y htail
 
 private theorem hcChoose_all (P : List Cell → Prop) (head : List Cell)
@@ -97,6 +98,7 @@ theorem hcPickPath_supported (s : Finset Cell) (t h : HCGrid) (pivot : Cell)
         simpa only [if_pos mem] using e
       exact ⟨hcBackPath_mem _ _ _ _ _ _ mem trace, hcBackPath_length _ _ _ _ _ _ trace⟩
     · simp only [if_neg mem] at e
+      contradiction
   change (cells.mapM scan).bind (fun ps => match ps with
     | [] => none
     | p :: tail => some (tail.foldl hcEarlierPath p)) = some path at eq
