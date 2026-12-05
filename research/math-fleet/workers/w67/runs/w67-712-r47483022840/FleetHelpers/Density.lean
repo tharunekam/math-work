@@ -7,7 +7,7 @@ open scoped Topology
 
 namespace FleetHelpers.Erdos712
 
-abbrev edgeDensity (n k r : ℕ) : ℝ :=
+noncomputable abbrev edgeDensity (n k r : ℕ) : ℝ :=
   (Hypergraph.cliqueExtremalNumber n r k : ℝ) / (n.choose r : ℝ)
 
 abbrev HasDensity (k r : ℕ) (value : ℝ) : Prop :=

@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Logic.Equiv.Fin.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Topology.Algebra.Ring.Real
+import Mathlib.Topology.Order.OrderClosed
 import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
 
 /-! Turán's cyclic three-part construction for the tetrahedron problem. -/
@@ -86,11 +92,12 @@ theorem cyclicEdges_tetrahedron_free (χ : V → Fin 3) :
 theorem cyclicEdges_card_le (n : ℕ) (χ : Fin n → Fin 3) :
     (cyclicEdges χ).card ≤ Hypergraph.cliqueExtremalNumber n 3 4 := by
   classical
+  unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
   apply Finset.le_sup (f := Finset.card)
-  apply Finset.mem_filter.mpr
+  simp only [Finset.mem_filter]
   refine ⟨Finset.mem_powerset.mpr ?_, cyclicEdges_tetrahedron_free χ⟩
   intro e he
-  exact (Finset.mem_filter.mp he).1
+  exact Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, cyclicEdges_uniform χ e he⟩
 
 private abbrev ColorTriple := Fin 3 × Fin 3 × Fin 3
 
@@ -145,12 +152,8 @@ theorem colorings_containing_triple (e : Finset V) (he : e.card = 3) :
   omega
 
 private theorem filter_card_sum {T : Type*} (s : Finset T) (p : T → Prop) [DecidablePred p] :
-    (s.filter p).card = ∑ i ∈ s, (if p i then 1 else 0 : ℕ) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    by_cases h : p i <;> simp [Finset.filter_insert, hi, h, ih, Nat.add_comm]
+    (s.filter p).card = ∑ i ∈ s, (if p i then 1 else 0 : ℕ) :=
+  (Finset.sum_boole (R := ℕ) p s).symm
 
 /-- Turán's cyclic construction, averaged over all colourings, gives a finite-size bound.
 It implies the classical lower bound of 5/9 for the limiting tetrahedron density. -/
@@ -161,14 +164,9 @@ theorem five_ninths_finite (n : ℕ) :
   let C := Fin n → Fin 3
   have hrow (χ : C) : (cyclicEdges χ).card =
       ∑ e ∈ T, (if e ∈ cyclicEdges χ then 1 else 0 : ℕ) := by
-    rw [← filter_card_sum]
-    congr 1
-    ext e
-    simp only [Finset.mem_filter]
-    constructor
-    · intro he
-      exact ⟨(Finset.mem_filter.mp he).1, he⟩
-    · exact And.right
+    apply Finset.card_eq_sum_ite
+    intro e he
+    exact Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, cyclicEdges_uniform χ e he⟩
   have hsum : (∑ χ : C, 9 * (cyclicEdges χ).card) = 5 * (n.choose 3) * Fintype.card C := by
     calc
       _ = ∑ χ : C, ∑ e ∈ T, 9 * (if e ∈ cyclicEdges χ then 1 else 0 : ℕ) := by
@@ -181,7 +179,7 @@ theorem five_ninths_finite (n : ℕ) :
         intro e he
         rw [← Finset.mul_sum, ← filter_card_sum]
         exact colorings_containing_triple e (Finset.mem_powersetCard.mp he).2
-      _ = _ := by simp [T, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      _ = _ := by simp [T, Nat.mul_assoc, Nat.mul_comm]
   have hle : (∑ χ : C, 9 * (cyclicEdges χ).card) ≤
       (9 * Hypergraph.cliqueExtremalNumber n 3 4) * Fintype.card C := by
     calc

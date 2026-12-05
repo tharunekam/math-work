@@ -50,14 +50,16 @@ theorem density_error_le {m r k : ℕ} {d : ℝ} (hr : 2 ≤ r) (hrk : r ≤ k) 
     simpa using hcount
   let P : ℝ := m.descFactorial r
   let M : ℝ := (m : ℝ)^r
-  have hp : P ≤ M := by exact_mod_cast Nat.descFactorial_le_pow m r
+  have hp : P ≤ M := by
+    dsimp only [P, M]
+    exact_mod_cast Nat.descFactorial_le_pow m r
   have hloss : 0 ≤ 1 - P/M := sub_nonneg.mpr ((div_le_one hM).2 hp)
   have hlower : (P/M) * edgeDensity m k r ≤ d := by
     have heq : (P/M) * edgeDensity m k r =
         (r.factorial : ℝ) * (Hypergraph.cliqueExtremalNumber m r k : ℝ) / M := by
       dsimp only [P, M, edgeDensity]
       rw [Nat.descFactorial_eq_factorial_mul_choose, Nat.cast_mul]
-      field_simp [hc.ne', hM.ne'] <;> ring
+      field_simp [hc.ne', hM.ne']
     rw [heq]
     exact FleetHelpers.extremalDensity_le_of_tendsto m hr hrk hd
   have hcoll : (m : ℝ)*M ≤ (m : ℝ)*P + (r.choose 2 : ℝ)*M := by

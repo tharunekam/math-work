@@ -1,6 +1,8 @@
 import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fin.Embedding
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 The double count below is extracted from the accepted limit-existence proof in
@@ -66,12 +68,14 @@ theorem deletion_count (n r k : ℕ) (hn : r ≤ n) :
 
 theorem upper_eight_of_seven (h : Hypergraph.cliqueExtremalNumber 7 3 4 ≤ 23) :
     Hypergraph.cliqueExtremalNumber 8 3 4 ≤ 36 := by
-  have hdel := deletion_count 7 3 4 (by decide)
+  have hdel : Hypergraph.cliqueExtremalNumber 8 3 4 * 5 ≤ 8 * Hypergraph.cliqueExtremalNumber 7 3 4 :=
+    deletion_count 7 3 4 (by decide)
   omega
 
 theorem upper_nine_of_eight (h : Hypergraph.cliqueExtremalNumber 8 3 4 ≤ 36) :
     Hypergraph.cliqueExtremalNumber 9 3 4 ≤ 54 := by
   have hdel := deletion_count 8 3 4 (by decide)
+  simp only [Nat.reduceAdd, Nat.reduceSub] at hdel
   omega
 
 end FleetHelpers.Deletion

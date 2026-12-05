@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Topology.Algebra.Ring.Real
 import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
 
 /-! Transfer a maximum over a finite 3-graph representation to the catalogue's
@@ -33,10 +33,12 @@ theorem cliqueExtremalNumber_eq_edge_max {n M : ℕ} {G : Type*}
     (attains : ∃ g, ¬ spansTetrahedron (edges g) ∧ (edges g).card = M) :
     Hypergraph.cliqueExtremalNumber n 3 4 = M := by
   classical
+  unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
   apply le_antisymm
   · apply Finset.sup_le
     intro E hE
-    obtain ⟨hsub, hfree⟩ := Finset.mem_filter.mp hE
+    simp only [Finset.mem_filter] at hE
+    obtain ⟨hsub, hfree⟩ := hE
     have hu : E.IsUniform 3 := fun t ht =>
       (Finset.mem_powersetCard.mp (Finset.mem_powerset.mp hsub ht)).2
     obtain ⟨g, hg⟩ := realize E hu
@@ -47,7 +49,7 @@ theorem cliqueExtremalNumber_eq_edge_max {n M : ℕ} {G : Type*}
   · obtain ⟨g, hfree, hM⟩ := attains
     rw [← hM]
     apply Finset.le_sup (f := Finset.card)
-    apply Finset.mem_filter.mpr
+    simp only [Finset.mem_filter]
     refine ⟨Finset.mem_powerset.mpr ?_, fun h => hfree ((spansTetrahedron_iff _).mpr h)⟩
     intro t ht
     exact Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, uniform g t ht⟩
