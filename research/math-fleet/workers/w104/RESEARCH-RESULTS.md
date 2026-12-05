@@ -6,6 +6,7 @@ The exact registered theorem asks for the number of Frobenius orbits in every ev
 |---|---:|---|
 | 20 | 3 | Four Lean modules passed at the pinned toolchain, including the theorem about the canonical sequence. The axiom guard checked 214 declarations. |
 | 34 | 33 | Exhaustive arithmetic classification of 336,849,900 unit-exponent orbits. Independent programs replayed the exclusions. |
+| 36 | 3 | Exhaustive classification of 725,594,112 unit orbits. The final 18 nonstandard orbits were eliminated by nine explicit reciprocal-pair certificates. [Degree-36 result and replay](runs/degree36/README.md) |
 | 38 | 37 | Exhaustive arithmetic classification of 4,822,382,628 unit-exponent orbits, with 372 reciprocal pairs in the final witness set. |
 | 40 | 1 | Exhaustive arithmetic classification of 11,842,560,000 unit-exponent orbits. Only the inverse orbit survived. |
 

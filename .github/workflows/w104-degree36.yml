@@ -1,0 +1,28 @@
+name: W104 degree-36 exhaustive census
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree36.yml'
+      - 'research/math-fleet/workers/w104/runs/degree36/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w104/runs
+      - name: Generate and independently replay every exclusion
+        run: bash research/math-fleet/workers/w104/runs/degree36/run.sh "$RUNNER_TEMP/degree36"
+      - name: Preserve the three census stages
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: degree36-certificates-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/degree36/*.csv
+            ${{ runner.temp }}/degree36/*.tsv
