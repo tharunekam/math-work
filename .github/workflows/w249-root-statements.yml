@@ -1,0 +1,73 @@
+name: Inspect the exact statements behind the unfiled root shortlist
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-root-statements.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  statements:
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cb25c278f8ceed14e7db07860111e339a0204381
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /README.md
+      - name: Reproduce official priority evidence and save the canonical theorem signatures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15937236055/zip > archive.zip
+          echo '89d9e7e66713c48122f59fcf0f7e97b4289a78f07c0984d951e43f72a407e3b3  archive.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import base64,json,re,subprocess,time,zipfile
+          from pathlib import Path
+          def raw(*a,**kw): return subprocess.check_output(a,**kw)
+          def git(*a): return raw("git","-C","upstream",*a,text=True)
+          with zipfile.ZipFile("archive.zip") as z:
+              priority=json.loads(z.read("priority.json"))
+              details=json.loads(z.read("details.json"))
+          clear=priority["empty"]
+          dat={}; blobs={}
+          for l in git("ls-tree","HEAD:statements").splitlines():
+              meta,name=l.split("\t",1);name=name.removesuffix(".lean")
+              if name in clear: blobs[name]=meta.split()[2]
+          all_shas=sorted(set(blobs.values()))
+          for i in range(0,len(all_shas),100):
+              git("fetch","--quiet","--no-tags","--no-write-fetch-head","origin",*all_shas[i:i+100])
+          batch=raw("git","-C","upstream","cat-file","--batch",input=("\n".join(all_shas)+"\n").encode());off=0;texts={}
+          for sha in all_shas:
+              i=batch.index(b"\n",off);h=batch[off:i].split();assert h[0].decode()==sha and h[1]==b"blob"
+              n=int(h[-1]);texts[sha]=batch[i+1:i+1+n].decode();off=i+2+n
+          for pid in clear:
+              if pid not in blobs:
+                  if pid in details: dat[pid]=details[pid]
+                  continue
+              sha=blobs[pid];s=texts[sha]
+              doc=re.search(r"/-!([\s\S]*?)-/",s)
+              title=(re.search(r"^#\s+(.*)",doc.group(1),re.M) if doc else None)
+              decs=list(re.finditer(r"(?m)^(?:theorem|lemma)\s+(?:[\w.]+\.)?main\s*[:({\[]",s))
+              dat[pid]={"title":title.group(1) if title else pid,"sha":sha,
+                        "introduction":doc.group(1).strip()[:650] if doc else "",
+                        "lean":s[decs[-1].start():].split(":= by")[0][:2900] if decs else s[-1600:]}
+          for prefix in ("cash","mo","other"):
+              rows={k:v for k,v in dat.items() if ("cash" if v.get("prize") else "mo" if k.startswith("mo-") else "other")==prefix}
+              if not rows:continue
+              doc={"canonical":"cb25c278f8ceed14e7db07860111e339a0204381","priority_run":47530395935,"records":rows}
+              data=(json.dumps(doc,ensure_ascii=False,indent=1)+"\n").encode()
+              branch="research/math-fleet/w249";p=f"research/math-fleet/workers/w249/checks/root-screen-47530395935/{prefix}.json"
+              payload={"branch":branch,"message":f"Index {len(rows)} genuine {prefix} root candidates on frozen upstream with live filing-order evidence","content":base64.b64encode(data).decode()}
+              for i in range(6):
+                  sent=subprocess.run(["gh","api","-X","PUT","repos/tharunekam/math-work/contents/"+p,"--input","-"],input=json.dumps(payload).encode(),capture_output=True)
+                  if not sent.returncode:
+                      print(prefix,len(rows),json.loads(sent.stdout)["commit"]["sha"],flush=True);break
+                  time.sleep(2+i)
+              else: raise RuntimeError("Could not save exact source shortlist")
+          PY
