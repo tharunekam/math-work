@@ -74,6 +74,7 @@ theorem budget (f : Nat → Nat) (inc : Increasing f) (valid : ListTripleBridge.
       dsimp only [code] at eq
       omega)
   have total : xs.length=measure ss (fun w => w.1*w.1*(H/w.2)) := by
+    change (family ss (fun w => box w.1 (H/w.2))).length=_
     rw [family_measure]; exact measure_congr _ _ _ (fun _ _ => length_box _ _)
   simpa only [total,List.length_range] using pack
 
