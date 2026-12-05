@@ -43,8 +43,9 @@ theorem marked_host_carries_meeting_long
     (markedHost : G.carries h mark) : G.carries h candidate := by
   obtain ⟨k, hk⟩ := G.requiredHost candidate candidateOccurs candidateLong
   have hp := G.nonshortOnLongSupport mark p markOccurs markLong markPoint
-  have same := G.equal_of_shared_nonshort markedHost hk markPoint candidatePoint hp
-  exact same.symm ▸ hk
+  have same := equal_of_shared_nonshort G markedHost hk markPoint candidatePoint hp
+  cases same
+  exact hk
 
 /-- A complete list for one marked orbit rules out every intersecting long orbit
 absent from all hosts on that list. The list may have repetitions. -/
@@ -58,7 +59,7 @@ theorem excluded_of_complete_host_list
   intro occurs
   obtain ⟨h, hm⟩ := G.requiredHost mark markOccurs markLong
   exact absent h (complete h hm)
-    (G.marked_host_carries_meeting_long markOccurs markLong occurs candidateLong
+    (marked_host_carries_meeting_long G markOccurs markLong occurs candidateLong
       markPoint candidatePoint hm)
 
 /-- A sound table entry test is enough to certify the absence used in the
@@ -72,7 +73,7 @@ theorem excluded_of_missing_signed_entry
     (carriesEntry : ∀ h, G.carries h candidate → assigns h entry)
     (noEntry : ∀ h, h ∈ hosts → ¬ assigns h entry) :
     ¬ G.occurs candidate :=
-  G.excluded_of_complete_host_list hosts markOccurs markLong candidateLong
+  excluded_of_complete_host_list G hosts markOccurs markLong candidateLong
     markPoint candidatePoint complete (fun h hh hc => noEntry h hh (carriesEntry h hc))
 
 end W102.SignedHostProjection
