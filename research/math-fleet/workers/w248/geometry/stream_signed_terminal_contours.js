@@ -19,7 +19,7 @@ function signedMaskTable(limit){
 const I=[1,0,0,1],S=[0,1,-1,0],T=e=>[1,e,0,1],m=(a,b)=>[a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]],iv=a=>[a[3],-a[1],-a[2],a[0]],neg=a=>a.map(x=>-x),rho=a=>[a[0],-a[1],-a[2],a[3]],flip=(v,s)=>s?((v&1)<<1)|((v&2)>>1):v;
 const signed=(a,x)=>[(a&1)?x:null,(a&2)?neg(x):null].filter(Boolean),key=A=>A.map(String).sort().join(';');
 function child(sign,t){const X=m(sign<0?neg(S):S,T(t)),Y=m(X,S),Z=m(Y,T(t)),Q=T(-t);return [X,Z,String(m(Z,S))===String(Q)?1:-1];}
-function visit(data,target,process){
+function visit(data,target,process,exclusive=0){
  const {tab,R,charge,enc,pop}=data,memo=new Map;
  function rec(z,k,cost,t,sign){const mk=[z,k,cost,t,sign].join('/');if(memo.has(mk))return memo.get(mk);
  const a=z>>6,b=(z>>4)%4,u=(z>>2)%4,v=z%4,h=pop[a]+pop[b],W=new Map;
@@ -36,7 +36,7 @@ function visit(data,target,process){
  if(kind===0?(flip(a,eps)!==a||flip(b,1-eps)!==b):flip(a,eps)!==b)continue;
  const q=kind?2*charge(b,a,c,e):charge(a,b,flip(f,eps),f)+charge(b,a,flip(c,1-eps),c);
  const i=kind?enc(c,d,b,flip(d,eps)):enc(c,d,b,e),j=kind?enc(e,f,b,flip(f,1-eps)):enc(e,f,d,a);
- const [X,Z,sg]=child(1,1);for(let l=0;l<=half;l++)for(let p=tab[i][l];2*(p+tab[j][half-l])+q<0;p++)for(let v=tab[j][half-l];2*(p+v)+q<0;v++){
+ const [X,Z,sg]=child(1,1);for(let l=0;l<=half;l++)for(let p=tab[i][l];2*(p+tab[j][half-l])+q<exclusive;p++)for(let v=tab[j][half-l];2*(p+v)+q<exclusive;v++){
  for(const L of rec(i,l,p,-1,1))for(const H of rec(j,half-l,v,kind?1:-1,kind?1:sg)){
  const F=[...L.map(g=>m(X,g)),...H.map(g=>m(kind?child(1,-1)[0]:Z,g))],mirror=g=>{let z=rho(g);if(kind)z=m(S,z);return eps?neg(z):z;};
  const A=[...signed(a,I),...signed(b,S),...F,...F.map(mirror)];if(new Set(A.map(String)).size!==target)throw Error('wrong signed reconstruction');const id=key(A);if(!all.has(id)){all.add(id);process(A);}
@@ -62,6 +62,7 @@ function verifyOne(data,n){
 module.exports={signedMaskTable,verifyOne};
 if(require.main===module){const assert=require('node:assert/strict'),fs=require('node:fs'),D=signedMaskTable(18),res=[];
  for(const n of [32,33,34,35])res.push(verifyOne(D,n));
+ assert.equal(visit(D,11,()=>{},2),0);
  const expect=[[32,9184,-4,60],[33,8828,-1,44],[34,42606,-4,87],[35,28788,-4,44]];assert.deepEqual(res.map(x=>[x.n,x.total,x.worst,x.bound]),expect);
  assert.deepEqual(res.map(x=>x.whole),[{'0/-2':12,'0/-4':4},{},{'0/-4':4},{}]);
  const csv=fs.readFileSync('../enumeration/signed-sphere-polynomials-2-1024.csv','utf8').trim().split('\n').slice(1).map(x=>x.split(',').map(Number)),bad=[];
