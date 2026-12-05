@@ -1,0 +1,19 @@
+# Two-column temporal words with two right extensions
+
+Let $a,b,c,d$ be the successive binary temporal streams from four adjacent sites. Write $(Tu)_t=u_{t+1}$. The two internal updates are equivalent to $a=Tb\mathbin{\rm xor}(b\lor c)$ and $b=Tc\mathbin{\rm xor}(c\lor d)$. The following calculation counts the possible pairs $(a,b)$ that satisfy these two updates for some $c,d$. It applies to arbitrary initial conditions.
+
+At a time with $b_t=1$ the first update forces $a_t=1-(Tb)_t$. Label that phase $B$. At the other times it uniquely fixes $c_t=a_t\mathbin{\rm xor}(Tb)_t$; label them $X$ if $c_t=0$ and $Y$ if $c_t=1$. The three-letter sequence uniquely reconstructs $b$ and then $a$ using the next $b$ bit. The second update requires $c_{t+1}=1-b_t$ whenever $c_t=1$. Consequently a $Y$ cannot precede $X$. Also if $Y$ precedes $B$, this $B$ must have $c_t=1$, and the ensuing phase cannot be $Y$. Thus the forbidden words are $YX$ and $YBY$.
+
+Conversely, from a cyclic ternary word avoiding these two patterns set $c_t=1$ at every $Y$ and at every $B$ immediately following a $Y$, and set the other $c_t$ to zero. This meets the required next-phase condition at each $c_t=1$. At every $c_t=0$, choose $d_t=b_t\mathbin{\rm xor} c_{t+1}$; at the remaining times any $d_t$ works. Both updates now hold on the cycle. The same argument applies to two-sided time words. In particular, even when a physical pair is ultimately $P$-periodic but the following columns are not, its eventual cyclic word must pass these tests.
+
+## Counting the temporal words
+
+The automaton has states neutral, last letter $Y$, and last two letters $YB$. Its labeled adjacency matrix is
+$$A=\begin{pmatrix}2&1&0\\0&1&1\\2&0&0\end{pmatrix}.$$
+Each allowed cyclic word specifies its state uniquely from the preceding two letters, including the constant words. Exactly $c_P=\operatorname{tr}(A^P)$ phase-labeled period-$P$ pairs have two right extensions. Rotation by $r$ fixes $c_{\gcd(P,r)}$ pairs, so the number up to temporal rotation is $b_P=P^{-1}\sum_{r=0}^{P-1}c_{\gcd(P,r)}$. For $P=7,14,21,28$ the exact $b_P$ values are 95, 30,028, 12,947,511, and 6,290,919,018 respectively. The adjacent script exhaustively compares the word criterion against the underlying binary rule for every $P\le9$.
+
+For an arbitrary finite temporal pair block of length $N$, retain the first $N$ ternary symbols and the one extra bit $b_N$ from the orbit. This determines both full binary pair words. Thus the number of pair words is at most twice the length-$N$ word count of this ternary shift. Its exponential growth rate is the Perron root $\lambda$ of $\lambda^3-3\lambda^2+2\lambda-2=0$, about $2.52138$. Left permutativity reconstructs the temporal words in a fixed-width strip from a sufficiently prolonged word in its rightmost pair, with only a fixed additive increase in time length. The usual topological entropy of Rule 30 is therefore at most $\log\lambda$ in natural units. The Wolfram Institute prize kit records the simpler pair-count upper $\log 3$. This is a direct finite-state derivation; no priority over other entropy bounds is asserted. Project source: https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/equivalents/README.md
+
+## Consequence for the seven-phase extremal trace
+
+By RIGHT-PAIR-SEPARATION.md, different right-hand positions $i=2,\ldots,j$ cannot have their adjacent temporal pair words equal on a tail up to rotation. If the pair at $j$ has eventual period $P$, all preceding pairs inherit that period by the forced-left rule. All $j-1$ resulting temporal-rotation classes must therefore be different among the $b_P$ possibilities. In particular $j-1\le b_P$, whereas direct counting of ordered binary words alone would give $j-1\le4^P$. The estimate bounds how a hypothetical realization must develop temporal complexity to its right. The complete infinite realization and the actual single-seed center density remain unresolved.
