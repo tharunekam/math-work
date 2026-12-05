@@ -1,6 +1,6 @@
 import DyadicEnvelope
 
-/-! A kernel-checked finite witness for 65 consecutive ordered-sum rows. -/
+/-! A finite witness for 65 consecutive rows of the Erdős 66 dyadic envelope. -/
 
 open AdditiveCombinatorics Finset
 
@@ -20,27 +20,42 @@ def rowCount (n : ℕ) : ℕ :=
 private theorem rowCount_eq (n : ℕ) : sumRep (sample : Set ℕ) n = rowCount n := by
   classical
   rw [sumRep_def, rowCount]
-  all_goals exact congrArg Finset.card (Finset.filter_congr fun _ _ => Iff.rfl)
+  apply congrArg Finset.card
+  ext p
+  simp only [Finset.mem_filter]
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 4000000 in
-private theorem checked : ∀ j : Fin 65,
-    let n := j.val + 64
-    let k := Nat.log 2 (n+1)
-    let radius := 2 * (Nat.sqrt (k-1) + 1)
-    2*k ≤ rowCount n + radius ∧ rowCount n ≤ 2*k + radius := by decide
+private theorem checkedLo : ∀ j : Fin 63,
+    6 ≤ rowCount (j.val+64) ∧ rowCount (j.val+64) ≤ 18 := by decide +kernel
+
+set_option maxRecDepth 20000 in
+private theorem checkedHi : ∀ j : Fin 2,
+    8 ≤ rowCount (j.val+127) ∧ rowCount (j.val+127) ≤ 20 := by decide +kernel
 
 /-- The actual registered ordered representation function meets the integer
 dyadic envelope on each of the 65 consecutive rows from 64 through 128. -/
 theorem valid (n : ℕ) (hlo : 64 ≤ n) (hhi : n ≤ 128) :
     dyadicRow n (sumRep (sample : Set ℕ) n) := by
-  let j : Fin 65 := ⟨n-64, by omega⟩
-  have hj : j.val + 64 = n := by dsimp [j]; omega
-  have hc := checked j
-  change dyadicRow (j.val + 64) (rowCount (j.val + 64)) at hc
-  rw [hj] at hc
   rw [rowCount_eq]
-  exact hc
+  unfold dyadicRow
+  by_cases hs : n < 127
+  · have hl : Nat.log 2 (n+1) = 6 := Nat.log_eq_of_pow_le_of_lt_pow (by omega) (by omega)
+    have hr : Nat.sqrt (6-1) = 2 := by decide +kernel
+    rw [hl, hr]
+    let j : Fin 63 := ⟨n-64, by omega⟩
+    have hj : j.val + 64 = n := by dsimp [j]; omega
+    have hc := checkedLo j
+    rw [hj] at hc
+    omega
+  · have hl : Nat.log 2 (n+1) = 7 := Nat.log_eq_of_pow_le_of_lt_pow (by omega) (by omega)
+    have hr : Nat.sqrt (7-1) = 2 := by decide +kernel
+    rw [hl, hr]
+    let j : Fin 2 := ⟨n-127, by omega⟩
+    have hj : j.val + 127 = n := by dsimp [j]; omega
+    have hc := checkedHi j
+    rw [hj] at hc
+    omega
 
 end Erdos66Certificates.FiniteSample
 
