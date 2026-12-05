@@ -26,7 +26,7 @@ theorem exists_base_placement (a b c : E3) (hn : ¬ Collinear ℝ ({a,b,c} : Set
   have he : dist (0 : E2) edge = dist a b := by
     simp [edge, Real.norm_eq_abs, abs_of_nonneg dist_nonneg]
   have hdet : det (edge - 0) (below - 0) = -dist a b := by
-    simp [edge, below, det, PiLp.single_apply]
+    simp [edge, below, det]
   have hz : det (edge - 0) (below - 0) ≠ 0 := by rw [hdet]; linarith
   obtain ⟨f, ha, hb, hf, horient⟩ :=
     exists_facet_placement a b c 0 edge below hn he hz
