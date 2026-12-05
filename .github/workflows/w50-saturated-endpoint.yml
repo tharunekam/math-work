@@ -75,7 +75,7 @@ jobs:
           git -C ../evidence rev-parse HEAD
           failed=0
           python - "$packet" finite/PlanarGram finite/MixedGram finite/PatternSoundness finite/PatternRestriction finite/PatternMultiplicity certificates/CoverageCore certificates/CoverageCatalogue certificates/NineLookup certificates/TenDeletionBudget certificates/TenDeletionSoundness certificates/TenDeletionDeck finite/TenDeletionTransport finite/TenDeletionGeometry finite/PaletteEncoding finite/TenDeletionSpectrum certificates/CoverageRows certificates/CoverageExtension certificates/TriangleJoin certificates/TriangleZip certificates/ProfileMask certificates/ProfileGraph certificates/ProfileRules certificates/TriangleOutcomes certificates/ProfileReindex certificates/ReducedExcluded certificates/ProfileOrbit certificates/CoverageCubes certificates/CubeEmbedding certificates/CoverageInduction certificates/ProfileGeometry finite/NineCatalogueCounts finite/NineCatalogueGeometry finite/NineCatalogueEmbedding finite/DiameterArc finite/HullDiameterIncidence finite/DiameterChart diameter/RefinedFiber diameter/DiameterCountBase diameter/EndpointChart diameter/DiameterCount diameter/EndpointEdges lines/CollinearRare diameter/AllDiameter incidence/IncidenceBudget incidence/CircleIncidence seven/DistanceRows eight/SevenSpanningRows six/Geometry finite/FrequencyBudget six/SixFrequency finite/Bridge six/CycleOnSet finite/FiveColors finite/GramConnector finite/FiveObstruction finite/FiveCycle six/SixMain seven/SevenFrequency seven/IndependentFour seven/AnchorGram seven/IrrationalPairObstructions seven/IrrationalCertificateCore seven/IrrationalAdjacent seven/IrrationalComplement seven/IrrationalGolden seven/GoldenNonfree seven/IrrationalCodeTables seven/IrrationalChartTriples seven/CenteredMoments seven/ScaledMoments seven/IrrationalGeometry seven/EquilateralMatching seven/SevenEdgeBridge seven/AnchorRatios seven/SquareExtension seven/SquareDirections seven/SquareArms seven/SquareChart seven/TwoPattern seven/ReindexSquare seven/ScaledSquare seven/ThreePattern seven/QuadraticMasks seven/QuadraticShapes seven/RemainingAnchors seven/ScaledIrrational seven/ThreeReindex seven/TwoTripleBudget seven/CenteredTriangleCode seven/CenteredTripleBound seven/RhombusCode seven/RhombusGeometry seven/SevenMain eight/SevenCenteredTwelve eight/SevenAnchorTwelve seven/DiameterSeparation seven/SixRamsey seven/SixRamseyComplement seven/SevenIsolatedAnchors eight/SevenCircleOrTwelve seven/CircleMultiplicity eight/EightEndpointDeletions finite/ReplacementRows finite/SaturatedEven finite/NineTenReduction finite/NineCatalogueConclusion finite/TenCatalogueConclusion incidence/SecondDistanceCore finite/EvenDeletionTransfer > /tmp/w50-deletion-modules <<'PY'
-          import pathlib, sys
+          import pathlib, re, sys
           packet = pathlib.Path(sys.argv[1])
           modules = {p.rsplit("/", 1)[-1]: p for p in sys.argv[2:]}
           ordered = []
@@ -86,8 +86,9 @@ jobs:
               seen.add(name)
               path = modules[name]
               for line in (packet / (path + ".lean")).read_text().splitlines():
-                  if line.startswith("import "):
-                      for dep in line.split()[1:]:
+                  header = re.match(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([^/-]+)", line)
+                  if header:
+                      for dep in header.group(1).split():
                           if dep in modules:
                               visit(dep)
               ordered.append(path)
