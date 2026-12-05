@@ -364,3 +364,7 @@ The anchored shell equivalence, translation lemma and finite witness are staged 
 ## Generation 14: weighted divisor-overlap energy and two-block masks
 
 [Proof and exact construction](research/continuations/lts-w32-20261205t144708z/DIVISOR-OVERLAP.md): P² <= K M² sum R_i R_j floor(X/lcm(d_i,d_j)), with a split-prime second-moment refinement using tau factors and logarithmic weights. This bounds the actual palette from below under specified representation caps; no envelope is asserted attained. Eighteen two-block majority masks, 331695 mixed cross pairs, complete histogram independently recounted, all primitive. Rejected 436-declaration run archived and three diagnostics repaired; 438-declaration digest-bound candidate commit 13a5221ed814e156e9464eab310d80bb2c9af965, https://github.com/tharunekam/math-work/actions/runs/47532725350. 426 clean declarations remain authoritative. No full root proof.
+
+## Adaptive divisor-overlap row budgets and oriented masks (generation 15)
+
+[New proof](research/continuations/lts-w32-20261205t154820z/ADAPTIVE-OVERLAP.md) gives an actual-palette lower bound with divisor-specific weights, row sums, and code separation. [Exact results](research/continuations/lts-w32-20261205t154820z/orientation-masks-results.json) cover 24 complete spectra with 130560 ordered pairs and primitive norms. The opposite Gaussian orientations and unequal physical quotas do not improve the classical scale. Two standalone Lean algebra lemmas are uncompiled, with the 438-declaration repair still queued. The balanced root remains open.
