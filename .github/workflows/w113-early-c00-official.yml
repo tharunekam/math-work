@@ -9,6 +9,9 @@ permissions:
   actions: read
 jobs:
   prepare:
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     outputs:
@@ -31,6 +34,10 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w113/release/physical/C00/
+      - name: Register the single official producer for the authenticated source package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S evidence/research/math-fleet/workers/w113/release/final/early_c00_producer.py register
       - name: Verify every original source and allocate disjoint bounded lanes
         id: plan
         run: python3 -S evidence/research/math-fleet/workers/w113/release/final/early_c00_producer.py prepare
