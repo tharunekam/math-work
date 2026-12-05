@@ -1,0 +1,72 @@
+name: W50 compact 10099-word frequency foundation
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-compact-chunk-foundation.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ChunkFrequency.lean
+permissions:
+  contents: read
+jobs:
+  foundation:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-22.04, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    concurrency:
+      group: w50-compact-chunk-foundation-${{ matrix.runner }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 723a2999f2e6c41ad8ebe6eee3af1c518fab3fd6
+          path: fleet
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Compile and audit the two Init-only frequency modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p proof results
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | shasum -a 256 -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          packet=research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+          cp "fleet/$packet/ExtensionCensusCore.lean" "evidence/$packet/ChunkFrequency.lean" proof/
+          shasum -a 256 "fleet/$packet/ExtensionCensusCore.lean" "evidence/$packet/ChunkFrequency.lean" | tee results/source-hashes.txt
+          for repository in fleet evidence; do git -C "$repository" rev-parse HEAD; done | tee results/commits.txt
+          cd proof
+          export LEAN_PATH="$PWD"
+          lean --version | tee ../results/version.txt
+          echo 'lean -j1 -o ExtensionCensusCore.olean ExtensionCensusCore.lean'
+          lean -j1 -o ExtensionCensusCore.olean ExtensionCensusCore.lean 2>&1 | tee ../results/core.log
+          echo 'lean -j1 -o ChunkFrequency.olean ChunkFrequency.lean' | tee ../results/command.txt
+          lean -j1 -o ChunkFrequency.olean ChunkFrequency.lean 2>&1 | tee ../results/kernel.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('../results/kernel.log').read_text()
+          names = dict(re.findall(r"'Erdos132\.ChunkFrequency\.([^']+)' depends on axioms: \[([^\]]*)\]", log))
+          names.update(dict.fromkeys(re.findall(r"'Erdos132\.ChunkFrequency\.([^']+)' does not depend on any axioms", log), ''))
+          assert set(names) == {'lookup_correct','fast_correct','fast_rare_eq','three_sound'}, names
+          assert all(set(c.strip() for c in v.split(',') if c.strip()) <= {'propext','Quot.sound','Classical.choice'} for v in names.values()), names
+          assert 'sorryAx' not in log and "declaration uses 'sorry'" not in log
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compact-chunk-foundation-${{ matrix.runner }}
+          path: results/
