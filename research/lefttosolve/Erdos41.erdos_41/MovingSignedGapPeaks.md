@@ -27,7 +27,7 @@ $$
 At each rank $x\ge3$, the unordered triples from $a_0,\dots,a_x$ give
 $\binom{x+3}{3}\le3a_x+1$, hence $a_x\ge x^3/36$. In particular $a_{r/2}>H$. The row is finite and these bounds use only entries present in the indicated interval.
 
-Take a good $r$ and each pair $r/2\le i\le j<r$. With $s=a_i+a_j$, one has $s-H>a_j$ and $s\le a_{2r}$. Every consecutive gap meeting $(s-H,s]$ has index between $r/2$ and $2r-1$ and length at most $9B_r r^2$. If this interval contains $u$ row entries, its length is at most $(u+1)9B_r r^2$. Every such entry $a_\ell$ exceeds $a_j$. All integers $s-a_\ell$ belong to $[0,H)$. They are distinct across all triples and all chosen scales. Equality gives two equal ordinary three-sums, and the negative entry in the first triple exceeds its own two positive entries, so it equals the other negative entry. The sorted positive pairs then match. The positive index blocks for different $r$ are disjoint.
+Take a good $r$ and each pair $r/2\le i\le j<r$. With $s=a_i+a_j$, one has $s-H>a_j$ and $s\le a_{2r}$. Every consecutive gap contributing positive length to $(s-H,s]$ has index between $r/2$ and $2r-1$ and length at most $9B_r r^2$. If this interval contains $u$ row entries, its length is at most $(u+1)9B_r r^2$. Every such entry $a_\ell$ exceeds $a_j$. All integers $s-a_\ell$ belong to $[0,H)$. They are distinct across all triples and all chosen scales. Equality gives two equal ordinary three-sums, and the negative entry in the first triple exceeds its own two positive entries, so it equals the other negative entry. The sorted positive pairs then match. The positive index blocks for different $r$ are disjoint.
 
 There are at least $r^2/8$ pairs, each supplying at least $\max(0,H/(9B_r r^2)-1)$ integers. Thus a good scale uses at least $H/(72B_r)-r^2/8$ integers. The geometric sum of $r_j^2$ is below $H$ for $t\ge4$. Consequently
 
@@ -47,6 +47,18 @@ $$
 
 For the unconditional maximum bound, every $x$ considered is at least $m$, and summing its first $x$ translated gaps gives $a_x\le xG(m+x)^2\le4Gx^3$. Take $D=\max(1,4G)$. As $B_r\le G$, the harmonic bound gives $g\le144G$. The doubling product therefore implies $q\le C(1+G)\log(2+G)$, and for sufficiently large $q$ it forces $G\ge1$.
 
-Under the cubic cap take $D=27d^3$, since $a_x\le f(m+x)\le[d(m+x+1)]^3\le (3dx)^3$ for $x\ge m$. The product bound now gives $g\ge c_d q$ for sufficiently large $q$ depending only on $d$. At least $g/2$ good scales have $B_r\ge g/288$. Pick a maximizing index at each such scale. A given index is in at most three of the ranges $[r/2,2r)$, giving at least $g/6$ distinct original ranks with the asserted large gaps.
+Under the cubic cap take $D=27d^3$, since $a_x\le f(m+x)\le[d(m+x+1)]^3\le (3dx)^3$ for $x\ge m$. The product bound now gives $g\ge c_d q$ for sufficiently large $q$ depending only on $d$. At least $g/2$ good scales have $B_r\ge g/288$. Pick a maximizing index at each such scale. A given index is in at most two of the half-open ranges $[r/2,2r)$, giving at least $g/4$ distinct original ranks with the asserted large gaps.
+
+## Limit laws at the growing extreme-gap scale
+
+For each moving window, place mass $1/q$ at $B_r/q$ for each of its good scales and let $\\nu_q$ be the resulting finite measure on $[0,\\infty]$. The positive mass of these measures under a fixed cubic cap is uniform for all sufficiently large $q$. The exact reciprocal identity is
+
+$
+ \\int z^{-1}\\,d\\nu_q(z)=\\sum_{r\\text{ good}}B_r^{-1}\\le144 .
+$
+
+Use $1/0=+\\infty$ and $1/(+\\infty)=0$. For every weak limit $\\nu$ as $q\\to\\infty$, lower semicontinuity gives $\\int z^{-1}d\\nu\\le144$ and $\\nu(\\{0\\})=0$. In particular, if $F(s)=\\nu([0,s])$, integration in the order $z$ then $s$ yields $\\int_0^1 F(s)\\,ds/s^2\\le144$, and $F(s)=o(s)$ as $s\\downarrow0$. The latter follows from $F(s)/s\\le\\int_{(0,s]}z^{-1}d\\nu(z)$ and continuity of the integral on decreasing sets. At finite width the uniform estimate is $\\nu_q([0,s])\\le144s$. No limit interchange is needed for this finite estimate. These statements concern block maxima at the growing normalization $q$ times the squared rank. Mass may remain at infinity in this compactification.
+
+MovingSignedReciprocal.lean gives the integer reciprocal-budget formulation with an arbitrary common rounding parameter. MovingSignedDistinctPeaks.lean implements distinct representative ranks by selecting one parity of dyadic scale indices. Kernel replay for these two modules is tracked separately.
 
 This proof is recorded in mathematical prose. The independently kernel-checked weighted sliding-window inequalities and moving first-moment results are in SlidingLocationMass.lean and UniformMovingRankTail.lean. The extreme-gap bound leaves the cubic existence question open.
