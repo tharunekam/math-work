@@ -1,0 +1,65 @@
+name: W48 characteristic-independent Bose root
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-bose-universal-root.yml
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseFourPointUniversalRoot.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseFourPointLinearRoots.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseFourPointIdentity.lean
+permissions:
+  contents: write
+concurrency:
+  group: w48-bose-universal-root
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install exact upstream Lean
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee /tmp/lean-version
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' /tmp/lean-version
+      - name: Check both exact universal identities and all linear-root certificates
+        working-directory: research/lefttosolve/Erdos41.erdos_41
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python verify_bose_universal_root.py
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, subprocess, time
+          root=Path.cwd(); sources=root/'finite-packing'
+          receipt={'source_commit':os.environ['GITHUB_SHA'],'lean_version':Path('/tmp/lean-version').read_text().strip(),'modules':[]}
+          for m in ('BoseFourPointIdentity','BoseFourPointUniversalRoot','BoseFourPointLinearRoots'):
+              cmd=['lean','-j1','-DElab.async=false','-o',m+'.olean',m+'.lean']
+              started=time.monotonic()
+              proc=subprocess.run(cmd,cwd=sources,env=dict(os.environ,LEAN_PATH='.'),text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              print(proc.stdout,flush=True)
+              if proc.returncode or any(x in proc.stdout for x in ('warning:','error:','sorryAx')) or 'does not depend on any axioms' not in proc.stdout:
+                  raise SystemExit(proc.returncode or 1)
+              path=sources/(m+'.olean')
+              if path.stat().st_size==0:raise SystemExit('empty kernel output')
+              receipt['modules'].append({'module':m,'source_sha256':hashlib.sha256((sources/(m+'.lean')).read_bytes()).hexdigest(),'seconds':round(time.monotonic()-started,3),'command':cmd,'exit_status':proc.returncode,'stdout':proc.stdout,'olean_bytes':path.stat().st_size})
+          (root/'receipts/bose-universal-root-hosted.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          PY
+          git config user.name 'math-fleet w48'
+          git config user.email 'math-fleet-w48@users.noreply.github.com'
+          git add receipts/bose-universal-root-hosted.json
+          git commit -m 'Erdos41: certify universal integer root and all six reductions [root sorry: 1]'
+          for attempt in 1 2 3 4 5 6; do
+            git pull --rebase origin research/math-fleet/w48
+            if git push origin HEAD:research/math-fleet/w48; then exit 0; fi
+            sleep 4
+          done
+          exit 1
