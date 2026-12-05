@@ -5,7 +5,8 @@ namespace W101MoreSquares
 open OblongCertificate OMA.S_mo_314229
 
 private theorem tiles_of_data (A : Finset ℕ) (row : ℕ → Entry 0)
-    (subset : A ⊆ Finset.range 52) (hb : Bounds 51 A (fun _ => 62) row)
+    (subset : A ⊆ Finset.range 52) (single : ∀ k : Fin 52, (row k).group = 0)
+    (hb : Bounds 51 A (fun _ => 62) row)
     (hs : Separated 51 A row) (ha : (∑ k ∈ A, k * (k+1)) = 126 * 126) : Tiles A := by
   have small {k : ℕ} (hk : k ∈ A) : k < 52 := Finset.mem_range.mp (subset hk)
   apply Oblongs314229.tiles_of_packing (s := 126) (by decide) A
@@ -14,7 +15,7 @@ private theorem tiles_of_data (A : Finset ℕ) (row : ℕ → Entry 0)
     exact hb ⟨k, small hk⟩ hk
   · intro k hk l hl hne
     exact hs ⟨k, small hk⟩ ⟨l, small hl⟩ hk hl
-      (fun h => hne (congrArg Fin.val h)) (Subsingleton.elim _ _)
+      (fun h => hne (congrArg Fin.val h)) ((single ⟨k, small hk⟩).trans (single ⟨l, small hl⟩).symm)
   · exact ha
 
 namespace Inventory48583030db0bf
@@ -50,6 +51,7 @@ set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
 theorem tiles : Tiles labels := by
   apply tiles_of_data labels row
+  · decide
   · decide
   · unfold Bounds
     decide
@@ -94,6 +96,7 @@ set_option maxHeartbeats 8000000 in
 theorem tiles : Tiles labels := by
   apply tiles_of_data labels row
   · decide
+  · decide
   · unfold Bounds
     decide
   · unfold Separated
@@ -137,6 +140,7 @@ set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
 theorem tiles : Tiles labels := by
   apply tiles_of_data labels row
+  · decide
   · decide
   · unfold Bounds
     decide
@@ -185,6 +189,7 @@ set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
 theorem tiles : Tiles labels := by
   apply tiles_of_data labels row
+  · decide
   · decide
   · unfold Bounds
     decide
