@@ -69,10 +69,10 @@ jobs:
           leanbin=$(elan which lean)
           cd "$stage"
           result=0
-          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueMoments ResidueEnergy IntervalPacking Multiscale HistogramVariance CompatibleShifts DigitProjections SumsetCircuits IntegerHistogram DepthFourteen DepthFourteenUpstream IntegerAntialignment ShellBinPacking CollisionResidual CollisionProjection PrefixTransplant StructuralUpstream RootedDeadline DepthFourteenExtensions; do
+          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueMoments ResidueEnergy IntervalPacking Multiscale HistogramVariance CompatibleShifts DigitProjections SumsetCircuits IntegerHistogram OddCycleEnergy DepthFourteen DepthFourteenUpstream IntegerAntialignment ShellBinPacking CollisionResidual CollisionProjection CollisionResidualKernel CollisionCodeKernel PrefixTransplant GraftedCounterexamples FrontierBitset RootedFrontier DepthNineteen StructuralUpstream RootedDeadline DepthFourteenExtensions; do
             echo "Compiling $module"
             sha256sum "$module.lean"
-            "$leanbin" -o "$module.olean" "$module.lean" || result=1
+            "$leanbin" -Dexponentiation.threshold=32768 -o "$module.olean" "$module.lean" || result=1
           done
           test "$result" -eq 0
           echo 'import CubicObstruction' > Audit.lean
@@ -98,6 +98,14 @@ jobs:
           echo 'import CollisionProjection' >> Audit.lean
           echo 'import RootedDeadline' >> Audit.lean
           echo 'import DepthFourteenExtensions' >> Audit.lean
+          echo 'import OddCycleEnergy' >> Audit.lean
+          echo 'import CollisionCodeKernel' >> Audit.lean
+          echo 'import GraftedCounterexamples' >> Audit.lean
+          echo 'import DepthNineteen' >> Audit.lean
+          echo '#print axioms Erdos41.CollisionResidualKernel.collision_distance' >> Audit.lean
+          echo '#print axioms Erdos41.IntegerHistogram.odd_cycle_energy' >> Audit.lean
+          echo '#print axioms Erdos41.PrefixTransplant.counterexample_iff_prescribed' >> Audit.lean
+          echo '#print axioms Erdos41.DepthNineteen.no_unit_extension' >> Audit.lean
           echo '#print axioms Erdos41.PrefixSearch.root_iff_prescribed_prefix' >> Audit.lean
           echo '#print axioms Erdos41.DepthFourteen.smaller_extension_collision' >> Audit.lean
           echo '#print axioms Erdos41.IntegerHistogram.antialignment_defect' >> Audit.lean
