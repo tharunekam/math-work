@@ -1,6 +1,6 @@
 {
   "problem": "oeis-a323748.R1.H3",
-  "status": "AWAITING_PINNED_CHECK",
+  "status": "READY_FOR_PUBLISH",
   "submission": {
     "upstream": "lefttosolve2/open-math-agents",
     "base_branch": "main",
@@ -39,7 +39,9 @@
     "verified_local_sha256": "9d1464a4e34df7e56cf20a984a0e0454d5a85981addd3a4627e41394965c4c32",
     "native_verification_command": "git bundle verify w164-clean-submission.bundle",
     "native_verification_exit": 0,
-    "repository_path": "research/math-fleet/workers/w164/publisher/clean-submission-bundle.json"
+    "repository_path": "research/math-fleet/workers/w164/publisher/clean-submission-bundle.json",
+    "archive_url": "https://github.com/tharunekam/math-work/blob/94a4308b803db358a5b8ab478964efb074c57040/research/math-fleet/workers/w164/publisher/clean-submission-bundle.json",
+    "fresh_repository_replay": "passed: reproduced the original clean commit, exact SHA-256 and sole path addition"
   },
   "verification": {
     "independent": {
@@ -62,13 +64,24 @@
       "workflow_head": "cb04388b50c695a9e75cdc34ebacb96245f45770",
       "command": "bash tools/check.sh proofs/oeis-a323748.R1.H3.lean ../results/verdict.json",
       "receipt_path": "research/math-fleet/workers/w164/receipts/47511689155-1/verdict.json",
-      "status_at_assembly": "queued"
+      "status_at_assembly": "queued",
+      "status": "accepted",
+      "exit_status": 0,
+      "tested_commit": "9de4d49f36948191a83064ccc062b3562cd52837",
+      "artifact_id": 15930871189,
+      "artifact_digest": "sha256:e8eda206b5d85f5c787616fdb5ba921e1100b84b3ce005c2211e37caa7bb1b9a",
+      "original_verdict_url": "https://github.com/tharunekam/math-work/blob/c611c762099a60fcd7677ad7bab1e8e7cc464d88/research/math-fleet/workers/w164/receipts/47511689155-1-signed-artifact.json",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "axiom_audit": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
     }
   },
   "publication": {
     "gate": "Require a canonical accepted verdict for this source and recheck the exact proof path, both queues, upstream/fork PRs, active site workers, and fleet claims immediately before posting. If another exact proof has priority, yield and record the existing submission. After any 502 or timeout, look for the existing PR by head and target path before retrying.",
     "pr_title": "[batch] Prove the perfect-power classification for oeis-a323748.R1.H3",
-    "pr_body": "Proves step `oeis-a323748.R1.H3` for every natural exponent `m ≥ 3`. The proof classifies the unscaled and triple-scaled powers of `x² + x + 1` by reducing the exponent to an odd prime or four. The cubic descent follows Tzanakis. The prime-exponent and cubic formalizations reuse @laurilehtinen’s work in #157864 and #157886. The scaled fourth-power argument follows Zhu Huilin’s 2008 factorization.\n\nThe submission adds only `proofs/oeis-a323748.R1.H3.lean`. The pinned Lean 4.33.1 checker invokes `bash tools/check.sh proofs/oeis-a323748.R1.H3.lean ../results/verdict.json`. [Checker run](https://github.com/tharunekam/math-work/actions/runs/47511689155) · [Archived verdict](https://github.com/tharunekam/math-work/blob/research/math-fleet/w164/research/math-fleet/workers/w164/receipts/47511689155-1/verdict.json).",
-    "fork_observation": "At staging the target branch was absent. Fork branch creation returned HTTP 422 despite the base commit being accessible. Native git push had no interactive credentials. A connector blob write timed out and immediate fork blob readback returned 404."
+    "pr_body": "Proves step `oeis-a323748.R1.H3` for every natural exponent `m ≥ 3`. The proof classifies the unscaled and triple-scaled powers of `x² + x + 1` by reducing the exponent to an odd prime or four. The cubic descent follows Tzanakis. The prime-exponent and cubic formalizations reuse @laurilehtinen’s work in #157864 and #157886. The scaled fourth-power argument follows Zhu Huilin’s 2008 factorization.\n\nThe pinned Lean 4.33.1 verifier accepted `OMA.solution` at its registered signature, with `propext`, `Classical.choice`, and `Quot.sound` as its only axioms. `bash tools/check.sh proofs/oeis-a323748.R1.H3.lean ../results/verdict.json` exited 0 with clean stdout. The submission adds only the registered proof file. [Official checker run](https://github.com/tharunekam/math-work/actions/runs/47511689155/job/145648187896) · [Original checker receipt and exact artifact](https://github.com/tharunekam/math-work/blob/c611c762099a60fcd7677ad7bab1e8e7cc464d88/research/math-fleet/workers/w164/receipts/47511689155-1-signed-artifact.json).",
+    "fork_observation": "At staging the target branch was absent. Fork branch creation returned HTTP 422 despite the base commit being accessible. Native git push had no interactive credentials. A connector blob write timed out and immediate fork blob readback returned 404.",
+    "state": "Canonical checker accepted. Awaiting the CLI publisher or isolated fork staging, followed by the final priority check before opening the PR.",
+    "prepared_fork_staging_branch": "ci/w164-stage-clean-a323748",
+    "prepared_fork_staging_workflow": "https://github.com/tharunekam/math-work/blob/5973a2a872b2368d890e24d1c545db2e1f8b10f7/research/math-fleet/workers/w164/publisher/stage-clean-fork.yml"
   }
 }
