@@ -4,7 +4,15 @@
 one `sorry`. This packet is research infrastructure and a restricted graph
 theorem, not an official problem submission.
 
-## Current 37-module pinned run
+## Current 39-module pinned run
+
+Source `6c4057e2bdff4495e21621f799c329a272404f10` passed the pinned Lean 4.33.1 suite. All 39 source modules compiled, all 39 signature and axiom guards passed, and the 176 declarations used only the standard axioms allowed by the checker. All 91 recorded commands exited zero. The archive contains the input sources, command lines, compiler output and a manifest covering 268 entries. Mathlib was pinned to `0df444a360eaa60ab8c11dca51a86af692955474` and Formal Conjectures to `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
+
+For every finite four-cycle-free graph, the verified packing theorem gives pairwise vertex-disjoint pentagons and an induced pentagon-free remainder R. If a bounds the graph's independence number, then |V| = 5k + |R| and |R| ≤ a(⌊√(2a−1)⌋+2), where k is the number of packed pentagons. Both packing declarations and five deletion or extension declarations are included. The unrestricted fixed-exponent bound still requires control of k.
+
+The original archive and receipt were committed at `ae7f25c473828b527bb235c673f10f6b5f5733fa`. Receipt SHA-256 is `3ab7b0ac17abd66057aa735067b6e55a69c537682e5c68ed2e90a512ab4da25e` and archive SHA-256 is `1db8e7ee90853a147ef4213ce8d8cbfb7e24b77eeb757b273a2e1f17fac888b6`. [Checker run](https://github.com/tharunekam/math-work/actions/runs/47485241573) · [Receipt](https://github.com/tharunekam/math-work/blob/ae7f25c473828b527bb235c673f10f6b5f5733fa/research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/verification/attempt-24/receipt.json)
+
+## Historical 37-module pinned run
 
 Source `f17d19035a0fc6f2aa3b891df18136b3aafc7051` passed all 37 module compilations and 37 independent guards. All 169 requested axiom reports were present, using only propext, Classical.choice and Quot.sound. Every recorded command exited zero. Module compiler output and stderr were empty. The guards had no warnings. The verified run used Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
 
