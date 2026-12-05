@@ -43,7 +43,7 @@ private theorem linear_factor (a b : ℤ) (p : ℕ) (hp : Odd p) :
   let w : GaussianInt := ⟨-e * b, b⟩
   let d : ℤ := a + e * b
   have hzw : (⟨a, b⟩ : GaussianInt) = w + (d : GaussianInt) := by
-    ext <;> simp [w, d] <;> ring
+    ext <;> simp [w, d]
   obtain ⟨v, hv⟩ := pow_offset w (d : GaussianInt) p
   rw [← hzw] at hv
   have hzero : (w ^ p).re + (w ^ p).im = 0 := by
@@ -57,7 +57,7 @@ private theorem linear_factor (a b : ℤ) (p : ℕ) (hp : Odd p) :
         conv_lhs => rw [hk, pow_add, pow_mul, h4, pow_one]
       rw [hpow, ← Int.cast_pow]
       simp only [Zsqrtd.re_mul, Zsqrtd.im_mul, Zsqrtd.re_intCast, Zsqrtd.im_intCast]
-      simp [w, he] <;> ring
+      simp [w, he]
     · have he : e = -1 := by simp [e, h]
       have h4 : w ^ 4 = ((-4 * b ^ 4 : ℤ) : GaussianInt) := by
         ext <;> norm_num [w, he, pow_succ] <;> ring
@@ -66,7 +66,7 @@ private theorem linear_factor (a b : ℤ) (p : ℕ) (hp : Odd p) :
         conv_lhs => rw [hk, pow_add, pow_mul, h4]
       rw [hpow, ← Int.cast_pow]
       simp only [Zsqrtd.re_mul, Zsqrtd.im_mul, Zsqrtd.re_intCast, Zsqrtd.im_intCast]
-      norm_num [w, he, pow_succ] <;> ring
+      norm_num [w, he, pow_succ]; ring
   refine ⟨v.re + v.im, ?_⟩
   rw [hv]
   simp only [Zsqrtd.re_add, Zsqrtd.im_add, Zsqrtd.re_mul, Zsqrtd.im_mul,
@@ -81,7 +81,7 @@ private theorem unit_linear_factor (a b : ℤ) (p : ℕ) (hp : Odd p)
   have hd := linear_factor a b p hp
   rw [hF] at hd
   have hu := isUnit_iff_dvd_one.mpr hd
-  exact Int.isUnit_iff.mp hu
+  exact Int.isUnit_eq_one_or hu
 
 private theorem sum_mod_four (z : GaussianInt) (h : Even z.im) (p : ℕ) :
     ∃ k : ℤ, (z ^ p).re + (z ^ p).im = (z.re + z.im) ^ p + 4 * k := by
@@ -119,21 +119,23 @@ private theorem swap_coords (z : GaussianInt) (p : ℕ) (hp : Odd p) :
       (w ^ p).re = (z ^ p).im ∧ (w ^ p).im = (z ^ p).re := by
   let I : GaussianInt := ⟨0, 1⟩
   have hi : I ^ 4 = 1 := by norm_num [I, pow_succ, Zsqrtd.ext_iff]
-  have hi' : (-I) ^ 4 = 1 := by simpa using hi
+  have hi' : (-I) ^ 4 = 1 := by norm_num [I, pow_succ, Zsqrtd.ext_iff]
+  have exchange (q : GaussianInt) : (I * star q).re = q.im ∧ (I * star q).im = q.re := by
+    simp [I]
   obtain ⟨m, hm⟩ := hp
   by_cases h : p % 4 = 1
   · have hk : p = 4 * (p / 4) + 1 := by omega
     have hpI : I ^ p = I := by conv_lhs => rw [hk, pow_add, pow_mul, hi, one_pow, one_mul, pow_one]
     refine ⟨I * star z, Or.inl (by simp [I]), ?_⟩
     rw [mul_pow, hpI, ← star_pow]
-    simp [I]
+    exact exchange (z ^ p)
   · have hk : p = 4 * (p / 4) + 3 := by omega
     have hpI : (-I) ^ p = I := by
       rw [hk, pow_add, pow_mul, hi', one_pow, one_mul]
       norm_num [I, pow_succ, Zsqrtd.ext_iff]
     refine ⟨(-I) * star z, Or.inr (by simp [I]), ?_⟩
     rw [mul_pow, hpI, ← star_pow]
-    simp [I]
+    exact exchange (z ^ p)
 
 /-- Normalize a Gaussian power representing x+i, allowing the signed exchange of its coordinates. -/
 theorem normalize_extracted {x p : ℕ} (hp : Odd p) (z : GaussianInt) (u : GaussianIntˣ)
