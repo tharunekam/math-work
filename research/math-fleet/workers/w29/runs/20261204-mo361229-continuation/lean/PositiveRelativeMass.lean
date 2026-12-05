@@ -25,7 +25,10 @@ theorem mass_one_integer_open_of_dimension_one (A : Type) [CommRing A] [IsDomain
   rw [normalizedMass_congr e 1]
   have h := NumberFieldClosedPointMass.principal_open_mass_order_one K (z : RingOfIntegers K)
     (Int.cast_ne_zero.mpr hz)
-  simpa only [normalizedMass, Nat.cast_one, add_comm (1 : ℝ)] using h
+  apply h.congr
+  intro t
+  unfold normalizedMass
+  simp only [Nat.cast_one, add_comm (1 : ℝ)]
 
 /-- Only the positive-relative-dimensional arithmetic domain estimate remains
 in the characteristic-zero case of the registered problem. -/

@@ -6535,10 +6535,12 @@ theorem exists_negligible_integer_open_of_dimension_gap (A : Type) [CommRing A]
     have hpB : ((p : ℤ) : B) = 0 := by simpa only [Int.cast_natCast] using CharP.cast_eq_zero B p
     letI : IsEmpty (MaximalSpectrum T) := ⟨fun r => (u r).2
       ((congrArg (fun b : B => b ∈ (u r).1.asIdeal) hpB).mpr (u r).1.asIdeal.zero_mem)⟩
-    letI : Fintype (MaximalSpectrum T) := Fintype.ofIsEmpty _
     refine ⟨(p : ℤ), hp0, ?_, ?_⟩
     · change ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight T D t)
-      exact Filter.Eventually.of_forall (fun _ => Summable.of_finite)
+      refine Filter.Eventually.of_forall fun t => ?_
+      have hzero : pointWeight T D t = fun _ => 0 := funext fun x => isEmptyElim x
+      rw [hzero]
+      exact summable_zero
     · have hmass : normalizedMass T D = fun _ => (0 : ℝ) := by
         funext t
         unfold normalizedMass
@@ -6881,7 +6883,10 @@ theorem mass_one_integer_open_of_dimension_one (A : Type) [CommRing A] [IsDomain
   rw [normalizedMass_congr e 1]
   have h := NumberFieldClosedPointMass.principal_open_mass_order_one K (z : RingOfIntegers K)
     (Int.cast_ne_zero.mpr hz)
-  simpa only [normalizedMass, Nat.cast_one, add_comm (1 : ℝ)] using h
+  apply h.congr
+  intro t
+  unfold normalizedMass
+  simp only [Nat.cast_one, add_comm (1 : ℝ)]
 
 /-- Only the positive-relative-dimensional arithmetic domain estimate remains
 in the characteristic-zero case of the registered problem. -/
@@ -7039,7 +7044,13 @@ noncomputable def twoPrincipalOpenEquiv (A : Type) [CommRing A] (x y : A) :
 
 noncomputable def principalIntegerOpenEquiv (A : Type) [CommRing A] (x : A) (w : ℤ) :
     Localization.Away (x * (w : A)) ≃+* Localization.Away (w : Localization.Away x) := by
-  simpa only [map_intCast] using twoPrincipalOpenEquiv A x (w : A)
+  let B := Localization.Away x
+  let C := Localization.Away (w : B)
+  letI : IsLocalization.Away (algebraMap A B (w : A)) C := by
+    rw [map_intCast]
+    infer_instance
+  letI : IsLocalization.Away (x * (w : A)) C := IsLocalization.Away.mul' B C x (w : A)
+  exact (IsLocalization.algEquiv (Submonoid.powers (x * (w : A))) _ C).toRingEquiv
 
 /-- It suffices to have one order-one integer open for domains with uniform
 closed stalk dimension. A private open of each selected component has this
@@ -7123,7 +7134,10 @@ theorem charZero_domain_transfer_of_uniform_domain_integer_open_mass
     let e₂ := principalIntegerOpenEquiv B (a' * x') k
     refine ⟨algebraMap B C (x' * (k : B)), ?_⟩
     rw [normalizedMass_congr (e₁.symm.trans e₂) _]
-    simpa only [map_mul] using hk
+    have hval : Ideal.Quotient.mk Q.1 (a * x) = a' * x' := map_mul _ _ _
+    exact (congrArg (fun b : B => Tendsto
+      (normalizedMass (Localization.Away (k : Localization.Away b)) (d + 1))
+      (𝓝[>] (0 : ℝ)) (𝓝 1)) hval).mp hk
 
 /-- Relative dimension zero uses the Dedekind pole. Only domains of
 positive relative dimension with uniform closed stalks need analytic input. -/
