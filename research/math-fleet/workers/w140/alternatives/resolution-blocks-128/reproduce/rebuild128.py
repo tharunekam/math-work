@@ -57,9 +57,15 @@ def main():
             raise ValueError("expected geometric certificate header")
         target=d/"solution.lean"
         target.write_text(text.replace("namespace W93Sem\n",EXPLANATION+"namespace W93Sem\n"))
+        run(here/"base_offsets.py",target,d/"frames.lean")
+        target=d/"fast.lean"
+        run(here/"modular.py",d/"frames.lean",target)
+        if hashlib.sha256(target.read_bytes()).hexdigest() != "8fc4aca775583640bf84be134e0642955fd630fe38fe60cbb35ef90ae1337f4d":
+            raise ValueError("final source differs from the verified modular-index candidate")
         receipt=d/"direct.json"
         with receipt.open("wb") as dst:
-            run(blocks/"verify_pure_blocks.py",target,cnf,trace,args.lrat_check.resolve(),magnitude/"read_gap.py",stdout=dst)
+            run(here/"verify_fast.py",target,cnf,trace,args.lrat_check.resolve(),magnitude/"read_gap.py",
+                "--pool",pool,"--exact",exact,"--blocks",blocks,stdout=dst)
         result=json.loads(receipt.read_text())
         if not (result["all_local_replays_checked"] and result["checker_exit"]==0
                 and result["final_empty"] and result["max_block_rows"]==128):
