@@ -30,12 +30,12 @@ def module(name):
     prefix = "OMAReductions.R_"
     if not name.startswith(prefix):
         if name.startswith("FormalConjectures."):
-            command(["lake", "build", name], "build-" + name + ".log")
+            command(["lake", "build", name.replace("«", "").replace("»", "")], "build-" + name + ".log")
         return
     source = search[name[len(prefix):]]
     contents = source.read_bytes()
     inputs.append((hashlib.sha256(contents).hexdigest(), source.name))
-    for dep in re.findall(r"^import\s+([.\w]+)", contents.decode(), re.M):
+    for dep in re.findall(r"^import[ \t]+(\S+)", contents.decode(), re.M):
         module(dep)
     rel = Path(*name.split("."))
     dest = (formal / rel).with_suffix(".lean")
