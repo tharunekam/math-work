@@ -1,6 +1,6 @@
 # How many extra marks the finite construction needs at growing horizons
 
-The coefficient-one horizon-ten [certificate](finite/D1-H10.md) starts with 34 fixed extra marks and then uses integer representatives of an affine image of a cyclic Ruzsa Sidon set. If one tries to extend the same method to unbounded horizons, the number of extra marks must grow. The following bound permits arbitrary choices of lifts, rotation, multiplication by a unit, and deletion of residues.
+The coefficient-one horizon-ten [certificate](finite/D1-H10.md) starts with 34 fixed extra marks and then uses integer representatives of an affine image of a cyclic Ruzsa Sidon set. When the prime grows and the horizon reaches the rank specified below, the number of extra marks must grow. This includes primes comparable with the final rank. The following bound permits arbitrary choices of lifts, rotation, multiplication by a unit, and deletion of residues.
 
 Let $p$ be an odd prime, $M=p(p-1)$ and $g$ a primitive root modulo $p$. In the Chinese remainder identification of $\mathbb Z/M$ with $\mathbb Z/(p-1)\times\mathbb Z/p$, the modular ruler is the set of pairs $(i,g^i)$ for $0\le i<p-1$. Let $S$ be any affine image of this set with invertible slope. If $0\le x<M$ and $E$ marks in $[0,x]$ lie outside the chosen residue classes, any proposed increasing natural tuple has at most
 $$
@@ -32,4 +32,4 @@ $$
 $$
 external marks by this cutoff. The lower bound has order $p/\log p$ for fixed $D$. In the finite construction the prime was $1{,}039$. The estimate is asymptotic and gives no obstruction at that specific prime.
 
-The corresponding continuous-profile calculation is sharper in its leading constant. If a sequence of such tuples has at least $c\sqrt{x/\log x}$ marks at $x=\lfloor c^2p^2/(8\log p)\rfloor$ for fixed $c>0$, then the number of external marks there is at least $(c^2/8-o(1))p/\log p$. This follows by inserting that value of $x$ in the interval estimate. An unbounded-horizon construction can still choose a growing family of extra marks; their mutual and mixed differences need to be controlled.
+The corresponding continuous-profile calculation is sharper in its leading constant. If a sequence of such tuples has at least $c\sqrt{x/\log x}$ marks at $x=\lfloor c^2p^2/(8\log p)\rfloor$ for fixed $c>0$, then the number of external marks there is at least $(c^2/8-o(1))p/\log p$. This follows by inserting that value of $x$ in the interval estimate. The estimate applies when the indicated cutoff is tested. In this range, a construction using a growing family of extra marks must control their mutual and mixed differences.
