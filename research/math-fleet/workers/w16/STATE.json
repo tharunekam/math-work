@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-05T22:44:26Z",
+  "updated_at": "2026-12-05T23:02:18Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -1895,5 +1895,151 @@
     "archive_format": "Original deterministic proof-and-stdout ZIP embedded in native workflow output, also carried in the original Actions artifact.",
     "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/windows-modular-width-partial-run-47577249302-job-145853305691.zip",
     "classification": "11 accepted modules and 38 verified audits. The positive-moment, dyadic graph, and analytic joint suite did not pass in full. The exact initial compiler errors are preserved in the archive; canonical limit remains open."
+  },
+  "native_cell_partial_145853305733": {
+    "run": 47577249302,
+    "job": 145853305733,
+    "suite": "cell",
+    "commit": "5c45da2e517a1ef34e933a94aacbe9851d196aec",
+    "git_blob": "43fa13ef6013157927e543ac24ff70498e04d3d7",
+    "sha256": "82e035cf68feea314f5b4ae24c856ce51c3610f0df6687a2890d4e3de8a95e8a",
+    "bytes": 23481,
+    "receipt_sha256": "70dfe3538972ef9d1eb6270b2637e39c6f2c7ada73f84d976817148ba9304400",
+    "modules": 35,
+    "verified_axiom_audits": 67,
+    "accepted_modules": [
+      "RamseyCriticalRows",
+      "BinaryFibers",
+      "RamseyCubeWalk",
+      "RamseyTripleEnergy",
+      "RamseyCycleGap",
+      "BinaryGraphCaps",
+      "BinaryBent",
+      "BinaryTripleException",
+      "RamseySwitchRigidity",
+      "RamseySwitchGraph",
+      "RamseySwitchKernel",
+      "RamseyCubeFamily",
+      "RamseyCriticalDensity",
+      "Support",
+      "RamseyCriticalNative",
+      "RamseySpliceTools",
+      "RamseyPivotSplice",
+      "RamseyPivotThreshold",
+      "RamseyNativeThreshold",
+      "RamseyCellDensity",
+      "RamseyGridBinomial",
+      "ErdosFirstMomentExternal"
+    ],
+    "failed": [
+      {
+        "name": "RamseyCellExponent",
+        "diagnostics": [
+          "maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information",
+          "exponent 1765 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold",
+          "exponent 1722 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold",
+          "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+        ]
+      },
+      {
+        "name": "RamseyGridRules",
+        "diagnostics": [
+          "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  g (p i) (p i')\nin the target expression\n  f (g (e (i, j)).1 (e (i', j')).1) (h (e (i, j)).2 (e (i', j')).2) = c\n\ncase neg\nU : Type u_1\nV : Type u_2\nI : Type u_3\nJ : Type u_4\ninst✝¹ : DecidableEq U\ninst✝ : DecidableEq V\ng : Color U\nh : Color V\nf : Bool → Bool → Bool\nc : Bool\ndiag : f c c = c\np : I ↪ U\nq : J ↪ V\ngp : mono g c ⇑p\nhq : mono h c ⇑q\ne : I × J ↪ U × V := { toFun := fun z => (p z.1, q z.2), inj' := ⋯ }\ni : I\nj : J\ni' : I\nj' : J\ndistinct : (i, j) ≠ (i', j')\nfirst : ¬i = i'\nsecond : ¬j = j'\n⊢ f (g (e (i, j)).1 (e (i', j')).1) (h (e (i, j)).2 (e (i', j')).2) = c\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  function expected\n    g (e (i, j)).1",
+          "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  g (p i) (p i')\nin the target expression\n  f (g (e (i, j)).1 (e (i', j')).1) (h (e (i, j)).2 (e (i', j')).2) = d\n\ncase neg\nU : Type u_1\nV : Type u_2\nI : Type u_3\nJ : Type u_4\ninst✝¹ : DecidableEq U\ninst✝ : DecidableEq V\ng : Color U\nh : Color V\nf : Bool → Bool → Bool\nc d : Bool\nconstant : ∀ (e : Bool), f c e = d\np : I ↪ U\nq : I × J ↪ V\ngp : mono g c ⇑p\nhq : ∀ (i : I), mono h d fun j => q (i, j)\ne : I × J ↪ U × V := { toFun := fun z => (p z.1, q z), inj' := ⋯ }\ni : I\nj : J\ni' : I\nj' : J\ndifferent : (i, j) ≠ (i', j')\nfirst : ¬i = i'\n⊢ f (g (e (i, j)).1 (e (i', j')).1) (h (e (i, j)).2 (e (i', j')).2) = d\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  function expected\n    g (e (i, j)).1",
+          "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  h (p i) (p i')\nin the target expression\n  f (g (e (i, j)).1 (e (i', j')).1) (h (e (i, j)).2 (e (i', j')).2) = d\n\ncase neg\nU : Type u_1\nV : Type u_2\nI : Type u_3\nJ : Type u_4\ninst✝¹ : DecidableEq U\ninst✝ : DecidableEq V\ng : Color U\nh : Color V\nf : Bool → Bool → Bool\nc d : Bool\nconstant : ∀ (e : Bool), f e c = d\np : I ↪ V\nq : I × J ↪ U\nhp : mono h c ⇑p\ngq : ∀ (i : I), mono g d fun j => q (i, j)\ne : I × J ↪ U × V := { toFun := fun z => (q z, p z.1), inj' := ⋯ }\ni : I\nj : J\ni' : I\nj' : J\ndifferent : (i, j) ≠ (i', j')\nfirst : ¬i = i'\n⊢ f (g (e (i, j)).1 (e (i', j')).1) (h (e (i, j)).2 (e (i', j')).2) = d\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  function expected\n    g (e (i, j)).1"
+        ]
+      },
+      {
+        "name": "RamseyGridPacking",
+        "diagnostics": [
+          "Application type mismatch: The argument\n  Fin.elim0\nhas type\n  Fin 0 → ?m.46\nbut is expected to have type\n  ∀ (i : Fin 0), i.elim0 ⊆ U ∧ G.IsNClique r i.elim0\nin the application\n  And.intro Fin.elim0"
+        ]
+      },
+      {
+        "name": "ErdosGridRulesNative",
+        "blocked": [
+          "RamseyGridRules",
+          "RamseyGridPacking"
+        ]
+      },
+      {
+        "name": "RamseyCellGraph",
+        "blocked": [
+          "ErdosGridRulesNative"
+        ]
+      },
+      {
+        "name": "RamseyCellBooks",
+        "blocked": [
+          "RamseyCellGraph"
+        ]
+      },
+      {
+        "name": "RamseyCellGrid",
+        "blocked": [
+          "RamseyCellBooks"
+        ]
+      },
+      {
+        "name": "RamseyCellSufficient",
+        "blocked": [
+          "RamseyCellGrid"
+        ]
+      },
+      {
+        "name": "RamseyCellFortyTwo",
+        "blocked": [
+          "RamseyCellSufficient"
+        ]
+      },
+      {
+        "name": "ErdosCellFirstMoment",
+        "diagnostics": [
+          "Type mismatch: After simplification, term\n  large\n has type\n  n ≥ SimpleGraph.diagonalRamsey k\nbut is expected to have type\n  SimpleGraph.classicalRamsey k k ≤ n"
+        ]
+      },
+      {
+        "name": "RamseyCellCritical",
+        "blocked": [
+          "RamseyCellFortyTwo",
+          "RamseyCellExponent",
+          "ErdosCellFirstMoment"
+        ]
+      },
+      {
+        "name": "RamseyCellAtom",
+        "blocked": [
+          "RamseyCellSufficient"
+        ]
+      },
+      {
+        "name": "RamseyCellAtomCritical",
+        "blocked": [
+          "RamseyCellAtom",
+          "RamseyCellCritical"
+        ]
+      }
+    ],
+    "exit": 1,
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47577249302/job/145853305733",
+    "archive_format": "Original deterministic proof-and-stdout ZIP embedded in native workflow output, also carried in the original Actions artifact.",
+    "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/windows-cell-grid-partial-run-47577249302-job-145853305733.zip",
+    "classification": "22 modules and 67 audits accepted. The full 35-module gate failed: four independent source files had compiler diagnostics. Matching raw transcripts are preserved. The target remains open."
+  },
+  "homogeneous_modules_research_4035a51d": {
+    "status": "IN_PROGRESS",
+    "fundamental_source": "4c807a2a416233a8809e018a47e3638418fde42a",
+    "finite_census_source": "4035a51d4a1f9d46e3072b0cfec721223f5e8920",
+    "sources": [
+      "RamseyModuleReplacement.lean",
+      "RamseyModuleInduced.lean",
+      "RamseyModuleMixed.lean",
+      "RamseyModuleScale.lean",
+      "RamseyModuleDistinguish.lean",
+      "RamseyModuleColor.lean",
+      "RamseyModuleTree.lean"
+    ],
+    "classification": "Kernel verification of the native candidate statements is pending. The standalone deterministic finite census completed in ECMAScript: 17,640 labeled (3,4)-critical graphs; 4,515,840 graph and subset pairs; 2,298,240 tight positive outsider lower bounds. No root completion claimed."
   }
 }
