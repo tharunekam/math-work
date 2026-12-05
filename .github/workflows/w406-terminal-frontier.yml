@@ -1,0 +1,48 @@
+name: Check 1121 original prime-43 terminal cuts
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-terminal-frontier.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4cdf3e8cceeb7666bf75c2ca8fbc1ec46abf3c44
+          sparse-checkout: |
+            research/math-fleet/workers/w406/zero/frontier
+            research/math-fleet/workers/w406/zero/retuned
+            research/math-fleet/workers/w406/positive
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical/hosted-evidence/47-boundaries
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Assemble original terminal constructors and canonical cut parameters
+        run: |
+          set -euo pipefail
+          mkdir -p native/MathFleet/W114 results
+          original=research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ZeroThree.lean
+          directory=research/math-fleet/workers/w406/zero
+          python3 "$directory/retuned/make_shared.py" "$original" native/MathFleet/W114/ZeroThree.lean
+          python3 "$directory/frontier/render_terminals.py" . native > results/inventory.json
+          git rev-parse HEAD > results/source-commit
+          sha256sum native/MathFleet/W114/ZeroThree.lean > results/definitions.sha256
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+      - name: Check all 155 groups and their original 4958-field interface
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          lean --version | tee results/lean-version.txt
+          python3 research/math-fleet/workers/w406/zero/frontier/check_frontier.py native results "$(elan which lean)"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: zero-1121-constructors
+          path: results/
