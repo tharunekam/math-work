@@ -14,6 +14,8 @@ The registered root asks whether infinitely many triangular numbers have triangu
 
 ## Complete classifications and effective theorems
 
+The [inverse census of the first 10,001 triangular outputs](census/inverse/README.md) determines **every triangular input, without an input-length cutoff**, for output indices 0 through 10,000. There are 59 inputs. The largest input index is 421,647. All 57 output triangles at indices 787 through 843 lack a triangular input preimage. All 59 explicit witnesses also occur in the independently checked Lean census. Earlier bounded searches had already identified these pairs. The new conclusion is that there can be no additional pairs at any input length.
+
 | Result | Scope and evidence |
 |---|---|
 | [Every decimal repdigit index](growth/repdigit-indices/README.md) | Exactly 11 qualifying indices: 1, 2, 3, 4, 6, 7, 8, 9, 11, 33 and 66. The proof covers all lengths, with two independent exact verifiers for its finite certificate. The [all-threes family](growth/repdigit-indices/SharpFamily.lean) also has a checked Lean proof. [Four more repdigit families](growth/repdigit-indices/TerminalDigits.lean) and [sixteen infinite modular exclusions](growth/repdigit-indices/MODULAR_QUADRATICS_KERNEL.json) have separate kernel receipts. |
@@ -31,7 +33,7 @@ The [all-powers local analysis](distribution/five-adic/README.md) gives exact fi
 
 ## The registered two-block construction
 
-* [Identity criterion for word templates](polynomial/WORD_TEMPLATES.md) shows why an infinite two-pump triangular construction requires equal widths. The registered existential witness is still missing.
+* [Identity criterion for word templates](polynomial/WORD_TEMPLATES.md) shows why an infinite two-pump triangular construction requires equal widths. The [canonical Lean equivalence](runs/a087597/receipts/hosted-canonical-h2-7e3ea710.json) proves that its upper repeated block must be nonconstant. The registered existential witness is still missing.
 * [The upper-word screen](h2-screen/README.md) excludes primitive periods through 100. The [second complete screen](runs/a087597/periods101-200/RESULT.md) extends that exclusion through 200. The [next complete screen](runs/a087597/periods201-376/RESULT.md) excludes all primitive widths through 376. The [grid certificate](runs/a087597/grid-through-177/RESULT.md) excludes 110 additional nonconsecutive widths. The [general period theorem](h2-no-lift/DECIMAL_WORDS.md) applies to every cyclic decimal word and its absolute differences. The [phase and prime argument](h2-orbits/README.md) and [no-lift strengthening](h2-no-lift/README.md) establish a largest-prime lower bound of 56,598,313 for the joint denominator and an independently verified bound v>509,384,817 on the denominator itself. See the linked W53 work for the earlier parity-specific ingredients.
 * [Cross-block congruences](h2-joint/CROSS_BLOCK.md) show that the upper and lower primitive periods agree. [The leading-period transfer](polynomial/PERIOD_OBSTRUCTION.md) relates the obstruction to polynomial-index searches.
 * [Centered index lines](centered/CENTERED_REVERSE.md), the [714 exact line exclusions](runs/a087597/denominators-five/), and the [cyclic rise/fall obstruction](runs/a087597/cyclic-turns/) give further restrictions with reproducible checks.
