@@ -78,8 +78,8 @@ theorem exists_facet_placement (a b c : E3) (a' b' z : E2)
   have ha : a ∈ S := subset_affineSpan ℝ _ (by simp)
   have hb : b ∈ S := subset_affineSpan ℝ _ (by simp)
   have hc : c ∈ S := subset_affineSpan ℝ _ (by simp)
-  let u : W := ⟨b - a, S.vsub_mem_direction hb ha⟩
-  let v : W := ⟨c - a, S.vsub_mem_direction hc ha⟩
+  let u : W := ⟨b - a, AffineSubspace.vsub_mem_direction (s := S) hb ha⟩
+  let v : W := ⟨c - a, AffineSubspace.vsub_mem_direction (s := S) hc ha⟩
   have hdim : Module.finrank ℝ W = 2 := by
     have h := (affineIndependent_iff_not_collinear_set.mpr hn).finrank_vectorSpan
       (n := 2) (by decide)
@@ -105,7 +105,7 @@ theorem exists_facet_placement (a b c : E3) (a' b' z : E2)
   let L : E3 →ₗ[ℝ] E2 := g.toLinearEquiv.toLinearMap.comp W.orthogonalProjectionOnto.toLinearMap
   have hL (w : W) : L w = g w := by
     change g (W.orthogonalProjectionOnto w) = g w
-    rw [W.orthogonalProjectionOnto_mem_subspace_eq_self]
+    simp only [Submodule.orthogonalProjectionOnto_mem_subspace_eq_self]
   let f : E3 →ᵃ[ℝ] E2 := AffineMap.mk' (fun x => L (x - a) + a') L a (by
     intro x
     simp)
@@ -115,7 +115,7 @@ theorem exists_facet_placement (a b c : E3) (a' b' z : E2)
   · change L (u : E3) + a' = b'
     rw [hL, hgu, sub_add_cancel]
   · intro x hx y hy
-    let w : W := ⟨x - y, S.vsub_mem_direction hx hy⟩
+    let w : W := ⟨x - y, AffineSubspace.vsub_mem_direction (s := S) hx hy⟩
     change dist (L (x - a) + a') (L (y - a) + a') = dist x y
     rw [dist_eq_norm, dist_eq_norm]
     have hsub : L (x - a) + a' - (L (y - a) + a') = L (x - y) := by
