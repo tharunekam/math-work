@@ -1,0 +1,19 @@
+# Polynomial marked inputs when two coefficients stay fixed
+
+**Theorem.** Fix distinct positive rational numbers $a,b$, let $c$ be an indeterminate, and suppose $x(c),y(c)\in\mathbb Q(c)$ satisfy
+$$y(c)^2=(1+a x(c))(1+b x(c))(1+c x(c)).$$
+If $x(c)$ is integral for infinitely many positive integral specializations of $c$, then it is one of
+$$0,\qquad -1/a,\qquad -1/b,\qquad (c-a-b)/(ab).$$
+For positive integral $a,b$, the last choice gives a positive integral mark at every $c=a+b+abh$ with $h$ a positive integer. Both coordinates in the hypothesis are rational functions before specialization. A square that arises only at selected values of $c$ need not extend to a section. The latter phenomenon supplies the pair-preserving Pell examples.
+
+Write $X=abc\,x$, $Y=abc\,y$. The monic equation is
+$$E:\quad Y^2=(X+ab)(X+ac)(X+bc),\qquad P=(0,abc).$$
+The relatively minimal elliptic surface over the $c$-line is rational: away from the exceptional divisors the original equation recovers $c$ rationally from $x,y$. Its three finite singular fibers at $0,a,b$ are $I_2$: at each precisely two roots coincide to first order. With $t=1/c$, use $X'=t^2X$, $Y'=t^3Y$. The roots are now $-abt^2,-at,-bt$. Their first-order coefficients $0,-a,-b$ are distinct. The minimal fiber is $I_0^*$, with discriminant order six and $c_4$ order two. There are no further singular fibers. The rational surface has geometric Picard rank 10, so Shioda–Tate gives generic rank $10-2-3-4=1$ over $\overline{\mathbb Q}(c)$.
+
+The point $2P$ has $X=(a+b+c)^2/4-(ab+ac+bc)$ and $Y=-abc-(a+b+c)X/2$. In the minimal coordinates at infinity it reduces to $(1/4,-1/8)$, a smooth point of the cuspidal cubic $Y'^2=X'^3$. The smooth group of that cubic is the additive group in characteristic zero and its identity is the point at infinity. Thus every nonzero multiple of $2P$ reduces to a point different from the identity. In particular $P$ has infinite order.
+
+No section besides the identity section can reduce to the identity at infinity. Indeed, if a nontorsion section $Q$ did, geometric rank one would give nonzero integers $u,v$ with $uQ=vP$ after killing torsion. Upon doubling, the left side reduces to the identity while the right side is a nonzero multiple of the smooth point just computed. A torsion section specializing to the identity belongs to the formal group, whose characteristic-zero kernel is torsion-free. This proves the assertion for every section and avoids an assumption about divisibility of $P$.
+
+A rational function on the line which is integral at infinitely many positive integers is a polynomial. Divide it into a polynomial and a proper rational remainder. At integer arguments the polynomial's denominator is uniformly bounded, whereas a nonzero remainder tends to zero and vanishes only finitely often. Hence $x\in\mathbb Q[c]$. The section avoids the identity at infinity, so its minimal abscissa $X'=t^2abc\,x(c)$ has no pole there. Therefore $\deg x\le1$. For a constant $x$ the degree-one factor $1+cx$ gives the three constant choices above. For a nonconstant linear $x$, the two linear polynomials $1+ax,1+bx$ have distinct simple roots. Each root must also cancel in $1+cx$ by parity in the square product. They consequently occur at $c=a,b$, respectively. The two evaluations $x(a)=-1/a$ and $x(b)=-1/b$ force the displayed affine formula. For this mark, $1+cx=(1+ax)(1+bx)$, proving sufficiency.
+
+The auxiliary Lean 4.33.1 file verifies the cleared curve equation for $2P$, its smooth limiting coordinates, the finite discriminant factorization, the two-evaluation affine conclusion and the regular square identity. The elliptic surface and specialization arguments above are mathematical proofs outside that Lean file. The elliptic-surface results used are the Kodaira fiber table, the rational-surface Picard number and the Shioda–Tate formula in Schütt and Shioda, *Elliptic surfaces*, arXiv:0907.0298.
