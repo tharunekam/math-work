@@ -8,7 +8,7 @@ Takeshi Goto, *Upper bounds for unitary perfect numbers and unitary harmonic num
 (2007), DOI 10.1216/rmjm/1194275935, gives the number-theoretic bound.
 For the denominator inequality we adapt the comparison argument in
 Pace P. Nielsen, *Odd perfect numbers, Diophantine equations, and upper bounds*
-(2015), Lemmas 1.1–1.3, DOI 10.1090/S0025-5718-2015-02941-X.
+(2015), Lemmas 1.2 and 1.4, DOI 10.1090/S0025-5718-2015-02941-X.
 The unitary-divisor product argument is adapted from the canonical R1 reduction
 by @adammcarter. The proof concerns the R48.H1 size bound.
 -/
@@ -458,7 +458,7 @@ theorem prod_primeFactors_pow_self {n : ℕ} (hn : n ≠ 0) :
 theorem unitary_denominators {k n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (hk : (n.primeFactors.erase 2).card ≤ k) :
     ∃ s : Finset ℕ, s.card ≤ k + 1 ∧ (∀ y ∈ s, 1 < y) ∧
-      (∏ y ∈ s, y - 1) = n ∧ (∏ y ∈ s, y) = 2 * n := by
+      (∏ y ∈ s, (y - 1)) = n ∧ (∏ y ∈ s, y) = 2 * n := by
   obtain ⟨hpos, hsum⟩ := sum_udiv_of_isUnitaryPerfect h
   rw [sum_udiv_eq_prod hpos.ne'] at hsum
   have hexp : ∀ p ∈ n.primeFactors, 0 < n.factorization p := fun p hp =>
@@ -479,7 +479,7 @@ theorem unitary_denominators {k n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     have := pow_pos (Nat.prime_of_mem_primeFactors hp).pos (n.factorization p)
     omega
   · rw [Finset.prod_image hinj]
-    simpa using prod_primeFactors_pow_self hpos.ne'
+    simpa only [Nat.add_sub_cancel] using prod_primeFactors_pow_self hpos.ne'
   · rw [Finset.prod_image hinj]
     simpa only [Nat.add_comm 1] using hsum
 
@@ -509,27 +509,6 @@ theorem prod_denomAt (s : Finset ℕ) (g : ℕ → ℕ) :
     _ = ∏ y ∈ s, g y := by
       conv_rhs => rw [← s.map_orderEmbOfFin_univ (h := rfl)]
       rw [Finset.prod_map] <;> rfl
-
-/-- A sorted sequence with the product hypotheses required by Nielsen's inequality.
-The equations also rule out an empty denominator set. -/
-theorem unitary_sequence {k n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
-    (hk : (n.primeFactors.erase 2).card ≤ k) :
-    ∃ (m : ℕ) (f : ℕ → ℕ), 0 < m ∧ m ≤ k + 1 ∧
-      (∀ i < m, 1 < f i) ∧ (∀ i j, i ≤ j → j < m → f i ≤ f j) ∧
-      (∏ i ∈ Finset.range m, f i - 1) = n ∧
-      (∏ i ∈ Finset.range m, f i) = 2 * n := by
-  obtain ⟨s, hcard, hpos, hpred, hprod⟩ := unitary_denominators h hk
-  have hne : s.Nonempty := by
-    by_contra hempty
-    have hs : s = ∅ := Finset.not_nonempty_iff_eq_empty.mp hempty
-    rw [hs] at hprod hpred
-    simp only [Finset.prod_empty] at hprod hpred
-    omega
-  refine ⟨s.card, denomAt s, Finset.card_pos.mpr hne, hcard, ?_, ?_, ?_, ?_⟩
-  · exact fun i hi => hpos (denomAt s i) (denomAt_mem s hi)
-  · exact fun _ _ hij hj => denomAt_mono s hij hj
-  · exact (prod_denomAt s (fun y => y - 1)).trans hpred
-  · exact (prod_denomAt s id).trans hprod
 
 end Goto
 
