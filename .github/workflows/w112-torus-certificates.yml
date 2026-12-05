@@ -1,0 +1,58 @@
+name: W112 capped monodromy certificate replay
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: [.github/workflows/w112-torus-certificates.yml]
+permissions:
+  contents: write
+jobs:
+  finite-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Independently rebuild actual integer boundary and retain output
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=research/lefttosolve/mo-364725/rotation-theta-torus
+          pinned=2f460816efd6087e15dd10e201fae7de33ef2730
+          work=$(mktemp -d)
+          git fetch -q --no-tags --depth=1 origin "$pinned"
+          git show "$pinned:$target/verify.js" > "$work/rotation.js"
+          git show "$pinned:research/lefttosolve/mo-364725/capped-reflection-torus/verify.js" > "$work/reflection.js"
+          mkdir -p "$work/results"
+          node --version > "$work/results/node-version.txt"
+          node "$work/reflection.js" > "$work/results/reflection.json"
+          node "$work/reflection.js" --rows > "$work/reflection-rows.json"
+          node "$work/rotation.js" 2 > "$work/results/rotation.json"
+          node "$work/rotation.js" 2 --rows > "$work/rotation-rows.json"
+          for k in 1 3 4 5; do node "$work/rotation.js" "$k" > "$work/results/rotation-family-$k.json"; done
+          refhash=$(sha256sum "$work/reflection-rows.json" | cut -d' ' -f1)
+          rothash=$(sha256sum "$work/rotation-rows.json" | cut -d' ' -f1)
+          test "$refhash" = 6e93f7274f6a3983f911b62435380929f0e615707db82069384a80287e4d46e6
+          test "$rothash" = ff32dfaff2b8d9ee110feab818ecca457e9c58461952b558555f4e1418f5cdb2
+          gzip -9 -n -c "$work/reflection-rows.json" > "$work/results/reflection-rows.json.gz"
+          gzip -9 -n -c "$work/rotation-rows.json" > "$work/results/rotation-rows.json.gz"
+          jq -e '.verification.absoluteDeterminant==1' "$work/results/"*.json
+          jq -n --arg sha "$pinned" --arg run "$GITHUB_RUN_ID" --arg a "$refhash" --arg b "$rothash" '{source_commit:$sha,run:$run,reflection_rows_sha256:$a,rotation_rows_sha256:$b,exit_code:0}' > "$work/results/replay.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=research/math-fleet/w112
+          path="$target/receipts/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export GIT_INDEX_FILE="$work/index"
+          for attempt in 1 2 3 4; do
+            git fetch -q --no-tags --depth=1 origin "refs/heads/$branch:refs/remotes/origin/replay-base"
+            base=$(git rev-parse refs/remotes/origin/replay-base)
+            git read-tree "$base"
+            for file in "$work/results/"*; do
+              hash=$(git hash-object -w "$file")
+              git update-index --add --cacheinfo "100644,$hash,$path/$(basename "$file")"
+            done
+            commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "mo-364725: archive exact capped-torus physical certificates $GITHUB_RUN_ID")
+            if git push -q origin "$commit:refs/heads/$branch"; then
+              echo "receipt_commit=$commit"
+              exit 0
+            fi
+          done
+          exit 1
