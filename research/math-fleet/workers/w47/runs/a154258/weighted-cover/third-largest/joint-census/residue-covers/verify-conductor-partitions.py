@@ -141,9 +141,14 @@ def main():
                 residues=[v%a for v in vals]
                 ids={x:j for j,x in enumerate(sorted(set(residues)))}
                 tables.append([ids[x] for x in residues])
+            parameters=[]
             if r.get("split_prefix") == [3,5]:
                 assert moduli[:2] == [3,5]
-                replay=subprocess.run([str(args.cover_checker),"--split-two"],
+                parameters=["--split-two"]
+            elif "rounds" in r or "sparse_cap" in r:
+                parameters=["--rounds",str(r["rounds"]),"--sparse-cap",str(r["sparse_cap"])]
+            if parameters:
+                replay=subprocess.run([str(args.cover_checker),*parameters],
                                       input=run.serialize(len(vals),wild,tables),
                                       text=True,capture_output=True,check=True)
                 outcome=json.loads(replay.stdout)

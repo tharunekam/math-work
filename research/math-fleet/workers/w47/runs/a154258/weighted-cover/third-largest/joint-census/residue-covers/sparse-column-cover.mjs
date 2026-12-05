@@ -128,7 +128,14 @@ function coverWithPrefix(rows, columns, wildcardBudget, depth) {
   }
   return result;
 }
-const argumentsList=process.argv.slice(2);
-if(argumentsList.length>1 || (argumentsList.length===1 && argumentsList[0]!=="--split-two")) throw Error("unknown solver option");
-const result=argumentsList.length===1 ? coverWithPrefix(rowCount,columns,wildcards,2) : coverColumns(rowCount,columns,wildcards,{rounds:8,smallcap:8,pivot:"peak"});
+const args=process.argv.slice(2);
+let result;
+if(args.length===1 && args[0]==="--split-two"){
+  result=coverWithPrefix(rowCount,columns,wildcards,2);
+}else{
+  if(args.length!==0 && (args.length!==4 || args[0]!=="--rounds" || args[2]!=="--sparse-cap")) throw Error("unknown solver option");
+  const rounds=args.length?Number(args[1]):8, cap=args.length?Number(args[3]):8;
+  if(!Number.isInteger(rounds)||rounds<1||rounds>256||!Number.isInteger(cap)||cap<1||cap>65535) throw Error("invalid solver parameters");
+  result=coverColumns(rowCount,columns,wildcards,{rounds,smallcap:cap,pivot:"peak"});
+}
 process.stdout.write(JSON.stringify(result)+"\n");
