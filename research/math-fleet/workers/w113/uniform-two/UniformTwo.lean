@@ -58,7 +58,7 @@ def count (z : Nat) : List Nat → Nat
   | [] => 0
   | x :: xs => if x=z then count z xs + 1 else count z xs
 
-def safe (xs : List Nat) := decide (12 ≤ edgeCost xs)
+def safe (xs : List Nat) := Nat.ble 12 (edgeCost xs)
 
 def visit (good : List Nat → Bool) : Nat → Nat → Nat → List Nat → Bool
   | 0, f, h, pre => if f=0 ∧ h=0 then good pre.reverse else true
@@ -161,7 +161,8 @@ theorem minimum_lower (x : List Nat) (length13 : x.length = 13)
     12 ≤ graphCost x := by
   rw [← exact_evaluation x length13]
   have h := visit_sound safe x [] alphabet (by simpa [length13,six,single] using all_endpoints_checked)
-  exact of_decide_eq_true (by simpa only [List.reverse_nil, List.nil_append, safe] using h)
+  have checked : safe x = true := h
+  exact Nat.le_of_ble_eq_true checked
 
 def extremizer : List Nat := [2, 2, 2, 0, 0, 0, 2, 1, 0, 0, 2, 2, 0]
 theorem sharp : extremizer.length=13 ∧ (count 2 extremizer=6) ∧ (count 1 extremizer=1) ∧ graphCost extremizer=12 := by decide

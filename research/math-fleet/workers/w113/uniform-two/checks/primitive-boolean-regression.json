@@ -1,0 +1,17 @@
+{
+  "source_sha256": "293ae86b23bfebfbb755d44d938e9172f7c258992c6274b633b50732d7bcba5e",
+  "olean_sha256": "cdedce0e83812bf46b1ca9382bfd8492fea6c7229cc50a29c9f00787a4d96dfe",
+  "log": "'UniformNaturalRegression.convert' does not depend on any axioms\n",
+  "lean_version": "4.33.1",
+  "source": "prelude\nimport Init.Prelude\n\nnamespace UniformNaturalRegression\ndef safe (edgeCost : List Nat → Nat) (x : List Nat) := Nat.ble 12 (edgeCost x)\ntheorem convert (edgeCost : List Nat → Nat) (x : List Nat)\n    (h : Eq (safe edgeCost (List.append List.nil x)) true) : LE.le 12 (edgeCost x) :=\n  let checked : Eq (safe edgeCost x) true := h\n  Nat.le_of_ble_eq_true checked\nend UniformNaturalRegression\n#print axioms UniformNaturalRegression.convert\n",
+  "command": [
+    "lean",
+    "-j1",
+    "-DautoImplicit=false",
+    "-o",
+    "UniformNaturalBridge.olean",
+    "UniformNaturalBridge.lean"
+  ],
+  "exit": 0,
+  "repair": "Use Nat.ble in the leaf test and the matching Nat.le_of_ble_eq_true certificate directly."
+}
