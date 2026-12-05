@@ -1,5 +1,6 @@
 """Prepare one verified fork batch and its original Lean receipts for the CLI publisher."""
 import argparse
+import base64
 import errno
 import filecmp
 import hashlib
@@ -9,7 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 import tempfile
 from types import SimpleNamespace
 import zipfile
@@ -90,6 +91,91 @@ def original_inputs(request, directory, read=immutable_file):
     packet.write_bytes(read(reg,str(Path(remote).with_name(packed_name))))
     return batch,files,cb.registration(request,batch,files,index),index,packet
 
+def gh_write(path, method, document):
+    proc=subprocess.run(['gh','api','-X',method,path,'--input','-'],input=json_bytes(document),
+                        check=True,capture_output=True,timeout=180)
+    return json.loads(proc.stdout)
+
+def mirror_tree(root, prefix, sources, query):
+    cache={}
+    def children(oid):
+        if oid not in cache:
+            result=query('repos/'+ACCOUNT+'/git/trees/'+oid)
+            cb.need(result['sha']==oid and not result['truncated'],'incomplete worker source tree')
+            cache[oid]={entry['path']:entry for entry in result['tree']}
+        return cache[oid]
+    oid=root
+    for component in prefix.split('/'):
+        entry=children(oid).get(component)
+        if entry is None:return {}
+        cb.need(entry['type']=='tree','invalid worker source directory')
+        oid=entry['sha']
+    locations=children(oid)
+    selected={}
+    for target,expected in sources.items():
+        sector,name=target.split('/')
+        if sector not in locations:continue
+        cb.need(locations[sector]['type']=='tree','unexpected source directory')
+        entry=children(locations[sector]['sha']).get(name)
+        if entry is None:continue
+        cb.need(entry['type']=='blob' and entry['mode']=='100644' and entry['sha']==expected['git_blob'],
+                'worker mirror differs from the published fork: '+target)
+        selected[target]=entry['sha']
+    return selected
+
+def preserve_mirror(request, sources, fetch_source):
+    branch='research/math-fleet/w113'
+    prefix=cb.WORKER+'/release/clean-batches/published-forks/'+request['fork_commit']+'/sources'
+    base='repos/'+ACCOUNT+'/git/'
+    updates=[]
+    for path,expected in sources.items():
+        raw=fetch_source(path)
+        cb.need(len(raw)==expected['bytes'] and cb.digest(raw)==expected['sha256'] and
+                cb.git_blob(raw)==expected['git_blob'],'changed native source before preservation')
+        obj=gh_write(base+'blobs','POST',{'encoding':'base64','content':base64.b64encode(raw).decode()})
+        cb.need(obj['sha']==expected['git_blob'],'worker stored another blob')
+        updates.append({'path':prefix+'/'+path,'mode':'100644','type':'blob','sha':obj['sha']})
+    for _ in range(8):
+        head=gh_json(base+'ref/heads/'+branch)['object']['sha']
+        oldtree=gh_json(base+'commits/'+head)['tree']['sha']
+        existing=mirror_tree(oldtree,prefix,sources,gh_json)
+        if len(existing)==len(sources):return
+        missing=[u for u in updates if u['path'][len(prefix)+1:] not in existing]
+        tree=gh_write(base+'trees','POST',{'base_tree':oldtree,'tree':missing})['sha']
+        if tree==oldtree:return
+        commit=gh_write(base+'commits','POST',{'tree':tree,'parents':[head],
+            'message':'Preserve the exact clean-fork Vega13 sources for '+request['part']})['sha']
+        try:
+            gh_write(base+'refs/heads/'+branch,'PATCH',{'sha':commit,'force':False})
+            return
+        except subprocess.CalledProcessError:
+            now=gh_json(base+'ref/heads/'+branch)['object']['sha']
+            if now==commit:return
+            if now==head:raise
+    raise RuntimeError('concurrent worker updates prevented writing the verified source mirror')
+
+def source_mirror(request, sources, fetch_source=None, query=gh_json):
+    """Find the durable loose-source copies consumed by the central signed publisher."""
+    worker='research/math-fleet/w113'
+    prefixes=[cb.WORKER+'/delivery/upstream-files',
+              cb.WORKER+'/release/clean-batches/published-forks/'+request['fork_commit']+'/sources']
+    if request['part']=='part-002':
+        prefixes.insert(0,cb.WORKER+'/release/early-dependency/part-002-handoff/'+request['fork_parent']+'/sources')
+    first=next(iter(sources))
+    for prefix in prefixes:
+        history=query('repos/'+ACCOUNT+'/commits?'+urlencode({'sha':worker,'path':prefix+'/'+first,'per_page':1}))
+        if not history:continue
+        head=history[0]['sha']
+        cb.need(cb.SHA.fullmatch(head),'invalid worker source revision')
+        root=history[0]['commit']['tree']['sha']
+        actual=mirror_tree(root,prefix,sources,query)
+        cb.need(set(actual)==set(sources),'worker source mirror is incomplete')
+        return {'repo':ACCOUNT,'branch':worker,'commit':head,'prefix':prefix}
+    if fetch_source is not None:
+        preserve_mirror(request,sources,fetch_source)
+        return source_mirror(request,sources,query=query)
+    raise ValueError('unable to read back the registered worker source mirror')
+
 def unpack(blob, destination):
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         names=z.namelist()
@@ -103,7 +189,7 @@ def unpack(blob, destination):
             target.parent.mkdir(parents=True,exist_ok=True)
             with z.open(item) as source,target.open('wb') as out:shutil.copyfileobj(source,out)
 
-def write_part(request, binding, verdict, lanes, fetch_source, identity, index, out):
+def write_part(request, binding, verdict, lanes, fetch_source, identity, index, mirror, out):
     part=request['part']
     head=request['fork_commit'];parent=request['fork_parent']
     cb.need(verdict['passed'] and verdict['published_commit']==head and verdict['published_parent']==parent,
@@ -154,7 +240,8 @@ def write_part(request, binding, verdict, lanes, fetch_source, identity, index, 
                         'original_zip_id':prior['artifact_id'],'original_zip_sha256':original_zip['sha256'],
                         'original_zip_run':original_zip.get('github_run',original_zip.get('run')),
                         'formal_commit':active['commit'],'mathlib_commit':active['mathlib'],'author_worker':'w113',
-                        'source_repo':cb.FORK,'source_branch':request['branch'],'source_commit':head,'source_path':target,
+                        'source_repo':mirror['repo'],'source_branch':mirror['branch'],'source_commit':mirror['commit'],
+                        'source_path':mirror['prefix']+'/'+target,'clean_fork':cb.FORK,'clean_fork_branch':request['branch'],
                         'receipt_run':f'https://github.com/{ACCOUNT}/actions/runs/'+str(identity['run']),
                         'receipt_zip_id':identity['id'],'receipt_zip_sha256':'sha256:'+identity['sha256']})
         table.append(f'| `{target}` | `{want["sha256"]}` |')
@@ -195,12 +282,14 @@ def main(request_path, fork, run, artifact_id, zip_path, destination):
             cb.need(live[key]==b[key],'current public fork disagrees with checker binding: '+key)
         cb.need(not cb.git(fork,'ls-tree',live['upstream']['commit'],'--',*batch['paths']),
                 'a target already exists on current upstream')
+        mirror=source_mirror(req,b['published_sources'],lambda p:cb.git_object(fork,req['fork_commit'],p))
         # Each emitted source is read directly from its published Git object.
         parent=destination.parent;parent.mkdir(parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory(dir=parent) as temp:
             out=Path(temp)/'packet';out.mkdir()
-            doc=write_part(req,b,original,lanes,lambda p:cb.git_object(fork,req['fork_commit'],p),identity,idx,out)
+            doc=write_part(req,b,original,lanes,lambda p:cb.git_object(fork,req['fork_commit'],p),identity,idx,mirror,out)
             doc['upstream_at_clean_check']=b['upstream']['commit']
+            doc['signed_intake_source_mirror']=mirror
             doc['original_registration_files']=[ix.name,packet.name]
             shutil.copyfile(ix,out/ix.name);shutil.copyfile(packet,out/packet.name)
             (out/'READY_FOR_PUBLISH.json').write_bytes(json_bytes(doc));(out/'original-clean.zip').write_bytes(packed)

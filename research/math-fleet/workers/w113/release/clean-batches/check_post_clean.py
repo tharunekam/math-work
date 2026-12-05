@@ -72,8 +72,9 @@ def run(plan, packet, output):
         cmd=SimpleNamespace(binding=bind,binding_sha256=h,results=root/'lanes',out=summary)
         cb.merge(cmd);verdict=json.loads(summary.read_bytes())
         out=root/'preview';out.mkdir()
+        mirror={'repo':pc.ACCOUNT,'branch':'research/math-fleet/w113','commit':'local-structural-replay','prefix':'fixture/sources'}
         def render(req=request,br=bd,v=verdict,src=sources,registration=idx):
-            return pc.write_part(req,br,v,lanes,src.__getitem__,ident,registration,out)
+            return pc.write_part(req,br,v,lanes,src.__getitem__,ident,registration,mirror,out)
         description=render();entries=json.loads((out/'ready-entries.json').read_bytes())
         body=(out/'PR-body.md').read_text()
         assert description['files']==len(entries)==16 and body.startswith('Agent: Codex\nModel: GPT-6\n')
