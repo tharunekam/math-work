@@ -90,7 +90,8 @@ def predecessor(kind,run,attempt):
     chosen=[j for j in jobs if j['name']==label and j['conclusion']=='success']
     need(len(chosen)==1,'Fourth bounded wave did not complete successfully')
     # gh handles redirects to signed job-log storage. No log or token is printed.
-    log=cmd('gh','api',ghpath(f'jobs/{chosen[0]["id"]}/logs')).decode(errors='replace')
+    # The Actions log can contain ANSI sequences. Capture raw bytes privately; never print them.
+    log=cmd('gh','api','--allow-escape-sequences',ghpath(f'jobs/{chosen[0]["id"]}/logs')).decode(errors='replace')
     pattern=r'PUBLISHED[^\r\n]{0,100}?\b([0-9a-f]{40})\b'
     commits=re.findall(pattern,log)
     need(commits,'Fourth wave did not publish a scientific receipt')
@@ -244,7 +245,25 @@ def check_published(request,tip,except_path=None):
             need(re.fullmatch(r'[a-f0-9]{40}',pin),'Invalid older checkpoint')
             git('fetch','--quiet','--depth=1','--no-tags','origin',pin)
             fp=scientific_digest(pin,request['lane'])
-        need(fp!=request['checkpoint_science_sha256'],'This scientific state was already requested')
+        if fp==request['checkpoint_science_sha256']:
+            # One immutable failed-before-admission intake. This does not permit retrying
+            # a scientific wave or any other duplicate fingerprint. The old workflow
+            # cannot be admitted after this coordinator change, and active lane checks
+            # still apply. Verify the exact old run, attempt and every job on each retry.
+            old_path=CONTROL+'/requests/positive/47507563874-1-2411aa84fc195f4ea6afa596b250d3bd44b52a45.json'
+            need(p==old_path and request['lane']=='positive' and request['predecessor_run_id']==47507563874
+                 and request['predecessor_attempt']==1,'This scientific state was already requested')
+            failed=api(ghpath('runs/47535312728'))
+            need(failed['head_sha']=='e947cb18a7b29e0e42047cfe788b1af0ba149db4'
+                 and failed['path'].split('@')[0]==NEXT and failed['head_branch']==BRANCH
+                 and failed['run_attempt']==1 and failed['status']=='completed' and failed['conclusion']=='failure',
+                 'Old intake is not the exact terminal failed admission')
+            jobs=api(ghpath('runs/47535312728/attempts/1/jobs')+'?per_page=100')['jobs']
+            need(len(jobs)==5 and {j['name'] for j in jobs}=={'admit','wave_1','wave_2','wave_3','wave_4'}
+                 and all(j['status']=='completed' and j['conclusion']==('failure' if j['name']=='admit' else 'skipped') for j in jobs),
+                 'Old request did not fail exclusively before scientific work')
+            # The retry is itself an ordinary one-use manifest, so a further duplicate
+            # is rejected by the unchanged path check when its fingerprint is seen.
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
