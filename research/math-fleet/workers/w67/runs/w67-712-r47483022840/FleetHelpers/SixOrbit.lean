@@ -103,4 +103,11 @@ theorem every_six_cover_in_one_orbit {chosen : List (Nat × Nat)}
   obtain ⟨t, ht, heq⟩ := List.mem_map.mp hmem
   exact ⟨t.2, (permutation_witnesses t ht).1, (permutation_witnesses t ht).2.trans heq⟩
 
+/-- Exact present mask of every six-omission cover belongs to the thirty labeled cases. -/
+theorem mask_mem_of_cover {chosen : List (Nat × Nat)} (hsub : chosen.Sublist candidates)
+    (hsize : chosen.length = 6)
+    (hall : chosen.foldl (fun c (p : Nat × Nat) => c ||| p.1) 0 = 32767) :
+    (1048575 ^^^ chosen.foldl (fun m (p : Nat × Nat) => m ||| p.2) 0) ∈ orbitMasks := by
+  simpa using classify_sound hsub 0 0 (hsize.symm ▸ exhaustive_classification) hall
+
 end FleetHelpers.SixOrbit
