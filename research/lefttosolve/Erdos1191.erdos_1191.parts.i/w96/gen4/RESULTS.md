@@ -37,3 +37,5 @@ At commit `e13723db`, the prefix build checked 35 declarations across 13 modules
 - [Exact affine slope](EXACT-AFFINE-SLOPE.md)
 - [Real example and integer rounding](real-obstruction/REAL-SHELL-OBSTRUCTION.md)
 - [Initial Lean audit](receipts/prefix-initial-audit.json)
+
+Six finite-field and exceptional-pair declarations passed Lean and the named axiom audit in [run 47507892128](https://github.com/tharunekam/math-work/actions/runs/47507892128). They give a general Sidon criterion using decoded sums and products, handle doubled marks, and assemble a checked exceptional list with the regular marks. Across these four source-matched runs, 70 distinct declarations passed. The five older failing modules in this run appear in the [receipt](receipts/field-pairs-audit.json). The large finite witnesses still use native enumeration for their concrete inputs.
