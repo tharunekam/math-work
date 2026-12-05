@@ -13,9 +13,8 @@ open GraphCounts (V statistics)
 noncomputable section
 
 private theorem initial_counts (p : V) : maskCounts 0 p = empty := by
-  have hf : (fun i : V => VegaC00Primitive.bit 0 i.val) = (fun _ => false) := by
-    funext i
-    exact (MaskBits.primitive_bit 0 i.val).trans (Nat.zero_testBit i.val)
+  have hf (i : V) : VegaC00Primitive.bit 0 i.val = false :=
+    (MaskBits.primitive_bit 0 i.val).trans (Nat.zero_testBit i.val)
   simp [maskCounts,hf,VegaRayEndpoint.highFull,VegaRayEndpoint.lowFull,statistics,GraphCounts.upperNat,empty]
 
 theorem every_physical_policy (p : V) (b : V → Bool) (hp : b p=false) :
@@ -66,8 +65,7 @@ theorem flat_lower (t : ℝ) (h0 : 0≤t) (h1 : t≤1)
     change VegaTransport.form FlatVega.graph (VegaRayEndpoint.selector t p b)
       (VegaRayEndpoint.selector t p b)/2 = _
     rw [VegaRayEndpoint.selector_as_count_half _ _ _ hp.pivot_false,
-      GraphCounts.original_half_energy,scale]
-    rfl
+      GraphCounts.original_half_energy,scale] <;> rfl
   rw [← value] at lower
   exact lower.trans (div_le_div_of_nonneg_right he (by norm_num))
 
