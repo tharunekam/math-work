@@ -1,0 +1,35 @@
+import FleetHelpers.ThirteenE174Classification
+import FleetHelpers.ThirteenPositiveRows00
+import FleetHelpers.ThirteenPositiveRows01
+import FleetHelpers.ThirteenPositiveRows02
+import FleetHelpers.ThirteenPositiveRows03
+import FleetHelpers.ThirteenPositiveRows04
+import FleetHelpers.ThirteenPositiveRows05
+import FleetHelpers.ThirteenPositiveRows06
+import FleetHelpers.ThirteenPositiveRows07
+import FleetHelpers.ThirteenPositiveRows08
+import FleetHelpers.ThirteenPositiveRows09
+import FleetHelpers.ThirteenPositiveRows10
+import FleetHelpers.ThirteenPositiveRows11
+import FleetHelpers.ThirteenPositiveRows12
+import FleetHelpers.ThirteenPositiveRows13
+import FleetHelpers.ThirteenPositiveRows14
+import FleetHelpers.ThirteenPositiveRows15
+import FleetHelpers.ThirteenPositiveRows16
+import FleetHelpers.ThirteenPositiveRows17
+import FleetHelpers.ThirteenPositiveRows18
+import FleetHelpers.ThirteenPositiveRows19
+
+namespace FleetHelpers.ThirteenPositiveRows
+set_option maxRecDepth 24000
+set_option maxHeartbeats 32000000
+set_option Elab.async false
+
+open FleetHelpers.PositiveLinks
+
+theorem checked : Supports ThirteenE174Classification.rows PredecessorRosters13.native NativeMapsN13E174L1G0000.rows :=
+  (PositiveLinks.join ThirteenPositiveRows00.checked (PositiveLinks.join ThirteenPositiveRows01.checked (PositiveLinks.join ThirteenPositiveRows02.checked (PositiveLinks.join ThirteenPositiveRows03.checked (PositiveLinks.join ThirteenPositiveRows04.checked (PositiveLinks.join ThirteenPositiveRows05.checked (PositiveLinks.join ThirteenPositiveRows06.checked (PositiveLinks.join ThirteenPositiveRows07.checked (PositiveLinks.join ThirteenPositiveRows08.checked (PositiveLinks.join ThirteenPositiveRows09.checked (PositiveLinks.join ThirteenPositiveRows10.checked (PositiveLinks.join ThirteenPositiveRows11.checked (PositiveLinks.join ThirteenPositiveRows12.checked (PositiveLinks.join ThirteenPositiveRows13.checked (PositiveLinks.join ThirteenPositiveRows14.checked (PositiveLinks.join ThirteenPositiveRows15.checked (PositiveLinks.join ThirteenPositiveRows16.checked (PositiveLinks.join ThirteenPositiveRows17.checked (PositiveLinks.join ThirteenPositiveRows18.checked ThirteenPositiveRows19.checked)))))))))))))))))))
+
+#print axioms checked
+
+end FleetHelpers.ThirteenPositiveRows

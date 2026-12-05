@@ -1,0 +1,32 @@
+import FleetHelpers.ThirteenRosterAlignment00
+import FleetHelpers.ThirteenRosterAlignment01
+import FleetHelpers.ThirteenRosterAlignment02
+import FleetHelpers.ThirteenRosterAlignment03
+import FleetHelpers.ThirteenRosterAlignment04
+import FleetHelpers.ThirteenRosterAlignment05
+import FleetHelpers.ThirteenRosterAlignment06
+import FleetHelpers.ThirteenRosterAlignment07
+import FleetHelpers.ThirteenRosterAlignment08
+import FleetHelpers.ThirteenRosterAlignment09
+import FleetHelpers.ThirteenRosterAlignment10
+import FleetHelpers.ThirteenRosterAlignment11
+import FleetHelpers.ThirteenRosterAlignment12
+import FleetHelpers.ThirteenRosterAlignment13
+import FleetHelpers.ThirteenRosterAlignment14
+import FleetHelpers.ThirteenRosterAlignment15
+import FleetHelpers.ThirteenRosterAlignment16
+import FleetHelpers.ThirteenRosterAlignment17
+
+namespace FleetHelpers.ThirteenRosterAlignment
+set_option maxRecDepth 24000
+set_option maxHeartbeats 32000000
+set_option Elab.async false
+
+open FleetHelpers.RosterAlignment FleetHelpers.PredecessorRosters13
+
+theorem checked : Aligned 12 PredecessorRosters13.native mixed :=
+  (RosterAlignment.join ThirteenRosterAlignment00.checked (RosterAlignment.join ThirteenRosterAlignment01.checked (RosterAlignment.join ThirteenRosterAlignment02.checked (RosterAlignment.join ThirteenRosterAlignment03.checked (RosterAlignment.join ThirteenRosterAlignment04.checked (RosterAlignment.join ThirteenRosterAlignment05.checked (RosterAlignment.join ThirteenRosterAlignment06.checked (RosterAlignment.join ThirteenRosterAlignment07.checked (RosterAlignment.join ThirteenRosterAlignment08.checked (RosterAlignment.join ThirteenRosterAlignment09.checked (RosterAlignment.join ThirteenRosterAlignment10.checked (RosterAlignment.join ThirteenRosterAlignment11.checked (RosterAlignment.join ThirteenRosterAlignment12.checked (RosterAlignment.join ThirteenRosterAlignment13.checked (RosterAlignment.join ThirteenRosterAlignment14.checked (RosterAlignment.join ThirteenRosterAlignment15.checked (RosterAlignment.join ThirteenRosterAlignment16.checked ThirteenRosterAlignment17.checked)))))))))))))))))
+
+#print axioms checked
+
+end FleetHelpers.ThirteenRosterAlignment
