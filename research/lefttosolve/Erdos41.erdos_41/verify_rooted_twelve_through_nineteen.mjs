@@ -101,12 +101,14 @@ function signedRootedAudit(seed, target, numerator, denominator) {
   return {depth_counts:hist.slice(seed.length),optimum:best.slice(seed.length)};
 }
 
-function replay() {
+function replay(target = 19) {
+  if (target !== 19 && target !== 20) throw new Error('Expected target 19 or 20');
   const input = JSON.parse(readFileSync(new URL("./rank12-low-price-spectrum.json", import.meta.url), "utf8"));
   return input.price_levels.map((level, index) => {
-    const seed = level.row, num = index === 2 ? 11 : 1, den = index === 2 ? 10 : 1;
-    const a = seededPrices(seed, 19, num, den, 1000000, true);
-    const b = signedRootedAudit(seed, 19, num, den);
+    const seed = level.row, num = index === 2 ? 11 : target === 20 ? 21 : 1,
+          den = index === 2 ? 10 : target === 20 ? 20 : 1;
+    const a = seededPrices(seed, target, num, den, 1000000, true);
+    const b = signedRootedAudit(seed, target, num, den);
     if (!a.fully_explored || JSON.stringify(a.depth_counts) !== JSON.stringify(b.depth_counts)) {
       throw new Error("incomplete or different frontier");
     }
@@ -119,8 +121,12 @@ function replay() {
       return {depth: k+13, numerator: cost.numerator, denominator: cost.denominator,
               multiplicity: cost.count, critical_rank: other.critical, row: other.row};
     });
+    if (target === 20) {
+      return {seed_12: seed, fixed_verification_cap: [num,den],
+              complete_frontier_by_depth_12_to_20: a.depth_counts, minimax_at_20: answers.at(-1)};
+    }
     return {seed_12: seed, fixed_verification_cap: [num,den],
             complete_frontier_by_depth_12_to_19: a.depth_counts, minimax_by_depth_13_to_19: answers};
   });
 }
-console.log(JSON.stringify(replay(), null, 2));
+console.log(JSON.stringify(replay(process.argv[2] === '--twenty' ? 20 : 19), null, 2));
