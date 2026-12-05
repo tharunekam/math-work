@@ -4,6 +4,10 @@ import Mathlib.Data.Finset.Prod
 
 namespace TableauFleet
 
+private theorem tagRectCard {α T : Type*} [Fintype T] (a : Finset α) :
+    (a.product (Finset.univ : Finset T)).card = a.card * Fintype.card T :=
+  (Finset.card_product a (Finset.univ : Finset T)).trans (by rw [Finset.card_univ])
+
 /-- Cancel a finite tag from a bijection while keeping each chosen output on an
 edge traversed by the original bijection. -/
 theorem cancelTag {X Y T : Type*} [Finite X] [Finite Y] [Finite T] [Nonempty T]
@@ -15,9 +19,6 @@ theorem cancelTag {X Y T : Type*} [Finite X] [Finite Y] [Finite T] [Nonempty T]
   let neighbors : X → Finset Y := fun x =>
     Finset.univ.image (fun t : T => (e (x,t)).1)
   have positive : 0 < Fintype.card T := Fintype.card_pos
-  have rect_card {α : Type*} (a : Finset α) :
-      (a.product (Finset.univ : Finset T)).card = a.card * Fintype.card T := by
-    exact (Finset.card_product a (Finset.univ : Finset T)).trans (by rw [Finset.card_univ])
   have hall : ∀ s : Finset X, s.card ≤ (s.biUnion neighbors).card := by
     intro s
     have contained : (s.product (Finset.univ : Finset T)).map e.toEmbedding ⊆
@@ -29,7 +30,7 @@ theorem cancelTag {X Y T : Type*} [Finite X] [Finite Y] [Finite T] [Nonempty T]
       exact Finset.mem_image.mpr ⟨t, Finset.mem_univ _, rfl⟩
     have counted : s.card * Fintype.card T ≤ (s.biUnion neighbors).card * Fintype.card T := by
       have h := Finset.card_le_card contained
-      rw [Finset.card_map, rect_card s, rect_card (s.biUnion neighbors)] at h
+      rw [Finset.card_map, tagRectCard (T := T) s, tagRectCard (T := T) (s.biUnion neighbors)] at h
       exact h
     by_contra h
     exact (Nat.not_lt_of_le counted) (Nat.mul_lt_mul_of_pos_right (Nat.lt_of_not_ge h) positive)
