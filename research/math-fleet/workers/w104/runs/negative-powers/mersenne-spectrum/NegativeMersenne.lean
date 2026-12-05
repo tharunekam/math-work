@@ -26,7 +26,7 @@ theorem derivative (r : ℕ) (z : K) (hz : z ≠ 0) (hz1 : z + 1 ≠ 0) :
   apply (eq_div_iff (mul_ne_zero ha hb)).2
   calc
     ((z+1)/(z+1)^d + z/z^d)*((z+1)^d*z^d) =
-      (z+1)*z^d + z*((z+1)^d) := by field_simp <;> ring
+      (z+1)*z^d + z*((z+1)^d) := by field_simp
     _ = (z*z^d + z*z^d)+(z^d+z) := by rw [hpow]; ring
     _ = z^d+z := by rw [CharTwo.add_self_eq_zero, zero_add]
 
