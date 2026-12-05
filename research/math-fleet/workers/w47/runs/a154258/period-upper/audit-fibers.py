@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from collections import Counter
 from fractions import Fraction
+import importlib.util
 from functools import lru_cache
 from math import gcd, isqrt, lcm
 from pathlib import Path
@@ -14,13 +15,28 @@ def main():
     a=p.parse_args()
     r=json.loads(a.receipt.read_text())
     limit,parity=r["period_upper"],r["parity"]
-    periods=dict(r["prime_periods"])
-    assert len(periods)==len(r["prime_periods"])
+    if "table" in r:
+        name=r["table"]
+        assert Path(name).name==name
+        table=json.loads((a.receipt.parent/name).read_text())
+        verifier=importlib.util.spec_from_file_location("period_table",Path(__file__).with_name("period-table.py"))
+        module=importlib.util.module_from_spec(verifier)
+        verifier.loader.exec_module(module)
+        module.verify(table)
+        assert limit<=table["limit"]
+        listed=[(int(p),t) for p,t in table["periods"] if t<=limit]
+        assert len(listed)==r["prime_count"]
+    else:
+        listed=[(int(p),t) for p,t in r["prime_periods"]]
+    periods=dict(listed)
+    assert len(periods)==len(listed)
     fib=[0,1]
     for _ in range(limit):
         fib.append(fib[-1]+fib[-2])
     for prime,period in periods.items():
-        assert prime>=3 and prime%2 and all(prime%k for k in range(3,isqrt(prime)+1,2))
+        assert prime>=3 and prime%2
+        if "table" not in r:
+            assert all(prime%k for k in range(3,isqrt(prime)+1,2))
         assert period==next(t for t in range(1,limit+1) if fib[t]%prime==0 and fib[t+1]%prime==1)
     for t in range(1,limit+1):
         remaining=gcd(fib[t],fib[t+1]-1)
@@ -48,13 +64,13 @@ def main():
     for layer in r["layers"]:
         q,j=layer["q"],layer["j"]
         group={p:t for p,t in active.items() if t%(q**j)==0}
-        assert group and group.keys()=={a["p"] for a in layer["primes"]}
+        assert group and group.keys()=={int(a["p"]) for a in layer["primes"]}
         other={p:t for p,t in active.items() if p not in group}
         stride=lcm(6,*other.values())
         assert stride==int(layer["stride"])
         budget=Fraction(0)
         for a in layer["primes"]:
-            prime,t=a["p"],a["period"]
+            prime,t=int(a["p"]),a["period"]
             assert group[prime]==t
             g=gcd(t,stride)
             assert g==a["g"]
@@ -64,7 +80,7 @@ def main():
             term_count+=1
         assert budget==Fraction(*map(int,layer["cost"])) and budget<1
         active=other
-    assert sorted(active)==sorted(r["core"])
+    assert sorted(active)==sorted(map(int,r["core"]))
     assert r["search"]["feasible"] is False
     print(json.dumps(dict(period_upper=limit,parity=parity,primes=len(periods),layers=len(r["layers"]),checked_fiber_bounds=term_count,core=len(active),certified_deletions=True)))
 if __name__=="__main__":main()
