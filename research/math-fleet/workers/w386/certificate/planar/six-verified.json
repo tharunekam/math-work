@@ -1,0 +1,2071 @@
+{
+  "status": "accepted",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "coordinates_sha256": "9f967cdd7035f9b9c3348cdedeb0fe765b7991d6a7a046aeccbce4e0daf2b29f",
+  "cases": 48,
+  "vertices": 15,
+  "modules": {
+    "PlanarData": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "f205a4f5522d9da6d40533364e16945234255ea28f055c440a0f074bf5511c98",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarData.olean",
+          "PlanarData.lean"
+        ],
+        "imports": {}
+      },
+      "exit": 0,
+      "seconds": 0.457,
+      "log": "",
+      "object_sha256": "71865c489b907375d6dcf2aa59704a4597e540c8adbc1f2312b8ced39c7dbe11"
+    },
+    "PlanarBits": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "bacbec8a5e0c152da275f27f82da7ccfb907459a5d707ac9ae32251bcccbc979",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarBits.olean",
+          "PlanarBits.lean"
+        ],
+        "imports": {
+          "PlanarData": "71865c489b907375d6dcf2aa59704a4597e540c8adbc1f2312b8ced39c7dbe11"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.427,
+      "log": "",
+      "object_sha256": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+    },
+    "PlanarSix": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "7bf6d756f837858c4e9c1b194b2f0a25b8fa32f53687700ca1adf82bac31a900",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarSix.olean",
+          "PlanarSix.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.58,
+      "log": "",
+      "object_sha256": "53ba44745125ff04f4445299d06b0ea68da986b82c69cde396440039b9288914"
+    },
+    "PlanarGeometry": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "9707c181e03d6b794a2fb285cb156427759c00fa4d17b37d5e685560623e574b",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarGeometry.olean",
+          "PlanarGeometry.lean"
+        ],
+        "imports": {
+          "PlanarSix": "53ba44745125ff04f4445299d06b0ea68da986b82c69cde396440039b9288914"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.594,
+      "log": "",
+      "object_sha256": "a0874adae6cc0ef913eefea59bb307002cf2f8def9f5d55e27033433296b7725"
+    },
+    "PlanarMask2": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "83effd0ea1b44e79d4eca7cbafb429e5542a340fc445a2850e4e78255b47f204",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarMask2.olean",
+          "PlanarMask2.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.348,
+      "log": "",
+      "object_sha256": "8a5b97dd218937422687afc2927089a88a7a6ea03946a3f96a4591aea4bb6461"
+    },
+    "PlanarMask3": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "590e99cf8df3da731eda798c2c959b9e828d84d8dd3c450ff783d2cc0b6f1089",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarMask3.olean",
+          "PlanarMask3.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.647,
+      "log": "",
+      "object_sha256": "fd3c652e8807703ef626177e487d489f5a864ed64d2981c9d9777a4820c8308e"
+    },
+    "PlanarMask4": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "0eabb0e78ea5978a9f489fb0f94fe16cff6ceac4f96a913b688f651ba2d7950a",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarMask4.olean",
+          "PlanarMask4.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.105,
+      "log": "",
+      "object_sha256": "41e86a2ef27a58b44fbc3c96e85c6f0d48bc9cf876fe123f31b3eca0f2bcc94e"
+    },
+    "PlanarFive0": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "627936e883d11d8a4c5e93ed81205522e9278b94af04757cd761159c5e839414",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarFive0.olean",
+          "PlanarFive0.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 3.243,
+      "log": "",
+      "object_sha256": "e066ad78bbea7794ea832430b1dee00c1f2b57ea54515af1e53e6a1e58dfb93e"
+    },
+    "PlanarFive1": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "aedec4f88d02b525bf9a7eead1e34bd1326dd568fa5195e3d648f4191f027b55",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarFive1.olean",
+          "PlanarFive1.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.476,
+      "log": "",
+      "object_sha256": "8771c95607b67a32fab7227826c4111bb4ad3a7e53fba7e09fd24412a636f822"
+    },
+    "PlanarFive2": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "503b9bc5ed0b1d87c575ac2c6e84b845f08172de54be448af411e8de4a36e22d",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarFive2.olean",
+          "PlanarFive2.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.991,
+      "log": "",
+      "object_sha256": "b2630ec8c24230ed61cf906a8af343e6d93d83cb8dcdfcdacd2b327b74a7b19b"
+    },
+    "PlanarFive3": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "686068dc74c82107234f27fb9b7b700c6063455063df4ad50a79a3a410b76e75",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarFive3.olean",
+          "PlanarFive3.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.905,
+      "log": "",
+      "object_sha256": "26f1bbf1cfaffe03f41ae99a8ca8876f7d08f8e95860f4103806a54dd80f3d26"
+    },
+    "PlanarFive4": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "e963a0abbe243a0e8568966b22afaf5e224b8926842f972e16cc7f738369e743",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarFive4.olean",
+          "PlanarFive4.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.4,
+      "log": "",
+      "object_sha256": "76fce638270c3175fbe455c15d8b4e903a703000519c4465ea750d7576ce6f89"
+    },
+    "PlanarMask5": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "aa95f568b7436fc74f0bd1b46e87d9a04062a10558580a5a7c89c09d818cbd4e",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarMask5.olean",
+          "PlanarMask5.lean"
+        ],
+        "imports": {
+          "PlanarFive0": "e066ad78bbea7794ea832430b1dee00c1f2b57ea54515af1e53e6a1e58dfb93e",
+          "PlanarFive1": "8771c95607b67a32fab7227826c4111bb4ad3a7e53fba7e09fd24412a636f822",
+          "PlanarFive2": "b2630ec8c24230ed61cf906a8af343e6d93d83cb8dcdfcdacd2b327b74a7b19b",
+          "PlanarFive3": "26f1bbf1cfaffe03f41ae99a8ca8876f7d08f8e95860f4103806a54dd80f3d26",
+          "PlanarFive4": "76fce638270c3175fbe455c15d8b4e903a703000519c4465ea750d7576ce6f89"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.415,
+      "log": "",
+      "object_sha256": "f2510422e77e1c956104e3130b9501765969cabccdb897c7ae36ac6b84ee317d"
+    },
+    "PlanarDepthData": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "e0c4e5c5e5d11858f72e898b6e97ce851db417d65c0adeb05214ee0f93fc6907",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarDepthData.olean",
+          "PlanarDepthData.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.407,
+      "log": "",
+      "object_sha256": "42df3060359457423ee2eea85b1a55d521b888b64c75e170e6966d21dba92e6a"
+    },
+    "PlanarMask6": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "0735c70b80c219d5cb5e24411ba34eaa8984aa347346d4b7f0a3a6a489215fa3",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarMask6.olean",
+          "PlanarMask6.lean"
+        ],
+        "imports": {
+          "PlanarDepthData": "42df3060359457423ee2eea85b1a55d521b888b64c75e170e6966d21dba92e6a"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.864,
+      "log": "",
+      "object_sha256": "fecb33317b15e52c1d1c4a7e0bebb9678f550e9c1450a7bb6ba43a862ddc57f0"
+    },
+    "PlanarSound": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "dc919b4fe7f4cc8a99d2748807d2bd4ffb40463c5d3ceb755de1fd730d560ec8",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarSound.olean",
+          "PlanarSound.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.661,
+      "log": "",
+      "object_sha256": "762db9a78491b0ef76fbe45ddf07df82d2376869d736af8e43e77c60c0ee7198"
+    },
+    "PlanarWitness": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "c652dd19cc8657126289cd1098e119441ed2e9826352318055baed1203a77432",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarWitness.olean",
+          "PlanarWitness.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.458,
+      "log": "",
+      "object_sha256": "028a33af81e033d23755c59f3911eabb607d001746edab97cb9002e404fa23c0"
+    },
+    "PlanarComplete": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "cc24a7a8c90111040fa5fa11ba60612363e18f0afe9260c6fdffc83b6ae1c7e6",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarComplete.olean",
+          "PlanarComplete.lean"
+        ],
+        "imports": {
+          "PlanarMask2": "8a5b97dd218937422687afc2927089a88a7a6ea03946a3f96a4591aea4bb6461",
+          "PlanarMask3": "fd3c652e8807703ef626177e487d489f5a864ed64d2981c9d9777a4820c8308e",
+          "PlanarMask4": "41e86a2ef27a58b44fbc3c96e85c6f0d48bc9cf876fe123f31b3eca0f2bcc94e",
+          "PlanarMask5": "f2510422e77e1c956104e3130b9501765969cabccdb897c7ae36ac6b84ee317d",
+          "PlanarMask6": "fecb33317b15e52c1d1c4a7e0bebb9678f550e9c1450a7bb6ba43a862ddc57f0",
+          "PlanarSound": "762db9a78491b0ef76fbe45ddf07df82d2376869d736af8e43e77c60c0ee7198",
+          "PlanarWitness": "028a33af81e033d23755c59f3911eabb607d001746edab97cb9002e404fa23c0"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.477,
+      "log": "",
+      "object_sha256": "338ce71ccfb9a47d970e7e23106b3bdfb13b364e8df79b16bd3708905fc8e646"
+    },
+    "PlanarTransfer": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "5609169b69a3f0ace2c29c437c94d08695f2d7fe4d5ccb10873479e1b02cf840",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarTransfer.olean",
+          "PlanarTransfer.lean"
+        ],
+        "imports": {
+          "PlanarComplete": "338ce71ccfb9a47d970e7e23106b3bdfb13b364e8df79b16bd3708905fc8e646"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.551,
+      "log": "",
+      "object_sha256": "ad19bf39143ecf62a9ac279befe518ccc34d9887cc21c6228762525bd5a659c1"
+    },
+    "PlanarCoordinatesData": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "d9aaf1c1c0fc4b87b6b4480399fd9c6717a5d2b6ac7a91f219dd6f5346483f58",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesData.olean",
+          "PlanarCoordinatesData.lean"
+        ],
+        "imports": {
+          "PlanarBits": "4f91137e7ced88f95fb7a1f5121d89e6ba3d2f955756d0114ff7a6e33f17c321"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.044,
+      "log": "",
+      "object_sha256": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+    },
+    "PlanarCoordinatesRows0": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "919d78755aaa9fd9d3876e3043236e212a8fc5c58cdf1ba0bed862edce0e46eb",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows0.olean",
+          "PlanarCoordinatesRows0.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.647,
+      "log": "",
+      "object_sha256": "d9f6cf4144041973a8f39ce7758e5712021b06bb20c8f465ba08016b8d4c761a"
+    },
+    "PlanarCoordinatesRows1": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "57ebcf5d8e95bafefc096f92fc8c0a4f73c417b9a04d91a744d24df8ffffbb39",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows1.olean",
+          "PlanarCoordinatesRows1.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.173,
+      "log": "",
+      "object_sha256": "3a4ef90ac14790028afbf03c2e707d9075659817351a1ffd98036bc975ac1773"
+    },
+    "PlanarCoordinatesRows2": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "73bd3dc009d83ea27306149059aea3ff527bedaf4a15d521b857bb8a3fc46991",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows2.olean",
+          "PlanarCoordinatesRows2.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.667,
+      "log": "",
+      "object_sha256": "41a8ef6bfb1655c46618e23eb97bcdcfcb7251361e8215c40d260dd804271942"
+    },
+    "PlanarCoordinatesRows3": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "47cc70f22821f58cb7243e4cb3cc013e0e12bbf28e21c3054388b089256f14d6",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows3.olean",
+          "PlanarCoordinatesRows3.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.704,
+      "log": "",
+      "object_sha256": "3471257dd0946f78f494eb89831694cfa6e206946c0f0237da0ac42b017d3ef3"
+    },
+    "PlanarCoordinatesRows4": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "4fd0a1ac96b399b853e50d0f56bbcd930b692ea5c223c3507d1aec56dea89bd5",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows4.olean",
+          "PlanarCoordinatesRows4.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.651,
+      "log": "",
+      "object_sha256": "df1877209e7d92fefde39a0c1edf47dcf165a62dd04e8c3490e751f2a8e258e5"
+    },
+    "PlanarCoordinatesRows5": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "d1e5ffd735abdc6d6a0f7e4fb951c488eb8189c5f44d36d6f358164dc1abae67",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows5.olean",
+          "PlanarCoordinatesRows5.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.833,
+      "log": "",
+      "object_sha256": "c250a28a4470ed29e958c0f756d00cedd69abd4d4d9350bc637f5b885de578c0"
+    },
+    "PlanarCoordinatesRows6": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "42018f18485571c759aeed20f7c844c442d424b24fe6c7d83aaf42af73cf59ee",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows6.olean",
+          "PlanarCoordinatesRows6.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 3.159,
+      "log": "",
+      "object_sha256": "6df09bd0e896267f55d960e7e30d7afa4c84ebe459b4f81c7eafcd9d91d7603d"
+    },
+    "PlanarCoordinatesRows7": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "11a5638d17b32399facb2ba00c21bec6264e05950755394c8a88b1bd3af2bd8f",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows7.olean",
+          "PlanarCoordinatesRows7.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 3.681,
+      "log": "",
+      "object_sha256": "6555985f26a9ed2bc7f4729dabe2c68d3d1af7871c07cd58d19dc539c1cf3d64"
+    },
+    "PlanarCoordinatesRows8": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "db6f8fc335cf7db5960617574e3cb74550bd6de94752df356e74ad502ce70d38",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows8.olean",
+          "PlanarCoordinatesRows8.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.887,
+      "log": "",
+      "object_sha256": "1cf23dc60ed46be08424c1dca0dd3a998b42965a98c8d486eaaddd53e419436d"
+    },
+    "PlanarCoordinatesRows9": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "6961d7665e5d27194761f8cc4274c1d767e588e6be05f7e3c841a99811dde020",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows9.olean",
+          "PlanarCoordinatesRows9.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 3.471,
+      "log": "",
+      "object_sha256": "f6aaec2b1912d64be6cc1096e997b4c6ecdb3719316be36931dd69bcee3e51fa"
+    },
+    "PlanarCoordinatesRows10": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "33fa997514e9de09810a8d1dd9262639fc08f66a00c56f25a77d90df243d9d6a",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows10.olean",
+          "PlanarCoordinatesRows10.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.349,
+      "log": "",
+      "object_sha256": "131540eae11fcb957705cfe0b4ecd70720bb271f9693515ababedbf2b8ccdf56"
+    },
+    "PlanarCoordinatesRows11": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "cbf417305ff997dfca01232ca4bd596e832b13937807cac3b36306e0ba46b46a",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows11.olean",
+          "PlanarCoordinatesRows11.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.228,
+      "log": "",
+      "object_sha256": "001b28658f275f3a27166dc9133123ae184820b4188259017ac178e32ba32223"
+    },
+    "PlanarCoordinatesRows12": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "6b21ad33859b671499a9f87313c615af1dd0c664127ec146fb4287a04e8d4612",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows12.olean",
+          "PlanarCoordinatesRows12.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.799,
+      "log": "",
+      "object_sha256": "e0011a9792ff36d84c7252302466eb5f3142b7dcbff1aba36291563573fec362"
+    },
+    "PlanarCoordinatesRows13": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "be49161816dd696a41aa335f4b9fcb75e0c0876df8b93893c332903ebeefcfc1",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows13.olean",
+          "PlanarCoordinatesRows13.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.072,
+      "log": "",
+      "object_sha256": "a5d8abb2a817b4c77a6b60101757eafaae509186bea174336e6fb857d55eeee6"
+    },
+    "PlanarCoordinatesRows14": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "66e56793ae0223bb7e8b70d5bc7e4d8a46f7af321abce3eb6a0dc6d9d3c6a79a",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows14.olean",
+          "PlanarCoordinatesRows14.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.627,
+      "log": "",
+      "object_sha256": "88b2dcd731673ba6f6b7c066c3cb7aa23baa14dd72a4130da85420e8fee0bef9"
+    },
+    "PlanarCoordinatesRows15": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "543a11cb662ddac988c5b49b995f4ad19c760f221cb80aed78a030eeaae1e7d7",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows15.olean",
+          "PlanarCoordinatesRows15.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.027,
+      "log": "",
+      "object_sha256": "edd051a7c913decf7dbae4a735eddc460c21fc2f576241f59d8f54ed2c98ca81"
+    },
+    "PlanarCoordinatesRows16": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "517a6cb74d9f243b76066e9536286a309f6610a435117634eec1ef2568007f43",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows16.olean",
+          "PlanarCoordinatesRows16.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.607,
+      "log": "",
+      "object_sha256": "db9cad2befc63bbfb82d1d263a980444a974dd27bdb37fb57102a30044e7c799"
+    },
+    "PlanarCoordinatesRows17": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "16375f6fe02a157cd87522c6a7be8bcf48cb3fd8e87b794f04338d8a4c3180b6",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows17.olean",
+          "PlanarCoordinatesRows17.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.643,
+      "log": "",
+      "object_sha256": "0fa1c2dcf6ee974f76fdbc60be137008adc2e2a1bd1845f0de3cbf57d8bdbba1"
+    },
+    "PlanarCoordinatesRows18": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "271ae60ae71dd0715e1d39d4f3f6d67b5ae462f88b78c1f7c6258245881f4caa",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows18.olean",
+          "PlanarCoordinatesRows18.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.498,
+      "log": "",
+      "object_sha256": "e3bcd3ada4eace8f247f3de2e42859c8f0c23596849a48514bd60b43a7234b22"
+    },
+    "PlanarCoordinatesRows19": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "243e3b76a0760afb8a3bca2edcbc270d3acb10dfb37bc302a0f9448b7f90985e",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows19.olean",
+          "PlanarCoordinatesRows19.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.49,
+      "log": "",
+      "object_sha256": "1fbe5d337fad54611b3650cda139548614275c98a6473caa325f1864ddbfa556"
+    },
+    "PlanarCoordinatesRows20": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "c29333bb2b0852c812abcf801ece995fb347c05c5c08a9c4beba6ab1614fa341",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows20.olean",
+          "PlanarCoordinatesRows20.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.75,
+      "log": "",
+      "object_sha256": "ce01c0a357b447ca24b52a43ea411b3311db557cb0333e5eb2094beb6a41c520"
+    },
+    "PlanarCoordinatesRows21": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "16a2286c73c6218387163867ab1889f611f8482ad07e9d9bf3921d7db22dda19",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows21.olean",
+          "PlanarCoordinatesRows21.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.832,
+      "log": "",
+      "object_sha256": "872705cbba8d540da3ed9955a77c91bf4f2487ed5f861ba7b415587a2ba92d6e"
+    },
+    "PlanarCoordinatesRows22": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "0d291ef53d3a86a296a4d9ab0697e5043a29f4426e80cf6c3f27dc696c1f0780",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows22.olean",
+          "PlanarCoordinatesRows22.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.665,
+      "log": "",
+      "object_sha256": "a6b29c5dd2d01e433adad86bb90f0e4dfb3a42e189f6e2cc3a36cb35a8040b96"
+    },
+    "PlanarCoordinatesRows23": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "61d79de4c8c2ebcd76322b9a4e22e13d142159b2189ba26efcf832535c99f6b0",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinatesRows23.olean",
+          "PlanarCoordinatesRows23.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesData": "e5aedaa8e1c393fb9832f660ec8ab7151ec694e58fde5b52938b3496c2f9f1d3"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.766,
+      "log": "",
+      "object_sha256": "2e09db9f50d15a9192eb1c1a5238b28970d9f39dabb053c9aa6071eaa6e9b0e0"
+    },
+    "PlanarCoordinates": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "e809483c7cdced4f0409d222227ac37fd43c10d5695c8392bd1b0f1fa9a02b4a",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "PlanarCoordinates.olean",
+          "PlanarCoordinates.lean"
+        ],
+        "imports": {
+          "PlanarCoordinatesRows0": "d9f6cf4144041973a8f39ce7758e5712021b06bb20c8f465ba08016b8d4c761a",
+          "PlanarCoordinatesRows1": "3a4ef90ac14790028afbf03c2e707d9075659817351a1ffd98036bc975ac1773",
+          "PlanarCoordinatesRows2": "41a8ef6bfb1655c46618e23eb97bcdcfcb7251361e8215c40d260dd804271942",
+          "PlanarCoordinatesRows3": "3471257dd0946f78f494eb89831694cfa6e206946c0f0237da0ac42b017d3ef3",
+          "PlanarCoordinatesRows4": "df1877209e7d92fefde39a0c1edf47dcf165a62dd04e8c3490e751f2a8e258e5",
+          "PlanarCoordinatesRows5": "c250a28a4470ed29e958c0f756d00cedd69abd4d4d9350bc637f5b885de578c0",
+          "PlanarCoordinatesRows6": "6df09bd0e896267f55d960e7e30d7afa4c84ebe459b4f81c7eafcd9d91d7603d",
+          "PlanarCoordinatesRows7": "6555985f26a9ed2bc7f4729dabe2c68d3d1af7871c07cd58d19dc539c1cf3d64",
+          "PlanarCoordinatesRows8": "1cf23dc60ed46be08424c1dca0dd3a998b42965a98c8d486eaaddd53e419436d",
+          "PlanarCoordinatesRows9": "f6aaec2b1912d64be6cc1096e997b4c6ecdb3719316be36931dd69bcee3e51fa",
+          "PlanarCoordinatesRows10": "131540eae11fcb957705cfe0b4ecd70720bb271f9693515ababedbf2b8ccdf56",
+          "PlanarCoordinatesRows11": "001b28658f275f3a27166dc9133123ae184820b4188259017ac178e32ba32223",
+          "PlanarCoordinatesRows12": "e0011a9792ff36d84c7252302466eb5f3142b7dcbff1aba36291563573fec362",
+          "PlanarCoordinatesRows13": "a5d8abb2a817b4c77a6b60101757eafaae509186bea174336e6fb857d55eeee6",
+          "PlanarCoordinatesRows14": "88b2dcd731673ba6f6b7c066c3cb7aa23baa14dd72a4130da85420e8fee0bef9",
+          "PlanarCoordinatesRows15": "edd051a7c913decf7dbae4a735eddc460c21fc2f576241f59d8f54ed2c98ca81",
+          "PlanarCoordinatesRows16": "db9cad2befc63bbfb82d1d263a980444a974dd27bdb37fb57102a30044e7c799",
+          "PlanarCoordinatesRows17": "0fa1c2dcf6ee974f76fdbc60be137008adc2e2a1bd1845f0de3cbf57d8bdbba1",
+          "PlanarCoordinatesRows18": "e3bcd3ada4eace8f247f3de2e42859c8f0c23596849a48514bd60b43a7234b22",
+          "PlanarCoordinatesRows19": "1fbe5d337fad54611b3650cda139548614275c98a6473caa325f1864ddbfa556",
+          "PlanarCoordinatesRows20": "ce01c0a357b447ca24b52a43ea411b3311db557cb0333e5eb2094beb6a41c520",
+          "PlanarCoordinatesRows21": "872705cbba8d540da3ed9955a77c91bf4f2487ed5f861ba7b415587a2ba92d6e",
+          "PlanarCoordinatesRows22": "a6b29c5dd2d01e433adad86bb90f0e4dfb3a42e189f6e2cc3a36cb35a8040b96",
+          "PlanarCoordinatesRows23": "2e09db9f50d15a9192eb1c1a5238b28970d9f39dabb053c9aa6071eaa6e9b0e0"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.487,
+      "log": "",
+      "object_sha256": "144fdcab0f3d2cb8c83053e8d9044246574b461f63614b999827f38be3e787db"
+    },
+    "PlanarTheorem": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "a54b9dd6d2c03440f4cdd10eec52cfaf98798284077df2f7692bb530cfbde7fd",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarTheorem.olean",
+          "PlanarTheorem.lean"
+        ],
+        "imports": {
+          "PlanarGeometry": "a0874adae6cc0ef913eefea59bb307002cf2f8def9f5d55e27033433296b7725",
+          "PlanarTransfer": "ad19bf39143ecf62a9ac279befe518ccc34d9887cc21c6228762525bd5a659c1",
+          "PlanarCoordinates": "144fdcab0f3d2cb8c83053e8d9044246574b461f63614b999827f38be3e787db"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.871,
+      "log": "",
+      "object_sha256": "8fafad19971dbc40eed8b8a15781fee1e7001db17d318eba0566cb644aec49ce"
+    },
+    "Audit": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "9973920a8f86674f4da7ec887c1ecdbc8199651b0ece46c96596e33c24c28585",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "Audit.lean"
+        ],
+        "imports": {
+          "PlanarTheorem": "8fafad19971dbc40eed8b8a15781fee1e7001db17d318eba0566cb644aec49ce"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.3,
+      "log": "'W386Planar.planar_deletions_without_convex_six' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W386Planar.planar_deletion_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W386Planar.sixHasInterior' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W386Planar.sixForcesOutcome' depends on axioms: [propext, Quot.sound]\n'W386Planar.model_eq_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W386Planar.area_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W386Planar.x_strict' depends on axioms: [propext, Quot.sound]\n"
+    },
+    "SixData": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "69d12b03f39460152afc1087552f61f52c7d1bc698a1c3d2cff086bcc6d3e49a",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixData.olean",
+          "SixData.lean"
+        ],
+        "imports": {}
+      },
+      "exit": 0,
+      "seconds": 0.561,
+      "log": "",
+      "object_sha256": "0fb7a6fa5b74cbab2330fc6904b6c324d0c24bfca7581a6b057e8125d90656eb"
+    },
+    "SixBits": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "7a07a3858b82c648ec268501c03b2de586403a95671ed37d2fa68ead2c395c22",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixBits.olean",
+          "SixBits.lean"
+        ],
+        "imports": {
+          "SixData": "0fb7a6fa5b74cbab2330fc6904b6c324d0c24bfca7581a6b057e8125d90656eb",
+          "PlanarWitness": "028a33af81e033d23755c59f3911eabb607d001746edab97cb9002e404fa23c0"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.317,
+      "log": "",
+      "object_sha256": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+    },
+    "SixMask2": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "d0b2c5c465ead2342747ca03b9d06ba5dfc4afb8f8466af65563f14a11d30004",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixMask2.olean",
+          "SixMask2.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.583,
+      "log": "",
+      "object_sha256": "481f4ec00e918d873a2c4b0570066a58d696e1747d6d5e55fe080a3571998339"
+    },
+    "SixMask3": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "d6bafadce3c8b7547026aea24ee4e75d5a36600d687517ab198e668a7385c333",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixMask3.olean",
+          "SixMask3.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.756,
+      "log": "",
+      "object_sha256": "60b462dee3adb60b8a5efd319127b44d5d44008cc6842bae425a1ec8d0c8c619"
+    },
+    "SixFour0": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "4231918e35d9417108b0545d74c4f7b7f306d1e2e011711aa10c0f56a364553b",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFour0.olean",
+          "SixFour0.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.664,
+      "log": "",
+      "object_sha256": "a4bf1d3d681abd21458c697eec9537e9fe532901af13f4b32b02dca82b895c45"
+    },
+    "SixFour1": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "bedee0073c984f6932d196abc045ef03842fcb00c97e7df824d60903a95a2031",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFour1.olean",
+          "SixFour1.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.871,
+      "log": "",
+      "object_sha256": "c89acfda2124b98277b0f12e00b78f161c7c96566c850e9c4065ac28859372ba"
+    },
+    "SixFour2": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "ccd489d9783758f591d6e14dfe68ce8db09d11a69d6bfb3694ec4ff30cf8d332",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFour2.olean",
+          "SixFour2.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.722,
+      "log": "",
+      "object_sha256": "245afcfc3863980cf5ef476d6a79b7500a95183f5210d74349d5e5dbdf7c3cde"
+    },
+    "SixFour3": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "2b268ef3d3889a2b703fae4b69a4f43b42ac9f9dafc1e5d878417c7dacd26221",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFour3.olean",
+          "SixFour3.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.77,
+      "log": "",
+      "object_sha256": "7e8e0a9950bc1d0addf8144a974bfa5357b3088f953835975dfe4be9bfea3fa6"
+    },
+    "SixFour4": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "4dda68785a550a8f2007cb41c80fc991e385b83e45a1e3938293f4e568d3111f",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFour4.olean",
+          "SixFour4.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.505,
+      "log": "",
+      "object_sha256": "f234217f3927157072682e41f2372f3869c8d5ca9a95058de3a1e2e8621bc289"
+    },
+    "SixMask4": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "e0c483df3142e36ebcc5a72b02e115ef279bc2bed1ccd6bca9579f66b0ec4fed",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixMask4.olean",
+          "SixMask4.lean"
+        ],
+        "imports": {
+          "SixFour0": "a4bf1d3d681abd21458c697eec9537e9fe532901af13f4b32b02dca82b895c45",
+          "SixFour1": "c89acfda2124b98277b0f12e00b78f161c7c96566c850e9c4065ac28859372ba",
+          "SixFour2": "245afcfc3863980cf5ef476d6a79b7500a95183f5210d74349d5e5dbdf7c3cde",
+          "SixFour3": "7e8e0a9950bc1d0addf8144a974bfa5357b3088f953835975dfe4be9bfea3fa6",
+          "SixFour4": "f234217f3927157072682e41f2372f3869c8d5ca9a95058de3a1e2e8621bc289"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.632,
+      "log": "",
+      "object_sha256": "e17e974406e47adaaf609f1c9e924e14da4e07979435f3424d093ffa0f8d46e6"
+    },
+    "SixFive0": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "81d888198b18e9db292b6195328449be2a2557d19cca5b77a6c7998f85737dcd",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive0.olean",
+          "SixFive0.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.296,
+      "log": "",
+      "object_sha256": "875dd36ebf537c4bc0d798b6a6d3e4611e028f9db3385933c6823b8e156cebbe"
+    },
+    "SixFive1": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "80d478adb6e22fd407fd8f26aeab7f970c841193f6394b2c17e61f0672dbf89c",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive1.olean",
+          "SixFive1.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.553,
+      "log": "",
+      "object_sha256": "23ab96473030d4eaccec1212f410230521457cec4c4eabc4fbe9f086c58f90a2"
+    },
+    "SixFive2": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "b6845c8db3c3c696bb1de6ed258f42945f71912e52a861a2a17dc3538b1bbff2",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive2.olean",
+          "SixFive2.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 3.109,
+      "log": "",
+      "object_sha256": "421f0de95994a1be33315f25b46f7c98f7e3aaee7de0f7d66e7ac3b27efe25dc"
+    },
+    "SixFive3": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "66227e357ff74adb9c0db09f7baa5b1f7a545592f6a64e36d0d336ae46b43c4f",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive3.olean",
+          "SixFive3.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.037,
+      "log": "",
+      "object_sha256": "083844e66426e88dedaf4697009af870c70ff421d674444aef1e08cb4b752a4a"
+    },
+    "SixFive4": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "df76319b37f72176e58d1aca2aefd4e37651a3ff550bc04f4ab6649de8a5cd51",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive4.olean",
+          "SixFive4.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.969,
+      "log": "",
+      "object_sha256": "bed2fc2143674e7f974c44f5aa100bf9c0f76eb3f514408f7394b7ca23f4347f"
+    },
+    "SixFive5": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "11d7ba7083bbd5613c8096a0be8d06264ec772ad812c496c4bfa0f3fb01bb13e",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive5.olean",
+          "SixFive5.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.582,
+      "log": "",
+      "object_sha256": "7fb6f651ab0b620f2470ab05444da4f3916b54ed8f0f0298e47d2eb7f5329758"
+    },
+    "SixFive6": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "67859af22230c20f27890ba25776190ff55abd5b4709b94515040c5d038ba18e",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive6.olean",
+          "SixFive6.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.551,
+      "log": "",
+      "object_sha256": "289d03d255872a100e282e072234d914aa92ef9d91433e836d6b8f6ba3f7def5"
+    },
+    "SixFive7": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "abb2d06529869aa50919fe8ab81d0741231a48f71420ab419a3269b3e573a41a",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive7.olean",
+          "SixFive7.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.181,
+      "log": "",
+      "object_sha256": "b3169345e4d51a9c965b27f6ee4bbdeddb58d64b99e8ca845e07c7fd8e216361"
+    },
+    "SixFive8": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "5a604c3dfebc65ad13a838e1f0e029906954d83905372cefe9d81459c252e3e4",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive8.olean",
+          "SixFive8.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.436,
+      "log": "",
+      "object_sha256": "e8f2132551a05bf48020b6a604c17bd9ce3cf12e5835dd0b0422e63328e5c70c"
+    },
+    "SixFive9": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "bc461f01d37880160a5c8874caabe5d8c129b183c586680090535dab433fe889",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive9.olean",
+          "SixFive9.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.49,
+      "log": "",
+      "object_sha256": "1dbdccc2efbe34e4541e5fa8a64b105addca44ae9bc1078f4c59cf045d2732a2"
+    },
+    "SixFive10": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "25377f26dd09f5bb16a67d51eb4c47d5723ff4fe9da980a9b860b2f5fc5675c5",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive10.olean",
+          "SixFive10.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.803,
+      "log": "",
+      "object_sha256": "ec7540b0b9253b369c4d539c90194f536d490fac7f0c47289204a946c518f7ea"
+    },
+    "SixFive11": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "1330b1240121c02bf6bbcbccf889cba39077ece563121a57064140b4fccf656a",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive11.olean",
+          "SixFive11.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.661,
+      "log": "",
+      "object_sha256": "46ebe377dc87ae207187ffd0e72e8403ce46d20819354a26883f671ca84ad308"
+    },
+    "SixFive12": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "e4cebd029d52bb99b4d9b05bb9003b720a3a26760b3dfe55752de88ee696be47",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive12.olean",
+          "SixFive12.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.617,
+      "log": "",
+      "object_sha256": "9d306aeb8e20a385cf33c223d8aa013127be1f25905283b9385d8cad5315b10c"
+    },
+    "SixFive13": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "51cd3fe74427aed34cb7bf00811c279b5bf78223db920f3f8bf6648e90b81cc0",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive13.olean",
+          "SixFive13.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.691,
+      "log": "",
+      "object_sha256": "2386815eb6f523ae4fa638470fbb2f5505445f5d100434e337c883767a3e2f62"
+    },
+    "SixFive14": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "96c072ad9200d98f24d9d4c79b0b8cbe3269299920a5571d77b3b1cf2ce67ce7",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixFive14.olean",
+          "SixFive14.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.842,
+      "log": "",
+      "object_sha256": "7d4c1e41d4d3fb5ecaaaa9fc4fbb8b184bf3e64964e7b9ce9b7e328019939931"
+    },
+    "SixMask5": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "4b97c1a741862de64123c1719adeb4d522f7f1512e432435b75e577f86e4df4f",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixMask5.olean",
+          "SixMask5.lean"
+        ],
+        "imports": {
+          "SixFive0": "875dd36ebf537c4bc0d798b6a6d3e4611e028f9db3385933c6823b8e156cebbe",
+          "SixFive1": "23ab96473030d4eaccec1212f410230521457cec4c4eabc4fbe9f086c58f90a2",
+          "SixFive2": "421f0de95994a1be33315f25b46f7c98f7e3aaee7de0f7d66e7ac3b27efe25dc",
+          "SixFive3": "083844e66426e88dedaf4697009af870c70ff421d674444aef1e08cb4b752a4a",
+          "SixFive4": "bed2fc2143674e7f974c44f5aa100bf9c0f76eb3f514408f7394b7ca23f4347f",
+          "SixFive5": "7fb6f651ab0b620f2470ab05444da4f3916b54ed8f0f0298e47d2eb7f5329758",
+          "SixFive6": "289d03d255872a100e282e072234d914aa92ef9d91433e836d6b8f6ba3f7def5",
+          "SixFive7": "b3169345e4d51a9c965b27f6ee4bbdeddb58d64b99e8ca845e07c7fd8e216361",
+          "SixFive8": "e8f2132551a05bf48020b6a604c17bd9ce3cf12e5835dd0b0422e63328e5c70c",
+          "SixFive9": "1dbdccc2efbe34e4541e5fa8a64b105addca44ae9bc1078f4c59cf045d2732a2",
+          "SixFive10": "ec7540b0b9253b369c4d539c90194f536d490fac7f0c47289204a946c518f7ea",
+          "SixFive11": "46ebe377dc87ae207187ffd0e72e8403ce46d20819354a26883f671ca84ad308",
+          "SixFive12": "9d306aeb8e20a385cf33c223d8aa013127be1f25905283b9385d8cad5315b10c",
+          "SixFive13": "2386815eb6f523ae4fa638470fbb2f5505445f5d100434e337c883767a3e2f62",
+          "SixFive14": "7d4c1e41d4d3fb5ecaaaa9fc4fbb8b184bf3e64964e7b9ce9b7e328019939931"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.913,
+      "log": "",
+      "object_sha256": "98754114371f395e73d5310515e4cd33a959b5f01d14d6d1c584c1704976172d"
+    },
+    "SixMask6": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "7f42211164fab1059b20ee0994aac8d385fb7b7824c7b9c6dd95073b9795a821",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixMask6.olean",
+          "SixMask6.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.487,
+      "log": "",
+      "object_sha256": "c0d199e11a458e0297b08b5fd6f1ba01159bb6684404288f033dd228f398725c"
+    },
+    "SixSound": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "b040b0af0282387fdf537aca1d9dc446d54560334e60b4378c1af646235ca6d5",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixSound.olean",
+          "SixSound.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.44,
+      "log": "",
+      "object_sha256": "4f9fff62b5ed9dfdac556dd86ffc307ef961e5fdc19025e2d73ad6a166374446"
+    },
+    "SixViews": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "96ecc37d9edb8c34366c8d03cc3cccbdddb63b2117cff069fba2c9c5482efb69",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "SixViews.olean",
+          "SixViews.lean"
+        ],
+        "imports": {
+          "SixBits": "e112a2742b0b1dac1433a5a0e4b5e7721168adac32458dc85de00fc8e242938d",
+          "PlanarGeometry": "a0874adae6cc0ef913eefea59bb307002cf2f8def9f5d55e27033433296b7725"
+        }
+      },
+      "exit": 0,
+      "seconds": 6.293,
+      "log": "",
+      "object_sha256": "c7dcbf0637d8a710811519f1c827e0c40625769f05fcae986ad0130c10c3c0e5"
+    },
+    "SixView0": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "2b466d8c7ae4dcad32537f198a16436dae47c0167a7b7f0d7ead0491dd432ec0",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "SixView0.olean",
+          "SixView0.lean"
+        ],
+        "imports": {
+          "SixViews": "c7dcbf0637d8a710811519f1c827e0c40625769f05fcae986ad0130c10c3c0e5"
+        }
+      },
+      "exit": 0,
+      "seconds": 4.95,
+      "log": "",
+      "object_sha256": "88d6d0d5f952f6fdf9d9fa5020f601ecce998cc1f7428dd150fb5181110c667e"
+    },
+    "SixView1": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "c2c8da1dd44a8566046d52d5a7d0be65d3d52035733670f9997bf17625bd3059",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "SixView1.olean",
+          "SixView1.lean"
+        ],
+        "imports": {
+          "SixViews": "c7dcbf0637d8a710811519f1c827e0c40625769f05fcae986ad0130c10c3c0e5"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.489,
+      "log": "",
+      "object_sha256": "7ee23d6970e731c7d3e89d285feb7cf443545d70108f467122b16a48ea8d8742"
+    },
+    "SixView2": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "5f4ced6050fae161aa0dddff0059e8dd3248902da1bd494fcdd58a77b9610a69",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "SixView2.olean",
+          "SixView2.lean"
+        ],
+        "imports": {
+          "SixViews": "c7dcbf0637d8a710811519f1c827e0c40625769f05fcae986ad0130c10c3c0e5"
+        }
+      },
+      "exit": 0,
+      "seconds": 3.38,
+      "log": "",
+      "object_sha256": "864d9cf44747fa8c7b930cb7d069629ad3df2ca816161754f2d1140eec491d92"
+    },
+    "SixView3": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "6ea959d9eb1f7d400a86a2f8cb06230a53b6a3cc15d95b22ddb18218263335f6",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "SixView3.olean",
+          "SixView3.lean"
+        ],
+        "imports": {
+          "SixViews": "c7dcbf0637d8a710811519f1c827e0c40625769f05fcae986ad0130c10c3c0e5"
+        }
+      },
+      "exit": 0,
+      "seconds": 5.656,
+      "log": "",
+      "object_sha256": "d434633e0bcf272eabf0a64176644aa5db0f12afada0b990ee14fac143085e05"
+    },
+    "SixView4": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "c147b45db22fec06a0f64cbac79240f97be6e4edd27f0de4ac9c24fc9b9f6eb4",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "SixView4.olean",
+          "SixView4.lean"
+        ],
+        "imports": {
+          "SixViews": "c7dcbf0637d8a710811519f1c827e0c40625769f05fcae986ad0130c10c3c0e5"
+        }
+      },
+      "exit": 0,
+      "seconds": 2.581,
+      "log": "",
+      "object_sha256": "7ef2db65948186f4a61680fdf4a8a187cc8972a2eb267b2a91b0129543a194da"
+    },
+    "SixView5": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "4a4a41d323b61d08b4d2007099d9ca5fd6774056dc7044667cae0fd287eb953a",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-o",
+          "SixView5.olean",
+          "SixView5.lean"
+        ],
+        "imports": {
+          "SixViews": "c7dcbf0637d8a710811519f1c827e0c40625769f05fcae986ad0130c10c3c0e5"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.393,
+      "log": "",
+      "object_sha256": "4284d835cd518451c58a57c1776aab1b1601029b8c1161d2dc94acf073d25c5d"
+    },
+    "SixCover": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "c207aeebccc46bf743b13e8f25c7dc85c685bcb504686f0c61d760e432aa1e5f",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixCover.olean",
+          "SixCover.lean"
+        ],
+        "imports": {
+          "SixMask2": "481f4ec00e918d873a2c4b0570066a58d696e1747d6d5e55fe080a3571998339",
+          "SixMask3": "60b462dee3adb60b8a5efd319127b44d5d44008cc6842bae425a1ec8d0c8c619",
+          "SixMask4": "e17e974406e47adaaf609f1c9e924e14da4e07979435f3424d093ffa0f8d46e6",
+          "SixMask5": "98754114371f395e73d5310515e4cd33a959b5f01d14d6d1c584c1704976172d",
+          "SixMask6": "c0d199e11a458e0297b08b5fd6f1ba01159bb6684404288f033dd228f398725c",
+          "SixSound": "4f9fff62b5ed9dfdac556dd86ffc307ef961e5fdc19025e2d73ad6a166374446",
+          "PlanarTransfer": "ad19bf39143ecf62a9ac279befe518ccc34d9887cc21c6228762525bd5a659c1",
+          "SixView0": "88d6d0d5f952f6fdf9d9fa5020f601ecce998cc1f7428dd150fb5181110c667e",
+          "SixView1": "7ee23d6970e731c7d3e89d285feb7cf443545d70108f467122b16a48ea8d8742",
+          "SixView2": "864d9cf44747fa8c7b930cb7d069629ad3df2ca816161754f2d1140eec491d92",
+          "SixView3": "d434633e0bcf272eabf0a64176644aa5db0f12afada0b990ee14fac143085e05",
+          "SixView4": "7ef2db65948186f4a61680fdf4a8a187cc8972a2eb267b2a91b0129543a194da",
+          "SixView5": "4284d835cd518451c58a57c1776aab1b1601029b8c1161d2dc94acf073d25c5d"
+        }
+      },
+      "exit": 0,
+      "seconds": 1.577,
+      "log": "",
+      "object_sha256": "7ed0d229cb0828669c311bc2d3471e832692775aca35efd7fb1b647ce6f8fff7"
+    },
+    "PlanarCoverLower": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "12115c2c2c193997863c2c4e8199a189a8375519ad9da041b4a00afc94cd60fa",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "PlanarCoverLower.olean",
+          "PlanarCoverLower.lean"
+        ],
+        "imports": {
+          "PlanarWitness": "028a33af81e033d23755c59f3911eabb607d001746edab97cb9002e404fa23c0"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.913,
+      "log": "",
+      "object_sha256": "d206ba5dbedfa0935b04ab92414d3f7f34a870126bfa87ef72a4b6727f010c95"
+    },
+    "SixMinimum": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "e04027e55dc88c6a3ca122553da7fbf3d6dde4af9527fbb2e25fa450f95f256f",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "-o",
+          "SixMinimum.olean",
+          "SixMinimum.lean"
+        ],
+        "imports": {
+          "SixCover": "7ed0d229cb0828669c311bc2d3471e832692775aca35efd7fb1b647ce6f8fff7",
+          "PlanarCoverLower": "d206ba5dbedfa0935b04ab92414d3f7f34a870126bfa87ef72a4b6727f010c95"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.345,
+      "log": "",
+      "object_sha256": "4ba534c979cddff14b92a22bd5aab9ee5538b0ea833f42fab2a4f7dffe23f9ef"
+    },
+    "OptimalityAudit": {
+      "inputs": {
+        "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+        "source_sha256": "143309048822b6b04bd21638fe9fa33915753f2380d709e3f80a5dd751930e5c",
+        "command": [
+          "/workspace/scratch/1c41aaaeb7a7/checker-runtime/lean/bin/lean",
+          "-j1",
+          "-M750",
+          "-DwarningAsError=true",
+          "-DmaxRecDepth=100000",
+          "-DmaxHeartbeats=1000000",
+          "OptimalityAudit.lean"
+        ],
+        "imports": {
+          "SixMinimum": "4ba534c979cddff14b92a22bd5aab9ee5538b0ea833f42fab2a4f7dffe23f9ef"
+        }
+      },
+      "exit": 0,
+      "seconds": 0.3,
+      "log": "'W386Planar.five_cannot_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W386SixCover.six_cover' depends on axioms: [propext, Quot.sound]\n'W386SixCover.view_properties' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W386SixCover.hasCover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  },
+  "fresh_imports": [
+    "Audit",
+    "OptimalityAudit"
+  ],
+  "six_views_sha256": "c8058bd660642b37af55814dc715e2ec24e98fcfc754900a601f0e978bec0cea"
+}

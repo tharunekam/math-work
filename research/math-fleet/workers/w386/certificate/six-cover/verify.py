@@ -9,7 +9,7 @@ planar = here.parent/'planar'
 binary = Path(sys.argv[1]).resolve()
 version = subprocess.check_output([str(binary),'--version'],text=True).strip()
 assert '4.33.1' in version and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
-mods=['SixData','SixBits','SixMask2','SixMask3','SixMask4',*['SixFive'+str(i) for i in range(5)],
+mods=['SixData','SixBits','SixMask2','SixMask3',*['SixFour'+str(i) for i in range(5)],'SixMask4',*['SixFive'+str(i) for i in range(15)],
       'SixMask5','SixMask6','SixSound','SixViews',*['SixView'+str(i) for i in range(6)],'SixCover','SixAudit']
 def digest(p):return sha256(p.read_bytes()).hexdigest()
 base={}

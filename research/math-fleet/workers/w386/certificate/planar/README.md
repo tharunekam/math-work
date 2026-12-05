@@ -13,3 +13,9 @@ The finite Lean theorem is `W386Planar.planar_deletions_without_convex_six`. A f
 Two independent integer calculations checked each six-subset by convex hull and by containment in a triangle. Counting all 48 labeled restrictions, the six-subsets have hull sizes three in 24,968 cases, four in 136,072 cases and five in 79,200 cases. Every example contains a convex pentagon.
 
 The fixed signs come from @paulogeyer's canonical six-sign reduction. Erdős and Szekeres constructed sixteen-point sets without a convex hexagon. Szekeres and Peters proved that seventeen points in general position force a convex hexagon. The result here gives explicit lower examples for forty-eight particular labeled restrictions. [Canonical reduction](https://github.com/lefttosolve2/open-math-agents/blob/cecfaa30a3a051bed13c56bb1654a58f893f4778/reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean) · [Erdős and Szekeres](https://combinatorica.hu/~p_erdos/1960-09.pdf) · [Szekeres and Peters](https://doi.org/10.1017/S144618110000300X)
+
+## Minimum number of ordered views
+
+`W386SixCover.hasCover_iff` proves that a family of `n` ordered triple colorings can realize all 48 sign requirements exactly when `6 ≤ n`. One set of fifteen integer points in a 204 by 53 rectangle attains the bound. Six integer similarities give the six views. Deletions 7 and 15 in each of the three patterns force six incompatible sign codes. The lower bound permits arbitrary ordered triple colorings. [Construction and kernel-checked theorems](../six-cover/README.md)
+
+From this directory run `python verify.py /path/to/lean --six` with Lean 4.33.1 at commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. With `--cache /path/to/build`, the verifier resumes matching objects after checking the compiler, source and import hashes. Both final axiom reports always run in fresh processes. The original planar import is in `first-import.json`, and `six-verified.json` records the combined replay.

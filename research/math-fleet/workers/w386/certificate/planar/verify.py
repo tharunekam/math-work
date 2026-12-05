@@ -38,7 +38,8 @@ def main():
         subprocess.run([os.sys.executable,str(six/"generate.py")],check=True)
         folders.append(six)
         entry.append("OptimalityAudit")
-        expected.update({"W386Planar.five_cannot_cover","W386SixCover.six_cover","W386SixCover.view_properties"})
+        expected.update({"W386Planar.five_cannot_cover","W386SixCover.six_cover",
+                         "W386SixCover.view_properties","W386SixCover.hasCover_iff"})
     files={f.stem:f for directory in folders for f in directory.glob("*.lean")}
     ordered=[]
     imports={}

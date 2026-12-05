@@ -80,6 +80,24 @@ for name in ['Mask2','Mask3','Mask4',*[f'Five{i}' for i in range(5)],'Mask5','Ma
         s=s.replace('private def depthBad', ''.join(f'def depth{k} (a b : Point) := Data.depth{k} (pair a b)\n' for k in (3,4,5))+'\nprivate def depthBad')
     put('Six'+name,s)
 
+def split_counts():
+    s4=''.join(f'import SixFour{i}\n' for i in range(5))+'namespace W386SixCover\n'
+    for group in range(5):
+        text='import SixBits\nnamespace W386SixCover\n'
+        for a in range(3*group,3*group+3):
+            text+=f'theorem fourAt{a} : ∀ b : Point, ({a} : Point) < b → ∀ c : Point, b < c → ∀ d : Point, c < d → fourBad {a} b c d = 0 := by decide +kernel\n'
+        put('SixFour'+str(group),text+'end W386SixCover')
+    s4+='theorem fourOK : ∀ a b : Point, a < b → ∀ c : Point, b < c → ∀ d : Point, c < d → fourBad a b c d = 0 := by\n  intro a\n  match a with\n'
+    s4+=''.join(f'  | ⟨{a},_⟩ => exact fourAt{a}\n' for a in range(15))
+    put('SixMask4',s4+'  | ⟨n+15,h⟩ => omega\nend W386SixCover')
+    for a in range(15):
+        statement=f'theorem fiveAt{a} : ∀ b : Point, ({a} : Point) < b → ∀ c : Point, b < c → ∀ d : Point, c < d → ∀ e : Point, d < e → fiveBad {a} b c d e = 0 := by decide +kernel'
+        put('SixFive'+str(a),'import SixBits\nnamespace W386SixCover\n'+statement+'\nend W386SixCover')
+    s5=(here/'SixMask5.lean').read_text()
+    s5=''.join(f'import SixFive{i}\n' for i in range(15))+s5[s5.index('namespace W386SixCover'):]
+    put('SixMask5',s5)
+split_counts()
+
 def flat(name,typ,dom,values):
     return f'def {name} (i : {dom}) : {typ} :=\n  match i.val with\n'+''.join(f'  | {i} => {v}\n' for i,v in enumerate(values[:-1]))+f'  | _ => {values[-1]}\n\n'
 def nested(name,typ,rows):
@@ -123,7 +141,7 @@ put('SixViews',s)
 for i in range(6):
     put('SixView'+str(i),f'import SixViews\nnamespace W386SixCover\ntheorem checked{i} : Checked {i} := by decide +kernel\nend W386SixCover')
 s='import SixMask2\nimport SixMask3\nimport SixMask4\nimport SixMask5\nimport SixMask6\nimport SixSound\nimport PlanarTransfer\n'+''.join(f'import SixView{i}\n' for i in range(6))+'namespace W386SixCover\n\n'
-s+='''def viewChecks : Checks := ⟨pairOK,threeOK,fourOK,fiveOK,noNegativeSix⟩
+s+='''private theorem viewChecks : Checks := ⟨pairOK,threeOK,fourOK,fiveOK,noNegativeSix⟩
 
 private theorem checked (j : Model) : Checked j := by
   match j with
