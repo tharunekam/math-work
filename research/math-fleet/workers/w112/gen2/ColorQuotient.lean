@@ -39,7 +39,7 @@ private theorem collision_pair {m k p : ℕ} {C : Family m} (color : Fin m → F
     by_cases zr : z∈r
     · right
       have xr : x∉r := fun h => xz ((proper r rc) h zr equal)
-      apply Finset.eq_of_subset_of_card_le (fun a ha => Finset.mem_erase.mpr ⟨fun e => xr (e ▸ ha),rt ha⟩)
+      apply Finset.eq_of_subset_of_card_le (fun a ha => Finset.mem_erase.mpr ⟨fun e : a=x => xr (e ▸ ha),rt ha⟩)
       rw [Finset.card_erase_of_mem (sT xs),dt,dr]
       omega
     · left
@@ -77,16 +77,17 @@ private theorem rainbow_row {m k p : ℕ} {C : Family m} (color : Fin m → Fin 
   let A := (liftFamily C color W).filter (· ⊆ T)
   have unique : Set.InjOn (fun s : Face m => s.image color) (↑A : Set (Face m)) := by
     intro s hs r hr eq
+    change s.image color=r.image color at eq
     have st := (Finset.mem_filter.mp hs).2
     have rt := (Finset.mem_filter.mp hr).2
     ext x
     constructor
     · intro hx
-      have hit : color x∈r.image color := eq ▸ Finset.mem_image.mpr ⟨x,hx,rfl⟩
+      have hit : color x∈r.image color := by rw [←eq]; exact Finset.mem_image.mpr ⟨x,hx,rfl⟩
       obtain ⟨y,yr,same⟩ := Finset.mem_image.mp hit
       exact (inj (rt yr) (st hx) same) ▸ yr
     · intro hx
-      have hit : color x∈s.image color := eq.symm ▸ Finset.mem_image.mpr ⟨x,hx,rfl⟩
+      have hit : color x∈s.image color := by rw [eq]; exact Finset.mem_image.mpr ⟨x,hx,rfl⟩
       obtain ⟨y,ys,same⟩ := Finset.mem_image.mp hit
       exact (inj (st ys) (rt hx) same) ▸ ys
   have image : A.image (fun s => s.image color)=W.filter (· ⊆ T.image color) := by
@@ -131,14 +132,15 @@ theorem odd_color_subfamily {m k p : ℕ} {C : Family m} (color : Fin m → Fin 
   obtain ⟨q,qw⟩ := nonempty
   obtain ⟨s,sc,sq⟩ := Finset.mem_image.mp (known qw)
   have hit : (liftFamily C color W).Nonempty := ⟨s,Finset.mem_filter.mpr ⟨sc,sq ▸ qw⟩⟩
-  obtain ⟨T,dt,odd⟩ := independent _ (Finset.filter_subset _ _) hit
+  obtain ⟨T,dt,odd⟩ := independent (liftFamily C color W) (Finset.filter_subset _ _) hit
   by_cases inj : Set.InjOn color (↑T : Set (Fin m))
   · refine ⟨T.image color,by rw [Finset.card_image_of_injOn inj,dt],
       Finset.image_subset_image (Finset.subset_univ T),?_⟩
     rwa [←rainbow_row color degrees proper stop known inj]
   · obtain ⟨j,eq⟩ := odd
-    have yes := Finset.card_pos.mp (show 0<((liftFamily C color W).filter (· ⊆ T)).card by omega)
+    have yes := Finset.card_pos.mp (show 0<((liftFamily C color W).filter (· ⊆ T)).card by rw [eq]; omega)
     have two := collision_pair color degrees proper stop W dt inj yes
+    rw [two] at eq
     omega
 
 end W112.ColorQuotient
