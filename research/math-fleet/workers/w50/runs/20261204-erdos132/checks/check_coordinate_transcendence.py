@@ -8,6 +8,7 @@ import check_popular_circumcenters as checker
 if __name__ == "__main__":
     checker.MODULES = [
         "finite/GeneratedSubfieldRank",
+        "finite/CircumcenterChordDeterminant",
         "finite/CircumcenterFieldLinear",
         "finite/CircumcenterPeeling",
         "finite/PopularCenterBudget",
@@ -25,6 +26,8 @@ if __name__ == "__main__":
         "incidence/SubfieldCenters",
         "incidence/DistanceFieldGenerators",
         "incidence/DistanceSpectrumDimension",
+        "incidence/TwoAnchorAlgebraic",
+        "incidence/DistanceAlgebraicDimension",
         "finite/DiameterArc",
         "finite/HullDiameterIncidence",
         "finite/DiameterChart",

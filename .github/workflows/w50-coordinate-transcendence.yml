@@ -24,6 +24,10 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SubfieldCenters.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DistanceFieldGenerators.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DistanceSpectrumDimension.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TwoAnchorAlgebraic.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DistanceAlgebraicDimension.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CircumcenterChordDeterminant.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_two_anchor_algebraic.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_distance_field.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DiameterArc.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HullDiameterIncidence.lean
@@ -102,6 +106,7 @@ jobs:
           for source in evidence upstream formal; do git -C "$source" rev-parse HEAD; done | tee results/commits.txt
           sha256sum upstream/statements/erdos-132.lean | tee results/canonical-sha256.txt
           node "$packet/checks/replay_distance_field.mjs" | tee results/anchor-coordinate-replay.json
+          node "$packet/checks/replay_two_anchor_algebraic.mjs" | tee results/two-anchor-algebraic-replay.json
           cd formal
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
           lean --version | tee ../results/lean-version.txt

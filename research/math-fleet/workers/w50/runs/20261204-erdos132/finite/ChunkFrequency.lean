@@ -73,13 +73,21 @@ def fastRare13 (w : Nat) : Nat :=
     let k := fast c 26 w
     decide (0 < k ∧ k ≤ 13)).length
 
+/-- Keep the list and both predicates explicit. Reducing the equality of the
+two lengths by generic congruence can normalize every symbolic 78-edge word. -/
 theorem fast_rare_eq (w : Nat) : fastRare13 w=rareCount 13 7 w := by
+  let good (n : Nat) : Bool := decide (0 < n ∧ n ≤ 13)
+  let p (c : Nat) : Bool := good (fast c 26 w)
+  let q (c : Nat) : Bool := good (occurrences c (13*(13-1)/2) w)
+  have predicate (c : Nat) (hc : c ∈ List.range 7) : p c = q c := by
+    have lim : c < 8 := by have := List.mem_range.mp hc; omega
+    have edges : 3*26 = 13*(13-1)/2 := by decide
+    exact congrArg good ((fast_correct ⟨c,lim⟩ 26 w).trans
+      (congrArg (fun n : Nat => occurrences c n w) edges))
+  have filtered : (List.range 7).filter p = (List.range 7).filter q :=
+    List.filter_congr (p := p) (q := q) (l := List.range 7) predicate
   unfold fastRare13 rareCount
-  congr 1
-  apply List.filter_congr
-  intro c member
-  have lim : c<8 := by have := List.mem_range.mp member; omega
-  rw [fast_correct ⟨c,lim⟩ 26 w]
+  exact congrArg (fun l : List Nat => l.length) filtered
 
 /-- A named strictly increasing triple avoids evaluating unused colour classes. -/
 def small (c w : Nat) : Bool :=
