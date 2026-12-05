@@ -93,7 +93,7 @@ function checkTwoPolygons() {
       if (n%m!==0 || n+m<5 || (m!==n && n>9)) continue;
       for (const phase of [0,1]) {
         const record={n,m,phase,monic_quadratics:0,linear_comparisons:0,exact_specializations:0,
-          generic_minimum:Infinity,special_minimum:null,failed:[]};
+          generic_minimum:Infinity,special_minimum:null,failed:[],uniform_witnesses:0,requires_branch:0,largest_witness_incidence:0,branches:[]};
         const orientations=m===n?[[n,m]]:[[n,m],[m,n]];
         for (const [fixed,variable] of orientations) {
           // Degree at most two in the radius of the variable polygon.
@@ -133,6 +133,7 @@ function checkTwoPolygons() {
             const forms=[...groups.values()], mc=residue(c), mh=residue(constant);
             const generic=forms.filter(f=>f.count<=n+m).length;
             record.generic_minimum=Math.min(record.generic_minimum,generic);
+            const neighbors=forms.map((_,i)=>new Set([i]));
             let countedRoots=[];
             function remember(num,den) {
               if (countedRoots.some(([a,b])=>equal(mul(a,den),mul(b,num)))) return false;
@@ -147,8 +148,9 @@ function checkTwoPolygons() {
               const num=sub(g.b,f.b), den=sub(f.a,g.a);
               if (equal(den,zero)) continue;
               if (!equal(add(sub(mul(num,num),mul(c,mul(num,den))),mul(constant,mul(den,den))),zero)) continue;
-              if (!remember(num,den)) continue;
               if (equal(num,zero)||equal(num,den)||equal(num,sub(zero,den))) continue;
+              neighbors[i].add(j); neighbors[j].add(i);
+              if (!remember(num,den)) continue;
               record.exact_specializations++;
               const values=new Map();
               for (const f of forms) {
@@ -159,6 +161,14 @@ function checkTwoPolygons() {
               record.special_minimum=Math.min(record.special_minimum??Infinity,rare);
               if (rare<2) record.failed.push({kind:"special",fixed,variable,num:num.map(String),den:den.map(String),rare});
             }
+            const eligible=neighbors.map((ns,i)=>[i,[...ns].reduce((sum,j)=>sum+forms[j].count,0)]).filter(x=>x[1]<=n+m);
+            let witness=null;
+            for (const [i,a] of eligible) for(const [j,b] of eligible)
+              if (i<j&&!neighbors[i].has(j)&&(!witness||a+b<witness[2])) witness=[i,j,a+b];
+            if(witness) {
+              record.uniform_witnesses++;
+              record.largest_witness_incidence=Math.max(record.largest_witness_incidence,witness[2]);
+            } else {record.requires_branch++;record.branches.push([fixed,variable,inner.indexOf(chord),cross.indexOf(c)]);}
             if (generic<2) record.failed.push({kind:"generic",fixed,variable,generic});
           }
         }
@@ -171,4 +181,4 @@ function checkTwoPolygons() {
 
 const result = checkTwoPolygons();
 console.log(JSON.stringify(result, null, 2));
-if (result.some(row => row.failed.length)) process.exitCode = 1;
+if (result.some(row => row.failed.length || row.requires_branch)) process.exitCode = 1;
