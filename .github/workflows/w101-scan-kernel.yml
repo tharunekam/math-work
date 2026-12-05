@@ -1,0 +1,148 @@
+name: W101 registered oblong scan criteria
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-scan-kernel.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c171c055a804bd6492ef9904bb5c48907caab721
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/prefix-macro/*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 2d8740180619b8907f610d79d32d9c1e39ef03b8
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/mo-314229.lean
+      - name: Compile strip counts, scan weights, conservation, and the registered Tiles theorem
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          src="$top/work/research/math-fleet/workers/w101/packing/prefix-macro"
+          mkdir results
+          git -C work rev-parse HEAD | tee results/work.sha
+          test "$(git -C work rev-parse HEAD)" = c171c055a804bd6492ef9904bb5c48907caab721
+          test "$(git -C upstream rev-parse HEAD)" = 2d8740180619b8907f610d79d32d9c1e39ef03b8
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods="$RUNNER_TEMP/w101scan"
+          mkdir -p "$mods/OMAStatements"
+          cp "$top/upstream/statements/mo-314229.lean" "$mods/OMAStatements/S_mo_314229.lean"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          cd "$mods"
+          lean -j1 -o OMAStatements/S_mo_314229.olean OMAStatements/S_mo_314229.lean > "$top/results/canonical-import.log" 2>&1
+          : > "$top/results/stdout"
+          : > "$top/results/command.txt"
+          sha256sum OMAStatements/S_mo_314229.lean > "$top/results/source.sha256"
+          for module in StripFlow StripCardinality ScanWeights ScanCounts ScanCells ScanEvents TilesScanCounts; do
+            cp "$src/$module.lean" "$module.lean"
+            sha256sum "$module.lean" >> "$top/results/source.sha256"
+            echo "lean -j1 -o $module.olean $module.lean" | tee -a "$top/results/command.txt"
+            lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee -a "$top/results/stdout"
+          done
+          cat > Audit.lean <<'LEAN'
+          import ScanEvents
+          import ScanWeights
+          import TilesScanCounts
+          #print axioms OblongPacking.strip_card_of_equal_paths
+          #print axioms OblongPacking.strip_labels_empty
+          #print axioms OblongPacking.alternative_scan_count_of_cells
+          #print axioms OblongPacking.oblong_scan_weight_bound
+          #print axioms OblongPacking.scan_ending_eq_starting
+          #print axioms OblongPacking.registered_tiles_scan_counts
+          LEAN
+          echo 'lean -j1 Audit.lean' | tee -a "$top/results/command.txt"
+          lean -j1 Audit.lean 2>&1 | tee -a "$top/results/stdout"
+          ! grep -Eq 'warning:|error:|sorryAx' "$top/results/stdout"
+          echo 0 > "$top/results/exit"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-registered-scan-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: kernel
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w101
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-diagonal-results/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w101-registered-scan-${{ github.sha }}
+          path: ${{ runner.temp }}/proof-check
+      - name: Preserve the exact source, command, exit, and axiom receipt
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"proof-check"
+          read=lambda s:(root/s).read_text()
+          assert read("exit").strip()=="0"
+          names=["OblongPacking.strip_card_of_equal_paths","OblongPacking.strip_labels_empty","OblongPacking.alternative_scan_count_of_cells","OblongPacking.oblong_scan_weight_bound","OblongPacking.scan_ending_eq_starting","OblongPacking.registered_tiles_scan_counts"]
+          log=read("stdout")
+          assert all(name in log for name in names),log
+          assert "sorryAx" not in log and "warning:" not in log and "error:" not in log
+          obj=dict(run_id=os.environ["GITHUB_RUN_ID"],workflow_commit=os.environ["GITHUB_SHA"],source=read("work.sha").strip(),
+                   upstream="2d8740180619b8907f610d79d32d9c1e39ef03b8",formal="9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+                   mathlib="0df444a360eaa60ab8c11dca51a86af692955474",lean=read("lean-version.txt").strip(),
+                   input_hashes=read("source.sha256"),command=read("command.txt").strip(),stdout=log,exit_code=0,
+                   scope="General scan criteria for the exact registered Tiles definition, plus the unconditional boundary-width criterion used to test coordinate inventories.")
+          (root/"receipt.json").write_text(json.dumps(obj,indent=2)+"\n")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          target="research/math-fleet/workers/w101/packing/n51-diagonal-results/$GITHUB_RUN_ID/registered-scan-lean.json"
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin refs/heads/research/math-fleet/w101
+            git switch --detach FETCH_HEAD
+            if git cat-file -e "HEAD:$target" 2>/dev/null; then
+              git show "HEAD:$target" | cmp - "$RUNNER_TEMP/proof-check/receipt.json"
+              exit 0
+            fi
+            mkdir -p "$(dirname "$target")"
+            cp "$RUNNER_TEMP/proof-check/receipt.json" "$target"
+            git add --sparse -- "$target"
+            git commit -m 'mo-314229.R1.H2: archive registered scan-count and width-conservation proofs with axiom report (1 open goal)'
+            if git push origin HEAD:refs/heads/research/math-fleet/w101; then exit 0; fi
+          done
+          exit 1
