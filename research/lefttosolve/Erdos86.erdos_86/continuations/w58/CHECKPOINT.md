@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## Per-edge rigidity for the six-face obstruction
+
+The hereditary clique argument places many marked conflict cliques through almost every low-detour vacancy. If a hypothetical super-half maximizing sequence avoids the negative cycles on four-faces instead, its two-edge faces disappear and the row-site orientation inequality forces positive variance of the fraction of empty squares at a missing edge. See `empty_detour_orientation.md` and its replay, with the per-edge corollary in `fixed_negative_cycle_obstruction.md`. The independently reviewed two-shore proof and newest unverified Lean module are preserved separately.
+
 ## Lean source for the finite augmentation theorem
 
 `research/math-fleet/workers/w58/augmentation/FreeEdgeAugmentation.lean` constructs a coloring of candidate edges and proves that an entire class can be added while keeping all forbidden faces incomplete. Its weighted theorem gives the 1/n guarantee when each edge belongs to fewer than n faces. Four declarations request axiom reports. Pinned compilation is pending. The unrestricted root remains open.
