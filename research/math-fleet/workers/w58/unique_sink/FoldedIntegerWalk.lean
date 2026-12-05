@@ -43,8 +43,41 @@ theorem same_branch (a : Step) (x y : ℤ)
     (h : gap (a.act x) (a.act y) = gap x y) :
     (a.act x = x + 1 ∧ a.act y = y + 1) ∨
     (a.act x = -x ∧ a.act y = -y) := by
-  cases a <;> simp only [Step.act, gap] at h ⊢ <;> split_ifs at * <;>
-    first | exact Or.inl ⟨rfl, rfl⟩ | exact Or.inr ⟨rfl, rfl⟩ | omega
+  cases a with
+  | shift => exact Or.inl ⟨rfl, rfl⟩
+  | reflect => exact Or.inr ⟨rfl, rfl⟩
+  | upper =>
+    by_cases hx : 0 ≤ x
+    · by_cases hy : 0 ≤ y
+      · exact Or.inl ⟨by simp only [Step.act, if_pos hx],
+          by simp only [Step.act, if_pos hy]⟩
+      · exfalso
+        simp only [Step.act, if_pos hx, if_neg hy, gap] at h
+        by_cases hxy : x ≤ y <;> by_cases hf : x + 1 ≤ -y <;>
+          simp only [hxy, hf] at h <;> omega
+    · by_cases hy : 0 ≤ y
+      · exfalso
+        simp only [Step.act, if_neg hx, if_pos hy, gap] at h
+        by_cases hxy : x ≤ y <;> by_cases hf : -x ≤ y + 1 <;>
+          simp only [hxy, hf] at h <;> omega
+      · exact Or.inr ⟨by simp only [Step.act, if_neg hx],
+          by simp only [Step.act, if_neg hy]⟩
+  | lower =>
+    by_cases hx : 0 ≤ x
+    · by_cases hy : 0 ≤ y
+      · exact Or.inr ⟨by simp only [Step.act, if_pos hx],
+          by simp only [Step.act, if_pos hy]⟩
+      · exfalso
+        simp only [Step.act, if_pos hx, if_neg hy, gap] at h
+        by_cases hxy : x ≤ y <;> by_cases hf : -x ≤ y + 1 <;>
+          simp only [hxy, hf] at h <;> omega
+    · by_cases hy : 0 ≤ y
+      · exfalso
+        simp only [Step.act, if_neg hx, if_pos hy, gap] at h
+        by_cases hxy : x ≤ y <;> by_cases hf : x + 1 ≤ -y <;>
+          simp only [hxy, hf] at h <;> omega
+      · exact Or.inl ⟨by simp only [Step.act, if_neg hx],
+          by simp only [Step.act, if_neg hy]⟩
 
 /-- Along any distance-preserving nondegenerate step this quantity changes parity.
 A translation changes its integer coordinate; a reflection reverses its order flag. -/

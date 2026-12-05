@@ -1,0 +1,229 @@
+{
+  "observed_at": "2026-12-05T23:32:18Z",
+  "problem": "Erdos86.erdos_86",
+  "scope": "Repair of actual prerequisite elaboration failures followed by a pinned full-chain recheck",
+  "failed_run": 47556000432,
+  "failed_job": 145786255385,
+  "failed_verification_commit": "5103f2cc061d5b6e5cff908160857daa1782b9fb",
+  "raw_log_blob": "882e55d30816b908b727aea3080dedb18cf38ca9",
+  "artifact": {
+    "id": 15957916674,
+    "sha256": "ca8b4d8592254aa0877a1e0bd56077483716f8d9b3105295d75759403810c5e9",
+    "members_read": false,
+    "recovery": "Checksum-checked archive extraction is included in the new pinned workflow"
+  },
+  "corrected_sources": [
+    {
+      "path": "research/math-fleet/workers/w58/unique_sink/SinkOutmap.lean",
+      "git_blob": "ccc0e20786109a4d7272aac5b10ef6319d27bc3c"
+    },
+    {
+      "path": "research/math-fleet/workers/w58/unique_sink/SinkFaces.lean",
+      "git_blob": "0e02fa9052dad7db25d73bb68f0d90b4e60447b8"
+    },
+    {
+      "path": "research/math-fleet/workers/w58/unique_sink/FoldedIntegerWalk.lean",
+      "git_blob": "cebbe30ad0c2908565dce0998b6a18e16a1c504d"
+    },
+    {
+      "path": "research/math-fleet/workers/w58/unique_sink/WeightedFoldedWalk.lean",
+      "git_blob": "c7c77edc02eb2252eb35087bad43fece65af5d88"
+    },
+    {
+      "path": "research/math-fleet/workers/w58/unique_sink/FoldedDrift.lean",
+      "git_blob": "74cbca7f8c47d6e1e95419822e87bf903933ad06"
+    },
+    {
+      "path": ".github/workflows/w58-unique-sink.yml",
+      "git_blob": "cb39fb1f48f867a411f66681a41141dd29f4cd84"
+    }
+  ],
+  "diagnostics": [
+    {
+      "module": "FoldedDrift",
+      "kind": "actual compiler error",
+      "repair": "Explicit outer abs avoids adjacent absolute bars being tokenized as Boolean ||."
+    },
+    {
+      "module": "SinkOutmap",
+      "kind": "actual warningAsError plus direct downstream instance propagation",
+      "repair": "Omit unused ambient typeclass instances from bijectivity and finite-face theorems."
+    },
+    {
+      "module": "FoldedIntegerWalk",
+      "kind": "actual unsolved omega branches",
+      "repair": "Split rule and affine branches explicitly before eliminating mixed-sign gap-equality cases."
+    },
+    {
+      "module": "WeightedFoldedWalk",
+      "kind": "actual unsolved linarith branches",
+      "repair": "Use the reverse-triangle contraction, prove its equality case, and choose the common closed-half-line affine branch."
+    },
+    {
+      "module": "SinkFaces",
+      "kind": "targeted downstream static repair",
+      "repair": "Introduce ambient Fintype only before the first theorem needing the whole cube."
+    }
+  ],
+  "source_review": {
+    "independent": "/root/review",
+    "checks": [
+      "All final corrected bytes agree with independently computed Git blob hashes.",
+      "All four newly uploaded sources contain zero sorry, admit or custom axiom declarations.",
+      "Proof statements and the canonical root target remain the same."
+    ]
+  },
+  "verification": {
+    "stage": "8a50ea6530d9fc48435e38abd86e69acc1328506",
+    "run": 47582882146,
+    "branch": "verify/w58-unique-sink-20261205",
+    "status": "queued",
+    "lean": "leanprover/lean4:v4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "modules": 19,
+    "warningAsError": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "accepted_theorems_from_failed_run": [],
+  "failed_run_axiom_outputs": "Rejected wherever elaboration introduced sorryAx or the command had nonzero exit.",
+  "pending_runs": [
+    {
+      "run": 47554160887,
+      "jobs": [
+        {
+          "id": 145867217261,
+          "name": "check",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47554160887,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "last_seen": "2026-12-05T23:32:18Z"
+    },
+    {
+      "run": 47578704337,
+      "jobs": [
+        {
+          "id": 145857940091,
+          "name": "check",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47578704337,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "last_seen": "2026-12-05T23:32:18Z"
+    },
+    {
+      "run": 47580160931,
+      "jobs": [
+        {
+          "id": 145862529562,
+          "name": "check",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47580160931,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "last_seen": "2026-12-05T23:32:18Z"
+    },
+    {
+      "run": 47578381941,
+      "jobs": [
+        {
+          "id": 145856922494,
+          "name": "check",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47578381941,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "last_seen": "2026-12-05T23:32:18Z"
+    },
+    {
+      "run": 47560988957,
+      "jobs": [
+        {
+          "id": 145801969023,
+          "name": "check",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47560988957,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "last_seen": "2026-12-05T23:32:18Z"
+    },
+    {
+      "run": 47558893811,
+      "jobs": [
+        {
+          "id": 145795342733,
+          "name": "check",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47558893811,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "last_seen": "2026-12-05T23:32:18Z"
+    },
+    {
+      "run": 47571683181,
+      "jobs": [
+        {
+          "id": 145835726985,
+          "name": "check",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47571683181,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "last_seen": "2026-12-05T23:32:18Z"
+    },
+    {
+      "run": 47554120150,
+      "jobs": [
+        {
+          "id": 145800881142,
+          "name": "check",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47554120150,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "last_seen": "2026-12-05T23:32:18Z"
+    }
+  ],
+  "standalone_failed_run": {
+    "run": 47554160887,
+    "original_job": 145780446142,
+    "original_stage": "58d2809ac71a52299449eefdff6483f0725945ca",
+    "failure_class": "UNKNOWN",
+    "original_log_status": "404 BlobNotFound on the last two reads",
+    "artifacts": [],
+    "safe_retry": "One rerun requested at23:17:42Z",
+    "retry_job": 145867217261,
+    "retry_status": "queued"
+  },
+  "root_verified": false,
+  "root_remaining_sorry": 1
+}

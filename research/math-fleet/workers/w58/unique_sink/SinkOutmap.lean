@@ -64,6 +64,7 @@ theorem separates_face {F : Cube ι → Cube ι} (h : Separates F) (S : Finset �
   refine ⟨⟨j, hmem⟩, ?_, hF⟩
   simpa only [extend, dif_pos hmem] using hj
 
+omit [Fintype ι] in
 theorem face_unique_target {F : Cube ι → Cube ι} (h : Separates F)
     (S : Finset ι) (base : Cube ι) (target : Cube S) :
     ∃! u, faceOut F S base u = target := by
@@ -72,6 +73,7 @@ theorem face_unique_target {F : Cube ι → Cube ι} (h : Separates F)
   exact ⟨u, hu, fun v hv => hi (hv.trans hu.symm)⟩
 
 /-- A separating outmap gives every face exactly one sink. -/
+omit [Fintype ι] in
 theorem face_unique_sink {F : Cube ι → Cube ι} (h : Separates F)
     (S : Finset ι) (base : Cube ι) :
     ∃! u, faceOut F S base u = fun _ => false :=

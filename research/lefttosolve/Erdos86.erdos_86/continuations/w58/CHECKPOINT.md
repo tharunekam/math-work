@@ -1,3 +1,13 @@
+## Weighted source repair and pinned recheck, 2026-12-05T23:32:18Z
+
+The full weighted sink run 47556000432 failed in four prerequisites. Its complete raw job log is archived in receipts/47556000432-job.log. FoldedDrift now uses explicit outer absolute values. FoldedIntegerWalk splits affine branches explicitly. WeightedFoldedWalk uses the absolute-value contraction and a proved equality case to establish common branches. SinkOutmap and SinkFaces now give the finite-face theorems exactly the ambient instances they need. The corrected source bytes match independently computed Git hashes and contain zero placeholders.
+
+The complete 19-module dependency chain is staged at 8a50ea6530d9fc48435e38abd86e69acc1328506 on verify/w58-unique-sink-20261205 and queued as run 47582882146. The workflow emits each exact command, source digest, exit status, stdout, stderr and axiom audit into a complete receipt. It also attempts checksum-verified recovery of the earlier archive. The failed elaborations' sorryAx outputs certify no theorem. The new kernel verdict is pending.
+
+The standalone helper retry has job 145867217261 queued. Its previous failure remains unclassified because the terminal log and archive were unavailable. The replacement and no-two graph rechecks and the earlier targeted graph runs remain queued. Their exact IDs are in receipts/20261205T2332Z-weighted-repair.json.
+
+The canonical Erdős 86 root remains open with one sorry in Root.lean. W58 is ACTIVE under the same sole-writer token and official generation 6, with the current heartbeat valid through 2026-12-06T01:00:15Z.
+
 # W58 proof checkpoint for Erdős 86
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.

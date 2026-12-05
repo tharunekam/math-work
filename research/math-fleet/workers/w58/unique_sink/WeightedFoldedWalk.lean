@@ -48,15 +48,93 @@ theorem gap_eq_abs (x y : ℝ) : gap x y = |x - y| := by
 theorem step_nonexpansive (a : Move) (x y : ℝ) :
     gap (a.act x) (a.act y) ≤ gap x y := by
   rcases a with ⟨rule, w⟩
-  cases rule <;> simp only [Move.act, gap] <;> split_ifs <;> linarith
+  cases rule with
+  | translate =>
+    have he : (w + x) - (w + y) = x - y := by ring
+    change gap (w + x) (w + y) ≤ gap x y
+    calc
+      gap (w + x) (w + y) = gap x y := by
+        rw [gap_eq_abs, gap_eq_abs, he]
+      _ ≤ gap x y := le_rfl
+  | reflect =>
+    have he : (w - x) - (w - y) = y - x := by ring
+    change gap (w - x) (w - y) ≤ gap x y
+    calc
+      gap (w - x) (w - y) = gap x y := by
+        rw [gap_eq_abs, gap_eq_abs, he, abs_sub_comm]
+      _ ≤ gap x y := le_rfl
+  | upper =>
+    have he : (w + |x|) - (w + |y|) = |x| - |y| := by ring
+    calc
+      (gap ((Move.mk .upper w).act x) ((Move.mk .upper w).act y)) =
+          abs (|x| - |y|) := by
+        rw [upper_act, upper_act, gap_eq_abs, he]
+      _ ≤ |x - y| := abs_abs_sub_abs_le_abs_sub x y
+      _ = gap x y := (gap_eq_abs x y).symm
+  | lower =>
+    have he : (w - |x|) - (w - |y|) = |y| - |x| := by ring
+    calc
+      (gap ((Move.mk .lower w).act x) ((Move.mk .lower w).act y)) =
+          abs (|x| - |y|) := by
+        rw [lower_act, lower_act, gap_eq_abs, he, abs_sub_comm]
+      _ ≤ |x - y| := abs_abs_sub_abs_le_abs_sub x y
+      _ = gap x y := (gap_eq_abs x y).symm
+
+/-- Equality in the reverse triangle inequality places the two inputs on a
+common closed half-line. Zero belongs to either affine branch. -/
+private theorem abs_same_sign (x y : ℝ)
+    (h : abs (|x| - |y|) = |x - y|) :
+    (0 ≤ x ∧ 0 ≤ y) ∨ (x ≤ 0 ∧ y ≤ 0) := by
+  by_cases hx : 0 ≤ x
+  · by_cases hy : 0 ≤ y
+    · exact Or.inl ⟨hx, hy⟩
+    · have hy' : y ≤ 0 := le_of_not_ge hy
+      have hxy : 0 ≤ x - y := by linarith
+      rw [abs_of_nonneg hx, abs_of_nonpos hy', abs_of_nonneg hxy] at h
+      by_cases hs : 0 ≤ x - -y
+      · rw [abs_of_nonneg hs] at h
+        exfalso
+        linarith
+      · rw [abs_of_nonpos (le_of_not_ge hs)] at h
+        exact Or.inr ⟨by linarith, hy'⟩
+  · have hx' : x ≤ 0 := le_of_not_ge hx
+    by_cases hy : 0 ≤ y
+    · have hxy : x - y ≤ 0 := by linarith
+      rw [abs_of_nonpos hx', abs_of_nonneg hy, abs_of_nonpos hxy] at h
+      by_cases hs : 0 ≤ -x - y
+      · rw [abs_of_nonneg hs] at h
+        exact Or.inr ⟨hx', by linarith⟩
+      · rw [abs_of_nonpos (le_of_not_ge hs)] at h
+        exfalso
+        linarith
+    · exact Or.inr ⟨hx', le_of_not_ge hy⟩
 
 theorem same_branch (a : Move) (x y : ℝ)
     (h : gap (a.act x) (a.act y) = gap x y) :
     (a.act x = a.weight + x ∧ a.act y = a.weight + y) ∨
     (a.act x = a.weight - x ∧ a.act y = a.weight - y) := by
   rcases a with ⟨rule, w⟩
-  cases rule <;> simp only [Move.act, gap] at h ⊢ <;> split_ifs at * <;>
-    first | left; constructor <;> linarith | right; constructor <;> linarith
+  cases rule with
+  | translate => exact Or.inl ⟨rfl, rfl⟩
+  | reflect => exact Or.inr ⟨rfl, rfl⟩
+  | upper =>
+    have he : (w + |x|) - (w + |y|) = |x| - |y| := by ring
+    have hh : abs (|x| - |y|) = |x - y| := by
+      simpa only [upper_act, gap_eq_abs, he] using h
+    rcases abs_same_sign x y hh with ⟨hx, hy⟩ | ⟨hx, hy⟩
+    · exact Or.inl ⟨by rw [upper_act, abs_of_nonneg hx],
+        by rw [upper_act, abs_of_nonneg hy]⟩
+    · exact Or.inr ⟨by rw [upper_act, abs_of_nonpos hx, sub_eq_add_neg],
+        by rw [upper_act, abs_of_nonpos hy, sub_eq_add_neg]⟩
+  | lower =>
+    have he : (w - |x|) - (w - |y|) = |y| - |x| := by ring
+    have hh : abs (|x| - |y|) = |x - y| := by
+      simpa only [lower_act, gap_eq_abs, he, abs_sub_comm] using h
+    rcases abs_same_sign x y hh with ⟨hx, hy⟩ | ⟨hx, hy⟩
+    · exact Or.inr ⟨by rw [lower_act, abs_of_nonneg hx],
+        by rw [lower_act, abs_of_nonneg hy]⟩
+    · exact Or.inl ⟨by rw [lower_act, abs_of_nonpos hx, sub_neg_eq_add],
+        by rw [lower_act, abs_of_nonpos hy, sub_neg_eq_add]⟩
 
 def walk : List Move → ℝ → ℝ
   | [], z => z
