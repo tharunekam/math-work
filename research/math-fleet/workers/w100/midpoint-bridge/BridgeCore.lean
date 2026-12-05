@@ -19,15 +19,16 @@ theorem symmetric_tensor {d : ℕ} {B : ConnectionTensor d} (h : CubicSymmetric 
 
 /-- Project along a linear complement. The registered coefficient field may be
 arbitrary outside the domain, where its values need not be symmetric. -/
-theorem smooth_lift {d : ℕ} (S : Submodule ℝ (ConnectionTensor d))
-    {Ω : Set (Space d)} {B : Space d → ConnectionTensor d}
+theorem smooth_lift {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    (S : Submodule ℝ W) {Ω : Set V} {B : V → W}
     (hB : ContDiffOn ℝ ∞ B Ω) (hS : ∀ x ∈ Ω, B x ∈ S) :
-    ∃ C : Space d → S, ContDiffOn ℝ ∞ C Ω ∧ ∀ x ∈ Ω, (C x : ConnectionTensor d) = B x := by
+    ∃ C : V → S, ContDiffOn ℝ ∞ C Ω ∧ ∀ x ∈ Ω, (C x : W) = B x := by
   obtain ⟨T,hT⟩ := S.exists_isCompl
   let L := (S.projectionOnto T hT).toContinuousLinearMap
   refine ⟨L ∘ B, L.contDiff.comp_contDiffOn hB, ?_⟩
   intro x hx
-  change ((S.projectionOnto T hT (B x) : S) : ConnectionTensor d) = B x
+  change ((S.projectionOnto T hT (B x) : S) : W) = B x
   rw [Submodule.projectionOnto_apply_of_mem_left hT (hS x hx)]
 
 /-- A globally continuous acceleration and two global derivative identities

@@ -91,6 +91,18 @@ jobs:
           lake env lean -o OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean
           cp "$root/work/$PACKET/"*.lean .
           lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o BridgeCore.olean BridgeCore.lean' |& tee "$root/results/core.log"
+      - name: Trace Jones's rigidity proof independently of the catalog interface
+        if: ${{ !cancelled() && matrix.pin == 'jones' && env.PROJECT != '' }}
+        run: |
+          set -euo pipefail
+          root=$PWD
+          cd "$PROJECT"
+          lake build +EuclideanMidpointRigidity.Rigidity |& tee "$root/results/native-rigidity.log"
+          sed -e '/^import JonesConclusion$/d' -e 's/`MidpointCatalogBridge.exact_rigidity/`EuclideanMidpointRigidity.euclidean_midpoint_rigidity/' "$root/work/$PACKET/Reachability.lean" > NativeRigidityTrace.lean
+          lake env lean NativeRigidityTrace.lean > "$root/results/native-graph.log"
+          sed -n 's/^W100DECL //p' "$root/results/native-graph.log" > "$root/results/native-reachable.jsonl"
+          sed -n 's/^W100RANGE //p' "$root/results/native-graph.log" > "$root/results/native-ranges.jsonl"
+          test -s "$root/results/native-ranges.jsonl"
       - name: Check the ten-module Green representative and endpoint bridge
         run: |
           set -euo pipefail
