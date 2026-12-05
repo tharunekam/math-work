@@ -75,11 +75,11 @@ theorem no_three_after_few_core_deletions {d : Nat} (hd : 2 ≤ d) (del : List (
     intro i j hij
     have hi : i.val=0 := by omega
     have hj : j.val≠0 := by omega
-    simpa [f,hi,hj] using lt
+    simpa only [f,if_pos hi,if_neg hj] using lt
   have free (i : Fin 2) : (f i).val ∉ usedColumns del := by
     by_cases h : i.val = 0
-    · simpa [f,h] using ua
-    · simpa [f,h] using ub
+    · simpa only [f,if_pos h] using ua
+    · simpa only [f,if_neg h] using ub
   have valid (v : Vertex 2) : remains del (embed (by decide) hd f inc v) := by
     cases v with
     | inr t => trivial
