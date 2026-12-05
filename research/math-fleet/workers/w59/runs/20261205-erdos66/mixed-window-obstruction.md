@@ -40,3 +40,43 @@ For a criterion at any one cut length \(m\), the exact sum of squared sliding in
 \]
 
 Sliding the first interval by one removes \(D(u)E(s-u)\) and adds \(D(u+m)E(s-u-m)\). Expand the square and sum independently over \(u\) and \(s-u\). Therefore constant incomplete counts over all starts and targets at length \(m\), for two nonempty inputs, require \(m\) to be an actual period of both masks. This applies even if the complete rows are exactly flat.
+
+## Deterministic balancing of the mixed rows
+
+The crossing estimate alone *can* be repaired. Freeze any \(k\) old residues \(D\bmod m\). For the new mask modulo \(m+1\) use the mechanical word with value \(\lfloor (t+1)k/(m+1)\rfloor-\lfloor tk/(m+1)\rfloor\) at residue \(t\). Its count on every consecutive integer interval of length \(h\) differs from \(hk/(m+1)\) by less than one, by telescoping. For an ordinary target \(s\) and an old interval of length \(B\), write the first summand as \(i+mt\) for each \(i\in D\). The allowed \(t\)'s are consecutive and their number differs from \(B/m\) by less than one. The new digit \(s-i-mt\bmod(m+1)\) runs in consecutive order. Therefore every mixed row, for every start and length, satisfies
+
+\[
+\left|X-\frac{B k^2}{m(m+1)}\right| < k\left(1+\frac{k}{m+1}\right).
+\]
+
+The argument also permits a different phase of a balanced word on every residue class of the new integer modulo \(m\). More generally, write the new integer as \(j+mt'\) and place a balanced word of slope \(k/P\) and an arbitrary initial phase on \(t'\) for each \(j\). For fixed \(i\), the new class \(j\) is fixed and \(t'\) traverses consecutive integers in descending order. The uniform error is less than \(k(1+k/P)\) about \(Bk^2/(mP)\). Arbitrary interval restrictions on both summands reduce to a single interval by intersection. When \(B\) has order \(mP\) and \(k^2\) has order \(\log(mP)\), this gives a deterministic \(o(\log(mP))\) additive error on all mixed rows.
+
+## Quantitative cost of changing the old self rows
+
+Let \(H=m(m+1)\), let \(B\) be the old \(k\)-residue mask in \([0,H)\), and suppose \(Y\subset[0,H)\) has every ordinary self-row count at most \(Kk^2\). For \(T=Y\cap B\) the \(|T|^2\) ordered pairs have sums in at most \(k(k+1)/2\) residue classes modulo \(m\). Each class has at most \(2H/m+1\) possible integer targets in \([0,2H)\). It follows that
+
+\[
+|T|^2\le K k^2(2H/m+1)k(k+1)/2.
+\]
+
+Since \(|B|=k(m+1)\), the fraction of the old mask retained is at most \(O_K(k/\sqrt m)\). Thus preserving all but a vanishing fraction of the periodic mask cannot restore a self-row upper bound of logarithmic size at \(k\asymp\sqrt{\log H}\). The argument permits arbitrary modifications elsewhere in the set.
+
+## Quadratic phases on balanced fibers
+
+Take an odd prime \(p\), \(1\le k<p/2\), and build the new digit table in a window of length \(p^2\), writing an address as \(x+pt\) for representatives \(x,t\in[0,p)\). At each low digit \(x\) let its allowed high residues be \(f(x)+d\{0,\ldots,k-1\}\subset\mathbb F_p\), where \(d=k^{-1}\pmod p\) and \(f(x)=ax^2+bx+c\) with \(a\ne0\) in \(\mathbb F_p\). All such fibers are translates of the mechanical word above: its ones are exactly the \(t\) with \(kt\bmod p\in[p-k,p)\). Hence the preceding mixed estimate holds against the fixed old residue mask irrespective of \(a,b,c\).
+
+Now fix low target \(s=p-1\). Every pair of low residues with sum \(s\bmod p\) has ordinary integer sum exactly \(p-1\). For an ordered pair of fiber offsets \(d i,d j\), its number of representations at high target \(u\bmod p\) is
+
+\[
+1+\chi((u-C_{i+j})/(2a)),\qquad C_v=as^2/2+bs+2c+dv,
+\]
+
+by completing the square in \(f(x)+f(s-x)=2a(x-s/2)^2+as^2/2+bs+2c\). Here \(\chi\) is the quadratic character with \(\chi(0)=0\). There are \(L=2k-1\) distinct shifts \(C_v\). At least
+
+\[
+p/2^L-L\sqrt p-L
+\]
+
+choices of \(u\) make every indicated character equal to \(+1\). To see the bound, expand \(2^{-L}\sum_u\prod_v(1+\chi((u-C_v)/(2a)))\). The term for the empty product is \(p/2^L\). Each nonempty subset of shifts yields the character of a scalar times a square-free product of distinct linear factors, with character sum bounded by \((L-1)\sqrt p\) by Weil's bound. At most \(L\) exceptional roots must be discarded. A sufficient regime is \(k=o(\log p)\), in particular \(k\asymp\sqrt{\log(p^2)}\). [Weil's character sum estimate, Theorem 4.3](https://people.cs.uchicago.edu/~laci/HANDOUTS/weil.pdf)
+
+For that \(u\), the cyclic high self-row contains exactly \(2k^2\) ordered pairs. Since the low digit does not carry, it equals the sum of the two ordinary row counts at \(s+pu\) and \(s+p(u+p)\). The triangular density-product predictions for these two rows sum to exactly \(k^2\): their unconstrained ordered pair counts in the full window add to \(p^2\), and the squared density is \((k/p)^2\). At least one ordinary self-row therefore differs from its prediction by \(k^2/2\) or more. This excludes this particular quadratic choice of phases. General fiber phases and old sets with independently varying fibers require new estimates.
