@@ -1,5 +1,5 @@
 import HookContentForwardBarrier
-import ReverseColumnFloor
+import HCOwnPathBarrier
 
 /-! # Horizontal comparisons certified by an actual older backward path -/
 
@@ -22,74 +22,29 @@ theorem HCComparedTrace.trace {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : 
   | west sh _ _ ih => exact .step (Or.inl sh) ih
   | north sh _ _ ih => exact .step (Or.inr sh) ih
 
+theorem HCComparedTrace.reads {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs : List Cell}
+    (tr : HCComparedTrace s t p a xs) : HCBackReads s t p a xs := by
+  induction tr with
+  | done => exact .done
+  | west sh dir _ ih =>
+    subst_vars
+    exact .west dir ih
+  | north sh dir _ ih =>
+    subst_vars
+    exact .north dir ih
+
 theorem hcBackPath_compared (s : Finset Cell) (t : HCGrid) (p : Cell)
     (fuel : ℕ) (a : Cell) (xs : List Cell) (h : hcBackPath s t p fuel a = some xs) :
     HCComparedTrace s t p a xs := by
-  induction fuel generalizing a xs with
-  | zero =>
-    by_cases hit : a = p
-    · subst a
-      have eq : [p] = xs := by simpa [hcBackPath] using h
-      exact eq ▸ .done
-    · simp [hcBackPath,hit] at h
-  | succ n ih =>
-    by_cases hit : a = p
-    · subst a
-      have eq : [p] = xs := by simpa [hcBackPath] using h
-      exact eq ▸ .done
-    by_cases bad : a.1 < p.1 ∨ a.2 < p.2
-    · simp [hcBackPath,hit,bad] at h
-    cases dir : hcBackDir s t p a with
-    | stop =>
-      unfold hcBackDir at dir
-      simp only [hcBackPath,if_neg hit,if_neg bad,dir] at h
-      contradiction
-    | right =>
-      let b : Cell := (a.1,a.2-1)
-      have col := hcBackDir_left dir
-      have edge : a = hcRight b := Prod.ext rfl (by change a.2 = a.2-1+1; omega)
-      have eq : (hcBackPath s t p n b).map (a :: ·) = some xs := by
-        unfold hcBackDir at dir
-        simpa only [hcBackPath,if_neg hit,if_neg bad,dir] using h
-      cases rec : hcBackPath s t p n b with
-      | none => simp [rec] at eq
-      | some rest =>
-        have same : a :: rest = xs := by simpa [rec] using eq
-        exact same ▸ .west edge dir (ih _ _ rec)
-    | down =>
-      let b : Cell := (a.1-1,a.2)
-      have row := hcBackDir_up dir
-      have edge : a = hcDown b := Prod.ext (by change a.1 = a.1-1+1; omega) rfl
-      have eq : (hcBackPath s t p n b).map (a :: ·) = some xs := by
-        unfold hcBackDir at dir
-        simpa only [hcBackPath,if_neg hit,if_neg bad,dir] using h
-      cases rec : hcBackPath s t p n b with
-      | none => simp [rec] at eq
-      | some rest =>
-        have same : a :: rest = xs := by simpa [rec] using eq
-        exact same ▸ .north edge dir (ih _ _ rec)
+  have reads := hcBackPath_reads s t p fuel a xs h
+  induction reads with
+  | done => exact .done
+  | west dir _ ih => exact .west rfl dir ih
+  | north dir _ ih => exact .north rfl dir ih
 
-/-- A marked horizontal edge in such a path records a genuine west decision. -/
 theorem HCComparedTrace.west_dir {s : Finset Cell} {t : HCGrid} {p a : Cell}
     {xs : List Cell} {i j : ℕ} (tr : HCComparedTrace s t p a xs) (edge : HCWestIn i j xs) :
-    hcBackDir s t p (i,j+1) = .right := by
-  induction edge generalizing a with
-  | here rest =>
-    cases tr with
-    | west sh dir tail => exact dir
-    | north sh dir tail =>
-      obtain ⟨rest',eq⟩ := tail.trace.head
-      have b := (List.cons.inj eq).1
-      have rows := congrArg Prod.fst sh
-      have same := congrArg Prod.fst b
-      change i = _ + 1 at rows
-      change i = _ at same
-      omega
-  | later xs c edge ih =>
-    cases tr with
-    | done => cases edge
-    | west _ _ tail => exact ih tail
-    | north _ _ tail => exact ih tail
+    hcBackDir s t p (i,j+1) = .right := tr.reads.at_west edge
 
 /-- The ceiling at column j is one above the horizontal edge connecting j
 to j+1. After the old endpoint column the bound is vacuous. -/
