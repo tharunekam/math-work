@@ -28,7 +28,7 @@ for f in sorted(args.reservation_directory.glob('*.json')):
 for f in (args.checkpoint_directory.parent/'fourth-completions').glob('*.json'):
  row=json.loads(f.read_bytes())
  if row.get('fixed_third_host_excluded') is True and row['geometric_survivors']==0:
-  case=row['third_host_case'];closed_fourth.append(case);surviving.pop(case,None)
+  case=row['third_host_case'];closed_fourth.append(case);surviving.pop(case,None);deferred.discard(case)
 open_ids=[i for i in range(1178,2821) if i not in done and i not in occupied]
 next_range=None
 if open_ids:
