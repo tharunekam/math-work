@@ -1,0 +1,58 @@
+name: W248 original signed Carmichael level 1729
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - '.github/workflows/w248-carmichael-signed-census.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w248-carmichael-signed-census
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        n: [1729]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w248/enumeration
+      - name: Enumerate entire group and check original signed layers
+        env:
+          LEVEL: ${{ matrix.n }}
+          SOURCE_HEAD: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir original
+          src=research/math-fleet/workers/w248/enumeration
+          sha256sum "$src/wide_signed_layers.cpp" "$src/verify_wide_signed_layers.py" | tee original/sources.sha256
+          g++ --version | head -1 > original/compiler.txt
+          echo "$SOURCE_HEAD" > original/source-commit
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror "$src/wide_signed_layers.cpp" -o "$RUNNER_TEMP/signed-layers"
+          code=0
+          "$RUNNER_TEMP/signed-layers" "$LEVEL" > "original/$LEVEL.json" || code=$?
+          if [[ "$code" != 0 && "$code" != 2 ]]; then exit "$code"; fi
+          python "$src/verify_wide_signed_layers.py" "original/$LEVEL.json" > "original/$LEVEL-signed-tail.json"
+          echo "$code" > original/solver-exit
+          python - "$LEVEL" "$code" <<'PY'
+          import json,sys
+          from pathlib import Path
+          n,code=int(sys.argv[1]),int(sys.argv[2])
+          row=json.loads(Path(f"original/{n}-signed-tail.json").read_text())
+          assert (row["violation"] is not None)==(code==2)
+          print({k:v for k,v in row.items() if k!="complete_signed_late_layers"})
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-wide-${{ matrix.n }}-${{ github.sha }}
+          path: original
+          retention-days: 60
