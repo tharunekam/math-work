@@ -1,0 +1,7 @@
+#include <bits/stdc++.h>
+using namespace std;using U=uint32_t;using W=uint64_t;const U F=1u<<26,M=F-1,P=67108935;
+U can(U d){U a=d;for(int i=1;i<26;i++)a=min(a,d=(d*2)%M);return a;}
+U inv(U a){long long r=M,s=a,u=0,v=1;while(s){long long q=r/s;tie(r,s)=make_pair(s,r-q*s);tie(u,v)=make_pair(v,u-q*v);}assert(r==1);return (u%M+M)%M;}
+int main(int argc,char**argv){U limit=argc>1?stoul(argv[1]):2000000;vector<U>E(F),L(F,UINT_MAX);U x=1;for(U i=0;i<M;i++){assert(L[x]==UINT_MAX);E[i]=x;L[x]=i;x<<=1;if(x&F)x^=P;}assert(x==1);set<U> classical;ifstream cl("classical.tsv");while(cl>>x)classical.insert(x);ifstream in("two_sided_survivors.tsv");vector<U>ds;while(in>>x)if(!classical.count(x)&&x<=can(inv(x)))ds.push_back(x);cerr<<"targets "<<ds.size()<<endl;
+vector<uint16_t>tag(F);vector<U>A(F),B(F);ofstream out("residual_exclusions.tsv"),sur("residual_unresolved.tsv");U j=0,solved=0;for(U d:ds){j++;U stamp=j*3;bool bad=false;auto D=[&](U x)->U{return (x?E[W(L[x])*d%M]:0)^(x^1?E[W(L[x^1])*d%M]:0);};for(U i=0;i<limit;i++){U x=((i*1234567u+76543u)&((F>>1)-1))<<1;U y=D(x);if(tag[y]<stamp){tag[y]=stamp;A[y]=x;}else if(tag[y]==stamp){tag[y]++;B[y]=x;}else{assert(D(A[y])==y&&D(B[y])==y&&A[y]!=B[y]&&A[y]!=x&&B[y]!=x);out<<d<<'\t'<<can(inv(d))<<'\t'<<y<<'\t'<<A[y]<<'\t'<<B[y]<<'\t'<<x<<'\n';bad=true;solved++;break;}}if(!bad)sur<<d<<'\t'<<can(inv(d))<<'\n';if(j%10==0)cerr<<j<<" done "<<solved<<" solved"<<endl;}
+cerr<<"total "<<j<<" solved "<<solved<<endl;}
