@@ -287,3 +287,6 @@ Eight disjoint inclusive shards each cover 2^29 consecutive integers above the O
 
 
 The 6,286-bit root generator produced all 197 scalar segments and 9,403 inverse witnesses in 25.286 seconds. The transport proof stopped before checking the numerical modules because Mathlib's mul_nsmul lemma writes the scalar factors in the opposite order. Use commutativity of natural multiplication explicitly and repeat the bounded job.
+
+
+For each m≥1 a written sieve argument constructs infinitely many represented integers with least Catalan index exactly m. It preserves the designated prime translate n=p+F_a+C_m while suppressing every earlier Catalan row. The proof combines simultaneous quadratic character-sum bounds, square-mean control of the prime-pair weights and a uniform two-linear-form sieve on a chosen arithmetic progression. Independent review checked the CRT recurrence, tail bounds, and the sieve constant. No finite Catalan prefix can represent all represented integers. The conjecture for every n>4 remains open.
