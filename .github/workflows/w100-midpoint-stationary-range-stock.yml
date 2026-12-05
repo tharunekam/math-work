@@ -1,0 +1,110 @@
+name: W100 check stationary tensor product range and annihilation of both tensor slots
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-midpoint-stationary-range-stock.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      PROBLEM: arxiv-2609.07551
+      PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.H2.lean
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 02554452c026a5260138a37543de67b8a1b8b1ab
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/arxiv-2609.07551.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage the catalog statement and exact individual prerequisite reductions
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/{proofs,reductions}
+          for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
+          cp "work/$PACK/$PROBLEM.R1.lean" "canonical/reductions/$PROBLEM.R1.lean"
+          cp "work/$PACK/$PROBLEM.R1.H2.R1.lean" "canonical/reductions/$PROBLEM.R1.H2.R1.lean"
+          cp "work/$PACK/$PROBLEM.R1.H2.R1.H2.R1.lean" canonical/reductions/
+          cp "work/$PACK/$PROBLEM.R1.H2.R1.H2.R1.H2.lean" canonical/proofs/
+          cd canonical
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
+          echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  reductions/$PROBLEM.R1.lean" | sha256sum -c -
+          echo "199179c71bc5c68be571d529956e8b4e108149d8a924afd691dd27d525be75eb  reductions/$PROBLEM.R1.H2.R1.lean" | sha256sum -c -
+          echo "bf3a6900c0a55daf6b08c23d5bbf9e16b38f8d59a657cd9e5da4512c39e73d17  reductions/arxiv-2609.07551.R1.H2.R1.H2.R1.lean" | sha256sum -c -
+          echo "32d786447b49f4769e9c4b7e0654393cdda169c81ed38b1462bfbc71b7a73d4f  proofs/arxiv-2609.07551.R1.H2.R1.H2.R1.H2.lean" | sha256sum -c -
+          test -z "$(git diff --name-only -- tools)"
+          python3 -I tools/lint.py "reductions/$PROBLEM.R1.H2.R1.H2.R1.lean" data/catalog.json > ../results/reduction-lint.json
+          python3 -I tools/lint.py "proofs/$PROBLEM.R1.H2.R1.H2.R1.H2.lean" data/catalog.json > ../results/step-lint.json
+      - name: Install the catalog Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check the two-way split and its tensor-slot step with the ordinary canonical checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          cd canonical
+          for rel in "reductions/$PROBLEM.R1.H2.R1.H2.R1.lean" "proofs/$PROBLEM.R1.H2.R1.H2.R1.H2.lean"; do
+            kind="${rel%%/*}"
+            set +e
+            /usr/bin/time -v -o "../results/$kind-resources.txt" bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
+            rc=$?
+            set -e
+            cat "../results/$kind-verdict.json"
+            test "$rc" -eq 0
+            python3 -I - "$rel" "../results/$kind-verdict.json" <<'PYTHON'
+          import json, pathlib, sys
+          rel, output = sys.argv[1:]
+          v = json.loads(pathlib.Path(output).read_text())
+          assert v["file"] == rel and v["ok"] and v["verdict"] == "accepted", v
+          assert v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", v
+          PYTHON
+          done
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-stationary-range-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
