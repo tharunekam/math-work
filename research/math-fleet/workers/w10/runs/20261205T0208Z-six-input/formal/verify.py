@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ALLOWED = {'propext', 'Quot.sound', 'Classical.choice'}
-DECLS = {'Witness.lean': 'MO511399.Witness.six', 'Shape.lean': 'MO511399.Shape.noThreeSquares'}
+DECLS = {'Three.lean': 'MO511399.Three.positive_example', 'Witness.lean': 'MO511399.Witness.six', 'Shape.lean': 'MO511399.Shape.noThreeSquares'}
 
 def main():
     project, out = map(Path, sys.argv[1:])
@@ -31,7 +31,7 @@ def main():
                         'stdout_stderr_sha256': hashlib.sha256(log).hexdigest(), 'passed': passed})
     receipt = dict(research_commit=os.environ['GITHUB_SHA'], run=os.environ['GITHUB_RUN_ID'],
                    lean=(out/'lean-version.txt').read_text().strip(),
-                   scope='MO511399 finite shape exclusion and six-witness sufficiency; root open',
+                   scope='MO511399 positive three-mark example, all-height shape exclusion and six-witness sufficiency; root open',
                    files=results, passed=all(r['passed'] for r in results))
     (out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print('MO511399_AUX_RECEIPT', json.dumps(receipt), flush=True)
