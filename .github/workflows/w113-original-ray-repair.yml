@@ -6,12 +6,13 @@ on:
       - research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/immutable-request.json
 permissions:
   actions: read
-  contents: read
+  contents: write
 concurrency:
   group: w113-original-ray-481-targeted-repair
   cancel-in-progress: false
 jobs:
   repaired:
+    if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
     timeout-minutes: 260
     steps:
@@ -50,6 +51,16 @@ jobs:
         run: |
           python3 -m py_compile recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/read_strict_original.py
           python3 -S recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/read_strict_original.py
+      - name: Print and retain the original 66-tube wrapper diagnostic
+        timeout-minutes: 4
+        if: always() && steps.sources.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          script=recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/read_tube_original.py
+          python3 -m py_compile "$script"
+          python3 -S "$script"
       - name: Compile both exact Python source files before restoring Lean
         run: python3 -m py_compile recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/{check_retry,restore_originals}.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
