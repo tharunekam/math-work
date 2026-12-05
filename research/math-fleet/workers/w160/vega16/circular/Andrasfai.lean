@@ -13,14 +13,14 @@ def energy (w : Weight) : ℝ := 2 * ((w 0) * (w 4) + (w 0) * (w 5) + (w 0) * (w
 
 def window (w : Weight) : Weight := ![w 0 + w 1 + w 2 + w 3, w 1 + w 2 + w 3 + w 4, w 2 + w 3 + w 4 + w 5, w 3 + w 4 + w 5 + w 6, w 4 + w 5 + w 6 + w 7, w 5 + w 6 + w 7 + w 8, w 6 + w 7 + w 8 + w 9, w 7 + w 8 + w 9 + w 10, w 8 + w 9 + w 10 + w 0, w 9 + w 10 + w 0 + w 1, w 10 + w 0 + w 1 + w 2]
 
-def charge (w : Weight) : Weight := ![w 0 * (w 0 / 2 + w 1 + w 2 + w 3 - 3 / 10), w 1 * (w 1 / 2 + w 2 + w 3 + w 4 - 3 / 10), w 2 * (w 2 / 2 + w 3 + w 4 + w 5 - 3 / 10), w 3 * (w 3 / 2 + w 4 + w 5 + w 6 - 3 / 10), w 4 * (w 4 / 2 + w 5 + w 6 + w 7 - 3 / 10), w 5 * (w 5 / 2 + w 6 + w 7 + w 8 - 3 / 10), w 6 * (w 6 / 2 + w 7 + w 8 + w 9 - 3 / 10), w 7 * (w 7 / 2 + w 8 + w 9 + w 10 - 3 / 10), w 8 * (w 8 / 2 + w 9 + w 10 + w 0 - 3 / 10), w 9 * (w 9 / 2 + w 10 + w 0 + w 1 - 3 / 10), w 10 * (w 10 / 2 + w 0 + w 1 + w 2 - 3 / 10)]
+noncomputable def charge (w : Weight) : Weight := ![w 0 * (w 0 / 2 + w 1 + w 2 + w 3 - 3 / 10), w 1 * (w 1 / 2 + w 2 + w 3 + w 4 - 3 / 10), w 2 * (w 2 / 2 + w 3 + w 4 + w 5 - 3 / 10), w 3 * (w 3 / 2 + w 4 + w 5 + w 6 - 3 / 10), w 4 * (w 4 / 2 + w 5 + w 6 + w 7 - 3 / 10), w 5 * (w 5 / 2 + w 6 + w 7 + w 8 - 3 / 10), w 6 * (w 6 / 2 + w 7 + w 8 + w 9 - 3 / 10), w 7 * (w 7 / 2 + w 8 + w 9 + w 10 - 3 / 10), w 8 * (w 8 / 2 + w 9 + w 10 + w 0 - 3 / 10), w 9 * (w 9 / 2 + w 10 + w 0 + w 1 - 3 / 10), w 10 * (w 10 / 2 + w 0 + w 1 + w 2 - 3 / 10)]
 
 private def rot (r : V) (w : Weight) : Weight :=
   (![![w 0, w 1, w 2, w 3, w 4, w 5, w 6, w 7, w 8, w 9, w 10], ![w 1, w 2, w 3, w 4, w 5, w 6, w 7, w 8, w 9, w 10, w 0], ![w 2, w 3, w 4, w 5, w 6, w 7, w 8, w 9, w 10, w 0, w 1], ![w 3, w 4, w 5, w 6, w 7, w 8, w 9, w 10, w 0, w 1, w 2], ![w 4, w 5, w 6, w 7, w 8, w 9, w 10, w 0, w 1, w 2, w 3], ![w 5, w 6, w 7, w 8, w 9, w 10, w 0, w 1, w 2, w 3, w 4], ![w 6, w 7, w 8, w 9, w 10, w 0, w 1, w 2, w 3, w 4, w 5], ![w 7, w 8, w 9, w 10, w 0, w 1, w 2, w 3, w 4, w 5, w 6], ![w 8, w 9, w 10, w 0, w 1, w 2, w 3, w 4, w 5, w 6, w 7], ![w 9, w 10, w 0, w 1, w 2, w 3, w 4, w 5, w 6, w 7, w 8], ![w 10, w 0, w 1, w 2, w 3, w 4, w 5, w 6, w 7, w 8, w 9]] : V → Weight) r
 
 private def inv : V → V := ![0, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 
-private def prefix (t : Weight) : Weight := ![0, t 0, t 0 + t 1, t 0 + t 1 + t 2, t 0 + t 1 + t 2 + t 3, t 0 + t 1 + t 2 + t 3 + t 4, t 0 + t 1 + t 2 + t 3 + t 4 + t 5, t 0 + t 1 + t 2 + t 3 + t 4 + t 5 + t 6, t 0 + t 1 + t 2 + t 3 + t 4 + t 5 + t 6 + t 7, t 0 + t 1 + t 2 + t 3 + t 4 + t 5 + t 6 + t 7 + t 8, t 0 + t 1 + t 2 + t 3 + t 4 + t 5 + t 6 + t 7 + t 8 + t 9]
+private def prefixMass (t : Weight) : Weight := ![0, t 0, t 0 + t 1, t 0 + t 1 + t 2, t 0 + t 1 + t 2 + t 3, t 0 + t 1 + t 2 + t 3 + t 4, t 0 + t 1 + t 2 + t 3 + t 4 + t 5, t 0 + t 1 + t 2 + t 3 + t 4 + t 5 + t 6, t 0 + t 1 + t 2 + t 3 + t 4 + t 5 + t 6 + t 7, t 0 + t 1 + t 2 + t 3 + t 4 + t 5 + t 6 + t 7 + t 8, t 0 + t 1 + t 2 + t 3 + t 4 + t 5 + t 6 + t 7 + t 8 + t 9]
 
 private def Ready (t : Weight) : Prop := 0 ≤ t 0 ∧ 0 ≤ t 0 + t 1 ∧ 0 ≤ t 0 + t 1 + t 2 ∧ 0 ≤ t 0 + t 1 + t 2 + t 3
 
@@ -60,7 +60,7 @@ private theorem totalCharge (w : Weight) (hw : ∀ i, 0 ≤ w i) (hm : mass w = 
 
 private theorem start (t : Weight) (ht : 0 ≤ mass t) : ∃ r : V, Ready (rot r t) := by
   classical
-  obtain ⟨r, _, hr⟩ := Finset.exists_min_image (Finset.univ : Finset V) (prefix t) Finset.univ_nonempty
+  obtain ⟨r, _, hr⟩ := Finset.exists_min_image (Finset.univ : Finset V) (prefixMass t) Finset.univ_nonempty
   refine ⟨r, ?_⟩
   change 0 ≤ t 0 + t 1 + t 2 + t 3 + t 4 + t 5 + t 6 + t 7 + t 8 + t 9 + t 10 at ht
   fin_cases r
@@ -134,10 +134,14 @@ private theorem start (t : Weight) (ht : 0 ≤ mass t) : ∃ r : V, Ready (rot r
 private theorem endpoint (w : Weight) (hw : ∀ i, 0 ≤ w i) (hm : mass w = 1)
     (hh : ∀ i, window w i ≤ 2 / 5) (hr : Ready (charge w)) : Sparse w := by
   rcases hr with ⟨h1, h2, h3, h4⟩
-  have first : w 0 + w 1 + w 2 + w 3 ≤ 1 / 2 := by linarith only [(hh 0 : w 0 + w 1 + w 2 + w 3 ≤ 2 / 5)]
+  have first_window := hh 0
+  change w 0 + w 1 + w 2 + w 3 ≤ 2 / 5 at first_window
+  have first : w 0 + w 1 + w 2 + w 3 ≤ 1 / 2 := first_window.trans (by norm_num)
   have last : 1 / 2 ≤ w 0 + w 1 + w 2 + w 3 + w 4 + w 5 + w 6 + w 7 := by
     change w 0 + w 1 + w 2 + w 3 + w 4 + w 5 + w 6 + w 7 + w 8 + w 9 + w 10 = 1 at hm
-    linarith only [hm, (hh 7 : w 7 + w 8 + w 9 + w 10 ≤ 2 / 5), hw 7]
+    have last_window := hh 7
+    change w 7 + w 8 + w 9 + w 10 ≤ 2 / 5 at last_window
+    linarith only [hm, last_window, hw 7]
   by_cases hnext4 : 1 / 2 ≤ w 0 + w 1 + w 2 + w 3 + w 4
   · let s : Weight := ![w 0, w 1, w 2, w 3, 1 / 2 - (w 0 + w 1 + w 2 + w 3), 0, 0, 0, 0, 0, 0]
     have h0 : 0 ≤ 1 / 2 - (w 0 + w 1 + w 2 + w 3) := by linarith only [first]
