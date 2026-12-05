@@ -64,7 +64,7 @@ theorem shaPeriod_dvd_representative_image (c : locallyTrivialCocycles E) :
 
 theorem shaPeriod_eq_one_iff (x : sha E) :
     shaPeriod E x = 1 ↔ x = zeroClass E := by
-  rw [shaPeriod, addOrderOf_eq_one_iff, ← classValue_zero E]
+  rw [shaPeriod, AddMonoid.addOrderOf_eq_one_iff, ← classValue_zero E]
   exact (classValue E).injective.eq_iff
 
 end
