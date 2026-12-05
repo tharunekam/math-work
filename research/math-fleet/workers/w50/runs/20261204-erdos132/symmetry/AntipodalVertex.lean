@@ -104,14 +104,14 @@ theorem recover_erased_vertex (B : Finset E) (o w : E)
     intro z hz
     rcases hz with h | h
     · subst z
-      exact mem_erase.mpr ⟨vw.symm,mem_erase.mpr ⟨distinct,hw⟩⟩
+      exact mem_erase.mpr ⟨fun e => vw e.symm,mem_erase.mpr ⟨distinct,hw⟩⟩
     · exact addRight h
   · apply vertices v (mem_erase.mpr ⟨vw,hv⟩)
     refine convexHull_mono ?_ right
     intro z hz
     rcases hz with h | h
     · subst z
-      exact mem_erase.mpr ⟨vr.symm,mem_erase.mpr ⟨distinct.symm,symm w hw⟩⟩
+      exact mem_erase.mpr ⟨fun e => vr e.symm,mem_erase.mpr ⟨distinct.symm,symm w hw⟩⟩
     · exact addLeft h
 
 end Erdos132.AntipodalHull
