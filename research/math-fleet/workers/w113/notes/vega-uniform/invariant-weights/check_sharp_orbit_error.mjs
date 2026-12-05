@@ -54,6 +54,39 @@ function buildTransferMatrix(guard) {
 
 // Every non-D transfer belongs to one of the two other four-vertex orbits.
 // Their mutual bilinear form vanishes. Holding D fixed reduces their support to one move.
+function checkClosedForm(graph) {
+  const { directions, matrix } = graph;
+  const inD = new Set([5,6,8,9]);
+  const dRows = [], otherRows = [];
+  directions.forEach(([i], k) => (inD.has(i) ? dRows : otherRows).push(k));
+  const index = (i,j) => directions.findIndex(([a,b]) => a===i && b===j);
+  function coordinates([i,j]) {
+    const v = Array(13).fill(0);
+    v[i] = 1; v[j] = -1;
+    return [v[5]+v[6], v[5]-v[6], v[8]-v[9]];
+  }
+  for (const i of dRows) {
+    const [x,y,z] = coordinates(directions[i]);
+    for (const j of dRows) {
+      const [X,Y,Z] = coordinates(directions[j]);
+      if (matrix[i][j] !== 8*x*X - 12*(y*Y+z*Z)) throw Error("Incorrect D quadratic form");
+    }
+  }
+  const transferCoefficients = otherRows.map(i => {
+    if (otherRows.some(j => matrix[i][j] !== 0)) throw Error("Nonzero outside-D interaction");
+    const xCoefficient = matrix[i][index(5,8)] + matrix[i][index(6,9)];
+    const yCoefficient = matrix[i][index(5,6)];
+    const zCoefficient = matrix[i][index(8,9)];
+    if (xCoefficient !== 0 || Math.abs(yCoefficient) > 24 || Math.abs(zCoefficient) > 24) {
+      throw Error("Incorrect linear interaction bound");
+    }
+    return {move:directions[i], numerator:[xCoefficient,yCoefficient,zCoefficient]};
+  });
+  return {pureDCoefficients:[8,-12,-12], commonDenominator:80,
+          withinDChecks:dRows.length*dRows.length,
+          outsideDChecks:otherRows.length*otherRows.length, transferCoefficients};
+}
+
 function sharpCoefficient(directions, matrix) {
  const D = new Set([5, 6, 8, 9]);
  const nonD = directions.map((d, i) => D.has(d[0]) ? -1 : i).filter(i => i >= 0);
@@ -144,6 +177,7 @@ const found = {
   automorphisms: graph.permutations.length,
   orientedUnitTransfers: graph.directions.length,
   optimization,
+  closedForm: checkClosedForm(graph),
   allMaximizingEnumeratedFaces: all,
   independentPhysicalExample: originalAttainer(graph)
 };
