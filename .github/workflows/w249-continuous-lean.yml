@@ -1,0 +1,393 @@
+name: W249 continuous tableaux Lean checker
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths:
+      - '.github/workflows/w249-continuous-lean.yml'
+concurrency:
+  group: w249-continuous-lean
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: work
+          sparse-checkout: research/math-fleet/workers/w249
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1a6e8d6854414ca4d7e83180524c68d3c143bbcf
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/mo-270482.lean
+      - name: Prepare pinned Lean, Mathlib and the registered tableaux definitions
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          mkdir -p results mods
+          test "$(git -C work rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C work rev-parse HEAD > results/work.sha
+          git -C formal rev-parse HEAD > results/formal.sha
+          test "$(cat results/formal.sha)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          original_path=$(lake env printenv LEAN_PATH)
+          export LEAN_PATH="$top/mods:$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$original_path")"
+          cd "$top/mods"
+          mkdir -p OMAStatements
+          statement=statements/mo-270482.lean
+          target=OMAStatements/S_mo_270482
+          test "$(git -C "$top/upstream" rev-parse HEAD)" = 1a6e8d6854414ca4d7e83180524c68d3c143bbcf
+          test "$(git -C "$top/upstream" hash-object "$statement")" = 21affd4c5117ef605fa333e630a47c90f37c15d9
+          cp "$top/upstream/$statement" "$target.lean"
+          lean -j1 -o "$target.olean" "$target.lean" > "$top/results/canonical-import.log" 2>&1
+      - name: Check Lean module revision 1
+        id: r1
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 1
+      - name: Archive immutable checker receipt 1
+        if: steps.r1.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 1
+      - name: Wait for a repair of failed dependencies 1
+        id: w1
+        if: steps.r1.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 1
+      - name: Check Lean module revision 2
+        id: r2
+        if: steps.w1.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 2
+      - name: Archive immutable checker receipt 2
+        if: steps.r2.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 2
+      - name: Wait for a repair of failed dependencies 2
+        id: w2
+        if: steps.r2.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 2
+      - name: Check Lean module revision 3
+        id: r3
+        if: steps.w2.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 3
+      - name: Archive immutable checker receipt 3
+        if: steps.r3.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 3
+      - name: Wait for a repair of failed dependencies 3
+        id: w3
+        if: steps.r3.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 3
+      - name: Check Lean module revision 4
+        id: r4
+        if: steps.w3.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 4
+      - name: Archive immutable checker receipt 4
+        if: steps.r4.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 4
+      - name: Wait for a repair of failed dependencies 4
+        id: w4
+        if: steps.r4.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 4
+      - name: Check Lean module revision 5
+        id: r5
+        if: steps.w4.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 5
+      - name: Archive immutable checker receipt 5
+        if: steps.r5.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 5
+      - name: Wait for a repair of failed dependencies 5
+        id: w5
+        if: steps.r5.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 5
+      - name: Check Lean module revision 6
+        id: r6
+        if: steps.w5.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 6
+      - name: Archive immutable checker receipt 6
+        if: steps.r6.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 6
+      - name: Wait for a repair of failed dependencies 6
+        id: w6
+        if: steps.r6.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 6
+      - name: Check Lean module revision 7
+        id: r7
+        if: steps.w6.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 7
+      - name: Archive immutable checker receipt 7
+        if: steps.r7.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 7
+      - name: Wait for a repair of failed dependencies 7
+        id: w7
+        if: steps.r7.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 7
+      - name: Check Lean module revision 8
+        id: r8
+        if: steps.w7.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 8
+      - name: Archive immutable checker receipt 8
+        if: steps.r8.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 8
+      - name: Wait for a repair of failed dependencies 8
+        id: w8
+        if: steps.r8.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 8
+      - name: Check Lean module revision 9
+        id: r9
+        if: steps.w8.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 9
+      - name: Archive immutable checker receipt 9
+        if: steps.r9.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 9
+      - name: Wait for a repair of failed dependencies 9
+        id: w9
+        if: steps.r9.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 9
+      - name: Check Lean module revision 10
+        id: r10
+        if: steps.w9.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 10
+      - name: Archive immutable checker receipt 10
+        if: steps.r10.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 10
+      - name: Wait for a repair of failed dependencies 10
+        id: w10
+        if: steps.r10.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 10
+      - name: Check Lean module revision 11
+        id: r11
+        if: steps.w10.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 11
+      - name: Archive immutable checker receipt 11
+        if: steps.r11.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 11
+      - name: Wait for a repair of failed dependencies 11
+        id: w11
+        if: steps.r11.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 11
+      - name: Check Lean module revision 12
+        id: r12
+        if: steps.w11.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 12
+      - name: Archive immutable checker receipt 12
+        if: steps.r12.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 12
+      - name: Wait for a repair of failed dependencies 12
+        id: w12
+        if: steps.r12.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 12
+      - name: Check Lean module revision 13
+        id: r13
+        if: steps.w12.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 13
+      - name: Archive immutable checker receipt 13
+        if: steps.r13.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 13
+      - name: Wait for a repair of failed dependencies 13
+        id: w13
+        if: steps.r13.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 13
+      - name: Check Lean module revision 14
+        id: r14
+        if: steps.w13.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 14
+      - name: Archive immutable checker receipt 14
+        if: steps.r14.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 14
+      - name: Wait for a repair of failed dependencies 14
+        id: w14
+        if: steps.r14.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 14
+      - name: Check Lean module revision 15
+        id: r15
+        if: steps.w14.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 15
+      - name: Archive immutable checker receipt 15
+        if: steps.r15.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 15
+      - name: Wait for a repair of failed dependencies 15
+        id: w15
+        if: steps.r15.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 15
+      - name: Check Lean module revision 16
+        id: r16
+        if: steps.w15.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 16
+      - name: Archive immutable checker receipt 16
+        if: steps.r16.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 16
+      - name: Wait for a repair of failed dependencies 16
+        id: w16
+        if: steps.r16.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 16
+      - name: Check Lean module revision 17
+        id: r17
+        if: steps.w16.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 17
+      - name: Archive immutable checker receipt 17
+        if: steps.r17.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 17
+      - name: Wait for a repair of failed dependencies 17
+        id: w17
+        if: steps.r17.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 17
+      - name: Check Lean module revision 18
+        id: r18
+        if: steps.w17.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 18
+      - name: Archive immutable checker receipt 18
+        if: steps.r18.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 18
+      - name: Wait for a repair of failed dependencies 18
+        id: w18
+        if: steps.r18.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 18
+      - name: Check Lean module revision 19
+        id: r19
+        if: steps.w18.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 19
+      - name: Archive immutable checker receipt 19
+        if: steps.r19.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 19
+      - name: Wait for a repair of failed dependencies 19
+        id: w19
+        if: steps.r19.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 19
+      - name: Check Lean module revision 20
+        id: r20
+        if: steps.w19.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 20
+      - name: Archive immutable checker receipt 20
+        if: steps.r20.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 20
+      - name: Wait for a repair of failed dependencies 20
+        id: w20
+        if: steps.r20.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 20
+      - name: Check Lean module revision 21
+        id: r21
+        if: steps.w20.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 21
+      - name: Archive immutable checker receipt 21
+        if: steps.r21.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 21
+      - name: Wait for a repair of failed dependencies 21
+        id: w21
+        if: steps.r21.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 21
+      - name: Check Lean module revision 22
+        id: r22
+        if: steps.w21.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 22
+      - name: Archive immutable checker receipt 22
+        if: steps.r22.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 22
+      - name: Wait for a repair of failed dependencies 22
+        id: w22
+        if: steps.r22.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 22
+      - name: Check Lean module revision 23
+        id: r23
+        if: steps.w22.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 23
+      - name: Archive immutable checker receipt 23
+        if: steps.r23.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 23
+      - name: Wait for a repair of failed dependencies 23
+        id: w23
+        if: steps.r23.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 23
+      - name: Check Lean module revision 24
+        id: r24
+        if: steps.w23.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 24
+      - name: Archive immutable checker receipt 24
+        if: steps.r24.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 24
+      - name: Wait for a repair of failed dependencies 24
+        id: w24
+        if: steps.r24.outputs.result == 'failed'
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py wait 24
+      - name: Check Lean module revision 25
+        id: r25
+        if: steps.w24.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 25
+      - name: Archive immutable checker receipt 25
+        if: steps.r25.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w249/checks/continuous_receipts.py publish 25
+      - name: Require a complete passing module revision
+        if: always()
+        run: |
+          for report in rounds/*/result.txt; do
+            if test -f "$report" && grep -qx passed "$report"; then exit 0; fi
+          done
+          exit 1
