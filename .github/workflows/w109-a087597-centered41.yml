@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 30
     env:
       SOURCE: research/math-fleet/workers/w109/runs/a087597/centered41-formal/Centered41.lean
-      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+      INSTALLER: runtime/research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -21,6 +21,14 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w109/runs/a087597/centered41-formal/Centered41.lean
+      - name: Read the SHA-pinned bootstrap from its source revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9d5189ed44b9f253aad8357b15bcaef7de1d9dfe
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
             /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
       - name: Verify source and compiler then check exact module
         run: |
