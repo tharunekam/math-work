@@ -1,4 +1,4 @@
-name: w71 site priority
+name: Fleet shortlist filing order
 on:
   push:
     branches:
@@ -11,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Read the exact path from the site's two official priority indexes
+      - name: Read all authors from the two official priority indexes for the shortlisted files
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p priority
-          query='view=earliest&paths=proofs%2FErdos241.erdos_241.R2.H2.R1.H1.lean&by=tharunekam'
+          query='view=earliest&paths=proofs%2FErdos552.erdos_552.parts.ii.lean,proofs%2FErdos647.erdos_647.lean,proofs%2FErdos1052.erdos_1052.lean,proofs%2Fmo-364725.lean,proofs%2Fmo-372427.lean,proofs%2Fmo-460505.lean,proofs%2Foeis-a401119.lean,proofs%2FErdos241.erdos_241.lean,proofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1.lean,proofs%2FGreen14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2.lean,proofs%2FGreen14.W_3_17.R1.H1.R1.H4.lean'
           for kind in pending queue; do
             url="https://lefttosolve.com/api/$kind?$query"
             printf '%s\n' "$url" > "priority/$kind.url"
