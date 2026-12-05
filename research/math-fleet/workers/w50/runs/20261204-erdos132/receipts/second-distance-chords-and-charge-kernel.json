@@ -1,0 +1,105 @@
+{
+  "result": "PASS",
+  "scope": "Both second-distance support theorems and their actual rank-one prerequisites against the canonical R2 reduction",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47521117631/job/145677474183",
+  "source_commit": "301fd2abe2b47cc0cf5ead476b716a2e336d25e0",
+  "graph_first_source": "78cbd422ffe99e9c52794a8561cfb2055922a2b7",
+  "chord_first_source": "f96551cbd54df8027e9d534f0c3405e20ad7f223",
+  "rank_one_source_base": "b94cf0b5bc77c5190a818376b6d4f675caf940b5",
+  "canonical_oma_revision": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
+  "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "workflow": ".github/workflows/w50-second-distance-arm.yml",
+  "lean_version": "2026-12-05T12:49:08.3278911Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "diagnostics": "Both new theorem modules were warning-free. The unmodified RankOneInner prerequisite printed its existing two unused-variable warnings. Canonical statement and R2 were loaded unchanged; only audited research-theorem axiom sets are claimed.",
+  "canonical_compiler_commands": [
+    "lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean",
+    "lean -o OMAReductions/R_erdos_132_R2.olean OMAReductions/R_erdos_132_R2.lean"
+  ],
+  "modules": [
+    {
+      "module": "DegreeFourCharge",
+      "source_sha256": "6b95f9b3034508398a57d7b23023acd6b97368ded8fb7b7c1c032659c032937b",
+      "command": "lean -o DegreeFourCharge.olean DegreeFourCharge.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T12:50:39.4618332Z ##[group]DegreeFourCharge",
+        "2026-12-05T12:50:39.4629240Z 6b95f9b3034508398a57d7b23023acd6b97368ded8fb7b7c1c032659c032937b  DegreeFourCharge.lean",
+        "2026-12-05T12:50:39.4630701Z + lean -o DegreeFourCharge.olean DegreeFourCharge.lean",
+        "2026-12-05T12:50:40.5589177Z 'Erdos132.DegreeFourCharge.ordered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:40.6200280Z Lean exit 0",
+        "2026-12-05T12:50:40.6399844Z Axiom audit passed for DegreeFourCharge.lean",
+        "2026-12-05T12:50:40.6440052Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "RankOneInner",
+      "source_sha256": "7f598971b2df4fa08fb3c3c6a4cfa9745ef85a954b803e8ddf0ee643a8372bd4",
+      "command": "lean -o RankOneInner.olean RankOneInner.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T12:50:40.6453146Z ##[group]RankOneInner",
+        "2026-12-05T12:50:40.6464209Z 7f598971b2df4fa08fb3c3c6a4cfa9745ef85a954b803e8ddf0ee643a8372bd4  RankOneInner.lean",
+        "2026-12-05T12:50:40.6465829Z + lean -o RankOneInner.olean RankOneInner.lean",
+        "2026-12-05T12:50:44.2051531Z RankOneInner.lean:37:5: warning: Variable name `hx` is not explicitly referenced.",
+        "2026-12-05T12:50:44.2051944Z ",
+        "2026-12-05T12:50:44.2053586Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
+        "2026-12-05T12:50:44.2054251Z   [apply] _hx",
+        "2026-12-05T12:50:44.2054356Z ",
+        "2026-12-05T12:50:44.2054576Z Note: This linter can be disabled with `set_option linter.unusedVariables false`",
+        "2026-12-05T12:50:44.2055408Z RankOneInner.lean:56:32: warning: Variable name `h₂` is not explicitly referenced.",
+        "2026-12-05T12:50:44.2055713Z ",
+        "2026-12-05T12:50:44.2056101Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
+        "2026-12-05T12:50:44.2056682Z   [apply] _h₂",
+        "2026-12-05T12:50:44.2056788Z ",
+        "2026-12-05T12:50:44.2056987Z Note: This linter can be disabled with `set_option linter.unusedVariables false`",
+        "2026-12-05T12:50:44.2057550Z 'Erdos132.RankOneInner.realized_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:44.2058419Z 'Erdos132.RankOneInner.inner_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:44.2059036Z 'Erdos132.RankOneInner.edge_has_outer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:44.2059650Z 'Erdos132.RankOneInner.sandwich_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:44.2060306Z 'Erdos132.RankOneInner.exists_leaf_of_three_inner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:44.2060978Z 'Erdos132.RankOneInner.inner_degree_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:44.2061641Z 'Erdos132.RankOneInner.middle_no_other_inner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:44.4272959Z Lean exit 0",
+        "2026-12-05T12:50:44.4469148Z Axiom audit passed for RankOneInner.lean",
+        "2026-12-05T12:50:44.4508456Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "RankOneMiddle",
+      "source_sha256": "3c2bdbbd963a2edb0540dcfb217f9ec00d36bc604e6c982a149b2899c2a45a2b",
+      "command": "lean -o RankOneMiddle.olean RankOneMiddle.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T12:50:44.4523565Z ##[group]RankOneMiddle",
+        "2026-12-05T12:50:44.4533896Z 3c2bdbbd963a2edb0540dcfb217f9ec00d36bc604e6c982a149b2899c2a45a2b  RankOneMiddle.lean",
+        "2026-12-05T12:50:44.4535679Z + lean -o RankOneMiddle.olean RankOneMiddle.lean",
+        "2026-12-05T12:50:47.9032731Z 'Erdos132.RankOneMiddle.degree_le_sent_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:47.9033944Z 'Erdos132.RankOneMiddle.receiving_inner_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:48.1296299Z Lean exit 0",
+        "2026-12-05T12:50:48.1487318Z Axiom audit passed for RankOneMiddle.lean",
+        "2026-12-05T12:50:48.1525006Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "OrientedChord",
+      "source_sha256": "be851315258989571d69a0aa03fb590cacea3b679c4ca0761a1e5fbaa26700d4",
+      "command": "lean -o OrientedChord.olean OrientedChord.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T12:50:48.1538903Z ##[group]OrientedChord",
+        "2026-12-05T12:50:48.1549358Z be851315258989571d69a0aa03fb590cacea3b679c4ca0761a1e5fbaa26700d4  OrientedChord.lean",
+        "2026-12-05T12:50:48.1550994Z + lean -o OrientedChord.olean OrientedChord.lean",
+        "2026-12-05T12:50:52.0423934Z 'Erdos132.OrientedChord.chords' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T12:50:52.2734122Z Lean exit 0",
+        "2026-12-05T12:50:52.2928654Z Axiom audit passed for OrientedChord.lean",
+        "2026-12-05T12:50:52.2969284Z ##[endgroup]"
+      ]
+    }
+  ]
+}
