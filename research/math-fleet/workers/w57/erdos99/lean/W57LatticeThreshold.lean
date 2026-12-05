@@ -57,7 +57,7 @@ theorem lattice_sites_bound {A X : Finset ℝ²} (hXA : X ⊆ A) (f : ℝ² ≃�
     W57.LatticeTriangles.geometric_completion f hX hsubfree
   have hmono : diam (X : Set ℝ²) ≤ diam (A : Set ℝ²) :=
     diam_mono (by exact fun _ h => hXA h) A.finite_toSet.isBounded
-  exact bound_from_completion hc hs (hd.trans (add_le_add_right hmono 2))
+  exact bound_from_completion hc hs (by linarith only [hd, hmono])
 
 /-- A finite-residue lattice competitor yields the global optimizer count,
 including its additive one. -/
@@ -78,7 +78,7 @@ theorem minimum_count {A : Finset ℝ²} (hA : Erdos99.HasMinDist1 A)
       _ ≤ κ * t := mul_le_mul_of_nonneg_left hsq kappa_pos.le
       _ = _ := by
         dsimp [κ, t]
-        field_simp [Real.pi_ne_zero, ne_of_gt (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 3))] <;> ring
+        field_simp [Real.pi_ne_zero, ne_of_gt (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 3))]
   rw [Nat.cast_sub hpos, Nat.cast_one] at hc
   linarith
 
