@@ -53,9 +53,10 @@ def source_models(core,extra,transposed):
         if len(positive)>=2:
             yield tuple(sorted(abc)),tuple(sorted(positive))
 
-def inverse(core,extra,threshold=2,transposed=False):
+def inverse(core,extra,threshold=2,transposed=False,marked_rows=None):
     out={}; terms=objects=positive=accepted=max_ax=0
-    for abc,heights in source_models(core,extra,transposed):
+    sources=source_models(core,extra,transposed) if marked_rows is None else marked_rows
+    for abc,heights in sources:
         for i,u in enumerate(heights):
             for v in heights[i+threshold-1:]:
                 R=shape(abc[0],abc[2],u,v)
