@@ -1,0 +1,35 @@
+name: W843 portable soundness calculus on macOS ARM64
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-macos-calculus.yml'
+permissions:
+  contents: read
+jobs:
+  calculus:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/late-primes/admissible-components/kernel
+            research/lefttosolve/oeis-a271648/checker
+      - name: Load the exact official compiler and check the first four sharp classifications
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | shasum -a 256 --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          bash research/math-fleet/workers/w843/late-primes/admissible-components/kernel/check-macos.sh 1 2 3 4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-macos-admissible-calculus-${{ github.sha }}
+          path: ${{ runner.temp }}/w843-components-*/*
+          retention-days: 30
