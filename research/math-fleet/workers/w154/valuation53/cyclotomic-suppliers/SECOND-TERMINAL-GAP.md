@@ -8,7 +8,7 @@ If s≥3, the second smallest terminal has prime exponent v satisfying
 
     L+3 ≤ v ≤ L+2^(t+1)−1.
 
-For t=1 this forces the two Mersenne primes of exponents **2s+1 and 2s+3**, for a nonsquare d with any odd support and any repeated odd factors of n. Moreover, if t≥3 *no nontrivial squarefree index of odd support can be free*. These conclusions concern individual components even when every other component is charged.
+For t=1 this forces the two Mersenne primes of exponents **2s+1 and 2s+3**, for a non-squarefree index d with any odd support and any repeated odd factors of n. Moreover, if t≥3 *no nontrivial squarefree index of odd support can be free*. These conclusions concern individual components even when every other component is charged.
 
 ## The first missing double on the path to the least terminal
 
@@ -39,7 +39,7 @@ Put u=1/X. The normalized Möbius product for (1+u)H begins with a *positive* fa
 
 The exact Lucas–Lehmer test for the two exponents rules out every odd 3≤s<209. For s≥209, exhaust all odd residues r modulo 1260 for which both 2r+1 and 2r+3 are coprime to 1260. Search every selected forest through rank 34 without forbidding any vertex. The only class with an unresolved leaf is r=1259. A surviving leaf need not represent a prime forest. In every deleted class both path bounds and every proper factor test are exactly as in the earlier certificate; the absolute lower bound s≥209 makes the prime and horizon comparisons valid even when r is small.
 
-For the residue 1259 the previous eighteen omission checks force the thirty ordinary primes 2X−1, 4X−3 and 1+2^(j−2)(4X−1), 3≤j≤30. The seven remaining searches in the same certificate exclude each 2≤v₂(s+1)≤8. Therefore **161280 divides s+1 for every nonsquare free component of odd support at t=1**. In particular, letting D count divisors s>1 of m/rad(m) satisfying this congruence and having both 2s+1 and 2s+3 as Mersenne prime exponents, the disjointness of the least terminals gives
+For the residue 1259 we also exclude each of thirty individual omissions, including ranks 1 and 2 with offsets 1 and 3. All thirty searches through rank 34 together visit 1,489 states and have no unresolved leaf. This forces the ordinary primes 2X−1, 4X−3 and 1+2^(j−2)(4X−1), 3≤j≤30. The seven binary-valuation searches in the same certificate exclude each 2≤v₂(s+1)≤8. Therefore **161280 divides s+1 for every free component with a non-squarefree index of odd support at t=1**. In particular, letting D count divisors s>1 of m/rad(m) satisfying this congruence and having both 2s+1 and 2s+3 as Mersenne prime exponents, the disjointness of the least terminals gives
 
     τ(m) ≤ R + 2 + D.
 

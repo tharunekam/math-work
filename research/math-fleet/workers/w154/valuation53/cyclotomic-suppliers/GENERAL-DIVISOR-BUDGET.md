@@ -53,13 +53,13 @@ Here t=0, B=2 and C₁=3. Any free part S_d with d>1 omits 3. If 3 is ordinary i
 
 Every root p|C_d satisfies (2^((a+1)/2))²≡−2 mod p. The standard supplementary laws of quadratic reciprocity give p≡1 or 3 mod 8. The second option would give v₂(p+1)=2. Hence **every root of a free part at d>1 is 1 mod 8**, and C_d≡1 mod 8. If d>1 is squarefree, the unnormalized Möbius product ∏_(e|d)(1+2^e)^μ(d/e) is 3^μ(d)≡3 mod 8, since e>1 is odd and each factor is a unit modulo 8. Thus all nontrivial squarefree parts are charged. This handles X=2 separately, including both support parities.
 
-For nonsquare d, s=d/rad(d) is odd and at least 3, so X=2^s≥8. An odd-support free part would have a Mersenne terminal of exponent s+1, an even integer ≥4. This is impossible.
+For non-squarefree d, s=d/rad(d) is odd and at least 3, so X=2^s≥8. An odd-support free part would have a Mersenne terminal of exponent s+1, an even integer ≥4. This is impossible.
 
 There is also an absolute bound on the product of any free component omitting 3. Along a selected path with terminal z=2^u−1 its ith ancestor is at least 2^i(z−1)+1. The product along the whole path is strictly less than
 ```
 ∏_(i≥0) [2^i(z−1)+2]/[2^i(z−1)+1] = (z+1)/(z−1) = 1/(1−2^(1−u)).
 ```
-The finite partial products telescope. All exponents u are distinct and odd ≥3, and Σ_(u≥3 odd)2^(1−u)=1/3. Since the part is finite, the product of the lower denominators is at least one minus their sum and is strictly greater than 2/3. Thus W_d<3/2. This is Graham's path-product bound (Lemma 2), applied inside an individual part. It rules out every even-support nonsquare free part at d>1, which would instead require W_d>3/2. Consequently **each d>1 is charged**. If 3 is ordinary, S₁={3} and its charge is zero because 3+1=4. If 3 is repeated, C₁=3 already contributes one. We have proved the stronger inequality
+The finite partial products telescope. All exponents u are distinct and odd ≥3, and Σ_(u≥3 odd)2^(1−u)=1/3. Since the part is finite, the product of the lower denominators is at least one minus their sum and is strictly greater than 2/3. Thus W_d<3/2. This is Graham's path-product bound (Lemma 2), applied inside an individual part. It rules out every even-support non-squarefree free part at d>1, which would instead require W_d>3/2. Consequently **each d>1 is charged**. If 3 is ordinary, S₁={3} and its charge is zero because 3+1=4. If 3 is repeated, C₁=3 already contributes one. We have proved the stronger inequality
 ```
 R ≥ τ(a)−1 + 1_{v₃(n)>1}.
 ```

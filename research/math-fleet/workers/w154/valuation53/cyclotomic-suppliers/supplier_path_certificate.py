@@ -20,7 +20,7 @@ def check_missing(rank, *, horizon=34, period=1260, residue=1259, prime_limit=14
     """Check a missing vertex, or all forests in a class when rank is None."""
     n = horizon
     scale = 3 << (n + 2)
-    assert rank is None or 13 <= rank <= n
+    assert rank is None or 1 <= rank <= n
     assert 0 <= residue < period
     least = residue if lower_bound is None else lower_bound
     assert least >= 209 and 4**least > prime_limit and 2*least+1 > 53
@@ -28,7 +28,8 @@ def check_missing(rank, *, horizon=34, period=1260, residue=1259, prime_limit=14
     primes = small_primes(prime_limit)
     moduli = [(p, pow(4, residue, p)) for p in primes if pow(4, period, p) == 1]
     exponent_divisors = [p for p in primes if period % p == 0 and p <= 53]
-    omitted = None if rank is None else (rank, (1 << (rank - 2)) - 1)
+    offsets = {1: 1, 2: 3}
+    omitted = None if rank is None else (rank, offsets[rank] if rank <= 2 else (1 << (rank-2))-1)
 
     def weight(k):
         assert k <= n + 2

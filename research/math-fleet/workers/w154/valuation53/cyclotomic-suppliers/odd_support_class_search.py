@@ -1,4 +1,4 @@
-"""Trace all odd residues for nonsquare odd-support components at t=1."""
+"""Trace all odd residues for non-squarefree odd-support indices at t=1."""
 from hashlib import sha256
 from math import gcd
 import json
@@ -26,7 +26,10 @@ def check():
     rows = [(r, check_missing(None, period=1260,residue=r,horizon=34,lower_bound=209))
             for r in eligible]
     assert [r for r, row in rows if row['unresolved']] == [1259]
-    return {'small_odd_s':len(range(3,209,2)), 'eligible_classes':len(eligible),
+    missing = [check_missing(k) for k in range(1,31)]
+    assert all(row['unresolved']==0 for row in missing)
+    return {'forced_ranks':len(missing), 'forced_visited':sum(r['visited'] for r in missing),
+            'small_odd_s':len(range(3,209,2)), 'eligible_classes':len(eligible),
             'visited':sum(row['visited'] for _,row in rows), 'remaining_residues':[1259],
             'class_trace_sha256':sha256(json.dumps(rows,separators=(',',':')).encode()).hexdigest()}
 
