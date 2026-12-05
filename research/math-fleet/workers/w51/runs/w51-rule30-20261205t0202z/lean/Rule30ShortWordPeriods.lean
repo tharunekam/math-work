@@ -8,15 +8,15 @@ namespace W51.MixedClock.ShortWords.Periods
 
 def clock (sel : ℕ → Bool) (t : ℕ) : Bool := symbol (sel (t / 52)) (t % 52)
 
-private def offset (m : Bool) : ℕ := if m then 38 else 30
+def markerOffset (m : Bool) : ℕ := if m then 38 else 30
 
-private theorem offset_le : ∀ m, offset m ≤ 38 := by decide
+private theorem offset_le : ∀ m, markerOffset m ≤ 38 := by decide
 
 private theorem ends_white : ∀ (m : Bool) (j : Fin 52),
     symbol m j.val = true → j.val + 3 < 52 := by decide
 
 private theorem four_bits : ∀ (m : Bool) (j : Fin 52),
-    (∀ h : Fin 4, symbol m (j.val + h.val) = true) ↔ j.val = offset m := by decide
+    (∀ h : Fin 4, symbol m (j.val + h.val) = true) ↔ j.val = markerOffset m := by decide
 
 def marker (sel : ℕ → Bool) (t : ℕ) : Prop :=
   ∀ h : Fin 4, clock sel (t + h.val) = true
@@ -31,12 +31,12 @@ private theorem same_block (sel : ℕ → Bool) (t : ℕ) (h : Fin 4)
 
 /-- The four-black marker starts at offset 30 or 38 according to the selector. -/
 theorem marker_iff (sel : ℕ → Bool) (t : ℕ) :
-    marker sel t ↔ t % 52 = offset (sel (t / 52)) := by
+    marker sel t ↔ t % 52 = markerOffset (sel (t / 52)) := by
   let j : Fin 52 := ⟨t % 52, Nat.mod_lt _ (by decide)⟩
   constructor
   · intro marked
-    have on : symbol (sel (t/52)) (t%52) = true := marked 0
-    have inside := ends_white (sel (t/52)) j on
+    have firstBlack : symbol (sel (t/52)) (t%52) = true := marked 0
+    have inside := ends_white (sel (t/52)) j firstBlack
     apply (four_bits _ j).mp
     intro h
     exact (same_block sel t h inside).symm.trans (marked h)
@@ -54,6 +54,8 @@ private theorem marked_residue (sel : ℕ → Bool) (t : ℕ) (h : marker sel t)
   unfold residue
   cases sel (t/52) <;> decide
 
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 2000000 in
 private theorem residue_step : ∀ u v : Fin 52, residue u.val →
     residue ((u.val + v.val) % 52) →
     residue (((u.val + v.val) % 52 + v.val) % 52) → v.val = 0 := by
@@ -78,10 +80,10 @@ private theorem read_selector (sel : ℕ → Bool) (b : ℕ) :
 theorem period_aligns (sel : ℕ → Bool) (N P : ℕ)
     (period : ∀ x, N ≤ x → clock sel (x+P) = clock sel x) :
     ∃ d, P = 52*d ∧ ∀ b, N ≤ 52*b+12 → sel (b+d) = sel b := by
-  let t := 52*N + offset (sel N)
+  let t := 52*N + markerOffset (sel N)
   have small := offset_le (sel N)
   have block : t/52 = N := by dsimp [t]; omega
-  have phase : t%52 = offset (sel N) := by dsimp [t]; omega
+  have phase : t%52 = markerOffset (sel N) := by dsimp [t]; omega
   have late : N ≤ t := by dsimp [t]; omega
   have m₀ := (marker_iff sel t).mpr (by rw [block, phase])
   have m₁ := marker_shift sel N P t period late m₀
