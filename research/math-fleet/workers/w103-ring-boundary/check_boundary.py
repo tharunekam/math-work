@@ -43,7 +43,7 @@ rows=[]
 for p in [3,5,7,11,13,17,19,23,29,31]:
     rows.append(check(p,[(i+1)%p for i in range(p)],'translation by one',p<=13))
     if p>=5:
-        f=[1,2,0]+[j+delta for j,delta in []]
+        f=[1,2,0]
         for i in range(3,p,2):f.extend([i+1,i])
         rows.append(check(p,f,'one 3-cycle and transpositions',p<=11))
 here=Path(__file__).resolve().parent

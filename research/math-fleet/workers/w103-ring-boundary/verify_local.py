@@ -2,7 +2,10 @@ from pathlib import Path
 import hashlib,json,os,shutil,subprocess,time
 here=Path(__file__).resolve().parent
 root=here.parents[3]
-lean=root/'checker-runtime/lean/bin/lean'
+default=root/'checker-runtime/lean/bin/lean'
+lean=Path(os.environ.get('LEAN') or (str(default) if default.is_file() else shutil.which('lean') or 'lean'))
+version=subprocess.check_output([str(lean),'--version'],text=True)
+assert 'version 4.33.1' in version and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
 env={**os.environ,'LEAN_PATH':str(here)+os.pathsep+str(here.parent)}
 def call(args,feed=None):
  p=subprocess.run([str(lean),'-j1',*args],cwd=here,env=env,text=True,input=feed,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
@@ -28,4 +31,4 @@ def run(name):
   (here/(name+'-kernel.json')).write_text(json.dumps(data,indent=2)+'\n')
   break
  else:raise SystemExit('no healthy native object was produced')
-for n in __import__('sys').argv[1:]:run(n)
+for n in __import__('sys').argv[1:] or ['BoundaryClasses','BoundaryLift','PrimeBoundary','BoundaryOrder','BoundaryInfinite']:run(n)
