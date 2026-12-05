@@ -1,0 +1,83 @@
+name: Verify 47 new global exclusions against the original Green17 CNF
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['.github/workflows/w117-frontier6-source-units.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the nine exact original-CNF and geometry dependencies from accepted run 47517496483
+        run: |
+          set -euo pipefail
+          p=evidence/research/math-fleet/audits/20261205-w117-frontier6
+          d="$p/full-kernel-partition"
+          f=evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf
+          mkdir -p receipts
+          node "$d/hard-five-blue/reproduce.mjs" "$f" > receipts/independent-three.jsonl
+          git -C evidence rev-parse HEAD > receipts/source-commit.txt
+          python3 "$d/hosted_source_bound.py" "$p" formal receipts
+          (cd formal && sha256sum -c ../receipts/base-objects-and-sources.sha256) > receipts/base-readback.txt
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Kernel-check three hard-region and 44 global exclusions on the original upstream CNF
+        run: |
+          set -euo pipefail
+          cp lean-version.txt receipts/
+          cd formal
+          git rev-parse HEAD > ../receipts/formal-base.txt
+          git -C .lake/packages/mathlib rev-parse HEAD > ../receipts/mathlib-base.txt
+          test "$(cat ../receipts/mathlib-base.txt)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$(pwd):$(lake env printenv LEAN_PATH)"
+          for m in F6DeepHardBlue F6AllTerminalUnits F6OriginalDeepHardBlue F6OriginalTerminalUnits; do
+            echo "lean -j1 -o $m.olean $m.lean" >> ../receipts/commands.txt
+            /usr/bin/time -f 'seconds=%e max_rss_kb=%M exit=%x' -o "../receipts/$m.time" lean -j1 -o "$m.olean" "$m.lean" > "../receipts/$m.log" 2>&1
+            sha256sum "$m.lean" "$m.olean" >> ../receipts/verified.sha256
+            cp "$m.lean" "$m.olean" ../receipts/
+          done
+          python3 - <<'PYCHECK'
+          from pathlib import Path
+          import re
+          p=Path('../receipts')
+          for n,expected in [('F6DeepHardBlue',['deepBlue1','deepBlue2','deepBlue3']),('F6AllTerminalUnits',['allFortyFour']),('F6OriginalDeepHardBlue',['deepHardBlue1','deepHardBlue2','deepHardBlue3']),('F6OriginalTerminalUnits',['blockedByTerminalUnit'])]:
+              text=(p/(n+'.log')).read_text()
+              matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",text)
+              assert len(matches)==len(expected) and [m[0].split('.')[-1] for m in matches]==expected
+              assert all({z.strip() for z in m[1].split(',')}=={'propext','Classical.choice','Quot.sound'} for m in matches)
+              assert 'warning:' not in text and 'error:' not in text and 'sorryAx' not in text
+              print(text.strip())
+          PYCHECK
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-frontier6-original-3-hard-and-44-unit-exclusions
+          path: receipts
