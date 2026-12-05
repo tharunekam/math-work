@@ -7,10 +7,10 @@
   ],
   "worker": "w105",
   "status": "IN_PROGRESS",
-  "run_id": "w105-sun-full-proof-20261205t0804z",
-  "operations_claim": "993ff4c3d8db2b985f75b6ef0283beba119a5fdf",
-  "generation": 14,
-  "prior_checkpoint": "757a03129f5aae1f788ee5e2979d4940f141a4a6",
+  "run_id": "w105-sun-hourly-20261205t0834z",
+  "operations_claim": "dbdb7419d12c91942a038d1cdd45a731ae718273",
+  "generation": 15,
+  "prior_checkpoint": "2c120e0b3ee77be74c7890792227e08e524bf6bc",
   "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean": "4.33.1",
   "root_verified": false,
@@ -31,10 +31,16 @@
       "motion": "A represented integer 25000200000631000932000543 admits no exact representation with both free coordinates lying within 1000002 of their greedy centers. Two integer implementations, Lean and leanchecker verify the full finite instance. The accompanying uniform-gaps paper proves an infinite sequence of represented examples with necessary displacement at least c n^(1/4)/(log n)^2.",
       "selector_failure": "At n=3486794951 the canonical selector with maximal k=1 and b=0 fails, including the exceptional pure slice. The whole n−1 has no ternary solution. Taking the first root 3 gives 3²+25²+8691²+58406²=n. A prime-valuation certificate and independent exhaustive scan agree.",
       "split_five": "An all-input equivalence strips maximal powers of 25 and reduces each ternary case to its core or a pure dyadic slice. A constructive exact family covers every (2^a 3^b)^2+5^j(t²+5·4^c). A canonical-predicate audit and independent Lean replay check the equivalence and this family. The general quadratic orbits for both restricted primes compiled and passed independent kernel replay. The single-digit 5-adic parity reduction and exponent selection bound are paper corollaries."
+    },
+    "generation_15": {
+      "primitive": "For every maximal selector depth k≥4, there are primitive represented inputs equal to 1 modulo 8 whose selected first root is 1 but whose ternary core and first three pure slices all fail. The fourth pure slice always succeeds.",
+      "imprimitive": "At every maximal depth k≥1, there is a power of four with an exact Sun representation where no representation can use the selected first root 1.",
+      "verification": "Paper proof for order, maximal depth and failing layers. Independent exact finite valuations and order checks are in persistent-selector.py. Pinned Lean 4.33.1 and an independent leanchecker replay certify every scaled positive witness, the equal-roots witnesses and the general first-root exclusion for multiples of eight."
     }
   },
   "remaining": "For each specific n>1 construct an allowed restricted offset whose residual is a nonnegative sum of two squares, or give one certified counterexample. The density and congruence theorems allow individual integer exceptions. The error bound allows positive error.",
   "next_research": [
+    "Prove individual representability for every n>1, or verify a genuine counterexample. In the unresolved primitive case n ≡ 7 mod 8, find a rule that varies the first root whenever the fixed-root ternary and every allowed pure alternative fail. An arbitrarily deep failure in that particular class is unproved.",
     "Exploit the exact decomposition n−(2^a3^b)^2=25^k m. For inputs congruent to 1 or 4 modulo 5 use the selector to shrink a ternary target, then prove that at least one resulting core or pure dyadic slice works for each individual n. At n=3486794951 the entire chosen first-root branch fails. A selection rule must choose a different first root in such cases.",
     "Try a genuinely pointwise lower bound for the number of binary-norm residuals across both unrestricted exponent ranges, particularly the 7 modulo 8 class. The existing progression second moment counts integers across an interval and cannot be directly specialized to a single n.",
     "Before any root filing, check current claims and earlier signed or pending proof paths. Run the unmodified official checker on the exact upstream goal and file a verified complete proof or counterexample only."
@@ -44,7 +50,8 @@
     "helper_theorems_and_offset_witness": "441c0f068a4487b125f453ff7bc11c4ef8cb3aa5",
     "progression_witness_plaintext": "1b58645618fbaa2dcc390dba6a83c038f34dc88a",
     "progression_proof_and_receipt": "9734ef72e23921ba97281c2c8477558925fe489b",
-    "generation_14_sources": "af3c3ff0bab4e942b3672890efef3d67dbe0436d"
+    "generation_14_sources": "af3c3ff0bab4e942b3672890efef3d67dbe0436d",
+    "generation_15_sources": "7d62488b7cae1ea27b07fe001f58c3db470fdad6"
   },
   "verification": {
     "helpers": {
@@ -81,13 +88,18 @@
       "manifest": "runs/20261205T0804Z/STATE.json",
       "replay": "runs/20261205T0804Z/verification/published-replay.json",
       "scope": "Partial results only. Root remains open."
+    },
+    "generation_15": {
+      "source_head": "7d62488b7cae1ea27b07fe001f58c3db470fdad6",
+      "manifest": "runs/20261205T0834Z/STATE.json",
+      "receipt": "runs/20261205T0834Z/kernel-receipt.json"
     }
   },
   "claim_registry": {
     "branch": "agent-operations",
     "path": "research/agent-operations/CONTROL.json",
     "task": "lefttosolve:OeisA308734.conjecture",
-    "generation": 14
+    "generation": 15
   },
-  "latest_continuation": "runs/20261205T0804Z/STATE.json"
+  "latest_continuation": "runs/20261205T0834Z/STATE.json"
 }
