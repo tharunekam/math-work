@@ -17,4 +17,17 @@ theorem density_configuration_chromaticNumber {V : Type*} {n r : ℕ}
   apply uniform_density_range K hr rank linear
   exact lt_of_le_of_lt (Nat.mul_le_mul_right _ (by omega)) cutoff
 
+/-- Numerical specialization retaining the exact number of blockers in both
+sides of the count. Shared vertices belong to four of the thousand cliques. -/
+theorem rank_four_order_thousand {V : Type*} (C : Erdos19.EFLConfig V 1000)
+    (uniform : ∀ v ∈ C.sharedSet, (cliqueSupport C v).card = 4)
+    (size : C.sharedSet.card ≤ 29006) : C.graph.chromaticNumber = 1000 := by
+  apply uniform_configuration_of_families C (by decide : 2 ≤ 4) uniform
+  intro K rank linear small
+  apply uniform_density_by_blocker_count K (by decide) (by decide : 2 ≤ 4) rank linear
+  intro t lo hi
+  change t ≤ 1328 at hi
+  change (K.card - 1 - t) * 16 < (2000 - t) * 659
+  omega
+
 end Erdos19Packing
