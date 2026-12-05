@@ -66,6 +66,14 @@ opts="set_option maxRecDepth 100000 in\nset_option maxHeartbeats 100000000 in\n"
 records={}
 lock=threading.Lock()
 def check(name,content):
+    if "/-!" not in content:
+        lines=content.splitlines(keepends=True)
+        n=0
+        while n<len(lines) and lines[n].startswith("import "):
+            n+=1
+        assert n>0
+        lines.insert(n,"\n/-! Canonical Erdős 107 proof component "+name+". -/\n")
+        content="".join(lines)
     (work/(name+".lean")).write_text(content)
     cmd=[lean,"-j1","-DElab.async=false","-s","131072","-o",name+".olean",name+".lean"]
     t=time.monotonic()
@@ -105,7 +113,7 @@ def endpoint_archive():
     matches=[a for a in json.loads(get(f"/runs/{run}/artifacts?per_page=100"))["artifacts"] if a["name"]=="minimal147-certified-endpoint-objects"]
     assert len(matches)==1
     a=matches[0];data=get("/artifacts/"+str(a["id"])+"/zip")
-    assert digest(data)==a["digest"][7:] and len(data)==a["size_in_bytes"]
+    assert digest(data)==a["digest"][7:]=="824a3f16b1670cbb574f5505af3f79f43820aee028edf87061433110b1c81afb" and len(data)==a["size_in_bytes"]==125704157
     with ZipFile(BytesIO(data)) as zip:
         path=next(s for s in zip.namelist() if s.endswith("minimal147-endpoints.tar.zst"))
         (work/"endpoints.tar.zst").write_bytes(zip.read(path))
