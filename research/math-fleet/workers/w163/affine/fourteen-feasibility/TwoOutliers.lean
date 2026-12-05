@@ -64,7 +64,9 @@ theorem classify_orbits (xs : List Square)
      (total ones xs = 0 ∧ total threes xs = 2 ∧ total diag xs = 0) ∨
      (total ones xs = 0 ∧ total threes xs = 0 ∧ total diag xs = 1)) := by
   obtain ⟨h1,h2,h3⟩ := global_counts xs
-  exact classify_counts _ _ _ _ _ _ (by omega) (by omega) (by omega)
+  exact classify_counts (total ones xs) (total threes xs) (total diag xs)
+    (total upair xs) (total vpair xs) (total full xs)
+    (by omega) (by omega) (by omega)
 
 theorem singleton_or_diagonal_agree (s : Square)
     :
