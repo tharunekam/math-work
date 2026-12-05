@@ -6,6 +6,8 @@ on:
       - .github/workflows/w47-a154258-lucas.yml
       - research/math-fleet/workers/w47/runs/a154258/factorial-block/LucasCheck.lean
       - research/math-fleet/workers/w47/runs/a154258/factorial-block/emit-lucas.py
+      - research/math-fleet/workers/w47/runs/a154258/factorial-block/pack-lucas-native.py
+      - research/math-fleet/workers/w47/runs/a154258/factorial-block/fast/**
       - research/math-fleet/workers/w47/runs/a154258/factorial-block/check-lucas.sh
       - research/math-fleet/workers/w47/runs/a154258/factorial-block/64-32.json
 permissions:
@@ -33,7 +35,7 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lake env lean --version
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
-          lake exe cache get Mathlib.NumberTheory.LucasPrimality Mathlib.Data.Nat.Bits Mathlib.Data.Nat.Fib.Basic
+          lake exe cache get Mathlib.NumberTheory.LucasPrimality Mathlib.Data.Nat.Bits Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.NormNum.Prime
       - name: Check each lemma file and its axiom report
         working-directory: formal
         run: |
