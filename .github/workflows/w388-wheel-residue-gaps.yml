@@ -11,6 +11,10 @@ on:
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*collision.json'
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/check-*collision.py'
 
+concurrency:
+  group: w388-wheel-kernel-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
