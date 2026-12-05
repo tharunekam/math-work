@@ -23,6 +23,7 @@ def split (E : Finset V) (e : Fin r ≃ E) (q : ℕ) :
     · funext v
       simp [v.property]
 
+omit [DecidableEq V] in
 theorem prefix_card [NeZero q] (E : Finset V) (e : Fin r ≃ E) (f : V → Fin q)
     (j : Fin q) (s : ℕ) :
     (prefixSet univ (fun i : Fin r => f (e i)) j s).card = (prefixSet E f j s).card := by
@@ -41,6 +42,7 @@ theorem prefix_card [NeZero q] (E : Finset V) (e : Fin r ≃ E) (f : V → Fin q
         by change (f (g i)-j).val < s; rwa [gi]⟩,gi⟩
   simpa only [card_map] using congrArg Finset.card eq
 
+omit [DecidableEq V] in
 theorem missing_iff [NeZero q] (E : Finset V) (e : Fin r ≃ E) (f : V → Fin q) :
     Missing r f E ↔ Missing r (fun i : Fin r => f (e i)) univ := by
   unfold Missing

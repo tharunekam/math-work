@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.Ring
 
 /-! Finite double counting for a family produced by a random colouring. -/
 
@@ -32,11 +33,11 @@ theorem packing_bound {X Y : Type*} [Fintype X] [Nonempty X] [DecidableEq Y]
     _ ≤ ∑ _x : X, cap := sum_le_sum fun x _ => rows x
     _ = _ := by simp [N]
   have combined : (B*T.card)*N ≤ (B*cap+D*T.card)*N := calc
-    _ = ∑ _y ∈ T, B*N := by simp [Nat.mul_left_comm,Nat.mul_comm,Nat.mul_assoc]
+    _ = ∑ _y ∈ T, B*N := by simp [Nat.mul_left_comm,Nat.mul_comm]
     _ ≤ ∑ y ∈ T, (B*good y + D*N) := sum_le_sum col
     _ = B*(∑ y ∈ T, good y) + (D*T.card)*N := by
       rw [sum_add_distrib,← mul_sum]
-      simp [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
+      simp [Nat.mul_left_comm,Nat.mul_comm]
     _ ≤ B*(N*cap) + (D*T.card)*N := Nat.add_le_add_right (Nat.mul_le_mul_left _ total) _
     _ = _ := by ring
   exact Nat.le_of_mul_le_mul_right combined Fintype.card_pos

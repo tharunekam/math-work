@@ -24,7 +24,7 @@ theorem full_mono {V : Type*} [DecidableEq V] {H : Finset (Finset V)} {r : ℕ} 
 /-- If x destroys a clique when inserted, at least |S|+1−r distinct one-vertex
 swaps also destroy it. A missing edge through x certifies all of those swaps. -/
 theorem bad_swaps_lower {V : Type*} [DecidableEq V] (H : Finset (Finset V)) (r : ℕ)
-    (S : Finset V) (x : V) (hx : x ∉ S) (full : Full H r S)
+    (S : Finset V) (x : V) (_hx : x ∉ S) (full : Full H r S)
     (bad : ¬ Full H r (insert x S)) :
     S.card + 1-r ≤ (S.filter fun y => ¬ Full H r (insert x (S.erase y))).card := by
   obtain ⟨E,he,miss⟩ : ∃ E ∈ (insert x S).powersetCard r, E ∉ H := by

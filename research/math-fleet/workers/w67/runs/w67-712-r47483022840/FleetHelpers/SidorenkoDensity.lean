@@ -14,8 +14,8 @@ open Finset Filter FleetHelpers.Erdos712 FleetHelpers.SidorenkoCover
 theorem finite {m q : ℕ} (hm : 0 < m) (hq : m ≤ q) (n : ℕ) :
     q^(m+1)*n.choose (m+1) ≤ q^(m+1)*Hypergraph.cliqueExtremalNumber n (m+1) (q+1) +
       (q*m^m)*n.choose (m+1) := by
-  letI : NeZero m := ⟨Nat.ne_of_gt hm⟩
-  letI : NeZero q := ⟨by omega⟩
+  let : NeZero m := ⟨Nat.ne_of_gt hm⟩
+  let : NeZero q := ⟨by omega⟩
   let T := (univ : Finset (Fin n)).powersetCard (m+1)
   have rows (χ : Fin n → Fin q) : (T.filter fun e => ¬ Missing (m+1) χ e).card ≤
       Hypergraph.cliqueExtremalNumber n (m+1) (q+1) := by
@@ -40,7 +40,7 @@ theorem normalized {m q n : ℕ} (hm : 0 < m) (hq : m ≤ q) (hn : m+1 ≤ n) :
         ((q : ℝ)*(m : ℝ)^m)*(n.choose (m+1) : ℝ) := by exact_mod_cast finite hm hq n
   have coeff : (q : ℝ)^(m+1) * (1-((m : ℝ)/(q : ℝ))^m) = (q : ℝ)^(m+1)-(q : ℝ)*(m : ℝ)^m := by
     rw [div_pow,pow_succ]
-    field_simp [qp.ne'] <;> ring
+    field_simp [qp.ne']
   unfold edgeDensity
   apply (le_div_iff₀ den).mpr
   by_contra! bad

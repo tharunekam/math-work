@@ -19,7 +19,8 @@ theorem represent (hm : m ≤ q) (f : Fin (m+1) → Fin q) (missing : Missing (m
   have last := cover (Fin.last m) mp
   have whole : prefixSet univ f j m = univ := by
     apply eq_of_subset_of_card_le (subset_univ _)
-    simpa only [card_univ,Fintype.card_fin] using last
+    simp only [card_univ, Fintype.card_fin]
+    exact Nat.succ_le_of_lt last
   have small (i : Fin (m+1)) : (f i-j).val < m := by
     have hi : i ∈ prefixSet univ f j m := whole.symm ▸ mem_univ i
     exact (mem_filter.mp hi).2

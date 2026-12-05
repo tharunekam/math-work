@@ -64,9 +64,10 @@ private theorem shifted_count (f : Fin (n+1) → Fin n) (j : Fin n) (t : ℕ) :
     apply Fin.ext
     simp [Fin.val_add, Nat.add_comm, Nat.add_mod]
   unfold occupancy
-  congr 1
-  ext x
-  simp only [mem_filter,mem_univ,true_and,shift,Equiv.coe_fn_mk]
+  apply congrArg Finset.card
+  apply Finset.filter_congr
+  intro x _
+  change (f x - j = Fin.ofNat n t) ↔ f x = Fin.ofNat n (j.val+t)
   rw [sub_eq_iff_eq_add,add]
 
 private theorem periodic (f : Fin (n+1) → Fin n) (t : ℕ) :
@@ -101,7 +102,7 @@ theorem qualifies_iff (f : Fin (n+1) → Fin n) (j : Fin n) :
 theorem number_of_patterns (n : ℕ) [NeZero n] :
     (univ.filter (fun f : Fin (n+1) → Fin n => Qualifies f)).card = n^n := by
   have single (f : Fin (n+1) → Fin n) : ∃! j : Fin n, Qualifies (shift j f) := by
-    obtain ⟨j,hj,uniq⟩ := exists_unique_admissible (NeZero.pos n) (occupancy f) (all_counts f)
+    obtain ⟨j,hj,uniq⟩ := exists_unique_admissible (Nat.pos_of_ne_zero (NeZero.ne n)) (occupancy f) (all_counts f)
     let a : Fin n := ⟨j,hj.1⟩
     refine ⟨a,(qualifies_iff f a).mpr hj,?_⟩
     intro b hb
@@ -110,6 +111,6 @@ theorem number_of_patterns (n : ℕ) [NeZero n] :
   simp only [Fintype.card_fin,Fintype.card_fun,pow_succ] at count
   have target : n * (univ.filter (fun f : Fin (n+1) → Fin n => Qualifies f)).card = n*n^n := by
     simpa only [Nat.mul_comm (n^n)] using count
-  exact Nat.eq_of_mul_eq_mul_left (NeZero.pos n) target
+  exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero (NeZero.ne n)) target
 
 end FleetHelpers.RerootCount

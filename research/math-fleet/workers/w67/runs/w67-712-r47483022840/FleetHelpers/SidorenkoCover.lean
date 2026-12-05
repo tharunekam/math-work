@@ -19,6 +19,7 @@ def freq (S : Finset V) (χ : V → Fin q) (i : ℕ) : ℕ :=
 def prefixSet (S : Finset V) (χ : V → Fin q) (j : Fin q) (s : ℕ) : Finset V :=
   S.filter fun x => (χ x - j).val < s
 
+omit [DecidableEq V] in
 theorem freq_total (S : Finset V) (χ : V → Fin q) :
     ∑ i ∈ range q, freq S χ i = S.card := by
   rw [← Fin.sum_univ_eq_sum_range]
@@ -40,6 +41,7 @@ theorem colour_at_offset (c j : Fin q) (t : ℕ) (ht : t < q) :
     apply Fin.ext
     simpa [Fin.ofNat, Nat.mod_eq_of_lt ht] using h
 
+omit [DecidableEq V] in
 theorem window_eq_card (S : Finset V) (χ : V → Fin q) (j : Fin q) (s : ℕ) (hs : s ≤ q) :
     window q (freq S χ) j.val s = (prefixSet S χ j s).card := by
   unfold window
@@ -50,7 +52,9 @@ theorem window_eq_card (S : Finset V) (χ : V → Fin q) (j : Fin q) (s : ℕ) (
     rw [reduce,card_filter]
     apply sum_congr rfl
     intro x _
-    rw [colour_at_offset _ _ _ ((mem_range.mp hi).trans_le hs)]
+    by_cases h : χ x = Fin.ofNat q (j.val+i)
+    · exact (if_pos h).trans (if_pos ((colour_at_offset (χ x) j i ((mem_range.mp hi).trans_le hs)).mp h)).symm
+    · exact (if_neg h).trans (if_neg (mt (colour_at_offset (χ x) j i ((mem_range.mp hi).trans_le hs)).mpr h)).symm
   rw [sum_congr rfl term,sum_comm]
   unfold prefixSet
   rw [card_filter]

@@ -30,7 +30,7 @@ theorem select {α : Type*} [DecidableEq α] (A : ℕ → Finset α) (nested : M
       have le := card_le_card (show A (d+1) ⊆ E from old)
       omega
     have newSub : insert x E ⊆ A (d+1) := insert_subset hx sub
-    have size : (insert x E).card = (d+1)+2 := by rw [card_insert_of_notMem hnew,card]; omega
+    have size : (insert x E).card = (d+1)+2 := by rw [card_insert_of_notMem hnew,card]
     refine ⟨insert x E, newSub, size, ?_⟩
     intro t ht
     rcases lt_or_eq_of_le ht with lt | eq

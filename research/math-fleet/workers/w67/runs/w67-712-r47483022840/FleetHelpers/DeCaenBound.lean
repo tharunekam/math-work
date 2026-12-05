@@ -1,5 +1,5 @@
 import FleetHelpers.CliqueEndpoints
-import FleetHelpers.DeCaenDensity
+import FleetHelpers.DeCaenLimit
 import FleetHelpers.SidorenkoDensity
 import FleetHelpers.Convergence
 
