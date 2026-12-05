@@ -55,3 +55,13 @@ The replay compares every minimum and every tie against direct exhaustive search
 ~~~sh
 python3 minimum.py 24 --check-small
 ~~~
+
+## Kernel-checked 24-digit minimum
+
+“LayerMinimum24.lean” proves the lower bound for every natural index whose triangle has 24 digits, and proves that equality holds if and only if the index is 1054092553389. It constructs the decimal transform recursively from integer division and remainder, proves the telescoping inequality for all widths, reduces the 24-digit layer to the two surviving triangular indices inside Lean, and checks their exact values by kernel reduction.
+
+The file checked successfully with the native Lean 4.33.1 release (commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6) and warnings treated as errors. The universal theorem reports only “propext”, “Classical.choice”, and “Quot.sound”. The explicit attainment theorem reports no axioms.
+
+~~~sh
+lean -DwarningAsError=true LayerMinimum24.lean
+~~~
