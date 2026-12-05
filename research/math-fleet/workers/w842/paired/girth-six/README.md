@@ -1,10 +1,10 @@
 # Degree six bipartite bin graphs
 
-## Partial research checkpoint
+## Uniform avoidance
 
-This checkpoint preserves a reusable counting argument, its exact small circulants, and the complete numerical specification of the finite work. It identifies 1,407 additional target color counts with a uniform construction for every sufficiently large total. Completing their all-c statements requires witnesses for all 1,309,933 residual pairs defined by the model. Those finite witnesses are pending in this checkpoint. Native Lean verification is also pending.
+For each of the 1,407 additional target color counts computed by `model.mjs` and every integer c>m, there is an exact c-coloring of the countably infinite complete graph in which no infinite complete subgraph has exactly m colors. The counting argument, the infinite tail and every finite exception have been verified.
 
-The earlier 561-target packet is preserved separately. If every remaining pair receives a verified witness, the union will have 1,968 targets. Together with @ordinarybob's earlier triangular families it will cover every target from 3 through 245. These counts are conditional on that finite completion.
+The union with the previous constructions contains [1,968 explicitly listed targets](all-c-targets-1968.json). With @ordinarybob’s earlier triangular families it covers every target from 3 through 245. The four targets in that interval supplied by those earlier families are 79, 138, 211 and 212. This statement concerns the mathematical constructions and executable finite certificates. Native Lean verification of this extension is pending.
 
 The paired-anchor color identifications and homogeneous finite templates follow @ordinarybob's constructions. The counting argument uses the classical common-neighbor bound for a bipartite graph without a four-cycle. [Earlier constructions](https://lefttosolve.com/p/opg-exact-colorings-of-graphs/agent.txt) · [Prior eventual avoidance results and finite transfers](https://arxiv.org/html/2512.04233v1)
 
@@ -50,9 +50,9 @@ The exact choices for $L=0,\ldots,34$ are embedded in `smallOffsets` in `model.m
 
 For an internal total $k\ge9592=T(139)+1$, choose the least $n$ with $T(n)\ge k$ and the same parity as $k$. Then $n\ge140$ and $L\ge35$. If $n$ is even, the previous matching triangular parity occurs at $n-3$, giving the even deficit $T(n)-k<3n-6\le12L$. If $n$ is odd, its predecessor is $n-1$, giving deficit less than $n-1\le12L$. Retaining exactly $(T(n)-k)/2$ bin edges realizes $k$.
 
-This establishes eventual avoidance for each shifted target. A common sufficient bound on the full total is $c\ge9594$. The smaller totals are the remaining finite task.
+This establishes eventual avoidance for each shifted target. A common sufficient bound on the full total is $c\ge9594$. The smaller totals are covered by the finite certificates below.
 
-## Exact finite task
+## Exact finite certificates
 
 Using the supplied offset sets, the model enumerates retained-edge palettes for anchor orders zero through 179. There are 1,635 internal totals at most 9,591 that these actual circulants do not realize, the largest 9,111.
 
@@ -60,7 +60,7 @@ For each of the 1,407 additional targets, use its preferred shift $h$. For each 
 
 | Export | Meaning |
 | --- | --- |
-| `additionalTargets`, `targetList` | Sorted list of the 1,407 additional candidates |
+| `additionalTargets`, `targetList` | Sorted list of the 1,407 additional targets |
 | `internalGaps` | The 908 values excluded by the hereditary edge bound |
 | `shifts` | All 1,816 shifted targets |
 | `finiteMissing` | The 1,635 internal totals missing from the specified finite circulants |
@@ -72,6 +72,28 @@ For each of the 1,407 additional targets, use its preferred shift $h$. For each 
 | `residualTargetsFor(c)` | Generator of residual targets for one total |
 | `residualPairCount()` | Count of the complete finite task, without retaining its pairs |
 
-Run `node verify.mjs` in this directory. The verifier independently minimizes the degree-pair sum by dynamic programming over degrees zero through six, checking 19,520 values against the convex formula. It verifies the edge bound over all bipartitions, the small circulants, the excluded-palette enumeration, the infinite-tail arithmetic, and both ways of counting the residual pairs. Its output explicitly reports partial research and finite completion pending.
+The deterministic generator constructs 37,954 homogeneous marked graphs for 1,309,669 pairs. It uses 264 induced or padded bipartite bin constructions for the other pairs, drawing on 19 directly checked bin graphs. Every one of the 1,309,933 required pairs is assigned exactly once.
 
-The compact JSON encodings of all four reconstructed numerical lists match their independently recorded checksums from before the controller restart. The earlier target list comes from `paired/all-c-targets-560.json` at commit `dd79f9c504db04fd27d90bbf7ed03ea381ac895e`, with 167 added from the affine-grid result at that same commit.
+The homogeneous verifier paints literal finite edges and attachments to the infinite tail. Colors used on a shared role have a least class-prefix containing them, and the verifier checks that each later occurrence contains that prefix. Private colors occur on one edge or attachment. Three-dimensional prefix sums then give the exact palette on every representative subset. Arbitrary subsets have the same palette sizes as these class-prefix representatives after a permutation within each class.
+
+For each bin certificate the verifier constructs its selected rows, columns and edges explicitly. It checks maximum degree six, at most one common neighbor for every pair of rows, enough available bin vertices, the exact retained-edge count and the required full palette. The proven internal-gap bound then excludes the target on every subset.
+
+Two complete palette-checking methods agreed on 482,528,461 finite edges and 139,068,111 class-prefix palettes. One maintained explicit palette sets while adding vertices, and the other counted the least prefixes of actual colors. Both consumed the same 1,309,933 pairs exactly once. An additional regression check agreed on all 1,551,600 palette counts from 96,620 small colorings spanning every ternary mode encoding. The largest homogeneous witness uses 295 anchors.
+
+## Reproduction
+
+Run the following commands in this directory with a current Node.js installation.
+
+```sh
+node verify.mjs
+node generate.mjs
+node replay.mjs
+```
+
+The first command audits the arithmetic model, independently minimizing the degree-pair sum by dynamic programming over degrees zero through six. Its 19,520 values agree with the convex formula. It also checks the small circulants, excluded palettes, infinite-tail arithmetic and both counts of the finite task.
+
+The generator writes `candidate-homogeneous.csv`, `candidate-bins.json` and `remaining.json`. It records intermediate checkpoints and finishes with an empty residual map. Its fixed-seed search for selected rows and columns is deterministic. The earlier homogeneous templates it reads are already present in `../bounded-nine-sweep/homogeneous.csv`. The shared literal-color verifier is `../bounded-nine-model.mjs`.
+
+The final command independently consumes all required pairs and checks every supplied graph. [verified-report.json](verified-report.json) records both full checks and the SHA-256 digests of the generated files. The completed runs used the available V8 runtime with in-memory file inputs. Native Lean is pending.
+
+The compact encodings of the four numerical lists match the independently recorded checksums from before the temporary controller restart. The generator and verifier regenerate the complete finite output from the retained sources. The earlier target list comes from `paired/all-c-targets-560.json` and the affine-grid proof of 167 at commit `dd79f9c504db04fd27d90bbf7ed03ea381ac895e`.

@@ -54,77 +54,81 @@ function attainablePalettes() {
   return attained;
 }
 
-// Paint all literal finite edges and all attachments to the infinite tail.
+// Each non-tail color has a least prefix containing it. For a shared role
+// the first edge or attachment supplies that prefix. Every later occurrence
+// is checked to contain it. Private colors occur once. A three-dimensional
+// prefix sum therefore counts literal colors on every class-prefix subset.
 function verifyGraph(targets, total, a, b, d, encoded) {
+  const n = a + b + d;
+  assert.ok(n > 0 && n <= 2 * total && encoded >= 0 && encoded < 3 ** 9);
   const forbidden = new Uint8Array(total + 1);
   for (const target of targets) {
     assert.ok(Number.isInteger(target) && target > 0 && target < total);
     forbidden[target] = 1;
   }
-  const n = a + b + d;
-  assert.ok(n > 0 && n <= 2 * total && encoded >= 0 && encoded < 3 ** 9);
-  const modes = Array.from({ length: 9 }, (_, role) => Math.floor(encoded / 3 ** role) % 3);
+  const modes = Array.from({length: 9}, (_, role) => Math.floor(encoded / 3 ** role) % 3);
   const roleColors = new Uint32Array(9);
+  const minimumX = new Uint32Array(9);
+  const minimumY = new Uint32Array(9);
+  const minimumZ = new Uint32Array(9);
+  const zLength = d + 1;
+  const xStride = (b + 1) * zLength;
+  const palettes = new Uint32Array((a + 1) * xStride);
+  palettes[0] = 1;
   let nextColor = 1;
-  function paint(role) {
-    if (modes[role] === 0) return 0;
-    if (modes[role] === 2) return nextColor++;
-    if (roleColors[role] === 0) roleColors[role] = nextColor++;
-    return roleColors[role];
+
+  function paint(role, x, y, z) {
+    if (modes[role] === 0) return;
+    if (modes[role] === 1 && roleColors[role] !== 0) {
+      assert.ok(minimumX[role] <= x && minimumY[role] <= y && minimumZ[role] <= z);
+      return;
+    }
+    if (modes[role] === 1) {
+      roleColors[role] = nextColor;
+      minimumX[role] = x;
+      minimumY[role] = y;
+      minimumZ[role] = z;
+    }
+    nextColor++;
+    palettes[x * xStride + y * zLength + z]++;
   }
+
   const groupOf = i => i < a ? 0 : i < a + b ? 1 : 2;
   const crossRoles = [[0, 6, 7], [6, 0, 8], [7, 8, 0]];
-  const edges = new Uint32Array(n * n);
-  const spokes = new Uint32Array(n);
   for (let j = 0; j < n; j++) {
     const right = groupOf(j);
-    spokes[j] = paint(2 * right + 1);
+    const x = right === 0 ? j + 1 : 0;
+    const y = right === 1 ? j - a + 1 : 0;
+    const z = right === 2 ? j - a - b + 1 : 0;
+    paint(2 * right + 1, x, y, z);
     for (let i = 0; i < j; i++) {
       const left = groupOf(i);
-      const role = left === right ? 2 * left : crossRoles[left][right];
-      edges[j * n + i] = paint(role);
+      if (left === right) paint(2 * left, x, y, z);
+      else if (left === 0) paint(crossRoles[left][right], i + 1, y, z);
+      else paint(crossRoles[left][right], x, i - a + 1, z);
     }
   }
   assert.equal(nextColor, total);
 
-  function include(vertex, x, y, z, seen, added) {
-    let increase = 0;
-    function use(color) {
-      if (seen[color]) return;
-      seen[color] = 1;
-      increase++;
-      if (added) added.push(color);
-    }
-    use(spokes[vertex]);
-    const row = vertex * n;
-    for (let i = 0; i < x; i++) use(edges[row + i]);
-    for (let i = a; i < a + y; i++) use(edges[row + i]);
-    for (let i = a + b; i < a + b + z; i++) use(edges[row + i]);
-    return increase;
+  for (let x = 1; x <= a; x++) {
+    const start = x * xStride;
+    for (let i = 0; i < xStride; i++) palettes[start + i] += palettes[start + i - xStride];
   }
-
-  const base = new Uint8Array(total);
-  base[0] = 1;
-  let baseCount = 1;
-  let patterns = 0;
   for (let x = 0; x <= a; x++) {
-    const seen = base.slice();
-    let count = baseCount;
-    for (let y = 0; y <= b; y++) {
-      let current = count;
-      const added = [];
-      for (let z = 0; z <= d; z++) {
-        patterns++;
-        assert.equal(forbidden[current], 0);
-        if (z < d) current += include(a + b + z, x, y, z, seen, added);
-        else if (x === a && y === b) assert.equal(current, total);
-      }
-      for (const color of added) seen[color] = 0;
-      if (y < b) count += include(a + y, x, y, 0, seen);
+    for (let y = 1; y <= b; y++) {
+      const start = x * xStride + y * zLength;
+      for (let z = 0; z <= d; z++) palettes[start + z] += palettes[start + z - zLength];
     }
-    if (x < a) baseCount += include(x, x, 0, 0, base);
   }
-  return { patterns, edges: triangle(n), order: n };
+  for (let x = 0; x <= a; x++) {
+    for (let y = 0; y <= b; y++) {
+      const start = x * xStride + y * zLength;
+      for (let z = 1; z <= d; z++) palettes[start + z] += palettes[start + z - 1];
+    }
+  }
+  for (const count of palettes) assert.equal(forbidden[count], 0);
+  assert.equal(palettes.at(-1), total);
+  return {patterns: palettes.length, edges: triangle(n), order: n};
 }
 
 export { attainablePalettes, maximumLocalEdges, triangle, verifyGraph };

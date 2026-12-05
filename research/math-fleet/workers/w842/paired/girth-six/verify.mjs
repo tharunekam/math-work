@@ -123,7 +123,7 @@ function auditModel() {
   for (let target = 3; target <= 245; target++) if (!conditional.has(target)) earlierOnly.push(target);
   assert.deepEqual(earlierOnly, [79, 138, 211, 212]);
   assert.ok(!conditional.has(246));
-  return {status: "PARTIAL_RESEARCH", finiteCompletion: "pending",
+  return {status: "ARITHMETIC_AUDIT_PASSED", finiteCertificateVerifier: "replay.mjs",
     convexityChecks, smallCirculants: 34, smallRowPairs: rowPairs,
     internalGaps: 908, largestInternalGap: 6559, shiftedTargets: 1816,
     additionalTargets: 1407, finiteMissing: 1635, largestFiniteMissing: 9111,
