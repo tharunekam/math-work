@@ -101,10 +101,13 @@ theorem shadow_bound {m r i : ℕ} (S : Family m) (uniform : (S : Set (Face m)).
     have eq := count_segment (j:=j+1) pu (by omega)
     rw [uSize,pSize] at eq
     have x := Nat.choose_succ_succ (r+1) j
+    change (r+2).choose (j+1)=(r+1).choose j+(r+1).choose (j+1) at x
     have y := Nat.choose_succ_succ r j
+    change (r+1).choose (j+1)=r.choose j+r.choose (j+1) at y
     have z := Nat.choose_succ_succ (r-1) j
-    simp only [Nat.succ_eq_add_one] at x y z
+    change (r-1+1).choose (j+1)=(r-1).choose j+(r-1).choose (j+1) at z
     rw [show r-1+1=r by omega] at z
+    rw [x,y,z] at eq
     omega
   let D := segment U P r
   have dSize : D.card=3*r := by
