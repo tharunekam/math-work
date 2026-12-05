@@ -82,12 +82,33 @@ jobs:
           #print axioms W97SmallPrefix.at_omega_cubed
           #print axioms W97SmallPrefix.specker_with_induced_subdivision
           LEAN
+          source_path=research/lefttosolve/Erdos592.erdos_592/w97/W97SmallPrefix.lean
+          test "$(git -C candidate rev-parse "HEAD:$source_path")" = "$(git hash-object "$packet/drafts/W19SmallPrefix.lean")"
+          git -C evidence add --sparse -- "$RUN_DIR/drafts/W19SmallPrefix.lean" "$RUN_DIR/drafts/W19SmallPrefixAudit.lean"
+          git -C evidence -c user.name="Lean verification" -c user.email="ci@localhost" commit -m "Bind the exact candidate and audit to pinned W19 inputs"
           cat > request.json <<'JSON'
           {"roots":["W19SmallPrefix","W19SubdivisionStep","W19CountableExtension"],"draft_modules":["W19SmallPrefix","W19CommonTwoHop","W19CommonBlockHits","W19PrivateFans","W19SubdivisionStep","W19CountableExtension"]}
           JSON
           python3 -I "$packet/remote-check/check.py" \
             --run-dir "$packet" --formal "$GITHUB_WORKSPACE/formal" \
             --out "$GITHUB_WORKSPACE/results" --request "$GITHUB_WORKSPACE/request.json"
+      - name: Report compiler diagnostics
+        if: failure()
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          receipt = Path("results/receipt.json")
+          if receipt.is_file():
+              data = json.loads(receipt.read_text())
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  print(data.get("error", ""), file=summary)
+                  for command in data.get("commands", [])[-1:]:
+                      for stream in ("stdout", "stderr"):
+                          log = receipt.parent / command[stream]["path"]
+                          if log.is_file():
+                              print(log.read_text(errors="replace")[-6000:], file=summary)
+          PYTHON
       - name: Retain native compiler outputs and receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
