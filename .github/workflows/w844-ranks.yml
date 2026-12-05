@@ -16,7 +16,7 @@ permissions:
   contents: write
 jobs:
   plan:
-    runs-on: ${{ startsWith(matrix.proof, 'reductions/') && 'macos-15' || 'ubuntu-26.04' }}
+    runs-on: ubuntu-slim
     outputs:
       paths: ${{ steps.files.outputs.paths }}
     steps:
@@ -47,7 +47,7 @@ jobs:
           PY
   check:
     needs: plan
-    runs-on: ubuntu-26.04
+    runs-on: ${{ startsWith(matrix.proof, 'reductions/') && 'macos-15' || 'ubuntu-26.04' }}
     timeout-minutes: 115
     strategy:
       fail-fast: false
