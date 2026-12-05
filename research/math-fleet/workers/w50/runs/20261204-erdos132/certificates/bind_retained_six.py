@@ -144,8 +144,10 @@ def main():
     batches=sorted(data['numeric'],key=lambda x:x['first'])
     ranges=[(a['first'],a['last']) for a in batches]
     covered=[r for a,b in ranges for r in range(a,b+1)]
-    if covered!=list(range(5359,5470)) or len(data['support'])!=5:
-        raise ValueError('the release does not cover exactly the 111 retained roots')
+    full=data.get('support_mode')=='original-pinned-shards'
+    required=21 if full else 5
+    if covered!=list(range(5359,5470)) or len(data['support'])!=required:
+        raise ValueError('the release does not cover exactly the 111 retained roots and their support')
     work=opt.work.resolve()
     support=work/'support'
     numeric=work/'numeric'
@@ -156,6 +158,11 @@ def main():
         temp=Path(temp)
         for a in data['support']:
             restore(a,support,temp)
+        if full:
+            if any(not (support/(name+'.olean')).is_file() for name in data['required_pages']):
+                raise ValueError('an original geometric or terminal import is missing')
+            name='ProjectionDirectRange'
+            compile_files(shutil.which('lean'),src,[support],support,{name+'.lean':data['window_source_sha256']},[name])
         if opt.mode=='aggregate':
             if not opt.bound_input:
                 parser.error('aggregate requires all sealed interval shards')
