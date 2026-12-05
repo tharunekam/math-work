@@ -8,6 +8,59 @@ noncomputable section
 
 def entry (v : Mass) (k : Fin 4) : ℝ := (atIndex v k.val : ℝ)
 
+def orbitMass (v : Mass) : Nat := 4*v.a + 4*v.b + v.c + 4*v.d
+
+def WellFormed (c : Cell) : Prop :=
+  0 < c.den ∧ ∀ k : Nat, orbitMass (atIndex c.vertices k) = c.den
+
+private theorem all_tabulated {α : Type} {P : α → Prop} (f : Nat → α)
+    (h : ∀ k, P (f k)) : ∀ k, P (atIndex (tabulate f) k) := by
+  intro k
+  cases k with
+  | zero => exact h 0
+  | succ k =>
+    cases k with
+    | zero => exact h 1
+    | succ k =>
+      cases k with
+      | zero => exact h 2
+      | succ k => exact h 3
+
+private theorem mass_add (v u : Mass) :
+    orbitMass (tabulate (fun k => atIndex v k + atIndex u k)) = orbitMass v + orbitMass u := by
+  simp [orbitMass,tabulate,atIndex]
+  <;> omega
+
+private theorem mass_double (v : Mass) :
+    orbitMass (tabulate (fun k => 2 * atIndex v k)) = 2 * orbitMass v := by
+  simp [orbitMass,tabulate,atIndex]
+  <;> omega
+
+theorem root_wellFormed : WellFormed root := by
+  refine ⟨by decide, ?_⟩
+  intro k
+  cases k with
+  | zero => rfl
+  | succ k =>
+    cases k with
+    | zero => rfl
+    | succ k =>
+      cases k with
+      | zero => rfl
+      | succ k => rfl
+
+theorem child_wellFormed (c : Cell) (i j r : Nat) (h : WellFormed c) :
+    WellFormed (child c i j r) := by
+  refine ⟨Nat.mul_pos (by decide : 0 < 2) h.1, ?_⟩
+  change ∀ v, orbitMass (atIndex (tabulate (fun k => tabulate (fun t =>
+    if k = r then atIndex (atIndex c.vertices i) t + atIndex (atIndex c.vertices j) t
+    else 2 * atIndex (atIndex c.vertices k) t))) v) = 2*c.den
+  apply all_tabulated
+  intro k
+  by_cases hk : k = r
+  · simp only [if_pos hk, mass_add, h.2 i, h.2 j] <;> omega
+  · simp only [if_neg hk, mass_double, h.2 k]
+
 /-- Homogeneous barycentric coordinates at a literal integer tetrahedron. -/
 def Contains (c : Cell) (w : Fin 4 → ℝ) : Prop :=
   ∃ a b e f : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ e ∧ 0 ≤ f ∧ a+b+e+f=1 ∧
@@ -122,16 +175,16 @@ theorem split_contains (c : Cell) (i j : Nat)
 
 /-- Every real point of a covered cell reaches a verified original leaf. -/
 theorem sound_of_leaf {P : (Fin 4 → ℝ) → Prop}
-    (interpretLeaf : ∀ (c : Cell) (q : Choice), verify c q = true →
+    (interpretLeaf : ∀ (c : Cell) (q : Choice), WellFormed c → verify c q = true →
       ∀ w, Contains c w → P w) {c : Cell} (h : Covered c) :
-    ∀ w, Contains c w → P w := by
+    WellFormed c → ∀ w, Contains c w → P w := by
   induction h with
-  | leaf c q verified => exact interpretLeaf c q verified
+  | leaf c q verified => intro wf; exact interpretLeaf c q wf verified
   | bisect c i j ord bound left right ihLeft ihRight =>
-    intro w hw
+    intro wf w hw
     rcases split_contains c i j ord bound w hw with hL | hR
-    · exact ihLeft w hL
-    · exact ihRight w hR
+    · exact ihLeft (child_wellFormed c i j i wf) w hL
+    · exact ihRight (child_wellFormed c i j j wf) w hR
 
 /-- The root tetrahedron contains every normalized invariant original weighting. -/
 theorem root_contains (w : Fin 4 → ℝ) (pos : ∀ k, 0 ≤ w k)
