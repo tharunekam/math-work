@@ -45,7 +45,7 @@ jobs:
           test "$(git rev-parse HEAD)" = e465da23299d8d4561ea6d0f4d56728c46ece88f
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.37.0-rc2
           for attempt in 1 2 3; do
-            lake exe cache get Mathlib/NumberTheory/LSeries/WeakPNT.lean Mathlib/Tactic.lean && break
+            lake exe cache get Mathlib/NumberTheory/LSeries/WeakPNT.lean Mathlib/Tactic.lean Mathlib/Topology/Instances/Real/Lemmas.lean && break
             test "$attempt" -lt 3
             sleep 15
           done

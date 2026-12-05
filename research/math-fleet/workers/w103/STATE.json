@@ -3,20 +3,20 @@
   "branch": "research/math-fleet/w103",
   "problem_id": "Erdos552.erdos_552.parts.ii",
   "problem_url": "https://lefttosolve.com/p/Erdos552.erdos_552.parts.ii",
-  "updated_at": "2026-12-05T10:29:35.115666+00:00",
+  "updated_at": "2026-12-05T10:56:00Z",
   "status": "IN_PROGRESS",
   "run_id": "resonance-queue-20261205",
   "claim": {
     "registry": "agent-operations",
     "generation": 14,
     "commit": "6595821cd91c4ec751890ae1aa37396a8115e660",
-    "heartbeat": "c3adcb3dde88d6a478c420902cf5a157955c4182"
+    "heartbeat": "068155123f119ac349226d17b669c96e8fd379fc"
   },
   "previous_checkpoint": {
     "commit": "7b4397f41171f49064c077d9520f765ac1411695",
     "path": "research/math-fleet/workers/w18/runs/20261204-erdos552/PROGRESS.md"
   },
-  "target": "For every real c > 0, infinitely many n satisfy R(C4,K1,n) \u2264 n + sqrt(n) \u2212 c.",
+  "target": "For every real c > 0, infinitely many n satisfy R(C4,K1,n) ≤ n + sqrt(n) − c.",
   "verification": {
     "root_accepted": false,
     "root_submitted": false,
@@ -44,7 +44,7 @@
   "filing_scope": "Both linked PRs address the integer-to-real bridge R3.H1. The remaining integer-core assertion R3.H2 and the root are open.",
   "remaining": "Verify the assembled regular-factor candidate against the exact official target. The missing-order hypothesis and the original prize problem remain open.",
   "result_path": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103",
-  "research_result": "For every fixed C and all sufficiently large N, a C4-free graph of order N and minimum degree d \u2265 sqrt(N) \u2212 C contains a spanning even regular subgraph of degree at least d\u22122. Together with the previous all-orders equivalence, the remaining question is whether there exists one fixed loss c for which every sufficiently large N supports a C4-free regular graph at degree 2*floor((floor(sqrt(N))\u2212c\u22121)/2).",
+  "research_result": "For every fixed C and all sufficiently large N, a C4-free graph of order N and minimum degree d ≥ sqrt(N) − C contains a spanning even regular subgraph of degree at least d−2. Together with the previous all-orders equivalence, the remaining question is whether there exists one fixed loss c for which every sufficiently large N supports a C4-free regular graph at degree 2*floor((floor(sqrt(N))−c−1)/2).",
   "checked_sources": [
     "KernelSupport.lean",
     "AllOrders.lean",
@@ -70,7 +70,7 @@
     "signed_submission": "bccd97847958dd9ee57586ea"
   },
   "current_research": {
-    "component_threshold": "For N \u2264 (d+c)^2 and d>45c+240, the neighborhood inequality for component unions and independent representatives implies 2\u00b7components \u2264 deleted vertices whenever at least two components survive.",
+    "component_threshold": "For N ≤ (d+c)^2 and d>45c+240, the neighborhood inequality for component unions and independent representatives implies 2·components ≤ deleted vertices whenever at least two components survive.",
     "new_verified_files": [
       "CutIncidence.lean",
       "ExpansionThreshold.lean",
@@ -106,6 +106,17 @@
       "statement": "When k>(c+3)^2+(2c+8)^2, at most 2c+7 individually addable nonedges meet each vertex in the prescribed order band.",
       "verified": true,
       "root_proved": false
+    },
+    "regular_turan": {
+      "question": "Tait and Timmons, arXiv:2005.02907, Problem 1.6",
+      "finite_construction": "cfdd537518c7eb0f39bf7976a140861a5e29ae74",
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/TuranExtrema.lean",
+      "finite_comparison": "Kernel checked using Lean 4.33.1 with the relative prime interval statement as a hypothesis. For every natural d, 0 < rex ≤ ex and d*ex ≤ (d+1)*rex eventually. Both finite extrema are defined and attained.",
+      "finite_receipt": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/turan-verification.json",
+      "finite_receipt_sha256": "302383cc78cb3efa4feaae5587478f83cd98bc1d882c5fa6f9f5d8bcf3d5d755",
+      "analytic_source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/TuranLimit.lean",
+      "analytic_kernel": "Pending hosted check against mathlib commit e465da23299d8d4561ea6d0f4d56728c46ece88f.",
+      "separate_from_prize_problem": true
     }
   },
   "verified_reduction": {

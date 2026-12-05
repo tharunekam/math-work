@@ -1,0 +1,41 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "dependencies": {
+    "new-run/host-deletion/HostDegrees.lean": "e62c544dec669fe7b081226e6847d57a993ec20e8bcb071795ce1c90d7ee5bb3",
+    "new-run/host-deletion/HostDeletion.lean": "d962452b3fd8e78660b3e20ba01edc025a3ecd2401e3246fee1ec0ed15b772f8",
+    "new-run/order-construction/TruncatedOrders.lean": "796530ac98313f5a0c859628b44e808fb653824ca316d3249aaa27f7560b97a4",
+    "new-run/order-construction/prime-partial-complete-kernel.json": "4cd6f5a35611edef3b3625ce30321a6e021735f470726b43d43dc8944005dbc2"
+  },
+  "modules": [
+    {
+      "module": "TuranComparison",
+      "sha256": "22254525f56ad83748b2761470ea31f2129f344050fa35f2cf72487f181720f5",
+      "exit": 0,
+      "axiom_report": [
+        "'Ramsey552.TuranComparison.regular_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Ramsey552.TuranComparison.upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Ramsey552.TuranComparison.finite_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Ramsey552.TuranComparison.all_large' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "TuranExtrema",
+      "sha256": "ec9395fdfd173bac231d6a7115eb25cd98c0f23c645d0427235845daece1c685",
+      "exit": 0,
+      "axiom_report": [
+        "'Ramsey552.TuranExtrema.extremizer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Ramsey552.TuranExtrema.ratio_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ],
+  "final_import": [
+    "'Ramsey552.TuranExtrema.ratio_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "Ramsey552.TuranExtrema.ratio_squeeze (primes : Ramsey552.TuranComparison.RelativePrimes) (d : Nat) :",
+    "  \u2203 N,",
+    "    \u2200 (n : Nat),",
+    "      n \u2265 N \u2192",
+    "        0 < Ramsey552.TuranExtrema.rexDirected n \u2227",
+    "          Ramsey552.TuranExtrema.rexDirected n \u2264 Ramsey552.TuranExtrema.exDirected n \u2227",
+    "            \u2191d * Ramsey552.TuranExtrema.exDirected n \u2264 (\u2191d + 1) * Ramsey552.TuranExtrema.rexDirected n"
+  ]
+}
