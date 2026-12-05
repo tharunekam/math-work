@@ -196,4 +196,176 @@ theorem extend_by_acyclic_blocks {X D : Family m} (dimX : HasDim X n)
   · obtain ⟨K, hK, ht⟩ := Finset.mem_biUnion.mp hu
     exact capK K hK t ht
 
+/-- Remove each nonconical ridge of every carrier, and all of its cofaces,
+from the full star with apex a. -/
+noncomputable def patchBase (a : Fin m) (n : ℕ) (S : Finset (Family m))
+    (H : Family m → Face m) (b : Family m → Fin m) : Family m := by
+  classical
+  exact Finset.univ.filter fun s => s.Nonempty ∧ s.card ≤ n+1 ∧
+    (s.card = n+1 → a ∈ s) ∧
+    ∀ K ∈ S, ∀ r : Face m, r ⊆ s → r.card = n → r ⊆ H K → b K ∈ r
+
+private theorem mem_patchBase {a : Fin m} {S : Finset (Family m)}
+    {H : Family m → Face m} {b : Family m → Fin m} {s : Face m} :
+    s ∈ patchBase a n S H b ↔ s.Nonempty ∧ s.card ≤ n+1 ∧
+      (s.card = n+1 → a ∈ s) ∧
+      ∀ K ∈ S, ∀ r : Face m, r ⊆ s → r.card = n → r ⊆ H K → b K ∈ r := by
+  simp [patchBase]
+
+theorem patchBase_complex (a : Fin m) (n : ℕ) (S : Finset (Family m))
+    (H : Family m → Face m) (b : Family m → Fin m) :
+    IsComplex (patchBase a n S H b) := by
+  refine ⟨fun _ hs => (mem_patchBase.mp hs).1, ?_⟩
+  intro s hs t ht sub
+  obtain ⟨_, cap, apex, keep⟩ := mem_patchBase.mp hs
+  have le := Finset.card_le_card sub
+  refine mem_patchBase.mpr ⟨ht, le.trans cap, ?_, ?_⟩
+  · intro deg
+    have eq := Finset.eq_of_subset_of_card_le sub (by omega)
+    exact eq.symm ▸ apex (by omega)
+  · intro K hK r hr
+    exact keep K hK r (hr.trans sub)
+
+/-- The cut base remains a cone at the global apex. -/
+theorem patchBase_acyclic (a : Fin m) (n : ℕ) (S : Finset (Family m))
+    (H : Family m → Face m) (b : Family m → Fin m)
+    (center : ∀ K ∈ S, a ∈ H K → b K = a) : Acyclic (patchBase a n S H b) := by
+  apply OMA.R_mo_364725_R2.acyclic_cone a
+  intro s hs
+  by_cases ha : a ∈ s
+  · simpa only [Finset.insert_eq_of_mem ha] using hs
+  obtain ⟨_, cap, apex, keep⟩ := mem_patchBase.mp hs
+  have small : s.card ≤ n := by
+    by_contra h
+    exact ha (apex (by omega))
+  refine mem_patchBase.mpr ⟨⟨a, Finset.mem_insert_self _ _⟩,
+    by rw [Finset.card_insert_of_notMem ha]; omega,
+    fun _ => Finset.mem_insert_self _ _, ?_⟩
+  intro K hK r sub deg hR
+  by_cases ar : a ∈ r
+  · simpa only [center K hK (hR ar)] using ar
+  · apply keep K hK r _ deg hR
+    intro v hv
+    exact (Finset.mem_insert.mp (sub hv)).resolve_left (fun e => ar (e ▸ hv))
+
+private theorem patchBase_small {a : Fin m} {S : Finset (Family m)}
+    {H : Family m → Face m} {b : Family m → Fin m} {t : Face m}
+    (ne : t.Nonempty) (small : t.card < n) : t ∈ patchBase a n S H b := by
+  refine mem_patchBase.mpr ⟨ne, by omega, fun h => by omega, ?_⟩
+  intro K hK r sub deg hR
+  have le := Finset.card_le_card sub
+  omega
+
+private theorem carrier_cap {a : Fin m} {S : Finset (Family m)}
+    {H : Family m → Face m} {b : Family m → Fin m}
+    (center : ∀ K ∈ S, a ∈ H K → b K = a) {K : Family m} (hK : K ∈ S)
+    {s : Face m} (hs : s ∈ patchBase a n S H b) (sub : s ⊆ H K) :
+    s.card ≤ n := by
+  obtain ⟨_, cap, apex, keep⟩ := mem_patchBase.mp hs
+  by_contra h
+  have deg : s.card = n+1 := by omega
+  have ha := apex deg
+  have hr : (s.erase a).card = n := by
+    have e := Finset.card_erase_of_mem ha
+    omega
+  have mem := keep K hK (s.erase a) (Finset.erase_subset _ _) hr
+    ((Finset.erase_subset _ _).trans sub)
+  rw [center K hK (sub ha)] at mem
+  exact Finset.notMem_erase a s mem
+
+/-- Every local attaching intersection is explicitly a cone at its own center. -/
+theorem patchBase_acyclic_inter {a : Fin m} {S : Finset (Family m)}
+    {H : Family m → Face m} {b : Family m → Fin m}
+    (center : ∀ K ∈ S, a ∈ H K → b K = a)
+    (separated : ∀ K ∈ S, ∀ L ∈ S, K ≠ L → ((H K) ∩ (H L)).card < n)
+    {K : Family m} (hK : K ∈ S) (hb : b K ∈ H K)
+    (inside : ∀ t ∈ K, t ⊆ H K)
+    (full : ∀ t : Face m, t.Nonempty → t ⊆ H K → t.card ≤ n → t ∈ K) :
+    Acyclic (patchBase a n S H b ∩ K) := by
+  apply OMA.R_mo_364725_R2.acyclic_cone (b K)
+  intro t ht
+  obtain ⟨hd, hk⟩ := Finset.mem_inter.mp ht
+  by_cases bt : b K ∈ t
+  · simpa only [Finset.insert_eq_of_mem bt] using ht
+  have sub := inside t hk
+  have cap := carrier_cap center hK hd sub
+  have strict : t.card < n := by
+    by_contra h
+    exact bt ((mem_patchBase.mp hd).2.2.2 K hK t (fun _ h => h) (by omega) sub)
+  let s := insert (b K) t
+  have sn : s.Nonempty := ⟨b K, Finset.mem_insert_self _ _⟩
+  have size : s.card ≤ n := by
+    change (insert (b K) t).card ≤ n
+    rw [Finset.card_insert_of_notMem bt]
+    omega
+  have inH : s ⊆ H K := Finset.insert_subset hb sub
+  apply Finset.mem_inter.mpr
+  refine ⟨mem_patchBase.mpr ⟨sn, by omega, fun h => by omega, ?_⟩, full s sn inH size⟩
+  intro L hL r rs deg rL
+  have eq : r = s := Finset.eq_of_subset_of_card_le rs (by omega)
+  by_cases e : K = L
+  · subst L
+    rw [eq]
+    exact Finset.mem_insert_self _ _
+  · have both : r ⊆ H K ∩ H L := fun v hv => Finset.mem_inter.mpr ⟨inH (rs hv), rL hv⟩
+    have bound := Finset.card_le_card both
+    have gap := separated K hK L hL e
+    omega
+
+/-- Glue completed blocks on the original vertex set. The input may have
+arbitrary lower faces. Each prescribed old top simplex lies in a local piece,
+and two distinct block carriers intersect in fewer than n vertices. -/
+theorem extend_of_separated_blocks {X : Family m} (nlarge : 2 ≤ n)
+    (hX : IsComplex X) (dimX : HasDim X n) (a : Fin m)
+    (S : Finset (Family m)) (H : Family m → Face m) (b : Family m → Fin m)
+    (center : ∀ K ∈ S, a ∈ H K → b K = a)
+    (separated : ∀ K ∈ S, ∀ L ∈ S, K ≠ L → ((H K) ∩ (H L)).card < n)
+    (local_data : ∀ K ∈ S, IsComplex K ∧ Acyclic K ∧ b K ∈ H K ∧
+      (∀ t ∈ K, t ⊆ H K ∧ t.card ≤ n+1) ∧
+      ∀ t : Face m, t.Nonempty → t ⊆ H K → t.card ≤ n → t ∈ K)
+    (cover : ∀ t ∈ X, t.card = n+1 → ∃ K ∈ S, t ∈ K) :
+    ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ t : Face m, t.card = n → t ∈ Y := by
+  classical
+  let D := patchBase a n S H b
+  have lower (t : Face m) (ne : t.Nonempty) (le : t.card ≤ n) : t ∈ blockUnion D S := by
+    by_cases contained : ∃ K ∈ S, t ⊆ H K
+    · obtain ⟨K, hk, sub⟩ := contained
+      have mem := (local_data K hk).2.2.2.2 t ne sub le
+      exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨K, hk, mem⟩)
+    · apply Finset.mem_union_left
+      refine mem_patchBase.mpr ⟨ne, by omega, fun h => by omega, ?_⟩
+      intro K hK r sub deg block
+      have eq : r = t := Finset.eq_of_subset_of_card_le sub (by omega)
+      exact (contained ⟨K, hK, eq ▸ block⟩).elim
+  apply extend_by_acyclic_blocks dimX (patchBase_complex a n S H b)
+    (patchBase_acyclic a n S H b center) S
+  · intro K hK
+    obtain ⟨cK, aK, hb, cf, full⟩ := local_data K hK
+    have inside := fun t ht => (cf t ht).1
+    refine ⟨cK, aK, patchBase_acyclic_inter center separated hK hb inside full, b K, ?_, ?_⟩
+    · exact patchBase_small (Finset.singleton_nonempty _) (by rw [Finset.card_singleton]; omega)
+    · apply full _ (Finset.singleton_nonempty _)
+      · exact Finset.singleton_subset_iff.mpr hb
+      · rw [Finset.card_singleton]
+        omega
+  · intro K hK L hL ne t ht
+    obtain ⟨tk, tl⟩ := Finset.mem_inter.mp ht
+    have kdata := local_data K hK
+    have ldata := local_data L hL
+    have both : t ⊆ H K ∩ H L := fun v hv => Finset.mem_inter.mpr
+      ⟨(kdata.2.2.2.1 t tk).1 hv, (ldata.2.2.2.1 t tl).1 hv⟩
+    exact patchBase_small (kdata.1.1 t tk)
+      (lt_of_le_of_lt (Finset.card_le_card both) (separated K hK L hL ne))
+  · exact fun _ ht => (mem_patchBase.mp ht).2.1
+  · exact fun K hK t ht => ((local_data K hK).2.2.2.1 t ht).2
+  · intro t ht
+    by_cases le : t.card ≤ n
+    · exact lower t (hX.1 t ht) le
+    · have high := dimX.2 t ht
+      obtain ⟨K, hk, mem⟩ := cover t ht (by omega)
+      exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨K, hk, mem⟩)
+  · intro t deg
+    exact lower t (Finset.card_pos.mp (by omega)) deg.le
+
 end W112.Vertex
