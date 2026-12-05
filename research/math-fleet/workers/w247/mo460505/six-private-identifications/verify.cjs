@@ -1,6 +1,6 @@
 'use strict';
 
-function check65(v) {
+function check65(v, publishedLines) {
   function requireThat(condition, reason) {
     if (!condition) throw Error(reason);
   }
@@ -51,6 +51,16 @@ function check65(v) {
       rayImage.set(a,b);
     }
   }
+  const privateEndpoint = new Map();
+  for (let i=0; i<8; i++) for (let j=0; j<13; j++) {
+    const label = v.unpairedSections[i][j];
+    if (label <= 15) continue;
+    requireThat(!privateEndpoint.has(label), 'one occurrence per private label');
+    privateEndpoint.set(label, v.signedSections[i][j]);
+  }
+  for (const [a,b] of v.privatePairs) {
+    requireThat(privateEndpoint.has(a) && privateEndpoint.get(a) === -privateEndpoint.get(b), 'opposite identified endpoints');
+  }
   const pairs=[];
   for (const [a,b] of rayImage) for (const [c,d] of rayImage) if (a<c && b===d) pairs.push(key([a,c]));
   requireThat(pairs.length===6 && new Set(pairs.concat(v.privatePairs.map(key))).size===6, 'the six prescribed identifications');
@@ -84,6 +94,8 @@ function check65(v) {
   blocks.forEach((B,i)=>add(B.map(rootLine).concat(v.rootedTransverseLines[i]),true));
   for(const S of v.signedSections)add(v.template.map(r=>r.map(i=>physical(S[i]))),true);
   const lines=[...physicalRows.values()];
+  const recorded = publishedLines.map(key);
+  requireThat(new Set(recorded).size===lines.length && recorded.length===lines.length && recorded.every(r=>physicalRows.has(r)), 'published table agrees exactly');
   const t=new Int16Array(133*133).fill(-1),degree=Array(133).fill(0);
   for(const r of lines)for(let i=0;i<3;i++) {
     const [a,b,c]=[r[i],r[(i+1)%3],r[(i+2)%3]];const k=133*a+b;
@@ -101,5 +113,5 @@ function check65(v) {
 
 const fs = require('node:fs');
 const path = require('node:path');
-const data = JSON.parse(fs.readFileSync(path.join(__dirname,'witness.json'),'utf8'));
-console.log(JSON.stringify(check65(data),null,2));
+const read = name => JSON.parse(fs.readFileSync(path.join(__dirname, name), 'utf8'));
+console.log(JSON.stringify(check65(read('witness.json'), read('lines.json')),null,2));
