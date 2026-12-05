@@ -383,3 +383,7 @@ The compile step of [run 47464307530](https://github.com/tharunekam/math-work/ac
 ## Secondary Fourier gaps and interval density studies at 2026-12-05T02:29:25Z
 
 The updated written studies cover a uniform secondary Fourier gap, the shifted-correlation variance bound, digit large deviations, weighted core rigidity and reflected root tests. The digit large-deviation replay and its original receipt accompany the manuscript. `W34KernelVariance` adds eight candidate audit targets for the variance argument. The cumulative catalog now contains 152 modules and 838 named checks. The 70-module focused request and its source hashes remain unchanged; the exact interval upper bound remains open.
+
+## Independent White upper-bound check at 2026-12-05T02:42:39Z
+
+The worker requests a separate check of the unrounded transfer from the canonical White certificate. Its original 349,671 bytes match both the Git blob and SHA256 in `pinned-sources/W34CanonicalWhite.source.json`. The target imports the White construction and its own five-declaration bridge. Six small support modules trigger and verify the pinned upstream definition build. This request has its own workflow group, and the pending finite-classification and interval request remains intact. The unrounded numerical estimate is awaiting a kernel receipt.
