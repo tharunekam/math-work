@@ -133,7 +133,10 @@ theorem endpoint_in_core (altman : H1) (rigidity : H3)
       · exact zb h.2
       · exact ab h.1)
   change 2 ≤ ((insert x C).filter (fun z => dist a z ∉ lengths C)).card at lower
-  omega
+  apply (by decide : ¬ (2 : ℕ) ≤ 1)
+  refine lower.trans ((Finset.card_le_card ?_).trans upper)
+  intro z hz
+  simpa only [mem_filter,mem_insert] using hz
 
 end Erdos132.TwoOutside
 
