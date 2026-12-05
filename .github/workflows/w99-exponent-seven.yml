@@ -5,23 +5,35 @@ on:
     paths:
       - 'research/math-fleet/workers/w99/assembly/Erdos1052*.lean'
       - 'research/math-fleet/workers/w99/leaf13/candidate/*.lean'
+      - 'research/math-fleet/workers/w99/six47/candidate/*.lean'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  check:
+  select:
     if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.cases.outputs.matrix }}
+      count: ${{ steps.cases.outputs.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w99/verification
+      - name: Select changed exact submission files
+        id: cases
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 research/math-fleet/workers/w99/verification/select_cases.py
+  check:
+    needs: select
+    if: needs.select.outputs.count != '0'
     name: Check ${{ matrix.case }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - case: exponent-seven
-            folder: assembly
-            id: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2
-          - case: next-prime-13
-            folder: leaf13/candidate
-            id: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R3.H3.R2.H3
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
