@@ -159,7 +159,8 @@ if (createHash("sha256").update(raw).digest("hex") !== input.design_source_sha25
 const original=raw.toString("ascii").split("blocks :=")[input.published_design_number].split("isBinary")[0];
 const rows=[...original.matchAll(/\[\s*\d+(?:,\s*\d+){5}\s*\]/g)].map(match => match[0].match(/\d+/g).map(Number));
 if (rows.length!==143) throw new Error("Incomplete catalogue table");
-const lower=solve(rows,input.section,3);
-const positiveControl=solve(rows,input.section,4);
+const upperBudget=input.lost_eligible_physical_blocks;
+const lower=solve(rows,input.section,upperBudget-1);
+const positiveControl=solve(rows,input.section,upperBudget);
 if (lower.witness || !positiveControl.witness) throw new Error("Changed finite optimum");
-console.log(JSON.stringify({minimum_original_block_deletions:19,maximum_original_blocks_retained:124,lower,positiveControl},null,2));
+console.log(JSON.stringify({minimum_original_block_deletions:lower.mandatory_two_secant_deletions+upperBudget,maximum_original_blocks_retained:rows.length-lower.mandatory_two_secant_deletions-upperBudget,lower,positiveControl},null,2));
