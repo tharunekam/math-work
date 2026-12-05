@@ -73,8 +73,23 @@ theorem blue_overflow_all_triples (t : Nat) (ht : 5≤t) (u v w : Cube (dim t))
   have z:=blue_surplus_all_triples t u v w hu hv hw huv huw hvw
   omega
 
+/-- For three distinct rows the all-blue cell is determined by their signed triple correlation. -/
+theorem blue_by_correlation (t : Nat) (u v w : Cube (dim t)) (huv : u≠v) (huw : u≠w) (hvw : v≠w) :
+    8*mass (dim t) (fullBlue t u v w)=(2:Int)^(dim t)+3*(2:Int)^t+
+      total (dim t) (fun x => entry t u x*entry t v x*entry t w x) := by
+  have h:=switched_raw_sum t u v w huv huw hvw (quadratic t u) (quadratic t v) (quadratic t w)
+  rw [←fullBlue_fiber,unsigned_row_sum,unsigned_row_sum,unsigned_row_sum] at h
+  have val (s : Bool) (z : Cube (dim t)) : total (dim t) (row t s z)=
+      phase s*(phase (quadratic t z)*(2:Int)^t) := by
+    change total _ (fun x => phase s*character t z x)=_
+    rw [sum_scale,quadratic_walsh]
+  rw [val] at h
+  rw [triple_correlation]
+  omega
+
 end Erdos77BinarySwitch
 
 #print axioms Erdos77BinarySwitch.blue_fiber_two_sizes
 #print axioms Erdos77BinarySwitch.blue_surplus_all_triples
 #print axioms Erdos77BinarySwitch.blue_overflow_all_triples
+#print axioms Erdos77BinarySwitch.blue_by_correlation

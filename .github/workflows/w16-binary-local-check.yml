@@ -53,7 +53,7 @@ jobs:
           jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
           while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          for module in BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryNative; do
+          for module in BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryBlueHistogram BinaryNative; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$module.lean" stage/
           done
           python3 "evidence/$RESEARCH/checkpoints/binary_local/check_binary_barrier.py"
@@ -81,12 +81,12 @@ jobs:
             -v "$PWD/stage:/src:ro" -v "$RUNNER_TEMP/w16-ramsey-out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
             -e LEAN_PATH="/out:$lean_path" -w "$PWD/formal" w16-ramsey-rootfs:local \
-            bash -c 'set +e; for mod in BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryNative; do
+            bash -c 'set +e; for mod in BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryBlueHistogram BinaryNative; do
               lean -j1 -DwarningAsError=true --json --root=/src -o "/out/$mod.olean" "/src/$mod.lean" > "/out/$mod.log" 2>&1
               code=$?; printf "%s\n" "$code" > "/out/$mod.exit"
             done' > results/compile-console.log 2>&1 || rc=$?
           printf '%s\n' "$rc" > results/runner.exit
-          for mod in BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryNative; do
+          for mod in BinaryFibers BinaryScales BinaryGraphCaps BinaryCapacity BinaryIsotropic BinaryScaleBarrier BinaryTriple BinaryThirdScale BinaryTripleException BinaryTriplePatterns BinaryBent BinarySwitched BinarySwitchSharp BinarySwitchGram BinarySwitchFrequency BinaryBlueSurplus BinaryBlueHistogram BinaryNative; do
             cp "$RUNNER_TEMP/w16-ramsey-out/$mod.log" "$RUNNER_TEMP/w16-ramsey-out/$mod.exit" results/ || true
           done
           python3 - <<'PY'
@@ -94,7 +94,7 @@ jobs:
           out=pathlib.Path('results')
           allowed={'propext','Classical.choice','Quot.sound'}
           result={'kind':'development_helper_check','parent_complete':False,'official_checker_run':False,'modules':{}}
-          for mod,count in [('BinaryFibers', 4), ('BinaryScales', 7), ('BinaryGraphCaps', 6), ('BinaryCapacity', 8), ('BinaryIsotropic', 5), ('BinaryScaleBarrier', 4), ('BinaryTriple', 4), ('BinaryThirdScale', 3), ('BinaryTripleException', 3), ('BinaryTriplePatterns', 3), ('BinaryBent', 5), ('BinarySwitched', 3), ('BinarySwitchSharp', 3), ('BinarySwitchGram', 7), ('BinarySwitchFrequency', 4), ('BinaryBlueSurplus', 3), ('BinaryNative', 6)]:
+          for mod,count in [('BinaryFibers', 4), ('BinaryScales', 7), ('BinaryGraphCaps', 6), ('BinaryCapacity', 8), ('BinaryIsotropic', 5), ('BinaryScaleBarrier', 4), ('BinaryTriple', 4), ('BinaryThirdScale', 3), ('BinaryTripleException', 3), ('BinaryTriplePatterns', 4), ('BinaryBent', 5), ('BinarySwitched', 3), ('BinarySwitchSharp', 3), ('BinarySwitchGram', 7), ('BinarySwitchFrequency', 4), ('BinaryBlueSurplus', 4), ('BinaryBlueHistogram', 1), ('BinaryNative', 6)]:
               src=pathlib.Path('stage',mod+'.lean')
               log=out/(mod+'.log')
               code=out/(mod+'.exit')

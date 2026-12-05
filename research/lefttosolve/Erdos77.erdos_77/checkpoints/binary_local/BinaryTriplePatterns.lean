@@ -134,8 +134,21 @@ theorem overload_iff_additive_pattern (n : Nat) (hn : 6 ≤ n) (u v w : Cube n)
     have h := additive_triple_lower n u v w hu hv hw huv line a b
     omega
 
+/-- Deleting a member subtracts exactly one from the size of the family. -/
+theorem mass_delete_member (n : Nat) (P : Cube n → Prop) (a : Cube n) (ha : P a) :
+    mass n P = mass n (fun x => P x ∧ x≠a)+1 := by
+  have pt (x : Cube n) : bit (P x) = bit (P x ∧ x≠a)+bit (x=a) := by
+    by_cases hx : x=a
+    · subst x; simp [bit,ha]
+    · by_cases hp : P x <;> simp [bit,hx,hp]
+  have h := congrArg (total n) (funext pt)
+  rw [sum_add'] at h
+  change mass n P = mass n (fun x => P x ∧ x≠a)+mass n (fun x => x=a) at h
+  simpa only [point_mass] using h
+
 end Erdos77Binary
 
 #print axioms Erdos77Binary.additive_triple_lower
 #print axioms Erdos77Binary.overload_iff_additive_pattern
 #print axioms Erdos77Binary.mass_puncture_four
+#print axioms Erdos77Binary.mass_delete_member
