@@ -23,7 +23,6 @@ private theorem inverse_cross (a b c d k t : F) (ha : a ≠ 0) (hb : b ≠ 0)
   have ad := sub_ne_zero.mpr had
   have bc := sub_ne_zero.mpr hbc
   field_simp
-  <;> ring
 
 /-- If the only scalars fixed by σ are zero and one, four distinct nonzero
 solutions of σ(x) = t + k/x cannot exist for k nonzero. -/
