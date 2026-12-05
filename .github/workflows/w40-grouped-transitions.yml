@@ -2,16 +2,17 @@ name: W40 regroup the same 2880 geometric visits and prove identical boards
 on:
   workflow_dispatch:
   push:
-    branches: [research/math-fleet/w40]
+    branches: [research/math-fleet/w40-continuation-3a5d]
     paths:
       - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/grouped-transitions/measure.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/grouped-transitions/IntervalAlgebra.lean
       - .github/workflows/w40-grouped-transitions.yml
 permissions:
   contents: read
   actions: read
 jobs:
   compare:
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40-continuation-3a5d'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -26,6 +27,7 @@ jobs:
             /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/specialized-certificate/*.lean.xz
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/grouped-transitions/measure.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/grouped-transitions/IntervalAlgebra.lean
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/propagation-benchmark/measure.py
       - name: Compute the same twelve pieces with four intervals and prove board equality
         env:
@@ -46,5 +48,7 @@ jobs:
             comparison/summary.json
             comparison/*.timing
             comparison/*.lean
+            comparison/Group*.olean
+            comparison/IntervalAlgebra.olean
           if-no-files-found: warn
           retention-days: 30

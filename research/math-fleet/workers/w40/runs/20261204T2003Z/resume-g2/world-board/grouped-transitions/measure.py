@@ -55,18 +55,27 @@ def main():
         obj=(dest/(name+".olean")).read_bytes()
         rec.update(olean_bytes=len(obj),olean_sha256=sha256(obj).hexdigest())
     check("GroupBasis",b)
+    check("IntervalAlgebra",(HERE/"IntervalAlgebra.lean").read_text())
     for span in [1,2,3,4]:
         ns=f"W40Interval{span}"
-        code=f"import GroupBasis\nnamespace {ns}\nopen W40WaveTape\n"
+        code=f"import IntervalAlgebra\nnamespace {ns}\nopen W40WaveTape W40PackedBoard W40IntervalAlgebra\n"
         stages=N//span
         for ix in range(stages):
             old="initial" if ix==0 else f"cut{ix}"
-            code+=OPTIONS+f"def cut{ix+1} := advance {old} {ix*span} {span} (by\n  refine ⟨?v,?e⟩\n  case e => conv => lhs; reduce)\n"
-        code+=f"end {ns}\n#print axioms {ns}.cut{stages}\n"
+            k=ix+1
+            a=ix*span
+            code+=OPTIONS+f"def p{k} : {{b : Board // evolve {a} {span} {old}.val = b}} := by\n  refine ⟨?v,?e⟩\n  case e => conv => lhs; reduce\n"
+            code+=f"def cut{k} := advance {old} {a} {span} p{k}\n"
+            code+=f"theorem eq{k} : cut{k}.val = ordered {k*span} :=\n"
+            if ix==0:
+                code+=f"  p{k}.property.symm.trans (segment {a} {span})\n"
+            else:
+                code+=f"  p{k}.property.symm.trans ((congrArg (evolve {a} {span}) eq{ix}).trans (segment {a} {span}))\n"
+        code+=f"end {ns}\n#print axioms {ns}.eq{stages}\n"
         check("Group"+str(span),code)
     proof="".join(f"import Group{k}\n" for k in [1,2,3,4])+"namespace W40IntervalComparison\n"
     for span in [2,3,4]:
-        proof+=f"theorem same{span} : W40Interval{span}.cut{N//span}.val = W40Interval1.cut{N}.val := by rfl\n"
+        proof+=f"theorem same{span} : W40Interval{span}.cut{N//span}.val = W40Interval1.cut{N}.val := W40Interval{span}.eq{N//span}.trans W40Interval1.eq{N}.symm\n"
     proof+="end W40IntervalComparison\n#print axioms W40IntervalComparison.same4\n"
     check("Identical",proof)
     out={"commit":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"candidate":GATED_SOURCE,
