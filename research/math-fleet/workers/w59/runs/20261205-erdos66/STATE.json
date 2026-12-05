@@ -2,7 +2,7 @@
   "problem_id": "Erdos66.erdos_66",
   "worker_branch": "research/math-fleet/w59",
   "status": "IN_PROGRESS",
-  "as_of": "2026-12-05 09:17:45 UTC",
+  "as_of": "2026-12-05 09:20:00 UTC",
   "claim_commit": "bb23a85f8deddcb3ff3d7305224a036f083edcf1",
   "site_claim": {
     "role": "checker",
@@ -61,17 +61,16 @@
   "remaining": "Prove finite certificates exist at arbitrarily large horizons for one fixed sublogarithmic band, or find another infinite construction or obstruction for the registered theorem. The current finite witnesses and their prefix-extension obstructions do not resolve the root.",
   "finite_certificates": {
     "target": "e66-log2-v1",
-    "horizon_exclusive": 4096,
+    "horizon_exclusive": 4377,
     "first_row": 64,
-    "points": 327,
+    "points": 346,
     "verified_by": [
-      "direct ordered pair enumeration",
-      "independent membership lookup",
+      "explicit ordered pair enumeration",
       "carry-free large integer square",
-      "pinned Lean kernel, using carry-free integer digits and the registered sumRep"
+      "pinned Lean kernel using the registered sumRep"
     ],
-    "sha256": "73e964401d5f538d66579eb13405cc7601a148f716ebdec7e6210cb276dbe31c",
-    "source": "search/certificates/horizon-4096.json"
+    "sha256": "0e95682f7fadacfceca401d86b94ee48622eaebaacfe26ff601d72fe6b59cf1b",
+    "source": "search/intermediate/horizon-4377.json"
   },
   "finite_search": {
     "run_id": 47471936141,
@@ -170,24 +169,25 @@
     "next_row_checker": "search/next_seam_check.py"
   },
   "verified_finite_witness": {
-    "horizon_exclusive": 4096,
+    "horizon_exclusive": 4377,
     "first_row": 64,
-    "last_row": 4095,
+    "last_row": 4376,
     "each_row_checked": true,
-    "points": 327,
-    "verified_theorem": "Erdos66Certificates.ArchivedWitness.valid",
+    "points": 346,
+    "verified_theorem": "Erdos66Certificates.Witness4377.valid",
     "axioms": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "evidence_commit": "9eb3f381d5f371cb48561dfc50bb109ca4f5919c",
-    "certificate_sha256": "73e964401d5f538d66579eb13405cc7601a148f716ebdec7e6210cb276dbe31c",
+    "certificate_sha256": "0e95682f7fadacfceca401d86b94ee48622eaebaacfe26ff601d72fe6b59cf1b",
+    "evidence_commit": "79a2a32cfec5dfe6374729a0dfd9b29b11b1c95d",
     "lean": "4.33.1",
-    "run_id": 47475707506,
-    "job_id": 145534528183,
-    "receipt": "receipts/4096-kernel.log",
-    "combined_exit_code": 0
+    "run_id": 47499394449,
+    "job_id": 145610135341,
+    "receipt": "receipts/4377-kernel.log",
+    "module_exit_code": 0,
+    "combined_job_exit_code": 1
   },
   "expanded_bridge_suite": {
     "evidence_commit": "11509e17bd4fa5a0cfd55197bcfa983143a3e79a",
@@ -262,5 +262,53 @@
     "necessary_membership_changes_below_horizon": 8,
     "distance_upper_bound": null,
     "receipt": "receipts/horizon-4382-repair.json"
+  },
+  "prior_kernel_witness": {
+    "horizon_exclusive": 4096,
+    "first_row": 64,
+    "last_row": 4095,
+    "each_row_checked": true,
+    "points": 327,
+    "verified_theorem": "Erdos66Certificates.ArchivedWitness.valid",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "evidence_commit": "9eb3f381d5f371cb48561dfc50bb109ca4f5919c",
+    "certificate_sha256": "73e964401d5f538d66579eb13405cc7601a148f716ebdec7e6210cb276dbe31c",
+    "lean": "4.33.1",
+    "run_id": 47475707506,
+    "job_id": 145534528183,
+    "receipt": "receipts/4096-kernel.log",
+    "combined_exit_code": 0
+  },
+  "pinned_bridge_progress": {
+    "evidence_commit": "79a2a32cfec5dfe6374729a0dfd9b29b11b1c95d",
+    "successful_modules": [
+      "CyclicPadding.lean",
+      "DyadicCount.lean",
+      "DyadicEnvelope.lean",
+      "FiniteCompactness.lean",
+      "FiniteSample.lean",
+      "MixedComplements.lean",
+      "MixedUnion.lean",
+      "PrefixObstruction2048.lean",
+      "RootFromCertificates.lean",
+      "SingleRowExtensions.lean",
+      "SparseRows.lean",
+      "TernarySupport.lean",
+      "WitnessRows.lean",
+      "XPackedSquare.lean",
+      "Numerical4096.lean",
+      "ZFiniteWitness.lean",
+      "ZZWitness4377.lean"
+    ],
+    "combined_job_exit_code": 1,
+    "receipt": "receipts/4377-kernel.log",
+    "source_failures": [
+      "TernaryTail.lean",
+      "TernaryUniversal.lean"
+    ]
   }
 }
