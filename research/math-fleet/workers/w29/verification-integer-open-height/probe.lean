@@ -9326,9 +9326,12 @@ namespace ProfiniteDomain.PointBounds
 open NumberField Polynomial
 open ProfiniteDomain.Components ProfiniteDomain.Decomposition
 
-set_option maxHeartbeats 2000000
+set_option maxHeartbeats 8000000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
+
+private abbrev HasArithmeticCommonChart (A B : Type) [CommRing A] [CommRing B] : Prop :=
+  ∃ (a : A) (b : B), a ≠ 0 ∧ b ≠ 0 ∧ Nonempty (Localization.Away a ≃+* Localization.Away b)
 
 /-- A finite-type arithmetic domain of uniform closed dimension at least two
 has a monic model of the same dimension over an open of its number field
@@ -9344,7 +9347,7 @@ theorem arithmetic_geometric_monic_chart (A : Type) [CommRing A] [IsDomain A] [C
       let B := AdjoinRoot Q
       Q.Monic ∧ IsDomain B ∧ @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) ∧
       ringKrullDim B = ((d+1)+1 : ℕ) ∧
-      (∃ (a : A) (b : B), a ≠ 0 ∧ b ≠ 0 ∧ Nonempty (Localization.Away a ≃+* Localization.Away b)) ∧
+      HasArithmeticCommonChart A B ∧
       ∃ (_ : Algebra L k), IsScalarTower (NumberField.RingOfIntegers k) L k ∧ IsFractionRing L k ∧
       ∃ (E : Type) (_ : Field E) (_ : Algebra k E) (p : Fin d → Fin 3 → E),
         AlgebraicIndependent k (fun q : Fin d × Fin 3 => p q.1 q.2) ∧
@@ -9365,9 +9368,9 @@ theorem arithmetic_geometric_monic_chart (A : Type) [CommRing A] [IsDomain A] [C
   let L := Localization.Away (s : O)
   let ρ := Spreading.awayToFraction O k (s : O) hs
   letI : IsDomain L := IsLocalization.Away.isDomain _ hs
-  letI : Algebra L k := ρ.toRingHom.toAlgebra
-  letI : IsScalarTower O L k := IsScalarTower.of_algebraMap_eq fun x => (ρ.commutes x).symm
-  letI : IsFractionRing L k := IsFractionRing.isFractionRing_of_isLocalization
+  letI hLalg : Algebra L k := ρ.toRingHom.toAlgebra
+  letI hLtower : IsScalarTower O L k := IsScalarTower.of_algebraMap_eq fun x => (ρ.commutes x).symm
+  letI hLfrac : IsFractionRing L k := IsFractionRing.isFractionRing_of_isLocalization
     (Submonoid.powers (s : O)) L k (powers_le_nonZeroDivisors_of_noZeroDivisors hs)
   have hp : Q.map (MvPolynomial.map (algebraMap L k)) = P := hmap
   let V := MvPolynomial (Fin (n+1)) L
@@ -9377,7 +9380,7 @@ theorem arithmetic_geometric_monic_chart (A : Type) [CommRing A] [IsDomain A] [C
   letI : IsDomain B := hdom
   letI : Algebra B K := α
   letI : IsFractionRing B K := hfrac
-  letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) :=
+  letI hftB : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) :=
     number_ring_monic_adjoinRoot_int_finiteType k s (n+1) Q hQ
   obtain ⟨a,b,ha,hb,⟨e⟩⟩ := Spreading.common_integer_principal_open_of_same_fraction_field A B K
   have hs' : s ≠ 0 := fun hz => hs (by rw [hz, Int.cast_zero])
@@ -9385,10 +9388,10 @@ theorem arithmetic_geometric_monic_chart (A : Type) [CommRing A] [IsDomain A] [C
   have heq := dimension_eq_of_common_principal_open a ha b hb e
     (fun m => (hu m).trans hd.symm) (((n+1)+1 : ℕ) : WithBot ℕ∞) hcl
   have hnat : ((d+1)+1 : ℕ) = (n+1)+1 := by exact_mod_cast (hd.symm.trans heq)
-  have hn' : n = d := by omega
-  subst n
+  have hd' : d = n := by omega
+  subst d
   refine ⟨k, inferInstance, inferInstance, s, hs', Q, hQ, hdom,
-    inferInstance, hdB, ⟨a,b,ha,hb,⟨e⟩⟩, inferInstance, inferInstance, inferInstance,
+    hftB, hdB, ⟨a,b,ha,hb,⟨e⟩⟩, hLalg, hLtower, hLfrac,
     E, inferInstance, inferInstance, p, hind, hpar, ?_⟩
   rw [hp]
   exact habs
