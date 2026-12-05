@@ -30,7 +30,7 @@ theorem two_phases_extend {M : ℕ} [NeZero M] (S : Finset (ZMod M))
       | zero => simpa using h
       | succ j =>
         have he : w-1+((j+1 : ℕ) : ZMod M) = w+(j : ZMod M) := by push_cast; abel
-        rw [show j.succ = j+1 from rfl, he]
+        rw [he]
         exact hw j (by omega)
     · by_contra h
       apply hnone
