@@ -371,3 +371,7 @@ The request covers 789 declarations in 142 modules. It includes the interval arc
 ## New interval candidates at 2026-12-05T02:09:52Z
 
 The worker branch now contains 6 additional candidate source modules (`W34DigitBoxes`, `W34FourierPeak`, `W34FourierPeakInverse`, `W34ResidueCompression`, `W34SpreadReduction`, `W34SpreadPeak`). They cover digit boxes, Fourier peaks, residue-class compression and the proposed sharp reduction for spread sets. Their contents are outside the active 789-declaration request, which remains tied to `37f8f3c960fcef11912f393e52668925695cafce`. The digit-box note, exact finite replay and conditional common-zero manuscript are preserved alongside them. The upper bound in the excluded skeleton remains unproved.
+
+## Extremal Gini gap and finite records at 2026-12-05T02:15:16Z
+
+`RESEARCH_EXTREMAL_GINI_GAP.md` gives a written quantitative lower bound for the limiting Gini mean difference along globally extremal interval sequences and derives the shifted correlation estimates using the earlier trimmed-marginal argument. `RESEARCH_MODULAR_CUBE_RATE.md` now identifies Yu’s primary-source theorem for the leading coefficient. `W34FiniteRecords` is a new candidate formal reduction to record lengths. It is outside the active 789-declaration request. The coefficient-one interval upper bound remains open.
