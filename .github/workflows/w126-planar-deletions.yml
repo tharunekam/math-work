@@ -1,0 +1,58 @@
+name: Check all sixteen Erdős 107 planar deletions in Lean
+on:
+  push:
+    branches: [research/math-fleet/w126]
+    paths:
+      - '.github/workflows/w126-planar-deletions.yml'
+      - 'research/math-fleet/workers/w126/erdos107-h1/planar-deletions/lean/**'
+      - 'research/math-fleet/workers/w126/erdos107-h1/planar-deletions/four-witnesses.json'
+permissions:
+  contents: read
+concurrency:
+  group: w126-planar-deletions
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      CASE: research/math-fleet/workers/w126/erdos107-h1/planar-deletions
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w126/erdos107-h1/planar-deletions
+            research/lefttosolve/oeis-a271648/checker
+      - name: Independently replay integer coordinates and generate bounded proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          git rev-parse HEAD > result/git-commit.txt
+          test "$(cat result/git-commit.txt)" = "$GITHUB_SHA"
+          python3 "$CASE/check.py" "$CASE/four-witnesses.json" > result/coordinates.json
+          cmp result/coordinates.json "$CASE/checked.json"
+          python3 "$CASE/lean/generate_modules.py" "$CASE/four-witnesses.json" project
+      - name: Install pinned Lean and check every named module
+        shell: bash
+        run: |
+          set -euo pipefail
+          exe=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $exe" | sha256sum --check
+          bash "$exe" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          python3 "$CASE/lean/check_modules.py" "$CASE/lean" project result
+      - name: Keep exact sources and process receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w126-planar-deletions-${{ github.sha }}
+          path: |
+            result
+            project/*.lean
+            project/order.txt
+          retention-days: 60
