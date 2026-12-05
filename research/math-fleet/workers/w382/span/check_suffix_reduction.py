@@ -11,7 +11,8 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'extrema'))
 from check import COMPILER,PIN,audit,kernel
 
-def main(prior,out):
+def main(prior,out,part):
+    assert part in ("reduction","span85")
     out.mkdir(parents=True,exist_ok=True)
     version=subprocess.check_output(['lean','+'+PIN,'--version'],text=True).strip()
     assert COMPILER in version
@@ -27,14 +28,17 @@ def main(prior,out):
         assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==digest
         shutil.copyfile(src,out/src.name)
         kernel(out,name)
-    for name in ('Parity','Orientation','SpanReduction','SuffixReduction','Survivors85'):
+    selected=('Parity','Orientation','SpanReduction','SuffixReduction') if part=='reduction' else ('Survivors85',)
+    for name in selected:
         src=(HERE.parent/'lean' if name in ('Parity','Orientation') else HERE)/(name+'.lean')
         shutil.copyfile(src,out/src.name)
         kernel(out,name)
-    decls=[('SuffixReduction','Erdos142Interval90.SpanReduction.upper_of_suffix_bounds')]
-    decls.extend(('Survivors85',f'Erdos142Interval90.Survivors85.profile{i}') for i in range(3))
+    if part=='reduction':
+        decls=[('SuffixReduction','Erdos142Interval90.SpanReduction.upper_of_suffix_bounds')]
+    else:
+        decls=[('Survivors85',f'Erdos142Interval90.Survivors85.profile{i}') for i in range(3)]
     checked=audit(out,'AuditSuffixReduction',decls)
-    result=dict(compiler=version,worker=os.environ['GITHUB_SHA'],exit_status=0,axioms=checked,
+    result=dict(part=part,compiler=version,worker=os.environ['GITHUB_SHA'],exit_status=0,axioms=checked,
                 sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.glob('*.lean'))})
     (out/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
-if __name__=='__main__':main(*(Path(a).resolve() for a in sys.argv[1:]))
+if __name__=='__main__':main(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve(),sys.argv[3])
