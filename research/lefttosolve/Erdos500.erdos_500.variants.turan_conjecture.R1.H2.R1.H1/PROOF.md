@@ -2,7 +2,7 @@
 
 This is the registered H1 of the Erdős 500 reduction, attributed there to Razborov. It formalizes the induced-restricted theorem from [On 3-hypergraphs with forbidden 4-vertex configurations](https://doi.org/10.1137/090747476). The unrestricted tetrahedron conjecture is a separate problem.
 
-Let H be the complementary triple system on n vertices. Every four-set now has one, two, or four edges. If p is the probability that three independent uniform vertices form an edge of H, the proposed finite bound, for n ≥ 6, is
+Let H be the complementary triple system on n vertices. Every four-set now has one, two, or four edges. If p is the probability that three independent uniform vertices form an edge of H, the formal proof gives the finite bound, for n ≥ 6, is
 
 ```
 4/9 ≤ p + 1239/(4n).
@@ -17,6 +17,6 @@ Let H be the complementary triple system on n vertices. Every four-set now has o
 
 The recorded rational replay recovers all 34 final slacks. Table 3 of the published version prints −103/14404 for the first matrix term in row H12. Exact counting gives −103/1440, consistent with the author's preprint and the published final slack 203/4320. The flags F₁, F₂ and F₃ in the first coordinate group all belong to the first four-root type as in Figure 3. The differing superscripts printed in the formula on page 953 are inconsistent with that figure. The Lean score is defined from the flags and matrices directly.
 
-A source milestone does not constitute a full kernel receipt. The per-module and stock-check receipts record the exact revision and declarations accepted by each run.
+Lean 4.33.1 checked the 21 modules at revision `d4cf812f92dcccba8d61b03b59fe400c90d43d14` and verified all 135 named declarations. The job first checked the dependency chain and then rebuilt it with an empty module-object directory. Both passes verified the final theorem. The standalone source has 95,473 bytes and SHA-256 `1e4df08984c7e75ff40aeaa60b8b7ee48a9a5f32ea4c212cf24ce4ff8ccd00cf`. [Kernel and axiom receipt](receipts/full-kernel-certificate.json) · [Single-file source binding](receipts/standalone-source-binding.json)
 
 For a check of the finite error, partition 3t vertices into three equal classes. Take G to consist of rainbow triples and triples with two vertices in one class and the third in its cyclic successor. The four-set edge counts in the complement are 1, 2 and 4. With n = 3t its ordered edge probability is exactly 4/9 − 2/n + 2/n². The exact six-slot replay groups tuples by their equality pattern and vertex classes. At n = 6, 9, 30, 300 and 3000 it gives zero total score on injections, verifies nonnegative expected correction and recovers the conditional degree identity. The program and its integer counts are in certificates/balanced_host.py and certificates/balanced_host_receipt.json.
