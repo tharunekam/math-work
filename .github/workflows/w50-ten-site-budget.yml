@@ -1,0 +1,53 @@
+name: Verify completeness of the ten-site deletion budget
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-ten-site-budget.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCatalogue.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/NineLookup.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/TenDeletionBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/TenDeletionSoundness.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-ten-site-budget
+  cancel-in-progress: true
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    steps:
+      - name: Read certificates and the toolchain installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check the nine-site index and every ten-site deletion budget
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+          export LEAN_PATH="$PWD"
+          lean --version
+          git rev-parse HEAD
+          check_one() {
+            local module="$1"
+            sha256sum "$module.lean"
+            echo "+ lean -o $module.olean $module.lean"
+            lean -o "$module.olean" "$module.lean" > "$module.log" 2>&1 || { cat "$module.log"; return 1; }
+            cat "$module.log"
+            python ../checks/audit_lean_log.py "$module.lean" "$module.log" || return 1
+          }
+          for module in CoverageCatalogue NineLookup TenDeletionBudget TenDeletionSoundness; do
+            check_one "$module"
+          done
+          grep -F "Erdos132.TenDeletionBudget.no_extension" TenDeletionSoundness.log
