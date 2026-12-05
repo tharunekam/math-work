@@ -2,8 +2,8 @@
 // Usage: node order10_row_families.cjs ROW_SIZE GROUND ORDER > families.txt
 "use strict";
 const [size, ground, order] = process.argv.slice(2).map(Number);
-if (!(size >= 2 && size <= 4 && ground >= size && ground <= 14 && order >= 2 && order <= 12)) {
-    throw Error("Expected row size 2–4, at most 14 vertices and order 2–12");
+if (!(size >= 2 && size <= 4 && ground >= size && ground <= 14 && order >= 2 && order <= 15)) {
+    throw Error("Expected row size 2–4, at most 14 vertices and order 2–15");
 }
 function bits(mask) {
     const indices = [];
@@ -48,22 +48,32 @@ function canonical(rows) {
         signatures[a] < signatures[b] ? -1 : signatures[a] > signatures[b] ? 1 : a-b);
     const groups = [];
     const rowSet = new Set(rows);
-    function symmetricClass(i, j) {
-        if (j-i < 4) return false;
-        for (let l = i+1; l < j; ++l) {
-            const a = 1 << ord[i], b = 1 << ord[l];
-            for (const row of rows) {
-                if (!!(a & row) !== !!(b & row) && !rowSet.has(row ^ a ^ b)) return false;
-            }
-        }
-        return true;
+    function interchangeable(u, v) {
+        const a = 1 << u, b = 1 << v;
+        return rows.every(row => !!(a & row) === !!(b & row) || rowSet.has(row ^ a ^ b));
     }
-    for (let i=0; i<n;) {
-        let j=i+1;
-        while (j<n && signatures[ord[i]]===signatures[ord[j]]) ++j;
-        // Permutations in a full symmetric automorphism group give identical codes.
-        if (j-i>1 && !symmetricClass(i,j)) groups.push([i,j]);
-        i=j;
+    function refresh(g) {
+        const used = g.bags.map(() => 0);
+        for (let i = 0; i < g.arrangement.length; ++i) {
+            const bag = g.arrangement[i];
+            ord[g.start + i] = g.bags[bag][used[bag]++];
+        }
+    }
+    for (let i = 0; i < n;) {
+        let j = i + 1;
+        while (j < n && signatures[ord[i]] === signatures[ord[j]]) ++j;
+        if (j - i > 1) {
+            const bags = [];
+            for (const vertex of ord.slice(i,j)) {
+                const bag = bags.find(block => interchangeable(block[0], vertex));
+                if (bag) bag.push(vertex); else bags.push([vertex]);
+            }
+            const arrangement = bags.flatMap((bag,k) => bag.map(() => k));
+            const g = {start:i, bags, arrangement};
+            refresh(g);
+            if (bags.length > 1) groups.push(g);
+        }
+        i = j;
     }
     let best;
     do {
@@ -76,7 +86,11 @@ function canonical(rows) {
         }).sort((a,b) => a-b);
         const encoding = String.fromCharCode(...image.map(x => 512+x));
         if (best === undefined || encoding < best) best = encoding;
-    } while (groups.some(([i,j]) => nextPermutation(ord,i,j)));
+    } while (groups.some(g => {
+        const grew = nextPermutation(g.arrangement, 0, g.arrangement.length);
+        refresh(g);
+        return grew;
+    }));
     return best;
 }
 function candidates(rows, last) {
