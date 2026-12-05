@@ -79,9 +79,37 @@ theorem coverage_certificate : ∀ (h a b : Fin 16),
   intro h
   fin_cases h <;> decide +kernel
 
+
+/-- At unit deletion cost, the residual budget dominates the nonmatching
+conflict count. In a neutral repair relative to a maximum matching the
+budget is zero; relative to a smaller matching it is the size deficit. -/
+theorem neutral_partition_budget {M U V : Type*}
+    (m : Finset M) (u : Finset U) (v : Finset V)
+    (a b : M → Bool) (c : U → Bool) (d : V → Bool)
+    (other gap : ℤ)
+    (h : (m.sum (fun x => 1 - bval (a x) - bval (!(b x)) +
+      1 * bval (a x && !(b x)))) +
+      (u.sum (fun x => 1 - bval (c x))) +
+      (v.sum (fun x => 1 - bval (!(d x)))) + other = gap) :
+    other ≤ gap := by
+  have he := partition_cost m u v a b c d 1 other
+  rw [h] at he
+  simp only [sub_self, zero_mul, add_zero] at he
+  have hb (z : Bool) : 0 ≤ bval z := by
+    cases z <;> decide
+  have hm : 0 ≤ m.sum (fun x => bval (!(a x) && b x)) :=
+    Finset.sum_nonneg (fun x _ => hb _)
+  have hu : 0 ≤ u.sum (fun x => bval (!(c x))) :=
+    Finset.sum_nonneg (fun x _ => hb _)
+  have hv : 0 ≤ v.sum (fun x => bval (d x)) :=
+    Finset.sum_nonneg (fun x _ => hb _)
+  omega
+
 end MathFleet.W58.WeightedRepair
 
 #print axioms MathFleet.W58.WeightedRepair.matched_cost
 #print axioms MathFleet.W58.WeightedRepair.partition_cost
 #print axioms MathFleet.W58.WeightedRepair.discount_certificate
 #print axioms MathFleet.W58.WeightedRepair.coverage_certificate
+
+#print axioms MathFleet.W58.WeightedRepair.neutral_partition_budget
