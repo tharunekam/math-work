@@ -95,6 +95,7 @@ theorem boundary_ratio (n : ℕ) : 7*(fib (2*n+12) + fib (n+7)^2) < 6*(fib (2*n+
   have h8 : fib (n+8) = fib (n+6) + fib (n+7) := fib_add_two (n := n+6)
   obtain ⟨x,hx⟩ := Nat.exists_eq_add_of_le (fib_pos.mpr (by omega) : 0 < fib (n+1))
   obtain ⟨y,hy⟩ := Nat.exists_eq_add_of_le (fib_pos.mpr (by omega) : 0 < fib (n+2))
+  change 7*(fib (2*n+12) + fib (n+7)^2) + 1 ≤ 6*(fib (2*n+14) + 1)
   apply Nat.le.intro (k := 8*x^2+32*x*y+31*y^2+48*x+94*y+76)
   simp only [doubled12,doubled14,h8,h7,h6,h5,h4,h3,hx,hy]
   ring
