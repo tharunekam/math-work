@@ -53,7 +53,7 @@ theorem thin (todo : List Nat) (r : Nat → Bool) (hits : Hits r) :
       have through : Subcolor (erase r i) r := by
         intro j yes
         by_cases eqn : j=i
-        · simp only [erase,if_pos eqn] at yes
+        · have clash : false=true := by simpa only [erase,if_pos eqn] using yes
           contradiction
         · simpa only [erase,if_neg eqn] using yes
       refine ⟨s,fun j h => through j (below j h),keep,?_,?_⟩
