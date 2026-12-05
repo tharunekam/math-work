@@ -57,7 +57,8 @@ theorem group_exact {ι : Type u} {α : Type v} {γ : Type w}
         ⟨(ih i a).mpr ⟨h.1, h.2.1⟩,
           fun j different => (h.2.2 j different).elim fun g hg =>
             (rounds_subset C (imageDomain shape D) k j g hg.1).elim fun b hb =>
-              Exists.intro b ⟨(ih j b).mpr ⟨hb.1, hb.2.symm ▸ hg.1⟩, hb.2.symm ▸ hg.2⟩⟩)) n
+              Exists.intro b ⟨(ih j b).mpr ⟨hb.1, hb.2.symm ▸ hg.1⟩,
+                Eq.mpr (congrArg (fun value => C i (shape i a) j value) hb.2) hg.2⟩⟩)) n
 
 /-- An empty geometry domain at one compulsory support excludes every
 simultaneous signed choice compatible on all pairs of supports. -/
