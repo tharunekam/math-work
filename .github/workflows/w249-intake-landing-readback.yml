@@ -8,7 +8,7 @@ permissions:
   actions: write
 jobs:
   readback:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
     steps:
       - name: Retire the earlier waiting instance after this runner starts
@@ -16,10 +16,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          state=$(gh api repos/${{ github.repository }}/actions/runs/47568141974 --jq '.status')
-          if [ "$state" = queued ]; then
-            gh api --method POST repos/${{ github.repository }}/actions/runs/47568141974/cancel >/dev/null || true
-          fi
+          for previous in 47568141974 47571677515; do
+            state=$(gh api repos/${{ github.repository }}/actions/runs/$previous --jq '.status')
+            if [ "$state" = queued ]; then
+              gh api --method POST repos/${{ github.repository }}/actions/runs/$previous/cancel >/dev/null || true
+            fi
+          done
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 4471e73bcf5c4454e49475b4a6a491b02d50f7ac
