@@ -4,8 +4,8 @@ on:
     branches: [research/math-fleet/w59]
     paths:
       - .github/workflows/w59-six-integer-duals.yml
-      - undefined/search/derive_six_duals.py
-      - undefined/search/check_six_duals.py
+      - research/math-fleet/workers/w59/runs/20261205-erdos66/search/derive_six_duals.py
+      - research/math-fleet/workers/w59/runs/20261205-erdos66/search/check_six_duals.py
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      RUN_PATH: undefined
+      RUN_PATH: research/math-fleet/workers/w59/runs/20261205-erdos66
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
     steps:
