@@ -54,7 +54,13 @@ jobs:
           mkdir -p output
           file="$GITHUB_WORKSPACE/output/$SUBROOT.jsonl"
           old="$GITHUB_WORKSPACE/worker/$PACKET/numerical/hosted-evidence/$SUBROOT.jsonl"
-          if test -f "$old"; then cp "$old" "$file"; else touch "$file"; fi
+          if test -f "$old.gz"; then
+            gzip -dc "$old.gz" > "$file"
+          elif test -f "$old"; then
+            cp "$old" "$file"
+          else
+            touch "$file"
+          fi
           sha256sum "$file" | cut -d' ' -f1 > output/input.sha256
           cd "source/$PACKET"
           script=numerical/forest.cjs
@@ -92,13 +98,17 @@ jobs:
             git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w114
             git checkout --quiet --detach FETCH_HEAD
             mkdir -p "$dest"
-            if test -f "$dest/$SUBROOT.jsonl"; then
+            if test -f "$dest/$SUBROOT.jsonl.gz"; then
+              gzip -dc "$dest/$SUBROOT.jsonl.gz" | sha256sum | cut -d' ' -f1 | cmp - "$out/input.sha256"
+            elif test -f "$dest/$SUBROOT.jsonl"; then
               sha256sum "$dest/$SUBROOT.jsonl" | cut -d' ' -f1 | cmp - "$out/input.sha256"
             else
               sha256sum /dev/null | cut -d' ' -f1 | cmp - "$out/input.sha256"
             fi
-            cp "$out/$SUBROOT.jsonl" "$out/$SUBROOT.receipt.json" "$dest/"
-            git add -- "$dest/$SUBROOT.jsonl" "$dest/$SUBROOT.receipt.json"
+            gzip -n -6 -c "$out/$SUBROOT.jsonl" > "$dest/$SUBROOT.jsonl.gz"
+            cp "$out/$SUBROOT.receipt.json" "$dest/"
+            if test -f "$dest/$SUBROOT.jsonl"; then git rm -- "$dest/$SUBROOT.jsonl"; fi
+            git add -- "$dest/$SUBROOT.jsonl.gz" "$dest/$SUBROOT.receipt.json"
             count=$(jq -r .verified.verified_records "$out/$SUBROOT.receipt.json")
             git commit -m "W114: replay and checkpoint $count numerical witness rows for subroot $SUBROOT; 1 target sorry"
             if git push origin HEAD:refs/heads/research/math-fleet/w114; then exit 0; fi
