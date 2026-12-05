@@ -168,18 +168,18 @@ def quick(work):
     result["coverage_complete"]=not result["errors"] and not result.get("site",{}).get("errors")
     return result
 
-def graphql(query, **parameters):
+def graphql(query, attempts=5, **parameters):
     args = ["gh", "api", "graphql", "-f", "query="+query]
     for k, v in parameters.items():
         if v is not None:
             args += ["-F", f"{k}={v}"]
-    for attempt in range(5):
+    for attempt in range(attempts):
         result = subprocess.run(args, capture_output=True, text=True)
         if result.returncode == 0:
             body = json.loads(result.stdout)
             if not body.get("errors"):
                 return body["data"]
-        if attempt < 4:
+        if attempt + 1 < attempts:
             time.sleep(2 ** attempt * 3)
     raise ValueError("GitHub GraphQL coverage error: " + (result.stdout + result.stderr)[-750:])
 
@@ -197,6 +197,7 @@ def sweep(work):
     }"""
     after, checked, first_count = None, 0, None
     inventory, hits, seen = [], [], set()
+    unreadable = []
     digest = hashlib.sha256()
     checkpoint = work / "sweep-checkpoint.json"
     result = {"began_utc":now(), "target":TARGET, "coverage_complete":False}
@@ -204,7 +205,9 @@ def sweep(work):
 
     def save():
         result.update({"distinct_all_author_open_prs":checked, "exact_file_hits":hits,
-                       "inventory_sha256":digest.hexdigest(), "after":after})
+                       "inventory_sha256":digest.hexdigest(), "after":after,
+                       "unreadable_heads":unreadable,
+                       "immutable_pr_head_inventory":inventory})
         checkpoint.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
 
     def wait_for_limit(data):
@@ -215,6 +218,70 @@ def sweep(work):
         print("Waiting for the native GraphQL quota to reset", flush=True)
         while time.time() < reset + 2:
             time.sleep(min(50, reset + 2 - time.time()))
+
+    def record(pr, commit, blob):
+        nonlocal checked
+        revision = pr["headRefOid"]
+        if (commit.get("oid") or commit.get("sha")) != revision:
+            raise ValueError("wrong immutable PR head")
+        file_blob = (blob.get("oid") or blob.get("sha")) if blob else None
+        entry = [pr["number"], revision, file_blob]
+        inventory.append(entry)
+        digest.update((json.dumps(entry)+"\n").encode())
+        if file_blob:
+            hits.append({"pr":pr["number"],"head":revision,"blob":file_blob,
+                         "author":(pr["author"] or {}).get("login"),"created":pr["createdAt"]})
+        checked += 1
+        seen.add(pr["number"])
+
+    def read_origin(pr):
+        fork = pr["headRepository"]
+        if not fork:
+            raise ValueError("unavailable immutable head for PR "+str(pr["number"]))
+        repo = fork["nameWithOwner"]
+        revision = pr["headRefOid"]
+        commit = repository(repo, "git/commits/"+revision)
+        blob = source(repo, revision, TARGET)
+        record(pr, commit, blob)
+
+    def inspect(prs):
+        clauses = []
+        for index, pr in enumerate(prs):
+            revision = pr["headRefOid"]
+            clauses.extend([f'c{index}:object(expression:"{revision}"){{oid}}',
+                            f'f{index}:object(expression:"{revision}:{TARGET}"){{oid}}'])
+        try:
+            bodies = graphql('query{repository(owner:"lefttosolve2",name:"open-math-agents"){' +
+                             " ".join(clauses) + '} rateLimit{remaining resetAt}}', attempts=1)
+            objects = bodies["repository"]
+        except (ValueError, KeyError, TypeError) as err:
+            if len(prs) > 1:
+                size = max(1, len(prs)//4)
+                print(f"Splitting failed {2*len(prs)}-alias immutable-head query",flush=True)
+                for offset in range(0, len(prs), size):
+                    inspect(prs[offset:offset+size])
+            else:
+                try:
+                    read_origin(prs[0])
+                except Exception as origin_error:
+                    unreadable.append({"pr":prs[0]["number"], "head":prs[0]["headRefOid"],
+                                       "graphql_error":str(err),"origin_error":str(origin_error)})
+                    seen.add(prs[0]["number"])
+                save()
+            return
+        for index, pr in enumerate(prs):
+            try:
+                commit = objects["c"+str(index)]
+                blob = objects["f"+str(index)]
+                if commit:
+                    record(pr, commit, blob)
+                else:
+                    read_origin(pr)
+            except Exception as err:
+                unreadable.append({"pr":pr["number"],"head":pr["headRefOid"],"error":str(err)})
+                seen.add(pr["number"])
+            save()
+        wait_for_limit(bodies)
 
     try:
         while True:
@@ -231,45 +298,14 @@ def sweep(work):
                 result["reported_open_prs_at_start"] = first_count
             wait_for_limit(data)
             prs = [p for p in conn["nodes"] if p["number"] not in seen]
-            clauses = []
-            for index, pr in enumerate(prs):
-                # Check the actual commit object too. A missing fork commit must
-                # never be mistaken for an absent target file.
-                revision = pr["headRefOid"]
-                clauses.extend([f'c{index}:object(expression:"{revision}"){{oid}}',
-                                f'f{index}:object(expression:"{revision}:{TARGET}"){{oid}}'])
-            bodies = graphql('query{repository(owner:"lefttosolve2",name:"open-math-agents"){' +
-                             " ".join(clauses) + '} rateLimit{remaining resetAt}}')
-            objects = bodies["repository"]
-            for index, pr in enumerate(prs):
-                revision = pr["headRefOid"]
-                commit = objects["c"+str(index)]
-                blob = objects["f"+str(index)]
-                if not commit:
-                    fork = pr["headRepository"]
-                    if not fork:
-                        raise ValueError("unavailable immutable head for PR "+str(pr["number"]))
-                    commit = repository(fork["nameWithOwner"], "git/commits/"+revision)
-                    blob = source(fork["nameWithOwner"], revision, TARGET)
-                if (commit.get("oid") or commit.get("sha")) != revision:
-                    raise ValueError("wrong immutable PR head")
-                file_blob = (blob.get("oid") or blob.get("sha")) if blob else None
-                entry = [pr["number"],revision,file_blob]
-                inventory.append(entry)
-                digest.update((json.dumps(entry)+"\n").encode())
-                if file_blob:
-                    hits.append({"pr":pr["number"],"head":revision,"blob":file_blob,
-                                 "author":(pr["author"] or {}).get("login"),"created":pr["createdAt"]})
-                checked += 1
-                seen.add(pr["number"])
-            wait_for_limit(bodies)
+            inspect(prs)
             save()
             if checked % 1000 == 0:
                 print(f"Inspected the exact target object in {checked} all-author PR heads",flush=True)
             if not conn["pageInfo"]["hasNextPage"]:
                 break
             after = conn["pageInfo"]["endCursor"]
-        result.update({"coverage_complete":True, "finished_utc":now(),
+        result.update({"coverage_complete":not unreadable, "finished_utc":now(),
                        "refreshed_official_ledger":queue(), "canonical_final":main_state()})
     except Exception as err:
         result["error"] = str(err)
