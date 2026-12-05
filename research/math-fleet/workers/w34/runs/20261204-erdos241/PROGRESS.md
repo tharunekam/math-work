@@ -273,3 +273,9 @@ The checker accepted the exact proper-residual interval bound, both endpoint sel
 ## Signed holes and five-label transport, 2026-12-05T00:17:21Z
 
 `RESEARCH_ORDER_FOUR_SIGNED_HOLES.md` gives the written proof that odd-cardinality sets have a signed hole under its stated finite-group hypotheses. The original six-label enumeration and its receipt cover the seven abelian groups of order 96. The five-label transport replay checks 202,202 shifts across 6,414 finite B3 sets. These files record written mathematics and finite computations. The Lean development run for source `f1e9cbd535e247c7c5407dab98f4384fddbd0dc6` is tracked separately.
+
+## Development checker results at 2026-12-05T00:18:53Z
+
+[Run 47451933150](https://github.com/tharunekam/math-work/actions/runs/47451933150) accepted 445 of 488 declarations in 68 of 78 modules. Direct compiler errors occurred in W34FourTwoCount, W34FourTwoDegree, W34BalancedDebit, W34ModularCubeRate, W34FourTwoPerm. The compiler reported style warnings in W34PairAverages. The original 447 files, receipt and provenance are archived in `checks/run-47451933150`. Written analysis and replay files added in this checkpoint are `RESEARCH_PERFECT_B3_CLASSIFICATION.md`. The root asymptotic theorem remains in progress with one explicit placeholder in the excluded skeleton.
+
+`RESEARCH_PERFECT_B3_CLASSIFICATION.md` gives a written proof that every finite B3 set of at least four labels in a finite abelian group leaves a point outside its signed sumset. The Lean archive here verifies the declarations itemized in its receipt. The general classification and the interval asymptotic have distinct statements.

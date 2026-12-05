@@ -1,0 +1,40 @@
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34BalancedDebit.lean:12:50: error: unexpected token ')'; expected term
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34BalancedDebit.lean:39:15: error: unexpected token ':='; expected term
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34BalancedDebit.lean:39:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Matroid ?m.145) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Matroid ?m.145
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34BalancedDebit.lean:32:42: error: unsolved goals
+case hm
+A : Finset ℕ
+hB3 : IsB3 A
+t : ℤ
+L U : ℝ
+hLU : L < U
+hpos : ∀ x ∈ A, L ≤ ↑x ∧ ↑x ≤ U
+m : ℝ := ↑A.card
+H : ℝ := U - L
+T : ℝ := |↑t|
+P : Finset (ℕ × ℕ) := A ×ˢ A
+hH : 0 < H
+hT : 0 ≤ T
+⊢ sorry ≤m sorry
+
+A : Finset ℕ
+hB3 : IsB3 A
+t : ℤ
+L U : ℝ
+hLU : L < U
+hpos : ∀ x ∈ A, L ≤ ↑x ∧ ↑x ≤ U
+m : ℝ := ↑A.card
+H : ℝ := U - L
+T : ℝ := |↑t|
+P : Finset (ℕ × ℕ) := A ×ˢ A
+hH : 0 < H
+hT : 0 ≤ T
+hm : sorry ≤m sorry
+⊢ 2 * ↑A.card * total A t + (3 * (U - L) + |↑t|) * (36 * ↑(properBlocks A t).card) ≤
+    2 * ↑A.card ^ 3 * (3 * (U - L) + |↑t|)

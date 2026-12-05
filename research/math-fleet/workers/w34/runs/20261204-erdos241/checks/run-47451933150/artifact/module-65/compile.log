@@ -1,0 +1,76 @@
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34FourTwoDegree.lean:33:13: error: unsolved goals
+A : Finset ℕ
+t : ℤ
+i : ℕ
+⊢ ↑{B ∈ blocks A t | i ∈ B.1 ∪ B.2}.card = ↑(degree A t i)
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34FourTwoDegree.lean:50:62: warning: This simp argument is unused:
+  and_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mem_through, Finset.singleton_subset_iff, and_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34FourTwoDegree.lean:79:18: error: linarith failed to find a contradiction
+case left
+A : Finset ℕ
+hB3 : IsB3 A
+t : ℤ
+i j : ℕ
+hi : i ∈ A
+hj : j ∈ A
+hne : i ≠ j
+hpp : 2 * (through A t {i, j} ∅).card ≤ A.card - 2
+hnn : 4 * (through A t ∅ {i, j}).card ≤ A.card - 2
+hpn : 3 * (through A t {i} {j}).card ≤ A.card - 2
+hnp : 3 * (through A t {j} {i}).card ≤ A.card - 2
+h1 : 4 * ((through A t {i, j} ∅).card + (through A t ∅ {i, j}).card) ≤ 3 * (A.card - 2)
+h2 : 4 * ((through A t {i} {j}).card + (through A t {j} {i}).card) ≤ 3 * (A.card - 2)
+hk : 2 ≤ A.card
+h1R : 4 * (↑(through A t {i, j} ∅).card + ↑(through A t ∅ {i, j}).card) ≤ 3 * (↑A.card - ↑2)
+h2R : 4 * (↑(through A t {i} {j}).card + ↑(through A t {j} {i}).card) ≤ 3 * (↑A.card - ↑2)
+hp0 : 0 ≤ ↑(through A t {i, j} ∅).card
+hn0 : 0 ≤ ↑(through A t ∅ {i, j}).card
+hpn0 : 0 ≤ ↑(through A t {i} {j}).card
+hnp0 : 0 ≤ ↑(through A t {j} {i}).card
+a✝ :
+  ↑(through A t {i, j} ∅).card + ↑(through A t ∅ {i, j}).card - ↑(through A t {i} {j}).card -
+      ↑(through A t {j} {i}).card <
+    -(3 * (↑A.card - 2) / 4)
+⊢ False
+failed
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34FourTwoDegree.lean:79:18: error: linarith failed to find a contradiction
+case right
+A : Finset ℕ
+hB3 : IsB3 A
+t : ℤ
+i j : ℕ
+hi : i ∈ A
+hj : j ∈ A
+hne : i ≠ j
+hpp : 2 * (through A t {i, j} ∅).card ≤ A.card - 2
+hnn : 4 * (through A t ∅ {i, j}).card ≤ A.card - 2
+hpn : 3 * (through A t {i} {j}).card ≤ A.card - 2
+hnp : 3 * (through A t {j} {i}).card ≤ A.card - 2
+h1 : 4 * ((through A t {i, j} ∅).card + (through A t ∅ {i, j}).card) ≤ 3 * (A.card - 2)
+h2 : 4 * ((through A t {i} {j}).card + (through A t {j} {i}).card) ≤ 3 * (A.card - 2)
+hk : 2 ≤ A.card
+h1R : 4 * (↑(through A t {i, j} ∅).card + ↑(through A t ∅ {i, j}).card) ≤ 3 * (↑A.card - ↑2)
+h2R : 4 * (↑(through A t {i} {j}).card + ↑(through A t {j} {i}).card) ≤ 3 * (↑A.card - ↑2)
+hp0 : 0 ≤ ↑(through A t {i, j} ∅).card
+hn0 : 0 ≤ ↑(through A t ∅ {i, j}).card
+hpn0 : 0 ≤ ↑(through A t {i} {j}).card
+hnp0 : 0 ≤ ↑(through A t {j} {i}).card
+a✝ :
+  3 * (↑A.card - 2) / 4 <
+    ↑(through A t {i, j} ∅).card + ↑(through A t ∅ {i, j}).card - ↑(through A t {i} {j}).card -
+      ↑(through A t {j} {i}).card
+⊢ False
+failed
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34FourTwoDegree.lean:113:68: error: Application type mismatch: The argument
+  Nat.cast_nonneg ?m.337
+has type
+  0 ≤ ↑?m.337
+but is expected to have type
+  0 ≤ x i
+in the application
+  abs_of_nonneg (Nat.cast_nonneg ?m.337)

@@ -1,0 +1,19 @@
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34FourTwoPerm.lean:68:17: error: Application type mismatch: The argument
+  fun i => ↑(pos p i)
+has type
+  Fin 4 → ℤ
+but is expected to have type
+  Finset (Fin 4)
+in the application
+  Equiv.Perm.sum_comp π fun i => ↑(pos p i)
+/home/runner/work/_temp/w34-lean-ahyhfygs/W34FourTwoPerm.lean:62:40: error: unsolved goals
+A : Finset ℕ
+t : ℤ
+p : Six
+hp : p ∈ fourTwoFiber A t
+π : Equiv.Perm (Fin 4)
+τ : Equiv.Perm (Fin 2)
+ha : ∀ (i : Fin 4), pos p i ∈ A
+hb : ∀ (j : Fin 2), neg p j ∈ A
+hs : ∑ i, ↑(pos p i) - ∑ j, ↑(neg p j) = t
+⊢ ∑ x, ↑(pos p (π x)) - ∑ x, ↑(neg p (τ x)) = t
