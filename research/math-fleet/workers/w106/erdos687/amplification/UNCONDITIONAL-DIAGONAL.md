@@ -57,6 +57,17 @@ $
 $
 The [finite rational-weight argument](DIAGONAL-CONCENTRATION.md) also gives this estimate with weight parameter $1/2$. Corollary 6.2 in the published paper conditions through the smaller cutoff $w$. [Banks, Ford and Tao, §2.3 and Corollary 6.2](https://doi.org/10.1007/s00222-023-01199-0)
 
+
+### A stronger conditional estimate from the intermediate BFT lemmas
+
+Set $y=X-1$, $w_1=(y/\log y)^{1/2}$, $z=w_1(\log y)^\alpha$ with fixed $0<\alpha<1/2$, and $D_y=(W_y\log y)^{1/2}$. For every fixed $K>0$, uniformly over every prescribed residue assignment through $z$, the conditional probability of complete coverage through $X$ is at most $\exp(-KD_y)$ for all sufficiently large $X$. The following argument combines BFT's Lemmas 5.1 and 5.2 with the finite row bound above.
+
+1. **Cutoffs and deterministic survivors.** Fix $A>K$, take $x_0=\exp(AD_y)$ and $\ell=\log_3 x_0$. This satisfies (5.2) with fixed constants depending on $A$. Equation (1.12) gives $(2+o(1))w_1\sqrt{\log_2 y}\le D_y\le(1+o(1))\sqrt y$. BFT's cutoffs are $w_2=AD_y\ell$ and $w_3=AD_y(\log_2x_0)^2$. Here $\log_2x_0\sim(\log y)/2$ and $\ell=\log_2 y+O(1)$, so $w_3/z\to\infty$ and $w_3=o(y)$. Write $S_v$ for the surviving set at cutoff $v$, and $Q=|S_{w_1}|\ge W_y$. The row loss bound just proved gives $|S_z|\ge(1-2\alpha+o(1))Q$ for every prescribed assignment.
+2. **Loss up to the comparison cutoff.** Lemma 5.1 gives $|S_{w_2}|\ge Q/2\ge W_y/2$ for every completion. Lemma 5.2 bounds the probability of losing at least $|S_{w_2}|/\ell$ between $w_2$ and $w_3$ by $O_A(x_0^{-100})$. For $z\le w_2$, average this bound over completions through $w_2$. For $w_2<z$, let $B=S_{w_2}$ and $T=S_z\subset B$ be the actual fixed sets. Couple the actual random residues for $z<p\le w_3$ with new independent comparison residues for $w_2<p\le z$. Each member of $T$ hit by the actual late rows is a member of $B$ hit by the comparison experiment because the two experiments use identical residues above $z$. Its loss is therefore bounded by the comparison loss, to which Lemma 5.2 applies. In both cases, outside an event of probability $O_A(x_0^{-100})$, one has $|S_{w_3}|\ge (1-2\alpha)Q/4$ for large $y$.
+3. **Remaining independent rows.** For a good profile at $w_3$, the progression bound in §2.3 gives a common cap $L\ll y/(w_3\log y)$ for all remaining rows. Their reciprocal sum tends to $\log 2$. The fixed rational weight $\lambda=1/2$ therefore gives a conditional complete-coverage probability of at most $\exp[-c_\alpha W_y w_3\log y/y]$. By (1.12), this exponent in absolute value is at least a positive constant times $AD_y(\log y)\log_2 y$. Adding the exceptional probability $O_A(\exp(-100AD_y))$ gives the assertion for each fixed $K$.
+
+The prescribed rows extend beyond the early cutoff in Corollary 6.2. The comparison uses Lemma 5.2 before imposing any of the additional prescribed rows in its own experiment. [BFT, Lemmas 5.1 and 5.2](https://ford126.web.illinois.edu/wwwpapers/gaps-model.pdf#page=25)
+
 ## A lower bound on the same probability
 
 Write $\log_j$ for the $j$th iterated natural logarithm. There exists an absolute $C>0$ such that for all sufficiently large $X$
