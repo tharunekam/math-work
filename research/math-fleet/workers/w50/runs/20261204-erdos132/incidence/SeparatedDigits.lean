@@ -11,11 +11,11 @@ deeper lengths are smaller, then each occupied level contributes a rare
 length. The separating alphabet can include arbitrary planar figures. -/
 theorem card_le_alphabet_pow_rare {τ κ ι : Type*} [LinearOrder τ]
     [Fintype κ] [Nonempty κ] (A : Finset Plane) (level : ℝ → τ)
-    (prefix : τ → Plane → ι) (digit : τ → Plane → κ)
+    (parentClass : τ → Plane → ι) (digit : τ → Plane → κ)
     (separate : ∀ x ∈ A, ∀ y ∈ A, x≠y →
       digit (level (dist x y)) x ≠ digit (level (dist x y)) y)
     (nested : ∀ x ∈ A, ∀ y ∈ A, x≠y → ∀ t,
-      prefix t x=prefix t y ↔ t≤level (dist x y))
+      parentClass t x=parentClass t y ↔ t≤level (dist x y))
     (scale : ∀ d ∈ A.offDiag.image (fun e => dist e.1 e.2),
       ∀ e ∈ A.offDiag.image (fun q => dist q.1 q.2), level d<level e → e≤d) :
     A.card ≤ (Fintype.card κ)^(rareDistances A).card := by
@@ -48,7 +48,7 @@ theorem card_le_alphabet_pow_rare {τ κ ι : Type*} [LinearOrder τ]
       rw [←he]
       exact dist_pos.mpr (mem_offDiag.mp off).2.2
     have upper (x : Plane) (hx : x ∈ A) (y : Plane) (hy : y ∈ A)
-        (same : prefix t x=prefix t y) : dist x y≤d := by
+        (same : parentClass t x=parentClass t y) : dist x y≤d := by
       by_cases ne : x=y
       · simpa only [ne,dist_self] using pos.le
       have realized : dist x y ∈ D := mem_image.mpr ⟨(x,y),mem_offDiag.mpr ⟨hx,hy,ne⟩,rfl⟩
@@ -56,11 +56,11 @@ theorem card_le_alphabet_pow_rare {τ κ ι : Type*} [LinearOrder τ]
       · exact le_max' S _ (mem_filter.mpr ⟨realized,sameLevel.symm⟩)
       · exact scale d hd _ realized (by rwa [eq])
     have inside (x : Plane) (hx : x ∈ A) (y : Plane) (hy : y ∈ A)
-        (he : dist x y=d) : prefix t x=prefix t y := by
+        (he : dist x y=d) : parentClass t x=parentClass t y := by
       have ne : x≠y := dist_pos.mp (by rwa [he])
       apply (nested x hx y hy ne t).mpr
       rw [he,eq]
-    have bound := class_diameter_bound A (prefix t) d pos upper inside
+    have bound := class_diameter_bound A (parentClass t) d pos upper inside
     exact mem_image.mpr ⟨d,mem_filter.mpr ⟨hd,realized_pos hd,bound⟩,eq⟩
   exact cube.trans (Nat.pow_le_pow_right Fintype.card_pos ((card_le_card sub).trans card_image_le))
 
