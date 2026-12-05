@@ -1,0 +1,25 @@
+# Checkpoint 26 — recover exact H1 and repair the V2 bridge
+
+The previous run `w35-20261204t1849z` had expired at 2026-12-05T00:23:41Z. The actual worker head was ff0eea774221bb24029d4d10696b9792c750980a (checkpoint 25). The official unmodified operations planner acquired generation 2 by guarded non-force Git push, read back exact registry blob ffe643eaf0b34e2e97bb9a151584d775aaabab0c at [3e41b07d542d484b744f8ed5f4a13735e06f02f3](https://github.com/tharunekam/math-work/commit/3e41b07d542d484b744f8ed5f4a13735e06f02f3), and the connector independently reread the live owner. The old read-only proposal was stale and was not applied. [Official planner and CAS run](https://github.com/tharunekam/math-work/actions/runs/47457577735). No legacy exact-target owner or publication intent was present. Root owner w36 remains untouched.
+
+## Reconciled evidence
+
+- [Checkpoint 25](https://github.com/tharunekam/math-work/blob/ff0eea774221bb24029d4d10696b9792c750980a/research/math-fleet/workers/w35/runs/w35-20261204t1849z/research/CHECKPOINT-25.md): V2 whole-file official checker rejected the candidate. The authenticated [official job](https://github.com/tharunekam/math-work/actions/runs/47440559061) gave real diagnostics at lines 2137 (cast), 2173 (positivity), 2206 (matroid-minor notation parse), 2831 (documentation attached to set_option); final report included sorryAx because elaboration failed.
+- [Unconditional compact gap run 47439836400](https://github.com/tharunekam/math-work/actions/runs/47439836400) failed: unexpected set_option after doc comments at lines 191 and 205, then OWNED_PRIVATE_MEMORY_CEILING. No unconditional acceptance is inferred from this run.
+- [Later conditional gap soundness run 47443142438](https://github.com/tharunekam/math-work/actions/runs/47443142438) completed successfully: both GapSoundnessV3 and GapCasesOfCheckedV3 kernel stages passed with standard axioms. The second stage's exact checked-certificate premise is retained; it is not a whole-target receipt. The previous checked concrete Boolean and separately checked scalar/tail/partition components remain reusable. No duplicate diagnostic was launched.
+- Canonical main at a84982c3daab1d48ffd04d9831fe138021feb098 lacked the exact proof; the direct prerequisite blob was still 6cec41e37edeaf20107c836a5a1753887fd4a031. The exact search produced no exact-title PR; five matching broad [batch] PRs (#187327, #188048, #192171, #192197, #192177) were checked for the exact path and did not contain it. This is a bounded reconciliation, not a claim that every upstream PR has been checked; refresh all filings before publication.
+
+## Substantive V4 candidate
+
+Starting from immutable V3 blob 8e7616ddefc709b88607a1eeb10483a407ef5a45, SHA256 46524e8ff418fe5fee56be61d1375f02bd6021d3bc8ddb769aa869cc37149d43, the following three localized changes address the actual official diagnostics:
+1. Cast the natural equality with congrArg into rationals, then push_cast before exact; avoid exact_mod_cast's partial Finset product normalization.
+2. Use Nat.pos_of_ne_zero and a contradiction with Nat.succ_ne_zero for the complementary seed witness, avoiding omega's inability to establish positivity of symbolic powers.
+3. Spell the natural strict inequality `d < m` with spaces to disambiguate the imported matroid notation.
+
+The exact candidate commit is [6c99686d7a49a74360e2b50ee1cfa8b232482acc](https://github.com/tharunekam/math-work/commit/6c99686d7a49a74360e2b50ee1cfa8b232482acc), Git blob 4d48ab43a8bd801a6538ef16d4acac15592d6aa7, 175153 UTF-8 bytes, SHA256 **8586863964d441aa4635db9144b21138699412d1c19b4b53d0545dd3840f4356**. Bound remains 15682. Static source scan has no sorry/admit/native_decide; this is not proof acceptance. Exact V3 SHA256 was independently reproduced before hashing V4. Source readback equals the written text.
+
+## Official verification
+
+The new [official V4 run 47457933526](https://github.com/tharunekam/math-work/actions/runs/47457933526) is in progress against current detached upstream 8aa2cfffa3722ccaa1b61475f69b4acd9c2badd3 and immutable V4 source; it restores the actual canonical prerequisite tree, uses the upstream lint and tools/check.sh without modifications, checks signature identity, final theorem axioms and candidate/tree/runtime identities, and retains raw logs and receipts. Preflight succeeded; [preflight artifact 15906285611](https://github.com/tharunekam/math-work/actions/runs/47457933526/artifacts/15906285611) has GitHub archive SHA256 a46e8affaed82b3904ed28597df4e9ede8d6fe2ddb1271bf7d7a7254764d199a. No final verdict has been observed yet. Do not submit or mark ready until the exact V4 verdict is accepted, final standard axioms are confirmed, a nonauthor reviews the changes and evidence, and latest upstream and all earlier filings are reconciled. If the job is rejected, use its raw diagnostics and preserve the receipt before versioning repairs. Do not rerun while this job is pending.
+
+No PR, no publication marker, no accepted proof, no completion. The immediate next action is reconcile the exact V4 run, not restart the research or factor searches.
