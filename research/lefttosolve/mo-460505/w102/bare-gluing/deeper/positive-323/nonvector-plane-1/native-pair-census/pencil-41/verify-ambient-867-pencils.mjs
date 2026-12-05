@@ -16,8 +16,8 @@ const temp=precomputed||mkdtempSync(join(tmpdir(),'w102-867-'));
 try{
  const command=fileURLToPath(new URL('./verify-ambient-867.mjs',import.meta.url));
  if(!precomputed)execFileSync(process.execPath,['--max-old-space-size=80',command],{env:{...process.env,W102_EXPORT_867:temp},stdio:'inherit'});
- assert.equal(digest(readFileSync(join(temp,'initial.txt'))),'dc53148a53f26b72b18b00a386f1908b4b27458d7278bbc2ece5fd0f8c3984bf');
- assert.equal(digest(readFileSync(join(temp,'cases.txt'))),'91be448161dd0b7a4a23f066531f7f40dcf45c8b1176bf8b0b856c35e25f7ae3');
+ assert.equal(digest(readFileSync(join(temp,'initial.txt'),'utf8').trimEnd()+'\n'),'e2f4099d1c0e78b57c0fb8aeae4b2c2ad3068dbc85fb0fbb9ac17805b22ca61a');
+ assert.equal(digest(readFileSync(join(temp,'cases.txt'),'utf8').trimEnd()+'\n'),'4f5c54746ed888344be918160f6faa522424a84ca84afab1bb1ba3339f69c59e');
  const lines=(f)=>readFileSync(join(temp,f),'utf8').trim().split('\n').map(l=>l.split(' ').map(Number));
  const baseline=new Map(lines('initial.txt'));
  const rows=lines('cases.txt').map(r=>({id:r[0],space:r[1],template:r[2],pairs:Array.from({length:13},(_,j)=>r.slice(3+2*j,5+2*j))}));
