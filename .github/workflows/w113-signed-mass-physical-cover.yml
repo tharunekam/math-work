@@ -1,0 +1,172 @@
+name: W113 official checker for the the C04 and C08 signed-mass cases
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - .github/workflows/w113-signed-mass-physical-cover.yml
+      - research/math-fleet/workers/w113/release/physical/official-request.json
+permissions:
+  contents: read
+concurrency:
+  group: w113-signed-mass-physical-cover
+  cancel-in-progress: false
+jobs:
+  inputs:
+    name: Bind the reproducible sources and verify the signed-cut pilot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 225
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      revision: ${{ steps.bind.outputs.revision }}
+    steps:
+      - id: bind
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import base64, json, os, subprocess, time
+          repo = 'repos/tharunekam/math-work'
+          def get(path):
+              return json.loads(subprocess.check_output(['gh', 'api', repo + path]))
+          waiting = {47500150162: 'f95fd7bdd854b61ebd458e7d1db2c7721f3f3210', 47497688121: 'bbbe0467ba448a04fbd209a8bf9660f0f94d7961'}
+          while waiting:
+              for number in list(waiting):
+                  run = get('/actions/runs/' + str(number))
+                  assert run['head_sha'] == waiting[number]
+                  if run['status'] == 'completed':
+                      assert run['conclusion'] == 'success', (number, run['conclusion'])
+                      del waiting[number]
+              if waiting:
+                  time.sleep(60)
+          revision = get('/git/ref/heads/research/math-fleet/w113')['object']['sha']
+          hashes = {4:'2ffbec3d3192a4b7c1323cdc5d4c6197a75ce71f4c6fce2fe5a61e80573d0518',8:'1894a62592c1fae1bdffe942f0e14b2d95438fec248aa54724e63a968a505818'}
+          for cell, digest in hashes.items():
+              stored = get(f'/contents/research/math-fleet/workers/w113/release/physical/C{cell:02}/manifest.json?ref={revision}')
+              assert json.loads(base64.b64decode(stored['content']))['sha256'] == digest
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('revision='+revision,file=f)
+          print('Verified source commit '+revision)
+          PY
+  check:
+    needs: inputs
+    name: Region ${{ matrix.region }}, official checker lane ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 325
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {region: 4, part: 0, lanes: 8}
+          - {region: 4, part: 1, lanes: 8}
+          - {region: 4, part: 2, lanes: 8}
+          - {region: 4, part: 3, lanes: 8}
+          - {region: 4, part: 4, lanes: 8}
+          - {region: 4, part: 5, lanes: 8}
+          - {region: 4, part: 6, lanes: 8}
+          - {region: 4, part: 7, lanes: 8}
+          - {region: 8, part: 0, lanes: 12}
+          - {region: 8, part: 1, lanes: 12}
+          - {region: 8, part: 2, lanes: 12}
+          - {region: 8, part: 3, lanes: 12}
+          - {region: 8, part: 4, lanes: 12}
+          - {region: 8, part: 5, lanes: 12}
+          - {region: 8, part: 6, lanes: 12}
+          - {region: 8, part: 7, lanes: 12}
+          - {region: 8, part: 8, lanes: 12}
+          - {region: 8, part: 9, lanes: 12}
+          - {region: 8, part: 10, lanes: 12}
+          - {region: 8, part: 11, lanes: 12}
+    env:
+      EVIDENCE_PATH: research/math-fleet/workers/w113/release
+      PART: ${{ matrix.part }}
+      REGION: ${{ matrix.region }}
+      LANES: ${{ matrix.lanes }}
+    steps:
+      - name: Get the frozen sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ needs.inputs.outputs.revision }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/release/physical/
+      - name: Get the unmodified upstream checker and prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 25c248ed94754e6a5aefc04211cdee17c6ff7b8c
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos128.erdos_128.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+      - name: Get the exact Formal Conjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify input and install checked Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 -I "$GITHUB_WORKSPACE/evidence/$EVIDENCE_PATH/physical/tools/prepare_physical_verification.py" "$REGION" "$PART" "$LANES"
+          url='https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst'
+          checksum='890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'
+          curl --fail --location --retry 3 "$url" --output "$RUNNER_TEMP/lean.tar.zst"
+          echo "$checksum  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore official Mathlib artifacts for the pinned revision
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the original checker on each assigned source
+        working-directory: checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          test "$(git rev-parse HEAD)" = 25c248ed94754e6a5aefc04211cdee17c6ff7b8c
+          { git rev-parse HEAD; git -C "$OMA_FC" rev-parse HEAD; lean --version; sha256sum tools/check.sh tools/lint.py; } > ../results/versions.txt
+          failed=0
+          while IFS= read -r target; do
+            test -f "$target"
+            logs="$GITHUB_WORKSPACE/results/$(basename "$target" .lean)"
+            mkdir -p "$logs"
+            sha256sum "$target" > "$logs/source.sha256"
+            printf '%s\n' "bash tools/check.sh $target $logs/verdict.json" > "$logs/command.txt"
+            if python3 -I tools/lint.py "$target" data/catalog.json > "$logs/lint.json"; then
+              rc=0
+              bash tools/check.sh "$target" "$logs/verdict.json" > "$logs/check.stdout" 2> "$logs/check.stderr" || rc=$?
+            else
+              rc=1
+            fi
+            printf '%s\n' "$rc" > "$logs/exit-code.txt"
+            if test "$rc" != 0; then failed=1; fi
+          done < ../results/targets.txt
+          exit "$failed"
+      - name: Retain exact checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-physical-c${{ matrix.region }}-lane${{ matrix.part }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
