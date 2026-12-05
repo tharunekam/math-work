@@ -34,7 +34,16 @@ def hydrate(search):
         (dst/"status.json").write_text(json.dumps(receipt)+"\n")
     # Latest checked archives make reconstruction cheap. A worker checkpoint
     # before the archive exists can independently regenerate the same proofs.
-    archives=sorted((search/"certificates/ears").glob("ears-distance*-part*.tar.gz"))
+    ear_files=search/"certificates/ears"
+    for raw in sorted(ear_files.glob("d*-m*.json.gz")):
+        receipt=verify_archive(raw)
+        name=f"d{receipt['distance']}-m{receipt['ear_mask']}"
+        if raw.name!=name+".json.gz":raise ValueError("mislabeled ear certificate: "+raw.name)
+        dst=search/"ear-census"/name
+        dst.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(raw,dst/"certificate.json.gz")
+        (dst/"status.json").write_text(json.dumps(receipt)+"\n")
+    archives=sorted(ear_files.glob("ears-distance*-part*.tar.gz"))
     if not archives:return
     expected={(d,m) for d in range(2,6) for m in range(2**d) if not m&(m*2)}
     loaded=set()
