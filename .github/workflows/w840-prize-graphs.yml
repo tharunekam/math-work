@@ -1,0 +1,43 @@
+name: Audit physical weak BSD and Hodge prize coverage
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['research/math-fleet/workers/w840/priority/prize-graphs.py']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w840
+          path: worker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w840/priority/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/WeierstrassCurve.Affine.Rat.weakBSD*.lean
+            /reductions/WeierstrassCurve.Affine.Rat.weakBSD*.lean
+            /proofs/wp-hodge-conjecture*.lean
+            /reductions/wp-hodge-conjecture*.lean
+      - name: Verify Git blobs and follow the physical reduction graph
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          directory=research/math-fleet/workers/w840/priority
+          python "$directory/prize-graphs.py" ../canonical "$directory/prize-graphs.json"
+          git add --sparse "$directory/prize-graphs.json"
+          git diff --cached --quiet && exit 0
+          git config user.name "math-work verification"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Audit the physical source coverage of the weak BSD and Hodge prize targets"
+          git pull --rebase origin research/math-fleet/w840
+          git push origin HEAD:refs/heads/research/math-fleet/w840
