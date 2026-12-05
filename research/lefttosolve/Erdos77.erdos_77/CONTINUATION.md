@@ -253,3 +253,7 @@ Exact finite priority experiment: {"cases":1000,"nonempty":476,"blueEvents":2472
 ## Successor: verified shared-priority selection kernel
 
 Pinned run [47471324581](https://github.com/tharunekam/math-work/actions/runs/47471324581) passed all eleven modules and 48 declaration audits (three new), no Lean warnings/errors and approved axioms only. All ten prior dependency hashes match their recorded digests. Promoted exact verified bytes SHA-256 b497f75563731fae55ec2f4f52d85b3cb90a9b2b1d2e14c7fcdd4c4ce03da7ad, [receipt](HostedHelperCheck.run47471324581.json). There are now 34 verified helpers. The conditional probability, graph read-load, moment and separated-scale bounds remain written mathematics, not covered by this receipt. Parent still IN_PROGRESS with two holes.
+
+## Successor: conditioned Bernoulli one-color law
+
+Read [ConditionedSelection.md](ConditionedSelection.md). Exact formula (97) and Harris product cap (98) apply to all full opposite-linear blue rectangles without a read-load exponent. Thin competitor transversal certificate (99) is conditional, not a graph-specific asymptotic result. {"cases":1000,"nonempty":476,"weightedAssignmentVisits":417276,"exactFactorizationChecks":7416,"productCapChecks":7416,"conditionalBetterThanBothCapped":14,"conditionalWorseThanBothCapped":23,"conditionalBetterThanBothInteger":0,"conditionalExact":992,"productCapExact":991,"priorityExact":993,"independentExact":992}. Finite tests archived. Parent remains IN_PROGRESS with two holes.
