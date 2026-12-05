@@ -1,0 +1,62 @@
+name: W247 paired Steiner plane kernel
+on:
+  push:
+    branches: [research/math-fleet/w247]
+    paths:
+      - '.github/workflows/w247-mo460505-two.yml'
+      - 'research/math-fleet/workers/w247/mo460505/two-planes-129/witness.json'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bind the retained source to its checked physical witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p packet
+          dir=research/math-fleet/workers/w247/mo460505/two-planes-129
+          cp "$dir/Certified.lean" packet/Certified.lean
+          cp "$dir/witness.json" packet/witness.json
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          a=json.loads(Path("packet/witness.json").read_text())
+          assert hashlib.sha256(Path("packet/Certified.lean").read_bytes()).hexdigest()==a["certificate_source_sha256"]
+          assert a["independent_table_check"]["direction_blocks"]==129
+          assert a["independent_table_check"]["signed_planes"]==2
+          PY
+      - name: Verify official Lean release and audit declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -sS https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c - > packet/release-check.txt
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version | tee packet/lean-version.txt
+          set +e
+          "$lean" -j 1 -DwarningAsError=true packet/Certified.lean > packet/kernel.stdout 2> packet/kernel.stderr
+          code=$?
+          set -e
+          echo "$code" > packet/kernel.exit
+          cat packet/kernel.stdout packet/kernel.stderr
+          test "$code" -eq 0
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path("packet/kernel.stdout").read_text()
+          for ident in ["signedLinesInAmbient","externalSystems","size","noRepeatedPair","wellFormed0","sameAmbient","noAmbientPairTwice","allAmbientLinesWellFormed"]:
+              assert re.search(r"\."+ident+r"' (?:depends on axioms|does not depend on any axioms)",s), ident
+          for group in re.findall(r"depends on axioms:\s*\[([^\]]*)\]",s):
+              assert set(re.findall(r"[\w.]+",group)) <= {"propext","Quot.sound","Classical.choice"}, group
+          PY
+          (cd packet && sha256sum Certified.lean kernel.stdout kernel.stderr witness.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w247-two-129-kernel
+          path: packet/
