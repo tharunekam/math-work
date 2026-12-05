@@ -405,7 +405,7 @@ def load_starter_batches(math_work, oma, main, batches):
                                     "published": True, "next_attempt": 0})
 
 
-def load_verified_fork(math_work, oma, main, batches):
+def load_verified_fork(math_work, oma, main, batches, *, shallow=False):
     """Enroll the released worker's entire, already checked fork commit."""
     # Merged main is the operator's opt-in. Suspend a cached release if it is
     # withdrawn or cannot be revalidated on this run.
@@ -436,7 +436,8 @@ def load_verified_fork(math_work, oma, main, batches):
     # checker receipt cannot be retrieved. No member enters individual rechecks.
     entry.update(verified_fork=True, release_current=False)
     if not local_commit(oma, head) or not local_commit(oma, base):
-        git(oma, "fetch", "--no-tags", "--no-write-fetch-head", "--depth=2", "--filter=blob:none",
+        depth = ("--depth=2",) if shallow else ()
+        git(oma, "fetch", "--no-tags", "--no-write-fetch-head", *depth, "--filter=blob:none",
             "origin", f"refs/heads/{branch}", timeout=90)
     parents = [line[7:] for line in git_text(oma, "cat-file", "-p", head).split("\n\n", 1)[0].splitlines()
                if line.startswith("parent ")]
@@ -1882,7 +1883,7 @@ def publish(args, state_file, state, priority_paths=None):
     main, control, upstream = fetch_context(args, site is not None)
     load_starter_batches(args.math_work, args.oma, main, state["batches"])
     try:
-        load_verified_fork(args.math_work, args.oma, main, state["batches"])
+        load_verified_fork(args.math_work, args.oma, main, state["batches"], shallow=site is not None)
         state.pop("verified_fork_error", None)
     except (Unavailable, ValueError, KeyError) as error:
         state["verified_fork_error"] = str(error)
