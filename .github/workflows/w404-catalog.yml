@@ -1,0 +1,107 @@
+name: Replay the exact Erdos 19 finite coloring certificate
+on:
+  push:
+    branches: [research/math-fleet/w404]
+    paths: ['.github/workflows/w404-catalog.yml']
+permissions:
+  contents: write
+jobs:
+  catalog:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w404/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cecfaa30a3a051bed13c56bb1654a58f893f4778
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean
+      - name: Copy the exact submission and extract the registered proposition unchanged
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          parent = Path("canonical/reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean")
+          path = next(Path("work/research/math-fleet/workers/w404/proofs").glob("*.lean"))
+          def git_hash(p):
+              return subprocess.check_output(["git","hash-object",str(p)],text=True).strip()
+          assert git_hash(parent) == "16acfb86f8711ea0538bb3fbfd25a30c61274182"
+          assert git_hash(path) == "a89c85a20bab0c50925fa7217f90b8f30d8058b7"
+          src = path.read_bytes()
+          Path("mathlib/CheckedCatalog.lean").write_bytes(src)
+          imported = src.decode().splitlines()[0].removeprefix("import ")
+          lib = Path("mathlib", *imported.split(".")).with_suffix(".lean")
+          lib.parent.mkdir(exist_ok=True)
+          scope = "OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H1_R1"
+          statement = "def H3 : Prop := " + parent.read_text().split("def H3 : Prop := ")[1].split("\n\n")[0]
+          required = ["Mathlib.Data.Finset.Card","Mathlib.Data.Finset.Image","Mathlib.Data.Nat.BitIndices","Mathlib.Data.Fintype.EquivFin","Mathlib.Data.Finset.Lattice.Basic","Mathlib.Data.List.FinRange","Mathlib.Tactic.NormNum.Basic","Mathlib.Tactic.SplitIfs"]
+          for module in required:
+              assert Path("mathlib", *module.split(".")).with_suffix(".lean").is_file(), module
+          Path("mathlib/modules.txt").write_text("\n".join(required)+"\n")
+          lib.write_text("".join(f"import {m}\n" for m in required) + "\nnamespace " + scope + "\nopen scoped Classical\n" + statement + "\nend " + scope + "\n")
+          Path("mathlib/CatalogAudit.lean").write_text("import CheckedCatalog\n#print axioms OMA.solution\n")
+          PY
+      - name: Install the pinned kernel and selective Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p results
+          cd mathlib
+          lean --version | tee ../results/version.txt
+          mapfile -t modules < modules.txt
+          lake exe cache get "${modules[@]}" > ../results/cache.log 2>&1 || { tail -40 ../results/cache.log; exit 1; }
+      - name: Compile the complete submitted certificate and audit its axioms
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          module=OMAReductions/R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H1_R1
+          mkdir -p .lake/build/lib/lean/OMAReductions
+          lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean" | tee ../results/parent.log
+          rc=0
+          lake env lean -j1 -o .lake/build/lib/lean/CheckedCatalog.olean CheckedCatalog.lean > ../results/certificate.log 2>&1 || rc=$?
+          echo "$rc" > ../results/certificate.exit
+          head -35 ../results/certificate.log
+          test "$rc" = 0
+          lake env lean -j1 CatalogAudit.lean | tee ../results/axioms.log
+          grep -F "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]" ../results/axioms.log
+      - name: Preserve the exact result separately from the stock-check receipt
+        if: always() && hashFiles('results/certificate.exit') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,json,os,pathlib,subprocess
+          results=pathlib.Path("results")
+          report={"scope":"Entire immutable submission checked against the exact registered H3 declaration, with its declarations' Mathlib imports narrowed. The separate stock checker restores all four original reduction modules.","command":"lake env lean -j1 -o .lake/build/lib/lean/CheckedCatalog.olean CheckedCatalog.lean","source_blob":"a89c85a20bab0c50925fa7217f90b8f30d8058b7","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","run":os.environ["GITHUB_RUN_ID"],"files":{p.name:p.read_text() for p in results.iterdir() if p.name!="cache.log"}}
+          out=(json.dumps(report,indent=2)+"\n").encode(); rc=report["files"]["certificate.exit"].strip()
+          req={"branch":"research/math-fleet/w404","message":f"Erdos19 H3: archive the full finite certificate replay, exit {rc} (0 sorry)","content":base64.b64encode(out).decode()}
+          path=f"research/math-fleet/workers/w404/verification/catalog-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}.json"
+          subprocess.run(["gh","api","--method","PUT",f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{path}","--input","-"],input=json.dumps(req),text=True,stdout=subprocess.DEVNULL,check=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w404-catalog-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
