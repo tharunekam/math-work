@@ -2,7 +2,27 @@
   "source_checksums": {
     "CycleTransport": "65f55d2144a0016f1d9784db8e42df9024ae94af12b40cf04763e790eacc428b",
     "CyclicDegree": "4eeeeb6b2f1de2852b083a1b91020403caca2ae9b61d934da62d9636b893f068",
-    "Rows59": "720b5168bbbeca8159588393ced8907a45a22a35043a780532c2f68bc2114bbb"
+    "Rows59": "720b5168bbbeca8159588393ced8907a45a22a35043a780532c2f68bc2114bbb",
+    "LeaveMatrix": "8c2c0f38aa163e8688478381c6d7d86835bd12c0c968e2750b0231f9289f4591",
+    "OneCycle": "3221718e6bfede6d9f7bd0483a623a07d52ea2ffa46cc64e07098a9dd9b49162",
+    "CycleBlocks": "8def862bc40870a36f189e91b8924975ca55998a58669c525919570eb5ba2436",
+    "OddBlock": "f04c3f6dbdbf3109159a2efb80702bb81c9b9460951de1df8c473c03a67e223a",
+    "TernaryShifts": "c9e213fe22a5834394b499a0a5af51b34ccf72f099247d501302adfa2a6fdebf",
+    "Mask101": "3b174b4fe5301753bddccad272f4b59d05248b83a8270d667aa1f5c60461a0c3",
+    "MaskOperators": "82dcfc77962bf371886b6bbb6d86d310b98a565d1e7521bc26cfb9ee292237c3",
+    "MaskCertificate": "cc4fcb4724430ee951c7b599c1bcea4564bce5086a51d2c257e2f98fcd1a9bd9",
+    "Recover101": "2089a54a006d10622ca95b4d6c96f0e1d74e4d36d568cbe395e632843c64b903",
+    "Power101": "5d6c5153da3b388d2e416ee464ab833124d4297ace34bdfc396696e6bd58e9b9",
+    "Graph101": "5e4a447395e56f09cb7fb17f3867510f25d13421c71477a594be60ec746f3f3f",
+    "Stabilizer103": "0bdf684f37339820ed13c91090a37890bc491569d3d9067fa8039a355b651b55",
+    "TwoCycles": "075923091528366b5de554f8b1c7bcb56ecc36aafcc8c6f6e5262b493d3447ac",
+    "CycleCharts": "eb7155675b5ee42fabcc47e367e8cddb8c74173a5b7f3df9d6148e8e50fc85f9",
+    "ChartBounds": "0119128013dbef630e6d34ff677a5bc541b9e7bfccefd7017a6c01c5890733ed",
+    "GraphTwoCycles": "5340dad3a90fe69ba2d45abcb1befa36f4888fa8aebf7c7072520fbd162a71c4",
+    "LeaveAction": "7e43bd0d1ab2d6ea26be09d0de140ae602a605755d3d7b4457c6535083a6bf81",
+    "Antiharmonic": "9df31663985ffd756f56f31a2aea2791418af630bcff94be3969b727457c8086",
+    "UniqueEven": "732cdda9f259ccf9b162b14d7fb1b212cf87e06b5cc279ab17e2a23ee6f5d852",
+    "NoTwoCycles": "13cd49fe886923f83738eec8cc2d7d2c368a9e43e62cda506690bc2a2bfe7bf5"
   },
   "lean_version": "4.33.1",
   "axioms": {
@@ -19,6 +39,75 @@
       "'Ramsey552.Rows59.row_exact' depends on axioms: [propext, Quot.sound]",
       "'Ramsey552.Rows59.covers' depends on axioms: [propext, Quot.sound]",
       "'Ramsey552.Rows59.from_split_certificate' depends on axioms: [propext, Quot.sound]"
+    ],
+    "LeaveMatrix": [
+      "'Ramsey552.LeaveMatrix.identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Ramsey552.LeaveMatrix.commute' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "OneCycle": [
+      "'Ramsey552.OneCycle.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "CycleBlocks": [
+      "'Ramsey552.CycleBlocks.wave' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Ramsey552.CycleBlocks.equitable_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Ramsey552.CycleBlocks.nondivisor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "OddBlock": [
+      "'Ramsey552.OddBlock.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "TernaryShifts": [
+      "'Ramsey552.TernaryShifts.cube' depends on axioms: [propext, Quot.sound]",
+      "'Ramsey552.TernaryShifts.dilate' depends on axioms: [propext, Quot.sound]"
+    ],
+    "Mask101": [
+      "'Ramsey552.Mask101.mask' depends on axioms: [propext, Quot.sound]"
+    ],
+    "MaskOperators": [
+      "'Ramsey552.MaskOperators.mix_comm' depends on axioms: [propext, Quot.sound]"
+    ],
+    "MaskCertificate": [
+      "'Ramsey552.MaskCertificate.certificate' does not depend on any axioms"
+    ],
+    "Recover101": [
+      "'Ramsey552.Recover101.wave' depends on axioms: [propext, Quot.sound]"
+    ],
+    "Power101": [
+      "'Ramsey552.Power101.commutation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Graph101": [
+      "'Ramsey552.Graph101.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Ramsey552.Graph101.degree_eight' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Stabilizer103": [
+      "'Ramsey552.Stabilizer103.trivial' depends on axioms: [propext, Quot.sound]"
+    ],
+    "TwoCycles": [
+      "'Ramsey552.TwoCycles.degree_four' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "CycleCharts": [
+      "'Ramsey552.CycleCharts.reindex' depends on axioms: [propext, Quot.sound]",
+      "'Ramsey552.CycleCharts.row_constant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "ChartBounds": [
+      "'Ramsey552.ChartBounds.external' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Ramsey552.ChartBounds.odd_internal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "GraphTwoCycles": [
+      "'Ramsey552.GraphTwoCycles.degree_four' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "LeaveAction": [
+      "'Ramsey552.LeaveAction.commute_vector' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Ramsey552.LeaveAction.identity_vector' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Antiharmonic": [
+      "'Ramsey552.Antiharmonic.alternating' depends on axioms: [propext, Quot.sound]",
+      "'Ramsey552.Antiharmonic.odd_zero' depends on axioms: [propext, Quot.sound]"
+    ],
+    "UniqueEven": [
+      "'Ramsey552.UniqueEven.square' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "NoTwoCycles": [
+      "'Ramsey552.NoTwoCycles.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
   "numerical": {
@@ -33,5 +122,24 @@
   },
   "native_host_python": true,
   "independent_js_count": 2,
-  "full_nonexistence_compiled": false
+  "full_nonexistence_compiled": false,
+  "lean_interpreter": {
+    "source": "RunRows.lean",
+    "sha256": "7fcbd5798aee93bb6be68281c1b443ec520a7a06e764a9fc9ea93ff27860d022",
+    "result": "true",
+    "scope": "57 finite tests for largest part 3 through 59",
+    "kernel_reduction": false
+  },
+  "graph101_kernel_verified": true,
+  "all_circulant_leaves_at_103_kernel_verified": false,
+  "two_cycle_degree_forced": 4,
+  "two_cycle_reduction_kernel_verified": true,
+  "two_cycle_spectral_elimination_kernel_verified": true,
+  "dependencies": {
+    "CycleCharts": "QuotientMoments.lean",
+    "QuotientMoments_sha256": "741c36c7a5caa41271f55b54104da8ce7df2784e786236d05ecea96449826093",
+    "NoTwoCycles": "LeaveDegree.lean, GraphTwoCycles.lean, UniqueEven.lean",
+    "LeaveDegree_sha256": "e260df52b510650f3887f3be9809ebd1a397a3841e35ec22301991f514726adc"
+  },
+  "two_cycle_target": "Any finite regular C4-free graph with two complete cyclic charts of the actual zero-codegree leave yields False."
 }
