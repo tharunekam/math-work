@@ -33,11 +33,16 @@ theorem affine_basis_has_unfolding (b : AffineBasis (Fin 4) ℝ E3) :
   obtain ⟨t⟩ := exists_outward_tetrahedron_placements (b 0) (b 1) (b 2) (b 3) h012 h013 h123 h203
   apply unfolding_of_indexed_placements b (netMap t.bc.map t.ca.map t.ab.map t.base)
   · intro i
-    fin_cases i
-    · simpa only [tetraFacet_zero] using metric_on_triangle t.bc.isometric
-    · simpa only [tetraFacet_one] using metric_on_triangle t.ca.isometric
-    · simpa only [tetraFacet_two] using metric_on_triangle t.ab.isometric
-    · simpa only [tetraFacet_three] using metric_on_triangle t.metric
+    have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by fin_cases i <;> decide
+    rcases hi with rfl | rfl | rfl | rfl
+    · change ∀ x ∈ tetraFacet b 0, ∀ y ∈ tetraFacet b 0, dist (t.bc.map x) (t.bc.map y) = dist x y
+      simpa only [tetraFacet_zero] using metric_on_triangle t.bc.isometric
+    · change ∀ x ∈ tetraFacet b 1, ∀ y ∈ tetraFacet b 1, dist (t.ca.map x) (t.ca.map y) = dist x y
+      simpa only [tetraFacet_one] using metric_on_triangle t.ca.isometric
+    · change ∀ x ∈ tetraFacet b 2, ∀ y ∈ tetraFacet b 2, dist (t.ab.map x) (t.ab.map y) = dist x y
+      simpa only [tetraFacet_two] using metric_on_triangle t.ab.isometric
+    · change ∀ x ∈ tetraFacet b 3, ∀ y ∈ tetraFacet b 3, dist (t.base x) (t.base y) = dist x y
+      simpa only [tetraFacet_three] using metric_on_triangle t.metric
   · intro i hi k hki hk
     fin_cases i <;> fin_cases k <;> first
       | exact (hi rfl).elim
