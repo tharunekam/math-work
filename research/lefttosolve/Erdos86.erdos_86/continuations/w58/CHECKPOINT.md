@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## Free-edge augmentation under random face restrictions
+
+A weighted matching construction gives simultaneous augmentation by at least 1/m of all free edges in Q_m (m≥4). The resulting binomial-transform inequality applies to the complete detour multiplicity distribution of every square-free graph. Alternating Hamming layers show that uniformly improving the order 1/m is impossible, and extend to saturated graphs in which every vacancy has just one or two detours. See `free_edge_augmentation.md` and the computation in `free_edge_augmentation.js` and `.json`.
+
 ## Single-witness exchanges and extremal entropy, December 5, 20:59 UTC
 
 A repeated vacancy release at one retained edge must form a star at one endpoint. Every pair in the star forces a negative six-cycle in a three-face. Uniform global maximizers satisfy log₂(number of maximizers) ≥ 2 E(single-witness vacancies)/(n−1). The exchange characterization and the conditional maximum laws have independent finite replays. See `single_witness_exchanges.md`, `.js`, and `.json`. The open obligation remains `CofinalSparseWitnesses`.
