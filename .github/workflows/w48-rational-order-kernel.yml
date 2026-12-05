@@ -1,0 +1,68 @@
+name: W48 bounded rational-power order kernel
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - '.github/workflows/w48-rational-order-kernel.yml'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalPowerOrder.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalCarryBudget.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/RationalFloorOrder.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/DefectProgressions.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/OrderedSumCheck.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w48-rational-order-kernel
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41/power-kernel
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the pinned compiler
+        id: prepare
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          stage="$RUNNER_TEMP/w48-rational-order"
+          mkdir -p "$stage"
+          echo leanprover/lean4:v4.33.1 > "$stage/lean-toolchain"
+          leanbin=$(cd "$stage" && elan which lean)
+          version=$("$leanbin" --version)
+          echo "$version"
+          case "$version" in *'819816b2e0a3bf405af45ae5c7af2491d8f5bee6'*) ;; *) exit 1;; esac
+          echo "LEAN_BIN=$leanbin" >> "$GITHUB_ENV"
+          echo "STAGE=$stage" >> "$GITHUB_ENV"
+          echo "LEAN_PATH=$stage" >> "$GITHUB_ENV"
+          cp research/lefttosolve/Erdos41.erdos_41/power-kernel/{RationalPowerOrder,RationalCarryBudget,RationalFloorOrder,DefectProgressions,OrderedSumCheck}.lean "$stage/"
+      - name: Check the bounded integer defect and signed injectivity lemmas
+        run: |
+          set -euo pipefail
+          cd "$STAGE"
+          for module in RationalPowerOrder DefectProgressions OrderedSumCheck; do
+            sha256sum "$module.lean"
+            echo "lean -j1 -DElab.async=false -o $module.olean $module.lean"
+            "$LEAN_BIN" -j1 -DElab.async=false -o "$module.olean" "$module.lean"
+          done
+      - name: Check the integer carry lower bound
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: |
+          cd "$STAGE"
+          sha256sum RationalCarryBudget.lean
+          "$LEAN_BIN" -j1 -DElab.async=false -o RationalCarryBudget.olean RationalCarryBudget.lean
+      - name: Check every rational floor sequence at the forbidden order
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: |
+          cd "$STAGE"
+          sha256sum RationalFloorOrder.lean
+          "$LEAN_BIN" -j1 -DElab.async=false -o RationalFloorOrder.olean RationalFloorOrder.lean
