@@ -24,7 +24,7 @@ class Checker:
         assert isprime(p) and p!=2;D=self.data.D
         r=next((n for n in range(1,p//2+1) if n*n%p==D%p),None)
         assert D%p;return r
-    @lru_cache(maxsize=None)
+    @lru_cache(maxsize=24)
     def vals(self,p):
         D=self.data.D;r=self.base(p)
         if r is None:

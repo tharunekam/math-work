@@ -4,7 +4,7 @@ from math import gcd,isqrt
 from pathlib import Path
 import json,sys
 from split_basis import Basis,root,saturation
-from compact_ideals import local_factor,val
+from compact_ideals import local_factor,val,factor
 from anchored_streams import start_bound
 from exponent_sieve import run as lift
 from replay_exponents import verify
@@ -25,6 +25,7 @@ def run(t,j,x):
     assert all(d>cut for d in divs)
     used=set(r['initial'][2]);used.update(p for _,ps,_,_ in r['steps'] for p in ps)
     sat=saturation(data,used)
+    assert set(factor(B))<=set(sat)
     out=dict(t=t,class_id=j,D=D,x=x,anchor=[u,v],ideal=m,cut=cut,saturation=sat,
         lifting_primes=sorted(used),B=B,rs=rs,divisors=divs,possible_true_exponents=[0])
     (root/f'split-anchor-{t}-{j}.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
