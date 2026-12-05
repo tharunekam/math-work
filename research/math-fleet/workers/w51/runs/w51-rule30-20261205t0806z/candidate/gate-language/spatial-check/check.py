@@ -1,0 +1,77 @@
+"""Check only the physical spatial-fork dependency closure with the pinned stock kernel."""
+from pathlib import Path
+from hashlib import sha256
+import json
+import os
+import re
+import subprocess
+import sys
+
+base = Path(__file__).resolve().parents[1]
+out = Path(sys.argv[1]).resolve()
+build = out / 'compiled'
+out.mkdir(exist_ok=True, parents=True)
+build.mkdir(exist_ok=True)
+version = subprocess.check_output(['lean', '--version'], text=True).strip()
+assert '4.33.1' in version and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
+receipt = {'lean': version, 'source_commit': os.environ['GITHUB_SHA'], 'run': os.environ['GITHUB_RUN_ID'],
+           'release_sha256': '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235',
+           'files': {}, 'root_proved': False}
+allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+seen = set()
+def compile_module(name):
+    if name in seen:
+        return
+    seen.add(name)
+    path = base / (name + '.lean')
+    if not path.exists():
+        path = base.parent / 'period11-center' / path.name
+    source = path.read_bytes()
+    assert not re.search(rb'\b(?:sorry|admit|axiom|sorryAx|native_decide)\b', source)
+    for dep in re.findall(rb'^import (\w+)$', source, re.M):
+        if dep != b'Init':
+            compile_module(dep.decode())
+    namespaces = re.findall(r'^namespace ([\w.]+)$', source.decode(), re.M)
+    assert len(namespaces) == 1, (name, namespaces)
+    names = [namespaces[0]+'.'+n for n in re.findall(r'^#print axioms (\w+)$', source.decode(), re.M)]
+    assert names and len(names)==len(set(names))
+    prefix = source + b'\n'
+    audit = prefix + ''.join('#print axioms _root_.'+n+'\n' for n in names).encode()
+    (out / (name+'.source.lean')).write_bytes(source)
+    (build / (name+'.lean')).write_bytes(audit)
+    cmd = ['lean', '-j1', '--json', '-o', name+'.olean', name+'.lean']
+    check = subprocess.run(cmd, cwd=build, env={**os.environ, 'LEAN_PATH':str(build)}, capture_output=True)
+    (out/(name+'.stdout')).write_bytes(check.stdout)
+    (out/(name+'.stderr')).write_bytes(check.stderr)
+    reports, diagnostics = {}, []
+    first = prefix.count(b'\n')+1
+    for raw in check.stdout.splitlines():
+        msg = json.loads(raw)
+        data = msg.get('data','')
+        if msg.get('severity') in ('warning','error'):
+            diagnostics.append(msg)
+        pos = msg.get('pos',{})
+        ix = pos.get('line',0)-first
+        if msg.get('severity')!='information' or pos.get('column')!=0 or not 0<=ix<len(names):
+            continue
+        n = names[ix]
+        if data == f"'{n}' does not depend on any axioms":
+            ax = []
+        else:
+            m = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]", data, re.DOTALL)
+            assert m and m[1]==n, (name,n,data)
+            ax = [a.strip() for a in m[2].split(',') if a.strip()]
+        assert n not in reports
+        reports[n] = ax
+    obj = build/(name+'.olean')
+    passed = (check.returncode==0 and not check.stderr and not diagnostics and set(reports)==set(names)
+              and all(set(ax)<=allowed for ax in reports.values()) and obj.is_file() and obj.stat().st_size>0)
+    receipt['files'][name] = {'source_sha256':sha256(source).hexdigest(), 'command':cmd, 'exit':check.returncode,
+        'exports':names, 'axioms':reports, 'diagnostics':diagnostics, 'passed':passed,
+        'olean_sha256':sha256(obj.read_bytes()).hexdigest() if obj.exists() else None}
+    print(f"{name}: {len(reports)}/{len(names)} exports, exit {check.returncode}, passed {passed}", flush=True)
+for top in ('W51PhysicalForks','W51SpatialFork','W51SpatialComplexity','W51PhysicalComplexity'):
+    compile_module(top)
+receipt['passed'] = all(r['passed'] for r in receipt['files'].values())
+(out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
+raise SystemExit(0 if receipt['passed'] else 1)

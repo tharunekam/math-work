@@ -6,7 +6,7 @@ open W51.FiniteGateGraph W51.StrobedStrip W51.GateLanguage
 
 /-- A finite graph recording an actual aperiodic labelled path has two
 actual visits to the same state with different successor states. -/
-private theorem fork (n : Nat) (x : Nat → Nat) (label : Nat → Bool)
+theorem fork (n : Nat) (x : Nat → Nat) (label : Nat → Bool)
     (bound : ∀ t, x t<n)
     (ap : ∀ T p, 0<p → ∃ t, T≤t ∧ label (x (t+p))≠label (x t)) :
     ∃ t u, x t=x u ∧ x (t+1)≠x (u+1) := by
@@ -30,7 +30,7 @@ private theorem fork (n : Nat) (x : Nat → Nat) (label : Nat → Bool)
       exact determ _ _ _ (f.step i (by omega)) h
   exact different (congrArg label (same k (by omega)))
 
-private theorem finite_choice (n : Nat) (P : Nat → Nat → Prop)
+theorem finite_choice (n : Nat) (P : Nat → Nat → Prop)
     (down : ∀ t u j, t≤u → P u j → P t j)
     (some : ∀ t, ∃ j, j<n ∧ P t j) : ∃ j, j<n ∧ ∀ t, P t j := by
   induction n with
@@ -49,7 +49,7 @@ private theorem finite_choice (n : Nat) (P : Nat → Nat → Prop)
           exact miss (eq ▸ down T (max T t) j (Nat.le_max_left _ _) h)
         exact ⟨j,by omega,down t (max T t) j (Nat.le_max_right _ _) h⟩
 
-private theorem pack_ext (n : Nat) (a b : Nat → Bool) :
+theorem pack_ext (n : Nat) (a b : Nat → Bool) :
     pack a n=pack b n ↔ ∀ i, i<n → a i=b i := by
   induction n generalizing a b with
   | zero => exact ⟨fun _ i hi => False.elim (by omega),fun _ => rfl⟩
@@ -73,7 +73,7 @@ private theorem pack_ext (n : Nat) (a b : Nat → Bool) :
         (fun i hi => all (i+1) (by omega))
       rw [pack,pack,all 0 (by omega),tail]
 
-private theorem pack_bound (n : Nat) (x : Nat → Bool) : pack x n<2^n := by
+theorem pack_bound (n : Nat) (x : Nat → Bool) : pack x n<2^n := by
   induction n generalizing x with
   | zero => change 0<1; decide
   | succ n ih =>
@@ -133,5 +133,9 @@ theorem recurrent_extensions (b : Nat → Bool) (non : ¬ EventuallyPeriodic b) 
       cases f : b (T+t+(d+1)) <;> cases g : b (T+u+(d+1)) <;> cases z <;> simp_all
     exact ⟨T+u,by omega,current.symm,v⟩
 
+#print axioms fork
+#print axioms finite_choice
+#print axioms pack_ext
+#print axioms pack_bound
 #print axioms recurrent_extensions
 end W51.RecurringFork

@@ -1,0 +1,45 @@
+name: W51 recurrent spatial observations
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - .github/workflows/w51-rule30-spatial.yml
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/W51Spatial*.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/W51PhysicalComplexity.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/spatial-check/check.py
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.FOLDER }}
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check the physical proofs and all prerequisites
+        run: python3 "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/spatial-results"
+      - name: Preserve sources, compiler diagnostics, and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-spatial-${{ github.sha }}-${{ github.run_attempt }}
+          path: spatial-results/
+          if-no-files-found: error
+          retention-days: 30
