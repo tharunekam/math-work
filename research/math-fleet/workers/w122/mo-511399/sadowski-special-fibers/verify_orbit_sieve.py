@@ -5,16 +5,23 @@ from sympy import factorint
 from long_norm_check import checked_records
 from stream_unit import stream_unit
 
-def replay(r):
-    assert not r['surviving'] and len(r['proof'])==r['seeds']
+def replay(r, allow_survivors=False, solver=checked_records):
+    survivors=r['surviving']
+    assert allow_survivors or not survivors
+    assert sorted(set(survivors))==survivors
+    excluded=[row[0] for row in r['proof']]
+    assert excluded==sorted(set(excluded))
+    assert sorted(excluded+survivors)==list(range(r['seeds']))
     abc,ds,D=r['abc'],r['squarefree'],r['D'];i,j=r['pair'];a,b=abc[i],abc[j]
     q=abc[i]*abc[j]*ds[3-i-j];assert q%D==0 and isqrt(q//D)**2==q//D
     h,g,k=2*a*b,a+b,b-a;E,F,pd=stream_unit(D,r['period']);assert pd==r['period'] and E.bit_length()==r['unit_bits']
     bound=int(((fmpz(k)**2*(fmpz(E)+1))//2).isqrt());seeds={(k,0)}
-    for u,v in checked_records(D,k,factorint(k),bound):seeds.update(((u,v),(u,-v)))
+    for u,v in solver(D,k,factorint(k),bound):seeds.update(((u,v),(u,-v)))
     assert len(seeds)==r['seeds']
-    for index,((u,v),(idx,L,checks)) in enumerate(zip(sorted(seeds),r['proof'],strict=True)):
-        assert idx==index and L>=1 and checks
+    ordered=sorted(seeds)
+    for idx,L,checks in r['proof']:
+        u,v=ordered[idx]
+        assert L>=1 and checks
         live=list(range(L))
         for p,order,allowed in checks:
             fac=1
@@ -31,7 +38,7 @@ def replay(r):
             if not valid:live=[];break
             assert L%order==0;ok=set(valid);live=[t for t in live if t%order in ok]
         assert not live
-    return True
+    return [ordered[idx] for idx in survivors] if allow_survivors else True
 if __name__=='__main__':
     from pathlib import Path
     import sys,json

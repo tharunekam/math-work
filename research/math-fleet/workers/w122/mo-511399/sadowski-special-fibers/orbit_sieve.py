@@ -43,18 +43,20 @@ def eliminate(tables):
             if not live:return used,L
     return None
 
-def sieve_legs(abc,ds,leg,budget=650):
+def sieve_legs(abc,ds,leg,budget=650,solver=long_records):
     bound,D,i,j=leg;E,F,period=stream_unit(D,4*bound+100);a,b=abc[i],abc[j]
     k=b-a;h=2*a*b;g=a+b
     limit=int(((fmpz(k)**2*(fmpz(E)+1))//2).isqrt());seeds={(k,0)}
-    for u,v in long_records(D,k,factorint(k),limit):seeds.update(((u,v),(u,-v)))
+    for u,v in solver(D,k,factorint(k),limit):seeds.update(((u,v),(u,-v)))
     print('SEEDS',D,period,E.bit_length(),len(seeds),flush=True)
     prime_list=sorted(set(primerange(2,budget+1))|{int(q) for q in factorint(h) if q<5000})
     proof=[];miss=[]
     for index,(u,v) in enumerate(sorted(seeds)):
         calls=[]
         for p in prime_list:
-            if (res:=periodic(abc,ds,h,g,D,E,F,u,v,p)) is not None:calls.append((int(p),*res))
+            if (res:=periodic(abc,ds,h,g,D,E,F,u,v,p)) is not None:
+                calls.append((int(p),*res))
+                if not res[1]:break
         found=eliminate(calls)
         if found:
             pp,L=found;used=[[p,k,list(rs)] for p,k,rs in calls if p in pp]
