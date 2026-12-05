@@ -18,7 +18,7 @@ private theorem init_one (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle
     {start s : Registers} {base m i : Nat} (large : 32≤base)
     (baseReg : start.natReg 4=base) (sizeReg : start.natReg 6=m)
     (oneReg : start.natReg 2=1) (realUnit : start.realReg 1=1)
-    (old : InitPrefix start base m i s) (more : i<m) :
+    (old : InitPrefix start base m i s) (more : i < m) :
     ∃ t, W254.Exec (program tour) w o limit 6 s t ∧ InitPrefix start base m (i+1) t := by
   have hb : s.natReg 4=base := (old.controls 4 (by omega) (by decide) (by decide)).trans baseReg
   have hm : s.natReg 6=m := (old.controls 6 (by omega) (by decide) (by decide)).trans sizeReg

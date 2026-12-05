@@ -40,7 +40,7 @@ private theorem uncons_seed {U suffix : List Nat} {x b i : Nat} (hi : i<U.length
 theorem pinned_rounds (advanceRound : RoundStep states prog input h o limit n)
     (finish : RoundFinish states prog input o limit n) :
     ∀ (m : Nat) (U : List Nat) (a b : Nat) (out : List Nat) (s : Registers),
-      U.length=m → 0<m → U.Nodup → TerminalSeed b U → states false a b U out s →
+      U.length=m → 0 < m → U.Nodup → TerminalSeed b U → states false a b U out s →
       ∃ k t suffix, W254.Exec prog input o limit k s t ∧
         k≤(m-1)*W254.roundCost n+(104+6*n) ∧ t.pc=217 ∧
         (List.range n).map t.natReg=out++suffix ∧ TailTrace h b a U suffix := by
