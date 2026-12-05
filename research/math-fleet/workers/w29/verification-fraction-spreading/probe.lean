@@ -548,9 +548,6 @@ def H1 : Prop :=
               Polynomial.C (p i 2 / p i 0) + Polynomial.C (p i 1 / p i 0) * Polynomial.X)).toRingHom)).map
           (algebraMap E (AlgebraicClosure E)))
 
-set_option maxHeartbeats 8000000 in
-set_option synthInstance.maxHeartbeats 200000 in
-
 end OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1
 
 namespace ProfiniteDomain.GeometryInterface
