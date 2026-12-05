@@ -7,6 +7,7 @@ on:
       - .github/workflows/w58-cofinal-balance.yml
       - research/math-fleet/workers/w58/bridges/CofinalBalance.lean
       - research/math-fleet/workers/w58/bridges/RegularPairs.lean
+      - research/math-fleet/workers/w58/bridges/SquarePrices.lean
 
 permissions:
   contents: read
@@ -72,8 +73,8 @@ jobs:
           cp ../evidence/research/math-fleet/workers/w58/helpers/Transposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/CanonicalTransposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/EmptySquare.lean .
-          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence,CofinalBalance,RegularPairs,PartialCoverage}.lean .
-          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean CofinalBalance.lean RegularPairs.lean PartialCoverage.lean > "$results/source-sha256.txt"
+          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence,CofinalBalance,RegularPairs,SquarePrices,PartialCoverage}.lean .
+          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean CofinalBalance.lean RegularPairs.lean SquarePrices.lean PartialCoverage.lean > "$results/source-sha256.txt"
           check() {
             local name="$1" rc=0
             shift
@@ -102,7 +103,8 @@ jobs:
           if check AlternatingLayers lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AlternatingLayers.olean AlternatingLayers.lean; then
             check SparseEquivalence lake env lean -DwarningAsError=true -o .lake/build/lib/lean/SparseEquivalence.olean SparseEquivalence.lean || failed=1
             check RegularPairs lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RegularPairs.olean RegularPairs.lean || failed=1
-            check CofinalBalance lake env lean -DwarningAsError=true CofinalBalance.lean || failed=1
+            check CofinalBalance lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalBalance.olean CofinalBalance.lean || failed=1
+            check SquarePrices lake env lean -DwarningAsError=true SquarePrices.lean || failed=1
           else
             failed=1
           fi
