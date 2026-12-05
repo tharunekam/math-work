@@ -11,9 +11,10 @@ sources=(fifty-shifts/FiftyBase square-progression/SquarePeriod shift-collisions
   shift-collisions/DuplicateOdd odd-index-gaps/ShiftRecurrence shift-collisions/formal/CollisionFacts
   shift-collisions/formal/CollisionClassification shift-collisions/formal/CollisionBoundary
   shift-collisions/formal/CollisionMultiplicity shift-collisions/formal/CollisionParity
-  shift-collisions/formal/CollisionProgressions)
+  shift-collisions/formal/CollisionProgressions shift-collisions/SevenProfiles)
 if [[ ${2:-core} = mathlib ]]; then
-  sources+=(shift-collisions/formal/NatFibCollision shift-collisions/formal/NatFibProgressions)
+  sources+=(shift-collisions/formal/NatFibCollision shift-collisions/formal/NatFibProgressions
+    shift-collisions/SevenUnique)
 fi
 for source in "${sources[@]}"; do
   module=${source##*/}
