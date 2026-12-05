@@ -1,5 +1,13 @@
 # A154258 research checkpoint
 
+## December 5, 16:21 UTC
+
+W154's paired source and reduction are officially signed as 43295 and 43296 in envelope f636d3d47a087f1b5ab75b6f. The authenticated ledger is in c5e7d5f7. The W116 five-file intake and the W241 H3/H4 canonical-parent test remain pending.
+
+On the progressions 4217622774 mod 5193801690 and 62072857311 mod 78265218570 each fixed prime has exactly one ordered index pair whenever it represents n. Both progressions contain infinitely many represented inputs. The proof and independent verifier, along with the exact mean collision correction on every fixed AP, are in shift-collisions/UniquePrimePairs.md (a274df7a). Both complete modular obstruction profiles passed the Lean kernel (eae12713, 684e29fc). The mathematical collision classification is in 681511bd, with its Lean translation under construction. A one-million-input exact multiplicity census (bbdd217b) now counts every ordered representation and every distinct prime separately. The only inputs with exactly one distinct prime are 5 and 6, and with exactly two are 7, 8, 11. The last input with just three is 136931 on this finite interval.
+
+The positive-density criterion and exact sparse asymptotic on definable index curves are in density/ (96f38044, 35d7da62). The canonical Lean all-prefix multiplicity proof and porosity replay are in 40b193f5. The n-relative short-deficit theorem's generic sixteen modules passed at 541d9f86. The unrestricted A154258 root is still open.
+
 ## December 5, 15:56 UTC
 
 For the two-summand prime-plus-Fibonacci-square problem, the Lean kernel now proves that 966 is the minimum obstructed step and that exactly 142, 427, 667, 855 and 952 are missed there. All 466,095 classes at smaller moduli have bounded actual witnesses. See square-progression/least-modulus-33-native-kernel-receipts.json and exactly-five-966-native-outputs.json. The direct root counterexample search verified 9,219 additional large, sparse inputs with an independently replayed Lucas certificate DAG. On odd inputs two distinct exact solvers excluded a complete obstruction made from the 629 primes of Fibonacci period at most 600; the even computation remains pending. The original three-summand theorem remains open.
