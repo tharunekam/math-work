@@ -35,8 +35,16 @@ At every `k=12·4^j`, the exponent three indices earlier is exactly `f(k)−3`. 
 
 The exceptional triples are sparse. For any three distinct nonzero binary masks `u,v,w` with `w ≠ u+v`, all eight joint-value fibers have size exactly `q/8`. Consequently an ordered pair `u,v` has at most one possible third vertex with an overfull common neighborhood, across all eight choices of colors. From dimension six on, the converse holds with exact color conditions: a triple overloads exactly when `w=u+v` and its three bits have even parity. Four of the eight patterns overload on each additive line. In the 511-vertex graph, 5,355 of 22,108,415 unordered triples are blue triangles with an overfull blue common neighborhood.
 
+## The square-root cost of quadratic switching
+
+In even dimension $2t$, change the color of an edge $uv$ by adding $Q(u)+Q(v)$ modulo two, with $Q(x)=x_1x_2+\cdots+x_{2t-1}x_{2t}$. Write $q=2^{2t}$. The signed sum of this quadratic function against any binary linear character is exactly $+\sqrt q$ or $-\sqrt q$. For three distinct vertices, each of the eight joint color classes has at most $q/8+\sqrt q/2$ common neighbors. The proof expands its indicator into eight characters. The three pair terms have zero sum, and the three single terms and one triple term have magnitude $\sqrt q$.
+
+This scale is attained in the actual punctured graph. In dimension at least six, the first basis vector in each of three coordinate pairs gives an all-blue triangle. Its joint blue class contains exactly $q/8+\sqrt q/2$ points on the full cube. The origin is its only deleted point, so its common blue neighborhood contains exactly $q/8+\sqrt q/2-1$ vertices. The same switching can shift a degree by order $\sqrt q$. The earlier constant-slack predecessor bounds were proved for the original coloring. The switched result quantifies the range of attainable fluctuations for a different explicit coloring.
+
 ## Verification and scope
 
 `BinaryFibers`, `BinaryGraphCaps`, `BinaryScales`, `BinaryCapacity`, `BinaryScaleBarrier`, `BinaryIsotropic`, `BinaryTriple`, `BinaryThirdScale`, `BinaryTripleException`, and `BinaryTriplePatterns` have 46 warning-as-error Lean 4.33.1 audits in their adjacent receipts. They use only pinned Lean core imports. Each receipt records the source and compiled-object hashes, exact compiler command, complete output, and axiom list. `BinaryNative` transfers the enumerated graph and its bounds to Mathlib's `SimpleGraph` API, under a separate hosted check.
+
+`BinaryBent`, `BinarySwitched`, and `BinarySwitchSharp` add eleven warning-as-error audits for the switched family, including the full Walsh expansion, uniform upper bound, and exact blue-triangle count.
 
 The deterministic programs `check_binary_barrier.py` and `binary_triple_census.py` reproduce the adjacent JSON records. The finite window-and-handshake census covers 3,844 ordered parameter pairs through 64. The proofs of the diagonal local tests and of three-pin rejection cover arbitrarily large scales. The open parent theorem still requires a proof of convergence, or a proof of nonconvergence, for the actual diagonal Ramsey numbers.
