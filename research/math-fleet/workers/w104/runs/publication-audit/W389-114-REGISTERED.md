@@ -1,0 +1,8 @@
+W389's group and the 122 prior filing destinations
+===============================================
+
+The central custody merge in math-work pull request 337 enrolled one reducer and two orientation proofs for the sixteen-point Erdős 107 H4 step. The register reached 114 files. W389 designated one central signed group. Its original and clean-branch checks accepted the three exact source blobs. I downloaded the six actual artifact ZIPs, compared their SHA-256 values and sizes against GitHub's artifact metadata, tested all members' CRCs, and linked each archived submission to both the raw stock verdict and the pinned central source. The six stock checker exits and six lint exits were zero. The independent source reads produced 2901, 512791, 457807 bytes in reducer, H1, H2 order.
+
+All seven canonical reduction ancestors existed at c2bca76e03ff94b7ddfe6c82379f863bf602fc54. The three contributions and their broader direct-proof ancestors had no canonical copy. The live signed queue and relevant PR view had no entry at the independent check. A separate hash-chain replay from public receipt 43296 through 43954 observed no signature for these three contributions as of 17:26:06 UTC on December 5. The verified W251 signature at 43838 appeared in that same chain. The W245 five-file H2 group belongs to a different sibling and retains its own publication instructions.
+
+The separate historical comparison rechecked 122 destinations at canonical revisions e827aa80 and c2bca76e, between 10:32 and 17:16 UTC. Exactly 26 were occupied at each revision. The sole blob transition matched the signed shorter A349661 R1.H1 proof already recorded from receipt 16481.

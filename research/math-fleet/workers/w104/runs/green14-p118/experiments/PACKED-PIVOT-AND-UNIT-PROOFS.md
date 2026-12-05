@@ -1,0 +1,4 @@
+Five stock-kernel modules
+=========================
+
+ScalarOffsets proves that successive lane-specific left and right shifts evaluate to the selected sums of distances. PackedOffsets joins this fact to the earlier routed bit-plane definitions for arbitrary finite mask lists. PivotScatter specializes the result to reading a chosen board row into row zero and writing a color bit from row zero to precisely the chosen row. ClosedStripe proves the geometric-series formulation of a repeated finite lane mask. The unit-hint module proves refutation from a chain of justified assignments and a last contradictory clause, and derives a learned clause by checking its negated literals. These are generic proof infrastructure for the 218-point problem. The individual receipt files bind every exact source to an independently imported Lean 4.33.1 exit and reported axioms.
