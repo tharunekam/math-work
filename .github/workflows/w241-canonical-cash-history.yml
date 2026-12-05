@@ -1,0 +1,24 @@
+name: Trace prize targets through canonical first-parent Git history
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths: ['.github/workflows/w241-canonical-cash-history.yml', 'research/math-fleet/workers/w241/next-census/canonical_cash_history.py']
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w241/next-census
+      - run: python3 research/math-fleet/workers/w241/next-census/canonical_cash_history.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-canonical-cash-history-${{ github.sha }}
+          path: history/
+          if-no-files-found: warn
+          retention-days: 30
