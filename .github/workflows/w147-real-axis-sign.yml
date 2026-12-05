@@ -1,0 +1,101 @@
+name: W147 real signs of elliptic Dirichlet series
+on:
+  push:
+    branches: [research/math-fleet/w147]
+    paths:
+      - .github/workflows/w147-real-axis-sign.yml
+      - research/math-fleet/workers/w147/analytic/WPRealAxisSign.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w147-real-axis-sign
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w147/analytic
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w147-analytic-replay
+          path: provider
+          repository: tharunekam/math-work
+          run-id: 47507752647
+          github-token: ${{ github.token }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c6583494d16328cfc55f03a2569440f7e713eea0
+          path: upstream-prior
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R3.H1.R1.H1.lean
+      - name: Check the archived coefficient at one, reciprocal and sign theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results modules
+          test "$(cat provider/worker-commit.txt)" = fd366bbfd7189c63b5546e4e983671e75af21173
+          (cd provider && sha256sum -c provider-oleans.sha256)
+          cp provider/AcceptedAbscissa.olean* modules/
+          python3 - <<'PYTHON'
+          from hashlib import sha256
+          from pathlib import Path
+          raw=Path("upstream-prior/proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R3.H1.R1.H1.lean").read_bytes()
+          assert sha256(raw).hexdigest()=="ea859245507ca2fac16171ee83a660fc97c525189cb4c620bff82ddbaae20414"
+          lines=raw.splitlines(keepends=True)[7504:7536]
+          assert lines[0]==b"namespace A5Anchor\n" and lines[-1]==b"end A5Anchor\n"
+          Path("modules/PriorCoefficientOne.lean").write_bytes(b"import AcceptedAbscissa\n\n"+b"".join(lines))
+          PYTHON
+          cp worker/research/math-fleet/workers/w147/analytic/{WPReciprocal,WPReflection,WPRealAxisSign}.lean modules/
+          git -C worker rev-parse HEAD > results/worker-commit
+          git -C upstream-prior rev-parse HEAD > results/upstream-prior-commit
+          cp provider/provider-oleans.sha256 results/
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan.sh"
+          sh "$RUNNER_TEMP/elan.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          export LEAN_PATH="$GITHUB_WORKSPACE/modules:$(lake env printenv LEAN_PATH | python3 -c 'import os,sys; print(os.pathsep.join(map(os.path.abspath, sys.stdin.read().strip().split(os.pathsep))))')"
+          cd ../modules
+          sha256sum *.lean > ../results/source-sha256.txt
+          for module in PriorCoefficientOne WPReflection WPReciprocal WPRealAxisSign; do
+            /usr/bin/time -v -o "../results/$module.resources" lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "../results/$module.log"
+          done
+          sha256sum *.olean > ../results/module-sha256.txt
+          cp {PriorCoefficientOne,WPReflection,WPReciprocal,WPRealAxisSign}.olean ../results/
+          cp PriorCoefficientOne.lean ../results/
+
+          python3 - <<'PY'
+          from pathlib import Path
+          lines=Path('../results/WPRealAxisSign.log').read_text().splitlines()
+          for name in ('positive_on_real_ray','leading_positive_iff_right'):
+              matches=[l for l in lines if l.startswith("'WPRealAxisSign."+name+"'")]
+              assert len(matches)==1, (name,matches)
+              line=matches[0]
+              axioms=[] if 'does not depend on any axioms' in line else line.split('[')[-1].rstrip(']').split(', ')
+              assert set(axioms) <= {'propext','Classical.choice','Quot.sound'}, (name,axioms)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w147-real-axis-sign
+          path: results/
