@@ -30,12 +30,12 @@ noncomputable def cliqueSupport {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n
   classical
   exact univ.filter fun i => v ∈ C.A i
 
-/-- Transfer a coloring theorem for rank-r supports to the graph of an EFL
+/-- Transfer a coloring theorem for bounded-rank supports to the graph of an EFL
 configuration. Only shared vertices are used to build the support family. -/
-theorem uniform_configuration_of_families {V : Type*} {n r : ℕ}
+theorem bounded_configuration_of_families {V : Type*} {n r R : ℕ}
     (C : Erdos19.EFLConfig V n) (hr : 2 ≤ r)
-    (uniform : ∀ v ∈ C.sharedSet, (cliqueSupport C v).card = r)
-    (families : ∀ K : Finset (Finset (Fin n)), (∀ A ∈ K, A.card = r) →
+    (bounds : ∀ v ∈ C.sharedSet, r ≤ (cliqueSupport C v).card ∧ (cliqueSupport C v).card ≤ R)
+    (families : ∀ K : Finset (Finset (Fin n)), (∀ A ∈ K, r ≤ A.card ∧ A.card ≤ R) →
       (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) → K.card ≤ C.sharedSet.card →
       ∃ d : K → Fin n, ∀ A B : K, A ≠ B → (A.val ∩ B.val).Nonempty → d A ≠ d B) :
     C.graph.chromaticNumber = n := by
@@ -53,10 +53,10 @@ theorem uniform_configuration_of_families {V : Type*} {n r : ℕ}
     exact card_le_one.mp (C.inter_le i j ij) u
       (mem_inter.mpr ⟨incidence.mp vi.1, incidence.mp vj.1⟩) v
       (mem_inter.mpr ⟨incidence.mp vi.2, incidence.mp vj.2⟩)
-  have rankK : ∀ A ∈ K, A.card = r := by
+  have rankK : ∀ A ∈ K, r ≤ A.card ∧ A.card ≤ R := by
     intro A hA
     obtain ⟨u, hu, rfl⟩ := mem_image.mp hA
-    exact uniform u hu
+    exact bounds u hu
   have linK : ∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1 := by
     intro A hA B hB ne
     obtain ⟨u, _, rfl⟩ := mem_image.mp hA
@@ -81,12 +81,26 @@ theorem uniform_configuration_of_families {V : Type*} {n r : ℕ}
     intro eqn
     have tiny := lin ne
     rw [eqn, inter_self] at tiny
-    have rank : (s v).card = r := uniform v mv
+    have rank : r ≤ (s v).card := (bounds v mv).1
     omega
   have hit : (s u ∩ s v).Nonempty := ⟨i, mem_inter.mpr ⟨incidence.mpr hu, incidence.mpr hv⟩⟩
   apply good ⟨s u, mem_image_of_mem s mu⟩ ⟨s v, mem_image_of_mem s mv⟩
     (fun eqn => distinct (congrArg Subtype.val eqn)) hit
   simpa only [col, dif_pos mu, dif_pos mv] using same
+
+/-- Transfer for the special case in which all shared vertices have the
+same multiplicity. -/
+theorem uniform_configuration_of_families {V : Type*} {n r : ℕ}
+    (C : Erdos19.EFLConfig V n) (hr : 2 ≤ r)
+    (uniform : ∀ v ∈ C.sharedSet, (cliqueSupport C v).card = r)
+    (families : ∀ K : Finset (Finset (Fin n)), (∀ A ∈ K, A.card = r) →
+      (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) → K.card ≤ C.sharedSet.card →
+      ∃ d : K → Fin n, ∀ A B : K, A ≠ B → (A.val ∩ B.val).Nonempty → d A ≠ d B) :
+    C.graph.chromaticNumber = n := by
+  apply bounded_configuration_of_families (R := r) C hr
+    (fun v hv => ⟨(uniform v hv).ge, (uniform v hv).le⟩)
+  intro K bounds linear small
+  exact families K (fun A ha => le_antisymm (bounds A ha).2 (bounds A ha).1) linear small
 
 /-- Erdős 19 for configurations with uniform shared-vertex multiplicity and
 the displayed bound on the number of shared vertices. -/
