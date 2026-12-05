@@ -10,6 +10,10 @@ open scoped Classical ComplexConjugate
 noncomputable def shells (P : Finset ℝ) (U : Finset ℂ) : Finset ℂ :=
   (P ×ˢ U).image (fun p => (p.1:ℂ)*p.2)
 
+private theorem mem_shells {P : Finset ℝ} {U : Finset ℂ} {r : ℝ} {u : ℂ}
+    (hr : r∈P) (hu : u∈U) : (r:ℂ)*u∈shells P U :=
+  mem_image.mpr ⟨(r,u),mem_product.mpr ⟨hr,hu⟩,rfl⟩
+
 private noncomputable def realize (v : (ℝ × ℝ) × ℂ) : ℝ × ℂ :=
   (v.1.1^2-2*v.1.2,(v.1.2:ℂ)*v.2)
 
@@ -78,8 +82,8 @@ theorem signatures_eq {P Q : Finset ℝ} {U : Finset ℂ}
     obtain ⟨hk,vU⟩ := mem_product.mp kv
     obtain ⟨⟨r,s⟩,rs,rfl⟩ := mem_image.mp hk
     obtain ⟨rP,sQ⟩ := mem_product.mp rs
-    have hr : (r:ℂ)*(1:ℂ)∈shells P U := mem_image_of_mem _ (mem_product.mpr ⟨rP,one⟩)
-    have hs : (s:ℂ)*v∈shells Q U := mem_image_of_mem _ (mem_product.mpr ⟨sQ,vU⟩)
+    have hr : (r:ℂ)*(1:ℂ)∈shells P U := mem_shells rP one
+    have hs : (s:ℂ)*v∈shells Q U := mem_shells sQ vU
     refine mem_image.mpr ⟨((r:ℂ)*1,(s:ℂ)*v),mem_product.mpr ⟨hr,hs⟩,?_⟩
     simpa only [map_one,mul_one] using
       shell_signature (u:=1) (v:=v) (posP r rP) (posQ s sQ) (unit 1 one) (unit v vU)
