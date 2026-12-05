@@ -43,27 +43,37 @@ def inspect(entry):
     zipped=folder/"original.zip"
     zipped.write_bytes(raw)
     review=folder/"immutable-provenance.json"
-    checker=SOURCE.parent/"candidate/gate-language/spatial-check/audit_scoped.py"
-    findings={}
-    with zipfile.ZipFile(zipped) as file:
-        receipt=json.loads(file.read("receipt.json"))
-        for name,module in receipt["files"].items():
-            if module["passed"]:
-                continue
-            issues=[x for x in module["diagnostics"] if x.get("severity") in {"warning","error"}]
-            stderr=file.read(name+".stderr").decode()
-            findings[name]={"exit":module["exit"],"diagnostics":issues,"stderr":stderr}
-            for item in issues:
-                print("ORIGINAL_DIAGNOSTIC",run,name,json.dumps(item,ensure_ascii=False),flush=True)
-            if stderr:
-                print("ORIGINAL_STDERR",run,name,json.dumps(stderr),flush=True)
+    profile=entry.get("profile","scoped")
+    assert profile in {"scoped","center","canonical","interrupted-three"}
     report=folder/"diagnostics.json"
-    report.write_text(json.dumps(findings,indent=2)+"\n")
-    subprocess.run([sys.executable,str(checker),str(zipped),str(ROOT),sha,entry["digest"],
-                    str(run),str(job),str(artifact),str(review)],check=True)
-    audited=json.loads(review.read_bytes())
-    assert audited["source_commit"]==sha and audited["run"]==run and audited["job"]==job
-    assert all(module["passed"]==audited["modules"][name]["passed"] for name,module in receipt["files"].items())
+    if profile=="canonical":
+        from canonical_replay import canonical
+        audited=canonical(entry,zipped,folder)
+    elif profile=="interrupted-three":
+        from interrupted_three import interrupted
+        audited=interrupted(entry,zipped,folder,api)
+    else:
+        checker=SOURCE.parent/("candidate/center-coverage/audit_original.py" if profile=="center" else "candidate/gate-language/spatial-check/audit_scoped.py")
+        findings={}
+        with zipfile.ZipFile(zipped) as file:
+            receipt=json.loads(file.read("receipt.json"))
+            for name,module in receipt["files"].items():
+                if module["passed"]:
+                    continue
+                issues=[x for x in module["diagnostics"] if x.get("severity") in {"warning","error"}]
+                stderr=file.read(name+".stderr").decode()
+                findings[name]={"exit":module["exit"],"diagnostics":issues,"stderr":stderr}
+                for item in issues:
+                    print("ORIGINAL_DIAGNOSTIC",run,name,json.dumps(item,ensure_ascii=False),flush=True)
+                if stderr:
+                    print("ORIGINAL_STDERR",run,name,json.dumps(stderr),flush=True)
+        report=folder/"diagnostics.json"
+        report.write_text(json.dumps(findings,indent=2)+"\n")
+        subprocess.run([sys.executable,str(checker),str(zipped),str(ROOT),sha,entry["digest"],
+                        str(run),str(job),str(artifact),str(review)],check=True)
+        audited=json.loads(review.read_bytes())
+        assert audited["source_commit"]==sha and audited["run"]==run and audited["job"]==job
+        assert all(module["passed"]==audited["modules"][name]["passed"] for name,module in receipt["files"].items())
     objects={v.name:oid(v.read_bytes()) for v in (zipped,review,report)}
     print("ORIGINAL_CHECK",json.dumps({"run":run,"job":job,"source":sha,"status":record["conclusion"],
           "passed":audited["passed"],"clean_modules":sum(m["passed"] for m in audited["modules"].values()),
