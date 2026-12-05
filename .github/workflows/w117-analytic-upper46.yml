@@ -1,0 +1,49 @@
+name: Check the Green17 46-cell red upper bound
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/pair/selection.json']
+permissions:
+  contents: read
+jobs:
+  upper:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check the two-band geometry and all 1,199 finite subclaims in the ordinary kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          work="$RUNNER_TEMP/upper"
+          mkdir -p "$work" "$root/pair-results"
+          cp "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/"*.lean "$work/"
+          cp "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/fast/UpperRollup.lean" "$work/"
+          cp "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/pair/"{FastPair,PairGlobal,Final96}.lean "$work/"
+          cp "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/pair/generate_pair.py" "$work/"
+          cd "$work"
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          printf '%s\n' 'leanprover/lean4:v4.33.1' > lean-toolchain
+          lean --version | tee "$root/pair-results/version.txt"
+          export LEAN_PATH="$PWD"
+          python3 -I "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/generate_upper_parts.py"
+          python3 -I generate_pair.py | tee "$root/pair-results/search-partition.txt"
+          printf '%s  %s\n' 934a93a02357e340ba48bc14a812ee3b90708e896a46eaa4fe9b13df27c3deda PairTable.lean | sha256sum -c -
+          for name in UpperBase UpperRollup FastPair PairGlobal PairTable $(printf 'UpperPart%s ' {0..13}) Upper23 Final96; do
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$name.olean" "$name.lean" 2>&1 | tee "$root/pair-results/$name.log"
+            sha256sum "$name.lean" "$name.olean" | tee -a "$root/pair-results/hashes.txt"
+          done
+          tar -cJf "$root/pair-results/ordinary-objects.tar.xz" -- *.olean
+          cp PairTable.lean "$root/pair-results/"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-upper-46
+          path: pair-results
