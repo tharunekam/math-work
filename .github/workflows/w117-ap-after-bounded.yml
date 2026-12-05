@@ -10,11 +10,15 @@ env:
   NUMERIC_HEAD: 63b27edae5ef7c1ee69005e8f3e09673a09f55af
 jobs:
   numerical:
+    permissions:
+      actions: write
+      contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     outputs:
       id: ${{ steps.confirm.outputs.id }}
       digest: ${{ steps.confirm.outputs.digest }}
+      source_head: ${{ steps.confirm.outputs.source_head }}
     steps:
       - name: Wait once for the existing bounded kernel run then authenticate its successful root
         id: confirm
@@ -22,6 +26,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          old="repos/$GITHUB_REPOSITORY/actions/runs/47514946563"
+          gh api "$old" > prior-guard.json
+          python3 - <<'PY'
+          import json
+          x=json.load(open("prior-guard.json"))
+          assert x["head_branch"]=="research/math-fleet/w117-chunks" and x["head_sha"]=="cc01b4f7a59699a2b25eee8d93abbe7555da533c"
+          assert x["path"]==".github/workflows/w117-ap-after-bounded.yml"
+          PY
+          if [[ "$(jq -r .status prior-guard.json)" != completed ]]; then
+            gh api --method POST "$old/cancel" || true
+          fi
           api="repos/$GITHUB_REPOSITORY/actions/runs/47512136991"
           while true; do
             if ! gh api "$api" > run.tmp; then sleep 120; continue; fi
@@ -48,6 +63,16 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"],"a") as f: print(f"id={a['id']}\ndigest={digest}",file=f)
           print("Verified numerical artifact",a["id"],digest)
           PY
+          while true; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/w117-ap-45-algebra.yml/runs?branch=research%2Fmath-fleet%2Fw117-chunks&status=success&per_page=20" > successful-model-bindings.json
+            head="$(jq -r '[.workflow_runs[] | select(.head_branch=="research/math-fleet/w117-chunks" and .created_at >= "2026-12-05T12:10:00Z" and .conclusion=="success")] | first | .head_sha // empty' successful-model-bindings.json)"
+            if [[ "$head" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "source_head=$head" >> "$GITHUB_OUTPUT"
+              echo "Use the genuinely checked symbolic append and original-CNF sources at $head"
+              break
+            fi
+            sleep 120
+          done
   verify:
     needs: numerical
     env:
@@ -61,6 +86,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ needs.numerical.outputs.source_head }}
           path: evidence
           persist-credentials: false
           sparse-checkout: |
@@ -135,6 +161,7 @@ jobs:
               with tarfile.open(fileobj=io.BytesIO(z.read(name)),mode="r:xz") as t:
                   pathlib.Path("imports/PureCut.olean").write_bytes(t.extractfile("PureCut.olean").read())
           PY
+          export GITHUB_SHA="$(git -C evidence rev-parse HEAD)"
           cd formal
           lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD/../imports:$LEAN_PATH"; python3 compile_module.py APWindow APPlacements APTrue APFromModel NegativeClause APOnOriginal APAppend APStrengthen'
           mkdir -p ../results/checked
@@ -196,6 +223,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ needs.numerical.outputs.source_head }}
           path: evidence
           persist-credentials: false
           sparse-checkout: |
@@ -246,6 +274,7 @@ jobs:
                   pathlib.Path("imports/PureCut.olean").write_bytes(t.extractfile("PureCut.olean").read())
           PY
           cp "$p/"{APEndpoint.lean,APDirectSubsumption.lean,APEndpointTrue.lean,compile_module.py} formal/
+          export GITHUB_SHA="$(git -C evidence rev-parse HEAD)"
           cd formal
           lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD/../imports:$LEAN_PATH"; python3 compile_module.py APDirectSubsumption APEndpoint APEndpointTrue'
           grep -F "'GreenAPEndpoint.original_unsat_of_effective44' depends on axioms:" APEndpointTrue.log
