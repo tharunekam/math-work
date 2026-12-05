@@ -94,7 +94,7 @@ def replay(rows,ambient,path):
     expected=set()
     for r in rows:
         a,b=r['a'],r['b'];L=r['degree']-1
-        threshold=(2*(1+L*L*(2*L-3))+12)**2
+        threshold=44*((-a)*b)**3 if a<0 else (2*(1+L*L*(2*L-3))+12)**2
         for m in range(6,threshold.bit_length()):
             if 2**m>=threshold:continue
             n=2*m;M=2**n-1
