@@ -1,0 +1,59 @@
+name: W102 census and constructive positive continuation
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - '.github/workflows/w102-progress-waves.yml'
+      - '.github/workflows/w102-progress-runner.yml'
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/*.py'
+permissions:
+  contents: write
+jobs:
+  positive_1:
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, '[w102-progress] ')
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: positive
+  positive_2:
+    needs: positive_1
+    if: needs.positive_1.outputs.more == 'true'
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: positive
+  positive_3:
+    needs: positive_2
+    if: needs.positive_2.outputs.more == 'true'
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: positive
+  positive_4:
+    needs: positive_3
+    if: needs.positive_3.outputs.more == 'true'
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: positive
+  census_1:
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, '[w102-progress] ')
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: census
+  census_2:
+    needs: census_1
+    if: needs.census_1.outputs.more == 'true'
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: census
+  census_3:
+    needs: census_2
+    if: needs.census_2.outputs.more == 'true'
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: census
+  census_4:
+    needs: census_3
+    if: needs.census_3.outputs.more == 'true'
+    uses: ./.github/workflows/w102-progress-runner.yml
+    with:
+      kind: census
