@@ -4,7 +4,7 @@ Let A minimize diameter among n-point planar sets of attained minimum distance o
 
 $$ k\ge D. $$
 
-The assertion concerns the original A, including when it has additional unit contacts, free points or additional diameters connecting different components. This is a written argument. The previous row count is a kernel-checked theorem for a configuration chosen to minimize its contact counts globally. The version with inherited labeled edges below requires a generalization of that theorem. Two preliminary Lean files accompany the argument. The generalization and the final inequality do not yet have a Lean receipt.
+The assertion concerns the original A, including when it has additional unit contacts, free points or additional diameters connecting different components. The row count with inherited labeled edges is now verified in Lean. The checker replayed its ten pinned prerequisites and audited the full axiom dependencies of the new declarations. The passage from that row count to the sharp exterior-walk bound and the circular-arc estimates are written arguments. [Hereditary row-count receipt](https://github.com/tharunekam/math-work/blob/5f3e38ef681001ad01cc43647a2c281fbed53520/research/math-fleet/workers/w57/erdos99/receipts/row-021791d/row-receipt.json)
 
 ## Keeping diameter chords from the original configuration
 
