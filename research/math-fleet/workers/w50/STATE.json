@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T23:32:22Z",
+  "updated_at": "2026-12-05T23:57:08Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -30,9 +30,14 @@
     "theorem": "The unconditional theorem Erdos132.Seven.two_rare_of_card_seven compiled on Lean 4.33.1 with propext, Classical.choice and Quot.sound. The 81-module green run also verified Erdos132.Seven.four_anchor_eight_impossible.",
     "status": "SUBMITTED",
     "signed_receipt": "https://lefttosolve.com/r/36282",
-    "last_main_absent": "87dc6e6f1ea565cefba9f695a98b12c2bf615bb3",
+    "last_main_absent": {
+      "at": "2026-12-05T23:57:08Z",
+      "upstream": "59d40954bce334e5dab6607ac79ec70648461fb2",
+      "path": "proofs/erdos-132.R1.H1.R2.H3.R1.H1.lean",
+      "http": 404
+    },
     "individual_receipt_state": "queued",
-    "last_live_check": "2026-12-05T22:45Z"
+    "last_live_check": "2026-12-05T23:57:08Z"
   },
   "upstream_pr": null,
   "continuation": "Scheduled W50 research may resume under the same guarded logical ownership. Confirm branch head and registry before writing.",
@@ -401,8 +406,8 @@
       }
     },
     "artifact_preflight": {
-      "source": "86786a270d3213c64b93a9c24728d19fc4f56d70",
-      "artifacts_verified": 10,
+      "source": "f58220972a0e3cb30e876e9fe28005b81929077a",
+      "artifacts_verified": 11,
       "artifacts_required": 13,
       "negative_tests": 16,
       "pinned": [
@@ -496,6 +501,15 @@
           "run": 47558113564,
           "digest": "424c017591e924c6aecdc6814b55f9f28efe0d5c7cd7488d742787e28b0a6f98",
           "job": 145792901190
+        },
+        {
+          "name": "six-index-shard-1",
+          "id": 15958892119,
+          "size_in_bytes": 171514930,
+          "source": "f64de3ca6e0fd70ef0f7768740a8f14912984966",
+          "run": 47558113564,
+          "digest": "8ac2908aed0571b47de2a60336407c629732fe6fb23e0dcb25e3047d7bcebebd",
+          "job": 145792901168
         }
       ],
       "strict_object_inventory": "b0a0593f7f5a64058151f50c856dcb5e174230a9",
@@ -503,14 +517,13 @@
       "indexed_replacement": 47558113564,
       "missing": [
         "w50-early-six-objects",
-        "six-index-shard-1",
         "six-index-final"
       ],
       "public_classifier_run": 47557568547,
       "joined_consumer_run": 47572200826,
       "remaining_producers": {
-        "indexed": "shard 1 active. Final assembly depends on all eight shards in the same workflow.",
-        "early": "Foundation passed; parent jobs 0,4,7 active at 23:28 UTC; combined object waits for all parents."
+        "indexed": "All eight shard jobs passed. Assembly job 145870895081 queued.",
+        "early": "Foundation passed. All eight parent jobs running. Combined object waits on them."
       }
     },
     "exact_model_incidences": {
@@ -1593,6 +1606,13 @@
         "kernel": 47582301086,
         "status": "EXACT_NUMERICAL_REPLAY; MODEL CATALOGUE KERNEL PENDING"
       }
+    },
+    "orbit_certificate": {
+      "coverage_source": "7f81233661eff97dc68f2b54c3aebc045ba3bf5b",
+      "coverage_run": 47583969017,
+      "distinct_source": "4a2b94d612811124b6c7908ac1f3d9670737089d",
+      "distinct_run": 47584756588,
+      "status": "CENSUS_KERNEL_ACCEPTED; ORBIT_KERNEL_PENDING"
     }
   },
   "fourteen_site_exact": {
@@ -2040,5 +2060,35 @@
       "receipt": "checks/native-rank-and-center-accepted-kernels.json",
       "scope": "IndependentDistanceClique and two-anchor algebraic reconstruction accepted directly among 19 successful modules. The containing job also had other failed modules."
     }
+  },
+  "quadratic_lattice_height": {
+    "status": "SOURCE_AND_EXACT_REPLAY; PINNED_KERNEL_PENDING",
+    "height": "polynomial in number of sites after common squared-distance normalization",
+    "fixed_forms": "every positive-definite rational binary quadratic form up to scale",
+    "rational_model": "arbitrary coordinate denominators with normalized integral squared lengths in a fixed positive quadratic norm",
+    "sources": [
+      "552aa36cdd2aa7bb886f272c4ef106fd37ca7668",
+      "c5b9ddd8a2aafc6ad9d311618fc34fa808f465a7",
+      "08819d6d33a391825fa442dd3fa286e2433766b0"
+    ],
+    "gates": [
+      47584180890,
+      47585010230
+    ],
+    "replay": {
+      "triangular_configurations": 8188,
+      "triangular_prime_witnesses": 98256,
+      "rational_frames": 900,
+      "rational_pair_identities": 8622000,
+      "integral_binary_forms": 840,
+      "max_coordinate_denominator": 47246088417
+    }
+  },
+  "latest_guarded_specialization": {
+    "source": "53f53ac0d105d6259f706891e8117f20fd874ce2",
+    "status": "PINNED_KERNEL_PENDING",
+    "run": 47583567527,
+    "configurations": 4896,
+    "label_comparisons": 3060000
   }
 }

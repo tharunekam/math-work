@@ -1,0 +1,11 @@
+# Distinct rare cross lengths from multiple independently rotating templates
+
+Take finitely many finite planar templates A_i about a common pivot, omitting the pivot from each template. Fix a single unit complex parameter u and rotate template i by the angle represented by u^(2^i). For i<j the squared cross length at a,b is
+
+    ‖a‖²+‖b‖² − 2 Re(u^(2^j−2^i) b·conj(a)).
+
+For distinct ordered pairs i<j, the positive powers 2^j−2^i are different. For a given j they differ with i; every gap with smaller top index is less than 2^(j−1), whereas these gaps are at least 2^(j−1). A positive-frequency term of this form cannot be identically equal to one of a lower frequency because its upper Laurent coefficient is nonzero. With a common positive frequency, the constant energy and the complex coefficient can both be recovered from the Fourier expansion. Multiplication by u^M, for M the largest frequency involved in an equality, turns each collision among inequivalent rows into the vanishing of a nonzero ordinary polynomial. There are finitely many unit zeros. Cross speeds are positive, so all static within-body distances, including zero, can also be avoided by excluding finitely many phases.
+
+For all remaining phases, distinct body pairs have disjoint cross spectra, and the cross spectrum for bodies i,j has exactly |signatures(A_i,A_j)| values. A fixed common signature determines a matching in that body pair: fixing one site fixes the opposite site because that fixed site is nonzero and the coefficient is b·conj(a). No edges from a different pair of bodies or from a single body contribute that length. The complete placement therefore has at least ∑_{i<j}|signatures(A_i,A_j)| distinct rare distances. Additional within-body lengths may also qualify. The same proof allows inserting the pivot because the extra distances to it are static.
+
+In particular, if k nonempty templates each have m sites, at least binom(k,2)m cross values are rare. More generally each pair contributes at least the maximum of the two cardinalities, or its stronger per-shell occupancy bound. The finite-exception and cross-cardinality Lean sources are independent of the upstream statement; the last multiplicity paragraph gives the conventional rarity bridge.
