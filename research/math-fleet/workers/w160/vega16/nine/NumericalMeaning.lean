@@ -48,7 +48,10 @@ theorem cross_symm (k l : ℕ) (hk : bankOK k = true) (hl : bankOK l = true) :
   intro x _
   apply Finset.sum_congr rfl
   intro y _
-  rw [propext (rel_symm y x), Nat.mul_comm]
+  by_cases hxy : rel x y
+  · simp [hxy, (rel_symm x y).mp hxy, Nat.mul_comm]
+  · have hyx : ¬ rel y x := fun he => hxy ((rel_symm y x).mp he)
+    simp [hxy, hyx]
 
 theorem real_cross (k l : ℕ) (hl : bankOK l = true) :
     W160Interpolation.edge rel (half k) (half l) = (cross k l : ℝ) / 230400 := by
