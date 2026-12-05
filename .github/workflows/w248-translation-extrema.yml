@@ -1,0 +1,65 @@
+name: W248 translation extrema
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - '.github/workflows/w248-translation-extrema.yml'
+      - 'research/math-fleet/workers/w248/structure/translation-extrema/Transfer.lean'
+      - 'research/math-fleet/workers/w248/structure/translation-extrema/check_profiles.py'
+      - 'research/math-fleet/workers/w248/structure/translation-extrema/even-profiles.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute both registered-metric profiles for 129 even moduli
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet=research/math-fleet/workers/w248/structure/translation-extrema
+          data=research/math-fleet/workers/w03/runs/20261203T1025Z-mo515077/quotient
+          rev=277cef904c4ba684cc930a297acf6683f4d8746f
+          git fetch --no-tags --depth=1 origin "$rev"
+          mkdir -p receipt/raw
+          for file in crosscheck.jsonl extension.jsonl; do
+            git show "$rev:$data/$file" > "receipt/raw/$file"
+          done
+          python "$packet/check_profiles.py" receipt/raw > receipt/profiles.json
+          cmp "$packet/even-profiles.json" receipt/profiles.json
+          sha256sum "$packet/Transfer.lean" "$packet/check_profiles.py" receipt/profiles.json receipt/raw/*.jsonl > receipt/source.sha256
+          git rev-parse HEAD > receipt/commit
+      - name: Compile both transfer lemmas with the upstream Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet=research/math-fleet/workers/w248/structure/translation-extrema
+          curl -fLsS --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c - > receipt/toolchain.sha256
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version | tee receipt/lean.version
+          printf '%s\n' 'lean -j 1 -DwarningAsError=true research/math-fleet/workers/w248/structure/translation-extrema/Transfer.lean' > receipt/command
+          set +e
+          "$lean" -j 1 -DwarningAsError=true "$packet/Transfer.lean" > receipt/kernel.stdout 2> receipt/kernel.stderr
+          rc=$?
+          set -e
+          echo "$rc" > receipt/exit
+          cat receipt/kernel.stdout receipt/kernel.stderr
+          test "$rc" -eq 0
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          output = Path("receipt/kernel.stdout").read_text()
+          for theorem in ["unimodal_of_adjacent_sums", "layer_change"]:
+              assert re.search(r"\." + theorem + r"' (depends on axioms|does not depend on any axioms)", output), theorem
+          for axioms in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", output):
+              assert set(re.findall(r"[\w.]+", axioms)) <= {"Classical.choice", "propext", "Quot.sound"}, axioms
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w248-translation-extrema-receipt
+          path: receipt
