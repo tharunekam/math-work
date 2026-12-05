@@ -1,0 +1,129 @@
+name: W100 midpoint catalog bridge
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-midpoint-bridge.yml'
+      - 'research/math-fleet/workers/w100/midpoint-bridge/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        pin: [catalog, jones]
+    env:
+      PIN: ${{ matrix.pin }}
+      PACKET: research/math-fleet/workers/w100/midpoint-bridge
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-bridge/
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 237c6bd9971675c11cf329c99401b723f87e5f34
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            /statements/arxiv-2609.07551.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: JD-Jones-ASES/EuclideanMidpointRigidity
+          ref: 4929a3c843e8b8c2905581575d9d5644694e0c79
+          path: jones
+          persist-credentials: false
+      - if: matrix.pin == 'catalog'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matched Lean and Mathlib and record source hashes
+        run: |
+          set -euo pipefail
+          mkdir results
+          for project in work jones canonical; do git -C "$project" rev-parse HEAD > "results/$project.sha"; done
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          if test "$PIN" = catalog; then
+            cd formal
+            git rev-parse HEAD > ../results/formal.sha
+            cp -r ../jones/EuclideanMidpointRigidity .
+            file=EuclideanMidpointRigidity/PolynomialGerms.lean
+            echo "3868f745b06676ec80c307e1e70b2c02dc90ddd4ace24f5e6f0af24f49a48ab8  $file" | sha256sum -c -
+            sed -i 's/^public import Mathlib.Topology.Algebra.Order.Polynomial$/public import Mathlib.Analysis.Polynomial.Basic/' "$file"
+            diff -u "../jones/$file" "$file" > ../results/catalog-port.patch || test "$?" = 1
+            printf '\n[[lean_lib]]\nname = "EuclideanMidpointRigidity"\n' >> lakefile.toml
+            wanted=0df444a360eaa60ab8c11dca51a86af692955474
+          else
+            cd jones
+            wanted=fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          fi
+          echo "PROJECT=$PWD" >> "$GITHUB_ENV"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = "$wanted"
+      - name: Check unmodified registered statement and four interface helpers
+        run: |
+          set -euo pipefail
+          root=$PWD
+          cd "$PROJECT"
+          mkdir -p OMAStatements
+          cp "$root/canonical/statements/arxiv-2609.07551.lean" OMAStatements/S_arxiv_2609_07551.lean
+          sha256sum OMAStatements/S_arxiv_2609_07551.lean | tee "$root/results/statement.sha256"
+          lake env lean -o OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean
+          cp "$root/work/$PACKET/"*.lean .
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o BridgeCore.olean BridgeCore.lean' |& tee "$root/results/core.log"
+      - name: Check the ten-module Green representative and endpoint bridge
+        run: |
+          set -euo pipefail
+          root=$PWD
+          cd "$PROJECT"
+          lake build +EuclideanMidpointRigidity.CanonicalPairs |& tee "$root/results/jones-bvp.log"
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o JonesAdapter.olean JonesAdapter.lean' |& tee "$root/results/adapter.log"
+      - name: Check the exact goal against JD Jones's rigidity theorem
+        run: |
+          set -euo pipefail
+          root=$PWD
+          cd "$PROJECT"
+          lake build +EuclideanMidpointRigidity.Rigidity |& tee "$root/results/jones-rigidity.log"
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o JonesConclusion.olean JonesConclusion.lean' |& tee "$root/results/conclusion.log"
+      - name: Extract kernel declaration dependencies for size measurement
+        run: |
+          set -euo pipefail
+          root=$PWD
+          cd "$PROJECT"
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean Reachability.lean' > "$root/results/reachable.log"
+          sed -n 's/^W100DECL //p' "$root/results/reachable.log" > "$root/results/reachable.jsonl"
+          test -s "$root/results/reachable.jsonl"
+          sed -n 's/^W100RANGE //p' "$root/results/reachable.log" > "$root/results/ranges.jsonl"
+          test -s "$root/results/ranges.jsonl"
+          mkdir "$root/prune-source"
+          cp -r "$PROJECT/EuclideanMidpointRigidity" "$root/prune-source/"
+          cp "$root/jones/LICENSE" "$root/prune-source/LICENSE"
+          python "$root/work/$PACKET/prune_jones.py" "$root/prune-source" "$root/results/ranges.jsonl" "$root/pruned"
+          cp "$root/pruned/pruning.json" "$root/results/pruning.json"
+          wc -l "$root/results/reachable.jsonl"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-bridge-${{ matrix.pin }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
