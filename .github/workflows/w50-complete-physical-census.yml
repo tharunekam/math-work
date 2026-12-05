@@ -107,18 +107,18 @@ jobs:
           packet=research/math-fleet/workers/w50/runs/20261204-erdos132/finite
           units=(ExtensionCensusCore ThirteenCutCore ExtensionCensusGeometry)
           for u in "${units[@]}"; do cp "fleet/$packet/$u.lean" formal/; done
-          cp "evidence/$packet/IndexedOctalEncoding.lean" "evidence/$packet/FinitePaletteCensus.lean" "evidence/$packet/PackedTriangle.lean" "evidence/$packet/SpectrumPacking.lean" "evidence/$packet/PhysicalWordFrequency.lean" formal/
+          cp "evidence/$packet/IndexedOctalEncoding.lean" "evidence/$packet/FinitePaletteCensus.lean" "evidence/$packet/PackedTriangle.lean" "evidence/$packet/SpectrumPacking.lean" "evidence/$packet/EqualityPattern.lean" "evidence/$packet/PhysicalWordFrequency.lean" formal/
           cmp fleet/"$packet"/ExtensionCensusCore.lean enumeration/ExtensionCensusCore.lean
           (cd enumeration && sha256sum --quiet -c SHA256SUMS)
           sha256sum enumeration/WordFrequencyCensus.lean enumeration/WordFrequencyCensus.olean enumeration/SHA256SUMS | tee results/verified-census-inputs.txt
           cp upstream/statements/erdos-132.lean formal/OMAStatements/S_erdos_132.lean
-          sha256sum upstream/statements/erdos-132.lean fleet/"$packet"/{ExtensionCensusCore,ThirteenCutCore,ExtensionCensusGeometry}.lean "evidence/$packet/IndexedOctalEncoding.lean" "evidence/$packet/FinitePaletteCensus.lean" "evidence/$packet/PackedTriangle.lean" "evidence/$packet/SpectrumPacking.lean" "evidence/$packet/PhysicalWordFrequency.lean" | tee results/source-hashes.txt
+          sha256sum upstream/statements/erdos-132.lean fleet/"$packet"/{ExtensionCensusCore,ThirteenCutCore,ExtensionCensusGeometry}.lean "evidence/$packet/IndexedOctalEncoding.lean" "evidence/$packet/FinitePaletteCensus.lean" "evidence/$packet/PackedTriangle.lean" "evidence/$packet/SpectrumPacking.lean" "evidence/$packet/EqualityPattern.lean" "evidence/$packet/PhysicalWordFrequency.lean" | tee results/source-hashes.txt
           for q in fleet upstream evidence formal; do git -C "$q" rev-parse HEAD; done | tee results/commits.txt
           cd formal
           export LEAN_PATH="$PWD:$GITHUB_WORKSPACE/enumeration:$(lake env printenv LEAN_PATH)"
           lean --version | tee ../results/version.txt
           cp ../enumeration/ExtensionCensusCore.olean* .
-          for u in OMAStatements/S_erdos_132 ThirteenCutCore ExtensionCensusGeometry IndexedOctalEncoding FinitePaletteCensus PackedTriangle SpectrumPacking; do
+          for u in OMAStatements/S_erdos_132 ThirteenCutCore ExtensionCensusGeometry IndexedOctalEncoding FinitePaletteCensus PackedTriangle SpectrumPacking EqualityPattern; do
             echo "lean -o $u.olean $u.lean"
             lean -o "$u.olean" "$u.lean" 2>&1 | tee "../results/$(basename "$u").log"
           done
@@ -128,7 +128,7 @@ jobs:
           from pathlib import Path
           import re
           out=Path('../results/kernel.log').read_text()
-          expected={'realized_candidate','realized_set'}
+          expected={'realized_candidate','realized_set','realized_equality_pattern'}
           found=dict(re.findall(r"'Erdos132\.WordFrequency\.([^']+)' depends on axioms: \[([^\]]*)\]",out))
           assert expected==set(found),found
           assert all({x.strip() for x in v.split(',')} <= {'propext','Classical.choice','Quot.sound'} for v in found.values()),found

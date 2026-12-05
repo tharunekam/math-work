@@ -1,6 +1,7 @@
 import FinitePaletteCensus
 import WordFrequencyCensus
 import SpectrumPacking
+import EqualityPattern
 
 namespace Erdos132.WordFrequency
 open Finset
@@ -29,6 +30,17 @@ theorem realized_set {A : Finset Plane}
   have bound := realized_candidate member p.site p.length p.measurements
   simpa only [p.site_range] using bound
 
+/-- The edge-equality relation alone identifies the physical realization of
+a catalogue word. No real labels or distances are supplied separately. -/
+theorem realized_equality_pattern {word : ℕ}
+    (member : ∃ group ∈ census, ∃ piece ∈ group, word ∈ piece) (f : Vertex ↪ Plane)
+    (pattern : ∀ e g : Erdos132.PackedTriangle.Edge,
+      Erdos132.EqualityPattern.code word e = Erdos132.EqualityPattern.code word g ↔
+      Erdos132.EqualityPattern.radius f e = Erdos132.EqualityPattern.radius f g) :
+    3 ≤ (rareDistances (univ.map f)).card :=
+  Erdos132.EqualityPattern.three_rare f pattern (verified member)
+
 end Erdos132.WordFrequency
 #print axioms Erdos132.WordFrequency.realized_candidate
 #print axioms Erdos132.WordFrequency.realized_set
+#print axioms Erdos132.WordFrequency.realized_equality_pattern
