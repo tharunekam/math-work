@@ -1,4 +1,4 @@
-import Mathlib
+import TwoUniversalLines
 
 open Finset
 
@@ -89,6 +89,27 @@ private theorem nonpencil_bound {n r : ℕ} (I : Finset (Finset (Fin n)))
       _ ≤ ∑ _v ∈ A, (r - 1) := sum_le_sum localBound
       _ = r * (r - 1) := by simp [hunif A hA]
   rw [card_erase_of_mem hA] at count
+  omega
+
+/-- A family larger than both the pencil and nonpencil bounds has two
+disjoint lines. Applied to unique blockers, these give different mobile holes. -/
+theorem disjoint_above_clique_bounds {n r : ℕ} (I : Finset (Finset (Fin n)))
+    (hr : 2 ≤ r) (size : ∀ A ∈ I, A.card = r)
+    (linear : ∀ A ∈ I, ∀ B ∈ I, A ≠ B → (A ∩ B).card ≤ 1)
+    (abovePencil : (n - 1) / (r - 1) < I.card)
+    (aboveNonpencil : r * (r - 1) + 1 < I.card) :
+    ∃ A ∈ I, ∃ B ∈ I, A ≠ B ∧ Disjoint A B := by
+  classical
+  by_contra! allMeet
+  have misses (v : Fin n) : ∃ C ∈ I, v ∉ C := by
+    by_contra! center
+    have whole : I.filter (fun C => v ∈ C) = I :=
+      filter_eq_self.mpr center
+    have bound := pencil_degree_bound I hr (fun C hC => (size C hC).ge) linear v
+    rw [whole] at bound
+    omega
+  have bound := nonpencil_bound I size linear (fun A hA B hB ne =>
+    not_disjoint_iff_nonempty_inter.mp (allMeet A hA B hB ne)) misses
   omega
 
 /-- In a deficient packing, U consists of uncovered lines meeting all of W,

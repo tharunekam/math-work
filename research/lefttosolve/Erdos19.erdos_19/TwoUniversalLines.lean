@@ -35,6 +35,13 @@ private theorem pencil_count {n r : ℕ} (W : Finset (Finset (Fin n)))
     _ ≤ ((univ : Finset (Fin n)).erase v).card := card_le_card cover
     _ = n - 1 := by rw [card_erase_of_mem (mem_univ v), card_univ, Fintype.card_fin]
 
+/-- The maximum number of rank-at-least-r lines through a point. -/
+theorem pencil_degree_bound {n r : ℕ} (W : Finset (Finset (Fin n)))
+    (hr : 2 ≤ r) (size : ∀ C ∈ W, r ≤ C.card)
+    (linear : ∀ A ∈ W, ∀ B ∈ W, A ≠ B → (A ∩ B).card ≤ 1) (v : Fin n) :
+    (W.filter (fun C => v ∈ C)).card ≤ (n - 1) / (r - 1) :=
+  (Nat.le_div_iff_mul_le (show 0 < r - 1 by omega)).mpr (pencil_count W size linear v)
+
 /-- Outside the pencil at the intersection of A and B, a line meeting both
 is uniquely identified by its two intersection points. -/
 theorem two_transversals {n : ℕ} (W : Finset (Finset (Fin n)))
