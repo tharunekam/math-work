@@ -1,0 +1,19 @@
+name: Compare original Lean blobs on newly merged previous pull requests
+on:
+  push:
+    branches: [research/math-fleet/w40-continuation-3a5d]
+    paths:
+      - 'research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/dec5-cleanup/**'
+      - '.github/workflows/w40-previous-merged-blob-check.yml'
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/dec5-cleanup
+      - run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/dec5-cleanup/compare_previous_merges.py
