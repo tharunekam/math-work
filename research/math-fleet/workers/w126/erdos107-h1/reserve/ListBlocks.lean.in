@@ -1,0 +1,79 @@
+namespace W126Blocks
+open W134Resolution
+
+/-- The head is the most recently derived clause. A missing entry gives a tautology. -/
+def entry : List Clause → Nat → Clause
+  | [], _ => taut
+  | c :: _, 0 => c
+  | _ :: cs, k+1 => entry cs k
+
+def Known (v : Valuation) : List Clause → Prop
+  | [] => True
+  | c :: cs => Sat v c ∧ Known v cs
+
+theorem entry_sat {v : Valuation} {a : List Clause} (h : Known v a) (j : Nat) :
+    Sat v (entry a j) := by
+  induction a generalizing j with
+  | nil => exact taut_sat _
+  | cons c cs ih =>
+    cases j with
+    | zero => exact h.1
+    | succ j =>
+      apply ih
+      exact h.2
+
+def PrefixGood (v : Valuation) (expected : Nat → Clause) (stop : Nat) :=
+  ∀ j, j < stop → Sat v (expected j)
+
+def readPrior (start k : Nat) (expected : Nat → Clause) (rows : List Clause) (j : Nat) :=
+  if j < start then expected j else entry rows (k-1-(j-start))
+
+theorem readPrior_sat {v : Valuation} {start k : Nat} {expected : Nat → Clause}
+    {rows : List Clause} (hp : PrefixGood v expected start) (hl : Known v rows) (j : Nat) :
+    Sat v (readPrior start k expected rows j) := by
+  unfold readPrior
+  split
+  · exact hp _ ‹_›
+  · exact entry_sat hl _
+
+def runBlock (start : Nat) (expected : Nat → Clause) (parents : Nat → List Nat) :
+    Nat → List Clause
+  | 0 => []
+  | k+1 =>
+    let rows := runBlock start expected parents k
+    derive (readPrior start k expected rows) (parents (start+k)).reverse :: rows
+
+theorem block_good {v : Valuation} {start : Nat} {expected : Nat → Clause}
+    (parents : Nat → List Nat) (hp : PrefixGood v expected start) (n : Nat) :
+    Known v (runBlock start expected parents n) := by
+  induction n with
+  | zero => trivial
+  | succ k ih =>
+    exact ⟨derive_sat (readPrior_sat hp ih) _, ih⟩
+
+def checked (start n : Nat) (expected : Nat → Clause) (parents : Nat → List Nat) : Bool :=
+  let rows := runBlock start expected parents n
+  (List.range n).all fun k =>
+    let want := expected (start+k)
+    decide (want = taut ∨ entry rows (n-1-k) = want)
+
+theorem extend {v : Valuation} {start n : Nat} {expected : Nat → Clause}
+    {parents : Nat → List Nat} (hp : PrefixGood v expected start)
+    (ok : checked start n expected parents = true) : PrefixGood v expected (start+n) := by
+  intro j hj
+  by_cases h : j < start
+  · exact hp j h
+  have hm : j-start ∈ List.range n := List.mem_range.mpr (by omega)
+  have hz := List.all_eq_true.mp ok (j-start) hm
+  have e : expected (start+(j-start)) = taut ∨
+      entry (runBlock start expected parents n) (n-1-(j-start)) = expected (start+(j-start)) :=
+    of_decide_eq_true hz
+  have hj' : start+(j-start) = j := by omega
+  rw [hj'] at e
+  rcases e with ht | he
+  · rw [ht]
+    exact taut_sat _
+  · rw [← he]
+    exact entry_sat (block_good parents hp n) _
+
+end W126Blocks
