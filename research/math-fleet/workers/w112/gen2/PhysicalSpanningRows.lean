@@ -52,7 +52,7 @@ theorem cycle_with_rows (a : Fin m) (f : Face m → ℤ) :
   rw [bd_apex_supported a v off ha]
   simp [v,Finset.card_insert_of_notMem ha,sz,Finset.erase_insert ha,←mul_assoc,sgn_square]
 
-private theorem boundary_rows_determine {Y : Family m} (a : Fin m) (cy : IsComplex Y)
+theorem boundary_rows_determine {Y : Family m} (a : Fin m) (cy : IsComplex Y)
     {u : Face m → ℤ} (cu : IsChain Y (p+1) u) {z : Face m → ℤ}
     (gz : Grade (p+1) z) (closed : ∀ r, bd z r=0)
     (rows : ∀ r : Face m, r.card=p+1 → a∉r → bd u r=z r) : bd u=z := by

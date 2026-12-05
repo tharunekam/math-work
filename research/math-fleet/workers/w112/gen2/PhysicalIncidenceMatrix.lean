@@ -25,15 +25,15 @@ private theorem expand (Y : Family m) (p : ℕ) (z : Chamber Y p → ℤ) (s : F
   · have absent (t : Chamber Y p) : s ≠ t.val := fun he => h (he ▸ t.property)
     simp [extend,h,absent]
 
-/-- The finite integer matrix is the original physical boundary applied to
-individual oriented simplex columns. -/
-theorem matrix_mulVec (a : Fin m) (Y : Family m) (p : ℕ) (z : Chamber Y p → ℤ) :
-    (matrix a Y p).mulVec z = physical a Y p z := by
+/-- Evaluate the full signed simplex boundary at an arbitrary face, including
+faces that contain the vertex used for a projected row basis. -/
+theorem full_boundary_eval (Y : Family m) (p : ℕ) (z : Chamber Y p → ℤ) (r : Face m) :
+    (∑ t : Chamber Y p,bd (fun s => if s=t.val then 1 else 0) r * z t) =
+      bd (extend Y p z) r := by
   classical
-  funext r
-  change (∑ t : Chamber Y p, (∑ v ∈ Finset.univ \ r.val,
-    sgn (insert v r.val) v * (if insert v r.val=t.val then 1 else 0)) * z t) =
-    ∑ v ∈ Finset.univ \ r.val, sgn (insert v r.val) v * extend Y p z (insert v r.val)
+  change (∑ t : Chamber Y p, (∑ v ∈ Finset.univ \ r,
+    sgn (insert v r) v * (if insert v r=t.val then 1 else 0)) * z t) =
+    ∑ v ∈ Finset.univ \ r, sgn (insert v r) v * extend Y p z (insert v r)
   simp_rw [expand Y p z,Finset.sum_mul,Finset.mul_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
@@ -41,6 +41,12 @@ theorem matrix_mulVec (a : Fin m) (Y : Family m) (p : ℕ) (z : Chamber Y p → 
   apply Finset.sum_congr rfl
   intro t _
   ring
+
+/-- The projected matrix uses the original physical incidence at each nonapex ridge. -/
+theorem matrix_mulVec (a : Fin m) (Y : Family m) (p : ℕ) (z : Chamber Y p → ℤ) :
+    (matrix a Y p).mulVec z = physical a Y p z := by
+  funext r
+  exact full_boundary_eval Y p z r.val
 
 theorem actual_incidence (a : Fin m) (Y : Family m) (p : ℕ)
     (r : Ridge a p) (t : Chamber Y p) (v : Fin m)

@@ -21,20 +21,20 @@ def extend (Y : Family m) (p : ℕ) (z : Chamber Y p → ℤ) (s : Face m) : ℤ
 def prescribe (a : Fin m) (p : ℕ) (f : Ridge a p → ℤ) (s : Face m) : ℤ :=
   if h : s.card = p+1 ∧ a ∉ s then f ⟨s,h⟩ else 0
 
-private theorem on_chamber (Y : Family m) (p : ℕ) (z : Chamber Y p → ℤ) (t : Chamber Y p) :
+theorem on_chamber (Y : Family m) (p : ℕ) (z : Chamber Y p → ℤ) (t : Chamber Y p) :
     extend Y p z t.val = z t := by simp [extend,t.property]
 
 private theorem on_ridge (a : Fin m) (p : ℕ) (f : Ridge a p → ℤ) (r : Ridge a p) :
     prescribe a p f r.val = f r := by simp [prescribe,r.property]
 
-private theorem supported (Y : Family m) (p : ℕ) (z : Chamber Y p → ℤ) :
+theorem supported (Y : Family m) (p : ℕ) (z : Chamber Y p → ℤ) :
     IsChain Y (p+1) (extend Y p z) := by
   intro s nz
   by_cases h : s ∈ Y ∧ s.card = p+2
   · exact h
   · exact False.elim (nz (by simp [extend,h]))
 
-private theorem recover {Y : Family m} {p : ℕ} (u : Face m → ℤ) (cu : IsChain Y (p+1) u) :
+theorem recover {Y : Family m} {p : ℕ} (u : Face m → ℤ) (cu : IsChain Y (p+1) u) :
     extend Y p (fun t => u t.val) = u := by
   funext s
   by_cases h : s ∈ Y ∧ s.card = p+2
