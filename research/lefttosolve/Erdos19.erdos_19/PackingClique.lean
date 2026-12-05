@@ -217,7 +217,8 @@ theorem disjoint_or_common_pencil {n t : ℕ} (K U : Finset (Finset (Fin n)))
       · exact (ne rfl).elim
       · exact hits B hB
     · rcases mem_insert.mp hB with rfl | hB
-      · simpa only [inter_comm A X] using hits A hA
+      · rw [inter_comm]
+        exact hits A hA
       · exact not_disjoint_iff_nonempty_inter.mp (fun hd => pair ⟨A,hA,B,hB,ne,hd⟩)
   have miss (p : Fin n) : ∃ A ∈ insert X U, p ∉ A := by
     by_cases hp : p ∈ X
