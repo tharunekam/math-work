@@ -1,6 +1,7 @@
 prelude
 import RamseyCriticalDensity
 import Init.Data.List.Pairwise
+import Init.Data.List.Lemmas
 
 namespace Erdos77MaskCensus
 
@@ -10,14 +11,14 @@ open Erdos77ExtensionRows (Mask size wordRow ofRow ofRow_entries size_congr)
 /-- The ordinary binomial coefficient, given by Pascal's recursion. -/
 def choose : Nat → Nat → Nat
   | 0,k => if k=0 then 1 else 0
-  | n+1,0 => 1
+  | _+1,0 => 1
   | n+1,k+1 => choose n (k+1)+choose n k
 
 private theorem choose_zero (n : Nat) : choose n 0=1 := by cases n <;> rfl
 
 private theorem choose_step (n k : Nat) : choose n k≤choose (n+1) k := by
   cases k with
-  | zero => rw [choose_zero,choose_zero]
+  | zero => rw [choose_zero,choose_zero]; exact Nat.le_refl _
   | succ k => rw [choose]; omega
 
 theorem choose_blocks (m n a b : Nat) :
@@ -49,6 +50,7 @@ theorem nine_blocks (t : Nat) : 2^(6*t)≤choose (9*t+1) (6*t+1) := by
 
 private theorem choose_mono {i j : Nat} (le:i≤j) (k : Nat) : choose i k≤choose j k := by
   obtain ⟨d,rfl⟩:=Nat.exists_eq_add_of_le le
+  clear le
   induction d with
   | zero => exact Nat.le_refl _
   | succ d ih => exact Nat.le_trans ih (choose_step _ _)
@@ -64,10 +66,19 @@ theorem words_length (n : Nat) (p : Mask) (k : Nat) : (words n p k).length=choos
   induction n generalizing k with
   | zero => cases k <;> rfl
   | succ n ih =>
+    let side (b : Bool) (j : Nat) : List (Bool × Cube n):=(words n p j).map (fun x => (b,x))
+    have len (b : Bool) (j : Nat) : (side b j).length=choose (size n p) j :=
+      (List.length_map (fun x : Cube n => (b,x))).trans (ih j)
     cases k with
-    | zero => simp [words,ih,choose_zero]
+    | zero =>
+      change (side false 0).length=choose (size (n+1) p) 0
+      rw [len,choose_zero,choose_zero]
     | succ k =>
-      cases h:p n <;> simp [words,h,ih,size,choose]
+      change (side false (k+1) ++ (if p n then side true k else [])).length=_
+      rw [List.length_append,len]
+      cases h:p n
+      · simp [h,size]
+      · simp [h,size,len,choose]
 
 private theorem prefix_nodup {α : Type} (b : Bool) (L : List α) (h:L.Nodup) :
     (L.map (fun x => (b,x))).Nodup :=
@@ -75,13 +86,22 @@ private theorem prefix_nodup {α : Type} (b : Bool) (L : List α) (h:L.Nodup) :
 
 theorem words_nodup (n : Nat) (p : Mask) (k : Nat) : (words n p k).Nodup := by
   induction n generalizing k with
-  | zero => cases k <;> simp [words]
+  | zero =>
+    cases k with
+    | zero =>
+      apply List.nodup_cons.mpr
+      constructor
+      · intro impossible; cases impossible
+      · exact List.Pairwise.nil
+    | succ k => exact List.Pairwise.nil
   | succ n ih =>
     cases k with
     | zero => exact prefix_nodup false _ (ih 0)
     | succ k =>
       cases h:p n with
-      | false => simpa [words,h] using prefix_nodup false _ (ih (k+1))
+      | false =>
+        simp only [words,h,Bool.false_eq_true,if_false,List.append_nil]
+        exact prefix_nodup false _ (ih (k+1))
       | true =>
         simp only [words,h,if_true]
         apply List.nodup_append.mpr
@@ -95,7 +115,8 @@ private theorem extend_size (n : Nat) (b : Bool) (x : Cube n) :
     size (n+1) (wordRow (n+1) (b,x))=size n (wordRow n x)+(if b then 1 else 0) := by
   have same : size n (wordRow (n+1) (b,x))=size n (wordRow n x) := by
     apply size_congr; intro i hi; simp [wordRow,Nat.ne_of_lt hi]
-  simp only [size,same,wordRow,if_true]
+  rw [size,same]
+  simp only [wordRow,if_true]
 
 theorem words_correct (n : Nat) (p : Mask) (k : Nat) (x : Cube n) (mem:x∈words n p k) :
     size n (wordRow n x)=k ∧ ∀i,i<n → wordRow n x i=true → p i=true := by
@@ -123,7 +144,9 @@ theorem words_correct (n : Nat) (p : Mask) (k : Nat) (x : Cube n) (mem:x∈words
       · obtain ⟨y,hy,rfl⟩:=List.mem_map.mp off
         exact append false y (k+1) hy (fun h => (Bool.noConfusion h))
       · cases h:p n with
-        | false => simp [h] at on
+        | false =>
+          rw [if_neg (by simp [h])] at on
+          cases on
         | true =>
           simp only [h,if_true] at on
           obtain ⟨y,hy,rfl⟩:=List.mem_map.mp on
