@@ -44,6 +44,7 @@ theorem unique (rho : R →+* F) (two_ne : (2 : R) ≠ 0) {q : R} {k l : Nat}
          _ = 0 := by rw [ht, zero_mul]
   exact ⟨rfl, sub_eq_zero.mp (eq_zero_of_pow_eq_zero hz)⟩
 
+omit [IsDomain R] in
 /-- When both differences are divisible by 2^k, the norm at level 2k
 has leading coefficient the square of their residual sum. -/
 theorem even (rho : R →+* F) (k : Nat) (a b : R) :
@@ -54,6 +55,7 @@ theorem even (rho : R →+* F) (k : Nat) (a b : R) :
   · have ht : (2 : F) = 0 := CharP.cast_eq_zero F 2
     simp only [map_add, map_pow, add_sq, ht, zero_mul, add_zero]
 
+omit [IsDomain R] in
 /-- With a+b=2c, the next level has leading coefficient the square of
 the second coordinate. No square root or choice of a residue lift enters
 this identity. -/
