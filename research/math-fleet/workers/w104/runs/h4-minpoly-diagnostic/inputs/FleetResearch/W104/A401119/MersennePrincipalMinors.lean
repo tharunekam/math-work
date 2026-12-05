@@ -18,17 +18,18 @@ theorem det_add_diagonal (A : Matrix ι ι R) (w : ι → R) :
           (A.submatrix (Subtype.val : s → ι) (Subtype.val : s → ι)).det := by
   classical
   let D := (Matrix.detRowAlternating : (ι → R) [⋀^ι]→ₗ[R] R)
-  change D (A+Matrix.diagonal w) = _
+  change D ((fun i => A i) + (fun i => Matrix.diagonal w i)) = _
   rw [D.map_add_univ]
   apply Finset.sum_congr rfl
   intro s _
   have hs :
-      s.piecewise A (Matrix.diagonal w) =
+      s.piecewise (fun i => A i) (fun i => Matrix.diagonal w i) =
         fun i => (if i ∈ sᶜ then w i else 1) •
           (s.piecewise A (1 : Matrix ι ι R) i) := by
     funext i j
-    by_cases hi : i ∈ s <;> by_cases hij : i=j <;>
-      simp [Finset.piecewise,hi,hij,Matrix.diagonal_apply,Matrix.one_apply,Pi.smul_apply]
+    by_cases hi : i ∈ s
+    · simp [Finset.piecewise,hi]
+    · simp [Finset.piecewise,hi,Matrix.diagonal_apply,Matrix.one_apply,mul_ite]
   rw [hs,D.map_smul_univ,Finset.prod_ite_mem_eq,smul_eq_mul]
   congr 1
   exact Matrix.det_piecewise_one_eq_submatrix_det A s

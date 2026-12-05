@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.FieldTheory.Finite.Basic
+module
+public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 namespace A401119.MersenneDetRoots
 open Polynomial

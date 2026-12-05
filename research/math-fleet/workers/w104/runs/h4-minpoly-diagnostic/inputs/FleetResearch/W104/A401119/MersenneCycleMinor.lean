@@ -1,6 +1,9 @@
-import FleetResearch.W104.A401119.MersenneIntervalCycle
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Logic.Equiv.Fin.Rotate
+module
+public import FleetResearch.W104.A401119.MersenneIntervalCycle
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Logic.Equiv.Fin.Rotate
+
+@[expose] public section
 
 namespace A401119.MersenneCycleMinor
 open A401119.MersenneIntervalCycle Matrix Finset
