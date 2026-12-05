@@ -13,7 +13,7 @@ private noncomputable def permutation {n : Nat} (e : Fin n ↪ Fin n) : Equiv.Pe
   Equiv.ofBijective e (Finite.injective_iff_bijective.mp e.injective)
 
 private def oldSites (n : Nat) : Fin n ↪ Fin (n+1) :=
-  ⟨Fin.castSucc, fun _ _ h => Fin.ext (congrArg Fin.val h)⟩
+  ⟨Fin.castSucc, fun _ _ h => Fin.ext (congrArg (fun x : Fin (n + 1) => x.val) h)⟩
 
 private def initial {n : Nat} (d : Colouring (n+1) 4) : Colouring n 4 :=
   fun a b => d a.castSucc b.castSucc
