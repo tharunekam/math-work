@@ -1,0 +1,22 @@
+name: Audit all open A247824 pull-request files in parallel
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - research/math-fleet/workers/w844/priority/fast-coverage.py
+permissions:
+  contents: write
+  actions: read
+jobs:
+  census:
+    runs-on: macos-15
+    timeout-minutes: 155
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w844/priority
+          persist-credentials: false
+      - name: Resolve current pull requests and check their actual file paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u research/math-fleet/workers/w844/priority/fast-coverage.py
