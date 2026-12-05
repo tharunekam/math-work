@@ -1,0 +1,18 @@
+{
+ "canonical": "cb25c278f8ceed14e7db07860111e339a0204381",
+ "priority_run": 47530395935,
+ "records": {
+  "erdos-132": {
+   "title": "Erdős Problem 132",
+   "sha": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+   "introduction": "# Erdős Problem 132\n\nSource: https://www.erdosproblems.com/132\nCredit: @YourFriendPollux\n\n## The problem\n\nLet $A \\subset \\mathbb{R}^2$ be a set of $n$ points. Must there be two distances which\noccur at least once but between at most $n$ pairs of points? Must the number of such\ndistances $\\to \\infty$ as $n \\to \\infty$?\n\nAsked by Erdős and Pach. Hopf and Pannowitz proved that the largest distance between\npoints of $A$ occurs at most $n$ times, but it is unknown whether a second such distance\nmust occur. Erdős believed that for $n \\ge 5$ there must always exist at least two such\ndistances; this is false for $n = 4$.\n\n## Formalization notes\n\n* A ",
+   "lean": "theorem main :\n    (∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (rareDistances A).card) ∧\n    Tendsto (fun n : ℕ => (minRareCount n : ℝ)) atTop atTop "
+  },
+  "erdos-634": {
+   "title": "Erdős Problem 634",
+   "sha": "2f6a22e1aad73b6a99816c4c71b64024f1867c1e",
+   "introduction": "# Erdős Problem 634\n\nSource: https://www.erdosproblems.com/634\nCredit: @adammcarter\n\nProblem (erdosproblems.com/634): find all n such that there is at least one triangle which\ncan be cut into n congruent triangles. Squares work; Soifer showed 2n^2, 3n^2, 6n^2 and n^2+m^2\nwork; Beeson showed 7 and 11 do not. The source adds that it is possible that any prime of the\nform 4n+3 does not have this property, and that it is not known whether 19 has it.\n\nEncoding. The full classification asked for by find all n is open and the source states no\nconjectured answer set, so it cannot be stated faithfully with a single answer placeholder.\nInstead, main st",
+   "lean": "theorem main : ∀ p : ℕ, p.Prime → p % 4 = 3 → 3 < p → ¬ HasCongruentTriangleCut p "
+  }
+ }
+}
