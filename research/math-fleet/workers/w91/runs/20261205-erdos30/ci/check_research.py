@@ -16,7 +16,7 @@ parser.add_argument('--fc', required=True, type=Path)
 parser.add_argument('--lean', required=True, type=Path)
 parser.add_argument('--results', required=True, type=Path)
 scope = parser.add_mutually_exclusive_group()
-for flag, name in [('--dyadic','VerifiedDyadicGuard'), ('--rulers','VerifiedRulerGuard'), ('--spectral','VerifiedSpacingGuard')]:
+for flag, name in [('--dyadic','VerifiedDyadicGuard'), ('--rulers','VerifiedRulerGuard'), ('--spectral','VerifiedSpacingGuard'), ('--phases','VerifiedPhaseRowsGuard')]:
     scope.add_argument(flag, dest='guard', action='store_const', const=name)
 parser.set_defaults(guard='ResearchGuard')
 args = parser.parse_args()

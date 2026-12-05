@@ -131,6 +131,7 @@ import EmptyArcSpacing
 import BoseCoveredSpacing
 import PrimePowerRayDrops
 import BoseIntegerCoverage
+import PhasePrimeRange211To313
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -629,3 +630,6 @@ import BoseIntegerCoverage
 #print axioms W91.BoseIntegerCoverage.fixed_interval
 #print axioms W91.BoseIntegerCoverage.prime_power_interval
 #print axioms W91.BoseIntegerCoverage.order_three_interval
+#print axioms W91.CertifiedPhaseBlocks.avoid_of_chunks
+#print axioms W91.CertifiedPhasePrimeRows.checks_of_traces
+#print axioms W91.PhaseArchive.fifth_prime_range_211_313
