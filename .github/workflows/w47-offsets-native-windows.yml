@@ -1,0 +1,51 @@
+name: W47 native Windows kernel for bounded shift differences and infinite offsets
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-offsets-native-windows.yml
+      - research/math-fleet/workers/w47/verification/offsets_windows.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - name: Preserve exact Git bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/verification
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          ref: df5de903ebeb8f4effd39625734fe6057ecb3155
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/shift-difference
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Verify all eleven source blobs with official Lean
+        shell: pwsh
+        run: |
+          python -X utf8 -I "checker/research/math-fleet/workers/w47/verification/offsets_windows.py"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w47-windows-offset-proofs
+          path: offset-results/
+          if-no-files-found: warn
