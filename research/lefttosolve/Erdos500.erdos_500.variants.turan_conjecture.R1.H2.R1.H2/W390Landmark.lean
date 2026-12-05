@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import W390Structure
 
 /-! Uniform sampling with replacement for the two-stage link predictor. -/
 namespace W390Landmark
@@ -165,5 +166,257 @@ theorem fallback_count_uniform (A B : Finset V) (hd : Disjoint A B) (dflt : Bool
   nlinarith only [hc, hb]
 
 end Fallback
+
+section Residual
+
+variable [Fintype V] [DecidableEq V]
+
+def forceSet (w : V → V → ℕ) (c : V) : Finset V :=
+  Finset.univ.filter (fun d => w c d ≠ 2)
+
+def unresolved (color : V → Bool) (w : V → V → ℕ) {k : ℕ} (s : Fin k → V)
+    (b : Bool) : Finset V :=
+  Finset.univ.filter (fun c => color c = b ∧ ∀ i, w c (s i) = 2)
+
+def missedHigh (w : V → V → ℕ) (r : ℕ) {k : ℕ} (s : Fin k → V) : Finset V :=
+  Finset.univ.filter (fun c => r < (forceSet w c).card ∧ ∀ i, w c (s i) = 2)
+
+theorem unresolved_disjoint (color : V → Bool) (w : V → V → ℕ) {k : ℕ} (s : Fin k → V) :
+    Disjoint (unresolved color w s false) (unresolved color w s true) := by
+  apply Finset.disjoint_left.mpr
+  intro c hc0 hc1
+  have h := (Finset.mem_filter.mp hc0).2.1.symm.trans (Finset.mem_filter.mp hc1).2.1
+  contradiction
+
+private theorem card_le_eraseFamily (A E : Finset V) : A.card ≤ (A \ E).card + E.card := by
+  have h : A ⊆ (A \ E) ∪ E := by
+    intro x hx
+    by_cases he : x ∈ E
+    · exact Finset.mem_union_right _ he
+    · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hx, he⟩)
+  exact (Finset.card_le_card h).trans (Finset.card_union_le _ _)
+
+/-- Among unresolved extensions, the minority consists of at most twice the
+allowed number of forcing pivots, plus high-force extensions missed by the sample. -/
+theorem unresolved_minority (color : V → Bool) (shared : V → V → ℕ)
+    (hsymm : ∀ x y, shared x y = shared y x) (w : V → V → ℕ)
+    (hw : ∀ x y, w x y = (color y).toNat + shared x y) (r : ℕ) {k : ℕ} (s : Fin k → V) :
+    min (unresolved color w s false).card (unresolved color w s true).card ≤
+      2 * r + (missedHigh w r s).card := by
+  classical
+  let E := missedHigh w r s
+  let C (b : Bool) := unresolved color w s b
+  have low (b : Bool) (x : V) (hx : x ∈ C b \ E) : (forceSet w x).card ≤ r := by
+    obtain ⟨hcol, hne⟩ := Finset.mem_sdiff.mp hx
+    have hp := (Finset.mem_filter.mp hcol).2.2
+    by_contra! hbad
+    exact hne (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hbad, hp⟩)
+  have bound (b : Bool) (T : Finset V) (x : V) (hx : x ∈ C b \ E) :
+      (T.filter (fun y => (color y).toNat + shared x y ≠ 2)).card ≤ r := by
+    apply (Finset.card_le_card (show T.filter _ ⊆ forceSet w x from ?_)).trans (low b x hx)
+    intro y hy
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ y, by rw [hw]; exact (Finset.mem_filter.mp hy).2⟩
+  have hsmall := W390Structure.flexible_extension_minority (C false \ E) (C true \ E)
+    (fun y => (color y).toNat) shared hsymm r
+    (fun _ hy => congrArg Bool.toNat (Finset.mem_filter.mp (Finset.mem_sdiff.mp hy).1).2.1)
+    (fun _ hy => congrArg Bool.toNat (Finset.mem_filter.mp (Finset.mem_sdiff.mp hy).1).2.1)
+    (bound false _) (bound true _)
+  have hz := card_le_eraseFamily (C false) E
+  have ho := card_le_eraseFamily (C true) E
+  change min (C false).card (C true).card ≤ 2 * r + E.card
+  omega
+
+/-- Independent primary samples miss every forcing pivot for only a geometrically
+small total number of high-force queries. -/
+theorem sum_missedHigh_le (w : V → V → ℕ) (r k : ℕ) :
+    (∑ s : Fin k → V, (missedHigh w r s).card) ≤
+      Fintype.card V * (Fintype.card V - r)^k := by
+  classical
+  have indicator {α : Type*} [Fintype α] [DecidableEq α] (T : Finset α) :
+      (∑ x : α, if x ∈ T then 1 else 0) = T.card := by
+    rw [← Finset.sum_filter]
+    simp
+  have oneQuery (c : V) :
+      (∑ s : Fin k → V, if c ∈ missedHigh w r s then 1 else 0) ≤ (Fintype.card V-r)^k := by
+    by_cases large : r < (forceSet w c).card
+    · let samples := Fintype.piFinset (fun _ : Fin k => Finset.univ \ forceSet w c)
+      have mem (s : Fin k → V) : c ∈ missedHigh w r s ↔ s ∈ samples := by
+        simp [missedHigh, large, samples, Fintype.mem_piFinset, forceSet]
+      simp_rw [mem]
+      rw [indicator, show samples.card = (Finset.univ \ forceSet w c).card^k by
+        simp [samples, Fintype.card_piFinset_const]]
+      rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ]
+      exact Nat.pow_le_pow_left (by omega) k
+    · simp [missedHigh, large]
+  calc
+    (∑ s : Fin k → V, (missedHigh w r s).card) =
+        ∑ s : Fin k → V, ∑ c : V, if c ∈ missedHigh w r s then 1 else 0 :=
+      Finset.sum_congr rfl (fun s _ => (indicator (missedHigh w r s)).symm)
+    _ = ∑ c : V, ∑ s : Fin k → V, if c ∈ missedHigh w r s then 1 else 0 := Finset.sum_comm
+    _ ≤ ∑ _c : V, (Fintype.card V-r)^k := Finset.sum_le_sum (fun c _ => oneQuery c)
+    _ = _ := by simp
+
+end Residual
+
+section Prediction
+
+variable [Fintype V] [DecidableEq V]
+
+def badPivots (color : V → Bool) (w : V → V → ℕ) (c : V) : Finset V :=
+  Finset.univ.filter (fun d => w c d + (color c).toNat = 1 ∨ w c d + (color c).toNat = 4)
+
+def forcedWrong (color : V → Bool) (w : V → V → ℕ) {k : ℕ} (s : Fin k → V) : Finset V :=
+  Finset.univ.filter (fun c => ∃ b : Bool, firstForce (w c) (List.ofFn s) = some b ∧ b ≠ color c)
+
+private theorem power_hit (u d k : ℕ) :
+    (u+d)^k ≤ u^k + k*d*(u+d)^(k-1) := by
+  cases k with
+  | zero => simp
+  | succ k =>
+    simp only [Nat.succ_sub_one]
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have h := Nat.mul_le_mul_right (u+d) ih
+      have hu := Nat.mul_le_mul_right d
+        (Nat.pow_le_pow_left (show u ≤ u+d by omega) (k+1))
+      simp only [pow_succ] at h hu ⊢
+      nlinarith only [h, hu]
+
+private def hits (B : Finset V) (k : ℕ) : Finset (Fin k → V) :=
+  Finset.univ.filter (fun s => ∃ i, s i ∈ B)
+
+private theorem hits_card_le (B : Finset V) (k : ℕ) :
+    (hits B k).card ≤ k * B.card * (Fintype.card V)^(k-1) := by
+  classical
+  let u := Fintype.card V - B.card
+  have hn : u + B.card = Fintype.card V := Nat.sub_add_cancel (Finset.card_le_univ B)
+  have hc : Finset.univ \ hits B k = Fintype.piFinset (fun _ : Fin k => Finset.univ \ B) := by
+    ext s
+    simp [hits, Fintype.mem_piFinset]
+  have hsum := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ (hits B k))
+  rw [hc, Fintype.card_piFinset_const, Finset.card_sdiff_of_subset (Finset.subset_univ B)] at hsum
+  simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin] at hsum
+  have hh := power_hit u B.card k
+  rw [hn] at hh
+  change u^k + (hits B k).card = (Fintype.card V)^k at hsum
+  omega
+
+private theorem sum_fiber_card {I : Type*} [Fintype I] [DecidableEq I] (F : I → Finset V) :
+    (∑ i : I, (F i).card) = ∑ v : V, (Finset.univ.filter (fun i : I => v ∈ F i)).card := by
+  classical
+  have cnt {α : Type*} [Fintype α] [DecidableEq α] (X : Finset α) :
+      (∑ x : α, if x ∈ X then 1 else 0) = X.card := by rw [← Finset.sum_filter]; simp
+  calc
+    _ = ∑ i : I, ∑ v : V, if v ∈ F i then 1 else 0 :=
+      Finset.sum_congr rfl (fun i _ => (cnt (F i)).symm)
+    _ = ∑ v : V, ∑ i : I, if v ∈ F i then 1 else 0 := Finset.sum_comm
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro v _
+      rw [← Finset.sum_filter]
+      simp
+
+/-- A wrong primary output has a bad pivot in at least one sample slot. -/
+theorem sum_forcedWrong_le (color : V → Bool) (w : V → V → ℕ)
+    (hw : ∀ c d, w c d ≤ 3) (k : ℕ) :
+    (∑ s : Fin k → V, (forcedWrong color w s).card) ≤
+      k * (Fintype.card V)^(k-1) * (∑ c : V, (badPivots color w c).card) := by
+  classical
+  rw [sum_fiber_card, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro c _
+  have hsub : (Finset.univ.filter (fun s : Fin k → V => c ∈ forcedWrong color w s)) ⊆
+      hits (badPivots color w c) k := by
+    intro s hs
+    obtain ⟨b, hb, hne⟩ := (Finset.mem_filter.mp (Finset.mem_filter.mp hs).2).2
+    obtain ⟨d, hd, hbad⟩ := wrong_firstForce (List.ofFn s) (color c) b
+      (fun x _ => hw c x) hb hne
+    obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hd
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hbad⟩⟩
+  exact (Finset.card_le_card hsub).trans ((hits_card_le _ k).trans_eq (by ring))
+
+def fallback (color : V → Bool) (w : V → V → ℕ) (dflt : Bool)
+    {k l : ℕ} (s : Fin k → V) (t : Fin l → V) : Bool :=
+  firstColor (unresolved color w s false) (unresolved color w s true) dflt l t
+
+def predict (color : V → Bool) (w : V → V → ℕ) (dflt : Bool) {k l : ℕ}
+    (s : Fin k → V) (t : Fin l → V) (c : V) : Bool :=
+  (firstForce (w c) (List.ofFn s)).getD (fallback color w dflt s t)
+
+def mistakes (color : V → Bool) (w : V → V → ℕ) (dflt : Bool) {k l : ℕ}
+    (s : Fin k → V) (t : Fin l → V) : Finset V :=
+  Finset.univ.filter (fun c => predict color w dflt s t c ≠ color c)
+
+private theorem mistakes_le (color : V → Bool) (w : V → V → ℕ) (dflt : Bool)
+    {k l : ℕ} (s : Fin k → V) (t : Fin l → V) :
+    (mistakes color w dflt s t).card ≤ (forcedWrong color w s).card +
+      loss (unresolved color w s false).card (unresolved color w s true).card
+        (fallback color w dflt s t) := by
+  let b := fallback color w dflt s t
+  have sub : mistakes color w dflt s t ⊆ forcedWrong color w s ∪ unresolved color w s (!b) := by
+    intro c hc
+    have hwrong := (Finset.mem_filter.mp hc).2
+    cases hf : firstForce (w c) (List.ofFn s) with
+    | none =>
+      have hneq : b ≠ color c := by simpa only [predict, hf, Option.getD, b] using hwrong
+      have hcolor : color c = !b := by cases b <;> cases color c <;> simp_all
+      refine Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hcolor, ?_⟩)
+      intro i
+      exact (firstForce_none_iff (w c) (List.ofFn s)).mp hf (s i) (List.mem_ofFn.mpr ⟨i, rfl⟩)
+    | some bit =>
+      have hneq : bit ≠ color c := by simpa only [predict, hf, Option.getD] using hwrong
+      exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, bit, hf, hneq⟩)
+  apply ((Finset.card_le_card sub).trans (Finset.card_union_le _ _)).trans_eq
+  change _ = _ + loss _ _ b
+  cases b <;> rfl
+
+/-- The signed predictor at a fixed pair. Its primary and auxiliary samples are
+independent ordered tuples. The first term counts forbidden extensions, the
+second controls flexible minority and fallback misses, and the last bounds the
+high-force queries missed by every primary pivot. -/
+theorem landmark_error_count (color : V → Bool) (shared : V → V → ℕ)
+    (hsymm : ∀ x y, shared x y = shared y x) (w : V → V → ℕ)
+    (hdecomp : ∀ x y, w x y = (color y).toNat + shared x y) (hthree : ∀ x y, w x y ≤ 3)
+    (dflt : Bool) (r k l : ℕ) :
+    (l+1) * (∑ s : Fin k → V, ∑ t : Fin l → V, (mistakes color w dflt s t).card) ≤
+      (l+1) * (Fintype.card V)^l * (k * (Fintype.card V)^(k-1) *
+        (∑ c : V, (badPivots color w c).card)) +
+      ((l+1) * 4 * r + Fintype.card V) * (Fintype.card V)^l * (Fintype.card V)^k +
+      ((l+1) * 2 * (Fintype.card V)^l) * (Fintype.card V * (Fintype.card V-r)^k) := by
+  classical
+  let n := Fintype.card V
+  let F (s : Fin k → V) := (forcedWrong color w s).card
+  let E (s : Fin k → V) := (missedHigh w r s).card
+  have term (s : Fin k → V) :
+      (l+1) * (∑ t : Fin l → V, (mistakes color w dflt s t).card) ≤
+        (l+1) * n^l * F s + ((l+1)*4*r+n)*n^l + ((l+1)*2*n^l) * E s := by
+    let A := unresolved color w s false
+    let B := unresolved color w s true
+    have hd := unresolved_disjoint color w s
+    have point := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin l → V)))
+      (fun t _ => mistakes_le color w dflt s t)
+    have summ : (∑ t : Fin l → V, (mistakes color w dflt s t).card) ≤
+        n^l * F s + errorSum A B dflt l := by
+      simpa only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul, F, A, B, fallback, errorSum, n] using point
+    have hf := fallback_count_uniform A B hd dflt l
+    have hm := unresolved_minority color shared hsymm w hdecomp r s
+    change min A.card B.card ≤ 2*r + E s at hm
+    change (l+1)*errorSum A B dflt l ≤ ((l+1)*2*min A.card B.card+n)*n^l at hf
+    have hscaled := Nat.mul_le_mul_left ((l+1)*2*n^l) hm
+    have hsum := Nat.mul_le_mul_left (l+1) summ
+    nlinarith only [hf, hsum, hscaled]
+  have ha := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin k → V))) (fun s _ => term s)
+  simp only [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
+    Finset.card_univ, Fintype.card_fun, Fintype.card_fin] at ha
+  have hf := Nat.mul_le_mul_left ((l+1)*n^l) (sum_forcedWrong_le color w hthree k)
+  have he := Nat.mul_le_mul_left ((l+1)*2*n^l) (sum_missedHigh_le w r k)
+  change (l+1) * n^l * (∑ s : Fin k → V, F s) ≤ _ at hf
+  change (l+1) * 2 * n^l * (∑ s : Fin k → V, E s) ≤ _ at he
+  dsimp only [n] at *
+  nlinarith only [ha, hf, he]
+
+end Prediction
 
 end W390Landmark
