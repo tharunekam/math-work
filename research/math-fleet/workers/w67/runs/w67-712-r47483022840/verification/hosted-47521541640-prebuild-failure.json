@@ -1,0 +1,33 @@
+{
+  "run": 47521541640,
+  "attempt": 1,
+  "worker_commit": "c8ed62c8d784eb7a9cf1c6747586b269ab930bd8",
+  "artifact_id": 15933048727,
+  "artifact_size_bytes": 6027,
+  "artifact_sha256": "f89a12d3cc5f69500b2a86c42aae62ef6d2c449a1658db879ced16d53ae68606",
+  "digest_verified_by": "sha256sum on original downloaded ZIP",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+  "failed_stage": "build-0",
+  "command": {
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "argv": [
+      "timeout",
+      "3000",
+      "lake",
+      "build",
+      "FormalConjectures.ErdosProblems.712"
+    ]
+  },
+  "stdout": "✖ [2/2] Running FormalConjectures.ErdosProblems.712\nerror: no such file or directory (error code: 4294967294)\n  file: \nSome required targets logged failures:\n- FormalConjectures.ErdosProblems.712\n",
+  "stderr": "error: build failed\n",
+  "exit": 1,
+  "helper_compilations_reached": 0,
+  "diagnosis": "The target's source module has a numeric component (Lean import uses «712»). The dotted CLI target is resolved, but source lookup fails. The repair switches existing project modules to their actual source paths; Lake v4.33.1 CLI Build.lean resolveTargetBaseSpec calls findModuleBySrc? for source file paths. This diagnosis is provisional until the corrected run executes.",
+  "repair_commit": "961f20f2a98cc926d6f329711edb622098482de9",
+  "repair_request_commit": "af7da697ff62b858dc8fc95bc7ce2e8fb3539057",
+  "retry_run": 47522209033,
+  "retry_status_at_observation": "queued",
+  "note": "The prior run never reached helper checks. The retry includes the original requested helpers and the newly committed K5^3 finite certificate, not a duplicate successful build. No root proof or axiom acceptance is inferred."
+}
