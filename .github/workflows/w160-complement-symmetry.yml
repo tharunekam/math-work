@@ -1,0 +1,29 @@
+name: Verify nine additional ten-class simplex transfers exactly
+on:
+  push:
+    branches: [research/math-fleet/w160]
+    paths:
+      - 'research/math-fleet/workers/w160/vega16/ten/complement_symmetry.py'
+      - 'research/math-fleet/workers/w160/vega16/ten/complement-symmetry-906.json'
+      - 'research/math-fleet/workers/w160/vega16/ten/simplex-facet-forms.json'
+      - '.github/workflows/w160-complement-symmetry.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w160/vega16/ten
+      - name: Reconstruct the full polytope and verify every integer certificate
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w160/vega16/ten
+          python3 complement_symmetry.py | tee "$GITHUB_WORKSPACE/result.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ten-class-nine-complement-transfers
+          path: result.json
