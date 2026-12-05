@@ -1,6 +1,6 @@
 # Fourier restriction and metric equidistribution of arbitrary integer B₃ tangents
 
-These estimates concern all integer B₃ sets, including those with zero lower cubic density. The finite estimate here permits an arbitrary collection of distinct frequencies, including long arithmetic progressions. The dissociated-frequency estimate and individual word applications are in DissociatedSpectrum.md and DigitFrequencyCorollary.md.
+These estimates concern all integer B₃ sets, including those with zero lower cubic density. Multiscale.md already derives the unweighted sixth-integral and Rajchman properties from positive triple capacity. The weighted estimates below yield arbitrary separated-frequency sampling and the quantitative metric discrepancy theorem. The finite estimate here permits an arbitrary collection of distinct frequencies, including long arithmetic progressions. The dissociated-frequency estimate and individual word applications are in DissociatedSpectrum.md and DigitFrequencyCorollary.md.
 
 ## A finite restriction inequality
 
