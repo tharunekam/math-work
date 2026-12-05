@@ -72,7 +72,8 @@ jobs:
           test "$(wc -l < results/ancestor-blobs.txt)" = 10
           test "$(git hash-object canonical/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean)" = bd7372a47655ec889d6718a5e4da5d66dc341ad2
           test -z "$(git -C canonical ls-tree HEAD "$PROOF")"
-          test "$(git -C work hash-object \"$WORKER/$PROOF\")" = efebefb1245a8b339fa8c41f79c775213c0fc72e
+          source_blob=$(git -C work hash-object "$WORKER/$PROOF")
+          test "$source_blob" = efebefb1245a8b339fa8c41f79c775213c0fc72e
           cp "work/$WORKER/$PROOF" "canonical/$PROOF"
           cd canonical
           git config user.name "github-actions[bot]"
