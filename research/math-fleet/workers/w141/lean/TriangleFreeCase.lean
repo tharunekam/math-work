@@ -23,7 +23,7 @@ theorem triangle_free_vertex_forces_eight {V : Type*} [Fintype V] (G : SimpleGra
       (ux : G.Adj u x) (uy : G.Adj u y) (same : label x = label y) : x = y := by
     have eq : (⟨x,hx⟩ : ↥L) = ⟨y,hy⟩ := distinct_neighbor_groups G v square out ux uy
       (by simpa [label, hx, hy] using same)
-    exact congrArg Subtype.val eq
+    exact congrArg (fun z : ↥L => z.val) eq
   have sep : ∀ {d e f : ↥L}, F.Adj d e → F.Adj d f → group e = group f → e = f := by
     intro d e f de df same
     exact Subtype.ext (uniqueGroup (layer_away G v triangle d.property) e.property f.property de df same)
@@ -35,7 +35,8 @@ theorem triangle_free_vertex_forces_eight {V : Type*} [Fintype V] (G : SimpleGra
     obtain ⟨ve, pe⟩ := labelEdges e.property
     apply eight
     apply cycle_of_leaf_path G va ve pa pe.symm different ab bc cd de
-    · simpa only [List.map_cons, List.map_nil] using
+    · change [a.val,b.val,c.val,d.val,e.val].Nodup
+      simpa only [List.map_cons, List.map_nil] using
         (List.Nodup.map (f := (Subtype.val : ↥L → V)) Subtype.val_injective nd)
     · intro w hw
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hw

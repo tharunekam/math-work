@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w141-analytic.yml'
       - 'research/math-fleet/workers/w141/cert/analytic_probes.py'
+      - 'research/math-fleet/workers/w141/lean/CertificateConsequences.lean'
       - 'research/math-fleet/workers/w141/lean/TriangleDetour.lean'
       - 'research/math-fleet/workers/w141/lean/LeafPaths.lean'
       - 'research/math-fleet/workers/w141/lean/LeafCore.lean'
@@ -82,7 +83,7 @@ jobs:
           mkdir -p .lake/build/lib/lean
           lake env lean -j1 -o .lake/build/lib/lean/W141CanonicalRing.olean W141CanonicalRing.lean
           rc=0
-          for module in W141CanonicalStatement W141Generic TriangleDetour LeafPaths LeafCore TriangleForestSizes SecondLayer LeafCounting LeafSparse ExteriorBalance TriangleFreeCase TriangleCount TriangleIntersection TriangleIncidences TriangleDegrees TriangleParameters TriangleGirth TriangleCovered TriangleStrip TriangleNine TriangleHybrid; do
+          for module in W141CanonicalStatement W141Generic CertificateConsequences TriangleDetour LeafPaths LeafCore TriangleForestSizes SecondLayer LeafCounting LeafSparse ExteriorBalance TriangleFreeCase TriangleCount TriangleIntersection TriangleIncidences TriangleDegrees TriangleParameters TriangleGirth TriangleCovered TriangleStrip TriangleNine TriangleHybrid; do
             printf 'W141_ANALYTIC_MODULE %s\n' "$module"
             status=0
             lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean" || status=$?

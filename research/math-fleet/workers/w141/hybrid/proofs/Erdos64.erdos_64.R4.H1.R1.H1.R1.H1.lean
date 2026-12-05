@@ -988,7 +988,13 @@ theorem degreeIn_eq_induced (S : Finset V) (x : ↥S) :
   have filter : S.filter (G.Adj x.val) = G.neighborFinset x.val ∩ S := by
     ext y
     simp [and_comm]
-  simpa [degreeIn_eq_card, filter, card_neighborFinset_eq_degree] using eq.symm
+  simp [card_neighborFinset_eq_degree] at eq
+  rw [degreeIn_eq_card, filter]
+  have changeInstance (H : SimpleGraph ↥S) (z : ↥S)
+      (I J : Fintype (H.neighborSet z)) :
+      @SimpleGraph.degree _ H z I = @SimpleGraph.degree _ H z J := by
+    rw [Subsingleton.elim I J]
+  exact eq.symm.trans (changeInstance _ _ _ _)
 
 theorem leaf_degreeIn_le_three (v : V) (regular : ∀ w, G.degree w = 4)
     (triangle : ∀ p x, G.Adj v p → G.Adj p x → ¬G.Adj v x)
@@ -1026,7 +1032,8 @@ theorem secondLayer_incidence (v : V) (regular : ∀ w, G.degree w = 4)
     intro d e f de df eq
     have same : leaf e = leaf f := distinct_neighbor_groups G v square
       (layer_away G v triangle (sub d.property)) de df eq
-    exact Subtype.ext (congrArg Subtype.val same)
+    apply Subtype.ext
+    exact congrArg (fun z : ↥(secondLayer G v) => z.val) same
   have paths : ∀ {a b c d e : ↥S}, F.Adj a b → F.Adj b c → F.Adj c d →
       F.Adj d e → [a,b,c,d,e].Nodup → parent a = parent e := by
     intro a b c d e ab bc cd de nd
@@ -1035,7 +1042,8 @@ theorem secondLayer_incidence (v : V) (regular : ∀ w, G.degree w = 4)
     obtain ⟨ve, pe⟩ := rootParent_edges G v square (leaf e)
     apply eight
     apply cycle_of_leaf_path G va ve pa pe.symm groups ab bc cd de
-    · simpa only [List.map_cons, List.map_nil] using
+    · change [a.val,b.val,c.val,d.val,e.val].Nodup
+      simpa only [List.map_cons, List.map_nil] using
         (List.Nodup.map (f := (Subtype.val : ↥S → V)) Subtype.val_injective nd)
     · intro y hy
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hy
@@ -1206,7 +1214,7 @@ theorem triangle_free_vertex_forces_eight {V : Type*} [Fintype V] (G : SimpleGra
       (ux : G.Adj u x) (uy : G.Adj u y) (same : label x = label y) : x = y := by
     have eq : (⟨x,hx⟩ : ↥L) = ⟨y,hy⟩ := distinct_neighbor_groups G v square out ux uy
       (by simpa [label, hx, hy] using same)
-    exact congrArg Subtype.val eq
+    exact congrArg (fun z : ↥L => z.val) eq
   have sep : ∀ {d e f : ↥L}, F.Adj d e → F.Adj d f → group e = group f → e = f := by
     intro d e f de df same
     exact Subtype.ext (uniqueGroup (layer_away G v triangle d.property) e.property f.property de df same)
@@ -1218,7 +1226,8 @@ theorem triangle_free_vertex_forces_eight {V : Type*} [Fintype V] (G : SimpleGra
     obtain ⟨ve, pe⟩ := labelEdges e.property
     apply eight
     apply cycle_of_leaf_path G va ve pa pe.symm different ab bc cd de
-    · simpa only [List.map_cons, List.map_nil] using
+    · change [a.val,b.val,c.val,d.val,e.val].Nodup
+      simpa only [List.map_cons, List.map_nil] using
         (List.Nodup.map (f := (Subtype.val : ↥L → V)) Subtype.val_injective nd)
     · intro w hw
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hw

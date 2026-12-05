@@ -32,13 +32,20 @@ def prepare(worker, manifest_path, archive, action_commit, archive_sha, source_c
     contents = source.read_bytes()
     if sha256(archive.read_bytes()).hexdigest() != archive_sha:
         raise ValueError('archive differs from its GitHub Actions SHA-256')
-    report = validate(archive, source, action_commit, clean_base=clean['base'], clean_fork=clean['head'])
     with ZipFile(archive) as z:
         if z.testzip() or z.read('submission-tree.txt').decode().strip() != clean['tree']:
             raise ValueError('incorrect clean tree or corrupt archive')
-        if z.read('submission-pack-sha256.txt').decode().strip() != clean['pack_sha256']:
-            raise ValueError('incorrect clean pack')
+        head = z.read('fork-head.txt').decode().strip()
+        if head == clean['head']:
+            if z.read('submission-pack-sha256.txt').decode().strip() != clean['pack_sha256']:
+                raise ValueError('incorrect clean pack')
+        else:
+            live = json.loads((worker/'publication/visible-fork.json').read_bytes())
+            if head != live['head'] or any(live[k] != clean[k] for k in
+                    ('base', 'tree', 'proof_path', 'proof_blob', 'proof_sha256', 'changes')):
+                raise ValueError('archive does not refer to the checked live fork branch')
         raw_verdict = z.read('verdict.json')
+    report = validate(archive, source, action_commit, clean_base=clean['base'], clean_fork=head)
     folder = 'verification/oma-publication'
     blob = sha1(b'blob '+str(len(contents)).encode()+b'\0'+contents).hexdigest()
     if blob != clean['proof_blob'] or report['proof_sha256'] != clean['proof_sha256']:
