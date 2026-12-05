@@ -1,0 +1,58 @@
+name: W67 order-19 exact link trees on 485-edge parents
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths:
+      - research/math-fleet/workers/w67/order19-574-links/request.json
+permissions:
+  contents: read
+  actions: read
+env:
+  ROOT: research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/nineteen
+  TASK: research/math-fleet/workers/w67/order19-574-links
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+  MKL_NUM_THREADS: 1
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    runs-on: ubuntu-latest
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: config
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          q=json.loads((Path(os.environ['TASK'])/'request.json').read_bytes())
+          assert q['scope']==[128,823] and q['shards']==24
+          v=q['restore'];assert type(v) is int and v>=0
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print(f'restore={v}',file=f)
+          PY
+      - if: steps.config.outputs.restore != '0'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.config.outputs.restore }}
+          name: w67-19-574-485-${{ matrix.shard }}
+          path: records
+      - name: Generate and independently recheck the integer covers
+        run: |
+          python -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+          python "$TASK/replay_shard.py" "$ROOT" records --shard ${{ matrix.shard }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w67-19-574-485-${{ matrix.shard }}
+          path: records/
+          if-no-files-found: error
+          retention-days: 30
