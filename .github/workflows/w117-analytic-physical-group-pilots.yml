@@ -1,0 +1,120 @@
+name: Check the complete 7260-pattern physical corpus and three ordinary Lean batches
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/start-pilots.json']
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/uniform-7258/part-000
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/Embed12Rules.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat/search.cjs
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+      - name: Reconstruct and authenticate every physical source LRAT, every count consequence and every selector trace
+        run: |
+          set -euo pipefail
+          code="$PWD/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          mkdir -p archive physical selectors count
+          node "$code/physical-groups.cjs" 0 2190 physical --raw
+          python3 -I - "$code" <<'PY'
+          import json,sys,pathlib,hashlib
+          root=pathlib.Path(sys.argv[1])
+          signed=sum((json.loads(p.read_text()) for p in sorted((root/'groups').glob('part-*.json'))),[])
+          got=json.loads(pathlib.Path('physical/groups-0-2190.json').read_text())
+          assert got==signed and len(got)==2190 and sum(x['covered'] for x in got)==7260
+          for row in got:
+              b=pathlib.Path('physical/group'+str(row['i'])+'.lrat').read_bytes()
+              assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['SHA256']
+          PY
+          node "$code/catalogue-blockers.cjs" count | tee archive/count-summary.json
+          for i in $(seq 0 42);do
+            node "$code/select-batches.cjs" "$i" "selectors/$i"
+          done
+          python3 -I - "$code" <<'PY'
+          from pathlib import Path
+          import json,sys
+          actual=[json.loads((Path('selectors')/str(i)/'receipt.json').read_text()) for i in range(43)]
+          assert actual==json.loads((Path(sys.argv[1])/'select-batches.json').read_text())
+          assert sum(x['profiles'] for x in actual)==7260
+          print('Replayed all 2190 groups, 7260 count blockers and 43 independent selector batches.')
+          PY
+          tar -c -I 'xz -3 -T2' -f archive/original-physical-lrat.tar.xz physical count selectors
+          sha256sum archive/original-physical-lrat.tar.xz | tee archive/archive-sha256.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: green17-all-physical-7260-lrat
+          path: archive
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0,10,42]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/uniform-7258/part-000
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/Embed12Rules.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat/search.cjs
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+      - name: Set up Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Match all arithmetic and selector rows and check the ordinary geometric theorem
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd work
+          export LEAN_PATH="$PWD"
+          node --max-old-space-size=5000 "$code/select-batches.cjs" "$BATCH" .
+          cp "$code/SelectRaw.lean" "$code/SelectMeaning.lean" "$code/../Embed12Rules.lean" .
+          function compile() {
+            local m="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log"; return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log"; then return 1; fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/source-object-sha256.txt"
+          }
+          for m in Embed12Rules SelectRaw "SelectSet$BATCH";do compile "$m";done
+          semantic_rc=0
+          compile SelectMeaning || semantic_rc=$?
+          lean --run DumpSelect.lean > "$RUNNER_TEMP/registered-input"
+          tail -n +2 source.cnf > "$RUNNER_TEMP/expected-input"
+          cmp "$RUNNER_TEMP/registered-input" "$RUNNER_TEMP/expected-input"
+          cp receipt.json "$root/results/"
+          sha256sum source.cnf select.lrat >> "$root/results/source-object-sha256.txt"
+          compile "SelectProof$BATCH"
+          test "$semantic_rc" -eq 0
+          compile "SelectOriginal$BATCH"
+          grep -F "'Green17Projected.Batch$BATCH.original' depends on axioms:" "$root/results/SelectOriginal$BATCH.log"
+          tar -cJf "$root/results/kernel-proof.tar.xz" *.lean *.olean select.lrat source.cnf
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-physical-selector-${{ matrix.batch }}
+          path: results
