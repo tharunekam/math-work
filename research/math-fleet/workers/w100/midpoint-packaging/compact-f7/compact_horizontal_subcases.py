@@ -16,7 +16,7 @@ STATIONARY_AXIS = PREFIX + "HorizontalPatch.fixed_stationary_axis"
 INACTIVE_TWO = PREFIX + "HorizontalPatch.inactive_two"
 MONO = PREFIX + "MidpointJetEquations.mono"
 EXTRA = [MONO] + [PREFIX + s for s in [
-    "K_neg_coeff", "amplitude_eq_of_unit_max", "LiftedSection.Maximizes", "LiftedSection.a"]]
+    "K_neg_coeff", "K_sub_coeff", "amplitude_eq_of_unit_max", "LiftedSection.Maximizes", "LiftedSection.a"]]
 
 SCALAR_LAW = """class ScalarJetAmplitude : Prop where
   constant : ∀ (n : ℕ) (U : Set (Space n)) (G : Space n → Cubic n),
@@ -142,7 +142,9 @@ def make_slice(lines, modules, rows, command_nodes, declaration, root, cut):
                 body[node.end:node.end] = [SCALAR_LAW, "\n"]
         chunks.extend(["".join(body), "\n"])
     result = adjust_hypothesis("".join(chunks), cut, rows)
-    result = result.replace("FiniteDimensional.complete (𝕜 := ℝ)", "FiniteDimensional.complete ℝ")
+    result = result.replace("FiniteDimensional.complete (𝕜 := ℝ)", "FiniteDimensional.complete ℝ (Cubic d)")
+    result = result.replace("theorem amplitude_constant (hconn : IsPreconnected S.domain)",
+                            "theorem amplitude_constant [ScalarJetAmplitude] (hconn : IsPreconnected S.domain)")
     result += "\n#print axioms " + root + "\n"
     return result.encode(), len(seen), len(kept)
 
