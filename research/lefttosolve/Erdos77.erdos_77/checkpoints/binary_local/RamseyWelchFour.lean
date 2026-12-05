@@ -14,13 +14,17 @@ private theorem repeated_left {n : Nat} (a : Nat → Nat → Int) (i j k : Nat)
     (sg : ∀x, x<n → a i x=1 ∨ a i x= -1) : four n a i j i k=dot n (a j) (a k) := by
   apply Erdos77TripleEnergy.total_congr
   intro x hx
-  rcases sg x hx with h|h <;> simp [h]
+  rcases sg x hx with h|h
+  · simp [h]
+  · simp [h,Int.neg_mul_neg]
 
 private theorem repeated_right {n : Nat} (a : Nat → Nat → Int) (i j k : Nat)
     (sg : ∀x, x<n → a j x=1 ∨ a j x= -1) : four n a i j k j=dot n (a i) (a k) := by
   apply Erdos77TripleEnergy.total_congr
   intro x hx
-  rcases sg x hx with h|h <;> simp [h]
+  rcases sg x hx with h|h
+  · simp [h]
+  · simp [h,Int.neg_mul_neg]
 
 /-- The four rows consist of the specified anchors 0 and 1 and two different
 members of the remaining s rows. No orthogonality assumption is used. -/
@@ -85,7 +89,7 @@ theorem square_order_four {n : Nat} (hn : 9≤n) (a : Nat → Nat → Int) (T : 
   have bound : 2*T<N-4 := by dsimp only [N]; omega
   have a1 : (2*N-5)*T≤(2*N)*T := Int.mul_le_mul_of_nonneg_right (by omega) nonneg
   have a2 : N*(2*T)<N*(N-4) := Int.mul_lt_mul_of_pos_left bound positive
-  have swap : (2*N)*T=N*(2*T) := by simp only [Int.mul_assoc,Int.mul_left_comm,Int.mul_comm]
+  have swap : (2*N)*T=N*(2*T) := by simp only [Int.mul_left_comm,Int.mul_comm]
   rw [swap] at a1
   have less := Int.lt_of_le_of_lt a1 a2
   have sz : ((2*(n-2):Nat):Int)=2*N-4 := by dsimp only [N]; omega
