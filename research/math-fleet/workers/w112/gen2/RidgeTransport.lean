@@ -141,4 +141,135 @@ theorem path_transfer {P : Family m} {r : Face m} {v w : Fin m} (hr : r.card=n)
     funext y
     ring
 
+
+private theorem realize_sum {P : Family m} {r : Face m} (S : Finset (Fin m))
+    (k : Fin m → ℤ) (g : Fin m → Fin m → ℤ)
+    (h : ∀ v ∈ S, Realizable P r n (g v)) :
+    Realizable P r n (fun y => ∑ v ∈ S, k v*g v y) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simpa using realize_zero P r n
+  | @insert v S hv ih =>
+    have rest := ih (fun w hw => h w (Finset.mem_insert_of_mem hw))
+    have both := realize_add_mul rest (h v (Finset.mem_insert_self _ _)) (k v)
+    convert both using 1
+    funext y
+    rw [Finset.sum_insert hv]
+    ring
+
+/-- Eliminate all filling coefficients above a chosen ridge along the connected
+exterior graph, leaving the boundary and earlier avoided ridges fixed. -/
+theorem remove_ridge {P : Family m} {r : Face m} (hr : r.card=n)
+    (connected : Joined P r) (f : Face m → ℤ) (gf : Grade (n+1) f) (af : Avoids P f)
+    (zero : bd f r=0) :
+    ∃ f' : Face m → ℤ, Grade (n+1) f' ∧ Avoids (insert r P) f' ∧ ∀ s, bd f' s=bd f s := by
+  classical
+  let D : Finset (Fin m) := Finset.univ \ r
+  let A := D.filter (Allowed P r)
+  let g := star r f
+  have allowed (v : Fin m) : v ∈ A ↔ Allowed P r v := by
+    constructor
+    · intro h
+      exact (Finset.mem_filter.mp h).2
+    · intro h
+      exact Finset.mem_filter.mpr ⟨Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,h.1⟩,h⟩
+  have van (v : Fin m) (hv : v ∉ r) (ha : v ∉ A) : g v=0 := by
+    have f0 : f (insert v r)=0 := by
+      by_contra nz
+      apply ha
+      exact (allowed v).mpr ⟨hv,fun s hs sub => nz (af _ ⟨s,hs,sub⟩)⟩
+    simp [g,star,f0]
+  have total : ∑ v ∈ A, g v = 0 := by
+    calc
+      _ = ∑ v ∈ D, g v := Finset.sum_subset (Finset.filter_subset _ _) (fun v hv no =>
+        van v (Finset.mem_sdiff.mp hv).2 no)
+      _ = 0 := zero
+  have solve : Realizable P r n g := by
+    by_cases nonempty : A.Nonempty
+    · obtain ⟨root,hroot⟩ := nonempty
+      let step (v y : Fin m) := delta v y - delta root y
+      have moves (v : Fin m) (hv : v ∈ A) : Realizable P r n (step v) :=
+        path_transfer hr (connected v root ((allowed v).mp hv) ((allowed root).mp hroot))
+      obtain ⟨b,gb,ab,zb,corr⟩ := realize_sum A g step moves
+      refine ⟨b,gb,ab,zb,?_⟩
+      intro y hy
+      rw [corr y hy]
+      change (∑ v ∈ A, g v*(delta v y-delta root y)) = g y
+      simp only [mul_sub,Finset.sum_sub_distrib,←Finset.sum_mul,total,zero_mul,sub_zero]
+      by_cases ha : y ∈ A
+      · simp [delta,mul_ite,ha]
+      · simp [delta,mul_ite,ha,van y hy ha]
+    · obtain ⟨b,gb,ab,zb,corr⟩ := realize_zero P r n
+      refine ⟨b,gb,ab,zb,?_⟩
+      intro y hy
+      rw [corr y hy,van y hy (fun ha => nonempty ⟨y,ha⟩)]
+  obtain ⟨b,gb,ab,zb,corr⟩ := solve
+  let f' (t : Face m) := f t+(-1)*b t
+  have gf' : Grade (n+1) f' := by
+    intro s nz
+    by_cases h : f s=0
+    · exact gb s (fun e => nz (by simp [f',h,e]))
+    · exact gf s h
+  refine ⟨f',gf',?_,?_⟩
+  · rintro t ⟨s,hs,st⟩
+    rcases Finset.mem_insert.mp hs with eq | old
+    · subst s
+      by_contra nz
+      have size := gf' t nz
+      have nsub : ¬t ⊆ r := by
+        intro h
+        have le := Finset.card_le_card h
+        omega
+      obtain ⟨v,vt,vr⟩ := Finset.not_subset.mp nsub
+      have teq : insert v r=t := Finset.eq_of_subset_of_card_le (Finset.insert_subset vt st) (by
+        rw [Finset.card_insert_of_notMem vr,hr,size])
+      have eq := corr v vr
+      change sgn (insert v r) v*b (insert v r) = sgn (insert v r) v*f (insert v r) at eq
+      have same : b (insert v r)=f (insert v r) :=
+        mul_left_cancel₀ (sign_ne_zero _ _) eq
+      rw [teq] at same
+      exact nz (by simp [f',same])
+    · simp [f',af t ⟨s,old,st⟩,ab t ⟨s,old,st⟩]
+  · intro s
+    change bd (fun t => f t+(-1)*b t) s = bd f s
+    rw [bd_add_mul,zb]
+    ring
+
+/-- Order-dependent criterion for forbidding a ridge family. -/
+inductive Removable {m : ℕ} : Family m → Prop
+  | empty : Removable ∅
+  | insert {P : Family m} {r : Face m} : Removable P → Joined P r → Removable (insert r P)
+
+/-- A registered ridge cycle zero on R bounds a top chain avoiding R under a
+sequence of connected exterior removals. -/
+theorem fill_avoiding_of_removable {p : ℕ} (a : Fin m) {R : Family m} (order : Removable R)
+    (degree : ∀ r ∈ R, r.card=p+2) (z : Face m → ℤ) (gz : Grade (p+2) z)
+    (closed : ∀ t, bd z t=0) (zero : ∀ r ∈ R, z r=0) :
+    ∃ f : Face m → ℤ, Grade (p+3) f ∧ Avoids R f ∧ ∀ t, bd f t=z t := by
+  classical
+  induction order with
+  | empty =>
+    have coned : Acyclic (Finset.univ : Family m) := acyclic_cone a (fun _ _ => Finset.mem_univ _)
+    obtain ⟨f,gf,fill⟩ := coned (p+1) z (fun s hs => ⟨Finset.mem_univ _,gz s hs⟩) closed
+    exact ⟨f,fun t ht => (gf t ht).2,by simp [Avoids],fill⟩
+  | @insert P r previous joined ih =>
+    obtain ⟨f,gf,af,fill⟩ := ih (fun s hs => degree s (Finset.mem_insert_of_mem hs))
+      (fun s hs => zero s (Finset.mem_insert_of_mem hs))
+    obtain ⟨f',gf',af',same⟩ := remove_ridge (degree r (Finset.mem_insert_self _ _)) joined f gf af
+      ((fill r).trans (zero r (Finset.mem_insert_self _ _)))
+    exact ⟨f',gf',af',fun s => (same s).trans (fill s)⟩
+
+/-- A family strictly smaller than the number of exterior vertices admits such
+an order in the original simplicial complex. -/
+theorem removable_of_small {R : Family m} (degree : ∀ r ∈ R, r.card=n)
+    (small : R.card<m-n) : Removable R := by
+  classical
+  induction R using Finset.induction_on with
+  | empty => exact .empty
+  | @insert r P fresh ih =>
+    have degP (s : Face m) (hs : s ∈ P) : s.card=n := degree s (Finset.mem_insert_of_mem hs)
+    have bound : P.card+1<m-n := by simpa only [Finset.card_insert_of_notMem fresh] using small
+    exact Removable.insert (ih degP (by omega))
+      (joined_of_small (degree r (Finset.mem_insert_self _ _)) fresh degP (by omega))
+
 end W112.RidgeTransport
