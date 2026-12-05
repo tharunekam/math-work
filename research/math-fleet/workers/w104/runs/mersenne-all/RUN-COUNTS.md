@@ -1,0 +1,17 @@
+# Exact size of the single-run exclusion and its subfield lifts
+
+For every even e≥6, the [all-run classification](ALL-CYCLIC-RUNS.md) rejects precisely **2e(φ(e)−2)** unit residues modulo M_e=2ᵉ−1 when one uses the nontrivial single runs, their Frobenius rotations, and their multiplicative inverses. These residues remain excluded in every extension degree n divisible by e. Consequently the corresponding test rejects the exact fraction 2e(φ(e)−2)/φ(M_e) of all unit candidates at each such n. This is the size of this particular test.
+
+A single run of length t has the representative 2ᵗ−1. The exponent is a unit exactly when gcd(t,e)=1. Among 1≤t≤e−1 the two boundary lengths are 1 and e−1, leaving φ(e)−2 admissible lengths with six-input witnesses. Every nonempty proper run has a unique cyclic transition from zero to one, so its rotation orbit has size e. Its length determines its orbit among runs.
+
+No inverse of an interior unit run is itself a run. Let 1≤j<e be the inverse of t modulo e. Then
+
+    (2ᵗ−1)⁻¹ ≡ 1+2ᵗ+⋯+2^((j−1)t) (mod M_e)
+
+by the geometric-sum identity and jt≡1 mod e. Its j one-bits are distinct and have positions S={0,t,…,(j−1)t} modulo e. Translation by t changes just one element of S. For any contiguous cyclic interval I of length j, the number of elements lost under translation by h∈{1,…,e−1} is min(h,e−h,j,e−j), by intersecting the two intervals on the circle. Both j and t belong to [2,e−2], so the latter minimum at h=t is at least two. Thus S is not an interval. Inversion permutes the set of all unit orbits and preserves orbit size, completing the count.
+
+For n divisible by e there is a subfield GF(2ᵉ) of GF(2ⁿ). The same six inputs still give equal direction-one derivatives, since the positive canonical exponent on the subfield depends only on the residue modulo M_e. A unit modulo 2ⁿ−1 always projects to a unit modulo M_e, and this projection of unit groups is surjective. To see surjectivity, choose a representative prime to M_e and prescribe the value one modulo primes dividing 2ⁿ−1 but not M_e, using the Chinese remainder theorem. Equal fibre sizes now give the claimed exact fraction of candidates.
+
+For finitely many distinct odd primes p with 2p|n, these tests at e=2p have an exact product formula. Their moduli have pairwise gcd three. Within each test the two possible unit residues modulo three occur equally often, because Frobenius switches them. Conditional on either residue mod three, the unit residues at the different moduli are independent by the Chinese remainder theorem, also when one modulus is divisible by nine. Hence the combined fraction retained is the product over the selected primes of 1−2(2p)(φ(2p)−2)/φ(2^(2p)−1). This formula concerns only the specified run tests.
+
+There is also a field-degree criterion for the geometric sums of the companion [density theorem](../singleton-fibres/REPUNIT-DENSITY.md). If D=1+2ˢ+⋯+2^((k−1)s) and sk≡1 or −1 modulo n, then (2ˢ−1)D≡1 or −2^(n−1), respectively. Here s is automatically a unit modulo n. The inverse of D is consequently a Frobenius rotation of a single run or of its bitwise complement, also a single run. If 2≤s mod n≤n−2, the all-run theorem excludes D in that very dimension regardless of the size of D.
