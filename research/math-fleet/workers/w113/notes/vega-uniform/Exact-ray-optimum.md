@@ -1,0 +1,24 @@
+# Exact optimal half on the whole five-cycle-to-uniform ray
+
+For the capacities w(t)=(1−t)c+tu from C00-sharp-ray.md, let M(t) be the minimum unordered edge weight of a fractional half. Here c is uniform on the induced cycle (0,5,6,7,8) and u is uniform on all thirteen vertices. The following formula holds for every real t in [0,1]. Every t>0 gives a strictly admissible member of the registered C00 case.
+
+| Parameter interval | Exact minimum M(t) | Take full capacities at | Fill the remaining half mass at |
+|---|---|---|---|
+| 0 ≤ t ≤ 13/18 | (338−416t+328t²)/16900 | 0, 1, 4, 6, 9, 10, 11 | 7 |
+| 13/18 ≤ t ≤ 1 | (260t+40t²)/16900 | 0, 1, 4, 6, 9, 11 | 10 |
+
+In particular M(0)=1/50, M(13/18)=1/81 and M(1)=3/169. The minimum over the entire ray occurs uniquely at t=26/41 and equals 1/82. The two selectors give feasible halves on their full closed intervals and agree in cost at the switch.
+
+## Reduction to finitely many polynomials
+
+Fix t and a feasible half. If two coordinates are strictly between their lower and upper bounds, hold their sum fixed and move in opposite directions. On this line the objective is a quadratic with nonpositive quadratic coefficient. At least one endpoint has no greater objective; moving there makes a coordinate tight. Iteration shows a minimum is attained with all but at most one coordinate either at zero or at full capacity. Thus it suffices to examine a pivot and a subset F of the twelve remaining vertices. This reasoning also covers t=0, where some capacities vanish.
+
+In units of 1/130 a capacity is 26−16t on the distinguished cycle and 10t elsewhere. A half has 65 units. For a given F and pivot z the pivot amount is 65 minus the sum over F. Its two capacity bounds give two affine inequalities, so this policy applies on a closed interval with rational endpoints, possibly empty. Its unordered cost is a quadratic polynomial with integer coefficients divided by 16900. The program builds the quadratic by summing the original unordered edges among F and multiplying the pivot amount by the total selected capacity of its neighbors in F.
+
+## Exhaustive exact lower bound
+
+The 13·2¹²=53,248 policies yield 24,458 nonempty feasible intervals and 1,597 distinct pairs of interval and cost polynomial. For each feasible interval the verifier intersects it with both proposed pieces. It compares the candidate cost against the displayed polynomial on the entire intersection. A quadratic attains its minimum at an interval endpoint or, if its leading coefficient is positive, at its stationary point when that point is interior. All these evaluations use exact fractions.
+
+The run made 22,370 closed-interval comparisons on the first piece and 20,918 on the second. It also checked 59 and 93 interior stationary points, respectively. The minimum difference was nonnegative for every candidate. The two attaining policies above were independently required to have exactly the displayed coefficients and to be feasible across their entire claimed intervals.
+
+Run `python c00_ray_optimum.py` to reproduce the certificate, including the digest of every candidate record, in fixed order. The full rational-arithmetic output is stored in c00-ray-exact-optimum.json. The independent C5Polynomial.lean proof addresses the sharp endpoint at t=0; the table’s exhaustive continuous-parameter check is currently a Python certificate.
