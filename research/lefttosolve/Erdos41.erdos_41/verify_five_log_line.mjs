@@ -196,4 +196,24 @@ function conductorCheck() {
     residue_minpolys: minpolys.map(q=>q.map(Number)), common_order: String(period),
     prime_factors: divisors.map(Number), max_exceptional_residues: Number(p+1n) };
 }
-console.log(JSON.stringify({five_site: verify(), conductor:conductorCheck()}));
+function singerCheck() {
+  const p=10716061n, L=p*p+p+1n, J=[9669951n,5980963n,5971505n,1n], T=[0n,1n];
+  const x=[978300n,7676948n,6304261n], y=[846598n,7725561n,8319461n];
+  const mul = (v,w) => reduce(multiply(v,w),J,p);
+  const inverse = v => powerInQuotient(v,p**3n-2n,J,p);
+  const power = (v,n) => powerInQuotient(v,n,J,p);
+  const sum = (v,w,sign=1n) => reduce(add(v,w,sign),J,p);
+  insist(equal(power(x,L-p),y),'inverse Frobenius identity');
+  const c=mul(sum(y,[1n],-1n),inverse(sum(x,[1n],-1n))), d=sum([1n],c,-1n);
+  insist(equal(mul(power(d,p),c),[1n]) && !sum(power(c,p),power(d,p+1n)).length,'norm identity');
+  const w=inverse(sum([1n],sum(x,y))), a=power(w,p), b=power(w,p*p);
+  insist(equal(a,mul(y,w)) && equal(b,mul(x,w)),'normalized trace conjugates');
+  const f=[-1606226n,1n,-1n,1n];
+  const value=sum(sum(mul(w,mul(w,w)),mul(w,w),-1n),sum(w,[-1606226n]));
+  insist(!value.length && equal(gcdPoly(f,add(powerInQuotient(T,p,f,p),T,-1n),p),[1n]),'model cubic');
+  const ranks=[0,1,4,14,33,54].map(i=>({i, coeff:powerInQuotient(T,BigInt(i),f,p).map(Number)}));
+  insist(ranks.slice(0,5).every(v=>v.coeff.length<=2) && ranks.at(-1).coeff.length===3,'projective sites');
+  return {prime:Number(p), period:String(L), exceptional_size:Number(p+1n), model_cubic:f.map(Number),
+    normalized_generator:w.map(Number), frobenius_exponent:String(L-p), exponents:ranks};
+}
+console.log(JSON.stringify({five_site:verify(),conductor:conductorCheck(),singer:singerCheck()}));
