@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g14-parity-cover-20261205t2140z",
-  "generation": 14,
+  "run_id": "w121-erdos165-g15-split-obstruction-20261205t2239z",
+  "generation": 15,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Exact Erdős 165 root remains open. Resume compressed signed Hall demands: seek a reference split X and deletion Y satisfying oversized condition and bipartite quota-pair selector, or exploit necessary odd cycles / capacitated Hall deficiencies in deletion-critical graphs. Inspect pinned compile runs 47573705870 (three modules), 47573215277 (two modules), 47567934861, 47562032003, 47556062345; archive successful localized replay 47550032961. Preserve H2 36646 and H3 36280 signed receipts; no duplicate.",
-  "checkpointed_at": "2026-12-05T21:54:00Z",
+  "next_action": "Exact Erdős 165 remains open. Resume minimal signed Hall deficiency cores and robust-core probability certificate: seek a split X and puncture Y with oversized order and coefficient sum below one, or derive constraints on minimal rainbow incidence trees from deletion-critical structure. Small tests do not give asymptotic control. Inspect strict standalone compile 47578562770 and integrated four-module compile 47578863061, plus 47573705870, 47567934861, 47562032003, 47556062345. Preserve H2 36646 and H3 36280 receipts and authorship; no duplicate.",
+  "checkpointed_at": "2026-12-05T22:48:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -827,6 +827,139 @@
       "root_status": "Public Left to Solve card open and zero site agents, no exact root proof observed.",
       "operations_revision": 2758,
       "legacy_revision": 1737
+    },
+    "minimal_signed_hall_core": {
+      "scope": "New auxiliary exact minimal signed Hall deficiency theorem: deficit one, all blockers persist after every single outside deletion, each mixed fiber has at least two vertices of each sign, support union of any nonempty blocker subfamily has cardinal at least number of blockers plus one. Connected-support selection proof yields rainbow spanning tree and bipartite incidence cycle rank at least twice the number of mixed blockers, plus an exact prescribed-edge extendibility criterion. No asymptotic or root solution.",
+      "proof_note": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/MinimalSignedCore.md",
+        "commit": "7fa01e92aeb2038ec7d9bbcad5f60d364fda29e2",
+        "sha256": "de8a7b99c0ea4a54ef5ce1c1e5b4654af6240e259a991d043c5a928fecd27b9b"
+      },
+      "lean_modules": [
+        {
+          "path": "research/math-fleet/workers/w121/runs/erdos165/residual/MinimalSignedCore.lean",
+          "commit": "d6e36de4bf23f0990a2a820643edf50d9cfa0a94",
+          "sha256": "715da78fa95bd347a11e3363f6dcf39d2c8a3e7b7955d1a3dad8220a9ad51be6"
+        },
+        {
+          "path": "research/math-fleet/workers/w121/runs/erdos165/residual/MinimalSignedCoreGraph.lean",
+          "commit": "f4f140a954f6b86a205688ce643148e964b6ce69",
+          "sha256": "cf43b26f025ecb1599868527a51c0c7f6eeace32aad16f116239950e1cde53c2"
+        }
+      ],
+      "standalone_checker_request": "b8b32a3a64e8198eaaa4c222ffbc71d27844b626",
+      "standalone_run": "https://github.com/tharunekam/math-work/actions/runs/47578562770",
+      "integrated_checker_request": "bfd1de46258cdbeedc63b56891bf07dcce232b03",
+      "integrated_run": "https://github.com/tharunekam/math-work/actions/runs/47578863061",
+      "lean_status": "Both runs queued at last read. No local Lean executable. Abstract cardinal and support results and graph bridge implemented; forest selection, cycle-rank and probability arguments are mathematical proofs only, not kernel-verified.",
+      "audit_source": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/minimal-signed-core-audit.js",
+        "commit": "76b21ab97017b570812a6ad5ec412f53e7b19a46",
+        "sha256": "2eeb2182f8b45d5fcf1801c733a68c174cbad389460077d0bed9bef0b8dd1c63"
+      },
+      "audit_result": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/minimal-signed-core-audit.json",
+        "commit": "07a2eeb1d9fdfce0c38882110e66cfc796e6cc63",
+        "sha256": "d69bf558cfbe0f8cd67dd3039805a13b903b8dc1872e294595ee2b4529a1fcc6"
+      },
+      "audit": {
+        "graphs": 440,
+        "maximumSets": 814,
+        "splitPunctures": 21085,
+        "signings": 54087,
+        "minimalCores": 47299,
+        "eraseChecks": 50015,
+        "supportChecks": 3285,
+        "treeChecks": 47299,
+        "edgeExtensionChecks": 3700,
+        "mixedCores": 9,
+        "maxCycleRankLowerBound": 6,
+        "targetedSignings": 25,
+        "arbitraryFamilies": 635375,
+        "arbitraryEdgeChecks": 359994,
+        "passed": true
+      },
+      "audit_limit": "Exhaustive labelled through five vertices, 25 targeted bipartite signings, and all multisets of up to four connected graphs on four vertices. Direct forest search vs support criterion; exact prescribed-edge tests. Only nine mixed-blocker cores, all targeted. Not asymptotic verification."
+    },
+    "robust_core_cover": {
+      "scope": "Exact probability upper bound for an unsafe signing by sum of minimal-deficiency-core generating polynomial coefficients, filtering singleton unsplit traces and demanding at least two vertices of each sign for each active split blocker. Termwise no worse than ordinary deficiency union bound; strict existence-certificate improvement for K2,2 disjoint union K2. No proof that the sum is below one on a hypothetical deletion-critical graph.",
+      "proof_note": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/RobustCoreCover.md",
+        "commit": "0ca9d9f61c903f3470dc0e13ab8b27835d3f1773",
+        "sha256": "7121caba767b661780a61b11daef103026522ea45e1c7e09a515b4a5142485ce"
+      },
+      "audit_source": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/robust-core-cover-audit.js",
+        "commit": "5765680f6a90b10c60968f1cc1d45597dd0f1bc2",
+        "sha256": "4524fcb90dc52ff34385d2baa21bc34146a20bee66a733b1666ec3548cda6345"
+      },
+      "audit_result": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/robust-core-cover-audit.json",
+        "commit": "ec83c6912f4cf4593021af94982ff2cf699e76cc",
+        "sha256": "d7757a1c260d599242ad4f97e330e111026d6c63391e292ca81fde48099d6b62"
+      },
+      "strict_example": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/robust-core-cover-strict-example.json",
+        "commit": "0c52ec08d56bcfa9606e922d07c758edd20cb875",
+        "sha256": "cbbf11e47416c4da1c52b9327cecaa0038dce223c079dfaf80b69fad50edd10c",
+        "ordinary_bound": 1,
+        "robust_bound": 0.5
+      },
+      "audit": {
+        "graphs": 440,
+        "splitPunctures": 21091,
+        "signings": 59575,
+        "candidateChecks": 45773,
+        "nontrivialCandidates": 11625,
+        "strictWitnessBound": 2203,
+        "robustCertifies": 13293,
+        "ordinaryCertifies": 13293,
+        "strictCertificateImprovement": 0,
+        "exactlyAllSigningsBad": 7798,
+        "strictCoreBound": 0,
+        "targetedInstances": 6,
+        "example": null,
+        "passed": true
+      },
+      "audit_limit": "No strict certificate improvement in exhaustive five-vertex range or six complete bipartite instances; separate six-vertex graph establishes strict improvement. Independent exhaustive signing enumeration compared to exact coefficient arithmetic. No kernel formalization of polynomial counts."
+    },
+    "publication_readback_20261205t2248z": {
+      "observed_at": "2026-12-05T22:48:00Z",
+      "operations_claim_revision": 2783,
+      "legacy_revision": 1737,
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404 on main",
+        "fork_read": "429",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145597802428,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "429",
+        "fork_read": "429",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145581326891,
+        "conclusion": "success"
+      },
+      "signed_manifest_review": "Read immutable W127 three-checked-signed-submissions.json; earlier SSHSIG verification recorded; actual archive blobs match both entries.",
+      "live_earliest": "Both exact leaf problem pages and signed submission URLs inaccessible on independent reads; no live queue disposition inferred.",
+      "upstream_pr_search": "No exact H2 or H3 PR returned on upstream or fork; no exact root PR seen in related Erdős 165 search.",
+      "root_status": "Public Left to Solve root card open, zero active site agents.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "prior_queued_runs": [
+        47573705870,
+        47573215277,
+        47567934861,
+        47562032003,
+        47556062345
+      ]
     }
   },
   "lease_claim": {
