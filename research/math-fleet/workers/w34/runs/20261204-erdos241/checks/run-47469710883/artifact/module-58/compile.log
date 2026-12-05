@@ -1,0 +1,19 @@
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34LatticeStrip.lean:55:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(Finset.Icc ?m.277 ?b).card
+in the target expression
+  ↑T.card ≤ ↑(Finset.Icc (-K) K).card * ↑(Finset.Icc 0 g).card
+
+T : Finset ℤ
+q b t₀ z₀ g K : ℤ
+z : ℤ → ℤ
+hc : IsCoprime q b
+hq : 0 < q
+hg : 0 ≤ g
+hK : 0 ≤ K
+ht : ∀ t ∈ T, t₀ ≤ t ∧ t ≤ t₀ + q * g
+hd : ∀ t ∈ T, |det q b t₀ z₀ z t| ≤ K
+f : ℤ → ℤ × ℤ := fun t => (det q b t₀ z₀ z t, (t - t₀) / q)
+hs : Finset.image f T ⊆ Finset.Icc (-K) K ×ˢ Finset.Icc 0 g
+hn : T.card ≤ (Finset.Icc (-K) K).card * (Finset.Icc 0 g).card
+hz : ↑T.card ≤ ↑(Finset.Icc (-K) K).card * ↑(Finset.Icc 0 g).card
+⊢ ↑T.card ≤ (2 * K + 1) * (g + 1)

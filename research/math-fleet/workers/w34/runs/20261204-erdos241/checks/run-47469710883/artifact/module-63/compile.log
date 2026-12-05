@@ -1,0 +1,109 @@
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:17:62: error: unsolved goals
+A : Finset ℕ
+θ : ℝ
+z : ℂ := fourierSum A θ
+β : ℝ := z.arg / (2 * Real.pi)
+hβ : 2 * Real.pi * β = z.arg
+⊢ ∑ i ∈ A, (Complex.exp (2 * ↑Real.pi * (↑i * ↑θ) * Complex.I)).re = ∑ a ∈ A, Real.cos (2 * Real.pi * (↑a * θ))
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:19:62: error: unsolved goals
+A : Finset ℕ
+θ : ℝ
+z : ℂ := fourierSum A θ
+β : ℝ := z.arg / (2 * Real.pi)
+hβ : 2 * Real.pi * β = z.arg
+hr : z.re = ∑ a ∈ A, Real.cos (2 * Real.pi * (↑a * θ))
+⊢ ∑ i ∈ A, (Complex.exp (2 * ↑Real.pi * (↑i * ↑θ) * Complex.I)).im = ∑ a ∈ A, Real.sin (2 * Real.pi * (↑a * θ))
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:18:25: warning: This simp argument is unused:
+  Complex.exp_ofReal_mul_I_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z, fourierSum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:20:25: warning: This simp argument is unused:
+  Complex.exp_ofReal_mul_I_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z, fourierSum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:61:12: error: Application type mismatch: The argument
+  D
+has type
+  Finset ℤ
+but is expected to have type
+  Finset ℕ
+in the application
+  Exists.intro D
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:62:34: error: Application type mismatch: The argument
+  D
+has type
+  Finset ℤ
+but is expected to have type
+  Finset ℕ
+in the application
+  A \ D
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:72:24: error: Application type mismatch: The argument
+  D
+has type
+  Finset ℤ
+but is expected to have type
+  Finset ℕ
+in the application
+  A \ D
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:75:18: error: Application type mismatch: The argument
+  D
+has type
+  Finset ℤ
+but is expected to have type
+  Finset ℕ
+in the application
+  A \ D
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:80:19: error: Application type mismatch: The argument
+  D
+has type
+  Finset ℤ
+but is expected to have type
+  Finset ℕ
+in the application
+  A \ D
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:81:18: error: Application type mismatch: The argument
+  D
+has type
+  Finset ℤ
+but is expected to have type
+  Finset ℕ
+in the application
+  A \ D
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:80:31: error: unsolved goals
+A : Finset ℕ
+θ δ : ℝ
+hd : 0 ≤ δ
+β : ℝ
+hβ : ∑ a ∈ A, Real.cos (2 * Real.pi * (↑a * θ - β)) = ‖fourierSum A θ‖
+D : Finset ℤ :=
+  {a ∈ do
+      let a ← A
+      pure ↑a |
+    inArc θ β δ a}
+hD :
+  D ⊆ do
+    let a ← A
+    pure ↑a
+g : ℕ → ℝ := fun a => 1 - Real.cos (2 * Real.pi * (↑a * θ - β))
+hgood : ∀ a ∈ D, inArc θ β δ a
+hbad : ∀ a ∈ A \ sorry, 8 * δ ^ 2 ≤ g a
+hcap : ∑ i ∈ A \ sorry, 8 * δ ^ 2 ≤ ∑ i ∈ A \ sorry, g i
+hsum : ∑ a ∈ A \ sorry, g a ≤ ∑ a ∈ A, g a
+hc : ↑(A \ sorry).card = ↑A.card - ↑D.card
+htotal : ∑ a ∈ A, g a = ↑A.card - ‖fourierSum A θ‖
+⊢ ↑A.card - ↑(sorry ()).card = ↑(A \ sorry ()).card ∨ δ = 0
+/home/runner/work/_temp/w34-lean-ctf69uwc/W34FourierPeak.lean:80:40: warning: This simp argument is unused:
+  ← hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_comm]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
