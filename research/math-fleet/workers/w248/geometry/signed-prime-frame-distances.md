@@ -41,7 +41,7 @@ Write $N_d=|B_d(G)|$. In the range $d\le\log_\phi m+O(1)$ the established full s
 \]
 Indeed $\log_\phi m=(2/\log\phi)\log p+O(1)$, with $2/\log\phi\mathrel{<}5.3374$, strictly inside the rigorously established original prefix. Small fixed radii use the exact integral word counts.
 
-For a starting state $x$, put $E_x(d)=N_d-|B_d(G)x|$. This deficit is bounded by the number of unordered coincidences within $B_d(G)x$. The fixed-point bound yields $E_x E_x(d)\le2N_d^2/m$, with the outer expectation over uniform $x$. Markov's inequality and a geometric sum show that except on a set of probability $O(\phi^{-K})$, all the deficits up to $\log_\phi m-K+1$ are smaller than $\delta\phi^d$, for a sufficiently small fixed $\delta>0$. Subtract the consecutive projected ball counts twice to see that their sphere difference is
+For a starting state $x$, put $E_x(d)=N_d-|B_d(G)x|$. This deficit is bounded by the number of unordered coincidences within $B_d(G)x$. The fixed-point bound yields $\mathbb E_x E_x(d)\le2N_d^2/m$, with the outer expectation over uniform $x$. Markov's inequality and a geometric sum show that except on a set of probability $O(\phi^{-K})$, all the deficits up to $\log_\phi m-K+1$ are smaller than $\delta\phi^d$, for a sufficiently small fixed $\delta>0$. Subtract the consecutive projected ball counts twice to see that their sphere difference is
 \[
  N_{d+1}-2N_d+N_{d-1}-E_x(d+1)+2E_x(d)-E_x(d-1)>0.
 \]
@@ -49,8 +49,8 @@ At radius zero the analogous calculation uses the empty radius-minus-one ball.
 
 For the distance tails put $R=\lfloor\log_\phi m\rfloor$ and $N=N_R\asymp m$. For $y\in X$ write $w_x(y)=\#\{a\in B_R(G):ax=y\}$. Counting ordered coincidences gives
 \[
- E_x\sum_y w_x(y)^2\le N+4N^2/m\ll m.
+ \mathbb E_x\sum_y w_x(y)^2\le N+4N^2/m\ll m.
 \]
 If $|B_R(G)x|<\delta m$, Cauchy–Schwarz forces the sum on the left to exceed $N^2/(\delta m)$. Thus the probability of such a small projected ball is $O(\delta)$. Uniform expansion of the original congruence Cayley graphs passes to these Schreier spaces, since functions on each coset space lift to coset-constant functions on the group. After $O(\log(1/\delta))$ more steps, a ball containing $\delta m$ states misses at most $\delta m$: first expand to half of the space, then apply the expansion inequality to the remaining complement. Averaging over uniform $x,y$ gives $\mathbb P(d_X(x,y)>R+t)\le C'e^{-ct}$ with absolute positive constants. The opposite tail follows directly from $|B_{R-t}(G)x|\le C\phi^{R-t}$.
 
-[Original signed congruence prefix](https://github.com/tharunekam/math-work/blob/59de2f44ca3c76f0bc1eb1c77922797126afeaf0/research/math-fleet/workers/w248/geometry/lyapunov-prefix.md) · [All-modulus expansion applied to the original marking](https://github.com/tharunekam/math-work/blob/24774cb5b1d74bdf18d5fcc7e289a2a01a2313a4/research/math-fleet/workers/w248/geometry/strided-unimodality.md) · [Related Sarnak–Xue amplification for other projective actions](https://arxiv.org/abs/1905.11165)
+[Original signed congruence prefix](https://github.com/tharunekam/math-work/blob/59de2f44ca3c76f0bc1eb1c77922797126afeaf0/research/math-fleet/workers/w248/geometry/lyapunov-prefix.md) · [All-modulus expansion applied to the original marking](https://github.com/tharunekam/math-work/blob/24774cb5b1d74bdf18d5fcc7e289a2a01a2313a4/research/math-fleet/workers/w248/geometry/uniform-stride-unimodality.md) · [Related Sarnak–Xue amplification for other projective actions](https://arxiv.org/abs/1905.11165)
