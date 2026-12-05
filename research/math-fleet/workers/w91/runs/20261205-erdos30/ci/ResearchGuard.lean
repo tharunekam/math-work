@@ -135,6 +135,8 @@ import PhasePrimeRange211To313
 import PhasePrimePowerRange211To313
 import WeightedDilation
 import PublishedWeightedDilation
+import PrimePowerEnvelope
+import CyclicLagCrop
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -647,3 +649,15 @@ import PublishedWeightedDilation
 #print axioms W91.WeightedDilation.published_binary_eleven
 #print axioms W91.WeightedDilation.published_ternary_thirty_two
 #print axioms W91.WeightedDilation.published_three_comparisons
+#print axioms W91.PrimePowerEnvelope.lower_envelope
+#print axioms W91.PrimePowerEnvelope.excludes_product_interval
+#print axioms W91.PrimePowerEnvelope.excludes_square_deficit_band
+#print axioms W91.CyclicLagCrop.block_at
+#print axioms W91.CyclicLagCrop.short_lag
+#print axioms W91.CyclicLagCrop.of_modular
+#print axioms W91.CyclicLagCrop.of_add_cyclic
+#print axioms W91.CyclicLagCrop.of_field
+#print axioms W91.CyclicLagCrop.of_prime_power
+#print axioms W91.CyclicLagCrop.successor_square
+#print axioms W91.CyclicLagCrop.two_sided_square
+#print axioms W91.CyclicLagCrop.deficit_excludes_order
