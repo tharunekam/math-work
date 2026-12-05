@@ -9,7 +9,7 @@ import subprocess
 
 WORKER = Path("research/math-fleet/workers/w114")
 DIRECTORY = WORKER / "runs/20261205-erdos1052-43-certificate"
-VARIANTS = {"baseline", "price-hint", "aligned", "combined"}
+VARIANTS = {"baseline", "price-hint", "aligned", "combined", "step-three", "step-three-hint", "step-three-hint-aligned"}
 IMPORT = re.compile(r"^import MathFleet\.W114\.(\w+)\s*$", re.M)
 
 
@@ -40,8 +40,9 @@ def compare(work, variants):
     assert "Branch47Benchmark" in affected
     patch_hint = runpy.run_path(str(numerical / "47-price-hint-apply.py"))["patchfiles"]
     patch_alignment = runpy.run_path(str(numerical / "47-align-apply.py"))["patch"]
+    step_three = runpy.run_path(str(numerical / "47-step-three-apply.py"))["build"]
     provenance = {n: digest((numerical / n).read_bytes()) for n in
-                  ["47-price-hint-apply.py", "47-price-hint.lean", "47-align-apply.py"]}
+                  ["47-price-hint-apply.py", "47-price-hint.lean", "47-align-apply.py", "47-step-three-apply.py"]}
     runs = {}
     output = results / "price-path-comparison.json"
     def save():
@@ -60,9 +61,11 @@ def compare(work, variants):
                 "system_s": float(raw[2]), "peak_rss_kib": int(raw[3])}
     for variant in variants:
         changed = dict(original)
-        if variant in {"price-hint", "combined"}:
+        if variant.startswith("step-three"):
+            changed.update(step_three(origin, numerical / "47-price-hint.lean", "hint" in variant))
+        elif variant in {"price-hint", "combined"}:
             changed.update(patch_hint(origin, numerical / "47-price-hint.lean"))
-        if variant in {"aligned", "combined"}:
+        if variant in {"aligned", "combined", "step-three-hint-aligned"}:
             changed["ZeroThree"] = patch_alignment(changed["ZeroThree"])
         record = {"modules": {}, "modified_sources": {}}
         runs[variant] = record
