@@ -29,7 +29,7 @@ private theorem stamp_eq (s : Nat → Int → Bool) (N p t u : Nat) (phase : t%p
   | succ d ih =>
     rw [stamp,stamp,ih (fun i h => each i (by omega)),each d (by omega)]
 
-private theorem extends (s : Nat → Int → Bool) (N p d w : Nat) (h : recurrent s N p d w) :
+private theorem has_extension (s : Nat → Int → Bool) (N p d w : Nat) (h : recurrent s N p d w) :
     recurrent s N p (d+1) (2*w) ∨ recurrent s N p (d+1) (2*w+1) := by
   by_cases left : recurrent s N p (d+1) (2*w)
   · exact Or.inl left
@@ -41,8 +41,8 @@ private theorem extends (s : Nat → Int → Bool) (N p d w : Nat) (h : recurren
     have hi := Nat.le_trans (Nat.le_max_left T cut) late
     cases z : s (N+t) ((d+1 : Nat) : Int) with
     | false =>
-      exact False.elim (absent ⟨t,lo,by simp [stamp,word,z]⟩)
-    | true => exact ⟨t,hi,by simp [stamp,word,z]⟩
+      exact False.elim (absent ⟨t,lo,by rw [stamp,word,z]⟩)
+    | true => exact ⟨t,hi,by rw [stamp,word,z]⟩
 
 private theorem split_at (s : Nat → Int → Bool)
     (start : ∀ i, s 0 i=decide (i=0)) (update : W51.Word13.Evolves s)
@@ -55,14 +55,14 @@ private theorem split_at (s : Nat → Int → Bool)
         recurrent s N p (d+1) (2*v+1) := by
     refine ⟨w,small,?_,?_,?_⟩
     · intro T; obtain ⟨t,h,a,_⟩ := both false T; exact ⟨t,h,a⟩
-    · intro T; obtain ⟨t,h,a,b⟩ := both false T; exact ⟨t,h,by simp [stamp,a,b]⟩
-    · intro T; obtain ⟨t,h,a,b⟩ := both true T; exact ⟨t,h,by simp [stamp,a,b]⟩
+    · intro T; obtain ⟨t,h,a,b⟩ := both false T; exact ⟨t,h,by rw [stamp,a,b]⟩
+    · intro T; obtain ⟨t,h,a,b⟩ := both true T; exact ⟨t,h,by rw [stamp,a,b]⟩
   cases d with
   | zero =>
     obtain ⟨r,hr,_,non⟩ := aperiodic_white_phase s start update N p hp center
     apply make r (by simpa using hr)
     intro z T
-    obtain ⟨j,h,bit⟩ := both_cofinal _ non z T
+    obtain ⟨j,h,bit⟩ := both_cofinal (fun k => s (N+(r+p*k)) 1) non z T
     have le : j≤p*j := Nat.le_mul_of_pos_left j hp
     exact ⟨r+p*j,by omega,by simp [stamp,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt hr],bit⟩
   | succ d =>
@@ -92,11 +92,11 @@ theorem physical_lower_bound (s : Nat → Int → Bool)
       induction i with
       | zero => rfl
       | succ i ih => rw [count,ih (by omega),if_pos (all i (by omega))]
-    simpa only [Nat.add_zero,Nat.pow_zero,Nat.mul_one,full p (Nat.le_refl p)]
+    simpa only [Nat.add_zero,Nat.pow_zero,Nat.mul_one,full p (Nat.le_refl p)] using (Nat.le_refl p)
   | succ d ih =>
     obtain ⟨w,small,here,left,right⟩ := split_at s start update N p hp center d
     have more := count_growth (recurrent s N p d) (recurrent s N p (d+1)) (p*2^d) w small
-      (fun i _ h => extends s N p d i h) ⟨here,left,right⟩
+      (fun i _ h => has_extension s N p d i h) ⟨here,left,right⟩
     rw [Nat.pow_succ,←Nat.mul_assoc,Nat.mul_comm (p*2^d) 2]
     omega
 

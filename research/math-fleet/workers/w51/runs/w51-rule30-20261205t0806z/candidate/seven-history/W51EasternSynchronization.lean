@@ -56,7 +56,8 @@ private theorem ends (s : Nat → Int → Bool) (update : Evolves s) (A : Nat) (
     | succ t ih =>
       have lim : duration m≤14 := by unfold duration; split <;> decide
       rw [actual,input t (by omega)]
-      exact forward_table ⟨m,hm⟩ ⟨t,by omega⟩ ⟨row t,bound t⟩ _ (by omega) (ih (by omega))
+      have before : t<duration m := by omega
+      exact forward_table ⟨m,hm⟩ ⟨t,Nat.lt_of_lt_of_le before lim⟩ ⟨row t,bound t⟩ _ before (ih (Nat.le_of_lt before))
   exact end_table ⟨m,hm⟩ ⟨_,bound _⟩ (reached _ (Nat.le_refl _))
 
 /-- Eight black readings followed by b determine two eastern cells.

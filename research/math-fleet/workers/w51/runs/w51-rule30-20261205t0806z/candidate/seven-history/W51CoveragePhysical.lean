@@ -55,7 +55,7 @@ theorem recent_seven (A j : Nat) (hj : j<7) :
   simpa only [Nat.sub_self,Nat.zero_add] using recent A 7 (by decide) j hj
 
 private theorem same_tag {w v : Nat} {z b : Bool} : tag w z=tag v b ↔ w=v ∧ z=b := by
-  cases z <;> cases b <;> simp only [tag,Bool.toNat] <;> omega
+  cases z <;> cases b <;> simp [tag] <;> omega
 
 private theorem low_eq {u v : Nat} (hu : u<128) (hv : v<128)
     (h : ∀ j, j<7 → u.testBit j=v.testBit j) : u=v := by
@@ -63,7 +63,7 @@ private theorem low_eq {u v : Nat} (hu : u<128) (hv : v<128)
   intro j
   by_cases short : j<7
   · exact h j short
-  · have large : 128≤2^j := Nat.pow_le_pow_right (by decide) (show 7≤j by omega)
+  · have large : 128≤2^j := Nat.pow_le_pow_right Nat.zero_lt_two (show 7≤j by omega)
     rw [Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le hu large),
         Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le hv large)]
 
@@ -99,7 +99,9 @@ theorem observation (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0
     (atTime T).seen.testBit (tag w z)=true ↔
     ∃ A, A+7<T ∧ (∀ j, j<7 → s (A+j) 0=w.testBit j) ∧ s (A+7) 1=z := by
   have c (t : Nat) : (rows t).testBit t=s t 0 := by simpa using physical s start update t t
-  have e (t : Nat) : (rows t).testBit (t+1)=s t 1 := by simpa using physical s start update t (t+1)
+  have e (t : Nat) : (rows t).testBit (t+1)=s t 1 := by
+    have point : ((t+1 : Nat) : Int)-(t : Int)=1 := by omega
+    simpa only [point] using physical s start update t (t+1)
   rw [seen_iff]
   constructor
   · rintro ⟨t,bound,limit,h,last⟩

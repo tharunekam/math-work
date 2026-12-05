@@ -25,7 +25,11 @@ private theorem emits (a b n : Nat) :
         by_cases low : 7+(n-a)≤12
         · simp only [if_pos low] <;> omega
         · simp only [if_neg low] <;> omega
-      · by_cases last : n=a+b <;> simp [blockPhase,first,middle,last]
+      · by_cases last : n=a+b
+        · simp only [blockPhase,if_neg first,if_neg middle,if_pos last]
+          omega
+        · simp only [blockPhase,if_neg first,if_neg middle,if_neg last]
+          omega
   unfold centerBit
   by_cases yes : n<a ∨ n=a+b
   · rw [decide_eq_true (parts.mpr yes),decide_eq_true yes]

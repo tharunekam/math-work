@@ -67,14 +67,15 @@ private theorem predicts (s : Nat → Int → Bool) (update : Evolves s) (A u : 
     induction k with
     | zero => exact begin_table ⟨u,hu⟩ ⟨row 0,fits 0⟩
     | succ k ih =>
-      have cap := (widths ⟨u,hu⟩).2
+      have cap : duration u≤14 := (widths ⟨u,hu⟩).2
       have actual : row (k+1)=step (s (A+k) 0) (s (A+k) 7) (row k) := by
         unfold row
         rw [show A+(k+1)=A+k+1 by omega,update (A+k) 1,update (A+k) 2,
           update (A+k) 3,update (A+k) 4,update (A+k) 5,update (A+k) 6]
         exact encode_step _ _ _ _ _ _ _ _
       rw [actual,input k (by omega)]
-      exact transitions ⟨u,hu⟩ ⟨k,by omega⟩ ⟨row k,fits _⟩ _ (by omega) (ih (by omega))
+      have before : k<duration u := by omega
+      exact transitions ⟨u,hu⟩ ⟨k,Nat.lt_of_lt_of_le before cap⟩ ⟨row k,fits _⟩ _ before (ih (Nat.le_of_lt before))
   have final := end_table ⟨u,hu⟩ ⟨row (duration u),fits _⟩ (reach _ (Nat.le_refl _))
   simpa only [row,first_bit] using final
 
@@ -97,11 +98,11 @@ theorem local_prediction (s : Nat → Int → Bool) (update : Evolves s) (A : Na
     intro t i
     change s (t+1) (c+i)=xor (s t (c+(i-1))) (s t (c+i) || s t (c+(i+1)))
     rw [update t (c+i),show c+i-1=c+(i-1) by omega,show c+i+1=c+(i+1) by omega]
-  have cap := (widths ⟨b,hb⟩).1
+  have cap : length b≤6 := (widths ⟨b,hb⟩).1
   let u := which b j
   obtain ⟨hu,span,_,_⟩ := decoded ⟨b,hb⟩ ⟨j,by omega⟩ hj white
   change duration u=9+j at span
-  have len := (widths ⟨u,hu⟩).2
+  have len : duration u≤14 := (widths ⟨u,hu⟩).2
   have input (k : Nat) (hk : k<duration u) : q (A+k) 0=(driver u).testBit k := by
     have v := prefix_bits ⟨b,hb⟩ ⟨j,by omega⟩ hj white ⟨k,by omega⟩ hk
     simpa only [q,Int.add_zero] using (hist k (by omega)).trans v.symm
@@ -119,8 +120,8 @@ def Supported (f : Nat → Bool) (N : Nat) : Prop :=
 private theorem contextual (f : Nat → Bool) (N : Nat) (support : Supported f N) (t : Nat)
     (ht : N≤t) (white : f t=false) : ∃ A u, u<21 ∧ A+duration u=t ∧ duration u≤14 ∧
     ∀ k, k<duration u → f (A+k)=(driver u).testBit k := by
-  obtain ⟨A,b,j,hb,hj,w,endAt,start,prefix⟩ := support t ht white
-  have bj := (widths ⟨b,hb⟩).1
+  obtain ⟨A,b,j,hb,hj,w,endAt,start,earlierBits⟩ := support t ht white
+  have bj : length b≤6 := (widths ⟨b,hb⟩).1
   let u := which b j
   obtain ⟨hu,span,ones,tail⟩ := decoded ⟨b,hb⟩ ⟨j,by omega⟩ hj w
   change duration u=9+j at span
@@ -133,7 +134,7 @@ private theorem contextual (f : Nat → Bool) (N : Nat) (support : Supported f N
     have ix : k=9+i := by dsimp [i]; omega
     calc
       f (A+k) = f (A+9+i) := congrArg f (by omega)
-      _ = (bits b).testBit i := prefix i low
+      _ = (bits b).testBit i := earlierBits i low
       _ = (driver u).testBit (9+i) := (tail ⟨i,by omega⟩ low).symm
       _ = (driver u).testBit k := congrArg (driver u).testBit ix.symm
 
