@@ -73,7 +73,7 @@ theorem chord_inverse (a : ℂ) {u : ℂˣ} (unit : ‖(u:ℂ)‖ = 1) :
 /-- Every internal nonzero chord is indexed by a nonidentity root. -/
 theorem internal_spectrum_subset (n : ℕ) [NeZero n] (c a : ℂ) (ha : a ≠ 0) :
     spectrum (polygon n c a ha) ⊆
-      ((univ : Finset (rootsOfUnity n ℂ)).erase 1).image (fun u => chord a (u : ℂˣ)) := by
+      ((univ : Finset (rootsOfUnity n ℂ)).erase 1).image (fun u : rootsOfUnity n ℂ => chord a (u : ℂˣ)) := by
   classical
   intro d hd
   obtain ⟨⟨x,y⟩,off,len⟩ := mem_image.mp hd

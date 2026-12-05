@@ -30,7 +30,8 @@ theorem card_squares (A : Finset ℝ) (pos : ∀ d ∈ A, 0 ≤ d) : (squares A)
   · intro a h b k eq
     exact sq_injective (pos a h) (pos b k) eq
   · intro z hz
-    exact mem_image.mp hz
+    obtain ⟨a,ha,eq⟩ := mem_image.mp hz
+    exact ⟨a,ha,eq⟩
 
 theorem squares_difference (A B : Finset ℝ) (pa : ∀ d ∈ A, 0 ≤ d) (pb : ∀ d ∈ B, 0 ≤ d) :
     squares (A \ B) = squares A \ squares B := by

@@ -66,8 +66,10 @@ theorem union_multiplicity (A B : Finset Plane) (disj : Disjoint A B) {d : ℝ} 
       obtain ⟨xu,yu⟩ := mem_product.mp p
       refine mem_filter.mpr ⟨mem_offDiag.mpr ⟨xu,yu,?_⟩,len⟩
       intro xy
-      have impossible : (0:ℝ) = d := by simpa only [xy,dist_self] using len
-      exact positive.ne impossible
+      change x=y at xy
+      change dist x y=d at len
+      rw [xy,dist_self] at len
+      exact positive.ne len
   change (U.offDiag.filter (fun p => dist p.1 p.2 = d)).card/2 = _
   rw [equal]
   change (cross (A∪B) (A∪B) d).card/2 = _
