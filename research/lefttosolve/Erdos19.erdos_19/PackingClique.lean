@@ -26,7 +26,7 @@ private theorem pencil_le_transversal {n : ℕ}
       exact ⟨mem_inter.mpr ⟨hcenter A hA, hcenter B hB⟩,
         mem_inter.mpr ⟨(picked A hA).2, heq.symm ▸ (picked B hB).2⟩⟩
     have h := (card_le_card hboth).trans (hlin A hA B hB hne)
-    simpa [card_pair hxy] using h
+    simp [card_pair hxy] at h
 
 /-- More than n linear lines of rank at least two cannot all go through one point. -/
 private theorem exists_avoiding {n : ℕ} (W : Finset (Finset (Fin n)))

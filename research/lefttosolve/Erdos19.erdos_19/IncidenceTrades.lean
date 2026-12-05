@@ -1,4 +1,4 @@
-import FormalConjectures.ErdosProblems.«19»
+import Mathlib
 
 /-! A signed dependence of the block indicators in the dual EFL family.
 At a point of a positive block, the other points of that block must be paid
@@ -103,7 +103,7 @@ theorem disjoint_negative_of_tight (K : Finset (Finset α)) (weight : Finset α 
   intro x hxB hxC
   obtain ⟨A, hA, hnA, hxA⟩ := negative_block_at K (fun D => -weight D)
     negBalance hB (neg_pos.mpr hnB) hxB
-  have hpA : 0 < weight A := neg_neg_iff_pos.mp hnA
+  have hpA : 0 < weight A := by linarith
   obtain ⟨D, _, unique⟩ := negative_unique_of_tight K weight linear balance hA hpA
     (tight A hA hpA) hxA
   exact hne ((unique B ⟨⟨hB, hnB⟩, hxB⟩).trans (unique C ⟨⟨hC, hnC⟩, hxC⟩).symm)
