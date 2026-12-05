@@ -28,8 +28,23 @@ theorem not_number_field_of_uniform_dimension (A : Type) [CommRing A] [IsDomain 
   have hnat : d+1+1 ≤ 1 := by exact_mod_cast hle
   omega
 
+/-- Transfer the model's unit mass back to the source, reversing the open chart while both rings are abstract. -/
+private theorem integer_open_mass_from_model_chart
+    {X Y : Type} [CommRing X] [CommRing Y] [IsDomain X] [IsDomain Y]
+    [Algebra.FiniteType ℤ X] [Algebra.FiniteType ℤ Y] (D : ℕ)
+    (hX : ringKrullDim X = D) (hY : ringKrullDim Y = D)
+    (x : X) (hx : x ≠ 0) (y : Y) (hy : y ≠ 0)
+    (e : Localization.Away x ≃+* Localization.Away y)
+    (mass : ∀ w : ℤ, w ≠ 0 → Tendsto (normalizedMass (Localization.Away (w : Y)) D)
+      (𝓝[>] (0 : ℝ)) (𝓝 1)) :
+    ∃ w : ℤ, w ≠ 0 ∧ Tendsto (normalizedMass (Localization.Away (w : X)) D)
+      (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+  exact exists_integer_open_mass_of_common_chart (A := Y) (B := X)
+    exists_negligible_integer_open_of_dimension_gap mass_one_of_equiv_principal_opens
+    D hY hX y hy x hx (RingEquiv.symm e) mass
+
 set_option maxHeartbeats 8000000 in
-set_option synthInstance.maxHeartbeats 200000 in
+set_option synthInstance.maxHeartbeats 1000000 in
 /-- The intrinsic leading closed-point mass is one on a nonempty integer open
 of any positive-relative-dimensional arithmetic domain with uniform closed height. -/
 theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
@@ -73,7 +88,8 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
     rw [RealPointMass.normalizedMass_succ_eq_model_mass]
     exact h
   rw [hnat]
-  exact exists_integer_open_mass_of_common_chart exists_negligible_integer_open_of_dimension_gap
-    mass_one_of_equiv_principal_opens ((n+1)+1) hdB heq b hb a ha e.symm mass
+  letI : DistribMulAction B B := (show Module B B from Semiring.toModule).toDistribMulAction
+  exact integer_open_mass_from_model_chart (X := A) (Y := B)
+    ((n+1)+1) heq hdB a ha b hb e mass
 
 end ProfiniteDomain.TwoComponentMass
