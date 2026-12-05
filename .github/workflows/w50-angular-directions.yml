@@ -84,7 +84,7 @@ jobs:
                   if m and m.group(1) not in {"Mathlib","Init","Lean","Std"}:
                       visit(m.group(1))
               print(files[0].relative_to(root).with_suffix(""))
-          visit("AngularBound")
+          visit("AngularExceptions")
           PY
           order_status=$?
           (( order_status == 0 )) || exit "$order_status"

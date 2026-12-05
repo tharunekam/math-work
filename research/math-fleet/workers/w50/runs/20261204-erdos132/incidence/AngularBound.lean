@@ -50,7 +50,7 @@ theorem translation_witness (A : Finset Plane) (m : ℕ) (size : m < A.card) :
     · intro _ _ v hv _
       by_contra! h
       have yes : v ∈ popular := mem_filter.mpr ⟨hv,h⟩
-      simpa [empty] using yes
+      simp [empty] at yes
   · obtain ⟨w,hw,longest⟩ := popular.exists_max_image (fun v : Plane => ‖v‖) active
     obtain ⟨hwv,rich⟩ := mem_filter.mp hw
     obtain ⟨e,he,ew⟩ := mem_image.mp hwv

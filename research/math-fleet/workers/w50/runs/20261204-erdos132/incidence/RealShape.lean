@@ -95,8 +95,7 @@ theorem two_rare_of_real_embedding (A : Finset Plane) (size : 3 ≤ A.card)
   · by_contra! h
     have zero : (rareDistances A).card - 1 = 0 := by omega
     rw [zero] at bound
-    simp at bound
-    omega
+    exact (by decide : ¬ (3 : ℕ) ≤ 0^2) (size.trans bound)
 
 end Erdos132.RealShape
 

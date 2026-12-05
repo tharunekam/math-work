@@ -32,7 +32,7 @@ theorem conjugate_ratio (A : Finset Plane) (e f : Plane × Plane) (hf : f ∈ A.
   calc
     conj r = 1 * conj r := (one_mul _).symm
     _ = (r⁻¹*r)*conj r := by
-      have rn : r ≠ 0 := fun h => by simpa [h] using both
+      have rn : r ≠ 0 := fun h => by simp [h] at both
       rw [inv_mul_cancel₀ rn]
     _ = r⁻¹ := by rw [mul_assoc,both,mul_one]
 
