@@ -9,8 +9,11 @@ on:
       - 'research/math-fleet/workers/w402/lean/SquareCounting.lean'
       - 'research/math-fleet/workers/w402/lean/CycleWitness.lean'
       - 'research/math-fleet/workers/w402/lean/NamedSearch.lean'
+      - 'research/math-fleet/workers/w402/lean/MarkedCopy.lean'
       - 'research/math-fleet/workers/w402/lean/RowCertificate.lean'
       - 'research/math-fleet/workers/w402/lean/BoundSeven.lean'
+      - 'research/math-fleet/workers/w402/lean/BoundEight.lean'
+      - 'research/math-fleet/workers/w402/lean/BoundTen.lean'
 permissions:
   contents: read
 jobs:
@@ -42,7 +45,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           source=evidence/research/math-fleet/workers/w402/lean
-          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch RowCertificate BoundSeven)
+          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate BoundSeven BoundEight BoundTen)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
@@ -59,6 +62,8 @@ jobs:
           import RootAndDefects
           import CycleWitness
           import BoundSeven
+          import BoundEight
+          import BoundTen
           #print axioms W402.mark_two
           #print axioms W402.missing_neighbor
           #print axioms W402.grow_one
@@ -68,7 +73,11 @@ jobs:
           #print axioms W402.weighted_degree_sum
           #print axioms W402.small_orders_have_square
           #print axioms W402.resolve_row
+          #print axioms W402.placement_copy
+          #print axioms W402.checkedCopy_sound
           #print axioms W402.row_sound
           #print axioms W402.Bound7.complete
+          #print axioms W402.Bound8.complete
+          #print axioms W402.Bound10.complete
           LEAN
           lake env lean -j1 AuditW402.lean

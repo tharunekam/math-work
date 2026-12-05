@@ -1,4 +1,4 @@
-import NamedSearch
+import MarkedCopy
 import CycleWitness
 
 namespace W402
@@ -56,6 +56,7 @@ theorem closed_sound {V : Type*} {G : SimpleGraph V} {a b : V} {xs : List V} {k 
 inductive Outcome where
   | ring (first last : ℕ) (vertices : List ℕ)
   | previous (index : ℕ)
+  | copy (index : ℕ) (names : List ℕ)
   deriving Inhabited
 
 structure SearchRow where
@@ -66,8 +67,28 @@ structure SearchRow where
   outcomes : List Outcome
   deriving Inhabited
 
+def checkedCopy (k : ℕ) (E : EdgeList) (child : SearchRow) (names : List ℕ) : Bool :=
+  decide (names.length = child.order ∧ names.take 2 = [0,1] ∧ names.Nodup) &&
+  names.all (fun i => decide (i < k)) && child.edges.all fun e =>
+    decide (e.1 < names.length ∧ e.2 < names.length) &&
+      edgeBit E (name names 0 e.1) (name names 0 e.2)
+
+theorem checkedCopy_sound {V : Type*} {G : SimpleGraph V} {a b : V} {xs : List V}
+    {k : ℕ} {E : EdgeList} (s : Placement G a b xs k E) (child : SearchRow)
+    (names : List ℕ) (pass : checkedCopy k E child names) :
+    ∃ ys, Placement G a b ys child.order child.edges := by
+  simp only [checkedCopy, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at pass
+  obtain ⟨⟨⟨size,marks,distinct⟩,bound⟩,links⟩ := pass
+  refine ⟨names.map (name xs a), ?_⟩
+  rw [← size]
+  apply placement_copy s names distinct bound marks child.edges
+  intro e he
+  obtain ⟨⟨u,v⟩,linked⟩ := links e he
+  exact ⟨u,v,edgeBit_sound s linked⟩
+
 def actionValid (db : ℕ → SearchRow) (idx k : ℕ) (E : EdgeList) : Outcome → Bool
   | .ring i j p => closed k E i j p
+  | .copy c names => decide (c < idx) && checkedCopy k E (db c) names
   | .previous c =>
     decide (c < idx ∧ (db c).order = k) && (db c).edges.all fun e =>
       decide (e.1 < k ∧ e.2 < k) && edgeBit E e.1 e.2
@@ -103,6 +124,10 @@ theorem row_sound {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Ad
       (out : Outcome) (pass : actionValid db i k E out = true) : False := by
     cases out with
     | ring u v p => exact none (closed_sound s p pass)
+    | copy child names =>
+      simp only [actionValid, Bool.and_eq_true, decide_eq_true_eq] at pass
+      obtain ⟨ys, childPlace⟩ := checkedCopy_sound s (db child) names pass.2
+      exact ih child pass.1 (lt_trans pass.1 hi) ys childPlace
     | previous child =>
       simp only [actionValid, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at pass
       obtain ⟨⟨lt, size⟩, links⟩ := pass
