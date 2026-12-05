@@ -1,5 +1,6 @@
 """Produce a certificate for ground degree 14 from physical six-input rows and bounded lookups."""
 import json
+from math import gcd
 import sys
 from pathlib import Path
 
@@ -53,7 +54,7 @@ codes=[]
 for d in range(M):
     shift=min(range(14),key=lambda k: (d<<k)%M)
     r=(d<<shift)%M
-    if d and r not in survivors and r not in key_index: raise ValueError((d,r))
+    if gcd(d,M)==1 and r not in survivors and r not in key_index: raise ValueError((d,r))
     codes.append(16*key_index.get(r,0)+shift)
 common=start+"\n"+f"def survivorCodes : List ℕ := {lean_list(survivors)}\ndef keyBlocks : Array ℕ := {block_data([r[0] for r in neg],14,64)}\ndef codes : Array ℕ := {block_data(codes,14,128)}\n"
 common+="""
