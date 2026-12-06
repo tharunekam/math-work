@@ -1,0 +1,53 @@
+name: W843 kernel proof of exact gap-nine and gap-ten attainable diameters
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-short-residue-witnesses.yml'
+      - 'research/math-fleet/workers/w843/late-primes/admissible-components/witness-rows/**'
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        gap: [9,10]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/late-primes/admissible-components/witness-rows
+            research/math-fleet/workers/w843/late-primes/admissible-components/sliced/generated/case${{ matrix.gap }}
+            research/lefttosolve/oeis-a271648/checker
+      - name: Install the exact native Lean kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan override set leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1" >> "$GITHUB_ENV"
+          lean --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      - name: Check the pigeonhole lemma, each finite modulus batch and the original attainable statement
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=research/math-fleet/workers/w843/late-primes/admissible-components/witness-rows
+          gap=${{ matrix.gap }}
+          python3 -I "$root/check.py" "$root" "$root/../sliced/generated/case$gap/Case$gap.lean" "$gap" "result-$gap"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-independent-witness-gap${{ matrix.gap }}-${{ github.sha }}
+          path: result-${{ matrix.gap }}/
+          if-no-files-found: error
+          retention-days: 30
