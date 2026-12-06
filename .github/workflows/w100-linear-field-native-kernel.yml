@@ -6,13 +6,106 @@ on:
       - '.github/workflows/w100-linear-field-native-kernel.yml'
 permissions:
   contents: read
+  actions: write
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-26.04
-    timeout-minutes: 40
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
     steps:
+      - name: Coordinate the exact queued predecessor
+        id: predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import json, os, pathlib, time, urllib.request
+          from datetime import datetime, timezone
+          
+          repository = "tharunekam/math-work"
+          run_id = 47592125947
+          expected_commit = "6afcb794ad60ddfc4263878ee6dc3dd5aeac0abc"
+          expected_path = ".github/workflows/w100-linear-field-native-kernel.yml"
+          expected_branch = "research/math-fleet/w100"
+          results = pathlib.Path("results")
+          results.mkdir(exist_ok=True)
+          headers = {
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+          
+          def request(path, method="GET"):
+              url = "https://api.github.com/repos/" + repository + "/" + path
+              data = b"" if method == "POST" else None
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  body = response.read()
+              return json.loads(body) if body else None
+          
+          def exact_run():
+              run = request("actions/runs/" + str(run_id))
+              assert run["id"] == run_id
+              assert run["head_sha"] == expected_commit
+              assert run["head_branch"] == expected_branch
+              assert run["path"] == expected_path
+              assert run["repository"]["full_name"] == repository
+              return run
+          
+          assert os.environ["GITHUB_REPOSITORY"] == repository
+          observed = exact_run()
+          jobs = request("actions/runs/" + str(run_id) + "/jobs?per_page=100")
+          assert jobs["total_count"] == 1
+          assert jobs["jobs"][0]["id"] == 145900684534
+          proceed = False
+          decision = "deferred_to_existing_run"
+          if observed["status"] == "queued":
+              latest = exact_run()
+              latest_jobs = request("actions/runs/" + str(run_id) + "/jobs?per_page=100")
+              waiting = (
+                  latest["status"] == "queued"
+                  and latest_jobs["total_count"] == 1
+                  and all(
+                      job["status"] == "queued"
+                      and not job.get("runner_name")
+                      and job["conclusion"] is None
+                      for job in latest_jobs["jobs"]
+                  )
+              )
+              if waiting:
+                  request("actions/runs/" + str(run_id) + "/cancel", method="POST")
+                  decision = "queued_predecessor_cancellation_requested"
+                  for attempt in range(30):
+                      final = exact_run()
+                      if final["status"] == "completed":
+                          proceed = final["conclusion"] == "cancelled"
+                          decision = (
+                              "exact_queued_predecessor_cancelled"
+                              if proceed else "deferred_to_existing_result"
+                          )
+                          break
+                      time.sleep(1)
+          record = {
+              "checked_at": datetime.now(timezone.utc).isoformat(),
+              "decision": decision,
+              "proceed": proceed,
+              "predecessor_run": run_id,
+              "predecessor_commit": expected_commit,
+              "replacement_commit": os.environ["GITHUB_SHA"],
+              "replacement_run": os.environ["GITHUB_RUN_ID"],
+              "linear_source_sha256": "926b9a8258bfb3a61bc9f1e88ed470d744b3c5622727ad463b245de377b65f98",
+              "zero_derivative_source_sha256": "20ee25a1d05e9c2de1c4fe1d7639cda60d33e27e42086675c228545f8fc747d8",
+              "initial_run_status": observed["status"],
+              "initial_conclusion": observed["conclusion"],
+          }
+          (results / "predecessor-guard.json").write_text(json.dumps(record, indent=2) + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("proceed=" + str(proceed).lower() + "\n")
+          print(json.dumps(record))
+          PY
       - name: Read the exact native proof
+        if: steps.predecessor.outputs.proceed == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
@@ -24,12 +117,14 @@ jobs:
             /research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean
             /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.predecessor.outputs.proceed == 'true'
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.predecessor.outputs.proceed == 'true'
         with:
           repository: lefttosolve2/open-math-agents
           ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
@@ -39,6 +134,7 @@ jobs:
           sparse-checkout: |
             /statements/arxiv-2609.07551.lean
       - name: Verify and stage the proof and its exact catalog import
+        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           mkdir -p results formal/OMAStatements
@@ -52,6 +148,7 @@ jobs:
           cp formal/ZeroValueDerivative.lean results/ZeroValueDerivative.lean
           for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
       - name: Install the catalog Lean and Mathlib
+        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
@@ -68,6 +165,7 @@ jobs:
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
       - name: Compile the exact catalog statement and native theorem
+        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           cd formal
@@ -75,6 +173,7 @@ jobs:
           lake env lean -o .lake/build/lib/lean/OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean 2>&1 | tee ../results/catalog-import.log
           lake env lean -o .lake/build/lib/lean/LinearFieldCore.olean LinearFieldCore.lean 2>&1 | tee ../results/native-compile.log
       - name: Reimport the compiled theorem and verify every reported axiom
+        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           cd formal
@@ -124,6 +223,7 @@ jobs:
           print(json.dumps(receipt))
           PY
       - name: Compile and audit the zero-value derivative corollaries
+        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           cd formal
