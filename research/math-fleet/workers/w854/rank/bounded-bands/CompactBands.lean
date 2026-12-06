@@ -626,8 +626,8 @@ theorem certifyBlock (A S k c : ℕ) (rows : List (ℕ × ℕ)) {PL : List ℕ}
       (k = 24301 ∨ k ≤ 24301 ∧ 24301 ≤ 2*A+1 ∧ 2*(A+S) < k^2))
     (start : F A = c)
     (ok : verify (segTab A S PL) S 0 c rows = true) : Good A rows :=
-  verify_correct primes bounds.1 bounds.2.2.2
-    bounds.2.2.1 rows start ok
+  verify_correct (o := 0) (c := c) primes bounds.1 bounds.2.2.2
+    bounds.2.2.1 rows (by simpa only [Nat.add_zero] using start) ok
 
 set_option maxRecDepth 250000 in
 theorem primeCut : Nat.primeCounting 24300 = 2700 :=
