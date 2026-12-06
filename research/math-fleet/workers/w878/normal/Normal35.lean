@@ -1239,8 +1239,7 @@ theorem tailBlock_relabel (R : Fin 35 → Fin 35 → Bool) (σ τ : Equiv.Perm (
     (i j : Fin 4) :
     tailBlock (fun x z => R (liftTail4 σ x) (liftTail4 τ z)) i j =
       tailBlock R (σ i) (τ j) := by
-  unfold tailBlock excessIndex
-  rw [liftTail4_ge, liftTail4_ge]
+  exact congrArg₂ R (liftTail4_ge σ i) (liftTail4_ge τ j)
 
 /-- Finite conditions on a normalized excess matrix. Rows and columns have
 degree between one and three. The other fields forbid 4-, 6- and 8-cycles. -/
