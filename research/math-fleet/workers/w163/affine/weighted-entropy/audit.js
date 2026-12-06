@@ -1,5 +1,5 @@
 'use strict';
-function(){
+function audit(){
  const assert=(v,m)=>{if(!v)throw Error(m)};
  const lines=[];for(let a=1;a<8;a++)for(let b=a+1;b<8;b++)if(b<(a^b))lines.push([a,b,a^b]);
  const edge=Array.from({length:8},()=>Array(8).fill(-1));
