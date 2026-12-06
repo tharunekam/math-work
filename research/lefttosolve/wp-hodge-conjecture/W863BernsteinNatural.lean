@@ -59,7 +59,9 @@ theorem value_map {j l m : ℕ} (hm : 0 < m) (u : Fin (j+1) → Fin (l+1))
       refine Finset.sum_congr rfl fun v _ => ?_
       rw [Finset.sum_smul]
       refine Finset.sum_congr rfl fun w _ => ?_
-      by_cases h : u ∘ w = v <;> simp only [h, if_true, if_false, zero_smul]
+      by_cases h : u ∘ w = v
+      · simp only [if_pos h]
+      · simp only [if_neg h, zero_smul]
     _ = ∑ w : Fin m → Fin (j+1), weight x w • f (node hm (u ∘ w)) := by
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun w _ => ?_
