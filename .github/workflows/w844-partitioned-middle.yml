@@ -12,7 +12,7 @@ permissions:
   actions: write
 jobs:
   check:
-    runs-on: windows-2025
+    runs-on: ubuntu-22.04
     timeout-minutes: 210
     strategy:
       fail-fast: false
@@ -20,6 +20,7 @@ jobs:
         endpoint: [3, 4]
     env:
       PYTHONUTF8: "1"
+      W844_PROOFS_ONLY: "1"
       BASE: 59d40954bce334e5dab6607ac79ec70648461fb2
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -27,7 +28,7 @@ jobs:
       ENDPOINT: ${{ matrix.endpoint }}
     steps:
       - name: Preserve exact checked source bytes
-        shell: pwsh
+        shell: bash
         run: git config --global core.autocrlf false
       - name: Retire queued checks for the rejected helper-bearing reductions
         env:
@@ -44,7 +45,8 @@ jobs:
                               (47619358930, "4903fd0aa423dd1c29f9db43ac7679731dc706d1"),
                               (47619618441, "e30e6f79c05d384493badf53e1d45d62e4e0cbf9"),
                               (47633388866, "a4244f6d3ba320893525a5ec52b7c32743d4b574"),
-                              (47633918638, "58c600f1e3a14ecc290255572fe48236b4bc2693") ]:
+                              (47633918638, "58c600f1e3a14ecc290255572fe48236b4bc2693"),
+                              (47638042570, "a6b3da6c6170d1bae94d97b22fd530603e2a68f4") ]:
               data = subprocess.run(["gh", "api", base + str(number)], capture_output=True, text=True)
               if data.returncode:
                   rows.append({"run": number, "read_error": data.stderr})
@@ -114,26 +116,14 @@ jobs:
           git commit -qm 'Verify exact finite middle-sum partitions on the registered A247824 reduction'
           git rev-parse HEAD > ../results/clean-commit.txt
           git cat-file commit HEAD > ../results/clean.commit
-      - name: Install the previously verified native Windows compiler
-        shell: pwsh
+      - name: Install the pinned Elan launcher for the native Ubuntu runner
+        shell: bash
         run: |
-          $ErrorActionPreference = 'Stop'
-          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
-          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
-          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
-          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
-          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
-          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
-          if (-not $compiler) { throw 'missing native compiler' }
-          $compilerDirectory = Split-Path $compiler
-          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-          $version = (& $compiler --version | Out-String)
-          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
-          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
-          $version | Set-Content results/lean-version.txt -Encoding utf8
-          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
-          Remove-Item lean.zip
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Install the catalog Mathlib cache
         shell: bash
         run: |
@@ -163,12 +153,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export PATH="/usr/bin:$PATH"
-          python3() { command python3 -X utf8 "$@"; }
-          pwd() { builtin pwd -W "$@"; }
-          export -f python3 pwd
-          export WORKER_BASH="$(cygpath -w "$(type -P bash)")"
-          export OMA_FC="$(pwd)/formal"
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
           python3 work/"$WORKER"/check.py
       - name: Preserve complete diagnostics
         if: always()

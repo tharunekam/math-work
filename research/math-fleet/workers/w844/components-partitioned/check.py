@@ -21,6 +21,9 @@ target_id = (
 )
 targets = ["reductions/" + target_id + ".lean"]
 targets += ["proofs/" + target_id + ".H" + str(part) + ".lean" for part in ((2, 1, 3, 4) if endpoint == 4 else (1, 2, 3, 4))]
+if os.environ.get("W844_PROOFS_ONLY") == "1":
+    # Both telescoping reductions have already been accepted and enrolled in the shared publisher.
+    targets = [target for target in targets if target.startswith("proofs/")]
 selected_target = os.environ.get("W844_SINGLE_TARGET")
 if selected_target:
     if selected_target not in targets:
