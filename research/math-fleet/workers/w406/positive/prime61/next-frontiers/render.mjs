@@ -1,5 +1,5 @@
 import {readFileSync, writeFileSync, mkdirSync} from "node:fs";
-import {dirname, join} from "node:path";
+import {dirname, join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createHash} from "node:crypto";
 import {compactPrices} from "./compact-prices.mjs";
@@ -18,7 +18,7 @@ function gitBlob(source) {
   return createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
 }
 
-function renderFrontier(section, base, rootRule, headerCommon, factorRecords) {
+export function renderFrontier(section, base, rootRule, headerCommon, factorRecords) {
  const OMA=n=>"OMA.R_"+n.replaceAll(".","_"), id=base+".H"+section.arm+".R1",root=section.root;
  const parentModule=OMA(base),name=OMA(id), registeredParent=parentModule+".H"+section.arm;
  const set=x=>"{"+x.join(",")+"}", state=s=>[s.level,s.b,s.c,s.D,set(s.X)].join(" ");
@@ -56,23 +56,25 @@ function renderFrontier(section, base, rootRule, headerCommon, factorRecords) {
  entries.push("    exact "+lookup.get(key(root)),"","end","","end "+name,"");return {id,source:entries.join("\n")};
 }
 
-const registered = text(join(worker, "fallback", "reductions", parent + ".lean"));
-if (gitBlob(registered) !== "a85f570615805b4f734d39b1c2969d3d8f81d114")
-  throw new Error("The signed finite-43 parent differs from sequence 50488");
-const start = registered.indexOf("    have fromFinite");
-const end = registered.indexOf("    change (∃ W : Family", start);
-if (start < 0 || end < 0) throw new Error("Missing the original finite-domain or local-rule preamble");
-const originalRule = registered.slice(start, end).replace("letI : Decidable", "haveI : Decidable");
-const algebra = originalRule + text(join(folder, "witness-glue.lean.inc"));
-const sections = JSON.parse(text(join(folder, "closed-local-rows.json"))).branches;
-const factors = JSON.parse(text(join(folder, "proper-factor-certificates.json"))).rows;
-const output = process.argv[2] || join(folder, "reductions");
-mkdirSync(output, {recursive: true});
-for (const section of sections) {
-  const rows = section.rows.map(row => ({...row, witness: compactPrices(row.state, row.witness)}));
-  const document = renderFrontier({...section, rows}, prime61, registered, algebra, factors);
-  const digest = gitBlob(document.source);
-  if (digest !== expected.get(section.arm)) throw new Error("Reconstructed source differs for arm " + section.arm);
-  writeFileSync(join(output, document.id + ".lean"), document.source, "utf8");
-  console.log(JSON.stringify({arm: section.arm, target: document.id, bytes: Buffer.byteLength(document.source), git_blob: digest}));
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const registered = text(join(worker, "fallback", "reductions", parent + ".lean"));
+  if (gitBlob(registered) !== "a85f570615805b4f734d39b1c2969d3d8f81d114")
+    throw new Error("The signed finite-43 parent differs from sequence 50488");
+  const start = registered.indexOf("    have fromFinite");
+  const end = registered.indexOf("    change (∃ W : Family", start);
+  if (start < 0 || end < 0) throw new Error("Missing the original finite-domain or local-rule preamble");
+  const originalRule = registered.slice(start, end).replace("letI : Decidable", "haveI : Decidable");
+  const algebra = originalRule + text(join(folder, "witness-glue.lean.inc"));
+  const sections = JSON.parse(text(join(folder, "closed-local-rows.json"))).branches;
+  const factors = JSON.parse(text(join(folder, "proper-factor-certificates.json"))).rows;
+  const output = process.argv[2] || join(folder, "reductions");
+  mkdirSync(output, {recursive: true});
+  for (const section of sections) {
+    const rows = section.rows.map(row => ({...row, witness: compactPrices(row.state, row.witness)}));
+    const document = renderFrontier({...section, rows}, prime61, registered, algebra, factors);
+    const digest = gitBlob(document.source);
+    if (digest !== expected.get(section.arm)) throw new Error("Reconstructed source differs for arm " + section.arm);
+    writeFileSync(join(output, document.id + ".lean"), document.source, "utf8");
+    console.log(JSON.stringify({arm: section.arm, target: document.id, bytes: Buffer.byteLength(document.source), git_blob: digest}));
+  }
 }
