@@ -1,0 +1,27 @@
+name: Retain eight previously verified original regional proof sets
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/regional-true-source-archive/sources.json']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: publisher
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/regional-true-source-archive/
+      - name: Authenticate all original artifacts and recheck each genuine signed AP tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 publisher/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/regional-true-source-archive/archive.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W117-eight-original-prior-guard-sources
+          path: verified
