@@ -1,0 +1,54 @@
+name: W9061561 A087597 complete remaining 24-digit census
+on:
+  push:
+    branches: [research/math-fleet/w9061561]
+    paths: ['.github/workflows/w9061561-census.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 325
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061561
+      - name: Check both independent detectors at every index
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          work=research/math-fleet/workers/w9061561
+          mkdir -p receipts
+          read -r lo hi < <(python3 "$work/partition.py" "$SHARD")
+          python3 "$work/scan.py" "$lo" "$hi" build "receipts/shard-$SHARD.json"
+      - name: Preserve exact native checkpoint
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: census-shard-${{ matrix.shard }}
+          path: receipts/
+          if-no-files-found: error
+  collect:
+    needs: check-shard
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061561
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: census-shard-*
+          path: all-receipts
+      - run: python3 research/math-fleet/workers/w9061561/collect.py all-receipts completed.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-24-digit-layer
+          path: completed.json
