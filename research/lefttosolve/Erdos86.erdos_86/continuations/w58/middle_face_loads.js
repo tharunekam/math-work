@@ -274,6 +274,26 @@ function clippingLower() {
   return result;
 }
 
+function twoSlotCounts() {
+  // Choose and decorate the connected component containing the first label.
+  const limit=32, F=[1n], E=[1n], factorial=[1n];
+  for(let i=1;i<=limit;i++)factorial.push(factorial[i-1]*BigInt(i));
+  for(let n=1;n<=limit;n++){
+    let a=0n,b=0n;
+    for(let r=1;r<=n;r++){
+      const choose=factorial[n-1]/(factorial[r-1]*factorial[n-r]);
+      let shared=r===1?3n:factorial[r]*2n**BigInt(r);
+      if(r===2)shared+=2n;
+      const cycle=r<3?0n:factorial[r-1]*2n**BigInt(r-1);
+      a+=choose*(shared+cycle)*F[n-r];
+      b+=choose*(shared+(r%2===0?cycle:0n))*E[n-r];
+    }
+    F.push(a);E.push(b);
+  }
+  check(F[2]===19n&&F[3]===173n&&E[3]===165n,'physical census and component formula');
+  return [2,3,4,5,8,16,32].map(n=>({n,middle:String(F[n]),everywhereTwo:String(E[n])}));
+}
+
 const simple=census(3,1), pairs=new Set();
 for (const H of simple.binary) for (const J of simple.binary) pairs.add(encode(H.map((a,e)=>a+J[e]),3));
 const reports=Array.from({length:6},(_,j)=>census(2,j+1).report);
@@ -288,4 +308,4 @@ for(const {x,i} of C.edges) {
 const example=P.map((p,e)=>p+Q[e]);
 verify(C,2,example);check(!pairs.has(encode(example,3)),"triangle needs an odd face");
 console.log(JSON.stringify({census:reports,triangle:{n:3,k:2,loads:example},
-  constructed:largeChecks(),spectralGap:spectralGapChecks(),slotStatistics:slotStatistics(),integerStability:integerStability(),clippingLower:clippingLower()},null,2));
+  constructed:largeChecks(),spectralGap:spectralGapChecks(),slotStatistics:slotStatistics(),integerStability:integerStability(),clippingLower:clippingLower(),twoSlotCounts:twoSlotCounts()},null,2));
