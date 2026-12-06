@@ -1,0 +1,9 @@
+# Certified volume under the four graph automorphisms
+
+The finite collection of proven sparse-half regions and their graph automorphism images covers at least $3816951241/3859750912$ of the ten-class heavy domain by nine-dimensional volume, approximately 98.89113%. This volume result uses the 991 whole-root ledger. The conclusion also includes 777 positive proper cells in its 15 remaining simplices. Root 289 is conservatively treated as wholly unresolved.
+
+Let $U$ be the subset outside the four images of all known regions. The finite group permutes $U$ and preserves normalized volume. Almost every point of $U$ lies in a unique open simplex after each group action. Give each remaining simplex the nonnegative integer weight in cuts.json. Every four-image tuple that can occur has total weight at least four. The replayer enumerates all $15^4=50625$ ordered tuples. For each tuple of smaller weight it verifies a positive integral combination of oriented facets that excludes a simultaneous interior point. Tuples on boundaries affect no volume.
+
+After integrating this inequality over $U$ and changing variables by each of the four graph permutations, its volume is bounded by the sum of each remaining simplex’s weight times its unresolved volume. Each partial leaf is rechecked on all 55 polarized costs. The dyadic unresolved shares are summed with exact original simplex determinants. This is an upper bound on the uncovered volume, and does not assume every remaining point violates the sparse-half inequality.
+
+The standalone entry point is `node measure.mjs` in a clone of the research repository containing the source commits in review.json. It checks the hash of every source, recomputes every determinant, and verifies exact rational arithmetic. The geometric partition and prior joint-cut work are credited in that review.
