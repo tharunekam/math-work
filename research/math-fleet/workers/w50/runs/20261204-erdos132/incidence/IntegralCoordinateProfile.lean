@@ -41,6 +41,16 @@ theorem scale_sq {V : Type*} (P : V → Fin 2 → ℝ) (c : ℝ) (i j : V) :
   unfold sq
   ring
 
+/-- Positive scaling reflects and preserves strict real order. -/
+theorem positive_scale_lt_iff {s : ℝ} (hs : 0 < s) (a b : ℝ) :
+    s * a < s * b ↔ a < b := by
+  constructor
+  · intro h
+    by_contra! hn
+    exact (not_lt_of_ge (mul_le_mul_of_nonneg_left hn hs.le)) h
+  · intro h
+    exact mul_lt_mul_of_pos_left h hs
+
 /-- Real-algebraic placements may be replaced by algebraic-integer
 placements without changing any equality, strict order, or zero label.
 No degree bound or total-reality assumption is introduced. -/
@@ -62,7 +72,7 @@ theorem integral_profile {V : Type*} [Fintype V]
   refine ⟨Q,fun i k => hi (i,k),?_,?_,?_⟩
   · intro i j k l
     rw [hs,hs]
-    exact ⟨mul_lt_mul_left₀ hp, ⟨fun h => mul_left_cancel₀ (ne_of_gt hp) h,
+    exact ⟨positive_scale_lt_iff hp _ _, ⟨fun h => mul_left_cancel₀ (ne_of_gt hp) h,
       fun h => congrArg (fun t : ℝ => (c : ℝ)^2 * t) h⟩⟩
   · intro i j
     rw [hs, mul_eq_zero]
@@ -83,5 +93,6 @@ end Erdos132.IntegralCoordinateProfile
 #print axioms Erdos132.IntegralCoordinateProfile.integer_multiple
 #print axioms Erdos132.IntegralCoordinateProfile.common_integer_multiple
 #print axioms Erdos132.IntegralCoordinateProfile.scale_sq
+#print axioms Erdos132.IntegralCoordinateProfile.positive_scale_lt_iff
 #print axioms Erdos132.IntegralCoordinateProfile.integral_profile
 #print axioms Erdos132.IntegralCoordinateProfile.integral_sq
