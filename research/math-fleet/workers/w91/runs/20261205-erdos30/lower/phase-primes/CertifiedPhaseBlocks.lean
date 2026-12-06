@@ -44,7 +44,10 @@ private theorem scan_sound (t n : F) (k : ℕ) (s e : F × F)
       simpa [scan, hs] using h
     obtain ⟨hend, hgood⟩ := ih _ hn
     have shift (i : ℕ) : state t n s (i + 1) = state t n (step t n s) i := by
-      simpa only [Nat.one_add, Nat.succ_eq_add_one] using state_add t n s 1 i
+      have hone : state t n s 1 = step t n s := by
+        rcases s with ⟨u, v⟩
+        rfl
+      simpa only [Nat.one_add, Nat.succ_eq_add_one, hone] using state_add t n s 1 i
     refine ⟨(shift k).trans hend, ?_⟩
     intro i hi
     cases i with
