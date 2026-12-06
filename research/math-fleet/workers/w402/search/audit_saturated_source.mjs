@@ -108,6 +108,14 @@ export function auditLean(source, supplied = {}) {
   const nat=(x,lo,hi)=>Number.isInteger(x)&&lo<=x&&x<hi;
   const sequence=(x,n)=>Array.from({length:n},(_,i)=>i).filter(i=>(x>>i)&1);
   function verifyCopy(host,labels,child,limit,identity) {
+    if (limit < total && supplied.checkDeletionHint) {
+      const closure = supplied.checkDeletionHint(limit,currentNeighbor,host);
+      if (closure !== null) {
+        required(closure === "adjacent_high" || closure === "proper_deletion", "unexpected graph closure");
+        add(closure);
+        return;
+      }
+    }
     required(nat(child,0,limit),"reference must decrease");
     const target=rows[child];
     if (limit < total) supplied.onReference?.(limit,child,host.length,host);
@@ -167,7 +175,8 @@ export function auditLean(source, supplied = {}) {
     const bank=Math.floor(i/32),text=banks[bank][i%32];
     let word=0n;
     for(const c of text) word=64n*word+BigInt(alpha.indexOf(c));
-    const take=k=>{const big=BigInt(k),v=word&((1n<<big)-1n);word>>=big;return v;};
+    let consumed=0;
+    const take=k=>{const big=BigInt(k),v=word&((1n<<big)-1n);word>>=big;consumed+=k;return v;};
     const small=k=>Number(take(k));
     const unary=()=>{let n=0;while(n<64&&!small(1))n++;required(n<64,"unterminated field");return n;};
     const gamma=()=>{const n=unary();return (1n<<BigInt(n))+take(n)-1n;};
@@ -183,6 +192,8 @@ export function auditLean(source, supplied = {}) {
       for(let j=0;j<count;j++){const bit=lower+(1<<shift)*unary()+small(shift);required(bit<width,"graph delta position");changed|=1n<<BigInt(bit);lower=bit+1;}
       graph=(bases[bank]&((1n<<BigInt(width))-1n))^changed;
     }
+    const residualStart=consumed;
+    supplied.onRowInput?.(i,{n,pivot:p,seen,graph,residual:word});
     const old=Array(n).fill(0), edges=[];
     for(let v=0;v<n;v++) for(let u=0;u<v;u++) if(((graph>>BigInt(v*(v-1)/2+u))&1n)!==0n) {
       old[u]|=1<<v;old[v]|=1<<u;edges.push([u,v]);
@@ -312,7 +323,9 @@ export function auditLean(source, supplied = {}) {
             supplied.onShorterPath?.(i,path.length);
             add("shorter_walk");continue;
           } else {
+            const start=consumed-residualStart;
             const child=i-1-Number(gamma());
+            supplied.onReferenceCode?.(i,j,child,start,consumed-residualStart);
             if(kind===2) {
               const labels=Array.from({length:host.length},(_,k)=>k);
               verifyCopy(host,labels,child,i,true);
@@ -340,6 +353,7 @@ export function auditLean(source, supplied = {}) {
       add("cycle_"+ring.length);
     }
     required(word===0n,"trailing row data");
+    supplied.onResidualEnd?.(i,consumed-residualStart);
     supplied.onState?.(i,n,graph);
     rows.push({order:n,edges,graphMask:supplied.checkMaskActions ? graph : null});
   }
