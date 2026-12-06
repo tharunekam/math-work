@@ -68,7 +68,8 @@ private theorem no_dense_eventually (A : Set ℕ) (B3 : NtupleCondition A 3) (th
   have bad := mul_le_mul_of_nonneg_left tr cr.le
   nlinarith
 
-theorem cube_zero (A : Set ℕ) (B3 : NtupleCondition A 3) (thin : SparseDrift A) :
+theorem cube_zero_of_integer (A : Set ℕ)
+    (sparse : ∀P : ℕ,0<P → ∀ᶠ v : ℕ in atTop,P*count A v<v) :
     Tendsto (density A) atTop (𝓝 0) := by
   apply tendsto_order.2
   constructor
@@ -82,7 +83,7 @@ theorem cube_zero (A : Set ℕ) (B3 : NtupleCondition A 3) (thin : SparseDrift A
       by_contra! z
       have e : P=0 := by omega
       simp [e] at grow
-    filter_upwards [no_dense_eventually A B3 thin P pp,eventually_ge_atTop (1:ℕ)] with v low vp
+    filter_upwards [sparse P pp,eventually_ge_atTop (1:ℕ)] with v low vp
     have pr : (0:ℝ)<P := by exact_mod_cast pp
     have vr : (0:ℝ)<v := by exact_mod_cast (show 0<v by omega)
     have sparse : (P:ℝ)*(count A v:ℝ)<v := by exact_mod_cast low
@@ -90,6 +91,10 @@ theorem cube_zero (A : Set ℕ) (B3 : NtupleCondition A 3) (thin : SparseDrift A
     apply (div_lt_iff₀ vr).mpr
     apply (mul_lt_mul_left pr).mp
     nlinarith
+
+theorem cube_zero (A : Set ℕ) (B3 : NtupleCondition A 3) (thin : SparseDrift A) :
+    Tendsto (density A) atTop (𝓝 0) :=
+  cube_zero_of_integer A (no_dense_eventually A B3 thin)
 
 /-- Statistical convergence of the two explicit drifts already forces
 ordinary convergence of the full normalized counting function. -/

@@ -49,9 +49,8 @@ theorem sparse_cubes (A : Set ℕ) (B3 : NtupleCondition A 3) (thin : LowerSpars
   have g : (N:ℝ)<(K:ℝ)*(q:ℝ)*(c:ℝ) := by exact_mod_cast contradiction
   linarith
 
-/-- The original liminf conclusion needs only *lower* natural density zero
-of the two-dilation exceptions, a weaker premise than statistical convergence. -/
-theorem liminf_zero (A : Set ℕ) (h_triple : NtupleCondition A 3) (thin : LowerSparse A) :
+theorem liminf_of_low_cubes (A : Set ℕ)
+    (sparse : ∀P n : ℕ,0<P → ∃v : ℕ,n<v ∧ P*count A v<v) :
     Filter.atTop.liminf (fun N => (A∩Icc 1 N).ncard/(N:ℝ)^(1/3:ℝ))=0 := by
   let f (N : ℕ) := (A∩Icc 1 N).ncard/(N:ℝ)^(1/3:ℝ)
   have nonneg (N : ℕ) : 0≤f N :=
@@ -65,7 +64,7 @@ theorem liminf_zero (A : Set ℕ) (h_triple : NtupleCondition A 3) (thin : Lower
       simp [eq] at grow
     apply Filter.frequently_atTop.mpr
     intro n
-    obtain ⟨v,late,small⟩ := sparse_cubes A h_triple thin P n pp
+    obtain ⟨v,late,small⟩ := sparse P n pp
     have vpos : 0<v := by omega
     refine ⟨v^3,(Nat.le_of_lt late).trans (Nat.le_self_pow (by decide) _),?_⟩
     have vr : (0:ℝ)<v := by exact_mod_cast vpos
@@ -90,6 +89,12 @@ theorem liminf_zero (A : Set ℕ) (h_triple : NtupleCondition A 3) (thin : Lower
     linarith
   · exact Filter.le_liminf_of_le (Filter.IsCoboundedUnder.of_frequently_le (frequent 1 (by norm_num)))
       (Filter.Eventually.of_forall nonneg)
+
+/-- The original liminf conclusion needs only *lower* natural density zero
+of the two-dilation exceptions, a weaker premise than statistical convergence. -/
+theorem liminf_zero (A : Set ℕ) (h_triple : NtupleCondition A 3) (thin : LowerSparse A) :
+    Filter.atTop.liminf (fun N => (A∩Icc 1 N).ncard/(N:ℝ)^(1/3:ℝ))=0 :=
+  liminf_of_low_cubes A (sparse_cubes A h_triple thin)
 
 end Erdos41.TwoDilationLowerDensity
 #print axioms Erdos41.TwoDilationLowerDensity.sparse_cubes
