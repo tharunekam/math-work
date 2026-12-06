@@ -53,7 +53,9 @@ theorem peel (ys : List Bool) (s : Pair) (ss : List Pair) :
 
 def one := [false,true,false,false]
 
-private theorem resets_one : ∀ s : Pair, headRun one s=(true,true) := by decide +kernel
+private theorem resets_one (s : Pair) : headRun one s=(true,true) := by
+  obtain ⟨left,right⟩ := s
+  cases left <;> cases right <;> rfl
 
 /-- Feed a chosen input stream to the stages below a known first
 stage. Its pre-existing boundary bit is emitted on the first tick. -/
