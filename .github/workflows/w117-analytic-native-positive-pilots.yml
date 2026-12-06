@@ -1,0 +1,114 @@
+name: Replay native positive LRAT for two new catalogue regions and the pure 133-site theorem
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/native-pilot-selection.json']
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        label: ['1-16','14-31','pure133']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/uniform-7258/part-000
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+      - name: Set up Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the exact upstream positive LRAT producer
+        run: |
+          set -euo pipefail
+          mkdir solver
+          git -C solver init -q
+          git -C solver fetch --depth=1 https://github.com/arminbiere/cadical.git f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          git -C solver checkout -q --detach FETCH_HEAD
+          test "$(git -C solver rev-parse HEAD)" = f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          cd solver
+          ./configure
+          make -j2
+          build/cadical --version | tee ../results/solver-version.txt
+      - name: Prove and independently replay the exact arithmetic input
+        env:
+          LABEL: ${{ matrix.label }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd work
+          node "$code/native-input.cjs" "$LABEL" .
+          python3 -I - "$code/native-pilot-inputs.json" <<'PY'
+          import json,sys
+          actual=json.load(open('input.json'))
+          expected=next(x for x in json.load(open(sys.argv[1])) if x['label']==actual['label'])
+          assert actual==expected,(actual,expected)
+          PY
+          cp input.json "$root/results/"
+          set +e
+          /usr/bin/time -f 'elapsed=%e peak_kib=%M' "$root/solver/build/cadical" --plain --lrat --no-binary -c 1500000 -t 5400 input.cnf external.lrat >"$root/results/solver.log" 2>&1
+          code_rc=$?
+          set -e
+          cat "$root/results/solver.log"
+          printf '%s\n' "$code_rc" > "$root/results/solver-exit.txt"
+          test "$code_rc" -eq 20
+          node --max-old-space-size=5500 "$code/strict-lrat.cjs" input.cnf external.lrat .
+          cp strict-receipt.json "$root/results/"
+          node --max-old-space-size=5500 "$code/emit-external.cjs" "$LABEL" .
+          xz -1 -T2 -c strict.lrat > "$root/results/strict.lrat.xz"
+          tar -c -I 'xz -1 -T2' -f "$root/results/physical-kernel-input.tar.xz" input.cnf input.json Instance.lean Kernel.lean DumpNativeInput.lean
+          sha256sum "$root/results/strict.lrat.xz" "$root/results/physical-kernel-input.tar.xz" > "$root/results/frozen-input.txt"
+          rm external.lrat
+      - name: Compare the actual Lean CNF and check the ordinary kernel theorem
+        env:
+          LABEL: ${{ matrix.label }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd work
+          export LEAN_PATH="$PWD"
+          cp "$code"/{RegionRaw,Floor133Raw,ExternalRaw}.lean .
+          cp "$code"/../first-zero-lrat/{FirstZeroRaw,FirstWidthRaw}.lean .
+          function compile() {
+            local m="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" > "$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log"; return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then return 1;fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/source-object-sha256.txt"
+          }
+          for m in FirstZeroRaw FirstWidthRaw RegionRaw Floor133Raw ExternalRaw Instance;do compile "$m";done
+          lean --run DumpNativeInput.lean > "$RUNNER_TEMP/observed.cnf"
+          python3 -I - "$RUNNER_TEMP/observed.cnf" <<'PY'
+          import sys,itertools
+          with open('input.cnf') as raw,open(sys.argv[1]) as formal:
+              expected=int(next(raw).split()[-1])
+              for i,(x,y) in enumerate(itertools.zip_longest(raw,formal),1):
+                  assert x and y and set(map(int,x.split()))==set(map(int,y.split())),i
+              assert i==expected
+              print(i,'actual source rows matched')
+          PY
+          compile Kernel
+          grep -F '.checked' "$root/results/Kernel.log"
+          tar -c -I 'xz -2 -T2' -f "$root/results/external-kernel-objects.tar.xz" *.olean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-native-positive-${{ matrix.label }}
+          path: results
