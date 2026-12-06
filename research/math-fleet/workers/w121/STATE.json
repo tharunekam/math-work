@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g18-rooted-transversal-20261206t0140z",
-  "generation": 18,
+  "run_id": "w121-erdos165-g19-signed-minors-20261206t0241z",
+  "generation": 19,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Exact Erdős 165 remains open. The nonadaptive rainbow-tree strengthening fails even in a maximal tight-block quotient with a genuine lifted minimal signed core; adaptive selection remains valid. Seek a deletion-critical constraint beyond simultaneous edge representatives, and inspect pinned replay 47594839299 and previous queued runs. Preserve H2 36646 and H3 36280; no duplicate.",
-  "checkpointed_at": "2026-12-06T01:51:00Z",
+  "next_action": "Resume exact Erdős 165. The arbitrary signed split cycle-space quotient, odd binary circuit selector and linear representative obstruction extend previous independent-reference certificates. Seek deletion-critical control of compressed candidate cycle spaces or a rank-preserving signed split. Inspect 47600204243 and outstanding prior jobs. Preserve H2/H3 signed filings, no duplicate.",
+  "checkpointed_at": "2026-12-06T02:51:09Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -1193,14 +1193,97 @@
         47567934861,
         47594839299
       ]
+    },
+    "signed_cycle_space": {
+      "scope": "Mathematical proof: exact arbitrary signed split witness criterion by cycle-space annihilators; quotient common kernel and discard dominated spaces; exact odd binary dependence selector; odd circuit size <= d+1; independent representative dimension criterion. Independent of occupancy. No asymptotic equivalent.",
+      "proof_note": {
+        "commit": "46e4428b81007dcc452c90c841db2d3b24c6b05c",
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SignedCycleSpace.md"
+      },
+      "lean_candidate": {
+        "commit": "c8103ffa97544c7b928a22112799cc86641ddd90",
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SignedCycleSpace.lean",
+        "sha256": "c7a83d632c65bcb6aa1876518e58de14366582c6ea1c00f007d5335a14982786"
+      },
+      "audit": {
+        "source_commit": "e03b1be3b9f4efe71308123c42891dde0917f212",
+        "result_commit": "a63421cb29c7ed9127bd0c1cfa22ba63ef98c7bc",
+        "graphs": 439,
+        "splitInstances": 13914,
+        "internalSplitEdgeInstances": 7244,
+        "puncturedInstances": 1215,
+        "rankComparisons": 127332,
+        "cycleSpaces": 34597,
+        "compressedSpaces": 11907,
+        "selectorComparisons": 13914,
+        "dimensionSubfamilies": 12857,
+        "coverCounts": 1446,
+        "strictQuotientCountRejects": 0,
+        "dimensionFailureButSafe": 40,
+        "commonKernelNontrivial": 13218,
+        "passed": true,
+        "limits": "All labelled nonempty triangle-free graphs up to 5 vertices; all nonempty X; Y empty or single vertex for n<=4. Direct split rank recurrence vs parity enumeration, and independent odd-selector span recursion. Strict quotient-count improvement demonstrated in abstract vector spaces, not in audited graphs."
+      },
+      "checker_request": "b77b9e3a9e426baf48c2f2e29be23e2adf0668b5",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47600204243",
+      "lean_status": "Queued. Eight printed declarations requested. No local Lean. Graph cycle-space equivalence, common-kernel count and full odd-selector/representative theorem mathematical proofs, not complete kernel formalization."
+    },
+    "publication_readback_20261206t0251z": {
+      "operations_revision": 2925,
+      "legacy_revision": 1747,
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404 on main",
+        "fork_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145597802428,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "404 on main",
+        "fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145581326891,
+        "conclusion": "success"
+      },
+      "signed_manifest_review": "Immutable W127 signed manifest read, previously verified SSHSIG; both actual archive and fork blobs match.",
+      "live_earliest": "Both leaf pages, submission APIs and exact all-author earliest URLs inaccessible independently.",
+      "upstream_pr_search": "No exact H2/H3 results upstream or fork. Root related PRs 182678, 173411, 192796, 183459 changed files read and no exact root. 188753 and 176184 changed-file reads failed. No comprehensive fork census.",
+      "root_status": "Left to Solve root open; zero agents. erdosproblems.com lists open; latest search found no full result.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "prior_replay": {
+        "run": 47567934861,
+        "job": 145823867205,
+        "conclusion": "success",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "details": "Actual compiler log for ten SignedPartialSplitting declarations; archive queued."
+      },
+      "queued": [
+        47594839299,
+        47588936261,
+        47584183604,
+        47578863061,
+        47573705870,
+        47600204243
+      ]
     }
   },
   "lease_claim": {
-    "generation": 18,
-    "run_id": "w121-erdos165-g18-rooted-transversal-20261206t0140z",
-    "previous_generation": 17,
-    "operation": "Exact registry blob compare-and-swap acquired and independently read back; current legacy revision 1747 has no matching root.",
-    "claim_commit": "3e983e917f59f9c61384b94d842b641c7b6cdeed",
-    "latest_revision_observed": 2900
+    "generation": 19,
+    "run_id": "w121-erdos165-g19-signed-minors-20261206t0241z",
+    "previous_generation": 18,
+    "operation": "Exact registry blob compare-and-swap; claim independently read back at revision 2922; legacy revision 1747 no matching root.",
+    "claim_commit": "b8c250698f6364fa9e8946533b4634af1397a2fa",
+    "latest_revision_observed": 2925
   }
 }
