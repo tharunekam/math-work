@@ -47,6 +47,27 @@ theorem interval_rank_bounds (old nextValue eold edilation enew births newBirths
     newBirths-2*births-losses ≤ nextValue-old ∧ nextValue-old ≤ newBirths+births-losses := by
   omega
 
+
+/-- The first difference of physical sphere sizes, with the multiplicity-two
+targets removed exactly once. All counts use the same radius and physical phases. -/
+theorem interval_rank_exact (old newRank oldFront dilatedFront newFront
+    births newBirths gapLoss covered ends doubleHits : Int)
+    (countOld : old=oldFront+births) (countNew : newRank=newFront+newBirths)
+    (gap : dilatedFront=oldFront-gapLoss)
+    (incidence : newFront+covered+doubleHits=dilatedFront+ends) :
+    newRank-old=newBirths-births-gapLoss-covered+ends-doubleHits := by
+  omega
+
+/-- Orientations into a fresh one-point gap have multiplicity at most two.
+This eliminates the double-hit count from sufficient one-sided tests. -/
+theorem interval_incidence_bounds (change base ends doubleHits : Int)
+    (identity : change = base+ends-doubleHits)
+    (nonnegative : 0≤doubleHits) (degree : 2*doubleHits≤ends) :
+    base+(ends+1)/2 ≤ change ∧ change ≤ base+ends := by
+  omega
+
+#print axioms interval_rank_exact
+#print axioms interval_incidence_bounds
 #print axioms row_parity
 #print axioms three_tubes
 #print axioms terminal_nonrise

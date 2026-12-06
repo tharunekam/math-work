@@ -6,6 +6,7 @@ on:
       - 'research/math-fleet/workers/w248/structure/congruence-counting/PrimitiveRowGeometry.lean'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-integral-row-metric.cjs'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-cusp-tubes.py'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-signed-interval-fronts.cjs'
       - '.github/workflows/w248-primitive-row-geometry.yml'
 permissions:
   contents: read
@@ -29,8 +30,10 @@ jobs:
           mkdir -p receipt
           cp "$src/PrimitiveRowGeometry.lean" receipt/
           node "$src/verify-integral-row-metric.cjs" | tee receipt/row-metric.log
+          node "$src/verify-signed-interval-fronts.cjs" research/math-fleet/workers/w248/enumeration/signed-sphere-polynomials-2-1024.csv > receipt/fronts-3-99.json
+          python3 -c 'import json; x=json.load(open("receipt/fronts-3-99.json")); assert len(x)==97 and sum(len(z["uncertainAfter"]) for z in x)==9'
           python3 "$src/verify-cusp-tubes.py" research/math-fleet/workers/w248/enumeration > receipt/cusp-coverage.json
-          python3 -c 'import json; a=json.load(open("receipt/cusp-coverage.json")); assert len(a)>=285 and sum(x["certificate"] for x in a)>=90; print(len(a), "original levels")'
+          python3 -c 'import json; a=json.load(open("receipt/cusp-coverage.json")); assert len(a)==285 and sum(x["certificate"] for x in a)==90; print(len(a), "original levels")'
       - name: Compile the primitive-row identity and full-rank transfers
         shell: bash
         run: |
@@ -43,7 +46,7 @@ jobs:
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/version.log
           "$leanbin" -j1 -R receipt -o receipt/PrimitiveRowGeometry.olean receipt/PrimitiveRowGeometry.lean 2>&1 | tee receipt/lean.log
           test -s receipt/PrimitiveRowGeometry.olean
-          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' receipt/lean.log)" -eq 5
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' receipt/lean.log)" -eq 7
           if grep -F sorryAx receipt/lean.log; then exit 1; fi
           sha256sum receipt/*.lean receipt/*.olean > receipt/hashes.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
