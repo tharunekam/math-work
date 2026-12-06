@@ -1,0 +1,65 @@
+name: W383 exact moving-column periods for two finite Rule 30 seeds
+on:
+  push:
+    branches: [research/math-fleet/w383]
+    paths:
+      - research/math-fleet/workers/w383/left-edge/rowland-realization/*.lean
+      - research/math-fleet/workers/w383/left-edge/rowland-realization/check.py
+      - .github/workflows/w383-rowland-realization.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w383-rowland-realization
+  cancel-in-progress: false
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Check out the certificate and two independent finite traversals
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w383/left-edge/rowland-realization
+      - name: Check out the previously audited physical Rule 30 recurrence
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b678c1a3385a9ea8b91ae113d47168a31d645129
+          path: dependency
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w383/runs/w383-rule30-frequency-20261205t1301z/temporal/PackedOrbit.lean
+      - name: Replay both seeds, the singleton, and both first-period searches
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cd evidence/research/math-fleet/workers/w383/left-edge/rowland-realization
+          python3 -I verify.py > "$GITHUB_WORKSPACE/results/python-replay.txt"
+          node realize.cjs > "$GITHUB_WORKSPACE/results/js-replay.json"
+          node first32.cjs > "$GITHUB_WORKSPACE/results/traversal.json"
+          node compressed16.cjs > "$GITHUB_WORKSPACE/results/white-transitions.json"
+      - name: Install the pinned upstream compiler
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version | tee results/toolchain.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/toolchain.txt
+      - name: Compile the physical bridge and audit the concrete witnesses
+        run: python3 -I evidence/research/math-fleet/workers/w383/left-edge/rowland-realization/check.py
+      - name: Retain source hashes, explicit commands and complete checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w383-rowland-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
