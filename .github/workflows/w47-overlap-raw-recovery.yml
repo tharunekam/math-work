@@ -49,7 +49,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch --no-tags --depth=1 origin refs/heads/agent-operations
             git show FETCH_HEAD:research/agent-operations/CONTROL.json >/tmp/w47-control.json
-            python3 -c 'import json,datetime; t=json.load(open("/tmp/w47-control.json"))["tasks"]["lefttosolve:oeis-a154258"]; assert t["generation"]==3 and t["run_id"]=="w47-a154258-20261204" and t["phase"]=="work" and datetime.datetime.fromisoformat(t["expires_at"].replace("Z","+00:00"))>datetime.datetime.now(datetime.timezone.utc),t'
+            python3 -c 'import json,datetime; t=json.load(open("/tmp/w47-control.json"))["tasks"]["lefttosolve:oeis-a154258"]; assert t["generation"]==4 and t["run_id"]=="w47-a154258-20261204" and t["phase"]=="work" and datetime.datetime.fromisoformat(t["expires_at"].replace("Z","+00:00"))>datetime.datetime.now(datetime.timezone.utc),t'
             git fetch --no-tags --depth=1 origin refs/heads/research/math-fleet/w47
             head=$(git rev-parse FETCH_HEAD)
             work=$(mktemp -d)
