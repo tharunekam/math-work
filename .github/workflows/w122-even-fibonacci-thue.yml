@@ -1,0 +1,31 @@
+name: W122 solve the remaining even Fibonacci Thue equations
+on:
+  push:
+    branches: [research/math-fleet/w122]
+    paths:
+      - 'research/math-fleet/workers/w122/mo-511399/even-fibonacci-thue/solve.py'
+      - '.github/workflows/w122-even-fibonacci-thue.yml'
+permissions:
+  contents: read
+jobs:
+  thue:
+    runs-on: windows-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/even-fibonacci-thue
+      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-pari mingw-w64-ucrt-x86_64-python
+      - name: Certify both right-hand sides and lift every admissible solution
+        shell: msys2 {0}
+        run: python research/math-fleet/workers/w122/mo-511399/even-fibonacci-thue/solve.py results
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: even-fibonacci-thue-${{ github.sha }}
+          path: results/
+          retention-days: 30
