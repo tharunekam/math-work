@@ -66,7 +66,7 @@ jobs:
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
           (cd formal && lake env printenv LEAN_PATH) >result/lean-path.txt
           (cd formal && elan which lean) >result/lean-exe.txt
-          cp evidence/"$WORKER"/*.lean evidence/"$WORKER"/blocks/*.lean evidence/"$WORKER"/blocks/refinements/*.lean evidence/"$WORKER"/reservoirs/*.lean stage/
+          cp evidence/"$WORKER"/*.lean evidence/"$WORKER"/blocks/*.lean evidence/"$WORKER"/blocks/refinements/*.lean evidence/"$WORKER"/reservoirs/*.lean evidence/"$WORKER"/ranked/*.lean stage/
       - name: Compile graph lemmas and audit their exact declarations
         run: python3 -I -u evidence/"$WORKER"/verify.py core
       - name: Verify the rank ideals, finite rounds and infinite plane construction
@@ -76,7 +76,14 @@ jobs:
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
-          (cd formal && lake build FormalConjectures.ErdosProblems.601) >result/formal-import.log 2>&1 || { tail -80 result/formal-import.log; exit 1; }
+          (
+            cd formal
+            lake build +FormalConjecturesUtil
+            test -f FormalConjectures/ErdosProblems/601.lean
+            mkdir -p .lake/build/lib/lean/FormalConjectures/ErdosProblems
+            lake env lean -o .lake/build/lib/lean/FormalConjectures/ErdosProblems/601.olean FormalConjectures/ErdosProblems/601.lean
+            test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/601.olean
+          ) >result/formal-import.log 2>&1 || { tail -80 result/formal-import.log; exit 1; }
           status=0
           python3 -I -u evidence/"$WORKER"/verify.py square || status=1
           python3 -I -u evidence/"$WORKER"/verify.py finite || status=1

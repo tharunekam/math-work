@@ -21,7 +21,10 @@ theorem ray_of_fresh_transitions {V : Type u} {S : Type v} (G : SimpleGraph V)
     | succ k =>
       have old := mono (Nat.le_of_lt_succ ij) (present (state i))
       intro eq
-      exact fresh (state k) (eq ▸ old)
+      change tip (state i) = tip (next (state k)) at eq
+      apply fresh (state k)
+      rw [← eq]
+      exact old
   refine ⟨fun n => tip (state n), ?_, fun n => edge (state n)⟩
   intro i j eq
   rcases lt_trichotomy i j with h | h | h

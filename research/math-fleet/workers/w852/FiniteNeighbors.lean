@@ -36,7 +36,10 @@ theorem ray_inside_of_infinite_neighbors {V : Type u} (G : SimpleGraph V)
     have hold := mono (Nat.le_of_lt_succ hij) (state i).tip_mem
     have hfresh := (spec (state j)).2
     intro heq
-    exact hfresh (heq ▸ hold)
+    change (state i).tip.val = next (state j) at heq
+    apply hfresh
+    rw [← heq]
+    exact hold
   refine ⟨fun n => (state n).tip.val, rfl, fun n => (state n).tip.property, ?_, ?_⟩
   · intro i j e
     rcases lt_trichotomy i j with less | equal | greater
