@@ -19,6 +19,9 @@ theorem moving_rule (x : Nat → Int → Bool)
     show ((j+2:Nat):Int)-((t+1:Nat):Int)=((j+1:Nat):Int)-(t:Int) by omega,
     show ((j+1:Nat):Int)-(t:Int)+1=((j+2:Nat):Int)-(t:Int) by omega]
 
+private theorem rule_xor (a b c : Bool) : FourStrip.rule a b c = (a ^^ (b || c)) := by
+  cases a <;> cases b <;> cases c <;> rfl
+
 private theorem padded_chain (x : Nat → Int → Bool)
     (law : ∀ t z, x (t+1) z=FourStrip.rule (x t (z-1)) (x t z) (x t (z+1))) :
     Chain (padded x) := by
@@ -28,6 +31,8 @@ private theorem padded_chain (x : Nat → Int → Bool)
   rw [show ((j+2:Nat):Int)-2-((t+1:Nat):Int)-1=(j:Int)-2-(t:Int) by omega,
     show ((j+2:Nat):Int)-2-((t+1:Nat):Int)=((j+1:Nat):Int)-2-(t:Int) by omega,
     show ((j+1:Nat):Int)-2-(t:Int)+1=((j+2:Nat):Int)-2-(t:Int) by omega]
+
+  exact rule_xor _ _ _
 
 private theorem clock_power (v : Nat → Nat → Bool) (n : Nat) :
     ∃ e : Nat, clock v n=2^e := by
