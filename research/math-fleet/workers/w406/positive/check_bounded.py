@@ -64,8 +64,8 @@ def selected_sources(workspace, mode):
     ]
     if mode == "tail103":
         return [*chain[:2], (workspace / "work", "prime47/isolated", "proofs/" + SECOND + ".H2.lean")]
-    if mode in {"prime127-h3", "prime127-h4"}:
-        child = "H3" if mode == "prime127-h3" else "H4"
+    if mode in {"prime127-h2", "prime127-h3", "prime127-h4"}:
+        child = "H" + mode[-1]
         return [*chain, (workspace / "work", "prime61/next-frontiers", "reductions/" + PRIME127 + ".lean"),
                 (workspace / "work", "prime61/prime127-children", "proofs/" + PRIME127 + "." + child + ".lean")]
     if mode == "prime383":
@@ -85,7 +85,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "prime127-h3", "prime127-h4", *ARM_BLOBS}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "prime127-h2", "prime127-h3", "prime127-h4", *ARM_BLOBS}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -139,7 +139,7 @@ def stage(workspace):
             "node", str(generator / "render.mjs"),
             str(prices), str(generated)
         ], check=True)
-    if mode in ARM_BLOBS or mode in {"prime383", "prime127-h3", "prime127-h4"}:
+    if mode in ARM_BLOBS or mode in {"prime383", "prime127-h2", "prime127-h3", "prime127-h4"}:
         parent_receipt = generator / "verification/original-47654748999" / (THIRD + ".json")
         original_verdict = parent_receipt.read_bytes()
         if hashlib.sha256(original_verdict).hexdigest() != "bcbfffb758b304dcebc3d719fce68cd52d818d733c2e8e350816f0edb4f8f04c":
@@ -173,6 +173,9 @@ def stage(workspace):
         if mode == "outer61-deferred" and name.startswith("proofs/"):
             if (blob, len(data)) != ("f76ac681edb162f3fbe580484b9351ffe41dd475", 163282):
                 raise ValueError("The registered prime-61 witness differs from its corrected source")
+        if mode == "prime127-h2" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != ("128d9c1216f821f2cffe34e4a4124153b85a4c43", "6ee70b09d7c3bcbc12c4b8f9810a0ffe137c103bd779f9ef58f31cc0d312d684", 281582):
+                raise ValueError("The 30627-state witness for the registered prime191 child differs")
         if mode == "prime127-h3" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ("a5fb63d175a5f481671d64f29d08222b4b64a612", "0b05b79a1aa88c25b68529b42299788d8807ee8f8fd381e9bda7dd6a5ce1fca3", 509476):
                 raise ValueError("The 8023-state witness for the registered prime257 child differs")
