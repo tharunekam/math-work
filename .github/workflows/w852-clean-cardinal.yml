@@ -1,0 +1,96 @@
+name: Verify clean Erdős 601 initial ordinals and all 49 axiom audits
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths:
+      - '.github/workflows/w852-clean-cardinal.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      CANONICAL: cf472618b14dee3ed459c3421924c73fc4228b7e
+      WORKER: research/math-fleet/workers/w852
+      SOURCE: ce1e23cb39d315bbff6ce1fab1a8562895b22ed1
+    steps:
+      - name: Check out the proof and the original pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w852/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Check out the exact research PR source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: submitted
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/erdos-601/verified-ordinal-families/
+      - name: Check out the upstream catalogue
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /data/catalog.json
+      - name: Check out the pinned Formal Conjectures library
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Restore exact dependencies
+        id: setup
+        run: |
+          set -euo pipefail
+          mkdir -p result stage
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) > result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          (cd formal && lake env printenv LEAN_PATH) >result/lean-path.txt
+          (cd formal && elan which lean) >result/lean-exe.txt
+          test "$(git -C submitted rev-parse HEAD)" = "$SOURCE"
+          cp submitted/research/lefttosolve/erdos-601/verified-ordinal-families/*.lean stage/
+          cp submitted/research/lefttosolve/erdos-601/verified-ordinal-families/receipts.json submitted/research/lefttosolve/erdos-601/verified-ordinal-families/initial-ordinal-receipts.json stage/
+      - name: Build the pinned registered declarations and check all 20 submitted modules
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          (
+            cd formal
+            lake build +FormalConjecturesUtil
+            test -f FormalConjectures/ErdosProblems/601.lean
+            mkdir -p .lake/build/lib/lean/FormalConjectures/ErdosProblems
+            lake env lean -o .lake/build/lib/lean/FormalConjectures/ErdosProblems/601.olean FormalConjectures/ErdosProblems/601.lean
+            test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/601.olean
+          ) >result/formal-import.log 2>&1 || { tail -80 result/formal-import.log; exit 1; }
+          python3 -I -u evidence/"$WORKER"/clean/verify_family.py initial-ordinal-receipts.json
+      - name: Preserve all diagnostics and successful checker outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w852-clean-initial-ordinals-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 45

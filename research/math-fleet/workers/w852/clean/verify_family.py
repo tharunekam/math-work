@@ -19,9 +19,18 @@ assert packet["formal_conjectures"] == os.environ["FORMAL"]
 assert packet["mathlib"] == os.environ["MATHLIB"]
 assert packet["canonical"] == os.environ["CANONICAL"]
 modules = {row["module"]: row for row in packet["modules"]}
-assert len(modules) == 18
+if sys.argv[1:]:
+    additional = json.loads((stage / sys.argv[1]).read_bytes())
+    for field in ("canonical", "formal_conjectures", "mathlib", "lean"):
+        assert additional[field] == packet[field]
+    assert additional["requires"] == "6a1d2363885f3f91cbb4d56b6742953ad3222050"
+    for row in additional["modules"]:
+        assert row["module"] not in modules
+        modules[row["module"]] = row
+expected_modules, expected_declarations = (20, 49) if sys.argv[1:] else (18, 43)
+assert len(modules) == expected_modules
 assert {f.stem for f in stage.glob("*.lean")} == set(modules)
-assert sum(len(row["checked_declarations"]) for row in modules.values()) == 43
+assert sum(len(row["checked_declarations"]) for row in modules.values()) == expected_declarations
 passed = True
 for mod, original in modules.items():
     file = stage / (mod + ".lean")
