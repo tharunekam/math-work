@@ -1,0 +1,45 @@
+import W51WideStrip
+import W51SparseStripSharpness
+
+/-! A cyclic 27-cell free-exterior example with five white center phases
+in period 138. The 552-step tape is independent of the singleton. -/
+namespace W51.FiveStripSharpness
+open W51.SparseStripSharpness
+
+def tape : Tape :=
+  ⟨0x3fdfefffffbfffffbfffffffffffffffffe,138,0x900000000000000000000000000000000000000000000100084800000c28121004000001000404004000000000a00022002000000000014080000000000000000000000000,0x638a3805cf5cfc672a72384359dcfbc610b22781cc3d97e70261939fd816d64a018a875fe0d79a4806963b7e5682293a8fdd6a372668dc43857107cfa9ef90951321f6aec3e4548bc87ab74b79529b44ead62bb34a834c2b57c7034690402b8efbfccf32248b2c3db743026247c038279002004effdf87324a4f9c3b5b21022a1defdd5e65266a586d855a0517a95fae956a4d36a55b1c55aa2e7a955d3956aa6cea5558b35aaa0c29555f036aaa4025555bfdaaaa2495555db6aaaa625555583aaaaa0155555f9aaaaa4155555beaaaaa2555555baaaaaacd555550aaaaaaf5555532aaaaac35555502aaaa9fd555564aaaaa5b55555a2aaaaa3d55553caaaaa2755555d9aaaaa615555381aaaa2015555dfeaaa91255551edaaaa1315555ec1aaaa5015555afeaaaa325554dc3aaa8a7cd557590aaa461f555b812aaa201d553dfe6aaca48554b5b7aab4629552b836aa34fc5542b27aabd4395526bceaad8cb355170c2a9e9f035136402aec5bfd530624a9c05db567fa62a8495834fb6a0289455fd0ebaa4af34d5b49c71a2b679e3d45965caba18674cde0598b13fa1741c95e9be76a4e2598db3da1712ca3e9e30dc8e42f10f3832ef2c82d32d0fd1c31f26e7c12d884bed177b48ae99476d361b98ac5e2175065de9af8665632058582dfa017d123fe91edc936e510ec53aef506cd32af8b1c3520c102adf01fd512fe46aed25b8d31da20ac115df501ea646fe545b893aba20ecd23df30adca42f4a75bd28d9a26d7163d8a418260c7e0380b93fcff21c9092de76f6d1398989ece0e09308080ec0ff7f3009292c00ed6d0008a86fff75652499a86db61505145ea06eba540534da806c7153f8b9eac974e54b69b3ab4562cd47a830ab957c0d4ea900ab356ff342a892c7d576d04aa98afb5560b22aa8043d557fbcaaa92275556dd9aaa8661555685eaaab7a555544daaaa0715555f9eaaaa4e55553b3aaaa22cd5543d0aaabcaf5554b52aaab46d554c78aaab04f5554072aaabf9d554c966aa8b685557457aaa9ba95556236aa983c5556027aaa8039554ffceaab24b35543b42aa022bd54fdd4aa8911b550eee2aaf333d552c2caa83030d502fc0aa7d27f544ad92a87516d5046e8aa0788f5404f72a80729d53f9d66ac9668550e857a808fa9500f236a009dc55ff667aa498595076061a045f81407a4febf95b25496a2da768dd1598f11e9609ee5180e53a17f3acce92cd0b36d0af2c51f52306e46dc053b8a7faccf59230b2a1dc0c2de67f0313849faecfb64d30945b1c0eba1e7f34d9392c71eced041308afbec0f5225009addaff63115245c1eadba7e3514d93c6eb16d053418afac7e089504800eafb7e08d2293f71dd6c99e6687613857981cfa96010956801f6a8ffe454f2487ab2db7952d144ea31ebb34c134c2b01c7034010402bfefbfcc93224b0ec3db2f3026232c0382c30020302ffdfc0324a47fc3b5a49022a3b6fdd5cc5266a706d85440517abbfae95224d36a3db1c54ca2e7ab0dd39540a6cea7f58b3592a0c296d5f0368aa4028f55bfd72aa24a9d55db566aa62685558257aaa03a9555fa36aaa4dc5555aa7aaaa3595555c61aaaa78155544feaaabb2555522daaaadd1555511eaaaaee5555333aaaac2cd554bd0aaab4af5552b52aaa346d555c78aaa904f5551fb2aaae4c35548702aab79fd5544e4aaa073b5540422aa9fbdd5512266aaedd85553117aa9c1e95510136aaefec55489306a8f6c055098bfaa0e0c954080b6a80ff4557f247aa92db9556d14ea851eb357ae542a4d3abd471cd4a99e71b51659e2ae8613d53781ca9c4fe75107259aef9da1532115e9c3eea567c88da590f71461f29e9812d6517ed1861931e0416c13fbe8bec948f48b6b72b7454434479bbc7b9622794e83d96b37ca18c190de0b96f13f4e89ec9a8f650e0f286f389d789cf6697672856985d7a8e0669573f58ea9c8608d67780f1842009e07dff65f8a49864f5b605b2a2806235d7f83c669201058edfefa08a4523f75badc99a2310e15bc1f3eacbe42550c87da9f0f91512f21ea1d2de55e6d13aa58aecd060d30a05f1c0cfa4100b23beff43cc8927cb0f6d90c098a1f00e0de4008013bff7e1cc9293e70ed6c8408a877bf75799499a961b61568145ea57eba55a934da956c7156a8b9ea5574e55aa9b3a95562cd6aa830a5557c0daaa90095556ff6aaa892555576daaaa989555560eaaaa80555557faaaaa91555556eaaaaa85555557aaaaaa95555556aaaaaa5555555aaaaaa95555551aaaaaa1555555eaaaaaa5555553aaaaaacd555550aaaaa9f5555512aaaaaed555548aaaaa8f5555572aaaaa9d55554e6aaaa885555577aaaaa995555561aaaa9815555601aaaa80155557feaaa992555561daaaa81155557eeaaaa93355556c2aaaa8bd554d74aaa8a9b5550d62aaa0a83555f57c6aa4690555b8efaaa2089555df76aaa644555587baa6a04cd58dfb0a97122f519edd2a16511d5e86ee693788851c4f77a10729941f9d61be4e68148738feb79cf24c4e72db0739d1404211ebfbdee5494a53ab6b5acb454630c7ab82f04d4fd1fb1b26e4c14385b01bcfa2fe2715d25d99a6da61,552⟩
+
+def row (t : Nat) : Nat := (tape.packedRows >>> (27*(t%552)))%2^27
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem table : ∀ i : Fin 552,
+    row (i.val+1)=W51.WideStrip.next 26 (color tape i.val) (outside tape i.val) (row i.val) := by
+  decide +kernel
+
+theorem evolves (t : Nat) :
+    row (t+1)=W51.WideStrip.next 26 (color tape t) (outside tape t) (row t) := by
+  let i : Fin 552 := ⟨t%552,Nat.mod_lt _ (by decide)⟩
+  have known := table i
+  change row (t%552+1)=W51.WideStrip.next 26 (color tape (t%552)) (outside tape (t%552)) (row (t%552)) at known
+  unfold row color outside at known ⊢
+  change (tape.packedRows >>> (27*((t%552+1)%552)))%2^27=
+    W51.WideStrip.next 26 (tape.word.testBit (t%552%138)) (tape.boundary.testBit (t%552%552))
+      ((tape.packedRows >>> (27*(t%552%552)))%2^27) at known
+  rwa [Nat.mod_add_mod,Nat.mod_mod_of_dvd t (by decide : 138 ∣ 552),Nat.mod_mod] at known
+
+theorem periodic (t : Nat) : color tape (t+138)=color tape t := by
+  change Nat.testBit 0x3fdfefffffbfffffbfffffffffffffffffe ((t+138)%138)=Nat.testBit 0x3fdfefffffbfffffbfffffffffffffffffe (t%138)
+  rw [Nat.add_mod_right]
+
+theorem white_phases : ∀ i : Fin 138, color tape i.val=false ↔ i.val=0 ∨ i.val=74 ∨ i.val=98 ∨ i.val=120 ∨ i.val=129 := by
+  decide +kernel
+
+theorem disagreement : color tape 276=false ∧
+    (row 276).testBit 0≠(row (276+138)).testBit 0 := by decide +kernel
+
+#print axioms evolves
+#print axioms periodic
+#print axioms white_phases
+#print axioms disagreement
+end W51.FiveStripSharpness
