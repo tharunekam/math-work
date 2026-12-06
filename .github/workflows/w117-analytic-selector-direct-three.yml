@@ -1,0 +1,86 @@
+name: Check three geometric selector roots using local row witnesses and direct Boolean elimination
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/selector-direct-three.json']
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0,10,42]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/uniform-7258/part-000
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/Embed12Rules.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat/search.cjs
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional/translate.py
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional/connect.py
+      - name: Set up Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Match all arithmetic and selector rows and check the ordinary geometric theorem
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd work
+          export LEAN_PATH="$PWD"
+          node --max-old-space-size=5000 "$code/select-batches.cjs" "$BATCH" .
+          cp "$code/SelectRaw.lean" "$code/SelectMeaning.lean" "$code/../Embed12Rules.lean" .
+          function compile() {
+            local m="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -DmaxHeartbeats=0 -DmaxRecDepth=100000 -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log"; return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log"; then return 1; fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/source-object-sha256.txt"
+          }
+          for m in Embed12Rules SelectRaw "SelectSet$BATCH";do compile "$m";done
+          semantic_rc=0
+          compile SelectMeaning || semantic_rc=$?
+          lean --run DumpSelect.lean > "$RUNNER_TEMP/registered-input"
+          tail -n +2 source.cnf > "$RUNNER_TEMP/expected-input"
+          cmp "$RUNNER_TEMP/registered-input" "$RUNNER_TEMP/expected-input"
+          cp receipt.json "$root/results/"
+          sha256sum source.cnf select.lrat >> "$root/results/source-object-sha256.txt"
+          cp "$code"/{DirectPhysical,SelectorLocalRows}.lean .
+          compile DirectPhysical
+          compile SelectorLocalRows
+          cp source.cnf input.cnf
+          printf 'import SelectSet%s\nnamespace Green17Projected.Batch%s\ndef input := source cubes\nend Green17Projected.Batch%s\n' "$BATCH" "$BATCH" "$BATCH" > "DirectInputSelector$BATCH.lean"
+          compile "DirectInputSelector$BATCH"
+          prop="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional"
+          python3 -I "$prop/translate.py" input.cnf select.lrat . --size 64 --pages 10000
+          python3 -I "$prop/connect.py" select.lrat .
+          python3 -I "$code/connect-direct-presentation.py" "Green17Selected${BATCH}Direct" "DirectInputSelector$BATCH" "Green17Projected.Batch$BATCH" "SelectProof$BATCH"
+          python3 -I "$code/connect-selector-local.py" "$BATCH"
+          cp manifest.json compile-plan.json "$root/results/"
+          python3 -I "$code/build-direct-pages.py" "$root/results"
+          test "$semantic_rc" -eq 0
+          compile "SelectOriginal$BATCH"
+          grep -F "'Green17Projected.Batch$BATCH.original' depends on axioms:" "$root/results/SelectOriginal$BATCH.log"
+          tar -cJf "$root/results/kernel-proof.tar.xz" *.lean *.olean select.lrat source.cnf
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-direct-physical-selector-${{ matrix.batch }}
+          path: results

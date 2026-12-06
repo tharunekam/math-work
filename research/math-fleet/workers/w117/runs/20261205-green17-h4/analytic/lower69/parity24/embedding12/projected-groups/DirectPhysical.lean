@@ -8,7 +8,7 @@ def Blocked (v : Nat → Bool) : Row → Prop
   | [] => False
   | (n,b)::tail => v n=(!b) → Blocked v tail
 
-private theorem blocked_of_eval (v : Nat → Bool) (row : Row)
+theorem blocked_of_eval (v : Nat → Bool) (row : Row)
     (red : Std.Sat.CNF.Clause.eval v row=true) : Blocked v row := by
   induction row with
   | nil => simp [Std.Sat.CNF.Clause.eval] at red
