@@ -1,0 +1,478 @@
+{
+  "provider": "teorth/expdb",
+  "provider_sha": "b6152785cc500eb1cb893d6799883d1f5aaff41b",
+  "provider_toolchain": "leanprover/lean4:v4.32.0",
+  "provider_kernel": "8c9756b28d64dab099da31a4c09229a9e6a2ef35",
+  "provider_mathlib": "81a5d257c8e410db227a6665ed08f64fea08e997",
+  "target_kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "target_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "license_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+  "closure_bytes": 706370,
+  "order": [
+    {
+      "module": "Expdb.Basic.Definitions",
+      "path": "Expdb/Basic/Definitions.lean",
+      "blob": "0bd39ff164cc7824962c8857b55a19960bb59d9d",
+      "sha256": "ce09a9305e87f7dc65d2cbdf22f73e87e39252f3d0577f89eacb0f13b9110da2",
+      "local_imports": []
+    },
+    {
+      "module": "Expdb.Basic.Asymptotics",
+      "path": "Expdb/Basic/Asymptotics.lean",
+      "blob": "46a8313f52acd6a992139cdea0ace66945ddc65f",
+      "sha256": "2a615455de5b916251431a16a97737051659169d79aebeb07535e50a3b115b6f",
+      "local_imports": [
+        "Expdb.Basic.Definitions"
+      ]
+    },
+    {
+      "module": "Expdb.Basic.PowerAsymptotics",
+      "path": "Expdb/Basic/PowerAsymptotics.lean",
+      "blob": "fb8c1b63ab3b3e3e21178d2ba5f960b7c8919076",
+      "sha256": "024004dd635af19e8eebc0cad137c9e07138fbc0b0b34d1c4ff3b67403e016f8",
+      "local_imports": [
+        "Expdb.Basic.Asymptotics"
+      ]
+    },
+    {
+      "module": "Expdb.Basic.AutomaticUniformity",
+      "path": "Expdb/Basic/AutomaticUniformity.lean",
+      "blob": "b1549a70a86f844f2eac2c67e9d0170ee4ad5475",
+      "sha256": "688ecd3fca876318e2fd055f29dc997112a7583574809bcbdbc0a2ea3fea7bb9",
+      "local_imports": [
+        "Expdb.Basic.Asymptotics"
+      ]
+    },
+    {
+      "module": "Expdb.Mathlib.IteratedDeriv",
+      "path": "Expdb/Mathlib/IteratedDeriv.lean",
+      "blob": "e9a0c362d1806191d65cf45c87d78ff3bb16763c",
+      "sha256": "e89a7d1f619d4e04d7ae61c28b77b70ca82dd5bacd5cc5ea36fbe39e1c6b768a",
+      "local_imports": []
+    },
+    {
+      "module": "Expdb.ExponentialSums.PhaseFunctions",
+      "path": "Expdb/ExponentialSums/PhaseFunctions.lean",
+      "blob": "6e4090f994c0f1b3d71aad362d327d838a60f79b",
+      "sha256": "692cfb0e163ef903428d49a514492b15bf92930b5f1574276c840f257b62b150",
+      "local_imports": [
+        "Expdb.Basic.Asymptotics",
+        "Expdb.Basic.AutomaticUniformity",
+        "Expdb.Mathlib.IteratedDeriv"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.LogPhase",
+      "path": "Expdb/ExponentialSums/LogPhase.lean",
+      "blob": "8d2b710f4b8a4f684199467fe5addb0530d4f908",
+      "sha256": "09f3989fc9a631ca06f76e438320a54754181e80293842fa9c26d76600c70844",
+      "local_imports": [
+        "Expdb.ExponentialSums.PhaseFunctions"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.FixedExponentialSum",
+      "path": "Expdb/ExponentialSums/FixedExponentialSum.lean",
+      "blob": "f17a983912422f36f6d57ed70437f13837acf5f4",
+      "sha256": "26e64e97369501d706d4671a28c72f77ecdadae225122e2591481b1553c6f974",
+      "local_imports": [
+        "Expdb.ExponentialSums.PhaseFunctions"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.ExponentSumGrowth",
+      "path": "Expdb/ExponentialSums/ExponentSumGrowth.lean",
+      "blob": "5c6762e0ebd192297e602ad4ad165ddd93de873f",
+      "sha256": "e09d9791bf5c0307c457e088bdd450a0c226659d567600bb2a99fb4be8e14137",
+      "local_imports": [
+        "Expdb.Basic.PowerAsymptotics",
+        "Expdb.ExponentialSums.LogPhase",
+        "Expdb.ExponentialSums.FixedExponentialSum"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.ExponentSumGrowthNonAsymptotic",
+      "path": "Expdb/ExponentialSums/ExponentSumGrowthNonAsymptotic.lean",
+      "blob": "9c95a7671d9cea44fa1b374ce20ed219c4199705",
+      "sha256": "adde5d7024b5199827ea9ffd9d226ed5195d97161b045a017a2f7e161ef92b19",
+      "local_imports": [
+        "Expdb.ExponentialSums.ExponentSumGrowth",
+        "Expdb.Basic.AutomaticUniformity"
+      ]
+    },
+    {
+      "module": "Expdb.Mathlib.EulerMaclaurin",
+      "path": "Expdb/Mathlib/EulerMaclaurin.lean",
+      "blob": "72ed7763daba29a11456ffccb97a0dbf97105920",
+      "sha256": "09607fc8272c5080fa80af8e8db6b7522f746751a502c79bfa4f67bdfeef7365",
+      "local_imports": []
+    },
+    {
+      "module": "Expdb.ExponentialSums.OscillatoryBounds",
+      "path": "Expdb/ExponentialSums/OscillatoryBounds.lean",
+      "blob": "e0fda76f9972a918037f133120df9c31a06290eb",
+      "sha256": "4eb850c4652c4272994c70e433d3bf3bb51c63139a6f107e190f4f753ce8d328",
+      "local_imports": [
+        "Expdb.ExponentialSums.FixedExponentialSum",
+        "Expdb.Mathlib.EulerMaclaurin",
+        "Expdb.Mathlib.IteratedDeriv"
+      ]
+    },
+    {
+      "module": "Expdb.Fourier.Bump",
+      "path": "Expdb/Fourier/Bump.lean",
+      "blob": "b07218aff0bfe376f3e876c3e8ebb3978d075ef7",
+      "sha256": "facef88cad85e6983c5c595a2d34a6ab7c73e94dc725d8541c3b12282f525ae0",
+      "local_imports": [
+        "Expdb.Basic.Definitions"
+      ]
+    },
+    {
+      "module": "Expdb.Fourier.L2Integral",
+      "path": "Expdb/Fourier/L2Integral.lean",
+      "blob": "d07d70c2cfc4f42e9f1790e6797ea32181d5f00c",
+      "sha256": "af94cb8651903fa233548a381ac27969b8dc22a4a6f67774fb385e05a1e7c395",
+      "local_imports": [
+        "Expdb.Basic.Definitions",
+        "Expdb.Fourier.Bump"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.TrivialBounds",
+      "path": "Expdb/ExponentialSums/TrivialBounds.lean",
+      "blob": "eea4f84562580990eae0a61030034cd0c76a33ea",
+      "sha256": "653962a28de9bc0bb5a29d8bdb6c0eab620fe8ecaf5567a9da9e1c8e17e9064f",
+      "local_imports": [
+        "Expdb.ExponentialSums.ExponentSumGrowth",
+        "Expdb.ExponentialSums.ExponentSumGrowthNonAsymptotic",
+        "Expdb.ExponentialSums.OscillatoryBounds",
+        "Expdb.Fourier.L2Integral"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.ScaleTransfer",
+      "path": "Expdb/ExponentialSums/ScaleTransfer.lean",
+      "blob": "4f710c0f6edc4e1c38fe51c984299f22ab8c48ee",
+      "sha256": "07639b6199d9b7a5e276c81194e18fa2274acd1cef46534ab6e88d3e366ec7bb",
+      "local_imports": [
+        "Expdb.ExponentialSums.FixedExponentialSum"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.UpperSemicontinuity",
+      "path": "Expdb/ExponentialSums/UpperSemicontinuity.lean",
+      "blob": "ce8233ab86453d8aefc990b7b605237ae74312ec",
+      "sha256": "272dfc9ae17ef015ba2e5999b83b6eddc5769ba0ac4348f583e2e924a93d0c0f",
+      "local_imports": [
+        "Expdb.ExponentialSums.TrivialBounds",
+        "Expdb.ExponentialSums.ExponentSumGrowthNonAsymptotic",
+        "Expdb.ExponentialSums.ScaleTransfer"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.DifferencePhase",
+      "path": "Expdb/ExponentialSums/DifferencePhase.lean",
+      "blob": "7a6a21b0b0772fa33c6b62fdcd33c0b882d48179",
+      "sha256": "17ea573423bfa98e273e4719b9130cb57c6c5f47175416e48ccdce04dae8a275",
+      "local_imports": [
+        "Expdb.ExponentialSums.PhaseFunctions",
+        "Expdb.Mathlib.IteratedDeriv"
+      ]
+    },
+    {
+      "module": "Expdb.Mathlib.VanDerCorput",
+      "path": "Expdb/Mathlib/VanDerCorput.lean",
+      "blob": "92423ba3722f37e3435423fba3e7658ff003a6f7",
+      "sha256": "7661bf58c9b193cac41a0b5785b27dedb868193da089e1a0d7cbd307716f6eeb",
+      "local_imports": []
+    },
+    {
+      "module": "Expdb.ExponentialSums.Differencing",
+      "path": "Expdb/ExponentialSums/Differencing.lean",
+      "blob": "42b06bb01af35c3ef5f08b63db89ad041701416e",
+      "sha256": "09d8ae0094178466dba9060f6fe3f549e651b228a474269e1a22fa547f3a72e3",
+      "local_imports": [
+        "Expdb.ExponentialSums.FixedExponentialSum",
+        "Expdb.ExponentialSums.DifferencePhase",
+        "Expdb.Mathlib.VanDerCorput"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.AProcess",
+      "path": "Expdb/ExponentialSums/AProcess.lean",
+      "blob": "ca584efb5386099dfbfbbb31ff54034a42950673",
+      "sha256": "633388651e285c0afd476716722306026aab7ec59f6d7e28fab4284241571e09",
+      "local_imports": [
+        "Expdb.ExponentialSums.UpperSemicontinuity",
+        "Expdb.ExponentialSums.Differencing"
+      ]
+    },
+    {
+      "module": "Expdb.Basic.DerivativeAsymptotics",
+      "path": "Expdb/Basic/DerivativeAsymptotics.lean",
+      "blob": "e19fed5658719053ec8d8a09048cd46834ea0abf",
+      "sha256": "b2e9b3446c8ca1407b8e8319b7d5525a304a42488887b8e56ae980ec93325f78",
+      "local_imports": [
+        "Expdb.Basic.Asymptotics"
+      ]
+    },
+    {
+      "module": "Expdb.Mathlib.SmoothExtension",
+      "path": "Expdb/Mathlib/SmoothExtension.lean",
+      "blob": "f5a3c8e171fbaef1274d1e284c91abb39bffa0be",
+      "sha256": "89d43ffb6045efa0e04ec10885d44a4e68310ed61fb594d9b5d7e74c3d32dd5b",
+      "local_imports": [
+        "Expdb.Mathlib.IteratedDeriv"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.PhaseExtension",
+      "path": "Expdb/ExponentialSums/PhaseExtension.lean",
+      "blob": "c0346a5cf3510b6f909851b5ae816eefa90de0c2",
+      "sha256": "0cead1e720a6dd4f1885894070a459861cd108c0f8c54047a58d6ae1bee9d594",
+      "local_imports": [
+        "Expdb.ExponentialSums.PhaseFunctions",
+        "Expdb.Mathlib.SmoothExtension",
+        "Expdb.Mathlib.IteratedDeriv"
+      ]
+    },
+    {
+      "module": "Expdb.Mathlib.InverseFunction",
+      "path": "Expdb/Mathlib/InverseFunction.lean",
+      "blob": "19ea8f707af192a793cfd1c6e0c732d0c93639d6",
+      "sha256": "8bc852594de9ebd84f5c1f776ac7a68e9e61060c30ab03fe89304d9b4f5ec46b",
+      "local_imports": []
+    },
+    {
+      "module": "Expdb.Mathlib.QuadraticNormalization",
+      "path": "Expdb/Mathlib/QuadraticNormalization.lean",
+      "blob": "6e4a7580cb974849982e716176a484615978344c",
+      "sha256": "0befa8c58aa3618dda69f2750dfaf32639d493f43fc283f015104eb538fd70a0",
+      "local_imports": [
+        "Expdb.Mathlib.InverseFunction"
+      ]
+    },
+    {
+      "module": "Expdb.Mathlib.StationaryPhase",
+      "path": "Expdb/Mathlib/StationaryPhase.lean",
+      "blob": "776ee68552a89f50209c899c7b3a66deab069a0d",
+      "sha256": "be6b22ce21e938744fe89dedb0d02f70723e8815ba8104dbc4326d2e943b0e5c",
+      "local_imports": [
+        "Expdb.Mathlib.QuadraticNormalization"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.DualPhase",
+      "path": "Expdb/ExponentialSums/DualPhase.lean",
+      "blob": "acf29443155e8ee49de37b0b229e737f83ae70ce",
+      "sha256": "6c5afc506ec0a70f7686259871b079be01866500091afdea3450e49df19a96e5",
+      "local_imports": [
+        "Expdb.Basic.DerivativeAsymptotics",
+        "Expdb.ExponentialSums.PhaseExtension",
+        "Expdb.ExponentialSums.PhaseFunctions",
+        "Expdb.Mathlib.StationaryPhase",
+        "Expdb.Mathlib.IteratedDeriv"
+      ]
+    },
+    {
+      "module": "Expdb.Mathlib.FourierCompletion",
+      "path": "Expdb/Mathlib/FourierCompletion.lean",
+      "blob": "18d9de6e921040bf89d93e26c688bef54233ea64",
+      "sha256": "de90612afc441ee7fd7884bfcdbabf0478c9e20b420eacb52371435f4bab4ca7",
+      "local_imports": []
+    },
+    {
+      "module": "Expdb.ExponentialSums.SmoothCompletion",
+      "path": "Expdb/ExponentialSums/SmoothCompletion.lean",
+      "blob": "8492e5af31a9f8eef6bfb25830ce8913e760f62f",
+      "sha256": "2956370c6fb8ecdbcbe0b60d462f5f6b29d585ee759216df7931ed0e9c539f9b",
+      "local_imports": [
+        "Expdb.ExponentialSums.FixedExponentialSum",
+        "Expdb.Mathlib.FourierCompletion"
+      ]
+    },
+    {
+      "module": "Expdb.Mathlib.Poisson",
+      "path": "Expdb/Mathlib/Poisson.lean",
+      "blob": "c779b3ef0f8257f20420532b6097431a64c2f41c",
+      "sha256": "a9b3c1987b81878ae0bf79c49d5781b3468aa05161b7ea61eb4b2d23a569d82e",
+      "local_imports": []
+    },
+    {
+      "module": "Expdb.Mathlib.NonstationaryPhase",
+      "path": "Expdb/Mathlib/NonstationaryPhase.lean",
+      "blob": "b73c2599f3f118a14a1c3b3e65d2d355ea52cc00",
+      "sha256": "160f8c9029a6df46a0970dd299fb4681d9f46c77a4f128b85d9f8a04a3388c66",
+      "local_imports": []
+    },
+    {
+      "module": "Expdb.ExponentialSums.ExponentialSumTransformation",
+      "path": "Expdb/ExponentialSums/ExponentialSumTransformation.lean",
+      "blob": "874c13f8a75e35980ebac6dc78103376e0ccac69",
+      "sha256": "1ebbfc65acbede58b2c09dd7d85a5bb71b6b2a2ad1b68ba973e77b416c4e0788",
+      "local_imports": [
+        "Expdb.Basic.AutomaticUniformity",
+        "Expdb.Basic.DerivativeAsymptotics",
+        "Expdb.ExponentialSums.DualPhase",
+        "Expdb.ExponentialSums.SmoothCompletion",
+        "Expdb.Mathlib.Poisson",
+        "Expdb.Mathlib.NonstationaryPhase",
+        "Expdb.Mathlib.QuadraticNormalization",
+        "Expdb.Mathlib.StationaryPhase"
+      ]
+    },
+    {
+      "module": "Expdb.Mathlib.PartialSummation",
+      "path": "Expdb/Mathlib/PartialSummation.lean",
+      "blob": "6b097304ab79b967a303817c84a268c25dd52da2",
+      "sha256": "259a976105111ac54502e14176063bf3621c8fdb4b2f084e73cadf722af6b928",
+      "local_imports": []
+    },
+    {
+      "module": "Expdb.ExponentialSums.BProcess",
+      "path": "Expdb/ExponentialSums/BProcess.lean",
+      "blob": "efc095945df2c4e3b447f71cf15e08cf26f0aa8d",
+      "sha256": "3d94278617f7f9bece66054a4eeeaefaf13d96dab61705e95bee5f112c9aed11",
+      "local_imports": [
+        "Expdb.ExponentialSums.DualPhase",
+        "Expdb.ExponentialSums.ExponentSumGrowth",
+        "Expdb.ExponentialSums.ExponentialSumTransformation",
+        "Expdb.ExponentialSums.FixedExponentialSum",
+        "Expdb.ExponentialSums.TrivialBounds",
+        "Expdb.Mathlib.PartialSummation"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.ExponentSumGrowthBounds",
+      "path": "Expdb/ExponentialSums/ExponentSumGrowthBounds.lean",
+      "blob": "f3923be1b0156a910661ca2811522643dec8ac7b",
+      "sha256": "f9190984c873faaa4b1c5029fa75fda9fb54e1800cdf1b7a1f9874086808556a",
+      "local_imports": [
+        "Expdb.ExponentialSums.UpperSemicontinuity",
+        "Expdb.ExponentialSums.AProcess",
+        "Expdb.ExponentialSums.BProcess",
+        "Expdb.Mathlib.FourierCompletion"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.ExponentPairs",
+      "path": "Expdb/ExponentialSums/ExponentPairs.lean",
+      "blob": "b428f6cf235cc2e98699a310b28f5ab3f9fd2e02",
+      "sha256": "6effc84c7919cee3ad708beaed7848dbd04a1a8709924021f37c4a80c305d0d1",
+      "local_imports": [
+        "Expdb.ExponentialSums.ExponentSumGrowthBounds"
+      ]
+    },
+    {
+      "module": "Expdb.ExponentialSums.ExponentPairsNonAsymptotic",
+      "path": "Expdb/ExponentialSums/ExponentPairsNonAsymptotic.lean",
+      "blob": "b035792311db1a4be5666e39af341612b17995d5",
+      "sha256": "87ec84356f66914b010b079f1e2955f8c69fe42675136905abfbb07fb736533c",
+      "local_imports": [
+        "Expdb.ExponentialSums.ExponentPairs"
+      ]
+    }
+  ],
+  "external_imports": [
+    "Mathlib.Analysis.Complex.Circle",
+    "Mathlib.Analysis.Normed.Field.Basic",
+    "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+    "Mathlib.Analysis.Asymptotics.Theta",
+    "Mathlib.Analysis.SpecificLimits.Basic",
+    "Mathlib.Order.Filter.Basic",
+    "Mathlib.Topology.MetricSpace.Sequences",
+    "Mathlib.Analysis.Asymptotics.Defs",
+    "Mathlib.Analysis.Asymptotics.Lemmas",
+    "Mathlib.Analysis.SpecialFunctions.Log.Base",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Analysis.Fourier.FourierTransformDeriv",
+    "Mathlib.Analysis.Real.Pi.Bounds",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Analysis.Calculus.ContDiff.Defs",
+    "Mathlib.NumberTheory.ZetaValues",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Module",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Order",
+    "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+    "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+    "Mathlib.Algebra.Order.Interval.Set.Group",
+    "Mathlib.Analysis.PSeries",
+    "Mathlib.MeasureTheory.Integral.IntervalAverage",
+    "Mathlib.Algebra.Order.Floor.Div",
+    "Mathlib.Analysis.Fourier.ZMod",
+    "Mathlib.Data.Nat.Cast.Order.Field",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Topology.Semicontinuity.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Algebra.Order.Chebyshev",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Topology.Sequences",
+    "Mathlib.Analysis.Calculus.ContDiff.Basic",
+    "Mathlib.Analysis.Calculus.MeanValue",
+    "Mathlib.Order.Filter.AtTopBot.Basic",
+    "Mathlib.Topology.Algebra.Order.Field",
+    "Mathlib.Analysis.Calculus.SmoothSeries",
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+    "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries",
+    "Mathlib.Analysis.Calculus.TangentCone.Real",
+    "Mathlib.Tactic.GCongr",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv",
+    "Mathlib.Order.Hom.Set",
+    "Mathlib.Topology.Order.IntermediateValue",
+    "Mathlib.Topology.Order.Monotone",
+    "Mathlib.Analysis.Calculus.TaylorIntegral",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.FunProp",
+    "Mathlib.Analysis.Calculus.Taylor",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
+    "Mathlib.Analysis.Fourier.PoissonSummation",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+    "Mathlib.MeasureTheory.Function.Jacobian",
+    "Mathlib.Analysis.Calculus.Deriv.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.Support",
+    "Mathlib.Data.Nat.Find",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.NumberTheory.Harmonic.Bounds",
+    "Mathlib.Algebra.Ring.GeomSum",
+    "Mathlib.Topology.Algebra.InfiniteSum.Module",
+    "Mathlib.Analysis.Fourier.AddCircle",
+    "Mathlib.Analysis.Calculus.Deriv.Inv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Algebra.BigOperators.Module",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Analysis.Convex.Combination"
+  ],
+  "excluded": [
+    "Expdb.ExponentialSums.ExponentSumGrowthLiterature"
+  ],
+  "source_reports": [
+    "first_pair",
+    "complementary_pair",
+    "log_phase",
+    "log_sum_of_pair",
+    "titchmarsh_log_sums"
+  ],
+  "adapter_sha256": "141c41647d2ca28b92c71a8a0ea04c92a854edd13066604d1a89dbf6fb86c09f"
+}

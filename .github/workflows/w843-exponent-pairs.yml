@@ -1,0 +1,99 @@
+name: W843 van der Corput source and logarithmic sums on both exact Lean kernels
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-exponent-pairs.yml'
+      - 'research/math-fleet/workers/w843/research/exponent-pairs/**'
+permissions:
+  contents: read
+jobs:
+  compile:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pin: provider
+            runner: ubuntu-24.04
+            project: provider
+            kernel: 8c9756b28d64dab099da31a4c09229a9e6a2ef35
+            mathlib: 81a5d257c8e410db227a6665ed08f64fea08e997
+            lock: 8c015775e7dadf32e26b7774d2e51dfd04fa01486eaf9f5e684a55e2e3c5ab59
+          - pin: target
+            runner: ubuntu-24.04-arm
+            project: formal
+            kernel: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+            mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+            lock: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    env:
+      WORKER: research/math-fleet/workers/w843/research/exponent-pairs
+      PROJECT: ${{ matrix.project }}
+      PIN_NAME: ${{ matrix.pin }}
+      KERNEL: ${{ matrix.kernel }}
+      MATHLIB: ${{ matrix.mathlib }}
+      LOCK_SHA: ${{ matrix.lock }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/exponent-pairs
+            research/lefttosolve/oeis-a353709/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: teorth/expdb
+          ref: b6152785cc500eb1cb893d6799883d1f5aaff41b
+          path: provider
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: matrix.pin == 'target'
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the exact kernel and all locked packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C provider rev-parse HEAD)" = b6152785cc500eb1cb893d6799883d1f5aaff41b
+          if test "$PIN_NAME" = target; then test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53; fi
+          installer=evidence/research/lefttosolve/oeis-a353709/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          printf '%s  %s\n' "$LOCK_SHA" "$PROJECT/lake-manifest.json" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$PROJECT"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/version.txt
+          grep -F "commit $KERNEL," ../results/version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../results/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile all 38 source modules and audit the two concrete logarithmic estimates
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          source_root="$PWD/provider"
+          evidence_root="$PWD/evidence/$WORKER"
+          output_root="$PWD/results"
+          cd "$PROJECT"
+          lake env python3 -I "$evidence_root/check.py" "$source_root" "$evidence_root" "$output_root" "$PIN_NAME"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-expdb-${{ matrix.pin }}-${{ github.sha }}
+          path: |
+            results/*.txt
+            results/*.tsv
+            results/*.json
+            results/*.log
+          if-no-files-found: error
+          retention-days: 30
