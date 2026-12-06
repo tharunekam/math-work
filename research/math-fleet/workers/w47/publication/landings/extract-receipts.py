@@ -2,15 +2,11 @@
 import hashlib
 import json
 from pathlib import Path
-import urllib.request
-import os
+import subprocess
 import zipfile
 from io import BytesIO
 aid=15984192641
-url=f"https://api.github.com/repos/tharunekam/math-work/actions/artifacts/{aid}/zip"
-headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"math-work-signed-ledger-reconciliation"}
-with urllib.request.urlopen(urllib.request.Request(url,headers=headers), timeout=40) as response:
-    archive=response.read()
+archive=subprocess.check_output(["gh","api",f"repos/tharunekam/math-work/actions/artifacts/{aid}/zip"])
 assert hashlib.sha256(archive).hexdigest()=="d14d02b3bd0de4b4d8194221cc428d59abdda9a03fe6d267cfad6cc72e4e4976"
 with zipfile.ZipFile(BytesIO(archive)) as zip_file:
     data=json.loads(zip_file.read("fleet-signed-live.json"))

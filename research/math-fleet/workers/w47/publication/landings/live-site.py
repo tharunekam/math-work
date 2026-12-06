@@ -67,7 +67,8 @@ def run():
     manifest=json.loads((live_root/ready_file).read_text(encoding='utf8'))
     ready_head=subprocess.check_output(['git','-C',str(live_root),'rev-parse','HEAD'],text=True).strip()
     ready_blob=subprocess.check_output(['git','-C',str(live_root),'rev-parse','HEAD:'+ready_file],text=True).strip()
-    five = list(json.loads(W116.read_text())['files'])
+    w116_packet = json.loads(W116.read_text())
+    five = list(w116_packet['files'])
     paths = [FOCUS,*five,*sorted(({x['path'] for x in manifest['files']} | prior_paths) - {FOCUS,*five})]
     assert len(set(paths)) == len(paths)
     output = {'ready_head':ready_head,'ready_blob':ready_blob,'ready_files':len(manifest['files']),'read_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'focus':FOCUS,'queries':[],'submissions':{}}
@@ -132,12 +133,17 @@ def run():
         row = next(r for r in output['submissions'][link['batch']]['receipts'] if r['seq']==seq)
         assert [row['path'],row['gitBlob'],row['sha256'],row['entryHash']]==[link['path'],link['blob'],link['sha256'],link['entryHash']]
     expected={x['path']:(x['blob'],x['sha256']) for x in manifest['files']}
+    expected.update({path:(r['blob'],r['sha256']) for path,r in w116_packet['files'].items()})
+    output['w116_clean_fork_head']=w116_packet['fork_head']
     output['exact_source_matches']={str(seq): expected.get(link['path'])==(link['blob'],link['sha256']) for seq,link in links.items()}
     output['complete']=True
     output['finished_at']=datetime.datetime.now(datetime.timezone.utc).isoformat()
     focus_rows=[r for record in output['submissions'].values() for r in record['receipts'] if r['path'] in [FOCUS,*five]]
     old_changes=[{'seq':r['seq'],'path':r['path'],'state':r['state'],'landed':r.get('landed')} for fid in old for r in output['submissions'][fid]['receipts'] if any(q['seq']==r['seq'] and (q['state'],q.get('landed'))!=(r['state'],r.get('landed')) for q in old[fid]['receipts'])]
     summary={'paths':len(paths),'batches':len(output['queries']),'old_envelopes':len(old),'new_envelopes':sorted(discovered-set(old)),'rows_changed':old_changes,'focus_rows':focus_rows}
+    for seq,link in sorted(links.items()):
+        row=next(r for r in output['submissions'][link['batch']]['receipts'] if r['seq']==seq)
+        print('VERIFIED_REGISTERED_ROW',json.dumps({'seq':seq,'path':link['path'],'batch':link['batch'],'sha256':link['sha256'],'state':row['state'],'landed':row.get('landed'),'matches_registered_bytes':output['exact_source_matches'][str(seq)]}),flush=True)
     output['summary']=summary
     checkpoint()
     print('LIVE_RECEIPT',json.dumps(summary),flush=True)
