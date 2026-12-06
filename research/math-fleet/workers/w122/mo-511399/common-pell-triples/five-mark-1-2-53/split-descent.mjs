@@ -1,0 +1,72 @@
+function squareRoot(n) {
+  if(n<0n)throw Error('negative square root');
+  if(n<2n)return n;
+  let a=1n<<BigInt(Math.ceil(n.toString(2).length/2));
+  for(;;){const b=(a+n/a)>>1n;if(b>=a)return a;a=b;}
+}
+function modPow(a,k,p) {
+  let y=1n; a=(a%p+p)%p;
+  for(;k;k>>=1n,a=a*a%p)if(k&1n)y=y*a%p;
+  return y;
+}
+function localClass(a,p) {
+  if(!a)throw Error('zero class');
+  let v=0;while(a%p===0n){a/=p;v^=1;}
+  if(p===2n){const k=Number((a%8n+8n)%8n);return v|([3,7].includes(k)?2:0)|([3,5].includes(k)?4:0);}
+  return v|(modPow(a,(p-1n)/2n,p)===1n?0:2);
+}
+function span(values) {const group=new Set([0]);for(const v of values)for(const y of [...group])group.add(v^y);return group;}
+function parity(a) {let v=0;while(a){v^=1;a&=a-1;}return v;}
+function reduceRows(rows) {
+  const pivots=new Map();
+  for(let x of rows){while(x){const i=31-Math.clz32(x);const y=pivots.get(i);if(!y){pivots.set(i,x);break;} x^=y;}}
+  return [...pivots.entries()].sort((a,b)=>b[0]-a[0]).map(a=>a[1]);
+}
+function coordinates(n,d,roots) {
+  const values=roots.map(e=>n-e*d*d);
+  const i=values.indexOf(0n);
+  if(i>=0)values[i]=values.filter(x=>x).reduce((a,b)=>a*b,1n);
+  return values;
+}
+function globalClass(n,d,roots,labels) {
+  function mask(z) {
+    let a=z<0n?-z:z, m=z<0n?1:0;
+    for(let i=1;i<labels.length;i++){let p=labels[i];while(a%p===0n){a/=p;m^=1<<i;}}
+    if(squareRoot(a)**2n!==a)throw Error('Unexpected global square factor '+a);
+    return m;
+  }
+  const [a,b]=coordinates(n,d,roots);
+  return mask(a)|(mask(b)<<labels.length);
+}
+function selmer(cfg) {
+  const roots=[0n,BigInt(cfg.p),BigInt(cfg.q)],primes=cfg.primes.map(BigInt),labels=[-1n,...primes];
+  const n=labels.length, rows=[1], local=[];
+  if(2*n>30)throw Error('Bit mask too wide');
+  for(const p of primes) {
+    const bits=p===2n?3:2,size=p===2n?8:4;
+    let image=new Set([0]);const witnesses=[];
+    function tryAbscissa(a,d) {
+      const xs=coordinates(a,d,roots).map(x=>localClass(x,p));
+      if((xs[0]^xs[1]^xs[2])!==0)return;
+      const pair=xs[0]|(xs[1]<<bits);
+      if(!image.has(pair)){image=span([...image,pair]);witnesses.push([String(a),String(d),pair]);}
+    }
+    for(const r of roots)tryAbscissa(r,1n);
+    for(let h=0,pk=1n;h<=24&&image.size<size;h++,pk*=p)
+      for(let j=1;j<=64&&image.size<size;j++)
+        for(const r of roots){tryAbscissa(r+pk*BigInt(j),1n);tryAbscissa(r-pk*BigInt(j),1n);}
+    if(p===2n&&image.size<size)for(let a=-127;a<=127;a+=2)tryAbscissa(BigInt(a),2n);
+    if(image.size!==size)throw Error('Unresolved local image at '+p);
+    const labelsLocal=labels.map(x=>localClass(x,p));
+    const columns=[...labelsLocal,...labelsLocal.map(x=>x<<bits)];
+    for(let dual=1;dual<1<<(2*bits);dual++) {
+      if([...image].some(y=>parity(dual&y)))continue;
+      const row=columns.reduce((sum,c,j)=>sum|(parity(c&dual)<<j),0);
+      if(row)rows.push(row);
+    }
+    local.push({p:String(p),witnesses,image:[...image].sort((a,b)=>a-b)});
+  }
+  const independent=reduceRows(rows);
+  return {rankBound:2*n-independent.length-2,local,independent};
+}
+export {selmer,globalClass,span};
