@@ -56,14 +56,16 @@ theorem rounded_preimage {ι : Type} (c : ι → E) (Q : E → ι) (R : C(E,E))
     (Finsupp.mapDomain_support (f := fun t : Simplex j E => R.comp ((transform c Q).obj t))
       (s := a) hs)
 
-theorem represent {ι : Type} [Fintype ι] (c : ι → E) (Q : E → ι) (R : C(E,E))
+/-- The explicit vertex-rounded chain comes with a filling in X. Tracking
+the rounded chain identifies the actual words surviving cancellation. -/
+theorem rounded_filling {ι : Type} (c : ι → E) (Q : E → ι) (R : C(E,E))
     (fixed : ∀ x ∈ X, R x = x) {δ : ℝ}
     (near : ∀ x ∈ X, dist (c (Q x)) x < δ / 2)
     (tube : ∀ x ∈ X, ∀ y : E, dist y x < δ → ∀ t ∈ Set.Icc (0:ℝ) 1, R (blend t x y) ∈ X)
     (a : Chain j E) (hx : ChainIn X a) (hz : IsCycle a)
     (small : ∀ s ∈ a.support, ∀ x y, dist (s x) (s y) < δ / 2) :
-    ∃ (z : Chain j E) (hXz : ChainIn X z) (hcz : IsCycle z),
-      z.support ⊆ templates j c R ∧ supportedClass j X z hXz hcz = supportedClass j X a hx hz := by
+    ChainIn X (rounded c Q R j a) ∧ IsCycle (rounded c Q R j a) ∧
+      ∃ b : Chain (j+1) E, ChainIn X b ∧ boundary j b = a - rounded c Q R j a := by
   classical
   let A := transform c Q
   let H := homotopy A R R.continuous
@@ -94,7 +96,18 @@ theorem represent {ι : Type} [Fintype ι] (c : ι → E) (Q : E → ι) (R : C(
     exact stays_in R R.continuous tube s (A.obj s) (hx s (Finsupp.mem_support_iff.mp hs))
       (approximates s hs) (spatial i) (temporal i)
   have cy := cycle_of_boundary_sub hz _ boundary_eq
-  refine ⟨z, inside, cy, ?_, (class_eq_of_boundary hx inside hz cy _ in_prism boundary_eq).symm⟩
+  exact ⟨inside, cy, prism H j a, in_prism, boundary_eq⟩
+
+theorem represent {ι : Type} [Fintype ι] (c : ι → E) (Q : E → ι) (R : C(E,E))
+    (fixed : ∀ x ∈ X, R x = x) {δ : ℝ}
+    (near : ∀ x ∈ X, dist (c (Q x)) x < δ / 2)
+    (tube : ∀ x ∈ X, ∀ y : E, dist y x < δ → ∀ t ∈ Set.Icc (0:ℝ) 1, R (blend t x y) ∈ X)
+    (a : Chain j E) (hx : ChainIn X a) (hz : IsCycle a)
+    (small : ∀ s ∈ a.support, ∀ x y, dist (s x) (s y) < δ / 2) :
+    ∃ (z : Chain j E) (hXz : ChainIn X z) (hcz : IsCycle z),
+      z.support ⊆ templates j c R ∧ supportedClass j X z hXz hcz = supportedClass j X a hx hz := by
+  obtain ⟨inside, cycle, b, in_b, boundary_b⟩ := rounded_filling c Q R fixed near tube a hx hz small
+  refine ⟨rounded c Q R j a, inside, cycle, ?_, (class_eq_of_boundary hx inside hz cycle b in_b boundary_b).symm⟩
   intro t ht
   obtain ⟨s, _, rfl⟩ := rounded_preimage c Q R a t ht
   exact mem_templates c Q R s
