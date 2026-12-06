@@ -709,3 +709,7 @@ At input density p, the limiting law of a marked directional density on growing 
 ## 2026-12-06 12:43 UTC — adaptive edge prediction at extremal density
 
 On every square-free density-extremizing sequence, any adaptive predictor making a sublinear expected number of ordinary vertex-bit queries receives vanishing mutual information about the marked edge. At limiting density p the precise largest attainable success probability is 1−p(1−p*)/p*, and the full attainable posterior law is characterized. The [finite inequality and proof](rooted_row_density_laws.md) are checked on 104,796 adaptive experiments.
+
+## 2026-12-06 12:54 UTC — actual parallel-row budget and query criterion
+
+The [complete checker receipt](receipts/47634991741.json) verifies WeightedParallelRows on the actual cube together with EmptySquareRungs and NoTwoDegree (12 declarations). ParallelRowVariance returned one distributivity goal and three linter diagnostics. The four direct sites are repaired. MarkedRestrictionBudget now states the finite subset tail, weighted bounded-test and second-moment inequalities, and the subface density increment in Lean. Its kernel check remains pending. The [query result](rooted_row_density_laws.md) also applies to quantum bit queries with an explicit linear worst-case lower bound at high accuracy. The official original-planner heartbeat extends generation six through 14:18:52 UTC.

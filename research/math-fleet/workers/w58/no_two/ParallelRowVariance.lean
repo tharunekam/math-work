@@ -85,7 +85,7 @@ theorem total_missing {n : ℕ} (H : SimpleGraph (Cube n)) (T : Finset (Fin n))
       intro j hj
       have hne : i ≠ j := (Finset.mem_erase.mp hj).1.symm
       simp [miss_as_complement H _ hne, Finset.sum_sub_distrib, mass_flip, volume]
-    _ = _ := by simp [erase_card T hi, nsmul_eq_mul]
+    _ = _ := by simp [erase_card T hi, nsmul_eq_mul, mul_sub]
 
 /-- The signed excess of one direction is a lower bound for its mean parallel mass. -/
 theorem row_surplus_le {n : ℕ} (H : SimpleGraph (Cube n)) (T : Finset (Fin n))
@@ -95,7 +95,7 @@ theorem row_surplus_le {n : ℕ} (H : SimpleGraph (Cube n)) (T : Finset (Fin n))
   have hlow (x : Cube n) :
       (NoTwoDegree.edge H x i : ℝ) - missing H x T i / partnerCount T ≤ aligned H x T i := by
     by_cases h : NoTwoDegree.edge H x i = 0
-    · simp only [aligned, h, if_pos (rfl : (0 : ℕ) = 0), Nat.cast_zero, zero_sub]
+    · simp only [aligned, h, Nat.cast_zero, zero_sub]
       exact neg_nonpos.mpr (div_nonneg (missing_bounds H x T hi).1 hk.le)
     · have hb := edge_le_one H x i
       have he : NoTwoDegree.edge H x i = 1 := by omega
@@ -133,7 +133,7 @@ private theorem local_cost {n : ℕ} (H : SimpleGraph (Cube n)) (x : Cube n)
   have hid : partnerCount T * rowVariance H x T i =
       (1 - missing H x T i / partnerCount T) * missing H x T i := by
     unfold rowVariance
-    field_simp [hk.ne'] <;> ring
+    field_simp [hk.ne']
   rw [hid]
   unfold aligned
   split
@@ -182,7 +182,7 @@ theorem resampling_variance {n : ℕ} (H : SimpleGraph (Cube n)) (x : Cube n)
     ∑ j ∈ S, ∑ l ∈ S, flipDifference H x i j l
   rw [hh, hm, hc]
   unfold rowVariance
-  field_simp [hk.ne'] <;> ring
+  field_simp [hk.ne']
 
 /-- The unnormalized signed excess forces positive parallel-row variance, with an
 explicit full-square correction for an arbitrary graph. Taking a square-free graph
