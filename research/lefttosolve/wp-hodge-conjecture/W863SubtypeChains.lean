@@ -66,7 +66,8 @@ theorem range_includeChains (k : ℕ) (X : Set E) :
       Finsupp.supported ℚ ℚ {s : Simplex k E | ∀ t, s t ∈ X} := by
   ext c
   change c ∈ Set.range (Finsupp.mapDomain (includeSimplex k X)) ↔ _
-  rw [Finsupp.mem_range_mapDomain_iff (includeSimplex_injective k X), range_includeSimplex]
+  rw [Finsupp.mem_range_mapDomain_iff (includeSimplex k X) (includeSimplex_injective k X) c,
+    range_includeSimplex]
   exact (Finsupp.mem_supported' ℚ c).symm
 
 /-- Every supported ambient chain has a unique preimage on the subspace. -/
