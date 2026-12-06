@@ -4674,24 +4674,28 @@ theorem listForm_eq_symmetricJet (F : Space d → Cubic d) (p : Space d) (dirs :
 
 set_option maxHeartbeats 1600000 in
 theorem native_catalog_node_eq
-    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
-    (evaluate : ∀ c u v, L c u v = K c u v)
-    (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
-    (fun (ds : List (Space d)) (u v : Space d) ↦ K (listForm (fieldDerivatives F p) ds) u v) =
-      (fun ds u v ↦ MidpointCatalogJets.symmetricJet (L ∘ F) p ds u v) := by
+    {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (readV : V → E → E → E) (readW : W → E → E → E)
+    (L : V →L[ℝ] W)
+    (evaluate : ∀ (c : V) (u v : E), readW (L c) u v = readV c u v)
+    (F : E → V) (p : E) (smooth : ContDiffAt ℝ ∞ F p)
+    (native : List E → V)
+    (native_eq : ∀ ds : List E, native ds = MidpointCatalogJets.symmetricJet F p ds) :
+    (fun (ds : List E) (u v : E) ↦ readV (native ds) u v) =
+      (fun (ds : List E) (u v : E) ↦
+        readW (MidpointCatalogJets.symmetricJet (L ∘ F) p ds) u v) := by
   funext ds u v
-  let J := MidpointCatalogJets.symmetricJet F p ds
-  have hm :
-      MidpointCatalogJets.symmetricJet (L ∘ F) p ds = L J :=
-    @MidpointCatalogJets.symmetricJet_map (Space d) (Cubic d)
-      (OMA.S_arxiv_2609_07551.ConnectionTensor d) _ _
-      (cubicNormedAddCommGroup d) (cubicNormedSpace d) _ _ L F p smooth ds
   calc
-    K (listForm (fieldDerivatives F p) ds) u v = K J u v :=
-      congrArg (fun c : Cubic d ↦ K c u v) (listForm_eq_symmetricJet F p ds)
-    _ = L J u v := (evaluate J u v).symm
-    _ = MidpointCatalogJets.symmetricJet (L ∘ F) p ds u v :=
-      congrArg (fun c : OMA.S_arxiv_2609_07551.ConnectionTensor d ↦ c u v) hm.symm
+    readV (native ds) u v =
+        readV (MidpointCatalogJets.symmetricJet F p ds) u v :=
+      congrArg (fun c : V ↦ readV c u v) (native_eq ds)
+    _ = readW (L (MidpointCatalogJets.symmetricJet F p ds)) u v :=
+      (evaluate (MidpointCatalogJets.symmetricJet F p ds) u v).symm
+    _ = readW (MidpointCatalogJets.symmetricJet (L ∘ F) p ds) u v :=
+      congrArg (fun c : W ↦ readW c u v)
+        (MidpointCatalogJets.symmetricJet_map L smooth ds).symm
 
 set_option maxHeartbeats 1600000 in
 theorem sixth_value_as_catalog_tensor
@@ -4703,7 +4707,12 @@ theorem sixth_value_as_catalog_tensor
         MidpointCatalogJets.sixthTensor (L ∘ F) p h :=
   (sixth_value_as_tensor_table (fieldDerivatives F p) h).trans
     (congrArg (fun node : List (Space d) → Space d → Space d → Space d ↦
-      MidpointCatalogJets.sixthValue node h) (native_catalog_node_eq L evaluate F p smooth))
+      MidpointCatalogJets.sixthValue node h) (native_catalog_node_eq
+        (fun (c : Cubic d) (u v : Space d) ↦ K c u v)
+        (fun (c : OMA.S_arxiv_2609_07551.ConnectionTensor d) (u v : Space d) ↦ c u v)
+        L evaluate F p smooth
+        (fun ds : List (Space d) ↦ listForm (fieldDerivatives F p) ds)
+        (listForm_eq_symmetricJet F p)))
 
 end EuclideanMidpointRigidity.Jet
 end
@@ -4768,9 +4777,12 @@ theorem registered_midpoint_has_raw_jets : OMA.R_arxiv_2609_07551_R1_H1_R1.H1 :=
     simp only [quarticTensor, coeff p hp, ← agree p hp]
     exact jets.quartic hp h
   · intro p hp h
-    exact (sixthTensor_congr (germ p hp) h).symm.trans
-      ((EuclideanMidpointRigidity.Jet.sixth_value_as_catalog_tensor L (fun _ _ _ ↦ rfl)
-        F p h (smoothF.contDiffAt (hΩ.mem_nhds hp))).symm.trans (jets.sixth hp h))
+    have comparison := EuclideanMidpointRigidity.Jet.sixth_value_as_catalog_tensor L
+      (fun (c : Cubic d) (u v : Space d) ↦ rfl)
+      F p h (smoothF.contDiffAt (hΩ.mem_nhds hp))
+    have catalogSixth : sixthTensor B p h = 0 :=
+      (sixthTensor_congr (germ p hp) h).symm.trans (comparison.symm.trans (jets.sixth hp h))
+    simpa only [sixthTensor, sixthValue, symmetricJet] using catalogSixth
 end MidpointCatalogJets
 end
 
