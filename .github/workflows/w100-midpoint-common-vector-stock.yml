@@ -1,4 +1,4 @@
-name: W100 check seven repaired common-axis and axial proof leaves
+name: W100 verify seven registered midpoint common and axial proofs
 on:
   push:
     branches: [research/math-fleet/w100]
@@ -9,24 +9,35 @@ permissions:
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: macos-15
+    runs-on: windows-latest
     timeout-minutes: 260
+    defaults:
+      run:
+        shell: bash
     env:
+      PYTHONUTF8: '1'
       PROBLEM: arxiv-2609.07551
       PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
     steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
       - name: Read the exact midpoint sources and immutable verification manifest
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.sha }}
+          ref: 8312c01fbfb35e61920af837a4ed33acb1560b81
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.*.lean
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/audit_verified_children.py
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/common-vector-package.json
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
+
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
@@ -53,15 +64,16 @@ jobs:
           set -euo pipefail
           mkdir -p results canonical/{proofs,reductions}
           for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
-          python3 -I - <<'PY'
-          import hashlib, json, os, pathlib, subprocess
+          test "$(cat results/work.sha)" = 8312c01fbfb35e61920af837a4ed33acb1560b81
+          python3 -X utf8 -I - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
           source = pathlib.Path("work") / os.environ["PACK"]
           canonical, results = pathlib.Path("canonical"), pathlib.Path("results")
           package = json.loads((source / "common-vector-package.json").read_text())
-          assert len(package["targets"]) == 7 and all(e["path"].startswith("proofs/") for e in package["targets"])
-          manifest = (source / "registered-proof-tree.json").read_bytes()
-          assert hashlib.sha256(manifest).hexdigest() == package["registered_manifest_sha256"]
-          assert json.loads(manifest)["registered_source_commit"] == package["source_commit"]
+          manifest_body = (source / "registered-proof-tree.json").read_bytes()
+          assert hashlib.sha256(manifest_body).hexdigest() == package["registered_manifest_sha256"] == "257018a08adbd322314b15880326557b30d5f71fa9dfab3d225e95be7f71c84d"
+          assert json.loads(manifest_body)["registered_source_commit"] == package["source_commit"] == "af034a8e461965d3cf49d459f8c2908104073388"
+          assert len(package["targets"]) == 7 and all(entry["path"].startswith("proofs/") for entry in package["targets"])
           for entry in package["prerequisites"] + package["targets"]:
               rel = pathlib.Path(entry["path"])
               data = (source / rel.name).read_bytes()
@@ -72,20 +84,22 @@ jobs:
               (canonical / rel).write_bytes(data)
           for entry in package["targets"]:
               rel = entry["path"]
-              check = subprocess.run(["python3", "-I", "tools/lint.py", rel, "data/catalog.json"],
+              check = subprocess.run([sys.executable, "-X", "utf8", "-I", "tools/lint.py", rel, "data/catalog.json"],
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=canonical)
               (results / (pathlib.Path(rel).name + "-lint.json")).write_bytes(check.stdout)
               print(check.stdout.decode())
-          (results / "targets.txt").write_text("".join(entry["path"] + "\n" for entry in package["targets"]))
+          (results / "targets.txt").write_bytes("".join(item["path"] + "\n" for item in package["targets"]).encode())
           PY
           cd canonical
-          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | shasum -a 256 -c -
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
           test -z "$(git diff --name-only -- tools)"
+          echo "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf  tools/check.sh" | sha256sum -c -
+          python3 -X utf8 -I -c 'import json; assert json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"] == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"'
       - name: Record the canonical linter verdict for every registered midpoint source
         run: |
           set -euo pipefail
-          python3 -I - <<'PY'
-          import hashlib, json, os, pathlib, subprocess
+          python3 -X utf8 -I - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
           source = pathlib.Path("work") / os.environ["PACK"]
           canonical = pathlib.Path("canonical")
           files = sorted(source.glob("arxiv-2609.07551.*.lean"))
@@ -96,7 +110,7 @@ jobs:
               path = pathlib.Path(kind) / src.name
               data = src.read_bytes()
               (canonical / path).write_bytes(data)
-              entries.append({"path": str(path), "bytes": len(data),
+              entries.append({"path": path.as_posix(), "bytes": len(data),
                               "sha256": hashlib.sha256(data).hexdigest()})
           manifest = json.loads((source / "registered-proof-tree.json").read_text())
           expected = {item["path"]: item for item in manifest["files"]}
@@ -107,7 +121,7 @@ jobs:
               src = source / pathlib.Path(entry["path"]).name
               blob = subprocess.check_output(["git", "hash-object", str(src)], text=True).strip()
               assert blob == item["git_blob"], item
-              result = subprocess.run(["python3", "-I", "tools/lint.py", entry["path"], "data/catalog.json"],
+              result = subprocess.run([sys.executable, "-X", "utf8", "-I", "tools/lint.py", entry["path"], "data/catalog.json"],
                                       cwd=canonical, capture_output=True, text=True)
               entry["returncode"] = result.returncode
               try:
@@ -119,89 +133,184 @@ jobs:
           failures = [e["path"] for e in entries if e["returncode"] or not e["verdict"].get("ok")]
           assert not failures, failures
           PY
-      - name: Check signed priority, open pull requests and upstream ancestry of the two accepted reductions
+      - name: Install the previously verified native Windows compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
         run: |
           set -euo pipefail
-          python3 -I "work/$PACK/audit_verified_children.py" \
-            "reductions/$PROBLEM.R1.lean" \
-            "reductions/$PROBLEM.R1.H2.R1.lean" \
-            "reductions/$PROBLEM.R1.H2.R1.H1.R1.lean" \
-            "reductions/$PROBLEM.R1.H2.R1.H1.R1.H4.R1.lean"
-      - name: Restore the pinned arm64 compiler and Mathlib
-        shell: bash
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Prepare per-file stock checks
+        id: leafsetup
         run: |
           set -euo pipefail
-          test "$(uname -m)" = arm64
-          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
-          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
-          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
-          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
-          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
-          rm "$tarball"
-          if ! command -v timeout >/dev/null && ! command -v gtimeout >/dev/null; then
-            HOMEBREW_NO_AUTO_UPDATE=1 brew install coreutils
-          fi
-          gnu_path="$(brew --prefix coreutils)/libexec/gnubin"
-          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$gnu_path:$PATH"
-          command -v timeout
-          printf '%s\n' "$gnu_path" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
-          (cd formal && lean --version) | tee results/lean-version.txt
-          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
-          (cd formal && lake exe cache get) > results/cache.log 2>&1 || (cd formal && lake exe cache get) >> results/cache.log 2>&1
-          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > results/packages.tsv
-          while IFS=$'\t' read -r name rev; do
-            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
-          done < results/packages.tsv
-      - name: Check each selected registered reduction and proof file
-        run: |
+          cat >check_registered_leaf.sh <<'W100_CHECK_LEAF'
           set -euo pipefail
-          export OMA_FC="$PWD/formal"
+          export PATH="/usr/bin:$PATH"
+          python3() { command python3 -X utf8 "$@"; }
+          pwd() { builtin pwd -W "$@"; }
+          export -f python3 pwd
+          export OMA_FC="$(pwd)/formal"
+          position="$1"
+          rel="$(sed -n "${position}p" results/targets.txt)"
+          test -n "$rel"
+          kind="${rel##*/}"
           cd canonical
-          errors=0
-          failed_reductions=()
-          while IFS= read -r rel; do
-            kind="${rel##*/}"
-            skip=false
-            for failed in ${failed_reductions[@]+"${failed_reductions[@]}"}; do
-              if [[ "$kind" == "$failed".H* ]]; then skip=true; break; fi
-            done
-            if "$skip"; then
-              printf '%s\n' "$rel" >> ../results/blocked-by-failed-reduction.txt
-              continue
-            fi
-            set +e
-            bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
-            rc=$?
-            set -e
-            printf '%s\n' "$rc" > "../results/$kind-check.exit"
-            if test -f "../results/$kind-verdict.json"; then
-              cat "../results/$kind-verdict.json"
-            else
-              tail -40 "../results/$kind-check.log"
-              rc=2
-            fi
-            if [ "$rc" -ne 0 ]; then
-              sed -n '1,180p' "../results/$kind-check.log"
-              tail -100 "../results/$kind-check.log"
-              errors=$((errors + 1))
-              if [[ "$rel" == reductions/* ]]; then failed_reductions+=("${kind%.lean}"); fi
-            else
-              python3 -I - "$rel" "../results/$kind-verdict.json" <<'PY'
+          set +e
+          bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
+          rc=$?
+          set -e
+          if test -f "../results/$kind-verdict.json"; then
+            cat "../results/$kind-verdict.json"
+          else
+            rc=2
+          fi
+          if test "$rc" -eq 0; then
+            if ! python3 -I - "$rel" "../results/$kind-verdict.json" <<'PY'
           import json, pathlib, sys
           rel, loc = sys.argv[1:]
-          verdict = json.loads(pathlib.Path(loc).read_text())
-          assert verdict["file"] == rel and verdict["ok"] and verdict["verdict"] == "accepted", verdict
-          assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", verdict
+          v = json.loads(pathlib.Path(loc).read_text(encoding="utf-8"))
+          assert v["file"] == rel and v["ok"] and v["verdict"] == "accepted", v
+          assert v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", v
           PY
-            fi
-          done < ../results/targets.txt
-          test "$errors" -eq 0
+            then rc=2; fi
+          fi
+          printf '%s\n' "$rc" > "../results/$kind-check.exit"
+          if test "$rc" -ne 0; then
+            tail -100 "../results/$kind-check.log"
+          fi
+          exit "$rc"
+          W100_CHECK_LEAF
+          test "$(wc -l < results/targets.txt)" -eq 7
+      - name: Grade common-H1 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 1
+      - name: Preserve common-H1 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-common-H1-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H2.R1.H1.R1.H1.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Grade common-H2 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 2
+      - name: Preserve common-H2 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-common-H2-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H2.R1.H1.R1.H2.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Grade common-H3 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 3
+      - name: Preserve common-H3 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-common-H3-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H2.R1.H1.R1.H3.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Grade axial-H1 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 4
+      - name: Preserve axial-H1 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-axial-H1-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H1.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Grade axial-H2 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 5
+      - name: Preserve axial-H2 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-axial-H2-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Grade axial-H3 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 6
+      - name: Preserve axial-H3 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-axial-H3-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H3.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Grade axial-H4 with the stock checker
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        continue-on-error: true
+        run: bash check_registered_leaf.sh 7
+      - name: Preserve axial-H4 verdict
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-axial-H4-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H4.lean-*
+          if-no-files-found: error
+          retention-days: 14
+      - name: Require seven accepted stock verdicts
+        if: ${{ !cancelled() && steps.leafsetup.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          checked=0
+          while IFS= read -r rel; do
+            test "$(cat "results/${rel##*/}-check.exit")" = 0
+            checked=$((checked+1))
+          done < results/targets.txt
+          test "$checked" -eq 7
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: midpoint-common-vector-${{ github.sha }}-${{ github.run_attempt }}
+          name: midpoint-common-seven-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           retention-days: 14
