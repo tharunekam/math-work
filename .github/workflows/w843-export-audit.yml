@@ -1,0 +1,92 @@
+name: W843 original declaration inventory and independent compact proof comparison
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-export-audit.yml'
+      - 'research/math-fleet/workers/w843/prime-windows/export-audit/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-4331:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/prime-windows/export-audit
+      - name: Exercise positive and negative declaration fixtures
+        run: python3 -I research/math-fleet/workers/w843/prime-windows/export-audit/original.py --self-test
+      - name: Verify the original compressed artifact and inspect every declaration envelope
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/receipts"
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --fail --location --retry 2 --output original.zst https://math.mit.edu/~drew/grh/solution.ndjson.zst
+          test "$(stat -c %s original.zst)" = 7699933588
+          echo '61a8938ad5f5e57397c1c0e3b954916af546d9004ade01c3555744a681b05381  original.zst' | sha256sum --check
+          zstd -dc --long=30 original.zst |
+            /usr/bin/time -v -o "$GITHUB_WORKSPACE/receipts/original.resources" python3 -I "$GITHUB_WORKSPACE/research/math-fleet/workers/w843/prime-windows/export-audit/original.py" |
+            tee "$GITHUB_WORKSPACE/receipts/original.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-original-declaration-inventory-${{ github.sha }}
+          path: receipts/
+          retention-days: 30
+
+  compact-4350:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover/con-ron
+          ref: 3f22699b8fd370f97fa9a784f7df7c5decf8e100
+          persist-credentials: false
+          path: checker
+      - name: Build the immutable independent checker and record binary provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          test "$(git -C checker rev-parse HEAD)" = '3f22699b8fd370f97fa9a784f7df7c5decf8e100'
+          cd checker
+          cargo build --release --locked -p con-ron
+          { git rev-parse HEAD; rustc -Vv; cargo --version; sha256sum target/release/con-ron; } | tee ../receipts/checker.txt
+      - name: Verify the two separately published artifacts and check the full compact proof against its challenge
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          for file in challenge compact-solution; do
+            curl --proto '=https' --fail --location --retry 2 --output "$file.ndjson.zst" "https://math.mit.edu/~drew/shortgrh/$file.ndjson.zst"
+          done
+          sha256sum --check <<'SUMS' | tee "$GITHUB_WORKSPACE/receipts/compressed.txt"
+          ddc9f046c1f4f60954fad7e903075016488385fdccd3f571495a6250b7a15a05  challenge.ndjson.zst
+          d558294b0c2c659b76118cc8af8aa24c42464a22e1c0180440fa46997a4518c3  compact-solution.ndjson.zst
+          SUMS
+          zstd -d --long=30 challenge.ndjson.zst compact-solution.ndjson.zst
+          sha256sum --check <<'SUMS' | tee "$GITHUB_WORKSPACE/receipts/unpacked.txt"
+          20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  challenge.ndjson
+          ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b  compact-solution.ndjson
+          SUMS
+          test "$(stat -c %s challenge.ndjson)" = 354827875
+          test "$(stat -c %s compact-solution.ndjson)" = 5172274528
+          binary="$GITHUB_WORKSPACE/checker/target/release/con-ron"
+          receipts="$GITHUB_WORKSPACE/receipts"
+          /usr/bin/time -v -o "$receipts/compact.resources" "$binary" --jobs=2 --compare challenge.ndjson compact-solution.ndjson 2>&1 | tee "$receipts/compact.log"
+          grep -F -- '(204583 declarations accepted) (--verified)' "$receipts/compact.log"
+          for name in riemannHypothesis riemannZeta_eq_zero_re LFunction_ne_zero_of_half_lt_re LFunction_eq_zero_re LFunction_eq_zero_re_of_isPrimitive; do
+            grep -Fx "con-ron: theorem $name justified by the solution" "$receipts/compact.log"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-compact-comparison-${{ github.sha }}
+          path: receipts/
+          retention-days: 30
