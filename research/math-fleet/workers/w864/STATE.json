@@ -9,7 +9,7 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T15:54:46.377Z",
+  "updated_at": "2026-12-06T15:59:15.882Z",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
   "next_action": "Extend inverse divisor certificates and test structured constructions outside the excluded range.",
@@ -298,6 +298,11 @@
     "external_inputs": [
       "Published base-three Wieferich enumeration",
       "Published Pépin residues F5 through F30"
-    ]
+    ],
+    "reduced_test": {
+      "proof": "research/perfect-power-orders/third-exponent.md",
+      "test": "For even M≥2 the reduced test 3^(2^floor(M/3)) ≡ 1 mod 2^M+1 is equivalent to composite base-three pseudoprimality.",
+      "prior_work": "Paolo Starni, arXiv:2604.25973v2, for the Pépin criterion."
+    }
   }
 }

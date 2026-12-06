@@ -1,0 +1,13 @@
+# A reduced base-three Fermat pseudoprimality exponent for 2^M+1
+
+For any composite N=2^M+1, M>=2, every proper divisor d>1 satisfies 3*v2(d-1)<=M. The same inequality applies to all its prime factors p. Indeed d<N gives w=v2(d-1)<M, so both factors d and N/d are 1 mod 2^w. Write them as 1+2^w A and 1+2^w B with positive integers A,B. Comparing their product with 2^M+1 shows 2w<M. On expanding, this implies 2^w divides A+B. Hence A+B>=2^w, and AB>=(A+B)-1>=2^w-1. Consequently
+2^M = 2^(2w)*AB + 2^w*(A+B) >= 2^(3w).
+The coefficient 3 is sharp, including for prime factors: take M=3w when 2^w+1 is any Fermat prime and use 2^(3w)+1=(2^w+1)(2^(2w)-2^w+1). For arbitrary proper d the same factorization gives equality at every positive w, independently of primality.
+
+If 3^(N-1)=1 mod N (or the same holds for any base coprime to N), the order modulo each p^a exactly dividing N is a power of 2, hence the same as the order modulo p because the reduction kernel is a p-group with p odd. This order divides 2^v2(p-1). Thus for composite N, a^(N-1)=1 mod N if and only if a^(2^floor(M/3))=1 mod N. The converse uses divisibility of the exponents.
+
+For even M>=2 and base a=3 the single small exponent tests both conditions: 3^(2^floor(M/3))=1 mod (2^M+1) if and only if 2^M+1 is composite and is a base-three Fermat pseudoprime. If N is prime, N=5 mod12, so 3 is a quadratic nonresidue and its order is the full pure power 2^M. In particular a single test on k=2^r can use floor(4r/3) squarings instead of 4r.
+
+Relevant prior result: Paolo Starni, A Pepin-Type Characterization for Fermat Pseudoprimes, arXiv:2604.25973v2 (July 2026), https://arxiv.org/pdf/2604.25973 . For composite Fermat numbers Starni proves the usual base-three pseudoprimality is equivalent to Pepin residue +1 and proves the quarter-exponent condition for arbitrary bases. This is prior art for the Fermat-number implication used in our earlier f6df7f8d552ec86fff5d36dc34f8da89884807b5 and 2921d7377971449e45ca8fedae2578c72d1271e8. The present elementary factor bound applies to arbitrary even M, reduces the number of squarings to its integer third, and derives the explicit sharp factor inequality. The registered original problem also includes all non-power-of-two k.
+
+Independent exhaustive small calibration factors all N=2^M+1 for M=2,...,50, checks every prime bound and compares the two exponent tests at 100 small bases for every composite. Script 46f0f213de150293a462c2f3a5ddef09cdcc7366; exact stdout {"allExponents":49,"compositeBaseComparisons":4500,"equality":[[3,"3"],[6,"5"],[6,"13"],[12,"17"],[12,"241"],[24,"257"],[48,"65537"]]}.
