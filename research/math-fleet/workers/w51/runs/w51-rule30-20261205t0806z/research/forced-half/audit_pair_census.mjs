@@ -42,4 +42,26 @@ for(const [K,P] of [[128,16],[256,24],[512,32],[1024,55],[1024,64],[2048,100]]){
   bounds.push({K,P,unionUpperNumerator:exceptions.toString(),denominator:total.toString(),exceptionsPerMillionCeiling:Number((1000000n*exceptions+total-1n)/total)});
 }
 assert.equal(bounds[2].exceptionsPerMillionCeiling,1424);
-console.log(JSON.stringify({exactTables,actualPairs,legalPairs,independentCodes,unionSamples,bounds},null,2));
+let generalBounds=0,dyadicWindows=0;
+for(let K=0;K<=185;K++){
+  let total=0n;
+  for(let P=1;P<=48;P++){
+    total+=budget(P,K);
+    const m=Math.floor(K/P),B=1n<<BigInt(m);
+    if(BigInt(P)<=B){
+      assert.equal((B-BigInt(P))*total<=BigInt(P*P)*(1n<<BigInt(K)),true);
+      generalBounds++;
+    }
+  }
+}
+for(let s=0;s<=8;s++)for(let c=0;c<=14;c++){
+  const P=2**s;
+  for(const extra of [0,1,17]){
+    const K=P*(2*s+c+1)+extra;
+    let count=0n;
+    for(let p=1;p<=P;p++)count+=budget(p,K);
+    assert.equal((1n<<BigInt(c))*count<=1n<<BigInt(K),true);
+    dyadicWindows++;
+  }
+}
+console.log(JSON.stringify({generalBounds,dyadicWindows,exactTables,actualPairs,legalPairs,independentCodes,unionSamples,bounds},null,2));

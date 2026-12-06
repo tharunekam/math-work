@@ -257,6 +257,95 @@ theorem bound_512 : 1000000*(bounded 32 512).length<1424*2^512 := by
   rw [bounded_length]
   decide +kernel
 
+/-- Each phase multiplies the number of surviving pairs by x+1
+and the number of rows for a white driver by x. This elementary
+product estimate avoids a loss of 2^p in the uniform union bound. -/
+private theorem product_bound (v : Nat → Nat) (B p : Nat) (room : p≤B)
+    (lower : ∀ i, i<p → B≤2^(v i)) :
+    (B-p)*alphabet v p≤B*weight v p 0 := by
+  induction p with
+  | zero => simp only [Nat.sub_zero,alphabet,weight,Nat.mul_one,Nat.le_refl]
+  | succ p ih =>
+    have old := ih (by omega) (fun i small => lower i (by omega))
+    let x := 2^(v p)
+    have xlarge : B≤x := lower p (by omega)
+    have micro : (B-(p+1))*(x+1)≤(B-p)*x := by
+      have splitB : B-p=B-(p+1)+1 := by omega
+      rw [splitB,Nat.mul_add,Nat.add_mul,Nat.mul_one,Nat.one_mul]
+      omega
+    change (B-(p+1))*(alphabet v p*(x+1))≤
+      B*(weight v p 0*(if (0:Nat).testBit p then 1 else x))
+    rw [Nat.zero_testBit] <;> change _≤B*(weight v p 0*x)
+    calc
+      _ = ((B-(p+1))*(x+1))*alphabet v p := by ac_rfl
+      _ ≤ ((B-p)*x)*alphabet v p := Nat.mul_le_mul_right _ micro
+      _ = ((B-p)*alphabet v p)*x := by ac_rfl
+      _ ≤ (B*weight v p 0)*x := Nat.mul_le_mul_right x old
+      _ = _ := Nat.mul_assoc _ _ _
+
+theorem budget_bound (p m K : Nat) (positive : 0<p) (width : m*p≤K) (enough : p≤2^m) :
+    (2^m-p)*budget p K≤p*2^K := by
+  let v := visits (K/p) (K%p)
+  have rem := Nat.mod_lt K positive
+  have restore : (K/p)*p+K%p=K := by rw [Nat.add_comm]; exact Nat.mod_add_div' K p
+  have volume : weight v p 0=2^K := by
+    have eq := count_for_word (K/p) (K%p) p 0 rem
+    rw [restore,zero_word] at eq
+    exact eq.symm
+  have area : alphabet v p=(2^(K/p+1)+1)^(K%p)*(2^(K/p)+1)^(p-K%p) := by
+    simpa only [v,Nat.min_eq_right (by omega : K%p≤p)] using product (K/p) (K%p) p
+  have positiveArea := product_bound v (2^m) p enough (fun i _ => by
+    apply Nat.pow_le_pow_of_le (by decide)
+    have minVisits : m≤K/p := (Nat.le_div_iff_mul_le positive).mpr width
+    dsimp [v,visits]
+    split <;> omega)
+  rw [volume,area] at positiveArea
+  have subtract := Nat.sub_le_sub_right positiveArea ((2^m-p)*2^K)
+  rw [←Nat.mul_sub_left_distrib,←Nat.sub_mul,show 2^m-(2^m-p)=p by omega] at subtract
+  exact subtract
+
+/-- Uniform bound on the explicit simultaneous exception list. The
+horizon condition is m visits per phase at the largest possible period. -/
+theorem simultaneous_budget (P m K : Nat) (width : m*P≤K) (enough : P≤2^m) :
+    (2^m-P)*(bounded P K).length≤P*P*2^K := by
+  have one (v : Nat) (small : v<P) : (2^m-P)*budget (v+1) K≤P*2^K := by
+    have valid := budget_bound (v+1) m K (by omega)
+      (Nat.le_trans (Nat.mul_le_mul_left m (by omega)) width) (by omega)
+    exact Nat.le_trans (Nat.mul_le_mul_right _ (show 2^m-P≤2^m-(v+1) by omega))
+      (Nat.le_trans valid (Nat.mul_le_mul_right _ (by omega)))
+  have partialSum (n : Nat) (small : n≤P) :
+      (2^m-P)*((List.range n).map (fun v => budget (v+1) K)).sum≤n*(P*2^K) := by
+    induction n with
+    | zero => simp only [List.range_zero,List.map_nil,List.sum_nil,Nat.mul_zero,Nat.zero_mul,Nat.le_refl]
+    | succ n ih =>
+      rw [List.range_succ,List.map_append,List.sum_append]
+      change (2^m-P)*(((List.range n).map (fun v => budget (v+1) K)).sum+(budget (n+1) K+0))≤_
+      rw [Nat.add_zero,Nat.mul_add,Nat.succ_mul]
+      exact Nat.add_le_add (ih (by omega)) (one n (by omega))
+  rw [bounded_length,Nat.mul_assoc]
+  exact partialSum P (Nat.le_refl _)
+
+/-- For periods through 2^s, every horizon K≥2^s(2s+c+1) leaves
+at most a 2^(-c) fraction of possible low rows in the explicit
+exception list. The estimate holds at all later horizons as well. -/
+theorem dyadic_density (s c K : Nat) (width : (2*s+c+1)*2^s≤K) :
+    2^c*(bounded (2^s) K).length≤2^K := by
+  let P := 2^s
+  let V := 2^(2*s+c)
+  have big : P≤V := Nat.pow_le_pow_of_le (by decide) (show s≤2*s+c by omega)
+  have twice : 2^(2*s+c+1)=V+V := by rw [Nat.pow_succ]; dsimp only [V]; omega
+  have factor : V=P*P*2^c := by
+    change 2^(2*s+c)=2^s*2^s*2^c
+    rw [Nat.pow_add,show 2*s=s+s by omega,Nat.pow_add]
+  have common := simultaneous_budget P (2*s+c+1) K width (by rw [twice]; omega)
+  have base : V≤2^(2*s+c+1)-P := by rw [twice]; omega
+  have small := Nat.le_trans (Nat.mul_le_mul_right (bounded P K).length base) common
+  rw [factor,Nat.mul_assoc (P*P)] at small
+  exact Nat.le_of_mul_le_mul_left small (Nat.mul_pos (Nat.two_pow_pos s) (Nat.two_pow_pos s))
+
+#print axioms budget_bound
+#print axioms simultaneous_budget
+#print axioms dyadic_density
 #print axioms listed
 #print axioms candidate_length
 #print axioms bounded_length

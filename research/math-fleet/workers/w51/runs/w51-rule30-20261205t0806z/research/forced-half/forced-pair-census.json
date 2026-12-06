@@ -5,6 +5,8 @@
   "finite_corollary": "For every nonzero driver word of every period ≤32 simultaneously, strictly fewer than 1,424 per million of all 512-bit initial western rows can avoid a witness for some driver through 512 ticks. The bound uses an explicit list over all candidate words; the complement gives a physical witness for each driver.",
   "prior": "The single-driver width-K bijection appears in W51.ForcedRanks and its periodic exponent in W51.ForcedDensity. This result sums the exact codes over all nonwhite words and proves coverage for their union.",
   "audit": {
+    "generalBounds": 3498,
+    "dyadicWindows": 405,
     "exactTables": 91,
     "actualPairs": 2023177,
     "legalPairs": 119070,
@@ -55,5 +57,7 @@
       }
     ]
   },
-  "source_git_blob": "88c97c29011f2f348f7f3248b9e92dfbbe26a066"
+  "source_git_blob": "0ea68737b736106b0faf17d778b6951a14e16b04",
+  "asymptotic": "For every P,m,K with mP≤K and P≤2^m, the explicit exception list has length E satisfying (2^m−P)E≤P²·2^K. In particular P=2^s and K≥P(2s+c+1) imply 2^c E≤2^K. This is a simultaneous natural density estimate at all later horizons, with arbitrary seed high bits.",
+  "derivation": "A phase with at least m visits multiplies the total pair count by x+1 and white-driver row volume by x, where x≥2^m. Induction across p phases gives (2^m−p)·total≤2^m·volume, before removing the all-white word. Summation over periods proves the uniform bound."
 }
