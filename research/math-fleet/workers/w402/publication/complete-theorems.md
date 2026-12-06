@@ -13,6 +13,17 @@ Both original final axiom reports contain only `propext`, `Classical.choice` and
 
 `two-complete-proofs.json` identifies both immutable source revisions, their generation and checking scripts, the canonical statement and all original input and result archives. `whole-theorems/custody.json` is produced after independently checking all 17 original ZIPs and reading the final source and axiom receipts. Its original graph certificate, artifact 15957262621, contains both `status.json` and `certificate.json.gz`. The unrestricted checker verifies its SHA-256, every reachable row, the exact source bytes, all eight worker lanes and the final join. The distance checker verifies the matching source and object hashes in the five original distance packets for distances 2 through 6; it builds the remaining three rows of the distance partition and the final theorem against the pinned canonical statement. Its original final command uses `--clustered`.
 
+Use `publication/reproduce_complete_theorems.py` from this revision. Supply the worker directory inside the indicated frozen math-work checkout, an upstream checkout at `e98e2cebef237e8c15e25dcb7941d65ce0a4a9ac`, and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. Use a fresh output directory for each proof. The archive directory contains the 17 original ZIPs under their numeric IDs. The installed Lean binary directory must contain the pinned 4.33.1 build `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`.
+
+```sh
+python3 publication/reproduce_complete_theorems.py unrestricted \
+  "$UNRESTRICTED_WORKER" "$CANONICAL" "$MATHLIB" output-unrestricted "$ARCHIVES" "$LEAN_BIN"
+python3 publication/reproduce_complete_theorems.py eight-distances \
+  "$DISTANCE_WORKER" "$CANONICAL" "$MATHLIB" output-distances "$ARCHIVES" "$LEAN_BIN"
+```
+
+The unrestricted command regenerates every proof module and recompiles it using the original pinned code. The eight-distance command validates each imported original source, compiler receipt and object before recompiling the remaining modules and the final theorem. Append `--check-inputs` to run only the corresponding source and original-input verification. That mode emits `reconstructed-inputs.json`. A complete compile emits `complete-theorem-receipt.json` after matching the original final object and axiom report.
+
 ## Upstream submission
 
 The shortest prepared submission uses eleven public declarations. Six have original official acceptance and signed service sequences 52016 through 52021. The unchanged signed sequence-to-path mapping and the five direct source hashes are recorded in `two-complete-proofs.json`. Distances 2 through 5 run individually on clean commits in 47689395432; distance 6 uses 47686562969. Each new official acceptance must be matched to the exact source and canonical imports before filing. Final worker-only certificate-module imports are outside the upstream public file format.

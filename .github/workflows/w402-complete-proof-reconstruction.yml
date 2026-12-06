@@ -1,0 +1,75 @@
+name: Regenerate both complete bounded-graph proofs from original input archives
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-complete-proof-reconstruction.yml'
+      - 'research/math-fleet/workers/w402/publication/reproduce_complete_theorems.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WORKER: research/math-fleet/workers/w402
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/publication
+            research/math-fleet/workers/w402/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4d584f0d3629fd9571ad758e58fe700ba9538775
+          path: unrestricted
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f9a0fd62ca5c629e3a09154cf145feeaefa37110
+          path: distance
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: e98e2cebef237e8c15e25dcb7941d65ce0a4a9ac
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean
+      - name: Verify the 17 original immutable artifact digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          worker = Path("current") / os.environ["WORKER"]
+          sys.path.insert(0, str(worker / "checker"))
+          from archive_complete_proofs import download
+          cache = Path("originals")
+          cache.mkdir()
+          plan = json.loads((worker / "publication/two-complete-proofs.json").read_bytes())
+          for row in plan["archives"]:
+              download(row, cache)
+          PY
+      - name: Regenerate the 121348 unrestricted graph states and match all modules to original compiler receipts
+        run: python3 "current/$WORKER/publication/reproduce_complete_theorems.py" unrestricted "unrestricted/$WORKER" canonical . check-unrestricted originals . --check-inputs
+      - name: Reconstruct all eight distance sources and authenticate the five source and object packets
+        if: ${{ !cancelled() }}
+        run: python3 "current/$WORKER/publication/reproduce_complete_theorems.py" eight-distances "distance/$WORKER" canonical . check-distances originals . --check-inputs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-regenerated-complete-proofs-${{ github.run_id }}
+          path: |
+            check-unrestricted/reconstructed-inputs.json
+            check-distances/reconstructed-inputs.json
+          if-no-files-found: warn
+          retention-days: 30
