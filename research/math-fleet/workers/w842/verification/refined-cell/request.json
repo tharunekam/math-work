@@ -1,43 +1,50 @@
 {
-  "schema_version": 1,
-  "purpose": "Native check of the conditional affine-cell arithmetic lemmas",
-  "attempt": 4,
-  "source_commit": "ff80930a5cfbe1aa095a3992a03e580441f58784",
-  "source_path": "research/math-fleet/workers/w842/paired/affine-grid/lean/RefinedCellBound.lean",
-  "source_blob": "49772eeb45768f06e4cfc26f1e393b0fdf11fcbe",
-  "source_bytes": 8126,
-  "source_sha256": "7b3d22703288c00a25cf47b0261cbfef69fa7eef4940ffce3058439a81beac93",
-  "review_path": "research/math-fleet/workers/w842/verification/refined-cell/static-review.json",
-  "review_blob": "c8812fb4102b34c5bd35a544a8303438da79f204",
-  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-  "toolchain": "leanprover/lean4:v4.33.1",
-  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "attempt": 5,
   "declarations": [
     "Erickson.AffineGrid.cell_count_le_fourteen",
     "Erickson.AffineGrid.excluded_small_palettes",
     "Erickson.AffineGrid.excluded_palettes"
   ],
+  "driver_repair": {
+    "change": "Pass the already staged sources directory as Lean's explicit package root for both module compilation and the fresh import. The Formal working directory still selects the exact pinned elan toolchain.",
+    "option_source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Shell.lean",
+    "original_artifact": 15964925848,
+    "original_compile_stderr_sha256": "412fb97953924889447505f2fdfc5628121582ccf04da27538f059117b31417f",
+    "original_zip_sha256": "35ddcb028e81500236a27f4dea59c8e416acc8b27721e2d758194115887964f2",
+    "previous_head": "19952d1e62ae91828576a74df902f1c6978a33bc",
+    "previous_job": 145877368749,
+    "previous_run": 47584847417,
+    "reason": "The original compile input was outside Lean's default package root. The compiler rejected the invocation before elaborating the theorem."
+  },
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "purpose": "Native check of the conditional affine-cell arithmetic lemmas",
+  "review_blob": "49e874eb955c200b9218b46e292b01e99c9096a9",
+  "review_path": "research/math-fleet/workers/w842/verification/refined-cell/summand-repair-review.json",
   "runner_recovery": {
-    "superseded_run": 47582954759,
-    "superseded_source_commit": "6f4c26bb15f958bb86c0731fcd792b6a3d0cca3e",
-    "reason": "Observed Ubuntu 24.04 runner assignment backlog of more than four hours. A contemporaneous Ubuntu 26.04 job started within eight minutes and completed successfully.",
+    "concurrency_recovery": "The first Ubuntu 26.04 attempt was pending behind the original group's queued Ubuntu 24.04 job. This source revision uses a commit-specific group.",
     "original_queued_attempt": "Preserved. Any eventual repeated receipt will be matched to these exact source bytes.",
+    "reason": "Observed Ubuntu 24.04 runner assignment backlog of more than four hours. A contemporaneous Ubuntu 26.04 job started within eight minutes and completed successfully.",
+    "superseded_run": 47582954759,
     "superseded_runs": [
       47582954759,
       47584741877
     ],
-    "concurrency_recovery": "The first Ubuntu 26.04 attempt was pending behind the original group's queued Ubuntu 24.04 job. This source revision uses a commit-specific group."
+    "superseded_source_commit": "6f4c26bb15f958bb86c0731fcd792b6a3d0cca3e"
   },
-  "driver_repair": {
-    "previous_run": 47584847417,
-    "previous_job": 145877368749,
-    "previous_head": "19952d1e62ae91828576a74df902f1c6978a33bc",
-    "original_artifact": 15964925848,
-    "original_zip_sha256": "35ddcb028e81500236a27f4dea59c8e416acc8b27721e2d758194115887964f2",
-    "original_compile_stderr_sha256": "412fb97953924889447505f2fdfc5628121582ccf04da27538f059117b31417f",
-    "reason": "The original compile input was outside Lean's default package root. The compiler rejected the invocation before elaborating the theorem.",
-    "change": "Pass the already staged sources directory as Lean's explicit package root for both module compilation and the fresh import. The Formal working directory still selects the exact pinned elan toolchain.",
-    "option_source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Shell.lean"
+  "schema_version": 1,
+  "source_blob": "ec254b9663a78699a8a02ad1009379a22d3edb0e",
+  "source_bytes": 8134,
+  "source_commit": "23164fa6967a594a64c34435b0f54a1b438f82c9",
+  "source_path": "research/math-fleet/workers/w842/paired/affine-grid/lean/RefinedCellBound.lean",
+  "source_sha256": "fd2ec532ee7e3a07f993e51fff6be7b7118e3d748cfa9f4a6bf9797cd6a4428f",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "source_repair": {
+    "prior_run": 47595977482,
+    "prior_job": 145912931139,
+    "original_artifact": 15968705713,
+    "original_compile_stdout_sha256": "a6435065a8df5ba1341892656a7302a67309e8d4b33f7b759ba39c91d3234bfc",
+    "scope": "Four explicit additive summand parentheses in the real affine-cell theorem."
   }
 }
