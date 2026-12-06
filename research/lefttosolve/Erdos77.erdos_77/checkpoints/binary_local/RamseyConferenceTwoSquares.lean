@@ -11,7 +11,7 @@ theorem sum_two_squares_cancel_square {n d : ℕ} (dn : d≠0)
   · exact ⟨0,0,by simp [zero]⟩
   apply Nat.eq_sq_add_sq_iff.mpr
   intro p hp mod4
-  letI : Fact p.Prime:=⟨Nat.prime_of_mem_primeFactors hp⟩
+  let : Fact p.Prime:=⟨Nat.prime_of_mem_primeFactors hp⟩
   have nz : n*d^2≠0:=mul_ne_zero zero (pow_ne_zero _ dn)
   have factor : p∈(n*d^2).primeFactors:=
     Nat.primeFactors_mono (dvd_mul_right n (d^2)) nz hp
@@ -51,7 +51,7 @@ squares over the rationals. -/
 theorem no_rational_two_squares_of_single_factor {p m : ℕ} (prime : p.Prime)
     (mod4 : p%4=3) (once : ¬p∣m) : ¬∃a b : ℚ,a^2+b^2=((p*m:ℕ):ℚ) := by
   rintro ⟨a,b,h⟩
-  letI : Fact p.Prime:=⟨prime⟩
+  let : Fact p.Prime:=⟨prime⟩
   have mn : m≠0:=by rintro rfl;exact once (dvd_zero p)
   have nz:=Nat.mul_ne_zero prime.ne_zero mn
   have factor:=prime.mem_primeFactors (dvd_mul_right p m) nz

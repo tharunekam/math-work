@@ -12,7 +12,7 @@ variable {X I : Type*} [Fintype X]
 def dot (x y : X → ℚ) : ℚ := ∑i,x i*y i
 
 theorem dot_comm (x y : X → ℚ) : dot x y=dot y x :=
-  Finset.sum_congr rfl (fun i _=>mul_comm _ _)
+  Finset.sum_congr rfl (fun _ _=>mul_comm _ _)
 
 private theorem dot_sub_right (x u v : X → ℚ) :
     dot x (fun i=>u i-v i)=dot x u-dot x v := by
@@ -41,7 +41,7 @@ theorem reflect_preserves (a x y : X → ℚ) :
   by_cases sq : dot a a=0
   · simp [sq]
   · field_simp [sq]
-    <;> ring
+    ring
 
 theorem reflect_fix (a x : X → ℚ) (perp : dot x a=0) : reflect a x=x := by
   funext i

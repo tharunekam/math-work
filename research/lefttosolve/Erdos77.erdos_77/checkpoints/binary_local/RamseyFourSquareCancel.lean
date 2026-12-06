@@ -1,6 +1,6 @@
 import RamseyRationalFrames
 import Mathlib.NumberTheory.SumFourSquares
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.FinCases
 
