@@ -1,0 +1,60 @@
+name: Verify sparse nine-site terminal witnesses
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/**'
+      - '.github/workflows/w50-sparse-nine-terminal-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-sparse-nine-terminal-audit
+  cancel-in-progress: false
+jobs:
+  witnesses:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [0, 33, 66, 99]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/
+      - name: Install stock Lean 4.33.1
+        shell: bash
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Regenerate and check the interval of witnesses
+        env:
+          FIRST: ${{ matrix.first }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/witnesses"
+          mkdir -p "$work"
+          cp research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/SparseNineTerminalCore.lean "$work"
+          python research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/emit_sparse_nine_terminals.py research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/terminal-witnesses.jsonl.gz.hex "$work" "$FIRST" "$(( FIRST+33 ))"
+          cd "$work"
+          export LEAN_PATH="$work"
+          lean --version | tee grade.log
+          for src in SparseNineTerminalCore.lean $(ls SparseTerminalPage*.lean | sort -V); do
+            sha256sum "$src" | tee -a grade.log
+            lean -j1 -o "${src%.lean}.olean" "$src" 2>&1 | tee -a grade.log
+          done
+          if grep -Ei 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler|declaration uses .sorry.|error:' grade.log; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sparse-nine-terminal-${{ matrix.first }}
+          path: ${{ runner.temp }}/witnesses/grade.log
+          if-no-files-found: ignore
+          retention-days: 25
