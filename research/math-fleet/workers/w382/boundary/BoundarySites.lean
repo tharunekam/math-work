@@ -43,7 +43,7 @@ def allowed (word : Nat) : Nat := (2^22-1) ^^^ (bans word 22 % 2^22)
 
 theorem allowed_at {s : Nat → Bool} (free : Free s 90) {j : Nat} (inside : j < 22)
     (right : s (45+j) = true) : (allowed (mask s 0 45)).testBit j = true := by
-  simp [allowed, Nat.testBit_xor, Nat.testBit_two_pow_sub_one, Nat.testBit_mod_two_pow,
-    inside, bans_clear free inside right]
+  simp only [allowed, Nat.testBit_xor, Nat.testBit_two_pow_sub_one, Nat.testBit_mod_two_pow]
+  simp [inside, bans_clear free inside right]
 
 end Erdos142Interval90.Boundary

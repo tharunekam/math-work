@@ -5,7 +5,7 @@
   "worker_branch": "research/math-fleet/w382",
   "run_id": "w382-erdos142-interval90",
   "status": "IN_PROGRESS",
-  "timestamp": "2026-12-06T07:42:00Z",
+  "timestamp": "2026-12-06T07:55:00Z",
   "scope": "∀ T : Finset ℕ, T ⊆ Icc 1 90 →\n    (T : Set ℕ).IsAPOfLengthFree 4 → T.card ≤ 40",
   "target_path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
   "prerequisite_path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
@@ -945,8 +945,8 @@
     "source": "f18a73deda3d79449b1a0800eb358252b00859b7",
     "lean": "census/NormalizeOrigin.lean",
     "canonical_composition": "joins/OriginCases.lean",
-    "status": "First native run failed in shifted_free on a tactic outside the core imports. The identifier has been replaced with a proved case split; recheck pending.",
-    "kernel_verified": false,
+    "status": "Ordinary Lean accepted the original normalization and both reduction theorems.",
+    "kernel_verified": true,
     "exact_implication": "Translation moves the first selected point to0, preserves the total count, and increases the first45 count. The remaining dense cases can therefore require selection0=true.",
     "native_prefix_counts": [
       {
@@ -961,14 +961,15 @@
       }
     ],
     "native_receipt": "census/origin-prefix-counts.json",
-    "kernel_run": 47585609965,
+    "kernel_run": 47600515405,
     "linux_workflow": ".github/workflows/w382-linux-core.yml",
     "first_failure": "checker/origin-normalization-first.json",
     "last_reassociation_repair": {
       "source": "6615e39659a0e18f867700ea72c2d99edc7d9e6c",
       "run": 47600515405,
       "receipt": "checker/origin-add-association.json"
-    }
+    },
+    "final_receipt": "checker/origin-normalization-clean.json"
   },
   "native_recovery": {
     "receipt": "checker/native-linux-bootstrap.json",
@@ -1444,6 +1445,15 @@
         48684
       ],
       "ordinary_kernel_complete": false
+    },
+    "dependency_repairs": {
+      "failed_jobs": [
+        145969903255,
+        145973566099,
+        145972849320,
+        145973914358
+      ],
+      "scope": "GroupedMask.block_upper and Boundary.allowed_at. The 90-site theorem remains in progress."
     }
   }
 }

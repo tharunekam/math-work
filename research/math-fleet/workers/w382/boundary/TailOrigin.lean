@@ -54,7 +54,8 @@ theorem excludeRow {yes no b a d : Nat} (hd : 0 < d) (inside : a+3*d < 90)
     (h0 : Reason yes no b a) (h1 : Reason yes no b (a+d))
     (h2 : Reason yes no b (a+2*d)) (h3 : Reason yes no b (a+3*d)) : Upper yes no b := by
   intro s free chosen banned
-  by_contra tooMany
+  apply Classical.byContradiction
+  intro tooMany
   have selected (i : Nat) (hi : i < 90) (why : Reason yes no b i) : s i = true := by
     rcases why with old | off
     · exact chosen i hi old
@@ -97,10 +98,12 @@ theorem originalCase {s : Nat → Bool} (free : Free s 90) {word b : Nat}
       · cases hs : s i with
         | false => rfl
         | true =>
-          simp [absentPrefix,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,
-            Nat.testBit_mod_two_pow,inside,same i inside,hs] at low
-      · simp [absentPrefix,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,
-          Nat.testBit_mod_two_pow,inside] at low
+          simp only [absentPrefix,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,
+            Nat.testBit_mod_two_pow] at low
+          simp [inside,same i inside,hs] at low
+      · simp only [absentPrefix,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,
+          Nat.testBit_mod_two_pow] at low
+        simp [inside] at low
     · simp only [Nat.testBit_shiftLeft,Bool.and_eq_true,decide_eq_true_eq] at high
       obtain ⟨room,bit⟩ := high
       have within : i-67 < 23 := by omega
@@ -110,7 +113,8 @@ theorem originalCase {s : Nat → Bool} (free : Free s 90) {word b : Nat}
         have right : s (67+(i-67)) = true := by simpa only [show 67+(i-67)=i by omega] using hs
         have clear := bans_clear free within right 33
         rw [origin] at clear
-        simp [Nat.testBit_mod_two_pow,within,clear] at bit
+        rw [Nat.testBit_mod_two_pow] at bit
+        simp [within,clear] at bit
 
 def Family (words : List Nat) : Prop := ∀ {s : Nat → Bool}, Free s 90 →
   mask s 0 67 ∈ words → count s 0 90 ≤ 40
