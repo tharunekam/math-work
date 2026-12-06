@@ -21,7 +21,13 @@ CHECKER.PINNED = {
     "research/math-fleet/workers/w58/certificates/q5/CubeSatAxes.lean": "8279ea481b5c9816b6e7742ff9576cfcddf8fbbf",
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceCNF.lean": "bc929cdd0939c4a149d31e5d13a674046002f00b",
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismCertificate.lean": "4091ff0b626df7fbe089ac9dd603c5be8a40eddc",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismGraph.lean": "dc55491627fc6471c1a71e9b1633f9c50fa9b840"
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismGraph.lean": "dc55491627fc6471c1a71e9b1633f9c50fa9b840",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismMask.lean": "71d3a16ce2ee6c993e33dcfd151fb7cff2b63d11",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismRelative.lean": "cd4e2f8a22ad1c88b4b722367aa32e68fd45d83e",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismLayer.lean": "b7989426df0c1870b3e5b4a198d58db7153af230",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismStars.lean": "a2c0b21f76afd1ab3fa8f4a0921963d836be583f",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/FourFacetGeometry.lean": "4d77d54440087e3314fb3d40582ea00814c0abd6",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/FourFacetGraph.lean": "a40d05d78315f53517f46b82be8824cb8904f3ec"
 }
 CHECKER.PRIOR_ARTIFACTS = []
 
