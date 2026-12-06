@@ -12,9 +12,10 @@ theorem weak_image_range (s n j : Nat) (h : j ∈ image s n) :
     s ≤ j ∧ j < s+n+(if n = 1 then 1 else 2) := by
   by_cases singleton : n = 1
   · subst n
-    simp only [image, List.mem_cons, List.mem_singleton] at h
-    simp only [if_pos rfl]
-    omega
+    change j ∈ [s,s+1] at h
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+    change s ≤ j ∧ j < s+1+1
+    rcases h with first | second <;> omega
   · simpa only [if_neg singleton] using (image_range s n j h).2
 
 theorem weak_build_increasing (rs : List (Nat × Nat)) (sep : WeakSeparated rs)
@@ -207,7 +208,7 @@ theorem weak_three_no_collision (rs : List (Nat × Nat)) (S : List Nat) (R : Nat
 theorem weak_no_collision (rs : List (Nat × Nat)) (S : List Nat) (R : Nat)
     (sep : WeakSeparated rs) (hs : S.Pairwise (· < ·)) (hr2 : 2≤R)
     (hr : ∀ j∈source rs,R≤j ∧ j<2*R) (hm : 5≤(source rs).length) :
-    moment 1 (weights S) ≠ moment 3 (weights (source rs)) := by
+    LeadingMoment.moment 1 (weights S) ≠ LeadingMoment.moment 3 (weights (source rs)) := by
   intro equal
   have ht := weak_source_sorted sep
   have hT := fun i hi => (hr i hi).1
@@ -309,10 +310,10 @@ theorem gap_triple_narrow (S : List Nat) (R : Nat) (hs : S.Pairwise (· < ·))
   have included : ∀ i ∈ U, i ∈ S := by
     intro i hi
     simp only [U, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl | rfl
-    · exact subset R (by simp [P])
-    · exact subset (R+5) (by simp [P])
-    · exact hj
+    rcases hi with first | second | third
+    · simpa only [first] using (subset R (by simp [P]))
+    · simpa only [second] using (subset (R+5) (by simp [P]))
+    · simpa only [third] using hj
   have threeSublist := sorted_sublist_of_subset U S hu hs included
   have cardinal : 3 ≤ (weights S).length := by
     have := threeSublist.length_le
@@ -331,9 +332,11 @@ theorem gap_triple_narrow (S : List Nat) (R : Nat) (hs : S.Pairwise (· < ·))
   have exceptionalLarge : ∀ x ∈ weights T, 4 ≤ x := by
     intro x hx
     obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx
-    exact Nat.pow_le_pow_right (by decide : 0 < 2) (by
-      have := lowerT i hi
-      omega)
+    have indexBound : 2 ≤ i := by
+      have bound := lowerT i hi
+      omega
+    change 2^2 ≤ 2^i
+    exact Nat.pow_le_pow_right (by decide : 0 < 2) indexBound
   have lower := (LeadingMoment.twoSided 1 1 (by decide) (by decide)
     (weights S) ordinaryPositive).1
   have upper := (LeadingMoment.twoSided 3 4 (by decide) (by decide)

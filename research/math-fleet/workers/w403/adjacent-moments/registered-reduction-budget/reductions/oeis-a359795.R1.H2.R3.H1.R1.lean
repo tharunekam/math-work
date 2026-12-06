@@ -838,7 +838,11 @@ theorem mask_interval :
         mask (s::xs) = 2^s+mask xs := @OMA.R_oeis_a359795_R1_H2_R3_H1_R1.mask_cons
   have result (s n : Nat) : mask (run s n) + 2^s = 2^(s+n) := by
     induction n generalizing s with
-    | zero => simp only [runZero s, mask_nil, Nat.zero_add, Nat.add_zero]
+    | zero =>
+      calc
+        mask (run s 0) + 2^s = 0 + 2^s :=
+          congrArg (fun t : Nat => t + 2^s) ((congrArg mask (runZero s)).trans mask_nil)
+        _ = 2^(s+0) := Nat.zero_add _
     | succ n ih =>
       have h := ih (s+1)
       rw [show s+1+n=s+(n+1) by omega, Nat.pow_succ 2 s] at h
@@ -1577,7 +1581,9 @@ theorem weights_prod :
   have result (S : List Nat) : (weights S).prod=2^S.sum := by
     induction S with
     | nil => rfl
-    | cons x xs ih => simpa [weights,List.sum_cons,Nat.pow_add] using congrArg (fun a => 2^x*a) ih
+    | cons x xs ih =>
+      change 2^x * (weights xs).prod = 2^(x + xs.sum)
+      exact (congrArg (fun a : Nat => 2^x * a) ih).trans (Nat.pow_add 2 x xs.sum).symm
   exact @result
 
 theorem div_weights :
@@ -2064,9 +2070,10 @@ theorem weak_image_range :
       s ≤ j ∧ j < s+n+(if n = 1 then 1 else 2) := by
     by_cases singleton : n = 1
     · subst n
-      simp only [imageZero, imageOne, imageTwo, List.mem_cons, List.mem_singleton] at h
-      simp only [if_pos rfl]
-      omega
+      change j ∈ [s,s+1] at h
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+      change s ≤ j ∧ j < s+1+1
+      rcases h with first | second <;> omega
     · simpa only [if_neg singleton] using (image_range s n j h).2
   exact @result
 
@@ -2714,10 +2721,10 @@ theorem gap_triple_narrow :
     have included : ∀ i ∈ U, i ∈ S := by
       intro i hi
       simp only [U, List.mem_cons, List.not_mem_nil, or_false] at hi
-      rcases hi with rfl | rfl | rfl
-      · exact subset R (by simp [P])
-      · exact subset (R+5) (by simp [P])
-      · exact hj
+      rcases hi with first | second | third
+      · simpa only [first] using (subset R (by simp [P]))
+      · simpa only [second] using (subset (R+5) (by simp [P]))
+      · simpa only [third] using hj
     have threeSublist := sorted_sublist_of_subset U S hu hs included
     have cardinal : 3 ≤ (weights S).length := by
       have := threeSublist.length_le
@@ -2736,9 +2743,11 @@ theorem gap_triple_narrow :
     have exceptionalLarge : ∀ x ∈ weights T, 4 ≤ x := by
       intro x hx
       obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx
-      exact Nat.pow_le_pow_right (by decide : 0 < 2) (by
-        have := lowerT i hi
-        omega)
+      have indexBound : 2 ≤ i := by
+        have bound := lowerT i hi
+        omega
+      change 2^2 ≤ 2^i
+      exact Nat.pow_le_pow_right (by decide : 0 < 2) indexBound
     have lower := (twoSided 1 1 (by decide) (by decide)
       (weights S) ordinaryPositive).1
     have upper := (twoSided 3 4 (by decide) (by decide)
@@ -2916,10 +2925,12 @@ theorem minimum_distinct_sum :
       obtain ⟨head, tail⟩ := List.pairwise_cons.mp ordered
       have start := lower x (by simp)
       have next := ih (k+1) tail (fun i hi => by have := head i hi; omega)
-      simp only [List.length_cons, List.sum_cons, Nat.choose_succ_succ,
-        Nat.choose_one_right, Nat.mul_add, Nat.mul_one, Nat.add_mul,
-        Nat.one_mul] at next ⊢
-      omega
+      calc
+        k*(x::xs).length + (x::xs).length.choose 2 = k + ((k+1)*xs.length + xs.length.choose 2) := by
+          simp only [List.length_cons, Nat.choose_succ_succ, Nat.choose_one_right, Nat.succ_eq_add_one]
+          ring
+        _ ≤ (x::xs).sum := by
+          simpa only [List.sum_cons] using Nat.add_le_add start next
   exact @result
 
 theorem filter_partition_totals :
@@ -3103,7 +3114,11 @@ theorem list_prefix_budget :
     have small := Nat.le_trans (Nat.mul_le_mul_left S.length.factorial pow) lo
     have scaled := Nat.mul_le_mul_left (2^R-1) small
     rw [equal] at scaled
-    exact ⟨by omega, Nat.lt_of_le_of_lt scaled hi⟩
+    have prefixCount : P.length ≤ S.length := by
+      calc
+        P.length ≤ P.length + high.length := Nat.le_add_right _ _
+        _ = S.length := count
+    exact ⟨prefixCount, Nat.lt_of_le_of_lt scaled hi⟩
   exact @result
 
 theorem catalog_prefix_budget :

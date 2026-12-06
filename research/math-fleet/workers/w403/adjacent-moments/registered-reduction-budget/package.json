@@ -14,7 +14,7 @@
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "lean_version": "4.33.1",
   "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "status": "Ten native modules passed run 47602312738. The restructured reduction awaits the stock checker.",
+  "status": "The official stock checker preflight passed at commit 0a45fc8d; that candidate was rejected by Lean. This revision addresses all seven reported canonical errors and both companion-module failures and awaits a fresh stock verdict.",
   "mathematical_scope": "Every collision obeys the explicit allowed-prefix cardinality, triangular tail, and strict factorial comparison for every admissible lower exponent. All previous narrow weak-run and cardinality-three exclusions are retained.",
   "residuals": [
     "Odd adjacent exceptional supports outside every narrow window satisfying the prefix comparison at all admissible lower exponents",
@@ -27,15 +27,15 @@
   "independent_logical_review": "Root previously verified the weak-run split and independently derived the disjoint-pair exponent bound. The exact general prefix bridge is pending native and stock checks.",
   "module": {
     "path": "prefix-cardinality/PrefixBudget.lean",
-    "bytes": 7255,
-    "sha256": "cc3709b9200c59d58b182d8502dc6730a24a307275c13da84e160782837d1cba",
-    "blob": "030fd6984d70f11cc442928657fb2442225485e3"
+    "bytes": 7559,
+    "sha256": "fb28152f7e02bdffc4c9b712e95979b60ab401e1c20bb50c8c43917f0bfc79e3",
+    "blob": "979f5e53b053987137a80f3cb283f414f14e7b2b"
   },
   "candidate": {
     "path": "registered-reduction-budget/reductions/oeis-a359795.R1.H2.R3.H1.R1.lean",
-    "bytes": 145659,
-    "sha256": "5c92a70e39a120310c2a2412367a885357fc683cb34872fd12740b743ec04fbd",
-    "blob": "cd6a8766dab5a94f8cc5ada3f51a029965c52671"
+    "bytes": 146345,
+    "sha256": "e7f7d718cf93c71bf2e2cdd15da69a3edceee7bc7a6f0d2b3a0dfcee509d39f8",
+    "blob": "86c4791a54e94c097cafdff4eb4e542acb29b317"
   },
   "dependencies": [
     {
@@ -88,9 +88,9 @@
     },
     {
       "path": "run-separation-refinement/WeakRuns.lean",
-      "bytes": 20028,
-      "sha256": "70a638d9ad36182c6058bb1bf16e59c0ec40bd1f83a67b6f9528dba62f9a72d5",
-      "blob": "3c1fee58ed2a3cade656088836a349ac29b9ac61"
+      "bytes": 20266,
+      "sha256": "e6de6330eddaf494a093997b43c4f7d39236d4e28d46980f169dd0348bf6eccc",
+      "blob": "9bcdff49b53d8a134e6f1d58dacc7c33020879a9"
     }
   ],
   "canonical_ancestors": [
@@ -117,11 +117,30 @@
   "prior_baseline_diagnostic_run": 47589607785,
   "prior_kernel_checked_core_commit": "41e2cad6bc43d0543101fbe41270da1d102c63f0",
   "corrected_from": {
-    "work_commit": "f50a3a49585d5a6f97b1fc6659636654a3fe1d72",
-    "run_id": "47599031424",
-    "job_id": "145922729726",
+    "work_commit": "0a45fc8dab3d17ffef673f0e9d39e1ad5cb10f83",
+    "run_id": "47624724175",
+    "job_id": "146003495751",
     "verdict": "rejected",
-    "reason": "does not compile"
+    "reason": "does not compile",
+    "reported_candidate_lines": [
+      841,
+      1580,
+      2069,
+      2718,
+      2739,
+      2922,
+      3106
+    ],
+    "companion_modules_passed": [
+      "LeadingMoment",
+      "RunMasks",
+      "RangeMasks",
+      "MaskSupport",
+      "TwoExtraBits",
+      "RunLeading",
+      "SeparatedTheorem",
+      "CatalogRuns"
+    ]
   },
   "packaging_repair": {
     "prior_checked_commit": "a0b194f83dcdcf23b96d0070d9e332ab1bb45569",

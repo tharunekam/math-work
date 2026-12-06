@@ -13,16 +13,18 @@ theorem minimum_distinct_sum (xs : List Nat) (k : Nat)
     obtain ⟨head, tail⟩ := List.pairwise_cons.mp ordered
     have start := lower x (by simp)
     have next := ih (k+1) tail (fun i hi => by have := head i hi; omega)
-    simp only [List.length_cons, List.sum_cons, Nat.choose_succ_succ,
-      Nat.choose_one_right, Nat.mul_add, Nat.mul_one, Nat.add_mul,
-      Nat.one_mul] at next ⊢
-    omega
+    calc
+      k*(x::xs).length + (x::xs).length.choose 2 = k + ((k+1)*xs.length + xs.length.choose 2) := by
+        simp only [List.length_cons, Nat.choose_succ_succ, Nat.choose_one_right, Nat.succ_eq_add_one]
+        ring
+      _ ≤ (x::xs).sum := by
+        simpa only [List.sum_cons] using Nat.add_le_add start next
 
 theorem filter_partition_totals (xs : List Nat) (k : Nat) :
     (xs.filter (fun i => decide (i<k))).sum +
-      (xs.filter (fun i => decide (k≤i))).sum = xs.sum ∧
+      (xs.filter (fun i => decide (k ≤ i))).sum = xs.sum ∧
     (xs.filter (fun i => decide (i<k))).length +
-      (xs.filter (fun i => decide (k≤i))).length = xs.length := by
+      (xs.filter (fun i => decide (k ≤ i))).length = xs.length := by
   induction xs with
   | nil => simp
   | cons x xs ih =>
@@ -56,7 +58,7 @@ theorem list_prefix_budget (S T : List Nat) (R : Nat)
   let k := 2*R+2
   let P := (List.range k).filter (fun j => (3*mask T).testBit j)
   let low := S.filter (fun i => decide (i<k))
-  let high := S.filter (fun i => decide (k≤i))
+  let high := S.filter (fun i => decide (k ≤ i))
   have lowerS := ordinary_in_range S T R orderedS lowerT equal
   obtain ⟨a, ha⟩ := precision 1 R S ⟨1,rfl⟩ orderedS lowerS
   obtain ⟨b, hb⟩ := precision 3 R T ⟨2,rfl⟩ orderedT lowerT
@@ -119,7 +121,11 @@ theorem list_prefix_budget (S T : List Nat) (R : Nat)
   have small := Nat.le_trans (Nat.mul_le_mul_left S.length.factorial pow) lo
   have scaled := Nat.mul_le_mul_left (2^R-1) small
   rw [equal] at scaled
-  exact ⟨by omega, Nat.lt_of_le_of_lt scaled hi⟩
+  have prefixCount : P.length ≤ S.length := by
+    calc
+      P.length ≤ P.length + high.length := Nat.le_add_right _ _
+      _ = S.length := count
+  exact ⟨prefixCount, Nat.lt_of_le_of_lt scaled hi⟩
 
 theorem catalog_prefix_budget (s t : Finset Nat) (R : Nat)
     (lower : ∀ i ∈ t, R ≤ i+1)
