@@ -100,7 +100,7 @@ function verify(input) {
   }
   return receipts;
 }
-export {verify};
+export {verify, commonPhaseBounds, commonCensus, targetedCore};
 if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){
   const results=verify(JSON.parse(readFileSync(process.argv[2],"utf8")));
   console.log(JSON.stringify(results,null,2));
