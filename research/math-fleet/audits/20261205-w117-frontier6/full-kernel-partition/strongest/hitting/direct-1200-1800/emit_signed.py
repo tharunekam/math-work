@@ -43,12 +43,20 @@ class Node:
     code:int
     kids:list
     cost:int
+    height:int
 @dataclass
 class Cut:
     idx:int
     cost:int=1
+    height:int=1
+# Each reference leaf also consumes one call to cutVisit.
+# The original refuteChunk theorem supplies 20 recursive calls.
+max_chunk_height = 19
+emitted_heights = []
 chunks=[]
 def emit(n):
+    assert n.height <= max_chunk_height
+    emitted_heights.append(n.height)
     deps=[]; code=[]
     def walk(t):
         if isinstance(t,Cut):
@@ -82,7 +90,12 @@ def visit(rs,bs,depth):
         assert old.cost>1
         kids[j]=emit(old)
         cost-=old.cost-1
-    return Node(state,(8191 if len(e)==15 else a+278*(d-1)),kids,cost)
+    for j, child in enumerate(kids):
+        if child.height >= max_chunk_height:
+            kids[j] = emit(child)
+            cost -= child.cost - 1
+    height = 1 + max((child.height for child in kids), default=0)
+    return Node(state,(8191 if len(e)==15 else a+278*(d-1)),kids,cost,height)
 rs=(278,);bs=(1<<276)|(1<<277)
 for x in seeds:rs,bs=red(rs,bs,x)
 for x in blues:bs|=1<<x
@@ -127,6 +140,9 @@ join+=["def seed : List Nat := "+ns(seeds)+"\n","def blueSeed : List Nat := "+ns
 write("APJoined.lean",join)
 with (p/"APJoined.lean").open("a") as f: f.write("#print axioms GreenHitting.F6Prefix18.signedNumerical\n")
 info={"binary_sha256":hashlib.sha256(raw).hexdigest(),"binary_bytes":len(raw),"consumed_words":index,"original_positive_edges":len(edges),"zero_based_reds":list(seeds),"zero_based_blues":list(blues),"initial_ambient_state":{"red":[278],"blue":(1<<276)|(1<<277)},"nodes":stats,"chunk_count":len(chunks),"root_cut":root,"cut_limit":args.limit,"shard_count":args.shards,"words_per_shard":load,"true_AP_words":sum(len(t[1])-len(t[2]) for t in chunks),"boundary_references":sum(len(t[2]) for t in chunks),"sha256":{s.name:hashlib.sha256(s.read_bytes()).hexdigest() for s in sorted(p.glob("AP*.lean")) if s.name!="APCore.lean"}}
+info["kernel_fuel"] = 20
+info["maximum_chunk_height"] = max(emitted_heights)
+assert info["maximum_chunk_height"] <= max_chunk_height
 assert info["true_AP_words"]==index
 (p/"partition.json").write_text(json.dumps(info,indent=2)+"\n")
 print(json.dumps({k:v for k,v in info.items() if k!="sha256"}))
