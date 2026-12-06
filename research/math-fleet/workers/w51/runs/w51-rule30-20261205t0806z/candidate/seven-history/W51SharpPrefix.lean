@@ -48,6 +48,17 @@ def tree (d : Nat) : Nat → Nat → Nat → Nat → Nat → Bool
         tree d f (k+1) grown (advance old k b) (nextNode d k grown next)
       child false && child true
 
+theorem merge {d f k p old next : Nat}
+    (left : tree d f (k+1) (extend p k false) (advance old k false)
+      (nextNode d k (extend p k false) next)=true)
+    (right : tree d f (k+1) (extend p k true) (advance old k true)
+      (nextNode d k (extend p k true) next)=true) :
+    tree d (f+1) k p old next=true := by
+  by_cases good : 2*d+upper next≤17+lower old
+  · rw [tree,if_pos good]
+  · rw [tree,if_neg good]
+    rw [left,right] <;> rfl
+
 theorem sound (d fuel k p old next word : Nat)
     (before : old<3691) (following : next<3691) (small : p<2^k)
     (same : ∀ i, i<k → word.testBit i=p.testBit i)
@@ -133,6 +144,7 @@ theorem finite_law (checks : ∀ p : Fin 128, 6≤delay p.val → family p.val=t
     omega
 
 #print axioms tree
+#print axioms merge
 #print axioms sound
 #print axioms family
 #print axioms family_sound

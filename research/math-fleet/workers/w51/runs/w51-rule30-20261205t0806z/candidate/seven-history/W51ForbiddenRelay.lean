@@ -42,50 +42,66 @@ private theorem beginning (s : Nat → Int → Bool) (update : Evolves s) (A : N
   simpa only [Nat.shiftRight_zero,Int.natCast_zero,Int.add_zero] using
     part s update A x n 0 width (by omega)
 
+theorem forces_white (s : Nat → Int → Bool) (update : Evolves s) (A : Nat) (x : Int)
+    (initial : (sample s A x 11 &&& 495)=359)
+    (later : sample s (A+9) (x+9) 4=8) : s (A+9) (x+14)=false := by
+  let a := sample s A x 24
+  have bound : a<16777216 := sample_bound s A x 24
+  have low : a%2048=sample s A x 11 := beginning s update A x 24 11 (by decide)
+  obtain ⟨i,eq⟩ := initial_code ⟨a%2048,Nat.mod_lt _ (by decide)⟩
+    (by change (a%2048 &&& 495)=359; rwa [low])
+  change a%2048=seedA i.val at eq
+  have restore : seedA i.val+2048*(a/2048)=a := by omega
+  have packed : cone a 9%16=8 :=
+    (window s update A x 24 9 0 4 (by decide)).trans later
+  have result := to_white i ⟨a/2048,by omega⟩
+  change cone (seedA i.val+2048*(a/2048)) 9%16=8 →
+    (cone (seedA i.val+2048*(a/2048)) 9).testBit 5=false at result
+  rw [restore] at result
+  have readout : (cone a 9).testBit 5=s (A+9) (x+14) :=
+    read s update A x 24 9 5 (by decide)
+  exact readout.symm.trans (result packed)
+
+theorem forces_black (s : Nat → Int → Bool) (update : Evolves s) (A : Nat) (x : Int)
+    (initial : (sample s A x 10 &&& 987)=520)
+    (later : sample s (A+8) (x+8) 4=10) : s A (x+11)=true := by
+  let b := sample s A x 20
+  have bound : b<1048576 := sample_bound s A x 20
+  have low : b%1024=sample s A x 10 := beginning s update A x 20 10 (by decide)
+  obtain ⟨j,eq⟩ := middle_code ⟨b%1024,Nat.mod_lt _ (by decide)⟩
+    (by change (b%1024 &&& 987)=520; rwa [low])
+  change b%1024=seedB j.val at eq
+  have restore : seedB j.val+1024*(b/1024)=b := by omega
+  have packed : cone b 8%16=10 :=
+    (window s update A x 20 8 0 4 (by decide)).trans later
+  have result := to_black j ⟨b/1024,by omega⟩
+  change cone (seedB j.val+1024*(b/1024)) 8%16=10 →
+    (seedB j.val+1024*(b/1024)).testBit 11=true at result
+  rw [restore] at result
+  exact (sample_bit s A x 20 11 (by decide)).symm.trans (result packed)
+
 theorem obstruction (s : Nat → Int → Bool) (update : Evolves s) (A : Nat) (x : Int)
     (initial : (sample s A x 11 &&& 495)=359)
     (middle : (sample s (A+9) (x+3) 10 &&& 987)=520) :
     sample s (A+17) (x+11) 4≠10 := by
   intro last
-  let a := sample s A x 24
-  let b := sample s (A+9) (x+3) 20
-  have ha : a<16777216 := sample_bound s A x 24
-  have hb : b<1048576 := sample_bound s (A+9) (x+3) 20
-  have loA : a%2048=sample s A x 11 := beginning s update A x 24 11 (by decide)
-  have loB : b%1024=sample s (A+9) (x+3) 10 := beginning s update (A+9) (x+3) 20 10 (by decide)
-  obtain ⟨i,ei⟩ := initial_code ⟨a%2048,Nat.mod_lt _ (by decide)⟩
-    (by change (a%2048 &&& 495)=359; rwa [loA])
-  obtain ⟨j,ej⟩ := middle_code ⟨b%1024,Nat.mod_lt _ (by decide)⟩
-    (by change (b%1024 &&& 987)=520; rwa [loB])
-  change a%2048=seedA i.val at ei
-  change b%1024=seedB j.val at ej
-  have aeq : seedA i.val+2048*(a/2048)=a := by omega
-  have beq : seedB j.val+1024*(b/1024)=b := by omega
+  let w := sample s (A+9) (x+3) 10
+  have bound : w<1024 := sample_bound s (A+9) (x+3) 10
+  obtain ⟨j,eq⟩ := middle_code ⟨w,bound⟩ middle
+  change w=seedB j.val at eq
   have sub := part s update (A+9) (x+3) 10 6 4 (by decide)
-  rw [show x+3+((6 : Nat) : Int)=x+9 by omega,←loB,ej] at sub
-  have target : sample s (A+9) (x+9) 4=8 := sub.symm.trans (middle_top j)
-  have leftWord : cone a 9%16=8 := by
-    have h := window s update A x 24 9 0 4 (by decide)
-    exact h.trans target
-  have rightWord : cone b 8%16=10 := by
-    have h := window s update (A+9) (x+3) 20 8 0 4 (by decide)
-    rw [show A+9+8=A+17 by omega,show x+3+((8+0 : Nat) : Int)=x+11 by omega] at h
-    exact h.trans last
-  have white := to_white i ⟨a/2048,by omega⟩
-  change cone (seedA i.val+2048*(a/2048)) 9%16=8 →
-    (cone (seedA i.val+2048*(a/2048)) 9).testBit 5=false at white
-  rw [aeq] at white
-  have black := to_black j ⟨b/1024,by omega⟩
-  change cone (seedB j.val+1024*(b/1024)) 8%16=10 →
-    (seedB j.val+1024*(b/1024)).testBit 11=true at black
-  rw [beq] at black
-  have onLeft : (cone a 9).testBit 5=s (A+9) (x+14) :=
-    read s update A x 24 9 5 (by decide)
-  have onRight := sample_bit s (A+9) (x+3) 20 11 (by decide)
-  rw [show x+3+((11 : Nat) : Int)=x+14 by omega] at onRight
-  have impossible : false=true :=
-    (white leftWord).symm.trans (onLeft.trans (onRight.symm.trans (black rightWord)))
+  change (w >>> 6)%16=sample s (A+9) ((x+3)+6) 4 at sub
+  rw [show (x+3)+6=x+9 by omega,eq] at sub
+  have white := forces_white s update A x initial (sub.symm.trans (middle_top j))
+  have target : sample s ((A+9)+8) ((x+3)+8) 4=10 := by
+    rw [show (A+9)+8=A+17 by omega,show (x+3)+8=x+11 by omega]
+    exact last
+  have black := forces_black s update (A+9) (x+3) middle target
+  rw [show (x+3)+11=x+14 by omega] at black
+  have impossible : false=true := white.symm.trans black
   contradiction
 
+#print axioms forces_white
+#print axioms forces_black
 #print axioms obstruction
 end W51.ForbiddenRelay
