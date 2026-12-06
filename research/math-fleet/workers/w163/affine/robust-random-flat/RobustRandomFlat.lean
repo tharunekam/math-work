@@ -30,7 +30,7 @@ theorem touched_le_weight (r : List Bool) :
   | cons b bs ih =>
       cases b with
       | false => simpa [touched, markWeight] using ih
-      | true => simp [touched, markWeight]
+      | true => simp [touched, markWeight] <;> omega
 
 theorem touched_le_marks (rows : List (List Bool)) :
     touchedCount rows ≤ totalMarks rows := by
@@ -75,8 +75,7 @@ theorem tetraGauge (a b c d ab ac ad bc bd cd : Bool) :
     xor4 (a ^^ tri ab ac bc) (b ^^ tri ab ad bd)
       (c ^^ tri ac ad cd) (d ^^ tri bc bd cd) =
       xor4 a b c d := by
-  rw [xor4_distrib, tetra_coboundary]
-  cases xor4 a b c d <;> decide
+  rw [xor4_distrib, tetra_coboundary] <;> cases xor4 a b c d <;> decide
 
 theorem noEdit (a b c d e f g h : Bool)
     (he : e = false) (hf : f = false) (hg : g = false) (hh : h = false) :
