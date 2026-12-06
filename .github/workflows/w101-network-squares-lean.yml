@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: aa97111ecfcfb71a453a6e6f9e12fe33fd2d310d1
+          ref: 1732e9ff3eb1d610f4070b5dc73d7935b7689733
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -45,7 +45,7 @@ jobs:
           top="$PWD"
           mkdir results
           git -C work rev-parse HEAD | tee results/work.sha
-          test "$(git -C work rev-parse HEAD)" = d759a4fff7987393a5f08275a5c2c29b7cac67b2
+          test "$(git -C work rev-parse HEAD)" = 1732e9ff3eb1d610f4070b5dc73d7935b7689733
           sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/NetworkDomino70.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
           test "$(git -C upstream rev-parse HEAD)" = 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
           test "$(jq -r '.meta.upstreamCommit' upstream/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
