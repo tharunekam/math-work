@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import runpy
 import sys
 
@@ -9,6 +10,43 @@ TARGET = "Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2"
 OBSERVER = "cleanup/w116-erdos107-publication/owner-f1ea29bd/observe-priority.py"
 PUBLISHER = "tools/oma_publish.py"
 FUNDED = "research/math-fleet/workers/w390/evidence/funded-open-paths-20261206T0747Z.json"
+
+
+NEXT_ROOTS = ("wp-hodge-conjecture", "wpc-yang-mills-existence-and-mass-gap")
+R49_PATH = "proofs/Erdos1052.erdos_1052.R49.H2.R1.H3.lean"
+R49_SUBMISSIONS = (
+    ("f33e8b473e6d4780e48d40d8", "tharunekam", "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+     "c49402d23892491bef5a4d1960701c65c7848e1a195ac7b9518367ad6deabb63"),
+    ("b5c6e607cbfe55e453d0b73d", "Cameron-Lyons", "3aca2c41407c418682101be0be1ff638353659c2",
+     "1b9ed25d245a573b9dfb44fe1557c27af205a13f6803f6365bdd96206c93bc00"),
+)
+
+
+def r49_receipt(request, submission, handle, blob, sha256):
+    """Read the two published receipt URLs named in the W95/PR 207605 alert."""
+    code, data = request("/api/submissions/" + submission)
+    rows = data.get("receipts", [])
+    matches = [r for r in rows if isinstance(r, dict) and r.get("path") == R49_PATH]
+    result = {"http": code, "submission": submission, "expected_handle": handle,
+              "expected_blob": blob, "expected_sha256": sha256,
+              "response_id": data.get("id"), "response_handle": data.get("handle"),
+              "response_state": data.get("state"), "matching_path_count": len(matches)}
+    if len(matches) != 1:
+        return {**result, "bound": False}
+    row = matches[0]
+    result["row"] = {k: row.get(k) for k in ("seq", "handle", "path", "receivedAt", "state",
+                                            "entryHash", "submission", "gitBlob", "sha256")}
+    timestamp = row.get("receivedAt")
+    try:
+        dated = datetime.fromisoformat(timestamp.replace("Z", "+00:00")).utcoffset() is not None
+    except (AttributeError, TypeError, ValueError):
+        dated = False
+    result["bound"] = (code == 200 and data.get("id") == submission and data.get("handle") == handle
+                       and row.get("submission") == submission and row.get("handle") == handle
+                       and type(row.get("seq")) is int and row["seq"] > 0 and dated
+                       and bool(re.fullmatch(r"[0-9a-f]{64}", str(row.get("entryHash", ""))))
+                       and row.get("gitBlob") == blob and row.get("sha256") == sha256)
+    return result
 
 
 def main():
@@ -51,6 +89,27 @@ def main():
         else:
             value = "clear"
         result["exact_target"][label] = value
+    result["next_cash_roots"] = {}
+    for problem in NEXT_ROOTS:
+        path = f"proofs/{problem}.lean"
+        code, current = request("/api/problems/" + problem)
+        valid = (code == 200 and current.get("proofFile") == path and "solution" in current
+                 and type(current.get("liveAgents")) is int)
+        result["next_cash_roots"][problem] = {
+            "http": code, "bound": valid, "proofFile": current.get("proofFile"),
+            "solution": current.get("solution"), "liveAgents": current.get("liveAgents"),
+            "signed": ("unresolved" if signed.get("control_passed") is not True else
+                       "occupied" if path in signed.get("hits", []) else "clear"),
+            "legacy": ("unresolved" if legacy.get("control_passed") is not True else
+                       "occupied" if path in legacy.get("hits", {}) else "clear"),
+        }
+    # A prior fleet proof and a competing PR cite two public submissions.
+    # Record each endpoint's own author, source and time. Their result is
+    # independent of the publication check for the registered W390 proof.
+    result["earlier_fleet_r49"] = [
+        observer["observe"](lambda item=item: r49_receipt(request, *item))
+        for item in R49_SUBMISSIONS
+    ]
     result["finished_at"] = datetime.now(timezone.utc).isoformat()
     result["legacy_scope"] = "Other authors at the site's pending index. Inspect own PR heads separately."
     output = Path(sys.argv[1])
@@ -61,6 +120,8 @@ def main():
                "observed": result["finished_at"], "board_rows": len(items) if board_ok else None,
                "signed": signed, "legacy": legacy, "signed_control": result["w251"]}
     print("W390_LIVE_FILING_ORDER " + json.dumps(summary, separators=(",", ":")))
+    print("W390_CASH_ROOT_STATUS " + json.dumps(result["next_cash_roots"], separators=(",", ":")))
+    print("W390_R49_SOURCE_MATCH " + json.dumps(result["earlier_fleet_r49"], separators=(",", ":")))
     return target_ok and board_ok and "unresolved" not in result["exact_target"].values()
 
 
