@@ -16,7 +16,7 @@ theorem full_order_type_of_locally_finite (a : Ordinal.{0}) (ha : Order.IsSuccLi
     (G : SimpleGraph a.ToType) (hfin : ∀ x, (G.neighborSet x).Finite) :
     ∃ S : Set a.ToType, G.IsIndepSet S ∧ typeLT S = a := by
   classical
-  obtain ⟨b, rfl⟩ := (Ordinal.isSuccLimit_iff_omega0_dvd.mp ha).2
+  obtain ⟨b, rfl⟩ := (Ordinal.isSuccPrelimit_iff_omega0_dvd.mp ha.isSuccPrelimit)
   let L := Prod.Lex (fun i j : b.ToType => i < j) (fun n m : ℕ => n < m)
   have hL : Ordinal.type L = ω*b := by
     change Ordinal.type (Prod.Lex (fun i j : b.ToType => i < j) (fun n m : ℕ => n < m)) = _
@@ -44,7 +44,7 @@ theorem full_order_type_of_locally_finite (a : Ordinal.{0}) (ha : Order.IsSuccLi
         intro x y
         change e (grow x) < e (grow y) ↔ L x y
         exact e.map_rel_iff.trans grow.map_rel_iff }
-  exact ⟨T,trans,le_antisymm up (hL ▸ embed.ordinal_type_le)⟩
+  exact ⟨T,trans,le_antisymm up (by simpa only [hL] using embed.ordinal_type_le)⟩
 
 end OrdinalRay
 
