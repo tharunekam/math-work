@@ -38,6 +38,12 @@ The canonical reduction R2.H2 asks for a support of complex dimension at most \(
 
 These developments await native verification. The original Hodge conclusion also requires the stronger dimension-\(k\) support for degree-\(2k\) classes satisfying the period tests.
 
+## Related Lean developments
+
+Tau Ceti independently develops the Hermitian projector model, semialgebraic projection, and sign determination. Its projector construction also uses homogeneous equations on columns. The W863 matrix result gives finite real equations in the exact registered coordinates. Tau Ceti’s proof of the real projection theorem first appeared on its main branch with Lean 4.35.0-rc3. The registered checker requires Lean 4.33.1. Its current Lefschetz theorems for transverse complete intersections impose explicit Jacobian hypotheses. [Projector embedding](https://github.com/TauCetiProject/TauCeti/blob/1d5eabdc0c026234b039aed9854b72260e11d623/TauCeti/Geometry/RealAlgebraic/HermitianProjectorEmbedding.lean) · [First projection proof](https://github.com/TauCetiProject/TauCeti/blob/74f8beddbd4d058c16907735791bed726848b3cb/TauCeti/Geometry/RealAlgebraic/CAD/Existence.lean) · [Sign determination](https://github.com/TauCetiProject/TauCeti/blob/1d5eabdc0c026234b039aed9854b72260e11d623/TauCeti/Geometry/RealAlgebraic/SignDetermination/WholeLine.lean)
+
+The worker contains independent real-line sampling and sign-count formulas using the pinned Mathlib. The line-sampling argument uses Rolle's theorem and the intermediate value theorem. The count calculation inverts the three values of each test sign pointwise. Neither construction yet proves projection closure for families of polynomials with parameters. [Sampling](W863SampleTails.lean) · [Sign counts](W863TarskiSigns.lean)
+
 ## Independent arithmetic checks
 
 All 16,016 simplex-moment comparisons agreed in dimensions one through six and total degree through seven. An independent program also expanded 5,913 oriented barycentric subdivision cells through degree six and checked repeated vertices, affine naturality, and rounding weights. The records identify the programs and their inputs. [Simplex moments](examples/simplex-ftc-exact.json) · [Subdivision checks](verification/subdivision-exact-results.json)
