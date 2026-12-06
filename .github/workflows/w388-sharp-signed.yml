@@ -1,0 +1,70 @@
+name: W388 exact variable-displacement saving for signed Jacobsthal intervals
+on:
+  push:
+    branches: [verification/w388-wheel-residue-gaps-20261205]
+    paths:
+      - '.github/workflows/w388-sharp-signed.yml'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper/sharp-signed/*.py'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper/sharp-signed/*.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper/sharp-signed
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: francoisbrunel/open-math-agents
+          ref: 12a9f5d8f7fd3a39b7e3fafe4c5c168491243bb2
+          path: brunel
+          persist-credentials: false
+          sparse-checkout: research/erdos687
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openai/math
+          ref: fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+          path: openai
+          persist-credentials: false
+          sparse-checkout: lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+          sparse-checkout: |
+            FormalConjectures/ErdosProblems
+            FormalConjectures/GreensOpenProblems
+      - name: Install pinned compiler and restore matching Mathlib
+        run: |
+          set -euo pipefail
+          mkdir result
+          archive="$RUNNER_TEMP/lean-4.34.1-linux.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4 "$archive" | sha256sum -c
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.34.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+          test "$(cat openai/lean/lean-toolchain)" = leanprover/lean4:v4.34.1
+          cd openai/lean
+          good=0
+          for attempt in 1 2 3; do
+            if lake exe cache get >../../result/mathlib-cache.log 2>&1; then good=1; break; fi
+          done
+          test "$good" = 1
+      - name: Rebuild original donor closure and audit the exact signed statement
+        run: python3 worker/research/math-fleet/workers/w388/verification/wheel-gap-census/logarithmic-upper/sharp-signed/verify.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w388-sharp-signed-${{ github.sha }}
+          path: result/
+          retention-days: 30
