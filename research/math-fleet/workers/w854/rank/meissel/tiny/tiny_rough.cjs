@@ -48,8 +48,8 @@ end W854.TinyRough
   const start=source.indexOf("namespace W854.MeisselRough"),end=source.indexOf("end W854.MeisselRough",start);
   if(start<0||end<start)throw Error("Missing rough-count declarations");
   let n=0;
-  const body=source.slice(start,end).replace(/^(theorem rough_\d+ : roughFor WheelTableA10425.fast \d+ \d+ = \d+ :=) by decide \+kernel$/gm,
-    (_,head)=>{n++;return head+" W854.TinyRough.fromTiny (by decide +kernel)";});
+  const body=source.slice(start,end).replace("namespace W854.MeisselRough","namespace W854.MeisselRough\nopen W854.TinyRough (fromTiny)").replace(/^(theorem rough_\d+ : roughFor WheelTableA10425.fast \d+ \d+ = \d+ :=) by decide \+kernel$/gm,
+    (_,head)=>{n++;return head+" fromTiny (by decide +kernel)";});
   if(n!==64)throw Error("Missing expected rough counts: "+n);
   const result=source.slice(0,start)+helpers+"\n"+body+source.slice(end);
   return {result, module:"import W854MeisselBridge\n\n"+helpers+"\n#print axioms W854.TinyRough.fromTiny\n",

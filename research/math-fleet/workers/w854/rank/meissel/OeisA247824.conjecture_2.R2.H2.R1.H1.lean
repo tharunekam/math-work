@@ -2781,7 +2781,10 @@ private theorem agree_range {bound : ℕ} (table : ℕ → ℕ)
     ∀ t, (((List.range (y+1)).filter (fun p => decide p.Prime)).reverse.foldr advance id) t =
       evalPhi table ((List.range (y+1)).filter (fun p => decide p.Prime)).reverse t := by
   induction y with
-  | zero => simp [List.range_succ,evalPhi]
+  | zero =>
+    have no_primes : (List.range (0+1)).filter (fun p : ℕ => decide p.Prime) = [] := by decide
+    intro t
+    rw [no_primes] <;> rfl
   | succ n ih =>
     have c : (n+1)^2 ≤ bound+1 :=
       le_trans (Nat.pow_le_pow_left (by omega : n+1 ≤ n+1+1) 2) cap
