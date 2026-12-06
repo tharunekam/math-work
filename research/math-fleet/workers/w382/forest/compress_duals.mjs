@@ -1,9 +1,9 @@
 
 export const geometricBounds = [[4, 3], [12, 8], [18, 11], [24, 14]];
 
-export function geometricRows() {
+export function geometricRows(bounds = geometricBounds) {
   const result = [];
-  for (const [width, capacity] of geometricBounds) {
+  for (const [width, capacity] of bounds) {
     for (let step = 1; (width - 1) * step < 90; step++) {
       for (let start = 0; start + (width - 1) * step < 90; start++) {
         const points = Array.from({length: width}, (_, i) => start + i * step);
