@@ -1,0 +1,79 @@
+{
+  "name": "Apply the official W160 owner-resume planner against live registry heads",
+  "on": {
+    "push": {
+      "branches": [
+        "verification/w160-owner-atomic-resume"
+      ],
+      "paths": [
+        ".github/workflows/w160-owner-atomic.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "write"
+  },
+  "jobs": {
+    "resume": {
+      "if": "github.repository == 'tharunekam/math-work'",
+      "runs-on": "ubuntu-slim",
+      "timeout-minutes": 8,
+      "steps": [
+        {
+          "name": "Read the scoped compare-and-swap driver",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/lease-recovery/"
+          }
+        },
+        {
+          "name": "Read the exact original planner invocation and W160 request",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "evidence",
+            "ref": "3775ca1388e10359168a591a30e3a48f187fabb8",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/lease-recovery/"
+          }
+        },
+        {
+          "name": "Read the active operations registry",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "agent-operations",
+            "path": "operations",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/agent-operations/CONTROL.json\n/tools/agent_claims.py"
+          }
+        },
+        {
+          "name": "Read the earlier claim registry independently",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "math-fleet-control",
+            "path": "legacy",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/CONTROL.json"
+          }
+        },
+        {
+          "name": "Run the published planner, guard both heads and verify the resulting W160 row",
+          "run": "test \"$(git -C control hash-object research/math-fleet/lease-recovery/guarded_apply.py)\" = 8c015c8d6fadb607be67dd560d4dcd8f8c39075c\npython3 -I control/research/math-fleet/lease-recovery/guarded_apply.py"
+        },
+        {
+          "name": "Preserve exact inputs, official proposal and observed result",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "w160-owner-resume-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "result/",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}
