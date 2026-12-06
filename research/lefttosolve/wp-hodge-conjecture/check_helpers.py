@@ -19,6 +19,19 @@ def run(command):
             "stdout": result.stdout, "stderr": result.stderr}
 
 
+def write_partial(output, result):
+    temp = output / "partial-receipt.tmp"
+    temp.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temp.replace(output / "partial-receipt.json")
+
+
+def report_module(output, result, worker, name, row):
+    write_partial(output, result)
+    print("W863_MODULE " + json.dumps(
+        {"worker": worker, "module": name, **row},
+        ensure_ascii=True, separators=(",", ":")), flush=True)
+
+
 def verify():
     source, registration, output, worker = sys.argv[1:]
     source, registration, output = (Path(p).resolve() for p in (source, registration, output))
@@ -62,15 +75,25 @@ def verify():
         for name, decls in modules.items():
             module = Path(name + ".lean")
             shutil.copyfile(source / module, module)
-            compiled = run(["lake", "env", "lean", "-o", str(lib / (name + ".olean")), str(module)])
-            row = {"sha256": digest(module), "compile": compiled, "declarations": decls,
+            imports = re.findall(r"^import (W863[A-Za-z0-9]+)\s*$",
+                                 module.read_text(encoding="utf-8"), flags=re.MULTILINE)
+            missing = [dep for dep in imports if dep not in result["modules"]]
+            if missing:
+                raise ValueError(f"{name} precedes its worker dependencies: {missing}")
+            row = {"sha256": digest(module), "declarations": decls, "imports": imports,
                    "axioms": {}, "passed": False}
             result["modules"][name] = row
+            blocked = [dep for dep in imports if not result["modules"][dep]["passed"]]
+            if blocked:
+                row["blocked_by"] = blocked
+                good = False
+                report_module(output, result, worker, name, row)
+                continue
+            compiled = run(["lake", "env", "lean", "-o", str(lib / (name + ".olean")), str(module)])
+            row["compile"] = compiled
             if compiled["exit_code"] != 0 or "warning:" in compiled["stdout"] + compiled["stderr"]:
                 good = False
-                print("W863_MODULE " + json.dumps({
-                    "worker": worker, "module": name, **row
-                }, ensure_ascii=True, separators=(",", ":")), flush=True)
+                report_module(output, result, worker, name, row)
                 continue
             audit = Path("W863Audit.lean")
             audit.write_text("import " + name + "\nset_option pp.width 1000\n" + "".join(
@@ -86,9 +109,7 @@ def verify():
             row["passed"] = (reply["exit_code"] == 0 and set(row["axioms"]) == set(decls)
                              and all(set(a) <= allowed for a in row["axioms"].values()))
             good &= row["passed"]
-            print("W863_MODULE " + json.dumps({
-                "worker": worker, "module": name, **row
-            }, ensure_ascii=True, separators=(",", ":")), flush=True)
+            report_module(output, result, worker, name, row)
     result["passed"] = good and len(result["modules"]) == len(modules)
     (output / "receipt.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n",
                                          encoding="utf-8")
