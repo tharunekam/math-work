@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T08:29:50.984Z",
+  "updated_at": "2026-12-06T08:40:18.896Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -218,7 +218,19 @@
       "scope": "The normalized natural derangement mean of the log likelihood ratio is nonnegative ⇒ the precise registered integer permanent inequality.",
       "run": 47626869786
     },
-    "run": 47621181937
+    "run": 47621181937,
+    "lipschitz_band_cancellation": {
+      "mode": "lemma",
+      "target": "oeis-a085807",
+      "source": "LipschitzBandCancellation.lean",
+      "sha256": "b8f1ff60afa4d9f7b020b201ddea7f16264b7280034ae0d7b87759589723845d",
+      "goal": "LipschitzBandCancellationExpected.lean",
+      "goal_sha256": "69bfea1c30d8b91bc57079d93e4f259128afdc6c686ef5a121dfbc0a7f4d62e6",
+      "declaration": "MathFleet.W853.lipschitz_band_cancellation",
+      "universe_count": 0,
+      "status": "candidate awaiting kernel",
+      "role": "Finite rearrangement proof of the cancellation estimate in the small-displacement argument."
+    }
   },
   "outer_five": {
     "scope": "Every nonidentity permutation of the five farthest weights strictly increases the permanent for every admissible dimension. Finite polynomial certificate, with exact integer replay.",
@@ -276,5 +288,11 @@
     "error": "research-notes/asymptotic/signed-minor-uniform-error.md",
     "scope": "Paper extension of the asymptotic argument to convex mixtures of all legal band orderings, including arbitrarily small displacements. Its derivative bounds all natural band cofactor sums for sufficiently large n. No explicit starting order or all-orders proof.",
     "root_verdict": null
+  },
+  "proposed_finite_threshold": {
+    "manuscript": "research-notes/asymptotic/effective-band-permanent-cutoff.md",
+    "endpoint": "2^(2^70)",
+    "status": "Under independent review; no all-orders or Lean verdict.",
+    "adjacent": "research-notes/asymptotic/effective-adjacent-bands.md"
   }
 }
