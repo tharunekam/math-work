@@ -1,0 +1,548 @@
+﻿2026-12-06T09:01:28.8523360Z Current runner version: '2.338.2'
+2026-12-06T09:01:28.8543349Z ##[group]Runner Image Provisioner
+2026-12-06T09:01:28.8544058Z Hosted Compute Agent
+2026-12-06T09:01:28.8544624Z Version: 20261111.635
+2026-12-06T09:01:28.8545143Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T09:01:28.8545762Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T09:01:28.8546393Z Worker ID: {0b1dc648-a644-4865-ac8b-38966db5fca5}
+2026-12-06T09:01:28.8546952Z Region: westus2
+2026-12-06T09:01:28.8547453Z Cloud: Azure
+2026-12-06T09:01:28.8547904Z ##[endgroup]
+2026-12-06T09:01:28.8549228Z ##[group]Operating System
+2026-12-06T09:01:28.8549794Z Ubuntu
+2026-12-06T09:01:28.8550223Z 26.04.1
+2026-12-06T09:01:28.8550931Z LTS
+2026-12-06T09:01:28.8551359Z ##[endgroup]
+2026-12-06T09:01:28.8552038Z ##[group]Runner Image
+2026-12-06T09:01:28.8552652Z Image: ubuntu-26.04
+2026-12-06T09:01:28.8553112Z Version: 20261129.15.1
+2026-12-06T09:01:28.8554156Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T09:01:28.8555399Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T09:01:28.8556241Z ##[endgroup]
+2026-12-06T09:01:28.8557093Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T09:01:28.8558883Z Contents: read
+2026-12-06T09:01:28.8559374Z Metadata: read
+2026-12-06T09:01:28.8559933Z ##[endgroup]
+2026-12-06T09:01:28.8561795Z Secret source: Actions
+2026-12-06T09:01:28.8562653Z Cache mode: write
+2026-12-06T09:01:28.8563399Z Prepare workflow directory
+2026-12-06T09:01:28.8967566Z Prepare all required actions
+2026-12-06T09:01:28.9025269Z Getting action download info
+2026-12-06T09:01:29.2224755Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T09:01:29.3116609Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T09:01:29.5222790Z Complete job name: Compile and freshly audit direct simplex group 0
+2026-12-06T09:01:29.5844548Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T09:01:29.5845347Z with:
+2026-12-06T09:01:29.5845726Z   ref: 02c92b7a3ade75acc045b9a7dd889ffc2e30def7
+2026-12-06T09:01:29.5846206Z   path: evidence
+2026-12-06T09:01:29.5846578Z   persist-credentials: false
+2026-12-06T09:01:29.5847003Z   sparse-checkout-cone-mode: false
+2026-12-06T09:01:29.5850522Z   sparse-checkout: /research/math-fleet/workers/w160/vega16/nine/Interpolation.lean
+/research/math-fleet/workers/w160/vega16/nine/Midpoint.lean
+/research/math-fleet/workers/w160/vega16/ten/lean/TenPacket.lean
+/research/math-fleet/workers/w160/vega16/ten/lean/TenMeaning.lean
+/research/math-fleet/workers/w160/vega16/ten/lean/TenCover.lean
+/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/
+/research/math-fleet/workers/w160/vega16/ten/polytope.json
+/research/math-fleet/workers/w160/vega16/ten/triangulation.json
+/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs
+/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+/research/math-fleet/workers/w160/vega16/ten/hosted-regions/
+2026-12-06T09:01:29.5854246Z   repository: tharunekam/math-work
+2026-12-06T09:01:29.5857498Z   token: ***
+2026-12-06T09:01:29.5857844Z   ssh-strict: true
+2026-12-06T09:01:29.5858203Z   ssh-user: git
+2026-12-06T09:01:29.5858545Z   clean: true
+2026-12-06T09:01:29.5858923Z   fetch-depth: 1
+2026-12-06T09:01:29.5859274Z   fetch-tags: false
+2026-12-06T09:01:29.5859634Z   show-progress: true
+2026-12-06T09:01:29.5859996Z   lfs: false
+2026-12-06T09:01:29.5860327Z   submodules: false
+2026-12-06T09:01:29.5860690Z   set-safe-directory: true
+2026-12-06T09:01:29.5861105Z   allow-unsafe-pr-checkout: false
+2026-12-06T09:01:29.5861847Z env:
+2026-12-06T09:01:29.5862165Z   W160_GROUP: 0
+2026-12-06T09:01:29.5862506Z ##[endgroup]
+2026-12-06T09:01:29.8496522Z Syncing repository: tharunekam/math-work
+2026-12-06T09:01:29.8498078Z ##[group]Getting Git version info
+2026-12-06T09:01:29.8499080Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-06T09:01:29.8500039Z [command]/usr/bin/git version
+2026-12-06T09:01:29.8515925Z git version 2.56.1
+2026-12-06T09:01:29.8530914Z ##[endgroup]
+2026-12-06T09:01:29.8540784Z Temporarily overriding HOME='/home/runner/work/_temp/737c3e9e-7919-4070-9e8d-84efba776e07' before making global git config changes
+2026-12-06T09:01:29.8542316Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T09:01:29.8544572Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T09:01:29.8598414Z ##[group]Initializing the repository
+2026-12-06T09:01:29.8602521Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-06T09:01:29.8681925Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T09:01:29.8683028Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T09:01:29.8684165Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T09:01:29.8684890Z hint: call:
+2026-12-06T09:01:29.8685314Z hint:
+2026-12-06T09:01:29.8685810Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T09:01:29.8686458Z hint:
+2026-12-06T09:01:29.8687122Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T09:01:29.8687968Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T09:01:29.8688753Z hint:
+2026-12-06T09:01:29.8689172Z hint: 	git branch -m <name>
+2026-12-06T09:01:29.8689626Z hint:
+2026-12-06T09:01:29.8690220Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T09:01:29.8693493Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-06T09:01:29.8700970Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T09:01:29.8799332Z ##[endgroup]
+2026-12-06T09:01:29.8800271Z ##[group]Disabling automatic garbage collection
+2026-12-06T09:01:29.8802350Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T09:01:29.8828786Z ##[endgroup]
+2026-12-06T09:01:29.8829448Z ##[group]Setting up auth
+2026-12-06T09:01:29.8833759Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:01:29.8861093Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T09:01:29.9236949Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:01:29.9267952Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T09:01:29.9511958Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:01:29.9540620Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T09:01:29.9769265Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T09:01:29.9802048Z ##[endgroup]
+2026-12-06T09:01:29.9802723Z ##[group]Fetching the repository
+2026-12-06T09:01:29.9811902Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 02c92b7a3ade75acc045b9a7dd889ffc2e30def7
+2026-12-06T09:01:30.2493786Z From https://github.com/tharunekam/math-work
+2026-12-06T09:01:30.2504723Z  * branch            02c92b7a3ade75acc045b9a7dd889ffc2e30def7 -> FETCH_HEAD
+2026-12-06T09:01:30.2513488Z ##[endgroup]
+2026-12-06T09:01:30.2514453Z ##[group]Determining the checkout info
+2026-12-06T09:01:30.2515557Z ##[endgroup]
+2026-12-06T09:01:30.2516503Z ##[group]Setting up sparse checkout
+2026-12-06T09:01:30.2517732Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T09:01:30.2535309Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T09:01:30.2558534Z .git/info/sparse-checkout
+2026-12-06T09:01:30.2564055Z ##[endgroup]
+2026-12-06T09:01:30.2564775Z ##[group]Checking out the ref
+2026-12-06T09:01:30.2567567Z [command]/usr/bin/git checkout --progress --force 02c92b7a3ade75acc045b9a7dd889ffc2e30def7
+2026-12-06T09:01:30.7195834Z Note: switching to '02c92b7a3ade75acc045b9a7dd889ffc2e30def7'.
+2026-12-06T09:01:30.7199467Z 
+2026-12-06T09:01:30.7200084Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T09:01:30.7201137Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T09:01:30.7202626Z state without impacting any branches by switching back to a branch.
+2026-12-06T09:01:30.7203306Z 
+2026-12-06T09:01:30.7203805Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T09:01:30.7205063Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T09:01:30.7205750Z 
+2026-12-06T09:01:30.7206048Z   git switch -c <new-branch-name>
+2026-12-06T09:01:30.7206513Z 
+2026-12-06T09:01:30.7206861Z Or undo this operation with:
+2026-12-06T09:01:30.7207443Z 
+2026-12-06T09:01:30.7207711Z   git switch -
+2026-12-06T09:01:30.7208102Z 
+2026-12-06T09:01:30.7208693Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T09:01:30.7209496Z 
+2026-12-06T09:01:30.7210228Z HEAD is now at 02c92b7 Compile the 16 newly certified disjoint W160 roots in two bounded native groups
+2026-12-06T09:01:30.7213120Z ##[endgroup]
+2026-12-06T09:01:30.7248310Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T09:01:30.7270028Z 02c92b7a3ade75acc045b9a7dd889ffc2e30def7
+2026-12-06T09:01:30.7278660Z ##[group]Removing auth
+2026-12-06T09:01:30.7282258Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:01:30.7309514Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T09:01:30.7547774Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:01:30.7567115Z http.https://github.com/.extraheader
+2026-12-06T09:01:30.7575311Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T09:01:30.7603556Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T09:01:30.7832086Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:01:30.7856778Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T09:01:30.8085677Z ##[endgroup]
+2026-12-06T09:01:30.8501935Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T09:01:30.8503244Z with:
+2026-12-06T09:01:30.8504082Z   repository: google-deepmind/formal-conjectures
+2026-12-06T09:01:30.8505222Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T09:01:30.8506240Z   path: formal
+2026-12-06T09:01:30.8507009Z   persist-credentials: false
+2026-12-06T09:01:30.8515619Z   token: ***
+2026-12-06T09:01:30.8516365Z   ssh-strict: true
+2026-12-06T09:01:30.8517123Z   ssh-user: git
+2026-12-06T09:01:30.8517948Z   clean: true
+2026-12-06T09:01:30.8518732Z   sparse-checkout-cone-mode: true
+2026-12-06T09:01:30.8519656Z   fetch-depth: 1
+2026-12-06T09:01:30.8520420Z   fetch-tags: false
+2026-12-06T09:01:30.8521191Z   show-progress: true
+2026-12-06T09:01:30.8522160Z   lfs: false
+2026-12-06T09:01:30.8522884Z   submodules: false
+2026-12-06T09:01:30.8523670Z   set-safe-directory: true
+2026-12-06T09:01:30.8524565Z   allow-unsafe-pr-checkout: false
+2026-12-06T09:01:30.8525725Z env:
+2026-12-06T09:01:30.8526473Z   W160_GROUP: 0
+2026-12-06T09:01:30.8527210Z ##[endgroup]
+2026-12-06T09:01:30.9222195Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T09:01:30.9225389Z ##[group]Getting Git version info
+2026-12-06T09:01:30.9227711Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-06T09:01:30.9248963Z [command]/usr/bin/git version
+2026-12-06T09:01:30.9280991Z git version 2.56.1
+2026-12-06T09:01:30.9295992Z ##[endgroup]
+2026-12-06T09:01:30.9305817Z Temporarily overriding HOME='/home/runner/work/_temp/df7b8944-368b-4c89-9883-ae4927af169a' before making global git config changes
+2026-12-06T09:01:30.9308734Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T09:01:30.9311275Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T09:01:30.9335749Z ##[group]Initializing the repository
+2026-12-06T09:01:30.9339464Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-06T09:01:30.9376181Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T09:01:30.9379300Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T09:01:30.9382524Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T09:01:30.9384931Z hint: call:
+2026-12-06T09:01:30.9386284Z hint:
+2026-12-06T09:01:30.9387762Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T09:01:30.9389521Z hint:
+2026-12-06T09:01:30.9391357Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T09:01:30.9393470Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T09:01:30.9394944Z hint:
+2026-12-06T09:01:30.9396249Z hint: 	git branch -m <name>
+2026-12-06T09:01:30.9397632Z hint:
+2026-12-06T09:01:30.9399343Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T09:01:30.9402305Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-06T09:01:30.9406816Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T09:01:30.9418211Z ##[endgroup]
+2026-12-06T09:01:30.9419927Z ##[group]Disabling automatic garbage collection
+2026-12-06T09:01:30.9421130Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T09:01:30.9448243Z ##[endgroup]
+2026-12-06T09:01:30.9449470Z ##[group]Setting up auth
+2026-12-06T09:01:30.9452481Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:01:30.9479268Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T09:01:30.9738079Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:01:30.9766367Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T09:01:30.9994132Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:01:31.0021078Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T09:01:31.0246379Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T09:01:31.0279993Z ##[endgroup]
+2026-12-06T09:01:31.0281305Z ##[group]Fetching the repository
+2026-12-06T09:01:31.0288196Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T09:01:31.4108424Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T09:01:31.4110604Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T09:01:31.4115167Z ##[endgroup]
+2026-12-06T09:01:31.4116416Z ##[group]Determining the checkout info
+2026-12-06T09:01:31.4119095Z ##[endgroup]
+2026-12-06T09:01:31.4119931Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T09:01:31.4166067Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T09:01:31.4190624Z ##[group]Checking out the ref
+2026-12-06T09:01:31.4193530Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T09:01:31.5330894Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T09:01:31.5332317Z 
+2026-12-06T09:01:31.5333174Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T09:01:31.5335097Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T09:01:31.5337315Z state without impacting any branches by switching back to a branch.
+2026-12-06T09:01:31.5338527Z 
+2026-12-06T09:01:31.5339455Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T09:01:31.5341694Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T09:01:31.5342900Z 
+2026-12-06T09:01:31.5343447Z   git switch -c <new-branch-name>
+2026-12-06T09:01:31.5344335Z 
+2026-12-06T09:01:31.5344824Z Or undo this operation with:
+2026-12-06T09:01:31.5345618Z 
+2026-12-06T09:01:31.5346024Z   git switch -
+2026-12-06T09:01:31.5346561Z 
+2026-12-06T09:01:31.5347492Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T09:01:31.5348857Z 
+2026-12-06T09:01:31.5350330Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T09:01:31.5354406Z ##[endgroup]
+2026-12-06T09:01:31.5379359Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T09:01:31.5400877Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T09:01:31.5408662Z ##[group]Removing auth
+2026-12-06T09:01:31.5411551Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:01:31.5436816Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T09:01:31.5666198Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:01:31.5684972Z http.https://github.com/.extraheader
+2026-12-06T09:01:31.5690480Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T09:01:31.5717860Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T09:01:31.5944820Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:01:31.5971845Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T09:01:31.6200458Z ##[endgroup]
+2026-12-06T09:01:31.6350607Z ##[group]Run set -euo pipefail
+2026-12-06T09:01:31.6351848Z [36;1mset -euo pipefail[0m
+2026-12-06T09:01:31.6353330Z [36;1minstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-06T09:01:31.6355670Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check[0m
+2026-12-06T09:01:31.6357702Z [36;1msh "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-06T09:01:31.6359006Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T09:01:31.6394717Z shell: /usr/bin/bash -e {0}
+2026-12-06T09:01:31.6395870Z env:
+2026-12-06T09:01:31.6396827Z   W160_GROUP: 0
+2026-12-06T09:01:31.6397879Z ##[endgroup]
+2026-12-06T09:01:31.6508623Z evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-06T09:01:31.6651760Z info: downloading installer
+2026-12-06T09:01:31.8552566Z ##[group]Run python3 -I evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/check-native.py
+2026-12-06T09:01:31.8553773Z [36;1mpython3 -I evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/check-native.py[0m
+2026-12-06T09:01:31.8586681Z shell: /usr/bin/bash -e {0}
+2026-12-06T09:01:31.8587351Z env:
+2026-12-06T09:01:31.8587954Z   W160_GROUP: 0
+2026-12-06T09:01:31.8588573Z ##[endgroup]
+2026-12-06T09:01:31.9000645Z CERTIFICATE GROUP 0 [152, 203, 294, 545, 647, 663, 683, 796]
+2026-12-06T09:01:32.3233742Z COMMAND replay-152 0 fb8a9a174b82745a7c188aad08d3919b352efe64e0e4b9af81cf0539fc3a7c47 ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/replay-direct.mjs', '152']
+2026-12-06T09:01:32.3234684Z BEGIN RAW replay-152 154 fb8a9a174b82745a7c188aad08d3919b352efe64e0e4b9af81cf0539fc3a7c47
+2026-12-06T09:01:32.3235362Z {"root":152,"positive_leaves":127,"prior_leaves_revalidated":33,"new_leaves":94,"new_internal_splits":79,"policy_rows":2341,"weighted_cross_checks":6985}
+2026-12-06T09:01:32.3235783Z 
+2026-12-06T09:01:32.3235863Z END RAW replay-152
+2026-12-06T09:01:32.4381094Z COMMAND emit-152 0 9a910d9042f1b874e7a2e1027790a6572647bf8063e55c8f54c04bb44f511313 ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-152.json', '152', '/home/runner/work/math-work/math-work/result/sources/Root152.lean']
+2026-12-06T09:01:32.4383111Z BEGIN RAW emit-152 58 9a910d9042f1b874e7a2e1027790a6572647bf8063e55c8f54c04bb44f511313
+2026-12-06T09:01:32.4383515Z {"simplex":152,"halves":1230,"leaves":127,"internal":126}
+2026-12-06T09:01:32.4383697Z 
+2026-12-06T09:01:32.4383777Z END RAW emit-152
+2026-12-06T09:01:32.6048609Z COMMAND replay-203 0 bad4b8081c58a055d9b065d8f1526a01325447522aec68919485eda40a9d4710 ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/replay-direct.mjs', '203']
+2026-12-06T09:01:32.6050169Z BEGIN RAW replay-203 152 bad4b8081c58a055d9b065d8f1526a01325447522aec68919485eda40a9d4710
+2026-12-06T09:01:32.6051529Z {"root":203,"positive_leaves":34,"prior_leaves_revalidated":13,"new_leaves":21,"new_internal_splits":19,"policy_rows":541,"weighted_cross_checks":1870}
+2026-12-06T09:01:32.6052217Z 
+2026-12-06T09:01:32.6052505Z END RAW replay-203
+2026-12-06T09:01:32.6697687Z COMMAND emit-203 0 d4d8f1deaeadb54e503e1ab16a1696e009652f1173eec9970ebb9f01f7610218 ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-203.json', '203', '/home/runner/work/math-work/math-work/result/sources/Root203.lean']
+2026-12-06T09:01:32.6699091Z BEGIN RAW emit-203 55 d4d8f1deaeadb54e503e1ab16a1696e009652f1173eec9970ebb9f01f7610218
+2026-12-06T09:01:32.6699519Z {"simplex":203,"halves":354,"leaves":34,"internal":33}
+2026-12-06T09:01:32.6699726Z 
+2026-12-06T09:01:32.6699803Z END RAW emit-203
+2026-12-06T09:01:32.8346343Z COMMAND replay-294 0 8663f32f1da8cdf7ba63f77f7e2e4104450225f66a624bca4b64bd151da0d41a ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/replay-direct.mjs', '294']
+2026-12-06T09:01:32.8347793Z BEGIN RAW replay-294 152 8663f32f1da8cdf7ba63f77f7e2e4104450225f66a624bca4b64bd151da0d41a
+2026-12-06T09:01:32.8348705Z {"root":294,"positive_leaves":68,"prior_leaves_revalidated":15,"new_leaves":53,"new_internal_splits":50,"policy_rows":843,"weighted_cross_checks":3740}
+2026-12-06T09:01:32.8349125Z 
+2026-12-06T09:01:32.8349201Z END RAW replay-294
+2026-12-06T09:01:32.8992729Z COMMAND emit-294 0 7c4bf566cfdeffbba07126bb1cda3f1b612912d042b033b2e84c9632bfd50a74 ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-294.json', '294', '/home/runner/work/math-work/math-work/result/sources/Root294.lean']
+2026-12-06T09:01:32.8994984Z BEGIN RAW emit-294 55 7c4bf566cfdeffbba07126bb1cda3f1b612912d042b033b2e84c9632bfd50a74
+2026-12-06T09:01:32.8995589Z {"simplex":294,"halves":398,"leaves":68,"internal":67}
+2026-12-06T09:01:32.8995883Z 
+2026-12-06T09:01:32.8996001Z END RAW emit-294
+2026-12-06T09:01:33.0645246Z COMMAND replay-545 0 b95a4567563b87915a5493ebf2fa664a60ce55046a0f2db771a54da215e6c978 ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/replay-direct.mjs', '545']
+2026-12-06T09:01:33.0646750Z BEGIN RAW replay-545 154 b95a4567563b87915a5493ebf2fa664a60ce55046a0f2db771a54da215e6c978
+2026-12-06T09:01:33.0647801Z {"root":545,"positive_leaves":106,"prior_leaves_revalidated":39,"new_leaves":67,"new_internal_splits":57,"policy_rows":1207,"weighted_cross_checks":5830}
+2026-12-06T09:01:33.0648469Z 
+2026-12-06T09:01:33.0648587Z END RAW replay-545
+2026-12-06T09:01:33.1292353Z COMMAND emit-545 0 d9da0a9841a64a10eebbfefa2dddb303df87d9596557256e41253038611ebf9f ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-545.json', '545', '/home/runner/work/math-work/math-work/result/sources/Root545.lean']
+2026-12-06T09:01:33.1293700Z BEGIN RAW emit-545 57 d9da0a9841a64a10eebbfefa2dddb303df87d9596557256e41253038611ebf9f
+2026-12-06T09:01:33.1294077Z {"simplex":545,"halves":434,"leaves":106,"internal":105}
+2026-12-06T09:01:33.1294257Z 
+2026-12-06T09:01:33.1294328Z END RAW emit-545
+2026-12-06T09:01:33.2443370Z COMMAND replay-647 0 4e22c80c6915322c291d956b047097b38c086c8b6d154b736105a1352f62684f ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/replay-direct.mjs', '647']
+2026-12-06T09:01:33.2444289Z BEGIN RAW replay-647 152 4e22c80c6915322c291d956b047097b38c086c8b6d154b736105a1352f62684f
+2026-12-06T09:01:33.2444897Z {"root":647,"positive_leaves":60,"prior_leaves_revalidated":41,"new_leaves":19,"new_internal_splits":15,"policy_rows":693,"weighted_cross_checks":3300}
+2026-12-06T09:01:33.2445280Z 
+2026-12-06T09:01:33.2445364Z END RAW replay-647
+2026-12-06T09:01:33.3090913Z COMMAND emit-647 0 a56f4594c2dd21e193bb092c24f918439e750133eb8583a0ce0f92057c1675f4 ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-647.json', '647', '/home/runner/work/math-work/math-work/result/sources/Root647.lean']
+2026-12-06T09:01:33.3092935Z BEGIN RAW emit-647 55 a56f4594c2dd21e193bb092c24f918439e750133eb8583a0ce0f92057c1675f4
+2026-12-06T09:01:33.3093363Z {"simplex":647,"halves":344,"leaves":60,"internal":59}
+2026-12-06T09:01:33.3093558Z 
+2026-12-06T09:01:33.3093636Z END RAW emit-647
+2026-12-06T09:01:33.4743381Z COMMAND replay-663 0 75e151e9bdd9df9a34ba00d15dddc4e43fb2b7273f9322ec04da1f6c26c3fd48 ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/replay-direct.mjs', '663']
+2026-12-06T09:01:33.4744851Z BEGIN RAW replay-663 152 75e151e9bdd9df9a34ba00d15dddc4e43fb2b7273f9322ec04da1f6c26c3fd48
+2026-12-06T09:01:33.4745741Z {"root":663,"positive_leaves":56,"prior_leaves_revalidated":11,"new_leaves":45,"new_internal_splits":40,"policy_rows":848,"weighted_cross_checks":3080}
+2026-12-06T09:01:33.4746260Z 
+2026-12-06T09:01:33.4746368Z END RAW replay-663
+2026-12-06T09:01:33.5390592Z COMMAND emit-663 0 bc279912629996d21ea20dba71a12447bc049d2b281e102688e2f19e8df77655 ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-663.json', '663', '/home/runner/work/math-work/math-work/result/sources/Root663.lean']
+2026-12-06T09:01:33.5393048Z BEGIN RAW emit-663 55 bc279912629996d21ea20dba71a12447bc049d2b281e102688e2f19e8df77655
+2026-12-06T09:01:33.5393499Z {"simplex":663,"halves":373,"leaves":56,"internal":55}
+2026-12-06T09:01:33.5393691Z 
+2026-12-06T09:01:33.6538141Z END RAW emit-663
+2026-12-06T09:01:33.6539393Z COMMAND replay-683 0 c5c407cf5ff70960cf6f07947becb1477896f8d48c40219f8273e8773de0aafb ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/replay-direct.mjs', '683']
+2026-12-06T09:01:33.6540865Z BEGIN RAW replay-683 152 c5c407cf5ff70960cf6f07947becb1477896f8d48c40219f8273e8773de0aafb
+2026-12-06T09:01:33.6542050Z {"root":683,"positive_leaves":34,"prior_leaves_revalidated":11,"new_leaves":23,"new_internal_splits":20,"policy_rows":441,"weighted_cross_checks":1870}
+2026-12-06T09:01:33.6542556Z 
+2026-12-06T09:01:33.6542637Z END RAW replay-683
+2026-12-06T09:01:33.7186127Z COMMAND emit-683 0 f8c0daa9889e08507d29db345e7f9aaeef11dc65d621a63c185f81f0f94f022c ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-683.json', '683', '/home/runner/work/math-work/math-work/result/sources/Root683.lean']
+2026-12-06T09:01:33.7187483Z BEGIN RAW emit-683 55 f8c0daa9889e08507d29db345e7f9aaeef11dc65d621a63c185f81f0f94f022c
+2026-12-06T09:01:33.7187878Z {"simplex":683,"halves":218,"leaves":34,"internal":33}
+2026-12-06T09:01:33.7188058Z 
+2026-12-06T09:01:33.7188126Z END RAW emit-683
+2026-12-06T09:01:33.8834892Z COMMAND replay-796 0 d88458de5368765b401fae1f3f97a0c5b03c3ff67b9128efcc116893b414f24d ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/replay-direct.mjs', '796']
+2026-12-06T09:01:33.8836383Z BEGIN RAW replay-796 153 d88458de5368765b401fae1f3f97a0c5b03c3ff67b9128efcc116893b414f24d
+2026-12-06T09:01:33.8837319Z {"root":796,"positive_leaves":85,"prior_leaves_revalidated":28,"new_leaves":57,"new_internal_splits":49,"policy_rows":1038,"weighted_cross_checks":4675}
+2026-12-06T09:01:33.8837890Z 
+2026-12-06T09:01:33.8837971Z END RAW replay-796
+2026-12-06T09:01:33.9481855Z COMMAND emit-796 0 f4cb0d035babd5abe00333eed5dc61e62f59b68e4120e7d1d8ec9442e9ff8fdd ['node', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs', '/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-796.json', '796', '/home/runner/work/math-work/math-work/result/sources/Root796.lean']
+2026-12-06T09:01:33.9483957Z BEGIN RAW emit-796 55 f4cb0d035babd5abe00333eed5dc61e62f59b68e4120e7d1d8ec9442e9ff8fdd
+2026-12-06T09:01:33.9484564Z {"simplex":796,"halves":255,"leaves":85,"internal":84}
+2026-12-06T09:01:33.9484862Z 
+2026-12-06T09:01:33.9484958Z END RAW emit-796
+2026-12-06T09:01:47.5420872Z COMMAND install-lean 0 86173f3b34b1c7100febda4fc09bdec8606938bc42067f25eead0554d80c9839 ['elan', 'toolchain', 'install', 'leanprover/lean4:v4.33.1']
+2026-12-06T09:01:47.5422278Z BEGIN RAW install-lean 309 86173f3b34b1c7100febda4fc09bdec8606938bc42067f25eead0554d80c9839
+2026-12-06T09:01:47.5422818Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-06T09:01:47.5423721Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-06T09:01:47.5424083Z 
+2026-12-06T09:01:47.5424543Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T09:01:47.5425097Z 
+2026-12-06T09:01:47.5425101Z 
+2026-12-06T09:01:47.5425206Z END RAW install-lean
+2026-12-06T09:01:47.8596083Z COMMAND compiler 0 63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9 ['lean', '--version']
+2026-12-06T09:01:47.8597468Z BEGIN RAW compiler 106 63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9
+2026-12-06T09:01:47.8598423Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T09:01:47.8598925Z 
+2026-12-06T09:01:47.8599215Z END RAW compiler
+2026-12-06T09:03:10.6059852Z COMMAND mathlib-cache 0 da4c4e04abcb2ee08ad0e31d54de3da14105a125394b5024d612422532936d6b ['lake', 'exe', 'cache', 'get']
+2026-12-06T09:03:11.3934923Z COMMAND lean-path 0 24005f31b85ec9517d184628b17b52c31e1b14f3deae825f8c9a3e38ff5b01a5 ['lake', 'env', 'printenv', 'LEAN_PATH']
+2026-12-06T09:03:11.3935906Z BEGIN RAW lean-path 945 24005f31b85ec9517d184628b17b52c31e1b14f3deae825f8c9a3e38ff5b01a5
+2026-12-06T09:03:11.3940285Z /home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean
+2026-12-06T09:03:11.3943718Z 
+2026-12-06T09:03:11.3943798Z END RAW lean-path
+2026-12-06T09:03:16.1789702Z COMMAND module-Interpolation 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/Interpolation.olean', '/home/runner/work/math-work/math-work/result/sources/Interpolation.lean']
+2026-12-06T09:03:16.1792041Z BEGIN RAW module-Interpolation 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T09:03:16.1792879Z 
+2026-12-06T09:03:16.1793106Z END RAW module-Interpolation
+2026-12-06T09:03:20.2607775Z COMMAND module-Midpoint 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/Midpoint.olean', '/home/runner/work/math-work/math-work/result/sources/Midpoint.lean']
+2026-12-06T09:03:20.2609407Z BEGIN RAW module-Midpoint 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T09:03:20.2609926Z 
+2026-12-06T09:03:20.2610287Z END RAW module-Midpoint
+2026-12-06T09:03:23.9094039Z COMMAND module-TenPacket 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/TenPacket.olean', '/home/runner/work/math-work/math-work/result/sources/TenPacket.lean']
+2026-12-06T09:03:23.9095818Z BEGIN RAW module-TenPacket 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T09:03:23.9096583Z 
+2026-12-06T09:03:23.9096850Z END RAW module-TenPacket
+2026-12-06T09:03:28.5336914Z COMMAND module-TenMeaning 0 c458a8ac28b9fb899a5559c82229ebfc51ef00dbb8b9834753d19b41337b3d4a ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/TenMeaning.olean', '/home/runner/work/math-work/math-work/result/sources/TenMeaning.lean']
+2026-12-06T09:03:28.5338848Z BEGIN RAW module-TenMeaning 1809 c458a8ac28b9fb899a5559c82229ebfc51ef00dbb8b9834753d19b41337b3d4a
+2026-12-06T09:03:28.5341744Z {"caption":"","data":"automatically included section variable(s) unused in theorem `W160TenMeaning.rel_symm`:\n  [Catalogue]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Catalogue] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`","endPos":{"column":68,"line":15},"fileName":"/home/runner/work/math-work/math-work/result/sources/TenMeaning.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unusedSectionVars","pos":{"column":0,"line":15},"severity":"warning"}
+2026-12-06T09:03:28.5344658Z {"caption":"","data":"automatically included section variable(s) unused in theorem `W160TenMeaning.at10_sum`:\n  [Catalogue]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Catalogue] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`","endPos":{"column":47,"line":21},"fileName":"/home/runner/work/math-work/math-work/result/sources/TenMeaning.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unusedSectionVars","pos":{"column":0,"line":20},"severity":"warning"}
+2026-12-06T09:03:28.5347418Z {"caption":"","data":"automatically included section variable(s) unused in theorem `W160TenMeaning.fold_sum`:\n  [Catalogue]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Catalogue] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`","endPos":{"column":74,"line":89},"fileName":"/home/runner/work/math-work/math-work/result/sources/TenMeaning.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unusedSectionVars","pos":{"column":0,"line":85},"severity":"warning"}
+2026-12-06T09:03:28.5348817Z 
+2026-12-06T09:03:28.5348904Z END RAW module-TenMeaning
+2026-12-06T09:03:32.4572636Z COMMAND module-TenCover 0 c7754fd6b3836924504b6c2a4152ae82b79f5913bb10ae4253a63a0ad87a8a62 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/TenCover.olean', '/home/runner/work/math-work/math-work/result/sources/TenCover.lean']
+2026-12-06T09:03:32.4573805Z BEGIN RAW module-TenCover 597 c7754fd6b3836924504b6c2a4152ae82b79f5913bb10ae4253a63a0ad87a8a62
+2026-12-06T09:03:32.4575498Z {"caption":"","data":"automatically included section variable(s) unused in theorem `W160TenCover.mid_eq`:\n  [Catalogue]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Catalogue] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`","endPos":{"column":53,"line":42},"fileName":"/home/runner/work/math-work/math-work/result/sources/TenCover.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unusedSectionVars","pos":{"column":0,"line":28},"severity":"warning"}
+2026-12-06T09:03:32.4577070Z 
+2026-12-06T09:03:32.4577162Z END RAW module-TenCover
+2026-12-06T09:33:33.7262669Z COMMAND module-Root152 124 03d191230d34d3dcfd4c515e712ec37f720fd57be2cc0949247f5224c9a29f84 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/Root152.olean', '/home/runner/work/math-work/math-work/result/sources/Root152.lean']
+2026-12-06T09:33:33.7267610Z BEGIN RAW module-Root152 17 03d191230d34d3dcfd4c515e712ec37f720fd57be2cc0949247f5224c9a29f84
+2026-12-06T09:33:33.7268550Z 
+2026-12-06T09:33:33.7268676Z command timeout
+2026-12-06T09:33:33.7270432Z 
+2026-12-06T09:33:33.7272303Z END RAW module-Root152
+2026-12-06T09:33:33.7736022Z PER-ROOT 152 {"ok": false, "error": "Traceback (most recent call last):\n  File \"/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/check-native.py\", line 109, in perform\n    assert build(name)\n           ~~~~~^^^^^^\nAssertionError\n"}
+2026-12-06T09:37:57.6969959Z COMMAND module-Root203 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/Root203.olean', '/home/runner/work/math-work/math-work/result/sources/Root203.lean']
+2026-12-06T09:37:57.6971568Z BEGIN RAW module-Root203 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T09:37:57.6972024Z 
+2026-12-06T09:37:57.6972152Z END RAW module-Root203
+2026-12-06T09:38:01.5756468Z COMMAND fresh-Root203 0 39b4102ec4f3c050986da601212e1211525ade197b1baad5c3bb2da8ff20494e ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '/home/runner/work/math-work/math-work/result/sources/FreshRoot203.lean']
+2026-12-06T09:38:01.5757493Z BEGIN RAW fresh-Root203 157 39b4102ec4f3c050986da601212e1211525ade197b1baad5c3bb2da8ff20494e
+2026-12-06T09:38:01.5757927Z W160TenRoot203.sparse_root : W160TenCover.Good W160TenRoot203.cell32
+2026-12-06T09:38:01.5758386Z 'W160TenRoot203.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:38:01.5758656Z 
+2026-12-06T09:38:01.5758740Z END RAW fresh-Root203
+2026-12-06T09:38:01.5842786Z PER-ROOT 203 {"ok": true, "declaration": "W160TenRoot203.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "39b4102ec4f3c050986da601212e1211525ade197b1baad5c3bb2da8ff20494e"}
+2026-12-06T09:42:53.5631017Z COMMAND module-Root294 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/Root294.olean', '/home/runner/work/math-work/math-work/result/sources/Root294.lean']
+2026-12-06T09:42:53.5634006Z BEGIN RAW module-Root294 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T09:42:53.5857117Z 
+2026-12-06T09:42:53.5859141Z END RAW module-Root294
+2026-12-06T09:42:57.5833673Z COMMAND fresh-Root294 0 2bdf70d8df0bdff0b7309c30775bd1c819064e696d66ad6510f3e2a64a4c88c6 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '/home/runner/work/math-work/math-work/result/sources/FreshRoot294.lean']
+2026-12-06T09:42:57.5834892Z BEGIN RAW fresh-Root294 157 2bdf70d8df0bdff0b7309c30775bd1c819064e696d66ad6510f3e2a64a4c88c6
+2026-12-06T09:42:57.5836889Z W160TenRoot294.sparse_root : W160TenCover.Good W160TenRoot294.cell66
+2026-12-06T09:42:57.5839406Z 'W160TenRoot294.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:42:57.5839735Z 
+2026-12-06T09:42:57.5841585Z END RAW fresh-Root294
+2026-12-06T09:42:57.5952512Z PER-ROOT 294 {"ok": true, "declaration": "W160TenRoot294.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "2bdf70d8df0bdff0b7309c30775bd1c819064e696d66ad6510f3e2a64a4c88c6"}
+2026-12-06T09:52:03.5679776Z COMMAND module-Root545 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/Root545.olean', '/home/runner/work/math-work/math-work/result/sources/Root545.lean']
+2026-12-06T09:52:03.5683423Z BEGIN RAW module-Root545 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T09:52:03.5685394Z 
+2026-12-06T09:52:03.5685575Z END RAW module-Root545
+2026-12-06T09:52:08.0950671Z COMMAND fresh-Root545 0 1539914b7150f23c73a905e01d57ae63514c6688507eda8512a9c51cf4f61f84 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '/home/runner/work/math-work/math-work/result/sources/FreshRoot545.lean']
+2026-12-06T09:52:08.0954074Z BEGIN RAW fresh-Root545 158 1539914b7150f23c73a905e01d57ae63514c6688507eda8512a9c51cf4f61f84
+2026-12-06T09:52:08.0956296Z W160TenRoot545.sparse_root : W160TenCover.Good W160TenRoot545.cell104
+2026-12-06T09:52:08.0958693Z 'W160TenRoot545.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:52:08.0959203Z 
+2026-12-06T09:52:08.0960826Z END RAW fresh-Root545
+2026-12-06T09:52:08.1064887Z PER-ROOT 545 {"ok": true, "declaration": "W160TenRoot545.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "1539914b7150f23c73a905e01d57ae63514c6688507eda8512a9c51cf4f61f84"}
+2026-12-06T09:56:04.8739995Z COMMAND module-Root647 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/Root647.olean', '/home/runner/work/math-work/math-work/result/sources/Root647.lean']
+2026-12-06T09:56:04.8743339Z BEGIN RAW module-Root647 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T09:56:04.8743668Z 
+2026-12-06T09:56:04.8745747Z END RAW module-Root647
+2026-12-06T09:56:08.7048590Z COMMAND fresh-Root647 0 e3fe619fcae261c77f5066d9e50a5724e5cd3b628c0871e8e1d11d77f832804a ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '/home/runner/work/math-work/math-work/result/sources/FreshRoot647.lean']
+2026-12-06T09:56:08.7052059Z BEGIN RAW fresh-Root647 157 e3fe619fcae261c77f5066d9e50a5724e5cd3b628c0871e8e1d11d77f832804a
+2026-12-06T09:56:08.7054558Z W160TenRoot647.sparse_root : W160TenCover.Good W160TenRoot647.cell58
+2026-12-06T09:56:08.7055069Z 'W160TenRoot647.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:08.7057397Z 
+2026-12-06T09:56:08.7057504Z END RAW fresh-Root647
+2026-12-06T09:56:08.7059968Z PER-ROOT 647 {"ok": true, "declaration": "W160TenRoot647.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "e3fe619fcae261c77f5066d9e50a5724e5cd3b628c0871e8e1d11d77f832804a"}
+2026-12-06T10:01:16.4008738Z COMMAND module-Root663 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/Root663.olean', '/home/runner/work/math-work/math-work/result/sources/Root663.lean']
+2026-12-06T10:01:16.4012536Z BEGIN RAW module-Root663 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T10:01:16.4019074Z 
+2026-12-06T10:01:16.4019441Z END RAW module-Root663
+2026-12-06T10:01:20.2280508Z COMMAND fresh-Root663 0 b8c32661b5450a69b132d361c8e015adb5f9cf3467f5d8e650419d68f3b630c6 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '/home/runner/work/math-work/math-work/result/sources/FreshRoot663.lean']
+2026-12-06T10:01:20.2284295Z BEGIN RAW fresh-Root663 157 b8c32661b5450a69b132d361c8e015adb5f9cf3467f5d8e650419d68f3b630c6
+2026-12-06T10:01:20.2286700Z W160TenRoot663.sparse_root : W160TenCover.Good W160TenRoot663.cell54
+2026-12-06T10:01:20.2288054Z 'W160TenRoot663.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:01:20.2290164Z 
+2026-12-06T10:01:20.2290307Z END RAW fresh-Root663
+2026-12-06T10:01:20.2294001Z PER-ROOT 663 {"ok": true, "declaration": "W160TenRoot663.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "b8c32661b5450a69b132d361c8e015adb5f9cf3467f5d8e650419d68f3b630c6"}
+2026-12-06T10:03:41.2094289Z COMMAND module-Root683 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/Root683.olean', '/home/runner/work/math-work/math-work/result/sources/Root683.lean']
+2026-12-06T10:03:41.2098720Z BEGIN RAW module-Root683 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T10:03:41.2101248Z 
+2026-12-06T10:03:41.2101633Z END RAW module-Root683
+2026-12-06T10:03:44.9853150Z COMMAND fresh-Root683 0 8c2ad5fd33ba393f39adcf695c315909bda472333b057a02a8abc84912f9e76e ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '/home/runner/work/math-work/math-work/result/sources/FreshRoot683.lean']
+2026-12-06T10:03:44.9856232Z BEGIN RAW fresh-Root683 157 8c2ad5fd33ba393f39adcf695c315909bda472333b057a02a8abc84912f9e76e
+2026-12-06T10:03:44.9857045Z W160TenRoot683.sparse_root : W160TenCover.Good W160TenRoot683.cell32
+2026-12-06T10:03:44.9860114Z 'W160TenRoot683.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:03:44.9862277Z 
+2026-12-06T10:03:44.9862469Z END RAW fresh-Root683
+2026-12-06T10:03:44.9865141Z PER-ROOT 683 {"ok": true, "declaration": "W160TenRoot683.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "8c2ad5fd33ba393f39adcf695c315909bda472333b057a02a8abc84912f9e76e"}
+2026-12-06T10:09:38.3834693Z COMMAND module-Root796 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '--json', '-o', '/home/runner/work/math-work/math-work/result/objects/Root796.olean', '/home/runner/work/math-work/math-work/result/sources/Root796.lean']
+2026-12-06T10:09:38.3839069Z BEGIN RAW module-Root796 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T10:09:38.3839511Z 
+2026-12-06T10:09:38.3840908Z END RAW module-Root796
+2026-12-06T10:09:42.1998600Z COMMAND fresh-Root796 0 d0265fe9b75f0ed34738c399ce976a929f7c34824e7c48aaa0de8680f72161c9 ['lean', '-j1', '--root=/home/runner/work/math-work/math-work/result/sources', '/home/runner/work/math-work/math-work/result/sources/FreshRoot796.lean']
+2026-12-06T10:09:42.2010496Z BEGIN RAW fresh-Root796 157 d0265fe9b75f0ed34738c399ce976a929f7c34824e7c48aaa0de8680f72161c9
+2026-12-06T10:09:42.2013100Z W160TenRoot796.sparse_root : W160TenCover.Good W160TenRoot796.cell83
+2026-12-06T10:09:42.2015349Z 'W160TenRoot796.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:09:42.2016863Z 
+2026-12-06T10:09:42.2017389Z END RAW fresh-Root796
+2026-12-06T10:09:42.2109211Z PER-ROOT 796 {"ok": true, "declaration": "W160TenRoot796.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "d0265fe9b75f0ed34738c399ce976a929f7c34824e7c48aaa0de8680f72161c9"}
+2026-12-06T10:09:42.2394409Z FINAL NATIVE VERDICT {"ok": false, "verdict": "failed", "error": "Traceback (most recent call last):\n  File \"/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/check-native.py\", line 126, in <module>\n    perform()\n    ~~~~~~~^^\n  File \"/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/check-native.py\", line 124, in perform\n    assert len(verdicts)==len(P[\"roots\"]) and all(v[\"ok\"] for v in verdicts.values())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n", "event": "02c92b7a3ade75acc045b9a7dd889ffc2e30def7", "run": "47616696720", "roots": {"152": {"ok": false, "error": "Traceback (most recent call last):\n  File \"/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/check-native.py\", line 109, in perform\n    assert build(name)\n           ~~~~~^^^^^^\nAssertionError\n"}, "203": {"ok": true, "declaration": "W160TenRoot203.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "39b4102ec4f3c050986da601212e1211525ade197b1baad5c3bb2da8ff20494e"}, "294": {"ok": true, "declaration": "W160TenRoot294.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "2bdf70d8df0bdff0b7309c30775bd1c819064e696d66ad6510f3e2a64a4c88c6"}, "545": {"ok": true, "declaration": "W160TenRoot545.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "1539914b7150f23c73a905e01d57ae63514c6688507eda8512a9c51cf4f61f84"}, "647": {"ok": true, "declaration": "W160TenRoot647.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "e3fe619fcae261c77f5066d9e50a5724e5cd3b628c0871e8e1d11d77f832804a"}, "663": {"ok": true, "declaration": "W160TenRoot663.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "b8c32661b5450a69b132d361c8e015adb5f9cf3467f5d8e650419d68f3b630c6"}, "683": {"ok": true, "declaration": "W160TenRoot683.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "8c2ad5fd33ba393f39adcf695c315909bda472333b057a02a8abc84912f9e76e"}, "796": {"ok": true, "declaration": "W160TenRoot796.sparse_root", "axioms": ["Classical.choice", "Quot.sound", "propext"], "fresh_stdout_sha256": "d0265fe9b75f0ed34738c399ce976a929f7c34824e7c48aaa0de8680f72161c9"}}}
+2026-12-06T10:09:42.4105784Z ##[error]Process completed with exit code 1.
+2026-12-06T10:09:42.5110944Z ##[group]Run mkdir -p result/checker-inputs
+2026-12-06T10:09:42.5112889Z [36;1mmkdir -p result/checker-inputs[0m
+2026-12-06T10:09:42.5115378Z [36;1mcp evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/{request.json,checked-roots.json,check-native.py,replay-direct.mjs} result/checker-inputs/[0m
+2026-12-06T10:09:42.5117804Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T10:09:42.5119967Z [36;1mimport hashlib,os[0m
+2026-12-06T10:09:42.5120271Z [36;1mfrom pathlib import Path[0m
+2026-12-06T10:09:42.5122019Z [36;1mr=Path('result')[0m
+2026-12-06T10:09:42.5124035Z [36;1m(r/'runner-event.txt').write_text(os.environ['GITHUB_SHA']+'\n'+os.environ['GITHUB_RUN_ID']+'\n')[0m
+2026-12-06T10:09:42.5126022Z [36;1mfs=sorted(p for p in r.rglob('*') if p.is_file() and p!=r/'SHA256SUMS')[0m
+2026-12-06T10:09:42.5127956Z [36;1m(r/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(r))+'\n' for p in fs))[0m
+2026-12-06T10:09:42.5130812Z [36;1mPY[0m
+2026-12-06T10:09:42.5817299Z shell: /usr/bin/bash -e {0}
+2026-12-06T10:09:42.5819316Z env:
+2026-12-06T10:09:42.5820996Z   W160_GROUP: 0
+2026-12-06T10:09:42.5821363Z ##[endgroup]
+2026-12-06T10:09:42.8098306Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T10:09:42.8098846Z with:
+2026-12-06T10:09:42.8102067Z   name: w160-direct-group-0-02c92b7a3ade75acc045b9a7dd889ffc2e30def7-1
+2026-12-06T10:09:42.8104266Z   path: result/
+2026-12-06T10:09:42.8106431Z   retention-days: 30
+2026-12-06T10:09:42.8106722Z   if-no-files-found: error
+2026-12-06T10:09:42.8108956Z   compression-level: 6
+2026-12-06T10:09:42.8110671Z   overwrite: false
+2026-12-06T10:09:42.8112473Z   include-hidden-files: false
+2026-12-06T10:09:42.8114225Z env:
+2026-12-06T10:09:42.8116000Z   W160_GROUP: 0
+2026-12-06T10:09:42.8118120Z ##[endgroup]
+2026-12-06T10:09:43.2027868Z (node:5181) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T10:09:43.2028771Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T10:09:43.2208655Z With the provided path, there will be 84 files uploaded
+2026-12-06T10:09:43.2213406Z Artifact name is valid!
+2026-12-06T10:09:43.2215350Z Root directory input is valid!
+2026-12-06T10:09:43.6474775Z Beginning upload of artifact content to blob storage
+2026-12-06T10:09:44.4815808Z (node:5181) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T10:09:45.4019613Z Uploaded bytes 8388608
+2026-12-06T10:09:45.5204846Z Uploaded bytes 9261634
+2026-12-06T10:09:45.6201165Z Finished uploading artifact content to blob storage!
+2026-12-06T10:09:45.6202180Z SHA256 digest of uploaded artifact zip is 1314a9a476a8b86ddff8b03c76c2425382058566516bc5cb86c74a2817aa900b
+2026-12-06T10:09:45.6202806Z Finalizing artifact upload
+2026-12-06T10:09:45.9807398Z Artifact w160-direct-group-0-02c92b7a3ade75acc045b9a7dd889ffc2e30def7-1.zip successfully finalized. Artifact ID 15982730788
+2026-12-06T10:09:45.9808731Z Artifact w160-direct-group-0-02c92b7a3ade75acc045b9a7dd889ffc2e30def7-1 has been successfully uploaded! Final size is 9261634 bytes. Artifact ID is 15982730788
+2026-12-06T10:09:45.9813488Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47616696720/artifacts/15982730788
+2026-12-06T10:09:46.0106148Z Post job cleanup.
+2026-12-06T10:09:46.0826307Z [command]/usr/bin/git version
+2026-12-06T10:09:46.0929029Z git version 2.56.1
+2026-12-06T10:09:46.0960043Z Temporarily overriding HOME='/home/runner/work/_temp/f2ad9842-0a88-483e-916d-483d4489a300' before making global git config changes
+2026-12-06T10:09:46.0960943Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T10:09:46.0965236Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T10:09:46.1044550Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T10:09:46.1075146Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T10:09:46.1499826Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T10:09:46.1530060Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T10:09:46.1767962Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T10:09:46.1830119Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T10:09:46.2271644Z Post job cleanup.
+2026-12-06T10:09:46.2966861Z [command]/usr/bin/git version
+2026-12-06T10:09:46.3001519Z git version 2.56.1
+2026-12-06T10:09:46.3029671Z Temporarily overriding HOME='/home/runner/work/_temp/fa3ed3d9-007d-42bb-878a-48eba4707c97' before making global git config changes
+2026-12-06T10:09:46.3030404Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T10:09:46.3034221Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T10:09:46.3073005Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T10:09:46.3127403Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T10:09:46.3393609Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T10:09:46.3430607Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T10:09:46.3696620Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T10:09:46.3733188Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T10:09:46.4178223Z Cleaning up orphan processes
+2026-12-06T10:09:46.5270173Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
