@@ -1,0 +1,71 @@
+name: Apple kernel check of 10099 graph isomorphisms against the accepted source corpus
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-apple-thirteen-orbit-coverage.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/rebuild-apple-word-census.py
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-apple-thirteen-orbit-coverage
+  cancel-in-progress: true
+jobs:
+  apple:
+    runs-on: macos-15
+    timeout-minutes: 330
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Read the proof sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - name: Read the pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3df3986dcafbe1d87e805a480fe2b1b6d46543d1
+          path: toolchain
+          persist-credentials: false
+          sparse-checkout: cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install Lean 4.33.1 and typecheck the finite certificate laws
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=toolchain/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | shasum -a 256 -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo leanprover/lean4:v4.33.1 > lean-toolchain
+          lean --version
+          mkdir core-preflight
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ThirteenWordOrbitCore.lean evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ThirteenOrbitRepresentatives.lean core-preflight
+          cd core-preflight
+          export LEAN_PATH="$PWD"
+          lean -j1 -o ThirteenWordOrbitCore.olean ThirteenWordOrbitCore.lean
+          lean -j1 -o ThirteenOrbitRepresentatives.olean ThirteenOrbitRepresentatives.lean
+      - name: Authenticate the original accepted census ZIP
+        shell: bash
+        env:
+          ARCHIVE_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/complete-word-census.zip"
+          curl --fail --location --retry 3 --silent --show-error -H "Authorization: Bearer $ARCHIVE_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15958056537/zip" -o "$archive"
+          echo "24b652dff601fddf27cc9b33d93b4bcef866ab55e88fd6c2710921538690b16d  $archive" | shasum -a 256 -c
+          unzip -q "$archive" -d accepted-word-artifact
+      - name: Rebuild the accepted corpus natively from its byte-exact Lean source
+        shell: bash
+        run: python3 evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/rebuild-apple-word-census.py
+      - name: Verify the 10099 index and colour bijections
+        shell: bash
+        run: python3 evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-word-orbit-coverage.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apple-thirteen-orbit-coverage
+          path: stage/
+          if-no-files-found: error
