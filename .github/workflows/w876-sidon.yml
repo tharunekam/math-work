@@ -7,6 +7,7 @@ on:
       - .github/workflows/w876-sidon.yml
       - research/math-fleet/workers/w876/ValuationSeparation.lean
       - research/math-fleet/workers/w876/PositiveDensity.lean
+      - research/math-fleet/workers/w876/SingerWitness.lean
 
 permissions:
   contents: read
@@ -32,15 +33,22 @@ jobs:
               SidonPacking.sum_card_le_of_bounded_bit_multiplicity
               SidonPacking.prod_card_le_two_pow_of_valuation_budget
           - module: PositiveDensity
+            formal_targets: FormalConjectures.ErdosProblems.«1191» FormalConjectures.ErdosProblems.«39»
             theorems: |
               SidonDensity.eventually_power_le
               SidonDensity.implies_erdos39
+          - module: SingerWitness
+            formal_targets: FormalConjectures.ErdosProblems.«1191»
+            theorems: |
+              SidonSingerWitness.card_marks
+              SidonSingerWitness.isSidon_marks
     env:
       CANONICAL: 6844f13ce295ce0210b95de1690eb3bfbbe6f859
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
       MODULE: ${{ matrix.module }}
+      FORMAL_TARGETS: ${{ matrix.formal_targets }}
       SOURCE: research/math-fleet/workers/w876/${{ matrix.module }}.lean
       THEOREMS: ${{ matrix.theorems }}
     steps:
@@ -99,9 +107,10 @@ jobs:
           grep -F "$LEAN_REV" results/lean-version.txt
           mapfile -t imports < <(awk '$1 == "import" { for (i=2; i<=NF && $i !~ /^--/; i++) if ($i ~ /^Mathlib(\.[[:alnum:]_]+)*$/) print $i }' "evidence/$SOURCE" | sort -u)
           cd formal
-          if [[ "$MODULE" == PositiveDensity ]]; then
+          if [[ -n "$FORMAL_TARGETS" ]]; then
             lake exe cache get
-            lake build 'FormalConjectures.ErdosProblems.«1191»' 'FormalConjectures.ErdosProblems.«39»'
+            read -r -a targets <<< "$FORMAL_TARGETS"
+            lake build "${targets[@]}"
           else
             lake exe cache get "${imports[@]}"
           fi
