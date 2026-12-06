@@ -189,6 +189,62 @@ theorem two_rare (m : Model) (hm : m ∈ models) (added : Counts) (sum : total a
   have row := List.all_eq_true.mp perModel added (mem_increments added sum)
   simpa [good, compatible] using row
 
+
+/-- Each old vertex receiving colour k is among the rows capable of receiving k. -/
+private theorem count_permitted (xs : List (Counts × Nat)) (ok : Counts → Bool) (k : Nat)
+    (legal : ∀ p ∈ xs, p.2 = k → ok p.1 = true) :
+    (xs.filter (fun p => p.2 == k)).length ≤ ((xs.map Prod.fst).filter ok).length := by
+  induction xs with
+  | nil => simp
+  | cons p xs ih =>
+    have tail := ih (fun q hq eq => legal q (List.mem_cons_of_mem p hq) eq)
+    by_cases eq : p.2 = k
+    · have yes := legal p (by simp) eq
+      simpa [List.filter_cons, eq, yes] using tail
+    · by_cases yes : ok p.1 = true
+      · simpa [List.filter_cons, eq, yes] using Nat.le_succ_of_le tail
+      · simpa [List.filter_cons, eq, yes] using tail
+
+/-- An actual assignment of the ten new edges certifies both independent
+necessary conditions, including simultaneous capacity at each colour. -/
+theorem assignment_necessary (m : Model) (added : Counts) (xs : List (Counts × Nat))
+    (rows : m.rows = xs.map Prod.fst) (valid : ∀ p ∈ xs, p.2 ∈ colors)
+    (occupancy : ∀ k ∈ colors, entry added k = (xs.filter (fun p => p.2 == k)).length)
+    (deletions : ∀ p ∈ xs, extremes (deleted (add m.base added) p.1 p.2) ∈ allowed) :
+    necessary m added = true := by
+  have supports : ∀ p ∈ xs, permits (add m.base added) added p.1 p.2 = true := by
+    intro p hp
+    have member : p ∈ xs.filter (fun q => q.2 == p.2) := List.mem_filter.mpr ⟨hp, by simp⟩
+    have pos : 0 < (xs.filter (fun q => q.2 == p.2)).length := by
+      cases h : xs.filter (fun q => q.2 == p.2) with
+      | nil => simp [h] at member
+      | cons q qs => simp
+    have tagPos : 0 < entry added p.2 := (occupancy p.2 (valid p hp)) ▸ pos
+    simp [permits, tagPos, deletions p hp]
+  unfold necessary
+  apply Bool.and_eq_true_iff.mpr
+  constructor
+  · apply List.all_eq_true.mpr
+    intro row hr
+    rw [rows] at hr
+    obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hr
+    exact List.any_eq_true.mpr ⟨p.2,valid p hp,supports p hp⟩
+  · apply List.all_eq_true.mpr
+    intro k hk
+    apply decide_eq_true
+    rw [rows, occupancy k hk]
+    apply count_permitted
+    intro p hp eq
+    simpa [← eq] using supports p hp
+
+theorem two_rare_of_assignment (m : Model) (hm : m ∈ models) (added : Counts)
+    (sum : total added = 10) (xs : List (Counts × Nat))
+    (rows : m.rows = xs.map Prod.fst) (valid : ∀ p ∈ xs, p.2 ∈ colors)
+    (occupancy : ∀ k ∈ colors, entry added k = (xs.filter (fun p => p.2 == k)).length)
+    (deletions : ∀ p ∈ xs, extremes (deleted (add m.base added) p.1 p.2) ∈ allowed) :
+    2 ≤ rareCount (add m.base added) :=
+  two_rare m hm added sum (assignment_necessary m added xs rows valid occupancy deletions)
+
 end Erdos132.ElevenTemplateBudget
 #print axioms Erdos132.ElevenTemplateBudget.mem_increments
 #print axioms Erdos132.ElevenTemplateBudget.all_checked
@@ -231,3 +287,6 @@ end Erdos132.ElevenTemplateBudget
 #print axioms Erdos132.ElevenTemplateBudget.check189
 #print axioms Erdos132.ElevenTemplateBudget.fromWord191
 #print axioms Erdos132.ElevenTemplateBudget.check191
+
+#print axioms Erdos132.ElevenTemplateBudget.assignment_necessary
+#print axioms Erdos132.ElevenTemplateBudget.two_rare_of_assignment
