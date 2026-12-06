@@ -16,8 +16,8 @@ SECOND = FIRST + ".H1.R1"
 THIRD = SECOND + ".H1.R1"
 REDUCTION_BLOBS = {
     "reductions/" + FIRST + ".lean": "a85f570615805b4f734d39b1c2969d3d8f81d114",
-    "reductions/" + SECOND + ".lean": "fbfdfaf46fa2ffef532dcd24a2fe4df5d50d39d3",
-    "reductions/" + THIRD + ".lean": "e5e3a735b4d4dd32a75989dd8d4b8c7ea4447598",
+    "reductions/" + SECOND + ".lean": "1ce2e027d15076584ddcfa6f388426afd6daffd3",
+    "reductions/" + THIRD + ".lean": "d7c48970484c78e99cf8bd3caf66fddbaaeb9721",
 }
 ARM_BLOBS = {
     "prime61-h1": ("H1", "17a80b21d2ee03953cf963cf8829dde244d8e0d6", 332106),
@@ -51,7 +51,7 @@ def selected_sources(workspace, mode):
     chain = [
         (workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
         (workspace / "work", "prime47", "reductions/" + SECOND + ".lean"),
-        (workspace / "work", "prime61", "reductions/" + THIRD + ".lean"),
+        (workspace / "work", "prime61/small-horizon", "reductions/" + THIRD + ".lean"),
     ]
     if mode in ARM_BLOBS:
         child = ARM_BLOBS[mode][0]
@@ -104,9 +104,19 @@ def stage(workspace):
     generated = results / "reproduced-prime61.lean"
     if mode not in {"compact", "finite47"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
+        config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
+        receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
+        if len(config["rows"]) != len(receipt["rows"]):
+            raise ValueError("incomplete local witness inventory")
+        for entry, tightened in zip(config["rows"], receipt["rows"]):
+            if entry["state"] != tightened["state"] or entry["witness"] != tightened["original_witness"]:
+                raise ValueError("original prime61 state or witness mismatch")
+            entry["witness"].update({k: tightened[k] for k in ("H", "scale", "rate", "costs")})
+        prices = results / "reproduced-prime61-input.json"
+        write_json(prices, config)
         subprocess.run([
             "node", str(generator / "render.mjs"),
-            str(generator / "render-input.json"), str(generated)
+            str(prices), str(generated)
         ], check=True)
     inventory = []
     for repo, folder, name in selected_sources(workspace, mode):
