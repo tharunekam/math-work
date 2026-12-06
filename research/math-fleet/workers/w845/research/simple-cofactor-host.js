@@ -1,0 +1,15 @@
+"use strict";
+function polyMul(a,b){let c=Array(a.length+b.length-1).fill(0);for(let j=0;j<a.length;j++)for(let k=0;k<b.length;k++)c[j+k]+=a[j]*b[k];return c;}
+function exactQuot(a,b){let c=a.slice(),q=Array(c.length-b.length+1).fill(0);for(let k=q.length-1;k>=0;k--){let t=c[k+b.length-1]/b.at(-1);if(!Number.isInteger(t))throw Error('nonexact quotient');q[k]=t;for(let j=0;j<b.length;j++)c[k+j]-=t*b[j];}if(c.some(v=>v))throw Error('nonzero remainder');return q;}
+function complexFilters(k){
+ let ph=new Map;function phi(n){if(ph.has(n))return ph.get(n);let p=[-1,...Array(n-1).fill(0),1];for(let d=1;d<n;d++)if(n%d===0)p=exactQuot(p,phi(d));ph.set(n,p);return p;}
+ const ord=[];for(let d=1;d<=2*k*k+15;d+=2)if(phi(d).length-1<=k||[1,3,5,7,9].includes(d))ord.push(d);
+ const baseline=new Map([[1,20],[3,4],[5,1],[7,1],[9,1]]),P0=Array.from({length:512},()=>null);
+ function lifts(d,m){if(!m)return[[]];let a=[];function rec(j,sum,u){if(sum===m){a.push(u);return;}let unit=j===0?1:2**(j-1);if(unit>m-sum)return;rec(j+1,sum,u);rec(j+1,sum+unit,[...u,d*2**j]);}rec(0,0,[]);return a;}
+ let out=[];function go(i,e,roots){if(i===ord.length){let D=roots.reduce((a,q)=>polyMul(a,phi(q)),[1]);if(D[0]===-1)D=D.map(x=>-x);out.push({e,roots,D});return;}let d=ord[i],p=phi(d).length-1;for(let a=0;a*p+e<=k;a++)for(let l of lifts(d,(baseline.get(d)||0)+a))go(i+1,e+a*p,[...roots,...l]);}go(0,0,[]);return out;}
+function smallCofactors(k){const u=Array(k+1).fill(0);u[0]=1;let W=[u];for(let w=2;w<=9;w++){let max=Math.floor(k/w),T=[];for(let a of W)for(let m=0;m<1<<max;m++){let x=a.slice();for(let j=1;j<=max;j++){let s=m>>(j-1)&1?-1:1;for(let n=j*w;n<=k;n++)x[n]+=s*a[n-j*w];}T.push(x);}W=T;}return [...new Map(W.map(x=>[x.join(','),x])).values()];}
+function signedRational(D,N,p,H,budget=3e4){let c=new Int8Array(H+1),a=new Int8Array(H+1),nodes=0,last=0,win=null;c[0]=a[0]=1;const d=D.map((v,j)=>[v,j]).filter(([v,j])=>v&&j),num=N.map((v,j)=>[v,j]).filter(([v,j])=>v&&j);
+ function rec(n){if(win||++nodes>budget)return;last=Math.max(last,n-1);if(n>H){win={c:[...c],a:[...a]};return;}let t=0;for(let [v,j]of d){if(j>n)break;t+=v*c[n-j];}for(let [v,j]of num){if(j>n)break;t-=v*a[n-j];}for(let s of p[n]?[1,-1]:[0]){if(Math.abs(t+s)!==1)continue;c[n]=s;a[n]=t+s;rec(n+1);if(win||nodes>budget)break;}}rec(1);return{nodes,last,win,closed:!win&&nodes<=budget};}
+function parityWord(K,n=9){let p=new Uint8Array(K-n*(n+1)/2+1);p[0]=1;for(let w=1;w<=n;w++)for(let k=w;k<p.length;k++)p[k]^=p[k-w];return p;}
+
+const k=Number(process.argv[2]||8);if(!Number.isInteger(k)||k<0||k>8)throw Error("supported caps 0 to 8");const F=complexFilters(k),Q=smallCofactors(k),p=parityWord(10080);let visited=0,best=0,unfinished=0,survivors=0;for(const f of F)for(const q of Q){const N=polyMul(f.D,q).slice(0,k+1);const r=signedRational(f.D,N,p,136,25000);visited+=r.nodes;best=Math.max(best,r.last);if(r.win)survivors++;else if(!r.closed)unfinished++;}console.log(JSON.stringify({numeratorCap:k,denominators:F.length,distinctCofactorPrefixes:Q.length,visited,maxFlatPrefix:best,unfinished,survivors}));
