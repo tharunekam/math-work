@@ -1,5 +1,6 @@
 // Compare the Lean prime-pattern construction to ordinary marking of odd multiples.
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 function oddPrimesBefore(limit) {
   const composite = new Uint8Array(limit);
@@ -76,5 +77,9 @@ function checkEndpoint(endpoint, rows) {
     distinct_patterns: table.size, segments };
 }
 
-const checkpoints = JSON.parse(readFileSync(new URL('../checkpoints.json', import.meta.url), 'utf8'));
-console.log(JSON.stringify([3, 4].map(endpoint => checkEndpoint(endpoint, checkpoints[endpoint])), null, 2));
+export { complementPattern };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const checkpoints = JSON.parse(readFileSync(new URL('../checkpoints.json', import.meta.url), 'utf8'));
+  console.log(JSON.stringify([3, 4].map(endpoint => checkEndpoint(endpoint, checkpoints[endpoint])), null, 2));
+}

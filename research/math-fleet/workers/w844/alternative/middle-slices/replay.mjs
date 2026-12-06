@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 // Replay W844's signed special-leaf increments from fresh odd-prime sieve words.
 function lowerBound(items, target) {
@@ -120,12 +121,16 @@ function replay(endpoint, rows, first, after) {
   return result;
 }
 
-const arrays = JSON.parse(readFileSync(new URL('./checkpoints.json', import.meta.url), 'utf8'));
-for (const endpoint of [3, 4]) {
-  const start = performance.now();
-  const original = arrays[endpoint];
-  const values = replay(endpoint, original, 0, original.length);
-  const total = values.reduce((sum, row) => sum + row.actual_delta, 0);
-  console.log(JSON.stringify({ endpoint, rows: values.length, total,
-    elapsed_seconds: (performance.now() - start) / 1000 }));
+export { lowerBound, prepare };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const arrays = JSON.parse(readFileSync(new URL('./checkpoints.json', import.meta.url), 'utf8'));
+  for (const endpoint of [3, 4]) {
+    const start = performance.now();
+    const original = arrays[endpoint];
+    const values = replay(endpoint, original, 0, original.length);
+    const total = values.reduce((sum, row) => sum + row.actual_delta, 0);
+    console.log(JSON.stringify({ endpoint, rows: values.length, total,
+      elapsed_seconds: (performance.now() - start) / 1000 }));
+  }
 }
