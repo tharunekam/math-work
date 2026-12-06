@@ -13,7 +13,7 @@ open W91.BosePhaseLaps W91.BosePhaseRectangles W91.CertifiedPhasePrimeRows
 
 set_option maxRecDepth 16000
 
-local instance : Fact (Nat.Prime 65521) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 65521) := ⟨by norm_num⟩
 
 private def chunks : List (ℕ × State F) := ((((((g0 ++ g1) ++ (g2 ++ g3)) ++ ((g4 ++ g5) ++ (g6 ++ g7))) ++ (((g8 ++ g9) ++ (g10 ++ g11)) ++ ((g12 ++ g13) ++ (g14 ++ g15)))) ++ ((((g16 ++ g17) ++ (g18 ++ g19)) ++ ((g20 ++ g21) ++ (g22 ++ g23))) ++ (((g24 ++ g25) ++ (g26 ++ g27)) ++ ((g28 ++ g29) ++ (g30 ++ g31))))) ++ (((((g32 ++ g33) ++ (g34 ++ g35)) ++ ((g36 ++ g37) ++ (g38 ++ g39))) ++ (((g40 ++ g41) ++ (g42 ++ g43)) ++ ((g44 ++ g45) ++ (g46 ++ g47)))) ++ ((((g48 ++ g49) ++ (g50 ++ g51)) ++ ((g52 ++ g53) ++ (g54 ++ g55))) ++ (((g56 ++ g57) ++ (g58 ++ g59)) ++ ((g60 ++ g61) ++ (g62 ++ g63))))))
 

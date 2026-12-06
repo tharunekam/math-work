@@ -6,7 +6,7 @@ open W91.BosePhaseLaps W91.BosePhaseRectangles W91.CertifiedPhasePrimeRows
 
 set_option maxRecDepth 16000
 
-local instance : Fact (Nat.Prime 65521) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 65521) := ⟨by norm_num⟩
 
 theorem h40 : piecesOK 256 (47816 : F) c (47790,35944) g40 (5712,16046) = true := by decide
 
