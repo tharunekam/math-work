@@ -281,6 +281,24 @@ if (add(rankThreeNorms.reduce(polynomialGcd),primitive(rankThreeGcd),-1n).size) 
   throw Error('Rank-three gradient gcd failed')
 }
 
+// A one-dimensional quotient kills [M,Q]. On K=0 its row functional also kills dk.
+const leftKernelNorms=[]
+for(let removed=0;removed<4;removed++) {
+  const four=C.map((row,i)=>[...row.filter((_,j)=>j!==removed),dk[i][0]])
+  let det=zero
+  for(let j=0;j<4;j++) {
+    const minor=determinant(four.slice(1).map(row=>row.filter((_,k)=>k!==j)))
+    det=add(det,product(four[0][j],minor),j%2===0?1n:-1n)
+  }
+  leftKernelNorms.push(normOnCurve(det))
+}
+let rankOneGcd=product(product(u,u),product(u,u))
+for(let i=0;i<4;i++) rankOneGcd=product(rankOneGcd,add(scale(u,81),constant(10)))
+rankOneGcd=product(rankOneGcd,add(scale(u,81),constant(4)))
+if(add(leftKernelNorms.reduce(polynomialGcd),primitive(rankOneGcd),-1n).size) {
+  throw Error('Rank-one gradient gcd failed')
+}
+
 // Real frame at a maximizing axis, first variable mu and second delta.
 // Both coefficient matrices are multiplied by the same positive factor 3.
 const mu=A, delta=E
@@ -327,5 +345,6 @@ console.log(JSON.stringify({
   quotientRowRank:basis.size, rowSpanWitnesses:witnesses.length,
   tangentMinors:tangentMinors.length, normDegrees:norms.map(p=>maxTerm(p)/stride),
   primitiveGcd:'u^3(9u+2)^6', rankThreeMinors:rankThreeNorms.length,
-  rankThreeGcd:'u(81u+10)^4', rankFourCovariance:'exact'
+  rankThreeGcd:'u(81u+10)^4', rankOneNormDegrees:leftKernelNorms.map(p=>maxTerm(p)/stride),
+  rankOneGcd:'u^4(81u+10)^4(81u+4)', rankFourCovariance:'exact'
 }))

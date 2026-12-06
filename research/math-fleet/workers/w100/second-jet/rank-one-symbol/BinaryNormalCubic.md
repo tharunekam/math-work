@@ -1,6 +1,6 @@
 # A binary normal cubic in any number of frequency variables
 
-Let a Euclidean space be split orthogonally as \(U\oplus N\), with \(\dim N=2\). Suppose a real smooth symmetric cubic field is independent of the normal variables, satisfies \(C(U,N,N)=0\), and obeys the fourth midpoint identity. Write \(F=C|_{N^3}\). Wherever \(dF\) has locally constant rank at least two, a nonempty smaller open set has a fixed orthonormal frame in which \(F=\lambda e^3+\mu n^3\). In particular rank three and rank four are impossible on any open set.
+Let a Euclidean space be split orthogonally as \(U\oplus N\), with \(\dim N=2\). Suppose a real smooth symmetric cubic field is independent of the normal variables, satisfies \(C(U,N,N)=0\), and obeys the fourth midpoint identity. Write \(F=C|_{N^3}\). On a connected open domain either \(F\) is constant or \(F\) is everywhere orthogonally decomposable. On each connected component of \(F\ne0\) its unordered orthogonal axes are fixed. Thus locally \(F=\lambda e^3+\mu n^3\) in fixed axes there, and \(dF\) has rank at most two throughout. A real-analytic nonconstant \(F\) has one such frame on its entire connected domain.
 
 For a finite real Fourier solution whose real frequency span is \(U\), suppose every nonzero vertex coefficient has totally isotropic image orthogonal to \(U\). The extremal transport argument gives \(C(U,N,N)=0\); each vertex coefficient is a pure complex null cube in \(N\). The edge argument of the dimension-four proof gives \(\operatorname{rank}dF\ge2\) somewhere, and a fixed real frame for the normal cubic on any open set is incompatible with the null-cube vertex coefficients. Therefore no such nonconstant Fourier solution exists, in any dimension. In dimensions at most seven the algebra bound proved in the earlier paper makes the vertex hypothesis automatic whenever the frequency span has codimension two. A nonconstant finite Fourier quartic field in dimensions five through seven would require frequency codimension at least three. The original result in dimensions at most four remains full constancy.
 
@@ -66,6 +66,16 @@ For two self-adjoint real operators on a four-dimensional inner product space, \
  a\,48\mu(13\mu-14)+
  \delta^2[56448\mu(\mu-1)-4608] .
 \]
-It is strictly negative throughout \(0<\mu<1/3\). This contradiction excludes full rank. If \(F=0\) at a point of putative rank four, a nearby nonzero point retains rank four by openness. This exhausts all differential ranks and proves the assertion.
+It is strictly negative throughout \(0<\mu<1/3\). This contradiction excludes full rank. If \(F=0\) at a point of putative rank four, a nearby nonzero point retains rank four by openness. This excludes rank four.
+
+## One independent derivative and smooth fields
+
+If \(G\) has rank one, the induced endomorphisms of its one-dimensional image commute. Thus \(G[M,Q]=0\), again forcing \(f=0\) or \(k=0\). On an open part of \(K=0\) it also kills the gradient \(w\) displayed above. The four-by-five matrix \(\big[[M,Q]\mid w\big]\) therefore has rank at most three. Use the same quadratic algebra with \(u=(AE-1)/8\). The four minors containing \(w\) have norms of degree nine whose primitive gcd is
+\[
+ u^4(81u+10)^4(81u+4).
+\]
+The only new normalized choice \(u=-4/81\) gives \(AE=49/81,\ A+E=-14/9\), so \(A=E=-7/9\). It has the fixed real trace shape \(r=5/4\) in the notation of the preceding paper. The identical mixed coefficient gives \((6r^2-20r+10)t=-(45/8)t=0\), then \(3Qt=g=0\), and hence \(dF=0\). The other two choices are \(A=E=1\) or \(-1/9\), already handled.
+
+On any open set of non-orthogonally-decomposable values, \(dF=0\): otherwise select a smaller open set of positive locally maximal rank and apply the corresponding elimination. On an open subset where \(B\equiv0\), the harmonic argument applies directly. If \(F\) attains a non-orthogonally-decomposable value, its fiber is therefore open as well as closed on the connected domain, so \(F\) is constant. In the remaining case \(F\) is everywhere orthogonally decomposable. Near each nonzero value the smooth common axes of its multiplication operators are available, as above. The angle derivative vanishes on the dense open set of locally constant flattening rank by the fixed-axis calculation, and then everywhere by continuity. The unordered pair of axes is locally constant on \(F\ne0\), and therefore fixed on each connected component. For a real-analytic field, vanishing of the two mixed cubic components on any nonempty open patch continues across the domain. This proves the full normal-cubic classification.
 
 These are written characteristic-zero arguments with executable integer certificates. Their Lean formalization is pending.
