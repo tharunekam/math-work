@@ -53,7 +53,7 @@ theorem singleton_missing {c : ℕ → ℕ → Bool} {S U : Finset ℕ}
     by_contra hne
     exact ha i hi t ht (by simp [hrow, hl, Ne.symm hne])
   have hc := Finset.card_le_card hsub
-  simp at hc
+  rw [Finset.card_singleton] at hc
   omega
 
 /-- More columns than rows: the diagonal signing preserves the local rank.
@@ -122,77 +122,78 @@ theorem wide_safe {p q : ℕ} {S U : Finset ℕ} {l : ℕ → Bool}
   · have h := card_range_bound hS
     omega
   have hne : U.Nonempty := Finset.card_pos.mp (by omega)
-  obtain hz | hz := constant_pair_missing hne ha hc
-  all_goals
-    let z : ℕ := if 0 ∈ S then 1 else 0
-    have hznot : z ∉ S := by
-      by_cases h0 : 0 ∈ S
-      · simp only [z, if_pos h0]
-        first | exact hz | exact False.elim (hz h0)
-      · simpa [z,h0] using h0
-    have hzlt : z < p := by
-      unfold z
-      split <;> omega
-    have hzs : z ≤ 1 := by
-      unfold z
-      split <;> omega
-    by_cases hsmall : U.card ≤ 1
-    · have hM : ({z} : Finset ℕ) ⊆ Finset.range p := by
-        intro i hi
-        rw [Finset.mem_singleton.mp hi]
-        exact Finset.mem_range.mpr hzlt
-      have hd : Disjoint S ({z} : Finset ℕ) := Finset.disjoint_left.mpr (by
-        intro i hi hj
-        rw [Finset.mem_singleton.mp hj] at hi
-        exact hznot hi)
-      exact missing_bound hS hM hd (by simpa using hsmall)
-    let T := (U.erase (q-1)).image (fun j : ℕ => j+2)
-    have htcard : T.card = (U.erase (q-1)).card := by
-      unfold T
-      exact Finset.card_image_of_injective _ (by intro i j h; omega)
-    have hsub : T ⊆ Finset.range p := by
+  have hpair := constant_pair_missing hne ha hc
+  let z : ℕ := if 0 ∈ S then 1 else 0
+  have hznot : z ∉ S := by
+    by_cases h0 : 0 ∈ S
+    · simp only [z, if_pos h0]
+      rcases hpair with h | h
+      · exact False.elim (h h0)
+      · exact h
+    · simpa [z,h0] using h0
+  have hzlt : z < p := by
+    unfold z
+    split <;> omega
+  have hzs : z ≤ 1 := by
+    unfold z
+    split <;> omega
+  by_cases hsmall : U.card ≤ 1
+  · have hM : ({z} : Finset ℕ) ⊆ Finset.range p := by
       intro i hi
-      obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hi
-      have hjU := (Finset.mem_erase.mp hj).2
-      have hjne := (Finset.mem_erase.mp hj).1
-      have hjq := Finset.mem_range.mp (hU hjU)
-      exact Finset.mem_range.mpr (by omega)
-    have hTdis : Disjoint S T := Finset.disjoint_left.mpr (by
-      intro i hiS hiT
-      obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hiT
-      have hjU := (Finset.mem_erase.mp hj).2
-      have hrow : ∀ t, wide (j+2) t = decide (j=t) := by
-        intro t
-        have h0 : j+2 ≠ 0 := by omega
-        have h1 : j+2 ≠ 1 := by omega
-        have h2 : j+2-2 = j := by omega
-        simp [wide,h0,h1,h2]
-      exact singleton_missing hrow (by omega) hjU ha hiS)
-    have hzT : z ∉ T := by
-      intro hz'
-      obtain ⟨j,_,hj⟩ := Finset.mem_image.mp hz'
-      omega
-    have huSub : U ⊆ insert (q-1) (U.erase (q-1)) := by
-      intro i hi
-      by_cases he : i = q-1
-      · exact Finset.mem_insert.mpr (Or.inl he)
-      · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_erase.mpr ⟨he,hi⟩))
-    have huCard := Finset.card_le_card huSub
-    rw [Finset.card_insert_of_notMem (by simp)] at huCard
-    have hmSub : insert z T ⊆ Finset.range p := by
-      intro i hi
-      rcases Finset.mem_insert.mp hi with rfl | hi
-      · exact Finset.mem_range.mpr hzlt
-      · exact hsub hi
-    have hmDis : Disjoint S (insert z T) := Finset.disjoint_left.mpr (by
-      intro i hiS hiM
-      rcases Finset.mem_insert.mp hiM with rfl | hiM
-      · exact hznot hiS
-      · exact Finset.disjoint_left.mp hTdis hiS hiM)
-    have hmCard : U.card ≤ (insert z T).card := by
-      rw [Finset.card_insert_of_notMem hzT, htcard]
-      omega
-    exact missing_bound hS hmSub hmDis hmCard
+      rw [Finset.mem_singleton.mp hi]
+      exact Finset.mem_range.mpr hzlt
+    have hd : Disjoint S ({z} : Finset ℕ) := Finset.disjoint_left.mpr (by
+      intro i hi hj
+      rw [Finset.mem_singleton.mp hj] at hi
+      exact hznot hi)
+    exact missing_bound hS hM hd (by simpa using hsmall)
+  let T := (U.erase (q-1)).image (fun j : ℕ => j+2)
+  have htcard : T.card = (U.erase (q-1)).card := by
+    unfold T
+    exact Finset.card_image_of_injective _ (by intro i j h; omega)
+  have hsub : T ⊆ Finset.range p := by
+    intro i hi
+    obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hi
+    have hjU := (Finset.mem_erase.mp hj).2
+    have hjne := (Finset.mem_erase.mp hj).1
+    have hjq := Finset.mem_range.mp (hU hjU)
+    exact Finset.mem_range.mpr (by omega)
+  have hTdis : Disjoint S T := Finset.disjoint_left.mpr (by
+    intro i hiS hiT
+    obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hiT
+    have hjU := (Finset.mem_erase.mp hj).2
+    have hrow : ∀ t, wide (j+2) t = decide (j=t) := by
+      intro t
+      have h0 : j+2 ≠ 0 := by omega
+      have h1 : j+2 ≠ 1 := by omega
+      have h2 : j+2-2 = j := by omega
+      simp [wide,h0,h1,h2]
+    exact singleton_missing hrow (by omega) hjU ha hiS)
+  have hzT : z ∉ T := by
+    intro hz'
+    obtain ⟨j,_,hj⟩ := Finset.mem_image.mp hz'
+    omega
+  have huSub : U ⊆ insert (q-1) (U.erase (q-1)) := by
+    intro i hi
+    by_cases he : i = q-1
+    · exact Finset.mem_insert.mpr (Or.inl he)
+    · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_erase.mpr ⟨he,hi⟩))
+  have huCard := Finset.card_le_card huSub
+  rw [Finset.card_insert_of_notMem (by simp)] at huCard
+  have hmSub : insert z T ⊆ Finset.range p := by
+    intro i hi
+    rcases Finset.mem_insert.mp hi with rfl | hi
+    · exact Finset.mem_range.mpr hzlt
+    · exact hsub hi
+  have hmDis : Disjoint S (insert z T) := Finset.disjoint_left.mpr (by
+    intro i hiS hiM
+    rcases Finset.mem_insert.mp hiM with rfl | hiM
+    · exact hznot hiS
+    · exact Finset.disjoint_left.mp hTdis hiS hiM)
+  have hmCard : U.card ≤ (insert z T).card := by
+    rw [Finset.card_insert_of_notMem hzT, htcard]
+    omega
+  exact missing_bound hS hmSub hmDis hmCard
 
 end Erdos165.RectangularRankClassification
 
