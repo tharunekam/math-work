@@ -60,11 +60,6 @@ theorem finite_tile : ∀ i : Fin 5, tileBit (i.val+2) =
 
 def tile (t : Nat) (z : Int) := tileBit (((z+2*(t:Int))%5).toNat)
 
-private theorem reduce_index (z : Int) (d : Nat) :
-    tileBit (((z+(d:Int))%5).toNat)=tileBit ((z%5).toNat+d) := by
-  have e : (((z+(d:Int))%5).toNat)%5=((z%5).toNat+d)%5 := by omega
-  simp only [tileBit,e]
-
 theorem tile_rule (t : Nat) (z : Int) :
     tile (t+1) z=FourStrip.rule (tile t (z-1)) (tile t z) (tile t (z+1)) := by
   let u:=z+2*(t:Int)
@@ -76,7 +71,13 @@ theorem tile_rule (t : Nat) (z : Int) :
       show z+1+2*(t:Int)=u+1 by dsimp [u]; omega]
   change tileBit (((u+2)%5).toNat)=FourStrip.rule
     (tileBit (((u-1)%5).toNat)) (tileBit ((u%5).toNat)) (tileBit (((u+1)%5).toNat))
-  rw [show (u-1)%5=(u+4)%5 by omega,reduce_index u 2,reduce_index u 4,reduce_index u 1]
+  change tileBit ((u%5).toNat+2) = FourStrip.rule (tileBit ((u%5).toNat+4))
+    (tileBit (u%5).toNat) (tileBit ((u%5).toNat+1)) at finite
+  have h2 : ((u+2)%5).toNat%5=((u%5).toNat+2)%5 := by omega
+  have h4 : ((u-1)%5).toNat%5=((u%5).toNat+4)%5 := by omega
+  have h1 : ((u+1)%5).toNat%5=((u%5).toNat+1)%5 := by omega
+  unfold tileBit at finite ⊢
+  rw [h2,h4,h1]
   exact finite
 
 theorem tile_period (t : Nat) (z : Int) : tile (t+5) z=tile t z := by

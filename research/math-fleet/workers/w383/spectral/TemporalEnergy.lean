@@ -1,6 +1,8 @@
 import Mathlib
 import FormalConjectures.Other.Rule30
 
+/-! Finite permutation correlations control the two-bit energy of the actual Rule 30 center. -/
+
 namespace Rule30TemporalEnergy
 
 /-- The reindexed correlation of two permutations of the same finite orbit segment. -/
@@ -15,6 +17,9 @@ theorem energy_expansion {V I : Type*} [Fintype V] [Fintype I]
     (∑ v, (∑ i, h (p i v))^2) =
         ∑ v, ∑ i, ∑ j, h (p i v) * h (p j v) := by
           simp only [pow_two,Finset.sum_mul,Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro v _
+          exact Finset.sum_comm
     _ = ∑ i, ∑ v, ∑ j, h (p i v) * h (p j v) := Finset.sum_comm
     _ = ∑ i, ∑ j, ∑ v, h (p i v) * h (p j v) := by
       apply Finset.sum_congr rfl
@@ -52,13 +57,13 @@ theorem energy_off_diagonal {V I : Type*} [Fintype V] [Fintype I] [DecidableEq I
         apply Finset.sum_congr rfl
         intro j _
         exact split i j
-    _ = _ := by simp [Finset.sum_add_distrib,nsmul_eq_mul]
+    _ = _ := by simp [Finset.sum_add_distrib]
 
 def toggle (k : Nat) (j : Fin k) (v : Fin (2^k)) : Fin (2^k) :=
   (BitVec.ofFin v ^^^ BitVec.ofNat k (2^j.val)).toFin
 
 theorem toggle_twice (k : Nat) (j : Fin k) (v : Fin (2^k)) :
-    toggle k j (toggle k j v) = v := by simp [toggle,BitVec.xor_assoc]
+    toggle k j (toggle k j v) = v := by simp [toggle]
 
 def direction (k : Nat) (j : Fin k) : Equiv.Perm (Fin (2^k)) where
   toFun := toggle k j
@@ -78,7 +83,7 @@ theorem center_energy (k : Nat) :
           signedCenter k v * signedCenter k (toggle k j (toggle k i v)) := by
   have unit (v : Fin (2^k)) : signedCenter k v * signedCenter k v = 1 := by
     cases e : Rule30.centerColumn v.val <;> simp [signedCenter,e]
-  simpa only [Fintype.card_fin] using energy_off_diagonal (direction k) (signedCenter k) unit
+  simpa [correlation,direction] using energy_off_diagonal (direction k) (signedCenter k) unit
 
 end Rule30TemporalEnergy
 #print axioms Rule30TemporalEnergy.energy_expansion
