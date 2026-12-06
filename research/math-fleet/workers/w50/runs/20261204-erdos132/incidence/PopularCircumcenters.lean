@@ -40,7 +40,7 @@ theorem popular_incidence (A : Finset Plane) (L : Finset ℝ) (covers : popular 
   apply PopularCenterBudget.popular A (centers A L) (popular A) (center_subset A L) (deg A)
   · intro x hx
     have xa := center_subset A L hx
-    exact (sum_le_sum_of_subset (show popular A ⊆ spectrum A from sdiff_subset)).trans (row A xa)
+    exact (sum_le_sum_of_subset (show popular A ⊆ spectrum A from sdiff_subset)).trans (row A xa).le
   · exact fun x good d hd => ordinary good (covers hd)
   · exact fun _ hd => heavy hd
 
@@ -93,7 +93,7 @@ theorem popular_center_bound (A : Finset Plane) :
         _ ≤ _ := Nat.mul_le_mul_left _ bound
     _ = _ := by simp [Nat.mul_comm]
   calc
-    _ = ∑ _x ∈ G, A.card-1 := by simp
+    _ = ∑ _x ∈ G, (A.card-1) := by simp
     _ ≤ ∑ x ∈ G, (2*P.card+∑ d ∈ R, deg A x d) := sum_le_sum one
     _ = G.card*(2*P.card)+(∑ x ∈ G, ∑ d ∈ R, deg A x d) := by rw [sum_add_distrib]; simp
     _ ≤ _ := Nat.add_le_add_left cols _

@@ -9,14 +9,14 @@ open Erdos132.ScarceColourCover (Plane spectrum)
 open OMA.S_erdos_132 (pairMultiplicity rareDistances)
 
 def graph (A : Finset Plane) (T : Finset ℝ) : SimpleGraph A where
-  Adj x y := x ≠ y ∧ dist (x : Plane) (y : Plane) ∈ T
+  Adj x y := x ≠ y ∧ Dist.dist (x : Plane) (y : Plane) ∈ T
   symm := ⟨by
     intro x y h
     exact ⟨h.1.symm, (dist_comm (x : Plane) y) ▸ h.2⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
 theorem directed_length_count (A : Finset Plane) (d : ℝ) :
-    (A.offDiag.filter (fun p => dist p.1 p.2 = d)).card = 2*pairMultiplicity A d := by
+    (A.offDiag.filter (fun p : Plane × Plane => Dist.dist p.1 p.2 = d)).card = 2*pairMultiplicity A d := by
   classical
   obtain ⟨F,size,dis,eq⟩ := Erdos132.ScarceColourCover.orient A d
   rw [← eq,card_union_of_disjoint dis,card_image_of_injective _ Prod.swap_injective,size,two_mul]
@@ -29,12 +29,16 @@ theorem count (A : Finset Plane) (T : Finset ℝ) :
     intro p q eq
     exact Prod.ext (Subtype.ext (congrArg Prod.fst eq)) (Subtype.ext (congrArg Prod.snd eq))
   let arcs := (univ : Finset (A × A)).filter (fun p => (graph A T).Adj p.1 p.2)
-  have physical : arcs.image forget = A.offDiag.filter (fun p => dist p.1 p.2 ∈ T) := by
+  have physical : arcs.image forget = A.offDiag.filter (fun p : Plane × Plane => Dist.dist p.1 p.2 ∈ T) := by
     ext ⟨x,y⟩
     constructor
     · intro mem
-      obtain ⟨⟨u,v⟩,h,rfl⟩ := mem_image.mp mem
-      have adj : u≠v ∧ dist (u:Plane) v ∈ T := (mem_filter.mp h).2
+      obtain ⟨⟨u,v⟩,h,imageEq⟩ := mem_image.mp mem
+      have left : (u:Plane)=x := congrArg Prod.fst imageEq
+      have right : (v:Plane)=y := congrArg Prod.snd imageEq
+      subst x
+      subst y
+      have adj : u≠v ∧ Dist.dist (u:Plane) v ∈ T := (mem_filter.mp h).2
       exact mem_filter.mpr ⟨mem_offDiag.mpr ⟨u.property,v.property,fun eq => adj.1 (Subtype.ext eq)⟩,adj.2⟩
     · intro mem
       obtain ⟨edge,col⟩ := mem_filter.mp mem
@@ -46,7 +50,7 @@ theorem count (A : Finset Plane) (T : Finset ℝ) :
       _ = arcs.card := (graph A T).two_mul_card_edgeFinset
       _ = (arcs.image forget).card := (card_image_of_injective _ inj).symm
       _ = _ := by
-        rw [physical,← sum_card_fiberwise_eq_card_filter A.offDiag T (fun p => dist p.1 p.2)]
+        rw [physical,← sum_card_fiberwise_eq_card_filter A.offDiag T (fun p : Plane × Plane => Dist.dist p.1 p.2)]
         simp_rw [directed_length_count,Finset.mul_sum]
   omega
 
@@ -79,10 +83,12 @@ theorem odd_palette_boundary {A : Finset Plane} (T : Finset ℝ) {m : ℕ} (hm :
   classical
   have size : Fintype.card A=2*m+1 := (Fintype.card_coe A).trans sites
   have budget : (graph A T)ᶜᶜ.edgeFinset.card ≤ m+2 := by
-    simpa only [compl_compl,count] using mass
+    rw [show (graph A T)ᶜᶜ=graph A T from compl_compl _,count]
+    exact mass
   rcases Erdos132.RareGraphTuran.odd_boundary (graph A T)ᶜ hm size budget with ⟨K,hK⟩|⟨full,iso⟩
   · exact Or.inl (core_from_clique hK)
-  · exact Or.inr ⟨by simpa only [compl_compl,count] using full, iso⟩
+  · rw [show (graph A T)ᶜᶜ=graph A T from compl_compl _,count] at full
+    exact Or.inr ⟨full,iso⟩
 
 end Erdos132.PaletteGraph
 #print axioms Erdos132.PaletteGraph.directed_length_count

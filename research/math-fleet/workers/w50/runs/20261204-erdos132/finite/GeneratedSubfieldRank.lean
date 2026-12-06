@@ -54,7 +54,7 @@ theorem basis_subset (s : Finset ℝ) :
   let F := Subfield.closure (s : Set ℝ)
   let lift := generator s
   letI := generators_span s
-  obtain ⟨U,inside,basis⟩ := exists_isTranscendenceBasis_subset ℚ (Set.range lift)
+  obtain ⟨U,inside,basis⟩ := exists_isTranscendenceBasis_subset (R:=ℚ) (Set.range lift)
   have finite : U.Finite := (Set.finite_range lift).subset inside
   letI : Fintype ↥U := finite.fintype
   let out (z : ↥U) : ℝ := (z.val : F)

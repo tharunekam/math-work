@@ -29,7 +29,8 @@ MODULES = [
     "incidence/PopularSpecialization",
     "finite/PrimitiveGramGaps",
     "finite/FiveGramSpecialization",
-    "incidence/FrequentDistanceWitness"
+    "incidence/FrequentDistanceWitness",
+    "incidence/FrequentCongruence"
 ]
 
 
