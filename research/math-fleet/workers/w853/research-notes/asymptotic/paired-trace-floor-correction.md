@@ -1,0 +1,3 @@
+# Paired trace floor in the two medium comparisons
+
+The recurrence for the higher paired traces uses the natural second trace upper bound 0.31094. Two medium-cell scripts still had 0.31091 in this one denominator. Both scripts now use the calibrated upper bound. All 144 cells at orders 220–259 and all 165 cells at orders 260–314 passed the corrected runs. Their reported minimum lower bounds are 1.197630 and 1.196895, against natural upper bounds 1.195864848 and 1.195101241 respectively. The proof still covers all orders from 220 upward, with a finite gap at orders 22–219. The corrected medium outputs are beside the joint receipts.

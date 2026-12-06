@@ -163,7 +163,7 @@ function cell(N,r,rawFloor,low,high){
  for(let j=1;2*j<=r;j++){
    let acc=mul(max(dual,crossLow,power(sp,2),mul(power(vmin,4),sub(q(31087,100000),div(mul(q(4811,100),high),N)))),dd[j-1]);
    for(let t=2;t<=j;t++){
-     const base=mul(q(6519,100000),power(q(6519,31091),t-2));
+     const base=mul(q(6519,100000),power(q(6519,31094),t-2));
      const loss=div(mul(2*t,q(212,10),power(lambda0,2*t-3),high),N);
      const low=mul(power(vmin,4*t),sub(base,loss));
      acc=add(acc,mul(max(power(sp,2*t),low),dd[j-t]));
