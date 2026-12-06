@@ -1,0 +1,79 @@
+"use strict";
+// Exact rational replay of the finite constants in cutoff-28000000.md.
+function gcd(a,b){if(a<0n)a=-a;while(b){const t=a%b;a=b;b=t;}return a;}
+function q(x,den=1n){if(Array.isArray(x))return x;let s=String(x),[a,b=""]=s.split(".");let n=BigInt(a+b),d=10n**BigInt(b.length)*BigInt(den),g=gcd(n,d);return[n/g,d/g];}
+function add(...xs){return xs.map(x=>q(x)).reduce(([a,b],[c,d])=>q(a*d+b*c,b*d),[0n,1n]);}
+function mul(...xs){return xs.map(x=>q(x)).reduce(([a,b],[c,d])=>q(a*c,b*d),[1n,1n]);}
+function inv(x){const[a,b]=q(x);return q(b,a);}
+function sub(a,b){return add(a,mul(-1,b));}
+function div(a,b){return mul(a,inv(b));}
+function pow(a,k){const[b,c]=q(a);return q(b**BigInt(k),c**BigInt(k));}
+const checks=[];function less(name,u,v){const[x,y]=sub(v,u);if(x<=0n||y<=0n)throw Error(name);checks.push(name);}
+function upperRoot(x,k){const [a,b]=q(x),d=10000000000n,k0=BigInt(k);let hi=d,lo=0n;while(hi**k0*b<a*d**k0)hi*=2n;while(hi-lo>1n){const mid=(hi+lo)/2n;if(mid**k0*b>=a*d**k0)hi=mid;else lo=mid;}return q(hi,d);}
+
+
+function envelope(lower,thousandths,geometry,part,parts){
+const tmax=q(part,parts),tmin=q(part-1,parts);
+const N=BigInt(lower),upper=3000n,z=q(thousandths,1000),rho=upperRoot(div(z,N),2),rt=upperRoot(2,2),small=upperRoot(z,2),m0=q("2.56"),l0=q("1.075"),e0=q("1.10");
+const E=div(mul(m0,"4.14",z),N),lo=sub(1,mul(tmax,E)),hi=add(1,mul(tmax,E),mul(tmax,2,m0,e0,".656",pow(upperRoot(div(z,N),3),2)));
+const Braw=q(geometry.minimumRawOverlap,1000000000n),Sraw=q(geometry.maximumRawEntry,1000000000n),B=div(Braw,hi),rr=div(hi,lo),ratio=div(mul(rr,B),sub(1,mul(rr,sub(1,B))));
+const vm2=div(ratio,lo),vl2=inv(mul(hi,ratio)),vm=upperRoot(vm2,2);
+const unit=10000000n;
+function up(x){const[a,b]=x;if(a<0n)throw Error("negative quantity");return q((a*unit+b-1n)/b,unit);}
+function down(x){const[a,b]=x;return q(a*unit/b,unit);}
+const l=down(div(l0,upperRoot(inv(vl2),2))),m=up(mul(m0,vm)),edge=up(mul(e0,vm));
+const s=up(mul(Sraw,vm2)),alpha=down(mul(Braw,vl2)),v2=up(mul("3.65",vm2));
+const sigma=up(mul(pow(add(upperRoot("1.78",2),mul(tmax,pow(m0,2),rt,rho)),2),pow(vm2,2)));
+const D=up(div(add(mul("4.14",pow(vm,3)),mul(tmax,2,pow(m,2),edge,small)),sub(1,mul(tmax,rt,pow(m,2),rho))));
+const D1=up(div(add(mul("2.97",pow(vm,3)),mul(tmax,2,pow(m,2),edge,rho)),sub(1,mul(tmax,2,pow(m,2),rho))));
+const A=up(add(pow(m,2),div(D,l))),bb=up(mul(2,rt,pow(m,2))),F=mul(rt,m);
+const least=(a,b)=>sub(a,b)[0]<0n?a:b;
+let gr=up(mul(2,upper,pow(div(mul(s,upper),pow(l,2)),2)));
+const gamma=[],K=[0],h=[0];
+for(let r=139;r>=1;r--){
+ const u=least(mul(s,r),mul(vm2,add(mul("1.78",r),mul(tmax,pow(m0,2),upperRoot(mul(2,r,z),2)))));
+ const x=div(u,N);if(sub(1,x)[0]<=0n)throw Error("nonpositive omitted mass");
+ gr=up(div(add(u,mul(add(sub(1,alpha),x),gr)),sub(1,x)));
+ if(r<=5){gamma[r]=gr;const raw=div(pow(add(1,div(gr,N)),r),sub(1,div(mul(sigma,q(r*(r-1),2)),N)));
+ K[r]=up(mul(N,sub(raw,1)));if(r>=2)h[r]=up(div(add(mul(gr,add(1,div(K[r],N))),r===5?0:mul(r,s)),2));}
+}
+const T=add(div(mul(2,m,D,s),pow(l,2)),mul(2,pow(m,4)),mul(2,pow(m,3),D1));
+const X=[add(div(mul(D,s),l),pow(m,2)),add(mul(2,pow(m,4)),mul(rt,add(mul(2,pow(m,3),D),pow(m,4)),rho)),mul(4,z,pow(m,4))];
+function expand(r,v,end){const H=h[r+1],bc=add(K[r+1],mul(r+1,s));
+ const p=[add(mul(r,s,bc),mul(add(div(D,l),pow(m,2)),H),T,mul(r*r,pow(s,2)),mul(r-1,X[0])),add(mul(2+2*r,pow(m,2),H),mul(F,rho,add(mul(D,H),mul(m,v[0]))),mul(r-1,X[1])),add(mul(F,end?z:rho,m,v[1]),mul(r-1,X[2]))];if(!end)p.push(mul(F,rho,m,v[2]));return p;}
+const P=expand(2,expand(3,[add(mul(h[5],A),mul(4,s,K[5])),mul(h[5],bb)],true),false);
+const b=[add(mul(D,h[2]),mul(m,P[0])),...P.slice(1).map(x=>mul(m,x))],bh=add(K[2],mul(2,s)),beta=mul(upperRoot("1.312",2),upperRoot(div(z,N),3)),m2=pow(m,2);
+// Global variation contributions keep the pointwise multiplier m². The remaining parts
+// are pointwise in the spatial index and have band average at most v2.
+const global0=add(div(mul(bh,add(mul(m,D1),m2)),N),div(mul(D1,h[2]),l));
+const shaped=[add(mul(m2,global0),mul(v2,m2,h[2])),
+ add(mul(m2,2,m2,h[2],rho),mul(v2,add(mul(2,bh,m2,beta),mul(2,m2,h[2],beta),mul(F,rho,b[0])))),
+ ...b.slice(1).map(x=>mul(v2,F,rho,x))];
+const nz=add(K[1],mul(2,s),div(pow(s,2),N)),res=add(mul(m,D1,nz),add(...shaped.map((x,i)=>div(x,i+1)))),
+ lost=add(mul(m2,nz),mul(add(m2,mul(m,D1)),s)),w=add(mul(2,pow(m,4)),mul(2,pow(m,3),D1)),u=add(mul(4,pow(m,6)),mul(3,pow(m,5),D1));
+
+const constantTerms=add(mul(m,D1,nz),lost,w,div(u,N));
+const integratedInterior=shaped.map((val,i)=>mul(div(val,i+1),sub(pow(tmax,i+1),pow(tmin,i+1))));
+return {interior:div(add(...integratedInterior),N),constant:div(constantTerms,N),l};
+}
+function verify(lower,thousandths,geometries){
+ const intervals=geometries.length,rows=geometries.map((geom,j)=>envelope(lower,thousandths,geom,j+1,intervals));
+ const last=rows[rows.length-1],interior=add(...rows.map(row=>row.interior)),exterior=div(add(...rows.map(row=>row.constant)),intervals),total=add(interior,exterior);
+ function ceiling(x){const [a,b]=q(x);return Number((a*10000000n+b-1n)/b)/1e7;}
+ const gain=pow(last.l,2);
+ return {minimumOrder:lower,maximumOrder:3000,displacementBound:thousandths/1000,intervals,interiorAtMost:ceiling(interior),exteriorAtMost:ceiling(exterior),errorAtMost:ceiling(total),capacityAtLeast:Number(gain[0]*10000000n/gain[1])/1e7,comparisonVerified:sub(gain,add(total,q(1,256)))[0]>0n};
+}
+module.exports={verify};
+
+if(require.main===module){
+ const shape=require("./interpolation-shape"),fs=require("fs");
+ const profile=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
+ const cases=[[2000,176],[1400,65]],results=[];
+ for(const [order,z] of cases){
+  const boxes=Array.from({length:8},(_,j)=>shape.verify(profile,order,z,j+1,8));
+  const bound=verify(order,z,boxes);
+  if(!bound.comparisonVerified)throw Error("permanent comparison failed at "+order);
+  results.push({bound,boxes});
+ }
+ console.log(JSON.stringify(results,null,2));
+}
