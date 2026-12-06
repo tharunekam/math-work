@@ -19,11 +19,12 @@ export function rectangularSubsetIndex(raw) {
 // donor may be joined recursively along full sides. Rectangle caps are
 // reported; every returned partition, including partial-search witnesses,
 // uses only genuine geometries in the declared donor catalogue.
-export function coverFixedRemainder(target,first,fetchDonors,closure,stateCap=100000,pairCap=1000000) {
+export function coverFixedRemainder(target,first,fetchDonors,closure,stateCap=100000,pairCap=1000000,onSquare=null) {
  if(!first||first===target||(first&~target))throw Error("Invalid anchor");
  const mask=target^first,donors=fetchDonors(mask);let area=0;
  for(let m=mask,k=1;m;m>>=1n,k++)if(m&1n)area+=k*(k+1);
  const bound=Math.floor(Math.sqrt(area)),r=closure(mask,bound,bound,donors,stateCap,pairCap,"inventory",true);
+ if(onSquare)for(const row of r.squares)onSquare(row);
  const squares=r.squares.map(x=>BigInt("0x"+x.mask)),cols=Array.from({length:64},()=>[]);
  for(const m of squares)for(let z=m,k=0;z;z>>=1n,k++)if(z&1n)cols[k].push(m);
  let nodes=0;const trail=[],memo=new Set();
