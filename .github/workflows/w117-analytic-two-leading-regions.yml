@@ -1,0 +1,188 @@
+name: Replay and link every genuine successor in the two largest exact-twelve classes
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/launch-two-leading.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        offset: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/uniform-7258/part-000
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+      - name: Set up Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check both original arithmetic regions and archive independently importable physical kernel roots
+        env:
+          OFFSET: ${{ matrix.offset }}
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          code="$top/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd work
+          cp "$code"/{RegionRaw,ExternalRaw}.lean "$code/../first-zero-lrat/FirstZeroRaw.lean" .
+          function compile() {
+            local m="$1" log="$2"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" > "$log" 2>&1 || { cat "$log";return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$log";then return 1;fi
+          }
+          export LEAN_PATH="$PWD"
+          for m in FirstZeroRaw RegionRaw ExternalRaw;do compile "$m" "$top/results/$m.log";done
+          mkdir -p signed
+          for first in 16 15;do
+            second=$((first+17))
+            third=$((second+OFFSET))
+            label="$first-$second-$third"
+            args="$first,$second,$third"
+            mkdir -p "$label" "$top/results/$label"
+            cd "$label"
+            export LEAN_PATH="$PWD:$top/work"
+            node --max-old-space-size=5500 "$code/region.cjs" "$args" . 65000
+            cmp result.json "$code/region-$label.json"
+            cp result.json "$top/results/$label/"
+            mv region.lrat strict.lrat
+            xz -1 -T2 -c strict.lrat > "$top/results/$label/strict.lrat.xz"
+            node "$code/emit-external.cjs" "$label" . --distinct
+            inmod=$(python3 -I -c 'import json;print(json.load(open("module-names.json"))["inputName"])')
+            pfmod=$(python3 -I -c 'import json;print(json.load(open("module-names.json"))["kernelName"])')
+            compile "$inmod" "$top/results/$label/$inmod.log"
+            lean --run DumpNativeInput.lean > "$RUNNER_TEMP/observed"
+            python3 -I - "$RUNNER_TEMP/observed" <<'PY'
+          import sys,itertools
+          with open('region.cnf') as raw,open(sys.argv[1]) as formal:
+              n=int(next(raw).split()[-1])
+              for i,(x,y) in enumerate(itertools.zip_longest(raw,formal),1):
+                  assert x and y and set(map(int,x.split()))==set(map(int,y.split())),i
+              assert i==n
+          PY
+            compile "$pfmod" "$top/results/$label/$pfmod.log"
+            grep -F '.checked' "$top/results/$label/$pfmod.log"
+            sha256sum "$inmod.lean" "$inmod.olean" "$pfmod.lean" "$pfmod.olean" > "$top/results/$label/files.sha256"
+            cp "$inmod.lean" "$inmod.olean" "$pfmod.lean" "$pfmod.olean" "$top/work/signed/"
+            cd "$top/work"
+          done
+          tar -C signed -c -I 'xz -2 -T2' -f "$top/results/kernel-roots.tar.xz" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: leading-two-offset-${{ matrix.offset }}
+          path: results
+  link:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 'a0e9cfa2c4dd57f5466684a3145ab09b3adf90cb'
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            reductions/Green14.W_3_17.R1.lean
+            reductions/Green14.W_3_17.R1.H1.R1.lean
+          sparse-checkout-cone-mode: false
+      - run: mkdir results
+      - name: Install the catalogue's Lean and Mathlib pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_dir="$PWD"
+          fc="$base_dir/formal"
+          pin=$(python3 -I -c 'import json; print(json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])')
+          mkdir -p "$fc"
+          git -C "$fc" init -q
+          git -C "$fc" fetch -q --depth=1 https://github.com/google-deepmind/formal-conjectures.git "$pin"
+          git -C "$fc" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$fc" rev-parse HEAD)" = "$pin"
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$fc"
+          lean --version | tee "$base_dir/results/lean-version.txt"
+          lake exe cache get > "$base_dir/results/cache.log" 2>&1
+          python3 -I - <<'PY' | tee ../results/dependencies.txt
+          import json, pathlib, subprocess
+          for p in json.loads(pathlib.Path('lake-manifest.json').read_text())['packages']:
+              tip = subprocess.check_output(['git','-C','.lake/packages/'+p['name'],'rev-parse','HEAD'], text=True).strip()
+              assert tip == p['rev'], (p['name'], tip, p['rev'])
+              print(p['name'], tip)
+          PY
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "OMA_FC=$fc" >> "$GITHUB_ENV"
+          printf '%s\n' "$pin" > ../results/revisions.txt
+      - name: Authenticate all 34 exact objects and prove both complete original local classifications
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic"
+          region="$root/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd formal
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH):$PWD"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15930132825/zip -o "$RUNNER_TEMP/lower21.zip"
+          printf '%s  %s\n' d0bba838bbfebb57ee30861072e7d08b6e210633b769e3fff8394e4fb705e7b6 "$RUNNER_TEMP/lower21.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/lower21.zip" canonical-objects.tar.xz
+          printf '%s  %s\n' 7a3acf2d4bb5905906058dc3b290cdf4e01d7dcca50bdc22a0eadaeade5dac18 canonical-objects.tar.xz | sha256sum -c -
+          tar -xJf canonical-objects.tar.xz
+          cat "$code"/lower138/verified-interval-kernels/part-* > "$RUNNER_TEMP/intervals.tar.xz"
+          printf '%s  %s\n' b2dbd99d4d1dcb94d9b4cf6152ce4b9740e26cd999bdd924d4a7e9628ff62c81 "$RUNNER_TEMP/intervals.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/intervals.tar.xz"
+          cat "$code"/lower138/canonical-139-archive/part-* > "$RUNNER_TEMP/outer.zip"
+          printf '%s  %s\n' 1fa8fd449d9b7b82aeb88b348f912b2cdcef461af4323125f0bbf1f516440582 "$RUNNER_TEMP/outer.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/outer.zip" PrefixSemantics.olean TypedClauses.olean Formula204.olean Window204.olean
+          cp "$code/lower138/propositional/Affine138.lean" "$code/lower62/Three62.lean" .
+          cp "$region"/../{Catalogue26,Embed12Rules}.lean .
+          cp "$region"/../first-zero-lrat/{FirstZeroRaw,FirstZeroMeaning,FirstZeroCatalogue}.lean .
+          cp "$region"/{ExternalRaw,RegionRaw,RegionSemantic,MergeCatalogueRegions}.lean .
+          python3 -I "$region/collect-leading-roots.py" "$PWD" "$root/results"
+          node "$region/build-leading-roots.cjs" .
+          function compile() {
+            local m="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log";return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then return 1;fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/semantic-sha256.txt"
+          }
+          for m in Affine138 Three62 Embed12Rules Catalogue26 FirstZeroRaw FirstZeroMeaning FirstZeroCatalogue ExternalRaw RegionRaw RegionSemantic MergeCatalogueRegions;do compile "$m";done
+          for f in LeafExternalCase*.lean;do compile "${f%.lean}";done
+          for m in Leading16X33 Leading15X32;do
+            compile "$m"
+            grep -F "'Green17FirstZero.Region.$m.classifies' depends on axioms:" "$root/results/$m.log"
+          done
+          tar -c -I 'xz -2 -T2' -f "$root/results/signed-region-theorems.tar.xz" ExternalRaw.* RegionRaw.* RegionSemantic.* MergeCatalogueRegions.* LeafExternalCase*.lean LeafExternalCase*.olean Leading16X33.* Leading15X32.*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-two-largest-physical-regions
+          path: results
