@@ -29,6 +29,8 @@ def planeTable : Array (Array (Fin 4)) := #[
   #[0,1,1,0,2,3], #[1,0,1,3,0,2], #[1,1,0,2,3,0],
   #[0,3,2,0,1,1], #[2,0,3,1,0,1], #[3,2,0,1,1,0]]
 
-def affine {n : Nat} (i j : Fin n) : Fin 4 := planeTable[i.val]![j.val]!
+def affine {n : Nat} (i j : Fin n) : Fin 4 :=
+  let row : Array (Fin 4) := getElem! planeTable i.val
+  getElem! row j.val
 
 end EricksonFamily.SmallBlocks
