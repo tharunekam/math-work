@@ -10,11 +10,11 @@ permissions:
   contents: read
 concurrency:
   group: w51-focused-windows
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: windows-2022
+    runs-on: windows-2025
     timeout-minutes: 60
     env:
       PYTHONUTF8: '1'

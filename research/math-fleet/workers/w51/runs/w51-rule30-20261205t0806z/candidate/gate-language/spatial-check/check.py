@@ -53,7 +53,13 @@ def compile_module(name):
     (out / (name+'.source.lean')).write_bytes(source)
     (build / (name+'.lean')).write_bytes(audit)
     cmd = ['lean', '-j1', '--json', '-o', name+'.olean', name+'.lean']
-    check = subprocess.run(cmd, cwd=build, env={**os.environ, 'LEAN_PATH':str(build)}, capture_output=True)
+    timed_out = False
+    timeout = 180 if name == 'W51KernelBv' else None
+    try:
+        check = subprocess.run(cmd, cwd=build, env={**os.environ, 'LEAN_PATH':str(build)}, capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired as expired:
+        timed_out = True
+        check = subprocess.CompletedProcess(cmd, None, expired.stdout or b'', expired.stderr or b'')
     (out/(name+'.stdout')).write_bytes(check.stdout)
     (out/(name+'.stderr')).write_bytes(check.stderr)
     reports, diagnostics = {}, []
@@ -81,6 +87,7 @@ def compile_module(name):
               and all(set(ax)<=allowed for ax in reports.values()) and obj.is_file() and obj.stat().st_size>0)
     receipt['files'][name] = {'source_sha256':sha256(source).hexdigest(), 'command':cmd, 'exit':check.returncode,
         'exports':names, 'axioms':reports, 'diagnostics':diagnostics, 'passed':passed,
+        'timed_out':timed_out, 'timeout_seconds':timeout,
         'olean_sha256':sha256(obj.read_bytes()).hexdigest() if obj.exists() else None}
     interim = {**receipt, 'complete': False, 'passed': False}
     interim_file = out / 'partial-receipt.tmp'
@@ -100,6 +107,8 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     targets=[]
     if 'seven-history' in groups:
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
+        if 'W51MovingPairCycle' in seven:
+            targets.append('W51MovingPairCycle')
         if 'W51MovingWave' in seven:
             targets.append('W51MovingWave')
         if 'W51MovingPairArithmetic' in seven:
@@ -144,7 +153,7 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
                 targets.append('W51ThreeResult' if (base.parent/'seven-history'/'W51ThreeResult.lean').is_file() else 'W51ThreeCalibration')
         elif seven & {'W51EasternSynchronization','W51NineWitness'}:
             targets.append('W51NineWitness')
-        elif any(n not in {'W51CausalLift','W51CausalDiamond','W51BlackTripleObservation','W51BlackWave','W51WaveHorizon','W51WavePeriod','W51WaveSharp','W51WaveSharpResult','W51FiniteWaveWitness','W51DriverExtension','W51CommonDriverWitness','W51PeriodicDriverWitness','W51BlackPairDelay','W51FiniteDriverWitness','W51PairPotential','W51KernelBv','W51MovingPair','W51MovingPairGrowth','W51MovingPairArithmetic','W51MovingWave'} and not n.startswith(('W51Coverage','W51Memory','W51Diamond','W51Shield')) for n in seven):
+        elif any(n not in {'W51CausalLift','W51CausalDiamond','W51BlackTripleObservation','W51BlackWave','W51WaveHorizon','W51WavePeriod','W51WaveSharp','W51WaveSharpResult','W51FiniteWaveWitness','W51DriverExtension','W51CommonDriverWitness','W51PeriodicDriverWitness','W51BlackPairDelay','W51FiniteDriverWitness','W51PairPotential','W51KernelBv','W51MovingPair','W51MovingPairGrowth','W51MovingPairArithmetic','W51MovingWave','W51MovingPairCycle'} and not n.startswith(('W51Coverage','W51Memory','W51Diamond','W51Shield')) for n in seven):
             targets.append('W51SevenCatalogue')
     if 'dense-periods' in groups:
         dense={Path(p).stem for p in changed if '/candidate/dense-periods/' in p and p.endswith('.lean')}
