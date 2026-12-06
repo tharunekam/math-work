@@ -3,6 +3,8 @@ import SharpSinkGraphs
 /-! Bounds for arbitrary maps with controlled signed preimage counts.
 In a parity orientation, the signs distinguish the two input shores. -/
 
+noncomputable section
+
 namespace MathFleet.W58.SignedFiberScores
 
 open Finset SimpleGraph

@@ -543,3 +543,7 @@ With vertex incidence cap B, two empty squares on disjoint axis pairs imply that
 ### Signed outmap multiplicity
 
 For any cube graph, a persistent density above one half requires exponential imbalance between the two input shores in some fiber of the parity outmap. The note gives a finite directional entropy bound. For square-free graphs with absolute signed imbalance at most one in every output, the maximum in every real weighted direction agrees exactly with the separating-outmap maximum. The executable checked all 4,114 cube graphs through dimension three, 39 exact weighted maxima and 22,884 signed-tail inequalities. The graph-maximum proof extends previously kernel-verified attainment; the newly written signed-fiber wrapper awaits its first pinned check.
+
+### Actual face restrictions and a five-cube obstruction
+
+Coordinate injections now have formal source for exact empty-face and occupied-edge readback. A 23-edge five-cube graph has only 0-, 1- or 3-edge square faces and at most four empty faces through each vertex, yet its retained graph contains a cycle with negative Clifford sign. The 14-cycle, axis-major mask and exhaustive face/vertex counts are in no_two_incidence_four.js and its receipt. Thus incidence four permits a failure of switching balance. The universal positive-cone bound and incidence-three balance remain open.
