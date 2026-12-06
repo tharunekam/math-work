@@ -51,6 +51,12 @@ def list_literal(words):
 def join_lists(parts):
     return tree(parts, lambda a,b,_: f"({a} ++ {b})")
 
+
+def checked_join(proofs):
+    if not proofs:
+        return "rfl"
+    return tree(proofs, lambda left,right,_: f"(checked_append {left} {right})")
+
 original, buckets, _ = read_inputs()
 values = [w for group in buckets for w in group]
 exceptions = list(map(int, (HERE / "exception22.txt").read_text().splitlines()))
@@ -86,7 +92,10 @@ for first in range(0, len(leaves), 32):
     banks.append(name)
 at = tree([f"bank{i:02}" for i in range(len(banks))],
           lambda a,b,n: f"(.split {n*32*page_bits} {a} {b})")
-kernel("BoundaryData", banks, ["def pages : Pages := " + at, "def exceptions : List Nat := " + list_literal(exceptions)])
+kernel("BoundaryData", banks, ["def pages : Pages := " + at, "def exceptions : List Nat := " + list_literal(exceptions),
+    "theorem checked_append {α : Type} {a b : List α} {f : α → Bool}",
+    "    (left : a.all f = true) (right : b.all f = true) : (a ++ b).all f = true := by",
+    "  rw [List.all_append, left, right]"])
 
 def close_bit(j):
     name = f"BoundaryClosed{j:02}"
@@ -112,7 +121,7 @@ assembled = join_lists([f"ex{i:03}" for i,_ in rows])
 kernel("BoundaryMatrix", [n for _,n in rows], [
     "theorem matrix : exceptions.all (fun a => exceptions.all (collides a)) = true := by",
     f"  change ({assembled}).all _ = true",
-    "  simp only [List.all_append, " + ", ".join(f"matrix{i:03}" for i,_ in rows) + ", Bool.and_self]"])
+    "  exact " + checked_join([f"matrix{i:03}" for i,_ in rows])])
 exports = [("BoundaryGeometry", NS+"."+k) for k in ("mask_increment","increase","monotone","bans_clear","reaches_allowed")]
 exports += [("BoundaryComposition", NS+".exclude"), ("BoundaryClosed", DATA+".closed"), ("BoundaryMatrix", DATA+".matrix")]
 keys = [3, 294, 341] if mode == "pilot" else list(range(1024))
@@ -130,11 +139,7 @@ for key in keys:
     label = f"key{key:04}"
     lines += [f"def {label} : List Nat := " + (join_lists(pieces) if pieces else "[]"),
               f"theorem {label}_ok : {label}.all (approved pages exceptions) = true := by"]
-    if pieces:
-        lines += ["  unfold " + label, "  simp only [List.all_append, " +
-                  ", ".join(p+"_ok" for p in pieces) + ", Bool.and_self]"]
-    else:
-        lines += ["  rfl"]
+    lines.append("  exact " + checked_join([p+"_ok" for p in pieces]))
     kernel(name, ["BoundaryData"], lines)
     names.append(name)
 
@@ -144,8 +149,7 @@ for i in range(0, len(keys), 32):
     labels = [f"key{k:04}" for k in group]
     lines = [f"def section{i//32:02} : List Nat := " + join_lists(labels),
              f"theorem section{i//32:02}_ok : section{i//32:02}.all (approved pages exceptions) = true := by",
-             f"  unfold section{i//32:02}", "  simp only [List.all_append, " +
-             ", ".join(p+"_ok" for p in labels) + ", Bool.and_self]"]
+             "  exact " + checked_join([p+"_ok" for p in labels])]
     kernel(name, names[i:i+32], lines)
 
 groups = [f"section{i//32:02}" for i in range(0,len(keys),32)]
@@ -155,7 +159,7 @@ kernel(root, ["BoundaryClosed", "BoundaryMatrix", *modules], [
     "open FourTermInterval FourTermInterval.Extrema",
     "def words : List Nat := " + join_lists(groups),
     "theorem checked : words.all (approved pages exceptions) = true := by",
-    "  unfold words", "  simp only [List.all_append, " + ", ".join(p+"_ok" for p in groups) + ", Bool.and_self]",
+    "  exact " + checked_join([p+"_ok" for p in groups]),
     "theorem no_matching_ends {s : Nat → Bool} (free : Free s 90)",
     "    (left : mask s 0 45 ∈ words) (right : mask (reversed s) 0 45 ∈ words) : False :=",
     "  exclude closed free (List.all_eq_true.mp checked _ left) (List.all_eq_true.mp checked _ right) matrix"])

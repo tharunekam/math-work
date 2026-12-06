@@ -24,7 +24,8 @@ theorem BoundTree.local_bound (tree : BoundTree)
     · simpa only [BoundTree.lookup,if_pos lt] using ihLower
     · by_cases eq : word = key
       · subst word
-        simpa only [BoundTree.lookup,if_neg (Nat.lt_irrefl key),if_pos rfl] using valid
+        rw [BoundTree.lookup, if_neg (Nat.lt_irrefl key), if_pos (show key = key from rfl)]
+        exact valid
       · simpa only [BoundTree.lookup,if_neg lt,if_neg eq] using ihUpper
 
 theorem BoundTree.oracle (tree : BoundTree)
