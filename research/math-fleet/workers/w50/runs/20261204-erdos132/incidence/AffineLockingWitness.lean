@@ -33,6 +33,20 @@ private theorem no_annihilator (A : Finset Plane) (few : (rareDistances A).card<
   unfold gram
   linear_combination h
 
+/-- Any specified nonzero comparison row has an independent partner in a
+below-threshold configuration. -/
+theorem second_comparison (A : Finset Plane) (few : (rareDistances A).card<A.card/2)
+    (s : Collision) (nz : horizontal s≠0 ∨ mixed s≠0) :
+    ∃ t : Collision, Valid A t ∧ determinant s t≠0 := by
+  classical
+  have coeff : -mixed s≠0 ∨ horizontal s≠0 := nz.elim Or.inr (fun h => Or.inl (neg_ne_zero.mpr h))
+  by_contra! none
+  apply no_annihilator A few (-mixed s) (horizontal s) coeff
+  intro t ht
+  have h := none t ht
+  unfold determinant at h
+  linear_combination h
+
 /-- A below-threshold set contains two equal-length comparisons whose
 trace-free quadratic coefficient rows form an invertible two-by-two matrix. -/
 theorem two_collisions (A : Finset Plane) (few : (rareDistances A).card<A.card/2) :
@@ -45,15 +59,7 @@ theorem two_collisions (A : Finset Plane) (few : (rareDistances A).card<A.card/2
     simp only [one_mul,zero_mul,add_zero]
     exact (all s hs).1
   obtain ⟨s,hs,nz⟩ := first
-  have coeff : -mixed s≠0 ∨ horizontal s≠0 := nz.elim Or.inr (fun h => Or.inl (neg_ne_zero.mpr h))
-  have second : ∃ t : Collision, Valid A t ∧ determinant s t≠0 := by
-    by_contra! none
-    apply no_annihilator A few (-mixed s) (horizontal s) coeff
-    intro t ht
-    have h := none t ht
-    unfold determinant at h
-    linear_combination h
-  obtain ⟨t,ht,independent⟩ := second
+  obtain ⟨t,ht,independent⟩ := second_comparison A few s nz
   exact ⟨s,t,hs,ht,independent⟩
 
 private theorem row_equation {A : Finset Plane} {s : Collision} (hs : Valid A s)
@@ -83,7 +89,7 @@ theorem gram_from_two {A : Finset Plane} {s t : Collision} (hs : Valid A s) (ht 
 
 noncomputable def points (s : Collision) : Finset Plane := {s.1.1,s.1.2,s.2.1,s.2.2}
 
-private theorem inside {A : Finset Plane} {s : Collision} (hs : Valid A s) : points s ⊆ A := by
+theorem inside {A : Finset Plane} {s : Collision} (hs : Valid A s) : points s ⊆ A := by
   obtain ⟨h₁,h₂,_⟩ := hs
   obtain ⟨a,b,_⟩ := mem_offDiag.mp h₁
   obtain ⟨c,d,_⟩ := mem_offDiag.mp h₂
@@ -95,7 +101,7 @@ private theorem inside {A : Finset Plane} {s : Collision} (hs : Valid A s) : poi
   · simpa only [h] using c
   · simpa only [h] using d
 
-private theorem on_support {A B : Finset Plane} {s : Collision} (hs : Valid A s)
+theorem on_support {A B : Finset Plane} {s : Collision} (hs : Valid A s)
     (sub : points s ⊆ B) : Valid B s := by
   obtain ⟨first,second,same⟩ := hs
   exact ⟨mem_offDiag.mpr ⟨sub (by simp [points]),sub (by simp [points]),(mem_offDiag.mp first).2.2⟩,
