@@ -35,13 +35,15 @@ theorem plane_pick {J : Type u} (G : SimpleGraph (J × ℕ)) (hr : ¬ HasRay G)
         intro a ha b hb ne edge
         change a ∈ insert x s.chosen at ha
         change b ∈ insert x s.chosen at hb
-        rcases Finset.mem_insert.mp ha with rfl | ha
-        · rcases Finset.mem_insert.mp hb with rfl | hb
-          · exact ne rfl
-          · exact apart b hb edge.symm
-        · rcases Finset.mem_insert.mp hb with rfl | hb
-          · exact apart a ha edge
-          · exact s.ind ha hb ne edge
+        rcases Finset.mem_insert.mp ha with ax | olda
+        · subst a
+          rcases Finset.mem_insert.mp hb with bx | oldb
+          · exact ne bx.symm
+          · exact apart b oldb edge.symm
+        · rcases Finset.mem_insert.mp hb with bx | oldb
+          · subst b
+            exact apart a olda edge
+          · exact s.ind olda oldb ne edge
       safe := by
         intro y hy
         obtain ⟨old,ne,free⟩ := hy
@@ -65,18 +67,18 @@ theorem plane_sweep {J : Type u} (G : SimpleGraph (J × ℕ)) (hr : ¬ HasRay G)
   induction F using Finset.induction_on generalizing s with
   | empty => exact ⟨s,rfl,fun _ h => h,by simp⟩
   | @insert j F _ ih =>
-    obtain ⟨mid, same, extends, covered⟩ := ih s
+    obtain ⟨mid, same, enlarges, covered⟩ := ih s
       (fun i hi => included (Finset.mem_insert_of_mem hi))
     have visit : j ∈ mid.active := by
       rw [same]
       exact included (Finset.mem_insert_self _ _)
-    obtain ⟨t, same', extends', x, hx, fresh, col⟩ := plane_pick G hr mid j visit
-    refine ⟨t, same'.trans same, fun _ h => extends' (extends h), ?_⟩
+    obtain ⟨t, same', enlarges', x, hx, fresh, col⟩ := plane_pick G hr mid j visit
+    refine ⟨t, same'.trans same, fun _ h => enlarges' (enlarges h), ?_⟩
     intro i hi
     rcases Finset.mem_insert.mp hi with rfl | hi
-    · exact ⟨x, hx, fun old => fresh (extends old), col⟩
+    · exact ⟨x, hx, fun old => fresh (enlarges old), col⟩
     · obtain ⟨y,hy,newy,cy⟩ := covered i hi
-      exact ⟨y,extends' hy,newy,cy⟩
+      exact ⟨y,enlarges' hy,newy,cy⟩
 
 /-- A completed round adds a fresh label and increases the selected subset in
 every previously active column. -/
@@ -94,8 +96,8 @@ theorem plane_round {J : Type u} (G : SimpleGraph (J × ℕ)) (hr : ¬ HasRay G)
       rcases Finset.mem_insert.mp hi with rfl | h
       · exact good
       · exact s.live i h }
-  obtain ⟨t,same,extends,hit⟩ := plane_sweep G hr more more.active (fun _ h => h)
-  refine ⟨t, ?_, extends, ⟨j,?_,newj⟩, ?_⟩
+  obtain ⟨t,same,enlarges,hit⟩ := plane_sweep G hr more more.active (fun _ h => h)
+  refine ⟨t, ?_, enlarges, ⟨j,?_,newj⟩, ?_⟩
   · intro i hi
     rw [same]
     exact Finset.mem_insert_of_mem hi
