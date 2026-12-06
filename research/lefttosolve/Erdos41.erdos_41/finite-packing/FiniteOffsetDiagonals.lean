@@ -14,7 +14,7 @@ abbrev Index := Nat × (Nat × Nat)
 def orientations (d : Nat) : Nat := if d=0 then 1 else 2
 
 def slice (J : Nat) (s : Nat → Nat) (d : Nat) : List Index :=
-  (pairs (List.range (orientations d)) (List.range (J-d-s d))).map (fun rz => (d,rz))
+  (pairs (List.range (J-d-s d)) (List.range (orientations d))).map (fun rz => (d,rz))
 
 def indices (J M : Nat) (s : Nat → Nat) : List Index :=
   (List.range (M+1)).flatMap (slice J s)
@@ -72,7 +72,7 @@ private theorem left_inverse (J M : Nat) (s : Nat → Nat) (v : Index) (hv : v�
   change r<orientations d at hr
   by_cases zero : r=0
   · subst r
-    simp [recover,atPair,Nat.min_def]
+    simp [recover,atPair]
   · have dd : d≠0 := by
       intro eq
       simp [orientations,eq] at hr
@@ -80,7 +80,7 @@ private theorem left_inverse (J M : Nat) (s : Nat → Nat) (v : Index) (hv : v�
     have rone : r=1 := by simp [orientations,dd] at hr; omega
     subst r
     have no : ¬s d+z+d≤s d+z := by omega
-    simp [recover,atPair,no,Nat.min_def]
+    simp [recover,atPair,no]
 
 theorem admissible (J M : Nat) (s : Nat → Nat) (v : Index) (hv : v∈indices J M s) :
     atPair s v∈pairs (List.range J) (List.range J) := by
