@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 74c108c7223dc781af7cf17bc6cea81ba8c5548b
+          ref: 27e3e3e2b3eae9ec3d3d371df6e0cefb3bf2d41d
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
@@ -26,7 +26,7 @@ jobs:
       - name: Stage prime offset isolation and Dirichlet recurrence
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 74c108c7223dc781af7cf17bc6cea81ba8c5548b
+          test "$(git -C research-checkout rev-parse HEAD)" = 27e3e3e2b3eae9ec3d3d371df6e0cefb3bf2d41d
           mkdir -p packet results
           cp research-checkout/research/math-fleet/workers/w47/runs/a154258/analysis/{PrimeOffsetIsolation,SinglePrimeWindow}.lean packet/
           sha256sum packet/*.lean > results/source-sha256
