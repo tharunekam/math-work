@@ -9,9 +9,9 @@ variable {ι : Type*} [Fintype ι]
 
 /-- Every disk containing a union of unit components has macroscopic radius if the
 diameter hull is covered. The centers of the two enclosing disks are independent. -/
-theorem component_enclosingRadius_of_cover {P : ι → ℂ} {D R b ρ : ℝ} {o c : ℂ}
-    (hM : UnitMaximal P D) (S : Finset ι) (hS : S.Nonempty)
-    (hcut : ∀ i ∈ S, ∀ j ∉ S, dist (P i) (P j) ≠ 1)
+theorem component_enclosingRadius_of_barrier {P : ι → ℂ} {D R b ρ : ℝ} {o c : ℂ}
+    (S : Finset ι) (hS : S.Nonempty)
+    (hfar : ∀ p ∈ S, ∀ q ∉ S, ∃ i ∈ S, ∃ j ∉ S, D < dist (P i+(P q-P p)) (P j))
     (hρ : 0 < ρ) (hencl : ∀ i, dist (P i) o ≤ R)
     (hcomp : ∀ i ∈ S, dist (P i) c ≤ b)
     (hcover : ∀ a : ℂ, (∀ i, dist a (P i) ≤ D) → ∃ i, dist a (P i) < ρ) :
@@ -40,7 +40,7 @@ theorem component_enclosingRadius_of_cover {P : ι → ℂ} {D R b ρ : ℝ} {o 
     linarith only [ht,ha,hencl i,hb,hρ])
   have hqS : q ∈ S := by
     by_contra hn
-    obtain ⟨i,hi,j,_,hfar⟩ := exists_far_across_translate hM S hcut hp hn
+    obtain ⟨i,hi,j,_,hfar⟩ := hfar p hp q hn
     have he : P i+(P q-P p)-o = (P i-c)+v+(P q-a) := by dsimp [a]; abel
     have h₁ := norm_add_le (P i-c) v
     have h₂ := norm_add_le ((P i-c)+v) (P q-a)
@@ -63,6 +63,18 @@ theorem component_enclosingRadius_of_cover {P : ι → ℂ} {D R b ρ : ℝ} {o 
   · simp only [σ,if_neg hsg,neg_one_mul] at hm hare
     linarith only [hsg,hm,hare,habs.1]
 
+/-- The radius bound applies to unit-contact-maximizing placements. -/
+theorem component_enclosingRadius_of_cover {P : ι → ℂ} {D R b ρ : ℝ} {o c : ℂ}
+    (hM : UnitMaximal P D) (S : Finset ι) (hS : S.Nonempty)
+    (hcut : ∀ i ∈ S, ∀ j ∉ S, dist (P i) (P j) ≠ 1)
+    (hρ : 0 < ρ) (hencl : ∀ i, dist (P i) o ≤ R)
+    (hcomp : ∀ i ∈ S, dist (P i) c ≤ b)
+    (hcover : ∀ a : ℂ, (∀ i, dist a (P i) ≤ D) → ∃ i, dist a (P i) < ρ) :
+    D-R-2*ρ < b :=
+  component_enclosingRadius_of_barrier S hS
+    (fun _ hp _ hq => exists_far_across_translate hM S hcut hp hq) hρ hencl hcomp hcover
+
+#print axioms component_enclosingRadius_of_barrier
 #print axioms component_enclosingRadius_of_cover
 
 end W57.ActiveConnectivity
