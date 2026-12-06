@@ -10,10 +10,10 @@ open scoped Classical
 
 /-- Sites in ranks strictly below the cut at m. -/
 def leftSites {n : ℕ} {α : Type*} (P : Fin n ≃ α) (m : ℕ) : Finset α :=
-  ((univ : Finset (Fin n)).filter (fun i => i.val<m)).map P.toEmbedding
+  ((univ : Finset (Fin n)).filter (fun i => i.val < m)).map P.toEmbedding
 
 theorem mem_leftSites {n : ℕ} {α : Type*} {P : Fin n ≃ α} {m : ℕ} {x : α} :
-    x∈leftSites P m ↔ (P.symm x).val<m := by
+    x∈leftSites P m ↔ (P.symm x).val < m := by
   constructor
   · intro hx
     obtain ⟨i,hi,eq⟩ := mem_map.mp hx
@@ -45,11 +45,11 @@ theorem changed_card {n : ℕ} {α : Type*} (P Q : Fin n ≃ α) (m : ℕ) :
 
 private theorem key_le {n : ℕ} {α β : Type*} [LinearOrder β] {P : Fin n ≃ α}
     {key : α → β} (sorted : Monotone (fun i => key (P i))) {m : ℕ} {x y : α}
-    (hx : x∈leftSites P m) (hy : y∉leftSites P m) : key x≤key y := by
+    (hx : x∈leftSites P m) (hy : y∉leftSites P m) : key x ≤ key y := by
   have lo := mem_leftSites.mp hx
-  have hi : ¬(P.symm y).val<m := fun lt => hy (mem_leftSites.mpr lt)
-  have order : P.symm x≤P.symm y := by
-    change (P.symm x).val≤(P.symm y).val
+  have hi : ¬(P.symm y).val < m := fun lt => hy (mem_leftSites.mpr lt)
+  have order : P.symm x ≤ P.symm y := by
+    change (P.symm x).val ≤ (P.symm y).val
     omega
   simpa using sorted order
 
@@ -81,8 +81,8 @@ the left sample; the reflected counting argument excludes a larger key. -/
 theorem center_from_samples {n : ℕ} {α β : Type*} [LinearOrder β] (P : Fin n ≃ α)
     (key : α → β) (sorted : Monotone (fun i => key (P i))) (m : ℕ) (b : β)
     (E F : Finset α) (size : E.card=F.card)
-    (left : ∀ x∈E, (P.symm x).val<m ∧ key x=b) (right : ∀ x∈F, m≤(P.symm x).val ∧ key x=b)
-    (i : Fin n) (lo : m≤i.val+E.card) (hi : i.val<m+E.card) : key (P i)=b := by
+    (left : ∀ x∈E, (P.symm x).val < m ∧ key x=b) (right : ∀ x∈F, m ≤ (P.symm x).val ∧ key x=b)
+    (i : Fin n) (lo : m ≤ i.val+E.card) (hi : i.val < m+E.card) : key (P i)=b := by
   classical
   let index := fun x => (P.symm x).val
   have injective : Function.Injective index := fun _ _ eq => P.symm.injective (Fin.ext eq)
@@ -93,8 +93,8 @@ theorem center_from_samples {n : ℕ} {α β : Type*} [LinearOrder β] (P : Fin 
       have data := left x hx
       refine mem_Ioo.mpr ⟨?_,data.1⟩
       by_contra! earlier
-      have weak : P.symm x≤i := earlier
-      have h : key x≤key (P i) := by simpa using sorted weak
+      have weak : P.symm x ≤ i := earlier
+      have h : key x ≤ key (P i) := by simpa using sorted weak
       exact (not_le_of_gt small) (data.2 ▸ h)
     have bound := card_le_card maps
     rw [card_image_of_injective _ injective,Nat.card_Ioo] at bound
@@ -106,8 +106,8 @@ theorem center_from_samples {n : ℕ} {α β : Type*} [LinearOrder β] (P : Fin 
       have data := right x hx
       refine mem_Ico.mpr ⟨data.1,?_⟩
       by_contra! later
-      have weak : i≤P.symm x := later
-      have h : key (P i)≤key x := by simpa using sorted weak
+      have weak : i ≤ P.symm x := later
+      have h : key (P i) ≤ key x := by simpa using sorted weak
       exact (not_le_of_gt large) (data.2 ▸ h)
     have bound := card_le_card maps
     rw [card_image_of_injective _ injective,Nat.card_Ico] at bound
@@ -116,11 +116,11 @@ theorem center_from_samples {n : ℕ} {α β : Type*} [LinearOrder β] (P : Fin 
 theorem protected_center_on_both_sides {n : ℕ} {α β : Type*} [LinearOrder β] {P Q : Fin n ≃ α}
     (key : α → β) (before : Monotone (fun i => key (P i))) (after : Monotone (fun i => key (Q i)))
     (m : ℕ) (nonempty : (exits P Q m).Nonempty) :
-    ∃ b : β, ∀ i : Fin n, m≤i.val+(exits P Q m).card → i.val<m+(exits P Q m).card →
+    ∃ b : β, ∀ i : Fin n, m ≤ i.val+(exits P Q m).card → i.val < m+(exits P Q m).card →
       key (P i)=b ∧ key (Q i)=b := by
   obtain ⟨b,exiting,entering⟩ := common_key before after nonempty
   have ranks (S T : Fin n ≃ α) {x : α} (hx : x∈exits S T m) :
-      (S.symm x).val<m ∧ m≤(T.symm x).val :=
+      (S.symm x).val < m ∧ m ≤ (T.symm x).val :=
     ⟨mem_leftSites.mp (mem_sdiff.mp hx).1, Nat.le_of_not_lt (fun h => (mem_sdiff.mp hx).2 (mem_leftSites.mpr h))⟩
   have same := balanced P Q m
   refine ⟨b,?_⟩
