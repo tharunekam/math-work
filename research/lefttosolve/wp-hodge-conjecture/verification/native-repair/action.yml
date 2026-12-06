@@ -1,0 +1,83 @@
+name: Recheck one changed Hodge proof revision
+description: Reuse the installed pinned kernel to verify a strictly newer proof snapshot.
+inputs:
+  previous:
+    description: Immutable commit whose research sources were last checked
+    required: true
+  round:
+    description: Unique repair number within this job
+    required: true
+  token:
+    description: Workflow token for checkout and publishing the kernel receipt
+    required: true
+outputs:
+  revision:
+    description: Checked candidate commit, when newer research sources were present
+    value: ${{ steps.candidate.outputs.sha }}
+  outcome:
+    description: Native result for this repair attempt
+    value: ${{ steps.verify.outcome }}
+runs:
+  using: composite
+  steps:
+    - name: Find changed proof sources on the worker
+      id: candidate
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        PREVIOUS: ${{ inputs.previous }}
+      run: |
+        set -euo pipefail
+        [[ "$PREVIOUS" =~ ^[0-9a-f]{40}$ ]]
+        for round in $(seq 1 24); do
+          candidate=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/research/math-fleet/w863" --jq '.object.sha')
+          if [[ "$candidate" =~ ^[0-9a-f]{40}$ && "$candidate" != "$PREVIOUS" ]]; then
+            comparison=$(gh api "repos/$GITHUB_REPOSITORY/compare/$PREVIOUS...$candidate")
+            if jq -e --arg prefix "$SOURCE/" '
+              .status == "ahead" and any(.files[]?.filename;
+                startswith($prefix) and (endswith(".lean") or endswith("/modules.json")))
+            ' <<< "$comparison" > /dev/null; then
+              echo "sha=$candidate" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          fi
+          if [[ "$round" != 24 ]]; then sleep 45; fi
+        done
+    - name: Check out the immutable repair
+      if: steps.candidate.outputs.sha != ''
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: ${{ steps.candidate.outputs.sha }}
+        path: corrected-${{ inputs.round }}
+        token: ${{ inputs.token }}
+        persist-credentials: false
+        sparse-checkout: research/lefttosolve/wp-hodge-conjecture
+    - name: Compile the repair with the triggering revision's checker
+      id: verify
+      if: steps.candidate.outputs.sha != ''
+      continue-on-error: true
+      shell: bash
+      working-directory: formal
+      env:
+        EXPECTED: ${{ steps.candidate.outputs.sha }}
+        ROUND: ${{ inputs.round }}
+      run: |
+        set -euo pipefail
+        test "$(git -C "../corrected-$ROUND" rev-parse HEAD)" = "$EXPECTED"
+        python3 -I "../worker/$SOURCE/check_helpers.py" "../corrected-$ROUND/$SOURCE" \
+          ../upstream/statements/wp-hodge-conjecture.lean "../repair-results-$ROUND" "$EXPECTED"
+    - name: Bind the native result to its Git blob
+      id: published
+      if: always() && steps.candidate.outputs.sha != '' && hashFiles(format('repair-results-{0}/receipt.json', inputs.round)) != ''
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        ROUND: ${{ inputs.round }}
+      run: python3 -I "worker/$SOURCE/publish_receipt_blob.py" "repair-results-$ROUND/receipt.json"
+    - name: Archive the revision-specific result
+      if: always() && steps.candidate.outputs.sha != ''
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w863-hodge-repair-${{ steps.candidate.outputs.sha }}-${{ inputs.round }}-${{ github.run_id }}-${{ steps.published.outputs.blob_oid || 'no-receipt' }}
+        path: repair-results-${{ inputs.round }}/*.json
+        retention-days: 14

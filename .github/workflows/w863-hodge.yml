@@ -6,6 +6,7 @@ name: Check W863 Hodge research lemmas
       - 'research/lefttosolve/wp-hodge-conjecture/W863*.lean'
       - 'research/lefttosolve/wp-hodge-conjecture/modules.json'
       - 'research/lefttosolve/wp-hodge-conjecture/check_helpers.py'
+      - 'research/lefttosolve/wp-hodge-conjecture/verification/native-repair/action.yml'
       - '.github/workflows/w863-hodge.yml'
 permissions:
   contents: write
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 320
     env:
       SOURCE: research/lefttosolve/wp-hodge-conjecture
       UPSTREAM: 1ad9f72985a34a31eeafcfe81c668e81f76f6c14
@@ -97,61 +98,30 @@ jobs:
             results/cache.log
             results/packages.tsv
           retention-days: 14
-      - name: Look for corrected sources after recording native failures
-        id: correction
-        if: steps.initial.outcome == 'failure'
-        timeout-minutes: 19
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          # Keep the pinned installation warm for one substantive repair to this worker.
-          # The artifact above remains the verdict for the event commit.
-          for round in $(seq 1 24); do
-            candidate=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/research/math-fleet/w863" --jq '.object.sha')
-            if [[ "$candidate" =~ ^[0-9a-f]{40}$ && "$candidate" != "$GITHUB_SHA" ]]; then
-              comparison=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$candidate")
-              if jq -e --arg prefix "$SOURCE/" '
-                .status == "ahead" and any(.files[]?.filename;
-                  startswith($prefix) and (endswith(".lean") or endswith("/modules.json")))
-              ' <<< "$comparison" > /dev/null; then
-                echo "sha=$candidate" >> "$GITHUB_OUTPUT"
-                break
-              fi
-            fi
-            if [[ "$round" != 24 ]]; then sleep 45; fi
-          done
-      - name: Check out the immutable repair candidate
-        if: steps.correction.outputs.sha != ''
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check proof repair 1 on the installed kernel
+        id: repair1
+        if: always() && steps.initial.outcome == 'failure' && hashFiles('results/receipt.json') != ''
+        uses: ./worker/research/lefttosolve/wp-hodge-conjecture/verification/native-repair
         with:
-          ref: ${{ steps.correction.outputs.sha }}
-          path: corrected
-          persist-credentials: false
-          sparse-checkout: research/lefttosolve/wp-hodge-conjecture
-      - name: Audit updated sources with the original pinned checker
-        if: steps.correction.outputs.sha != ''
-        working-directory: formal
-        env:
-          VERIFIED_REVISION: ${{ steps.correction.outputs.sha }}
-        run: |
-          set -euo pipefail
-          test "$(git -C ../corrected rev-parse HEAD)" = "$VERIFIED_REVISION"
-          python3 -I "../worker/$SOURCE/check_helpers.py" "../corrected/$SOURCE" \
-            ../upstream/statements/wp-hodge-conjecture.lean ../repair-results "$VERIFIED_REVISION"
-      - name: Publish the native repair receipt
-        id: repair_receipt
-        if: always() && hashFiles('repair-results/receipt.json') != ''
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 -I "worker/$SOURCE/publish_receipt_blob.py" repair-results/receipt.json
-      - name: Archive the independently identified repair receipt
-        if: always() && steps.correction.outputs.sha != ''
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          previous: ${{ github.sha }}
+          round: '1'
+          token: ${{ github.token }}
+      - name: Check proof repair 2 on the installed kernel
+        id: repair2
+        if: always() && steps.repair1.outputs.revision != '' && steps.repair1.outputs.outcome == 'failure'
+        uses: ./worker/research/lefttosolve/wp-hodge-conjecture/verification/native-repair
         with:
-          name: w863-hodge-repair-${{ steps.correction.outputs.sha }}-${{ github.run_id }}-${{ steps.repair_receipt.outputs.blob_oid || 'no-receipt' }}
-          path: repair-results/*.json
-          retention-days: 14
+          previous: ${{ steps.repair1.outputs.revision }}
+          round: '2'
+          token: ${{ github.token }}
+      - name: Check proof repair 3 on the installed kernel
+        id: repair3
+        if: always() && steps.repair2.outputs.revision != '' && steps.repair2.outputs.outcome == 'failure'
+        uses: ./worker/research/lefttosolve/wp-hodge-conjecture/verification/native-repair
+        with:
+          previous: ${{ steps.repair2.outputs.revision }}
+          round: '3'
+          token: ${{ github.token }}
       - name: Preserve the native verdict of the original event commit
         if: always() && steps.initial.outcome == 'failure'
         run: exit 1
