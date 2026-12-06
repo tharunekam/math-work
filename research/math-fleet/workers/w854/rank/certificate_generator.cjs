@@ -29,7 +29,7 @@ function render(table) {
   const header=["import SegmentRanks","","/-! Exact strict-prime ranks for the registered forward iterations. -/","","namespace ForwardRanks854.Table","open ForwardRanks854 H2SegT H2WheelF","set_option maxRecDepth 250000",""].join("\n");
   const lines=[header,`abbrev F := Fc ${Y}
 abbrev Good (A : ℕ) (rows : List (ℕ × ℕ)) := ∀ p ∈ rows, F (A+p.1) = p.2
-theorem seal (A S k c : ℕ) (rows : List (ℕ × ℕ))
+theorem certifyBlock (A S k c : ℕ) (rows : List (ℕ × ℕ))
     (bounds : 3 ≤ k ∧ k ≤ 31111 ∧ S ≤ 524286 ∧
       (k = ${Y} ∨ k ≤ ${Y} ∧ ${Y} ≤ 2*A+1 ∧ 2*(A+S) < k^2))
     (start : F A = c)
@@ -47,7 +47,7 @@ theorem initial : F 0 = 0 := by simp [F, Fc]`];
   for(const b of segments){
     const {index:i,A,S,cut:k,start:c,rows,stop}=b;
     lines.push("def r"+i+" : List (ℕ × ℕ) := ["+rows.map(pair).join(",")+"]\n"+
-      "theorem b"+i+" : Good "+A+" r"+i+" := seal "+A+" "+S+" "+k+" "+c+" r"+i+" (by decide) "+(i?"e"+(i-1):"initial")+" (by decide +kernel)\n"+
+      "theorem b"+i+" : Good "+A+" r"+i+" := certifyBlock "+A+" "+S+" "+k+" "+c+" r"+i+" (by decide) "+(i?"e"+(i-1):"initial")+" (by decide +kernel)\n"+
       "theorem e"+i+" : F "+(A+S)+" = "+stop+" := b"+i+" ("+S+","+stop+") (by decide)");
   }
   for(const q of queries){const {k,iteration:i,argument:n,rank,val,block,offset}=q;
