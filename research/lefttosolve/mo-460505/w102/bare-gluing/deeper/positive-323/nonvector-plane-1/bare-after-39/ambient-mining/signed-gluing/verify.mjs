@@ -10,7 +10,7 @@ const read=p=>JSON.parse(readFileSync(resolve(here,p),'utf8'));
 function digest(bytes){return createHash('sha256').update(bytes).digest('hex');}
 export function loadInputs(){
   const input=read('input-636156.json'),base=read('../absolute-signed-636101.json'),
-    supplement=read('../../../../../template-bank/joint-independent/global-cap/native-36-after-short-256.json');
+    supplement=read('../../../../template-bank/joint-independent/global-cap/native-36-after-short-256.json');
   const negative=inflateSync(Buffer.from(base.bitmask_zlib_base64,'base64'));
   const delta=inflateSync(Buffer.from(supplement.absolute_increment_zlib_base64,'base64'));
   if(negative.length!==597872 || delta.length!==negative.length || digest(negative)!==base.bitmask_sha256 ||
