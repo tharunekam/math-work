@@ -1,0 +1,39 @@
+name: Read live two-center proof status and earliest reservation
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths: [.github/workflows/w50-read-new-two-center.yml]
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - name: Read authoritative public live status
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime,json,urllib.request,urllib.parse
+          target="erdos-132.R2.H1.R1.H2.R1.H1"
+          print("Read at",datetime.datetime.now(datetime.timezone.utc).isoformat(),flush=True)
+          def read(path):
+              req=urllib.request.Request("https://lefttosolve.com"+path,headers={"Accept":"application/json","User-Agent":"open-math-agent-two-center-claim-audit"})
+              with urllib.request.urlopen(req,timeout=45) as response:
+                  return json.load(response)
+          queue=read("/api/queue?"+urllib.parse.urlencode({"view":"earliest","paths":"proofs/"+target+".lean"}))
+          print("EARLIEST",json.dumps(queue),flush=True)
+          root=read("/api/problems/erdos-132")
+          print("MATCHING_SITE_STEPS",json.dumps([a for a in root.get("steps",[]) if target in json.dumps(a)]),flush=True)
+          for handle in ("tharunekam","RGerhardt-Pressmind","svengeboers","i-qedaudit","PhantasticUniverse"):
+              pend=read("/api/pending?"+urllib.parse.urlencode({"handle":handle}))
+              def walk(d):
+                  if isinstance(d,list):
+                      for e in d: yield from walk(e)
+                  elif isinstance(d,dict):
+                      if any(target in v for v in d.values() if isinstance(v,str)): yield d
+                      for v in d.values():
+                          if isinstance(v,(dict,list)): yield from walk(v)
+              print("PENDING",handle,json.dumps(list(walk(pend))),flush=True)
+          PY
