@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-06",
+  "generation": 16,
+  "scope": "Finite exhaustive lower bound, not a universal proof or Lean theorem.",
+  "lower": 50014092861441,
+  "upper": 50014109638656,
+  "count": 16777216,
+  "previous_upper": 50014092861440,
+  "minimum_distinct_prime_summands": 5,
+  "zero_below_five": 0,
+  "shard_size": 2097152,
+  "shards_per_algorithm": 8,
+  "distinct_shifts": 1706,
+  "primary_fallbacks": 11926,
+  "independent_fallbacks": 2886,
+  "exact_trial_occurrences": 74060,
+  "distinct_trial_residuals": 58067,
+  "commands": [
+    "python primary.py > primary.log",
+    "g++ -O3 -std=c++20 -Wall -Wextra -pthread independent.cpp -o independent",
+    "./independent > independent.log"
+  ],
+  "exit_status": [
+    0,
+    0,
+    0
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "compiler": "g++ 14.2.0"
+  },
+  "wall_seconds": {
+    "primary": 3.87,
+    "independent_including_cross_audit": 15.92
+  },
+  "prior_art": "Generation 13 contiguous-four bit-plane implementation and exact trial division; generation 16 adds independent NumPy array counters with distinct sieve and inventory.",
+  "sha256": {
+    "primary.py": "efe63ad35d01e4fd0f862aca54ff9e88a972c318c2ff3946769d10a1eece05c7",
+    "independent.cpp": "8922a5f6c43ddd67a28eb2570be5549a4efa779aefc56b11384238d18a05dc1c",
+    "primary.log": "7f2c978292d44ce5cc5310fe6582400cab1b1ecf668dd50c4a52a217781d4b27",
+    "independent.log": "5b5c4b731168777119ba3177e31138fc0db4dc97c9b03bcb2d271d37335b86c1",
+    "primary-fallback.tsv": "24929f1e34db1e0684f48c5ff21c0cc271c6cb633162c6aa644097e5063a2d67",
+    "independent-fallback.tsv": "db5069d2cbae734bcfa531f9dbbbe19f8f22e2fbd56a5060257a5561bc949598"
+  },
+  "fallback_streams": "reproducible from exact committed source, hash-bound, not committed",
+  "root_proved": false
+}
