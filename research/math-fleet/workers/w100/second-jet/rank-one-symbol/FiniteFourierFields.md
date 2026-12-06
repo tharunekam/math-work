@@ -74,6 +74,21 @@ In the remaining dimension-four configuration, both \(N\) and \(U\) are planes. 
 \]
 If the normal cubic is harmonic, take a complex null basis \(a,b\) of \(N_{\mathbb C}\) normalized by \(a\cdot b=1,\ b=\overline a\). Then \(F(a,a)=A b,\ F(b,b)=\overline A a,\ F(a,b)=0\). Substitute \(n=a+s b\). In the output \(a\) component the term with \(T_n\) has order at least two in \(s\). Its order-one equation is therefore \(\overline A\,\partial_u A-2A\,\partial_u\overline A=0\). Together with complex conjugation this gives \(\partial_u A=0\) wherever \(A\ne0\), and analyticity yields a constant normal cubic. But its vertex coefficients are nonzero. Thus a dimension-four candidate must have a normal binary cubic that is traceful somewhere, although its extreme-frequency coefficients are harmonic.
 
+## Trigonometric polynomials with polynomial amplitudes
+
+In dimensions at most three let \(C(x)=\sum_{k\in S} e^{ik\cdot x}P_k(x)\), where the coefficients are polynomial tensor fields with \(P_{-k}=\overline{P_k}\). Under the fourth equation alone the maximal degree of a polynomial amplitude is at most three. If both the fourth and sixth equations hold, \(C\) is constant.
+
+Let \(M\) be the greatest amplitude degree and let \(P_{k,M}\) be the homogeneous component of that degree, allowing zero components. Distinct exponential frequencies are independent over polynomials on an open set. This follows by restriction to generic parallel lines and the linear independence of one-variable exponential polynomials (or by applying the operators \((d/dt-i k\cdot w)^{M+1}\) that kill the unwanted frequencies). In the quartic, comparing degree \(2M\) separately at every frequency gives, for each fixed real \(y\),
+\[
+ Q_{G_y(x)}(D_xG_y(x))=0,\qquad
+ G_y(x)=\sum_k e^{ik\cdot x}P_{k,M}(y).
+\]
+Only the derivative of the character can enter at this degree, and derivatives of the polynomial prefactors have lower degree. The coefficients obey conjugation, hence \(G_y\) is a real finite Fourier sum. The ternary theorem makes it constant. Therefore every nonzero frequency has degree at most \(M-1\); the leading component of the zero frequency is a nonzero real ordinary homogeneous field \(P=P_{0,M}\).
+
+If \(M>0\), compare zero frequency at degree \(2M-1\) in the quartic. Any pair of nonzero frequencies has total degree at most \(2M-2\). The surviving identity is \(Q_P(DP)=0\), so the homogeneous-degree theorem gives \(M\le3\). Under the sixth equation the twenty affine terms contain three value coefficients and one first derivative. Their highest possible degree is \(4M-1\). To attain this at zero frequency all three values must come from \(P\), and the derivative coefficient is then \(DP\). The seven higher-derivative terms have degree at most \(2M-1\), because every positive-order derivative of the whole field has degree at most \(M-1\). Consequently the homogeneous affine sixth form also vanishes on \(P,DP\). The leading-term proof in *PolynomialFields.md* excludes every nonzero homogeneous \(P\) of positive degree satisfying these two identities. Thus \(M=0\), where the finite Fourier theorem already gives constancy.
+
+[Homogeneous degree calculation](../HomogeneousDegree.md) · [Twenty-term leading sixth calculation](../PolynomialFields.md)
+
 The verifier expands the direct mixed equation and the reduced pure-cube equation separately on 3,500 inputs and basis columns over \(\mathbb F_{1009}\). The incompatible-edge maps have full ranks \(10,10,20,35\), including a rank-two totally isotropic example in dimension five. A parallel-frequency control has rank \(8/10\). These are coefficient controls accompanying the characteristic-zero proof. Its full Lean formalization is pending.
 
 [Self-symbol and character equations](CharacterFields.md) · [Rank-one field classification](RankOneSymbol.md)
