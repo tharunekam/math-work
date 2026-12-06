@@ -1,6 +1,4 @@
-module
-public import Init
-public section
+import Init
 
 universe u
 namespace Erdos132.ProjectionSweep

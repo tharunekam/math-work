@@ -1,6 +1,4 @@
-module
-public import ProjectionSweepMass
-public section
+import ProjectionSweepMass
 
 namespace Erdos132.ProjectionSweep
 
