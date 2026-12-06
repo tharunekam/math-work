@@ -1,10 +1,11 @@
-name: W101 exact prefix covers from singular contact diagrams
+name: W101 recursive singular oblong substitutions through label 64
 on:
   push:
     branches: [research/math-fleet/w101]
     paths: ['.github/workflows/w101-singular-prefixes.yml']
 permissions:
   contents: read
+  actions: write
 jobs:
   construct:
     strategy:
@@ -14,13 +15,29 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
+      - name: Retire the unallocated raw-square census superseded by exact membership
+        if: matrix.mode == 'cover'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=tharunekam/math-work
+          prior=47675361763
+          record=$(gh api "repos/$repo/actions/runs/$prior")
+          prior_sha=$(jq -r .head_sha <<<"$record")
+          state=$(jq -r .status <<<"$record")
+          if [[ "$prior_sha" == 84595eb1122b3b410123c1cff7debfed6701e5c9 && "$state" == queued ]]; then
+            allocated=$(gh api "repos/$repo/actions/runs/$prior/jobs" --jq '[.jobs[] | select(.status != "queued")] | length')
+            if [[ "$allocated" == 0 ]]; then gh api --method POST "repos/$repo/actions/runs/$prior/cancel" || true; fi
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 43200225e28897e1912d9c64649192ad0e0e48d4
+          ref: 017407b903bcae858aa99b8b3e4068fe24798d86
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w101/packing/n51-diagonal-results/47542798706/joined-catalogue.zip
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cpss/catalogue-27/all-10555-parent-masks.json
             /research/math-fleet/workers/w101/packing/n51-diagonal/jandhyala-oblong-donors-248.json
             /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/resta34/contact_lifts.mjs
             /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/*.mjs
@@ -42,7 +59,7 @@ jobs:
           MODE: ${{ matrix.mode }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 43200225e28897e1912d9c64649192ad0e0e48d4
+          test "$(git rev-parse HEAD)" = 017407b903bcae858aa99b8b3e4068fe24798d86
           mkdir -p results
           git rev-parse HEAD > results/commit
           node --version > results/node-version
