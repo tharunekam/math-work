@@ -33,4 +33,5 @@ function screen() {
   }
   return {D:D.toString(),E:E.toString(),target:target.toString(),results};
 }
+module.exports={screen};
 if(require.main===module) console.log(JSON.stringify(screen()));

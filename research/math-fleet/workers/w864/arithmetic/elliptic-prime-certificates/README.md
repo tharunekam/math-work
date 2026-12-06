@@ -1,0 +1,9 @@
+# Exact elliptic certificates for quartic base-three pseudoprimes
+
+For every odd prime ℓ and integer a≥1, k=5ℓ^a fails the original base-three congruence. For ℓ=5 this also follows from the pure prime-power argument. The proof in research/odd-multiplier-sieve.md reduces the remaining possibilities to the complete prime factorization of (3^625−1)/2. This directory supplies the formerly missing primality certificates.
+
+Each nontrivial certificate gives an elliptic curve over ℤ/nℤ, a point P, integers t,s and q=(n+1−t)/s. The independently written checker verifies nonsingularity modulo all prime divisors, the group computations sP≠O and q(sP)=O, and q>(n^(1/4)+1)^2. If n were composite and p≤√n were its smallest prime divisor, the reduction of sP would have order q on a curve over F_p, contradicting Hasse's bound. The checker tests invertibility of all coordinate denominators and then proves q recursively. Every terminal value in this packet is less than 10^8 and is certified by trial division to its integer square root.
+
+The twenty prime certificates include all factors necessary to complete the order catalogue through 200. The 96 elliptic steps include a 135-digit root. Exactly 391632555001 can occur in the first odd cofactor for the multiplier 5. The two prime divisors of twice this number minus one both fail the separate order comparison. The eight formerly unresolved orders 137, 151, 161, 163, 173, 181, 191, 199 now have full inverse-divisor enumerations.
+
+From this directory run `node replay.js`. It reads the exact certificate integers, independent prime verifier, and existing catalogue. Run `node generate.js` to reconstruct all twenty certificates. The numerical class-polynomial computation proposes curves. The exact point-order replay certifies them. This generation ran independently of the queued PARI job. The original existence problem for unrestricted k remains open, and there is no original Lean verdict.

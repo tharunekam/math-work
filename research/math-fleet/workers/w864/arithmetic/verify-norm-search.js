@@ -1,6 +1,6 @@
 "use strict";
 // Independent receipt replay: factors supplied as witnesses, no factoring or probable-prime algorithms.
-function check(packet) {
+function check(packet, additionalPrime = () => false) {
  const need=(yes,reason)=>{if(!yes)throw Error(reason);};
  const modpow=(b,e,n)=>{let v=1n;for(const bit of e.toString(2)){v=v*v%n;if(bit==="1")v=v*b%n;}return v;};
  function gcd(a,b){a=a<0n?-a:a;while(b){const r=a%b;a=b;b=r;}return a;}
@@ -8,7 +8,11 @@ function check(packet) {
  const checked=new Set();
  function prime(p){
    if(checked.has(p))return true;
-   const c=packet.certificates[String(p)];if(!c)return false;
+   const c=packet.certificates[String(p)];
+   if(!c){
+     if(!additionalPrime(p))return false;
+     checked.add(p);return true;
+   }
    if(c.trial)need(p<=1000000n&&primeSmall(p),"trial primality");
    else if(c.normOne){
      const {D:raw,witnesses}=c.normOne,D=BigInt(raw);

@@ -9,10 +9,10 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T17:54:07.869Z",
+  "updated_at": "2026-12-06T18:48:39.024Z",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
-  "next_action": "Extend inverse divisor certificates and test structured constructions outside the excluded range.",
+  "next_action": "Extend certified inverse orders and the odd-multiplier reduction; original unrestricted k remains open.",
   "operations_claim": "b8ad78878a96be40e681d2738aa1d0a3c55b0f50",
   "operations_generation": 1,
   "prerequisite": {
@@ -38,20 +38,12 @@
   "multiplicative_order": {
     "initial_complete_interval": [
       1,
-      136
+      200
     ],
-    "covered_through_200": 192,
-    "incomplete": [
-      137,
-      151,
-      161,
-      163,
-      173,
-      181,
-      191,
-      199
-    ],
-    "root_verdict": null
+    "covered_through_200": 200,
+    "incomplete": [],
+    "root_verdict": null,
+    "complete_packet": "arithmetic/elliptic-prime-certificates/receipt.json"
   },
   "lean_auxiliary": {
     "request": {
@@ -133,15 +125,17 @@
     "component_exponent": 625,
     "factor_product_exact": true,
     "eligible_factor": "391632555001",
-    "certificate_status": "Full PARI certificates requested, pending verification of all four last-component factors",
+    "certificate_status": "All factors of (3^625−1)/2 independently certified. Complete exact replay.",
     "files": [
       "arithmetic/odd-multiplier-625.json",
       "arithmetic/primecert.gp"
     ],
-    "candidate_conclusion": "Conditional on the requested remaining primality certificates, no odd k=5ℓ^a qualifies, for any prime ℓ and any positive exponent.",
+    "candidate_conclusion": "No odd k=5ℓ^a satisfies the congruence for any prime ℓ and positive a.",
     "conditional_proof": "research/odd-multiplier-sieve.md",
     "independent_verifier": "arithmetic/verify-ecpp.js",
-    "hosted_job": 47659819242
+    "hosted_job": 47659819242,
+    "elliptic_certificates": "arithmetic/elliptic-prime-certificates/certificates.json",
+    "elliptic_receipt": "arithmetic/elliptic-prime-certificates/receipt.json"
   },
   "frequency": {
     "upper_bound": "O(X/(log log X)^(1/4)) among all k≤X, including prime moduli",
