@@ -55,6 +55,19 @@ jobs:
                   record.update(cancellation_exit=result.returncode, cancellation_stderr=result.stderr)
               records.append(record)
               return record
+          prior_run = 47598749501
+          prior = read(prior_run)
+          assert prior["head_branch"] == branch and prior["head_sha"] == "dd3485218c786652f9b80f8e526a2c7928b37cef"
+          prior_jobs = json.loads(subprocess.check_output(["gh", "api",
+              f"{repository}/actions/runs/{prior_run}/jobs?per_page=100"]))["jobs"]
+          if prior["status"] != "completed" and not any(j["status"] == "in_progress" for j in prior_jobs):
+              result = subprocess.run(["gh", "api", "--method", "POST",
+                                       f"{repository}/actions/runs/{prior_run}/cancel"],
+                                      capture_output=True, text=True)
+              records.append({"run": prior_run, "observed_status": prior["status"],
+                              "reason": "Windows isolated lint encoded ℤ with cp1252; no Lean result",
+                              "job_states": [[j["id"], j["status"]] for j in prior_jobs],
+                              "cancellation_exit": result.returncode})
           previous = retire(47595984260, "d1d3ccc938885682a299a39161a5fe33e7d25202")
           proceed = previous["observed_status"] != "in_progress" and previous["conclusion"] != "success"
           if previous["observed_status"] == "queued" and previous.get("cancellation_exit") != 0:

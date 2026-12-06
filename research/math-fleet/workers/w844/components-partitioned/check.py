@@ -64,11 +64,24 @@ for index, target in enumerate(targets):
         (directory / filename).write_bytes((results / filename).read_bytes())
     with (directory / "lint.json").open("w") as output, (directory / "lint.stderr").open("w") as error:
         lint = subprocess.run(
-            ["python3", "-I", "tools/lint.py", target, "data/catalog.json"],
+            [sys.executable, "-X", "utf8", "-I", "tools/lint.py", target, "data/catalog.json"],
             cwd=canonical, stdout=output, stderr=error,
         )
     verdict_argument = pathlib.Path(os.path.relpath(directory / "verdict.json", canonical)).as_posix()
-    command = [checker_shell, "tools/check.sh", target, verdict_argument]
+    check_arguments = ["tools/check.sh", target, verdict_argument]
+    if os.name == "nt":
+        # Windows normalizes environment key case in the Python subprocess mapping.
+        # Define Git Bash's exported functions here so their names remain lowercase.
+        stock_environment = (
+            'export PATH="/usr/bin:$PATH"\n'
+            'python3() { command python3 -X utf8 "$@"; }\n'
+            'pwd() { builtin pwd -W "$@"; }\n'
+            'export -f python3 pwd\n'
+            'exec bash "$@"'
+        )
+        command = [checker_shell, "-c", stock_environment, "w844-stock", *check_arguments]
+    else:
+        command = [checker_shell, *check_arguments]
     command_text = "OMA_FC=" + shlex.quote(environment["OMA_FC"]) + " " + shlex.join(command)
     (directory / "check-command.txt").write_text(command_text + "\n")
     print("Checking " + target, flush=True)
