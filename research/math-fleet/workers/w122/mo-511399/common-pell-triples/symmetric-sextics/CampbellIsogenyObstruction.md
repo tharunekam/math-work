@@ -1,6 +1,6 @@
 # The split two-torsion condition in Campbell's arithmetic-progression construction
 
-No rational specialization of Gavin Campbell's six-term cubic pencil, and no quadratic twist of one, belongs to a rational isogeny class containing an elliptic curve with full rational two-torsion. This also covers Campbell's seven- and eight-term cubic subfamilies. His separate numerical twelve-term quartic has the same obstruction. Curves defined by three distinct nonzero linear factors over the rationals have full rational two-torsion, so this rules out transferring these particular arithmetic progressions to such a curve.
+No rational specialization of Garikai Campbell's six-term cubic pencil, and no quadratic twist of one, belongs to a rational isogeny class containing an elliptic curve with full rational two-torsion. This also covers Campbell's seven- and eight-term cubic subfamilies. His separate numerical twelve-term quartic has the same obstruction. Curves defined by three distinct nonzero linear factors over the rationals have full rational two-torsion, so this rules out transferring these particular arithmetic progressions to such a curve.
 
 ## The cubic pencil
 
@@ -37,6 +37,6 @@ The map (z,y)↦(429z²,429zy) from this even quartic to the curve Y²=X(X²−1
 
 ## Sources
 
-Gavin Campbell, *A Note on Arithmetic Progressions on Elliptic Curves*, Journal of Integer Sequences 6 (2003), Theorems 2.3, 2.5, 3.1. https://cs.uwaterloo.ca/journals/JIS/VOL6/Campbell/campbell4.html
+Garikai Campbell, *A Note on Arithmetic Progressions on Elliptic Curves*, Journal of Integer Sequences 6 (2003), Theorems 2.3, 2.5, 3.1. https://cs.uwaterloo.ca/journals/JIS/VOL6/Campbell/campbell4.html
 
 Cremona 192b2 (LMFDB label 192.c2), minimal model [0,1,0,−9,−9], rank 0 and rational torsion of order 4. https://www.lmfdb.org/EllipticCurve/Q/192b2/
