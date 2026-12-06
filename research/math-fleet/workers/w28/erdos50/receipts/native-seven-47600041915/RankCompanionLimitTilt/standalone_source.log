@@ -1,0 +1,150 @@
+W28Candidate.lean:40:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+W28Candidate.lean:40:46: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+W28Candidate.lean:58:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+W28Candidate.lean:80:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+W28Candidate.lean:80:46: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+W28Candidate.lean:146:41: error: unexpected token '|*'; expected '|' or '|ₘ'
+W28Candidate.lean:146:22: error: Type mismatch
+  ratio p i - ratio p r
+has type
+  ℝ
+but is expected to have type
+  Prop
+W28Candidate.lean:146:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup Prop
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+W28Candidate.lean:136:45: error: unsolved goals
+case short
+p : ℕ → ℕ
+hp : ∀ (i : ℕ), 2 ≤ p i
+hs : Monotone p
+a : ℤ
+b r : ℕ
+hb : 0 < b
+hr : 0 < r
+hne : ∀ i ≤ r, ↑b * ↑(numerator p i) ≠ a * ↑(denominator p i)
+c : ℕ := 2 * b * r
+delta : ℝ := |ratio p r - ↑a / ↑b|
+hdelta : 0 ≤ delta
+bpos : 0 < ↑b
+hc : 0 < c
+hB : Monotone (bound c)
+small : delta * (2 * ↑b * ↑(bound c r)) < 1
+i : ℕ
+ih : i ≤ r → denominator p i ≤ bound c i
+hir : i + 1 ≤ r
+hir' : i ≤ r
+hd : denominator p i ≤ bound c i
+dr : denominator p i ≤ bound c r
+dr' : ↑(denominator p i) ≤ ↑(bound c r)
+z : ℝ := ↑b * ↑(denominator p i)
+hz : 0 ≤ z
+sm : delta * (2 * z) < 1
+too : c * denominator p i < p i
+big : 2 * ↑b * ↑r * ↑(denominator p i) < ↑(p i)
+pi0 : 0 < ↑(p i)
+tail : |ratio p i - ratio p r| ≤ ↑(r - i) / ↑(p i)
+kr : ↑(r - i) ≤ ↑r
+tail' : |ratio p i - ratio p r| ≤ ↑r / ↑(p i)
+⊢ sorry
+
+p : ℕ → ℕ
+hp : ∀ (i : ℕ), 2 ≤ p i
+hs : Monotone p
+a : ℤ
+b r : ℕ
+hb : 0 < b
+hr : 0 < r
+hne : ∀ i ≤ r, ↑b * ↑(numerator p i) ≠ a * ↑(denominator p i)
+c : ℕ := 2 * b * r
+delta : ℝ := |ratio p r - ↑a / ↑b|
+hdelta : 0 ≤ delta
+bpos : 0 < ↑b
+hc : 0 < c
+hB : Monotone (bound c)
+small : delta * (2 * ↑b * ↑(bound c r)) < 1
+i : ℕ
+ih : i ≤ r → denominator p i ≤ bound c i
+hir : i + 1 ≤ r
+hir' : i ≤ r
+hd : denominator p i ≤ bound c i
+dr : denominator p i ≤ bound c r
+dr' : ↑(denominator p i) ≤ ↑(bound c r)
+z : ℝ := ↑b * ↑(denominator p i)
+hz : 0 ≤ z
+sm : delta * (2 * z) < 1
+too : c * denominator p i < p i
+big : 2 * ↑b * ↑r * ↑(denominator p i) < ↑(p i)
+pi0 : 0 < ↑(p i)
+tail : |ratio p i - ratio p r| ≤ ↑(r - i) / ↑(p i)
+kr : ↑(r - i) ≤ ↑r
+tail' : |ratio p i - ratio p r| ≤ ↑r / ↑(p i)
+short : sorry
+⊢ False
+W28Candidate.lean:124:16: error: unsolved goals
+case succ
+p : ℕ → ℕ
+hp : ∀ (i : ℕ), 2 ≤ p i
+hs : Monotone p
+a : ℤ
+b r : ℕ
+hb : 0 < b
+hr : 0 < r
+hne : ∀ i ≤ r, ↑b * ↑(numerator p i) ≠ a * ↑(denominator p i)
+c : ℕ := 2 * b * r
+delta : ℝ := |ratio p r - ↑a / ↑b|
+hdelta : 0 ≤ delta
+bpos : 0 < ↑b
+hc : 0 < c
+hB : Monotone (bound c)
+small : delta * (2 * ↑b * ↑(bound c r)) < 1
+i : ℕ
+ih : i ≤ r → denominator p i ≤ bound c i
+hir : i + 1 ≤ r
+hir' : i ≤ r
+hd : denominator p i ≤ bound c i
+dr : denominator p i ≤ bound c r
+dr' : ↑(denominator p i) ≤ ↑(bound c r)
+z : ℝ := ↑b * ↑(denominator p i)
+hz : 0 ≤ z
+sm : delta * (2 * z) < 1
+pn : p i ≤ c * denominator p i
+⊢ denominator p (i + 1) ≤ bound c (i + 1)
+W28Candidate.lean:103:37: error: unsolved goals
+p : ℕ → ℕ
+hp : ∀ (i : ℕ), 2 ≤ p i
+hs : Monotone p
+a : ℤ
+b r : ℕ
+hb : 0 < b
+hr : 0 < r
+hne : ∀ i ≤ r, ↑b * ↑(numerator p i) ≠ a * ↑(denominator p i)
+c : ℕ := 2 * b * r
+delta : ℝ := |ratio p r - ↑a / ↑b|
+hdelta : 0 ≤ delta
+bpos : 0 < ↑b
+hc : 0 < c
+hB : Monotone (bound c)
+small : delta * (2 * ↑b * ↑(bound c r)) < 1
+denominator_le_bound : ∀ i ≤ r, denominator p i ≤ bound c i
+⊢ False
+W28Candidate.lean:221:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+W28Candidate.lean:409:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+W28Candidate.lean:411:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

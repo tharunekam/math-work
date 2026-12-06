@@ -32,9 +32,9 @@ def W28ExpectedInteger : Prop :=
 
 namespace W28SharpSixExpected
 
-def centreIndex (x : ℝ) : ℤ := ⌈(32672640 : ℝ)*x⌉
+noncomputable def centreIndex (x : ℝ) : ℤ := ⌈(32672640 : ℝ)*x⌉
 
-def density (x : ℝ) (j : ℤ) : ℝ := 64*(binWeight (centreIndex x) j : ℝ)/510510
+noncomputable def density (x : ℝ) (j : ℤ) : ℝ := 64*(binWeight (centreIndex x) j : ℝ)/510510
 
 end W28SharpSixExpected
 
