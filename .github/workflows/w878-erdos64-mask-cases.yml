@@ -1,0 +1,106 @@
+name: Erdős 64 pinned classifier and four complete mask cases
+on:
+  push:
+    branches: [research/math-fleet/w878]
+    paths: ['.github/workflows/w878-erdos64-mask-cases.yml']
+permissions:
+  contents: read
+concurrency:
+  group: w878-erdos64-mask-cases
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w878
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Record the worker and the immutable catalog
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C evidence rev-parse HEAD > results/worker-head
+          git -C formal rev-parse HEAD > results/formal-head
+          test "$(cat results/formal-head)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      - name: Install the release required by the pinned catalog
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          lake exe cache get > ../results/cache.stdout 2> ../results/cache.stderr
+      - name: Verify the classifier and four complete mask cases on the release
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version
+          src=../evidence/research/math-fleet/workers/w878
+          cp "$src/normal/Normal35.lean" "$src/models/PositiveCases.lean" "$src/checker/ClassifierSym.lean" "$src/checker/MaskSeed.lean" .
+          for m in 4382 4398 4412 4414; do cp "$src/search/SymMask$m.lean" .; done
+          sha256sum Normal35.lean PositiveCases.lean ClassifierSym.lean MaskSeed.lean SymMask*.lean > ../results/source-sha256
+          grep -F '39c24f960b8adc99c245c3cdf31c6b4aceb3116a58772235b28b65cc151fc03e  ClassifierSym.lean' ../results/source-sha256
+          python3 -I - <<'PY'
+          from pathlib import Path
+          masks=[4382,4398,4412,4414]
+          lines=['import MaskSeed']+[f'import SymMask{m}' for m in masks]
+          lines+=['namespace Cage70.Checker','open Erdos64Cage35']
+          for m in masks:
+              lines+=[f'theorem verified{m} {{R : Lab → Lab → Bool}} (h : ValidInc 35 R) (ht : HasTree 35 R)',
+                      f'    (hm : tailBlock R = maskBit {m}) (b c : Models) : Supports b c R :=',
+                      f'  classify_mask {m} h ht hm symMask{m} (symMask{m}_checked b c)',
+                      f'#print axioms verified{m}']
+          lines+=['end Cage70.Checker']
+          Path('VerifiedMasks.lean').write_text('\n'.join(lines)+'\n')
+          PY
+          cp VerifiedMasks.lean ../results/
+          for m in Normal35 PositiveCases ClassifierSym MaskSeed SymMask4382 SymMask4398 SymMask4412 SymMask4414 VerifiedMasks; do
+            echo "lake env bash -c 'export LEAN_PATH=\"\$PWD\${LEAN_PATH:+:\$LEAN_PATH}\"; exec lean -o $m.olean $m.lean'" >> ../results/commands
+            status=0
+            lake env bash -c 'export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; exec lean -o "$1.olean" "$1.lean"' _ "$m" > "../results/$m.stdout" 2> "../results/$m.stderr" || status=$?
+            echo "$status" > "../results/$m.exit"
+            cat "../results/$m.stdout"
+            cat "../results/$m.stderr" >&2
+            test "$status" = 0 && test -s "$m.olean" || exit 1
+          done
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import json,re
+          out=Path('../results')
+          report={}
+          for mod,subs in [('ClassifierSym',['checkFrom_sound']),('MaskSeed',['classify_mask']),('VerifiedMasks',['verified4382','verified4398','verified4412','verified4414'])]:
+              stdout=(out/(mod+'.stdout')).read_text()
+              for suffix in subs:
+                  name='Cage70.Checker.'+suffix
+                  hit=re.findall("'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",stdout)
+                  assert len(hit)==1, (name,hit)
+                  values=sorted(x.strip() for x in hit[0].split(',') if x.strip())
+                  assert set(values)<={'propext','Classical.choice','Quot.sound'},(name,values)
+                  report[name]=values
+          (out/'axiom-audit.json').write_text(json.dumps(report,indent=2)+'\n')
+          PY
+      - name: Preserve the raw checking evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos64-four-complete-masks-a${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
+
