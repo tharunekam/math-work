@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 from math import gcd
 
+sys.set_int_max_str_digits(0)
 root=Path(sys.argv[1])
 data=Path(__file__).resolve().parent
 base=json.loads((data/"summary.json").read_text())
