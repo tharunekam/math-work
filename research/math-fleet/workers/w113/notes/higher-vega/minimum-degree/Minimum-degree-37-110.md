@@ -1,0 +1,17 @@
+# A finite rational certificate at minimum degree 37n/110
+
+**Theorem.** Every triangle-free graph \(G\) on \(n\) vertices with \(\delta(G)\ge37n/110\) has \(\lfloor n/2\rfloor\) vertices inducing at most \(n^2/50\) edges. If \(G\) has no homomorphism to an Andrásfai graph, the bound improves to \(23971673 n^2/1200000000\).
+
+Take a maximal triangle-free completion on the same vertex set. Since \(37/110>1/3\), it is a proper blow-up of an Andrásfai graph or a Vega graph by the Brandt–Thomassé theorem. Bedenknecht, Mota, Reiher and Schacht treat the Andrásfai case. In the other case, averaging the fibre neighbourhood masses against the regular host weighting gives \(37/110\le k/(3k-1)\). Thus \(k=9i-6-\mu-\nu\le37\). The full list is the four variants at each of indices two, three and four, and the doubly deleted index-five variant at its regular weighting. The original construction, proper-blow-up reduction, exact polytope enumeration, interpolation proof and integral rounding are given in [the degree-polytope proof](Minimum-degree-28-83.md).
+
+For each of the thirteen cases the packet lists a finite distribution on actual vertex orders. Greedily take half the available mass at each degree-polytope vertex and check all mixed quadratic coefficients. The largest of the thirteen maxima is \(23971673/1200000000\), attained among the controls on \(\Upsilon_2^{10}\), strictly below \(1/50\) by \(28327/1200000000\). A convex combination of the corner selections gives a physical half at each interior weighting. Averaging over the orders and expanding its edge cost bounds the cheapest selection by the same maximum. Removing the added edges preserves the bound, and transferring mass between pairs of fractional graph vertices rounds the half to \(\lfloor n/2\rfloor\) vertices. For the stronger assertion the completion cannot be an Andrásfai blow-up, since its homomorphism would restrict to \(G\).
+
+The thirteen cases have 649 polytope vertices, 105 orders and 28,162 mixed control pairs. The index-two cases have fresh certificates in this packet, so the finite proof uses only the two published structural and Andrásfai results in addition to the rational calculation. The unrestricted Lean theorem on the thirteen-vertex Vega graph gives a separate check on its contribution.
+
+Run `python3 verify_degree_threshold.py complete-vega-37-110.json`. Python's standard library suffices. The exact per-host fractions are recorded in `complete-vega-37-110-readback.json`. The packet has no floating-point inputs.
+
+## Index three at the endpoint
+
+For every probability weighting of **any** \(\Upsilon_3^{\mu\nu}\) satisfying \(Aw\ge\mathbf1/3\), some true half has unordered edge mass at most \(5753233/288000000<1/50\). The four polytopes have 30, 20, 20 and 14 vertices. A separate packet certifies all 990 unordered mixed pairs. Run `python3 verify_degree_threshold.py complete-vega-one-third-index-three.json`. This assertion permits zero weights while enforcing the degree condition in every surviving row of the stated host.
+
+Sources: Brandt–Thomassé in Łuczak, Polcyn and Reiher, *Andrásfai and Vega graphs in Ramsey–Turán theory*, Theorem 5.1 and Fact 4.2; Bedenknecht, Mota, Reiher and Schacht, *On the local density problem for graphs of given odd-girth*, Theorem 1.2. [Structural theorem and regular masses](https://epub.sub.uni-hamburg.de/epub/volltexte/2020/111861/pdf/840.pdf) · [Andrásfai theorem](https://www.math.uni-hamburg.de/personen/schacht/2019/Andrasfai.pdf).

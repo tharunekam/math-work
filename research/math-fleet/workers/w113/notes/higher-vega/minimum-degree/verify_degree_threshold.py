@@ -48,8 +48,12 @@ def replay(packet):
     t=F(packet["threshold"])
     cases={(c["index"],tuple(c["missing"])):c["mixture"] for c in packet["cases"]}
     seen=set();out=[]
-    i=3
-    while F(9*i-8,3*(9*i-8)-1)>=t:
+    first=packet.get("first_index",3)
+    last=packet.get("last_index")
+    assert isinstance(first,int) and first>=2
+    assert (last is None and t>F(1,3)) or (isinstance(last,int) and last>=first)
+    i=first
+    while F(9*i-8,3*(9*i-8)-1)>=t and (last is None or i<=last):
         rows=original_rows(i);n=len(rows)
         for mu in range(2):
             for nu in range(2):
@@ -68,7 +72,7 @@ def replay(packet):
                     "max_unordered_control":str(bound)})
         i+=1
     assert seen==set(cases)
-    return {"threshold":str(t),"first_uniformly_excluded_index":i,
+    return {"threshold":str(t),**({"first_uniformly_excluded_index":i} if last is None else {"first_index":first,"last_index":last}),
         "total_mixed_tests":sum(x["mixed_tests"] for x in out),"positive_variants":out}
 
 def main():
