@@ -80,7 +80,7 @@ private theorem stationary : Evolves (fun _ => true) (fun _ => alternating) := b
   · intro _
     rfl
   · intro _ j
-    change !alternating j = xor (!(!alternating j)) ((!alternating j) || alternating j)
+    change (!alternating j) = xor (!(!alternating j)) ((!alternating j) || alternating j)
     cases alternating j <;> rfl
 
 private theorem deadline_black (K : Nat) : alternating (deadline K)=true := by

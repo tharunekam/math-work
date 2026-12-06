@@ -1,0 +1,519 @@
+﻿2026-12-06T12:38:28.7010888Z Current runner version: '2.338.2'
+2026-12-06T12:38:28.7037187Z ##[group]Runner Image Provisioner
+2026-12-06T12:38:28.7038141Z Hosted Compute Agent
+2026-12-06T12:38:28.7038682Z Version: 20261111.635
+2026-12-06T12:38:28.7039387Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T12:38:28.7040084Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T12:38:28.7040766Z Worker ID: {98a102ee-2e83-49fe-ae47-d807446b82f9}
+2026-12-06T12:38:28.7041455Z Region: westus3
+2026-12-06T12:38:28.7041969Z Cloud: Azure
+2026-12-06T12:38:28.7042538Z ##[endgroup]
+2026-12-06T12:38:28.7043962Z ##[group]VM Image
+2026-12-06T12:38:28.7044589Z - OS: Linux (x64)
+2026-12-06T12:38:28.7045165Z - Source: Docker
+2026-12-06T12:38:28.7045700Z - Name: ubuntu:24.04
+2026-12-06T12:38:28.7046306Z - Version: 20261129.67.1
+2026-12-06T12:38:28.7047220Z ##[endgroup]
+2026-12-06T12:38:28.7048342Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T12:38:28.7050476Z Contents: read
+2026-12-06T12:38:28.7051402Z Metadata: read
+2026-12-06T12:38:28.7052180Z ##[endgroup]
+2026-12-06T12:38:28.7054581Z Secret source: Actions
+2026-12-06T12:38:28.7055506Z Cache mode: write
+2026-12-06T12:38:28.7056243Z Prepare workflow directory
+2026-12-06T12:38:28.7627175Z Prepare all required actions
+2026-12-06T12:38:28.7702904Z Getting action download info
+2026-12-06T12:38:29.3936019Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T12:38:29.6841825Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T12:38:30.1438821Z Complete job name: check
+2026-12-06T12:38:30.2945635Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T12:38:30.2947422Z with:
+2026-12-06T12:38:30.2947948Z   persist-credentials: false
+2026-12-06T12:38:30.2948476Z   fetch-depth: 2
+2026-12-06T12:38:30.2949240Z   sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T12:38:30.2950170Z   repository: tharunekam/math-work
+2026-12-06T12:38:30.2954193Z   token: ***
+2026-12-06T12:38:30.2954631Z   ssh-strict: true
+2026-12-06T12:38:30.2955082Z   ssh-user: git
+2026-12-06T12:38:30.2955509Z   clean: true
+2026-12-06T12:38:30.2955963Z   sparse-checkout-cone-mode: true
+2026-12-06T12:38:30.2956490Z   fetch-tags: false
+2026-12-06T12:38:30.2957204Z   show-progress: true
+2026-12-06T12:38:30.2957665Z   lfs: false
+2026-12-06T12:38:30.2958084Z   submodules: false
+2026-12-06T12:38:30.2958551Z   set-safe-directory: true
+2026-12-06T12:38:30.2959064Z   allow-unsafe-pr-checkout: false
+2026-12-06T12:38:30.2959899Z env:
+2026-12-06T12:38:30.2960636Z   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T12:38:30.2961423Z   W51_SCOPED_CHANGES: 1
+2026-12-06T12:38:30.2962147Z   LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-06T12:38:30.2962944Z ##[endgroup]
+2026-12-06T12:38:30.8679195Z Syncing repository: tharunekam/math-work
+2026-12-06T12:38:30.8681072Z ##[group]Getting Git version info
+2026-12-06T12:38:30.8681815Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-06T12:38:30.8682837Z [command]/usr/bin/git version
+2026-12-06T12:38:30.8789020Z git version 2.56.1
+2026-12-06T12:38:30.8791044Z ##[endgroup]
+2026-12-06T12:38:30.8815353Z Temporarily overriding HOME='/home/runner/work/_temp/a8d47890-6b3e-4504-a741-d3c54132971a' before making global git config changes
+2026-12-06T12:38:30.8818352Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T12:38:30.8826563Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T12:38:31.6411498Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-06T12:38:31.6412730Z ##[group]Initializing the repository
+2026-12-06T12:38:31.6413433Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-06T12:38:31.6414345Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T12:38:31.6415884Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T12:38:31.6417100Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T12:38:31.6417863Z hint: call:
+2026-12-06T12:38:31.6418274Z hint:
+2026-12-06T12:38:31.6418792Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T12:38:31.6419418Z hint:
+2026-12-06T12:38:31.6420001Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T12:38:31.6420965Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T12:38:31.6421743Z hint:
+2026-12-06T12:38:31.6422161Z hint: 	git branch -m <name>
+2026-12-06T12:38:31.6422641Z hint:
+2026-12-06T12:38:31.6423270Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T12:38:31.6424283Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-06T12:38:31.6425902Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T12:38:31.6428370Z ##[endgroup]
+2026-12-06T12:38:31.6429148Z ##[group]Disabling automatic garbage collection
+2026-12-06T12:38:31.6429818Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T12:38:31.6431212Z ##[endgroup]
+2026-12-06T12:38:31.6431893Z ##[group]Setting up auth
+2026-12-06T12:38:31.6432588Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T12:38:31.6434890Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T12:38:31.6437458Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T12:38:31.6439917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T12:38:31.6442224Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T12:38:31.6444057Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T12:38:31.6445937Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T12:38:31.6478832Z ##[endgroup]
+2026-12-06T12:38:31.6479586Z ##[group]Fetching the repository
+2026-12-06T12:38:31.6481165Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +be03f5ca6dec9553b1a464d1f0cbc5821b950b33:refs/remotes/origin/research/math-fleet/w51
+2026-12-06T12:38:33.6367620Z From https://github.com/tharunekam/math-work
+2026-12-06T12:38:33.6369719Z  * [new ref]         be03f5ca6dec9553b1a464d1f0cbc5821b950b33 -> origin/research/math-fleet/w51
+2026-12-06T12:38:33.6372681Z ##[endgroup]
+2026-12-06T12:38:33.6373695Z ##[group]Determining the checkout info
+2026-12-06T12:38:33.6374790Z ##[endgroup]
+2026-12-06T12:38:33.6375735Z ##[group]Setting up sparse checkout
+2026-12-06T12:38:33.6377371Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T12:38:33.6380026Z ##[endgroup]
+2026-12-06T12:38:33.6380874Z ##[group]Checking out the ref
+2026-12-06T12:38:33.6382080Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w51 refs/remotes/origin/research/math-fleet/w51
+2026-12-06T12:38:34.7207549Z Updating files:   0% (1/691)
+2026-12-06T12:38:34.7234035Z Updating files:   1% (7/691)
+2026-12-06T12:38:34.7242901Z Updating files:   2% (14/691)
+2026-12-06T12:38:34.7263165Z Updating files:   3% (21/691)
+2026-12-06T12:38:34.7269846Z Updating files:   4% (28/691)
+2026-12-06T12:38:34.7281237Z Updating files:   5% (35/691)
+2026-12-06T12:38:34.7286338Z Updating files:   6% (42/691)
+2026-12-06T12:38:34.7437756Z Updating files:   7% (49/691)
+2026-12-06T12:38:34.7659486Z Updating files:   8% (56/691)
+2026-12-06T12:38:34.7911784Z Updating files:   9% (63/691)
+2026-12-06T12:38:34.7934065Z Updating files:  10% (70/691)
+2026-12-06T12:38:34.7992787Z Updating files:  11% (77/691)
+2026-12-06T12:38:34.8018985Z Updating files:  12% (83/691)
+2026-12-06T12:38:34.8038429Z Updating files:  13% (90/691)
+2026-12-06T12:38:34.8047964Z Updating files:  14% (97/691)
+2026-12-06T12:38:34.8057453Z Updating files:  15% (104/691)
+2026-12-06T12:38:34.8065191Z Updating files:  16% (111/691)
+2026-12-06T12:38:34.8124280Z Updating files:  17% (118/691)
+2026-12-06T12:38:34.8163162Z Updating files:  18% (125/691)
+2026-12-06T12:38:34.8185940Z Updating files:  19% (132/691)
+2026-12-06T12:38:34.8220296Z Updating files:  20% (139/691)
+2026-12-06T12:38:34.8259220Z Updating files:  21% (146/691)
+2026-12-06T12:38:34.8281484Z Updating files:  22% (153/691)
+2026-12-06T12:38:34.8294896Z Updating files:  23% (159/691)
+2026-12-06T12:38:34.8305337Z Updating files:  24% (166/691)
+2026-12-06T12:38:34.8315979Z Updating files:  25% (173/691)
+2026-12-06T12:38:34.8323472Z Updating files:  26% (180/691)
+2026-12-06T12:38:34.8330413Z Updating files:  27% (187/691)
+2026-12-06T12:38:34.8337597Z Updating files:  28% (194/691)
+2026-12-06T12:38:34.8344267Z Updating files:  29% (201/691)
+2026-12-06T12:38:34.8351388Z Updating files:  30% (208/691)
+2026-12-06T12:38:34.8358652Z Updating files:  31% (215/691)
+2026-12-06T12:38:34.8368490Z Updating files:  32% (222/691)
+2026-12-06T12:38:34.8375537Z Updating files:  33% (229/691)
+2026-12-06T12:38:34.8382993Z Updating files:  34% (235/691)
+2026-12-06T12:38:34.8390390Z Updating files:  35% (242/691)
+2026-12-06T12:38:34.8397601Z Updating files:  36% (249/691)
+2026-12-06T12:38:34.8404724Z Updating files:  37% (256/691)
+2026-12-06T12:38:34.8416568Z Updating files:  38% (263/691)
+2026-12-06T12:38:34.8424813Z Updating files:  39% (270/691)
+2026-12-06T12:38:34.8432787Z Updating files:  40% (277/691)
+2026-12-06T12:38:34.8440326Z Updating files:  41% (284/691)
+2026-12-06T12:38:34.8449101Z Updating files:  42% (291/691)
+2026-12-06T12:38:34.8461899Z Updating files:  43% (298/691)
+2026-12-06T12:38:34.8469850Z Updating files:  44% (305/691)
+2026-12-06T12:38:34.8500932Z Updating files:  45% (311/691)
+2026-12-06T12:38:34.8550652Z Updating files:  46% (318/691)
+2026-12-06T12:38:34.8560210Z Updating files:  47% (325/691)
+2026-12-06T12:38:34.8571421Z Updating files:  48% (332/691)
+2026-12-06T12:38:34.8581926Z Updating files:  49% (339/691)
+2026-12-06T12:38:34.8590816Z Updating files:  50% (346/691)
+2026-12-06T12:38:34.8600066Z Updating files:  51% (353/691)
+2026-12-06T12:38:34.8611333Z Updating files:  52% (360/691)
+2026-12-06T12:38:34.8620129Z Updating files:  53% (367/691)
+2026-12-06T12:38:34.8639758Z Updating files:  54% (374/691)
+2026-12-06T12:38:34.8653411Z Updating files:  55% (381/691)
+2026-12-06T12:38:34.8668955Z Updating files:  56% (387/691)
+2026-12-06T12:38:34.8721824Z Updating files:  57% (394/691)
+2026-12-06T12:38:34.8734952Z Updating files:  58% (401/691)
+2026-12-06T12:38:34.8745043Z Updating files:  59% (408/691)
+2026-12-06T12:38:34.8938285Z Updating files:  60% (415/691)
+2026-12-06T12:38:34.8984769Z Updating files:  61% (422/691)
+2026-12-06T12:38:34.8996513Z Updating files:  62% (429/691)
+2026-12-06T12:38:34.9037728Z Updating files:  63% (436/691)
+2026-12-06T12:38:34.9096269Z Updating files:  64% (443/691)
+2026-12-06T12:38:34.9109175Z Updating files:  65% (450/691)
+2026-12-06T12:38:34.9123849Z Updating files:  66% (457/691)
+2026-12-06T12:38:34.9138110Z Updating files:  67% (463/691)
+2026-12-06T12:38:34.9159280Z Updating files:  68% (470/691)
+2026-12-06T12:38:34.9170752Z Updating files:  69% (477/691)
+2026-12-06T12:38:34.9236140Z Updating files:  70% (484/691)
+2026-12-06T12:38:34.9248742Z Updating files:  71% (491/691)
+2026-12-06T12:38:34.9260111Z Updating files:  72% (498/691)
+2026-12-06T12:38:34.9270685Z Updating files:  73% (505/691)
+2026-12-06T12:38:34.9324197Z Updating files:  74% (512/691)
+2026-12-06T12:38:34.9354756Z Updating files:  75% (519/691)
+2026-12-06T12:38:34.9364113Z Updating files:  76% (526/691)
+2026-12-06T12:38:34.9375756Z Updating files:  77% (533/691)
+2026-12-06T12:38:34.9407653Z Updating files:  78% (539/691)
+2026-12-06T12:38:34.9440326Z Updating files:  79% (546/691)
+2026-12-06T12:38:34.9453483Z Updating files:  80% (553/691)
+2026-12-06T12:38:34.9496446Z Updating files:  81% (560/691)
+2026-12-06T12:38:34.9553038Z Updating files:  82% (567/691)
+2026-12-06T12:38:34.9647556Z Updating files:  83% (574/691)
+2026-12-06T12:38:34.9656466Z Updating files:  84% (581/691)
+2026-12-06T12:38:34.9693751Z Updating files:  85% (588/691)
+2026-12-06T12:38:34.9702895Z Updating files:  86% (595/691)
+2026-12-06T12:38:34.9708989Z Updating files:  87% (602/691)
+2026-12-06T12:38:34.9718436Z Updating files:  88% (609/691)
+2026-12-06T12:38:34.9726066Z Updating files:  89% (615/691)
+2026-12-06T12:38:34.9733915Z Updating files:  90% (622/691)
+2026-12-06T12:38:34.9742799Z Updating files:  91% (629/691)
+2026-12-06T12:38:34.9751406Z Updating files:  92% (636/691)
+2026-12-06T12:38:34.9761465Z Updating files:  93% (643/691)
+2026-12-06T12:38:34.9931256Z Updating files:  94% (650/691)
+2026-12-06T12:38:34.9948931Z Updating files:  95% (657/691)
+2026-12-06T12:38:34.9962497Z Updating files:  96% (664/691)
+2026-12-06T12:38:34.9984239Z Updating files:  97% (671/691)
+2026-12-06T12:38:34.9994838Z Updating files:  98% (678/691)
+2026-12-06T12:38:35.0021737Z Updating files:  99% (685/691)
+2026-12-06T12:38:35.0031897Z Updating files: 100% (691/691)
+2026-12-06T12:38:35.0033261Z Updating files: 100% (691/691), done.
+2026-12-06T12:38:35.0166004Z Switched to a new branch 'research/math-fleet/w51'
+2026-12-06T12:38:35.0177416Z branch 'research/math-fleet/w51' set up to track 'origin/research/math-fleet/w51'.
+2026-12-06T12:38:35.0260895Z ##[endgroup]
+2026-12-06T12:38:35.0320549Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T12:38:35.0398197Z be03f5ca6dec9553b1a464d1f0cbc5821b950b33
+2026-12-06T12:38:35.0429307Z ##[group]Removing auth
+2026-12-06T12:38:35.0440203Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T12:38:35.0496114Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T12:38:35.0954577Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T12:38:35.0984368Z http.https://github.com/.extraheader
+2026-12-06T12:38:35.1001770Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T12:38:35.1042276Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T12:38:35.1344379Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T12:38:35.1376711Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T12:38:35.1621152Z ##[endgroup]
+2026-12-06T12:38:35.2113265Z ##[group]Run set -euo pipefail
+2026-12-06T12:38:35.2114499Z [36;1mset -euo pipefail[0m
+2026-12-06T12:38:35.2115572Z [36;1mmkdir -p spatial-results[0m
+2026-12-06T12:38:35.2118173Z [36;1mpython3 "$FOLDER/dense-periods/check_game.py" --verify "$FOLDER/dense-periods" | tee spatial-results/minimax.json[0m
+2026-12-06T12:38:35.2123465Z [36;1mpython3 "$FOLDER/dense-periods/check_reset.py" --verify "$FOLDER/dense-periods/W51DenseReset.lean" | tee spatial-results/reset.json[0m
+2026-12-06T12:38:35.2127474Z [36;1mpython3 "$FOLDER/dense-periods/check_trigger.py" --verify "$FOLDER/dense-periods" | tee spatial-results/trigger.json[0m
+2026-12-06T12:38:35.2132676Z [36;1mpython3 "$FOLDER/seven-history/check_history.py" --verify "$FOLDER/seven-history" | tee spatial-results/seven-history.json[0m
+2026-12-06T12:38:35.2148321Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T12:38:35.2155310Z env:
+2026-12-06T12:38:35.2157040Z   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T12:38:35.2158753Z   W51_SCOPED_CHANGES: 1
+2026-12-06T12:38:35.2160823Z   LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-06T12:38:35.2162583Z ##[endgroup]
+2026-12-06T12:38:36.0286595Z {
+2026-12-06T12:38:36.0289964Z   "states": 960,
+2026-12-06T12:38:36.0291314Z   "checked_control_transitions": 7680,
+2026-12-06T12:38:36.0602677Z   "fixed_point_round": 31,
+2026-12-06T12:38:36.0604352Z   "worst_optimal_initial_cost": 4,
+2026-12-06T12:38:36.0605480Z   "one_switch_readout_budget": 3,
+2026-12-06T12:38:36.0606571Z   "capped_monotone_round": 22,
+2026-12-06T12:38:36.0608038Z   "max_cost_for_prescribed_initial_mode": 5,
+2026-12-06T12:38:36.0609259Z   "sharp_eastern_row": 19,
+2026-12-06T12:38:36.0610211Z   "sharp_phase": 4,
+2026-12-06T12:38:36.0611044Z   "horizon": 30,
+2026-12-06T12:38:36.0611939Z   "values_at_29": [
+2026-12-06T12:38:36.0612742Z     4,
+2026-12-06T12:38:36.0613473Z     3
+2026-12-06T12:38:36.0614175Z   ],
+2026-12-06T12:38:36.0614908Z   "values_at_30": [
+2026-12-06T12:38:36.0615712Z     5,
+2026-12-06T12:38:36.0616417Z     4
+2026-12-06T12:38:36.0617314Z   ],
+2026-12-06T12:38:36.0618095Z   "sharp_certificate_nodes": 148,
+2026-12-06T12:38:36.0619136Z   "beginning_of_block": {
+2026-12-06T12:38:36.0620034Z     "phase": 0,
+2026-12-06T12:38:36.0620817Z     "row": 5,
+2026-12-06T12:38:36.0621613Z     "combined_budget": 2,
+2026-12-06T12:38:36.0622542Z     "wrong_budget": 1,
+2026-12-06T12:38:36.0623408Z     "horizon": 21,
+2026-12-06T12:38:36.0624237Z     "values_at_20": [
+2026-12-06T12:38:36.0625072Z       2,
+2026-12-06T12:38:36.0625786Z       1
+2026-12-06T12:38:36.0626500Z     ],
+2026-12-06T12:38:36.0627421Z     "values_at_21": [
+2026-12-06T12:38:36.0628256Z       3,
+2026-12-06T12:38:36.0628968Z       2
+2026-12-06T12:38:36.0629675Z     ],
+2026-12-06T12:38:36.0630457Z     "sharp_certificate_nodes": 64
+2026-12-06T12:38:36.0631452Z   },
+2026-12-06T12:38:36.0632184Z   "root_proved": false
+2026-12-06T12:38:36.0633024Z }
+2026-12-06T12:38:36.1345343Z {
+2026-12-06T12:38:36.1347636Z   "states": 960,
+2026-12-06T12:38:36.1348799Z   "mask_state_pairs": 1920,
+2026-12-06T12:38:36.1349928Z   "verified_transitions": 7680,
+2026-12-06T12:38:36.1351130Z   "minimum_mismatch_time_histograms": [
+2026-12-06T12:38:36.1352282Z     {
+2026-12-06T12:38:36.1353152Z       "permanent": 493,
+2026-12-06T12:38:36.1401256Z       "8": 7,
+2026-12-06T12:38:36.1402112Z       "7": 6,
+2026-12-06T12:38:36.1402877Z       "6": 20,
+2026-12-06T12:38:36.1403657Z       "5": 14,
+2026-12-06T12:38:36.1404415Z       "4": 36,
+2026-12-06T12:38:36.1408589Z       "3": 24,
+2026-12-06T12:38:36.1409547Z       "2": 48,
+2026-12-06T12:38:36.1410331Z       "1": 48,
+2026-12-06T12:38:36.1411098Z       "0": 224,
+2026-12-06T12:38:36.1411875Z       "12": 8,
+2026-12-06T12:38:36.1412729Z       "13": 4,
+2026-12-06T12:38:36.1413480Z       "11": 13,
+2026-12-06T12:38:36.1414292Z       "10": 7,
+2026-12-06T12:38:36.1415056Z       "9": 8
+2026-12-06T12:38:36.1415805Z     },
+2026-12-06T12:38:36.1417192Z     {
+2026-12-06T12:38:36.1417959Z       "8": 61,
+2026-12-06T12:38:36.1418728Z       "7": 57,
+2026-12-06T12:38:36.1419488Z       "6": 73,
+2026-12-06T12:38:36.1420238Z       "5": 59,
+2026-12-06T12:38:36.1421009Z       "4": 82,
+2026-12-06T12:38:36.1421757Z       "3": 76,
+2026-12-06T12:38:36.1422507Z       "2": 120,
+2026-12-06T12:38:36.1423264Z       "1": 160,
+2026-12-06T12:38:36.1424033Z       "0": 224,
+2026-12-06T12:38:36.1424794Z       "10": 16,
+2026-12-06T12:38:36.1425559Z       "9": 32
+2026-12-06T12:38:36.1426310Z     }
+2026-12-06T12:38:36.1427206Z   ],
+2026-12-06T12:38:36.1427938Z   "block_start": {
+2026-12-06T12:38:36.1428792Z     "permanent_rows": 57,
+2026-12-06T12:38:36.1429755Z     "earliest_mismatch_by_row": {
+2026-12-06T12:38:36.1434925Z       "5": 8,
+2026-12-06T12:38:36.1436488Z       "19": 8,
+2026-12-06T12:38:36.1467786Z       "28": 7,
+2026-12-06T12:38:36.1468898Z       "37": 8,
+2026-12-06T12:38:36.1481447Z       "44": 7,
+2026-12-06T12:38:36.1482253Z       "51": 8,
+2026-12-06T12:38:36.1484281Z       "60": 7
+2026-12-06T12:38:36.1485083Z     }
+2026-12-06T12:38:36.1486100Z   },
+2026-12-06T12:38:36.1487096Z   "root_proved": false
+2026-12-06T12:38:36.1487966Z }
+2026-12-06T12:38:36.2447485Z {
+2026-12-06T12:38:36.2458077Z   "observation": "eight consecutive black center ticks",
+2026-12-06T12:38:36.2460065Z   "starting_states": 960,
+2026-12-06T12:38:36.2461156Z   "stages": [
+2026-12-06T12:38:36.2462081Z     {
+2026-12-06T12:38:36.2463141Z       "ticks": 0,
+2026-12-06T12:38:36.2464031Z       "states": 960,
+2026-12-06T12:38:36.2464951Z       "nonpermanent": 467
+2026-12-06T12:38:36.2465898Z     },
+2026-12-06T12:38:36.2466674Z     {
+2026-12-06T12:38:36.2467747Z       "ticks": 1,
+2026-12-06T12:38:36.2468630Z       "states": 376,
+2026-12-06T12:38:36.2470492Z       "nonpermanent": 148
+2026-12-06T12:38:36.2471492Z     },
+2026-12-06T12:38:36.2472282Z     {
+2026-12-06T12:38:36.2473161Z       "ticks": 2,
+2026-12-06T12:38:36.2474887Z       "states": 252,
+2026-12-06T12:38:36.2484000Z       "nonpermanent": 94
+2026-12-06T12:38:36.2500881Z     },
+2026-12-06T12:38:36.2501868Z     {
+2026-12-06T12:38:36.2503069Z       "ticks": 3,
+2026-12-06T12:38:36.2504993Z       "states": 200,
+2026-12-06T12:38:36.2508100Z       "nonpermanent": 79
+2026-12-06T12:38:36.2510042Z     },
+2026-12-06T12:38:36.2510887Z     {
+2026-12-06T12:38:36.2511669Z       "ticks": 4,
+2026-12-06T12:38:36.2512859Z       "states": 148,
+2026-12-06T12:38:36.2513843Z       "nonpermanent": 60
+2026-12-06T12:38:36.2514783Z     },
+2026-12-06T12:38:36.2515550Z     {
+2026-12-06T12:38:36.2516353Z       "ticks": 5,
+2026-12-06T12:38:36.2517532Z       "states": 99,
+2026-12-06T12:38:36.2518468Z       "nonpermanent": 40
+2026-12-06T12:38:36.2519411Z     },
+2026-12-06T12:38:36.2520172Z     {
+2026-12-06T12:38:36.2520935Z       "ticks": 6,
+2026-12-06T12:38:36.2521792Z       "states": 58,
+2026-12-06T12:38:36.2522681Z       "nonpermanent": 23
+2026-12-06T12:38:36.2523641Z     },
+2026-12-06T12:38:36.2524388Z     {
+2026-12-06T12:38:36.2525149Z       "ticks": 7,
+2026-12-06T12:38:36.2526005Z       "states": 48,
+2026-12-06T12:38:36.2527075Z       "nonpermanent": 13
+2026-12-06T12:38:36.2528044Z     },
+2026-12-06T12:38:36.2528798Z     {
+2026-12-06T12:38:36.2530231Z       "ticks": 8,
+2026-12-06T12:38:36.2531918Z       "states": 40,
+2026-12-06T12:38:36.2532963Z       "nonpermanent": 5
+2026-12-06T12:38:36.2534362Z     }
+2026-12-06T12:38:36.2535854Z   ],
+2026-12-06T12:38:36.2536692Z   "states_at_tick_nine": 45,
+2026-12-06T12:38:36.2538438Z   "nonpermanent_at_tick_nine": 0,
+2026-12-06T12:38:36.2539662Z   "delay_witness_at_tick_eight": [
+2026-12-06T12:38:36.2540721Z     7,
+2026-12-06T12:38:36.2541490Z     1
+2026-12-06T12:38:36.2542229Z   ],
+2026-12-06T12:38:36.2543031Z   "seven_black_cycle_row": 37,
+2026-12-06T12:38:36.2544085Z   "arbitrary_white_hold_row": 0,
+2026-12-06T12:38:36.2545134Z   "root_proved": false
+2026-12-06T12:38:36.2546031Z }
+2026-12-06T12:38:37.6611332Z {
+2026-12-06T12:38:37.6614104Z   "allowed_pairs": 254,
+2026-12-06T12:38:37.6617960Z   "seven_tick_forced": [
+2026-12-06T12:38:37.6619604Z     {
+2026-12-06T12:38:37.6620981Z       "chronological": "0110000",
+2026-12-06T12:38:37.6622120Z       "east": 1
+2026-12-06T12:38:37.6622930Z     },
+2026-12-06T12:38:37.6623661Z     {
+2026-12-06T12:38:37.6624453Z       "chronological": "0110001",
+2026-12-06T12:38:37.6626359Z       "east": 0
+2026-12-06T12:38:37.6627455Z     }
+2026-12-06T12:38:37.6628931Z   ],
+2026-12-06T12:38:37.6629738Z   "shorter_forcing_words": 0,
+2026-12-06T12:38:37.6631543Z   "singleton_within_twelve_columns": {
+2026-12-06T12:38:37.6632831Z     "tested_words": 128,
+2026-12-06T12:38:37.6635839Z     "largest_ending_age": 580,
+2026-12-06T12:38:37.6637020Z     "checked_witnesses": 254
+2026-12-06T12:38:37.6637922Z   },
+2026-12-06T12:38:37.6638608Z   "center_only": {
+2026-12-06T12:38:37.6639436Z     "first_complete_age": 101070,
+2026-12-06T12:38:37.6640467Z     "next_largest_first_occurrence": 71645,
+2026-12-06T12:38:37.6641831Z     "new_pair_at_completion": {
+2026-12-06T12:38:37.6642797Z       "seven_bits": "0000000",
+2026-12-06T12:38:37.6643719Z       "eastern_bit": 0
+2026-12-06T12:38:37.6644527Z     }
+2026-12-06T12:38:37.6645196Z   },
+2026-12-06T12:38:37.6645890Z   "root_proved": false
+2026-12-06T12:38:37.6646693Z }
+2026-12-06T12:38:37.7003398Z ##[group]Run set -euo pipefail
+2026-12-06T12:38:37.7004472Z [36;1mset -euo pipefail[0m
+2026-12-06T12:38:37.7005558Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-06T12:38:37.7007240Z [36;1marchive="$RUNNER_TEMP/lean.tar.zst"[0m
+2026-12-06T12:38:37.7010271Z [36;1mcurl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst[0m
+2026-12-06T12:38:37.7013684Z [36;1mprintf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict[0m
+2026-12-06T12:38:37.7016276Z [36;1mtar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"[0m
+2026-12-06T12:38:37.7018568Z [36;1mrm "$archive"[0m
+2026-12-06T12:38:37.7019792Z [36;1mecho "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T12:38:37.7027379Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T12:38:37.7028726Z env:
+2026-12-06T12:38:37.7029970Z   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T12:38:37.7031552Z   W51_SCOPED_CHANGES: 1
+2026-12-06T12:38:37.7032959Z   LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-06T12:38:37.7034573Z ##[endgroup]
+2026-12-06T12:38:40.6659874Z /home/runner/work/_temp/lean.tar.zst: OK
+2026-12-06T12:39:14.2827878Z ##[group]Run python3 "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/spatial-results"
+2026-12-06T12:39:14.2828918Z [36;1mpython3 "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/spatial-results"[0m
+2026-12-06T12:39:14.2857579Z shell: /usr/bin/bash -e {0}
+2026-12-06T12:39:14.2857996Z env:
+2026-12-06T12:39:14.2858419Z   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T12:39:14.2858906Z   W51_SCOPED_CHANGES: 1
+2026-12-06T12:39:14.2863114Z   LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-06T12:39:14.2867628Z ##[endgroup]
+2026-12-06T12:39:18.8614174Z W51ForcedHalf: 6/6 exports, exit 1, passed False
+2026-12-06T12:39:18.8624745Z W51ForcedHalf {"caption": "", "data": "'change' tactic failed, pattern\n  (!decide (alternating j = (!!alternating j ^^ (!alternating j || alternating j)))) = true\nis not definitionally equal to target\n  (fun x => alternating) (t✝ + 1) (j + 1) =\n    ((fun x => alternating) t✝ (j + 2) ^^ ((fun x => alternating) t✝ (j + 1) || (fun x => alternating) t✝ j))", "endPos": {"column": 87, "line": 83}, "fileName": "W51ForcedHalf.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 4, "line": 83}, "severity": "error"}
+2026-12-06T12:39:20.1618698Z W51SevenHistory: 6/6 exports, exit 0, passed True
+2026-12-06T12:39:20.8988745Z W51ForcedPacked: 0/4 exports, exit 1, passed False
+2026-12-06T12:39:20.8991074Z W51ForcedPacked {"caption": "", "data": "unknown module prefix 'W51ForcedHalf'\n\nNo directory 'W51ForcedHalf' or file 'W51ForcedHalf.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedPacked.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:21.0309967Z W51ForcedBlocks: 0/1 exports, exit 1, passed False
+2026-12-06T12:39:21.0315494Z W51ForcedBlocks {"caption": "", "data": "unknown module prefix 'W51ForcedPacked'\n\nNo directory 'W51ForcedPacked' or file 'W51ForcedPacked.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedBlocks.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:21.1460214Z W51ForcedEight0: 0/1 exports, exit 1, passed False
+2026-12-06T12:39:21.1462558Z W51ForcedEight0 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight0.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:21.3003775Z W51ForcedEight1: 0/1 exports, exit 1, passed False
+2026-12-06T12:39:21.3006268Z W51ForcedEight1 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight1.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:21.4183436Z W51ForcedEight2: 0/1 exports, exit 1, passed False
+2026-12-06T12:39:21.4186096Z W51ForcedEight2 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight2.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:21.5554931Z W51ForcedEight3: 0/1 exports, exit 1, passed False
+2026-12-06T12:39:21.5566154Z W51ForcedEight3 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight3.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:21.6944621Z W51ForcedEight4: 0/1 exports, exit 1, passed False
+2026-12-06T12:39:21.6949701Z W51ForcedEight4 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight4.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:21.8140429Z W51ForcedEight5: 0/1 exports, exit 1, passed False
+2026-12-06T12:39:21.8142821Z W51ForcedEight5 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight5.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:21.9323937Z W51ForcedEight6: 0/1 exports, exit 1, passed False
+2026-12-06T12:39:21.9326514Z W51ForcedEight6 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight6.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:22.0548990Z W51ForcedEight7: 0/1 exports, exit 1, passed False
+2026-12-06T12:39:22.0553424Z W51ForcedEight7 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight7.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:22.2115996Z W51ForcedEight: 0/2 exports, exit 1, passed False
+2026-12-06T12:39:22.2120612Z W51ForcedEight {"caption": "", "data": "unknown module prefix 'W51ForcedEight0'\n\nNo directory 'W51ForcedEight0' or file 'W51ForcedEight0.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:23.0229331Z W51DriverExtension: 5/5 exports, exit 0, passed True
+2026-12-06T12:39:23.2150672Z W51ForcedPrefixes: 0/9 exports, exit 1, passed False
+2026-12-06T12:39:23.2171639Z W51ForcedPrefixes {"caption": "", "data": "unknown module prefix 'W51ForcedHalf'\n\nNo directory 'W51ForcedHalf' or file 'W51ForcedHalf.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedPrefixes.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:23.3495919Z W51ForcedRanks: 0/4 exports, exit 1, passed False
+2026-12-06T12:39:23.3516246Z W51ForcedRanks {"caption": "", "data": "unknown module prefix 'W51ForcedPrefixes'\n\nNo directory 'W51ForcedPrefixes' or file 'W51ForcedPrefixes.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedRanks.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:23.4774417Z W51ForcedDensity: 0/6 exports, exit 1, passed False
+2026-12-06T12:39:23.4932782Z W51ForcedDensity {"caption": "", "data": "unknown module prefix 'W51ForcedRanks'\n\nNo directory 'W51ForcedRanks' or file 'W51ForcedRanks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedDensity.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:23.6013059Z W51ForcedTail: 0/4 exports, exit 1, passed False
+2026-12-06T12:39:23.6025181Z W51ForcedTail {"caption": "", "data": "unknown module prefix 'W51ForcedHalf'\n\nNo directory 'W51ForcedHalf' or file 'W51ForcedHalf.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedTail.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:23.7166217Z W51IsolatedDriver: 0/3 exports, exit 1, passed False
+2026-12-06T12:39:23.7174322Z W51IsolatedDriver {"caption": "", "data": "unknown module prefix 'W51ForcedTail'\n\nNo directory 'W51ForcedTail' or file 'W51ForcedTail.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51IsolatedDriver.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:23.8230888Z W51WhiteWallInteger: 0/3 exports, exit 1, passed False
+2026-12-06T12:39:23.8235222Z W51WhiteWallInteger {"caption": "", "data": "unknown module prefix 'W51IsolatedDriver'\n\nNo directory 'W51IsolatedDriver' or file 'W51IsolatedDriver.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51WhiteWallInteger.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:23.9316484Z W51InitialValuation: 0/3 exports, exit 1, passed False
+2026-12-06T12:39:23.9321168Z W51InitialValuation {"caption": "", "data": "unknown module prefix 'W51WhiteWallInteger'\n\nNo directory 'W51WhiteWallInteger' or file 'W51WhiteWallInteger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51InitialValuation.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:24.0555572Z W51ForcedGaps: 0/4 exports, exit 1, passed False
+2026-12-06T12:39:24.0569992Z W51ForcedGaps {"caption": "", "data": "unknown module prefix 'W51ForcedHalf'\n\nNo directory 'W51ForcedHalf' or file 'W51ForcedHalf.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedGaps.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:24.1745170Z W51MovingWhiteGap: 0/4 exports, exit 1, passed False
+2026-12-06T12:39:24.1757668Z W51MovingWhiteGap {"caption": "", "data": "unknown module prefix 'W51ForcedGaps'\n\nNo directory 'W51ForcedGaps' or file 'W51ForcedGaps.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51MovingWhiteGap.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T12:39:24.2001566Z ##[error]Process completed with exit code 1.
+2026-12-06T12:39:24.2266313Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T12:39:24.2267225Z with:
+2026-12-06T12:39:24.2267530Z   name: w51-spatial-be03f5ca6dec9553b1a464d1f0cbc5821b950b33-1
+2026-12-06T12:39:24.2267899Z   path: spatial-results/
+2026-12-06T12:39:24.2268141Z   if-no-files-found: error
+2026-12-06T12:39:24.2268372Z   retention-days: 30
+2026-12-06T12:39:24.2268586Z   compression-level: 6
+2026-12-06T12:39:24.2268792Z   overwrite: false
+2026-12-06T12:39:24.2269005Z   include-hidden-files: false
+2026-12-06T12:39:24.2269247Z env:
+2026-12-06T12:39:24.2269567Z   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T12:39:24.2269965Z   W51_SCOPED_CHANGES: 1
+2026-12-06T12:39:24.2270322Z   LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-06T12:39:24.2270729Z ##[endgroup]
+2026-12-06T12:39:24.5762504Z (node:496) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T12:39:24.5763406Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T12:39:24.6147484Z With the provided path, there will be 100 files uploaded
+2026-12-06T12:39:24.6154689Z Artifact name is valid!
+2026-12-06T12:39:24.6157117Z Root directory input is valid!
+2026-12-06T12:39:25.0464883Z Beginning upload of artifact content to blob storage
+2026-12-06T12:39:25.2482015Z (node:496) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T12:39:25.7704761Z Uploaded bytes 321513
+2026-12-06T12:39:25.8545552Z Finished uploading artifact content to blob storage!
+2026-12-06T12:39:25.8550595Z SHA256 digest of uploaded artifact zip is ec6d27c421fcc26e79bf88828d3d2743ef9d12f0856e8ec066d2233622de53ed
+2026-12-06T12:39:25.8555555Z Finalizing artifact upload
+2026-12-06T12:39:26.2551611Z Artifact w51-spatial-be03f5ca6dec9553b1a464d1f0cbc5821b950b33-1.zip successfully finalized. Artifact ID 15988211677
+2026-12-06T12:39:26.2552666Z Artifact w51-spatial-be03f5ca6dec9553b1a464d1f0cbc5821b950b33-1 has been successfully uploaded! Final size is 321513 bytes. Artifact ID is 15988211677
+2026-12-06T12:39:26.2553597Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47633563466/artifacts/15988211677
+2026-12-06T12:39:28.5760438Z Post job cleanup.
+2026-12-06T12:39:28.6965389Z [command]/usr/bin/git version
+2026-12-06T12:39:28.7017856Z git version 2.56.1
+2026-12-06T12:39:28.7075692Z Temporarily overriding HOME='/home/runner/work/_temp/4767d06a-ad86-4d1e-9f2b-4aedeb2aae5d' before making global git config changes
+2026-12-06T12:39:28.7079454Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T12:39:28.7093375Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T12:39:28.7571178Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T12:39:28.7612152Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T12:39:28.7812571Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T12:39:28.7852111Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T12:39:28.8049140Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T12:39:28.8078740Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T12:39:28.9921537Z Cleaning up orphan processes
+2026-12-06T12:39:29.0113718Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
