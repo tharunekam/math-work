@@ -2,12 +2,12 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g36-fan-cube-20261206t2038z",
-  "generation": 36,
+  "run_id": "w121-erdos165-g37-gain-budget-20261206t2144z",
+  "generation": 37,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
-  "claimed_at": "2026-12-05T07:47:06Z",
+  "claimed_at": "2026-12-06T21:44:15Z",
   "scope": "Determine an explicit mathematical asymptotic equivalent for the off-diagonal Ramsey number R(3,k) as k tends to infinity. The target is the exact cash-prize root.",
   "prize_usd": 250,
   "canonical_file": "proofs/Erdos165.erdos_165.lean",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Continue critical-edge deletion-critical analysis using exact fan puncture profile and exterior rank-gain formula. Every positive exterior gain g<=r requires at least 3g fan neighbors; all minimum punctures classified. Noncritical fan edges can only become critical through genuine exterior gain. Investigate constraints on simultaneous gain witnesses and global cross-neighborhood budgets. Check strict run 47700104015 (new full slot-model candidate and repaired PortCompression) and earlier queued runs 47693663296,47687705596,47681264360. No root proof, new coefficient or canonical landing; H2/H3 signed receipts preserved.",
-  "checkpointed_at": "2026-12-06T20:38:35Z",
+  "next_action": "Use exact protected-pair punctures and strict capacitated Hall in common exterior neighborhoods to attack high-degree deletion-critical graphs. Tight gain uncrossing limits intersections; the explicit fully doubled edge-critical fan family rules out pruning to a tournament core on edge-criticality alone. Seek global weighted matching or a deletion-critical obstruction, not another unrestricted occupancy argument. Check strict research runs 47707880183 and 47707054616 plus prior queued runs. No root proof, new coefficient, or canonical landing; preserve signed H2/H3 receipts.",
+  "checkpointed_at": "2026-12-06T22:05:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -2663,16 +2663,91 @@
       ],
       "pr_status": "both open unmerged and exact paths confirmed; all seven root-related PR changed-file lists inspected, no exact root; fork title and target branch search empty; public root open, 0 agents; comprehensive fork census incomplete",
       "no_duplicate_filing": true
+    },
+    "tight_gain_uncrossing": {
+      "proof_commit": "a5c5e3a905912fd1c1e4b061db5b8ee957142473",
+      "lean_candidate": "6ffbe8cb6e5a52c908b4614657e5d522f1394785",
+      "lean_sha256": "4660b4d5bdddfd2e321730f0c063e1a15de1ee4855feae3cea7535b42393495c",
+      "audit_source": "78dbcc99a59f23415a89141dd8ee43ad66a6ef5e",
+      "audit_result": "459901dd0dbbe6a88da4c6290964891eebe0ef39",
+      "independent_source": "91b4afddf488b1ddf3a9f1086db5900a120bb322",
+      "independent_result": "aa86ce244d7396093597aeba1711bd934a77534d",
+      "audit": {
+        "ambient_tournaments": 75,
+        "edge_deletion_checks": 3870,
+        "redundant_core_arcs": 820,
+        "independent_exterior_sets": 7252,
+        "tight_pair_checks": 2314,
+        "independent_enumerated_sets": 14778778,
+        "passed": true
+      },
+      "result": "Exact tight gain overlap law and closure under union/intersection on independent pools missing a core vertex, sharp terminal exception. Explicit triangle-free edge-critical G_r(D) with 6r+2 vertices, rank 2r+1, all r(r-1) doubled core arcs ambient critical although redundant in the induced fan. Linear order, min degree two; not a Ramsey-scale counterexample.",
+      "checker_request": "45d4ce6de157348ba4ee1e4fbc9449153f9a406d",
+      "checker_run": 47707054616,
+      "checker_status": "queued; no kernel acceptance claimed"
+    },
+    "protected_pair_punctures": {
+      "proof_commit": "088b3f126344efe9fde243a0d551cd6476f15ba0",
+      "lean_candidate": "2fed7b59d3d4440b319e61369c8aa41b8f1abefb",
+      "lean_sha256": "93e915ee1021ce69803b89fe85dd7c5b178a11fc7d72d43260f1fc4417cc1c8a",
+      "audit_source": "2603283d7451c1301a33db4ef1b3b082971964ee",
+      "audit_result": "aeb994bf121110973addb05c63e546aa1d3b1a61",
+      "audit": {
+        "fans": 760,
+        "punctures": 12000032,
+        "profile_checks": 55460,
+        "exact_checks": 55460,
+        "equality_checks": 8341,
+        "rank_checks": 47914,
+        "passed": true
+      },
+      "result": "Exact protected t-deletion / x,y-survival cost is 3g+h-1 or 3g+h with infeasibility and lower-cost criterion determined by bidirectional neighbors or directed triangles in protected slots. Common-neighborhood slack >= max(1,h-1), yielding strict capacitated Hall. Mathematical proof; Lean candidate covers lower bound, equality and compatibility characterization.",
+      "checker_request": "0300c2b936fde567da5a910e00486499bf3f1feb",
+      "checker_run": 47707880183,
+      "checker_status": "queued; no kernel acceptance claimed"
+    },
+    "publication_readback_generation37": {
+      "observed_at": "2026-12-06T21:44:15Z",
+      "h2": {
+        "receipt": 36646,
+        "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "pr": 208229
+      },
+      "h3": {
+        "receipt": 36280,
+        "blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "pr": 207605
+      },
+      "pinned_fork_and_main_archive": "both exact proof blobs match",
+      "official_and_clean_jobs": [
+        47494355926,
+        47495571912,
+        47490321343,
+        47489315635,
+        47492965060
+      ],
+      "jobs": "all success",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "canonical": "both exact file reads 404; no landing claimed",
+      "overlapping_prs": "both open/unmerged",
+      "live_receipts": "independent live path queries and submission endpoints inaccessible; existing signed manifests preserved",
+      "root": "public site open; 7 related upstream PR file lists inspected; no exact root proof found; fork target branch/PR query empty; exhaustive fork census incomplete",
+      "filing": "none; existing signed CLI route respected"
     }
   },
   "lease_claim": {
-    "generation": 36,
-    "run_id": "w121-erdos165-g36-fan-cube-20261206t2038z",
-    "operations_claim": "d442359a583e0b544238154ff2cb99e2c0246fd6",
-    "revision": 3557,
+    "generation": 37,
+    "run_id": "w121-erdos165-g37-gain-budget-20261206t2144z",
+    "operations_claim": "4f72cb924714204b574a880fe3f978481edc9f5c",
+    "revision": 3591,
     "legacy_revision": 1771,
     "legacy_blob": "e3231538f7305e450ac9847b696ccaa5f9b6e145",
-    "method": "Read live operations and legacy snapshots; checked exact target unowned; inspected claim/release planner and used exact-blob GitHub compare-and-swap rather than executing Python planner."
+    "heartbeat": "95177ec532cdeae16f7f42eaccfd5dffb3af52dd",
+    "method": "Read both live registries; acquired generation using exact-blob CAS after inspecting planner logic, not executing the offline Python planner."
   },
-  "checkpoint_time_note": "Timestamp is supplied run start; checkpoint contains committed mathematical proof, two exact finite audit sources/results and strict pinned research request. No root acceptance."
+  "checkpoint_time_note": "Checkpoint time recorded near completion in UTC. Pinned source and audit results were read back; Lean compilation remains queued."
 }
