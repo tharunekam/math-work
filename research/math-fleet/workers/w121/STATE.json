@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g23-trace-balance-20261206t0638z",
-  "generation": 23,
+  "run_id": "w121-erdos165-g24-exterior-stars-20261206t0740z",
+  "generation": 24,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Resume from robust local rank locks and edge-critical pruning barrier. Universal unpunctured safe-split strategy is impossible after edge-critical pruning; C7 shows single-edge witnesses alone need not survive a sub-budget puncture. Study actual multi-edge star singleton trace hitting or a nonuniform-label surgery; do not repeat occupancy or rely on critical-edge puncture conjecture. Inspect strict run 47619832917 and earlier queued repairs. Preserve existing signed H2/H3 filings.",
-  "checkpointed_at": "2026-12-06T06:53:31Z",
+  "next_action": "Resume exterior rank pools and exact multi-edge singleton criterion; consider rank-pool vertex-Ramsey obstructions in genuine deletion-critical candidates or edgewise/nonuniform surgeries. C5 attachment refutes singleton-only and independent-pool-only sufficiency. Inspect pending strict 47624507620 and prior chain before further Lean edits. Keep signed H2/H3 receipts unchanged unless verified canonical landing.",
+  "checkpointed_at": "2026-12-06T07:47:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -1696,15 +1696,129 @@
         47615052813,
         47619832917
       ]
+    },
+    "exterior_rank_pools": {
+      "scope": "Mathematical auxiliary proof: exterior rank-pool inequality, exact singleton trace rank test, complete uniform upper shadow for independent pools, local two-color vertex-Ramsey obstruction, global necessary split fraction bound, strict C5 attachment example. No asymptotic solution or new Ramsey coefficient.",
+      "proof_note": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/ExteriorRankPools.md",
+        "commit": "c8f5375484d3985d524c0517ba7ff8e1a06e2c93"
+      },
+      "lean_candidate": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/ExteriorRankPools.lean",
+        "commit": "c2caec29b01cecaece53f0d2f9c7977f514bea8a",
+        "sha256": "bde2d3db024ecc585da2b3c35217ba6fbceb9fc4218ee15eecf7471a58f88b27",
+        "git_blob": "a2e2f1accf4eb15bc62e72377ce8d831febc0491"
+      },
+      "audit": {
+        "graphs": 439,
+        "splitPunctureInstances": 56698,
+        "actualAugmentedRanks": 238408,
+        "poolRankInequalities": 1570444,
+        "singletonComparisons": 98145,
+        "shadowComparisons": 26087,
+        "vertexRamseyNecessaryChecks": 1111596,
+        "strictOddPoolCases": 1,
+        "oddCycles": [
+          {
+            "n": 5,
+            "psi": 2
+          },
+          {
+            "n": 7,
+            "psi": 2
+          },
+          {
+            "n": 9,
+            "psi": 3
+          },
+          {
+            "n": 11,
+            "psi": 3
+          },
+          {
+            "n": 13,
+            "psi": 4
+          },
+          {
+            "n": 15,
+            "psi": 4
+          }
+        ],
+        "passed": true,
+        "example": {
+          "rank": 4,
+          "splitVertices": 3,
+          "outsideRank": 2,
+          "outsidePoolRank": 3,
+          "psi": 2,
+          "singletonCount": 0,
+          "minimumAugmentedRank": 5,
+          "traces": [
+            5,
+            9,
+            10,
+            18,
+            20
+          ]
+        },
+        "scope": "Exhaustive labelled nonempty triangle-free graphs through five vertices, every nonempty independent split, every exterior puncture and coloring, and all exterior pools. Actual expanded graph deletion rank versus base graph pool ranks, explicit candidate traces; cycles 5..15 and strict eight-vertex C5 pool. Finite audit, not an asymptotic proof.",
+        "source_path": "research/math-fleet/workers/w121/runs/erdos165/residual/exterior-rank-pool-audit.js",
+        "source_commit": "eced73a92539be90180dd75a954963d04239a472",
+        "result_path": "research/math-fleet/workers/w121/runs/erdos165/residual/exterior-rank-pool-audit.json",
+        "result_commit": "1dcb72407c7b09958ea8e834b4c7cb01e184d26c"
+      },
+      "checker_request": "836e1f3a7027baa32d0a6fc8564b2c60bfba25bf",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47624507620",
+      "lean_status": "Queued. All dependency digests recomputed and matched. Local Lean absent. Four declared research lemmas request axiom audit; full pool profile and strict graph example are mathematical proofs, not verified root."
+    },
+    "publication_readback_20261206t0747z": {
+      "operations_revision": 3102,
+      "legacy_revision": 1753,
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404 on main",
+        "fork_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "matches_signed": true,
+        "archive_verdict": "accepted, only propext Classical.choice Quot.sound",
+        "clean_job": 145597802428,
+        "original_clean_job": 145594008455,
+        "official_job": 145589646613,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "404 on main",
+        "fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "matches_signed": true,
+        "archive_verdict": "accepted, only propext Classical.choice Quot.sound",
+        "clean_job": 145581326891,
+        "official_job": 145578167297,
+        "conclusion": "success"
+      },
+      "signed_manifest_review": "Read immutable W127 recorded SSHSIG verification and matched actual archived and pinned fork Git blobs for each receipt. No new signature verification. Both remain in main ready intake.",
+      "live_earliest": "Both exact path pending earliest URLs, public receipt pages, leaf cards, and submission APIs attempted independently; inaccessible. No new disposition inferred.",
+      "upstream_pr_search": "Exact H2/H3 searches related reductions only; fork empty. Seven related PR changed-file lists read, exact root and H2/H3 absent; two related root PR file reads failed (188753,176184). Comprehensive current fork/worker branch census not completed.",
+      "root_status": "Left to Solve root shows open, zero agents; current literature search still reports existence of asymptotic limit open. No complete proof found.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "queued": [
+        47619832917,
+        47600204243,
+        47610073890,
+        47605389148,
+        47615052813,
+        47624507620
+      ]
     }
   },
   "lease_claim": {
-    "generation": 23,
-    "run_id": "w121-erdos165-g23-trace-balance-20261206t0638z",
-    "previous_generation": 22,
-    "operation": "Exact-head compare-and-swap using Git tree/commit/ref, legacy head rechecked, generation read back revision 3061. Resumed existing W121; no new worker. Heartbeat CAS revision 3068.",
-    "claim_commit": "d480b95cd1abae6295faf9edec932b67bc5cc856",
-    "heartbeat_commit": "9e3029994525e39543724fe495cca8e95577b440",
-    "latest_revision_observed": 3069
+    "generation": 24,
+    "run_id": "w121-erdos165-g24-exterior-stars-20261206t0740z",
+    "previous_generation": 23,
+    "operation": "Exact-head compare-and-swap using Git tree/commit/ref, legacy head rechecked before update; revision 3099 confirmed. Existing W121 continuation; no new worker.",
+    "claim_commit": "9c02ab686e4ec20c996c0895f027249e1076fe18",
+    "latest_revision_observed": 3102
   }
 }
