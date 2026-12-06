@@ -1,0 +1,384 @@
+﻿2026-12-06T05:25:26.4290005Z Current runner version: '2.338.2'
+2026-12-06T05:25:26.4314881Z ##[group]Runner Image Provisioner
+2026-12-06T05:25:26.4315781Z Hosted Compute Agent
+2026-12-06T05:25:26.4316501Z Version: 20261111.635
+2026-12-06T05:25:26.4317175Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T05:25:26.4317907Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T05:25:26.4318670Z Worker ID: {d7ca91a8-e321-45ea-9af8-85a16470851e}
+2026-12-06T05:25:26.4319385Z Region: westus2
+2026-12-06T05:25:26.4319965Z Cloud: Azure
+2026-12-06T05:25:26.4320555Z ##[endgroup]
+2026-12-06T05:25:26.4322347Z ##[group]Operating System
+2026-12-06T05:25:26.4323128Z Ubuntu
+2026-12-06T05:25:26.4323658Z 26.04.1
+2026-12-06T05:25:26.4324692Z LTS
+2026-12-06T05:25:26.4325280Z ##[endgroup]
+2026-12-06T05:25:26.4325843Z ##[group]Runner Image
+2026-12-06T05:25:26.4326511Z Image: ubuntu-26.04
+2026-12-06T05:25:26.4327082Z Version: 20261129.15.1
+2026-12-06T05:25:26.4328458Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T05:25:26.4330013Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T05:25:26.4331028Z ##[endgroup]
+2026-12-06T05:25:26.4332183Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T05:25:26.4334336Z Contents: read
+2026-12-06T05:25:26.4335152Z Metadata: read
+2026-12-06T05:25:26.4335718Z ##[endgroup]
+2026-12-06T05:25:26.4337972Z Secret source: Actions
+2026-12-06T05:25:26.4338959Z Cache mode: write
+2026-12-06T05:25:26.4339767Z Prepare workflow directory
+2026-12-06T05:25:26.4724395Z Prepare all required actions
+2026-12-06T05:25:26.4807645Z Getting action download info
+2026-12-06T05:25:26.7889185Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T05:25:26.8739570Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T05:25:27.1176501Z Complete job name: verify
+2026-12-06T05:25:27.2056760Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T05:25:27.2057827Z with:
+2026-12-06T05:25:27.2058306Z   ref: 0290da1d4edb8276778e94598f4728f940cc0115
+2026-12-06T05:25:27.2058903Z   path: evidence
+2026-12-06T05:25:27.2059380Z   persist-credentials: false
+2026-12-06T05:25:27.2059915Z   sparse-checkout-cone-mode: false
+2026-12-06T05:25:27.2061673Z   sparse-checkout: /research/math-fleet/workers/w842/paired/affine-grid/lean/CubicStarCounting.lean
+/research/math-fleet/workers/w842/verification/cubic-star-counting/
+/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+
+2026-12-06T05:25:27.2063436Z   repository: tharunekam/math-work
+2026-12-06T05:25:27.2067618Z   token: ***
+2026-12-06T05:25:27.2068068Z   ssh-strict: true
+2026-12-06T05:25:27.2068506Z   ssh-user: git
+2026-12-06T05:25:27.2068934Z   clean: true
+2026-12-06T05:25:27.2069353Z   fetch-depth: 1
+2026-12-06T05:25:27.2069783Z   fetch-tags: false
+2026-12-06T05:25:27.2070274Z   show-progress: true
+2026-12-06T05:25:27.2070727Z   lfs: false
+2026-12-06T05:25:27.2071145Z   submodules: false
+2026-12-06T05:25:27.2071593Z   set-safe-directory: true
+2026-12-06T05:25:27.2072156Z   allow-unsafe-pr-checkout: false
+2026-12-06T05:25:27.2072966Z ##[endgroup]
+2026-12-06T05:25:27.4473867Z Syncing repository: tharunekam/math-work
+2026-12-06T05:25:27.4476366Z ##[group]Getting Git version info
+2026-12-06T05:25:27.4477187Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-06T05:25:27.4478336Z [command]/usr/bin/git version
+2026-12-06T05:25:27.4499863Z git version 2.56.1
+2026-12-06T05:25:27.4520900Z ##[endgroup]
+2026-12-06T05:25:27.4533822Z Temporarily overriding HOME='/home/runner/work/_temp/c7bfad9c-3a7d-44c7-8301-9e3a3ea1971b' before making global git config changes
+2026-12-06T05:25:27.4535519Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T05:25:27.4538735Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T05:25:27.4594455Z ##[group]Initializing the repository
+2026-12-06T05:25:27.4599404Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-06T05:25:27.4683842Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T05:25:27.4685691Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T05:25:27.4686795Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T05:25:27.4687606Z hint: call:
+2026-12-06T05:25:27.4688042Z hint:
+2026-12-06T05:25:27.4688580Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T05:25:27.4689247Z hint:
+2026-12-06T05:25:27.4689878Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T05:25:27.4690909Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T05:25:27.4691722Z hint:
+2026-12-06T05:25:27.4692169Z hint: 	git branch -m <name>
+2026-12-06T05:25:27.4692725Z hint:
+2026-12-06T05:25:27.4693406Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T05:25:27.4696633Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-06T05:25:27.4707362Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T05:25:27.4755747Z ##[endgroup]
+2026-12-06T05:25:27.4756549Z ##[group]Disabling automatic garbage collection
+2026-12-06T05:25:27.4763280Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T05:25:27.4794886Z ##[endgroup]
+2026-12-06T05:25:27.4796167Z ##[group]Setting up auth
+2026-12-06T05:25:27.4801831Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T05:25:27.4837480Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T05:25:27.5247457Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T05:25:27.5281261Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T05:25:27.5585595Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T05:25:27.5621944Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T05:25:27.5891279Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T05:25:27.5929359Z ##[endgroup]
+2026-12-06T05:25:27.5940745Z ##[group]Fetching the repository
+2026-12-06T05:25:27.5942099Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 0290da1d4edb8276778e94598f4728f940cc0115
+2026-12-06T05:25:27.8456325Z From https://github.com/tharunekam/math-work
+2026-12-06T05:25:27.8457652Z  * branch            0290da1d4edb8276778e94598f4728f940cc0115 -> FETCH_HEAD
+2026-12-06T05:25:27.8462328Z ##[endgroup]
+2026-12-06T05:25:27.8463180Z ##[group]Determining the checkout info
+2026-12-06T05:25:27.8465108Z ##[endgroup]
+2026-12-06T05:25:27.8465951Z ##[group]Setting up sparse checkout
+2026-12-06T05:25:27.8470331Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T05:25:27.8504308Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T05:25:27.8527654Z .git/info/sparse-checkout
+2026-12-06T05:25:27.8535765Z ##[endgroup]
+2026-12-06T05:25:27.8536522Z ##[group]Checking out the ref
+2026-12-06T05:25:27.8548512Z [command]/usr/bin/git checkout --progress --force 0290da1d4edb8276778e94598f4728f940cc0115
+2026-12-06T05:25:28.0743033Z Note: switching to '0290da1d4edb8276778e94598f4728f940cc0115'.
+2026-12-06T05:25:28.0744063Z 
+2026-12-06T05:25:28.0745364Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T05:25:28.0747012Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T05:25:28.0748539Z state without impacting any branches by switching back to a branch.
+2026-12-06T05:25:28.0749431Z 
+2026-12-06T05:25:28.0750060Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T05:25:28.0751505Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T05:25:28.0752148Z 
+2026-12-06T05:25:28.0752446Z   git switch -c <new-branch-name>
+2026-12-06T05:25:28.0752809Z 
+2026-12-06T05:25:28.0753087Z Or undo this operation with:
+2026-12-06T05:25:28.0753418Z 
+2026-12-06T05:25:28.0753685Z   git switch -
+2026-12-06T05:25:28.0753939Z 
+2026-12-06T05:25:28.0754498Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T05:25:28.0755646Z 
+2026-12-06T05:25:28.0756479Z HEAD is now at 0290da1 Compile cubic-star identities and six-anchor corrections with fresh Lean imports
+2026-12-06T05:25:28.0758503Z ##[endgroup]
+2026-12-06T05:25:28.0801235Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T05:25:28.0825391Z 0290da1d4edb8276778e94598f4728f940cc0115
+2026-12-06T05:25:28.0834684Z ##[group]Removing auth
+2026-12-06T05:25:28.0838364Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T05:25:28.0868083Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T05:25:28.1167482Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T05:25:28.1189750Z http.https://github.com/.extraheader
+2026-12-06T05:25:28.1198993Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T05:25:28.1233417Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T05:25:28.1528373Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T05:25:28.1829772Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T05:25:28.1834065Z ##[endgroup]
+2026-12-06T05:25:28.2344698Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T05:25:28.2346441Z with:
+2026-12-06T05:25:28.2347509Z   repository: google-deepmind/formal-conjectures
+2026-12-06T05:25:28.2349008Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T05:25:28.2350330Z   path: formal
+2026-12-06T05:25:28.2351337Z   persist-credentials: false
+2026-12-06T05:25:28.2362729Z   token: ***
+2026-12-06T05:25:28.2363716Z   ssh-strict: true
+2026-12-06T05:25:28.2364973Z   ssh-user: git
+2026-12-06T05:25:28.2365940Z   clean: true
+2026-12-06T05:25:28.2366986Z   sparse-checkout-cone-mode: true
+2026-12-06T05:25:28.2368178Z   fetch-depth: 1
+2026-12-06T05:25:28.2369136Z   fetch-tags: false
+2026-12-06T05:25:28.2370132Z   show-progress: true
+2026-12-06T05:25:28.2371125Z   lfs: false
+2026-12-06T05:25:28.2372036Z   submodules: false
+2026-12-06T05:25:28.2373038Z   set-safe-directory: true
+2026-12-06T05:25:28.2374184Z   allow-unsafe-pr-checkout: false
+2026-12-06T05:25:28.2375538Z ##[endgroup]
+2026-12-06T05:25:28.3250956Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T05:25:28.3257375Z ##[group]Getting Git version info
+2026-12-06T05:25:28.3259095Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-06T05:25:28.3293413Z [command]/usr/bin/git version
+2026-12-06T05:25:28.3363912Z git version 2.56.1
+2026-12-06T05:25:28.3386486Z ##[endgroup]
+2026-12-06T05:25:28.3399795Z Temporarily overriding HOME='/home/runner/work/_temp/ea7360bf-b7cd-4232-9956-2133689427c4' before making global git config changes
+2026-12-06T05:25:28.3403957Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T05:25:28.3407630Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T05:25:28.3438525Z ##[group]Initializing the repository
+2026-12-06T05:25:28.3442994Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-06T05:25:28.3484439Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T05:25:28.3488312Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T05:25:28.3490847Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T05:25:28.3493043Z hint: call:
+2026-12-06T05:25:28.3494455Z hint:
+2026-12-06T05:25:28.3496305Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T05:25:28.3497893Z hint:
+2026-12-06T05:25:28.3499381Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T05:25:28.3502032Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T05:25:28.3503928Z hint:
+2026-12-06T05:25:28.3505671Z hint: 	git branch -m <name>
+2026-12-06T05:25:28.3507522Z hint:
+2026-12-06T05:25:28.3510169Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T05:25:28.3514518Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-06T05:25:28.3521217Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T05:25:28.3532345Z ##[endgroup]
+2026-12-06T05:25:28.3535716Z ##[group]Disabling automatic garbage collection
+2026-12-06T05:25:28.3538302Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T05:25:28.3568990Z ##[endgroup]
+2026-12-06T05:25:28.3571763Z ##[group]Setting up auth
+2026-12-06T05:25:28.3574424Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T05:25:28.3610556Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T05:25:28.3877545Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T05:25:28.3912163Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T05:25:28.4183005Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T05:25:28.4221676Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T05:25:28.4486316Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T05:25:28.4522917Z ##[endgroup]
+2026-12-06T05:25:28.4524846Z ##[group]Fetching the repository
+2026-12-06T05:25:28.4533204Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T05:25:28.8119805Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T05:25:28.8121537Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T05:25:28.8125728Z ##[endgroup]
+2026-12-06T05:25:28.8126721Z ##[group]Determining the checkout info
+2026-12-06T05:25:28.8128922Z ##[endgroup]
+2026-12-06T05:25:28.8134459Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T05:25:28.8180209Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T05:25:28.8207820Z ##[group]Checking out the ref
+2026-12-06T05:25:28.8213123Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T05:25:28.9663605Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T05:25:28.9664989Z 
+2026-12-06T05:25:28.9665306Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T05:25:28.9665988Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T05:25:28.9666691Z state without impacting any branches by switching back to a branch.
+2026-12-06T05:25:28.9667389Z 
+2026-12-06T05:25:28.9667687Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T05:25:28.9668338Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T05:25:28.9668883Z 
+2026-12-06T05:25:28.9669442Z   git switch -c <new-branch-name>
+2026-12-06T05:25:28.9671483Z 
+2026-12-06T05:25:28.9672067Z Or undo this operation with:
+2026-12-06T05:25:28.9672537Z 
+2026-12-06T05:25:28.9672767Z   git switch -
+2026-12-06T05:25:28.9673053Z 
+2026-12-06T05:25:28.9673485Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T05:25:28.9674059Z 
+2026-12-06T05:25:28.9674992Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T05:25:28.9677151Z ##[endgroup]
+2026-12-06T05:25:28.9718063Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T05:25:28.9744245Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T05:25:28.9754064Z ##[group]Removing auth
+2026-12-06T05:25:28.9758129Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T05:25:28.9789629Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T05:25:29.0065817Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T05:25:29.0091743Z http.https://github.com/.extraheader
+2026-12-06T05:25:29.0099779Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T05:25:29.0132018Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T05:25:29.0399516Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T05:25:29.0430942Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T05:25:29.0697068Z ##[endgroup]
+2026-12-06T05:25:29.0837068Z ##[group]Run set -euo pipefail
+2026-12-06T05:25:29.0837538Z [36;1mset -euo pipefail[0m
+2026-12-06T05:25:29.0838100Z [36;1minstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-06T05:25:29.0838977Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check[0m
+2026-12-06T05:25:29.0839732Z [36;1msh "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-06T05:25:29.0840210Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T05:25:29.0876699Z shell: /usr/bin/bash -e {0}
+2026-12-06T05:25:29.0877040Z ##[endgroup]
+2026-12-06T05:25:29.0982908Z evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-06T05:25:29.1150613Z info: downloading installer
+2026-12-06T05:25:29.3115676Z ##[group]Run python3 -I evidence/research/math-fleet/workers/w842/verification/cubic-star-counting/check.py "$PWD/evidence" "$PWD/formal" "$PWD/result"
+2026-12-06T05:25:29.3116972Z [36;1mpython3 -I evidence/research/math-fleet/workers/w842/verification/cubic-star-counting/check.py "$PWD/evidence" "$PWD/formal" "$PWD/result"[0m
+2026-12-06T05:25:29.3152334Z shell: /usr/bin/bash -e {0}
+2026-12-06T05:25:29.3152650Z ##[endgroup]
+2026-12-06T05:25:29.3716127Z BEGIN COMMAND {"argv": ["elan", "toolchain", "install", "leanprover/lean4:v4.33.1"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "install-toolchain", "started_at": "2026-12-06T05:25:29+00:00"}
+2026-12-06T05:25:41.1637202Z BEGIN RAW install-toolchain stdout
+2026-12-06T05:25:41.1645083Z 
+2026-12-06T05:25:41.1645936Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T05:25:41.1646938Z 
+2026-12-06T05:25:41.1647029Z 
+2026-12-06T05:25:41.1647356Z END RAW install-toolchain stdout
+2026-12-06T05:25:41.1647864Z BEGIN RAW install-toolchain stderr
+2026-12-06T05:25:41.1648660Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-06T05:25:41.1649704Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-06T05:25:41.1650263Z 
+2026-12-06T05:25:41.1650463Z END RAW install-toolchain stderr
+2026-12-06T05:25:41.1653290Z END COMMAND {"argv": ["elan", "toolchain", "install", "leanprover/lean4:v4.33.1"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T05:25:41+00:00", "label": "install-toolchain", "started_at": "2026-12-06T05:25:29+00:00", "stderr_sha256": "6c6fc371ee6865f188558ce4404169ab7c8097ab91217df69656f8a26ebdf538", "stdout_sha256": "1e07de01ef2044e51c598984987250ea5c6115041cac1ae721c6c5b6d34e98f3"}
+2026-12-06T05:25:41.1657228Z BEGIN COMMAND {"argv": ["lean", "--version"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "compiler-version", "started_at": "2026-12-06T05:25:41+00:00"}
+2026-12-06T05:25:41.4287791Z BEGIN RAW compiler-version stdout
+2026-12-06T05:25:41.4288791Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T05:25:41.4289362Z 
+2026-12-06T05:25:41.4289505Z END RAW compiler-version stdout
+2026-12-06T05:25:41.4289859Z BEGIN RAW compiler-version stderr
+2026-12-06T05:25:41.4294082Z 
+2026-12-06T05:25:41.4295013Z END RAW compiler-version stderr
+2026-12-06T05:25:41.4297794Z END COMMAND {"argv": ["lean", "--version"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T05:25:41+00:00", "label": "compiler-version", "started_at": "2026-12-06T05:25:41+00:00", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"}
+2026-12-06T05:25:41.4301530Z BEGIN COMMAND {"argv": ["lake", "exe", "cache", "get"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "mathlib-cache-1", "started_at": "2026-12-06T05:25:41+00:00"}
+2026-12-06T05:27:10.3534026Z END COMMAND {"argv": ["lake", "exe", "cache", "get"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T05:27:10+00:00", "label": "mathlib-cache-1", "started_at": "2026-12-06T05:25:41+00:00", "stderr_sha256": "4a69bbbc8a93947f0469b0bac3e8305da998344aff1d501a416f1d25a5e5daee", "stdout_sha256": "23360fe51dda249f7af8b31531e716ff6abcd02f5716d2e761f571bbc4bc4579"}
+2026-12-06T05:27:10.3665725Z BEGIN COMMAND {"argv": ["lake", "env", "printenv", "LEAN_PATH"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "lean-path", "started_at": "2026-12-06T05:27:10+00:00"}
+2026-12-06T05:27:11.1825846Z BEGIN RAW lean-path stdout
+2026-12-06T05:27:11.1832548Z /home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean
+2026-12-06T05:27:11.1838454Z 
+2026-12-06T05:27:11.1838591Z END RAW lean-path stdout
+2026-12-06T05:27:11.1838858Z BEGIN RAW lean-path stderr
+2026-12-06T05:27:11.1839064Z 
+2026-12-06T05:27:11.1839178Z END RAW lean-path stderr
+2026-12-06T05:27:11.1840674Z END COMMAND {"argv": ["lake", "env", "printenv", "LEAN_PATH"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T05:27:11+00:00", "label": "lean-path", "started_at": "2026-12-06T05:27:10+00:00", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "24005f31b85ec9517d184628b17b52c31e1b14f3deae825f8c9a3e38ff5b01a5"}
+2026-12-06T05:27:11.1843667Z BEGIN COMMAND {"argv": ["lean", "--root=/home/runner/work/math-work/math-work/result/sources", "--json", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-o", "/home/runner/work/math-work/math-work/result/objects/CubicStarCounting.olean", "/home/runner/work/math-work/math-work/result/sources/CubicStarCounting.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "compile", "started_at": "2026-12-06T05:27:11+00:00"}
+2026-12-06T05:27:18.8153632Z BEGIN RAW compile stdout
+2026-12-06T05:27:18.8153940Z 
+2026-12-06T05:27:18.8154092Z END RAW compile stdout
+2026-12-06T05:27:18.8154381Z BEGIN RAW compile stderr
+2026-12-06T05:27:18.8154840Z 
+2026-12-06T05:27:18.8155006Z END RAW compile stderr
+2026-12-06T05:27:18.8159120Z END COMMAND {"argv": ["lean", "--root=/home/runner/work/math-work/math-work/result/sources", "--json", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-o", "/home/runner/work/math-work/math-work/result/objects/CubicStarCounting.olean", "/home/runner/work/math-work/math-work/result/sources/CubicStarCounting.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T05:27:18+00:00", "label": "compile", "started_at": "2026-12-06T05:27:11+00:00", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-06T05:27:18.8167149Z BEGIN COMMAND {"argv": ["lean", "--root=/home/runner/work/math-work/math-work/result/sources", "--json", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "/home/runner/work/math-work/math-work/result/sources/FreshImport.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "fresh-import", "started_at": "2026-12-06T05:27:18+00:00"}
+2026-12-06T05:27:22.6904063Z BEGIN RAW fresh-import stdout
+2026-12-06T05:27:22.6907429Z {"caption":"","data":"W842_CUBIC_STAR_AUDIT_d53b17fb122db83f6cb5f8ac5709623b","endPos":{"column":6,"line":3},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3},"severity":"information"}
+2026-12-06T05:27:22.6914910Z {"caption":"","data":"Erickson.CubicStars.sum_degrees.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V) (es : List (V × V)) :\n  ∑ v ∈ U, Erickson.CubicStars.degree v es = Erickson.CubicStars.ends U es","endPos":{"column":6,"line":4},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":4},"severity":"information"}
+2026-12-06T05:27:22.6920587Z {"caption":"","data":"'Erickson.CubicStars.sum_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":5},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":5},"severity":"information"}
+2026-12-06T05:27:22.6926365Z {"caption":"","data":"Erickson.CubicStars.ends_eq_touching_add_inside.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V)\n  (es : List (V × V)) :\n  Erickson.CubicStars.ends U es = Erickson.CubicStars.touching U es + Erickson.CubicStars.inside U es","endPos":{"column":6,"line":6},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":6},"severity":"information"}
+2026-12-06T05:27:22.6931686Z {"caption":"","data":"'Erickson.CubicStars.ends_eq_touching_add_inside' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":7},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":7},"severity":"information"}
+2026-12-06T05:27:22.6937698Z {"caption":"","data":"Erickson.CubicStars.cubic_star_anchors.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V) (es : List (V × V))\n  (cubic : ∀ v ∈ U, Erickson.CubicStars.degree v es = 3) :\n  Erickson.CubicStars.touching U es + Erickson.CubicStars.inside U es = 3 * U.card","endPos":{"column":6,"line":8},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":8},"severity":"information"}
+2026-12-06T05:27:22.6941009Z {"caption":"","data":"'Erickson.CubicStars.cubic_star_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":9},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":9},"severity":"information"}
+2026-12-06T05:27:22.6944434Z {"caption":"","data":"Erickson.CubicStars.cut_count.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (U : Finset V) (es : List (V × V)) :\n  Erickson.CubicStars.ends Uᶜ es + Erickson.CubicStars.crossing U es + 2 * Erickson.CubicStars.inside U es =\n    2 * es.length","endPos":{"column":6,"line":10},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":10},"severity":"information"}
+2026-12-06T05:27:22.6947629Z {"caption":"","data":"'Erickson.CubicStars.cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":11},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":11},"severity":"information"}
+2026-12-06T05:27:22.6951030Z {"caption":"","data":"Erickson.CubicStars.proper_core_surplus.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (U : Finset V)\n  (es : List (V × V)) (mindeg : ∀ v ∈ Uᶜ, 2 ≤ Erickson.CubicStars.degree v es)\n  (boundary : 0 < Erickson.CubicStars.crossing U es) : Erickson.CubicStars.inside U es + Uᶜ.card < es.length","endPos":{"column":6,"line":12},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":12},"severity":"information"}
+2026-12-06T05:27:22.6954213Z {"caption":"","data":"'Erickson.CubicStars.proper_core_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":13},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":13},"severity":"information"}
+2026-12-06T05:27:22.6957080Z {"caption":"","data":"Erickson.CubicStars.six_palette (g : Erickson.CubicStars.Correction) (U : Finset (Fin 6)) :\n  Erickson.CubicStars.sixCertificate g U","endPos":{"column":6,"line":14},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":14},"severity":"information"}
+2026-12-06T05:27:22.6959551Z {"caption":"","data":"'Erickson.CubicStars.six_palette' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":15},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":15},"severity":"information"}
+2026-12-06T05:27:22.6962562Z {"caption":"","data":"Erickson.CubicStars.six_prevents_offset (g : Erickson.CubicStars.Correction) (U : Finset (Fin 6)) (stars : ℕ) :\n  2 * stars + Erickson.CubicStars.sixDeficit g U ≠ g.offset","endPos":{"column":6,"line":16},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":16},"severity":"information"}
+2026-12-06T05:27:22.6965294Z {"caption":"","data":"'Erickson.CubicStars.six_prevents_offset' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":17},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":17},"severity":"information"}
+2026-12-06T05:27:22.6966534Z 
+2026-12-06T05:27:22.6966633Z END RAW fresh-import stdout
+2026-12-06T05:27:22.6966888Z BEGIN RAW fresh-import stderr
+2026-12-06T05:27:22.6967049Z 
+2026-12-06T05:27:22.6967138Z END RAW fresh-import stderr
+2026-12-06T05:27:22.6969207Z END COMMAND {"argv": ["lean", "--root=/home/runner/work/math-work/math-work/result/sources", "--json", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "/home/runner/work/math-work/math-work/result/sources/FreshImport.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T05:27:22+00:00", "label": "fresh-import", "started_at": "2026-12-06T05:27:18+00:00", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "97a8fe7286116d59cb0d113a30cd5ef9f8c54f77a991f3bc401ebcb65d71c477"}
+2026-12-06T05:27:22.6988832Z NATIVE CUBIC STAR ACCEPTED {"audit_marker": "W842_CUBIC_STAR_AUDIT_d53b17fb122db83f6cb5f8ac5709623b", "checked_source_blob": "3f47dd67575759e1beabef8faa725c0d8a291cd8", "checked_source_sha256": "47e27b4b312f0e8a161e6f0840c9539af320210b625f791f747ab0aefbaa140f", "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "declarations": [{"actual_type": "Erickson.CubicStars.sum_degrees.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V) (es : List (V \u00d7 V)) :\n  \u2211 v \u2208 U, Erickson.CubicStars.degree v es = Erickson.CubicStars.ends U es", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.sum_degrees", "raw_axiom_report": "'Erickson.CubicStars.sum_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.ends_eq_touching_add_inside.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V)\n  (es : List (V \u00d7 V)) :\n  Erickson.CubicStars.ends U es = Erickson.CubicStars.touching U es + Erickson.CubicStars.inside U es", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.ends_eq_touching_add_inside", "raw_axiom_report": "'Erickson.CubicStars.ends_eq_touching_add_inside' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.cubic_star_anchors.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V) (es : List (V \u00d7 V))\n  (cubic : \u2200 v \u2208 U, Erickson.CubicStars.degree v es = 3) :\n  Erickson.CubicStars.touching U es + Erickson.CubicStars.inside U es = 3 * U.card", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.cubic_star_anchors", "raw_axiom_report": "'Erickson.CubicStars.cubic_star_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.cut_count.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (U : Finset V) (es : List (V \u00d7 V)) :\n  Erickson.CubicStars.ends U\u1d9c es + Erickson.CubicStars.crossing U es + 2 * Erickson.CubicStars.inside U es =\n    2 * es.length", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.cut_count", "raw_axiom_report": "'Erickson.CubicStars.cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.proper_core_surplus.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (U : Finset V)\n  (es : List (V \u00d7 V)) (mindeg : \u2200 v \u2208 U\u1d9c, 2 \u2264 Erickson.CubicStars.degree v es)\n  (boundary : 0 < Erickson.CubicStars.crossing U es) : Erickson.CubicStars.inside U es + U\u1d9c.card < es.length", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.proper_core_surplus", "raw_axiom_report": "'Erickson.CubicStars.proper_core_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.six_palette (g : Erickson.CubicStars.Correction) (U : Finset (Fin 6)) :\n  Erickson.CubicStars.sixCertificate g U", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.six_palette", "raw_axiom_report": "'Erickson.CubicStars.six_palette' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.six_prevents_offset (g : Erickson.CubicStars.Correction) (U : Finset (Fin 6)) (stars : \u2115) :\n  2 * stars + Erickson.CubicStars.sixDeficit g U \u2260 g.offset", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.six_prevents_offset", "raw_axiom_report": "'Erickson.CubicStars.six_prevents_offset' depends on axioms: [propext, Classical.choice, Quot.sound]"}], "errors": [], "kind": "native research module", "object_sha256": {"CubicStarCounting.olean": "969acfac45ffecca5caa95e1f6eefa3c52707647a901dbdbeee1c41d4278faba"}, "ok": true, "pins": {"declarations": ["Erickson.CubicStars.sum_degrees", "Erickson.CubicStars.ends_eq_touching_add_inside", "Erickson.CubicStars.cubic_star_anchors", "Erickson.CubicStars.cut_count", "Erickson.CubicStars.proper_core_surplus", "Erickson.CubicStars.six_palette", "Erickson.CubicStars.six_prevents_offset"], "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53", "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6", "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474", "purpose": "Degree sums, surplus loss for connected cores, and exact six-anchor color deficits", "schema_version": 1, "source_blob": "3f47dd67575759e1beabef8faa725c0d8a291cd8", "source_bytes": 5781, "source_commit": "2d7be7d6adfb10cc9010b4c9a88f4137b4a43695", "source_path": "research/math-fleet/workers/w842/paired/affine-grid/lean/CubicStarCounting.lean", "source_sha256": "47e27b4b312f0e8a161e6f0840c9539af320210b625f791f747ab0aefbaa140f", "toolchain": "leanprover/lean4:v4.33.1"}, "run_commit": "0290da1d4edb8276778e94598f4728f940cc0115", "verdict": "accepted"}
+2026-12-06T05:27:22.7024310Z NATIVE CUBIC STAR VERDICT {"audit_marker": "W842_CUBIC_STAR_AUDIT_d53b17fb122db83f6cb5f8ac5709623b", "checked_source_blob": "3f47dd67575759e1beabef8faa725c0d8a291cd8", "checked_source_sha256": "47e27b4b312f0e8a161e6f0840c9539af320210b625f791f747ab0aefbaa140f", "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "declarations": [{"actual_type": "Erickson.CubicStars.sum_degrees.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V) (es : List (V \u00d7 V)) :\n  \u2211 v \u2208 U, Erickson.CubicStars.degree v es = Erickson.CubicStars.ends U es", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.sum_degrees", "raw_axiom_report": "'Erickson.CubicStars.sum_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.ends_eq_touching_add_inside.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V)\n  (es : List (V \u00d7 V)) :\n  Erickson.CubicStars.ends U es = Erickson.CubicStars.touching U es + Erickson.CubicStars.inside U es", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.ends_eq_touching_add_inside", "raw_axiom_report": "'Erickson.CubicStars.ends_eq_touching_add_inside' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.cubic_star_anchors.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V) (es : List (V \u00d7 V))\n  (cubic : \u2200 v \u2208 U, Erickson.CubicStars.degree v es = 3) :\n  Erickson.CubicStars.touching U es + Erickson.CubicStars.inside U es = 3 * U.card", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.cubic_star_anchors", "raw_axiom_report": "'Erickson.CubicStars.cubic_star_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.cut_count.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (U : Finset V) (es : List (V \u00d7 V)) :\n  Erickson.CubicStars.ends U\u1d9c es + Erickson.CubicStars.crossing U es + 2 * Erickson.CubicStars.inside U es =\n    2 * es.length", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.cut_count", "raw_axiom_report": "'Erickson.CubicStars.cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.proper_core_surplus.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (U : Finset V)\n  (es : List (V \u00d7 V)) (mindeg : \u2200 v \u2208 U\u1d9c, 2 \u2264 Erickson.CubicStars.degree v es)\n  (boundary : 0 < Erickson.CubicStars.crossing U es) : Erickson.CubicStars.inside U es + U\u1d9c.card < es.length", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.proper_core_surplus", "raw_axiom_report": "'Erickson.CubicStars.proper_core_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.six_palette (g : Erickson.CubicStars.Correction) (U : Finset (Fin 6)) :\n  Erickson.CubicStars.sixCertificate g U", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.six_palette", "raw_axiom_report": "'Erickson.CubicStars.six_palette' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.CubicStars.six_prevents_offset (g : Erickson.CubicStars.Correction) (U : Finset (Fin 6)) (stars : \u2115) :\n  2 * stars + Erickson.CubicStars.sixDeficit g U \u2260 g.offset", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.CubicStars.six_prevents_offset", "raw_axiom_report": "'Erickson.CubicStars.six_prevents_offset' depends on axioms: [propext, Classical.choice, Quot.sound]"}], "errors": [], "kind": "native research module", "object_sha256": {"CubicStarCounting.olean": "969acfac45ffecca5caa95e1f6eefa3c52707647a901dbdbeee1c41d4278faba"}, "ok": true, "pins": {"declarations": ["Erickson.CubicStars.sum_degrees", "Erickson.CubicStars.ends_eq_touching_add_inside", "Erickson.CubicStars.cubic_star_anchors", "Erickson.CubicStars.cut_count", "Erickson.CubicStars.proper_core_surplus", "Erickson.CubicStars.six_palette", "Erickson.CubicStars.six_prevents_offset"], "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53", "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6", "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474", "purpose": "Degree sums, surplus loss for connected cores, and exact six-anchor color deficits", "schema_version": 1, "source_blob": "3f47dd67575759e1beabef8faa725c0d8a291cd8", "source_bytes": 5781, "source_commit": "2d7be7d6adfb10cc9010b4c9a88f4137b4a43695", "source_path": "research/math-fleet/workers/w842/paired/affine-grid/lean/CubicStarCounting.lean", "source_sha256": "47e27b4b312f0e8a161e6f0840c9539af320210b625f791f747ab0aefbaa140f", "toolchain": "leanprover/lean4:v4.33.1"}, "run_commit": "0290da1d4edb8276778e94598f4728f940cc0115", "verdict": "accepted"}
+2026-12-06T05:27:22.7102308Z ##[group]Run mkdir -p result
+2026-12-06T05:27:22.7102771Z [36;1mmkdir -p result[0m
+2026-12-06T05:27:22.7103588Z [36;1mcp -a evidence/research/math-fleet/workers/w842/verification/cubic-star-counting result/checker-inputs[0m
+2026-12-06T05:27:22.7105030Z [36;1mprintf '%s\n' "0290da1d4edb8276778e94598f4728f940cc0115" > result/checker-source-commit.txt[0m
+2026-12-06T05:27:22.7106434Z [36;1mprintf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > result/run-url.txt[0m
+2026-12-06T05:27:22.7107815Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T05:27:22.7108221Z [36;1mimport hashlib[0m
+2026-12-06T05:27:22.7108669Z [36;1mfrom pathlib import Path[0m
+2026-12-06T05:27:22.7109106Z [36;1mroot = Path("result")[0m
+2026-12-06T05:27:22.7109772Z [36;1mpaths = sorted(p for p in root.rglob("*") if p.is_file() and p != root / "SHA256SUMS")[0m
+2026-12-06T05:27:22.7110707Z [36;1m(root / "SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + str(p.relative_to(root)) + "\n" for p in paths))[0m
+2026-12-06T05:27:22.7111410Z [36;1mPY[0m
+2026-12-06T05:27:22.7151186Z shell: /usr/bin/bash -e {0}
+2026-12-06T05:27:22.7151504Z ##[endgroup]
+2026-12-06T05:27:22.7577508Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T05:27:22.7577933Z with:
+2026-12-06T05:27:22.7578243Z   name: cubic-star-counting-0290da1d4edb8276778e94598f4728f940cc0115-1
+2026-12-06T05:27:22.7578639Z   path: result/
+2026-12-06T05:27:22.7578838Z   retention-days: 30
+2026-12-06T05:27:22.7579059Z   if-no-files-found: error
+2026-12-06T05:27:22.7579288Z   compression-level: 6
+2026-12-06T05:27:22.7579501Z   overwrite: false
+2026-12-06T05:27:22.7579719Z   include-hidden-files: false
+2026-12-06T05:27:22.7579963Z ##[endgroup]
+2026-12-06T05:27:22.9312333Z (node:3728) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T05:27:22.9333423Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T05:27:22.9421493Z With the provided path, there will be 33 files uploaded
+2026-12-06T05:27:22.9427441Z Artifact name is valid!
+2026-12-06T05:27:22.9428063Z Root directory input is valid!
+2026-12-06T05:27:23.3111605Z Beginning upload of artifact content to blob storage
+2026-12-06T05:27:23.4017212Z (node:3728) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T05:27:23.9525983Z Uploaded bytes 219764
+2026-12-06T05:27:24.0320359Z Finished uploading artifact content to blob storage!
+2026-12-06T05:27:24.0321753Z SHA256 digest of uploaded artifact zip is 3648bd944ec2e68b48e88bb4b53523c7e75fcca8884c9173073649d322a255ee
+2026-12-06T05:27:24.0323474Z Finalizing artifact upload
+2026-12-06T05:27:24.3771455Z Artifact cubic-star-counting-0290da1d4edb8276778e94598f4728f940cc0115-1.zip successfully finalized. Artifact ID 15972341543
+2026-12-06T05:27:24.3773677Z Artifact cubic-star-counting-0290da1d4edb8276778e94598f4728f940cc0115-1 has been successfully uploaded! Final size is 219764 bytes. Artifact ID is 15972341543
+2026-12-06T05:27:24.3780005Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47602579169/artifacts/15972341543
+2026-12-06T05:27:24.3981353Z Post job cleanup.
+2026-12-06T05:27:24.4838276Z [command]/usr/bin/git version
+2026-12-06T05:27:24.4877412Z git version 2.56.1
+2026-12-06T05:27:24.4914432Z Temporarily overriding HOME='/home/runner/work/_temp/8fb7ec78-4f7c-4ca6-8277-3fec984e0a3b' before making global git config changes
+2026-12-06T05:27:24.4916032Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T05:27:24.4920810Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T05:27:24.4957849Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T05:27:24.4991332Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T05:27:24.5266085Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T05:27:24.5299186Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T05:27:24.5563715Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T05:27:24.5595262Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T05:27:24.6039828Z Post job cleanup.
+2026-12-06T05:27:24.6931877Z [command]/usr/bin/git version
+2026-12-06T05:27:24.7009665Z git version 2.56.1
+2026-12-06T05:27:24.7052269Z Temporarily overriding HOME='/home/runner/work/_temp/7b030bb2-00f7-470a-a394-9b0782543b8e' before making global git config changes
+2026-12-06T05:27:24.7053812Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T05:27:24.7058167Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T05:27:24.7101890Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T05:27:24.7139294Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T05:27:24.7440494Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T05:27:24.7479624Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T05:27:24.7789364Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T05:27:24.7826291Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T05:27:24.8258019Z Cleaning up orphan processes
+2026-12-06T05:27:24.8741773Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

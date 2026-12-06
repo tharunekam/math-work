@@ -1,0 +1,108 @@
+{
+  "audit_marker": "W842_CUBIC_STAR_AUDIT_d53b17fb122db83f6cb5f8ac5709623b",
+  "checked_source_blob": "3f47dd67575759e1beabef8faa725c0d8a291cd8",
+  "checked_source_sha256": "47e27b4b312f0e8a161e6f0840c9539af320210b625f791f747ab0aefbaa140f",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "declarations": [
+    {
+      "actual_type": "Erickson.CubicStars.sum_degrees.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V) (es : List (V × V)) :\n  ∑ v ∈ U, Erickson.CubicStars.degree v es = Erickson.CubicStars.ends U es",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "Erickson.CubicStars.sum_degrees",
+      "raw_axiom_report": "'Erickson.CubicStars.sum_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "Erickson.CubicStars.ends_eq_touching_add_inside.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V)\n  (es : List (V × V)) :\n  Erickson.CubicStars.ends U es = Erickson.CubicStars.touching U es + Erickson.CubicStars.inside U es",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "Erickson.CubicStars.ends_eq_touching_add_inside",
+      "raw_axiom_report": "'Erickson.CubicStars.ends_eq_touching_add_inside' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "Erickson.CubicStars.cubic_star_anchors.{u_1} {V : Type u_1} [DecidableEq V] (U : Finset V) (es : List (V × V))\n  (cubic : ∀ v ∈ U, Erickson.CubicStars.degree v es = 3) :\n  Erickson.CubicStars.touching U es + Erickson.CubicStars.inside U es = 3 * U.card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "Erickson.CubicStars.cubic_star_anchors",
+      "raw_axiom_report": "'Erickson.CubicStars.cubic_star_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "Erickson.CubicStars.cut_count.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (U : Finset V) (es : List (V × V)) :\n  Erickson.CubicStars.ends Uᶜ es + Erickson.CubicStars.crossing U es + 2 * Erickson.CubicStars.inside U es =\n    2 * es.length",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "Erickson.CubicStars.cut_count",
+      "raw_axiom_report": "'Erickson.CubicStars.cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "Erickson.CubicStars.proper_core_surplus.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (U : Finset V)\n  (es : List (V × V)) (mindeg : ∀ v ∈ Uᶜ, 2 ≤ Erickson.CubicStars.degree v es)\n  (boundary : 0 < Erickson.CubicStars.crossing U es) : Erickson.CubicStars.inside U es + Uᶜ.card < es.length",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "Erickson.CubicStars.proper_core_surplus",
+      "raw_axiom_report": "'Erickson.CubicStars.proper_core_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "Erickson.CubicStars.six_palette (g : Erickson.CubicStars.Correction) (U : Finset (Fin 6)) :\n  Erickson.CubicStars.sixCertificate g U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "Erickson.CubicStars.six_palette",
+      "raw_axiom_report": "'Erickson.CubicStars.six_palette' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "Erickson.CubicStars.six_prevents_offset (g : Erickson.CubicStars.Correction) (U : Finset (Fin 6)) (stars : ℕ) :\n  2 * stars + Erickson.CubicStars.sixDeficit g U ≠ g.offset",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "Erickson.CubicStars.six_prevents_offset",
+      "raw_axiom_report": "'Erickson.CubicStars.six_prevents_offset' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "errors": [],
+  "kind": "native research module",
+  "object_sha256": {
+    "CubicStarCounting.olean": "969acfac45ffecca5caa95e1f6eefa3c52707647a901dbdbeee1c41d4278faba"
+  },
+  "ok": true,
+  "pins": {
+    "declarations": [
+      "Erickson.CubicStars.sum_degrees",
+      "Erickson.CubicStars.ends_eq_touching_add_inside",
+      "Erickson.CubicStars.cubic_star_anchors",
+      "Erickson.CubicStars.cut_count",
+      "Erickson.CubicStars.proper_core_surplus",
+      "Erickson.CubicStars.six_palette",
+      "Erickson.CubicStars.six_prevents_offset"
+    ],
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "purpose": "Degree sums, surplus loss for connected cores, and exact six-anchor color deficits",
+    "schema_version": 1,
+    "source_blob": "3f47dd67575759e1beabef8faa725c0d8a291cd8",
+    "source_bytes": 5781,
+    "source_commit": "2d7be7d6adfb10cc9010b4c9a88f4137b4a43695",
+    "source_path": "research/math-fleet/workers/w842/paired/affine-grid/lean/CubicStarCounting.lean",
+    "source_sha256": "47e27b4b312f0e8a161e6f0840c9539af320210b625f791f747ab0aefbaa140f",
+    "toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "run_commit": "0290da1d4edb8276778e94598f4728f940cc0115",
+  "verdict": "accepted"
+}
