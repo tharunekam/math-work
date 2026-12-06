@@ -11,7 +11,7 @@ function freshOrSplit(input,span=7,maxSteps=210,bound=21,deletionLimit=5,marksOn
   const ht=input.slice(),steps=[];
   const size=bits=>{let s=0;for(let m=bits;m;m&=m-1)s++;return s;};
   for(let round=0;round<=maxSteps;round++) {
-    if(round) {
+    if(round && !marksOnly) {
       const terminal=findDeletion(ht,deletionLimit);
       if(terminal)return {...terminal,steps};
     }
@@ -53,7 +53,7 @@ function freshOrSplit(input,span=7,maxSteps=210,bound=21,deletionLimit=5,marksOn
 }
 
 function freshSplit(host,span,depth,width,bound,deletionLimit,marksOnly) {
-  const cut=findDeletion(host,deletionLimit);
+  const cut=marksOnly?null:findDeletion(host,deletionLimit);
   if(cut)return {...cut,steps:[]};
   const proof=freshOrSplit(host,span,210,bound,deletionLimit,marksOnly);
   if(!proof||proof.kind!=="undecided")return proof;
