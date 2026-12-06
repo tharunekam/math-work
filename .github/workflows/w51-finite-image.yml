@@ -48,27 +48,28 @@ jobs:
           $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           & "$native/lean.exe" --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Verify that all replayed numerical tables match the committed records
+      - name: Reproduce the reset, optimality and whole-row cover computations
         shell: bash
         run: |
           set -euo pipefail
           base="$FOLDER/../research/forced-half"
           node "$base/audit_compact_cascade.mjs" > spatial-results/compact.json
-          node "$base/audit_controlled_pairs.mjs" > spatial-results/pairs.json
-          node "$base/audit_reachable_alternating.mjs" > spatial-results/alternating.json
-          python -c 'import json,os; from pathlib import Path; base=Path(os.environ["FOLDER"]).parent/"research/forced-half"; assert all(json.load(open("spatial-results/"+a+".json"))==json.load(open(base/b)) for a,b in [("compact","compact-cascade.json"),("pairs","controlled-pairs.json"),("alternating","reachable-alternating.json")])'
-      - name: Compile the physical four-tick-per-layer closure and boundary driver comparison
+          node "$base/audit_five_reset.mjs" > spatial-results/five.json
+          node "$base/audit_five_minimum.mjs" > spatial-results/minimum.json
+          node "$base/audit_reachable_grid.mjs" > spatial-results/grid.json
+          python -c 'import json,os; from pathlib import Path; base=Path(os.environ["FOLDER"]).parent/"research/forced-half"; assert all(json.load(open("spatial-results/"+a+".json"))==json.load(open(base/b)) for a,b in [("compact","compact-cascade.json"),("five","five-reset.json"),("minimum","five-minimum.json"),("grid","reachable-grid.json")])'
+      - name: Compile all five inverse-layer semantics and the ordinary kernel lower certificate
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
-          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/compact W51WallCompactPhysical W51WallR2Ambiguity
-      - name: Compile the adjacent-pair cover and cubic growth theorem
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/five W51WallFiveMinimum W51WallFivePhysical
+      - name: Compile the closed 115-state catalogue with exact mass inequalities
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
-          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/control W51WallControlledPairs
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/grid W51WallGridCertificate
       - name: Preserve original sources, kernel output and axiom audits
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
