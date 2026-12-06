@@ -1,0 +1,21 @@
+# Natural scales, entries and first differences for every n ≥ 1000
+
+Use \(D_{ij}=|i-j|\), its doubly stochastic scaling \(S=UDU\), and the certified array in profile.json. In every dimension \(n\ge1000\), simultaneously,
+\[
+ 1.075< n u_i<2.56,\quad n\max S_{ij}<1.78,\quad
+ n^2\max_i|u_{i+1}-u_i|<4.14,\quad
+ \min_{a,b}\sum_j\min(S_{aj},S_{bj})>.38 .
+\]
+
+Let \(g\) interpolate the array linearly between its \(M=4096\) cell midpoints and extend it by a constant across each outer half cell. Denote the earlier step interpolant by \(g_s\). The integer ledger gives \(\max|g'|<4\), \(\mathrm{TV}(g')<18\) including the end slope changes, and \(\max|g-g_s|<.00048\) (the maximum jump between consecutive array entries is .000957). Also \(1.08<g<2.55,\ \mathrm{TV}(g)\le2(2.55-1.08)\). Put \(I(x)=\int_0^1 |x-y|g(y)\,dy\). At the fine midpoints, replacing the step profile in the integral costs at most \(.00048/2\), since \(\int |x-y|\le1/2\); the value outside the integral agrees. From the earlier exact midpoint residual,
+\(|g(x)I(x)-1|<10^{-5}+2.55(.00048)/2=.000622\) there. Between consecutive fine midpoints, \(gI\) deviates from its linear interpolant by at most \((2\cdot4\cdot2.55+2(2.55)^2)/(8M^2)\) because \(I''=2g\). In the two outer half cells \(g=1.082353\) and the additional change costs at most \(1.083(2.55)/(2M)\). Thus the uniform continuous residual is below .000960.
+
+For fixed \(x\), \(f_x(y)=|x-y|g(y)\) is continuous with derivative of total variation at most \(2(2.55)+2\mathrm{TV}(g)+\mathrm{TV}(g')<29\), by the distributional product rule (the kink contributes \(2g(x)\)). Composite midpoint quadrature has error at most \(\mathrm{TV}(f'_x)/(8n^2)\). Indeed an affine function is exact, and for a single unit derivative jump the error is of one sign and at most \(1/(8n^2)\), by integrating the truncated affine function on its containing cell. Integrate this bound against the total variation of the second derivative measure. Therefore \(h_i=g((i+1/2)/n)/n\) gives row residual \(|(HDH){\bf1}-{\bf1}|_\infty<.000960+2.55(29)/(8n^2)<.001\).
+
+For \(x,z\in[0,1]\), integrate \(F(y)=g(y)\min(g(x)|x-y|,g(z)|z-y|)\). The earlier 128-cell lower bound for the integral formed with the step function is at least \(.39204/(1-128/32768)\), by removing its finite-count factor. Replacing the step by the linear profile costs at most the factor \(.9995^2\), by the relative pointwise bound. The new \(F\) is Lipschitz with constant at most \(4(2.55)+2.55^2\), including across a change of which cone is smaller. Therefore its midpoint average has error at most \([4(2.55)+2.55^2]/(4n)\). For \(n\ge1000\), the overlap of \(HDH\) is larger than .3889. The row-target continuation from proof.md, now inside log barrier .006, has normalized overlap at least \(.3889 e^{-.012}/1.001>.38\). The maximum log row-target derivative is less than .00101. The inverse norm is at most \(1/2+2/.38<5.77\), so the scale drift is below .00583. This closes the barrier and yields the two scale bounds stated above.
+
+For each coarse cell \(a\), the entrywise maximum of the step profile on the cell plus .00048 bounds \(g\); denote it by \(v_a\). For cells \(a,b\), the scaled entry obeys \(nS_{ij}\le e^{.012}v_av_b(|a-b|+1)/128\). The largest uninflated bound is below 1.751415. The conclusion follows.
+
+For \(x=(i+1)/n\le1/2\), the exact difference of the reciprocal scales has magnitude \(\sum_{k=i+1}^{n-i-2} u_k\), by cancelling reflected sites on the two sides; reflection gives the other cases. Both scale factors \(n u_i,nu_{i+1}\) are bounded by \(e^{.006}(v_a+.002)\) for the coarse cell of \(x\), using \(|g'|\le4\). The remaining original fine grid midpoints sit in the cells tiling \([x,1-x]\). The unscaled midpoint average of \(g\) on those sites differs from its integral on \([x,1-x]\) by at most .001 by Lipschitz quadrature. Its integral is at most the integral of the step profile on \([a/128,1-a/128]\) plus .00048. This also covers the central interface by the zero difference there. Multiplying the three factors gives \(n^2|\Delta u_i|\) at most \(e^{.018}\) times the maximum recorded by small-grid.js, which is less than 4.055111. It follows that the first-difference bound is below 4.14.
+
+Run `node verify.js profile.json` and `node small-grid.js profile.json` for the integer replays.
