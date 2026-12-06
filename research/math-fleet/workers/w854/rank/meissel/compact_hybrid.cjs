@@ -9,12 +9,10 @@ function packHybrid(source, wide) {
     let result=strip(contents);
     const unscoped="set_option maxRecDepth 100000\nset_option maxHeartbeats 6000000";
     if(result.includes(unscoped)) {
-      const namespaces=[...result.matchAll(/^namespace (W854\.Indexed(?:Table|Group\d+))$/gm)];
-      if(namespaces.length!==1 || result.split(unscoped).length!==2) throw Error("Unexpected limit scope");
-      const close="end "+namespaces[0][1];
-      if(!result.endsWith(close))throw Error("Unexpected indexed group terminator");
-      result=result.slice(0,-close.length)+"end\n\n"+close;
-      result=result.replace(unscoped, "set_option maxRecDepth 100000 in\nset_option maxHeartbeats 6000000 in\nsection");
+      if(result.split(unscoped).length!==2)throw Error("Unexpected repeated limit header");
+      result=result.replace(unscoped,"");
+      const limits="set_option maxRecDepth 100000 in\nset_option maxHeartbeats 6000000 in\n";
+      result=result.replace(/^(?=(?:private theorem (?:e\d+|chunk\d+)|theorem (?:eprefix\d+|checked)) :)/gm,limits);
     }
     sections.push({name,contents:result});
   }
@@ -53,13 +51,23 @@ end W854.IndexedPairs`);
       const literals=[...orig.matchAll(new RegExp("^private theorem v"+x+"_(\\d+) : currentSum table "+x+" "+y+" "+z+" b(\\d+) = (\\d+) := by decide \\+kernel$","gm"))];
       if(literals.length!==Number(prefix.slice(7)))throw Error("Missing block");
       next+=`namespace Anchor${x}\nprivate abbrev value := currentSum table ${x} ${y} ${z}\n`;
-      let proof="";
-      for(const [,idx,block,n] of literals) {
-        if(idx!==block)throw Error("Block index mismatch");
-        next+=`private theorem c${idx} : value b${idx} = ${n} := by decide +kernel\n`;
-        proof=proof?`combine (${proof}) c${idx}`:"c"+idx;
+      let proof="", introduce="";
+      for(let i=0;i<literals.length;i+=8) {
+        const group=literals.slice(i,i+8);
+        const obligations=[],names=[];
+        for(const [,idx,block,n] of group) {
+          if(idx!==block)throw Error("Block index mismatch");
+          obligations.push(`value b${idx} = ${n}`);
+          names.push("c"+idx);
+          proof=proof?`combine (${proof}) c${idx}`:"c"+idx;
+        }
+        const chunk="chunk"+(i/8);
+        const goals=names.map(()=>"?_").join(", ");
+        const verify=group.length===1?"by decide +kernel":`by\n  refine ⟨${goals}⟩ <;> decide +kernel`;
+        next+=`private theorem ${chunk} : ${obligations.join(" ∧ ")} := ${verify}\n`;
+        introduce+=group.length===1?`  have ${names[0]} := ${chunk}\n`:`  rcases ${chunk} with ⟨${names.join(", ")}⟩\n`;
       }
-      next+=`\ntheorem checked : semiprimePart table test ${x} ${y} 0 (${z}+1) = ${total} :=\n  to_semiprime table test ${x} ${y} ${z} ${length} ${total} (by decide) ${prefix}\n    (${proof})\nend Anchor${x}\n\n`;
+      next+=`\ntheorem checked : semiprimePart table test ${x} ${y} 0 (${z}+1) = ${total} := by\n${introduce}  exact to_semiprime table test ${x} ${y} ${z} ${length} ${total} (by decide) ${prefix}\n    (${proof})\nend Anchor${x}\n\n`;
       next+=`theorem v${x} : semiprimePart table test ${x} ${y} 0 (${z}+1) = ${total} := Anchor${x}.checked\n\n`;
     }
     add("IndexedGroup"+i,next+"end "+namespace);

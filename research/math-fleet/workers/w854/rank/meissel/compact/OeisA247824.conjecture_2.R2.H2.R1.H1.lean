@@ -2924,153 +2924,241 @@ open CompactRank10425Wheel W854.IndexedPairs
 
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 6000000 in
-section
+
 
 private def rankedFrom : ℕ → List ℕ → List (ℕ × ℕ)
   | _, [] => []
   | index, p :: rest => (p,index) :: rankedFrom (index+1) rest
 
 def b0 : List (ℕ × ℕ) := rankedFrom 0 [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293,307,311,313,317,331,337,347,349,353,359,367,373,379,383,389,397,401,409,419,421,431,433,439,443,449,457,461,463,467,479,487,491,499,503,509,521,523,541,547,557,563,569,571,577,587,593,599,601,607,613,617,619,631,641,643,647,653,659,661,673,677,683,691,701,709,719,727,733,739,743,751,757,761,769,773,787,797,809,811,821,823,827,829,839,853,857,859,863,877,881,883,887,907,911,919,929,937,941,947,953,967,971,977,983,991,997,1009,1013,1019,1021]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e0 : encode table test (List.range' 0 1024) = b0 := by decide +kernel
 def prefix1 := b0
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix1 : encode table test (List.range' 0 1024) = prefix1 :=
   e0
 
 def b1 : List (ℕ × ℕ) := rankedFrom 172 [1031,1033,1039,1049,1051,1061,1063,1069,1087,1091,1093,1097,1103,1109,1117,1123,1129,1151,1153,1163,1171,1181,1187,1193,1201,1213,1217,1223,1229,1231,1237,1249,1259,1277,1279,1283,1289,1291,1297,1301,1303,1307,1319,1321,1327,1361,1367,1373,1381,1399,1409,1423,1427,1429,1433,1439,1447,1451,1453,1459,1471,1481,1483,1487,1489,1493,1499,1511,1523,1531,1543,1549,1553,1559,1567,1571,1579,1583,1597,1601,1607,1609,1613,1619,1621,1627,1637,1657,1663,1667,1669,1693,1697,1699,1709,1721,1723,1733,1741,1747,1753,1759,1777,1783,1787,1789,1801,1811,1823,1831,1847,1861,1867,1871,1873,1877,1879,1889,1901,1907,1913,1931,1933,1949,1951,1973,1979,1987,1993,1997,1999,2003,2011,2017,2027,2029,2039]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e1 : encode table test (List.range' 1024 1024) = b1 := by decide +kernel
 def prefix2 := prefix1 ++ b1
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix2 : encode table test (List.range' 0 2048) = prefix2 :=
   encode_interval_join table test 0 1024 1024 _ _ eprefix1 e1
 
 def b2 : List (ℕ × ℕ) := rankedFrom 309 [2053,2063,2069,2081,2083,2087,2089,2099,2111,2113,2129,2131,2137,2141,2143,2153,2161,2179,2203,2207,2213,2221,2237,2239,2243,2251,2267,2269,2273,2281,2287,2293,2297,2309,2311,2333,2339,2341,2347,2351,2357,2371,2377,2381,2383,2389,2393,2399,2411,2417,2423,2437,2441,2447,2459,2467,2473,2477,2503,2521,2531,2539,2543,2549,2551,2557,2579,2591,2593,2609,2617,2621,2633,2647,2657,2659,2663,2671,2677,2683,2687,2689,2693,2699,2707,2711,2713,2719,2729,2731,2741,2749,2753,2767,2777,2789,2791,2797,2801,2803,2819,2833,2837,2843,2851,2857,2861,2879,2887,2897,2903,2909,2917,2927,2939,2953,2957,2963,2969,2971,2999,3001,3011,3019,3023,3037,3041,3049,3061,3067]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e2 : encode table test (List.range' 2048 1024) = b2 := by decide +kernel
 def prefix3 := prefix2 ++ b2
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix3 : encode table test (List.range' 0 3072) = prefix3 :=
   encode_interval_join table test 0 2048 1024 _ _ eprefix2 e2
 
 def b3 : List (ℕ × ℕ) := rankedFrom 439 [3079,3083,3089,3109,3119,3121,3137,3163,3167,3169,3181,3187,3191,3203,3209,3217,3221,3229,3251,3253,3257,3259,3271,3299,3301,3307,3313,3319,3323,3329,3331,3343,3347,3359,3361,3371,3373,3389,3391,3407,3413,3433,3449,3457,3461,3463,3467,3469,3491,3499,3511,3517,3527,3529,3533,3539,3541,3547,3557,3559,3571,3581,3583,3593,3607,3613,3617,3623,3631,3637,3643,3659,3671,3673,3677,3691,3697,3701,3709,3719,3727,3733,3739,3761,3767,3769,3779,3793,3797,3803,3821,3823,3833,3847,3851,3853,3863,3877,3881,3889,3907,3911,3917,3919,3923,3929,3931,3943,3947,3967,3989,4001,4003,4007,4013,4019,4021,4027,4049,4051,4057,4073,4079,4091,4093]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e3 : encode table test (List.range' 3072 1024) = b3 := by decide +kernel
 def prefix4 := prefix3 ++ b3
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix4 : encode table test (List.range' 0 4096) = prefix4 :=
   encode_interval_join table test 0 3072 1024 _ _ eprefix3 e3
 
 def b4 : List (ℕ × ℕ) := rankedFrom 564 [4099,4111,4127,4129,4133,4139,4153,4157,4159,4177,4201,4211,4217,4219,4229,4231,4241,4243,4253,4259,4261,4271,4273,4283,4289,4297,4327,4337,4339,4349,4357,4363,4373,4391,4397,4409,4421,4423,4441,4447,4451,4457,4463,4481,4483,4493,4507,4513,4517,4519,4523,4547,4549,4561,4567,4583,4591,4597,4603,4621,4637,4639,4643,4649,4651,4657,4663,4673,4679,4691,4703,4721,4723,4729,4733,4751,4759,4783,4787,4789,4793,4799,4801,4813,4817,4831,4861,4871,4877,4889,4903,4909,4919,4931,4933,4937,4943,4951,4957,4967,4969,4973,4987,4993,4999,5003,5009,5011,5021,5023,5039,5051,5059,5077,5081,5087,5099,5101,5107,5113,5119]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e4 : encode table test (List.range' 4096 1024) = b4 := by decide +kernel
 def prefix5 := prefix4 ++ b4
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix5 : encode table test (List.range' 0 5120) = prefix5 :=
   encode_interval_join table test 0 4096 1024 _ _ eprefix4 e4
 
 def b5 : List (ℕ × ℕ) := rankedFrom 685 [5147,5153,5167,5171,5179,5189,5197,5209,5227,5231,5233,5237,5261,5273,5279,5281,5297,5303,5309,5323,5333,5347,5351,5381,5387,5393,5399,5407,5413,5417,5419,5431,5437,5441,5443,5449,5471,5477,5479,5483,5501,5503,5507,5519,5521,5527,5531,5557,5563,5569,5573,5581,5591,5623,5639,5641,5647,5651,5653,5657,5659,5669,5683,5689,5693,5701,5711,5717,5737,5741,5743,5749,5779,5783,5791,5801,5807,5813,5821,5827,5839,5843,5849,5851,5857,5861,5867,5869,5879,5881,5897,5903,5923,5927,5939,5953,5981,5987,6007,6011,6029,6037,6043,6047,6053,6067,6073,6079,6089,6091,6101,6113,6121,6131,6133,6143]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e5 : encode table test (List.range' 5120 1024) = b5 := by decide +kernel
 def prefix6 := prefix5 ++ b5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix6 : encode table test (List.range' 0 6144) = prefix6 :=
   encode_interval_join table test 0 5120 1024 _ _ eprefix5 e5
 
 def b6 : List (ℕ × ℕ) := rankedFrom 801 [6151,6163,6173,6197,6199,6203,6211,6217,6221,6229,6247,6257,6263,6269,6271,6277,6287,6299,6301,6311,6317,6323,6329,6337,6343,6353,6359,6361,6367,6373,6379,6389,6397,6421,6427,6449,6451,6469,6473,6481,6491,6521,6529,6547,6551,6553,6563,6569,6571,6577,6581,6599,6607,6619,6637,6653,6659,6661,6673,6679,6689,6691,6701,6703,6709,6719,6733,6737,6761,6763,6779,6781,6791,6793,6803,6823,6827,6829,6833,6841,6857,6863,6869,6871,6883,6899,6907,6911,6917,6947,6949,6959,6961,6967,6971,6977,6983,6991,6997,7001,7013,7019,7027,7039,7043,7057,7069,7079,7103,7109,7121,7127,7129,7151,7159]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e6 : encode table test (List.range' 6144 1024) = b6 := by decide +kernel
 def prefix7 := prefix6 ++ b6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix7 : encode table test (List.range' 0 7168) = prefix7 :=
   encode_interval_join table test 0 6144 1024 _ _ eprefix6 e6
 
 def b7 : List (ℕ × ℕ) := rankedFrom 916 [7177,7187,7193,7207,7211,7213,7219,7229,7237,7243,7247,7253,7283,7297,7307,7309,7321,7331,7333,7349,7351,7369,7393,7411,7417,7433,7451,7457,7459,7477,7481,7487,7489,7499,7507,7517,7523,7529,7537,7541,7547,7549,7559,7561,7573,7577,7583,7589,7591,7603,7607,7621,7639,7643,7649,7669,7673,7681,7687,7691,7699,7703,7717,7723,7727,7741,7753,7757,7759,7789,7793,7817,7823,7829,7841,7853,7867,7873,7877,7879,7883,7901,7907,7919,7927,7933,7937,7949,7951,7963,7993,8009,8011,8017,8039,8053,8059,8069,8081,8087,8089,8093,8101,8111,8117,8123,8147,8161,8167,8171,8179,8191]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e7 : encode table test (List.range' 7168 1024) = b7 := by decide +kernel
 def prefix8 := prefix7 ++ b7
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix8 : encode table test (List.range' 0 8192) = prefix8 :=
   encode_interval_join table test 0 7168 1024 _ _ eprefix7 e7
 
 def b8 : List (ℕ × ℕ) := rankedFrom 1028 [8209,8219,8221,8231,8233,8237,8243,8263,8269,8273,8287,8291,8293,8297,8311,8317,8329,8353,8363,8369,8377,8387,8389,8419,8423,8429,8431,8443,8447,8461,8467,8501,8513,8521,8527,8537,8539,8543,8563,8573,8581,8597,8599,8609,8623,8627,8629,8641,8647,8663,8669,8677,8681,8689,8693,8699,8707,8713,8719,8731,8737,8741,8747,8753,8761,8779,8783,8803,8807,8819,8821,8831,8837,8839,8849,8861,8863,8867,8887,8893,8923,8929,8933,8941,8951,8963,8969,8971,8999,9001,9007,9011,9013,9029,9041,9043,9049,9059,9067,9091,9103,9109,9127,9133,9137,9151,9157,9161,9173,9181,9187,9199,9203,9209]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e8 : encode table test (List.range' 8192 1024) = b8 := by decide +kernel
 def prefix9 := prefix8 ++ b8
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix9 : encode table test (List.range' 0 9216) = prefix9 :=
   encode_interval_join table test 0 8192 1024 _ _ eprefix8 e8
 
 def b9 : List (ℕ × ℕ) := rankedFrom 1142 [9221,9227,9239,9241,9257,9277,9281,9283,9293,9311,9319,9323,9337,9341,9343,9349,9371,9377,9391,9397,9403,9413,9419,9421,9431,9433,9437,9439,9461,9463,9467,9473,9479,9491,9497,9511,9521,9533,9539,9547,9551,9587,9601,9613,9619,9623,9629,9631,9643,9649,9661,9677,9679,9689,9697,9719,9721,9733,9739,9743,9749,9767,9769,9781,9787,9791,9803,9811,9817,9829,9833,9839,9851,9857,9859,9871,9883,9887,9901,9907,9923,9929,9931,9941,9949,9967,9973,10007,10009,10037,10039,10061,10067,10069,10079,10091,10093,10099,10103,10111,10133,10139,10141,10151,10159,10163,10169,10177,10181,10193,10211,10223]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e9 : encode table test (List.range' 9216 1024) = b9 := by decide +kernel
 def prefix10 := prefix9 ++ b9
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix10 : encode table test (List.range' 0 10240) = prefix10 :=
   encode_interval_join table test 0 9216 1024 _ _ eprefix9 e9
 
 def b10 : List (ℕ × ℕ) := rankedFrom 1254 [10243,10247,10253,10259,10267,10271,10273,10289,10301,10303,10313,10321,10331,10333,10337,10343,10357,10369,10391,10399,10427,10429,10433,10453,10457,10459,10463,10477,10487,10499,10501,10513,10529,10531,10559,10567,10589,10597,10601,10607,10613,10627,10631,10639,10651,10657,10663,10667,10687,10691,10709,10711,10723,10729,10733,10739,10753,10771,10781,10789,10799,10831,10837,10847,10853,10859,10861,10867,10883,10889,10891,10903,10909,10937,10939,10949,10957,10973,10979,10987,10993,11003,11027,11047,11057,11059,11069,11071,11083,11087,11093,11113,11117,11119,11131,11149,11159,11161,11171,11173,11177,11197,11213,11239,11243,11251,11257,11261]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e10 : encode table test (List.range' 10240 1024) = b10 := by decide +kernel
 def prefix11 := prefix10 ++ b10
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix11 : encode table test (List.range' 0 11264) = prefix11 :=
   encode_interval_join table test 0 10240 1024 _ _ eprefix10 e10
 
 def b11 : List (ℕ × ℕ) := rankedFrom 1362 [11273,11279,11287,11299,11311,11317,11321,11329,11351,11353,11369,11383,11393,11399,11411,11423,11437,11443,11447,11467,11471,11483,11489,11491,11497,11503,11519,11527,11549,11551,11579,11587,11593,11597,11617,11621,11633,11657,11677,11681,11689,11699,11701,11717,11719,11731,11743,11777,11779,11783,11789,11801,11807,11813,11821,11827,11831,11833,11839,11863,11867,11887,11897,11903,11909,11923,11927,11933,11939,11941,11953,11959,11969,11971,11981,11987,12007,12011,12037,12041,12043,12049,12071,12073,12097,12101,12107,12109,12113,12119,12143,12149,12157,12161,12163,12197,12203,12211,12227,12239,12241,12251,12253,12263,12269,12277,12281]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e11 : encode table test (List.range' 11264 1024) = b11 := by decide +kernel
 def prefix12 := prefix11 ++ b11
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix12 : encode table test (List.range' 0 12288) = prefix12 :=
   encode_interval_join table test 0 11264 1024 _ _ eprefix11 e11
 
 def b12 : List (ℕ × ℕ) := rankedFrom 1469 [12289,12301,12323,12329,12343,12347,12373,12377,12379,12391,12401,12409,12413,12421,12433,12437,12451,12457,12473,12479,12487,12491,12497,12503,12511,12517,12527,12539,12541,12547,12553,12569,12577,12583,12589,12601,12611,12613,12619,12637,12641,12647,12653,12659,12671,12689,12697,12703,12713,12721,12739,12743,12757,12763,12781,12791,12799,12809,12821,12823,12829,12841,12853,12889,12893,12899,12907,12911,12917,12919,12923,12941,12953,12959,12967,12973,12979,12983,13001,13003,13007,13009,13033,13037,13043,13049,13063,13093,13099,13103,13109,13121,13127,13147,13151,13159,13163,13171,13177,13183,13187,13217,13219,13229,13241,13249,13259,13267,13291,13297,13309]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e12 : encode table test (List.range' 12288 1024) = b12 := by decide +kernel
 def prefix13 := prefix12 ++ b12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix13 : encode table test (List.range' 0 13312) = prefix13 :=
   encode_interval_join table test 0 12288 1024 _ _ eprefix12 e12
 
 def b13 : List (ℕ × ℕ) := rankedFrom 1580 [13313,13327,13331,13337,13339,13367,13381,13397,13399,13411,13417,13421,13441,13451,13457,13463,13469,13477,13487,13499,13513,13523,13537,13553,13567,13577,13591,13597,13613,13619,13627,13633,13649,13669,13679,13681,13687,13691,13693,13697,13709,13711,13721,13723,13729,13751,13757,13759,13763,13781,13789,13799,13807,13829,13831,13841,13859,13873,13877,13879,13883,13901,13903,13907,13913,13921,13931,13933,13963,13967,13997,13999,14009,14011,14029,14033,14051,14057,14071,14081,14083,14087,14107,14143,14149,14153,14159,14173,14177,14197,14207,14221,14243,14249,14251,14281,14293,14303,14321,14323,14327]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e13 : encode table test (List.range' 13312 1024) = b13 := by decide +kernel
 def prefix14 := prefix13 ++ b13
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix14 : encode table test (List.range' 0 14336) = prefix14 :=
   encode_interval_join table test 0 13312 1024 _ _ eprefix13 e13
 
 def b14 : List (ℕ × ℕ) := rankedFrom 1681 [14341,14347,14369,14387,14389,14401,14407,14411,14419,14423,14431,14437,14447,14449,14461,14479,14489,14503,14519,14533,14537,14543,14549,14551,14557,14561,14563,14591,14593,14621,14627,14629,14633,14639,14653,14657,14669,14683,14699,14713,14717,14723,14731,14737,14741,14747,14753,14759,14767,14771,14779,14783,14797,14813,14821,14827,14831,14843,14851,14867,14869,14879,14887,14891,14897,14923,14929,14939,14947,14951,14957,14969,14983,15013,15017,15031,15053,15061,15073,15077,15083,15091,15101,15107,15121,15131,15137,15139,15149,15161,15173,15187,15193,15199,15217,15227,15233,15241,15259,15263,15269,15271,15277,15287,15289,15299,15307,15313,15319,15329,15331,15349,15359]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e14 : encode table test (List.range' 14336 1024) = b14 := by decide +kernel
 def prefix15 := prefix14 ++ b14
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix15 : encode table test (List.range' 0 15360) = prefix15 :=
   encode_interval_join table test 0 14336 1024 _ _ eprefix14 e14
 
 def b15 : List (ℕ × ℕ) := rankedFrom 1794 [15361,15373,15377,15383,15391,15401,15413,15427,15439,15443,15451,15461,15467,15473,15493,15497,15511,15527,15541,15551,15559,15569,15581,15583,15601,15607,15619,15629,15641,15643,15647,15649,15661,15667,15671,15679,15683,15727,15731,15733,15737,15739,15749,15761,15767,15773,15787,15791,15797,15803,15809,15817,15823,15859,15877,15881,15887,15889,15901,15907,15913,15919,15923,15937,15959,15971,15973,15991,16001,16007,16033,16057,16061,16063,16067,16069,16073,16087,16091,16097,16103,16111,16127,16139,16141,16183,16187,16189,16193,16217,16223,16229,16231,16249,16253,16267,16273,16301,16319,16333,16339,16349,16361,16363,16369,16381]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e15 : encode table test (List.range' 15360 1024) = b15 := by decide +kernel
 def prefix16 := prefix15 ++ b15
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix16 : encode table test (List.range' 0 16384) = prefix16 :=
   encode_interval_join table test 0 15360 1024 _ _ eprefix15 e15
 
 def b16 : List (ℕ × ℕ) := rankedFrom 1900 [16411,16417,16421,16427,16433,16447,16451,16453,16477,16481,16487,16493,16519,16529,16547,16553,16561,16567,16573,16603,16607,16619,16631,16633,16649,16651,16657,16661,16673,16691,16693,16699,16703,16729,16741,16747,16759,16763,16787,16811,16823,16829,16831,16843,16871,16879,16883,16889,16901,16903,16921,16927,16931,16937,16943,16963,16979,16981,16987,16993,17011,17021,17027,17029,17033,17041,17047,17053,17077,17093,17099,17107,17117,17123,17137,17159,17167,17183,17189,17191,17203,17207,17209,17231,17239,17257,17291,17293,17299,17317,17321,17327,17333,17341,17351,17359,17377,17383,17387,17389,17393,17401]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e16 : encode table test (List.range' 16384 1024) = b16 := by decide +kernel
 def prefix17 := prefix16 ++ b16
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix17 : encode table test (List.range' 0 17408) = prefix17 :=
   encode_interval_join table test 0 16384 1024 _ _ eprefix16 e16
 
 def b17 : List (ℕ × ℕ) := rankedFrom 2002 [17417,17419,17431,17443,17449,17467,17471,17477,17483,17489,17491,17497,17509,17519,17539,17551,17569,17573,17579,17581,17597,17599,17609,17623,17627,17657,17659,17669,17681,17683,17707,17713,17729,17737,17747,17749,17761,17783,17789,17791,17807,17827,17837,17839,17851,17863,17881,17891,17903,17909,17911,17921,17923,17929,17939,17957,17959,17971,17977,17981,17987,17989,18013,18041,18043,18047,18049,18059,18061,18077,18089,18097,18119,18121,18127,18131,18133,18143,18149,18169,18181,18191,18199,18211,18217,18223,18229,18233,18251,18253,18257,18269,18287,18289,18301,18307,18311,18313,18329,18341,18353,18367,18371,18379,18397,18401,18413,18427]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e17 : encode table test (List.range' 17408 1024) = b17 := by decide +kernel
 def prefix18 := prefix17 ++ b17
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix18 : encode table test (List.range' 0 18432) = prefix18 :=
   encode_interval_join table test 0 17408 1024 _ _ eprefix17 e17
 
 def b18 : List (ℕ × ℕ) := rankedFrom 2110 [18433,18439,18443,18451,18457,18461,18481,18493,18503,18517,18521,18523,18539,18541,18553,18583,18587,18593,18617,18637,18661,18671,18679,18691,18701,18713,18719,18731,18743,18749,18757,18773,18787,18793,18797,18803,18839,18859,18869,18899,18911,18913,18917,18919,18947,18959,18973,18979,19001,19009,19013,19031,19037,19051,19069,19073,19079,19081,19087,19121,19139,19141,19157,19163,19181,19183,19207,19211,19213,19219,19231,19237,19249,19259,19267,19273,19289,19301,19309,19319,19333,19373,19379,19381,19387,19391,19403,19417,19421,19423,19427,19429,19433,19441,19447]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e18 : encode table test (List.range' 18432 1024) = b18 := by decide +kernel
 def prefix19 := prefix18 ++ b18
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix19 : encode table test (List.range' 0 19456) = prefix19 :=
   encode_interval_join table test 0 18432 1024 _ _ eprefix18 e18
 
 def b19 : List (ℕ × ℕ) := rankedFrom 2205 [19457,19463,19469,19471,19477,19483,19489,19501,19507,19531,19541,19543,19553,19559,19571,19577,19583,19597,19603,19609,19661,19681,19687,19697,19699,19709,19717,19727,19739,19751,19753,19759,19763,19777,19793,19801,19813,19819,19841,19843,19853,19861,19867,19889,19891,19913,19919,19927,19937,19949,19961,19963,19973,19979,19991,19993,19997,20011,20021,20023,20029,20047,20051,20063,20071,20089,20101,20107,20113,20117,20123,20129,20143,20147,20149,20161,20173,20177,20183,20201,20219,20231,20233,20249,20261,20269,20287,20297,20323,20327,20333,20341,20347,20353,20357,20359,20369,20389,20393,20399,20407,20411,20431,20441,20443,20477,20479]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e19 : encode table test (List.range' 19456 1024) = b19 := by decide +kernel
 def prefix20 := prefix19 ++ b19
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix20 : encode table test (List.range' 0 20480) = prefix20 :=
   encode_interval_join table test 0 19456 1024 _ _ eprefix19 e19
 
 def b20 : List (ℕ × ℕ) := rankedFrom 2312 [20483,20507,20509,20521,20533,20543,20549,20551,20563,20593,20599,20611,20627,20639,20641,20663,20681,20693,20707,20717,20719,20731,20743,20747,20749,20753,20759,20771,20773,20789,20807,20809,20849,20857,20873,20879,20887,20897,20899,20903,20921,20929,20939,20947,20959,20963,20981,20983,21001,21011,21013,21017,21019,21023,21031,21059,21061,21067,21089,21101,21107,21121,21139,21143,21149,21157,21163,21169,21179,21187,21191,21193,21211,21221,21227,21247,21269,21277,21283,21313,21317,21319,21323,21341,21347,21377,21379,21383,21391,21397,21401,21407,21419,21433,21467,21481,21487,21491,21493,21499,21503]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e20 : encode table test (List.range' 20480 1024) = b20 := by decide +kernel
 def prefix21 := prefix20 ++ b20
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix21 : encode table test (List.range' 0 21504) = prefix21 :=
   encode_interval_join table test 0 20480 1024 _ _ eprefix20 e20
 
 def b21 : List (ℕ × ℕ) := rankedFrom 2413 [21517,21521,21523,21529,21557,21559,21563,21569,21577,21587,21589,21599,21601,21611,21613,21617,21647,21649,21661,21673,21683,21701,21713,21727,21737,21739,21751,21757,21767,21773,21787,21799,21803,21817,21821,21839,21841,21851,21859,21863,21871,21881,21893,21911,21929,21937,21943,21961,21977,21991,21997,22003,22013,22027,22031,22037,22039,22051,22063,22067,22073,22079,22091,22093,22109,22111,22123,22129,22133,22147,22153,22157,22159,22171,22189,22193,22229,22247,22259,22271,22273,22277,22279,22283,22291,22303,22307,22343,22349,22367,22369,22381,22391,22397,22409,22433,22441,22447,22453,22469,22481,22483,22501,22511]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e21 : encode table test (List.range' 21504 1024) = b21 := by decide +kernel
 def prefix22 := prefix21 ++ b21
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix22 : encode table test (List.range' 0 22528) = prefix22 :=
   encode_interval_join table test 0 21504 1024 _ _ eprefix21 e21
 
 def b22 : List (ℕ × ℕ) := rankedFrom 2517 [22531,22541,22543,22549,22567,22571,22573,22613,22619,22621,22637,22639,22643,22651,22669,22679,22691,22697,22699,22709,22717,22721,22727,22739,22741,22751,22769,22777,22783,22787,22807,22811,22817,22853,22859,22861,22871,22877,22901,22907,22921,22937,22943,22961,22963,22973,22993,23003,23011,23017,23021,23027,23029,23039,23041,23053,23057,23059,23063,23071,23081,23087,23099,23117,23131,23143,23159,23167,23173,23189,23197,23201,23203,23209,23227,23251,23269,23279,23291,23293,23297,23311,23321,23327,23333,23339,23357,23369,23371,23399,23417,23431,23447,23459,23473,23497,23509,23531,23537,23539,23549]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 private theorem e22 : encode table test (List.range' 22528 1024) = b22 := by decide +kernel
 def prefix23 := prefix22 ++ b22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
 theorem eprefix23 : encode table test (List.range' 0 23552) = prefix23 :=
   encode_interval_join table test 0 22528 1024 _ _ eprefix22 e22
-
-end
 
 end W854.IndexedTable
 
@@ -3096,21 +3184,20 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 6000000 in
-section
+
 
 namespace Anchor33629361
 private abbrev value := currentSum table 33629361 322 5799
-private theorem c0 : value b0 = 586816 := by decide +kernel
-private theorem c1 : value b1 = 316664 := by decide +kernel
-private theorem c2 : value b2 = 157001 := by decide +kernel
-private theorem c3 : value b3 = 82976 := by decide +kernel
-private theorem c4 : value b4 = 37224 := by decide +kernel
-private theorem c5 : value b5 = 6024 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 586816 ∧ value b1 = 316664 ∧ value b2 = 157001 ∧ value b3 = 82976 ∧ value b4 = 37224 ∧ value b5 = 6024 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 33629361 322 0 (5799+1) = 1186705 :=
-  to_semiprime table test 33629361 322 5799 6144 1186705 (by decide) eprefix6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 33629361 322 0 (5799+1) = 1186705 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5⟩
+  exact to_semiprime table test 33629361 322 5799 6144 1186705 (by decide) eprefix6
     (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5)
 end Anchor33629361
 
@@ -3118,15 +3205,16 @@ theorem v33629361 : semiprimePart table test 33629361 322 0 (5799+1) = 1186705 :
 
 namespace Anchor36764144
 private abbrev value := currentSum table 36764144 332 6063
-private theorem c0 : value b0 = 626394 := by decide +kernel
-private theorem c1 : value b1 = 345645 := by decide +kernel
-private theorem c2 : value b2 = 173936 := by decide +kernel
-private theorem c3 : value b3 = 94882 := by decide +kernel
-private theorem c4 : value b4 = 46233 := by decide +kernel
-private theorem c5 : value b5 = 11936 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 626394 ∧ value b1 = 345645 ∧ value b2 = 173936 ∧ value b3 = 94882 ∧ value b4 = 46233 ∧ value b5 = 11936 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 36764144 332 0 (6063+1) = 1299026 :=
-  to_semiprime table test 36764144 332 6063 6144 1299026 (by decide) eprefix6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 36764144 332 0 (6063+1) = 1299026 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5⟩
+  exact to_semiprime table test 36764144 332 6063 6144 1299026 (by decide) eprefix6
     (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5)
 end Anchor36764144
 
@@ -3134,16 +3222,16 @@ theorem v36764144 : semiprimePart table test 36764144 332 0 (6063+1) = 1299026 :
 
 namespace Anchor39826983
 private abbrev value := currentSum table 39826983 341 6310
-private theorem c0 : value b0 = 662914 := by decide +kernel
-private theorem c1 : value b1 = 373576 := by decide +kernel
-private theorem c2 : value b2 = 190260 := by decide +kernel
-private theorem c3 : value b3 = 106281 := by decide +kernel
-private theorem c4 : value b4 = 55175 := by decide +kernel
-private theorem c5 : value b5 = 18892 := by decide +kernel
-private theorem c6 : value b6 = 400 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 662914 ∧ value b1 = 373576 ∧ value b2 = 190260 ∧ value b3 = 106281 ∧ value b4 = 55175 ∧ value b5 = 18892 ∧ value b6 = 400 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 39826983 341 0 (6310+1) = 1407498 :=
-  to_semiprime table test 39826983 341 6310 7168 1407498 (by decide) eprefix7
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 39826983 341 0 (6310+1) = 1407498 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6⟩
+  exact to_semiprime table test 39826983 341 6310 7168 1407498 (by decide) eprefix7
     (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6)
 end Anchor39826983
 
@@ -3151,16 +3239,16 @@ theorem v39826983 : semiprimePart table test 39826983 341 0 (6310+1) = 1407498 :
 
 namespace Anchor51187403
 private abbrev value := currentSum table 51187403 371 7154
-private theorem c0 : value b0 = 768071 := by decide +kernel
-private theorem c1 : value b1 = 475712 := by decide +kernel
-private theorem c2 : value b2 = 249796 := by decide +kernel
-private theorem c3 : value b3 = 148228 := by decide +kernel
-private theorem c4 : value b4 = 87516 := by decide +kernel
-private theorem c5 : value b5 = 44717 := by decide +kernel
-private theorem c6 : value b6 = 13541 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 768071 ∧ value b1 = 475712 ∧ value b2 = 249796 ∧ value b3 = 148228 ∧ value b4 = 87516 ∧ value b5 = 44717 ∧ value b6 = 13541 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 51187403 371 0 (7154+1) = 1787581 :=
-  to_semiprime table test 51187403 371 7154 7168 1787581 (by decide) eprefix7
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 51187403 371 0 (7154+1) = 1787581 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6⟩
+  exact to_semiprime table test 51187403 371 7154 7168 1787581 (by decide) eprefix7
     (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6)
 end Anchor51187403
 
@@ -3168,19 +3256,21 @@ theorem v51187403 : semiprimePart table test 51187403 371 0 (7154+1) = 1787581 :
 
 namespace Anchor102819660
 private abbrev value := currentSum table 102819660 468 10140
-private theorem c0 : value b0 = 1068412 := by decide +kernel
-private theorem c1 : value b1 = 918715 := by decide +kernel
-private theorem c2 : value b2 = 507422 := by decide +kernel
-private theorem c3 : value b3 = 328883 := by decide +kernel
-private theorem c4 : value b4 = 226978 := by decide +kernel
-private theorem c5 : value b5 = 156009 := by decide +kernel
-private theorem c6 : value b6 = 109074 := by decide +kernel
-private theorem c7 : value b7 = 69238 := by decide +kernel
-private theorem c8 : value b8 = 38094 := by decide +kernel
-private theorem c9 : value b9 = 10757 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1068412 ∧ value b1 = 918715 ∧ value b2 = 507422 ∧ value b3 = 328883 ∧ value b4 = 226978 ∧ value b5 = 156009 ∧ value b6 = 109074 ∧ value b7 = 69238 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 38094 ∧ value b9 = 10757 := by
+  refine ⟨?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 102819660 468 0 (10140+1) = 3433582 :=
-  to_semiprime table test 102819660 468 10140 10240 3433582 (by decide) eprefix10
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 102819660 468 0 (10140+1) = 3433582 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9⟩
+  exact to_semiprime table test 102819660 468 10140 10240 3433582 (by decide) eprefix10
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9)
 end Anchor102819660
 
@@ -3188,20 +3278,21 @@ theorem v102819660 : semiprimePart table test 102819660 468 0 (10140+1) = 343358
 
 namespace Anchor109391712
 private abbrev value := currentSum table 109391712 478 10459
-private theorem c0 : value b0 = 1130790 := by decide +kernel
-private theorem c1 : value b1 = 973419 := by decide +kernel
-private theorem c2 : value b2 = 538995 := by decide +kernel
-private theorem c3 : value b3 = 351251 := by decide +kernel
-private theorem c4 : value b4 = 244203 := by decide +kernel
-private theorem c5 : value b5 = 169575 := by decide +kernel
-private theorem c6 : value b6 = 120897 := by decide +kernel
-private theorem c7 : value b7 = 79059 := by decide +kernel
-private theorem c8 : value b8 = 47431 := by decide +kernel
-private theorem c9 : value b9 = 18433 := by decide +kernel
-private theorem c10 : value b10 = 643 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1130790 ∧ value b1 = 973419 ∧ value b2 = 538995 ∧ value b3 = 351251 ∧ value b4 = 244203 ∧ value b5 = 169575 ∧ value b6 = 120897 ∧ value b7 = 79059 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 47431 ∧ value b9 = 18433 ∧ value b10 = 643 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 109391712 478 0 (10459+1) = 3674696 :=
-  to_semiprime table test 109391712 478 10459 11264 3674696 (by decide) eprefix11
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 109391712 478 0 (10459+1) = 3674696 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10⟩
+  exact to_semiprime table test 109391712 478 10459 11264 3674696 (by decide) eprefix11
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10)
 end Anchor109391712
 
@@ -3209,20 +3300,21 @@ theorem v109391712 : semiprimePart table test 109391712 478 0 (10459+1) = 367469
 
 namespace Anchor115796436
 private abbrev value := currentSum table 115796436 487 10760
-private theorem c0 : value b0 = 1149200 := by decide +kernel
-private theorem c1 : value b1 = 1026470 := by decide +kernel
-private theorem c2 : value b2 = 569768 := by decide +kernel
-private theorem c3 : value b3 = 372837 := by decide +kernel
-private theorem c4 : value b4 = 260823 := by decide +kernel
-private theorem c5 : value b5 = 182771 := by decide +kernel
-private theorem c6 : value b6 = 132174 := by decide +kernel
-private theorem c7 : value b7 = 88902 := by decide +kernel
-private theorem c8 : value b8 = 56462 := by decide +kernel
-private theorem c9 : value b9 = 26072 := by decide +kernel
-private theorem c10 : value b10 = 3229 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1149200 ∧ value b1 = 1026470 ∧ value b2 = 569768 ∧ value b3 = 372837 ∧ value b4 = 260823 ∧ value b5 = 182771 ∧ value b6 = 132174 ∧ value b7 = 88902 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 56462 ∧ value b9 = 26072 ∧ value b10 = 3229 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 115796436 487 0 (10760+1) = 3868708 :=
-  to_semiprime table test 115796436 487 10760 11264 3868708 (by decide) eprefix11
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 115796436 487 0 (10760+1) = 3868708 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10⟩
+  exact to_semiprime table test 115796436 487 10760 11264 3868708 (by decide) eprefix11
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10)
 end Anchor115796436
 
@@ -3230,26 +3322,25 @@ theorem v115796436 : semiprimePart table test 115796436 487 0 (10760+1) = 386870
 
 namespace Anchor118537034
 private abbrev value := currentSum table 118537034 491 10887
-private theorem c0 : value b0 = 1152807 := by decide +kernel
-private theorem c1 : value b1 = 1048976 := by decide +kernel
-private theorem c2 : value b2 = 582923 := by decide +kernel
-private theorem c3 : value b3 = 382050 := by decide +kernel
-private theorem c4 : value b4 = 267841 := by decide +kernel
-private theorem c5 : value b5 = 188535 := by decide +kernel
-private theorem c6 : value b6 = 136861 := by decide +kernel
-private theorem c7 : value b7 = 93183 := by decide +kernel
-private theorem c8 : value b8 = 60093 := by decide +kernel
-private theorem c9 : value b9 = 29503 := by decide +kernel
-private theorem c10 : value b10 = 4909 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1152807 ∧ value b1 = 1048976 ∧ value b2 = 582923 ∧ value b3 = 382050 ∧ value b4 = 267841 ∧ value b5 = 188535 ∧ value b6 = 136861 ∧ value b7 = 93183 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 60093 ∧ value b9 = 29503 ∧ value b10 = 4909 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 118537034 491 0 (10887+1) = 3947681 :=
-  to_semiprime table test 118537034 491 10887 11264 3947681 (by decide) eprefix11
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 118537034 491 0 (10887+1) = 3947681 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10⟩
+  exact to_semiprime table test 118537034 491 10887 11264 3947681 (by decide) eprefix11
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10)
 end Anchor118537034
 
 theorem v118537034 : semiprimePart table test 118537034 491 0 (10887+1) = 3947681 := Anchor118537034.checked
-
-end
 
 end W854.IndexedGroup0
 
@@ -3263,26 +3354,25 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 6000000 in
-section
+
 
 namespace Anchor122010216
 private abbrev value := currentSum table 122010216 495 11045
-private theorem c0 : value b0 = 1183770 := by decide +kernel
-private theorem c1 : value b1 = 1077505 := by decide +kernel
-private theorem c2 : value b2 = 599607 := by decide +kernel
-private theorem c3 : value b3 = 393665 := by decide +kernel
-private theorem c4 : value b4 = 276823 := by decide +kernel
-private theorem c5 : value b5 = 195806 := by decide +kernel
-private theorem c6 : value b6 = 142890 := by decide +kernel
-private theorem c7 : value b7 = 98485 := by decide +kernel
-private theorem c8 : value b8 = 64770 := by decide +kernel
-private theorem c9 : value b9 = 33909 := by decide +kernel
-private theorem c10 : value b10 = 7439 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1183770 ∧ value b1 = 1077505 ∧ value b2 = 599607 ∧ value b3 = 393665 ∧ value b4 = 276823 ∧ value b5 = 195806 ∧ value b6 = 142890 ∧ value b7 = 98485 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 64770 ∧ value b9 = 33909 ∧ value b10 = 7439 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 122010216 495 0 (11045+1) = 4074669 :=
-  to_semiprime table test 122010216 495 11045 11264 4074669 (by decide) eprefix11
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 122010216 495 0 (11045+1) = 4074669 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10⟩
+  exact to_semiprime table test 122010216 495 11045 11264 4074669 (by decide) eprefix11
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10)
 end Anchor122010216
 
@@ -3290,21 +3380,21 @@ theorem v122010216 : semiprimePart table test 122010216 495 0 (11045+1) = 407466
 
 namespace Anchor128023152
 private abbrev value := currentSum table 128023152 503 11314
-private theorem c0 : value b0 = 1192406 := by decide +kernel
-private theorem c1 : value b1 = 1126653 := by decide +kernel
-private theorem c2 : value b2 = 628269 := by decide +kernel
-private theorem c3 : value b3 = 413778 := by decide +kernel
-private theorem c4 : value b4 = 291956 := by decide +kernel
-private theorem c5 : value b5 = 208350 := by decide +kernel
-private theorem c6 : value b6 = 153397 := by decide +kernel
-private theorem c7 : value b7 = 107472 := by decide +kernel
-private theorem c8 : value b8 = 72941 := by decide +kernel
-private theorem c9 : value b9 = 41397 := by decide +kernel
-private theorem c10 : value b10 = 13200 := by decide +kernel
-private theorem c11 : value b11 = 30 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1192406 ∧ value b1 = 1126653 ∧ value b2 = 628269 ∧ value b3 = 413778 ∧ value b4 = 291956 ∧ value b5 = 208350 ∧ value b6 = 153397 ∧ value b7 = 107472 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 72941 ∧ value b9 = 41397 ∧ value b10 = 13200 ∧ value b11 = 30 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 128023152 503 0 (11314+1) = 4249849 :=
-  to_semiprime table test 128023152 503 11314 12288 4249849 (by decide) eprefix12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 128023152 503 0 (11314+1) = 4249849 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11⟩
+  exact to_semiprime table test 128023152 503 11314 12288 4249849 (by decide) eprefix12
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11)
 end Anchor128023152
 
@@ -3312,21 +3402,21 @@ theorem v128023152 : semiprimePart table test 128023152 503 0 (11314+1) = 424984
 
 namespace Anchor132752131
 private abbrev value := currentSum table 132752131 510 11521
-private theorem c0 : value b0 = 1209923 := by decide +kernel
-private theorem c1 : value b1 = 1165287 := by decide +kernel
-private theorem c2 : value b2 = 650625 := by decide +kernel
-private theorem c3 : value b3 = 429684 := by decide +kernel
-private theorem c4 : value b4 = 303982 := by decide +kernel
-private theorem c5 : value b5 = 218097 := by decide +kernel
-private theorem c6 : value b6 = 161446 := by decide +kernel
-private theorem c7 : value b7 = 114464 := by decide +kernel
-private theorem c8 : value b8 = 79545 := by decide +kernel
-private theorem c9 : value b9 = 47041 := by decide +kernel
-private theorem c10 : value b10 = 18379 := by decide +kernel
-private theorem c11 : value b11 = 657 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1209923 ∧ value b1 = 1165287 ∧ value b2 = 650625 ∧ value b3 = 429684 ∧ value b4 = 303982 ∧ value b5 = 218097 ∧ value b6 = 161446 ∧ value b7 = 114464 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 79545 ∧ value b9 = 47041 ∧ value b10 = 18379 ∧ value b11 = 657 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 132752131 510 0 (11521+1) = 4399130 :=
-  to_semiprime table test 132752131 510 11521 12288 4399130 (by decide) eprefix12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 132752131 510 0 (11521+1) = 4399130 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11⟩
+  exact to_semiprime table test 132752131 510 11521 12288 4399130 (by decide) eprefix12
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11)
 end Anchor132752131
 
@@ -3334,21 +3424,21 @@ theorem v132752131 : semiprimePart table test 132752131 510 0 (11521+1) = 439913
 
 namespace Anchor139423848
 private abbrev value := currentSum table 139423848 518 11807
-private theorem c0 : value b0 = 1265586 := by decide +kernel
-private theorem c1 : value b1 = 1219590 := by decide +kernel
-private theorem c2 : value b2 = 682089 := by decide +kernel
-private theorem c3 : value b3 = 451809 := by decide +kernel
-private theorem c4 : value b4 = 320952 := by decide +kernel
-private theorem c5 : value b5 = 231637 := by decide +kernel
-private theorem c6 : value b6 = 173218 := by decide +kernel
-private theorem c7 : value b7 = 124268 := by decide +kernel
-private theorem c8 : value b8 = 88724 := by decide +kernel
-private theorem c9 : value b9 = 54893 := by decide +kernel
-private theorem c10 : value b10 = 25715 := by decide +kernel
-private theorem c11 : value b11 = 3105 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1265586 ∧ value b1 = 1219590 ∧ value b2 = 682089 ∧ value b3 = 451809 ∧ value b4 = 320952 ∧ value b5 = 231637 ∧ value b6 = 173218 ∧ value b7 = 124268 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 88724 ∧ value b9 = 54893 ∧ value b10 = 25715 ∧ value b11 = 3105 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 139423848 518 0 (11807+1) = 4641586 :=
-  to_semiprime table test 139423848 518 11807 12288 4641586 (by decide) eprefix12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 139423848 518 0 (11807+1) = 4641586 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11⟩
+  exact to_semiprime table test 139423848 518 11807 12288 4641586 (by decide) eprefix12
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11)
 end Anchor139423848
 
@@ -3356,21 +3446,21 @@ theorem v139423848 : semiprimePart table test 139423848 518 0 (11807+1) = 464158
 
 namespace Anchor144796056
 private abbrev value := currentSum table 144796056 525 12033
-private theorem c0 : value b0 = 1261886 := by decide +kernel
-private theorem c1 : value b1 = 1263288 := by decide +kernel
-private theorem c2 : value b2 = 707339 := by decide +kernel
-private theorem c3 : value b3 = 469422 := by decide +kernel
-private theorem c4 : value b4 = 334649 := by decide +kernel
-private theorem c5 : value b5 = 242406 := by decide +kernel
-private theorem c6 : value b6 = 182665 := by decide +kernel
-private theorem c7 : value b7 = 132044 := by decide +kernel
-private theorem c8 : value b8 = 95890 := by decide +kernel
-private theorem c9 : value b9 = 61365 := by decide +kernel
-private theorem c10 : value b10 = 31436 := by decide +kernel
-private theorem c11 : value b11 = 6536 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1261886 ∧ value b1 = 1263288 ∧ value b2 = 707339 ∧ value b3 = 469422 ∧ value b4 = 334649 ∧ value b5 = 242406 ∧ value b6 = 182665 ∧ value b7 = 132044 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 95890 ∧ value b9 = 61365 ∧ value b10 = 31436 ∧ value b11 = 6536 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 144796056 525 0 (12033+1) = 4788926 :=
-  to_semiprime table test 144796056 525 12033 12288 4788926 (by decide) eprefix12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 144796056 525 0 (12033+1) = 4788926 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11⟩
+  exact to_semiprime table test 144796056 525 12033 12288 4788926 (by decide) eprefix12
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11)
 end Anchor144796056
 
@@ -3378,21 +3468,21 @@ theorem v144796056 : semiprimePart table test 144796056 525 0 (12033+1) = 478892
 
 namespace Anchor149950950
 private abbrev value := currentSum table 149950950 531 12245
-private theorem c0 : value b0 = 1303019 := by decide +kernel
-private theorem c1 : value b1 = 1304993 := by decide +kernel
-private theorem c2 : value b2 = 731479 := by decide +kernel
-private theorem c3 : value b3 = 486275 := by decide +kernel
-private theorem c4 : value b4 = 347693 := by decide +kernel
-private theorem c5 : value b5 = 252673 := by decide +kernel
-private theorem c6 : value b6 = 191743 := by decide +kernel
-private theorem c7 : value b7 = 139580 := by decide +kernel
-private theorem c8 : value b8 = 102661 := by decide +kernel
-private theorem c9 : value b9 = 67830 := by decide +kernel
-private theorem c10 : value b10 = 36642 := by decide +kernel
-private theorem c11 : value b11 = 10943 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1303019 ∧ value b1 = 1304993 ∧ value b2 = 731479 ∧ value b3 = 486275 ∧ value b4 = 347693 ∧ value b5 = 252673 ∧ value b6 = 191743 ∧ value b7 = 139580 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 102661 ∧ value b9 = 67830 ∧ value b10 = 36642 ∧ value b11 = 10943 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 149950950 531 0 (12245+1) = 4975531 :=
-  to_semiprime table test 149950950 531 12245 12288 4975531 (by decide) eprefix12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 149950950 531 0 (12245+1) = 4975531 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11⟩
+  exact to_semiprime table test 149950950 531 12245 12288 4975531 (by decide) eprefix12
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11)
 end Anchor149950950
 
@@ -3400,22 +3490,21 @@ theorem v149950950 : semiprimePart table test 149950950 531 0 (12245+1) = 497553
 
 namespace Anchor154883688
 private abbrev value := currentSum table 154883688 537 12445
-private theorem c0 : value b0 = 1342332 := by decide +kernel
-private theorem c1 : value b1 = 1344774 := by decide +kernel
-private theorem c2 : value b2 = 754610 := by decide +kernel
-private theorem c3 : value b3 = 502386 := by decide +kernel
-private theorem c4 : value b4 = 360146 := by decide +kernel
-private theorem c5 : value b5 = 262571 := by decide +kernel
-private theorem c6 : value b6 = 200347 := by decide +kernel
-private theorem c7 : value b7 = 146708 := by decide +kernel
-private theorem c8 : value b8 = 109282 := by decide +kernel
-private theorem c9 : value b9 = 73781 := by decide +kernel
-private theorem c10 : value b10 = 41774 := by decide +kernel
-private theorem c11 : value b11 = 15725 := by decide +kernel
-private theorem c12 : value b12 = 284 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1342332 ∧ value b1 = 1344774 ∧ value b2 = 754610 ∧ value b3 = 502386 ∧ value b4 = 360146 ∧ value b5 = 262571 ∧ value b6 = 200347 ∧ value b7 = 146708 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 109282 ∧ value b9 = 73781 ∧ value b10 = 41774 ∧ value b11 = 15725 ∧ value b12 = 284 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 154883688 537 0 (12445+1) = 5154720 :=
-  to_semiprime table test 154883688 537 12445 13312 5154720 (by decide) eprefix13
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 154883688 537 0 (12445+1) = 5154720 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12⟩
+  exact to_semiprime table test 154883688 537 12445 13312 5154720 (by decide) eprefix13
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12)
 end Anchor154883688
 
@@ -3423,28 +3512,25 @@ theorem v154883688 : semiprimePart table test 154883688 537 0 (12445+1) = 515472
 
 namespace Anchor159591588
 private abbrev value := currentSum table 159591588 542 12632
-private theorem c0 : value b0 = 1354144 := by decide +kernel
-private theorem c1 : value b1 = 1382728 := by decide +kernel
-private theorem c2 : value b2 = 776567 := by decide +kernel
-private theorem c3 : value b3 = 517728 := by decide +kernel
-private theorem c4 : value b4 = 372037 := by decide +kernel
-private theorem c5 : value b5 = 271962 := by decide +kernel
-private theorem c6 : value b6 = 208372 := by decide +kernel
-private theorem c7 : value b7 = 153752 := by decide +kernel
-private theorem c8 : value b8 = 115429 := by decide +kernel
-private theorem c9 : value b9 = 79297 := by decide +kernel
-private theorem c10 : value b10 = 46676 := by decide +kernel
-private theorem c11 : value b11 = 20227 := by decide +kernel
-private theorem c12 : value b12 = 1478 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1354144 ∧ value b1 = 1382728 ∧ value b2 = 776567 ∧ value b3 = 517728 ∧ value b4 = 372037 ∧ value b5 = 271962 ∧ value b6 = 208372 ∧ value b7 = 153752 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 115429 ∧ value b9 = 79297 ∧ value b10 = 46676 ∧ value b11 = 20227 ∧ value b12 = 1478 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 159591588 542 0 (12632+1) = 5300397 :=
-  to_semiprime table test 159591588 542 12632 13312 5300397 (by decide) eprefix13
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 159591588 542 0 (12632+1) = 5300397 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12⟩
+  exact to_semiprime table test 159591588 542 12632 13312 5300397 (by decide) eprefix13
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12)
 end Anchor159591588
 
 theorem v159591588 : semiprimePart table test 159591588 542 0 (12632+1) = 5300397 := Anchor159591588.checked
-
-end
 
 end W854.IndexedGroup1
 
@@ -3458,28 +3544,25 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 6000000 in
-section
+
 
 namespace Anchor168357858
 private abbrev value := currentSum table 168357858 552 12975
-private theorem c0 : value b0 = 1395513 := by decide +kernel
-private theorem c1 : value b1 = 1452929 := by decide +kernel
-private theorem c2 : value b2 = 817265 := by decide +kernel
-private theorem c3 : value b3 = 546277 := by decide +kernel
-private theorem c4 : value b4 = 394085 := by decide +kernel
-private theorem c5 : value b5 = 289281 := by decide +kernel
-private theorem c6 : value b6 = 223297 := by decide +kernel
-private theorem c7 : value b7 = 166771 := by decide +kernel
-private theorem c8 : value b8 = 126880 := by decide +kernel
-private theorem c9 : value b9 = 89448 := by decide +kernel
-private theorem c10 : value b10 = 56215 := by decide +kernel
-private theorem c11 : value b11 = 28270 := by decide +kernel
-private theorem c12 : value b12 = 5719 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1395513 ∧ value b1 = 1452929 ∧ value b2 = 817265 ∧ value b3 = 546277 ∧ value b4 = 394085 ∧ value b5 = 289281 ∧ value b6 = 223297 ∧ value b7 = 166771 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 126880 ∧ value b9 = 89448 ∧ value b10 = 56215 ∧ value b11 = 28270 ∧ value b12 = 5719 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 168357858 552 0 (12975+1) = 5591950 :=
-  to_semiprime table test 168357858 552 12975 13312 5591950 (by decide) eprefix13
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 168357858 552 0 (12975+1) = 5591950 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12⟩
+  exact to_semiprime table test 168357858 552 12975 13312 5591950 (by decide) eprefix13
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12)
 end Anchor168357858
 
@@ -3487,22 +3570,21 @@ theorem v168357858 : semiprimePart table test 168357858 552 0 (12975+1) = 559195
 
 namespace Anchor172424328
 private abbrev value := currentSum table 172424328 556 13131
-private theorem c0 : value b0 = 1426430 := by decide +kernel
-private theorem c1 : value b1 = 1485292 := by decide +kernel
-private theorem c2 : value b2 = 836177 := by decide +kernel
-private theorem c3 : value b3 = 559445 := by decide +kernel
-private theorem c4 : value b4 = 404214 := by decide +kernel
-private theorem c5 : value b5 = 297372 := by decide +kernel
-private theorem c6 : value b6 = 230084 := by decide +kernel
-private theorem c7 : value b7 = 172790 := by decide +kernel
-private theorem c8 : value b8 = 132098 := by decide +kernel
-private theorem c9 : value b9 = 94323 := by decide +kernel
-private theorem c10 : value b10 = 60468 := by decide +kernel
-private theorem c11 : value b11 = 32021 := by decide +kernel
-private theorem c12 : value b12 = 8553 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1426430 ∧ value b1 = 1485292 ∧ value b2 = 836177 ∧ value b3 = 559445 ∧ value b4 = 404214 ∧ value b5 = 297372 ∧ value b6 = 230084 ∧ value b7 = 172790 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 132098 ∧ value b9 = 94323 ∧ value b10 = 60468 ∧ value b11 = 32021 ∧ value b12 = 8553 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 172424328 556 0 (13131+1) = 5739267 :=
-  to_semiprime table test 172424328 556 13131 13312 5739267 (by decide) eprefix13
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 172424328 556 0 (13131+1) = 5739267 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12⟩
+  exact to_semiprime table test 172424328 556 13131 13312 5739267 (by decide) eprefix13
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12)
 end Anchor172424328
 
@@ -3510,22 +3592,21 @@ theorem v172424328 : semiprimePart table test 172424328 556 0 (13131+1) = 573926
 
 namespace Anchor176289900
 private abbrev value := currentSum table 176289900 560 13277
-private theorem c0 : value b0 = 1428558 := by decide +kernel
-private theorem c1 : value b1 = 1516026 := by decide +kernel
-private theorem c2 : value b2 = 853994 := by decide +kernel
-private theorem c3 : value b3 = 571910 := by decide +kernel
-private theorem c4 : value b4 = 413869 := by decide +kernel
-private theorem c5 : value b5 = 305097 := by decide +kernel
-private theorem c6 : value b6 = 236488 := by decide +kernel
-private theorem c7 : value b7 = 178587 := by decide +kernel
-private theorem c8 : value b8 = 137178 := by decide +kernel
-private theorem c9 : value b9 = 98797 := by decide +kernel
-private theorem c10 : value b10 = 64404 := by decide +kernel
-private theorem c11 : value b11 = 35778 := by decide +kernel
-private theorem c12 : value b12 = 11620 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1428558 ∧ value b1 = 1516026 ∧ value b2 = 853994 ∧ value b3 = 571910 ∧ value b4 = 413869 ∧ value b5 = 305097 ∧ value b6 = 236488 ∧ value b7 = 178587 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 137178 ∧ value b9 = 98797 ∧ value b10 = 64404 ∧ value b11 = 35778 ∧ value b12 = 11620 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 176289900 560 0 (13277+1) = 5852306 :=
-  to_semiprime table test 176289900 560 13277 13312 5852306 (by decide) eprefix13
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 176289900 560 0 (13277+1) = 5852306 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12⟩
+  exact to_semiprime table test 176289900 560 13277 13312 5852306 (by decide) eprefix13
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12)
 end Anchor176289900
 
@@ -3533,23 +3614,21 @@ theorem v176289900 : semiprimePart table test 176289900 560 0 (13277+1) = 585230
 
 namespace Anchor179957220
 private abbrev value := currentSum table 179957220 564 13414
-private theorem c0 : value b0 = 1428252 := by decide +kernel
-private theorem c1 : value b1 = 1545223 := by decide +kernel
-private theorem c2 : value b2 = 870770 := by decide +kernel
-private theorem c3 : value b3 = 583733 := by decide +kernel
-private theorem c4 : value b4 = 422924 := by decide +kernel
-private theorem c5 : value b5 = 312404 := by decide +kernel
-private theorem c6 : value b6 = 242736 := by decide +kernel
-private theorem c7 : value b7 = 183903 := by decide +kernel
-private theorem c8 : value b8 = 142105 := by decide +kernel
-private theorem c9 : value b9 = 102967 := by decide +kernel
-private theorem c10 : value b10 = 68081 := by decide +kernel
-private theorem c11 : value b11 = 39427 := by decide +kernel
-private theorem c12 : value b12 = 14772 := by decide +kernel
-private theorem c13 : value b13 = 117 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1428252 ∧ value b1 = 1545223 ∧ value b2 = 870770 ∧ value b3 = 583733 ∧ value b4 = 422924 ∧ value b5 = 312404 ∧ value b6 = 242736 ∧ value b7 = 183903 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 142105 ∧ value b9 = 102967 ∧ value b10 = 68081 ∧ value b11 = 39427 ∧ value b12 = 14772 ∧ value b13 = 117 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 179957220 564 0 (13414+1) = 5957414 :=
-  to_semiprime table test 179957220 564 13414 14336 5957414 (by decide) eprefix14
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 179957220 564 0 (13414+1) = 5957414 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13⟩
+  exact to_semiprime table test 179957220 564 13414 14336 5957414 (by decide) eprefix14
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13)
 end Anchor179957220
 
@@ -3557,23 +3636,21 @@ theorem v179957220 : semiprimePart table test 179957220 564 0 (13414+1) = 595741
 
 namespace Anchor183436296
 private abbrev value := currentSum table 183436296 568 13543
-private theorem c0 : value b0 = 1453713 := by decide +kernel
-private theorem c1 : value b1 = 1572861 := by decide +kernel
-private theorem c2 : value b2 = 886714 := by decide +kernel
-private theorem c3 : value b3 = 595005 := by decide +kernel
-private theorem c4 : value b4 = 431580 := by decide +kernel
-private theorem c5 : value b5 = 319314 := by decide +kernel
-private theorem c6 : value b6 = 248678 := by decide +kernel
-private theorem c7 : value b7 = 188940 := by decide +kernel
-private theorem c8 : value b8 = 146769 := by decide +kernel
-private theorem c9 : value b9 = 106964 := by decide +kernel
-private theorem c10 : value b10 = 71542 := by decide +kernel
-private theorem c11 : value b11 = 42859 := by decide +kernel
-private theorem c12 : value b12 = 17900 := by decide +kernel
-private theorem c13 : value b13 = 554 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1453713 ∧ value b1 = 1572861 ∧ value b2 = 886714 ∧ value b3 = 595005 ∧ value b4 = 431580 ∧ value b5 = 319314 ∧ value b6 = 248678 ∧ value b7 = 188940 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 146769 ∧ value b9 = 106964 ∧ value b10 = 71542 ∧ value b11 = 42859 ∧ value b12 = 17900 ∧ value b13 = 554 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 183436296 568 0 (13543+1) = 6083393 :=
-  to_semiprime table test 183436296 568 13543 14336 6083393 (by decide) eprefix14
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 183436296 568 0 (13543+1) = 6083393 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13⟩
+  exact to_semiprime table test 183436296 568 13543 14336 6083393 (by decide) eprefix14
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13)
 end Anchor183436296
 
@@ -3581,23 +3658,21 @@ theorem v183436296 : semiprimePart table test 183436296 568 0 (13543+1) = 608339
 
 namespace Anchor186720288
 private abbrev value := currentSum table 186720288 571 13664
-private theorem c0 : value b0 = 1421373 := by decide +kernel
-private theorem c1 : value b1 = 1598868 := by decide +kernel
-private theorem c2 : value b2 = 901683 := by decide +kernel
-private theorem c3 : value b3 = 605580 := by decide +kernel
-private theorem c4 : value b4 = 439748 := by decide +kernel
-private theorem c5 : value b5 = 325791 := by decide +kernel
-private theorem c6 : value b6 = 254153 := by decide +kernel
-private theorem c7 : value b7 = 193613 := by decide +kernel
-private theorem c8 : value b8 = 151118 := by decide +kernel
-private theorem c9 : value b9 = 110704 := by decide +kernel
-private theorem c10 : value b10 = 74916 := by decide +kernel
-private theorem c11 : value b11 = 45987 := by decide +kernel
-private theorem c12 : value b12 = 20822 := by decide +kernel
-private theorem c13 : value b13 = 1350 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1421373 ∧ value b1 = 1598868 ∧ value b2 = 901683 ∧ value b3 = 605580 ∧ value b4 = 439748 ∧ value b5 = 325791 ∧ value b6 = 254153 ∧ value b7 = 193613 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 151118 ∧ value b9 = 110704 ∧ value b10 = 74916 ∧ value b11 = 45987 ∧ value b12 = 20822 ∧ value b13 = 1350 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 186720288 571 0 (13664+1) = 6145706 :=
-  to_semiprime table test 186720288 571 13664 14336 6145706 (by decide) eprefix14
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 186720288 571 0 (13664+1) = 6145706 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13⟩
+  exact to_semiprime table test 186720288 571 13664 14336 6145706 (by decide) eprefix14
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13)
 end Anchor186720288
 
@@ -3605,23 +3680,21 @@ theorem v186720288 : semiprimePart table test 186720288 571 0 (13664+1) = 614570
 
 namespace Anchor189831444
 private abbrev value := currentSum table 189831444 574 13777
-private theorem c0 : value b0 = 1443171 := by decide +kernel
-private theorem c1 : value b1 = 1623484 := by decide +kernel
-private theorem c2 : value b2 = 915904 := by decide +kernel
-private theorem c3 : value b3 = 615666 := by decide +kernel
-private theorem c4 : value b4 = 447396 := by decide +kernel
-private theorem c5 : value b5 = 332011 := by decide +kernel
-private theorem c6 : value b6 = 259307 := by decide +kernel
-private theorem c7 : value b7 = 198058 := by decide +kernel
-private theorem c8 : value b8 = 155266 := by decide +kernel
-private theorem c9 : value b9 = 114241 := by decide +kernel
-private theorem c10 : value b10 = 78175 := by decide +kernel
-private theorem c11 : value b11 = 48893 := by decide +kernel
-private theorem c12 : value b12 = 23645 := by decide +kernel
-private theorem c13 : value b13 = 2339 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1443171 ∧ value b1 = 1623484 ∧ value b2 = 915904 ∧ value b3 = 615666 ∧ value b4 = 447396 ∧ value b5 = 332011 ∧ value b6 = 259307 ∧ value b7 = 198058 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 155266 ∧ value b9 = 114241 ∧ value b10 = 78175 ∧ value b11 = 48893 ∧ value b12 = 23645 ∧ value b13 = 2339 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 189831444 574 0 (13777+1) = 6257556 :=
-  to_semiprime table test 189831444 574 13777 14336 6257556 (by decide) eprefix14
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 189831444 574 0 (13777+1) = 6257556 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13⟩
+  exact to_semiprime table test 189831444 574 13777 14336 6257556 (by decide) eprefix14
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13)
 end Anchor189831444
 
@@ -3629,29 +3702,25 @@ theorem v189831444 : semiprimePart table test 189831444 574 0 (13777+1) = 625755
 
 namespace Anchor195537822
 private abbrev value := currentSum table 195537822 580 13983
-private theorem c0 : value b0 = 1453849 := by decide +kernel
-private theorem c1 : value b1 = 1668644 := by decide +kernel
-private theorem c2 : value b2 = 942088 := by decide +kernel
-private theorem c3 : value b3 = 634050 := by decide +kernel
-private theorem c4 : value b4 = 461306 := by decide +kernel
-private theorem c5 : value b5 = 343364 := by decide +kernel
-private theorem c6 : value b6 = 268817 := by decide +kernel
-private theorem c7 : value b7 = 206219 := by decide +kernel
-private theorem c8 : value b8 = 162880 := by decide +kernel
-private theorem c9 : value b9 = 120758 := by decide +kernel
-private theorem c10 : value b10 = 84008 := by decide +kernel
-private theorem c11 : value b11 = 54051 := by decide +kernel
-private theorem c12 : value b12 = 29103 := by decide +kernel
-private theorem c13 : value b13 = 4728 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1453849 ∧ value b1 = 1668644 ∧ value b2 = 942088 ∧ value b3 = 634050 ∧ value b4 = 461306 ∧ value b5 = 343364 ∧ value b6 = 268817 ∧ value b7 = 206219 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 162880 ∧ value b9 = 120758 ∧ value b10 = 84008 ∧ value b11 = 54051 ∧ value b12 = 29103 ∧ value b13 = 4728 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 195537822 580 0 (13983+1) = 6433865 :=
-  to_semiprime table test 195537822 580 13983 14336 6433865 (by decide) eprefix14
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 195537822 580 0 (13983+1) = 6433865 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13⟩
+  exact to_semiprime table test 195537822 580 13983 14336 6433865 (by decide) eprefix14
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13)
 end Anchor195537822
 
 theorem v195537822 : semiprimePart table test 195537822 580 0 (13983+1) = 6433865 := Anchor195537822.checked
-
-end
 
 end W854.IndexedGroup2
 
@@ -3665,29 +3734,25 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 6000000 in
-section
+
 
 namespace Anchor198152034
 private abbrev value := currentSum table 198152034 582 14076
-private theorem c0 : value b0 = 1471786 := by decide +kernel
-private theorem c1 : value b1 = 1689276 := by decide +kernel
-private theorem c2 : value b2 = 954071 := by decide +kernel
-private theorem c3 : value b3 = 642485 := by decide +kernel
-private theorem c4 : value b4 = 467767 := by decide +kernel
-private theorem c5 : value b5 = 348564 := by decide +kernel
-private theorem c6 : value b6 = 273158 := by decide +kernel
-private theorem c7 : value b7 = 209877 := by decide +kernel
-private theorem c8 : value b8 = 166409 := by decide +kernel
-private theorem c9 : value b9 = 123884 := by decide +kernel
-private theorem c10 : value b10 = 86551 := by decide +kernel
-private theorem c11 : value b11 = 56401 := by decide +kernel
-private theorem c12 : value b12 = 31553 := by decide +kernel
-private theorem c13 : value b13 = 6165 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1471786 ∧ value b1 = 1689276 ∧ value b2 = 954071 ∧ value b3 = 642485 ∧ value b4 = 467767 ∧ value b5 = 348564 ∧ value b6 = 273158 ∧ value b7 = 209877 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 166409 ∧ value b9 = 123884 ∧ value b10 = 86551 ∧ value b11 = 56401 ∧ value b12 = 31553 ∧ value b13 = 6165 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 198152034 582 0 (14076+1) = 6527947 :=
-  to_semiprime table test 198152034 582 14076 14336 6527947 (by decide) eprefix14
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 198152034 582 0 (14076+1) = 6527947 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13⟩
+  exact to_semiprime table test 198152034 582 14076 14336 6527947 (by decide) eprefix14
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13)
 end Anchor198152034
 
@@ -3695,25 +3760,21 @@ theorem v198152034 : semiprimePart table test 198152034 582 0 (14076+1) = 652794
 
 namespace Anchor249968470
 private abbrev value := currentSum table 249968470 629 15810
-private theorem c0 : value b0 = 1543207 := by decide +kernel
-private theorem c1 : value b1 = 2093696 := by decide +kernel
-private theorem c2 : value b2 = 1188286 := by decide +kernel
-private theorem c3 : value b3 = 806113 := by decide +kernel
-private theorem c4 : value b4 = 593857 := by decide +kernel
-private theorem c5 : value b5 = 448936 := by decide +kernel
-private theorem c6 : value b6 = 359327 := by decide +kernel
-private theorem c7 : value b7 = 282951 := by decide +kernel
-private theorem c8 : value b8 = 232717 := by decide +kernel
-private theorem c9 : value b9 = 183567 := by decide +kernel
-private theorem c10 : value b10 = 139181 := by decide +kernel
-private theorem c11 : value b11 = 103705 := by decide +kernel
-private theorem c12 : value b12 = 76735 := by decide +kernel
-private theorem c13 : value b13 = 45023 := by decide +kernel
-private theorem c14 : value b14 = 23364 := by decide +kernel
-private theorem c15 : value b15 = 2379 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1543207 ∧ value b1 = 2093696 ∧ value b2 = 1188286 ∧ value b3 = 806113 ∧ value b4 = 593857 ∧ value b5 = 448936 ∧ value b6 = 359327 ∧ value b7 = 282951 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 232717 ∧ value b9 = 183567 ∧ value b10 = 139181 ∧ value b11 = 103705 ∧ value b12 = 76735 ∧ value b13 = 45023 ∧ value b14 = 23364 ∧ value b15 = 2379 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 249968470 629 0 (15810+1) = 8123044 :=
-  to_semiprime table test 249968470 629 15810 16384 8123044 (by decide) eprefix16
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 249968470 629 0 (15810+1) = 8123044 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  exact to_semiprime table test 249968470 629 15810 16384 8123044 (by decide) eprefix16
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15)
 end Anchor249968470
 
@@ -3721,25 +3782,21 @@ theorem v249968470 : semiprimePart table test 249968470 629 0 (15810+1) = 812304
 
 namespace Anchor264129227
 private abbrev value := currentSum table 264129227 641 16252
-private theorem c0 : value b0 = 1553493 := by decide +kernel
-private theorem c1 : value b1 = 2202935 := by decide +kernel
-private theorem c2 : value b2 = 1251459 := by decide +kernel
-private theorem c3 : value b3 = 850356 := by decide +kernel
-private theorem c4 : value b4 = 628009 := by decide +kernel
-private theorem c5 : value b5 = 475917 := by decide +kernel
-private theorem c6 : value b6 = 382493 := by decide +kernel
-private theorem c7 : value b7 = 303055 := by decide +kernel
-private theorem c8 : value b8 = 250498 := by decide +kernel
-private theorem c9 : value b9 = 199449 := by decide +kernel
-private theorem c10 : value b10 = 153147 := by decide +kernel
-private theorem c11 : value b11 = 116872 := by decide +kernel
-private theorem c12 : value b12 = 89240 := by decide +kernel
-private theorem c13 : value b13 = 55051 := by decide +kernel
-private theorem c14 : value b14 = 34436 := by decide +kernel
-private theorem c15 : value b15 = 8659 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1553493 ∧ value b1 = 2202935 ∧ value b2 = 1251459 ∧ value b3 = 850356 ∧ value b4 = 628009 ∧ value b5 = 475917 ∧ value b6 = 382493 ∧ value b7 = 303055 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 250498 ∧ value b9 = 199449 ∧ value b10 = 153147 ∧ value b11 = 116872 ∧ value b12 = 89240 ∧ value b13 = 55051 ∧ value b14 = 34436 ∧ value b15 = 8659 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 264129227 641 0 (16252+1) = 8555069 :=
-  to_semiprime table test 264129227 641 16252 16384 8555069 (by decide) eprefix16
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 264129227 641 0 (16252+1) = 8555069 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  exact to_semiprime table test 264129227 641 16252 16384 8555069 (by decide) eprefix16
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15)
 end Anchor264129227
 
@@ -3747,26 +3804,25 @@ theorem v264129227 : semiprimePart table test 264129227 641 0 (16252+1) = 855506
 
 namespace Anchor278020431
 private abbrev value := currentSum table 278020431 652 16673
-private theorem c0 : value b0 = 1556076 := by decide +kernel
-private theorem c1 : value b1 = 2309667 := by decide +kernel
-private theorem c2 : value b2 = 1313302 := by decide +kernel
-private theorem c3 : value b3 = 893520 := by decide +kernel
-private theorem c4 : value b4 = 661150 := by decide +kernel
-private theorem c5 : value b5 = 502180 := by decide +kernel
-private theorem c6 : value b6 = 405143 := by decide +kernel
-private theorem c7 : value b7 = 322454 := by decide +kernel
-private theorem c8 : value b8 = 267942 := by decide +kernel
-private theorem c9 : value b9 = 215046 := by decide +kernel
-private theorem c10 : value b10 = 166649 := by decide +kernel
-private theorem c11 : value b11 = 129609 := by decide +kernel
-private theorem c12 : value b12 = 101527 := by decide +kernel
-private theorem c13 : value b13 = 65287 := by decide +kernel
-private theorem c14 : value b14 = 45026 := by decide +kernel
-private theorem c15 : value b15 = 17883 := by decide +kernel
-private theorem c16 : value b16 = 771 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1556076 ∧ value b1 = 2309667 ∧ value b2 = 1313302 ∧ value b3 = 893520 ∧ value b4 = 661150 ∧ value b5 = 502180 ∧ value b6 = 405143 ∧ value b7 = 322454 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 267942 ∧ value b9 = 215046 ∧ value b10 = 166649 ∧ value b11 = 129609 ∧ value b12 = 101527 ∧ value b13 = 65287 ∧ value b14 = 45026 ∧ value b15 = 17883 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 771 := by decide +kernel
 
-theorem checked : semiprimePart table test 278020431 652 0 (16673+1) = 8973232 :=
-  to_semiprime table test 278020431 652 16673 17408 8973232 (by decide) eprefix17
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 278020431 652 0 (16673+1) = 8973232 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  have c16 := chunk2
+  exact to_semiprime table test 278020431 652 16673 17408 8973232 (by decide) eprefix17
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16)
 end Anchor278020431
 
@@ -3774,26 +3830,25 @@ theorem v278020431 : semiprimePart table test 278020431 652 0 (16673+1) = 897323
 
 namespace Anchor291614703
 private abbrev value := currentSum table 291614703 663 17076
-private theorem c0 : value b0 = 1514609 := by decide +kernel
-private theorem c1 : value b1 = 2413583 := by decide +kernel
-private theorem c2 : value b2 = 1373467 := by decide +kernel
-private theorem c3 : value b3 = 935760 := by decide +kernel
-private theorem c4 : value b4 = 693451 := by decide +kernel
-private theorem c5 : value b5 = 528036 := by decide +kernel
-private theorem c6 : value b6 = 427145 := by decide +kernel
-private theorem c7 : value b7 = 341101 := by decide +kernel
-private theorem c8 : value b8 = 285378 := by decide +kernel
-private theorem c9 : value b9 = 230144 := by decide +kernel
-private theorem c10 : value b10 = 179954 := by decide +kernel
-private theorem c11 : value b11 = 141666 := by decide +kernel
-private theorem c12 : value b12 = 113555 := by decide +kernel
-private theorem c13 : value b13 = 75326 := by decide +kernel
-private theorem c14 : value b14 = 55079 := by decide +kernel
-private theorem c15 : value b15 = 27315 := by decide +kernel
-private theorem c16 : value b16 = 4771 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1514609 ∧ value b1 = 2413583 ∧ value b2 = 1373467 ∧ value b3 = 935760 ∧ value b4 = 693451 ∧ value b5 = 528036 ∧ value b6 = 427145 ∧ value b7 = 341101 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 285378 ∧ value b9 = 230144 ∧ value b10 = 179954 ∧ value b11 = 141666 ∧ value b12 = 113555 ∧ value b13 = 75326 ∧ value b14 = 55079 ∧ value b15 = 27315 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 4771 := by decide +kernel
 
-theorem checked : semiprimePart table test 291614703 663 0 (17076+1) = 9340340 :=
-  to_semiprime table test 291614703 663 17076 17408 9340340 (by decide) eprefix17
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 291614703 663 0 (17076+1) = 9340340 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  have c16 := chunk2
+  exact to_semiprime table test 291614703 663 17076 17408 9340340 (by decide) eprefix17
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16)
 end Anchor291614703
 
@@ -3801,27 +3856,26 @@ theorem v291614703 : semiprimePart table test 291614703 663 0 (17076+1) = 934034
 
 namespace Anchor304876969
 private abbrev value := currentSum table 304876969 673 17460
-private theorem c0 : value b0 = 1539996 := by decide +kernel
-private theorem c1 : value b1 = 2514763 := by decide +kernel
-private theorem c2 : value b2 = 1431801 := by decide +kernel
-private theorem c3 : value b3 = 976777 := by decide +kernel
-private theorem c4 : value b4 = 724663 := by decide +kernel
-private theorem c5 : value b5 = 553406 := by decide +kernel
-private theorem c6 : value b6 = 448415 := by decide +kernel
-private theorem c7 : value b7 = 359331 := by decide +kernel
-private theorem c8 : value b8 = 302229 := by decide +kernel
-private theorem c9 : value b9 = 244598 := by decide +kernel
-private theorem c10 : value b10 = 193029 := by decide +kernel
-private theorem c11 : value b11 = 153208 := by decide +kernel
-private theorem c12 : value b12 = 125203 := by decide +kernel
-private theorem c13 : value b13 = 85285 := by decide +kernel
-private theorem c14 : value b14 = 65366 := by decide +kernel
-private theorem c15 : value b15 = 35720 := by decide +kernel
-private theorem c16 : value b16 = 11959 := by decide +kernel
-private theorem c17 : value b17 = 39 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1539996 ∧ value b1 = 2514763 ∧ value b2 = 1431801 ∧ value b3 = 976777 ∧ value b4 = 724663 ∧ value b5 = 553406 ∧ value b6 = 448415 ∧ value b7 = 359331 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 302229 ∧ value b9 = 244598 ∧ value b10 = 193029 ∧ value b11 = 153208 ∧ value b12 = 125203 ∧ value b13 = 85285 ∧ value b14 = 65366 ∧ value b15 = 35720 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 11959 ∧ value b17 = 39 := by
+  refine ⟨?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 304876969 673 0 (17460+1) = 9765788 :=
-  to_semiprime table test 304876969 673 17460 18432 9765788 (by decide) eprefix18
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 304876969 673 0 (17460+1) = 9765788 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17⟩
+  exact to_semiprime table test 304876969 673 17460 18432 9765788 (by decide) eprefix18
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17)
 end Anchor304876969
 
@@ -3829,27 +3883,26 @@ theorem v304876969 : semiprimePart table test 304876969 673 0 (17460+1) = 976578
 
 namespace Anchor317792219
 private abbrev value := currentSum table 317792219 682 17826
-private theorem c0 : value b0 = 1560765 := by decide +kernel
-private theorem c1 : value b1 = 2612551 := by decide +kernel
-private theorem c2 : value b2 = 1488555 := by decide +kernel
-private theorem c3 : value b3 = 1016527 := by decide +kernel
-private theorem c4 : value b4 = 754889 := by decide +kernel
-private theorem c5 : value b5 = 577945 := by decide +kernel
-private theorem c6 : value b6 = 468947 := by decide +kernel
-private theorem c7 : value b7 = 377180 := by decide +kernel
-private theorem c8 : value b8 = 318251 := by decide +kernel
-private theorem c9 : value b9 = 259219 := by decide +kernel
-private theorem c10 : value b10 = 205467 := by decide +kernel
-private theorem c11 : value b11 = 164670 := by decide +kernel
-private theorem c12 : value b12 = 136065 := by decide +kernel
-private theorem c13 : value b13 = 94879 := by decide +kernel
-private theorem c14 : value b14 = 75313 := by decide +kernel
-private theorem c15 : value b15 = 44525 := by decide +kernel
-private theorem c16 : value b16 = 19608 := by decide +kernel
-private theorem c17 : value b17 = 1922 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1560765 ∧ value b1 = 2612551 ∧ value b2 = 1488555 ∧ value b3 = 1016527 ∧ value b4 = 754889 ∧ value b5 = 577945 ∧ value b6 = 468947 ∧ value b7 = 377180 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 318251 ∧ value b9 = 259219 ∧ value b10 = 205467 ∧ value b11 = 164670 ∧ value b12 = 136065 ∧ value b13 = 94879 ∧ value b14 = 75313 ∧ value b15 = 44525 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 19608 ∧ value b17 = 1922 := by
+  refine ⟨?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 317792219 682 0 (17826+1) = 10177278 :=
-  to_semiprime table test 317792219 682 17826 18432 10177278 (by decide) eprefix18
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 317792219 682 0 (17826+1) = 10177278 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17⟩
+  exact to_semiprime table test 317792219 682 17826 18432 10177278 (by decide) eprefix18
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17)
 end Anchor317792219
 
@@ -3857,33 +3910,30 @@ theorem v317792219 : semiprimePart table test 317792219 682 0 (17826+1) = 101772
 
 namespace Anchor330342688
 private abbrev value := currentSum table 330342688 691 18175
-private theorem c0 : value b0 = 1537543 := by decide +kernel
-private theorem c1 : value b1 = 2707546 := by decide +kernel
-private theorem c2 : value b2 = 1543580 := by decide +kernel
-private theorem c3 : value b3 = 1055062 := by decide +kernel
-private theorem c4 : value b4 = 784289 := by decide +kernel
-private theorem c5 : value b5 = 601616 := by decide +kernel
-private theorem c6 : value b6 = 488978 := by decide +kernel
-private theorem c7 : value b7 = 394413 := by decide +kernel
-private theorem c8 : value b8 = 333702 := by decide +kernel
-private theorem c9 : value b9 = 273440 := by decide +kernel
-private theorem c10 : value b10 = 217408 := by decide +kernel
-private theorem c11 : value b11 = 175793 := by decide +kernel
-private theorem c12 : value b12 = 146448 := by decide +kernel
-private theorem c13 : value b13 = 104171 := by decide +kernel
-private theorem c14 : value b14 = 85178 := by decide +kernel
-private theorem c15 : value b15 = 52957 := by decide +kernel
-private theorem c16 : value b16 = 26853 := by decide +kernel
-private theorem c17 : value b17 = 6435 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1537543 ∧ value b1 = 2707546 ∧ value b2 = 1543580 ∧ value b3 = 1055062 ∧ value b4 = 784289 ∧ value b5 = 601616 ∧ value b6 = 488978 ∧ value b7 = 394413 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 333702 ∧ value b9 = 273440 ∧ value b10 = 217408 ∧ value b11 = 175793 ∧ value b12 = 146448 ∧ value b13 = 104171 ∧ value b14 = 85178 ∧ value b15 = 52957 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 26853 ∧ value b17 = 6435 := by
+  refine ⟨?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 330342688 691 0 (18175+1) = 10535412 :=
-  to_semiprime table test 330342688 691 18175 18432 10535412 (by decide) eprefix18
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 330342688 691 0 (18175+1) = 10535412 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17⟩
+  exact to_semiprime table test 330342688 691 18175 18432 10535412 (by decide) eprefix18
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17)
 end Anchor330342688
 
 theorem v330342688 : semiprimePart table test 330342688 691 0 (18175+1) = 10535412 := Anchor330342688.checked
-
-end
 
 end W854.IndexedGroup3
 
@@ -3897,34 +3947,30 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 6000000 in
-section
+
 
 namespace Anchor342505158
 private abbrev value := currentSum table 342505158 699 18506
-private theorem c0 : value b0 = 1589398 := by decide +kernel
-private theorem c1 : value b1 = 2799337 := by decide +kernel
-private theorem c2 : value b2 = 1596630 := by decide +kernel
-private theorem c3 : value b3 = 1092095 := by decide +kernel
-private theorem c4 : value b4 = 812915 := by decide +kernel
-private theorem c5 : value b5 = 624280 := by decide +kernel
-private theorem c6 : value b6 = 508448 := by decide +kernel
-private theorem c7 : value b7 = 410973 := by decide +kernel
-private theorem c8 : value b8 = 348626 := by decide +kernel
-private theorem c9 : value b9 = 286906 := by decide +kernel
-private theorem c10 : value b10 = 229184 := by decide +kernel
-private theorem c11 : value b11 = 186495 := by decide +kernel
-private theorem c12 : value b12 = 156819 := by decide +kernel
-private theorem c13 : value b13 = 112729 := by decide +kernel
-private theorem c14 : value b14 = 94482 := by decide +kernel
-private theorem c15 : value b15 = 61258 := by decide +kernel
-private theorem c16 : value b16 = 34425 := by decide +kernel
-private theorem c17 : value b17 = 12588 := by decide +kernel
-private theorem c18 : value b18 = 84 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1589398 ∧ value b1 = 2799337 ∧ value b2 = 1596630 ∧ value b3 = 1092095 ∧ value b4 = 812915 ∧ value b5 = 624280 ∧ value b6 = 508448 ∧ value b7 = 410973 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 348626 ∧ value b9 = 286906 ∧ value b10 = 229184 ∧ value b11 = 186495 ∧ value b12 = 156819 ∧ value b13 = 112729 ∧ value b14 = 94482 ∧ value b15 = 61258 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 34425 ∧ value b17 = 12588 ∧ value b18 = 84 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 342505158 699 0 (18506+1) = 10957672 :=
-  to_semiprime table test 342505158 699 18506 19456 10957672 (by decide) eprefix19
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 342505158 699 0 (18506+1) = 10957672 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18⟩
+  exact to_semiprime table test 342505158 699 18506 19456 10957672 (by decide) eprefix19
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18)
 end Anchor342505158
 
@@ -3932,28 +3978,26 @@ theorem v342505158 : semiprimePart table test 342505158 699 0 (18506+1) = 109576
 
 namespace Anchor354277140
 private abbrev value := currentSum table 354277140 707 18822
-private theorem c0 : value b0 = 1597653 := by decide +kernel
-private theorem c1 : value b1 = 2888081 := by decide +kernel
-private theorem c2 : value b2 = 1647796 := by decide +kernel
-private theorem c3 : value b3 = 1127883 := by decide +kernel
-private theorem c4 : value b4 = 840389 := by decide +kernel
-private theorem c5 : value b5 = 646183 := by decide +kernel
-private theorem c6 : value b6 = 527335 := by decide +kernel
-private theorem c7 : value b7 = 426667 := by decide +kernel
-private theorem c8 : value b8 = 363213 := by decide +kernel
-private theorem c9 : value b9 = 299766 := by decide +kernel
-private theorem c10 : value b10 = 240854 := by decide +kernel
-private theorem c11 : value b11 = 196734 := by decide +kernel
-private theorem c12 : value b12 = 166746 := by decide +kernel
-private theorem c13 : value b13 = 120929 := by decide +kernel
-private theorem c14 : value b14 = 103616 := by decide +kernel
-private theorem c15 : value b15 = 69337 := by decide +kernel
-private theorem c16 : value b16 = 41554 := by decide +kernel
-private theorem c17 : value b17 = 19671 := by decide +kernel
-private theorem c18 : value b18 = 1248 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1597653 ∧ value b1 = 2888081 ∧ value b2 = 1647796 ∧ value b3 = 1127883 ∧ value b4 = 840389 ∧ value b5 = 646183 ∧ value b6 = 527335 ∧ value b7 = 426667 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 363213 ∧ value b9 = 299766 ∧ value b10 = 240854 ∧ value b11 = 196734 ∧ value b12 = 166746 ∧ value b13 = 120929 ∧ value b14 = 103616 ∧ value b15 = 69337 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 41554 ∧ value b17 = 19671 ∧ value b18 = 1248 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 354277140 707 0 (18822+1) = 11325655 :=
-  to_semiprime table test 354277140 707 18822 19456 11325655 (by decide) eprefix19
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 354277140 707 0 (18822+1) = 11325655 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18⟩
+  exact to_semiprime table test 354277140 707 18822 19456 11325655 (by decide) eprefix19
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18)
 end Anchor354277140
 
@@ -3961,28 +4005,26 @@ theorem v354277140 : semiprimePart table test 354277140 707 0 (18822+1) = 113256
 
 namespace Anchor365648279
 private abbrev value := currentSum table 365648279 715 19121
-private theorem c0 : value b0 = 1602183 := by decide +kernel
-private theorem c1 : value b1 = 2973712 := by decide +kernel
-private theorem c2 : value b2 = 1697197 := by decide +kernel
-private theorem c3 : value b3 = 1162327 := by decide +kernel
-private theorem c4 : value b4 = 867010 := by decide +kernel
-private theorem c5 : value b5 = 666986 := by decide +kernel
-private theorem c6 : value b6 = 545577 := by decide +kernel
-private theorem c7 : value b7 = 441923 := by decide +kernel
-private theorem c8 : value b8 = 377304 := by decide +kernel
-private theorem c9 : value b9 = 312061 := by decide +kernel
-private theorem c10 : value b10 = 252117 := by decide +kernel
-private theorem c11 : value b11 = 206350 := by decide +kernel
-private theorem c12 : value b12 = 176409 := by decide +kernel
-private theorem c13 : value b13 = 129140 := by decide +kernel
-private theorem c14 : value b14 = 112001 := by decide +kernel
-private theorem c15 : value b15 = 76981 := by decide +kernel
-private theorem c16 : value b16 = 48589 := by decide +kernel
-private theorem c17 : value b17 = 26696 := by decide +kernel
-private theorem c18 : value b18 = 4126 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1602183 ∧ value b1 = 2973712 ∧ value b2 = 1697197 ∧ value b3 = 1162327 ∧ value b4 = 867010 ∧ value b5 = 666986 ∧ value b6 = 545577 ∧ value b7 = 441923 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 377304 ∧ value b9 = 312061 ∧ value b10 = 252117 ∧ value b11 = 206350 ∧ value b12 = 176409 ∧ value b13 = 129140 ∧ value b14 = 112001 ∧ value b15 = 76981 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 48589 ∧ value b17 = 26696 ∧ value b18 = 4126 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 365648279 715 0 (19121+1) = 11678689 :=
-  to_semiprime table test 365648279 715 19121 19456 11678689 (by decide) eprefix19
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 365648279 715 0 (19121+1) = 11678689 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18⟩
+  exact to_semiprime table test 365648279 715 19121 19456 11678689 (by decide) eprefix19
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18)
 end Anchor365648279
 
@@ -3990,28 +4032,26 @@ theorem v365648279 : semiprimePart table test 365648279 715 0 (19121+1) = 116786
 
 namespace Anchor376611773
 private abbrev value := currentSum table 376611773 722 19406
-private theorem c0 : value b0 = 1602933 := by decide +kernel
-private theorem c1 : value b1 = 3055845 := by decide +kernel
-private theorem c2 : value b2 = 1744675 := by decide +kernel
-private theorem c3 : value b3 = 1195481 := by decide +kernel
-private theorem c4 : value b4 = 892418 := by decide +kernel
-private theorem c5 : value b5 = 687080 := by decide +kernel
-private theorem c6 : value b6 = 563168 := by decide +kernel
-private theorem c7 : value b7 = 456705 := by decide +kernel
-private theorem c8 : value b8 = 390895 := by decide +kernel
-private theorem c9 : value b9 = 323950 := by decide +kernel
-private theorem c10 : value b10 = 262669 := by decide +kernel
-private theorem c11 : value b11 = 216004 := by decide +kernel
-private theorem c12 : value b12 = 185563 := by decide +kernel
-private theorem c13 : value b13 = 136950 := by decide +kernel
-private theorem c14 : value b14 = 119843 := by decide +kernel
-private theorem c15 : value b15 = 84485 := by decide +kernel
-private theorem c16 : value b16 = 55406 := by decide +kernel
-private theorem c17 : value b17 = 33284 := by decide +kernel
-private theorem c18 : value b18 = 8676 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1602933 ∧ value b1 = 3055845 ∧ value b2 = 1744675 ∧ value b3 = 1195481 ∧ value b4 = 892418 ∧ value b5 = 687080 ∧ value b6 = 563168 ∧ value b7 = 456705 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 390895 ∧ value b9 = 323950 ∧ value b10 = 262669 ∧ value b11 = 216004 ∧ value b12 = 185563 ∧ value b13 = 136950 ∧ value b14 = 119843 ∧ value b15 = 84485 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 55406 ∧ value b17 = 33284 ∧ value b18 = 8676 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 376611773 722 0 (19406+1) = 12016030 :=
-  to_semiprime table test 376611773 722 19406 19456 12016030 (by decide) eprefix19
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 376611773 722 0 (19406+1) = 12016030 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18⟩
+  exact to_semiprime table test 376611773 722 19406 19456 12016030 (by decide) eprefix19
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18)
 end Anchor376611773
 
@@ -4019,29 +4059,26 @@ theorem v376611773 : semiprimePart table test 376611773 722 0 (19406+1) = 120160
 
 namespace Anchor387169636
 private abbrev value := currentSum table 387169636 728 19676
-private theorem c0 : value b0 = 1600394 := by decide +kernel
-private theorem c1 : value b1 = 3134626 := by decide +kernel
-private theorem c2 : value b2 = 1790216 := by decide +kernel
-private theorem c3 : value b3 = 1227325 := by decide +kernel
-private theorem c4 : value b4 = 916993 := by decide +kernel
-private theorem c5 : value b5 = 706500 := by decide +kernel
-private theorem c6 : value b6 = 579826 := by decide +kernel
-private theorem c7 : value b7 = 470966 := by decide +kernel
-private theorem c8 : value b8 = 403781 := by decide +kernel
-private theorem c9 : value b9 = 335274 := by decide +kernel
-private theorem c10 : value b10 = 272802 := by decide +kernel
-private theorem c11 : value b11 = 225449 := by decide +kernel
-private theorem c12 : value b12 = 194254 := by decide +kernel
-private theorem c13 : value b13 = 144438 := by decide +kernel
-private theorem c14 : value b14 = 127717 := by decide +kernel
-private theorem c15 : value b15 = 91374 := by decide +kernel
-private theorem c16 : value b16 = 61805 := by decide +kernel
-private theorem c17 : value b17 = 39850 := by decide +kernel
-private theorem c18 : value b18 = 13996 := by decide +kernel
-private theorem c19 : value b19 = 569 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1600394 ∧ value b1 = 3134626 ∧ value b2 = 1790216 ∧ value b3 = 1227325 ∧ value b4 = 916993 ∧ value b5 = 706500 ∧ value b6 = 579826 ∧ value b7 = 470966 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 403781 ∧ value b9 = 335274 ∧ value b10 = 272802 ∧ value b11 = 225449 ∧ value b12 = 194254 ∧ value b13 = 144438 ∧ value b14 = 127717 ∧ value b15 = 91374 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 61805 ∧ value b17 = 39850 ∧ value b18 = 13996 ∧ value b19 = 569 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 387169636 728 0 (19676+1) = 12338155 :=
-  to_semiprime table test 387169636 728 19676 20480 12338155 (by decide) eprefix20
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 387169636 728 0 (19676+1) = 12338155 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19⟩
+  exact to_semiprime table test 387169636 728 19676 20480 12338155 (by decide) eprefix20
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19)
 end Anchor387169636
 
@@ -4049,29 +4086,26 @@ theorem v387169636 : semiprimePart table test 387169636 728 0 (19676+1) = 123381
 
 namespace Anchor397326352
 private abbrev value := currentSum table 397326352 735 19933
-private theorem c0 : value b0 = 1594423 := by decide +kernel
-private theorem c1 : value b1 = 3210421 := by decide +kernel
-private theorem c2 : value b2 = 1834003 := by decide +kernel
-private theorem c3 : value b3 = 1257794 := by decide +kernel
-private theorem c4 : value b4 = 940589 := by decide +kernel
-private theorem c5 : value b5 = 725183 := by decide +kernel
-private theorem c6 : value b6 = 595962 := by decide +kernel
-private theorem c7 : value b7 = 484702 := by decide +kernel
-private theorem c8 : value b8 = 415864 := by decide +kernel
-private theorem c9 : value b9 = 346488 := by decide +kernel
-private theorem c10 : value b10 = 282338 := by decide +kernel
-private theorem c11 : value b11 = 234607 := by decide +kernel
-private theorem c12 : value b12 = 202489 := by decide +kernel
-private theorem c13 : value b13 = 151735 := by decide +kernel
-private theorem c14 : value b14 = 135322 := by decide +kernel
-private theorem c15 : value b15 = 97779 := by decide +kernel
-private theorem c16 : value b16 = 68061 := by decide +kernel
-private theorem c17 : value b17 = 46169 := by decide +kernel
-private theorem c18 : value b18 = 19083 := by decide +kernel
-private theorem c19 : value b19 = 2554 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1594423 ∧ value b1 = 3210421 ∧ value b2 = 1834003 ∧ value b3 = 1257794 ∧ value b4 = 940589 ∧ value b5 = 725183 ∧ value b6 = 595962 ∧ value b7 = 484702 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 415864 ∧ value b9 = 346488 ∧ value b10 = 282338 ∧ value b11 = 234607 ∧ value b12 = 202489 ∧ value b13 = 151735 ∧ value b14 = 135322 ∧ value b15 = 97779 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 68061 ∧ value b17 = 46169 ∧ value b18 = 19083 ∧ value b19 = 2554 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 397326352 735 0 (19933+1) = 12645566 :=
-  to_semiprime table test 397326352 735 19933 20480 12645566 (by decide) eprefix20
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 397326352 735 0 (19933+1) = 12645566 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19⟩
+  exact to_semiprime table test 397326352 735 19933 20480 12645566 (by decide) eprefix20
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19)
 end Anchor397326352
 
@@ -4079,29 +4113,26 @@ theorem v397326352 : semiprimePart table test 397326352 735 0 (19933+1) = 126455
 
 namespace Anchor407074454
 private abbrev value := currentSum table 407074454 741 20176
-private theorem c0 : value b0 = 1585102 := by decide +kernel
-private theorem c1 : value b1 = 3282848 := by decide +kernel
-private theorem c2 : value b2 = 1875837 := by decide +kernel
-private theorem c3 : value b3 = 1287047 := by decide +kernel
-private theorem c4 : value b4 = 963146 := by decide +kernel
-private theorem c5 : value b5 = 743084 := by decide +kernel
-private theorem c6 : value b6 = 611276 := by decide +kernel
-private theorem c7 : value b7 = 497796 := by decide +kernel
-private theorem c8 : value b8 = 427538 := by decide +kernel
-private theorem c9 : value b9 = 357157 := by decide +kernel
-private theorem c10 : value b10 = 291596 := by decide +kernel
-private theorem c11 : value b11 = 243170 := by decide +kernel
-private theorem c12 : value b12 = 210696 := by decide +kernel
-private theorem c13 : value b13 = 158596 := by decide +kernel
-private theorem c14 : value b14 = 142474 := by decide +kernel
-private theorem c15 : value b15 = 104011 := by decide +kernel
-private theorem c16 : value b16 = 73926 := by decide +kernel
-private theorem c17 : value b17 = 52133 := by decide +kernel
-private theorem c18 : value b18 = 24067 := by decide +kernel
-private theorem c19 : value b19 = 5661 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1585102 ∧ value b1 = 3282848 ∧ value b2 = 1875837 ∧ value b3 = 1287047 ∧ value b4 = 963146 ∧ value b5 = 743084 ∧ value b6 = 611276 ∧ value b7 = 497796 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 427538 ∧ value b9 = 357157 ∧ value b10 = 291596 ∧ value b11 = 243170 ∧ value b12 = 210696 ∧ value b13 = 158596 ∧ value b14 = 142474 ∧ value b15 = 104011 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 73926 ∧ value b17 = 52133 ∧ value b18 = 24067 ∧ value b19 = 5661 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 407074454 741 0 (20176+1) = 12937161 :=
-  to_semiprime table test 407074454 741 20176 20480 12937161 (by decide) eprefix20
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 407074454 741 0 (20176+1) = 12937161 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19⟩
+  exact to_semiprime table test 407074454 741 20176 20480 12937161 (by decide) eprefix20
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19)
 end Anchor407074454
 
@@ -4109,35 +4140,30 @@ theorem v407074454 : semiprimePart table test 407074454 741 0 (20176+1) = 129371
 
 namespace Anchor416426311
 private abbrev value := currentSum table 416426311 746 20406
-private theorem c0 : value b0 = 1572602 := by decide +kernel
-private theorem c1 : value b1 = 3352421 := by decide +kernel
-private theorem c2 : value b2 = 1916057 := by decide +kernel
-private theorem c3 : value b3 = 1315075 := by decide +kernel
-private theorem c4 : value b4 = 984696 := by decide +kernel
-private theorem c5 : value b5 = 760282 := by decide +kernel
-private theorem c6 : value b6 = 625764 := by decide +kernel
-private theorem c7 : value b7 = 510411 := by decide +kernel
-private theorem c8 : value b8 = 438804 := by decide +kernel
-private theorem c9 : value b9 = 367384 := by decide +kernel
-private theorem c10 : value b10 = 300464 := by decide +kernel
-private theorem c11 : value b11 = 251233 := by decide +kernel
-private theorem c12 : value b12 = 218679 := by decide +kernel
-private theorem c13 : value b13 = 165010 := by decide +kernel
-private theorem c14 : value b14 = 149418 := by decide +kernel
-private theorem c15 : value b15 = 110219 := by decide +kernel
-private theorem c16 : value b16 = 79401 := by decide +kernel
-private theorem c17 : value b17 = 57748 := by decide +kernel
-private theorem c18 : value b18 = 28950 := by decide +kernel
-private theorem c19 : value b19 = 9697 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1572602 ∧ value b1 = 3352421 ∧ value b2 = 1916057 ∧ value b3 = 1315075 ∧ value b4 = 984696 ∧ value b5 = 760282 ∧ value b6 = 625764 ∧ value b7 = 510411 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 438804 ∧ value b9 = 367384 ∧ value b10 = 300464 ∧ value b11 = 251233 ∧ value b12 = 218679 ∧ value b13 = 165010 ∧ value b14 = 149418 ∧ value b15 = 110219 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 79401 ∧ value b17 = 57748 ∧ value b18 = 28950 ∧ value b19 = 9697 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 416426311 746 0 (20406+1) = 13214315 :=
-  to_semiprime table test 416426311 746 20406 20480 13214315 (by decide) eprefix20
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 416426311 746 0 (20406+1) = 13214315 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19⟩
+  exact to_semiprime table test 416426311 746 20406 20480 13214315 (by decide) eprefix20
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19)
 end Anchor416426311
 
 theorem v416426311 : semiprimePart table test 416426311 746 0 (20406+1) = 13214315 := Anchor416426311.checked
-
-end
 
 end W854.IndexedGroup4
 
@@ -4151,36 +4177,30 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 6000000 in
-section
+
 
 namespace Anchor425382132
 private abbrev value := currentSum table 425382132 752 20624
-private theorem c0 : value b0 = 1557311 := by decide +kernel
-private theorem c1 : value b1 = 3418772 := by decide +kernel
-private theorem c2 : value b2 = 1954382 := by decide +kernel
-private theorem c3 : value b3 = 1341801 := by decide +kernel
-private theorem c4 : value b4 = 1005265 := by decide +kernel
-private theorem c5 : value b5 = 776736 := by decide +kernel
-private theorem c6 : value b6 = 639608 := by decide +kernel
-private theorem c7 : value b7 = 522557 := by decide +kernel
-private theorem c8 : value b8 = 449585 := by decide +kernel
-private theorem c9 : value b9 = 377086 := by decide +kernel
-private theorem c10 : value b10 = 308784 := by decide +kernel
-private theorem c11 : value b11 = 258975 := by decide +kernel
-private theorem c12 : value b12 = 226375 := by decide +kernel
-private theorem c13 : value b13 = 171153 := by decide +kernel
-private theorem c14 : value b14 = 156166 := by decide +kernel
-private theorem c15 : value b15 = 116087 := by decide +kernel
-private theorem c16 : value b16 = 84419 := by decide +kernel
-private theorem c17 : value b17 = 63299 := by decide +kernel
-private theorem c18 : value b18 = 33557 := by decide +kernel
-private theorem c19 : value b19 = 14493 := by decide +kernel
-private theorem c20 : value b20 = 160 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1557311 ∧ value b1 = 3418772 ∧ value b2 = 1954382 ∧ value b3 = 1341801 ∧ value b4 = 1005265 ∧ value b5 = 776736 ∧ value b6 = 639608 ∧ value b7 = 522557 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 449585 ∧ value b9 = 377086 ∧ value b10 = 308784 ∧ value b11 = 258975 ∧ value b12 = 226375 ∧ value b13 = 171153 ∧ value b14 = 156166 ∧ value b15 = 116087 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 84419 ∧ value b17 = 63299 ∧ value b18 = 33557 ∧ value b19 = 14493 ∧ value b20 = 160 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 425382132 752 0 (20624+1) = 13476571 :=
-  to_semiprime table test 425382132 752 20624 21504 13476571 (by decide) eprefix21
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 425382132 752 0 (20624+1) = 13476571 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20⟩
+  exact to_semiprime table test 425382132 752 20624 21504 13476571 (by decide) eprefix21
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20)
 end Anchor425382132
 
@@ -4188,30 +4208,26 @@ theorem v425382132 : semiprimePart table test 425382132 752 0 (20624+1) = 134765
 
 namespace Anchor433951892
 private abbrev value := currentSum table 433951892 757 20831
-private theorem c0 : value b0 = 1539257 := by decide +kernel
-private theorem c1 : value b1 = 3482202 := by decide +kernel
-private theorem c2 : value b2 = 1991003 := by decide +kernel
-private theorem c3 : value b3 = 1367543 := by decide +kernel
-private theorem c4 : value b4 = 1024990 := by decide +kernel
-private theorem c5 : value b5 = 792508 := by decide +kernel
-private theorem c6 : value b6 = 652680 := by decide +kernel
-private theorem c7 : value b7 = 534236 := by decide +kernel
-private theorem c8 : value b8 = 460033 := by decide +kernel
-private theorem c9 : value b9 = 386226 := by decide +kernel
-private theorem c10 : value b10 = 316893 := by decide +kernel
-private theorem c11 : value b11 = 266241 := by decide +kernel
-private theorem c12 : value b12 = 233766 := by decide +kernel
-private theorem c13 : value b13 = 177123 := by decide +kernel
-private theorem c14 : value b14 = 162409 := by decide +kernel
-private theorem c15 : value b15 = 121623 := by decide +kernel
-private theorem c16 : value b16 = 89406 := by decide +kernel
-private theorem c17 : value b17 = 68412 := by decide +kernel
-private theorem c18 : value b18 = 37844 := by decide +kernel
-private theorem c19 : value b19 = 19306 := by decide +kernel
-private theorem c20 : value b20 = 1098 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1539257 ∧ value b1 = 3482202 ∧ value b2 = 1991003 ∧ value b3 = 1367543 ∧ value b4 = 1024990 ∧ value b5 = 792508 ∧ value b6 = 652680 ∧ value b7 = 534236 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 460033 ∧ value b9 = 386226 ∧ value b10 = 316893 ∧ value b11 = 266241 ∧ value b12 = 233766 ∧ value b13 = 177123 ∧ value b14 = 162409 ∧ value b15 = 121623 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 89406 ∧ value b17 = 68412 ∧ value b18 = 37844 ∧ value b19 = 19306 ∧ value b20 = 1098 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 433951892 757 0 (20831+1) = 13724799 :=
-  to_semiprime table test 433951892 757 20831 21504 13724799 (by decide) eprefix21
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 433951892 757 0 (20831+1) = 13724799 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20⟩
+  exact to_semiprime table test 433951892 757 20831 21504 13724799 (by decide) eprefix21
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20)
 end Anchor433951892
 
@@ -4219,30 +4235,26 @@ theorem v433951892 : semiprimePart table test 433951892 757 0 (20831+1) = 137247
 
 namespace Anchor442136883
 private abbrev value := currentSum table 442136883 761 21027
-private theorem c0 : value b0 = 1518482 := by decide +kernel
-private theorem c1 : value b1 = 3542543 := by decide +kernel
-private theorem c2 : value b2 = 2025950 := by decide +kernel
-private theorem c3 : value b3 = 1391977 := by decide +kernel
-private theorem c4 : value b4 = 1043612 := by decide +kernel
-private theorem c5 : value b5 = 807589 := by decide +kernel
-private theorem c6 : value b6 = 665233 := by decide +kernel
-private theorem c7 : value b7 = 545227 := by decide +kernel
-private theorem c8 : value b8 = 469978 := by decide +kernel
-private theorem c9 : value b9 = 394725 := by decide +kernel
-private theorem c10 : value b10 = 324858 := by decide +kernel
-private theorem c11 : value b11 = 273235 := by decide +kernel
-private theorem c12 : value b12 = 240598 := by decide +kernel
-private theorem c13 : value b13 = 182972 := by decide +kernel
-private theorem c14 : value b14 = 168346 := by decide +kernel
-private theorem c15 : value b15 = 126889 := by decide +kernel
-private theorem c16 : value b16 = 94277 := by decide +kernel
-private theorem c17 : value b17 = 73140 := by decide +kernel
-private theorem c18 : value b18 = 41988 := by decide +kernel
-private theorem c19 : value b19 = 23830 := by decide +kernel
-private theorem c20 : value b20 = 2802 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1518482 ∧ value b1 = 3542543 ∧ value b2 = 2025950 ∧ value b3 = 1391977 ∧ value b4 = 1043612 ∧ value b5 = 807589 ∧ value b6 = 665233 ∧ value b7 = 545227 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 469978 ∧ value b9 = 394725 ∧ value b10 = 324858 ∧ value b11 = 273235 ∧ value b12 = 240598 ∧ value b13 = 182972 ∧ value b14 = 168346 ∧ value b15 = 126889 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 94277 ∧ value b17 = 73140 ∧ value b18 = 41988 ∧ value b19 = 23830 ∧ value b20 = 2802 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 442136883 761 0 (21027+1) = 13958251 :=
-  to_semiprime table test 442136883 761 21027 21504 13958251 (by decide) eprefix21
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 442136883 761 0 (21027+1) = 13958251 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20⟩
+  exact to_semiprime table test 442136883 761 21027 21504 13958251 (by decide) eprefix21
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20)
 end Anchor442136883
 
@@ -4250,30 +4262,26 @@ theorem v442136883 : semiprimePart table test 442136883 761 0 (21027+1) = 139582
 
 namespace Anchor449957074
 private abbrev value := currentSum table 449957074 766 21212
-private theorem c0 : value b0 = 1543181 := by decide +kernel
-private theorem c1 : value b1 = 3600199 := by decide +kernel
-private theorem c2 : value b2 = 2059238 := by decide +kernel
-private theorem c3 : value b3 = 1415258 := by decide +kernel
-private theorem c4 : value b4 = 1061526 := by decide +kernel
-private theorem c5 : value b5 = 821757 := by decide +kernel
-private theorem c6 : value b6 = 677411 := by decide +kernel
-private theorem c7 : value b7 = 555720 := by decide +kernel
-private theorem c8 : value b8 = 479485 := by decide +kernel
-private theorem c9 : value b9 = 402951 := by decide +kernel
-private theorem c10 : value b10 = 332289 := by decide +kernel
-private theorem c11 : value b11 = 280000 := by decide +kernel
-private theorem c12 : value b12 = 247010 := by decide +kernel
-private theorem c13 : value b13 = 188613 := by decide +kernel
-private theorem c14 : value b14 = 173946 := by decide +kernel
-private theorem c15 : value b15 = 131997 := by decide +kernel
-private theorem c16 : value b16 = 98969 := by decide +kernel
-private theorem c17 : value b17 = 77460 := by decide +kernel
-private theorem c18 : value b18 = 46016 := by decide +kernel
-private theorem c19 : value b19 = 28081 := by decide +kernel
-private theorem c20 : value b20 = 5248 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1543181 ∧ value b1 = 3600199 ∧ value b2 = 2059238 ∧ value b3 = 1415258 ∧ value b4 = 1061526 ∧ value b5 = 821757 ∧ value b6 = 677411 ∧ value b7 = 555720 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 479485 ∧ value b9 = 402951 ∧ value b10 = 332289 ∧ value b11 = 280000 ∧ value b12 = 247010 ∧ value b13 = 188613 ∧ value b14 = 173946 ∧ value b15 = 131997 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 98969 ∧ value b17 = 77460 ∧ value b18 = 46016 ∧ value b19 = 28081 ∧ value b20 = 5248 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 449957074 766 0 (21212+1) = 14226355 :=
-  to_semiprime table test 449957074 766 21212 21504 14226355 (by decide) eprefix21
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 449957074 766 0 (21212+1) = 14226355 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20⟩
+  exact to_semiprime table test 449957074 766 21212 21504 14226355 (by decide) eprefix21
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20)
 end Anchor449957074
 
@@ -4281,30 +4289,26 @@ theorem v449957074 : semiprimePart table test 449957074 766 0 (21212+1) = 142263
 
 namespace Anchor457419172
 private abbrev value := currentSum table 457419172 770 21387
-private theorem c0 : value b0 = 1518081 := by decide +kernel
-private theorem c1 : value b1 = 3655292 := by decide +kernel
-private theorem c2 : value b2 = 2090939 := by decide +kernel
-private theorem c3 : value b3 = 1437540 := by decide +kernel
-private theorem c4 : value b4 = 1078612 := by decide +kernel
-private theorem c5 : value b5 = 835378 := by decide +kernel
-private theorem c6 : value b6 = 689012 := by decide +kernel
-private theorem c7 : value b7 = 565637 := by decide +kernel
-private theorem c8 : value b8 = 488438 := by decide +kernel
-private theorem c9 : value b9 = 410821 := by decide +kernel
-private theorem c10 : value b10 = 339411 := by decide +kernel
-private theorem c11 : value b11 = 286288 := by decide +kernel
-private theorem c12 : value b12 = 253153 := by decide +kernel
-private theorem c13 : value b13 = 194024 := by decide +kernel
-private theorem c14 : value b14 = 179259 := by decide +kernel
-private theorem c15 : value b15 = 136968 := by decide +kernel
-private theorem c16 : value b16 = 103322 := by decide +kernel
-private theorem c17 : value b17 = 81761 := by decide +kernel
-private theorem c18 : value b18 = 49673 := by decide +kernel
-private theorem c19 : value b19 = 32077 := by decide +kernel
-private theorem c20 : value b20 = 8268 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1518081 ∧ value b1 = 3655292 ∧ value b2 = 2090939 ∧ value b3 = 1437540 ∧ value b4 = 1078612 ∧ value b5 = 835378 ∧ value b6 = 689012 ∧ value b7 = 565637 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 488438 ∧ value b9 = 410821 ∧ value b10 = 339411 ∧ value b11 = 286288 ∧ value b12 = 253153 ∧ value b13 = 194024 ∧ value b14 = 179259 ∧ value b15 = 136968 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 103322 ∧ value b17 = 81761 ∧ value b18 = 49673 ∧ value b19 = 32077 ∧ value b20 = 8268 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 457419172 770 0 (21387+1) = 14433954 :=
-  to_semiprime table test 457419172 770 21387 21504 14433954 (by decide) eprefix21
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 457419172 770 0 (21387+1) = 14433954 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20⟩
+  exact to_semiprime table test 457419172 770 21387 21504 14433954 (by decide) eprefix21
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20)
 end Anchor457419172
 
@@ -4312,31 +4316,26 @@ theorem v457419172 : semiprimePart table test 457419172 770 0 (21387+1) = 144339
 
 namespace Anchor464532012
 private abbrev value := currentSum table 464532012 774 21553
-private theorem c0 : value b0 = 1490795 := by decide +kernel
-private theorem c1 : value b1 = 3707691 := by decide +kernel
-private theorem c2 : value b2 = 2121136 := by decide +kernel
-private theorem c3 : value b3 = 1458684 := by decide +kernel
-private theorem c4 : value b4 = 1094872 := by decide +kernel
-private theorem c5 : value b5 = 848230 := by decide +kernel
-private theorem c6 : value b6 = 699995 := by decide +kernel
-private theorem c7 : value b7 = 575050 := by decide +kernel
-private theorem c8 : value b8 = 496989 := by decide +kernel
-private theorem c9 : value b9 = 418371 := by decide +kernel
-private theorem c10 : value b10 = 346219 := by decide +kernel
-private theorem c11 : value b11 = 292229 := by decide +kernel
-private theorem c12 : value b12 = 258987 := by decide +kernel
-private theorem c13 : value b13 = 199271 := by decide +kernel
-private theorem c14 : value b14 = 184359 := by decide +kernel
-private theorem c15 : value b15 = 141550 := by decide +kernel
-private theorem c16 : value b16 = 107478 := by decide +kernel
-private theorem c17 : value b17 = 85977 := by decide +kernel
-private theorem c18 : value b18 = 53200 := by decide +kernel
-private theorem c19 : value b19 = 35915 := by decide +kernel
-private theorem c20 : value b20 = 11644 := by decide +kernel
-private theorem c21 : value b21 = 32 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1490795 ∧ value b1 = 3707691 ∧ value b2 = 2121136 ∧ value b3 = 1458684 ∧ value b4 = 1094872 ∧ value b5 = 848230 ∧ value b6 = 699995 ∧ value b7 = 575050 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 496989 ∧ value b9 = 418371 ∧ value b10 = 346219 ∧ value b11 = 292229 ∧ value b12 = 258987 ∧ value b13 = 199271 ∧ value b14 = 184359 ∧ value b15 = 141550 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 107478 ∧ value b17 = 85977 ∧ value b18 = 53200 ∧ value b19 = 35915 ∧ value b20 = 11644 ∧ value b21 = 32 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 464532012 774 0 (21553+1) = 14628674 :=
-  to_semiprime table test 464532012 774 21553 22528 14628674 (by decide) eprefix22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 464532012 774 0 (21553+1) = 14628674 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21⟩
+  exact to_semiprime table test 464532012 774 21553 22528 14628674 (by decide) eprefix22
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21)
 end Anchor464532012
 
@@ -4344,31 +4343,26 @@ theorem v464532012 : semiprimePart table test 464532012 774 0 (21553+1) = 146286
 
 namespace Anchor471306557
 private abbrev value := currentSum table 471306557 778 21709
-private theorem c0 : value b0 = 1510727 := by decide +kernel
-private theorem c1 : value b1 = 3757461 := by decide +kernel
-private theorem c2 : value b2 = 2149839 := by decide +kernel
-private theorem c3 : value b3 = 1478846 := by decide +kernel
-private theorem c4 : value b4 = 1110218 := by decide +kernel
-private theorem c5 : value b5 = 860535 := by decide +kernel
-private theorem c6 : value b6 = 710513 := by decide +kernel
-private theorem c7 : value b7 = 583934 := by decide +kernel
-private theorem c8 : value b8 = 505250 := by decide +kernel
-private theorem c9 : value b9 = 425595 := by decide +kernel
-private theorem c10 : value b10 = 352585 := by decide +kernel
-private theorem c11 : value b11 = 298000 := by decide +kernel
-private theorem c12 : value b12 = 264548 := by decide +kernel
-private theorem c13 : value b13 = 204095 := by decide +kernel
-private theorem c14 : value b14 = 189345 := by decide +kernel
-private theorem c15 : value b15 = 145836 := by decide +kernel
-private theorem c16 : value b16 = 111363 := by decide +kernel
-private theorem c17 : value b17 = 90063 := by decide +kernel
-private theorem c18 : value b18 = 56346 := by decide +kernel
-private theorem c19 : value b19 = 39658 := by decide +kernel
-private theorem c20 : value b20 = 14921 := by decide +kernel
-private theorem c21 : value b21 = 527 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1510727 ∧ value b1 = 3757461 ∧ value b2 = 2149839 ∧ value b3 = 1478846 ∧ value b4 = 1110218 ∧ value b5 = 860535 ∧ value b6 = 710513 ∧ value b7 = 583934 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 505250 ∧ value b9 = 425595 ∧ value b10 = 352585 ∧ value b11 = 298000 ∧ value b12 = 264548 ∧ value b13 = 204095 ∧ value b14 = 189345 ∧ value b15 = 145836 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 111363 ∧ value b17 = 90063 ∧ value b18 = 56346 ∧ value b19 = 39658 ∧ value b20 = 14921 ∧ value b21 = 527 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 471306557 778 0 (21709+1) = 14860205 :=
-  to_semiprime table test 471306557 778 21709 22528 14860205 (by decide) eprefix22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 471306557 778 0 (21709+1) = 14860205 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21⟩
+  exact to_semiprime table test 471306557 778 21709 22528 14860205 (by decide) eprefix22
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21)
 end Anchor471306557
 
@@ -4376,37 +4370,30 @@ theorem v471306557 : semiprimePart table test 471306557 778 0 (21709+1) = 148602
 
 namespace Anchor477756544
 private abbrev value := currentSum table 477756544 781 21857
-private theorem c0 : value b0 = 1529826 := by decide +kernel
-private theorem c1 : value b1 = 3804697 := by decide +kernel
-private theorem c2 : value b2 = 2177278 := by decide +kernel
-private theorem c3 : value b3 = 1498063 := by decide +kernel
-private theorem c4 : value b4 = 1124953 := by decide +kernel
-private theorem c5 : value b5 = 872263 := by decide +kernel
-private theorem c6 : value b6 = 720485 := by decide +kernel
-private theorem c7 : value b7 = 592340 := by decide +kernel
-private theorem c8 : value b8 = 513078 := by decide +kernel
-private theorem c9 : value b9 = 432459 := by decide +kernel
-private theorem c10 : value b10 = 358585 := by decide +kernel
-private theorem c11 : value b11 = 303534 := by decide +kernel
-private theorem c12 : value b12 = 269782 := by decide +kernel
-private theorem c13 : value b13 = 208639 := by decide +kernel
-private theorem c14 : value b14 = 194211 := by decide +kernel
-private theorem c15 : value b15 = 149831 := by decide +kernel
-private theorem c16 : value b16 = 115184 := by decide +kernel
-private theorem c17 : value b17 = 93900 := by decide +kernel
-private theorem c18 : value b18 = 59320 := by decide +kernel
-private theorem c19 : value b19 = 43159 := by decide +kernel
-private theorem c20 : value b20 = 18083 := by decide +kernel
-private theorem c21 : value b21 = 1485 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1529826 ∧ value b1 = 3804697 ∧ value b2 = 2177278 ∧ value b3 = 1498063 ∧ value b4 = 1124953 ∧ value b5 = 872263 ∧ value b6 = 720485 ∧ value b7 = 592340 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 513078 ∧ value b9 = 432459 ∧ value b10 = 358585 ∧ value b11 = 303534 ∧ value b12 = 269782 ∧ value b13 = 208639 ∧ value b14 = 194211 ∧ value b15 = 149831 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 115184 ∧ value b17 = 93900 ∧ value b18 = 59320 ∧ value b19 = 43159 ∧ value b20 = 18083 ∧ value b21 = 1485 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 477756544 781 0 (21857+1) = 15081155 :=
-  to_semiprime table test 477756544 781 21857 22528 15081155 (by decide) eprefix22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 477756544 781 0 (21857+1) = 15081155 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21⟩
+  exact to_semiprime table test 477756544 781 21857 22528 15081155 (by decide) eprefix22
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21)
 end Anchor477756544
 
 theorem v477756544 : semiprimePart table test 477756544 781 0 (21857+1) = 15081155 := Anchor477756544.checked
-
-end
 
 end W854.IndexedGroup5
 
@@ -4420,37 +4407,30 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 6000000 in
-section
+
 
 namespace Anchor483887331
 private abbrev value := currentSum table 483887331 785 21997
-private theorem c0 : value b0 = 1547969 := by decide +kernel
-private theorem c1 : value b1 = 3849731 := by decide +kernel
-private theorem c2 : value b2 = 2203176 := by decide +kernel
-private theorem c3 : value b3 = 1516280 := by decide +kernel
-private theorem c4 : value b4 = 1138763 := by decide +kernel
-private theorem c5 : value b5 = 883352 := by decide +kernel
-private theorem c6 : value b6 = 729958 := by decide +kernel
-private theorem c7 : value b7 = 600347 := by decide +kernel
-private theorem c8 : value b8 = 520516 := by decide +kernel
-private theorem c9 : value b9 = 439076 := by decide +kernel
-private theorem c10 : value b10 = 364131 := by decide +kernel
-private theorem c11 : value b11 = 308897 := by decide +kernel
-private theorem c12 : value b12 = 274807 := by decide +kernel
-private theorem c13 : value b13 = 212879 := by decide +kernel
-private theorem c14 : value b14 = 198767 := by decide +kernel
-private theorem c15 : value b15 = 153684 := by decide +kernel
-private theorem c16 : value b16 = 118896 := by decide +kernel
-private theorem c17 : value b17 = 97453 := by decide +kernel
-private theorem c18 : value b18 = 62266 := by decide +kernel
-private theorem c19 : value b19 = 46425 := by decide +kernel
-private theorem c20 : value b20 = 20993 := by decide +kernel
-private theorem c21 : value b21 = 2787 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1547969 ∧ value b1 = 3849731 ∧ value b2 = 2203176 ∧ value b3 = 1516280 ∧ value b4 = 1138763 ∧ value b5 = 883352 ∧ value b6 = 729958 ∧ value b7 = 600347 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 520516 ∧ value b9 = 439076 ∧ value b10 = 364131 ∧ value b11 = 308897 ∧ value b12 = 274807 ∧ value b13 = 212879 ∧ value b14 = 198767 ∧ value b15 = 153684 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 118896 ∧ value b17 = 97453 ∧ value b18 = 62266 ∧ value b19 = 46425 ∧ value b20 = 20993 ∧ value b21 = 2787 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 483887331 785 0 (21997+1) = 15291153 :=
-  to_semiprime table test 483887331 785 21997 22528 15291153 (by decide) eprefix22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 483887331 785 0 (21997+1) = 15291153 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21⟩
+  exact to_semiprime table test 483887331 785 21997 22528 15291153 (by decide) eprefix22
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21)
 end Anchor483887331
 
@@ -4458,31 +4438,26 @@ theorem v483887331 : semiprimePart table test 483887331 785 0 (21997+1) = 152911
 
 namespace Anchor489716949
 private abbrev value := currentSum table 489716949 788 22129
-private theorem c0 : value b0 = 1514527 := by decide +kernel
-private theorem c1 : value b1 = 3892354 := by decide +kernel
-private theorem c2 : value b2 = 2227804 := by decide +kernel
-private theorem c3 : value b3 = 1533631 := by decide +kernel
-private theorem c4 : value b4 = 1151935 := by decide +kernel
-private theorem c5 : value b5 = 893947 := by decide +kernel
-private theorem c6 : value b6 = 738930 := by decide +kernel
-private theorem c7 : value b7 = 607907 := by decide +kernel
-private theorem c8 : value b8 = 527625 := by decide +kernel
-private theorem c9 : value b9 = 445346 := by decide +kernel
-private theorem c10 : value b10 = 369436 := by decide +kernel
-private theorem c11 : value b11 = 313935 := by decide +kernel
-private theorem c12 : value b12 = 279636 := by decide +kernel
-private theorem c13 : value b13 = 216831 := by decide +kernel
-private theorem c14 : value b14 = 203177 := by decide +kernel
-private theorem c15 : value b15 = 157352 := by decide +kernel
-private theorem c16 : value b16 = 122334 := by decide +kernel
-private theorem c17 : value b17 = 100892 := by decide +kernel
-private theorem c18 : value b18 = 65170 := by decide +kernel
-private theorem c19 : value b19 = 49393 := by decide +kernel
-private theorem c20 : value b20 = 23843 := by decide +kernel
-private theorem c21 : value b21 = 4364 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1514527 ∧ value b1 = 3892354 ∧ value b2 = 2227804 ∧ value b3 = 1533631 ∧ value b4 = 1151935 ∧ value b5 = 893947 ∧ value b6 = 738930 ∧ value b7 = 607907 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 527625 ∧ value b9 = 445346 ∧ value b10 = 369436 ∧ value b11 = 313935 ∧ value b12 = 279636 ∧ value b13 = 216831 ∧ value b14 = 203177 ∧ value b15 = 157352 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 122334 ∧ value b17 = 100892 ∧ value b18 = 65170 ∧ value b19 = 49393 ∧ value b20 = 23843 ∧ value b21 = 4364 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 489716949 788 0 (22129+1) = 15440369 :=
-  to_semiprime table test 489716949 788 22129 22528 15440369 (by decide) eprefix22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 489716949 788 0 (22129+1) = 15440369 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21⟩
+  exact to_semiprime table test 489716949 788 22129 22528 15440369 (by decide) eprefix22
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21)
 end Anchor489716949
 
@@ -4490,31 +4465,26 @@ theorem v489716949 : semiprimePart table test 489716949 788 0 (22129+1) = 154403
 
 namespace Anchor495253264
 private abbrev value := currentSum table 495253264 791 22254
-private theorem c0 : value b0 = 1530308 := by decide +kernel
-private theorem c1 : value b1 = 3932982 := by decide +kernel
-private theorem c2 : value b2 = 2251205 := by decide +kernel
-private theorem c3 : value b3 = 1550076 := by decide +kernel
-private theorem c4 : value b4 = 1164325 := by decide +kernel
-private theorem c5 : value b5 = 904008 := by decide +kernel
-private theorem c6 : value b6 = 747484 := by decide +kernel
-private theorem c7 : value b7 = 615036 := by decide +kernel
-private theorem c8 : value b8 = 534402 := by decide +kernel
-private theorem c9 : value b9 = 451238 := by decide +kernel
-private theorem c10 : value b10 = 374502 := by decide +kernel
-private theorem c11 : value b11 = 318646 := by decide +kernel
-private theorem c12 : value b12 = 284131 := by decide +kernel
-private theorem c13 : value b13 = 220707 := by decide +kernel
-private theorem c14 : value b14 = 207429 := by decide +kernel
-private theorem c15 : value b15 = 160846 := by decide +kernel
-private theorem c16 : value b16 = 125538 := by decide +kernel
-private theorem c17 : value b17 = 104060 := by decide +kernel
-private theorem c18 : value b18 = 67928 := by decide +kernel
-private theorem c19 : value b19 = 52129 := by decide +kernel
-private theorem c20 : value b20 = 26585 := by decide +kernel
-private theorem c21 : value b21 = 6195 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1530308 ∧ value b1 = 3932982 ∧ value b2 = 2251205 ∧ value b3 = 1550076 ∧ value b4 = 1164325 ∧ value b5 = 904008 ∧ value b6 = 747484 ∧ value b7 = 615036 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 534402 ∧ value b9 = 451238 ∧ value b10 = 374502 ∧ value b11 = 318646 ∧ value b12 = 284131 ∧ value b13 = 220707 ∧ value b14 = 207429 ∧ value b15 = 160846 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 125538 ∧ value b17 = 104060 ∧ value b18 = 67928 ∧ value b19 = 52129 ∧ value b20 = 26585 ∧ value b21 = 6195 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 495253264 791 0 (22254+1) = 15629760 :=
-  to_semiprime table test 495253264 791 22254 22528 15629760 (by decide) eprefix22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 495253264 791 0 (22254+1) = 15629760 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21⟩
+  exact to_semiprime table test 495253264 791 22254 22528 15629760 (by decide) eprefix22
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21)
 end Anchor495253264
 
@@ -4522,31 +4492,26 @@ theorem v495253264 : semiprimePart table test 495253264 791 0 (22254+1) = 156297
 
 namespace Anchor500510450
 private abbrev value := currentSum table 500510450 793 22372
-private theorem c0 : value b0 = 1545268 := by decide +kernel
-private theorem c1 : value b1 = 3971496 := by decide +kernel
-private theorem c2 : value b2 = 2273401 := by decide +kernel
-private theorem c3 : value b3 = 1565633 := by decide +kernel
-private theorem c4 : value b4 = 1176173 := by decide +kernel
-private theorem c5 : value b5 = 913543 := by decide +kernel
-private theorem c6 : value b6 = 755631 := by decide +kernel
-private theorem c7 : value b7 = 621794 := by decide +kernel
-private theorem c8 : value b8 = 540766 := by decide +kernel
-private theorem c9 : value b9 = 456836 := by decide +kernel
-private theorem c10 : value b10 = 379314 := by decide +kernel
-private theorem c11 : value b11 = 323227 := by decide +kernel
-private theorem c12 : value b12 = 288327 := by decide +kernel
-private theorem c13 : value b13 = 224303 := by decide +kernel
-private theorem c14 : value b14 = 211423 := by decide +kernel
-private theorem c15 : value b15 = 164204 := by decide +kernel
-private theorem c16 : value b16 = 128580 := by decide +kernel
-private theorem c17 : value b17 = 107056 := by decide +kernel
-private theorem c18 : value b18 = 70572 := by decide +kernel
-private theorem c19 : value b19 = 54709 := by decide +kernel
-private theorem c20 : value b20 = 29155 := by decide +kernel
-private theorem c21 : value b21 = 8276 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1545268 ∧ value b1 = 3971496 ∧ value b2 = 2273401 ∧ value b3 = 1565633 ∧ value b4 = 1176173 ∧ value b5 = 913543 ∧ value b6 = 755631 ∧ value b7 = 621794 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 540766 ∧ value b9 = 456836 ∧ value b10 = 379314 ∧ value b11 = 323227 ∧ value b12 = 288327 ∧ value b13 = 224303 ∧ value b14 = 211423 ∧ value b15 = 164204 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 128580 ∧ value b17 = 107056 ∧ value b18 = 70572 ∧ value b19 = 54709 ∧ value b20 = 29155 ∧ value b21 = 8276 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 500510450 793 0 (22372+1) = 15809687 :=
-  to_semiprime table test 500510450 793 22372 22528 15809687 (by decide) eprefix22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 500510450 793 0 (22372+1) = 15809687 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21⟩
+  exact to_semiprime table test 500510450 793 22372 22528 15809687 (by decide) eprefix22
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21)
 end Anchor500510450
 
@@ -4554,31 +4519,26 @@ theorem v500510450 : semiprimePart table test 500510450 793 0 (22372+1) = 158096
 
 namespace Anchor505498615
 private abbrev value := currentSum table 505498615 796 22483
-private theorem c0 : value b0 = 1559529 := by decide +kernel
-private theorem c1 : value b1 = 4007940 := by decide +kernel
-private theorem c2 : value b2 = 2294508 := by decide +kernel
-private theorem c3 : value b3 = 1580408 := by decide +kernel
-private theorem c4 : value b4 = 1187494 := by decide +kernel
-private theorem c5 : value b5 = 922541 := by decide +kernel
-private theorem c6 : value b6 = 763404 := by decide +kernel
-private theorem c7 : value b7 = 628311 := by decide +kernel
-private theorem c8 : value b8 = 546775 := by decide +kernel
-private theorem c9 : value b9 = 462169 := by decide +kernel
-private theorem c10 : value b10 = 383898 := by decide +kernel
-private theorem c11 : value b11 = 327598 := by decide +kernel
-private theorem c12 : value b12 = 292281 := by decide +kernel
-private theorem c13 : value b13 = 227814 := by decide +kernel
-private theorem c14 : value b14 = 215104 := by decide +kernel
-private theorem c15 : value b15 = 167474 := by decide +kernel
-private theorem c16 : value b16 = 131365 := by decide +kernel
-private theorem c17 : value b17 = 110034 := by decide +kernel
-private theorem c18 : value b18 = 73014 := by decide +kernel
-private theorem c19 : value b19 = 57234 := by decide +kernel
-private theorem c20 : value b20 = 31560 := by decide +kernel
-private theorem c21 : value b21 = 10465 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1559529 ∧ value b1 = 4007940 ∧ value b2 = 2294508 ∧ value b3 = 1580408 ∧ value b4 = 1187494 ∧ value b5 = 922541 ∧ value b6 = 763404 ∧ value b7 = 628311 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 546775 ∧ value b9 = 462169 ∧ value b10 = 383898 ∧ value b11 = 327598 ∧ value b12 = 292281 ∧ value b13 = 227814 ∧ value b14 = 215104 ∧ value b15 = 167474 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 131365 ∧ value b17 = 110034 ∧ value b18 = 73014 ∧ value b19 = 57234 ∧ value b20 = 31560 ∧ value b21 = 10465 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 505498615 796 0 (22483+1) = 15980920 :=
-  to_semiprime table test 505498615 796 22483 22528 15980920 (by decide) eprefix22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 505498615 796 0 (22483+1) = 15980920 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21⟩
+  exact to_semiprime table test 505498615 796 22483 22528 15980920 (by decide) eprefix22
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21)
 end Anchor505498615
 
@@ -4586,32 +4546,26 @@ theorem v505498615 : semiprimePart table test 505498615 796 0 (22483+1) = 159809
 
 namespace Anchor510218937
 private abbrev value := currentSum table 510218937 799 22588
-private theorem c0 : value b0 = 1520938 := by decide +kernel
-private theorem c1 : value b1 = 4042514 := by decide +kernel
-private theorem c2 : value b2 = 2314342 := by decide +kernel
-private theorem c3 : value b3 = 1594273 := by decide +kernel
-private theorem c4 : value b4 = 1198115 := by decide +kernel
-private theorem c5 : value b5 = 931036 := by decide +kernel
-private theorem c6 : value b6 = 770793 := by decide +kernel
-private theorem c7 : value b7 = 634401 := by decide +kernel
-private theorem c8 : value b8 = 552440 := by decide +kernel
-private theorem c9 : value b9 = 467187 := by decide +kernel
-private theorem c10 : value b10 = 388265 := by decide +kernel
-private theorem c11 : value b11 = 331681 := by decide +kernel
-private theorem c12 : value b12 = 296097 := by decide +kernel
-private theorem c13 : value b13 = 231050 := by decide +kernel
-private theorem c14 : value b14 = 218596 := by decide +kernel
-private theorem c15 : value b15 = 170599 := by decide +kernel
-private theorem c16 : value b16 = 133997 := by decide +kernel
-private theorem c17 : value b17 = 112872 := by decide +kernel
-private theorem c18 : value b18 = 75287 := by decide +kernel
-private theorem c19 : value b19 = 59686 := by decide +kernel
-private theorem c20 : value b20 = 33819 := by decide +kernel
-private theorem c21 : value b21 = 12702 := by decide +kernel
-private theorem c22 : value b22 = 43 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1520938 ∧ value b1 = 4042514 ∧ value b2 = 2314342 ∧ value b3 = 1594273 ∧ value b4 = 1198115 ∧ value b5 = 931036 ∧ value b6 = 770793 ∧ value b7 = 634401 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 552440 ∧ value b9 = 467187 ∧ value b10 = 388265 ∧ value b11 = 331681 ∧ value b12 = 296097 ∧ value b13 = 231050 ∧ value b14 = 218596 ∧ value b15 = 170599 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 133997 ∧ value b17 = 112872 ∧ value b18 = 75287 ∧ value b19 = 59686 ∧ value b20 = 33819 ∧ value b21 = 12702 ∧ value b22 = 43 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 510218937 799 0 (22588+1) = 16090733 :=
-  to_semiprime table test 510218937 799 22588 23552 16090733 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 510218937 799 0 (22588+1) = 16090733 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 510218937 799 22588 23552 16090733 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor510218937
 
@@ -4619,32 +4573,26 @@ theorem v510218937 : semiprimePart table test 510218937 799 0 (22588+1) = 160907
 
 namespace Anchor514690397
 private abbrev value := currentSum table 514690397 801 22686
-private theorem c0 : value b0 = 1533147 := by decide +kernel
-private theorem c1 : value b1 = 4075240 := by decide +kernel
-private theorem c2 : value b2 = 2333253 := by decide +kernel
-private theorem c3 : value b3 = 1607399 := by decide +kernel
-private theorem c4 : value b4 = 1208226 := by decide +kernel
-private theorem c5 : value b5 = 939101 := by decide +kernel
-private theorem c6 : value b6 = 777714 := by decide +kernel
-private theorem c7 : value b7 = 640277 := by decide +kernel
-private theorem c8 : value b8 = 557852 := by decide +kernel
-private theorem c9 : value b9 = 471869 := by decide +kernel
-private theorem c10 : value b10 = 392424 := by decide +kernel
-private theorem c11 : value b11 = 335515 := by decide +kernel
-private theorem c12 : value b12 = 299734 := by decide +kernel
-private theorem c13 : value b13 = 234161 := by decide +kernel
-private theorem c14 : value b14 = 221873 := by decide +kernel
-private theorem c15 : value b15 = 173491 := by decide +kernel
-private theorem c16 : value b16 = 136543 := by decide +kernel
-private theorem c17 : value b17 = 115574 := by decide +kernel
-private theorem c18 : value b18 = 77451 := by decide +kernel
-private theorem c19 : value b19 = 62068 := by decide +kernel
-private theorem c20 : value b20 = 35861 := by decide +kernel
-private theorem c21 : value b21 = 14837 := by decide +kernel
-private theorem c22 : value b22 = 308 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1533147 ∧ value b1 = 4075240 ∧ value b2 = 2333253 ∧ value b3 = 1607399 ∧ value b4 = 1208226 ∧ value b5 = 939101 ∧ value b6 = 777714 ∧ value b7 = 640277 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 557852 ∧ value b9 = 471869 ∧ value b10 = 392424 ∧ value b11 = 335515 ∧ value b12 = 299734 ∧ value b13 = 234161 ∧ value b14 = 221873 ∧ value b15 = 173491 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 136543 ∧ value b17 = 115574 ∧ value b18 = 77451 ∧ value b19 = 62068 ∧ value b20 = 35861 ∧ value b21 = 14837 ∧ value b22 = 308 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 514690397 801 0 (22686+1) = 16243918 :=
-  to_semiprime table test 514690397 801 22686 23552 16243918 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 514690397 801 0 (22686+1) = 16243918 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 514690397 801 22686 23552 16243918 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor514690397
 
@@ -4652,38 +4600,30 @@ theorem v514690397 : semiprimePart table test 514690397 801 0 (22686+1) = 162439
 
 namespace Anchor518919911
 private abbrev value := currentSum table 518919911 803 22779
-private theorem c0 : value b0 = 1544710 := by decide +kernel
-private theorem c1 : value b1 = 4106065 := by decide +kernel
-private theorem c2 : value b2 = 2351137 := by decide +kernel
-private theorem c3 : value b3 = 1619842 := by decide +kernel
-private theorem c4 : value b4 = 1217725 := by decide +kernel
-private theorem c5 : value b5 = 946658 := by decide +kernel
-private theorem c6 : value b6 = 784197 := by decide +kernel
-private theorem c7 : value b7 = 645813 := by decide +kernel
-private theorem c8 : value b8 = 562864 := by decide +kernel
-private theorem c9 : value b9 = 476327 := by decide +kernel
-private theorem c10 : value b10 = 396373 := by decide +kernel
-private theorem c11 : value b11 = 339048 := by decide +kernel
-private theorem c12 : value b12 = 303256 := by decide +kernel
-private theorem c13 : value b13 = 237057 := by decide +kernel
-private theorem c14 : value b14 = 224895 := by decide +kernel
-private theorem c15 : value b15 = 176312 := by decide +kernel
-private theorem c16 : value b16 = 138926 := by decide +kernel
-private theorem c17 : value b17 = 118059 := by decide +kernel
-private theorem c18 : value b18 = 79524 := by decide +kernel
-private theorem c19 : value b19 = 64293 := by decide +kernel
-private theorem c20 : value b20 = 37757 := by decide +kernel
-private theorem c21 : value b21 = 16875 := by decide +kernel
-private theorem c22 : value b22 = 723 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1544710 ∧ value b1 = 4106065 ∧ value b2 = 2351137 ∧ value b3 = 1619842 ∧ value b4 = 1217725 ∧ value b5 = 946658 ∧ value b6 = 784197 ∧ value b7 = 645813 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 562864 ∧ value b9 = 476327 ∧ value b10 = 396373 ∧ value b11 = 339048 ∧ value b12 = 303256 ∧ value b13 = 237057 ∧ value b14 = 224895 ∧ value b15 = 176312 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 138926 ∧ value b17 = 118059 ∧ value b18 = 79524 ∧ value b19 = 64293 ∧ value b20 = 37757 ∧ value b21 = 16875 ∧ value b22 = 723 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 518919911 803 0 (22779+1) = 16388436 :=
-  to_semiprime table test 518919911 803 22779 23552 16388436 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 518919911 803 0 (22779+1) = 16388436 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 518919911 803 22779 23552 16388436 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor518919911
 
 theorem v518919911 : semiprimePart table test 518919911 803 0 (22779+1) = 16388436 := Anchor518919911.checked
-
-end
 
 end W854.IndexedGroup6
 
@@ -4697,38 +4637,30 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 6000000 in
-section
+
 
 namespace Anchor522929443
 private abbrev value := currentSum table 522929443 805 22867
-private theorem c0 : value b0 = 1555655 := by decide +kernel
-private theorem c1 : value b1 = 4135266 := by decide +kernel
-private theorem c2 : value b2 = 2368042 := by decide +kernel
-private theorem c3 : value b3 = 1631628 := by decide +kernel
-private theorem c4 : value b4 = 1226769 := by decide +kernel
-private theorem c5 : value b5 = 953912 := by decide +kernel
-private theorem c6 : value b6 = 790359 := by decide +kernel
-private theorem c7 : value b7 = 651037 := by decide +kernel
-private theorem c8 : value b8 = 567654 := by decide +kernel
-private theorem c9 : value b9 = 480579 := by decide +kernel
-private theorem c10 : value b10 = 400088 := by decide +kernel
-private theorem c11 : value b11 = 342389 := by decide +kernel
-private theorem c12 : value b12 = 306555 := by decide +kernel
-private theorem c13 : value b13 = 239841 := by decide +kernel
-private theorem c14 : value b14 = 227684 := by decide +kernel
-private theorem c15 : value b15 = 179015 := by decide +kernel
-private theorem c16 : value b16 = 141231 := by decide +kernel
-private theorem c17 : value b17 = 120406 := by decide +kernel
-private theorem c18 : value b18 = 81446 := by decide +kernel
-private theorem c19 : value b19 = 66450 := by decide +kernel
-private theorem c20 : value b20 = 39478 := by decide +kernel
-private theorem c21 : value b21 = 18875 := by decide +kernel
-private theorem c22 : value b22 = 1322 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1555655 ∧ value b1 = 4135266 ∧ value b2 = 2368042 ∧ value b3 = 1631628 ∧ value b4 = 1226769 ∧ value b5 = 953912 ∧ value b6 = 790359 ∧ value b7 = 651037 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 567654 ∧ value b9 = 480579 ∧ value b10 = 400088 ∧ value b11 = 342389 ∧ value b12 = 306555 ∧ value b13 = 239841 ∧ value b14 = 227684 ∧ value b15 = 179015 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 141231 ∧ value b17 = 120406 ∧ value b18 = 81446 ∧ value b19 = 66450 ∧ value b20 = 39478 ∧ value b21 = 18875 ∧ value b22 = 1322 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 522929443 805 0 (22867+1) = 16525681 :=
-  to_semiprime table test 522929443 805 22867 23552 16525681 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 522929443 805 0 (22867+1) = 16525681 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 522929443 805 22867 23552 16525681 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor522929443
 
@@ -4736,32 +4668,26 @@ theorem v522929443 : semiprimePart table test 522929443 805 0 (22867+1) = 165256
 
 namespace Anchor526723610
 private abbrev value := currentSum table 526723610 807 22950
-private theorem c0 : value b0 = 1566023 := by decide +kernel
-private theorem c1 : value b1 = 4162956 := by decide +kernel
-private theorem c2 : value b2 = 2384044 := by decide +kernel
-private theorem c3 : value b3 = 1642737 := by decide +kernel
-private theorem c4 : value b4 = 1235299 := by decide +kernel
-private theorem c5 : value b5 = 960815 := by decide +kernel
-private theorem c6 : value b6 = 796179 := by decide +kernel
-private theorem c7 : value b7 = 655938 := by decide +kernel
-private theorem c8 : value b8 = 572194 := by decide +kernel
-private theorem c9 : value b9 = 484679 := by decide +kernel
-private theorem c10 : value b10 = 403598 := by decide +kernel
-private theorem c11 : value b11 = 345490 := by decide +kernel
-private theorem c12 : value b12 = 309732 := by decide +kernel
-private theorem c13 : value b13 = 242456 := by decide +kernel
-private theorem c14 : value b14 = 230408 := by decide +kernel
-private theorem c15 : value b15 = 181569 := by decide +kernel
-private theorem c16 : value b16 = 143355 := by decide +kernel
-private theorem c17 : value b17 = 122638 := by decide +kernel
-private theorem c18 : value b18 = 83216 := by decide +kernel
-private theorem c19 : value b19 = 68497 := by decide +kernel
-private theorem c20 : value b20 = 41150 := by decide +kernel
-private theorem c21 : value b21 = 20673 := by decide +kernel
-private theorem c22 : value b22 = 2025 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1566023 ∧ value b1 = 4162956 ∧ value b2 = 2384044 ∧ value b3 = 1642737 ∧ value b4 = 1235299 ∧ value b5 = 960815 ∧ value b6 = 796179 ∧ value b7 = 655938 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 572194 ∧ value b9 = 484679 ∧ value b10 = 403598 ∧ value b11 = 345490 ∧ value b12 = 309732 ∧ value b13 = 242456 ∧ value b14 = 230408 ∧ value b15 = 181569 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 143355 ∧ value b17 = 122638 ∧ value b18 = 83216 ∧ value b19 = 68497 ∧ value b20 = 41150 ∧ value b21 = 20673 ∧ value b22 = 2025 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 526723610 807 0 (22950+1) = 16655671 :=
-  to_semiprime table test 526723610 807 22950 23552 16655671 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 526723610 807 0 (22950+1) = 16655671 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 526723610 807 22950 23552 16655671 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor526723610
 
@@ -4769,32 +4695,26 @@ theorem v526723610 : semiprimePart table test 526723610 807 0 (22950+1) = 166556
 
 namespace Anchor530314458
 private abbrev value := currentSum table 530314458 809 23028
-private theorem c0 : value b0 = 1522742 := by decide +kernel
-private theorem c1 : value b1 = 4189041 := by decide +kernel
-private theorem c2 : value b2 = 2399153 := by decide +kernel
-private theorem c3 : value b3 = 1653290 := by decide +kernel
-private theorem c4 : value b4 = 1243303 := by decide +kernel
-private theorem c5 : value b5 = 967318 := by decide +kernel
-private theorem c6 : value b6 = 801667 := by decide +kernel
-private theorem c7 : value b7 = 660591 := by decide +kernel
-private theorem c8 : value b8 = 576362 := by decide +kernel
-private theorem c9 : value b9 = 488528 := by decide +kernel
-private theorem c10 : value b10 = 406974 := by decide +kernel
-private theorem c11 : value b11 = 348419 := by decide +kernel
-private theorem c12 : value b12 = 312765 := by decide +kernel
-private theorem c13 : value b13 = 244901 := by decide +kernel
-private theorem c14 : value b14 = 233000 := by decide +kernel
-private theorem c15 : value b15 = 183983 := by decide +kernel
-private theorem c16 : value b16 = 145406 := by decide +kernel
-private theorem c17 : value b17 = 124675 := by decide +kernel
-private theorem c18 : value b18 = 84957 := by decide +kernel
-private theorem c19 : value b19 = 70419 := by decide +kernel
-private theorem c20 : value b20 = 42759 := by decide +kernel
-private theorem c21 : value b21 = 22406 := by decide +kernel
-private theorem c22 : value b22 = 2749 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1522742 ∧ value b1 = 4189041 ∧ value b2 = 2399153 ∧ value b3 = 1653290 ∧ value b4 = 1243303 ∧ value b5 = 967318 ∧ value b6 = 801667 ∧ value b7 = 660591 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 576362 ∧ value b9 = 488528 ∧ value b10 = 406974 ∧ value b11 = 348419 ∧ value b12 = 312765 ∧ value b13 = 244901 ∧ value b14 = 233000 ∧ value b15 = 183983 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 145406 ∧ value b17 = 124675 ∧ value b18 = 84957 ∧ value b19 = 70419 ∧ value b20 = 42759 ∧ value b21 = 22406 ∧ value b22 = 2749 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 530314458 809 0 (23028+1) = 16725408 :=
-  to_semiprime table test 530314458 809 23028 23552 16725408 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 530314458 809 0 (23028+1) = 16725408 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 530314458 809 23028 23552 16725408 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor530314458
 
@@ -4802,32 +4722,26 @@ theorem v530314458 : semiprimePart table test 530314458 809 0 (23028+1) = 167254
 
 namespace Anchor533714679
 private abbrev value := currentSum table 533714679 811 23102
-private theorem c0 : value b0 = 1478490 := by decide +kernel
-private theorem c1 : value b1 = 4213836 := by decide +kernel
-private theorem c2 : value b2 = 2413482 := by decide +kernel
-private theorem c3 : value b3 = 1663247 := by decide +kernel
-private theorem c4 : value b4 = 1250993 := by decide +kernel
-private theorem c5 : value b5 = 973362 := by decide +kernel
-private theorem c6 : value b6 = 806888 := by decide +kernel
-private theorem c7 : value b7 = 665104 := by decide +kernel
-private theorem c8 : value b8 = 580327 := by decide +kernel
-private theorem c9 : value b9 = 492135 := by decide +kernel
-private theorem c10 : value b10 = 410203 := by decide +kernel
-private theorem c11 : value b11 = 351167 := by decide +kernel
-private theorem c12 : value b12 = 315603 := by decide +kernel
-private theorem c13 : value b13 = 247242 := by decide +kernel
-private theorem c14 : value b14 = 235464 := by decide +kernel
-private theorem c15 : value b15 = 186239 := by decide +kernel
-private theorem c16 : value b16 = 147403 := by decide +kernel
-private theorem c17 : value b17 = 126558 := by decide +kernel
-private theorem c18 : value b18 = 86632 := by decide +kernel
-private theorem c19 : value b19 = 72189 := by decide +kernel
-private theorem c20 : value b20 = 44353 := by decide +kernel
-private theorem c21 : value b21 = 23994 := by decide +kernel
-private theorem c22 : value b22 = 3573 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1478490 ∧ value b1 = 4213836 ∧ value b2 = 2413482 ∧ value b3 = 1663247 ∧ value b4 = 1250993 ∧ value b5 = 973362 ∧ value b6 = 806888 ∧ value b7 = 665104 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 580327 ∧ value b9 = 492135 ∧ value b10 = 410203 ∧ value b11 = 351167 ∧ value b12 = 315603 ∧ value b13 = 247242 ∧ value b14 = 235464 ∧ value b15 = 186239 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 147403 ∧ value b17 = 126558 ∧ value b18 = 86632 ∧ value b19 = 72189 ∧ value b20 = 44353 ∧ value b21 = 23994 ∧ value b22 = 3573 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 533714679 811 0 (23102+1) = 16788484 :=
-  to_semiprime table test 533714679 811 23102 23552 16788484 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 533714679 811 0 (23102+1) = 16788484 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 533714679 811 23102 23552 16788484 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor533714679
 
@@ -4835,32 +4749,26 @@ theorem v533714679 : semiprimePart table test 533714679 811 0 (23102+1) = 167884
 
 namespace Anchor536927180
 private abbrev value := currentSum table 536927180 812 23171
-private theorem c0 : value b0 = 1486641 := by decide +kernel
-private theorem c1 : value b1 = 4237165 := by decide +kernel
-private theorem c2 : value b2 = 2426907 := by decide +kernel
-private theorem c3 : value b3 = 1672642 := by decide +kernel
-private theorem c4 : value b4 = 1258198 := by decide +kernel
-private theorem c5 : value b5 = 979107 := by decide +kernel
-private theorem c6 : value b6 = 811777 := by decide +kernel
-private theorem c7 : value b7 = 669289 := by decide +kernel
-private theorem c8 : value b8 = 584072 := by decide +kernel
-private theorem c9 : value b9 = 495610 := by decide +kernel
-private theorem c10 : value b10 = 413221 := by decide +kernel
-private theorem c11 : value b11 = 353861 := by decide +kernel
-private theorem c12 : value b12 = 318233 := by decide +kernel
-private theorem c13 : value b13 = 249415 := by decide +kernel
-private theorem c14 : value b14 = 237769 := by decide +kernel
-private theorem c15 : value b15 = 188349 := by decide +kernel
-private theorem c16 : value b16 = 149331 := by decide +kernel
-private theorem c17 : value b17 = 128350 := by decide +kernel
-private theorem c18 : value b18 = 88222 := by decide +kernel
-private theorem c19 : value b19 = 73847 := by decide +kernel
-private theorem c20 : value b20 = 45856 := by decide +kernel
-private theorem c21 : value b21 = 25421 := by decide +kernel
-private theorem c22 : value b22 = 4471 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1486641 ∧ value b1 = 4237165 ∧ value b2 = 2426907 ∧ value b3 = 1672642 ∧ value b4 = 1258198 ∧ value b5 = 979107 ∧ value b6 = 811777 ∧ value b7 = 669289 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 584072 ∧ value b9 = 495610 ∧ value b10 = 413221 ∧ value b11 = 353861 ∧ value b12 = 318233 ∧ value b13 = 249415 ∧ value b14 = 237769 ∧ value b15 = 188349 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 149331 ∧ value b17 = 128350 ∧ value b18 = 88222 ∧ value b19 = 73847 ∧ value b20 = 45856 ∧ value b21 = 25421 ∧ value b22 = 4471 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 536927180 812 0 (23171+1) = 16897754 :=
-  to_semiprime table test 536927180 812 23171 23552 16897754 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 536927180 812 0 (23171+1) = 16897754 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 536927180 812 23171 23552 16897754 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor536927180
 
@@ -4868,32 +4776,26 @@ theorem v536927180 : semiprimePart table test 536927180 812 0 (23171+1) = 168977
 
 namespace Anchor539968529
 private abbrev value := currentSum table 539968529 814 23237
-private theorem c0 : value b0 = 1494335 := by decide +kernel
-private theorem c1 : value b1 = 4259285 := by decide +kernel
-private theorem c2 : value b2 = 2439707 := by decide +kernel
-private theorem c3 : value b3 = 1681551 := by decide +kernel
-private theorem c4 : value b4 = 1265035 := by decide +kernel
-private theorem c5 : value b5 = 984591 := by decide +kernel
-private theorem c6 : value b6 = 816416 := by decide +kernel
-private theorem c7 : value b7 = 673286 := by decide +kernel
-private theorem c8 : value b8 = 587603 := by decide +kernel
-private theorem c9 : value b9 = 498896 := by decide +kernel
-private theorem c10 : value b10 = 416034 := by decide +kernel
-private theorem c11 : value b11 = 356348 := by decide +kernel
-private theorem c12 : value b12 = 320759 := by decide +kernel
-private theorem c13 : value b13 = 251502 := by decide +kernel
-private theorem c14 : value b14 = 239950 := by decide +kernel
-private theorem c15 : value b15 = 190338 := by decide +kernel
-private theorem c16 : value b16 = 151107 := by decide +kernel
-private theorem c17 : value b17 = 130053 := by decide +kernel
-private theorem c18 : value b18 = 89791 := by decide +kernel
-private theorem c19 : value b19 = 75391 := by decide +kernel
-private theorem c20 : value b20 = 47314 := by decide +kernel
-private theorem c21 : value b21 = 26774 := by decide +kernel
-private theorem c22 : value b22 = 5419 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1494335 ∧ value b1 = 4259285 ∧ value b2 = 2439707 ∧ value b3 = 1681551 ∧ value b4 = 1265035 ∧ value b5 = 984591 ∧ value b6 = 816416 ∧ value b7 = 673286 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 587603 ∧ value b9 = 498896 ∧ value b10 = 416034 ∧ value b11 = 356348 ∧ value b12 = 320759 ∧ value b13 = 251502 ∧ value b14 = 239950 ∧ value b15 = 190338 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 151107 ∧ value b17 = 130053 ∧ value b18 = 89791 ∧ value b19 = 75391 ∧ value b20 = 47314 ∧ value b21 = 26774 ∧ value b22 = 5419 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 539968529 814 0 (23237+1) = 17001485 :=
-  to_semiprime table test 539968529 814 23237 23552 17001485 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 539968529 814 0 (23237+1) = 17001485 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 539968529 814 23237 23552 17001485 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor539968529
 
@@ -4901,32 +4803,26 @@ theorem v539968529 : semiprimePart table test 539968529 814 0 (23237+1) = 170014
 
 namespace Anchor542842602
 private abbrev value := currentSum table 542842602 815 23298
-private theorem c0 : value b0 = 1501665 := by decide +kernel
-private theorem c1 : value b1 = 4280334 := by decide +kernel
-private theorem c2 : value b2 = 2451784 := by decide +kernel
-private theorem c3 : value b3 = 1689908 := by decide +kernel
-private theorem c4 : value b4 = 1271548 := by decide +kernel
-private theorem c5 : value b5 = 989782 := by decide +kernel
-private theorem c6 : value b6 = 820838 := by decide +kernel
-private theorem c7 : value b7 = 677031 := by decide +kernel
-private theorem c8 : value b8 = 590963 := by decide +kernel
-private theorem c9 : value b9 = 501950 := by decide +kernel
-private theorem c10 : value b10 = 418698 := by decide +kernel
-private theorem c11 : value b11 = 358743 := by decide +kernel
-private theorem c12 : value b12 = 323155 := by decide +kernel
-private theorem c13 : value b13 = 253399 := by decide +kernel
-private theorem c14 : value b14 = 242069 := by decide +kernel
-private theorem c15 : value b15 = 192214 := by decide +kernel
-private theorem c16 : value b16 = 152828 := by decide +kernel
-private theorem c17 : value b17 = 131621 := by decide +kernel
-private theorem c18 : value b18 = 91218 := by decide +kernel
-private theorem c19 : value b19 = 76880 := by decide +kernel
-private theorem c20 : value b20 = 48695 := by decide +kernel
-private theorem c21 : value b21 = 28009 := by decide +kernel
-private theorem c22 : value b22 = 6408 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1501665 ∧ value b1 = 4280334 ∧ value b2 = 2451784 ∧ value b3 = 1689908 ∧ value b4 = 1271548 ∧ value b5 = 989782 ∧ value b6 = 820838 ∧ value b7 = 677031 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 590963 ∧ value b9 = 501950 ∧ value b10 = 418698 ∧ value b11 = 358743 ∧ value b12 = 323155 ∧ value b13 = 253399 ∧ value b14 = 242069 ∧ value b15 = 192214 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 152828 ∧ value b17 = 131621 ∧ value b18 = 91218 ∧ value b19 = 76880 ∧ value b20 = 48695 ∧ value b21 = 28009 ∧ value b22 = 6408 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 542842602 815 0 (23298+1) = 17099740 :=
-  to_semiprime table test 542842602 815 23298 23552 17099740 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 542842602 815 0 (23298+1) = 17099740 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 542842602 815 23298 23552 17099740 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor542842602
 
@@ -4934,38 +4830,30 @@ theorem v542842602 : semiprimePart table test 542842602 815 0 (23298+1) = 170997
 
 namespace Anchor545554662
 private abbrev value := currentSum table 545554662 817 23357
-private theorem c0 : value b0 = 1508571 := by decide +kernel
-private theorem c1 : value b1 = 4300061 := by decide +kernel
-private theorem c2 : value b2 = 2463109 := by decide +kernel
-private theorem c3 : value b3 = 1697941 := by decide +kernel
-private theorem c4 : value b4 = 1277606 := by decide +kernel
-private theorem c5 : value b5 = 994653 := by decide +kernel
-private theorem c6 : value b6 = 824976 := by decide +kernel
-private theorem c7 : value b7 = 680642 := by decide +kernel
-private theorem c8 : value b8 = 594153 := by decide +kernel
-private theorem c9 : value b9 = 504846 := by decide +kernel
-private theorem c10 : value b10 = 421252 := by decide +kernel
-private theorem c11 : value b11 = 360949 := by decide +kernel
-private theorem c12 : value b12 = 325395 := by decide +kernel
-private theorem c13 : value b13 = 255233 := by decide +kernel
-private theorem c14 : value b14 = 244003 := by decide +kernel
-private theorem c15 : value b15 = 193968 := by decide +kernel
-private theorem c16 : value b16 = 154410 := by decide +kernel
-private theorem c17 : value b17 = 133173 := by decide +kernel
-private theorem c18 : value b18 = 92552 := by decide +kernel
-private theorem c19 : value b19 = 78312 := by decide +kernel
-private theorem c20 : value b20 = 49976 := by decide +kernel
-private theorem c21 : value b21 = 29148 := by decide +kernel
-private theorem c22 : value b22 = 7473 := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk0 : value b0 = 1508571 ∧ value b1 = 4300061 ∧ value b2 = 2463109 ∧ value b3 = 1697941 ∧ value b4 = 1277606 ∧ value b5 = 994653 ∧ value b6 = 824976 ∧ value b7 = 680642 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk1 : value b8 = 594153 ∧ value b9 = 504846 ∧ value b10 = 421252 ∧ value b11 = 360949 ∧ value b12 = 325395 ∧ value b13 = 255233 ∧ value b14 = 244003 ∧ value b15 = 193968 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+private theorem chunk2 : value b16 = 154410 ∧ value b17 = 133173 ∧ value b18 = 92552 ∧ value b19 = 78312 ∧ value b20 = 49976 ∧ value b21 = 29148 ∧ value b22 = 7473 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
-theorem checked : semiprimePart table test 545554662 817 0 (23357+1) = 17192402 :=
-  to_semiprime table test 545554662 817 23357 23552 17192402 (by decide) eprefix23
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+theorem checked : semiprimePart table test 545554662 817 0 (23357+1) = 17192402 := by
+  rcases chunk0 with ⟨c0, c1, c2, c3, c4, c5, c6, c7⟩
+  rcases chunk1 with ⟨c8, c9, c10, c11, c12, c13, c14, c15⟩
+  rcases chunk2 with ⟨c16, c17, c18, c19, c20, c21, c22⟩
+  exact to_semiprime table test 545554662 817 23357 23552 17192402 (by decide) eprefix23
     (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (combine (c0) c1) c2) c3) c4) c5) c6) c7) c8) c9) c10) c11) c12) c13) c14) c15) c16) c17) c18) c19) c20) c21) c22)
 end Anchor545554662
 
 theorem v545554662 : semiprimePart table test 545554662 817 0 (23357+1) = 17192402 := Anchor545554662.checked
-
-end
 
 end W854.IndexedGroup7
 
