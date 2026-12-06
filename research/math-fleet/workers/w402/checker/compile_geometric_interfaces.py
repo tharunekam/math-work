@@ -9,7 +9,7 @@ import sys
 import time
 
 
-ROOTS = ["ConditionalRows", "GrowthMarkedRows", "MarkedSaturation", "BipartiteFour", "BipartiteFourFinal"]
+ROOTS = ["ConditionalRows", "GrowthMarkedRows", "MarkedSaturation", "BipartiteFour", "BipartiteFourFinal", "DegreeDeficit", "DegreeDeficitFinal"]
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 
