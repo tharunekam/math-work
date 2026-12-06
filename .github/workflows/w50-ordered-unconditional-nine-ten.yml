@@ -1,0 +1,84 @@
+name: Verify the unconditional nine and ten site theorems through ordered rooted extensions
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - .github/workflows/w50-ordered-unconditional-nine-ten.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/bind_ordered_nine_ten.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/canonical-geometry/OrderedNineTenComplete.lean
+permissions:
+  contents: read
+  actions: read
+env:
+  HOMEBREW_NO_AUTO_UPDATE: '1'
+  PYTHONUTF8: '1'
+jobs:
+  grade:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/bind_ordered_nine_ten.py
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/bind_two_ordered_archives.py
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/check_compiled_sources.py
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ordered-geometry-two-archives.json
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/canonical-geometry/*.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/assemble_nine_ten.py
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/w50_inventory.py
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/restore_traditional_retained_slot.py
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/indexed-six-source-hashes.json
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-ten-checked-release.json
+            cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install compatible Unix tools and the pinned stock Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pkg in coreutils gnu-tar zstd python@3.13; do
+            if ! brew list --versions "$pkg" >/dev/null; then brew install "$pkg"; fi
+          done
+          mkdir -p "$RUNNER_TEMP/standard-bin"
+          ln -s "$(brew --prefix python@3.13)/bin/python3.13" "$RUNNER_TEMP/standard-bin/python"
+          for dir in "$RUNNER_TEMP/standard-bin" "$(brew --prefix coreutils)/libexec/gnubin" "$(brew --prefix gnu-tar)/libexec/gnubin" "$(brew --prefix zstd)/bin"; do echo "$dir" >> "$GITHUB_PATH"; export PATH="$dir:$PATH"; done
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get Mathlib
+      - name: Compile the ordinary physical theorem using the ordered enumeration
+        working-directory: formal
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          lake env python ../driver/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/bind_ordered_nine_ten.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-ordered-unconditional-nine-ten
+          path: ordered-verdict/
+          if-no-files-found: error
+          retention-days: 90
