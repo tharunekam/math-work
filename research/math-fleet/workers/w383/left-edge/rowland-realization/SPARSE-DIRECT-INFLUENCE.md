@@ -10,7 +10,7 @@ A change to the eventual cyclic word at the toggled column implies permanent dir
 
 The singleton's earlier whole-prefix certificate places its first period 32 at moving column 87,868 in Rowland's one-based indexing. Combining that previous result with the sixteen-location census in FIRST-PERIOD-32.md proves that the singleton attains the earliest possible fifth doubling among all white-left seeds. The comparison depends on the full branch census; the singleton column itself already appears in Wolfram's account.
 
-Rowland’s paper gives the local long-term effect criterion. The use of a fresh leftmost input to code a temporal trace is standard for left-permutative automata. The Rule30PrizeKit records the corresponding center-trace result for a fair full initial configuration. Here the left half is fixed and the direction moves, so the exact free-pivot range determines the exponent.
+Rowland’s paper gives the local long-term effect criterion. The use of a fresh leftmost input to code a temporal trace is standard for left-permutative automata. The Rule30PrizeKit records the center-trace result for a fair full initial configuration. Its Mixing module also proves independence of spacetime cells with distinct leftmost initial inputs (measure_cells), which supplies the full-product version of the pivot argument. Here the left half is fixed and the direction moves, so the exact free-pivot range determines the exponent.
 
 * https://ericrowland.github.io/papers/Local_nested_structure_in_rule_30.pdf
 * https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/equivalents/CATALOG.md
