@@ -7,11 +7,11 @@ public import FrontierInsertionIff
 namespace Erdos41.SevenPairClassification
 open PrefixTransplant SevenPairObstructions
 
-private def choose (x a : Nat) : Bool → Nat
+def choose (x a : Nat) : Bool → Nat
   | false => a
   | true => x
 
-private theorem encode {A : Nat → Prop} (s x a : Nat) (hs : A s) (h : a=x ∨ A a) :
+theorem encode {A : Nat → Prop} (s x a : Nat) (hs : A s) (h : a=x ∨ A a) :
     ∃i : Bool,∃z : Nat,A z ∧ a=choose x z i := by
   rcases h with rfl|ha
   · exact ⟨true,s,hs,rfl⟩
