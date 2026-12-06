@@ -12,7 +12,7 @@ jobs:
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
-      SOURCE_COMMIT: bf306b717bdf0d08420bf52f942ef75d83239916
+      SOURCE_COMMIT: 779e7227de5388bf50a1c00f04d1a1f8cb3a238a
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_ARCHIVE_SHA: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
@@ -53,7 +53,7 @@ jobs:
           $compiler[0].Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           Remove-Item $archive
           $src = "work/research/math-fleet/workers/w844/alternative/meissel"
-          $pins = @{PrefixSlices="1b6b5301cc67d866ec4ab2ccc686fae200045675"; RowEvents="fe2be32d0d48d381d56ae9b52d5e4183331623b2"; JoinedSlices="944454fe797e8eab277db1c9c5d3e5f5e378f130"}
+          $pins = @{PrefixSlices="1b6b5301cc67d866ec4ab2ccc686fae200045675"; RowEvents="fe2be32d0d48d381d56ae9b52d5e4183331623b2"; JoinedSlices="aba4690f56501aec880f8216df6299e8d01b823a"}
           foreach ($m in $pins.Keys) {
             if ($m -eq "RowEvents") { $from = $src } else { $from = "$src/../middle-slices" }
             Copy-Item "$from/$m.lean" "formal/$m.lean"
