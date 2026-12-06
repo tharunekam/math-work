@@ -1,0 +1,913 @@
+{
+  "scope": "Nine independent official Lean 4.33.1 standalone W102 kernel checks, covering only the explicitly recorded declarations and their imports.",
+  "hash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "printed_declarations": 32,
+  "axiom_free": 16,
+  "modules": [
+    [
+      47564258370,
+      "SignedLineMembership",
+      3
+    ],
+    [
+      47566050029,
+      "NativeQuadrangleGram",
+      4
+    ],
+    [
+      47568153605,
+      "SignedThirdExclusion",
+      2
+    ],
+    [
+      47571635559,
+      "NativeDiagonalCycles",
+      6
+    ],
+    [
+      47572243097,
+      "TernaryFibreCap",
+      3
+    ],
+    [
+      47572571688,
+      "Specimen323AmbientOrbit51",
+      2
+    ],
+    [
+      47573122631,
+      "HostMomentDoubleCount",
+      4
+    ],
+    [
+      47577448601,
+      "AperiodicPlaneStabilizer",
+      4
+    ],
+    [
+      47577794053,
+      "AperiodicAffineTriple",
+      4
+    ]
+  ],
+  "runs": [
+    {
+      "run": 47564258370,
+      "job": 145812322226,
+      "status": "success",
+      "trigger": "a1d7b66fef6ca791f7edc940305bd5b7585dbd8c",
+      "source": "81167a7859dd4f6f86e56ccbc4a61b643785cfdd",
+      "request": {
+        "scope": "global-cap",
+        "module": "SignedLineMembership",
+        "source_commit": "81167a7859dd4f6f86e56ccbc4a61b643785cfdd",
+        "git_blob": "f87b01e686bd6c3e923cbf962a0c4bea0d6b54f5",
+        "sha256": "37fd291a631f63f7d36bd13552051ae9906e9890fd947c4cfcd60d0a504106bf",
+        "lean_release": "v4.33.1",
+        "declarations": [
+          "SignedLineMembership.derivation_sound",
+          "SignedLineMembership.conflict_excludes_model",
+          "SignedLineMembership.conflict_excludes_hypothesis"
+        ]
+      },
+      "artifact": {
+        "id": 15964580840,
+        "bytes": 3842,
+        "sha256": "302f3b80b3f70ddf9af2a7f9819351842202874c7f9f8ab3863b7cffce8af405"
+      },
+      "commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "compiler_and_audit_stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "'SignedLineMembership.derivation_sound' does not depend on any axioms",
+        "'SignedLineMembership.conflict_excludes_model' does not depend on any axioms",
+        "'SignedLineMembership.conflict_excludes_hypothesis' does not depend on any axioms",
+        "SignedLineMembership 0",
+        "'SignedLineMembership.derivation_sound' does not depend on any axioms",
+        "'SignedLineMembership.conflict_excludes_model' does not depend on any axioms",
+        "'SignedLineMembership.conflict_excludes_hypothesis' does not depend on any axioms",
+        "audit 0",
+        "ae138434a2d17cfaf8cadb13d4131e3ee96d394f36b8ba163bec5913d239c2aa  SignedLineMembership.olean",
+        "{\"SignedLineMembership.conflict_excludes_hypothesis\": [], \"SignedLineMembership.conflict_excludes_model\": [], \"SignedLineMembership.derivation_sound\": []}"
+      ],
+      "axioms": {
+        "SignedLineMembership.conflict_excludes_hypothesis": [],
+        "SignedLineMembership.conflict_excludes_model": [],
+        "SignedLineMembership.derivation_sound": []
+      }
+    },
+    {
+      "run": 47566050029,
+      "job": 145817922152,
+      "status": "success",
+      "trigger": "80b0472b08e5d9102295400f365d3d1ec68b4c8c",
+      "source": "2445e68b3fc80bf107a649f9d6c9ef6021f95130",
+      "request": {
+        "scope": "global-cap",
+        "module": "NativeQuadrangleGram",
+        "source_commit": "2445e68b3fc80bf107a649f9d6c9ef6021f95130",
+        "git_blob": "92c14e987989d40c75379d8d43c427eac2cc6c6f",
+        "sha256": "a8b82fb6b5595b6eeb81701e2b80f7e1cd74a8ed085fba5cc83ac8b13d6cfb2f",
+        "lean_release": "v4.33.1",
+        "declarations": [
+          "NativeQuadrangleGram.diagonal_entry",
+          "NativeQuadrangleGram.normalized_gram",
+          "NativeQuadrangleGram.other_minus_total",
+          "NativeQuadrangleGram.total_minus_short"
+        ]
+      },
+      "artifact": {
+        "id": 15964620739,
+        "bytes": 3768,
+        "sha256": "7030bbcecaaedc263c1c15b9c182064ba7900407e6dd9c740664af63bb307290"
+      },
+      "commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "compiler_and_audit_stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "'NativeQuadrangleGram.diagonal_entry' depends on axioms: [propext, Quot.sound]",
+        "'NativeQuadrangleGram.normalized_gram' does not depend on any axioms",
+        "'NativeQuadrangleGram.other_minus_total' depends on axioms: [propext, Quot.sound]",
+        "'NativeQuadrangleGram.total_minus_short' depends on axioms: [propext, Quot.sound]",
+        "NativeQuadrangleGram 0",
+        "'NativeQuadrangleGram.diagonal_entry' depends on axioms: [propext, Quot.sound]",
+        "'NativeQuadrangleGram.normalized_gram' does not depend on any axioms",
+        "'NativeQuadrangleGram.other_minus_total' depends on axioms: [propext, Quot.sound]",
+        "'NativeQuadrangleGram.total_minus_short' depends on axioms: [propext, Quot.sound]",
+        "audit 0",
+        "561db8c70d38712df0af54ebafa19c6a0014090d93c7c6bf812e9fa701f403dc  NativeQuadrangleGram.olean",
+        "{\"NativeQuadrangleGram.diagonal_entry\": [\"propext\", \"Quot.sound\"], \"NativeQuadrangleGram.normalized_gram\": [], \"NativeQuadrangleGram.other_minus_total\": [\"propext\", \"Quot.sound\"], \"NativeQuadrangleGram.total_minus_short\": [\"propext\", \"Quot.sound\"]}"
+      ],
+      "axioms": {
+        "NativeQuadrangleGram.diagonal_entry": [
+          "propext",
+          "Quot.sound"
+        ],
+        "NativeQuadrangleGram.normalized_gram": [],
+        "NativeQuadrangleGram.other_minus_total": [
+          "propext",
+          "Quot.sound"
+        ],
+        "NativeQuadrangleGram.total_minus_short": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "run": 47568153605,
+      "job": 145824570915,
+      "status": "success",
+      "trigger": "1eb0f6ff419143fcbe5ec2eb191fc38e0579f1f0",
+      "source": "3a560101731220e8ddab7b50b46f01cda0a15b5e",
+      "request": {
+        "scope": "short-domain",
+        "source_commit": "3a560101731220e8ddab7b50b46f01cda0a15b5e",
+        "module": "SignedThirdExclusion",
+        "git_blob": "8e186340d1805e4a78ce5a76f866c27a37b2fc15",
+        "sha256": "be8cbf32ac8d3c03e0a9a2f8e1cc6dbc7cf7a80fa5abdb405570974b613c024c",
+        "dependencies": [
+          {
+            "module": "TranslatedPlaneConflict",
+            "git_blob": "c5b138a6ad00e5b9a7531ca38dc7fbd77a3b0438",
+            "sha256": "b689f4b667505e66ab63eb7caecb8b60f92f88501c1e528b86f5cb92b6c21ad3"
+          },
+          {
+            "module": "ConditionalIntersectionLines",
+            "git_blob": "f1f09001e96c9edda597605fde06a44587692912",
+            "sha256": "c1ef537bb7c3202f5ae5ecd4ad5895d024a7e9b188552af0831604b1c45e52d2"
+          }
+        ],
+        "lean_release": "v4.33.1",
+        "declarations": [
+          "PlaneTranslateCertificate.excluded_signed_third",
+          "PlaneTranslateCertificate.specimen323_nonshort1223"
+        ]
+      },
+      "artifact": {
+        "id": 15964628449,
+        "bytes": 8063,
+        "sha256": "948dd83645edf6b100b673d2c1f256324bf3022fb45271890fbc228c28c8cb50"
+      },
+      "commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "while IFS= read -r dependency; do",
+        "  record \"$dependency\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$dependency.olean\" \"$dependency.lean\"",
+        "done < ../receipts/dependencies",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "compiler_and_audit_stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "'PlaneTranslateCertificate.translated_conflict' does not depend on any axioms",
+        "'PlaneTranslateCertificate.specimen323_signed1996' depends on axioms: [propext]",
+        "TranslatedPlaneConflict 0",
+        "'PlaneTranslateCertificate.line_of_separated_planes' does not depend on any axioms",
+        "'PlaneTranslateCertificate.short1322_of_plane99' depends on axioms: [propext]",
+        "'PlaneTranslateCertificate.sum850_of_planes2722_2400' depends on axioms: [propext]",
+        "ConditionalIntersectionLines 0",
+        "'PlaneTranslateCertificate.excluded_signed_third' does not depend on any axioms",
+        "'PlaneTranslateCertificate.specimen323_nonshort1223' depends on axioms: [propext]",
+        "SignedThirdExclusion 0",
+        "'PlaneTranslateCertificate.excluded_signed_third' does not depend on any axioms",
+        "'PlaneTranslateCertificate.specimen323_nonshort1223' depends on axioms: [propext]",
+        "audit 0",
+        "4c615a9fc7931631f5b14d24e435286aa562f64c347632a795c57a7f1adc04a6  ConditionalIntersectionLines.olean",
+        "f831705a802e640a56fc76de67194087d0f2e753d811f048b7b5c10a2f7d9db6  SignedThirdExclusion.olean",
+        "db85d30d96819aa95a83213bfa3140a47c5e8114647cbdf49199e880b19d9b9a  TranslatedPlaneConflict.olean",
+        "{\"PlaneTranslateCertificate.excluded_signed_third\": [], \"PlaneTranslateCertificate.specimen323_nonshort1223\": [\"propext\"]}"
+      ],
+      "axioms": {
+        "PlaneTranslateCertificate.excluded_signed_third": [],
+        "PlaneTranslateCertificate.specimen323_nonshort1223": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "run": 47571635559,
+      "job": 145835582278,
+      "status": "success",
+      "trigger": "b415b0200c69b5dba76cebc2f3a7d92d47461411",
+      "source": "ab8d188b8347bfe7289ea3a4b2d3ad837fccbab1",
+      "request": {
+        "scope": "global-cap",
+        "module": "NativeDiagonalCycles",
+        "source_commit": "ab8d188b8347bfe7289ea3a4b2d3ad837fccbab1",
+        "git_blob": "58eff5811554dc51433676e10d6f6ca38d2e3518",
+        "sha256": "167538aaaf963b21069757754f2f286deec68adc47e1111aaac9a70f36ca9d91",
+        "declarations": [
+          "W102.DiagonalCycles.orientation_is_cyclic",
+          "W102.DiagonalCycles.fourth_equals_first",
+          "W102.DiagonalCycles.third_fixes_iff_diagonal",
+          "W102.DiagonalCycles.no_cycles_of_length_one_or_two",
+          "W102.DiagonalCycles.preimage_count",
+          "W102.DiagonalCycles.global_fourth_equals_first"
+        ],
+        "lean_release": "v4.33.1"
+      },
+      "artifact": {
+        "id": 15966272960,
+        "bytes": 4070,
+        "sha256": "31321cfc716b9fb1ac2d1b9f5f0893b8ccd64530f4cfc77842cda854d82db9a0"
+      },
+      "commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "while IFS= read -r dependency; do",
+        "  record \"$dependency\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$dependency.olean\" \"$dependency.lean\"",
+        "done < ../receipts/dependencies",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "compiler_and_audit_stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "NativeDiagonalCycles 0",
+        "'W102.DiagonalCycles.orientation_is_cyclic' depends on axioms: [propext]",
+        "'W102.DiagonalCycles.fourth_equals_first' does not depend on any axioms",
+        "'W102.DiagonalCycles.third_fixes_iff_diagonal' depends on axioms: [propext]",
+        "'W102.DiagonalCycles.no_cycles_of_length_one_or_two' does not depend on any axioms",
+        "'W102.DiagonalCycles.preimage_count' depends on axioms: [propext]",
+        "'W102.DiagonalCycles.global_fourth_equals_first' does not depend on any axioms",
+        "audit 0",
+        "1a200a70d5796e19c678ccca2be54897d4e42da04d04a322642f6e4f97e28231  NativeDiagonalCycles.olean",
+        "{\"W102.DiagonalCycles.fourth_equals_first\": [], \"W102.DiagonalCycles.global_fourth_equals_first\": [], \"W102.DiagonalCycles.no_cycles_of_length_one_or_two\": [], \"W102.DiagonalCycles.orientation_is_cyclic\": [\"propext\"], \"W102.DiagonalCycles.preimage_count\": [\"propext\"], \"W102.DiagonalCycles.third_fixes_iff_diagonal\": [\"propext\"]}"
+      ],
+      "axioms": {
+        "W102.DiagonalCycles.fourth_equals_first": [],
+        "W102.DiagonalCycles.global_fourth_equals_first": [],
+        "W102.DiagonalCycles.no_cycles_of_length_one_or_two": [],
+        "W102.DiagonalCycles.orientation_is_cyclic": [
+          "propext"
+        ],
+        "W102.DiagonalCycles.preimage_count": [
+          "propext"
+        ],
+        "W102.DiagonalCycles.third_fixes_iff_diagonal": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "run": 47572243097,
+      "job": 145837481818,
+      "status": "success",
+      "trigger": "0a13d959c9d80bf7016c6e15d29d91540f92d552",
+      "source": "ac6c74ccb4538ae1f1358f495d43adde6796979e",
+      "request": {
+        "scope": "short-domain",
+        "source_commit": "ac6c74ccb4538ae1f1358f495d43adde6796979e",
+        "module": "TernaryFibreCap",
+        "git_blob": "3d85bc182d6363a1be0ca7a51de545963c26f406",
+        "sha256": "3059681f3be08e4a62068cb3b0668ce2d5852f55d9df3d415ae06f53057edd78",
+        "dependencies": [
+          {
+            "module": "SignedHostProjection",
+            "git_blob": "b1f2d98d3d38e56202d2d5b052c6195a5ba4d05c",
+            "sha256": "1cce09d84f127c2261b7dc96809c8d0a3e484c587ed0d2e53926eb7d60a0eb54"
+          },
+          {
+            "module": "FixedVectorHostSupport",
+            "git_blob": "f6234627afa11499f24689df67f6daeda19dfb45",
+            "sha256": "a7ff60c27de92aae8b8eb54c513fe484941cb782d04a2a697dd853a69349d09e"
+          }
+        ],
+        "audit_imports": [
+          "FixedVectorHostSupport"
+        ],
+        "lean_release": "v4.33.1",
+        "declarations": [
+          "W102.SignedHostProjection.carries_of_long_support_meets_host",
+          "W102.SignedHostProjection.excluded_of_fixed_host_missing_long",
+          "W102.TernaryFibreCap.normalized_intersecting_family"
+        ]
+      },
+      "artifact": {
+        "id": 15966023153,
+        "bytes": 7423,
+        "sha256": "a5b3822b52fffc67d940a2a929fc42a891dc64ffcd637ca04c6d4c7c81f5f3a1"
+      },
+      "commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "while IFS= read -r dependency; do",
+        "  record \"$dependency\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$dependency.olean\" \"$dependency.lean\"",
+        "done < ../receipts/dependencies",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "compiler_and_audit_stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "'W102.SignedHostProjection.equal_of_shared_nonshort' does not depend on any axioms",
+        "'W102.SignedHostProjection.marked_host_carries_meeting_long' does not depend on any axioms",
+        "'W102.SignedHostProjection.excluded_of_complete_host_list' does not depend on any axioms",
+        "'W102.SignedHostProjection.excluded_of_missing_signed_entry' does not depend on any axioms",
+        "SignedHostProjection 0",
+        "'W102.SignedHostProjection.carries_of_long_support_meets_host' does not depend on any axioms",
+        "'W102.SignedHostProjection.excluded_of_fixed_host_missing_long' does not depend on any axioms",
+        "FixedVectorHostSupport 0",
+        "'W102.TernaryFibreCap.normalized_intersecting_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "TernaryFibreCap 0",
+        "'W102.SignedHostProjection.carries_of_long_support_meets_host' does not depend on any axioms",
+        "'W102.SignedHostProjection.excluded_of_fixed_host_missing_long' does not depend on any axioms",
+        "'W102.TernaryFibreCap.normalized_intersecting_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "audit 0",
+        "3d10b5fc5ab5eff2cee472c04d424a08628f49c1eecf2571140950dd24fba7bd  FixedVectorHostSupport.olean",
+        "0cc73d18d7bdeb97a11d5e17d277d9141b7fa0130ad9d9fc76d59c2612547d97  SignedHostProjection.olean",
+        "f17ae6df6f042e63351de4c29863732692b189b4337209973c87eed5a28cbae9  TernaryFibreCap.olean",
+        "{\"W102.SignedHostProjection.carries_of_long_support_meets_host\": [], \"W102.SignedHostProjection.excluded_of_fixed_host_missing_long\": [], \"W102.TernaryFibreCap.normalized_intersecting_family\": [\"propext\", \"Classical.choice\", \"Quot.sound\"]}"
+      ],
+      "axioms": {
+        "W102.SignedHostProjection.carries_of_long_support_meets_host": [],
+        "W102.SignedHostProjection.excluded_of_fixed_host_missing_long": [],
+        "W102.TernaryFibreCap.normalized_intersecting_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "run": 47572571688,
+      "job": 145838521159,
+      "status": "success",
+      "trigger": "3ea93eb5225e29ba65c51e2297136120b8a32d1d",
+      "source": "bdb68468a340832e0ae65aae226c90a5f4e7f69f",
+      "request": {
+        "scope": "short-domain",
+        "source_commit": "bdb68468a340832e0ae65aae226c90a5f4e7f69f",
+        "module": "Specimen323AmbientOrbit51",
+        "git_blob": "fa87c841a505ea9c31796887f5015eb74d6a86f2",
+        "sha256": "b5150aa4a53f1b135b287aa54778955403428c945aea99d6ece6413bc3ec7f08",
+        "dependencies": [
+          {
+            "module": "TranslatedPlaneConflict",
+            "git_blob": "c5b138a6ad00e5b9a7531ca38dc7fbd77a3b0438",
+            "sha256": "b689f4b667505e66ab63eb7caecb8b60f92f88501c1e528b86f5cb92b6c21ad3"
+          },
+          {
+            "module": "ConditionalIntersectionLines",
+            "git_blob": "f1f09001e96c9edda597605fde06a44587692912",
+            "sha256": "c1ef537bb7c3202f5ae5ecd4ad5895d024a7e9b188552af0831604b1c45e52d2"
+          },
+          {
+            "module": "SignedThirdExclusion",
+            "git_blob": "8e186340d1805e4a78ce5a76f866c27a37b2fc15",
+            "sha256": "be8cbf32ac8d3c03e0a9a2f8e1cc6dbc7cf7a80fa5abdb405570974b613c024c"
+          }
+        ],
+        "lean_release": "v4.33.1",
+        "declarations": [
+          "PlaneTranslateCertificate.certified_signed_join",
+          "PlaneTranslateCertificate.specimen323_excludes_orbit51"
+        ]
+      },
+      "artifact": {
+        "id": 15966232443,
+        "bytes": 10585,
+        "sha256": "bdafa84a7b67ccd5e92cd639f3a198386024bdfaf2d6a11f96c2d2fca38deb04"
+      },
+      "commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "while IFS= read -r dependency; do",
+        "  record \"$dependency\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$dependency.olean\" \"$dependency.lean\"",
+        "done < ../receipts/dependencies",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "compiler_and_audit_stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "'PlaneTranslateCertificate.translated_conflict' does not depend on any axioms",
+        "'PlaneTranslateCertificate.specimen323_signed1996' depends on axioms: [propext]",
+        "TranslatedPlaneConflict 0",
+        "'PlaneTranslateCertificate.line_of_separated_planes' does not depend on any axioms",
+        "'PlaneTranslateCertificate.short1322_of_plane99' depends on axioms: [propext]",
+        "'PlaneTranslateCertificate.sum850_of_planes2722_2400' depends on axioms: [propext]",
+        "ConditionalIntersectionLines 0",
+        "'PlaneTranslateCertificate.excluded_signed_third' does not depend on any axioms",
+        "'PlaneTranslateCertificate.specimen323_nonshort1223' depends on axioms: [propext]",
+        "SignedThirdExclusion 0",
+        "Specimen323AmbientOrbit51 0",
+        "'PlaneTranslateCertificate.certified_signed_join' does not depend on any axioms",
+        "'PlaneTranslateCertificate.specimen323_excludes_orbit51' depends on axioms: [propext, Quot.sound]",
+        "audit 0",
+        "4c615a9fc7931631f5b14d24e435286aa562f64c347632a795c57a7f1adc04a6  ConditionalIntersectionLines.olean",
+        "f831705a802e640a56fc76de67194087d0f2e753d811f048b7b5c10a2f7d9db6  SignedThirdExclusion.olean",
+        "af09fd1c63d9fec08db59543ee41b06eec746b9f5995afae95b4880e34af5ec4  Specimen323AmbientOrbit51.olean",
+        "db85d30d96819aa95a83213bfa3140a47c5e8114647cbdf49199e880b19d9b9a  TranslatedPlaneConflict.olean",
+        "{\"PlaneTranslateCertificate.certified_signed_join\": [], \"PlaneTranslateCertificate.specimen323_excludes_orbit51\": [\"propext\", \"Quot.sound\"]}"
+      ],
+      "axioms": {
+        "PlaneTranslateCertificate.certified_signed_join": [],
+        "PlaneTranslateCertificate.specimen323_excludes_orbit51": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "run": 47573122631,
+      "job": 145840279968,
+      "status": "success",
+      "trigger": "7ce85129114a166a00536ad664528fd51a4ef194",
+      "source": "3aee055581b8486860b7c8f63d131aa1da753b09",
+      "request": {
+        "scope": "global-cap",
+        "source_commit": "3aee055581b8486860b7c8f63d131aa1da753b09",
+        "module": "HostMomentDoubleCount",
+        "git_blob": "a88ef896fa258ec7223835410e0599d7a5129d30",
+        "sha256": "2ca5deba600bc0bf210061ea566a7eae5ffb018db8501ef9d22e09d5d2f80e62",
+        "dependencies": [
+          {
+            "module": "WeightedCapSections",
+            "git_blob": "c463bf0e6bbfa4c9f9644e64c918f14c3978c5cf",
+            "sha256": "29a74f54bc8a740c0039b3374ea566ac47569b91c555fa8a0b3704796d231a37",
+            "scope": "constructions"
+          }
+        ],
+        "lean_release": "v4.33.1",
+        "declarations": [
+          "W102.HostMoments.weighted_incidence_balance",
+          "W102.HostMoments.weighted_incidence_mod_three",
+          "W102.HostMoments.four_space_balance",
+          "W102.HostMoments.complementary_hosts_mod_three"
+        ],
+        "proof_source_commit": "4289ac202601dff2df00dd15fe283e84f9863104",
+        "supersedes_trigger": "bf436b344ff5445bde4e483afca8262ace7a9298"
+      },
+      "artifact": {
+        "id": 15967151033,
+        "bytes": 6375,
+        "sha256": "f62c51dd51aaf55e06a641f92c767dba87e5e7040efadb2941ef80115f987165"
+      },
+      "commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "while IFS= read -r dependency; do",
+        "  record \"$dependency\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$dependency.olean\" \"$dependency.lean\"",
+        "done < ../receipts/dependencies",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "compiler_and_audit_stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "'WeightedCapSections.transpose' depends on axioms: [propext, Quot.sound]",
+        "'WeightedCapSections.section_balance' depends on axioms: [propext, Quot.sound]",
+        "'WeightedCapSections.ambient_weight' depends on axioms: [propext, Quot.sound]",
+        "'WeightedCapSections.hyperplane_weight' depends on axioms: [propext, Quot.sound]",
+        "'WeightedCapSections.codimension_two_weight' depends on axioms: [propext, Quot.sound]",
+        "WeightedCapSections 0",
+        "HostMomentDoubleCount 0",
+        "'W102.HostMoments.weighted_incidence_balance' depends on axioms: [propext, Quot.sound]",
+        "'W102.HostMoments.weighted_incidence_mod_three' depends on axioms: [propext, Quot.sound]",
+        "'W102.HostMoments.four_space_balance' depends on axioms: [propext, Quot.sound]",
+        "'W102.HostMoments.complementary_hosts_mod_three' depends on axioms: [propext, Quot.sound]",
+        "audit 0",
+        "be89b720b1f99a853638691239b6129f098e1f0e216f8d341a6638582d63f4db  HostMomentDoubleCount.olean",
+        "bec51ec76c398ad6dae12b439db8a113b4f3652f711a6ec4021f3af31172b1e5  WeightedCapSections.olean",
+        "{\"W102.HostMoments.complementary_hosts_mod_three\": [\"propext\", \"Quot.sound\"], \"W102.HostMoments.four_space_balance\": [\"propext\", \"Quot.sound\"], \"W102.HostMoments.weighted_incidence_balance\": [\"propext\", \"Quot.sound\"], \"W102.HostMoments.weighted_incidence_mod_three\": [\"propext\", \"Quot.sound\"]}"
+      ],
+      "axioms": {
+        "W102.HostMoments.complementary_hosts_mod_three": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W102.HostMoments.four_space_balance": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W102.HostMoments.weighted_incidence_balance": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W102.HostMoments.weighted_incidence_mod_three": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "run": 47577448601,
+      "job": 145853911038,
+      "status": "success",
+      "trigger": "2d9ee02e30ca307cac3c5709f30a55a51d3e9f08",
+      "source": "9fd7fa2183821fba5761d72b34c1780649cd8f37",
+      "request": {
+        "scope": "global-cap",
+        "source_commit": "9fd7fa2183821fba5761d72b34c1780649cd8f37",
+        "module": "AperiodicPlaneStabilizer",
+        "git_blob": "7c62d39bf1b71a59f0779eac02e52623994c84c5",
+        "sha256": "0a2e841e34d2ba07463ef04474d743bd01c027e0cdd90ed8fd35ea0a684b8d53",
+        "lean_release": "v4.33.1",
+        "declarations": [
+          "Specimen323.PlaneStabilizer.period_of_forward_order_three",
+          "Specimen323.PlaneStabilizer.period_of_translated_joins",
+          "Specimen323.PlaneStabilizer.period_of_overlap_four_translates",
+          "Specimen323.PlaneStabilizer.no_four_period_family"
+        ]
+      },
+      "artifact": {
+        "id": 15966768641,
+        "bytes": 3960,
+        "sha256": "2dd437dcff350fcc4372411e13e34f222297a47784eee28cf197ce1de13ed633"
+      },
+      "commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "while IFS= read -r dependency; do",
+        "  record \"$dependency\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$dependency.olean\" \"$dependency.lean\"",
+        "done < ../receipts/dependencies",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "compiler_and_audit_stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "AperiodicPlaneStabilizer 0",
+        "'Specimen323.PlaneStabilizer.period_of_forward_order_three' does not depend on any axioms",
+        "'Specimen323.PlaneStabilizer.period_of_translated_joins' does not depend on any axioms",
+        "'Specimen323.PlaneStabilizer.period_of_overlap_four_translates' does not depend on any axioms",
+        "'Specimen323.PlaneStabilizer.no_four_period_family' does not depend on any axioms",
+        "audit 0",
+        "f9f0a5c407693fdaca6cfdf60701cdac5c974eaf4020445eee06aff7c3d90598  AperiodicPlaneStabilizer.olean",
+        "{\"Specimen323.PlaneStabilizer.no_four_period_family\": [], \"Specimen323.PlaneStabilizer.period_of_forward_order_three\": [], \"Specimen323.PlaneStabilizer.period_of_overlap_four_translates\": [], \"Specimen323.PlaneStabilizer.period_of_translated_joins\": []}"
+      ],
+      "axioms": {
+        "Specimen323.PlaneStabilizer.no_four_period_family": [],
+        "Specimen323.PlaneStabilizer.period_of_forward_order_three": [],
+        "Specimen323.PlaneStabilizer.period_of_overlap_four_translates": [],
+        "Specimen323.PlaneStabilizer.period_of_translated_joins": []
+      }
+    },
+    {
+      "run": 47577794053,
+      "job": 145855026178,
+      "status": "success",
+      "trigger": "de4f9197c2eef5fc8a9faaee889946fdf3b7da1b",
+      "source": "471156ad19c837bb65e3e68c1ae90eb55c385684",
+      "request": {
+        "scope": "global-cap",
+        "source_commit": "471156ad19c837bb65e3e68c1ae90eb55c385684",
+        "module": "AperiodicAffineTriple",
+        "git_blob": "cc5ac0feb6f41cea869911324f66b156bbe3a8fb",
+        "sha256": "16559869dd7a6084d004380e0377d1cd98e7ea1f11218c295f7df8422eb3417a",
+        "lean_release": "v4.33.1",
+        "declarations": [
+          "W102.AperiodicAffineTriple.three_cycle_on_common_line",
+          "W102.AperiodicAffineTriple.third_shift",
+          "W102.AperiodicAffineTriple.affine_triple_total",
+          "W102.AperiodicAffineTriple.affine_triple_forces_short"
+        ]
+      },
+      "artifact": {
+        "id": 15967751188,
+        "bytes": 4327,
+        "sha256": "0a071b8112a6419ef5d95f2290ad70b0a50f39506727c53089d3544cb13f685d"
+      },
+      "commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "while IFS= read -r dependency; do",
+        "  record \"$dependency\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$dependency.olean\" \"$dependency.lean\"",
+        "done < ../receipts/dependencies",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "compiler_and_audit_stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "AperiodicAffineTriple 0",
+        "'W102.AperiodicAffineTriple.three_cycle_on_common_line' does not depend on any axioms",
+        "'W102.AperiodicAffineTriple.third_shift' depends on axioms: [Quot.sound]",
+        "'W102.AperiodicAffineTriple.affine_triple_total' depends on axioms: [propext, Quot.sound]",
+        "'W102.AperiodicAffineTriple.affine_triple_forces_short' depends on axioms: [propext, Quot.sound]",
+        "audit 0",
+        "f27c06909b43f0aafb8e024e4d88665933545c3fb05c032f77ba279da67179ab  AperiodicAffineTriple.olean",
+        "{\"W102.AperiodicAffineTriple.affine_triple_forces_short\": [\"propext\", \"Quot.sound\"], \"W102.AperiodicAffineTriple.affine_triple_total\": [\"propext\", \"Quot.sound\"], \"W102.AperiodicAffineTriple.third_shift\": [\"Quot.sound\"], \"W102.AperiodicAffineTriple.three_cycle_on_common_line\": []}"
+      ],
+      "axioms": {
+        "W102.AperiodicAffineTriple.affine_triple_forces_short": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W102.AperiodicAffineTriple.affine_triple_total": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W102.AperiodicAffineTriple.third_shift": [
+          "Quot.sound"
+        ],
+        "W102.AperiodicAffineTriple.three_cycle_on_common_line": []
+      }
+    }
+  ]
+}
