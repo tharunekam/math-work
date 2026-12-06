@@ -85,7 +85,7 @@ theorem availableCount_valid : ValidScore 45 availableCount := by
 /-- Search the still-unresolved initial segment from right to left. Internal
 rows remove impossible physical sites. Crossing rows remove incompatible
 indices from the original right-hand population census. -/
-def possible (score : Nat → Nat → Nat → Nat) (internal : Nat → List (ForwardCapped.Rule 45))
+def possible {width : Nat} (score : Nat → Nat → Nat → Nat) (internal : Nat → List (ForwardCapped.Rule width))
     (e : Encoding) (rows : Nat → List (Cut e)) : Nat → Nat → Nat → Nat → Nat → Bool
   | _, _, _, 0, candidates => decide (candidates ≠ 0)
   | 0, _, _, _+1, _ => false
@@ -97,7 +97,7 @@ def possible (score : Nat → Nat → Nat → Nat) (internal : Nat → List (For
           possible score internal e rows n next (ForwardCapped.propagate next (internal n) banned) need
             (cuts next candidates (rows n))))
 
-theorem no_split {score : Nat → Nat → Nat → Nat} {internal : Nat → List (ForwardCapped.Rule 45)}
+theorem no_split {width : Nat} {score : Nat → Nat → Nat → Nat} {internal : Nat → List (ForwardCapped.Rule width)}
     {e : Encoding} {rows : Nat → List (Cut e)} {n prior banned k candidates : Nat}
     (off : possible score internal e rows n prior banned (k+1) candidates = false)
     (on : possible score internal e rows n (prior ||| 2^n)
@@ -106,7 +106,7 @@ theorem no_split {score : Nat → Nat → Nat → Nat} {internal : Nat → List 
     possible score internal e rows (n+1) prior banned (k+1) candidates = false := by
   simp only [possible,off,on,Bool.and_false,Bool.or_false]
 
-theorem no_blocked {score : Nat → Nat → Nat → Nat} {internal : Nat → List (ForwardCapped.Rule 45)}
+theorem no_blocked {width : Nat} {score : Nat → Nat → Nat → Nat} {internal : Nat → List (ForwardCapped.Rule width)}
     {e : Encoding} {rows : Nat → List (Cut e)} {n prior banned k candidates : Nat}
     (blocked : banned.testBit n = true)
     (off : possible score internal e rows n prior banned (k+1) candidates = false) :
@@ -121,9 +121,10 @@ theorem right_population (s : Nat → Bool) : count s 45 45 = count (mask s 45 4
       intro i _ hi
       exact (mask_testBit s 45 45 i (by omega)).symm
 
-theorem possible_of_selection {s : Nat → Bool} (free : Free s 90)
+theorem possible_of_selection_in {width : Nat} {s : Nat → Bool} (free : Free s 90)
+    (ruleDomain : Free s width)
     (score : Nat → Nat → Nat → Nat) (valid : ValidScore 45 score)
-    (internal : Nat → List (ForwardCapped.Rule 45)) (e : Encoding) (rows : Nat → List (Cut e))
+    (internal : Nat → List (ForwardCapped.Rule width)) (e : Encoding) (rows : Nat → List (Cut e))
     (index : Nat) (original : ∀ j < 45, (e.column j).testBit index = s (45+j))
     (n prior banned need candidates : Nat) (inside : n ≤ 45)
     (retained : ∀ i, prior.testBit i = true → s i = true)
@@ -174,10 +175,25 @@ theorem possible_of_selection {s : Nat → Bool} (free : Free s 90)
           · simp only [Nat.testBit_two_pow,decide_eq_true_eq] at new
             have same : i = n := by omega
             simpa only [same] using chosen
-        apply ih _ _ k _ (by omega) next (ForwardCapped.propagate_sound front next (internal n) banned empty) _
+        apply ih _ _ k _ (by omega) next (ForwardCapped.propagate_sound ruleDomain next (internal n) banned empty) _
           (cuts_preserve free original (fun i _ on => next i on) (rows n) candidates live)
         simp only [chosen,if_true] at split
         omega
+
+theorem possible_of_selection {s : Nat → Bool} (free : Free s 90)
+    (score : Nat → Nat → Nat → Nat) (valid : ValidScore 45 score)
+    (internal : Nat → List (ForwardCapped.Rule 45)) (e : Encoding) (rows : Nat → List (Cut e))
+    (index : Nat) (original : ∀ j < 45, (e.column j).testBit index = s (45+j))
+    (n prior banned need candidates : Nat) (inside : n ≤ 45)
+    (retained : ∀ i, prior.testBit i = true → s i = true)
+    (empty : ∀ i, banned.testBit i = true → s i = false)
+    (enough : need ≤ count s 0 n) (live : candidates.testBit index = true) :
+    possible score internal e rows n prior banned need candidates = true := by
+  have front : Free s 45 := by
+    intro a d pos room p0 p1 p2 p3
+    exact free a d pos (by omega) p0 p1 p2 p3
+  exact possible_of_selection_in free front score valid internal e rows index original
+    n prior banned need candidates inside retained empty enough live
 
 /-- One negative ground check is a bound on every left-hand selection paired
 with any represented right-hand word. The left half is universally quantified. -/

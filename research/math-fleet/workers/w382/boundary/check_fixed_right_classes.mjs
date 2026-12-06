@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {physicalWords} from '../census/physical_words.mjs';
 import {exactCap23} from './raw_split.mjs';
 
-function anchoredSearch(words,demand,small,long,rank){
+function anchoredSearch(words,demand,small,long,rank,twentyOnly=false){
  const all=(1n<<BigInt(words.length))-1n,cols=[];
  for(let j=0;j<45;j++){let chunks=new Uint32Array(Math.ceil(words.length/32));for(let i=0;i<words.length;i++)if(Math.floor(words[i]/2**j)%2)chunks[i>>>5]|=1<<(i%32);cols[j]=BigInt('0x'+Array.from(chunks,x=>x.toString(16).padStart(8,'0')).reverse().join(''));}
  const fixed=cols.reduce((v,col,i)=>v+(col===all?2**i:0),0);
@@ -24,6 +24,11 @@ function anchoredSearch(words,demand,small,long,rank){
  }
  const limits=Array.from({length:46},(_,n)=>(1n<<BigInt(n))-1n),checked=new Map(),stats={nodes:0,lookup:0,lookup_fallback:0,rank_closed:0,column_closed:0};
  function cap(w,n){
+   if(twentyOnly){
+     const start=n%20||20;
+     const part=(offset,length)=>{let total=0;while(length){const take=Math.min(20,length);total+=small[Math.floor(w/2**offset)%2**take];offset+=take;length-=take;}return total;};
+     return n<=20?small[w]:Math.min(part(0,n),small[w%2**start]+part(start,n-start));
+   }
    if(w<2**20)return small[w];stats.lookup++;
    const saved=long.get(w);
    if(saved!==undefined)return saved;
@@ -62,5 +67,9 @@ for(const entry of source){
   assert.equal(words.length,entry.words);
   const result={key:entry.key,previous:entry.nodes,...anchoredSearch(words,20,small,long,ranks)};
   assert.deepEqual(result,summary.classes.find(r=>r.key===entry.key));
+  if(entry.key===1461){
+    const onlyTwenty=anchoredSearch(words,20,small,long,ranks,true);
+    assert.deepEqual(onlyTwenty,JSON.parse(read('matrix/fixed-right-class1461-twenty.json')));
+  }
   console.log(JSON.stringify(result));
 }

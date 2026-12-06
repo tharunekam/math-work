@@ -49,6 +49,8 @@ def run(build, prior, exe, right, class_key=None):
         cap20 = restore_twenty(build, version)
         shutil.copyfile(HERE/"TwentyScore.lean", build/"TwentyScore.lean")
         stock.kernel(build, "TwentyScore")
+        shutil.copyfile(HERE/"AnchoredMatrix.lean", build/"AnchoredMatrix.lean")
+        stock.kernel(build, "AnchoredMatrix")
     if right==14:
         shutil.copyfile(HERE/"TwelveScore.lean",build/"TwelveScore.lean")
         stock.kernel(build,"TwelveScore")
@@ -86,8 +88,11 @@ def run(build, prior, exe, right, class_key=None):
         universe=2**size-1
         columns=lookup("j",[hex(v) for v in table])
         lines=[f"def enc : Encoding := ⟨{size},{hex(universe)},fun j => {columns}⟩"]
+        fixed = sum((1<<j) for j,column in enumerate(table) if column == universe) if use_twenty else 0
+        seed = fixed << 45
         if use_twenty:
-            lines.extend(word_pages(words, right))
+            assert fixed == class_key
+            lines.extend(word_pages(words, right, fixed))
         else:
             lines.extend(["def originalWords : List Nat := "+str(words),
                 "theorem verified : enc.verify 0 originalWords = true := by decide +kernel",
@@ -96,26 +101,45 @@ def run(build, prior, exe, right, class_key=None):
         crossing=[[] for _ in range(45)]
         rterms=[[] for _ in range(45)]
         cterms=[[] for _ in range(45)]
+        scope_width = 90 if use_twenty else 45
+        roots = []
+        root_terms = []
+        initial_bans = 0
+        fixed_rows = 0
         for start in range(45):
             for step in range(1,30):
                 pts=[start+j*step for j in range(4)]
-                if pts[-1]<45:
-                    required=sum(1<<p for p in pts[1:])
-                    excluded=1<<start
-                    reverse[pts[1]].append((required,excluded))
-                    rterms[pts[1]].append(f"(backwards 45 {start} {step} (by decide) (by decide)).cached "
-                                          f"{required} {excluded} (by decide +kernel)")
-                elif pts[-1]<90:
+                if pts[-1] >= 90:
+                    continue
+                blocked = universe
+                for p in pts:
+                    if p >= 45:
+                        blocked &= table[p-45]
+                if not blocked:
+                    continue
+                if pts[-1] < 45 or (use_twenty and blocked == universe):
+                    required = sum(1<<p for p in pts[1:])
+                    excluded = 1<<start
+                    rule = (f"(backwards {scope_width} {start} {step} (by decide) (by decide)).cached "
+                            f"{required} {excluded} (by decide +kernel)")
+                    if pts[-1] >= 45:
+                        fixed_rows += 1
+                    if pts[1] < 45:
+                        reverse[pts[1]].append((required,excluded))
+                        rterms[pts[1]].append(rule)
+                    else:
+                        assert required & seed == required
+                        roots.append((required,excluded))
+                        root_terms.append(rule)
+                        initial_bans |= excluded
+                else:
                     required=sum(1<<p for p in pts if p<45)
-                    blocked=universe
-                    for p in pts:
-                        if p>=45:
-                            blocked &= table[p-45]
-                    if blocked:
-                        crossing[start].append((required,blocked))
-                        cterms[start].append(f"(Row.cut ⟨{start},{step},by decide,by decide⟩ enc "
-                                              f"{required} {hex(blocked)} (by decide +kernel) (by decide +kernel))")
-        for name,typ,terms in [("rev","ForwardCapped.Rule 45",rterms),("cross","Cut enc",cterms)]:
+                    crossing[start].append((required,blocked))
+                    cterms[start].append(f"(Row.cut ⟨{start},{step},by decide,by decide⟩ enc "
+                                          f"{required} {hex(blocked)} (by decide +kernel) (by decide +kernel))")
+        if use_twenty:
+            lines.append("def initialRules : List (ForwardCapped.Rule 90) := ["+",\n".join(root_terms)+"]")
+        for name,typ,terms in [("rev",f"ForwardCapped.Rule {scope_width}",rterms),("cross","Cut enc",cterms)]:
             labels=[]
             for j,selves in enumerate(terms):
                 if selves:
@@ -130,7 +154,7 @@ def run(build, prior, exe, right, class_key=None):
                       "Erdos142Interval90.TwoBlockCensus.listed originalWords := by decide +kernel"]
         deps=[dependency]+(["TwelveScore"] if right==14 else [])
         if use_twenty:
-            deps.append("TwentyScore")
+            deps.extend(["TwentyScore", "AnchoredMatrix"])
         base=kernel(stem+"Base",deps,space,lines)
         score="Erdos142Interval90.TwelveScore.weight" if right==14 else "availableCount"
         valid_score = "availableCount_valid"
@@ -171,9 +195,15 @@ def run(build, prior, exe, right, class_key=None):
                 total+=nodes
                 sub.append((child,trace))
             return total,sub if total>256 else None
-        initial=(45,0,0,target,universe)
+        initial=(45,seed,initial_bans,target,universe)
         nodes,trace=visit(initial)
-        assert nodes==visited==example["report"]["nodes"]
+        if use_twenty:
+            expected = json.loads((HERE/"matrix/fixed-right-class1461-twenty.json").read_bytes())
+            assert fixed_rows == expected["fixed_rows"] and len(roots) == expected["root_units"]
+            assert initial_bans == expected["initial_banned"]
+        else:
+            expected = example["report"]
+        assert nodes == visited == expected["nodes"]
         leaves=[]
         joins=[]
         def prop(state):
@@ -211,10 +241,16 @@ def run(build, prior, exe, right, class_key=None):
                 "  have size : count s 0 90 = count s 0 45 + count s 45 45 := count_append s 0 45 45",
                 "  omega"]
         else:
+            if use_twenty:
+                bound_lines = ["  have present := of_decide_eq_true (List.all_eq_true.mp shared _ member)",
+                    f"  have left := upper_of_fixed free {score} {valid_score} rev initialRules enc cross represented "
+                    f"{fixed} {target} (by decide +kernel) present {final}"]
+            else:
+                bound_lines = [f"  have left := upper_of_matrix free {score} {valid_score} rev enc cross represented {target} {final}"]
             endpoint=[
             "theorem upper {s : Nat → Bool} (free : Free s 90) (member : mask s 45 45 ∈ originalWords) : count s 0 90 ≤ 40 := by",
             "  have represented := Encoding.represents (enc.of_verified originalWords 0 verified member)",
-            f"  have left := upper_of_matrix free {score} {valid_score} rev enc cross represented {target} {final}",
+            *bound_lines,
             "  have size := of_decide_eq_true (List.all_eq_true.mp populations _ member)",
             "  rw [← right_population s] at size",
             "  have whole : count s 0 90 = count s 0 45 + count s 45 45 := count_append s 0 45 45",

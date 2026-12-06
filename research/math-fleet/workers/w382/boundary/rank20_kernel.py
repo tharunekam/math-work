@@ -66,15 +66,17 @@ def score_twenty(n, available, cap):
     return min(charge(parts), charge(reversed(parts)))
 
 
-def word_pages(words, population):
+def word_pages(words, population, fixed):
     """Check word encodings in original index order and assemble a balanced tree."""
     lines = [f"def rightSize (w : Nat) := decide (count w.testBit 0 45 = {population})"]
+    lines.append(f"def shares (w : Nat) := decide (w &&& {fixed} = {fixed})")
     def emit(lo, hi):
         name = f"words{lo}_{hi}"
         if hi-lo <= 64:
             lines.extend([f"def {name} : List Nat := {words[lo:hi]}",
                           f"private theorem v{name} : enc.verify {lo} {name} = true := by decide +kernel",
-                          f"private theorem p{name} : {name}.all rightSize = true := by decide +kernel"])
+                          f"private theorem p{name} : {name}.all rightSize = true := by decide +kernel",
+                          f"private theorem s{name} : {name}.all shares = true := by decide +kernel"])
         else:
             mid = (lo+hi)//2
             a, b = emit(lo, mid), emit(mid, hi)
@@ -82,10 +84,13 @@ def word_pages(words, population):
                           f"private theorem v{name} : enc.verify {lo} {name} = true :=",
                           f"  enc.verify_join v{a} (by decide +kernel) v{b}",
                           f"private theorem p{name} : {name}.all rightSize = true := by",
-                          f"  simp only [{name}, List.all_append, p{a}, p{b}]"])
+                          f"  simp only [{name}, List.all_append, p{a}, p{b}]",
+                          f"private theorem s{name} : {name}.all shares = true := by",
+                          f"  simp only [{name}, List.all_append, s{a}, s{b}]"])
         return name
     root = emit(0, len(words))
     lines.extend([f"def originalWords := {root}",
                   f"theorem verified : enc.verify 0 originalWords = true := v{root}",
-                  f"theorem populations : originalWords.all rightSize = true := p{root}"])
+                  f"theorem populations : originalWords.all rightSize = true := p{root}",
+                  f"theorem shared : originalWords.all shares = true := s{root}"])
     return lines
