@@ -1,0 +1,30 @@
+name: W102 nonzero signed fragment gluing
+run-name: W102 nonzero signed fragment gluing
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-gluing/requests/*.json'
+permissions:
+  contents: read
+jobs:
+  census:
+    if: startsWith(github.event.head_commit.message, '[w102-signed-gluing]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3]
+    concurrency:
+      group: w102-323-signed-636156-lane-${{ matrix.lane }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Check existing results and advance this finite lane
+        run: python3 research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-gluing/advance.py ${{ matrix.lane }}
