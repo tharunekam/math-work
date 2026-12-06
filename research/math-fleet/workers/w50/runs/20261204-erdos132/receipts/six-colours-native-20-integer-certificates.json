@@ -1,0 +1,133 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sources": {
+    "IntegerHittingCore": {
+      "command": [
+        "frontier-stage/leanrun",
+        "-M",
+        "1600",
+        "-o",
+        "IntegerHittingCore.olean",
+        "IntegerHittingCore.lean"
+      ],
+      "source_sha256": "8f2befd67b5ea7e4539f19fdc2a4522ad15725736947844f45eb7733ee40001b",
+      "olean_sha256": "69d56212005eb061d261bb9a1dcf4e6db08a4745c8d65a6df636ff7ed8519737",
+      "stdout": [
+        "real 1.10",
+        "user 0.83",
+        "sys 0.24"
+      ],
+      "exit_status": 0
+    },
+    "IntegerGramCore": {
+      "command": [
+        "frontier-stage/leanrun",
+        "-M",
+        "1600",
+        "-o",
+        "IntegerGramCore.olean",
+        "IntegerGramCore.lean"
+      ],
+      "source_sha256": "82f8ff04f12b481d96ee1986aa2296983ffe8a5336b3114ebae71b16e4c5ad33",
+      "olean_sha256": "4cbf61e8cbe92dad4aed6a3ce994c751475831dba59ceda4e85a5e7668323376",
+      "stdout": [
+        "real 0.70",
+        "user 0.47",
+        "sys 0.22"
+      ],
+      "exit_status": 0
+    },
+    "IntegerCasesCore": {
+      "command": [
+        "frontier-stage/leanrun",
+        "-M",
+        "2600",
+        "-o",
+        "IntegerCasesCore.olean",
+        "IntegerCasesCore.lean"
+      ],
+      "source_sha256": "2611419990a1f6000176bfa8db2b6b154a5a5abde0d7116507726e3f3f5ac370",
+      "olean_sha256": "cd16eba4a37ecb28140215c999640e4beacdeb76e4b8f649b88fd8ca68e2890c",
+      "stdout": [
+        "real 0.77",
+        "user 0.41",
+        "sys 0.24"
+      ],
+      "exit_status": 0
+    },
+    "SixFiveTrial": {
+      "command": [
+        "frontier-stage/leanrun",
+        "-M",
+        "2600",
+        "-o",
+        "SixFiveTrial.olean",
+        "SixFiveTrial.lean"
+      ],
+      "source_sha256": "6422f4f8a94fbd7e295fa1cb7dea09c59cc2e7f53a068fe4cc6cc6e83aad995f",
+      "olean_sha256": "b2cfcb91679a52f7b4f86fb4caca3c96e0e9b5424ac121d2f153ec9d8d70629f",
+      "stdout": [
+        "'Erdos132.IntegerGram.SixFiveTrial.bank' depends on axioms: [propext]",
+        "'Erdos132.IntegerGram.SixFiveTrial.size' depends on axioms: [propext]",
+        "real 4.17",
+        "user 1.84",
+        "sys 0.39"
+      ],
+      "exit_status": 0
+    },
+    "SixSixPilotTrial": {
+      "command": [
+        "frontier-stage/leanrun",
+        "-M",
+        "2600",
+        "-o",
+        "SixSixPilotTrial.olean",
+        "SixSixPilotTrial.lean"
+      ],
+      "source_sha256": "bc43a9c06551166d8aa5099e9fdb63a9b809d26e5fff6389a1ad9c46218a3bc7",
+      "olean_sha256": "c4548ba6a0d64d26ee84889f0a71cee34fd61a6d67e7b0aefe6e30147ed8a918",
+      "stdout": [
+        "'Erdos132.IntegerGram.SixSixPilotTrial.bank' depends on axioms: [propext]",
+        "'Erdos132.IntegerGram.SixSixPilotTrial.size' depends on axioms: [propext]",
+        "real 12.03",
+        "user 4.45",
+        "sys 0.43"
+      ],
+      "exit_status": 0
+    },
+    "SixSevenPilotTrial": {
+      "command": [
+        "frontier-stage/leanrun",
+        "-M",
+        "2600",
+        "-o",
+        "SixSevenPilotTrial.olean",
+        "SixSevenPilotTrial.lean"
+      ],
+      "source_sha256": "a967f201fee8393af151ecdf6b85f29463469eadd69514da06f207e201a2163f",
+      "olean_sha256": "78d77971ffadf91f54b73db55b38d01e0f3daed1ad040b4554de5b5dba14db91",
+      "stdout": [
+        "'Erdos132.IntegerGram.SixSevenPilotTrial.bank' depends on axioms: [propext]",
+        "'Erdos132.IntegerGram.SixSevenPilotTrial.size' depends on axioms: [propext]",
+        "real 107.18",
+        "user 24.79",
+        "sys 2.14"
+      ],
+      "exit_status": 0
+    }
+  },
+  "direct_verification": "Stock Lean kernel, explicit by decide +kernel per stored certificate. Rows contain exact public forbidden-word data and explicit separated integer slots.",
+  "sizes": {
+    "SixFiveTrial": 5,
+    "SixSixPilotTrial": 10,
+    "SixSevenPilotTrial": 5
+  },
+  "canonical_geometric_conclusion_checked": false,
+  "prerequisites": {
+    "ReflectedSparseCore": "d7d2fb0e34b1c43da0d2f97da4f55da7225e96dd4313935e28ed6c6ac0274932",
+    "ReflectedGramCore": "246c2e7ec351edbc96a752f7fb75e84287c70702e1eb23c7ba3fe14915ea1fc4"
+  },
+  "launcher": "#!/bin/bash\nset -eu\nbase=$(cd \"$(dirname \"$0\")/..\" && pwd)\nlibs=\nfor lib in \"$base\"/formal-local/.lake/packages/*/.lake/build/lib/lean; do libs=\"$libs:$lib\"; done\nexport LEAN_PATH=\"$base/frontier-stage:$libs\"\ncd \"$base/frontier-stage\"\nexec \"$base/five-colour-local/toolchain/bin/lean\" -j1 \"$@\"\n",
+  "base_commit": "b87dcab1428a9c2a2153752d45f5248cb612850d",
+  "source_change": "IntegerCasesCore uses Nat in its pure-core declarations."
+}
