@@ -1,0 +1,60 @@
+name: Recover the raw Lean status and memory measurements for the compact D4 proof
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-compact-d4-diagnostic.yml'
+      - 'research/math-fleet/workers/w402/checker/diagnose_compact_d4.py'
+permissions:
+  contents: read
+env:
+  CANONICAL: c26ad9116a464db7b8d58f3d57c982d9de61b09b
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  WORKER: evidence/research/math-fleet/workers/w402
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      LANE: short4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Check the four exact source blobs and run canonical lint
+        run: python3 "$WORKER/checker/prepare_short_steps.py" "$WORKER" canonical packet
+      - name: Measure the original compiler invocation and a single-thread diagnostic after a silent failure
+        run: python3 "$WORKER/checker/diagnose_compact_d4.py" "$WORKER" canonical
+      - name: Archive compiler return codes, complete streams, peak memory and cgroup counters
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-compact-d4-diagnostic-${{ github.run_id }}
+          path: |
+            packet/
+            result/
+          retention-days: 30
