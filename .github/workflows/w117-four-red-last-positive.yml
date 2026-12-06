@@ -1,0 +1,52 @@
+name: W117 final original positive RUP branches for cases 234 and 237
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-four-red-last-positive.yml']
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        guard: ['234-195', '237-195']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2539c2c3841470b2fc62111f7a02ed524d135cb7
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/retained-original/complete-2122/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: arminbiere/cadical
+          ref: f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          path: solver
+          persist-credentials: false
+      - name: Compile pinned CaDiCaL and verify the original signed consequence
+        env:
+          GUARD: "${{ matrix.guard }}"
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          test "$(git -C source rev-parse HEAD)" = 2539c2c3841470b2fc62111f7a02ed524d135cb7
+          test "$(git -C solver rev-parse HEAD)" = f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          cd solver
+          ./configure
+          make -j2
+          cd "$root"
+          packet="$root/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/retained-original/complete-2122/"
+          python3 -u "$packet/run_signed_rup.py" "$packet" "$root/solver/build/cadical" "$root/work" "$packet/signed-rup-targets.json" "$root/evidence" "$GUARD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-last-original-${{ matrix.guard }}
+          path: |
+            evidence/
+            work/*/*.log
+            work/*/restart.json
