@@ -1,0 +1,43 @@
+name: W101 recover the open N127 geometric cover
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-recover-high-127.yml']
+permissions:
+  contents: read
+jobs:
+  complete:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 94b4b5357aef37c8434b1f906b6b90d9d68a3e0a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal/
+            /research/math-fleet/workers/w101/packing/n51-diagonal-results/47542798706/joined-catalogue.zip
+      - name: Rebuild admissible square inventories for the unresolved target
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 94b4b5357aef37c8434b1f906b6b90d9d68a3e0a
+          mkdir results
+          d=research/math-fleet/workers/w101/packing/n51-diagonal
+          node --max-old-space-size=6400 "$d/free-aspect/siss/build_n127_2.mjs" | tee results/catalogue.json
+      - name: Verify the independent small exact-cover controls
+        run: |
+          set -euo pipefail
+          d=research/math-fleet/workers/w101/packing/n51-diagonal
+          c++ -std=c++20 -O3 -march=native "$d/indexed_catalogue_cover.cpp" -o indexed
+          python3 "$d/test_indexed_catalogue_cover.py" "$PWD/indexed" | tee results/controls.log
+      - name: Search the complete enlarged N127 target
+        run: |
+          set -euo pipefail
+          ./indexed n127-two.delta --targets n127-two.tsv 3600 | tee results/target.log
+          test -s results/target.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-n127-expanded-cover
+          path: results/
