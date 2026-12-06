@@ -1,0 +1,52 @@
+name: Check the sharp signed-direction bound on noncollinear finite integer configurations
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-projection-ungar.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-projection-ungar
+  cancel-in-progress: true
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Read the exact source and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6aec45b80eb714323af763ed7fe0b104e4b4716c
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the exact Lean release and fetch required Mathlib objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_projection_ungar.py" cache
+      - name: Replay each module and print its admitted axiom footprint
+        working-directory: formal
+        shell: bash
+        run: lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_projection_ungar.py" check
