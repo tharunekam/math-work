@@ -6,15 +6,26 @@ on:
       - '.github/workflows/w100-midpoint-child-h3-stock.yml'
 permissions:
   contents: read
+  actions: write
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: macos-15
+    runs-on: windows-latest
     timeout-minutes: 85
+    defaults:
+      run:
+        shell: bash
     env:
+      PYTHONUTF8: '1'
       PROBLEM: arxiv-2609.07551
       PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
     steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
@@ -49,13 +60,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -I - <<'PY'
+          python3 -X utf8 -I - <<'PY'
           import hashlib, json, os, pathlib
           source = pathlib.Path("work") / os.environ["PACK"]
           data = (source / "registered-proof-tree.json").read_bytes()
-          assert hashlib.sha256(data).hexdigest() == "bfe938157b71aa8af34d4b0ac67ea18bd5ac32c52247150d1bb357e9951ee265"
+          assert hashlib.sha256(data).hexdigest() == "6e27332bcec61ba3cddeef758069a51084eb76017d14bc99d88ffd1381a72a7e"
           manifest = json.loads(data)
           assert len(manifest["files"]) == 22
+          assert manifest["registered_source_commit"] == "02fdb7c6c28d975f76d3501914d3b1231c741aa2"
           assert {p.name for p in source.glob("arxiv-2609.07551.*.lean")} == {
               pathlib.Path(entry["path"]).name for entry in manifest["files"]}
           for entry in manifest["files"]:
@@ -74,48 +86,172 @@ jobs:
       - name: Stage the registered root, accepted prerequisite and exact child proof
         run: |
           set -euo pipefail
+          export PATH="/usr/bin:$PATH"
+          python3() { command python3 -X utf8 "$@"; }
+          pwd() { builtin pwd -W "$@"; }
+          export -f python3 pwd
           mkdir -p results canonical/{proofs,reductions}
           for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
           cp "work/$PACK/$PROBLEM.R1.lean" "canonical/reductions/$PROBLEM.R1.lean"
           cp "work/$PACK/$PROBLEM.R1.H3.lean" "canonical/proofs/$PROBLEM.R1.H3.lean"
           cd canonical
-          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | shasum -a 256 -c -
-          echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  reductions/$PROBLEM.R1.lean" | shasum -a 256 -c -
-          echo "dc1ae2dbffda2f07ed37867f0f989c4bd6b9ae17c31f247138000fa3101d153e  proofs/$PROBLEM.R1.H3.lean" | shasum -a 256 -c -
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
+          echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  reductions/$PROBLEM.R1.lean" | sha256sum -c -
+          echo "dc1ae2dbffda2f07ed37867f0f989c4bd6b9ae17c31f247138000fa3101d153e  proofs/$PROBLEM.R1.H3.lean" | sha256sum -c -
           test -z "$(git diff --name-only -- tools)"
+          echo "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf  tools/check.sh" | sha256sum -c -
           python3 -I tools/lint.py "proofs/$PROBLEM.R1.H3.lean" data/catalog.json > ../results/lint.json
-      - name: Restore the pinned arm64 compiler and Mathlib
-        shell: bash
+      - name: Coordinate exact-source predecessor runs
+        id: predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(uname -m)" = arm64
-          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
-          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
-          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
-          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
-          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
-          rm "$tarball"
-          if ! command -v timeout >/dev/null && ! command -v gtimeout >/dev/null; then
-            HOMEBREW_NO_AUTO_UPDATE=1 brew install coreutils
-          fi
-          gnu_path="$(brew --prefix coreutils)/libexec/gnubin"
-          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$gnu_path:$PATH"
-          command -v timeout
-          printf '%s\n' "$gnu_path" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
-          (cd formal && lean --version) | tee results/lean-version.txt
-          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
-          (cd formal && lake exe cache get) > results/cache.log 2>&1 || (cd formal && lake exe cache get) >> results/cache.log 2>&1
-          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > results/packages.tsv
-          while IFS=$'\t' read -r name rev; do
-            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
-          done < results/packages.tsv
+          python3 -X utf8 -I - <<'PY'
+          import json, os, pathlib, time, urllib.request
+          from datetime import datetime, timezone
+          
+          repository = "tharunekam/math-work"
+          workflow_path = ".github/workflows/w100-midpoint-child-h3-stock.yml"
+          branch = "research/math-fleet/w100"
+          predecessors = [
+              (47580009807, "9cc1dbd8cbac186a3772a04acdd49852bc171fe7", 145862078088),
+          ]
+          results = pathlib.Path("results")
+          results.mkdir(exist_ok=True)
+          headers = {
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+          
+          def request(path, method="GET"):
+              url = "https://api.github.com/repos/" + repository + "/" + path
+              body = b"" if method == "POST" else None
+              req = urllib.request.Request(url, data=body, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  data = response.read()
+              return json.loads(data) if data else None
+          
+          def observe(specification):
+              run_id, commit, job_id = specification
+              run = request("actions/runs/" + str(run_id))
+              assert run["id"] == run_id and run["head_sha"] == commit
+              assert run["head_branch"] == branch and run["path"] == workflow_path
+              assert run["repository"]["full_name"] == repository
+              assert run["run_attempt"] == 1
+              jobs = request("actions/runs/" + str(run_id) + "/jobs?per_page=100")
+              assert jobs["total_count"] == 1 and jobs["jobs"][0]["id"] == job_id
+              return run, jobs["jobs"][0]
+          
+          assert os.environ["GITHUB_REPOSITORY"] == repository
+          snapshots = [observe(specification) for specification in predecessors]
+          events = []
+          proceed = all(
+              run["status"] == "queued"
+              or (run["status"] == "completed" and run["conclusion"] == "cancelled")
+              for run, job in snapshots
+          )
+          if proceed:
+              for specification in predecessors:
+                  run, job = observe(specification)
+                  if run["status"] == "completed" and run["conclusion"] == "cancelled":
+                      events.append({"run": run["id"], "decision": "already_cancelled"})
+                      continue
+                  waiting = (
+                      run["status"] == "queued"
+                      and job["status"] == "queued"
+                      and not job.get("runner_name")
+                      and job["conclusion"] is None
+                  )
+                  if not waiting:
+                      events.append({"run": run["id"], "decision": "deferred_to_existing_run"})
+                      proceed = False
+                      break
+                  request("actions/runs/" + str(run["id"]) + "/cancel", method="POST")
+                  confirmed = False
+                  for attempt in range(30):
+                      final, final_job = observe(specification)
+                      if final["status"] == "completed":
+                          confirmed = final["conclusion"] == "cancelled"
+                          break
+                      time.sleep(1)
+                  events.append({
+                      "run": run["id"],
+                      "decision": "queued_cancellation_confirmed" if confirmed else "cancellation_unconfirmed",
+                  })
+                  if not confirmed:
+                      proceed = False
+                      break
+          record = {
+              "checked_at": datetime.now(timezone.utc).isoformat(),
+              "proceed": proceed,
+              "decision": "check_exact_source" if proceed else "deferred_to_existing_run",
+              "events": events,
+              "observed": [
+                  {"run": run["id"], "status": run["status"], "conclusion": run["conclusion"]}
+                  for run, job in snapshots
+              ],
+              "source_commit": os.environ["GITHUB_SHA"],
+              "workflow_run": os.environ["GITHUB_RUN_ID"],
+              "proof_sha256": "dc1ae2dbffda2f07ed37867f0f989c4bd6b9ae17c31f247138000fa3101d153e",
+              "parent_sha256": "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c",
+          }
+          (results / "predecessor-guard.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("proceed=" + str(proceed).lower() + "\n")
+          print(json.dumps(record))
+          PY
+      - name: Install the previously verified native Windows compiler
+        if: steps.predecessor.outputs.proceed == 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
+        if: steps.predecessor.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
       - name: Run the ordinary canonical child checker
+        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
-          export OMA_FC="$PWD/formal"
+          export PATH="/usr/bin:$PATH"
+          python3() { command python3 -X utf8 "$@"; }
+          pwd() { builtin pwd -W "$@"; }
+          export -f python3 pwd
+          export OMA_FC="$(pwd)/formal"
           cd canonical
           set +e
           bash tools/check.sh "proofs/$PROBLEM.R1.H3.lean" ../results/verdict.json > ../results/check.log 2>&1
