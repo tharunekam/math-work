@@ -51,6 +51,44 @@ def utc():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def response_data(payload, document, variables):
+    """Accept only the file resolver's explicit absence for this exact query."""
+    data = payload["data"]
+    target = variables["path"]
+    if target != PROOF:
+        raise ValueError("Unexpected registered path")
+    for error in payload.get("errors", []):
+        at = error.get("path")
+        allowed = False
+        if (isinstance(at, list) and error.get("type") == "NOT_FOUND" and
+                error.get("message") == f"Could not resolve file for path '{target}'."):
+            if document == CONTROL:
+                allowed = at == ["upstream", "object", "candidate"]
+            elif document == FALLBACK:
+                allowed = at == ["repository", "object", "candidate"]
+            elif document == PAGE and len(at) == 9:
+                allowed = (at[:3] == ["repository", "pullRequests", "nodes"] and
+                           type(at[3]) is int and at[3] >= 0 and
+                           at[4:6] == ["commits", "nodes"] and
+                           type(at[6]) is int and at[6] >= 0 and
+                           at[7:] == ["commit", "candidate"])
+        if not allowed:
+            raise RuntimeError(json.dumps(error)[:1800])
+        commit = data
+        for part in at[:-1]:
+            commit = commit[part]
+        if (not isinstance(commit, dict) or not isinstance(commit.get("oid"), str)
+                or len(commit["oid"]) != 40 or any(c not in "0123456789abcdef" for c in commit["oid"])
+                or "candidate" not in commit
+                or commit["candidate"] is not None):
+            raise ValueError("Absent target is not bound to an explicit candidate:null and commit OID")
+        if document == CONTROL and commit["oid"] != variables["base"]:
+            raise ValueError("Negative control commit mismatch")
+        if document == FALLBACK and commit["oid"] != variables["oid"]:
+            raise ValueError("Fallback commit mismatch")
+    return data
+
+
 def query(document, variables):
     body = json.dumps({"query": document, "variables": variables}).encode()
     headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Content-Type": "application/json",
@@ -70,9 +108,7 @@ def query(document, variables):
                 raise
             time.sleep(3 * 2**attempt)
             continue
-        if payload.get("errors"):
-            raise RuntimeError(json.dumps(payload["errors"])[:1800])
-        data = payload["data"]
+        data = response_data(payload, document, variables)
         rate = data["rateLimit"]
         if rate["remaining"] < 25:
             reset = datetime.fromisoformat(rate["resetAt"].replace("Z", "+00:00")).timestamp()

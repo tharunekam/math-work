@@ -5,6 +5,7 @@ name: Inspect open and recently merged PR trees for the W390 proof
     paths:
       - '.github/workflows/w390-pr-head-paths.yml'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/pr_head_paths.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_pr_head_paths.py'
 permissions:
   contents: read
   pull-requests: read
@@ -20,7 +21,11 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: '/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/pr_head_paths.py'
+          sparse-checkout: |
+            /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/pr_head_paths.py
+            /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_pr_head_paths.py
+      - name: Test explicit missing-file responses against immutable commit controls
+        run: python3 -I 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_pr_head_paths.py' 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/pr_head_paths.py'
       - name: Inspect the registered path in each immutable PR head
         env:
           GH_TOKEN: ${{ github.token }}
