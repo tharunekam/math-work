@@ -170,7 +170,7 @@ function controls(cases) {
   }
   return checked;
 }
-module.exports = {exactRepair, enumerate, controls, validate};
+module.exports = {prepareRepair, exactRepair, enumerate, controls, validate};
 if (require.main === module) {
   const fs = require("node:fs");
   const [seedFile, gapFile, casesFile, caseIndex, radius] = process.argv.slice(2);
