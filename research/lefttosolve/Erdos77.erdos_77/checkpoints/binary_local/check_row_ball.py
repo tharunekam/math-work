@@ -37,7 +37,8 @@ MODULES = {
     "ConferenceEquality": 2,
     "ConferenceSaturation": 5,
     "RamseyRowBallConferenceNative": 3,
-    "RamseyRowBallSample": 3
+    "RamseyRowBallSample": 3,
+    "RamseyRowBallShatter": 3
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
