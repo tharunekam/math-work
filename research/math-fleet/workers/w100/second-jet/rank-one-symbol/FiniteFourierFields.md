@@ -1,0 +1,61 @@
+# Every finite real Fourier field in dimension three satisfying the quartic is constant
+
+Let \(E\) be a finite-dimensional real Euclidean space and \(C(x)=\sum_{k\in S}e^{i k\cdot x}B_k\) a finite real Fourier sum of symmetric cubic tensors, with \(B_{-k}=\overline{B_k}\). The frequencies may be arbitrary real covectors. Suppose that JD Jones's fourth midpoint equation \(Q_C(DC)=0\) holds on a nonempty open set.
+
+**Theorem.** For \(\dim E\le3\), the field is constant. In dimensions four and five there are strong restrictions on any potential example. Every exposed coefficient has totally isotropic complex image orthogonal to the entire real frequency span. In dimension four, a nonconstant example would require exactly two independent frequency directions, and each extreme tensor would be a pure null cube in their common normal plane.
+
+The coefficient argument is a W100 addition. The W403 worker independently reviewed the mixed coefficients, the cubic symmetry step and the selection of adjacent occupied frequencies. No sixth-order identity is needed here.
+
+## Extremal coefficients
+
+Analytic continuation and independence of finitely many distinct real frequencies let us compare the coefficients of the quartic identity. At an exposed vertex \(k\ne0\) of the convex hull of the frequency support, the coefficient of \(2k\) yields \(Q_{B_k}(k\otimes B_k)=0\), after cancelling \(i\). The complex self-symbol calculation in *CharacterFields.md* proves
+\[
+ B_k(k,\cdot)=0,\qquad B_k(v,B_k(v,v))=0 .
+\]
+In dimension three this restricts the nonzero coefficient to a null cube \(B_k=a^3\) on the complexified plane \(k^\perp\), with \(a\cdot a=a\cdot k=0\). Indeed its trace vanishes and hence the binary cubic is harmonic. Writing it as a sum of the two cubes of \(x+iy,x-iy\), the zero squared gradient forces one coefficient to vanish. A scalar can be absorbed into \(a\). In dimensions at most two even this nonzero cube is impossible.
+
+For a support of dimension at least two, take an edge of its convex hull, an endpoint \(k\) and the closest other occupied point \(l\) on the edge. Central symmetry puts the origin in the relative interior. The edge lies in a supporting hyperplane of positive height and thus \(k,l\) are not collinear. Any pair of frequencies with sum \(k+l\) must lie on that edge, by its exposing functional. Distance from \(k\) along the edge then shows the two ordered pairs are \((k,l),(l,k)\). This remains valid with interior frequencies on the edge.
+
+## The mixed coefficient in dimension three
+
+Put \(D=B_l\), \(\theta=k,\eta=l\), and \(A(v)=a\cdot v\). Let \(S(v)=D(a,v,v)\) and \(G(v)=D(v,v)\). The real and imaginary parts of \(a\) span the real plane \(k^\perp\), since they are orthogonal of equal positive length. As \(l\) is not parallel to \(k\), \(\eta(a)\ne0\).
+
+Substituting the pure cube into \(Q_{B_k}(\eta\otimes D)+Q_D(\theta\otimes B_k)=0\) and cancelling the common scalar factor \(A\) gives
+\[
+ 2(\eta-2\theta)(v)S(v)a +5\eta(a)A(v)G(v)
+ +2(\theta-2\eta)(v)A(v)D(v,a)+5D(k,v,v)A(v)a=0 .
+\]
+The real nonzero covector \(\eta-2\theta\) cannot be proportional to the nonreal null covector \(a\). Restriction to \(A=0\) therefore gives \(S=A L\) for a linear form \(L\). Use the same symbol for its representing vector. Polarization yields \(2D(v,a)=A(v)L+L(v)a\). Substitution and a second cancellation of \(A\) give
+\[
+ 5\eta(a)G(v)+(\theta-2\eta)(v)A(v)L+
+       [5D(k,v,v)-3\theta(v)L(v)]a=0 .
+\]
+Pairing with \(a\) and cancelling \(A\) gives \(5\eta(a)L+(a\cdot L)(\theta-2\eta)=0\). Evaluation on \(a\) gives \(3\eta(a)(a\cdot L)=0\), and hence \(L=0\). Thus \(G(v)\) lies on the line of \(a\). Total trilinear symmetry places \(D\) on that line in every slot, so \(D=s a^3\). This gives \(D(k,v,v)=0\), and the preceding vector identity forces \(D=0\). This contradicts the fact that \(l\) is occupied.
+
+The frequency support must therefore lie on a line. Then \(DC\) has rank at most one everywhere. The real symbol and constant-rank-stratum argument of *RankOneSymbol.md* proves that a connected quartic field with that derivative rank is constant. This completes the dimension-three theorem.
+
+## General two-step extremal coefficients
+
+For a complex cubic \(B=B_k\) write \(W=\operatorname{span}_{\mathbb C} B(E_{\mathbb C},E_{\mathbb C})\). Total symmetry gives \(\operatorname{rad}B=W^\perp\). Suppose \(W\) is totally isotropic. Then \(W\subset\operatorname{rad}B\) and \(W\) contains no nonzero real vector. We show that every adjacent frequency \(l\), in the sense used above, annihilates \(W\).
+
+Suppose instead \(\eta|_W\ne0\). The real covector \(m=2\eta-\theta\) is nonzero and lies outside \(W\). With \(F=B(v,v)\), the scalar polynomial \(\eta(F)\) is nonzero, since the values \(B(v,v)\) span \(W\). It depends only on the linear coordinates in \(W\), so it remains nonzero modulo \(m(v)\). The equation at \(k+l\), reduced modulo the vector space \(W\), is
+\[
+ 2m(v)D(v,F)=5\eta(F)G(v)\pmod W .
+\]
+Thus \(G(v)=m(v)L(v)\pmod W\) for a linear map \(L:E_{\mathbb C}\to E_{\mathbb C}/W\). Polarizing and using \(m(F)=2\eta(F)\) gives \(m(v)L(F)=3\eta(F)L(v)\). Reduce this once more on \(m=0\): \(L=m\,b\) for a constant vector class \(b\). Substitution then gives \(2\eta(F)b=3\eta(F)b\), hence \(b=0\). So \(D\) takes values in \(W\). By symmetry both \(B\) and \(D\) vanish when an input lies in \(W^\perp\), which contains \(W\). Since \(\theta|_W=0\), the full mixed equation reduces to \(5\eta(F)G=0\), contradicting \(D\ne0\).
+
+It follows that \(W\) annihilates \(k\) and the directions of all incident edges of the support polytope. Those directions span its affine direction space, which is the real frequency span by central symmetry. In particular \(W\) is in the complexification of the common orthogonal complement of all frequencies.
+
+## Low-dimensional null algebras
+
+On \(k^\perp_{\mathbb C}\) write \(L_x y=B(x,y)\). The identity \(x(x^2)=0\) implies \(L_{x^2}=-2L_x^2\) and \(L_x^3=0\), as derived in *CharacterFields.md*. If \(\dim k^\perp\le4\), any operator \(L_x\) with \(L_x^2\ne0\) has one Jordan block of size three and only size-one blocks besides it. Choose a chain \(L_x e_3=e_2,L_x e_2=e_1,L_x e_1=0\). We have \(L_x^2 x=0\), so \(x^2=L_x x=b e_1\), with \(b\ne0\) since \(L_{x^2}\ne0\). Then
+\[
+ L_{e_3}e_1=L_{e_1}e_3=-2e_1/b ,
+\]
+contradicting nilpotence of \(L_{e_3}\). Thus \(L_x^2=0\) for every \(x\), and \(L_{x^2}=0\) shows by polarization that every product lies in the radical. The extremal image \(W\) is therefore totally isotropic.
+
+For ambient dimensions four and five there must be room for a nonzero isotropic line in the complexification of the common frequency orthogonal complement, so the frequency span has codimension at least two. A one-dimensional span already forces a constant field. In dimension four only a two-dimensional frequency span could remain, and its normal two-plane contains only one-dimensional totally isotropic subspaces. This proves the stated necessary restrictions.
+
+The verifier expands the direct mixed equation and the reduced pure-cube equation separately on 3,500 inputs and basis columns over \(\mathbb F_{1009}\). The incompatible-edge maps have full ranks \(10,10,20,35\), including a rank-two totally isotropic example in dimension five. A parallel-frequency control has rank \(8/10\). These are coefficient controls accompanying the characteristic-zero proof. Its full Lean formalization is pending.
+
+[Self-symbol and character equations](CharacterFields.md) · [Rank-one field classification](RankOneSymbol.md)
