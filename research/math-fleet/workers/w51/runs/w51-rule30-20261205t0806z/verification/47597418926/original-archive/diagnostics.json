@@ -1,0 +1,299 @@
+{
+  "W51SpatialDecode": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "Type mismatch: After simplification, term\n  h\n has type\n  \u2203 (f : Fin (p + d) \u2192 Nat),\n    (\u2200 (i j : Fin (p + d)), f i = f j \u2192 i = j) \u2227\n      \u2200 (i : Fin (p + d)), Seen (fun t => pack (fun j => s (N + t) (\u2191j - \u2191(p - 2))) n) (f i)\nbut is expected to have type\n  \u2203 (f : Fin (n + 1) \u2192 Nat),\n    (\u2200 (i j : Fin (n + 1)), f i = f j \u2192 i = j) \u2227\n      \u2200 (i : Fin (n + 1)), Seen (fun t => pack (fun u => s (N + t) (\u2191u - \u2191(p - 2))) n) (f i)",
+        "endPos": {
+          "column": 41,
+          "line": 206
+        },
+        "fileName": "W51SpatialDecode.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 2,
+          "line": 206
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51ShieldPhysical": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unsolved goals\ncase pos\nrank : Nat \u2192 Nat\ncheck : \u2200 (w : Nat), w < 2 ^ 18 \u2192 lawful rank w = true\ns : Nat \u2192 Int \u2192 Bool\nupdate : Evolves s\nA : Nat\nc : Int\nblack : \u2200 (t : Nat), t < 44 \u2192 s (A + t) c = true\ni : Nat\nhi : i < 10\nstart : Nat \u2192 Bool := fun j => s A (c + \u2191(j + 1))\nw : Nat := pack start 18 0\nfar : Nat \u2192 Bool := fun t => s (A + t) (c + 19)\nt : Nat\nih : t \u2264 44 \u2192 \u2200 (j : Nat), j < 18 \u2192 (orbit w far t).testBit j = s (A + t) (c + \u2191(j + 1))\nht : t + 1 \u2264 44\nhj : 0 < 18\n\u22a2 (if True then true else (orbit w far t).testBit (0 - 1)) = true",
+        "endPos": {
+          "column": 75,
+          "line": 51
+        },
+        "fileName": "W51ShieldPhysical.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 8,
+          "line": 49
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 b \u2264 43\n  0 \u2264 a \u2264 9\nwhere\n a := \u2191i\n b := \u2191t",
+        "endPos": {
+          "column": 27,
+          "line": 59
+        },
+        "fileName": "W51ShieldPhysical.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 22,
+          "line": 59
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "endPos": {
+          "column": 31,
+          "line": 50
+        },
+        "fileName": "W51ShieldPhysical.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSimpArgs",
+        "pos": {
+          "column": 21,
+          "line": 50
+        },
+        "severity": "warning"
+      },
+      {
+        "caption": "",
+        "data": "This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [far]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "endPos": {
+          "column": 31,
+          "line": 58
+        },
+        "fileName": "W51ShieldPhysical.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSimpArgs",
+        "pos": {
+          "column": 21,
+          "line": 58
+        },
+        "severity": "warning"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51ShieldIteration": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51ShieldPhysical'\n\nNo directory 'W51ShieldPhysical' or file 'W51ShieldPhysical.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51ShieldIteration.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51ShieldBlackHalf": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51ShieldIteration'\n\nNo directory 'W51ShieldIteration' or file 'W51ShieldIteration.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51ShieldBlackHalf.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51WaveSharp": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51ShieldBlackHalf'\n\nNo directory 'W51ShieldBlackHalf' or file 'W51ShieldBlackHalf.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51WaveSharp.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51CommonDriverWitness": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  full ?u ?t \u2191?p\nin the target expression\n  full (half word 0) t 0 = full (half word 64755) t 0\n\nt : Nat\n\u22a2 full (half word 0) t 0 = full (half word 64755) t 0",
+        "endPos": {
+          "column": 16,
+          "line": 22
+        },
+        "fileName": "W51CommonDriverWitness.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 6,
+          "line": 22
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  full ?u ?t \u2191?p\nin the target expression\n  full (half word 0) (35 + \u2191j) 1 = full (half word 64755) (35 + \u2191j) 1\n\nj : Fin 16\n\u22a2 full (half word 0) (35 + \u2191j) 1 = full (half word 64755) (35 + \u2191j) 1",
+        "endPos": {
+          "column": 16,
+          "line": 45
+        },
+        "fileName": "W51CommonDriverWitness.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 6,
+          "line": 45
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  full ?u ?t \u2191?p\nin the target expression\n  full (half word 0) 51 1 \u2260 full (half word 64755) 51 1\n\n\u22a2 full (half word 0) 51 1 \u2260 full (half word 64755) 51 1",
+        "endPos": {
+          "column": 16,
+          "line": 50
+        },
+        "fileName": "W51CommonDriverWitness.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 6,
+          "line": 50
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51PeriodicDriverWitness": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51CommonDriverWitness'\n\nNo directory 'W51CommonDriverWitness' or file 'W51CommonDriverWitness.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51PeriodicDriverWitness.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51FiniteDriverWitness": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51PeriodicDriverWitness'\n\nNo directory 'W51PeriodicDriverWitness' or file 'W51PeriodicDriverWitness.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51FiniteDriverWitness.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51MovingPairGrowth": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression\n  deadline certificate s update A c black (n + 1)\nof type\n  (arrival s A c (n + 1)).le (A + (26 * (n + 1) + 4) / 3)",
+        "endPos": {
+          "column": 58,
+          "line": 94
+        },
+        "fileName": "W51MovingPairGrowth.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "lean.invalidField._namedError",
+        "pos": {
+          "column": 53,
+          "line": 94
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51MovingWave": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51MovingPairGrowth'\n\nNo directory 'W51MovingPairGrowth' or file 'W51MovingPairGrowth.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51MovingWave.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  }
+}
