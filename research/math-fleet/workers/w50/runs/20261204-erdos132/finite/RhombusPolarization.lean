@@ -12,8 +12,7 @@ abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
 private theorem distance_sq (p q : Plane) :
     (dist p q)^2=(p 0-q 0)^2+(p 1-q 1)^2 := by
-  rw [dist_eq_norm,EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_two]
-  rfl
+  rw [dist_eq_norm,EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_two] <;> rfl
 
 private theorem zero_from_two_squares (x y : ℝ) (h : x^2+y^2=0) : x=0 ∧ y=0 := by
   have xx : x^2=0 := by linarith [sq_nonneg x,sq_nonneg y]
