@@ -1,0 +1,5 @@
+# An optimized period with the longest ternary prefix for these eight rows
+
+Keep the geometric ratios at weights 2 through 9 equal to (+,+,-,+,-,+,-,-). The signed 10,080-entry first-row period in the certificate gives only 254 coefficients of magnitude two per period, at the exact unshifted indices in the receipt. The remaining 9826 coefficients are ternary. In value order −2, −1, 0, 1, 2 the counts are 144, 2516, 4966, 2344, 110. The first magnitude-two entry has unshifted degree 44; the separate exhaustive degree-44 obstruction proves that no choice of the first row produces a longer initial ternary prefix for these eight geometric rows.
+
+The polynomial identity and two complete periods can be checked with the existing verifier by running `node all-degree-two.js optimized-height-two-witness.json`. The procedure multiplies the polynomial numerator by the eight signed geometric denominators and reconstructs the output independently by raw row recurrence. The search optimizes a finite objective; the true minimum number of magnitude-two positions among such periods is open.
