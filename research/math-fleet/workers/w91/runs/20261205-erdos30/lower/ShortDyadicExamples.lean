@@ -14,8 +14,10 @@ theorem strict_drop_at_eleven_or_twenty_two :
     squareSize 22 < 2*squareSize 11 ∨ squareSize 44 < 2*squareSize 22 := by
   obtain ⟨j,hj,h⟩ := surplus_witness 11 2 0 2 (by decide) (by decide) thirteen_at_eleven
   rcases (show j=0 ∨ j=1 by omega) with rfl | rfl
-  · exact Or.inl h
-  · exact Or.inr h
+  · norm_num at h
+    exact Or.inl h
+  · norm_num at h
+    exact Or.inr h
 
 /-- Some one of the four indicated roots has a shortfall of at least two. -/
 theorem two_mark_drop :

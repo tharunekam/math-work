@@ -24,6 +24,7 @@ private theorem iterate_loss (b m D : ℕ) (f : ℕ → ℕ) (hb : 2 ≤ b)
     intro hj
     have low := Nat.mul_le_mul_left b hzero
     have step := hstep 0 hj
+    simp only [Nat.zero_add] at step
     rw [Nat.mul_add] at low
     simp only [Nat.zero_add, pow_one, Nat.mul_add, Nat.mul_one]
     omega
