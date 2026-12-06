@@ -16,7 +16,7 @@ def layout (w b : Nat → Bool) : Nat → List Pair
   | 0 => []
   | k+1 => (w k,b k)::layout w b k
 
-private theorem layout_congr (w v b c : Nat → Bool) (k : Nat)
+theorem layout_congr (w v b c : Nat → Bool) (k : Nat)
     (wall : ∀ t, t<k → w t=v t) (edge : ∀ t, t<k → b t=c t) :
     layout w b k=layout v c k := by
   induction k with
@@ -44,7 +44,7 @@ private theorem histories (a : List Pair) : ∃ w b : Nat → Bool, layout w b a
     rw [prev,seen]
     simp [v,c]
 
-private theorem boundary_stack (w : Nat → Bool) (X : Nat → Nat → Bool) (k : Nat) :
+theorem boundary_stack (w : Nat → Bool) (X : Nat → Nat → Bool) (k : Nat) :
     tower w X 0 0 k=layout w (fun t => X t 0) k := by
   induction k with
   | zero => rfl

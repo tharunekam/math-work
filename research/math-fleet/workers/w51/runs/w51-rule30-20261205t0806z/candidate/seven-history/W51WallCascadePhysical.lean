@@ -16,7 +16,7 @@ def tower (w : Nat → Bool) (X : Nat → Nat → Bool) (a j : Nat) : Nat → Li
   | 0 => []
   | k+1 => (inner w X (a+k) j,X (a+k) j)::tower w X a j k
 
-private theorem tower_length (w X) (a j k : Nat) : (tower w X a j k).length=k := by
+theorem tower_length (w X) (a j k : Nat) : (tower w X a j k).length=k := by
   induction k with
   | zero => rfl
   | succ k ih => simp only [tower,List.length_cons,ih]
@@ -91,7 +91,7 @@ theorem tower_agreement {w v X Y} (ex : Evolves w X) (ey : Evolves v Y) (a b k d
     tower w X a (d+5*k+h) k=tower v Y b (d+5*k+h) k :=
   tower_agreement_of_reset ex ey a b k d (5*k) (reset k) (synchronizes k) word same h
 
-private theorem select_time (w v X Y) (a b j : Nat) (k : Nat)
+theorem select_time (w v X Y) (a b j : Nat) (k : Nat)
     (eq : tower w X a j k=tower v Y b j k) (t : Nat) (ht : t<k) :
     X (a+t) j=Y (b+t) j := by
   induction k with
