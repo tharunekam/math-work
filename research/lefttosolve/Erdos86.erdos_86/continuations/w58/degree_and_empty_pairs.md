@@ -40,3 +40,28 @@ Translation invariance simplifies the first bound to an identity with just two c
 Indeed X_i(−1)^u=X_i shifted by e_j, and (−1)^w is invariant under this shift, since row j ignores j. Pairing these terms in the four-phase expansion above, and then exchanging i,j, proves the formula. If both rows are balanced and the graph is square-free with a vacant ij square, at least one cross correlation is ≥2V_ij. Among exactly balanced rows it therefore suffices to take the analytic rank cutoff (3d−3)2^d, equal to 48 for cubic graphs. For d=1, two balanced affine rows can never span an empty square in a square-free graph, directly from this same identity.
 
 For every d≥2 even the sharp minimum positive V_ij above is attained with *all* directions exactly balanced. With U,W,T as before, choose one variable u₁ of U and one w₁ of W. Use f_i=1+w₁+x_j(1+U) and f_j=u₁+T+x_i(1+W). On U=W=1 these agree with the earlier witness. On U=1 the first row is balanced by w₁; on U=0 it is balanced by x_j. On W=1 the second row is balanced by u₁; on W=0 by x_i. Every auxiliary row is full transverse parity. All actual edge counts and all squares of these balanced Q6/Q9/Q12/Q15 examples are checked in the companion replay.
+
+## Exact minimum for two different balanced row degrees
+
+Let both marked rows be balanced, with degree bounds 1≤r≤d. All other rows in the examples below are balanced transverse parities. The minimum strictly positive vacancy of a direction pair in a square-free graph is as follows.
+
+| Degree bounds | Minimum positive pair vacancy |
+|---|---|
+| r=d=1 | Every pair is covered |
+| r=1, d=2 | 1/4 |
+| r=1, d≥3 | 2^(−(2d−1)) |
+| 2≤r≤d | 2^(−(r+2d−2)) |
+
+The empty indicator has degree at most (r−1)+(d−1)+d. For r≥2 the preceding balanced example works unchanged with U,W,T on r−1,d−1,d respective variables; both u₁ and w₁ exist.
+
+For an affine f_i, a square can be empty only if D_j f_i=0 identically. Here the balanced cross identity reads 4V_ij=E(−1)^{f_i+w}, w=D_i f_j. At d=1 this vanishes; at d=2, a positive affine-phase expectation must equal one. The 1/4 value is realized by f_i=a, f_j=b+x_i a, on independent a,b. At d=3 the transversal lower bound V_ij≥1/32 forces the bias of f_i+w to be at least 1/8. Its quadratic polar rank is therefore at most six: the square of the absolute quadratic bias is either zero or 2^(−rank), by averaging the first derivative over the radical. Adding the affine f_i does not change this polar rank.
+
+The cubic case attains both bounds. Take six independent bits a,s,b₁,b₂,c₁,c₂; write U=b₁b₂, W=c₁c₂ and w=as+U+W. Set f_i=a and f_j=x_i w+(1+a)(1+U). On a=1 the j row cannot give two retained edges, so no marked square is full. Emptiness is exactly a=0,U=W=1 of mass 1/32. The correlation E(−1)^{a+w} is 1/8: averaging over a selects s=1, while each of U,W has sign mean 1/2. The short identity gives E X_j=0 even before assuming the second row balanced: the affine row has mean zero, D_j f_i=0, and 4V_ij=2 E X_j+E(−1)^{a+w}. Thus f_j is balanced and the polar rank of w is six.
+
+For every d≥4 let U and W be monomials on disjoint sets of d−1 bits with designated first bits b₁ and c₁. Use independent bits a and 2(2d−5) further bits supporting a quadratic Q that is a sum of 2d−5 disjoint two-bit monomials. Put
+
+    t=(1+b₁)(1+c₁),
+    w=a t+U+W+(1+b₁)Q,
+    f_i=a,       f_j=x_i w+(1+a)(1+U).
+
+Since d−1≥3 the indicated w has degree at most d−1. The same argument excludes full squares. At a=0,U=1, one has w=1+W, so emptiness again is exactly a=0,U=W=1. Its mass is 2^(−(2d−1)). Averaging (−1)^{a+w} over a leaves t=1, which forces b₁=c₁=0 and makes U=W=0. The residual mean is therefore (1/4) E(−1)^Q=2^(−(2d−3)), exactly 4V_ij. The short identity again proves balance. The checker explicitly counts all marked faces in these affine/mixed examples at d=2,3,4,5, including the Q21 construction.

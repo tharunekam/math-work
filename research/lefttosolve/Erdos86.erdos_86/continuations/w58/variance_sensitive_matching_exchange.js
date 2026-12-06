@@ -182,4 +182,96 @@ function positiveVacancyExample() {
   return {n,m,h,edges,faces,vacancies};
 }
 
-console.log(JSON.stringify({format:'variance-sensitive-matching-exchange-v1',moments:finiteMoments(),packings:packing(),positiveVacancy:positiveVacancyExample()},null,2));
+function perturbedNeutral() {
+  const C=cube(3), k0=2;
+  // Use a genuine square-free neutral seed and a nonzero even translation.
+  const t=3, translation=(x)=>C.edges.map(e=>C.edges.findIndex(f=>f.i===e.i&&(f.x===(e.x^x)||f.y===(e.x^x))));
+  const g=translation(t), tr=Array.from({length:C.V},(_,x)=>translation(x));
+  let G;
+  for(let mask=0;mask<(1<<C.edges.length);mask++) {
+    const H=C.edges.map((e,i)=>(mask>>i)&1);
+    if(C.faces.every(F=>F.some(i=>!H[i])) && H.every((h,i)=>h+H[g[i]]===1)){G=H;break;}
+  }
+  check(G!==undefined,'neutral reference found');
+  let trials=0,singleBlock=0,expanded=0,physicalEdges=0,squares=0;
+  for(let change=0;change<1<<C.edges.length;change++) {
+    const count=pop(change);
+    if(count>2) continue;
+    const H=G.map((h,e)=>h^((change>>e)&1));
+    if(count===2&&H.reduce((x,y)=>x+y,0)!==G.reduce((x,y)=>x+y,0)) continue;
+    const drift=H.map((h,e)=>h+H[g[e]]-1);
+    const star=Array(C.V).fill(0);
+    C.edges.forEach((e,i)=>{star[e.x]+=Math.abs(drift[i]);star[e.y]+=Math.abs(drift[i]);});
+    const deltaMax=Math.max(...Array.from({length:C.V},(_,x)=>C.edges.filter((e,i)=>
+      (e.x===x||e.y===x)&&H[i]!==G[i]).length));
+    check(Math.max(...star)<=k0*deltaMax,'local edit-degree estimate');
+    check(star.reduce((x,y)=>x+y,0)*C.edges.length<=C.V*k0*C.n*count,'mean edit estimate');
+    const use=Math.max(...star)<=k0/2?[tr[0]]:tr;
+    const half=use.length,physical=H.map((h,e)=>half+use.reduce((s,T)=>s+drift[T[e]],0));
+    if(half===1)singleBlock++;else expanded++;
+    const outputs=Array.from({length:2*half},(_,slot)=>C.edges.map(e=>e.p^+(slot>=half)));
+    for(let bank=0;bank<2;bank++)for(const add of [0,1]){
+      const need=physical.map((h,i)=>((C.edges[i].p^bank)!==add && (add?h>half:h<half))?Math.abs(h-half):0);
+      const assigned=color(C,need,half);
+      assigned.forEach((S,k)=>S.forEach(e=>{outputs[bank*half+k][e]=add;}));
+    }
+    physical.forEach((h,e)=>{
+      check(outputs.reduce((u,v)=>u+v[e],0)===h,'neutral perturbation physical loads');physicalEdges++;
+    });
+    for(const E of outputs)for(const S of C.faces){
+      const total=S.reduce((u,e)=>u+E[e],0);check(total>0&&total<4,'neutral perturbation coverage');squares++;
+    }
+    trials++;
+  }
+  return {trials,singleBlock,expanded,physicalEdges,squares};
+}
+
+function subgroupApproximations() {
+  // The even shore of Q4 is a three-dimensional vector space.
+  const m=8, spaces=[];
+  for(let bits=0;bits<1<<m;bits++) {
+    const U=Array.from({length:m},(_,i)=>i).filter(i=>bits&(1<<i));
+    if(U.length>1&&(bits&1)&&U.every(i=>U.every(j=>bits&(1<<(i^j)))))spaces.push(U);
+  }
+  let rows=0,orbitChecks=0;
+  for(let row=0;row<1<<m;row++) {
+    if(pop(row)!==m/2)continue;
+    for(const k of [2,4,8]) {
+      let var4=0,error2=0,cases=0;
+      for(const U of spaces.filter(S=>S.length===k)) for(let root=0;root<m;root++) {
+        const value=U.reduce((s,z)=>s+((row>>(root^z))&1),0);
+        var4+=(2*value-k)**2;error2+=Math.abs(2*value-k);cases++;orbitChecks++;
+      }
+      check(var4*(m-1)===cases*k*(m-k),'without-replacement orbit variance');
+      check(error2*error2<=cases*cases*k,'orbit edit distance');
+    }
+    rows++;
+  }
+  return {rows,orbitChecks,nontrivialSubspaces:spaces.length};
+}
+
+function gaugeDiscrepancy() {
+  let tests=0,weights=0;
+  for(const n of [2,3]) {
+    const C=cube(n);
+    const gauge=Array.from({length:1<<C.V},(_,mask)=>C.edges.map(e=>
+      (pop(e.x&((1<<e.i)-1))+((mask>>e.x)&1)+((mask>>e.y)&1))%2?1:-1));
+    // The first pullback can be fixed to the identity by distributional symmetry.
+    for(const map of C.maps)for(const F of [...C.edges.map((e,i)=>[i]),...C.faces]) {
+      const picks=[...F,...F.map(e=>map[e])], counts=Array(C.edges.length).fill(0);
+      picks.forEach(e=>counts[e]++);
+      const variance=counts.reduce((v,c)=>v+c*c,0);
+      let abs=0,sq=0,fourth=0;
+      for(const row of gauge){
+        const sum=picks.reduce((v,e)=>v+row[e],0);
+        abs+=Math.abs(sum);sq+=sum**2;fourth+=sum**4;
+      }
+      check(sq===gauge.length*variance,'repeated edge variance');
+      check(fourth<=9*gauge.length*variance**2,'fourth moment upper');
+      check(9*abs**2>=gauge.length**2*picks.length,'absolute discrepancy lower');
+      tests++;weights+=picks.length;
+    }
+  }
+  return {tests,weightOccurrences:weights};
+}
+console.log(JSON.stringify({format:'variance-sensitive-matching-exchange-v1',moments:finiteMoments(),packings:packing(),positiveVacancy:positiveVacancyExample(),perturbedNeutral:perturbedNeutral(),subgroupApproximations:subgroupApproximations(),gaugeDiscrepancy:gaugeDiscrepancy()},null,2));

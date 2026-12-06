@@ -73,5 +73,30 @@ function lines(t){
  }
  return {n,lines:blocks.size,blocksPerDirection:(n-1)/3,incidences:incident};
 }
-console.log(JSON.stringify({allQ4Pairs:65536,accepted,byDegree,emptyPairs,corrTests,
+
+function affineMixed(d){
+  let n,raw;
+  if(d===2){
+    n=4;raw=(z)=>{const a=z&1,b=(z>>1)&1;return [a,b,a];};
+  }else if(d===3){
+    n=8;raw=(z)=>{const [a,v,b,c,h,k]=Array.from({length:6},(_,j)=>(z>>j)&1);
+      const w=(a*v)^(b*c)^(h*k);return [a,(1^a)*(1^(b*c)),w];};
+  }else{
+    const k=d-1,pairs=2*d-5,mask=(1<<k)-1;
+    n=1+2*k+2*pairs+2;raw=z=>{const a=z&1,b=(z>>1)&mask,c=(z>>(1+k))&mask;
+      const U=+(b===mask),W=+(c===mask),t=(1^(b&1))*(1^(c&1));
+      let Q=0,rest=z>>(1+2*k);for(let m=0;m<pairs;m++){Q^=+((rest&3)===3);rest>>=2;}
+      const w=(a*t)^U^W^((1^(b&1))*Q);return [a,(1^a)*(1^U),w];};
+  }
+  let v=0,full=0,ci=0,cj=0,short=0;
+  const k=2**(n-2);for(let z=0;z<k;z++){
+    const [a,b,w]=raw(z),other=b^w;
+    v+=Number(!a && !b && !other);full+=Number(!!a&&!!b&&!!other);
+    ci+=2*a;cj+=b+other;short+=(1-2*(a^w));
+  }
+  assert(ci===k && cj===k && full===0 && short===4*v);
+  assert(k===(d===2?4:2**(2*d-1))*v);
+  return {d,n,markedFaces:k,empty:v,full,firstRetained:ci,secondRetained:cj};
+}
+console.log(JSON.stringify({affineMixed:[2,3,4,5].map(affineMixed),allQ4Pairs:65536,accepted,byDegree,emptyPairs,corrTests,
  sharp:[1,2,3,4,5].map(d=>sharp(d)),balancedSharp:[2,3,4,5].map(d=>sharp(d,true)),cubicMonomial:{rankZero,total},affineLines:[1,2,3].map(lines)},null,2));
