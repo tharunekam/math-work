@@ -1,0 +1,12 @@
+'use strict';
+const {profiles}=require('./tree-profiles.js');
+const {fromTree}=require('./tree-mod4-linear.js');
+const {direct}=require('./tree-search-direct.js');
+const {search}=require('./tree-logarithmic-search.js');
+const global=profiles(0,0).sort((a,b)=>a.w-b.w);
+if(global.reduce((t,r)=>t+r.count,0)!==2027025||global[0].w!==10080)throw Error('weight coverage');
+const optimal=global.reduce((a,b)=>a.v<b.v?a:b);
+if(optimal.v!==79||optimal.minCount!==1||global.filter(r=>r.v===79).length!==1)throw Error('minimum tree');
+const f=fromTree(optimal.t).f,a=direct(f,24),b=search(f,24,100000,{all:true});
+if(!b.complete||a.nodes!==1359||a.nodes!==b.nodes||JSON.stringify(a.counts)!==JSON.stringify(b.counts)||a.counts[21]!==14||a.counts[22]!==0)throw Error('independent prefix count');
+console.log(JSON.stringify({global:global.map(({w,v,count,minCount})=>({w,v,count,minCount})),tree:optimal.t,factors:f,nodes:a.nodes,normalized_counts:a.counts},null,2));
