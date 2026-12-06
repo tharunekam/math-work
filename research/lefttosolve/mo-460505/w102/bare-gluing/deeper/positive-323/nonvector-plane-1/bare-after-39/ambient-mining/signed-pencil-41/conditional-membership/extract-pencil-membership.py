@@ -22,7 +22,7 @@ def add_slow(x,y):
         result+=m*((x//m+y//m)%3)
     return result
 
-def main():
+def main(translation_test=None):
     ap=argparse.ArgumentParser()
     ap.add_argument("flags");ap.add_argument("classes");ap.add_argument("original")
     ap.add_argument("out",type=Path);ap.add_argument("totals",nargs="+",type=int)
@@ -80,7 +80,7 @@ def main():
                     if known_neg.get(ru) is None and rv in known_neg:known_neg[ru]=known_neg[rv]
                     if ru in known_pos and ru in known_neg:return known_pos[ru],known_neg[ru]
             return None
-        def extract(pair):
+        def support(claims=(),pair=None):
             used=set()
             def path(u,v,limit):
                 if u==v:return []
@@ -95,7 +95,12 @@ def main():
                 while v!=u:
                     v,i=back[v];result.append(i)
                 return result
-            stack=path(pair[0],pair[1],len(edges))
+            stack=path(pair[0],pair[1],len(edges)) if pair else []
+            for cell,flag in claims:
+                k=int(ids[cell]); rr=root(k)
+                cache=known_pos if flag==1 else known_neg
+                assert rr in cache
+                stack.extend(path(k,cache[rr],len(edges)))
             while stack:
                 e=stack.pop()
                 if e in used:continue
@@ -105,9 +110,10 @@ def main():
                     positive,w=membership[k]
                     assert w<=e
                     stack.extend(path(k,positive,w))
-            steps=[edges[i] for i in sorted(used)]
+            return [edges[i] for i in sorted(used)]
+        def extract(pair):
             return {"assumption":[41,t],"endpoints":[exemplar[pair[0]],exemplar[pair[1]]],
-                    "steps":steps,"full_merges":len(edges),"additional_members":len(forced)}
+                    "steps":support(pair=pair),"full_merges":len(edges),"additional_members":len(forced)}
         for cell in bare:
             conflict=lines(cell,arms)
             if conflict:return extract(conflict)
@@ -119,8 +125,18 @@ def main():
                 membership[k]=(known_pos[u],len(edges))
                 lo,hi=np.searchsorted(ordered,[k,k+1])
                 newly.extend(sort[lo:hi].tolist())
-            if not newly:return {"assumption":[41,t],"open":True,"full_merges":len(edges),
-                                "additional_members":len(forced)}
+            if not newly:
+                if translation_test is not None:
+                    def status(cell):
+                        r=root(int(ids[cell]))
+                        return (1 if r in known_pos else 0)|(2 if r in known_neg else 0)
+                    result=translation_test(bare,forced,status,signed,add,sub,axis)
+                    if result:
+                        record,claims=result
+                        return {"assumption":[41,t],"translated_planes":record,"steps":support(claims),
+                                "full_merges":len(edges),"additional_members":len(forced)}
+                return {"assumption":[41,t],"open":True,"full_merges":len(edges),
+                        "additional_members":len(forced)}
             forced.extend(newly)
             for cell in newly:
                 for ds in [arms,original]:
