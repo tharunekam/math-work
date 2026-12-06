@@ -1,0 +1,99 @@
+name: W51 canonical physical black-run jump
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - .github/workflows/w51-canonical-black-run.yml
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/canonical-black-run/W51SingletonBlackRun.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/check_canonical_black.py
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedPhysicalBlackRun.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedRunJump.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedRunResidue.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedRunClock.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51InitialValuation.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedHalf.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedWordReduction.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedCompanion.lean
+permissions:
+  contents: read
+concurrency:
+  group: w51-canonical-black-run
+  cancel-in-progress: true
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    env:
+      FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      FORMAL_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_COMMIT: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL_COMMIT }}
+          path: formal
+          persist-credentials: false
+      - name: Check pins and install the official Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL_COMMIT"
+          test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          printf '%s  %s\n' "$MANIFEST_SHA256" formal/lake-manifest.json | sha256sum --strict --check
+          test "$(jq -er '.packages[] | select(.name == "mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB_COMMIT"
+          cp formal/lean-toolchain formal/lake-manifest.json results/
+          cp formal/FormalConjectures/Other/Rule30.lean results/CanonicalRule30.lean
+          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
+          printf '%s\n' "$FORMAL_COMMIT" > results/formal-commit.txt
+          sha256sum formal/FormalConjectures/Other/Rule30.lean > results/canonical-hash.txt
+          archive="$RUNNER_TEMP/w51-lean.tar.zst"
+          curl -fsSL --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_SHA256" "$archive" | sha256sum --strict --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -F "$LEAN_COMMIT" results/lean-version.txt
+          "$bin/lake" --version | tee results/lake-version.txt
+      - name: Prepare pinned Mathlib and the canonical Rule 30 module
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          lake exe cache get > "$out/cache.stdout" 2> "$out/cache.stderr" || { cat "$out/cache.stderr" >&2; exit 1; }
+          lake build FormalConjectures.Other.Rule30 > "$out/canonical.stdout" 2> "$out/canonical.stderr" || { cat "$out/canonical.stdout"; cat "$out/canonical.stderr" >&2; exit 1; }
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > "$out/packages.tsv"
+          while IFS=$'\t' read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < "$out/packages.tsv"
+      - name: Check all pure Lean prerequisites and their original axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/results/core" W51ForcedPhysicalBlackRun
+      - name: Verify the exact singleton-center statements against canonical Rule 30
+        working-directory: formal
+        run: python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/check_canonical_black.py"
+      - name: Preserve original compiler streams, pin checks and audited sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-canonical-black-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
