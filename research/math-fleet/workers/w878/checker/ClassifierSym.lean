@@ -1389,18 +1389,20 @@ theorem supports_mono {b c : Models} {S R : Lab → Lab → Bool}
   intro x y eq
   cases flip <;> exact sub _ _ (hs x y eq)
 
-set_option maxHeartbeats 4000000 in
-private theorem check_sound {b c : Models} (cert : Cert) {ap al fp fl : ℕ}
-    (ok : check b c cert ap al fp fl = true) {R : Lab → Lab → Bool}
-    (hv : ValidInc 35 R) (ht : HasTree 35 R) (inv : StateInv 35 R ap al fp fl) :
-    Supports b c R := by
-  induction cert generalizing ap al fp fl R with
+set_option maxHeartbeats 0 in
+private theorem check_sound {b c : Models} (cert : Cert) :
+    ∀ {ap al fp fl : ℕ} {R : Lab → Lab → Bool},
+      ValidInc 35 R → HasTree 35 R → StateInv 35 R ap al fp fl →
+      check b c cert ap al fp fl = true → Supports b c R := by
+  induction cert with
   | deadPoint x =>
+    intro ap al fp fl R hv ht inv ok
     exact (checkDeadSide_sound (by decide) (by decide) hv
       (fun p l hl1 hl2 hinc => inv.tree_sub p l (internal_line_full (by decide) hv ht hl1 hl2 hinc))
       (fun p l1 l2 hp hl1 hl2 hs h1 h2 => half_bound_L (by decide) hv ht hp hl1 hl2 hs h1 h2)
       inv.adj_sub inv.adj_sym inv.forb_disj ok).elim
   | deadLine x =>
+    intro ap al fp fl R hv ht inv ok
     exact (checkDeadSide_sound (by decide) (by decide) hv.transpose
       (fun l p hp1 hp2 he => (inv.adj_sym p l).symm.trans
         (inv.tree_sub p l (internal_point_full (by decide) hv ht hp1 hp2 he)))
@@ -1409,20 +1411,28 @@ private theorem check_sound {b c : Models} (cert : Cert) {ap al fp fl : ℕ}
       (fun z x => (inv.adj_sym x z).symm)
       (fun z x he => inv.forb_disj x z ((inv.forb_sym x z).trans he)) ok).elim
   | model w =>
+    intro ap al fp fl R hv ht inv ok
     change decide (CageWitness.Checks b c (known ap) w.model w.flip w.p w.invP w.l w.invL) = true at ok
     have positive : CageWitness.Checks b c (known ap) w.model w.flip w.p w.invP w.l w.invL :=
       of_decide_eq_true ok
     exact supports_mono (S := known ap) inv.adj_sub
       (CageWitness.sound b c (known ap) w.model w.flip w.p w.invP w.l w.invL positive)
   | split p l yes no ihy ihn =>
-    simp only [check, Bool.and_eq_true, decide_eq_true_eq] at ok
+    intro ap al fp fl R hv ht inv ok
+    change (decide ((p.val < 16 ∨ 31 ≤ p.val) ∧ (l.val < 16 ∨ 31 ≤ l.val)) && check b c yes (setBit2 35 ap p l) (setBit2 35 al l p) fp fl &&
+      check b c no ap al (setBit2 35 fp p l) (setBit2 35 fl l p)) = true at ok
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at ok
     obtain ⟨⟨⟨hp, hl⟩, hy⟩, hn⟩ := ok
     cases edge : R p l with
-    | false => exact ihn hn hv ht (stateInv_addForb p.isLt l.isLt hp hl inv edge)
-    | true => exact ihy hy hv ht (stateInv_addEdge p.isLt l.isLt inv edge)
+    | false => exact ihn hv ht (stateInv_addForb p.isLt l.isLt hp hl inv edge) hn
+    | true => exact ihy hv ht (stateInv_addEdge p.isLt l.isLt inv edge) hy
   | symSplit p l s yes no ihy ihn =>
+    intro ap al fp fl R hv ht inv ok
     by_contra hbad
-    simp only [check, Bool.and_eq_true, decide_eq_true_eq] at ok
+    change ((decide ((p.val < 16 ∨ 31 ≤ p.val) ∧ (l.val < 16 ∨ 31 ≤ l.val)) && checkSym 35 ap al fp fl p l s) &&
+      check b c yes (setBit2 35 ap p l) (setBit2 35 al l p) fp fl &&
+      check b c no ap al (applyForbOrbit 35 fp fl p l s).1 (applyForbOrbit 35 fp fl p l s).2) = true at ok
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at ok
     obtain ⟨⟨⟨⟨hp, hl⟩, symOK⟩, hy⟩, hn⟩ := ok
     have stable : ∀ (σ τ : Equiv.Perm Lab) (S : Lab → Lab → Bool),
         (¬ Supports b c S) → ¬ Supports b c (fun x z => S (σ x) (τ z)) :=
@@ -1432,8 +1442,8 @@ private theorem check_sound {b c : Models} (cert : Cert) {ap al fp fl : ℕ}
         intro S hs hst si hno
         cases edge : S p l with
         | false => rfl
-        | true => exact (hno (ihy hy hs hst (stateInv_addEdge p.isLt l.isLt si edge))).elim)
-    exact hbad (ihn hn hv ht orbit)
+        | true => exact (hno (ihy hs hst (stateInv_addEdge p.isLt l.isLt si edge) hy)).elim)
+    exact hbad (ihn hv ht orbit hn)
 
 def checkFrom (b c : Models) (cert : Cert) (edges absent : List (ℕ × ℕ)) : Bool :=
   let a := addEdgeList 35 (treeEdgesList ++ edges) 0 0
@@ -1446,7 +1456,7 @@ theorem checkFrom_sound {b c : Models} {cert : Cert} {R : Lab → Lab → Bool}
     (hf : ∀ e ∈ absent, ∃ (hp : e.1 < 35) (hl : e.2 < 35),
       (e.1 < 16 ∨ 31 ≤ e.1) ∧ (e.2 < 16 ∨ 31 ≤ e.2) ∧ R ⟨e.1,hp⟩ ⟨e.2,hl⟩ = false)
     (ok : checkFrom b c cert edges absent = true) : Supports b c R :=
-  check_sound cert ok hv ht (mkStateInv (by decide) ht edges absent he hf)
+  check_sound cert hv ht (mkStateInv (by decide) ht edges absent he hf) ok
 
 end Cage70.Checker
 #print axioms Cage70.Checker.checkFrom_sound
