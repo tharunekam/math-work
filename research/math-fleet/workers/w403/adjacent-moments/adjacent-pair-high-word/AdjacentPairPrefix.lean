@@ -126,15 +126,17 @@ theorem adjacent_pair_skip_to_high (R b : Nat) (positive : 1 ≤ R)
   obtain ⟨tail,tailEq⟩ := extension_residue short
   change y=q 1+2^(2*R+4)*tail at tailEq
   have ordered : D ≤ C := by
-    by_contra no
-    have strict := Nat.mul_lt_mul_of_pos_left (show C<D by omega) (Nat.two_pow_pos K)
-    rw [target,first] at tailEq
-    omega
+    by_cases yes : D ≤ C
+    · exact yes
+    · have strict := Nat.mul_lt_mul_of_pos_left (show C<D by omega) (Nat.two_pow_pos K)
+      rw [target,first] at tailEq
+      omega
   have matching : y=q 1+2^K*(C-D) := by
-    rw [target,first]
     have split : C=D+(C-D) := by omega
-    rw [split]
-    grind
+    calc
+      y = A+2^K*C := target
+      _ = A+2^K*(D+(C-D)) := congrArg (fun n => A+2^K*n) split
+      _ = q 1+2^K*(C-D) := by rw [first, Nat.mul_add] <;> omega
   have after := extend_matching_word (List.replicate R false) (q:=q) (k:=2*R+4)
     ⟨9*M+32*M*M+216*M*M*M+768*M*M*M*M,second⟩ short
     ⟨C-D,by simpa only [applyBits_all_false,List.length_replicate,

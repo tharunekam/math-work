@@ -121,10 +121,11 @@ theorem adjacent_pair_quadratic_bound (R b f : Nat) (large : 4 ≤ R)
     rw [Nat.mul_comm]
     exact Nat.le_trans lower leading
   have degree : E+f < (5*R+8+b)+2*R+7 := by
-    by_contra no
-    have reverse := Nat.pow_le_pow_right (by decide : 0<2)
-      (show (5*R+8+b)+2*R+7≤E+f by omega)
-    omega
+    by_cases yes : E+f < (5*R+8+b)+2*R+7
+    · exact yes
+    · have reverse := Nat.pow_le_pow_right (by decide : 0<2)
+        (show (5*R+8+b)+2*R+7≤E+f by omega)
+      omega
   omega
 
 #print axioms adjacent_pair_forced_high_word

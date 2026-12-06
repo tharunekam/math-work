@@ -5,14 +5,16 @@ namespace AdjacentMoments
 theorem bounded_offset_nine (L m u v : Nat) (large : 16 ≤ L) (small : m < L)
     (equation : 9+m+L*u = L*v) : m = L-9 := by
   have lower : u < v := by
-    by_contra no
-    have bound := Nat.mul_le_mul_left L (show v ≤ u by omega)
-    omega
+    by_cases yes : u < v
+    · exact yes
+    · have bound := Nat.mul_le_mul_left L (show v ≤ u by omega)
+      omega
   have upper : v ≤ u+1 := by
-    by_contra no
-    have bound := Nat.mul_le_mul_left L (show u+2 ≤ v by omega)
-    rw [Nat.mul_add] at bound
-    omega
+    by_cases yes : v ≤ u+1
+    · exact yes
+    · have bound := Nat.mul_le_mul_left L (show u+2 ≤ v by omega)
+      rw [Nat.mul_add] at bound
+      omega
   have step : v = u+1 := by omega
   rw [step, Nat.mul_add, Nat.mul_one] at equation
   omega
@@ -55,7 +57,8 @@ theorem offset_nine_word_shape (n : Nat) (word : List Bool)
     (length : word.length = n+4)
     (mask : localMask word = 2^(n+4)-9) :
     word = true :: true :: true :: false :: List.replicate n true := by
-  apply word_unique_of_length word _ (by simpa [Nat.add_comm] using length)
+  apply word_unique_of_length word _ (by
+    simp only [List.length_cons, List.length_replicate] <;> omega)
   simp only [localMask]
   have tail := mask_all_true n
   have power : 2^(n+4) = 16*2^n := by simp [Nat.pow_add, Nat.mul_comm]
