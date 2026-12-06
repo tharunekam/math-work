@@ -141,7 +141,7 @@ def authenticated_result(row):
 config = json.loads(Path(sys.argv[1]).read_text())
 paths = []
 for row in config["rows"]:
-    assert row["kind"] in {"canonical-symmetric", "centered-window", "finite-prime-marks", "thirty-profile"}
+    assert row["kind"] in {"canonical-symmetric", "centered-window", "finite-prime-marks", "thirty-profile", "increment-closure", "periodic-increments", "reflected-subsets"}
     out = TARGET / row["kind"] / str(int(row["run"]))
     raw, summary = authenticated_result(row)
     items = {out / "original.zip": raw,
