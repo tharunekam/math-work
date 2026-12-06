@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-06T03:27:00Z",
+  "timestamp": "2026-12-06T04:29:38Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -253,7 +253,7 @@
         }
       }
     },
-    "status_note": "Exact original-CNF replay and explicit signed crosswalk now cover candidate union 648, residual 1543 (22 additional versus V3), no global count. Six new independent module sources and conditional V4 committed; dedicated kernel workflow committed. V2 and parent workflow remain queued, V3 and V4 composition require later kernel checks. Generation 4 expired; existing original-planner recovery queued; no duplicate claim or SAT solver.",
+    "status_note": "V5 candidate exact signed union 659, residual 1532. Eleven additional original and remapped sparse traces replayed, 2277 steps and 77775 hints. Four modules, manifest, independent reproducer and conditional composition committed. Kernel workflow 47608460524 queued. V2 compose and original-planner recovery queued; V4 workflow still no run returned. No root proof.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -370,6 +370,36 @@
       "new_module_workflow_status": "push committed; no run returned yet",
       "kernel_verdict": null,
       "scope": "17 exact original sparse traces outside V3 plus five deeper terminals; no global inventory claim or whole H4 proof. New workflow checks only six independent modules; V4 linking requires V2 and ParentAssembly plus V3 composition."
+    },
+    "deeper_archive_eleven": {
+      "source_pin": "f0dee386ba34fbbed0b8aeadc79e4d5c19c77678",
+      "manifest_commit": "458545a847052759421982b92c9cba6c44e2410c",
+      "manifest": "verification/deeper-archive-kernels/replay-manifest.json",
+      "verifier_commit": "719c933eba9b068b2bd18acc4ac5193fa0b30169",
+      "new_exact_ids": [
+        39,
+        88,
+        150,
+        155,
+        156,
+        157,
+        207,
+        208,
+        213,
+        214,
+        215
+      ],
+      "original_and_sparse_RUP_replayed": true,
+      "steps": 2277,
+      "hints": 77775,
+      "candidate_v5": 659,
+      "remaining_outside_v5": 1532,
+      "conditional_source_commit": "0f7e193058b4b8a740abd7ffd973de3cabfb8387",
+      "kernel_workflow_commit": "8152a3faf74251ae70c0151c4bd90ac0d39ec484",
+      "kernel_run": 47608460524,
+      "kernel_status": "queued",
+      "kernel_verdict": null,
+      "scope": "Four new independent module sources from already published depth9/12 solver output; no new SAT search. V5 composition remains conditional and not kernel checked. Not global inventory."
     }
   },
   "last_verified_canonical_reduction": {
