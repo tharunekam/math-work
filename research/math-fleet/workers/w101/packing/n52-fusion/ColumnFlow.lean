@@ -66,10 +66,10 @@ theorem interior_balance (A : Finset ℕ) (s : ℕ) (x y : ℕ → ℕ) (r : ℕ
   have current := column_load A s x y r bounds cover (i+1) hi
   unfold loadAt at previous current
   have equality :
-      (∑ k ∈ A, (if x k ≤ i ∧ i < x k + wd k (r k) then ht k (r k) else 0) +
-        (if x k = i+1 then ht k (r k) else 0)) =
-      ∑ k ∈ A, (if x k ≤ i+1 ∧ i+1 < x k + wd k (r k) then ht k (r k) else 0) +
-        (if x k + wd k (r k) = i+1 then ht k (r k) else 0) := by
+      (∑ k ∈ A, ((if x k ≤ i ∧ i < x k + wd k (r k) then ht k (r k) else 0) +
+        (if x k = i+1 then ht k (r k) else 0))) =
+      ∑ k ∈ A, ((if x k ≤ i+1 ∧ i+1 < x k + wd k (r k) then ht k (r k) else 0) +
+        (if x k + wd k (r k) = i+1 then ht k (r k) else 0)) := by
     apply Finset.sum_congr rfl
     intro k hk
     have hw := positive k hk
