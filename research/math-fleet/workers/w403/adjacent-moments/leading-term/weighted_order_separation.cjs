@@ -14,7 +14,7 @@ function findKey(keys, key) {
   return left;
 }
 
-function weightedSeparation(last, keys = sortedKeys(last)) {
+function weightedSeparation(last, keys = sortedKeys(last), baseExponent = 27) {
   const end = keys.length - 1;
   const circular = 2n * keys[0] - keys[end];
   let smallest = circular;
@@ -25,7 +25,6 @@ function weightedSeparation(last, keys = sortedKeys(last)) {
   const margin = smallest - 2n;
   if (margin <= 0n) throw Error('Overlapping enclosures');
   const ceiling = (1n << 62n) + 2n;
-  const baseExponent = 27;
   const baseWeight = 1n << BigInt(baseExponent);
   const cutoff = Number((2n * ceiling + 2n * margin) / (margin * baseWeight));
   let checked = 0;
@@ -60,7 +59,7 @@ function possiblePairs(weighted, keys) {
     const p=BigInt(item.smaller_order), key=BigInt(item.key);
     const radius=(2n*ceil)/(p*M-2n)+2n;
     const candidates=[];
-    // None of the five neighborhoods meets a period boundary.
+    // Some inputs may require a circular scan. Reject a neighborhood that reaches the join.
     if(key-radius<=keys[0]||key+radius>=keys[keys.length-1])throw Error('wrap');
     let l=0,h=keys.length-1;
     while(l<h){const m=Math.floor((l+h)/2);if(keys[m]<key-radius)l=m+1;else h=m}
