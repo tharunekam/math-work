@@ -1,0 +1,115 @@
+name: MO364725 cubic sixteen strict Lean
+on:
+  push:
+    branches:
+      - research/mo364725-resume-20261206t0705z
+    paths:
+      - .github/workflows/mo364725-cubic-sixteen-final.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 622d6f80f75ceb71c5a955bc47214a3f29e2bbe9
+          path: worker
+          persist-credentials: false
+          sparse-checkout: /research/lefttosolve/mo-364725/order-sixteen-cubic-final/
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c64b6e141e4e73bdbc760ae10020d764f2b39ed6
+          path: installer
+          persist-credentials: false
+          sparse-checkout: /research/math-fleet/workers/w35/hosted/elan-init.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Pin and stage source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cd worker/research/lefttosolve/mo-364725/order-sixteen-cubic-final
+          test "$(git hash-object CubicSixteen.lean)" = b41c5e8ce525e43988e9c662f9a4b9bdcdcd145b
+          test "$(git hash-object cubic16.cpp)" = e0abcf05f9127c8cce1563056f1c5f58440f2c44
+          test "$(git hash-object cubic16_independent.cpp)" = f83712006ff9c5f1d615c6b7f52c126ad44c8686
+          sha256sum CubicSixteen.lean cubic16.cpp cubic16_independent.cpp ORDER-SIXTEEN-CUBIC-FINAL.md CHECK.json > ../../../../../results/SHA256SUMS
+          g++ -O3 -std=c++17 cubic16.cpp -o /tmp/cubic16
+          /tmp/cubic16 | tee ../../../../../results/census-primary.txt
+          grep -Fx 'nodes=727894 leaves=0 nonsingular=0' ../../../../../results/census-primary.txt
+          g++ -O3 -std=c++17 cubic16_independent.cpp -o /tmp/cubic16i
+          /tmp/cubic16i | tee ../../../../../results/census-independent.txt
+          grep -Fx 'nodes=527113 leaves=0' ../../../../../results/census-independent.txt
+          cd ../../../../..
+          cp worker/research/lefttosolve/mo-364725/order-sixteen-cubic-final/CubicSixteen.lean formal/
+          git -C worker rev-parse HEAD > results/source-commit.txt
+          git -C formal rev-parse HEAD > results/formal-commit.txt
+          test "$(cat results/source-commit.txt)" = 622d6f80f75ceb71c5a955bc47214a3f29e2bbe9
+          test "$(cat results/formal-commit.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c
+      - name: Install pinned Lean and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="installer/research/math-fleet/workers/w35/hosted/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$p" | sha256sum -c
+          sh "$p" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get >../results/cache.log 2>&1
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib-commit.txt
+          grep -Fx '0df444a360eaa60ab8c11dca51a86af692955474' ../results/mathlib-commit.txt
+      - name: Strict compiler and fresh-import direct axiom audit
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,re,subprocess,sys
+          R=Path("../results")
+          M="CubicSixteen"
+          src=Path(M+".lean").read_text()
+          assert not re.search(r"(?m)^\s*(?:axiom|opaque)\b|\b(?:sorry|admit|native_decide)\b",src)
+          names=["MO364725.Resume.CubicSixteen."+n for n in re.findall(r"(?m)^theorem ([A-Za-z_][A-Za-z_0-9']*)",src)]
+          assert len(names)==len(set(names))==5
+          def run(label,argv):
+              p=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              (R/(label+".log")).write_bytes(p.stdout)
+              rec=dict(argv=argv,exit_code=p.returncode,stdout_sha256=hashlib.sha256(p.stdout).hexdigest())
+              (R/(label+".json")).write_text(json.dumps(rec,indent=2)+"\n")
+              print(label,p.returncode,p.stdout.decode(errors="replace"),flush=True)
+              return p.returncode==0
+          Path(".lake/build/lib/lean").mkdir(exist_ok=True,parents=True)
+          ok=run("compile",["lake","env","lean","-DwarningAsError=true","-o",f".lake/build/lib/lean/{M}.olean",M+".lean"])
+          audit=Path("AuditCubicSixteen.lean")
+          audit.write_text("import "+M+"\n"+"".join("#print axioms _root_."+d+"\n" for d in names))
+          checked=ok and run("axioms",["lake","env","lean","-DwarningAsError=true",audit.name])
+          if checked:
+              output=(R/"axioms.log").read_text()
+              for d in names:
+                  matches=list(re.finditer(r"'"+re.escape(d)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",output))
+                  if len(matches)!=1 or (matches[0][1] and not {v.strip() for v in matches[0][1].split(",")} <= {"propext","Classical.choice","Quot.sound"}):
+                      checked=False
+          (R/"results.json").write_text(json.dumps(dict(compile=ok,standard_axioms=checked,declarations=names),indent=2)+"\n")
+          sys.exit(0 if ok and checked else 1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cubic-sixteen-final-strict-receipts
+          path: results/
+          if-no-files-found: error
