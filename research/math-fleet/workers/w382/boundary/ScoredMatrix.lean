@@ -78,7 +78,7 @@ theorem search_complete (score : Nat → Nat → Nat → Nat) (validated : Valid
           intro hit
           exact Bool.noConfusion (chosen.symm.trans (clear n hit))
         rw [Bool.and_eq_true]
-        refine ⟨by simp [allowed], ?_⟩
+        refine ⟨congrArg Bool.not allowed, ?_⟩
         have next (j : Nat) (bit : (p ||| 2^n).testBit j = true) : s j = true := by
           rw [Nat.testBit_or,Bool.or_eq_true] at bit
           rcases bit with old | new
@@ -133,7 +133,7 @@ theorem from_prefix {s : Nat → Bool} (free : Free s 90) (e : Encoding) (target
   by_cases early : j < 23
   · rw [mask_testBit s 45 23 j early] at selected
     exact selected
-  · have bound := mask_bounded s 45 23
+  · have bound := Erdos142Interval90.TruthColumns.mask_bounded s 45 23
     have high := Nat.ge_two_pow_of_testBit selected
     have pow := Nat.pow_le_pow_right Nat.zero_lt_two (show 23 ≤ j by omega)
     omega
