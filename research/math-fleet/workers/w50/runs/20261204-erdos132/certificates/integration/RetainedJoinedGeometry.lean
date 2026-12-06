@@ -1,8 +1,6 @@
-module
-public import RetainedRootGeometry
-public import RetainedSixPublicClassification
+import RetainedRootGeometry
+import RetainedSixPublicClassification
 
-public section
 
 namespace Erdos132.RetainedJoinedGeometry
 
