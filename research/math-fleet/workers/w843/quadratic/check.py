@@ -24,6 +24,19 @@ def main():
             "coprime_iff_at_opposite", "reflect_gap", "unit_near_half_multiple",
             "long_gap_not_centered", "long_gap_has_distinct_reflection",
         ]),
+        "AffineCapacity": ("Fleet687.AffineCapacity", [
+            "interval_capacity", "covered_lt_wheel_window", "Y_lt_wheel_window", "Y_lt_wheel_window_of_le",
+            "capacity_budget_of_inverse_sum", "Y_lt_reciprocal_wheel",
+        ]),
+        "AffineCapacityExamples": ("Fleet687.AffineCapacity", [
+            "Y_lt_6_through_5",
+            "Y_lt_10_through_7",
+            "Y_lt_438_through_61",
+            "Y_lt_2460_through_137",
+            "Y_lt_15450_through_251",
+            "Y_lt_139020_through_541",
+            "Y_lt_2776620_through_997",
+        ]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [
             "covered_lt_window", "prime_count_majorant", "eventually_log_square",
             "little_o_of_quadratic", "residual_of_quadratic",

@@ -10,6 +10,8 @@ on:
       - 'research/math-fleet/workers/w843/quadratic/WheelReflection.lean'
       - 'research/math-fleet/workers/w843/quadratic/replay-wheel-gaps.mjs'
       - 'research/math-fleet/workers/w843/quadratic/wheel-gaps.json'
+      - 'research/math-fleet/workers/w843/quadratic/AffineCapacity*.lean'
+      - 'research/math-fleet/workers/w843/quadratic/wheel-bounds.*'
       - 'research/math-fleet/workers/w843/quadratic/PrimeGrowth.lean'
       - 'research/math-fleet/workers/w843/quadratic/ParityQuotient.lean'
       - 'research/math-fleet/workers/w843/quadratic/check.py'
@@ -124,6 +126,20 @@ jobs:
           cmp "$src/quadratic/wheel-gaps.json" "$results/wheel-gaps.json"
           cd formal
           lake env python3 -I "$src/quadratic/check.py" "$src/quadratic/WheelReflection.lean" "$results"
+      - name: Verify computable wheel upper bounds for canonical Y
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$WORKER/quadratic"
+          results="$PWD/results"
+          node "$src/wheel-bounds.mjs" > "$results/wheel-bounds.json"
+          cmp "$src/wheel-bounds.json" "$results/wheel-bounds.json"
+          python3 -I "$src/wheel-bounds.py" "$results/wheel-bounds.json" | tee "$results/direct-wheel-buckets.log"
+          test -s "$results/QuadraticResidual.olean"
+          cd formal
+          lake env python3 -I "$src/check.py" "$src/AffineCapacity.lean" "$results"
+          lake env python3 -I "$src/check.py" "$src/AffineCapacityExamples.lean" "$results"
       - name: Archive compiler output and source digests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
