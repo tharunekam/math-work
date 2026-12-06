@@ -1,0 +1,955 @@
+﻿2026-12-06T01:55:00.8007057Z Current runner version: '2.338.2'
+2026-12-06T01:55:00.8037468Z ##[group]Runner Image Provisioner
+2026-12-06T01:55:00.8038765Z Hosted Compute Agent
+2026-12-06T01:55:00.8039754Z Version: 20261111.635
+2026-12-06T01:55:00.8040745Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T01:55:00.8041939Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T01:55:00.8042973Z Worker ID: {aaf16fcd-0066-431f-8ae5-0fa65937d3b7}
+2026-12-06T01:55:00.8044051Z Region: westus2
+2026-12-06T01:55:00.8044875Z Cloud: Azure
+2026-12-06T01:55:00.8045605Z ##[endgroup]
+2026-12-06T01:55:00.8047604Z ##[group]Operating System
+2026-12-06T01:55:00.8048579Z Microsoft Windows Server 2022
+2026-12-06T01:55:00.8049496Z 10.0.20348
+2026-12-06T01:55:00.8050277Z Datacenter
+2026-12-06T01:55:00.8051003Z ##[endgroup]
+2026-12-06T01:55:00.8051840Z ##[group]Runner Image
+2026-12-06T01:55:00.8052766Z Image: windows-2022
+2026-12-06T01:55:00.8053632Z Version: 20261129.381.1
+2026-12-06T01:55:00.8055964Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-06T01:55:00.8058670Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-06T01:55:00.8060306Z ##[endgroup]
+2026-12-06T01:55:00.8062086Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T01:55:00.8064460Z Contents: read
+2026-12-06T01:55:00.8065325Z Metadata: read
+2026-12-06T01:55:00.8066126Z ##[endgroup]
+2026-12-06T01:55:00.8068877Z Secret source: Actions
+2026-12-06T01:55:00.8070256Z Cache mode: write
+2026-12-06T01:55:00.8071264Z Prepare workflow directory
+2026-12-06T01:55:00.8626154Z Prepare all required actions
+2026-12-06T01:55:00.8698423Z Getting action download info
+2026-12-06T01:55:01.2526913Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T01:55:01.3742478Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T01:55:01.7049371Z Complete job name: prove (fingerprints)
+2026-12-06T01:55:01.8479392Z ##[group]Run git config --global core.autocrlf false
+2026-12-06T01:55:01.8480237Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-06T01:55:01.8480944Z [36;1mgit config --global core.longpaths true[0m
+2026-12-06T01:55:01.8647570Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T01:55:01.8648539Z env:
+2026-12-06T01:55:01.8648929Z   PYTHONUTF8: 1
+2026-12-06T01:55:01.8649340Z ##[endgroup]
+2026-12-06T01:55:02.7383896Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T01:55:02.7384795Z with:
+2026-12-06T01:55:02.7385205Z   path: evidence
+2026-12-06T01:55:02.7385664Z   persist-credentials: false
+2026-12-06T01:55:02.7386367Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+2026-12-06T01:55:02.7387139Z   repository: tharunekam/math-work
+2026-12-06T01:55:02.7391315Z   token: ***
+2026-12-06T01:55:02.7391774Z   ssh-strict: true
+2026-12-06T01:55:02.7392203Z   ssh-user: git
+2026-12-06T01:55:02.7392613Z   clean: true
+2026-12-06T01:55:02.7393051Z   sparse-checkout-cone-mode: true
+2026-12-06T01:55:02.7393563Z   fetch-depth: 1
+2026-12-06T01:55:02.7393977Z   fetch-tags: false
+2026-12-06T01:55:02.7394410Z   show-progress: true
+2026-12-06T01:55:02.7394850Z   lfs: false
+2026-12-06T01:55:02.7395267Z   submodules: false
+2026-12-06T01:55:02.7395709Z   set-safe-directory: true
+2026-12-06T01:55:02.7396207Z   allow-unsafe-pr-checkout: false
+2026-12-06T01:55:02.7396745Z env:
+2026-12-06T01:55:02.7397128Z   PYTHONUTF8: 1
+2026-12-06T01:55:02.7397542Z ##[endgroup]
+2026-12-06T01:55:02.8726947Z Syncing repository: tharunekam/math-work
+2026-12-06T01:55:02.8728777Z ##[group]Getting Git version info
+2026-12-06T01:55:02.8729511Z Working directory is 'D:\a\math-work\math-work\evidence'
+2026-12-06T01:55:02.9614577Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T01:55:02.9892102Z git version 2.56.1.windows.1
+2026-12-06T01:55:02.9934246Z ##[endgroup]
+2026-12-06T01:55:02.9946517Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\bac9348d-2aa5-4b2d-8a62-6762f6d09c1b\.gitconfig'
+2026-12-06T01:55:02.9968225Z Temporarily overriding HOME='D:\a\_temp\bac9348d-2aa5-4b2d-8a62-6762f6d09c1b' before making global git config changes
+2026-12-06T01:55:02.9970849Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T01:55:02.9979600Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-06T01:55:03.0254033Z ##[group]Initializing the repository
+2026-12-06T01:55:03.0263227Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\evidence
+2026-12-06T01:55:03.1059935Z Initialized empty Git repository in D:/a/math-work/math-work/evidence/.git/
+2026-12-06T01:55:03.1094724Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T01:55:03.1741946Z ##[endgroup]
+2026-12-06T01:55:03.1743205Z ##[group]Disabling automatic garbage collection
+2026-12-06T01:55:03.1750155Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T01:55:03.2027831Z ##[endgroup]
+2026-12-06T01:55:03.2028897Z ##[group]Setting up auth
+2026-12-06T01:55:03.2039353Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T01:55:03.2395508Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T01:55:04.6263535Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T01:55:04.6549988Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T01:55:05.1066353Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T01:55:05.1358188Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T01:55:05.5921375Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T01:55:05.6217753Z ##[endgroup]
+2026-12-06T01:55:05.6218573Z ##[group]Fetching the repository
+2026-12-06T01:55:05.6231059Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +4a2b94d612811124b6c7908ac1f3d9670737089d:refs/remotes/origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-06T01:55:06.5730464Z From https://github.com/tharunekam/math-work
+2026-12-06T01:55:06.5731694Z  * [new ref]         4a2b94d612811124b6c7908ac1f3d9670737089d -> origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-06T01:55:06.5758727Z ##[endgroup]
+2026-12-06T01:55:06.5759141Z ##[group]Determining the checkout info
+2026-12-06T01:55:06.5762470Z ##[endgroup]
+2026-12-06T01:55:06.5762989Z ##[group]Setting up sparse checkout
+2026-12-06T01:55:06.5776367Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132
+2026-12-06T01:55:06.6230850Z ##[endgroup]
+2026-12-06T01:55:06.6231246Z ##[group]Checking out the ref
+2026-12-06T01:55:06.6240820Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B evidence/erdos-132-w50-extreme-layer-count refs/remotes/origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-06T01:55:07.6750412Z Switched to a new branch 'evidence/erdos-132-w50-extreme-layer-count'
+2026-12-06T01:55:07.6827715Z branch 'evidence/erdos-132-w50-extreme-layer-count' set up to track 'origin/evidence/erdos-132-w50-extreme-layer-count'.
+2026-12-06T01:55:07.6878799Z ##[endgroup]
+2026-12-06T01:55:07.7293546Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T01:55:07.7562321Z 4a2b94d612811124b6c7908ac1f3d9670737089d
+2026-12-06T01:55:07.7592399Z ##[group]Removing auth
+2026-12-06T01:55:07.7600018Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T01:55:07.7878588Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T01:55:08.2576406Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T01:55:08.2828202Z http.https://github.com/.extraheader
+2026-12-06T01:55:08.2864186Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T01:55:08.3151795Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T01:55:08.7751374Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T01:55:08.8035328Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T01:55:09.2706506Z ##[endgroup]
+2026-12-06T01:55:09.3030589Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T01:55:09.3031000Z with:
+2026-12-06T01:55:09.3031196Z   path: fleet
+2026-12-06T01:55:09.3031412Z   ref: b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-06T01:55:09.3031697Z   persist-credentials: false
+2026-12-06T01:55:09.3032067Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+2026-12-06T01:55:09.3032438Z   repository: tharunekam/math-work
+2026-12-06T01:55:09.3034951Z   token: ***
+2026-12-06T01:55:09.3035135Z   ssh-strict: true
+2026-12-06T01:55:09.3035318Z   ssh-user: git
+2026-12-06T01:55:09.3035485Z   clean: true
+2026-12-06T01:55:09.3035670Z   sparse-checkout-cone-mode: true
+2026-12-06T01:55:09.3035898Z   fetch-depth: 1
+2026-12-06T01:55:09.3036067Z   fetch-tags: false
+2026-12-06T01:55:09.3036247Z   show-progress: true
+2026-12-06T01:55:09.3036427Z   lfs: false
+2026-12-06T01:55:09.3036586Z   submodules: false
+2026-12-06T01:55:09.3036805Z   set-safe-directory: true
+2026-12-06T01:55:09.3037028Z   allow-unsafe-pr-checkout: false
+2026-12-06T01:55:09.3037250Z env:
+2026-12-06T01:55:09.3037411Z   PYTHONUTF8: 1
+2026-12-06T01:55:09.3037578Z ##[endgroup]
+2026-12-06T01:55:09.4053689Z Syncing repository: tharunekam/math-work
+2026-12-06T01:55:09.4061192Z ##[group]Getting Git version info
+2026-12-06T01:55:09.4061833Z Working directory is 'D:\a\math-work\math-work\fleet'
+2026-12-06T01:55:09.4927249Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T01:55:09.5200390Z git version 2.56.1.windows.1
+2026-12-06T01:55:09.5239718Z ##[endgroup]
+2026-12-06T01:55:09.5250745Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\94f28ca0-97d5-4025-a441-58f008d12e31\.gitconfig'
+2026-12-06T01:55:09.5271246Z Temporarily overriding HOME='D:\a\_temp\94f28ca0-97d5-4025-a441-58f008d12e31' before making global git config changes
+2026-12-06T01:55:09.5272510Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T01:55:09.5281984Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\fleet
+2026-12-06T01:55:09.5556775Z ##[group]Initializing the repository
+2026-12-06T01:55:09.5565100Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\fleet
+2026-12-06T01:55:09.5880783Z Initialized empty Git repository in D:/a/math-work/math-work/fleet/.git/
+2026-12-06T01:55:09.5913031Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T01:55:09.6197467Z ##[endgroup]
+2026-12-06T01:55:09.6198121Z ##[group]Disabling automatic garbage collection
+2026-12-06T01:55:09.6205808Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T01:55:09.6479394Z ##[endgroup]
+2026-12-06T01:55:09.6479971Z ##[group]Setting up auth
+2026-12-06T01:55:09.6491347Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T01:55:09.6770264Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T01:55:10.1687701Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T01:55:10.1991812Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T01:55:10.6506985Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T01:55:10.6785703Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T01:55:11.1364551Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T01:55:11.1649960Z ##[endgroup]
+2026-12-06T01:55:11.1650359Z ##[group]Fetching the repository
+2026-12-06T01:55:11.1661593Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-06T01:55:11.4741830Z From https://github.com/tharunekam/math-work
+2026-12-06T01:55:11.4742326Z  * branch            b66cc279849f9b44be4df6cabb5a93cee97e99e9 -> FETCH_HEAD
+2026-12-06T01:55:11.4769641Z ##[endgroup]
+2026-12-06T01:55:11.4770145Z ##[group]Determining the checkout info
+2026-12-06T01:55:11.4772469Z ##[endgroup]
+2026-12-06T01:55:11.4772868Z ##[group]Setting up sparse checkout
+2026-12-06T01:55:11.4781408Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132
+2026-12-06T01:55:11.5098407Z ##[endgroup]
+2026-12-06T01:55:11.5099040Z ##[group]Checking out the ref
+2026-12-06T01:55:11.5110350Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-06T01:55:12.7926430Z Updating files:   0% (1/1206)
+2026-12-06T01:55:12.7963191Z Updating files:   1% (13/1206)
+2026-12-06T01:55:12.7998444Z Updating files:   2% (25/1206)
+2026-12-06T01:55:12.8025595Z Updating files:   3% (37/1206)
+2026-12-06T01:55:12.8050717Z Updating files:   4% (49/1206)
+2026-12-06T01:55:12.8070932Z Updating files:   5% (61/1206)
+2026-12-06T01:55:12.8405285Z Updating files:   6% (73/1206)
+2026-12-06T01:55:12.8521271Z Updating files:   7% (85/1206)
+2026-12-06T01:55:12.8545379Z Updating files:   8% (97/1206)
+2026-12-06T01:55:12.8567710Z Updating files:   9% (109/1206)
+2026-12-06T01:55:12.8603951Z Updating files:  10% (121/1206)
+2026-12-06T01:55:12.8637984Z Updating files:  11% (133/1206)
+2026-12-06T01:55:12.8667250Z Updating files:  12% (145/1206)
+2026-12-06T01:55:12.8693703Z Updating files:  13% (157/1206)
+2026-12-06T01:55:12.8718865Z Updating files:  14% (169/1206)
+2026-12-06T01:55:12.8758023Z Updating files:  15% (181/1206)
+2026-12-06T01:55:12.8852945Z Updating files:  16% (193/1206)
+2026-12-06T01:55:12.8889449Z Updating files:  17% (206/1206)
+2026-12-06T01:55:12.8924726Z Updating files:  18% (218/1206)
+2026-12-06T01:55:12.8970070Z Updating files:  19% (230/1206)
+2026-12-06T01:55:12.8998769Z Updating files:  20% (242/1206)
+2026-12-06T01:55:12.9024034Z Updating files:  21% (254/1206)
+2026-12-06T01:55:12.9064756Z Updating files:  22% (266/1206)
+2026-12-06T01:55:12.9092045Z Updating files:  23% (278/1206)
+2026-12-06T01:55:12.9117225Z Updating files:  24% (290/1206)
+2026-12-06T01:55:12.9142791Z Updating files:  25% (302/1206)
+2026-12-06T01:55:12.9168402Z Updating files:  26% (314/1206)
+2026-12-06T01:55:12.9194497Z Updating files:  27% (326/1206)
+2026-12-06T01:55:12.9223080Z Updating files:  28% (338/1206)
+2026-12-06T01:55:12.9251784Z Updating files:  29% (350/1206)
+2026-12-06T01:55:12.9278689Z Updating files:  30% (362/1206)
+2026-12-06T01:55:12.9300966Z Updating files:  31% (374/1206)
+2026-12-06T01:55:12.9325906Z Updating files:  32% (386/1206)
+2026-12-06T01:55:12.9357695Z Updating files:  33% (398/1206)
+2026-12-06T01:55:12.9379639Z Updating files:  34% (411/1206)
+2026-12-06T01:55:12.9405409Z Updating files:  35% (423/1206)
+2026-12-06T01:55:12.9425652Z Updating files:  36% (435/1206)
+2026-12-06T01:55:12.9448974Z Updating files:  37% (447/1206)
+2026-12-06T01:55:12.9472137Z Updating files:  38% (459/1206)
+2026-12-06T01:55:12.9496911Z Updating files:  39% (471/1206)
+2026-12-06T01:55:12.9517189Z Updating files:  40% (483/1206)
+2026-12-06T01:55:12.9540904Z Updating files:  41% (495/1206)
+2026-12-06T01:55:12.9560940Z Updating files:  42% (507/1206)
+2026-12-06T01:55:12.9584289Z Updating files:  43% (519/1206)
+2026-12-06T01:55:12.9607851Z Updating files:  44% (531/1206)
+2026-12-06T01:55:12.9630890Z Updating files:  45% (543/1206)
+2026-12-06T01:55:12.9656224Z Updating files:  46% (555/1206)
+2026-12-06T01:55:12.9676506Z Updating files:  47% (567/1206)
+2026-12-06T01:55:12.9700057Z Updating files:  48% (579/1206)
+2026-12-06T01:55:12.9725093Z Updating files:  49% (591/1206)
+2026-12-06T01:55:12.9747821Z Updating files:  50% (603/1206)
+2026-12-06T01:55:12.9770347Z Updating files:  51% (616/1206)
+2026-12-06T01:55:12.9795531Z Updating files:  52% (628/1206)
+2026-12-06T01:55:12.9818596Z Updating files:  53% (640/1206)
+2026-12-06T01:55:12.9847578Z Updating files:  54% (652/1206)
+2026-12-06T01:55:12.9868277Z Updating files:  55% (664/1206)
+2026-12-06T01:55:12.9893529Z Updating files:  56% (676/1206)
+2026-12-06T01:55:12.9914397Z Updating files:  57% (688/1206)
+2026-12-06T01:55:12.9935119Z Updating files:  58% (700/1206)
+2026-12-06T01:55:12.9960046Z Updating files:  59% (712/1206)
+2026-12-06T01:55:12.9980947Z Updating files:  60% (724/1206)
+2026-12-06T01:55:13.0005730Z Updating files:  61% (736/1206)
+2026-12-06T01:55:13.0028986Z Updating files:  62% (748/1206)
+2026-12-06T01:55:13.0072007Z Updating files:  63% (760/1206)
+2026-12-06T01:55:13.0115389Z Updating files:  64% (772/1206)
+2026-12-06T01:55:13.0161269Z Updating files:  65% (784/1206)
+2026-12-06T01:55:13.0195654Z Updating files:  66% (796/1206)
+2026-12-06T01:55:13.0231678Z Updating files:  67% (809/1206)
+2026-12-06T01:55:13.0256075Z Updating files:  68% (821/1206)
+2026-12-06T01:55:13.0291961Z Updating files:  69% (833/1206)
+2026-12-06T01:55:13.0330087Z Updating files:  70% (845/1206)
+2026-12-06T01:55:13.0359951Z Updating files:  71% (857/1206)
+2026-12-06T01:55:13.0384381Z Updating files:  72% (869/1206)
+2026-12-06T01:55:13.0409226Z Updating files:  73% (881/1206)
+2026-12-06T01:55:13.0440508Z Updating files:  74% (893/1206)
+2026-12-06T01:55:13.0465875Z Updating files:  75% (905/1206)
+2026-12-06T01:55:13.0499702Z Updating files:  76% (917/1206)
+2026-12-06T01:55:13.0522785Z Updating files:  77% (929/1206)
+2026-12-06T01:55:13.0547752Z Updating files:  78% (941/1206)
+2026-12-06T01:55:13.0571111Z Updating files:  79% (953/1206)
+2026-12-06T01:55:13.0596815Z Updating files:  80% (965/1206)
+2026-12-06T01:55:13.0634333Z Updating files:  81% (977/1206)
+2026-12-06T01:55:13.0700829Z Updating files:  82% (989/1206)
+2026-12-06T01:55:13.0725280Z Updating files:  83% (1001/1206)
+2026-12-06T01:55:13.0751935Z Updating files:  84% (1014/1206)
+2026-12-06T01:55:13.0776220Z Updating files:  85% (1026/1206)
+2026-12-06T01:55:13.0796769Z Updating files:  86% (1038/1206)
+2026-12-06T01:55:13.0823427Z Updating files:  87% (1050/1206)
+2026-12-06T01:55:13.0848235Z Updating files:  88% (1062/1206)
+2026-12-06T01:55:13.0870389Z Updating files:  89% (1074/1206)
+2026-12-06T01:55:13.0892946Z Updating files:  90% (1086/1206)
+2026-12-06T01:55:13.0918585Z Updating files:  91% (1098/1206)
+2026-12-06T01:55:13.0944034Z Updating files:  92% (1110/1206)
+2026-12-06T01:55:13.0968067Z Updating files:  93% (1122/1206)
+2026-12-06T01:55:13.0989802Z Updating files:  94% (1134/1206)
+2026-12-06T01:55:13.1018395Z Updating files:  95% (1146/1206)
+2026-12-06T01:55:13.1053727Z Updating files:  96% (1158/1206)
+2026-12-06T01:55:13.1078277Z Updating files:  97% (1170/1206)
+2026-12-06T01:55:13.1099997Z Updating files:  98% (1182/1206)
+2026-12-06T01:55:13.1126827Z Updating files:  99% (1194/1206)
+2026-12-06T01:55:13.1127687Z Updating files: 100% (1206/1206)
+2026-12-06T01:55:13.1128352Z Updating files: 100% (1206/1206), done.
+2026-12-06T01:55:13.1261147Z Note: switching to 'b66cc279849f9b44be4df6cabb5a93cee97e99e9'.
+2026-12-06T01:55:13.1261639Z 
+2026-12-06T01:55:13.1261961Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T01:55:13.1262809Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T01:55:13.1263653Z state without impacting any branches by switching back to a branch.
+2026-12-06T01:55:13.1264140Z 
+2026-12-06T01:55:13.1264444Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T01:55:13.1265503Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T01:55:13.1265972Z 
+2026-12-06T01:55:13.1266197Z   git switch -c <new-branch-name>
+2026-12-06T01:55:13.1266492Z 
+2026-12-06T01:55:13.1266642Z Or undo this operation with:
+2026-12-06T01:55:13.1266900Z 
+2026-12-06T01:55:13.1267035Z   git switch -
+2026-12-06T01:55:13.1267226Z 
+2026-12-06T01:55:13.1267573Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T01:55:13.1268128Z 
+2026-12-06T01:55:13.1269373Z HEAD is now at b66cc27 Erdős 132: turn the nonzero incidence count into the positivity required by Lean (0 sorry)
+2026-12-06T01:55:13.1339131Z ##[endgroup]
+2026-12-06T01:55:13.1641167Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T01:55:13.1895778Z b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-06T01:55:13.1925231Z ##[group]Removing auth
+2026-12-06T01:55:13.1932606Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T01:55:13.2206422Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T01:55:13.6866829Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T01:55:13.7117992Z http.https://github.com/.extraheader
+2026-12-06T01:55:13.7149177Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T01:55:13.7430064Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T01:55:14.1869227Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T01:55:14.2148512Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T01:55:14.6870426Z ##[endgroup]
+2026-12-06T01:55:14.7170490Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T01:55:14.7170901Z with:
+2026-12-06T01:55:14.7171127Z   repository: google-deepmind/formal-conjectures
+2026-12-06T01:55:14.7171596Z   path: formal
+2026-12-06T01:55:14.7171798Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T01:55:14.7172077Z   persist-credentials: false
+2026-12-06T01:55:14.7174549Z   token: ***
+2026-12-06T01:55:14.7174730Z   ssh-strict: true
+2026-12-06T01:55:14.7174907Z   ssh-user: git
+2026-12-06T01:55:14.7175071Z   clean: true
+2026-12-06T01:55:14.7175252Z   sparse-checkout-cone-mode: true
+2026-12-06T01:55:14.7175482Z   fetch-depth: 1
+2026-12-06T01:55:14.7175662Z   fetch-tags: false
+2026-12-06T01:55:14.7175846Z   show-progress: true
+2026-12-06T01:55:14.7176027Z   lfs: false
+2026-12-06T01:55:14.7176186Z   submodules: false
+2026-12-06T01:55:14.7176367Z   set-safe-directory: true
+2026-12-06T01:55:14.7176588Z   allow-unsafe-pr-checkout: false
+2026-12-06T01:55:14.7176837Z env:
+2026-12-06T01:55:14.7176987Z   PYTHONUTF8: 1
+2026-12-06T01:55:14.7177150Z ##[endgroup]
+2026-12-06T01:55:14.8306723Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T01:55:14.8314047Z ##[group]Getting Git version info
+2026-12-06T01:55:14.8314492Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-06T01:55:14.9162031Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T01:55:14.9467027Z git version 2.56.1.windows.1
+2026-12-06T01:55:14.9509569Z ##[endgroup]
+2026-12-06T01:55:14.9523562Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\5aaa365b-1e3a-4d97-b615-3cacd6cdfdb5\.gitconfig'
+2026-12-06T01:55:14.9547569Z Temporarily overriding HOME='D:\a\_temp\5aaa365b-1e3a-4d97-b615-3cacd6cdfdb5' before making global git config changes
+2026-12-06T01:55:14.9548575Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T01:55:14.9562775Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-06T01:55:14.9845978Z ##[group]Initializing the repository
+2026-12-06T01:55:14.9854385Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-06T01:55:15.0181248Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-06T01:55:15.0215329Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T01:55:15.0498678Z ##[endgroup]
+2026-12-06T01:55:15.0499064Z ##[group]Disabling automatic garbage collection
+2026-12-06T01:55:15.0507293Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T01:55:15.0787518Z ##[endgroup]
+2026-12-06T01:55:15.0787865Z ##[group]Setting up auth
+2026-12-06T01:55:15.0800315Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T01:55:15.1080781Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T01:55:15.5935275Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T01:55:15.6214501Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T01:55:16.0777779Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T01:55:16.1079119Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T01:55:16.5953309Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T01:55:16.6234558Z ##[endgroup]
+2026-12-06T01:55:16.6234988Z ##[group]Fetching the repository
+2026-12-06T01:55:16.6246372Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T01:55:17.0370611Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T01:55:17.0371229Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T01:55:17.0398514Z ##[endgroup]
+2026-12-06T01:55:17.0399030Z ##[group]Determining the checkout info
+2026-12-06T01:55:17.0401634Z ##[endgroup]
+2026-12-06T01:55:17.0410274Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T01:55:17.0717453Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T01:55:17.0988257Z ##[group]Checking out the ref
+2026-12-06T01:55:17.0996238Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T01:55:17.5701129Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T01:55:17.5701642Z 
+2026-12-06T01:55:17.5701855Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T01:55:17.5702344Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T01:55:17.5702796Z state without impacting any branches by switching back to a branch.
+2026-12-06T01:55:17.5703063Z 
+2026-12-06T01:55:17.5703243Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T01:55:17.5703676Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T01:55:17.5703928Z 
+2026-12-06T01:55:17.5704018Z   git switch -c <new-branch-name>
+2026-12-06T01:55:17.5704185Z 
+2026-12-06T01:55:17.5704270Z Or undo this operation with:
+2026-12-06T01:55:17.5704419Z 
+2026-12-06T01:55:17.5704489Z   git switch -
+2026-12-06T01:55:17.5704613Z 
+2026-12-06T01:55:17.5704820Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T01:55:17.5705114Z 
+2026-12-06T01:55:17.5705441Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T01:55:17.5749943Z ##[endgroup]
+2026-12-06T01:55:17.6052018Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T01:55:17.6305855Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T01:55:17.6335363Z ##[group]Removing auth
+2026-12-06T01:55:17.6343359Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T01:55:17.6619671Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T01:55:18.1292530Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T01:55:18.1542182Z http.https://github.com/.extraheader
+2026-12-06T01:55:18.1571729Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T01:55:18.1853512Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T01:55:18.6146840Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T01:55:18.6461076Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T01:55:19.1150993Z ##[endgroup]
+2026-12-06T01:55:19.1383369Z ##[group]Run $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+2026-12-06T01:55:19.1383985Z [36;1m$archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"[0m
+2026-12-06T01:55:19.1384810Z [36;1mcurl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive[0m
+2026-12-06T01:55:19.1385771Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T01:55:19.1386175Z [36;1m$actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()[0m
+2026-12-06T01:55:19.1386868Z [36;1mif ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }[0m
+2026-12-06T01:55:19.1387490Z [36;1mWrite-Host "Verified release SHA256 $actual"[0m
+2026-12-06T01:55:19.1387859Z [36;1m7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6[0m
+2026-12-06T01:55:19.1388269Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T01:55:19.1388561Z [36;1mRemove-Item $archive[0m
+2026-12-06T01:55:19.1388873Z [36;1m$native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"[0m
+2026-12-06T01:55:19.1389321Z [36;1m$native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-06T01:55:19.1389702Z [36;1m& "$native\lean.exe" --version[0m
+2026-12-06T01:55:19.1389993Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T01:55:19.1427961Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T01:55:19.1428291Z env:
+2026-12-06T01:55:19.1428453Z   PYTHONUTF8: 1
+2026-12-06T01:55:19.1428629Z ##[endgroup]
+2026-12-06T01:55:29.3848151Z Verified release SHA256 c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
+2026-12-06T01:55:50.4388952Z Everything is Ok
+2026-12-06T01:55:50.4390699Z 
+2026-12-06T01:55:50.4392435Z Folders: 624
+2026-12-06T01:55:50.4393683Z Files: 17502
+2026-12-06T01:55:50.4395484Z Size:       3214049530
+2026-12-06T01:55:50.4396873Z Compressed: 842456015
+2026-12-06T01:55:50.5557507Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T01:55:50.5952567Z ##[group]Run if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong toolchain" }
+2026-12-06T01:55:50.5953621Z [36;1mif ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong toolchain" }[0m
+2026-12-06T01:55:50.5954719Z [36;1mpython "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-thirteen-fingerprint.py" fingerprints cache[0m
+2026-12-06T01:55:50.5955586Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T01:55:50.5997847Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T01:55:50.5998190Z env:
+2026-12-06T01:55:50.5998361Z   PYTHONUTF8: 1
+2026-12-06T01:55:50.5998546Z ##[endgroup]
+2026-12-06T01:55:52.2599265Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-06T01:56:23.3089525Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-06T01:56:27.7706905Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-06T01:56:28.1356408Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-06T01:56:28.1764605Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-06T01:56:28.4969054Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-06T01:56:28.5364152Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-06T01:56:28.9322869Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-06T01:56:28.9934507Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-06T01:56:29.5392718Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-06T01:56:30.3137774Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-06T01:56:30.9058033Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-06T01:56:30.9581769Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-06T01:56:31.3068736Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-06T01:56:31.3477384Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-06T01:56:34.7653072Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-06T01:56:34.8758910Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-06T01:56:35.2154620Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-06T01:56:37.2247603Z ✔ [5/27] Built Cache.Cli (1.5s)
+2026-12-06T01:56:37.2251476Z ✔ [6/27] Built Cache.Lean (1.5s)
+2026-12-06T01:56:37.4906467Z ✔ [7/27] Built Cache.Cli:c.o (305ms)
+2026-12-06T01:56:37.4907041Z ✔ [8/27] Built Cache.Lean:c.o (275ms)
+2026-12-06T01:56:38.2575084Z ✔ [9/27] Built Cache.Infra (2.3s)
+2026-12-06T01:56:38.3672711Z ✔ [10/27] Built Batteries.Tactic.OpenPrivate (2.3s)
+2026-12-06T01:56:38.6956159Z ✔ [11/27] Built Cache.Infra:c.o (353ms)
+2026-12-06T01:56:40.8857780Z ✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (2.6s)
+2026-12-06T01:56:40.9951173Z ✔ [13/27] Built Cache.IO (2.6s)
+2026-12-06T01:56:42.7461621Z ✔ [14/27] Built Cache.Hashing (1.8s)
+2026-12-06T01:56:42.8555907Z ✔ [15/27] Built Cache.IO:c.o (1.9s)
+2026-12-06T01:56:45.7010281Z ✔ [16/27] Built Cache.Hashing:c.o (2.0s)
+2026-12-06T01:56:45.8104001Z ✔ [17/27] Built Cache.Requests (3.0s)
+2026-12-06T01:56:47.3349225Z ✔ [18/27] Built Cache.Marker (1.6s)
+2026-12-06T01:56:49.0814697Z ✔ [19/27] Built Cache.Query (1.7s)
+2026-12-06T01:56:49.0815667Z ✔ [20/27] Built Cache.Marker:c.o (1.7s)
+2026-12-06T01:56:49.1898059Z ✔ [21/27] Built Cache.Requests:c.o (3.5s)
+2026-12-06T01:56:50.6130424Z ✔ [22/27] Built Cache.Query:c.o (1.5s)
+2026-12-06T01:56:50.7223821Z ✔ [23/27] Built Cache.Warning (1.6s)
+2026-12-06T01:56:52.6918979Z ✔ [24/27] Built Cache.Warning:c.o (2.1s)
+2026-12-06T01:56:52.8015593Z ✔ [25/27] Built Cache.Main (2.1s)
+2026-12-06T01:56:53.7885319Z ✔ [26/27] Built Cache.Main:c.o (1.1s)
+2026-12-06T01:56:55.3215514Z ✔ [27/27] Built cache:exe (1.5s)
+2026-12-06T01:57:09.1540784Z Current branch: HEAD
+2026-12-06T01:57:09.1541285Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-06T01:57:09.1542230Z Attempting to download 883 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-06T01:57:09.7079113Z 
+2026-12-06T01:57:09.8164160Z Downloaded: 1 file(s) [attempted 1/883 = 0%, 162 KB/s], Decompressed: 0
+2026-12-06T01:57:09.9195957Z Downloaded: 49 file(s) [attempted 49/883 = 5%, 290 KB/s], Decompressed: 14
+2026-12-06T01:57:10.0833108Z Downloaded: 105 file(s) [attempted 105/883 = 11%, 1432 KB/s], Decompressed: 34
+2026-12-06T01:57:10.1840459Z Downloaded: 156 file(s) [attempted 156/883 = 17%, 1391 KB/s], Decompressed: 69
+2026-12-06T01:57:10.3009427Z Downloaded: 213 file(s) [attempted 213/883 = 24%, 676 KB/s], Decompressed: 69
+2026-12-06T01:57:10.4264392Z Downloaded: 257 file(s) [attempted 257/883 = 29%, 3471 KB/s], Decompressed: 69
+2026-12-06T01:57:10.5262313Z Downloaded: 307 file(s) [attempted 307/883 = 34%, 31 KB/s], Decompressed: 69
+2026-12-06T01:57:10.6333207Z Downloaded: 360 file(s) [attempted 360/883 = 40%, 1822 KB/s], Decompressed: 156
+2026-12-06T01:57:10.7290854Z Downloaded: 400 file(s) [attempted 400/883 = 45%, 792 KB/s], Decompressed: 156
+2026-12-06T01:57:10.8385281Z Downloaded: 426 file(s) [attempted 426/883 = 48%, 696 KB/s], Decompressed: 156
+2026-12-06T01:57:10.9460141Z Downloaded: 453 file(s) [attempted 453/883 = 51%, 418 KB/s], Decompressed: 156
+2026-12-06T01:57:11.0558934Z Downloaded: 511 file(s) [attempted 511/883 = 57%, 129 KB/s], Decompressed: 156
+2026-12-06T01:57:11.1993272Z Downloaded: 552 file(s) [attempted 552/883 = 62%, 614 KB/s], Decompressed: 156
+2026-12-06T01:57:11.3340005Z Downloaded: 600 file(s) [attempted 600/883 = 67%, 902 KB/s], Decompressed: 156
+2026-12-06T01:57:11.5223726Z Downloaded: 651 file(s) [attempted 651/883 = 73%, 320 KB/s], Decompressed: 156
+2026-12-06T01:57:11.6476029Z Downloaded: 695 file(s) [attempted 695/883 = 78%, 3502 KB/s], Decompressed: 156
+2026-12-06T01:57:11.8107648Z Downloaded: 744 file(s) [attempted 744/883 = 84%, 4513 KB/s], Decompressed: 358
+2026-12-06T01:57:11.9105021Z Downloaded: 794 file(s) [attempted 794/883 = 89%, 384 KB/s], Decompressed: 358
+2026-12-06T01:57:11.9646831Z Downloaded: 871 file(s) [attempted 871/883 = 98%, 106 KB/s], Decompressed: 358
+2026-12-06T01:57:11.9650140Z Downloaded: 883 file(s) [attempted 883/883 = 100%, 106 KB/s], Decompressed: 358
+2026-12-06T01:57:14.5934083Z Decompressed 883 file(s)
+2026-12-06T01:57:14.5934524Z Already decompressed 883 file(s)
+2026-12-06T01:57:14.7679087Z ##[group]Run lake.exe env python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-thirteen-fingerprint.py" fingerprints check
+2026-12-06T01:57:14.7680452Z [36;1mlake.exe env python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-thirteen-fingerprint.py" fingerprints check[0m
+2026-12-06T01:57:14.7681280Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T01:57:14.7720862Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T01:57:14.7721257Z env:
+2026-12-06T01:57:14.7721482Z   PYTHONUTF8: 1
+2026-12-06T01:57:14.7721720Z ##[endgroup]
+2026-12-06T01:57:16.6948416Z ##[group]ThirteenWordOrbitCore
+2026-12-06T01:57:16.6949369Z + lean -j1 -o ThirteenWordOrbitCore.olean ThirteenWordOrbitCore.lean
+2026-12-06T01:57:16.6950728Z 7d2316a07361f2003ad4fe0e9d8c89f1c8edabdcd5cc6575d342322d87dbfff4  ThirteenWordOrbitCore.lean
+2026-12-06T01:57:17.6209232Z 'Erdos132.ThirteenWordOrbit.site_law' depends on axioms: [propext, Quot.sound]
+2026-12-06T01:57:17.6210675Z 'Erdos132.ThirteenWordOrbit.palette_law' depends on axioms: [propext, Quot.sound]
+2026-12-06T01:57:17.6211666Z 'Erdos132.ThirteenWordOrbit.edge_law' depends on axioms: [propext, Quot.sound]
+2026-12-06T01:57:17.6564173Z Axiom audit passed for ThirteenWordOrbitCore.lean
+2026-12-06T01:57:17.6612791Z Lean exit 0
+2026-12-06T01:57:17.6613504Z ##[endgroup]
+2026-12-06T01:57:17.6620627Z ##[group]ThirteenOrbitRepresentatives
+2026-12-06T01:57:17.6621165Z + lean -j1 -o ThirteenOrbitRepresentatives.olean ThirteenOrbitRepresentatives.lean
+2026-12-06T01:57:17.6621879Z 3ac4a4806a2bc1d8817eb970e2502c610bf89da22cd1c0540d611a96b2b8222e  ThirteenOrbitRepresentatives.lean
+2026-12-06T01:57:21.1689861Z ThirteenOrbitRepresentatives.lean:338:115: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1691107Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1691895Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1692865Z ThirteenOrbitRepresentatives.lean:339:115: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1693842Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1694529Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1695397Z ThirteenOrbitRepresentatives.lean:340:114: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1696055Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1696532Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1697210Z ThirteenOrbitRepresentatives.lean:341:114: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1697806Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1698259Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1698880Z ThirteenOrbitRepresentatives.lean:342:115: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1801932Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1802737Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1803653Z ThirteenOrbitRepresentatives.lean:343:114: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1804507Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1805500Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1806414Z ThirteenOrbitRepresentatives.lean:344:113: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1807301Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1807951Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1808867Z ThirteenOrbitRepresentatives.lean:345:113: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1809770Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1818949Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1819690Z ThirteenOrbitRepresentatives.lean:346:114: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1820218Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1820629Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1821162Z ThirteenOrbitRepresentatives.lean:347:115: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1821665Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1822055Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1822595Z ThirteenOrbitRepresentatives.lean:348:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1823094Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1823472Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1824003Z ThirteenOrbitRepresentatives.lean:349:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1824498Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1824881Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1825392Z ThirteenOrbitRepresentatives.lean:350:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1825885Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1826287Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1826805Z ThirteenOrbitRepresentatives.lean:351:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1827310Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1827685Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1828184Z ThirteenOrbitRepresentatives.lean:352:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1828681Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1829082Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1829605Z ThirteenOrbitRepresentatives.lean:353:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1830106Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1830506Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1831027Z ThirteenOrbitRepresentatives.lean:354:115: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1831524Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1831907Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1832423Z ThirteenOrbitRepresentatives.lean:355:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1832918Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1833301Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1833817Z ThirteenOrbitRepresentatives.lean:356:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1834333Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1834715Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1835234Z ThirteenOrbitRepresentatives.lean:357:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1835881Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1836224Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1836692Z ThirteenOrbitRepresentatives.lean:358:115: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1837134Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1837482Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1837983Z ThirteenOrbitRepresentatives.lean:359:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1839108Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1839619Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1840157Z ThirteenOrbitRepresentatives.lean:360:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1840659Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1841030Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1841552Z ThirteenOrbitRepresentatives.lean:361:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1842066Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1842444Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1842960Z ThirteenOrbitRepresentatives.lean:362:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1843454Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1843833Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1844343Z ThirteenOrbitRepresentatives.lean:363:115: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1844829Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1845200Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1845727Z ThirteenOrbitRepresentatives.lean:364:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1846228Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1846609Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1847119Z ThirteenOrbitRepresentatives.lean:365:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1847614Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1847993Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1848513Z ThirteenOrbitRepresentatives.lean:366:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1849059Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1849438Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1849969Z ThirteenOrbitRepresentatives.lean:367:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1850463Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1850849Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1851361Z ThirteenOrbitRepresentatives.lean:368:115: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1851852Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1852232Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1852740Z ThirteenOrbitRepresentatives.lean:369:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1853230Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1853640Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1854156Z ThirteenOrbitRepresentatives.lean:370:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1854647Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1855010Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1855524Z ThirteenOrbitRepresentatives.lean:371:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1856143Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1856526Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1857044Z ThirteenOrbitRepresentatives.lean:372:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1857565Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1857944Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1858525Z ThirteenOrbitRepresentatives.lean:373:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1859013Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1859387Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1859895Z ThirteenOrbitRepresentatives.lean:374:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1860386Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1860764Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1861274Z ThirteenOrbitRepresentatives.lean:375:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1861788Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1862165Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1862678Z ThirteenOrbitRepresentatives.lean:376:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1863170Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1863550Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1864057Z ThirteenOrbitRepresentatives.lean:377:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1864553Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1864928Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1865458Z ThirteenOrbitRepresentatives.lean:378:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1865945Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1866336Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1866847Z ThirteenOrbitRepresentatives.lean:379:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1867340Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1867719Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1868231Z ThirteenOrbitRepresentatives.lean:380:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1868717Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1869094Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1869623Z ThirteenOrbitRepresentatives.lean:381:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1870118Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1870495Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1871013Z ThirteenOrbitRepresentatives.lean:382:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1871504Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1871887Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1872401Z ThirteenOrbitRepresentatives.lean:383:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1872862Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1873194Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1873658Z ThirteenOrbitRepresentatives.lean:384:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1874101Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1874437Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1875000Z ThirteenOrbitRepresentatives.lean:385:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1875457Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1875791Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1876268Z ThirteenOrbitRepresentatives.lean:386:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1876715Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1877120Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1877591Z ThirteenOrbitRepresentatives.lean:387:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1878041Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1878374Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1878838Z ThirteenOrbitRepresentatives.lean:388:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1879288Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1879623Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1880083Z ThirteenOrbitRepresentatives.lean:389:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1880522Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1880856Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1881320Z ThirteenOrbitRepresentatives.lean:390:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1881771Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1882109Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1882570Z ThirteenOrbitRepresentatives.lean:391:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1883018Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1883350Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1883810Z ThirteenOrbitRepresentatives.lean:392:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1884254Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1884583Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1885045Z ThirteenOrbitRepresentatives.lean:393:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1885490Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1885830Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1886291Z ThirteenOrbitRepresentatives.lean:394:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1886735Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1887069Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1887529Z ThirteenOrbitRepresentatives.lean:395:115: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1887976Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1888307Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1888772Z ThirteenOrbitRepresentatives.lean:396:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1889226Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1889557Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1890022Z ThirteenOrbitRepresentatives.lean:397:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1890473Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1890807Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1891271Z ThirteenOrbitRepresentatives.lean:398:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1891715Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1892133Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1892602Z ThirteenOrbitRepresentatives.lean:399:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1893048Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1893377Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1893840Z ThirteenOrbitRepresentatives.lean:400:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1894285Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1895155Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1895647Z ThirteenOrbitRepresentatives.lean:401:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1896126Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1896458Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1896931Z ThirteenOrbitRepresentatives.lean:402:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1897394Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1897726Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1898189Z ThirteenOrbitRepresentatives.lean:403:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1898639Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1898970Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1899439Z ThirteenOrbitRepresentatives.lean:404:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1899887Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1900221Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1900702Z ThirteenOrbitRepresentatives.lean:405:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1901159Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1901503Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1901988Z ThirteenOrbitRepresentatives.lean:406:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1902441Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1902776Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1903247Z ThirteenOrbitRepresentatives.lean:407:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1903711Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1904057Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1904526Z ThirteenOrbitRepresentatives.lean:408:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1904975Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1905308Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1905782Z ThirteenOrbitRepresentatives.lean:409:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1906227Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1906559Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1907025Z ThirteenOrbitRepresentatives.lean:410:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1907470Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1907807Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1908274Z ThirteenOrbitRepresentatives.lean:411:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1908719Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1909059Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1909524Z ThirteenOrbitRepresentatives.lean:412:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1910065Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1910401Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1910872Z ThirteenOrbitRepresentatives.lean:413:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1911320Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1911652Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1912112Z ThirteenOrbitRepresentatives.lean:414:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1912630Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1912970Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1913435Z ThirteenOrbitRepresentatives.lean:415:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1913880Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1914214Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1914675Z ThirteenOrbitRepresentatives.lean:416:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1915116Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1915450Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1915915Z ThirteenOrbitRepresentatives.lean:417:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1916365Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1916701Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1917167Z ThirteenOrbitRepresentatives.lean:418:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1917611Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1917945Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1918405Z ThirteenOrbitRepresentatives.lean:419:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1918854Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1919187Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1919657Z ThirteenOrbitRepresentatives.lean:420:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1920101Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1920433Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1920900Z ThirteenOrbitRepresentatives.lean:421:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1921346Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1921676Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1922139Z ThirteenOrbitRepresentatives.lean:422:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1922582Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1922920Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1923389Z ThirteenOrbitRepresentatives.lean:423:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1923881Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1924716Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1925325Z ThirteenOrbitRepresentatives.lean:424:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1925804Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1926189Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1926650Z ThirteenOrbitRepresentatives.lean:425:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1927114Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1927527Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1928919Z ThirteenOrbitRepresentatives.lean:426:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1929666Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1930069Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1930597Z ThirteenOrbitRepresentatives.lean:427:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1931101Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1931495Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1932134Z ThirteenOrbitRepresentatives.lean:428:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1932666Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1933056Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1933555Z ThirteenOrbitRepresentatives.lean:429:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1934049Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1934445Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1934964Z ThirteenOrbitRepresentatives.lean:430:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1935460Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1935840Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1936360Z ThirteenOrbitRepresentatives.lean:431:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1936878Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1937249Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1937761Z ThirteenOrbitRepresentatives.lean:432:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1938257Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1938644Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1939180Z ThirteenOrbitRepresentatives.lean:433:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1939689Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1940071Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1940607Z ThirteenOrbitRepresentatives.lean:434:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1941106Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1941500Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1942018Z ThirteenOrbitRepresentatives.lean:435:117: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1942509Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1942891Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1943408Z ThirteenOrbitRepresentatives.lean:436:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1943891Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1944270Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1944812Z ThirteenOrbitRepresentatives.lean:437:116: error: maximum recursion depth has been reached
+2026-12-06T01:57:21.1945300Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-06T01:57:21.1945697Z use `set_option diagnostics true` to get diagnostic information
+2026-12-06T01:57:21.1946324Z ThirteenOrbitRepresentatives.lean:438:119: error: maximum number of errors (100; from option `maxErrors`) reached, exiting
+2026-12-06T01:57:21.2107796Z Axiom audit passed for ThirteenOrbitRepresentatives.lean
+2026-12-06T01:57:21.2156580Z Lean exit 1
+2026-12-06T01:57:21.2157459Z ##[endgroup]
+2026-12-06T01:57:21.2163062Z ##[group]ThirteenDegreeMoments
+2026-12-06T01:57:21.2163551Z + lean -j1 -o ThirteenDegreeMoments.olean ThirteenDegreeMoments.lean
+2026-12-06T01:57:21.2164151Z e6dbdb96955fa0a81de6ac81aa6120086b102e6707b79fbd844b2235c6078144  ThirteenDegreeMoments.lean
+2026-12-06T01:57:24.6514303Z 
+2026-12-06T01:57:24.6844832Z Axiom audit passed for ThirteenDegreeMoments.lean
+2026-12-06T01:57:24.6889563Z Lean exit 0
+2026-12-06T01:57:24.6890497Z ##[endgroup]
+2026-12-06T01:57:24.6896493Z ##[group]ThirteenFingerprint
+2026-12-06T01:57:24.6896958Z + lean -j1 -o ThirteenFingerprint.olean ThirteenFingerprint.lean
+2026-12-06T01:57:24.6897629Z e600e13e2cd6ba82991818fa9d5f85fd36f2698b17f50d575f4ea479306e6588  ThirteenFingerprint.lean
+2026-12-06T01:57:28.3884169Z ThirteenFingerprint.lean:34:10: error(lean.unknownIdentifier): Unknown constant `Finset.mul_sum`
+2026-12-06T01:57:28.3884839Z ThirteenFingerprint.lean:30:81: error: unsolved goals
+2026-12-06T01:57:28.3885485Z w : ℕ
+2026-12-06T01:57:28.3885696Z c : Colour
+2026-12-06T01:57:28.3886174Z a✝ : c ∈ univ
+2026-12-06T01:57:28.3886632Z ⊢ mass w c ^ 2 * ∑ i, degree w c i ^ 3 = ∑ i, ∑ j, mass w c ^ 2 * degree w c i ^ 2 * mark w c i j
+2026-12-06T01:57:28.3887316Z ThirteenFingerprint.lean:41:10: error(lean.unknownIdentifier): Unknown constant `Finset.sum_comm`
+2026-12-06T01:57:28.3887944Z ThirteenFingerprint.lean:40:69: error: unsolved goals
+2026-12-06T01:57:28.3888621Z w : ℕ
+2026-12-06T01:57:28.3889272Z ⊢ ∑ c, ∑ i, ∑ j, mass w c ^ 2 * degree w c i ^ 2 * mark w c i j =
+2026-12-06T01:57:28.3890202Z     ∑ i, ∑ j, ∑ c, mass w c ^ 2 * degree w c i ^ 2 * mark w c i j
+2026-12-06T01:57:28.3890750Z ThirteenFingerprint.lean:67:12: error: Tactic `rewrite` failed: motive is not type correct:
+2026-12-06T01:57:28.3891453Z   fun _a => (if _a then 1 else 0) = if digit w (σ a) (σ b) = digit w (σ i) (σ j) then 1 else 0
+2026-12-06T01:57:28.3891891Z Error: Application type mismatch: The argument
+2026-12-06T01:57:28.3892247Z   instDecidableEqFin 8 (digit v a b) (digit v i j)
+2026-12-06T01:57:28.3892552Z has type
+2026-12-06T01:57:28.3892758Z   Decidable (digit v a b = digit v i j)
+2026-12-06T01:57:28.3893049Z but is expected to have type
+2026-12-06T01:57:28.3893300Z   Decidable _a
+2026-12-06T01:57:28.3893533Z in the application
+2026-12-06T01:57:28.3893900Z   @ite ℕ _a (instDecidableEqFin 8 (digit v a b) (digit v i j))
+2026-12-06T01:57:28.3894147Z 
+2026-12-06T01:57:28.3896899Z Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+2026-12-06T01:57:28.3900284Z 
+2026-12-06T01:57:28.3902289Z Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+2026-12-06T01:57:28.3904351Z 
+2026-12-06T01:57:28.3904504Z case neg
+2026-12-06T01:57:28.3904913Z v w : ℕ
+2026-12-06T01:57:28.3905308Z σ : Equiv.Perm Vertex
+2026-12-06T01:57:28.3905727Z h : Preserves v w σ
+2026-12-06T01:57:28.3906114Z i j : Vertex
+2026-12-06T01:57:28.3906518Z ij : ¬i = j
+2026-12-06T01:57:28.3906939Z ij' : σ i ≠ σ j
+2026-12-06T01:57:28.3907163Z a b : Vertex
+2026-12-06T01:57:28.3907402Z ab : ¬a = b
+2026-12-06T01:57:28.3907891Z ⊢ (if digit v a b = digit v i j then 1 else 0) = if digit w (σ a) (σ b) = digit w (σ i) (σ j) then 1 else 0
+2026-12-06T01:57:28.3908608Z 'Erdos132.ThirteenFingerprint.invariant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T01:57:28.4276079Z ThirteenFingerprint.lean: proof hole reported by Lean
+2026-12-06T01:57:28.4324052Z Lean exit 1
+2026-12-06T01:57:28.4324913Z ##[endgroup]
+2026-12-06T01:57:28.4325729Z Blocked ThirteenFingerprint00 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4326476Z Blocked ThirteenFingerprint01 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4327267Z Blocked ThirteenFingerprint02 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4327935Z Blocked ThirteenFingerprint03 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4328602Z Blocked ThirteenFingerprint04 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4329293Z Blocked ThirteenFingerprint05 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4331296Z Blocked ThirteenFingerprint06 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4332019Z Blocked ThirteenFingerprint07 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4332691Z Blocked ThirteenFingerprint08 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4333357Z Blocked ThirteenFingerprint09 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4334011Z Blocked ThirteenFingerprint10 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4334706Z Blocked ThirteenFingerprint11 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4335370Z Blocked ThirteenFingerprint12 on ThirteenOrbitRepresentatives
+2026-12-06T01:57:28.4337811Z Blocked ThirteenFingerprintSeparation on ThirteenFingerprint, ThirteenFingerprint00, ThirteenFingerprint01, ThirteenFingerprint02, ThirteenFingerprint03, ThirteenFingerprint04, ThirteenFingerprint05, ThirteenFingerprint06, ThirteenFingerprint07, ThirteenFingerprint08, ThirteenFingerprint09, ThirteenFingerprint10, ThirteenFingerprint11, ThirteenFingerprint12
+2026-12-06T01:57:28.4342561Z Failed imports and direct errors: ["ThirteenFingerprint", "ThirteenFingerprint00", "ThirteenFingerprint01", "ThirteenFingerprint02", "ThirteenFingerprint03", "ThirteenFingerprint04", "ThirteenFingerprint05", "ThirteenFingerprint06", "ThirteenFingerprint07", "ThirteenFingerprint08", "ThirteenFingerprint09", "ThirteenFingerprint10", "ThirteenFingerprint11", "ThirteenFingerprint12", "ThirteenFingerprintSeparation", "ThirteenOrbitRepresentatives"]
+2026-12-06T01:57:28.5298719Z ##[error]Process completed with exit code 1.
+2026-12-06T01:57:28.5459804Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T01:57:28.5460244Z with:
+2026-12-06T01:57:28.5460471Z   name: native-thirteen-fingerprint-fingerprints
+2026-12-06T01:57:28.5460757Z   path: results/
+2026-12-06T01:57:28.5460943Z   if-no-files-found: warn
+2026-12-06T01:57:28.5461156Z   compression-level: 6
+2026-12-06T01:57:28.5461344Z   overwrite: false
+2026-12-06T01:57:28.5461526Z   include-hidden-files: false
+2026-12-06T01:57:28.5461726Z env:
+2026-12-06T01:57:28.5461872Z   PYTHONUTF8: 1
+2026-12-06T01:57:28.5462038Z ##[endgroup]
+2026-12-06T01:57:28.7357969Z (node:2384) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T01:57:28.7359083Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T01:57:28.7432950Z With the provided path, there will be 5 files uploaded
+2026-12-06T01:57:28.7438718Z Artifact name is valid!
+2026-12-06T01:57:28.7441093Z Root directory input is valid!
+2026-12-06T01:57:29.1260586Z Beginning upload of artifact content to blob storage
+2026-12-06T01:57:29.1542739Z (node:2384) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T01:57:29.4356380Z Uploaded bytes 3174
+2026-12-06T01:57:29.5136274Z Finished uploading artifact content to blob storage!
+2026-12-06T01:57:29.5137547Z SHA256 digest of uploaded artifact zip is 4d4dbafb78b4cfd6d4add6ef77cca826b80d3234ef1a3fdf0a4bb7087ac1a2b3
+2026-12-06T01:57:29.5139253Z Finalizing artifact upload
+2026-12-06T01:57:29.8840719Z Artifact native-thirteen-fingerprint-fingerprints.zip successfully finalized. Artifact ID 15965100953
+2026-12-06T01:57:29.8842881Z Artifact native-thirteen-fingerprint-fingerprints has been successfully uploaded! Final size is 3174 bytes. Artifact ID is 15965100953
+2026-12-06T01:57:29.8853128Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47584756588/artifacts/15965100953
+2026-12-06T01:57:29.9183490Z Post job cleanup.
+2026-12-06T01:57:30.1050976Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T01:57:30.1344227Z git version 2.56.1.windows.1
+2026-12-06T01:57:30.1401655Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\e64dd791-7f99-4dd3-baec-c5c334b5fc68\.gitconfig'
+2026-12-06T01:57:30.1426018Z Temporarily overriding HOME='D:\a\_temp\e64dd791-7f99-4dd3-baec-c5c334b5fc68' before making global git config changes
+2026-12-06T01:57:30.1427357Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T01:57:30.1441162Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-06T01:57:30.1757924Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T01:57:30.2073094Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T01:57:30.6648685Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T01:57:30.6930193Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T01:57:31.1630040Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T01:57:31.1929008Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T01:57:31.6592046Z Post job cleanup.
+2026-12-06T01:57:31.8415774Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T01:57:31.8693545Z git version 2.56.1.windows.1
+2026-12-06T01:57:31.8748083Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\4815524f-bf8e-4a5e-8ddb-da0c3b81b358\.gitconfig'
+2026-12-06T01:57:31.8768103Z Temporarily overriding HOME='D:\a\_temp\4815524f-bf8e-4a5e-8ddb-da0c3b81b358' before making global git config changes
+2026-12-06T01:57:31.8769143Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T01:57:31.8779548Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\fleet
+2026-12-06T01:57:31.9070308Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T01:57:31.9357478Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T01:57:32.3833580Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T01:57:32.4123979Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T01:57:32.8693550Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T01:57:32.8974726Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T01:57:33.3685792Z Post job cleanup.
+2026-12-06T01:57:33.5551945Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T01:57:33.5819212Z git version 2.56.1.windows.1
+2026-12-06T01:57:33.5868684Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\75a03e39-fa13-48e3-9d09-ffa9350f533f\.gitconfig'
+2026-12-06T01:57:33.5888787Z Temporarily overriding HOME='D:\a\_temp\75a03e39-fa13-48e3-9d09-ffa9350f533f' before making global git config changes
+2026-12-06T01:57:33.5890030Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T01:57:33.5899826Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-06T01:57:33.6196216Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T01:57:33.6482544Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T01:57:34.1275135Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T01:57:34.1557414Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T01:57:34.6121819Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T01:57:34.6401359Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T01:57:35.1165794Z Cleaning up orphan processes
+2026-12-06T01:57:35.1255151Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

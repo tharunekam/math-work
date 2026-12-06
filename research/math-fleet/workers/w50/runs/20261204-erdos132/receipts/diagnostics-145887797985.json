@@ -1,0 +1,94 @@
+{
+  "run_id": 47588094211,
+  "job_id": 145887797985,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47588094211/job/145887797985",
+  "source_checkout": "d6f3482a14b6129078407b26b4c560a27a346baa",
+  "platform": "windows-2022; x86_64-w64-windows-gnu",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "accepted_modules": 2,
+  "overall_verdict": "PARTIAL",
+  "modules": {
+    "ThirteenCutCore": {
+      "verdict": "PASS",
+      "source_sha256": "47fc64257fa7d6b4b272492ee8f42b7ce64cd3e5d38ebad3adfec03aadef1d10",
+      "command": "lean -j1 -o ThirteenCutCore.olean ThirteenCutCore.lean",
+      "exit_code": 0,
+      "axioms": {
+        "Erdos132.ThirteenCuts.of_member": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "diagnostics": []
+    },
+    "CircleChordProgressions": {
+      "verdict": "FAIL",
+      "source_sha256": "e22178dcc097687fa83d560e7fc26ba20cb8847fa5ffa9a5e5f573e553f5c82a",
+      "command": "lean -j1 -o CircleChordProgressions.olean CircleChordProgressions.lean",
+      "exit_code": 1,
+      "axioms": {
+        "Erdos132.CircleChordProgressions.consecutive": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.CircleChordProgressions.segment": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.CircleChordProgressions.punctured_thirteen": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "diagnostics": [
+        "CircleChordProgressions.lean:50:32: error: Application type mismatch: The argument",
+        "CircleChordProgressions.lean:53:6: error: linarith failed to find a contradiction",
+        "CircleChordProgressions.lean:96:24: error: unexpected token '→'; expected term",
+        "CircleChordProgressions.lean:127:14: error(lean.unknownIdentifier): Unknown constant `Erdos132.CircleChordProgressions.full_period`"
+      ]
+    },
+    "RhombusPolarization": {
+      "verdict": "PASS",
+      "source_sha256": "7a217ac1b0b3cc067b6b5f5abb9d46df8749b8e118bf5f1ba8a8874a5fe54cc6",
+      "command": "lean -j1 -o RhombusPolarization.olean RhombusPolarization.lean",
+      "exit_code": 0,
+      "axioms": {
+        "Erdos132.RhombusPolarization.same_midpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.RhombusPolarization.polarization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.RhombusPolarization.diagonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.RhombusPolarization.row": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "diagnostics": []
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15966311417,
+      "name": "native-circular-rigidity-cyclic",
+      "digest": "sha256:ce27ae97d62d32441ddb7ae4ec87f9d1f33cd32a8e57faa8b4971b1589b1d038",
+      "size_in_bytes": 2268
+    }
+  ]
+}
