@@ -41,7 +41,7 @@
     "pending_receipt": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261206T0935Z-successor.json",
     "registry_heartbeat": "2fccad01d27dca33172b6c3b352125c4a85032ee",
     "prior_handoff_commit": "ccb38c73f0a09b328620737a9b91ccd808444bb4",
-    "last_progress_at": "2026-12-06T09:44:02Z",
+    "last_progress_at": "2026-12-06T09:47:04Z",
     "registry_expires_at": "2026-12-06T10:35:00Z",
     "latest_pinned_status": "Six stage results in successor receipt as of 2026-12-06T09:35:38Z. Q9 boundary already passed all 11 modules with 44 audited declarations.",
     "registry_planner": {
@@ -1106,5 +1106,48 @@
     "replay": "016e310c7f0e6dae82820b4cc4e60f78ca72961d",
     "result": "65c73dece7af2063258f6e0a13184947d8284d4f",
     "root_verified": false
+  },
+  "opposite_pair_kernel_result": {
+    "run": 47619136718,
+    "job": 145985998007,
+    "stage": "2b3fe642c1356da0fb375398104d44f361676258",
+    "raw_log": "375520810ae3a1048026bb024fdd51633c082b88",
+    "receipt": "4e32e597f694b5888be74644c2d41dc40a9bf8f1",
+    "artifact": 15980668260,
+    "artifact_reported_sha256": "3ff873b426643cccdd22e089908988daf532da387ed4c87e978b972898727b96",
+    "members": 52,
+    "status": {
+      "EmptySquareRungs": {
+        "status": "compiled",
+        "exit_status": 0,
+        "axiom_audit": "passed"
+      },
+      "NoTwoDegree": {
+        "status": "compiled",
+        "exit_status": 0,
+        "axiom_audit": "passed"
+      },
+      "WeightedParallelRows": {
+        "status": "compiled",
+        "exit_status": 1
+      },
+      "OppositePairResidual": {
+        "status": "compiled",
+        "exit_status": 0,
+        "axiom_audit": "passed"
+      }
+    },
+    "audits": 14,
+    "root_verified": false,
+    "source_correction": {
+      "path": "research/math-fleet/workers/w58/no_two/WeightedParallelRows.lean",
+      "previous": "bb7f92a0f0737290071ec7b2d3a7d10f36703814",
+      "candidate": "fe87d152a519f15c86ed4b4db49cc1c2d8ff96bb",
+      "elaboration": "pending",
+      "diagnostics": [
+        "Line 86: follow sum expansion by Finset.sum_comm to swap the ordered factors.",
+        "Line 179: field_simp already closed the field identity; remove the unreachable ring tactic."
+      ]
+    }
   }
 }

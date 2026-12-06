@@ -1,3 +1,7 @@
+## Opposite-pair laws verified by Lean, 09:45 UTC
+
+The [complete pinned receipt](receipts/47619136718.json) records 14 approved axiom declarations across three passing modules. The five OppositePairResidual theorems include the cube fiber product and its difference-energy identity. WeightedParallelRows failed on a finite sum transposition and an unreachable tactic. The two edits are preserved for the next pinned compilation. The graph-wide variance theorem still awaits that compilation. The [full job log](receipts/47619136718-job.log) and all 52 checksum-verified artifact members are retained.
+
 ## Vacancy with separate ordered-count tables in every direction, 09:43 UTC
 
 The [direction-dependent theorem](direction_dependent_vacancy_price.md) proves the same sharp limiting price $2p+v\le1$ when every axis uses its own function of the counts before and after it. The finite loss is $O(n^{-1/3})$. The estimate persists under vanishing edge error and on central Hamming intervals of growing width. The [exact replay](direction_dependent_vacancy_price.json) checked 64,724 conditional swap identities and all 1,048,576 four-dimensional tables. Transferring near-extremal density of an arbitrary cube graph to this ordered class remains open.
