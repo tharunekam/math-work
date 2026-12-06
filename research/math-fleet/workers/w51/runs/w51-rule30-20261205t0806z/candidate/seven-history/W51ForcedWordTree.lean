@@ -55,7 +55,10 @@ private theorem extend (a z depth : Nat) (fit : Fits a z depth) :
   obtain ⟨small,prior⟩ := fit
   have off := Nat.testBit_lt_two_pow small
   constructor
-  · cases value : z.testBit depth <;> simp only [appendBit,value,if_false,if_true,Nat.pow_succ] <;> omega
+  · rw [Nat.pow_succ]
+    cases z.testBit depth with
+    | false => change a<2^depth*2; omega
+    | true => change 2^depth+a<2^depth*2; omega
   · intro j hj
     by_cases less : j<depth
     · cases value : z.testBit depth with

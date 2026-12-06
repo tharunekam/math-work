@@ -104,7 +104,7 @@ theorem survives {X} (e : Evolves (fun _ => false) X) (k t lane live : Nat)
       · change (if t%2=0 then live &&& v.headD 0 else live).testBit lane=true
         rw [if_pos even,Nat.testBit_and,active,at_head,atRow 0 (by omega)]
         simpa only [Nat.add_zero,Bool.true_and] using black 0 (by omega) (by simpa only [Nat.add_zero] using even)
-      · change (if t%2=0 then _ else _).testBit lane=true
+      · change (if t%2=0 then live &&& v.headD 0 else live).testBit lane=true
         rw [if_neg even,active]
     have nonzero : next≠0 := by
       intro h
