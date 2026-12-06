@@ -66,6 +66,7 @@ struct PeriodTable {
 struct Search {
     int n, width;
     PeriodTable periods;
+    int shard_index, shard_count;
     std::array<Mask, max_n + 1> multiples{};
     std::array<std::array<Slots, max_n>, max_n + 1> positions{};
     std::uint64_t families = 0, nodes = 0;
@@ -73,7 +74,8 @@ struct Search {
     Mask witness_rows = 0;
     Slots witness_positions{};
 
-    Search(int order, int slots) : n(order), width(slots), periods(order) {
+    Search(int order, int slots, int index, int count)
+        : n(order), width(slots), periods(order), shard_index(index), shard_count(count) {
         for (int d = 1; d <= n; ++d) {
             for (int k = d; k <= n; k += d) multiples[d] |= Mask(1) << (k - 1);
             for (int j = 1; j <= width; ++j)
@@ -130,6 +132,16 @@ struct Search {
         while (d <= n && (rows & (Mask(1) << (d - 1)))) ++d;
         if (d > n) {
             if (!rows) return false;
+            // The fixed integer hash partitions the row masks into disjoint shards.
+            // With one shard every nonempty upward-closed family is visited.
+            if (shard_count > 1) {
+                Mask key = rows;
+                key = (key ^ (key >> 30)) * 0xbf58476d1ce4e5b9ULL;
+                key = (key ^ (key >> 27)) * 0x94d049bb133111ebULL;
+                key ^= key >> 31;
+                if (key % static_cast<unsigned>(shard_count) != static_cast<unsigned>(shard_index))
+                    return false;
+            }
             ++families;
             // A single small divisor or the path of consecutive max_d-slot
             // blocks can certify the entire row set before enumerating phases.
@@ -172,14 +184,26 @@ void print_set(Mask mask) {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 3) { std::cerr << "usage: hall_search n W\n"; return 2; }
+    if (argc != 3 && argc != 5) {
+        std::cerr << "usage: hall_search n W [shard_index shard_count]\n";
+        return 2;
+    }
     const int n = std::stoi(argv[1]), width = std::stoi(argv[2]);
     if (n < 1 || n > max_n || width < 1 || width > max_width) {
         std::cerr << "expected 1 <= n <= 40 and 1 <= W <= 128\n"; return 2;
     }
-    Search search(n, width);
+    const int index = argc == 5 ? std::stoi(argv[3]) : 0;
+    const int count = argc == 5 ? std::stoi(argv[4]) : 1;
+    if (index < 0 || count <= index) { std::cerr << "invalid shard index or count\n"; return 2; }
+    Search search(n, width, index, count);
     bool bad = search.enumerate(1, 0, 0);
-    std::cout << "{\"n\":" << n << ",\"slots\":" << width << ",\"all_offsets_match\":"
+    std::cout << "{\"n\":" << n << ",\"slots\":" << width;
+    if (count > 1)
+        std::cout << ",\"shard_index\":" << index << ",\"shard_count\":" << count
+                  << ",\"shard_without_obstruction\":";
+    else
+        std::cout << ",\"all_offsets_match\":";
+    std::cout
               << (bad ? "false" : "true") << ",\"families_visited\":" << search.families
               << ",\"phase_nodes\":" << search.nodes;
     if (bad) {
