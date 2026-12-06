@@ -5,7 +5,7 @@ on:
     branches: [verify/w58-saturation-q9-20261206]
     paths:
       - .github/workflows/w58-saturation-q9.yml
-      - research/math-fleet/workers/w58/verification_inputs/no_two_kernel.py
+      - research/math-fleet/workers/w58/verification_inputs/cube_degree_kernel.py
       - research/math-fleet/workers/w58/verification_inputs/portable_kernel.py
       - research/math-fleet/workers/w58/no_two/*.lean
 
@@ -20,7 +20,6 @@ jobs:
     timeout-minutes: 75
     env:
       PYTHONUTF8: "1"
-      W58_KERNEL_TRANCHE: saturation
     steps:
       - name: Preserve exact Git source bytes
         shell: pwsh
@@ -63,20 +62,20 @@ jobs:
       - name: Check source pins and recover the complete Mathlib cache
         shell: pwsh
         run: |
-          python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/no_two_kernel.py cache
+          python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/cube_degree_kernel.py cache
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Compile the cube identities, detour bounds and harmonic degree theorem
         shell: pwsh
         run: |
-          python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/no_two_kernel.py check
+          python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/cube_degree_kernel.py check
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Print the complete current checker receipt
         if: always()
         shell: pwsh
         run: |
-          python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/no_two_kernel.py receipt
+          python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/cube_degree_kernel.py receipt
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Archive source hashes and complete kernel output

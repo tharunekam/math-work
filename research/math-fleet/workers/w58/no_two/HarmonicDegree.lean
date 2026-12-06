@@ -68,7 +68,7 @@ theorem harmonic_row_sum [Fintype X] [Fintype Y] (K : X → Y → ℝ) (D : X �
   simpa [forward] using harmonic_test K D hK (fun _ => 1)
 
 private theorem twice_term (a u v : ℝ) :
-    2 * (a*u*v) ≤ |a|*u^2 + |a|*v^2 := by
+    2 * (a*u*v) ≤ |a| * u^2 + |a| * v^2 := by
   by_cases ha : 0 ≤ a
   · rw [abs_of_nonneg ha]
     nlinarith only [mul_nonneg ha (sq_nonneg (u-v))]
@@ -92,7 +92,7 @@ theorem symmetric_envelope [Fintype X] (C : X → X → ℝ)
     intro x _
     rw [hC x z]
   have hh : (∑ x, ∑ z, 2 * (C x z * g x * g z)) ≤
-      ∑ x, ∑ z, (|C x z|*(g x)^2 + |C x z|*(g z)^2) :=
+      ∑ x, ∑ z, (|C x z| * (g x)^2 + |C x z| * (g z)^2) :=
     Finset.sum_le_sum (fun x _ => Finset.sum_le_sum (fun z _ => twice_term _ _ _))
   have hleft : (∑ x, ∑ z, 2 * (C x z * g x * g z)) =
       2 * (∑ x, ∑ z, C x z * g x * g z) := by simp only [Finset.mul_sum]

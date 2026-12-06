@@ -1,4 +1,4 @@
-import NoTwoDegree
+import CubeFaceCondition
 import EmptyLinkBounds
 
 /-! A three-edge detour across the far side of an empty face produces an
@@ -14,22 +14,12 @@ namespace MathFleet.W58.SaturatedEmptyLink
 
 open NoTwoDegree
 
-abbrev Cube (n : ℕ) := Fin n → Bool
-
-def FaceCondition {n : ℕ} (H : SimpleGraph (Cube n)) : Prop :=
-  ∀ (x : Cube n) (i j : Fin n), i ≠ j → EmptySquareRungs.Allowed (face H x i j)
-
 /-- The three retained sides of the square detouring the `i`-edge at `x`. -/
 def Detour {n : ℕ} (H : SimpleGraph (Cube n)) (x : Cube n) (i r : Fin n) : Prop :=
   i ≠ r ∧ edge H x r = 1 ∧ edge H (flip x i) r = 1 ∧ edge H (flip x r) i = 1
 
 def SaturatedDirections {n : ℕ} (H : SimpleGraph (Cube n)) : Prop :=
   ∀ (x : Cube n) (i : Fin n), edge H x i = 0 → ∃ r, Detour H x i r
-
-lemma face_comm {n : ℕ} (H : SimpleGraph (Cube n)) (x : Cube n) (i j : Fin n) :
-    face H x i j = face H x j i := by
-  unfold face
-  omega
 
 /-- Unused coordinate directions are isolated in this graph. -/
 def emptyLink {n : ℕ} (H : SimpleGraph (Cube n)) (x : Cube n) : SimpleGraph (Fin n) where
