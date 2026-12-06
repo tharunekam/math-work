@@ -19,17 +19,15 @@ ENTRY = "candidate:file(path:$path){oid path mode}"
 COMMIT = "oid " + ENTRY
 PAGE = """
 query($state:PullRequestState!,$order:IssueOrderField!,$direction:OrderDirection!,
-      $cursor:String,$limit:Int!,$path:String!){
+      $cursor:String,$limit:Int!){
  repository(owner:"lefttosolve2",name:"open-math-agents"){
   pullRequests(first:$limit,after:$cursor,states:[$state],orderBy:{field:$order,direction:$direction}){
    pageInfo{endCursor hasNextPage}
-   nodes{number state updatedAt mergedAt baseRefName baseRefOid headRefOid
-    commits(last:1){nodes{commit{COMMIT_FIELDS}}}
-   }
+   nodes{number state updatedAt mergedAt baseRefName baseRefOid headRefOid}
   }
  }
  rateLimit{remaining resetAt cost}
-}""".replace("COMMIT_FIELDS", COMMIT)
+}"""
 CONTROL = """
 query($head:GitObjectID!,$base:GitObjectID!,$path:String!){
  fork:repository(owner:"tharunekam",name:"open-math-agents"){
@@ -39,12 +37,27 @@ query($head:GitObjectID!,$base:GitObjectID!,$path:String!){
  rateLimit{remaining resetAt cost}
 }""".replace("COMMIT_FIELDS", COMMIT)
 
-FALLBACK = """
-query($oid:GitObjectID!,$path:String!){
- repository(owner:"lefttosolve2",name:"open-math-agents"){
-   object(oid:$oid){... on Commit{COMMIT_FIELDS}}}
- rateLimit{remaining resetAt cost}
-}""".replace("COMMIT_FIELDS", COMMIT)
+def batch_query(count):
+    """Query the same immutable commit resolver validated by CONTROL."""
+    if not 1 <= count <= 20:
+        raise ValueError("Invalid immutable-head batch size")
+    arguments = ",".join(f"$h{i}:GitObjectID!" for i in range(count))
+    fields = "\n".join(f"h{i}:object(oid:$h{i}){{... on Commit{{{COMMIT}}}}}" for i in range(count))
+    return (f"query($path:String!,{arguments}){{"
+            'repository(owner:"lefttosolve2",name:"open-math-agents"){'
+            + fields + "} rateLimit{remaining resetAt cost}}")
+
+
+def valid_oid(value):
+    return isinstance(value, str) and len(value) == 40 and all(c in "0123456789abcdef" for c in value)
+
+
+def reported_errors(payload):
+    errors = payload.get("errors") if isinstance(payload, dict) else None
+    if not isinstance(errors, list):
+        return {"message": str(payload.get("message", "no error details"))[:1200]} if isinstance(payload, dict) else {}
+    return [{key: e[key] for key in ("type", "message", "path", "locations") if key in e}
+            for e in errors[:5] if isinstance(e, dict)]
 
 
 def utc():
@@ -52,40 +65,42 @@ def utc():
 
 
 def response_data(payload, document, variables):
-    """Accept only the file resolver's explicit absence for this exact query."""
+    """An absence error can only describe a queried, authenticated commit's file field."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
+        raise RuntimeError("GraphQL returned no data: " + json.dumps(reported_errors(payload))[:2400])
     data = payload["data"]
-    target = variables["path"]
-    if target != PROOF:
+    errors = payload.get("errors", [])
+    if not isinstance(errors, list):
+        raise ValueError("Malformed GraphQL errors")
+    if document == PAGE:
+        if errors:
+            raise RuntimeError("PR roster query: " + json.dumps(reported_errors(payload))[:2400])
+        return data
+    if variables.get("path") != PROOF:
         raise ValueError("Unexpected registered path")
-    for error in payload.get("errors", []):
-        at = error.get("path")
-        allowed = False
-        if (isinstance(at, list) and error.get("type") == "NOT_FOUND" and
-                error.get("message") == f"Could not resolve file for path '{target}'."):
-            if document == CONTROL:
-                allowed = at == ["upstream", "object", "candidate"]
-            elif document == FALLBACK:
-                allowed = at == ["repository", "object", "candidate"]
-            elif document == PAGE and len(at) == 9:
-                allowed = (at[:3] == ["repository", "pullRequests", "nodes"] and
-                           type(at[3]) is int and at[3] >= 0 and
-                           at[4:6] == ["commits", "nodes"] and
-                           type(at[6]) is int and at[6] >= 0 and
-                           at[7:] == ["commit", "candidate"])
-        if not allowed:
-            raise RuntimeError(json.dumps(error)[:1800])
-        commit = data
-        for part in at[:-1]:
-            commit = commit[part]
-        if (not isinstance(commit, dict) or not isinstance(commit.get("oid"), str)
-                or len(commit["oid"]) != 40 or any(c not in "0123456789abcdef" for c in commit["oid"])
-                or "candidate" not in commit
-                or commit["candidate"] is not None):
-            raise ValueError("Absent target is not bound to an explicit candidate:null and commit OID")
-        if document == CONTROL and commit["oid"] != variables["base"]:
-            raise ValueError("Negative control commit mismatch")
-        if document == FALLBACK and commit["oid"] != variables["oid"]:
-            raise ValueError("Fallback commit mismatch")
+    count = len(variables) - 1
+    alias_names = {f"h{i}" for i in range(count)}
+    batched = (1 <= count <= 20 and document == batch_query(count)
+               and set(variables) == alias_names | {"path"})
+    if document != CONTROL and not batched:
+        raise ValueError("Unknown file query")
+    for error in errors:
+        at = error.get("path") if isinstance(error, dict) else None
+        if (not isinstance(at, list) or error.get("type") != "NOT_FOUND" or
+                error.get("message") != f"Could not resolve file for path '{PROOF}'."):
+            raise RuntimeError("GraphQL file query: " + json.dumps(error)[:1800])
+        if document == CONTROL and at == ["upstream", "object", "candidate"]:
+            commit = data["upstream"]["object"]
+            expected = variables["base"]
+        elif (batched and len(at) == 3 and at[0] == "repository" and at[2] == "candidate"
+              and isinstance(at[1], str) and at[1] in alias_names):
+            commit = data["repository"][at[1]]
+            expected = variables[at[1]]
+        else:
+            raise ValueError("Missing-file error outside a queried file field")
+        if (not isinstance(commit, dict) or not valid_oid(expected) or commit.get("oid") != expected
+                or "candidate" not in commit or commit["candidate"] is not None):
+            raise ValueError("Absent file lacks pinned commit and explicit candidate:null")
     return data
 
 
@@ -120,6 +135,9 @@ def query(document, variables):
 def check(args):
     dest = args.result
     dest.mkdir(parents=True, exist_ok=True)
+    for name in ("controls.json", "partial-heads.jsonl.gz", "progress.jsonl", "pr-heads.jsonl.gz",
+                 "report.json", "failure.json", "partial-unresolved.jsonl"):
+        (dest / name).unlink(missing_ok=True)
     control = query(CONTROL, dict(head=args.head, base=args.base, path=PROOF))
     yes, no = control["fork"]["object"], control["upstream"]["object"]
     if (not yes or yes["oid"] != args.head or not yes["candidate"]
@@ -127,6 +145,8 @@ def check(args):
             or not no or no["oid"] != args.base or no["candidate"] is not None):
         raise ValueError("positive fork or negative upstream control failed")
     started = utc()
+    controls = {"proof_path": PROOF, "started_utc": started, "positive_control": yes, "negative_control": no}
+    (dest / "controls.json").write_text(json.dumps(controls) + "\n", encoding="utf-8")
     recent = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
     observed, hits, missing, stages = {}, [], [], {}
     for label, state, order, direction, until in (
@@ -137,41 +157,60 @@ def check(args):
         cursor, pages, visited, limit = None, 0, 0, 100
         while True:
             data = query(PAGE, dict(state=state, order=order, direction=direction, cursor=cursor,
-                                    limit=limit, path=PROOF))
+                                    limit=limit))
             conn = data["repository"]["pullRequests"]
             past = False
-            checked_page = []
+            selected = []
+            page_missing_start = len(missing)
             for pr in conn["nodes"]:
                 if until and pr["updatedAt"] < until:
                     past = True
                     continue
                 if state == "MERGED" and (not pr["mergedAt"] or pr["mergedAt"] < recent):
                     continue
-                visited += 1
-                version = (pr["number"], pr["baseRefOid"], pr["headRefOid"])
-                commits = pr["commits"]["nodes"]
-                tip = commits[0]["commit"] if len(commits) == 1 else None
-                if not tip or tip["oid"] != pr["headRefOid"]:
-                    root = query(FALLBACK, dict(oid=pr["headRefOid"], path=PROOF))
-                    tip = root["repository"]["object"]
-                    if not tip or tip["oid"] != pr["headRefOid"]:
+                if not valid_oid(pr["baseRefOid"]) or not valid_oid(pr["headRefOid"]):
+                    missing.append([label, pr["number"], pr["baseRefOid"], pr["headRefOid"]])
+                    continue
+                selected.append(pr)
+            for start in range(0, len(selected), 20):
+                group = selected[start:start + 20]
+                versions = list(dict.fromkeys(pr["headRefOid"] for pr in group))
+                variables = {"path": PROOF, **{f"h{i}": oid for i, oid in enumerate(versions)}}
+                result = query(batch_query(len(versions)), variables)["repository"]
+                by_oid = {}
+                for i, oid in enumerate(versions):
+                    tip = result[f"h{i}"]
+                    if tip is None:
+                        continue
+                    if tip.get("oid") != oid:
+                        raise ValueError("Immutable head OID mismatch")
+                    entry = tip["candidate"]
+                    if entry is not None and (entry.get("path") != PROOF or not valid_oid(entry.get("oid"))):
+                        raise ValueError("Invalid immutable tree entry")
+                    by_oid[oid] = None if entry is None else entry["oid"]
+                checked = []
+                for pr in group:
+                    visited += 1
+                    version = (pr["number"], pr["baseRefOid"], pr["headRefOid"])
+                    if version[2] not in by_oid:
                         missing.append([label, *version])
                         continue
-                entry = tip["candidate"]
-                if entry is not None and entry["path"] != PROOF:
-                    raise ValueError("tree-entry path mismatch")
-                row = (pr["number"], pr["baseRefName"], pr["baseRefOid"], tip["oid"],
-                       pr["state"], pr["updatedAt"], None if entry is None else entry["oid"])
-                if version in observed and observed[version][-1] != row[-1]:
-                    raise ValueError("immutable Git tree changed")
-                observed[version] = row
-                checked_page.append(row)
-                if entry is not None:
-                    hits.append([label, *row])
+                    entry_oid = by_oid[version[2]]
+                    row = (pr["number"], pr["baseRefName"], *version[1:], pr["state"], pr["updatedAt"], entry_oid)
+                    if version in observed and observed[version][-1] != entry_oid:
+                        raise ValueError("Immutable Git tree changed")
+                    observed[version] = row
+                    checked.append(row)
+                    if entry_oid is not None:
+                        hits.append([label, *row])
+                with gzip.open(dest / "partial-heads.jsonl.gz", "at", encoding="utf-8") as stream:
+                    for row in checked:
+                        stream.write(json.dumps(row, separators=(",", ":")) + "\n")
+            if len(missing) > page_missing_start:
+                with (dest / "partial-unresolved.jsonl").open("a", encoding="utf-8") as stream:
+                    for version in missing[page_missing_start:]:
+                        stream.write(json.dumps(version, separators=(",", ":")) + "\n")
             pages += 1
-            with gzip.open(dest / "partial-heads.jsonl.gz", "at", encoding="utf-8") as stream:
-                for row in checked_page:
-                    stream.write(json.dumps(row, separators=(",", ":")) + "\n")
             with (dest / "progress.jsonl").open("a", encoding="utf-8") as stream:
                 stream.write(json.dumps({"phase": label, "page": pages, "rows": visited,
                                          "next": conn["pageInfo"], "hit_count": len(hits),
@@ -201,11 +240,38 @@ def check(args):
     return report
 
 
+def checked(args):
+    """Persist the terminal outcome even when the first live GraphQL page fails."""
+    try:
+        return check(args)
+    except Exception as exc:
+        args.result.mkdir(parents=True, exist_ok=True)
+        rows, versions, hits, digest = 0, set(), [], hashlib.sha256()
+        partial = args.result / "partial-heads.jsonl.gz"
+        if partial.is_file():
+            with gzip.open(partial, "rb") as stream:
+                for line in stream:
+                    row = json.loads(line)
+                    versions.add((row[0], row[2], row[3]))
+                    rows += 1
+                    digest.update(line)
+                    if row[6] is not None:
+                        hits.append(row)
+        fail = {"scan_complete": False, "status": "failed", "failed_utc": utc(),
+                "proof_path": PROOF, "head": args.head, "base": args.base, "blob": args.blob,
+                "exception": type(exc).__name__, "message": str(exc)[:3000],
+                "verified_partial_rows": rows, "verified_partial_distinct_versions": len(versions),
+                "partial_rows_sha256": digest.hexdigest(), "hits_in_partial_rows": hits}
+        (args.result / "failure.json").write_text(json.dumps(fail, indent=2) + "\n", encoding="utf-8")
+        print("W390_EXACT_PATH_FAILURE " + json.dumps(fail, separators=(",", ":")), flush=True)
+        raise
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("head")
     p.add_argument("base")
     p.add_argument("blob")
     p.add_argument("result", type=Path)
-    report = check(p.parse_args())
+    report = checked(p.parse_args())
     raise SystemExit(0 if report["scan_complete"] else 2)

@@ -1,80 +1,121 @@
-"""Exercise the observed GraphQL file resolver response and false absence controls."""
+"""Synthetic controls for W390 immutable-head lookups and terminal partial receipts."""
+import argparse
+from contextlib import redirect_stdout
 import copy
+import gzip
+import hashlib
+import io
 import json
 from pathlib import Path
 import runpy
 import sys
+import tempfile
+from unittest.mock import patch
 
 src = runpy.run_path(str(Path(sys.argv[1])))
-read = src["response_data"]
-path, control, page, fallback = (src[k] for k in ("PROOF", "CONTROL", "PAGE", "FALLBACK"))
+read, doc = src["response_data"], src["batch_query"]
+path, control, page = (src[k] for k in ("PROOF", "CONTROL", "PAGE"))
 base = "2f2c4a5502cbd25aada872017c5c5df2e709dc1a"
 tip = "5340cab5edcc7912b0e2605c426536adf7966d24"
 blob = "f0a656fca1fac385d3a55379097b06f532c0a804"
 absent = {"oid": base, "candidate": None}
 present = {"oid": tip, "candidate": {"oid": blob, "path": path, "mode": 33188}}
-message = f"Could not resolve file for path '{path}'."
-neg = ["upstream", "object", "candidate"]
-one = ["repository", "pullRequests", "nodes", 0, "commits", "nodes", 0, "commit", "candidate"]
-two = one.copy()
-two[3] = 1
-fb = ["repository", "object", "candidate"]
-args = {"head": tip, "base": base, "path": path, "oid": base}
-tests = []
+controls = {"fork": {"object": present}, "upstream": {"object": absent}}
+batch = {"repository": {"h0": absent, "h1": present}}
+target = {"path": path, "h0": base, "h1": tip}
+pins = {"head": tip, "base": base, "path": path}
+negative = ["upstream", "object", "candidate"]
+slot = ["repository", "h0", "candidate"]
+passed = []
 
 
-def error(at, kind="NOT_FOUND", text=message):
-    return {"type": kind, "path": at, "message": text}
+def error(at, kind="NOT_FOUND", message=None):
+    return {"type": kind, "path": at, "message": message or f"Could not resolve file for path '{path}'."}
 
 
-def check(name, ok, doc, data, errors, variables=None):
-    payload = {"data": copy.deepcopy(data)}
-    if errors is not None:
-        payload["errors"] = copy.deepcopy(errors)
-    before = copy.deepcopy(payload)
+def run(name, accepted, document, arguments, payload, message=None):
+    frozen = copy.deepcopy(payload)
     try:
-        result = read(payload, doc, args if variables is None else variables)
-    except (ValueError, KeyError, IndexError, TypeError, RuntimeError):
-        if ok:
-            raise
+        actual = read(payload, document, arguments)
+    except (KeyError, ValueError, TypeError, RuntimeError) as exc:
+        assert not accepted, (name, exc)
+        if message is not None:
+            assert message in str(exc), (name, exc)
     else:
-        if not ok or result != before["data"]:
-            raise AssertionError(name)
-    assert payload == before, name
-    tests.append(name)
+        assert accepted and actual == frozen["data"], name
+    assert frozen == payload, name
+    passed.append(name)
 
 
-def controls(n=absent, p=present):
-    return {"fork": {"object": p}, "upstream": {"object": n}}
+run("metadata page", True, page, {}, {"data": {"repository": {"pullRequests": {}}}})
+run("positive and negative immutable controls", True, control, pins, {"data": controls, "errors": [error(negative)]})
+run("clean batch", True, doc(2), target, {"data": batch})
+run("absent head with adjacent positive", True, doc(2), target, {"data": batch, "errors": [error(slot)]})
+two = {"repository": {"h0": absent, "h1": {"oid": tip, "candidate": None}}}
+run("two independently pinned empty fields", True, doc(2), target,
+    {"data": two, "errors": [error(slot), error(["repository", "h1", "candidate"])]})
+run("no GraphQL data retains error", False, page, {}, {"errors": [{"message": "schema failure"}]}, "schema failure")
+run("null data retains error", False, control, pins, {"data": None, "errors": [{"message": "unavailable"}]}, "unavailable")
+run("roster rejects partial errors", False, page, {}, {"data": {}, "errors": [error(slot)]})
+run("changing exact proof path rejected", False, doc(2), {**target, "path": "another"}, {"data": batch})
+run("unknown request rejected", False, "unknown", target, {"data": batch})
+run("unknown alias without error rejected", False, doc(2), {"path": path, "h0": base, "h4": tip}, {"data": batch})
+for name, location in (("object, not path", slot[:-1]), ("unqueried alias", ["repository", "h2", "candidate"]),
+                       ("non-string alias", ["repository", 0, "candidate"]), ("wrong root", ["fork", "h0", "candidate"])):
+    run(name, False, doc(2), target, {"data": batch, "errors": [error(location)]})
+run("unrelated missing path", False, doc(2), target, {"data": batch, "errors": [error(slot, message="other file")]})
+run("mixed field and access errors", False, doc(2), target, {"data": batch, "errors": [error(slot), error(slot, "FORBIDDEN")]})
+run("absent object does not prove absent file", False, doc(2), target,
+    {"data": {"repository": {"h0": None, "h1": present}}, "errors": [error(slot)]})
+run("absent oid mismatch", False, doc(2), {**target, "h0": tip}, {"data": batch, "errors": [error(slot)]})
+run("invalid hex oid", False, doc(2), {**target, "h0": "x" * 40},
+    {"data": {"repository": {"h0": {"oid": "x" * 40, "candidate": None}}}, "errors": [error(slot)]})
+run("missing candidate key", False, doc(2), target, {"data": {"repository": {"h0": {"oid": base}}}, "errors": [error(slot)]})
+run("positive file contradicts NOT_FOUND", False, doc(2), target, {"data": batch, "errors": [error(["repository", "h1", "candidate"])]})
+run("positive control cannot be null", False, control, pins, {"data": controls, "errors": [error(["fork", "object", "candidate"])]})
+run("negative control exact oid required", False, control, {**pins, "base": tip}, {"data": controls, "errors": [error(negative)]})
 
 
-def pr_page(*commits):
-    return {"repository": {"pullRequests": {"nodes": [
-        {"headRefOid": c["oid"], "commits": {"nodes": [{"commit": c}]}}
-        for c in commits]}}}
+def simulated(groups):
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        args = argparse.Namespace(head=tip, base=base, blob=blob, result=root)
+        prs = [{"number": i + 1, "baseRefName": "main", "baseRefOid": base,
+                "headRefOid": f"{1000+i:040x}", "state": "OPEN",
+                "updatedAt": "2026-12-06T00:00:00Z", "mergedAt": None} for i in range(21)]
+        calls = 0
+
+        def request(document, variables):
+            nonlocal calls
+            if document == control:
+                return controls
+            if document == page:
+                if groups == 0:
+                    return read({"errors": [{"message": "roster unavailable"}]}, document, variables)
+                return {"repository": {"pullRequests": {"nodes": prs, "pageInfo": {"hasNextPage": False}}}}
+            if calls:
+                return read({"errors": [{"message": "second batch unavailable"}]}, document, variables)
+            calls += 1
+            return {"repository": {key: {"oid": value, "candidate": present["candidate"] if key == "h0" else None}
+                                   for key, value in variables.items() if key != "path"}}
+
+        with patch.dict(src["check"].__globals__, {"query": request}), redirect_stdout(io.StringIO()):
+            try:
+                src["checked"](args)
+            except RuntimeError as exc:
+                assert "unavailable" in str(exc)
+            else:
+                raise AssertionError("partial scan reported completion")
+        failure = json.loads((root / "failure.json").read_text())
+        assert not failure["scan_complete"] and not (root / "report.json").exists()
+        assert json.loads((root / "controls.json").read_text())["positive_control"]["candidate"]["oid"] == blob
+        raw = gzip.decompress((root / "partial-heads.jsonl.gz").read_bytes()) if groups else b""
+        assert failure["verified_partial_rows"] == failure["verified_partial_distinct_versions"] == len(raw.splitlines()) == 20 * groups
+        assert failure["partial_rows_sha256"] == hashlib.sha256(raw).hexdigest()
+        assert [r[6] for r in failure["hits_in_partial_rows"]] == ([blob] if groups else [])
+        passed.append(f"retain controls and {20 * groups} checked rows after real failure")
 
 
-check("clean response", True, control, controls(), None)
-check("actual upstream absent and actual fork present", True, control, controls(), [error(neg)])
-check("two independent missing lookups on page", True, page, pr_page(absent, absent), [error(one), error(two)])
-check("null and positive in the same page", True, page, pr_page(absent, present), [error(one)])
-check("direct immutable fallback", True, fallback, {"repository": {"object": absent}}, [error(fb)])
-check("positive control cannot be swallowed", False, control, controls(), [error(["fork", "object", "candidate"])])
-check("inaccessible commit", False, control, controls(), [error(neg[:-1])])
-check("unexpected resolver type", False, control, controls(), [error(neg, "FORBIDDEN")])
-check("unrelated file", False, control, controls(), [error(neg, text="Could not resolve file for path 'other'.")])
-check("mixed privilege and absence", False, control, controls(), [error(neg), error(neg, "FORBIDDEN")])
-check("absent commit", False, control, controls(None), [error(neg)])
-check("missing candidate field", False, control, controls({"oid": base}), [error(neg)])
-check("present contradicts resolver", False, control, controls(present), [error(neg)])
-check("wrong pinned negative commit", False, control, controls({"oid": tip, "candidate": None}), [error(neg)])
-check("wrong fallback commit", False, fallback, {"repository": {"object": absent}}, [error(fb)], {**args, "oid": tip})
-check("unknown query", False, "other query", controls(), [error(neg)])
-check("arbitrary input file", False, control, controls(), [error(neg)], {**args, "path": "other"})
-for label, index in (("negative", -1), ("boolean", False), ("string", "0"), ("out of bounds", 5)):
-    bad = one.copy()
-    bad[3] = index
-    check(label + " page index", False, page, pr_page(absent), [error(bad)])
-check("wrong nested node alias", False, page, pr_page(absent), [error(one[:4] + ["object"] + one[5:])])
-check("invalid hex object ID", False, page, pr_page({"oid": "x" * 40, "candidate": None}), [error(one)])
-print(json.dumps({"status": "passed", "cases": tests, "count": len(tests)}))
+simulated(0)
+simulated(1)
+print(json.dumps({"status": "passed", "cases": passed, "count": len(passed)}))
