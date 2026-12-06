@@ -1,0 +1,99 @@
+name: Check the arbitrary rectangular oblong composition and both 238-square witnesses
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - .github/workflows/w101-cross-square-kernel.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: b0e3ed245171ebb4e58032a64c1ead67166e181e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/CrossSquares.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/Residual238.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: afde7c7e11bdbeeefb5ebf9d31d56ea916bf27e0
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /statements/mo-314229.lean
+            /reductions/mo-314229.R1.lean
+            /proofs/mo-314229.R1.H1.lean
+      - name: Compile both files and audit each theorem against the canonical geometry
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          mkdir results
+          git -C work rev-parse HEAD | tee results/work.sha
+          test "$(git -C work rev-parse HEAD)" = b0e3ed245171ebb4e58032a64c1ead67166e181e
+          test "$(git -C upstream rev-parse HEAD)" = afde7c7e11bdbeeefb5ebf9d31d56ea916bf27e0
+          test "$(jq -r '.meta.upstreamCommit' upstream/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          sha256sum work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/*.lean upstream/statements/mo-314229.lean upstream/reductions/mo-314229.R1.lean upstream/proofs/mo-314229.R1.H1.lean | tee results/source.sha256
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods="$RUNNER_TEMP/w101modules"
+          mkdir -p "$mods/OMAStatements" "$mods/OMAReductions" "$mods/OMARegistered"
+          cp "$top/upstream/proofs/mo-314229.R1.H1.lean" "$mods/OMARegistered/PriorH1.lean"
+          cp "$top/upstream/statements/mo-314229.lean" "$mods/OMAStatements/S_mo_314229.lean"
+          cp "$top/upstream/reductions/mo-314229.R1.lean" "$mods/OMAReductions/R_mo_314229_R1.lean"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          for p in OMAStatements/S_mo_314229 OMAReductions/R_mo_314229_R1 OMARegistered/PriorH1; do
+            lean --root="$mods" -o "$mods/$p.olean" "$mods/$p.lean" >> ../results/official-dependencies.log
+          done
+          cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/CrossSquares.lean" "$mods/"
+          cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/Residual238.lean" "$mods/"
+          for name in CrossSquares Residual238; do
+            printf 'lean -DwarningAsError=true --root=%s -o %s/%s.olean %s/%s.lean\n' "$mods" "$mods" "$name" "$mods" "$name" >> ../results/commands.txt
+            lean -DwarningAsError=true --root="$mods" -o "$mods/$name.olean" "$mods/$name.lean" 2>&1 | tee "../results/$name.stdout"
+          done
+          cat > "$mods/Audit.lean" <<'LEAN'
+          import Residual238
+          #print axioms W101.CrossSquares.cross_tiles
+          #print axioms W101.CrossSquares.Residual238.squareA
+          #print axioms W101.CrossSquares.Residual238.squareB
+          LEAN
+          printf 'lean --root=%s %s/Audit.lean\n' "$mods" "$mods" >> ../results/commands.txt
+          lean --root="$mods" "$mods/Audit.lean" | tee ../results/axioms.txt
+          python3 - <<'PY'
+          import pathlib,re
+          rows=pathlib.Path("../results/axioms.txt").read_text().splitlines()
+          expected={"W101.CrossSquares.cross_tiles","W101.CrossSquares.Residual238.squareA","W101.CrossSquares.Residual238.squareB"}
+          for line in rows:
+              m=re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]",line)
+              assert m and m[1] in expected and set(m[2].split(", ")) <= {"propext","Classical.choice","Quot.sound"}, line
+              expected.remove(m[1])
+          assert not expected
+          PY
+          echo 0 > ../results/exit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-cross-square-kernel-${{ github.run_id }}
+          path: results/
