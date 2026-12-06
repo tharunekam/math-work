@@ -55,13 +55,17 @@ theorem replacement_pool (E : V → V → Prop) {u : V} {T X : Finset V}
     · exact hux z hz
   have hI : Independent E (insert u ((T \ P) ∪ X)) := by
     intro x hx y hy
-    rcases Finset.mem_insert.mp hx with rfl | hx <;>
-      rcases Finset.mem_insert.mp hy with rfl | hy
-    · exact hloop
-    · exact huavoid y hy
-    · intro hxu
-      exact huavoid x hx (symm _ _ hxu)
-    · exact hJ x hx y hy
+    rcases Finset.mem_insert.mp hx with hxu | hx
+    · subst x
+      rcases Finset.mem_insert.mp hy with hyu | hy
+      · subst y
+        exact hloop
+      · exact huavoid y hy
+    · rcases Finset.mem_insert.mp hy with hyu | hy
+      · subst y
+        intro hxu
+        exact huavoid x hx (symm _ _ hxu)
+      · exact hJ x hx y hy
   have hdisj : Disjoint (T \ P) X := by
     rw [Finset.disjoint_left]
     intro z hz hzx
