@@ -16,6 +16,8 @@ Each four-set extending a retained triple needs an insertion. Fix an inserted tr
 
 The factor 3 is attained at arbitrarily large orders. Take three classes of size \(t\ge2\), indexed separately by the cyclic group of order \(t\). Use the \(t^2\) transversal triples \((i,j,i+j)\) as the host and all \(t^3\) transversals as the target. Fixing two coordinates determines the third, so the host is linear. Each target quartet has either zero or two edges. Here \(n=3t\), \(k=t^2\), and \(a=t^3-t^2\), giving equality. Only at \(t=2\) does this construction tie the all-deletion repair.
 
+As a consequence for the registered H2 tolerance, every linear host admits the empty repair whenever \(\eta(n-2)\ge1\), with no further bound on the number of one-edge quartets. Indeed every edge uses three distinct unordered pairs, and linearity makes these sets of pairs disjoint. Hence \(3|G|\le\binom n2\), or equivalently \((n-2)|G|\le\binom n3\) for \(n\ge3\). For each \(\eta>0\) one may take any integer threshold at least \(2+\lceil1/\eta\rceil\).
+
 ## The six-vertex equality case
 
 For \(n=6\) the construction is the four even transversals of three pairs. Adding the four odd transversals gives a clean target with eight triples. Adding all four and deleting the original four give distinct repairs of the same minimum cost.
@@ -26,7 +28,7 @@ At most two edges pass through any vertex of a six-vertex linear system, because
 
 ## Verification
 
-The supplementary Lean sources are `W390LinearRepair.lean`, `W390LinearStability.lean`, and `W390ParitySix.lean`. The explicit six-vertex witness and general statements have been submitted for native kernel checking. The six-vertex isomorphism classification and the cyclic family above have mathematical proofs here.
+The supplementary Lean sources are `W390LinearRepair.lean`, `W390LinearStability.lean`, `W390LinearDensity.lean`, and `W390ParitySix.lean`. The explicit six-vertex witness and general statements have been submitted for native kernel checking. The six-vertex isomorphism classification and the cyclic family above have mathematical proofs here.
 
 The finite computation enumerates every labeled 3-graph through six vertices, checks pairwise linearity independently of the quartet test, computes nearest-clean distance by breadth-first search, and then checks every linear host against every clean target. At six vertices this covers 1,048,576 graphs and all \(271\cdot5784=1{,}567{,}464\) linear-host/clean-target pairs. The 30 labeled hosts with ties form the single orbit above. Every other six-vertex linear host has the empty repair as its unique optimum. For \(n\le3\) there are no quartets, so each host is already clean and is its own unique optimum.
 
