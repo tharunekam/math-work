@@ -31,7 +31,14 @@ def instrument(text):
         return '\n#eval do\n  let channel ← IO.getStderr\n  channel.putStrLn "' + label + '"\n  channel.flush\n\n'
     for i, line in enumerate(lines, 1):
         if line.startswith(before):
-            changed.append(mark("W854-wheel-before-" + str(i) + "-" + line.split("(")[0].strip()[:52]))
+            insert = len(changed)
+            if changed and changed[-1].rstrip().endswith("-/"):
+                j = len(changed)-1
+                while j >= 0 and "/-" not in changed[j]:
+                    j -= 1
+                if j >= 0:
+                    insert = j
+            changed.insert(insert, mark("W854-wheel-before-" + str(i) + "-" + line.split("(")[0].strip()[:52]))
         changed.append(line)
         if (line.startswith(after) or ("smallDivisors_eq :" in line and "decide +kernel" in line)
                 or re.match(r"^private def [pot][0-9]+ : PLift", line)
@@ -69,16 +76,26 @@ def check(label, source):
     begin = time.monotonic()
     out,err = RESULT/(label+".stdout"), RESULT/(label+".stderr")
     samples = []
+    timed_out = False
     with out.open("wb") as fo, err.open("wb") as fe:
         proc = subprocess.Popen(command,cwd=FORMAL,stdout=fo,stderr=fe)
         while proc.poll() is None:
             row = sample(proc.pid)
             row["seconds"] = round(time.monotonic()-begin,3)
             samples.append(row)
+            if time.monotonic()-begin >= 600:
+                timed_out = True
+                proc.terminate()
+                try:
+                    proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
+                break
             time.sleep(1)
     stdout = out.read_text(encoding="utf-8",errors="replace")
     stderr = err.read_text(encoding="utf-8",errors="replace")
-    return {"command":command,"exit":proc.returncode,"seconds":round(time.monotonic()-begin,3),
+    return {"command":command,"timed_out":timed_out,"exit":proc.returncode,"seconds":round(time.monotonic()-begin,3),
             "source_sha256":dsha(source),"stdout":stdout,"stderr":stderr,"samples":samples,
             "max_observed_lean_kib":max((p["rss_kib"] for r in samples for p in r["processes"]
                                           if p["name"]=="lean"), default=None),
@@ -103,6 +120,13 @@ def main():
         probe = check("WheelProfile",instrument(src.decode("utf-8")).encode("utf-8"))
         pilot.preserve("smallwheel-memory-location", {"original":receipt, "sequential":report["serial"], "profile":probe,
                         "scope":"Instrumentation changes only diagnostic output commands. The prior successful marker bounds the failure region."})
+        fallback = Path(__file__).with_name("wheel-blocks") / "SmallWheel.lean"
+        smaller = fallback.read_bytes()
+        if dsha(smaller) != "ddc61d05ac4eb023a636068796a83ceb2b3de6617d0456f09be0cf6499c7f638":
+            raise RuntimeError("Unexpected fallback proof-block source")
+        retry = check("WheelSmallerBlocks", smaller)
+        pilot.preserve("smallwheel-memory-smaller-blocks", {"original":receipt, "smaller_blocks":retry,
+                       "scope":"The 93 packets, 1480 offsets and 3840 small ranks are identical; the finite reflection groups have half as many entries."})
 
 
 if __name__ == "__main__":
