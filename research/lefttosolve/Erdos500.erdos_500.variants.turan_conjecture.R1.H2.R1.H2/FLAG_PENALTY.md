@@ -52,3 +52,17 @@ The equivalent signed sum weights quartets with zero, one, two and three edges b
 The independent seven-vertex enumeration covers 6,328,684,392 labeled tetrahedron-free hosts. Two counts agree on the multiplicities of all 1,185 triples `(e₇,b₇,P₇)`. Run `node verification/seven-hosts.mjs` to reproduce the receipt or add `--table` to print every multiplicity.
 
 Averaging all seven slots of an arbitrary host gives `b + (24/5) A ≤ 3/10 + (5/2) g`. Since `A ≥ g²`, ordered one-edge density at least 28/135 forces ordered edge density at most 5/9. The exact formal statement is `W390SevenDensity.five_ninths_of_large_defect`. Native verification is pending.
+
+## Unordered four-subsets and the remaining interval
+
+For a tetrahedron-free host on `n ≥ 4` vertices with at least `(28/135) choose(n,4)` one-edge quartets, the unordered edge density is at most `5/9 + 877/(255n)`. The estimate includes equality at the quartet threshold. Consequently the large-order H3 implication holds for every fixed threshold at least 28/135, in the normalization and quantifier order of the registered statement. See `W390UnorderedThreshold.h3_large_defect`.
+
+For ordered samples, put `x = g − 5/9`. Combining the two signed-score estimates confines the one-edge density to the interval
+
+```text
+(40/213)x + (24/71)x² ≤ b ≤ 28/135 − (17/6)x − (24/5)x².
+```
+
+Eliminating `b` yields `10944 g² ≤ 5725 g + 639`. The conditional theorem `W390DefectWindow.unrestricted_of_middle` displays the remaining open interval in unordered quartet counts. A bound on that interval would settle the unrestricted upper-density implication. The worker's claimed registered theorem remains H2.
+
+The separate numerical replay `verification/seven-flag-support.mjs` also records the original W251 score on the seven six-vertex deletions. At edge density 5/9 its four-statistic relaxation lowers the upper endpoint to 1730/8343, an improvement of 2/41715. Its full multiplicity table contains 184,833 signatures. The corresponding certificate is numerical. The Lean endpoint above uses 28/135.
