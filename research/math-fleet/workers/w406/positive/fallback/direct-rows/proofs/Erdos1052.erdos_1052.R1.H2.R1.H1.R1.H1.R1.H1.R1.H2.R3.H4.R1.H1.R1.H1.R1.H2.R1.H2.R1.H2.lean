@@ -169,7 +169,7 @@ private theorem fromFinite {m n : ℕ} (S : Finset (Finset ℕ))
         ⟨Finset.mem_product.mpr ⟨Finset.mem_univ _,Finset.mem_univ _⟩,member⟩,failed⟩
     exact False.elim ((Nat.ne_of_gt (Finset.card_pos.mpr ⟨_,found⟩)) empty)
 
-/-- The seventeen positive rows needed by the registered 61 witness, with the four original zero rows supplied separately. -/
+/- The seventeen positive rows needed by the registered 61 witness, with the four original zero rows supplied separately. -/
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 10000000 in
 theorem fromZeroRows

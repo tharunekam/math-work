@@ -52,7 +52,7 @@ def plan():
         if not leaf.endswith(".H2.lean"):
             raise ValueError("unexpected registered prime-61 child")
         if os.environ.get("DIRECT_61") == "yes":
-            return [root, leaf], [leaf], {leaf: "direct-rows/" + leaf}, {**EXPECTED, leaf: "63646f0f86249d4cf6447ccf049cc76f14a49f18"}
+            return [root, leaf], [leaf], {leaf: "direct-rows/" + leaf}, {**EXPECTED, leaf: "4812a4a9e6e62116143fc08e93591d6bb7fef673"}
         return [root, leaf], [leaf], {leaf: "adaptive/" + leaf}, {**EXPECTED, leaf: "3d039fc60c11da539a1f3023a3dcd73528c9ee16"}
     if os.environ.get("VERIFIED_PARENT") == "yes":
         return FILES, FILES[1:], SHORT, EXPECTED

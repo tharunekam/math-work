@@ -1664,6 +1664,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$DIRECT_61" == yes ]]; then
+            old="repos/$GITHUB_REPOSITORY/actions/runs/47667063103"
+            gh api "$old" | jq -e '.head_sha == "eec0de05d6a825849375b0d494c17310b53df415" and .head_branch == "research/math-fleet/w406"' >/dev/null
+            gh api "$old/jobs?per_page=100" > prior-prime61.json
+            if jq -e 'any(.jobs[]; .id == 146137380078 and .name == "early_stock" and .status == "queued" and (.runner_id // 0) == 0) and all(.jobs[]; (.runner_id // 0) == 0 and .status != "in_progress")' prior-prime61.json >/dev/null; then
+              gh api --method POST "$old/cancel" --silent
+            fi
+          fi
           if [[ "$VERIFIED_PARENT" == yes ]]; then
             receipt="repos/$GITHUB_REPOSITORY/contents/$WORKER/verification/47618053519-1-product-R1.json?ref=c91b124ca970857ca4c0bbb22b8a103b7b75f98a"
             gh api "$receipt" --jq '.content' | base64 -d > accepted-parent.json
