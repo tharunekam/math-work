@@ -44,7 +44,7 @@ private theorem recover (r s : Completion) (same : canonical r=canonical s)
     cases s with
     | mk b' c' e' =>
       rcases Decidable.em (c≤e) with h|h <;> rcases Decidable.em (c'≤e') with h'|h' <;>
-        simp_all [side,canonical,h,h'] <;> omega
+        simp_all [side,canonical] <;> omega <;> omega
 
 /-- There are at most two ordered completions of a primitive signed quadruple
 once its first coordinate and its signed displacement are specified. Only the

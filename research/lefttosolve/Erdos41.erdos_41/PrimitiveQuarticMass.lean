@@ -60,8 +60,8 @@ private theorem count_mass {α : Type} (rows : List α) (coord : α → Nat) (x 
   | nil => simp [total]
   | cons r rs ih =>
     rcases Decidable.em (coord r=x) with eq|eq
-    · simp [total,List.filter_cons,eq,ih,Int.add_mul,Int.mul_add,Int.add_comm]
-    · simp [total,List.filter_cons,eq,ih]
+    · simp [total,eq,ih,Int.add_mul,Int.add_comm]
+    · simp [total,eq,ih]
 
 private theorem total_double (w : Nat → Int) (sites : List Nat) :
     total (fun x => 2*w x) sites=2*total w sites := by
