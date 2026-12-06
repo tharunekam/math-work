@@ -1,0 +1,32 @@
+name: W113 retain the genuine compiler runtime before its one-day regional cache expires
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [research/math-fleet/workers/w113/checks/native-runtime-preservation/archive.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-retain-native-runtime-15933753073
+  cancel-in-progress: false
+jobs:
+  seal:
+    runs-on: windows-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/checks/native-runtime-preservation/
+      - name: Authenticate the original unaltered GitHub ZIP and single compressed kernel payload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u research/math-fleet/workers/w113/checks/native-runtime-preservation/preserve.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-retained-native-runtime-15933753073
+          path: native-runtime-preservation/
+          compression-level: 0
+          retention-days: 90
+          if-no-files-found: error
