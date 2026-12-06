@@ -61,3 +61,26 @@ Every table's number of ones is divisible by $2^{\lceil2(q-1)/d\rceil-1}$. To se
 For $d=q-1$, take $b(u)$ to indicate the even residues other than zero and set $g(u,v)=b(u)\mathbin{\mathrm{xor}}b(u+v)$. Both univariate count functions have degree at most $q-1$ on the original bits, since all binomial basis functions on the residues have that degree bound. At total level $h$ the occupied set is the support of $b$ or its complement according to $b(h)$. Adjacent levels with different $b(h)$ use $e_h=0$. When both values are zero, use $e_h=1$ since the support contains no consecutive residues; two adjacent ones are impossible. The uniform mean is $2(1/2-1/q)(1/2+1/q)=1/2-2/q^2$, as $u$ and $u+v$ are independent uniform residues. It has a vacancy because its complement has mean exceeding $1/2$ and cannot pass the square-free test. This attains the bound including $q=2$.
 
 The companion replay directly enumerates residue triples for all tables through degree four. An independent transition-set enumeration agrees on those totals and checks all 2,097,152 degree-five tables. Explicit lower-bound tables and the proved divisibility establish degrees six and seven as well. The replay independently decodes their weighted degrees and checks all common exterior phase shifts. No Lean verification is asserted for this theorem.
+
+## Two additional sharp degree ranges
+
+For $q\ge8$ and $q/2\le d<2(q-1)/3$, the arithmetic bound is attained by the preceding construction of period $q/2$ and degree $q/2-1$. Both its density gap and the upper-bound gap are $8/q^2$.
+
+For every $q\ge8$ the bound is also exact at $d=q-3$ and $q-2$, where the density gap is $4/q^2$. Put $m=q/2$, let $b_Q$ indicate the even nonzero residues modulo $Q$, and write
+$$
+ A(h)=2\lfloor h/4\rfloor+{\bf1}_{\,h\bmod4\ne0}\pmod m,\qquad
+ g(u,v)=b_m(u-A(h))\mathbin{\rm xor}b_q(h),\quad h=u+v\bmod q .
+$$
+The cyclic increments of $A$ are zero or one. If $b_q(h)$ changes, take $e_h=A(h+1)-A(h)$ so that the two sets are complements after this shift. If both values are zero, take the other shift, so that two subsets of even residues are shifted by an odd difference and cannot intersect. Consecutive positive values of $b_q$ are impossible. The square-free test therefore holds. Conditional on $h$, $u-A(h)$ is uniform modulo $m$. The two Boolean operands are independent with biases $1/2-1/m$ and $1/2-1/q$, giving $\mu(g)=1/2-4/q^2$.
+
+To check the degree bound, work in the two binary words for $u,h$ with bit weights $2^j$. Substituting $h=u+v$ preserves the weighted-degree upper bound since each weight-$2^j$ bit of a sum is $\binom{u+v}{2^j}$ modulo two, and the finite binomial addition formula has total weight $2^j$. The low bit of $A$ is $h_0\lor h_1$ and $A_j=h_{j+1}$ for $1\le j\le\log_2q-2$. Up to terms of weighted degree at most three, $g$ is the sum of the two indicators $u\bmod m=A(h)$ and $h=0$. Put
+$$
+ E=\prod_{j=1}^{\log_2q-2}(1+u_j+h_{j+1}),\qquad E_0=E|_{u=0}.
+$$
+The sum of the indicators is $u_0 E+(1+h_0)(1+h_1)(E+E_0)$. Here $\deg E\le q-4$, and every term in $E+E_0$ takes at least one $u_j$ in place of a possible $h_{j+1}$, saving at least two units of weighted degree. Thus both terms have degree at most $q-3$. The direct replay checks the four periods from 8 to 64, including their actual multilinear degrees.
+
+## A finite optimization principle for edge colors
+
+The common-table extraction also gives an exact limiting optimization for a fixed finite family of forbidden colored coordinate-face patterns. Suppose an edge color is encoded in a fixed number $c$ of bits, each direction's $c$ indicator bits have algebraic degree at most $d$, and each color earns a fixed reward in $[0,1]$. In the Ramsey step color the top coefficients of all $c$ bits together, using at most $2^{c(k+1)}$ colors at level $k$. Select high *reward* axes before each step and preserve their average over the random outside bits. At the last level there are at most $2^{cq^2}$ possible row tables. A common table with expected reward at least the original average minus an arbitrary tolerance follows just as above. Only the bounded reward range and its definition on a single edge enter this density step.
+
+Conversely any admissible common table produces a sequence attaining its uniform residue reward. For a forbidden $t$-dimensional face, the cube model on a chosen $t$-set of axes depends on the $(t+1)$ exterior gap weights modulo $q$. Every such residue tuple is already realizable in dimension $t+(t+1)(q-1)$. Consequently admissibility for the whole list is an exact finite predicate, together with the weighted-degree test for each output bit. The maximum limiting edge reward over the class is exactly the largest uniform reward of a common table passing those tests, provided the class has graphs in arbitrarily large dimensions. The statement optimizes a reward on individual edges; the two-axis vacancy frequency of a general input need not survive the extraction.

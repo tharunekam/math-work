@@ -132,10 +132,24 @@ function sharpChecks(slow,fast){
  }
  return checks;
 }
+
+function dyadicStep(q){
+ const m=q/2;
+ const b=(x,Q)=>Number((x&1)===0&&x!==0);
+ const table=Uint8Array.from({length:q*q},(_,z)=>{
+   const u=Math.floor(z/q), h=(u+z%q)&(q-1);
+   const position=2*Math.floor(h/4)+Number((h&3)!==0);
+   return b((u-position+q)&(m-1),m)^b(h,q);
+ });
+ const r=analyze(q,table);
+ assert(r.ones===q*q/2-4 && !r.fullWords&&r.emptyWords&&trueDegree(q,table)<=q-3,'dyadic upper band');
+ return {period:q,actualDegree:trueDegree(q,table),oneCells:r.ones,emptyTriples:r.emptyWords};
+}
+
 function main(){
  const direct=[1,2,3,4].map(census), fast=[1,2,3,4,5].map(fastCensus);
  for(let d=1;d<=4;d++)for(const key of ['tables','squareFree','covered','maximalVacantCells','maximizingTables'])
   assert(direct[d-1][key]===fast[d-1][key],'independent count');
- return {format:'bounded-degree-covered-faces-v1',direct,fastFive:fast[4],sharp:sharpChecks(direct,fast[4])};
+ return {format:'bounded-degree-covered-faces-v1',direct,fastFive:fast[4],sharp:sharpChecks(direct,fast[4]),upperBand:[8,16,32,64].map(dyadicStep)};
 }
 console.log(JSON.stringify(main(),null,2));
