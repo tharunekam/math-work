@@ -1,0 +1,95 @@
+name: W104 degree26 exact canonical join chart
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree26-canonical-chart-full.yml'
+concurrency:
+  group: w104-degree26-canonical-chart-full
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  chart:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/degree26-census
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - name: Install exact Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan default leanprover/lean4:v4.33.1
+      - name: Reconstruct ordered keys and compile exact canonical chart
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/chart-evidence/objects"
+          out="$GITHUB_WORKSPACE/chart-evidence"
+          inputs="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/degree26-census"
+          python3 "$inputs/canonical-join/chart.py" "$inputs/replay-47604186021.json" --reconstruct-keys "$out/objects" | tee "$out/generate.log"
+          sha256sum "$inputs/canonical-join/chart.py" "$inputs/replay-47604186021.json" > "$out/inputs.sha256"
+          cd "$out/objects"
+          export LEAN_PATH="$PWD"
+          lean --version | tee "$out/lean-version.txt"
+          python3 - <<'PY'
+          import os, subprocess, json, hashlib
+          from pathlib import Path
+          from graphlib import TopologicalSorter
+          from concurrent.futures import ThreadPoolExecutor
+          from re import search, escape
+          sources={p.stem:p for p in Path('.').glob('*.lean')}
+          assert 'Degree26Chart' in sources and len(sources)==554, len(sources)
+          graph={m:[line.split()[1] for line in p.read_text().splitlines() if line.startswith('import ') and line.split()[1] in sources] for m,p in sources.items()}
+          order=TopologicalSorter(graph)
+          order.prepare()
+          out=Path('..')
+          records={}
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          def build(m):
+              p=sources[m]; obj=p.with_suffix('.olean')
+              r=subprocess.run(['lean','-j1','-DautoImplicit=false','-DrelaxedAutoImplicit=false','-o',str(obj),str(p)],capture_output=True,text=True)
+              log=r.stdout+r.stderr
+              (out/(m+'.log')).write_text(log)
+              assert r.returncode==0 and obj.is_file() and not any(t in log for t in ['sorryAx','error:','warning:']), (m,log)
+              return m,{'source_sha256':sha(p),'olean_sha256':sha(obj)}
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              while order.is_active():
+                  ready=order.get_ready()
+                  for m,record in pool.map(build,ready):records[m]=record
+                  order.done(*ready)
+                  print('compiled',len(records),'of',len(sources),flush=True)
+          assert len(records)==len(sources)
+          audit=Path('CanonicalChartAudit.lean')
+          audit.write_text('import Degree26Chart\n#print axioms MathFleet.W104.Degree26Chart.all_seeds\n')
+          r=subprocess.run(['lean','-DautoImplicit=false','-DrelaxedAutoImplicit=false',str(audit)],capture_output=True,text=True)
+          log=r.stdout+r.stderr
+          (out/'reimport.log').write_text(log)
+          assert r.returncode==0 and 'sorryAx' not in log and 'warning:' not in log
+          name='MathFleet.W104.Degree26Chart.all_seeds'
+          match=search(r"'"+escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",log)
+          if match:assert {a.strip() for a in match[1].split(',') if a.strip()}<={'propext','Classical.choice','Quot.sound'}
+          else:assert "'"+name+"' does not depend on any axioms" in log
+          (out/'verdict.json').write_text(json.dumps({'accepted':True,'scope':'arithmetic only; exact canonical join chart, not original field exclusions','head':os.environ['GITHUB_SHA'],'rows':237597,'modules':records},indent=2)+'\n')
+          PY
+      - name: Preserve compiled objects and audit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-degree26-canonical-chart-full-${{ github.sha }}-${{ github.run_attempt }}
+          path: chart-evidence/
+          if-no-files-found: error
