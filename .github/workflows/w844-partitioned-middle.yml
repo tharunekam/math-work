@@ -42,7 +42,8 @@ jobs:
           for number, sha in [(47599616129, "b916aaf52d64e33636d4f4ef623a4d2ea8df0fcd"),
                               (47610853290, "13d746b5d736db6a046050d9a85618f81b865f98"),
                               (47619358930, "4903fd0aa423dd1c29f9db43ac7679731dc706d1"),
-                              (47619618441, "e30e6f79c05d384493badf53e1d45d62e4e0cbf9") ]:
+                              (47619618441, "e30e6f79c05d384493badf53e1d45d62e4e0cbf9"),
+                              (47633388866, "a4244f6d3ba320893525a5ec52b7c32743d4b574") ]:
               data = subprocess.run(["gh", "api", base + str(number)], capture_output=True, text=True)
               if data.returncode:
                   rows.append({"run": number, "read_error": data.stderr})

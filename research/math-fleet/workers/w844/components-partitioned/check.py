@@ -20,7 +20,7 @@ target_id = (
     + ".R1.H3.R1"
 )
 targets = ["reductions/" + target_id + ".lean"]
-targets += ["proofs/" + target_id + ".H" + str(part) + ".lean" for part in range(1, 5)]
+targets += ["proofs/" + target_id + ".H" + str(part) + ".lean" for part in ((2, 1, 3, 4) if endpoint == 4 else (1, 2, 3, 4))]
 environment = dict(os.environ)
 environment.setdefault("OMA_FC", (workspace / "formal").as_posix())
 checker_shell = environment.get("WORKER_BASH", "bash")
