@@ -25,7 +25,7 @@ if mode == "full":
     assert previous["compiler"] == compiler and previous["mode"] == "pilot" and previous["exit_status"] == 0
 for module in ("TruthColumns", "TruthSelections"):
     shutil.copyfile(HERE.parent / "lean" / (module + ".lean"), build / (module + ".lean"))
-for module in ("BoundaryGeometry", "BoundaryComposition"):
+for module in ("BoundarySites", "BoundaryGeometry", "BoundaryComposition"):
     shutil.copyfile(HERE / (module + ".lean"), build / (module + ".lean"))
 restore("BoundaryComposition")
 
