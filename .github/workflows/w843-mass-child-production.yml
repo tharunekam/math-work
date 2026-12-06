@@ -1,0 +1,30 @@
+name: W843 public mass-child eligibility and signed priority readback
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-mass-child-production.yml'
+      - 'research/math-fleet/workers/w843/research/mass-child-census/site.py'
+      - 'research/math-fleet/workers/w843/research/mass-child-census/paths.json'
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w843/research/mass-child-census
+          persist-credentials: false
+      - name: Preserve original response bodies, headers, HTTP dates and sequences
+        shell: bash
+        run: python -X utf8 -I "research/math-fleet/workers/w843/research/mass-child-census/site.py" results "research/math-fleet/workers/w843/research/mass-child-census/paths.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-mass-child-and-signed-production-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
