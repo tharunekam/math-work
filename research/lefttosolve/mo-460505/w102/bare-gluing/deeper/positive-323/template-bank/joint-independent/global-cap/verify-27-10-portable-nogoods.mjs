@@ -21,6 +21,7 @@ assert.deepEqual(r.clauses.map(c=>c.count),[1,2,2,2,2]);
 assert.deepEqual(r.clauses[0].example,q.named_native_table);
 for (let i=0;i<r.clauses.length;i++) assert.deepEqual(r.clauses[i].proper_deletions,q.signed_obstructions[i].matching_local_tables_after_deleting_each_literal);
 if(process.argv[3]){
+ if(!Uint8Array.fromBase64)Uint8Array.fromBase64=s=>Uint8Array.from(Buffer.from(s,"base64"));
  const before=JSON.parse(readFileSync(process.argv[3],"utf8"));
  const catalogue=JSON.parse(readFileSync(process.argv[4],"utf8")).coordinate_catalogue;
  const {sampleNativeData}=await import(pathToFileURL(resolve(process.argv[5])).href);
